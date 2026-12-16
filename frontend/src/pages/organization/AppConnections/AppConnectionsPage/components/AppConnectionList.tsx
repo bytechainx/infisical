@@ -42,7 +42,7 @@ const ProviderCard = ({ app, onClick }: { app: AppConnection; onClick: () => voi
     >
       <div className="flex items-start justify-between gap-2">
         <div className="relative flex h-9 w-9 items-center justify-center rounded-md bg-surface-hover">
-          <ProviderIcon icon={image} alt={`${name} logo`} className="h-6 w-6 object-contain" />
+          <ProviderIcon icon={image} alt={`${name} 徽标`} className="h-6 w-6 object-contain" />
           {AppIcon && <AppIcon className="absolute -right-1 -bottom-1 size-3.5 text-project" />}
         </div>
         <span className="text-[10px] font-medium tracking-wider text-muted uppercase">
@@ -119,7 +119,7 @@ export const AppConnectionsSelect = ({ onSelect, projectType, apps }: Props) => 
     return (
       <div className="flex h-full flex-col items-center justify-center py-10">
         <Loader2Icon className="size-8 animate-spin text-accent" />
-        <p className="mt-4 text-sm text-muted">Loading options...</p>
+        <p className="mt-4 text-sm text-muted">正在加载选项...</p>
       </div>
     );
   }
@@ -133,7 +133,7 @@ export const AppConnectionsSelect = ({ onSelect, projectType, apps }: Props) => 
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search apps (e.g. AWS, GitHub, Postgres, Vault)"
+          placeholder="搜索应用（例如 AWS、GitHub、Postgres、Vault）"
         />
       </InputGroup>
 
@@ -155,8 +155,8 @@ export const AppConnectionsSelect = ({ onSelect, projectType, apps }: Props) => 
                 <EmptyMedia variant="icon">
                   <Search />
                 </EmptyMedia>
-                <EmptyTitle>No matching apps</EmptyTitle>
-                <EmptyDescription>Try a different search term.</EmptyDescription>
+                <EmptyTitle>无匹配的应用</EmptyTitle>
+                <EmptyDescription>试试其他搜索词。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}
@@ -165,7 +165,7 @@ export const AppConnectionsSelect = ({ onSelect, projectType, apps }: Props) => 
         <>
           {popularOptions.length > 0 && (
             <section>
-              <SectionLabel>Popular</SectionLabel>
+              <SectionLabel>热门</SectionLabel>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {popularOptions.map((option) => (
                   <ProviderCard
@@ -178,7 +178,7 @@ export const AppConnectionsSelect = ({ onSelect, projectType, apps }: Props) => 
             </section>
           )}
           <section>
-            <SectionLabel>All apps</SectionLabel>
+            <SectionLabel>所有应用</SectionLabel>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {visibleOptions.map((option) => (
                 <ProviderCard
@@ -193,23 +193,23 @@ export const AppConnectionsSelect = ({ onSelect, projectType, apps }: Props) => 
       )}
 
       <p className="text-xs text-muted">
-        Don&apos;t see the app you&apos;re looking for?{" "}
+        找不到您要找的应用？{" "}
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://community.infisical.com"
           className="underline underline-offset-2 hover:text-foreground"
         >
-          Let us know in the community forum
+          在社区论坛告诉我们
         </a>{" "}
-        or{" "}
+        或{" "}
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://github.com/Infisical/infisical/discussions"
           className="underline underline-offset-2 hover:text-foreground"
         >
-          request it on GitHub
+          在 GitHub 上申请
         </a>
         .
       </p>

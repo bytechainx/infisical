@@ -24,7 +24,7 @@ export const SSH_DYNAMIC_SECRET_MAX_TTL = "7d";
 
 const algorithmValues = sshCertKeyAlgorithms.map(({ value }) => value);
 const sshInputsSchema = z.object({
-  principals: z.array(z.string().trim().min(1)).min(1, "At least one principal is required"),
+  principals: z.array(z.string().trim().min(1)).min(1, "至少需要一个主体"),
   keyAlgorithm: z.enum(algorithmValues as [string, ...string[]]),
   caKeyAlgorithm: z.enum(algorithmValues as [string, ...string[]])
 });
@@ -33,7 +33,7 @@ export type TSshFormValues = TDynamicSecretProviderFormValues<z.infer<typeof ssh
 
 const sshTtlSchema = z
   .string()
-  .min(1, "TTL is required")
+  .min(1, "TTL 为必填项")
   .superRefine((value, context) => {
     if (!value) return;
     const valueMs = ms(value);

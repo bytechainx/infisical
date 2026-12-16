@@ -29,43 +29,43 @@ const TailscaleFields = () => {
     {
       name: "inputs.auth.method",
       type: "select",
-      label: "Authentication Method",
+      label: "认证方式",
       options: [
-        { label: "API Key", value: TailscaleAuthMethod.ApiKey },
+        { label: "API 密钥", value: TailscaleAuthMethod.ApiKey },
         { label: "OAuth", value: TailscaleAuthMethod.OAuth }
       ]
     },
     {
       name: "inputs.authType",
       type: "select",
-      label: "Key Type",
+      label: "密钥类型",
       options: [
-        { label: "Auth Keys", value: TailscaleKeyAuthType.AuthKeys },
-        { label: "OAuth Keys", value: TailscaleKeyAuthType.OAuthKeys },
-        { label: "Federated Keys", value: TailscaleKeyAuthType.FederatedKeys }
+        { label: "认证密钥", value: TailscaleKeyAuthType.AuthKeys },
+        { label: "OAuth 密钥", value: TailscaleKeyAuthType.OAuthKeys },
+        { label: "联合密钥", value: TailscaleKeyAuthType.FederatedKeys }
       ]
     },
     {
       name: "inputs.tailnet",
       type: "text",
       label: "Tailnet",
-      placeholder: "example.com or -",
-      description: "Use '-' for the token owner's default tailnet, or provide a tailnet name."
+      placeholder: "example.com 或 -",
+      description: "使用 '-' 表示令牌所有者的默认 tailnet，或提供 tailnet 名称。"
     },
     {
       name: "inputs.description",
       type: "text",
-      label: "Description",
-      placeholder: "Infisical dynamic access",
+      label: "描述",
+      placeholder: "Infisical 动态访问",
       isOptional: true
     },
     {
       name: "inputs.tags",
       type: "text",
-      label: "Tags",
+      label: "标签",
       placeholder: "tag:ci,tag:prod",
       isOptional: true,
-      description: "Comma-separated ACL tags (for example, tag:ci, tag:prod)."
+      description: "以英文逗号分隔的 ACL 标签（例如 tag:ci, tag:prod）。"
     }
   ] satisfies readonly TDynamicSecretProviderField<TTailscaleFormValues>[];
   const authFields =
@@ -74,7 +74,7 @@ const TailscaleFields = () => {
           {
             name: "inputs.auth.apiKey",
             type: "secret",
-            label: "API Key",
+            label: "API 密钥",
             placeholder: "tskey-api-...",
             autoComplete: "new-password"
           }
@@ -83,15 +83,15 @@ const TailscaleFields = () => {
           {
             name: "inputs.auth.clientId",
             type: "text",
-            label: "Client ID",
-            placeholder: "Enter OAuth client ID",
+            label: "客户端 ID",
+            placeholder: "输入 OAuth 客户端 ID",
             layout: "half"
           },
           {
             name: "inputs.auth.clientSecret",
             type: "secret",
-            label: "Client Secret",
-            placeholder: "Enter OAuth client secret",
+            label: "客户端密钥",
+            placeholder: "输入 OAuth 客户端密钥",
             autoComplete: "new-password",
             layout: "half"
           }
@@ -113,9 +113,9 @@ const TailscaleFields = () => {
             {
               name: "inputs.scopes",
               type: "text",
-              label: "Scopes",
+              label: "范围",
               placeholder: "devices:core,users:read",
-              description: "Comma-separated OAuth scopes."
+              description: "以英文逗号分隔的 OAuth 作用域。"
             }
           ]}
         />
@@ -126,20 +126,20 @@ const TailscaleFields = () => {
             {
               name: "inputs.issuer",
               type: "text",
-              label: "Issuer",
+              label: "颁发者",
               placeholder: "https://issuer.example.com",
-              description: "HTTPS URL of the OIDC issuer trusted for token exchange."
+              description: "用于令牌交换的可信 OIDC 签发者 HTTPS URL。"
             },
             {
               name: "inputs.subject",
               type: "text",
-              label: "Subject",
+              label: "主题",
               placeholder: "service-account@example.com"
             },
             {
               name: "inputs.audience",
               type: "text",
-              label: "Audience",
+              label: "受众",
               placeholder: "tailscale",
               isOptional: true
             }
@@ -155,13 +155,13 @@ const TailscaleFields = () => {
             render={({ field, fieldState: { error } }) => (
               <Field orientation="horizontal" data-invalid={Boolean(error)}>
                 <FieldContent>
-                  <FieldTitle>{key === "reusable" ? "Reusable" : "Preauthorized"}</FieldTitle>
+                  <FieldTitle>{key === "reusable" ? "可重复使用" : "预授权"}</FieldTitle>
                   <FieldFeedback
                     id={`tailscale-${key}-feedback`}
                     description={
                       key === "reusable"
-                        ? "Allow this auth key to be used more than once."
-                        : "Authorize devices without an approval step."
+                        ? "允许此认证密钥被多次使用。"
+                        : "无需审批步骤即可授权设备。"
                     }
                     error={error?.message}
                   />
@@ -171,7 +171,7 @@ const TailscaleFields = () => {
                   checked={field.value}
                   onBlur={field.onBlur}
                   onCheckedChange={field.onChange}
-                  aria-label={key === "reusable" ? "Reusable" : "Preauthorized"}
+                  aria-label={key === "reusable" ? "可重复使用" : "预授权"}
                 />
               </Field>
             )}

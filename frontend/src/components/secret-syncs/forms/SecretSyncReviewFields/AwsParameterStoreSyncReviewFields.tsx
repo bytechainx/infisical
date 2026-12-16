@@ -31,20 +31,20 @@ export const AwsParameterStoreSyncOptionsReviewFields = () => {
     <>
       {keyId && (
         <Detail>
-          <DetailLabel>KMS Key</DetailLabel>
+          <DetailLabel>KMS 密钥</DetailLabel>
           <DetailValue>{keyId}</DetailValue>
         </Detail>
       )}
       {tags && tags.length > 0 && (
         <Detail>
-          <DetailLabel>Resource Tags</DetailLabel>
+          <DetailLabel>资源标签</DetailLabel>
           <DetailValue>
             <HoverCard>
               <HoverCardTrigger asChild>
                 <div className="w-min">
                   <Badge variant="neutral">
                     <EyeIcon />
-                    {tags.length} Tag{tags.length > 1 ? "s" : ""}
+                    {tags.length} 标签{tags.length > 1 ? "s" : ""}
                   </Badge>
                 </div>
               </HoverCardTrigger>
@@ -52,8 +52,8 @@ export const AwsParameterStoreSyncOptionsReviewFields = () => {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="p-2 whitespace-nowrap">Key</TableHead>
-                      <TableHead className="p-2">Value</TableHead>
+                      <TableHead className="p-2 whitespace-nowrap">密钥</TableHead>
+                      <TableHead className="p-2">值</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -72,9 +72,9 @@ export const AwsParameterStoreSyncOptionsReviewFields = () => {
       )}
       {syncSecretMetadataAsTags && (
         <Detail>
-          <DetailLabel>Sync Secret Metadata as Resource Tags</DetailLabel>
+          <DetailLabel>将密钥元数据同步为资源标签</DetailLabel>
           <DetailValue>
-            <Badge variant="success">Enabled</Badge>
+            <Badge variant="success">已启用</Badge>
           </DetailValue>
         </Detail>
       )}
@@ -98,22 +98,22 @@ export const AwsParameterStoreDestinationReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Region</DetailLabel>
+        <DetailLabel>区域</DetailLabel>
         <DetailValue className="flex items-center gap-1">
           {awsRegion?.name}
           <Badge variant="success">{awsRegion?.slug}</Badge>
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{path}</DetailValue>
       </Detail>
       {includeAllSubFolders && (
         <Detail>
-          <DetailLabel>Preserve Folder Structure</DetailLabel>
+          <DetailLabel>保留文件夹结构</DetailLabel>
           <DetailValue>
             <Badge variant={preserveFolderStructure ? "success" : "neutral"}>
-              {preserveFolderStructure ? "Enabled" : "Disabled"}
+              {preserveFolderStructure ? "已启用" : "已禁用"}
             </Badge>
           </DetailValue>
         </Detail>

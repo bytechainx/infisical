@@ -23,13 +23,13 @@ const KempLoadMasterSyncOptionsSchema = z.object({
       },
       {
         message:
-          "CA certificate name schema must result in names 1-251 characters long containing only alphanumeric characters, hyphens (-), underscores (_), and periods (.). Available placeholders: {{fingerprint}} (recommended so each CA gets a unique name) and {{commonName}}. A schema with no placeholder can hold only one CA certificate. Defaults to Infisical-ca-{{fingerprint}}."
+          "CA 证书命名模式生成的名称长度必须为 1-251 个字符，且仅包含字母数字、连字符 (-)、下划线 (_) 和英文句点 (.)。可用占位符：{{fingerprint}}（推荐，以确保每个 CA 获得唯一名称）和 {{commonName}}。不含占位符的模式仅能容纳一个 CA 证书。默认为 Infisical-ca-{{fingerprint}}。"
       }
     ),
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         const allowedOptionalPlaceholders = [
@@ -67,7 +67,7 @@ const KempLoadMasterSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder and compile to at most 251 characters for Kemp LoadMaster ({{certificateId}}, {{profileId}}, and {{applicationId}} count as 32 characters each; {{shortCertificateId}} counts as 22). It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), hyphens (-), underscores (_), and periods (.) are allowed besides the placeholders."
+          "证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，且针对 Kemp LoadMaster 生成后的总长度不得超过 251 个字符（{{certificateId}}、{{profileId}} 和 {{applicationId}} 各按 32 个字符计算；{{shortCertificateId}} 按 22 个字符计算）。还可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。除占位符外，仅允许使用字母和数字 (a-z、A-Z、0-9)、连字符 (-)、下划线 (_) 和点号 (.)。"
       }
     )
 });
@@ -83,9 +83,9 @@ export const KempLoadMasterPkiSyncDestinationSchema = BasePkiSyncSchema(
         .trim()
         .regex(
           /^[0-9]+$/,
-          "Virtual Service ID must be the numeric Virtual Service index shown on the LoadMaster"
+          "虚拟服务 ID 必须为 LoadMaster 上显示的数字虚拟服务索引"
         )
-        .max(10, "Virtual Service ID cannot exceed 10 characters")
+        .max(10, "虚拟服务 ID 不能超过 10 个字符")
         .optional()
     })
   })
@@ -97,15 +97,15 @@ export const UpdateKempLoadMasterPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.KempLoadMaster),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

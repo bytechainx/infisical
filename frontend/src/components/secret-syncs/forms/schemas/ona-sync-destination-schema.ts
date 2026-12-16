@@ -7,7 +7,7 @@ export const OnaSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Ona),
     destinationConfig: z.object({
-      projectId: z.string().trim().min(1, "Ona project required"),
+      projectId: z.string().trim().min(1, "需要 Ona 项目"),
       projectName: z.string().trim().optional()
     })
   })

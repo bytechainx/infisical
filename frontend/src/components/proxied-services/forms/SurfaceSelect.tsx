@@ -30,7 +30,7 @@ export const SurfaceSelect = ({ value, onChange, isDisabled, isError }: Props) =
     value={SURFACE_OPTIONS.filter((option) => value.includes(option.value))}
     options={SURFACE_OPTIONS}
     onValueChange={(newValue) => onChange(newValue.map((option) => option.value))}
-    placeholder="Select surfaces"
+    placeholder="选择作用面"
     searchAriaLabel="Select surfaces"
     getOptionValue={(option) => option.value}
     getOptionLabel={(option) => option.label}

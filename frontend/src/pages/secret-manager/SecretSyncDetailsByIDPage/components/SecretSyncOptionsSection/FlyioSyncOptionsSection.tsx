@@ -12,10 +12,10 @@ export const FlyioSyncOptionsSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Auto Redeploy On Secret Change</DetailLabel>
+      <DetailLabel>密钥变更时自动重新部署</DetailLabel>
       <DetailValue>
         <Badge variant={autoRedeploy ? "success" : "danger"}>
-          {autoRedeploy ? "Enabled" : "Disabled"}
+          {autoRedeploy ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>

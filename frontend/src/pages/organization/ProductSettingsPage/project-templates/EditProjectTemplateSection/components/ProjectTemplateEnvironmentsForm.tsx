@@ -102,7 +102,7 @@ export const ProjectTemplateEnvironmentsForm = ({
     reset({ environments: updatedEnvs });
 
     createNotification({
-      text: "Project template updated successfully",
+      text: "项目模板更新成功",
       type: "success"
     });
   };
@@ -114,10 +114,10 @@ export const ProjectTemplateEnvironmentsForm = ({
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <Card>
         <CardHeader>
-          <CardTitle>Project Environments</CardTitle>
+          <CardTitle>项目环境</CardTitle>
           {!isInfisicalTemplate && (
             <CardDescription>
-              Add, rename, remove and reorder environments for this project template.
+              添加、重命名、移除和重新排序此项目模板的环境。
             </CardDescription>
           )}
           {!isInfisicalTemplate && (
@@ -130,7 +130,7 @@ export const ProjectTemplateEnvironmentsForm = ({
                   {(isAllowed) => (
                     <Button type="submit" variant="outline" isDisabled={!isAllowed}>
                       <Save className="size-4" />
-                      Save Changes
+                      保存更改
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -151,7 +151,7 @@ export const ProjectTemplateEnvironmentsForm = ({
                     isDisabled={!isAllowed || isEnvironmentLimitExceeded}
                   >
                     <Plus className="size-4" />
-                    Add Environment
+                    添加环境
                   </Button>
                 )}
               </OrgPermissionCan>
@@ -166,8 +166,8 @@ export const ProjectTemplateEnvironmentsForm = ({
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Slug</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>标识</TableHead>
                   {!isInfisicalTemplate && <TableHead className="h-12 w-44 px-5" />}
                 </TableRow>
               </TableHeader>
@@ -265,7 +265,7 @@ export const ProjectTemplateEnvironmentsForm = ({
                                 onClick={() => move(pos, pos - 1)}
                                 variant="ghost-muted"
                                 size="xs"
-                                aria-label="Move environment up"
+                                aria-label="上移环境"
                                 isDisabled={pos === 0 || !isAllowed}
                               >
                                 <ChevronUp className="size-4" />
@@ -286,7 +286,7 @@ export const ProjectTemplateEnvironmentsForm = ({
                                 onClick={() => move(pos, pos + 1)}
                                 variant="ghost-muted"
                                 size="xs"
-                                aria-label="Move environment down"
+                                aria-label="下移环境"
                                 isDisabled={pos === environments.length - 1 || !isAllowed}
                               >
                                 <ChevronDown className="size-4" />
@@ -303,7 +303,7 @@ export const ProjectTemplateEnvironmentsForm = ({
                                 onClick={() => remove(pos)}
                                 variant="ghost-muted"
                                 size="xs"
-                                aria-label="Remove environment"
+                                aria-label="移除环境"
                                 isDisabled={!isAllowed}
                               >
                                 <Trash2 className="size-4" />
@@ -320,7 +320,7 @@ export const ProjectTemplateEnvironmentsForm = ({
           ) : (
             <Empty className="border border-dashed">
               <EmptyHeader>
-                <EmptyTitle>No environments added to this template</EmptyTitle>
+                <EmptyTitle>未向此模板添加任何环境</EmptyTitle>
               </EmptyHeader>
             </Empty>
           )}

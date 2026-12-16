@@ -56,13 +56,13 @@ export const TeamCitySyncFields = () => {
               id="secret-sync-team-city-project-label"
               htmlFor="secret-sync-team-city-project"
             >
-              Project
+              项目
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the project exists in the connection&apos;s TeamCity instance URL.
+                  请确保该项目存在于连接的 TeamCity 实例 URL 中。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -80,7 +80,7 @@ export const TeamCitySyncFields = () => {
                   setValue("destinationConfig.buildConfig", "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -101,14 +101,13 @@ export const TeamCitySyncFields = () => {
               id="secret-sync-team-city-build-config-label"
               htmlFor="secret-sync-team-city-build-config"
             >
-              Build Configuration (Optional)
+              构建配置（可选）
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the configuration exists in the selected project and that your Access Token
-                  has the &quot;View build configuration settings&quot; permission.
+                  请确保所选项目中存在该配置，且您的访问令牌具有 "View build configuration settings" 权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -131,14 +130,14 @@ export const TeamCitySyncFields = () => {
                 }}
                 onClear={() => onChange("")}
                 options={buildTypes}
-                placeholder="Select a build configuration..."
+                placeholder="选择构建配置..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
                 modal
               />
               <FieldDescription id="secret-sync-team-city-build-config-description">
-                Not selecting a Build Configuration will sync your secrets to the entire project.
+                如果不选择构建配置，您的密钥将同步至整个项目。
               </FieldDescription>
               <FieldError id="secret-sync-team-city-build-config-error" errors={[error]} />
             </FieldContent>

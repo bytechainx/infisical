@@ -55,48 +55,48 @@ export const KmipCertificateDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>KMIP client certificate</DialogTitle>
+          <DialogTitle>KMIP 客户端证书</DialogTitle>
           {privateKey && (
             <DialogDescription>
-              The private key is shown once. Save it before you close.
+              私钥仅显示一次。关闭前请务必保存。
             </DialogDescription>
           )}
         </DialogHeader>
         <Stack gap={16}>
           <CodeBlock
-            label="Serial number"
+            label="序列号"
             code={certificate.serialNumber}
             copyLabel="Copy serial number"
           />
           <CodeBlock
-            label="Certificate body"
+            label="证书正文"
             code={certificate.certificate}
             copyLabel="Copy certificate body"
             actions={
               <DownloadButton
                 value={certificate.certificate}
                 filename="cert.pem"
-                label="Download certificate body"
+                label="下载证书正文"
               />
             }
           />
           {certificate.certificateChain && (
             <CodeBlock
-              label="Certificate chain"
+              label="证书链"
               code={certificate.certificateChain}
               copyLabel="Copy certificate chain"
               actions={
                 <DownloadButton
                   value={certificate.certificateChain}
                   filename="chain.pem"
-                  label="Download certificate chain"
+                  label="下载证书链"
                 />
               }
             />
           )}
           {privateKey && (
             <CodeBlock
-              label="Private key"
+              label="私钥"
               copyValue={privateKey}
               copyLabel="Copy private key"
               actions={
@@ -109,12 +109,12 @@ export const KmipCertificateDialog = ({
                     aria-pressed={revealed}
                     onClick={() => setRevealed((current) => !current)}
                   >
-                    {revealed ? "Hide private key" : "Reveal private key"}
+                    {revealed ? "隐藏私钥" : "显示私钥"}
                   </Button>
                   <DownloadButton
                     value={privateKey}
                     filename="private_key.txt"
-                    label="Download private key"
+                    label="下载私钥"
                   />
                 </Inline>
               }
@@ -125,7 +125,7 @@ export const KmipCertificateDialog = ({
         </Stack>
         <DialogFooter>
           <Button variant="primary" onClick={onClose}>
-            Done
+            完成
           </Button>
         </DialogFooter>
       </DialogContent>

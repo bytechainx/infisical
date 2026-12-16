@@ -64,8 +64,8 @@ export const EditSecretScanningDataSourceSheet = ({ isOpen, onOpenChange, dataSo
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your changes to this data source will be lost."
+        title="放弃更改？"
+        description="您对此数据源的更改将丢失。"
       />
     </>
   );

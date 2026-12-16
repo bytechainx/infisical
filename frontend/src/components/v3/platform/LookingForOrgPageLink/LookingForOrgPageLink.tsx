@@ -13,11 +13,11 @@ const ORG_PAGE_CONFIG = {
   },
   accessControl: {
     to: "/organizations/$orgId/access-management",
-    label: "access control"
+    label: "访问控制"
   },
   auditLogs: {
     to: "/organizations/$orgId/audit-logs",
-    label: "audit logs"
+    label: "审计日志"
   }
 } as const;
 

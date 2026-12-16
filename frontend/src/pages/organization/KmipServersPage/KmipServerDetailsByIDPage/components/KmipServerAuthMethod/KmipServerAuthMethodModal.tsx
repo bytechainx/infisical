@@ -29,8 +29,8 @@ import { useUpdateKmipServer } from "@app/hooks/api/kmipServers";
 import { TKmipServerAuthMethodView } from "@app/hooks/api/kmipServers/types";
 
 const METHOD_OPTIONS: { value: SettableMethod; label: string }[] = [
-  { value: "token", label: "Token Auth" },
-  { value: "aws", label: "AWS Auth" }
+  { value: "token", label: "令牌认证" },
+  { value: "aws", label: "AWS 认证" }
 ];
 
 const schema = z
@@ -38,8 +38,8 @@ const schema = z
     method: z.enum(["aws", "token"]),
     allowedPrincipalArns: z
       .string()
-      .max(4096, "Allowed principal ARNs must be at most 4096 characters"),
-    allowedAccountIds: z.string().max(2048, "Allowed account IDs must be at most 2048 characters")
+      .max(4096, "允许的主体 ARN 最多只能包含 4096 个字符"),
+    allowedAccountIds: z.string().max(2048, "允许的账户 ID 最多只能包含 2048 个字符")
   })
   .superRefine((data, ctx) => {
     if (data.method === "aws") {
@@ -110,7 +110,7 @@ export const KmipServerAuthMethodModal = ({
       } else {
         await updateKmipServer({ kmipServerId, authMethod: { method: "token" } });
       }
-      createNotification({ type: "success", text: "Auth method updated" });
+      createNotification({ type: "success", text: "身份验证方式已更新" });
       onOpenChange(false);
     } catch {
       // MutationCache.onError already surfaces the API error.
@@ -121,9 +121,9 @@ export const KmipServerAuthMethodModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Auth Method</DialogTitle>
+          <DialogTitle>编辑身份验证方式</DialogTitle>
           <DialogDescription>
-            Switch the KMIP server&apos;s auth method or update the current method&apos;s config.
+            切换 KMIP 服务器的认证方式或更新当前方式的配置。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -132,7 +132,7 @@ export const KmipServerAuthMethodModal = ({
             name="method"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="kmip-server-auth-method">Method</FieldLabel>
+                <FieldLabel htmlFor="kmip-server-auth-method">方式</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger
                     id="kmip-server-auth-method"
@@ -162,7 +162,7 @@ export const KmipServerAuthMethodModal = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor="kmip-server-allowed-principal-arns">
-                      Allowed Principal ARNs
+                      允许的主体 ARN
                     </FieldLabel>
                     <Input
                       {...field}
@@ -171,8 +171,7 @@ export const KmipServerAuthMethodModal = ({
                       placeholder="arn:aws:iam::123456789012:role/MyRoleName, arn:aws:iam::123456789012:user/MyUserName"
                     />
                     <FieldDescription>
-                      Comma-separated. Set at least one of allowed principal ARNs or allowed account
-                      IDs.
+                      以英文逗号分隔。请至少设置允许的主体 ARN 或允许的账户 ID 之一。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -184,7 +183,7 @@ export const KmipServerAuthMethodModal = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor="kmip-server-allowed-account-ids">
-                      Allowed Account IDs
+                      允许的账户 ID
                     </FieldLabel>
                     <Input
                       {...field}
@@ -202,7 +201,7 @@ export const KmipServerAuthMethodModal = ({
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="ghost">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -211,7 +210,7 @@ export const KmipServerAuthMethodModal = ({
               isPending={isSubmitting || isPending}
               isDisabled={isSubmitting || isPending || !isDirty}
             >
-              Update Auth Method
+              更新认证方式
             </Button>
           </DialogFooter>
         </form>

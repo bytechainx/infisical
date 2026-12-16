@@ -24,14 +24,14 @@ const mongoDbConnectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "mongodb.example.com",
     layout: "half"
   },
   {
     name: "inputs.port",
     type: "number",
-    label: "Port",
+    label: "端口",
     placeholder: "27017",
     isOptional: true,
     layout: "half"
@@ -39,19 +39,19 @@ const mongoDbConnectionFields = [
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "admin",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
-  { name: "inputs.database", type: "text", label: "Database", placeholder: "admin" },
+  { name: "inputs.database", type: "text", label: "数据库", placeholder: "admin" },
   {
     name: "inputs.ca",
     type: "secret",
@@ -65,7 +65,7 @@ const usernameTemplateField = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
   }
 ] satisfies readonly TDynamicSecretProviderField<TMongoDbCreateValues | TMongoDbEditValues>[];
@@ -91,8 +91,8 @@ const MongoDbFields = () => {
         id="mongodb-roles"
         presentation="panel"
         surface
-        title="Roles"
-        description="A role may be custom or built in: atlasAdmin, backup, clusterMonitor, dbAdmin, dbAdminAnyDatabase, enableSharding, read, readAnyDatabase, readWrite, or readWriteAnyDatabase."
+        title="角色"
+        description="角色可以是自定义或内置角色：atlasAdmin、backup、clusterMonitor、dbAdmin、dbAdminAnyDatabase、enableSharding、read、readAnyDatabase、readWrite 或 readWriteAnyDatabase。"
       >
         <div className="flex flex-col gap-3">
           {roles.fields.map(({ id }, index) => (
@@ -108,7 +108,7 @@ const MongoDbFields = () => {
 
                   return (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor={`mongodb-role-${index}`}>Role</FieldLabel>
+                      <FieldLabel htmlFor={`mongodb-role-${index}`}>角色</FieldLabel>
                       <Input
                         {...field}
                         id={`mongodb-role-${index}`}
@@ -127,7 +127,7 @@ const MongoDbFields = () => {
                 <IconButton
                   type="button"
                   variant="outline"
-                  aria-label={`Remove role ${index + 1}`}
+                  aria-label={`移除角色 ${index + 1}`}
                   onClick={() => {
                     const currentRoles = getValues("inputs.roles");
                     if (currentRoles && currentRoles.length > 1) {
@@ -149,12 +149,12 @@ const MongoDbFields = () => {
             onClick={() => roles.append({ roleName: "" })}
           >
             <PlusIcon />
-            Add Role
+            添加角色
           </Button>
         </div>
       </DynamicSecretProviderGroup>
 
-      <DynamicSecretProviderGroup id="mongodb-advanced" presentation="collapse" title="Advanced">
+      <DynamicSecretProviderGroup id="mongodb-advanced" presentation="collapse" title="高级">
         <DynamicSecretProviderFields fields={usernameTemplateField} />
       </DynamicSecretProviderGroup>
     </>

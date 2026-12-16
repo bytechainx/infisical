@@ -95,13 +95,13 @@ const DefaultSecretSyncSourceFields = () => {
         name="environment"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Environment</FieldLabel>
+            <FieldLabel>环境</FieldLabel>
             <FieldContent>
               <Combobox
                 value={value}
                 onValueChange={onChange}
                 options={currentProject.environments}
-                placeholder="Select environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) => option?.name}
                 getOptionValue={(option) => option?.id}
                 isError={Boolean(error)}
@@ -118,7 +118,7 @@ const DefaultSecretSyncSourceFields = () => {
         name="secretPath"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Secret Path</FieldLabel>
+            <FieldLabel>密钥路径</FieldLabel>
             <FieldContent>
               <SecretPathInput
                 environment={selectedEnvironment?.slug}
@@ -139,19 +139,16 @@ const DefaultSecretSyncSourceFields = () => {
             <Field orientation="horizontal">
               {supportsFolderStructure ? (
                 <FieldContent>
-                  <Label htmlFor="includeAllSubFolders">Include nested folders</Label>
+                  <Label htmlFor="includeAllSubFolders">包含嵌套文件夹</Label>
                   <FieldDescription>
-                    When enabled, every folder under <Code>{selectedSecretPath || "/"}</Code> is
-                    included, however deep. How folders map to the destination is chosen in the next
-                    step. Turn off to sync only the secrets directly at this path.
+                    启用后，以下路径下的每个文件夹： <Code>{selectedSecretPath || "/"}</Code> 都会被包含，无论层级有多深。文件夹如何映射到目标将在下一步中选择。关闭此选项则仅同步直接位于此路径下的密钥。
                   </FieldDescription>
                 </FieldContent>
               ) : (
                 <FieldContent>
-                  <Label htmlFor="includeAllSubFolders">Include secrets from all subfolders</Label>
+                  <Label htmlFor="includeAllSubFolders">包含所有子文件夹中的密钥</Label>
                   <FieldDescription>
-                    Also sync secrets from every folder beneath this path, however deep. Secret
-                    names must be unique across all of them.
+                    同时同步此路径下所有深度的每个文件夹中的密钥。所有文件夹中的密钥名称必须唯一。
                   </FieldDescription>
                 </FieldContent>
               )}
@@ -182,10 +179,9 @@ const DefaultSecretSyncSourceFields = () => {
             {Boolean(value) && syncOption?.canImportSecrets && (
               <Alert variant="warning">
                 <Info />
-                <AlertTitle>Initial sync is set to overwrite the destination</AlertTitle>
+                <AlertTitle>初始同步已设置为覆盖目标</AlertTitle>
                 <AlertDescription>
-                  A sync that includes subfolders cannot import secrets from the destination into
-                  Infisical, because there is no single folder to import them into.
+                  包含子文件夹的同步无法将密钥从目标导入 Infisical，因为没有单一的目标文件夹可供导入。
                 </AlertDescription>
               </Alert>
             )}
@@ -201,14 +197,14 @@ const DefaultSecretSyncSourceFields = () => {
               <div className="flex items-center gap-2">
                 <Spinner size="xs" />
                 <p className="text-xs text-label">
-                  Checking for naming conflicts across folders...
+                  正在检查跨文件夹的命名冲突...
                 </p>
               </div>
             )}
             {!isChecking && conflicts.length > 0 && !supportsFolderStructure && (
               <SecretSyncRecursiveConflictsAlert
                 conflicts={conflicts}
-                description="This destination stores secrets in a single flat list, so each name can be used only once. Rename or move one secret in each pair, or point the sync at a narrower secret path."
+                description="此目标以单一扁平列表存储密钥，因此每个名称只能使用一次。请重命名或移动每对重复项中的一个密钥，或将同步指向更具体的密钥路径。"
               />
             )}
           </Field>

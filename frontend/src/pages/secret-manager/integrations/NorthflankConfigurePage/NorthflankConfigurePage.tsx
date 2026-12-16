@@ -111,14 +111,14 @@ export const NorthflankConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetAppId ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Northflank Integration" />
+      <PageTitle title="配置 Northflank 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Northflank Integration</CardTitle>
+          <CardTitle>Northflank 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="NorthflankConfigurePage-field-1">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="NorthflankConfigurePage-field-1">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -143,17 +143,17 @@ export const NorthflankConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="NorthflankConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="NorthflankConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="NorthflankConfigurePage-field-2"
               aria-describedby="NorthflankConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="NorthflankConfigurePage-field-3">Northflank Project</FieldLabel>
+            <FieldLabel htmlFor="NorthflankConfigurePage-field-3">Northflank 项目</FieldLabel>
             <Select
               value={targetAppId}
               onValueChange={(val) => setTargetAppId(val)}
@@ -178,7 +178,7 @@ export const NorthflankConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -186,7 +186,7 @@ export const NorthflankConfigurePage = () => {
           </Field>
           {targetSecretGroupId !== "" && integrationAuthSecretGroups && (
             <Field>
-              <FieldLabel htmlFor="NorthflankConfigurePage-field-4">Secret Group</FieldLabel>
+              <FieldLabel htmlFor="NorthflankConfigurePage-field-4">密钥组</FieldLabel>
               <Select
                 value={targetSecretGroupId}
                 onValueChange={(val) => setTargetSecretGroupId(val)}
@@ -211,7 +211,7 @@ export const NorthflankConfigurePage = () => {
                     ))
                   ) : (
                     <SelectItem value="none" key="target-secret-group-none">
-                      No secret groups found
+                      未找到密钥组
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -228,14 +228,14 @@ export const NorthflankConfigurePage = () => {
             }
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Northflank Integration" />
+      <PageTitle title="配置 Northflank 集成" />
       <div />
     </>
   );

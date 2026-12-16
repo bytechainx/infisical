@@ -69,12 +69,12 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>Certificate profile details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>证书配置文件详情</CardDescription>
         <CardAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton variant="ghost" size="xs" aria-label="Profile options">
+              <IconButton variant="ghost" size="xs" aria-label="配置文件选项">
                 <EllipsisIcon />
               </IconButton>
             </DropdownMenuTrigger>
@@ -86,7 +86,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
                 {(canEdit) => (
                   <DropdownMenuItem isDisabled={!canEdit} onClick={onEdit}>
                     <PencilIcon />
-                    Edit Profile
+                    编辑配置文件
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -97,7 +97,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
                 {(canDelete) => (
                   <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={onDelete}>
                     <Trash2Icon />
-                    Delete Profile
+                    删除配置文件
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -108,12 +108,12 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{profile.slug}</DetailValue>
           </Detail>
 
           <Detail>
-            <DetailLabel>Profile ID</DetailLabel>
+            <DetailLabel>配置文件 ID</DetailLabel>
             <DetailValue className="flex items-center gap-x-1">
               <span className="break-all">{profile.id}</span>
               <Tooltip>
@@ -121,7 +121,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
                   <IconButton
                     variant="ghost"
                     size="xs"
-                    aria-label="Copy profile ID"
+                    aria-label="复制配置文件 ID"
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(profile.id))) return;
                       setCopyTextId("Copied");
@@ -130,21 +130,21 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>{isCopyingId ? "Copied" : "Copy ID to clipboard"}</TooltipContent>
+                <TooltipContent>{isCopyingId ? "已复制" : "复制 ID 到剪贴板"}</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
 
           {profile.description && (
             <Detail>
-              <DetailLabel>Description</DetailLabel>
+              <DetailLabel>描述</DetailLabel>
               <DetailValue>{profile.description}</DetailValue>
             </Detail>
           )}
 
           {profile.createdAt && (
             <Detail>
-              <DetailLabel>Created</DetailLabel>
+              <DetailLabel>已创建</DetailLabel>
               <DetailValue>
                 {format(new Date(profile.createdAt), "MMM d, yyyy 'at' h:mm a")}
               </DetailValue>
@@ -153,7 +153,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
 
           {profile.updatedAt && (
             <Detail>
-              <DetailLabel>Last Updated</DetailLabel>
+              <DetailLabel>最后更新</DetailLabel>
               <DetailValue>
                 {format(new Date(profile.updatedAt), "MMM d, yyyy 'at' h:mm a")}
               </DetailValue>
@@ -162,22 +162,22 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
         </DetailGroup>
 
         <div className="mt-6 border-t border-border pt-6">
-          <h3 className="mb-4 text-base font-normal text-foreground">Issuer</h3>
+          <h3 className="mb-4 text-base font-normal text-foreground">颁发者</h3>
           <DetailGroup>
             {isSelfSigned ? (
               <Detail>
-                <DetailLabel>Source</DetailLabel>
+                <DetailLabel>来源</DetailLabel>
                 <DetailValue>
-                  <Badge variant="neutral">Self-Signed</Badge>
+                  <Badge variant="neutral">自签名</Badge>
                 </DetailValue>
               </Detail>
             ) : (
               <>
                 <Detail>
-                  <DetailLabel>Source</DetailLabel>
+                  <DetailLabel>来源</DetailLabel>
                   <DetailValue>
                     <Badge variant="neutral">
-                      {profile.certificateAuthority?.isExternal ? "External CA" : "Internal CA"}
+                      {profile.certificateAuthority?.isExternal ? "外部 CA" : "内部 CA"}
                     </Badge>
                   </DetailValue>
                 </Detail>
@@ -185,7 +185,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
                 {profile.certificateAuthority?.isExternal &&
                   profile.certificateAuthority.externalType && (
                     <Detail>
-                      <DetailLabel>External Type</DetailLabel>
+                      <DetailLabel>外部类型</DetailLabel>
                       <DetailValue>
                         <Badge variant="info">
                           {EXTERNAL_CA_TYPE_NAME_MAP[profile.certificateAuthority.externalType] ||
@@ -196,7 +196,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
                   )}
 
                 <Detail className="min-w-0">
-                  <DetailLabel>Certificate Authority</DetailLabel>
+                  <DetailLabel>证书颁发机构</DetailLabel>
                   <DetailValue className="min-w-0">
                     {isInternalCa && profile.caId ? (
                       <Link
@@ -234,10 +234,10 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
         </div>
 
         <div className="mt-6 border-t border-border pt-6">
-          <h3 className="mb-4 text-base font-normal text-foreground">Certificate Policy</h3>
+          <h3 className="mb-4 text-base font-normal text-foreground">证书策略</h3>
           <DetailGroup>
             <Detail className="min-w-0">
-              <DetailLabel>Policy</DetailLabel>
+              <DetailLabel>策略</DetailLabel>
               <DetailValue className="min-w-0">
                 <Link
                   to="/organizations/$orgId/cert-manager/certificate-policies/$policyId"
@@ -263,7 +263,7 @@ export const ProfileOverviewSection = ({ profile, onEdit, onDelete, backContext 
 
             {profile.certificatePolicy?.description && (
               <Detail>
-                <DetailLabel>Description</DetailLabel>
+                <DetailLabel>描述</DetailLabel>
                 <DetailValue>{profile.certificatePolicy.description}</DetailValue>
               </Detail>
             )}

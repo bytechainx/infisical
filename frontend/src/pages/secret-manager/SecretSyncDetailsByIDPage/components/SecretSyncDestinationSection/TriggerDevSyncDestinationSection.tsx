@@ -34,11 +34,11 @@ export const TriggerDevSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{projectRef}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue className="capitalize">{environmentLabel}</DetailValue>
       </Detail>
     </>

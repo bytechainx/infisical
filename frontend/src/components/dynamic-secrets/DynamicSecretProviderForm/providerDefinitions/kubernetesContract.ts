@@ -57,7 +57,7 @@ export const kubernetesCreateInputsSchema = z
         .min(1)
         .refine(
           (value) => !value.includes(","),
-          "Namespace must be a single value, not a comma-separated list"
+          "命名空间必须是单个值，而不能是以逗号分隔的列表"
         ),
       gatewayId: z.string().optional(),
       gatewayPoolId: z.string().optional(),
@@ -78,7 +78,7 @@ export const kubernetesCreateInputsSchema = z
         .refine((value) => {
           const namespaces = value.split(",").map((namespace) => namespace.trim());
           return namespaces.length > 0 && namespaces.every((namespace) => namespace.length > 0);
-        }, "Must be a valid comma-separated list of namespace values"),
+        }, "必须是有效的以逗号分隔的命名空间值列表"),
       gatewayId: z.string().optional(),
       gatewayPoolId: z.string().optional(),
       audiences: z.array(z.string().trim().min(1)),
@@ -135,7 +135,7 @@ export const kubernetesEditInputsSchema = z
         .min(1)
         .refine(
           (value) => !value.includes(","),
-          "Namespace must be a single value, not a comma-separated list"
+          "命名空间必须是单个值，而不能是以逗号分隔的列表"
         ),
       gatewayId: z.string().optional().nullable(),
       gatewayPoolId: z.string().optional().nullable(),
@@ -156,7 +156,7 @@ export const kubernetesEditInputsSchema = z
         .refine((value) => {
           const namespaces = value.split(",").map((namespace) => namespace.trim());
           return namespaces.length > 0 && namespaces.every((namespace) => namespace.length > 0);
-        }, "Must be a valid comma-separated list of namespace values"),
+        }, "必须是有效的以逗号分隔的命名空间值列表"),
       gatewayId: z.string().optional().nullable(),
       gatewayPoolId: z.string().optional().nullable(),
       audiences: z.array(z.string().trim().min(1)),

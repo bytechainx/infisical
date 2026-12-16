@@ -122,7 +122,7 @@ const EditForm = ({
         setErrors((current) => ({ ...current, [field]: message }));
         return;
       }
-      toast({ tone: "bad", title: "Could not update the HSM connector", description: message });
+      toast({ tone: "bad", title: "无法更新 HSM 连接器", description: message });
     }
   };
 
@@ -131,9 +131,9 @@ const EditForm = ({
       <Sheet open onOpenChange={(next) => !next && requestDiscard()}>
         <SheetContent pending={pending}>
           <SheetHeader>
-            <SheetTitle>Edit HSM connector</SheetTitle>
+            <SheetTitle>编辑 HSM 连接器</SheetTitle>
             <SheetDescription>
-              Changing the gateway, slot or PIN runs a verify against your HSM before saving.
+              更改网关、插槽或 PIN 码时，将在保存前对您的 HSM 执行验证。
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
@@ -147,8 +147,8 @@ const EditForm = ({
             >
               <Stack gap={16}>
                 <Field
-                  label="Name"
-                  description="Lowercase letters, numbers and dashes."
+                  label="名称"
+                  description="小写字母、数字和短横线。"
                   error={errors.name}
                 >
                   <Input
@@ -158,7 +158,7 @@ const EditForm = ({
                     onChange={(event) => set("name")(event.target.value)}
                   />
                 </Field>
-                <Field label="Description" optional error={errors.description}>
+                <Field label="描述" optional error={errors.description}>
                   <Textarea
                     rows={2}
                     value={draft.description}
@@ -167,8 +167,8 @@ const EditForm = ({
                   />
                 </Field>
                 <Field
-                  label="Gateway"
-                  description="The gateway or gateway pool that reaches the HSM over PKCS#11."
+                  label="网关"
+                  description="通过 PKCS#11 访问 HSM 的网关或网关池。"
                   error={errors.route}
                 >
                   <HsmRoutePicker
@@ -178,7 +178,7 @@ const EditForm = ({
                     onChange={set("route")}
                   />
                 </Field>
-                <Field label="Slot label" error={errors.slotLabel}>
+                <Field label="插槽标签" error={errors.slotLabel}>
                   <Input
                     mono
                     value={draft.slotLabel}
@@ -188,9 +188,9 @@ const EditForm = ({
                   />
                 </Field>
                 <Field
-                  label="Key label prefix"
+                  label="密钥标签前缀"
                   optional
-                  description="Added to the label of every key Infisical creates on this HSM."
+                  description="添加到 Infisical 在此 HSM 上创建的每个密钥标签中。"
                   error={errors.keyNamePrefix}
                 >
                   <Input
@@ -206,8 +206,8 @@ const EditForm = ({
                   optional={!routingChanged}
                   description={
                     routingChanged
-                      ? "Required because the gateway changed. Re-enter the PIN so Infisical can verify it on the new route."
-                      : "Leave blank to keep the current PIN, or enter a new one to rotate it."
+                      ? "由于网关已更改，此项为必填。请重新输入 PIN，以便 Infisical 在新路由上进行验证。"
+                      : "留空以保留当前 PIN，或输入新值进行轮换。"
                   }
                   error={errors.pin}
                 >
@@ -223,21 +223,21 @@ const EditForm = ({
           </SheetBody>
           <SheetFooter>
             <Button variant="accent" type="submit" form={formId} loading={pending}>
-              Save changes
+              保存更改
             </Button>
             <Button
               variant="outline"
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the save to finish" : undefined}
             >
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to this HSM connector will be lost."
+        description="您对此 HSM 连接器的更改将会丢失。"
       />
     </>
   );

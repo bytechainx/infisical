@@ -142,10 +142,10 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
       }}
       title={
         certificateCap === 1
-          ? "Select a Certificate Order to Sync"
-          : "Select Certificate Orders to Sync"
+          ? "选择要同步的证书订单"
+          : "选择要同步的证书订单"
       }
-      subtitle="Selecting a certificate selects its order, so the sync follows every renewal of it."
+      subtitle="选择证书即会选中其证书订单，因此同步操作会跟踪该证书的每次续期。"
       saveButtonText="Update Selection"
     />
   );
@@ -157,8 +157,7 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
           <FilterIcon />
         </EmptyMedia>
         <EmptyDescription>
-          This sync is not attached to an application, so its certificates cannot be changed. Create
-          a sync inside an application to select certificates by filter.
+          此同步未关联到应用，因此无法更改其证书。请在应用内创建同步以按过滤条件选择证书。
         </EmptyDescription>
       </Empty>
     );
@@ -172,9 +171,9 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
 
     return (
       <div className="flex flex-col">
-        <p className="text-sm font-medium text-foreground">Certificate Order</p>
+        <p className="text-sm font-medium text-foreground">证书订单</p>
         <p className="mt-0.5 text-xs text-muted">
-          This destination holds one certificate order, which stays synced through every renewal.
+          此目标仅容纳一个证书订单，并在每次续订时保持同步。
         </p>
         <div className="mt-3 flex items-center gap-3">
           {selectedOrderId ? (
@@ -195,14 +194,14 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
                 className="h-9"
                 onClick={() => setIsPickerOpen(true)}
               >
-                Change
+                更改
               </Button>
               <IconButton
                 type="button"
                 size="xs"
                 variant="ghost"
                 className="hover:text-danger"
-                aria-label="Remove certificate order"
+                aria-label="移除证书订单"
                 onClick={() => setValue("filters", null, { shouldDirty: true })}
               >
                 <TrashIcon className="size-4" />
@@ -210,7 +209,7 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
             </>
           ) : (
             <>
-              <p className="flex-1 text-sm text-muted">No certificate order selected.</p>
+              <p className="flex-1 text-sm text-muted">未选择证书订单。</p>
               <Button
                 type="button"
                 size="sm"
@@ -218,7 +217,7 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
                 className="h-9"
                 onClick={() => setIsPickerOpen(true)}
               >
-                Select Certificate Order
+                选择证书订单
               </Button>
             </>
           )}
@@ -237,7 +236,7 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
       onClick={reloadPreview}
     >
       <RefreshCwIcon className="size-3" />
-      Reload Preview
+      重新加载预览
       {isStale && <TriangleAlertIcon className="size-3" />}
     </Button>
   );
@@ -245,11 +244,11 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
   return (
     <div className="flex flex-col">
       <div>
-        <p className="text-sm font-medium text-foreground">Filters</p>
+        <p className="text-sm font-medium text-foreground">筛选条件</p>
         <p className="mt-0.5 text-xs text-muted">
           {certificateCap === undefined
-            ? "A certificate is synced only when it matches every filter below."
-            : `This destination holds up to ${certificateCap} certificates, so it only accepts a certificate order filter.`}
+            ? "仅当证书匹配以下所有筛选条件时才会同步。"
+            : `此目标最多支持 ${certificateCap} 个证书，因此仅接受证书订单筛选器。`}
         </p>
       </div>
 
@@ -257,11 +256,11 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
         <Alert variant="warning" className="mt-3">
           <AlertTitle>
             {growableFilterKinds.length === 1
-              ? `Remove the ${growableFilterKinds[0]} filter`
-              : "Remove the filters below"}
+              ? `移除 ${growableFilterKinds[0]} 筛选器`
+              : "移除下方筛选条件"}
           </AlertTitle>
           <AlertDescription>
-            {`This destination holds up to ${certificateCap} certificates, so it only accepts a certificate order filter.`}
+            {`此目标最多支持 ${certificateCap} 个证书，因此仅接受证书订单筛选器。`}
           </AlertDescription>
         </Alert>
       )}
@@ -278,7 +277,7 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
             <FilterIcon />
           </EmptyMedia>
           <EmptyDescription>
-            Add a filter to choose which certificates this sync holds.
+            添加筛选条件以选择此同步包含的证书。
           </EmptyDescription>
         </Empty>
       )}
@@ -294,11 +293,11 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
         <>
           <div className="mt-8 flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-foreground">Matched Certificates</p>
+              <p className="text-sm font-medium text-foreground">匹配的证书</p>
               <p className="mt-0.5 text-xs text-muted">
                 {preview
-                  ? `${matchedCount} certificate${matchedCount === 1 ? " matches" : "s match"} these filters.`
-                  : "Loading the certificates these filters match."}
+                  ? `${matchedCount} 个证书${matchedCount === 1 ? " matches" : "s match"}符合这些筛选条件。`
+                  : "正在加载与这些筛选条件匹配的证书。"}
               </p>
             </div>
             {isStale ? (
@@ -308,8 +307,8 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
                 </TooltipTrigger>
                 <TooltipContent>
                   {isUnfinished
-                    ? "A filter is unfinished. Complete it, then reload the preview."
-                    : "Filters changed. Reload the preview to see what they match now."}
+                    ? "存在未完成的筛选条件。请补充完整后重新加载预览。"
+                    : "筛选条件已更改。请重新加载预览以查看当前匹配结果。"}
                 </TooltipContent>
               </Tooltip>
             ) : (
@@ -321,8 +320,8 @@ export const PkiSyncCertificatesFields = ({ applicationId, pkiSyncId }: Props) =
             <PkiSyncMatchedCertificatesTable
               rows={matchedRows}
               isLoading={isPreviewing}
-              emptyTitle="No certificates match"
-              emptyDescription="Nothing in this application matches these filters yet."
+              emptyTitle="没有匹配的证书"
+              emptyDescription="此应用中尚无匹配这些筛选条件的内容。"
             />
             {matchedCount > MATCHED_PAGE_SIZE && (
               <Pagination

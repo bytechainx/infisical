@@ -82,8 +82,8 @@ export const ProjectIdentityDetailsSection = ({
     <>
       <Card className="w-full @4xl:max-w-[24rem] @4xl:shrink-0">
         <CardHeader className="border-b">
-          <CardTitle>Details</CardTitle>
-          <CardDescription>Machine identity details</CardDescription>
+          <CardTitle>详情</CardTitle>
+          <CardDescription>机器身份详情</CardDescription>
           {!isOrgIdentity && (
             <CardAction>
               <ProjectPermissionCan
@@ -94,7 +94,7 @@ export const ProjectIdentityDetailsSection = ({
               >
                 {(isAllowed) => (
                   <IconButton
-                    aria-label="Edit machine identity"
+                    aria-label="编辑机器身份"
                     isDisabled={!isAllowed}
                     onClick={() => {
                       handlePopUpOpen("editIdentity");
@@ -112,7 +112,7 @@ export const ProjectIdentityDetailsSection = ({
         <CardContent>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>{identity.name}</DetailValue>
             </Detail>
             <Detail>
@@ -122,7 +122,7 @@ export const ProjectIdentityDetailsSection = ({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      aria-label="Copy machine identity ID"
+                      aria-label="复制机器身份 ID"
                       onClick={async () => {
                         if (!(await copyToClipboardOrNotify(identity.id))) return;
                         setCopyTextId("Copied");
@@ -134,18 +134,18 @@ export const ProjectIdentityDetailsSection = ({
                     </IconButton>
                   </TooltipTrigger>
                   <TooltipContent>
-                    {isCopyingId ? "Machine identity ID copied" : "Copy machine identity ID"}
+                    {isCopyingId ? "已复制机器身份 ID" : "复制机器身份 ID"}
                   </TooltipContent>
                 </Tooltip>
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Managed by</DetailLabel>
+              <DetailLabel>管理者</DetailLabel>
               <DetailValue>
                 {isOrgIdentity ? (
                   <Badge variant={isSubOrgIdentity ? "sub-org" : "org"}>
                     {isSubOrgIdentity ? <SubOrgIcon /> : <OrgIcon />}
-                    {isSubOrgIdentity ? "Sub-" : ""}Organization
+                    {isSubOrgIdentity ? "子" : ""}组织
                   </Badge>
                 ) : (
                   <Badge
@@ -159,7 +159,7 @@ export const ProjectIdentityDetailsSection = ({
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Metadata</DetailLabel>
+              <DetailLabel>元数据</DetailLabel>
               <DetailValue className="flex flex-wrap gap-2">
                 {identity?.metadata?.length ? (
                   identity.metadata?.map((el) => (
@@ -178,13 +178,13 @@ export const ProjectIdentityDetailsSection = ({
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>{isOrgIdentity ? joinedLabel : "Created"}</DetailLabel>
+              <DetailLabel>{isOrgIdentity ? joinedLabel : "已创建"}</DetailLabel>
               <DetailValue>{format(membership.createdAt, "PPpp")}</DetailValue>
             </Detail>
             {!isOrgIdentity && (
               <>
                 <Detail>
-                  <DetailLabel>Last Login Method</DetailLabel>
+                  <DetailLabel>上次登录方式</DetailLabel>
                   <DetailValue>
                     {membership.lastLoginAuthMethod ? (
                       identityAuthToNameMap[membership.lastLoginAuthMethod]
@@ -194,7 +194,7 @@ export const ProjectIdentityDetailsSection = ({
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Last Logged In</DetailLabel>
+                  <DetailLabel>上次登录时间</DetailLabel>
                   <DetailValue>
                     {membership.lastLoginTime ? (
                       format(membership.lastLoginTime, "PPpp")
@@ -204,17 +204,17 @@ export const ProjectIdentityDetailsSection = ({
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Delete protection</DetailLabel>
+                  <DetailLabel>删除保护</DetailLabel>
                   <DetailValue>
                     {identity.hasDeleteProtection ? (
                       <Badge variant="success">
                         <CheckIcon />
-                        Enabled
+                        已启用
                       </Badge>
                     ) : (
                       <Badge variant="neutral">
                         <BanIcon />
-                        Disabled
+                        已禁用
                       </Badge>
                     )}
                   </DetailValue>
@@ -231,10 +231,10 @@ export const ProjectIdentityDetailsSection = ({
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>
-              Edit {isAgentVault || projectsHidden ? "Machine" : "Project"} Identity
+              编辑 {isAgentVault || projectsHidden ? "机器" : "项目"} 身份
             </DialogTitle>
             <DialogDescription>
-              Update the identity&apos;s name, delete protection, and metadata.
+              更新身份的名称、删除保护和元数据。
             </DialogDescription>
           </DialogHeader>
           <ProjectIdentityModal

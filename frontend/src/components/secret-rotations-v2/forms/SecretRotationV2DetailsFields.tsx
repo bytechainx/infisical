@@ -12,7 +12,7 @@ export const SecretRotationV2DetailsFields = () => {
       <Controller
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="secret-rotation-name">Name</FieldLabel>
+            <FieldLabel htmlFor="secret-rotation-name">名称</FieldLabel>
             <Input
               ref={ref}
               id="secret-rotation-name"
@@ -28,7 +28,7 @@ export const SecretRotationV2DetailsFields = () => {
             />
             <FieldFeedback
               id="secret-rotation-name-feedback"
-              description="Must be slug-friendly"
+              description="必须符合 slug 格式规范"
               error={error?.message}
             />
           </Field>
@@ -40,7 +40,7 @@ export const SecretRotationV2DetailsFields = () => {
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabel htmlFor="secret-rotation-description">
-              Description <span className="font-normal text-muted">(optional)</span>
+              描述 <span className="font-normal text-muted">（可选）</span>
             </FieldLabel>
             <TextArea
               ref={ref}
@@ -48,7 +48,7 @@ export const SecretRotationV2DetailsFields = () => {
               value={value ?? ""}
               onBlur={onBlur}
               onChange={onChange}
-              placeholder="Describe the purpose of this rotation..."
+              placeholder="描述此次轮换的目的..."
               className="resize-none"
               rows={4}
               aria-invalid={Boolean(error)}

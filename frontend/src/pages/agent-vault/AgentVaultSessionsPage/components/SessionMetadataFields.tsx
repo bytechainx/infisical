@@ -38,7 +38,7 @@ export const SessionMetadataFields = ({ idPrefix }: Props) => {
       onClick={() => append({ key: "", value: "" })}
     >
       <PlusIcon />
-      Add Metadata
+      添加元数据
     </Button>
   );
 
@@ -47,7 +47,7 @@ export const SessionMetadataFields = ({ idPrefix }: Props) => {
   return (
     <Field>
       <FieldLabel>
-        Metadata <span className="text-muted">(optional)</span>
+        元数据 <span className="text-muted">（可选）</span>
       </FieldLabel>
       <FieldContent>
         <div className="flex flex-col gap-2">
@@ -64,8 +64,8 @@ export const SessionMetadataFields = ({ idPrefix }: Props) => {
                     <Input
                       {...field}
                       id={`${idPrefix}-metadata-${index}-key`}
-                      aria-label={`Metadata key ${index + 1}`}
-                      placeholder="Key"
+                      aria-label={`元数据键 ${index + 1}`}
+                      placeholder="密钥"
                       isError={Boolean(fieldState.error)}
                     />
                     <FieldError>{fieldState.error?.message}</FieldError>
@@ -80,8 +80,8 @@ export const SessionMetadataFields = ({ idPrefix }: Props) => {
                     <Input
                       {...field}
                       id={`${idPrefix}-metadata-${index}-value`}
-                      aria-label={`Metadata value ${index + 1}`}
-                      placeholder="Value"
+                      aria-label={`元数据值 ${index + 1}`}
+                      placeholder="值"
                       isError={Boolean(fieldState.error)}
                     />
                     <FieldError>{fieldState.error?.message}</FieldError>
@@ -91,7 +91,7 @@ export const SessionMetadataFields = ({ idPrefix }: Props) => {
               <IconButton
                 type="button"
                 variant="ghost"
-                aria-label={`Remove metadata row ${index + 1}`}
+                aria-label={`移除元数据行 ${index + 1}`}
                 onClick={() => remove(index)}
               >
                 <Trash2Icon />

@@ -19,44 +19,44 @@ export const OrgSettingsSubmenuView = ({ onBack }: { onBack: () => void }) => {
 
   const items: OrgSettingsItem[] = [
     {
-      label: "General",
+      label: "常规",
       icon: Cog,
       pathSuffix: "settings",
       search: { selectedTab: "tab-org-general" },
       isDefaultSearch: true
     },
     {
-      label: "SSO & Provisioning",
+      label: "SSO 与预配",
       icon: ShieldUser,
       pathSuffix: "sso",
       hidden: isSubOrganization
     },
     {
-      label: "OAuth Applications",
+      label: "OAuth 应用",
       icon: AppWindow,
       pathSuffix: "oauth-applications",
       hidden: isSubOrganization
     },
     {
-      label: "Networking",
+      label: "网络",
       icon: Network,
       pathSuffix: "networking"
     },
     {
-      label: "Security",
+      label: "安全",
       icon: Lock,
       pathSuffix: "settings",
       search: { selectedTab: "tab-org-security" },
       hidden: isSubOrganization
     },
     {
-      label: "Encryption",
+      label: "加密",
       icon: KeyRound,
       pathSuffix: "settings",
       search: { selectedTab: "tab-org-encryption" }
     },
     {
-      label: "Sub Organizations",
+      label: "子组织",
       icon: SubOrgIcon,
       pathSuffix: "settings",
       search: { selectedTab: "tab-sub-organizations" },
@@ -74,7 +74,7 @@ export const OrgSettingsSubmenuView = ({ onBack }: { onBack: () => void }) => {
           onClick={onBack}
         >
           <ChevronLeft />
-          <span>Settings</span>
+          <span>设置</span>
         </button>
       </SidebarGroupLabel>
       <SidebarMenu>

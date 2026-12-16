@@ -110,7 +110,7 @@ export const AzureDevopsConfigurePage = () => {
     integrationAuthApps &&
     targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Azure DevOps Integration" />
+      <PageTitle title="配置 Azure DevOps 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -118,12 +118,12 @@ export const AzureDevopsConfigurePage = () => {
               src="/images/integrations/Microsoft Azure.png"
               height={35}
               width={35}
-              alt="Azure DevOps logo"
+              alt="Azure DevOps 徽标"
             />
-            <span>Azure DevOps Integration</span>
+            <span>Azure DevOps 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync to secrets in Azure DevOps.
+            选择要将 Infisical 中的哪个环境同步到 Azure DevOps 中的密钥。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -133,7 +133,7 @@ export const AzureDevopsConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -141,7 +141,7 @@ export const AzureDevopsConfigurePage = () => {
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-4" data-invalid={false}>
-            <FieldLabel htmlFor="azuredevops-project-environment">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="azuredevops-project-environment">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -162,16 +162,16 @@ export const AzureDevopsConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="azuredevops-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="azuredevops-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="azuredevops-secrets-path"
             />
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="azuredevops-azure-devops-project">Azure DevOps Project</FieldLabel>
+            <FieldLabel htmlFor="azuredevops-azure-devops-project">Azure DevOps 项目</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -192,7 +192,7 @@ export const AzureDevopsConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -201,14 +201,14 @@ export const AzureDevopsConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Azure DevOps Integration" />
+      <PageTitle title="配置 Azure DevOps 集成" />
       <div />
     </>
   );

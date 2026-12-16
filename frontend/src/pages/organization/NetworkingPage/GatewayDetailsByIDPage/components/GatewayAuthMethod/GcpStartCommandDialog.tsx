@@ -92,14 +92,14 @@ helm install infisical-gateway infisical/infisical-gateway \\
   return (
     <div className="min-w-0 space-y-4">
       <TabsContent value="cli" className="min-w-0">
-        <CodeBlock value={cliCommand} label="Command" />
+        <CodeBlock value={cliCommand} label="命令" />
       </TabsContent>
       <TabsContent value="systemd" className="min-w-0 space-y-4">
-        <CodeBlock value={systemdInstallCommand} label="Install service" />
-        <CodeBlock value={startServiceCommand} label="Start service" />
+        <CodeBlock value={systemdInstallCommand} label="安装服务" />
+        <CodeBlock value={startServiceCommand} label="启动服务" />
       </TabsContent>
       <TabsContent value="helm" className="min-w-0">
-        <CodeBlock value={helmCommand} label="Command" />
+        <CodeBlock value={helmCommand} label="命令" />
       </TabsContent>
       {!isDirect && (
         <Field>
@@ -114,7 +114,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
             disabled={isRelaysLoading}
           >
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select relay" />
+              <SelectValue placeholder="选择中继" />
             </SelectTrigger>
             <SelectContent>
               {[AUTO_RELAY_OPTION, ...(relays || [])].map((item) => (
@@ -126,15 +126,15 @@ helm install infisical-gateway infisical/infisical-gateway \\
           </Select>
           {relay.id !== "_auto" && (
             <FieldDescription>
-              * Auto Select chooses a healthy relay and fails over if needed.
+              * 自动选择将选用健康的中继，并在需要时进行故障转移。
             </FieldDescription>
           )}
         </Field>
       )}
       <p className="text-xs text-muted">
         {gcpAuthType === "iam"
-          ? "Requires credentials holding roles/iam.serviceAccountTokenCreator on a service account in the configured allowlist."
-          : "Requires the gateway to run on a Compute Engine instance, or a GKE pod with workload identity, whose service account matches the configured allowlist."}
+          ? "需要凭证在已配置允许列表中的服务账户上拥有 roles/iam.serviceAccountTokenCreator 角色。"
+          : "要求网关运行在 Compute Engine 实例或启用 Workload Identity 的 GKE Pod 上，且其服务账户匹配已配置的允许列表。"}
       </p>
     </div>
   );

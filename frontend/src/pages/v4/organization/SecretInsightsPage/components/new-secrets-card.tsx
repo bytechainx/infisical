@@ -15,7 +15,7 @@ type WeekPoint = { label: string; weekLabel: string; created: number; isPartial:
 
 const axisTick = { fill: "var(--cipher-text2)", style: { fill: "var(--cipher-text2)" } };
 const compact = new Intl.NumberFormat("en-US", { notation: "compact" });
-const config: ChartConfig = { created: { label: "Secrets created", color: "var(--chart-1)" } };
+const config: ChartConfig = { created: { label: "已创建的密钥", color: "var(--chart-1)" } };
 
 export const NewSecretsCard = ({ data }: { data: TOrgStaticSecretUsage }) => {
   const weeks: WeekPoint[] = data.weeks.map((week) => ({
@@ -28,11 +28,11 @@ export const NewSecretsCard = ({ data }: { data: TOrgStaticSecretUsage }) => {
   return (
     <Card
       variant="framed"
-      title="New Secrets Created"
+      title="已创建新密钥"
       hint="Secrets created across all projects, past 12 weeks."
     >
       {weeks.length === 0 ? (
-        <EmptyState size="sm" icon="key" title="No secrets created in the past 12 weeks" />
+        <EmptyState size="sm" icon="key" title="过去 12 周内未创建任何密钥" />
       ) : (
         <ChartContainer config={config} height={240} initialDimension={{ width: 640, height: 240 }}>
           <BarChart

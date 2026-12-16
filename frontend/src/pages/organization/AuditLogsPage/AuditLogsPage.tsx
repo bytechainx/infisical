@@ -32,13 +32,13 @@ export const AuditLogsPage = () => {
   });
 
   const tabs = [
-    { key: AuditLogsPageTabs.AuditLogs, label: "Audit Logs", component: AuditLogsTab },
+    { key: AuditLogsPageTabs.AuditLogs, label: "审计日志", component: AuditLogsTab },
     {
       key: AuditLogsPageTabs.Streams,
-      label: "External Log Streams",
+      label: "外部日志流",
       component: AuditLogStreamsTab
     },
-    { key: AuditLogsPageTabs.Settings, label: "Settings", component: AuditLogSettingsTab }
+    { key: AuditLogsPageTabs.Settings, label: "设置", component: AuditLogSettingsTab }
   ];
 
   const activeTab = tabs.some((tab) => tab.key === selectedTab)
@@ -55,15 +55,15 @@ export const AuditLogsPage = () => {
 
   return (
     <div className="bg-page">
-      <PageTitle title="Audit Logs" />
+      <PageTitle title="审计日志" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <div className="flex w-full justify-center bg-page pb-6 text-foreground-inverse">
         <div className="w-full max-w-8xl">
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            title={`${isSubOrganization ? "Sub-Organization" : "Organization"} Audit Logs`}
-            description="Audit logs for security and compliance teams to monitor information access."
+            title={`${isSubOrganization ? "Sub-Organization" : "Organization"} 审计日志`}
+            description="供安全与合规团队监控信息访问的审计日志。"
           >
             <LookingForOrgPageLink page="auditLogs" target="root" />
           </PageHeader>

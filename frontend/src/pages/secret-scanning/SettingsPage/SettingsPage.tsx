@@ -33,12 +33,12 @@ export const SettingsPage = () => {
 
   return (
     <div className="flex h-full w-full justify-center bg-page text-foreground-inverse">
-      <PageTitle title="Secret Scanning Settings" />
+      <PageTitle title="密钥扫描设置" />
       <div className="w-full max-w-8xl">
         <PageHeader
           scope={ProjectType.SecretScanning}
-          title="Settings"
-          description="Configure your Secret Scanning product's configurations."
+          title="设置"
+          description="配置您的密钥扫描产品设置。"
         >
           {hasMultipleProjects && (
             <Button variant="ghost" size="sm" asChild className="text-muted">
@@ -46,7 +46,7 @@ export const SettingsPage = () => {
                 to="/organizations/$orgId/projects/secret-scanning/product-settings"
                 params={{ orgId: currentOrg.id }}
               >
-                All projects
+                所有项目
                 <ChevronRightIcon aria-hidden />
               </Link>
             </Button>

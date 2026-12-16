@@ -50,7 +50,7 @@ const getMiddleDate = (date1: Date, date2: Date) => {
 
 const schema = z.object({
   parentCaId: z.string(),
-  notAfter: z.string().trim().refine(isValidDate, { message: "Invalid date format" }),
+  notAfter: z.string().trim().refine(isValidDate, { message: "日期格式无效" }),
   maxPathLength: z.string()
 });
 
@@ -154,7 +154,7 @@ export const InternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
     reset();
 
     createNotification({
-      text: "Successfully installed certificate for intermediate CA",
+      text: "中间 CA 证书安装成功",
       type: "success"
     });
     handlePopUpToggle("installCaCert", false);
@@ -178,11 +178,11 @@ export const InternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Parent CA <span className="text-danger">*</span>
+                上级 CA <span className="text-danger">*</span>
               </FieldLabel>
               <Select value={field.value} onValueChange={onChange}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a parent CA..." />
+                  <SelectValue placeholder="选择父级 CA..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {parentCaOptions.map(({ id, type, dn }) => (
@@ -194,7 +194,7 @@ export const InternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
               </Select>
               {isCompositeCa && cas && parentCaOptions.length === 0 && (
                 <FieldDescription>
-                  A composite CA needs a composite parent CA. Create a composite root CA first.
+                  复合 CA 需要复合父级 CA。请先创建复合根 CA。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -207,7 +207,7 @@ export const InternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Valid Until <span className="text-danger">*</span>
+                有效期至 <span className="text-danger">*</span>
               </FieldLabel>
               <Input {...field} isError={Boolean(error)} required placeholder="YYYY-MM-DD" />
               <FieldError errors={[error]} />
@@ -220,7 +220,7 @@ export const InternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           // defaultValue="0"
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel>Path Length</FieldLabel>
+              <FieldLabel>路径长度</FieldLabel>
               <Select value={field.value} onValueChange={onChange}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
                   <SelectValue />
@@ -243,11 +243,11 @@ export const InternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Install
+          安装
         </Button>
       </DialogFooter>
     </form>

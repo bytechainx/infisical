@@ -108,9 +108,7 @@ export const Page = () => {
       orgId: currentOrg.id
     });
     createNotification({
-      text: `Successfully removed user from ${
-        currentProject?.type === ProjectType.CertificateManager ? "Certificate Manager" : "project"
-      }`,
+      text: `已成功从 ${currentProject?.type === ProjectType.CertificateManager ? "Certificate Manager" : "project"} 移除用户`,
       type: "success"
     });
     navigate({
@@ -136,16 +134,16 @@ export const Page = () => {
       <div className="mx-auto flex max-w-8xl flex-col">
         <Alert variant="danger">
           <CircleAlertIcon />
-          <AlertTitle>Could not load user membership</AlertTitle>
+          <AlertTitle>无法加载用户成员关系</AlertTitle>
           <AlertDescription>
-            <span>Retry to load this user and their access details.</span>
+            <span>重试以加载此用户及其访问详情。</span>
             <Button
               size="xs"
               variant="danger"
               onClick={() => refetchMembershipDetails().catch(() => undefined)}
             >
               <RefreshCwIcon />
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -175,7 +173,7 @@ export const Page = () => {
           <PageHeader
             scope={currentProject.type}
             title={memberDisplayName}
-            description={`Configure and manage ${projectLabel.toLowerCase()} access control`}
+            description={`配置并管理 ${projectLabel.toLowerCase()} 访问控制`}
             backLink={
               <Link
                 to={`${getProjectBaseURL(currentProject.type)}/access-management`}
@@ -188,7 +186,7 @@ export const Page = () => {
                 }}
               >
                 <ChevronLeftIcon aria-hidden className="size-4" />
-                {hidesProjects(currentProject?.type) ? "Users" : "Project Users"}
+                {hidesProjects(currentProject?.type) ? "用户" : "项目用户"}
               </Link>
             }
           >
@@ -196,7 +194,7 @@ export const Page = () => {
               {!isCertManager && (
                 <Button variant="outline" onClick={() => setIsPermissionAuditOpen(true)}>
                   <ShieldIcon />
-                  Permission Audit
+                  权限审计
                 </Button>
               )}
               {isOwnProjectMembershipDetails ? (
@@ -205,19 +203,19 @@ export const Page = () => {
                     <Badge variant="info" className="ml-2">
                       <InfoIcon />{" "}
                       {hidesProjects(currentProject?.type)
-                        ? "Your membership"
-                        : "Your project membership"}
+                        ? "您的成员身份"
+                        : "您的项目成员身份"}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="right">
-                    {`You cannot modify your own membership. Ask a ${hidesProjects(currentProject?.type) ? projectLabel : "project"} admin to make changes to your membership.`}
+                    {`您无法修改自己的成员身份。请联系 ${hidesProjects(currentProject?.type) ? projectLabel : "project"} 管理员更改您的成员身份。`}
                   </TooltipContent>
                 </Tooltip>
               ) : (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline">
-                      Options
+                      选项
                       <EllipsisIcon />
                     </Button>
                   </DropdownMenuTrigger>
@@ -226,12 +224,12 @@ export const Page = () => {
                       onClick={async () => {
                         if (!(await copyToClipboardOrNotify(membershipDetails.user.id))) return;
                         createNotification({
-                          text: "User ID copied to clipboard",
+                          text: "用户 ID 已复制到剪贴板",
                           type: "info"
                         });
                       }}
                     >
-                      Copy User ID
+                      复制用户 ID
                     </DropdownMenuItem>
                     {canAssumePrivileges && (
                       <ProjectPermissionCan
@@ -251,14 +249,13 @@ export const Page = () => {
                                   })
                                 }
                               >
-                                Assume Privileges
+                                临时提权
                                 {isAllowed && <InfoIcon className="text-muted" />}
                               </DropdownMenuItem>
                             </TooltipTrigger>
                             {isAllowed && (
                               <TooltipContent className="max-w-80" side="left">
-                                Assume the privileges of this user, allowing you to replicate their
-                                access behavior.
+                                代入此用户的权限，使您能够复现其访问行为。
                               </TooltipContent>
                             )}
                           </Tooltip>
@@ -275,7 +272,7 @@ export const Page = () => {
                           isDisabled={!isAllowed}
                           onClick={() => handlePopUpOpen("removeMember")}
                         >
-                          {`Remove User From ${projectLabel}`}
+                          {`从 ${projectLabel} 中移除用户`}
                         </DropdownMenuItem>
                       )}
                     </ProjectPermissionCan>
@@ -327,11 +324,11 @@ export const Page = () => {
             onOpenChange={(isOpen) => {
               handlePopUpToggle("removeMember", isOpen);
             }}
-            title={`Remove ${memberDisplayName} from the ${projectLabel.toLowerCase()}?`}
+            title={`确定要从 ${projectLabel.toLowerCase()} 移除 ${memberDisplayName} 吗？`}
             description={
               <Alert variant="danger" appearance="borderless">
                 <AlertDescription>
-                  This user will lose access granted by this membership. This cannot be undone.
+                  此用户将失去该成员身份所授予的访问权限。此操作无法撤销。
                 </AlertDescription>
               </Alert>
             }
@@ -367,9 +364,9 @@ export const Page = () => {
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyTitle>User not found</EmptyTitle>
+            <EmptyTitle>未找到用户</EmptyTitle>
             <EmptyDescription>
-              This membership may have been removed or is no longer available.
+              此成员身份可能已被移除或不再可用。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

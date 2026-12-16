@@ -335,20 +335,20 @@ export const OAuthVariableSheet = ({
 
   const status = ((): { title: string; tone: TTone; detail?: ReactNode } | null => {
     if (state.status === "failed")
-      return { title: "Couldn't authorize", tone: "bad", detail: state.message };
+      return { title: "无法授权", tone: "bad", detail: state.message };
     if (authorizedScopes)
       return {
-        title: connection ? "Reauthorized" : "Authorized",
+        title: connection ? "已重新授权" : "已授权",
         tone: "ok",
-        detail: <SmallText muted>Scopes: {scopeText(authorizedScopes)}</SmallText>
+        detail: <SmallText muted>作用域： {scopeText(authorizedScopes)}</SmallText>
       };
     if (!savedOAuth || !connection) return null;
     const granted = new Set(connection.grantedScopes);
     const requested = connection.requiredScopes.filter((scope) => !granted.has(scope));
     const scopes = (
       <Stack gap={2}>
-        <SmallText muted>Scopes: {scopeText(connection.grantedScopes)}</SmallText>
-        {requested.length > 0 && <SmallText muted>Requested: {requested.join(", ")}</SmallText>}
+        <SmallText muted>作用域： {scopeText(connection.grantedScopes)}</SmallText>
+        {requested.length > 0 && <SmallText muted>已请求： {requested.join(", ")}</SmallText>}
       </Stack>
     );
     if (savedOAuth.status === AgentVaultOauthStatus.NeedsReauthorization)
@@ -364,7 +364,7 @@ export const OAuthVariableSheet = ({
         detail: (
           <Stack gap={2}>
             <SmallText muted>
-              An agent requested scopes that aren&apos;t granted yet. Reauthorize to add them.
+              代理请求了尚未授予的权限范围。请重新授权以添加这些范围。
             </SmallText>
             {scopes}
           </Stack>
@@ -387,7 +387,7 @@ export const OAuthVariableSheet = ({
           {authorizeLabel}
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={cancel}>
-          Cancel
+          取消
         </Button>
       </Inline>
     );
@@ -428,7 +428,7 @@ export const OAuthVariableSheet = ({
   const content = (
     <Stack gap={16}>
       <Field
-        label="Key"
+        label="密钥"
         name="key"
         description={keyDescription}
         error={errors.key ?? (isTaken ? takenMessage(draft.key) : undefined)}
@@ -460,18 +460,16 @@ export const OAuthVariableSheet = ({
         serverUrlPlaceholder="https://mcp.example.com/mcp"
         serverUrlDescription="The server to sign in to. Infisical finds its sign-in endpoints from it."
       />
-      <Field label="Authorization">
+      <Field label="授权">
         <Stack gap={12}>
           {notice === "registration" && !isWaiting && (
-            <Alert tone="warn" title={`${host} needs your own OAuth app`}>
-              It doesn&apos;t let Infisical register a client. Enter your OAuth app&apos;s client ID
-              and secret, then authorize again.
+            <Alert tone="warn" title={`${host} 需要您自己的 OAuth 应用`}>
+              它不允许 Infisical 注册客户端。请输入您的 OAuth 应用客户端 ID 和客户端密钥，然后重新授权。
             </Alert>
           )}
           {notice === "manual" && !isWaiting && (
-            <Alert tone="warn" title={`Check ${host}'s sign-in endpoints`}>
-              Infisical couldn&apos;t confirm them, so they are filled in under Advanced OAuth
-              options for you to check. Enter your OAuth app&apos;s client ID, then authorize again.
+            <Alert tone="warn" title={`检查 ${host} 的登录端点`}>
+              Infisical 无法确认这些信息，因此已将其填入高级 OAuth 选项中供您核对。请输入您的 OAuth 应用客户端 ID，然后重新授权。
             </Alert>
           )}
           <Item
@@ -509,7 +507,7 @@ export const OAuthVariableSheet = ({
           }
           requestDiscard();
         }}
-        title={variable ? `Edit ${variable.key}` : "Create OAuth variable"}
+        title={variable ? `编辑 ${variable.key}` : "创建 OAuth 变量"}
         description={OAUTH_VARIABLE_DESCRIPTION}
         completeLabel={completeLabel}
         onComplete={async (): Promise<MultiStepResult> => {
@@ -532,7 +530,7 @@ export const OAuthVariableSheet = ({
         }}
         steps={[
           {
-            title: variable ? "Edit OAuth variable" : "Create OAuth variable",
+            title: variable ? "编辑 OAuth 变量" : "创建 OAuth 变量",
             content,
             disabledReason,
             cancel: isDone ? false : undefined

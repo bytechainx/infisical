@@ -92,8 +92,8 @@ const ROW_CLASS_NAME = "flex items-center gap-3 py-3";
 type TSubjectType = AgentVaultMemberType.User | AgentVaultMemberType.Group;
 
 const TYPE_OPTIONS = [
-  { value: AgentVaultMemberType.User as TSubjectType, label: "Users" },
-  { value: AgentVaultMemberType.Group as TSubjectType, label: "Groups" }
+  { value: AgentVaultMemberType.User as TSubjectType, label: "用户" },
+  { value: AgentVaultMemberType.Group as TSubjectType, label: "组" }
 ].map((option) => ({ ...option, icon: MEMBER_KIND[option.value].icon }));
 
 export type TDelegationSubjectRow = TAgentVaultActor & {
@@ -144,7 +144,7 @@ const SubjectTypeFilter = ({
       <TooltipTrigger asChild>
         <DropdownMenuTrigger asChild>
           <IconButton
-            aria-label="Filter users and groups"
+            aria-label="筛选用户和用户组"
             size="md"
             variant={value ? "av" : "outline"}
           >
@@ -152,17 +152,17 @@ const SubjectTypeFilter = ({
           </IconButton>
         </DropdownMenuTrigger>
       </TooltipTrigger>
-      <TooltipContent>Filter users and groups</TooltipContent>
+      <TooltipContent>筛选用户和用户组</TooltipContent>
     </Tooltip>
     <DropdownMenuContent align="end" className="w-60">
-      <DropdownMenuLabel>Type</DropdownMenuLabel>
+      <DropdownMenuLabel>类型</DropdownMenuLabel>
       <DropdownMenuRadioGroup
         value={value ?? ALL_TYPES}
         onValueChange={(next) => onChange(next === ALL_TYPES ? null : (next as TSubjectType))}
       >
         <DropdownMenuRadioItem value={ALL_TYPES}>
           <UsersIcon />
-          All Types
+          所有类型
         </DropdownMenuRadioItem>
         {TYPE_OPTIONS.map((option) => (
           <DropdownMenuRadioItem key={option.value} value={option.value}>
@@ -288,7 +288,7 @@ const ManageDelegationContent = ({
           ? { userIds: [member.id] }
           : { groupIds: [member.id] })
       });
-      createNotification({ text: `"${name}" added to the delegation`, type: "success" });
+      createNotification({ text: `已将“${name}”添加到委托`, type: "success" });
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
     }
@@ -303,13 +303,13 @@ const ManageDelegationContent = ({
           scope: AgentVaultDelegationScope.AllMembers
         });
         createNotification({
-          text: `"${identity.name}" now acts on behalf of every project member`,
+          text: `“${identity.name}”现在可代表每位项目成员执行操作`,
           type: "success"
         });
       } else if (pendingChange.kind === "all-members-off") {
         await deleteDelegation.mutateAsync({ machineIdentityId: identity.id });
         createNotification({
-          text: `Delegation for "${identity.name}" removed`,
+          text: `“${identity.name}”的委托已移除`,
           type: "success"
         });
         setNotInDelegationSection(NOT_IN_DELEGATION_SECTION);
@@ -323,8 +323,8 @@ const ManageDelegationContent = ({
         });
         createNotification({
           text: remaining
-            ? `"${memberDisplayName(subject)}" removed from the delegation`
-            : `"${memberDisplayName(subject)}" removed, which removes the delegation for "${identity.name}"`,
+            ? `已将“${memberDisplayName(subject)}”从委托中移除`
+            : `已移除“${memberDisplayName(subject)}”，这同时移除了“${identity.name}”的委托`,
           type: "success"
         });
       }
@@ -338,17 +338,15 @@ const ManageDelegationContent = ({
     if (!pendingChange) return { title: "", description: "", action: "" };
     if (pendingChange.kind === "all-members-on") {
       return {
-        title: "Act on Behalf of All Members",
-        description: `"${identity.name}" can start sessions on behalf of every project member, including project admins and users added later. ${
-          subjects.length ? "This replaces the users and groups listed now. " : ""
-        }Anyone who can log in as this machine identity can use their personal values.`,
+        title: "代表所有成员操作",
+        description: `“${identity.name}”可以代表每位项目成员（包括项目管理员和后续添加的用户）启动会话。${subjects.length ? "This replaces the users and groups listed now. " : ""}任何能够以此机器身份登录的人都可以使用其个人值。`,
         action: "Allow All Members"
       };
     }
     if (pendingChange.kind === "all-members-off") {
       return {
-        title: "Stop Acting on Behalf of All Members",
-        description: `"${identity.name}" can no longer start sessions on behalf of anyone until you add users or groups, and the sessions it started stop working at the next proxy poll.`,
+        title: "停止代为所有成员执行操作",
+        description: `在您添加用户或用户组之前，“${identity.name}”将无法再代表任何人启动会话，且其已启动的会话将在下次代理轮询时停止工作。`,
         action: "Stop"
       };
     }
@@ -357,12 +355,10 @@ const ManageDelegationContent = ({
     const whose =
       subject.type === AgentVaultMemberType.Group ? `the members of "${name}"` : `"${name}"`;
     return {
-      title: `Remove "${name}" From the Delegation`,
-      description: `"${identity.name}" can no longer start sessions on behalf of ${whose}, and the sessions it started for them stop working at the next proxy poll.${
-        subjects.length === 1
+      title: `从委托中移除“${name}”`,
+      description: `“${identity.name}”将无法再代表 ${whose} 启动会话，且其为这些成员启动的会话将在下次代理轮询时停止工作。${subjects.length === 1
           ? " This is the last user or group, so the delegation is removed."
-          : ""
-      }`,
+          : ""}`,
       action: "Remove"
     };
   };
@@ -380,8 +376,7 @@ const ManageDelegationContent = ({
     if (isAvailableError) {
       return (
         <p className="py-2.5 text-xs text-danger">
-          Could not load the users and groups that can be added. Close this panel and open it again
-          to retry.
+          无法加载可添加的用户和用户组。请关闭此面板并重新打开以重试。
         </p>
       );
     }
@@ -390,8 +385,8 @@ const ManageDelegationContent = ({
       return (
         <p className="py-2.5 text-xs text-muted">
           {isFiltered
-            ? "No users or groups outside the delegation match your search and filters."
-            : "Every user and group in this project is already in the delegation."}
+            ? "委托范围外没有符合您搜索和筛选条件的用户或用户组。"
+            : "此项目中的所有用户和用户组均已在委派列表中。"}
         </p>
       );
     }
@@ -415,18 +410,17 @@ const ManageDelegationContent = ({
                 size="sm"
                 className="shrink-0"
                 isDisabled={isAddLocked}
-                aria-label={`Add ${memberDisplayName(member)} to the delegation`}
+                aria-label={`将 ${memberDisplayName(member)} 添加到委托`}
                 onClick={() => handleAdd(member)}
               >
-                Add
+                添加
               </Button>
             </div>
           ))}
         </section>
         {candidateCount > candidates.length && (
           <p className="py-2.5 text-xs text-muted">
-            Showing the first {AVAILABLE_PREVIEW_LIMIT} of {candidateCount}. Search to find someone
-            else.
+            显示前 {AVAILABLE_PREVIEW_LIMIT} 共 {candidateCount}。搜索以查找其他人。
           </p>
         )}
       </>
@@ -441,10 +435,9 @@ const ManageDelegationContent = ({
             <EmptyMedia variant="icon">
               <UsersIcon />
             </EmptyMedia>
-            <EmptyTitle>No users or groups yet</EmptyTitle>
+            <EmptyTitle>暂无用户或用户组</EmptyTitle>
             <EmptyDescription>
-              Add users and groups from the Not in Delegation section to let this machine identity
-              start sessions on their behalf.
+              从“未在委派中”部分添加用户和用户组，以允许此机器身份代表其发起会话。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -471,15 +464,15 @@ const ManageDelegationContent = ({
                   variant="ghost"
                   size="sm"
                   className="shrink-0"
-                  aria-label={`In Delegation: ${memberDisplayName(subject)}`}
+                  aria-label={`委托中：${memberDisplayName(subject)}`}
                 >
-                  In Delegation
+                  委派中
                   <ChevronDownIcon />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60">
                 <DropdownMenuLabel>
-                  Added {format(new Date(subject.addedAt), "MMM d, yyyy")}
+                  已添加 {format(new Date(subject.addedAt), "MMM d, yyyy")}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -487,7 +480,7 @@ const ManageDelegationContent = ({
                   onClick={() => setPendingChange({ kind: "remove", subject })}
                 >
                   <Trash2Icon />
-                  Remove
+                  移除
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -501,7 +494,7 @@ const ManageDelegationContent = ({
     <>
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
-          Manage Delegation
+          管理委托
           <DocumentationLinkBadge href={AgentVaultDocsUrls.sessionsOnBehalfOfUsers} />
         </SheetTitle>
       </SheetHeader>
@@ -509,9 +502,9 @@ const ManageDelegationContent = ({
       <div className="thin-scrollbar flex-1 space-y-4 overflow-y-auto p-4">
         <Field orientation="horizontal" className="rounded-md border border-border p-4">
           <FieldContent>
-            <FieldTitle>All Project Members</FieldTitle>
+            <FieldTitle>所有项目成员</FieldTitle>
             <FieldDescription>
-              Act on behalf of every user in this project, including admins and users added later.
+              代表此项目中的每位用户执行操作，包括管理员及后续添加的用户。
             </FieldDescription>
           </FieldContent>
           <Toggle
@@ -536,7 +529,7 @@ const ManageDelegationContent = ({
           <div className="flex items-center gap-2.5 rounded-md border border-border px-4 py-3">
             <UsersRoundIcon className="size-4 shrink-0 text-muted" />
             <p className="min-w-0 flex-1 text-sm text-muted">
-              Every project member is covered. Turn this off to pick users and groups instead.
+              已覆盖所有项目成员。关闭此选项可改为手动选择用户和用户组。
             </p>
             {delegation && (
               <MissingAccessBundlesHint
@@ -561,11 +554,11 @@ const ManageDelegationContent = ({
                     setSearch(e.target.value);
                     if (e.target.value.trim()) setNotInDelegationSection(NOT_IN_DELEGATION_SECTION);
                   }}
-                  placeholder="Search users and groups..."
+                  placeholder="搜索用户和用户组..."
                 />
                 {search && (
                   <InputGroupAddon align="inline-end">
-                    <InputGroupButton aria-label="Clear search" onClick={() => setSearch("")}>
+                    <InputGroupButton aria-label="清除搜索" onClick={() => setSearch("")}>
                       <XIcon />
                     </InputGroupButton>
                   </InputGroupAddon>
@@ -576,7 +569,7 @@ const ManageDelegationContent = ({
 
             {isSearchMiss && (
               <p className="text-sm text-muted">
-                No users or groups match your search and filters.
+                没有符合您搜索和筛选条件的用户或用户组。
               </p>
             )}
 
@@ -591,7 +584,7 @@ const ManageDelegationContent = ({
             >
               <AccordionItem value={NOT_IN_DELEGATION_SECTION}>
                 <AccordionTrigger>
-                  <span className="shrink-0">Not in Delegation</span>
+                  <span className="shrink-0">未在委派中</span>
                   <span className="flex-1">
                     <Separator />
                   </span>
@@ -604,7 +597,7 @@ const ManageDelegationContent = ({
       </div>
 
       <SheetFooter className="border-t">
-        <span className="text-xs text-muted">Changes save automatically</span>
+        <span className="text-xs text-muted">更改会自动保存</span>
       </SheetFooter>
 
       <AlertDialog
@@ -619,7 +612,7 @@ const ManageDelegationContent = ({
             <AlertDialogDescription>{copy.description}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isChanging}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isChanging}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant={pendingChange?.kind === "all-members-on" ? "av" : "danger"}
               isPending={isChanging}

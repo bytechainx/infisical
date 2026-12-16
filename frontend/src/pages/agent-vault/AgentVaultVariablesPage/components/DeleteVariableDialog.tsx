@@ -33,7 +33,7 @@ export const DeleteVariableDialog = ({ variable, onOpenChange }: Props) => {
     if (!variable) return;
     try {
       await deleteVariable.mutateAsync(variable.id);
-      createNotification({ text: `Variable "${variable.key}" deleted`, type: "success" });
+      createNotification({ text: `已删除变量“${variable.key}”`, type: "success" });
       onOpenChange(false);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -44,15 +44,15 @@ export const DeleteVariableDialog = ({ variable, onOpenChange }: Props) => {
     <AlertDialog open={Boolean(variable)} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete &quot;{variable?.key}&quot;</AlertDialogTitle>
+          <AlertDialogTitle>删除 "{variable?.key}&quot;</AlertDialogTitle>
           <AlertDialogDescription>
             {isInUse && isPersonal
-              ? `${usedByServices.length === 1 ? "Your personal values for a service use" : `Your personal values for ${usedByServices.length} services use`} this variable. Remove it from ${usedByServices.length === 1 ? "the service" : "those services"} before you delete it.`
+              ? `${usedByServices.length === 1 ? "Your personal values for a service use" : `Your personal values for ${usedByServices.length} services use`} 此变量。请在删除前先将其从 ${usedByServices.length === 1 ? "the service" : "those services"} 中移除。`
               : null}
             {isInUse && !isPersonal
-              ? `${usedByServices.length === 1 ? "A service uses" : `${usedByServices.length} services use`} this variable. Remove the reference from ${usedByServices.length === 1 ? "it" : "them"} before you delete it.`
+              ? `${usedByServices.length === 1 ? "A service uses" : `${usedByServices.length} services use`} 此变量。请在删除前先从 ${usedByServices.length === 1 ? "it" : "them"} 中移除该引用。`
               : null}
-            {!isInUse && "Its value is deleted with it. This cannot be undone."}
+            {!isInUse && "其值将随之一同删除。此操作无法撤销。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -79,7 +79,7 @@ export const DeleteVariableDialog = ({ variable, onOpenChange }: Props) => {
                       ))}
                     </span>
                   ) : (
-                    <span className="truncate text-xs text-muted">Not in an access bundle</span>
+                    <span className="truncate text-xs text-muted">不在任何访问包中</span>
                   )}
                 </div>
               </li>
@@ -88,7 +88,7 @@ export const DeleteVariableDialog = ({ variable, onOpenChange }: Props) => {
         )}
 
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+          <AlertDialogCancel variant="outline">取消</AlertDialogCancel>
           {/* A plain button rather than AlertDialogAction, which closes on click and would drop the
               pending state before the request settles. */}
           <Button
@@ -98,7 +98,7 @@ export const DeleteVariableDialog = ({ variable, onOpenChange }: Props) => {
             isPending={deleteVariable.isPending}
             onClick={handleDelete}
           >
-            Delete Variable
+            删除变量
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

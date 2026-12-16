@@ -46,7 +46,7 @@ export const CloudflareApiTokenPolicyRowSchema = z
     effect: z.nativeEnum(CloudflareApiTokenPolicyEffect),
     scope: z.nativeEnum(CloudflareApiTokenPolicyScope),
     zoneIds: z.string().trim().array().optional(),
-    permissionGroupId: z.string().trim().min(1, "Permission group required")
+    permissionGroupId: z.string().trim().min(1, "权限组为必填项")
   })
   .superRefine((policy, ctx) => {
     if (policy.scope === CloudflareApiTokenPolicyScope.Zones && !policy.zoneIds?.length) {
@@ -108,8 +108,8 @@ export const CloudflareApiTokenRotationSchema = z
       disallowedIps: CloudflareTokenIpRestrictionsSchema
     }),
     secretsMapping: z.object({
-      tokenId: z.string().trim().min(1, "Token ID secret name required"),
-      apiToken: z.string().trim().min(1, "API Token secret name required")
+      tokenId: z.string().trim().min(1, "Token ID 密钥名称为必填项"),
+      apiToken: z.string().trim().min(1, "API 令牌的密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

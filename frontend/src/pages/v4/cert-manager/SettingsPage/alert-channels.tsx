@@ -144,7 +144,7 @@ export const AddChannelMenu = ({
                 : undefined
             }
           >
-            Add channel
+            添加渠道
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -157,7 +157,7 @@ export const AddChannelMenu = ({
               >
                 <ChannelGlyph channelType={channelType} size="sm" />
                 {ALERT_CHANNEL_TYPE_LABELS[channelType]}
-                {isLocked && <Badge tone="soft">Enterprise</Badge>}
+                {isLocked && <Badge tone="soft">企业版</Badge>}
               </DropdownMenuItem>
             );
           })}
@@ -276,7 +276,7 @@ const EmailRecipientsField = ({
   return (
     <Field
       wide
-      label="Recipients"
+      label="接收人"
       error={error ?? members.unavailableReason}
       description={
         [
@@ -291,11 +291,11 @@ const EmailRecipientsField = ({
     >
       <Combobox
         multiple
-        label="Recipients"
+        label="接收人"
         options={options}
         value={selected}
         onChange={setEmails}
-        placeholder={`Select ${groupOptions ? "members or groups" : "members"}${allowEmailAddresses ? ", or type an email" : ""}`}
+        placeholder={`选择 ${groupOptions ? "members or groups" : "members"}${allowEmailAddresses ? ", or type an email" : ""}`}
         noMatchText={
           allowEmailAddresses
             ? "No matching members. Type a full email to add it."
@@ -343,12 +343,12 @@ const WebhookAuthenticationField = ({ channel, error, onChange }: TChannelFieldP
 
   return (
     <Stack gap={12}>
-      <Field wide label="Authentication" description={description}>
+      <Field wide label="认证" description={description}>
         <Select
-          label="Authentication"
+          label="认证"
           value={authType ?? NO_AUTH}
           options={[
-            { value: NO_AUTH, label: "None" },
+            { value: NO_AUTH, label: "无" },
             ...Object.values(WebhookAuthType).map((type) => ({
               value: type,
               label: WEBHOOK_AUTH_COPY[type].label
@@ -404,16 +404,16 @@ const WebhookSigningSecretField = ({ channel, error, onChange }: TChannelFieldPr
   return (
     <Field
       wide
-      label="Signing secret"
+      label="签名密钥"
       optional
       error={message}
-      description="Signs each request in the x-infisical-signature header so your endpoint can verify it came from Infisical."
+      description="在 x-infisical-signature 请求头中对每个请求进行签名，以便您的端点验证请求是否来自 Infisical。"
     >
       {channel.signingSecretEnabled ? (
         <Inline gap={8} align="start" wrap={false}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <SecretInput
-              aria-label="Signing secret"
+              aria-label="签名密钥"
               value={channel.signingSecret ?? ""}
               onChange={(value) => onChange({ signingSecret: value })}
               placeholder={channel.id && channel.hasSigningSecret ? KEEP_PLACEHOLDER : undefined}
@@ -428,7 +428,7 @@ const WebhookSigningSecretField = ({ channel, error, onChange }: TChannelFieldPr
             iconOnly
             onClick={() => setEnabled(false)}
           >
-            Remove signing secret
+            移除签名密钥
           </Button>
         </Inline>
       ) : (
@@ -440,7 +440,7 @@ const WebhookSigningSecretField = ({ channel, error, onChange }: TChannelFieldPr
             icon="plus"
             onClick={() => setEnabled(true)}
           >
-            Add signing secret
+            添加签名密钥
           </Button>
         </div>
       )}
@@ -461,7 +461,7 @@ const WebhookHeadersField = ({ channel, error, onChange }: TChannelFieldProps) =
     );
 
   return (
-    <Field wide label="Custom headers" optional group>
+    <Field wide label="自定义请求头" optional group>
       <Stack gap={8}>
         {headers.map((header, headerIndex) => {
           const keyError = error(`headers.${headerIndex}.key`);
@@ -471,7 +471,7 @@ const WebhookHeadersField = ({ channel, error, onChange }: TChannelFieldProps) =
               <Field wide error={keyError} style={{ width: "40%" }}>
                 <Input
                   mono
-                  aria-label="Header name"
+                  aria-label="请求头名称"
                   placeholder="X-Env"
                   value={header.key}
                   onChange={(event) => setHeader(headerIndex, "key", event.target.value)}
@@ -480,8 +480,8 @@ const WebhookHeadersField = ({ channel, error, onChange }: TChannelFieldProps) =
               </Field>
               <Field wide error={valueError} style={{ flex: 1, minWidth: 0 }}>
                 <Input
-                  aria-label="Header value"
-                  placeholder="production"
+                  aria-label="请求头值"
+                  placeholder="生产"
                   value={header.value}
                   onChange={(event) => setHeader(headerIndex, "value", event.target.value)}
                   invalid={Boolean(valueError)}
@@ -499,7 +499,7 @@ const WebhookHeadersField = ({ channel, error, onChange }: TChannelFieldProps) =
                   )
                 }
               >
-                Remove header
+                移除请求头
               </Button>
             </Inline>
           );
@@ -517,7 +517,7 @@ const WebhookHeadersField = ({ channel, error, onChange }: TChannelFieldProps) =
               )
             }
           >
-            Add header
+            添加请求头
           </Button>
         </div>
       </Stack>
@@ -526,8 +526,8 @@ const WebhookHeadersField = ({ channel, error, onChange }: TChannelFieldProps) =
 };
 
 const SLACK_METHODS = [
-  { channelType: AlertChannelType.SlackApp, label: "Slack app" },
-  { channelType: AlertChannelType.Slack, label: "Webhook URL" }
+  { channelType: AlertChannelType.SlackApp, label: "Slack 应用" },
+  { channelType: AlertChannelType.Slack, label: "Webhook 地址" }
 ];
 
 const SlackMethodSwitch = ({ channel, onChange }: TChannelFieldProps) => {
@@ -550,7 +550,7 @@ const SlackMethodSwitch = ({ channel, onChange }: TChannelFieldProps) => {
       <ToggleGroup
         type="single"
         size="sm"
-        aria-label="How to post to Slack"
+        aria-label="如何发布到 Slack"
         value={channelType}
         onValueChange={(value) => value && selectMethod(value as AlertChannelType)}
       >
@@ -561,7 +561,7 @@ const SlackMethodSwitch = ({ channel, onChange }: TChannelFieldProps) => {
         ))}
       </ToggleGroup>
       {savedChannel && savedChannel.channelType !== channelType && (
-        <SmallText muted>Saving the alert replaces this Slack channel with a new one.</SmallText>
+        <SmallText muted>保存告警后，将使用新 Slack 频道替换此频道。</SmallText>
       )}
     </Stack>
   );
@@ -572,9 +572,9 @@ const SlackChannelsWithoutAccess = ({ channel, error }: TChannelFieldProps) => {
   return (
     <Field
       wide
-      label="Slack channels"
+      label="Slack 频道"
       error={error("workflowIntegrationId") ?? error("slackChannels")}
-      description="Picking a Slack integration and channels needs permission to read organization settings. Ask an organization admin, or select Webhook URL instead."
+      description="选择 Slack 集成和频道需要读取组织设置的权限。请联系组织管理员，或改为选择 Webhook URL。"
     >
       {names ? <SmallText>{names}</SmallText> : null}
     </Field>
@@ -620,13 +620,13 @@ const SlackChannelPickers = ({ channel, error, onChange }: TChannelFieldProps) =
       .filter(({ id, isArchived }) => !isArchived || selectedIds.includes(id))
       .map(({ id, name, isArchived }) => ({
         value: id,
-        label: isArchived ? `#${name} (archived)` : `#${name}`,
+        label: isArchived ? `#${name}（已归档）` : `#${name}`,
         disabled: isAtLimit && !selectedIds.includes(id)
       })),
     ...(channelsQuery.data
       ? selected
           .filter(({ id }) => !knownById.has(id))
-          .map(({ id, name }) => ({ value: id, label: `#${name} (not found in Slack)` }))
+          .map(({ id, name }) => ({ value: id, label: `#${name}（在 Slack 中未找到）` }))
       : selected.map(({ id, name }) => ({ value: id, label: `#${name}` })))
   ];
 
@@ -641,20 +641,20 @@ const SlackChannelPickers = ({ channel, error, onChange }: TChannelFieldProps) =
     <>
       <Field
         wide
-        label="Slack integration"
+        label="Slack 集成"
         error={
           integrationError ??
           (integrationsQuery.error ? "Couldn't load Slack integrations." : undefined)
         }
       >
         <Combobox
-          label="Slack integration"
-          placeholder="Select a Slack integration"
+          label="Slack 集成"
+          placeholder="选择 Slack 集成"
           options={integrations.map(({ id, slug }) => ({ value: id, label: slug }))}
           value={workflowIntegrationId}
           loading={integrationsQuery.isPending}
           invalid={Boolean(integrationError)}
-          emptyText="No Slack integrations found. Connect one under Workflow Integrations first."
+          emptyText="未找到 Slack 集成。请先在“工作流集成”下连接一个。"
           onChange={(value) => {
             if (value === workflowIntegrationId) return;
             setIsSavedIntegrationDeleted(false);
@@ -664,24 +664,24 @@ const SlackChannelPickers = ({ channel, error, onChange }: TChannelFieldProps) =
       </Field>
       <Field
         wide
-        label="Slack channels"
+        label="Slack 频道"
         error={
           channelsError ??
           (channelsQuery.error
             ? "Couldn't load channels from Slack. If this keeps happening, reconnect the integration under Workflow Integrations."
             : undefined)
         }
-        description={`Up to ${MAX_SLACK_APP_CHANNELS} channels. To post to a private channel, add the Infisical app to it in Slack first.`}
+        description={`最多 ${MAX_SLACK_APP_CHANNELS} 个频道。如需发送至私有频道，请先在 Slack 中将 Infisical 应用添加到该频道。`}
       >
         <Combobox
           multiple
-          label="Slack channels"
-          placeholder={workflowIntegrationId ? "Add Slack channels" : "Select an integration first"}
+          label="Slack 频道"
+          placeholder={workflowIntegrationId ? "添加 Slack 频道" : "请先选择集成"}
           options={channelOptions}
           value={selectedIds}
           disabled={!workflowIntegrationId}
           invalid={Boolean(channelsError)}
-          emptyText="No channels found. Private channels appear once the Infisical app is added to them."
+          emptyText="未找到频道。将 Infisical 应用添加到私有频道后，这些频道就会显示。"
           onChange={(ids) =>
             onChange({
               slackChannels: ids.flatMap((id) => {
@@ -807,15 +807,15 @@ const ChannelCard = ({
       action={
         <Inline gap={8} align="center" wrap={false}>
           <Button type="button" variant="outline" loading={testChannel.isPending} onClick={onTest}>
-            Send test
+            发送测试
           </Button>
           <Switch
-            aria-label={`${label} channel enabled`}
+            aria-label={`${label} 渠道已启用`}
             checked={channel.enabled}
             onCheckedChange={(enabled) => onChange({ enabled })}
           />
           <Button type="button" variant="ghost" icon="trash" iconOnly onClick={onRemove}>
-            Remove channel
+            移除渠道
           </Button>
         </Inline>
       }
@@ -840,7 +840,7 @@ const ChannelCard = ({
           <SavedSecretField
             {...fieldProps}
             name="webhookUrl"
-            label="Webhook URL"
+            label="Webhook 地址"
             placeholder="https://hooks.slack.com/..."
             hasSaved={isExisting && Boolean(channel.hasWebhookUrl)}
           />
@@ -849,7 +849,7 @@ const ChannelCard = ({
           <SavedSecretField
             {...fieldProps}
             name="webhookUrl"
-            label="Webhook URL"
+            label="Webhook 地址"
             placeholder="https://..."
             hasSaved={isExisting && Boolean(channel.hasWebhookUrl)}
           />
@@ -875,8 +875,8 @@ const ChannelCard = ({
           <SavedSecretField
             {...fieldProps}
             name="integrationKey"
-            label="Integration key"
-            placeholder="32-character integration key"
+            label="集成密钥"
+            placeholder="32 位集成密钥"
             hasSaved={isExisting && Boolean(channel.hasIntegrationKey)}
           />
         )}
@@ -895,8 +895,8 @@ const ChannelCard = ({
             <SavedSecretField
               {...fieldProps}
               name="token"
-              label="Token"
-              placeholder="Alert source token"
+              label="令牌"
+              placeholder="告警源令牌"
               hasSaved={isExisting && Boolean(channel.hasToken) && !isWebhookUrlChanged(channel)}
             />
           </>
@@ -953,8 +953,8 @@ export const ChannelsStep = ({
       <EmptyState
         size="sm"
         icon="bell"
-        title="No channels"
-        description="Add a channel to choose where this alert is sent."
+        title="暂无频道"
+        description="添加一个频道以选择此告警的发送目标。"
       />
     ) : (
       channels.map((channel, index) => (

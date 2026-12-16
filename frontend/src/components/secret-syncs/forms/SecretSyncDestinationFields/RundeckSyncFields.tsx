@@ -49,7 +49,7 @@ export const RundeckSyncFields = () => {
               id="secret-sync-rundeck-project-label"
               htmlFor="secret-sync-rundeck-project"
             >
-              Project
+              项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -65,7 +65,7 @@ export const RundeckSyncFields = () => {
                   onChange(selected?.name ?? "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal
@@ -80,7 +80,7 @@ export const RundeckSyncFields = () => {
         control={control}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Path</FieldLabel>
+            <FieldLabel>路径</FieldLabel>
             <FieldContent>
               <Input
                 value={value}

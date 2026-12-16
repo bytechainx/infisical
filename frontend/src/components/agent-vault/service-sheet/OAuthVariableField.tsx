@@ -92,7 +92,7 @@ export const OAuthVariableField = ({ projectId, service }: Props) => {
           : null;
         return (
           <Field>
-            <FieldLabel htmlFor={inputId}>OAuth Variable</FieldLabel>
+            <FieldLabel htmlFor={inputId}>OAuth 变量</FieldLabel>
             <FieldContent>
               <Combobox
                 id={inputId}
@@ -109,11 +109,11 @@ export const OAuthVariableField = ({ projectId, service }: Props) => {
                 options={options}
                 includeMissingSelectedOptions
                 onSearchChange={setSearch}
-                placeholder="Select an OAuth variable..."
+                placeholder="选择 OAuth 变量..."
                 emptyMessage={
                   isError
-                    ? "Could not load OAuth variables. Close this panel and open it again to retry."
-                    : "No OAuth variables found."
+                    ? "无法加载 OAuth 变量。请关闭此面板并重新打开以重试。"
+                    : "未找到 OAuth 变量。"
                 }
                 getOptionLabel={(option) => option.key}
                 getOptionValue={(option) => option.key}
@@ -130,21 +130,19 @@ export const OAuthVariableField = ({ projectId, service }: Props) => {
               {!canList && (
                 <FieldDescription>
                   {storedKey
-                    ? "Changing it takes permission to read variables and their values."
-                    : "Choosing one takes permission to read variables and their values."}
+                    ? "更改此项需要拥有读取变量及其值的权限。"
+                    : "选择此项需要拥有读取变量及其值的权限。"}
                 </FieldDescription>
               )}
               {canList &&
                 (selected?.status && selected.status !== AgentVaultOauthStatus.Connected ? (
                   <FieldDescription>
-                    Agents can&apos;t use this service until{" "}
-                    <code className="font-mono">{selected.key}</code> is authorized on the Variables
-                    page.
+                    Agent 无法使用此服务，直到{" "}
+                    <code className="font-mono">{selected.key}</code> 已在“变量”页面获得授权。
                   </FieldDescription>
                 ) : (
                   <FieldDescription>
-                    The service sends the variable&apos;s access token, and refreshes it when it
-                    expires.
+                    该服务会发送该变量的访问令牌，并在过期时自动刷新。
                   </FieldDescription>
                 ))}
               <FieldError>{fieldState.error?.message}</FieldError>

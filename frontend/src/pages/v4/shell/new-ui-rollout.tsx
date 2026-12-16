@@ -72,22 +72,21 @@ export function V4WelcomeCard() {
   };
 
   return (
-    <div role="region" aria-label="Welcome to v4" className={styles.card}>
+    <div role="region" aria-label="欢迎使用 v4" className={styles.card}>
       <Card
-        title="Welcome to v4"
+        title="欢迎使用 v4"
         action={
           <Button
             variant="ghost"
             size="icon-xs"
             icon={XIcon}
             iconOnly
-            aria-label="Dismiss"
+            aria-label="关闭"
             onClick={dismiss}
           />
         }
       >
-        We&apos;re testing the new interface. Leave feedback from the help menu at the bottom left,
-        or go back to Classic from the top bar.
+        我们正在测试新界面。您可以通过左下角的帮助菜单提交反馈，或从顶部栏切换回经典版。
       </Card>
     </div>
   );

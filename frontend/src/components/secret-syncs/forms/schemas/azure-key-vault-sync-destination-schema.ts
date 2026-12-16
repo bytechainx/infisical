@@ -13,8 +13,8 @@ export const AzureKeyVaultSyncDestinationSchema = BaseSecretSyncSchema(
     destinationConfig: z.object({
       vaultBaseUrl: z
         .string()
-        .url("Invalid vault base URL format")
-        .min(1, "Vault base URL required")
+        .url("无效的 Vault 基础 URL 格式")
+        .min(1, "需要 Vault 基础 URL")
     })
   })
 );

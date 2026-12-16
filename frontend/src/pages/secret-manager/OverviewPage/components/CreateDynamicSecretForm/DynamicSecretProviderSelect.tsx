@@ -37,7 +37,7 @@ const ProviderCard = ({
           {logoFileName ? (
             <ProviderIcon
               icon={logoFileName}
-              alt={`${providerFamily} logo`}
+              alt={`${providerFamily} 徽标`}
               className="size-6 object-contain"
             />
           ) : (
@@ -49,7 +49,7 @@ const ProviderCard = ({
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-foreground">{definition.label}</p>
         <p className="text-xs leading-relaxed text-muted">
-          Generate time-limited {definition.label} credentials on demand.
+          生成限时 {definition.label} 按需凭据。
         </p>
       </div>
     </button>
@@ -84,13 +84,13 @@ export const DynamicSecretProviderSelect = ({
         <InputGroupInput
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search providers — SQL, AWS, MongoDB..."
-          aria-label="Search dynamic secret providers"
+          placeholder="搜索提供方 — SQL、AWS、MongoDB..."
+          aria-label="搜索动态密钥提供程序"
         />
       </InputGroup>
 
       <section>
-        <p className="mb-3 text-xs font-medium text-muted">All providers</p>
+        <p className="mb-3 text-xs font-medium text-muted">所有提供商</p>
         {filteredProviders.length ? (
           <div className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
             {filteredProviders.map((provider) => (
@@ -107,8 +107,8 @@ export const DynamicSecretProviderSelect = ({
               <EmptyMedia variant="icon">
                 <SearchIcon />
               </EmptyMedia>
-              <EmptyTitle>No matching providers</EmptyTitle>
-              <EmptyDescription>Try a different search term.</EmptyDescription>
+              <EmptyTitle>无匹配的提供商</EmptyTitle>
+              <EmptyDescription>试试其他搜索词。</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}

@@ -33,14 +33,13 @@ export const AzureKeyVaultPkiSyncFields = () => {
         render={({ field: { value, onChange, ...field }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Vault Base URL
+              Vault 基础 URL
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Enter your Azure Key Vault URL. This is the base URL for your Azure Key Vault,
-                  e.g. https://example.vault.azure.net.
+                  输入您的 Azure Key Vault URL。这是您 Azure Key Vault 的基础 URL，例如 https://example.vault.azure.net。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

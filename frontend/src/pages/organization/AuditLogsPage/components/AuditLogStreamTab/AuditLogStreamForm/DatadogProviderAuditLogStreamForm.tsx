@@ -33,7 +33,7 @@ const formSchema = z.object({
     token: z
       .string()
       .trim()
-      .regex(/^[a-fA-F0-9]{32}$/, "Invalid Datadog API key format")
+      .regex(/^[a-fA-F0-9]{32}$/, "Datadog API 密钥格式无效")
   }),
   ...auditLogStreamFiltersSchema.shape
 });
@@ -73,14 +73,14 @@ export const DatadogProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: 
           control={control}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="datadog-region">Datadog Region</FieldLabel>
+              <FieldLabel htmlFor="datadog-region">Datadog 区域</FieldLabel>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger
                   id="datadog-region"
                   className="w-full"
                   isError={Boolean(error?.message)}
                 >
-                  <SelectValue placeholder="Select a region" />
+                  <SelectValue placeholder="选择区域" />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.entries(DATADOG_ENDPOINTS).map(([k, v]) => (
@@ -101,7 +101,7 @@ export const DatadogProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: 
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="datadog-token">Datadog Token</FieldLabel>
+              <FieldLabel htmlFor="datadog-token">Datadog 令牌</FieldLabel>
               <SecretInput
                 value={value}
                 onChange={(e) => onChange(e.target.value)}

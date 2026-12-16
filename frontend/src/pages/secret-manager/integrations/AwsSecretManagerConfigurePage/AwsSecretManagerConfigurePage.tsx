@@ -90,20 +90,20 @@ const awsRegions = [
 
 const mappingBehaviors = [
   {
-    label: "Many to One (All Infisical secrets will be mapped to a single AWS secret)",
+    label: "多对一（所有 Infisical 密钥都将映射到单个 AWS 密钥）",
     value: IntegrationMappingBehavior.MANY_TO_ONE
   },
   {
-    label: "One to One - (Each Infisical secret will be mapped to its own AWS secret)",
+    label: "一对一 -（每个 Infisical 密钥将映射到其各自的 AWS 密钥）",
     value: IntegrationMappingBehavior.ONE_TO_ONE
   }
 ];
 
 const schema = z
   .object({
-    awsRegion: z.string().trim().min(1, { message: "AWS region is required" }),
-    secretPath: z.string().trim().min(1, { message: "Secret path is required" }),
-    sourceEnvironment: z.string().trim().min(1, { message: "Source environment is required" }),
+    awsRegion: z.string().trim().min(1, { message: "AWS 区域为必填项" }),
+    secretPath: z.string().trim().min(1, { message: "密钥路径为必填项" }),
+    sourceEnvironment: z.string().trim().min(1, { message: "源环境为必填项" }),
     secretPrefix: z.string().default(""),
     secretName: z.string().trim().min(1).optional(),
     mappingBehavior: z.nativeEnum(IntegrationMappingBehavior),
@@ -124,7 +124,7 @@ const schema = z
         val.secretName &&
         val.secretName !== ""),
     {
-      message: "Secret name must be defined for many-to-one integrations",
+      message: "多对一集成必须定义密钥名称",
       path: ["secretName"]
     }
   );
@@ -232,17 +232,16 @@ export const AwsSecretManagerConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && !isIntegrationAuthAwsKmsKeysLoading ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up AWS Secrets Manager Integration" />
+      <PageTitle title="配置 AWS Secrets Manager 集成" />
       <form onSubmit={handleSubmit(handleButtonClick)}>
         <Card className="w-full max-w-lg">
           <CardHeader>
             <CardTitle>
-              <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS logo" />
-              <span>AWS Secrets Manager Integration</span>
+              <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS 徽标" />
+              <span>AWS Secrets Manager 集成</span>
             </CardTitle>
             <CardDescription>
-              Choose which environment in Infisical you want to sync to secerts in AWS Secrets
-              Manager.
+              选择要将 Infisical 中的哪个环境同步到 AWS Secrets Manager 中的密钥。
             </CardDescription>
             <CardAction>
               <Badge variant="info" asChild>
@@ -252,7 +251,7 @@ export const AwsSecretManagerConfigurePage = () => {
                   rel="noopener noreferrer"
                 >
                   <FontAwesomeIcon icon={faBookOpen} />
-                  Docs
+                  文档
                   <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                 </a>
               </Badge>
@@ -261,8 +260,8 @@ export const AwsSecretManagerConfigurePage = () => {
           <CardContent className="flex flex-col gap-5">
             <Tabs defaultValue={TabSections.Connection}>
               <TabsList variant="project">
-                <TabsTrigger value={TabSections.Connection}>Connection</TabsTrigger>
-                <TabsTrigger value={TabSections.Options}>Options</TabsTrigger>
+                <TabsTrigger value={TabSections.Connection}>连接</TabsTrigger>
+                <TabsTrigger value={TabSections.Options}>选项</TabsTrigger>
               </TabsList>
               <TabsContent value={TabSections.Connection}>
                 <motion.div
@@ -278,7 +277,7 @@ export const AwsSecretManagerConfigurePage = () => {
                     render={({ field, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor="awssecretmanager-sourceenvironment">
-                          Project Environment
+                          项目环境
                         </FieldLabel>
                         <Select
                           value={field.value}
@@ -320,7 +319,7 @@ export const AwsSecretManagerConfigurePage = () => {
                     name="secretPath"
                     render={({ field, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="awssecretmanager-secretpath">Secrets Path</FieldLabel>
+                        <FieldLabel htmlFor="awssecretmanager-secretpath">密钥路径</FieldLabel>
                         <SecretPathInput
                           {...field}
                           environment={selectedSourceEnvironment}
@@ -341,7 +340,7 @@ export const AwsSecretManagerConfigurePage = () => {
                     name="awsRegion"
                     render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="awssecretmanager-awsregion">AWS region</FieldLabel>
+                        <FieldLabel htmlFor="awssecretmanager-awsregion">AWS 区域</FieldLabel>
                         <Select defaultValue={field.value} onValueChange={(e) => onChange(e)}>
                           <SelectTrigger
                             className="w-full"
@@ -378,7 +377,7 @@ export const AwsSecretManagerConfigurePage = () => {
                     render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor="awssecretmanager-mappingbehavior">
-                          Mapping Behavior
+                          映射行为
                         </FieldLabel>
                         <Select
                           defaultValue={field.value}
@@ -425,7 +424,7 @@ export const AwsSecretManagerConfigurePage = () => {
                       render={({ field, fieldState: { error } }) => (
                         <Field className="mb-4" data-invalid={Boolean(error)}>
                           <FieldLabel htmlFor="awssecretmanager-secretname">
-                            AWS SM Secret Name
+                            AWS SM 密钥名称
                           </FieldLabel>
                           <Input
                             placeholder={`${currentProject.name
@@ -463,7 +462,7 @@ export const AwsSecretManagerConfigurePage = () => {
                       name="shouldTag"
                       render={({ field: { onChange, value } }) => (
                         <Field orientation="horizontal">
-                          <FieldLabel htmlFor="tag-aws">Tag in AWS Secrets Manager</FieldLabel>
+                          <FieldLabel htmlFor="tag-aws">AWS Secrets Manager 中的标签</FieldLabel>
                           <Toggle
                             id="tag-aws"
                             onCheckedChange={(isChecked) => {
@@ -493,7 +492,7 @@ export const AwsSecretManagerConfigurePage = () => {
                         render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                           <Field className="mb-4" data-invalid={Boolean(error)}>
                             <FieldLabel htmlFor="awssecretmanager-metadatasyncmode">
-                              Tag Sync Mode
+                              标签同步模式
                             </FieldLabel>
                             <Select
                               defaultValue={field.value}
@@ -517,13 +516,13 @@ export const AwsSecretManagerConfigurePage = () => {
                                   value={IntegrationMetadataSyncMode.SECRET_METADATA}
                                   key={`sync-mode-${IntegrationMetadataSyncMode.SECRET_METADATA}`}
                                 >
-                                  Secret Metadata
+                                  密钥元数据
                                 </SelectItem>
                                 <SelectItem
                                   value={IntegrationMetadataSyncMode.CUSTOM}
                                   key={`sync-mode-${IntegrationMetadataSyncMode.CUSTOM}`}
                                 >
-                                  Custom
+                                  自定义
                                 </SelectItem>
                               </SelectContent>
                             </Select>
@@ -544,7 +543,7 @@ export const AwsSecretManagerConfigurePage = () => {
                           name="tags.0.key"
                           render={({ field, fieldState: { error } }) => (
                             <Field className="mb-4" data-invalid={Boolean(error)}>
-                              <FieldLabel htmlFor="awssecretmanager-tags-0-key">Tag Key</FieldLabel>
+                              <FieldLabel htmlFor="awssecretmanager-tags-0-key">标签键</FieldLabel>
                               <Input
                                 placeholder="managed-by"
                                 {...field}
@@ -568,7 +567,7 @@ export const AwsSecretManagerConfigurePage = () => {
                           render={({ field, fieldState: { error } }) => (
                             <Field className="mb-4" data-invalid={Boolean(error)}>
                               <FieldLabel htmlFor="awssecretmanager-tags-0-value">
-                                Tag Value
+                                标签值
                               </FieldLabel>
                               <Input
                                 placeholder="infisical"
@@ -595,7 +594,7 @@ export const AwsSecretManagerConfigurePage = () => {
                     render={({ field, fieldState: { error } }) => (
                       <Field className="mt-4 mb-4" data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor="awssecretmanager-secretprefix">
-                          Secret Prefix
+                          密钥前缀
                         </FieldLabel>
                         <Input
                           placeholder="INFISICAL_"
@@ -620,7 +619,7 @@ export const AwsSecretManagerConfigurePage = () => {
                     name="kmsKeyId"
                     render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="awssecretmanager-kmskeyid">Encryption Key</FieldLabel>
+                        <FieldLabel htmlFor="awssecretmanager-kmskeyid">加密密钥</FieldLabel>
                         <Select defaultValue={field.value} onValueChange={(e) => onChange(e)}>
                           <SelectTrigger
                             className="w-full"
@@ -641,7 +640,7 @@ export const AwsSecretManagerConfigurePage = () => {
                               })
                             ) : (
                               <SelectItem disabled value="no-keys" key="no-keys">
-                                No KMS keys available
+                                无可用 KMS 密钥
                               </SelectItem>
                             )}
                           </SelectContent>
@@ -660,7 +659,7 @@ export const AwsSecretManagerConfigurePage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button type="submit" isPending={isSubmitting} variant="project">
-              Create Integration
+              创建集成
             </Button>
           </CardFooter>
         </Card>
@@ -668,19 +667,17 @@ export const AwsSecretManagerConfigurePage = () => {
         <div className="mt-6 flex w-full max-w-lg flex-col rounded-md border border-border-control bg-surface-raised p-4">
           <div className="flex flex-row items-center">
             <FontAwesomeIcon icon={faCircleInfo} className="text-xl text-foreground-secondary" />{" "}
-            <span className="text-md ml-3 text-foreground">Pro Tip</span>
+            <span className="text-md ml-3 text-foreground">实用提示</span>
           </div>
           <span className="mt-4 text-sm text-label">
-            After creating an integration, your secrets will start syncing immediately. This might
-            cause an unexpected override of current secrets in AWS Secrets Manager with secrets from
-            Infisical.
+            创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 AWS Secrets Manager 中的现有密钥。
           </span>
         </div>
       </form>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up AWS Secrets Manager Integration" />
+      <PageTitle title="配置 AWS Secrets Manager 集成" />
       {isintegrationAuthLoading || isIntegrationAuthAwsKmsKeysLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -692,7 +689,7 @@ export const AwsSecretManagerConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -701,7 +698,7 @@ export const AwsSecretManagerConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

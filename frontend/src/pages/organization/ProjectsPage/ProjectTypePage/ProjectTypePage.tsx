@@ -230,19 +230,19 @@ const ProjectTableHeaderRow = ({
 
   return (
     <TableRow>
-      <TableHead aria-label="Icon" className="w-0" />
+      <TableHead aria-label="图标" className="w-0" />
       <TableHead
         sortDirection={nameSortDirection}
         onSortChange={(direction) => onSortChange(SearchProjectSortBy.Name, direction)}
       >
-        Name
+        名称
         <ChevronDownIcon className={getSortIconClassName(nameSortDirection)} />
       </TableHead>
       <TableHead
         sortDirection={descriptionSortDirection}
         onSortChange={(direction) => onSortChange(SearchProjectSortBy.Description, direction)}
       >
-        Description
+        描述
         <ChevronDownIcon className={getSortIconClassName(descriptionSortDirection)} />
       </TableHead>
       <TableHead
@@ -250,10 +250,10 @@ const ProjectTableHeaderRow = ({
         sortDirection={createdAtSortDirection}
         onSortChange={(direction) => onSortChange(SearchProjectSortBy.CreatedAt, direction)}
       >
-        Created
+        已创建
         <ChevronDownIcon className={getSortIconClassName(createdAtSortDirection)} />
       </TableHead>
-      <TableHead className="w-0">{hasStatusColumn ? "Status" : null}</TableHead>
+      <TableHead className="w-0">{hasStatusColumn ? "状态" : null}</TableHead>
     </TableRow>
   );
 };
@@ -301,7 +301,7 @@ export const ProjectTypePage = () => {
       });
     } else if (isSecretScanningProjectError) {
       // Failed queries are not reported globally, so without this the page would stay blank.
-      createNotification({ type: "error", text: "Couldn't open Secret Scanning. Try again." });
+      createNotification({ type: "error", text: "无法打开密钥扫描。请重试。" });
       navigate({ to: "/organizations/$orgId/projects", params: { orgId } });
     }
   }, [projectType, secretScanningProjectId, isSecretScanningProjectError, orgId, navigate]);
@@ -383,7 +383,7 @@ const ProjectTypeContent = ({
 
   return (
     <div className="mx-auto flex max-w-8xl flex-col">
-      <PageTitle title={`${typeTitle} Projects`} />
+      <PageTitle title={`${typeTitle} 个项目`} />
       <link rel="icon" href="/infisical.ico" />
       <PageHeader
         title={typeTitle}
@@ -392,7 +392,7 @@ const ProjectTypeContent = ({
         backLink={
           <Link to="/organizations/$orgId/projects" params={{ orgId }}>
             <ChevronLeftIcon aria-hidden className="size-4" />
-            Organization
+            组织
           </Link>
         }
       />
@@ -531,7 +531,7 @@ const MyProjectsForType = ({
       <IconButton
         variant="ghost"
         size="xs"
-        aria-label="Remove from favorites"
+        aria-label="从收藏中移除"
         className="text-warning hover:text-warning/75"
         onClick={(e) => {
           e.stopPropagation();
@@ -544,7 +544,7 @@ const MyProjectsForType = ({
       <IconButton
         variant="ghost-muted"
         size="xs"
-        aria-label="Add to favorites"
+        aria-label="添加到收藏"
         onClick={(e) => {
           e.stopPropagation();
           addProjectToFavorites(workspace.id);
@@ -597,7 +597,7 @@ const MyProjectsForType = ({
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <p className="line-clamp-2 text-sm leading-relaxed text-accent">
-            {workspace.description || <span className="text-muted italic">No description</span>}
+            {workspace.description || <span className="text-muted italic">暂无描述</span>}
           </p>
           <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
             {projectType !== ProjectType.AgentVault && (
@@ -606,13 +606,13 @@ const MyProjectsForType = ({
                 <span>
                   <span className="text-xs font-medium text-foreground">{environmentCount}</span>{" "}
                   <span className="text-xs">
-                    {environmentCount === 1 ? "Environment" : "Environments"}
+                    {environmentCount === 1 ? "环境" : "环境"}
                   </span>
                 </span>
               </span>
             )}
             <span className="ml-auto text-muted">
-              <span className="text-xs">Created </span>
+              <span className="text-xs">已创建 </span>
               <span className="text-xs font-medium text-foreground">
                 {format(new Date(workspace.createdAt), "MMM d, yyyy")}
               </span>
@@ -756,8 +756,8 @@ const MyProjectsForType = ({
           <EmptyMedia variant="icon">
             <SearchIcon />
           </EmptyMedia>
-          <EmptyTitle>No projects match your search</EmptyTitle>
-          <EmptyDescription>Try a different search term.</EmptyDescription>
+          <EmptyTitle>没有与您的搜索匹配的项目</EmptyTitle>
+          <EmptyDescription>试试其他搜索词。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -906,7 +906,7 @@ const AllProjectsForType = ({
       {
         onSuccess: () => {
           handlePopUpToggle("leaveProjectConfirmation", false);
-          createNotification({ text: "Removed your direct project membership", type: "success" });
+          createNotification({ text: "已移除您的直接项目成员身份", type: "success" });
         }
       }
     );
@@ -1000,11 +1000,11 @@ const AllProjectsForType = ({
                           <Badge variant="info" asChild>
                             <button
                               type="button"
-                              aria-label={`Membership options for ${workspace.name}`}
+                              aria-label={`${workspace.name} 的成员选项`}
                               className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                             >
                               <CheckIcon />
-                              Joined
+                              已加入
                               <ChevronDownIcon />
                             </button>
                           </Badge>
@@ -1016,13 +1016,13 @@ const AllProjectsForType = ({
                                 handlePopUpOpen("leaveProjectConfirmation", workspace)
                               }
                             >
-                              Leave Project
+                              退出项目
                             </DropdownMenuItem>
                           ) : (
                             <div className="max-w-60 px-2 py-2 text-sm text-muted">
                               {workspace.isDirectMember
-                                ? "Ask a project admin to upgrade this project before you can leave."
-                                : "You have access through a group. Ask a group admin to remove your access."}
+                                ? "请先联系项目管理员升级此项目，然后您才能离开。"
+                                : "您通过用户组获得了访问权限。请联系用户组管理员移除您的访问权限。"}
                             </div>
                           )}
                         </DropdownMenuContent>
@@ -1066,7 +1066,7 @@ const AllProjectsForType = ({
                               {adminAccessButton("Become Admin")}
                             </TooltipTrigger>
                             <TooltipContent>
-                              You have access through a group. Become a direct admin.
+                              您通过用户组拥有访问权限。请成为直接管理员。
                             </TooltipContent>
                           </Tooltip>
                         </div>
@@ -1089,13 +1089,12 @@ const AllProjectsForType = ({
                                 }}
                               >
                                 <ClockIcon />
-                                Requested
+                                已请求
                               </button>
                             </Badge>
                           </TooltipTrigger>
                           <TooltipContent>
-                            Requested on {format(requestedAt, "MMM d, yyyy 'at' h:mm a")}. Click to
-                            resend.
+                            请求于 {format(requestedAt, "MMM d, yyyy 'at' h:mm a")}。点击重新发送。
                           </TooltipContent>
                         </Tooltip>
                       );
@@ -1109,7 +1108,7 @@ const AllProjectsForType = ({
                           handlePopUpOpen("requestAccessConfirmation", workspace);
                         }}
                       >
-                        Request Access
+                        请求访问权限
                       </Button>
                     );
                   })()}
@@ -1134,8 +1133,8 @@ const AllProjectsForType = ({
           <EmptyMedia variant="icon">
             <SearchIcon />
           </EmptyMedia>
-          <EmptyTitle>No projects match your search</EmptyTitle>
-          <EmptyDescription>Try a different search term.</EmptyDescription>
+          <EmptyTitle>没有与您的搜索匹配的项目</EmptyTitle>
+          <EmptyDescription>试试其他搜索词。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     ) : (
@@ -1196,18 +1195,17 @@ const AllProjectsForType = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Leave {projectToLeave?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>离开 {projectToLeave?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Leaving removes your direct membership in this project. Any access you have through a
-              group will remain.
+              离开将移除您在此项目中的直接成员身份。您通过用户组获得的任何访问权限仍将保留。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
-            inputProps={{ placeholder: "Type confirm here" }}
+            inputProps={{ placeholder: "在此输入 confirm" }}
             onConfirm={handleLeaveProject}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+            <AlertDialogCancel variant="outline">取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -1215,7 +1213,7 @@ const AllProjectsForType = ({
                 handleLeaveProject();
               }}
             >
-              Leave Project
+              退出项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1276,7 +1274,7 @@ const Toolbar = ({
                   <IconButton
                     variant="outline"
                     size="sm"
-                    aria-label="Grid view"
+                    aria-label="网格视图"
                     className="rounded-r-none"
                     isDisabled
                   >
@@ -1284,7 +1282,7 @@ const Toolbar = ({
                   </IconButton>
                 </span>
               </TooltipTrigger>
-              <TooltipContent>Disabled across All Project view.</TooltipContent>
+              <TooltipContent>在“所有项目”视图中已禁用。</TooltipContent>
             </Tooltip>
           ) : (
             <IconButton
@@ -1294,7 +1292,7 @@ const Toolbar = ({
                   : "outline"
               }
               size="sm"
-              aria-label="Grid view"
+              aria-label="网格视图"
               className={projectsViewMode === ProjectsViewMode.GRID ? "z-10" : ""}
               onClick={() => onViewModeChange(ProjectsViewMode.GRID)}
             >
@@ -1308,7 +1306,7 @@ const Toolbar = ({
                 : "outline"
             }
             size="sm"
-            aria-label="List view"
+            aria-label="列表视图"
             onClick={() => onViewModeChange(ProjectsViewMode.LIST)}
           >
             <ListIcon />
@@ -1326,7 +1324,7 @@ const Toolbar = ({
                     onClick={onAddNewProject}
                   >
                     <PlusIcon />
-                    New Project
+                    新建项目
                   </Button>
                 )}
               </OrgPermissionCan>
@@ -1354,8 +1352,8 @@ const EmptyState = ({
         <EmptyMedia variant="icon">
           <ProductIcon />
         </EmptyMedia>
-        <EmptyTitle>No {typeTitle} projects yet</EmptyTitle>
-        <EmptyDescription>Create your first {typeTitle} project to get started.</EmptyDescription>
+        <EmptyTitle>否 {typeTitle} 项目</EmptyTitle>
+        <EmptyDescription>创建您的首个 {typeTitle} 项目以开始使用。</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <OrgPermissionCan I={OrgPermissionActions.Create} an={OrgPermissionSubjects.Project}>
@@ -1366,7 +1364,7 @@ const EmptyState = ({
               onClick={onAddNewProject}
             >
               <PlusIcon />
-              Create Project
+              创建项目
             </Button>
           )}
         </OrgPermissionCan>

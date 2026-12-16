@@ -44,46 +44,46 @@ type Props = {
 type SelectOption = { label: string; value: string };
 
 const GCP_REGIONS: SelectOption[] = [
-  { label: "Johannesburg", value: "africa-south1" },
-  { label: "Taiwan", value: "asia-east1" },
-  { label: "Hong Kong", value: "asia-east2" },
-  { label: "Tokyo", value: "asia-northeast1" },
-  { label: "Osaka", value: "asia-northeast2" },
-  { label: "Seoul", value: "asia-northeast3" },
-  { label: "Mumbai", value: "asia-south1" },
-  { label: "Delhi", value: "asia-south2" },
-  { label: "Singapore", value: "asia-southeast1" },
-  { label: "Jakarta", value: "asia-southeast2" },
-  { label: "Sydney", value: "australia-southeast1" },
-  { label: "Melbourne", value: "australia-southeast2" },
-  { label: "Warsaw", value: "europe-central2" },
-  { label: "Finland", value: "europe-north1" },
-  { label: "Belgium", value: "europe-west1" },
-  { label: "London", value: "europe-west2" },
-  { label: "Frankfurt", value: "europe-west3" },
-  { label: "Netherlands", value: "europe-west4" },
-  { label: "Zurich", value: "europe-west6" },
-  { label: "Milan", value: "europe-west8" },
-  { label: "Paris", value: "europe-west9" },
-  { label: "Berlin", value: "europe-west10" },
-  { label: "Turin", value: "europe-west12" },
-  { label: "Madrid", value: "europe-southwest1" },
-  { label: "Doha", value: "me-central1" },
+  { label: "约翰内斯堡", value: "africa-south1" },
+  { label: "中国台湾", value: "asia-east1" },
+  { label: "香港", value: "asia-east2" },
+  { label: "东京", value: "asia-northeast1" },
+  { label: "大阪", value: "asia-northeast2" },
+  { label: "首尔", value: "asia-northeast3" },
+  { label: "孟买", value: "asia-south1" },
+  { label: "德里", value: "asia-south2" },
+  { label: "新加坡", value: "asia-southeast1" },
+  { label: "雅加达", value: "asia-southeast2" },
+  { label: "悉尼", value: "australia-southeast1" },
+  { label: "墨尔本", value: "australia-southeast2" },
+  { label: "华沙", value: "europe-central2" },
+  { label: "芬兰", value: "europe-north1" },
+  { label: "比利时", value: "europe-west1" },
+  { label: "伦敦", value: "europe-west2" },
+  { label: "法兰克福", value: "europe-west3" },
+  { label: "荷兰", value: "europe-west4" },
+  { label: "苏黎世", value: "europe-west6" },
+  { label: "米兰", value: "europe-west8" },
+  { label: "巴黎", value: "europe-west9" },
+  { label: "柏林", value: "europe-west10" },
+  { label: "都灵", value: "europe-west12" },
+  { label: "马德里", value: "europe-southwest1" },
+  { label: "多哈", value: "me-central1" },
   { label: "Dammam", value: "me-central2" },
-  { label: "Tel Aviv", value: "me-west1" },
-  { label: "Montréal", value: "northamerica-northeast1" },
-  { label: "Toronto", value: "northamerica-northeast2" },
-  { label: "São Paulo", value: "southamerica-east1" },
-  { label: "Santiago", value: "southamerica-west1" },
-  { label: "Iowa", value: "us-central1" },
-  { label: "South Carolina", value: "us-east1" },
-  { label: "North Virginia", value: "us-east4" },
+  { label: "特拉维夫", value: "me-west1" },
+  { label: "蒙特利尔", value: "northamerica-northeast1" },
+  { label: "多伦多", value: "northamerica-northeast2" },
+  { label: "圣保罗", value: "southamerica-east1" },
+  { label: "圣地亚哥", value: "southamerica-west1" },
+  { label: "爱荷华", value: "us-central1" },
+  { label: "南卡罗来纳州", value: "us-east1" },
+  { label: "弗吉尼亚北部", value: "us-east4" },
   { label: "Columbus", value: "us-east5" },
-  { label: "Dallas", value: "us-south1" },
-  { label: "Oregon", value: "us-west1" },
-  { label: "Los Angeles", value: "us-west2" },
-  { label: "Salt Lake City", value: "us-west3" },
-  { label: "Las Vegas", value: "us-west4" }
+  { label: "达拉斯", value: "us-south1" },
+  { label: "俄勒冈", value: "us-west1" },
+  { label: "洛杉矶", value: "us-west2" },
+  { label: "盐湖城", value: "us-west3" },
+  { label: "拉斯维加斯", value: "us-west4" }
 ];
 
 const formatOptionLabel = ({ value, label }: SelectOption) => (
@@ -257,7 +257,7 @@ export const GcpKmsForm = ({
       if (requestId !== keyLookupRequestId.current) return;
 
       createNotification({
-        text: "Failed to load GCP KMS keys",
+        text: "加载 GCP KMS 密钥失败",
         type: "error"
       });
     }
@@ -276,7 +276,7 @@ export const GcpKmsForm = ({
           });
 
           createNotification({
-            text: "GCP external KMS details updated",
+            text: "已更新 GCP 外部 KMS 详情",
             type: "success"
           });
           onCompleted();
@@ -312,7 +312,7 @@ export const GcpKmsForm = ({
           });
 
           createNotification({
-            text: "GCP external KMS configuration updated",
+            text: "GCP 外部 KMS 配置已更新",
             type: "success"
           });
           onCompleted();
@@ -342,7 +342,7 @@ export const GcpKmsForm = ({
         });
 
         createNotification({
-          text: "GCP external KMS details updated",
+          text: "已更新 GCP 外部 KMS 详情",
           type: "success"
         });
       } else if (!kms && formType === "newGcpKms") {
@@ -379,7 +379,7 @@ export const GcpKmsForm = ({
         });
 
         createNotification({
-          text: "GCP external KMS created",
+          text: "GCP 外部 KMS 已创建",
           type: "success"
         });
       }
@@ -387,7 +387,7 @@ export const GcpKmsForm = ({
       onCompleted();
     } catch {
       createNotification({
-        text: kms ? "Failed to update GCP external KMS" : "Failed to create GCP external KMS",
+        text: kms ? "更新 GCP 外部 KMS 失败" : "创建 GCP 外部 KMS 失败",
         type: "error"
       });
     }
@@ -421,10 +421,10 @@ export const GcpKmsForm = ({
       name="credentialFile"
       render={({ field: { onChange }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
-          <FieldLabel>Service Account Credential JSON</FieldLabel>
+          <FieldLabel>服务账户凭据 JSON</FieldLabel>
           <FileDropzone
             accept=".json,application/json"
-            description=".json service account credential, up to 8 KB"
+            description=".json 服务账户凭证，最大 8 KB"
             files={credentialFiles}
             accentClassName={isSubOrganization ? "text-sub-org" : "text-org"}
             activeFrameClassName={isSubOrganization ? "text-sub-org" : "text-org"}
@@ -456,7 +456,7 @@ export const GcpKmsForm = ({
             }}
           />
           <FieldDescription>
-            Used only to discover and access KMS keys in the selected project.
+            仅用于发现和访问所选项目中的 KMS 密钥。
           </FieldDescription>
           <FieldError>{error?.message}</FieldError>
         </Field>
@@ -500,7 +500,7 @@ export const GcpKmsForm = ({
               name="name"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="gcp-kms-alias">Alias</FieldLabel>
+                  <FieldLabel htmlFor="gcp-kms-alias">别名</FieldLabel>
                   <Input
                     {...field}
                     id="gcp-kms-alias"
@@ -519,13 +519,13 @@ export const GcpKmsForm = ({
               name="description"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="gcp-kms-description">Description</FieldLabel>
+                  <FieldLabel htmlFor="gcp-kms-description">描述</FieldLabel>
                   <Input
                     {...field}
                     id="gcp-kms-description"
                     value={field.value ?? ""}
                     isError={Boolean(error)}
-                    placeholder="KMS for production organization data"
+                    placeholder="用于生产环境组织数据的 KMS"
                   />
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -540,10 +540,10 @@ export const GcpKmsForm = ({
               name="gcpRegion"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="gcp-kms-region">GCP Region</FieldLabel>
+                  <FieldLabel htmlFor="gcp-kms-region">GCP 区域</FieldLabel>
                   <Combobox
                     id="gcp-kms-region"
-                    placeholder="Select a GCP region"
+                    placeholder="选择 GCP 区域"
                     options={GCP_REGIONS}
                     value={field.value}
                     isError={Boolean(error)}
@@ -572,7 +572,7 @@ export const GcpKmsForm = ({
               name="keyObject"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="gcp-kms-key">GCP Key</FieldLabel>
+                  <FieldLabel htmlFor="gcp-kms-key">GCP 密钥</FieldLabel>
                   <Combobox
                     id="gcp-kms-key"
                     placeholder={getPlaceholderText()}

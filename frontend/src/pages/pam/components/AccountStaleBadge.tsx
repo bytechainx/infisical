@@ -12,13 +12,12 @@ export const AccountStaleBadge = ({ isStale }: { isStale: boolean }) => {
       <TooltipTrigger asChild>
         <Badge variant="neutral">
           <AlertTriangle className="size-3" />
-          Stale
+          已失效
         </Badge>
       </TooltipTrigger>
       <TooltipContent className="max-w-xs">
         <p>
-          The latest discovery scan didn&apos;t find this account in the environment. It still works
-          normally, including rotation and access, so delete it if it&apos;s really gone.
+          最新的发现扫描未在该环境中找到此账户。它仍可正常工作（包括轮换和访问），如果确实已不存在，请将其删除。
         </p>
       </TooltipContent>
     </Tooltip>

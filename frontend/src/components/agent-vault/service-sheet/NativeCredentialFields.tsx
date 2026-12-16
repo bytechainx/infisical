@@ -114,12 +114,12 @@ export const NativeCredentialFields = ({
             name="username"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Username</FieldLabel>
+                <FieldLabel>用户名</FieldLabel>
                 <FieldContent>
                   <SecretInput
                     field={field}
-                    label="Username"
-                    placeholder="The user to log in as"
+                    label="用户名"
+                    placeholder="用于登录的用户"
                     isError={Boolean(fieldState.error)}
                     isUntouched={username === UNCHANGED_SECRET}
                     hasStoredSecret={hasStoredKey}
@@ -137,12 +137,12 @@ export const NativeCredentialFields = ({
             name="sshPrivateKey"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel htmlFor={`${baseId}-private-key`}>Private Key</FieldLabel>
+                <FieldLabel htmlFor={`${baseId}-private-key`}>私钥</FieldLabel>
                 <FieldContent>
                   <KeyTextArea
                     field={field}
                     id={`${baseId}-private-key`}
-                    label="Private key"
+                    label="私钥"
                     placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"
                     storedPlaceholder="Stored. Paste a new key to replace it."
                     hasStoredValue={hasStoredKey}
@@ -160,7 +160,7 @@ export const NativeCredentialFields = ({
             render={({ field, fieldState }) => (
               <Field>
                 <div className="flex items-center justify-between gap-2">
-                  <FieldLabel htmlFor={`${baseId}-certificate`}>Certificate (optional)</FieldLabel>
+                  <FieldLabel htmlFor={`${baseId}-certificate`}>证书（可选）</FieldLabel>
                   {hasCertificateToKeep && (
                     <Button
                       type="button"
@@ -168,20 +168,20 @@ export const NativeCredentialFields = ({
                       size="xs"
                       onClick={() => setCertificateRemoved(!isCertificateRemoved)}
                     >
-                      {isCertificateRemoved ? "Keep Certificate" : "Remove Certificate"}
+                      {isCertificateRemoved ? "保留证书" : "移除证书"}
                     </Button>
                   )}
                 </div>
                 <FieldContent>
                   {isCertificateRemoved ? (
                     <FieldDescription>
-                      The stored certificate is removed when you save.
+                      保存后，已存储的证书将被移除。
                     </FieldDescription>
                   ) : (
                     <KeyTextArea
                       field={field}
                       id={`${baseId}-certificate`}
-                      label="Certificate"
+                      label="证书"
                       placeholder="ssh-ed25519-cert-v01@openssh.com AAAA..."
                       storedPlaceholder="Stored. Paste a new certificate to replace it."
                       hasStoredValue={hasCertificateToKeep}
@@ -190,7 +190,7 @@ export const NativeCredentialFields = ({
                   )}
                   {!isCertificateRemoved && (
                     <FieldDescription>
-                      For a server that trusts SSH certificates signed by your authority.
+                      适用于信任由您的颁发机构签发的 SSH 证书的服务器。
                     </FieldDescription>
                   )}
                   <FieldError>{fieldState.error?.message}</FieldError>

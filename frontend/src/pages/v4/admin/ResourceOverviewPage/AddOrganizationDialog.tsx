@@ -31,7 +31,7 @@ type Invitee = {
 
 const schema = z.object({
   name: GenericResourceNameSchema.nonempty("Organization name required"),
-  invitees: z.array(z.custom<Invitee>()).min(1, "At least one admin is required")
+  invitees: z.array(z.custom<Invitee>()).min(1, "至少需要一名管理员")
 });
 
 const USER_LIMIT = 100;
@@ -85,8 +85,8 @@ const AddOrganizationForm = ({ onClose }: { onClose: () => void }) => {
   return (
     <DialogContent pending={pending}>
       <DialogHeader>
-        <DialogTitle>Add organization</DialogTitle>
-        <DialogDescription>Create an organization and assign its initial admins.</DialogDescription>
+        <DialogTitle>添加组织</DialogTitle>
+        <DialogDescription>创建组织并分配初始管理员。</DialogDescription>
       </DialogHeader>
       <form
         id="add-organization"
@@ -96,10 +96,10 @@ const AddOrganizationForm = ({ onClose }: { onClose: () => void }) => {
         }}
       >
         <Stack gap={16}>
-          <Field label="Name" error={errors.name}>
+          <Field label="名称" error={errors.name}>
             <Input
               autoComplete="off"
-              placeholder="My organization"
+              placeholder="我的组织"
               value={name}
               invalid={Boolean(errors.name)}
               onChange={(event) => {
@@ -109,15 +109,15 @@ const AddOrganizationForm = ({ onClose }: { onClose: () => void }) => {
             />
           </Field>
           <Field
-            label="Organization admins"
+            label="组织管理员"
             error={errors.invitees}
-            description="Search users or type an email to invite someone new."
+            description="搜索用户或输入邮箱以邀请新用户。"
           >
             <Combobox
               multiple
-              label="Organization admins"
-              placeholder="Search users or invite by email..."
-              emptyText="No users found. Enter a valid email address to invite a new user."
+              label="组织管理员"
+              placeholder="搜索用户或通过邮箱邀请..."
+              emptyText="未找到用户。请输入有效的邮箱地址以邀请新用户。"
               options={options}
               value={invitees.map((invitee) => invitee.id)}
               invalid={Boolean(errors.invitees)}
@@ -149,10 +149,10 @@ const AddOrganizationForm = ({ onClose }: { onClose: () => void }) => {
       </form>
       <DialogFooter>
         <Button variant="ghost" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button variant="primary" type="submit" form="add-organization" loading={pending}>
-          Add organization
+          添加组织
         </Button>
       </DialogFooter>
     </DialogContent>

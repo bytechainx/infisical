@@ -84,7 +84,7 @@ export const DeleteProjectSection = () => {
       });
 
       createNotification({
-        text: "Successfully deleted project",
+        text: "成功删除项目",
         type: "success"
       });
 
@@ -130,7 +130,7 @@ export const DeleteProjectSection = () => {
     });
 
     createNotification({
-      text: `Successfully ${state ? "enabled" : "disabled"} delete protection`,
+      text: `已成功 ${state ? "enabled" : "disabled"} 删除保护`,
       type: "success"
     });
   };
@@ -143,7 +143,7 @@ export const DeleteProjectSection = () => {
       variant="neutral"
       onClick={() => handlePopUpOpen("leaveWorkspace")}
     >
-      {`Leave ${currentProject?.name}`}
+      {`退出 ${currentProject?.name}`}
     </Button>
   );
 
@@ -161,7 +161,7 @@ export const DeleteProjectSection = () => {
         }
       >
         <Trash2Icon />
-        {`Delete ${currentProject?.name}`}
+        {`删除 ${currentProject?.name}`}
       </Button>
     );
 
@@ -175,8 +175,8 @@ export const DeleteProjectSection = () => {
         </TooltipTrigger>
         <TooltipContent>
           {hasDeleteProtection
-            ? "Disable delete protection before deleting this project."
-            : "Updating delete protection."}
+            ? "删除此项目前请先禁用删除保护。"
+            : "正在更新删除保护。"}
         </TooltipContent>
       </Tooltip>
     );
@@ -186,8 +186,8 @@ export const DeleteProjectSection = () => {
     <>
       <Card className="mb-6 gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Delete Protection</CardTitle>
-          <CardDescription>Prevent this project from being accidentally deleted.</CardDescription>
+          <CardTitle className="font-alliance">删除保护</CardTitle>
+          <CardDescription>防止此项目被意外删除。</CardDescription>
           <CardAction className="@xs:self-center">
             <ProjectPermissionCan
               I={ProjectPermissionActions.Edit}
@@ -199,7 +199,7 @@ export const DeleteProjectSection = () => {
                   variant={scopeVariant}
                   checked={hasDeleteProtection}
                   disabled={!isAllowed || isUpdatingDeleteProtection}
-                  aria-label="Toggle delete protection"
+                  aria-label="切换删除保护"
                   onCheckedChange={handleToggleDeleteProjectProtection}
                 />
               )}
@@ -209,16 +209,16 @@ export const DeleteProjectSection = () => {
         <CardFooter className="min-h-8 border-t border-neutral/15 bg-neutral/5 p-4 pl-6">
           <p className="text-sm text-muted">
             {hasDeleteProtection
-              ? "Delete protection is enabled. Disable it before deleting this project."
-              : "Delete protection is disabled. This project can be deleted by members with permission."}
+              ? "删除保护已启用。删除此项目前请先将其禁用。"
+              : "删除保护已禁用。拥有权限的成员可以删除此项目。"}
           </p>
         </CardFooter>
       </Card>
 
       <Card className="mb-6 gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Leave Project</CardTitle>
-          <CardDescription>Remove your access to this project and its contents.</CardDescription>
+          <CardTitle className="font-alliance">退出项目</CardTitle>
+          <CardDescription>移除您对此项目及其内容的访问权限。</CardDescription>
         </CardHeader>
         <CardFooter className="min-h-8 justify-end border-t border-neutral/15 bg-neutral/5 p-4">
           {isDirectMember ? (
@@ -230,7 +230,7 @@ export const DeleteProjectSection = () => {
                 <span tabIndex={0}>{leaveButton}</span>
               </TooltipTrigger>
               <TooltipContent>
-                You&apos;re a member through a group. Leave the group to remove access.
+                您通过用户组成为成员。请退出该用户组以移除访问权限。
               </TooltipContent>
             </Tooltip>
           )}
@@ -239,8 +239,8 @@ export const DeleteProjectSection = () => {
 
       <Card className="mb-6 gap-0 overflow-hidden border-danger/25 p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Danger Zone</CardTitle>
-          <CardDescription>Permanently delete this project and all of its data.</CardDescription>
+          <CardTitle className="font-alliance">危险操作区</CardTitle>
+          <CardDescription>永久删除此项目及其所有数据。</CardDescription>
         </CardHeader>
         <CardFooter className="min-h-8 justify-end border-t border-danger/15 bg-danger/5 p-4">
           <ProjectPermissionCan
@@ -259,9 +259,9 @@ export const DeleteProjectSection = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Schedule Deletion of {currentProject?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>计划删除 {currentProject?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              {currentProject?.name} will be inaccessible immediately, then permanently deleted on{" "}
+              {currentProject?.name} 将立即无法访问，并于以下时间永久删除：{" "}
               <span className="font-medium text-foreground">
                 {format(addDays(new Date(), 14), "MMM d, yyyy")}
               </span>
@@ -270,10 +270,9 @@ export const DeleteProjectSection = () => {
           </AlertDialogHeader>
           <ul className="list-disc pl-4 text-sm text-label">
             <li>
-              Organization admins can restore it within 14 days. Secrets, environments, and history
-              are preserved.
+              组织管理员可在 14 天内恢复该项目。密钥、环境和历史记录均会保留。
             </li>
-            <li>After 14 days, all project data is wiped and cannot be recovered.</li>
+            <li>14 天后，所有项目数据将被清除且无法恢复。</li>
           </ul>
           <AlertDialogFooter className="sm:justify-between">
             <Button
@@ -285,10 +284,10 @@ export const DeleteProjectSection = () => {
               }}
               isDisabled={isDeleting}
             >
-              Delete Now
+              立即删除
             </Button>
             <div className="flex gap-2">
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant={scopeVariant}
                 onClick={(event) => {
@@ -296,7 +295,7 @@ export const DeleteProjectSection = () => {
                   handleDeleteWorkspaceSubmit(false);
                 }}
               >
-                Confirm
+                确认
               </AlertDialogAction>
             </div>
           </AlertDialogFooter>
@@ -311,12 +310,11 @@ export const DeleteProjectSection = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure you want to delete this project?</AlertDialogTitle>
+            <AlertDialogTitle>确定要删除此项目吗？</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <Alert variant="danger" appearance="borderless">
                 <AlertContent>
-                  Permanently delete {currentProject?.name} and all of its data. This action is not
-                  reversible.
+                  永久删除 {currentProject?.name} 及其所有数据。此操作不可撤销。
                   {currentProject && DELETE_CONSEQUENCES[currentProject.type] && (
                     <> {DELETE_CONSEQUENCES[currentProject.type]}</>
                   )}
@@ -325,13 +323,13 @@ export const DeleteProjectSection = () => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
-            inputProps={{ placeholder: `Type ${CONFIRM_KEYWORD} here` }}
+            inputProps={{ placeholder: `在此输入 ${CONFIRM_KEYWORD}` }}
             onConfirm={() => {
               handleDeleteWorkspaceSubmit(isRestorable);
             }}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -339,7 +337,7 @@ export const DeleteProjectSection = () => {
                 handleDeleteWorkspaceSubmit(isRestorable);
               }}
             >
-              Delete Project
+              删除项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -353,24 +351,23 @@ export const DeleteProjectSection = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure you want to leave this project?</AlertDialogTitle>
+            <AlertDialogTitle>确定要离开此项目吗？</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <Alert variant="warning" appearance="borderless">
                 <AlertContent>
-                  Leaving {currentProject?.name} removes your access to the project and its
-                  contents.
+                  正在离开 {currentProject?.name} 将移除您对该项目及其内容的访问权限。
                 </AlertContent>
               </Alert>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
-            inputProps={{ placeholder: `Type ${CONFIRM_KEYWORD} here` }}
+            inputProps={{ placeholder: `在此输入 ${CONFIRM_KEYWORD}` }}
             onConfirm={() => {
               handleLeaveWorkspaceSubmit();
             }}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="warning"
               onClick={(event) => {
@@ -378,7 +375,7 @@ export const DeleteProjectSection = () => {
                 handleLeaveWorkspaceSubmit();
               }}
             >
-              Leave Project
+              退出项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

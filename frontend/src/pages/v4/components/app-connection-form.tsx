@@ -350,18 +350,18 @@ export function AppConnectionForm({
         {!editing &&
           renderField({
             name: "name",
-            label: "Name",
+            label: "名称",
             placeholder: `my-${preset.app}-connection`,
-            description: "Lowercase letters, numbers and dashes."
+            description: "小写字母、数字和短横线。"
           })}
         {methods.length > 1 && (
           <Controller
             control={control}
             name="method"
             render={({ field }) => (
-              <Field label={preset.methodLabel ?? "Method"} description={method.description}>
+              <Field label={preset.methodLabel ?? "方式"} description={method.description}>
                 <Combobox
-                  label={preset.methodLabel ?? "Method"}
+                  label={preset.methodLabel ?? "方式"}
                   options={methods.map((entry) => ({
                     value: entry.value,
                     label: entry.label
@@ -385,10 +385,10 @@ export function AppConnectionForm({
         {!editing &&
           renderField({
             name: "description",
-            label: "Description",
+            label: "描述",
             kind: "textarea",
             optional: true,
-            placeholder: "What this connection is used for"
+            placeholder: "此连接的用途"
           })}
         {method.redirect && !redirectHref && !failure && (
           <Alert>

@@ -52,8 +52,8 @@ export const TableEmptyRow = ({ colSpan, onAddSecret, onImportSecrets }: Props) 
             <div ref={contentRef} className="sticky left-0 h-full" style={contentStyle}>
               <Empty variant="unstyled" className="h-full">
                 <EmptyHeader>
-                  <EmptyTitle>This table is empty.</EmptyTitle>
-                  <EmptyDescription>Drag and drop a secrets file here</EmptyDescription>
+                  <EmptyTitle>此表格为空。</EmptyTitle>
+                  <EmptyDescription>将密钥文件拖放到此处</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent className="max-w-none flex-row flex-wrap justify-center gap-2">
                   <Tooltip open={!isAllowed ? undefined : false}>
@@ -64,10 +64,10 @@ export const TableEmptyRow = ({ colSpan, onAddSecret, onImportSecrets }: Props) 
                         onClick={() => onImportSecrets("upload")}
                       >
                         <UploadIcon />
-                        Upload Secrets
+                        上传密钥
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Access Denied</TooltipContent>
+                    <TooltipContent>访问被拒绝</TooltipContent>
                   </Tooltip>
                   <Tooltip open={!isAllowed ? undefined : false}>
                     <TooltipTrigger asChild>
@@ -77,19 +77,19 @@ export const TableEmptyRow = ({ colSpan, onAddSecret, onImportSecrets }: Props) 
                         onClick={() => onImportSecrets("paste")}
                       >
                         <ClipboardPasteIcon />
-                        Paste Secrets
+                        粘贴密钥
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Access Denied</TooltipContent>
+                    <TooltipContent>访问被拒绝</TooltipContent>
                   </Tooltip>
                   <Tooltip open={!isAllowed ? undefined : false}>
                     <TooltipTrigger asChild>
                       <Button variant="project" isDisabled={!isAllowed} onClick={onAddSecret}>
                         <PlusIcon />
-                        Add a New Secret
+                        添加新密钥
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Access Denied</TooltipContent>
+                    <TooltipContent>访问被拒绝</TooltipContent>
                   </Tooltip>
                 </EmptyContent>
               </Empty>

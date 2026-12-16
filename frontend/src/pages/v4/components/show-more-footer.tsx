@@ -24,7 +24,7 @@ export const ShowMoreFooter = ({
       <Inline gap={4} wrap={false}>
         {onShowFewer && (
           <Button variant="ghost" onClick={onShowFewer}>
-            Show fewer
+            显示更少
           </Button>
         )}
         {onShowMore && (

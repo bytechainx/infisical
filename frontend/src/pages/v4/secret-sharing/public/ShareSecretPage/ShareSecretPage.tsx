@@ -20,7 +20,7 @@ export const ShareSecretPage = () => {
     <AuthPage
       variant="focused"
       pageTitle="Securely Share Secrets"
-      title="Share a secret"
+      title="共享密钥"
       decal={<ShareHalftone />}
     >
       <Stack gap={24}>

@@ -182,12 +182,12 @@ export const AgentVaultAccessBundlesPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Access Bundles" />
+      <PageTitle title="访问包" />
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={PackageIcon}
-        title="Access Bundles"
-        description="Group the services an agent can reach through a session."
+        title="访问包"
+        description="将 Agent 可通过会话访问的服务进行分组。"
       />
 
       {bundlesNeedingSetup.length > 0 && (
@@ -196,9 +196,9 @@ export const AgentVaultAccessBundlesPage = () => {
           <AlertDescription>
             <p>
               {bundlesNeedingSetupCount === 1
-                ? `${bundlesNeedingSetup[0].name} has services that require your personal values.`
-                : `${bundlesNeedingSetupCount} access bundles have services that require your personal values.`}{" "}
-              Sessions can&apos;t reach those services until you set them up.
+                ? `${bundlesNeedingSetup[0].name} 包含需要您个人值的服务。`
+                : `${bundlesNeedingSetupCount} 个访问包包含需要您个人值的服务。`}{" "}
+              在您完成设置之前，会话无法访问这些服务。
             </p>
             <AlertAction>
               <Button
@@ -212,7 +212,7 @@ export const AgentVaultAccessBundlesPage = () => {
                   })
                 }
               >
-                Set Up on Services
+                在服务上配置
               </Button>
             </AlertAction>
           </AlertDescription>
@@ -222,18 +222,17 @@ export const AgentVaultAccessBundlesPage = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Access Bundles
+            访问包
             <DocumentationLinkBadge href={AgentVaultDocsUrls.accessBundles} />
           </CardTitle>
           <CardDescription>
-            Each bundle holds the services an agent can reach and the members who can create
-            sessions with it.
+            每个套件包含代理可访问的服务以及可使用其创建会话的成员。
           </CardDescription>
           {canCreateBundles && (
             <CardAction>
               <Button variant="av" onClick={() => setIsCreateOpen(true)}>
                 <PlusIcon />
-                Create Access Bundle
+                创建访问包
               </Button>
             </CardAction>
           )}
@@ -249,7 +248,7 @@ export const AgentVaultAccessBundlesPage = () => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search access bundles..."
+              placeholder="搜索访问包..."
             />
           </InputGroup>
         </CardContent>
@@ -264,7 +263,7 @@ export const AgentVaultAccessBundlesPage = () => {
               {!isFiltered && canCreateBundles && (
                 <Button variant="av" onClick={() => setIsCreateOpen(true)}>
                   <PlusIcon />
-                  Create Access Bundle
+                  创建访问包
                 </Button>
               )}
             </Empty>
@@ -279,22 +278,22 @@ export const AgentVaultAccessBundlesPage = () => {
                   sortDirection={sortColumn === SortColumn.Name ? sortDirection : "none"}
                   onSortChange={(direction) => handleSort(SortColumn.Name, direction)}
                 >
-                  Name
+                  名称
                   <ChevronDownIcon className={sortIconClassName(SortColumn.Name)} />
                 </TableHead>
                 <TableHead
                   sortDirection={sortColumn === SortColumn.Services ? sortDirection : "none"}
                   onSortChange={(direction) => handleSort(SortColumn.Services, direction)}
                 >
-                  Services
+                  服务
                   <ChevronDownIcon className={sortIconClassName(SortColumn.Services)} />
                 </TableHead>
-                <TableHead>Members</TableHead>
+                <TableHead>成员</TableHead>
                 <TableHead
                   sortDirection={sortColumn === SortColumn.Created ? sortDirection : "none"}
                   onSortChange={(direction) => handleSort(SortColumn.Created, direction)}
                 >
-                  Created
+                  已创建
                   <ChevronDownIcon className={sortIconClassName(SortColumn.Created)} />
                 </TableHead>
                 <TableHead className="w-0" />
@@ -353,11 +352,11 @@ export const AgentVaultAccessBundlesPage = () => {
                             setBundleToManage(bundle);
                           }}
                         >
-                          {bundle.memberCount} member{bundle.memberCount === 1 ? "" : "s"}
+                          {bundle.memberCount} 成员{bundle.memberCount === 1 ? "" : "s"}
                         </button>
                       ) : (
                         <>
-                          {bundle.memberCount} member{bundle.memberCount === 1 ? "" : "s"}
+                          {bundle.memberCount} 成员{bundle.memberCount === 1 ? "" : "s"}
                         </>
                       )}
                     </TableCell>
@@ -380,11 +379,11 @@ export const AgentVaultAccessBundlesPage = () => {
                             <TooltipTrigger asChild>
                               <Badge variant="warning" data-row-interactive>
                                 <TriangleAlertIcon />
-                                Requires Setup
+                                需要配置
                               </Badge>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-xs">
-                              Your personal values are missing for{" "}
+                              以下项缺少您的个人值：{" "}
                               {nameList(
                                 bundle.servicesRequiringSetup.map((service) => service.name)
                               )}
@@ -401,7 +400,7 @@ export const AgentVaultAccessBundlesPage = () => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label="Open access bundle actions"
+                              aria-label="打开访问包操作"
                               onClick={(event) => event.stopPropagation()}
                             >
                               <MoreHorizontalIcon />
@@ -416,7 +415,7 @@ export const AgentVaultAccessBundlesPage = () => {
                                 }}
                               >
                                 <UsersIcon />
-                                Manage Access
+                                管理访问权限
                               </DropdownMenuItem>
                             )}
                             {canEditBundles && (
@@ -427,7 +426,7 @@ export const AgentVaultAccessBundlesPage = () => {
                                 }}
                               >
                                 <PencilIcon />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                             )}
                             {canDeleteBundles && (
@@ -439,7 +438,7 @@ export const AgentVaultAccessBundlesPage = () => {
                                 }}
                               >
                                 <TrashIcon />
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>

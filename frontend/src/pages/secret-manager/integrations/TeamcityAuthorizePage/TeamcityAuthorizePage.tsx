@@ -69,7 +69,7 @@ export const TeamcityAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize TeamCity Integration" />
+      <PageTitle title="授权 TeamCity 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -77,24 +77,23 @@ export const TeamcityAuthorizePage = () => {
               src="/images/integrations/TeamCity.png"
               height={28}
               width={28}
-              alt="TeamCity logo"
+              alt="TeamCity 徽标"
             />
-            TeamCity Integration
+            TeamCity 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/teamcity" />
           </CardTitle>
           <CardDescription>
-            After adding the details below, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加以下详细信息后，系统将提示您为特定的 Infisical 项目和环境配置集成。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="TeamcityAuthorizePage-field-1">TeamCity Access Token</FieldLabel>
+            <FieldLabel htmlFor="TeamcityAuthorizePage-field-1">TeamCity 访问令牌</FieldLabel>
             <Input
               id="TeamcityAuthorizePage-field-1"
               aria-describedby="TeamcityAuthorizePage-field-1-feedback"
               isError={apiKeyErrorText !== ""}
-              placeholder="Access Token"
+              placeholder="访问令牌"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
             />
@@ -103,7 +102,7 @@ export const TeamcityAuthorizePage = () => {
             )}
           </Field>
           <Field data-invalid={serverUrlErrorText !== ""}>
-            <FieldLabel htmlFor="TeamcityAuthorizePage-field-2">TeamCity Server URL</FieldLabel>
+            <FieldLabel htmlFor="TeamcityAuthorizePage-field-2">TeamCity 服务器 URL</FieldLabel>
             <Input
               id="TeamcityAuthorizePage-field-2"
               aria-describedby="TeamcityAuthorizePage-field-2-feedback"
@@ -121,7 +120,7 @@ export const TeamcityAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to TeamCity
+            连接到 TeamCity
           </Button>
         </CardFooter>
       </Card>

@@ -24,12 +24,12 @@ import { failed, saved } from "../toast";
 import styles from "./tokens-roles.module.css";
 
 const apiTokenExpiry = [
-  { label: "1 day", value: "86400" },
-  { label: "7 days", value: "604800" },
-  { label: "1 month", value: "2592000" },
-  { label: "6 months", value: "15552000" },
-  { label: "12 months", value: "31104000" },
-  { label: "Never", value: "never" }
+  { label: "1 天", value: "86400" },
+  { label: "7 天", value: "604800" },
+  { label: "1 个月", value: "2592000" },
+  { label: "6 个月", value: "15552000" },
+  { label: "12 个月", value: "31104000" },
+  { label: "从不", value: "never" }
 ];
 
 type Scope = { key: number; environment: string; secretPath: string };
@@ -134,23 +134,23 @@ export const ServiceTokenCreateSheet = ({
       <SheetContent size="lg" pending={pending}>
         <SheetHeader>
           <SheetTitle>
-            {project.data ? `Add a service token for ${project.data.name}` : "Add a service token"}
+            {project.data ? `为 ${project.data.name} 添加服务令牌` : "添加服务令牌"}
           </SheetTitle>
-          <SheetDescription>The token is shown once. Save it somewhere safe.</SheetDescription>
+          <SheetDescription>令牌仅显示一次。请将其保存在安全的地方。</SheetDescription>
         </SheetHeader>
         {token ? (
           <SheetBody>
             <Stack gap={16}>
-              <Field label="Copy your service token" wide>
+              <Field label="复制您的服务令牌" wide>
                 <Snippet
                   value={token}
-                  label="Service token"
+                  label="服务令牌"
                   copyLabel="Copy service token"
                   size="md"
                 />
               </Field>
-              <Alert tone="info" title="Copy this token now">
-                Once you close this popup, you will never see your service token again.
+              <Alert tone="info" title="立即复制此令牌">
+                关闭此弹窗后，您将无法再次查看此服务令牌。
               </Alert>
             </Stack>
           </SheetBody>
@@ -165,10 +165,10 @@ export const ServiceTokenCreateSheet = ({
               }}
             >
               <Stack gap={16}>
-                <Field label="Service token name" error={nameError} wide>
+                <Field label="服务令牌名称" error={nameError} wide>
                   <Input
                     autoFocus
-                    placeholder="Type your token name"
+                    placeholder="输入您的令牌名称"
                     value={name}
                     invalid={Boolean(nameError)}
                     onChange={(event) => setName(event.target.value)}
@@ -178,12 +178,12 @@ export const ServiceTokenCreateSheet = ({
                   {scopes.map((scope, index) => (
                     <div key={scope.key} className={styles.scopeRow}>
                       <Field
-                        label={index === 0 ? "Environment" : undefined}
+                        label={index === 0 ? "环境" : undefined}
                         error={environmentError(scope)}
                       >
                         <Combobox
-                          label="Environment"
-                          placeholder="Select environment"
+                          label="环境"
+                          placeholder="选择环境"
                           value={scope.environment || defaultEnvironment}
                           options={environments}
                           loading={project.isPending}
@@ -191,12 +191,12 @@ export const ServiceTokenCreateSheet = ({
                         />
                       </Field>
                       <Field
-                        label={index === 0 ? "Secrets path" : undefined}
+                        label={index === 0 ? "密钥路径" : undefined}
                         error={pathError(scope)}
                       >
                         <Input
-                          aria-label="Secrets path"
-                          placeholder="can be /, /nested/**, /**/deep"
+                          aria-label="密钥路径"
+                          placeholder="可为 /, /nested/**, /**/deep"
                           value={scope.secretPath}
                           invalid={Boolean(pathError(scope))}
                           onChange={(event) =>
@@ -217,7 +217,7 @@ export const ServiceTokenCreateSheet = ({
                             setScopes((current) => current.filter((s) => s.key !== scope.key))
                           }
                         >
-                          Remove scope
+                          移除范围
                         </Button>
                       </div>
                     </div>
@@ -233,22 +233,22 @@ export const ServiceTokenCreateSheet = ({
                       ])
                     }
                   >
-                    Add scope
+                    添加作用域
                   </Button>
                 </Stack>
-                <Field label="Expiration" wide>
+                <Field label="过期时间" wide>
                   <Select
-                    label="Expiration"
-                    placeholder="Select expiration"
+                    label="过期时间"
+                    placeholder="选择过期时间"
                     value={expiresIn}
                     options={apiTokenExpiry}
                     onChange={setExpiresIn}
                   />
                 </Field>
-                <Field label="Permissions" group>
+                <Field label="权限" group>
                   <Stack gap={8}>
-                    <Checkbox label="Read (default)" checked disabled />
-                    <Checkbox label="Write (optional)" checked={write} onChange={setWrite} />
+                    <Checkbox label="读取（默认）" checked disabled />
+                    <Checkbox label="写入（可选）" checked={write} onChange={setWrite} />
                   </Stack>
                 </Field>
               </Stack>
@@ -259,7 +259,7 @@ export const ServiceTokenCreateSheet = ({
           <Inline gap={8} justify="end">
             {token ? (
               <Button variant="primary" onClick={close}>
-                Done
+                完成
               </Button>
             ) : (
               <>
@@ -268,7 +268,7 @@ export const ServiceTokenCreateSheet = ({
                   disabledReason={pending ? "Wait for the token to be created" : undefined}
                   onClick={close}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="accent"
@@ -276,7 +276,7 @@ export const ServiceTokenCreateSheet = ({
                   form="add-service-token-form"
                   loading={pending}
                 >
-                  Create
+                  创建
                 </Button>
               </>
             )}

@@ -27,8 +27,8 @@ export const CaCertModal = ({ popUp, handlePopUpToggle }: Props) => {
     >
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>CA Certificate</DialogTitle>
-          <DialogDescription>Copy or download the CA certificate and its chain.</DialogDescription>
+          <DialogTitle>CA 证书</DialogTitle>
+          <DialogDescription>复制或下载 CA 证书及其证书链。</DialogDescription>
         </DialogHeader>
         {data && (
           <CertificateContent
@@ -38,7 +38,7 @@ export const CaCertModal = ({ popUp, handlePopUpToggle }: Props) => {
           />
         )}
         {!data && isError && (
-          <p className="py-8 text-center text-sm text-danger">Failed to load CA certificate.</p>
+          <p className="py-8 text-center text-sm text-danger">加载 CA 证书失败。</p>
         )}
         {!data && !isError && (
           <div className="py-8">

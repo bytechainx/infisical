@@ -152,10 +152,10 @@ const NavigationCommandMenu = ({
           actionType: item.children ? "drill-down" : "navigation"
         });
       }}
-      title="Search Infisical"
-      description="Search pages, projects, organizations, teams, and commands."
+      title="搜索 Infisical"
+      description="搜索页面、项目、组织、团队和命令。"
       placeholder="Find..."
-      emptyMessage="No matching pages or commands."
+      emptyMessage="无匹配的页面或命令。"
       showFooter={false}
     />
   );
@@ -321,9 +321,9 @@ const useEntityCommandGroups = ({
     teamItems,
     searchStatus,
     searchGroups: [
-      { heading: "Projects", items: projectItems },
-      { heading: "Organizations", items: organizationItems },
-      { heading: "Teams", items: teamItems }
+      { heading: "项目", items: projectItems },
+      { heading: "组织", items: organizationItems },
+      { heading: "团队", items: teamItems }
     ]
   };
 };
@@ -341,52 +341,52 @@ const getNestedCommandGroup = ({
   theme: Theme;
   setTheme: (theme: Theme, source: ThemeChangeSource) => void;
 }): GlobalCommandMenuGroup => ({
-  heading: "Explore",
+  heading: "探索",
   items: [
     {
       id: "command-search-projects",
-      label: "Search Projects…",
+      label: "搜索项目...",
       breadcrumb: "Global / Projects",
       icon: SearchIcon,
       keywords: ["find", "switch", "project"],
-      children: [{ heading: "Projects", items: projectItems }],
+      children: [{ heading: "项目", items: projectItems }],
       drilldownPlaceholder: "Search projects..."
     },
     {
       id: "command-switch-organization",
-      label: "Switch Organization…",
+      label: "切换组织...",
       breadcrumb: "Global / Organizations",
       icon: BuildingIcon,
       keywords: ["team", "workspace", "organization"],
-      children: [{ heading: "Organizations", items: organizationItems }],
+      children: [{ heading: "组织", items: organizationItems }],
       drilldownPlaceholder: "Search organizations..."
     },
     ...(teamItems.length
       ? [
           {
             id: "command-search-teams",
-            label: "Search Teams…",
+            label: "搜索团队...",
             breadcrumb: "Current Organization / Teams",
             icon: UsersIcon,
             keywords: ["group", "members"],
-            children: [{ heading: "Teams", items: teamItems }],
+            children: [{ heading: "团队", items: teamItems }],
             drilldownPlaceholder: "Search teams..."
           }
         ]
       : []),
     {
       id: "command-change-theme",
-      label: "Change Theme…",
+      label: "更改主题…",
       breadcrumb: "Global / Appearance",
       icon: theme === "dark" ? MoonIcon : SunIcon,
       keywords: ["dark", "light", "appearance"],
       children: [
         {
-          heading: "Theme",
+          heading: "主题",
           items: [
             {
               id: "theme-dark",
-              label: "Dark",
+              label: "深色",
               breadcrumb: `Appearance / ${theme === "dark" ? "Current theme" : "Theme"}`,
               icon: theme === "dark" ? CheckIcon : MoonIcon,
               keywords: ["theme"],
@@ -395,7 +395,7 @@ const getNestedCommandGroup = ({
             },
             {
               id: "theme-light",
-              label: "Light",
+              label: "浅色",
               breadcrumb: `Appearance / ${theme === "light" ? "Current theme" : "Theme"}`,
               icon: theme === "light" ? CheckIcon : SunIcon,
               keywords: ["theme"],
@@ -413,7 +413,7 @@ const getNestedCommandGroup = ({
 const getAccountItems = (navigate: ReturnType<typeof useNavigate>): GlobalCommandMenuItem[] => [
   {
     id: "account-personal-settings",
-    label: "Personal Settings",
+    label: "个人设置",
     breadcrumb: "Account / General",
     icon: UserIcon,
     keywords: ["profile", "name", "email", "account"],
@@ -422,7 +422,7 @@ const getAccountItems = (navigate: ReturnType<typeof useNavigate>): GlobalComman
   },
   {
     id: "account-authentication",
-    label: "Authentication",
+    label: "认证",
     breadcrumb: "Account / Personal Settings",
     icon: ShieldCheckIcon,
     keywords: ["password", "mfa", "passkeys", "sessions"],
@@ -447,9 +447,9 @@ const PersonalSettingsCommandMenu = () => {
     <NavigationCommandMenu
       shell="personal-settings"
       searchStatus={entityGroups.searchStatus}
-      browseGroups={[{ heading: "Account", items: accountItems }, nestedGroup]}
+      browseGroups={[{ heading: "账户", items: accountItems }, nestedGroup]}
       searchGroups={[
-        { heading: "Pages & Settings", items: accountItems },
+        { heading: "页面与设置", items: accountItems },
         ...entityGroups.searchGroups
       ]}
     />
@@ -468,7 +468,7 @@ const AdminCommandMenu = () => {
   const adminItems: GlobalCommandMenuItem[] = [
     {
       id: "admin-general",
-      label: "General",
+      label: "常规",
       breadcrumb: "Server Console / Settings",
       icon: CogIcon,
       keywords: ["server", "configuration"],
@@ -477,7 +477,7 @@ const AdminCommandMenu = () => {
     },
     {
       id: "admin-resource-overview",
-      label: "Resource Overview",
+      label: "资源概览",
       breadcrumb: "Server Console / Resources",
       icon: BuildingIcon,
       keywords: ["organizations", "users", "machine identities", "email domains"],
@@ -490,7 +490,7 @@ const AdminCommandMenu = () => {
     },
     {
       id: "admin-access-control",
-      label: "Access Control",
+      label: "访问控制",
       breadcrumb: "Server Console / Administration",
       icon: ShieldIcon,
       keywords: ["permissions", "admins"],
@@ -504,12 +504,12 @@ const AdminCommandMenu = () => {
       shell="admin"
       searchStatus={entityGroups.searchStatus}
       browseGroups={[
-        { heading: "Server Console", items: adminItems },
-        { heading: "Global", items: accountItems.slice(0, 1) },
+        { heading: "服务器控制台", items: adminItems },
+        { heading: "全局", items: accountItems.slice(0, 1) },
         getNestedCommandGroup({ ...entityGroups, theme, setTheme })
       ]}
       searchGroups={[
-        { heading: "Pages & Settings", items: [...adminItems, ...accountItems] },
+        { heading: "页面与设置", items: [...adminItems, ...accountItems] },
         ...entityGroups.searchGroups
       ]}
     />
@@ -545,7 +545,7 @@ const getOrganizationItems = ({
 }): GlobalCommandMenuItem[] => [
   {
     id: `organization-${organizationId}-home`,
-    label: "Organization Home",
+    label: "组织首页",
     breadcrumb: organizationName,
     icon: isRootOrganization ? OrgIcon : SubOrgIcon,
     iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -558,7 +558,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-integrations`,
-          label: "Integrations",
+          label: "集成",
           breadcrumb: `${organizationName} / Organization`,
           icon: BlocksIcon,
           iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -574,7 +574,7 @@ const getOrganizationItems = ({
           ? [
               {
                 id: `organization-${organizationId}-app-connections`,
-                label: "App Connections",
+                label: "应用连接",
                 breadcrumb: `${organizationName} / Integrations`,
                 icon: BlocksIcon,
                 iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -595,7 +595,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-access-control`,
-          label: "Access Control",
+          label: "访问控制",
           breadcrumb: `${organizationName} / Organization`,
           icon: ShieldIcon,
           iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -613,7 +613,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-machine-identities`,
-          label: "Machine Identities",
+          label: "机器身份",
           breadcrumb: `${organizationName} / Access Control`,
           icon: UserIcon,
           iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -632,7 +632,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-roles`,
-          label: "Roles",
+          label: "角色",
           breadcrumb: `${organizationName} / Access Control`,
           icon: ShieldCheckIcon,
           iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -651,7 +651,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-billing`,
-          label: "Usage & Billing",
+          label: "用量与账单",
           breadcrumb: `${organizationName} / Organization Settings`,
           icon: CreditCardIcon,
           iconClassName: "text-org",
@@ -666,7 +666,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-audit-logs`,
-          label: "Audit Logs",
+          label: "审计日志",
           breadcrumb: `${organizationName} / Organization`,
           icon: FileTextIcon,
           iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -683,7 +683,7 @@ const getOrganizationItems = ({
     ? [
         {
           id: `organization-${organizationId}-settings`,
-          label: "Settings",
+          label: "设置",
           breadcrumb: `${organizationName} / Organization`,
           icon: SettingsIcon,
           iconClassName: isRootOrganization ? "text-org" : "text-sub-org",
@@ -718,7 +718,7 @@ const getProjectLandingItem = ({
   if (project.type === ProjectType.CertificateManager && !isCertificateManagerAdmin) {
     return {
       id: `project-${project.id}-approval-requests`,
-      label: "Approval Requests",
+      label: "审批请求",
       breadcrumb,
       icon: InboxIcon,
       iconClassName: projectIconClassNames[project.type],
@@ -734,13 +734,13 @@ const getProjectLandingItem = ({
 
   const presentation: Record<ProjectType, { label: string; icon: GlobalCommandMenuItem["icon"] }> =
     {
-      [ProjectType.SecretManager]: { label: "Secrets", icon: ProjectIcon },
-      [ProjectType.CertificateManager]: { label: "Dashboard", icon: LayoutDashboardIcon },
-      [ProjectType.KMS]: { label: "Overview", icon: KeyIcon },
-      [ProjectType.SecretScanning]: { label: "Data Sources", icon: DatabaseIcon },
-      [ProjectType.PAM]: { label: "Accounts", icon: FolderOpenIcon },
-      [ProjectType.AgentVault]: { label: "Sessions", icon: IdCardIcon },
-      [ProjectType.InfraManager]: { label: "Overview", icon: LayoutDashboardIcon }
+      [ProjectType.SecretManager]: { label: "密钥", icon: ProjectIcon },
+      [ProjectType.CertificateManager]: { label: "仪表盘", icon: LayoutDashboardIcon },
+      [ProjectType.KMS]: { label: "概览", icon: KeyIcon },
+      [ProjectType.SecretScanning]: { label: "数据源", icon: DatabaseIcon },
+      [ProjectType.PAM]: { label: "账户", icon: FolderOpenIcon },
+      [ProjectType.AgentVault]: { label: "会话", icon: IdCardIcon },
+      [ProjectType.InfraManager]: { label: "概览", icon: LayoutDashboardIcon }
     };
 
   return {
@@ -1048,7 +1048,7 @@ const SecretManagerProjectCommandMenu = ({
         { heading: currentProject.name, items: projectItems.slice(0, 2) },
         ...content.browseGroups
       ]}
-      searchGroups={[{ heading: "Current Project", items: projectItems }, ...content.searchGroups]}
+      searchGroups={[{ heading: "当前项目", items: projectItems }, ...content.searchGroups]}
       asyncSearch={asyncSearch}
     />
   );
@@ -1093,7 +1093,7 @@ const CurrentProjectCommandMenu = ({ content }: { content: CommandContent }) => 
         { heading: currentProject.name, items: projectItems.slice(0, 2) },
         ...content.browseGroups
       ]}
-      searchGroups={[{ heading: "Current Project", items: projectItems }, ...content.searchGroups]}
+      searchGroups={[{ heading: "当前项目", items: projectItems }, ...content.searchGroups]}
     />
   );
 };
@@ -1148,7 +1148,7 @@ const OrganizationCommandMenu = () => {
       ? [
           {
             id: "account-server-console",
-            label: "Server Console",
+            label: "服务器控制台",
             breadcrumb: "Global / Administration",
             icon: ServerCogIcon,
             keywords: ["admin", "server"],
@@ -1162,11 +1162,11 @@ const OrganizationCommandMenu = () => {
     searchStatus: entityGroups.searchStatus,
     browseGroups: [
       { heading: currentOrg.name, items: organizationItems.slice(0, 3) },
-      { heading: "Global", items: globalItems.slice(0, user.superAdmin ? 2 : 1) },
+      { heading: "全局", items: globalItems.slice(0, user.superAdmin ? 2 : 1) },
       getNestedCommandGroup({ ...entityGroups, theme, setTheme })
     ],
     searchGroups: [
-      { heading: "Pages & Settings", items: [...organizationItems, ...globalItems] },
+      { heading: "页面与设置", items: [...organizationItems, ...globalItems] },
       ...entityGroups.searchGroups
     ]
   };

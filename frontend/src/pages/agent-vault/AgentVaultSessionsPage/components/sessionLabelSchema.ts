@@ -8,8 +8,8 @@ export const DISALLOWED_LABEL_CHARS_RE = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}]
 export const sessionLabelSchema = z
   .string()
   .trim()
-  .max(SESSION_LABEL_MAX_LENGTH, `A label can be at most ${SESSION_LABEL_MAX_LENGTH} characters`)
+  .max(SESSION_LABEL_MAX_LENGTH, `标签最多可包含 ${SESSION_LABEL_MAX_LENGTH} 个字符`)
   .refine(
     (label) => !DISALLOWED_LABEL_CHARS_RE.test(label),
-    "A label can't contain line breaks, tabs, or invisible characters such as zero-width spaces or text direction marks."
+    "标签不能包含换行符、制表符或零宽空格、文本方向标记等不可见字符。"
   );

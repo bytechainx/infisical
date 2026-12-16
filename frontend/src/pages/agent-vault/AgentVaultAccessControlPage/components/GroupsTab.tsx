@@ -80,7 +80,7 @@ export const GroupsTab = () => {
       if (!groupToRemove) return;
       await revokeMembers.mutateAsync({ groupIds: [groupToRemove.id] });
       createNotification({
-        text: `"${groupToRemove.name}" removed`,
+        text: `已移除“${groupToRemove.name}”`,
         type: "success"
       });
       setGroupToRemove(null);
@@ -99,14 +99,14 @@ export const GroupsTab = () => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search groups..."
+            placeholder="搜索组..."
           />
         </InputGroup>
         <ProjectPermissionCan I={ProjectPermissionActions.Create} a={ProjectPermissionSub.Groups}>
           {(isAllowed) => (
             <Button variant="av" isDisabled={!isAllowed} onClick={() => setIsAddOpen(true)}>
               <PlusIcon />
-              Add Group
+              添加组
             </Button>
           )}
         </ProjectPermissionCan>
@@ -117,12 +117,12 @@ export const GroupsTab = () => {
           <Empty className="border">
             <EmptyHeader>
               <EmptyTitle>
-                {isFiltered ? "No groups match your search" : "No groups yet"}
+                {isFiltered ? "没有与您的搜索匹配的用户组" : "暂无用户组"}
               </EmptyTitle>
               <EmptyDescription>
                 {isFiltered
-                  ? "Try a different search term."
-                  : "Add a group to give everyone in it access."}
+                  ? "试试其他搜索词。"
+                  : "添加用户组以向其中的所有成员授予访问权限。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -132,9 +132,9 @@ export const GroupsTab = () => {
           <TableHeader>
             <TableRow>
               <TableHead isTruncatable className="w-2/3">
-                Name
+                名称
               </TableHead>
-              <TableHead>Product Role</TableHead>
+              <TableHead>产品角色</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -163,18 +163,18 @@ export const GroupsTab = () => {
                   <TableCell variant="action">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <IconButton variant="ghost" size="xs" aria-label="Open group actions">
+                        <IconButton variant="ghost" size="xs" aria-label="打开用户组操作">
                           <MoreHorizontalIcon />
                         </IconButton>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent sideOffset={2} align="end">
                         <DropdownMenuItem onClick={() => setGroupToEdit(row)}>
                           <PencilIcon />
-                          Change Role
+                          更改角色
                         </DropdownMenuItem>
                         <DropdownMenuItem variant="danger" onClick={() => setGroupToRemove(row)}>
                           <Trash2Icon />
-                          Remove
+                          移除
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -218,8 +218,8 @@ export const GroupsTab = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setGroupToRemove(null);
         }}
-        title={`Remove "${groupToRemove?.name ?? ""}"`}
-        description="Everyone in the group loses access to this project, along with every access bundle, service, and skill granted to the group."
+        title={`移除“${groupToRemove?.name ?? ""}”`}
+        description="该用户组中的所有成员都将失去对此项目的访问权限，以及授予该用户组的所有访问包、服务和技能权限。"
         confirmKey={groupToRemove?.name ?? ""}
         confirmLabel="Remove"
         isPending={revokeMembers.isPending}

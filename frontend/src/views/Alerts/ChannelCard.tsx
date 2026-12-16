@@ -116,23 +116,21 @@ export const ChannelCard = ({
 
       if (result.success && result.error) {
         createNotification({
-          title: `Test ${channelLabel} alert only partly sent`,
+          title: `测试 ${channelLabel} 告警仅部分发送`,
           text: result.error,
           type: "warning"
         });
       } else if (result.success) {
         createNotification({
-          text: `Test ${channelLabel} alert sent${
-            result.deliveredTo && result.deliveredTo > 1
+          text: `测试 ${channelLabel} 告警已发送${result.deliveredTo && result.deliveredTo > 1
               ? ` to ${result.deliveredTo} recipients`
-              : ""
-          }`,
+              : ""}`,
           type: "success"
         });
       } else {
         createNotification({
-          title: `Test ${channelLabel} notification failed`,
-          text: result.error ?? "The channel could not be reached.",
+          title: `测试 ${channelLabel} 通知失败`,
+          text: result.error ?? "无法连接到该渠道。",
           type: "error"
         });
       }
@@ -158,14 +156,14 @@ export const ChannelCard = ({
             isDisabled={testChannel.isPending}
           >
             <SendIcon className="size-3.5" />
-            Send test
+            发送测试
           </Button>
           <div className="flex items-center gap-2">
             <Label
               htmlFor={`${channelPath}-enabled`}
               className="cursor-pointer text-xs font-normal text-muted"
             >
-              Enabled
+              已启用
             </Label>
             <Controller
               control={control}
@@ -173,7 +171,7 @@ export const ChannelCard = ({
               render={({ field }) => (
                 <Toggle
                   id={`${channelPath}-enabled`}
-                  aria-label={`Toggle ${channelLabel} channel`}
+                  aria-label={`切换 ${channelLabel} 频道`}
                   variant={scopeVariant}
                   checked={field.value}
                   onCheckedChange={field.onChange}
@@ -182,7 +180,7 @@ export const ChannelCard = ({
             />
           </div>
           {canRemove && (
-            <IconButton aria-label="Remove channel" variant="ghost" size="xs" onClick={onRemove}>
+            <IconButton aria-label="移除渠道" variant="ghost" size="xs" onClick={onRemove}>
               <TrashIcon className="size-4" />
             </IconButton>
           )}
@@ -191,7 +189,7 @@ export const ChannelCard = ({
 
       {channelType === AlertChannelType.Email && (
         <Field>
-          <FieldLabel>Recipients</FieldLabel>
+          <FieldLabel>接收人</FieldLabel>
           <FieldContent>
             <Controller
               control={control}
@@ -219,7 +217,7 @@ export const ChannelCard = ({
             />
             {allowEmailAddresses && !renderRecipients && (
               <FieldDescription>
-                Pick users or groups, or type an email address on a verified email domain.
+                选择用户或用户组，或输入已验证邮箱域名下的邮箱地址。
               </FieldDescription>
             )}
             <FieldError errors={[channelErrors?.recipients as { message?: string } | undefined]} />
@@ -233,7 +231,7 @@ export const ChannelCard = ({
 
       {channelType === AlertChannelType.Slack && (
         <Field>
-          <FieldLabel htmlFor={`${channelPath}-webhookUrl`}>Webhook URL</FieldLabel>
+          <FieldLabel htmlFor={`${channelPath}-webhookUrl`}>Webhook 地址</FieldLabel>
           <FieldContent>
             <ChannelSecretInput
               id={`${channelPath}-webhookUrl`}
@@ -252,7 +250,7 @@ export const ChannelCard = ({
 
       {channelType === AlertChannelType.MicrosoftTeams && (
         <Field>
-          <FieldLabel htmlFor={`${channelPath}-webhookUrl`}>Webhook URL</FieldLabel>
+          <FieldLabel htmlFor={`${channelPath}-webhookUrl`}>Webhook 地址</FieldLabel>
           <FieldContent>
             <ChannelSecretInput
               id={`${channelPath}-webhookUrl`}
@@ -287,14 +285,14 @@ export const ChannelCard = ({
 
       {channelType === AlertChannelType.PagerDuty && (
         <Field>
-          <FieldLabel htmlFor={`${channelPath}-integrationKey`}>Integration key</FieldLabel>
+          <FieldLabel htmlFor={`${channelPath}-integrationKey`}>集成密钥</FieldLabel>
           <FieldContent>
             <ChannelSecretInput
               id={`${channelPath}-integrationKey`}
               placeholder={
                 isExisting && channel?.hasIntegrationKey
                   ? KEEP_PLACEHOLDER
-                  : "32-character integration key"
+                  : "32 位集成密钥"
               }
               isError={Boolean(channelErrors?.integrationKey)}
               registration={register(`${channelPath}.integrationKey`)}
@@ -319,14 +317,14 @@ export const ChannelCard = ({
             </FieldContent>
           </Field>
           <Field>
-            <FieldLabel htmlFor={`${channelPath}-token`}>Token</FieldLabel>
+            <FieldLabel htmlFor={`${channelPath}-token`}>令牌</FieldLabel>
             <FieldContent>
               <ChannelSecretInput
                 id={`${channelPath}-token`}
                 placeholder={
                   isExisting && channel?.hasToken && !isWebhookUrlChanged(channel ?? {})
                     ? KEEP_PLACEHOLDER
-                    : "Alert source token"
+                    : "告警源令牌"
                 }
                 isError={Boolean(channelErrors?.token)}
                 registration={register(`${channelPath}.token`)}

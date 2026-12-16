@@ -85,7 +85,7 @@ const FoundInList = ({ resources }: { resources: TSecretScanningFinding["resourc
             className="px-0"
             onClick={() => setIsExpanded(!isExpanded)}
           >
-            {isExpanded ? "Show Less" : `+${hiddenCount} More`}
+            {isExpanded ? "收起" : `+${hiddenCount} 更多`}
           </Button>
         </li>
       )}
@@ -133,7 +133,7 @@ const FindingStepper = ({
 }: Pick<Props, "position" | "onPrevious" | "onNext">) => (
   <div className="-ml-2 flex items-center">
     <StepButton
-      label="Previous finding"
+      label="上一条发现"
       shortcut="K"
       blocked={
         (!position && NOT_IN_LIST) ||
@@ -145,7 +145,7 @@ const FindingStepper = ({
       <ChevronUpIcon />
     </StepButton>
     <StepButton
-      label="Next finding"
+      label="下一条发现项"
       shortcut="J"
       blocked={
         (!position && NOT_IN_LIST) ||
@@ -158,7 +158,7 @@ const FindingStepper = ({
     </StepButton>
     {position && (
       <span className="ml-1 text-xs whitespace-nowrap text-muted">
-        {position.index + 1} of {position.total}
+        {position.index + 1} 共 {position.total}
       </span>
     )}
   </div>
@@ -239,22 +239,22 @@ export const FindingDetailSheet = ({
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
               <div className="grid grid-cols-2 gap-4">
                 <Detail className="col-span-2">
-                  <DetailLabel>Found In</DetailLabel>
+                  <DetailLabel>发现位置</DetailLabel>
                   <DetailValue>
                     <FoundInList key={finding.id} resources={finding.resources} />
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Last Detected</DetailLabel>
+                  <DetailLabel>上次检测到</DetailLabel>
                   <DetailValue>{formatDate(finding.lastDetectedAt)}</DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>First Detected</DetailLabel>
+                  <DetailLabel>首次检测时间</DetailLabel>
                   <DetailValue>{formatDate(finding.createdAt)}</DetailValue>
                 </Detail>
                 {finding.triageComment && (
                   <Detail className="col-span-2">
-                    <DetailLabel>Comment</DetailLabel>
+                    <DetailLabel>评论</DetailLabel>
                     <DetailValue>
                       <p className="whitespace-pre-wrap">{finding.triageComment}</p>
                     </DetailValue>
@@ -288,14 +288,14 @@ export const FindingDetailSheet = ({
                           isDisabled={!isAllowed}
                           onClick={() => onChangeStatus(SecretScanningFindingStatus.Resolved)}
                         >
-                          Mark Resolved
+                          标记为已解决
                         </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <IconButton
                               variant="success"
                               size="sm"
-                              aria-label="More status options"
+                              aria-label="更多状态选项"
                               isDisabled={!isAllowed}
                             >
                               <ChevronDownIcon />
@@ -307,12 +307,12 @@ export const FindingDetailSheet = ({
                                 onChangeStatus(SecretScanningFindingStatus.FalsePositive)
                               }
                             >
-                              Mark False Positive
+                              标记为误报
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => onChangeStatus(SecretScanningFindingStatus.Ignore)}
                             >
-                              Ignore
+                              忽略
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -325,7 +325,7 @@ export const FindingDetailSheet = ({
                         isPending={isReopening}
                         onClick={() => onChangeStatus(SecretScanningFindingStatus.Unresolved)}
                       >
-                        Reopen
+                        重新打开
                       </Button>
                     )
                   }

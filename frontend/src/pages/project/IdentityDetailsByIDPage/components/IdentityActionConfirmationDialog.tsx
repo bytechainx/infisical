@@ -77,7 +77,7 @@ export const IdentityActionConfirmationDialog = ({
         </AlertDialogHeader>
         <AlertDialogConfirmationField onConfirm={() => handleConfirm().catch(() => undefined)} />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             type="button"
             variant="danger"

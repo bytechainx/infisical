@@ -226,14 +226,14 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={projectsHidden ? "Search users..." : "Search project users..."}
+            placeholder={projectsHidden ? "搜索用户..." : "搜索项目用户..."}
           />
         </InputGroup>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
               variant={isTableFiltered ? scopeVariant : "outline"}
-              aria-label={isProjectRolesLoading ? "Loading role filters" : "Filter users by role"}
+              aria-label={isProjectRolesLoading ? "正在加载角色筛选器" : "按角色筛选用户"}
               isDisabled={isProjectRolesLoading || isProjectRolesError}
             >
               <FilterIcon />
@@ -241,7 +241,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>
-              {projectsHidden ? "Filter by Role" : `Filter by ${productLabel} Role`}
+              {projectsHidden ? "按角色筛选" : `按 ${productLabel} 角色筛选`}
             </DropdownMenuLabel>
             {projectRoles?.map(({ id, slug, name }) => (
               <DropdownMenuCheckboxItem
@@ -262,16 +262,16 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
       {isProjectRolesError && (
         <Alert variant="danger" className="mb-4">
           <CircleAlertIcon />
-          <AlertTitle>Could not load role filters</AlertTitle>
+          <AlertTitle>无法加载角色筛选器</AlertTitle>
           <AlertDescription>
-            <span>Retry to restore role filtering.</span>
+            <span>重试以恢复角色筛选。</span>
             <Button
               size="xs"
               variant="danger"
               onClick={() => refetchProjectRoles().catch(() => undefined)}
             >
               <RefreshCwIcon />
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -279,16 +279,16 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
       {isMembersError && (
         <Alert variant="danger">
           <CircleAlertIcon />
-          <AlertTitle>Could not load {productLabel.toLowerCase()} users</AlertTitle>
+          <AlertTitle>无法加载 {productLabel.toLowerCase()} 用户</AlertTitle>
           <AlertDescription>
-            <span>Retry to load the membership list.</span>
+            <span>重试以加载成员列表。</span>
             <Button
               size="xs"
               variant="danger"
               onClick={() => refetchMembers().catch(() => undefined)}
             >
               <RefreshCwIcon />
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -301,16 +301,16 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                 {/* eslint-disable-next-line no-nested-ternary */}
                 {search || isTableFiltered
                   ? projectsHidden
-                    ? "No users match search"
-                    : "No project users match search"
+                    ? "没有符合搜索条件的用户"
+                    : "没有符合搜索条件的项目用户"
                   : projectsHidden
-                    ? "No users found"
-                    : "No project users found"}
+                    ? "未找到用户"
+                    : "未找到项目用户"}
               </EmptyTitle>
               <EmptyDescription>
                 {search || isTableFiltered
-                  ? "Adjust your search or filter criteria."
-                  : "Add users to get started."}
+                  ? "请调整搜索或筛选条件。"
+                  : "添加用户以开始使用。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -324,7 +324,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                     sortDirection={getSortDirection(MembersOrderBy.Name)}
                     onSortChange={(direction) => handleSort(MembersOrderBy.Name, direction)}
                   >
-                    Name
+                    名称
                     <ChevronDownIcon
                       className={twMerge(
                         "transition-transform",
@@ -340,7 +340,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                     sortDirection={getSortDirection(MembersOrderBy.Email)}
                     onSortChange={(direction) => handleSort(MembersOrderBy.Email, direction)}
                   >
-                    Email
+                    邮箱
                     <ChevronDownIcon
                       className={twMerge(
                         "transition-transform",
@@ -351,7 +351,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                       )}
                     />
                   </TableHead>
-                  <TableHead>{projectsHidden ? "Role" : `${productLabel} Role`}</TableHead>
+                  <TableHead>{projectsHidden ? "角色" : `${productLabel} 角色`}</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -431,7 +431,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                                             {isExpired ? <ClockAlertIcon /> : <ClockIcon />}
                                           </TooltipTrigger>
                                           <TooltipContent>
-                                            {isExpired ? "Access expired" : "Temporary access"}
+                                            {isExpired ? "访问已过期" : "临时访问"}
                                           </TooltipContent>
                                         </Tooltip>
                                       )}
@@ -451,7 +451,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                                       </Badge>
                                     </PopoverTrigger>
                                   </TooltipTrigger>
-                                  <TooltipContent>Click to view additional roles</TooltipContent>
+                                  <TooltipContent>点击查看其他角色</TooltipContent>
                                 </Tooltip>
                                 <PopoverContent
                                   side="right"
@@ -487,8 +487,8 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                                                 </TooltipTrigger>
                                                 <TooltipContent>
                                                   {isExpired
-                                                    ? "Access expired"
-                                                    : "Temporary access"}
+                                                    ? "访问已过期"
+                                                    : "临时访问"}
                                                 </TooltipContent>
                                               </Tooltip>
                                             )}
@@ -509,7 +509,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                                   <IconButton
                                     variant="ghost"
                                     size="xs"
-                                    aria-label="Open member actions"
+                                    aria-label="打开成员操作"
                                     isDisabled={userId === u?.id}
                                     onClick={(e) => e.stopPropagation()}
                                     onKeyDown={(e) => e.stopPropagation()}
@@ -520,7 +520,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                               </TooltipTrigger>
                               {userId === u?.id && (
                                 <TooltipContent side="left">
-                                  You cannot modify your own membership
+                                  您不能修改自己的成员身份
                                 </TooltipContent>
                               )}
                             </Tooltip>
@@ -543,14 +543,13 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                                             });
                                           }}
                                         >
-                                          Assume Privileges
+                                          临时提权
                                           {isAllowed && <InfoIcon className="text-muted" />}
                                         </DropdownMenuItem>
                                       </TooltipTrigger>
                                       {isAllowed && (
                                         <TooltipContent className="max-w-80" side="left">
-                                          Assume the privileges of this user, allowing you to
-                                          replicate their access behavior.
+                                          代入此用户的权限，使您能够复现其访问行为。
                                         </TooltipContent>
                                       )}
                                     </Tooltip>
@@ -574,7 +573,7 @@ export const MembersTable = ({ handlePopUpOpen }: Props) => {
                                     }}
                                   >
                                     <UserXIcon />
-                                    {`Remove User From ${productLabel}`}
+                                    {`从 ${productLabel} 中移除用户`}
                                   </DropdownMenuItem>
                                 )}
                               </ProjectPermissionCan>

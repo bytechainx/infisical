@@ -76,7 +76,7 @@ export const IdentityProjectsSection = ({ identityId }: Props) => {
     });
 
     createNotification({
-      text: "Successfully removed machine identity",
+      text: "机器身份移除成功",
       type: "success"
     });
 
@@ -92,9 +92,9 @@ export const IdentityProjectsSection = ({ identityId }: Props) => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Products</CardTitle>
+          <CardTitle>产品</CardTitle>
           <CardDescription>
-            Manage the products and projects this machine identity can access
+            管理此机器身份可以访问的产品和项目
           </CardDescription>
           {Boolean(projectMemberships?.totalCount) && (
             <CardAction>
@@ -106,7 +106,7 @@ export const IdentityProjectsSection = ({ identityId }: Props) => {
                 variant="outline"
               >
                 <PlusIcon />
-                Add to Product
+                添加到产品
               </Button>
             </CardAction>
           )}
@@ -125,24 +125,24 @@ export const IdentityProjectsSection = ({ identityId }: Props) => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove Machine Identity</AlertDialogTitle>
+            <AlertDialogTitle>移除机器身份</AlertDialogTitle>
             <AlertDialogDescription>
-              Remove{" "}
+              移除{" "}
               <span className="font-medium text-foreground">
-                {removeIdentityData?.identityName ?? "this identity"}
+                {removeIdentityData?.identityName ?? "此身份"}
               </span>{" "}
-              from{" "}
+              来自{" "}
               <span className="font-medium text-foreground">
-                {removeIdentityData?.projectName ?? "this project"}
+                {removeIdentityData?.projectName ?? "此项目"}
               </span>
-              . The machine identity loses all access it has through this membership.
+              。该机器身份将失去通过此成员资格获得的所有访问权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
             onConfirm={() => onRemoveIdentitySubmit().catch(() => undefined)}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -150,7 +150,7 @@ export const IdentityProjectsSection = ({ identityId }: Props) => {
                 onRemoveIdentitySubmit().catch(() => undefined);
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -158,7 +158,7 @@ export const IdentityProjectsSection = ({ identityId }: Props) => {
       <AddToProductDialog
         isOpen={popUp.addIdentityToProduct.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("addIdentityToProduct", isOpen)}
-        title="Add Machine Identity to Product"
+        title="将机器身份添加到产品"
         actorLabel="machine identity"
         memberProjectIds={allProjectMemberships?.identityMemberships.map(
           ({ project }) => project.id

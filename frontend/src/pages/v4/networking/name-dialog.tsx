@@ -84,7 +84,7 @@ export const NameDialog = ({
             }
           }}
         >
-          <Field label="Name" error={error}>
+          <Field label="名称" error={error}>
             <Input
               autoFocus
               autoComplete="off"
@@ -97,7 +97,7 @@ export const NameDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="primary"

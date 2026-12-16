@@ -17,13 +17,13 @@ import {
 } from "./sync-fields";
 
 const ZABBIX_SCOPES = [
-  { value: ZabbixSyncScope.Host, label: "Host" },
-  { value: ZabbixSyncScope.Global, label: "Global" }
+  { value: ZabbixSyncScope.Host, label: "主机" },
+  { value: ZabbixSyncScope.Global, label: "全局" }
 ];
 
 const ZABBIX_MACRO_TYPES = [
-  { value: String(ZabbixMacroType.Text), label: "Text" },
-  { value: String(ZabbixMacroType.Secret), label: "Secret" }
+  { value: String(ZabbixMacroType.Text), label: "文本" },
+  { value: String(ZabbixMacroType.Secret), label: "密钥" }
 ];
 
 function DatabricksDestination() {
@@ -35,10 +35,10 @@ function DatabricksDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.scope", "")} />
       <ComboField
         name="destinationConfig.scope"
-        label="Secret scope"
-        tooltip="Use a dedicated scope so Infisical doesn't remove secrets it doesn't manage. The service principal needs write permission on it."
+        label="密钥作用域"
+        tooltip="请使用专用作用域，以免 Infisical 移除并非由其管理的密钥。服务主体需要对其拥有写入权限。"
         options={scopes.map((scope) => ({ value: scope.name, label: scope.name }))}
-        placeholder="Select a secret scope..."
+        placeholder="选择密钥作用域..."
       />
     </Stack>
   );
@@ -67,21 +67,21 @@ function SnowflakeDestination() {
       />
       <ComboField
         name="destinationConfig.database"
-        label="Database"
-        tooltip="Must already exist."
+        label="数据库"
+        tooltip="必须已存在。"
         options={databases.map((entry) => ({ value: entry.name, label: entry.name }))}
-        placeholder="Select a database..."
+        placeholder="选择数据库..."
         onSelect={() => setValue("destinationConfig.schema", "")}
       />
       <ComboField
         name="destinationConfig.schema"
         label="Schema"
-        tooltip="Must already exist in the selected database."
+        tooltip="必须已存在于所选数据库中。"
         options={(database ? schemas : []).map((entry) => ({
           value: entry.name,
           label: entry.name
         }))}
-        placeholder="Select a schema..."
+        placeholder="选择 Schema..."
         disabled={!database}
       />
     </Stack>
@@ -102,13 +102,13 @@ function SupabaseDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
+        label="项目"
         options={projects.map((project) => ({
           value: project.id,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={(id) =>
           setValue(
             "destinationConfig.projectName",
@@ -134,13 +134,13 @@ function HasuraCloudDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
+        label="项目"
         options={projects.map((project) => ({
           value: project.id,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={(id) =>
           setValue(
             "destinationConfig.projectName",
@@ -166,14 +166,14 @@ function CamundaDestination() {
       />
       <ComboField
         name="destinationConfig.clusterUUID"
-        label="Cluster"
-        tooltip="The credential must have access to the cluster."
+        label="集群"
+        tooltip="该凭据必须拥有该集群的访问权限。"
         options={clusters.map((cluster) => ({
           value: cluster.uuid,
           label: cluster.name,
           meta: cluster.uuid
         }))}
-        placeholder="Select a cluster..."
+        placeholder="选择集群..."
         onSelect={(uuid) =>
           setValue(
             "destinationConfig.clusterName",
@@ -207,8 +207,8 @@ function ZabbixDestination() {
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Scope"
-            tooltip="Host syncs macros to one host. Global syncs them as global macros."
+            label="范围"
+            tooltip="“Host”将宏同步到单个主机。“Global”将其同步为全局宏。"
             error={error?.message}
           >
             <Select
@@ -218,7 +218,7 @@ function ZabbixDestination() {
                 resetHost();
               }}
               options={ZABBIX_SCOPES}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -227,13 +227,13 @@ function ZabbixDestination() {
       {scope === ZabbixSyncScope.Host && (
         <ComboField
           name="destinationConfig.hostId"
-          label="Host"
+          label="主机"
           options={hosts.map((host) => ({
             value: host.hostId,
             label: host.host,
             meta: host.hostId
           }))}
-          placeholder="Select a host..."
+          placeholder="选择主机..."
           onSelect={(hostId) =>
             setValue(
               "destinationConfig.hostName",
@@ -246,12 +246,12 @@ function ZabbixDestination() {
         control={control}
         name="destinationConfig.macroType"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Macro type" error={error?.message}>
+          <SyncField label="宏类型" error={error?.message}>
             <Select
               value={String(field.value ?? "")}
               onValueChange={(value) => field.onChange(Number.parseInt(value, 10))}
               options={ZABBIX_MACRO_TYPES}
-              placeholder="Select a macro type..."
+              placeholder="选择宏类型..."
               invalid={Boolean(error)}
             />
           </SyncField>

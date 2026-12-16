@@ -26,7 +26,7 @@ export const BrandedLayout = ({
   return (
     <div className={styles.branded} style={theme.page}>
       <PageTitle title={pageTitle} />
-      {config.hasLogo && <img src={logoUrl} alt="Logo" className={styles.logo} />}
+      {config.hasLogo && <img src={logoUrl} alt="徽标" className={styles.logo} />}
       <CipherScope
         theme={theme.panelTheme}
         portalContainer={null}

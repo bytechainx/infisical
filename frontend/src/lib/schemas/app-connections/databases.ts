@@ -100,9 +100,9 @@ export const redisConnectionFormSchema = z.discriminatedUnion("method", [
   redisRootSchema.extend({
     method: z.literal(RedisConnectionMethod.UsernameAndPassword),
     credentials: z.object({
-      host: z.string().trim().min(1, "Host required"),
+      host: z.string().trim().min(1, "主机为必填项"),
       port: z.coerce.number().default(6379),
-      username: z.string().trim().min(1, "Username required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
       password: z.string().trim().optional(),
       sslEnabled: z.boolean().default(false),
       sslRejectUnauthorized: z.boolean().default(true),
@@ -123,11 +123,11 @@ export const mongoDBConnectionFormSchema = z.discriminatedUnion("method", [
   mongoDBRootSchema.extend({
     method: z.literal(MongoDBConnectionMethod.UsernameAndPassword),
     credentials: z.object({
-      host: z.string().trim().min(1, "Host required"),
+      host: z.string().trim().min(1, "主机为必填项"),
       port: z.coerce.number().default(27017),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required"),
-      database: z.string().trim().min(1, "Database required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项"),
+      database: z.string().trim().min(1, "数据库为必填项"),
       tlsEnabled: z.boolean().default(false),
       tlsRejectUnauthorized: z.boolean().default(true),
       tlsCertificate: z
@@ -147,9 +147,9 @@ export const snowflakeConnectionFormSchema = z.discriminatedUnion("method", [
   snowflakeRootSchema.extend({
     method: z.literal(SnowflakeConnectionMethod.UsernameAndToken),
     credentials: z.object({
-      account: z.string().trim().min(1, "Account required"),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Programmatic Access Token required")
+      account: z.string().trim().min(1, "账户为必填项"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "需要编程访问令牌")
     })
   })
 ]);
@@ -165,21 +165,21 @@ export const ldapConnectionFormSchema = z.discriminatedUnion("method", [
       provider: z.nativeEnum(LdapConnectionProvider),
       url: z
         .string()
-        .regex(/^ldaps?:\/\//, 'Must start with "ldaps://" or "ldap://"')
+        .regex(/^ldaps?:\/\//, "必须以 \"ldaps://\" 或 \"ldap://\" 开头")
         .url()
         .trim()
-        .min(1, "LDAP URL required"),
+        .min(1, "LDAP URL 为必填项"),
       dn: z
         .string()
         .trim()
-        .min(1, "DN/UPN required")
+        .min(1, "DN/UPN 为必填项")
         .refine(
           (value) => DistinguishedNameRegex.test(value) || UserPrincipalNameRegex.test(value),
           {
-            message: "Invalid DN/UPN format"
+            message: "DN/UPN 格式无效"
           }
         ),
-      password: z.string().trim().min(1, "Password required"),
+      password: z.string().trim().min(1, "密码为必填项"),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -203,19 +203,19 @@ export const sshConnectionFormSchema = z.discriminatedUnion("method", [
   sshRootSchema.extend({
     method: z.literal(SshConnectionMethod.Password),
     credentials: z.object({
-      host: z.string().trim().min(1, "Host required"),
-      port: z.coerce.number().int().min(1).max(65535, "Port must be between 1 and 65535"),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      host: z.string().trim().min(1, "主机为必填项"),
+      port: z.coerce.number().int().min(1).max(65535, "端口必须在 1 到 65535 之间"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     })
   }),
   sshRootSchema.extend({
     method: z.literal(SshConnectionMethod.SshKey),
     credentials: z.object({
-      host: z.string().trim().min(1, "Host required"),
-      port: z.coerce.number().int().min(1).max(65535, "Port must be between 1 and 65535"),
-      username: z.string().trim().min(1, "Username required"),
-      privateKey: z.string().trim().min(1, "Private key required"),
+      host: z.string().trim().min(1, "主机为必填项"),
+      port: z.coerce.number().int().min(1).max(65535, "端口必须在 1 到 65535 之间"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      privateKey: z.string().trim().min(1, "需要私钥"),
       passphrase: z.string().trim().optional()
     })
   })
@@ -228,43 +228,43 @@ export const smbConnectionFormSchema = genericAppConnectionFieldsSchema.extend({
     host: z
       .string()
       .trim()
-      .min(1, "Host required")
-      .max(SMB_VALIDATION_LIMITS.MAX_HOST_LENGTH, "Host too long")
+      .min(1, "主机为必填项")
+      .max(SMB_VALIDATION_LIMITS.MAX_HOST_LENGTH, "主机名过长")
       .refine((val) => SMB_HOSTNAME_REGEX.test(val), {
-        message: "Host can only contain alphanumeric characters, dots, and hyphens"
+        message: "主机只能包含字母、数字、点号和连字符"
       })
       .refine((val) => !val.startsWith("-") && !val.startsWith("."), {
-        message: "Host cannot start with a hyphen or period"
+        message: "主机不能以连字符或点号开头"
       }),
-    port: z.coerce.number().int().min(1).max(65535, "Port must be between 1 and 65535"),
+    port: z.coerce.number().int().min(1).max(65535, "端口必须在 1 到 65535 之间"),
     domain: z
       .string()
       .trim()
-      .max(SMB_VALIDATION_LIMITS.MAX_DOMAIN_LENGTH, "Domain too long")
+      .max(SMB_VALIDATION_LIMITS.MAX_DOMAIN_LENGTH, "域名过长")
       .refine((val) => val === "" || SMB_DOMAIN_REGEX.test(val), {
-        message: "Domain can only contain alphanumeric characters, dots, hyphens, and underscores"
+        message: "域名只能包含字母、数字、点、连字符和下划线"
       })
       .refine((val) => val === "" || (!val.startsWith("-") && !val.startsWith(".")), {
-        message: "Domain cannot start with a hyphen or period"
+        message: "域名不能以连字符或点开头"
       })
       .optional(),
     username: z
       .string()
       .trim()
-      .min(1, "Username required")
-      .max(SMB_VALIDATION_LIMITS.MAX_ADMIN_USERNAME_LENGTH, "Username too long")
+      .min(1, "用户名为必填项")
+      .max(SMB_VALIDATION_LIMITS.MAX_ADMIN_USERNAME_LENGTH, "用户名过长")
       .refine((val) => SMB_USERNAME_REGEX.test(val), {
         message:
-          "Username can only contain alphanumeric characters, underscores, hyphens, and periods"
+          "用户名只能包含字母、数字、下划线、连字符和英文句点"
       })
       .refine((val) => !val.startsWith("-") && !val.startsWith(".") && !val.endsWith("."), {
-        message: "Username cannot start with a hyphen or period, and cannot end with a period"
+        message: "用户名不能以连字符或英文句点开头，也不能以英文句点结尾"
       }),
     password: z
       .string()
-      .min(1, "Password required")
+      .min(1, "密码为必填项")
       .refine((val) => validateSmbPassword(val), {
-        message: "Password cannot contain: semicolons, spaces, quotes, or pipes"
+        message: "密码不能包含：分号、空格、引号或竖线"
       })
   })
 });
@@ -278,10 +278,10 @@ export const winRMConnectionBaseFormSchema = z.discriminatedUnion("method", [
   winRMRootSchema.extend({
     method: z.literal(WinRMConnectionMethod.UsernamePassword),
     credentials: z.object({
-      host: z.string().trim().min(1, "Host required"),
+      host: z.string().trim().min(1, "主机为必填项"),
       port: z.coerce.number().int().min(1).max(65535),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().min(1, "Password required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().min(1, "密码为必填项"),
       sslEnabled: z.boolean(),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z.string().optional()
@@ -306,8 +306,8 @@ const hcVaultRootSchema = genericAppConnectionFieldsSchema.extend({
 const hcVaultInstanceUrlSchema = z
   .string()
   .trim()
-  .min(1, "Instance URL required")
-  .url("Invalid Instance URL");
+  .min(1, "实例地址为必填项")
+  .url("无效的实例 URL");
 
 const hcVaultNamespaceSchema = z.string().trim().optional();
 
@@ -317,7 +317,7 @@ export const hcVaultConnectionFormSchema = z.discriminatedUnion("method", [
     credentials: z.object({
       instanceUrl: hcVaultInstanceUrlSchema,
       namespace: hcVaultNamespaceSchema,
-      accessToken: z.string().trim().min(1, "Access Token required")
+      accessToken: z.string().trim().min(1, "必须填写访问令牌")
     })
   }),
   hcVaultRootSchema.extend({
@@ -325,8 +325,8 @@ export const hcVaultConnectionFormSchema = z.discriminatedUnion("method", [
     credentials: z.object({
       instanceUrl: hcVaultInstanceUrlSchema,
       namespace: hcVaultNamespaceSchema,
-      roleId: z.string().trim().min(1, "Role ID required"),
-      secretId: z.string().trim().min(1, "Secret ID required")
+      roleId: z.string().trim().min(1, "角色 ID 为必填项"),
+      secretId: z.string().trim().min(1, "密钥 ID 为必填项")
     })
   })
 ]);
@@ -339,10 +339,10 @@ export const chefConnectionFormSchema = z.discriminatedUnion("method", [
   chefRootSchema.extend({
     method: z.literal(ChefConnectionMethod.UserKey),
     credentials: z.object({
-      serverUrl: z.string().trim().url("Valid Chef Server URL required").optional(),
-      orgName: z.string().trim().min(1, "Organization name required"),
-      userName: z.string().trim().min(1, "User name required"),
-      privateKey: z.string().trim().min(1, "Private key required"),
+      serverUrl: z.string().trim().url("需要有效的 Chef Server URL").optional(),
+      orgName: z.string().trim().min(1, "组织名称为必填项"),
+      userName: z.string().trim().min(1, "用户名为必填项"),
+      privateKey: z.string().trim().min(1, "需要私钥"),
       dataBagSecret: z
         .string()
         .trim()
@@ -370,36 +370,36 @@ export const rfc2136ConnectionFormSchema = z.discriminatedUnion("method", [
       host: z
         .string()
         .trim()
-        .min(1, "Host required")
-        .max(253, "Host cannot exceed 253 characters")
+        .min(1, "主机为必填项")
+        .max(253, "主机不能超过 253 个字符")
         .refine(
           (value) =>
             RFC2136_HOSTNAME_REGEX.test(value) ||
             isIPv4(value) ||
             (isIPv6(value) && !value.includes("%")),
-          { message: "Enter a hostname or IP address, without a scheme or port" }
+          { message: "输入主机名或 IP 地址，不含协议头和端口" }
         ),
       port: z.coerce
         .number()
         .int()
-        .min(1, "Port must be between 1 and 65535")
-        .max(65535, "Port must be between 1 and 65535"),
+        .min(1, "端口必须在 1 到 65535 之间")
+        .max(65535, "端口必须在 1 到 65535 之间"),
       tsigKeyName: z
         .string()
         .trim()
-        .min(1, "Key name required")
-        .max(253, "Key name cannot exceed 253 characters")
+        .min(1, "必须填写密钥名称")
+        .max(253, "密钥名称不能超过 253 个字符")
         .refine((value) => RFC2136_KEY_NAME_REGEX.test(value), {
-          message: "Key name must be a valid DNS name (e.g. infisical-acme)"
+          message: "密钥名称必须是有效的 DNS 名称（例如 infisical-acme）"
         }),
       tsigAlgorithm: z.nativeEnum(TsigAlgorithm),
       tsigSecret: z
         .string()
         .trim()
-        .min(1, "Secret required")
-        .max(1024, "Secret cannot exceed 1024 characters")
+        .min(1, "需要密钥")
+        .max(1024, "密钥长度不能超过 1024 个字符")
         .refine((value) => RFC2136_BASE64_REGEX.test(value), {
-          message: "Secret must be base64. Copy only the value between the quotes in the key file."
+          message: "密钥必须为 base64 编码。仅复制密钥文件中引号之间的值。"
         })
     })
   })
@@ -412,37 +412,37 @@ export const powerDnsConnectionFormSchema = z.discriminatedUnion("method", [
       apiUrl: z
         .string()
         .trim()
-        .url("API URL must be a valid URL")
-        .max(512, "API URL cannot exceed 512 characters")
+        .url("API URL 必须是有效的 URL")
+        .max(512, "API URL 长度不能超过 512 个字符")
         .refine((value) => ["http:", "https:"].includes(new URL(value).protocol), {
-          message: "API URL must use http or https"
+          message: "API URL 必须使用 http 或 https"
         })
         .refine((value) => !new URL(value).search && !new URL(value).hash, {
-          message: "API URL must not contain a query string or fragment"
+          message: "API URL 不能包含查询字符串或片段标识符"
         })
         .refine((value) => !/\/api(\/v\d+)?\/*$/.test(new URL(value).pathname), {
-          message: "Enter the web server address only, without the /api/v1 path"
+          message: "仅输入 Web 服务器地址，不包含 /api/v1 路径"
         }),
       apiKey: z
         .string()
         .trim()
-        .min(1, "API key required")
-        .max(512, "API key cannot exceed 512 characters"),
+        .min(1, "API 密钥为必填项")
+        .max(512, "API 密钥不能超过 512 个字符"),
       serverId: z
         .string()
         .trim()
-        .max(64, "Server ID cannot exceed 64 characters")
+        .max(64, "服务器 ID 不能超过 64 个字符")
         .refine((value) => !value || /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(value), {
-          message: "Server ID may only contain letters, numbers, dots, hyphens and underscores"
+          message: "服务器 ID 只能包含字母、数字、点、连字符和下划线"
         })
-        .refine((value) => !value.includes(".."), { message: "Server ID cannot contain '..'" })
+        .refine((value) => !value.includes(".."), { message: "服务器 ID 不能包含 '..'" })
         .transform((value) => value || undefined)
         .optional(),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
         .trim()
-        .max(8192, "SSL certificate cannot exceed 8192 characters")
+        .max(8192, "SSL 证书不能超过 8192 个字符")
         .transform((value) => value || undefined)
         .optional()
     })
@@ -457,9 +457,9 @@ export const databricksConnectionFormSchema = z.discriminatedUnion("method", [
   databricksRootSchema.extend({
     method: z.literal(DatabricksConnectionMethod.ServicePrincipal),
     credentials: z.object({
-      workspaceUrl: z.string().url().trim().min(1, "Workspace URL required"),
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client secret required"),
+      workspaceUrl: z.string().url().trim().min(1, "必须填写工作空间 URL"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
       scopes: z.nativeEnum(DatabricksConnectionScope).array().optional()
     })
   })
@@ -483,11 +483,11 @@ const isValidJiraInstanceUrl = (value: string) => {
 const jiraInstanceUrlSchema = z
   .string()
   .trim()
-  .min(1, "Instance URL required")
-  .max(512, "Instance URL cannot exceed 512 characters")
+  .min(1, "实例地址为必填项")
+  .max(512, "实例 URL 不能超过 512 个字符")
   .refine(
     isValidJiraInstanceUrl,
-    "Instance URL must be an http or https URL without credentials, a query, or a fragment"
+    "实例 URL 必须是 http 或 https URL，且不能包含凭据、查询参数或片段"
   );
 
 const jiraRootSchema = genericAppConnectionFieldsSchema.extend({
@@ -502,14 +502,14 @@ export const jiraConnectionFormSchema = z.discriminatedUnion("method", [
       email: z
         .string()
         .trim()
-        .min(1, "Email required")
-        .max(320, "Email cannot exceed 320 characters")
-        .refine(isValidEmail, "Email must be a valid email address"),
+        .min(1, "邮箱为必填项")
+        .max(320, "邮箱地址不能超过 320 个字符")
+        .refine(isValidEmail, "邮箱必须是有效的电子邮箱地址"),
       apiToken: z
         .string()
         .trim()
-        .min(1, "API token required")
-        .max(1024, "API token cannot exceed 1024 characters")
+        .min(1, "API 令牌为必填项")
+        .max(1024, "API 令牌长度不能超过 1024 个字符")
     })
   }),
   jiraRootSchema.extend({
@@ -519,13 +519,13 @@ export const jiraConnectionFormSchema = z.discriminatedUnion("method", [
       personalAccessToken: z
         .string()
         .trim()
-        .min(1, "Personal access token required")
-        .max(1024, "Personal access token cannot exceed 1024 characters"),
+        .min(1, "个人访问令牌为必填项")
+        .max(1024, "个人访问令牌不能超过 1024 个字符"),
       sslRejectUnauthorized: z.boolean().default(true),
       sslCertificate: z
         .string()
         .trim()
-        .max(16384, "SSL certificate cannot exceed 16384 characters")
+        .max(16384, "SSL 证书不能超过 16384 个字符")
         .transform((value) => value || undefined)
         .optional()
     })
@@ -543,9 +543,9 @@ export const serviceNowConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid instance URL")
-        .max(512, "Instance URL cannot exceed 512 characters")
-        .refine((value) => value.startsWith("https://"), "Instance URL must use HTTPS")
+        .url("无效的实例 URL")
+        .max(512, "实例 URL 不能超过 512 个字符")
+        .refine((value) => value.startsWith("https://"), "实例 URL 必须使用 HTTPS")
         .refine((value) => {
           let url: URL;
           try {
@@ -555,17 +555,17 @@ export const serviceNowConnectionFormSchema = z.discriminatedUnion("method", [
             return true;
           }
           return (url.pathname === "" || url.pathname === "/") && !url.search && !url.hash;
-        }, "Enter the base URL of your instance, without a path"),
+        }, "输入您实例的基础 URL，不包含路径"),
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
         .trim()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters")
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符")
     })
   })
 ]);
@@ -581,10 +581,10 @@ export const keeperConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid Instance URL")
-        .min(1, "Instance URL required")
+        .url("无效的实例 URL")
+        .min(1, "实例地址为必填项")
         .max(255),
-      apiKey: z.string().trim().min(1, "API Key required").max(500)
+      apiKey: z.string().trim().min(1, "API 密钥为必填项").max(500)
     })
   })
 ]);

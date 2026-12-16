@@ -97,19 +97,18 @@ export const CloudflareWorkersConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center bg-linear-to-tr from-surface-base to-page-deep">
-      <PageTitle title="Set Up Cloudflare Workers Integration" />
+      <PageTitle title="配置 Cloudflare Workers 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Cloudflare Workers Integration</CardTitle>
+          <CardTitle>Cloudflare Workers 集成</CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync with your Cloudflare Workers
-            project.
+            选择要将 Infisical 中的哪个环境与您的 Cloudflare Workers 项目同步。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-2" data-invalid={false}>
             <FieldLabel htmlFor="cloudflareworkers-infisical-project-environment">
-              Infisical Project Environment
+              Infisical 项目环境
             </FieldLabel>
             <Select
               value={selectedSourceEnvironment}
@@ -135,19 +134,19 @@ export const CloudflareWorkersConfigurePage = () => {
           </Field>
           <Field className="mt-2" data-invalid={false}>
             <FieldLabel htmlFor="cloudflareworkers-infisical-secret-path">
-              Infisical Secret Path
+              Infisical 密钥路径
             </FieldLabel>
             <SecretPathInput
               value={secretPath}
               onChange={(value) => setSecretPath(value)}
               environment={selectedSourceEnvironment}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="cloudflareworkers-infisical-secret-path"
             />
           </Field>
           <Field className="mt-4" data-invalid={false}>
             <FieldLabel htmlFor="cloudflareworkers-cloudflare-workers-project">
-              Cloudflare Workers Project
+              Cloudflare Workers 项目
             </FieldLabel>
             <Select
               value={targetApp}
@@ -169,7 +168,7 @@ export const CloudflareWorkersConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No apps found
+                    未找到应用
                   </SelectItem>
                 )}
               </SelectContent>
@@ -178,14 +177,14 @@ export const CloudflareWorkersConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Cloudflare Workers Integration" />
+      <PageTitle title="配置 Cloudflare Workers 集成" />
       <div />
     </>
   );

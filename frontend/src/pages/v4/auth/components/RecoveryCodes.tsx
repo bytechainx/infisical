@@ -29,7 +29,7 @@ export const RecoveryCodesPanel = ({ recoveryCodes }: { recoveryCodes: string[] 
         "Failed to copy recovery codes. Please download them instead."
       )
     ) {
-      toast.success("Recovery codes copied");
+      toast.success("恢复代码已复制");
     }
   };
 
@@ -48,10 +48,10 @@ export const RecoveryCodesPanel = ({ recoveryCodes }: { recoveryCodes: string[] 
           className="flex-1"
           onClick={handleDownload}
         >
-          Download
+          下载
         </Button>
         <Button type="button" variant="outline" icon="copy" className="flex-1" onClick={handleCopy}>
-          Copy
+          复制
         </Button>
       </Inline>
     </Stack>
@@ -71,12 +71,12 @@ export const RecoveryCodes = ({ recoveryCodes, isPending, onContinue }: Props) =
     <AuthPage
       variant="focused"
       pageTitle="Two-Factor Authentication"
-      title="Save your recovery codes"
-      description="Each code works once and lets you sign in if you lose access to your other methods."
+      title="保存您的恢复码"
+      description="每个备用码仅可使用一次，在您无法使用其他验证方式时可用于登录。"
     >
       <RecoveryCodesPanel recoveryCodes={recoveryCodes} />
       <Checkbox
-        label="I have saved my recovery codes in a safe place"
+        label="我已将恢复代码保存在安全的地方"
         checked={isAcknowledged}
         onCheckedChange={(checked) => setIsAcknowledged(checked === true)}
       />
@@ -89,7 +89,7 @@ export const RecoveryCodes = ({ recoveryCodes, isPending, onContinue }: Props) =
         disabledReason={isAcknowledged ? undefined : "Confirm you saved your recovery codes first"}
         onClick={onContinue}
       >
-        Continue
+        继续
       </Button>
     </AuthPage>
   );

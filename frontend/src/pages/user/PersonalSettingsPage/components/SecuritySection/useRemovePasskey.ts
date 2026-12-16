@@ -30,10 +30,10 @@ export const useRemovePasskey = () => {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: webAuthnKeys.credentials });
             queryClient.invalidateQueries({ queryKey: userKeys.getUser });
-            createNotification({ text: "Passkey removed", type: "success" });
+            createNotification({ text: "已移除通行密钥", type: "success" });
             onRemoved?.();
           },
-          errorText: "Failed to remove passkey"
+          errorText: "移除通行密钥失败"
         }
       ),
     [runWithMfa, queryClient]

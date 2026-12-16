@@ -16,23 +16,23 @@ export const TerraformCloudSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Organization</DetailLabel>
+        <DetailLabel>组织</DetailLabel>
         <DetailValue>{orgId}</DetailValue>
       </Detail>
       {scope === TerraformCloudSyncScope.VariableSet && (
         <Detail>
-          <DetailLabel>Variable Set</DetailLabel>
+          <DetailLabel>变量集</DetailLabel>
           <DetailValue>{variableSetName}</DetailValue>
         </Detail>
       )}
       {scope === TerraformCloudSyncScope.Workspace && (
         <Detail>
-          <DetailLabel>Workspace</DetailLabel>
+          <DetailLabel>工作区</DetailLabel>
           <DetailValue>{workspaceName}</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Category</DetailLabel>
+        <DetailLabel>分类</DetailLabel>
         <DetailValue>{category}</DetailValue>
       </Detail>
     </>

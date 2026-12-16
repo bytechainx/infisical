@@ -24,21 +24,21 @@ export const PamNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Submenu) =>
   const pendingCount = accessRequestCount?.pendingCount ?? 0;
 
   // Accounts is visible to all users - regular users see only their accessible accounts
-  const accessItems: NavItem[] = [{ label: "Accounts", icon: FolderOpen, pathSuffix: "accounts" }];
+  const accessItems: NavItem[] = [{ label: "账户", icon: FolderOpen, pathSuffix: "accounts" }];
 
   const manageItems: NavItem[] = [
     ...(isProductAdmin
-      ? [{ label: "Account Templates", icon: ClipboardList, pathSuffix: "templates" }]
+      ? [{ label: "账户模板", icon: ClipboardList, pathSuffix: "templates" }]
       : []),
-    ...(isProductAdmin ? [{ label: "Discovery", icon: Radar, pathSuffix: "discovery" }] : [])
+    ...(isProductAdmin ? [{ label: "发现", icon: Radar, pathSuffix: "discovery" }] : [])
   ];
 
   const monitorItems: NavItem[] = [
-    ...(canViewSessions ? [{ label: "Sessions", icon: Video, pathSuffix: "sessions" }] : []),
+    ...(canViewSessions ? [{ label: "会话", icon: Video, pathSuffix: "sessions" }] : []),
     ...(isApprover
       ? [
           {
-            label: "Approval Requests",
+            label: "审批请求",
             icon: ShieldCheck,
             pathSuffix: "approval-requests",
             badgeCount: pendingCount,
@@ -46,14 +46,14 @@ export const PamNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Submenu) =>
           }
         ]
       : []),
-    ...(canViewAuditLogs ? [{ label: "Audit Logs", icon: FileText, pathSuffix: "audit-logs" }] : [])
+    ...(canViewAuditLogs ? [{ label: "审计日志", icon: FileText, pathSuffix: "audit-logs" }] : [])
   ];
 
   const configureItems: NavItem[] = [
     ...(isProductAdmin
       ? [
           {
-            label: "Access Control",
+            label: "访问控制",
             icon: Shield,
             pathSuffix: "access-management",
             activeMatch: /\/access-management|\/groups\/|\/identities\/|\/members\/|\/roles\//
@@ -66,17 +66,17 @@ export const PamNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Submenu) =>
     <>
       <ProjectNavList items={accessItems} onSubmenuOpen={onSubmenuOpen} />
       {manageItems.length > 0 && (
-        <SidebarCollapsibleGroup label="Manage">
+        <SidebarCollapsibleGroup label="管理">
           <ProjectNavList items={manageItems} onSubmenuOpen={onSubmenuOpen} />
         </SidebarCollapsibleGroup>
       )}
       {monitorItems.length > 0 && (
-        <SidebarCollapsibleGroup label="Monitor">
+        <SidebarCollapsibleGroup label="监控">
           <ProjectNavList items={monitorItems} onSubmenuOpen={onSubmenuOpen} />
         </SidebarCollapsibleGroup>
       )}
       {configureItems.length > 0 && (
-        <SidebarCollapsibleGroup label="Configure">
+        <SidebarCollapsibleGroup label="配置">
           <ProjectNavList items={configureItems} onSubmenuOpen={onSubmenuOpen} />
         </SidebarCollapsibleGroup>
       )}

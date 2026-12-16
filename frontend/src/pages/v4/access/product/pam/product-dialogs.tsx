@@ -34,7 +34,7 @@ export const ProductRoleField = ({
   onChange: (value: string) => void;
   disabled?: boolean;
 }) => (
-  <RadioGroup aria-label="Product role" value={value} onValueChange={onChange} disabled={disabled}>
+  <RadioGroup aria-label="产品角色" value={value} onValueChange={onChange} disabled={disabled}>
     {PAM_PRODUCT_ROLE_OPTIONS.map((option) => (
       <RadioGroupItem
         key={option.value}
@@ -84,12 +84,12 @@ export const ProductRoleDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{`Edit product role for ${name}`}</DialogTitle>
+          <DialogTitle>{`编辑 ${name} 的产品角色`}</DialogTitle>
         </DialogHeader>
         <ProductRoleField id="pam-edit-role" value={role} onChange={setRole} />
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -97,7 +97,7 @@ export const ProductRoleDialog = ({
             disabledReason={role === currentRole ? "Already the current role" : undefined}
             onClick={save}
           >
-            Save
+            保存
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -129,7 +129,7 @@ export const ProductRemoveDialog = ({
         <AlertDialogDescription>{description}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction variant="destructive" onClick={onConfirm}>
           {actionLabel}
         </AlertDialogAction>

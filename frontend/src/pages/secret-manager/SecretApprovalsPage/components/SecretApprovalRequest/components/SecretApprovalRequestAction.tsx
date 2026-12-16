@@ -89,7 +89,7 @@ export const SecretApprovalRequestAction = ({
     });
     createNotification({
       type: "success",
-      text: "Successfully merged the request"
+      text: "成功合并请求"
     });
   };
 
@@ -101,7 +101,7 @@ export const SecretApprovalRequestAction = ({
     });
     createNotification({
       type: "success",
-      text: "Successfully updated the request"
+      text: "请求更新成功"
     });
   };
 
@@ -125,19 +125,19 @@ export const SecretApprovalRequestAction = ({
                 variant="warning"
               />
               <Label htmlFor="byPassApproval" className="text-xs font-normal text-warning">
-                Merge without waiting for approval (bypass secret change policy)
+                不等待审批直接合并（绕过密钥变更策略）
               </Label>
             </div>
             {byPassApproval && (
               <Field>
                 <FieldLabel htmlFor="bypassReason" className="flex items-center gap-1">
-                  Reason for bypass
+                  绕过原因
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <TriangleAlertIcon className="size-3.5 text-warning" />
                     </TooltipTrigger>
                     <TooltipContent>
-                      Enter a reason for bypassing the secret change policy
+                      输入绕过密钥变更策略的原因
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -145,7 +145,7 @@ export const SecretApprovalRequestAction = ({
                   id="bypassReason"
                   value={bypassReasonInput}
                   onChange={(e) => setBypassReasonInput(e.target.value)}
-                  placeholder="Enter reason for bypass (min 10 chars)"
+                  placeholder="请输入绕过原因（至少 10 个字符）"
                 />
               </Field>
             )}
@@ -160,16 +160,15 @@ export const SecretApprovalRequestAction = ({
             )}
             <div className="flex flex-col">
               <span className="text-sm font-medium text-foreground">
-                {isMergable ? "Good to merge" : "Merging is blocked"}
+                {isMergable ? "可以合并" : "合并已被阻止"}
               </span>
               {isMergable && isAutoApproved && (
-                <span className="text-xs text-muted">Auto-approved. Nothing to wait for.</span>
+                <span className="text-xs text-muted">已自动批准。无需等待。</span>
               )}
               {!isMergable && (
                 <span className="text-xs text-muted">
-                  At least {approvals} approving review{approvals > 1 ? "s" : ""} required by
-                  eligible reviewers.
-                  {statusChangeByEmail ? ` Reopened by ${statusChangeByEmail}.` : ""}
+                  至少 {approvals} 批准审核{approvals > 1 ? "s" : ""} 名符合条件的审核人批准。
+                  {statusChangeByEmail ? `由 ${statusChangeByEmail} 重新打开。` : ""}
                 </span>
               )}
             </div>
@@ -183,7 +182,7 @@ export const SecretApprovalRequestAction = ({
                 size="sm"
               >
                 <GitPullRequestClosedIcon />
-                Close Request
+                关闭请求
               </Button>
               <Button
                 isDisabled={
@@ -198,12 +197,12 @@ export const SecretApprovalRequestAction = ({
                 size="sm"
               >
                 {isBypassMerge ? <ShieldAlertIcon /> : <GitMergeIcon />}
-                Merge
+                合并
               </Button>
             </div>
           ) : (
             <span className="text-sm text-muted">
-              Only approvers, the request author, or project admins can merge
+              仅审批人、请求发起人或项目管理员可以合并
             </span>
           )}
         </div>
@@ -216,14 +215,13 @@ export const SecretApprovalRequestAction = ({
       return (
         <Alert variant="warning">
           <ShieldAlertIcon />
-          <AlertTitle>Change request merged via bypass</AlertTitle>
+          <AlertTitle>已通过绕过审批合并变更请求</AlertTitle>
           <AlertDescription>
             <span>
-              {statusChangeByEmail ? `Merged by ${statusChangeByEmail}` : "Merged"} without the
-              required approvals.
+              {statusChangeByEmail ? `由 ${statusChangeByEmail} 合并` : "已合并"} 在未获得所需审批的情况下。
             </span>
             <span className="break-words">
-              <span className="font-medium text-warning">Reason:</span> {bypassReason}
+              <span className="font-medium text-warning">原因：</span> {bypassReason}
             </span>
           </AlertDescription>
         </Alert>
@@ -232,9 +230,9 @@ export const SecretApprovalRequestAction = ({
     return (
       <Alert variant="success">
         <CheckIcon />
-        <AlertTitle>Change request merged</AlertTitle>
+        <AlertTitle>变更请求已合并</AlertTitle>
         {statusChangeByEmail && (
-          <AlertDescription>Merged by {statusChangeByEmail}.</AlertDescription>
+          <AlertDescription>合并人 {statusChangeByEmail}.</AlertDescription>
         )}
       </Alert>
     );
@@ -245,9 +243,9 @@ export const SecretApprovalRequestAction = ({
       <LockIcon />
       <div className="col-start-2 flex items-center justify-between gap-3">
         <div>
-          <AlertTitle>Secret approval has been closed</AlertTitle>
+          <AlertTitle>密钥审批已关闭</AlertTitle>
           {statusChangeByEmail && (
-            <AlertDescription>Closed by {statusChangeByEmail}.</AlertDescription>
+            <AlertDescription>关闭人 {statusChangeByEmail}.</AlertDescription>
           )}
         </div>
         <Button
@@ -258,7 +256,7 @@ export const SecretApprovalRequestAction = ({
           className="shrink-0"
         >
           <LockOpenIcon />
-          Reopen request
+          重新打开请求
         </Button>
       </div>
     </Alert>

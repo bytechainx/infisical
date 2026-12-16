@@ -106,12 +106,11 @@ export const HsmConnectorsTab = () => {
       <div>
         <div className="rounded-md border border-warning/30 bg-warning/5 p-8 text-center">
           <div className="mb-3 text-2xl">&#x1f6e1;&#xfe0f;</div>
-          <h4 className="mb-2 text-lg font-normal text-foreground">Enterprise Feature</h4>
+          <h4 className="mb-2 text-lg font-normal text-foreground">企业版功能</h4>
           <p className="mx-auto mb-4 max-w-md text-sm text-label">
-            HSM Connectors let Infisical use keys backed by a Hardware Security Module. Every
-            cryptographic operation is routed through your HSM.
+            HSM 连接器使 Infisical 能够使用由硬件安全模块 (HSM) 托管的密钥。所有加密操作均通过您的 HSM 路由。
           </p>
-          <Button onClick={() => setUpgradeOpen(true)}>Upgrade to Enterprise</Button>
+          <Button onClick={() => setUpgradeOpen(true)}>升级至企业版</Button>
         </div>
         <UpgradeGate
           paywallKey="cert-manager.hsm-connectors"
@@ -145,7 +144,7 @@ export const HsmConnectorsTab = () => {
       if (result.ok) {
         createNotification({
           type: "success",
-          text: "HSM Connector verified. Gateway reached the HSM and the slot is online."
+          text: "HSM 连接器已验证。网关已连接至 HSM，且插槽在线。"
         });
       } else {
         const firstFailed = result.members.find((m) => !m.ok);
@@ -153,14 +152,14 @@ export const HsmConnectorsTab = () => {
           type: "error",
           text:
             firstFailed && !firstFailed.ok
-              ? `Verify failed (${firstFailed.errorCode}): ${firstFailed.errorMessage}`
-              : "Verify against the HSM failed."
+              ? `验证失败（${firstFailed.errorCode}）：${firstFailed.errorMessage}`
+              : "通过 HSM 验证失败。"
         });
       }
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to verify HSM Connector"
+        text: err instanceof Error ? err.message : "验证 HSM 连接器失败"
       });
     } finally {
       setTestingId(null);
@@ -171,10 +170,10 @@ export const HsmConnectorsTab = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          HSM Connectors
+          HSM 连接器
           <DocumentationLinkBadge href={PkiDocsUrls.settings.hsmConnectors} />
         </CardTitle>
-        <CardDescription>Connect hardware security modules to Infisical.</CardDescription>
+        <CardDescription>将硬件安全模块连接到 Infisical。</CardDescription>
         <CardAction>
           <ProjectPermissionCan
             I={ProjectPermissionHsmConnectorActions.Create}
@@ -183,7 +182,7 @@ export const HsmConnectorsTab = () => {
             {(isAllowed) => (
               <Button onClick={() => setAddOpen(true)} variant="project" isDisabled={!isAllowed}>
                 <PlusIcon />
-                Add HSM Connector
+                添加 HSM 连接器
               </Button>
             )}
           </ProjectPermissionCan>
@@ -198,7 +197,7 @@ export const HsmConnectorsTab = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search HSM Connectors by name..."
+              placeholder="按名称搜索 HSM 连接器..."
             />
           </InputGroup>
         </div>
@@ -210,10 +209,10 @@ export const HsmConnectorsTab = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Reached from</TableHead>
-                    <TableHead>Slot</TableHead>
-                    <TableHead>Created</TableHead>
+                    <TableHead>名称</TableHead>
+                    <TableHead>可达自</TableHead>
+                    <TableHead>插槽</TableHead>
+                    <TableHead>已创建</TableHead>
                     <TableHead className="w-[60px]" />
                   </TableRow>
                 </TableHeader>
@@ -238,7 +237,7 @@ export const HsmConnectorsTab = () => {
                       <TableCell data-row-interactive className="cursor-default">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <IconButton aria-label="Actions" variant="ghost">
+                            <IconButton aria-label="操作" variant="ghost">
                               <MoreHorizontalIcon />
                             </IconButton>
                           </DropdownMenuTrigger>
@@ -250,7 +249,7 @@ export const HsmConnectorsTab = () => {
                               }}
                             >
                               {copiedId === c.id ? <CheckIcon /> : <CopyIcon />}
-                              Copy Connector ID
+                              复制连接器 ID
                             </DropdownMenuItem>
                             <ProjectPermissionCan
                               I={ProjectPermissionHsmConnectorActions.Test}
@@ -262,7 +261,7 @@ export const HsmConnectorsTab = () => {
                                   onClick={() => handleTest(c.id)}
                                 >
                                   <CheckCircle2Icon />
-                                  {testingId === c.id ? "Verifying..." : "Verify"}
+                                  {testingId === c.id ? "Verifying..." : "验证"}
                                 </DropdownMenuItem>
                               )}
                             </ProjectPermissionCan>
@@ -276,7 +275,7 @@ export const HsmConnectorsTab = () => {
                                   onClick={() => setEditing(c)}
                                 >
                                   <PencilIcon />
-                                  Edit Details
+                                  编辑详情
                                 </DropdownMenuItem>
                               )}
                             </ProjectPermissionCan>
@@ -291,7 +290,7 @@ export const HsmConnectorsTab = () => {
                                   onClick={() => setDeleting(c)}
                                 >
                                   <Trash2Icon />
-                                  Delete Connector
+                                  删除连接器
                                 </DropdownMenuItem>
                               )}
                             </ProjectPermissionCan>
@@ -306,11 +305,11 @@ export const HsmConnectorsTab = () => {
             {filtered.length === 0 && (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>No HSM Connectors</EmptyTitle>
+                  <EmptyTitle>暂无 HSM 连接器</EmptyTitle>
                   <EmptyDescription>
                     {search
-                      ? "No HSM Connectors match your search."
-                      : "Add an HSM Connector to register a slot on your Hardware Security Module."}
+                      ? "没有匹配搜索条件的 HSM 连接器。"
+                      : "添加 HSM 连接器以在硬件安全模块上注册插槽。"}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>

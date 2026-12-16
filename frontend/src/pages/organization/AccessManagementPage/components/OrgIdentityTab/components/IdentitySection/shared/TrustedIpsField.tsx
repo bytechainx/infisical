@@ -100,7 +100,7 @@ export const TrustedIpsField = ({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  aria-label="Remove trusted IP"
+                  aria-label="移除受信任 IP"
                   isDisabled={isLast}
                   onClick={() => guard(() => remove(index))}
                 >
@@ -109,7 +109,7 @@ export const TrustedIpsField = ({
               </span>
             </TooltipTrigger>
             {isLast && (
-              <TooltipContent className="max-w-md">At least one IP is required</TooltipContent>
+              <TooltipContent className="max-w-md">至少需要一个 IP</TooltipContent>
             )}
           </Tooltip>
         </div>
@@ -122,7 +122,7 @@ export const TrustedIpsField = ({
         onClick={() => guard(() => append({ ipAddress: "0.0.0.0/0" }))}
       >
         <PlusIcon />
-        Add IP Address
+        添加 IP 地址
       </Button>
     </div>
   );

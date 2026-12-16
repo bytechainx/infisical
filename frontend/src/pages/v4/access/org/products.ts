@@ -21,13 +21,13 @@ export type Product = {
 const CERT_MANAGER_ROLES: RoleOption[] = [
   {
     value: "admin",
-    label: "Admin",
-    description: "Full administrative access over Certificate Management"
+    label: "管理员",
+    description: "对证书管理的完全管理权限"
   },
   {
     value: "member",
-    label: "Member",
-    description: "Only the applications and code signers they're added to"
+    label: "成员",
+    description: "仅限已添加它们的应用和代码签名者"
   }
 ];
 
@@ -47,22 +47,22 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const builtInProjectRoles = (type?: ProjectType): RoleOption[] => [
-  { value: "admin", label: "Admin", description: "Full administrative access over a project" },
-  { value: "member", label: "Member", description: "Limited read and write access" },
+  { value: "admin", label: "管理员", description: "项目的完整管理访问权限" },
+  { value: "member", label: "成员", description: "受限的读写访问权限" },
   ...(type === ProjectType.KMS
     ? [
         {
           value: "cryptographic-operator",
-          label: "Cryptographic Operator",
-          description: "Cryptographic operations such as encryption and signing"
+          label: "加密操作员",
+          description: "加密和签名等加密操作"
         }
       ]
     : []),
-  { value: "viewer", label: "Viewer", description: "Read-only access" },
+  { value: "viewer", label: "查看者", description: "只读访问权限" },
   {
     value: "no-access",
-    label: "No Access",
-    description: "No access to project resources"
+    label: "无访问权限",
+    description: "无权访问项目资源"
   }
 ];
 

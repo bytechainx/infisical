@@ -72,7 +72,7 @@ export const useConnectionCreationDialog = <TOption,>(
   return {
     mode: "dialog",
     title: label,
-    description: "The new connection is selected once it is created.",
+    description: "创建后将自动选中新连接。",
     emptyLabel: label,
     formatLabel: () => label,
     isPending,
@@ -88,7 +88,7 @@ export const useConnectionCreationDialog = <TOption,>(
             onClick={requestAppSelect}
           >
             <ArrowLeftIcon />
-            Select Another App
+            选择其他应用
           </Button>
         )}
         {/* eslint-disable-next-line no-nested-ternary */}
@@ -138,8 +138,8 @@ export const useConnectionCreationDialog = <TOption,>(
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Connection Setup?"
-          description="Your progress configuring this connection will be lost."
+          title="放弃连接设置？"
+          description="配置此连接的进度将会丢失。"
         />
       </>
     )

@@ -23,10 +23,9 @@ export const TriggerDevSyncOptionsFields = () => {
         <Field className="mb-4">
           <Field orientation="horizontal">
             <FieldContent>
-              <Label htmlFor="trigger-dev-secret">Mark variables as secret</Label>
+              <Label htmlFor="trigger-dev-secret">将变量标记为密钥</Label>
               <FieldDescription>
-                When enabled, synced variables are marked as secret (redacted) environment variables
-                in Trigger.dev.
+                启用后，同步的变量将在 Trigger.dev 中标记为敏感（已脱敏）环境变量。
               </FieldDescription>
             </FieldContent>
             <Toggle

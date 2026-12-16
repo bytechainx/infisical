@@ -84,23 +84,23 @@ const FailureAlertReview = ({
 }) => {
   if (isFailureAlertUnavailable) {
     return (
-      <span className="text-sm text-muted">Not loaded. Saving leaves the alert unchanged.</span>
+      <span className="text-sm text-muted">未加载。保存后将保持此告警不变。</span>
     );
   }
 
   if (!isFailureAlertEnabled) {
-    return <span className="text-sm text-muted">No alert</span>;
+    return <span className="text-sm text-muted">无告警</span>;
   }
 
   return (
     <>
-      <ReviewField label="Event">
+      <ReviewField label="事件">
         {ALERT_EVENT_TYPE_LABELS[AlertEventType.SecretRotationFailed]}
       </ReviewField>
       {channels.map((channel) => (
         <ReviewField key={channel.id ?? channel.name} label={channel.name}>
           {describeChannel(channel)}
-          {channel.enabled ? "" : " (disabled)"}
+          {channel.enabled ? "" : "（已禁用）"}
         </ReviewField>
       ))}
     </>
@@ -132,29 +132,29 @@ export const SecretRotationV2ReviewFields = ({ isFailureAlertUnavailable }: Prop
   return (
     <div className="mb-4 flex flex-col gap-6">
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-1">Configuration</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-1">配置</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
-          <ReviewField label="Connection">{connection.name}</ReviewField>
-          <ReviewField label="Environment">{environment.name}</ReviewField>
-          <ReviewField label="Secret Path">{secretPath}</ReviewField>
-          <ReviewField label="Rotation Interval">
-            {rotationInterval} Day{rotationInterval > 1 ? "s" : ""}
+          <ReviewField label="连接">{connection.name}</ReviewField>
+          <ReviewField label="环境">{environment.name}</ReviewField>
+          <ReviewField label="密钥路径">{secretPath}</ReviewField>
+          <ReviewField label="轮换间隔">
+            {rotationInterval} 天{rotationInterval > 1 ? "s" : ""}
           </ReviewField>
-          <ReviewField label="Rotate At">
+          <ReviewField label="轮换时间">
             {format(getRotateAtLocal(rotateAtUtc), "h:mm aa")}
           </ReviewField>
         </div>
       </DetailGroup>
       <Component />
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-1">Details</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-1">详情</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
-          <ReviewField label="Name">{name}</ReviewField>
-          <ReviewField label="Description">{description}</ReviewField>
+          <ReviewField label="名称">{name}</ReviewField>
+          <ReviewField label="描述">{description}</ReviewField>
         </div>
       </DetailGroup>
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-1">Alerts</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-1">告警</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-2">
           <FailureAlertReview
             isFailureAlertEnabled={isFailureAlertEnabled}

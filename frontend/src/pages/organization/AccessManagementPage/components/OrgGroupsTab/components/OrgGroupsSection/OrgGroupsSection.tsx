@@ -69,8 +69,8 @@ export const OrgGroupsSection = () => {
     });
     createNotification({
       text: isLinkedGroup
-        ? "Successfully unlinked group from sub-organization"
-        : `Successfully deleted the group named ${name}`,
+        ? "已成功取消用户组与子组织的关联"
+        : `已成功删除名为 ${name} 的用户组`,
       type: "success"
     });
 
@@ -82,11 +82,11 @@ export const OrgGroupsSection = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            {isSubOrganization ? "Sub-" : ""}Organization Groups
+            {isSubOrganization ? "子" : ""}组织用户组
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/groups" />
           </CardTitle>
           <CardDescription>
-            Create and manage {isSubOrganization ? "sub-" : ""}organization groups
+            创建和管理 {isSubOrganization ? "sub-" : ""}组织用户组
           </CardDescription>
           <CardAction>
             <OrgPermissionCan I={OrgPermissionGroupActions.Create} a={OrgPermissionSubjects.Groups}>
@@ -97,7 +97,7 @@ export const OrgGroupsSection = () => {
                   isDisabled={!isAllowed}
                 >
                   <PlusIcon />
-                  {isSubOrganization ? "Add" : "Create"}
+                  {isSubOrganization ? "添加" : "创建"}
                 </Button>
               )}
             </OrgPermissionCan>
@@ -119,14 +119,10 @@ export const OrgGroupsSection = () => {
         isOpen={popUp.deleteGroup.isOpen}
         title={
           (popUp?.deleteGroup?.data as { name: string; isLinkedGroup?: boolean })?.isLinkedGroup
-            ? `Are you sure you want to unlink the group "${
-                (popUp?.deleteGroup?.data as { name: string })?.name || ""
-              }" from this sub-organization?`
-            : `Are you sure you want to delete the group named ${
-                (popUp?.deleteGroup?.data as { name: string })?.name || ""
-              }?`
+            ? `确定要取消用户组“${(popUp?.deleteGroup?.data as { name: string })?.name || ""}”与此子组织的关联吗？`
+            : `确定要删除名为 ${(popUp?.deleteGroup?.data as { name: string })?.name || ""} 的用户组吗？`
         }
-        description="This action is irreversible."
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteGroup", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>

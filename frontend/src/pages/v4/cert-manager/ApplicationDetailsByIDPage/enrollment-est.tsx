@@ -97,26 +97,26 @@ export const EstEnrollmentPanel = ({
         >
           <Stack gap={24}>
             {configured && state.est?.estEndpointUrl && (
-              <FieldSet legend="Endpoint">
+              <FieldSet legend="端点">
                 <Field
-                  label="EST endpoint base URL"
-                  description="Append /simpleenroll, /simplereenroll or /cacerts for each operation."
+                  label="EST 端点基础 URL"
+                  description="为每个操作追加 /simpleenroll、/simplereenroll 或 /cacerts。"
                 >
                   <Snippet
-                    label="EST endpoint base URL"
+                    label="EST 端点基础 URL"
                     copyLabel="Copy EST endpoint base URL"
                     value={state.est.estEndpointUrl}
                   />
                 </Field>
               </FieldSet>
             )}
-            <FieldSet legend="Authentication">
+            <FieldSet legend="认证">
               <Field
-                label="Passphrase"
+                label="密码短语"
                 description={
                   configured
-                    ? "Enter the current passphrase or a new one to save changes. At least 8 characters."
-                    : "At least 8 characters. EST clients authenticate with it."
+                    ? "输入当前密码短语或设置新密码短语以保存更改。至少需要 8 个字符。"
+                    : "至少 8 个字符。EST 客户端将使用它进行身份验证。"
                 }
                 error={error}
               >
@@ -131,9 +131,9 @@ export const EstEnrollmentPanel = ({
                 />
               </Field>
               <Field
-                label="CA chain"
+                label="CA 证书链"
                 optional
-                description="PEM-encoded chain returned by the EST endpoint."
+                description="EST 端点返回的 PEM 编码证书链。"
               >
                 <Textarea
                   rows={4}
@@ -144,11 +144,11 @@ export const EstEnrollmentPanel = ({
                 />
               </Field>
             </FieldSet>
-            <FieldSet legend="Advanced options">
+            <FieldSet legend="高级选项">
               <Switch
                 layout="row"
-                label="Disable bootstrap CA validation"
-                description="Let EST clients skip server certificate validation during enrollment."
+                label="禁用引导 CA 验证"
+                description="允许 EST 客户端在注册期间跳过服务器证书验证。"
                 checked={value.disableBootstrapCaValidation}
                 onCheckedChange={(checked) => change({ disableBootstrapCaValidation: checked })}
               />

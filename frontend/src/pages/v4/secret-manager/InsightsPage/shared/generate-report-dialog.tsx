@@ -58,8 +58,8 @@ export const GenerateReportDialog = <TType extends string>({
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title="Generate Report"
-        description="The reports are emailed as CSV attachments once ready."
+        title="生成报告"
+        description="报告就绪后将以 CSV 附件形式通过电子邮件发送。"
         open
         onOpenChange={(next) => {
           if (next || submitting.current) return;
@@ -69,19 +69,19 @@ export const GenerateReportDialog = <TType extends string>({
         onComplete={submit}
         steps={[
           {
-            title: "Reports",
+            title: "报告",
             disabledReason: types.length ? undefined : "Select at least one report",
             content: (
               <Stack gap={24}>
                 <FieldSet
-                  legend="Reports"
+                  legend="报告"
                   actions={
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => setTypes(allSelected ? [] : options.map(({ type }) => type))}
                     >
-                      {allSelected ? "Deselect All" : "Select All"}
+                      {allSelected ? "取消全选" : "全选"}
                     </Button>
                   }
                 >
@@ -104,12 +104,12 @@ export const GenerateReportDialog = <TType extends string>({
                   </Stack>
                 </FieldSet>
                 <Field
-                  label="Email recipients"
+                  label="邮件收件人"
                   optional
-                  description="Defaults to your own email when left blank."
+                  description="留空时默认使用您自己的邮箱。"
                 >
                   <TagsInput
-                    label="Email recipients"
+                    label="邮件收件人"
                     placeholder="auditor@example.com"
                     value={recipients}
                     onValueChange={setRecipients}
@@ -129,7 +129,7 @@ export const GenerateReportDialog = <TType extends string>({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your report selection and recipients will be lost."
+        description="您选择的报告和收件人将会丢失。"
       />
     </>
   );

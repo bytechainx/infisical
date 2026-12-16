@@ -18,7 +18,7 @@ export const Route = createFileRoute(
     return {
       breadcrumbs: [
         {
-          label: "Usage & Billing"
+          label: "用量与账单"
         }
       ]
     };

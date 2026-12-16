@@ -147,11 +147,11 @@ export const CommandPalette = ({
       });
     }
     result.push({
-      label: "Organization",
+      label: "组织",
       items: pageItems("org", orgSections(session.organization.isSubOrganization))
     });
     result.push({
-      label: "Products",
+      label: "产品",
       items: products
         .filter((product) => !blocked.has(product.type))
         .flatMap((product) => [
@@ -174,7 +174,7 @@ export const CommandPalette = ({
       limit: 12
     });
     result.push({
-      label: "Projects",
+      label: "项目",
       items: session.projects
         .filter(
           (entry) =>
@@ -195,7 +195,7 @@ export const CommandPalette = ({
       limit: 8
     });
     result.push({
-      label: "Groups",
+      label: "组",
       items: (groupData?.groups ?? []).map((group) => ({
         id: `group:${group.id}`,
         label: group.name,
@@ -208,7 +208,7 @@ export const CommandPalette = ({
     });
     if (orgId !== V4_DEMO_ORG_ID) {
       result.push({
-        label: "Organizations",
+        label: "组织",
         items: (
           organizationTree?.flatMap((root) => [
             { id: root.id, name: root.name, slug: root.slug, parent: undefined },
@@ -220,7 +220,7 @@ export const CommandPalette = ({
             id: `org:${entry.id}`,
             label: entry.name,
             kind: "organization" as const,
-            description: entry.parent && `${entry.parent} / Sub-organization`,
+            description: entry.parent && `${entry.parent} / 子组织`,
             keywords: [entry.slug, ...(entry.parent ? [entry.parent, "sub-organization"] : [])],
             onSelect: () => navigate({ to: resolve(orgHref(entry.id, "/projects")) as never })
           })),
@@ -230,14 +230,14 @@ export const CommandPalette = ({
     }
     if (showValueSearch)
       result.push({
-        label: "Secrets Management",
+        label: "密钥管理",
         items: [
           {
             id: "secrets:search-by-value",
-            label: "Search secrets by value",
+            label: "按值搜索密钥",
             icon: "search",
             kind: "action",
-            description: "Every project in the organization",
+            description: "组织中的所有项目",
             keywords: ["value", "leaked", "compromised", "locate", "where", "used"],
             onSelect: openValueSearch
           }
@@ -245,18 +245,18 @@ export const CommandPalette = ({
       });
     const pickTheme = (theme: string) => () => setTheme(theme);
     result.push({
-      label: "Commands",
+      label: "命令",
       items: [
         ...themes.map((theme) => ({
           id: `theme:${theme.id}`,
-          label: `Switch to ${theme.name} theme`,
+          label: `切换到 ${theme.name} 主题`,
           icon: theme.scheme === "dark" ? ("moon" as const) : ("sun" as const),
           kind: "action" as const,
           onSelect: pickTheme(theme.id)
         })),
         {
           id: "theme:system",
-          label: "Use system theme",
+          label: "使用系统主题",
           icon: "monitor",
           kind: "action",
           onSelect: pickTheme("system")
@@ -286,7 +286,7 @@ export const CommandPalette = ({
       <CommandMenu
         open={open}
         onOpenChange={onOpenChange}
-        label="Search Infisical"
+        label="搜索 Infisical"
         groups={groups}
         onQueryChange={(query) => setGroupSearch(query)}
       />

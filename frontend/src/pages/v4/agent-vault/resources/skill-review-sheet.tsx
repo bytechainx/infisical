@@ -33,9 +33,9 @@ import {
 import styles from "./skills.module.css";
 
 const STATUS: Record<TSkillFileChange["status"], { label: string; tone: BadgeTone }> = {
-  added: { label: "Added", tone: "ok" },
-  modified: { label: "Modified", tone: "warn" },
-  deleted: { label: "Deleted", tone: "bad" }
+  added: { label: "已添加", tone: "ok" },
+  modified: { label: "已修改", tone: "warn" },
+  deleted: { label: "已删除", tone: "bad" }
 };
 
 const DIFF_MARK = { added: "+", removed: "-", context: " " } as const;
@@ -59,7 +59,7 @@ const keyDiffRows = (rows: TDiffRow[]) => {
 
 export const SkillFileDiff = ({ oldText, newText }: { oldText: string; newText: string }) => {
   const rows = useMemo(() => keyDiffRows(buildDiffRows(oldText, newText)), [oldText, newText]);
-  if (!rows.length) return <Meta>The file is empty.</Meta>;
+  if (!rows.length) return <Meta>该文件为空。</Meta>;
   return (
     <div className={styles.diff}>
       <table className={styles.diffTable}>
@@ -68,7 +68,7 @@ export const SkillFileDiff = ({ oldText, newText }: { oldText: string; newText: 
             row.type === "skip" ? (
               <tr key={key} className={styles.diffSkip}>
                 <td colSpan={4}>
-                  {row.count === 1 ? "1 unchanged line" : `${row.count} unchanged lines`}
+                  {row.count === 1 ? "1 行未更改" : `${row.count} 行未变更`}
                 </td>
               </tr>
             ) : (
@@ -101,8 +101,8 @@ const ModeChange = ({ change, hasBody }: { change: TSkillFileChange; hasBody: bo
         <Icon icon={SquareTerminalIcon} />
         <Meta mono={false}>
           {change.newMode === "0755"
-            ? "Marked as executable, so agents can run it as a script."
-            : "No longer marked as executable."}
+            ? "已标记为可执行，因此 Agent 可以将其作为脚本运行。"
+            : "不再标记为可执行。"}
         </Meta>
       </Inline>
       {hasBody && <Separator />}
@@ -115,9 +115,9 @@ const ChangeBody = ({ change }: { change: TSkillFileChange }) => {
   return (
     <>
       <ModeChange change={change} hasBody={change.isBinary || isContentChanged} />
-      {change.isBinary && <Meta>Binary file. Its contents are not shown.</Meta>}
+      {change.isBinary && <Meta>二进制文件。其内容不予显示。</Meta>}
       {!change.isBinary && isContentChanged && change.isTooLarge && (
-        <Meta>Too large to show a diff</Meta>
+        <Meta>内容过大，无法显示差异</Meta>
       )}
       {!change.isBinary && isContentChanged && !change.isTooLarge && (
         <SkillFileDiff oldText={change.oldText ?? ""} newText={change.newText ?? ""} />
@@ -154,15 +154,15 @@ export const SaveSkillVersionSheet = ({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent size="lg" pending={pending}>
         <SheetHeader>
-          <SheetTitle>{`Save v${nextVersion} of ${skillName}`}</SheetTitle>
+          <SheetTitle>{`保存 ${skillName} 的 v${nextVersion}`}</SheetTitle>
         </SheetHeader>
         <SheetBody>
           {renamedTo && (
-            <Alert tone="info">{`This renames the skill from ${skillName} to ${renamedTo}.`}</Alert>
+            <Alert tone="info">{`这将把技能从 ${skillName} 重命名为 ${renamedTo}。`}</Alert>
           )}
           {newerVersion && (
             <Alert tone="warn">
-              {`v${newerVersion} was published while you were editing. Saving makes your version the latest.`}
+              {`在您编辑期间，v${newerVersion} 已发布。保存后您的版本将成为最新版本。`}
             </Alert>
           )}
           <Accordion type="multiple" defaultValue={changes.map((change) => change.path)}>
@@ -198,10 +198,10 @@ export const SaveSkillVersionSheet = ({
             disabledReason={pending ? "Wait for the save to finish" : undefined}
             onClick={() => onOpenChange(false)}
           >
-            Back to editing
+            返回编辑
           </Button>
           <Button variant="accent" loading={pending} onClick={onSave}>
-            {newerVersion ? "Save anyway" : "Save version"}
+            {newerVersion ? "仍要保存" : "保存版本"}
           </Button>
         </SheetFooter>
       </SheetContent>

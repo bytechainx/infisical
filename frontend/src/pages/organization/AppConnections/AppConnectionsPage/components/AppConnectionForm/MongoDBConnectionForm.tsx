@@ -84,21 +84,20 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.MongoDB].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.MongoDB].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error?.message)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(MongoDBConnectionMethod).map((method) => (
@@ -119,8 +118,8 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
           className="mb-4"
         >
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value={CONFIGURATION_TAB}>Configuration</TabsTrigger>
-            <TabsTrigger value={TLS_TAB}>TLS ({tlsEnabled ? "Enabled" : "Disabled"})</TabsTrigger>
+            <TabsTrigger value={CONFIGURATION_TAB}>配置</TabsTrigger>
+            <TabsTrigger value={TLS_TAB}>TLS ({tlsEnabled ? "已启用" : "已禁用"})</TabsTrigger>
           </TabsList>
           <TabsContent value={CONFIGURATION_TAB}>
             <div className="flex items-start gap-2">
@@ -129,7 +128,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="mongo-host">Host</FieldLabel>
+                    <FieldLabel htmlFor="mongo-host">主机</FieldLabel>
                     <Input id="mongo-host" {...field} isError={Boolean(error?.message)} />
                     <FieldError errors={[error]} />
                   </Field>
@@ -140,7 +139,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="mongo-database">Database</FieldLabel>
+                    <FieldLabel htmlFor="mongo-database">数据库</FieldLabel>
                     <Input id="mongo-database" {...field} isError={Boolean(error?.message)} />
                     <FieldError errors={[error]} />
                   </Field>
@@ -151,7 +150,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="w-28">
-                    <FieldLabel htmlFor="mongo-port">Port</FieldLabel>
+                    <FieldLabel htmlFor="mongo-port">端口</FieldLabel>
                     <Input
                       id="mongo-port"
                       type="number"
@@ -169,7 +168,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="mongo-username">Username</FieldLabel>
+                    <FieldLabel htmlFor="mongo-username">用户名</FieldLabel>
                     <Input id="mongo-username" {...field} isError={Boolean(error?.message)} />
                     <FieldError errors={[error]} />
                   </Field>
@@ -180,7 +179,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="app-connection-mongo-db-password">Password</FieldLabel>
+                    <FieldLabel htmlFor="app-connection-mongo-db-password">密码</FieldLabel>
                     <SecretInput
                       aria-describedby={
                         error ? "app-connection-mongo-db-password-error" : undefined
@@ -204,7 +203,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field className="mb-4">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="tls-enabled">Enable TLS</Label>
+                      <Label htmlFor="tls-enabled">启用 TLS</Label>
                     </FieldContent>
                     <Toggle
                       aria-invalid={Boolean(error)}
@@ -224,7 +223,7 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field className={tlsEnabled ? "mb-4" : "mb-4 opacity-50"}>
                   <FieldLabel htmlFor="tls-certificate">
-                    TLS Certificate <span className="text-muted">(optional)</span>
+                    TLS 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="tls-certificate"
@@ -244,10 +243,9 @@ export const MongoDBConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field className={tlsEnabled ? undefined : "opacity-50"}>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="tls-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="tls-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        If enabled, Infisical will only connect to the server if it has a valid,
-                        trusted TLS certificate.
+                        启用后，仅当服务器具有有效且受信任的 TLS 证书时，Infisical 才会建立连接。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

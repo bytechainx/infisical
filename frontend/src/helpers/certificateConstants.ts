@@ -388,7 +388,7 @@ export const CUSTOM_EXTENSION_PRESETS: Record<
 > = {
   "1.3.6.1.5.5.7.1.24": {
     critical: false,
-    label: "TLS feature (must-staple)",
+    label: "TLS 特性 (must-staple)",
     placeholder: "5",
     validate: (value) =>
       TLS_FEATURE_PATTERN.test(value)
@@ -397,7 +397,7 @@ export const CUSTOM_EXTENSION_PRESETS: Record<
   },
   "1.3.6.1.4.1.311.25.2": {
     critical: false,
-    label: "AD SID security extension",
+    label: "AD SID 安全扩展",
     placeholder: "S-1-5-21-...",
     validate: (value) =>
       SID_PATTERN.test(value) &&
@@ -414,8 +414,8 @@ export const CUSTOM_EXTENSION_PRESETS: Record<
   },
   "1.3.6.1.4.1.311.20.2": {
     critical: false,
-    label: "Certificate template name",
-    placeholder: "Machine",
+    label: "证书模板名称",
+    placeholder: "机器",
     validate: (value) => {
       if (value.length > 64) return "Template name cannot exceed 64 characters";
       return Array.from(value).some((character) => (character.codePointAt(0) ?? 0) > 0xffff)
@@ -425,7 +425,7 @@ export const CUSTOM_EXTENSION_PRESETS: Record<
   },
   "1.3.6.1.4.1.311.21.7": {
     critical: false,
-    label: "Certificate template information",
+    label: "证书模板信息",
     placeholder: "1.3.6.1.4.1.311.21.8.1.2:100.3",
     validate: (value) =>
       TEMPLATE_INFORMATION_PATTERN.test(value)

@@ -146,7 +146,7 @@ export function HostCommandInput({
       >
         <Command shouldFilter={false} value={active ?? ""} onValueChange={setHighlighted}>
           <CommandList id={listId}>
-            <CommandGroup heading="Available variables">
+            <CommandGroup heading="可用变量">
               {matches.map((variable) => (
                 <CommandItem
                   key={variable}

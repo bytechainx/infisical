@@ -44,7 +44,7 @@ const formSchema = z.object({
   name: GenericResourceNameSchema,
   slug: z
     .string()
-    .regex(/^[a-zA-Z0-9-]+$/, "Name must only contain alphanumeric characters or hyphens"),
+    .regex(/^[a-zA-Z0-9-]+$/, "名称只能包含字母、数字或连字符"),
   defaultMembershipRole: z.string()
 });
 
@@ -95,7 +95,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
     });
 
     createNotification({
-      text: "Successfully updated organization details",
+      text: "组织详情更新成功",
       type: "success"
     });
     reset({ name, slug, defaultMembershipRole }, { keepDirtyValues: true });
@@ -105,9 +105,9 @@ export const OrgNameChangeSection = (): JSX.Element => {
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle>Organization Details</CardTitle>
+          <CardTitle>组织详情</CardTitle>
           <CardDescription>
-            Update your organization&apos;s name, slug, and default member role.
+            更新您组织的名称、Slug 和默认成员角色。
           </CardDescription>
         </CardHeader>
         <CardContent className="max-w-md px-6 pb-6">
@@ -125,7 +125,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                 name="name"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="org-name">Organization Name</FieldLabel>
+                    <FieldLabel htmlFor="org-name">组织名称</FieldLabel>
                     <Input
                       id="org-name"
                       placeholder="Acme Corp"
@@ -139,7 +139,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                 )}
               />
               <Field>
-                <FieldLabel htmlFor="org-id">Organization ID</FieldLabel>
+                <FieldLabel htmlFor="org-id">组织 ID</FieldLabel>
                 <InputGroup>
                   <InputGroupInput id="org-id" value={currentOrg.id} readOnly />
                   <InputGroupAddon align="inline-end">
@@ -158,7 +158,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                 name="slug"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="org-slug">Organization Slug</FieldLabel>
+                    <FieldLabel htmlFor="org-slug">组织标识</FieldLabel>
                     <Input id="org-slug" placeholder="acme" isError={Boolean(error)} {...field} />
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -172,7 +172,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                   render={({ field: { value, onChange }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="org-default-role">
-                        Default Organization Member Role
+                        默认组织成员角色
                       </FieldLabel>
                       <Select
                         value={value}
@@ -184,7 +184,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                           isError={Boolean(error)}
                           className="w-full capitalize"
                         >
-                          <SelectValue placeholder="Select role" />
+                          <SelectValue placeholder="选择角色" />
                         </SelectTrigger>
                         <SelectContent>
                           {roles?.map((role) => (
@@ -195,8 +195,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                         </SelectContent>
                       </Select>
                       <FieldDescription>
-                        Users joining your organization will be assigned this role unless otherwise
-                        specified.
+                        除非另有说明，加入您组织的用户将被分配此角色。
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -216,7 +215,7 @@ export const OrgNameChangeSection = (): JSX.Element => {
                 isPending={isPending}
                 isDisabled={!isAllowed || !isDirty}
               >
-                Save Changes
+                保存更改
               </Button>
             )}
           </OrgPermissionCan>

@@ -42,43 +42,43 @@ const SECRET_MANAGER_RESOURCE_DEFINITIONS = {
   [SecretManagerResourceSlug.Folder]: {
     slug: SecretManagerResourceSlug.Folder,
     name: "Folders",
-    description: "Organize secrets into hierarchical folder structures",
+    description: "将密钥组织为分层文件夹结构",
     permissionSubject: ProjectPermissionSub.SecretFolders
   },
   [SecretManagerResourceSlug.DynamicSecret]: {
     slug: SecretManagerResourceSlug.DynamicSecret,
     name: "Dynamic Secrets",
-    description: "Configure auto-rotating credentials for databases and services",
+    description: "为数据库和服务配置自动轮换凭据",
     permissionSubject: ProjectPermissionSub.DynamicSecrets
   },
   [SecretManagerResourceSlug.SecretRotation]: {
     slug: SecretManagerResourceSlug.SecretRotation,
     name: "Secret Rotations",
-    description: "Configure automatic secret rotation policies",
+    description: "配置自动密钥轮换策略",
     permissionSubject: ProjectPermissionSub.SecretRotation
   },
   [SecretManagerResourceSlug.SecretImport]: {
     slug: SecretManagerResourceSlug.SecretImport,
     name: "Secret Imports",
-    description: "Import and reference secrets from other environments or projects",
+    description: "从其他环境或项目导入并引用密钥",
     permissionSubject: ProjectPermissionSub.SecretImports
   },
   [SecretManagerResourceSlug.HoneyToken]: {
     slug: SecretManagerResourceSlug.HoneyToken,
     name: "Honey Tokens",
-    description: "Create and manage honey tokens and triggered events",
+    description: "创建和管理蜜罐令牌及触发的事件",
     permissionSubject: ProjectPermissionSub.HoneyTokens
   },
   [SecretManagerResourceSlug.ProxiedService]: {
     slug: SecretManagerResourceSlug.ProxiedService,
     name: "Proxied Services",
-    description: "Manage proxied services and route agent traffic through them",
+    description: "管理代理服务并通过其路由 Agent 流量",
     permissionSubject: ProjectPermissionSub.ProxiedServices
   },
   [SecretManagerResourceSlug.Secret]: {
     slug: SecretManagerResourceSlug.Secret,
     name: "Secrets",
-    description: "Manage secret values, metadata, and access within project environments",
+    description: "管理项目环境中的密钥值、元数据和访问权限",
     permissionSubject: ProjectPermissionSub.Secrets
   }
 } as const satisfies Record<

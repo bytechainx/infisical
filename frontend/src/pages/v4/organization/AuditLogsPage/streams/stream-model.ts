@@ -60,12 +60,12 @@ const secret = (schema: z.ZodString) =>
     })
     .transform((value) => value.trim());
 
-const url = z.string().trim().url("Enter a valid URL").max(255);
+const url = z.string().trim().url("请输入有效的 URL").max(255);
 
 const hostname = z
   .string()
   .trim()
-  .min(1, "Required")
+  .min(1, "必填")
   .max(255)
   .superRefine((value, ctx) => {
     if (value.includes("://")) {
@@ -82,24 +82,24 @@ const hostname = z
 
 export const CREDENTIAL_SCHEMAS: Record<FormProvider, z.ZodTypeAny> = {
   [LogProvider.Azure]: z.object({
-    tenantId: z.string().trim().uuid("Enter a valid UUID"),
-    clientId: z.string().trim().uuid("Enter a valid UUID"),
-    clientSecret: secret(z.string().trim().length(40, "Client secret must be 40 characters")),
+    tenantId: z.string().trim().uuid("输入有效的 UUID"),
+    clientId: z.string().trim().uuid("输入有效的 UUID"),
+    clientSecret: secret(z.string().trim().length(40, "客户端密钥必须为 40 个字符")),
     dceUrl: url,
     dcrId: z
       .string()
       .trim()
-      .regex(/^dcr-[0-9a-f]{32}$/, "DCR ID must be in dcr-*** format"),
-    cltName: z.string().trim().min(1, "Required").max(255)
+      .regex(/^dcr-[0-9a-f]{32}$/, "DCR ID 必须采用 dcr-*** 格式"),
+    cltName: z.string().trim().min(1, "必填").max(255)
   }),
   [LogProvider.Cribl]: z.object({
     url,
-    token: secret(z.string().trim().min(21, "Token must be at least 21 characters").max(255))
+    token: secret(z.string().trim().min(21, "令牌长度至少为 21 个字符").max(255))
   }),
   [LogProvider.Custom]: z.object({
     url,
     headers: z
-      .object({ key: z.string().min(1, "Required"), value: z.string().min(1, "Required") })
+      .object({ key: z.string().min(1, "必填"), value: z.string().min(1, "必填") })
       .array()
   }),
   [LogProvider.Datadog]: z.object({
@@ -108,21 +108,21 @@ export const CREDENTIAL_SCHEMAS: Record<FormProvider, z.ZodTypeAny> = {
       z
         .string()
         .trim()
-        .regex(/^[a-fA-F0-9]{32}$/, "Invalid Datadog API key format")
+        .regex(/^[a-fA-F0-9]{32}$/, "Datadog API 密钥格式无效")
     )
   }),
   [LogProvider.Splunk]: z.object({
     hostname,
     port: z.coerce
-      .number({ invalid_type_error: "Port must be a number" })
-      .int("Port must be a whole number")
-      .min(1, "Port must be between 1 and 65535")
-      .max(65535, "Port must be between 1 and 65535"),
-    token: secret(z.string().trim().uuid("Enter a valid HEC token"))
+      .number({ invalid_type_error: "端口必须为数字" })
+      .int("端口必须为整数")
+      .min(1, "端口必须在 1 到 65535 之间")
+      .max(65535, "端口必须在 1 到 65535 之间"),
+    token: secret(z.string().trim().uuid("输入有效的 HEC 令牌"))
   }),
   [LogProvider.SumoLogic]: z.object({
     url,
-    token: secret(z.string().trim().min(1, "Required").max(255))
+    token: secret(z.string().trim().min(1, "必填").max(255))
   })
 };
 

@@ -47,17 +47,17 @@ export const DeleteKmipServerDialog = ({
   const remove = useV4Adapter("kmip").useDeleteServer();
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete KMIP server ${server.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 KMIP 服务器 ${server.name}？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {detail
-              ? "Deployed instances lose access and KMIP clients can no longer reach it. This cannot be undone."
-              : "This permanently removes the KMIP server from your organization. This cannot be undone."}
+              ? "已部署的实例将失去访问权限，且 KMIP 客户端将无法再连接到它。此操作无法撤销。"
+              : "此操作将从您的组织中永久移除该 KMIP 服务器。此操作无法撤销。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={remove.isPending}
@@ -72,7 +72,7 @@ export const DeleteKmipServerDialog = ({
               }
             }}
           >
-            Delete KMIP server
+            删除 KMIP 服务器
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -94,14 +94,13 @@ export const RevokeKmipServerDialog = ({
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent tone="danger">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Revoke access for KMIP server ${server.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要吊销 KMIP 服务器 ${server.name} 的访问权限吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            The server is disconnected and its active tokens are invalidated. It must
-            re-authenticate to reconnect.
+            服务器已断开连接，其活动令牌已失效。必须重新进行身份验证才能重新连接。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={revoke.isPending}
@@ -116,7 +115,7 @@ export const RevokeKmipServerDialog = ({
               }
             }}
           >
-            Revoke access
+            撤销访问
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -125,10 +124,10 @@ export const RevokeKmipServerDialog = ({
 };
 
 const methodOptions = [
-  { value: "token", label: "Token auth" },
+  { value: "token", label: "令牌认证" },
   {
     value: "aws",
-    label: "AWS auth",
+    label: "AWS 认证",
     media: providerMedia("identity-auth", IdentityAuthMethod.AWS_AUTH)
   }
 ];
@@ -193,7 +192,7 @@ export const AuthMethodDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Edit auth method</DialogTitle>
+          <DialogTitle>编辑身份验证方式</DialogTitle>
         </DialogHeader>
         <form
           id="kmip-server-auth"
@@ -204,14 +203,14 @@ export const AuthMethodDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Method">
-              <Select label="Method" value={method} options={methodOptions} onChange={setMethod} />
+            <Field label="方式">
+              <Select label="方式" value={method} options={methodOptions} onChange={setMethod} />
             </Field>
             {method === "aws" && (
               <>
                 <Field
-                  label="Allowed principal ARNs"
-                  description="Comma-separated. Set this, allowed account IDs, or both."
+                  label="允许的主体 ARN"
+                  description="以英文逗号分隔。请设置此项、允许的账户 ID，或同时设置两者。"
                   error={errors.arns}
                 >
                   <Input
@@ -221,7 +220,7 @@ export const AuthMethodDialog = ({
                     onChange={(event) => setArns(event.target.value)}
                   />
                 </Field>
-                <Field label="Allowed account IDs" error={errors.accounts}>
+                <Field label="允许的账户 ID" error={errors.accounts}>
                   <Input
                     placeholder="123456789012, 210987654321"
                     value={accounts}
@@ -235,7 +234,7 @@ export const AuthMethodDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -244,7 +243,7 @@ export const AuthMethodDialog = ({
             loading={pending}
             disabledReason={dirty ? undefined : "No changes to save"}
           >
-            Update auth method
+            更新认证方式
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -296,9 +295,9 @@ export const CertConfigDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Edit certificate configuration</DialogTitle>
+          <DialogTitle>编辑证书配置</DialogTitle>
           <DialogDescription>
-            Changes apply when the server next renews its certificate. Restart it to apply them now.
+            更改将在服务器下次续期证书时生效。如需立即生效，请重启服务器。
           </DialogDescription>
         </DialogHeader>
         <form
@@ -310,7 +309,7 @@ export const CertConfigDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Hostnames or IPs" description={HOSTNAMES_HINT} error={error}>
+            <Field label="主机名或 IP" description={HOSTNAMES_HINT} error={error}>
               <Input
                 autoFocus
                 placeholder="kmip.example.com, 10.0.0.5"
@@ -319,9 +318,9 @@ export const CertConfigDialog = ({
                 onChange={(event) => setHostnames(event.target.value)}
               />
             </Field>
-            <Field label="Key algorithm" description="Signs the server certificate.">
+            <Field label="密钥算法" description="签发服务器证书。">
               <Combobox
-                label="Key algorithm"
+                label="密钥算法"
                 value={keyAlgorithm}
                 options={keyAlgorithmOptions}
                 onChange={setKeyAlgorithm}
@@ -331,7 +330,7 @@ export const CertConfigDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -340,7 +339,7 @@ export const CertConfigDialog = ({
             loading={pending}
             disabledReason={dirty ? undefined : "No changes to save"}
           >
-            Update certificate configuration
+            更新证书配置
           </Button>
         </DialogFooter>
       </DialogContent>

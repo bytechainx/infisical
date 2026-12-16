@@ -49,7 +49,7 @@ export const McpAppName = ({
       <>
         <span className="flex-none text-muted">{app.host}</span>
         <Badge variant="warning" className="flex-none">
-          Self-reported
+          自主上报
         </Badge>
       </>
     )}

@@ -24,7 +24,7 @@ export const PamPasswordInput = ({ value, onChange, placeholder, isError, multil
         value={isUnchanged ? "" : value}
         onFocus={handleFocus}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={isUnchanged ? "Unchanged, click to replace" : placeholder}
+        placeholder={isUnchanged ? "未更改，点击替换" : placeholder}
         rows={4}
         className="font-mono text-xs"
         isError={isError}

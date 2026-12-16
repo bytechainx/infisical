@@ -26,13 +26,13 @@ export const RunsTable = ({ runs }: { runs: TInfraRun[] }) => {
       <TableHeader>
         <TableRow>
           <TableHead isTruncatable className="w-2/5">
-            Run
+            运行
           </TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Changes</TableHead>
-          <TableHead>Trigger</TableHead>
-          <TableHead>Started</TableHead>
+          <TableHead>状态</TableHead>
+          <TableHead>类型</TableHead>
+          <TableHead>更改</TableHead>
+          <TableHead>触发器</TableHead>
+          <TableHead>已开始</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

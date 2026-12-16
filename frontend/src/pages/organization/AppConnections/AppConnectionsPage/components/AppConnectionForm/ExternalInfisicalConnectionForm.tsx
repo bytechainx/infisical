@@ -67,21 +67,19 @@ export const ExternalInfisicalConnectionForm = ({ appConnection, onSubmit }: Pro
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.ExternalInfisical].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.ExternalInfisical].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(ExternalInfisicalConnectionMethod).map((method) => {
@@ -104,14 +102,13 @@ export const ExternalInfisicalConnectionForm = ({ appConnection, onSubmit }: Pro
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL
+                实例地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The base URL of the external Infisical instance (e.g.,
-                    https://app.infisical.com)
+                    外部 Infisical 实例的基础 URL（例如 https://app.infisical.com）
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -133,14 +130,13 @@ export const ExternalInfisicalConnectionForm = ({ appConnection, onSubmit }: Pro
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="machine-identity-client-id">
-                Machine Identity Client ID
+                机器身份客户端 ID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Client ID of the Machine Identity with Universal Auth configured on the
-                    external Infisical instance
+                    在外部 Infisical 实例上配置了通用认证（Universal Auth）的机器身份的客户端 ID
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -148,7 +144,7 @@ export const ExternalInfisicalConnectionForm = ({ appConnection, onSubmit }: Pro
                 id="machine-identity-client-id"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                placeholder="Enter Machine Identity Client ID"
+                placeholder="输入机器身份客户端 ID"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />
@@ -162,7 +158,7 @@ export const ExternalInfisicalConnectionForm = ({ appConnection, onSubmit }: Pro
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="machine-identity-client-secret">
-                Machine Identity Client Secret
+                机器身份客户端密钥
               </FieldLabel>
               <SecretInput
                 aria-describedby={error ? "machine-identity-client-secret-error" : undefined}

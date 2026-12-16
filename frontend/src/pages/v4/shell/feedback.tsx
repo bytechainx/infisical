@@ -31,9 +31,9 @@ const ASK_STORAGE_KEY = "v4-feedback-ask";
 const ACTIVITY_EVENTS = ["pointerdown", "pointermove", "keydown", "wheel", "touchmove"];
 
 const sentiments: { value: FeedbackSentiment; label: string; icon: LucideIcon }[] = [
-  { value: "Positive", label: "Positive", icon: SmileIcon },
-  { value: "Neutral", label: "Neutral", icon: MehIcon },
-  { value: "Negative", label: "Negative", icon: FrownIcon }
+  { value: "Positive", label: "正向", icon: SmileIcon },
+  { value: "Neutral", label: "中性", icon: MehIcon },
+  { value: "Negative", label: "负面", icon: FrownIcon }
 ];
 
 type AskState = { activeMs: number; done: boolean };
@@ -206,7 +206,7 @@ export function FeedbackCard({
   else if (prompted) title = "How's the new UI working for you?";
 
   return (
-    <div role="region" aria-label="Send feedback" className={styles.card}>
+    <div role="region" aria-label="发送反馈" className={styles.card}>
       <Card
         title={title}
         action={
@@ -215,7 +215,7 @@ export function FeedbackCard({
             size="icon-xs"
             icon={XIcon}
             iconOnly
-            aria-label="Close"
+            aria-label="关闭"
             onClick={close}
           />
         }
@@ -225,7 +225,7 @@ export function FeedbackCard({
               <ToggleGroup
                 type="single"
                 size="sm"
-                aria-label="Sentiment"
+                aria-label="情绪倾向"
                 value={sentiment ?? ""}
                 onValueChange={(value) => setSentiment((value || undefined) as FeedbackSentiment)}
               >
@@ -238,7 +238,7 @@ export function FeedbackCard({
                 ))}
               </ToggleGroup>
               <Button variant="primary" size="sm" onClick={send}>
-                Send
+                发送
               </Button>
             </div>
           )
@@ -246,12 +246,12 @@ export function FeedbackCard({
       >
         {!sent && (
           <Field
-            description="Sent to the Infisical team with your name and email. Don't include secrets."
+            description="将连同您的姓名和邮箱一并发送给 Infisical 团队。请勿包含密钥。"
             error={error}
           >
             <Textarea
-              aria-label="Feedback"
-              placeholder="What's working, what isn't, what's missing?"
+              aria-label="反馈"
+              placeholder="哪些功能正常、哪些异常、还缺少什么？"
               placeholderShort="Your feedback"
               rows={3}
               maxRows={8}

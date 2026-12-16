@@ -80,20 +80,20 @@ export const CustomExtensionDefaults = ({
   return (
     <div>
       <SectionHeading
-        title="Custom Extensions"
-        description="Declare the custom X.509 extensions certificates from this profile may carry."
+        title="自定义扩展"
+        description="声明此配置文件签发的证书可携带的自定义 X.509 扩展。"
       />
       <div className="mt-4 space-y-3">
         {isDisabled && (
           <p className="text-xs text-muted">
-            The selected policy does not allow any custom extensions.
+            所选策略不允许任何自定义扩展。
           </p>
         )}
 
         {!isDisabled && (
           <>
             {extensions.length === 0 && (
-              <p className="text-xs text-muted">No custom extensions declared.</p>
+              <p className="text-xs text-muted">未声明自定义扩展。</p>
             )}
 
             {extensions.map((extension, index) => {
@@ -114,7 +114,7 @@ export const CustomExtensionDefaults = ({
                   variant="project"
                   isChecked={isCritical}
                   isDisabled={criticalityLocked}
-                  aria-label="Critical"
+                  aria-label="严重"
                   onCheckedChange={(checked) => update(index, { critical: checked === true })}
                 />
               );
@@ -130,8 +130,8 @@ export const CustomExtensionDefaults = ({
                       value={extension.oid || undefined}
                       onValueChange={(oid) => replace(index, declarationFor(oid))}
                     >
-                      <SelectTrigger className="min-w-0 flex-[3]" aria-label="Extension">
-                        <SelectValue placeholder="Select an extension" />
+                      <SelectTrigger className="min-w-0 flex-[3]" aria-label="扩展">
+                        <SelectValue placeholder="选择扩展" />
                       </SelectTrigger>
                       <SelectContent position="popper">
                         {selectableOids
@@ -149,7 +149,7 @@ export const CustomExtensionDefaults = ({
                   ) : (
                     <CustomExtensionOidSelect
                       className="min-w-0 flex-[3]"
-                      placeholder="Select OID"
+                      placeholder="选择 OID"
                       value={extension.oid}
                       excludeOids={[...takenOidsExcept(index)]}
                       onChange={(oid) => replace(index, declarationFor(oid))}
@@ -178,20 +178,20 @@ export const CustomExtensionDefaults = ({
                         </TooltipTrigger>
                         <TooltipContent side="top" className="max-w-64">
                           {isPreset
-                            ? "Criticality is fixed for this extension because Active Directory rejects certificates that mark it differently."
-                            : "The certificate policy pins the criticality for this object identifier."}
+                            ? "此扩展的关键性为固定值，因为 Active Directory 会拒绝以其他方式标记该扩展的证书。"
+                            : "证书策略固定了此对象标识符的关键性（Criticality）。"}
                         </TooltipContent>
                       </Tooltip>
                     ) : (
                       criticalityCheckbox
                     )}
-                    <span className="text-sm whitespace-nowrap text-muted">Critical</span>
+                    <span className="text-sm whitespace-nowrap text-muted">严重</span>
                   </div>
 
                   <IconButton
                     type="button"
                     variant="ghost"
-                    aria-label="Remove custom extension"
+                    aria-label="移除自定义扩展"
                     onClick={() => onChange(extensions.filter((_, i) => i !== index))}
                   >
                     <Trash2 />
@@ -211,11 +211,11 @@ export const CustomExtensionDefaults = ({
                 onChange([...extensions, declarationFor(nextOid)]);
               }}
             >
-              <Plus className="size-4" /> Add extension
+              <Plus className="size-4" /> 添加扩展
             </Button>
             {allSelectableOidsUsed && (
               <p className="text-xs text-muted">
-                Every extension this policy allows is already declared.
+                此策略允许的所有扩展均已声明。
               </p>
             )}
           </>

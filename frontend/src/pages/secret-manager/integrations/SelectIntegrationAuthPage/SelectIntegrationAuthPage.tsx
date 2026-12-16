@@ -163,7 +163,7 @@ export const SelectIntegrationAuthPage = () => {
   ) {
     return (
       <>
-        <PageTitle title="Select Connection" />
+        <PageTitle title="选择连接" />
         <div className="container mx-auto flex h-dvh w-full items-center justify-center px-8">
           <Loader variant="brand" size="lg" className="h-32" />
         </div>
@@ -173,15 +173,15 @@ export const SelectIntegrationAuthPage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Select Connection" />
+      <PageTitle title="选择连接" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src={logo} height={30} width={30} alt="Integration logo" />
-            Select Connection
+            <img src={logo} height={30} width={30} alt="集成徽标" />
+            选择连接
           </CardTitle>
           <CardDescription>
-            Select an existing connection below or create a new one for your integration.
+            在下方选择一个现有连接，或为您的集成创建新连接。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -209,9 +209,9 @@ export const SelectIntegrationAuthPage = () => {
               })}
             </div>
           ) : undefined}
-          <FieldSeparator>OR</FieldSeparator>
+          <FieldSeparator>或</FieldSeparator>
           <Button isFullWidth type="submit" onClick={handleNewConnection} variant="project">
-            Create New Connection
+            创建新连接
           </Button>
         </CardContent>
       </Card>

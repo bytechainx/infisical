@@ -19,7 +19,7 @@ export const DeleteAccessBundleDialog = ({ accessBundle, onOpenChange, onDeleted
       if (!accessBundle) return;
 
       await deleteAccessBundle.mutateAsync(accessBundle.id);
-      createNotification({ text: `Access bundle "${accessBundle.name}" deleted`, type: "success" });
+      createNotification({ text: `已删除访问包“${accessBundle.name}”`, type: "success" });
       onOpenChange(false);
       onDeleted?.();
     } catch {
@@ -31,8 +31,8 @@ export const DeleteAccessBundleDialog = ({ accessBundle, onOpenChange, onDeleted
     <ConfirmationAlertDialog
       isOpen={Boolean(accessBundle)}
       onOpenChange={onOpenChange}
-      title={`Delete "${accessBundle?.name}"`}
-      description="Its access grants are deleted with it, and its services stay in the project. Any active session associated with this bundle loses access at the next proxy poll. This cannot be undone."
+      title={`删除“${accessBundle?.name}”`}
+      description="其访问授权将随之一同删除，其服务仍保留在项目中。与此包关联的任何活动会话将在下次代理轮询时失去访问权限。此操作无法撤销。"
       confirmKey={accessBundle?.name ?? ""}
       isPending={deleteAccessBundle.isPending}
       onConfirm={handleDelete}

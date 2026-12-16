@@ -128,7 +128,7 @@ export const CertificateManagementModal = ({
 
       if (selectionLimit !== undefined && prev.length >= selectionLimit) {
         createNotification({
-          text: `This sync holds at most ${selectionLimit} certificates. Deselect one first.`,
+          text: `此同步最多支持 ${selectionLimit} 个证书。请先取消选择一个。`,
           type: "error"
         });
         return prev;
@@ -154,7 +154,7 @@ export const CertificateManagementModal = ({
 
       if (selectionLimit !== undefined && next.length > selectionLimit) {
         createNotification({
-          text: `This sync holds at most ${selectionLimit} certificates. Only the first ${selectionLimit} were selected.`,
+          text: `此同步最多支持 ${selectionLimit} 个证书。已仅选择前 ${selectionLimit} 个。`,
           type: "error"
         });
         return next.slice(0, selectionLimit);
@@ -201,7 +201,7 @@ export const CertificateManagementModal = ({
               <Search />
             </InputGroupAddon>
             <InputGroupInput
-              placeholder="Search by common name, serial number, or SAN..."
+              placeholder="按公用名、序列号或 SAN 搜索..."
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
@@ -212,7 +212,7 @@ export const CertificateManagementModal = ({
               <InputGroupAddon align="inline-end">
                 <button
                   type="button"
-                  aria-label="Clear search"
+                  aria-label="清除搜索"
                   onClick={clearSearch}
                   className="cursor-pointer text-muted transition-colors hover:text-foreground"
                 >
@@ -228,11 +228,11 @@ export const CertificateManagementModal = ({
                 <EmptyMedia variant="icon">
                   <ScrollText />
                 </EmptyMedia>
-                <EmptyTitle>No certificates found</EmptyTitle>
+                <EmptyTitle>未找到证书</EmptyTitle>
                 <EmptyDescription>
                   {searchTerm
-                    ? "No certificates match your search criteria."
-                    : "No certificates available for sync."}
+                    ? "没有匹配搜索条件的证书。"
+                    : "没有可用于同步的证书。"}
                 </EmptyDescription>
               </Empty>
             ) : (
@@ -244,7 +244,7 @@ export const CertificateManagementModal = ({
                         <Checkbox
                           id="select-all-certificates"
                           variant="project"
-                          aria-label="Select every certificate on this page"
+                          aria-label="全选此页上的证书"
                           isChecked={
                             allCertificates.length > 0 &&
                             allCertificates.every(
@@ -256,9 +256,9 @@ export const CertificateManagementModal = ({
                       )}
                     </TableHead>
                     <TableHead className="w-1/3">SAN / CN</TableHead>
-                    <TableHead className="w-1/4">Serial Number</TableHead>
-                    <TableHead className="w-1/6">Issued At</TableHead>
-                    <TableHead className="w-1/6">Expires At</TableHead>
+                    <TableHead className="w-1/4">序列号</TableHead>
+                    <TableHead className="w-1/6">颁发时间</TableHead>
+                    <TableHead className="w-1/6">到期时间</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -292,7 +292,7 @@ export const CertificateManagementModal = ({
                           <Checkbox
                             id={`select-certificate-${cert.id}`}
                             variant="project"
-                            aria-label={`Select ${originalDisplayName}`}
+                            aria-label={`选择 ${originalDisplayName}`}
                             isChecked={isSelected}
                             isDisabled={!isSelectable}
                             onCheckedChange={() => {
@@ -350,7 +350,7 @@ export const CertificateManagementModal = ({
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button variant="project" onClick={handleSaveCertificates}>
             {saveButtonText}

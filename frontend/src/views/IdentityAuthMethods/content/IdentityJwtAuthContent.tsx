@@ -32,7 +32,7 @@ export const IdentityJwtAuthContent = ({ identityId }: ViewAuthMethodProps) => {
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find JWT Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 JWT Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -46,21 +46,21 @@ export const IdentityJwtAuthContent = ({ identityId }: ViewAuthMethodProps) => {
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay label="Configuration Type">
-        {data.configurationType === IdentityJwtConfigurationType.JWKS ? "JWKS" : "Static"}
+      <IdentityAuthFieldDisplay label="配置类型">
+        {data.configurationType === IdentityJwtConfigurationType.JWKS ? "JWKS" : "静态"}
       </IdentityAuthFieldDisplay>
       {data.configurationType === IdentityJwtConfigurationType.JWKS ? (
         <>
           <IdentityAuthFieldDisplay className="col-span-2" label="JWKS URL">
             {data.jwksUrl}
           </IdentityAuthFieldDisplay>
-          <IdentityAuthFieldDisplay className="col-span-2" label="JWKS CA Certificate">
+          <IdentityAuthFieldDisplay className="col-span-2" label="JWKS CA 证书">
             {data.jwksCaCert && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Badge variant="neutral">
                     <EyeIcon />
-                    Reveal
+                    显示
                   </Badge>
                 </TooltipTrigger>
                 <TooltipContent side="right" className="max-w-xl p-2">
@@ -71,7 +71,7 @@ export const IdentityJwtAuthContent = ({ identityId }: ViewAuthMethodProps) => {
           </IdentityAuthFieldDisplay>
         </>
       ) : (
-        <IdentityAuthFieldDisplay className="col-span-2" label="Public Keys">
+        <IdentityAuthFieldDisplay className="col-span-2" label="公钥">
           {data.publicKeys.length && (
             <div className="flex flex-wrap gap-1">
               {data.publicKeys.map((key, index) => (
@@ -79,7 +79,7 @@ export const IdentityJwtAuthContent = ({ identityId }: ViewAuthMethodProps) => {
                   <TooltipTrigger asChild>
                     <Badge variant="neutral">
                       <EyeIcon />
-                      Key {index + 1}
+                      密钥 {index + 1}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent side="right" className="max-w-xl p-2">
@@ -93,25 +93,25 @@ export const IdentityJwtAuthContent = ({ identityId }: ViewAuthMethodProps) => {
           )}
         </IdentityAuthFieldDisplay>
       )}
-      <IdentityAuthFieldDisplay className="col-span-2" label="Issuer">
+      <IdentityAuthFieldDisplay className="col-span-2" label="颁发者">
         {data.boundIssuer}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Subject">
+      <IdentityAuthFieldDisplay className="col-span-2" label="主题">
         {data.boundSubject}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Audiences">
+      <IdentityAuthFieldDisplay className="col-span-2" label="受众">
         {data.boundAudiences
           ?.split(",")
           .map((name) => name.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Claims">
+      <IdentityAuthFieldDisplay className="col-span-2" label="声明">
         {Object.keys(data.boundClaims).length && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="neutral">
                 <EyeIcon />
-                Reveal
+                显示
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xl p-2">

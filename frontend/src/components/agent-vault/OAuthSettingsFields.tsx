@@ -196,7 +196,7 @@ export const OAuthSettingsFields = ({
         })}
 
       <Field>
-        <FieldLabel htmlFor={ids.scopes}>Scopes (optional)</FieldLabel>
+        <FieldLabel htmlFor={ids.scopes}>作用域（可选）</FieldLabel>
         <FieldContent>
           <Input
             {...register(name("scopes"))}
@@ -208,12 +208,11 @@ export const OAuthSettingsFields = ({
           />
           {hasCommaSeparatedScope(scopes) ? (
             <FieldDescription className="text-warning">
-              Separate scopes with spaces.
+              请使用空格分隔作用域。
             </FieldDescription>
           ) : (
             <FieldDescription>
-              Separate scopes with spaces. Leave empty to use the server&apos;s or provider&apos;s
-              default scopes.
+              请使用空格分隔作用域。留空则使用服务器或提供商的默认作用域。
             </FieldDescription>
           )}
           <FieldError>{errorOf("scopes")}</FieldError>
@@ -231,7 +230,7 @@ export const OAuthSettingsFields = ({
       {isOwnApp && (
         <div className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor={ids.registerUri}>Redirect URI</FieldLabel>
+            <FieldLabel htmlFor={ids.registerUri}>重定向 URI</FieldLabel>
             <FieldContent>
               <InputGroup>
                 <InputGroupInput id={ids.registerUri} readOnly value={registerUri} />
@@ -239,12 +238,12 @@ export const OAuthSettingsFields = ({
                   <CopyButton value={registerUri} ariaLabel="Copy redirect URI" />
                 </InputGroupAddon>
               </InputGroup>
-              <FieldDescription>Add this as a redirect URI in your OAuth app.</FieldDescription>
+              <FieldDescription>将此地址添加为 OAuth 应用中的重定向 URI。</FieldDescription>
             </FieldContent>
           </Field>
           <div className="flex flex-col gap-4 md:flex-row md:gap-3">
             <Field className="flex-1">
-              <FieldLabel htmlFor={ids.clientId}>Client ID</FieldLabel>
+              <FieldLabel htmlFor={ids.clientId}>客户端 ID</FieldLabel>
               <FieldContent>
                 <Input
                   {...register(name("clientId"))}
@@ -258,13 +257,13 @@ export const OAuthSettingsFields = ({
               </FieldContent>
             </Field>
             <Field className="flex-1">
-              <FieldLabel htmlFor={ids.clientSecret}>Client Secret (optional)</FieldLabel>
+              <FieldLabel htmlFor={ids.clientSecret}>客户端密钥（可选）</FieldLabel>
               <FieldContent>
                 {isAppRedirect ? (
                   <>
                     <Input id={ids.clientSecret} type="password" value="" disabled readOnly />
                     <FieldDescription>
-                      Send the client secret when you start the sign-in through the API.
+                      通过 API 发起登录时发送客户端密钥。
                     </FieldDescription>
                   </>
                 ) : (
@@ -277,7 +276,7 @@ export const OAuthSettingsFields = ({
                         id={ids.clientSecret}
                         maxLength={4096}
                         placeholder={
-                          hasStoredSecret ? "Leave blank to keep the saved secret" : undefined
+                          hasStoredSecret ? "留空以保留已保存的密钥" : undefined
                         }
                         isError={Boolean(errorOf("clientSecret"))}
                       />
@@ -299,12 +298,11 @@ export const OAuthSettingsFields = ({
         onValueChange={setOpenItem}
       >
         <AccordionItem value={ADVANCED_ITEM}>
-          <AccordionTrigger>Advanced OAuth Options</AccordionTrigger>
+          <AccordionTrigger>高级 OAuth 选项</AccordionTrigger>
           <AccordionContent>
             <div className="flex flex-col gap-4">
               <p className="text-xs text-muted">
-                Set the authorization and token URLs only for a server Infisical can&apos;t
-                discover. Both are then required, with a client ID and at least one scope.
+                仅当 Infisical 无法自动发现服务器时，才需设置授权 URL 和令牌 URL。此时两者均为必填项，且需提供客户端 ID 及至少一个作用域。
               </p>
               {textField("authorizationEndpoint", "Authorization URL", {
                 placeholder: "https://auth.example.com/authorize"
@@ -314,7 +312,7 @@ export const OAuthSettingsFields = ({
               })}
               {textField("issuer", "Issuer (optional)", {
                 placeholder: "https://auth.example.com",
-                description: "Defaults to the authorization URL's origin."
+                description: "默认为授权 URL 的源地址。"
               })}
               {isOwnApp ? (
                 <Controller
@@ -322,7 +320,7 @@ export const OAuthSettingsFields = ({
                   name={name("tokenEndpointAuthMethod")}
                   render={({ field, fieldState }) => (
                     <Field>
-                      <FieldLabel id={ids.tokenEndpointAuthMethod}>Token Auth Method</FieldLabel>
+                      <FieldLabel id={ids.tokenEndpointAuthMethod}>令牌认证方式</FieldLabel>
                       <FieldContent>
                         <Select
                           value={(field.value as string) || AUTOMATIC_AUTH_METHOD}
@@ -337,7 +335,7 @@ export const OAuthSettingsFields = ({
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent position="popper">
-                            <SelectItem value={AUTOMATIC_AUTH_METHOD}>Automatic</SelectItem>
+                            <SelectItem value={AUTOMATIC_AUTH_METHOD}>自动</SelectItem>
                             {Object.values(AgentVaultOauthClientAuthMethod).map((method) => (
                               <SelectItem key={method} value={method}>
                                 {OAUTH_AUTH_METHOD_LABELS[method]}
@@ -346,7 +344,7 @@ export const OAuthSettingsFields = ({
                           </SelectContent>
                         </Select>
                         <FieldDescription>
-                          How the client authenticates to the token URL.
+                          客户端如何向令牌 URL 进行身份验证。
                         </FieldDescription>
                         <FieldError>{fieldState.error?.message}</FieldError>
                       </FieldContent>
@@ -355,7 +353,7 @@ export const OAuthSettingsFields = ({
                 />
               ) : (
                 <Field>
-                  <FieldLabel htmlFor={ids.clientName}>Client Name (optional)</FieldLabel>
+                  <FieldLabel htmlFor={ids.clientName}>客户端名称（可选）</FieldLabel>
                   <FieldContent>
                     <Input
                       {...register(name("clientName"))}
@@ -365,8 +363,7 @@ export const OAuthSettingsFields = ({
                       isError={Boolean(errorOf("clientName"))}
                     />
                     <FieldDescription>
-                      The name the server shows when it asks to approve the sign-in. Defaults to the
-                      project&apos;s name.
+                      服务器请求批准登录时显示的名称。默认为项目名称。
                     </FieldDescription>
                     <FieldError>{errorOf("clientName")}</FieldError>
                   </FieldContent>
@@ -376,7 +373,7 @@ export const OAuthSettingsFields = ({
                 textField("redirectUri", "Custom Redirect URI (optional)", {
                   placeholder: "https://app.example.com/oauth/callback",
                   description:
-                    "Only for a sign-in your own app finishes. It can't then be started from here."
+                    "仅适用于由您自己的应用完成登录的场景。之后无法从此处发起。"
                 })}
             </div>
           </AccordionContent>

@@ -58,7 +58,7 @@ export const MemberRoleModal = ({ member, isOpen, onOpenChange }: Props) => {
       },
       {
         onSuccess: () => {
-          createNotification({ text: "Role updated", type: "success" });
+          createNotification({ text: "角色已更新", type: "success" });
           onOpenChange(false);
         }
       }
@@ -69,14 +69,14 @@ export const MemberRoleModal = ({ member, isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Role</DialogTitle>
-          <DialogDescription>Update the product role for {displayName}.</DialogDescription>
+          <DialogTitle>编辑角色</DialogTitle>
+          <DialogDescription>更新以下对象的产品角色 {displayName}.</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-5">
           {isSelf ? (
             <p className="text-sm text-muted">
-              You cannot modify your own membership. Ask an admin to make changes.
+              您不能修改自己的成员身份。请联系管理员进行更改。
             </p>
           ) : (
             <ProjectPermissionCan I={ProjectPermissionActions.Edit} a={ProjectPermissionSub.Member}>
@@ -94,7 +94,7 @@ export const MemberRoleModal = ({ member, isOpen, onOpenChange }: Props) => {
         {!isSelf && (
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="pam"
@@ -102,7 +102,7 @@ export const MemberRoleModal = ({ member, isOpen, onOpenChange }: Props) => {
               isPending={updateRole.isPending}
               onClick={handleSave}
             >
-              Save
+              保存
             </Button>
           </DialogFooter>
         )}

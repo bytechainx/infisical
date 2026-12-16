@@ -61,21 +61,19 @@ export const GoDaddyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.GoDaddy].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.GoDaddy].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GoDaddyConnectionMethod).map((method) => {
@@ -97,7 +95,7 @@ export const GoDaddyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key">API Key</FieldLabel>
+              <FieldLabel htmlFor="api-key">API 密钥</FieldLabel>
               <Input
                 id="api-key"
                 value={value}
@@ -106,7 +104,7 @@ export const GoDaddyConnectionForm = ({ appConnection, onSubmit }: Props) => {
               />
               {!error && (
                 <FieldDescription>
-                  Generate an API key and secret at developer.godaddy.com under Keys.
+                  在 developer.godaddy.com 的 Keys 下生成 API Key 和密钥。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -119,7 +117,7 @@ export const GoDaddyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-secret">API Secret</FieldLabel>
+              <FieldLabel htmlFor="api-secret">API 密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-secret-error" : undefined}
                 isError={Boolean(error)}

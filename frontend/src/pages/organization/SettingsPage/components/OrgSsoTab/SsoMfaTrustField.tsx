@@ -41,7 +41,7 @@ export const SsoMfaTrustField = () => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} IdP MFA trust`,
+      text: `已成功 ${value ? "enabled" : "disabled"} IdP MFA 信任`,
       type: "success"
     });
   };
@@ -51,21 +51,20 @@ export const SsoMfaTrustField = () => {
       <Field orientation="horizontal">
         <FieldContent>
           <FieldTitle>
-            Trust IdP MFA
+            信任 IdP MFA
             {!currentOrg?.enforceMfa && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Badge variant="shaded">No Effect</Badge>
+                  <Badge variant="shaded">无效果</Badge>
                 </TooltipTrigger>
                 <TooltipContent>
-                  Applies once Enforce MFA is on under Security. Until then every login is prompted
-                  as usual.
+                  在“安全”设置中开启“强制 MFA”后生效。在此之前，每次登录仍按常规方式提示。
                 </TooltipContent>
               </Tooltip>
             )}
           </FieldTitle>
           <FieldDescription>
-            Skip the Infisical MFA prompt for SAML and OIDC logins that completed MFA at your IdP.
+            对于已在 IdP 完成 MFA 的 SAML 和 OIDC 登录，跳过 Infisical MFA 验证提示。
           </FieldDescription>
         </FieldContent>
         <OrgPermissionCan I={OrgPermissionSsoActions.Edit} a={OrgPermissionSubjects.Sso}>

@@ -109,7 +109,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
   const columns: DataTableColumn<TPkiDiscovery>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 200,
@@ -119,31 +119,31 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 160,
       render: (discovery) => <DiscoveryTypeLabel type={discovery.discoveryType} size="sm" />
     },
     {
       id: "target",
-      header: "Target",
+      header: "目标",
       width: 240,
       render: (discovery) => <BadgeList items={targetItems(discovery)} max={1} mono />
     },
     {
       id: "scope",
-      header: "Scope",
+      header: "范围",
       width: 200,
       render: (discovery) => <BadgeList items={scopeItems(discovery)} max={2} mono />
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
       render: (discovery) => <DiscoveryStatusBadge discovery={discovery} />
     },
     {
       id: "scanned",
-      header: "Last scan",
+      header: "上次扫描",
       width: 160,
       render: (discovery) =>
         discovery.lastScannedAt ? timestamp(discovery.lastScannedAt) : "Never"
@@ -154,8 +154,8 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
     <EmptyState
       size="sm"
       icon="radar"
-      title="No discovery jobs yet"
-      description="Add a job to scan your network or your servers for certificates."
+      title="暂无发现作业"
+      description="添加任务以扫描网络或服务器中的证书。"
       actions={
         <Button
           variant="outline"
@@ -163,7 +163,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
           disabledReason={can(ProjectPermissionPkiDiscoveryActions.Create)}
           onClick={startCreate}
         >
-          Add job
+          添加任务
         </Button>
       }
     />
@@ -174,7 +174,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
         ghost={false}
         size="sm"
         icon="alert-c"
-        title="Couldn't load discovery jobs"
+        title="无法加载发现任务"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -185,8 +185,8 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
       <Inline gap={12} align="center" wrap={false}>
         <Input
           icon="search"
-          aria-label="Search discovery jobs"
-          placeholder="Search by name or description"
+          aria-label="搜索发现作业"
+          placeholder="按名称或描述搜索"
           value={search}
           onChange={(event) => {
             setSearch(event.target.value);
@@ -199,11 +199,11 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
           disabledReason={can(ProjectPermissionPkiDiscoveryActions.Create)}
           onClick={startCreate}
         >
-          Add job
+          添加任务
         </Button>
       </Inline>
       <DataTable
-        label="Discovery jobs"
+        label="发现任务"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -215,7 +215,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
         rowActions={{
           inline: [
             {
-              label: "Run scan",
+              label: "运行扫描",
               icon: "sync",
               disabledReason: (discovery) => {
                 const blocked = can(ProjectPermissionPkiDiscoveryActions.RunScan);
@@ -234,7 +234,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
                 onSelect={() => setEditing(discovery)}
               >
                 <Icon name="pencil" />
-                Edit job
+                编辑任务
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -243,7 +243,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
                 onSelect={() => setDeleting(discovery)}
               >
                 <Icon name="trash" />
-                Delete job
+                删除任务
               </DropdownMenuItem>
             </>
           )
@@ -251,7 +251,7 @@ export const JobsTab = ({ orgId, projectId }: { orgId: string; projectId: string
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Discovery job pages"
+              label="发现任务页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

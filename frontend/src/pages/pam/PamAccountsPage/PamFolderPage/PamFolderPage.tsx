@@ -155,7 +155,7 @@ export const PamFolderPage = () => {
       { accountId, accountType },
       {
         onSuccess: () => {
-          createNotification({ text: "Account deleted", type: "success" });
+          createNotification({ text: "账户已删除", type: "success" });
           handlePopUpClose("deleteAccount");
         }
       }
@@ -167,7 +167,7 @@ export const PamFolderPage = () => {
       { folderId },
       {
         onSuccess: () => {
-          createNotification({ text: "Folder deleted", type: "success" });
+          createNotification({ text: "文件夹已删除", type: "success" });
           handlePopUpClose("deleteFolder");
           navigate(accountsRoute);
         }
@@ -191,18 +191,18 @@ export const PamFolderPage = () => {
   if (!isLoadingFolders && !folder) {
     return (
       <>
-        <PageTitle title="Folder" />
+        <PageTitle title="文件夹" />
         <div className="mx-auto mb-6 w-full max-w-8xl">
           <Empty className="mt-4 border">
             <EmptyHeader>
-              <EmptyTitle>Folder not found</EmptyTitle>
+              <EmptyTitle>未找到文件夹</EmptyTitle>
               <EmptyDescription>
-                This folder no longer exists, or you don&apos;t have access to it.
+                此文件夹已不存在，或您没有访问权限。
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
               <Button variant="outline" size="sm" asChild>
-                <Link {...accountsRoute}>Back to Accounts</Link>
+                <Link {...accountsRoute}>返回账户</Link>
               </Button>
             </EmptyContent>
           </Empty>
@@ -213,11 +213,11 @@ export const PamFolderPage = () => {
 
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title={folder?.name ?? "Folder"} />
+      <PageTitle title={folder?.name ?? "文件夹"} />
 
       <PageHeader
-        title="Accounts"
-        description="Access and manage privileged accounts."
+        title="账户"
+        description="访问并管理特权账户。"
         scope={ProjectType.PAM}
         icon={FolderOpen}
       />
@@ -225,7 +225,7 @@ export const PamFolderPage = () => {
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>
-            Accounts
+            账户
             <DocumentationLinkBadge href={PamDocsUrls.accounts.overview} />
             <AccountsBreadcrumb orgId={orgId} folderName={folder?.name} />
             <DropdownMenu>
@@ -233,7 +233,7 @@ export const PamFolderPage = () => {
                 <IconButton
                   variant="ghost"
                   size="xs"
-                  aria-label="Folder options"
+                  aria-label="文件夹选项"
                   className="ml-1.5 text-muted"
                 >
                   <MoreHorizontal className="size-4" />
@@ -251,13 +251,13 @@ export const PamFolderPage = () => {
                         }
                       >
                         <Settings />
-                        Configure
+                        配置
                       </DropdownMenuItem>
                     </div>
                   </TooltipTrigger>
                   {!configureTab && arePermissionsResolved && (
                     <TooltipContent side="right">
-                      You don&apos;t have permission to configure this folder
+                      您没有配置此文件夹的权限
                     </TooltipContent>
                   )}
                 </Tooltip>
@@ -271,13 +271,13 @@ export const PamFolderPage = () => {
                         onClick={() => handlePopUpOpen("deleteFolder")}
                       >
                         <Trash2 />
-                        Delete Folder
+                        删除文件夹
                       </DropdownMenuItem>
                     </div>
                   </TooltipTrigger>
                   {!canDeleteFolder && arePermissionsResolved && (
                     <TooltipContent side="right">
-                      You don&apos;t have permission to delete this folder
+                      您没有删除此文件夹的权限
                     </TooltipContent>
                   )}
                 </Tooltip>
@@ -285,7 +285,7 @@ export const PamFolderPage = () => {
             </DropdownMenu>
           </CardTitle>
           <CardDescription>
-            Launch sessions for accounts you have access to, or manage account settings.
+            为您有权限访问的账户启动会话，或管理账户设置。
           </CardDescription>
           <CardAction>
             <div className="flex items-center gap-3">
@@ -295,21 +295,21 @@ export const PamFolderPage = () => {
                     <DropdownMenuTrigger asChild>
                       <IconButton
                         variant={selectedAccountType ? "pam" : "outline"}
-                        aria-label="Filter by account type"
+                        aria-label="按账户类型筛选"
                       >
                         <Filter />
                       </IconButton>
                     </DropdownMenuTrigger>
                   </TooltipTrigger>
-                  <TooltipContent>{selectedTypeName ?? "Filter by account type"}</TooltipContent>
+                  <TooltipContent>{selectedTypeName ?? "按账户类型筛选"}</TooltipContent>
                 </Tooltip>
                 <DropdownMenuContent align="end" sideOffset={4} className="min-w-48">
-                  <DropdownMenuLabel>Account Type</DropdownMenuLabel>
+                  <DropdownMenuLabel>账户类型</DropdownMenuLabel>
                   <DropdownMenuRadioGroup
                     value={selectedAccountType || "all"}
                     onValueChange={(val) => setSelectedAccountType(val === "all" ? "" : val)}
                   >
-                    <DropdownMenuRadioItem value="all">All Types</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="all">所有类型</DropdownMenuRadioItem>
                     {accountTypes.map((meta) => (
                       <DropdownMenuRadioItem key={meta.type} value={meta.type}>
                         <ProviderIcon
@@ -330,7 +330,7 @@ export const PamFolderPage = () => {
                 </InputGroupAddon>
                 <InputGroupInput
                   ref={searchInputRef}
-                  placeholder="Search accounts..."
+                  placeholder="搜索账户..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                 />
@@ -345,14 +345,14 @@ export const PamFolderPage = () => {
                       onClick={() => handlePopUpOpen("createAccount")}
                     >
                       <Plus />
-                      Add Account
+                      添加账户
                     </Button>
                   </span>
                 </TooltipTrigger>
                 <TooltipContent>
                   {canCreateAccounts || !arePermissionsResolved
-                    ? "Add an account to this folder"
-                    : "You don't have permission to create accounts in this folder"}
+                    ? "向此文件夹添加账户"
+                    : "您没有在此文件夹中创建账户的权限"}
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -384,7 +384,7 @@ export const PamFolderPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
+                <TableHead>名称</TableHead>
                 <TableHead className="w-20" />
               </TableRow>
             </TableHeader>

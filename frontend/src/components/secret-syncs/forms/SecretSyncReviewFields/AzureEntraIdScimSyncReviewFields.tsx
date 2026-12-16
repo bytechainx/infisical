@@ -16,11 +16,11 @@ export const AzureEntraIdScimSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Service Principal</DetailLabel>
+        <DetailLabel>服务主体</DetailLabel>
         <DetailValue>{servicePrincipalDisplayName || servicePrincipalId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Secret</DetailLabel>
+        <DetailLabel>密钥</DetailLabel>
         {secretKey ? (
           <DetailValue>{secretKey}</DetailValue>
         ) : (

@@ -51,13 +51,13 @@ const AccountAccess = () => {
     error: typesError
   } = pam.useAccountTypes();
 
-  if (isPending || typesPending) return <Spinner size="page" label="Loading account" />;
+  if (isPending || typesPending) return <Spinner size="page" label="正在加载账户" />;
   if (!account)
     return (
       <EmptyState
         icon="alert"
-        title="Account not found"
-        description={`Could not find an account with ID ${accountId}.`}
+        title="未找到账户"
+        description={`找不到 ID 为 ${accountId} 的账户。`}
       />
     );
   const unavailable = browserUnavailableReason(
@@ -74,7 +74,7 @@ const AccountAccess = () => {
           <EmptyMedia>
             <Icon name="terminal" />
           </EmptyMedia>
-          <EmptyTitle>Connect with the CLI</EmptyTitle>
+          <EmptyTitle>使用 CLI 连接</EmptyTitle>
           <EmptyDescription>{unavailable}</EmptyDescription>
         </EmptyHeader>
         <EmptyContent style={{ width: "min(100%, 40rem)" }}>
@@ -111,7 +111,7 @@ const AccountAccess = () => {
 
 export const PamAccountAccessPage = () => (
   <>
-    <PageTitle title="Web Access" />
+    <PageTitle title="Web 访问" />
     <div style={{ display: "flex", flexDirection: "column", height: "100dvh", overflow: "auto" }}>
       <AccountAccess />
     </div>

@@ -26,11 +26,11 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
   {
     id: POLICY_PRESET_IDS.TLS_SERVER,
     name: "TLS Server Certificate",
-    description: "Standard TLS/SSL server certificate for HTTPS services and API endpoints.",
+    description: "适用于 HTTPS 服务和 API 端点的标准 TLS/SSL 服务器证书。",
     useCase: "Web servers, API endpoints, HTTPS services",
     formData: {
       name: "TLS Server Certificate",
-      description: "Standard TLS/SSL server certificate for HTTPS services and API endpoints.",
+      description: "适用于 HTTPS 服务和 API 端点的标准 TLS/SSL 服务器证书。",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE],
         optionalUsages: [CertKeyUsageType.DIGITAL_SIGNATURE, CertKeyUsageType.KEY_ENCIPHERMENT]
@@ -78,11 +78,11 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
   {
     id: POLICY_PRESET_IDS.TLS_CLIENT,
     name: "TLS Client Certificate",
-    description: "Client certificate for mutual TLS authentication and API access.",
+    description: "用于双向 TLS 身份验证和 API 访问的客户端证书。",
     useCase: "Client authentication, mTLS, API authentication",
     formData: {
       name: "TLS Client Certificate",
-      description: "Client certificate for mutual TLS authentication and API access.",
+      description: "用于双向 TLS 身份验证和 API 访问的客户端证书。",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE],
         optionalUsages: [CertKeyUsageType.DIGITAL_SIGNATURE, CertKeyUsageType.KEY_AGREEMENT]
@@ -128,12 +128,12 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
     id: POLICY_PRESET_IDS.CODE_SIGNING,
     name: "Code Signing Certificate",
     description:
-      "Certificate for signing software, executables, and packages. Requires hardware security modules.",
+      "用于对软件、可执行文件和软件包进行签名的证书。需要硬件安全模块。",
     useCase: "Software signing, executable authentication, package validation",
     formData: {
       name: "Code Signing Certificate",
       description:
-        "Certificate for signing software, executables, and packages. Requires hardware security modules.",
+        "用于对软件、可执行文件和软件包进行签名的证书。需要硬件安全模块。",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE, CertKeyUsageType.NON_REPUDIATION],
         optionalUsages: [CertKeyUsageType.DIGITAL_SIGNATURE, CertKeyUsageType.NON_REPUDIATION]
@@ -177,12 +177,12 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
     id: POLICY_PRESET_IDS.DEVICE,
     name: "Device Certificate",
     description:
-      "Certificate for IoT devices and embedded systems authentication. IEEE 802.1AR compliant.",
+      "用于 IoT 设备和嵌入式系统认证的证书。符合 IEEE 802.1AR 标准。",
     useCase: "Device authentication, IoT security, embedded systems",
     formData: {
       name: "Device Certificate",
       description:
-        "Certificate for IoT devices and embedded systems authentication. IEEE 802.1AR compliant.",
+        "用于 IoT 设备和嵌入式系统认证的证书。符合 IEEE 802.1AR 标准。",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE],
         optionalUsages: [CertKeyUsageType.DIGITAL_SIGNATURE, CertKeyUsageType.KEY_AGREEMENT]
@@ -228,12 +228,12 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
     id: POLICY_PRESET_IDS.USER,
     name: "User Certificate",
     description:
-      "Personal certificate for user authentication and email signing. FIPS 201 PIV compliant.",
+      "用于用户身份认证与电子邮件签名的个人证书。符合 FIPS 201 PIV 标准。",
     useCase: "Personal authentication, smart cards, email protection",
     formData: {
       name: "User Certificate",
       description:
-        "Personal certificate for user authentication and email signing. FIPS 201 PIV compliant.",
+        "用于用户身份认证与电子邮件签名的个人证书。符合 FIPS 201 PIV 标准。",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE],
         optionalUsages: [
@@ -283,12 +283,12 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
   {
     id: POLICY_PRESET_IDS.EMAIL_PROTECTION,
     name: "Email Protection Certificate",
-    description: "S/MIME certificate for email encryption and digital signing. RFC 8550 compliant.",
+    description: "用于电子邮件加密和数字签名的 S/MIME 证书，符合 RFC 8550 标准。",
     useCase: "Email encryption, digital signing, secure messaging",
     formData: {
       name: "Email Protection Certificate",
       description:
-        "S/MIME certificate for email encryption and digital signing. RFC 8550 compliant.",
+        "用于电子邮件加密和数字签名的 S/MIME 证书，符合 RFC 8550 标准。",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE],
         optionalUsages: [
@@ -333,12 +333,12 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
     id: POLICY_PRESET_IDS.DUAL_PURPOSE_SERVER,
     name: "Dual-Purpose Server Certificate",
     description:
-      "Certificate for services requiring both server and client authentication capabilities",
+      "用于同时需要服务器和客户端认证功能的服务的证书",
     useCase: "Microservices, service mesh, dual authentication",
     formData: {
       name: "Dual-Purpose Server Certificate",
       description:
-        "Certificate for services requiring both server and client authentication capabilities",
+        "用于同时需要服务器和客户端认证功能的服务的证书",
       keyUsages: {
         requiredUsages: [CertKeyUsageType.DIGITAL_SIGNATURE],
         optionalUsages: [
@@ -391,12 +391,12 @@ export const CERTIFICATE_POLICY_PRESETS: CertificatePolicyPreset[] = [
     id: POLICY_PRESET_IDS.INTERMEDIATE_CA,
     name: "Intermediate CA Certificate",
     description:
-      "Certificate for intermediate Certificate Authorities. Allows signing end-entity certificates and CRLs.",
+      "用于中间证书颁发机构的证书。允许签发终端实体证书和 CRL。",
     useCase: "Intermediate CA, subordinate CA, issuing CA",
     formData: {
       name: "Intermediate CA Certificate",
       description:
-        "Certificate for intermediate Certificate Authorities. Allows signing end-entity certificates and CRLs.",
+        "用于中间证书颁发机构的证书。允许签发终端实体证书和 CRL。",
       basicConstraints: {
         isCA: CertPolicyState.REQUIRED,
         maxPathLength: 0

@@ -136,7 +136,7 @@ export const SkillsCard = () => {
       });
       downloadSkillVersion(skill.name, version);
     } catch {
-      createNotification({ text: `Couldn't download "${skill.name}". Try again.`, type: "error" });
+      createNotification({ text: `无法下载“${skill.name}”。请重试。`, type: "error" });
     }
   };
 
@@ -144,18 +144,17 @@ export const SkillsCard = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Skills
+          技能
           <DocumentationLinkBadge href={AgentVaultDocsUrls.skills} />
         </CardTitle>
         <CardDescription>
-          A skill is a folder of instructions agents load when a task calls for it, delivered
-          through the access bundles you add it to.
+          技能是一个包含指令的文件夹，代理会在任务需要时加载它，并通过您将其加入的访问包进行分发。
         </CardDescription>
         {canCreate && (
           <CardAction>
             <Button variant="av" onClick={() => setIsCreateOpen(true)}>
               <PlusIcon />
-              Create Skill
+              创建技能
             </Button>
           </CardAction>
         )}
@@ -170,7 +169,7 @@ export const SkillsCard = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search skills..."
+              placeholder="搜索技能..."
             />
           </InputGroup>
         </CardContent>
@@ -180,11 +179,11 @@ export const SkillsCard = () => {
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>{hasSkills ? "No skills match your search" : "No skills yet"}</EmptyTitle>
+              <EmptyTitle>{hasSkills ? "没有与您的搜索匹配的技能" : "暂无技能"}</EmptyTitle>
               <EmptyDescription>
                 {hasSkills
-                  ? "Try a different search term."
-                  : "Create or upload a skill, or push one with the Infisical CLI."}
+                  ? "试试其他搜索词。"
+                  : "创建或上传技能，或使用 Infisical CLI 推送技能。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -194,13 +193,13 @@ export const SkillsCard = () => {
           <TableHeader>
             <TableRow>
               <TableHead isTruncatable className="w-1/4">
-                Name
+                名称
               </TableHead>
               <TableHead isTruncatable className="w-2/5">
-                Description
+                描述
               </TableHead>
-              <TableHead className="w-1/4">Access Bundles</TableHead>
-              <TableHead>Updated</TableHead>
+              <TableHead className="w-1/4">访问包</TableHead>
+              <TableHead>已更新</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -253,7 +252,7 @@ export const SkillsCard = () => {
                         <IconButton
                           variant="ghost"
                           size="xs"
-                          aria-label="Open skill actions"
+                          aria-label="打开技能操作"
                           onClick={(event) => event.stopPropagation()}
                         >
                           <MoreHorizontalIcon />
@@ -267,12 +266,12 @@ export const SkillsCard = () => {
                         {canEdit && (
                           <DropdownMenuItem onClick={() => openSkill(skill)}>
                             <PencilIcon />
-                            Edit
+                            编辑
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuItem onClick={() => downloadSkill(skill)}>
                           <DownloadIcon />
-                          Download
+                          下载
                         </DropdownMenuItem>
                         {canDelete && (
                           <>
@@ -282,7 +281,7 @@ export const SkillsCard = () => {
                               onClick={() => setSkillToDelete(skill)}
                             >
                               <TrashIcon />
-                              Delete
+                              删除
                             </DropdownMenuItem>
                           </>
                         )}

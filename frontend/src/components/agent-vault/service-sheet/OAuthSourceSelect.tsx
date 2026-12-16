@@ -44,7 +44,7 @@ export const OAuthSourceSelect = ({ projectId, usesVariable, onChange }: Props) 
   if (!usesVariable && !(oauthVariables?.totalCount ?? 0)) return null;
   return (
     <Field>
-      <FieldLabel id={labelId}>Sign-in</FieldLabel>
+      <FieldLabel id={labelId}>登录</FieldLabel>
       <FieldContent>
         <Select
           value={usesVariable ? OAuthSource.Variable : OAuthSource.ConnectHere}

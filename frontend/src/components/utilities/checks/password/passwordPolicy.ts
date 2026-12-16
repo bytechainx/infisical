@@ -45,7 +45,7 @@ export const doesPasswordMeetPolicy = (password: string, policy: TPasswordPolicy
 export const createPasswordSchema = (policy: TPasswordPolicy) =>
   z
     .string()
-    .min(1, "Password is required")
+    .min(1, "密码为必填项")
     .superRefine((password, context) => {
       policy.requirements.forEach((requirement) => {
         if (!doesPasswordMeetRequirement(password, requirement)) {

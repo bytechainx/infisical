@@ -10,9 +10,9 @@ export const IndexPage = () => {
   const { projectId, isPending } = useCertManagerProjectId(orgId);
   const access = useV4Adapter("certificates").useProjectPermission({ projectId: projectId ?? "" });
 
-  if (isPending) return <Loader size="page" label="Loading Certificate Management" />;
+  if (isPending) return <Loader size="page" label="正在加载证书管理" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
-  if (access.isPending) return <Loader size="page" label="Loading Certificate Management" />;
+  if (access.isPending) return <Loader size="page" label="正在加载证书管理" />;
 
   const isAdmin = access.data?.memberships.some((membership) =>
     membership.roles.some((role) => role.role === "admin")

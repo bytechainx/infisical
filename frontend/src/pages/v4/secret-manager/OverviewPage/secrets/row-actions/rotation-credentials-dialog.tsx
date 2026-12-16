@@ -52,7 +52,7 @@ function CredentialSet({
           if (!value)
             return (
               <Field key={field} label={label}>
-                <SmallText muted>None</SmallText>
+                <SmallText muted>无</SmallText>
               </Field>
             );
           return (
@@ -98,50 +98,49 @@ export function RotationCredentialsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent onOpenAutoFocus={(event) => event.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Generated credentials</DialogTitle>
+          <DialogTitle>已生成的凭据</DialogTitle>
         </DialogHeader>
         {block && (
-          <Alert tone="warn" title="Access restricted">
+          <Alert tone="warn" title="访问受限">
             {block}.
           </Alert>
         )}
         <div className={styles.body} hidden={Boolean(block)}>
           <CredentialSet
-            title="Current credentials"
+            title="当前凭据"
             icon="check"
             tone="ok"
             fields={fields}
             values={active}
           />
           <CredentialSet
-            title="Retired credentials"
-            description="Revoked at the next rotation."
+            title="已停用凭据"
+            description="将在下次轮换时吊销。"
             icon="history"
             tone="warn"
             fields={fields}
             values={retired}
           />
           {!IS_ROTATION_DUAL_CREDENTIALS[type] && (
-            <Alert tone="info" title={`${appName} retired credentials behavior`}>
-              {rotationType} rotations use a single credential set, so retired credentials cannot
-              authenticate with {appName} during their{" "}
+            <Alert tone="info" title={`${appName} 已停用凭据行为`}>
+              {rotationType} 轮换使用单组凭据，因此已停用的凭据无法向以下服务进行身份验证： {appName} 在其{" "}
               <a
                 target="_blank"
                 // v4-check-ignore hand-built-docs-link -- inline link on a defined term inside an explanation
                 href="https://infisical.com/docs/documentation/platform/secret-rotation/overview#how-rotation-works"
                 rel="noopener noreferrer"
               >
-                inactive period
+                非活动期
               </a>
-              . This is a limitation of {appName}.
+              。这是以下服务的限制： {appName}.
             </Alert>
           )}
           {next && (
             <SmallText className={styles.nextRotation}>
               <Icon name="sync" size="var(--cipher-size-icon-small)" />
               <span>
-                Next rotation occurs on: {format(next, "MM/dd/yyyy")} at {format(next, "h:mm aa")}{" "}
-                <span className={styles.muted}>(Local Time)</span>
+                下次轮换时间： {format(next, "MM/dd/yyyy")} 于 {format(next, "h:mm aa")}{" "}
+                <span className={styles.muted}>（本地时间）</span>
               </span>
             </SmallText>
           )}

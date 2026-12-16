@@ -494,12 +494,12 @@ export const SecretReferenceWizard = ({
       <div className="flex flex-col">
         {filteredProjects.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-8 text-sm text-muted">
-            {projectFilter ? "No matching projects" : "No projects have shared secrets with you"}
+            {projectFilter ? "无匹配的项目" : "暂无项目与您共享密钥"}
           </div>
         ) : (
           <>
             <div className="px-2 py-1.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-              Available projects
+              可用项目
             </div>
             {filteredProjects.map((grant, i) => (
               <button
@@ -551,7 +551,7 @@ export const SecretReferenceWizard = ({
         {filteredEnvs.length > 0 && (
           <>
             <div className="px-2 py-1.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-              Environments
+              环境
             </div>
             {filteredEnvs.map((env, i) => (
               <button
@@ -585,7 +585,7 @@ export const SecretReferenceWizard = ({
         {searchedSecrets.length > 0 && (
           <>
             <div className="px-2 py-1.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-              Secrets in this project
+              此项目中的密钥
             </div>
             {searchedSecrets.map((secret, i) => {
               const navIndex = filteredEnvs.length + i;
@@ -621,9 +621,9 @@ export const SecretReferenceWizard = ({
 
         {filteredEnvs.length === 0 && searchedSecrets.length === 0 && (
           <div className="flex items-center justify-center py-6 text-sm text-muted">
-            {isDeepSearchPending && "Searching secrets…"}
+            {isDeepSearchPending && "正在搜索密钥..."}
             {!isDeepSearchPending &&
-              (envFilter ? "No matching environments or secrets" : "No environments available")}
+              (envFilter ? "无匹配的环境或密钥" : "无可用环境")}
           </div>
         )}
       </div>
@@ -645,7 +645,7 @@ export const SecretReferenceWizard = ({
             }}
             className="shrink-0 transition-colors hover:text-foreground"
           >
-            Envs
+            环境
           </button>
           {breadcrumbs.map((crumb, i) => (
             <span key={`crumb-${i + 1}`} className="flex shrink-0 items-center gap-0.5">
@@ -670,7 +670,7 @@ export const SecretReferenceWizard = ({
 
         {isEmpty && (
           <div className="flex items-center justify-center py-6 text-sm text-muted">
-            No secrets found
+            未找到密钥
           </div>
         )}
 
@@ -703,7 +703,7 @@ export const SecretReferenceWizard = ({
 
         {filteredSecrets.length > 0 && (
           <div className="px-2 py-1.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-            Secrets in this {state.tab === "another-project" ? "project" : "environment"}
+            密钥位于此 {state.tab === "another-project" ? "项目" : "环境"}
           </div>
         )}
 
@@ -729,7 +729,7 @@ export const SecretReferenceWizard = ({
                 <span>{secret.key}</span>
               </div>
               <span className="text-xs text-muted opacity-0 transition-opacity group-hover:opacity-100">
-                insert
+                插入
               </span>
             </button>
           );
@@ -765,20 +765,20 @@ export const SecretReferenceWizard = ({
   return (
     <Tabs value={state.tab} onValueChange={handleTabChange} className="gap-0">
       <TabsList
-        aria-label="Secret reference source"
+        aria-label="密钥引用来源"
         className="h-auto w-full rounded-none rounded-t-md border-0 border-b border-border bg-transparent p-0"
       >
         <TabsTrigger
           value="this-project"
           className="flex-1 rounded-none rounded-tl-md py-2 text-xs"
         >
-          This project
+          此项目
         </TabsTrigger>
         <TabsTrigger
           value="another-project"
           className="flex-1 rounded-none rounded-tr-md py-2 text-xs"
         >
-          Another project
+          其他项目
         </TabsTrigger>
       </TabsList>
       <TabsContent value="this-project">

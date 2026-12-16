@@ -17,8 +17,8 @@ export const NetworkingTabGroup = () => {
   });
 
   const tabs = [
-    { key: "gateways", label: "Gateways", component: GatewayTab },
-    { key: "relays", label: "Relays", component: RelayTab }
+    { key: "gateways", label: "网关", component: GatewayTab },
+    { key: "relays", label: "中继", component: RelayTab }
   ];
 
   const updateSelectedTab = (tab: string) => {
@@ -31,7 +31,7 @@ export const NetworkingTabGroup = () => {
 
   return (
     <Tabs value={selectedTab} onValueChange={updateSelectedTab}>
-      <TabsList variant={isSubOrganization ? "sub-org" : "org"} aria-label="Networking sections">
+      <TabsList variant={isSubOrganization ? "sub-org" : "org"} aria-label="网络部分">
         {tabs.map(({ key, label }) => (
           <TabsTrigger value={key} key={`tab-${key}`}>
             {label}

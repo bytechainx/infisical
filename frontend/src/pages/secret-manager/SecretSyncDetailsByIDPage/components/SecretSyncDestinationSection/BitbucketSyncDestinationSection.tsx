@@ -13,16 +13,16 @@ export const BitbucketSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Workspace</DetailLabel>
+        <DetailLabel>工作区</DetailLabel>
         <DetailValue>{workspaceSlug}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Repository</DetailLabel>
+        <DetailLabel>仓库</DetailLabel>
         <DetailValue>{repositorySlug}</DetailValue>
       </Detail>
       {environmentId && (
         <Detail>
-          <DetailLabel>Deployment Environment</DetailLabel>
+          <DetailLabel>部署环境</DetailLabel>
           <DetailValue>{environmentId}</DetailValue>
         </Detail>
       )}

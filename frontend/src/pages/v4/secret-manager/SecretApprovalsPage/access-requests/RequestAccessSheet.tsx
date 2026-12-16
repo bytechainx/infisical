@@ -60,173 +60,173 @@ type ResourceAction = { value: string; label: string; description: string };
 const RESOURCES: { subject: ProjectPermissionSub; label: string; actions: ResourceAction[] }[] = [
   {
     subject: ProjectPermissionSub.Secrets,
-    label: "Secrets",
+    label: "密钥",
     actions: [
-      { value: ProjectPermissionActions.Read, label: "View", description: "Read secret values" },
+      { value: ProjectPermissionActions.Read, label: "查看", description: "读取密钥值" },
       {
         value: ProjectPermissionActions.Create,
-        label: "Create",
-        description: "Create new secrets"
+        label: "创建",
+        description: "创建新密钥"
       },
       {
         value: ProjectPermissionActions.Edit,
-        label: "Modify",
-        description: "Update existing secrets"
+        label: "修改",
+        description: "更新现有密钥"
       },
       {
         value: ProjectPermissionActions.Delete,
-        label: "Delete",
-        description: "Delete existing secrets"
+        label: "删除",
+        description: "删除现有密钥"
       }
     ]
   },
   {
     subject: ProjectPermissionSub.SecretFolders,
-    label: "Folders",
+    label: "文件夹",
     actions: [
       {
         value: ProjectPermissionActions.Create,
-        label: "Create",
-        description: "Create new folders to organize secrets"
+        label: "创建",
+        description: "创建新文件夹以整理密钥"
       },
       {
         value: ProjectPermissionActions.Edit,
-        label: "Modify",
-        description: "Rename or modify folder properties"
+        label: "修改",
+        description: "重命名或修改文件夹属性"
       },
       {
         value: ProjectPermissionActions.Delete,
-        label: "Delete",
-        description: "Delete folders and their contents"
+        label: "删除",
+        description: "删除文件夹及其内容"
       }
     ]
   },
   {
     subject: ProjectPermissionSub.DynamicSecrets,
-    label: "Dynamic secrets",
+    label: "动态密钥",
     actions: [
       {
         value: ProjectPermissionDynamicSecretActions.ReadRootCredential,
-        label: "View",
-        description: "View the root credentials used for dynamic secret generation"
+        label: "查看",
+        description: "查看用于生成动态密钥的根凭据"
       },
       {
         value: ProjectPermissionDynamicSecretActions.CreateRootCredential,
-        label: "Create",
-        description: "Configure new root credentials for dynamic secrets"
+        label: "创建",
+        description: "为动态密钥配置新的根凭据"
       },
       {
         value: ProjectPermissionDynamicSecretActions.EditRootCredential,
-        label: "Modify",
-        description: "Update existing root credentials configuration"
+        label: "修改",
+        description: "更新现有根凭据配置"
       },
       {
         value: ProjectPermissionDynamicSecretActions.DeleteRootCredential,
-        label: "Delete",
-        description: "Delete root credentials configuration"
+        label: "删除",
+        description: "删除根凭据配置"
       },
       {
         value: ProjectPermissionDynamicSecretActions.Lease,
-        label: "Lease",
-        description: "Create and revoke dynamic secret leases"
+        label: "租约",
+        description: "创建并吊销动态密钥租约"
       }
     ]
   },
   {
     subject: ProjectPermissionSub.SecretRotation,
-    label: "Secret rotation",
+    label: "密钥轮换",
     actions: [
       {
         value: ProjectPermissionSecretRotationActions.Read,
-        label: "View",
-        description: "View secret rotation configurations"
+        label: "查看",
+        description: "查看密钥轮换配置"
       },
       {
         value: ProjectPermissionSecretRotationActions.ReadGeneratedCredentials,
-        label: "Read credentials",
-        description: "Access rotated credential values"
+        label: "读取凭据",
+        description: "访问轮换后的凭据值"
       },
       {
         value: ProjectPermissionSecretRotationActions.Create,
-        label: "Create",
-        description: "Create new secret rotation configuration"
+        label: "创建",
+        description: "创建新的密钥轮换配置"
       },
       {
         value: ProjectPermissionSecretRotationActions.Edit,
-        label: "Modify",
-        description: "Update rotation configuration"
+        label: "修改",
+        description: "更新轮换配置"
       },
       {
         value: ProjectPermissionSecretRotationActions.Delete,
-        label: "Delete",
-        description: "Delete rotation configurations"
+        label: "删除",
+        description: "删除轮换配置"
       },
       {
         value: ProjectPermissionSecretRotationActions.RotateSecrets,
-        label: "Rotate",
-        description: "Manually trigger secret rotation"
+        label: "轮换",
+        description: "手动触发密钥轮换"
       }
     ]
   },
   {
     subject: ProjectPermissionSub.SecretImports,
-    label: "Secret imports",
+    label: "密钥导入",
     actions: [
       {
         value: ProjectPermissionActions.Read,
-        label: "View",
-        description: "View imported secrets from other projects"
+        label: "查看",
+        description: "查看从其他项目导入的密钥"
       },
       {
         value: ProjectPermissionActions.Create,
-        label: "Create",
-        description: "Set up new secret imports"
+        label: "创建",
+        description: "设置新的密钥导入"
       },
       {
         value: ProjectPermissionActions.Edit,
-        label: "Modify",
-        description: "Change import configuration"
+        label: "修改",
+        description: "更改导入配置"
       },
       {
         value: ProjectPermissionActions.Delete,
-        label: "Delete",
-        description: "Remove secret imports"
+        label: "删除",
+        description: "移除密钥导入"
       }
     ]
   },
   {
     subject: ProjectPermissionSub.HoneyTokens,
-    label: "Honey tokens",
+    label: "蜜罐令牌",
     actions: [
       {
         value: ProjectPermissionHoneyTokenActions.Read,
-        label: "View",
-        description: "View honey tokens and events"
+        label: "查看",
+        description: "查看蜜罐令牌和事件"
       },
       {
         value: ProjectPermissionHoneyTokenActions.ReadCredentials,
-        label: "Read credentials",
-        description: "Reveal honey token credentials"
+        label: "读取凭据",
+        description: "显示蜜罐令牌凭据"
       },
       {
         value: ProjectPermissionHoneyTokenActions.Create,
-        label: "Create",
-        description: "Create honey tokens"
+        label: "创建",
+        description: "创建蜜罐令牌"
       },
       {
         value: ProjectPermissionHoneyTokenActions.Edit,
-        label: "Modify",
-        description: "Update honey token metadata and mappings"
+        label: "修改",
+        description: "更新蜜罐令牌元数据和映射"
       },
       {
         value: ProjectPermissionHoneyTokenActions.Reset,
-        label: "Reset",
-        description: "Reset triggered honey tokens"
+        label: "重置",
+        description: "重置已触发的蜜罐令牌"
       },
       {
         value: ProjectPermissionHoneyTokenActions.Revoke,
-        label: "Revoke",
-        description: "Revoke honey tokens and credentials"
+        label: "撤销",
+        description: "吊销蜜罐令牌和凭据"
       }
     ]
   }
@@ -283,7 +283,7 @@ const SecretPathField = ({
     <>
       {isFixedPathsOnly || !policyPaths.length ? (
         <Field
-          label="Secret path"
+          label="密钥路径"
           error={
             policyPaths.length
               ? pathError
@@ -291,27 +291,27 @@ const SecretPathField = ({
           }
           description={
             policyPaths.length
-              ? `Only these paths can be requested in ${environmentName}.`
+              ? `在 ${environmentName} 中仅可请求这些路径。`
               : undefined
           }
         >
           <Combobox
-            label="Secret path"
+            label="密钥路径"
             mono
             options={policyPaths.map((path) => ({ value: path, label: path }))}
             value={value}
             disabled={!policyPaths.length}
             invalid={Boolean(pathError)}
-            placeholder="Select a secret path"
+            placeholder="选择密钥路径"
             onValueChange={onChange}
           />
         </Field>
       ) : (
         <Field
-          label="Secret path"
+          label="密钥路径"
           help={<GlobPatternHelp />}
           error={pathError}
-          description="Type a folder path or glob. Request the narrowest path you need."
+          description="输入文件夹路径或 glob 模式。请仅请求所需的最小路径范围。"
         >
           <SecretPathInput
             icon="folder"
@@ -328,11 +328,11 @@ const SecretPathField = ({
       )}
       {requestedPath === ENTIRE_SCOPE_PATH && !pathIssue && (
         <Alert tone="warn">
-          {`Grants every folder in ${environmentName}, including folders created later. Approvers see this request flagged as entire scope.`}
+          {`授予 ${environmentName} 中的所有文件夹（包括后续创建的文件夹）。审批人将看到此请求被标记为全部范围。`}
         </Alert>
       )}
       {requestedPath && !pathIssue && isGlobPath(requestedPath) && (
-        <Field label="Folders granted">
+        <Field label="已授权的文件夹">
           <AccessRequestScope
             projectId={projectId}
             environment={environment}
@@ -503,7 +503,7 @@ export const RequestAccessSheet = ({
       <Sheet open onOpenChange={(open) => !open && requestDiscard()}>
         <SheetContent size="md" pending={pending}>
           <SheetHeader>
-            <SheetTitle>Request access</SheetTitle>
+            <SheetTitle>请求访问权限</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <form
@@ -515,15 +515,15 @@ export const RequestAccessSheet = ({
               }}
             >
               <Stack gap={16}>
-                <Field label="Environment">
+                <Field label="环境">
                   <Combobox
-                    label="Environment"
+                    label="环境"
                     options={project.environments.map((environment) => ({
                       value: environment.slug,
                       label: environment.name
                     }))}
                     value={draft.environment}
-                    placeholder="Select an environment"
+                    placeholder="选择环境"
                     onValueChange={(environment) => {
                       if (environment === draft.environment) return;
                       update({ environment, secretPath: "" }, ["secretPath"]);
@@ -542,7 +542,7 @@ export const RequestAccessSheet = ({
                   error={errors.secretPath}
                   onChange={choosePath}
                 />
-                <Field label="Resources and permissions" group error={errors.resources}>
+                <Field label="资源与权限" group error={errors.resources}>
                   <Stack gap={8}>
                     {draft.resources.map((resource, index) => {
                       const config = RESOURCES.find((entry) => entry.subject === resource.subject)!;
@@ -557,7 +557,7 @@ export const RequestAccessSheet = ({
                               variant="ghost"
                               icon="x"
                               iconOnly
-                              aria-label={`Remove ${config.label}`}
+                              aria-label={`移除 ${config.label}`}
                               onClick={() =>
                                 update({
                                   resources: draft.resources.filter(
@@ -568,7 +568,7 @@ export const RequestAccessSheet = ({
                             />
                           }
                         >
-                          <Inline gap={16} role="group" aria-label={`${config.label} permissions`}>
+                          <Inline gap={16} role="group" aria-label={`${config.label} 项权限`}>
                             {config.actions.map((action) => (
                               <Tooltip key={action.value} content={action.description}>
                                 <span>
@@ -598,7 +598,7 @@ export const RequestAccessSheet = ({
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="outline" icon="plus">
-                              Add resource type
+                              添加资源类型
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="start">
@@ -625,19 +625,19 @@ export const RequestAccessSheet = ({
                 </Field>
                 <Stack gap={8}>
                   <Checkbox
-                    label="Expire access"
+                    label="使访问权限过期"
                     checked={draft.isTemporary}
                     disabled={Boolean(maxDurationMs)}
                     description={
                       matchedPolicy?.maxTimePeriod
-                        ? `Maximum duration allowed by policy: ${matchedPolicy.maxTimePeriod}`
+                        ? `策略允许的最长持续时间：${matchedPolicy.maxTimePeriod}`
                         : undefined
                     }
                     onChange={(isTemporary) => update({ isTemporary }, ["temporaryRange"])}
                   />
                   {draft.isTemporary && (
                     <Field
-                      label="Duration"
+                      label="时长"
                       error={errors.temporaryRange}
                       description={
                         errors.temporaryRange
@@ -656,12 +656,12 @@ export const RequestAccessSheet = ({
                     </Field>
                   )}
                 </Stack>
-                <Field label="Note" optional>
+                <Field label="备注" optional>
                   <Textarea
                     rows={3}
                     maxLength={255}
                     value={draft.note}
-                    placeholder="Add the reason for this access request..."
+                    placeholder="输入此访问请求的理由..."
                     onChange={(event) => update({ note: event.target.value })}
                   />
                 </Field>
@@ -670,22 +670,22 @@ export const RequestAccessSheet = ({
           </SheetBody>
           <SheetFooter>
             <Button variant="accent" type="submit" form={formId} loading={pending}>
-              Request access
+              请求访问权限
             </Button>
             <Button
               variant="outline"
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the request to send" : undefined}
             >
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard access request?"
-        description="Your unsaved changes to this access request will be lost."
+        title="放弃访问请求？"
+        description="您对此访问请求未保存的更改将丢失。"
       />
     </>
   );

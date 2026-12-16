@@ -136,7 +136,7 @@ const EntryList = <T extends string>({
             <InlineGrow>
               <Inline gap={8} align="center">
                 <Combobox
-                  label={`${legend} type`}
+                  label={`${legend} 类型`}
                   width="xs"
                   options={[...new Set([entry.type, ...types(entry)])].map((type) =>
                     ruleTypeOption(type, shortLabels, typeLabels)
@@ -160,7 +160,7 @@ const EntryList = <T extends string>({
                       />
                     ) : (
                       <Input
-                        aria-label={`${typeLabels[entry.type]} value`}
+                        aria-label={`${typeLabels[entry.type]} 值`}
                         placeholder={placeholder(entry.type)}
                         value={entry.value}
                         invalid={Boolean(rowErrors?.[entry.key])}
@@ -178,7 +178,7 @@ const EntryList = <T extends string>({
               iconOnly
               onClick={() => onChange(entries.filter((item) => item.key !== entry.key))}
             >
-              Remove entry
+              移除条目
             </Button>
           </Inline>
         ))}
@@ -217,7 +217,7 @@ const UsageChecks = ({
             return (
               <Checkbox
                 key={option.value}
-                label={isRequired ? `${option.label} (required)` : option.label}
+                label={isRequired ? `${option.label}（必填）` : option.label}
                 checked={isRequired || (!isBlocked && selectedSet.has(option.value))}
                 disabled={isRequired || isBlocked}
                 onCheckedChange={(checked) => {
@@ -234,8 +234,7 @@ const UsageChecks = ({
         </Grid>
         {blockedUsages.length > 0 && (
           <SmallText muted>
-            Post-quantum and composite keys can only sign, so encryption and key agreement usages
-            aren&apos;t available.
+            后量子和复合密钥仅支持签名，因此加密和密钥协商用途不可用。
           </SmallText>
         )}
         {hint && <SmallText muted>{hint}</SmallText>}
@@ -269,13 +268,13 @@ const ExtensionDefaults = ({
 
   if (allowed && allowed.length === 0)
     return (
-      <FieldSet legend="Custom extensions">
-        <SmallText muted>The selected policy doesn&apos;t allow any custom extensions.</SmallText>
+      <FieldSet legend="自定义扩展">
+        <SmallText muted>所选策略不允许任何自定义扩展。</SmallText>
       </FieldSet>
     );
   return (
     <FieldSet
-      legend="Custom extensions"
+      legend="自定义扩展"
       actions={
         <Button
           variant="outline"
@@ -287,12 +286,12 @@ const ExtensionDefaults = ({
             onChange([...extensions, declare(selectable?.find((oid) => !used.has(oid)) ?? "")]);
           }}
         >
-          Add extension
+          添加扩展
         </Button>
       }
     >
       <Stack gap={8}>
-        {extensions.length === 0 && <SmallText muted>No custom extensions declared.</SmallText>}
+        {extensions.length === 0 && <SmallText muted>未声明自定义扩展。</SmallText>}
         {extensions.map((entry) => {
           const preset = isPresetExtension(entry.oid);
           const locked = preset || Boolean(pinned(entry.oid));
@@ -312,9 +311,9 @@ const ExtensionDefaults = ({
                   <Inline gap={12} align="center">
                     {selectable ? (
                       <Combobox
-                        label="Extension"
+                        label="扩展"
                         width="md"
-                        placeholder="Select an extension"
+                        placeholder="选择扩展"
                         options={selectable
                           .filter((oid) => !others.has(oid))
                           .map((oid) => ({
@@ -335,8 +334,8 @@ const ExtensionDefaults = ({
                       />
                     ) : (
                       <Combobox
-                        label="Extension"
-                        placeholder="Select or enter an OID"
+                        label="扩展"
+                        placeholder="选择或输入 OID"
                         width="md"
                         mono
                         options={oidOptions([entry.oid]).filter(
@@ -362,7 +361,7 @@ const ExtensionDefaults = ({
                     )}
                     <InlineGrow>
                       <Input
-                        aria-label="Extension value"
+                        aria-label="扩展值"
                         mono
                         placeholder={extensionPlaceholder(entry.oid)}
                         value={entry.value}
@@ -372,7 +371,7 @@ const ExtensionDefaults = ({
                       />
                     </InlineGrow>
                     <Checkbox
-                      label="Critical"
+                      label="严重"
                       checked={entry.critical}
                       disabled={locked}
                       title={lockReason}
@@ -388,7 +387,7 @@ const ExtensionDefaults = ({
                   iconOnly
                   onClick={() => onChange(extensions.filter((item) => item.key !== entry.key))}
                 >
-                  Remove custom extension
+                  移除自定义扩展
                 </Button>
               </Inline>
               {valueError && <FieldError>{valueError}</FieldError>}
@@ -487,15 +486,15 @@ const IssuerFields = ({
   return (
     <Stack gap={16}>
       <Field
-        label="Issuer type"
-        description="Self-signed certificates have no CA chain, so use them only for testing or one-off identities."
+        label="颁发者类型"
+        description="自签名证书没有 CA 链，因此仅限用于测试或一次性身份。"
         wide
       >
         <Select
-          aria-label="Issuer type"
+          aria-label="颁发者类型"
           options={[
-            { value: IssuerType.CA, label: "Certificate authority" },
-            { value: IssuerType.SELF_SIGNED, label: "Self-signed" }
+            { value: IssuerType.CA, label: "证书颁发机构" },
+            { value: IssuerType.SELF_SIGNED, label: "自签名" }
           ]}
           value={draft.issuerType}
           onChange={(issuerType) =>
@@ -510,14 +509,14 @@ const IssuerFields = ({
       </Field>
       {draft.issuerType === IssuerType.CA && (
         <Field
-          label="Certificate authority"
+          label="证书颁发机构"
           error={errors.caId}
           description={
             caOptions.length === 0 ? (
               <>
-                No certificate authorities yet.{" "}
+                暂无证书颁发机构。{" "}
                 <a href={orgHref(orgId, "/cert-manager/certificate-authorities")}>
-                  Create one in Certificate authorities
+                  在证书颁发机构中创建一个
                 </a>
               </>
             ) : undefined
@@ -525,8 +524,8 @@ const IssuerFields = ({
           wide
         >
           <Combobox
-            label="Certificate authority"
-            placeholder="Select a certificate authority"
+            label="证书颁发机构"
+            placeholder="选择证书颁发机构"
             invalid={Boolean(errors.caId)}
             options={caOptions}
             value={draft.caId}
@@ -538,10 +537,10 @@ const IssuerFields = ({
         </Field>
       )}
       {externalAdcs && (
-        <Field label="Windows ADCS template" error={errors.template} wide>
+        <Field label="Windows ADCS 模板" error={errors.template} wide>
           <Combobox
-            label="Windows ADCS template"
-            placeholder={`Select an ${isAzureAdcs ? "Azure ADCS" : "ADCS"} certificate template`}
+            label="Windows ADCS 模板"
+            placeholder={`选择 ${isAzureAdcs ? "Azure ADCS" : "ADCS"} 证书模板`}
             invalid={Boolean(errors.template)}
             options={
               draft.template && !templateOptions.some((option) => option.value === draft.template)
@@ -554,17 +553,17 @@ const IssuerFields = ({
         </Field>
       )}
       <Field
-        label="Certificate policy"
-        description="The rules every certificate from this profile must satisfy."
+        label="证书策略"
+        description="从此配置文件颁发的每个证书必须满足的规则。"
         error={errors.policyId}
         wide
       >
         <Inline gap={8} align="center" wrap={false}>
           <InlineGrow>
             <Combobox
-              label="Certificate policy"
-              placeholder="Select a certificate policy"
-              emptyText="No certificate policies"
+              label="证书策略"
+              placeholder="选择证书策略"
+              emptyText="暂无证书策略"
               invalid={Boolean(errors.policyId)}
               options={policyOptions}
               value={draft.policyId}
@@ -584,7 +583,7 @@ const IssuerFields = ({
             disabledReason={canCreatePolicy ? undefined : "Your role can't create policies"}
             onClick={() => onCreatePolicy()}
           >
-            New policy
+            新建策略
           </Button>
         </Inline>
       </Field>
@@ -607,17 +606,16 @@ const TtlDefault = ({
 }) =>
   externalAdcs ? (
     <SmallText muted>
-      The external CA&apos;s certificate template controls validity, key usages, extended key
-      usages, and basic constraints.
+      外部 CA 的证书模板控制有效期、密钥用途、扩展密钥用途和基本约束。
     </SmallText>
   ) : (
     <Field
-      label="Time to live in days"
+      label="生存时间（天）"
       optional={!isAwsAcmPublic}
       description={
         isAwsAcmPublic
-          ? "AWS ACM Public CA issues certificates with a fixed 198-day validity."
-          : "Leave empty for no default."
+          ? "AWS ACM Public CA 签发的证书具有固定的 198 天有效期。"
+          : "无默认值请留空。"
       }
       error={error}
     >
@@ -660,15 +658,15 @@ const AlgorithmDefaults = ({
       ? FIPS_UNAVAILABLE_ALGORITHM_REASON
       : undefined;
   return (
-    <FieldSet legend="Algorithms">
+    <FieldSet legend="算法">
       <Inline gap={12} align="start">
         {!externalAdcs && (
-          <Field label="Signature algorithm">
+          <Field label="签名算法">
             <Combobox
-              label="Signature algorithm"
+              label="签名算法"
               width="md"
               options={availableFirst<SelectOption>([
-                { value: NO_DEFAULT, label: "No default" },
+                { value: NO_DEFAULT, label: "无默认值" },
                 ...(constraints?.signatureAlgorithms ?? []).map((option) => {
                   const fipsReason = fipsReasonOf(option.value);
                   const reason =
@@ -698,12 +696,12 @@ const AlgorithmDefaults = ({
             />
           </Field>
         )}
-        <Field label="Key algorithm">
+        <Field label="密钥算法">
           <Combobox
-            label="Key algorithm"
+            label="密钥算法"
             width="md"
             options={availableFirst<SelectOption>([
-              { value: NO_DEFAULT, label: "No default" },
+              { value: NO_DEFAULT, label: "无默认值" },
               ...(constraints?.keyAlgorithms ?? []).map((option) => {
                 const fipsReason = fipsReasonOf(option.value);
                 const reason =
@@ -741,11 +739,11 @@ const BasicConstraintsDefaults = ({
   pathLength: string;
   setDefaults: (patch: Partial<ProfileDefaultsDraft>) => void;
 }) => (
-  <FieldSet legend="Basic constraints">
+  <FieldSet legend="基本约束">
     <Stack gap={12}>
       <Checkbox
-        label="Issue as certificate authority"
-        description="Certificates default to the CA:TRUE extension."
+        label="作为证书颁发机构签发"
+        description="证书默认包含 CA:TRUE 扩展。"
         checked={isCA}
         onCheckedChange={(checked) =>
           setDefaults(checked === true ? { isCA: true } : { isCA: false, pathLength: "" })
@@ -753,9 +751,9 @@ const BasicConstraintsDefaults = ({
       />
       {isCA && (
         <Field
-          label="Path length"
+          label="路径长度"
           optional
-          description="How many sub-CA levels can exist below this certificate."
+          description="此证书下允许存在多少级子 CA。"
         >
           <Input
             type="number"
@@ -841,7 +839,7 @@ const DefaultsFields = ({
     <EmptyState
       size="sm"
       icon="shield-check"
-      title="Select a certificate policy on the Issuer step to configure defaults"
+      title="在“颁发者”步骤中选择证书策略以配置默认值"
     />
   ) : (
     <Stack gap={24}>
@@ -857,8 +855,8 @@ const DefaultsFields = ({
       />
       <Separator />
       <EntryList<SubjectType>
-        legend="Subject attributes"
-        emptyText="No subject attribute defaults."
+        legend="主题属性"
+        emptyText="无主题属性默认值。"
         addLabel="Add attribute"
         entries={defaults.subjectAttributes}
         types={(entry) =>
@@ -886,8 +884,8 @@ const DefaultsFields = ({
         onChange={(subjectAttributes) => setDefaults({ subjectAttributes })}
       />
       <EntryList<SanType>
-        legend="Subject alternative names"
-        emptyText="No SAN defaults."
+        legend="使用者备用名称"
+        emptyText="无 SAN 默认值。"
         addLabel="Add SAN"
         entries={defaults.sans}
         types={() => constraints?.sanTypes ?? []}
@@ -923,7 +921,7 @@ const DefaultsFields = ({
       />
       {!externalAdcs && keyUsageOptions.length > 0 && (
         <UsageChecks
-          legend="Key usages"
+          legend="密钥用途"
           options={keyUsageOptions}
           required={requiredKeyUsages}
           selected={defaults.keyUsages ?? []}
@@ -938,7 +936,7 @@ const DefaultsFields = ({
       )}
       {!externalAdcs && extendedKeyUsageOptions.length > 0 && (
         <UsageChecks
-          legend="Extended key usages"
+          legend="扩展密钥用途"
           options={extendedKeyUsageOptions}
           required={constraints?.requiredExtendedKeyUsages ?? []}
           selected={defaults.extendedKeyUsages ?? []}
@@ -1085,7 +1083,7 @@ export const CertificateProfileSheet = ({
     return report({
       slug: slugError,
       description:
-        draft.description.trim().length > 255 ? "Use 255 characters or fewer." : undefined
+        draft.description.trim().length > 255 ? "最多使用 255 个字符。" : undefined
     });
   };
   const validateIssuer = () =>
@@ -1164,16 +1162,16 @@ export const CertificateProfileSheet = ({
   };
 
   const detailsStep = {
-    title: "Details",
+    title: "详情",
     summary: draft.slug || undefined,
     aside: stepAside("Certificate requests reference the profile by this name."),
     validate: validateDetails,
     content: (
       <Stack gap={16}>
         <Field
-          label="Name"
+          label="名称"
           name="slug"
-          description="Lowercase letters, numbers, and hyphens. Spaces become hyphens."
+          description="小写字母、数字和连字符。空格将转换为连字符。"
           error={errors.slug}
           wide
         >
@@ -1185,11 +1183,11 @@ export const CertificateProfileSheet = ({
             onChange={(event) => set({ slug: normalizeSlug(event.target.value) }, "slug")}
           />
         </Field>
-        <Field label="Description" optional error={errors.description} wide>
+        <Field label="描述" optional error={errors.description} wide>
           <Textarea
             rows={3}
             value={draft.description}
-            placeholder="What this profile issues"
+            placeholder="此配置文件签发的证书类型"
             onChange={(event) => set({ description: event.target.value }, "description")}
           />
         </Field>
@@ -1198,7 +1196,7 @@ export const CertificateProfileSheet = ({
   };
 
   const issuerStep = {
-    title: "Issuer",
+    title: "颁发者",
     validate: validateIssuer,
     content: (
       <IssuerFields
@@ -1216,7 +1214,7 @@ export const CertificateProfileSheet = ({
   };
 
   const defaultsStep = {
-    title: "Certificate defaults",
+    title: "证书默认值",
     aside: stepAside(
       "Applied when a request leaves a value out. A request can override any of them within the policy's limits."
     ),
@@ -1274,7 +1272,7 @@ export const CertificateProfileSheet = ({
       {caCreation.sheets}
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your unsaved profile changes will be lost."
+        description="您未保存的配置文件更改将会丢失。"
       />
     </>
   );

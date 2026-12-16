@@ -55,17 +55,17 @@ export const IntegrationOauthCallbackPage = () => {
       replace: true
     }).then(() =>
       toast({
-        title: destination ? `Connect ${name} with a secret sync` : "Use a secret sync instead",
+        title: destination ? `通过密钥同步连接 ${name}` : "改用密钥同步",
         description:
-          "Native integrations can no longer be created, so this authorization wasn't saved."
+          "无法再创建原生集成，因此未保存此授权。"
       })
     );
   }, [navigate, orgId, projectId, provider, search]);
 
   return (
     <>
-      <PageTitle title="Connecting integration" />
-      <Loader size="page" label="Connecting" />
+      <PageTitle title="正在连接集成" />
+      <Loader size="page" label="正在连接" />
     </>
   );
 };

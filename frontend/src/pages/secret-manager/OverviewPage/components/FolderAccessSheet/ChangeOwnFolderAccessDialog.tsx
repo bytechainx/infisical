@@ -32,28 +32,26 @@ export const ChangeOwnFolderAccessDialog = ({
   <AlertDialog open={Boolean(change)} onOpenChange={onOpenChange}>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>Change Your Own Access?</AlertDialogTitle>
+        <AlertDialogTitle>确定要更改您自己的访问权限吗？</AlertDialogTitle>
         <AlertDialogDescription>
-          You are changing your own access to{" "}
-          <span className="font-mono text-foreground">{folderPath}</span> on{" "}
+          您正在将自己的访问权限更改为{" "}
+          <span className="font-mono text-foreground">{folderPath}</span> 于{" "}
           <span className="font-medium text-foreground">{environmentName}</span>. {change?.summary}
         </AlertDialogDescription>
         <AlertDialogDescription>
-          Only Full Access can grant or revoke access to this folder, so this change can stop you
-          from managing access here. If it does, a project admin or someone else with Full Access
-          would have to restore it.
+          只有“完全访问”权限才能授予或撤销此文件夹的访问权限，因此该更改可能导致您无法继续管理此处的访问权限。若发生这种情况，必须由项目管理员或其他拥有“完全访问”权限的人员为您恢复。
         </AlertDialogDescription>
       </AlertDialogHeader>
 
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction
           variant="warning"
           onClick={() => {
             if (change) onConfirm(change);
           }}
         >
-          Change My Access
+          更改我的访问权限
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

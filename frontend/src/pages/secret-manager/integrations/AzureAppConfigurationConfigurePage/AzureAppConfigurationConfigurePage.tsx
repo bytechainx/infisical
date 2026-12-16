@@ -42,14 +42,14 @@ const schema = z.object({
   baseUrl: z
     .string()
     .trim()
-    .min(1, { message: "Azure App Configuration URL is required" })
+    .min(1, { message: "必须填写 Azure App Configuration URL" })
     .url()
     .refine(
       (val) => val.endsWith(".azconfig.io"),
-      "URL should have the following format: https://resource-name-here.azconfig.io"
+      "URL 应采用以下格式：https://resource-name-here.azconfig.io"
     ),
-  secretPath: z.string().trim().min(1, { message: "Secret path is required" }),
-  sourceEnvironment: z.string().trim().min(1, { message: "Source environment is required" }),
+  secretPath: z.string().trim().min(1, { message: "密钥路径为必填项" }),
+  sourceEnvironment: z.string().trim().min(1, { message: "源环境为必填项" }),
   initialSyncBehavior: z.nativeEnum(IntegrationSyncBehavior),
   secretPrefix: z.string().default(""),
   useLabels: z.boolean().default(false),
@@ -60,14 +60,14 @@ type TFormSchema = z.infer<typeof schema>;
 
 const initialSyncBehaviors = [
   {
-    label: "No Import - Overwrite all values in Azure App Configuration",
+    label: "不导入 - 覆盖 Azure App Configuration 中的所有值",
     value: IntegrationSyncBehavior.OVERWRITE_TARGET
   },
   {
-    label: "Import - Prefer values from Azure App Configuration",
+    label: "导入 - 优先使用 Azure App Configuration 中的值",
     value: IntegrationSyncBehavior.PREFER_TARGET
   },
-  { label: "Import - Prefer values from Infisical", value: IntegrationSyncBehavior.PREFER_SOURCE }
+  { label: "导入 - 优先使用 Infisical 中的值", value: IntegrationSyncBehavior.PREFER_SOURCE }
 ];
 
 export const AzureAppConfigurationConfigurePage = () => {
@@ -122,7 +122,7 @@ export const AzureAppConfigurationConfigurePage = () => {
       if (useLabels && !azureLabel) {
         createNotification({
           type: "error",
-          text: "Label must be provided when 'Use Labels' is enabled"
+          text: "启用“使用标签”时必须提供标签"
         });
         return;
       }
@@ -160,7 +160,7 @@ export const AzureAppConfigurationConfigurePage = () => {
       onSubmit={handleSubmit(handleIntegrationSubmit)}
       className="flex h-full w-full flex-col items-center justify-center"
     >
-      <PageTitle title="Set Up Azure App Configuration Integration" />
+      <PageTitle title="配置 Azure App Configuration 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -168,12 +168,12 @@ export const AzureAppConfigurationConfigurePage = () => {
               src="/images/integrations/Microsoft Azure.png"
               height={35}
               width={35}
-              alt="Azure logo"
+              alt="Azure 徽标"
             />
             <span>Azure App Configuration</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync to your Azure App Configuration.
+            选择要将 Infisical 中的哪个环境同步到您的 Azure App Configuration。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -183,7 +183,7 @@ export const AzureAppConfigurationConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -198,7 +198,7 @@ export const AzureAppConfigurationConfigurePage = () => {
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4" data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor="azureappconfiguration-sourceenvironment">
-                      Project Environment
+                      项目环境
                     </FieldLabel>
                     <Select
                       value={field.value}
@@ -242,7 +242,7 @@ export const AzureAppConfigurationConfigurePage = () => {
                   name="useLabels"
                   render={({ field: { onChange, value } }) => (
                     <Field orientation="horizontal">
-                      <FieldLabel htmlFor="use-environment-labels">Use Labels</FieldLabel>
+                      <FieldLabel htmlFor="use-environment-labels">使用标签</FieldLabel>
                       <Toggle
                         id="use-environment-labels"
                         onCheckedChange={(isChecked) => onChange(isChecked)}
@@ -284,7 +284,7 @@ export const AzureAppConfigurationConfigurePage = () => {
               name="secretPath"
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="azureappconfiguration-secretpath">Secrets Path</FieldLabel>
+                  <FieldLabel htmlFor="azureappconfiguration-secretpath">密钥路径</FieldLabel>
                   <SecretPathInput
                     {...field}
                     environment={selectedEnvironment}
@@ -328,7 +328,7 @@ export const AzureAppConfigurationConfigurePage = () => {
               name="secretPrefix"
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="azureappconfiguration-secretprefix">Key Prefix</FieldLabel>
+                  <FieldLabel htmlFor="azureappconfiguration-secretprefix">密钥前缀</FieldLabel>
                   <Input
                     {...field}
                     id="azureappconfiguration-secretprefix"
@@ -351,7 +351,7 @@ export const AzureAppConfigurationConfigurePage = () => {
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="azureappconfiguration-initialsyncbehavior">
-                    Initial Sync Behavior
+                    初始同步行为
                   </FieldLabel>
                   <Select defaultValue={field.value} onValueChange={(e) => onChange(e)}>
                     <SelectTrigger
@@ -386,14 +386,14 @@ export const AzureAppConfigurationConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button type="submit" isPending={isSubmitting} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </form>
   ) : (
     <>
-      <PageTitle title="Set Up Azure App Configuration Integration" />
+      <PageTitle title="配置 Azure App Configuration 集成" />
       <div />
     </>
   );

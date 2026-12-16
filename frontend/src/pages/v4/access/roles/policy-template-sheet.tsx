@@ -192,14 +192,14 @@ export const PolicyTemplateSheet = ({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <SheetHeader>
-            <SheetTitle>Policy templates</SheetTitle>
+            <SheetTitle>策略模板</SheetTitle>
             <SheetDescription>
-              Start from a prefilled set of policies. You can add more later.
+              从预填的一组策略开始，之后可继续添加更多策略。
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <div className={styles.templateLayout}>
-              <nav aria-label="Policy templates" className={styles.templateNav}>
+              <nav aria-label="策略模板" className={styles.templateNav}>
                 {templates.map((template) => {
                   const active = template.id === selected.id;
                   return (
@@ -227,7 +227,7 @@ export const PolicyTemplateSheet = ({
                   );
                 })}
               </nav>
-              <section aria-label="Template policies" className={styles.templatePanel}>
+              <section aria-label="模板策略" className={styles.templatePanel}>
                 <div className={styles.templatePanelHead}>
                   <div className={styles.templatePanelCopy}>
                     <h3 className={styles.templatePanelTitle}>{selected.name}</h3>
@@ -239,17 +239,17 @@ export const PolicyTemplateSheet = ({
                   <ToggleGroup
                     type="single"
                     size="sm"
-                    aria-label="Policy layout"
+                    aria-label="策略布局"
                     value={layout}
                     onValueChange={(value) => value && setLayout(value as "compact" | "detailed")}
                   >
-                    <Tooltip content="List">
-                      <ToggleGroupItem value="compact" aria-label="List view">
+                    <Tooltip content="列表">
+                      <ToggleGroupItem value="compact" aria-label="列表视图">
                         <Icon icon={ListIcon} />
                       </ToggleGroupItem>
                     </Tooltip>
-                    <Tooltip content="Cards">
-                      <ToggleGroupItem value="detailed" aria-label="Card view">
+                    <Tooltip content="卡片">
+                      <ToggleGroupItem value="detailed" aria-label="卡片视图">
                         <Icon icon={LayoutGridIcon} />
                       </ToggleGroupItem>
                     </Tooltip>
@@ -266,7 +266,7 @@ export const PolicyTemplateSheet = ({
           <SheetFooter>
             <Inline gap={8} justify="end">
               <Button variant="ghost" onClick={() => onOpenChange(false)}>
-                Cancel
+                取消
               </Button>
               <Button
                 variant="primary"
@@ -281,7 +281,7 @@ export const PolicyTemplateSheet = ({
                   apply(false);
                 }}
               >
-                Apply template
+                应用模板
               </Button>
             </Inline>
           </SheetFooter>
@@ -290,8 +290,8 @@ export const PolicyTemplateSheet = ({
       <Dialog open={conflicts.length > 0} onOpenChange={(next) => !next && setConflicts([])}>
         <DialogContent className={styles.formDialog}>
           <DialogHeader>
-            <DialogTitle>Conflicting policies</DialogTitle>
-            <DialogDescription>These policies already have rules on this role.</DialogDescription>
+            <DialogTitle>策略冲突</DialogTitle>
+            <DialogDescription>这些策略已针对此角色配置了规则。</DialogDescription>
           </DialogHeader>
           <ul className={styles.conflicts}>
             {conflicts.map((subject) => (
@@ -302,10 +302,10 @@ export const PolicyTemplateSheet = ({
           </ul>
           <DialogFooter>
             <Button variant="outline" onClick={() => apply(true)}>
-              Skip conflicting
+              跳过冲突项
             </Button>
             <Button variant="destructive" onClick={() => apply(false)}>
-              Overwrite existing
+              覆盖现有项
             </Button>
           </DialogFooter>
         </DialogContent>

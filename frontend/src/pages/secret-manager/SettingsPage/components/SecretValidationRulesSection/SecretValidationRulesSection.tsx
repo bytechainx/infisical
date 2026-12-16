@@ -122,7 +122,7 @@ const ProviderMultiSelect = <T extends string>({
             <Combobox
               id="secret-validation-rule-providers"
               multiple
-              placeholder="Select provider(s)..."
+              placeholder="选择提供商..."
               value={selected}
               onValueChange={(next) => field.onChange(next.map((o) => o.value))}
               options={options}
@@ -238,7 +238,7 @@ const RuleFormContent = ({
       >
         {isEditing && (
           <div className="flex items-center justify-between border-b border-border px-6 py-3">
-            <span className="text-xs text-muted">{isActive ? "Enabled" : "Disabled"}</span>
+            <span className="text-xs text-muted">{isActive ? "已启用" : "已禁用"}</span>
             <Toggle checked={isActive} onCheckedChange={setIsActive} variant="project" />
           </div>
         )}
@@ -248,14 +248,14 @@ const RuleFormContent = ({
           {/* Name & Description */}
           <div className="space-y-4">
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-medium text-muted">Name</label>
+              <label className="text-xs font-medium text-muted">名称</label>
               <Controller
                 control={control}
                 name="name"
                 render={({ field }) => (
                   <Input
                     {...field}
-                    placeholder="e.g. Production key naming"
+                    placeholder="例如 生产环境密钥命名"
                     isError={Boolean(errors.name)}
                     autoComplete="off"
                     name="validation-rule-name"
@@ -264,7 +264,7 @@ const RuleFormContent = ({
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-medium text-muted">Description (optional)</label>
+              <label className="text-xs font-medium text-muted">描述（可选）</label>
               <Controller
                 control={control}
                 name="description"
@@ -272,7 +272,7 @@ const RuleFormContent = ({
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    placeholder="Brief description of this rule"
+                    placeholder="此规则的简短描述"
                   />
                 )}
               />
@@ -281,7 +281,7 @@ const RuleFormContent = ({
 
           {/* Rule Type */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-medium text-muted">Rule Type</label>
+            <label className="text-xs font-medium text-muted">规则类型</label>
             <Controller
               control={control}
               name="enforcement.type"
@@ -317,7 +317,7 @@ const RuleFormContent = ({
           {/* Providers */}
           {watchedRuleType === RuleType.DynamicSecrets && (
             <ProviderMultiSelect<DynamicSecretRuleProvider>
-              label="Dynamic Secret Providers"
+              label="动态密钥提供程序"
               options={DYNAMIC_SECRET_PROVIDER_OPTIONS}
               control={control}
               error={
@@ -329,7 +329,7 @@ const RuleFormContent = ({
           )}
           {watchedRuleType === RuleType.SecretRotations && (
             <ProviderMultiSelect<SecretRotationRuleProvider>
-              label="Rotation Providers"
+              label="轮换提供程序"
               options={SECRET_ROTATION_PROVIDER_OPTIONS}
               control={control}
               error={
@@ -341,10 +341,10 @@ const RuleFormContent = ({
 
           {/* Scope */}
           <div>
-            <h4 className="mb-3 text-sm font-normal text-foreground">Scope</h4>
+            <h4 className="mb-3 text-sm font-normal text-foreground">范围</h4>
             <div className="space-y-4">
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-muted">Environment</label>
+                <label className="text-xs font-medium text-muted">环境</label>
                 <Controller
                   control={control}
                   name="environment"
@@ -354,10 +354,10 @@ const RuleFormContent = ({
                       onValueChange={(val) => onChange(val === "all" ? null : val)}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="All Environments" />
+                        <SelectValue placeholder="所有环境" />
                       </SelectTrigger>
                       <SelectContent position="popper">
-                        <SelectItem value="all">All Environments</SelectItem>
+                        <SelectItem value="all">所有环境</SelectItem>
                         {environments.map((env) => (
                           <SelectItem key={env.slug} value={env.slug}>
                             {env.name}
@@ -371,7 +371,7 @@ const RuleFormContent = ({
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-medium text-muted">
                   <div className="flex items-center gap-2">
-                    <p>Folder Path</p>
+                    <p>文件夹路径</p>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-4 text-muted" />
@@ -401,12 +401,10 @@ const RuleFormContent = ({
           {hasRegexLengthConflict && (
             <Alert variant="warning">
               <TriangleAlertIcon />
-              <AlertTitle>Regex pattern takes precedence over length constraints</AlertTitle>
+              <AlertTitle>正则表达式模式优先于长度约束</AlertTitle>
               <AlertDescription>
                 <p>
-                  When a regex pattern is set, generated values are produced directly from the
-                  pattern and the min/max length constraints are ignored. Define the length
-                  requirement inside the regex pattern itself
+                  设置正则表达式模式后，系统将直接根据该模式生成值，并忽略最小/最大长度限制。请在正则表达式模式内部定义长度要求
                   <br /> (e.g.{" "}
                   <code className="rounded-md bg-surface-hover px-1 py-0.5">{"[A-Z]{12,20}"}</code>
                   ).
@@ -418,11 +416,9 @@ const RuleFormContent = ({
           {showOracleLengthWarning && (
             <Alert variant="warning">
               <TriangleAlertIcon />
-              <AlertTitle>Oracle 12c password length limitation</AlertTitle>
+              <AlertTitle>Oracle 12c 密码长度限制</AlertTitle>
               <AlertDescription>
-                If you are using Oracle 12c or older, passwords are limited to 30 characters. Make
-                sure your length and pattern constraints stay within this limit to avoid rotation
-                failures.
+                如果您使用的是 Oracle 12c 或更早版本，密码长度限制为 30 个字符。请确保长度和格式约束在此限制范围内，以免轮换失败。
               </AlertDescription>
             </Alert>
           )}
@@ -430,13 +426,13 @@ const RuleFormContent = ({
           {/* Constraints */}
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <h4 className="text-sm font-normal text-foreground">Validation Constraints</h4>
+              <h4 className="text-sm font-normal text-foreground">校验约束</h4>
               {availableConstraintOptions.length > 0 && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button type="button" variant="outline" size="xs">
                       <PlusIcon className="size-4" />
-                      Add Constraint
+                      添加约束
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -483,7 +479,7 @@ const RuleFormContent = ({
 
             {fields.length === 0 && (
               <div className="rounded-md border border-dashed border-border py-8 text-center">
-                <p className="text-sm text-muted">No constraints added yet</p>
+                <p className="text-sm text-muted">尚未添加任何约束</p>
                 {(errors.enforcement?.constraints?.root?.message ||
                   errors.enforcement?.constraints?.message) && (
                   <p className="mt-1 text-xs text-danger">
@@ -514,10 +510,10 @@ const RuleFormContent = ({
         {/* Footer */}
         <SheetFooter className="justify-end border-t">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button variant="project" type="submit">
-            {isEditing ? "Save Changes" : "Create Rule"}
+            {isEditing ? "保存更改" : "创建规则"}
           </Button>
         </SheetFooter>
       </form>
@@ -600,7 +596,7 @@ export const SecretValidationRulesSection = () => {
             }
           : generatedConfig)
       });
-      createNotification({ text: "Rule updated", type: "success" });
+      createNotification({ text: "规则已更新", type: "success" });
     } else {
       await createRule.mutateAsync({
         ...scope,
@@ -612,7 +608,7 @@ export const SecretValidationRulesSection = () => {
             }
           : generatedConfig)
       });
-      createNotification({ text: "Rule created", type: "success" });
+      createNotification({ text: "规则已创建", type: "success" });
     }
     handleClose();
   };
@@ -652,10 +648,9 @@ export const SecretValidationRulesSection = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Secret Validation Rules</CardTitle>
+        <CardTitle>密钥验证规则</CardTitle>
         <CardDescription>
-          Define constraints applied to static secret keys and values on write, and to the passwords
-          generated for dynamic secrets and secret rotations.
+          定义在写入静态密钥的键和值时，以及为动态密钥和密钥轮换生成密码时应用的约束条件。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -673,12 +668,12 @@ export const SecretValidationRulesSection = () => {
                       onClick={() => setSheetState({ open: true, mode: "create" })}
                     >
                       <PlusIcon className="size-4" />
-                      Create Rule
+                      创建规则
                     </Button>
                   </span>
                 </TooltipTrigger>
                 <TooltipContent side="top" hidden={isAllowed}>
-                  <p>Access restricted</p>
+                  <p>访问受限</p>
                 </TooltipContent>
               </Tooltip>
             )}
@@ -688,15 +683,15 @@ export const SecretValidationRulesSection = () => {
       <CardContent>
         {isLoading && (
           <div className="flex items-center justify-center py-12">
-            <p className="text-sm text-muted">Loading rules...</p>
+            <p className="text-sm text-muted">正在加载规则...</p>
           </div>
         )}
         {!isLoading && rules.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No validation rules configured</EmptyTitle>
+              <EmptyTitle>未配置任何验证规则</EmptyTitle>
               <EmptyDescription>
-                Create a rule to enforce validation constraints on secret keys and values
+                创建规则以对密钥和值强制执行校验约束
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
@@ -715,12 +710,12 @@ export const SecretValidationRulesSection = () => {
                           onClick={() => setSheetState({ open: true, mode: "create" })}
                         >
                           <PlusIcon className="size-4" />
-                          Create Rule
+                          创建规则
                         </Button>
                       </span>
                     </TooltipTrigger>
                     <TooltipContent side="top" hidden={isAllowed}>
-                      <p>Access restricted</p>
+                      <p>访问受限</p>
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -732,10 +727,10 @@ export const SecretValidationRulesSection = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Scope</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>类型</TableHead>
+                  <TableHead>范围</TableHead>
+                  <TableHead>状态</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -761,20 +756,20 @@ export const SecretValidationRulesSection = () => {
                     <TableCell className="py-3">
                       <div className="flex items-center gap-1.5">
                         <Badge variant="neutral">
-                          {rule.environment?.name ?? "All Environments"}
+                          {rule.environment?.name ?? "所有环境"}
                         </Badge>
                         <Badge variant="neutral">{rule.secretPath}</Badge>
                       </div>
                     </TableCell>
                     <TableCell className="py-3">
                       <Badge variant={rule.isActive ? "success" : "neutral"}>
-                        {rule.isActive ? "Active" : "Inactive"}
+                        {rule.isActive ? "启用" : "未启用"}
                       </Badge>
                     </TableCell>
                     <TableCell variant="action" className="py-3">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton aria-label="Actions" variant="ghost" size="xs">
+                          <IconButton aria-label="操作" variant="ghost" size="xs">
                             <EllipsisVerticalIcon className="size-4" />
                           </IconButton>
                         </DropdownMenuTrigger>
@@ -783,13 +778,13 @@ export const SecretValidationRulesSection = () => {
                             onClick={async () => {
                               if (!(await copyToClipboardOrNotify(rule.id))) return;
                               createNotification({
-                                text: "Rule ID copied to clipboard",
+                                text: "规则 ID 已复制到剪贴板",
                                 type: "success"
                               });
                             }}
                           >
                             <CopyIcon className="mr-2 size-4" />
-                            Copy Rule ID
+                            复制规则 ID
                           </DropdownMenuItem>
                           <ProjectPermissionCan
                             I={ProjectPermissionSecretValidationRuleActions.Edit}
@@ -803,7 +798,7 @@ export const SecretValidationRulesSection = () => {
                                 }
                               >
                                 <PencilIcon className="mr-2 size-4" />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -818,7 +813,7 @@ export const SecretValidationRulesSection = () => {
                                 onClick={() => setDeleteRuleId(rule.id)}
                               >
                                 <TrashIcon className="mr-2 size-4" />
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -838,8 +833,8 @@ export const SecretValidationRulesSection = () => {
         onOpenChange={(open) => {
           if (!open) setDeleteRuleId(null);
         }}
-        title={`Delete "${ruleToDelete?.name ?? "validation rule"}"`}
-        description="Secrets are no longer checked against this rule. This cannot be undone."
+        title={`删除“${ruleToDelete?.name ?? "validation rule"}”`}
+        description="将不再根据此规则检查密钥。此操作无法撤销。"
         confirmKey={ruleToDelete?.name ?? ""}
         isPending={deleteRule.isPending}
         onConfirm={handleDelete}
@@ -848,9 +843,9 @@ export const SecretValidationRulesSection = () => {
       <Sheet open={sheetState.open} onOpenChange={(open) => !open && handleClose()}>
         <SheetContent className="flex h-full flex-col gap-y-0 overflow-y-auto sm:max-w-lg">
           <SheetHeader className="border-b">
-            <SheetTitle>{isEditing ? "Edit Rule" : "Create Rule"}</SheetTitle>
+            <SheetTitle>{isEditing ? "编辑规则" : "创建规则"}</SheetTitle>
             <SheetDescription>
-              {isEditing ? "Modify this validation rule" : "Define a new secret validation rule"}
+              {isEditing ? "修改此验证规则" : "定义新的密钥校验规则"}
             </SheetDescription>
           </SheetHeader>
           {sheetState.open && (

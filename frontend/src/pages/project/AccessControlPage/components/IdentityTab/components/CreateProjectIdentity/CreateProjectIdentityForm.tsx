@@ -250,21 +250,17 @@ const ProjectIdentityFormContent = ({
 
       if (authAttachFailed) {
         createNotification({
-          text: "Machine identity created, but attaching Universal Auth failed. Add an auth method from the identity page.",
+          text: "机器身份已创建，但附加 Universal Auth 失败。请从身份页面添加认证方式。",
           type: "error"
         });
       } else if (grantFailed) {
         createNotification({
-          text: `Machine identity ${
-            data.mode === CreateProjectIdentityMode.Assign ? "added" : "created"
-          }, but applying the policy grant failed. You can add it from the identity page.`,
+          text: `机器身份已${data.mode === CreateProjectIdentityMode.Assign ? "added" : "created"}，但应用策略授权失败。您可以从身份页面添加。`,
           type: "error"
         });
       } else {
         createNotification({
-          text: `Successfully ${
-            data.mode === CreateProjectIdentityMode.Assign ? "added" : "created"
-          } machine identity`,
+          text: `已成功 ${data.mode === CreateProjectIdentityMode.Assign ? "added" : "created"} 机器身份`,
           type: "success"
         });
       }
@@ -315,10 +311,10 @@ const ProjectIdentityFormContent = ({
                     }
                   }}
                 >
-                  <TabsList aria-label="Identity assignment mode" className="w-full">
-                    <TabsTrigger value={CreateProjectIdentityMode.Create}>Create New</TabsTrigger>
+                  <TabsList aria-label="身份分配模式" className="w-full">
+                    <TabsTrigger value={CreateProjectIdentityMode.Create}>新建</TabsTrigger>
                     <TabsTrigger value={CreateProjectIdentityMode.Assign}>
-                      Assign Existing
+                      分配已有
                     </TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -326,8 +322,8 @@ const ProjectIdentityFormContent = ({
             />
             <p className="text-sm text-muted">
               {mode === CreateProjectIdentityMode.Assign
-                ? "Reuse an organization machine identity, which can be added to several projects."
-                : `Create a dedicated machine identity managed at the ${productLabel} level.`}
+                ? "复用组织机器身份，可将其添加到多个项目中。"
+                : `创建一个在 ${productLabel} 级别管理的专用机器身份。`}
             </p>
           </div>
 
@@ -337,12 +333,12 @@ const ProjectIdentityFormContent = ({
               name="name"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel>Name</FieldLabel>
+                  <FieldLabel>名称</FieldLabel>
                   <FieldContent>
                     <Input
                       {...field}
                       autoFocus
-                      placeholder="Machine 1"
+                      placeholder="机器 1"
                       isError={Boolean(error)}
                       autoComplete="off"
                       name="project-identity-name"
@@ -358,13 +354,13 @@ const ProjectIdentityFormContent = ({
               name="identity"
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel>Machine Identity</FieldLabel>
+                  <FieldLabel>机器身份</FieldLabel>
                   <FieldContent>
                     <Combobox
                       value={value || null}
                       isClearable={false}
                       onValueChange={onChange}
-                      placeholder="Select machine identity..."
+                      placeholder="选择机器身份..."
                       searchAriaLabel="Search machine identities"
                       options={assignableIdentities}
                       getOptionValue={(option) => option.id}
@@ -383,14 +379,14 @@ const ProjectIdentityFormContent = ({
             name="role"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Role</FieldLabel>
+                <FieldLabel>角色</FieldLabel>
                 <FieldContent>
                   <Combobox
                     value={value}
                     isClearable={false}
                     onValueChange={onChange}
                     options={roles}
-                    placeholder="Select role..."
+                    placeholder="选择角色..."
                     searchAriaLabel="Search roles"
                     getOptionValue={(option) => option.slug}
                     getOptionKeywords={(option) => [option.slug]}
@@ -407,7 +403,7 @@ const ProjectIdentityFormContent = ({
           {canGrantPrivileges && (
             <Field>
               <FieldLabel>
-                Additional Privileges <span className="text-muted">(optional)</span>
+                额外权限 <span className="text-muted">（可选）</span>
               </FieldLabel>
               <FieldContent>
                 <PolicyTemplateSelect projectType={projectType} />
@@ -417,7 +413,7 @@ const ProjectIdentityFormContent = ({
         </div>
         <SheetFooter className="justify-end border-t">
           <Button type="button" variant="outline" onClick={onClose} isDisabled={isSubmitting}>
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -425,7 +421,7 @@ const ProjectIdentityFormContent = ({
             isPending={isSubmitting}
             isDisabled={isSubmitting}
           >
-            {mode === CreateProjectIdentityMode.Assign ? "Add" : "Create"}
+            {mode === CreateProjectIdentityMode.Assign ? "添加" : "创建"}
           </Button>
         </SheetFooter>
       </form>

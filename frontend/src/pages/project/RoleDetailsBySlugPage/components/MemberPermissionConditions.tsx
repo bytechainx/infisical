@@ -49,26 +49,26 @@ export const MemberPermissionConditions = ({ position = 0, isDisabled }: Props) 
       selectOptions={[
         {
           value: "userEmail",
-          label: "User Email",
-          description: "The email address of the target user"
+          label: "用户邮箱",
+          description: "目标用户的电子邮件地址"
         },
         {
           value: "assignableRole",
-          label: "Assignable Roles",
+          label: "可分配角色",
           description:
-            "The roles that the actor is allowed to assign to the target users. (e.g., admin, member, viewer)"
+            "允许操作者分配给目标用户的角色。（例如：admin、member、viewer）"
         },
         {
           value: "assignableSubject",
-          label: "Assignable Subjects",
+          label: "可分配的主体",
           description:
-            "The permission subjects that the actor is allowed to grant in additional privileges to the target users. (e.g., secrets, environments, members)"
+            "允许操作者在额外特权中授予目标用户的权限主体。（例如：secrets、environments、members）"
         },
         {
           value: "assignableAction",
-          label: "Assignable Actions",
+          label: "可分配的操作",
           description:
-            "The specific actions that the actor is allowed to grant in additional privileges to the target users. (e.g., secrets:describeSecret, environments:edit)"
+            "允许操作者在额外特权中授予目标用户的具体操作。（例如：secrets:describeSecret、environments:edit）"
         }
       ]}
       selectedActions={selectedActions}

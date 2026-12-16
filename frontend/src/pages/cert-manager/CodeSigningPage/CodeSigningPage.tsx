@@ -15,13 +15,13 @@ export const CodeSigningPage = () => {
 
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Code Signing" />
+      <PageTitle title="代码签名" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
           icon={PenTool}
-          title="Code Signing"
-          description="Sign release artifacts and binaries with managed signing certificates."
+          title="代码签名"
+          description="使用托管签名证书对发布制品和二进制文件进行签名。"
         />
         <SignersTable projectId={currentProject.id} onCreateSigner={() => setIsCreateOpen(true)} />
       </div>

@@ -14,13 +14,13 @@ export const NewUiSection = () => {
   return (
     <Card className="gap-0 overflow-hidden p-0">
       <CardHeader className="p-6">
-        <CardTitle className="font-alliance">New UI</CardTitle>
+        <CardTitle className="font-alliance">新版 UI</CardTitle>
         <CardDescription>
-          Applies to this browser. Switch back anytime from the account menu.
+          仅应用于当前浏览器。您可以随时从账户菜单中切换回来。
         </CardDescription>
         <CardAction>
           <Button variant="outline" size="sm" onClick={switchToNewUi}>
-            Switch to new UI
+            切换至新版界面
           </Button>
         </CardAction>
       </CardHeader>

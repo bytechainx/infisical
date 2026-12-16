@@ -86,13 +86,13 @@ export const SecretSyncConnectionField = ({ onChange: callback }: Props) => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              {connectionName} Connection
+              {connectionName} 连接
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  App Connections can be created from the Organization Settings page.
+                  可在组织设置页面创建应用连接。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -123,7 +123,7 @@ export const SecretSyncConnectionField = ({ onChange: callback }: Props) => {
                 isLoading={isPending}
                 isError={Boolean(error)}
                 options={connectionOptions}
-                placeholder="Select connection..."
+                placeholder="选择连接..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 renderOption={(option) => (
@@ -142,7 +142,7 @@ export const SecretSyncConnectionField = ({ onChange: callback }: Props) => {
       {!isPending && !allowedConnections.length && !canCreateConnection && (
         <p className="mt-2 flex items-center gap-1.5 text-xs text-warning">
           <Info className="size-3.5" />
-          You do not have access to any {appName} Connections. Contact an admin to create one.
+          您无权访问任何 {appName} 连接。请联系管理员创建。
         </p>
       )}
       <AddAppConnectionModal

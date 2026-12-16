@@ -5,7 +5,7 @@ import { ProjectMemberDetail } from "../../access/project/member-detail";
 
 export const MemberDetailsByIDPage = () => (
   <AccessFrame>
-    <PageTitle title="User" />
+    <PageTitle title="用户" />
     <ProjectMemberDetail />
   </AccessFrame>
 );

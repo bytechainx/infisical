@@ -85,13 +85,13 @@ const actorName = (actor: Actor) => {
 const logColumns = (onOpen: (log: AuditLog) => void): DataTableColumn<AuditLog>[] => [
   {
     id: "time",
-    header: "Time",
+    header: "时间",
     width: 200,
     render: (log) => <Meta>{formatDateTime(log.createdAt)}</Meta>
   },
   {
     id: "event",
-    header: "Event",
+    header: "事件",
     primary: true,
     grow: true,
     text: (log) => eventToNameMap[log.event.type] ?? log.event.type,
@@ -103,14 +103,14 @@ const logColumns = (onOpen: (log: AuditLog) => void): DataTableColumn<AuditLog>[
   },
   {
     id: "actor",
-    header: "Actor",
+    header: "参与者",
     width: 220,
     text: (log) => actorName(log.actor),
     render: (log) => <MiddleTruncate text={actorName(log.actor)} />
   },
   {
     id: "source",
-    header: "Source",
+    header: "来源",
     width: 160,
     dropFirst: true,
     render: (log) => userAgentTypeToNameMap[log.userAgentType] ?? log.userAgentType
@@ -139,14 +139,14 @@ const LogsCard = ({ sync }: { sync: TPkiSync }) => {
   );
   if (plan && !plan.auditLogs)
     return (
-      <Card variant="framed" title="Sync logs">
+      <Card variant="framed" title="同步日志">
         <EmptyState
           size="sm"
           icon="lock"
-          title="Upgrade your plan to view sync logs"
+          title="升级您的方案以查看同步日志"
           actions={
             <Button variant="outline" asChild>
-              <a href={orgHref(organization.id, "/billing")}>View plans</a>
+              <a href={orgHref(organization.id, "/billing")}>查看方案</a>
             </Button>
           }
         />
@@ -155,9 +155,9 @@ const LogsCard = ({ sync }: { sync: TPkiSync }) => {
   const rows = logs.error ? [] : (logs.data?.pages ?? []).flat();
   const canLoadMore = logs.hasNextPage && logs.data?.pages.at(-1)?.length === LOG_PAGE_SIZE;
   return (
-    <Card variant="framed" title="Sync logs" footerPlacement="frame">
+    <Card variant="framed" title="同步日志" footerPlacement="frame">
       <DataTable
-        label="Sync logs"
+        label="同步日志"
         persistentStatus={
           rows.length > 0
             ? `${rows.length.toLocaleString("en-US")}${canLoadMore ? "+" : ""} events in the last ${days} days`
@@ -180,15 +180,15 @@ const LogsCard = ({ sync }: { sync: TPkiSync }) => {
               size="sm"
               media="bare"
               icon="alert-c"
-              title="Couldn't load sync logs"
+              title="无法加载同步日志"
               actions={
                 <Button variant="outline" onClick={() => logs.refetch()}>
-                  Try again
+                  重试
                 </Button>
               }
             />
           ) : (
-            <EmptyState size="sm" media="bare" icon="history" title="No sync events yet" />
+            <EmptyState size="sm" media="bare" icon="history" title="暂无同步事件" />
           )
         }
       />
@@ -244,9 +244,9 @@ const SyncDetails = ({
     const passed = result.status === PkiSyncStatus.Succeeded;
     toast({
       tone: passed ? "ok" : "bad",
-      title: passed ? "Health check passed" : "Health check failed",
+      title: passed ? "健康检查通过" : "健康检查失败",
       description:
-        result.output || result.failureDetail || result.message || "The host reported no output."
+        result.output || result.failureDetail || result.message || "主机未返回输出。"
     });
   };
 
@@ -291,12 +291,12 @@ const SyncDetails = ({
                 disabledReason={permissions.canTriggerSync ? undefined : RESTRICTED}
                 onClick={() => actions.triggerSync(sync)}
               >
-                Trigger sync
+                触发同步
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button layout="trigger" variant="outline" icon="more">
-                    More
+                    更多
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -309,7 +309,7 @@ const SyncDetails = ({
                       onSelect={runCheck}
                     >
                       <Icon icon={StethoscopeIcon} />
-                      Run health check
+                      运行健康检查
                     </DropdownMenuItem>
                   )}
                   <PkiSyncMenuItems
@@ -329,7 +329,7 @@ const SyncDetails = ({
           aside={
             <Card
               variant="framed"
-              title="Details"
+              title="详情"
               action={editButton("details", "Edit sync details")}
             >
               <DataList variant="props" density="compact" items={details} />
@@ -339,7 +339,7 @@ const SyncDetails = ({
             <>
               <Card
                 variant="framed"
-                title="Destination"
+                title="目标"
                 action={editButton("destination", "Edit destination")}
               >
                 <DataList variant="props" density="compact" items={destinationItems} />
@@ -347,7 +347,7 @@ const SyncDetails = ({
               {hasFieldMappings(sync.destination) && mappingItems.length > 0 && (
                 <Card
                   variant="framed"
-                  title="Field mappings"
+                  title="字段映射"
                   action={editButton("mappings", "Edit field mappings")}
                 >
                   <DataList variant="props" density="compact" items={mappingItems} />
@@ -355,7 +355,7 @@ const SyncDetails = ({
               )}
               <Card
                 variant="framed"
-                title="Sync options"
+                title="同步选项"
                 action={editButton("options", "Edit sync options")}
               >
                 <DataList variant="props" density="compact" items={pkiSyncOptionItems(sync)} />
@@ -406,21 +406,21 @@ const SyncLoader = ({ orgId, projectId }: { orgId: string; projectId: string }) 
   if (isPending && !error)
     return (
       <>
-        <PageTitle title="Certificate sync" />
-        <Loader size="page" label="Loading certificate sync" />
+        <PageTitle title="证书同步" />
+        <Loader size="page" label="正在加载证书同步" />
       </>
     );
   if (!sync)
     return (
       <>
-        <PageTitle title="Certificate sync" />
+        <PageTitle title="证书同步" />
         <EmptyState
           icon="alert-c"
-          title="Couldn't load this certificate sync"
-          description="It may have been deleted, or you may not have access to it."
+          title="无法加载此证书同步"
+          description="它可能已被删除，或你没有访问权限。"
           actions={
             <Button variant="outline" onClick={() => go(backHref)}>
-              Back to {fromApplication ?? "certificate syncs"}
+              返回 {fromApplication ?? "证书同步"}
             </Button>
           }
         />
@@ -447,14 +447,14 @@ export const PkiSyncDetailsByIDPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Certificate sync" />
-        <Loader size="page" label="Loading certificate sync" />
+        <PageTitle title="证书同步" />
+        <Loader size="page" label="正在加载证书同步" />
       </>
     );
   if (!projectId)
     return (
       <>
-        <PageTitle title="Certificate sync" />
+        <PageTitle title="证书同步" />
         <CertManagerNotSetUp orgId={orgId} />
       </>
     );

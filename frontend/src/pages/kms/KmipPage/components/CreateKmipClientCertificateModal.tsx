@@ -44,12 +44,12 @@ enum RequestMethod {
 }
 
 const baseSchema = z.object({
-  ttl: z.string().min(1, "TTL is required")
+  ttl: z.string().min(1, "TTL 为必填项")
 });
 
 const csrSchema = baseSchema.extend({
   requestMethod: z.literal(RequestMethod.CSR),
-  csr: z.string().min(1, "CSR is required")
+  csr: z.string().min(1, "必须填写 CSR")
 });
 
 const managedSchema = baseSchema.extend({
@@ -110,7 +110,7 @@ const KmipClientCertificateForm = ({
       });
 
       createNotification({
-        text: `Successfully ${payload.requestMethod === RequestMethod.CSR ? "signed" : "generated"} KMIP client certificate`,
+        text: `已成功 ${payload.requestMethod === RequestMethod.CSR ? "signed" : "generated"} KMIP 客户端证书`,
         type: "success"
       });
 
@@ -118,7 +118,7 @@ const KmipClientCertificateForm = ({
       onComplete();
     } catch (error) {
       createNotification({
-        text: `Failed to create certificate: ${(error as Error)?.message || "Unknown error"}`,
+        text: `创建证书失败：${(error as Error)?.message || "Unknown error"}`,
         type: "error"
       });
     }
@@ -127,7 +127,7 @@ const KmipClientCertificateForm = ({
   const handleCopyToClipboard = async (text: string, label: string) => {
     if (!(await copyToClipboardOrNotify(text))) return;
     createNotification({
-      text: `${label} copied to clipboard`,
+      text: `已将 ${label} 复制到剪贴板`,
       type: "success"
     });
   };
@@ -141,22 +141,20 @@ const KmipClientCertificateForm = ({
           render={({ field: { onChange, value } }) => (
             <Field>
               <div className="flex items-center gap-2">
-                <FieldLabel htmlFor="kmip-cert-method">Request Method</FieldLabel>
+                <FieldLabel htmlFor="kmip-cert-method">请求方法</FieldLabel>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button type="button" aria-label="About request methods">
+                    <button type="button" aria-label="关于请求方法">
                       <CircleHelpIcon className="size-3.5" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent>
                     <div className="max-w-72 space-y-2">
                       <p>
-                        <strong>Managed:</strong> Infisical generates and manages the private key
-                        for you.
+                        <strong>托管：</strong> Infisical 会为您生成并管理私钥。
                       </p>
                       <p>
-                        <strong>CSR:</strong> Provide your own Certificate Signing Request. Use this
-                        when your device (e.g., Dell iDRAC) generates its own private key.
+                        <strong>CSR：</strong> 提供您自己的证书签名请求。当您的设备（例如 Dell iDRAC）自行生成私钥时使用此选项。
                       </p>
                     </div>
                   </TooltipContent>
@@ -167,9 +165,9 @@ const KmipClientCertificateForm = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={RequestMethod.MANAGED}>Managed</SelectItem>
+                  <SelectItem value={RequestMethod.MANAGED}>已管理</SelectItem>
                   <SelectItem value={RequestMethod.CSR}>
-                    Certificate Signing Request (CSR)
+                    证书签名请求 (CSR)
                   </SelectItem>
                 </SelectContent>
               </Select>
@@ -207,7 +205,7 @@ const KmipClientCertificateForm = ({
             defaultValue={CertKeyAlgorithm.RSA_2048}
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="kmip-cert-algorithm">Key Algorithm</FieldLabel>
+                <FieldLabel htmlFor="kmip-cert-algorithm">密钥算法</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger
                     id="kmip-cert-algorithm"
@@ -227,7 +225,7 @@ const KmipClientCertificateForm = ({
                   </SelectContent>
                 </Select>
                 <FieldDescription>
-                  This defines the key algorithm used to sign the client certificate.
+                  此处定义用于签名客户端证书的密钥算法。
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -243,7 +241,7 @@ const KmipClientCertificateForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="kmip-cert-csr">
-                    Certificate Signing Request (CSR){" "}
+                    证书签名请求 (CSR){" "}
                     <span aria-hidden className="text-danger">
                       *
                     </span>
@@ -271,23 +269,21 @@ const KmipClientCertificateForm = ({
               <div className="rounded-md border border-border bg-container p-4">
                 <div className="mb-3 flex items-center gap-2 text-sm font-medium text-foreground">
                   <InfoIcon className="size-4" />
-                  Certificate Subject Values
+                  证书主体值
                 </div>
                 <p className="mb-3 text-xs text-label">
-                  The signed certificate will use these fixed values for CN and OU. If your device
-                  requires you to specify subject values when generating the CSR, use the values
-                  below.
+                  签名证书将使用以下固定的 CN 和 OU 值。如果您的设备在生成 CSR 时要求指定主题值，请使用以下值。
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 rounded bg-card px-3 py-2">
                     <div>
-                      <div className="text-xs text-muted">CN (Common Name) = KMIP Client ID</div>
+                      <div className="text-xs text-muted">CN（通用名称）= KMIP 客户端 ID</div>
                       <div className="font-mono text-sm break-all text-foreground">
                         {kmipClient.id}
                       </div>
                     </div>
                     <IconButton
-                      aria-label="Copy Client ID"
+                      aria-label="复制客户端 ID"
                       variant="ghost"
                       size="sm"
                       type="button"
@@ -299,14 +295,14 @@ const KmipClientCertificateForm = ({
                   <div className="flex items-center justify-between gap-2 rounded bg-card px-3 py-2">
                     <div>
                       <div className="text-xs text-muted">
-                        OU (Organizational Unit) = Project ID
+                        OU（组织单位）= 项目 ID
                       </div>
                       <div className="font-mono text-sm break-all text-foreground">
                         {kmipClient.projectId}
                       </div>
                     </div>
                     <IconButton
-                      aria-label="Copy Project ID"
+                      aria-label="复制项目 ID"
                       variant="ghost"
                       size="sm"
                       type="button"
@@ -317,8 +313,7 @@ const KmipClientCertificateForm = ({
                   </div>
                 </div>
                 <p className="mt-3 text-xs text-muted">
-                  Note: Any O (Organization), L (Locality), ST (State), or C (Country) values in
-                  your CSR will be included in the certificate.
+                  注意：您 CSR 中的任何 O（组织）、L（城市/地区）、ST（省/州）或 C（国家/地区）值都将包含在证书中。
                 </p>
               </div>
             )}
@@ -328,11 +323,11 @@ const KmipClientCertificateForm = ({
       <SheetFooter className="justify-end border-t">
         <SheetClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </SheetClose>
         <Button variant="project" type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
-          {requestMethod === RequestMethod.CSR ? "Sign Certificate" : "Generate Certificate"}
+          {requestMethod === RequestMethod.CSR ? "签发证书" : "生成证书"}
         </Button>
       </SheetFooter>
     </form>
@@ -359,9 +354,9 @@ export const CreateKmipClientCertificateModal = ({
         }}
       >
         <SheetHeader>
-          <SheetTitle>KMIP Client Certificate</SheetTitle>
+          <SheetTitle>KMIP 客户端证书</SheetTitle>
           <SheetDescription>
-            Generate a private key or sign a certificate signing request for this client.
+            为此客户端生成私钥或签名证书签名请求。
           </SheetDescription>
         </SheetHeader>
         {isOpen && (

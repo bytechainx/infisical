@@ -61,7 +61,7 @@ export const AssignCertificateToApplicationModal = ({ isOpen, onClose, certifica
     if (!selectedApplication) return;
     try {
       await assign.mutateAsync({ certificateId, applicationId: selectedApplication.id });
-      createNotification({ type: "success", text: "Certificate assigned to Application" });
+      createNotification({ type: "success", text: "证书已分配至应用" });
       onClose();
     } catch (err) {
       const detail = err instanceof Error ? err.message : "Failed to assign certificate.";
@@ -73,15 +73,14 @@ export const AssignCertificateToApplicationModal = ({ isOpen, onClose, certifica
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Assign Certificate to Application</DialogTitle>
+          <DialogTitle>将证书分配给应用</DialogTitle>
           <DialogDescription>
-            This is a one-way operation, once assigned, the certificate cannot be moved to a
-            different Application.
+            这是一个单向操作，一旦分配，证书便无法移动至其他应用。
           </DialogDescription>
         </DialogHeader>
 
         <Field>
-          <FieldLabel>Application</FieldLabel>
+          <FieldLabel>应用</FieldLabel>
           <FieldContent>
             <Popover open={popoverOpen} onOpenChange={setPopoverOpen} modal>
               <PopoverTrigger asChild>
@@ -93,7 +92,7 @@ export const AssignCertificateToApplicationModal = ({ isOpen, onClose, certifica
                   className="w-full justify-between font-normal"
                 >
                   <span className={selectedApplication ? "" : "text-muted"}>
-                    {selectedApplication ? selectedApplication.name : "Select an application"}
+                    {selectedApplication ? selectedApplication.name : "选择应用"}
                   </span>
                   <ChevronsUpDown className="size-4 shrink-0 opacity-50" />
                 </Button>
@@ -101,14 +100,14 @@ export const AssignCertificateToApplicationModal = ({ isOpen, onClose, certifica
               <PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-0">
                 <Command shouldFilter={false}>
                   <CommandInput
-                    aria-label="Search applications"
-                    placeholder="Search applications..."
+                    aria-label="搜索应用"
+                    placeholder="搜索应用..."
                     value={search}
                     onValueChange={setSearch}
                   />
                   <CommandList>
                     <CommandEmpty>
-                      {isPending ? "Loading applications..." : "No applications found."}
+                      {isPending ? "正在加载应用..." : "未找到应用。"}
                     </CommandEmpty>
                     <CommandGroup>
                       {applications.map((app) => (
@@ -139,7 +138,7 @@ export const AssignCertificateToApplicationModal = ({ isOpen, onClose, certifica
 
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -148,7 +147,7 @@ export const AssignCertificateToApplicationModal = ({ isOpen, onClose, certifica
             isDisabled={!selectedApplication || assign.isPending}
             onClick={handleSubmit}
           >
-            Assign
+            分配
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -101,25 +101,25 @@ const RotationAccountPicker = ({
       </PopoverTrigger>
       <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
         <Command>
-          <CommandInput aria-label="Search accounts" placeholder="Search accounts..." />
+          <CommandInput aria-label="搜索账户" placeholder="搜索账户..." />
           <CommandList>
             {isPending ? (
               <div className="p-2">
                 <Skeleton className="h-8 w-full" />
               </div>
             ) : (
-              <CommandEmpty>No eligible accounts</CommandEmpty>
+              <CommandEmpty>无符合条件的账户</CommandEmpty>
             )}
             <CommandGroup>
               <CommandItem value="none" onSelect={() => handleSelect(null)}>
-                None (not configured)
+                无（未配置）
                 <Check className={`ml-auto size-4 ${value ? "opacity-0" : "opacity-100"}`} />
               </CommandItem>
             </CommandGroup>
             {candidates.map((group) => (
               <CommandGroup
                 key={group.folderId ?? "none"}
-                heading={group.folderName ?? "Ungrouped"}
+                heading={group.folderName ?? "未分组"}
               >
                 {group.accounts.map((candidate) => (
                   <CommandItem
@@ -130,7 +130,7 @@ const RotationAccountPicker = ({
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate font-medium">
                         {candidate.name}
-                        {candidate.id === accountId ? " (this account)" : ""}
+                        {candidate.id === accountId ? "（当前账户）" : ""}
                       </span>
                       <span className="truncate text-xs text-muted">{candidate.host}</span>
                     </div>
@@ -174,7 +174,7 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
   const onSubmit = async (data: RotationForm) => {
     try {
       await updateRotation.mutateAsync({ accountId, rotationAccountId: data.rotationAccountId });
-      createNotification({ type: "success", text: "Rotation account updated" });
+      createNotification({ type: "success", text: "轮换账户已更新" });
       reset(data);
     } catch {
       // A failed update returns a 4xx that the global request handler surfaces as a toast
@@ -184,7 +184,7 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
   const onRotateNow = async () => {
     try {
       await rotateNow.mutateAsync({ accountId });
-      createNotification({ type: "success", text: "Credential rotated" });
+      createNotification({ type: "success", text: "凭据已轮换" });
     } catch {
       // A failed rotation returns a 4xx that the global request handler surfaces as a toast
     }
@@ -207,24 +207,24 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
       <div className="rounded-lg border border-border bg-container p-4">
         <div className="mb-2 flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-normal text-foreground">Rotation</h3>
+            <h3 className="text-sm font-normal text-foreground">轮换</h3>
             <p className="text-xs text-muted">
-              How and when this account&apos;s password is rotated.
+              此账户密码的轮换方式与时间。
             </p>
           </div>
           <span
             className={`text-xs font-medium ${rotation.enabled ? "text-success" : "text-muted"}`}
           >
-            {rotation.enabled ? "● Automatic" : "○ On demand"}
+            {rotation.enabled ? "● 自动" : "○ 按需"}
           </span>
         </div>
 
-        <DetailRow label="Schedule">
+        <DetailRow label="定时计划">
           <span className="text-sm text-muted">
-            {rotation.enabled ? formatRotationInterval(rotation.intervalSeconds) : "On demand only"}
+            {rotation.enabled ? formatRotationInterval(rotation.intervalSeconds) : "仅按需"}
           </span>
         </DetailRow>
-        <DetailRow label="Password format">
+        <DetailRow label="密码格式">
           {passwordFormatBadges(rotation.passwordRequirements).length > 0 ? (
             <div className="flex flex-wrap items-center gap-1">
               {passwordFormatBadges(rotation.passwordRequirements).map((b) => (
@@ -234,12 +234,12 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
               ))}
             </div>
           ) : (
-            <span className="text-sm text-muted">Default</span>
+            <span className="text-sm text-muted">默认</span>
           )}
         </DetailRow>
-        <DetailRow label="Last rotated">
+        <DetailRow label="上次轮换">
           <span className="text-sm text-muted">
-            {rotation.lastRotatedAt ? formatDetailDate(rotation.lastRotatedAt) : "Never"}
+            {rotation.lastRotatedAt ? formatDetailDate(rotation.lastRotatedAt) : "从不"}
           </span>
         </DetailRow>
         <Button
@@ -250,12 +250,12 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
           isPending={rotateNow.isPending}
           onClick={onRotateNow}
         >
-          Rotate now
+          立即轮换
         </Button>
 
         {hasFailure && (
           <Alert variant="danger" className="mt-4">
-            <AlertTitle>Last rotation failed</AlertTitle>
+            <AlertTitle>上次轮换失败</AlertTitle>
             <AlertDescription className="whitespace-pre-line">
               {rotation.lastRotationError}
             </AlertDescription>
@@ -265,18 +265,15 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
 
       {rotation.sharedIdentity.length > 0 && (
         <Alert variant="warning">
-          <AlertTitle>Shared identity</AlertTitle>
+          <AlertTitle>共享身份</AlertTitle>
           <AlertDescription>
-            Rotating this account changes a credential that these other accounts also store. They
-            won&apos;t be updated automatically and will need their credentials refreshed:
+            轮换此账户会更改以下其他账户同时存储的凭据。这些账户不会自动更新，需要刷新其凭据：
             <ul className="mt-1.5 list-disc pl-4">
               {rotation.sharedIdentity.map((ref) => (
                 <li key={ref.id}>
                   <span className="font-medium text-foreground">{ref.name}</span>
                   {ref.discoverySources.length > 0 &&
-                    ` (credential for discovery source${
-                      ref.discoverySources.length > 1 ? "s" : ""
-                    } ${ref.discoverySources.join(", ")})`}
+                    `（发现源${ref.discoverySources.length > 1 ? "s" : ""} ${ref.discoverySources.join(", ")} 的凭据）`}
                 </li>
               ))}
             </ul>
@@ -285,9 +282,9 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
       )}
 
       <div className="rounded-lg border border-border bg-container p-4">
-        <h3 className="text-sm font-normal text-foreground">Rotation account</h3>
+        <h3 className="text-sm font-normal text-foreground">轮换账户</h3>
         <p className="mb-3 text-xs text-muted">
-          The privileged account used to rotate this password.
+          用于轮换此密码的特权账户。
         </p>
         <Controller
           control={control}
@@ -303,8 +300,7 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
           )}
         />
         <p className="mt-2 text-xs text-muted">
-          Select this account to have it rotate its own password. If set to None, the account will
-          not rotate.
+          选择此账户以使其轮换自身密码。若设为 None，该账户将不会执行轮换。
         </p>
       </div>
 
@@ -312,10 +308,9 @@ export const RotationTab = ({ accountId, supportsDependencies, onDirtyChange }: 
 
       {!rotation.isReady && (
         <Alert variant="warning">
-          <AlertTitle>Not rotating yet</AlertTitle>
+          <AlertTitle>尚未轮换</AlertTitle>
           <AlertDescription>
-            This account won&apos;t rotate until a rotation account is set. Choose one above, or
-            select this account to rotate its own password.
+            在设置轮换账户之前，此账户不会进行轮换。请在上方选择一个轮换账户，或选择此账户以轮换其自身密码。
           </AlertDescription>
         </Alert>
       )}

@@ -48,7 +48,7 @@ export const ProductRoleBadge = ({ role }: { role: string }) => (
 export const PendingInvitationBadge = () => (
   <Badge reason="Access begins once they accept their organization invitation." tone="info">
     <Icon icon={MailIcon} />
-    Pending invitation
+    待接受邀请
   </Badge>
 );
 
@@ -61,8 +61,8 @@ export const ProductRoleField = ({
   onChange: (role: string) => void;
   idPrefix: string;
 }) => (
-  <Field label="Product role" group>
-    <RadioGroup value={value} onValueChange={onChange} aria-label="Product role">
+  <Field label="产品角色" group>
+    <RadioGroup value={value} onValueChange={onChange} aria-label="产品角色">
       {AGENT_VAULT_PRODUCT_ROLE_OPTIONS.map((role) => (
         <RadioGroupItem
           key={role.value}
@@ -109,7 +109,7 @@ export const useMemberList = <T extends AgentVaultMemberType>(projectId: string,
     pagination:
       !list.isPending && totalCount > 0 ? (
         <Pagination
-          label="Pages"
+          label="页面"
           variant="compact"
           page={page}
           total={totalCount}
@@ -157,8 +157,8 @@ export const ChangeRoleDialog = ({
       if (members.length) saved(`${name} is now ${role === "admin" ? "an admin" : "a member"}`);
       else
         toast({
-          title: "Role not changed",
-          description: `${name} may have been removed from this project or already has that role.`
+          title: "角色未更改",
+          description: `${name} 可能已从此项目中移除，或已拥有该角色。`
         });
       onOpenChange(false);
     } catch (error) {
@@ -172,7 +172,7 @@ export const ChangeRoleDialog = ({
     <Dialog open={Boolean(member)} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{`Change role for ${member ? memberDisplayName(member) : ""}`}</DialogTitle>
+          <DialogTitle>{`更改 ${member ? memberDisplayName(member) : ""} 的角色`}</DialogTitle>
         </DialogHeader>
         <form
           id="change-product-role"
@@ -185,7 +185,7 @@ export const ChangeRoleDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -194,7 +194,7 @@ export const ChangeRoleDialog = ({
             loading={pending}
             disabledReason={member && role === member.role ? "Already the current role" : undefined}
           >
-            Save
+            保存
           </Button>
         </DialogFooter>
       </DialogContent>

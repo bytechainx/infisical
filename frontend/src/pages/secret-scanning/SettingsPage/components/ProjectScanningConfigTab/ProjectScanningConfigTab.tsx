@@ -21,8 +21,8 @@ export const ProjectScanningConfigTab = () => {
   if (!subscription.secretScanning) {
     return (
       <AccessRestrictedNotice
-        title="Secret Scanning Not Available"
-        description="Your current plan doesn't include Secret Scanning. Contact Infisical support or reach out on Slack to enable it."
+        title="密钥扫描不可用"
+        description="您当前的方案不包含密钥扫描功能。请联系 Infisical 支持团队或在 Slack 上联系我们以启用该功能。"
       />
     );
   }
@@ -39,7 +39,7 @@ export const ProjectScanningConfigTab = () => {
     return (
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>Could not find Secret Scanning configuration</EmptyTitle>
+          <EmptyTitle>未找到密钥扫描配置</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );

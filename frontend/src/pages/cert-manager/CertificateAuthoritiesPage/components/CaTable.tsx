@@ -73,7 +73,7 @@ export const CaTable = ({ handlePopUpOpen }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No existing internal certificate authorities</EmptyTitle>
+          <EmptyTitle>暂无现有内部证书颁发机构</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -83,10 +83,10 @@ export const CaTable = ({ handlePopUpOpen }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Valid Until</TableHead>
+          <TableHead>名称</TableHead>
+          <TableHead>状态</TableHead>
+          <TableHead>类型</TableHead>
+          <TableHead>有效期至</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -131,7 +131,7 @@ export const CaTable = ({ handlePopUpOpen }: Props) => {
               <TableCell className="text-right" data-row-interactive>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <IconButton variant="ghost" size="xs" aria-label="CA actions">
+                    <IconButton variant="ghost" size="xs" aria-label="CA 操作">
                       <MoreHorizontalIcon />
                     </IconButton>
                   </DropdownMenuTrigger>
@@ -154,7 +154,7 @@ export const CaTable = ({ handlePopUpOpen }: Props) => {
                             }}
                           >
                             <ScrollTextIcon />
-                            Install CA Certificate
+                            安装 CA 证书
                           </DropdownMenuItem>
                         )}
                       </ProjectPermissionCan>
@@ -177,7 +177,7 @@ export const CaTable = ({ handlePopUpOpen }: Props) => {
                             }}
                           >
                             <ScrollTextIcon />
-                            View Certificate
+                            查看证书
                           </DropdownMenuItem>
                         )}
                       </ProjectPermissionCan>
@@ -227,7 +227,7 @@ export const CaTable = ({ handlePopUpOpen }: Props) => {
                           }}
                         >
                           <Trash2Icon />
-                          Delete CA
+                          删除 CA
                         </DeleteCaMenuItem>
                       )}
                     </ProjectPermissionCan>

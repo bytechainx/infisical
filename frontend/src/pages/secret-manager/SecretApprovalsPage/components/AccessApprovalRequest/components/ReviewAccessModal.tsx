@@ -362,7 +362,7 @@ export const ReviewAccessRequestModal = ({
       return;
     }
     createNotification({
-      text: `Request sent to ${delegatedApprovalName} again`,
+      text: `已再次向 ${delegatedApprovalName} 发送请求`,
       type: "success"
     });
     onOpenChange(false);
@@ -381,7 +381,7 @@ export const ReviewAccessRequestModal = ({
       return;
     }
     createNotification({
-      text: "Request cancelled",
+      text: "请求已取消",
       type: "success"
     });
     onOpenChange(false);
@@ -391,8 +391,8 @@ export const ReviewAccessRequestModal = ({
     async (status: "approved" | "rejected") => {
       if (bypassApproval && bypassReason.length < 10) {
         createNotification({
-          title: "Failed to bypass approval",
-          text: "Reason must be 10 characters or longer",
+          title: "绕过审批失败",
+          text: "原因长度必须不少于 10 个字符",
           type: "error"
         });
         return;
@@ -408,8 +408,8 @@ export const ReviewAccessRequestModal = ({
         });
 
         createNotification({
-          title: `Request ${status}`,
-          text: `The request has been ${status}`,
+          title: `请求 ${status}`,
+          text: `该请求已 ${status}`,
           type: status === "approved" ? "success" : "info"
         });
       } catch {
@@ -431,8 +431,8 @@ export const ReviewAccessRequestModal = ({
         projectSlug
       });
       createNotification({
-        title: "Access revoked",
-        text: "The access has been successfully revoked",
+        title: "访问权限已撤销",
+        text: "访问权限已成功吊销",
         type: "success"
       });
     } catch {
@@ -641,21 +641,21 @@ export const ReviewAccessRequestModal = ({
       return (
         <Badge variant="danger">
           <BanIcon />
-          Rejected
+          已拒绝
         </Badge>
       );
     if (approver.hasApproved)
       return (
         <Badge variant="success">
           <CheckIcon />
-          Approved
+          已批准
         </Badge>
       );
     if (approverSequence?.currentSequence === approver.sequence && !hasExpired)
       return (
         <Badge variant="warning">
           <HourglassIcon />
-          Pending
+          待处理
         </Badge>
       );
     return null;
@@ -666,20 +666,20 @@ export const ReviewAccessRequestModal = ({
       return (
         <Badge variant="success">
           <CheckIcon />
-          Approved
+          已批准
         </Badge>
       );
     if (status === ApprovalStatus.REJECTED)
       return (
         <Badge variant="danger">
           <BanIcon />
-          Rejected
+          已拒绝
         </Badge>
       );
     return (
       <Badge variant="warning">
         <HourglassIcon />
-        Pending
+        待处理
       </Badge>
     );
   };
@@ -693,7 +693,7 @@ export const ReviewAccessRequestModal = ({
           <button
             type="button"
             className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`View reviewer progress for approval step ${approver.sequence ?? 1}`}
+            aria-label={`查看审批步骤 ${approver.sequence ?? 1} 的审核进度`}
           >
             {badge}
           </button>
@@ -701,9 +701,9 @@ export const ReviewAccessRequestModal = ({
         <PopoverContent
           align="end"
           className="max-h-64 thin-scrollbar w-72 overflow-y-auto px-3 py-2.5"
-          aria-label={`Reviewer progress for approval step ${approver.sequence ?? 1}`}
+          aria-label={`审批步骤 ${approver.sequence ?? 1} 的审核进度`}
         >
-          <div className="mb-2 text-sm font-medium text-foreground">Reviewer Progress</div>
+          <div className="mb-2 text-sm font-medium text-foreground">审核人进度</div>
           <ul className="flex flex-col divide-y divide-border">
             {approver.reviewers.map((reviewer, index) => {
               const reviewerName =
@@ -747,7 +747,7 @@ export const ReviewAccessRequestModal = ({
             return (
               <span className="flex items-center gap-1.5 font-medium text-warning" key={el.id}>
                 <UserIcon className="size-3.5 shrink-0" />
-                You
+                您
               </span>
             );
           }
@@ -773,12 +773,11 @@ export const ReviewAccessRequestModal = ({
                       <TooltipTrigger asChild>
                         <Badge variant="neutral">
                           <BanIcon />
-                          Inactive
+                          未启用
                         </Badge>
                       </TooltipTrigger>
                       <TooltipContent>
-                        This user has been deactivated and no longer has an active organization
-                        membership.
+                        该用户已被停用，不再拥有有效的组织成员身份。
                       </TooltipContent>
                     </Tooltip>
                   </span>
@@ -801,10 +800,10 @@ export const ReviewAccessRequestModal = ({
                   <TooltipTrigger asChild>
                     <Badge variant="neutral">
                       <BanIcon />
-                      Removed
+                      已移除
                     </Badge>
                   </TooltipTrigger>
-                  <TooltipContent>This user has been removed from the project.</TooltipContent>
+                  <TooltipContent>此用户已从项目中移除。</TooltipContent>
                 </Tooltip>
               </span>
             );
@@ -823,12 +822,11 @@ export const ReviewAccessRequestModal = ({
                 <TooltipTrigger asChild>
                   <Badge variant="neutral">
                     <BanIcon />
-                    Inactive
+                    未启用
                   </Badge>
                 </TooltipTrigger>
                 <TooltipContent>
-                  This user has been deactivated and no longer has an active organization
-                  membership.
+                  该用户已被停用，不再拥有有效的组织成员身份。
                 </TooltipContent>
               </Tooltip>
             </span>
@@ -852,11 +850,11 @@ export const ReviewAccessRequestModal = ({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <SheetHeader className="border-b">
-            <SheetTitle>Review Request</SheetTitle>
+            <SheetTitle>审核请求</SheetTitle>
             <SheetDescription>
               {isDelegatedRequest
-                ? "Review the details of this access request."
-                : "Review the request and approve or deny access."}
+                ? "查看此访问请求的详情。"
+                : "审核请求并批准或拒绝访问。"}
             </SheetDescription>
           </SheetHeader>
           <div className="flex min-h-0 thin-scrollbar flex-1 flex-col gap-4 overflow-y-auto p-4">
@@ -869,7 +867,7 @@ export const ReviewAccessRequestModal = ({
                 )}
                 {hasApproved && request.bypassReason && (
                   <AlertDescription className="mt-2 break-words">
-                    <span className="font-medium text-warning">Reason:</span> {request.bypassReason}
+                    <span className="font-medium text-warning">原因：</span> {request.bypassReason}
                   </AlertDescription>
                 )}
               </Alert>
@@ -881,9 +879,9 @@ export const ReviewAccessRequestModal = ({
                   {requesterDisplay ? (
                     <span className="font-medium text-foreground">{requesterDisplay}</span>
                   ) : (
-                    "A user"
+                    "用户"
                   )}{" "}
-                  requested access to the following resource:
+                  请求访问以下资源：
                 </p>
               </div>
               <div
@@ -893,11 +891,11 @@ export const ReviewAccessRequestModal = ({
                 )}
               >
                 <Detail className={shouldCollapseDetails ? undefined : "min-w-36 flex-[1_1_0]"}>
-                  <DetailLabel>Environment</DetailLabel>
+                  <DetailLabel>环境</DetailLabel>
                   <DetailValue className="break-words">{accessDetails.env}</DetailValue>
                 </Detail>
                 <Detail className={shouldCollapseDetails ? undefined : "min-w-36 flex-[1_1_0]"}>
-                  <DetailLabel>Policy</DetailLabel>
+                  <DetailLabel>策略</DetailLabel>
                   <DetailValue className="break-words">
                     {request.policy.name}{" "}
                     <code className="font-mono text-xs text-muted">
@@ -906,7 +904,7 @@ export const ReviewAccessRequestModal = ({
                   </DetailValue>
                 </Detail>
                 <Detail className={shouldCollapseDetails ? undefined : "min-w-36 flex-[1_1_0]"}>
-                  <DetailLabel>Access Duration</DetailLabel>
+                  <DetailLabel>访问时长</DetailLabel>
                   <DetailValue>
                     <div className="flex min-w-0 items-center gap-1">
                       {getAccessDurationLabel(
@@ -918,7 +916,7 @@ export const ReviewAccessRequestModal = ({
                 </Detail>
                 {request.note && (
                   <Detail className="w-full flex-none">
-                    <DetailLabel>Justification</DetailLabel>
+                    <DetailLabel>理由</DetailLabel>
                     <DetailValue>{request.note}</DetailValue>
                   </Detail>
                 )}
@@ -926,10 +924,10 @@ export const ReviewAccessRequestModal = ({
                   request.status === ApprovalStatus.PENDING &&
                   new Date(request.expiresAt) > new Date() && (
                     <Detail className={shouldCollapseDetails ? undefined : "min-w-36 flex-[1_1_0]"}>
-                      <DetailLabel>Request Expires</DetailLabel>
+                      <DetailLabel>请求过期时间</DetailLabel>
                       <DetailValue>
                         <span>
-                          In{" "}
+                          在{" "}
                           {ms(new Date(request.expiresAt).getTime() - Date.now(), {
                             long: true
                           })}
@@ -942,11 +940,11 @@ export const ReviewAccessRequestModal = ({
 
             <section className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-normal text-foreground">Requested Scope</h3>
+                <h3 className="text-sm font-normal text-foreground">请求的范围</h3>
                 {isEntireScope && (
                   <Badge variant="warning">
                     <TriangleAlertIcon />
-                    Entire Scope
+                    整个范围
                   </Badge>
                 )}
               </div>
@@ -954,8 +952,8 @@ export const ReviewAccessRequestModal = ({
                 <Alert variant="warning">
                   <FolderTreeIcon />
                   <AlertDescription>
-                    <code className="font-mono">{ENTIRE_SCOPE_PATH}</code> grants every folder in{" "}
-                    {accessDetails.env}, including folders created later.
+                    <code className="font-mono">{ENTIRE_SCOPE_PATH}</code> 授予以下位置的所有文件夹：{" "}
+                    {accessDetails.env}，包括之后创建的文件夹。
                   </AlertDescription>
                 </Alert>
               )}
@@ -966,13 +964,13 @@ export const ReviewAccessRequestModal = ({
             </section>
 
             <section className="flex flex-col gap-3">
-              <h3 className="text-sm font-normal text-foreground">Requested Permissions</h3>
+              <h3 className="text-sm font-normal text-foreground">请求的权限</h3>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Resource</TableHead>
-                    <TableHead>Permissions</TableHead>
-                    <TableHead>Conditions</TableHead>
+                    <TableHead>资源</TableHead>
+                    <TableHead>权限</TableHead>
+                    <TableHead>条件</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -985,7 +983,7 @@ export const ReviewAccessRequestModal = ({
                             {group.inverted && (
                               <Badge variant="danger">
                                 <BanIcon />
-                                Deny
+                                拒绝
                               </Badge>
                             )}
                           </div>
@@ -1009,12 +1007,12 @@ export const ReviewAccessRequestModal = ({
                                 >
                                   <FilterIcon className="size-3.5 shrink-0" />
                                   {group.conditions.length}{" "}
-                                  {group.conditions.length === 1 ? "condition" : "conditions"}
+                                  {group.conditions.length === 1 ? "条件" : "条件"}
                                 </button>
                               </HoverCardTrigger>
                               <HoverCardContent align="end" className="w-auto max-w-xs">
                                 <div className="mb-1.5 text-xs font-medium text-foreground">
-                                  Conditions
+                                  条件
                                 </div>
                                 <div className="flex flex-col gap-1">
                                   {group.conditions.map((condition, idx) => (
@@ -1033,7 +1031,7 @@ export const ReviewAccessRequestModal = ({
                               </HoverCardContent>
                             </HoverCard>
                           ) : (
-                            <span className="text-xs text-muted">None</span>
+                            <span className="text-xs text-muted">无</span>
                           )}
                         </TableCell>
                       </TableRow>
@@ -1041,7 +1039,7 @@ export const ReviewAccessRequestModal = ({
                   ) : (
                     <TableRow>
                       <TableCell colSpan={3} className="text-muted">
-                        No permissions specified
+                        未指定权限
                       </TableCell>
                     </TableRow>
                   )}
@@ -1053,20 +1051,20 @@ export const ReviewAccessRequestModal = ({
               <>
                 {isDelegatedPending && (
                   <section className="flex flex-col gap-3">
-                    <h3 className="text-sm font-normal text-foreground">Approval</h3>
+                    <h3 className="text-sm font-normal text-foreground">审批</h3>
                     <Alert variant="info">
                       <InfoIcon />
-                      <AlertTitle>This request is reviewed in {delegatedApprovalName}.</AlertTitle>
+                      <AlertTitle>此请求将在以下位置进行审批： {delegatedApprovalName}.</AlertTitle>
                       <AlertDescription>
-                        It cannot be approved here. Infisical grants access once{" "}
-                        {delegatedApprovalName} approves it.
+                        此处无法审批。Infisical 将在{" "}
+                        {delegatedApprovalName} 批准。
                       </AlertDescription>
                     </Alert>
                   </section>
                 )}
                 {delegatedStatusMessage && (
                   <section className="flex flex-col gap-3">
-                    <h3 className="text-sm font-normal text-foreground">Status</h3>
+                    <h3 className="text-sm font-normal text-foreground">状态</h3>
                     <Item variant="outline">
                       <ItemContent>
                         <span className="text-sm text-foreground">
@@ -1074,7 +1072,7 @@ export const ReviewAccessRequestModal = ({
                         </span>
                         {request.delegatedApproval?.provider?.recordNumber && (
                           <span className="flex items-center gap-1 text-xs text-muted">
-                            {delegatedApprovalName} request{" "}
+                            {delegatedApprovalName} 请求{" "}
                             <span className="font-mono text-foreground">
                               {request.delegatedApproval.provider.recordNumber}
                             </span>
@@ -1095,7 +1093,7 @@ export const ReviewAccessRequestModal = ({
                       </ItemContent>
                       <ItemActions>
                         <span className="text-xs whitespace-nowrap text-muted">
-                          Requested {format(new Date(request.createdAt), "MMM d, yyyy h:mm aa")}
+                          已请求 {format(new Date(request.createdAt), "MMM d, yyyy h:mm aa")}
                         </span>
                         {canRetryDispatch && (
                           <Button
@@ -1106,7 +1104,7 @@ export const ReviewAccessRequestModal = ({
                             onClick={handleRetryDispatch}
                           >
                             <RefreshCwIcon />
-                            Retry
+                            重试
                           </Button>
                         )}
                       </ItemActions>
@@ -1116,7 +1114,7 @@ export const ReviewAccessRequestModal = ({
               </>
             ) : (
               <section className="flex flex-col gap-3">
-                <h3 className="text-sm font-normal text-foreground">Approvers</h3>
+                <h3 className="text-sm font-normal text-foreground">审批人</h3>
                 {approvers.length === 1 ? (
                   <ItemGroup className="gap-0 rounded-lg border border-border bg-container">
                     <Item className="flex-nowrap items-start rounded-none border-0">
@@ -1126,8 +1124,8 @@ export const ReviewAccessRequestModal = ({
                       <ItemActions className="shrink-0">
                         {renderReviewerProgress(approvers[0], getStatusBadge(approvers[0]))}
                         <span className="text-xs whitespace-nowrap text-muted">
-                          {approvers[0].approvals ?? 1} approval
-                          {(approvers[0].approvals ?? 1) === 1 ? "" : "s"} required
+                          {approvers[0].approvals ?? 1} 审批
+                          {(approvers[0].approvals ?? 1) === 1 ? "" : "s"} 必填
                         </span>
                       </ItemActions>
                     </Item>
@@ -1149,7 +1147,7 @@ export const ReviewAccessRequestModal = ({
                             )}
                           >
                             <ItemMedia>
-                              <Badge variant="neutral">Step {index + 1}</Badge>
+                              <Badge variant="neutral">步骤 {index + 1}</Badge>
                             </ItemMedia>
                             <ItemContent className="min-w-0 gap-1.5">
                               {renderApproverMembers(approver)}
@@ -1157,8 +1155,8 @@ export const ReviewAccessRequestModal = ({
                             <ItemActions className="shrink-0">
                               {renderReviewerProgress(approver, badge)}
                               <span className="text-xs whitespace-nowrap text-muted">
-                                {approver.approvals ?? 1} approval
-                                {(approver.approvals ?? 1) === 1 ? "" : "s"} required
+                                {approver.approvals ?? 1} 审批
+                                {(approver.approvals ?? 1) === 1 ? "" : "s"} 必填
                               </span>
                             </ItemActions>
                           </Item>
@@ -1183,26 +1181,25 @@ export const ReviewAccessRequestModal = ({
                         variant="warning"
                       />
                       <Label htmlFor="byPassApproval" className="text-xs font-normal text-warning">
-                        Approve without waiting for requirements to be met (bypass policy
-                        protection)
+                        无需等待条件满足即批准（绕过策略保护）
                       </Label>
                     </div>
                     {bypassApproval && (
                       <Field className="mt-2">
                         <FieldLabel htmlFor="bypassReason">
-                          Reason for bypass
+                          绕过原因
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <TriangleAlertIcon className="text-warning" />
                             </TooltipTrigger>
-                            <TooltipContent>Enter a reason for bypassing the policy</TooltipContent>
+                            <TooltipContent>输入绕过该策略的原因</TooltipContent>
                           </Tooltip>
                         </FieldLabel>
                         <TextArea
                           id="bypassReason"
                           value={bypassReason}
                           onChange={(e) => setBypassReason(e.currentTarget.value)}
-                          placeholder="Enter reason for bypass (min 10 chars)"
+                          placeholder="请输入绕过原因（至少 10 个字符）"
                         />
                       </Field>
                     )}
@@ -1217,7 +1214,7 @@ export const ReviewAccessRequestModal = ({
                     variant="danger"
                   >
                     <BanIcon />
-                    Reject Request
+                    拒绝请求
                   </Button>
                   <Button
                     isPending={isLoading === "approved"}
@@ -1234,7 +1231,7 @@ export const ReviewAccessRequestModal = ({
                     variant={!request.isApprover && isSoftEnforcement ? "danger" : "project"}
                   >
                     <CheckIcon />
-                    Approve Request
+                    批准请求
                   </Button>
                 </div>
               </>
@@ -1249,7 +1246,7 @@ export const ReviewAccessRequestModal = ({
                   variant="danger"
                 >
                   <BanIcon />
-                  Cancel Request
+                  取消请求
                 </Button>
               </div>
             )}
@@ -1261,7 +1258,7 @@ export const ReviewAccessRequestModal = ({
                   size="sm"
                   variant="danger"
                 >
-                  Revoke Access
+                  撤销访问
                 </Button>
               </div>
             )}
@@ -1277,32 +1274,31 @@ export const ReviewAccessRequestModal = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revoke access?</AlertDialogTitle>
+            <AlertDialogTitle>吊销访问权限？</AlertDialogTitle>
             <AlertDialogDescription>
-              This will immediately remove the privilege granted by this access request. This action
-              cannot be undone.
+              这将立即移除此访问请求授予的权限。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="flex flex-col gap-2">
             <Label htmlFor="revoke-confirm">
-              Type <span className="font-semibold text-foreground">confirm</span> to revoke
+              类型 <span className="font-semibold text-foreground">确认</span> 以吊销
             </Label>
             <Input
               id="revoke-confirm"
               value={revokeConfirmText}
               onChange={(e) => setRevokeConfirmText(e.target.value)}
-              placeholder="confirm"
+              placeholder="确认"
             />
           </div>
           <AlertDialogFooter>
-            <AlertDialogCancel onClick={() => setRevokeConfirmText("")}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel onClick={() => setRevokeConfirmText("")}>取消</AlertDialogCancel>
             <Button
               variant="danger"
               isPending={isLoading === "revoked"}
               isDisabled={revokeConfirmText !== "confirm" || isLoading === "revoked"}
               onClick={handleRevoke}
             >
-              Revoke Access
+              撤销访问
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

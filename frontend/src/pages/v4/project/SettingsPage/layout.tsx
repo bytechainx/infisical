@@ -29,7 +29,7 @@ export const ProjectSettingsLayout = ({
   const active = visible.find((tab) => tab.key === selectedTab) ?? visible[0];
   return (
     <TooltipProvider>
-      <PageTitle title={visible.length > 1 ? `${active.name} - Settings` : "Settings"} />
+      <PageTitle title={visible.length > 1 ? `${active.name} - 设置` : "设置"} />
       <Stack gap={24}>
         <PageHeader title={active.name} description={active.description} actions={actions} />
         {active.Body ? (
@@ -37,9 +37,9 @@ export const ProjectSettingsLayout = ({
         ) : (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>This settings tab isn&apos;t in v4 yet</EmptyTitle>
+              <EmptyTitle>此设置标签页尚未迁移至 v4</EmptyTitle>
               <EmptyDescription>
-                <a href={generalHref}>Go to General</a>
+                <a href={generalHref}>前往常规设置</a>
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

@@ -58,7 +58,7 @@ export const useCertificateHoldingSyncs = ({
 const columns: DataTableColumn<TPkiSync>[] = [
   {
     id: "name",
-    header: "Certificate sync",
+    header: "证书同步",
     primary: true,
     grow: true,
     minWidth: 120,
@@ -68,7 +68,7 @@ const columns: DataTableColumn<TPkiSync>[] = [
   },
   {
     id: "destination",
-    header: "Destination",
+    header: "目标",
     width: 130,
     wrap: true,
     text: (sync) => destinationNameOf(sync.destination),
@@ -76,7 +76,7 @@ const columns: DataTableColumn<TPkiSync>[] = [
   },
   {
     id: "removal",
-    header: "Removal",
+    header: "移除",
     width: 100,
     text: (sync) => (isRemovedFromSyncDestination(sync) ? "On" : "Off"),
     render: (sync) => (isRemovedFromSyncDestination(sync) ? "On" : "Off")
@@ -86,11 +86,11 @@ const columns: DataTableColumn<TPkiSync>[] = [
 export const CertificateSyncImpact = ({ holdingSyncs }: { holdingSyncs: TPkiSync[] }) =>
   holdingSyncs.length ? (
     <Stack gap={12}>
-      <Alert tone="warn" title="The following certificate syncs will be affected by this change">
-        Where removal is on, the sync deletes this certificate from its destination.
+      <Alert tone="warn" title="以下证书同步将受此更改影响">
+        开启移除选项后，同步会将此证书从其目标位置删除。
       </Alert>
       <DataTable
-        label="Affected certificate syncs"
+        label="受影响的证书同步"
         rows={holdingSyncs}
         columns={columns}
         getRowId={(sync) => sync.id}

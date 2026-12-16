@@ -13,7 +13,7 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ discoverySourceId: undefined })]
   },
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Discovery" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "发现" }]
   }),
   component: PamDiscoveryPage
 });

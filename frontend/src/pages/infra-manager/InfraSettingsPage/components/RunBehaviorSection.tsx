@@ -23,16 +23,16 @@ export const RunBehaviorSection = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Run Behavior</CardTitle>
+        <CardTitle>运行行为</CardTitle>
         <CardDescription>
-          What happens when a run&apos;s plan finishes, however the run was started.
+          无论运行是如何触发的，其执行计划完成后的后续操作。
         </CardDescription>
       </CardHeader>
       <CardContent>
         <ToggleRow
           id="infra-auto-apply"
-          label="Auto-Apply"
-          description="Apply a successful plan without waiting for someone to confirm it. Pull request plans are never applied, and destroy runs always wait."
+          label="自动应用"
+          description="计划成功后立即应用，无需等待人工确认。Pull Request 计划永远不会自动应用，销毁运行也始终会等待确认。"
           isChecked={autoApply}
           onChange={setAutoApply}
         />
@@ -49,7 +49,7 @@ export const RunBehaviorSection = () => {
             )
           }
         >
-          Save
+          保存
         </Button>
       </CardFooter>
     </Card>

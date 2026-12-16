@@ -19,9 +19,9 @@ export const plural = (count: number, one: string, many: string) =>
 export const ROLE_MENU_WIDTH = 480;
 
 export const APP_ROLES = [
-  { value: "admin", label: "Admin", description: "Manage members, profiles and policies" },
-  { value: "operator", label: "Operator", description: "Issue certificates and submit requests" },
-  { value: "auditor", label: "Auditor", description: "View certificates and activity" }
+  { value: "admin", label: "管理员", description: "管理成员、配置文件和策略" },
+  { value: "operator", label: "运算符", description: "签发证书并提交请求" },
+  { value: "auditor", label: "审计员", description: "查看证书与活动" }
 ];
 
 const PKI_DOCS = "https://infisical.com/docs/documentation/platform/pki/applications";

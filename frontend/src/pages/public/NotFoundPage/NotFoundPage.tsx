@@ -23,18 +23,17 @@ export const NotFoundPage = () => {
     <ErrorPageFrame
       pageTitle="Page Not Found"
       badgeIcon={<CompassIcon />}
-      badgeText="404 · Not Found"
+      badgeText="404 · 未找到"
       heading={
         <>
-          Some things stay hidden on purpose.
+          有些内容是刻意隐藏的。
           <br />
-          <span className="text-2xl">This page isn&rsquo;t one of them.</span>
+          <span className="text-2xl">此页面不在其中。</span>
         </>
       }
       description={
         <>
-          We couldn&rsquo;t find the page you&rsquo;re looking for. It may have moved, or the link
-          may be broken.
+          找不到您要访问的页面。该页面可能已移动，或链接已失效。
         </>
       }
       actions={
@@ -42,19 +41,19 @@ export const NotFoundPage = () => {
           <Button variant="project" asChild>
             <Link to="/">
               <HouseIcon />
-              Back to Home
+              返回首页
             </Link>
           </Button>
           <Button variant="outline" onClick={() => window.history.back()}>
             <ArrowLeftIcon />
-            Go Back
+            返回
           </Button>
         </>
       }
       statusRows={[
         {
           icon: <MapPinOffIcon />,
-          label: "This page",
+          label: "此页面",
           state: "Not found",
           tone: "warning"
         }

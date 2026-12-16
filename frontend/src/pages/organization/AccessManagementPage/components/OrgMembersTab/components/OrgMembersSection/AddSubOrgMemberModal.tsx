@@ -32,7 +32,7 @@ const addMemberFormSchema = projectAssignmentSchema.extend({
         email: z.string().trim()
       })
     )
-    .min(1, "Select at least one user"),
+    .min(1, "至少选择一个用户"),
   organizationRole: z.object({
     name: z.string(),
     slug: z.string(),
@@ -143,8 +143,8 @@ export const AddSubOrgMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
       onOpenChange={(isOpen) =>
         isOpen ? handlePopUpToggle("addMemberToSubOrg", true) : handleClose()
       }
-      title="Add member from your organization"
-      description="Add existing users from your root organization to this sub-organization."
+      title="从您的组织添加成员"
+      description="将根组织中的现有用户添加到此子组织。"
     >
       <FormProvider {...methods}>
         <MemberFormSheetForm
@@ -158,12 +158,12 @@ export const AddSubOrgMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
             name="users"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="add-sub-org-member-users">Emails</FieldLabel>
+                <FieldLabel htmlFor="add-sub-org-member-users">邮箱</FieldLabel>
                 <Combobox<{ username: string }>
                   id="add-sub-org-member-users"
                   multiple
-                  placeholder="Add one or more users..."
-                  searchPlaceholder="Search users..."
+                  placeholder="添加一个或多个用户..."
+                  searchPlaceholder="搜索用户..."
                   searchAriaLabel="Search organization users"
                   clearAriaLabel="Clear all users"
                   isLoading={isMembersPending}
@@ -173,7 +173,7 @@ export const AddSubOrgMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                   getOptionValue={(option) => option.username}
                   getOptionLabel={(option) => option.username}
                   isError={Boolean(error)}
-                  emptyMessage="All root organization users are already in this sub-organization"
+                  emptyMessage="所有根组织用户均已在此子组织中"
                   modal
                 />
                 <FieldError>{error?.message}</FieldError>

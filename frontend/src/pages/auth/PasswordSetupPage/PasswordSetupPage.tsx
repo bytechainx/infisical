@@ -39,10 +39,10 @@ const createSchema = (passwordPolicy: TPasswordPolicy) =>
   z
     .object({
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password")
+      confirmPassword: z.string().min(1, "请确认你的密码")
     })
     .refine(({ confirmPassword, password }) => confirmPassword === password, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -79,8 +79,8 @@ export const PasswordSetupPage = () => {
       setIsRedirecting(true);
       createNotification({
         type: "success",
-        title: "Password successfully set",
-        text: "Redirecting to login..."
+        title: "密码设置成功",
+        text: "正在重定向至登录..."
       });
 
       setTimeout(() => {
@@ -104,12 +104,12 @@ export const PasswordSetupPage = () => {
 
   return (
     <AuthPageLayout variant="focused">
-      <PageTitle title="Set Password" />
+      <PageTitle title="设置密码" />
       <form className="w-full" onSubmit={handleSubmit(handleSetPassword)}>
         <AuthPagePanel>
           <CardHeader className="mb-6 gap-2">
-            <CardTitle>Set Password</CardTitle>
-            <CardDescription>Make sure to store your password somewhere safe.</CardDescription>
+            <CardTitle>设置密码</CardTitle>
+            <CardDescription>请务必将您的密码妥善保存在安全的地方。</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <PasswordField
@@ -126,7 +126,7 @@ export const PasswordSetupPage = () => {
               contentClassName={isPasswordValidated ? "overflow-visible" : undefined}
             >
               <Field data-invalid={showDangerState && Boolean(errors.confirmPassword)}>
-                <FieldLabel htmlFor="password-setup-confirm-password">Confirm Password</FieldLabel>
+                <FieldLabel htmlFor="password-setup-confirm-password">确认密码</FieldLabel>
                 <InputGroup variant="outlined">
                   <InputGroupInput
                     {...register("confirmPassword")}
@@ -141,8 +141,8 @@ export const PasswordSetupPage = () => {
                       onClick={() => setShowConfirmPassword((current) => !current)}
                       aria-label={
                         showConfirmPassword
-                          ? "Hide password confirmation"
-                          : "Show password confirmation"
+                          ? "隐藏密码确认"
+                          : "显示确认密码"
                       }
                     >
                       {showConfirmPassword ? <EyeOff /> : <Eye />}
@@ -157,7 +157,7 @@ export const PasswordSetupPage = () => {
                       <X className="mt-0.5 size-3.5 shrink-0 text-danger" />
                     )}
                     <span className={doPasswordsMatch ? "text-muted" : "text-danger"}>
-                      {doPasswordsMatch ? "Passwords match" : "Passwords do not match"}
+                      {doPasswordsMatch ? "密码匹配" : "密码不匹配"}
                     </span>
                   </div>
                 </AnimatedCollapse>
@@ -174,7 +174,7 @@ export const PasswordSetupPage = () => {
               isFullWidth
               isPending={isLoading}
             >
-              Submit
+              提交
             </Button>
           </CardContent>
         </AuthPagePanel>

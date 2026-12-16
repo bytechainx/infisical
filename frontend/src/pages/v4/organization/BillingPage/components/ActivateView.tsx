@@ -273,7 +273,7 @@ export const ActivateView = ({
 
   return (
     <SheetSections
-      header={<ProductSheetHeader prod={prod} title={`Activate ${prod.name}`} />}
+      header={<ProductSheetHeader prod={prod} title={`激活 ${prod.name}`} />}
       footer={
         <SheetFooter>
           <Inline justify="between">
@@ -287,7 +287,7 @@ export const ActivateView = ({
                   : undefined
               }
             >
-              Back to plans
+              返回套餐列表
             </Button>
             <Button
               onClick={trialFlow ? onStartTrial : handleActivate}
@@ -310,29 +310,29 @@ export const ActivateView = ({
             <Field
               group
               wide
-              label="Billing cadence"
+              label="计费周期"
               description={
                 cadence === "monthly"
-                  ? "Pay for what you provision each month. No commitment, scale up or down freely."
-                  : "Pre-buy units for the year at the annual rate. Usage above your commitment is billed monthly on-demand."
+                  ? "按每月实际配置用量付费。无需承诺，随时自由扩展或缩减。"
+                  : "按年费率预购全年额度。超出承诺用量的部分将按月按需计费。"
               }
             >
               <div className="grid grid-cols-2 gap-3">
                 <Tile
                   selected={cadence === "monthly"}
-                  title="Monthly"
-                  description="Usage-based"
+                  title="每月"
+                  description="按用量计费"
                   onClick={() => setCadence("monthly")}
                 />
                 <Tile
                   selected={cadence === "annual"}
                   title={
                     <Inline gap={8}>
-                      Yearly
-                      {savingsPct && <Badge tone="ok">Save ~{savingsPct}%</Badge>}
+                      按年
+                      {savingsPct && <Badge tone="ok">保存 ~{savingsPct}%</Badge>}
                     </Inline>
                   }
-                  description="Commit & save"
+                  description="提交并保存"
                   onClick={() => setCadence("annual")}
                 />
               </div>
@@ -345,7 +345,7 @@ export const ActivateView = ({
                 key={dim.key}
                 variant="outline"
                 title={dim.label}
-                description={`${fmtMoney(dim.annual / 12, 2)} / ${dim.noun} / month, billed annually`}
+                description={`${fmtMoney(dim.annual / 12, 2)} / ${dim.noun} / 月，按年计费`}
                 actions={
                   <Stepper
                     label={dim.label}
@@ -369,7 +369,7 @@ export const ActivateView = ({
                 <div className="flex flex-col items-end">
                   <span className="font-medium tabular-nums">{planPrice}</span>
                   {cadence === "annual" && planPrice !== "Usage-based" && (
-                    <SmallText muted>billed annually</SmallText>
+                    <SmallText muted>按年计费</SmallText>
                   )}
                 </div>
               }
@@ -395,13 +395,13 @@ export const ActivateView = ({
           <CostSummary
             rows={[
               {
-                label: trialFlow ? "Due today" : "Charged today",
+                label: trialFlow ? "今日到期" : "今日扣费",
                 note: chargedNote,
                 value: dueLabel,
                 isCalculating: !trialFlow && isCalculating
               },
               {
-                label: cadence === "annual" ? "New yearly total" : "New monthly total",
+                label: cadence === "annual" ? "新年度总计" : "新月度总计",
                 note: recurringNote,
                 value: recurringLabel,
                 isCalculating

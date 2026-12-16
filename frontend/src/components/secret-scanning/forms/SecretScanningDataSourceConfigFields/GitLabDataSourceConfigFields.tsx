@@ -73,7 +73,7 @@ export const GitLabDataSourceConnectionFields = () => {
       />
       {scope === GitLabDataSourceScope.Project ? (
         <Field data-disabled>
-          <FieldLabel htmlFor="secret-scanning-gitlab-project">Project</FieldLabel>
+          <FieldLabel htmlFor="secret-scanning-gitlab-project">项目</FieldLabel>
           <FieldContent>
             <Input
               id="secret-scanning-gitlab-project"
@@ -83,7 +83,7 @@ export const GitLabDataSourceConnectionFields = () => {
               disabled
             />
             <FieldDescription id="secret-scanning-gitlab-project-help">
-              Project scope is no longer offered for new data sources. Cannot be updated.
+              新建数据源不再提供项目作用域，因此无法更新。
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -97,7 +97,7 @@ export const GitLabDataSourceConnectionFields = () => {
                 id="secret-scanning-gitlab-group-label"
                 htmlFor="secret-scanning-gitlab-group"
               >
-                Group (Optional)
+                用户组（可选）
               </FieldLabel>
               <FieldContent>
                 <Combobox<TGitLabGroup>
@@ -112,7 +112,7 @@ export const GitLabDataSourceConnectionFields = () => {
                   onInputValueChange={setGroupSearch}
                   shouldFilter={false}
                   options={groupOptions}
-                  placeholder="All accessible projects"
+                  placeholder="所有可访问的项目"
                   searchAriaLabel="Search groups"
                   clearAriaLabel="Clear group"
                   getOptionLabel={(option) => option.fullPath}
@@ -124,8 +124,8 @@ export const GitLabDataSourceConnectionFields = () => {
                 />
                 <FieldDescription id="secret-scanning-gitlab-group-help">
                   {isUpdate
-                    ? "Cannot be updated."
-                    : "Leave empty to cover every project the connection can read, including your own. Select a group to discover projects added to it later."}
+                    ? "无法更新。"
+                    : "留空以涵盖此连接可读取的所有项目（包括您自己的项目）。选择用户组以自动发现之后添加到该组的项目。"}
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>

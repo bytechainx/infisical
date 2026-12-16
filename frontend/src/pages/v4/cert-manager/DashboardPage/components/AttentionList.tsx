@@ -26,18 +26,18 @@ const attentionItems = (stats: TDashboardStats): AttentionItem[] => {
   const items: AttentionItem[] = [
     {
       key: "expiring",
-      label: "Expiring within 30 days",
+      label: "30 天内过期",
       count: stats.totals.expiringSoon,
       filters: { filterStatus: "active", filterExpiresDays: "30" },
       badges: [
         ...(withinWeek > 0
-          ? [{ tone: "bad" as const, label: `${withinWeek.toLocaleString()} within 7 days` }]
+          ? [{ tone: "bad" as const, label: `${withinWeek.toLocaleString()}（7 天内）` }]
           : []),
         ...(stats.expiringSoonNoAutoRenewal > 0
           ? [
               {
                 tone: "warn" as const,
-                label: `${stats.expiringSoonNoAutoRenewal.toLocaleString()} without auto-renewal`
+                label: `${stats.expiringSoonNoAutoRenewal.toLocaleString()}（未开启自动续订）`
               }
             ]
           : [])
@@ -45,7 +45,7 @@ const attentionItems = (stats: TDashboardStats): AttentionItem[] => {
     },
     {
       key: "expired",
-      label: "Expired and not renewed",
+      label: "已过期且未续期",
       count: stats.expiredNotRenewed,
       filters: { filterStatus: "expired" },
       badges: []
@@ -61,14 +61,14 @@ export const AttentionList = ({ stats }: { stats: TDashboardStats }) => {
   if (items.length === 0)
     return (
       <StatusText tone="ok" icon="check-c">
-        No certificates need attention
+        没有需要关注的证书
       </StatusText>
     );
 
   return (
     <List
-      label="Needs attention"
-      title="Needs attention"
+      label="需要注意"
+      title="需要注意"
       count={items.reduce((sum, item) => sum + item.count, 0).toLocaleString()}
     >
       {items.map((item) => (

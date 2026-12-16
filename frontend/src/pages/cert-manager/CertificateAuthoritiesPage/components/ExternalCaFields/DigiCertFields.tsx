@@ -21,7 +21,7 @@ import { FormData } from "./schema";
 
 const PURPOSE_OPTIONS = [
   { value: DigiCertCaPurpose.Ssl, label: "SSL / TLS" },
-  { value: DigiCertCaPurpose.CodeSigning, label: "Code Signing" }
+  { value: DigiCertCaPurpose.CodeSigning, label: "代码签名" }
 ];
 
 type Props = {
@@ -55,11 +55,11 @@ export const DigiCertFields = ({
     <AppConnectionSelectField
       control={control}
       name="configuration.digicertConnection"
-      label="DigiCert Connection"
+      label="DigiCert 连接"
       required
       options={availableConnections}
       isLoading={isPending}
-      tooltip="DigiCert App Connection provides the CertCentral API key used to place orders."
+      tooltip="DigiCert 应用连接提供用于下订单的 CertCentral API 密钥。"
     />
     <Controller
       control={control}
@@ -67,13 +67,13 @@ export const DigiCertFields = ({
       render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Organization <span className="text-danger">*</span>
+            组织 <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                The validated CertCentral organization that will appear on issued certificates.
+                已通过验证并将显示在所颁发证书上的 CertCentral 组织。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -88,7 +88,7 @@ export const DigiCertFields = ({
             onBlur={onBlur}
             ref={ref}
             options={digicertOrganizations}
-            placeholder="Select an organization..."
+            placeholder="选择组织..."
             getOptionLabel={(option) => option.displayName || option.name}
             getOptionValue={(option) => String(option.id)}
             isError={Boolean(error)}
@@ -103,14 +103,13 @@ export const DigiCertFields = ({
       render={({ field: { value, onChange, ref }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Purpose <span className="text-danger">*</span>
+            用途 <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                What this CA issues. Selecting Code Signing filters the Product list to
-                DigiCert&apos;s code-signing products.
+                此 CA 签发的证书类型。选择代码签名会将产品列表筛选为 DigiCert 的代码签名产品。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -165,14 +164,13 @@ export const DigiCertFields = ({
         return (
           <Field className="mb-4">
             <FieldLabel>
-              Product <span className="text-danger">*</span>
+              产品 <span className="text-danger">*</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Products available are account-specific entitlements fetched from CertCentral.
-                  Each Infisical CA issues under exactly one product.
+                  可用产品是从 CertCentral 获取的账户专属权益。每个 Infisical CA 仅能在一个产品下签发证书。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -186,7 +184,7 @@ export const DigiCertFields = ({
               }}
               ref={ref}
               options={filteredProducts}
-              placeholder="Select a product..."
+              placeholder="选择产品..."
               getOptionLabel={(option) => `${option.name} (${option.nameId})`}
               getOptionValue={(option) => option.nameId}
               isError={Boolean(error)}
@@ -198,11 +196,9 @@ export const DigiCertFields = ({
     />
     {csRequiresContact && (
       <div className="mt-3 mb-2 rounded-md border border-border bg-surface-raised p-4">
-        <div className="mb-1 text-sm font-medium text-foreground">Verified Contact</div>
+        <div className="mb-1 text-sm font-medium text-foreground">已验证联系人</div>
         <div className="mb-4 text-xs text-muted">
-          This organization has not completed DigiCert code-signing validation yet, so a verified
-          contact is required. DigiCert emails this person an approval link they must click to start
-          organization validation.
+          此组织尚未完成 DigiCert 代码签名验证，因此需要提供已验证的联系人。DigiCert 将向该联系人发送一封包含审批链接的邮件，其必须点击该链接以启动组织验证。
         </div>
         <div className="grid grid-cols-2 gap-x-3 gap-y-2">
           <Controller
@@ -211,7 +207,7 @@ export const DigiCertFields = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  First Name <span className="text-danger">*</span>
+                  名 <span className="text-danger">*</span>
                 </FieldLabel>
                 <Input
                   {...field}
@@ -229,7 +225,7 @@ export const DigiCertFields = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  Last Name <span className="text-danger">*</span>
+                  姓 <span className="text-danger">*</span>
                 </FieldLabel>
                 <Input
                   {...field}
@@ -247,7 +243,7 @@ export const DigiCertFields = ({
             render={({ field, fieldState: { error } }) => (
               <Field className="col-span-2">
                 <FieldLabel>
-                  Email <span className="text-danger">*</span>
+                  邮箱 <span className="text-danger">*</span>
                 </FieldLabel>
                 <Input
                   {...field}
@@ -265,12 +261,12 @@ export const DigiCertFields = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  Job Title <span className="text-danger">*</span>
+                  职位 <span className="text-danger">*</span>
                 </FieldLabel>
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Security Engineer"
+                  placeholder="安全工程师"
                   isError={Boolean(error)}
                 />
                 <FieldError errors={[error]} />
@@ -283,13 +279,13 @@ export const DigiCertFields = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  Telephone <span className="text-danger">*</span>
+                  电话 <span className="text-danger">*</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-sm">
-                      Include the country code, e.g. +15551234567.
+                      请包含国家/地区代码，例如 +15551234567。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>

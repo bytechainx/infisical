@@ -41,13 +41,13 @@ export const GroupDetailsSection = ({ groupMembership }: Props) => {
   return (
     <Card className="w-full @4xl:max-w-[24rem] @4xl:shrink-0">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>Group details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>用户组详情</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{group.name}</DetailValue>
           </Detail>
           <Detail>
@@ -63,17 +63,17 @@ export const GroupDetailsSection = ({ groupMembership }: Props) => {
                     }}
                     variant="ghost"
                     size="xs"
-                    aria-label="Copy group ID"
+                    aria-label="复制组 ID"
                   >
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>{isCopyingId ? "Group ID copied" : "Copy group ID"}</TooltipContent>
+                <TooltipContent>{isCopyingId ? "已复制用户组 ID" : "复制组 ID"}</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>{`${projectLabel} Role`}</DetailLabel>
+            <DetailLabel>{`${projectLabel} 角色`}</DetailLabel>
             <DetailValue>
               <ProjectPermissionCan
                 I={ProjectPermissionActions.Edit}
@@ -91,7 +91,7 @@ export const GroupDetailsSection = ({ groupMembership }: Props) => {
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>{`Joined ${projectLabel.toLowerCase()}`}</DetailLabel>
+            <DetailLabel>{`加入于 ${projectLabel.toLowerCase()}`}</DetailLabel>
             <DetailValue>{format(groupMembership.createdAt, "PPpp")}</DetailValue>
           </Detail>
         </DetailGroup>

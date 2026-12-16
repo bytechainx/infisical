@@ -97,7 +97,7 @@ export const SlackIntegrationForm = ({ id, onClose, onBack }: Props) => {
 
       onClose();
       createNotification({
-        text: "Updated Slack integration",
+        text: "已更新 Slack 集成",
         type: "success"
       });
     } else {
@@ -117,7 +117,7 @@ export const SlackIntegrationForm = ({ id, onClose, onBack }: Props) => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel htmlFor="slack-integration-alias">
-              Alias <span className="text-danger">*</span>
+              别名 <span className="text-danger">*</span>
             </FieldLabel>
             <Input id="slack-integration-alias" isError={Boolean(error)} {...field} />
             <FieldError>{error?.message}</FieldError>
@@ -129,7 +129,7 @@ export const SlackIntegrationForm = ({ id, onClose, onBack }: Props) => {
         name="description"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="slack-integration-description">Description</FieldLabel>
+            <FieldLabel htmlFor="slack-integration-description">描述</FieldLabel>
             <Input id="slack-integration-description" isError={Boolean(error)} {...field} />
             <FieldError>{error?.message}</FieldError>
           </Field>
@@ -137,7 +137,7 @@ export const SlackIntegrationForm = ({ id, onClose, onBack }: Props) => {
       />
       {slackIntegration && (
         <Field>
-          <FieldLabel htmlFor="slack-integration-workspace">Connected Slack workspace</FieldLabel>
+          <FieldLabel htmlFor="slack-integration-workspace">已连接的 Slack 工作空间</FieldLabel>
           <Input id="slack-integration-workspace" value={slackIntegration?.teamName} readOnly />
         </Field>
       )}
@@ -145,12 +145,12 @@ export const SlackIntegrationForm = ({ id, onClose, onBack }: Props) => {
         {onBack && (
           <Button type="button" variant="ghost" className="mr-auto" onClick={onBack}>
             <ChevronLeft />
-            Back
+            返回
           </Button>
         )}
         <DialogClose asChild>
           <Button type="button" variant="ghost">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -159,7 +159,7 @@ export const SlackIntegrationForm = ({ id, onClose, onBack }: Props) => {
           isPending={isSubmitting || isConnectLoading}
           isDisabled={!isDirty || isConnectLoading || isSubmitting}
         >
-          {slackIntegration ? "Save" : "Connect Slack"}
+          {slackIntegration ? "保存" : "连接 Slack"}
         </Button>
       </DialogFooter>
     </form>

@@ -60,7 +60,7 @@ const GroupRoleBadges = ({
                 </Badge>
               </PopoverTrigger>
             </TooltipTrigger>
-            <TooltipContent>Click to view additional roles</TooltipContent>
+            <TooltipContent>点击查看其他角色</TooltipContent>
           </Tooltip>
           <PopoverContent
             side="right"
@@ -93,7 +93,7 @@ export const GroupAccessPopover = ({
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Show groups granting access"
+          aria-label="显示授予访问权限的用户组"
           className="-mx-2.5"
           onClick={(e) => e.stopPropagation()}
         >
@@ -110,11 +110,11 @@ export const GroupAccessPopover = ({
         }}
       >
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium">Access Details</p>
+          <p className="text-sm font-medium">访问详情</p>
           <IconButton
             variant="ghost-muted"
             size="2xs"
-            aria-label="Close"
+            aria-label="关闭"
             onClick={() => onOpenChange(false)}
           >
             <XIcon />
@@ -140,7 +140,7 @@ export const GroupAccessPopover = ({
         {!hasDirectAccess && (
           <>
             <Separator />
-            <p className="text-sm text-muted">Remove this user from the groups to revoke access.</p>
+            <p className="text-sm text-muted">将此用户从用户组中移除以撤销访问权限。</p>
           </>
         )}
       </PopoverContent>

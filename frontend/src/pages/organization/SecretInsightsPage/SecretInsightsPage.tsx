@@ -140,14 +140,14 @@ const SecretInsightsPageContent = withPermission(
             <PageHeader
               className="mb-4 dashboard:mb-10"
               scope={ProjectType.SecretManager}
-              title="Insights"
-              description="Organization-wide visibility into secret health, access patterns, and authentication hygiene."
+              title="洞察"
+              description="全组织范围内的密钥健康度、访问模式及认证安全态势的可见性。"
             >
               <div className="flex items-center gap-3">
                 {lastSentReport && (
                   <span className="flex items-center gap-1.5 text-xs whitespace-nowrap text-label">
                     <FileTextIcon className="size-3.5" />
-                    Last report sent {format(new Date(lastSentReport.createdAt), "MMM d, yyyy")}
+                    上次发送报告 {format(new Date(lastSentReport.createdAt), "MMM d, yyyy")}
                   </span>
                 )}
                 <OrgPermissionCan
@@ -168,7 +168,7 @@ const SecretInsightsPageContent = withPermission(
                           }
                         }}
                       >
-                        Generate Report
+                        生成报告
                       </Button>
                     );
                     if (!hasInFlightReport) return generateButton;
@@ -179,7 +179,7 @@ const SecretInsightsPageContent = withPermission(
                             <span className="inline-flex">{generateButton}</span>
                           </TooltipTrigger>
                           <TooltipContent>
-                            A report is already being generated. Please wait for it to finish.
+                            正在生成报告。请等待其完成。
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -249,7 +249,7 @@ const SecretInsightsPageContent = withPermission(
 
 export const SecretInsightsPage = () => (
   <>
-    <PageTitle title="Secret Insights" />
+    <PageTitle title="密钥洞察" />
     <SecretInsightsPageContent />
   </>
 );

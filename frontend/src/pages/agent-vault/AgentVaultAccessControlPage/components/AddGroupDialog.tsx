@@ -84,8 +84,8 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
       const { skipped } = await addMembers.mutateAsync({ groupIds: [group.value], role });
       createNotification({
         text: skipped.length
-          ? `"${group.label}" already has access to this project`
-          : `"${group.label}" added`,
+          ? `“${group.label}”已拥有此项目的访问权限`
+          : `已添加“${group.label}”`,
         type: skipped.length ? "info" : "success"
       });
       handleClose();
@@ -107,9 +107,9 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Group</DialogTitle>
+          <DialogTitle>添加组</DialogTitle>
           <DialogDescription>
-            Everyone in the group gets access, including people added to it later.
+            该用户组中的所有成员都将获得访问权限，包括之后加入该用户组的成员。
           </DialogDescription>
         </DialogHeader>
 
@@ -117,12 +117,12 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
           <div className="flex flex-col gap-4">
             <p className="text-sm">
               {orgHasNoGroups
-                ? "Your organization has no groups yet. Create one at the organization level to add it to this project."
-                : "Every group in your organization is already added. To add another, create one at the organization level first."}
+                ? "您的组织尚未创建任何用户组。请在组织级别创建一个用户组，然后再将其添加到此项目。"
+                : "组织中的所有用户组均已添加。如需添加其他用户组，请先在组织级别创建一个。"}
             </p>
             <DialogFooter>
               <Button variant="outline" onClick={handleClose}>
-                Cancel
+                取消
               </Button>
               <Button asChild variant="av">
                 <Link
@@ -130,7 +130,7 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
                   params={{ orgId: currentOrg.id }}
                   search={{ selectedTab: "groups" }}
                 >
-                  Go to organization groups <ArrowRightIcon />
+                  前往组织用户组 <ArrowRightIcon />
                 </Link>
               </Button>
             </DialogFooter>
@@ -138,7 +138,7 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
         ) : (
           <>
             <Field>
-              <FieldLabel htmlFor="agent-vault-add-group">Group</FieldLabel>
+              <FieldLabel htmlFor="agent-vault-add-group">组</FieldLabel>
               <FieldContent>
                 <Combobox
                   id="agent-vault-add-group"
@@ -148,23 +148,23 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
                   onSearchChange={setSearch}
                   getOptionValue={(option) => option.value}
                   getOptionLabel={(option) => option.label}
-                  placeholder="Pick a group"
-                  searchPlaceholder="Search groups..."
+                  placeholder="选择用户组"
+                  searchPlaceholder="搜索组..."
                   searchAriaLabel="Search groups"
-                  emptyMessage="No groups match your search"
+                  emptyMessage="没有与您的搜索匹配的用户组"
                   modal
                   onValueChange={(next) => setGroup(next ?? null)}
                 />
                 {isListTruncated && (
                   <FieldDescription>
-                    Search by name to find groups that are not listed.
+                    按名称搜索未列出的用户组。
                   </FieldDescription>
                 )}
               </FieldContent>
             </Field>
 
             <Field>
-              <FieldLabel>Product Role</FieldLabel>
+              <FieldLabel>产品角色</FieldLabel>
               <FieldContent>
                 <ProductRoleField value={role} onChange={setRole} idPrefix="add-group-role" />
               </FieldContent>
@@ -172,7 +172,7 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
 
             <DialogFooter>
               <Button variant="outline" onClick={handleClose}>
-                Cancel
+                取消
               </Button>
               <Button
                 variant="av"
@@ -180,7 +180,7 @@ export const AddGroupDialog = ({ isOpen, onOpenChange }: Props) => {
                 isDisabled={!group}
                 onClick={handleAdd}
               >
-                Add Group
+                添加组
               </Button>
             </DialogFooter>
           </>

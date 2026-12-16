@@ -83,7 +83,7 @@ export const VariableSheet = ({
         completeVariant="accent"
         open
         onOpenChange={(open) => !open && requestDiscard()}
-        title={variable ? `Edit ${variable.key}` : "Add variable"}
+        title={variable ? `编辑 ${variable.key}` : "添加变量"}
         completeLabel={variable ? "Save" : "Add variable"}
         onComplete={async () => {
           const key = draft.key.trim();
@@ -106,33 +106,33 @@ export const VariableSheet = ({
         }}
         steps={[
           {
-            title: "Variable",
+            title: "变量",
             validate,
             content: (
               <Stack gap={16}>
-                <Field label="Category">
+                <Field label="分类">
                   <Select
-                    aria-label="Category"
+                    aria-label="分类"
                     value={draft.category}
                     onChange={(value) => set({ category: value as InfraVariableCategory })}
                     options={[
                       {
                         value: InfraVariableCategory.Terraform,
-                        label: "Terraform variable",
-                        description: "Passed to the configuration as an input variable."
+                        label: "Terraform 变量",
+                        description: "作为输入变量传递给配置。"
                       },
                       {
                         value: InfraVariableCategory.Environment,
-                        label: "Environment variable",
+                        label: "环境变量",
                         description: canManageEnvironment
-                          ? "Set in the run's shell on the executor gateway."
-                          : "Your role can't set environment variables.",
+                          ? "在执行器网关的运行 Shell 中设置。"
+                          : "您的角色无法设置环境变量。",
                         disabled: !canManageEnvironment
                       }
                     ]}
                   />
                 </Field>
-                <Field label="Key" name="key">
+                <Field label="密钥" name="key">
                   <Input
                     mono
                     value={draft.key}
@@ -142,10 +142,10 @@ export const VariableSheet = ({
                     onChange={(event) => set({ key: event.target.value })}
                   />
                 </Field>
-                <Field label="Value" name="value">
+                <Field label="值" name="value">
                   {draft.sensitive ? (
                     <SecretInput
-                      aria-label="Value"
+                      aria-label="值"
                       value={draft.value}
                       onChange={(value) => set({ value })}
                     />
@@ -160,8 +160,8 @@ export const VariableSheet = ({
                 </Field>
                 <Switch
                   layout="row"
-                  label="Sensitive"
-                  description="Hides the value in the dashboard and in run logs."
+                  label="敏感"
+                  description="在控制台和运行日志中隐藏该值。"
                   checked={draft.sensitive}
                   onCheckedChange={(sensitive) => set({ sensitive })}
                 />
@@ -169,12 +169,12 @@ export const VariableSheet = ({
                   <Switch
                     layout="row"
                     label="HCL"
-                    description="Parses the value as HCL, for lists, maps and expressions."
+                    description="将值解析为 HCL，适用于列表、映射和表达式。"
                     checked={draft.hcl}
                     onCheckedChange={(hcl) => set({ hcl })}
                   />
                 )}
-                <Field label="Description" optional>
+                <Field label="描述" optional>
                   <Input
                     value={draft.description}
                     maxLength={200}
@@ -186,7 +186,7 @@ export const VariableSheet = ({
           }
         ]}
       />
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard this variable?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="放弃此变量？" />
     </>
   );
 };

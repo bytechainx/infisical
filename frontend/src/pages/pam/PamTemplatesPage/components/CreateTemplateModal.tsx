@@ -72,7 +72,7 @@ export const CreateTemplateModal = ({ isOpen, onOpenChange, onCreated }: Props) 
       { name: data.name, type: data.type, description: data.description || undefined },
       {
         onSuccess: (template) => {
-          createNotification({ type: "success", text: "Template created" });
+          createNotification({ type: "success", text: "模板已创建" });
           reset();
           onOpenChange(false);
           onCreated?.(template.id);
@@ -91,21 +91,20 @@ export const CreateTemplateModal = ({ isOpen, onOpenChange, onCreated }: Props) 
     >
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Create Account Template</SheetTitle>
+          <SheetTitle>创建账户模板</SheetTitle>
           <SheetDescription>
-            Templates define the rules that apply when users connect to accounts, including session
-            limits, MFA, and recording.
+            模板定义了用户连接账户时适用的规则，包括会话限制、MFA 和录制。
           </SheetDescription>
         </SheetHeader>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
           <div className="flex flex-1 flex-col gap-4 p-4">
             <Field>
-              <FieldLabel htmlFor="template-name">Name</FieldLabel>
+              <FieldLabel htmlFor="template-name">名称</FieldLabel>
               <FieldContent>
                 <Input
                   id="template-name"
-                  placeholder="e.g. production-postgresql"
+                  placeholder="例如 production-postgresql"
                   isError={!!errors.name}
                   {...register("name")}
                   autoComplete="off"
@@ -115,7 +114,7 @@ export const CreateTemplateModal = ({ isOpen, onOpenChange, onCreated }: Props) 
             </Field>
 
             <Field>
-              <FieldLabel>Type</FieldLabel>
+              <FieldLabel>类型</FieldLabel>
               <FieldContent>
                 <Select
                   value={selectedType}
@@ -124,7 +123,7 @@ export const CreateTemplateModal = ({ isOpen, onOpenChange, onCreated }: Props) 
                   }
                 >
                   <SelectTrigger className="w-full" isError={!!errors.type}>
-                    <SelectValue placeholder="Select an account type" />
+                    <SelectValue placeholder="选择账户类型" />
                   </SelectTrigger>
                   <SelectContent position="popper" sideOffset={4}>
                     {accountTypes.map((meta) => (
@@ -144,11 +143,11 @@ export const CreateTemplateModal = ({ isOpen, onOpenChange, onCreated }: Props) 
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="template-description">Description</FieldLabel>
+              <FieldLabel htmlFor="template-description">描述</FieldLabel>
               <FieldContent>
                 <TextArea
                   id="template-description"
-                  placeholder="What is this template for?"
+                  placeholder="此模板的用途是什么？"
                   rows={3}
                   isError={!!errors.description}
                   {...register("description")}
@@ -160,10 +159,10 @@ export const CreateTemplateModal = ({ isOpen, onOpenChange, onCreated }: Props) 
 
           <SheetFooter className="justify-end border-t">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="pam" isPending={createTemplate.isPending}>
-              Create Template
+              创建模板
             </Button>
           </SheetFooter>
         </form>

@@ -90,8 +90,8 @@ const FORM_STEPS: FormStep[] = [
     name: "Configuration",
     key: "configuration",
     shortDescription: "Connection and schedule",
-    title: "Configure the rotation",
-    subtitle: "Choose the connection and decide when Infisical should rotate these credentials.",
+    title: "配置轮换",
+    subtitle: "选择连接并决定 Infisical 应在何时轮换这些凭据。",
     rightLabel: "Configuration",
     rightDescription:
       "The connection identifies the provider account. The schedule controls how often Infisical replaces its active credentials.",
@@ -107,8 +107,8 @@ const FORM_STEPS: FormStep[] = [
     name: "Parameters",
     key: "parameters",
     shortDescription: "Provider settings",
-    title: "Set provider parameters",
-    subtitle: "Choose the provider resource and configure how its credentials should be rotated.",
+    title: "设置提供程序参数",
+    subtitle: "选择提供商资源并配置其凭据的轮换方式。",
     rightLabel: "Parameters",
     rightDescription:
       "These settings are specific to the selected provider and determine which account or resource Infisical manages.",
@@ -119,8 +119,8 @@ const FORM_STEPS: FormStep[] = [
     name: "Mappings",
     key: "secretsMapping",
     shortDescription: "Generated secret keys",
-    title: "Map generated credentials",
-    subtitle: "Choose the Infisical secret keys that will receive each generated credential.",
+    title: "映射生成的凭据",
+    subtitle: "选择将接收各个已生成凭据的 Infisical 密钥。",
     rightLabel: "Mappings",
     rightDescription:
       "Each generated value is written to the mapped secret key in the selected environment and path.",
@@ -130,8 +130,8 @@ const FORM_STEPS: FormStep[] = [
     name: "Details",
     key: "details",
     shortDescription: "Name and description",
-    title: "Add rotation details",
-    subtitle: "Give this rotation a clear name and an optional description.",
+    title: "添加轮换详情",
+    subtitle: "为此轮换指定清晰的名称和可选描述。",
     rightLabel: "Details",
     rightDescription:
       "Use a name that distinguishes this rotation from other provider accounts and environments.",
@@ -141,9 +141,9 @@ const FORM_STEPS: FormStep[] = [
     name: "Alerts",
     key: "alerts",
     shortDescription: "Failure notifications",
-    title: "Set up failure alerts",
+    title: "设置失败告警",
     subtitle:
-      "Choose where Infisical sends a notice when this rotation fails. You can skip this step.",
+      "选择当此轮换失败时，Infisical 发送通知的目标位置。您可以跳过此步骤。",
     rightLabel: "Alerts",
     rightDescription:
       "Infisical sends a notice to every enabled channel when a scheduled rotation fails. You can change these channels later from the rotation's edit form.",
@@ -153,8 +153,8 @@ const FORM_STEPS: FormStep[] = [
     name: "Review",
     key: "review",
     shortDescription: "Confirm configuration",
-    title: "Review the rotation",
-    subtitle: "Confirm the configuration before saving the secret rotation.",
+    title: "审核轮换",
+    subtitle: "保存密钥轮换前请确认配置。",
     rightLabel: "Review",
     rightDescription:
       "Verify the connection, schedule, provider parameters, and generated secret mappings before continuing.",
@@ -329,7 +329,7 @@ const SecretRotationV2FormContent = ({
       // MutationCache reports why the alert request failed. The rotation itself is saved either way.
     }
     createNotification({
-      text: `Successfully ${secretRotation ? "updated" : "created"} ${rotationType} rotation`,
+      text: `已成功 ${secretRotation ? "updated" : "created"} ${rotationType} 轮换`,
       type: "success"
     });
     onComplete(rotation);
@@ -394,7 +394,7 @@ const SecretRotationV2FormContent = ({
     >
       <StepperList>
         {!secretRotation && (
-          <StepperStep index={0} title="Provider" description={SECRET_ROTATION_MAP[type].name} />
+          <StepperStep index={0} title="提供商" description={SECRET_ROTATION_MAP[type].name} />
         )}
         {formSteps.map((step, index) => (
           <StepperStep
@@ -414,7 +414,7 @@ const SecretRotationV2FormContent = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="hidden w-60 shrink-0 flex-col border-r border-border px-5 py-6 md:flex">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              {isEditMode ? "Sections" : "Setup steps"}
+              {isEditMode ? "部分" : "设置步骤"}
             </p>
             {stepperSteps}
           </aside>
@@ -422,7 +422,7 @@ const SecretRotationV2FormContent = ({
           <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
             <div className="border-b border-border px-4 py-4 md:hidden">
               <p className="text-xs font-medium text-muted">
-                Step {displayedStepNumber} of {totalSteps}: {currentStep.name}
+                步骤 {displayedStepNumber} 共 {totalSteps}: {currentStep.name}
               </p>
             </div>
             <div className="flex w-full max-w-3xl flex-col gap-y-2 px-4 py-6 md:px-8">
@@ -458,13 +458,13 @@ const SecretRotationV2FormContent = ({
           <aside className="hidden w-80 shrink-0 flex-col border-l border-border px-6 py-6 xl:flex">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                Step {displayedStepNumber} · {currentStep.rightLabel}
+                步骤 {displayedStepNumber} · {currentStep.rightLabel}
               </p>
               <DocumentationLinkBadge
                 href={`https://infisical.com/docs/documentation/platform/secret-rotation/${type}`}
               />
             </div>
-            <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+            <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">
               {currentStep.rightDescription}
             </p>
@@ -472,13 +472,13 @@ const SecretRotationV2FormContent = ({
         </div>
 
         <SheetFooter className="shrink-0 items-center justify-between border-t">
-          <span className="text-xs text-muted">{hasUnsavedChanges ? "Unsaved changes" : ""}</span>
+          <span className="text-xs text-muted">{hasUnsavedChanges ? "未保存的更改" : ""}</span>
           <div className="flex items-center gap-3">
             <span className="hidden text-xs text-muted sm:inline">
-              Step {displayedStepNumber} of {totalSteps}
+              步骤 {displayedStepNumber} 共 {totalSteps}
             </span>
             <Button variant="outline" onClick={handlePrev} isDisabled={formState.isSubmitting}>
-              Back
+              返回
             </Button>
             {isEditMode ? (
               <>
@@ -487,7 +487,7 @@ const SecretRotationV2FormContent = ({
                   onClick={() => setSelectedStepIndex((previous) => previous + 1)}
                   isDisabled={isFinalStep}
                 >
-                  Next
+                  下一步
                 </Button>
                 <Button
                   variant="project"
@@ -495,7 +495,7 @@ const SecretRotationV2FormContent = ({
                   isPending={formState.isSubmitting}
                   isDisabled={!hasUnsavedChanges || formState.isSubmitting}
                 >
-                  Save
+                  保存
                 </Button>
               </>
             ) : (
@@ -505,7 +505,7 @@ const SecretRotationV2FormContent = ({
                 isPending={formState.isSubmitting}
                 isDisabled={formState.isSubmitting}
               >
-                {isFinalStep ? "Create secret rotation" : "Continue"}
+                {isFinalStep ? "创建密钥轮换" : "继续"}
               </Button>
             )}
           </div>
@@ -516,11 +516,11 @@ const SecretRotationV2FormContent = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title={secretRotation ? "Discard Changes?" : "Discard Secret Rotation Setup?"}
+        title={secretRotation ? "放弃更改？" : "放弃密钥轮换设置？"}
         description={
           secretRotation
-            ? "Your unsaved changes to this secret rotation will be lost."
-            : "Your progress configuring this secret rotation will be lost."
+            ? "您对此密钥轮换的未保存更改将会丢失。"
+            : "您配置此密钥轮换的进度将会丢失。"
         }
       />
     </FormProvider>
@@ -550,7 +550,7 @@ export const SecretRotationV2Form = (props: Props) => {
   if (isEditMode && !isFetchedAfterMount) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Spinner size="lg" label="Loading secret rotation" />
+        <Spinner size="lg" label="正在加载密钥轮换" />
       </div>
     );
   }

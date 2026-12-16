@@ -20,12 +20,11 @@ export const DataSourceStatusBadge = ({ dataSource }: Props) => {
         <TooltipTrigger asChild>
           <Badge variant="danger">
             <UnplugIcon />
-            Disconnected
+            已断开连接
           </Badge>
         </TooltipTrigger>
         <TooltipContent className="max-w-sm">
-          The external data source has been removed and can no longer be scanned. Delete this data
-          source and reconnect it.
+          外部数据源已被移除，无法再进行扫描。请删除此数据源并重新连接。
         </TooltipContent>
       </Tooltip>
     );
@@ -37,12 +36,12 @@ export const DataSourceStatusBadge = ({ dataSource }: Props) => {
         <TooltipTrigger asChild>
           <Badge variant="neutral">
             <PauseIcon />
-            Paused
+            已暂停
           </Badge>
         </TooltipTrigger>
         <TooltipContent className="max-w-sm">
-          Auto-scan is disabled. Scans are not triggered when a {resourceDetails.verb} occurs to{" "}
-          {resourceDetails.pluralNoun} in this data source.
+          自动扫描已禁用。以下情况下不会触发扫描： {resourceDetails.verb} 发生在{" "}
+          {resourceDetails.pluralNoun} 在此数据源中。
         </TooltipContent>
       </Tooltip>
     );
@@ -51,7 +50,7 @@ export const DataSourceStatusBadge = ({ dataSource }: Props) => {
   return (
     <Badge variant="success">
       <CircleCheckIcon />
-      Active
+      启用
     </Badge>
   );
 };

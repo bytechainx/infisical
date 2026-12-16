@@ -109,7 +109,7 @@ export const IdentitiesTab = () => {
       return (
         <Badge variant="av">
           <VaultIcon />
-          Agent Vault
+          代理保险库
         </Badge>
       );
     }
@@ -117,14 +117,14 @@ export const IdentitiesTab = () => {
       return (
         <Badge variant="sub-org">
           <SubOrgIcon />
-          Sub-Organization
+          子组织
         </Badge>
       );
     }
     return (
       <Badge variant="org">
         <OrgIcon />
-        Organization
+        组织
       </Badge>
     );
   };
@@ -147,10 +147,10 @@ export const IdentitiesTab = () => {
         queryClient.invalidateQueries({
           queryKey: agentVaultKeys.members(currentOrg.id, projectId)
         });
-        createNotification({ text: `"${toRemove.name}" deleted`, type: "success" });
+        createNotification({ text: `已删除“${toRemove.name}”`, type: "success" });
       } else {
         await revokeMembers.mutateAsync({ machineIdentityIds: [toRemove.id] });
-        createNotification({ text: `"${toRemove.name}" removed`, type: "success" });
+        createNotification({ text: `已移除“${toRemove.name}”`, type: "success" });
       }
 
       setToRemove(null);
@@ -169,7 +169,7 @@ export const IdentitiesTab = () => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search machine identities..."
+            placeholder="搜索机器身份..."
           />
         </InputGroup>
         <ProjectPermissionCan
@@ -179,7 +179,7 @@ export const IdentitiesTab = () => {
           {(isAllowed) => (
             <Button variant="av" isDisabled={!isAllowed} onClick={() => setIsAddOpen(true)}>
               <PlusIcon />
-              Add Machine Identity
+              添加机器身份
             </Button>
           )}
         </ProjectPermissionCan>
@@ -191,13 +191,13 @@ export const IdentitiesTab = () => {
             <EmptyHeader>
               <EmptyTitle>
                 {isFiltered
-                  ? "No machine identities match your search"
-                  : "No machine identities yet"}
+                  ? "没有符合您搜索条件的机器身份"
+                  : "暂无机器身份"}
               </EmptyTitle>
               <EmptyDescription>
                 {isFiltered
-                  ? "Try a different search term."
-                  : "Add a machine identity to give it access."}
+                  ? "试试其他搜索词。"
+                  : "添加机器身份以授予其访问权限。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -207,10 +207,10 @@ export const IdentitiesTab = () => {
           <TableHeader>
             <TableRow>
               <TableHead isTruncatable className="w-2/3">
-                Name
+                名称
               </TableHead>
-              <TableHead>Product Role</TableHead>
-              <TableHead>Managed By</TableHead>
+              <TableHead>产品角色</TableHead>
+              <TableHead>管理者</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -245,18 +245,18 @@ export const IdentitiesTab = () => {
                   <TableCell variant="action">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <IconButton variant="ghost" size="xs" aria-label="Open identity actions">
+                        <IconButton variant="ghost" size="xs" aria-label="打开身份操作">
                           <MoreHorizontalIcon />
                         </IconButton>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent sideOffset={2} align="end">
                         <DropdownMenuItem onClick={() => setToEdit(identity)}>
                           <PencilIcon />
-                          Change Role
+                          更改角色
                         </DropdownMenuItem>
                         <DropdownMenuItem variant="danger" onClick={() => setToRemove(identity)}>
                           <Trash2Icon />
-                          {isAgentVaultManaged(identity) ? "Delete" : "Remove"}
+                          {isAgentVaultManaged(identity) ? "删除" : "移除"}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -302,13 +302,13 @@ export const IdentitiesTab = () => {
         }}
         title={
           toRemove && isAgentVaultManaged(toRemove)
-            ? `Delete "${toRemove.name}"`
-            : `Remove "${toRemove?.name ?? ""}"`
+            ? `删除“${toRemove.name}”`
+            : `移除“${toRemove?.name ?? ""}”`
         }
         description={
           toRemove && isAgentVaultManaged(toRemove)
-            ? "This machine identity is managed by Agent Vault. Deleting it removes the identity along with its access. This cannot be undone."
-            : "It loses access to this project, along with every access bundle, service, and skill granted to it. The machine identity won't be deleted because it isn't managed by Agent Vault."
+            ? "此机器身份由 Agent Vault 管理。删除它将同时移除该身份及其访问权限。此操作无法撤销。"
+            : "它将失去对此项目以及授予它的所有访问包、服务和技能的访问权限。机器身份不会被删除，因为它不由 Agent Vault 管理。"
         }
         confirmKey={toRemove?.name ?? ""}
         confirmLabel={toRemove && isAgentVaultManaged(toRemove) ? "Delete" : "Remove"}

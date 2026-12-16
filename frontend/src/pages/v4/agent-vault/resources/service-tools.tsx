@@ -182,7 +182,7 @@ const LoadToolsDialog = ({
         loading
         loadingLabel={loading ? "Loading tools" : "Waiting for sign-in"}
       >
-        Sign in
+        登录
       </Button>
     );
   else
@@ -197,7 +197,7 @@ const LoadToolsDialog = ({
           authorizeWithSettings(signInParams(), applyNotReady);
         }}
       >
-        {signInProblem ? "Try again" : "Sign in"}
+        {signInProblem ? "重试" : "登录"}
       </Button>
     );
 
@@ -211,7 +211,7 @@ const LoadToolsDialog = ({
         onGoToOwnApp(message);
       }}
     >
-      Go to Credential step
+      前往凭据步骤
     </Button>
   );
 
@@ -219,11 +219,11 @@ const LoadToolsDialog = ({
     <Dialog open={open} onOpenChange={close}>
       <DialogContent pending={loading}>
         <DialogHeader>
-          <DialogTitle>{`Load tools from ${host}`}</DialogTitle>
+          <DialogTitle>{`从 ${host} 加载工具`}</DialogTitle>
           <DialogDescription>
             {isOAuth
-              ? `Sign in with your ${host} account to load the tools you can pick from.`
-              : `Enter a token for ${host} to load the tools you can pick from.`}
+              ? `使用您的 ${host} 账户登录以加载可供选择的工具。`
+              : `输入 ${host} 的令牌以加载可供选择的工具。`}
           </DialogDescription>
         </DialogHeader>
         {isOAuth ? (
@@ -249,9 +249,7 @@ const LoadToolsDialog = ({
                   "The server URL changed, so the saved client secret won't be sent to it. If your OAuth app has a client secret, enter it again. Then go back to the Tools step and load the tools again."
                 )}
               >
-                The server URL changed, so the saved client secret won&apos;t be sent to it. If your
-                OAuth app has a client secret, enter it again on the Credential step, then load the
-                tools again.
+                服务器 URL 已更改，因此不会向其发送已保存的客户端密钥。如果您的 OAuth 应用有客户端密钥，请在“凭证”步骤中重新输入，然后重新加载工具。
               </Alert>
             )}
             {setupNeeded && !isWaiting && (
@@ -269,7 +267,7 @@ const LoadToolsDialog = ({
                           onGoToDetails();
                         }}
                       >
-                        Go to Details step
+                        前往详情步骤
                       </Button>
                     )}
                     {credentialStepAction(setupNotice.credentialStep)}
@@ -281,7 +279,7 @@ const LoadToolsDialog = ({
             )}
           </Stack>
         ) : (
-          <Field label="Your token" description={NOT_SAVED} error={loadError ?? undefined}>
+          <Field label="您的令牌" description={NOT_SAVED} error={loadError ?? undefined}>
             <Input
               type="password"
               value={token}
@@ -304,7 +302,7 @@ const LoadToolsDialog = ({
         <DialogFooter>
           {isWaiting ? (
             <Button type="button" variant="outline" onClick={cancel}>
-              Cancel sign-in
+              取消登录
             </Button>
           ) : (
             <Button
@@ -313,7 +311,7 @@ const LoadToolsDialog = ({
               disabledReason={loading ? "Wait for the tools to load" : undefined}
               onClick={() => close(false)}
             >
-              {isOAuth ? "Close" : "Cancel"}
+              {isOAuth ? "关闭" : "取消"}
             </Button>
           )}
           {!isOAuth && (
@@ -324,7 +322,7 @@ const LoadToolsDialog = ({
               loading={loading}
               onClick={() => load({ token }).catch(() => undefined)}
             >
-              Load tools
+              加载工具
             </Button>
           )}
         </DialogFooter>
@@ -463,8 +461,8 @@ export const McpToolsFields = ({
   return (
     <Stack gap={16}>
       <Switch
-        label="All tools"
-        description="Agents can call every tool the server offers, including ones it adds later. Turn this off to pick the tools agents can call."
+        label="所有工具"
+        description="Agent 可调用服务器提供的所有工具（包括后续新增的工具）。关闭此开关以手动选择 Agent 可调用的工具。"
         checked={toolScope === McpToolScope.All}
         onChange={(checked) => {
           set("toolScope", checked ? McpToolScope.All : McpToolScope.Selected);
@@ -474,7 +472,7 @@ export const McpToolsFields = ({
       {toolScope === McpToolScope.Selected && (
         <Stack gap={8}>
           <Field
-            label="Allowed tools"
+            label="允许的工具"
             help={
               <Button
                 type="button"
@@ -501,12 +499,12 @@ export const McpToolsFields = ({
             <Combobox
               multiple
               mono
-              label="Allowed tools"
+              label="允许的工具"
               options={options}
               value={allowedTools}
               invalid={Boolean(err("allowedTools"))}
-              placeholder={serverTools ? "Select tools" : "Select tools, or type a tool's name"}
-              emptyText="Type a tool's name to add it"
+              placeholder={serverTools ? "选择工具" : "选择工具，或输入工具名称"}
+              emptyText="输入工具名称以添加"
               noMatchText={
                 serverTools ? "No tools match your search" : "Type a tool's name to add it"
               }
@@ -531,15 +529,14 @@ export const McpToolsFields = ({
           {isAuthorizationExpired && (
             <Alert
               tone="warn"
-              title="Authorize again to reload the tools"
+              title="重新授权以重新加载工具"
               actions={
                 <Button type="button" variant="outline" size="xs" onClick={onGoToCredential}>
-                  Go to Credential step
+                  前往凭据步骤
                 </Button>
               }
             >
-              The sign-in on the Credential step expired or didn&apos;t finish. Your selection is
-              kept.
+              “凭证”步骤中的登录已过期或未完成。您的选择已保留。
             </Alert>
           )}
         </Stack>

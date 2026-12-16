@@ -35,23 +35,23 @@ export const IntegrationsPage = () => {
     );
   return (
     <Stack gap={24}>
-      <PageTitle title="Integrations" />
+      <PageTitle title="集成" />
       <PageHeader
         scope={scope}
-        title="Integrations"
+        title="集成"
         tabs={
           <Tabs
-            label="Integration sections"
+            label="集成分区"
             value={tab}
             onChange={(value) => navigate({ search: (prev) => ({ ...prev, selectedTab: value }) })}
             tabs={[
               {
                 value: IntegrationsListPageTabs.AppConnections,
-                label: "App connections",
+                label: "应用连接",
                 content: null
               },
-              { value: workflowTab, label: "Workflow integrations", content: null },
-              { value: migrationsTab, label: "External migrations", content: null }
+              { value: workflowTab, label: "工作流集成", content: null },
+              { value: migrationsTab, label: "外部迁移", content: null }
             ]}
           />
         }

@@ -36,7 +36,7 @@ export const RotateSecretRotationV2Modal = ({ isOpen, onOpenChange, secretRotati
     });
 
     createNotification({
-      text: `Successfully rotated ${rotationType} secrets`,
+      text: `已成功轮换 ${rotationType} 个密钥`,
       type: "success"
     });
 
@@ -47,22 +47,22 @@ export const RotateSecretRotationV2Modal = ({ isOpen, onOpenChange, secretRotati
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent isPending={rotateSecrets.isPending}>
         <DialogHeader>
-          <DialogTitle>Rotate Secrets</DialogTitle>
-          <DialogDescription>Rotate the secrets for this {rotationType}.</DialogDescription>
+          <DialogTitle>轮换密钥</DialogTitle>
+          <DialogDescription>轮换此对象的密钥 {rotationType}.</DialogDescription>
         </DialogHeader>
         <p className="text-sm text-foreground-secondary">
-          Are you sure you want to rotate the secrets for this {rotationType} Rotation?
+          确定要轮换以下对象的密钥： {rotationType} 轮换？
         </p>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">取消</Button>
           </DialogClose>
           <Button
             variant="project"
             onClick={() => handleRotateSecrets().catch(() => undefined)}
             isPending={rotateSecrets.isPending}
           >
-            Rotate Secrets
+            轮换密钥
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -18,10 +18,9 @@ export const RecoveryCodesStep = ({ recoveryCodes, onSaved, acknowledgment }: Pr
     <>
       <Alert variant="warning">
         <TriangleAlertIcon />
-        <AlertTitle>Save your recovery codes</AlertTitle>
+        <AlertTitle>保存您的恢复码</AlertTitle>
         <AlertDescription>
-          Store these somewhere safe. Each code works once and lets you sign in if you lose access
-          to your other methods.
+          请将它们妥善保存在安全的地方。每个代码仅可使用一次，当您无法使用其他登录方式时，可通过它进行登录。
         </AlertDescription>
       </Alert>
       <RecoveryCodesView

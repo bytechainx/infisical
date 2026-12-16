@@ -110,7 +110,7 @@ export const SlackApproverSettings = ({
       });
     } catch {
       setIsReconnecting(false);
-      createNotification({ type: "error", text: `Couldn't start reconnecting ${selected.label}` });
+      createNotification({ type: "error", text: `无法开始重新连接 ${selected.label}` });
     }
   };
 
@@ -121,7 +121,7 @@ export const SlackApproverSettings = ({
       search={{ selectedTab: "workflow-integrations" }}
       className="underline underline-offset-2"
     >
-      Workflow Integrations
+      工作流集成
     </Link>
   );
 
@@ -129,10 +129,9 @@ export const SlackApproverSettings = ({
     <>
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="slack-approvers-on-request">Slack Approvers</FieldLabel>
+          <FieldLabel htmlFor="slack-approvers-on-request">Slack 审批人</FieldLabel>
           <FieldDescription id="slack-approvers-on-request-description">
-            Approvers get a Slack DM for each new access request, in addition to the in-app
-            notification.
+            除了应用内通知外，审批人还会针对每个新的访问请求收到一条 Slack 私信。
           </FieldDescription>
         </FieldContent>
         <Toggle
@@ -149,7 +148,7 @@ export const SlackApproverSettings = ({
       {draft.enabled && (
         <>
           <Field>
-            <FieldLabel htmlFor="slack-approvers-integration">Slack Integration</FieldLabel>
+            <FieldLabel htmlFor="slack-approvers-integration">Slack 集成</FieldLabel>
             <Combobox
               id="slack-approvers-integration"
               isClearable={false}
@@ -160,22 +159,22 @@ export const SlackApproverSettings = ({
               getOptionLabel={(opt) => opt.label}
               renderOption={renderWorkspace}
               renderValue={renderWorkspace}
-              placeholder="Select a Slack integration..."
-              emptyMessage="No Slack integrations. Connect one under Integrations > Workflow Integrations."
+              placeholder="选择 Slack 集成..."
+              emptyMessage="暂无 Slack 集成。请在“集成 > 工作流集成”下连接一个。"
             />
             <FieldDescription>
-              Approvers are matched to Slack users by their Infisical email.
+              审批人通过其 Infisical 邮箱与 Slack 用户进行匹配。
             </FieldDescription>
           </Field>
 
           {selected && matches?.readiness === SlackDirectMessageReadiness.NeedsReconnect && (
             <Alert variant="warning">
               <TriangleAlert />
-              <AlertTitle>Reconnect {selected.label} to send DMs</AlertTitle>
+              <AlertTitle>重新连接 {selected.label} 以发送私信</AlertTitle>
               <AlertDescription>
                 {canReconnect ? (
                   <>
-                    <span>Slack needs new permissions. Existing alerts keep working.</span>
+                    <span>Slack 需要新权限。现有告警将继续正常运行。</span>
                     <AlertAction>
                       <Tooltip open={hasUnsavedChanges ? undefined : false}>
                         <TooltipTrigger asChild>
@@ -187,17 +186,17 @@ export const SlackApproverSettings = ({
                               isDisabled={hasUnsavedChanges}
                               onClick={reconnect}
                             >
-                              Reconnect
+                              重新连接
                             </Button>
                           </span>
                         </TooltipTrigger>
-                        <TooltipContent>Save your changes before reconnecting.</TooltipContent>
+                        <TooltipContent>重新连接前请保存您的更改。</TooltipContent>
                       </Tooltip>
                     </AlertAction>
                   </>
                 ) : (
                   <span>
-                    Slack needs new permissions. Ask an organization admin to reconnect it under{" "}
+                    Slack 需要新权限。请让组织管理员在以下位置重新连接：{" "}
                     {integrationsLink}.
                   </span>
                 )}
@@ -208,10 +207,9 @@ export const SlackApproverSettings = ({
           {selected && matches?.readiness === SlackDirectMessageReadiness.InstanceNotConfigured && (
             <Alert variant="warning">
               <TriangleAlert />
-              <AlertTitle>Slack DMs aren&apos;t set up on this instance</AlertTitle>
+              <AlertTitle>此实例尚未设置 Slack 私信</AlertTitle>
               <AlertDescription>
-                An instance admin has to finish the Slack app setup under Server Console &gt;
-                Integrations &gt; Slack.
+                实例管理员必须在“服务器控制台 &amp;gt; 集成 &amp;gt; Slack”下完成 Slack 应用设置。
               </AlertDescription>
             </Alert>
           )}
@@ -223,16 +221,14 @@ export const SlackApproverSettings = ({
                 <Info />
                 <AlertTitle>
                   {unmatchedApprovers.length > 0
-                    ? `${unmatchedLabel} ${unmatchedApprovers.length === 1 ? "isn't" : "aren't"} in Slack`
-                    : "Some approvers weren't checked against Slack"}
+                    ? `在 Slack 中 ${unmatchedLabel} ${unmatchedApprovers.length === 1 ? "isn't" : "aren't"}`
+                    : "部分审批人未在 Slack 中完成核验"}
                 </AlertTitle>
                 <AlertDescription>
                   {unmatchedApprovers.length > 0 &&
-                    `No Slack account has their Infisical email, so they get ${
-                      isEmailOn ? "email and in-app notifications" : "in-app notifications"
-                    } only. `}
+                    `没有 Slack 账户绑定其 Infisical 邮箱，因此他们仅会收到 ${isEmailOn ? "email and in-app notifications" : "in-app notifications"}。`}
                   {isCheckPartial &&
-                    "Large groups were only partly checked. Members without a Slack account still get the other notifications."}
+                    "大型用户组仅进行了部分检查。没有 Slack 账户的成员仍会收到其他通知。"}
                   {unmatchedApprovers.length > MAX_NAMED_UNMATCHED && (
                     <>
                       {isShowingAllUnmatched && (
@@ -248,8 +244,8 @@ export const SlackApproverSettings = ({
                         onClick={() => setIsShowingAllUnmatched((isShowing) => !isShowing)}
                       >
                         {isShowingAllUnmatched
-                          ? "Show Less"
-                          : `Show All ${unmatchedApprovers.length}`}
+                          ? "收起"
+                          : `显示全部 ${unmatchedApprovers.length}`}
                       </Button>
                     </>
                   )}
@@ -259,10 +255,9 @@ export const SlackApproverSettings = ({
 
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel htmlFor="slack-approvers-decide">Approve From Slack</FieldLabel>
+              <FieldLabel htmlFor="slack-approvers-decide">通过 Slack 批准</FieldLabel>
               <FieldDescription id="slack-approvers-decide-description">
-                Approvers can approve or deny with buttons in the DM. Turn off to require Infisical
-                sign-in for every decision.
+                审批人可以使用私信中的按钮进行批准或拒绝。关闭此选项则每次审批均需登录 Infisical。
               </FieldDescription>
             </FieldContent>
             <Toggle

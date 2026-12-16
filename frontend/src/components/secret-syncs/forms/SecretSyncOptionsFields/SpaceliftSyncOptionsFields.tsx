@@ -33,10 +33,9 @@ export const SpaceliftSyncOptionsFields = () => {
           <Field className="mb-4">
             <Field orientation="horizontal">
               <FieldContent>
-                <Label htmlFor="spacelift-write-only">Mark as secret</Label>
+                <Label htmlFor="spacelift-write-only">标记为密钥</Label>
                 <FieldDescription>
-                  Secret values are only made available to Runs and Tasks and are not accessible in
-                  the web GUI or through the API.
+                  密钥值仅提供给运行和任务使用，无法在 Web GUI 或通过 API 访问。
                 </FieldDescription>
               </FieldContent>
               <Toggle
@@ -53,11 +52,9 @@ export const SpaceliftSyncOptionsFields = () => {
       {writeOnly && !disableSecretDeletion && (
         <Alert variant="warning">
           <TriangleAlert />
-          <AlertTitle>Secret values cannot be read back</AlertTitle>
+          <AlertTitle>无法回读密钥值</AlertTitle>
           <AlertDescription>
-            Existing secret values in the Spacelift context cannot be read by Infisical. Any secret
-            values not present in Infisical will be deleted during sync. Turn on &quot;Prevent
-            secret deletion&quot; above to keep them.
+            Infisical 无法读取 Spacelift 上下文中的现有密钥值。同步期间，任何未在 Infisical 中出现的密钥值都将被删除。开启上方的“防止删除密钥”以保留它们。
           </AlertDescription>
         </Alert>
       )}

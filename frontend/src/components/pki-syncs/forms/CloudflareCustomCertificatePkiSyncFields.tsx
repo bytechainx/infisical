@@ -44,14 +44,13 @@ export const CloudflareCustomCertificatePkiSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel htmlFor="pki-sync-cloudflare-zone">
-              Zone
+              区域
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Select the Cloudflare zone (domain) where the custom SSL certificate will be
-                  uploaded.
+                  选择要上传自定义 SSL 证书的 Cloudflare 区域（域名）。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -68,7 +67,7 @@ export const CloudflareCustomCertificatePkiSyncFields = () => {
                 onChange(option.id);
               }}
               options={zones}
-              placeholder={connectionId ? "Select a zone..." : "Select a connection first"}
+              placeholder={connectionId ? "选择区域..." : "请先选择一个连接"}
               getOptionLabel={(option) => option.name}
               getOptionValue={(option) => option.id}
               getOptionKeywords={(option) => [option.id]}

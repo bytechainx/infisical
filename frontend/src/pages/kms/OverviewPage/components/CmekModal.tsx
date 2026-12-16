@@ -118,7 +118,7 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
 
     await mutation;
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "added"} key`,
+      text: `已成功 ${isUpdate ? "updated" : "added"} 密钥`,
       type: "success"
     });
     onComplete();
@@ -131,7 +131,7 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
       <div className="thin-scrollbar flex-1 space-y-4 overflow-y-auto p-4">
         <Field data-invalid={Boolean(errors.name)}>
           <FieldLabel htmlFor="cmek-name">
-            Name{" "}
+            名称{" "}
             <span aria-hidden className="text-danger">
               *
             </span>
@@ -145,7 +145,7 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
             aria-required
             isError={Boolean(errors.name)}
           />
-          <FieldDescription>Name must be slug-friendly.</FieldDescription>
+          <FieldDescription>名称必须符合 slug 格式。</FieldDescription>
           <FieldError>{errors.name?.message}</FieldError>
         </Field>
         <div className="space-y-4">
@@ -156,7 +156,7 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
                 name="keyUsage"
                 render={({ field: { onChange, value: keyUsage }, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor="cmek-key-usage">Key Usage</FieldLabel>
+                    <FieldLabel htmlFor="cmek-key-usage">密钥用途</FieldLabel>
                     <Select
                       value={keyUsage}
                       onValueChange={(e) => {
@@ -194,7 +194,7 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
                 name="algorithm"
                 render={({ field: { onChange, value: algorithm }, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor="cmek-algorithm">Algorithm</FieldLabel>
+                    <FieldLabel htmlFor="cmek-algorithm">算法</FieldLabel>
                     <Select key={selectedKeyUsage} value={algorithm} onValueChange={onChange}>
                       <SelectTrigger
                         id="cmek-algorithm"
@@ -240,8 +240,8 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
                               >
                                 <div className="flex items-center gap-2">
                                   <span>{formatKmsKeyAlgorithm(value)}</span>
-                                  {isDisabled && <Badge variant="info">Enterprise</Badge>}
-                                  {isLegacyHmac && <Badge variant="warning">Legacy</Badge>}
+                                  {isDisabled && <Badge variant="info">企业版</Badge>}
+                                  {isLegacyHmac && <Badge variant="warning">旧版</Badge>}
                                 </div>
                               </SelectItem>
                             );
@@ -256,7 +256,7 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
           )}
         </div>
         <Field data-invalid={Boolean(errors.description)}>
-          <FieldLabel htmlFor="cmek-description">Description (optional)</FieldLabel>
+          <FieldLabel htmlFor="cmek-description">描述（可选）</FieldLabel>
           <TextArea
             id="cmek-description"
             {...register("description")}
@@ -271,15 +271,14 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
             render={({ field: { onChange, value } }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Allow Export</FieldTitle>
+                  <FieldTitle>允许导出</FieldTitle>
                   <FieldDescription>
-                    Allow users with the export permission to export this key&apos;s material. This
-                    cannot be changed after the key is created.
+                    允许拥有导出权限的用户导出此密钥的密钥材料。密钥创建后无法更改此设置。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
                   id="is-exportable"
-                  aria-label="Allow Export"
+                  aria-label="允许导出"
                   variant="project"
                   checked={value}
                   onCheckedChange={onChange}
@@ -294,14 +293,14 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
           render={({ field: { onChange, value } }) => (
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Delete Protection</FieldTitle>
+                <FieldTitle>删除保护</FieldTitle>
                 <FieldDescription>
-                  Prevents this key from being deleted while enabled.
+                  启用时将防止此密钥被删除。
                 </FieldDescription>
               </FieldContent>
               <Toggle
                 id="has-delete-protection"
-                aria-label="Delete Protection"
+                aria-label="删除保护"
                 variant="project"
                 checked={value}
                 onCheckedChange={onChange}
@@ -313,11 +312,11 @@ const CmekForm = ({ onComplete, cmek }: FormProps) => {
       <SheetFooter className="justify-end border-t">
         <SheetClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </SheetClose>
         <Button variant="project" type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
-          {isUpdate ? "Update" : "Add"} Key
+          {isUpdate ? "更新" : "添加"} 密钥
         </Button>
       </SheetFooter>
     </form>
@@ -329,9 +328,9 @@ export const CmekModal = ({ isOpen, onOpenChange, cmek }: Props) => {
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>{cmek ? "Update" : "Add"} Key</SheetTitle>
+          <SheetTitle>{cmek ? "更新" : "添加"} 密钥</SheetTitle>
           <SheetDescription>
-            Configure the key and its supported cryptographic operations.
+            配置密钥及其支持的加密操作。
           </SheetDescription>
         </SheetHeader>
         {isOpen && (

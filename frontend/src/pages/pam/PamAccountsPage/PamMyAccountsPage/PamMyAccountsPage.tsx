@@ -112,7 +112,7 @@ export const PamMyAccountsPage = () => {
       { accountId, accountType },
       {
         onSuccess: () => {
-          createNotification({ text: "Account deleted", type: "success" });
+          createNotification({ text: "账户已删除", type: "success" });
           handlePopUpClose("deleteAccount");
         }
       }
@@ -124,11 +124,11 @@ export const PamMyAccountsPage = () => {
 
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title="My Accounts" />
+      <PageTitle title="我的账户" />
 
       <PageHeader
-        title="Accounts"
-        description="Access and manage privileged accounts."
+        title="账户"
+        description="访问并管理特权账户。"
         scope={ProjectType.PAM}
         icon={FolderOpen}
       />
@@ -136,12 +136,12 @@ export const PamMyAccountsPage = () => {
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>
-            Accounts
+            账户
             <DocumentationLinkBadge href={PamDocsUrls.accounts.overview} />
             <AccountsBreadcrumb orgId={currentOrg.id} folderName="My Accounts" />
           </CardTitle>
           <CardDescription>
-            Accounts you can launch sessions on, across every folder.
+            您在所有文件夹中可对其发起会话的账户。
           </CardDescription>
           <CardAction>
             <div className="flex items-center gap-3">
@@ -151,21 +151,21 @@ export const PamMyAccountsPage = () => {
                     <DropdownMenuTrigger asChild>
                       <IconButton
                         variant={selectedAccountType ? "pam" : "outline"}
-                        aria-label="Filter by account type"
+                        aria-label="按账户类型筛选"
                       >
                         <Filter />
                       </IconButton>
                     </DropdownMenuTrigger>
                   </TooltipTrigger>
-                  <TooltipContent>{selectedTypeName ?? "Filter by account type"}</TooltipContent>
+                  <TooltipContent>{selectedTypeName ?? "按账户类型筛选"}</TooltipContent>
                 </Tooltip>
                 <DropdownMenuContent align="end" sideOffset={4} className="min-w-48">
-                  <DropdownMenuLabel>Account Type</DropdownMenuLabel>
+                  <DropdownMenuLabel>账户类型</DropdownMenuLabel>
                   <DropdownMenuRadioGroup
                     value={selectedAccountType || "all"}
                     onValueChange={(val) => setSelectedAccountType(val === "all" ? "" : val)}
                   >
-                    <DropdownMenuRadioItem value="all">All Types</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="all">所有类型</DropdownMenuRadioItem>
                     {accountTypes.map((meta) => (
                       <DropdownMenuRadioItem key={meta.type} value={meta.type}>
                         <ProviderIcon
@@ -186,7 +186,7 @@ export const PamMyAccountsPage = () => {
                 </InputGroupAddon>
                 <InputGroupInput
                   ref={searchInputRef}
-                  placeholder="Search accounts..."
+                  placeholder="搜索账户..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                 />
@@ -210,12 +210,12 @@ export const PamMyAccountsPage = () => {
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  {hasActiveFilters ? "No accounts match your filters" : "No accounts available"}
+                  {hasActiveFilters ? "没有匹配筛选条件的账户" : "无可用账户"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {hasActiveFilters
-                    ? "Try adjusting your search or filters."
-                    : "Ask your PAM admin to grant you access to a folder or account."}
+                    ? "请尝试调整搜索条件或筛选器。"
+                    : "请联系您的 PAM 管理员为您授予文件夹或账户的访问权限。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -226,7 +226,7 @@ export const PamMyAccountsPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
+                <TableHead>名称</TableHead>
                 <TableHead className="w-20" />
               </TableRow>
             </TableHeader>

@@ -61,10 +61,10 @@ const createSchema = (passwordPolicy: TPasswordPolicy) =>
   z
     .object({
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password")
+      confirmPassword: z.string().min(1, "请确认你的密码")
     })
     .refine(({ confirmPassword, password }) => confirmPassword === password, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -114,10 +114,10 @@ const EnterPasswordStep = ({
     <AuthPage
       variant="focused"
       pageTitle="Account Recovery"
-      title="Enter a new password"
+      title="输入新密码"
       titleAction={
         <Button type="button" variant="link" onClick={onBack}>
-          Back
+          返回
         </Button>
       }
     >
@@ -138,7 +138,7 @@ const EnterPasswordStep = ({
             className="w-full"
             loading={isSubmitting || isPending}
           >
-            Change password
+            更改密码
           </Button>
         </Stack>
       </form>
@@ -181,7 +181,7 @@ export const AccountRecoveryResetPage = () => {
     await enableEmailAuth.mutateAsync(userDetails.verificationToken);
     setUserDetails((prev) => ({ ...prev, hasEmailAuthEnabled: true }));
     setIsEnableEmailAuthOpen(false);
-    toast.success("Email authentication has been enabled for your account.");
+    toast.success("已为您的账户启用邮箱认证。");
   };
 
   const handleConfirmEmail = async () => {
@@ -217,10 +217,10 @@ export const AccountRecoveryResetPage = () => {
       <AuthPage
         variant="focused"
         pageTitle="Account Recovery"
-        title="Confirm your email"
+        title="确认您的邮箱"
         description={
           <>
-            Recover the account for <span className={styles.recipient}>{email}</span>
+            为以下用户恢复账户： <span className={styles.recipient}>{email}</span>
           </>
         }
       >
@@ -232,7 +232,7 @@ export const AccountRecoveryResetPage = () => {
           loading={isVerifying}
           onClick={handleConfirmEmail}
         >
-          Confirm email
+          确认邮箱
         </Button>
       </AuthPage>
     );
@@ -241,17 +241,17 @@ export const AccountRecoveryResetPage = () => {
   const methods = [
     {
       method: RecoveryMethod.ChangePassword,
-      label: "Change your password",
-      description: "Use this if you normally sign in with email and password.",
+      label: "更改您的密码",
+      description: "如果您通常使用邮箱和密码登录，请使用此方式。",
       disabledReason: userDetails.hasEmailAuthEnabled
         ? undefined
         : "You need email sign-in enabled to use this recovery method."
     },
     {
       method: RecoveryMethod.DomainOrSSOChange,
-      label: "Domain or SSO change",
+      label: "域名或 SSO 更改",
       description:
-        "Use this if you only signed in with Google or SSO and lost that account after a company domain change.",
+        "如果您之前仅通过 Google 或 SSO 登录，且在公司域名变更后失去了该账户，请使用此方式。",
       disabledReason: userDetails.hasEmailAuthEnabled
         ? "You already have email sign-in enabled."
         : undefined
@@ -262,15 +262,15 @@ export const AccountRecoveryResetPage = () => {
     <AuthPage
       variant="focused"
       pageTitle="Account Recovery"
-      title="Recover your account"
+      title="恢复您的账户"
       description={
         <>
-          Email verified for <span className={styles.recipient}>{email}</span>
+          已验证邮箱： <span className={styles.recipient}>{email}</span>
         </>
       }
       wide
     >
-      <List label="Recovery methods">
+      <List label="恢复方式">
         {methods.map(({ method, label, description, disabledReason }) => (
           <ListRow
             key={method}
@@ -286,19 +286,18 @@ export const AccountRecoveryResetPage = () => {
         ))}
       </List>
       <Text muted>
-        If your company changed email domains and you used Google sign-in, choose Domain or SSO
-        change to set a password for your new email.
+        如果贵公司更改了邮箱域名，且您之前使用 Google 登录，请选择“域名或 SSO 变更”为您的新邮箱设置密码。
       </Text>
       <AlertDialog open={isEnableEmailAuthOpen} onOpenChange={setIsEnableEmailAuthOpen}>
-        <AlertDialogContent confirmText="enable" pending={enableEmailAuth.isPending}>
+        <AlertDialogContent confirmText="启用" pending={enableEmailAuth.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Enable email authentication</AlertDialogTitle>
+            <AlertDialogTitle>启用邮箱认证</AlertDialogTitle>
             <AlertDialogDescription>
-              Enable email and password sign-in for {email}?
+              启用邮箱和密码登录： {email}?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="accent"
               onClick={(event) => {
@@ -306,7 +305,7 @@ export const AccountRecoveryResetPage = () => {
                 handleEnableEmailAuth();
               }}
             >
-              Enable
+              启用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

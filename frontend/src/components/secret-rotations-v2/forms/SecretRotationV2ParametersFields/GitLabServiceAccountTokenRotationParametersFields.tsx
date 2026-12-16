@@ -61,7 +61,7 @@ export const GitLabServiceAccountTokenRotationParametersFields = () => {
               id="gitlab-service-account-label"
               htmlFor="gitlab-service-account"
             >
-              Service Account
+              服务账户
             </FieldLabelWithTooltip>
             <Combobox
               id="gitlab-service-account"
@@ -73,17 +73,17 @@ export const GitLabServiceAccountTokenRotationParametersFields = () => {
               value={serviceAccounts?.find((account) => account.id === value) ?? null}
               onValueChange={(option) => onChange(option?.id ?? "")}
               options={serviceAccounts ?? []}
-              placeholder="Select a service account..."
+              placeholder="选择服务账户..."
               getOptionLabel={(account) => account.name}
               getOptionValue={(account) => account.id}
               getOptionKeywords={(account) => [account.username]}
               renderOption={renderServiceAccountOption}
-              emptyMessage={serviceAccountsErrorMessage ?? "This group has no service accounts."}
+              emptyMessage={serviceAccountsErrorMessage ?? "此用户组没有服务账户。"}
               modal
             />
             {(isUpdate || error?.message) && (
               <FieldFeedback
-                description={isUpdate ? "Cannot be updated." : undefined}
+                description={isUpdate ? "无法更新。" : undefined}
                 error={error?.message}
               />
             )}

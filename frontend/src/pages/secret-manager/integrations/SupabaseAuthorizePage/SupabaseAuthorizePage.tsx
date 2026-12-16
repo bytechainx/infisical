@@ -57,14 +57,14 @@ export const SupabaseAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Supabase Integration" />
+      <PageTitle title="授权 Supabase 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Supabase Integration</CardTitle>
+          <CardTitle>Supabase 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="SupabaseAuthorizePage-field-1">Supabase API Token</FieldLabel>
+            <FieldLabel htmlFor="SupabaseAuthorizePage-field-1">Supabase API 令牌</FieldLabel>
             <Input
               id="SupabaseAuthorizePage-field-1"
               aria-describedby="SupabaseAuthorizePage-field-1-feedback"
@@ -80,7 +80,7 @@ export const SupabaseAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Supabase
+            连接到 Supabase
           </Button>
         </CardFooter>
       </Card>

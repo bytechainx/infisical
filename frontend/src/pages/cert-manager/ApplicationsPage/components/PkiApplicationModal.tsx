@@ -41,9 +41,9 @@ const schema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Name is required")
+    .min(1, "名称为必填项")
     .max(64)
-    .regex(SLUG_REGEX, "Name must contain only lowercase letters, numbers, and hyphens"),
+    .regex(SLUG_REGEX, "名称只能包含小写字母、数字和连字符"),
   description: z.string().trim().max(256).optional(),
   profileIds: z.array(z.object({ value: z.string(), label: z.string() })).optional()
 });
@@ -116,7 +116,7 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
           name: data.name,
           description: data.description?.length ? data.description : null
         });
-        createNotification({ type: "success", text: "Application updated" });
+        createNotification({ type: "success", text: "应用已更新" });
       } else {
         const selectedIds = (data.profileIds ?? []).map((p) => p.value);
         const created = await create.mutateAsync({
@@ -124,7 +124,7 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
           description: data.description,
           profileIds: selectedIds
         });
-        createNotification({ type: "success", text: "Application created" });
+        createNotification({ type: "success", text: "应用已创建" });
         handlePopUpToggle("application", false);
         // Land on Settings rather than the empty inventory: attaching a profile is the next step
         // before the application can issue anything.
@@ -156,11 +156,11 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
       >
         <DialogContent isPending={isSubmitting}>
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit Application" : "Create Application"}</DialogTitle>
+            <DialogTitle>{editing ? "编辑应用" : "创建应用"}</DialogTitle>
             <DialogDescription>
               {editing
-                ? "Update this Application's name and description."
-                : "A logical grouping for a service or workload that needs certificates."}
+                ? "更新此应用的名称和描述。"
+                : "针对需要证书的服务或工作负载的逻辑分组。"}
             </DialogDescription>
           </DialogHeader>
 
@@ -172,7 +172,7 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
                   name="name"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor={`${inputId}-name`}>Name</FieldLabel>
+                      <FieldLabel htmlFor={`${inputId}-name`}>名称</FieldLabel>
                       <FieldContent>
                         <Input
                           {...field}
@@ -192,13 +192,13 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
                   name="description"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor={`${inputId}-description`}>Description</FieldLabel>
+                      <FieldLabel htmlFor={`${inputId}-description`}>描述</FieldLabel>
                       <FieldContent>
                         <TextArea
                           {...field}
                           id={`${inputId}-description`}
                           isError={Boolean(error)}
-                          placeholder="Issues and rotates certificates for my application stack."
+                          placeholder="为我的应用技术栈签发并轮换证书。"
                         />
                       </FieldContent>
                       {error ? <FieldError>{error.message}</FieldError> : null}
@@ -212,7 +212,7 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
                     render={({ field, fieldState: { error } }) => (
                       <Field>
                         <FieldLabel htmlFor={`${inputId}-profiles`}>
-                          Certificate Profiles
+                          证书配置文件
                         </FieldLabel>
                         <FieldContent>
                           <Combobox
@@ -227,12 +227,11 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
                             getOptionLabel={(option) => option.label}
                             options={profileOptions}
                             creation={profileCreation}
-                            placeholder="Select profiles to attach..."
+                            placeholder="选择要关联的配置文件..."
                           />
                         </FieldContent>
                         <FieldDescription>
-                          Select the profiles this application can issue certificates from. You can
-                          also attach them later from the application&apos;s settings.
+                          选择此应用可用于签发证书的配置文件。您也可以稍后在应用设置中进行关联。
                         </FieldDescription>
                         {error ? <FieldError>{error.message}</FieldError> : null}
                       </Field>
@@ -248,10 +247,10 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
                 isDisabled={isSubmitting}
                 onClick={requestDiscard}
               >
-                Cancel
+                取消
               </Button>
               <Button type="submit" variant="project" isPending={isSubmitting}>
-                {editing ? "Save Changes" : "Create Application"}
+                {editing ? "保存更改" : "创建应用"}
               </Button>
             </DialogFooter>
           </form>
@@ -261,8 +260,8 @@ export const PkiApplicationModal = ({ popUp, handlePopUpToggle }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Application Changes?"
-        description="Your unsaved application settings will be lost."
+        title="确定要放弃应用更改吗？"
+        description="您未保存的应用设置将丢失。"
       />
     </>
   );

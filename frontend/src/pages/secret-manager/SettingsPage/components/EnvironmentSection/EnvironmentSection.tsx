@@ -101,7 +101,7 @@ export const EnvironmentSection = () => {
       });
 
       createNotification({
-        text: "Environment scheduled for deletion",
+        text: "环境已计划删除",
         type: "success"
       });
 
@@ -129,7 +129,7 @@ export const EnvironmentSection = () => {
       });
 
       createNotification({
-        text: "Successfully restored environment",
+        text: "环境恢复成功",
         type: "success"
       });
 
@@ -152,7 +152,7 @@ export const EnvironmentSection = () => {
       });
 
       createNotification({
-        text: "Successfully deleted environment",
+        text: "环境删除成功",
         type: "success"
       });
 
@@ -165,10 +165,9 @@ export const EnvironmentSection = () => {
   return (
     <Card id="environments" className="mb-6 scroll-m-6">
       <CardHeader>
-        <CardTitle>Environments</CardTitle>
+        <CardTitle>环境</CardTitle>
         <CardDescription>
-          Choose which environments will show up in your dashboard like development, staging,
-          production.
+          选择要在控制台中显示的环境，例如 development、staging、production。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -190,7 +189,7 @@ export const EnvironmentSection = () => {
                 isDisabled={!isAllowed || isExternalMutationPending || isTableMutationPending}
               >
                 <PlusIcon className="size-4" />
-                Create Environment
+                创建环境
               </Button>
             )}
           </ProjectPermissionCan>
@@ -226,11 +225,10 @@ export const EnvironmentSection = () => {
         <AlertDialogContent className="sm:max-w-xl!">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Schedule deletion of {deleteEnvData?.name ?? "environment"}?
+              计划删除 {deleteEnvData?.name ?? "环境"}?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              The {deleteEnvData?.slug ?? ""} environment will be inaccessible immediately, then
-              permanently deleted on{" "}
+              该 {deleteEnvData?.slug ?? ""} 环境将立即无法访问，并将于以下时间被永久删除：{" "}
               <span className="font-medium text-foreground">
                 {format(addDays(new Date(), 14), "MMM d, yyyy")}
               </span>
@@ -238,14 +236,13 @@ export const EnvironmentSection = () => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <ul className="list-disc pl-4 text-sm text-label">
-            <li>Restore anytime within 14 days. Secrets, folders, and history are preserved.</li>
-            <li>After 14 days, all secret data is wiped and cannot be recovered.</li>
+            <li>14 天内随时可恢复。密钥、文件夹和历史记录均会保留。</li>
+            <li>14 天后，所有密钥数据将被清除且无法恢复。</li>
           </ul>
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              Service tokens and integrations referencing {deleteEnvData?.slug ?? ""} will fail to
-              resolve. Fix or remove them before the grace period ends.
+              服务令牌与集成正引用 {deleteEnvData?.slug ?? ""} 将无法解析。请在宽限期结束前修复或移除它们。
             </AlertDescription>
           </Alert>
           <AlertDialogFooter className="sm:justify-between">
@@ -255,10 +252,10 @@ export const EnvironmentSection = () => {
               onClick={onSwitchToHardDelete}
               isDisabled={isDeletePending}
             >
-              Delete Now
+              立即删除
             </Button>
             <div className="flex gap-2">
-              <AlertDialogCancel isDisabled={isDeletePending}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel isDisabled={isDeletePending}>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="project"
                 onClick={(event) => {
@@ -267,7 +264,7 @@ export const EnvironmentSection = () => {
                 }}
                 isPending={isDeletePending}
               >
-                Confirm
+                确认
               </AlertDialogAction>
             </div>
           </AlertDialogFooter>
@@ -282,22 +279,20 @@ export const EnvironmentSection = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Restore {restoreEnvData?.name ?? "environment"}?</AlertDialogTitle>
+            <AlertDialogTitle>恢复 {restoreEnvData?.name ?? "环境"}?</AlertDialogTitle>
             <AlertDialogDescription>
-              The {restoreEnvData?.slug ?? ""} environment will become accessible again with its
-              secrets, folders, and history preserved. Service tokens and integrations referencing
-              it will begin resolving again.
+              该 {restoreEnvData?.slug ?? ""} 环境将恢复可访问状态，其密钥、文件夹和历史记录均会保留。引用该环境的服务令牌和集成将重新开始解析。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isRestorePending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isRestorePending}>取消</AlertDialogCancel>
             <Button
               variant="project"
               size="sm"
               onClick={() => onEnvRestoreSubmit().catch(() => undefined)}
               isPending={isRestorePending}
             >
-              Restore Environment
+              恢复环境
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -313,26 +308,23 @@ export const EnvironmentSection = () => {
         <AlertDialogContent className="sm:max-w-xl!">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Permanently delete {hardDeleteEnvData?.name ?? "environment"}?
+              永久删除 {hardDeleteEnvData?.name ?? "环境"}?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Bypass the grace period and wipe {hardDeleteEnvData?.slug ?? ""} immediately. All
-              secrets, folders, and history will be lost. This cannot be undone.
+              跳过宽限期并直接清除 {hardDeleteEnvData?.slug ?? ""} 立即生效。所有密钥、文件夹和历史记录都将丢失。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <Alert variant="danger">
             <TriangleAlertIcon />
             <AlertDescription>
-              All secrets and folders will be wiped from storage. Any service token or integration
-              referencing {hardDeleteEnvData?.slug ?? ""} will fail immediately and cannot be
-              restored from this UI.
+              所有密钥和文件夹都将从存储中清除。任何引用了 {hardDeleteEnvData?.slug ?? ""} 将立即失败，且无法从此界面恢复。
             </AlertDescription>
           </Alert>
           <AlertDialogConfirmationField
             onConfirm={() => onEnvHardDeleteSubmit().catch(() => undefined)}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -340,7 +332,7 @@ export const EnvironmentSection = () => {
                 onEnvHardDeleteSubmit().catch(() => undefined);
               }}
             >
-              Delete Now
+              立即删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

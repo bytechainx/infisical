@@ -31,9 +31,9 @@ export const EditExternalKmsCredentialsModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit KMS Credentials</DialogTitle>
+          <DialogTitle>编辑 KMS 凭据</DialogTitle>
           <DialogDescription>
-            Update the credentials, region, and key used by this external KMS.
+            更新此外部 KMS 使用的凭据、区域和密钥。
           </DialogDescription>
         </DialogHeader>
         {isPending && (

@@ -37,12 +37,12 @@ const NONE = "none";
 const InviteLinks = ({ links }: { links: readonly InviteLink[] }) => (
   <Stack gap={16}>
     {links.map((invite) => (
-      <Field key={invite.email} label={`Invite for ${invite.email}`}>
+      <Field key={invite.email} label={`${invite.email} 的邀请`}>
         <Inline gap={4} wrap={false}>
-          <Input readOnly value={invite.link} aria-label={`Invitation link for ${invite.email}`} />
+          <Input readOnly value={invite.link} aria-label={`${invite.email} 的邀请链接`} />
           <CopyButton
             value={invite.link}
-            label={`Copy invitation link for ${invite.email}`}
+            label={`复制 ${invite.email} 的邀请链接`}
             failure="Couldn't access the clipboard. Select the link in the field and copy it."
           />
         </Inline>
@@ -62,15 +62,15 @@ const InviteSheetHeader = ({
 }) =>
   subOrg ? (
     <SheetHeader>
-      <SheetTitle>Add members</SheetTitle>
+      <SheetTitle>添加成员</SheetTitle>
     </SheetHeader>
   ) : (
     <SheetHeader>
-      <SheetTitle>{`Invite others to ${orgName}`}</SheetTitle>
+      <SheetTitle>{`邀请其他人加入 ${orgName}`}</SheetTitle>
       <SheetDescription>
         {hasLinks
-          ? "No email provider is set up. Share these invite links manually."
-          : "Invites are tied to one email address and expire after 1 day."}
+          ? "尚未设置邮件服务提供商。请手动分享这些邀请链接。"
+          : "邀请绑定到单个电子邮件地址，并在 1 天后过期。"}
       </SheetDescription>
     </SheetHeader>
   );
@@ -82,12 +82,12 @@ const RootUserPicker = ({ open, ...props }: PickerProps & { open: boolean }) => 
   return (
     <Combobox
       multiple
-      label="Users"
-      placeholder="Add one or more users..."
+      label="用户"
+      placeholder="添加一个或多个用户..."
       emptyText={
         isPending
-          ? "Loading users..."
-          : "All root organization users are already in this sub-organization"
+          ? "正在加载用户..."
+          : "所有根组织用户均已在此子组织中"
       }
       options={available.map(({ username }) => ({ value: username, label: username }))}
       {...props}
@@ -246,7 +246,7 @@ export const InviteUsersSheet = ({
               }}
             >
               <Stack gap={16}>
-                <Field label={subOrg ? "Users" : "Emails"} error={error}>
+                <Field label={subOrg ? "用户" : "邮箱"} error={error}>
                   {subOrg ? (
                     <RootUserPicker
                       open={open}
@@ -256,7 +256,7 @@ export const InviteUsersSheet = ({
                     />
                   ) : (
                     <TagsInput
-                      label="Emails"
+                      label="邮箱"
                       placeholder="email@example.com, email2@example.com"
                       value={emails}
                       invalid={Boolean(error)}
@@ -266,18 +266,18 @@ export const InviteUsersSheet = ({
                     />
                   )}
                 </Field>
-                <Field label="Assign organization role">
+                <Field label="分配组织角色">
                   <RoleSelect
-                    label="Assign organization role"
+                    label="分配组织角色"
                     value={role ?? defaultRole}
                     onChange={setRole}
                     roles={orgRoles}
                   />
                 </Field>
-                <Field label="Assign users to a product" optional>
+                <Field label="将用户分配到产品" optional>
                   <OptionSelect
-                    label="Assign users to a product"
-                    placeholder="Select a product..."
+                    label="将用户分配到产品"
+                    placeholder="选择产品..."
                     value={product}
                     onChange={(value) => {
                       setProduct(value);
@@ -285,7 +285,7 @@ export const InviteUsersSheet = ({
                       setProjectRole("member");
                     }}
                     options={[
-                      { value: NONE, label: "None" },
+                      { value: NONE, label: "无" },
                       ...availableProducts.map((entry) => ({
                         value: entry.type,
                         label: productOf(entry.type).label
@@ -294,10 +294,10 @@ export const InviteUsersSheet = ({
                   />
                 </Field>
                 {selectedProduct && !selectedProduct.isSingleton && (
-                  <Field label="Assign users to projects" optional>
+                  <Field label="将用户分配到项目" optional>
                     <MultiSelect
-                      label="Assign users to projects"
-                      placeholder="Select projects..."
+                      label="将用户分配到项目"
+                      placeholder="选择项目..."
                       searchable
                       options={productProjects.map((project) => ({
                         value: project.id,
@@ -313,15 +313,15 @@ export const InviteUsersSheet = ({
                 )}
                 {selectedProduct && (
                   <Field
-                    label={selectedProduct.isSingleton ? "Product role" : "Project role"}
+                    label={selectedProduct.isSingleton ? "产品角色" : "项目角色"}
                     description={
                       selectedProduct.isSingleton || projects.length < 2
                         ? undefined
-                        : "Only built-in roles are available for multiple projects."
+                        : "多项目仅支持内置角色。"
                     }
                   >
                     <RoleSelect
-                      label={selectedProduct.isSingleton ? "Product role" : "Project role"}
+                      label={selectedProduct.isSingleton ? "产品角色" : "项目角色"}
                       value={projectRole}
                       onChange={setProjectRole}
                       options={projectRoleOptions}
@@ -336,15 +336,15 @@ export const InviteUsersSheet = ({
           <Inline gap={8} justify="end">
             {links ? (
               <Button variant="primary" onClick={close}>
-                Done
+                完成
               </Button>
             ) : (
               <>
                 <Button variant="ghost" onClick={close}>
-                  Cancel
+                  取消
                 </Button>
                 <Button variant="primary" type="submit" form="invite-users" loading={pending}>
-                  Add members
+                  添加成员
                 </Button>
               </>
             )}

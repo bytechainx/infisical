@@ -46,13 +46,13 @@ export const CaCrossSignedCertActionsMenu = ({
     {
       popUp: "generateCrossSignCsr",
       Icon: FileSignatureIcon,
-      label: "Generate CSR",
+      label: "生成 CSR",
       disabledReason: getDisabledReason(canGenerateCsr, GENERATE_CSR_DENIED_TEXT, true)
     },
     {
       popUp: "importCrossSignedCert",
       Icon: UploadIcon,
-      label: "Replace",
+      label: "替换",
       disabledReason: getDisabledReason(
         canManageCrossSignedCert,
         "You don't have permission to replace the cross-signed certificate for this CA",
@@ -62,7 +62,7 @@ export const CaCrossSignedCertActionsMenu = ({
     {
       popUp: "removeCrossSignedCert",
       Icon: TrashIcon,
-      label: "Remove",
+      label: "移除",
       variant: "danger",
       disabledReason: getDisabledReason(
         canManageCrossSignedCert,
@@ -75,7 +75,7 @@ export const CaCrossSignedCertActionsMenu = ({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <IconButton variant="ghost" size="xs" aria-label="Cross-signed certificate options">
+        <IconButton variant="ghost" size="xs" aria-label="交叉签名证书选项">
           <EllipsisIcon />
         </IconButton>
       </DropdownMenuTrigger>
@@ -84,7 +84,7 @@ export const CaCrossSignedCertActionsMenu = ({
           onClick={() => downloadTxtFile(`${caName}-cross-signed.pem`, crossSignedCert.certificate)}
         >
           <DownloadIcon />
-          Download Certificate
+          下载证书
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() =>
@@ -92,7 +92,7 @@ export const CaCrossSignedCertActionsMenu = ({
           }
         >
           <DownloadIcon />
-          Download Certificate Chain
+          下载证书链
         </DropdownMenuItem>
         {actions.map((action) => (
           <Tooltip key={action.popUp} open={action.disabledReason ? undefined : false}>

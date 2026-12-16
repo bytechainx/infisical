@@ -16,27 +16,25 @@ export const NativeIntegrationsDeprecationAlert = () => {
   return (
     <Alert variant="warning" className="mb-4">
       <TriangleAlertIcon />
-      <AlertTitle>Migrate to Secret Syncs</AlertTitle>
+      <AlertTitle>迁移至密钥同步</AlertTitle>
       <AlertDescription className="inline">
-        Native Integrations are being retired on {NATIVE_INTEGRATION_DEPRECATION_DATE}.{" "}
+        原生集成将于以下日期停用 {NATIVE_INTEGRATION_DEPRECATION_DATE}.{" "}
         <Link
           to={ROUTE_PATHS.SecretManager.IntegrationsListPage.path}
           params={{ orgId: currentOrg.id, projectId: currentProject.id }}
           search={{ selectedTab: IntegrationsListPageTabs.SecretSyncs }}
           className="inline underline hover:opacity-80"
         >
-          Secret Syncs
+          密钥同步
         </Link>{" "}
-        are the new, recommended way to sync Infisical secrets to third-party services, offering
-        more features and supporting all the same services. Your existing integrations will keep
-        syncing until the retirement date.{" "}
+        是推荐的新方式，用于将 Infisical 密钥同步至第三方服务，提供更多功能并支持所有原有服务。您现有的集成将继续同步，直至弃用日期。{" "}
         <a
           href="https://infisical.com/docs/integrations/secret-syncs/native-integrations-migration"
           target="_blank"
           rel="noreferrer"
           className="underline hover:opacity-80"
         >
-          Read more about the migration to Secret Syncs
+          了解更多关于迁移至密钥同步的信息
         </a>
         .
       </AlertDescription>

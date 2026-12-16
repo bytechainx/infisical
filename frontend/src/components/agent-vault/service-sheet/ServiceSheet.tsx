@@ -274,7 +274,7 @@ const PrefillTypeField = ({
   const labelId = useId();
   return (
     <Field>
-      <FieldLabel id={labelId}>Service Type</FieldLabel>
+      <FieldLabel id={labelId}>服务类型</FieldLabel>
       <FieldContent>
         <Select value={value} onValueChange={(next) => onChange(next as AgentVaultServiceType)}>
           <SelectTrigger aria-labelledby={labelId} className="w-full">
@@ -738,7 +738,7 @@ export const ServiceSheet = ({
       }
 
       createNotification({
-        text: `Service "${data.name}" ${isUpdate ? "updated" : "created"}`,
+        text: `服务“${data.name}”${isUpdate ? "updated" : "created"}`,
         type: "success"
       });
 
@@ -1056,9 +1056,9 @@ export const ServiceSheet = ({
         <SheetHeader>
           {isTemplateStep ? (
             <>
-              <SheetTitle>Choose a template</SheetTitle>
+              <SheetTitle>选择模板</SheetTitle>
               <SheetDescription>
-                Start from a template, or configure the service yourself.
+                从模板开始，或自行配置服务。
               </SheetDescription>
             </>
           ) : (
@@ -1073,7 +1073,7 @@ export const ServiceSheet = ({
                 {template?.name ?? (isUpdate ? service?.name : customName)}
                 <DocumentationLinkBadge href={SERVICE_DOCS_URL} />
               </SheetTitle>
-              <SheetDescription>Set up the service and its credentials.</SheetDescription>
+              <SheetDescription>设置服务及其凭据。</SheetDescription>
             </>
           )}
         </SheetHeader>
@@ -1090,7 +1090,7 @@ export const ServiceSheet = ({
               <div className="flex min-h-0 flex-1 overflow-hidden">
                 <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
                   <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                    Setup steps
+                    设置步骤
                   </p>
                   <Stepper
                     activeStep={step}
@@ -1203,11 +1203,11 @@ export const ServiceSheet = ({
                 <aside className="hidden w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-border px-6 py-6 lg:flex">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                      Step {step + 1} · {current.rightLabel}
+                      步骤 {step + 1} · {current.rightLabel}
                     </p>
                     <DocumentationLinkBadge href={current.docsUrl ?? SERVICE_DOCS_URL} />
                   </div>
-                  <p className="text-sm font-semibold text-foreground">What this step does</p>
+                  <p className="text-sm font-semibold text-foreground">此步骤的作用</p>
                   <p className="text-sm leading-relaxed text-muted">{current.rightDescription}</p>
                   {current.rightTip && (
                     <p className="text-sm leading-relaxed text-muted">{current.rightTip}</p>
@@ -1217,12 +1217,12 @@ export const ServiceSheet = ({
 
               <SheetFooter className="items-center justify-between border-t">
                 <span className="text-xs text-muted">
-                  {isSigningIn && "Finish or cancel signing in first."}
-                  {!isSigningIn && isDirty && "Unsaved changes"}
+                  {isSigningIn && "请先完成或取消登录。"}
+                  {!isSigningIn && isDirty && "未保存的更改"}
                 </span>
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-muted">
-                    Step {step + 1} of {steps.length}
+                    步骤 {step + 1} 共 {steps.length}
                   </span>
                   {step > 0 && (
                     <Button
@@ -1233,7 +1233,7 @@ export const ServiceSheet = ({
                         stepKeys[step - 1] === ServiceStep.Template ? returnToTemplates : goBack
                       }
                     >
-                      Back
+                      返回
                     </Button>
                   )}
                   <Button
@@ -1243,7 +1243,7 @@ export const ServiceSheet = ({
                     isDisabled={isAwaitingAuthorization || isSigningIn}
                     isPending={isLastStep && isSubmitting}
                   >
-                    {isLastStep ? saveLabel : "Continue"}
+                    {isLastStep ? saveLabel : "继续"}
                   </Button>
                 </div>
               </SheetFooter>
@@ -1263,7 +1263,7 @@ export const ServiceSheet = ({
               <AlertDialogDescription>{membersNotice?.description}</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+              <AlertDialogCancel variant="outline">取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="danger"
                 onClick={() => {
@@ -1274,7 +1274,7 @@ export const ServiceSheet = ({
                   })();
                 }}
               >
-                Remove and Save
+                移除并保存
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -1284,8 +1284,8 @@ export const ServiceSheet = ({
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Changes?"
-          description="Your changes will be lost."
+          title="放弃更改？"
+          description="您的更改将会丢失。"
         />
       </SheetContent>
     </Sheet>

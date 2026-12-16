@@ -144,15 +144,15 @@ export const ChecklyConfigurePage = () => {
     integrationAuthGroups &&
     targetAppId ? (
     <div className="flex h-full w-full flex-col items-center justify-center bg-linear-to-tr from-surface-base to-page-deep py-6">
-      <PageTitle title="Set Up Checkly Integration" />
+      <PageTitle title="配置 Checkly 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Checkly.png" height={30} width={30} alt="Checkly logo" />
-            <span>Checkly Integration</span>
+            <img src="/images/integrations/Checkly.png" height={30} width={30} alt="Checkly 徽标" />
+            <span>Checkly 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync to Checkly environment variables.
+            选择要同步到 Checkly 环境变量的 Infisical 环境。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -162,7 +162,7 @@ export const ChecklyConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -171,8 +171,8 @@ export const ChecklyConfigurePage = () => {
         <CardContent className="flex flex-col gap-5">
           <Tabs defaultValue={TabSections.Connection}>
             <TabsList variant="project">
-              <TabsTrigger value={TabSections.Connection}>Connection</TabsTrigger>
-              <TabsTrigger value={TabSections.Options}>Options</TabsTrigger>
+              <TabsTrigger value={TabSections.Connection}>连接</TabsTrigger>
+              <TabsTrigger value={TabSections.Options}>选项</TabsTrigger>
             </TabsList>
             <TabsContent value={TabSections.Connection}>
               <motion.div
@@ -184,7 +184,7 @@ export const ChecklyConfigurePage = () => {
               >
                 <Field className="mb-4" data-invalid={false}>
                   <FieldLabel htmlFor="checkly-infisical-project-environment">
-                    Infisical Project Environment
+                    Infisical 项目环境
                   </FieldLabel>
                   <Select
                     value={selectedSourceEnvironment}
@@ -206,16 +206,16 @@ export const ChecklyConfigurePage = () => {
                   </Select>
                 </Field>
                 <Field className="mb-4" data-invalid={false}>
-                  <FieldLabel htmlFor="checkly-secrets-path">Secrets Path</FieldLabel>
+                  <FieldLabel htmlFor="checkly-secrets-path">密钥路径</FieldLabel>
                   <Input
                     value={secretPath}
                     onChange={(evt) => setSecretPath(evt.target.value)}
-                    placeholder="Provide a path, default is /"
+                    placeholder="请提供路径，默认为 /"
                     id="checkly-secrets-path"
                   />
                 </Field>
                 <Field className="mb-4" data-invalid={false}>
-                  <FieldLabel htmlFor="checkly-checkly-account">Checkly Account</FieldLabel>
+                  <FieldLabel htmlFor="checkly-checkly-account">Checkly 账户</FieldLabel>
                   <Select
                     value={targetAppId}
                     onValueChange={(val) => setTargetAppId(val)}
@@ -236,7 +236,7 @@ export const ChecklyConfigurePage = () => {
                         ))
                       ) : (
                         <SelectItem value="none" key="target-app-none">
-                          No apps found
+                          未找到应用
                         </SelectItem>
                       )}
                     </SelectContent>
@@ -244,7 +244,7 @@ export const ChecklyConfigurePage = () => {
                 </Field>
                 <Field className="mb-4" data-invalid={false}>
                   <FieldLabel htmlFor="checkly-checkly-group-optional-">
-                    Checkly Group (Optional)
+                    Checkly 分组（可选）
                   </FieldLabel>
                   <Select value={targetGroupId} onValueChange={(val) => setTargetGroupId(val)}>
                     <SelectTrigger className="w-full" id="checkly-checkly-group-optional-">
@@ -262,7 +262,7 @@ export const ChecklyConfigurePage = () => {
                         ))
                       ) : (
                         <SelectItem value="none" key="target-group-none">
-                          No groups found
+                          未找到用户组
                         </SelectItem>
                       )}
                     </SelectContent>
@@ -280,12 +280,12 @@ export const ChecklyConfigurePage = () => {
               >
                 <Field className="mb-4 pb-39" data-invalid={false}>
                   <FieldLabel htmlFor="checkly-append-secret-names-with-">
-                    Append Secret Names with...
+                    在密钥名称后追加...
                   </FieldLabel>
                   <Input
                     value={secretSuffix}
                     onChange={(evt) => setSecretSuffix(evt.target.value)}
-                    placeholder="Provide a suffix for secret names, default is no suffix"
+                    placeholder="为密钥名称提供后缀，默认无后缀"
                     id="checkly-append-secret-names-with-"
                   />
                 </Field>
@@ -295,14 +295,14 @@ export const ChecklyConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Checkly Integration" />
+      <PageTitle title="配置 Checkly 集成" />
       {isIntegrationAuthAppsLoading || isintegrationAuthGroupsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -314,7 +314,7 @@ export const ChecklyConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -323,7 +323,7 @@ export const ChecklyConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

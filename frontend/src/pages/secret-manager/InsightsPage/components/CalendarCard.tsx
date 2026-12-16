@@ -33,8 +33,8 @@ export const CalendarCard = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Rotation & Reminder Calendar</CardTitle>
-        <CardDescription>View upcoming secret rotations and reminders</CardDescription>
+        <CardTitle>轮换与提醒日历</CardTitle>
+        <CardDescription>查看即将进行的密钥轮换和提醒</CardDescription>
         <CardAction>
           <div className="ml-4 flex items-center gap-1">
             <IconButton

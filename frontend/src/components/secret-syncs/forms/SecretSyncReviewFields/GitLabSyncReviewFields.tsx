@@ -18,38 +18,38 @@ export const GitLabSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{scope}</DetailValue>
       </Detail>
       {scope === GitLabSyncScope.Project && (
         <Detail>
-          <DetailLabel>Project Name</DetailLabel>
+          <DetailLabel>项目名称</DetailLabel>
           <DetailValue>{projectName}</DetailValue>
         </Detail>
       )}
       {scope === GitLabSyncScope.Group && (
         <Detail>
-          <DetailLabel>Group Name</DetailLabel>
+          <DetailLabel>用户组名称</DetailLabel>
           <DetailValue>{groupName}</DetailValue>
         </Detail>
       )}
       {targetEnvironment && (
         <Detail>
-          <DetailLabel>Environment</DetailLabel>
+          <DetailLabel>环境</DetailLabel>
           <DetailValue>{targetEnvironment}</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Protect Secrets</DetailLabel>
-        <DetailValue>{shouldProtectSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>保护密钥</DetailLabel>
+        <DetailValue>{shouldProtectSecrets ? "是" : "否"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Mask Secrets</DetailLabel>
-        <DetailValue>{shouldMaskSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>掩码密钥</DetailLabel>
+        <DetailValue>{shouldMaskSecrets ? "是" : "否"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Hide Secrets</DetailLabel>
-        <DetailValue>{shouldHideSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>隐藏密钥</DetailLabel>
+        <DetailValue>{shouldHideSecrets ? "是" : "否"}</DetailValue>
       </Detail>
     </>
   );

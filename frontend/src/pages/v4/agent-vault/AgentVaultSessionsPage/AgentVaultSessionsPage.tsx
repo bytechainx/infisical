@@ -106,14 +106,14 @@ const METADATA_FIELD = "metadata";
 const FILTER_FIELDS: FilterBarField[] = [
   {
     key: "status",
-    label: "Status",
+    label: "状态",
     type: "multi-select",
     options: Object.values(AgentVaultSessionStatus).map((status) => ({
       value: status,
       label: STATUS[status].label
     }))
   },
-  { key: METADATA_FIELD, label: "Metadata", type: "key-value", max: SESSION_METADATA_MAX_KEYS }
+  { key: METADATA_FIELD, label: "元数据", type: "key-value", max: SESSION_METADATA_MAX_KEYS }
 ];
 
 const parseMetadataFilter = (filters: FilterBarFilter[]) => {
@@ -173,8 +173,8 @@ const identityBehalf = (session: TAgentVaultSession) => {
         {/* The host leads the line so a narrow column never hides what tells a lookalike apart. */}
         <Meta mono={false} tabIndex={0}>
           {isSelfReportedMcpApp(app)
-            ? `${app.host}, on behalf of ${displayName(session.actor)}`
-            : `On behalf of ${displayName(session.actor)}`}
+            ? `${app.host}，代表 ${displayName(session.actor)}`
+            : `代表 ${displayName(session.actor)}`}
         </Meta>
       </Tooltip>
     );
@@ -183,7 +183,7 @@ const identityBehalf = (session: TAgentVaultSession) => {
   return (
     <Tooltip content={describeActor(session.onBehalfOf)}>
       <Meta mono={false} tabIndex={0}>
-        On behalf of {displayName(session.onBehalfOf)}
+        代表 {displayName(session.onBehalfOf)}
       </Meta>
     </Tooltip>
   );
@@ -238,7 +238,7 @@ const InlineAccessHoverCard = ({
     <HoverCardTrigger asChild>{children}</HoverCardTrigger>
     <HoverCardContent align="start">
       <Stack gap={8}>
-        <SmallText muted>Sent with the session when it was created.</SmallText>
+        <SmallText muted>在创建会话时随会话一起发送。</SmallText>
         <List label={label} variant="bare" size="sm">
           {rows.map((row) => (
             <ListRow
@@ -289,7 +289,7 @@ const AccessBadge = ({
     );
   if (item.kind === "service")
     return (
-      <Tooltip content={item.service.description ?? "A project service this session names"}>
+      <Tooltip content={item.service.description ?? "此会话所指定的项目服务"}>
         <Badge tone="outline" tabIndex={0} style={{ minWidth: 0 }}>
           <Icon name="proxy" className="shrink-0" />
           <span className="truncate">{item.service.name}</span>
@@ -308,7 +308,7 @@ const AccessBadge = ({
   if (item.kind === "inline-skills")
     return (
       <InlineAccessHoverCard
-        label="Inline skills"
+        label="内联技能"
         rows={item.skills.map((skill) => ({
           id: skill.id,
           name: skill.name,
@@ -324,7 +324,7 @@ const AccessBadge = ({
     );
   return (
     <InlineAccessHoverCard
-      label="Inline services"
+      label="内联服务"
       rows={item.services.map((service) => {
         const target = inlineServiceTarget(service);
         return {
@@ -402,12 +402,12 @@ const SessionMenu = ({
     <>
       <DropdownMenuItem onSelect={onView}>
         <Icon name="file-text" />
-        View details
+        查看详情
       </DropdownMenuItem>
       {canEditSession(session) && canEdit && (
         <DropdownMenuItem onSelect={onEdit}>
           <Icon name="pencil" />
-          Edit session
+          编辑会话
         </DropdownMenuItem>
       )}
       {canRevoke && (
@@ -419,7 +419,7 @@ const SessionMenu = ({
             onSelect={onRevoke}
           >
             <Icon name="x" />
-            Revoke session
+            吊销会话
           </DropdownMenuItem>
         </>
       )}
@@ -436,14 +436,14 @@ const ScopeToggle = ({
 }) => (
   <ToggleGroup
     type="single"
-    aria-label="Session scope"
+    aria-label="会话范围"
     value={scope}
     onValueChange={(next) => {
       if (next) onChange(next as AgentVaultSessionScope);
     }}
   >
-    <ToggleGroupItem value={AgentVaultSessionScope.All}>All sessions</ToggleGroupItem>
-    <ToggleGroupItem value={AgentVaultSessionScope.Mine}>My sessions</ToggleGroupItem>
+    <ToggleGroupItem value={AgentVaultSessionScope.All}>所有会话</ToggleGroupItem>
+    <ToggleGroupItem value={AgentVaultSessionScope.Mine}>我的会话</ToggleGroupItem>
   </ToggleGroup>
 );
 
@@ -471,8 +471,8 @@ const SessionsEmpty = ({
         size="sm"
         media="bare"
         icon="id-card"
-        title="No sessions yet"
-        description="Create a session to get a token an agent can run with."
+        title="暂无会话"
+        description="创建会话以获取供 Agent 运行的令牌。"
       />
     );
   if (!canManageServices)
@@ -481,8 +481,8 @@ const SessionsEmpty = ({
         size="sm"
         media="bare"
         icon="package"
-        title="Nothing granted to you yet"
-        description="Ask an admin to grant you an access bundle, or a service or skill on its own."
+        title="尚未向您授予任何权限"
+        description="请联系管理员为您授予访问包，或单独授予服务或技能。"
       />
     );
   return (
@@ -490,8 +490,8 @@ const SessionsEmpty = ({
       size="sm"
       media="bare"
       icon="id-card"
-      title="No sessions yet"
-      description="Add a service first, then create a session with it, on its own or through an access bundle. Agents also need a proxy to route through."
+      title="暂无会话"
+      description="请先添加服务，然后单独或通过访问包使用该服务创建会话。Agent 还需要通过代理进行路由。"
       actions={
         <Button variant="outline" asChild>
           <Link
@@ -499,7 +499,7 @@ const SessionsEmpty = ({
             params={{ orgId, projectId }}
             search={allResourcesSearch}
           >
-            Go to services
+            前往服务
           </Link>
         </Button>
       }
@@ -518,7 +518,7 @@ const sessionColumns = ({
 }): DataTableColumn<TAgentVaultSession>[] => [
   {
     id: "label",
-    header: "Label",
+    header: "标签",
     primary: true,
     width: 224,
     text: (row) => row.label ?? "",
@@ -531,14 +531,14 @@ const sessionColumns = ({
         {row.label ? (
           <span className="truncate">{row.label}</span>
         ) : (
-          <Meta mono={false}>No label</Meta>
+          <Meta mono={false}>无标签</Meta>
         )}
       </RowButton>
     )
   },
   {
     id: "identity",
-    header: "Identity",
+    header: "身份",
     grow: true,
     minWidth: 208,
     text: (row) => {
@@ -552,7 +552,7 @@ const sessionColumns = ({
   },
   {
     id: "access",
-    header: "Access",
+    header: "访问",
     width: 264,
     render: (row) => {
       if (appOf(row)) return <AppSessionAccess session={row} />;
@@ -563,7 +563,7 @@ const sessionColumns = ({
   },
   {
     id: "created",
-    header: "Created",
+    header: "已创建",
     width: 176,
     render: (row) => (
       <Meta mono={false}>{format(new Date(row.createdAt), "MMM dd, yyyy hh:mm a")}</Meta>
@@ -571,14 +571,14 @@ const sessionColumns = ({
   },
   {
     id: "expires",
-    header: "Expires",
+    header: "到期",
     width: 112,
     render: (row) =>
       row.status === AgentVaultSessionStatus.Revoked ? null : <Expiry session={row} />
   },
   {
     id: "status",
-    header: "Status",
+    header: "状态",
     width: 112,
     render: (row) => {
       const { label, tone, icon } = STATUS[row.status];
@@ -680,8 +680,8 @@ const Sessions = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Sessions"
-          description="Create sessions that let your agents reach the services they need."
+          title="会话"
+          description="创建会话，让您的 Agent 访问所需的服务。"
           badges={<DocumentationLink href={AGENT_VAULT_DOCS.sessions} subject="sessions" />}
           actions={
             <CreateSessionButton
@@ -694,7 +694,7 @@ const Sessions = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
         <AgentVaultIntro />
         {canReadSessionLogSettings && <SessionLogAlerts orgId={orgId} projectId={projectId} />}
         <FilterBar
-          label="Session filters"
+          label="会话筛选条件"
           editor="batched"
           fields={FILTER_FIELDS}
           value={filters}
@@ -705,8 +705,8 @@ const Sessions = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
           search={
             <Input
               icon="search"
-              aria-label="Search sessions"
-              placeholder="Search by label, identity, email, app, or access bundle..."
+              aria-label="搜索会话"
+              placeholder="按标签、身份、邮箱、应用或访问包搜索..."
               slashShortcut
               maxLength={255}
               value={search}
@@ -731,7 +731,7 @@ const Sessions = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
         />
         {metadataFilterError && <Alert tone="bad">{metadataFilterError}</Alert>}
         <DataTable
-          label="Sessions"
+          label="会话"
           rows={sessions}
           columns={columns}
           loading={isPending}
@@ -759,7 +759,7 @@ const Sessions = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Session pages"
+                label="会话页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -811,7 +811,7 @@ export const AgentVaultSessionsPage = () => {
   if (!isPending && !canReadAnySession)
     return (
       <>
-        <PageTitle title="Sessions" />
+        <PageTitle title="会话" />
         <AccessRestricted />
       </>
     );

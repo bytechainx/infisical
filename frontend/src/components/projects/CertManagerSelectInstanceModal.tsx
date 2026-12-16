@@ -50,26 +50,25 @@ export const CertManagerSelectInstanceModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader className="gap-4">
-          <DialogTitle>Select a Certificate Manager project</DialogTitle>
+          <DialogTitle>选择一个证书管理器项目</DialogTitle>
           <DialogDescription>
-            Your organization has multiple Certificate Manager projects. Select one to continue.
-            Once you&apos;ve consolidated to a single project, this prompt won&apos;t appear again.{" "}
+            您的组织拥有多个证书管理项目。请选择一个以继续。合并为单个项目后，此提示将不再出现。{" "}
             <a
               href="https://infisical.com/docs/documentation/platform/pki/migration"
               target="_blank"
               rel="noopener noreferrer"
               className="text-project hover:underline"
             >
-              View the migration guide.
+              查看迁移指南。
             </a>
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex min-w-0 flex-col gap-1.5">
-          <span className="text-sm font-medium text-foreground">Certificate Manager project</span>
+          <span className="text-sm font-medium text-foreground">证书管理器项目</span>
           <Select value={selectedId ?? undefined} onValueChange={setSelectedId}>
             <SelectTrigger className="w-full min-w-0">
-              <SelectValue placeholder="Select a project" />
+              <SelectValue placeholder="选择项目" />
             </SelectTrigger>
             <SelectContent position="popper" className="max-h-72 w-(--radix-select-trigger-width)">
               {instances.map((instance) => (
@@ -77,7 +76,7 @@ export const CertManagerSelectInstanceModal = ({
                   key={instance.id}
                   value={instance.id}
                   description={
-                    instance.id === orgDefaultProjectId ? "Organization default" : undefined
+                    instance.id === orgDefaultProjectId ? "组织默认" : undefined
                   }
                 >
                   <span className="truncate">{instance.slug}</span>
@@ -89,10 +88,10 @@ export const CertManagerSelectInstanceModal = ({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant="project" isDisabled={!selectedId} onClick={handleOpenProject}>
-            Open
+            开启
           </Button>
         </DialogFooter>
       </DialogContent>

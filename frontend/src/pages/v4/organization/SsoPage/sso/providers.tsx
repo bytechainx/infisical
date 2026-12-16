@@ -137,18 +137,18 @@ const ProviderMenu = ({
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
       <Button variant="ghost" size="icon-sm" icon="more" iconOnly>
-        {`${providerLabel(provider)} configuration options`}
+        {`${providerLabel(provider)} 配置选项`}
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
       <DropdownMenuItem disabledReason={canEdit ? undefined : RESTRICTED} onSelect={onEdit}>
         <Icon name="pencil" />
-        Edit configuration
+        编辑配置
       </DropdownMenuItem>
       {onSwitchProvider && (
         <DropdownMenuItem onSelect={onSwitchProvider}>
           <Icon icon={ArrowLeftRightIcon} />
-          Switch method
+          切换方式
         </DropdownMenuItem>
       )}
     </DropdownMenuContent>
@@ -166,7 +166,7 @@ const hostOf = (url?: string | null) => {
 
 const configuredBadge = (
   <Badge tone="ok" dot>
-    Configured
+    已配置
   </Badge>
 );
 
@@ -290,9 +290,9 @@ export const SamlSection = ({ onSwitchProvider }: SectionProps) => {
             />
           )}
           <SettingRow
-            title="Enable SAML"
-            label="Enable SAML"
-            description="Allow members to authenticate into Infisical with SAML."
+            title="启用 SAML"
+            label="启用 SAML"
+            description="允许成员使用 SAML 登录 Infisical。"
             checked={data ? data.isActive : false}
             disabledReason={toggleReason(canEdit, isGoogleOAuthEnabled, "SAML")}
             onChange={handleSamlSSOToggle}
@@ -301,31 +301,25 @@ export const SamlSection = ({ onSwitchProvider }: SectionProps) => {
             <SettingRow
               title={
                 <Inline gap={4} wrap={false}>
-                  SAML group membership mapping
-                  <InfoHoverCard label="About SAML group membership mapping">
+                  SAML 用户组成员身份映射
+                  <InfoHoverCard label="关于 SAML 用户组成员映射">
                     <p>
-                      When this feature is enabled, Infisical will automatically sync group
-                      memberships between the SAML provider and Infisical. Users will be added to
-                      Infisical groups that match their SAML group names.
+                      启用此功能后，Infisical 将自动在 SAML 提供商与 Infisical 之间同步用户组成员关系。用户将被添加到与其 SAML 组名匹配的 Infisical 用户组中。
                     </p>
                     <p>
-                      To use this feature you must include group claims in the SAML response as a
-                      &quot;groups&quot; attribute.
+                      要使用此功能，您必须在 SAML 响应中将用户组声明包含为 "groups" 属性。
                     </p>
                     <Alert tone="warn">
                       <AlertDescription>
-                        Group membership changes in the SAML provider only sync with Infisical when
-                        a user logs in via SAML. Removing a user from a group in the SAML provider
-                        will not be reflected in Infisical until their next SAML login. Enable
-                        Enforce SAML SSO to ensure this behavior.
+                        SAML 提供商中的用户组成员变更仅在用户通过 SAML 登录时才会与 Infisical 同步。在 SAML 提供商中将用户移出用户组后，需待其下次通过 SAML 登录才会在 Infisical 中生效。请启用“强制 SAML SSO”以确保此行为生效。
                       </AlertDescription>
                     </Alert>
                   </InfoHoverCard>
                   <DocumentationLink href={SSO_DOCS} subject="SAML group membership mapping" />
                 </Inline>
               }
-              label="SAML group membership mapping"
-              description="Infisical will manage user group memberships based on the SAML provider."
+              label="SAML 用户组成员身份映射"
+              description="Infisical 将根据 SAML 提供商管理用户组成员身份。"
               checked={data.enableGroupSync ?? false}
               disabledReason={canEdit ? undefined : RESTRICTED}
               onChange={handleSamlGroupManagement}
@@ -352,8 +346,7 @@ const TokenExchangeDependentsAlert = () => {
   return (
     <Alert tone="info">
       <AlertDescription>
-        OAuth application depends on this configuration. Disabling OIDC will stop the application
-        from exchanging tokens.
+        OAuth 应用依赖此配置。禁用 OIDC 将导致应用无法交换令牌。
       </AlertDescription>
     </Alert>
   );
@@ -446,9 +439,9 @@ export const OidcSection = ({ onSwitchProvider }: SectionProps) => {
           )}
           {data && (
             <SettingRow
-              title="Enable OIDC"
-              label="Enable OIDC"
-              description="Allow members to authenticate into Infisical with OIDC."
+              title="启用 OIDC"
+              label="启用 OIDC"
+              description="允许成员使用 OIDC 登录 Infisical。"
               checked={data.isActive}
               disabledReason={toggleReason(canEdit, isGoogleOAuthEnabled, "OIDC")}
               onChange={handleOIDCToggle}
@@ -457,26 +450,24 @@ export const OidcSection = ({ onSwitchProvider }: SectionProps) => {
           <SettingRow
             title={
               <Inline gap={4} wrap={false}>
-                OIDC group membership mapping
-                <InfoHoverCard label="About OIDC group membership mapping">
+                OIDC 用户组成员关系映射
+                <InfoHoverCard label="关于 OIDC 用户组成员映射">
                   <p>
-                    Sync group memberships from your OIDC provider on each sign-in. Users join
-                    groups matching their OIDC group names and leave the ones that don&apos;t.
-                    Manual group management is disabled while this is on.
+                    每次登录时从您的 OIDC 提供商同步用户组成员关系。用户将加入与其 OIDC 组名匹配的用户组，并退出不匹配的用户组。开启此项后，手动用户组管理将被禁用。
                   </p>
-                  <p>Requires group claims in the OIDC token.</p>
+                  <p>需要在 OIDC 令牌中包含用户组声明。</p>
                   <Alert tone="warn">
                     <AlertTitle>
-                      Changes only apply on the user&apos;s next OIDC sign-in.
+                      更改仅在用户下次通过 OIDC 登录时生效。
                     </AlertTitle>
-                    <AlertDescription>Enforce OIDC SSO to keep this gap small.</AlertDescription>
+                    <AlertDescription>强制执行 OIDC SSO 以缩小此差距。</AlertDescription>
                   </Alert>
                 </InfoHoverCard>
                 <DocumentationLink href={SSO_DOCS} subject="OIDC group membership mapping" />
               </Inline>
             }
-            label="OIDC group membership mapping"
-            description="Infisical will manage user group memberships based on the OIDC provider."
+            label="OIDC 用户组成员关系映射"
+            description="Infisical 将根据 OIDC 提供商管理用户组成员身份。"
             checked={data?.manageGroupMemberships ?? false}
             disabledReason={canEdit ? undefined : RESTRICTED}
             onChange={handleOIDCGroupManagement}
@@ -583,9 +574,9 @@ export const LdapSection = ({ onSwitchProvider }: SectionProps) => {
           )}
           {data && (
             <SettingRow
-              title="Enable LDAP"
-              label="Enable LDAP"
-              description="Allow members to authenticate into Infisical with LDAP."
+              title="启用 LDAP"
+              label="启用 LDAP"
+              description="允许成员使用 LDAP 登录 Infisical。"
               checked={data.isActive}
               disabledReason={toggleReason(canEdit, isGoogleOAuthEnabled, "LDAP")}
               onChange={handleLDAPToggle}
@@ -593,9 +584,9 @@ export const LdapSection = ({ onSwitchProvider }: SectionProps) => {
           )}
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>LDAP group mappings</FieldTitle>
+              <FieldTitle>LDAP 用户组映射</FieldTitle>
               <FieldDescription>
-                Manage how LDAP groups are mapped to internal groups in Infisical.
+                管理 LDAP 用户组如何映射到 Infisical 中的内部用户组。
               </FieldDescription>
             </FieldContent>
             <Button
@@ -603,7 +594,7 @@ export const LdapSection = ({ onSwitchProvider }: SectionProps) => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={openLDAPGroupMapModal}
             >
-              Configure
+              配置
             </Button>
           </Field>
         </Stack>
@@ -618,13 +609,13 @@ export const LdapSection = ({ onSwitchProvider }: SectionProps) => {
 const providerOptions: { value: SsoProvider; description: string }[] = [
   {
     value: "saml",
-    description: "Standard enterprise SSO, such as Okta, Azure, or Google Workspace."
+    description: "标准企业 SSO，例如 Okta、Azure 或 Google Workspace。"
   },
   {
     value: "oidc",
-    description: "OAuth-based identity layer, such as Auth0, Keycloak, or custom IdPs."
+    description: "基于 OAuth 的身份层，例如 Auth0、Keycloak 或自定义 IdP。"
   },
-  { value: "ldap", description: "Directory protocol for on-prem identity stores." }
+  { value: "ldap", description: "用于本地部署身份存储的目录协议。" }
 ];
 
 export const ProviderChooserDialog = ({
@@ -661,11 +652,11 @@ export const ProviderChooserDialog = ({
               />
             }
           >
-            {exclude ? "Switch identity provider" : "Add identity provider"}
+            {exclude ? "切换身份提供商" : "添加身份提供商"}
           </DialogTitle>
         </DialogHeader>
         <RadioGroup
-          aria-label="Identity provider protocol"
+          aria-label="身份提供商协议"
           value={selected}
           onValueChange={(value) => setSelected(value as SsoProvider)}
         >
@@ -682,7 +673,7 @@ export const ProviderChooserDialog = ({
         </RadioGroup>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DialogClose>
           <Button
             loading={pending}
@@ -693,7 +684,7 @@ export const ProviderChooserDialog = ({
               setSelected("");
             }}
           >
-            Continue
+            继续
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -717,17 +708,17 @@ export const SwitchProviderDialog = ({
         <AlertDialogHeader>
           <AlertDialogTitle>
             {pendingSwitch
-              ? `Switch to ${providerLabel(pendingSwitch.to)}?`
-              : "Switch identity provider?"}
+              ? `确定要切换到 ${providerLabel(pendingSwitch.to)} 吗？`
+              : "确定要切换身份提供商吗？"}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {pendingSwitch
-              ? `This will clear your current ${providerLabel(pendingSwitch.from)} configuration. Members will no longer be able to sign in via ${providerLabel(pendingSwitch.from)} or SSO until ${providerLabel(pendingSwitch.to)} is configured and activated.`
+              ? `此操作将清除您当前的 ${providerLabel(pendingSwitch.from)} 配置。在重新配置并激活 ${providerLabel(pendingSwitch.to)} 之前，成员将无法再通过 ${providerLabel(pendingSwitch.from)} 或 SSO 登录。`
               : null}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Button
             variant="destructive"
             loading={pending}
@@ -740,7 +731,7 @@ export const SwitchProviderDialog = ({
               }
             }}
           >
-            Switch
+            切换
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

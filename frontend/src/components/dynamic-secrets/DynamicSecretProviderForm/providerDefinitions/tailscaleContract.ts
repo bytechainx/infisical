@@ -41,19 +41,19 @@ const validateTtl = (value: string, context: z.RefinementCtx) => {
 const authSchema = z.discriminatedUnion("method", [
   z.object({
     method: z.literal(TailscaleAuthMethod.ApiKey),
-    apiKey: z.string().trim().min(1, "API key is required")
+    apiKey: z.string().trim().min(1, "API 密钥为必填项")
   }),
   z.object({
     method: z.literal(TailscaleAuthMethod.OAuth),
-    clientId: z.string().trim().min(1, "Client ID is required"),
-    clientSecret: z.string().trim().min(1, "Client secret is required")
+    clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+    clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
   })
 ]);
 const inputsSchema = z.discriminatedUnion("authType", [
   z.object({
     authType: z.literal(TailscaleKeyAuthType.AuthKeys),
     auth: authSchema,
-    tailnet: z.string().trim().min(1, "Tailnet is required"),
+    tailnet: z.string().trim().min(1, "Tailnet 为必填项"),
     description: z.string().trim().max(50).optional(),
     tags: z.string().trim().optional(),
     reusable: z.boolean().default(false),
@@ -62,20 +62,20 @@ const inputsSchema = z.discriminatedUnion("authType", [
   z.object({
     authType: z.literal(TailscaleKeyAuthType.OAuthKeys),
     auth: authSchema,
-    tailnet: z.string().trim().min(1, "Tailnet is required"),
+    tailnet: z.string().trim().min(1, "Tailnet 为必填项"),
     description: z.string().trim().max(50).optional(),
     tags: z.string().trim().optional(),
-    scopes: z.string().trim().min(1, "At least one scope is required")
+    scopes: z.string().trim().min(1, "至少需要一个范围")
   }),
   z.object({
     authType: z.literal(TailscaleKeyAuthType.FederatedKeys),
     auth: authSchema,
-    tailnet: z.string().trim().min(1, "Tailnet is required"),
+    tailnet: z.string().trim().min(1, "Tailnet 为必填项"),
     description: z.string().trim().max(50).optional(),
     tags: z.string().trim().optional(),
-    scopes: z.string().trim().min(1, "At least one scope is required"),
-    issuer: z.string().trim().min(1, "Issuer is required").url("Issuer must be a valid https URL"),
-    subject: z.string().trim().min(1, "Subject is required"),
+    scopes: z.string().trim().min(1, "至少需要一个范围"),
+    issuer: z.string().trim().min(1, "颁发者为必填项").url("颁发者必须是有效的 https URL"),
+    subject: z.string().trim().min(1, "主题为必填项"),
     audience: z.string().trim().optional()
   })
 ]);

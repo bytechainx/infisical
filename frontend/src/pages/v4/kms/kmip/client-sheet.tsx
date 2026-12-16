@@ -57,7 +57,7 @@ export const KmipClientSheet = ({
     const next = {
       name: name.trim() ? undefined : "Name is required",
       description:
-        description.length > 500 ? "Description must be at most 500 characters" : undefined
+        description.length > 500 ? "描述最多包含 500 个字符" : undefined
     };
     setErrors(next);
     if (next.name || next.description) return;
@@ -79,9 +79,9 @@ export const KmipClientSheet = ({
     <Sheet open onOpenChange={(open) => !open && onClose()}>
       <SheetContent pending={pending}>
         <SheetHeader>
-          <SheetTitle>{`${verb} KMIP client`}</SheetTitle>
+          <SheetTitle>{`${verb} KMIP 客户端`}</SheetTitle>
           <SheetDescription>
-            Set the client name and the KMIP operations it can run.
+            设置客户端名称及其可运行的 KMIP 操作。
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
@@ -94,7 +94,7 @@ export const KmipClientSheet = ({
             }}
           >
             <Stack gap={16}>
-              <Field label="Name" error={errors.name} wide>
+              <Field label="名称" error={errors.name} wide>
                 <Input
                   autoFocus
                   placeholder="my-kmip-client"
@@ -103,14 +103,14 @@ export const KmipClientSheet = ({
                   onChange={(event) => setName(event.target.value)}
                 />
               </Field>
-              <Field label="Description" optional error={errors.description} wide>
+              <Field label="描述" optional error={errors.description} wide>
                 <Textarea
                   value={description}
                   aria-invalid={Boolean(errors.description) || undefined}
                   onChange={(event) => setDescription(event.target.value)}
                 />
               </Field>
-              <Field label="Permissions" group wide>
+              <Field label="权限" group wide>
                 <div className={css.permissions}>
                   {(Object.entries(kmipPermissionLabels) as [KmipPermission, string][]).map(
                     ([permission, label]) => (
@@ -142,10 +142,10 @@ export const KmipClientSheet = ({
               }
               onClick={onClose}
             >
-              Cancel
+              取消
             </Button>
             <Button variant="accent" type="submit" form="kmip-client" loading={pending}>
-              {`${verb} KMIP client`}
+              {`${verb} KMIP 客户端`}
             </Button>
           </Inline>
         </SheetFooter>

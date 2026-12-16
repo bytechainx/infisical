@@ -57,21 +57,21 @@ const getResourceLabel = (item: FlatItem) => {
       return (
         <>
           <KeyIcon className="mr-2 mb-0.5 inline-block size-4 shrink-0 text-secret" />
-          Secret Reference
+          密钥引用
         </>
       );
     case ItemType.Folder:
       return (
         <>
           <ImportIcon className="mr-2 mb-0.5 inline-block size-4 shrink-0 text-import" />
-          Secret Import
+          密钥导入
         </>
       );
     case ItemType.SecretSync:
       return (
         <>
           <RefreshCwIcon className="mr-2 mb-0.5 inline-block size-4 shrink-0 text-secret-rotation" />
-          Secret Sync{item.syncName && `: ${item.syncName}`}
+          密钥同步{item.syncName && `: ${item.syncName}`}
         </>
       );
     default:
@@ -253,25 +253,25 @@ export const CollapsibleSecretImports: React.FC<CollapsibleSecretImportsProps> =
     <div className="mb-4 w-full">
       <Alert className="mb-4" variant="warning">
         <AlertTriangleIcon className="size-4" />
-        <AlertTitle>The following resources will be affected by this change</AlertTitle>
+        <AlertTitle>以下资源将受此更改影响</AlertTitle>
       </Alert>
 
       <Table containerClassName="max-h-64 overflow-y-auto">
         <TableHeader className="sticky -top-px z-10 bg-container [&_tr]:border-b-0">
           <TableRow>
             <TableHead className="w-1/4 border-r border-b-0 shadow-[inset_0_-1px_0_var(--color-border)]">
-              Resource
+              资源
             </TableHead>
             {hasCrossProjectItems && (
               <TableHead className="w-1/4 border-r border-b-0 shadow-[inset_0_-1px_0_var(--color-border)]">
-                Project
+                项目
               </TableHead>
             )}
             <TableHead className="w-1/3 border-r border-b-0 shadow-[inset_0_-1px_0_var(--color-border)]">
-              Environment
+              环境
             </TableHead>
             <TableHead className="w-1/3 border-b-0 shadow-[inset_0_-1px_0_var(--color-border)]">
-              Path
+              路径
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -282,8 +282,8 @@ export const CollapsibleSecretImports: React.FC<CollapsibleSecretImportsProps> =
               linked
               title={
                 item.type === ItemType.SecretSync
-                  ? "Navigate to Secret Sync"
-                  : `Navigate to ${item.path}`
+                  ? "前往密钥同步"
+                  : `导航至 ${item.path}`
               }
             >
               <TableCell className="border-r" isTruncatable>

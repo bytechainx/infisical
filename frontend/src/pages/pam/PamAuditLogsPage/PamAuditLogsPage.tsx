@@ -8,12 +8,12 @@ import { ProjectAuditLogsTabs } from "@app/pages/project/AuditLogsPage/component
 export const PamAuditLogsPage = () => {
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title="Audit Logs" />
+      <PageTitle title="审计日志" />
       <PageHeader
         scope={ProjectType.PAM}
         icon={FileText}
-        title="Audit Logs"
-        description="Audit logs for security and compliance teams to monitor information access."
+        title="审计日志"
+        description="供安全与合规团队监控信息访问的审计日志。"
       />
       <ProjectAuditLogsTabs variant="pam" />
     </div>

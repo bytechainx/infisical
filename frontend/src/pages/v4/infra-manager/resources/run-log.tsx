@@ -25,7 +25,7 @@ export const RunLog = ({ label, log, startAtEnd }: Props) => {
         actions={
           isFollowing ? undefined : (
             <Button variant="ghost" size="sm" icon="arrow-down" onClick={jumpToLatest}>
-              Jump to latest
+              跳转到最新
             </Button>
           )
         }

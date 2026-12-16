@@ -136,15 +136,14 @@ export const GitHubIacConnectionForm = ({ appConnection, projectId }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.GitHubIac].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.GitHubIac].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -153,7 +152,7 @@ export const GitHubIacConnectionForm = ({ appConnection, projectId }: Props) => 
                   className="w-full"
                   isError={Boolean(error?.message) || isMissingConfig}
                 >
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GitHubIacConnectionMethod).map((method) => (
@@ -174,7 +173,7 @@ export const GitHubIacConnectionForm = ({ appConnection, projectId }: Props) => 
             isPending={isSubmitting || isRedirecting}
             isDisabled={isSubmitting || (!isUpdate && !isDirty) || isMissingConfig || isRedirecting}
           >
-            {isUpdate ? "Reconnect to GitHub" : "Connect to GitHub"}
+            {isUpdate ? "重新连接到 GitHub" : "连接到 GitHub"}
           </Button>
           <Button
             type="button"
@@ -182,7 +181,7 @@ export const GitHubIacConnectionForm = ({ appConnection, projectId }: Props) => 
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

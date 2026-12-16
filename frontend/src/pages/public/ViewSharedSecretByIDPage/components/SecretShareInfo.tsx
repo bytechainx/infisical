@@ -51,7 +51,7 @@ export const SecretShareInfo = ({ secret, brandingTheme }: Props) => {
         <div className="flex items-start gap-2">
           <CalendarClock className="mt-0.5 size-3.5 shrink-0" style={iconStyle} />
           <div>
-            <p className="text-xs font-medium">Expires</p>
+            <p className="text-xs font-medium">到期</p>
             <p className="mt-0.5 text-xs opacity-80">{timeRemaining}</p>
           </div>
         </div>
@@ -60,9 +60,9 @@ export const SecretShareInfo = ({ secret, brandingTheme }: Props) => {
         <div className="flex items-start gap-2">
           <Eye className="mt-0.5 size-3.5 shrink-0" style={iconStyle} />
           <div>
-            <p className="text-xs font-medium">Views Remaining</p>
+            <p className="text-xs font-medium">剩余查看次数</p>
             <p className="mt-0.5 text-xs opacity-80">
-              {viewsRemaining === 0 ? "Last available view" : viewsRemaining}
+              {viewsRemaining === 0 ? "上次可用视图" : viewsRemaining}
             </p>
           </div>
         </div>

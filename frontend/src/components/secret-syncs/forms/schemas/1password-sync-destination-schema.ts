@@ -7,7 +7,7 @@ export const OnePassSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.OnePass),
     destinationConfig: z.object({
-      vaultId: z.string().trim().min(1, "Vault ID required"),
+      vaultId: z.string().trim().min(1, "需要 Vault ID"),
       valueLabel: z.string().trim().optional()
     })
   })

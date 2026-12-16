@@ -131,16 +131,16 @@ const ProjectSelectInner = () => {
           <ProjectIcon className="size-[14px] shrink-0 text-project" />
           <span className="truncate">{currentWorkspace?.name}</span>
           <Badge variant={isAgentVault ? "av" : "project"} className="hidden lg:inline-flex">
-            Project
+            项目
           </Badge>
         </Link>
         <NavbarSwitcherTrigger aria-label="switch-project" />
         <NavbarSwitcherContent className="w-96">
           <Command value={selectedValue} onValueChange={setSelectedValue}>
-            <CommandInput aria-label="Search projects" placeholder="Search projects..." />
+            <CommandInput aria-label="搜索项目" placeholder="搜索项目..." />
             <CommandList>
-              <CommandEmpty>No projects found.</CommandEmpty>
-              <CommandGroup heading="Projects">
+              <CommandEmpty>未找到项目。</CommandEmpty>
+              <CommandGroup heading="项目">
                 {projectsSortedByFav.map((workspace) => (
                   <CommandItem
                     key={workspace.id}
@@ -172,13 +172,13 @@ const ProjectSelectInner = () => {
                         {workspace.name}
                       </CommandItemLink>
                       <span className="truncate text-[11px] text-muted">
-                        {workspace.description || "No description"}
+                        {workspace.description || "暂无描述"}
                       </span>
                     </div>
                     <IconButton
                       variant="ghost"
                       size="xs"
-                      aria-label="toggle favorite"
+                      aria-label="切换收藏状态"
                       className="relative z-10"
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={async (e) => {
@@ -219,7 +219,7 @@ const ProjectSelectInner = () => {
                         }}
                       >
                         <Plus className="size-4" />
-                        <span>New Project</span>
+                        <span>新建项目</span>
                       </button>
                     )}
                   </OrgPermissionCan>

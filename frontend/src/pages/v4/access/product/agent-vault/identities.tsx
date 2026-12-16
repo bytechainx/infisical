@@ -48,15 +48,15 @@ const ManagedByBadge = ({ identity }: { identity: IdentityMember }) => {
     return (
       <Badge tone="accent">
         <Icon name="agent-lock" />
-        Agent Vault
+        代理保险库
       </Badge>
     );
   return (
     <Badge tone="outline">
       <Icon name="building" />
       {organization.isSubOrganization && organization.id === identity.orgId
-        ? "Sub-organization"
-        : "Organization"}
+        ? "子组织"
+        : "组织"}
     </Badge>
   );
 };
@@ -82,7 +82,7 @@ export const AgentVaultIdentitiesTab = () => {
   const columns: DataTableColumn<IdentityMember>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       render: (identity) => (
         <RowLink link={go.link(accessLinks.projectIdentity(scope, identity.id))}>
@@ -92,12 +92,12 @@ export const AgentVaultIdentitiesTab = () => {
     },
     {
       id: "role",
-      header: "Product role",
+      header: "产品角色",
       render: (identity) => <ProductRoleBadge role={identity.role} />
     },
     {
       id: "managed",
-      header: "Managed by",
+      header: "管理者",
       render: (identity) => <ManagedByBadge identity={identity} />
     }
   ];
@@ -130,7 +130,7 @@ export const AgentVaultIdentitiesTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Machine identity filters"
+        label="机器身份筛选条件"
         editor="batched"
         fields={[]}
         value={[]}
@@ -138,8 +138,8 @@ export const AgentVaultIdentitiesTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search machine identities..."
-            placeholder="Search machine identities..."
+            aria-label="搜索机器身份..."
+            placeholder="搜索机器身份..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -152,12 +152,12 @@ export const AgentVaultIdentitiesTab = () => {
             disabledReason={canAdd ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            Add machine identity
+            添加机器身份
           </Button>
         }
       />
       <DataTable
-        label="Machine identities"
+        label="机器身份"
         rows={list.rows}
         columns={columns}
         rowActions={{
@@ -165,11 +165,11 @@ export const AgentVaultIdentitiesTab = () => {
             <>
               <DropdownMenuItem onSelect={() => setEditing(identity)}>
                 <Icon name="user" />
-                Change role
+                更改角色
               </DropdownMenuItem>
               <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(identity)}>
                 <Icon icon={Trash2Icon} />
-                {identity.isManagedByAgentVault ? "Delete" : "Remove"}
+                {identity.isManagedByAgentVault ? "删除" : "移除"}
               </DropdownMenuItem>
             </>
           )
@@ -184,13 +184,13 @@ export const AgentVaultIdentitiesTab = () => {
               ghost={false}
               size="sm"
               icon="alert"
-              title="Couldn't load machine identities"
+              title="无法加载机器身份"
             />
           )) ||
           (list.searching ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="machine" title="No machine identities yet" />
+            <EmptyState size="sm" icon="machine" title="暂无机器身份" />
           ))
         }
         pagination={list.pagination}
@@ -210,12 +210,12 @@ export const AgentVaultIdentitiesTab = () => {
             <AlertDialogTitle>{`${verb} ${removing?.name ?? "machine identity"}?`}</AlertDialogTitle>
             <AlertDialogDescription>
               {managed
-                ? "This machine identity is managed by Agent Vault. Deleting it removes the identity along with its access. This cannot be undone."
-                : "It loses access to this project, along with every access bundle, service, and skill granted to it. The machine identity isn't deleted because Agent Vault doesn't manage it."}
+                ? "此机器身份由 Agent Vault 管理。删除它将同时移除该身份及其访问权限。此操作无法撤销。"
+                : "它将失去对此项目以及授予它的所有访问包、服务和技能的访问权限。由于机器身份不由 Agent Vault 管理，因此不会被删除。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={remove}>
               {verb}
             </AlertDialogAction>

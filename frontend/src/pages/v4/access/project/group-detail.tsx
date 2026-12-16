@@ -112,19 +112,19 @@ const AssumeMemberDialog = ({
     <AlertDialog open={Boolean(member)} onOpenChange={onOpenChange}>
       <AlertDialogContent confirmText={ASSUME_CONFIRM}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Assume privileges of this ${noun}`}</AlertDialogTitle>
+          <AlertDialogTitle>{`获取此 ${noun} 的权限`}</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div>
               <Alert tone="warn">
                 <AlertDescription>
-                  {`Your privileges become this ${noun}'s for one hour.`}
+                  {`您的权限将在一小时内变为此 ${noun} 的权限。`}
                 </AlertDescription>
               </Alert>
             </div>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="accent"
             onClick={(event) => {
@@ -132,7 +132,7 @@ const AssumeMemberDialog = ({
               confirm();
             }}
           >
-            Assume privileges
+            临时提权
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -219,7 +219,7 @@ const GroupMembersCard = ({
   const columns: DataTableColumn<Member>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       primary: true,
       grow: true,
@@ -230,7 +230,7 @@ const GroupMembersCard = ({
           <span
             className={styles.memberIcon}
             role="img"
-            aria-label={member.type === GroupMemberType.USER ? "User" : "Machine identity"}
+            aria-label={member.type === GroupMemberType.USER ? "用户" : "机器身份"}
           >
             <Icon
               name={member.type === GroupMemberType.USER ? "user" : "machine"}
@@ -244,7 +244,7 @@ const GroupMembersCard = ({
     },
     {
       id: "joined",
-      header: "Joined group",
+      header: "已加入用户组",
       render: (member) => <span>{formatDate(member.joinedGroupAt)}</span>
     }
   ];
@@ -252,7 +252,7 @@ const GroupMembersCard = ({
   const rowActions: DataTableRowActions<Member> = {
     inline: [
       {
-        label: "Assume privileges",
+        label: "临时提权",
         icon: "sign-in",
         disabledReason: assumeBlocked,
         onSelect: setAssuming
@@ -265,7 +265,7 @@ const GroupMembersCard = ({
     <>
       <Card
         variant="framed"
-        title="Group members"
+        title="用户组成员"
         action={
           <ListToolbar
             search={search}
@@ -273,12 +273,12 @@ const GroupMembersCard = ({
               setSearch(value);
               setPage(1);
             }}
-            placeholder="Search group members"
+            placeholder="搜索用户组成员"
             filter={{
-              label: "Filter by member type",
+              label: "按成员类型筛选",
               options: [
-                { value: FilterMemberType.USERS, label: "Users" },
-                { value: FilterMemberType.MACHINE_IDENTITIES, label: "Machine identities" }
+                { value: FilterMemberType.USERS, label: "用户" },
+                { value: FilterMemberType.MACHINE_IDENTITIES, label: "机器身份" }
               ],
               selected: typeFilter,
               onToggle: (value) => {
@@ -295,7 +295,7 @@ const GroupMembersCard = ({
         }
       >
         <DataTable
-          label="Group members"
+          label="用户组成员"
           rows={members}
           columns={columns}
           rowActions={rowActions}
@@ -338,8 +338,8 @@ const GroupMembersCard = ({
               <EmptyState
                 size="sm"
                 icon="user"
-                title="This group doesn't have any members"
-                description="Add members from organization access control."
+                title="此用户组没有任何成员"
+                description="从组织访问控制中添加成员。"
               />
             )
           }
@@ -366,11 +366,11 @@ export const ProjectGroupDetail = () => {
   const back = accessLinks.project(scope, ProjectAccessControlTabs.Groups);
   const breadcrumb = [{ label: accessLabel(scope.projectType, "groups"), link: go.link(back) }];
 
-  if (permissionPending || query.isPending) return <PageLoader label="Loading group" />;
+  if (permissionPending || query.isPending) return <PageLoader label="正在加载用户组" />;
   if (!permission.can(ProjectPermissionActions.Read, ProjectPermissionSub.Groups))
     return (
       <Stack gap={24}>
-        <PageHeader breadcrumb={breadcrumb} title="Group" />
+        <PageHeader breadcrumb={breadcrumb} title="组" />
         <AccessRestricted
           missing={[projectPermission(ProjectPermissionActions.Read, ProjectPermissionSub.Groups)]}
         />
@@ -381,8 +381,8 @@ export const ProjectGroupDetail = () => {
   if (!membership)
     return (
       <Stack gap={24}>
-        <PageHeader breadcrumb={breadcrumb} title="Group" />
-        <EmptyState icon="alert" title="Group not found" />
+        <PageHeader breadcrumb={breadcrumb} title="组" />
+        <EmptyState icon="alert" title="未找到用户组" />
       </Stack>
     );
 
@@ -396,18 +396,18 @@ export const ProjectGroupDetail = () => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" iconRight="more">
-                Options
+                选项
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem
                 onSelect={async () => {
                   if (await copyText(group.id))
-                    toast({ tone: "neutral", title: "Group ID copied to clipboard" });
+                    toast({ tone: "neutral", title: "用户组 ID 已复制到剪贴板" });
                 }}
               >
                 <Icon name="copy" />
-                Copy group ID
+                复制组 ID
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -420,7 +420,7 @@ export const ProjectGroupDetail = () => {
                 onSelect={() => setRemoving(true)}
               >
                 <Icon name="trash" />
-                {`Remove from ${accessNoun(scope.projectType)}`}
+                {`从 ${accessNoun(scope.projectType)} 中移除`}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -429,7 +429,7 @@ export const ProjectGroupDetail = () => {
       <DetailLayout
         asideLabel="Details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -437,7 +437,7 @@ export const ProjectGroupDetail = () => {
                 ["Name", group.name],
                 [
                   "ID",
-                  <CopyValue key="id" value={group.id} label="Copy group ID">
+                  <CopyValue key="id" value={group.id} label="复制组 ID">
                     <code>{group.id}</code>
                   </CopyValue>
                 ],

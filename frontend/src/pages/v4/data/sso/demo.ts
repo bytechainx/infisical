@@ -111,7 +111,7 @@ const scimTokens = createFixtureStore<ScimTokenData[]>([
   {
     id: "scim-token-okta",
     ttlDays: 365,
-    description: "Okta provisioning",
+    description: "Okta 预配",
     tokenSuffix: "x7Qp",
     orgId: V4_DEMO_ORG_ID,
     createdAt: at,
@@ -120,7 +120,7 @@ const scimTokens = createFixtureStore<ScimTokenData[]>([
   {
     id: "scim-token-entra",
     ttlDays: 0,
-    description: "Entra ID provisioning",
+    description: "Entra ID 预配",
     tokenSuffix: "m4Rt",
     orgId: V4_DEMO_ORG_ID,
     createdAt: at,
@@ -197,7 +197,7 @@ const oauthClients = createFixtureStore<TOauthClient[]>([
     [OauthGrantType.AuthorizationCode, OauthGrantType.RefreshToken],
     {
       description:
-        "Acme's internal developer portal. Shows each service's secrets in its catalog page.",
+        "Acme 的内部开发者门户。在其目录页面中显示每个服务的密钥。",
       redirectUris: ["https://backstage.acme.com/api/auth/infisical/handler/frame"]
     }
   ),

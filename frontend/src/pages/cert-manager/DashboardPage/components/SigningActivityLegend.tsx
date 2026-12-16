@@ -116,16 +116,16 @@ export const SigningActivityLegend = ({
   return (
     <div className="flex w-full shrink-0 flex-col text-xs lg:w-[320px]">
       <div className="flex items-center gap-2 border-b border-border px-1 pb-1.5 text-muted">
-        <span className="flex-1">{isSignerView ? "Signer" : "Status"}</span>
+        <span className="flex-1">{isSignerView ? "签名者" : "状态"}</span>
         {isSignerView ? (
           <>
             {renderSortHeader(SigningActivityOrderBy.Failed, "Failed")}
             {renderSortHeader(SigningActivityOrderBy.Total, "Total")}
           </>
         ) : (
-          <span className={COUNT_COLUMN_CLASS}>Count</span>
+          <span className={COUNT_COLUMN_CLASS}>数量</span>
         )}
-        <span className={SHARE_COLUMN_CLASS}>Share</span>
+        <span className={SHARE_COLUMN_CLASS}>共享</span>
         <span className={LINK_COLUMN_CLASS} />
       </div>
       <div className="mt-1 space-y-0.5">
@@ -172,7 +172,7 @@ export const SigningActivityLegend = ({
                       currentProject,
                       `code-signing/${row.key}`
                     )!}
-                    aria-label={`Open ${row.label}`}
+                    aria-label={`打开 ${row.label}`}
                     className="text-muted opacity-0 group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
                   >
                     <ArrowUpRightIcon className="size-3.5" />
@@ -184,7 +184,7 @@ export const SigningActivityLegend = ({
         })}
       </div>
       <div className="mt-2 flex items-center gap-2 border-t border-border px-1 pt-2">
-        <span className="flex-1 font-medium text-foreground">Total</span>
+        <span className="flex-1 font-medium text-foreground">总计</span>
         {isSignerView && <span className={COUNT_COLUMN_CLASS} />}
         <span className={twMerge(COUNT_COLUMN_CLASS, "font-semibold text-foreground")}>
           {total}

@@ -260,7 +260,7 @@ export const IntegrationsTable = ({
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search integrations..."
+            placeholder="搜索集成..."
           />
         </InputGroup>
         <DropdownMenu>
@@ -268,17 +268,17 @@ export const IntegrationsTable = ({
             <TooltipTrigger asChild>
               <DropdownMenuTrigger asChild>
                 <IconButton
-                  aria-label="Environments"
+                  aria-label="环境"
                   variant={isTableFiltered ? "project" : "outline"}
                 >
                   <FontAwesomeIcon icon={faFilter} />
                 </IconButton>
               </DropdownMenuTrigger>
             </TooltipTrigger>
-            <TooltipContent>Filter Integrations</TooltipContent>
+            <TooltipContent>筛选集成</TooltipContent>
           </Tooltip>
           <DropdownMenuContent className="max-h-[70vh] thin-scrollbar overflow-y-auto" align="end">
-            <DropdownMenuLabel>Status</DropdownMenuLabel>
+            <DropdownMenuLabel>状态</DropdownMenuLabel>
             {Object.values(IntegrationStatus).map((status) => (
               <DropdownMenuItem
                 onClick={(e) => {
@@ -304,7 +304,7 @@ export const IntegrationsTable = ({
                 )}
               </DropdownMenuItem>
             ))}
-            <DropdownMenuLabel>Integration</DropdownMenuLabel>
+            <DropdownMenuLabel>集成</DropdownMenuLabel>
             {[...new Set(integrations.map(({ integration }) => integration))].map((integration) => (
               <DropdownMenuItem
                 onClick={(e) => {
@@ -320,7 +320,7 @@ export const IntegrationsTable = ({
               >
                 <div className="flex items-center gap-2">
                   <ProviderIcon
-                    alt={`${cloudIntegrationMap.get(integration)!.name} integration`}
+                    alt={`${cloudIntegrationMap.get(integration)!.name} 集成`}
                     icon={cloudIntegrationMap.get(integration)!.image}
                     className="h-4 w-4"
                   />
@@ -331,7 +331,7 @@ export const IntegrationsTable = ({
                 )}
               </DropdownMenuItem>
             ))}
-            <DropdownMenuLabel>Environment</DropdownMenuLabel>
+            <DropdownMenuLabel>环境</DropdownMenuLabel>
             {environments.map((env) => (
               <DropdownMenuItem
                 onClick={(e) => {
@@ -362,8 +362,8 @@ export const IntegrationsTable = ({
             </EmptyMedia>
             <EmptyTitle>
               {integrations.length
-                ? "No integrations match search..."
-                : "This project has no integrations configured"}
+                ? "没有匹配搜索条件的集成..."
+                : "此项目尚未配置任何集成"}
             </EmptyTitle>
           </EmptyHeader>
         </Empty>
@@ -377,7 +377,7 @@ export const IntegrationsTable = ({
                   sortDirection={getSortDirection(IntegrationsOrderBy.App)}
                   onSortChange={() => handleSort(IntegrationsOrderBy.App)}
                 >
-                  Integration
+                  集成
                   <FontAwesomeIcon
                     icon={getColSortIcon(IntegrationsOrderBy.App)}
                     className={getClassName(IntegrationsOrderBy.App)}
@@ -388,7 +388,7 @@ export const IntegrationsTable = ({
                   sortDirection={getSortDirection(IntegrationsOrderBy.SecretPath)}
                   onSortChange={() => handleSort(IntegrationsOrderBy.SecretPath)}
                 >
-                  Source Path
+                  源路径
                   <FontAwesomeIcon
                     icon={getColSortIcon(IntegrationsOrderBy.SecretPath)}
                     className={getClassName(IntegrationsOrderBy.SecretPath)}
@@ -399,7 +399,7 @@ export const IntegrationsTable = ({
                   sortDirection={getSortDirection(IntegrationsOrderBy.Environment)}
                   onSortChange={() => handleSort(IntegrationsOrderBy.Environment)}
                 >
-                  Source Environment
+                  源环境
                   <FontAwesomeIcon
                     icon={getColSortIcon(IntegrationsOrderBy.Environment)}
                     className={getClassName(IntegrationsOrderBy.Environment)}
@@ -410,7 +410,7 @@ export const IntegrationsTable = ({
                   sortDirection={getSortDirection(IntegrationsOrderBy.Destination)}
                   onSortChange={() => handleSort(IntegrationsOrderBy.Destination)}
                 >
-                  Destination
+                  目标
                   <FontAwesomeIcon
                     icon={getColSortIcon(IntegrationsOrderBy.Destination)}
                     className={getClassName(IntegrationsOrderBy.Destination)}
@@ -421,7 +421,7 @@ export const IntegrationsTable = ({
                   sortDirection={getSortDirection(IntegrationsOrderBy.Status)}
                   onSortChange={() => handleSort(IntegrationsOrderBy.Status)}
                 >
-                  Status
+                  状态
                   <FontAwesomeIcon
                     icon={getColSortIcon(IntegrationsOrderBy.Status)}
                     className={getClassName(IntegrationsOrderBy.Status)}

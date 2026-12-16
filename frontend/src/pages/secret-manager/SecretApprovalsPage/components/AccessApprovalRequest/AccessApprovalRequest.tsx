@@ -125,11 +125,11 @@ enum AccessRequestOrderBy {
 type ClosedRequestFilter = Exclude<ReturnType<typeof getAccessRequestState>, "pending">;
 
 const CLOSED_REQUEST_FILTERS: { label: string; value: ClosedRequestFilter }[] = [
-  { label: "Approved", value: "approved" },
-  { label: "Rejected", value: "rejected" },
-  { label: "Revoked", value: "revoked" },
-  { label: "Expired", value: "expired" },
-  { label: "Policy Deleted", value: "policy-deleted" }
+  { label: "已批准", value: "approved" },
+  { label: "已拒绝", value: "rejected" },
+  { label: "已撤销", value: "revoked" },
+  { label: "已过期", value: "expired" },
+  { label: "策略已删除", value: "policy-deleted" }
 ];
 
 export const AccessApprovalRequest = ({
@@ -451,14 +451,14 @@ export const AccessApprovalRequest = ({
 
       if (hasRequestExpired)
         displayData = {
-          label: "Expired",
+          label: "已过期",
           type: "danger",
           icon: TimerIcon,
           tooltipContent: `Expired ${format(request.expiresAt!, "M/d/yyyy h:mm aa")}`
         };
       else if (isRevoked)
         displayData = {
-          label: "Revoked",
+          label: "已撤销",
           type: "danger",
           icon: ShieldBanIcon,
           tooltipContent: request.revokedAt
@@ -467,7 +467,7 @@ export const AccessApprovalRequest = ({
         };
       else if (isAccessExpired)
         displayData = {
-          label: "Access Expired",
+          label: "访问已过期",
           type: "danger",
           icon: TimerIcon,
           tooltipContent: request.privilege?.temporaryAccessEndTime
@@ -476,34 +476,34 @@ export const AccessApprovalRequest = ({
         };
       else if (isAccepted)
         displayData = {
-          label: "Access Granted",
+          label: "已授予访问权限",
           type: "success",
           icon: CheckIcon,
           tooltipContent: `Granted ${format(request.updatedAt, "M/d/yyyy h:mm aa")}`
         };
       else if (requestState === "rejected")
         displayData = {
-          label: "Rejected",
+          label: "已拒绝",
           type: "danger",
           icon: BanIcon,
           tooltipContent: `Rejected ${format(request.updatedAt, "M/d/yyyy h:mm aa")}`
         };
       else if (isPolicyDeleted)
         displayData = {
-          label: "Policy Deleted",
+          label: "策略已删除",
           type: "danger",
           icon: ShieldBanIcon
         };
       else if (isDelegatedDispatchRetrying(request.id))
         displayData = {
-          label: "Retrying",
+          label: "正在重试",
           type: "info",
           icon: RefreshCwIcon,
           isIconSpinning: true
         };
       else if (request.delegatedApproval?.status === DelegatedApprovalRequestStatus.FailedDispatch)
         displayData = {
-          label: "Not Submitted",
+          label: "未提交",
           type: "danger",
           icon: TriangleAlertIcon,
           tooltipContent: request.delegatedApproval.statusReason ?? undefined
@@ -515,27 +515,27 @@ export const AccessApprovalRequest = ({
         displayData =
           request.delegatedApproval.status === DelegatedApprovalRequestStatus.PendingDispatch
             ? {
-                label: "Submitting",
+                label: "正在提交",
                 type: "info",
                 icon: RefreshCwIcon,
                 isIconSpinning: true
               }
             : {
                 label: delegatedApprovalName
-                  ? `Pending in ${delegatedApprovalName}`
-                  : "Pending External Review",
+                  ? `${delegatedApprovalName} 中待处理`
+                  : "等待外部审核",
                 type: "warning",
                 icon: HourglassIcon
               };
       } else if (userReviewStatus === ApprovalStatus.APPROVED) {
         displayData = {
-          label: "Pending Additional Reviews",
+          label: "等待额外审核",
           type: "warning",
           icon: ClipboardCheckIcon
         };
       } else if (!isReviewedByUser)
         displayData = {
-          label: "Review Required",
+          label: "需要审核",
           type: "warning",
           icon: ClipboardCheckIcon
         };
@@ -611,11 +611,11 @@ export const AccessApprovalRequest = ({
       <Card>
         <CardHeader>
           <CardTitle>
-            Access Requests
+            访问请求
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/access-requests" />
           </CardTitle>
           <CardDescription>
-            Request and review access to secrets in sensitive environments and folders
+            请求并审核对敏感环境和文件夹中密钥的访问权限
           </CardDescription>
           <CardAction>
             {(() => {
@@ -635,7 +635,7 @@ export const AccessApprovalRequest = ({
                   isDisabled={policiesLoading || !policies?.length}
                 >
                   <PlusIcon />
-                  Request Access
+                  请求访问权限
                 </Button>
               );
 
@@ -647,8 +647,7 @@ export const AccessApprovalRequest = ({
                       <span tabIndex={0}>{requestAccessButton}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      To submit Access Requests, your project needs to create Access Request
-                      policies first.
+                      要提交访问请求，您的项目需先创建访问请求策略。
                     </TooltipContent>
                   </Tooltip>
                 );
@@ -667,7 +666,7 @@ export const AccessApprovalRequest = ({
               <InputGroupInput
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by requesting user, environment or path..."
+                placeholder="按请求用户、环境或路径搜索..."
               />
             </InputGroup>
             <div className="flex shrink-0 items-center">
@@ -675,7 +674,7 @@ export const AccessApprovalRequest = ({
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <IconButton
-                      aria-label="Filter closed access requests by status"
+                      aria-label="按状态筛选已关闭的访问请求"
                       className="mr-2"
                       variant={
                         closedRequestFilters.length < CLOSED_REQUEST_FILTERS.length
@@ -687,7 +686,7 @@ export const AccessApprovalRequest = ({
                     </IconButton>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
+                    <DropdownMenuLabel>按状态筛选</DropdownMenuLabel>
                     {CLOSED_REQUEST_FILTERS.map((filter) => (
                       <DropdownMenuCheckboxItem
                         key={filter.value}
@@ -714,18 +713,18 @@ export const AccessApprovalRequest = ({
                 <TabsList variant="filled">
                   <TabsTrigger value="open">
                     <HourglassIcon className="size-3.5" />
-                    Pending {requestCount?.pendingCount ?? 0}
+                    待处理 {requestCount?.pendingCount ?? 0}
                   </TabsTrigger>
                   <TabsTrigger value="close">
                     <CheckIcon className="size-3.5" />
-                    Closed {requestCount?.finalizedCount ?? 0}
+                    已关闭 {requestCount?.finalizedCount ?? 0}
                   </TabsTrigger>
                 </TabsList>
               </Tabs>
             </div>
             <div className="w-42 shrink-0">
               <Combobox
-                aria-label="Filter environments"
+                aria-label="筛选环境"
                 className="w-full"
                 options={environmentOptions}
                 value={environmentOptions.find((option) => option.value === envFilter) ?? null}
@@ -734,16 +733,16 @@ export const AccessApprovalRequest = ({
                 getOptionValue={(option) => option.value}
                 getOptionLabel={(option) => option.label}
                 clearAriaLabel="Clear environment filter"
-                searchPlaceholder="Filter environments"
+                searchPlaceholder="筛选环境"
                 searchAriaLabel="Filter environments"
-                emptyMessage="No results found."
-                placeholder="All Environments"
+                emptyMessage="未找到结果。"
+                placeholder="所有环境"
               />
             </div>
             {canReadMembers && (
               <div className="w-42 shrink-0">
                 <Combobox
-                  aria-label="Filter users"
+                  aria-label="筛选用户"
                   className="w-full"
                   options={requesterOptions}
                   value={
@@ -754,10 +753,10 @@ export const AccessApprovalRequest = ({
                   getOptionValue={(option) => option.value}
                   getOptionLabel={(option) => option.label}
                   clearAriaLabel="Clear user filter"
-                  searchPlaceholder="Filter users"
+                  searchPlaceholder="筛选用户"
                   searchAriaLabel="Filter users"
-                  emptyMessage="No results found."
-                  placeholder="All Users"
+                  emptyMessage="未找到结果。"
+                  placeholder="所有用户"
                 />
               </div>
             )}
@@ -766,19 +765,19 @@ export const AccessApprovalRequest = ({
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  No {statusFilter === "open" ? "Pending" : "Closed"} Access Requests
+                  否 {statusFilter === "open" ? "待处理" : "已关闭"} 访问请求
                 </EmptyTitle>
                 <EmptyDescription>
                   {statusFilter === "open"
-                    ? "Access requests awaiting review will appear here."
-                    : "Approved, rejected, revoked, or expired access requests will appear here."}
+                    ? "等待审核的访问请求将显示在此处。"
+                    : "已批准、已拒绝、已吊销或已过期的访问请求将显示在此处。"}
                 </EmptyDescription>
               </EmptyHeader>
               {canCreatePolicies && arePoliciesLoaded && !policies?.length && (
                 <EmptyContent>
                   <Button variant="project" size="sm" onClick={onConfigurePolicies}>
                     <PlusIcon />
-                    Configure Policy
+                    配置策略
                   </Button>
                 </EmptyContent>
               )}
@@ -787,9 +786,9 @@ export const AccessApprovalRequest = ({
           {Boolean(!filteredRequests?.length && isFiltered && !areRequestsPending) && (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No Requests Match Filters</EmptyTitle>
+                <EmptyTitle>没有请求匹配筛选条件</EmptyTitle>
                 <EmptyDescription>
-                  No access requests match your current search or filters.
+                  没有匹配当前搜索或筛选条件的访问请求。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -804,7 +803,7 @@ export const AccessApprovalRequest = ({
                       handleSort(AccessRequestOrderBy.Duration, direction)
                     }
                   >
-                    Duration
+                    时长
                     <ChevronDownIcon
                       className={getSortIconClassName(AccessRequestOrderBy.Duration)}
                     />
@@ -815,7 +814,7 @@ export const AccessApprovalRequest = ({
                       handleSort(AccessRequestOrderBy.Environment, direction)
                     }
                   >
-                    Environment
+                    环境
                     <ChevronDownIcon
                       className={getSortIconClassName(AccessRequestOrderBy.Environment)}
                     />
@@ -826,7 +825,7 @@ export const AccessApprovalRequest = ({
                       handleSort(AccessRequestOrderBy.SecretPath, direction)
                     }
                   >
-                    Secret Path
+                    密钥路径
                     <ChevronDownIcon
                       className={getSortIconClassName(AccessRequestOrderBy.SecretPath)}
                     />
@@ -837,7 +836,7 @@ export const AccessApprovalRequest = ({
                       handleSort(AccessRequestOrderBy.RequestedBy, direction)
                     }
                   >
-                    Requested By
+                    请求人
                     <ChevronDownIcon
                       className={getSortIconClassName(AccessRequestOrderBy.RequestedBy)}
                     />
@@ -848,12 +847,12 @@ export const AccessApprovalRequest = ({
                       handleSort(AccessRequestOrderBy.RequestedAt, direction)
                     }
                   >
-                    Requested
+                    已请求
                     <ChevronDownIcon
                       className={getSortIconClassName(AccessRequestOrderBy.RequestedAt)}
                     />
                   </TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>状态</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -915,7 +914,7 @@ export const AccessApprovalRequest = ({
                             </span>
                           </Badge>
                         ) : (
-                          <Badge variant="neutral">Permanent</Badge>
+                          <Badge variant="neutral">永久</Badge>
                         )}
                       </TableCell>
                       <TableCell>
@@ -933,7 +932,7 @@ export const AccessApprovalRequest = ({
                           {requestedSecretPath === ENTIRE_SCOPE_PATH && (
                             <Badge variant="warning">
                               <TriangleAlertIcon />
-                              Entire Scope
+                              整个范围
                             </Badge>
                           )}
                         </div>
@@ -943,7 +942,7 @@ export const AccessApprovalRequest = ({
                           <div className="flex items-center gap-2">
                             <span className="text-foreground">{requesterName}</span>
                             {request.requestedByUserId === user.id && (
-                              <Badge variant="neutral">You</Badge>
+                              <Badge variant="neutral">您</Badge>
                             )}
                           </div>
                         ) : (
@@ -954,7 +953,7 @@ export const AccessApprovalRequest = ({
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span>
-                              {formatDistance(new Date(request.createdAt), new Date())} ago
+                              {formatDistance(new Date(request.createdAt), new Date())} 前
                             </span>
                           </TooltipTrigger>
                           <TooltipContent>
@@ -1012,7 +1011,7 @@ export const AccessApprovalRequest = ({
                                 </Badge>
                               </TooltipTrigger>
                               <TooltipContent>
-                                Expires {format(request.expiresAt!, "M/d/yyyy h:mm aa")}
+                                到期 {format(request.expiresAt!, "M/d/yyyy h:mm aa")}
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -1021,7 +1020,7 @@ export const AccessApprovalRequest = ({
                       <TableCell variant="action">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <IconButton variant="ghost" size="xs" aria-label="Request actions">
+                            <IconButton variant="ghost" size="xs" aria-label="请求操作">
                               <EllipsisIcon />
                             </IconButton>
                           </DropdownMenuTrigger>
@@ -1033,7 +1032,7 @@ export const AccessApprovalRequest = ({
                                 search={(prev) => ({ ...prev, requestId: request.id })}
                               >
                                 <EyeIcon />
-                                View Request
+                                查看请求
                               </Link>
                             </DropdownMenuItem>
                           </DropdownMenuContent>

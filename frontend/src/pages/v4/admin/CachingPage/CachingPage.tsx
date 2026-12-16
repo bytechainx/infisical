@@ -66,17 +66,17 @@ export const CachingPage = () => {
 
   return (
     <Stack gap={24}>
-      <PageTitle title="Caching" />
-      <PageHeader title="Caching" />
+      <PageTitle title="缓存" />
+      <PageHeader title="缓存" />
       <SettingsCard
         tone="danger"
-        title="Secrets cache"
-        description="Encrypted, temporary storage for all secrets in the system, used for frequently accessed credentials."
+        title="密钥缓存"
+        description="系统中所有密钥的加密临时存储，用于频繁访问的凭据。"
         hint={
           invalidating ? (
             <>
               <Spinner />
-              Invalidating cache
+              正在使缓存失效
             </>
           ) : undefined
         }
@@ -90,7 +90,7 @@ export const CachingPage = () => {
               setOpen(true);
             }}
           >
-            Invalidate secrets cache
+            使密钥缓存失效
           </Button>
         }
       />
@@ -98,17 +98,17 @@ export const CachingPage = () => {
         <AlertDialogContent
           tone="danger"
           icon="alert"
-          confirmText="invalidate"
+          confirmText="使失效"
           pending={submitting}
         >
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Invalidate ${type} cache?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要使 ${type} 缓存失效吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This action is permanent and may take several minutes to complete.
+              此操作为永久性操作，可能需要几分钟才能完成。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               asChild
               disabled={invalidating}
@@ -118,7 +118,7 @@ export const CachingPage = () => {
               }}
             >
               <Button variant="destructive" loading={submitting}>
-                Invalidate cache
+                使缓存失效
               </Button>
             </AlertDialogAction>
           </AlertDialogFooter>

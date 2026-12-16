@@ -51,12 +51,12 @@ function AzureAppConfigurationDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.configurationUrl", "")} />
       <TextField
         name="destinationConfig.configurationUrl"
-        label="Configuration URL"
+        label="配置 URL"
         placeholder="https://resource-name-here.azconfig.io"
       />
       <TextField
         name="destinationConfig.label"
-        label="Label"
+        label="标签"
         optional
         placeholder="infisical-secret"
       />
@@ -78,15 +78,15 @@ function AzureDevOpsDestination() {
       />
       <ComboField
         name="destinationConfig.devopsProjectId"
-        label="Project"
-        tooltip="The project must exist in the connection's Azure DevOps instance URL."
+        label="项目"
+        tooltip="该项目必须存在于该连接的 Azure DevOps 实例 URL 中。"
         options={projects.map((project) => ({
           value: project.appId,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
-        emptyText="No projects found."
+        placeholder="选择项目..."
+        emptyText="未找到项目。"
         onSelect={(appId) =>
           setValue(
             "destinationConfig.devopsProjectName",
@@ -131,12 +131,12 @@ function AzureEntraIdScimDestination() {
             options.unshift({ value: field.value, label: displayName || field.value });
           return (
             <SyncField
-              label="SCIM service principal"
-              tooltip="The Enterprise Application with SCIM provisioning configured."
+              label="SCIM 服务主体"
+              tooltip="已配置 SCIM 预配的企业应用程序。"
               error={error?.message}
             >
               <Combobox
-                label="SCIM service principal"
+                label="SCIM 服务主体"
                 value={field.value ?? ""}
                 onValueChange={(id) => {
                   const selected = principals.data?.find((principal) => principal.id === id);
@@ -147,8 +147,8 @@ function AzureEntraIdScimDestination() {
                 onSearch={setSearch}
                 options={options}
                 loading={principals.isPending && Boolean(connectionId)}
-                placeholder="Search for a SCIM service principal..."
-                emptyText="Type to search for service principals."
+                placeholder="搜索 SCIM 服务主体..."
+                emptyText="输入以搜索服务主体。"
                 noMatchText="No matching service principals found."
                 disabled={!connectionId}
                 invalid={Boolean(error)}
@@ -187,11 +187,11 @@ function AzureEntraIdScimSource() {
   return (
     <ComboField
       name="syncOptions.secretKey"
-      label="Secret"
-      tooltip="The secret whose value is used as the SCIM provisioning token."
+      label="密钥"
+      tooltip="其值用作 SCIM 预配令牌的密钥。"
       options={secrets.map((secret) => ({ value: secret.key, label: secret.key }))}
-      placeholder="Select a secret..."
-      emptyText="No secrets found."
+      placeholder="选择密钥..."
+      emptyText="未找到密钥。"
       requiresConnection={false}
       disabled={!ready}
       mono
@@ -233,15 +233,15 @@ function OciVaultDestination() {
       />
       <ComboField
         name="destinationConfig.compartmentOcid"
-        label="Compartment"
-        tooltip="The connection needs permission to view the compartment."
+        label="区间"
+        tooltip="该连接需要拥有查看该区间（Compartment）的权限。"
         options={compartments.map((compartment) => ({
           value: compartment.id,
           label: compartment.name,
           meta: compartment.id
         }))}
-        placeholder="Select a compartment..."
-        emptyText="No compartments found."
+        placeholder="选择区间..."
+        emptyText="未找到区间。"
         onSelect={() => {
           setValue("destinationConfig.vaultOcid", "");
           setValue("destinationConfig.keyOcid", "");
@@ -250,28 +250,28 @@ function OciVaultDestination() {
       <ComboField
         name="destinationConfig.vaultOcid"
         label="Vault"
-        tooltip="Must be in the selected compartment, and the connection needs permission to view it."
+        tooltip="必须位于所选区间中，且连接需要具有查看它的权限。"
         options={vaults.map((vault) => ({
           value: vault.id,
           label: vault.displayName,
           meta: vault.id
         }))}
-        placeholder="Select a vault..."
-        emptyText="No vaults found."
+        placeholder="选择保管库..."
+        emptyText="未找到保管库。"
         disabled={!compartmentOcid}
         onSelect={() => setValue("destinationConfig.keyOcid", "")}
       />
       <ComboField
         name="destinationConfig.keyOcid"
-        label="Encryption key"
-        tooltip="Must be in the selected vault, and the connection needs permission to view it."
+        label="加密密钥"
+        tooltip="必须位于所选保管库中，且连接需要具有查看它的权限。"
         options={keys.map((key) => ({
           value: key.id,
           label: key.displayName,
           meta: key.id
         }))}
-        placeholder="Select a key..."
-        emptyText="No keys found."
+        placeholder="选择一个密钥..."
+        emptyText="未找到密钥。"
         disabled={!compartmentOcid || !vaultOcid}
       />
     </Stack>
@@ -292,10 +292,10 @@ function DigitalOceanAppPlatformDestination() {
       />
       <ComboField
         name="destinationConfig.appId"
-        label="App"
+        label="应用"
         options={apps.map((app) => ({ value: app.id, label: app.spec.name, meta: app.id }))}
-        placeholder="Select an app..."
-        emptyText="No apps found."
+        placeholder="选择应用..."
+        emptyText="未找到应用。"
         onSelect={(id) =>
           setValue("destinationConfig.appName", apps.find((app) => app.id === id)?.spec.name ?? "")
         }
@@ -305,8 +305,8 @@ function DigitalOceanAppPlatformDestination() {
 }
 
 const CLOUDFLARE_PAGES_ENVIRONMENTS = [
-  { value: "preview", label: "Preview" },
-  { value: "production", label: "Production" }
+  { value: "preview", label: "预览" },
+  { value: "production", label: "生产" }
 ];
 
 function CloudflarePagesDestination() {
@@ -323,19 +323,19 @@ function CloudflarePagesDestination() {
       />
       <ComboField
         name="destinationConfig.projectName"
-        label="Project"
+        label="项目"
         options={projects.map((project) => ({
           value: project.name,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
-        emptyText="No projects found."
+        placeholder="选择项目..."
+        emptyText="未找到项目。"
       />
       <SelectField
         name="destinationConfig.environment"
-        label="Environment"
-        placeholder="Select an environment..."
+        label="环境"
+        placeholder="选择环境..."
         options={CLOUDFLARE_PAGES_ENVIRONMENTS}
       />
     </Stack>
@@ -359,9 +359,9 @@ function VariableTypeField({
       control={control}
       name="destinationConfig.variableType"
       render={({ field, fieldState: { error } }) => (
-        <SyncField label="Variable type" description={description} error={error?.message}>
+        <SyncField label="变量类型" description={description} error={error?.message}>
           <OptionSelect
-            label="Variable type"
+            label="变量类型"
             value={field.value ?? fallback}
             onChange={(value) => {
               field.onChange(value);
@@ -391,7 +391,7 @@ function CloudflarePagesOptions() {
     <VariableTypeField
       options={PAGES_VARIABLE_TYPES}
       fallback={CloudflarePagesVariableType.Secret}
-      description="Secrets are encrypted in Cloudflare, while text variables stay readable."
+      description="密钥在 Cloudflare 中加密，而文本变量保持可读。"
     />
   );
 }
@@ -422,17 +422,17 @@ function CloudflareWorkersDestination() {
       />
       <ComboField
         name="destinationConfig.scriptId"
-        label="Worker script"
+        label="Worker 脚本"
         options={scripts.map((script) => ({ value: script.id, label: script.id }))}
-        placeholder="Select a worker script..."
-        emptyText="No worker scripts found."
+        placeholder="选择 Worker 脚本..."
+        emptyText="未找到 Worker 脚本。"
         mono
         onSelect={clearPreview}
       />
       <Switch
         layout="row"
-        label="Sync to a preview"
-        description="Sync to one of this Worker's previews instead of production."
+        label="同步到预览环境"
+        description="同步到此 Worker 的某个预览版本，而非生产环境。"
         checked={isPreview}
         onCheckedChange={(checked) => {
           setIsPreview(checked);
@@ -445,13 +445,13 @@ function CloudflareWorkersDestination() {
       {isPreview && (
         <ComboField
           name="destinationConfig.previewName"
-          label="Preview"
+          label="预览"
           options={(previews.data ?? []).map((preview) => ({
             value: preview.name,
             label: preview.name
           }))}
-          placeholder="Select a preview..."
-          emptyText="No previews found."
+          placeholder="选择预览..."
+          emptyText="未找到预览。"
           loading={previews.isPending && Boolean(connectionId && scriptId)}
           disabled={!scriptId}
           mono
@@ -478,7 +478,7 @@ function CloudflareWorkersOptions() {
       <VariableTypeField
         options={WORKERS_VARIABLE_TYPES}
         fallback={CloudflareWorkersVariableType.Secret}
-        description="Secrets are encrypted in Cloudflare, while text and JSON variables stay readable."
+        description="密钥在 Cloudflare 中加密，而文本和 JSON 变量保持可读。"
         onSelect={(value) => {
           if (value !== CloudflareWorkersVariableType.Secret)
             setValue("syncOptions.syncNonSecretBindings", false);
@@ -488,14 +488,12 @@ function CloudflareWorkersOptions() {
         <>
           <SwitchField
             name="syncOptions.syncNonSecretBindings"
-            label="Sync plaintext and JSON variables"
-            description="Update existing plaintext and JSON variables as they are, instead of failing the sync on them."
+            label="同步纯文本和 JSON 变量"
+            description="按原样更新现有的纯文本和 JSON 变量，而非因此导致同步失败。"
           />
           {syncNonSecretBindings && !disableSecretDeletion && (
-            <Alert tone="warn" title="Plaintext and JSON variables may be deleted">
-              With secret deletion allowed, plaintext and JSON variables in Cloudflare Workers that
-              are not in Infisical are removed during a sync. Turn on Prevent secret deletion to
-              keep them.
+            <Alert tone="warn" title="明文和 JSON 变量可能会被删除">
+              允许删除密钥时，Cloudflare Workers 中不存在于 Infisical 的纯文本和 JSON 变量会在同步期间被移除。开启“防止删除密钥”可保留这些变量。
             </Alert>
           )}
         </>
@@ -520,17 +518,17 @@ function CloudflareSecretsStoreDestination() {
       />
       <ComboField
         name="destinationConfig.storeId"
-        label="Secrets store"
+        label="密钥存储"
         options={(stores.data ?? []).map((store) => ({
           value: store.id,
           label: store.name,
           meta: store.id
         }))}
-        placeholder="Select a store..."
+        placeholder="选择存储..."
         emptyText={
           stores.error
-            ? "Couldn't load Secrets Stores. Check that the connection's API token has the Secrets Store Edit permission."
-            : "No stores found."
+            ? "无法加载 Secrets Stores。请检查该连接的 API 令牌是否具有 Secrets Store 编辑权限。"
+            : "未找到任何存储。"
         }
         onSelect={(id) =>
           setValue(
@@ -541,12 +539,12 @@ function CloudflareSecretsStoreDestination() {
       />
       <MultiComboField
         name="destinationConfig.scopes"
-        label="Scopes"
+        label="范围"
         options={Object.values(CloudflareSecretsStoreScope).map((scope) => ({
           value: scope,
           label: CLOUDFLARE_SECRETS_STORE_SCOPE_LABELS[scope]
         }))}
-        placeholder="Select scopes..."
+        placeholder="选择范围..."
         requiresConnection={false}
       />
     </Stack>

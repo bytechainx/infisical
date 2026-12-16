@@ -178,7 +178,7 @@ export function SecretValue({ secret, visible }: { secret?: Secret; visible: boo
   useEffect(() => {
     if (secret && shown && loading) loader.request([secret]);
   }, [shown, loading, secret?.id, secret?.version]);
-  if (!secret) return <span className={styles.subtle}>Not set in this environment</span>;
+  if (!secret) return <span className={styles.subtle}>未在此环境中设置</span>;
   const value = loading ? mask : readableValue(secret);
   if (value === undefined)
     return (
@@ -187,11 +187,11 @@ export function SecretValue({ secret, visible }: { secret?: Secret; visible: boo
           content={
             secret.value.status === "failed"
               ? secret.value.message
-              : "You do not have access to view the current value."
+              : "您无权查看当前值。"
           }
         >
           <span className={styles.hint}>
-            <Icon icon={EyeOffIcon} label="Value hidden" />
+            <Icon icon={EyeOffIcon} label="值已隐藏" />
           </span>
         </Tooltip>
         <code className={styles.value}>{mask}</code>
@@ -203,11 +203,11 @@ export function SecretValue({ secret, visible }: { secret?: Secret; visible: boo
       role="textbox"
       aria-readonly
       tabIndex={0}
-      aria-label={`Value of ${secret.name}, focus to reveal`}
+      aria-label={`${secret.name} 的值，聚焦以显示`}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
-      {value === "" && <span className={styles.emptyValue}>Empty</span>}
+      {value === "" && <span className={styles.emptyValue}>空</span>}
       {value !== "" && (shown && !loading ? <ReferenceText value={value} scope={secret} /> : mask)}
     </span>
   );
@@ -379,9 +379,9 @@ function Indicators({ secret }: { secret: Secret }) {
   if (!secret.skipMultilineEncoding) return null;
   return (
     <TableRowIndicators>
-      <Tooltip content="Multi-line encoding disabled">
+      <Tooltip content="已禁用多行编码">
         <span className={styles.hint}>
-          <Icon icon={WrapTextIcon} label="Multi-line encoding disabled" />
+          <Icon icon={WrapTextIcon} label="已禁用多行编码" />
         </span>
       </Tooltip>
     </TableRowIndicators>
@@ -407,19 +407,19 @@ export function Annotations({
     secret.comment && {
       overlay: "comment",
       icon: MessageSquareIcon,
-      label: "View comment",
+      label: "查看评论",
       hint: secret.comment
     },
     secret.tags.length > 0 && {
       overlay: "tags",
       icon: TagsIcon,
-      label: "View tags",
+      label: "查看标签",
       hint: secret.tags.join(", ")
     },
     secret.metadata.length > 0 && {
       overlay: "metadata",
       icon: CodeXmlIcon,
-      label: "View metadata",
+      label: "查看元数据",
       hint: `${secret.metadata.length} metadata entr${secret.metadata.length > 1 ? "ies" : "y"}`
     }
   ].filter(Boolean) as {
@@ -443,7 +443,7 @@ export function Annotations({
             }}
           >
             <Icon icon={mark.icon} size="var(--cipher-size-icon-caption)" />
-            <span className="sr-only">{`${mark.label} for ${secret.name}`}</span>
+            <span className="sr-only">{`${secret.name} 的 ${mark.label}`}</span>
           </Button>
         </Tooltip>
       ))}
@@ -490,7 +490,7 @@ export function AnnotateMenu({
           onOpenChange?.(next);
         }}
       >
-        <Tooltip content="Annotate">
+        <Tooltip content="批注">
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
@@ -500,7 +500,7 @@ export function AnnotateMenu({
               onClick={(event) => event.stopPropagation()}
             >
               <Icon icon={PencilLineIcon} />
-              <span className="sr-only">{`Annotate ${label}`}</span>
+              <span className="sr-only">{`批注 ${label}`}</span>
             </Button>
           </DropdownMenuTrigger>
         </Tooltip>
@@ -511,14 +511,14 @@ export function AnnotateMenu({
             onChoose(chosen.current);
           }}
         >
-          <DropdownMenuLabel>Annotate</DropdownMenuLabel>
+          <DropdownMenuLabel>批注</DropdownMenuLabel>
           <DropdownMenuItem
             onSelect={() => {
               chosen.current = "comment";
             }}
           >
             <Icon icon={MessageSquareIcon} />
-            {annotations.comment ? "Edit comment" : "Add comment"}
+            {annotations.comment ? "编辑评论" : "添加评论"}
           </DropdownMenuItem>
           <DropdownMenuItem
             disabledReason={tagsBlock}
@@ -528,7 +528,7 @@ export function AnnotateMenu({
             }}
           >
             <Icon name="tag" />
-            {annotations.tags.length ? "Edit tags" : "Add tags"}
+            {annotations.tags.length ? "编辑标签" : "添加标签"}
           </DropdownMenuItem>
           <DropdownMenuItem
             disabledReason={reminderBlock}
@@ -538,7 +538,7 @@ export function AnnotateMenu({
             }}
           >
             <Icon icon={BellIcon} />
-            {annotations.reminder ? "Edit reminder" : "Add reminder"}
+            {annotations.reminder ? "编辑提醒" : "添加提醒"}
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => {
@@ -546,7 +546,7 @@ export function AnnotateMenu({
             }}
           >
             <Icon icon={CodeXmlIcon} />
-            {annotations.metadata.length ? "Edit metadata" : "Add metadata"}
+            {annotations.metadata.length ? "编辑元数据" : "添加元数据"}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -919,10 +919,10 @@ function SecretActionsRow({
     );
   const saved = (title: string) => ({ title });
   const rowActions: RowActionProps = {
-    label: ctx.single ? secret.name : `${secret.name} in ${label}`,
+    label: ctx.single ? secret.name : `${label} 中的 ${secret.name}`,
     inline: [
       {
-        label: "Edit value",
+        label: "编辑值",
         icon: EditIcon,
         disabledReason: editBlock,
         onSelect: () => withValue(() => setOpen("edit"))
@@ -946,18 +946,18 @@ function SecretActionsRow({
           }
         >
           <Icon name="copy" />
-          Copy value
+          复制值
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <Icon icon={PencilLineIcon} />
-            Annotate
+            批注
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuItem onSelect={select("comment")}>
               <Icon icon={MessageSquareIcon} />
-              {secret.comment ? "View comment" : "Add comment"}
+              {secret.comment ? "查看评论" : "添加评论"}
             </DropdownMenuItem>
             <DropdownMenuItem
               disabledReason={tagsDenied}
@@ -965,20 +965,20 @@ function SecretActionsRow({
               onSelect={select("tags")}
             >
               <Icon name="tag" />
-              {secret.tags.length ? "View tags" : "Add tags"}
+              {secret.tags.length ? "查看标签" : "添加标签"}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={select("reminder")}>
               <Icon icon={BellIcon} />
-              {secret.reminder ? "View reminder" : "Add reminder"}
+              {secret.reminder ? "查看提醒" : "添加提醒"}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={select("metadata")}>
               <Icon icon={CodeXmlIcon} />
-              {secret.metadata.length ? "View metadata" : "Add metadata"}
+              {secret.metadata.length ? "查看元数据" : "添加元数据"}
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Insights</DropdownMenuLabel>
+        <DropdownMenuLabel>洞察</DropdownMenuLabel>
         <DropdownMenuItem
           disabledReason={resolvedBlock}
 
@@ -991,7 +991,7 @@ function SecretActionsRow({
           )}
         >
           <Icon name="braces" />
-          View resolved value
+          查看解析后的值
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={referencesBlock}
@@ -999,7 +999,7 @@ function SecretActionsRow({
           onSelect={select("references")}
         >
           <Icon icon={WorkflowIcon} />
-          Secret references
+          密钥引用
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={historyDenied}
@@ -1007,14 +1007,14 @@ function SecretActionsRow({
           onSelect={select("history")}
         >
           <Icon name="history" />
-          Version history
+          版本历史
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={later(() => guard("accessInsights", () => setOpen("access")))}>
           <Icon icon={UsersIcon} />
-          View access
+          查看访问权限
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Manage</DropdownMenuLabel>
+        <DropdownMenuLabel>管理</DropdownMenuLabel>
         <DropdownMenuCheckboxItem
           checked={Boolean(secret.skipMultilineEncoding)}
           disabled={!canEdit}
@@ -1028,7 +1028,7 @@ function SecretActionsRow({
           }
         >
           <Icon icon={WrapTextIcon} />
-          Multi-line encoding
+          多行编码
         </DropdownMenuCheckboxItem>
         <DropdownMenuItem
           disabledReason={overrideBlock}
@@ -1036,7 +1036,7 @@ function SecretActionsRow({
           onSelect={later(onAddOverride)}
         >
           <Icon icon={GitBranchIcon} />
-          Add override
+          添加覆盖项
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={unreadable ? "You need permission to read this value" : undefined}
@@ -1044,7 +1044,7 @@ function SecretActionsRow({
           onSelect={select("share")}
         >
           <Icon icon={ForwardIcon} />
-          Share secret
+          共享密钥
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={copySecretBlock}
@@ -1052,7 +1052,7 @@ function SecretActionsRow({
           onSelect={() => handlers.onCopySecret(secret)}
         >
           <Icon icon={CopyPlusIcon} />
-          Copy to environment
+          复制到环境
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -1062,7 +1062,7 @@ function SecretActionsRow({
           onSelect={() => handlers.onDelete(secret)}
         >
           <Icon name="trash" />
-          Delete secret
+          删除密钥
         </DropdownMenuItem>
       </>
     )
@@ -1150,7 +1150,7 @@ function SecretActionsRow({
               secret={secret}
               environmentLabel={label}
               tagOptions={handlers.tagOptions}
-              title={ctx.single ? undefined : "Edit value"}
+              title={ctx.single ? undefined : "编辑值"}
               saveLabel={ctx.single ? undefined : "Save"}
               onClose={() => setOpen(undefined)}
               canCreateTags={canCreateTags}
@@ -1306,7 +1306,7 @@ function EnvironmentValueEditor({
     resolve: (ok: boolean | Promise<boolean>) => void;
   }>();
   const commit: InlineSave = (value, onFieldError) =>
-    onUpdate(secret, { value }, { title: `Updated ${secret.name} in ${label}` }, onFieldError).then(
+    onUpdate(secret, { value }, { title: `已更新 ${label} 中的 ${secret.name}` }, onFieldError).then(
       (ok) => {
         if (ok) onDone();
         return ok;
@@ -1324,11 +1324,11 @@ function EnvironmentValueEditor({
     <>
       <InlineEditor
         multiline
-        label={`Value of ${secret.name} in ${label}`}
+        label={`${label} 中 ${secret.name} 的值`}
         scope={secret}
         initial={initial}
         draft={draft}
-        placeholder={secret.value.status === "unreadable" ? "Enter a new value" : "Secret value"}
+        placeholder={secret.value.status === "unreadable" ? "输入新值" : "密钥值"}
         saveLabel="Save"
         undoLabel="Discard"
         unsaved={{
@@ -1459,10 +1459,10 @@ function OverrideValue({
   if (creating || editing)
     return (
       <InlineEditor
-        label={`Personal override for ${secret.name}`}
+        label={`${secret.name} 的个人覆盖`}
         scope={secret}
         initial={creating ? "" : value}
-        placeholder="Enter personal override..."
+        placeholder="输入个人覆盖值..."
         dirtyFromStart={creating}
         saveLabel={creating ? "Create override" : "Save override"}
         undoLabel={creating ? "Cancel override" : "Undo changes"}
@@ -1491,7 +1491,7 @@ function OverrideValue({
         className={styles.value}
         role="textbox"
         tabIndex={0}
-        aria-label={`Personal override for ${secret.name}, focus to edit`}
+        aria-label={`${secret.name} 的个人覆盖，聚焦以编辑`}
         onFocus={() => {
           loader.ensure([secret], true).then(() => setEditing(true));
         }}
@@ -1531,12 +1531,12 @@ function OverrideRow({
         onSelect={() => setRemoving(true)}
       >
         <Icon name="trash" />
-        Remove override
+        移除覆盖
       </DropdownMenuItem>
     ),
     inline: [
       {
-        label: "Copy override",
+        label: "复制覆盖值",
         icon: "copy",
         disabledReason: block,
         onSelect: () =>
@@ -1564,13 +1564,13 @@ function OverrideRow({
           <AlertDialog open={removing} onOpenChange={setRemoving}>
             <AlertDialogContent tone="danger">
               <AlertDialogHeader>
-                <AlertDialogTitle>Remove override</AlertDialogTitle>
+                <AlertDialogTitle>移除覆盖</AlertDialogTitle>
                 <AlertDialogDescription>
-                  The shared secret value is used instead.
+                  将改用共享密钥值。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="destructive"
                   onClick={() =>
@@ -1581,7 +1581,7 @@ function OverrideRow({
                     )
                   }
                 >
-                  Remove
+                  移除
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -1664,9 +1664,9 @@ function SingleSecretRowView({
           canEdit={editable && first.override === undefined}
           load={async () => name}
           editor={{
-            label: `Name of ${name}`,
+            label: `${name} 的名称`,
             scope: first,
-            placeholder: "Secret name",
+            placeholder: "密钥名称",
             transform: handlers.autoCapitalize ? (value) => value.toUpperCase() : undefined,
             validate: async (next) => {
               if (!next) return "Secret name is required";
@@ -1680,7 +1680,7 @@ function SingleSecretRowView({
               return undefined;
             },
             onCommit: (next) =>
-              handlers.onUpdate(first, { name: next }, { title: `Renamed ${name}` }),
+              handlers.onUpdate(first, { name: next }, { title: `已重命名 ${name}` }),
             onInvalidBlur: (message) => ctx.report(message, "bad")
           }}
           trailing={
@@ -1712,10 +1712,10 @@ function SingleSecretRowView({
           dependentsOf={first}
           editor={{
             multiline: true,
-            label: `Value of ${name}`,
+            label: `${name} 的值`,
             scope: first,
-            placeholder: first.value.status === "unreadable" ? "Enter a new value" : "Secret value",
-            onCommit: (value) => handlers.onUpdate(first, { value }, { title: `Updated ${name}` }),
+            placeholder: first.value.status === "unreadable" ? "输入新值" : "密钥值",
+            onCommit: (value) => handlers.onUpdate(first, { value }, { title: `已更新 ${name}` }),
             onInvalidBlur: (message) => ctx.report(message, "bad")
           }}
         >
@@ -1726,14 +1726,14 @@ function SingleSecretRowView({
       {showOverride && (
         <OverrideRow
           secret={first}
-          label={`${name} override`}
+          label={`${name} 覆盖`}
           creating={creatingOverride}
           ctx={ctx}
           onUpdate={handlers.onUpdate}
         >
           <TableCell pin="start" selection divider={false}>
             <span className={styles.iconSlot}>
-              <Icon icon={GitBranchIcon} label="Personal override" />
+              <Icon icon={GitBranchIcon} label="个人覆盖" />
             </span>
           </TableCell>
           <TableCell
@@ -1837,7 +1837,7 @@ function SecretRowView({
           }
         >
           <Icon name="copy" />
-          Copy secret name
+          复制密钥名称
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={renameBlock}
@@ -1845,7 +1845,7 @@ function SecretRowView({
           onSelect={() => setRenaming(true)}
         >
           <Icon name="pencil" />
-          Edit secret name
+          编辑密钥名称
         </DropdownMenuItem>
       </>
     )
@@ -1911,8 +1911,8 @@ function SecretRowView({
               <TableHeader>
                 <TableRow>
                   <ChildSelectHead resources={entries} label={name} ctx={ctx} />
-                  <TableHead className={styles.envName}>Environment</TableHead>
-                  <TableHead>Value</TableHead>
+                  <TableHead className={styles.envName}>环境</TableHead>
+                  <TableHead>值</TableHead>
                   <TableHead className={styles.revealHead}>
                     <Button
                       variant="ghost"
@@ -1920,7 +1920,7 @@ function SecretRowView({
                       icon="eye"
                       onClick={() => setRowVisible(!rowVisible)}
                     >
-                      {rowVisible ? "Hide values" : "Reveal values"}
+                      {rowVisible ? "隐藏值" : "显示值"}
                     </Button>
                   </TableHead>
                   <TableActionsHead slots={ROW_ACTION_SLOTS} />
@@ -1934,7 +1934,7 @@ function SecretRowView({
                     <>
                       <ChildSelectCell
                         resource={secret}
-                        label={`${name} in ${environment.label}`}
+                        label={`${environment.label} 中的 ${name}`}
                         ctx={ctx}
                       />
                       <TableCell
@@ -1947,11 +1947,11 @@ function SecretRowView({
                             <Annotations secret={secret} onOpen={overlayFor(environment.value)} />
                           )}
                           {!secret && imported && (
-                            <Tooltip content={`Imported from ${imported}`}>
+                            <Tooltip content={`已从 ${imported} 导入`}>
                               <span className={styles.hint}>
                                 <ResourceKindIcon
                                   kind="import"
-                                  label={`Imported from ${imported}`}
+                                  label={`已从 ${imported} 导入`}
                                 />
                               </span>
                             </Tooltip>
@@ -1960,14 +1960,14 @@ function SecretRowView({
                             <ResourceKindIcon
                               kind="rotation"
                               size="var(--cipher-size-icon-caption)"
-                              label="Rotated secret"
+                              label="已轮换密钥"
                             />
                           )}
                           {secret?.honeyToken && (
                             <ResourceKindIcon
                               kind="honey"
                               size="var(--cipher-size-icon-caption)"
-                              label="Honey token secret"
+                              label="蜜罐令牌密钥"
                             />
                           )}
                         </span>
@@ -1991,10 +1991,10 @@ function SecretRowView({
                     </>
                   );
                   const addValue: RowActionProps = {
-                    label: `${name} in ${environment.label}`,
+                    label: `${environment.label} 中的 ${name}`,
                     inline: [
                       {
-                        label: "Add value",
+                        label: "添加值",
                         icon: EditIcon,
                         disabledReason:
                           ctx.writeBlock ??
@@ -2048,7 +2048,7 @@ function SecretRowView({
                       <OverrideRow
                         key={`${environment.value}-override`}
                         secret={secret}
-                        label={`${name} override in ${environment.label}`}
+                        label={`${environment.label} 中的 ${name} 覆盖`}
                         creating={creatingOverride.includes(environment.value)}
                         ctx={ctx}
                         onUpdate={handlers.onUpdate}
@@ -2057,7 +2057,7 @@ function SecretRowView({
                         <TableCell className={styles.envName} data-override-rule />
                         <TableCell colSpan={2} className={styles.valueCell}>
                           <div className={styles.nameLine}>
-                            <Icon icon={GitBranchIcon} size={14} label="Personal override" />
+                            <Icon icon={GitBranchIcon} size={14} label="个人覆盖" />
                             <OverrideValue
                               secret={secret}
                               creating={creatingOverride.includes(environment.value)}

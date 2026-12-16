@@ -26,7 +26,7 @@ import styles from "./provisioning.module.css";
 const formSchema = z.object({
   mappings: z
     .object({
-      groupName: z.string().trim().min(1, { message: "Group name is required" }),
+      groupName: z.string().trim().min(1, { message: "用户组名称为必填项" }),
       roleSlug: z.string()
     })
     .array()
@@ -105,8 +105,8 @@ export const ScimGroupRoleMappings = () => {
 
   return (
     <SettingsCard
-      title="SCIM group to organization role mappings"
-      description="Assign newly provisioned users a default organization role based on their SCIM group."
+      title="SCIM 用户组到组织角色的映射"
+      description="根据新置备用户的 SCIM 用户组为其分配默认组织角色。"
       loading={isRolesLoading}
       dirty={isDirty}
       saveLabel="Update mappings"
@@ -118,14 +118,14 @@ export const ScimGroupRoleMappings = () => {
         {mappingField.fields.length > 0 && (
           <div className={styles.mappings}>
             <span className={styles.mappingHeader}>
-              SCIM group name
-              <Tooltip content="The name associated with this group in your SCIM provider">
+              SCIM 用户组名称
+              <Tooltip content="您的 SCIM 提供商中与此用户组关联的名称">
                 <span className={styles.infoMark}>
                   <Icon name="info" size="var(--cipher-size-icon-caption)" />
                 </span>
               </Tooltip>
             </span>
-            <span className={styles.mappingHeader}>Role to assign users in this group</span>
+            <span className={styles.mappingHeader}>分配给此用户组中用户的角色</span>
             <span />
             {mappingField.fields.map(({ id }, index) => {
               const error = errors.mappings?.[index]?.groupName?.message;
@@ -133,16 +133,16 @@ export const ScimGroupRoleMappings = () => {
                 <div key={id} className={styles.mappingRow}>
                   <div className={styles.mappingCell}>
                     <Input
-                      aria-label={`SCIM group name, mapping ${index + 1}`}
-                      placeholder="SCIM group identifier..."
+                      aria-label={`SCIM 用户组名称，映射 ${index + 1}`}
+                      placeholder="SCIM 用户组标识符..."
                       invalid={Boolean(error)}
                       {...register(`mappings.${index}.groupName`)}
                     />
                     <FieldError>{error}</FieldError>
                   </div>
                   <Combobox
-                    label={`Role for mapping ${index + 1}`}
-                    placeholder="Select role"
+                    label={`映射 ${index + 1} 的角色`}
+                    placeholder="选择角色"
                     options={(roles ?? []).map((role) => ({ value: role.slug, label: role.name }))}
                     value={values[index]?.roleSlug ?? ""}
                     onChange={(roleSlug: string) =>
@@ -157,7 +157,7 @@ export const ScimGroupRoleMappings = () => {
                     iconOnly
                     onClick={() => mappingField.remove(index)}
                   >
-                    {`Delete mapping ${index + 1}`}
+                    {`删除映射 ${index + 1}`}
                   </Button>
                 </div>
               );
@@ -172,7 +172,7 @@ export const ScimGroupRoleMappings = () => {
             icon="plus"
             onClick={() => mappingField.append({ groupName: "", roleSlug: defaultRoleSlug() })}
           >
-            Add mapping
+            添加映射
           </Button>
         </div>
       </Stack>

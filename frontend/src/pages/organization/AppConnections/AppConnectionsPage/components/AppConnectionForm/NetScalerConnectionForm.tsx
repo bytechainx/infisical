@@ -82,7 +82,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
         >
           {(isAllowed) => (
             <Field className="mb-4">
-              <FieldLabel>Gateway</FieldLabel>
+              <FieldLabel>网关</FieldLabel>
               {isAllowed ? (
                 <GatewayPicker
                   isDisabled={!isAllowed}
@@ -110,8 +110,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    Restricted access. You don&apos;t have permission to attach gateways to
-                    resources.
+                    访问受限。你没有权限将网关附加到资源。
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -124,21 +123,19 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.NetScaler].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.NetScaler].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(NetScalerConnectionMethod).map((method) => {
@@ -156,7 +153,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
         />
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-4">
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value="configuration">Configuration</TabsTrigger>
+            <TabsTrigger value="configuration">配置</TabsTrigger>
             <TabsTrigger value="ssl">SSL</TabsTrigger>
           </TabsList>
           <TabsContent value="configuration">
@@ -165,12 +162,12 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="credentials-hostname">Hostname</FieldLabel>
+                  <FieldLabel htmlFor="credentials-hostname">主机名</FieldLabel>
                   <Input
                     id="credentials-hostname"
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    placeholder="e.g. ns.example.com"
+                    placeholder="例如 ns.example.com"
                     isError={Boolean(error?.message)}
                   />
                   <FieldError errors={[error]} />
@@ -183,7 +180,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="credentials-username">Username</FieldLabel>
+                    <FieldLabel htmlFor="credentials-username">用户名</FieldLabel>
                     <Input
                       id="credentials-username"
                       value={value}
@@ -200,7 +197,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="app-connection-net-scaler-password">Password</FieldLabel>
+                    <FieldLabel htmlFor="app-connection-net-scaler-password">密码</FieldLabel>
                     <SecretInput
                       aria-describedby={
                         error ? "app-connection-net-scaler-password-error" : undefined
@@ -221,7 +218,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials-port">
-                    Port <span className="text-muted">(optional)</span>
+                    端口 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <Input
                     id="credentials-port"
@@ -243,7 +240,7 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="ssl-certificate">
-                    SSL Certificate <span className="text-muted">(optional)</span>
+                    SSL 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -263,11 +260,9 @@ export const NetScalerConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        If enabled, Infisical will only connect to the NetScaler if it has a valid,
-                        trusted SSL certificate. Disable this for self-signed certificates or
-                        provide a CA certificate above.
+                        启用后，仅当 NetScaler 具有有效且受信任的 SSL 证书时，Infisical 才会建立连接。若使用自签名证书，请禁用此选项或在上方提供 CA 证书。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

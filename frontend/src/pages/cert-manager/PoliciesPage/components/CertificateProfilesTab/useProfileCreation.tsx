@@ -92,8 +92,8 @@ export const useProfileCreation = <TOption = ProfileOption,>(
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Profile Changes?"
-          description="Your unsaved profile configuration will be lost."
+          title="放弃配置文件更改？"
+          description="您未保存的配置文件设置将丢失。"
         />
       </>
     )

@@ -18,17 +18,17 @@ export type ColumnDef = {
 
 export const INVENTORY_COLUMNS: ColumnDef[] = [
   { key: "sanCn", label: "SAN / CN", defaultVisible: true },
-  { key: "serialNumber", label: "Serial Number", defaultVisible: true },
-  { key: "enrollmentMethod", label: "Enrollment Method", defaultVisible: true },
-  { key: "status", label: "Status", defaultVisible: true },
-  { key: "health", label: "Health", defaultVisible: true },
-  { key: "issuedAt", label: "Issued", defaultVisible: true },
-  { key: "expiresAt", label: "Expires", defaultVisible: true },
+  { key: "serialNumber", label: "序列号", defaultVisible: true },
+  { key: "enrollmentMethod", label: "注册方式", defaultVisible: true },
+  { key: "status", label: "状态", defaultVisible: true },
+  { key: "health", label: "健康", defaultVisible: true },
+  { key: "issuedAt", label: "已签发", defaultVisible: true },
+  { key: "expiresAt", label: "到期", defaultVisible: true },
   { key: "ca", label: "CA", defaultVisible: true },
-  { key: "profile", label: "Profile", defaultVisible: true },
-  { key: "application", label: "Application", defaultVisible: false },
-  { key: "algorithm", label: "Algorithm", defaultVisible: true },
-  { key: "source", label: "Source", defaultVisible: false }
+  { key: "profile", label: "配置", defaultVisible: true },
+  { key: "application", label: "应用", defaultVisible: false },
+  { key: "algorithm", label: "算法", defaultVisible: true },
+  { key: "source", label: "来源", defaultVisible: false }
 ];
 
 const STORAGE_KEY_PREFIX = "cert-inventory-columns";
@@ -92,20 +92,20 @@ export const ColumnVisibilityToggle = ({ visibleColumns, onChange, projectId }: 
           <IconButton
             variant={!allVisible ? "project" : "outline"}
             size="md"
-            aria-label="Toggle columns"
+            aria-label="切换列显示"
           >
             <Columns3Icon />
           </IconButton>
         </div>
       </DropdownMenuTrigger>
       <DropdownMenuContent sideOffset={2} className="w-52" align="end">
-        <DropdownMenuLabel>Columns</DropdownMenuLabel>
+        <DropdownMenuLabel>列</DropdownMenuLabel>
         <DropdownMenuCheckboxItem
           checked={allVisible}
           onCheckedChange={handleToggleAll}
           onSelect={(e) => e.preventDefault()}
         >
-          {allVisible ? "Hide All" : "Show All"}
+          {allVisible ? "全部隐藏" : "显示全部"}
         </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         {INVENTORY_COLUMNS.map((col) => (

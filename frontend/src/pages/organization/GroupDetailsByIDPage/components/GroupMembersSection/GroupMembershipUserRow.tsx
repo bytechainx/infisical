@@ -87,12 +87,11 @@ export const GroupMembershipUserRow = ({
                         isDisabled={!isAllowed || isOidcManageGroupMembershipsEnabled}
                         isDisabledFocusable={isOidcManageGroupMembershipsEnabled}
                       >
-                        Remove User From Group
+                        从用户组中移除用户
                       </DropdownMenuItem>
                     </TooltipTrigger>
                     <TooltipContent side="left">
-                      OIDC Group Membership Mapping Enabled. Remove user from this group in your
-                      OIDC provider.
+                      已启用 OIDC 用户组成员关系映射。请在您的 OIDC 提供商中将该用户从此用户组中移除。
                     </TooltipContent>
                   </Tooltip>
                 )}

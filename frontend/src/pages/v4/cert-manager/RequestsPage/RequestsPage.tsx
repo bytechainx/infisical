@@ -50,12 +50,12 @@ const statusMatches: Record<string, (status: ApprovalRequestStatus) => boolean> 
 
 const statusField: FilterBarField = {
   key: "status",
-  label: "Status",
+  label: "状态",
   type: "multi-select",
   options: [
-    { value: "pending", label: "Pending" },
-    { value: "approved", label: "Approved" },
-    { value: "rejected", label: "Rejected" }
+    { value: "pending", label: "待处理" },
+    { value: "approved", label: "已批准" },
+    { value: "rejected", label: "已拒绝" }
   ]
 };
 
@@ -119,7 +119,7 @@ const RequestsTable = ({
   );
   const requester: DataTableColumn<TApprovalRequest> = {
     id: "requester",
-    header: "Requester",
+    header: "请求者",
     width: 240,
     text: (request) => request.requesterName || request.requesterEmail,
     render: (request) => request.requesterName || request.requesterEmail || "Unknown"
@@ -127,13 +127,13 @@ const RequestsTable = ({
   const tail: DataTableColumn<TApprovalRequest>[] = [
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 152,
       render: (request) => <RequestStatus status={request.status} />
     },
     {
       id: "requested",
-      header: "Requested",
+      header: "已请求",
       width: 144,
       render: (request) => requestedAgo(request.createdAt)
     }
@@ -142,7 +142,7 @@ const RequestsTable = ({
     ? [
         {
           id: "signer",
-          header: "Signer",
+          header: "签名者",
           primary: true,
           grow: true,
           text: (request) => signingDataOf(request)?.signerName ?? "",
@@ -154,7 +154,7 @@ const RequestsTable = ({
     : [
         {
           id: "commonName",
-          header: "Common name",
+          header: "通用名称",
           primary: true,
           grow: true,
           text: (request) => applicationRequestSummaryOf(request).commonName,
@@ -163,19 +163,19 @@ const RequestsTable = ({
         },
         {
           id: "type",
-          header: "Type",
+          header: "类型",
           width: 120,
           render: (request) => applicationRequestSummaryOf(request).typeLabel
         },
         {
           id: "profile",
-          header: "Profile",
+          header: "配置",
           width: 152,
           render: (request) => applicationRequestSummaryOf(request).profileName || "None"
         },
         {
           id: "application",
-          header: "Application",
+          header: "应用",
           width: 160,
           render: (request) => {
             const application = applicationOf(request);
@@ -197,7 +197,7 @@ const RequestsTable = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label={isSigning ? "Signing request filters" : "Application request filters"}
+        label={isSigning ? "签名请求筛选器" : "应用请求筛选器"}
         editor="batched"
         fields={[statusField]}
         value={filters}
@@ -205,11 +205,11 @@ const RequestsTable = ({
         search={
           <Input
             icon="search"
-            aria-label={isSigning ? "Search signing requests" : "Search application requests"}
+            aria-label={isSigning ? "搜索签名请求" : "搜索应用请求"}
             placeholder={
               isSigning
-                ? "Search by signer or requester"
-                : "Search by common name, type, profile or requester"
+                ? "按签名者或请求者搜索"
+                : "按公用名、类型、配置文件或请求者搜索"
             }
             slashShortcut
             value={query}
@@ -218,7 +218,7 @@ const RequestsTable = ({
         }
       />
       <DataTable
-        label={isSigning ? "Signing requests" : "Application requests"}
+        label={isSigning ? "签名请求" : "应用请求"}
         rows={rows}
         loading={loading}
         columns={columns}
@@ -241,11 +241,11 @@ const RequestsTable = ({
             <EmptyState
               size="sm"
               icon="inbox"
-              title={onlyPending ? "No requests pending review" : "No requests"}
+              title={onlyPending ? "无待审核的请求" : "暂无请求"}
               description={
                 isSigning
-                  ? "Code signing requests from any signer appear here."
-                  : "Certificate issuance, renewal and revocation requests from any application appear here."
+                  ? "来自任意签名者的代码签名请求都会显示在此处。"
+                  : "来自任何应用的证书签发、续期和吊销请求都会显示在此处。"
               }
             />
           )
@@ -281,7 +281,7 @@ const RequestsContent = () => {
     policyType: ApprovalPolicyType.CertCodeSigning,
     ...scope
   });
-  if (isResolving) return <Loader size="page" label="Loading approval requests" />;
+  if (isResolving) return <Loader size="page" label="正在加载审批请求" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   const tab: Tab = selectedTab ?? "application-requests";
   const pendingCount = (requests?: TApprovalRequest[]) =>
@@ -291,10 +291,10 @@ const RequestsContent = () => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Requests"
+          title="请求"
           tabs={
             <Tabs
-              label="Approval request sections"
+              label="审批请求区块"
               value={tab}
               onValueChange={(next) =>
                 navigate({
@@ -304,12 +304,12 @@ const RequestsContent = () => {
               tabs={[
                 {
                   value: "application-requests",
-                  label: "Application requests",
+                  label: "应用请求",
                   count: pendingCount(applicationRequests)
                 },
                 {
                   value: "signing-requests",
-                  label: "Signing requests",
+                  label: "签名请求",
                   count: pendingCount(signingRequests.data)
                 }
               ]}
@@ -341,7 +341,7 @@ const RequestsContent = () => {
 
 export const RequestsPage = () => (
   <>
-    <PageTitle title="Requests" />
+    <PageTitle title="请求" />
     <RequestsContent />
   </>
 );

@@ -25,7 +25,7 @@ export const CLOUDFLARE_R2_JURISDICTION_MAP: Record<CloudflareR2Jurisdiction, st
 };
 
 export const CloudflareR2BucketSchema = z.object({
-  name: z.string().trim().min(1, "Bucket name required"),
+  name: z.string().trim().min(1, "必须填写存储桶名称"),
   jurisdiction: z.nativeEnum(CloudflareR2Jurisdiction)
 });
 
@@ -59,8 +59,8 @@ export const CloudflareR2AccessKeyRotationSchema = z
       disallowedIps: CloudflareTokenIpRestrictionsSchema
     }),
     secretsMapping: z.object({
-      accessKeyId: z.string().trim().min(1, "Access Key ID secret name required"),
-      secretAccessKey: z.string().trim().min(1, "Secret Access Key secret name required")
+      accessKeyId: z.string().trim().min(1, "Access Key ID 密钥名称为必填项"),
+      secretAccessKey: z.string().trim().min(1, "Secret Access Key 密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

@@ -13,7 +13,7 @@ export const WindowsServerPkiSyncDestinationSection = ({ pkiSync }: Props) => {
     <>
       {pkiSync.destinationConfig.host && (
         <Detail>
-          <DetailLabel>Target Host</DetailLabel>
+          <DetailLabel>目标主机</DetailLabel>
           <DetailValue>
             {pkiSync.destinationConfig.host}
             {pkiSync.destinationConfig.port ? `:${pkiSync.destinationConfig.port}` : ""}
@@ -22,16 +22,16 @@ export const WindowsServerPkiSyncDestinationSection = ({ pkiSync }: Props) => {
       )}
       {pkiSync.destinationConfig.sslEnabled && (
         <Detail>
-          <DetailLabel>WinRM Transport</DetailLabel>
+          <DetailLabel>WinRM 传输</DetailLabel>
           <DetailValue>HTTPS</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Destination Directory</DetailLabel>
+        <DetailLabel>目标目录</DetailLabel>
         <DetailValue>{pkiSync.destinationConfig.destinationPath}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Export Format</DetailLabel>
+        <DetailLabel>导出格式</DetailLabel>
         <DetailValue>{PKI_SYNC_EXPORT_FORMAT_LABELS[exportFormat] ?? exportFormat}</DetailValue>
       </Detail>
     </>

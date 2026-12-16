@@ -67,15 +67,15 @@ export const Status = ({
 
 export const Scopes = ({ granted, requested }: { granted: string[]; requested: string[] }) => (
   <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
-    <span className="text-muted">Scopes</span>
+    <span className="text-muted">范围</span>
     {granted.length ? (
       <ExpandableValueList values={granted} />
     ) : (
-      <span className="text-muted">None</span>
+      <span className="text-muted">无</span>
     )}
     {requested.length > 0 && (
       <>
-        <span className="text-muted">Requested</span>
+        <span className="text-muted">已请求</span>
         <ExpandableValueList values={requested} className="text-warning" />
       </>
     )}

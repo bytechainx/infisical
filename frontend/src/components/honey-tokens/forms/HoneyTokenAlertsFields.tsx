@@ -91,8 +91,7 @@ export const HoneyTokenAlertsFields = ({ projectId, honeyTokenId, isAlertUnavail
   if (isAlertUnavailable) {
     return (
       <p className="text-sm text-danger">
-        Couldn&apos;t load this honey token&apos;s alert. Saving leaves it unchanged. Close and
-        reopen the honey token to try again.
+        无法加载此蜜罐令牌的告警。保存将使其保持不变。请关闭并重新打开蜜罐令牌以重试。
       </p>
     );
   }
@@ -108,9 +107,9 @@ export const HoneyTokenAlertsFields = ({ projectId, honeyTokenId, isAlertUnavail
               <BellIcon />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle id="honey-token-trigger-alert-title">Alert When Triggered</ItemTitle>
+              <ItemTitle id="honey-token-trigger-alert-title">触发时告警</ItemTitle>
               <ItemDescription id="honey-token-trigger-alert-description">
-                Sends a notice when someone uses the decoy credentials.
+                当有人使用诱饵凭据时发送通知。
               </ItemDescription>
             </ItemContent>
             <ItemActions>
@@ -133,8 +132,7 @@ export const HoneyTokenAlertsFields = ({ projectId, honeyTokenId, isAlertUnavail
       />
       {!canManage && (
         <p className="text-sm text-muted">
-          You can&apos;t set up an alert for this honey token. That needs permission to edit honey
-          tokens in this environment and path. Ask a project admin to add one.
+          您无法为此蜜罐令牌设置告警。这需要在此环境和路径下编辑蜜罐令牌的权限。请联系项目管理员添加。
         </p>
       )}
       {canManage && isTriggerAlertEnabled && (
@@ -149,8 +147,7 @@ export const HoneyTokenAlertsFields = ({ projectId, honeyTokenId, isAlertUnavail
       )}
       {canManage && !isTriggerAlertEnabled && (
         <p className="text-sm text-muted">
-          No alert for this honey token. Infisical still records each trigger and marks the token as
-          triggered.
+          此蜜罐令牌未配置告警。Infisical 仍会记录每次触发并将该令牌标记为已触发。
         </p>
       )}
     </div>

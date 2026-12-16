@@ -54,22 +54,22 @@ export const AwsHoneyTokenMappingFields = () => {
 
   return (
     <FieldSet className="@container">
-      <FieldLegend className="sr-only">Honey token secret mappings</FieldLegend>
+      <FieldLegend className="sr-only">蜜罐令牌密钥映射</FieldLegend>
       <div className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-2 @lg:grid-cols-[minmax(10rem,auto)_1.25rem_minmax(0,1fr)] @lg:gap-y-1">
         <span className="hidden items-center text-xs font-medium text-accent @lg:flex">
-          Decoy credential
+          诱饵凭据
         </span>
         <span className="hidden @lg:block" />
         <div className="hidden items-center gap-1 @lg:flex">
-          <span className="text-xs font-medium text-accent">Secret name</span>
+          <span className="text-xs font-medium text-accent">密钥名称</span>
           <Tooltip>
             <TooltipTrigger asChild>
-              <IconButton variant="ghost-muted" size="xs" aria-label="About secret names">
+              <IconButton variant="ghost-muted" size="xs" aria-label="关于密钥名称">
                 <InfoIcon />
               </IconButton>
             </TooltipTrigger>
             <TooltipContent className="max-w-sm">
-              The name of the secret that the decoy credential will be mapped to in your project.
+              诱饵凭证将在您的项目中映射到的密钥名称。
             </TooltipContent>
           </Tooltip>
         </div>
@@ -91,7 +91,7 @@ export const AwsHoneyTokenMappingFields = () => {
                   </div>
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor={inputId} className="@lg:sr-only">
-                      Secret name for {name}
+                      密钥名称用于 {name}
                     </FieldLabel>
                     <InputGroup>
                       <InputGroupInput
@@ -102,7 +102,7 @@ export const AwsHoneyTokenMappingFields = () => {
                         aria-describedby={error ? errorId : undefined}
                       />
                       <InputGroupAddon align="inline-end">
-                        <Badge variant="warning">Decoy</Badge>
+                        <Badge variant="warning">诱饵</Badge>
                       </InputGroupAddon>
                     </InputGroup>
                     <FieldError id={errorId}>{error?.message}</FieldError>
@@ -119,8 +119,7 @@ export const AwsHoneyTokenMappingFields = () => {
       <Alert variant="info">
         <InfoIcon />
         <AlertDescription>
-          These keys will appear as normal secrets in your project but are tied to a sandboxed IAM
-          user with zero permissions. Any API call made with these credentials triggers an alert.
+          这些密钥在您的项目中会显示为普通密钥，但实际绑定到一个零权限的沙箱 IAM 用户。使用这些凭据发起的任何 API 调用都会触发告警。
         </AlertDescription>
       </Alert>
     </FieldSet>

@@ -27,7 +27,7 @@ export const IdentityAwsAuthContent = ({ identityId }: ViewAuthMethodProps) => {
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find AWS Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 AWS Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -41,19 +41,19 @@ export const IdentityAwsAuthContent = ({ identityId }: ViewAuthMethodProps) => {
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Principal ARNs">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的主体 ARN">
         {data.allowedPrincipalArns
           ?.split(",")
           .map((arn) => arn.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Account IDs">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的账户 ID">
         {data.allowedAccountIds
           ?.split(",")
           .map((id) => id.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="STS Endpoint">
+      <IdentityAuthFieldDisplay className="col-span-2" label="STS 端点">
         {data.stsEndpoint}
       </IdentityAuthFieldDisplay>
     </DetailGroup>

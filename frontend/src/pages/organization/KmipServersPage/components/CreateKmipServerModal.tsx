@@ -34,12 +34,12 @@ import { CertKeyAlgorithm } from "@app/hooks/api/certificates/enums";
 import { useCreateKmipServer } from "@app/hooks/api/kmipServers";
 
 const schema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "名称为必填项"),
   hostnamesOrIps: z
     .string()
     .trim()
-    .min(1, "At least one hostname or IP is required")
-    .max(4096, "Hostnames or IPs must be at most 4096 characters"),
+    .min(1, "至少需要一个主机名或 IP")
+    .max(4096, "主机名或 IP 最多只能包含 4096 个字符"),
   keyAlgorithm: z.nativeEnum(CertKeyAlgorithm)
 });
 
@@ -94,10 +94,9 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create KMIP Server</DialogTitle>
+          <DialogTitle>创建 KMIP 服务器</DialogTitle>
           <DialogDescription>
-            Create a new KMIP server. You can generate an enrollment token and deploy it from the
-            KMIP server detail page.
+            创建新的 KMIP 服务器。您可以在 KMIP 服务器详情页生成注册令牌并进行部署。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -107,7 +106,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="kmip-server-name">
-                  Name
+                  名称
                   <span aria-hidden className="text-danger">
                     *
                   </span>
@@ -132,7 +131,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="kmip-server-hostnames">
-                  Hostnames or IPs
+                  主机名或 IP
                   <span aria-hidden className="text-danger">
                     *
                   </span>
@@ -145,8 +144,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
                   isError={Boolean(error)}
                 />
                 <FieldDescription>
-                  Comma-separated list of the hostnames or IPs that KMIP clients will use to reach
-                  this server. These become the server certificate&apos;s subject alternative names.
+                  以逗号分隔的主机名或 IP 列表，KMIP 客户端将使用它们连接到此服务器。这些内容将成为服务器证书的使用者备用名称。
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -157,7 +155,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
             name="keyAlgorithm"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="kmip-server-key-algorithm">Key algorithm</FieldLabel>
+                <FieldLabel htmlFor="kmip-server-key-algorithm">密钥算法</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger
                     id="kmip-server-key-algorithm"
@@ -175,7 +173,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
                   </SelectContent>
                 </Select>
                 <FieldDescription>
-                  Key algorithm used to sign the server certificate.
+                  用于签名服务器证书的密钥算法。
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -184,7 +182,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -193,7 +191,7 @@ export const CreateKmipServerModal = ({ isOpen, onOpenChange }: Props) => {
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Create KMIP Server
+              创建 KMIP 服务器
             </Button>
           </DialogFooter>
         </form>

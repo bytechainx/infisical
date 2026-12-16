@@ -31,9 +31,9 @@ export const RoleGrantRow = ({
 }) => (
   <div className={styles.grantRow}>
     <div className={styles.grow}>
-      <Field label="Role">
+      <Field label="角色">
         <Combobox
-          label="Role"
+          label="角色"
           value={grant.role}
           disabledReason={disabledReason}
           options={options.map((role) => ({ value: role.slug, label: role.name }))}
@@ -42,9 +42,9 @@ export const RoleGrantRow = ({
       </Field>
     </div>
     <div className={styles.durationCell}>
-      <Field label="Duration">
+      <Field label="时长">
         <DurationPicker
-          label="Duration"
+          label="时长"
           grant={grant}
           disabledReason={disabledReason}
           onChange={onChange}
@@ -74,7 +74,7 @@ export const AddRoleSheet = ({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent pending={pending}>
         <SheetHeader>
-          <SheetTitle>Add role</SheetTitle>
+          <SheetTitle>添加角色</SheetTitle>
         </SheetHeader>
         <SheetBody>
           <form
@@ -97,7 +97,7 @@ export const AddRoleSheet = ({
               disabledReason={pending ? "Wait for the role to be added" : undefined}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -106,7 +106,7 @@ export const AddRoleSheet = ({
               loading={pending}
               disabledReason={grant.role ? undefined : "Select a role first"}
             >
-              Add role
+              添加角色
             </Button>
           </Inline>
         </SheetFooter>

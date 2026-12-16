@@ -62,7 +62,7 @@ type Sort = { columnId: string; direction: "asc" | "desc" };
 
 const statusOptions = Object.values(CaStatus).map((value) => ({
   value,
-  label: value === CaStatus.PENDING_CERTIFICATE ? "Pending certificate" : caStatusToNameMap[value]
+  label: value === CaStatus.PENDING_CERTIFICATE ? "待处理证书" : caStatusToNameMap[value]
 }));
 
 const useListState = <T extends TUnifiedCertificateAuthority>(
@@ -86,7 +86,7 @@ const useListState = <T extends TUnifiedCertificateAuthority>(
       );
   }, [rows, search, statuses, sort, text, sortKey]);
   const filter = {
-    label: "Status",
+    label: "状态",
     options: statusOptions,
     selected: statuses,
     onToggle: (value: string) =>
@@ -129,7 +129,7 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
   const columns: DataTableColumn<TInternalCertificateAuthority>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -151,19 +151,19 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 176,
       render: (ca) => <CaStatusBadge status={ca.status} />
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 128,
       render: (ca) => caTypeToNameMap[ca.configuration.type]
     },
     {
       id: "key",
-      header: "Key source",
+      header: "密钥来源",
       width: 128,
       render: (ca) => (
         <ProviderLabel
@@ -174,7 +174,7 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "expires",
-      header: "Valid until",
+      header: "有效期至",
       sortable: true,
       width: 128,
       render: (ca) => (ca.configuration.notAfter ? shortDate(ca.configuration.notAfter) : "None")
@@ -193,12 +193,12 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
           {pending ? (
             <DropdownMenuItem disabledReason={installBlocked} onSelect={() => setInstalling(ca.id)}>
               <Icon name="upload" />
-              Install CA certificate
+              安装 CA 证书
             </DropdownMenuItem>
           ) : (
             <DropdownMenuItem disabledReason={readBlocked} onSelect={() => setViewing(ca.id)}>
               <Icon name="cert" />
-              View certificate
+              查看证书
             </DropdownMenuItem>
           )}
           {!pending && (
@@ -212,7 +212,7 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
               }
             >
               <Icon name={ca.status === CaStatus.ACTIVE ? "pause" : "check"} />
-              {ca.status === CaStatus.ACTIVE ? "Disable CA" : "Enable CA"}
+              {ca.status === CaStatus.ACTIVE ? "禁用 CA" : "启用 CA"}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
@@ -222,7 +222,7 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
             onSelect={() => setDeleting(ca)}
           >
             <Icon name="trash" />
-            Delete CA
+            删除 CA
           </DropdownMenuItem>
         </>
       );
@@ -234,14 +234,14 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
       <Card
         variant="framed"
         flush
-        title="Internal certificate authorities"
+        title="内部证书颁发机构"
         badges={<DocumentationLink href={CA_DOCS.internal} subject="internal CAs" />}
         action={
           <Inline gap={8} align="center">
             <ListToolbar
               search={list.search}
               onSearch={list.setSearch}
-              placeholder="Search internal CAs"
+              placeholder="搜索内部 CA"
               filter={list.filter}
             />
             <Button
@@ -250,13 +250,13 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
               disabledReason={block(ProjectPermissionCertificateAuthorityActions.Create)}
               onClick={() => quota.guard(() => setCreating(true))}
             >
-              Create internal CA
+              创建内部 CA
             </Button>
           </Inline>
         }
       >
         <DataTable
-          label="Internal certificate authorities"
+          label="内部证书颁发机构"
           rows={list.visible}
           columns={columns}
           rowActions={rowActions}
@@ -273,8 +273,8 @@ const InternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
               <EmptyState
                 size="sm"
                 icon="landmark"
-                title="No internal CAs yet"
-                description="Create a root CA, then intermediates under it to issue certificates."
+                title="暂无内部 CA"
+                description="先创建根 CA，再在其下创建中间 CA 以签发证书。"
               />
             )
           }
@@ -325,7 +325,7 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
   const columns: DataTableColumn<TUnifiedCertificateAuthority>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -341,7 +341,7 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       sortable: true,
       width: 240,
       render: (ca) => {
@@ -355,7 +355,7 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 176,
       render: (ca) => <CaStatusBadge status={ca.status} />
     }
@@ -364,7 +364,7 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
   const rowActions: DataTableRowActions<TUnifiedCertificateAuthority> = {
     inline: [
       {
-        label: "Edit CA",
+        label: "编辑 CA",
         icon: "pencil",
         disabledReason: (ca) => block(ProjectPermissionCertificateAuthorityActions.Edit, ca.name),
         onSelect: (ca) => setSheet({ ca })
@@ -386,7 +386,7 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
               }
             >
               <Icon name={ca.status === CaStatus.ACTIVE ? "pause" : "check"} />
-              {ca.status === CaStatus.ACTIVE ? "Disable CA" : "Enable CA"}
+              {ca.status === CaStatus.ACTIVE ? "禁用 CA" : "启用 CA"}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
@@ -396,7 +396,7 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
             onSelect={() => setDeleting(ca)}
           >
             <Icon name="trash" />
-            Delete CA
+            删除 CA
           </DropdownMenuItem>
         </>
       );
@@ -408,14 +408,14 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
       <Card
         variant="framed"
         flush
-        title="External certificate authorities"
+        title="外部证书颁发机构"
         badges={<DocumentationLink href={CA_DOCS.external} subject="external CAs" />}
         action={
           <Inline gap={8} align="center">
             <ListToolbar
               search={list.search}
               onSearch={list.setSearch}
-              placeholder="Search external CAs"
+              placeholder="搜索外部 CA"
               filter={list.filter}
             />
             <Button
@@ -424,13 +424,13 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
               disabledReason={block(ProjectPermissionCertificateAuthorityActions.Create)}
               onClick={() => quota.guard(() => setSheet({}))}
             >
-              Connect external CA
+              连接外部 CA
             </Button>
           </Inline>
         }
       >
         <DataTable
-          label="External certificate authorities"
+          label="外部证书颁发机构"
           rows={list.visible}
           columns={columns}
           rowActions={rowActions}
@@ -447,8 +447,8 @@ const ExternalCas = ({ orgId, projectId }: { orgId: string; projectId: string })
               <EmptyState
                 size="sm"
                 icon="landmark"
-                title="No external CAs yet"
-                description="Connect ACME, DigiCert, AWS Private CA and other providers to issue through them."
+                title="暂无外部 CA"
+                description="连接 ACME、DigiCert、AWS Private CA 等提供商以通过其颁发证书。"
               />
             )
           }
@@ -472,7 +472,7 @@ const CertificateAuthoritiesScreen = () => {
   const { selectedTab } = useSearch({ from: routeId });
   const navigate = useNavigate();
   const { orgId, projectId, hasProject, isPending, permission } = useCaScope();
-  if (isPending) return <Loader size="page" label="Loading certificate authorities" />;
+  if (isPending) return <Loader size="page" label="正在加载证书颁发机构" />;
   if (!hasProject) return <CertManagerNotSetUp orgId={orgId} />;
   const tab = selectedTab === "external" ? "external" : "internal";
   const readBlocked = caBlock(permission, ProjectPermissionCertificateAuthorityActions.Read);
@@ -480,12 +480,12 @@ const CertificateAuthoritiesScreen = () => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Certificate authorities"
-          description="The CAs that sign your certificates: internal CAs you run in Infisical and external CAs you connect, such as ACME or AD CS."
+          title="证书颁发机构"
+          description="用于签发您证书的 CA：包括您在 Infisical 中运行的内部 CA，以及您连接的外部 CA（例如 ACME 或 AD CS）。"
           tabs={
             readBlocked ? undefined : (
               <Tabs
-                label="Certificate authority sections"
+                label="证书颁发机构部分"
                 value={tab}
                 onValueChange={(next) =>
                   navigate({
@@ -495,8 +495,8 @@ const CertificateAuthoritiesScreen = () => {
                   })
                 }
                 tabs={[
-                  { value: "internal", label: "Internal" },
-                  { value: "external", label: "External" }
+                  { value: "internal", label: "内部" },
+                  { value: "external", label: "外部" }
                 ]}
               />
             )
@@ -521,7 +521,7 @@ const CertificateAuthoritiesScreen = () => {
 
 export const CertificateAuthoritiesPage = () => (
   <>
-    <PageTitle title="Certificate authorities" />
+    <PageTitle title="证书颁发机构" />
     <CertificateAuthoritiesScreen />
   </>
 );

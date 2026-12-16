@@ -12,8 +12,8 @@ export type ApprovalStep = {
 };
 
 export const ApprovalSteps = ({ steps }: { steps: ApprovalStep[] }) => (
-  <List label="Approval steps" variant="flush" size="sm">
-    <ListSection label="Approval steps">
+  <List label="审批步骤" variant="flush" size="sm">
+    <ListSection label="审批步骤">
       {steps.map((step, index) => {
         const number = index + 1;
         const name = step.name || `Step ${number}`;
@@ -36,10 +36,10 @@ export const ApprovalSteps = ({ steps }: { steps: ApprovalStep[] }) => (
                   ))}
                 </Inline>
               ) : (
-                <Meta mono={false}>No approvers</Meta>
+                <Meta mono={false}>暂无审批人</Meta>
               )
             }
-            meta={<Meta mono={false}>{`${step.requiredApprovals} required`}</Meta>}
+            meta={<Meta mono={false}>{`需要 ${step.requiredApprovals}`}</Meta>}
           />
         );
       })}

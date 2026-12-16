@@ -94,7 +94,7 @@ export const CodeForm = ({
             undefined
           }
         >
-          {hasFailed ? "Try again" : "Continue"}
+          {hasFailed ? "重试" : "继续"}
         </Button>
         {children}
       </Stack>

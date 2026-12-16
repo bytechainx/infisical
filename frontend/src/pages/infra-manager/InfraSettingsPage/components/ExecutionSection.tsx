@@ -106,21 +106,21 @@ export const ExecutionSection = () => {
     <form onSubmit={handleSubmit(onSubmit)}>
       <Card>
         <CardHeader>
-          <CardTitle>Execution</CardTitle>
+          <CardTitle>执行</CardTitle>
           <CardDescription>
-            Which engine plans and applies your configuration, and the gateway it runs on.
+            规划和应用配置的引擎，以及其运行的网关。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <FieldGroup>
             <Field>
-              <FieldLabel>Gateway</FieldLabel>
+              <FieldLabel>网关</FieldLabel>
               <FieldContent>
                 {isSavedExecutorUnlisted && (
                   <div className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm">
                     <ServerIcon className="size-4 text-muted" />
                     {settings.executor?.name}
-                    <span className="text-muted">(current)</span>
+                    <span className="text-muted">（当前）</span>
                   </div>
                 )}
                 <GatewayPicker
@@ -128,7 +128,7 @@ export const ExecutionSection = () => {
                   allowIndividualGateways
                   filterGateway={canRunIac}
                   placeholder={
-                    isSavedExecutorUnlisted ? "Switch to another gateway..." : "Select a gateway..."
+                    isSavedExecutorUnlisted ? "切换到其他网关..." : "选择网关..."
                   }
                   value={{
                     gatewayId: isSavedExecutorUnlisted ? null : gatewayId,
@@ -140,10 +140,8 @@ export const ExecutionSection = () => {
                   }}
                 />
                 <FieldDescription>
-                  Runs execute on this gateway inside your network, so your cloud accounts and
-                  private modules never need to be reachable from Infisical. Pick a gateway pool to
-                  spread runs across several gateways. Only gateways started with{" "}
-                  <code>--iac-runtime</code> are listed.
+                  运行将在您网络内部的此网关上执行，因此您的云账户和私有模块无需从 Infisical 访问。选择一个网关池可将运行任务分布到多个网关。仅使用{" "}
+                  <code>--iac-runtime</code> 已列出。
                 </FieldDescription>
               </FieldContent>
             </Field>
@@ -154,7 +152,7 @@ export const ExecutionSection = () => {
                 name="engine"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel htmlFor="infra-engine">Engine</FieldLabel>
+                    <FieldLabel htmlFor="infra-engine">引擎</FieldLabel>
                     <Select
                       value={field.value}
                       onValueChange={(value) => {
@@ -179,7 +177,7 @@ export const ExecutionSection = () => {
                             description={INFRA_ENGINE_DISPLAY[value].description}
                           >
                             {INFRA_ENGINE_DISPLAY[value].label}
-                            {INFRA_ENGINES_COMING_SOON.includes(value) && " (coming soon)"}
+                            {INFRA_ENGINES_COMING_SOON.includes(value) && "（即将推出）"}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -193,7 +191,7 @@ export const ExecutionSection = () => {
                   name="engineVersion"
                   render={({ field }) => (
                     <Field>
-                      <FieldLabel htmlFor="infra-engine-version">Version</FieldLabel>
+                      <FieldLabel htmlFor="infra-engine-version">版本</FieldLabel>
                       <Select value={field.value} onValueChange={field.onChange}>
                         <SelectTrigger id="infra-engine-version" className="w-full">
                           <SelectValue />
@@ -202,7 +200,7 @@ export const ExecutionSection = () => {
                           {INFRA_ENGINE_DISPLAY[engine].versions.map((version, index) => (
                             <SelectItem key={version} value={version}>
                               {version}
-                              {index === 0 ? " (latest)" : ""}
+                              {index === 0 ? "（最新）" : ""}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -221,7 +219,7 @@ export const ExecutionSection = () => {
                   rules={{ required: "Enter a container image" }}
                   render={({ field, fieldState }) => (
                     <Field>
-                      <FieldLabel htmlFor="infra-custom-image">Container Image</FieldLabel>
+                      <FieldLabel htmlFor="infra-custom-image">容器镜像</FieldLabel>
                       <FieldContent>
                         <Input
                           {...field}
@@ -232,7 +230,7 @@ export const ExecutionSection = () => {
                           isError={Boolean(fieldState.error)}
                         />
                         <FieldDescription>
-                          The gateway pulls this image for every run.
+                          网关在每次运行时都会拉取此镜像。
                         </FieldDescription>
                         <FieldError>{fieldState.error?.message}</FieldError>
                       </FieldContent>
@@ -245,7 +243,7 @@ export const ExecutionSection = () => {
                   rules={{ required: "Enter the command to run" }}
                   render={({ field, fieldState }) => (
                     <Field>
-                      <FieldLabel htmlFor="infra-custom-command">Command</FieldLabel>
+                      <FieldLabel htmlFor="infra-custom-command">命令</FieldLabel>
                       <FieldContent>
                         <Input
                           {...field}
@@ -256,7 +254,7 @@ export const ExecutionSection = () => {
                           isError={Boolean(fieldState.error)}
                         />
                         <FieldDescription>
-                          Called with the same arguments as Terraform, such as plan and apply.
+                          使用与 Terraform 相同的参数进行调用，例如 plan 和 apply。
                         </FieldDescription>
                         <FieldError>{fieldState.error?.message}</FieldError>
                       </FieldContent>
@@ -269,7 +267,7 @@ export const ExecutionSection = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button type="submit" variant="project" isDisabled={!isDirty}>
-            Save
+            保存
           </Button>
         </CardFooter>
       </Card>

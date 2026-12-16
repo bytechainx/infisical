@@ -19,15 +19,15 @@ const DurationSchema = (
   );
 
 export const PolicyFormSchema = z.object({
-  name: z.string().min(1, "Policy name is required").max(128),
+  name: z.string().min(1, "策略名称为必填项").max(128),
   policyType: z.nativeEnum(ApprovalPolicyType).default(ApprovalPolicyType.CertRequest),
   maxRequestTtl: DurationSchema().nullish(),
   conditions: z
     .object({
-      profileNames: z.string().array().min(1, "Must have at least one profile")
+      profileNames: z.string().array().min(1, "必须至少有一个配置文件")
     })
     .array()
-    .min(1, "At least one condition is required"),
+    .min(1, "至少需要一个条件"),
   operation: z.nativeEnum(CertRequestPolicyOperation).optional(),
   bypassForMachineIdentities: z.boolean().optional().default(false),
   steps: ApprovalStepsSchema

@@ -88,16 +88,16 @@ export const MembersStep = ({
       <div className="mb-4 flex justify-end">
         <Button variant="outline" size="sm" onClick={() => setIsAddOpen(true)}>
           <UserPlusIcon className="h-3.5 w-3.5" />
-          <span>Add member</span>
+          <span>添加成员</span>
         </Button>
       </div>
 
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Member</TableHead>
-            <TableHead className="w-28">Type</TableHead>
-            <TableHead className="w-40">Role</TableHead>
+            <TableHead>成员</TableHead>
+            <TableHead className="w-28">类型</TableHead>
+            <TableHead className="w-40">角色</TableHead>
             <TableHead className="w-5" />
           </TableRow>
         </TableHeader>
@@ -110,7 +110,7 @@ export const MembersStep = ({
               </div>
             </TableCell>
             <TableCell>
-              <Badge variant="neutral">User</Badge>
+              <Badge variant="neutral">用户</Badge>
             </TableCell>
             <TableCell>
               <Select value={SignerMemberRole.Administrator} disabled>
@@ -163,7 +163,7 @@ export const MembersStep = ({
                   variant="ghost"
                   size="xs"
                   onClick={() => handleRemove(m.kind, m.id)}
-                  aria-label="Remove member"
+                  aria-label="移除成员"
                 >
                   <XIcon className="h-3 w-3 text-muted" />
                 </Button>

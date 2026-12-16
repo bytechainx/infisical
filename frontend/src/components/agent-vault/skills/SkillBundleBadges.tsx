@@ -15,7 +15,7 @@ export const SkillBundleBadges = ({
   const { projectId } = useProject();
   const { currentOrg } = useOrganization();
 
-  if (accessBundles.length === 0) return <span className="text-sm text-muted">Unused</span>;
+  if (accessBundles.length === 0) return <span className="text-sm text-muted">未使用</span>;
 
   const visible = accessBundles.slice(0, MAX_VISIBLE);
   const hidden = accessBundles.slice(MAX_VISIBLE);

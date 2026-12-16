@@ -28,13 +28,13 @@ export const DeleteHsmConnectorDialog = ({ connector, onClose, onDeleted }: Prop
     if (!connector) return;
     try {
       await deleteMutation.mutateAsync({ connectorId: connector.id });
-      createNotification({ type: "success", text: `HSM Connector "${connector.name}" deleted.` });
+      createNotification({ type: "success", text: `HSM 连接器“${connector.name}”已删除。` });
       onClose();
       onDeleted?.();
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to delete HSM Connector"
+        text: err instanceof Error ? err.message : "删除 HSM 连接器失败"
       });
     }
   };
@@ -46,26 +46,24 @@ export const DeleteHsmConnectorDialog = ({ connector, onClose, onDeleted }: Prop
           <AlertDialogMedia>
             <TrashIcon className="h-5 w-5 text-danger" />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete HSM Connector</AlertDialogTitle>
+          <AlertDialogTitle>删除 HSM 连接器</AlertDialogTitle>
           <AlertDialogDescription>
             {connector ? (
               <>
-                Are you sure you want to delete{" "}
-                <span className="font-mono text-foreground">{connector.name}</span>? Any certificate
-                that references this connector will block the deletion, and the HSM key on your HSM
-                is not touched.
+                确定要删除{" "}
+                <span className="font-mono text-foreground">{connector.name}</span>？任何引用此连接器的证书都将阻止删除操作，且您 HSM 上的密钥不会被触动。
               </>
             ) : null}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={deleteMutation.isPending}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={deleteMutation.isPending}>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={handleConfirm}
             disabled={deleteMutation.isPending}
           >
-            {deleteMutation.isPending ? "Deleting..." : "Delete"}
+            {deleteMutation.isPending ? "Deleting..." : "删除"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

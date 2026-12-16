@@ -7,7 +7,7 @@ export const ConvexSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Convex),
     destinationConfig: z.object({
-      deploymentName: z.string().trim().min(1, "Deployment is required")
+      deploymentName: z.string().trim().min(1, "部署为必填项")
     })
   })
 );

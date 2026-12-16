@@ -41,9 +41,9 @@ export type ResourceChange = {
 };
 
 const OPERATION_BADGE = {
-  create: { label: "Added", variant: "success" as const },
-  update: { label: "Updated", variant: "warning" as const },
-  delete: { label: "Deleted", variant: "danger" as const }
+  create: { label: "已添加", variant: "success" as const },
+  update: { label: "已更新", variant: "warning" as const },
+  delete: { label: "已删除", variant: "danger" as const }
 };
 
 const getFieldSummary = (change: ResourceChange) => {
@@ -182,7 +182,7 @@ export const ResourceChangeCard = ({
           <div className="mt-2">
             <Button variant="ghost" size="xs" className="-ml-2" onClick={onToggleFullState}>
               {isFullState ? <MinimizeIcon /> : <MaximizeIcon />}
-              {isFullState ? compactToggleLabel : "Show full state"}
+              {isFullState ? compactToggleLabel : "显示完整状态"}
             </Button>
           </div>
         </AccordionContent>

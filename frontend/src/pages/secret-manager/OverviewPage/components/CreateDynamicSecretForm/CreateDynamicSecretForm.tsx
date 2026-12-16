@@ -71,12 +71,12 @@ export const CreateDynamicSecretForm = ({
   const header = definition ? (
     <SheetHeader>
       <SheetTitle className="flex items-center gap-2">
-        Add {definition.label} Dynamic Secret
+        添加 {definition.label} 动态密钥
         <DocumentationLinkBadge
           href={`https://infisical.com/docs/documentation/platform/dynamic-secrets/${dynamicSecretProviderRegistry.getDocsSlug(definition.provider)}`}
         />
       </SheetTitle>
-      <SheetDescription>Configure dynamic secret parameters.</SheetDescription>
+      <SheetDescription>配置动态密钥参数。</SheetDescription>
     </SheetHeader>
   ) : undefined;
 
@@ -84,10 +84,10 @@ export const CreateDynamicSecretForm = ({
     <>
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
-          Choose a Dynamic Secret Provider
+          选择动态密钥提供程序
         </SheetTitle>
         <SheetDescription>
-          Select the provider whose credentials Infisical should generate.
+          选择 Infisical 应为其生成凭据的提供商。
         </SheetDescription>
       </SheetHeader>
       <DynamicSecretProviderSelect onSelect={setSelectedProvider} />
@@ -136,8 +136,8 @@ export const CreateDynamicSecretForm = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Dynamic Secret Setup?"
-        description="Your progress configuring this dynamic secret will be lost."
+        title="放弃动态密钥设置？"
+        description="您配置此动态密钥的进度将丢失。"
       />
     </>
   );

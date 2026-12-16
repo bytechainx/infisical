@@ -91,21 +91,21 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
       >
         <SheetContent side="right" className="flex flex-col gap-0 sm:max-w-lg">
           <SheetHeader className="border-b">
-            <SheetTitle>Manage passkeys</SheetTitle>
+            <SheetTitle>管理通行密钥</SheetTitle>
             <SheetDescription>
-              Passkeys use Face ID, Touch ID, a security key, or your device to sign in.
+              通行密钥使用 Face ID、Touch ID、安全密钥或您的设备进行登录。
             </SheetDescription>
           </SheetHeader>
 
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
             <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-end">
               <Field className="flex-1">
-                <FieldLabel htmlFor="new-passkey-name">Passkey name</FieldLabel>
+                <FieldLabel htmlFor="new-passkey-name">通行密钥名称</FieldLabel>
                 <Input
                   id="new-passkey-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="New passkey name (optional)"
+                  placeholder="新通行密钥名称（可选）"
                 />
               </Field>
               <Button
@@ -114,7 +114,7 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
                 isDisabled={Boolean(stepUpChallenge)}
                 onClick={handleAdd}
               >
-                <PlusIcon /> Add
+                <PlusIcon /> 添加
               </Button>
             </div>
 
@@ -126,7 +126,7 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
                   onVerified={() => {
                     setStepUpChallenge(null);
                     createNotification({
-                      text: "Verified. Select Add to register your passkey.",
+                      text: "已验证。选择“添加”以注册您的通行密钥。",
                       type: "success"
                     });
                   }}
@@ -137,19 +137,17 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
             {hasSecurityKeyCredential && (
               <Alert variant="warning">
                 <TriangleAlertIcon />
-                <AlertTitle>Using a hardware security key?</AlertTitle>
+                <AlertTitle>正在使用硬件安全密钥吗？</AlertTitle>
                 <AlertDescription>
                   <p>
-                    Previously added security keys (like YubiKey) may use a signing algorithm that
-                    fails two-factor authentication on some instances. If signing in with your
-                    security key fails, remove it here and add it again.
+                    此前添加的安全密钥（如 YubiKey）可能使用了在某些实例上会导致双因素认证失败的签名算法。如果使用安全密钥登录失败，请在此处将其移除并重新添加。
                   </p>
                 </AlertDescription>
               </Alert>
             )}
 
             {isPending && (
-              <div className="flex flex-col gap-2" aria-label="Loading passkeys">
+              <div className="flex flex-col gap-2" aria-label="正在加载通行密钥">
                 <Skeleton className="h-16 w-full" />
                 <Skeleton className="h-16 w-full" />
               </div>
@@ -157,10 +155,10 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
             {!isPending && isError && (
               <Alert variant="danger">
                 <TriangleAlertIcon />
-                <AlertTitle>Passkeys could not be loaded</AlertTitle>
+                <AlertTitle>无法加载通行密钥</AlertTitle>
                 <AlertDescription>
                   <Button size="sm" variant="outline" onClick={() => refetch()}>
-                    Retry
+                    重试
                   </Button>
                 </AlertDescription>
               </Alert>
@@ -169,7 +167,7 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
               <div className="flex flex-col gap-2">
                 {credentials.length === 0 && (
                   <p className="rounded-lg border border-border bg-container p-4 text-center text-sm text-muted">
-                    No passkeys registered yet.
+                    尚未注册任何通行密钥。
                   </p>
                 )}
                 {credentials.map((credential) => (
@@ -181,12 +179,12 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
                       <FingerprintIcon className="text-muted" />
                       <div className="min-w-0">
                         <p className="truncate text-sm text-foreground">
-                          {credential.name || "Unnamed passkey"}
+                          {credential.name || "未命名的通行密钥"}
                         </p>
                         <p className="text-xs text-muted">
-                          Added {new Date(credential.createdAt).toLocaleDateString()}
+                          已添加 {new Date(credential.createdAt).toLocaleDateString()}
                           {credential.lastUsedAt &&
-                            ` · Last used ${new Date(credential.lastUsedAt).toLocaleDateString()}`}
+                            `· 上次使用：${new Date(credential.lastUsedAt).toLocaleDateString()}`}
                         </p>
                       </div>
                     </div>
@@ -201,7 +199,7 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
                         })
                       }
                     >
-                      <TrashIcon /> Remove
+                      <TrashIcon /> 移除
                     </Button>
                   </div>
                 ))}
@@ -217,13 +215,13 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove passkey?</AlertDialogTitle>
+            <AlertDialogTitle>确定要移除通行密钥吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              {`"${credentialToRemove?.name}" will no longer be usable as a second factor. You can register it again at any time.`}
+              {`“${credentialToRemove?.name}”将不再可用作第二验证因素。您随时可以重新注册。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isRemoving}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isRemoving}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={isRemoving}
@@ -232,7 +230,7 @@ export const PasskeyManagerDialog = ({ isOpen, onOpenChange }: Props) => {
                 handleDelete();
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

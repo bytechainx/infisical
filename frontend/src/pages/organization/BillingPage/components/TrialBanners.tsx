@@ -102,16 +102,16 @@ export const TrialBanners = ({
       {overview.trialPaymentDue && (
         <Alert variant="warning">
           <CreditCard />
-          <AlertTitle>Complete your trial payment</AlertTitle>
+          <AlertTitle>完成试用付款</AlertTitle>
           <AlertDescription>
-            Your bank needs you to confirm this payment. Access continues until{" "}
+            您的银行需要您确认此笔付款。访问权限将持续保留至{" "}
             {overview.trialPaymentDue.dueAt}.
             {canAct && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {hasTrialApproval ? (
                   <Button variant="warning" size="xs" onClick={onOpenTrialApproval}>
                     <ExternalLink />
-                    Approve Payment
+                    批准付款
                   </Button>
                 ) : (
                   <Button
@@ -120,7 +120,7 @@ export const TrialBanners = ({
                     isPending={isCompletingTrialPayment}
                     onClick={onCompleteTrialPayment}
                   >
-                    Complete Payment
+                    完成支付
                   </Button>
                 )}
               </div>
@@ -137,24 +137,24 @@ export const TrialBanners = ({
           <Alert key={`reverted-${trial.productKey}-${trial.planTier ?? ""}`} variant="warning">
             <CircleAlert />
             <AlertTitle>
-              Your {planName(catalog, trial.productKey, trial.planTier)} trial ended
+              您的 {planName(catalog, trial.productKey, trial.planTier)} 试用已结束
             </AlertTitle>
             <AlertDescription>
-              {reason?.body ?? "Your trial ended."} You&apos;re still on {basePlan}.
+              {reason?.body ?? "您的试用已结束。"} 您当前仍在使用 {basePlan}.
               {canAct && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {reason?.action === "payment" && (
                     <Button variant="outline" size="xs" onClick={onUpdatePayment}>
-                      Add a payment method
+                      添加付款方式
                     </Button>
                   )}
                   {reason?.action === "contact" && catalogProduct && (
                     <Button variant="outline" size="xs" onClick={() => onContact(catalogProduct)}>
-                      Contact support
+                      联系技术支持
                     </Button>
                   )}
                   <Button variant="ghost" size="xs" onClick={() => onManage(trial.productKey)}>
-                    View plans
+                    查看方案
                   </Button>
                 </div>
               )}
@@ -166,17 +166,17 @@ export const TrialBanners = ({
         <Alert key={`unpaid-${trial.productKey}-${trial.planTier ?? ""}`} variant="warning">
           <CircleAlert />
           <AlertTitle>
-            Your {planName(catalog, trial.productKey, trial.planTier)} trial ended
+            您的 {planName(catalog, trial.productKey, trial.planTier)} 试用已结束
           </AlertTitle>
           <AlertDescription>
-            Trial ended because the payment was never completed.
+            由于未完成付款，试用已结束。
             {trial.basePlanTier && (
-              <> You&apos;re still on {planName(catalog, trial.productKey, trial.basePlanTier)}.</>
+              <> 您当前仍在使用 {planName(catalog, trial.productKey, trial.basePlanTier)}.</>
             )}
             {canAct && (
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button variant="ghost" size="xs" onClick={() => onManage(trial.productKey)}>
-                  View Plans
+                  查看方案
                 </Button>
               </div>
             )}

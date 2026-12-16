@@ -13,7 +13,7 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ accountId: undefined, folderId: undefined })]
   },
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Accounts" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "账户" }]
   }),
   component: PamAccountsPage
 });

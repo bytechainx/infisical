@@ -26,20 +26,19 @@ export const PolicyWildcardsSection = ({ policy }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Wildcard Certificates</CardTitle>
+        <CardTitle>通配符证书</CardTitle>
         <CardDescription>
-          A common name or DNS SAN containing *, such as *.example.com, is refused, even when a rule
-          allows it.
+          包含 * 的通用名称或 DNS SAN（例如 *.example.com）将被拒绝，即使规则允许亦然。
         </CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Common Name and DNS SANs</DetailLabel>
+            <DetailLabel>通用名称与 DNS SAN</DetailLabel>
             <DetailValue>
               <Badge variant="danger">
                 <BanIcon />
-                Wildcards Blocked
+                已屏蔽通配符
               </Badge>
             </DetailValue>
           </Detail>

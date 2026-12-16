@@ -45,12 +45,12 @@ export const PolicyDetailsSection = ({ policy, onEdit, onDelete }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>Certificate policy details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>证书策略详情</CardDescription>
         <CardAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton variant="ghost" size="xs" aria-label="Policy options">
+              <IconButton variant="ghost" size="xs" aria-label="策略选项">
                 <EllipsisIcon />
               </IconButton>
             </DropdownMenuTrigger>
@@ -62,7 +62,7 @@ export const PolicyDetailsSection = ({ policy, onEdit, onDelete }: Props) => {
                 {(canEdit) => (
                   <DropdownMenuItem isDisabled={!canEdit} onClick={onEdit}>
                     <PencilIcon />
-                    Edit Policy
+                    编辑策略
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -73,7 +73,7 @@ export const PolicyDetailsSection = ({ policy, onEdit, onDelete }: Props) => {
                 {(canDelete) => (
                   <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={onDelete}>
                     <Trash2Icon />
-                    Delete Policy
+                    删除策略
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -84,12 +84,12 @@ export const PolicyDetailsSection = ({ policy, onEdit, onDelete }: Props) => {
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{policy.name}</DetailValue>
           </Detail>
 
           <Detail>
-            <DetailLabel>Policy ID</DetailLabel>
+            <DetailLabel>策略 ID</DetailLabel>
             <DetailValue className="flex items-center gap-x-1">
               <span className="break-all">{policy.id}</span>
               <Tooltip>
@@ -105,21 +105,21 @@ export const PolicyDetailsSection = ({ policy, onEdit, onDelete }: Props) => {
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>{isCopyingId ? "Copied" : "Copy ID to clipboard"}</TooltipContent>
+                <TooltipContent>{isCopyingId ? "已复制" : "复制 ID 到剪贴板"}</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
 
           {policy.description && (
             <Detail>
-              <DetailLabel>Description</DetailLabel>
+              <DetailLabel>描述</DetailLabel>
               <DetailValue>{policy.description}</DetailValue>
             </Detail>
           )}
 
           {policy.createdAt && (
             <Detail>
-              <DetailLabel>Created</DetailLabel>
+              <DetailLabel>已创建</DetailLabel>
               <DetailValue>
                 {format(new Date(policy.createdAt), "MMM d, yyyy 'at' h:mm a")}
               </DetailValue>
@@ -128,7 +128,7 @@ export const PolicyDetailsSection = ({ policy, onEdit, onDelete }: Props) => {
 
           {policy.updatedAt && (
             <Detail>
-              <DetailLabel>Last Updated</DetailLabel>
+              <DetailLabel>最后更新</DetailLabel>
               <DetailValue>
                 {format(new Date(policy.updatedAt), "MMM d, yyyy 'at' h:mm a")}
               </DetailValue>

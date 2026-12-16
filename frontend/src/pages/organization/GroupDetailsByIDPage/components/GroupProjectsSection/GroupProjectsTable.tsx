@@ -105,15 +105,15 @@ export const GroupProjectsTable = ({
         className="mb-4"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search by project name..."
+        placeholder="按项目名称搜索..."
       />
       {projects.length ? (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-1/3">Product</TableHead>
+              <TableHead className="w-1/3">产品</TableHead>
               <TableHead onClick={toggleOrderDirection} className="w-1/3">
-                Project
+                项目
                 <ChevronDownIcon
                   className={twMerge(
                     orderDirection === OrderByDirection.DESC && "rotate-180",
@@ -121,7 +121,7 @@ export const GroupProjectsTable = ({
                   )}
                 />
               </TableHead>
-              <TableHead>Added On</TableHead>
+              <TableHead>添加于</TableHead>
               <TableHead className="w-5" />
             </TableRow>
           </TableHeader>
@@ -140,13 +140,13 @@ export const GroupProjectsTable = ({
           <EmptyHeader>
             <EmptyTitle>
               {debouncedSearch
-                ? "No memberships match this search"
-                : "This group does not have access to any products"}
+                ? "没有与此搜索匹配的成员关系"
+                : "此用户组没有任何产品的访问权限"}
             </EmptyTitle>
             <EmptyDescription>
               {debouncedSearch
-                ? "Adjust search filters to view memberships."
-                : "Add this group to a product to give its members access."}
+                ? "调整搜索筛选条件以查看成员身份。"
+                : "将此用户组添加到产品，以授予其成员访问权限。"}
             </EmptyDescription>
             {!debouncedSearch && !hideAddToProject && (
               <EmptyContent>
@@ -156,7 +156,7 @@ export const GroupProjectsTable = ({
                   onClick={() => handlePopUpOpen("addGroupToProduct")}
                 >
                   <PlusIcon />
-                  Add to Product
+                  添加到产品
                 </Button>
               </EmptyContent>
             )}

@@ -91,7 +91,7 @@ const SyncsDialog = ({
     () => [
       {
         id: "name",
-        header: "Name",
+        header: "名称",
         primary: true,
         grow: true,
         text: (sync) => sync.name,
@@ -101,7 +101,7 @@ const SyncsDialog = ({
       },
       {
         id: "destination",
-        header: "Destination",
+        header: "目标",
         width: 200,
         text: (sync) => destinationNameOf(sync.destination),
         render: (sync) => <ProviderLabel kind="pki-sync" value={sync.destination} size="sm" />
@@ -159,8 +159,8 @@ const SyncsDialog = ({
           size="sm"
           media="bare"
           icon="link"
-          title="No certificate syncs"
-          description="Create a certificate sync first to manage certificate syncing."
+          title="暂无证书同步"
+          description="请先创建证书同步，再管理证书同步。"
           actions={
             <Button
               variant="outline"
@@ -169,7 +169,7 @@ const SyncsDialog = ({
                 onClose();
               }}
             >
-              Go to certificate syncs
+              前往证书同步
             </Button>
           }
         />
@@ -182,16 +182,16 @@ const SyncsDialog = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent className={styles.form} pending={isSubmitting}>
           <DialogHeader>
-            <DialogTitle>Manage certificate syncs</DialogTitle>
+            <DialogTitle>管理证书同步</DialogTitle>
             <DialogDescription>
-              {`Select which syncs "${certificate.commonName}" should be part of.`}
+              {`选择“${certificate.commonName}”应加入的同步。`}
             </DialogDescription>
           </DialogHeader>
           <Stack gap={12}>
             <Input
               icon="search"
-              aria-label="Search certificate syncs"
-              placeholder="Search syncs by name"
+              aria-label="搜索证书同步"
+              placeholder="按名称搜索同步"
               disabled={isSubmitting}
               value={search}
               onChange={(event) => {
@@ -201,7 +201,7 @@ const SyncsDialog = ({
             />
             <DataTable
               ghost={false}
-              label="Certificate syncs"
+              label="证书同步"
               rows={pageSyncs}
               columns={columns}
               loading={isPending}
@@ -219,7 +219,7 @@ const SyncsDialog = ({
               pagination={
                 filteredSyncs.length > PER_PAGE ? (
                   <Pagination
-                    label="Certificate sync pages"
+                    label="证书同步页面"
                     variant="compact"
                     page={page}
                     onPageChange={setPage}
@@ -236,18 +236,18 @@ const SyncsDialog = ({
               disabledReason={isSubmitting ? "Wait for the save to finish" : undefined}
               onClick={requestDiscard}
             >
-              Cancel
+              取消
             </Button>
             <Button variant="accent" loading={isSubmitting} onClick={save}>
-              Save changes
+              保存更改
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard changes?"
-        description="Your certificate sync selection changes will be lost."
+        title="放弃更改？"
+        description="您对证书同步选择的更改将会丢失。"
       />
     </>
   );

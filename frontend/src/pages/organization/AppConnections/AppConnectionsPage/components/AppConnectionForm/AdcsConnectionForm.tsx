@@ -135,15 +135,13 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.ADCS].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.ADCS].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -153,7 +151,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 onValueChange={(val) => handleMethodChange(val as AdcsConnectionMethod)}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AdcsConnectionMethod).map((method) => {
@@ -179,7 +177,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel>Gateway</FieldLabel>
+                  <FieldLabel>网关</FieldLabel>
                   {isAllowed ? (
                     <GatewayPicker
                       isError={Boolean(error)}
@@ -214,8 +212,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                         </div>
                       </TooltipTrigger>
                       <TooltipContent>
-                        Restricted access. You don&apos;t have permission to attach gateways to
-                        resources.
+                        访问受限。你没有权限将网关附加到资源。
                       </TooltipContent>
                     </Tooltip>
                   )}
@@ -224,7 +221,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     <Alert variant="warning">
                       <TriangleAlertIcon />
                       <AlertDescription>
-                        This gateway is too old for Kerberos. Update it to the latest version.
+                        此网关版本过旧，不支持 Kerberos。请将其更新至最新版本。
                       </AlertDescription>
                     </Alert>
                   )}
@@ -238,7 +235,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="ca-host">CA Host</FieldLabel>
+              <FieldLabel htmlFor="ca-host">CA 主机</FieldLabel>
               <Input
                 id="ca-host"
                 {...field}
@@ -247,8 +244,8 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
               />
               <FieldDescription>
                 {isKerberos
-                  ? "The CA server's FQDN, such as ca01.corp.example.com. For an IP address or alias, also set SPN."
-                  : "The address the Gateway uses to reach the CA server: an FQDN, hostname, or IP."}
+                  ? "CA 服务器的 FQDN，例如 ca01.corp.example.com。如果使用 IP 地址或别名，还需设置 SPN。"
+                  : "网关用于访问 CA 服务器的地址：FQDN、主机名或 IP。"}
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>
@@ -260,16 +257,16 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="username">Username</FieldLabel>
+                <FieldLabel htmlFor="username">用户名</FieldLabel>
                 <Input
                   id="username"
                   {...field}
-                  placeholder={isKerberos ? "svc-pki" : "DOMAIN\\username or user@domain.com"}
+                  placeholder={isKerberos ? "svc-pki" : "DOMAIN\\username 或 user@domain.com"}
                   isError={Boolean(error?.message)}
                 />
                 {isKerberos && (
                   <FieldDescription>
-                    The account&apos;s pre-Windows 2000 logon name, such as svc-pki.
+                    账户的 Windows 2000 以前版本登录名，例如 svc-pki。
                   </FieldDescription>
                 )}
                 <FieldError errors={[error]} />
@@ -281,7 +278,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <FieldLabel htmlFor="password">密码</FieldLabel>
                 <SecretInput
                   aria-describedby={error ? "password-error" : undefined}
                   id="password"
@@ -301,7 +298,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="realm">Realm</FieldLabel>
+                  <FieldLabel htmlFor="realm">域</FieldLabel>
                   <Input
                     id="realm"
                     {...field}
@@ -310,8 +307,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     isError={Boolean(error?.message)}
                   />
                   <FieldDescription>
-                    Your Active Directory domain&apos;s DNS name, such as CORP.EXAMPLE.COM. Not the
-                    short name like CORP.
+                    您的 Active Directory 域的 DNS 名称，例如 CORP.EXAMPLE.COM，而非 CORP 这样的短名称。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>
@@ -323,7 +319,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="kdc-address">
-                    KDC Address <span className="text-muted">(optional)</span>
+                    KDC 地址 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <Input
                     id="kdc-address"
@@ -333,7 +329,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     isError={Boolean(error?.message)}
                   />
                   <FieldDescription>
-                    A domain controller to sign in through. Leave blank to find one through DNS.
+                    用于登录的域控制器。留空则通过 DNS 自动查找。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>
@@ -345,7 +341,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="spn">
-                    SPN <span className="text-muted">(optional)</span>
+                    SPN <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <Input
                     id="spn"
@@ -354,7 +350,7 @@ export const AdcsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     placeholder={defaultSpn}
                     isError={Boolean(error?.message)}
                   />
-                  <FieldDescription>Leave blank to use {defaultSpn}.</FieldDescription>
+                  <FieldDescription>留空以使用 {defaultSpn}.</FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>
               )}

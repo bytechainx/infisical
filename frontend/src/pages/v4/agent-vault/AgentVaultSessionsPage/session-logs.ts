@@ -26,7 +26,7 @@ export type TDecisionTone = "ok" | "outline" | "warn" | "bad";
 type TDecisionPresentation = { label: string; tone: TDecisionTone; icon: IconSource };
 
 const PASSTHROUGH_PRESENTATION: TDecisionPresentation = {
-  label: "Passthrough",
+  label: "透传",
   tone: "outline",
   icon: ArrowRightIcon
 };
@@ -34,10 +34,10 @@ const PASSTHROUGH_PRESENTATION: TDecisionPresentation = {
 // Listing services and fetching skills are forwarded to Infisical with nothing brokered, so they show and filter as
 // Passthrough, and the outcome description says what the agent asked for.
 const DECISION_PRESENTATION: Record<AgentVaultSessionLogDecision, TDecisionPresentation> = {
-  [AgentVaultSessionLogDecision.Brokered]: { label: "Brokered", tone: "ok", icon: "key" },
+  [AgentVaultSessionLogDecision.Brokered]: { label: "已代理", tone: "ok", icon: "key" },
   [AgentVaultSessionLogDecision.Passthrough]: PASSTHROUGH_PRESENTATION,
-  [AgentVaultSessionLogDecision.Blocked]: { label: "Blocked", tone: "warn", icon: ShieldBanIcon },
-  [AgentVaultSessionLogDecision.Error]: { label: "Error", tone: "bad", icon: CircleXIcon },
+  [AgentVaultSessionLogDecision.Blocked]: { label: "已阻止", tone: "warn", icon: ShieldBanIcon },
+  [AgentVaultSessionLogDecision.Error]: { label: "错误", tone: "bad", icon: CircleXIcon },
   [AgentVaultSessionLogDecision.Discovery]: PASSTHROUGH_PRESENTATION,
   [AgentVaultSessionLogDecision.Skills]: PASSTHROUGH_PRESENTATION
 };
@@ -51,7 +51,7 @@ export const SESSION_LOG_OUTCOMES = [
 
 export const decisionPresentation = (decision: AgentVaultSessionLogDecision) =>
   DECISION_PRESENTATION[decision] ?? {
-    label: decision || "Unknown",
+    label: decision || "未知",
     tone: "outline" as const,
     icon: "info" as IconSource
   };
@@ -250,16 +250,16 @@ const isFailedResult = (result: string) => /^ERROR\b/.test(result) || result ===
 export const nativeSessionLogSections = (native: TAgentVaultSessionLogNativeDetail) =>
   (
     [
-      { label: "Statement", value: native.statement },
-      { label: "Command", value: native.command },
-      { label: "File", value: native.file },
-      { label: "Input", value: native.stdin },
+      { label: "语句", value: native.statement },
+      { label: "命令", value: native.command },
+      { label: "文件", value: native.file },
+      { label: "输入", value: native.stdin },
       {
-        label: "Result",
+        label: "结果",
         value: native.result,
         isError: native.result ? isFailedResult(native.result) : false
       },
-      { label: "Output", value: native.output }
+      { label: "输出", value: native.output }
     ] as { label: string; value?: string; isError?: boolean }[]
   ).filter((section): section is { label: string; value: string; isError?: boolean } =>
     Boolean(section.value)

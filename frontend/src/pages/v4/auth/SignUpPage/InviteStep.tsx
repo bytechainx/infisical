@@ -69,10 +69,10 @@ export const InviteStep = ({
       await waitForMinimumDuration(startedAt, 500);
       if (data.grantFailures) {
         toast.warning(
-          "Invites were sent, but some product access could not be granted. Grant access from each product's Access Control page."
+          "邀请已发送，但部分产品访问权限未能授予。请从各产品的访问控制页面授予访问权限。"
         );
       } else {
-        toast.success(`${parsed.length} invitation${parsed.length === 1 ? "" : "s"} sent`);
+        toast.success(`已发送 ${parsed.length} 份邀请${parsed.length === 1 ? "" : "s"}`);
       }
     } catch {
       setIsSending(false);
@@ -93,13 +93,13 @@ export const InviteStep = ({
   return (
     <AuthPage
       pageTitle="Sign Up"
-      title="Invite your team"
-      description={`Bring in the people who'll work with ${productName ?? "Infisical"} day to day.`}
+      title="邀请您的团队"
+      description={`邀请日常使用 ${productName ?? "Infisical"} 的人员加入。`}
       progress={progress}
       variant="focused"
       wide
     >
-      <Field label="Teammate emails" description={description} error={validationError || undefined}>
+      <Field label="团队成员邮箱" description={description} error={validationError || undefined}>
         <Textarea
           value={draft}
           rows={3}
@@ -118,7 +118,7 @@ export const InviteStep = ({
           onClick={onBack}
           disabledReason={isSending ? "Wait for the invites to send" : undefined}
         >
-          Back
+          返回
         </Button>
         <Inline gap={8}>
           <Button
@@ -127,7 +127,7 @@ export const InviteStep = ({
             onClick={() => onComplete()}
             disabledReason={isSending ? "Wait for the invites to send" : undefined}
           >
-            Skip for now
+            暂时跳过
           </Button>
           <Button
             type="button"
@@ -139,7 +139,7 @@ export const InviteStep = ({
               else setIsEmailSetupOpen(true);
             }}
           >
-            Send invites
+            发送邀请
           </Button>
         </Inline>
       </Inline>

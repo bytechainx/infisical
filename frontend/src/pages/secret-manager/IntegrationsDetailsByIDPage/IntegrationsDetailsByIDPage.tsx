@@ -61,7 +61,7 @@ export const IntegrationDetailsByIDPage = () => {
 
     createNotification({
       type: "success",
-      text: "Deleted integration"
+      text: "已删除的集成"
     });
 
     await navigate({
@@ -76,7 +76,7 @@ export const IntegrationDetailsByIDPage = () => {
 
   return (
     <>
-      <PageTitle title="Integration Details" />
+      <PageTitle title="集成详情" />
       <meta property="og:image" content="/images/message.png" />
       <meta property="og:title" content="Manage your .env files in seconds" />
       <meta name="og:description" content={t("integrations.description") as string} />
@@ -85,13 +85,13 @@ export const IntegrationDetailsByIDPage = () => {
           <div className="mx-auto mb-6 w-full max-w-8xl">
             <PageHeader
               scope={ProjectType.SecretManager}
-              title={`${integrationSlugNameMapping[integration.integration]} Integration`}
+              title={`${integrationSlugNameMapping[integration.integration]} 集成`}
             >
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
                     <MoreVerticalIcon />
-                    More
+                    更多
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -105,7 +105,7 @@ export const IntegrationDetailsByIDPage = () => {
                     }}
                   >
                     <RefreshCwIcon />
-                    Manually Sync
+                    手动同步
                   </DropdownMenuItem>
                   <OrgPermissionCan
                     I={OrgPermissionActions.Delete}
@@ -121,7 +121,7 @@ export const IntegrationDetailsByIDPage = () => {
                         isDisabled={!isAllowed}
                       >
                         <TrashIcon />
-                        Delete Integration
+                        删除集成
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -142,7 +142,7 @@ export const IntegrationDetailsByIDPage = () => {
         ) : (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>Error: Unable to fetch integration.</EmptyTitle>
+              <EmptyTitle>错误：无法获取集成。</EmptyTitle>
             </EmptyHeader>
           </Empty>
         )}
@@ -150,10 +150,8 @@ export const IntegrationDetailsByIDPage = () => {
 
       <ConfirmationAlertDialog
         isOpen={popUp.deleteConfirmation.isOpen}
-        title={`Are you sure you want to remove ${integration?.integration || " "} integration for ${
-          integration?.app || "this project"
-        }?`}
-        description="This action is irreversible."
+        title={`确定要移除 ${integration?.app || "this project"} 的 ${integration?.integration || " "} 集成吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteConfirmation", isOpen)}
         confirmKey={
           (integration?.integration === "azure-app-configuration" &&
@@ -184,15 +182,15 @@ export const IntegrationDetailsByIDPage = () => {
               onCheckedChange={() => setShouldDeleteSecrets.toggle()}
             />
             <FieldLabel htmlFor="delete-integration-secrets">
-              Delete previously synced secrets from the destination
+              从目标位置删除先前同步的密钥
             </FieldLabel>
           </Field>
         )}
       </ConfirmationAlertDialog>
       <ConfirmationAlertDialog
         isOpen={popUp.deleteSecretsConfirmation.isOpen}
-        title={`Are you sure you also want to delete secrets on ${integration?.integration}?`}
-        description="By confirming, you acknowledge that all secrets managed by this integration will be removed from the destination. This action is irreversible."
+        title={`确定也要删除 ${integration?.integration} 上的密钥吗？`}
+        description="确认即表示您已知晓，此集成管理的所有密钥都将从目标位置移除。此操作不可撤销。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteSecretsConfirmation", isOpen)}
         confirmKey="confirm"
         onConfirm={async () => {

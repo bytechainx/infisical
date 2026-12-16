@@ -31,37 +31,37 @@ export const SecretSyncDetailsSection = ({ secretSync }: Props) => {
     <>
       {syncStatus && (
         <Detail>
-          <DetailLabel>Status</DetailLabel>
+          <DetailLabel>状态</DetailLabel>
           <DetailValue>
             <SecretSyncStatusBadge status={syncStatus} />
           </DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Auto-Sync</DetailLabel>
+        <DetailLabel>自动同步</DetailLabel>
         <DetailValue>
           {isAutoSyncEnabled ? (
             <Badge variant="info">
               <RefreshCwIcon />
-              Enabled
+              已启用
             </Badge>
           ) : (
             <Badge variant="neutral">
               <BanIcon />
-              Disabled
+              已禁用
             </Badge>
           )}
         </DetailValue>
       </Detail>
       {lastSyncedAt && (
         <Detail>
-          <DetailLabel>Last Synced</DetailLabel>
+          <DetailLabel>上次同步</DetailLabel>
           <DetailValue>{format(new Date(lastSyncedAt), "yyyy-MM-dd, hh:mm aaa")}</DetailValue>
         </Detail>
       )}
       {syncStatus === SecretSyncStatus.Failed && failureMessage && (
         <Detail>
-          <DetailLabel className="text-danger">Last Sync Error</DetailLabel>
+          <DetailLabel className="text-danger">上次同步错误</DetailLabel>
           <DetailValue>
             <p className="rounded-sm bg-surface-active p-2 text-xs break-words">{failureMessage}</p>
           </DetailValue>
@@ -69,7 +69,7 @@ export const SecretSyncDetailsSection = ({ secretSync }: Props) => {
       )}
       {syncStatus === SecretSyncStatus.Succeeded && lastSyncMessage && (
         <Detail>
-          <DetailLabel className="text-info">Last Sync Note</DetailLabel>
+          <DetailLabel className="text-info">上次同步备注</DetailLabel>
           <DetailValue>
             <p className="rounded-sm bg-surface-active p-2 text-xs break-words">
               {lastSyncMessage}

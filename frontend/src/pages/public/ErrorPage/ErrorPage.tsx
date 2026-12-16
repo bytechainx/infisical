@@ -106,23 +106,23 @@ export const ErrorPage = ({ error }: ErrorComponentProps) => {
       badgeText={badgeText}
       heading={
         <>
-          The page broke.
+          页面出错了。
           <br />
-          <span className="text-2xl">Your secrets didn&rsquo;t.</span>
+          <span className="text-2xl">您的密钥没有。</span>
         </>
       }
-      description={`${causeSentence} Retry, or head back home.`}
+      description={`${causeSentence} 请重试，或返回首页。`}
       actions={
         <>
           <Button variant="project" asChild>
             <Link to="/">
               <HouseIcon />
-              Back to Home
+              返回首页
             </Link>
           </Button>
           <Button variant="outline" onClick={() => window.location.reload()}>
             <RefreshCwIcon />
-            Retry
+            重试
           </Button>
         </>
       }
@@ -130,13 +130,13 @@ export const ErrorPage = ({ error }: ErrorComponentProps) => {
         isAxios
           ? {
               icon: <ServerCrashIcon />,
-              label: isGatewayIssue ? "Secrets gateway" : "API request",
+              label: isGatewayIssue ? "密钥网关" : "API 请求",
               state: isGatewayIssue ? "Unavailable" : `Failed${status ? ` (${status})` : ""}`,
               tone: "warning"
             }
           : {
               icon: <BugIcon />,
-              label: "This page",
+              label: "此页面",
               state: "Render error",
               tone: "warning"
             }

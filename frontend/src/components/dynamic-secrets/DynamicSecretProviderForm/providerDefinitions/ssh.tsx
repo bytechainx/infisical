@@ -73,14 +73,14 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
           name="inputs.principals"
           render={({ fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="ssh-principal">Allowed Principals</FieldLabel>
+              <FieldLabel htmlFor="ssh-principal">允许的主体</FieldLabel>
               <div className="flex gap-2">
                 <Input
                   id="ssh-principal"
                   value={principal}
                   onChange={(event) => setPrincipal(event.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Enter principal name..."
+                  placeholder="输入主体名称..."
                   isError={Boolean(error)}
                   aria-describedby="ssh-principals-feedback"
                 />
@@ -90,22 +90,22 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
                   onClick={addPrincipal}
                   isDisabled={!principal.trim()}
                 >
-                  <PlusIcon /> Add
+                  <PlusIcon /> 添加
                 </Button>
               </div>
               <FieldFeedback
                 id="ssh-principals-feedback"
-                description="The usernames this dynamic secret can issue certificates for."
+                description="此动态密钥可为其颁发证书的用户名。"
                 error={error?.message}
               />
               <div className="flex flex-col gap-2">
                 {principals.map((value, index) => (
                   <div key={value} className="flex items-center gap-2">
-                    <Input value={value} readOnly aria-label={`Principal ${value}`} />
+                    <Input value={value} readOnly aria-label={`主体 ${value}`} />
                     <IconButton
                       type="button"
                       variant="outline"
-                      aria-label={`Remove principal ${value}`}
+                      aria-label={`移除主体 ${value}`}
                       onClick={() =>
                         setValue(
                           "inputs.principals",
@@ -127,7 +127,7 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
           name="inputs.keyAlgorithm"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="ssh-key-algorithm">Key Algorithm</FieldLabel>
+              <FieldLabel htmlFor="ssh-key-algorithm">密钥算法</FieldLabel>
               <Select
                 value={field.value}
                 onValueChange={(value) => {
@@ -154,7 +154,7 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
               </Select>
               <FieldFeedback
                 id="ssh-key-algorithm-feedback"
-                description="Algorithm for ephemeral key pairs generated per lease."
+                description="每个租约生成的临时密钥对所用的算法。"
                 error={error?.message}
               />
             </Field>
@@ -165,7 +165,7 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
           name="inputs.caKeyAlgorithm"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="ssh-ca-key-algorithm">CA Key Algorithm</FieldLabel>
+              <FieldLabel htmlFor="ssh-ca-key-algorithm">CA 密钥算法</FieldLabel>
               <Select
                 value={field.value}
                 onValueChange={(value) => {
@@ -192,7 +192,7 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
               </Select>
               <FieldFeedback
                 id="ssh-ca-key-algorithm-feedback"
-                description="Algorithm for the CA that signs lease certificates. Updating this requires hosts to be configured again."
+                description="用于签发租约证书的 CA 算法。更新此项需要重新配置主机。"
                 error={error?.message}
               />
             </Field>
@@ -204,19 +204,19 @@ const SshFields = ({ context, mode }: TDynamicSecretProviderRendererProps) => {
         <DynamicSecretProviderGroup
           id="ssh-setup"
           presentation="collapse"
-          title="Certificate-Based Authentication"
+          title="基于证书的认证"
           open={isSetupOpen}
           onOpenChange={setIsSetupOpen}
         >
           <Field>
-            <FieldLabel htmlFor="ssh-setup-command">Setup Command</FieldLabel>
+            <FieldLabel htmlFor="ssh-setup-command">配置命令</FieldLabel>
             <div className="flex gap-2">
               <Input id="ssh-setup-command" value={setupCommand} readOnly />
               <CopyButton value={setupCommand} ariaLabel="Copy setup command" />
             </div>
           </Field>
           <Field>
-            <FieldLabel htmlFor="ssh-ca-public-key">CA Public Key</FieldLabel>
+            <FieldLabel htmlFor="ssh-ca-public-key">CA 公钥</FieldLabel>
             <div className="flex gap-2">
               <Input id="ssh-ca-public-key" type="password" value={caPublicKey ?? ""} readOnly />
               <CopyButton value={caPublicKey ?? ""} ariaLabel="Copy CA public key" />

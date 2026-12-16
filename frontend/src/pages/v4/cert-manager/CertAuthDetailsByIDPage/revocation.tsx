@@ -78,7 +78,7 @@ const useUpdateConfiguration = (ca: TInternalCertificateAuthority) => {
       if (crlWarning) {
         toast({
           tone: "neutral",
-          title: `${success}, CRL not regenerated`,
+          title: `${success}，未重新生成 CRL`,
           description: crlWarning
         });
         return true;
@@ -149,12 +149,12 @@ const CrlSettingsDialog = ({
         <DialogContent pending={pending}>
           <DialogHeader>
             <DialogTitle>
-              {setting === "urls" ? "Edit CRL mirror URLs" : "Edit CRL validity"}
+              {setting === "urls" ? "编辑 CRL 镜像 URL" : "编辑 CRL 有效期"}
             </DialogTitle>
             <DialogDescription>
               {setting === "urls"
-                ? "Changes apply to certificates issued after you save."
-                : "Saving a new validity regenerates the CRL."}
+                ? "更改将应用于保存后签发的证书。"
+                : "保存新的有效期将重新生成 CRL。"}
             </DialogDescription>
           </DialogHeader>
           <form
@@ -194,21 +194,21 @@ const CrlSettingsDialog = ({
           </form>
           <DialogFooter>
             <Button variant="accent" type="submit" form={formId} loading={pending}>
-              Save
+              保存
             </Button>
             <Button
               variant="outline"
               disabledReason={pending ? "Wait for the save to finish" : undefined}
               onClick={requestDiscard}
             >
-              Cancel
+              取消
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to the CRL settings will be lost."
+        description="您对 CRL 设置的更改将会丢失。"
       />
     </>
   );
@@ -219,7 +219,7 @@ const OcspLabel = ({ locked }: { locked: boolean }) => (
     OCSP
     {locked && (
       <Badge size="sm" tone="info">
-        Enterprise
+        企业版
       </Badge>
     )}
   </Inline>
@@ -296,14 +296,14 @@ export const RevocationCard = ({
   return (
     <Card
       variant="framed"
-      title="Revocation"
+      title="吊销"
       hint="How clients check whether certificates issued by this CA are revoked. Changes apply to certificates issued afterwards."
     >
       <Stack gap={16}>
         <Switch
           layout="row"
           label={<OcspLabel locked={ocspLocked} />}
-          description="Issued certificates carry an OCSP responder URL that answers revocation checks for them."
+          description="已签发的证书包含用于响应吊销检查的 OCSP 响应器 URL。"
           checked={ocspOn}
           disabledReason={
             saveBlock ?? (ocspLocked && !ocspOn ? "OCSP is on the Enterprise plan" : undefined)
@@ -313,9 +313,9 @@ export const RevocationCard = ({
           }
         />
         {ocspOn && (
-          <Field label="OCSP responder URL">
+          <Field label="OCSP 响应程序 URL">
             <Snippet
-              label="OCSP responder URL"
+              label="OCSP 响应程序 URL"
               value={`${window.origin}/api/v1/cert-manager/ocsp/${ca.id}`}
               maxLines={3}
               size="sm"
@@ -324,8 +324,8 @@ export const RevocationCard = ({
         )}
         <Switch
           layout="row"
-          label="Managed CRL URL"
-          description="Embed the Infisical-managed CRL endpoint in issued certificates. Turn it off to include only the mirror URLs."
+          label="托管 CRL URL"
+          description="在签发的证书中嵌入由 Infisical 管理的 CRL 端点。关闭此选项则仅包含镜像 URL。"
           checked={!ca.configuration.disableManagedCrlDistributionPointUrl}
           disabledReason={saveBlock}
           onCheckedChange={(checked) =>
@@ -366,8 +366,8 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
   return (
     <>
       <List
-        label="Certificate revocation lists"
-        title="Certificate revocation lists"
+        label="证书吊销列表"
+        title="证书吊销列表"
         loading={isPending}
         loadingRows={2}
         action={
@@ -386,15 +386,15 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
                   intent: {
                     ...CertificateRevocationListsUpgradeIntent,
                     upgradeLabel: "Unlock CRL regeneration",
-                    title: "Regenerate CRL",
+                    title: "重新生成 CRL",
                     description:
-                      "Regenerating a CRL on demand is included with the Enterprise plan. Review the plan to continue."
+                      "按需重新生成 CRL 包含在企业版套餐中。请查看套餐以继续。"
                   },
                   paywallKey: "cert-manager.ca-crl-regenerate"
                 });
               }}
             >
-              Regenerate CRL
+              重新生成 CRL
             </Button>
           )
         }
@@ -403,8 +403,8 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
             size="sm"
             media="bare"
             icon="file"
-            title="No CRLs yet"
-            description="A CRL is published once this CA has a certificate."
+            title="暂无 CRL"
+            description="一旦此 CA 拥有证书，即会发布 CRL。"
           />
         }
       >
@@ -417,13 +417,13 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
               label={url}
               media={<Icon name="file" />}
               title={<MiddleTruncate text={url} mono />}
-              description={`Updated ${format(new Date(crl.thisUpdate), "yyyy-MM-dd")}, next update ${format(new Date(crl.nextUpdate), "yyyy-MM-dd")}`}
+              description={`已更新 ${format(new Date(crl.thisUpdate), "yyyy-MM-dd")}，下次更新 ${format(new Date(crl.nextUpdate), "yyyy-MM-dd")}`}
               meta={crl.crlNumber === null ? undefined : `CRL ${crl.crlNumber}`}
               actions={
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon-row" icon="more" iconOnly>
-                      CRL options
+                      CRL 选项
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -433,7 +433,7 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
                       }}
                     >
                       <Icon name="copy" />
-                      Copy CRL URL
+                      复制 CRL URL
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onSelect={() =>
@@ -446,7 +446,7 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
                       }
                     >
                       <Icon name="download" />
-                      Download CRL
+                      下载 CRL
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -458,14 +458,13 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent pending={regenerate.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Regenerate CRL?</AlertDialogTitle>
+            <AlertDialogTitle>确定要重新生成 CRL 吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              A new CRL with the current list of revoked certificates replaces the one at the same
-              URL.
+              包含当前已吊销证书列表的新 CRL 将替换同一 URL 处的旧列表。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               loading={regenerate.isPending}
               onClick={async () => {
@@ -478,7 +477,7 @@ export const CrlList = ({ ca, plan }: { ca: TInternalCertificateAuthority; plan?
                 }
               }}
             >
-              Regenerate CRL
+              重新生成 CRL
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -127,8 +127,8 @@ enum OAuthSource {
 }
 
 const OAUTH_SOURCE_OPTIONS = [
-  { value: OAuthSource.ConnectHere, label: "Connect here" },
-  { value: OAuthSource.Variable, label: "Use an OAuth variable" }
+  { value: OAuthSource.ConnectHere, label: "在此连接" },
+  { value: OAuthSource.Variable, label: "使用 OAuth 变量" }
 ];
 
 const MEMBER_FIELDS_OF_TYPE: Record<AgentVaultCredentialType, TAgentVaultMemberProvidedField[]> = {
@@ -596,11 +596,11 @@ export const ServiceSheet = ({
   const nameAndDescription = (
     <>
       <Field
-        label="Name"
+        label="名称"
         description={
           nativeType
-            ? `Agents reach it at ${form.name || "<name>"}.svc.agent-vault.`
-            : "Use lowercase letters, numbers, and hyphens."
+            ? `代理可通过 ${form.name || "<name>"}.svc.agent-vault 访问它。`
+            : "请使用小写字母、数字和连字符。"
         }
         error={err("name")}
         wide
@@ -615,9 +615,9 @@ export const ServiceSheet = ({
         />
       </Field>
       <Field
-        label="Description"
+        label="描述"
         optional
-        description="Agents read this to decide when to use the service."
+        description="Agent 会读取此内容以决定何时使用该服务。"
         error={err("description")}
         wide
       >
@@ -637,7 +637,7 @@ export const ServiceSheet = ({
       return (
         <Stack gap={16}>
           {nameAndDescription}
-          <Field label="Server URL" error={err("serverUrl")} wide>
+          <Field label="服务器 URL" error={err("serverUrl")} wide>
             <Input
               mono
               value={form.serverUrl}
@@ -648,9 +648,9 @@ export const ServiceSheet = ({
               onChange={(event) => set("serverUrl", event.target.value)}
             />
           </Field>
-          <Field label="Transport" error={err("transport")}>
+          <Field label="传输" error={err("transport")}>
             <Select
-              label="Transport"
+              label="传输"
               value={form.transport}
               options={Object.values(AgentVaultMcpTransport).map((transport) => ({
                 value: transport,
@@ -665,7 +665,7 @@ export const ServiceSheet = ({
       return (
         <Stack gap={16}>
           {nameAndDescription}
-          <Field label="Host" error={err("host")} wide>
+          <Field label="主机" error={err("host")} wide>
             <Input
               mono
               value={form.host}
@@ -676,7 +676,7 @@ export const ServiceSheet = ({
               onChange={(event) => set("host", event.target.value)}
             />
           </Field>
-          <Field label="Port" error={err("port")}>
+          <Field label="端口" error={err("port")}>
             <Input
               mono
               inputMode="numeric"
@@ -687,32 +687,32 @@ export const ServiceSheet = ({
           </Field>
           {hasDatabase(form.serviceType) && (
             <>
-              <Field label="Database" error={err("database")} wide>
+              <Field label="数据库" error={err("database")} wide>
                 <Input
                   mono
                   value={form.database}
                   invalid={Boolean(err("database"))}
-                  placeholder="orders"
+                  placeholder="订单"
                   autoComplete="off"
                   onChange={(event) => set("database", event.target.value)}
                 />
               </Field>
               <Switch
-                label="Use TLS"
+                label="使用 TLS"
                 checked={form.tlsEnabled}
                 onChange={(checked) => set("tlsEnabled", checked)}
               />
               {form.tlsEnabled && (
                 <>
                   <Switch
-                    label="Verify the server certificate"
+                    label="验证服务器证书"
                     checked={form.tlsVerify}
                     onChange={(checked) => set("tlsVerify", checked)}
                   />
                   <Field
-                    label="CA certificate"
+                    label="CA 证书"
                     optional
-                    description="PEM. Leave blank to trust the system certificate authorities."
+                    description="PEM 格式。留空则信任系统证书颁发机构。"
                     error={err("tlsCa")}
                     wide
                   >
@@ -734,13 +734,13 @@ export const ServiceSheet = ({
       <Stack gap={16}>
         {nameAndDescription}
         <Field
-          label="Hosts"
-          description="Press Enter after each host. Use *.example.com for every subdomain."
+          label="主机"
+          description="每输入一个主机后按 Enter 键。使用 *.example.com 匹配所有子域名。"
           error={err("hosts") ?? err("hostDraft")}
           wide
         >
           <TagsInput
-            label="Hosts"
+            label="主机"
             mono
             value={form.hosts}
             invalid={Boolean(err("hosts") ?? err("hostDraft"))}
@@ -750,9 +750,9 @@ export const ServiceSheet = ({
             onChange={(hosts) => set("hosts", hosts)}
           />
         </Field>
-        <Field label="Allowed methods" error={err("methods")} wide>
+        <Field label="允许的方法" error={err("methods")} wide>
           <MultiSelect
-            label="Allowed methods"
+            label="允许的方法"
             allLabel="All methods"
             options={HTTP_METHODS.map((method) => ({
               value: method,
@@ -764,14 +764,14 @@ export const ServiceSheet = ({
           />
         </Field>
         <Field
-          label="Allowed path prefixes"
+          label="允许的路径前缀"
           optional
-          description="Leave empty to allow every path."
+          description="留空表示允许所有路径。"
           error={err("pathPrefixes") ?? err("pathDraft")}
           wide
         >
           <TagsInput
-            label="Allowed path prefixes"
+            label="允许的路径前缀"
             mono
             value={form.pathPrefixes}
             invalid={Boolean(err("pathPrefixes") ?? err("pathDraft"))}
@@ -808,7 +808,7 @@ export const ServiceSheet = ({
       size="sm"
       label={
         <>
-          Member provided<span className="sr-only">{` ${label.toLowerCase()}`}</span>
+          成员提供<span className="sr-only">{` ${label.toLowerCase()}`}</span>
         </>
       }
       checked={memberProvides(field)}
@@ -821,8 +821,8 @@ export const ServiceSheet = ({
       <Input
         disabledReason={`Each member sets their own ${label.toLowerCase()} from the access bundle page.`}
         icon="lock"
-        aria-label={`${label}, set by each member`}
-        placeholder="Set by each member"
+        aria-label={`${label}，由每位成员自行设置`}
+        placeholder="由各成员自行设置"
       />
     </Field>
   );
@@ -867,7 +867,7 @@ export const ServiceSheet = ({
             hasStored &&
             form[key] !== "" && (
               <Button variant="ghost" iconOnly icon="x" onClick={() => set(key, "")}>
-                {`Clear ${label.toLowerCase()}`}
+                {`清除 ${label.toLowerCase()}`}
               </Button>
             )
           }
@@ -887,9 +887,9 @@ export const ServiceSheet = ({
   const credentialContent = (
     <Stack gap={16}>
       {credentialTypes.length > 1 && (
-        <Field label="Credential" error={err("credentialType")}>
+        <Field label="凭据" error={err("credentialType")}>
           <Select
-            label="Credential"
+            label="凭据"
             value={form.credentialType}
             options={credentialTypes.map((type) => ({
               value: type,
@@ -902,9 +902,9 @@ export const ServiceSheet = ({
       {form.credentialType === AgentVaultCredentialType.OAuth &&
         !isMemberProvided &&
         canPickOAuthVariable && (
-          <Field label="Sign-in">
+          <Field label="登录">
             <Select
-              label="Sign-in"
+              label="登录"
               value={form.oauthUsesVariable ? OAuthSource.Variable : OAuthSource.ConnectHere}
               options={OAUTH_SOURCE_OPTIONS}
               onChange={(next) => selectOAuthSource(next as OAuthSource)}
@@ -923,24 +923,24 @@ export const ServiceSheet = ({
         />
       )}
       {form.credentialType === AgentVaultCredentialType.Passthrough && (
-        <Field label="Pass-through">
-          <span>The proxy sends requests as the agent made them, with no credential added.</span>
+        <Field label="透传">
+          <span>代理将按 Agent 发出的原始请求直接发送，不添加任何凭据。</span>
         </Field>
       )}
       {isBearer && (
         <Inline gap={12} align="start">
           <InlineGrow>
-            <Field label="Header name" error={err("headerName")}>
+            <Field label="请求头名称" error={err("headerName")}>
               <Input
                 mono
                 value={form.headerName ?? ""}
                 invalid={Boolean(err("headerName"))}
-                placeholder="Authorization"
+                placeholder="授权"
                 onChange={(event) => set("headerName", event.target.value)}
               />
             </Field>
           </InlineGrow>
-          <Field label="Prefix" optional error={err("headerPrefix")}>
+          <Field label="前缀" optional error={err("headerPrefix")}>
             <Input
               mono
               width="md"
@@ -965,9 +965,9 @@ export const ServiceSheet = ({
             ))}
       {form.credentialType === AgentVaultCredentialType.SshKey && (
         <>
-          <Field label="Private key" error={err("sshPrivateKey")} wide>
+          <Field label="私钥" error={err("sshPrivateKey")} wide>
             <StoredSecretInput
-              label="Private key"
+              label="私钥"
               multiline
               value={form.sshPrivateKey}
               hasStored={service?.credential.type === AgentVaultCredentialType.SshKey}
@@ -976,12 +976,12 @@ export const ServiceSheet = ({
             />
           </Field>
           <Field
-            label="Certificate"
+            label="证书"
             optional
             error={err("sshCertificate")}
             description={
               hasCertificateToKeep && form.sshCertificateRemoved
-                ? "The stored certificate is removed when you save."
+                ? "保存后，已存储的证书将被移除。"
                 : undefined
             }
             help={
@@ -996,7 +996,7 @@ export const ServiceSheet = ({
                     })
                   }
                 >
-                  {form.sshCertificateRemoved ? "Keep certificate" : "Remove certificate"}
+                  {form.sshCertificateRemoved ? "保留证书" : "移除证书"}
                 </Button>
               ) : undefined
             }
@@ -1004,7 +1004,7 @@ export const ServiceSheet = ({
           >
             {!(hasCertificateToKeep && form.sshCertificateRemoved) && (
               <StoredSecretInput
-                label="Certificate"
+                label="证书"
                 multiline
                 value={form.sshCertificate}
                 hasStored={hasCertificateToKeep}
@@ -1031,14 +1031,13 @@ export const ServiceSheet = ({
 
   const hookContent = (
     <Field
-      label="Hook"
+      label="钩子"
       description={
         isHooksOnPlan ? (
-          "Your server allows or refuses what agents send before the proxy adds the credential."
+          "在代理添加凭据之前，您的服务器会允许或拒绝智能体发送的请求内容。"
         ) : (
           <>
-            Hooks aren&apos;t included in your plan, so this service&apos;s hook can&apos;t be set
-            or changed. You can still remove it. A hook it already has keeps working.{" "}
+            您的方案不包含 Hook 功能，因此无法设置或更改此服务的 Hook。您仍可以将其移除。已有的 Hook 将继续正常运行。{" "}
             <Button
               variant="link"
               onClick={() =>
@@ -1048,17 +1047,17 @@ export const ServiceSheet = ({
                 })
               }
             >
-              Upgrade
+              升级
             </Button>
           </>
         )
       }
     >
       <Combobox
-        label="Hook"
-        placeholder="No hook"
-        searchPlaceholder="Search hooks"
-        emptyText="No hooks yet"
+        label="钩子"
+        placeholder="无 Hook"
+        searchPlaceholder="搜索 Hook"
+        emptyText="暂无 Hook"
         noMatchText="No hooks match your search"
         value={form.hook.hookId}
         disabled={!isHooksOnPlan && !form.hook.hookId}
@@ -1068,7 +1067,7 @@ export const ServiceSheet = ({
         options={[
           ...(form.hook.hookId &&
           (!isHooksOnPlan || !savedHooks.data?.hooks.some((hook) => hook.id === form.hook.hookId))
-            ? [{ value: form.hook.hookId, label: form.hook.hookName || "Current hook" }]
+            ? [{ value: form.hook.hookId, label: form.hook.hookName || "当前 Hook" }]
             : []),
           ...(isHooksOnPlan ? (savedHooks.data?.hooks ?? []) : []).map((hook) => ({
             value: hook.id,
@@ -1081,7 +1080,7 @@ export const ServiceSheet = ({
           isHooksOnPlan && canCreateHooks
             ? {
                 mode: "action",
-                label: "Create hook",
+                label: "创建 Hook",
                 onSelect: ({ query, complete }) => setCreatingHook({ query, complete })
               }
             : undefined
@@ -1114,9 +1113,9 @@ export const ServiceSheet = ({
     if (kind === "http")
       return (
         <>
-          <Field label="Methods" error={err("hook.methods")} wide>
+          <Field label="方式" error={err("hook.methods")} wide>
             <MultiSelect
-              label="Methods"
+              label="方式"
               allLabel="All methods"
               options={HTTP_METHODS.map((method) => ({ value: method, label: method }))}
               value={form.hook.methods}
@@ -1128,14 +1127,14 @@ export const ServiceSheet = ({
             />
           </Field>
           <Field
-            label="Paths"
+            label="路径"
             optional
-            description="Path prefixes. Leave empty to match every path."
+            description="路径前缀。留空则匹配所有路径。"
             error={err("hook.paths")}
             wide
           >
             <TagsInput
-              label="Paths"
+              label="路径"
               mono
               value={form.hook.paths}
               draft={form.hook.pathDraft}
@@ -1151,14 +1150,14 @@ export const ServiceSheet = ({
     if (isMcp)
       return (
         <Field
-          label="Tools"
+          label="工具"
           optional
-          description="Exact tool names. Leave empty to match every tool."
+          description="精确的工具名称。留空则匹配所有工具。"
           error={err("hook.tools")}
           wide
         >
           <TagsInput
-            label="Tools"
+            label="工具"
             mono
             value={form.hook.tools}
             draft={form.hook.toolDraft}
@@ -1170,7 +1169,7 @@ export const ServiceSheet = ({
           />
         </Field>
       );
-    return <SmallText muted>Every connection to this service goes to the hook.</SmallText>;
+    return <SmallText muted>对此服务的每次连接都会发送到该 Hook。</SmallText>;
   })();
 
   const reviewTarget = (() => {
@@ -1294,7 +1293,7 @@ export const ServiceSheet = ({
   })();
 
   const templateStep: MultiStepStep = {
-    title: "Template",
+    title: "模板",
     summary: picked ? (template?.name ?? customName) : undefined,
     render: ({ next }) => (
       <ServiceTemplatePicker
@@ -1331,14 +1330,14 @@ export const ServiceSheet = ({
   const steps: MultiStepStep[] = [
     ...(hasTemplateStep ? [templateStep] : []),
     {
-      title: "Details",
+      title: "详情",
       summary: form.name || undefined,
       validate: () => validateStep(ServiceStep.Details),
       content: fromRequest ? (
         <Stack gap={16}>
-          <Field label="Service type" wide>
+          <Field label="服务类型" wide>
             <Select
-              label="Service type"
+              label="服务类型"
               value={isMcp ? AgentVaultServiceType.Mcp : AgentVaultServiceType.Http}
               options={[AgentVaultServiceType.Http, AgentVaultServiceType.Mcp].map((type) => ({
                 value: type,
@@ -1354,9 +1353,9 @@ export const ServiceSheet = ({
       )
     },
     {
-      title: "Credential",
+      title: "凭据",
       summary: isAuthorizationRejected
-        ? "Authorize again"
+        ? "重新授权"
         : credentialLabel(form.serviceType, form.credentialType),
       validate: () => validateStep(ServiceStep.Credential),
       disabledReason:
@@ -1366,7 +1365,7 @@ export const ServiceSheet = ({
     ...(isMcp
       ? [
           {
-            title: "Tools",
+            title: "工具",
             summary: toolsSummary,
             validate: () => validateStep(ServiceStep.Tools),
             disabledReason: signingInReason,
@@ -1390,8 +1389,8 @@ export const ServiceSheet = ({
     ...(canReadHooks
       ? [
           {
-            title: "Hook",
-            summary: form.hook.hookName || "Off",
+            title: "钩子",
+            summary: form.hook.hookName || "关闭",
             validate: () => validateStep(ServiceStep.Hook),
             content: (
               <Stack gap={16}>
@@ -1403,7 +1402,7 @@ export const ServiceSheet = ({
         ]
       : []),
     {
-      title: "Review",
+      title: "审核",
       validate: async () => {
         const invalidStep = stepKeys.find(
           (key) => key !== ServiceStep.Template && key !== ServiceStep.Review && !validateStep(key)
@@ -1429,7 +1428,7 @@ export const ServiceSheet = ({
     const name = template?.name ?? customName;
     const image =
       template?.image ?? (nativeType ? NATIVE_SERVICE_META[nativeType].image : undefined);
-    return <ProviderLabel provider={{ name, image }}>Add {name}</ProviderLabel>;
+    return <ProviderLabel provider={{ name, image }}>添加 {name}</ProviderLabel>;
   })();
 
   const stepClose = useMultiStepClose();
@@ -1513,7 +1512,7 @@ export const ServiceSheet = ({
             <AlertDialogDescription>{notice?.description}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -1528,7 +1527,7 @@ export const ServiceSheet = ({
                 }
               }}
             >
-              Remove and save
+              移除并保存
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

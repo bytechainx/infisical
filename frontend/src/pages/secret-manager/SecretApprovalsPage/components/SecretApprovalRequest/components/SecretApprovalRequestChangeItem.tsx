@@ -91,7 +91,7 @@ export const SecretApprovalRequestChangeItem = ({
     headerExtra = (
       <span className="flex items-center gap-1 text-xs text-muted">
         <InfoIcon className="size-3.5" />
-        Stale
+        已失效
       </span>
     );
   } else if (hasMerged && hasConflict) {
@@ -103,7 +103,7 @@ export const SecretApprovalRequestChangeItem = ({
             {getConflictText(op)}
           </span>
         </TooltipTrigger>
-        <TooltipContent>Merge Conflict</TooltipContent>
+        <TooltipContent>合并冲突</TooltipContent>
       </Tooltip>
     );
   }

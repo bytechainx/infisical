@@ -99,7 +99,7 @@ const failureMessage = (notices: TrialPaymentFailedNotice[]) => {
 const docsAction = (href: string) => (
   <Button variant="link" size="sm" asChild>
     <a href={href} target="_blank" rel="noopener noreferrer">
-      Configuration docs
+      配置文档
     </a>
   </Button>
 );
@@ -162,7 +162,7 @@ const usePaymentBanner = (orgId: string): ShellBanner | undefined => {
   return {
     id: "payment",
     tone: "bad",
-    title: "Action needed",
+    title: "需要处理",
     message: [
       renewal ? renewalFailureMessage(isBankApproval, canResolve) : "",
       failedNotices.length ? failureMessage(failedNotices) : "",
@@ -173,7 +173,7 @@ const usePaymentBanner = (orgId: string): ShellBanner | undefined => {
       .join(" "),
     actions: canResolve && (Boolean(renewal) || canPayTrial) && (
       <Button variant="outline" size="sm" onClick={() => go(orgHref(orgId, "/billing"))}>
-        {renewal ? "Review billing" : "Complete payment"}
+        {renewal ? "查看账单" : "完成支付"}
       </Button>
     )
   };
@@ -218,7 +218,7 @@ const useAgentVaultFreeUsageBanner = (orgId: string, enabled: boolean): ShellBan
     message,
     actions: canAddPaymentMethod && (
       <Button variant="outline" size="sm" onClick={() => openAddPaymentMethod(message)}>
-        Add payment method
+        添加付款方式
       </Button>
     )
   };
@@ -263,7 +263,7 @@ const useNetworkBanner = (orgId: string, enabled: boolean): ShellBanner | undefi
     message: `${parts.join(" and ")} in your organization ${count > 1 ? "are" : "is"} unreachable.`,
     actions: (
       <Button variant="outline" size="sm" onClick={() => go(orgHref(orgId, "/networking"))}>
-        View networking
+        查看网络
       </Button>
     )
   };
@@ -306,7 +306,7 @@ const INSTANCE_BANNERS: ShellBanner[] = [
     id: "signup-disabled",
     tone: "warn",
     dismiss: "session",
-    title: "Public user signups are disabled",
+    title: "已禁用公开用户注册",
     message: "New users can only join through an organization invitation until you enable signups."
   }
 ];
@@ -379,7 +379,7 @@ const BannerStack = ({ banners }: { banners: ShellBanner[] }) => {
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? "Show fewer" : `Show ${hidden} more`}
+          {expanded ? "显示更少" : `再显示 ${hidden} 项`}
         </Button>
       )}
     </>
@@ -406,16 +406,14 @@ const AssumedPrivilegesBanner = ({ projectId, home }: { projectId: string; home:
   return (
     <Alert
       tone="info"
-      title="Assumed privileges"
+      title="已代入的权限"
       actions={
         <Button variant="outline" size="sm" loading={exit.isPending} onClick={leave}>
-          Exit
+          退出
         </Button>
       }
     >
-      {`You're viewing this project with the privileges of ${
-        assumed.actorType === ActorType.IDENTITY ? "machine identity" : "user"
-      } ${assumed.actorName || assumed.actorEmail}.`}
+      {`您正在以 ${assumed.actorType === ActorType.IDENTITY ? "machine identity" : "user"} ${assumed.actorName || assumed.actorEmail} 的权限查看此项目。`}
     </Alert>
   );
 };
@@ -451,11 +449,11 @@ const CertManagerInstanceBanner = ({ orgId }: { orgId: string }) => {
             size="sm"
             onClick={() => go(`${orgHref(orgId, "/settings")}?selectedTab=product-settings`)}
           >
-            Manage projects
+            管理项目
           </Button>
         }
       >
-        This is your organization&apos;s active project. Use it for all work going forward.
+        这是您组织的活跃项目。后续所有工作请使用该项目。
       </Alert>
     );
   return (
@@ -471,7 +469,7 @@ const CertManagerInstanceBanner = ({ orgId }: { orgId: string }) => {
               window.location.assign(resolve(orgHref(orgId, "/cert-manager/overview")));
             }}
           >
-            Switch to active project
+            切换到当前活跃项目
           </Button>
         ) : (
           <Button variant="link" size="sm" asChild>
@@ -480,13 +478,13 @@ const CertManagerInstanceBanner = ({ orgId }: { orgId: string }) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Migration guide
+              迁移指南
             </a>
           </Button>
         )
       }
     >
-      You&apos;re viewing a legacy Certificate Management project.
+      您正在查看旧版证书管理项目。
     </Alert>
   );
 };

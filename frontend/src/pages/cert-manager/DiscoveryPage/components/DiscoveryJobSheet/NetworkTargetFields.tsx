@@ -32,7 +32,7 @@ export const NetworkTargetFields = () => {
         name="targets"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Targets</FieldLabel>
+            <FieldLabel>目标</FieldLabel>
             <TextArea
               value={value ?? ""}
               onChange={onChange}
@@ -43,8 +43,8 @@ export const NetworkTargetFields = () => {
             />
             {!error?.message && (
               <FieldDescription>
-                Domains, IP addresses or CIDR ranges, one per line. Up to {MAX_DOMAINS} domains or{" "}
-                {MAX_IPS} IPs, and CIDR ranges up to /{MIN_CIDR_PREFIX}.
+                域名、IP 地址或 CIDR 网段，每行一个。最多 {MAX_DOMAINS} 域名或{" "}
+                {MAX_IPS} IP 及 CIDR 范围，最大支持 /{MIN_CIDR_PREFIX}.
               </FieldDescription>
             )}
             <FieldError errors={[error]} />
@@ -56,7 +56,7 @@ export const NetworkTargetFields = () => {
         name="ports"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Ports</FieldLabel>
+            <FieldLabel>端口</FieldLabel>
             <Input
               value={value ?? ""}
               onChange={onChange}
@@ -66,7 +66,7 @@ export const NetworkTargetFields = () => {
             />
             {!error?.message && (
               <FieldDescription>
-                Up to {MAX_PORTS} ports, comma separated. Ranges like 8000-8004 are allowed.
+                最多 {MAX_PORTS} 端口，以逗号分隔。支持 8000-8004 等范围。
               </FieldDescription>
             )}
             <FieldError errors={[error]} />
@@ -75,7 +75,7 @@ export const NetworkTargetFields = () => {
       />
       <Field className="mb-4">
         <FieldLabel>
-          Gateway <span className="text-muted">(optional)</span>
+          网关 <span className="text-muted">（可选）</span>
         </FieldLabel>
         <GatewayPicker
           value={{ gatewayId: gatewayId ?? null, gatewayPoolId: gatewayPoolId ?? null }}
@@ -86,9 +86,9 @@ export const NetworkTargetFields = () => {
           className="w-full"
         />
         <FieldDescription>
-          Use a gateway to reach targets on a private network.
+          使用网关访问专用网络上的目标。
           {!isInfisicalCloud() &&
-            " Self-hosted instances can also set ALLOW_INTERNAL_IP_CONNECTIONS=true to scan private networks without one."}
+            "自托管实例也可设置 ALLOW_INTERNAL_IP_CONNECTIONS=true，从而无需网关即可扫描私有网络。"}
         </FieldDescription>
       </Field>
     </>

@@ -97,7 +97,7 @@ const Content = ({ secretSync, onComplete }: ContentProps) => {
     });
 
     createNotification({
-      text: `Successfully triggered secret import for ${destinationName} Sync`,
+      text: `已成功触发 ${destinationName} 同步的密钥导入`,
       type: "success"
     });
 
@@ -108,7 +108,7 @@ const Content = ({ secretSync, onComplete }: ContentProps) => {
     <form onSubmit={handleSubmit(handleTriggerImportSecrets)}>
       <div className="mb-6 grid grid-cols-2 gap-4 rounded-md border border-border p-4">
         <Detail>
-          <DetailLabel>From {destinationName}</DetailLabel>
+          <DetailLabel>来自 {destinationName}</DetailLabel>
           <DetailValue>
             {destinationPrimaryText}
             {destinationSecondaryText && (
@@ -117,9 +117,9 @@ const Content = ({ secretSync, onComplete }: ContentProps) => {
           </DetailValue>
         </Detail>
         <Detail>
-          <DetailLabel>Into Infisical</DetailLabel>
+          <DetailLabel>至 Infisical</DetailLabel>
           <DetailValue>
-            {folder?.path ?? "Source folder deleted"}
+            {folder?.path ?? "源文件夹已删除"}
             {environment && <p className="text-xs text-accent">{environment.name}</p>}
           </DetailValue>
         </Detail>
@@ -129,11 +129,11 @@ const Content = ({ secretSync, onComplete }: ContentProps) => {
         control={control}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Import Behavior</FieldLabel>
+            <FieldLabel>导入行为</FieldLabel>
             <FieldContent>
               <Select value={value} onValueChange={onChange}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select an option..." />
+                  <SelectValue placeholder="选择一个选项..." />
                 </SelectTrigger>
                 <SelectContent position="popper" className="max-w-(--radix-select-trigger-width)">
                   {Object.entries(SECRET_SYNC_IMPORT_BEHAVIOR_MAP).map(([key, details]) => {
@@ -153,7 +153,7 @@ const Content = ({ secretSync, onComplete }: ContentProps) => {
       />
       <DialogFooter className="mt-6">
         <DialogClose asChild>
-          <Button variant="outline">Cancel</Button>
+          <Button variant="outline">取消</Button>
         </DialogClose>
         <Button
           type="submit"
@@ -161,7 +161,7 @@ const Content = ({ secretSync, onComplete }: ContentProps) => {
           isDisabled={isSubmitting || !isDirty}
           isPending={isSubmitting}
         >
-          Import Secrets
+          导入密钥
         </Button>
       </DialogFooter>
     </form>
@@ -177,9 +177,9 @@ export const SecretSyncImportSecretsModal = ({ isOpen, onOpenChange, secretSync 
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Import Secrets</DialogTitle>
+          <DialogTitle>导入密钥</DialogTitle>
           <DialogDescription>
-            Import secrets from this {destinationName} destination into Infisical.
+            从此来源导入密钥 {destinationName} 目标位置导入 Infisical。
           </DialogDescription>
         </DialogHeader>
         <Content secretSync={secretSync} onComplete={() => onOpenChange(false)} />

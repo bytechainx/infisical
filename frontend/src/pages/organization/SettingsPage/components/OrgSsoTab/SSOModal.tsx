@@ -177,18 +177,18 @@ const providerMfaSignalAttribute = (authProvider: string) =>
 
 const schema = z
   .object({
-    authProvider: z.string().min(1, "SSO Type is required"),
-    entryPoint: z.string().trim().min(1, "URL required"),
-    issuer: z.string().trim().min(1, "Issuer required"),
-    cert: z.string().trim().min(1, "Certificate required"),
-    mfaSignalAttribute: z.string().trim().max(512, "Attribute name is too long").default(""),
+    authProvider: z.string().min(1, "SSO 类型为必填项"),
+    entryPoint: z.string().trim().min(1, "URL 为必填项"),
+    issuer: z.string().trim().min(1, "签发者为必填项"),
+    cert: z.string().trim().min(1, "证书为必填项"),
+    mfaSignalAttribute: z.string().trim().max(512, "属性名称过长").default(""),
     mfaAuthnContexts: z
-      .array(z.string().trim().min(1).max(512, "Context value is too long"))
-      .max(20, "At most 20 contexts")
+      .array(z.string().trim().min(1).max(512, "上下文值过长"))
+      .max(20, "最多 20 个上下文")
       .default([]),
     mfaAttributeValues: z
-      .array(z.string().trim().min(1).max(512, "Value is too long"))
-      .max(20, "At most 20 values")
+      .array(z.string().trim().min(1).max(512, "值过长"))
+      .max(20, "最多 20 个值")
       .default([])
   })
   .required();
@@ -250,7 +250,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
     handlePopUpClose("addSSO");
 
     createNotification({
-      text: "Successfully deleted SAML SSO configuration.",
+      text: "SAML SSO 配置删除成功。",
       type: "success"
     });
   };
@@ -310,7 +310,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
     clearTagErrors();
 
     createNotification({
-      text: `Successfully ${!data ? "added" : "updated"} SAML SSO configuration`,
+      text: `已成功 ${!data ? "added" : "updated"} SAML SSO 配置`,
       type: "success"
     });
   };
@@ -344,14 +344,14 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
           <form onSubmit={handleSubmit(onSSOModalSubmit)} className="flex h-full min-h-0 flex-col">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-x-2">
-                Manage SAML Configuration
+                管理 SAML 配置
                 <DocumentationLinkBadge href={docsUrl} />
               </SheetTitle>
             </SheetHeader>
             <div className="thin-scrollbar flex-1 overflow-y-auto">
               <FormSection
-                title="Identity Provider"
-                description="Field names below match what your provider calls them."
+                title="身份提供商"
+                description="以下字段名称与您的提供商所使用的名称保持一致。"
               >
                 <Controller
                   control={control}
@@ -359,14 +359,14 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                   defaultValue="okta-saml"
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="sso-auth-provider">Provider</FieldLabel>
+                      <FieldLabel htmlFor="sso-auth-provider">提供商</FieldLabel>
                       <Select value={value} onValueChange={onChange}>
                         <SelectTrigger
                           id="sso-auth-provider"
                           className="w-full"
                           isError={Boolean(error)}
                         >
-                          <SelectValue placeholder="Select a provider" />
+                          <SelectValue placeholder="选择提供商" />
                         </SelectTrigger>
                         <SelectContent position="popper">
                           {ssoAuthProviders.map(({ name, value: providerValue }) => (
@@ -384,8 +384,8 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
 
               {data && (
                 <FormSection
-                  title={`Add Infisical to ${providerName}`}
-                  description={`Copy these values into the SAML app you create in ${providerName}.`}
+                  title={`将 Infisical 添加到 ${providerName}`}
+                  description={`将这些值复制到您在 ${providerName} 中创建的 SAML 应用中。`}
                 >
                   <CodeBlock label={withHint(labels.acsUrl, labels.acsHint)} value={data.acsUrl} />
                   <CodeBlock
@@ -396,8 +396,8 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
               )}
 
               <FormSection
-                title={`Connect ${providerName} to Infisical`}
-                description={`Paste the values ${providerName} shows for the SAML app.`}
+                title={`将 ${providerName} 连接到 Infisical`}
+                description={`粘贴 ${providerName} 为 SAML 应用显示的值。`}
               >
                 <Controller
                   control={control}
@@ -442,7 +442,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                   name="cert"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="sso-cert">X.509 Certificate</FieldLabel>
+                      <FieldLabel htmlFor="sso-cert">X.509 证书</FieldLabel>
                       <TextArea
                         id="sso-cert"
                         className="font-mono"
@@ -451,7 +451,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                         {...field}
                       />
                       <FieldDescription>
-                        Used to verify the signature on SAML responses from {providerName}.
+                        用于验证来自以下来源的 SAML 响应签名 {providerName}.
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -460,15 +460,14 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
               </FormSection>
 
               <FormSection
-                title="MFA Signal"
-                description="Read when Trust IdP MFA is on, to decide whether to skip the Infisical MFA prompt."
-                badge={isMfaSignalInUse ? <Badge variant="success">In Use</Badge> : undefined}
+                title="MFA 信号"
+                description="当开启信任 IdP MFA 时读取，用于决定是否跳过 Infisical MFA 提示。"
+                badge={isMfaSignalInUse ? <Badge variant="success">使用中</Badge> : undefined}
               >
                 <FieldSet>
-                  <FieldLegend variant="label">Attribute</FieldLegend>
+                  <FieldLegend variant="label">属性</FieldLegend>
                   <FieldDescription>
-                    An attribute in the {providerName} assertion that lists the authentication
-                    methods the user completed.
+                    属性位于 {providerName} 列出用户已完成的身份验证方法的断言。
                   </FieldDescription>
                   <FieldGroup>
                     <Controller
@@ -477,7 +476,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                       render={({ field, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel htmlFor="sso-mfa-signal-attribute">
-                            Attribute Name (Optional)
+                            属性名称（可选）
                           </FieldLabel>
                           <Input
                             id="sso-mfa-signal-attribute"
@@ -488,7 +487,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                             {...field}
                           />
                           <FieldDescription>
-                            Leave empty to use the {providerName} default.
+                            留空以使用 {providerName} 默认。
                           </FieldDescription>
                           <FieldError>{error?.message}</FieldError>
                         </Field>
@@ -500,11 +499,11 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                       render={({ field: { value, onChange }, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel htmlFor="sso-mfa-attribute-values">
-                            Additional Values (Optional)
+                            附加值（可选）
                           </FieldLabel>
                           <TagsInput
                             id="sso-mfa-attribute-values"
-                            placeholder="Type a value, press Enter"
+                            placeholder="输入值，按 Enter 键"
                             value={value}
                             onValueChange={onChange}
                             validateTag={rejectDuplicateTag}
@@ -512,8 +511,8 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                             isError={Boolean(attributeValueTagError || error)}
                           />
                           <FieldDescription>
-                            Counted as MFA in addition to <Code>mfa</Code> and the Entra ID{" "}
-                            <Code>multipleauthn</Code> URI.
+                            除以下项外，也计为 MFA <Code>mfa</Code> 以及 Entra ID{" "}
+                            <Code>multipleauthn</Code> URI。
                           </FieldDescription>
                           <FieldError>{attributeValueTagError ?? error?.message}</FieldError>
                         </Field>
@@ -521,11 +520,11 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                     />
                   </FieldGroup>
                 </FieldSet>
-                <FieldSeparator>or</FieldSeparator>
+                <FieldSeparator>或</FieldSeparator>
                 <FieldSet>
-                  <FieldLegend variant="label">Authentication Context</FieldLegend>
+                  <FieldLegend variant="label">身份验证上下文</FieldLegend>
                   <FieldDescription>
-                    The <Code>AuthnContextClassRef</Code> {providerName} sets on the assertion.
+                    该 <Code>AuthnContextClassRef</Code> {providerName} 在断言中设置的。
                   </FieldDescription>
                   <Controller
                     control={control}
@@ -533,7 +532,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                     render={({ field: { value, onChange }, fieldState: { error } }) => (
                       <Field>
                         <FieldLabel htmlFor="sso-mfa-authn-contexts">
-                          Additional Contexts (Optional)
+                          附加上下文（可选）
                         </FieldLabel>
                         <TagsInput
                           id="sso-mfa-authn-contexts"
@@ -545,7 +544,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                           isError={Boolean(authnContextTagError || error)}
                         />
                         <FieldDescription>
-                          Counted as MFA in addition to the standard two-factor classes.
+                          除标准双因素类别外，也计为 MFA。
                         </FieldDescription>
                         <FieldError>{authnContextTagError ?? error?.message}</FieldError>
                       </Field>
@@ -557,7 +556,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
             <SheetFooter className="justify-between border-t">
               <div className="flex gap-2">
                 <Button type="submit" variant="org" isPending={isPending}>
-                  {!data?.isActive ? "Configure SAML" : "Update Configuration"}
+                  {!data?.isActive ? "配置 SAML" : "更新配置"}
                 </Button>
                 <Button
                   type="button"
@@ -567,7 +566,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                     discardEdits();
                   }}
                 >
-                  Cancel
+                  取消
                 </Button>
               </div>
               {!hideDelete && (
@@ -579,7 +578,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                       isDisabled={!isAllowed}
                       onClick={() => setIsDeletePopupOpen.on()}
                     >
-                      Delete
+                      删除
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -599,14 +598,13 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete SAML Configuration?</AlertDialogTitle>
+            <AlertDialogTitle>删除 SAML 配置？</AlertDialogTitle>
             <AlertDialogDescription>
-              This clears the SAML connection. Members will no longer be able to sign in via SAML
-              until it&apos;s reconfigured.
+              这将清除 SAML 连接。在重新配置之前，成员将无法通过 SAML 登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={deleteIsLoading}
@@ -615,7 +613,7 @@ export const SSOModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDelet
                 handleSamlDelete().catch(() => undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

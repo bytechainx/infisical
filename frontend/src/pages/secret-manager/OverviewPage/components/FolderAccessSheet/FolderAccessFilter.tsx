@@ -46,18 +46,18 @@ export type TFolderAccessFilter = {
 export const EMPTY_FOLDER_ACCESS_FILTER: TFolderAccessFilter = { types: [], kinds: [] };
 
 const TYPE_OPTIONS: { value: TFolderAccessActorType; label: string; icon: React.ReactNode }[] = [
-  { value: "user", label: "Users", icon: <UserIcon /> },
-  { value: "identity", label: "Machine Identities", icon: <BotIcon /> }
+  { value: "user", label: "用户", icon: <UserIcon /> },
+  { value: "identity", label: "机器身份", icon: <BotIcon /> }
 ];
 
 const KIND_OPTIONS: { value: FolderAccessKind; label: string; icon: React.ReactNode }[] = [
-  { value: FolderAccessKind.Admin, label: "Admin", icon: <ShieldIcon /> },
-  { value: FolderAccessKind.ProjectRole, label: "Project Role", icon: <UsersIcon /> },
-  { value: FolderAccessKind.FolderGrant, label: "Folder Grant", icon: <FolderIcon /> },
-  { value: FolderAccessKind.Override, label: "Overrides Project Role", icon: <ShieldIcon /> },
-  { value: FolderAccessKind.Temporary, label: "Temporary", icon: <ClockIcon /> },
-  { value: FolderAccessKind.Recursive, label: "Applies to Subfolders", icon: <FolderTreeIcon /> },
-  { value: FolderAccessKind.Inherited, label: "Inherited From Root", icon: <CornerLeftUpIcon /> }
+  { value: FolderAccessKind.Admin, label: "管理员", icon: <ShieldIcon /> },
+  { value: FolderAccessKind.ProjectRole, label: "项目角色", icon: <UsersIcon /> },
+  { value: FolderAccessKind.FolderGrant, label: "文件夹授权", icon: <FolderIcon /> },
+  { value: FolderAccessKind.Override, label: "覆盖项目角色", icon: <ShieldIcon /> },
+  { value: FolderAccessKind.Temporary, label: "临时", icon: <ClockIcon /> },
+  { value: FolderAccessKind.Recursive, label: "应用于子文件夹", icon: <FolderTreeIcon /> },
+  { value: FolderAccessKind.Inherited, label: "继承自根目录", icon: <CornerLeftUpIcon /> }
 ];
 
 const kindsOf = (actor: TFolderAccessActor) => {
@@ -98,7 +98,7 @@ export const FolderAccessFilter = ({ value, onChange }: Props) => {
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Filter access"
+              aria-label="筛选访问权限"
               size="md"
               variant={isActive ? "project" : "outline"}
             >
@@ -106,10 +106,10 @@ export const FolderAccessFilter = ({ value, onChange }: Props) => {
             </IconButton>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>Filter access</TooltipContent>
+        <TooltipContent>筛选访问权限</TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel>Type</DropdownMenuLabel>
+        <DropdownMenuLabel>类型</DropdownMenuLabel>
         {TYPE_OPTIONS.map((option) => (
           <DropdownMenuCheckboxItem
             key={option.value}
@@ -124,7 +124,7 @@ export const FolderAccessFilter = ({ value, onChange }: Props) => {
           </DropdownMenuCheckboxItem>
         ))}
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Access</DropdownMenuLabel>
+        <DropdownMenuLabel>访问</DropdownMenuLabel>
         {KIND_OPTIONS.map((option) => (
           <DropdownMenuCheckboxItem
             key={option.value}
@@ -142,7 +142,7 @@ export const FolderAccessFilter = ({ value, onChange }: Props) => {
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => onChange(EMPTY_FOLDER_ACCESS_FILTER)}>
-              Clear Filters
+              清除筛选
             </DropdownMenuItem>
           </>
         )}

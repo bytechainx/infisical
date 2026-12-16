@@ -107,7 +107,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
       projectId,
       identityId
     });
-    createNotification({ type: "success", text: "Successfully removed the privilege" });
+    createNotification({ type: "success", text: "成功移除权限" });
     handlePopUpClose("deletePrivilege");
   };
 
@@ -118,10 +118,10 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
       <Card>
         <CardHeader>
           <CardTitle>
-            {`${projectLabel} Additional Privileges`}
+            {`${projectLabel} 额外权限`}
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/additional-privileges#api" />
           </CardTitle>
-          <CardDescription>Assign one-off policies to this machine identity</CardDescription>
+          <CardDescription>为此机器身份分配独立策略</CardDescription>
           {hasAdditionalPrivileges && (
             <CardAction>
               <ProjectPermissionCan
@@ -142,7 +142,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                       isDisabled={isEditDisabled}
                     >
                       <PlusIcon />
-                      Add Additional Privileges
+                      添加额外权限
                     </Button>
                   );
                   return isEditDisabled ? (
@@ -151,7 +151,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                         <span className="inline-block">{button}</span>
                       </TooltipTrigger>
                       <TooltipContent>
-                        You don&apos;t have permission to edit this identity&apos;s privileges
+                        您无权编辑此身份的权限
                       </TooltipContent>
                     </Tooltip>
                   ) : (
@@ -172,8 +172,8 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/2">Name</TableHead>
-                  <TableHead className="w-1/2">Duration</TableHead>
+                  <TableHead className="w-1/2">名称</TableHead>
+                  <TableHead className="w-1/2">时长</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -228,7 +228,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <IconButton
-                                aria-label={`Open actions for ${privilegeDetails.slug || "additional privilege"}`}
+                                aria-label={`打开 ${privilegeDetails.slug || "additional privilege"} 的操作`}
                                 size="xs"
                                 variant="ghost"
                               >
@@ -252,7 +252,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                                       handlePopUpOpen("modifyPrivilege", privilegeDetails);
                                     }}
                                   >
-                                    Edit Additional Privilege
+                                    编辑额外权限
                                   </DropdownMenuItem>
                                 )}
                               </ProjectPermissionCan>
@@ -276,7 +276,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                                       });
                                     }}
                                   >
-                                    Remove Additional Privilege
+                                    移除额外特权
                                   </DropdownMenuItem>
                                 )}
                               </ProjectPermissionCan>
@@ -291,9 +291,9 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
           ) : (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>This machine identity has no additional privileges</EmptyTitle>
+                <EmptyTitle>此机器身份没有额外权限</EmptyTitle>
                 <EmptyDescription>
-                  Add an additional privilege to grant one-off access policies
+                  添加额外权限以授予一次性访问策略
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
@@ -315,7 +315,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                         isDisabled={isEditDisabled}
                       >
                         <PlusIcon />
-                        Add Additional Privileges
+                        添加额外权限
                       </Button>
                     );
                     return isEditDisabled ? (
@@ -324,7 +324,7 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
                           <span className="inline-block">{button}</span>
                         </TooltipTrigger>
                         <TooltipContent>
-                          You don&apos;t have permission to edit this identity&apos;s privileges
+                          您无权编辑此身份的权限
                         </TooltipContent>
                       </Tooltip>
                     ) : (
@@ -343,9 +343,9 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
       >
         <SheetContent ref={sheetContainerRef} className="flex h-full flex-col gap-y-0 sm:max-w-6xl">
           <SheetHeader className="border-b">
-            <SheetTitle>Additional Privileges</SheetTitle>
+            <SheetTitle>额外权限</SheetTitle>
             <SheetDescription>
-              Additional privileges take precedence over roles when permissions conflict
+              当权限发生冲突时，额外权限优先于角色权限
             </SheetDescription>
           </SheetHeader>
           <IdentityProjectAdditionalPrivilegeModifySection
@@ -367,11 +367,9 @@ export const IdentityProjectAdditionalPrivilegeSection = ({ identityMembershipDe
       <IdentityActionConfirmationDialog
         open={popUp.deletePrivilege.isOpen}
         confirmationText="remove"
-        title={`Remove privilege ${
-          (popUp?.deletePrivilege?.data as { slug: string; id: string })?.slug || ""
-        }?`}
-        description="The machine identity will lose the permissions granted by this additional privilege."
-        actionLabel="Remove Privilege"
+        title={`确定要移除权限 ${(popUp?.deletePrivilege?.data as { slug: string; id: string })?.slug || ""} 吗？`}
+        description="该机器身份将失去此额外特权授予的权限。"
+        actionLabel="移除权限"
         onOpenChange={(isOpen) => handlePopUpToggle("deletePrivilege", isOpen)}
         onConfirm={handlePrivilegeDelete}
       />

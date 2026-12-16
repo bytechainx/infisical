@@ -103,7 +103,7 @@ export const AuditLogEventClassesForm = ({
 
     try {
       await onSave(eventClasses);
-      createNotification({ text: "Audit log settings saved", type: "success" });
+      createNotification({ text: "审计日志设置已保存", type: "success" });
     } catch {
       // MutationCache reports request errors globally.
     }
@@ -128,7 +128,7 @@ export const AuditLogEventClassesForm = ({
         <CardContent>
           {isError && (
             <p className="text-sm text-muted">
-              Couldn&apos;t load the audit log settings. Refresh the page to try again.
+              无法加载审计日志设置。请刷新页面重试。
             </p>
           )}
           {!isError &&
@@ -165,15 +165,15 @@ export const AuditLogEventClassesForm = ({
                           descriptionExtra={
                             isLocked ? (
                               <>
-                                Denials are only recorded on the new privilege system.{" "}
+                                仅在新的权限系统中记录拒绝操作。{" "}
                                 <Link
                                   to="/organizations/$orgId/access-management"
                                   params={{ orgId: currentOrg.id }}
                                   className="underline underline-offset-2 hover:text-foreground"
                                 >
-                                  Upgrade the privilege system
+                                  升级权限系统
                                 </Link>{" "}
-                                in Access Control to enable this class.
+                                在访问控制中启用此类别。
                               </>
                             ) : undefined
                           }
@@ -194,7 +194,7 @@ export const AuditLogEventClassesForm = ({
               isDisabled={!isDirty || isSaving}
               onClick={() => reset()}
             >
-              Reset
+              重置
             </Button>
             <Button
               type="submit"
@@ -203,7 +203,7 @@ export const AuditLogEventClassesForm = ({
               isDisabled={!isDirty}
               isPending={isSaving}
             >
-              Save Changes
+              保存更改
             </Button>
           </CardFooter>
         )}
@@ -214,7 +214,7 @@ export const AuditLogEventClassesForm = ({
         onOpenChange={(isOpen) => handlePopUpToggle("upgradePlan", isOpen)}
         intent={{
           ...AuditLogsUpgradeIntent,
-          description: "Choose which audit events are recorded."
+          description: "选择要记录的审计事件。"
         }}
       />
     </form>

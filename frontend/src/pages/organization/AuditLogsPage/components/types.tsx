@@ -38,7 +38,7 @@ export const auditLogDateFilterFormSchema = z
           return typeof parsedMs === "number" && parsedMs > 0;
         },
         {
-          message: "Invalid duration format. Must be a positive duration."
+          message: "持续时间格式无效。必须为正持续时间。"
         }
       )
       .optional(),

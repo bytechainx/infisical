@@ -40,8 +40,8 @@ export const authenticateSession = async ({
     .catch(() => {
       createNotification({
         type: "error",
-        title: "Access Restricted",
-        text: " You need to log in to access this page. Please log in to continue."
+        title: "访问受限",
+        text: "您需要登录才能访问此页面。请登录以继续。"
       });
 
       // persist current URL in session storage so that we can come back to this after successful login. Long enough
@@ -85,8 +85,8 @@ export const authenticateSession = async ({
         // that has been deleted for which we must clear the refresh token in http-only cookie
         createNotification({
           type: "error",
-          title: "Access Denied",
-          text: "Something went wrong with your session. Please log in again."
+          title: "访问被拒绝",
+          text: "您的会话出现异常。请重新登录。"
         });
       }
       clearSession();

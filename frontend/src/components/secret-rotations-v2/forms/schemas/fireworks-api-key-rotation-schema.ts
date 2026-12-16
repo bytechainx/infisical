@@ -7,10 +7,10 @@ export const FireworksApiKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.FireworksApiKey),
     parameters: z.object({
-      serviceAccountUserId: z.string().trim().min(1, "Service account required")
+      serviceAccountUserId: z.string().trim().min(1, "服务账户为必填项")
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API key name required")
+      apiKey: z.string().trim().min(1, "API 密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

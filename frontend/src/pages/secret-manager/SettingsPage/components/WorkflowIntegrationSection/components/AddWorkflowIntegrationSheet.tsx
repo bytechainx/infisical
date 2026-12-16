@@ -72,13 +72,13 @@ export const AddWorkflowIntegrationSheet = ({ isOpen, onOpenChange }: Props) => 
           <SheetHeader>
             <SheetTitle>
               {selectedPlatform
-                ? `Configure ${WORKFLOW_INTEGRATION_PLATFORM_LABELS[selectedPlatform]} Integration`
-                : "Add Workflow Integration"}
+                ? `配置 ${WORKFLOW_INTEGRATION_PLATFORM_LABELS[selectedPlatform]} 集成`
+                : "添加工作流集成"}
             </SheetTitle>
             <SheetDescription>
               {selectedPlatform
-                ? `Choose which events send notifications to ${WORKFLOW_INTEGRATION_PLATFORM_LABELS[selectedPlatform]}.`
-                : "Select the platform that will receive this project's notifications."}
+                ? `选择向 ${WORKFLOW_INTEGRATION_PLATFORM_LABELS[selectedPlatform]} 发送通知的事件。`
+                : "选择将接收此项目通知的平台。"}
             </SheetDescription>
           </SheetHeader>
           {!selectedPlatform && (
@@ -100,7 +100,7 @@ export const AddWorkflowIntegrationSheet = ({ isOpen, onOpenChange }: Props) => 
                           isFullWidth
                           className="absolute inset-x-0 bottom-0 justify-center rounded-none"
                         >
-                          Already configured
+                          已配置
                         </Badge>
                       )}
                     </button>
@@ -110,7 +110,7 @@ export const AddWorkflowIntegrationSheet = ({ isOpen, onOpenChange }: Props) => 
               <SheetFooter className="justify-end border-t">
                 <SheetClose asChild>
                   <Button type="button" variant="ghost">
-                    Cancel
+                    取消
                   </Button>
                 </SheetClose>
               </SheetFooter>

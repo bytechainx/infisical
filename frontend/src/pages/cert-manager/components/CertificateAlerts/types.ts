@@ -50,7 +50,7 @@ const CERTIFICATE_ALERT_EVENT_GROUPS: {
   scopes: CertificateAlertScopeKind[];
 }[] = [
   {
-    label: "Certificate Lifecycle",
+    label: "证书生命周期",
     events: [
       CertificateApplicationAlertEventType.Expiry,
       CertificateApplicationAlertEventType.Issuance,
@@ -60,12 +60,12 @@ const CERTIFICATE_ALERT_EVENT_GROUPS: {
     scopes: [CertificateAlertScopeKind.Application, CertificateAlertScopeKind.CertificateManager]
   },
   {
-    label: "Code Signing",
+    label: "代码签名",
     events: [SignerAlertEventType.CertificateExpiry],
     scopes: [CertificateAlertScopeKind.CertificateManager]
   },
   {
-    label: "Certificate Authorities",
+    label: "证书颁发机构",
     events: [CaAlertEventType.CertificateExpiry],
     scopes: [CertificateAlertScopeKind.CertificateManager]
   }
@@ -112,8 +112,8 @@ export const ALERT_SUBJECT_DEFINITIONS: Record<
     noFilters: "No filters. This alert covers every certificate.",
     filtersStep: {
       shortDescription: "Which certificates",
-      title: "Certificate Filters",
-      subtitle: "Narrow which certificates this alert covers, or leave it on every certificate."
+      title: "证书筛选条件",
+      subtitle: "缩小此告警覆盖的证书范围，或保留为覆盖所有证书。"
     }
   },
   [CertificateAlertSubject.Signers]: {
@@ -121,8 +121,8 @@ export const ALERT_SUBJECT_DEFINITIONS: Record<
     noFilters: "No filters. This alert covers every active signer.",
     filtersStep: {
       shortDescription: "Which signers",
-      title: "Signer Filters",
-      subtitle: "Narrow which signers this alert covers, or leave it on every active signer."
+      title: "签名者筛选器",
+      subtitle: "缩小此告警覆盖的签名者范围，或保留为覆盖所有活跃签名者。"
     }
   },
   [CertificateAlertSubject.CertificateAuthorities]: {
@@ -131,9 +131,9 @@ export const ALERT_SUBJECT_DEFINITIONS: Record<
       "No filters. This alert covers every internal CA with a certificate, whatever its status.",
     filtersStep: {
       shortDescription: "Which CAs",
-      title: "CA Filters",
+      title: "CA 筛选条件",
       subtitle:
-        "Narrow which internal CAs this alert covers, or leave it on every internal CA with a certificate."
+        "缩小此告警覆盖的内部 CA 范围，或保留为覆盖所有带有证书的内部 CA。"
     }
   }
 };
@@ -280,35 +280,35 @@ export const CERTIFICATE_FILTER_DEFINITIONS: Record<
   { label: string; noun: string; hint: string; allLabel: string; unknownLabel: string }
 > = {
   [CertificateFilterKind.Applications]: {
-    label: "Applications",
+    label: "应用",
     noun: "application",
     hint: "Certificates in one of these applications",
     allLabel: "All applications",
     unknownLabel: "Unknown application"
   },
   [CertificateFilterKind.Profiles]: {
-    label: "Certificate Profiles",
+    label: "证书配置文件",
     noun: "certificate profile",
     hint: "Issued from one of these profiles",
     allLabel: "All certificate profiles",
     unknownLabel: "Unknown profile"
   },
   [CertificateFilterKind.Sources]: {
-    label: "Source",
+    label: "来源",
     noun: "source",
     hint: "Managed, imported, or discovered certificates",
     allLabel: "All sources",
     unknownLabel: "Unknown source"
   },
   [CertificateFilterKind.Signers]: {
-    label: "Signers",
+    label: "签名者",
     noun: "signer",
     hint: "Certificates of one of these signers",
     allLabel: "All signers",
     unknownLabel: "Unknown signer"
   },
   [CertificateFilterKind.CertificateAuthorities]: {
-    label: "Certificate Authorities",
+    label: "证书颁发机构",
     noun: "internal CA",
     hint: "One of these internal CAs",
     allLabel: "All internal CAs",
@@ -364,8 +364,8 @@ const STEP_DEFINITIONS = {
   [CertificateAlertStep.Details]: {
     name: "Details",
     shortDescription: "Event and name",
-    title: "Alert Details",
-    subtitle: "Choose the event that triggers this alert and name it."
+    title: "告警详情",
+    subtitle: "选择触发此告警的事件并为其命名。"
   },
   [CertificateAlertStep.Filters]: {
     name: "Filters"
@@ -373,14 +373,14 @@ const STEP_DEFINITIONS = {
   [CertificateAlertStep.Channels]: {
     name: "Channels",
     shortDescription: "Where it is sent",
-    title: "Notification Channels",
-    subtitle: "Add at least one destination for this alert."
+    title: "通知渠道",
+    subtitle: "请至少为此告警添加一个目标位置。"
   },
   [CertificateAlertStep.Review]: {
     name: "Review",
     shortDescription: "Confirm and save",
-    title: "Review",
-    subtitle: "Check the settings below before saving this alert."
+    title: "审核",
+    subtitle: "保存此告警前，请检查下方设置。"
   }
 };
 
@@ -408,7 +408,7 @@ export const certificateAlertFormSchema = z
       z.nativeEnum(SignerAlertEventType),
       z.nativeEnum(CaAlertEventType)
     ]),
-    name: z.string().trim().min(1, "Name is required").max(255),
+    name: z.string().trim().min(1, "名称为必填项").max(255),
     description: alertDescriptionFormSchema,
     alertBefore: z.string().trim(),
     dailyReminder: z.boolean(),
@@ -417,14 +417,14 @@ export const certificateAlertFormSchema = z
       .array(z.string())
       .max(
         MAX_CERTIFICATE_ALERT_FILTER_IDS,
-        `Select up to ${MAX_CERTIFICATE_ALERT_FILTER_IDS} applications`
+        `最多选择 ${MAX_CERTIFICATE_ALERT_FILTER_IDS} 个应用程序`
       )
       .optional(),
     profileIds: z
       .array(z.string())
       .max(
         MAX_CERTIFICATE_ALERT_FILTER_IDS,
-        `Select up to ${MAX_CERTIFICATE_ALERT_FILTER_IDS} profiles`
+        `最多选择 ${MAX_CERTIFICATE_ALERT_FILTER_IDS} 个配置文件`
       )
       .optional(),
     sources: z.array(z.nativeEnum(CertSource)).optional(),
@@ -432,15 +432,15 @@ export const certificateAlertFormSchema = z
       .array(z.string())
       .max(
         MAX_CERTIFICATE_ALERT_FILTER_IDS,
-        `Select up to ${MAX_CERTIFICATE_ALERT_FILTER_IDS} signers`
+        `最多选择 ${MAX_CERTIFICATE_ALERT_FILTER_IDS} 个签名者`
       )
       .optional(),
     caIds: z
       .array(z.string())
-      .max(MAX_CERTIFICATE_ALERT_FILTER_IDS, `Select up to ${MAX_CERTIFICATE_ALERT_FILTER_IDS} CAs`)
+      .max(MAX_CERTIFICATE_ALERT_FILTER_IDS, `最多选择 ${MAX_CERTIFICATE_ALERT_FILTER_IDS} 个 CA`)
       .optional(),
     conditionNames: z.record(z.string()),
-    channels: z.array(channelFormSchema).min(1, "Add at least one channel").max(MAX_CHANNELS)
+    channels: z.array(channelFormSchema).min(1, "请至少添加一个渠道").max(MAX_CHANNELS)
   })
   .superRefine((form, ctx) => {
     getFilterKinds(form.eventType).forEach((kind) => {

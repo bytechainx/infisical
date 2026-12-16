@@ -21,13 +21,13 @@ const SOURCES: { id: Source; title: string; icon: string; description: string }[
     id: ExternalMigrationProviders.Vault,
     title: "HCP Vault",
     icon: "Vault.png",
-    description: "Import key vaults or namespaces as projects and environments"
+    description: "将 Key Vault 或命名空间导入为项目和环境"
   },
   {
     id: ExternalMigrationProviders.EnvKey,
     title: "EnvKey",
     icon: "EnvKey.png",
-    description: "Import apps, environments and secrets from an export"
+    description: "从导出文件中导入应用、环境和密钥"
   }
 ];
 
@@ -39,10 +39,10 @@ export const ExternalMigrationsTab = () => {
   return (
     <>
       <List
-        label="Migration sources"
+        label="迁移源"
         title={
           <Inline gap={8} align="center">
-            Import from another secret manager
+            从其他密钥管理工具导入
             <DocumentationLink href={MIGRATIONS_DOCS} subject="external migrations" />
           </Inline>
         }
@@ -64,7 +64,7 @@ export const ExternalMigrationsTab = () => {
                 }
                 onClick={() => setSource(id)}
               >
-                Import
+                导入
               </Button>
             }
           />

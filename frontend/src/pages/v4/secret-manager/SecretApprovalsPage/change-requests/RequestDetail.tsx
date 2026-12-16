@@ -70,16 +70,16 @@ export const RequestDetail = ({
   });
 
   const go = useGo();
-  const breadcrumb = [{ label: "Change requests", link: go.link(listHref) }];
-  if (isPending && !error) return <PageLoader label="Loading change request" />;
+  const breadcrumb = [{ label: "变更请求", link: go.link(listHref) }];
+  if (isPending && !error) return <PageLoader label="正在加载变更请求" />;
   if (!request)
     return (
       <Stack gap={24}>
-        <PageHeader size="md" breadcrumb={breadcrumb} title="Change request" />
+        <PageHeader size="md" breadcrumb={breadcrumb} title="变更请求" />
         <EmptyState
           icon="alert"
-          title="Change request could not be loaded"
-          description="It may have been deleted, or you may not have access to it."
+          title="无法加载变更请求"
+          description="它可能已被删除，或你没有访问权限。"
         />
       </Stack>
     );
@@ -139,22 +139,22 @@ export const RequestDetail = ({
   let outcome = (
     <Alert
       tone={isMergeable ? "ok" : "warn"}
-      title={isMergeable ? "Good to merge" : "Merging is blocked"}
+      title={isMergeable ? "可以合并" : "合并已被阻止"}
     >
-      {isMergeable && isAutoApproved && "Auto-approved. Nothing to wait for."}
+      {isMergeable && isAutoApproved && "已自动批准。无需等待。"}
       {!isMergeable &&
-        `At least ${plural(policy.approvals, "approving review")} required by eligible reviewers.${changedBy ? ` Reopened by ${changedBy}.` : ""}`}
+        `至少需要 ${plural(policy.approvals, "approving review")} 位符合条件的审阅者。${changedBy ? ` Reopened by ${changedBy}.` : ""}`}
     </Alert>
   );
   if (request.hasMerged && request.bypassReason)
     outcome = (
-      <Alert tone="warn" title="Merged without the required approvals">
-        {`${changedBy ? `Merged by ${changedBy}. ` : ""}Reason: ${request.bypassReason}`}
+      <Alert tone="warn" title="未经所需审批即已合并">
+        {`${changedBy ? `Merged by ${changedBy}. ` : ""}原因：${request.bypassReason}`}
       </Alert>
     );
   else if (request.hasMerged)
     outcome = (
-      <Alert tone="ok" title="Change request merged">
+      <Alert tone="ok" title="变更请求已合并">
         {[
           changedBy && `Merged by ${changedBy}.`,
           request.isReplicated
@@ -169,7 +169,7 @@ export const RequestDetail = ({
     outcome = (
       <Alert
         tone="bad"
-        title="Change request closed"
+        title="变更请求已关闭"
         actions={<ReopenButton request={request} projectId={projectId} />}
       >
         {[
@@ -206,7 +206,7 @@ export const RequestDetail = ({
   const reviewerColumns: DataTableColumn<ReviewerRow>[] = [
     {
       id: "reviewer",
-      header: "Reviewer",
+      header: "审核人",
       width: 240,
       text: (row) => row.name,
       render: (row) => (
@@ -214,12 +214,12 @@ export const RequestDetail = ({
           <InlineItem truncate>{row.name}</InlineItem>
           {row.userId === user.id && (
             <InlineItem shrink={false}>
-              <Badge tone="soft">You</Badge>
+              <Badge tone="soft">您</Badge>
             </InlineItem>
           )}
           {!row.isRequired && (
             <InlineItem shrink={false}>
-              <Badge tone="outline">Optional</Badge>
+              <Badge tone="outline">可选</Badge>
             </InlineItem>
           )}
           {!row.isActive && (
@@ -228,7 +228,7 @@ export const RequestDetail = ({
                 reason="This user no longer has an active organization membership."
                 tone="soft"
               >
-                Deactivated
+                已停用
               </Badge>
             </InlineItem>
           )}
@@ -237,14 +237,14 @@ export const RequestDetail = ({
     },
     {
       id: "review",
-      header: "Review",
+      header: "审核",
       width: 136,
       render: (row) => {
-        if (!row.review && isAutoApproved) return <Badge tone="outline">Not needed</Badge>;
+        if (!row.review && isAutoApproved) return <Badge tone="outline">不需要</Badge>;
         const state = reviewStatus[row.review?.status ?? ApprovalStatus.PENDING];
         const badge = <Badge tone={state.tone}>{state.label}</Badge>;
         return row.review ? (
-          <Tooltip content={`Reviewed ${stamp(row.review.createdAt)}`}>{badge}</Tooltip>
+          <Tooltip content={`已审核 ${stamp(row.review.createdAt)}`}>{badge}</Tooltip>
         ) : (
           badge
         );
@@ -252,7 +252,7 @@ export const RequestDetail = ({
     },
     {
       id: "comment",
-      header: "Comment",
+      header: "评论",
       grow: true,
       text: (row) => row.review?.comment ?? "",
       render: (row) => (row.review?.comment ? <span>{row.review.comment}</span> : null)
@@ -267,19 +267,19 @@ export const RequestDetail = ({
 
   let status = (
     <StatusText tone="warn" icon="clock">
-      Open
+      开启
     </StatusText>
   );
   if (request.hasMerged)
     status = (
       <StatusText tone="ok" icon="check-c">
-        Merged
+        已合并
       </StatusText>
     );
   else if (request.status === "close")
     status = (
       <StatusText tone="bad" icon="x">
-        Closed
+        已关闭
       </StatusText>
     );
 
@@ -288,14 +288,14 @@ export const RequestDetail = ({
       <PageHeader
         size="md"
         breadcrumb={breadcrumb}
-        title={`${changeTitle(request)} in ${environment}`}
-        description={`Opened by ${committer} ${formatDistanceToNowStrict(new Date(request.createdAt), { addSuffix: true })}`}
+        title={`${environment} 中的 ${changeTitle(request)}`}
+        description={`由 ${committer} 打开（${formatDistanceToNowStrict(new Date(request.createdAt), { addSuffix: true })}）`}
         badges={
           <>
             {status}
             {request.bypassReason && (
               <Badge reason="Merged without the required approvals." tone="warn">
-                Bypassed
+                已绕过
               </Badge>
             )}
           </>
@@ -325,7 +325,7 @@ export const RequestDetail = ({
       <DetailLayout
         asideLabel="Change request details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -350,11 +350,11 @@ export const RequestDetail = ({
                         "Auto-approval",
                         isAutoApproved ? (
                           <StatusText key="auto" tone="ok" icon="check-c">
-                            Approved
+                            已批准
                           </StatusText>
                         ) : (
                           <StatusText key="auto" tone="bad" icon="x">
-                            Not approved
+                            未批准
                           </StatusText>
                         ),
                         { span: "half" }
@@ -375,21 +375,21 @@ export const RequestDetail = ({
             <AutoApproveCard request={request} projectId={projectId} focus={focusAutoApproval} />
           )}
           {request.autoApproval && (
-            <Card variant="framed" title="Auto-approval">
+            <Card variant="framed" title="自动审批">
               <AutoApprovalOutcome outcome={request.autoApproval} showInputs />
             </Card>
           )}
-          <Card variant="framed" title="Reviewers" flush>
+          <Card variant="framed" title="审核人" flush>
             <DataTable
-              label="Reviewers"
+              label="审核人"
               rows={reviewers}
               columns={reviewerColumns}
               getRowId={(row) => row.userId}
               rowLabel={(row) => row.name}
-              empty={<EmptyState size="sm" media="bare" icon="user" title="No reviewers" />}
+              empty={<EmptyState size="sm" media="bare" icon="user" title="无审核人" />}
             />
           </Card>
-          <Card variant="framed" title="Secrets">
+          <Card variant="framed" title="密钥">
             <Stack gap={8}>
               {request.commits.map((commit) => (
                 <ChangeItem

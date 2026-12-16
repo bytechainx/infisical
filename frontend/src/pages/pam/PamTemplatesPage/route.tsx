@@ -13,7 +13,7 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ templateId: undefined })]
   },
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Account Templates" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "账户模板" }]
   }),
   component: PamTemplatesPage
 });

@@ -63,14 +63,14 @@ function ValidationErrorModal({
     >
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Validation Error Details</DialogTitle>
-          <DialogDescription>These fields did not pass validation.</DialogDescription>
+          <DialogTitle>验证错误详情</DialogTitle>
+          <DialogDescription>这些字段未通过验证。</DialogDescription>
         </DialogHeader>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Field</TableHead>
-              <TableHead>Issue</TableHead>
+              <TableHead>字段</TableHead>
+              <TableHead>颁发</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -114,7 +114,7 @@ function PermissionConditionsList({
           return (
             <li key={`${keyPrefix}-${fieldIndex + 1}`}>
               <span className="font-medium capitalize">{formattedFieldName}</span>{" "}
-              <span className="text-muted">equal to</span>{" "}
+              <span className="text-muted">等于</span>{" "}
               <Badge variant="neutral">{operators}</Badge>
             </li>
           );
@@ -188,12 +188,12 @@ export const onRequestError = (
 
       const toastIdRef: { current: string | number | undefined } = { current: undefined };
       toastIdRef.current = createNotification({
-        title: "Validation Error",
+        title: "校验错误",
         type: "error",
         text:
           typeof validationMessage === "string"
             ? validationMessage
-            : "Please check the input and try again.",
+            : "请检查输入并重试。",
         callToAction: (
           <ValidationErrorModal
             serverResponse={serverResponse}
@@ -205,7 +205,7 @@ export const onRequestError = (
           {
             value: serverResponse.reqId,
             name: "Request ID",
-            label: `Request ID: ${serverResponse.reqId}`
+            label: `请求 ID：${serverResponse.reqId}`
           }
         ]
       });
@@ -214,7 +214,7 @@ export const onRequestError = (
     if (serverResponse?.error === ApiErrorTypes.ForbiddenError) {
       const toastIdRef: { current: string | number | undefined } = { current: undefined };
       toastIdRef.current = createNotification({
-        title: "Forbidden Access",
+        title: "禁止访问",
         type: "error",
         text: `${serverResponse.message}.`,
         callToAction: serverResponse?.details?.length ? (
@@ -229,13 +229,13 @@ export const onRequestError = (
           >
             <DialogTrigger asChild>
               <Button variant="outline" size="xs">
-                Show more
+                显示更多
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl">
               <DialogHeader>
-                <DialogTitle>Validation Rules</DialogTitle>
-                <DialogDescription>Please review the allowed rules below.</DialogDescription>
+                <DialogTitle>验证规则</DialogTitle>
+                <DialogDescription>请查看下方允许的规则。</DialogDescription>
               </DialogHeader>
               <div className="flex flex-col gap-2">
                 {serverResponse.details?.map((el, index) => {
@@ -247,7 +247,7 @@ export const onRequestError = (
                       className="rounded-md border border-border bg-card p-4 text-sm"
                     >
                       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                        <span>{el.inverted ? "Cannot" : "Can"}</span>
+                        <span>{el.inverted ? "无法" : "可以"}</span>
                         {actions.map((action, actionIndex) => (
                           <Badge
                             key={`Forbidden-error-details-${index + 1}-action-${actionIndex + 1}`}
@@ -257,7 +257,7 @@ export const onRequestError = (
                           </Badge>
                         ))}
                         <span>{el.subject.toString()}</span>
-                        {hasConditions && <span className="text-muted">with conditions:</span>}
+                        {hasConditions && <span className="text-muted">条件如下：</span>}
                       </div>
                       <PermissionConditionsList
                         conditions={el.conditions}
@@ -274,7 +274,7 @@ export const onRequestError = (
           {
             value: serverResponse.reqId,
             name: "Request ID",
-            label: `Request ID: ${serverResponse.reqId}`
+            label: `请求 ID：${serverResponse.reqId}`
           }
         ]
       });
@@ -284,7 +284,7 @@ export const onRequestError = (
       const missingPermissions = serverResponse.details?.missingPermissions ?? [];
       const toastIdRef: { current: string | number | undefined } = { current: undefined };
       toastIdRef.current = createNotification({
-        title: "Permission Denied",
+        title: "权限被拒绝",
         type: "error",
         text: `${serverResponse.message}${serverResponse.message.endsWith(".") ? "" : "."}`,
         callToAction: missingPermissions.length ? (
@@ -297,14 +297,14 @@ export const onRequestError = (
           >
             <DialogTrigger asChild>
               <Button variant="outline" size="xs">
-                Show more
+                显示更多
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl">
               <DialogHeader>
-                <DialogTitle>Missing Permissions</DialogTitle>
+                <DialogTitle>缺少权限</DialogTitle>
                 <DialogDescription>
-                  Your role needs the permissions below to perform this action.
+                  您的角色需要具备以下权限才能执行此操作。
                 </DialogDescription>
               </DialogHeader>
               <div className="flex flex-col gap-2">
@@ -314,11 +314,11 @@ export const onRequestError = (
                     className="rounded-md border border-border bg-card p-4 text-sm"
                   >
                     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                      <span>Can</span>
+                      <span>可以</span>
                       <Badge variant="danger">{el.action}</Badge>
                       <span>{el.subject}</span>
                       {Boolean(Object.keys(el.conditions || {}).length) && (
-                        <span className="text-muted">with conditions:</span>
+                        <span className="text-muted">条件如下：</span>
                       )}
                     </div>
                     <PermissionConditionsList
@@ -335,7 +335,7 @@ export const onRequestError = (
           {
             value: serverResponse.reqId,
             name: "Request ID",
-            label: `Request ID: ${serverResponse.reqId}`
+            label: `请求 ID：${serverResponse.reqId}`
           }
         ]
       });
@@ -359,7 +359,7 @@ export const onRequestError = (
             {
               value: serverResponse.reqId,
               name: "Request ID",
-              label: `Request ID: ${serverResponse.reqId}`
+              label: `请求 ID：${serverResponse.reqId}`
             }
           ]
         : undefined

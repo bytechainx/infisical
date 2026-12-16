@@ -12,7 +12,7 @@ export const QuickSearchSecretDetails = ({ tags = [] }: Props) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Badge variant="neutral" tabIndex={0} aria-label={`${tags.length} tags`}>
+        <Badge variant="neutral" tabIndex={0} aria-label={`${tags.length} 个标签`}>
           <TagsIcon />
           {tags.length}
         </Badge>

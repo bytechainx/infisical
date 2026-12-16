@@ -97,7 +97,7 @@ export const AppConnectionSelectField = ({
         }}
         isLoading={isLoading}
         options={options}
-        placeholder="Select connection..."
+        placeholder="选择连接..."
         getOptionLabel={(option) => option.name}
         getOptionValue={(option) => option.id}
         renderOption={(option) => <AppConnectionOptionContent data={option} />}

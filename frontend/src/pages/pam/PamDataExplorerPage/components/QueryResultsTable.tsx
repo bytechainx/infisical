@@ -61,7 +61,7 @@ function ResultsGrid({ result }: { result: QueryResult }) {
       </div>
       {isTruncated && (
         <div className="shrink-0 border-t border-border bg-card px-3 py-1.5 text-xs text-warning/80">
-          Showing first {result.rows.length.toLocaleString()} rows (results truncated)
+          显示前 {result.rows.length.toLocaleString()} 行（结果已截断）
         </div>
       )}
     </div>
@@ -90,7 +90,7 @@ export function QueryResultsTable({ result, error, isRunning }: Props) {
   if (!result) {
     return (
       <div className="flex h-full items-center justify-center">
-        <p className="text-sm text-muted">Run a query to see results</p>
+        <p className="text-sm text-muted">运行查询以查看结果</p>
       </div>
     );
   }
@@ -99,7 +99,7 @@ export function QueryResultsTable({ result, error, isRunning }: Props) {
     return (
       <div className="flex h-full items-center justify-center">
         <p className="text-sm text-muted">
-          The first row is too large to display. Select fewer or smaller columns.
+          第一行内容过大，无法显示。请减少选择的列数或选择较小的列。
         </p>
       </div>
     );
@@ -147,7 +147,7 @@ export function QueryResultsTable({ result, error, isRunning }: Props) {
       <div className="flex h-full flex-col items-center justify-center gap-2">
         <span className="rounded border-2 border-border bg-container px-3 py-1.5 font-mono text-sm text-foreground">
           {message}
-          {showNoRowsSuffix && <span className="ml-2 text-muted">· No rows returned</span>}
+          {showNoRowsSuffix && <span className="ml-2 text-muted">· 未返回任何行</span>}
         </span>
       </div>
     );

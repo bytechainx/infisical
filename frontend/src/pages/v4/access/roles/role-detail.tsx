@@ -93,31 +93,31 @@ const RoleOptions = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" iconRight="more">
-          Options
+          选项
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={() => copy(role.id, "Copied ID to clipboard")}>
           <Icon name="copy" />
-          Copy ID
+          复制 ID
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => copy(role.slug, "Copied slug to clipboard")}>
           <Icon name="copy" />
-          Copy slug
+          复制 Slug
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={builtInNote ?? (can.edit ? undefined : RESTRICTED)}
           onSelect={() => onOpen("edit")}
         >
           <Icon name="pencil" />
-          Edit role
+          编辑角色
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={builtInNote ?? (can.create ? undefined : RESTRICTED)}
           onSelect={() => onOpen("duplicate")}
         >
           <Icon name="copy" />
-          Duplicate role
+          复制角色
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -128,7 +128,7 @@ const RoleOptions = ({
           onSelect={() => onOpen("delete")}
         >
           <Icon name="trash" />
-          Delete role
+          删除角色
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -214,7 +214,7 @@ const ImportMenu = ({
         variant="outline"
         disabledReason={editable ? undefined : reason}
       >
-        Import
+        导入
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
@@ -223,7 +223,7 @@ const ImportMenu = ({
         onSelect={() => onOpen("template")}
       >
         <Icon name="layers" />
-        Add from template
+        从模板添加
       </DropdownMenuItem>
       {withVault && (
         <DropdownMenuItem
@@ -231,7 +231,7 @@ const ImportMenu = ({
           onSelect={() => onOpen("vault")}
         >
           <Icon name="download" />
-          Add from HashiCorp Vault
+          从 HashiCorp Vault 添加
         </DropdownMenuItem>
       )}
     </DropdownMenuContent>
@@ -252,19 +252,19 @@ const DeleteRoleDialog = ({
   onDelete: () => Promise<void>;
 }) => (
   <AlertDialog open={open} onOpenChange={onOpenChange}>
-    <AlertDialogContent tone="danger" confirmText="delete">
+    <AlertDialogContent tone="danger" confirmText="删除">
       <AlertDialogHeader>
         <AlertDialogTitle>
           {scope === "org"
-            ? `Are you sure you want to delete the organization role ${name}?`
-            : `Delete "${name}"?`}
+            ? `确定要删除组织角色 ${name} 吗？`
+            : `删除“${name}”？`}
         </AlertDialogTitle>
-        <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+        <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction variant="destructive" onClick={onDelete}>
-          {scope === "org" ? "Delete" : "Delete role"}
+          {scope === "org" ? "删除" : "删除角色"}
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -409,7 +409,7 @@ export const RoleEditor = ({
               }
               onClick={() => (scope === "project" ? setOverlay("discard") : discard())}
             >
-              Discard
+              放弃
             </Button>
             <Button
               type="button"
@@ -419,7 +419,7 @@ export const RoleEditor = ({
               onClick={save}
             >
               <Icon icon={SaveIcon} />
-              Save
+              保存
             </Button>
             <RoleOptions
               role={role}
@@ -463,15 +463,15 @@ export const RoleEditor = ({
       <AlertDialog open={overlay === "discard"} onOpenChange={closeOverlay}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Discard changes?</AlertDialogTitle>
+            <AlertDialogTitle>放弃更改？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your unsaved changes to this role&apos;s policies will be lost.
+              您对此角色策略未保存的更改将丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={discard}>
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -493,10 +493,10 @@ export const RoleEditor = ({
 const NotFound = ({ backHref }: { backHref: string }) => (
   <EmptyState
     icon="id-badge"
-    title="Role not found"
+    title="未找到角色"
     actions={
       <Button variant="outline" icon="chev-left" asChild>
-        <a href={backHref}>Back to roles</a>
+        <a href={backHref}>返回角色</a>
       </Button>
     }
   />
@@ -516,7 +516,7 @@ const OrgRoleDetail = ({ orgId, roleId }: { orgId: string; roleId: string }) => 
   const backHref = accessLinks.org(orgId, OrgAccessControlTabSections.Roles);
 
   const canRead = permission.can(OrgPermissionActions.Read, OrgPermissionSubjects.Role);
-  if (permissionPending || (canRead && isPending)) return <PageLoader label="Loading role" />;
+  if (permissionPending || (canRead && isPending)) return <PageLoader label="正在加载角色" />;
   if (!canRead)
     return (
       <AccessRestricted
@@ -624,7 +624,7 @@ const ProjectRoleDetail = ({ projectId, roleSlug }: { projectId: string; roleSlu
     scope.projectType === ProjectType.CertificateManager ? undefined : scope.projectType;
 
   const canRead = permission.can(ProjectPermissionActions.Read, ProjectPermissionSub.Role);
-  if (permissionPending || (canRead && isPending)) return <PageLoader label="Loading role" />;
+  if (permissionPending || (canRead && isPending)) return <PageLoader label="正在加载角色" />;
   if (!canRead)
     return (
       <AccessRestricted

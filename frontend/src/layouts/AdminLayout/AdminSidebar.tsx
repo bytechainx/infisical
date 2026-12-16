@@ -44,14 +44,14 @@ type AdminSubmenu = {
 };
 
 const RESOURCE_OVERVIEW_SUBMENU: AdminSubmenu = {
-  title: "Resource Overview",
+  title: "资源概览",
   link: "/admin/resources/overview",
   defaultTab: "organizations",
   items: [
-    { label: "Organizations", icon: Building, tab: "organizations" },
-    { label: "Users", icon: User, tab: "users" },
-    { label: "Machine Identities", icon: HardDrive, tab: "identities" },
-    { label: "Email Domains", icon: Mail, tab: "emailDomains" }
+    { label: "组织", icon: Building, tab: "organizations" },
+    { label: "用户", icon: User, tab: "users" },
+    { label: "机器身份", icon: HardDrive, tab: "identities" },
+    { label: "邮箱域名", icon: Mail, tab: "emailDomains" }
   ]
 };
 
@@ -63,19 +63,19 @@ type AdminNavItem = {
 };
 
 const adminNavItems: AdminNavItem[] = [
-  { label: "General", icon: Cog, link: "/admin/" },
+  { label: "常规", icon: Cog, link: "/admin/" },
   {
-    label: "Resource Overview",
+    label: "资源概览",
     icon: Building,
     link: "/admin/resources/overview",
     submenu: RESOURCE_OVERVIEW_SUBMENU
   },
-  { label: "Access Control", icon: Shield, link: "/admin/access-management" },
-  { label: "Encryption", icon: Lock, link: "/admin/encryption" },
-  { label: "Authentication", icon: ShieldCheck, link: "/admin/authentication" },
-  { label: "Integrations", icon: Plug, link: "/admin/integrations" },
-  { label: "Caching", icon: Database, link: "/admin/caching" },
-  { label: "Environment Variables", icon: Key, link: "/admin/environment" }
+  { label: "访问控制", icon: Shield, link: "/admin/access-management" },
+  { label: "加密", icon: Lock, link: "/admin/encryption" },
+  { label: "认证", icon: ShieldCheck, link: "/admin/authentication" },
+  { label: "集成", icon: Plug, link: "/admin/integrations" },
+  { label: "缓存", icon: Database, link: "/admin/caching" },
+  { label: "环境变量", icon: Key, link: "/admin/environment" }
 ];
 
 const AdminSubmenuView = ({ submenu, onBack }: { submenu: AdminSubmenu; onBack: () => void }) => {
@@ -218,7 +218,7 @@ export const AdminSidebar = () => {
                     className="cursor-pointer hover:bg-foreground/[0.025]"
                   >
                     <ChevronLeft />
-                    <span>Organization</span>
+                    <span>组织</span>
                   </Link>
                 </SidebarGroupLabel>
                 <AdminNav onSubmenuOpen={handleSubmenuOpen} />

@@ -153,9 +153,9 @@ export const SignerMembersTab = ({ signerId }: Props) => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Members</CardTitle>
+          <CardTitle>成员</CardTitle>
           <CardDescription>
-            Users, machine identities, and groups granted access to this signer.
+            被授予此签名者访问权限的用户、机器身份和用户组。
           </CardDescription>
           <CardAction>
             <Button
@@ -164,7 +164,7 @@ export const SignerMembersTab = ({ signerId }: Props) => {
               isDisabled={!canManageMembers}
             >
               <UserPlusIcon />
-              Add Member
+              添加成员
             </Button>
           </CardAction>
         </CardHeader>
@@ -172,9 +172,9 @@ export const SignerMembersTab = ({ signerId }: Props) => {
           {all.length === 0 ? (
             <Empty className="border border-solid">
               <EmptyHeader>
-                <EmptyTitle>No members yet</EmptyTitle>
+                <EmptyTitle>暂无成员</EmptyTitle>
                 <EmptyDescription>
-                  Add a user, identity, or group to grant access to this signer.
+                  添加用户、身份或用户组，以授予对此签名者的访问权限。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -182,10 +182,10 @@ export const SignerMembersTab = ({ signerId }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Member</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Added</TableHead>
+                  <TableHead>成员</TableHead>
+                  <TableHead>类型</TableHead>
+                  <TableHead>角色</TableHead>
+                  <TableHead>已添加</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -241,7 +241,7 @@ export const SignerMembersTab = ({ signerId }: Props) => {
                               onClick={() => setMemberToRemove(m)}
                             >
                               <Trash2Icon />
-                              Remove Member
+                              移除成员
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -270,17 +270,17 @@ export const SignerMembersTab = ({ signerId }: Props) => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove this member?</AlertDialogTitle>
+            <AlertDialogTitle>确定要移除此成员吗？</AlertDialogTitle>
             <AlertDialogDescription>
               {memberToRemove
-                ? `${labelOf(memberToRemove)} will lose all access to this signer.`
+                ? `${labelOf(memberToRemove)} 将失去对此签名者的所有访问权限。`
                 : ""}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isRemoving}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isRemoving}>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" isDisabled={isRemoving} onClick={confirmRemove}>
-              Remove member
+              移除成员
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

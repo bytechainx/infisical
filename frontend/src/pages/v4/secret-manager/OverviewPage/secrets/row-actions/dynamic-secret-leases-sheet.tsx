@@ -85,21 +85,21 @@ export function DynamicSecretLeasesSheet({
   if (view === "list" && !loading && leases.length > 0)
     footer = (
       <Button disabledReason={leaseBlock} onClick={startGenerating}>
-        Generate lease
+        生成租约
       </Button>
     );
   if (view === "generate" && !leaseCapabilities.autoGenerate)
     footer = (
       <>
         <Button variant="ghost" onClick={backToList}>
-          Back
+          返回
         </Button>
         <Button type="submit" form={LEASE_FORM_ID} loading={pending}>
-          Generate lease
+          生成租约
         </Button>
       </>
     );
-  if (view === "credentials") footer = <Button onClick={backToList}>Back to leases</Button>;
+  if (view === "credentials") footer = <Button onClick={backToList}>返回租约</Button>;
 
   return (
     <Sheet

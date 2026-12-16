@@ -9,11 +9,11 @@ import { AccessVolumeChart } from "../../../secret-manager/InsightsPage/shared/a
 export const AccessVolumeCard = ({ data }: { data: TOrgSecretAccessVolume }) => (
   <Card
     variant="framed"
-    title="Secret Access Volume"
+    title="密钥访问量"
     hint="Secret read requests across all projects, past 7 days."
   >
     {data.days.length === 0 ? (
-      <EmptyState size="sm" icon="activity" title="No secret reads in the past 7 days" />
+      <EmptyState size="sm" icon="activity" title="过去 7 天内无密钥读取记录" />
     ) : (
       <AccessVolumeChart
         data={data.days.map((day) => ({

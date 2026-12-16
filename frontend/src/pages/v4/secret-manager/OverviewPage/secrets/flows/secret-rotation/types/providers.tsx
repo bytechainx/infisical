@@ -51,7 +51,7 @@ function MappingReview({ rows }: { rows: [string, string][] }) {
   const { secretsMapping } = useValues();
   return (
     <ReviewSection
-      label="Secrets Mapping"
+      label="密钥映射"
       items={rows.map(([label, key]) => [label, secretsMapping[key]] as const)}
     />
   );
@@ -67,8 +67,8 @@ function Auth0Parameters() {
   return (
     <ResourceComboboxField
       name="parameters.clientId"
-      label="Application"
-      placeholder="Select an application..."
+      label="应用"
+      placeholder="选择一个应用..."
       options={clients.map((client) => ({ value: client.id, label: client.name }))}
       description={notListedHint(
         "Don't see the application you're looking for?",
@@ -82,7 +82,7 @@ function Auth0Review() {
   const { parameters } = useValues();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["Client ID", parameters.clientId]]} />
+      <ReviewSection label="参数" items={[["Client ID", parameters.clientId]]} />
       <MappingReview rows={clientRows} />
     </>
   );
@@ -94,8 +94,8 @@ function AzureParameters() {
   return (
     <ResourceComboboxField
       name="parameters.objectId"
-      label="Application"
-      placeholder="Select an application..."
+      label="应用"
+      placeholder="选择一个应用..."
       options={apps.map((app) => ({ value: app.id, label: app.name }))}
       onSelect={(id) => {
         const app = apps.find((entry) => entry.id === id);
@@ -115,7 +115,7 @@ function AzureReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["App Name", parameters.appName],
           ["App ID", parameters.objectId]
@@ -132,8 +132,8 @@ function AwsParameters() {
     <>
       <ResourceComboboxField
         name="parameters.userName"
-        label="IAM User"
-        placeholder="Select an IAM user..."
+        label="IAM 用户"
+        placeholder="选择 IAM 用户..."
         options={users.map((user) => ({ value: user.UserName, label: user.UserName }))}
         description={notListedHint(
           "Don't see the IAM user you're looking for?",
@@ -142,9 +142,9 @@ function AwsParameters() {
       />
       <ResourceComboboxField
         name="parameters.region"
-        label="Region (optional)"
-        tooltip="Required only if no global scope is set."
-        placeholder="Select region..."
+        label="区域（可选）"
+        tooltip="仅在未设置全局范围时为必填项。"
+        placeholder="选择区域..."
         requiresConnection={false}
         options={AWS_REGIONS.map((region) => ({
           value: region.slug,
@@ -161,7 +161,7 @@ function AwsReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Region", parameters.region],
           ["User Name", parameters.userName]
@@ -182,8 +182,8 @@ function OktaParameters() {
   return (
     <ResourceComboboxField
       name="parameters.clientId"
-      label="OpenID Connect Application"
-      placeholder="Select an application..."
+      label="OpenID Connect 应用"
+      placeholder="选择一个应用..."
       options={apps.map((app) => ({ value: app.id, label: app.label }))}
     />
   );
@@ -193,7 +193,7 @@ function OktaReview() {
   const { parameters } = useValues();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["App ID", parameters.clientId]]} />
+      <ReviewSection label="参数" items={[["App ID", parameters.clientId]]} />
       <MappingReview rows={clientRows} />
     </>
   );
@@ -205,8 +205,8 @@ function DatabricksParameters() {
   return (
     <ResourceComboboxField
       name="parameters.servicePrincipalId"
-      label="Service Principal"
-      placeholder="Select a service principal..."
+      label="服务主体"
+      placeholder="选择一个服务主体..."
       options={principals.map((sp) => ({ value: sp.id, label: sp.name }))}
       onSelect={(id) => {
         const sp = principals.find((entry) => entry.id === id);
@@ -226,7 +226,7 @@ function DatabricksReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Service Principal", parameters.servicePrincipalName || parameters.servicePrincipalId],
           ...(parameters.clientId ? [["Client ID", parameters.clientId] as const] : [])
@@ -243,8 +243,8 @@ function SalesforceParameters() {
   return (
     <ResourceComboboxField
       name="parameters.appId"
-      label="External Client App"
-      placeholder="Select an external client app..."
+      label="外部客户端应用"
+      placeholder="选择外部客户端应用..."
       options={apps.map((app) => ({ value: app.identifier, label: app.developerName }))}
       onSelect={(identifier) =>
         setValue(
@@ -265,7 +265,7 @@ function SalesforceReview() {
   const { parameters } = useValues();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["External Client App", parameters.appName]]} />
+      <ReviewSection label="参数" items={[["External Client App", parameters.appName]]} />
       <MappingReview
         rows={[
           ["Consumer Key", "consumerKey"],
@@ -281,12 +281,12 @@ function GcpParameters() {
   return (
     <TextField
       name="parameters.serviceAccountEmail"
-      label="Service Account Email"
-      tooltip="The service account whose keys will be rotated. The connection's service account needs the Service Account Key Admin role (roles/iam.serviceAccountKeyAdmin) on it."
+      label="服务账户邮箱"
+      tooltip="将要轮换密钥的服务账户。连接的服务账户需要对其拥有 Service Account Key Admin 角色（roles/iam.serviceAccountKeyAdmin）。"
       placeholder="my-app@my-project.iam.gserviceaccount.com"
       maxLength={GCP_SERVICE_ACCOUNT_EMAIL_MAX_LENGTH}
       disabled={isUpdate}
-      description={isUpdate ? "Cannot be updated." : undefined}
+      description={isUpdate ? "无法更新。" : undefined}
     />
   );
 }
@@ -296,7 +296,7 @@ function GcpReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[["Service Account Email", parameters.serviceAccountEmail]]}
       />
       <MappingReview rows={[["Service Account Key", "serviceAccountKey"]]} />
@@ -310,16 +310,16 @@ function OpenAIParameters() {
     <>
       <ResourceComboboxField
         name="parameters.projectId"
-        label="Project"
-        tooltip="The OpenAI project to create service accounts in. This cannot be changed after the rotation is created."
-        placeholder="Select a project..."
+        label="项目"
+        tooltip="要在其中创建服务账户的 OpenAI 项目。创建轮换后不可更改。"
+        placeholder="选择项目..."
         options={projects.map((project) => ({ value: project.id, label: project.name }))}
       />
       <TextField
         name="parameters.name"
-        label="Service Account Name"
-        tooltip="A descriptive name for the generated service account. This will be saved in the OpenAI dashboard for reference with a suffix of the timestamp of the service account creation."
-        placeholder="OpenAI Service Account Name"
+        label="服务账户名称"
+        tooltip="生成的服务账户的描述性名称。此名称将连同服务账户创建时间戳后缀一并保存在 OpenAI 控制台以供参考。"
+        placeholder="OpenAI 服务账户名称"
         maxLength={OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH}
       />
     </>
@@ -331,7 +331,7 @@ function OpenAIReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Project ID", parameters.projectId],
           ["Service Account Name", parameters.name]
@@ -346,9 +346,9 @@ function DatadogApiParameters() {
   return (
     <TextField
       name="parameters.name"
-      label="Key Name"
-      tooltip="The name for the generated Datadog API key"
-      placeholder="Infisical Rotated API Key"
+      label="密钥名称"
+      tooltip="生成的 Datadog API 密钥的名称"
+      placeholder="Infisical 已轮换的 API 密钥"
       maxLength={DATADOG_API_KEY_NAME_MAX_LENGTH}
     />
   );
@@ -358,7 +358,7 @@ function DatadogApiReview() {
   const { parameters } = useValues();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["Key Name", parameters.name]]} />
+      <ReviewSection label="参数" items={[["Key Name", parameters.name]]} />
       <MappingReview
         rows={[
           ["API Key ID", "apiKeyId"],
@@ -374,8 +374,8 @@ function DatadogApplicationParameters() {
   return (
     <ResourceComboboxField
       name="parameters.serviceAccountId"
-      label="Service Account"
-      placeholder="Select a service account..."
+      label="服务账户"
+      placeholder="选择服务账户..."
       options={accounts.map((account) => ({
         value: account.id,
         label: account.name
@@ -389,7 +389,7 @@ function DatadogApplicationReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[["Service Account ID", parameters.serviceAccountId]]}
       />
       <MappingReview
@@ -406,8 +406,8 @@ function ConvexParameters() {
   return (
     <TextField
       name="parameters.namePrefix"
-      label="Name Prefix"
-      placeholder="e.g. infisical-rotation"
+      label="名称前缀"
+      placeholder="例如 infisical-rotation"
     />
   );
 }
@@ -416,7 +416,7 @@ function ConvexReview() {
   const { parameters } = useValues();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["Name Prefix", parameters.namePrefix]]} />
+      <ReviewSection label="参数" items={[["Name Prefix", parameters.namePrefix]]} />
       <MappingReview rows={[["Access Key", "accessKey"]]} />
     </>
   );
@@ -427,9 +427,9 @@ function FireworksParameters() {
   return (
     <ResourceComboboxField
       name="parameters.serviceAccountUserId"
-      label="Service Account"
-      tooltip="The Fireworks service account to create the API key for"
-      placeholder="Select a service account..."
+      label="服务账户"
+      tooltip="要为其创建 API 密钥的 Fireworks 服务账户"
+      placeholder="选择服务账户..."
       options={accounts.map((account) => ({
         value: getUserId(account.name),
         label: `${account.displayName} (${getUserId(account.name)})`
@@ -443,7 +443,7 @@ function FireworksReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[["Service Account", parameters.serviceAccountUserId]]}
       />
       <MappingReview rows={[["API Key", "apiKey"]]} />
@@ -456,26 +456,25 @@ function RedisParameters() {
     <>
       <TextField
         name="parameters.permissionScope"
-        label="Permission Scope"
+        label="权限范围"
         defaultValue=""
         placeholder="~* +@read @write"
         tooltip={
           <Stack gap={8}>
             <p>
-              This is the access control permissions that will be set for the issued Redis users.
-              The format must be a valid Redis ACL pattern.
+              这是将为签发的 Redis 用户设置的访问控制权限。格式必须为有效的 Redis ACL 模式。
             </p>
             <p>
-              The default value is <code>~* +@all</code>. You can modify it to suit your needs.
+              默认值为 <code>~* +@all</code>。您可以根据需要进行修改。
             </p>
             <p>
-              For more information, please refer to the{" "}
+              如需了解更多信息，请参阅{" "}
               <a
                 href="https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Redis ACL documentation
+                Redis ACL 文档
               </a>
               .
             </p>
@@ -492,7 +491,7 @@ function RedisReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[["Permission Scope", parameters.permissionScope]]}
       />
       <PasswordRequirementsReview requirements={parameters.passwordRequirements} />

@@ -11,7 +11,7 @@ enum Region {
 const regions = [
   {
     value: Region.US,
-    label: "US",
+    label: "美国",
     bullets: [
       "Fastest option if you are based in the US",
       "Data storage compliance for this region",
@@ -39,7 +39,7 @@ const regions = [
   },
   {
     value: Region.EU,
-    label: "EU",
+    label: "欧盟",
     bullets: [
       "Fastest option if you are based in Europe",
       "Data storage compliance for this region",

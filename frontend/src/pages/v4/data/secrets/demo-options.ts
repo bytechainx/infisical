@@ -151,8 +151,8 @@ export const secretsOptionsDemo: SecretsOptionsAdapter = {
     }
   ]),
   useOktaApps: listOf([
-    { id: "demo0oa1checkout", label: "Checkout portal (demo)" },
-    { id: "demo0oa2billing", label: "Billing console (demo)" }
+    { id: "demo0oa1checkout", label: "结账门户（演示）" },
+    { id: "demo0oa2billing", label: "账单控制台（演示）" }
   ]),
   useDatabricksServicePrincipals: listOf([
     { id: "demo-sp-1001", name: "etl-runner (demo)", clientId: "demo-client-1001" },
@@ -252,7 +252,7 @@ export const secretsOptionsDemo: SecretsOptionsAdapter = {
     ready(
       [
         { id: "local-org-acme", name: "acme", title: "Acme Corp" },
-        { id: "local-org-sandbox", name: "sandbox", title: "Sandbox" }
+        { id: "local-org-sandbox", name: "sandbox", title: "沙盒" }
       ],
       enabled
     ),
@@ -260,10 +260,10 @@ export const secretsOptionsDemo: SecretsOptionsAdapter = {
     ready(
       orgId === "local-org-acme"
         ? [
-            { id: "local-catalog-production", name: "production", title: "Production" },
-            { id: "local-catalog-staging", name: "staging", title: "Staging" }
+            { id: "local-catalog-production", name: "production", title: "生产" },
+            { id: "local-catalog-staging", name: "staging", title: "预发布" }
           ]
-        : [{ id: "local-catalog-sandbox", name: "sandbox", title: "Sandbox" }],
+        : [{ id: "local-catalog-sandbox", name: "sandbox", title: "沙盒" }],
       enabled
     ),
   useIbmApiConnectApps: ({ catalogId, enabled }) =>

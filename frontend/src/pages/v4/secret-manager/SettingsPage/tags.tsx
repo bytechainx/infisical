@@ -62,10 +62,10 @@ const HEX_COLOR = /^#[0-9A-Fa-f]{6}$/;
 const slugField = z
   .string()
   .trim()
-  .min(1, "Enter a slug")
-  .max(64, "Use 64 characters or fewer")
+  .min(1, "输入 Slug")
+  .max(64, "请使用不超过 64 个字符")
   .refine((value) => slugify(value, { lowercase: true }) === value, {
-    message: "Use lowercase letters, numbers, and hyphens"
+    message: "请使用小写字母、数字和连字符"
   });
 
 const tagSchema = z.object({
@@ -74,7 +74,7 @@ const tagSchema = z.object({
     .string()
     .trim()
     .refine((value) => value === "" || HEX_COLOR.test(value), {
-      message: "Use a six-digit hex color, or leave it empty"
+      message: "请使用六位十六进制颜色值，或留空"
     })
 });
 
@@ -113,7 +113,7 @@ const TagDialog = ({
     <Dialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{tag ? "Edit tag" : "Create tag"}</DialogTitle>
+          <DialogTitle>{tag ? "编辑标签" : "创建标签"}</DialogTitle>
         </DialogHeader>
         <form
           id={formId}
@@ -145,8 +145,8 @@ const TagDialog = ({
         >
           <Stack gap={16}>
             <Field
-              label="Slug"
-              description={tag ? undefined : "Lowercase letters, numbers, and hyphens."}
+              label="标识"
+              description={tag ? undefined : "小写字母、数字和连字符。"}
               error={issues?.slug?.[0]}
             >
               <Input
@@ -159,7 +159,7 @@ const TagDialog = ({
               />
             </Field>
             {tag && (
-              <Field label="Color" optional error={issues?.color?.[0]}>
+              <Field label="颜色" optional error={issues?.color?.[0]}>
                 <Input
                   mono
                   autoComplete="off"
@@ -176,10 +176,10 @@ const TagDialog = ({
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DialogClose>
           <Button type="submit" form={formId} loading={pending}>
-            {tag ? "Save" : "Create tag"}
+            {tag ? "保存" : "创建标签"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -221,7 +221,7 @@ export const TagsSettings = () => {
   const columns: DataTableColumn<WsTag>[] = [
     {
       id: "slug",
-      header: "Tag",
+      header: "标签",
       primary: true,
       grow: true,
       sortable: true,
@@ -236,7 +236,7 @@ export const TagsSettings = () => {
     },
     {
       id: "color",
-      header: "Color",
+      header: "颜色",
       width: 160,
       render: (tag) =>
         tag.color && HEX_COLOR.test(tag.color) ? (
@@ -245,7 +245,7 @@ export const TagsSettings = () => {
             <Meta>{tag.color.toLowerCase()}</Meta>
           </Inline>
         ) : (
-          <Muted>None</Muted>
+          <Muted>无</Muted>
         )
     }
   ];
@@ -259,7 +259,7 @@ export const TagsSettings = () => {
           onSelect={() => openEdit(tag)}
         >
           <Icon name="pencil" />
-          Edit tag
+          编辑标签
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -269,7 +269,7 @@ export const TagsSettings = () => {
           onSelect={() => setDeleting(tag)}
         >
           <Icon name="trash" />
-          Delete tag
+          删除标签
         </DropdownMenuItem>
       </>
     )
@@ -284,14 +284,14 @@ export const TagsSettings = () => {
     <>
       <Card
         variant="framed"
-        title="Tags"
+        title="标签"
         action={
           <Inline gap={8} wrap={false}>
             {canRead && rows.length > 0 && (
               <ListToolbar
                 search={list.search}
                 onSearch={list.setSearch}
-                placeholder="Search tags"
+                placeholder="搜索标签"
               />
             )}
             <Button
@@ -300,7 +300,7 @@ export const TagsSettings = () => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => setDialog({ open: true, key: Date.now() })}
             >
-              Create tag
+              创建标签
             </Button>
           </Inline>
         }
@@ -313,7 +313,7 @@ export const TagsSettings = () => {
         {(loading || canRead) &&
           (hasRows ? (
             <DataTable
-              label="Tags"
+              label="标签"
               rows={list.pageRows}
               columns={columns}
               loading={loading}
@@ -330,8 +330,8 @@ export const TagsSettings = () => {
               <EmptyState
                 size="sm"
                 icon="tag"
-                title="No tags"
-                description="Tags group secrets across environments."
+                title="无标签"
+                description="标签用于跨环境对密钥进行分组。"
               />
             )
           ))}
@@ -347,15 +347,15 @@ export const TagsSettings = () => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && !deletePending && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete" pending={deletePending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={deletePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {deleting?.slug}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {deleting?.slug}?</AlertDialogTitle>
             <AlertDialogDescription>
-              The tag is removed from every secret that has it. This can&apos;t be undone.
+              该标签将从所有包含它的密钥中移除。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -372,7 +372,7 @@ export const TagsSettings = () => {
                 setDeleting(undefined);
               }}
             >
-              Delete tag
+              删除标签
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

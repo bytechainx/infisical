@@ -12,13 +12,13 @@ export const CamundaSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Secret Scope</DetailLabel>
+        <DetailLabel>密钥作用域</DetailLabel>
         <DetailValue>{scope}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Cluster</DetailLabel>
+        <DetailLabel>集群</DetailLabel>
         <DetailValue>
-          {clusterName} (id:{clusterUUID})
+          {clusterName} （ID：{clusterUUID})
         </DetailValue>
       </Detail>
     </>

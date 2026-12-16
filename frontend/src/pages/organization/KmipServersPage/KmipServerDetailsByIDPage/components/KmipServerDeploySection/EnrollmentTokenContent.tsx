@@ -49,11 +49,10 @@ export const EnrollmentTokenContent = ({ kmipServerName, enrollmentToken, expire
           label={labelWithExpiry("Install service")}
           isCopyable={!isExpired}
         />
-        <CodeBlock value={KMIP_START_SERVICE_COMMAND} label="Start service" />
+        <CodeBlock value={KMIP_START_SERVICE_COMMAND} label="启动服务" />
       </TabsContent>
       <p className="text-xs text-muted">
-        The enrollment token can be used once. The certificate config (hostnames or IPs, TTL, key
-        algorithm) is read from this server&apos;s settings.
+        注册令牌仅可使用一次。证书配置（主机名或 IP、TTL、密钥算法）将从此服务器的设置中读取。
       </p>
     </div>
   );

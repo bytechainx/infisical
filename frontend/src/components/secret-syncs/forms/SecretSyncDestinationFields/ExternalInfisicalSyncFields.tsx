@@ -89,14 +89,13 @@ export const ExternalInfisicalSyncFields = () => {
               id="secret-sync-external-infisical-project-id-label"
               htmlFor="secret-sync-external-infisical-project-id"
             >
-              Project
+              项目
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  The project on the remote Infisical instance to sync secrets to. Ensure the
-                  machine identity used by this connection has access to the project.
+                  远程 Infisical 实例上用于同步密钥的目标项目。请确保此连接使用的机器身份拥有该项目的访问权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -118,7 +117,7 @@ export const ExternalInfisicalSyncFields = () => {
                   setValue("destinationConfig.secretPath", "/");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id, option.slug]}
@@ -138,12 +137,12 @@ export const ExternalInfisicalSyncFields = () => {
               id="secret-sync-external-infisical-environment-label"
               htmlFor="secret-sync-external-infisical-environment"
             >
-              Environment
+              环境
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
-                <TooltipContent>The environment on the remote Infisical instance.</TooltipContent>
+                <TooltipContent>远程 Infisical 实例上的环境。</TooltipContent>
               </Tooltip>
             </FieldLabel>
             <FieldContent>
@@ -163,7 +162,7 @@ export const ExternalInfisicalSyncFields = () => {
                   setValue("destinationConfig.secretPath", "/");
                 }}
                 options={environments}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.slug}
                 getOptionKeywords={(option) => [option.slug]}
@@ -181,13 +180,13 @@ export const ExternalInfisicalSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Secret path
+              密钥路径
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  The folder path on the remote Infisical instance to sync secrets to.
+                  远程 Infisical 实例上用于同步密钥的目标文件夹路径。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

@@ -110,7 +110,7 @@ const ProductNoticeDialog = ({
               <ProductIcon product={product} size={24} />
             </span>
           )}
-          <DialogTitle>Upgrade {productName}</DialogTitle>
+          <DialogTitle>升级 {productName}</DialogTitle>
         </div>
       </DialogHeader>
       {children}
@@ -313,17 +313,16 @@ const ProductUpgradeGate = ({
         footer={
           <>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Close
+              关闭
             </Button>
             <Button variant="primary" onClick={openRootBilling}>
-              Continue to root billing
+              继续前往根账单
             </Button>
           </>
         }
       >
-        <Alert tone="info" title="Root organization billing">
-          Sub-organizations share the root organization&apos;s subscription. Continue to root
-          billing to start the trial or update the subscription.
+        <Alert tone="info" title="根组织账单">
+          子组织共享根组织的订阅。请前往根组织账单开启试用或更新订阅。
         </Alert>
       </ProductNoticeDialog>
     );
@@ -337,12 +336,12 @@ const ProductUpgradeGate = ({
         onOpenChange={onOpenChange}
         footer={
           <Button variant="primary" onClick={() => onOpenChange(false)}>
-            Close
+            关闭
           </Button>
         }
       >
-        <Alert tone="info" title="Billing access required">
-          Ask an organization member with billing access to review plans or update the subscription.
+        <Alert tone="info" title="需要账单访问权限">
+          请联系拥有账单权限的组织成员查看方案或更新订阅。
         </Alert>
       </ProductNoticeDialog>
     );
@@ -402,12 +401,12 @@ const ProductUpgradeGate = ({
         footer={
           <>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Close
+              关闭
             </Button>
             {isSelfHosted ? (
               <>
                 <Button variant="ghost" onClick={retry}>
-                  Retry
+                  重试
                 </Button>
                 <Button variant="primary" asChild>
                   <a
@@ -416,24 +415,24 @@ const ProductUpgradeGate = ({
                     rel="noopener noreferrer"
                     onClick={trackUpgradeClick}
                   >
-                    Contact sales
+                    联系销售
                     <Icon name="external" />
                   </a>
                 </Button>
               </>
             ) : (
               <Button variant="primary" onClick={retry}>
-                Try again
+                重试
               </Button>
             )}
           </>
         }
       >
-        <Alert tone="bad" title="Plan details unavailable">
-          Plan details could not be loaded.{" "}
+        <Alert tone="bad" title="套餐详情不可用">
+          无法加载套餐详情。{" "}
           {isSelfHosted
             ? licenseCopy.detail
-            : "Try again, or contact Infisical if the problem continues."}
+            : "请重试，如果问题持续存在，请联系 Infisical。"}
         </Alert>
       </ProductNoticeDialog>
     );
@@ -456,7 +455,7 @@ const ProductUpgradeGate = ({
         footer={
           <>
             <Button variant="outline" onClick={() => dismissBillingReturn(false)}>
-              Close
+              关闭
             </Button>
             <Button
               variant="primary"
@@ -466,14 +465,13 @@ const ProductUpgradeGate = ({
                 catalog.refetch();
               }}
             >
-              Refresh status
+              刷新状态
             </Button>
           </>
         }
       >
-        <Alert tone="info" title="Check billing status">
-          Your billing return has not confirmed access to {productName} yet. Refresh to check again,
-          or close this dialog and return later.
+        <Alert tone="info" title="检查账单状态">
+          您的账单回调尚未确认以下权限： {productName} 。请刷新重试，或关闭此对话框并稍后返回查看。
         </Alert>
       </ProductNoticeDialog>
     );
@@ -499,7 +497,7 @@ const ProductUpgradeGate = ({
         footer={
           <>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Close
+              关闭
             </Button>
             <Button
               variant="primary"
@@ -512,18 +510,18 @@ const ProductUpgradeGate = ({
                   : openRootBilling
               }
             >
-              {honeyTokenQuota ? "Contact sales" : "View billing options"}
+              {honeyTokenQuota ? "联系销售" : "查看账单选项"}
             </Button>
           </>
         }
       >
         <Alert
           tone={honeyTokenQuota ? "info" : "bad"}
-          title={honeyTokenQuota ? "Plan limit reached" : "Plan unavailable"}
+          title={honeyTokenQuota ? "已达方案上限" : "套餐不可用"}
         >
           {honeyTokenQuota
-            ? `${intent.quotaNotice} Contact our team to discuss a higher honey token allowance.`
-            : "This plan is not available for your organization."}
+            ? `${intent.quotaNotice} 请联系我们的团队以协商更高的蜜罐令牌限额。`
+            : "此套餐对您的组织不可用。"}
         </Alert>
       </ProductNoticeDialog>
     );
@@ -594,7 +592,7 @@ const ProductUpgradeGate = ({
           window.location.assign(result.cardSetupUrl);
           return;
         }
-        toast({ tone: "bad", title: "Failed to open secure card setup. Please try again." });
+        toast({ tone: "bad", title: "打开安全支付卡设置失败。请重试。" });
         return;
       }
 
@@ -606,7 +604,7 @@ const ProductUpgradeGate = ({
 
   let productUpgradeAction = (
     <Button variant="accent" className="w-full" onClick={openRootBilling}>
-      View billing options
+      查看账单选项
     </Button>
   );
   if (requiredPlan && !planMeetsRequirement) {
@@ -616,7 +614,7 @@ const ProductUpgradeGate = ({
         className="w-full"
         disabledReason="The selected plan doesn't include this feature"
       >
-        Select {requiredPlan?.name ?? intent.planKey} or higher
+        选择 {requiredPlan?.name ?? intent.planKey} 或更高
       </Button>
     );
   } else if (requiredPlan && canManageBilling && (plan.salesLed || !selfServe)) {
@@ -629,7 +627,7 @@ const ProductUpgradeGate = ({
           window.open(CONTACT_SALES_URL, "_blank", "noopener,noreferrer");
         }}
       >
-        Contact sales
+        联系销售
       </Button>
     );
   } else if (requiredPlan && canManageBilling && checkoutFrozen) {
@@ -639,7 +637,7 @@ const ProductUpgradeGate = ({
         className="w-full"
         disabledReason="Purchases and plan changes are paused right now"
       >
-        Billing changes paused
+        账单变更已暂停
       </Button>
     );
   } else if (trialAvailable) {
@@ -650,7 +648,7 @@ const ProductUpgradeGate = ({
         loading={startTrial.isPending}
         onClick={handleStartTrial}
       >
-        Start free {plan.name} trial
+        免费开始 {plan.name} 试用
       </Button>
     );
   }
@@ -674,22 +672,20 @@ const ProductUpgradeGate = ({
   let notice: ReactNode;
   if (!requiredPlan) {
     notice = (
-      <Alert tone="info" title="Required plan unavailable">
-        This feature&apos;s required plan is unavailable. Review available options in billing.
+      <Alert tone="info" title="所需套餐不可用">
+        此功能所需的套餐不可用。请在账单中查看可用选项。
       </Alert>
     );
   } else if (!canManageBilling) {
     notice = (
-      <Alert tone="info" title="Billing management required">
-        You can compare plans. Ask a member with billing management permission to start a trial or
-        update the subscription.
+      <Alert tone="info" title="需要账单管理权限">
+        您可以对比套餐方案。请联系拥有账单管理权限的成员开启试用或更新订阅。
       </Alert>
     );
   } else if (checkoutFrozen && selfServe && !plan.salesLed) {
     notice = (
-      <Alert tone="warn" title="Plan changes temporarily unavailable">
-        Purchases and plan changes are unavailable right now. Your current subscription is
-        unaffected; please check back shortly.
+      <Alert tone="warn" title="套餐变更暂不可用">
+        当前暂不支持购买和方案变更。您当前的订阅不受影响，请稍后再试。
       </Alert>
     );
   } else if (overview.data.mode === "managed") {
@@ -700,14 +696,14 @@ const ProductUpgradeGate = ({
     );
   } else if (!selfServe) {
     notice = (
-      <Alert tone="info" title="Managed subscription">
-        Contact your Infisical account manager to update this subscription.
+      <Alert tone="info" title="托管订阅">
+        请联系您的 Infisical 客户经理以更新此订阅。
       </Alert>
     );
   } else if (showUsedTrialNotice) {
     notice = (
-      <Alert tone="info" title="Trial already used">
-        Free trial for {product.name} has already been used.
+      <Alert tone="info" title="试用已使用">
+        免费试用 {product.name} 已被使用。
       </Alert>
     );
   }
@@ -730,7 +726,7 @@ const ProductUpgradeGate = ({
         (intent.quotaNotice || notice) && (
           <div className="flex flex-col gap-3">
             {intent.quotaNotice && (
-              <Alert tone="info" title="Plan limit reached">
+              <Alert tone="info" title="已达方案上限">
                 {intent.quotaNotice}
               </Alert>
             )}
@@ -742,8 +738,8 @@ const ProductUpgradeGate = ({
         <>
           {plan.tier === product.baselinePlan?.tier && (
             <div className="flex items-center justify-between gap-3">
-              <SmallText muted>Current plan</SmallText>
-              <SmallText>Free</SmallText>
+              <SmallText muted>当前套餐</SmallText>
+              <SmallText>免费</SmallText>
             </div>
           )}
           {!plan.salesLed &&
@@ -764,7 +760,7 @@ const ProductUpgradeGate = ({
                 {hasPeriodOption && (
                   <div className="flex items-center gap-2">
                     <Switch
-                      label="Annual billing"
+                      label="按年计费"
                       checked={visibleCadence === "annual"}
                       disabled={startTrial.isPending}
                       onChange={(checked) => setCadence(checked ? "annual" : "monthly")}

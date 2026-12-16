@@ -31,7 +31,7 @@ export const WebhookHeadersField = ({ index }: Props) => {
   return (
     <Field>
       <FieldLabel>
-        Custom headers <span className="text-muted">(optional)</span>
+        自定义请求头 <span className="text-muted">（可选）</span>
       </FieldLabel>
       <FieldContent>
         <div className="flex flex-col gap-2">
@@ -39,7 +39,7 @@ export const WebhookHeadersField = ({ index }: Props) => {
             <div key={field.id} className="flex items-start gap-2">
               <Field className="w-2/5">
                 <Input
-                  aria-label="Header name"
+                  aria-label="请求头名称"
                   placeholder="X-Env"
                   isError={Boolean(headerErrors?.[i]?.key)}
                   {...register(`${channelPath}.headers.${i}.key`)}
@@ -48,14 +48,14 @@ export const WebhookHeadersField = ({ index }: Props) => {
               </Field>
               <Field className="min-w-0 flex-1">
                 <Input
-                  aria-label="Header value"
-                  placeholder="Production"
+                  aria-label="请求头值"
+                  placeholder="生产"
                   isError={Boolean(headerErrors?.[i]?.value)}
                   {...register(`${channelPath}.headers.${i}.value`)}
                 />
                 <FieldError errors={[headerErrors?.[i]?.value]} />
               </Field>
-              <IconButton aria-label="Remove header" variant="outline" onClick={() => remove(i)}>
+              <IconButton aria-label="移除请求头" variant="outline" onClick={() => remove(i)}>
                 <TrashIcon className="size-4" />
               </IconButton>
             </div>
@@ -68,7 +68,7 @@ export const WebhookHeadersField = ({ index }: Props) => {
             onClick={() => append({ key: "", value: "" })}
           >
             <PlusIcon className="size-3.5" />
-            Add Header
+            添加请求头
           </Button>
         </div>
       </FieldContent>

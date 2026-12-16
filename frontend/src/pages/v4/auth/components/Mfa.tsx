@@ -146,7 +146,7 @@ export const Mfa = ({
       await onSessionExpired();
       return;
     }
-    toast.info("Your verification session expired. Try again to get a new code.");
+    toast.info("您的验证会话已过期。请重试以获取新验证码。");
     closeMfa?.();
   };
 
@@ -174,7 +174,7 @@ export const Mfa = ({
         .map((requiredMethod) => MFA_METHOD_LABELS[requiredMethod].toLowerCase())
         .join(" or ");
       toast.info(
-        `Set up your ${requiredLabels} in Personal Settings. Your organization requires it to sign in.`
+        `请在个人设置中配置您的 ${requiredLabels}。您的组织要求使用它进行登录。`
       );
     }
   };
@@ -195,7 +195,7 @@ export const Mfa = ({
         return;
       } catch {
         toast.error(
-          "Your identity was verified, but two-factor setup couldn't be completed. You can set up recovery codes later from your account security settings.",
+          "您的身份已验证，但双因素认证设置未能完成。您可以稍后在账户安全设置中配置恢复代码。",
           { duration: Infinity }
         );
       }
@@ -379,7 +379,7 @@ export const Mfa = ({
     title = "Check your email";
     description = (
       <>
-        Enter the code we sent to <span className={styles.recipient}>{email}</span>
+        请输入我们发送至以下地址的验证码： <span className={styles.recipient}>{email}</span>
       </>
     );
   } else if (activeMethod === MfaMethod.TOTP) {
@@ -409,7 +409,7 @@ export const Mfa = ({
         iconRight={showMoreOptions ? ChevronUpIcon : ChevronDownIcon}
         onClick={() => setShowMoreOptions(!showMoreOptions)}
       >
-        More options
+        更多选项
       </Button>
       <AnimatedCollapse id="mfa-more-options" open={showMoreOptions}>
         <Stack gap={8}>
@@ -476,8 +476,8 @@ export const Mfa = ({
       {showRecoveryCodeInput && (
         <Text muted>
           {isInfisicalCloud()
-            ? "Lost your recovery codes? Contact support@infisical.com with proof of account ownership to start account recovery."
-            : "Lost your recovery codes? Contact your instance administrator with proof of account ownership to start account recovery."}
+            ? "丢失了恢复代码？请携带账户所有权证明联系 support@infisical.com 以启动账户恢复。"
+            : "丢失了恢复代码？请携带账户所有权证明联系您的实例管理员以启动账户恢复。"}
         </Text>
       )}
     </Stack>
@@ -494,10 +494,10 @@ export const Mfa = ({
           <Button
             type="button"
             variant="link"
-            aria-label={`Sign out ${email}`}
+            aria-label={`退出登录 ${email}`}
             onClick={onChangeAccount}
           >
-            Sign out
+            退出登录
           </Button>
         ) : undefined
       }
@@ -505,8 +505,8 @@ export const Mfa = ({
       {activeMethod === MfaMethod.WEBAUTHN && !showRecoveryCodeInput ? (
         <Stack gap={16}>
           {typeof triesLeft === "number" && (
-            <Alert tone="bad" title="Failed authentication">
-              You have {triesLeft} attempt(s) remaining.
+            <Alert tone="bad" title="认证失败">
+              您拥有 {triesLeft} 次剩余尝试。
             </Alert>
           )}
           <Button
@@ -518,7 +518,7 @@ export const Mfa = ({
             disabledReason={isLockedOut ? "Too many failed attempts" : undefined}
             onClick={handleWebAuthnVerification}
           >
-            Authenticate with passkey
+            使用通行密钥认证
           </Button>
           {recoveryActions}
           {moreOptions}
@@ -526,7 +526,7 @@ export const Mfa = ({
       ) : (
         <CodeForm
           key={showRecoveryCodeInput ? "recovery" : activeMethod}
-          label={showRecoveryCodeInput ? "Recovery code" : "Verification code"}
+          label={showRecoveryCodeInput ? "恢复码" : "验证码"}
           length={expectedCodeLength}
           value={mfaCode}
           onChange={setMfaCode}

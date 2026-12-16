@@ -70,7 +70,7 @@ export const PamApprovalRequestsPage = () => {
   const columns: DataTableColumn<TPamAccessRequest>[] = [
     {
       id: "requester",
-      header: "Requester",
+      header: "请求者",
       primary: true,
       grow: true,
       minWidth: 128,
@@ -86,14 +86,14 @@ export const PamApprovalRequestsPage = () => {
     },
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       grow: true,
       text: (request) => requesterSubtitle(request) ?? "",
       render: (request) => requesterSubtitle(request) ?? "None"
     },
     {
       id: "account",
-      header: "Account",
+      header: "账户",
       width: 180,
       text: (request) => request.accountName ?? "",
       render: (request) => {
@@ -101,44 +101,44 @@ export const PamApprovalRequestsPage = () => {
         return (
           <Inline gap={8} align="center" wrap={false}>
             {meta && <ProviderIcon icon={meta.icon} alt={meta.name} size="sm" />}
-            <span>{request.accountName ?? "Unknown account"}</span>
+            <span>{request.accountName ?? "未知账户"}</span>
           </Inline>
         );
       }
     },
     {
       id: "requesting",
-      header: "Requesting",
+      header: "正在请求",
       width: 112,
       render: (request) =>
         request.accessType === PamAccessType.Credential ? (
-          <Badge tone="warn">Credentials</Badge>
+          <Badge tone="warn">凭据</Badge>
         ) : (
-          <Badge tone="soft">Session</Badge>
+          <Badge tone="soft">会话</Badge>
         )
     },
     {
       id: "folder",
-      header: "Folder",
+      header: "文件夹",
       width: 168,
       text: (request) => request.folderName ?? "",
       render: (request) => request.folderName ?? "None"
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 96,
       render: (request) => formatDuration(request.requestData?.requestData?.duration)
     },
     {
       id: "requested",
-      header: "Requested",
+      header: "已请求",
       width: 168,
       render: (request) => formatRequestDate(request.createdAt)
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 152,
       render: (request) => {
         const status = requestStatus(request);
@@ -156,13 +156,13 @@ export const PamApprovalRequestsPage = () => {
   return (
     <TooltipProvider>
       <Stack gap={24}>
-        <PageTitle title="Approval requests" />
-        <PageHeader title="Approval requests" />
+        <PageTitle title="审批请求" />
+        <PageHeader title="审批请求" />
         <FilterBar
-          label="Approval request filters"
+          label="审批请求筛选器"
           editor="batched"
           fields={[
-            { key: "folder", label: "Folder", type: "multi-select", options: folderOptions }
+            { key: "folder", label: "文件夹", type: "multi-select", options: folderOptions }
           ]}
           value={filters}
           onChange={(next) => {
@@ -172,8 +172,8 @@ export const PamApprovalRequestsPage = () => {
           search={
             <Input
               icon="search"
-              aria-label="Search approval requests"
-              placeholder="Search by requester, account or folder..."
+              aria-label="搜索审批请求"
+              placeholder="按请求者、账户或文件夹搜索..."
               slashShortcut
               value={search}
               onChange={(event) => {
@@ -184,7 +184,7 @@ export const PamApprovalRequestsPage = () => {
           }
         />
         <DataTable
-          label="Approval requests"
+          label="审批请求"
           rows={pageRows}
           columns={columns}
           loading={isPending}
@@ -205,15 +205,15 @@ export const PamApprovalRequestsPage = () => {
                 size="sm"
                 media="bare"
                 icon="inbox"
-                title="No requests found"
-                description="Requests awaiting your approval will appear here."
+                title="未找到请求"
+                description="等待您审批的请求将显示在此处。"
               />
             )
           }
           pagination={
             !isPending && filtered.length > 10 ? (
               <Pagination
-                label="Approval request pages"
+                label="审批请求页面"
                 variant="compact"
                 page={page}
                 total={filtered.length}

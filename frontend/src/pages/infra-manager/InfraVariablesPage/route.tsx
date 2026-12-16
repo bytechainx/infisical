@@ -7,6 +7,6 @@ export const Route = createFileRoute(
 )({
   component: InfraVariablesPage,
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Variables" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "变量" }] };
   }
 });

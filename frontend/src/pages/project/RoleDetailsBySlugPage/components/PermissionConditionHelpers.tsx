@@ -27,8 +27,8 @@ export const renderOperatorSelectItems = (type: string, subject?: string) => {
     case "secretTags":
       return (
         <>
-          <SelectItem value={PermissionConditionOperators.$IN}>Contains</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$ALL}>Contains All</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$IN}>包含</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$ALL}>包含全部</SelectItem>
         </>
       );
     case "metadataKey":
@@ -36,16 +36,16 @@ export const renderOperatorSelectItems = (type: string, subject?: string) => {
       if (subject === ProjectPermissionSub.Certificates) {
         return (
           <>
-            <SelectItem value={PermissionConditionOperators.$EQ}>Equal</SelectItem>
-            <SelectItem value={PermissionConditionOperators.$IN}>In</SelectItem>
+            <SelectItem value={PermissionConditionOperators.$EQ}>等于</SelectItem>
+            <SelectItem value={PermissionConditionOperators.$IN}>在</SelectItem>
           </>
         );
       }
       return (
         <>
-          <SelectItem value={PermissionConditionOperators.$EQ}>Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$NEQ}>Not Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$IN}>In</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$EQ}>等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$NEQ}>不等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$IN}>在</SelectItem>
         </>
       );
     case "identityId":
@@ -53,9 +53,9 @@ export const renderOperatorSelectItems = (type: string, subject?: string) => {
     case "role":
       return (
         <>
-          <SelectItem value={PermissionConditionOperators.$EQ}>Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$NEQ}>Not Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$IN}>In</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$EQ}>等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$NEQ}>不等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$IN}>在</SelectItem>
         </>
       );
     case "hostname":
@@ -63,27 +63,27 @@ export const renderOperatorSelectItems = (type: string, subject?: string) => {
     case "resourceType":
       return (
         <>
-          <SelectItem value={PermissionConditionOperators.$EQ}>Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$NEQ}>Not Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$GLOB}>Glob Match</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$IN}>In</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$EQ}>等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$NEQ}>不等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$GLOB}>Glob 匹配</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$IN}>在</SelectItem>
         </>
       );
     case "eventType":
       return (
         <>
-          <SelectItem value={PermissionConditionOperators.$EQ}>Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$NEQ}>Not Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$IN}>In</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$EQ}>等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$NEQ}>不等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$IN}>在</SelectItem>
         </>
       );
     default:
       return (
         <>
-          <SelectItem value={PermissionConditionOperators.$EQ}>Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$NEQ}>Not Equal</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$GLOB}>Glob Match</SelectItem>
-          <SelectItem value={PermissionConditionOperators.$IN}>In</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$EQ}>等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$NEQ}>不等于</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$GLOB}>Glob 匹配</SelectItem>
+          <SelectItem value={PermissionConditionOperators.$IN}>在</SelectItem>
         </>
       );
   }

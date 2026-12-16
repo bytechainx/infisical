@@ -94,17 +94,17 @@ const AddGroupDialog = ({
       }}
     >
       <Stack gap={16}>
-        <Field label="Group">
+        <Field label="组">
           <Combobox
-            label="Group"
-            placeholder="Select group..."
+            label="组"
+            placeholder="选择用户组..."
             noMatchText="No groups match your search"
             options={available.map((group) => ({ value: group.id, label: group.name }))}
             value={groupId}
             onChange={setGroupId}
           />
         </Field>
-        <Field label="Product role">
+        <Field label="产品角色">
           <ProductRoleField id="pam-add-group-role" value={role} onChange={setRole} />
         </Field>
       </Stack>
@@ -113,7 +113,7 @@ const AddGroupDialog = ({
   let footer = (
     <>
       <Button variant="ghost" onClick={close}>
-        Cancel
+        取消
       </Button>
       <Button
         variant="accent"
@@ -122,17 +122,16 @@ const AddGroupDialog = ({
         loading={pending}
         disabledReason={groupId ? undefined : "Select a group first"}
       >
-        Add group
+        添加组
       </Button>
     </>
   );
   if (loading) {
-    body = <Skeleton width="100%" height={32} role="status" aria-label="Loading groups" />;
+    body = <Skeleton width="100%" height={32} role="status" aria-label="正在加载用户组" />;
   } else if (!available.length) {
     body = (
       <Muted>
-        All organization groups have already been added. Create a new group at the organization
-        level first.
+        所有组织用户组均已添加。请先在组织级别创建新的用户组。
       </Muted>
     );
     footer = (
@@ -143,7 +142,7 @@ const AddGroupDialog = ({
           go(accessLinks.org(orgId, OrgAccessControlTabSections.Groups));
         }}
       >
-        Go to organization groups
+        前往组织用户组
         <Icon icon={ArrowRightIcon} />
       </Button>
     );
@@ -153,7 +152,7 @@ const AddGroupDialog = ({
     <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Add group</DialogTitle>
+          <DialogTitle>添加组</DialogTitle>
         </DialogHeader>
         {body}
         <DialogFooter>{footer}</DialogFooter>
@@ -195,19 +194,19 @@ export const PamGroupsTab = () => {
   const columns: DataTableColumn<TGroupMembership>[] = [
     {
       id: "name",
-      header: "Group",
+      header: "组",
       sortable: true,
       grow: true,
       render: (row) => <span title={row.group.name}>{row.group.name}</span>
     },
     {
       id: "role",
-      header: "Product role",
+      header: "产品角色",
       render: (row) => <RoleBadges roles={row.roles} />
     },
     {
       id: "added",
-      header: "Added on",
+      header: "添加于",
       sortable: true,
       render: (row) => <span>{formatDate(row.createdAt)}</span>
     }
@@ -221,7 +220,7 @@ export const PamGroupsTab = () => {
           onSelect={() => setEditing(row)}
         >
           <Icon name="pencil" />
-          Edit product role
+          编辑产品角色
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -230,7 +229,7 @@ export const PamGroupsTab = () => {
           onSelect={() => setRemoving(row)}
         >
           <Icon icon={UserRoundXIcon} />
-          Remove group
+          移除用户组
         </DropdownMenuItem>
       </>
     )
@@ -251,7 +250,7 @@ export const PamGroupsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Group filters"
+        label="用户组筛选条件"
         editor="batched"
         fields={[]}
         value={[]}
@@ -259,8 +258,8 @@ export const PamGroupsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search groups..."
-            placeholder="Search groups..."
+            aria-label="搜索组..."
+            placeholder="搜索组..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -273,12 +272,12 @@ export const PamGroupsTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            Add group
+            添加组
           </Button>
         }
       />
       <DataTable
-        label="Groups"
+        label="组"
         rows={list.pageRows}
         columns={columns}
         rowActions={rowActions}
@@ -290,12 +289,12 @@ export const PamGroupsTab = () => {
         onSortChange={list.setSort}
         empty={
           (Boolean(groups.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load groups" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载用户组" />
           )) ||
           (list.search.trim() ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="user" title="No groups found" />
+            <EmptyState size="sm" icon="user" title="未找到用户组" />
           ))
         }
         pagination={groups.isPending ? undefined : list.pagination}
@@ -316,10 +315,10 @@ export const PamGroupsTab = () => {
       <ProductRemoveDialog
         open={Boolean(removing)}
         onOpenChange={(next) => !next && setRemoving(undefined)}
-        title={`Remove ${removing?.group.name ?? "group"}?`}
-        description="Members lose access granted through this group."
-        confirmText="remove"
-        actionLabel="Remove group"
+        title={`移除 ${removing?.group.name ?? "group"}？`}
+        description="成员将失去通过此用户组授予的访问权限。"
+        confirmText="移除"
+        actionLabel="移除用户组"
         onConfirm={remove}
       />
     </Stack>

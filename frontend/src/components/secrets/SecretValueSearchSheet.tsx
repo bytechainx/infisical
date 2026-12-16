@@ -66,7 +66,7 @@ const SearchContent = ({ orgId, onClose }: { orgId: string; onClose: () => void 
         <SecretValueTrackingPrompt
           tracking={tracking}
           featureName="secret value search"
-          description="Enable secret value search to locate every project, environment and path where a value is used."
+          description="启用密钥值搜索，以查找使用该值的每个项目、环境和路径。"
         />
       </div>
     );
@@ -93,10 +93,9 @@ const SearchContent = ({ orgId, onClose }: { orgId: string; onClose: () => void 
       return (
         <Empty variant="unstyled">
           <EmptyHeader>
-            <EmptyTitle>Paste a secret value, then press Enter to search.</EmptyTitle>
+            <EmptyTitle>粘贴密钥值，然后按 Enter 键搜索。</EmptyTitle>
             <EmptyDescription>
-              Results cover every project in the organization, including ones you are not a member
-              of.
+              结果涵盖组织中的所有项目，包括您不是其成员的项目。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -107,8 +106,8 @@ const SearchContent = ({ orgId, onClose }: { orgId: string; onClose: () => void 
       return (
         <Empty variant="unstyled">
           <EmptyHeader>
-            <EmptyTitle>No secret in the organization holds this value</EmptyTitle>
-            <EmptyDescription>Personal overrides are not searched.</EmptyDescription>
+            <EmptyTitle>组织内没有密钥包含此值</EmptyTitle>
+            <EmptyDescription>不会搜索个人覆盖值。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       );
@@ -118,17 +117,17 @@ const SearchContent = ({ orgId, onClose }: { orgId: string; onClose: () => void 
       <div className="flex min-h-0 flex-1 flex-col gap-2">
         <p className="text-sm text-muted">
           {matches.length >= SEARCH_RESULT_LIMIT
-            ? `Showing the first ${SEARCH_RESULT_LIMIT} matches`
-            : `${matches.length} ${matches.length === 1 ? "secret holds" : "secrets hold"} this value`}
+            ? `当前显示前 ${SEARCH_RESULT_LIMIT} 个匹配项`
+            : `${matches.length} ${matches.length === 1 ? "secret holds" : "secrets hold"} 此值`}
         </p>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[24%]">Project</TableHead>
-                <TableHead className="w-[28%]">Secret Key</TableHead>
-                <TableHead className="w-[18%]">Environment</TableHead>
-                <TableHead>Path</TableHead>
+                <TableHead className="w-[24%]">项目</TableHead>
+                <TableHead className="w-[28%]">密钥</TableHead>
+                <TableHead className="w-[18%]">环境</TableHead>
+                <TableHead>路径</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -194,7 +193,7 @@ const SearchContent = ({ orgId, onClose }: { orgId: string; onClose: () => void 
             maskEachCharacter
             isVisible={isRevealed}
             containerClassName="flex-1"
-            placeholder="Paste the full secret value..."
+            placeholder="粘贴完整密钥值..."
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => {
@@ -208,14 +207,14 @@ const SearchContent = ({ orgId, onClose }: { orgId: string; onClose: () => void 
           <IconButton
             type="button"
             variant="outline"
-            aria-label={isRevealed ? "Hide value" : "Show value"}
+            aria-label={isRevealed ? "隐藏值" : "显示值"}
             onClick={() => setIsRevealed((prev) => !prev)}
           >
             {isRevealed ? <EyeOffIcon /> : <EyeIcon />}
           </IconButton>
         </div>
         <Button type="submit" variant="org" isDisabled={!value} isPending={isSearchSlow}>
-          Search
+          搜索
         </Button>
       </form>
       {renderResults()}
@@ -227,11 +226,9 @@ export const SecretValueSearchSheet = ({ orgId, isOpen, onOpenChange }: Props) =
   <Sheet open={isOpen} onOpenChange={onOpenChange}>
     <SheetContent size="workspace" className="flex flex-col overflow-hidden">
       <SheetHeader>
-        <SheetTitle>Locate Secrets by Value</SheetTitle>
+        <SheetTitle>按值查找密钥</SheetTitle>
         <SheetDescription>
-          Locate every project, environment and path where a secret value is used. Only the full
-          value matches, exactly as stored: partial values and values differing in whitespace are
-          not found.
+          定位使用某个密钥值的所有项目、环境和路径。仅精确匹配完整存储值：部分匹配或空白字符不同的值不会被查到。
         </SheetDescription>
       </SheetHeader>
       {/* Mounted only while open, so the value and results are dropped the moment it closes. */}

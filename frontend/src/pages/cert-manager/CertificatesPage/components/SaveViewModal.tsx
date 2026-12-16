@@ -52,7 +52,7 @@ export const SaveViewModal = ({
       applicationId
     });
     createNotification({
-      text: `View "${name}" saved successfully`,
+      text: `已成功保存视图“${name}”`,
       type: "success"
     });
     setName("");
@@ -76,7 +76,7 @@ export const SaveViewModal = ({
     >
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Save View As</DialogTitle>
+          <DialogTitle>将视图另存为</DialogTitle>
         </DialogHeader>
         <form
           onSubmit={(e) => {
@@ -87,21 +87,21 @@ export const SaveViewModal = ({
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Enter view name"
+            placeholder="输入视图名称"
             autoFocus
             className="mt-2"
           />
           {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
           <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-foreground">
             <Toggle variant="project" checked={isShared} onCheckedChange={setIsShared} />
-            Share with team
+            与团队共享
           </label>
           <DialogFooter className="mt-6">
             <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost">取消</Button>
             </DialogClose>
             <Button type="submit" variant="project" isPending={isPending} isDisabled={!name.trim()}>
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>

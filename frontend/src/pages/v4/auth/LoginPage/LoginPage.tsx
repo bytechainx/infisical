@@ -33,8 +33,8 @@ import { useAuthPreview } from "../preview";
 import styles from "../auth.module.css";
 
 const loginFormSchema = z.object({
-  email: z.string().email("Please enter a valid email").min(1, "Email is required"),
-  password: z.string().min(1, "Password is required")
+  email: z.string().email("请输入有效的电子邮件地址").min(1, "邮箱为必填项"),
+  password: z.string().min(1, "密码为必填项")
 });
 
 type LoginFormData = z.infer<typeof loginFormSchema>;
@@ -49,9 +49,9 @@ type LoginOption = {
 };
 
 const SOCIAL_METHODS: { method: SocialLoginMethod; label: string }[] = [
-  { method: LoginMethod.GOOGLE, label: "Continue with Google" },
-  { method: LoginMethod.GITHUB, label: "Continue with GitHub" },
-  { method: LoginMethod.GITLAB, label: "Continue with GitLab" }
+  { method: LoginMethod.GOOGLE, label: "使用 Google 继续" },
+  { method: LoginMethod.GITHUB, label: "使用 GitHub 继续" },
+  { method: LoginMethod.GITLAB, label: "使用 GitLab 继续" }
 ];
 
 const LOGIN_ERROR = "Login unsuccessful. Double-check your credentials and try again.";
@@ -184,7 +184,7 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
           <ProviderButton
             key={method}
             provider={method}
-            label={`Continue with ${method.toUpperCase()}`}
+            label={`使用 ${method.toUpperCase()} 继续`}
             ariaLabel={`Continue with ${method.toUpperCase()}`}
             badge={isLastUsed ? "Last used" : undefined}
             onClick={() => handleOrganizationLogin(method)}
@@ -201,7 +201,7 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
     setLoginError(true);
     toast.error(
       callbackPort
-        ? "CLI login unsuccessful. Double-check your credentials and try again."
+        ? "CLI 登录失败。请仔细核对您的凭据后重试。"
         : LOGIN_ERROR
     );
   };
@@ -247,10 +247,10 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
   if (isEnforced) {
     const method = config.defaultAuthOrgAuthMethod === "oidc" ? LoginMethod.OIDC : LoginMethod.SAML;
     return (
-      <AuthPage pageTitle="Login" title="Log in to Infisical" titleAction={<RegionSelect />}>
+      <AuthPage pageTitle="Login" title="登录 Infisical" titleAction={<RegionSelect />}>
         <ProviderButton
           provider={method}
-          label={`Continue with ${method.toUpperCase()}`}
+          label={`使用 ${method.toUpperCase()} 继续`}
           ariaLabel={`Continue with ${method.toUpperCase()}`}
           onClick={() => handleOrganizationLogin(method)}
         />
@@ -278,7 +278,7 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
               aria-expanded={false}
               onClick={() => setAreMoreOptionsVisible(true)}
             >
-              + {otherOptions.length} more {otherOptions.length === 1 ? "option" : "options"}
+              + {otherOptions.length} 更多 {otherOptions.length === 1 ? "选项" : "选项"}
             </Button>
           )}
           <AnimatedCollapse open={areMoreOptionsVisible}>
@@ -303,7 +303,7 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
             aria-expanded={false}
             onClick={() => setAreSsoOptionsVisible(true)}
           >
-            View SSO options
+            查看 SSO 选项
           </Button>
         )}
         <AnimatedCollapse open={socialOptions.length === 0 || areSsoOptionsVisible}>
@@ -320,17 +320,17 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
   return (
     <AuthPage
       pageTitle={isAdmin ? "Admin Login" : "Login"}
-      title="Welcome back"
+      title="欢迎回来"
       description={
-        isAdmin ? "Sign in to the Super Admin console" : "Sign in to your Infisical account"
+        isAdmin ? "登录超级管理员控制台" : "登录你的 Infisical 账户"
       }
       titleAction={<RegionSelect />}
       bottom={
         canUseEmail ? (
           <span>
-            Help me{" "}
+            帮助{" "}
             <Link to={v4Path("/account-recovery")} className={styles.link}>
-              recover my account
+              找回账户
             </Link>
           </span>
         ) : undefined
@@ -338,24 +338,24 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
       footer={
         canSignUp ? (
           <span>
-            Don&apos;t have an account?{" "}
+            还没有账户？{" "}
             <Link
               to={v4Path("/signup")}
               search={{ callback_port: callbackPort ? Number(callbackPort) : undefined }}
               className={styles.link}
             >
-              Sign up
+              注册
             </Link>
           </span>
         ) : undefined
       }
     >
       {renderButtonOptions()}
-      {loginOptions.length > 0 && canUseEmail && <div className={styles.divider}>or</div>}
+      {loginOptions.length > 0 && canUseEmail && <div className={styles.divider}>或</div>}
       {canUseEmail && (
         <form onSubmit={handleSubmit(handleEmailLogin)} noValidate>
           <Stack gap={16}>
-            <Field label="Email" error={showDangerState ? errors.email?.message : undefined}>
+            <Field label="邮箱" error={showDangerState ? errors.email?.message : undefined}>
               <Input
                 {...register("email", { onChange: () => setLoginError(false) })}
                 type="email"
@@ -366,7 +366,7 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
               />
             </Field>
             <Field
-              label="Password"
+              label="密码"
               error={
                 loginError
                   ? LOGIN_ERROR
@@ -403,13 +403,13 @@ export const LoginPage = ({ isAdmin }: { isAdmin?: boolean }) => {
               cornerBadge={
                 lastUsedMethod === LoginMethod.EMAIL ? (
                   <Badge tone="accent" size="sm">
-                    Last used
+                    上次使用
                   </Badge>
                 ) : undefined
               }
             >
               <ProviderMark provider="email" />
-              Continue with email
+              使用邮箱继续
             </Button>
           </Stack>
         </form>

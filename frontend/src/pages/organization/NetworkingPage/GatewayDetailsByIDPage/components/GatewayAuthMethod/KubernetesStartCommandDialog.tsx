@@ -69,25 +69,23 @@ helm install infisical-gateway infisical/infisical-gateway \\
   return (
     <div className="min-w-0 space-y-4">
       <TabsContent value="helm" className="mt-0 min-w-0 space-y-3">
-        <CodeBlock value={helmCommand} label="Install chart" />
+        <CodeBlock value={helmCommand} label="安装 Chart" />
         {isDirect && (
           <Alert variant="warning" appearance="borderless">
             <TriangleAlertIcon />
-            <AlertTitle>Check the chart&apos;s image tag before installing</AlertTitle>
+            <AlertTitle>安装前请检查 Chart 的镜像标签</AlertTitle>
             <AlertDescription>
-              <code>gateway.listenAddress</code> needs a CLI image that supports{" "}
-              <code>--listen-address</code>. The chart&apos;s default tag predates the flag, so add{" "}
-              <code>--set image.tag=&lt;version&gt;</code> with a release that includes it.
-              Otherwise the pod crash-loops on <code>unknown flag: --listen-address</code>.
+              <code>gateway.listenAddress</code> 需要一个 CLI 镜像，支持{" "}
+              <code>--listen-address</code>。该 Chart 的默认标签早于此标志引入，因此请添加{" "}
+              <code>--set image.tag=&lt;version&gt;</code> 为包含该功能的版本。否则，Pod 将在以下位置陷入 CrashLoop： <code>unknown flag: --listen-address</code>.
             </AlertDescription>
           </Alert>
         )}
       </TabsContent>
       <TabsContent value="cli" className="mt-0 min-w-0">
-        <CodeBlock value={cliCommand} label="Container command" />
+        <CodeBlock value={cliCommand} label="容器命令" />
         <p className="mt-2 text-xs text-muted">
-          Runs inside the cluster, since it reads the pod&apos;s service account token. The domain
-          must be reachable from the pod, so a loopback address will not work.
+          在集群内部运行，因为它会读取 Pod 的服务账户令牌。该域名必须可从 Pod 访问，因此无法使用环回地址。
         </p>
       </TabsContent>
       {!isDirect && (
@@ -103,7 +101,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
             disabled={isRelaysLoading}
           >
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select relay" />
+              <SelectValue placeholder="选择中继" />
             </SelectTrigger>
             <SelectContent>
               {[AUTO_RELAY_OPTION, ...(relays || [])].map((item) => (
@@ -115,13 +113,13 @@ helm install infisical-gateway infisical/infisical-gateway \\
           </Select>
           {relay.id !== "_auto" && (
             <FieldDescription>
-              * Auto Select chooses a healthy relay and fails over if needed.
+              * 自动选择将选用健康的中继，并在需要时进行故障转移。
             </FieldDescription>
           )}
         </Field>
       )}
       <p className="text-xs text-muted">
-        The gateway must run in a namespace and service account matching the configured allowlists.
+        网关必须在与已配置允许列表匹配的命名空间和服务账户中运行。
       </p>
     </div>
   );

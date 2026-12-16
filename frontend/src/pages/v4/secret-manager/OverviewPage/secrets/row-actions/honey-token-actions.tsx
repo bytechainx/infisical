@@ -81,13 +81,13 @@ type HoneyToken = Extract<Resource, { kind: "honey" }>;
 const EDIT_STEPS = HONEY_TOKEN_STEPS.slice(1);
 const EDIT_STEP_FIELDS = HONEY_TOKEN_STEP_FIELDS.slice(1);
 const CREDENTIAL_FIELDS = [
-  { key: "accessKeyId", label: "Access Key ID" },
-  { key: "secretAccessKey", label: "Secret Access Key" }
+  { key: "accessKeyId", label: "访问密钥 ID" },
+  { key: "secretAccessKey", label: "密钥访问密钥" }
 ] as const;
 const STATUS: Record<HoneyToken["status"], { label: string; tone: BadgeTone }> = {
-  active: { label: "Active", tone: "ok" },
-  triggered: { label: "Triggered", tone: "bad" },
-  revoked: { label: "Revoked", tone: "soft" }
+  active: { label: "启用", tone: "ok" },
+  triggered: { label: "已触发", tone: "bad" },
+  revoked: { label: "已撤销", tone: "soft" }
 };
 
 const isDecoyOf = (token: HoneyToken) => (resource: Resource) =>
@@ -218,7 +218,7 @@ function EditHoneyTokenSheet({
           setStep(next);
         }}
         media={<ProviderLogo image="Amazon Web Services.png" size={32} />}
-        title="Edit AWS honey token"
+        title="编辑 AWS 蜜罐令牌"
         badges={<DocumentationLink href={HONEY_TOKEN_DOCS_URL} subject="honey tokens" />}
         completeLabel="Update honey token"
         onComplete={() => {
@@ -277,23 +277,22 @@ function RevokeHoneyTokenDialog({
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className={styles.wideDialog} confirmText="revoke">
+      <AlertDialogContent className={styles.wideDialog} confirmText="撤销">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Are you sure you want to revoke ${token.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要撤销 ${token.name} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <Alert tone="bad">
               <AlertDescription>
-                Revokes the AWS IAM credentials and removes the decoy secrets from this environment.
-                The record and its events are kept for audit.
+                吊销 AWS IAM 凭证并从此环境中移除诱饵密钥。相关记录及其事件将保留用于审计。
               </AlertDescription>
             </Alert>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Gate reason={block}>
             <AlertDialogAction variant="destructive" disabled={Boolean(block)} onClick={onRevoke}>
-              Revoke
+              撤销
             </AlertDialogAction>
           </Gate>
         </AlertDialogFooter>
@@ -310,20 +309,20 @@ function HoneyTokenEvents({ token }: { token: HoneyToken }) {
         <span className={styles.muted}>
           <Icon icon={ActivityIcon} />
         </span>
-        <p className={styles.sectionTitle}>Events</p>
+        <p className={styles.sectionTitle}>事件</p>
         {events.length > 0 && <Badge tone="outline">{events.length}</Badge>}
       </div>
       {events.length === 0 ? (
-        <EmptyState icon="inbox" title="No events recorded yet" />
+        <EmptyState icon="inbox" title="尚未记录任何事件" />
       ) : (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Timestamp</TableHead>
-              <TableHead>Action</TableHead>
-              <TableHead>Region</TableHead>
-              <TableHead>IP address</TableHead>
-              <TableHead>User agent</TableHead>
+              <TableHead>时间戳</TableHead>
+              <TableHead>操作</TableHead>
+              <TableHead>区域</TableHead>
+              <TableHead>IP 地址</TableHead>
+              <TableHead>用户代理</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -340,14 +339,14 @@ function HoneyTokenEvents({ token }: { token: HoneyToken }) {
                     {event.eventName ? (
                       <Badge tone="outline">{event.eventName}</Badge>
                     ) : (
-                      <span className={styles.muted}>None</span>
+                      <span className={styles.muted}>无</span>
                     )}
                   </TableCell>
                   <TableCell className={styles.nowrap}>
-                    {event.awsRegion ?? <span className={styles.muted}>None</span>}
+                    {event.awsRegion ?? <span className={styles.muted}>无</span>}
                   </TableCell>
                   <TableCell className={styles.mono}>
-                    {event.sourceIp ?? <span className={styles.muted}>None</span>}
+                    {event.sourceIp ?? <span className={styles.muted}>无</span>}
                   </TableCell>
                   <TableCell>
                     {event.userAgent ? (
@@ -355,7 +354,7 @@ function HoneyTokenEvents({ token }: { token: HoneyToken }) {
                         {event.userAgent}
                       </span>
                     ) : (
-                      <span className={styles.muted}>None</span>
+                      <span className={styles.muted}>无</span>
                     )}
                   </TableCell>
                 </TableRow>
@@ -405,7 +404,7 @@ function HoneyTokenDetailsSheet({
                     {STATUS[token.status].label}
                   </Badge>
                 </div>
-                <SmallText muted>{token.description || `${token.provider} Token`}</SmallText>
+                <SmallText muted>{token.description || `${token.provider} 令牌`}</SmallText>
               </div>
             </div>
           </SheetHeader>
@@ -416,7 +415,7 @@ function HoneyTokenDetailsSheet({
                   <Tooltip content={format(created, "MMMM do, yyyy 'at' h:mm a")}>
                     <Badge tone="soft">
                       <Icon name="calendar" />
-                      {`Created ${formatDistanceToNow(created, { addSuffix: true })}`}
+                      {`创建于 ${formatDistanceToNow(created, { addSuffix: true })}`}
                     </Badge>
                   </Tooltip>
                   <Badge tone="soft">
@@ -426,27 +425,25 @@ function HoneyTokenDetailsSheet({
                   </Badge>
                   <Badge tone="soft">
                     <Icon name="honey" />
-                    {`${openEvents} open event${openEvents === 1 ? "" : "s"}`}
+                    {`${openEvents} 个未关闭事件${openEvents === 1 ? "" : "s"}`}
                   </Badge>
                   <Badge tone="soft">
                     <Icon name="clock" />
-                    {`Active for ${formatDistanceToNow(created)}`}
+                    {`已生效 ${formatDistanceToNow(created)}`}
                   </Badge>
                 </div>
                 {isRevoked && (
-                  <Alert tone="info" title="Honey token revoked">
-                    The AWS IAM credentials are revoked and the decoy secrets removed. The record
-                    and its events are kept for audit.
+                  <Alert tone="info" title="蜜罐令牌已吊销">
+                    AWS IAM 凭据已被吊销，且诱饵密钥已移除。该记录及其事件将保留用于审计。
                   </Alert>
                 )}
                 {isTriggered && (
-                  <Alert tone="warn" title="What to do now?">
+                  <Alert tone="warn" title="接下来如何处理？">
                     <p className={styles.paragraph}>
-                      If this is a false alarm, reset the honey token to make it active again.
+                      如果这是误报，请重置蜜罐令牌以使其重新恢复活跃状态。
                     </p>
                     <p className={styles.paragraph}>
-                      If it is suspicious, follow your incident response plan, rotate any real
-                      secrets stored alongside it, then revoke and replace the honey token.
+                      若存在可疑活动，请遵循您的安全事件响应计划，轮换存储在其旁边的任何真实密钥，然后撤销并替换该蜜罐令牌。
                     </p>
                   </Alert>
                 )}
@@ -466,7 +463,7 @@ function HoneyTokenDetailsSheet({
                     })}
                   </div>
                 ) : (
-                  <SmallText muted>{blocks.credentials ?? "No credentials available."}</SmallText>
+                  <SmallText muted>{blocks.credentials ?? "暂无可用凭据。"}</SmallText>
                 ))}
               <HoneyTokenEvents token={token} />
             </div>
@@ -482,7 +479,7 @@ function HoneyTokenDetailsSheet({
                       onClick={() => setConfirm("reset")}
                     >
                       <Icon icon={RotateCcwIcon} />
-                      Reset
+                      重置
                     </Button>
                   )}
                 </span>
@@ -492,7 +489,7 @@ function HoneyTokenDetailsSheet({
                   onClick={() => setConfirm("revoke")}
                 >
                   <Icon icon={BanIcon} />
-                  Revoke
+                  撤销
                 </Button>
               </Inline>
             </SheetFooter>
@@ -510,17 +507,16 @@ function HoneyTokenDetailsSheet({
             <AlertDialogMedia>
               <Icon icon={RotateCcwIcon} size={20} />
             </AlertDialogMedia>
-            <AlertDialogTitle>{`Reset ${token.name}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要重置 ${token.name} 吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Sets the status back to active and hides past events, so it can trigger again.
-              Credentials are unchanged.
+              将状态重置为活跃并隐藏历史事件，使其可以再次触发。凭据保持不变。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Gate reason={blocks.reset}>
               <AlertDialogAction disabled={Boolean(blocks.reset)} onClick={onReset}>
-                Reset
+                重置
               </AlertDialogAction>
             </Gate>
           </AlertDialogFooter>
@@ -600,7 +596,7 @@ export function HoneyTokenActions({
               : resource
           ),
       {
-        title: `Successfully revoked honey token "${token.name}"`
+        title: `已成功吊销蜜罐令牌“${token.name}”`
       }
     );
 
@@ -625,7 +621,7 @@ export function HoneyTokenActions({
                   return { ...resource, name: renamed.get(resource.name) ?? resource.name };
                 return resource;
               }),
-            { title: "Successfully updated AWS Honey Token" }
+            { title: "AWS 蜜罐令牌更新成功" }
           );
           onClose();
         }}
@@ -666,7 +662,7 @@ export function HoneyTokenActions({
                 ? { ...resource, status: "active" as const, events: [] }
                 : resource
             ),
-          { title: `Honey token "${token.name}" has been reset` }
+          { title: `蜜罐令牌“${token.name}”已重置` }
         )
       }
     />

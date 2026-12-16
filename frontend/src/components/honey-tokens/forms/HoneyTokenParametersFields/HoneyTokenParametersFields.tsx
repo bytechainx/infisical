@@ -19,7 +19,7 @@ export const HoneyTokenParametersFields = () => {
   return (
     <>
       <p className="mb-4 text-sm text-muted">
-        Configure the required parameters for this Honey Token.
+        配置此蜜罐令牌所需的参数。
       </p>
       <Component />
     </>

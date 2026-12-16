@@ -19,16 +19,16 @@ export const ViewCloudflareApiTokenRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Token ID">{activeCredentials?.tokenId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="API Token">
+          <CredentialDisplay label="令牌 ID">{activeCredentials?.tokenId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="API 令牌">
             {activeCredentials?.apiToken}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Token ID">{inactiveCredentials?.tokenId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="API Token">
+          <CredentialDisplay label="令牌 ID">{inactiveCredentials?.tokenId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="API 令牌">
             {inactiveCredentials?.apiToken}
           </CredentialDisplay>
         </>

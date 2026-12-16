@@ -89,24 +89,24 @@ export const SecretApprovalsPage = () => {
       <div className="mx-auto flex h-full w-full max-w-8xl flex-col bg-page text-foreground-inverse">
         <PageHeader
           scope={ProjectType.SecretManager}
-          title="Approval Workflows"
-          description="Create approval policies for any modifications to secrets in sensitive environments and folders."
+          title="审批工作流"
+          description="为敏感环境和文件夹中密钥的任何修改操作创建审批策略。"
         />
         <Tabs value={selectedTab} onValueChange={updateSelectedTab}>
           <TabsList variant="project">
             <TabsTrigger value={TabSection.SecretApprovalRequests}>
-              Change Requests
+              变更请求
               {Boolean(secretApprovalReqCount?.open) && (
                 <Badge variant="project">{secretApprovalReqCount?.open}</Badge>
               )}
             </TabsTrigger>
             <TabsTrigger value={TabSection.ResourceApprovalRequests}>
-              Access Requests
+              访问请求
               {Boolean(accessApprovalRequestCount?.pendingCount) && (
                 <Badge variant="project">{accessApprovalRequestCount?.pendingCount}</Badge>
               )}
             </TabsTrigger>
-            <TabsTrigger value={TabSection.Policies}>Policies</TabsTrigger>
+            <TabsTrigger value={TabSection.Policies}>策略</TabsTrigger>
           </TabsList>
           <TabsContent value={TabSection.SecretApprovalRequests}>
             <SecretApprovalRequest

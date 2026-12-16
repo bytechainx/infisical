@@ -98,7 +98,7 @@ export const ConfigureProfilesModal = ({ application, isOpen, onOpenChange }: Pr
           detachProfile.mutateAsync({ applicationId: application.id, profileId })
         )
       );
-      createNotification({ type: "success", text: "Profiles updated" });
+      createNotification({ type: "success", text: "配置文件已更新" });
       onOpenChange(false);
     } catch (err) {
       const detail = err instanceof Error ? err.message : "Failed to update profiles.";
@@ -119,9 +119,9 @@ export const ConfigureProfilesModal = ({ application, isOpen, onOpenChange }: Pr
       >
         <DialogContent isPending={isPending}>
           <DialogHeader>
-            <DialogTitle>Configure Profiles</DialogTitle>
+            <DialogTitle>设置配置文件</DialogTitle>
             <DialogDescription>
-              Select the certificate profiles attached to {application?.name ?? "this Application"}.
+              选择关联至 {application?.name ?? "此应用"}.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -134,7 +134,7 @@ export const ConfigureProfilesModal = ({ application, isOpen, onOpenChange }: Pr
             <DialogBody>
               <fieldset disabled={isPending} className="min-w-0">
                 <Field>
-                  <FieldLabel htmlFor={inputId}>Certificate Profiles</FieldLabel>
+                  <FieldLabel htmlFor={inputId}>证书配置文件</FieldLabel>
                   <Combobox
                     id={inputId}
                     multiple
@@ -145,18 +145,18 @@ export const ConfigureProfilesModal = ({ application, isOpen, onOpenChange }: Pr
                     isLoading={profilesLoading}
                     creation={profileCreation}
                     options={profileOptions}
-                    placeholder="Select profiles..."
+                    placeholder="选择配置文件..."
                   />
                 </Field>
                 {!profilesLoading && !profileOptions.length && (
                   <p className="mt-3 text-xs text-warning">
-                    No certificate profiles available.{" "}
+                    无可用的证书配置文件。{" "}
                     <Link
                       to="/organizations/$orgId/cert-manager/certificate-profiles"
                       params={{ orgId: orgId ?? "" }}
                       className="underline hover:text-warning"
                     >
-                      Create one in Certificate Profiles
+                      在证书配置文件中创建一个
                     </Link>
                   </p>
                 )}
@@ -164,10 +164,10 @@ export const ConfigureProfilesModal = ({ application, isOpen, onOpenChange }: Pr
             </DialogBody>
             <DialogFooter>
               <Button variant="ghost" isDisabled={isPending} onClick={requestDiscard}>
-                Cancel
+                取消
               </Button>
               <Button variant="project" type="submit" isPending={isPending}>
-                Save Changes
+                保存更改
               </Button>
             </DialogFooter>
           </form>
@@ -177,8 +177,8 @@ export const ConfigureProfilesModal = ({ application, isOpen, onOpenChange }: Pr
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Profile Changes?"
-        description="Your pending profile changes will be lost."
+        title="放弃配置文件更改？"
+        description="您待处理的配置文件更改将丢失。"
       />
     </>
   );

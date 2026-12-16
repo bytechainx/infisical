@@ -99,7 +99,7 @@ export const ProjectsSection = () => {
         <CardHeader>
           <CardTitle>
             <FileBadgeIcon className="size-4 text-accent" />
-            Projects
+            项目
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -116,7 +116,7 @@ export const ProjectsSection = () => {
       await setActive.mutateAsync(pendingActive.id);
       createNotification({
         type: "success",
-        text: `${pendingActive.name} is now the active Certificate Manager project for the organization.`
+        text: `${pendingActive.name} 现已成为该组织当前启用的证书管理项目。`
       });
       setPendingActive(null);
     } catch (err) {
@@ -131,7 +131,7 @@ export const ProjectsSection = () => {
       await deleteWorkspace.mutateAsync({ projectID: pendingDelete.id });
       createNotification({
         type: "success",
-        text: `${pendingDelete.name} has been deleted.`
+        text: `${pendingDelete.name} 已被删除。`
       });
       await queryClient.invalidateQueries({ queryKey: certManagerInstanceKeys.all });
       setPendingDelete(null);
@@ -147,7 +147,7 @@ export const ProjectsSection = () => {
         <CardHeader>
           <CardTitle>
             <FileBadgeIcon className="size-4 text-accent" />
-            Projects
+            项目
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -156,16 +156,14 @@ export const ProjectsSection = () => {
               <TriangleAlertIcon />
               <AlertDescription>
                 <p>
-                  Your organization has multiple Certificate Manager projects. Going forward, only
-                  one project per organization is supported. Select your active project and remove
-                  the others once migrated.{" "}
+                  您的组织拥有多个证书管理项目。后续每个组织仅支持一个项目。请选择您要使用的活动项目，并在迁移完成后移除其余项目。{" "}
                   <a
                     href="https://infisical.com/docs/documentation/platform/pki/migration"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline hover:text-foreground-secondary"
                   >
-                    Learn more →
+                    了解更多 →
                   </a>
                 </p>
               </AlertDescription>
@@ -174,15 +172,15 @@ export const ProjectsSection = () => {
           {instances.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No Certificate Manager projects</EmptyTitle>
+                <EmptyTitle>暂无证书管理项目</EmptyTitle>
               </EmptyHeader>
             </Empty>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-full">Project</TableHead>
-                  <TableHead className="whitespace-nowrap">Status</TableHead>
+                  <TableHead className="w-full">项目</TableHead>
+                  <TableHead className="whitespace-nowrap">状态</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -197,7 +195,7 @@ export const ProjectsSection = () => {
                       </div>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
-                      {instance.isActive ? <Badge variant="success">Active</Badge> : null}
+                      {instance.isActive ? <Badge variant="success">启用</Badge> : null}
                     </TableCell>
                     <TableCell>
                       {canManage && !instance.isActive ? (
@@ -206,7 +204,7 @@ export const ProjectsSection = () => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label={`Manage ${instance.name}`}
+                              aria-label={`管理 ${instance.name}`}
                             >
                               <MoreHorizontalIcon />
                             </IconButton>
@@ -214,18 +212,18 @@ export const ProjectsSection = () => {
                           <DropdownMenuContent className="min-w-56" align="end" sideOffset={2}>
                             <DropdownMenuItem onClick={() => setPendingExport(instance)}>
                               <UploadIcon />
-                              Export to active project
+                              导出到当前项目
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => setPendingActive(instance)}>
                               <StarIcon />
-                              Set as active
+                              设为活动
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               variant="danger"
                               onClick={() => setPendingDelete(instance)}
                             >
                               <Trash2Icon />
-                              Delete project
+                              删除项目
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -247,9 +245,9 @@ export const ProjectsSection = () => {
       >
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Confirm change</DialogTitle>
+            <DialogTitle>确认更改</DialogTitle>
             <DialogDescription>
-              This changes the default Certificate Manager for the entire organization.
+              这将更改整个组织的默认证书管理器。
             </DialogDescription>
           </DialogHeader>
 
@@ -257,19 +255,17 @@ export const ProjectsSection = () => {
             <TriangleAlertIcon />
             <AlertDescription>
               <p>
-                <span className="font-semibold">{pendingActive?.name ?? ""}</span> will become the
-                default for your organization. All members and integrations will resolve to this
-                project going forward.
+                <span className="font-semibold">{pendingActive?.name ?? ""}</span> 将成为您组织的默认项目。此后所有成员和集成都将解析到此项目。
               </p>
             </AlertDescription>
           </Alert>
 
           <DialogFooter>
             <Button variant="ghost" onClick={() => setPendingActive(null)}>
-              Cancel
+              取消
             </Button>
             <Button variant="project" isPending={setActive.isPending} onClick={handleConfirmActive}>
-              Confirm change
+              确认更改
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -280,8 +276,8 @@ export const ProjectsSection = () => {
         onOpenChange={(open) => {
           if (!open) setPendingDelete(null);
         }}
-        title={`Delete ${pendingDelete?.name ?? "this project"}?`}
-        description="This permanently deletes the Certificate Manager project, including its certificates, profiles, applications, and approval policies. This cannot be undone."
+        title={`删除 ${pendingDelete?.name ?? "this project"}？`}
+        description="此操作将永久删除该证书管理项目，包括其中的证书、配置文件、应用和审批策略。此操作无法撤销。"
         confirmKey={pendingDelete?.slug ?? "delete"}
         onConfirm={handleConfirmDelete}
         confirmLabel="Delete project"

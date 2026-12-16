@@ -20,20 +20,20 @@ export const HpIloRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Username">{parameters.username}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="用户名">{parameters.username}</ReviewField>
         {isSshConnection && (
-          <ReviewField label="Rotation Method">
-            {parameters.rotationMethod?.replace(/-/g, " ") || "Login as target"}
+          <ReviewField label="轮换方式">
+            {parameters.rotationMethod?.replace(/-/g, " ") || "以目标身份登录"}
           </ReviewField>
         )}
-        <ReviewField label="Password Length">
-          {parameters.passwordRequirements?.length || 32} characters
+        <ReviewField label="密码长度">
+          {parameters.passwordRequirements?.length || 32} 个字符
         </ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Username Key">{secretsMapping.username}</ReviewField>
-        <ReviewField label="Password Key">{secretsMapping.password}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="用户名键">{secretsMapping.username}</ReviewField>
+        <ReviewField label="密码键名">{secretsMapping.password}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

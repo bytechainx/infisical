@@ -130,16 +130,14 @@ const RenderSecretChanges = ({
       <Tooltip hoverable delayDuration={50}>
         <TooltipTrigger asChild>
           <Badge variant="warning" className="ml-2">
-            <TriangleAlertIcon className="size-3" /> References affected
+            <TriangleAlertIcon className="size-3" /> 受影响的引用
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
           <div className="max-w-xs">
-            <p className="font-medium">References will be updated</p>
+            <p className="font-medium">引用将被更新</p>
             <p className="mt-1 text-xs text-label">
-              This secret is referenced by {referenceCount} secret{referenceCount !== 1 ? "s" : ""}.
-              References will be automatically updated to use the new key. This can trigger secret
-              syncs in the respective environments.
+              此密钥被以下项引用： {referenceCount} 密钥{referenceCount !== 1 ? "s" : ""}。引用将自动更新为使用新键名。这可能会触发对应环境中的密钥同步。
             </p>
           </div>
         </TooltipContent>
@@ -427,7 +425,7 @@ const ResourceChange: React.FC<ResourceChangeProps> = ({
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to fetch secret value"
+        text: "获取密钥值失败"
       });
     } finally {
       setIsLoadingValue(false);
@@ -571,11 +569,11 @@ export const CommitForm: React.FC<CommitFormProps> = ({
         selectionLabel={`${totalChangesCount} pending change${totalChangesCount !== 1 ? "s" : ""}`}
         clearLabel="Discard"
         iconOnlyClear={false}
-        aria-label="Pending change actions"
+        aria-label="待处理的变更操作"
       >
         <Button variant="outline" size="xs" onClick={handleSaveChanges}>
           <EyeIcon />
-          Review
+          审核
         </Button>
         <Button
           variant="project"
@@ -594,16 +592,16 @@ export const CommitForm: React.FC<CommitFormProps> = ({
         <SheetContent className="w-full gap-y-0 sm:max-w-2xl md:max-w-8xl">
           <SheetHeader className="border-b">
             <SheetTitle className="flex items-center gap-2">
-              Review Changes
+              审核更改
               <Badge variant="warning">
                 <ClipboardCheckIcon />
-                {totalChangesCount} Change{totalChangesCount !== 1 ? "s" : ""}
+                {totalChangesCount} 更改{totalChangesCount !== 1 ? "s" : ""}
               </Badge>
             </SheetTitle>
             <SheetDescription>
               {isSingleChange
-                ? "Review the change you're about to save."
-                : "Write a commit message and review the changes you're about to commit."}
+                ? "审核您即将保存的更改。"
+                : "编写提交信息并检查即将提交的更改。"}
             </SheetDescription>
           </SheetHeader>
 
@@ -614,7 +612,7 @@ export const CommitForm: React.FC<CommitFormProps> = ({
                 <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
                   <FolderIcon className="size-4 text-accent" />
                   <span className="flex-1 text-xs font-semibold tracking-wider text-accent uppercase">
-                    Folders
+                    文件夹
                   </span>
                   <Badge variant="neutral">{pendingChanges.folders.length}</Badge>
                 </div>
@@ -639,7 +637,7 @@ export const CommitForm: React.FC<CommitFormProps> = ({
                 <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
                   <KeyRoundIcon className="size-4 text-accent" />
                   <span className="flex-1 text-xs font-semibold tracking-wider text-accent uppercase">
-                    Secrets
+                    密钥
                   </span>
                   <Badge variant="neutral">{pendingChanges.secrets.length}</Badge>
                 </div>
@@ -663,11 +661,11 @@ export const CommitForm: React.FC<CommitFormProps> = ({
             <div className="flex w-full flex-col gap-4">
               {!isSingleChange && (
                 <div>
-                  <label className="mb-2 block text-sm font-medium">Commit Message</label>
+                  <label className="mb-2 block text-sm font-medium">提交信息</label>
                   <Input
                     value={commitMessage}
                     onChange={(e) => setCommitMessage(e.target.value)}
-                    placeholder="Describe your changes..."
+                    placeholder="描述您的更改..."
                     maxLength={255}
                     autoFocus
                   />
@@ -675,7 +673,7 @@ export const CommitForm: React.FC<CommitFormProps> = ({
               )}
               <div className="flex justify-end gap-2">
                 <Button variant="ghost" onClick={() => setIsModalOpen(false)} isDisabled={isBusy}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="project"

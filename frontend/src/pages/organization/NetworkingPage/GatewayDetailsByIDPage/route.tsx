@@ -9,7 +9,7 @@ export const Route = createFileRoute(
   context: ({ params }) => ({
     breadcrumbs: [
       {
-        label: "Networking",
+        label: "网络",
         link: linkOptions({
           to: "/organizations/$orgId/networking" as const,
           params,
@@ -17,7 +17,7 @@ export const Route = createFileRoute(
         })
       },
       {
-        label: "Gateway"
+        label: "网关"
       }
     ]
   })

@@ -36,7 +36,7 @@ export const LogStreamProviderSelect = ({ onSelect }: Props) => {
     return (
       <div className="flex h-full flex-col items-center justify-center py-10">
         <Loader2Icon className="size-8 animate-spin text-accent" />
-        <p className="mt-4 text-sm text-muted">Loading options...</p>
+        <p className="mt-4 text-sm text-muted">正在加载选项...</p>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export const LogStreamProviderSelect = ({ onSelect }: Props) => {
                   style={{
                     width: `${size}px`
                   }}
-                  alt={`${name} logo`}
+                  alt={`${name} 徽标`}
                 />
               )}
               {icon && (

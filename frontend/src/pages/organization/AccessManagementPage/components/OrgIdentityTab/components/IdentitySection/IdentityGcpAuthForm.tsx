@@ -207,7 +207,7 @@ export const IdentityGcpAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
     reset();
@@ -226,8 +226,8 @@ export const IdentityGcpAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -236,17 +236,17 @@ export const IdentityGcpAuthForm = ({
               name="type"
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="gcp-auth-type">Type</FieldLabel>
+                  <FieldLabel htmlFor="gcp-auth-type">类型</FieldLabel>
                   <Select value={value} onValueChange={(e) => onChange(e)}>
                     <SelectTrigger id="gcp-auth-type" className="w-full" isError={Boolean(error)}>
-                      <SelectValue placeholder="Select type" />
+                      <SelectValue placeholder="选择类型" />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       <SelectItem value="gce" key="gce">
-                        GCP ID Token Auth (Recommended)
+                        GCP ID Token 认证（推荐）
                       </SelectItem>
                       <SelectItem value="iam" key="iam">
-                        GCP IAM Auth
+                        GCP IAM 认证
                       </SelectItem>
                     </SelectContent>
                   </Select>
@@ -261,7 +261,7 @@ export const IdentityGcpAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="allowedServiceAccounts">
-                    Allowed Service Account Emails
+                    允许的服务账户邮箱
                   </FieldLabel>
                   <Input
                     {...field}
@@ -272,8 +272,8 @@ export const IdentityGcpAuthForm = ({
                   />
                   <FieldDescription>
                     {watchedType === "gce"
-                      ? "At least one of allowed service account emails or allowed projects is required."
-                      : "Required for GCP IAM Auth."}
+                      ? "允许的服务账户邮箱或允许的项目至少需要填写一项。"
+                      : "GCP IAM 身份验证所需。"}
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -285,7 +285,7 @@ export const IdentityGcpAuthForm = ({
                 name="allowedProjects"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="allowedProjects">Allowed Projects</FieldLabel>
+                    <FieldLabel htmlFor="allowedProjects">允许的项目</FieldLabel>
                     <Input
                       {...field}
                       id="allowedProjects"
@@ -293,8 +293,7 @@ export const IdentityGcpAuthForm = ({
                       isError={Boolean(error)}
                     />
                     <FieldDescription>
-                      At least one of allowed service account emails or allowed projects is
-                      required.
+                      允许的服务账户邮箱或允许的项目至少需要填写一项。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -307,7 +306,7 @@ export const IdentityGcpAuthForm = ({
                 name="allowedZones"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="allowedZones">Allowed Zones (optional)</FieldLabel>
+                    <FieldLabel htmlFor="allowedZones">允许的区域（可选）</FieldLabel>
                     <Input
                       {...field}
                       id="allowedZones"
@@ -328,7 +327,7 @@ export const IdentityGcpAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

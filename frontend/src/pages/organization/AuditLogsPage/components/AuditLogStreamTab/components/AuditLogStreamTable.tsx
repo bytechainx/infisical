@@ -163,13 +163,13 @@ export const AuditLogStreamTable = () => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search audit log streams..."
+            placeholder="搜索审计日志流..."
           />
         </InputGroup>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Filter Log Streams"
+              aria-label="筛选日志流"
               variant={isTableFiltered ? scopeVariant : "outline"}
             >
               <FilterIcon />
@@ -180,7 +180,7 @@ export const AuditLogStreamTable = () => {
             className="max-h-[70vh] thin-scrollbar overflow-y-auto"
             align="end"
           >
-            <DropdownMenuLabel>Filter by Provider</DropdownMenuLabel>
+            <DropdownMenuLabel>按提供商筛选</DropdownMenuLabel>
             {logStreams.length ? (
               [...new Set(logStreams.map(({ provider }) => provider))].map((provider) => {
                 const providerDetails = AUDIT_LOG_STREAM_PROVIDER_MAP[provider];
@@ -221,7 +221,7 @@ export const AuditLogStreamTable = () => {
               })
             ) : (
               <DropdownMenuLabel className="font-normal text-muted">
-                No Providers Configured
+                未配置提供商
               </DropdownMenuLabel>
             )}
           </DropdownMenuContent>
@@ -233,13 +233,13 @@ export const AuditLogStreamTable = () => {
             <EmptyHeader>
               <EmptyTitle>
                 {logStreams.length
-                  ? "No log streams match search"
-                  : "No log streams have been configured"}
+                  ? "没有匹配搜索条件的日志流"
+                  : "尚未配置日志流"}
               </EmptyTitle>
               <EmptyDescription>
                 {logStreams.length
-                  ? "Adjust your search or filters to view log streams."
-                  : "Add a log stream to send audit logs to an external destination."}
+                  ? "调整搜索或筛选条件以查看日志流。"
+                  : "添加日志流以将审计日志发送至外部目标。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -252,17 +252,17 @@ export const AuditLogStreamTable = () => {
                     className="cursor-pointer"
                     onClick={() => handleSort(LogStreamsOrderBy.Provider)}
                   >
-                    Provider
+                    提供商
                     {renderSortIcon(LogStreamsOrderBy.Provider)}
                   </TableHead>
                   <TableHead
                     className="w-full cursor-pointer"
                     onClick={() => handleSort(LogStreamsOrderBy.Url)}
                   >
-                    Endpoint URL
+                    端点 URL
                     {renderSortIcon(LogStreamsOrderBy.Url)}
                   </TableHead>
-                  <TableHead>Products</TableHead>
+                  <TableHead>产品</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>

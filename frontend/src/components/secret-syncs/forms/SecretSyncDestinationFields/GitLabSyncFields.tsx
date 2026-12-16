@@ -182,7 +182,7 @@ export const GitLabSyncFields = () => {
         defaultValue={GitLabSyncScope.Project}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Scope</FieldLabel>
+            <FieldLabel>范围</FieldLabel>
             <FieldContent>
               <Select
                 value={value}
@@ -197,7 +197,7 @@ export const GitLabSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GitLabSyncScope).map((projectScope) => (
@@ -223,14 +223,13 @@ export const GitLabSyncFields = () => {
                 id="secret-sync-git-lab-group-id-label"
                 htmlFor="secret-sync-git-lab-group-id"
               >
-                Group
+                组
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md">
-                    Ensure the group exists in the connection&apos;s GitLab instance URL. Only the
-                    first results are shown, search by name to find more.
+                    请确保该用户组存在于连接的 GitLab 实例 URL 中。仅显示首批结果，请按名称搜索以查看更多。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -262,7 +261,7 @@ export const GitLabSyncFields = () => {
                   shouldFilter={false}
                   includeMissingSelectedOptions={!groupSearch && !groupsError}
                   options={(groups ?? []).map((item) => item.id)}
-                  placeholder="Search for a group..."
+                  placeholder="搜索用户组..."
                   getOptionLabel={(id) =>
                     groups?.find((item) => item.id === id)?.fullPath ?? (groupName || id)
                   }
@@ -294,15 +293,13 @@ export const GitLabSyncFields = () => {
                 id="secret-sync-git-lab-project-id-label"
                 htmlFor="secret-sync-git-lab-project-id"
               >
-                GitLab Project
+                GitLab 项目
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md">
-                    Ensure the project exists in the connection&apos;s GitLab instance URL and the
-                    connection has access to it. Only the first results are shown, search by name to
-                    find more.
+                    请确保该项目存在于连接的 GitLab 实例 URL 中，且连接对其具有访问权限。仅显示首批结果，请按名称搜索以查看更多。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -334,7 +331,7 @@ export const GitLabSyncFields = () => {
                   shouldFilter={false}
                   includeMissingSelectedOptions={!projectSearch && !projectsError}
                   options={(projects ?? []).map((item) => item.id)}
-                  placeholder="Search for a project..."
+                  placeholder="搜索项目..."
                   getOptionLabel={(id) =>
                     projects?.find((item) => item.id === id)?.name ?? (projectName || id)
                   }
@@ -362,7 +359,7 @@ export const GitLabSyncFields = () => {
         name="destinationConfig.targetEnvironment"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>GitLab Environment Scope (Optional)</FieldLabel>
+            <FieldLabel>GitLab 环境范围（可选）</FieldLabel>
             <FieldContent>
               <Input {...field} placeholder="*" isError={Boolean(error)} />
               <FieldError errors={[error]} />
@@ -378,8 +375,8 @@ export const GitLabSyncFields = () => {
           render={({ field: { onChange, value } }) => (
             <SecretProtectionOption
               id="should-protect-secrets"
-              title="Mark secrets as Protected"
-              description="When enabled, variables are only exposed to pipelines running on protected branches and protected tags in GitLab."
+              title="将密钥标记为受保护"
+              description="启用后，变量仅暴露给在 GitLab 受保护分支和受保护标签上运行的流水线。"
               isEnabled={value || false}
               onChange={onChange}
             />
@@ -392,8 +389,8 @@ export const GitLabSyncFields = () => {
           render={({ field: { onChange, value } }) => (
             <SecretProtectionOption
               id="should-mask-secrets"
-              title="Mark secrets as Masked"
-              description="GitLab hides masked variables in job logs. Variables must be at least 8 characters and meet GitLab's masking requirements to be masked successfully."
+              title="将密钥标记为掩码"
+              description="GitLab 会在作业日志中隐藏已掩码的变量。变量长度必须至少为 8 个字符且符合 GitLab 的掩码要求，才能成功掩码。"
               isEnabled={value || false}
               onChange={(checked) => {
                 onChange(checked);
@@ -411,8 +408,8 @@ export const GitLabSyncFields = () => {
           render={({ field: { onChange, value } }) => (
             <SecretProtectionOption
               id="should-hide-secrets"
-              title="Mark secrets as Hidden"
-              description="Hides the variable value in the GitLab UI. Requires masking to be enabled. Once enabled, Infisical can no longer unhide or unmask the variable from GitLab."
+              title="将密钥标记为隐藏"
+              description="在 GitLab UI 中隐藏变量值。需要先启用掩码功能。一旦启用，Infisical 将无法再从 GitLab 取消隐藏或取消掩码该变量。"
               isEnabled={value || false}
               onChange={onChange}
               isDisabled={!shouldMaskSecrets}

@@ -67,26 +67,26 @@ const schema = z
     jwksUri: z.string().optional(),
     tokenEndpoint: z.string().optional(),
     userinfoEndpoint: z.string().optional(),
-    clientId: z.string().min(1, "Client ID is required"),
+    clientId: z.string().min(1, "客户端 ID 为必填项"),
     clientSecret: z.string().optional(),
     allowedEmailDomains: z.string().optional(),
     jwtSignatureAlgorithm: z.nativeEnum(OIDCJWTSignatureAlgorithm).optional(),
     mfaClaimName: z
       .string()
       .trim()
-      .min(1, "Claim name is required")
-      .max(128, "Claim name is too long")
+      .min(1, "声明名称为必填项")
+      .max(128, "声明名称过长")
       .default("amr"),
     mfaAmrValues: z
-      .array(z.string().trim().min(1).max(64, "Value is too long"))
-      .max(20, "At most 20 values")
+      .array(z.string().trim().min(1).max(64, "值过长"))
+      .max(20, "最多 20 个值")
       .optional(),
-    groupsClaimName: z.string().trim().max(128, "Claim name is too long").default("groups"),
+    groupsClaimName: z.string().trim().max(128, "声明名称过长").default("groups"),
     additionalScopes: z
       .array(
-        z.string().trim().min(1).max(128, "Scope is too long").regex(SCOPE_PATTERN, SCOPE_ERROR)
+        z.string().trim().min(1).max(128, "作用域过长").regex(SCOPE_PATTERN, SCOPE_ERROR)
       )
-      .max(20, "At most 20 scopes")
+      .max(20, "最多 20 个作用域")
       .optional()
   })
   .superRefine((data, ctx) => {
@@ -351,28 +351,28 @@ export const OidcConfigDialog = ({
                   />
                 }
               >
-                Manage OIDC configuration
+                管理 OIDC 配置
               </SheetTitle>
             </SheetHeader>
             <SheetBody>
               <Stack gap={32}>
                 <FormSection
-                  title="Identity provider"
-                  description="How Infisical locates your IdP's OIDC endpoints."
+                  title="身份提供商"
+                  description="Infisical 如何定位您 IdP 的 OIDC 端点。"
                 >
                   <Controller
                     control={control}
                     name="configurationType"
                     render={({ field: { onChange, value } }) => (
-                      <Field wide label="Configuration type" group>
+                      <Field wide label="配置类型" group>
                         <Tabs
                           variant="segmented"
-                          label="Configuration type"
+                          label="配置类型"
                           value={value}
                           onChange={onChange}
                           tabs={[
-                            { value: ConfigurationType.DISCOVERY_URL, label: "Discovery URL" },
-                            { value: ConfigurationType.CUSTOM, label: "Custom endpoints" }
+                            { value: ConfigurationType.DISCOVERY_URL, label: "发现 URL" },
+                            { value: ConfigurationType.CUSTOM, label: "自定义端点" }
                           ]}
                         />
                       </Field>
@@ -383,7 +383,7 @@ export const OidcConfigDialog = ({
                       control={control}
                       name="discoveryURL"
                       render={({ field, fieldState: { error } }) => (
-                        <Field wide label="Discovery document URL" error={error?.message}>
+                        <Field wide label="发现文档 URL" error={error?.message}>
                           <Input
                             mono
                             placeholder="https://idp.example.com/.well-known/openid-configuration"
@@ -417,10 +417,10 @@ export const OidcConfigDialog = ({
                     control={control}
                     name="jwtSignatureAlgorithm"
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <Field wide label="JWT signature algorithm" error={error?.message}>
+                      <Field wide label="JWT 签名算法" error={error?.message}>
                         <Select
-                          aria-label="JWT signature algorithm"
-                          placeholder="Select algorithm"
+                          aria-label="JWT 签名算法"
+                          placeholder="选择算法"
                           options={ALGORITHM_OPTIONS}
                           value={value}
                           invalid={Boolean(error)}
@@ -432,14 +432,14 @@ export const OidcConfigDialog = ({
                 </FormSection>
 
                 <FormSection
-                  title="Client credentials"
-                  description="From the OIDC client you registered for Infisical in your IdP."
+                  title="客户端凭据"
+                  description="来自您在 IdP 中为 Infisical 注册的 OIDC 客户端。"
                 >
                   <Controller
                     control={control}
                     name="clientId"
                     render={({ field, fieldState: { error } }) => (
-                      <Field wide label="Client ID" error={error?.message}>
+                      <Field wide label="客户端 ID" error={error?.message}>
                         <Input
                           mono
                           placeholder="infisical-web"
@@ -457,17 +457,17 @@ export const OidcConfigDialog = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="Client secret"
+                        label="客户端密钥"
                         error={error?.message}
                         description={
-                          hasStoredSecret ? "Leave blank to keep the current secret." : undefined
+                          hasStoredSecret ? "留空以保留当前密钥。" : undefined
                         }
                       >
                         <SecretInput
                           placeholder={
                             hasStoredSecret
-                              ? "Stored. Enter a new value to replace it."
-                              : "Client secret"
+                              ? "已存储。输入新值以替换。"
+                              : "客户端密钥"
                           }
                           autoComplete="new-password"
                           invalid={Boolean(error)}
@@ -483,8 +483,8 @@ export const OidcConfigDialog = ({
                 </FormSection>
 
                 <FormSection
-                  title="Access"
-                  description="Limit which users can sign in through this IdP."
+                  title="访问"
+                  description="限制哪些用户可以通过此 IdP 登录。"
                 >
                   <Controller
                     control={control}
@@ -492,10 +492,10 @@ export const OidcConfigDialog = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="Allowed email domains"
+                        label="允许的邮箱域名"
                         optional
                         error={error?.message}
-                        description="Any domain is allowed if empty. Supports wildcards, e.g. *.example.com."
+                        description="留空则允许任意域名。支持通配符，例如 *.example.com。"
                       >
                         <Input
                           mono
@@ -511,9 +511,9 @@ export const OidcConfigDialog = ({
                 </FormSection>
 
                 <FormSection
-                  title="MFA signal"
-                  description="Read when Trust IdP MFA is on, to decide whether to skip the Infisical MFA prompt."
-                  badge={isMfaSignalInUse ? <Badge tone="ok">In use</Badge> : undefined}
+                  title="MFA 信号"
+                  description="当开启信任 IdP MFA 时读取，用于决定是否跳过 Infisical MFA 提示。"
+                  badge={isMfaSignalInUse ? <Badge tone="ok">使用中</Badge> : undefined}
                 >
                   <Controller
                     control={control}
@@ -521,9 +521,9 @@ export const OidcConfigDialog = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="MFA claim name"
+                        label="MFA 声明名称"
                         error={error?.message}
-                        description="ID token claim listing the authentication methods the user completed."
+                        description="列出用户已完成的身份验证方法的 ID 令牌声明。"
                       >
                         <Input
                           mono
@@ -543,15 +543,15 @@ export const OidcConfigDialog = ({
                       return (
                         <Field wide>
                           <FieldLabel htmlFor={`${formId}-amr`}>
-                            Additional MFA claim values (optional)
+                            额外 MFA 声明值（可选）
                           </FieldLabel>
                           <Combobox
                             id={`${formId}-amr`}
                             multiple
                             mono
-                            label="Additional MFA claim values"
-                            placeholder="Type a value and press Enter"
-                            emptyText="Type a value and press Enter"
+                            label="附加 MFA 声明值"
+                            placeholder="输入值并按 Enter 键"
+                            emptyText="输入值并按 Enter 键"
                             options={(value ?? []).map((claim) => ({ value: claim, label: claim }))}
                             value={value ?? []}
                             invalid={Boolean(message)}
@@ -575,7 +575,7 @@ export const OidcConfigDialog = ({
                             <FieldError>{message}</FieldError>
                           ) : (
                             <FieldDescription>
-                              Counted as MFA in addition to the standard <Code>mfa</Code> value.
+                              除标准验证外另计为 MFA <Code>mfa</Code> 值。
                             </FieldDescription>
                           )}
                         </Field>
@@ -585,8 +585,8 @@ export const OidcConfigDialog = ({
                 </FormSection>
 
                 <FormSection
-                  title="Advanced"
-                  description="How Infisical reads group memberships from your IdP."
+                  title="高级"
+                  description="Infisical 如何从您的 IdP 读取用户组成员身份。"
                 >
                   <Controller
                     control={control}
@@ -594,13 +594,13 @@ export const OidcConfigDialog = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="Groups claim"
+                        label="用户组声明"
                         error={error?.message}
-                        description="The claim that lists a user's groups. Infisical reads it from the ID token, or from the userinfo endpoint when the ID token doesn't include it."
+                        description="列出用户所属用户组的声明。Infisical 会从 ID 令牌中读取该声明；若 ID 令牌中未包含，则从 userinfo 端点读取。"
                       >
                         <Input
                           mono
-                          placeholder="groups"
+                          placeholder="组"
                           autoComplete="off"
                           invalid={Boolean(error)}
                           {...field}
@@ -616,15 +616,15 @@ export const OidcConfigDialog = ({
                       return (
                         <Field wide>
                           <FieldLabel htmlFor={`${formId}-scopes`}>
-                            Additional scopes (optional)
+                            额外作用域（可选）
                           </FieldLabel>
                           <Combobox
                             id={`${formId}-scopes`}
                             multiple
                             mono
-                            label="Additional scopes"
-                            placeholder="Type a scope and press Enter"
-                            emptyText="Type a scope and press Enter"
+                            label="附加权限范围"
+                            placeholder="输入作用域并按 Enter 键"
+                            emptyText="输入作用域并按 Enter 键"
                             options={(value ?? []).map((scope) => ({ value: scope, label: scope }))}
                             value={value ?? []}
                             invalid={Boolean(message)}
@@ -648,8 +648,7 @@ export const OidcConfigDialog = ({
                             <FieldError>{message}</FieldError>
                           ) : (
                             <FieldDescription>
-                              Scopes to request besides openid, profile and email, for example a
-                              scope your identity provider releases the groups claim under.
+                              除 openid、profile 和 email 外要请求的作用域，例如您的身份提供商用于发布 groups 声明的作用域。
                             </FieldDescription>
                           )}
                         </Field>
@@ -663,11 +662,11 @@ export const OidcConfigDialog = ({
               <Inline justify="between">
                 <Inline gap={8}>
                   <Button type="submit" loading={isPending}>
-                    {isExistingConfig ? "Update configuration" : "Configure OIDC"}
+                    {isExistingConfig ? "更新配置" : "配置 OIDC"}
                   </Button>
                   <SheetClose asChild>
                     <Button type="button" variant="outline">
-                      Cancel
+                      取消
                     </Button>
                   </SheetClose>
                 </Inline>
@@ -678,7 +677,7 @@ export const OidcConfigDialog = ({
                     disabledReason={canDelete ? undefined : "You need permission to delete SSO."}
                     onClick={() => setIsDeleteOpen(true)}
                   >
-                    Delete
+                    删除
                   </Button>
                 )}
               </Inline>
@@ -690,17 +689,15 @@ export const OidcConfigDialog = ({
       <AlertDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
         <AlertDialogContent tone="danger" pending={deleting}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete OIDC configuration?</AlertDialogTitle>
+            <AlertDialogTitle>删除 OIDC 配置？</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the OIDC configuration and turns off SSO enforcement and SCIM for the
-              organization. Members can&apos;t sign in through OIDC until it&apos;s configured
-              again.
+              这将移除 OIDC 配置，并关闭组织的强制 SSO 和 SCIM。在重新配置之前，成员无法通过 OIDC 登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button variant="destructive" loading={deleting} onClick={handleOidcDelete}>
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -62,19 +62,19 @@ type AccessRow = {
 };
 
 const permissionColumns: { action: Action; label: string }[] = [
-  { action: "describe", label: "Describe" },
-  { action: "read", label: "Read Value" },
-  { action: "create", label: "Create" },
-  { action: "edit", label: "Edit" },
-  { action: "delete", label: "Delete" }
+  { action: "describe", label: "描述" },
+  { action: "read", label: "读取值" },
+  { action: "create", label: "创建" },
+  { action: "edit", label: "编辑" },
+  { action: "delete", label: "删除" }
 ];
 const typeConfig: Record<
   RowType,
   { label: string; icon?: typeof UsersIcon; name?: "user" | "machine" }
 > = {
-  user: { label: "User", name: "user" },
-  identity: { label: "Machine Identity", name: "machine" },
-  group: { label: "Group", icon: UsersIcon }
+  user: { label: "用户", name: "user" },
+  identity: { label: "机器身份", name: "machine" },
+  group: { label: "组", icon: UsersIcon }
 };
 const typeOrder: RowType[] = ["user", "identity", "group"];
 
@@ -185,13 +185,13 @@ const useAccessRowControls = (secret: Secret) => {
           }
         >
           <Icon name="plus" />
-          Add additional privilege
+          添加额外权限
         </DropdownMenuItem>
       )}
       <DropdownMenuItem asChild>
         <Link {...go.link(manageHref(row))} target="_blank">
           <Icon name="external" />
-          {isSelf(row) ? "View access" : "Manage access"}
+          {isSelf(row) ? "查看访问权限" : "管理访问权限"}
         </Link>
       </DropdownMenuItem>
     </>
@@ -256,7 +256,7 @@ export function AccessInsightsSheet({
   let empty = (
     <EmptyState
       icon={UsersIcon}
-      title="No one has access to this secret"
+      title="无人有权访问此密钥"
       actions={
         <Button
           variant="outline"
@@ -267,12 +267,12 @@ export function AccessInsightsSheet({
             ])
           }
         >
-          Show all members
+          显示所有成员
         </Button>
       }
     />
   );
-  if (showAll) empty = <EmptyState icon={UsersIcon} title="This project has no members" />;
+  if (showAll) empty = <EmptyState icon={UsersIcon} title="此项目没有成员" />;
   if (filtered)
     empty = (
       <NoResultsState
@@ -287,7 +287,7 @@ export function AccessInsightsSheet({
   const columns: DataTableColumn<AccessRow>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 200,
@@ -305,7 +305,7 @@ export function AccessInsightsSheet({
             {row.name}
           </span>
           {row.groups && !isMobile && (
-            <Tooltip content={`Access through group: ${row.groups.join(", ")}`}>
+            <Tooltip content={`通过用户组访问：${row.groups.join(", ")}`}>
               <span className={styles.groupCount} data-row-interactive>
                 <Icon icon={UsersIcon} size="var(--cipher-size-icon-caption)" />
                 {row.groups.length}
@@ -324,20 +324,20 @@ export function AccessInsightsSheet({
         if (row.actions.includes(column.action))
           return (
             <span className={styles.permissionYes}>
-              <Icon name="check" label="Allowed" />
+              <Icon name="check" label="允许" />
             </span>
           );
         if (row.inherited?.includes(column.action))
           return (
-            <Tooltip content="Inherited from group">
+            <Tooltip content="继承自用户组">
               <span className={styles.permissionYes} data-row-interactive>
-                <Icon icon={UsersIcon} label="Inherited from group" />
+                <Icon icon={UsersIcon} label="继承自用户组" />
               </span>
             </Tooltip>
           );
         return (
           <span className={styles.permissionNone}>
-            <Icon name="minus" label="No access" />
+            <Icon name="minus" label="无访问权限" />
           </span>
         );
       }
@@ -347,7 +347,7 @@ export function AccessInsightsSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent size="xl" onOpenAutoFocus={(event) => event.preventDefault()}>
         <SheetHeader>
-          <SheetTitle>Secret access insights</SheetTitle>
+          <SheetTitle>密钥访问洞察</SheetTitle>
           <SheetDescription className={styles.subjectLine}>
             <span className={styles.subjectName} data-mono>
               {secret.name}
@@ -358,15 +358,15 @@ export function AccessInsightsSheet({
         <SheetBody>
           <Stack gap={16}>
             <FilterBar
-              label="Access filters"
+              label="访问筛选器"
               editor="batched"
               searchValue={search}
               search={
                 <Input
                   icon="search"
                   width={isMobile ? undefined : "md"}
-                  aria-label="Search by name"
-                  placeholder={isMobile ? "Search..." : "Search by name..."}
+                  aria-label="按名称搜索"
+                  placeholder={isMobile ? "Search..." : "按名称搜索..."}
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   onKeyDown={(event) => {
@@ -379,17 +379,17 @@ export function AccessInsightsSheet({
               fields={[
                 {
                   key: "type",
-                  label: "Type",
+                  label: "类型",
                   type: "multi-select",
                   options: typeOrder.map((type) => ({ value: type, label: typeConfig[type].label }))
                 },
                 {
                   key: "members",
-                  label: "Members",
+                  label: "成员",
                   type: "select",
                   options: [
-                    { value: "access", label: "With access" },
-                    { value: "all", label: "All members" }
+                    { value: "access", label: "拥有访问权限" },
+                    { value: "all", label: "所有成员" }
                   ]
                 }
               ]}
@@ -402,13 +402,13 @@ export function AccessInsightsSheet({
                   disabledReason={grantBlock}
                   onClick={() => setGranting(true)}
                 >
-                  Grant access
+                  授予访问权限
                 </Button>
               }
             />
             <FrameScope framed>
               <DataTable
-                label={`Access to ${secret.name}`}
+                label={`对 ${secret.name} 的访问权限`}
                 rows={rows}
                 columns={columns}
                 getRowId={(row) => row.id}

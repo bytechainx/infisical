@@ -67,16 +67,15 @@ export const ChecklyAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Checkly Integration" />
+      <PageTitle title="授权 Checkly 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Checkly.png" height={30} width={30} alt="Checkly logo" />
-            <span>Checkly Integration</span>
+            <img src="/images/integrations/Checkly.png" height={30} width={30} alt="Checkly 徽标" />
+            <span>Checkly 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding your API key, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加 API 密钥后，系统将提示您为特定的 Infisical 项目和环境设置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -86,7 +85,7 @@ export const ChecklyAuthorizePage = () => {
                 href="https://infisical.com/docs/integrations/cloud/checkly"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -94,7 +93,7 @@ export const ChecklyAuthorizePage = () => {
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={accessTokenErrorText !== ""}>
-            <FieldLabel htmlFor="checkly-checkly-api-key">Checkly API key</FieldLabel>
+            <FieldLabel htmlFor="checkly-checkly-api-key">Checkly API 密钥</FieldLabel>
             <Input
               placeholder=""
               value={accessToken}
@@ -114,7 +113,7 @@ export const ChecklyAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Checkly
+            连接到 Checkly
           </Button>
         </CardFooter>
       </Card>

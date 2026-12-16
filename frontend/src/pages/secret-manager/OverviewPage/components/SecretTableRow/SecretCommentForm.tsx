@@ -115,7 +115,7 @@ export const SecretCommentForm = ({
     } else {
       createNotification({
         type: "success",
-        text: "Successfully updated secret"
+        text: "成功更新密钥"
       });
     }
     onSaved?.(!data.comment);
@@ -127,7 +127,7 @@ export const SecretCommentForm = ({
     onClose?.();
   };
 
-  const header = <AnnotationPopoverHeader title="Comment" dragHandleProps={dragHandleProps} />;
+  const header = <AnnotationPopoverHeader title="评论" dragHandleProps={dragHandleProps} />;
 
   if (!canEdit) {
     return (
@@ -138,7 +138,7 @@ export const SecretCommentForm = ({
         </p>
         <div className="flex justify-end">
           <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-            Close
+            关闭
           </Button>
         </div>
       </div>
@@ -157,14 +157,14 @@ export const SecretCommentForm = ({
               {...field}
               autoFocus
               disabled={isBatchSavePending}
-              placeholder="Add a comment..."
+              placeholder="添加评论..."
               className="max-h-48 min-h-24 resize-none"
             />
           )}
         />
         <div className="flex justify-end gap-2">
           <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-            Close
+            关闭
           </Button>
           {onBatchSave && (
             <Button
@@ -178,7 +178,7 @@ export const SecretCommentForm = ({
                 onBatchSave();
               }}
             >
-              Save Comment
+              保存备注
             </Button>
           )}
         </div>
@@ -196,14 +196,14 @@ export const SecretCommentForm = ({
           <TextArea
             {...field}
             autoFocus
-            placeholder="Add a comment..."
+            placeholder="添加评论..."
             className="max-h-48 min-h-24 resize-none"
           />
         )}
       />
       <div className="flex justify-end gap-2">
         <Button variant="ghost" size="xs" type="button" onClick={handleCancel}>
-          Cancel
+          取消
         </Button>
         <Button
           variant="project"
@@ -212,7 +212,7 @@ export const SecretCommentForm = ({
           isDisabled={!isDirty || isPending}
           isPending={isPending}
         >
-          Save Comment
+          保存备注
         </Button>
       </div>
     </form>

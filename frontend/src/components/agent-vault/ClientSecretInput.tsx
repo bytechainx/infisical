@@ -37,7 +37,7 @@ export const ClientSecretInput = forwardRef<HTMLInputElement, Props>(
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             isDisabled={!value}
-            aria-label={`${isVisible ? "Hide" : "Show"} client secret`}
+            aria-label={`${isVisible ? "Hide" : "Show"} 客户端密钥`}
             onClick={() => setIsVisible((prev) => !prev)}
           >
             {isVisible ? <EyeOffIcon /> : <EyeIcon />}

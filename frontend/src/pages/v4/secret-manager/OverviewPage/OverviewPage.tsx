@@ -238,42 +238,42 @@ const sortOptions: {
 }[] = [
   {
     value: "name-asc",
-    label: "Name (A to Z)",
+    label: "名称（A 到 Z）",
     chip: "Name, A to Z",
     field: "name",
     direction: "asc"
   },
   {
     value: "name-desc",
-    label: "Name (Z to A)",
+    label: "名称（Z 到 A）",
     chip: "Name, Z to A",
     field: "name",
     direction: "desc"
   },
   {
     value: "updatedAt-desc",
-    label: "Last edited (new)",
+    label: "最后编辑（最新）",
     chip: "Last edited, newest",
     field: "updatedAt",
     direction: "desc"
   },
   {
     value: "updatedAt-asc",
-    label: "Last edited (old)",
+    label: "最后编辑（最早）",
     chip: "Last edited, oldest",
     field: "updatedAt",
     direction: "asc"
   },
   {
     value: "createdAt-desc",
-    label: "Created (new)",
+    label: "创建时间（最新）",
     chip: "Created, newest",
     field: "createdAt",
     direction: "desc"
   },
   {
     value: "createdAt-asc",
-    label: "Created (old)",
+    label: "创建时间（最早）",
     chip: "Created, oldest",
     field: "createdAt",
     direction: "asc"
@@ -306,7 +306,7 @@ function EnvironmentPager(props: EnvironmentScrollProps) {
   return (
     <div className={styles.environmentPager}>
       <span aria-live="polite">
-        <span className={styles.bandLabel}>Environments </span>
+        <span className={styles.bandLabel}>环境 </span>
         {page.position}
       </span>
       <Button
@@ -317,7 +317,7 @@ function EnvironmentPager(props: EnvironmentScrollProps) {
         disabledReason={page.previous ? undefined : "Already at the start"}
         onClick={page.previous}
       >
-        Previous environment
+        上一个环境
       </Button>
       <Button
         variant="ghost"
@@ -327,7 +327,7 @@ function EnvironmentPager(props: EnvironmentScrollProps) {
         disabledReason={page.next ? undefined : "Already at the end"}
         onClick={page.next}
       >
-        Next environment
+        下一个环境
       </Button>
     </div>
   );
@@ -782,7 +782,7 @@ const OverviewPageContent = () => {
       title: feedback.title,
       description: feedback.description,
       action: {
-        label: share.count === 1 ? "Share secret" : `Share ${share.count} secrets`,
+        label: share.count === 1 ? "共享密钥" : `共享 ${share.count} 个密钥`,
         onClick: () => {
           setSharing(share.value);
         }
@@ -848,8 +848,8 @@ const OverviewPageContent = () => {
             title:
               options?.failureTitle ??
               (feedback
-                ? `Could not finish: ${(typeof feedback === "function" ? feedback(() => false) : feedback).title}`
-                : "The change failed"),
+                ? `无法完成：${(typeof feedback === "function" ? feedback(() => false) : feedback).title}`
+                : "更改失败"),
             description: errorText(error)
           });
         return false;
@@ -1120,7 +1120,7 @@ const OverviewPageContent = () => {
           if (wasErrorReported(error)) return;
           toast({
             tone: "bad",
-            title: "Failed to commit changes",
+            title: "提交更改失败",
             description: errorText(error)
           });
         }
@@ -1225,8 +1225,8 @@ const OverviewPageContent = () => {
       unreadable.forEach(([, group]) =>
         toast({
           tone: "bad",
-          title: `Couldn't save changes in ${where(group)}`,
-          description: "Couldn't read the environment's secrets. Try again."
+          title: `无法保存 ${where(group)} 中的更改`,
+          description: "无法读取该环境的密钥。请重试。"
         })
       );
       targets.forEach(([key, group], index) => {
@@ -1236,7 +1236,7 @@ const OverviewPageContent = () => {
           if (!wasErrorReported(result.reason))
             toast({
               tone: "bad",
-              title: `Couldn't save changes in ${label}`,
+              title: `无法保存 ${label} 中的更改`,
               description: errorText(result.reason)
             });
           return;
@@ -1256,12 +1256,12 @@ const OverviewPageContent = () => {
           else
             toast({
               tone: "neutral",
-              title: `Change request opened for ${label}`,
-              description: "An approval policy covers this folder, so changes wait for review."
+              title: `已为 ${label} 创建变更请求`,
+              description: "此文件夹受审批策略覆盖，因此更改将等待审核。"
             });
           return;
         }
-        toast({ tone: "ok", title: `Saved ${changeCount(inGroup(key).length)} in ${label}` });
+        toast({ tone: "ok", title: `已在 ${label} 中保存 ${changeCount(inGroup(key).length)}` });
       });
       const created = committed.filter((change) => change.isCreate && !reviewed.includes(change));
       if (created.length) {
@@ -1276,7 +1276,7 @@ const OverviewPageContent = () => {
       }
     } catch (error) {
       if (!wasErrorReported(error))
-        toast({ tone: "bad", title: "Couldn't save changes", description: errorText(error) });
+        toast({ tone: "bad", title: "无法保存更改", description: errorText(error) });
     } finally {
       unsavedEdits.setCommitting(false);
     }
@@ -1592,7 +1592,7 @@ const OverviewPageContent = () => {
         version: 1,
         ...annotations
       })),
-      { title: `Created ${name}`, share: true },
+      { title: `创建于 ${name}`, share: true },
       onFieldError
     );
   const folderTargets = (folder: Of<"folder">) =>
@@ -1621,13 +1621,13 @@ const OverviewPageContent = () => {
     if (taken.length) {
       toast({
         tone: "bad",
-        title: single ? "Failed to update folder" : "Failed to rename folder across environments",
-        description: `A folder named ${name} already exists in ${taken
+        title: single ? "更新文件夹失败" : "跨环境重命名文件夹失败",
+        description: `${taken
           .map(
             (target) =>
               projectEnvironments.find((entry) => entry.value === target.environment)?.label
           )
-          .join(", ")}.`
+          .join(", ")} 中已存在名为 ${name} 的文件夹。`
       });
       return;
     }
@@ -1656,8 +1656,8 @@ const OverviewPageContent = () => {
         }),
       {
         title: single
-          ? `Folder "${name}" updated`
-          : "Successfully renamed folder across environments"
+          ? `文件夹“${name}”已更新`
+          : "已成功在各环境中重命名文件夹"
       }
     );
   };
@@ -1686,7 +1686,7 @@ const OverviewPageContent = () => {
       (held) => ({
         title:
           title ??
-          `Deleted ${[
+          `已删除 ${[
             ...new Set(
               targets
                 .filter(
@@ -1705,12 +1705,12 @@ const OverviewPageContent = () => {
     const target = projectQuery.data?.environments.find((entry) => entry.slug === environment);
     if (!target) return;
     deleteEnvironmentMutation.mutateAsync({ projectId, id: target.id }).then(
-      () => toast({ tone: "ok", title: "Successfully removed environment" }),
+      () => toast({ tone: "ok", title: "成功移除环境" }),
       (error: unknown) =>
         !wasErrorReported(error) &&
         toast({
           tone: "bad",
-          title: "Failed to remove environment",
+          title: "移除环境失败",
           description: errorText(error)
         })
     );
@@ -1769,7 +1769,7 @@ const OverviewPageContent = () => {
     try {
       if (action === "clipboard") {
         if (await copyText(text)) {
-          toast({ tone: "ok", title: "Secrets copied to clipboard. They are ready to paste" });
+          toast({ tone: "ok", title: "密钥已复制到剪贴板，现在可以粘贴" });
         }
         return;
       }
@@ -1779,9 +1779,9 @@ const OverviewPageContent = () => {
       link.download = `${environment}.env`;
       link.click();
       URL.revokeObjectURL(url);
-      toast({ tone: "ok", title: `Downloaded ${environment}.env` });
+      toast({ tone: "ok", title: `已下载 ${environment}.env` });
     } catch {
-      toast({ tone: "bad", title: "Failed to export secrets. Please try again later" });
+      toast({ tone: "bad", title: "导出密钥失败，请稍后重试" });
     }
   };
   const colSpan = columns.length + 3;
@@ -1926,7 +1926,7 @@ const OverviewPageContent = () => {
           ),
         (isHeld) => {
           applied = secrets.filter((secret) => !isHeld(secret.environment, secret.path));
-          return { title: `Renamed ${secrets[0]?.name ?? "secret"} to ${name}` };
+          return { title: `已将 ${secrets[0]?.name ?? "secret"} 重命名为 ${name}` };
         },
         undefined,
         onFieldError
@@ -2033,9 +2033,9 @@ const OverviewPageContent = () => {
     if (selectedSecrets.some((secret) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(secret.name))) {
       toast({
         tone: "bad",
-        title: "Cannot copy secrets as .env",
+        title: "无法将密钥复制为 .env 格式",
         description:
-          "Names must use only letters, numbers, and underscores, and cannot start with a number. Nothing was copied."
+          "名称只能使用字母、数字和下划线，且不能以数字开头。未复制任何内容。"
       });
       return;
     }
@@ -2055,7 +2055,7 @@ const OverviewPageContent = () => {
       })
       .join("\n");
     if (await copyText(text, "Failed to copy selected secrets to clipboard")) {
-      toast({ tone: "ok", title: "Selected secrets copied to clipboard" });
+      toast({ tone: "ok", title: "已将所选密钥复制到剪贴板" });
     }
   };
   const clearFilters = () => {
@@ -2117,27 +2117,27 @@ const OverviewPageContent = () => {
       return (
         <EmptyState
           icon="search"
-          title="No matches in this folder"
+          title="此文件夹中无匹配项"
           actions={
             <>
               <Button variant="outline" onClick={clearFilters}>
-                Clear search
+                清除搜索
               </Button>
               <Button variant="outline" onClick={() => setSearchAllOpen(true)}>
-                Search all folders
+                搜索所有文件夹
               </Button>
             </>
           }
         />
       );
     if (isFiltered) return <NoResultsState size="default" filters onClear={clearFilters} />;
-    if (createBlock) return <EmptyState icon="key" title="This table is empty" />;
+    if (createBlock) return <EmptyState icon="key" title="此表为空" />;
     return (
       <div className={styles.dropPad}>
         <EmptyState
           icon="upload"
-          title="This table is empty"
-          description="Drag and drop a secrets file here"
+          title="此表为空"
+          description="将密钥文件拖放到此处"
           actions={
             <>
               {gate(
@@ -2148,13 +2148,13 @@ const OverviewPageContent = () => {
                   disabledReason={writeBlock}
                   onClick={() => setImportRequest({ step: "upload" })}
                 >
-                  Upload secrets
+                  上传密钥
                 </Button>
               )}
               {gate(
                 writeBlock,
                 <Button icon="plus" disabledReason={writeBlock} onClick={() => openFlow("secret")}>
-                  Add a new secret
+                  添加新密钥
                 </Button>
               )}
             </>
@@ -2168,7 +2168,7 @@ const OverviewPageContent = () => {
       return (
         <EmptyState
           icon="folder"
-          title="No environments yet"
+          title="暂无环境"
           actions={
             <Button
               icon="plus"
@@ -2179,7 +2179,7 @@ const OverviewPageContent = () => {
               }
               onClick={() => planGates.guard("environment", () => setAddingEnvironment(true))}
             >
-              Add environment
+              添加环境
             </Button>
           }
         />
@@ -2196,9 +2196,9 @@ const OverviewPageContent = () => {
       return (
         <EmptyState
           icon="alert"
-          title="Could not load resources"
+          title="无法加载资源"
           description={errorText(overview.error)}
-          actions={<Button onClick={() => overview.refetch()}>Retry</Button>}
+          actions={<Button onClick={() => overview.refetch()}>重试</Button>}
         />
       );
     return undefined;
@@ -2225,10 +2225,10 @@ const OverviewPageContent = () => {
         <TableHeadButton
           data-active={nameSortActive || undefined}
           aria-label={
-            nameSortActive ? `Name column menu, sorted by ${sortSummary}` : "Name column menu"
+            nameSortActive ? `名称列菜单，按 ${sortSummary} 排序` : "名称列菜单"
           }
         >
-          Name
+          名称
           {nameSortActive && <Icon name={sortIcon} />}
           <span className={styles.push}>
             <Icon name="chev-down" size="var(--cipher-size-icon-xs)" />
@@ -2236,7 +2236,7 @@ const OverviewPageContent = () => {
         </TableHeadButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
-        <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+        <DropdownMenuLabel>排序方式</DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={sort.environment ? "" : `${sort.field}-${sort.direction}`}
           onValueChange={(value) => {
@@ -2264,8 +2264,8 @@ const OverviewPageContent = () => {
           data-active={sort.environment === environment.value || undefined}
           aria-label={
             sort.environment === environment.value
-              ? `${environment.label} column menu, sorted by ${sortSummary}`
-              : `${environment.label} column menu`
+              ? `${environment.label} 列菜单，按 ${sortSummary} 排序`
+              : `${environment.label} 列菜单`
           }
         >
           <span className={styles.envLabel}>
@@ -2284,9 +2284,9 @@ const OverviewPageContent = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Sort secrets by recency</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>按时间由近及远排序密钥</DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
-            <DropdownMenuLabel>{`Use ${environment.label} timestamps`}</DropdownMenuLabel>
+            <DropdownMenuLabel>{`使用 ${environment.label} 时间戳`}</DropdownMenuLabel>
             <DropdownMenuRadioGroup
               value={
                 sort.environment === environment.value ? `${sort.field}-${sort.direction}` : ""
@@ -2316,20 +2316,20 @@ const OverviewPageContent = () => {
         <DropdownMenuItem
           onSelect={async () => {
             if (await copyText(environment.value, "Failed to copy the environment slug")) {
-              toast({ tone: "ok", title: "Environment slug copied to clipboard" });
+              toast({ tone: "ok", title: "环境 Slug 已复制到剪贴板" });
             }
           }}
         >
           <Icon name="copy" />
-          Copy environment slug
+          复制环境 Slug
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => exportEnv(environment.value, "download")}>
           <Icon name="download" />
-          Download as .env
+          下载为 .env
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => viewCommits(environment)}>
           <Icon icon={GitCommitIcon} />
-          View commit history
+          查看提交历史
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -2339,7 +2339,7 @@ const OverviewPageContent = () => {
           onSelect={() => setDeletingEnvironment(environment)}
         >
           <Icon name="trash" />
-          Delete environment
+          删除环境
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -2375,7 +2375,7 @@ const OverviewPageContent = () => {
             <div className={styles.fileOverlay}>
               <div className={styles.fileOverlayCard}>
                 <Icon name="file-text" size={24} className={styles.fileOverlayIcon} />
-                <Heading size="subsection">Drop to import secrets</Heading>
+                <Heading size="subsection">拖放以导入密钥</Heading>
               </div>
             </div>
           </OverviewFileDrop>
@@ -2391,13 +2391,13 @@ const OverviewPageContent = () => {
                   moreActions={[
                     single
                       ? {
-                          label: "Manage access",
+                          label: "管理访问权限",
                           icon: "users",
                           disabledReason: writeBlock ?? rootAccessBlockAt(activeEnvironment),
                           onSelect: () => openRootAccess(activeEnvironment)
                         }
                       : {
-                          label: "Manage access",
+                          label: "管理访问权限",
                           icon: "users",
                           disabledReason: environmentChoice(
                             visibleEnvironments,
@@ -2416,7 +2416,7 @@ const OverviewPageContent = () => {
                   actions={
                     <>
                       <EnvironmentAction
-                        label="Commit history"
+                        label="提交历史"
                         icon="history"
                         environments={visibleEnvironments}
                         disabledReason={writeBlock}
@@ -2519,7 +2519,7 @@ const OverviewPageContent = () => {
                         !unavailableState && (
                           <>
                             {sortSummary && (
-                              <ButtonGroup label="Applied sort" className={styles.sortChip}>
+                              <ButtonGroup label="已应用排序" className={styles.sortChip}>
                                 <ButtonGroupText size="xs">
                                   <TruncatedLabel>{sortSummary}</TruncatedLabel>
                                 </ButtonGroupText>
@@ -2533,7 +2533,7 @@ const OverviewPageContent = () => {
                                     setPage(1);
                                   }}
                                 >
-                                  Clear sort
+                                  清除排序
                                 </Button>
                               </ButtonGroup>
                             )}
@@ -2556,7 +2556,7 @@ const OverviewPageContent = () => {
                                     icon="eye"
                                     onClick={() => setRevealAll(!revealAll)}
                                   >
-                                    {revealAll ? "Hide values" : "Reveal all"}
+                                    {revealAll ? "隐藏值" : "全部显示"}
                                   </Button>
                                 )}
                               </>
@@ -2582,14 +2582,14 @@ const OverviewPageContent = () => {
                                 >
                                   <Icon icon={allOpen ? ChevronsDownUpIcon : ChevronsUpDownIcon} />
                                   <span className={styles.bandLabel}>
-                                    {allOpen ? "Close all" : "Open all"}
+                                    {allOpen ? "全部关闭" : "全部打开"}
                                   </span>
                                 </Button>
                                 <Tooltip
                                   content={
                                     showValues
-                                      ? "Values of every secret you open are shown. Select to hide them."
-                                      : "Show values of open secrets and any you open later. Remembered in this browser."
+                                      ? "当前显示所有已打开密钥的值。选择以隐藏。"
+                                      : "显示已打开及后续打开的密钥值。将在当前浏览器中记住此设置。"
                                   }
                                 >
                                   <Button
@@ -2606,7 +2606,7 @@ const OverviewPageContent = () => {
                                   >
                                     <Icon icon={showValues ? EyeOffIcon : EyeIcon} />
                                     <span className={styles.bandLabel}>
-                                      {showValues ? "Hide values" : "Show values"}
+                                      {showValues ? "隐藏值" : "显示值"}
                                     </span>
                                   </Button>
                                 </Tooltip>
@@ -2628,7 +2628,7 @@ const OverviewPageContent = () => {
                             "--secrets-env-count": single ? 0 : columns.length
                           } as CSSProperties
                         }
-                        aria-label={`Resources in ${project} at ${path}`}
+                        aria-label={`${project} 中于 ${path} 的资源`}
                       >
                         <colgroup>
                           <col className={styles.colIcon} />
@@ -2644,7 +2644,7 @@ const OverviewPageContent = () => {
                             <TableHead pin="start" selection divider={false}>
                               <span className={styles.iconSlot}>
                                 <Checkbox
-                                  aria-label="Select all resources on this page"
+                                  aria-label="全选此页上的资源"
                                   checked={allOnPage}
                                   indeterminate={someOnPage && !allOnPage}
                                   disabled={!selectableOnPage.length}
@@ -2662,7 +2662,7 @@ const OverviewPageContent = () => {
                               {sortMenu}
                             </TableHead>
                             {single ? (
-                              <TableHead>Value</TableHead>
+                              <TableHead>值</TableHead>
                             ) : (
                               columns.map((environment) => (
                                 <TableHead key={environment.value}>
@@ -2706,7 +2706,7 @@ const OverviewPageContent = () => {
                             <QuickAddRow
                               typeMenu={addNewMenu(
                                 <Button variant="ghost" size="icon-row" iconOnly icon="plus">
-                                  Add another resource type
+                                  添加其他资源类型
                                 </Button>
                               )}
                               scope={{ project, environment: activeEnvironment, path }}
@@ -2862,7 +2862,7 @@ const OverviewPageContent = () => {
               }
             >
               <FloatingActionBar
-                label="Pending change actions"
+                label="待处理的变更操作"
                 count={selected.length || unsavedReviewOpen ? 0 : unsavedCount}
                 noun={unsavedCount === 1 ? "pending change" : "pending changes"}
                 clearLabel="Discard changes"
@@ -2870,7 +2870,7 @@ const OverviewPageContent = () => {
                   if (!unsavedEdits.committing) setDiscardingUnsaved(true);
                 }}
                 actions={[
-                  { label: "Review", icon: "eye", onClick: () => setUnsavedReviewOpen(true) },
+                  { label: "审核", icon: "eye", onClick: () => setUnsavedReviewOpen(true) },
                   {
                     label: commitLabel(unsavedCount),
                     icon: "check",
@@ -2908,13 +2908,13 @@ const OverviewPageContent = () => {
               />
               {pendingHere.length ? (
                 <FloatingActionBar
-                  label="Pending change actions"
+                  label="待处理的变更操作"
                   count={reviewOpen ? 0 : pendingHere.length}
                   noun={pendingHere.length === 1 ? "pending change" : "pending changes"}
                   clearLabel="Discard changes"
                   onClear={() => setDiscardingPending(true)}
                   actions={[
-                    { label: "Review", icon: "eye", onClick: () => setReviewOpen(true) },
+                    { label: "审核", icon: "eye", onClick: () => setReviewOpen(true) },
                     {
                       label: commitLabel(pendingHere.length),
                       icon: "check",
@@ -2931,28 +2931,28 @@ const OverviewPageContent = () => {
                   onClear={() => setSelected([])}
                   actions={[
                     {
-                      label: "Add tags",
+                      label: "添加标签",
                       icon: "plus",
                       disabledReason: tagBlock,
                       onClick: () => setTagging(selectedSecrets)
                     },
                     {
-                      label: "Move",
+                      label: "移动",
                       icon: "folder",
                       disabledReason: writeBlock ?? moveBlock,
                       onClick: () => setMoving(selectedEntries)
                     },
                     {
-                      label: "Copy",
+                      label: "复制",
                       icon: "copy",
                       items: [
                         {
-                          label: "Copy to clipboard",
+                          label: "复制到剪贴板",
                           icon: "clipboard-list",
                           disabledReason: clipboardBlock,
                           disabledFix: selectedFolders.length
                             ? {
-                                label: "Deselect folders",
+                                label: "取消选择文件夹",
                                 onClick: () => {
                                   const folderKeys = new Set(selectedFolders.map(selectionKey));
                                   setSelected((current) =>
@@ -2964,7 +2964,7 @@ const OverviewPageContent = () => {
                           onClick: copySelectionToClipboard
                         },
                         {
-                          label: "Copy to new source",
+                          label: "复制到新源",
                           icon: "folder-open",
                           disabledReason: bulkCopyBlock,
                           onClick: () =>
@@ -2997,7 +2997,7 @@ const OverviewPageContent = () => {
                       ]
                     },
                     {
-                      label: "Delete",
+                      label: "删除",
                       icon: "trash",
                       danger: true,
                       disabledReason: deleteBlock,
@@ -3025,19 +3025,18 @@ const OverviewPageContent = () => {
           >
             <AlertDialogContent tone="danger">
               <AlertDialogHeader>
-                <AlertDialogTitle>Delete folder</AlertDialogTitle>
+                <AlertDialogTitle>删除文件夹</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Deletes the folder and everything in it. You can restore it by rolling back to an
-                  earlier commit.
+                  将删除该文件夹及其中的所有内容。您可以通过回滚到早期的提交来恢复。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="destructive"
                   onClick={() => deletingFolder && deleteFolder(deletingFolder)}
                 >
-                  Delete
+                  删除
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -3052,19 +3051,19 @@ const OverviewPageContent = () => {
               <DialogHeader>
                 <DialogTitle>
                   {deleting?.length === 1
-                    ? `Delete ${deleting[0].name}?`
-                    : `Delete ${deleting?.length} resources?`}
+                    ? `删除 ${deleting[0].name}？`
+                    : `删除 ${deleting?.length} 个资源？`}
                 </DialogTitle>
                 <DialogDescription>
-                  Folders are deleted with everything inside them. This cannot be undone.
+                  删除文件夹将同时删除其中的所有内容。此操作无法撤销。
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDeleting(undefined)}>
-                  Cancel
+                  取消
                 </Button>
                 <Button variant="destructive" onClick={() => deleting && remove(deleting)}>
-                  Delete
+                  删除
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -3174,7 +3173,7 @@ const OverviewPageContent = () => {
                     !wasErrorReported(error) &&
                     toast({
                       tone: "bad",
-                      title: "Failed to create secret sync",
+                      title: "创建密钥同步失败",
                       description: errorText(error)
                     })
                 )
@@ -3236,17 +3235,17 @@ const OverviewPageContent = () => {
           <AlertDialog open={discardingUnsaved} onOpenChange={setDiscardingUnsaved}>
             <AlertDialogContent tone="danger">
               <AlertDialogHeader>
-                <AlertDialogTitle>Discard unsaved changes</AlertDialogTitle>
+                <AlertDialogTitle>放弃未保存的更改</AlertDialogTitle>
                 <AlertDialogDescription>
                   {unsavedChanges.length === 1
-                    ? `Discards the unsaved change ${unsavedWhere}. It can't be recovered.`
-                    : `Discards all ${unsavedChanges.length} unsaved changes ${unsavedWhere}. They can't be recovered.`}
+                    ? `放弃未保存的更改 ${unsavedWhere}。该更改无法恢复。`
+                    : `放弃所有 ${unsavedChanges.length} 项未保存的更改 ${unsavedWhere}。它们无法恢复。`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Keep editing</AlertDialogCancel>
+                <AlertDialogCancel>继续编辑</AlertDialogCancel>
                 <AlertDialogAction variant="destructive" onClick={discardAllEdits}>
-                  Discard
+                  放弃
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -3254,15 +3253,15 @@ const OverviewPageContent = () => {
           <AlertDialog open={discardingPending} onOpenChange={setDiscardingPending}>
             <AlertDialogContent tone="danger">
               <AlertDialogHeader>
-                <AlertDialogTitle>Discard drafted changes</AlertDialogTitle>
+                <AlertDialogTitle>放弃草稿更改</AlertDialogTitle>
                 <AlertDialogDescription>
                   {pendingHere.length === 1
-                    ? "Discards the drafted change in this folder. It isn't committed, so it can't be recovered."
-                    : `Discards all ${pendingHere.length} drafted changes in this folder. They aren't committed, so they can't be recovered.`}
+                    ? "放弃此文件夹中的草稿更改。该更改尚未提交，放弃后无法恢复。"
+                    : `放弃此文件夹中所有 ${pendingHere.length} 项草稿更改。它们尚未提交，因此无法恢复。`}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Keep editing</AlertDialogCancel>
+                <AlertDialogCancel>继续编辑</AlertDialogCancel>
                 <AlertDialogAction
                   variant="destructive"
                   onClick={() => {
@@ -3270,7 +3269,7 @@ const OverviewPageContent = () => {
                     setPending((current) => current.filter((change) => !discarded.has(change.id)));
                   }}
                 >
-                  Discard
+                  放弃
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -3281,22 +3280,22 @@ const OverviewPageContent = () => {
               if (!open) setDeletingEnvironment(undefined);
             }}
           >
-            <AlertDialogContent tone="danger" confirmText="delete">
+            <AlertDialogContent tone="danger" confirmText="删除">
               <AlertDialogHeader>
-                <AlertDialogTitle>{`Delete ${deletingEnvironment?.label ?? "environment"}?`}</AlertDialogTitle>
+                <AlertDialogTitle>{`删除 ${deletingEnvironment?.label ?? "environment"}？`}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Permanently deletes the environment and all its secrets.
+                  永久删除该环境及其所有密钥。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="destructive"
                   onClick={() =>
                     deletingEnvironment && deleteEnvironment(deletingEnvironment.value)
                   }
                 >
-                  Delete environment
+                  删除环境
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -3369,7 +3368,7 @@ const OverviewPageContent = () => {
 
 export const OverviewPage = () => (
   <>
-    <PageTitle title="Secrets" />
+    <PageTitle title="密钥" />
     <OverviewPageContent />
   </>
 );

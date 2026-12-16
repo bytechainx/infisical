@@ -79,7 +79,7 @@ export const MemberMultiRoleModify = ({ projectMember, onOpenUpgradeModal, onClo
       membershipId: isCertManager ? projectMember.user.id : projectMember.id,
       roles: sanitizedRoles
     });
-    createNotification({ text: "Successfully updated roles", type: "success" });
+    createNotification({ text: "成功更新角色", type: "success" });
     onClose();
   };
 
@@ -89,18 +89,18 @@ export const MemberMultiRoleModify = ({ projectMember, onOpenUpgradeModal, onClo
         <Alert variant="danger">
           <CircleAlertIcon />
           <AlertTitle>
-            Could not load{" "}
-            {currentProject?.type === ProjectType.CertificateManager ? "roles" : "project roles"}
+            无法加载{" "}
+            {currentProject?.type === ProjectType.CertificateManager ? "角色" : "项目角色"}
           </AlertTitle>
           <AlertDescription>
-            <span>Retry to edit this user&apos;s roles.</span>
+            <span>重试以编辑此用户的角色。</span>
             <Button
               size="xs"
               variant="danger"
               onClick={() => refetchRoles().catch(() => undefined)}
             >
               <RefreshCwIcon />
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -136,7 +136,7 @@ export const MemberMultiRoleModify = ({ projectMember, onOpenUpgradeModal, onClo
               <IconButton
                 size="md"
                 variant="outline"
-                aria-label="Remove role"
+                aria-label="移除角色"
                 className="shrink-0 hover:border-danger/40 hover:bg-danger/10 hover:text-danger"
                 isDisabled={isEditDisabled || selectedRoleList.fields.length === 1}
                 onClick={() => {
@@ -165,14 +165,14 @@ export const MemberMultiRoleModify = ({ projectMember, onOpenUpgradeModal, onClo
               }
             >
               <PlusIcon />
-              Add Role
+              添加角色
             </Button>
           )}
         </ProjectPermissionCan>
       </div>
       <SheetFooter className="justify-end border-t">
         <Button type="button" variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -180,7 +180,7 @@ export const MemberMultiRoleModify = ({ projectMember, onOpenUpgradeModal, onClo
           isDisabled={!roleForm.formState.isDirty || isEditDisabled}
           isPending={roleForm.formState.isSubmitting}
         >
-          Save Roles
+          保存角色
         </Button>
       </SheetFooter>
     </form>

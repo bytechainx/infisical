@@ -44,9 +44,9 @@ const getCreationTrend = (weeks: TOrgStaticSecretUsage["weeks"]): TrendBadge | n
   const completeWeeks = weeks.filter((week) => !week.isPartial);
   if (completeWeeks.length < 3) return null;
   const [a, b, c] = completeWeeks.slice(-3).map((week) => week.totalSecrets);
-  if (a < b && b < c) return { label: "Increasing", variant: "warning" };
-  if (a > b && b > c) return { label: "Decreasing", variant: "success" };
-  return { label: "Steady", variant: "neutral" };
+  if (a < b && b < c) return { label: "正在增加", variant: "warning" };
+  if (a > b && b > c) return { label: "正在减少", variant: "success" };
+  return { label: "稳定", variant: "neutral" };
 };
 
 const ChartTooltip = ({
@@ -60,11 +60,11 @@ const ChartTooltip = ({
   const week = payload[0].payload;
   return (
     <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs">
-      <div className="font-medium text-foreground">Week of {week.weekLabel}</div>
+      <div className="font-medium text-foreground">所在周 {week.weekLabel}</div>
       <div className="mt-0.5 text-label">
-        {week.created.toLocaleString()} {week.created === 1 ? "secret" : "secrets"} created
+        {week.created.toLocaleString()} {week.created === 1 ? "密钥" : "密钥"} 已创建
       </div>
-      {week.isPartial && <div className="mt-0.5 text-warning">Week in progress</div>}
+      {week.isPartial && <div className="mt-0.5 text-warning">本周进行中</div>}
     </div>
   );
 };
@@ -86,8 +86,8 @@ export const StaticSecretPresenceCard = ({ data }: { data: TOrgStaticSecretUsage
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle>New Secrets Created</CardTitle>
-        <CardDescription>Secrets created across all projects, past 12 weeks.</CardDescription>
+        <CardTitle>已创建新密钥</CardTitle>
+        <CardDescription>过去 12 周内所有项目创建的密钥。</CardDescription>
         {trend && (
           <CardAction>
             <Badge variant={trend.variant}>
@@ -105,9 +105,9 @@ export const StaticSecretPresenceCard = ({ data }: { data: TOrgStaticSecretUsage
               <EmptyMedia variant="icon">
                 <KeyIcon />
               </EmptyMedia>
-              <EmptyTitle>No secrets created in the past 12 weeks</EmptyTitle>
+              <EmptyTitle>过去 12 周内未创建任何密钥</EmptyTitle>
               <EmptyDescription>
-                Secrets your projects create appear here, one bar per week.
+                您所在项目创建的密钥会显示在此处，每周对应一个柱条。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

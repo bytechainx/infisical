@@ -250,7 +250,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
     });
 
     createNotification({
-      text: `Successfully ${isAutoSyncEnabled ? "enabled" : "disabled"} auto-sync for ${destinationName} Sync`,
+      text: `已成功为 ${destinationName} 同步 ${isAutoSyncEnabled ? "enabled" : "disabled"} 自动同步`,
       type: "success"
     });
   };
@@ -265,7 +265,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
     });
 
     createNotification({
-      text: `Successfully triggered ${destinationName} Sync`,
+      text: `已成功触发 ${destinationName} 同步`,
       type: "success"
     });
   };
@@ -285,20 +285,20 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             ref={searchInputRef}
-            placeholder="Search secret syncs..."
+            placeholder="搜索密钥同步..."
           />
         </InputGroup>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Filter secret syncs"
+              aria-label="筛选密钥同步"
               variant={isTableFiltered ? "project" : "outline"}
             >
               <FilterIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="max-h-[70vh] thin-scrollbar overflow-y-auto" align="end">
-            <DropdownMenuLabel>Status</DropdownMenuLabel>
+            <DropdownMenuLabel>状态</DropdownMenuLabel>
             {[SecretSyncStatus.Running, SecretSyncStatus.Succeeded, SecretSyncStatus.Failed].map(
               (status) => {
                 const { Icon, className, name } = STATUS_ICON_MAP[status];
@@ -325,7 +325,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
 
             {secretSyncs.length ? (
               <>
-                <DropdownMenuLabel>Service</DropdownMenuLabel>
+                <DropdownMenuLabel>服务</DropdownMenuLabel>
                 {[...new Set(secretSyncs.map(({ destination }) => destination))].map(
                   (destination) => {
                     const { name, image } = SECRET_SYNC_MAP[destination];
@@ -345,7 +345,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
                         }}
                       >
                         <ProviderIcon
-                          alt={`${name} integration`}
+                          alt={`${name} 集成`}
                           icon={image}
                           className="h-4 w-4"
                         />
@@ -356,7 +356,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
                 )}
               </>
             ) : null}
-            <DropdownMenuLabel>Environment</DropdownMenuLabel>
+            <DropdownMenuLabel>环境</DropdownMenuLabel>
             {currentProject.environments.map((env) => (
               <DropdownMenuCheckboxItem
                 key={env.id}
@@ -384,10 +384,10 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
               {isFiltered ? <SearchIcon /> : <RefreshCwIcon />}
             </EmptyMedia>
             <EmptyTitle>
-              {isFiltered ? "No syncs match search" : "This project has no syncs configured"}
+              {isFiltered ? "没有符合搜索条件的同步" : "此项目尚未配置任何同步"}
             </EmptyTitle>
             <EmptyDescription>
-              {isFiltered ? "Adjust your search or filter criteria." : "Add a sync to get started."}
+              {isFiltered ? "请调整搜索或筛选条件。" : "添加同步以开始使用。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -398,7 +398,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
               <TableRow>
                 <TableHead className="w-2" />
                 <TableHead className="w-1/4" onClick={() => handleSort(SecretSyncsOrderBy.Name)}>
-                  Name
+                  名称
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -410,7 +410,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
                   />
                 </TableHead>
                 <TableHead className="w-1/3" onClick={() => handleSort(SecretSyncsOrderBy.Source)}>
-                  Source
+                  来源
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -425,7 +425,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
                   className="w-1/3"
                   onClick={() => handleSort(SecretSyncsOrderBy.Destination)}
                 >
-                  Destination
+                  目标
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -440,7 +440,7 @@ export const SecretSyncsTable = ({ secretSyncs, isPending }: Props) => {
                   className="min-w-42"
                   onClick={() => handleSort(SecretSyncsOrderBy.Status)}
                 >
-                  Status
+                  状态
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",

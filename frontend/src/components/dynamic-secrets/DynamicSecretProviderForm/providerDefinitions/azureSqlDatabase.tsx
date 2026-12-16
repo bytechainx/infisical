@@ -51,7 +51,7 @@ const AzureSqlMetadataFields = () => {
       id="azure-sql-metadata"
       presentation="panel"
       surface
-      title="Metadata"
+      title="元数据"
     >
       <div className="flex flex-col gap-3">
         {metadata.fields.map(({ id }, index) => (
@@ -67,9 +67,9 @@ const AzureSqlMetadataFields = () => {
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor={`azure-sql-metadata-${index}-${key}`}>
-                      {key === "key" ? "Key" : "Value"}
+                      {key === "key" ? "密钥" : "值"}
                       {key === "value" && (
-                        <span className="font-normal text-muted"> (optional)</span>
+                        <span className="font-normal text-muted"> （可选）</span>
                       )}
                     </FieldLabel>
                     <Input
@@ -89,7 +89,7 @@ const AzureSqlMetadataFields = () => {
               <IconButton
                 type="button"
                 variant="outline"
-                aria-label={`Remove metadata entry ${index + 1}`}
+                aria-label={`移除元数据条目 ${index + 1}`}
                 onClick={() => metadata.remove(index)}
               >
                 <Trash2Icon />
@@ -103,7 +103,7 @@ const AzureSqlMetadataFields = () => {
           className="self-start"
           onClick={() => metadata.append({ key: "", value: "" })}
         >
-          <PlusIcon /> Add metadata
+          <PlusIcon /> 添加元数据
         </Button>
       </div>
     </DynamicSecretProviderGroup>
@@ -125,7 +125,7 @@ const AzureSqlPasswordRequirements = () => {
         name="inputs.passwordRequirements.length"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="azure-sql-password-length">Password Length</FieldLabel>
+            <FieldLabel htmlFor="azure-sql-password-length">密码长度</FieldLabel>
             <Input
               ref={field.ref}
               id="azure-sql-password-length"
@@ -175,14 +175,14 @@ const AzureSqlPasswordRequirements = () => {
         name="inputs.passwordRequirements.allowedSymbols"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)} className="sm:col-span-2">
-            <FieldLabel htmlFor="azure-sql-allowed-symbols">Symbols to use in password</FieldLabel>
+            <FieldLabel htmlFor="azure-sql-allowed-symbols">密码中使用的符号</FieldLabel>
             <Input
               {...field}
               value={field.value ?? ""}
               id="azure-sql-allowed-symbols"
               isError={Boolean(error)}
             />
-            <FieldFeedback description="Default: -_.~!*" error={error?.message} />
+            <FieldFeedback description="默认：-_.~!*" error={error?.message} />
           </Field>
         )}
       />
@@ -199,20 +199,20 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
     {
       name: "inputs.host",
       type: "text",
-      label: "Host",
+      label: "主机",
       placeholder: "server.database.windows.net"
     },
     {
       name: "inputs.username",
       type: "text",
-      label: "User",
+      label: "用户",
       placeholder: "database-admin",
       layout: "half"
     },
     {
       name: "inputs.database",
       type: "text",
-      label: "Database",
+      label: "数据库",
       placeholder: "app-db",
       layout: "half"
     }
@@ -221,35 +221,35 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
     {
       name: "usernameTemplate",
       type: "text",
-      label: "Username Template",
+      label: "用户名模板",
       placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
     },
     {
       name: "inputs.masterCreationStatement",
       type: "textarea",
-      label: "Master Creation Statement",
-      description: "Statement to create login in master database",
+      label: "主创建语句",
+      description: "用于在 master 数据库中创建登录名的语句",
       rows: 3
     },
     {
       name: "inputs.creationStatement",
       type: "textarea",
-      label: "Creation Statement",
-      description: "Statement to create user in target database and grant permissions",
+      label: "创建语句",
+      description: "用于在目标数据库中创建用户并授予权限的语句",
       rows: 3
     },
     {
       name: "inputs.revocationStatement",
       type: "textarea",
-      label: "Revocation Statement",
-      description: "Statement to drop user and login",
+      label: "撤销语句",
+      description: "用于删除用户和登录名的语句",
       rows: 3
     },
     {
       name: "inputs.renewStatement",
       type: "textarea",
-      label: "Renew Statement",
-      description: "username and expiration are dynamically provisioned",
+      label: "续订声明",
+      description: "用户名和过期时间将动态创建",
       isOptional: true,
       rows: 3
     }
@@ -273,7 +273,7 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
 
                 return (
                   <Field data-invalid={Boolean(error)} data-disabled={!isAllowed}>
-                    <FieldTitle>Gateway</FieldTitle>
+                    <FieldTitle>网关</FieldTitle>
                     <GatewayPicker
                       isDisabled={!isAllowed}
                       isError={Boolean(error)}
@@ -306,7 +306,7 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
           name="inputs.port"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="azure-sql-port">Port</FieldLabel>
+              <FieldLabel htmlFor="azure-sql-port">端口</FieldLabel>
               <Input
                 ref={field.ref}
                 id="azure-sql-port"
@@ -328,12 +328,12 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
           name="inputs.password"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="azure-sql-password">Password</FieldLabel>
+              <FieldLabel htmlFor="azure-sql-password">密码</FieldLabel>
               <SecretInput
                 {...field}
                 value={field.value ?? ""}
                 id="azure-sql-password"
-                placeholder="Enter database password"
+                placeholder="输入数据库密码"
                 isError={Boolean(error)}
                 aria-describedby={error ? "azure-sql-password-error" : undefined}
               />
@@ -347,9 +347,9 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
           render={({ field }) => (
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Enable SSL</FieldTitle>
+                <FieldTitle>启用 SSL</FieldTitle>
                 <FieldDescription>
-                  Configure a custom CA certificate for this connection.
+                  为此连接配置自定义 CA 证书。
                 </FieldDescription>
               </FieldContent>
               <Toggle
@@ -357,7 +357,7 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
                 checked={field.value ?? false}
                 onBlur={field.onBlur}
                 onCheckedChange={field.onChange}
-                aria-label="Enable SSL"
+                aria-label="启用 SSL"
               />
             </Field>
           )}
@@ -381,9 +381,9 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
               render={({ field }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>SSL Reject Unauthorized</FieldTitle>
+                    <FieldTitle>SSL 拒绝未授权</FieldTitle>
                     <FieldDescription>
-                      Verify the server certificate against the supplied certificate authorities.
+                      根据提供的证书颁发机构验证服务器证书。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -391,7 +391,7 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
                     checked={field.value ?? true}
                     onBlur={field.onBlur}
                     onCheckedChange={field.onChange}
-                    aria-label="SSL Reject Unauthorized"
+                    aria-label="SSL 拒绝未授权"
                   />
                 </Field>
               )}
@@ -405,7 +405,7 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
       <DynamicSecretProviderGroup
         id="azure-sql-statements"
         presentation="collapse"
-        title="Statements and Username Template"
+        title="语句与用户名模板"
       >
         <DynamicSecretProviderFields fields={statementFields} />
       </DynamicSecretProviderGroup>
@@ -413,7 +413,7 @@ const AzureSqlFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
       <DynamicSecretProviderGroup
         id="azure-sql-password"
         presentation="collapse"
-        title="Password Configuration (optional)"
+        title="密码配置（可选）"
       >
         <AzureSqlPasswordRequirements />
       </DynamicSecretProviderGroup>

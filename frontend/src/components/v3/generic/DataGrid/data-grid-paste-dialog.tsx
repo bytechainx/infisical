@@ -80,10 +80,10 @@ function PasteDialogImpl({ pasteDialog, onPasteDialogOpenChange, onCellsPaste }:
     <Dialog open={pasteDialog.open} onOpenChange={onOpenChange}>
       <DialogContent data-grid-popover="">
         <DialogHeader>
-          <DialogTitle>Do you want to add more rows?</DialogTitle>
+          <DialogTitle>是否要添加更多行？</DialogTitle>
           <DialogDescription>
-            We need <strong>{pasteDialog.rowsNeeded}</strong> additional row
-            {pasteDialog.rowsNeeded !== 1 ? "s" : ""} to paste everything from your clipboard.
+            我们需要 <strong>{pasteDialog.rowsNeeded}</strong> 额外行
+            {pasteDialog.rowsNeeded !== 1 ? "s" : ""} 以粘贴剪贴板中的所有内容。
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-3 py-1">
@@ -92,10 +92,10 @@ function PasteDialogImpl({ pasteDialog, onPasteDialogOpenChange, onCellsPaste }:
             {/* eslint-disable-next-line @typescript-eslint/no-use-before-define */}
             <RadioItem ref={expandRadioRef} name="expand-option" value="expand" defaultChecked />
             <div className="flex flex-col gap-1">
-              <span className="text-sm leading-none font-medium">Create new rows</span>
+              <span className="text-sm leading-none font-medium">创建新行</span>
               <span className="text-sm text-muted">
-                Add {pasteDialog.rowsNeeded} new row
-                {pasteDialog.rowsNeeded !== 1 ? "s" : ""} to the table and paste all data
+                添加 {pasteDialog.rowsNeeded} 新行
+                {pasteDialog.rowsNeeded !== 1 ? "s" : ""} 到表格并粘贴所有数据
               </span>
             </div>
           </label>
@@ -104,16 +104,16 @@ function PasteDialogImpl({ pasteDialog, onPasteDialogOpenChange, onCellsPaste }:
             {/* eslint-disable-next-line @typescript-eslint/no-use-before-define */}
             <RadioItem name="expand-option" value="no-expand" />
             <div className="flex flex-col gap-1">
-              <span className="text-sm leading-none font-medium">Keep current rows</span>
-              <span className="text-sm text-muted">Paste only what fits in the existing rows</span>
+              <span className="text-sm leading-none font-medium">保留当前行</span>
+              <span className="text-sm text-muted">仅粘贴可填入现有行的内容</span>
             </div>
           </label>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onCancel}>
-            Cancel
+            取消
           </Button>
-          <Button onClick={onContinue}>Continue</Button>
+          <Button onClick={onContinue}>继续</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -17,7 +17,7 @@ const runBadges = (run: TInfraRun) => <RunKindBadge run={run} />;
 
 const runSource = (run: TInfraRun) => (
   <Meta mono>
-    {`${run.branch} at ${run.commitSha}${run.pullRequestNumber ? `, pull request #${run.pullRequestNumber}` : ""}`}
+    {`${run.branch} 于 ${run.commitSha}${run.pullRequestNumber ? `, pull request #${run.pullRequestNumber}` : ""}`}
   </Meta>
 );
 
@@ -36,7 +36,7 @@ export const RunsTable = ({
   const columns: DataTableColumn<TInfraRun>[] = [
     {
       id: "message",
-      header: "Run",
+      header: "运行",
       primary: true,
       grow: true,
       minWidth: 280,
@@ -49,29 +49,29 @@ export const RunsTable = ({
         </RowLink>
       )
     },
-    { id: "status", header: "Status", width: 200, render: (run) => <RunStatusBadge run={run} /> },
+    { id: "status", header: "状态", width: 200, render: (run) => <RunStatusBadge run={run} /> },
     {
       id: "changes",
-      header: "Changes",
+      header: "更改",
       width: 160,
       render: (run) => <ChangeSummary run={run} />
     },
     {
       id: "trigger",
-      header: "Trigger",
+      header: "触发器",
       width: 200,
       text: (run) => INFRA_RUN_TRIGGER_LABELS[run.trigger],
       secondary: (run) => run.createdBy
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 112,
       text: (run) => formatInfraDuration(run.durationSeconds)
     },
     {
       id: "created",
-      header: "Started",
+      header: "已开始",
       width: 120,
       align: "end",
       render: (run) => <Inline justify="end">{formatInfraRelativeTime(run.createdAt)}</Inline>
@@ -79,7 +79,7 @@ export const RunsTable = ({
   ];
   return (
     <DataTable
-      label="Runs"
+      label="运行"
       rows={runs}
       columns={columns}
       getRowId={(run) => run.id}

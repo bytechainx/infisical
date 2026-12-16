@@ -14,8 +14,8 @@ export const VercelSyncDestinationSchema = BaseSecretSyncSchema().merge(
       .discriminatedUnion("scope", [
         z.object({
           scope: z.literal(VercelSyncScope.Project),
-          app: z.string().trim().min(1, "Project required"),
-          appName: z.string().trim().min(1, "Project required"),
+          app: z.string().trim().min(1, "项目为必填项"),
+          appName: z.string().trim().min(1, "项目为必填项"),
           env: z.nativeEnum(VercelEnvironmentType).or(z.string()),
           branch: z.string().trim().optional(),
           teamId: z.string().trim(),
@@ -23,7 +23,7 @@ export const VercelSyncDestinationSchema = BaseSecretSyncSchema().merge(
         }),
         z.object({
           scope: z.literal(VercelSyncScope.Team),
-          teamId: z.string().trim().min(1, "Team required"),
+          teamId: z.string().trim().min(1, "团队为必填项"),
           teamName: z.string().trim().optional(),
           targetEnvironments: z.array(z.nativeEnum(VercelEnvironmentType)).optional().default([]),
           applyToAllCustomEnvironments: z.boolean().optional().default(false),

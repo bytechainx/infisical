@@ -88,17 +88,17 @@ export const DeprecationBanners = ({
                 {isProduct ? (
                   catalogProduct && (
                     <Button variant="danger" size="xs" onClick={() => onContact(catalogProduct)}>
-                      Contact support
+                      联系技术支持
                     </Button>
                   )
                 ) : (
                   <Button variant="outline" size="xs" onClick={() => onManage(productId)}>
-                    Review plan
+                    查看方案
                   </Button>
                 )}
                 {hasDetail && (
                   <Button variant="ghost" size="xs" onClick={() => setDetail(entry)}>
-                    See what changes
+                    查看变更内容
                   </Button>
                 )}
               </div>

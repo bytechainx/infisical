@@ -179,7 +179,7 @@ export const AddGroupMembersModal = ({
   const onSubmit = async ({ members }: { members: MemberOption[] }) => {
     if (!groupId || !groupSlug) {
       createNotification({
-        text: "Some data is missing, please refresh the page and try again",
+        text: "部分数据缺失，请刷新页面后重试",
         type: "error"
       });
       return;
@@ -200,9 +200,7 @@ export const AddGroupMembersModal = ({
 
     if (succeededCount > 0) {
       createNotification({
-        text: `Successfully assigned ${succeededCount} member${
-          succeededCount === 1 ? "" : "s"
-        } to the group`,
+        text: `已成功将 ${succeededCount} 名成员${succeededCount === 1 ? "" : "s"}分配到该用户组`,
         type: "success"
       });
     }
@@ -228,17 +226,16 @@ export const AddGroupMembersModal = ({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Add Group Members</DialogTitle>
+          <DialogTitle>添加用户组成员</DialogTitle>
           <DialogDescription>
-            Search for members and assign them to this group. You can select multiple at once.
+            搜索成员并将其分配到此用户组。您可以一次选择多个成员。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           {isOidcManageGroupMembershipsEnabled && (
             <Alert variant="info">
               <AlertDescription>
-                User membership for this group is managed through your OIDC provider. Assign users
-                there; only machine identities can be added here.
+                此用户组的用户成员关系通过您的 OIDC 提供商管理。请在提供商处分配用户；此处仅可添加机器身份。
               </AlertDescription>
             </Alert>
           )}
@@ -248,15 +245,15 @@ export const AddGroupMembersModal = ({
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="add-group-members">
-                  {isOidcManageGroupMembershipsEnabled ? "Machine Identities" : "Members"}
+                  {isOidcManageGroupMembershipsEnabled ? "机器身份" : "成员"}
                 </FieldLabel>
                 <Combobox
                   id="add-group-members"
                   multiple
                   placeholder={
                     isOidcManageGroupMembershipsEnabled
-                      ? "Search and select machine identities..."
-                      : "Search and select users or machine identities..."
+                      ? "搜索并选择机器身份..."
+                      : "搜索并选择用户或机器身份..."
                   }
                   searchAriaLabel="Search members"
                   value={value}
@@ -278,7 +275,7 @@ export const AddGroupMembersModal = ({
           />
           <DialogFooter>
             <Button variant="ghost" type="button" onClick={() => handleOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant={scopeVariant}
@@ -287,8 +284,8 @@ export const AddGroupMembersModal = ({
               isDisabled={isSubmitting || selectedCount === 0}
             >
               {selectedCount > 0
-                ? `Assign ${selectedCount} Member${selectedCount === 1 ? "" : "s"}`
-                : "Assign Members"}
+                ? `分配 ${selectedCount} 名成员${selectedCount === 1 ? "" : "s"}`
+                : "分配成员"}
             </Button>
           </DialogFooter>
         </form>

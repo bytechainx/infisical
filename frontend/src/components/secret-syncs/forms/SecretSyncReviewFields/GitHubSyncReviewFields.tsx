@@ -18,7 +18,7 @@ export const GitHubSyncReviewFields = () => {
     case GitHubSyncScope.Repository:
       ScopeComponents = (
         <Detail>
-          <DetailLabel>Repository</DetailLabel>
+          <DetailLabel>仓库</DetailLabel>
           <DetailValue>
             {config.owner}/{config.repo}
           </DetailValue>
@@ -29,11 +29,11 @@ export const GitHubSyncReviewFields = () => {
       ScopeComponents = (
         <>
           <Detail>
-            <DetailLabel>Organization</DetailLabel>
+            <DetailLabel>组织</DetailLabel>
             <DetailValue>{config.org}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Visibility</DetailLabel>
+            <DetailLabel>可见性</DetailLabel>
             <DetailValue className="capitalize">{config.visibility}</DetailValue>
           </Detail>
         </>
@@ -43,13 +43,13 @@ export const GitHubSyncReviewFields = () => {
       ScopeComponents = (
         <>
           <Detail>
-            <DetailLabel>Repository</DetailLabel>
+            <DetailLabel>仓库</DetailLabel>
             <DetailValue>
               {config.owner}/{config.repo}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Environment</DetailLabel>
+            <DetailLabel>环境</DetailLabel>
             <DetailValue className="capitalize">{config.env}</DetailValue>
           </Detail>
         </>
@@ -65,11 +65,11 @@ export const GitHubSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Secret Type</DetailLabel>
+        <DetailLabel>密钥类型</DetailLabel>
         <DetailValue>{getGitHubSyncSecretTypeName(config.secretType)}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue className="capitalize">{config.scope.replace("-", " ")}</DetailValue>
       </Detail>
       {ScopeComponents}

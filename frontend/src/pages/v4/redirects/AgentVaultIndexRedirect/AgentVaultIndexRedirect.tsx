@@ -25,7 +25,7 @@ export const AgentVaultIndexRedirect = () => {
   const { isPermissionLoaded, canSetUp, isLoaded, isFailed, isVisible, nextStep } = progress;
 
   if (!isPermissionLoaded || (canSetUp && !isLoaded && !isFailed))
-    return <Loader size="page" label="Loading Agent Vault" />;
+    return <Loader size="page" label="正在加载 Agent Vault" />;
 
   if (isVisible && nextStep)
     return <Navigate replace {...agentVaultSetupStepLink(nextStep, orgId, projectId, progress)} />;

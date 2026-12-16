@@ -38,7 +38,7 @@ export const OrganizationRoleField = <TOption extends OrganizationRoleOption>({
 }: OrganizationRoleFieldProps<TOption>) => (
   <Field>
     <FieldLabel htmlFor={id} className="flex items-center gap-1.5">
-      Assign organization role
+      分配组织角色
       <Tooltip>
         <TooltipTrigger asChild>
           <span>
@@ -46,7 +46,7 @@ export const OrganizationRoleField = <TOption extends OrganizationRoleOption>({
           </span>
         </TooltipTrigger>
         <TooltipContent className="max-w-md">
-          Select which organization role you want to assign to the user.
+          选择要分配给该用户的组织角色。
         </TooltipContent>
       </Tooltip>
     </FieldLabel>
@@ -58,10 +58,10 @@ export const OrganizationRoleField = <TOption extends OrganizationRoleOption>({
       getOptionValue={(option) => option.slug}
       getOptionLabel={(option) => option.name}
       getOptionKeywords={(option) => (option.description ? [option.description] : [])}
-      placeholder="Select role..."
-      searchPlaceholder="Search roles..."
+      placeholder="选择角色..."
+      searchPlaceholder="搜索角色..."
       searchAriaLabel="Search organization roles"
-      emptyMessage="No organization roles found."
+      emptyMessage="未找到组织角色。"
       isError={isError}
       isLoading={isLoading}
       modal
@@ -73,7 +73,7 @@ export const OrganizationRoleField = <TOption extends OrganizationRoleOption>({
               {option.description}
             </p>
           ) : (
-            <p className="text-xs leading-4 text-muted/65">No Description</p>
+            <p className="text-xs leading-4 text-muted/65">暂无描述</p>
           )}
         </div>
       )}

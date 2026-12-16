@@ -80,7 +80,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
   const columns: DataTableColumn<TPkiInstallation>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 240,
@@ -95,20 +95,20 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
     },
     {
       id: "certificate",
-      header: "Certificate",
+      header: "证书",
       width: 220,
       text: (installation) => installation.primaryCertName ?? "",
       render: (installation) => installation.primaryCertName
     },
     {
       id: "gateway",
-      header: "Gateway",
+      header: "网关",
       width: 160,
       render: (installation) => installation.locationDetails.gatewayName
     },
     {
       id: "certs",
-      header: "Certs",
+      header: "证书",
       width: 80,
       align: "end",
       render: (installation) =>
@@ -116,7 +116,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
     },
     {
       id: "seen",
-      header: "Last seen",
+      header: "上次在线",
       width: 160,
       render: (installation) => timestamp(installation.lastSeenAt)
     }
@@ -126,8 +126,8 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
     <EmptyState
       size="sm"
       icon="server"
-      title="No installations found"
-      description="Run a discovery job to find the certificates served across your infrastructure."
+      title="未找到安装记录"
+      description="运行发现作业以查找整个基础设施中提供的证书。"
     />
   );
   if (error)
@@ -136,7 +136,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
         ghost={false}
         size="sm"
         icon="alert-c"
-        title="Couldn't load installations"
+        title="无法加载安装"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -146,8 +146,8 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
     <Stack gap="toolbar">
       <Input
         icon="search"
-        aria-label="Search installations"
-        placeholder="Search by name, host, IP, domain or path"
+        aria-label="搜索安装"
+        placeholder="按名称、主机、IP、域名或路径搜索"
         value={search}
         onChange={(event) => {
           setSearch(event.target.value);
@@ -155,7 +155,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
         }}
       />
       <DataTable
-        label="Installations"
+        label="安装"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -173,7 +173,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
                 onSelect={() => setEditing(installation)}
               >
                 <Icon name="pencil" />
-                Edit installation
+                编辑安装
               </DropdownMenuItem>
               {canSetKeystorePassword(installation) && (
                 <DropdownMenuItem
@@ -191,7 +191,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
                 onSelect={() => setDeleting(installation)}
               >
                 <Icon name="trash" />
-                Delete installation
+                删除安装
               </DropdownMenuItem>
             </>
           )
@@ -199,7 +199,7 @@ export const InstallationsTab = ({ orgId, projectId }: { orgId: string; projectI
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Installation pages"
+              label="安装页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

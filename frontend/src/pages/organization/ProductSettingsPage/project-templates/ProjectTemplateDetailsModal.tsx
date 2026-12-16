@@ -76,9 +76,7 @@ const ProjectTemplateForm = ({ onComplete, projectTemplate, projectType }: FormP
 
     const template = await mutation;
     createNotification({
-      text: `Successfully ${
-        projectTemplate ? "updated template details" : "created project template"
-      }`,
+      text: `已成功 ${projectTemplate ? "updated template details" : "created project template"}`,
       type: "success"
     });
 
@@ -88,18 +86,18 @@ const ProjectTemplateForm = ({ onComplete, projectTemplate, projectType }: FormP
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <Field>
-        <FieldLabel>Name</FieldLabel>
+        <FieldLabel>名称</FieldLabel>
         <Input
           autoFocus
           placeholder="my-project-template"
           {...register("name")}
           autoComplete="off"
         />
-        <FieldDescription>Name must be slug-friendly</FieldDescription>
+        <FieldDescription>名称必须符合 slug 格式</FieldDescription>
         {errors.name?.message && <FieldError>{errors.name.message}</FieldError>}
       </Field>
       <Field className="mt-4">
-        <FieldLabel>Description (optional)</FieldLabel>
+        <FieldLabel>描述（可选）</FieldLabel>
         <TextArea
           className="max-h-80 min-h-40 max-w-full min-w-full"
           {...register("description")}
@@ -108,7 +106,7 @@ const ProjectTemplateForm = ({ onComplete, projectTemplate, projectType }: FormP
       </Field>
       <DialogFooter className="mt-4">
         <DialogClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </DialogClose>
         <Button
           size="sm"
@@ -117,7 +115,7 @@ const ProjectTemplateForm = ({ onComplete, projectTemplate, projectType }: FormP
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          {projectTemplate ? "Update" : "Add"} Template
+          {projectTemplate ? "更新" : "添加"} 模板
         </Button>
       </DialogFooter>
     </form>
@@ -136,7 +134,7 @@ export const ProjectTemplateDetailsModal = ({
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>
-            {projectTemplate ? "Edit Project Template Details" : "Create Project Template"}
+            {projectTemplate ? "编辑项目模板详情" : "创建项目模板"}
           </DialogTitle>
         </DialogHeader>
         <ProjectTemplateForm

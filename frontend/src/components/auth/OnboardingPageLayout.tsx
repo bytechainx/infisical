@@ -17,7 +17,7 @@ export const OnboardingProgress = ({
 }: Pick<Props, "currentStep" | "totalSteps">) => (
   <div
     role="progressbar"
-    aria-label={`Step ${currentStep} of ${totalSteps}`}
+    aria-label={`第 ${currentStep} 步，共 ${totalSteps} 步`}
     aria-valuemin={1}
     aria-valuemax={totalSteps}
     aria-valuenow={currentStep}

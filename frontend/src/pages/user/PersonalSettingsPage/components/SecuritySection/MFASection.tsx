@@ -94,9 +94,9 @@ export const MFASection = () => {
     return (
       <Alert variant="danger">
         <CircleAlertIcon />
-        <AlertTitle>Two-factor authentication settings could not be loaded</AlertTitle>
+        <AlertTitle>无法加载双因素认证设置</AlertTitle>
         <AlertDescription>
-          <p>Check your connection and try again.</p>
+          <p>请检查您的连接并重试。</p>
           <Button
             size="sm"
             variant="outline"
@@ -110,7 +110,7 @@ export const MFASection = () => {
               ])
             }
           >
-            Retry
+            重试
           </Button>
         </AlertDescription>
       </Alert>
@@ -119,7 +119,7 @@ export const MFASection = () => {
 
   if (isPending || !user) {
     return (
-      <Card aria-label="Loading two-factor authentication settings">
+      <Card aria-label="正在加载双重身份验证设置">
         <Skeleton className="h-6 w-64" />
         <Skeleton className="h-4 w-full max-w-2xl" />
         <Skeleton className="h-24 w-full" />
@@ -135,10 +135,10 @@ export const MFASection = () => {
             id="two-factor-authentication-title"
             className="font-alliance text-lg leading-none font-normal"
           >
-            Two-Factor Authentication
+            双因素认证
           </h2>
           <CardDescription>
-            Two-factor authentication is managed by your identity provider for LDAP accounts.
+            LDAP 账户的双因素认证由您的身份提供程序管理。
           </CardDescription>
         </CardHeader>
       </Card>
@@ -181,21 +181,21 @@ export const MFASection = () => {
         id="two-factor-authentication-title"
         className="flex flex-wrap items-center gap-1.5 font-alliance text-lg leading-none font-normal"
       >
-        Two-Factor Authentication
+        双因素认证
         {user.isMfaEnabled ? (
           <Badge variant="success">
-            <ShieldCheckIcon /> Enabled
+            <ShieldCheckIcon /> 已启用
           </Badge>
         ) : (
           <Badge variant="danger">
-            <CircleAlertIcon /> Not enabled
+            <CircleAlertIcon /> 未启用
           </Badge>
         )}
       </h2>
       <CardDescription>
         {user.isMfaEnabled
-          ? "Manage your methods and recovery options."
-          : "Two-factor authentication adds an additional layer of security to your account by requiring more than just a password to sign in."}
+          ? "管理您的验证方式和恢复选项。"
+          : "双因素认证要求在登录时提供密码之外的验证方式，为您的账户增加一层额外保护。"}
       </CardDescription>
     </CardHeader>
   );
@@ -208,11 +208,11 @@ export const MFASection = () => {
             id="preferred-2fa-method-title"
             className="shrink-0 font-alliance text-sm font-normal"
           >
-            Preferred 2FA method
+            首选 2FA 方式
           </h3>
           <Separator className="flex-1" />
         </div>
-        <CardDescription>Set the method used first when signing in to Infisical.</CardDescription>
+        <CardDescription>设置登录 Infisical 时优先使用的方式。</CardDescription>
       </CardHeader>
       <div className="max-w-xs">
         <Select
@@ -221,7 +221,7 @@ export const MFASection = () => {
           disabled={isChangingPreferred || availableMethods.length === 0}
         >
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Select a method" />
+            <SelectValue placeholder="选择方法" />
           </SelectTrigger>
           <SelectContent>
             {availableMethods.map((method) => {
@@ -265,7 +265,7 @@ export const MFASection = () => {
             isDisabled={isMfaEnforced}
             onClick={() => setIsDisableOpen(true)}
           >
-            <PowerIcon /> Disable 2FA
+            <PowerIcon /> 禁用 2FA
           </Button>
         ) : (
           <Button
@@ -273,7 +273,7 @@ export const MFASection = () => {
             isDisabled={isEnabling || !canEnable}
             onClick={() => setIsEnableOpen(true)}
           >
-            <ShieldCheckIcon /> Enable two-factor authentication
+            <ShieldCheckIcon /> 启用双因素认证
           </Button>
         )}
       </div>
@@ -299,17 +299,15 @@ export const MFASection = () => {
       <AlertDialog open={isEnableOpen} onOpenChange={setIsEnableOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Enable two-factor authentication?</AlertDialogTitle>
+            <AlertDialogTitle>确定要启用双因素认证吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This turns on two-factor authentication using {MFA_METHOD_LABELS[selectedMethod]} as
-              your preferred method. You&apos;ll be shown a set of recovery codes to save right
-              after.
+              这将使用以下方式开启双因素认证： {MFA_METHOD_LABELS[selectedMethod]} 作为您的首选方式。随后系统将显示一组恢复代码供您保存。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="neutral" isPending={isEnabling} onClick={handleEnable}>
-              Enable
+              启用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -321,15 +319,13 @@ export const MFASection = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Disable two-factor authentication?</AlertDialogTitle>
+            <AlertDialogTitle>禁用双重身份验证？</AlertDialogTitle>
             <AlertDialogDescription>
-              You will first be asked to verify with MFA. After that, you will no longer be prompted
-              for a second factor when signing in. Your configured methods are kept, but your
-              current recovery codes are invalidated. Re-enabling issues a fresh set.
+              系统会先要求您进行 MFA 验证。之后，您在登录时将不再需要二次验证。您已配置的验证方式会保留，但当前的恢复代码将失效。重新启用时将生成一组新的恢复代码。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isDisabling}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isDisabling}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={isDisabling}
@@ -338,7 +334,7 @@ export const MFASection = () => {
                 handleDisable();
               }}
             >
-              Disable
+              禁用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -357,10 +353,9 @@ export const MFASection = () => {
           onEscapeKeyDown={(e) => !hasAcknowledgedCodes && e.preventDefault()}
         >
           <DialogHeader>
-            <DialogTitle>Save your recovery codes</DialogTitle>
+            <DialogTitle>保存您的恢复码</DialogTitle>
             <DialogDescription>
-              Store these somewhere safe. Each code can only be used once, and this is the only time
-              they are shown.
+              请将它们妥善保存在安全的地方。每个代码仅可使用一次，且仅在此处显示一次。
             </DialogDescription>
           </DialogHeader>
           <div className="max-h-80 overflow-y-auto">

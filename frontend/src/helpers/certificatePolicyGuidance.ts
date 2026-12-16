@@ -677,7 +677,7 @@ const validateDomainComponents = (
     notices.push(
       toNotice({
         message: `Domain components "${formatted}" are denied by this policy.`,
-        label: "Denied",
+        label: "已拒绝",
         items: listSequences(denied)
       })
     );
@@ -1008,7 +1008,7 @@ export const evaluateSubjectStep = ({
         subjectNotices.push(
           toNotice({
             message: `${label} rows are required.`,
-            label: "Required",
+            label: "必填",
             items: listSequences(sequences)
           })
         );

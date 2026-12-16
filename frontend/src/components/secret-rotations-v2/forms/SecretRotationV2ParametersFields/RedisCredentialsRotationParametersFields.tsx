@@ -29,32 +29,31 @@ export const RedisCredentialsRotationParametersFields = () => {
                 tooltip={
                   <div className="flex flex-col gap-4">
                     <p>
-                      This is the access control permissions that will be set for the issued Redis
-                      users. The format must be a valid Redis ACL pattern.
+                      这是将为签发的 Redis 用户设置的访问控制权限。格式必须为有效的 Redis ACL 模式。
                     </p>
                     <p>
-                      The default value is{" "}
+                      默认值为{" "}
                       <code className="rounded-sm bg-container px-1 py-0.5 font-mono font-medium text-foreground">
                         ~* +@all
                       </code>
-                      . You can modify it to suit your needs.
+                      。您可以根据需要进行修改。
                     </p>
                     <p>
-                      For more information, please refer to the{" "}
+                      如需了解更多信息，请参阅{" "}
                       <a
                         className="font-medium underline"
                         href="https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Redis ACL documentation
+                        Redis ACL 文档
                       </a>
                       .
                     </p>
                   </div>
                 }
               >
-                Permission Scope
+                权限范围
               </FieldLabelWithTooltip>
               <Input
                 ref={ref}

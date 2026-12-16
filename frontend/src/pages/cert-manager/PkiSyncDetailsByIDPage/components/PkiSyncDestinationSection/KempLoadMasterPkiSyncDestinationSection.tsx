@@ -12,7 +12,7 @@ export const KempLoadMasterPkiSyncDestinationSection = ({ pkiSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Virtual Service</DetailLabel>
+      <DetailLabel>虚拟服务</DetailLabel>
       <DetailValue>{pkiSync.destinationConfig.virtualServiceId}</DetailValue>
     </Detail>
   );

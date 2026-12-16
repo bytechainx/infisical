@@ -115,7 +115,7 @@ export const ProjectMembersTab = () => {
   const columns: DataTableColumn<TWorkspaceUser>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (member) => (
@@ -127,7 +127,7 @@ export const ProjectMembersTab = () => {
           {personName(member.user) ?? (member.user.email || member.inviteEmail || <Muted>-</Muted>)}
           {member.user.isOrgMembershipPending && (
             <span className={accessStyles.linkBadges}>
-              <Badge>Pending</Badge>
+              <Badge>待处理</Badge>
             </span>
           )}
         </RowLink>
@@ -135,7 +135,7 @@ export const ProjectMembersTab = () => {
     },
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       sortable: true,
       grow: true,
       render: (member) => <span>{member.user.email || member.inviteEmail}</span>
@@ -158,7 +158,7 @@ export const ProjectMembersTab = () => {
               onSelect={() => setAssuming({ id: member.user.id, type: ActorType.USER })}
             >
               <Icon name="user" />
-              Assume privileges
+              临时提权
             </DropdownMenuItem>
             <DropdownMenuSeparator />
           </>
@@ -169,7 +169,7 @@ export const ProjectMembersTab = () => {
           onSelect={() => setRemoving(member)}
         >
           <Icon icon={UserXIcon} />
-          {`Remove user from ${accessNoun(scope.projectType)}`}
+          {`从 ${accessNoun(scope.projectType)} 中移除用户`}
         </DropdownMenuItem>
       </>
     )
@@ -198,7 +198,7 @@ export const ProjectMembersTab = () => {
     <Stack gap="toolbar">
       <FilterBar
         editor="batched"
-        label={`${accessLabel(scope.projectType, "user")} filters`}
+        label={`${accessLabel(scope.projectType, "user")} 筛选条件`}
         fields={[
           {
             key: "role",
@@ -215,8 +215,8 @@ export const ProjectMembersTab = () => {
         search={
           <Input
             icon="search"
-            aria-label={`Search ${accessLabel(scope.projectType, "users").toLowerCase()}...`}
-            placeholder={`Search ${accessLabel(scope.projectType, "users").toLowerCase()}...`}
+            aria-label={`搜索 ${accessLabel(scope.projectType, "users").toLowerCase()}...`}
+            placeholder={`搜索 ${accessLabel(scope.projectType, "users").toLowerCase()}...`}
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -233,7 +233,7 @@ export const ProjectMembersTab = () => {
             }
             onClick={() => setAdding(true)}
           >
-            {`Add users to ${accessNoun(scope.projectType)}`}
+            {`向 ${accessNoun(scope.projectType)} 添加用户`}
           </Button>
         }
       />
@@ -250,7 +250,7 @@ export const ProjectMembersTab = () => {
         onSortChange={list.setSort}
         empty={
           (Boolean(members.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load users" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载用户" />
           )) ||
           (searching ? (
             <NoResultsState
@@ -264,7 +264,7 @@ export const ProjectMembersTab = () => {
             <EmptyState
               size="sm"
               icon="user"
-              title={`No ${accessLabel(scope.projectType, "users").toLowerCase()} found`}
+              title={`未找到 ${accessLabel(scope.projectType, "users").toLowerCase()}`}
             />
           ))
         }

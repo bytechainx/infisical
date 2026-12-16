@@ -86,28 +86,28 @@ const STEP_META: Record<
 > = {
   destination: {
     short: "Where to sync",
-    subtitle: "Choose a connection and configure the target location.",
+    subtitle: "选择连接并配置目标位置。",
     rightLabel: "DESTINATION",
     rightDescription:
       "Choose the connection and the destination where certificates will be pushed. The available fields depend on the selected service."
   },
   targetHost: {
     short: "Which machine to reach",
-    subtitle: "Name the machine this sync delivers to and how to reach it.",
+    subtitle: "为此同步要分发到的目标机器命名并指定访问方式。",
     rightLabel: "TARGET HOST",
     rightDescription:
       "An LDAP Connection supplies the credential for a whole domain rather than one machine, so each sync names its own host.\n\nMachines found in the directory are offered as suggestions, and you can enter one that is not listed."
   },
   options: {
     short: "Sync behavior",
-    subtitle: "Control how certificates are written and whether they sync automatically.",
+    subtitle: "控制证书的写入方式及是否自动同步。",
     rightLabel: "SYNC OPTIONS",
     rightDescription:
       "Control how certificates are synced, such as whether stale certificates are removed and whether the root CA is included. Auto-Sync pushes changes automatically as they occur."
   },
   mappings: {
     short: "Field mappings",
-    subtitle: "Map each certificate component to the field names used at the destination.",
+    subtitle: "将每个证书组件映射到目标位置使用的字段名称。",
     rightLabel: "MAPPINGS",
     rightDescription:
       "Map each certificate component (certificate, private key, and chain) to the field names used at the destination."
@@ -120,28 +120,28 @@ const STEP_META: Record<
   },
   hostCommands: {
     short: "Commands on the host",
-    subtitle: "Check the host before the sync, and run a command after it.",
+    subtitle: "在同步前检查主机，并在同步后运行命令。",
     rightLabel: "COMMANDS",
     rightDescription:
       "The health check runs first. If the host is not ready, the sync stops and no certificate is delivered.\n\nThe post-sync command runs after the certificates are written, so a service can reload and pick up the new one. It only runs when the sync delivers a certificate. If either command fails, the sync is marked failed."
   },
   details: {
     short: "Name and description",
-    subtitle: "Give this sync a name and an optional description.",
+    subtitle: "为此同步指定名称和可选描述。",
     rightLabel: "DETAILS",
     rightDescription:
       "Give this sync a name and an optional description so your team can identify it later."
   },
   certificates: {
     short: "Certificates to sync",
-    subtitle: "Link the certificates this sync pushes.",
+    subtitle: "关联此同步推送的证书。",
     rightLabel: "CERTIFICATES",
     rightDescription:
       "Anything in the application matching these filters is synced as it is issued. A sync with no filters syncs nothing."
   },
   review: {
     short: "Confirm and create",
-    subtitle: "Double-check everything before creating the sync.",
+    subtitle: "创建同步前请仔细核对所有配置。",
     rightLabel: "REVIEW",
     rightDescription:
       "Review the configuration and create the sync. Every setting can be edited afterward from the sync's details."
@@ -320,7 +320,7 @@ export const CreatePkiSyncForm = ({
       });
 
       createNotification({
-        text: `Successfully created ${destinationName} Certificate Sync`,
+        text: `已成功创建 ${destinationName} 证书同步`,
         type: "success"
       });
       setShowConfirmation(false);
@@ -447,7 +447,7 @@ export const CreatePkiSyncForm = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Setup steps
+              设置步骤
             </p>
             <Stepper
               activeStep={selectedTabIndex}
@@ -460,7 +460,7 @@ export const CreatePkiSyncForm = ({
                     key={tab.key}
                     index={index}
                     title={<StepTitle name={tab.name} isOptional={tab.isOptional} />}
-                    titleText={tab.isOptional ? `${tab.name} (optional)` : tab.name}
+                    titleText={tab.isOptional ? `${tab.name}（可选）` : tab.name}
                     description={STEP_META[tab.key].short}
                   />
                 ))}
@@ -489,10 +489,9 @@ export const CreatePkiSyncForm = ({
                     <Field className="mt-2">
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <Label htmlFor="auto-sync-enabled">Auto-sync on change</Label>
+                          <Label htmlFor="auto-sync-enabled">变更时自动同步</Label>
                           <FieldDescription>
-                            When certificates in the selected list change, sync automatically. Turn
-                            off to only sync manually.
+                            当所选列表中的证书发生变更时自动同步。关闭则仅支持手动同步。
                           </FieldDescription>
                         </FieldContent>
                         <Toggle
@@ -533,13 +532,13 @@ export const CreatePkiSyncForm = ({
             <div className="mb-auto">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Step {selectedTabIndex + 1} · {currentDetail.rightLabel}
+                  步骤 {selectedTabIndex + 1} · {currentDetail.rightLabel}
                 </p>
                 <DocumentationLinkBadge
                   href={`https://infisical.com/docs/documentation/platform/pki/applications/certificate-syncs/${destination}`}
                 />
               </div>
-              <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+              <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
               {rightDescription.split("\n\n").map((paragraph) => (
                 <p key={paragraph} className="mt-2 text-sm leading-relaxed text-muted">
                   {paragraph}
@@ -552,11 +551,11 @@ export const CreatePkiSyncForm = ({
 
       <SheetFooter className="shrink-0 items-center justify-between border-t">
         <span className="text-xs text-muted">
-          Step {selectedTabIndex + 1} of {FORM_TABS.length}
+          步骤 {selectedTabIndex + 1} 共 {FORM_TABS.length}
         </span>
         <div className="flex items-center gap-3">
           <Button type="button" variant="outline" onClick={handleBack}>
-            {selectedTabIndex === 0 ? "Cancel" : "Back"}
+            {selectedTabIndex === 0 ? "取消" : "返回"}
           </Button>
           <Button
             type="button"
@@ -565,7 +564,7 @@ export const CreatePkiSyncForm = ({
             isPending={isFinalStep && createPkiSync.isPending}
             isDisabled={isNextBusy}
           >
-            {isFinalStep ? "Create Sync" : "Continue"}
+            {isFinalStep ? "创建同步" : "继续"}
           </Button>
         </div>
       </SheetFooter>
@@ -581,32 +580,29 @@ export const CreatePkiSyncForm = ({
             <AlertDialogMedia>
               <AlertTriangleIcon className="text-warning" />
             </AlertDialogMedia>
-            <AlertDialogTitle>Certificate Sync Behavior</AlertDialogTitle>
+            <AlertDialogTitle>证书同步行为</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="flex flex-col gap-2">
-                <p>Infisical is the source of truth for synced destinations.</p>
+                <p>Infisical 是同步目标的唯一可信来源。</p>
                 <p>
-                  Certificates in the destination will be overwritten, and any direct edits there
-                  may be overwritten by future syncs.
+                  目标位置中的证书将被覆盖，且在该处进行的任何直接修改都可能在后续同步中被覆盖。
                 </p>
                 {syncOption?.canRemoveCertificates && canRemoveCertificates && (
                   <p>
-                    Certificates that leave this sync will be deleted from {destinationName},
-                    whether they stopped being active, were deleted, or stopped matching the
-                    sync&apos;s filters.
+                    移出此同步的证书将从以下目标删除： {destinationName}，无论它们是已停用、已删除，还是不再匹配该同步的筛选条件。
                   </p>
                 )}
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={createPkiSync.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={createPkiSync.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="project"
               isDisabled={createPkiSync.isPending}
               onClick={handleSubmit(onSubmit, onInvalid)}
             >
-              I Understand
+              我已了解
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

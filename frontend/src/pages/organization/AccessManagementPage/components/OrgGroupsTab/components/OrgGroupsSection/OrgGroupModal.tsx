@@ -38,12 +38,12 @@ import { GroupWizardSteps } from "./groupWizardSteps";
 import { OrgGroupLinkForm } from "./OrgGroupLinkForm";
 
 const GroupFormSchema = z.object({
-  name: z.string().min(1, "Name cannot be empty").max(255, "Name must be 255 characters or fewer"),
+  name: z.string().min(1, "名称不能为空").max(255, "名称不能超过 255 个字符"),
   slug: z
     .string()
-    .min(5, "Slug must be at least 5 characters long")
-    .max(255, "Slug must be 255 characters or fewer")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
+    .min(5, "Slug 至少需要 5 个字符")
+    .max(255, "Slug 不能超过 255 个字符")
+    .regex(/^[a-z0-9-]+$/, "标识只能包含小写字母、数字和连字符"),
   role: z.object({ name: z.string(), slug: z.string() })
 });
 
@@ -133,7 +133,7 @@ export const OrgGroupModal = ({
     reset();
 
     createNotification({
-      text: `Successfully ${popUp?.group?.data ? "updated" : "created"} group`,
+      text: `已成功${popUp?.group?.data ? "updated" : "created"}用户组`,
       type: "success"
     });
   };
@@ -152,10 +152,10 @@ export const OrgGroupModal = ({
         name="name"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="name">Name</FieldLabel>
+            <FieldLabel htmlFor="name">名称</FieldLabel>
             <Input
               id="name"
-              placeholder="Engineering"
+              placeholder="工程"
               isError={Boolean(error)}
               {...field}
               onChange={(e) => {
@@ -178,8 +178,8 @@ export const OrgGroupModal = ({
         name="slug"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="slug">Slug</FieldLabel>
-            <Input id="slug" placeholder="engineering" isError={Boolean(error)} {...field} />
+            <FieldLabel htmlFor="slug">标识</FieldLabel>
+            <Input id="slug" placeholder="工程" isError={Boolean(error)} {...field} />
             <FieldError>{error?.message}</FieldError>
           </Field>
         )}
@@ -189,11 +189,11 @@ export const OrgGroupModal = ({
         name="role"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="role">{isCreateMode ? "Role" : "Update Role"}</FieldLabel>
+            <FieldLabel htmlFor="role">{isCreateMode ? "角色" : "更新角色"}</FieldLabel>
             <Combobox
               id="role"
               options={roles}
-              placeholder="Select role..."
+              placeholder="选择角色..."
               searchAriaLabel="Search roles"
               isClearable={false}
               onValueChange={onChange}
@@ -210,7 +210,7 @@ export const OrgGroupModal = ({
       />
       <DialogFooter>
         <Button variant="ghost" type="button" onClick={() => handlePopUpClose("group")}>
-          Cancel
+          取消
         </Button>
         <Button
           variant={scopeVariant}
@@ -218,7 +218,7 @@ export const OrgGroupModal = ({
           isPending={createIsLoading || updateIsLoading}
           isDisabled={createIsLoading || updateIsLoading}
         >
-          {isCreateMode ? "Create" : "Update"}
+          {isCreateMode ? "创建" : "更新"}
         </Button>
       </DialogFooter>
     </form>
@@ -240,7 +240,7 @@ export const OrgGroupModal = ({
           <DialogTitle>{modalTitle}</DialogTitle>
           {showToggle && (
             <DialogDescription>
-              Create a new group or assign an existing one from the parent organization
+              创建新用户组，或从父组织分配现有用户组
             </DialogDescription>
           )}
         </DialogHeader>
@@ -252,8 +252,8 @@ export const OrgGroupModal = ({
           >
             <div className="flex items-center justify-center gap-2">
               <TabsList>
-                <TabsTrigger value={GroupWizardSteps.CreateGroup}>Create New</TabsTrigger>
-                <TabsTrigger value={GroupWizardSteps.LinkGroup}>Assign Existing</TabsTrigger>
+                <TabsTrigger value={GroupWizardSteps.CreateGroup}>新建</TabsTrigger>
+                <TabsTrigger value={GroupWizardSteps.LinkGroup}>分配已有</TabsTrigger>
               </TabsList>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -263,17 +263,14 @@ export const OrgGroupModal = ({
                 </TooltipTrigger>
                 <TooltipContent side="right" className="max-w-sm">
                   <p className="mb-2 text-label">
-                    You can add groups to your sub-organization in one of two ways:
+                    您可以通过以下两种方式之一向子组织添加用户组：
                   </p>
                   <ul className="ml-3.5 flex list-disc flex-col gap-y-4">
                     <li className="text-foreground-secondary">
-                      <strong className="text-foreground">Create New</strong> – Create a new group
-                      for this sub-organization. It will be managed at the sub-organization level.
+                      <strong className="text-foreground">新建</strong> – 为此子组织创建新用户组。该用户组将在子组织级别进行管理。
                     </li>
                     <li>
-                      <strong className="text-foreground">Assign Existing</strong> – Link an
-                      existing group from the parent organization. The group stays managed at the
-                      parent level.
+                      <strong className="text-foreground">分配已有</strong> – 关联来自父组织的现有用户组。该用户组仍保留在父级进行管理。
                     </li>
                   </ul>
                 </TooltipContent>

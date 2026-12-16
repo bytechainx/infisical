@@ -57,7 +57,7 @@ const LocationDetails = ({
         <DetailLabel>
           {resource
             ? RESOURCE_DESCRIPTION_HELPER[resource.dataSourceType].singularTitle
-            : "Resource"}
+            : "资源"}
         </DetailLabel>
         <DetailValue className="flex items-center gap-1.5">
           {resource && (
@@ -70,11 +70,11 @@ const LocationDetails = ({
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Data Source</DetailLabel>
+        <DetailLabel>数据源</DetailLabel>
         <DetailValue>{resource ? resource.dataSourceName : "-"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>File</DetailLabel>
+        <DetailLabel>文件</DetailLabel>
         <DetailValue>
           {details.link ? (
             <a
@@ -90,48 +90,48 @@ const LocationDetails = ({
             position
           )}
           {details.symlinkFile && (
-            <p className="text-xs text-muted">Linked from {details.symlinkFile}</p>
+            <p className="text-xs text-muted">关联自 {details.symlinkFile}</p>
           )}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Lines</DetailLabel>
+        <DetailLabel>行数</DetailLabel>
         <DetailValue>
           {formatRange(details.startLine, details.endLine)}
           <p className="text-xs text-muted">
-            Columns {formatRange(details.startColumn, details.endColumn)}
+            列 {formatRange(details.startColumn, details.endColumn)}
           </p>
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Commit</DetailLabel>
+        <DetailLabel>提交</DetailLabel>
         <DetailValue>
           {details.commit.slice(0, 7)}
           {details.message && <p className="line-clamp-3 text-xs text-muted">{details.message}</p>}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Author</DetailLabel>
+        <DetailLabel>作者</DetailLabel>
         <DetailValue>
           {details.author}
           {details.email && <p className="text-xs text-muted">{details.email}</p>}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Committed</DetailLabel>
+        <DetailLabel>已提交</DetailLabel>
         <DetailValue>{details.date ? formatDate(details.date) : "-"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>First Found</DetailLabel>
+        <DetailLabel>首次发现时间</DetailLabel>
         <DetailValue>{formatDate(location.createdAt)}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Rule ID</DetailLabel>
+        <DetailLabel>规则 ID</DetailLabel>
         <DetailValue>{location.rule}</DetailValue>
       </Detail>
       {details.tags?.length > 0 && (
         <Detail className="col-span-2">
-          <DetailLabel>Tags</DetailLabel>
+          <DetailLabel>标签</DetailLabel>
           <DetailValue>{details.tags.join(", ")}</DetailValue>
         </Detail>
       )}
@@ -164,14 +164,14 @@ export const FindingLocationList = ({
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-medium">
-          {expectedCount === 1 ? "1 Location" : `${expectedCount} Locations`}
+          {expectedCount === 1 ? "1 个位置" : `${expectedCount} 位置`}
         </span>
         {resources.length > 1 && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="xs" className="max-w-56">
                 <span className="truncate">
-                  {selectedResource ? selectedResource.name : "Everywhere"}
+                  {selectedResource ? selectedResource.name : "全部位置"}
                 </span>
                 <ChevronDownIcon />
               </Button>
@@ -181,7 +181,7 @@ export const FindingLocationList = ({
                 value={selectedResource?.id ?? ALL_RESOURCES}
                 onValueChange={(next) => setResourceId(next === ALL_RESOURCES ? null : next)}
               >
-                <DropdownMenuRadioItem value={ALL_RESOURCES}>Everywhere</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value={ALL_RESOURCES}>全部位置</DropdownMenuRadioItem>
                 <DropdownMenuSeparator />
                 {resources.map((resource) => (
                   <DropdownMenuRadioItem key={resource.id} value={resource.id}>
@@ -196,9 +196,9 @@ export const FindingLocationList = ({
       {isPending && <Skeleton className="h-16 w-full" />}
       {isError && !data && (
         <div className="flex items-center justify-between gap-2 text-sm text-muted">
-          Could not load the locations.
+          无法加载位置。
           <Button variant="outline" size="xs" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         </div>
       )}
@@ -239,7 +239,7 @@ export const FindingLocationList = ({
           isDisabled={isFetchingNextPage}
           onClick={() => fetchNextPage()}
         >
-          Show More
+          显示更多
         </Button>
       )}
     </div>

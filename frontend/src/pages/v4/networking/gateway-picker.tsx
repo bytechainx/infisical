@@ -47,8 +47,8 @@ export const gatewayRouteOptions = ({
       badge: (
         <Badge tone={poolTone(pool)} dot={pool.memberCount > 0}>
           {pool.memberCount === 0
-            ? "No members"
-            : `${pool.healthyMemberCount}/${pool.memberCount} healthy`}
+            ? "无成员"
+            : `${pool.healthyMemberCount}/${pool.memberCount} 健康`}
         </Badge>
       ),
       group: "Gateway pools"
@@ -62,7 +62,7 @@ export const gatewayRouteOptions = ({
         description: blocked ? POOL_REQUIRED_REASON : undefined,
         badge: blocked ? undefined : (
           <Badge tone={healthy ? "ok" : "bad"} dot>
-            {healthy ? "Online" : "Offline"}
+            {healthy ? "在线" : "离线"}
           </Badge>
         ),
         disabled: blocked,
@@ -95,7 +95,7 @@ export const useGatewaySetUpAction = (isPoolRequired: boolean) => {
         window.addEventListener("focus", refresh, { once: true });
       }}
     >
-      {isPoolRequired ? "Create gateway pool" : "Set up a gateway"}
+      {isPoolRequired ? "创建网关池" : "设置网关"}
     </ComboboxFooterAction>
   );
 };
@@ -161,9 +161,9 @@ export const GatewayPicker = ({
       value={selected}
       invalid={invalid}
       disabled={disabled || gatewaysPending || (loadPools && poolsPending)}
-      placeholder="Select gateway"
-      searchPlaceholder="Search gateways"
-      emptyText={isPoolRequired ? "No gateway pools yet" : "No gateways yet"}
+      placeholder="选择网关"
+      searchPlaceholder="搜索网关"
+      emptyText={isPoolRequired ? "暂无网关池" : "暂无网关"}
       footer={setUpAction}
       options={[
         ...(required ? [] : [{ value: "internet", label: noGatewayLabel }]),

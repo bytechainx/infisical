@@ -108,21 +108,21 @@ export const WEBHOOK_AUTH_FIELDS: Record<
   }
 > = {
   [WebhookAuthType.Bearer]: {
-    label: "Bearer Token",
-    description: "Sends the token as Authorization: Bearer <token>.",
-    secret: { field: "authCredentials", label: "Token", hasSaved: "hasAuthCredentials" }
+    label: "Bearer 令牌",
+    description: "以 Authorization: Bearer <token> 格式发送令牌。",
+    secret: { field: "authCredentials", label: "令牌", hasSaved: "hasAuthCredentials" }
   },
   [WebhookAuthType.Basic]: {
-    label: "Basic Auth",
-    description: "Sends the username and password as Authorization: Basic <credentials>.",
-    name: { field: "basicUsername", label: "Username", placeholder: "Username" },
-    secret: { field: "basicPassword", label: "Password", hasSaved: "hasBasicPassword" }
+    label: "Basic 认证",
+    description: "以 Authorization: Basic <credentials> 格式发送用户名和密码。",
+    name: { field: "basicUsername", label: "用户名", placeholder: "用户名" },
+    secret: { field: "basicPassword", label: "密码", hasSaved: "hasBasicPassword" }
   },
   [WebhookAuthType.Header]: {
-    label: "API Key",
-    description: "Sends the key in the header you name, such as X-API-Key.",
-    name: { field: "authHeaderName", label: "Header name", placeholder: "X-API-Key" },
-    secret: { field: "authHeaderValue", label: "API key", hasSaved: "hasAuthHeaderValue" }
+    label: "API 密钥",
+    description: "在您指定的请求头中发送密钥，例如 X-API-Key。",
+    name: { field: "authHeaderName", label: "请求头名称", placeholder: "X-API-Key" },
+    secret: { field: "authHeaderValue", label: "API 密钥", hasSaved: "hasAuthHeaderValue" }
   }
 };
 
@@ -384,7 +384,7 @@ export const channelFormSchema = z
   .object({
     id: z.string().optional(),
     channelType: z.nativeEnum(AlertChannelType),
-    name: z.string().min(1, "Name is required").max(255),
+    name: z.string().min(1, "名称为必填项").max(255),
     enabled: z.boolean().default(true),
     webhookUrl: z.string().optional(),
     url: z.string().optional(),
@@ -399,8 +399,8 @@ export const channelFormSchema = z
     headers: z
       .array(
         z.object({
-          key: z.string().trim().min(1, "Header name is required"),
-          value: z.string().min(1, "Header value is required")
+          key: z.string().trim().min(1, "请求头名称为必填项"),
+          value: z.string().min(1, "请求头值为必填项")
         })
       )
       .default([]),
@@ -535,10 +535,10 @@ export type TChannelsForm = { channels: TChannelForm[] };
 export const alertDescriptionFormSchema = z
   .string()
   .trim()
-  .max(1000, "Description must be 1,000 characters or fewer");
+  .max(1000, "描述不能超过 1,000 个字符");
 
 const alertFormBaseSchema = z.object({
-  name: z.string().min(1, "Name is required").max(255),
+  name: z.string().min(1, "名称为必填项").max(255),
   description: z.string().max(1000).optional(),
   resourceType: z.nativeEnum(AlertResourceType),
   eventType: z.nativeEnum(AlertEventType),
@@ -548,7 +548,7 @@ const alertFormBaseSchema = z.object({
   // Only secret scanning alerts read this; empty means every kind of scan.
   scanTriggers: z.array(z.nativeEnum(SecretScanningScanTrigger)).default([]),
   enabled: z.boolean().default(true),
-  channels: z.array(channelFormSchema).min(1, "At least one channel is required")
+  channels: z.array(channelFormSchema).min(1, "至少需要一个渠道")
 });
 
 const alertBeforeDaysIssue = (days: number): string | null => {

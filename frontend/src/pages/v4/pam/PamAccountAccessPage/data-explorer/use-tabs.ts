@@ -58,8 +58,8 @@ export const useQueryTabs = ({
   const acquireConnection = useCallback(async () => {
     if (atTabLimit) {
       toast({
-        title: "Tab limit reached",
-        description: `Maximum ${MAX_TABS} tabs open. Close one to open another.`
+        title: "已达标签页上限",
+        description: `最多只能打开 ${MAX_TABS} 个标签页。请关闭一个后再打开新的。`
       });
       return null;
     }

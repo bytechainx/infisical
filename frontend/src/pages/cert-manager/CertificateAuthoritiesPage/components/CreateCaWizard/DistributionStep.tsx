@@ -44,21 +44,20 @@ export const DistributionStep = ({ form }: Props) => {
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel>
-                Enable OCSP
+                启用 OCSP
                 {!canUseOcsp && (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Badge variant="info">Enterprise</Badge>
+                      <Badge variant="info">企业版</Badge>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
-                      OCSP is available on Infisical&apos;s Enterprise plan.
+                      OCSP 在 Infisical 企业版套餐中提供。
                     </TooltipContent>
                   </Tooltip>
                 )}
               </FieldLabel>
               <FieldDescription>
-                Certificates issued by this CA carry an OCSP responder URL, and that responder
-                answers revocation status checks for them.
+                由此 CA 签发的证书包含 OCSP 响应器 URL，该响应器负责应答这些证书的吊销状态查询。
               </FieldDescription>
             </FieldContent>
             <Toggle
@@ -77,10 +76,9 @@ export const DistributionStep = ({ form }: Props) => {
         render={({ field: { value, onChange } }) => (
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel>Disable managed CRL URL</FieldLabel>
+              <FieldLabel>禁用托管 CRL URL</FieldLabel>
               <FieldDescription>
-                When enabled, the Infisical-managed CRL endpoint is not embedded in issued
-                certificates. Only the custom URLs below are included.
+                启用后，签发的证书中不会嵌入 Infisical 托管的 CRL 端点，仅包含下方的自定义 URL。
               </FieldDescription>
             </FieldContent>
             <Toggle variant="project" checked={value} onCheckedChange={onChange} />
@@ -89,7 +87,7 @@ export const DistributionStep = ({ form }: Props) => {
       />
 
       <Field>
-        <FieldLabel>CRL Distribution Points</FieldLabel>
+        <FieldLabel>CRL 分发点</FieldLabel>
         <FieldContent>
           <div className="flex flex-col gap-2">
             {crlUrls.fields.map((entry, index) => (
@@ -108,7 +106,7 @@ export const DistributionStep = ({ form }: Props) => {
                       <FieldError errors={[error]} />
                     </div>
                     <IconButton
-                      aria-label="Remove URL"
+                      aria-label="移除 URL"
                       variant="outline"
                       onClick={() => crlUrls.remove(index)}
                     >
@@ -128,13 +126,13 @@ export const DistributionStep = ({ form }: Props) => {
               onClick={() => crlUrls.append({ value: "" })}
             >
               <PlusIcon className="h-4 w-4" />
-              Add URL
+              添加 URL
             </Button>
           </div>
           <FieldDescription>
             {canAddCrlUrls
-              ? `Backup CRL URLs embedded in issued certificates. Up to ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS}.`
-              : "Custom CRL distribution points are available on Infisical's Enterprise plan."}
+              ? `嵌入在已签发证书中的备用 CRL URL。最多 ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} 个。`
+              : "自定义 CRL 分发点仅适用于 Infisical 企业版方案。"}
           </FieldDescription>
         </FieldContent>
       </Field>

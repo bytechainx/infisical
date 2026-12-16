@@ -90,7 +90,7 @@ export const OAuthCallbackPage = () => {
     connection: TAppConnection;
   }) => {
     createNotification({
-      text: `Successfully ${data.connectionId ? "updated" : "added"} ${data.appConnectionName ? APP_CONNECTION_MAP[data.appConnectionName as AppConnection].name : ""} Connection`,
+      text: `已成功 ${data.connectionId ? "updated" : "added"} ${data.appConnectionName ? APP_CONNECTION_MAP[data.appConnectionName as AppConnection].name : ""} 连接`,
       type: "success"
     });
 
@@ -123,7 +123,7 @@ export const OAuthCallbackPage = () => {
     if (result.status === "missing") {
       createNotification({
         type: "error",
-        text: `Your ${app ? APP_CONNECTION_MAP[app as AppConnection].name : ""} Connection session has expired or was already completed. Please restart the connection flow.`
+        text: `您的 ${app ? APP_CONNECTION_MAP[app as AppConnection].name : ""} 连接会话已过期或已完成。请重新开始连接流程。`
       });
       navigate({ to: "/" });
       return null;
@@ -132,7 +132,7 @@ export const OAuthCallbackPage = () => {
     if (result.status === "corrupt") {
       createNotification({
         type: "error",
-        text: `Invalid ${app || ""} form state, redirecting...`
+        text: `无效的 ${app || ""} 表单状态，正在重定向...`
       });
       navigate({ to: "/" });
       return null;
@@ -444,7 +444,7 @@ export const OAuthCallbackPage = () => {
     if (isAppMethod && !installationId) {
       createNotification({
         type: "error",
-        text: "The GitHub App was not installed. If you requested it on an organization, an owner may need to approve the installation first. Please complete the installation and try again."
+        text: "GitHub App 尚未安装。如果您在组织中请求安装，可能需要所有者先批准该安装。请完成安装后再试。"
       });
       navigate(getConnectionFlowReturnNavigateOptions({ returnUrl, projectId }));
       return null;
@@ -503,7 +503,7 @@ export const OAuthCallbackPage = () => {
         type: "error",
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-          `Failed to ${connectionId ? "update" : "create"} GitHub Connection`
+          `${connectionId ? "update" : "create"} GitHub 连接失败`
       });
       navigate(getConnectionFlowReturnNavigateOptions({ returnUrl, projectId }));
       return null;
@@ -778,7 +778,7 @@ export const OAuthCallbackPage = () => {
       } catch {
         createNotification({
           type: "error",
-          text: "Your connection session is invalid or has expired. Please restart the connection flow."
+          text: "您的连接会话无效或已过期。请重新开始连接流程。"
         });
         await navigate({ to: "/" });
         return;
@@ -792,7 +792,7 @@ export const OAuthCallbackPage = () => {
 
   return (
     <>
-      <PageTitle title="Connecting App Connection" />
+      <PageTitle title="正在连接应用连接" />
       <PageLoader />
     </>
   );

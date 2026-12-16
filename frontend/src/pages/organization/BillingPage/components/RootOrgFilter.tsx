@@ -48,8 +48,8 @@ export const RootOrgFilter = ({
     <div className="w-[34rem] max-w-full">
       <Combobox<BillingOrganization>
         id="billing-root-org-filter"
-        placeholder="Select an organization..."
-        searchPlaceholder="Search organizations..."
+        placeholder="选择组织..."
+        searchPlaceholder="搜索组织..."
         searchAriaLabel="Search root organizations"
         isLoading={isLoading}
         isClearable={false}
@@ -62,7 +62,7 @@ export const RootOrgFilter = ({
         getOptionLabel={(option) => option.name}
         renderOption={(option) => <OrgLabel org={option} />}
         renderValue={(option) => <OrgLabel org={option} />}
-        emptyMessage="No organizations found"
+        emptyMessage="未找到组织"
         listFooter={
           totalCount > orgs.length
             ? `Showing ${orgs.length.toLocaleString()} of ${totalCount.toLocaleString()}. Type in the input to search.`

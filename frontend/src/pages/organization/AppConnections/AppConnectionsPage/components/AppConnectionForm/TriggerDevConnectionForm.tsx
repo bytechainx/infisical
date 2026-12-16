@@ -60,13 +60,13 @@ export const TriggerDevConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL <span className="text-muted">(optional)</span>
+                实例地址 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Will default to Trigger.dev Cloud if not specified.
+                    未指定时将默认使用 Trigger.dev Cloud。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -87,21 +87,20 @@ export const TriggerDevConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.TriggerDev].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.TriggerDev].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(TriggerDevConnectionMethod).map((method) => {
@@ -123,7 +122,7 @@ export const TriggerDevConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key">Personal Access Token</FieldLabel>
+              <FieldLabel htmlFor="api-key">个人访问令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-key-error" : undefined}
                 id="api-key"

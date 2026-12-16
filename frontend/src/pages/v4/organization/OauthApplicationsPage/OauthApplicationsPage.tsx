@@ -113,7 +113,7 @@ const OauthClientsList = ({
   const columns: DataTableColumn<TOauthClient>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (client) => client.name,
@@ -121,20 +121,20 @@ const OauthClientsList = ({
     },
     {
       id: "clientId",
-      header: "Client ID",
+      header: "客户端 ID",
       mono: true,
       grow: true,
       text: (client) => client.clientId,
       render: (client) => (
         <Inline gap={4} wrap={false}>
           <span>{client.clientId}</span>
-          <CopyButton value={client.clientId} label="Copy client ID" iconOnly />
+          <CopyButton value={client.clientId} label="复制客户端 ID" iconOnly />
         </Inline>
       )
     },
     {
       id: "flow",
-      header: "Flow",
+      header: "流程",
       render: flowLabel
     },
     {
@@ -142,13 +142,13 @@ const OauthClientsList = ({
       header: "PKCE",
       render: (client) => {
         if (!client.grantTypes.includes(OauthGrantType.AuthorizationCode))
-          return <Muted>Not applicable</Muted>;
+          return <Muted>不适用</Muted>;
         return client.requirePkce ? "Required" : "Optional";
       }
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       width: 140,
       render: (client) => format(new Date(client.createdAt), "MMM d, yyyy")
     }
@@ -157,7 +157,7 @@ const OauthClientsList = ({
   const rowActions: DataTableRowActions<TOauthClient> = {
     inline: [
       {
-        label: "Edit",
+        label: "编辑",
         icon: "pencil",
         disabledReason: () => (canEdit ? undefined : RESTRICTED),
         onSelect: onEdit
@@ -170,7 +170,7 @@ const OauthClientsList = ({
           onSelect={() => setRotating(client)}
         >
           <Icon icon={RefreshCwIcon} />
-          Rotate secret
+          轮换密钥
         </DropdownMenuItem>
         <DropdownMenuItem
           variant="destructive"
@@ -178,7 +178,7 @@ const OauthClientsList = ({
           onSelect={() => setDeleting(client)}
         >
           <Icon name="trash" />
-          Delete
+          删除
         </DropdownMenuItem>
       </>
     )
@@ -187,7 +187,7 @@ const OauthClientsList = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="OAuth application filters"
+        label="OAuth 应用筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -195,8 +195,8 @@ const OauthClientsList = ({
         search={
           <Input
             icon="search"
-            aria-label="Search applications"
-            placeholder="Search applications"
+            aria-label="搜索应用"
+            placeholder="搜索应用"
             slashShortcut
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -204,7 +204,7 @@ const OauthClientsList = ({
         }
       />
       <DataTable
-        label="OAuth applications"
+        label="OAuth 应用"
         rows={rows}
         columns={columns}
         rowActions={rowActions}
@@ -219,8 +219,8 @@ const OauthClientsList = ({
             <EmptyState
               size="sm"
               icon="key"
-              title="No OAuth applications found"
-              description="Add an application to let an external platform access Infisical on a user's behalf via OAuth 2.0."
+              title="未找到 OAuth 应用"
+              description="添加应用，允许外部平台通过 OAuth 2.0 代表用户访问 Infisical。"
             />
           )
         }
@@ -229,16 +229,15 @@ const OauthClientsList = ({
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && !pending && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${deleting?.name ?? ""}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${deleting?.name ?? ""}”？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              External platforms using this application will no longer be able to access Infisical
-              on a user&apos;s behalf, and existing tokens will be revoked.
+              使用此应用的外部平台将无法再代表用户访问 Infisical，且现有令牌将被吊销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -246,7 +245,7 @@ const OauthClientsList = ({
                 onDeleteClient();
               }}
             >
-              Delete application
+              删除应用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -257,14 +256,13 @@ const OauthClientsList = ({
       >
         <AlertDialogContent tone="danger" icon="sync" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Rotate secret for "${rotating?.name ?? ""}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要为“${rotating?.name ?? ""}”轮换密钥吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              The current client secret stops working immediately. You will need to update the
-              external platform with the new secret.
+              当前客户端密钥将立即失效。您需要在外部平台中更新为新密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -272,7 +270,7 @@ const OauthClientsList = ({
                 onRotateSecret();
               }}
             >
-              Rotate secret
+              轮换密钥
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -301,8 +299,8 @@ const OauthApplicationsPageContent = () => {
       <Stack gap={24}>
         <PageHeader
           scope={scope}
-          title="OAuth applications"
-          description="Let external platforms access Infisical on behalf of your members."
+          title="OAuth 应用"
+          description="允许外部平台代表您的成员访问 Infisical。"
           actions={
             <Button
               variant="accent"
@@ -310,7 +308,7 @@ const OauthApplicationsPageContent = () => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => setSheet({ open: true })}
             >
-              Add application
+              添加应用
             </Button>
           }
         />
@@ -339,7 +337,7 @@ const OauthApplicationsPageContent = () => {
 
 export const OauthApplicationsPage = () => (
   <>
-    <PageTitle title="OAuth applications" />
+    <PageTitle title="OAuth 应用" />
     <OauthApplicationsPageContent />
   </>
 );

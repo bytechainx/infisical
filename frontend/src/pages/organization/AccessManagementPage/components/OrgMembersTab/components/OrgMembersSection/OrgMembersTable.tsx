@@ -157,7 +157,7 @@ export const OrgMembersTable = ({
     });
 
     createNotification({
-      text: "Successfully updated user role",
+      text: "用户角色更新成功",
       type: "success"
     });
   };
@@ -176,7 +176,7 @@ export const OrgMembersTable = ({
       }
 
       createNotification({
-        text: "Successfully resent org invitation",
+        text: "组织邀请已重新发送",
         type: "success"
       });
     } finally {
@@ -202,7 +202,7 @@ export const OrgMembersTable = ({
     }
 
     createNotification({
-      text: "Successfully invited user to the organization.",
+      text: "已成功邀请用户加入组织。",
       type: "success"
     });
   };
@@ -375,7 +375,7 @@ export const OrgMembersTable = ({
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search ${isSubOrganization ? "sub-" : ""}organization users...`}
+            placeholder={`搜索${isSubOrganization ? "sub-" : ""}组织用户...`}
           />
         </InputGroup>
         <DropdownMenu>
@@ -391,7 +391,7 @@ export const OrgMembersTable = ({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>
-              Filter by {isSubOrganization ? "Sub-" : ""}Organization Role
+              筛选条件 {isSubOrganization ? "子" : ""}组织角色
             </DropdownMenuLabel>
             {roles?.map(({ id, slug, name }) => (
               <DropdownMenuCheckboxItem
@@ -414,13 +414,13 @@ export const OrgMembersTable = ({
           <EmptyHeader>
             <EmptyTitle>
               {members.length
-                ? `No ${isSubOrganization ? "sub-" : ""}organization users match search`
-                : `No ${isSubOrganization ? "sub-" : ""}organization users found`}
+                ? `没有与搜索匹配的${isSubOrganization ? "sub-" : ""}组织用户`
+                : `未找到${isSubOrganization ? "sub-" : ""}组织用户`}
             </EmptyTitle>
             <EmptyDescription>
               {members.length
-                ? "Adjust your search or filter criteria."
-                : "Invite users to get started."}
+                ? "请调整搜索或筛选条件。"
+                : "邀请用户以开始使用。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -453,7 +453,7 @@ export const OrgMembersTable = ({
                   onClick={() => handleSort(OrgMembersOrderBy.Name)}
                   className="min-w-40 lg:w-1/4 lg:min-w-0"
                 >
-                  Name
+                  名称
                   <ChevronDownIcon
                     className={twMerge(
                       orderDirection === OrderByDirection.DESC &&
@@ -465,7 +465,7 @@ export const OrgMembersTable = ({
                   />
                 </TableHead>
                 <TableHead onClick={() => handleSort(OrgMembersOrderBy.Email)} className="w-1/3">
-                  Username
+                  用户名
                   <ChevronDownIcon
                     className={twMerge(
                       orderDirection === OrderByDirection.DESC &&
@@ -476,9 +476,9 @@ export const OrgMembersTable = ({
                     )}
                   />
                 </TableHead>
-                <TableHead className="w-24">Groups</TableHead>
+                <TableHead className="w-24">组</TableHead>
                 <TableHead onClick={() => handleSort(OrgMembersOrderBy.Role)}>
-                  {isSubOrganization ? "Sub-" : ""}Organization Role
+                  {isSubOrganization ? "子" : ""}组织角色
                   <ChevronDownIcon
                     className={twMerge(
                       orderDirection === OrderByDirection.DESC &&
@@ -576,10 +576,10 @@ export const OrgMembersTable = ({
                               <TooltipTrigger asChild data-row-interactive>
                                 <Badge variant="info">
                                   <UserCogIcon />
-                                  <span className="hidden 2xl:inline">Server Admin</span>
+                                  <span className="hidden 2xl:inline">服务器管理员</span>
                                 </Badge>
                               </TooltipTrigger>
-                              <TooltipContent>Server Admin</TooltipContent>
+                              <TooltipContent>服务器管理员</TooltipContent>
                             </Tooltip>
                           )}
                           {membership?.lastLoginAuthMethod && membership.lastLoginTime && (
@@ -669,7 +669,7 @@ export const OrgMembersTable = ({
                             )}
                           </OrgPermissionCan>
                         ) : (
-                          <span className="text-muted">No direct access</span>
+                          <span className="text-muted">无直接访问权限</span>
                         )}
                       </TableCell>
                       <TableCell variant="action">
@@ -698,7 +698,7 @@ export const OrgMembersTable = ({
                                     }}
                                   >
                                     <MailIcon />
-                                    Resend Invite
+                                    重新发送邀请
                                   </Button>
                                 )}
                               </OrgPermissionCan>
@@ -728,7 +728,7 @@ export const OrgMembersTable = ({
                                         isDisabled={!isAllowed}
                                       >
                                         <PencilIcon />
-                                        Edit User
+                                        编辑用户
                                       </DropdownMenuItem>
                                     )}
                                   </OrgPermissionCan>
@@ -759,7 +759,7 @@ export const OrgMembersTable = ({
                                         isDisabled={!isAllowed}
                                       >
                                         <UserMinusIcon />
-                                        {`${isActive ? "Deactivate" : "Activate"} User`}
+                                        {`${isActive ? "Deactivate" : "Activate"} 用户`}
                                       </DropdownMenuItem>
                                     )}
                                   </OrgPermissionCan>
@@ -781,7 +781,7 @@ export const OrgMembersTable = ({
                                         isDisabled={!isAllowed}
                                       >
                                         <UserXIcon />
-                                        Remove User
+                                        移除用户
                                       </DropdownMenuItem>
                                     )}
                                   </OrgPermissionCan>
@@ -800,7 +800,7 @@ export const OrgMembersTable = ({
                                       isDisabled={!isAllowed || isInviteDirectMemberPending}
                                     >
                                       <UserPlusIcon />
-                                      Invite as Direct Member
+                                      邀请为直接成员
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>

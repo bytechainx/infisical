@@ -33,7 +33,7 @@ const parseCertificateFile = (
   reader.onerror = () => {
     createNotification({
       type: "error",
-      text: "Failed to read file."
+      text: "读取文件失败。"
     });
   };
 
@@ -41,7 +41,7 @@ const parseCertificateFile = (
     if (!event?.target?.result) {
       createNotification({
         type: "error",
-        text: "Invalid file contents."
+        text: "文件内容无效。"
       });
       return;
     }
@@ -95,7 +95,7 @@ export const parseSecretFile = (
     if (!event?.target?.result) {
       createNotification({
         type: "error",
-        text: "Invalid file contents."
+        text: "文件内容无效。"
       });
       return;
     }
@@ -128,7 +128,7 @@ export const parseSecretFile = (
         if (!fullMatrix.length) {
           createNotification({
             type: "error",
-            text: "Failed to find secrets in CSV file. File might be empty."
+            text: "未在 CSV 文件中找到密钥。文件可能为空。"
           });
           return;
         }
@@ -142,8 +142,8 @@ export const parseSecretFile = (
         type: "error",
         text:
           error instanceof Error
-            ? `Failed to parse ${file.name}: ${error.message}`
-            : `Failed to parse ${file.name}.`
+            ? `解析 ${file.name} 失败：${error.message}`
+            : `解析 ${file.name} 失败。`
       });
     }
   };

@@ -16,17 +16,17 @@ export const kmsKeyUsageOptions: Record<
 > = {
   [KmsKeyUsage.ENCRYPT_DECRYPT]: {
     label: "Encrypt/Decrypt",
-    tooltip: "Use the key only to encrypt and decrypt data."
+    tooltip: "仅使用此密钥加密和解密数据。"
   },
   [KmsKeyUsage.SIGN_VERIFY]: {
     label: "Sign/Verify",
     tooltip:
-      "Key pairs for digital signing. Uses the private key for signing and the public key for verification."
+      "用于数字签名的密钥对。使用私钥进行签名，使用公钥进行验证。"
   },
   [KmsKeyUsage.GENERATE_VERIFY_MAC]: {
-    label: "Generate/Verify MAC",
+    label: "生成/验证 MAC",
     tooltip:
-      "Symmetric HMAC keys for generating and verifying hash-based message authentication codes (MACs)."
+      "用于生成和验证基于哈希的消息认证码 (MAC) 的对称 HMAC 密钥。"
   }
 };
 

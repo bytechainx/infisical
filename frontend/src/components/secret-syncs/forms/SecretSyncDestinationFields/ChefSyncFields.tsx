@@ -75,7 +75,7 @@ export const ChefSyncFields = () => {
                   setValue("destinationConfig.dataBagItemName", "");
                 }}
                 options={dataBags}
-                placeholder="Select a data bag..."
+                placeholder="选择数据包..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal
@@ -111,7 +111,7 @@ export const ChefSyncFields = () => {
                   onChange(selectedDataBagItem?.name ?? "");
                 }}
                 options={dataBagItems}
-                placeholder="Select a data bag item..."
+                placeholder="选择数据包项..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal
@@ -128,11 +128,9 @@ export const ChefSyncFields = () => {
         render={({ field: { value, onChange } }) => (
           <Field orientation="horizontal">
             <FieldContent>
-              <Label htmlFor="secret-sync-chef-encrypt-secrets">Encrypt Secrets</Label>
+              <Label htmlFor="secret-sync-chef-encrypt-secrets">加密密钥</Label>
               <FieldDescription>
-                Write the item as a Chef encrypted data bag item. Add your data bag secret to the
-                selected Chef connection first, and copy the same secret to every node that reads
-                the item.
+                将该条目写入为 Chef 加密数据包条目。请先将您的数据包密钥添加到所选 Chef 连接中，并将同一密钥复制到读取该条目的每个节点。
               </FieldDescription>
             </FieldContent>
             <Toggle

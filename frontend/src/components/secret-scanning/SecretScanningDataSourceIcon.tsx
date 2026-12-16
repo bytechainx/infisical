@@ -13,7 +13,7 @@ export const SecretScanningDataSourceIcon = ({ type, dataSourceName, className }
 
   return (
     <ProviderIcon
-      alt={dataSourceName ? `${name} data source ${dataSourceName}` : `${name} data source`}
+      alt={dataSourceName ? `${name} 数据源 ${dataSourceName}` : `${name} 数据源`}
       title={dataSourceName}
       icon={image}
       className={className}

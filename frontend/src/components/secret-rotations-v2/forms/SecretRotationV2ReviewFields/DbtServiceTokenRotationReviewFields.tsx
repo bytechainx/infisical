@@ -19,22 +19,22 @@ export const DbtServiceTokenRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
+      <SecretRotationReviewSection label="参数">
         <div className="grid grid-cols-2 gap-2">
           {parameters.permissionGrants.map((grant, i) => (
-            <ReviewField key={`grant-${i + 1}`} label={`Permission Grant ${i + 1}`}>
+            <ReviewField key={`grant-${i + 1}`} label={`权限授予 ${i + 1}`}>
               <div className="flex items-center gap-2">
                 <span>{DBT_PERMISSION_SET_MAP[grant.permissionSet].label}</span>
                 <Badge variant={grant.projectId ? "neutral" : "info"}>
-                  {grant.projectId ? `Project: ${grant.projectId}` : "All Projects"}
+                  {grant.projectId ? `项目：${grant.projectId}` : "所有项目"}
                 </Badge>
               </div>
             </ReviewField>
           ))}
         </div>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Service Token">{serviceToken}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="服务令牌">{serviceToken}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

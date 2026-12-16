@@ -119,7 +119,7 @@ const StagedTab = ({
   const columns: DataTableColumn<TPamDiscoveredAccount>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -127,7 +127,7 @@ const StagedTab = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 200,
       render: (row) => <TypeCell type={row.accountType} meta={typeMap.get(row.accountType)} />
     },
@@ -135,7 +135,7 @@ const StagedTab = ({
       ? [
           {
             id: "dependencies",
-            header: "Dependencies",
+            header: "依赖项",
             width: 128,
             render: (row: TPamDiscoveredAccount) =>
               row.dependencyCount > 0 ? <Badge tone="soft">{row.dependencyCount}</Badge> : null
@@ -148,14 +148,14 @@ const StagedTab = ({
     <Stack gap={16}>
       <Input
         icon="search"
-        aria-label="Search staged accounts"
-        placeholder="Search accounts..."
+        aria-label="搜索暂存账户"
+        placeholder="搜索账户..."
         value={paging.search}
         onChange={(event) => paging.setSearch(event.target.value)}
       />
       <DataTable
         ghost={false}
-        label="Staged accounts"
+        label="暂存账户"
         rows={rows}
         columns={columns}
         loading={isPending}
@@ -182,7 +182,7 @@ const StagedTab = ({
               size="sm"
               media="bare"
               icon="radar"
-              title="No staged accounts. Run a scan to discover accounts."
+              title="暂无暂存账户。运行扫描以发现账户。"
             />
           )
         }
@@ -190,12 +190,12 @@ const StagedTab = ({
         actionBar={
           selectedAccounts.length > 0 ? (
             <FloatingActionBar
-              label="Selected account actions"
+              label="所选账户操作"
               count={selectedAccounts.length}
               onClear={() => setSelected({})}
               noun={selectedAccounts.length === 1 ? "account" : "accounts"}
               actions={[
-                { label: "Import accounts", icon: "download", onClick: () => setImporting(true) }
+                { label: "导入账户", icon: "download", onClick: () => setImporting(true) }
               ]}
             />
           ) : undefined
@@ -231,7 +231,7 @@ const StaleTab = ({
   const columns: DataTableColumn<TPamStaleAccount>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -248,19 +248,19 @@ const StaleTab = ({
     },
     {
       id: "folder",
-      header: "Folder",
+      header: "文件夹",
       width: 176,
       text: (row) => row.folderName ?? ""
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 200,
       render: (row) => <TypeCell type={row.accountType} meta={typeMap.get(row.accountType)} />
     },
     {
       id: "lastSeen",
-      header: "Last seen",
+      header: "上次在线",
       width: 184,
       render: (row) => {
         const lastSeen = formatDate(row.lastDiscoveredAt);
@@ -272,19 +272,18 @@ const StaleTab = ({
   return (
     <Stack gap={16}>
       <SmallText muted>
-        Imported accounts the latest scan no longer found. They keep working, including rotation and
-        access, so delete the ones that are really gone.
+        最新扫描未再次发现的已导入账户。它们仍可正常使用（包括轮换和访问），请删除确实已不存在的账户。
       </SmallText>
       <Input
         icon="search"
-        aria-label="Search stale accounts"
-        placeholder="Search accounts..."
+        aria-label="搜索陈旧账户"
+        placeholder="搜索账户..."
         value={paging.search}
         onChange={(event) => paging.setSearch(event.target.value)}
       />
       <DataTable
         ghost={false}
-        label="Stale accounts"
+        label="陈旧账户"
         rows={data?.accounts ?? []}
         columns={columns}
         loading={isPending}
@@ -298,7 +297,7 @@ const StaleTab = ({
               size="sm"
               media="bare"
               icon="check-c"
-              title="No stale accounts. The latest scan found everything imported from this source."
+              title="暂无陈旧账户。最新扫描已发现从此源导入的所有账户。"
             />
           )
         }
@@ -310,34 +309,34 @@ const StaleTab = ({
 
 const RunResult = ({ run }: { run: TPamDiscoveryRun }) => {
   if (run.status === "failed")
-    return <SmallText preWrap>{run.errorMessage ?? "The scan failed"}</SmallText>;
+    return <SmallText preWrap>{run.errorMessage ?? "扫描失败"}</SmallText>;
   const machineErrors = run.machineErrors ?? [];
   const skippedAccounts = run.skippedAccountCount ?? 0;
   const skippedDependencies = run.skippedDependencyCount ?? 0;
   return (
     <Stack gap={8}>
       <Inline gap={12}>
-        <span>{`${run.discoveredCount} ${run.discoveredCount === 1 ? "account" : "accounts"}, ${run.newCount} new`}</span>
+        <span>{`${run.discoveredCount} ${run.discoveredCount === 1 ? "account" : "accounts"}，新增 ${run.newCount}`}</span>
         {typeof run.dependencyCount === "number" && (
           <Meta mono={false}>
-            {`${run.dependencyCount} ${run.dependencyCount === 1 ? "dependency" : "dependencies"}, ${run.newDependencyCount ?? 0} new`}
+            {`${run.dependencyCount} ${run.dependencyCount === 1 ? "dependency" : "dependencies"}，新增 ${run.newDependencyCount ?? 0}`}
           </Meta>
         )}
       </Inline>
       {(skippedAccounts > 0 || skippedDependencies > 0) && (
-        <Alert tone="warn" title="Some results were not stored because of your plan limits">
+        <Alert tone="warn" title="由于您的套餐限制，部分结果未保存">
           <Stack gap={4}>
             {skippedAccounts > 0 && (
-              <SmallText>{`${skippedAccounts} newly found ${skippedAccounts === 1 ? "account was" : "accounts were"} not stored. This discovery source has reached its account limit.`}</SmallText>
+              <SmallText>{`${skippedAccounts} 个新发现的 ${skippedAccounts === 1 ? "account was" : "accounts were"} 未存储。此发现源已达到账户数量上限。`}</SmallText>
             )}
             {skippedDependencies > 0 && (
-              <SmallText>{`${skippedDependencies} ${skippedDependencies === 1 ? "dependency was" : "dependencies were"} not stored. Some accounts have reached their dependency limit.`}</SmallText>
+              <SmallText>{`${skippedDependencies} ${skippedDependencies === 1 ? "dependency was" : "dependencies were"} 未存储。部分账户已达到其依赖项上限。`}</SmallText>
             )}
           </Stack>
         </Alert>
       )}
       {machineErrors.length > 0 && (
-        <Alert tone="warn" title="The scan couldn't complete on some machines">
+        <Alert tone="warn" title="部分机器上的扫描未能完成">
           <Stack gap={4}>
             {machineErrors.map((entry) => (
               <SmallText key={entry.machine}>{`${entry.machine}: ${entry.error}`}</SmallText>
@@ -352,7 +351,7 @@ const RunResult = ({ run }: { run: TPamDiscoveryRun }) => {
 const RunsTab = ({ runs, isPending }: { runs: TPamDiscoveryRun[]; isPending: boolean }) => (
   <DataTable
     ghost={false}
-    label="Scan history"
+    label="扫描历史"
     rows={runs}
     loading={isPending}
     getRowId={(row) => row.id}
@@ -360,20 +359,20 @@ const RunsTab = ({ runs, isPending }: { runs: TPamDiscoveryRun[]; isPending: boo
     columns={[
       {
         id: "started",
-        header: "Started",
+        header: "已开始",
         width: 184,
         primary: true,
         text: (row) => formatDate(row.startedAt) ?? ""
       },
       {
         id: "status",
-        header: "Status",
+        header: "状态",
         width: 128,
         render: (row) => <DiscoveryStatus run status={row.status} />
       },
       {
         id: "result",
-        header: "Result",
+        header: "结果",
         grow: true,
         wrap: true,
         render: (row) => <RunResult run={row} />
@@ -384,7 +383,7 @@ const RunsTab = ({ runs, isPending }: { runs: TPamDiscoveryRun[]; isPending: boo
         size="sm"
         media="bare"
         icon="history"
-        title="This source has not been scanned yet"
+        title="此源尚未进行扫描"
       />
     }
   />
@@ -403,7 +402,7 @@ const ConfigurationTab = ({
   const errors = draft ? sourceFormErrors(source.discoveryType, form) : {};
 
   return (
-    <SettingsCard title="Configuration">
+    <SettingsCard title="配置">
       <SourceFields
         type={source.discoveryType}
         form={form}
@@ -527,10 +526,10 @@ const SourceSummary = ({ source }: { source: TPamDiscoverySource }) => {
 };
 
 const SOURCE_TABS = [
-  { value: PamSheetTab.General, label: "Staged accounts" },
-  { value: PamSheetTab.Stale, label: "Stale accounts" },
-  { value: PamSheetTab.Runs, label: "Runs" },
-  { value: PamSheetTab.Configuration, label: "Configuration" }
+  { value: PamSheetTab.General, label: "暂存账户" },
+  { value: PamSheetTab.Stale, label: "陈旧账户" },
+  { value: PamSheetTab.Runs, label: "运行" },
+  { value: PamSheetTab.Configuration, label: "配置" }
 ];
 
 export const SourceSheet = ({
@@ -589,7 +588,7 @@ export const SourceSheet = ({
           <SheetAside
             mainLabel="Source"
             media={typeMeta && <ProviderLogo icon={typeMeta.icon} alt={typeMeta.name} />}
-            title={source?.name ?? "Discovery source"}
+            title={source?.name ?? "发现源"}
             badges={
               source && <Badge tone="outline">{typeMeta?.name ?? source.discoveryType}</Badge>
             }
@@ -600,7 +599,7 @@ export const SourceSheet = ({
             tabs={
               source && (
                 <Tabs value={activeTab} onChange={guard.requestTab}>
-                  <TabsList aria-label="Discovery source sections">
+                  <TabsList aria-label="发现源区块">
                     {SOURCE_TABS.map(({ value, label }) => (
                       <TabsTrigger
                         key={value}
@@ -638,7 +637,7 @@ export const SourceSheet = ({
             ) : (
               <>
                 <Button variant="outline" onClick={guard.requestClose}>
-                  Close
+                  关闭
                 </Button>
                 <Button
                   variant="accent"
@@ -647,7 +646,7 @@ export const SourceSheet = ({
                   disabledReason={source ? undefined : "Loading the source"}
                   onClick={scan}
                 >
-                  Scan now
+                  立即扫描
                 </Button>
               </>
             )}
@@ -656,7 +655,7 @@ export const SourceSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved changes to this discovery source will be lost."
+        description="您对此发现源未保存的更改将会丢失。"
       />
     </>
   );

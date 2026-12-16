@@ -33,8 +33,8 @@ function GcpIamFields() {
         render={({ field, fieldState: { error } }) => (
           <Field
             wide
-            label="Service Account Email"
-            description={`The service account ID (the part before "@") must end with the first two sections of your organization ID: "${suffix}". Example: my-service-account-${suffix}@my-project.iam.gserviceaccount.com`}
+            label="服务账户邮箱"
+            description={`服务账户 ID（“@”前面的部分）必须以组织 ID 的前两段结尾：“${suffix}”。示例：my-service-account-${suffix}@my-project.iam.gserviceaccount.com`}
             error={fieldError(error)}
           >
             <Input
@@ -45,7 +45,7 @@ function GcpIamFields() {
           </Field>
         )}
       />
-      <Field wide label="Token Scopes" group>
+      <Field wide label="令牌作用域" group>
         <Stack gap={12} align="start">
           {scopes.fields.map(({ id }, index) => (
             <Controller
@@ -54,7 +54,7 @@ function GcpIamFields() {
               name={`inputs.tokenScopes.${index}.value`}
               render={({ field, fieldState: { error } }) => (
                 <div className="flex w-full items-end gap-3">
-                  <Field wide className="flex-1" label="Token Scope" error={fieldError(error)}>
+                  <Field wide className="flex-1" label="令牌作用域" error={fieldError(error)}>
                     <Input
                       {...field}
                       placeholder="https://www.googleapis.com/auth/cloud-platform"
@@ -66,10 +66,10 @@ function GcpIamFields() {
                     variant="outline"
                     icon="trash"
                     iconOnly
-                    aria-label={`Remove scope ${index + 1}`}
+                    aria-label={`移除作用域 ${index + 1}`}
                     onClick={() => scopes.remove(index)}
                   >
-                    Remove scope {index + 1}
+                    移除范围 {index + 1}
                   </Button>
                 </div>
               )}
@@ -82,7 +82,7 @@ function GcpIamFields() {
             icon="plus"
             onClick={() => scopes.append({ value: "" })}
           >
-            Add Scope
+            添加作用域
           </Button>
         </Stack>
       </Field>

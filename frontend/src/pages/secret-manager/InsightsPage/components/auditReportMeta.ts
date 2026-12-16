@@ -39,15 +39,15 @@ export const getAuditReportStatusBadge = (
 ): { label: string; variant: AuditReportStatusBadgeVariant } => {
   switch (status) {
     case AuditReportStatus.Completed:
-      return { label: "Completed", variant: "success" };
+      return { label: "已完成", variant: "success" };
     case AuditReportStatus.Partial:
-      return { label: "Partial", variant: "warning" };
+      return { label: "部分", variant: "warning" };
     case AuditReportStatus.Failed:
-      return { label: "Failed", variant: "danger" };
+      return { label: "失败", variant: "danger" };
     case AuditReportStatus.Processing:
-      return { label: "Generating", variant: "info" };
+      return { label: "正在生成", variant: "info" };
     case AuditReportStatus.Pending:
     default:
-      return { label: "Pending", variant: "neutral" };
+      return { label: "待处理", variant: "neutral" };
   }
 };

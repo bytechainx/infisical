@@ -340,7 +340,7 @@ const BulkReviewChangeRequestsSheetContent = ({
             isSuccess: false,
             errorMessage:
               outcome.status === "unmerged"
-                ? `Approved, but not merged: ${outcome.message}`
+                ? `已审批，但尚未合并：${outcome.message}`
                 : outcome.message
           };
         return { id, isSuccess: true };
@@ -351,8 +351,8 @@ const BulkReviewChangeRequestsSheetContent = ({
       createNotification({
         type: pendingCount ? "warning" : "success",
         text: pendingCount
-          ? `${requests.length - pendingCount} of ${requests.length} change requests completed. The rest stay selected.`
-          : `${requests.length} change request${requests.length === 1 ? "" : "s"} reviewed`
+          ? `已完成 ${requests.length - pendingCount} / ${requests.length} 个变更请求，其余请求保持选中状态。`
+          : `已审核 ${requests.length} 个变更请求${requests.length === 1 ? "" : "s"}`
       });
     } finally {
       setIsSubmitting(false);
@@ -367,7 +367,7 @@ const BulkReviewChangeRequestsSheetContent = ({
       return (
         <span className="inline-flex items-center gap-1.5 text-sm text-success">
           <CheckIcon className="size-4" />
-          Approved
+          已批准
         </span>
       );
 
@@ -375,8 +375,8 @@ const BulkReviewChangeRequestsSheetContent = ({
       return (
         <span className="inline-flex items-center gap-1.5 text-sm text-success">
           <CheckIcon className="size-4" />
-          Approved
-          <span className="text-muted">Awaiting other reviewers</span>
+          已批准
+          <span className="text-muted">等待其他审阅人</span>
         </span>
       );
 
@@ -393,7 +393,7 @@ const BulkReviewChangeRequestsSheetContent = ({
           ) : (
             <BanIcon className="size-4" />
           )}
-          {outcome.status === "merged" ? "Merged" : "Rejected"}
+          {outcome.status === "merged" ? "已合并" : "已拒绝"}
           {outcome.status === "merged" && outcome.reviewError && (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -401,14 +401,14 @@ const BulkReviewChangeRequestsSheetContent = ({
                   role="img"
                   // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so keyboard users can reveal the reason
                   tabIndex={0}
-                  aria-label={`Your review wasn't saved: ${outcome.reviewError}`}
+                  aria-label={`您的审核未能保存：${outcome.reviewError}`}
                   className="inline-flex rounded-sm text-warning outline-0 focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <TriangleAlertIcon className="size-4" />
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                Merged, but your review wasn&apos;t saved: {outcome.reviewError}
+                已合并，但您的审核未能保存： {outcome.reviewError}
               </TooltipContent>
             </Tooltip>
           )}
@@ -440,7 +440,7 @@ const BulkReviewChangeRequestsSheetContent = ({
           </TooltipTrigger>
           <TooltipContent className="max-w-sm">{outcome.message}</TooltipContent>
         </Tooltip>
-        {outcome.status === "unmerged" ? "Approved, Not Merged" : "Failed"}
+        {outcome.status === "unmerged" ? "已批准，未合并" : "失败"}
       </span>
     );
   };
@@ -456,19 +456,19 @@ const BulkReviewChangeRequestsSheetContent = ({
             role="img"
             // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so keyboard users can reveal the conflict details
             tabIndex={0}
-            aria-label={`Overlaps another selected request on ${secretKeys.join(", ")}`}
+            aria-label={`与 ${secretKeys.join(", ")} 上另一条已选请求重叠`}
             className="inline-flex items-center gap-1 rounded-sm text-xs text-warning outline-0 focus-visible:ring-2 focus-visible:ring-ring"
           >
             <TriangleAlertIcon className="size-3.5" />
-            Overlaps on {secretKeys.length === 1 ? secretKeys[0] : `${secretKeys.length} secrets`}
+            重叠于 {secretKeys.length === 1 ? secretKeys[0] : `${secretKeys.length} 个密钥`}
           </span>
         </TooltipTrigger>
         <TooltipContent className="max-w-sm">
           <div className="flex flex-col gap-1">
             {conflicts.map(({ secretKey, slug, mergesFirst }) => (
               <span key={`${secretKey}-${slug}`}>
-                {secretKey} is also changed in #{slug}, which merges{" "}
-                {mergesFirst ? "before" : "after"} this request.
+                {secretKey} 也在 # 中更改{slug}，它会合并{" "}
+                {mergesFirst ? "之前" : "之后"} 此请求。
               </span>
             ))}
           </div>
@@ -503,7 +503,7 @@ const BulkReviewChangeRequestsSheetContent = ({
     <>
       <SheetHeader className="border-b">
         <SheetTitle>
-          Review {requests.length} Change Request{requests.length === 1 ? "" : "s"}
+          审核 {requests.length} 变更请求{requests.length === 1 ? "" : "s"}
         </SheetTitle>
       </SheetHeader>
 
@@ -533,7 +533,7 @@ const BulkReviewChangeRequestsSheetContent = ({
                       <IconButton
                         variant="ghost"
                         size="xs"
-                        aria-label={isCollapsed ? "Expand changes" : "Collapse changes"}
+                        aria-label={isCollapsed ? "展开更改" : "折叠变更"}
                         onClick={() =>
                           setCollapsed((prev) => ({ ...prev, [request.id]: !isCollapsed }))
                         }
@@ -548,7 +548,7 @@ const BulkReviewChangeRequestsSheetContent = ({
                       <span className="text-sm text-foreground">{getAuthorName(request)}</span>
                       <span className="text-sm text-muted">
                         {getApprovedCount(details ?? request)}/
-                        {(details ?? request).policy.approvals} approvals
+                        {(details ?? request).policy.approvals} 审批
                       </span>
                       {renderConflicts(request.id)}
                       <div className="ml-auto flex items-center gap-2">
@@ -557,7 +557,7 @@ const BulkReviewChangeRequestsSheetContent = ({
                           decision &&
                           decision === existingDecisions[request.id] && (
                             <span className="text-sm text-muted">
-                              Already {decision === "approve" ? "approved" : "rejected"}
+                              已 {decision === "approve" ? "已批准" : "已拒绝"}
                             </span>
                           )}
                         {outcomes || isSubmitting ? (
@@ -571,7 +571,7 @@ const BulkReviewChangeRequestsSheetContent = ({
                               onClick={() => decide(request.id, "approve")}
                             >
                               <CheckIcon />
-                              Approve
+                              批准
                             </Button>
                             <Button
                               size="xs"
@@ -580,7 +580,7 @@ const BulkReviewChangeRequestsSheetContent = ({
                               onClick={() => decide(request.id, "reject")}
                             >
                               <XIcon />
-                              Reject
+                              拒绝
                             </Button>
                           </ButtonGroup>
                         )}
@@ -606,14 +606,14 @@ const BulkReviewChangeRequestsSheetContent = ({
                           <div className="flex items-center gap-3 text-sm text-danger">
                             <CircleXIcon className="size-4" />
                             <span className="flex-1">
-                              Could not load this request&apos;s changes.
+                              无法加载此请求的更改。
                             </span>
                             <Button
                               variant="outline"
                               size="xs"
                               onClick={() => detailQuery.refetch()}
                             >
-                              Retry
+                              重试
                             </Button>
                           </div>
                         )}
@@ -635,21 +635,21 @@ const BulkReviewChangeRequestsSheetContent = ({
               <p className="flex-1 text-sm text-muted">
                 {summary}.
                 {hasUnfinished &&
-                  " Unfinished requests stay selected so you can open them individually."}
+                  "未完成的请求将保持选中状态，以便您逐一打开。"}
               </p>
               <Button variant="project" size="sm" onClick={onClose}>
-                Done
+                完成
               </Button>
             </div>
           ) : (
             <>
               <Field>
-                <FieldLabel htmlFor="bulk-review-comment">Comment (optional)</FieldLabel>
+                <FieldLabel htmlFor="bulk-review-comment">备注（可选）</FieldLabel>
                 <TextArea
                   id="bulk-review-comment"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Added to each review..."
+                  placeholder="添加到每次审核中..."
                   maxLength={1000}
                   rows={2}
                   disabled={isSubmitting}
@@ -657,15 +657,15 @@ const BulkReviewChangeRequestsSheetContent = ({
               </Field>
               <div className="flex flex-wrap items-center justify-end gap-3">
                 <p className="flex-1 text-sm whitespace-nowrap text-muted">
-                  {decidedCount} of {requests.length} reviewed
+                  {decidedCount} 共 {requests.length} 已审核
                 </p>
                 <Button variant="ghost" size="sm" isDisabled={isSubmitting} onClick={onClose}>
-                  Cancel
+                  取消
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild disabled={isSubmitting}>
                     <Button variant="outline" size="sm">
-                      Decide All
+                      全部审批
                       <ChevronDownIcon />
                     </Button>
                   </DropdownMenuTrigger>
@@ -677,9 +677,9 @@ const BulkReviewChangeRequestsSheetContent = ({
                     >
                       <CheckIcon className="mt-0.5 self-start" />
                       <div className="flex flex-col">
-                        <span className="font-medium">Approve Remaining ({remainingCount})</span>
+                        <span className="font-medium">批准剩余 ({remainingCount})</span>
                         <span className="text-xs text-accent">
-                          Keeps the decisions you already made.
+                          保留您已做出的决定。
                         </span>
                       </div>
                     </DropdownMenuItem>
@@ -690,9 +690,9 @@ const BulkReviewChangeRequestsSheetContent = ({
                     >
                       <XIcon className="mt-0.5 self-start" />
                       <div className="flex flex-col">
-                        <span className="font-medium">Reject Remaining ({remainingCount})</span>
+                        <span className="font-medium">拒绝其余项 ({remainingCount})</span>
                         <span className="text-xs text-accent">
-                          Keeps the decisions you already made.
+                          保留您已做出的决定。
                         </span>
                       </div>
                     </DropdownMenuItem>
@@ -703,9 +703,9 @@ const BulkReviewChangeRequestsSheetContent = ({
                     >
                       <CheckIcon className="mt-0.5 self-start" />
                       <div className="flex flex-col">
-                        <span className="font-medium">Approve All {requests.length}</span>
+                        <span className="font-medium">全部批准 {requests.length}</span>
                         <span className="text-xs text-accent">
-                          Replaces every decision, including rejections.
+                          替换所有决定，包括已拒绝的决定。
                         </span>
                       </div>
                     </DropdownMenuItem>
@@ -715,9 +715,9 @@ const BulkReviewChangeRequestsSheetContent = ({
                     >
                       <XIcon className="mt-0.5 self-start" />
                       <div className="flex flex-col">
-                        <span className="font-medium">Reject All {requests.length}</span>
+                        <span className="font-medium">全部拒绝 {requests.length}</span>
                         <span className="text-xs text-accent">
-                          Replaces every decision, including approvals.
+                          替换所有决定，包括已批准的决定。
                         </span>
                       </div>
                     </DropdownMenuItem>
@@ -727,10 +727,10 @@ const BulkReviewChangeRequestsSheetContent = ({
                   <DropdownMenuTrigger asChild disabled={!isReadyToSubmit || isSubmitting}>
                     <Button variant="project" size="sm" isPending={isSubmitting}>
                       <span className="tabular-nums opacity-70">
-                        {approveCount}/{requests.length} Approved
+                        {approveCount}/{requests.length} 已批准
                       </span>
                       <span aria-hidden className="h-3.5 w-px bg-current opacity-30" />
-                      Submit
+                      提交
                       <ChevronDownIcon />
                     </Button>
                   </DropdownMenuTrigger>
@@ -740,17 +740,17 @@ const BulkReviewChangeRequestsSheetContent = ({
                       onClick={() => handleSubmit(false)}
                     >
                       <div className="flex flex-col">
-                        <span className="font-medium">Submit Reviews</span>
+                        <span className="font-medium">提交审核</span>
                         <span className="text-xs text-accent">
-                          Record your approvals and rejections without merging.
+                          记录您的批准和拒绝操作，而不执行合并。
                         </span>
                       </div>
                     </DropdownMenuItem>
                     <DropdownMenuItem isDisabled={!approveCount} onClick={() => handleSubmit(true)}>
                       <div className="flex flex-col">
-                        <span className="font-medium">Submit & Merge</span>
+                        <span className="font-medium">提交并合并</span>
                         <span className="text-xs text-accent">
-                          Also merge approved requests that meet their policy.
+                          同时合并符合其策略的已批准请求。
                         </span>
                       </div>
                     </DropdownMenuItem>

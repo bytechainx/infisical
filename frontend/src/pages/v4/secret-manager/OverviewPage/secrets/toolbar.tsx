@@ -44,13 +44,13 @@ import { AnnotateMenu, Annotations } from "./secret-row";
 import styles from "./overview.module.css";
 
 export const filterKinds: { value: ResourceKind; label: string }[] = [
-  { value: "secret", label: "Secrets" },
-  { value: "folder", label: "Folders" },
-  { value: "dynamic", label: "Dynamic secrets" },
-  { value: "rotation", label: "Secret rotations" },
-  { value: "import", label: "Secret imports" },
-  { value: "honey", label: "Honey tokens" },
-  { value: "proxy", label: "Proxied services" }
+  { value: "secret", label: "密钥" },
+  { value: "folder", label: "文件夹" },
+  { value: "dynamic", label: "动态密钥" },
+  { value: "rotation", label: "密钥轮换" },
+  { value: "import", label: "密钥导入" },
+  { value: "honey", label: "蜜罐令牌" },
+  { value: "proxy", label: "代理服务" }
 ];
 
 export function ResourceFilterMenu({
@@ -71,16 +71,16 @@ export function ResourceFilterMenu({
   const active = types.length + selectedTags.length;
   return (
     <DropdownMenu>
-      <Tooltip content="Filter resources">
+      <Tooltip content="筛选资源">
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" aria-label="Filter resources">
+          <Button variant="outline" aria-label="筛选资源">
             <Icon name="funnel" size="var(--cipher-size-icon-small)" />
             {active > 0 && <Count tone="ink">{active}</Count>}
           </Button>
         </DropdownMenuTrigger>
       </Tooltip>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>Filter by resource</DropdownMenuLabel>
+        <DropdownMenuLabel>按资源筛选</DropdownMenuLabel>
         {filterKinds.map((kind) => (
           <DropdownMenuCheckboxItem
             key={kind.value}
@@ -92,9 +92,9 @@ export function ResourceFilterMenu({
           </DropdownMenuCheckboxItem>
         ))}
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Tags</DropdownMenuLabel>
+        <DropdownMenuLabel>标签</DropdownMenuLabel>
         {tags.length === 0 && (
-          <DropdownMenuItem disabledReason="No tags in this project">No tags</DropdownMenuItem>
+          <DropdownMenuItem disabledReason="No tags in this project">无标签</DropdownMenuItem>
         )}
         {tags.map((tag) => (
           <DropdownMenuCheckboxItem
@@ -112,7 +112,7 @@ export function ResourceFilterMenu({
             onSelect={onClearTags}
           >
             <Icon name="x" />
-            Clear tag filters
+            清除标签筛选
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>
@@ -232,11 +232,11 @@ export function ExportMenu({
     <>
       <DropdownMenuItem onSelect={() => onExport(environment, "clipboard")}>
         <Icon name="copy" />
-        Copy to clipboard
+        复制到剪贴板
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => onExport(environment, "download")}>
         <Icon name="download" />
-        Download as .env
+        下载为 .env
       </DropdownMenuItem>
     </>
   );
@@ -254,17 +254,17 @@ export function ExportMenu({
           variant="outline"
           icon="download"
           iconOnly
-          aria-label="Export secrets"
+          aria-label="导出密钥"
           disabledReason={reason}
         >
-          Export secrets
+          导出密钥
         </Button>
       ) : (
-        <Tooltip content="Export secrets">
+        <Tooltip content="导出密钥">
           <span className={styles.actionSlot}>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" icon="download" iconOnly aria-label="Export secrets">
-                Export secrets
+              <Button variant="outline" icon="download" iconOnly aria-label="导出密钥">
+                导出密钥
               </Button>
             </DropdownMenuTrigger>
           </span>
@@ -278,7 +278,7 @@ export function ExportMenu({
           </>
         ) : (
           <>
-            <DropdownMenuLabel>Environment</DropdownMenuLabel>
+            <DropdownMenuLabel>环境</DropdownMenuLabel>
             {counted.map((environment) =>
               environment.count ? (
                 <DropdownMenuSub key={environment.value}>
@@ -349,12 +349,12 @@ export function AddNewMenu({
       <DropdownMenuTrigger asChild>
         {trigger ?? (
           <Button layout="trigger" variant="accent">
-            Add new
+            新增
           </Button>
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align={trigger ? "start" : "end"}>
-        <DropdownMenuLabel>Basic</DropdownMenuLabel>
+        <DropdownMenuLabel>基础</DropdownMenuLabel>
         {item("secret", "New secret", <ResourceKindIcon kind="secret" />)}
         {item("folder", "New folder", <ResourceKindIcon kind="folder" />)}
         <DropdownMenuItem
@@ -363,10 +363,10 @@ export function AddNewMenu({
           onSelect={onUpload}
         >
           <Icon name="upload" />
-          Upload secrets
+          上传密钥
         </DropdownMenuItem>
         <EnvironmentMenuItem
-          label="Import secrets"
+          label="导入密钥"
           environmentsLabel="Import into"
           icon={<ResourceKindIcon kind="import" />}
           environments={environments}
@@ -375,18 +375,18 @@ export function AddNewMenu({
           onSelect={(environment) => onAdd("import", environment.value)}
         />
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Advanced</DropdownMenuLabel>
+        <DropdownMenuLabel>高级</DropdownMenuLabel>
         {item("dynamic", "Add dynamic secret", <ResourceKindIcon kind="dynamic" />)}
         {item("rotation", "Add secret rotation", <ResourceKindIcon kind="rotation" />)}
         <DropdownMenuItem onSelect={onAddProxiedService}>
           <ResourceKindIcon kind="proxy" />
-          Add proxied service
+          添加代理服务
         </DropdownMenuItem>
         {item("honey", "Add honey token", <ResourceKindIcon kind="honey" />)}
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <Icon icon={ListPlusIcon} />
-            More
+            更多
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuItem
@@ -395,7 +395,7 @@ export function AddNewMenu({
               onSelect={onCopySecrets}
             >
               <Icon icon={ClipboardPasteIcon} />
-              Copy secrets
+              复制密钥
             </DropdownMenuItem>
             <DropdownMenuItem
               disabledReason={writeBlock ?? accessBlocks.sync}
@@ -403,7 +403,7 @@ export function AddNewMenu({
               onSelect={onAddSync}
             >
               <Icon name="sync" />
-              New secret sync
+              新建密钥同步
             </DropdownMenuItem>
             {importSources.length > 0 && <DropdownMenuSeparator />}
             {importSources.map((source) => {
@@ -469,10 +469,10 @@ export function FolderBreadcrumbBar({
         }}
       >
         <Icon name="copy" />
-        Copy path
+        复制路径
       </DropdownMenuItem>
       <EnvironmentMenuItem
-        label="Manage access"
+        label="管理访问权限"
         icon={<Icon name="users" />}
         environments={environments}
         disabledReason={manageAccessBlock}
@@ -484,12 +484,12 @@ export function FolderBreadcrumbBar({
   return (
     <div className={styles.pathBar} data-nested={segments.length > 0 || undefined}>
       <Breadcrumb
-        aria-label="Folder path"
+        aria-label="文件夹路径"
         className={styles.crumbs}
         trailingDivider
         items={[
           {
-            label: <Icon name="home" label="Root folder" />,
+            label: <Icon name="home" label="根文件夹" />,
             link: segments.length ? folderLink("/") : undefined,
             menu: segments.length ? undefined : folderMenu
           },
@@ -607,8 +607,8 @@ function QuickAddValue({
           readOnly={readOnly}
           rows={1}
           className={styles.inlineInput}
-          aria-label="New secret value"
-          placeholder={multiple ? "Add a secret value (applies to all)" : "Add a secret value"}
+          aria-label="新密钥值"
+          placeholder={multiple ? "添加密钥值（应用于所有项）" : "添加密钥值"}
           autoComplete="off"
           spellCheck={false}
         />
@@ -784,7 +784,7 @@ export function QuickAddRow({
               icon="plus"
               disabledReason="Finish or clear this secret first"
             >
-              Add another resource type
+              添加其他资源类型
             </Button>
           ) : (
             typeMenu
@@ -796,8 +796,8 @@ export function QuickAddRow({
           <Input
             ref={keyRef}
             className={styles.inlineInput}
-            aria-label="New secret name"
-            placeholder="Add a secret name or paste a .env"
+            aria-label="新密钥名称"
+            placeholder="输入密钥名称或粘贴 .env 内容"
             autoComplete="off"
             spellCheck={false}
             value={key}
@@ -847,7 +847,7 @@ export function QuickAddRow({
               <PopoverAnchor asChild>
                 <AnnotateMenu
                   revealed
-                  label="new secret"
+                  label="新密钥"
                   annotations={annotations}
                   tagsBlock={tagsBlock}
                   reminderBlock="Create the secret to add a reminder"
@@ -928,7 +928,7 @@ export function QuickAddRow({
                 disabledReason={committing ? "Wait for pending changes to save" : undefined}
                 onClick={reset}
               >
-                Undo
+                撤销
               </Button>
               <Button
                 size="xs"
@@ -936,7 +936,7 @@ export function QuickAddRow({
                 disabledReason={committing ? "Wait for pending changes to save" : undefined}
                 onClick={() => save()}
               >
-                Save
+                保存
               </Button>
             </span>
           )}
@@ -968,10 +968,10 @@ export function ResourceCount({ counts }: { counts: Partial<Record<ResourceKind,
         .map((kind) => (
           <Tooltip
             key={kind}
-            content={`Total ${filterKinds
+            content={`符合筛选条件的 ${filterKinds
               .find((entry) => entry.value === kind)
               ?.label.toLowerCase()
-              .replace(/s$/, "")} count matching filters`}
+              .replace(/s$/, "")} 总数`}
           >
             <span className={styles.countItem}>
               <ResourceKindIcon kind={kind} />

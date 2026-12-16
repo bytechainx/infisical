@@ -78,8 +78,8 @@ type TabbedOverviewProps = {
 };
 
 const ACCOUNT_STATUS = {
-  "past-due": { label: "Past Due", variant: "warning" },
-  suspended: { label: "Suspended", variant: "danger" }
+  "past-due": { label: "已逾期", variant: "warning" },
+  suspended: { label: "已暂停", variant: "danger" }
 } as const;
 
 const SKELETON_PRODUCTS = ["product-a", "product-b", "product-c", "product-d"];
@@ -248,13 +248,12 @@ export const TabbedOverview = ({
   const managedBillingTooltip = (
     <Tooltip>
       <TooltipTrigger asChild>
-        <IconButton size="2xs" variant="ghost-muted" aria-label="About managed billing">
+        <IconButton size="2xs" variant="ghost-muted" aria-label="关于托管账单">
           <InfoIcon />
         </IconButton>
       </TooltipTrigger>
       <TooltipContent className="max-w-80">
-        Contact your Infisical account manager to adjust products, commitments, or your
-        subscription.
+        请联系您的 Infisical 客户经理以调整产品、承诺用量或订阅。
       </TooltipContent>
     </Tooltip>
   );
@@ -264,7 +263,7 @@ export const TabbedOverview = ({
       { orgId: currentOrg.id },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Entitlements refreshed." });
+          createNotification({ type: "success", text: "功能权益已刷新。" });
         }
       }
     );
@@ -274,12 +273,12 @@ export const TabbedOverview = ({
   if (isManaged) {
     summaryLeft = (
       <div className="flex flex-col gap-1">
-        <span className="text-xs text-accent">Billing Method</span>
+        <span className="text-xs text-accent">计费方式</span>
         <span className="flex items-center gap-1">
           <span className="text-lg leading-6 font-medium">{licenseCopy.method}</span>
           <Tooltip>
             <TooltipTrigger asChild>
-              <IconButton size="2xs" variant="ghost-muted" aria-label="About this license">
+              <IconButton size="2xs" variant="ghost-muted" aria-label="关于此许可证">
                 <InfoIcon />
               </IconButton>
             </TooltipTrigger>
@@ -291,22 +290,22 @@ export const TabbedOverview = ({
   } else if (!isSubscribed && !trialNote) {
     summaryLeft = (
       <div className="flex flex-col gap-1">
-        <span className="text-xs text-accent">Subscription</span>
+        <span className="text-xs text-accent">订阅</span>
         {isSalesManaged ? (
           <span className="flex items-center gap-1">
-            <span className="text-lg leading-6 font-medium">Managed Billing</span>
+            <span className="text-lg leading-6 font-medium">托管账单</span>
             {managedBillingTooltip}
           </span>
         ) : (
           <span className="flex items-baseline gap-2">
-            <span className="text-lg leading-6 font-medium">None</span>
+            <span className="text-lg leading-6 font-medium">无</span>
             <span className="text-xs text-muted">
               {visible.some(
                 (prod) =>
                   !entitlements[prod.id]?.entitled || entitlements[prod.id]?.status === "churned"
               )
-                ? "Activate a product to start one"
-                : "No products to activate"}
+                ? "激活产品以开始使用"
+                : "没有可激活的产品"}
             </span>
           </span>
         )}
@@ -322,22 +321,22 @@ export const TabbedOverview = ({
       <div className="flex flex-wrap items-start gap-x-12 gap-y-3">
         <div className="flex flex-col gap-1">
           <span className="flex items-center gap-2 text-xs text-accent">
-            Upcoming Bill
+            下期账单
             {accountStatus && <Badge variant={accountStatus.variant}>{accountStatus.label}</Badge>}
           </span>
           <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-lg leading-6 font-medium tabular-nums">
-              {nextCharge ? fmtMoney(nextCharge.amount, 2, 2) : "Nothing due"}
+              {nextCharge ? fmtMoney(nextCharge.amount, 2, 2) : "暂无到期项"}
             </span>
             {nextCharge && (nextCharge.estimatedUsage ?? 0) > 0 && (
               <span className="text-sm text-muted tabular-nums">
-                + est. {fmtMoneyCents(nextCharge.estimatedUsage ?? 0)} usage
+                + 预估 {fmtMoneyCents(nextCharge.estimatedUsage ?? 0)} 用量
               </span>
             )}
             {nextCharge && (chargeDetail || overview.onDemandAmount > 0) && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <IconButton size="2xs" variant="ghost-muted" aria-label="Next charge details">
+                  <IconButton size="2xs" variant="ghost-muted" aria-label="下次扣费详情">
                     <InfoIcon />
                   </IconButton>
                 </TooltipTrigger>
@@ -347,13 +346,13 @@ export const TabbedOverview = ({
                     {nextCharge.hasUsage && (
                       <span>
                         {(nextCharge.estimatedUsage ?? 0) > 0
-                          ? "Usage is estimated from this period so far and billed when the period ends"
-                          : "Estimate includes usage to date"}
+                          ? "使用量根据本周期迄今为止的数据估算，并在周期结束时计费"
+                          : "估算包含截至目前的用量"}
                       </span>
                     )}
                     {overview.onDemandAmount > 0 && (
                       <span className="text-warning">
-                        +{fmtMoneyCents(overview.onDemandAmount)} on-demand this period
+                        +{fmtMoneyCents(overview.onDemandAmount)} 本周期按需用量
                       </span>
                     )}
                   </span>
@@ -364,14 +363,14 @@ export const TabbedOverview = ({
           {trialNote && <span className="text-xs text-muted">{trialNote}</span>}
           {isSalesManaged && (
             <span className="flex items-center gap-1 text-xs text-muted">
-              Managed Billing
+              托管账单
               {managedBillingTooltip}
             </span>
           )}
         </div>
         {nextCharge && (
           <div className="flex flex-col gap-1">
-            <span className="text-xs text-accent">Next Billing Date</span>
+            <span className="text-xs text-accent">下次账单日期</span>
             <span className="text-lg leading-6 font-medium">{nextCharge.at}</span>
           </div>
         )}
@@ -383,14 +382,14 @@ export const TabbedOverview = ({
   if (isManaged) {
     summaryRight = (
       <>
-        <SummaryBlock label="Products">
-          {billing.activeProductCount.toLocaleString()} active
+        <SummaryBlock label="产品">
+          {billing.activeProductCount.toLocaleString()} 启用
         </SummaryBlock>
-        <SummaryBlock label="License" href={SELF_HOSTED_LICENSE_DOCS_URL}>
+        <SummaryBlock label="许可证" href={SELF_HOSTED_LICENSE_DOCS_URL}>
           {licenseCopy.methodHint}
         </SummaryBlock>
-        <SummaryBlock label="Plan Changes" href={SELF_HOSTED_CONTACT_SALES_URL}>
-          Contact Sales
+        <SummaryBlock label="套餐变更" href={SELF_HOSTED_CONTACT_SALES_URL}>
+          联系销售
         </SummaryBlock>
       </>
     );
@@ -401,22 +400,22 @@ export const TabbedOverview = ({
     <div className="flex flex-col gap-4">
       {upgradeGate}
       {orgFilter && <div className="flex justify-end">{orgFilter}</div>}
-      <Card aria-label="Billing summary">
+      <Card aria-label="账单摘要">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {summaryLeft}
           <div className="flex flex-wrap items-center gap-3">
             {summaryRight}
             {showPayment && showBillingInfo && (
-              <SummaryBlock label="Card on File" onClick={() => setOpenSheet("payment")}>
+              <SummaryBlock label="已保存的银行卡" onClick={() => setOpenSheet("payment")}>
                 {overview.payment ? (
                   `${overview.payment.brand.toUpperCase()} ···· ${overview.payment.last4}`
                 ) : (
-                  <span className="text-muted">Not added</span>
+                  <span className="text-muted">未添加</span>
                 )}
               </SummaryBlock>
             )}
             {showInvoices && (
-              <SummaryBlock label="Invoices" onClick={() => setOpenSheet("invoices")}>
+              <SummaryBlock label="发票" onClick={() => setOpenSheet("invoices")}>
                 {latestInvoice ? (
                   <>
                     <span className="tabular-nums">{fmtMoneyCents(latestInvoice.amount)}</span>
@@ -430,18 +429,18 @@ export const TabbedOverview = ({
                     >
                       {latestInvoice.paid || latestInvoice.amount < 0
                         ? latestInvoice.date
-                        : "Unpaid"}
+                        : "未支付"}
                     </span>
                   </>
                 ) : (
-                  <span className="text-muted">None yet</span>
+                  <span className="text-muted">暂无</span>
                 )}
               </SummaryBlock>
             )}
             {showBillingInfo && (
-              <SummaryBlock label="Billing Details" onClick={() => setOpenSheet("details")}>
+              <SummaryBlock label="账单详情" onClick={() => setOpenSheet("details")}>
                 {overview.billingDetails?.name || overview.billingDetails?.email || (
-                  <span className="text-muted">Not added</span>
+                  <span className="text-muted">未添加</span>
                 )}
               </SummaryBlock>
             )}
@@ -449,7 +448,7 @@ export const TabbedOverview = ({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="Refresh entitlements"
+                    aria-label="刷新权益"
                     variant="ghost-muted"
                     size="xs"
                     isDisabled={refreshEntitlements.isPending}
@@ -458,7 +457,7 @@ export const TabbedOverview = ({
                     <RefreshCw />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Plan changes may take a few minutes to take effect.</TooltipContent>
+                <TooltipContent>套餐变更可能需要几分钟才能生效。</TooltipContent>
               </Tooltip>
             )}
           </div>
@@ -468,8 +467,8 @@ export const TabbedOverview = ({
 
       {visible.length === 0 ? (
         <CardEmpty
-          title="No products available"
-          description="Products will appear here once they're available."
+          title="暂无可用产品"
+          description="产品可用后将显示在此处。"
         />
       ) : (
         <>
@@ -489,7 +488,7 @@ export const TabbedOverview = ({
           {inactiveProducts.length > 0 && (
             <section className="flex flex-col gap-4">
               {activeProducts.length > 0 && (
-                <SectionHeading title={isManaged ? "Not in Your License" : "Available Products"} />
+                <SectionHeading title={isManaged ? "未包含在您的许可证中" : "可用产品"} />
               )}
               <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {inactiveProducts.map((prod) => (

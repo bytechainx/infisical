@@ -7,7 +7,7 @@ export const HasuraCloudSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.HasuraCloud),
     destinationConfig: z.object({
-      projectId: z.string().min(1, "Project is required"),
+      projectId: z.string().min(1, "项目为必填项"),
       projectName: z.string()
     })
   })

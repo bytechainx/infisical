@@ -168,10 +168,10 @@ const MethodPicker = ({
   configured: readonly IdentityAuthMethod[];
   onChange: (method: IdentityAuthMethod) => void;
 }) => (
-  <Field label="Auth method">
+  <Field label="认证方式">
     <Combobox
-      label="Auth method"
-      placeholder="Select auth method..."
+      label="认证方式"
+      placeholder="选择身份验证方式..."
       value={value ?? ""}
       options={availableFirst(
         AUTH_METHOD_ORDER.map((method) => ({
@@ -237,7 +237,7 @@ const AuthMethodForm = ({
     onClose();
   };
 
-  let content = <FormSkeleton label="Loading auth method" />;
+  let content = <FormSkeleton label="正在加载认证方式" />;
   if (spec && draft)
     content = (
       <Stack gap={24}>
@@ -265,7 +265,7 @@ const AuthMethodForm = ({
         variant="sheet"
         size="lg"
         open
-        title={isUpdate && method ? `Edit ${authMethodName(method)}` : "Add auth method"}
+        title={isUpdate && method ? `编辑 ${authMethodName(method)}` : "添加认证方式"}
         media={method ? providerMedia("identity-auth", method, "md") : undefined}
         completeLabel={copy.complete}
         onOpenChange={(open) => {
@@ -276,7 +276,7 @@ const AuthMethodForm = ({
         onComplete={submit}
         steps={[
           {
-            title: method ? authMethodName(method) : "Auth method",
+            title: method ? authMethodName(method) : "认证方式",
             disabledReason: draft ? undefined : "Loading auth method",
             validate: () => {
               if (!spec) return false;
@@ -289,7 +289,7 @@ const AuthMethodForm = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard changes to this auth method?"
+        title="确定要放弃对此身份验证方法的更改吗？"
       />
     </>
   );
@@ -304,12 +304,12 @@ const EditAuthMethodForm = ({ method, ...props }: FormProps & { method: Identity
           <SheetHeader>
             <SheetTitle>
               <ProviderLabel kind="identity-auth" value={method}>
-                {`Edit ${authMethodName(method)}`}
+                {`编辑 ${authMethodName(method)}`}
               </ProviderLabel>
             </SheetTitle>
           </SheetHeader>
           <SheetBody>
-            <EmptyState size="sm" icon="lock" title={`Couldn't load ${authMethodName(method)}`} />
+            <EmptyState size="sm" icon="lock" title={`无法加载 ${authMethodName(method)}`} />
           </SheetBody>
         </SheetContent>
       </Sheet>
@@ -391,11 +391,11 @@ const LockoutAlert = ({
             }
           }}
         >
-          Reset all lockouts
+          重置所有锁定
         </Button>
       }
     >
-      Clients can&apos;t sign in with this method until the lockout ends or is reset.
+      在锁定结束或重置前，客户端无法使用此方式登录。
     </Alert>
   );
 };
@@ -412,21 +412,21 @@ const MethodDetails = ({
   const spec = AUTH_METHOD_SPECS[method];
   const { data: config, isPending } = spec.useConfig(identity.id, true);
   const locked = Boolean(identity.activeLockoutAuthMethods?.includes(method));
-  if (isPending) return <DetailSkeleton label={`Loading ${authMethodName(method)}`} />;
+  if (isPending) return <DetailSkeleton label={`正在加载 ${authMethodName(method)}`} />;
   if (!config)
     return (
       <EmptyState
         size="sm"
         icon="lock"
-        title={`Could not find ${authMethodName(method)} on this machine identity`}
+        title={`无法在此机器身份上找到 ${authMethodName(method)}`}
       />
     );
   return (
     <Stack gap={24}>
       {locked && <LockoutAlert identityId={identity.id} method={method} canEdit={gates.canEdit} />}
       {method === IdentityAuthMethod.UNIVERSAL_AUTH && (
-        <Field label="Client ID">
-          <Snippet label="Client ID" copyLabel="Copy client ID" value={config.clientId} />
+        <Field label="客户端 ID">
+          <Snippet label="客户端 ID" copyLabel="Copy client ID" value={config.clientId} />
         </Field>
       )}
       <DataList variant="props" items={spec.details(config)} />
@@ -497,14 +497,14 @@ export const AuthMethodViewSheet = ({
                   disabledReason={gates.canRevokeAuth ? undefined : RESTRICTED}
                   onClick={onRemove}
                 >
-                  Remove
+                  移除
                 </Button>
                 <Button
                   variant="primary"
                   disabledReason={gates.canEditAuth ? undefined : RESTRICTED}
                   onClick={onEdit}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Inline>
             </SheetFooter>
@@ -543,18 +543,17 @@ export const RemoveAuthMethodDialog = ({
   };
   return (
     <AlertDialog open={Boolean(identity && method)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="remove" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="移除" pending={pending}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {`Remove ${method ? authMethodName(method) : "auth method"} from ${identity?.name ?? "this machine identity"}?`}
+            {`从 ${identity?.name ?? "this machine identity"} 中移除 ${method ? authMethodName(method) : "auth method"}？`}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            Clients using it can no longer authenticate, and its configuration and issued
-            credentials are deleted.
+            使用它的客户端将无法再进行身份验证，其配置和已颁发的凭据也将被删除。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -563,7 +562,7 @@ export const RemoveAuthMethodDialog = ({
               run();
             }}
           >
-            Remove
+            移除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

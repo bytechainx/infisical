@@ -194,27 +194,27 @@ export const GcpSecretManagerConfigurePage = () => {
       className="flex h-full w-full flex-col items-center justify-center"
     >
       <Card className="w-full max-w-lg">
-        <PageTitle title="Set Up GCP Secret Manager Integration" />
+        <PageTitle title="配置 GCP Secret Manager 集成" />
         <CardHeader>
           <CardTitle>
             <img
               src="/images/integrations/Google Cloud Platform.png"
               height={30}
               width={30}
-              alt="GCP logo"
+              alt="GCP 徽标"
             />
-            GCP Secret Manager Integration
+            GCP Secret Manager 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/gcp-secret-manager" />
           </CardTitle>
           <CardDescription>
-            Select which environment or folder in Infisical you want to sync to GCP Secret Manager.
+            选择您希望同步到 GCP Secret Manager 的 Infisical 环境或文件夹。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue={TabSections.Connection}>
             <TabsList variant="project">
-              <TabsTrigger value={TabSections.Connection}>Connection</TabsTrigger>
-              <TabsTrigger value={TabSections.Options}>Options</TabsTrigger>
+              <TabsTrigger value={TabSections.Connection}>连接</TabsTrigger>
+              <TabsTrigger value={TabSections.Options}>选项</TabsTrigger>
             </TabsList>
             <TabsContent value={TabSections.Connection}>
               <motion.div
@@ -231,7 +231,7 @@ export const GcpSecretManagerConfigurePage = () => {
                   render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-1">
-                        Project Environment
+                        项目环境
                       </FieldLabel>
                       <Select
                         defaultValue={field.value}
@@ -275,7 +275,7 @@ export const GcpSecretManagerConfigurePage = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-2">
-                        Secrets Path
+                        密钥路径
                       </FieldLabel>
                       <SecretPathInput
                         id="GcpSecretManagerConfigurePage-field-2"
@@ -300,7 +300,7 @@ export const GcpSecretManagerConfigurePage = () => {
                     return (
                       <Field data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-3">
-                          GCP Project
+                          GCP 项目
                         </FieldLabel>
                         <Select
                           value={field.value}
@@ -332,7 +332,7 @@ export const GcpSecretManagerConfigurePage = () => {
                               ))
                             ) : (
                               <SelectItem value="none" key="target-app-none">
-                                No projects found
+                                未找到项目
                               </SelectItem>
                             )}
                           </SelectContent>
@@ -363,7 +363,7 @@ export const GcpSecretManagerConfigurePage = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-4">
-                        Secret Prefix
+                        密钥前缀
                       </FieldLabel>
                       <Input
                         id="GcpSecretManagerConfigurePage-field-4"
@@ -386,7 +386,7 @@ export const GcpSecretManagerConfigurePage = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-5">
-                        Secret Suffix
+                        密钥后缀
                       </FieldLabel>
                       <Input
                         id="GcpSecretManagerConfigurePage-field-5"
@@ -408,7 +408,7 @@ export const GcpSecretManagerConfigurePage = () => {
                   name="shouldLabel"
                   render={({ field: { onChange, value } }) => (
                     <Field orientation="horizontal">
-                      <FieldLabel htmlFor="label-gcp">Label in GCP Secret Manager</FieldLabel>
+                      <FieldLabel htmlFor="label-gcp">GCP Secret Manager 中的标签</FieldLabel>
                       <Toggle
                         id="label-gcp"
                         onCheckedChange={(isChecked) => onChange(isChecked)}
@@ -425,7 +425,7 @@ export const GcpSecretManagerConfigurePage = () => {
                       render={({ field, fieldState: { error } }) => (
                         <Field data-invalid={Boolean(error)}>
                           <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-6">
-                            Label Name
+                            标签名称
                           </FieldLabel>
                           <Input
                             id="GcpSecretManagerConfigurePage-field-6"
@@ -448,7 +448,7 @@ export const GcpSecretManagerConfigurePage = () => {
                       render={({ field, fieldState: { error } }) => (
                         <Field data-invalid={Boolean(error)}>
                           <FieldLabel htmlFor="GcpSecretManagerConfigurePage-field-7">
-                            Label Name
+                            标签名称
                           </FieldLabel>
                           <Input
                             id="GcpSecretManagerConfigurePage-field-7"
@@ -479,7 +479,7 @@ export const GcpSecretManagerConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
@@ -501,19 +501,18 @@ export const GcpSecretManagerConfigurePage = () => {
       >
         <DialogContent isPending={isLoading}>
           <DialogHeader>
-            <DialogTitle>Heads Up</DialogTitle>
+            <DialogTitle>温馨提示</DialogTitle>
           </DialogHeader>
           <DialogBody>
-            <p>You&apos;re about to overwrite any existing secrets in GCP Secret Manager.</p>
+            <p>您即将覆盖 GCP Secret Manager 中的任何现有密钥。</p>
             <p className="mt-4">
-              To avoid this behavior, you may consider adding a secret prefix/suffix or enabling
-              labeling in the options tab.
+              为避免此行为，建议在“选项”选项卡中添加密钥前缀或后缀，或启用标签功能。
             </p>
           </DialogBody>
           <DialogFooter>
             <DialogClose asChild>
               <Button onClick={() => handlePopUpClose("confirmIntegration")} variant="ghost">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -521,7 +520,7 @@ export const GcpSecretManagerConfigurePage = () => {
               variant="project"
               isPending={isLoading}
             >
-              Continue Anyway
+              仍然继续
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -529,7 +528,7 @@ export const GcpSecretManagerConfigurePage = () => {
     </form>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up GCP Secret Manager Integration" />
+      <PageTitle title="配置 GCP Secret Manager 集成" />
       {isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -541,7 +540,7 @@ export const GcpSecretManagerConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -550,7 +549,7 @@ export const GcpSecretManagerConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

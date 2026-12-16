@@ -16,10 +16,10 @@ export const PersonalAuthTab = () => {
     return (
       <Alert variant="danger">
         <AlertCircleIcon />
-        <AlertTitle>Authentication settings could not be loaded</AlertTitle>
+        <AlertTitle>无法加载认证设置</AlertTitle>
         <AlertDescription>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         </AlertDescription>
       </Alert>
@@ -28,7 +28,7 @@ export const PersonalAuthTab = () => {
 
   if (isPending || !user) {
     return (
-      <Card aria-label="Loading authentication settings">
+      <Card aria-label="正在加载身份验证设置">
         <Skeleton className="h-6 w-56" />
         <Skeleton className="h-24 w-full" />
       </Card>

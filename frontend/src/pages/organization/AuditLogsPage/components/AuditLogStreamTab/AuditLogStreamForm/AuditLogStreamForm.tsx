@@ -53,7 +53,7 @@ const CreateForm = ({ provider, onComplete }: CreateFormProps) => {
   const onSubmit = async (formData: AuditLogStreamFormData) => {
     const logStream = await createAuditLogStream.mutateAsync(normalizeFilters(formData));
     createNotification({
-      text: `Successfully created ${providerName} Log Stream`,
+      text: `已成功创建 ${providerName} 日志流`,
       type: "success"
     });
     onComplete(logStream);
@@ -87,7 +87,7 @@ const UpdateForm = ({ auditLogStream, onComplete }: UpdateFormProps) => {
       ...normalizeFilters(formData)
     });
     createNotification({
-      text: `Successfully updated ${providerName} Log Stream`,
+      text: `已成功更新 ${providerName} 日志流`,
       type: "success"
     });
     onComplete(connection);

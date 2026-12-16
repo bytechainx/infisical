@@ -66,11 +66,11 @@ export const AuditLogStreamRow = ({ logStream, onDelete, onEditCredentials }: Pr
               <TooltipTrigger asChild>
                 <Badge variant="danger" tabIndex={0}>
                   <TriangleAlertIcon />
-                  Failing
+                  持续失败
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                <p>Failing since {format(new Date(failingSince), "PPpp")}</p>
+                <p>开始失败时间 {format(new Date(failingSince), "PPpp")}</p>
                 {lastDeliveryError && <p className="mt-1 break-words">{lastDeliveryError}</p>}
               </TooltipContent>
             </Tooltip>
@@ -90,13 +90,13 @@ export const AuditLogStreamRow = ({ logStream, onDelete, onEditCredentials }: Pr
               <TooltipTrigger asChild>
                 <Badge variant="neutral" tabIndex={0}>
                   <PamIcon />
-                  PAM Sessions
+                  PAM 会话
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
                 {pamSessionActivity.includeOutput
-                  ? "Commands, queries and requests from PAM sessions, including their output."
-                  : "Commands, queries and requests from PAM sessions, without their output."}
+                  ? "来自 PAM 会话的命令、查询和请求，包含其输出。"
+                  : "来自 PAM 会话的命令、查询和请求，不包含其输出。"}
               </TooltipContent>
             </Tooltip>
           )}
@@ -106,7 +106,7 @@ export const AuditLogStreamRow = ({ logStream, onDelete, onEditCredentials }: Pr
         <div className="flex items-center justify-end gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton aria-label="Options" variant="ghost" size="xs">
+              <IconButton aria-label="选项" variant="ghost" size="xs">
                 <Ellipsis />
               </IconButton>
             </DropdownMenuTrigger>
@@ -121,7 +121,7 @@ export const AuditLogStreamRow = ({ logStream, onDelete, onEditCredentials }: Pr
                     onClick={() => onEditCredentials(logStream)}
                   >
                     <PencilIcon />
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>
@@ -136,7 +136,7 @@ export const AuditLogStreamRow = ({ logStream, onDelete, onEditCredentials }: Pr
                     onClick={() => onDelete(logStream)}
                   >
                     <Trash2Icon />
-                    Delete Stream
+                    删除流
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>

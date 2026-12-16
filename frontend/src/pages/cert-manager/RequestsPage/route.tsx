@@ -17,6 +17,6 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ selectedTab: "application-requests" })]
   },
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Requests" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "请求" }]
   })
 });

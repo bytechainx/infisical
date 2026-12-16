@@ -46,14 +46,14 @@ import { NetworkingAuthMethodForm } from "../../../components/NetworkingAuthMeth
 
 const HealthBadge = ({ relay }: { relay: TRelayWithAuthMethod }) => {
   if (!relay.heartbeat) {
-    return <Badge variant="warning">Unregistered</Badge>;
+    return <Badge variant="warning">未注册</Badge>;
   }
   const lastHeartbeat = new Date(relay.heartbeat);
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
   if (lastHeartbeat > oneHourAgo) {
-    return <Badge variant="success">Healthy</Badge>;
+    return <Badge variant="success">健康</Badge>;
   }
-  return <Badge variant="danger">Unreachable</Badge>;
+  return <Badge variant="danger">不可达</Badge>;
 };
 
 const EditGeneralModal = ({
@@ -75,10 +75,10 @@ const EditGeneralModal = ({
     if (!host.trim()) return;
     try {
       await updateRelay({ relayId, host: host.trim() });
-      createNotification({ type: "success", text: "Relay updated" });
+      createNotification({ type: "success", text: "中继已更新" });
       onOpenChange(false);
     } catch {
-      createNotification({ type: "error", text: "Failed to update relay" });
+      createNotification({ type: "error", text: "更新中继失败" });
     }
   };
 
@@ -92,22 +92,22 @@ const EditGeneralModal = ({
     >
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Relay</DialogTitle>
-          <DialogDescription>Update the relay host address.</DialogDescription>
+          <DialogTitle>编辑中继</DialogTitle>
+          <DialogDescription>更新中继主机地址。</DialogDescription>
         </DialogHeader>
         <Field>
-          <FieldLabel>Host</FieldLabel>
+          <FieldLabel>主机</FieldLabel>
           <FieldContent>
             <Input
               value={host}
               onChange={(e) => setHost(e.target.value)}
-              placeholder="10.0.0.5 or relay.example.com"
+              placeholder="10.0.0.5 或 relay.example.com"
             />
           </FieldContent>
         </Field>
         <DialogFooter className="gap-2 sm:gap-2">
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant={isSubOrganization ? "sub-org" : "org"}
@@ -115,7 +115,7 @@ const EditGeneralModal = ({
             isDisabled={isPending || !host.trim() || host.trim() === currentHost}
             onClick={onSubmit}
           >
-            Update
+            更新
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -139,12 +139,12 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
     <>
       <Card className="w-full">
         <CardHeader className="border-b">
-          <CardTitle>Details</CardTitle>
+          <CardTitle>详情</CardTitle>
         </CardHeader>
         <CardContent>
           <DetailGroup>
             <DetailGroupHeader className="flex items-center justify-between">
-              General
+              常规
               <OrgPermissionCan
                 I={OrgRelayPermissionActions.EditRelays}
                 a={OrgPermissionSubjects.Relay}
@@ -153,7 +153,7 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
                   <IconButton
                     size="xs"
                     variant="ghost-muted"
-                    aria-label="edit general"
+                    aria-label="编辑常规设置"
                     isDisabled={!isAllowed}
                     onClick={() => setGeneralModalOpen(true)}
                   >
@@ -167,7 +167,7 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
               <DetailValue className="flex items-center gap-x-1">
                 <span className="font-mono text-xs">{relay.id}</span>
                 <IconButton
-                  aria-label="copy relay id"
+                  aria-label="复制中继 ID"
                   onClick={async () => {
                     if (!(await copyToClipboardOrNotify(relay.id))) return;
                     setCopyTextId("Copied");
@@ -180,17 +180,17 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Host</DetailLabel>
+              <DetailLabel>主机</DetailLabel>
               <DetailValue>{relay.host}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Health</DetailLabel>
+              <DetailLabel>健康</DetailLabel>
               <DetailValue>
                 <HealthBadge relay={relay} />
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Last Heartbeat</DetailLabel>
+              <DetailLabel>上次心跳</DetailLabel>
               <DetailValue>
                 {relay.heartbeat ? (
                   format(new Date(relay.heartbeat), "PPpp")
@@ -200,20 +200,20 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Created</DetailLabel>
+              <DetailLabel>已创建</DetailLabel>
               <DetailValue>{format(new Date(relay.createdAt), "PPpp")}</DetailValue>
             </Detail>
           </DetailGroup>
           <Separator className="my-4" />
           <DetailGroup>
-            <DetailGroupHeader>Authentication</DetailGroupHeader>
+            <DetailGroupHeader>认证</DetailGroupHeader>
             {isIdentityRelay && (
               <Alert variant="warning">
                 <TriangleAlertIcon />
-                <AlertTitle>Authenticated via Machine Identity (Legacy)</AlertTitle>
+                <AlertTitle>已通过机器身份认证（旧版）</AlertTitle>
                 <AlertDescription>
                   <p>
-                    This relay is still using machine identity. We recommend creating a new relay.
+                    此中继仍在使用机器身份。建议创建新中继。
                   </p>
                   <Link
                     to="/organizations/$orgId/networking"
@@ -221,7 +221,7 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
                     search={{ selectedTab: "relays" }}
                     className="underline underline-offset-4"
                   >
-                    Create a new relay
+                    创建新中继
                   </Link>
                 </AlertDescription>
               </Alert>
@@ -249,12 +249,12 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
                                 }
                               : { method: "token" }
                         });
-                        createNotification({ type: "success", text: "Auth method updated" });
+                        createNotification({ type: "success", text: "身份验证方式已更新" });
                         return true;
                       } catch {
                         createNotification({
                           type: "error",
-                          text: "Failed to update auth method"
+                          text: "更新认证方式失败"
                         });
                         return false;
                       }
@@ -265,7 +265,7 @@ export const RelayDetailsCard = ({ relay }: { relay: TRelayWithAuthMethod }) => 
             )}
             {authMethod.method === "identity" && authMethod.config.identityName && (
               <Detail>
-                <DetailLabel>Machine Identity</DetailLabel>
+                <DetailLabel>机器身份</DetailLabel>
                 <DetailValue>{authMethod.config.identityName}</DetailValue>
               </Detail>
             )}

@@ -84,11 +84,11 @@ export const AutoApproveCard = ({
         autoApprovalInputs: toInputValues(inputs, values)
       });
       setValues({});
-      if (autoApprovedAt) toast({ tone: "ok", title: "Change request auto-approved" });
+      if (autoApprovedAt) toast({ tone: "ok", title: "变更请求已自动审批" });
       else
         toast({
-          title: "No auto-approval rule approved this change request",
-          description: "It needs a review from its approvers."
+          title: "没有自动审批规则批准此变更请求",
+          description: "它需要其审批人进行审核。"
         });
     } catch (error) {
       failed("Couldn't check the auto-approval rules", error);
@@ -98,7 +98,7 @@ export const AutoApproveCard = ({
   };
 
   return (
-    <Card ref={cardRef} title="Auto-approve" description={describe(request)}>
+    <Card ref={cardRef} title="自动审批" description={describe(request)}>
       <Stack gap={16}>
         {inputs.map((input) => {
           const key = inputKey(input);
@@ -106,7 +106,7 @@ export const AutoApproveCard = ({
           return (
             <Field
               key={key}
-              label={ambiguous ? `${input.label} from ${input.connectionName}` : input.label}
+              label={ambiguous ? `来自 ${input.connectionName} 的 ${input.label}` : input.label}
               optional={!request.policy.isAutoApprovalInputRequired || !together}
               wide
             >
@@ -122,7 +122,7 @@ export const AutoApproveCard = ({
           );
         })}
         <Button loading={submitting} disabledReason={missing} onClick={run}>
-          Auto-approve
+          自动审批
         </Button>
       </Stack>
     </Card>

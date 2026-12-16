@@ -28,18 +28,18 @@ import { defineFlowProvider } from "../types";
 
 const AUTH_TYPE_OPTIONS = [
   { value: "user", label: "Username/Password" },
-  { value: "api-key", label: "API Key" }
+  { value: "api-key", label: "API 密钥" }
 ];
 
 const hostPortFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "elasticsearch.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" }
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" }
 ] satisfies readonly TDynamicSecretProviderField<TElasticSearchFormValues>[];
 
 const advancedFields = [
@@ -80,7 +80,7 @@ function ElasticSearchFields() {
             control={control}
             name="inputs.auth.type"
             render={({ field, fieldState: { error } }) => (
-              <Field wide label="Authentication Method" error={fieldError(error)}>
+              <Field wide label="认证方式" error={fieldError(error)}>
                 <Select
                   value={field.value}
                   invalid={Boolean(error)}
@@ -95,11 +95,11 @@ function ElasticSearchFields() {
             control={control}
             name={isUser ? "inputs.auth.username" : "inputs.auth.apiKeyId"}
             render={({ field, fieldState: { error } }) => (
-              <Field wide label={isUser ? "Username" : "API Key ID"} error={fieldError(error)}>
+              <Field wide label={isUser ? "用户名" : "API 密钥 ID"} error={fieldError(error)}>
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder={isUser ? "elastic" : "Enter API key ID"}
+                  placeholder={isUser ? "elastic" : "输入 API 密钥 ID"}
                   autoComplete="off"
                   invalid={Boolean(error)}
                 />
@@ -111,12 +111,12 @@ function ElasticSearchFields() {
             control={control}
             name={isUser ? "inputs.auth.password" : "inputs.auth.apiKey"}
             render={({ field, fieldState: { error } }) => (
-              <Field wide label={isUser ? "Password" : "API Key"} error={fieldError(error)}>
+              <Field wide label={isUser ? "密码" : "API 密钥"} error={fieldError(error)}>
                 <Input
                   {...field}
                   value={field.value ?? ""}
                   type="password"
-                  placeholder={isUser ? "Enter password" : "Enter API key"}
+                  placeholder={isUser ? "输入密码" : "输入 API 密钥"}
                   autoComplete="new-password"
                   invalid={Boolean(error)}
                 />
@@ -130,8 +130,8 @@ function ElasticSearchFields() {
         id="elasticsearch-roles"
         presentation="panel"
         surface
-        title="Roles"
-        description="Built-in roles, such as superuser or kibana_admin, or custom ones."
+        title="角色"
+        description="内置角色（如 superuser 或 kibana_admin）或自定义角色。"
       >
         <Stack gap={12} align="start">
           {roles.map((_, index) => (
@@ -141,10 +141,10 @@ function ElasticSearchFields() {
               control={control}
               name={`inputs.roles.${index}`}
               render={({ field, fieldState: { error } }) => (
-                <Field wide label="Role" error={fieldError(error)}>
+                <Field wide label="角色" error={fieldError(error)}>
                   <Inline gap={8} align="start" wrap={false}>
                     <div className="min-w-0 flex-1">
-                      <Input {...field} placeholder="superuser" invalid={Boolean(error)} />
+                      <Input {...field} placeholder="超级用户" invalid={Boolean(error)} />
                     </div>
                     <Button
                       type="button"
@@ -152,7 +152,7 @@ function ElasticSearchFields() {
                       size="icon"
                       icon="trash"
                       iconOnly
-                      aria-label={`Remove role ${index + 1}`}
+                      aria-label={`移除角色 ${index + 1}`}
                       disabledReason={
                         roles.length === 1 ? "At least one role is required" : undefined
                       }
@@ -176,12 +176,12 @@ function ElasticSearchFields() {
             icon="plus"
             onClick={() => setValue("inputs.roles", [...roles, ""], { shouldDirty: true })}
           >
-            Add Role
+            添加角色
           </Button>
         </Stack>
       </ProviderGroup>
 
-      <ProviderGroup id="elasticsearch-advanced" presentation="collapse" title="Advanced">
+      <ProviderGroup id="elasticsearch-advanced" presentation="collapse" title="高级">
         <ProviderFields fields={advancedFields} />
         <SslRejectUnauthorizedField<TElasticSearchFormValues> />
       </ProviderGroup>

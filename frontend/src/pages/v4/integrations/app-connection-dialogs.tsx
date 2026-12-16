@@ -161,9 +161,9 @@ const GatewayField = ({
   disabled?: boolean;
   error?: string;
 }) => (
-  <Field label="Gateway" description={support.disabledReason ?? support.description} error={error}>
+  <Field label="网关" description={support.disabledReason ?? support.description} error={error}>
     <GatewayPicker
-      label="Gateway"
+      label="网关"
       value={value}
       onChange={onChange}
       required={support.required}
@@ -179,19 +179,19 @@ const gatewayMissing = (support: GatewaySupport | undefined, value: GatewayPicke
 export const RotationBadge = ({ row }: { row: TAppConnection }) => {
   const { rotation } = row;
   if (!rotation) return null;
-  if (!row.isAutoRotationEnabled) return <Badge tone="soft">Auto-rotation off</Badge>;
+  if (!row.isAutoRotationEnabled) return <Badge tone="soft">自动轮换已关闭</Badge>;
   if (rotation.rotationStatus === AppConnectionCredentialRotationStatus.Failed)
     return (
       <Badge reason={rotation.lastRotationMessage ?? "The last rotation failed."} tone="bad" dot>
-        Rotation failed
+        轮换失败
       </Badge>
     );
   const next = new Date(rotation.nextRotationAt);
   const daysLeft = (next.getTime() - Date.now()) / 86_400_000;
-  if (daysLeft < 0) return <Badge tone="info">Rotating</Badge>;
+  if (daysLeft < 0) return <Badge tone="info">轮换中</Badge>;
   return (
     <Badge tone={daysLeft >= 7 ? "info" : "warn"}>
-      Rotates in {formatDistanceToNowStrict(next)}
+      距离轮换还有 {formatDistanceToNowStrict(next)}
     </Badge>
   );
 };
@@ -208,7 +208,7 @@ const AppPicker = ({
     useV4Adapter("integrations").useConnectionOptions(projectType);
   const { data: subscription } = useV4Adapter("networking").useSubscription(orgId);
   const { openUpgradeGate, upgradeGate } = useUpgradeGate();
-  if (isPending) return <Loader label="Loading apps" />;
+  if (isPending) return <Loader label="正在加载应用" />;
   const items = options
     .map((option) => option.app)
     .sort((a, b) => appName(a).localeCompare(appName(b)))
@@ -244,7 +244,7 @@ const AppPicker = ({
           onPick(app as AppConnection);
         }}
         searchLabel="Search apps"
-        searchPlaceholder="Search apps..."
+        searchPlaceholder="搜索应用..."
         noun="apps"
       />
       {upgradeGate}
@@ -299,14 +299,14 @@ const VerifyConnectionStep = ({
       </SheetBody>
       <SheetFooter>
         <Button variant="primary" loading={pending} onClick={verify}>
-          {failure ? "Retry verification" : "Verify connection"}
+          {failure ? "重试验证" : "验证连接"}
         </Button>
         <Button
           variant="outline"
           onClick={onClose}
           disabledReason={pending ? "Wait for the verification to finish" : undefined}
         >
-          Close
+          关闭
         </Button>
       </SheetFooter>
     </>
@@ -416,13 +416,13 @@ const addSheetTitle = (
   if (created)
     return (
       <ProviderLabel kind="app-connection" value={created.app}>
-        Set up {created.name}
+        设置 {created.name}
       </ProviderLabel>
     );
   if (!preset || !app) return "Add connection";
   return (
     <ProviderLabel kind="app-connection" value={app}>
-      Add {preset.name} connection
+      添加 {preset.name} 连接
     </ProviderLabel>
   );
 };
@@ -641,7 +641,7 @@ export const AddConnectionSheet = ({
           {!created && !preset && (
             <SheetBody>
               {selected && loading ? (
-                <Loader label="Loading" />
+                <Loader label="加载中" />
               ) : (
                 <AppPicker projectType={projectType} onPick={pick} />
               )}
@@ -662,7 +662,7 @@ export const AddConnectionSheet = ({
                         }
                         onClick={() => request(() => pick(undefined))}
                       >
-                        Choose another app
+                        选择其他应用
                       </Button>
                     </Inline>
                   )}
@@ -702,7 +702,7 @@ export const AddConnectionSheet = ({
                   onClick={() => request(close)}
                   disabledReason={pending ? "Wait for the connection to be created" : undefined}
                 >
-                  Cancel
+                  取消
                 </Button>
               </SheetFooter>
             </>
@@ -711,8 +711,8 @@ export const AddConnectionSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard connection setup?"
-        description="Your progress configuring this connection will be lost."
+        title="放弃连接设置？"
+        description="配置此连接的进度将会丢失。"
       />
     </div>
   );
@@ -747,7 +747,7 @@ export const EditConnectionDetailsDialog = ({
           <DialogHeader>
             <DialogTitle>
               <ProviderLabel kind="app-connection" value={connection.app}>
-                {`Edit ${appName(connection.app)} connection`}
+                {`编辑 ${appName(connection.app)} 连接`}
               </ProviderLabel>
             </DialogTitle>
           </DialogHeader>
@@ -777,8 +777,8 @@ export const EditConnectionDetailsDialog = ({
           >
             <Stack gap={16}>
               <Field
-                label="Name"
-                description="Lowercase letters, numbers and dashes."
+                label="名称"
+                description="小写字母、数字和短横线。"
                 error={issues?.name?.[0]}
               >
                 <Input
@@ -789,7 +789,7 @@ export const EditConnectionDetailsDialog = ({
                   onChange={(event) => setName(event.target.value)}
                 />
               </Field>
-              <Field label="Description" optional error={issues?.description?.[0]}>
+              <Field label="描述" optional error={issues?.description?.[0]}>
                 <Textarea
                   rows={3}
                   value={description}
@@ -802,7 +802,7 @@ export const EditConnectionDetailsDialog = ({
           </form>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </DialogClose>
             <Button
               type="submit"
@@ -810,14 +810,14 @@ export const EditConnectionDetailsDialog = ({
               loading={pending}
               disabledReason={dirty ? undefined : "No changes to save."}
             >
-              Save details
+              保存详细信息
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to this connection will be lost."
+        description="您对此连接的更改将会丢失。"
       />
     </>
   );
@@ -1156,7 +1156,7 @@ const CredentialsForm = ({
           <SheetHeader>
             <SheetTitle>
               <ProviderLabel kind="app-connection" value={connection.app}>
-                Edit {connection.name} credentials
+                编辑 {connection.name} 凭据
               </ProviderLabel>
             </SheetTitle>
             <SheetDescription>{method.label}</SheetDescription>
@@ -1211,14 +1211,14 @@ const CredentialsForm = ({
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the credentials to update" : undefined}
             >
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to these credentials will be lost."
+        description="您对这些凭据的更改将会丢失。"
       />
       {rotation.dialog}
       {platformManaged.dialog}
@@ -1254,15 +1254,15 @@ const ViewCredentialsSheet = ({
         <SheetHeader>
           <SheetTitle>
             <ProviderLabel kind="app-connection" value={connection.app}>
-              {connection.name} credentials
+              {connection.name} 凭据
             </ProviderLabel>
           </SheetTitle>
           <SheetDescription>{methodName(connection)}</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <Stack gap={16}>
-            <Alert tone="info" title="Platform managed credentials">
-              Infisical manages these credentials, so they can&apos;t be edited or shown in full.
+            <Alert tone="info" title="平台托管凭据">
+              Infisical 管理这些凭据，因此无法编辑或完整显示。
             </Alert>
             {entries.length > 0 && (
               <DataList
@@ -1277,7 +1277,7 @@ const ViewCredentialsSheet = ({
         </SheetBody>
         <SheetFooter>
           <Button variant="outline" onClick={onClose}>
-            Close
+            关闭
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -1328,21 +1328,20 @@ export const DeleteConnectionDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete {connection.name}?</AlertDialogTitle>
+          <AlertDialogTitle>删除 {connection.name}?</AlertDialogTitle>
           <AlertDialogDescription>
-            Anything that uses this connection stops working. You can&apos;t undo this.
+            所有使用此连接的内容都将停止工作。您无法撤销此操作。
           </AlertDialogDescription>
         </AlertDialogHeader>
         {connection.isPlatformManagedCredentials && (
-          <Alert tone="warn" title="Platform managed credentials">
-            Infisical manages this connection&apos;s credentials, so deleting it may remove your
-            only access to the connected resource.
+          <Alert tone="warn" title="平台托管凭据">
+            Infisical 管理此连接的凭据，因此删除它可能会移除您对已连接资源的唯一访问权限。
           </Alert>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -1362,7 +1361,7 @@ export const DeleteConnectionDialog = ({
               }
             }}
           >
-            Delete connection
+            删除连接
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

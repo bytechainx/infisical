@@ -45,10 +45,10 @@ const SlackLogo = ({ className }: { className?: string }) => (
 );
 
 const EVENT_OPTIONS: { value: PamNotificationEvent; label: string }[] = [
-  { value: PamNotificationEvent.AccessRequested, label: "Access requested" },
-  { value: PamNotificationEvent.AccessRequestApproved, label: "Request approved" },
-  { value: PamNotificationEvent.AccessRequestDenied, label: "Request denied" },
-  { value: PamNotificationEvent.AccessRequestBypassed, label: "Break-glass used" }
+  { value: PamNotificationEvent.AccessRequested, label: "已请求访问" },
+  { value: PamNotificationEvent.AccessRequestApproved, label: "请求已批准" },
+  { value: PamNotificationEvent.AccessRequestDenied, label: "请求已被拒绝" },
+  { value: PamNotificationEvent.AccessRequestBypassed, label: "已使用紧急破窗访问" }
 ];
 
 type IntegrationOption = { value: string; label: string };
@@ -140,28 +140,28 @@ const NotificationConfigCard = ({
             getOptionLabel={(opt) => opt.label}
             renderOption={renderWorkspace}
             renderValue={renderWorkspace}
-            placeholder="Select a Slack workspace..."
+            placeholder="选择 Slack 工作空间..."
           />
         </div>
         <Tooltip>
           <TooltipTrigger asChild>
             <IconButton
               variant="ghost"
-              aria-label="Remove notification config"
+              aria-label="移除通知配置"
               className="text-muted hover:text-danger"
               onClick={onRemove}
             >
               <Trash2 className="size-4" />
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>Remove</TooltipContent>
+          <TooltipContent>移除</TooltipContent>
         </Tooltip>
       </div>
 
       {config.workflowIntegrationId && (
         <>
           <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">Slack channels</span>
+            <span className="text-sm font-medium">Slack 频道</span>
             <Combobox
               multiple
               isDisabled
@@ -173,19 +173,18 @@ const NotificationConfigCard = ({
               getOptionValue={(opt) => opt.id}
               getOptionLabel={(opt) => `#${opt.name}`}
               renderValue={renderChannelChip}
-              placeholder="Add Slack channel..."
-              emptyMessage="No channels found. Invite the Infisical Slack app to private channels to list them here."
+              placeholder="添加 Slack 频道..."
+              emptyMessage="未找到频道。请将 Infisical Slack 应用邀请至私有频道以在此处列出。"
             />
             {isChannelListError && (
               <p className="text-xs text-muted">
-                Saved channels are shown, but listing Slack channels requires permission to read
-                organization settings.
+                已显示保存的频道，但列出 Slack 频道需要读取组织设置的权限。
               </p>
             )}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-sm font-medium">Notify on</span>
+            <span className="text-sm font-medium">通知触发条件</span>
             <Combobox
               multiple
               isDisabled
@@ -197,7 +196,7 @@ const NotificationConfigCard = ({
               getOptionValue={(opt) => opt.value}
               getOptionLabel={(opt) => opt.label}
               renderValue={renderEventChip}
-              placeholder="Add event..."
+              placeholder="添加事件..."
             />
           </div>
         </>
@@ -231,20 +230,18 @@ export const FolderNotificationsSection = ({ configs, integrationSlugById, onCha
     <Card>
       <CardHeader className="border-b">
         <CardTitle className="text-base">
-          Notifications
-          <Badge variant="neutral">Legacy</Badge>
+          通知
+          <Badge variant="neutral">旧版</Badge>
           <Badge variant="pam">{configs.length}</Badge>
         </CardTitle>
         <CardDescription>
-          These Slack notifications keep posting, but they can no longer be added or edited. Add an
-          alert instead to notify email, Slack, Microsoft Teams, webhook, PagerDuty, or incident.io
-          channels.
+          这些 Slack 通知将继续发送，但不能再新增或编辑。请改用添加告警来通知电子邮件、Slack、Microsoft Teams、Webhook、PagerDuty 或 incident.io 渠道。
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {configs.length === 0 ? (
           <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-            All Slack notifications removed. Save changes to apply.
+            已移除所有 Slack 通知。保存更改以生效。
           </div>
         ) : (
           configs.map((config, idx) => (
@@ -261,8 +258,7 @@ export const FolderNotificationsSection = ({ configs, integrationSlugById, onCha
         )}
         {integrationOptions.length === 0 && (
           <p className="text-xs text-muted">
-            No Slack workflow integrations are connected to this organization yet. Add one under
-            Organization Settings, Workflow Integrations.
+            此组织尚未连接任何 Slack 工作流集成。请在“组织设置”的“工作流集成”下添加一个。
           </p>
         )}
       </CardContent>

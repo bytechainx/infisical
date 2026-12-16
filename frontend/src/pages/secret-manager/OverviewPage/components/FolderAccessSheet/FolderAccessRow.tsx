@@ -83,7 +83,7 @@ const expiryNoteFor = (remainingTime: TRemainingTime | null): TRowNote[] => {
       icon: <ClockIcon />,
       text: remainingTime.isExpired ? "Expired" : `${remainingTime.value} left`,
       tone: remainingTime.isExpired ? "danger" : "muted",
-      tooltip: `Access ${expiryNoteOf(remainingTime)}`
+      tooltip: `访问 ${expiryNoteOf(remainingTime)}`
     }
   ];
 };
@@ -176,7 +176,7 @@ export const FolderAccessGrantRow = ({
       >
         <DropdownMenuTrigger asChild>
           <Button variant="project" size="sm" className="shrink-0" isDisabled={isDisabled}>
-            Grant Access
+            授予访问权限
             <ChevronDownIcon />
           </Button>
         </DropdownMenuTrigger>
@@ -237,12 +237,12 @@ export const FolderAccessRow = ({
         <div className="flex shrink-0 items-center gap-2">
           <RowNote
             icon={<CornerDownRightIcon />}
-            text="Via Admin role"
-            tooltip="Admins have full access to every folder."
+            text="通过管理员角色"
+            tooltip="管理员拥有对每个文件夹的完全访问权限。"
           />
           <span className="flex items-center gap-1.5 text-sm text-foreground">
             <LockIcon className="size-3.5 text-muted" />
-            Full Access
+            完全访问
           </span>
         </div>
       </div>
@@ -279,7 +279,7 @@ export const FolderAccessRow = ({
             icon: <ShieldAlertIcon />,
             text: "Overrides project role",
             tone: "warning",
-            tooltip: <RoleList title="Overrides in this folder" roles={actor.roles} />
+            tooltip: <RoleList title="此文件夹中的覆盖项" roles={actor.roles} />
           }
         : { key: "source", icon: <FolderIcon />, text: "Granted in this folder" };
       return [source, ...expiryNoteFor(remainingTime)];
@@ -290,13 +290,13 @@ export const FolderAccessRow = ({
             key: "source",
             icon: <CornerLeftUpIcon />,
             text: "Via environment permissions",
-            tooltip: "Applies to all folders in the environment"
+            tooltip: "应用于该环境中的所有文件夹"
           }
         : {
             key: "source",
             icon: <CornerLeftUpIcon />,
             text: `Via ${inheritedAccess.secretPath}`,
-            tooltip: `Applies to ${inheritedAccess.secretPath} and all of its subfolders`
+            tooltip: `适用于 ${inheritedAccess.secretPath} 及其所有子文件夹`
           };
       return [source, ...expiryNoteFor(inheritedRemainingTime)];
     }
@@ -328,11 +328,11 @@ export const FolderAccessRow = ({
           <Badge
             variant="neutral"
             iconPosition="left"
-            title={`Applies to ${access.secretPath} and all of its subfolders`}
+            title={`适用于 ${access.secretPath} 及其所有子文件夹`}
           >
             <FolderTreeIcon />
             <span className="hidden sm:inline">
-              {isRootFolderPath(access.secretPath) ? "Full Environment" : "Subfolders"}
+              {isRootFolderPath(access.secretPath) ? "完整环境" : "子文件夹"}
             </span>
           </Badge>
         )}
@@ -373,9 +373,9 @@ export const FolderAccessRow = ({
             temporaryLabel={
               remainingTime && remainingTime?.expiresAt ? (
                 <span className="flex flex-1 items-center justify-between gap-3 whitespace-nowrap">
-                  Edit Temporary Access
+                  编辑临时访问权限
                   <span className="text-xs text-muted">
-                    {remainingTime.isExpired ? "Expired" : `${remainingTime.value} left`}
+                    {remainingTime.isExpired ? "已过期" : `剩余 ${remainingTime.value}`}
                   </span>
                 </span>
               ) : (
@@ -400,9 +400,9 @@ export const FolderAccessRow = ({
       <Dialog open={isTemporaryOpen} onOpenChange={setIsTemporaryOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Temporary Access</DialogTitle>
+            <DialogTitle>临时访问</DialogTitle>
             <DialogDescription>
-              Folder access for {actor.name} is revoked automatically once the duration elapses.
+              文件夹访问权限： {actor.name} 将在持续时间结束后自动吊销。
             </DialogDescription>
           </DialogHeader>
           <DialogBody className="space-y-3">
@@ -419,7 +419,7 @@ export const FolderAccessRow = ({
               ))}
             </div>
             {!isRangeValid && (
-              <p className="text-xs text-danger">Enter a duration such as 30m, 4h or 1d.</p>
+              <p className="text-xs text-danger">输入时长，例如 30m、4h 或 1d。</p>
             )}
           </DialogBody>
           <DialogFooter>
@@ -432,11 +432,11 @@ export const FolderAccessRow = ({
                   setIsTemporaryOpen(false);
                 }}
               >
-                Remove Expiration
+                移除过期时间
               </Button>
             )}
             <Button variant="ghost" onClick={() => setIsTemporaryOpen(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="project"
@@ -446,7 +446,7 @@ export const FolderAccessRow = ({
                 setIsTemporaryOpen(false);
               }}
             >
-              Apply
+              应用
             </Button>
           </DialogFooter>
         </DialogContent>

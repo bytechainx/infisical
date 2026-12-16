@@ -74,6 +74,6 @@ export function PkiSyncDestinationFields({ isUpdate }: { isUpdate?: boolean }) {
     case PkiSync.NutanixPrismCentral:
       return <NutanixPrismCentralFields />;
     default:
-      return <Alert tone="bad">Unsupported destination: {destination}</Alert>;
+      return <Alert tone="bad">不支持的目标： {destination}</Alert>;
   }
 }

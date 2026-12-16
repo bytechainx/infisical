@@ -113,16 +113,15 @@ export const FlyioConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up Fly.io Integration" />
+      <PageTitle title="配置 Fly.io 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Flyio.svg" height={30} width={30} alt="Fly.io logo" />
-            <span>Fly.io Integration</span>
+            <img src="/images/integrations/Flyio.svg" height={30} width={30} alt="Fly.io 徽标" />
+            <span>Fly.io 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment or folder in Infisical you want to sync to Fly.io environment
-            variables.
+            选择要将 Infisical 中的哪个环境或文件夹同步到 Fly.io 环境变量。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -132,7 +131,7 @@ export const FlyioConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -143,13 +142,12 @@ export const FlyioConfigurePage = () => {
             <Alert variant="warning">
               <TriangleAlertIcon />
               <AlertDescription>
-                All current secrets linked to the related Fly.io project will be deleted before
-                Infisical secrets are pushed to your Fly.io project.
+                在将 Infisical 密钥推送到您的 Fly.io 项目之前，与该 Fly.io 项目关联的所有当前密钥都将被删除。
               </AlertDescription>
             </Alert>
           </div>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="flyio-project-environment">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="flyio-project-environment">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -170,16 +168,16 @@ export const FlyioConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="flyio-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="flyio-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="flyio-secrets-path"
             />
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="flyio-fly-io-app">Fly.io App</FieldLabel>
+            <FieldLabel htmlFor="flyio-fly-io-app">Fly.io 应用</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -200,7 +198,7 @@ export const FlyioConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No apps found
+                    未找到应用
                   </SelectItem>
                 )}
               </SelectContent>
@@ -214,7 +212,7 @@ export const FlyioConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
@@ -222,17 +220,16 @@ export const FlyioConfigurePage = () => {
       <div className="mt-6 flex w-full max-w-lg flex-col rounded-md border border-border-control bg-surface-raised p-4">
         <div className="flex flex-row items-center">
           <FontAwesomeIcon icon={faCircleInfo} className="text-xl text-foreground-secondary" />{" "}
-          <span className="text-md ml-3 text-foreground">Pro Tip</span>
+          <span className="text-md ml-3 text-foreground">实用提示</span>
         </div>
         <span className="mt-4 text-sm text-label">
-          After creating an integration, your secrets will start syncing immediately. This might
-          cause an unexpected override of current secrets in Fly.io with secrets from Infisical.
+          创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 Fly.io 中的现有密钥。
         </span>
       </div>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Fly.io Integration" />
+      <PageTitle title="配置 Fly.io 集成" />
       {isIntegrationAuthLoading || isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -244,7 +241,7 @@ export const FlyioConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -253,7 +250,7 @@ export const FlyioConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

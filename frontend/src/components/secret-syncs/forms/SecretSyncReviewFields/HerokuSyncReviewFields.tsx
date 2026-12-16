@@ -12,11 +12,11 @@ export const HerokuSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>App</DetailLabel>
+        <DetailLabel>应用</DetailLabel>
         <DetailValue>{appName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>App ID</DetailLabel>
+        <DetailLabel>应用 ID</DetailLabel>
         <DetailValue>{appId}</DetailValue>
       </Detail>
     </>

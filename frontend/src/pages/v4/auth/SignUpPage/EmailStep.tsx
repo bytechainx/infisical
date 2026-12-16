@@ -33,9 +33,9 @@ type Props = {
 };
 
 const SOCIAL_SIGNUPS = [
-  { method: LoginMethod.GITHUB, label: "Continue with GitHub", isRecommended: true },
-  { method: LoginMethod.GOOGLE, label: "Continue with Google" },
-  { method: LoginMethod.GITLAB, label: "Continue with GitLab" }
+  { method: LoginMethod.GITHUB, label: "使用 GitHub 继续", isRecommended: true },
+  { method: LoginMethod.GOOGLE, label: "使用 Google 继续" },
+  { method: LoginMethod.GITLAB, label: "使用 GitLab 继续" }
 ];
 
 export const EmailStep = ({
@@ -84,7 +84,7 @@ export const EmailStep = ({
         captchaToken = (await captchaRef.current?.execute({ async: true }))?.response;
         if (!captchaToken) throw new Error("hCaptcha did not return a token");
       } catch {
-        toast.error("Captcha verification failed. Please try again.");
+        toast.error("验证码验证失败。请重试。");
         captchaRef.current?.resetCaptcha();
         return;
       } finally {
@@ -111,65 +111,65 @@ export const EmailStep = ({
   return (
     <AuthPage
       pageTitle="Sign Up"
-      title="Sign up"
-      description="Create your Infisical account"
+      title="注册"
+      description="创建您的 Infisical 账户"
       titleAction={<RegionSelect />}
       footer={
         <span>
-          Already have an account?{" "}
+          已有账户？{" "}
           <Link
             to={v4Path("/login")}
             search={{ callback_port: callbackPort }}
             className={styles.link}
           >
-            Log in
+            登录
           </Link>
         </span>
       }
       bottom={
         <>
           <span>
-            By signing up, you agree to our{" "}
+            注册即表示您同意我们的{" "}
             <a
               href="https://infisical.com/terms/cloud"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.link}
             >
-              Terms of Service
+              服务条款
             </a>{" "}
-            and{" "}
+            和{" "}
             <a
               href="https://infisical.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.link}
             >
-              Privacy Policy
+              隐私政策
             </a>
             .
           </span>
           {requiresCaptcha && (
             <span>
-              This site is protected by hCaptcha and its{" "}
+              本站点受 hCaptcha 保护，适用其{" "}
               <a
                 href="https://www.hcaptcha.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.link}
               >
-                Privacy Policy
+                隐私政策
               </a>{" "}
-              and{" "}
+              和{" "}
               <a
                 href="https://www.hcaptcha.com/terms"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.link}
               >
-                Terms of Service
+                服务条款
               </a>{" "}
-              apply.
+              生效。
             </span>
           )}
         </>
@@ -189,7 +189,7 @@ export const EmailStep = ({
           ))}
         </Stack>
       )}
-      {socialSignups.length > 0 && canUseEmail && <div className={styles.divider}>or</div>}
+      {socialSignups.length > 0 && canUseEmail && <div className={styles.divider}>或</div>}
       {canUseEmail && (
         <form
           noValidate
@@ -199,7 +199,7 @@ export const EmailStep = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Email" error={emailError ? "Enter a valid email" : undefined}>
+            <Field label="邮箱" error={emailError ? "Enter a valid email" : undefined}>
               <Input
                 type="email"
                 size="lg"
@@ -235,7 +235,7 @@ export const EmailStep = ({
               }
             >
               <ProviderMark provider="email" />
-              Continue with email
+              使用邮箱继续
             </Button>
           </Stack>
         </form>

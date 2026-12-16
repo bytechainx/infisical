@@ -107,7 +107,7 @@ function RenewLeaseDialog({
     <Dialog open={Boolean(leaseId)} onOpenChange={(next) => !next && close()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Renew lease</DialogTitle>
+          <DialogTitle>续订租约</DialogTitle>
         </DialogHeader>
         <form
           id={RENEW_FORM_ID}
@@ -125,7 +125,7 @@ function RenewLeaseDialog({
               <Field
                 wide
                 label="TTL"
-                description="Added to the current expiration time."
+                description="累加至当前过期时间。"
                 error={error?.message}
               >
                 <Input {...field} invalid={Boolean(error)} />
@@ -135,10 +135,10 @@ function RenewLeaseDialog({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={close}>
-            Cancel
+            取消
           </Button>
           <Button type="submit" form={RENEW_FORM_ID}>
-            Renew lease
+            续订租约
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -172,21 +172,21 @@ export function DynamicSecretLeaseList({
   const head = (
     <TableHeader>
       <TableRow>
-        <TableHead>Lease ID</TableHead>
-        <TableHead>State</TableHead>
-        <TableHead>Expires in</TableHead>
+        <TableHead>租约 ID</TableHead>
+        <TableHead>状态</TableHead>
+        <TableHead>有效期</TableHead>
         <TableActionsHead slots={canRenew ? 2 : 1} />
       </TableRow>
     </TableHeader>
   );
   let body;
   if (leaseBlock)
-    body = <EmptyState icon="lock" title="Access restricted" description={`${leaseBlock}.`} />;
+    body = <EmptyState icon="lock" title="访问受限" description={`${leaseBlock}.`} />;
   else if (loading)
     body = (
       <>
         <span role="status" className="sr-only">
-          Loading leases
+          正在加载租约
         </span>
         <Table aria-busy>
           {head}
@@ -213,10 +213,10 @@ export function DynamicSecretLeaseList({
     body = (
       <EmptyState
         icon="clock"
-        title="No active leases"
+        title="无有效租约"
         actions={
           <Button size="sm" disabledReason={leaseBlock} onClick={onGenerate}>
-            Generate lease
+            生成租约
           </Button>
         }
       />
@@ -232,7 +232,7 @@ export function DynamicSecretLeaseList({
               inline: canRenew
                 ? [
                     {
-                      label: "Renew lease",
+                      label: "续订租约",
                       icon: "sync",
                       disabledReason: leaseBlock,
                       onSelect: () => setRenewLeaseId(id)
@@ -251,7 +251,7 @@ export function DynamicSecretLeaseList({
                     }}
                   >
                     <Icon name="trash" />
-                    Revoke lease
+                    撤销租约
                   </DropdownMenuItem>
                   {status === "failed-deletion" && (
                     <DropdownMenuItem
@@ -260,7 +260,7 @@ export function DynamicSecretLeaseList({
                       description={
                         leaseBlock
                           ? undefined
-                          : "Removes it from Infisical without revoking it in the provider."
+                          : "从 Infisical 中移除，但不在提供商处吊销。"
                       }
                       onSelect={() => {
                         setRevoke({ leaseId: id, isForced: true });
@@ -268,7 +268,7 @@ export function DynamicSecretLeaseList({
                       }}
                     >
                       <Icon name="trash" />
-                      Force delete lease
+                      强制删除租约
                     </DropdownMenuItem>
                   )}
                 </>
@@ -289,10 +289,10 @@ export function DynamicSecretLeaseList({
                         tone="bad"
                       >
                         <Icon name="alert" />
-                        Deletion failed
+                        删除失败
                       </Badge>
                     ) : (
-                      <Badge tone="ok">Active</Badge>
+                      <Badge tone="ok">启用</Badge>
                     )}
                   </TableCell>
                   <TableCell>
@@ -323,24 +323,24 @@ export function DynamicSecretLeaseList({
         onRenew={onRenew}
       />
       <AlertDialog open={revokeOpen} onOpenChange={setRevokeOpen}>
-        <AlertDialogContent tone="danger" confirmText={revoke?.isForced ? "confirm" : "revoke"}>
+        <AlertDialogContent tone="danger" confirmText={revoke?.isForced ? "确认" : "撤销"}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {revoke?.isForced ? "Force delete lease?" : "Revoke lease?"}
+              {revoke?.isForced ? "确定要强制删除租约吗？" : "确定要撤销租约吗？"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {revoke?.isForced
-                ? "Removes the lease from Infisical without revoking it in the provider. This cannot be undone."
-                : "Revokes the temporary credentials. This cannot be undone."}
+                ? "从 Infisical 中移除此租约，但不在提供商处吊销。此操作无法撤销。"
+                : "吊销临时凭证。此操作无法撤销。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => revoke && onRevoke(revoke.leaseId, revoke.isForced)}
             >
-              {revoke?.isForced ? "Force delete" : "Revoke"}
+              {revoke?.isForced ? "强制删除" : "撤销"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -204,7 +204,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
 
   const onSubmit = (skipConflicting = false) => {
     if (!selectedTemplate) {
-      createNotification({ type: "error", text: "Please select a template" });
+      createNotification({ type: "error", text: "请选择一个模板" });
       return;
     }
 
@@ -230,7 +230,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
 
   const onApply = () => {
     if (!selectedTemplate) {
-      createNotification({ type: "error", text: "Please select a template" });
+      createNotification({ type: "error", text: "请选择一个模板" });
       return;
     }
 
@@ -258,9 +258,9 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
       <Dialog open={showConflictingSubjects} onOpenChange={setShowConflictingSubjects}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Conflicting Policies</DialogTitle>
+            <DialogTitle>策略冲突</DialogTitle>
             <DialogDescription>
-              The following resources already have policies assigned to them.
+              以下资源已分配了策略。
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -274,10 +274,10 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
           </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => onSubmit(true)}>
-              Skip Conflicting
+              跳过冲突项
             </Button>
             <Button variant="danger" onClick={() => onSubmit()}>
-              Overwrite Existing
+              覆盖现有项
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -285,7 +285,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
       <div className="@container flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col @md:flex-row">
           <nav
-            aria-label="Policy templates"
+            aria-label="策略模板"
             className="max-h-48 min-h-0 thin-scrollbar min-w-0 overflow-y-auto border-b border-border @md:max-h-none @md:w-86 @md:max-w-86 @md:border-r @md:border-b-0"
           >
             <div className="flex flex-col">
@@ -331,7 +331,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
             </div>
           </nav>
           <section
-            aria-label="Template policies"
+            aria-label="模板策略"
             className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden @md:min-w-80"
           >
             {selectedTemplate && (
@@ -347,10 +347,10 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
                       <h3 className="text-lg leading-none font-normal">{selectedTemplate.name}</h3>
                       <p className="text-sm text-accent">{selectedTemplate.description}</p>
                       <Badge variant="neutral">
-                        {selectedPolicyCount} {selectedPolicyCount === 1 ? "Policy" : "Policies"}
+                        {selectedPolicyCount} {selectedPolicyCount === 1 ? "策略" : "策略"}
                       </Badge>
                     </div>
-                    <ButtonGroup aria-label="Policy layout">
+                    <ButtonGroup aria-label="策略布局">
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <IconButton
@@ -358,7 +358,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
                             variant={
                               policyLayout === POLICY_LAYOUT.Compact ? scopeVariant : "outline"
                             }
-                            aria-label="List view"
+                            aria-label="列表视图"
                             aria-pressed={policyLayout === POLICY_LAYOUT.Compact}
                             className={policyLayout === POLICY_LAYOUT.Compact ? "z-10" : ""}
                             onClick={() => setPolicyLayout(POLICY_LAYOUT.Compact)}
@@ -366,7 +366,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
                             <ListIcon />
                           </IconButton>
                         </TooltipTrigger>
-                        <TooltipContent>List</TooltipContent>
+                        <TooltipContent>列表</TooltipContent>
                       </Tooltip>
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -375,7 +375,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
                             variant={
                               policyLayout === POLICY_LAYOUT.Detailed ? scopeVariant : "outline"
                             }
-                            aria-label="Card view"
+                            aria-label="卡片视图"
                             aria-pressed={policyLayout === POLICY_LAYOUT.Detailed}
                             className={policyLayout === POLICY_LAYOUT.Detailed ? "z-10" : ""}
                             onClick={() => setPolicyLayout(POLICY_LAYOUT.Detailed)}
@@ -383,7 +383,7 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
                             <LayoutGridIcon />
                           </IconButton>
                         </TooltipTrigger>
-                        <TooltipContent>Cards</TooltipContent>
+                        <TooltipContent>卡片</TooltipContent>
                       </Tooltip>
                     </ButtonGroup>
                   </div>
@@ -400,10 +400,10 @@ const Content = ({ onClose, type: projectType }: ContentProps) => {
       </div>
       <SheetFooter className="justify-end border-t">
         <SheetClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </SheetClose>
         <Button variant={scopeVariant} isDisabled={!selectedTemplate} onClick={onApply}>
-          Apply Template
+          应用模板
         </Button>
       </SheetFooter>
     </>
@@ -418,10 +418,9 @@ export const PolicyTemplateModal = ({ isOpen, onOpenChange, type }: Props) => {
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
         <SheetHeader className="pr-12">
-          <SheetTitle>Policy Templates</SheetTitle>
+          <SheetTitle>策略模板</SheetTitle>
           <SheetDescription>
-            Select a template with prepopulated policies to get started. You can always add more
-            policies later.
+            选择一个预填策略的模板以开始使用。您随时可以在之后添加更多策略。
           </SheetDescription>
         </SheetHeader>
         <Content onClose={() => onOpenChange(false)} type={type} />

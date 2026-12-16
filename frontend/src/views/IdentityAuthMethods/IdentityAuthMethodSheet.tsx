@@ -175,7 +175,7 @@ export const IdentityAuthMethodSheet = ({
     });
 
     createNotification({
-      text: "Successfully removed auth method",
+      text: "成功移除身份验证方式",
       type: "success"
     });
     handlePopUpToggle("revokeAuthMethod", false);
@@ -201,7 +201,7 @@ export const IdentityAuthMethodSheet = ({
                       <LockIcon />
                     </Badge>
                   </TooltipTrigger>
-                  <TooltipContent>Auth method has active lockouts</TooltipContent>
+                  <TooltipContent>认证方式存在生效中的锁定</TooltipContent>
                 </Tooltip>
               )}
             </SheetTitle>
@@ -236,7 +236,7 @@ export const IdentityAuthMethodSheet = ({
                     })
                   }
                 >
-                  Edit
+                  编辑
                 </Button>
               )}
             </VariablePermissionCan>
@@ -259,7 +259,7 @@ export const IdentityAuthMethodSheet = ({
                   variant="danger"
                   onClick={() => handlePopUpOpen("revokeAuthMethod")}
                 >
-                  Remove
+                  移除
                 </Button>
               )}
             </VariablePermissionCan>
@@ -275,10 +275,9 @@ export const IdentityAuthMethodSheet = ({
                   <Trash2Icon />
                 </AlertDialogMedia>
                 <AlertDialogTitle>
-                  Are you sure you want to remove {identityAuthToNameMap[authMethod]} on this
-                  identity?
+                  确定要移除 {identityAuthToNameMap[authMethod]} 在此身份上吗？
                 </AlertDialogTitle>
-                <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+                <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
               </AlertDialogHeader>
               <form
                 onSubmit={(e) => {
@@ -288,28 +287,27 @@ export const IdentityAuthMethodSheet = ({
               >
                 <Field>
                   <FieldLabel htmlFor="remove-auth-confirm">
-                    Type <span className="font-bold text-foreground">confirm</span> to perform this
-                    action
+                    类型 <span className="font-bold text-foreground">确认</span> 执行此操作
                   </FieldLabel>
                   <FieldContent>
                     <Input
                       id="remove-auth-confirm"
                       value={removeConfirmInput}
                       onChange={(e) => setRemoveConfirmInput(e.target.value)}
-                      placeholder="Type confirm here"
+                      placeholder="在此输入 confirm"
                       autoComplete="off"
                     />
                   </FieldContent>
                 </Field>
               </form>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="danger"
                   onClick={handleDelete}
                   isDisabled={!isRemoveConfirmed}
                 >
-                  Remove
+                  移除
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

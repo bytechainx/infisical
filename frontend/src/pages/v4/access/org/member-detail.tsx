@@ -84,10 +84,10 @@ import css from "./org.module.css";
 
 const statusOf = (membership: OrgUser) => {
   if (!membership.isActive)
-    return { label: "Deactivated", tone: "outline" as const, icon: BanIcon };
+    return { label: "已停用", tone: "outline" as const, icon: BanIcon };
   return membership.status === "invited"
-    ? { label: "Invited", tone: "info" as const, icon: MailIcon }
-    : { label: "Active", tone: "ok" as const, icon: UserCheckIcon };
+    ? { label: "已邀请", tone: "info" as const, icon: MailIcon }
+    : { label: "启用", tone: "ok" as const, icon: UserCheckIcon };
 };
 
 const EditMembershipDialog = ({
@@ -114,7 +114,7 @@ const EditMembershipDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Update membership</DialogTitle>
+          <DialogTitle>更新成员关系</DialogTitle>
         </DialogHeader>
         <form
           id="update-org-membership"
@@ -141,10 +141,10 @@ const EditMembershipDialog = ({
           }}
         >
           <Stack gap={24}>
-            <Field label="Update organization role">
+            <Field label="更新组织角色">
               <RoleSelect
-                label="Update organization role"
-                placeholder="Select role..."
+                label="更新组织角色"
+                placeholder="选择角色..."
                 value={role}
                 roles={roles}
                 onChange={(next) => !customRoleGate.blocked(next) && setRole(next)}
@@ -160,10 +160,10 @@ const EditMembershipDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant="primary" type="submit" form="update-org-membership" loading={pending}>
-            Update
+            更新
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -192,7 +192,7 @@ const UserGroupsSection = ({ username }: { username: string }) => {
   const columns: DataTableColumn<TGroupWithProjectMemberships>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       render: (group) => (
         <RowLink link={go.link(accessLinks.orgGroup(orgId, group.id))}>{group.name}</RowLink>
@@ -208,7 +208,7 @@ const UserGroupsSection = ({ username }: { username: string }) => {
         onSelect={() => setRemoving(group)}
       >
         <Icon name="trash" />
-        Unassign from group
+        从用户组取消分配
       </DropdownMenuItem>
     )
   };
@@ -217,13 +217,13 @@ const UserGroupsSection = ({ username }: { username: string }) => {
     <>
       <Card
         variant="framed"
-        title="Groups"
+        title="组"
         action={
-          <ListToolbar search={list.search} onSearch={list.setSearch} placeholder="Search groups" />
+          <ListToolbar search={list.search} onSearch={list.setSearch} placeholder="搜索组" />
         }
       >
         <DataTable
-          label={`Groups for ${username}`}
+          label={`${username} 的用户组`}
           rows={list.pageRows}
           columns={columns}
           rowActions={rowActions}
@@ -240,8 +240,8 @@ const UserGroupsSection = ({ username }: { username: string }) => {
               <EmptyState
                 size="sm"
                 icon="user"
-                title="This user has not been assigned to any groups"
-                description="Add this user from a group's page."
+                title="此用户尚未被分配到任何用户组"
+                description="从用户组页面添加此用户。"
               />
             )
           }
@@ -251,15 +251,15 @@ const UserGroupsSection = ({ username }: { username: string }) => {
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure you want to unassign user from group?</AlertDialogTitle>
+            <AlertDialogTitle>确定要将用户从用户组中取消分配吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              They lose any access granted through this group.
+              他们将失去通过此用户组获得的所有访问权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -277,7 +277,7 @@ const UserGroupsSection = ({ username }: { username: string }) => {
                 setRemoving(undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -319,7 +319,7 @@ export const OrgMemberDetail = () => {
   const [inviteLinks, setInviteLinks] = useState<readonly InviteLink[]>();
   const backHref = accessLinks.org(orgId, OrgAccessControlTabSections.Member);
   const back = () => go(backHref);
-  if (permissionPending || isPending) return <Loader size="page" label="Loading user" />;
+  if (permissionPending || isPending) return <Loader size="page" label="正在加载用户" />;
   if (!permission.can(OrgPermissionMemberActions.Read, OrgPermissionSubjects.Member))
     return (
       <AccessRestricted
@@ -330,10 +330,10 @@ export const OrgMemberDetail = () => {
     return (
       <EmptyState
         icon="user"
-        title="User not found"
+        title="未找到用户"
         actions={
           <Button variant="outline" onClick={back}>
-            Back to users
+            返回用户
           </Button>
         }
       />
@@ -377,39 +377,39 @@ export const OrgMemberDetail = () => {
       <Stack gap={24}>
         <PageHeader
           scope={scope}
-          breadcrumb={[{ label: "Organization users", link: go.link(backHref) }]}
+          breadcrumb={[{ label: "组织用户", link: go.link(backHref) }]}
           title={name ?? user.username}
           actions={
             !self && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" iconRight="more">
-                    Options
+                    选项
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
                     onSelect={async () => {
                       if (await copyText(user.id))
-                        toast({ tone: "neutral", title: "User ID copied to clipboard" });
+                        toast({ tone: "neutral", title: "用户 ID 已复制到剪贴板" });
                     }}
                   >
                     <Icon name="copy" />
-                    Copy user ID
+                    复制用户 ID
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     disabledReason={canEdit ? undefined : RESTRICTED}
                     onSelect={() => setEditing(true)}
                   >
                     <Icon name="pencil" />
-                    Edit user
+                    编辑用户
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     disabledReason={canEdit ? undefined : RESTRICTED}
                     onSelect={() => (membership.isActive ? setDeactivating(true) : setActive(true))}
                   >
                     <Icon name="user" />
-                    {membership.isActive ? "Deactivate user" : "Activate user"}
+                    {membership.isActive ? "停用用户" : "激活用户"}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
@@ -425,7 +425,7 @@ export const OrgMemberDetail = () => {
                     onSelect={() => setRemoving(true)}
                   >
                     <Icon name="trash" />
-                    Remove user
+                    移除用户
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -437,11 +437,11 @@ export const OrgMemberDetail = () => {
           aside={
             <Card
               variant="framed"
-              title="Details"
+              title="详情"
               action={
                 !self && (
                   <EditDetailsButton
-                    label="Edit user"
+                    label="编辑用户"
                     allowed={canEdit}
                     onClick={() => setEditing(true)}
                   />
@@ -465,7 +465,7 @@ export const OrgMemberDetail = () => {
                     [
                       "Email",
                       email ? (
-                        <CopyValue key="email" value={email} label="Copy user email">
+                        <CopyValue key="email" value={email} label="复制用户邮箱">
                           {email} <VerifiedMark verified={user.isEmailVerified} />
                         </CopyValue>
                       ) : (
@@ -502,7 +502,7 @@ export const OrgMemberDetail = () => {
                       disabledReason={canCreate ? undefined : RESTRICTED}
                       onClick={resend}
                     >
-                      Resend invite
+                      重新发送邀请
                     </Button>
                   )}
               </Stack>
@@ -531,15 +531,15 @@ export const OrgMemberDetail = () => {
         onOpenChange={(open) => !open && setInviteLinks(undefined)}
       />
       <AlertDialog open={removing} onOpenChange={setRemoving}>
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to remove member with username ${user.username}?`}
+              {`确定要移除用户名为 ${user.username} 的成员吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>They lose access to the organization.</AlertDialogDescription>
+            <AlertDialogDescription>他们将失去对该组织的访问权限。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -553,21 +553,21 @@ export const OrgMemberDetail = () => {
                 }
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <AlertDialog open={deactivating} onOpenChange={setDeactivating}>
-        <AlertDialogContent tone="danger" confirmText="deactivate">
+        <AlertDialogContent tone="danger" confirmText="停用">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to deactivate member with username ${user.username}?`}
+              {`确定要停用用户名为 ${user.username} 的成员吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>They lose access until reactivated.</AlertDialogDescription>
+            <AlertDialogDescription>在重新激活前，他们将失去访问权限。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -575,7 +575,7 @@ export const OrgMemberDetail = () => {
                 setDeactivating(false);
               }}
             >
-              Deactivate
+              停用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

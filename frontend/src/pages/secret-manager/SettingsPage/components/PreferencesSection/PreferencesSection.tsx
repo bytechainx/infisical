@@ -44,7 +44,7 @@ export const PreferencesSection = () => {
     try {
       await mutation();
       createNotification({
-        text: `Successfully ${state ? "enabled" : "disabled"} ${successLabel}`,
+        text: `已成功 ${state ? "enabled" : "disabled"} ${successLabel}`,
         type: "success"
       });
     } finally {
@@ -73,9 +73,9 @@ export const PreferencesSection = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Preferences</CardTitle>
+        <CardTitle>偏好设置</CardTitle>
         <CardDescription>
-          Choose how secrets are formatted, stored, and shared in this project.
+          选择此项目中密钥的格式、存储和共享方式。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -104,10 +104,9 @@ export const PreferencesSection = () => {
           </Field>
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>Enforce Encrypted Metadata</FieldTitle>
+              <FieldTitle>强制加密元数据</FieldTitle>
               <FieldDescription>
-                When enabled, secrets in this project can only have encrypted metadata. Unencrypted
-                metadata fields will be rejected.
+                启用后，此项目中的密钥只能包含加密的元数据。未加密的元数据字段将被拒绝。
               </FieldDescription>
             </FieldContent>
             <ProjectPermissionCan
@@ -127,9 +126,9 @@ export const PreferencesSection = () => {
           </Field>
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>Allow Secret Sharing</FieldTitle>
+              <FieldTitle>允许共享密钥</FieldTitle>
               <FieldDescription>
-                Let project members securely share secrets with each other.
+                允许项目成员之间安全地共享密钥。
               </FieldDescription>
             </FieldContent>
             <ProjectPermissionCan

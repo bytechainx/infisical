@@ -26,31 +26,31 @@ const getNeonConnectionFields = (mode: TDynamicSecretProviderRendererProps["mode
     {
       name: "inputs.apiKey",
       type: "secret",
-      label: "API Key",
+      label: "API 密钥",
       placeholder: mode === "edit" ? "••••••••" : "napi_...",
       autoComplete: "new-password",
       description:
         mode === "edit"
-          ? "Leave blank to keep the current API key."
-          : "A Neon API key with access to the project. An organization or project API key works.",
+          ? "留空以保留当前 API 密钥。"
+          : "具有该项目访问权限的 Neon API 密钥。组织或项目级 API 密钥均可使用。",
       isOptional: mode === "edit"
     },
     {
       name: "inputs.projectId",
       type: "text",
-      label: "Project ID",
+      label: "项目 ID",
       placeholder: "shiny-wind-028834",
-      description: "Found under Settings in the Neon console.",
+      description: "可在 Neon 控制台的 Settings 下找到。",
       layout: "half"
     },
     {
       name: "inputs.leaseType",
       type: "select",
-      label: "Each Lease Creates",
+      label: "每次租约创建",
       layout: "half",
       options: [
-        { label: "A PostgreSQL role", value: NeonLeaseType.Role },
-        { label: "A database branch", value: NeonLeaseType.Branch }
+        { label: "PostgreSQL 角色", value: NeonLeaseType.Role },
+        { label: "数据库分支", value: NeonLeaseType.Branch }
       ]
     }
   ] satisfies readonly TDynamicSecretProviderField<TNeonFormValues>[];
@@ -58,26 +58,26 @@ const getNeonConnectionFields = (mode: TDynamicSecretProviderRendererProps["mode
 const databaseNameField = {
   name: "inputs.databaseName",
   type: "text",
-  label: "Database",
+  label: "数据库",
   placeholder: "neondb",
-  description: "Database used in the returned connection string.",
+  description: "返回的连接字符串中使用的数据库。",
   layout: "half"
 } as const satisfies TDynamicSecretProviderField<TNeonFormValues>;
 
 const pooledField = {
   name: "inputs.pooled",
   type: "switch",
-  label: "Pooled Connection",
-  description: "Return the PgBouncer (-pooler) connection string."
+  label: "池化连接",
+  description: "返回 PgBouncer (-pooler) 连接字符串。"
 } as const satisfies TDynamicSecretProviderField<TNeonFormValues>;
 
 const neonRoleFields = [
   {
     name: "inputs.branchId",
     type: "text",
-    label: "Branch ID",
+    label: "分支 ID",
     placeholder: "br-aged-salad-637688",
-    description: "The branch each lease's role is created on.",
+    description: "用于创建每个租约角色的分支。",
     layout: "half"
   },
   databaseNameField,
@@ -88,35 +88,35 @@ const neonBranchFields = [
   {
     name: "inputs.parentBranchId",
     type: "text",
-    label: "Parent Branch ID",
+    label: "父分支 ID",
     placeholder: "br-aged-salad-637688",
     description:
-      "Each lease branches from this branch. Leave empty to use the project's default branch.",
+      "每个租约均从此分支派生。留空则使用项目的默认分支。",
     isOptional: true
   },
   databaseNameField,
   {
     name: "inputs.roleName",
     type: "text",
-    label: "Role",
+    label: "角色",
     placeholder: "neondb_owner",
-    description: "Existing role whose credentials are returned for the new branch.",
+    description: "为新分支返回凭据的现有角色。",
     layout: "half"
   },
   pooledField,
   {
     name: "inputs.resetRolePassword",
     type: "switch",
-    label: "Rotate Role Password",
+    label: "轮换角色密码",
     description:
-      "Branches inherit their parent's passwords. Reset the role's password on each new branch so a lease can't be used against the parent."
+      "分支会继承父分支的密码。请在每个新分支上重置角色密码，以免租约被用于访问父分支。"
   },
   {
     name: "inputs.setBranchExpiration",
     type: "switch",
-    label: "Set Neon Branch Expiration",
+    label: "设置 Neon 分支过期时间",
     description:
-      "Also schedule the branch for deletion in Neon at the lease's expiry, as a fallback if revocation fails. Requires access to Neon's branch expiration feature."
+      "同时计划在租约到期时于 Neon 中删除该分支，作为吊销失败时的后备方案。需要具备 Neon 分支过期功能的访问权限。"
   }
 ] as const satisfies readonly TDynamicSecretProviderField<TNeonFormValues>[];
 
@@ -136,7 +136,7 @@ const NeonFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
             name: "usernameTemplate",
             type: "text",
             label:
-              leaseType === NeonLeaseType.Branch ? "Branch Name Template" : "Role Name Template",
+              leaseType === NeonLeaseType.Branch ? "分支名称模板" : "角色名称模板",
             placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
             isOptional: true
           }

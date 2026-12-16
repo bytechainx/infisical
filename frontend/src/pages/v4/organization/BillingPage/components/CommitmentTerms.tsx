@@ -12,6 +12,6 @@ export const CommitmentTerms = ({ acknowledged, onAcknowledgedChange }: Props) =
   <Checkbox
     checked={acknowledged}
     onCheckedChange={(value) => onAcknowledgedChange(value === true)}
-    label="Click here to confirm your purchase and agree to be invoiced as shown above, prorated through your current billing cycle, per your Infisical agreement."
+    label="点击此处确认购买，并同意按照您的 Infisical 协议，以上述金额按当前账单周期折算开具发票。"
   />
 );

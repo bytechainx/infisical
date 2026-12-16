@@ -52,26 +52,26 @@ export const IdentityManagementPermissionConditions = ({ position = 0, isDisable
       selectOptions={[
         {
           value: "identityId",
-          label: "Identity ID",
-          description: "The unique identifier of the target machine identity"
+          label: "身份 ID",
+          description: "目标机器身份的唯一标识符"
         },
         {
           value: "assignableRole",
-          label: "Assignable Roles",
+          label: "可分配角色",
           description:
-            "The roles that the actor is allowed to assign to the target machine identities. (e.g., admin, member, viewer)"
+            "允许操作者分配给目标机器身份的角色。（例如：admin、member、viewer）"
         },
         {
           value: "assignableSubject",
-          label: "Assignable Subjects",
+          label: "可分配的主体",
           description:
-            "The permission subjects that the actor is allowed to grant in additional privileges to the target machine identities. (e.g., secrets, environments, members)"
+            "允许操作者在额外特权中授予目标机器身份的权限主体。（例如：secrets、environments、members）"
         },
         {
           value: "assignableAction",
-          label: "Assignable Actions",
+          label: "可分配的操作",
           description:
-            "The specific actions that the actor is allowed to grant in additional privileges to the target machine identities. (e.g., secrets:describeSecret, environments:edit)"
+            "允许操作者在额外特权中授予目标机器身份的具体操作。（例如：secrets:describeSecret、environments:edit）"
         }
       ]}
       selectedActions={selectedActions}

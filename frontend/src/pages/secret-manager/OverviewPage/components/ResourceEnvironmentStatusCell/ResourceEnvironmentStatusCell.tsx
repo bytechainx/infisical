@@ -91,7 +91,7 @@ export const ResourceEnvironmentStatusCell = ({
               <GitBranchIcon className="m-auto size-3 text-override-foreground" />
             </div>
           </TooltipTrigger>
-          <TooltipContent>Has personal override</TooltipContent>
+          <TooltipContent>包含个人覆盖</TooltipContent>
         </Tooltip>
       )}
       <div className={twMerge("flex items-center justify-between gap-2", hasOverride && "pr-4")}>
@@ -107,7 +107,7 @@ export const ResourceEnvironmentStatusCell = ({
               <PencilLineIcon className="mr-auto size-3.5 shrink-0 text-project" />
             </TooltipTrigger>
             <TooltipContent>
-              {pendingAction === PendingAction.Create ? "Unsaved new value" : "Unsaved change"}
+              {pendingAction === PendingAction.Create ? "未保存的新值" : "未保存的更改"}
             </TooltipContent>
           </Tooltip>
         )}

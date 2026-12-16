@@ -19,16 +19,16 @@ export const ViewStripeApiKeyRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Key ID">{activeCredentials?.keyId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="API Key">
+          <CredentialDisplay label="密钥 ID">{activeCredentials?.keyId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="API 密钥">
             {activeCredentials?.apiKey}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Key ID">{inactiveCredentials?.keyId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="API Key">
+          <CredentialDisplay label="密钥 ID">{inactiveCredentials?.keyId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="API 密钥">
             {inactiveCredentials?.apiKey}
           </CredentialDisplay>
         </>

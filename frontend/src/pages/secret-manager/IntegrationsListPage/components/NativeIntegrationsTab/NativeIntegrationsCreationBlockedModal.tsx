@@ -60,29 +60,26 @@ export const NativeIntegrationsCreationBlockedModal = ({ isOpen, onOpenChange }:
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Use Secret Syncs Instead</DialogTitle>
+          <DialogTitle>请改用密钥同步</DialogTitle>
           <DialogDescription className="my-4 whitespace-pre-line text-foreground/75">
-            Native Integrations are being retired on {NATIVE_INTEGRATION_DEPRECATION_DATE}, and new
-            ones can no longer be created. Secret Syncs are the recommended way to sync secrets to
-            third-party services. Your existing integrations will keep syncing until the retirement
-            date.{" "}
+            原生集成将于以下日期停用 {NATIVE_INTEGRATION_DEPRECATION_DATE}，且无法再创建新的集成。推荐使用密钥同步将密钥同步至第三方服务。您现有的集成将继续同步，直至停用日期。{" "}
             <a
               href="https://infisical.com/docs/integrations/secret-syncs/native-integrations-migration"
               target="_blank"
               rel="noreferrer"
               className="underline hover:opacity-80"
             >
-              Read more about the migration to Secret Syncs
+              了解更多关于迁移至密钥同步的信息
             </a>
             .
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant={scopeVariant} onClick={handleGoToSecretSyncs}>
-            Go to Secret Syncs
+            前往密钥同步
           </Button>
         </DialogFooter>
       </DialogContent>

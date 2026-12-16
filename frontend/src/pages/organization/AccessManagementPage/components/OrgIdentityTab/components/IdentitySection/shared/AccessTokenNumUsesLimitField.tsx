@@ -29,21 +29,20 @@ export const AccessTokenNumUsesLimitField = ({ control }: Props) => (
     render={({ field, fieldState: { error } }) => (
       <Field>
         <FieldLabel htmlFor="accessTokenNumUsesLimit" className="inline-flex items-center gap-1.5">
-          Access Token Max Number of Uses (optional)
+          访问令牌最大使用次数（可选）
           <Tooltip>
             <TooltipTrigger asChild>
               <InfoIcon className="size-3.5 text-muted" />
             </TooltipTrigger>
             <TooltipContent className="max-w-md">
-              The maximum number of times that an access token can be used; leave blank for
-              unlimited uses.
+              访问令牌可使用的最大次数；留空表示不限次数。
             </TooltipContent>
           </Tooltip>
         </FieldLabel>
         <Input
           {...field}
           id="accessTokenNumUsesLimit"
-          placeholder="Unlimited uses"
+          placeholder="无限次使用"
           type="number"
           min="0"
           step="1"

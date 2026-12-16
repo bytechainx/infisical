@@ -10,18 +10,18 @@ export const InfraManagerNav = ({
   onSubmenuOpen: (submenu: Submenu) => void;
 }) => {
   const items: NavItem[] = [
-    { label: "Overview", icon: LayoutDashboard, pathSuffix: "overview" },
-    { label: "Runs", icon: ListChecks, pathSuffix: "runs" },
-    { label: "State", icon: Database, pathSuffix: "state" },
-    { label: "Variables", icon: Variable, pathSuffix: "variables" },
+    { label: "概览", icon: LayoutDashboard, pathSuffix: "overview" },
+    { label: "运行", icon: ListChecks, pathSuffix: "runs" },
+    { label: "状态", icon: Database, pathSuffix: "state" },
+    { label: "变量", icon: Variable, pathSuffix: "variables" },
     {
-      label: "Access Control",
+      label: "访问控制",
       icon: Shield,
       pathSuffix: "access-management",
       activeMatch: /\/groups\/|\/members\/|\/roles\//,
       submenu: INFRA_MANAGER_ACCESS_CONTROL_SUBMENU
     },
-    { label: "Settings", icon: Settings, pathSuffix: "settings" }
+    { label: "设置", icon: Settings, pathSuffix: "settings" }
   ];
   return <ProjectNavList items={items} onSubmenuOpen={onSubmenuOpen} />;
 };

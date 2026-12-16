@@ -61,7 +61,7 @@ export const CreateOrgModal: FC<CreateOrgModalProps> = ({ isOpen, onClose, logou
     await selectOrg({ organizationId: organization.id });
 
     createNotification({
-      text: "Successfully created organization",
+      text: "组织创建成功",
       type: "success"
     });
 
@@ -92,10 +92,9 @@ export const CreateOrgModal: FC<CreateOrgModalProps> = ({ isOpen, onClose, logou
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Create Organization</DialogTitle>
+          <DialogTitle>创建组织</DialogTitle>
           <DialogDescription>
-            Welcome! It looks like you haven&apos;t joined or created an organization yet. Create
-            one to get started.
+            欢迎！您似乎尚未加入或创建任何组织。创建一个组织即可开始使用。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)}>
@@ -105,7 +104,7 @@ export const CreateOrgModal: FC<CreateOrgModalProps> = ({ isOpen, onClose, logou
             name="name"
             render={({ field, fieldState: { error } }) => (
               <div className="mb-4">
-                <FieldLabel>Name</FieldLabel>
+                <FieldLabel>名称</FieldLabel>
                 <Input
                   {...field}
                   placeholder="Acme Corp"
@@ -120,7 +119,7 @@ export const CreateOrgModal: FC<CreateOrgModalProps> = ({ isOpen, onClose, logou
           <DialogFooter>
             {onClose && (
               <Button type="button" variant="outline" onClick={onClose}>
-                Cancel
+                取消
               </Button>
             )}
             <Button
@@ -129,7 +128,7 @@ export const CreateOrgModal: FC<CreateOrgModalProps> = ({ isOpen, onClose, logou
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Create
+              创建
             </Button>
           </DialogFooter>
         </form>

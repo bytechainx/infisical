@@ -25,7 +25,7 @@ export const useTimeRemaining = (expiresAt?: string | null) => {
   if (!expiresAt) return { label: "", isExpired: false };
 
   const remainingSeconds = Math.max(0, Math.ceil((new Date(expiresAt).getTime() - now) / 1000));
-  if (remainingSeconds === 0) return { label: "Expired", isExpired: true };
+  if (remainingSeconds === 0) return { label: "已过期", isExpired: true };
 
   return { label: formatRemaining(remainingSeconds), isExpired: false };
 };

@@ -38,11 +38,11 @@ import { IntegrationsListPageTabs } from "@app/types/integrations";
 
 const initialSyncBehaviors = [
   {
-    label: "No Import - Overwrite all values in Heroku",
+    label: "不导入 - 覆盖 Heroku 中的所有值",
     value: IntegrationSyncBehavior.OVERWRITE_TARGET
   },
-  { label: "Import - Prefer values from Heroku", value: IntegrationSyncBehavior.PREFER_TARGET },
-  { label: "Import - Prefer values from Infisical", value: IntegrationSyncBehavior.PREFER_SOURCE }
+  { label: "导入 - 优先使用 Heroku 中的值", value: IntegrationSyncBehavior.PREFER_TARGET },
+  { label: "导入 - 优先使用 Infisical 中的值", value: IntegrationSyncBehavior.PREFER_SOURCE }
 ];
 
 const schema = z.object({
@@ -125,18 +125,17 @@ export const HerokuConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up Heroku Integration" />
+      <PageTitle title="配置 Heroku 集成" />
       <form onSubmit={handleSubmit(onFormSubmit)} className="w-full max-w-lg">
         <Card>
           <CardHeader>
             <CardTitle>
-              <img src="/images/integrations/Heroku.png" height={30} width={30} alt="Heroku logo" />
-              Heroku Integration
+              <img src="/images/integrations/Heroku.png" height={30} width={30} alt="Heroku 徽标" />
+              Heroku 集成
               <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/heroku" />
             </CardTitle>
             <CardDescription>
-              Select which environment or folder in Infisical you want to sync to Heroku&apos;s
-              environment variables.
+              选择您希望同步到 Heroku 环境变量的 Infisical 环境或文件夹。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -145,7 +144,7 @@ export const HerokuConfigurePage = () => {
               name="selectedSourceEnvironment"
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="HerokuConfigurePage-field-1">Project Environment</FieldLabel>
+                  <FieldLabel htmlFor="HerokuConfigurePage-field-1">项目环境</FieldLabel>
                   <Select
                     defaultValue={field.value}
                     value={field.value}
@@ -187,7 +186,7 @@ export const HerokuConfigurePage = () => {
               name="secretPath"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="HerokuConfigurePage-field-2">Secrets Path</FieldLabel>
+                  <FieldLabel htmlFor="HerokuConfigurePage-field-2">密钥路径</FieldLabel>
                   <SecretPathInput
                     id="HerokuConfigurePage-field-2"
                     aria-describedby="HerokuConfigurePage-field-2-feedback"
@@ -210,7 +209,7 @@ export const HerokuConfigurePage = () => {
               render={({ field: { onChange, ...field }, fieldState: { error } }) => {
                 return (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor="HerokuConfigurePage-field-3">Heroku App</FieldLabel>
+                    <FieldLabel htmlFor="HerokuConfigurePage-field-3">Heroku 应用</FieldLabel>
                     <Select
                       value={field.value}
                       name={field.name}
@@ -241,7 +240,7 @@ export const HerokuConfigurePage = () => {
                           ))
                         ) : (
                           <SelectItem value="none" key="target-app-none">
-                            No apps found
+                            未找到应用
                           </SelectItem>
                         )}
                       </SelectContent>
@@ -261,7 +260,7 @@ export const HerokuConfigurePage = () => {
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HerokuConfigurePage-field-4">
-                    Initial Sync Behavior
+                    初始同步行为
                   </FieldLabel>
                   <Select value={field.value} name={field.name} onValueChange={(e) => onChange(e)}>
                     <SelectTrigger
@@ -301,7 +300,7 @@ export const HerokuConfigurePage = () => {
               isDisabled={integrationAuthApps.length === 0}
               variant="project"
             >
-              Create Integration
+              创建集成
             </Button>
           </CardFooter>
         </Card>
@@ -321,7 +320,7 @@ export const HerokuConfigurePage = () => {
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Heroku Integration" />
+      <PageTitle title="配置 Heroku 集成" />
       {isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -333,7 +332,7 @@ export const HerokuConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -342,7 +341,7 @@ export const HerokuConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

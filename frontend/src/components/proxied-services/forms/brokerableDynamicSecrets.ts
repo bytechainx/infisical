@@ -11,59 +11,59 @@ export const BROKERABLE_DYNAMIC_SECRETS: Partial<
   Record<DynamicSecretProviders, TBrokerableDynamicSecret>
 > = {
   [DynamicSecretProviders.Kubernetes]: {
-    fields: [{ name: "TOKEN", label: "Service Account JWT" }]
+    fields: [{ name: "TOKEN", label: "服务账户 JWT" }]
   },
-  [DynamicSecretProviders.Github]: { fields: [{ name: "TOKEN", label: "Token" }] },
-  [DynamicSecretProviders.GcpIam]: { fields: [{ name: "TOKEN", label: "Token" }] },
+  [DynamicSecretProviders.Github]: { fields: [{ name: "TOKEN", label: "令牌" }] },
+  [DynamicSecretProviders.GcpIam]: { fields: [{ name: "TOKEN", label: "令牌" }] },
   [DynamicSecretProviders.IbmApiConnect]: {
     fields: [
-      { name: "CLIENT_ID", label: "Client ID" },
-      { name: "CLIENT_SECRET", label: "Client Secret" }
+      { name: "CLIENT_ID", label: "客户端 ID" },
+      { name: "CLIENT_SECRET", label: "客户端密钥" }
     ]
   },
   [DynamicSecretProviders.ElasticSearch]: {
     fields: [
-      { name: "DB_USERNAME", label: "Username" },
-      { name: "DB_PASSWORD", label: "Password" }
+      { name: "DB_USERNAME", label: "用户名" },
+      { name: "DB_PASSWORD", label: "密码" }
     ]
   },
   [DynamicSecretProviders.Clickhouse]: {
     fields: [
-      { name: "DB_USERNAME", label: "Database User" },
-      { name: "DB_PASSWORD", label: "Database Password" }
+      { name: "DB_USERNAME", label: "数据库用户" },
+      { name: "DB_PASSWORD", label: "数据库密码" }
     ]
   },
   [DynamicSecretProviders.Couchbase]: {
     fields: [
-      { name: "username", label: "Username" },
-      { name: "password", label: "Password" }
+      { name: "username", label: "用户名" },
+      { name: "password", label: "密码" }
     ]
   },
   [DynamicSecretProviders.RabbitMq]: {
     fields: [
-      { name: "DB_USERNAME", label: "Username" },
-      { name: "DB_PASSWORD", label: "Password" }
+      { name: "DB_USERNAME", label: "用户名" },
+      { name: "DB_PASSWORD", label: "密码" }
     ]
   },
   [DynamicSecretProviders.Snowflake]: {
     fields: [
-      { name: "DB_USERNAME", label: "Username" },
-      { name: "DB_PASSWORD", label: "Password" }
+      { name: "DB_USERNAME", label: "用户名" },
+      { name: "DB_PASSWORD", label: "密码" }
     ]
   },
   [DynamicSecretProviders.Milvus]: {
     fields: [
-      { name: "DB_USERNAME", label: "Database User" },
-      { name: "DB_PASSWORD", label: "Database Password" }
+      { name: "DB_USERNAME", label: "数据库用户" },
+      { name: "DB_PASSWORD", label: "数据库密码" }
     ]
   },
   [DynamicSecretProviders.AzureEntraId]: {
     fields: [
-      { name: "email", label: "Email" },
-      { name: "password", label: "Password" }
+      { name: "email", label: "邮箱" },
+      { name: "password", label: "密码" }
     ]
   },
   [DynamicSecretProviders.Totp]: {
-    fields: [{ name: "TOTP", label: "Time-based one-time password" }]
+    fields: [{ name: "TOTP", label: "基于时间的一次性密码" }]
   }
 };

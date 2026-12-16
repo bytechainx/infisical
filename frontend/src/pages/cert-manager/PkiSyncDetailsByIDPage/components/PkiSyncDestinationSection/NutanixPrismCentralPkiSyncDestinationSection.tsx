@@ -11,11 +11,11 @@ export const NutanixPrismCentralPkiSyncDestinationSection = ({ pkiSync }: Props)
   return (
     <>
       <Detail>
-        <DetailLabel>Cluster Name</DetailLabel>
+        <DetailLabel>集群名称</DetailLabel>
         <DetailValue>{clusterName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Cluster ID</DetailLabel>
+        <DetailLabel>集群 ID</DetailLabel>
         <DetailValue>{clusterId}</DetailValue>
       </Detail>
     </>

@@ -443,7 +443,7 @@ const alerts = createFixtureStore<TAlert[]>([
   alert({
     id: "a1f3c5e7-2b4d-4f6a-8c0e-1d3f5a7c9e01",
     name: "TLS expiry, 30 days",
-    description: "Warns the platform team before public TLS certificates lapse.",
+    description: "在公共 TLS 证书过期前向平台团队发出警告。",
     eventType: CertificateManagerAlertEventType.Expiry,
     resourceType: CertificateAlertResourceType.CertificateManager,
     condition: {
@@ -524,7 +524,7 @@ const alerts = createFixtureStore<TAlert[]>([
   alert({
     id: "a7d9c1e3-8b0d-4f2a-9e64-7d9f1b3d5e67",
     name: "Issuing CA expiry",
-    description: "Gives the PKI team time to renew the issuing CA before its certificate lapses.",
+    description: "为 PKI 团队留出时间，以便在签发 CA 的证书失效前完成续订。",
     eventType: CaAlertEventType.CertificateExpiry,
     resourceType: CertificateAlertResourceType.CertificateAuthority,
     condition: {

@@ -8,47 +8,47 @@ interface AuthTermsNoticeProps {
 export const AuthTermsNotice = ({ showCaptchaNotice = false }: AuthTermsNoticeProps) => (
   <div className="flex flex-col gap-1 text-xs text-pretty text-label">
     <p>
-      By signing up, you agree to our{" "}
+      注册即表示您同意我们的{" "}
       <a
         href="https://infisical.com/terms/cloud"
         target="_blank"
         rel="noopener noreferrer"
         className={linkClassName}
       >
-        Terms of Service
+        服务条款
       </a>{" "}
-      and{" "}
+      和{" "}
       <a
         href="https://infisical.com/privacy"
         target="_blank"
         rel="noopener noreferrer"
         className={linkClassName}
       >
-        Privacy Policy
+        隐私政策
       </a>
       .
     </p>
     {showCaptchaNotice && (
       <p>
-        This site is protected by hCaptcha and its{" "}
+        本站点受 hCaptcha 保护，适用其{" "}
         <a
           href="https://www.hcaptcha.com/privacy"
           target="_blank"
           rel="noopener noreferrer"
           className={linkClassName}
         >
-          Privacy Policy
+          隐私政策
         </a>{" "}
-        and{" "}
+        和{" "}
         <a
           href="https://www.hcaptcha.com/terms"
           target="_blank"
           rel="noopener noreferrer"
           className={linkClassName}
         >
-          Terms of Service
+          服务条款
         </a>{" "}
-        apply.
+        生效。
       </p>
     )}
   </div>

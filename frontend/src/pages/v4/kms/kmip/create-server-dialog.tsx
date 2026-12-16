@@ -64,9 +64,9 @@ export const CreateKmipServerDialog = ({
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Create KMIP server</DialogTitle>
+          <DialogTitle>创建 KMIP 服务器</DialogTitle>
           <DialogDescription>
-            Generate an enrollment token and deploy it from the server&apos;s page.
+            生成注册令牌并从服务器页面进行部署。
           </DialogDescription>
         </DialogHeader>
         <form
@@ -78,7 +78,7 @@ export const CreateKmipServerDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={errors.name}>
+            <Field label="名称" error={errors.name}>
               <Input
                 autoFocus
                 placeholder="my-kmip-server"
@@ -87,7 +87,7 @@ export const CreateKmipServerDialog = ({
                 onChange={(event) => setName(event.target.value)}
               />
             </Field>
-            <Field label="Hostnames or IPs" description={HOSTNAMES_HINT} error={errors.hostnames}>
+            <Field label="主机名或 IP" description={HOSTNAMES_HINT} error={errors.hostnames}>
               <Input
                 placeholder="kmip.example.com, 10.0.0.5"
                 value={hostnames}
@@ -95,9 +95,9 @@ export const CreateKmipServerDialog = ({
                 onChange={(event) => setHostnames(event.target.value)}
               />
             </Field>
-            <Field label="Key algorithm" description="Signs the server certificate.">
+            <Field label="密钥算法" description="签发服务器证书。">
               <Combobox
-                label="Key algorithm"
+                label="密钥算法"
                 value={keyAlgorithm}
                 options={keyAlgorithmOptions}
                 onChange={setKeyAlgorithm}
@@ -107,10 +107,10 @@ export const CreateKmipServerDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant="accent" type="submit" form="create-kmip-server" loading={pending}>
-            Create KMIP server
+            创建 KMIP 服务器
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -117,7 +117,7 @@ const usageItemsOf = (policy: TCertificatePolicy): DataListItem[] => {
           [
             "Key usages",
             !hasConstraints(policy.keyUsages) ? (
-              <NoneAllowed key="ku">None allowed</NoneAllowed>
+              <NoneAllowed key="ku">均不允许</NoneAllowed>
             ) : (
               <ConstraintList key="ku" rule={policy.keyUsages} format={usageLabel} />
             )
@@ -129,7 +129,7 @@ const usageItemsOf = (policy: TCertificatePolicy): DataListItem[] => {
           [
             "Extended key usages",
             !hasConstraints(policy.extendedKeyUsages) ? (
-              <NoneAllowed key="eku">None allowed</NoneAllowed>
+              <NoneAllowed key="eku">均不允许</NoneAllowed>
             ) : (
               <ConstraintList key="eku" rule={policy.extendedKeyUsages} format={usageLabel} />
             )
@@ -140,7 +140,7 @@ const usageItemsOf = (policy: TCertificatePolicy): DataListItem[] => {
 };
 
 const SubjectCard = ({ rules }: { rules: NonNullable<TCertificatePolicy["subject"]> }) => (
-  <Card variant="framed" title="Subject attributes">
+  <Card variant="framed" title="主题属性">
     {rules.length ? (
       <DataList
         variant="props"
@@ -160,14 +160,14 @@ const SubjectCard = ({ rules }: { rules: NonNullable<TCertificatePolicy["subject
       />
     ) : (
       <NoneAllowed>
-        Certificates issued under this policy cannot include any subject attributes.
+        依据此策略签发的证书不能包含任何主题属性。
       </NoneAllowed>
     )}
   </Card>
 );
 
 const SanCard = ({ rules }: { rules: NonNullable<TCertificatePolicy["sans"]> }) => (
-  <Card variant="framed" title="Subject alternative names">
+  <Card variant="framed" title="使用者备用名称">
     {rules.length ? (
       <DataList
         variant="props"
@@ -187,7 +187,7 @@ const SanCard = ({ rules }: { rules: NonNullable<TCertificatePolicy["sans"]> }) 
       />
     ) : (
       <NoneAllowed>
-        Certificates issued under this policy cannot include any subject alternative names.
+        依据此策略签发的证书不能包含任何使用者备用名称。
       </NoneAllowed>
     )}
   </Card>
@@ -200,7 +200,7 @@ const AlgorithmsCard = ({
   signatures: string[];
   keyAlgorithms: string[];
 }) => (
-  <Card variant="framed" title="Algorithms">
+  <Card variant="framed" title="算法">
     <DataList
       variant="props"
       density="compact"
@@ -231,7 +231,7 @@ const ExtensionsCard = ({
 }: {
   rules: NonNullable<TCertificatePolicy["customExtensions"]>;
 }) => (
-  <Card variant="framed" title="Custom extensions">
+  <Card variant="framed" title="自定义扩展">
     {rules.length ? (
       <DataList
         variant="props"
@@ -253,7 +253,7 @@ const ExtensionsCard = ({
       />
     ) : (
       <NoneAllowed>
-        Certificates issued under this policy cannot include any custom extensions.
+        依据此策略签发的证书不能包含任何自定义扩展。
       </NoneAllowed>
     )}
   </Card>
@@ -262,13 +262,13 @@ const ExtensionsCard = ({
 const Sections = ({ policy }: { policy: TCertificatePolicy }) => {
   if (!hasEnforcement(policy))
     return (
-      <Card variant="framed" title="Restrictions">
+      <Card variant="framed" title="限制">
         <EmptyState
           size="sm"
           media="bare"
           icon="shield-check"
-          title="No restrictions"
-          description="Certificates issued under this policy can use any subject, algorithm, key usage and validity period."
+          title="无限制"
+          description="依据此策略签发的证书可使用任意主题、算法、密钥用法和有效期。"
         />
       </Card>
     );
@@ -283,14 +283,14 @@ const Sections = ({ policy }: { policy: TCertificatePolicy }) => {
   return (
     <>
       {validityItems.length > 0 && (
-        <Card variant="framed" title="Validity and constraints">
+        <Card variant="framed" title="有效期和约束">
           <DataList variant="props" density="compact" items={validityItems} />
         </Card>
       )}
       {blocksWildcards && (
         <Card
           variant="framed"
-          title="Wildcard certificates"
+          title="通配符证书"
           hint="A common name or DNS SAN containing *, such as *.example.com, is refused, even when a rule allows it."
         >
           <DataList
@@ -303,7 +303,7 @@ const Sections = ({ policy }: { policy: TCertificatePolicy }) => {
       {subjectRules && <SubjectCard rules={subjectRules} />}
       {sanRules && <SanCard rules={sanRules} />}
       {usageItems.length > 0 && (
-        <Card variant="framed" title="Key usages">
+        <Card variant="framed" title="密钥用途">
           <DataList variant="props" density="compact" items={usageItems} />
         </Card>
       )}
@@ -340,7 +340,7 @@ const PolicyDetail = ({
   }).toString();
   const crumb = fromProfile
     ? {
-        label: sourceProfile?.slug ?? "Certificate profile",
+        label: sourceProfile?.slug ?? "证书配置文件",
         link: go.link(
           orgHref(
             orgId,
@@ -348,7 +348,7 @@ const PolicyDetail = ({
           )
         )
       }
-    : { label: "Certificate policies", link: go.link(listHref) };
+    : { label: "证书策略", link: go.link(listHref) };
   const blocked = (action: ProjectPermissionCertificatePolicyActions) =>
     permission.can(action, subject(ProjectPermissionSub.CertificatePolicies, { name: policy.name }))
       ? undefined
@@ -367,7 +367,7 @@ const PolicyDetail = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="outline" icon="more">
-                  More
+                  更多
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -377,7 +377,7 @@ const PolicyDetail = ({
                   }}
                 >
                   <Icon name="copy" />
-                  Copy policy ID
+                  复制策略 ID
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -386,7 +386,7 @@ const PolicyDetail = ({
                   onSelect={() => setDeleting(true)}
                 >
                   <Icon name="trash" />
-                  Delete policy
+                  删除策略
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -396,7 +396,7 @@ const PolicyDetail = ({
               disabledReason={editBlocked}
               onClick={() => setEditing(true)}
             >
-              Edit policy
+              编辑策略
             </Button>
           </>
         }
@@ -404,7 +404,7 @@ const PolicyDetail = ({
       <DetailLayout
         asideLabel="Certificate policy details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -453,18 +453,18 @@ const Page = () => {
   const { permission, isPending: isCheckingAccess } = useProjectPermission(projectId ?? "");
   const { data: policy, isPending } = useV4Adapter("pkiPolicies").usePolicy({ policyId });
   if (isResolving || (projectId && (isCheckingAccess || isPending)))
-    return <Loader size="page" label="Loading certificate policy" />;
+    return <Loader size="page" label="正在加载证书策略" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   if (!policy)
     return (
       <EmptyState
         icon="shield-check"
-        title="Certificate policy not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到证书策略"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
             <a href={orgHref(orgId, "/cert-manager/certificate-policies")}>
-              Back to certificate policies
+              返回证书策略
             </a>
           </Button>
         }
@@ -491,7 +491,7 @@ const Page = () => {
 
 export const CertificatePolicyDetailsByIDPage = () => (
   <>
-    <PageTitle title="Certificate policy" />
+    <PageTitle title="证书策略" />
     <Page />
   </>
 );

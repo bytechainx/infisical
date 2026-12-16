@@ -52,16 +52,16 @@ export const SecretScanningLegacyProjects = ({ title }: { title: string }) => {
   const columns: DataTableColumn<TSecretScanningInstanceProject>[] = [
     {
       id: "project",
-      header: "Project",
+      header: "项目",
       primary: true,
       text: (row) => row.name,
       secondary: (row) => row.slug
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
-      render: (row) => (row.id === state?.activeProjectId ? <Badge tone="ok">Active</Badge> : false)
+      render: (row) => (row.id === state?.activeProjectId ? <Badge tone="ok">启用</Badge> : false)
     }
   ];
 
@@ -69,12 +69,11 @@ export const SecretScanningLegacyProjects = ({ title }: { title: string }) => {
     <Card variant="framed" title={title} flush>
       <Alert band tone="warn">
         <AlertDescription>
-          Secret Scanning no longer uses projects. Opening Secret Scanning takes everyone to the
-          most recently created project below. The earlier ones stay available from their links.
+          密钥扫描不再使用项目。打开密钥扫描会将所有人引导至下方最近创建的项目。之前的项目仍可通过其链接访问。
         </AlertDescription>
       </Alert>
       <DataTable
-        label="Secret Scanning projects"
+        label="密钥扫描项目"
         headerGround="paper"
         rows={instances}
         columns={columns}

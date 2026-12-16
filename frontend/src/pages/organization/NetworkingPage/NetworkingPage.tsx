@@ -9,14 +9,14 @@ export const NetworkingPage = () => {
 
   return (
     <>
-      <PageTitle title="Networking" />
+      <PageTitle title="网络" />
       <meta property="og:image" content="/images/message.png" />
       <div className="flex w-full justify-center bg-page text-foreground-inverse">
         <div className="flex w-full max-w-8xl flex-col">
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            title="Networking"
-            description="Manage gateways and relays that securely connect Infisical to your infrastructure"
+            title="网络"
+            description="管理用于将 Infisical 安全连接到您的基础设施的网关和中继"
           />
           <NetworkingTabGroup />
         </div>

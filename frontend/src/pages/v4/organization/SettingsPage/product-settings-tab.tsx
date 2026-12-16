@@ -88,29 +88,28 @@ const ExportDialog = ({
       <DialogContent pending={pending}>
         <DialogHeader>
           <DialogTitle>
-            {result ? "Export complete" : "Export Certificate Management project"}
+            {result ? "导出完成" : "导出证书管理项目"}
           </DialogTitle>
           <DialogDescription>
             {result &&
-              `${plural(result.exportedCertificateAuthorities, "certificate authority", "certificate authorities")}, ${plural(result.exportedCertificatePolicies, "policy", "policies")}, and ${plural(result.exportedCertificateProfiles, "profile", "profiles")} from ${source?.name ?? ""} were exported to ${active?.name ?? ""}.${renamed ? " Some resources had name conflicts and were renamed automatically." : ""}`}
+              `已将来自 ${source?.name ?? ""} 的 ${plural(result.exportedCertificateAuthorities, "certificate authority", "certificate authorities")}、${plural(result.exportedCertificatePolicies, "policy", "policies")} 和 ${plural(result.exportedCertificateProfiles, "profile", "profiles")} 导出至 ${active?.name ?? ""}。${renamed ? " Some resources had name conflicts and were renamed automatically." : ""}`}
             {!result &&
               (active
-                ? `All certificate authorities, policies, and profiles from ${source?.name ?? ""} will be copied into ${active.name}.`
-                : "No active Certificate Management project is set for this organization. An organization admin must choose one before exporting.")}
+                ? `来自 ${source?.name ?? ""} 的所有证书颁发机构、策略和配置文件都将被复制到 ${active.name}。`
+                : "此组织未设置当前使用的证书管理项目。导出前，组织管理员必须先选择一个项目。")}
           </DialogDescription>
         </DialogHeader>
         {!result && (
           <Alert tone="info">
             <AlertDescription>
-              External certificate authorities and related profiles are not included in this export
-              and will be skipped.
+              外部证书颁发机构及相关配置文件不包含在此导出中，将被跳过。
             </AlertDescription>
           </Alert>
         )}
         <DialogFooter>
           {result ? (
             <Button variant="outline" onClick={close}>
-              Close
+              关闭
             </Button>
           ) : (
             <>
@@ -119,7 +118,7 @@ const ExportDialog = ({
                 disabledReason={pending ? "Wait for the export to finish" : undefined}
                 onClick={close}
               >
-                Cancel
+                取消
               </Button>
               <Button
                 loading={pending}
@@ -142,7 +141,7 @@ const ExportDialog = ({
                   }
                 }}
               >
-                Export to active project
+                导出到当前项目
               </Button>
             </>
           )}
@@ -189,40 +188,38 @@ const CertManagerInstances = () => {
   const columns: DataTableColumn<TCertManagerLegacyInstance>[] = [
     {
       id: "project",
-      header: "Project",
+      header: "项目",
       primary: true,
       text: (row) => row.name,
       secondary: (row) => row.slug
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
-      render: (row) => (row.isActive ? <Badge tone="ok">Active</Badge> : false)
+      render: (row) => (row.isActive ? <Badge tone="ok">启用</Badge> : false)
     }
   ];
 
   return (
     <>
-      <Card variant="framed" title="Certificate Management" flush>
+      <Card variant="framed" title="证书管理" flush>
         {state?.isMultiInstance && (
           <Alert band tone="warn">
             <AlertDescription>
-              Your organization has multiple Certificate Management projects. Only one project per
-              organization is supported going forward, so choose your active project and remove the
-              others once migrated.{" "}
+              您的组织拥有多个证书管理项目。后续每个组织仅支持一个项目，请选择您要使用的活动项目，并在迁移完成后移除其余项目。{" "}
               <a
                 href="https://infisical.com/docs/documentation/platform/pki/migration"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Read the migration guide
+                阅读迁移指南
               </a>
             </AlertDescription>
           </Alert>
         )}
         <DataTable
-          label="Certificate Management projects"
+          label="证书管理项目"
           headerGround={state?.isMultiInstance ? "paper" : undefined}
           rows={instances}
           columns={columns}
@@ -237,15 +234,15 @@ const CertManagerInstances = () => {
               <>
                 <DropdownMenuItem onSelect={() => setExporting(row)}>
                   <Icon name="upload" />
-                  Export to active project
+                  导出到当前项目
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => setActivating(row)}>
                   <Icon name="flag" />
-                  Set as active
+                  设为活动
                 </DropdownMenuItem>
                 <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                   <Icon name="trash" />
-                  Delete project
+                  删除项目
                 </DropdownMenuItem>
               </>
             )
@@ -255,9 +252,9 @@ const CertManagerInstances = () => {
       <Dialog open={Boolean(activating)} onOpenChange={(open) => !open && setActivating(undefined)}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Make {activating?.name} the active project?</DialogTitle>
+            <DialogTitle>设为 {activating?.name} 当前项目吗？</DialogTitle>
             <DialogDescription>
-              All members and integrations resolve to this project going forward.
+              此后所有成员和集成都将解析至此项目。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -266,7 +263,7 @@ const CertManagerInstances = () => {
               disabledReason={pending ? "Wait for the switch to finish" : undefined}
               onClick={() => setActivating(undefined)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               loading={pending}
@@ -280,7 +277,7 @@ const CertManagerInstances = () => {
                 if (ok) setActivating(undefined);
               }}
             >
-              Confirm change
+              确认更改
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -291,14 +288,13 @@ const CertManagerInstances = () => {
       >
         <AlertDialogContent tone="danger" confirmText={deleting?.slug} pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {deleting?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {deleting?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes the project, including its certificates, profiles,
-              applications and approval policies. This cannot be undone.
+              此操作将永久删除该项目，包括其中的证书、配置文件、应用和审批策略。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -312,7 +308,7 @@ const CertManagerInstances = () => {
                 if (ok) setDeleting(undefined);
               }}
             >
-              Delete project
+              删除项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -326,7 +322,7 @@ const ProjectTemplates = () => {
   const orgId = useOrgId();
   return (
     <Card
-      title="Project templates"
+      title="项目模板"
       footer={
         <Inline gap={8}>
           {TEMPLATE_PRODUCTS.map((type) => (
@@ -336,7 +332,7 @@ const ProjectTemplates = () => {
           ))}
         </Inline>
       }
-      description="Project templates are managed in each product's settings."
+      description="项目模板在各产品的设置中进行管理。"
     />
   );
 };
@@ -346,12 +342,12 @@ export const ProductSettingsTab = () => {
   const { permission } = useOrgPermission();
   return (
     <Stack gap={24}>
-      <PageHeader scope={scope} title="Products" />
+      <PageHeader scope={scope} title="产品" />
       {permission.can(OrgPermissionActions.Read, OrgPermissionSubjects.ProjectTemplates) && (
         <ProjectTemplates />
       )}
       <CertManagerInstances />
-      <SecretScanningLegacyProjects title="Secret Scanning" />
+      <SecretScanningLegacyProjects title="密钥扫描" />
     </Stack>
   );
 };

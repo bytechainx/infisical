@@ -208,40 +208,38 @@ const WorkloadIdentityFederationSetup = ({
     <>
       <p className="text-xs leading-normal text-accent">
         {isEdited
-          ? "These values use the credentials you entered, which are saved once verification succeeds. Configure GCP with them, then verify the connection."
-          : "Configure GCP with these values, then verify the connection."}
+          ? "这些值使用您输入的凭证，验证成功后将予以保存。请使用它们配置 GCP，然后验证连接。"
+          : "使用这些值配置 GCP，然后验证连接。"}
       </p>
       {issuerUrl ? (
-        <FederatedCredentialValue label="Issuer" value={issuerUrl} />
+        <FederatedCredentialValue label="颁发者" value={issuerUrl} />
       ) : (
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs text-accent">Issuer</span>
+          <span className="text-xs text-accent">颁发者</span>
           <p className="text-xs leading-normal text-danger">
-            The issuer is unavailable because SITE_URL is not set. Set it to this instance&apos;s
-            public HTTPS URL, which GCP must be able to reach.
+            由于未设置 SITE_URL，颁发者不可用。请将其设置为此实例的公共 HTTPS URL，且 GCP 必须能够访问该地址。
           </p>
         </div>
       )}
       <FederatedCredentialValue
-        label="Subject Identifier"
+        label="主题标识符"
         value={subjectIdentifier}
         className={GENERATED_VALUE_BORDER[scopeVariant]}
       />
-      <FederatedCredentialValue label="Audience" value={audience} />
+      <FederatedCredentialValue label="受众" value={audience} />
 
       {provider && poolCommand && member && bindingCommand && (
         <div className="mt-2 flex flex-col gap-3">
-          <span className="text-sm font-medium">Setup Commands</span>
+          <span className="text-sm font-medium">配置命令</span>
           <p className="text-xs leading-normal text-accent">
-            Run these with the gcloud CLI. Replace{" "}
-            <code className="font-mono">&lt;GCP_PROJECT_ID&gt;</code> with the ID of the project
-            whose number is {provider.projectNumber}.
+            使用 gcloud CLI 运行这些命令。请替换{" "}
+            <code className="font-mono">&lt;GCP_PROJECT_ID&gt;</code> 替换为该编号对应的项目 ID： {provider.projectNumber}.
           </p>
-          <CodeBlock label="Create the pool, if it does not exist" value={poolCommand} />
-          {providerCommand && <CodeBlock label="Create the provider" value={providerCommand} />}
+          <CodeBlock label="如果池不存在，则自动创建" value={poolCommand} />
+          {providerCommand && <CodeBlock label="创建提供商" value={providerCommand} />}
           {projectId && (
             <Field>
-              <FieldLabel htmlFor="gcp-binding-scope">Grant Access To</FieldLabel>
+              <FieldLabel htmlFor="gcp-binding-scope">授予访问权限给</FieldLabel>
               <Select
                 value={bindingScope}
                 onValueChange={(value) => setBindingScope(value as BindingScope)}
@@ -250,43 +248,40 @@ const WorkloadIdentityFederationSetup = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent position="popper">
-                  <SelectItem value={BindingScope.Connection}>This connection only</SelectItem>
+                  <SelectItem value={BindingScope.Connection}>仅限此连接</SelectItem>
                   <SelectItem value={BindingScope.Project}>
-                    Any connection in this Infisical project
+                    此 Infisical 项目中的任意连接
                   </SelectItem>
                 </SelectContent>
               </Select>
               <FieldDescription>
                 {effectiveBindingScope === BindingScope.Project
-                  ? "Matches the project_id claim, so every GCP connection in this project can use the grant."
-                  : "Matches this connection's subject, so no other connection can use the grant."}
+                  ? "匹配 project_id 声明，因此该项目中所有 GCP 连接均可使用此授权。"
+                  : "匹配此连接的 subject，因此其他连接无法使用此授权。"}
               </FieldDescription>
             </Field>
           )}
           <FederatedCredentialValue
-            label={effectiveBindingScope === BindingScope.Project ? "Principal Set" : "Principal"}
+            label={effectiveBindingScope === BindingScope.Project ? "主体集" : "主体"}
             value={member}
           />
           {serviceAccountEmail ? (
             <CodeBlock
-              label="Let the principal impersonate the service account"
+              label="允许主体模拟该服务账户"
               value={bindingCommand}
             />
           ) : (
             <>
               <p className="text-xs leading-normal text-accent">
-                Infisical uses the federated token directly, without a service account. Grant the
-                roles this connection needs, such as Secret Manager roles, to the principal above.
-                Replace <code className="font-mono">&lt;ROLE&gt;</code> with each role.
+                Infisical 直接使用联合令牌，无需服务账户。请将此连接所需的角色（例如密钥管理角色）授予上述主体。请将 <code className="font-mono">&lt;ROLE&gt;</code> 与每个角色关联。
               </p>
-              <CodeBlock label="Grant a role to the principal" value={bindingCommand} />
+              <CodeBlock label="向主体授予角色" value={bindingCommand} />
             </>
           )}
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              Do not grant access to the whole pool (principalSet://.../*). The provider accepts
-              every token this Infisical organization issues, so the binding is what limits access.
+              请勿向整个身份池（principalSet://.../*）授予访问权限。该提供程序会接受此 Infisical 组织签发的所有令牌，因此需要通过绑定来限制访问范围。
             </AlertDescription>
           </Alert>
         </div>
@@ -375,18 +370,18 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
         {appConnection && isWorkloadIdentityFederation && (
           <>
             <Field className="mb-4">
-              <FieldLabel htmlFor="app-connection-name">Name</FieldLabel>
+              <FieldLabel htmlFor="app-connection-name">名称</FieldLabel>
               <Input id="app-connection-name" value={appConnection.name} readOnly disabled />
             </Field>
             <Field className="mb-4">
               <FieldLabel htmlFor="app-connection-description">
-                Description <span className="text-muted">(optional)</span>
+                描述 <span className="text-muted">（可选）</span>
               </FieldLabel>
               <TextArea
                 id="app-connection-description"
                 className="resize-none"
                 rows={2}
-                placeholder="Connection description..."
+                placeholder="连接描述..."
                 value={appConnection.description ?? ""}
                 readOnly
                 disabled
@@ -400,21 +395,19 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.GCP].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.GCP].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GcpConnectionMethod).map((method) => {
@@ -428,7 +421,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
               </Select>
               {isUpdate && isWorkloadIdentityFederation && (
                 <FieldDescription>
-                  Name and method are fixed once the connection is created.
+                  连接创建后，名称和方式将无法更改。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -442,7 +435,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
             shouldUnregister
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="group mb-4">
-                <FieldLabel htmlFor="service-account-email">Service Account Email</FieldLabel>
+                <FieldLabel htmlFor="service-account-email">服务账户邮箱</FieldLabel>
                 <SecretInput
                   aria-describedby={
                     error
@@ -457,13 +450,13 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 {!error && (
                   <FieldDescription id="service-account-email-description">
                     <span className="block">
-                      {`Service account ID must be suffixed with "${expectedAccountIdSuffix}"`}
+                      {`服务账户 ID 必须以“${expectedAccountIdSuffix}”结尾`}
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <IconButton
                             variant="ghost-muted"
                             size="xs"
-                            aria-label="copy"
+                            aria-label="复制"
                             onClick={async () => {
                               if (isCopied) {
                                 return;
@@ -471,7 +464,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
 
                               if (!(await copyToClipboardOrNotify(expectedAccountIdSuffix))) return;
                               createNotification({
-                                text: "Copied to clipboard",
+                                text: "已复制到剪贴板",
                                 type: "info"
                               });
 
@@ -486,11 +479,11 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                             )}
                           </IconButton>
                         </TooltipTrigger>
-                        <TooltipContent side="bottom">Copy</TooltipContent>
+                        <TooltipContent side="bottom">复制</TooltipContent>
                       </Tooltip>
                     </span>
                     <span className="block">
-                      Example:
+                      示例：
                       <span className="ml-1">service-account-</span>
                       <span className="font-medium">{expectedAccountIdSuffix}</span>
                       <span>@my-project.iam.gserviceaccount.com</span>
@@ -511,7 +504,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
               defaultValue=""
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="gcp-project-number">Project Number</FieldLabel>
+                  <FieldLabel htmlFor="gcp-project-number">项目编号</FieldLabel>
                   <Input
                     {...field}
                     onChange={(e) => {
@@ -526,8 +519,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   />
                   {!error && (
                     <FieldDescription>
-                      The number of the GCP project that holds the workload identity pool. Find it
-                      with{" "}
+                      包含该工作负载身份池的 GCP 项目编号。可通过以下命令查找：{" "}
                       <span className="font-mono whitespace-nowrap">
                         gcloud projects describe &lt;PROJECT_ID&gt;
                         --format=&quot;value(projectNumber)&quot;
@@ -548,7 +540,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   defaultValue={suggestedIds.poolId}
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="gcp-pool-id">Pool ID</FieldLabel>
+                      <FieldLabel htmlFor="gcp-pool-id">资源池 ID</FieldLabel>
                       <Input
                         {...field}
                         onChange={(e) => {
@@ -569,7 +561,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   defaultValue={suggestedIds.providerId}
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="gcp-provider-id">Provider ID</FieldLabel>
+                      <FieldLabel htmlFor="gcp-provider-id">提供程序 ID</FieldLabel>
                       <Input
                         {...field}
                         onChange={(e) => {
@@ -586,8 +578,8 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
               </div>
               <FieldDescription isOpen={!hasPoolOrProviderError}>
                 {isUpdate
-                  ? "The workload identity pool and provider that trust this connection."
-                  : "Suggested IDs for a new pool and provider, which the setup commands create after you create the connection. To use an existing pool and provider, enter their IDs instead."}
+                  ? "信任此连接的工作负载身份池及提供商。"
+                  : "用于新建池和提供商的建议 ID，创建连接后将通过设置命令创建它们。如需使用现有池和提供商，请输入其对应 ID。"}
               </FieldDescription>
               <FieldError errors={[credentialErrors?.poolId, credentialErrors?.providerId]} />
             </Field>
@@ -598,7 +590,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="wif-service-account-email">
-                    Service Account Email <span className="text-muted">(optional)</span>
+                    服务账户邮箱 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <Input
                     {...field}
@@ -614,8 +606,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   />
                   {!error && (
                     <FieldDescription>
-                      The service account Infisical impersonates. Leave it empty to grant GCP roles
-                      to the connection&apos;s principal directly.
+                      Infisical 所模拟的服务账户。留空则直接向该连接的主体授予 GCP 角色。
                     </FieldDescription>
                   )}
                   <FieldError errors={[error]} />
@@ -623,7 +614,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
               )}
             />
             <div className="mb-4 flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
-              <span className="text-sm font-medium">Federated Credential</span>
+              <span className="text-sm font-medium">联合凭据</span>
               {appConnection?.method === GcpConnectionMethod.WorkloadIdentityFederation ? (
                 <WorkloadIdentityFederationSetup
                   appConnection={appConnection}
@@ -632,9 +623,7 @@ export const GcpConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 />
               ) : (
                 <p className="text-xs leading-normal text-accent">
-                  The subject identifier includes the connection ID, so Infisical creates the
-                  connection first. Create it to get the values and gcloud commands that configure
-                  GCP.
+                  主题标识符包含连接 ID，因此 Infisical 会先创建连接。创建连接以获取用于配置 GCP 的值和 gcloud 命令。
                 </p>
               )}
             </div>

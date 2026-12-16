@@ -34,7 +34,7 @@ const Page = () => {
       <Empty className="border">
         <EmptyHeader>
           <EmptyMedia variant="icon" />
-          <EmptyTitle>Relay not found</EmptyTitle>
+          <EmptyTitle>未找到中继</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -49,7 +49,7 @@ const Page = () => {
         className="mb-4 flex w-fit items-center gap-x-1 text-sm text-muted transition hover:text-muted/80"
       >
         <ChevronLeftIcon size={16} />
-        Relays
+        中继
       </Link>
       <RelayPageHeader relay={relay} orgId={orgId} />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[24rem_minmax(0,1fr)]">

@@ -8,10 +8,10 @@ export type SecondsDurationUnit = "s" | "m" | "h" | "d";
 type Draft = { amount: string; unit: SecondsDurationUnit };
 
 export const SECONDS_DURATION_UNIT_OPTIONS: { value: SecondsDurationUnit; label: string }[] = [
-  { value: "s", label: "Seconds" },
-  { value: "m", label: "Minutes" },
-  { value: "h", label: "Hours" },
-  { value: "d", label: "Days" }
+  { value: "s", label: "秒" },
+  { value: "m", label: "分钟" },
+  { value: "h", label: "小时" },
+  { value: "d", label: "天" }
 ];
 
 export const splitSeconds = (seconds: string, emptyUnit: SecondsDurationUnit): Draft => {

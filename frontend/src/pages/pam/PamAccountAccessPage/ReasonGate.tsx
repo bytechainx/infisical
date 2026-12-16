@@ -65,11 +65,11 @@ const DeviceCheckCard = ({
       <CardHeader className="flex items-center gap-3">
         <Laptop className="size-6 shrink-0 text-product-pam" />
         <div className="flex min-w-0 flex-col gap-1">
-          <CardTitle className="text-base">Device Verification Required</CardTitle>
+          <CardTitle className="text-base">需要验证设备</CardTitle>
           <CardDescription>
             {isBound
-              ? `Your access to ${account.name} was approved for one device. Check that you're on it.`
-              : `${account.name} requires a device that passes the posture checks.`}
+              ? `您对 ${account.name} 的访问权限仅获批用于一台设备。请确认您当前正在使用该设备。`
+              : `${account.name} 需要设备通过安全态势检查。`}
           </CardDescription>
         </div>
       </CardHeader>
@@ -291,12 +291,12 @@ export const SessionAccessGate = ({ account, children }: Props) => {
       <div className="flex h-dvh w-screen items-center justify-center bg-background p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle className="text-base">Access Failed</CardTitle>
+            <CardTitle className="text-base">访问失败</CardTitle>
             <CardDescription>{errorMessage}</CardDescription>
           </CardHeader>
           <CardContent>
             <Button variant="pam" isFullWidth onClick={handleRetry}>
-              Try Again
+              重试
             </Button>
           </CardContent>
         </Card>
@@ -324,9 +324,9 @@ export const SessionAccessGate = ({ account, children }: Props) => {
           <CardHeader className="flex items-center gap-3">
             <ShieldCheck className="size-6 shrink-0 text-product-pam" />
             <div className="flex min-w-0 flex-col gap-1">
-              <CardTitle className="text-base">MFA Verification Required</CardTitle>
+              <CardTitle className="text-base">需要 MFA 验证</CardTitle>
               <CardDescription>
-                Multi-factor authentication is required to access this account.
+                访问此账户需要多因素身份验证。
               </CardDescription>
             </div>
           </CardHeader>
@@ -334,11 +334,11 @@ export const SessionAccessGate = ({ account, children }: Props) => {
             {mfaVerifying ? (
               <div className="flex items-center justify-center gap-2 py-2 text-xs text-muted">
                 <Spinner size="xs" />
-                Waiting for verification...
+                正在等待验证...
               </div>
             ) : (
               <Button variant="pam" isFullWidth onClick={handleMfaVerify}>
-                Verify MFA
+                验证 MFA
               </Button>
             )}
           </CardContent>
@@ -355,19 +355,19 @@ export const SessionAccessGate = ({ account, children }: Props) => {
     <div className="flex h-dvh w-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-base">Before you continue</CardTitle>
+          <CardTitle className="text-base">在继续之前</CardTitle>
           <CardDescription>
             {policy.requireReason
-              ? "A reason is required for this session. It will be stored for audit purposes."
-              : "Optionally provide a reason for this session. It will be stored for audit purposes."}
+              ? "此会话需要提供原因，并将被保存以供审计。"
+              : "可选择提供此会话的原因。该信息将被保存以供审计。"}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <TextArea
             placeholder={
               policy.requireReason
-                ? "e.g. Running migration for release 2.4"
-                : "Optional, e.g. Running migration for release 2.4"
+                ? "例如 正在运行 2.4 版本的迁移"
+                : "可选，例如：正在为 2.4 版本运行迁移"
             }
             rows={3}
             maxLength={1000}
@@ -380,7 +380,7 @@ export const SessionAccessGate = ({ account, children }: Props) => {
             }}
           />
           <Button variant="pam" isFullWidth onClick={handleReasonSubmit} isDisabled={!canSubmit}>
-            {!policy.requireReason && trimmed.length === 0 ? "Skip & Continue" : "Continue"}
+            {!policy.requireReason && trimmed.length === 0 ? "跳过并继续" : "继续"}
           </Button>
         </CardContent>
       </Card>

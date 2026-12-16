@@ -106,12 +106,12 @@ export const GroupMembersTable = ({
   const filterOptions = [
     {
       icon: <UserIcon size={16} />,
-      label: "Users",
+      label: "用户",
       value: FilterMemberType.USERS
     },
     {
       icon: <HardDriveIcon size={16} />,
-      label: "Machine Identities",
+      label: "机器身份",
       value: FilterMemberType.MACHINE_IDENTITIES
     }
   ];
@@ -132,7 +132,7 @@ export const GroupMembersTable = ({
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search members..."
+          placeholder="搜索成员..."
           className="flex-1"
         />
         <DropdownMenu>
@@ -147,7 +147,7 @@ export const GroupMembersTable = ({
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Filter by Member Type</DropdownMenuLabel>
+            <DropdownMenuLabel>按成员类型筛选</DropdownMenuLabel>
             {filterOptions.map((option) => (
               <DropdownMenuCheckboxItem
                 key={option.value}
@@ -175,7 +175,7 @@ export const GroupMembersTable = ({
             <TableRow>
               <TableHead className="w-5" />
               <TableHead onClick={toggleOrderDirection} className="w-2/3">
-                Name
+                名称
                 <ChevronDownIcon
                   className={twMerge(
                     orderDirection === OrderByDirection.DESC && "rotate-180",
@@ -183,7 +183,7 @@ export const GroupMembersTable = ({
                   )}
                 />
               </TableHead>
-              <TableHead>Added On</TableHead>
+              <TableHead>添加于</TableHead>
               <TableHead className="w-5" />
             </TableRow>
           </TableHeader>
@@ -211,12 +211,12 @@ export const GroupMembersTable = ({
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>
-              {isFiltered ? "No members match this search" : "This group does not have any members"}
+              {isFiltered ? "没有符合此搜索条件的成员" : "此用户组没有任何成员"}
             </EmptyTitle>
             <EmptyDescription>
               {isFiltered
-                ? "Adjust search filters to view members."
-                : "Add users or machine identities to this group."}
+                ? "调整搜索筛选条件以查看成员。"
+                : "向此用户组添加用户或机器身份。"}
             </EmptyDescription>
             {!isFiltered && !isLinkedGroup && (
               <EmptyContent>
@@ -237,7 +237,7 @@ export const GroupMembersTable = ({
                       }
                     >
                       <PlusIcon />
-                      Add Member
+                      添加成员
                     </Button>
                   )}
                 </OrgPermissionCan>

@@ -33,35 +33,35 @@ export const WindowsLocalAccountRotationSchema = z
       username: z
         .string()
         .trim()
-        .min(1, "Username required")
+        .min(1, "用户名为必填项")
         .max(
           SMB_VALIDATION_LIMITS.MAX_WINDOWS_USERNAME_LENGTH,
-          "Username too long - Windows local accounts are limited to 20 characters"
+          "用户名过长 - Windows 本地账户最多支持 20 个字符"
         )
         .refine((val) => SMB_USERNAME_REGEX.test(val), {
           message:
-            "Username can only contain alphanumeric characters, underscores, hyphens, and periods"
+            "用户名只能包含字母、数字、下划线、连字符和英文句点"
         })
         .refine((val) => !val.startsWith("-") && !val.startsWith(".") && !val.endsWith("."), {
-          message: "Username cannot start with a hyphen or period, and cannot end with a period"
+          message: "用户名不能以连字符或英文句点开头，也不能以英文句点结尾"
         })
         .refine((val) => !WINDOWS_PRIVILEGED_ACCOUNTS.includes(val.toLowerCase()), {
           message:
-            "Cannot rotate passwords for privileged system accounts (Administrator, SYSTEM, Guest, DefaultAccount)"
+            "无法轮换特权系统账户（Administrator、SYSTEM、Guest、DefaultAccount）的密码"
         }),
       passwordRequirements: WindowsPasswordRequirementsSchema.optional(),
       rotationMethod: z.nativeEnum(WindowsLocalAccountRotationMethod).optional()
     }),
     secretsMapping: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     }),
     temporaryParameters: z
       .object({
         password: z
           .string()
           .refine((val) => !val || validateSmbPassword(val), {
-            message: "Password cannot contain: semicolons, spaces, quotes, or pipes"
+            message: "密码不能包含：分号、空格、引号或竖线"
           })
           .optional()
       })

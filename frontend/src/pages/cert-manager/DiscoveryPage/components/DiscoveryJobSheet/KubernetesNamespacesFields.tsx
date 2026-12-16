@@ -30,7 +30,7 @@ export const KubernetesNamespacesFields = () => {
         return (
           <Field className="mb-4">
             <FieldLabel>
-              Namespaces <span className="text-muted">(optional)</span>
+              命名空间 <span className="text-muted">（可选）</span>
             </FieldLabel>
             <TagsInput
               value={namespaces}
@@ -53,7 +53,7 @@ export const KubernetesNamespacesFields = () => {
               }}
               separators={NAMESPACE_SEPARATORS}
               pasteDelimiter={NAMESPACE_PASTE_DELIMITER}
-              placeholder="All namespaces"
+              placeholder="所有命名空间"
               isError={Boolean(message)}
               className="font-mono"
             />
@@ -62,8 +62,8 @@ export const KubernetesNamespacesFields = () => {
             ) : (
               <FieldDescription>
                 {namespaces.length
-                  ? "Only these namespaces are scanned in each cluster."
-                  : "Every namespace in each cluster is scanned. Add namespaces to scan only those."}
+                  ? "每个集群中仅扫描这些命名空间。"
+                  : "将扫描每个集群中的所有命名空间。添加命名空间以仅扫描指定范围。"}
               </FieldDescription>
             )}
           </Field>

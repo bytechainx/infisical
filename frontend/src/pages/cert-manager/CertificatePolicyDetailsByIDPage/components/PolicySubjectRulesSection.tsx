@@ -39,14 +39,13 @@ export const PolicySubjectRulesSection = ({ policy }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Subject Rules</CardTitle>
-        <CardDescription>Constraints on the certificate subject distinguished name</CardDescription>
+        <CardTitle>主题规则</CardTitle>
+        <CardDescription>对证书主题可分辨名称的约束</CardDescription>
       </CardHeader>
       <CardContent>
         {entries.length === 0 ? (
           <p className="text-sm text-muted">
-            No subject attributes are allowed. Certificates issued under this policy cannot include
-            any subject attributes.
+            不允许任何主题属性。基于此策略签发的证书不能包含任何主题属性。
           </p>
         ) : (
           <DetailGroup>
@@ -64,19 +63,19 @@ export const PolicySubjectRulesSection = ({ policy }: Props) => {
                     {formatSubjectAttributeType(rule.type as CertSubjectAttributeType)}
                   </div>
                   <RuleList
-                    label="Allowed"
+                    label="允许"
                     values={rule.allowed}
                     formatter={formatter}
                     isMonospace={isDomainComponent}
                   />
                   <RuleList
-                    label="Required"
+                    label="必填"
                     values={rule.required}
                     formatter={formatter}
                     isMonospace={isDomainComponent}
                   />
                   <RuleList
-                    label="Denied"
+                    label="已拒绝"
                     values={rule.denied}
                     formatter={formatter}
                     isMonospace={isDomainComponent}

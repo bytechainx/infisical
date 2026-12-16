@@ -13,9 +13,9 @@ const IN_PROGRESS = "IN_PROGRESS";
 const FAILED = "FAILED";
 
 const CHECKLIST = [
-  { key: "cli", label: "Infisical CLI is v0.25.0 or above" },
-  { key: "operator", label: "Infisical Kubernetes Operator is v0.7.0 or above" },
-  { key: "approvals", label: "All open approval and access requests are closed or merged" }
+  { key: "cli", label: "Infisical CLI 为 v0.25.0 或更高版本" },
+  { key: "operator", label: "Infisical Kubernetes Operator 为 v0.7.0 或更高版本" },
+  { key: "approvals", label: "所有未关闭的审批和访问请求均已关闭或合并" }
 ] as const;
 
 export function ProjectUpgradeState({
@@ -47,12 +47,12 @@ export function ProjectUpgradeState({
     <>
       <EmptyState
         icon="lock"
-        title={upgrading ? "Upgrading the secrets engine" : "Secrets engine upgrade required"}
-        description="Existing secret fetching keeps working. The upgrade takes 1 to 2 minutes with no downtime."
+        title={upgrading ? "正在升级密钥引擎" : "需要升级密钥引擎"}
+        description="现有的密钥获取将继续正常工作。升级耗时 1 到 2 分钟，期间无停机时间。"
         actions={
           <Stack gap={12} align="center">
             {upgradeStatus === FAILED && (
-              <Alert tone="bad">The upgrade failed. Contact Infisical support for help.</Alert>
+              <Alert tone="bad">升级失败。请联系 Infisical 支持获取帮助。</Alert>
             )}
             <Button
               disabledReason={
@@ -62,7 +62,7 @@ export function ProjectUpgradeState({
               loadingLabel="Upgrading"
               onClick={() => setOpen(true)}
             >
-              Upgrade project
+              升级项目
             </Button>
           </Stack>
         }
@@ -74,7 +74,7 @@ export function ProjectUpgradeState({
         onOpenChange={(next) => {
           if (!next) close();
         }}
-        title="Upgrade secrets engine"
+        title="升级密钥引擎"
         completeLabel="Upgrade"
         onComplete={async () => {
           try {
@@ -91,7 +91,7 @@ export function ProjectUpgradeState({
         }}
         steps={[
           {
-            title: "Checklist",
+            title: "检查清单",
             disabledReason:
               checked.length === CHECKLIST.length ? undefined : "Confirm every requirement first",
             content: (

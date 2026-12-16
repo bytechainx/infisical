@@ -51,13 +51,13 @@ export const AgentVaultGroupsTab = () => {
   const columns: DataTableColumn<GroupMember>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       render: (group) => <span title={group.name}>{group.name}</span>
     },
     {
       id: "role",
-      header: "Product role",
+      header: "产品角色",
       render: (group) => <ProductRoleBadge role={group.role} />
     }
   ];
@@ -77,7 +77,7 @@ export const AgentVaultGroupsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Group filters"
+        label="用户组筛选条件"
         editor="batched"
         fields={[]}
         value={[]}
@@ -85,8 +85,8 @@ export const AgentVaultGroupsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search groups..."
-            placeholder="Search groups..."
+            aria-label="搜索组..."
+            placeholder="搜索组..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -99,12 +99,12 @@ export const AgentVaultGroupsTab = () => {
             disabledReason={canAdd ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            Add group
+            添加组
           </Button>
         }
       />
       <DataTable
-        label="Groups"
+        label="组"
         rows={list.rows}
         columns={columns}
         rowActions={{
@@ -112,11 +112,11 @@ export const AgentVaultGroupsTab = () => {
             <>
               <DropdownMenuItem onSelect={() => setEditing(group)}>
                 <Icon name="user" />
-                Change role
+                更改角色
               </DropdownMenuItem>
               <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(group)}>
                 <Icon icon={UserRoundXIcon} />
-                Remove
+                移除
               </DropdownMenuItem>
             </>
           )
@@ -127,12 +127,12 @@ export const AgentVaultGroupsTab = () => {
         loadingRows={10}
         empty={
           (Boolean(list.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load groups" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载用户组" />
           )) ||
           (list.searching ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="user" title="No groups yet" />
+            <EmptyState size="sm" icon="user" title="暂无用户组" />
           ))
         }
         pagination={list.pagination}
@@ -147,18 +147,17 @@ export const AgentVaultGroupsTab = () => {
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove">
+        <AlertDialogContent tone="danger" confirmText="移除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove ${removing?.name ?? "group"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`移除 ${removing?.name ?? "group"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Everyone in the group loses access to this project, along with every access bundle,
-              service, and skill granted to the group.
+              该用户组中的所有成员都将失去对此项目的访问权限，以及授予该用户组的所有访问包、服务和技能权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={remove}>
-              Remove group
+              移除用户组
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

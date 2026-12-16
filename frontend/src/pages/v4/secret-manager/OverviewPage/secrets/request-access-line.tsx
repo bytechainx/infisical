@@ -80,12 +80,11 @@ export const RequestAccessLine = ({
     <Alert tone="info">
       <Icon name="lock" />
       <AlertDescription>
-        You don&apos;t have permission to {listVerbs(missing.map((entry) => entry.verb))} secrets in
-        this folder.
+        您无权 {listVerbs(missing.map((entry) => entry.verb))} 此文件夹中的密钥。
       </AlertDescription>
       <AlertAction>
         <Button variant="outline" size="xs" onClick={() => setOpen(true)}>
-          Request access
+          请求访问权限
         </Button>
       </AlertAction>
       {open && (

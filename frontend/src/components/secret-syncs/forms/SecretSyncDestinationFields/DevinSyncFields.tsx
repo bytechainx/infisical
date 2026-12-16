@@ -29,14 +29,13 @@ export const DevinSyncFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Organization ID
+              组织 ID
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  The Devin organization ID that secrets should be synced to. You can find this in
-                  your Devin organization settings.
+                  要将密钥同步至其中的 Devin 组织 ID。您可以在 Devin 组织设置中找到该 ID。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

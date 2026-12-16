@@ -76,11 +76,11 @@ export const ShareSecretsRow = ({
             )}
           </TooltipTrigger>
           <TooltipContent>
-            {lastViewedAt ? `Last opened at ${lastViewedAt}` : "Not yet opened"}
+            {lastViewedAt ? `上次打开于 ${lastViewedAt}` : "尚未打开"}
           </TooltipContent>
         </Tooltip>
       </TableCell>
-      <TableCell>{row.name || <span className="text-muted">Unnamed secret</span>}</TableCell>
+      <TableCell>{row.name || <span className="text-muted">未命名密钥</span>}</TableCell>
 
       <TableCell>{format(new Date(row.createdAt), "MMM d, yyyy h:mm a")}</TableCell>
       <TableCell>{format(new Date(row.expiresAt), "MMM d, yyyy h:mm a")}</TableCell>
@@ -88,7 +88,7 @@ export const ShareSecretsRow = ({
         {row.expiresAfterViews !== null ? (
           row.expiresAfterViews
         ) : (
-          <span className="text-muted">Unlimited</span>
+          <span className="text-muted">无限</span>
         )}
       </TableCell>
       <TableCell>
@@ -103,7 +103,7 @@ export const ShareSecretsRow = ({
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`Actions for ${row.name || "shared secret"}`}
+              aria-label={`${row.name || "shared secret"} 的操作`}
             >
               <Ellipsis className="size-4" />
             </IconButton>
@@ -118,19 +118,19 @@ export const ShareSecretsRow = ({
                   }
                   await copyToClipboard(link.toString());
                   createNotification({
-                    text: "Shared secret link copied to clipboard.",
+                    text: "共享密钥链接已复制到剪贴板。",
                     type: "success"
                   });
                 } catch {
                   createNotification({
-                    text: "Could not copy the link. Your browser blocked clipboard access.",
+                    text: "无法复制链接。您的浏览器阻止了剪贴板访问。",
                     type: "error"
                   });
                 }
               }}
             >
               <Copy />
-              Copy Link
+              复制链接
             </DropdownMenuItem>
             <DropdownMenuItem
               variant="danger"
@@ -142,7 +142,7 @@ export const ShareSecretsRow = ({
               }
             >
               <Trash2 />
-              Delete
+              删除
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -13,7 +13,7 @@ export const CloudflarePagesSyncOptionsReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Variable Type</DetailLabel>
+      <DetailLabel>变量类型</DetailLabel>
       <DetailValue>{CLOUDFLARE_PAGES_VARIABLE_TYPE_LABELS[variableType]}</DetailValue>
     </Detail>
   );
@@ -27,11 +27,11 @@ export const CloudflarePagesSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{projectName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environment}</DetailValue>
       </Detail>
     </>

@@ -8,18 +8,18 @@ import { Button, CardContent, CardDescription, CardHeader, CardTitle } from "@ap
 export const EmailNotVerifiedPage = () => {
   return (
     <AuthPageLayout variant="focused">
-      <PageTitle title="Email Not Verified" />
+      <PageTitle title="邮箱未验证" />
       <link rel="icon" href="/infisical.ico" />
       <AuthPagePanel>
         <CardHeader className="mb-6 gap-2 text-center">
-          <CardTitle>Your email was not verified</CardTitle>
+          <CardTitle>您的邮箱尚未验证</CardTitle>
           <CardDescription>
-            Please try again. If the problem continues, contact support@infisical.com.
+            请重试。如果问题持续存在，请联系 support@infisical.com。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button asChild variant="project" size="lg" isFullWidth>
-            <Link to="/login">Back to Login</Link>
+            <Link to="/login">返回登录</Link>
           </Button>
         </CardContent>
       </AuthPagePanel>

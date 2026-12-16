@@ -12,11 +12,11 @@ export const RundeckSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{project}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{path}</DetailValue>
       </Detail>
     </>

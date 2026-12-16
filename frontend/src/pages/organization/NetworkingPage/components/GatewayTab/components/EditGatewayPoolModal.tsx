@@ -65,14 +65,14 @@ export const EditGatewayPoolModal = ({ isOpen, onToggle, pool }: Props) => {
     if (existingNames.includes(name.trim())) {
       createNotification({
         type: "error",
-        text: "A gateway pool with this name already exists."
+        text: "已存在同名网关池。"
       });
       return;
     }
 
     try {
       await updatePool.mutateAsync({ poolId: pool.id, name });
-      createNotification({ type: "success", text: "Pool updated" });
+      createNotification({ type: "success", text: "资源池已更新" });
       onToggle(false);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Failed to update pool";
@@ -84,11 +84,11 @@ export const EditGatewayPoolModal = ({ isOpen, onToggle, pool }: Props) => {
     <Dialog open={isOpen} onOpenChange={onToggle}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Gateway Pool</DialogTitle>
-          <DialogDescription>Update the name shown across your organization.</DialogDescription>
+          <DialogTitle>编辑网关池</DialogTitle>
+          <DialogDescription>更新在您的组织中显示的名称。</DialogDescription>
         </DialogHeader>
         <Field data-invalid={Boolean(errors.name)}>
-          <FieldLabel htmlFor="edit-gateway-pool-name">Name</FieldLabel>
+          <FieldLabel htmlFor="edit-gateway-pool-name">名称</FieldLabel>
           <Input
             id="edit-gateway-pool-name"
             value={name}
@@ -99,10 +99,10 @@ export const EditGatewayPoolModal = ({ isOpen, onToggle, pool }: Props) => {
         </Field>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onToggle(false)} type="button">
-            Cancel
+            取消
           </Button>
           <Button variant={scopeVariant} onClick={handleSubmit} isPending={updatePool.isPending}>
-            Save Changes
+            保存更改
           </Button>
         </DialogFooter>
       </DialogContent>

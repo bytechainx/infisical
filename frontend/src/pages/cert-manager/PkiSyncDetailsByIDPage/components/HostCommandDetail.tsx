@@ -40,14 +40,14 @@ export const HostCommandDetail = ({
             <TooltipTrigger asChild>
               <Badge asChild variant="neutral">
                 <button type="button" onClick={() => setIsOpen(true)}>
-                  Configured
+                  已配置
                 </button>
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right">{showCommandLabel}</TooltipContent>
           </Tooltip>
         ) : (
-          <span className="text-muted/50 italic">None</span>
+          <span className="text-muted/50 italic">无</span>
         )}
       </DetailValue>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>

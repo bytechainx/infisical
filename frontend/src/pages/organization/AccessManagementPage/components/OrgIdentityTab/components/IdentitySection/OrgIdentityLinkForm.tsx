@@ -69,7 +69,7 @@ export const OrgIdentityLinkForm = ({ onClose }: Props) => {
       roles: [{ role: role.slug, isTemporary: false }]
     });
     createNotification({
-      text: "Successfully linked identity",
+      text: "身份关联成功",
       type: "success"
     });
     navigate({
@@ -89,13 +89,13 @@ export const OrgIdentityLinkForm = ({ onClose }: Props) => {
           name="identity"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Machine Identity</FieldLabel>
+              <FieldLabel>机器身份</FieldLabel>
               <FieldContent>
                 <Combobox
                   value={value}
                   isClearable={false}
                   onValueChange={onChange}
-                  placeholder="Select machine identity..."
+                  placeholder="选择机器身份..."
                   searchAriaLabel="Search machine identities"
                   autoFocus
                   options={rootOrgIdentities}
@@ -114,14 +114,14 @@ export const OrgIdentityLinkForm = ({ onClose }: Props) => {
           name="role"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Role</FieldLabel>
+              <FieldLabel>角色</FieldLabel>
               <FieldContent>
                 <Combobox
                   value={value}
                   isClearable={false}
                   onValueChange={onChange}
                   options={roles}
-                  placeholder="Select role..."
+                  placeholder="选择角色..."
                   searchAriaLabel="Search roles"
                   getOptionValue={(option) => option.slug}
                   getOptionKeywords={(option) => [option.slug]}
@@ -137,10 +137,10 @@ export const OrgIdentityLinkForm = ({ onClose }: Props) => {
       </div>
       <SheetFooter className="justify-end border-t">
         <Button type="button" variant="outline" onClick={() => onClose()}>
-          Cancel
+          取消
         </Button>
         <Button type="submit" variant="sub-org" isPending={isSubmitting} isDisabled={isSubmitting}>
-          Assign to Sub-Organization
+          分配到子组织
         </Button>
       </SheetFooter>
     </form>

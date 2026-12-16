@@ -72,12 +72,12 @@ function AwsRegionField() {
       control={control}
       name="destinationConfig.region"
       render={({ field, fieldState: { error } }) => (
-        <SyncField label="Region" tooltip={STS_REGION_TIP} error={error?.message}>
+        <SyncField label="区域" tooltip={STS_REGION_TIP} error={error?.message}>
           <RegionCombobox
-            label="Region"
+            label="区域"
             value={field.value ?? ""}
             onValueChange={field.onChange}
-            placeholder="Select a region..."
+            placeholder="选择区域..."
             invalid={Boolean(error)}
           />
         </SyncField>
@@ -90,7 +90,7 @@ const MAX_MAPPED_PATHS = 8;
 
 const collisionBadge = ({ collision }: { collision?: boolean }) =>
   collision === undefined ? null : (
-    <Badge tone={collision ? "ok" : "bad"}>{collision ? "No collision" : "Collision"}</Badge>
+    <Badge tone={collision ? "ok" : "bad"}>{collision ? "无冲突" : "冲突"}</Badge>
   );
 
 function FolderMappingTable({
@@ -135,11 +135,11 @@ function FolderMappingTable({
       variant="framed"
       size="sm"
       flush
-      title={`How paths map to ${destinationName}`}
+      title={`路径如何映射到 ${destinationName}`}
       footerPlacement="frame"
     >
       <DataTable
-        label={`How Infisical folders map to ${destinationName} paths`}
+        label={`Infisical 文件夹如何映射到 ${destinationName} 路径`}
         rows={showAll ? rows : rows.slice(0, MAX_MAPPED_PATHS)}
         getRowId={(row) => row.source}
         rowLabel={(row) => row.source}
@@ -149,7 +149,7 @@ function FolderMappingTable({
         loadMore={
           overflow && !showAll
             ? {
-                label: `Show ${rows.length - MAX_MAPPED_PATHS} more`,
+                label: `再显示 ${rows.length - MAX_MAPPED_PATHS} 项`,
                 onClick: () => setShowAll(true)
               }
             : undefined
@@ -168,7 +168,7 @@ function FolderMappingTable({
           },
           {
             id: "arrow",
-            header: "Maps to",
+            header: "映射到",
             hideHeader: true,
             stack: "hidden",
             width: 32,
@@ -210,7 +210,7 @@ function PreserveFolderStructureField({
       {canPreserve && (
         <SwitchField
           name="syncOptions.preserveFolderStructure"
-          label="Preserve folder structure"
+          label="保留文件夹结构"
           description={description}
         />
       )}
@@ -227,8 +227,8 @@ function PreserveFolderStructureField({
           conflicts={conflicts}
           description={
             canPreserve
-              ? "With the folder structure flattened, each name can be used only once. Turn on Preserve folder structure to keep each secret at its own path, or rename or move one secret in each pair."
-              : "Many-to-one mapping writes every secret into one AWS secret, so each name can be used only once. Switch to one-to-one mapping and turn on Preserve folder structure, or rename or move one secret in each pair."
+              ? "扁平化文件夹结构后，每个名称只能使用一次。请开启“保留文件夹结构”以将每个密钥保留在各自路径下，或重命名、移动每对冲突密钥中的一个。"
+              : "多对一映射会将所有密钥写入同一个 AWS 密钥中，因此每个名称只能使用一次。请切换为一对一映射并开启“保留文件夹结构”，或者重命名或移动每对冲突密钥中的一个。"
           }
         />
       )}
@@ -245,19 +245,19 @@ function AwsParameterStoreDestination() {
       <AwsRegionField />
       <TextField
         name="destinationConfig.path"
-        label="Path"
+        label="路径"
         placeholder="Path..."
         tooltip={
           <>
-            Prepended to the key schema. For example, <code>/demo/path/</code> with{" "}
-            <code>{"INFISICAL_{{secretKey}}"}</code> gives{" "}
+            前置添加到密钥 Schema。例如， <code>/demo/path/</code> 与{" "}
+            <code>{"INFISICAL_{{secretKey}}"}</code> 授予{" "}
             <code>{"/demo/path/INFISICAL_{{secretKey}}"}</code>.
           </>
         }
       />
       <PreserveFolderStructureField
         destinationPrefix={path ?? ""}
-        description="Recreates the Infisical folder tree under the path, so keys with the same name in different folders don't collide."
+        description="在该路径下重建 Infisical 文件夹树，从而避免不同文件夹中的同名密钥发生冲突。"
       />
     </Stack>
   );
@@ -275,12 +275,12 @@ function AwsSecretsManagerDestination() {
         name="destinationConfig.mappingBehavior"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Mapping behavior"
+            label="映射行为"
             error={error?.message}
             tooltip={
               <Stack gap={8}>
-                <span>One-to-one: each secret becomes its own AWS secret.</span>
-                <span>Many-to-one: all secrets go into a single AWS secret.</span>
+                <span>一对一：每个密钥对应一个独立的 AWS 密钥。</span>
+                <span>多对一：所有密钥都将存入单个 AWS 密钥中。</span>
               </Stack>
             }
           >
@@ -292,10 +292,10 @@ function AwsSecretsManagerDestination() {
                 if (value === "many-to-one") setValue("syncOptions.preserveFolderStructure", false);
               }}
               options={[
-                { value: "one-to-one", label: "One-to-one" },
-                { value: "many-to-one", label: "Many-to-one" }
+                { value: "one-to-one", label: "一对一" },
+                { value: "many-to-one", label: "多对一" }
               ]}
-              placeholder="Select an option..."
+              placeholder="选择一个选项..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -304,27 +304,27 @@ function AwsSecretsManagerDestination() {
       {mappingBehavior === "many-to-one" && (
         <TextField
           name="destinationConfig.secretName"
-          label="AWS Secrets Manager secret name"
-          placeholder="Secret name..."
+          label="AWS Secrets Manager 密钥名称"
+          placeholder="密钥名称..."
         />
       )}
       <PreserveFolderStructureField
         canPreserve={mappingBehavior !== "many-to-one"}
-        description="Prefixes each secret's name with its folder, so keys with the same name in different folders don't collide. Secrets directly at the source path keep their name."
+        description="为每个密钥名称添加其文件夹前缀，从而避免不同文件夹中的同名密钥发生冲突。直接位于源路径下的密钥将保留其原名称。"
       />
     </Stack>
   );
 }
 
 const GITHUB_SCOPES = [
-  { value: "organization", label: "Organization" },
-  { value: "repository", label: "Repository" },
-  { value: "repository-environment", label: "Repository environment" }
+  { value: "organization", label: "组织" },
+  { value: "repository", label: "仓库" },
+  { value: "repository-environment", label: "仓库环境" }
 ];
 const GITHUB_VISIBILITY = [
-  { value: "all", label: "All repositories" },
-  { value: "private", label: "Private repositories" },
-  { value: "selected", label: "Selected repositories" }
+  { value: "all", label: "所有仓库" },
+  { value: "private", label: "私有仓库" },
+  { value: "selected", label: "已选仓库" }
 ];
 
 function GitHubDestination() {
@@ -366,12 +366,12 @@ function GitHubDestination() {
         control={control}
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Scope" error={error?.message}>
+          <SyncField label="范围" error={error?.message}>
             <Select
               value={field.value ?? ""}
               onValueChange={field.onChange}
               options={GITHUB_SCOPES}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -383,9 +383,9 @@ function GitHubDestination() {
             control={control}
             name="destinationConfig.org"
             render={({ field, fieldState: { error } }) => (
-              <SyncField label="Organization" error={error?.message}>
+              <SyncField label="组织" error={error?.message}>
                 <Combobox
-                  label="Organization"
+                  label="组织"
                   value={field.value ?? ""}
                   onValueChange={(value) => {
                     if (value === field.value) return;
@@ -396,7 +396,7 @@ function GitHubDestination() {
                     value: login,
                     label: login
                   }))}
-                  placeholder="Select an organization..."
+                  placeholder="选择组织..."
                   disabled={!connectionId}
                   invalid={Boolean(error)}
                 />
@@ -408,7 +408,7 @@ function GitHubDestination() {
             name="destinationConfig.visibility"
             defaultValue="all"
             render={({ field, fieldState: { error } }) => (
-              <SyncField label="Visibility" error={error?.message}>
+              <SyncField label="可见性" error={error?.message}>
                 <Select
                   value={field.value ?? ""}
                   onValueChange={(value) => {
@@ -416,7 +416,7 @@ function GitHubDestination() {
                     setValue("destinationConfig.selectedRepositoryIds", []);
                   }}
                   options={GITHUB_VISIBILITY}
-                  placeholder="Select visibility..."
+                  placeholder="选择可见性..."
                   invalid={Boolean(error)}
                 />
               </SyncField>
@@ -427,9 +427,9 @@ function GitHubDestination() {
               control={control}
               name="destinationConfig.selectedRepositoryIds"
               render={({ field, fieldState: { error } }) => (
-                <SyncField label="Selected repositories" error={error?.message}>
+                <SyncField label="已选仓库" error={error?.message}>
                   <Combobox
-                    label="Selected repositories"
+                    label="已选仓库"
                     multiple
                     value={((field.value as number[] | undefined) ?? []).map(String)}
                     onValueChange={(ids) => field.onChange(ids.map(Number))}
@@ -439,7 +439,7 @@ function GitHubDestination() {
                         value: String(entry.id),
                         label: `${entry.owner}/${entry.name}`
                       }))}
-                    placeholder="Select one or more repositories..."
+                    placeholder="选择一个或多个代码仓库..."
                     disabled={!org || !connectionId}
                     invalid={Boolean(error)}
                   />
@@ -454,9 +454,9 @@ function GitHubDestination() {
           control={control}
           name="destinationConfig.repo"
           render={({ field, fieldState: { error } }) => (
-            <SyncField label="Repository" error={error?.message}>
+            <SyncField label="仓库" error={error?.message}>
               <Combobox
-                label="Repository"
+                label="仓库"
                 value={String(repositories.find((entry) => entry.name === field.value)?.id ?? "")}
                 onValueChange={(id) => {
                   const entry = repositories.find((candidate) => String(candidate.id) === id);
@@ -468,7 +468,7 @@ function GitHubDestination() {
                   value: String(entry.id),
                   label: `${entry.owner}/${entry.name}`
                 }))}
-                placeholder="Select a repository..."
+                placeholder="选择仓库..."
                 disabled={!connectionId}
                 invalid={Boolean(error)}
               />
@@ -481,16 +481,16 @@ function GitHubDestination() {
           control={control}
           name="destinationConfig.env"
           render={({ field, fieldState: { error } }) => (
-            <SyncField label="Environment" error={error?.message}>
+            <SyncField label="环境" error={error?.message}>
               <Combobox
-                label="Environment"
+                label="环境"
                 value={field.value ?? ""}
                 onValueChange={field.onChange}
                 options={(repo ? environments : []).map((env) => ({
                   value: env.name,
                   label: env.name
                 }))}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 disabled={!connectionId || !repo}
                 invalid={Boolean(error)}
               />
@@ -542,12 +542,12 @@ function GcpDestination() {
         name="destinationConfig.projectId"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Project"
-            tooltip="Requires the Secret Manager, Cloud Resource Manager, and Service Usage APIs, and the right roles on the service account."
+            label="项目"
+            tooltip="需要启用 Secret Manager、Cloud Resource Manager 和 Service Usage API，并为服务账户配置相应角色。"
             error={error?.message}
           >
             <Combobox
-              label="Project"
+              label="项目"
               value={field.value ?? ""}
               onValueChange={(value) => {
                 resetLocations();
@@ -558,7 +558,7 @@ function GcpDestination() {
                 label: project.name,
                 meta: project.id
               }))}
-              placeholder="Select a GCP project..."
+              placeholder="选择 GCP 项目..."
               disabled={!connectionId}
               invalid={Boolean(error)}
             />
@@ -570,7 +570,7 @@ function GcpDestination() {
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Scope"
+            label="范围"
             error={error?.message}
             tooltip={
               <Stack gap={8}>
@@ -589,10 +589,10 @@ function GcpDestination() {
                 resetLocations();
               }}
               options={[
-                { value: "global", label: "Global" },
-                { value: "region", label: "Region" }
+                { value: "global", label: "全局" },
+                { value: "region", label: "区域" }
               ]}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               disabled={!projectId}
               invalid={Boolean(error)}
             />
@@ -604,13 +604,13 @@ function GcpDestination() {
           control={control}
           name="destinationConfig.locationId"
           render={({ field, fieldState: { error } }) => (
-            <SyncField label="Region" error={error?.message}>
+            <SyncField label="区域" error={error?.message}>
               <Combobox
-                label="Region"
+                label="区域"
                 value={field.value ?? ""}
                 onValueChange={field.onChange}
                 options={projectId ? locationOptions : []}
-                placeholder="Select a region..."
+                placeholder="选择区域..."
                 disabled={!projectId}
                 invalid={Boolean(error)}
               />
@@ -621,7 +621,7 @@ function GcpDestination() {
       {scope === "global" && (
         <Accordion type="single" collapsible value={openItem} onValueChange={setOpenItem}>
           <AccordionItem value="advanced">
-            <AccordionTrigger>Advanced</AccordionTrigger>
+            <AccordionTrigger>高级</AccordionTrigger>
             <AccordionContent>
               <Controller
                 control={control}
@@ -629,25 +629,24 @@ function GcpDestination() {
                 render={({ field, fieldState: { error } }) => (
                   <Stack gap={8}>
                     <SyncField
-                      label="Replica regions"
-                      tooltip="Leave empty to let GCP manage replication."
+                      label="副本区域"
+                      tooltip="留空以由 GCP 管理副本。"
                       error={error?.message}
                     >
                       <Combobox
-                        label="Replica regions"
+                        label="副本区域"
                         multiple
                         value={(field.value as string[] | undefined) ?? []}
                         onValueChange={field.onChange}
                         options={projectId ? locationOptions : []}
-                        placeholder="Automatic replication"
+                        placeholder="自动复制"
                         disabled={!projectId}
                         invalid={Boolean(error)}
                       />
                     </SyncField>
                     {Boolean(field.value?.length) && (
-                      <Alert tone="warn" title="Replica regions can't be changed after creation">
-                        GCP does not support changing them. You can still switch the scope to Region
-                        later.
+                      <Alert tone="warn" title="创建后无法更改副本区域">
+                        GCP 不支持修改这些配置。您之后仍可将作用域切换为 Region。
                       </Alert>
                     )}
                   </Stack>
@@ -668,21 +667,20 @@ function AzureKeyVaultDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.vaultBaseUrl", "")} />
       <TextField
         name="destinationConfig.vaultBaseUrl"
-        label="Vault base URL"
+        label="Vault 基础 URL"
         placeholder="https://example.vault.azure.net"
       />
-      <Alert tone="info" title="Key naming">
-        Underscores (_) in keys become hyphens (-) in Azure Key Vault. Imported secrets keep their
-        hyphens.
+      <Alert tone="info" title="密钥命名">
+        键中的下划线 (_) 在 Azure Key Vault 中会转换为连字符 (-)。导入的密钥将保留连字符。
       </Alert>
     </Stack>
   );
 }
 
 const VERCEL_ENVIRONMENTS = [
-  { value: "development", label: "Development" },
-  { value: "preview", label: "Preview" },
-  { value: "production", label: "Production" }
+  { value: "development", label: "开发" },
+  { value: "preview", label: "预览" },
+  { value: "production", label: "生产" }
 ];
 
 function VercelDestination() {
@@ -729,7 +727,7 @@ function VercelDestination() {
         control={control}
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Scope" error={error?.message}>
+          <SyncField label="范围" error={error?.message}>
             <Select
               value={field.value ?? ""}
               onValueChange={(next) => {
@@ -750,10 +748,10 @@ function VercelDestination() {
                 setValue("destinationConfig.sensitive", false);
               }}
               options={[
-                { value: "project", label: "Project" },
-                { value: "team", label: "Team" }
+                { value: "project", label: "项目" },
+                { value: "team", label: "团队" }
               ]}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               disabled={!connectionId}
               invalid={Boolean(error)}
             />
@@ -766,9 +764,9 @@ function VercelDestination() {
             control={control}
             name="destinationConfig.teamId"
             render={({ field, fieldState: { error } }) => (
-              <SyncField label="Team" error={error?.message}>
+              <SyncField label="团队" error={error?.message}>
                 <Combobox
-                  label="Team"
+                  label="团队"
                   value={field.value ?? ""}
                   onValueChange={(id) => {
                     field.onChange(id);
@@ -778,7 +776,7 @@ function VercelDestination() {
                     );
                   }}
                   options={teams.map((team) => ({ value: team.id, label: team.name }))}
-                  placeholder="Select a team..."
+                  placeholder="选择一个团队..."
                   invalid={Boolean(error)}
                 />
               </SyncField>
@@ -788,14 +786,14 @@ function VercelDestination() {
             control={control}
             name="destinationConfig.targetEnvironments"
             render={({ field, fieldState: { error } }) => (
-              <SyncField label="Target environments" error={error?.message}>
+              <SyncField label="目标环境" error={error?.message}>
                 <Combobox
-                  label="Target environments"
+                  label="目标环境"
                   multiple
                   value={(field.value as string[] | undefined) ?? []}
                   onValueChange={field.onChange}
                   options={VERCEL_ENVIRONMENTS}
-                  placeholder="Select target environments..."
+                  placeholder="选择目标环境..."
                   invalid={Boolean(error)}
                 />
               </SyncField>
@@ -805,14 +803,14 @@ function VercelDestination() {
             control={control}
             name="destinationConfig.targetProjects"
             render={({ field, fieldState: { error } }) => (
-              <SyncField label="Target projects" optional error={error?.message}>
+              <SyncField label="目标项目" optional error={error?.message}>
                 <Combobox
-                  label="Target projects"
+                  label="目标项目"
                   multiple
                   value={(field.value as string[] | undefined) ?? []}
                   onValueChange={field.onChange}
                   options={availableApps.map((entry) => ({ value: entry.id, label: entry.name }))}
-                  placeholder="Select target projects..."
+                  placeholder="选择目标项目..."
                   invalid={Boolean(error)}
                 />
               </SyncField>
@@ -820,7 +818,7 @@ function VercelDestination() {
           />
           <SwitchField
             name="destinationConfig.applyToAllCustomEnvironments"
-            label="Apply to all custom environments"
+            label="应用于所有自定义环境"
           />
         </>
       )}
@@ -831,17 +829,17 @@ function VercelDestination() {
             name="destinationConfig.app"
             render={({ field, fieldState: { error } }) => (
               <SyncField
-                label="Vercel project"
+                label="Vercel 项目"
                 error={error?.message}
                 tooltip={
                   <Stack gap={8}>
-                    <span>The connection&apos;s API token scope must include the project.</span>
-                    <span>Only 10 projects show by default. Search by name to find others.</span>
+                    <span>该连接的 API 令牌作用域必须包含该项目。</span>
+                    <span>默认仅显示 10 个项目。按名称搜索以查找其他项目。</span>
                   </Stack>
                 }
               >
                 <Combobox
-                  label="Vercel project"
+                  label="Vercel 项目"
                   value={field.value ?? ""}
                   onValueChange={(id) => {
                     const selected = availableApps.find((entry) => entry.id === id);
@@ -858,8 +856,8 @@ function VercelDestination() {
                     label: entry.name,
                     meta: entry.teamName
                   }))}
-                  emptyText="No projects found."
-                  placeholder="Search for a project..."
+                  emptyText="未找到项目。"
+                  placeholder="搜索项目..."
                   disabled={!connectionId}
                   invalid={Boolean(error)}
                 />
@@ -870,9 +868,9 @@ function VercelDestination() {
             control={control}
             name="destinationConfig.env"
             render={({ field, fieldState: { error } }) => (
-              <SyncField label="Vercel project environment" error={error?.message}>
+              <SyncField label="Vercel 项目环境" error={error?.message}>
                 <Combobox
-                  label="Vercel project environment"
+                  label="Vercel 项目环境"
                   value={field.value ?? ""}
                   onValueChange={(value) => {
                     field.onChange(value);
@@ -880,7 +878,7 @@ function VercelDestination() {
                     if (value === "development") setValue("destinationConfig.sensitive", false);
                   }}
                   options={environmentOptions}
-                  placeholder="Select an environment..."
+                  placeholder="选择环境..."
                   disabled={!connectionId || !app}
                   invalid={Boolean(error)}
                 />
@@ -892,9 +890,9 @@ function VercelDestination() {
               control={control}
               name="destinationConfig.branch"
               render={({ field, fieldState: { error } }) => (
-                <SyncField label="Vercel preview branch" optional error={error?.message}>
+                <SyncField label="Vercel 预览分支" optional error={error?.message}>
                   <Combobox
-                    label="Vercel preview branch"
+                    label="Vercel 预览分支"
                     value={field.value ?? ""}
                     onValueChange={field.onChange}
                     options={[
@@ -904,7 +902,7 @@ function VercelDestination() {
                       ])
                     ].map((branch) => ({ value: branch, label: branch }))}
                     onCreate={(branch) => field.onChange(branch)}
-                    placeholder="Select a branch..."
+                    placeholder="选择分支..."
                     disabled={!connectionId || !app}
                     invalid={Boolean(error)}
                   />
@@ -922,8 +920,8 @@ function VercelDestination() {
             <Switch
               ref={field.ref}
               layout="row"
-              label="Mark secrets as sensitive in Vercel"
-              description="Sensitive variables cannot be read back through the Vercel API."
+              label="在 Vercel 中将密钥标记为敏感"
+              description="无法通过 Vercel API 读回敏感变量。"
               checked={Boolean(field.value) && !isProjectDevTargeted}
               disabled={isProjectDevTargeted}
               onCheckedChange={(checked) => {
@@ -932,11 +930,11 @@ function VercelDestination() {
             />
             {error?.message && <FieldDescription>{error.message}</FieldDescription>}
             {(isProjectDevTargeted || (isTeamDevTargeted && Boolean(field.value))) && (
-              <Alert tone="warn" title="Sensitive not supported for Development">
-                Vercel does not allow sensitive variables in development environments.
+              <Alert tone="warn" title="开发环境不支持敏感设置">
+                Vercel 不允许在开发环境中使用敏感变量。
                 {isTeamDevTargeted &&
                   Boolean(field.value) &&
-                  " They apply only to your other selected environments."}
+                  "它们仅适用于您所选的其他环境。"}
               </Alert>
             )}
           </Stack>
@@ -952,8 +950,8 @@ function AwsTagsEditor() {
   return (
     <Stack gap={12}>
       <div className={styles.tagGrid}>
-        <span className={styles.tagHead}>Key</span>
-        <span className={styles.tagHead}>Value (optional)</span>
+        <span className={styles.tagHead}>密钥</span>
+        <span className={styles.tagHead}>值（可选）</span>
         <span />
         {tags.fields.map((entry, index) => (
           <div key={entry.id} className={styles.tagRow}>
@@ -963,7 +961,7 @@ function AwsTagsEditor() {
               render={({ field, fieldState: { error } }) => (
                 <Input
                   ref={field.ref}
-                  aria-label={`Tag ${index + 1} key`}
+                  aria-label={`标签 ${index + 1} 键`}
                   value={field.value ?? ""}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -978,7 +976,7 @@ function AwsTagsEditor() {
               render={({ field, fieldState: { error } }) => (
                 <Input
                   ref={field.ref}
-                  aria-label={`Tag ${index + 1} value`}
+                  aria-label={`标签 ${index + 1} 值`}
                   value={field.value ?? ""}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -993,7 +991,7 @@ function AwsTagsEditor() {
               size="icon-sm"
               icon="trash"
               iconOnly
-              aria-label={`Remove tag ${index + 1}`}
+              aria-label={`移除标签 ${index + 1}`}
               disabledReason={tags.fields.length <= 1 ? "Can't remove the last row" : undefined}
               onClick={() => tags.remove(index)}
             />
@@ -1008,7 +1006,7 @@ function AwsTagsEditor() {
           icon="plus"
           onClick={() => tags.append({ key: "", value: "" })}
         >
-          Add tag
+          添加标签
         </Button>
       </span>
     </Stack>
@@ -1035,7 +1033,7 @@ function AwsKmsKeyField({ destination }: { destination: SecretSync }) {
   ).map((key) => key.alias);
   const toOption = (alias: string) => ({
     value: alias,
-    label: alias === defaultAlias ? `${alias} (Default)` : alias
+    label: alias === defaultAlias ? `${alias}（默认）` : alias
   });
   return (
     <Controller
@@ -1043,17 +1041,17 @@ function AwsKmsKeyField({ destination }: { destination: SecretSync }) {
       name="syncOptions.keyId"
       render={({ field, fieldState: { error } }) => (
         <SyncField
-          label="KMS key"
+          label="KMS 密钥"
           description={
             <>
-              Custom keys require <code>kms:ListAliases</code>, <code>kms:DescribeKey</code>,{" "}
-              <code>kms:Encrypt</code>, and <code>kms:Decrypt</code> on the selected IAM role.
+              自定义密钥需要 <code>kms:ListAliases</code>, <code>kms:DescribeKey</code>,{" "}
+              <code>kms:Encrypt</code>，以及 <code>kms:Decrypt</code> 在所选 IAM 角色上。
             </>
           }
           error={error?.message}
         >
           <Combobox
-            label="KMS key"
+            label="KMS 密钥"
             value={field.value ?? ""}
             onValueChange={(value) => field.onChange(value || undefined)}
             options={
@@ -1074,8 +1072,8 @@ function AwsKmsKeyField({ destination }: { destination: SecretSync }) {
             createLabel={(query) => `Use "${query}"`}
             clearable
             clearLabel="Clear KMS key"
-            emptyText="No KMS keys found."
-            placeholder="Leave blank to use default KMS key"
+            emptyText="未找到 KMS 密钥。"
+            placeholder="留空以使用默认 KMS 密钥"
             disabled={!connectionId}
             invalid={Boolean(error)}
           />
@@ -1125,7 +1123,7 @@ function AwsAdvancedOptions({ destination }: { destination: SecretSync }) {
       <AccordionItem value="advanced">
         <AccordionTrigger>
           <span className={styles.accordionTitle}>
-            <span>Advanced options</span>
+            <span>高级选项</span>
             <span className={styles.accordionSummary}>{summary}</span>
           </span>
         </AccordionTrigger>
@@ -1135,15 +1133,15 @@ function AwsAdvancedOptions({ destination }: { destination: SecretSync }) {
             {showMetadataAsTags && (
               <SwitchField
                 name="syncOptions.syncSecretMetadataAsTags"
-                label="Sync secret metadata as resource tags"
-                description="Manually configured tags win when keys conflict."
+                label="将密钥元数据同步为资源标签"
+                description="键冲突时，手动配置的标签优先。"
               />
             )}
             <Stack gap={12}>
               <Switch
                 layout="row"
-                label="Configure resource tags"
-                description={`Applied to every synced ${isSecretsManager ? "secret" : "parameter"}, overwriting existing AWS resource tags.`}
+                label="配置资源标签"
+                description={`应用于每个已同步的 ${isSecretsManager ? "secret" : "parameter"}，并覆盖现有的 AWS 资源标签。`}
                 checked={hasTags}
                 onCheckedChange={(checked) =>
                   setValue("syncOptions.tags", checked ? [{ key: "", value: "" }] : undefined, {
@@ -1164,8 +1162,8 @@ function AzureKeyVaultOptions() {
   return (
     <SwitchField
       name="syncOptions.disableCertificateImport"
-      label="Disable certificate import"
-      description="Skips certificate objects that Azure Key Vault exposes through its secrets API."
+      label="禁用证书导入"
+      description="跳过 Azure Key Vault 通过其密钥 API 公开的证书对象。"
     />
   );
 }
@@ -1189,7 +1187,7 @@ function TagsReviewValue({ tags }: { tags: { key: string; value: string }[] }) {
         <button type="button" className={styles.hoverTrigger}>
           <Badge tone="soft">
             <Icon name="eye" />
-            {tags.length} tag{tags.length > 1 ? "s" : ""}
+            {tags.length} 标签{tags.length > 1 ? "s" : ""}
           </Badge>
         </button>
       </HoverCardTrigger>
@@ -1197,8 +1195,8 @@ function TagsReviewValue({ tags }: { tags: { key: string; value: string }[] }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Key</TableHead>
-              <TableHead>Value</TableHead>
+              <TableHead>密钥</TableHead>
+              <TableHead>值</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -1217,7 +1215,7 @@ function TagsReviewValue({ tags }: { tags: { key: string; value: string }[] }) {
 
 const awsOptionsReview = (options: FieldValues, tagsLabel: string): ReviewItems => {
   const tags = <TagsReviewValue tags={options.tags} />;
-  const enabled = <Badge tone="ok">Enabled</Badge>;
+  const enabled = <Badge tone="ok">已启用</Badge>;
   return [
     ...(options.keyId ? [["KMS key", options.keyId] as const] : []),
     ...(options.tags?.length ? [[tagsLabel, tags] as const] : []),

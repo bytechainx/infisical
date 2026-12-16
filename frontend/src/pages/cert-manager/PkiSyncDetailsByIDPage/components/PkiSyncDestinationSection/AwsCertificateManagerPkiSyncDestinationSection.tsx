@@ -13,8 +13,8 @@ export const AwsCertificateManagerPkiSyncDestinationSection = ({ pkiSync }: Prop
 
   return (
     <Detail>
-      <DetailLabel>AWS Region</DetailLabel>
-      <DetailValue>{region || "Not specified"}</DetailValue>
+      <DetailLabel>AWS 区域</DetailLabel>
+      <DetailValue>{region || "未指定"}</DetailValue>
     </Detail>
   );
 };

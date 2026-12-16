@@ -90,7 +90,7 @@ const SecretApprovalsPageContent = () => {
           onAddPolicyOpened={() => setOpenAddPolicy(null)}
         />
       ) : (
-        <PageLoader label="Loading policies" />
+        <PageLoader label="正在加载策略" />
       );
     return (
       <ChangeRequests
@@ -105,7 +105,7 @@ const SecretApprovalsPageContent = () => {
   return (
     <Stack gap={24}>
       <PageHeader
-        title="Approval workflows"
+        title="审批工作流"
         badges={
           tab === TabSection.ResourceApprovalRequests ? (
             <DocumentationLink
@@ -119,24 +119,24 @@ const SecretApprovalsPageContent = () => {
             />
           )
         }
-        description="Require review before secrets change in sensitive environments and folders."
+        description="在敏感环境和文件夹中变更密钥前需要审核。"
         tabs={
           <Tabs
-            label="Approval sections"
+            label="审批分区"
             value={tab}
             onValueChange={(next) => navigate({ search: approvalSearch(next, "") })}
             tabs={[
               {
                 value: TabSection.SecretApprovalRequests,
-                label: "Change requests",
+                label: "变更请求",
                 count: count?.open || undefined
               },
               {
                 value: TabSection.ResourceApprovalRequests,
-                label: "Access requests",
+                label: "访问请求",
                 count: accessCount?.pendingCount || undefined
               },
-              { value: TabSection.Policies, label: "Policies" }
+              { value: TabSection.Policies, label: "策略" }
             ]}
           />
         }
@@ -148,7 +148,7 @@ const SecretApprovalsPageContent = () => {
 
 export const SecretApprovalsPage = () => (
   <>
-    <PageTitle title="Secret approvals" />
+    <PageTitle title="密钥审批" />
     <SecretApprovalsPageContent />
   </>
 );

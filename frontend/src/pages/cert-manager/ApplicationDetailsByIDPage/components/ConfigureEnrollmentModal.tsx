@@ -183,7 +183,7 @@ const CopyableField = ({
         <InputGroupInput value={value} readOnly className="font-mono text-xs" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
-            aria-label={`copy ${label || "value"}`}
+            aria-label={`复制 ${label || "value"}`}
             onClick={async () => {
               if (!(await copyToClipboardOrNotify(value))) return;
               setCopied.on();
@@ -244,7 +244,7 @@ const ConfirmActionButton = ({
             <AlertDialogDescription>{description}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isActionPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isActionPending}>取消</AlertDialogCancel>
             <Button
               type="button"
               variant={confirmVariant}
@@ -285,9 +285,9 @@ const DisableEnrollmentButton = ({
   isPending: boolean;
 }) => (
   <ConfirmActionButton
-    label="Disable"
-    title={`Disable ${method === "Microsoft Autoenrollment" ? method : `${method} enrollment`} for this profile?`}
-    description={`Clients using ${method} against this profile via this application will stop being able to request certificates.${consequence ? ` ${consequence}` : ""}`}
+    label="禁用"
+    title={`为此配置文件禁用 ${method === "Microsoft Autoenrollment" ? method : `${method} enrollment`}？`}
+    description={`通过此应用针对此配置文件使用 ${method} 的客户端将无法再请求证书。${consequence ? ` ${consequence}` : ""}`}
     confirmLabel="Disable Enrollment"
     confirmVariant="danger"
     onConfirmed={onConfirmed}
@@ -373,13 +373,13 @@ const ApiPanel = ({
       renewBeforeDays: values.autoRenew ? (values.renewBeforeDays ?? undefined) : undefined
     });
     reset(values);
-    createNotification({ type: "success", text: "API enrollment saved" });
+    createNotification({ type: "success", text: "API 注册已保存" });
   });
 
   const onDisable = async () => {
     await clearMutation.mutateAsync({ applicationId, profileId });
 
-    createNotification({ type: "success", text: "API enrollment disabled" });
+    createNotification({ type: "success", text: "API 注册已禁用" });
   };
 
   const apiEndpointUrl =
@@ -393,38 +393,37 @@ const ApiPanel = ({
         disabled={isPending}
         className="min-h-0 thin-scrollbar flex-1 space-y-5 overflow-y-auto p-4"
       >
-        <SectionCard title="Endpoint">
+        <SectionCard title="端点">
           <CopyableField
-            label="API endpoint URL"
+            label="API 端点 URL"
             value={apiEndpointUrl}
             helper={
               <>
-                POST to this endpoint with <code className="font-mono">applicationId</code>,{" "}
-                <code className="font-mono">profileId</code>, and an{" "}
-                <code className="font-mono">attributes</code> object (commonName, ttl, etc.) in the
-                body to issue a certificate.{" "}
+                使用以下内容向此端点发送 POST 请求 <code className="font-mono">applicationId</code>,{" "}
+                <code className="font-mono">profileId</code>，以及一个{" "}
+                <code className="font-mono">attributes</code> 对象（commonName、ttl 等）以签发证书。{" "}
                 <a
                   href="https://infisical.com/docs/api-reference/endpoints/certificates/create-certificate"
                   target="_blank"
                   rel="noreferrer"
                   className="font-medium text-project"
                 >
-                  View API reference
+                  查看 API 参考
                 </a>
               </>
             }
           />
         </SectionCard>
-        <SectionCard title="Renewal">
+        <SectionCard title="续期">
           <Controller
             control={control}
             name="autoRenew"
             render={({ field }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label>Auto-renew</Label>
+                  <Label>自动续期</Label>
                   <FieldDescription>
-                    Automatically renew certificates issued via this profile before they expire.
+                    在通过此证书配置文件签发的证书到期前自动续期。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -446,7 +445,7 @@ const ApiPanel = ({
               }}
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel>Renew before (days)</FieldLabel>
+                  <FieldLabel>提前续期（天）</FieldLabel>
                   <FieldContent>
                     <Input
                       ref={field.ref}
@@ -461,10 +460,10 @@ const ApiPanel = ({
                     />
                   </FieldContent>
                   {error ? (
-                    <FieldError>{error.message ?? "Must be between 1 and 365"}</FieldError>
+                    <FieldError>{error.message ?? "必须在 1 到 365 之间"}</FieldError>
                   ) : null}
                   <FieldDescription>
-                    How many days before expiry to trigger renewal.
+                    在到期前多少天触发续期。
                   </FieldDescription>
                 </Field>
               )}
@@ -477,7 +476,7 @@ const ApiPanel = ({
           <DisableEnrollmentButton method="API" onConfirmed={onDisable} isPending={isPending} />
         )}
         <Button type="button" variant="ghost" onClick={onCancelPending} isDisabled={isPending}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -485,7 +484,7 @@ const ApiPanel = ({
           isPending={setMutation.isPending || isSubmitting}
           isDisabled={isPending}
         >
-          {enabled ? "Save" : "Enable"}
+          {enabled ? "保存" : "启用"}
         </Button>
       </SheetFooter>
     </form>
@@ -563,13 +562,13 @@ const EstPanel = ({
       disableBootstrapCaValidation: values.disableBootstrapCaValidation,
       caChain: values.caChain
     });
-    createNotification({ type: "success", text: "EST enrollment saved" });
+    createNotification({ type: "success", text: "已保存 EST 注册" });
   });
 
   const onDisable = async () => {
     await clearMutation.mutateAsync({ applicationId, profileId });
 
-    createNotification({ type: "success", text: "EST enrollment disabled" });
+    createNotification({ type: "success", text: "已禁用 EST 注册" });
   };
 
   return (
@@ -579,28 +578,28 @@ const EstPanel = ({
         className="min-h-0 thin-scrollbar flex-1 space-y-5 overflow-y-auto p-4"
       >
         {enabled && initial?.estEndpointUrl ? (
-          <SectionCard title="Endpoint">
+          <SectionCard title="端点">
             <CopyableField
-              label="EST endpoint base URL"
+              label="EST 端点基础 URL"
               value={initial.estEndpointUrl}
               helper={
                 <>
-                  Append <code className="font-mono">/simpleenroll</code>,{" "}
-                  <code className="font-mono">/simplereenroll</code>, or{" "}
-                  <code className="font-mono">/cacerts</code> depending on the operation.
+                  追加 <code className="font-mono">/simpleenroll</code>,{" "}
+                  <code className="font-mono">/simplereenroll</code>，或{" "}
+                  <code className="font-mono">/cacerts</code> 具体取决于操作。
                 </>
               }
             />
           </SectionCard>
         ) : null}
-        <SectionCard title="Authentication">
+        <SectionCard title="认证">
           <Controller
             control={control}
             name="passphrase"
             rules={{ required: !enabled, minLength: 8 }}
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>{enabled ? "New passphrase" : "Passphrase"}</FieldLabel>
+                <FieldLabel>{enabled ? "新密码短语" : "密码短语"}</FieldLabel>
                 <FieldContent>
                   <Input
                     type="password"
@@ -611,10 +610,10 @@ const EstPanel = ({
                 </FieldContent>
                 <FieldDescription>
                   {enabled
-                    ? "Leave blank to keep the current passphrase."
-                    : "Minimum 8 characters. EST clients authenticate with this passphrase."}
+                    ? "留空以保留当前密码短语。"
+                    : "至少 8 个字符。EST 客户端使用此密码短语进行身份验证。"}
                 </FieldDescription>
-                {error ? <FieldError>Minimum 8 characters</FieldError> : null}
+                {error ? <FieldError>至少 8 个字符</FieldError> : null}
               </Field>
             )}
           />
@@ -623,7 +622,7 @@ const EstPanel = ({
             name="caChain"
             render={({ field }) => (
               <Field>
-                <FieldLabel>CA chain (optional)</FieldLabel>
+                <FieldLabel>CA 证书链（可选）</FieldLabel>
                 <FieldContent>
                   <TextArea
                     {...field}
@@ -634,21 +633,21 @@ const EstPanel = ({
                     className="font-mono text-xs"
                   />
                 </FieldContent>
-                <FieldDescription>PEM-encoded chain returned by the EST endpoint.</FieldDescription>
+                <FieldDescription>EST 端点返回的 PEM 编码证书链。</FieldDescription>
               </Field>
             )}
           />
         </SectionCard>
-        <SectionCard title="Advanced options">
+        <SectionCard title="高级选项">
           <Controller
             control={control}
             name="disableBootstrapCaValidation"
             render={({ field }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label>Disable bootstrap CA validation</Label>
+                  <Label>禁用引导 CA 验证</Label>
                   <FieldDescription>
-                    Allow EST clients to skip server-certificate validation during enrollment.
+                    允许 EST 客户端在注册期间跳过服务器证书验证。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -667,7 +666,7 @@ const EstPanel = ({
           <DisableEnrollmentButton method="EST" onConfirmed={onDisable} isPending={isPending} />
         )}
         <Button type="button" variant="ghost" onClick={onCancelPending} isDisabled={isPending}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -675,7 +674,7 @@ const EstPanel = ({
           isPending={setMutation.isPending || isSubmitting}
           isDisabled={isPending}
         >
-          {enabled ? "Save" : "Enable"}
+          {enabled ? "保存" : "启用"}
         </Button>
       </SheetFooter>
     </form>
@@ -767,19 +766,19 @@ const AcmePanel = ({
     if (values.skipDnsOwnershipVerification && values.skipEabBinding) {
       createNotification({
         type: "error",
-        text: "Pick at most one of: skip DNS ownership verification, skip EAB binding."
+        text: "以下选项最多只能选择一项：跳过 DNS 所有权验证、跳过 EAB 绑定。"
       });
       return;
     }
     await setMutation.mutateAsync({ applicationId, profileId, ...values });
     reset(values);
-    createNotification({ type: "success", text: "ACME enrollment saved" });
+    createNotification({ type: "success", text: "ACME 注册已保存" });
   });
 
   const onDisable = async () => {
     await clearMutation.mutateAsync({ applicationId, profileId });
     setCredentials(null);
-    createNotification({ type: "success", text: "ACME enrollment disabled" });
+    createNotification({ type: "success", text: "ACME 注册已禁用" });
   };
 
   const onReveal = async () => {
@@ -795,7 +794,7 @@ const AcmePanel = ({
     await rotateMutation.mutateAsync({ applicationId, profileId });
     const data = await revealMutation.mutateAsync({ applicationId, profileId });
     setCredentials({ eabKid: data.eabKid, eabSecret: data.eabSecret });
-    createNotification({ type: "success", text: "ACME EAB secret rotated" });
+    createNotification({ type: "success", text: "ACME EAB 密钥已轮换" });
   };
 
   return (
@@ -805,9 +804,9 @@ const AcmePanel = ({
         className="min-h-0 thin-scrollbar flex-1 space-y-5 overflow-y-auto p-4"
       >
         {enabled && initial?.directoryUrl ? (
-          <SectionCard title="Endpoint">
+          <SectionCard title="端点">
             <CopyableField
-              label="ACME directory URL"
+              label="ACME 目录 URL"
               value={initial.directoryUrl}
               helper="Point your ACME client at this URL to register an account."
             />
@@ -815,7 +814,7 @@ const AcmePanel = ({
         ) : null}
         {enabled && (
           <SectionCard
-            title="EAB credentials"
+            title="EAB 凭据"
             actions={
               <>
                 <Button
@@ -825,7 +824,7 @@ const AcmePanel = ({
                   isPending={revealMutation.isPending}
                 >
                   {credentials ? <EyeOffIcon /> : <EyeIcon />}
-                  {credentials ? "Hide" : "Reveal"}
+                  {credentials ? "隐藏" : "显示"}
                 </Button>
                 <Button
                   variant="outline"
@@ -834,7 +833,7 @@ const AcmePanel = ({
                   isPending={rotateMutation.isPending}
                 >
                   <RotateCwIcon />
-                  Rotate
+                  轮换
                 </Button>
               </>
             }
@@ -843,28 +842,28 @@ const AcmePanel = ({
               <>
                 <CopyableField label="EAB KID" value={credentials.eabKid} />
                 <CopyableField
-                  label="EAB Secret"
+                  label="EAB 密钥"
                   value={credentials.eabSecret}
                   helper="External Account Binding key + secret used by ACME clients to register against this profile."
                 />
               </>
             ) : (
               <p className="text-xs text-accent">
-                EAB credentials are hidden by default. Reveal them to copy into your ACME client.
+                EAB 凭据默认处于隐藏状态。请显示凭据以复制到您的 ACME 客户端。
               </p>
             )}
           </SectionCard>
         )}
-        <SectionCard title="Advanced options">
+        <SectionCard title="高级选项">
           <Controller
             control={control}
             name="skipDnsOwnershipVerification"
             render={({ field }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label>Skip DNS ownership verification</Label>
+                  <Label>跳过 DNS 所有权验证</Label>
                   <FieldDescription>
-                    Skip DNS-01 / HTTP-01 challenge enforcement during enrollment.
+                    在注册期间跳过 DNS-01 / HTTP-01 质询校验。
                   </FieldDescription>
                 </FieldContent>
                 {skipEab ? (
@@ -885,7 +884,7 @@ const AcmePanel = ({
                       </span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      You can only enable one of these at a time. Disable “Skip EAB binding” first.
+                      一次只能启用其中一项。请先禁用“跳过 EAB 绑定”。
                     </TooltipContent>
                   </Tooltip>
                 ) : (
@@ -908,9 +907,9 @@ const AcmePanel = ({
             render={({ field }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label>Skip EAB binding</Label>
+                  <Label>跳过 EAB 绑定</Label>
                   <FieldDescription>
-                    Allow ACME accounts to register without providing an EAB key.
+                    允许 ACME 账户在未提供 EAB 密钥的情况下注册。
                   </FieldDescription>
                 </FieldContent>
                 {skipDns ? (
@@ -930,8 +929,7 @@ const AcmePanel = ({
                       </span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      You can only enable one of these at a time. Disable “Skip DNS ownership
-                      verification” first.
+                      一次只能启用其中一项。请先禁用“跳过 DNS 所有权验证”。
                     </TooltipContent>
                   </Tooltip>
                 ) : (
@@ -960,7 +958,7 @@ const AcmePanel = ({
           />
         )}
         <Button type="button" variant="ghost" onClick={onCancelPending} isDisabled={isPending}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -968,7 +966,7 @@ const AcmePanel = ({
           isPending={setMutation.isPending || isSubmitting}
           isDisabled={isPending}
         >
-          {enabled ? "Save" : "Enable"}
+          {enabled ? "保存" : "启用"}
         </Button>
       </SheetFooter>
     </form>
@@ -1117,12 +1115,12 @@ const ScepPanel = ({
       : { applicationId, profileId, ...values, signRaWithCa, validationConnectionId: undefined };
     await setMutation.mutateAsync(payload);
     reset({ ...values, challengePassword: "" });
-    createNotification({ type: "success", text: "SCEP enrollment saved" });
+    createNotification({ type: "success", text: "已保存 SCEP 注册" });
   });
 
   const onDisable = async () => {
     await clearMutation.mutateAsync({ applicationId, profileId });
-    createNotification({ type: "success", text: "SCEP enrollment disabled" });
+    createNotification({ type: "success", text: "已禁用 SCEP 注册" });
   };
 
   const raCertExpiresAtLabel = initial?.raCertExpiresAt
@@ -1140,15 +1138,15 @@ const ScepPanel = ({
         className="min-h-0 thin-scrollbar flex-1 space-y-5 overflow-y-auto p-4"
       >
         {enabled && initial ? (
-          <SectionCard title="Endpoint">
+          <SectionCard title="端点">
             <CopyableField
-              label="SCEP endpoint URL"
+              label="SCEP 端点 URL"
               value={initial.scepEndpointUrl}
               helper="Configure your MDM or SCEP client to point at this URL. For Windows devices, remove /pkiclient.exe from the end."
             />
             {initial.challengeType === ScepChallengeType.DYNAMIC && initial.challengeEndpointUrl ? (
               <CopyableField
-                label="Challenge endpoint URL"
+                label="质询端点 URL"
                 value={initial.challengeEndpointUrl}
                 helper="Authenticated POST endpoint to mint a one-time challenge (e.g. the JAMF SCEPChallenge webhook)."
               />
@@ -1157,7 +1155,7 @@ const ScepPanel = ({
         ) : null}
         {enabled && initial?.raCertificatePem ? (
           <SectionCard
-            title="RA certificate"
+            title="RA 证书"
             actions={
               <Button
                 variant="outline"
@@ -1171,7 +1169,7 @@ const ScepPanel = ({
                 }
               >
                 <FontAwesomeIcon icon={faDownload} />
-                Download PEM
+                下载 PEM
               </Button>
             }
           >
@@ -1182,28 +1180,28 @@ const ScepPanel = ({
               <div className="flex flex-col">
                 <span className="font-mono text-sm text-foreground">{profileSlug}-ra-cert.pem</span>
                 <span className="text-xs text-accent">
-                  Expires {raCertExpiresAtLabel ?? "Unknown"}
+                  到期 {raCertExpiresAtLabel ?? "未知"}
                 </span>
               </div>
             </div>
           </SectionCard>
         ) : null}
-        <SectionCard title="Challenge">
+        <SectionCard title="质询">
           <Controller
             control={control}
             name="challengeType"
             render={({ field }) => (
               <Field>
-                <FieldLabel>Challenge type</FieldLabel>
+                <FieldLabel>质询类型</FieldLabel>
                 <FieldContent>
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value={ScepChallengeType.STATIC}>Static password</SelectItem>
+                      <SelectItem value={ScepChallengeType.STATIC}>静态密码</SelectItem>
                       <SelectItem value={ScepChallengeType.DYNAMIC}>
-                        Dynamic (per-client)
+                        动态（按客户端）
                       </SelectItem>
                       <SelectItem value={ScepChallengeType.MICROSOFT_INTUNE}>
                         Microsoft Intune
@@ -1236,7 +1234,7 @@ const ScepPanel = ({
                 return (
                   <Field>
                     <FieldLabel htmlFor="scep-intune-connection">
-                      Microsoft Intune connection
+                      Microsoft Intune 连接
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -1252,36 +1250,33 @@ const ScepPanel = ({
                           onChange(newValue?.id ?? undefined);
                         }}
                         options={intuneConnections ?? []}
-                        placeholder="Select connection..."
+                        placeholder="选择连接..."
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
                         creation={connectionCreation}
                       />
                     </FieldContent>
                     <FieldDescription>
-                      Selecting the connection is all that is required. The transaction and
-                      certificate request arrive in the device request, and the expected subject and
-                      SAN are validated by Intune. See the{" "}
+                      只需选择连接即可。事务和证书请求会随设备请求一同到达，且预期的主题和 SAN 将由 Intune 验证。请参阅{" "}
                       <a
                         href={PkiDocsUrls.appConnections.microsoftIntune}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-project hover:text-project"
                       >
-                        setup guide
+                        配置指南
                       </a>{" "}
-                      for what to configure on the Intune side.
+                      以了解需要在 Intune 端配置的内容。
                     </FieldDescription>
                     {!isIntuneConnectionsLoading &&
                     !intuneConnections?.length &&
                     !canCreateConnection ? (
                       <FieldDescription className="text-warning">
-                        You do not have access to any Microsoft Intune Connections. Contact an admin
-                        to create one.
+                        您无权访问任何 Microsoft Intune 连接。请联系管理员创建一个。
                       </FieldDescription>
                     ) : null}
                     {error ? (
-                      <FieldError>A Microsoft Intune connection is required.</FieldError>
+                      <FieldError>需要 Microsoft Intune 连接。</FieldError>
                     ) : null}
                   </Field>
                 );
@@ -1296,7 +1291,7 @@ const ScepPanel = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel>
-                    {enabled ? "New challenge password" : "Challenge password"}
+                    {enabled ? "新质询密码" : "质询密码"}
                   </FieldLabel>
                   <FieldContent>
                     <Input
@@ -1308,10 +1303,10 @@ const ScepPanel = ({
                   </FieldContent>
                   <FieldDescription>
                     {enabled
-                      ? "Leave blank to keep the current challenge password."
-                      : "Shared password presented by every SCEP client during enrollment."}
+                      ? "留空以保留当前质询密码。"
+                      : "每个 SCEP 客户端在注册期间提供的共享密码。"}
                   </FieldDescription>
-                  {error ? <FieldError>Required</FieldError> : null}
+                  {error ? <FieldError>必填</FieldError> : null}
                 </Field>
               )}
             />
@@ -1323,7 +1318,7 @@ const ScepPanel = ({
                 name="dynamicChallengeExpiryMinutes"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>Challenge expiry (minutes)</FieldLabel>
+                    <FieldLabel>质询有效期（分钟）</FieldLabel>
                     <FieldContent>
                       <Input
                         ref={field.ref}
@@ -1343,7 +1338,7 @@ const ScepPanel = ({
                 name="dynamicChallengeMaxPending"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>Max pending challenges</FieldLabel>
+                    <FieldLabel>最大待处理质询数</FieldLabel>
                     <FieldContent>
                       <Input
                         ref={field.ref}
@@ -1361,19 +1356,16 @@ const ScepPanel = ({
             </div>
           )}
         </SectionCard>
-        <SectionCard title="Advanced options">
+        <SectionCard title="高级选项">
           <Controller
             control={control}
             name="signRaWithCa"
             render={({ field }) => (
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <FieldLabel>Sign RA certificate with the CA</FieldLabel>
+                  <FieldLabel>使用 CA 签发 RA 证书</FieldLabel>
                   <p className="text-xs text-accent">
-                    Issue the SCEP RA certificate from this profile&apos;s CA so clients can build a
-                    chain to a CA they already trust. Required by strict clients such as Apple and
-                    Microsoft Intune, which reject a self-signed RA. Only available for internal
-                    certificate authorities.
+                    从此配置文件的 CA 颁发 SCEP RA 证书，以便客户端能够构建到其已信任的 CA 的证书链。Apple 和 Microsoft Intune 等严格客户端需要此设置，因为它们会拒绝自签名 RA。仅适用于内部证书颁发机构。
                   </p>
                 </div>
                 {raCaSigningSupported && !isScepConfigured ? (
@@ -1397,8 +1389,8 @@ const ScepPanel = ({
                     </TooltipTrigger>
                     <TooltipContent>
                       {raCaSigningSupported
-                        ? "Cannot be changed once SCEP enrollment is set up. Disable SCEP enrollment and set it up again to change it."
-                        : `Not supported for ${caType} certificate authorities.`}
+                        ? "设置 SCEP 注册后无法更改。请先禁用 SCEP 注册再重新设置以进行修改。"
+                        : `不支持 ${caType} 证书颁发机构。`}
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -1411,9 +1403,9 @@ const ScepPanel = ({
             render={({ field }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label>Include CA cert in response</Label>
+                  <Label>在响应中包含 CA 证书</Label>
                   <FieldDescription>
-                    Return the issuing CA certificate inline alongside the issued cert.
+                    随签发的证书一并内联返回签发 CA 证书。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -1432,9 +1424,9 @@ const ScepPanel = ({
               render={({ field }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <Label>Allow cert-based renewal</Label>
+                    <Label>允许基于证书的续期</Label>
                     <FieldDescription>
-                      Let clients renew using their existing certificate as authentication.
+                      允许客户端使用现有证书作为身份验证进行续期。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -1454,7 +1446,7 @@ const ScepPanel = ({
           <DisableEnrollmentButton method="SCEP" onConfirmed={onDisable} isPending={isPending} />
         )}
         <Button type="button" variant="ghost" onClick={onCancelPending} isDisabled={isPending}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -1462,7 +1454,7 @@ const ScepPanel = ({
           isPending={setMutation.isPending || isSubmitting}
           isDisabled={isPending}
         >
-          {enabled ? "Save" : "Enable"}
+          {enabled ? "保存" : "启用"}
         </Button>
       </SheetFooter>
     </form>
@@ -1767,12 +1759,12 @@ const MicrosoftAutoenrollmentPanel = ({
     });
     reset({ ...values, keytabFile: null, reuseFrom: null });
     setIsReplacingKeytab(false);
-    createNotification({ type: "success", text: "Microsoft Autoenrollment saved" });
+    createNotification({ type: "success", text: "已保存 Microsoft 自动注册" });
   });
 
   const onDisable = async () => {
     await clearMutation.mutateAsync({ applicationId, profileId });
-    createNotification({ type: "success", text: "Microsoft Autoenrollment disabled" });
+    createNotification({ type: "success", text: "已禁用 Microsoft 自动注册" });
   };
 
   const ktpassServicePrincipalName = servicePrincipal?.servicePrincipalName;
@@ -1787,7 +1779,7 @@ const MicrosoftAutoenrollmentPanel = ({
     ktpassContent = (
       <Alert variant="danger">
         <TriangleAlertIcon />
-        <AlertTitle>Could not build the ktpass command</AlertTitle>
+        <AlertTitle>无法构建 ktpass 命令</AlertTitle>
         <AlertDescription>
           {(servicePrincipalError as AxiosError<{ message?: string }>)?.response?.data?.message ??
             servicePrincipalError.message}
@@ -1822,13 +1814,13 @@ const MicrosoftAutoenrollmentPanel = ({
   if (keytabRow) {
     keytabActions = (
       <Button variant="outline" size="xs" onClick={onReplaceKeytab}>
-        Replace
+        替换
       </Button>
     );
   } else if (initial && isReplacingKeytab) {
     keytabActions = (
       <Button variant="outline" size="xs" onClick={onKeepCurrentKeytab}>
-        Keep Current Keytab
+        保留当前 keytab
       </Button>
     );
   }
@@ -1840,17 +1832,17 @@ const MicrosoftAutoenrollmentPanel = ({
         className="min-h-0 thin-scrollbar min-w-0 flex-1 space-y-5 overflow-y-auto p-4"
       >
         {enabled && initial ? (
-          <SectionCard title="Endpoint">
+          <SectionCard title="端点">
             <CopyableField
-              label="Enrollment policy URL"
+              label="注册策略 URL"
               value={initial.policyUrl}
               helper="Add it in Group Policy under Certificate Enrollment Policy, with Windows integrated authentication."
             />
-            <CopyableField label="Policy ID" value={initial.policyId} />
+            <CopyableField label="策略 ID" value={initial.policyId} />
           </SectionCard>
         ) : null}
         {isKeytabUploadShown && !keytabFile && reuseCandidate ? (
-          <SectionCard title={`Reuse ${reuseCandidate.profileName}'s Keytab?`}>
+          <SectionCard title={`确定要复用 ${reuseCandidate.profileName} 的 keytab 吗？`}>
             <KeytabFileRow
               details={[
                 reuseCandidate.servicePrincipalName,
@@ -1861,23 +1853,22 @@ const MicrosoftAutoenrollmentPanel = ({
                 .join(" · ")}
               action={
                 <Button variant="outline" onClick={onUseReuseCandidate}>
-                  Use This Keytab
+                  使用此 keytab
                 </Button>
               }
             />
           </SectionCard>
         ) : null}
-        <SectionCard title="Kerberos Keytab" actions={keytabActions}>
+        <SectionCard title="Kerberos keytab" actions={keytabActions}>
           {keytabRow}
           {isSavedKeytabForOtherHost ? (
             <Alert variant="warning">
               <TriangleAlertIcon />
-              <AlertTitle>Keytab is for another host name</AlertTitle>
+              <AlertTitle>Keytab 适用于其他主机名</AlertTitle>
               <AlertDescription>
                 <p>
-                  Computers ask for{" "}
-                  <span className="font-mono">{servicePrincipal?.servicePrincipalName}</span>.
-                  Replace the keytab with one for that name.
+                  计算机请求{" "}
+                  <span className="font-mono">{servicePrincipal?.servicePrincipalName}</span>。请将 keytab 替换为对应名称的 keytab。
                 </p>
               </AlertDescription>
             </Alert>
@@ -1885,17 +1876,15 @@ const MicrosoftAutoenrollmentPanel = ({
           {isKeytabUploadShown ? (
             <>
               <p className="text-sm text-accent">
-                On a domain controller, turn on AES for the service account first. Without it,
-                tickets can be encrypted with RC4, which the keytab can&apos;t read.
+                请先在域控制器上为服务账户启用 AES。否则，票据可能会使用 RC4 加密，导致 keytab 无法读取。
               </p>
               <CodeBlock value="Set-ADUser <service-account> -KerberosEncryptionType AES128,AES256" />
               <p className="text-sm text-accent">
-                Then run this with your realm and service account, and upload the file it creates.
+                然后使用您的 Realm 和服务账户运行此命令，并上传其生成的文件。
               </p>
               {ktpassContent}
               <p className="text-xs text-warning">
-                Running <span className="font-mono">ktpass</span> again for an account breaks the
-                keytabs made earlier for it. Upload the new keytab to every profile that uses one.
+                运行中 <span className="font-mono">ktpass</span> 再次为账户执行此操作会使其先前生成的 keytab 失效。请将新的 keytab 上传到每个使用该 keytab 的配置文件中。
               </p>
               <Controller
                 control={control}
@@ -1904,8 +1893,8 @@ const MicrosoftAutoenrollmentPanel = ({
                   <Field ref={field.ref} tabIndex={-1} className="scroll-mb-20 outline-none">
                     <FileDropzone
                       accept=".keytab"
-                      title="Upload keytab"
-                      description="The .keytab file the command created"
+                      title="上传 keytab"
+                      description="该命令生成的 .keytab 文件"
                       files={field.value ? [field.value] : undefined}
                       onFilesSelect={(files) => {
                         if (files[0]) field.onChange(files[0]);
@@ -1927,7 +1916,7 @@ const MicrosoftAutoenrollmentPanel = ({
             render={({ field: { value, onChange, onBlur, name, ref }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="microsoft-autoenrollment-connection">
-                  LDAP connection
+                  LDAP 连接
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -1941,29 +1930,28 @@ const MicrosoftAutoenrollmentPanel = ({
                     isLoading={isLdapConnectionsLoading}
                     onValueChange={(newValue) => onChange(newValue?.id ?? null)}
                     options={ldapConnections ?? []}
-                    placeholder="Select an LDAP connection"
+                    placeholder="选择 LDAP 连接"
                     getOptionLabel={(option) => option.name}
                     getOptionValue={(option) => option.id}
                     creation={connectionCreation}
                   />
                 </FieldContent>
                 <FieldDescription>
-                  Needs an LDAP connection that uses the Active Directory provider. Looks up each
-                  computer&apos;s DNS name in the domain.
+                  需要使用 Active Directory 提供程序的 LDAP 连接。将在域中查找每台计算机的 DNS 名称。
                 </FieldDescription>
                 {error ? <FieldError>{error.message}</FieldError> : null}
               </Field>
             )}
           />
         </SectionCard>
-        <SectionCard title="Allowed Computers">
+        <SectionCard title="允许的计算机">
           <Controller
             control={control}
             name="allowedGroups"
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="microsoft-autoenrollment-groups">
-                  AD groups (optional)
+                  AD 用户组（可选）
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -1984,7 +1972,7 @@ const MicrosoftAutoenrollmentPanel = ({
                     onSearchChange={setGroupSearch}
                     isLoading={isGroupsFetching}
                     isError={Boolean(error)}
-                    placeholder="Search groups by name"
+                    placeholder="按名称搜索用户组"
                     listFooter={
                       groupSearchResult?.isTruncated
                         ? `Showing the first ${MAX_GROUP_RESULTS} groups. Type to narrow the search.`
@@ -2003,30 +1991,27 @@ const MicrosoftAutoenrollmentPanel = ({
                   />
                 </FieldContent>
                 <FieldDescription>
-                  Only computers in one of these groups can enroll. Leave empty to allow every
-                  computer in the domain.
+                  仅属于以下任一组中的计算机可以注册。留空则允许域内的所有计算机。
                 </FieldDescription>
                 {error ? <FieldError>{error.message}</FieldError> : null}
               </Field>
             )}
           />
         </SectionCard>
-        <SectionCard title="TLS Channel Binding">
+        <SectionCard title="TLS 通道绑定">
           <p className="text-sm text-accent">
-            Windows ties each sign-in to the HTTPS certificate the computer sees. Sign-ins tied to a
-            different certificate are refused, so a sign-in captured by another site can&apos;t be
-            used to get certificates here.
+            Windows 会将每次登录绑定到计算机所见的 HTTPS 证书。绑定到其他证书的登录将被拒绝，因此其他站点捕获的登录无法用于在此获取证书。
           </p>
           {!allowAnyChannelBinding &&
           channelBindingStatus === MicrosoftAutoenrollmentChannelBindingStatus.Unverifiable ? (
             <Alert variant="warning">
               <TriangleAlertIcon />
-              <AlertTitle>Channel bindings can&apos;t be checked</AlertTitle>
+              <AlertTitle>无法检查通道绑定</AlertTitle>
               <AlertDescription>
                 <p>
                   {isCloud
-                    ? "Infisical can't check TLS channel bindings right now, so requests are refused. Contact Infisical support."
-                    : `${initial?.channelBinding.reason} Requests are refused. If this can't be fixed, turn on Skip the channel binding check below.`}
+                    ? "Infisical 目前无法检查 TLS 通道绑定，因此请求已被拒绝。请联系 Infisical 支持团队。"
+                    : `${initial?.channelBinding.reason} 请求已被拒绝。如果无法解决此问题，请开启下方的“跳过通道绑定检查”。`}
                 </p>
               </AlertDescription>
             </Alert>
@@ -2038,14 +2023,13 @@ const MicrosoftAutoenrollmentPanel = ({
               <Field orientation="horizontal">
                 <FieldContent>
                   <Label htmlFor="microsoft-autoenrollment-allow-any-channel-binding">
-                    Skip the channel binding check
+                    跳过通道绑定检查
                   </Label>
                   <FieldDescription>
                     {isCloud
-                      ? "Turn on only if computers reach Infisical through a proxy that inspects HTTPS."
-                      : "Turn on only if computers reach Infisical through a proxy that inspects HTTPS, or this instance can't check bindings."}{" "}
-                    While it&apos;s on, a site that gets a computer to sign in to it can request
-                    certificates as that computer.
+                      ? "仅当计算机通过会检查 HTTPS 流量的代理访问 Infisical 时才开启此项。"
+                      : "仅当计算机通过会检查 HTTPS 流量的代理访问 Infisical 时才开启此项，否则此实例将无法校验绑定关系。"}{" "}
+                    开启时，引导计算机向其登录的站点可以该计算机的身份请求证书。
                   </FieldDescription>
                   {!isCloud &&
                   !allowAnyChannelBinding &&
@@ -2064,14 +2048,14 @@ const MicrosoftAutoenrollmentPanel = ({
             )}
           />
         </SectionCard>
-        <SectionCard title="Renewal">
+        <SectionCard title="续期">
           <Controller
             control={control}
             name="renewBeforeDays"
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="microsoft-autoenrollment-renew-before-days">
-                  Renew before (days)
+                  提前续期（天）
                 </FieldLabel>
                 <FieldContent>
                   <Input
@@ -2089,7 +2073,7 @@ const MicrosoftAutoenrollmentPanel = ({
                 </FieldContent>
                 {error ? <FieldError>{error.message}</FieldError> : null}
                 <FieldDescription>
-                  Days before expiry that Windows renews the certificate.
+                  Windows 在证书过期前续订证书的天数。
                   {getRenewalPeriodNote(initial)}
                 </FieldDescription>
               </Field>
@@ -2097,17 +2081,17 @@ const MicrosoftAutoenrollmentPanel = ({
           />
           {enabled && (
             <Field>
-              <FieldLabel>Re-enroll computers</FieldLabel>
+              <FieldLabel>重新注册计算机</FieldLabel>
               <FieldDescription>
                 {isDirty
-                  ? "Save or discard your changes before re-enrolling computers."
-                  : "Makes every computer that can still enroll request a new certificate the next time it fetches the enrollment policy."}
+                  ? "在重新注册计算机之前，请保存或放弃您的更改。"
+                  : "使每台仍可注册的计算机在下次获取注册策略时请求新证书。"}
               </FieldDescription>
               <div>
                 <ConfirmActionButton
-                  label="Re-enroll All Computers"
-                  title={`Re-enroll All Computers for ${initial?.templateName ?? ""}?`}
-                  description="Every computer that holds a certificate from this profile and can still enroll requests a new one the next time it fetches the enrollment policy, which can take up to 8 hours. If an approval policy covers the profile, each request waits for approval."
+                  label="重新注册所有计算机"
+                  title={`确定要为 ${initial?.templateName ?? ""} 重新注册所有计算机吗？`}
+                  description="每台持有此证书配置文件所签发证书且仍具备注册资格的计算机，将在下次获取注册策略时请求新证书，该过程最多可能需要 8 小时。如果该配置文件受审批策略管控，每次请求都将等待审批。"
                   confirmLabel="Re-enroll"
                   confirmVariant="project"
                   triggerSize="sm"
@@ -2121,7 +2105,7 @@ const MicrosoftAutoenrollmentPanel = ({
                     await reenrollMutation.mutateAsync({ applicationId, profileId });
                     createNotification({
                       type: "success",
-                      text: "Computers will request new certificates the next time they fetch the enrollment policy, within 8 hours."
+                      text: "计算机将在 8 小时内下次获取注册策略时请求新证书。"
                     });
                   }}
                 />
@@ -2140,7 +2124,7 @@ const MicrosoftAutoenrollmentPanel = ({
           />
         )}
         <Button type="button" variant="ghost" onClick={onCancelPending} isDisabled={isPending}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -2148,7 +2132,7 @@ const MicrosoftAutoenrollmentPanel = ({
           isPending={setMutation.isPending || isSubmitting}
           isDisabled={isPending}
         >
-          {enabled ? "Save" : "Enable"}
+          {enabled ? "保存" : "启用"}
         </Button>
       </SheetFooter>
     </form>
@@ -2179,19 +2163,19 @@ const MethodDescription = ({ method }: { method: EnrollmentMethod }) => {
 
   switch (method) {
     case "api":
-      return <>Issue certificates manually via the UI or programmatically through the {docLink}.</>;
+      return <>通过 UI 手动颁发证书，或通过以下方式以编程方式颁发 {docLink}.</>;
     case "est":
-      return <>Enroll enterprise devices and IoT using the {docLink} protocol.</>;
+      return <>注册企业设备和 IoT，使用 {docLink} 协议。</>;
     case "acme":
-      return <>Automate certificate lifecycle with {docLink} clients like Certbot or Caddy.</>;
+      return <>通过以下方式自动化证书生命周期： {docLink} 如 Certbot 或 Caddy 等客户端。</>;
     case "scep":
       return (
         <>
-          Provision device certificates through MDM platforms like Jamf or Intune using {docLink}.
+          通过 Jamf 或 Intune 等 MDM 平台预配设备证书，使用 {docLink}.
         </>
       );
     case "microsoft-autoenrollment":
-      return <>Enroll domain-joined Windows computers through Group Policy with {docLink}.</>;
+      return <>通过组策略注册已加入域的 Windows 计算机，使用 {docLink}.</>;
     default:
       return null;
   }
@@ -2344,16 +2328,16 @@ export const ConfigureEnrollmentModal = ({
     >
       <SheetContent size="form" isPending={isPending}>
         <SheetHeader>
-          <SheetTitle>Configure Enrollment Methods for {profile?.profileSlug}</SheetTitle>
+          <SheetTitle>配置以下对象的注册方式： {profile?.profileSlug}</SheetTitle>
           <SheetDescription>
-            Enable an enrollment method to allow clients to request certificates using this profile.{" "}
+            启用一种注册方式，以允许客户端使用此配置文件请求证书。{" "}
             <a
               href={PkiDocsUrls.applications.enrollment.overview}
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-foreground"
             >
-              Learn more
+              了解更多
             </a>
           </SheetDescription>
         </SheetHeader>
@@ -2363,8 +2347,8 @@ export const ConfigureEnrollmentModal = ({
             {isLoadFailed ? (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>Couldn&apos;t load enrollment methods</EmptyTitle>
-                  <EmptyDescription>Close this sheet and try again.</EmptyDescription>
+                  <EmptyTitle>无法加载注册方法</EmptyTitle>
+                  <EmptyDescription>关闭此面板并重试。</EmptyDescription>
                 </EmptyHeader>
               </Empty>
             ) : (
@@ -2387,7 +2371,7 @@ export const ConfigureEnrollmentModal = ({
                       <TabsTrigger key={m} value={m} disabled={isPending}>
                         {enrollmentTypeToNameMap[m]}
                         {isUnsaved(m) && (
-                          <span className="ml-1.5 text-xs text-muted">(unsaved)</span>
+                          <span className="ml-1.5 text-xs text-muted">（未保存）</span>
                         )}
                       </TabsTrigger>
                     ))}
@@ -2401,7 +2385,7 @@ export const ConfigureEnrollmentModal = ({
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm" className="mb-2" isDisabled={isPending}>
                       <Plus className="size-4" />
-                      Add enrollment method
+                      添加注册方式
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -2419,7 +2403,7 @@ export const ConfigureEnrollmentModal = ({
                           <div className="flex flex-col">
                             <span className="flex items-center gap-2 font-medium">
                               {enrollmentTypeToNameMap[m]}
-                              {isLocked && <Badge variant="info">Enterprise</Badge>}
+                              {isLocked && <Badge variant="info">企业版</Badge>}
                             </span>
                             <span className="text-xs text-accent">
                               <MethodDescription method={m} />
@@ -2446,10 +2430,9 @@ export const ConfigureEnrollmentModal = ({
               <div className="min-h-0 thin-scrollbar flex-1 overflow-y-auto p-4">
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No enrollment methods configured</EmptyTitle>
+                    <EmptyTitle>未配置注册方法</EmptyTitle>
                     <EmptyDescription>
-                      <span className="font-medium">Add enrollment method</span> above to let
-                      clients request certificates from this profile.
+                      <span className="font-medium">添加注册方式</span> 以上选项，以允许客户端从此配置文件请求证书。
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -2571,7 +2554,7 @@ export const ConfigureEnrollmentModal = ({
         {(!profile || isLoading || visibleMethods.length === 0) && (
           <SheetFooter className="justify-end border-t">
             <Button type="button" variant="ghost" onClick={handleDismiss} isDisabled={isPending}>
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         )}
@@ -2579,11 +2562,11 @@ export const ConfigureEnrollmentModal = ({
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Enrollment Changes?"
+          title="确定要放弃注册更改吗？"
           description={
             discardMethod.current
-              ? `Unsaved ${enrollmentTypeToNameMap[discardMethod.current]} enrollment settings will be lost.`
-              : "All unsaved enrollment settings and newly added methods will be lost."
+              ? `未保存的 ${enrollmentTypeToNameMap[discardMethod.current]} 注册设置将会丢失。`
+              : "所有未保存的注册设置和新增方式都将丢失。"
           }
         />
       </SheetContent>

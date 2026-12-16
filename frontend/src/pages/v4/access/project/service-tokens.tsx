@@ -85,13 +85,13 @@ export const ServiceTokensTab = () => {
   const columns: DataTableColumn<ServiceToken>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       render: (token) => <span>{token.name}</span>
     },
     {
       id: "scopes",
-      header: "Environment / Secret path",
+      header: "环境 / 密钥路径",
       render: (token) => (
         <span className={styles.scopes}>
           {token.scopes.map(({ environment, secretPath }) => (
@@ -106,7 +106,7 @@ export const ServiceTokensTab = () => {
     },
     {
       id: "expiration",
-      header: "Valid until",
+      header: "有效期至",
       sortable: true,
       render: (token) =>
         token.expiresAt ? <span>{formatDateTime(token.expiresAt)}</span> : <NoExpiry />
@@ -121,7 +121,7 @@ export const ServiceTokensTab = () => {
         onSelect={() => setDeleting(token)}
       >
         <Icon name="trash" />
-        Delete token
+        删除令牌
       </DropdownMenuItem>
     )
   };
@@ -141,7 +141,7 @@ export const ServiceTokensTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Service token filters"
+        label="服务令牌筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -149,8 +149,8 @@ export const ServiceTokensTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search service tokens by name, environment or secret path..."
-            placeholder="Search service tokens by name, environment or secret path..."
+            aria-label="按名称、环境或密钥路径搜索服务令牌..."
+            placeholder="按名称、环境或密钥路径搜索服务令牌..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -163,12 +163,12 @@ export const ServiceTokensTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setCreating(true)}
           >
-            Create token
+            创建令牌
           </Button>
         }
       />
       <DataTable
-        label="Service tokens"
+        label="服务令牌"
         rows={list.pageRows}
         columns={columns}
         rowActions={rowActions}
@@ -182,7 +182,7 @@ export const ServiceTokensTab = () => {
           list.search.trim() ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="key" title="No service tokens found" />
+            <EmptyState size="sm" icon="key" title="未找到服务令牌" />
           )
         }
         pagination={tokens.isPending ? undefined : list.pagination}
@@ -192,17 +192,17 @@ export const ServiceTokensTab = () => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${deleting?.name.trim() || "token"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${deleting?.name.trim() || "token"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently revokes the service token and cannot be undone.
+              这将永久吊销该服务令牌，且无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={remove}>
-              Delete token
+              删除令牌
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

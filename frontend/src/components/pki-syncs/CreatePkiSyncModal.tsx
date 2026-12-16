@@ -77,7 +77,7 @@ export const CreatePkiSyncModal = ({
                     className="mb-1 flex w-fit cursor-pointer items-center gap-1 text-xs text-muted transition-colors hover:text-foreground hover:underline"
                   >
                     <ArrowLeftIcon className="size-3" />
-                    Select Another Service
+                    选择其他服务
                   </button>
                 )}
                 <SheetTitle>
@@ -86,9 +86,9 @@ export const CreatePkiSyncModal = ({
               </>
             ) : (
               <>
-                <SheetTitle>Add Sync</SheetTitle>
+                <SheetTitle>添加同步</SheetTitle>
                 <SheetDescription>
-                  Select a third-party service to sync certificates to.
+                  选择要将证书同步到的第三方服务。
                 </SheetDescription>
               </>
             )}
@@ -115,15 +115,15 @@ export const CreatePkiSyncModal = ({
             <AlertDialogMedia>
               <AlertTriangleIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Discard sync setup?</AlertDialogTitle>
+            <AlertDialogTitle>放弃同步设置？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your progress configuring this sync will be lost.
+              配置此同步的进度将会丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={closeSheet}>
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

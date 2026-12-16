@@ -56,12 +56,12 @@ import { useV4Adapter } from "../../data/adapters";
 import type { PamAccessAdapter } from "../../data/pam-access/contract";
 
 const DURATION_OPTIONS = [
-  { value: "15m", label: "15 minutes" },
-  { value: "1h", label: "1 hour" },
-  { value: "4h", label: "4 hours" },
-  { value: "1d", label: "1 day" },
-  { value: "3d", label: "3 days" },
-  { value: "7d", label: "1 week" }
+  { value: "15m", label: "15 分钟" },
+  { value: "1h", label: "1 小时" },
+  { value: "4h", label: "4 小时" },
+  { value: "1d", label: "1 天" },
+  { value: "3d", label: "3 天" },
+  { value: "7d", label: "1 周" }
 ];
 
 const BREAK_GLASS_MIN = 10;
@@ -84,7 +84,7 @@ const toInputValues = (
 
 const detailValue = (field: TPamFieldDescriptor, value: unknown) => {
   if (typeof value === "boolean") return value ? "Enabled" : "Disabled";
-  if (field.widget === PamFieldWidget.Textarea) return <Badge tone="ok">Configured</Badge>;
+  if (field.widget === PamFieldWidget.Textarea) return <Badge tone="ok">已配置</Badge>;
   return <MiddleTruncate text={String(value)} mono />;
 };
 
@@ -112,11 +112,11 @@ const useAccountDetails = (account: AccountIdentity | null, meta?: TPamAccountTy
 const AccessTypeBadge = ({ accessType }: { accessType: PamAccessType }) =>
   accessType === PamAccessType.Credential ? (
     <Badge tone="warn" icon="key">
-      Credentials
+      凭据
     </Badge>
   ) : (
     <Badge tone="outline" icon="rocket">
-      Session
+      会话
     </Badge>
   );
 
@@ -132,7 +132,7 @@ export const AccessSheetTitle = ({
   <Inline gap={8} align="center">
     <Inline gap={8} align="center" wrap={false}>
       {meta && <ProviderIcon icon={meta.icon} alt={meta.name} size="sm" />}
-      <span style={{ overflowWrap: "anywhere" }}>{account?.name ?? "Account"}</span>
+      <span style={{ overflowWrap: "anywhere" }}>{account?.name ?? "账户"}</span>
     </Inline>
     {meta && <Badge tone="outline">{meta.name}</Badge>}
     {accessType && <AccessTypeBadge accessType={accessType} />}
@@ -166,16 +166,16 @@ const ApprovalWorkflow = ({
   if (!steps.length) return null;
   return (
     <Stack gap={8}>
-      <Text>{`Approval workflow, ${steps.length} ${steps.length > 1 ? "steps" : "step"}`}</Text>
+      <Text>{`审批工作流，${steps.length} ${steps.length > 1 ? "steps" : "step"}`}</Text>
       {steps.map((step, index) => (
         <Card
           key={step.approvers.map(({ type, name }) => `${type}:${name}`).join(",")}
           size="sm"
-          title={`Step ${index + 1}`}
+          title={`步骤 ${index + 1}`}
           badges={
             waiting ? (
               <StatusText tone="warn" icon="clock">
-                Awaiting
+                等待中
               </StatusText>
             ) : undefined
           }
@@ -183,8 +183,8 @@ const ApprovalWorkflow = ({
           <Stack gap={8}>
             <Meta mono={false}>
               {step.requiredApprovals <= 1
-                ? "Any one approves"
-                : `${step.requiredApprovals} approvals required`}
+                ? "任意一人批准"
+                : `需要 ${step.requiredApprovals} 个审批`}
             </Meta>
             <Inline gap={8}>
               {step.approvers.map((approver) => (
@@ -241,8 +241,8 @@ const announceSubmission = (
     toast({
       title: submitted,
       description: firstFailure
-        ? `It wasn't auto-approved: ${firstFailure}`
-        : "It wasn't auto-approved"
+        ? `未自动批准：${firstFailure}`
+        : "未获得自动审批"
     });
   else saved(submitted);
 };
@@ -269,15 +269,15 @@ const PendingRequest = ({
       tone="warn"
       title={
         isCredential
-          ? "Your credential request is awaiting approval"
-          : "Your access request is awaiting approval"
+          ? "您的凭据请求正在等待审批"
+          : "您的访问请求正在等待审批"
       }
     />
     <ApprovalWorkflow steps={steps} waiting />
     {canBreakGlass && (
       <Card
-        title="Break glass"
-        description="Grant yourself access now without waiting for an approver. The approvers above are notified and your reason is recorded in the audit log."
+        title="紧急访问"
+        description="立即为自己授予访问权限，无需等待审批人。系统将通知上述审批人，并将您的原因记录在审计日志中。"
         footer={
           <Inline justify="end">
             <Button
@@ -290,16 +290,16 @@ const PendingRequest = ({
               }
               onClick={onBreakGlass}
             >
-              Break glass
+              紧急访问
             </Button>
           </Inline>
         }
       >
-        <Field label="Reason" description={`At least ${BREAK_GLASS_MIN} characters.`} wide>
+        <Field label="原因" description={`至少 ${BREAK_GLASS_MIN} 个字符。`} wide>
           <Textarea
             rows={3}
             value={bypassReason}
-            placeholder="Why can this not wait for an approver?"
+            placeholder="为什么无法等待审批人审批？"
             onChange={(event) => onBypassReasonChange(event.target.value)}
           />
         </Field>
@@ -310,15 +310,12 @@ const PendingRequest = ({
 
 const AccessTypeNotice = ({ isCredential }: { isCredential: boolean }) =>
   isCredential ? (
-    <Alert tone="warn" title="You are requesting the stored credential">
-      Once approved you can read this account&apos;s password or key directly. That happens outside
-      a session, so nothing is recorded, and a credential you copy stays valid until the account is
-      rotated.
+    <Alert tone="warn" title="您正在请求已存储的凭据">
+      批准后，您可以直接读取此账户的密码或密钥。该操作在会话之外进行，因此不会被录制，且您复制的凭据在账户轮换前将一直有效。
     </Alert>
   ) : (
-    <Alert tone="info" title="You are requesting session access">
-      Once approved you can launch sessions on this account. The credential is injected for you and
-      never shown, and the session is recorded.
+    <Alert tone="info" title="您正在请求会话访问权限">
+      批准后，您可以在此账户上发起会话。凭据将自动为您注入且永不显示，整个会话也会被录制。
     </Alert>
   );
 
@@ -337,10 +334,10 @@ const AutoApprovalInputFields = ({
     return (
       <Field
         key={key}
-        label={ambiguous ? `${input.label} from ${input.connectionName}` : input.label}
+        label={ambiguous ? `来自 ${input.connectionName} 的 ${input.label}` : input.label}
         optional
         wide
-        description="Requests are approved instantly when the linked record passes this folder's auto-approval rules."
+        description="当关联记录通过此文件夹的自动审批规则时，请求将立即获得批准。"
       >
         <Input
           maxLength={2048}
@@ -498,7 +495,7 @@ const PendingRequestSheet = ({
         <SheetAside
           mainLabel="Request"
           media={meta && <ProviderLogo icon={meta.icon} alt={meta.name} />}
-          title={account?.name ?? "Account"}
+          title={account?.name ?? "账户"}
           description={account?.folderName || undefined}
           badges={
             <>
@@ -530,7 +527,7 @@ const PendingRequestSheet = ({
           <SheetFooter>
             <Inline gap={8} justify="end">
               <Button variant="destructive" loading={pending} onClick={runCancel}>
-                Cancel request
+                取消请求
               </Button>
             </Inline>
           </SheetFooter>
@@ -562,14 +559,14 @@ const RequestFields = ({
   <>
     <AccessTypeNotice isCredential={isCredential} />
     <Field
-      label="Reason"
+      label="原因"
       name="reason"
       wide
       optional={!requireReason && !breakGlassOnSubmit}
       description={
         breakGlassOnSubmit
-          ? "Sent to the approvers you skip and recorded in audit logs."
-          : "Visible to approvers and recorded in audit logs."
+          ? "将发送给您跳过的审批人，并记录在审计日志中。"
+          : "对审批人可见，并记录在审计日志中。"
       }
     >
       <Textarea
@@ -577,31 +574,30 @@ const RequestFields = ({
         maxLength={500}
         value={draft.reason}
         placeholder={
-          isCredential ? "Why do you need this account's credentials?" : "What are you working on?"
+          isCredential ? "您为什么需要此账户的凭据？" : "您正在开展什么工作？"
         }
         onChange={(event) => onChange({ reason: event.target.value })}
       />
     </Field>
     <Field
-      label={isCredential ? "How long you need it" : "Requested duration"}
+      label={isCredential ? "您需要使用的时长" : "请求的持续时间"}
       wide
       description={
         isCredential
-          ? "How long you can reveal the credential for."
-          : "How long you can launch sessions for once approved."
+          ? "您可以显示凭据的时长。"
+          : "获批后可启动会话的有效时长。"
       }
     >
       <Select
-        label="Duration"
+        label="时长"
         value={draft.duration}
         options={DURATION_OPTIONS}
         onValueChange={(duration) => onChange({ duration })}
       />
     </Field>
     {!breakGlassOnSubmit && approvers?.autoApprovalOnly && (
-      <Alert tone="warn" title="No one will review this request">
-        This folder has no approvers. Your request is approved only if it passes an auto-approval
-        rule when you submit it. Otherwise it&apos;s rejected immediately.
+      <Alert tone="warn" title="将无人审核此请求">
+        此文件夹没有审批人。仅当您的请求在提交时通过自动审批规则才会被批准，否则将被立即拒绝。
       </Alert>
     )}
     {!breakGlassOnSubmit && (
@@ -615,11 +611,11 @@ const RequestFields = ({
     {canBreakGlass && (
       <Switch
         layout="row"
-        label="Break glass"
+        label="紧急访问"
         description={
           isBreakGlassOnly
-            ? "Required here. The folder has no approvers and auto-approval is off for this account. Every use is audited."
-            : "Grant now, skipping the approvers. Every use is audited."
+            ? "此处为必填项。该文件夹没有审批人，且此账户已关闭自动审批。每次使用均会记录审计。"
+            : "立即授予，跳过审批人。每次使用均会被审计。"
         }
         checked={breakGlassOnSubmit}
         disabledReason={isBreakGlassOnly ? "Break glass is the only way in here" : undefined}
@@ -696,7 +692,7 @@ const NewRequestSheet = ({
         onComplete={submit}
         steps={[
           {
-            title: "Request",
+            title: "请求",
             completeVariant: breakGlassOnSubmit ? "destructive" : "accent",
             completeIcon: breakGlassOnSubmit ? undefined : "send",
             disabledReason: context.loaded ? undefined : "Loading approvers",
@@ -725,7 +721,7 @@ const NewRequestSheet = ({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="The request you started will be lost."
+        description="您正在创建的请求将会丢失。"
       />
     </>
   );
@@ -839,7 +835,7 @@ const CredentialValue = ({
               size="icon-xs"
               iconOnly
               icon="copy"
-              aria-label={`Copy ${label}`}
+              aria-label={`复制 ${label}`}
               onClick={async () => {
                 if (await copyText(value)) saved(`${label} copied to clipboard`);
               }}
@@ -930,28 +926,28 @@ export const CredentialsDialog = ({
     <Dialog open={Boolean(account)} onOpenChange={(next) => !next && close()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Account credentials</DialogTitle>
+          <DialogTitle>账户凭据</DialogTitle>
           <DialogDescription>
             {credentials
-              ? `Stored credentials for ${account?.name ?? "this account"}. Copying one takes it outside Infisical, where no session recording applies.`
-              : `Every reveal of ${account?.name ?? "this account"}'s credentials is recorded in the audit log.`}
+              ? `已存储 ${account?.name ?? "this account"} 的凭据。复制凭据会将其带出 Infisical，后续操作将不受会话录制保护。`
+              : `每次查看 ${account?.name ?? "this account"} 的凭据都会记录在审计日志中。`}
           </DialogDescription>
         </DialogHeader>
         <Stack gap={16}>
           {mfaError && (
-            <Alert tone="bad" title="MFA verification incomplete">
+            <Alert tone="bad" title="MFA 验证未完成">
               {mfaError}
             </Alert>
           )}
           {verifying && (
-            <Alert tone="info" title="Waiting for MFA verification">
-              Complete the verification in the popup window and leave this dialog open.
+            <Alert tone="info" title="等待 MFA 验证">
+              在弹出窗口中完成验证，并保持此对话框处于打开状态。
             </Alert>
           )}
           {credentials ? (
             <>
               {fields.length === 0 && (
-                <Text muted>This account has no credential configured yet.</Text>
+                <Text muted>此账户尚未配置凭证。</Text>
               )}
               {fields.map(([key, value]) => (
                 <CredentialValue
@@ -970,12 +966,12 @@ export const CredentialsDialog = ({
                 submit();
               }}
             >
-              <Field label="Reason" optional={!requireReason}>
+              <Field label="原因" optional={!requireReason}>
                 <Textarea
                   rows={3}
                   maxLength={500}
                   value={reason}
-                  placeholder="Why do you need this credential?"
+                  placeholder="您为什么需要此凭据？"
                   onChange={(event) => setReason(event.target.value)}
                 />
               </Field>
@@ -984,7 +980,7 @@ export const CredentialsDialog = ({
         </Stack>
         <DialogFooter>
           <Button variant="ghost" onClick={close}>
-            {credentials ? "Close" : "Cancel"}
+            {credentials ? "关闭" : "取消"}
           </Button>
           {!credentials && (
             <Button
@@ -995,7 +991,7 @@ export const CredentialsDialog = ({
               loading={pending || verifying}
               disabledReason={requireReason && !reason.trim() ? "Give a reason first" : undefined}
             >
-              Reveal
+              显示
             </Button>
           )}
         </DialogFooter>

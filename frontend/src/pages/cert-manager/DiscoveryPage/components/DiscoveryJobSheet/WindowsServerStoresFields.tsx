@@ -87,11 +87,11 @@ export const WindowsServerStoresFields = () => {
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <div className="mb-4 flex flex-col gap-8">
           <FieldSet>
-            <FieldLegend variant="label">Server Certificate Stores</FieldLegend>
+            <FieldLegend variant="label">服务器证书存储</FieldLegend>
             <StoreOptions stores={SERVER_STORES} value={value} onChange={onChange} />
           </FieldSet>
           <FieldSet>
-            <FieldLegend variant="label">CA Certificate Stores</FieldLegend>
+            <FieldLegend variant="label">CA 证书存储区</FieldLegend>
             <Controller
               control={control}
               name="importStandaloneCaCertificates"
@@ -100,12 +100,11 @@ export const WindowsServerStoresFields = () => {
                   <FieldContent>
                     <FieldTitle>
                       <Label htmlFor="import-standalone-ca" className="cursor-pointer">
-                        Include CA Certificates
+                        包含 CA 证书
                       </Label>
                     </FieldTitle>
                     <FieldDescription>
-                      Import the CA certificates in the selected stores. A leaf certificate always
-                      comes in with its chain.
+                      导入所选存储中的 CA 证书。叶证书始终会连同其证书链一起导入。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle

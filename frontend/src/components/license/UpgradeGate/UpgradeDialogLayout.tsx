@@ -55,8 +55,8 @@ export const UpgradeDialogLayout = (props: Props | LoadingProps) => {
           aria-describedby={undefined}
           aria-busy
         >
-          <DialogTitle className="sr-only">Loading {props.scopeName} plans</DialogTitle>
-          <Loader size="md" label={`Loading plan details for ${props.scopeName}`} />
+          <DialogTitle className="sr-only">加载中 {props.scopeName} 方案</DialogTitle>
+          <Loader size="md" label={`正在加载 ${props.scopeName} 的方案详情`} />
         </DialogContent>
       </Dialog>
     );
@@ -103,7 +103,7 @@ export const UpgradeDialogLayout = (props: Props | LoadingProps) => {
                   {scopeName}
                 </p>
                 <DialogTitle className={title ? "max-w-xs text-2xl leading-tight" : "sr-only"}>
-                  {title ?? `Upgrade ${scopeName}`}
+                  {title ?? `升级 ${scopeName}`}
                 </DialogTitle>
                 <DialogDescription className="max-w-xs leading-relaxed">
                   {description}

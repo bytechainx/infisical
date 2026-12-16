@@ -12,7 +12,7 @@ export const AzureEntraIdScimSyncDestinationSection = ({ secretSync }: Props) =>
 
   return (
     <Detail>
-      <DetailLabel>SCIM Service Principal</DetailLabel>
+      <DetailLabel>SCIM 服务主体</DetailLabel>
       <DetailValue>{servicePrincipalDisplayName || servicePrincipalId}</DetailValue>
     </Detail>
   );

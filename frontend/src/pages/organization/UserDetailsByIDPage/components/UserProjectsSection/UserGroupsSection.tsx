@@ -36,7 +36,7 @@ export const UserGroupsSection = ({ orgMembership }: Props) => {
 
       createNotification({
         type: "success",
-        text: "User removed from group successfully"
+        text: "已成功从用户组移除用户"
       });
 
       handlePopUpClose("removeUserFromGroup");
@@ -48,8 +48,8 @@ export const UserGroupsSection = ({ orgMembership }: Props) => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Groups</CardTitle>
-          <CardDescription>Manage user group memberships</CardDescription>
+          <CardTitle>组</CardTitle>
+          <CardDescription>管理用户组成员资格</CardDescription>
         </CardHeader>
         <CardContent>
           <UserGroupsTable orgMembership={orgMembership} handlePopUpOpen={handlePopUpOpen} />
@@ -58,8 +58,8 @@ export const UserGroupsSection = ({ orgMembership }: Props) => {
 
       <ConfirmationAlertDialog
         isOpen={popUp.removeUserFromGroup.isOpen}
-        title="Are you sure you want to unassign user from group?"
-        description="This action is irreversible."
+        title="确定要将用户从用户组中取消分配吗？"
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("removeUserFromGroup", isOpen)}
         confirmKey="confirm"
         onConfirm={() => {

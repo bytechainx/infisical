@@ -133,14 +133,14 @@ function RotationStatus({ rotation }: { rotation: Of<"rotation"> }) {
     return (
       <Badge reason={`Failure reason: ${rotation.statusDetails ?? "unknown"}`} tone="bad">
         <Icon icon={XIcon} />
-        Rotation failed
+        轮换失败
       </Badge>
     );
   if (!rotation.autoRotation)
     return (
       <Badge tone="soft">
         <Icon icon={XIcon} />
-        Auto-rotation disabled
+        已禁用自动轮换
       </Badge>
     );
   const next = rotation.nextRotationAt ? new Date(rotation.nextRotationAt) : undefined;
@@ -148,7 +148,7 @@ function RotationStatus({ rotation }: { rotation: Of<"rotation"> }) {
   return (
     <Badge tone={days >= 7 ? "info" : "warn"}>
       <Icon name="sync" />
-      {days < 0 || !next ? "Rotating" : `Rotates ${formatDistanceToNow(next, { addSuffix: true })}`}
+      {days < 0 || !next ? "轮换中" : `轮换 ${formatDistanceToNow(next, { addSuffix: true })}`}
     </Badge>
   );
 }
@@ -174,7 +174,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               tone={item.status === "deleting" ? "warn" : "bad"}
             >
               <Icon icon={TriangleAlertIcon} />
-              {item.status === "deleting" ? "Revoking" : "Deletion failed"}
+              {item.status === "deleting" ? "正在撤销" : "删除失败"}
             </Badge>
           )}
         </>
@@ -184,7 +184,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
       entries.some((entry) => entry.kind === "dynamic" && entry.status) && (
         <Badge reason="One or more dynamic secrets have issues." tone="bad">
           <Icon icon={XIcon} />
-          Deletion failed
+          删除失败
         </Badge>
       ),
     actions: (entry, ctx) => {
@@ -221,7 +221,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
       return {
         inline: [
           {
-            label: "Leases",
+            label: "租约",
             icon: FileKeyIcon,
             disabledReason: leaseBlock,
             onSelect: run("leases")
@@ -235,7 +235,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("edit")}
             >
               <Icon name="pencil" />
-              Edit
+              编辑
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -245,7 +245,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("force-delete")}
             >
               <Icon icon={XIcon} />
-              Force delete
+              强制删除
             </DropdownMenuItem>
             <DropdownMenuItem
               variant="destructive"
@@ -254,7 +254,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("delete")}
             >
               <Icon name="trash" />
-              Delete
+              删除
             </DropdownMenuItem>
           </>
         )
@@ -284,7 +284,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
       entries.some((entry) => entry.kind === "rotation" && entry.status === "failed") && (
         <Badge reason="One or more secrets failed to rotate." tone="bad">
           <Icon icon={XIcon} />
-          Rotation failed
+          轮换失败
         </Badge>
       ),
     actions: (entry, ctx) => {
@@ -335,7 +335,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
       return {
         inline: [
           {
-            label: "Rotate secret",
+            label: "轮换密钥",
             icon: "sync",
             disabledReason: rotateBlock,
             onSelect: run("rotate")
@@ -349,7 +349,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("validate")}
             >
               <Icon icon={ActivityIcon} />
-              Validate credentials
+              验证凭据
             </DropdownMenuItem>
             <DropdownMenuItem
               disabledReason={credentialsBlock}
@@ -357,7 +357,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("credentials")}
             >
               <Icon name="eye" />
-              View generated credentials
+              查看已生成的凭据
             </DropdownMenuItem>
             <DropdownMenuItem
               disabledReason={reconcileBlock}
@@ -365,7 +365,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("reconcile")}
             >
               <Icon icon={HandshakeIcon} />
-              Reconcile secret
+              协调密钥
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -374,7 +374,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("edit")}
             >
               <Icon name="pencil" />
-              Edit
+              编辑
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -384,7 +384,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("delete")}
             >
               <Icon name="trash" />
-              Delete
+              删除
             </DropdownMenuItem>
           </>
         )
@@ -398,10 +398,10 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
       return (
         <>
           <Badge tone="outline" media={item.type && providerMedia("honey-token", item.type)}>
-            {item.provider} honey token
+            {item.provider} 蜜罐令牌
           </Badge>
           {item.mappedKeys.length > 0 && (
-            <InfoHint text={`Mapped secrets: ${item.mappedKeys.join(", ")}`} />
+            <InfoHint text={`已映射的密钥：${item.mappedKeys.join(", ")}`} />
           )}
           <span className={styles.push}>
             <Badge tone={tone(item.status)}>
@@ -436,12 +436,12 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
           <>
             <DropdownMenuItem onSelect={run("details")}>
               <Icon icon={ListIcon} />
-              View details
+              查看详情
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem disabledReason={block} onSelect={run("edit")}>
               <Icon name="pencil" />
-              Edit
+              编辑
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -451,7 +451,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("revoke")}
             >
               <Icon name="alert" />
-              Revoke
+              撤销
             </DropdownMenuItem>
           </>
         )
@@ -471,13 +471,13 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
             {!item.enabled && (
               <Badge tone="outline">
                 <Icon icon={BanIcon} />
-                Disabled
+                已禁用
               </Badge>
             )}
             {item.lastUsedAt && (
               <Tooltip content={new Date(item.lastUsedAt).toLocaleString("en-US")}>
                 <span className={styles.subtle}>
-                  Used {formatDistanceToNow(new Date(item.lastUsedAt), { addSuffix: true })}
+                  已使用 {formatDistanceToNow(new Date(item.lastUsedAt), { addSuffix: true })}
                 </span>
               </Tooltip>
             )}
@@ -515,7 +515,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("edit")}
             >
               <Icon name="pencil" />
-              Edit
+              编辑
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -525,7 +525,7 @@ const specs: Record<Exclude<ResourceKind, "secret" | "folder" | "import">, Spec>
               onSelect={run("delete")}
             >
               <Icon name="trash" />
-              Delete
+              删除
             </DropdownMenuItem>
           </>
         )
@@ -556,7 +556,7 @@ function EnvironmentTable({
           <TableHeader>
             <TableRow>
               <ChildSelectHead resources={entries} label={label} ctx={ctx} />
-              <TableHead className={styles.envName}>Environment</TableHead>
+              <TableHead className={styles.envName}>环境</TableHead>
               <TableHead>{valueHeader}</TableHead>
               <TableActionsHead slots={ROW_ACTION_SLOTS} />
             </TableRow>
@@ -574,7 +574,7 @@ function EnvironmentTable({
                     <TableRow className={styles.row}>
                       <ChildSelectCell
                         resource={entry}
-                        label={`${label} in ${environment.label}`}
+                        label={`${environment.label} 中的 ${label}`}
                         ctx={ctx}
                       />
                       <TableCell className={styles.envName}>
@@ -622,7 +622,7 @@ function KindRowView({
   const actions = (entry: Resource): RowActionProps => ({
     label: ctx.single
       ? entry.name
-      : `${entry.name} in ${environments.find((environment) => environment.value === entry.environment)?.label ?? entry.environment}`,
+      : `${environments.find((environment) => environment.value === entry.environment)?.label ?? entry.environment} 中的 ${entry.name}`,
     ...spec.actions(entry, ctx)
   });
   if (ctx.single) {
@@ -745,7 +745,7 @@ function FolderRowView({
     inline: [
       accessEnvironments.length > 1
         ? {
-            label: "Manage access",
+            label: "管理访问权限",
             icon: UsersIcon,
             disabledReason: accessBlock,
             menu: (
@@ -765,7 +765,7 @@ function FolderRowView({
             )
           }
         : {
-            label: "Manage access",
+            label: "管理访问权限",
             icon: UsersIcon,
             disabledReason: accessBlock,
             onSelect: () => manageAccess((byEnvironment[0] ?? first).environment)
@@ -780,7 +780,7 @@ function FolderRowView({
           onSelect={() => ctx.onAction({ kind: "folder", action: "move", entry: first, entries })}
         >
           <Icon icon={FolderInputIcon} />
-          Move folder
+          移动文件夹
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -789,7 +789,7 @@ function FolderRowView({
           onSelect={() => onEdit(first)}
         >
           <Icon name="pencil" />
-          Edit folder
+          编辑文件夹
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -799,7 +799,7 @@ function FolderRowView({
           onSelect={() => onDelete(first)}
         >
           <Icon name="trash" />
-          Delete folder
+          删除文件夹
         </DropdownMenuItem>
       </>
     )
@@ -879,14 +879,14 @@ const replicationOf = (entry: Of<"import">, count?: number, single = false) => {
     return {
       tone: "neutral" as const,
       icon: RefreshCwIcon,
-      label: "Syncing",
+      label: "同步中",
       reason: `Replicating secrets from ${sourceLabelOf(entry)}.`
     };
   if (entry.replicationStatus === "pending" || !entry.lastReplicated)
     return {
       tone: "neutral" as const,
       icon: ClockIcon,
-      label: "Pending",
+      label: "待处理",
       reason: "Waiting for the first replication."
     };
   const when = formatDistanceToNow(new Date(entry.lastReplicated), { addSuffix: true });
@@ -894,13 +894,13 @@ const replicationOf = (entry: Of<"import">, count?: number, single = false) => {
     return {
       tone: "bad" as const,
       icon: TriangleAlertIcon,
-      label: "Failed",
+      label: "失败",
       reason: `Replication failed ${when}. ${entry.replicationDetails ?? "No reason was recorded."} ${single ? "Resync to try again." : `Resync from the ${environmentLabel(entry.environment)} view.`}`
     };
   return {
     tone: "ok" as const,
     icon: RefreshCwIcon,
-    label: "Synced",
+    label: "已同步",
     reason: `Replicated ${when}.${from}`
   };
 };
@@ -919,14 +919,14 @@ function ImportEnvCell({ entry, source }: { entry?: Of<"import">; source: Import
       return {
         tone: "warn" as const,
         icon: TriangleAlertIcon,
-        label: "Source missing",
+        label: "源缺失",
         reason: `${sourceLabelOf(entry)} no longer exists, so this import adds no secrets.`
       };
     if (entry.revoked)
       return {
         tone: "neutral" as const,
         icon: BanIcon,
-        label: "Revoked",
+        label: "已撤销",
         reason: `${entry.sourceProjectName ?? "The source project"} revoked access to these secrets.`
       };
     const state = source.state(entry);
@@ -939,14 +939,14 @@ function ImportEnvCell({ entry, source }: { entry?: Of<"import">; source: Import
       return {
         tone: "bad" as const,
         icon: TriangleAlertIcon,
-        label: "Unavailable",
+        label: "不可用",
         reason: "Couldn't load the secrets in this folder."
       };
     if (entry.hasNestedImports)
       return {
         tone: "neutral" as const,
         icon: FolderInputIcon,
-        label: "Nested imports",
+        label: "嵌套导入",
         reason: `${sourceLabelOf(entry)} also imports secrets from other folders.`
       };
     return {
@@ -985,14 +985,14 @@ function ImportedKeyCell({
     entry && !entry.revoked && source.secrets(entry).some((secret) => secret.name === name);
   if (!imported) return <StatusCell status="missing" />;
   if (!source.ownKeys(entry).has(name))
-    return <StatusCell status="present" label="Imported into environment" />;
+    return <StatusCell status="present" label="已导入至环境" />;
   return (
     <TableCell className={styles.importCell}>
       <StatusText
         size="sm"
         reason={`${environmentLabel(entry.environment)} sets its own ${name}, so this value is not used there.`}
       >
-        Overridden
+        已覆盖
       </StatusText>
     </TableCell>
   );
@@ -1058,7 +1058,7 @@ export function ImportRow({
     return (
       <Tooltip content={status.reason}>
         <span className={styles.hint} data-tone={status.tone === "bad" ? "bad" : undefined}>
-          <Icon icon={status.icon} label={`Replication ${status.label.toLowerCase()}`} />
+          <Icon icon={status.icon} label={`复制 ${status.label.toLowerCase()}`} />
         </span>
       </Tooltip>
     );
@@ -1078,7 +1078,7 @@ export function ImportRow({
     importGate(entry, ProjectPermissionActions.Delete, "remove this secret import");
   const reorderBlock = importGate(first, ProjectPermissionActions.Edit, "reorder secret imports");
   const rowActions: RowActionProps = {
-    label: `secret import ${first.source.path}`,
+    label: `密钥导入 ${first.source.path}`,
     menu: ctx.single ? (
       <>
         <DropdownMenuItem
@@ -1087,7 +1087,7 @@ export function ImportRow({
           onSelect={() => ctx.onAction({ kind: "import", action: "reorder", entry: first })}
         >
           <Icon icon={ArrowDownUpIcon} />
-          Reorder imports
+          重新排序导入
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={resyncBlock(first)}
@@ -1095,7 +1095,7 @@ export function ImportRow({
           onSelect={() => ctx.onAction({ kind: "import", action: "resync", entry: first })}
         >
           <Icon name="sync" />
-          Resync
+          重新同步
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -1105,7 +1105,7 @@ export function ImportRow({
           onSelect={() => ctx.onAction({ kind: "import", action: "delete", entry: first })}
         >
           <Icon name="trash" />
-          Delete
+          删除
         </DropdownMenuItem>
       </>
     ) : undefined
@@ -1137,7 +1137,7 @@ export function ImportRow({
         >
           <ExpandCell
             expanded={expanded}
-            label={`secret import ${first.source.path}`}
+            label={`密钥导入 ${first.source.path}`}
             onToggle={() => setExpanded(!expanded)}
           />
           <TableCell
@@ -1156,7 +1156,7 @@ export function ImportRow({
                 <span className={styles.push}>
                   <Badge tone="bad">
                     <Icon icon={XIcon} />
-                    Secret share revoked
+                    已撤销密钥共享
                   </Badge>
                 </span>
               )}
@@ -1180,10 +1180,10 @@ export function ImportRow({
         <TableRow className={styles.nestedHead}>
           <TableCell pin="start" selection divider={false} />
           <TableCell pin="start" pinOffset="var(--cipher-size-row)" className={styles.nameCell}>
-            <span>Name</span>
+            <span>名称</span>
           </TableCell>
           <TableCell colSpan={2} className={styles.valueCell}>
-            Value
+            值
           </TableCell>
         </TableRow>
       )}
@@ -1211,7 +1211,7 @@ export function ImportRow({
         <TableRow className={styles.importedRow}>
           <TableCell pin="start" selection divider={false} />
           <TableCell colSpan={3} className={styles.subtle}>
-            Access to this source was revoked, so its secrets are not shown.
+            对此来源的访问权限已被撤销，因此未显示其密钥。
           </TableCell>
         </TableRow>
       )}

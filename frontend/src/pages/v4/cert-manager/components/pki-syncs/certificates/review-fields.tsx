@@ -44,7 +44,7 @@ type TPaloAltoNetworksReviewConfig = Partial<
 >;
 
 const enabledBadge = (enabled: boolean) => (
-  <Badge tone={enabled ? "ok" : "outline"}>{enabled ? "Enabled" : "Disabled"}</Badge>
+  <Badge tone={enabled ? "ok" : "outline"}>{enabled ? "已启用" : "已禁用"}</Badge>
 );
 
 const isPresent = (value: ReactNode) => value !== undefined && value !== null && value !== "";
@@ -67,7 +67,7 @@ const ReviewList = ({ items }: { items: (readonly [string, ReactNode])[] }) => (
         value
       ) : (
         <SmallText key={term} muted>
-          None
+          无
         </SmallText>
       )
     ])}
@@ -266,15 +266,15 @@ export const PkiSyncReviewFields = ({ applicationId }: { applicationId?: string 
 
   return (
     <Stack gap={24}>
-      <ReviewSection label="Certificates">
+      <ReviewSection label="证书">
         {filterFields ? (
           <DataList variant="meta" items={filterSummaryItems(filterFields)} />
         ) : (
           <EmptyState
             size="sm"
             icon="search"
-            title="No filters set"
-            description="Nothing will be synced."
+            title="未设置筛选条件"
+            description="不会同步任何内容。"
           />
         )}
         {anyFilter && (
@@ -284,29 +284,29 @@ export const PkiSyncReviewFields = ({ applicationId }: { applicationId?: string 
             totalCount={matchedCount}
             page={page}
             onPageChange={setPage}
-            emptyTitle="No certificates match"
-            emptyDescription="Nothing in this application matches these filters yet."
+            emptyTitle="没有匹配的证书"
+            emptyDescription="此应用中尚无匹配这些筛选条件的内容。"
             status={`${matchedCount} certificate${matchedCount === 1 ? "" : "s"} will be synced`}
           />
         )}
       </ReviewSection>
-      <ReviewSection label="Destination">
+      <ReviewSection label="目标">
         <ReviewList items={destinationItems} />
       </ReviewSection>
-      <ReviewSection label="Sync options">
+      <ReviewSection label="同步选项">
         <ReviewList items={optionItems} />
       </ReviewSection>
       {healthCheckCommand && (
-        <ReviewSection label="Health check">
-          <CodeBlock code={healthCheckCommand} label="Health check command" wrap maxLines={8} />
+        <ReviewSection label="健康检查">
+          <CodeBlock code={healthCheckCommand} label="健康检查命令" wrap maxLines={8} />
         </ReviewSection>
       )}
       {postSyncCommand && (
-        <ReviewSection label="Post-sync command">
-          <CodeBlock code={postSyncCommand} label="Post-sync command" wrap maxLines={8} />
+        <ReviewSection label="同步后命令">
+          <CodeBlock code={postSyncCommand} label="同步后命令" wrap maxLines={8} />
         </ReviewSection>
       )}
-      <ReviewSection label="Details">
+      <ReviewSection label="详情">
         <ReviewList
           items={[
             ["Name", name],

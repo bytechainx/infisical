@@ -17,6 +17,6 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ requestId: undefined })]
   },
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Approval Requests" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "审批请求" }]
   })
 });

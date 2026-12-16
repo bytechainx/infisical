@@ -37,15 +37,15 @@ const errorsOf = (row: EnvRow) => ({
 const ReadOnlyEnvironments = ({ template }: { template: TProjectTemplate }) => {
   const rows = rowsFrom(template);
   return (
-    <SettingsCard flush title="Environments">
+    <SettingsCard flush title="环境">
       <DataTable
-        label="Environments"
+        label="环境"
         rows={rows}
         getRowId={(row) => row.id}
         rowLabel={(row) => row.name}
         columns={[
-          { id: "name", header: "Name", primary: true, grow: true, render: (row) => row.name },
-          { id: "slug", header: "Slug", mono: true, grow: true, render: (row) => row.slug }
+          { id: "name", header: "名称", primary: true, grow: true, render: (row) => row.name },
+          { id: "slug", header: "标识", mono: true, grow: true, render: (row) => row.slug }
         ]}
       />
     </SettingsCard>
@@ -80,15 +80,15 @@ export const TemplateEnvironmentsCard = ({
   const columns: DataTableColumn<EnvRow>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       render: (row) => {
         const error = showErrors ? errorsOf(row).name : undefined;
         return (
           <Input
             size="sm"
-            aria-label="Environment name"
-            placeholder="Name"
+            aria-label="环境名称"
+            placeholder="名称"
             data-1p-ignore
             disabled={!canEdit}
             error={error}
@@ -107,7 +107,7 @@ export const TemplateEnvironmentsCard = ({
     },
     {
       id: "slug",
-      header: "Slug",
+      header: "标识",
       grow: true,
       render: (row) => {
         const error = showErrors ? errorsOf(row).slug : undefined;
@@ -115,8 +115,8 @@ export const TemplateEnvironmentsCard = ({
           <Input
             size="sm"
             mono
-            aria-label="Environment slug"
-            placeholder="slug"
+            aria-label="环境标识"
+            placeholder="标识"
             data-1p-ignore
             disabled={!canEdit}
             error={error}
@@ -130,7 +130,7 @@ export const TemplateEnvironmentsCard = ({
 
   return (
     <SettingsCard
-      title="Environments"
+      title="环境"
       dirty={dirty}
       saveDisabledReason={canEdit ? undefined : RESTRICTED}
       onDiscard={() => {
@@ -181,13 +181,13 @@ export const TemplateEnvironmentsCard = ({
             ])
           }
         >
-          Add environment
+          添加环境
         </Button>
       }
     >
       {rows.length ? (
         <DataTable
-          label="Environments"
+          label="环境"
           rows={rows}
           columns={columns}
           getRowId={(row) => row.id}
@@ -201,13 +201,13 @@ export const TemplateEnvironmentsCard = ({
                 onSelect={() => setDraft(rows.filter((item) => item.id !== row.id))}
               >
                 <Icon name="trash" />
-                Remove environment
+                移除环境
               </DropdownMenuItem>
             )
           }}
         />
       ) : (
-        <EmptyState size="sm" icon="layout-grid" title="No environments in this template" />
+        <EmptyState size="sm" icon="layout-grid" title="此模板中没有环境" />
       )}
     </SettingsCard>
   );

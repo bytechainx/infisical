@@ -109,7 +109,7 @@ const buildSchema = (maxAccessTokenTTL: number, isUpdate: boolean, currentUrl?: 
         .string()
         .refine(
           (value) => Number(value) <= 30 && Number(value) >= 1,
-          "Lockout threshold must be between 1 and 30"
+          "锁定阈值必须在 1 到 30 之间"
         ),
       lockoutDurationValue: z.string(),
       lockoutDurationUnit: z.enum(["s", "m", "h", "d"], {
@@ -301,7 +301,7 @@ export const IdentityLdapAuthForm = ({
     () => [
       {
         group: "Configuration",
-        label: "Custom Configuration",
+        label: "自定义配置",
         value: "custom"
       },
       ...(templates ?? []).map((template) => ({
@@ -480,7 +480,7 @@ export const IdentityLdapAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
 
@@ -532,9 +532,9 @@ export const IdentityLdapAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Lockout}>Lockout</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Lockout}>锁定</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -544,7 +544,7 @@ export const IdentityLdapAuthForm = ({
                 name="scope"
                 render={({ field: { onChange }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="ldap-configuration">Configuration</FieldLabel>
+                    <FieldLabel htmlFor="ldap-configuration">配置</FieldLabel>
                     <Combobox<ConfigurationOption>
                       id="ldap-configuration"
                       value={selectedConfiguration}
@@ -552,7 +552,7 @@ export const IdentityLdapAuthForm = ({
                       getOptionGroup={(option) => option.group}
                       getOptionLabel={(option) => option.label}
                       getOptionValue={(option) => option.value}
-                      placeholder="Select or search configurations..."
+                      placeholder="选择或搜索配置..."
                       searchAriaLabel="Search configurations"
                       isLoading={isTemplatesLoading}
                       isError={Boolean(error || errors.templateId)}
@@ -628,7 +628,7 @@ export const IdentityLdapAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className={templateDisabledClass}>
                   <FieldLabel htmlFor="bindDN" className="inline-flex items-center gap-1.5">
-                    Bind DN
+                    绑定 DN
                     {templateTooltipText && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -655,7 +655,7 @@ export const IdentityLdapAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className={templateDisabledClass}>
                   <FieldLabel htmlFor="bindPass" className="inline-flex items-center gap-1.5">
-                    Bind Pass
+                    绑定密码
                     {templateTooltipText && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -676,8 +676,8 @@ export const IdentityLdapAuthForm = ({
                   {isUpdate && scope !== "template" && (
                     <FieldDescription>
                       {hasUrlChanged
-                        ? "The LDAP URL changed, so the bind password must be re-entered."
-                        : "Leave blank to keep the current password. Type a new value to rotate it."}
+                        ? "LDAP URL 已更改，因此必须重新输入绑定密码。"
+                        : "留空以保留当前密码，输入新值即可轮换。"}
                     </FieldDescription>
                   )}
                   <FieldError>{error?.message}</FieldError>
@@ -690,7 +690,7 @@ export const IdentityLdapAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className={templateDisabledClass}>
                   <FieldLabel htmlFor="searchBase" className="inline-flex items-center gap-1.5">
-                    Search Base / DN
+                    搜索基准 / DN
                     {templateTooltipText && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -717,7 +717,7 @@ export const IdentityLdapAuthForm = ({
               name="searchFilter"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="searchFilter">Search Filter</FieldLabel>
+                  <FieldLabel htmlFor="searchFilter">搜索过滤器</FieldLabel>
                   <Input
                     {...field}
                     id="searchFilter"
@@ -735,19 +735,18 @@ export const IdentityLdapAuthForm = ({
               render={({ field: { value, onChange } }) => (
                 <Field>
                   <FieldLabel className="inline-flex items-center gap-1.5">
-                    User access
+                    用户访问权限
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <HelpCircleIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-xs text-sm">
-                        Choose whether only directory users matching the required attributes may
-                        authenticate as this identity, or any user who can bind to the directory.
+                        选择是仅允许符合所需属性的目录用户以此身份进行身份验证，还是允许任何可绑定到目录的用户进行验证。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
                   <FieldDescription>
-                    Choose which directory users may assume this identity.
+                    选择哪些目录用户可以使用此身份。
                   </FieldDescription>
                   <RadioGroup
                     className="grid grid-cols-2 gap-3"
@@ -764,9 +763,9 @@ export const IdentityLdapAuthForm = ({
                         <FieldContent>
                           <FieldTitle>
                             <UserRoundCheckIcon />
-                            Restrict
+                            限制
                           </FieldTitle>
-                          <FieldDescription>Match on the attributes</FieldDescription>
+                          <FieldDescription>按属性匹配</FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="restricted" id="user-access-restricted" />
                       </Field>
@@ -776,9 +775,9 @@ export const IdentityLdapAuthForm = ({
                         <FieldContent>
                           <FieldTitle>
                             <UsersRoundIcon />
-                            Allow any
+                            允许任意
                           </FieldTitle>
-                          <FieldDescription>Anyone who can bind</FieldDescription>
+                          <FieldDescription>任何可执行绑定的用户</FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="all" id="user-access-all" />
                       </Field>
@@ -791,16 +790,15 @@ export const IdentityLdapAuthForm = ({
             {userAccess === "all" ? (
               <Alert variant="warning">
                 <TriangleAlertIcon />
-                <AlertTitle>All directory users can authenticate</AlertTitle>
+                <AlertTitle>所有目录用户均可进行身份验证</AlertTitle>
                 <AlertDescription>
-                  Every user in the configured LDAP directory who can bind will be able to
-                  authenticate as this identity. Switch to &quot;Restrict&quot; to limit access.
+                  已配置 LDAP 目录中所有能够绑定的用户都将能够作为此身份进行认证。切换至“限制”以限制访问。
                 </AlertDescription>
               </Alert>
             ) : (
               <div className="flex flex-col gap-3">
                 <FieldLabel className="inline-flex items-center gap-1.5">
-                  Authorized user attributes
+                  已授权用户属性
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <HelpCircleIcon className="size-3.5 text-muted" />
@@ -808,15 +806,13 @@ export const IdentityLdapAuthForm = ({
                     <TooltipContent className="max-w-md">
                       <div className="max-h-[300px] space-y-4 overflow-y-auto text-sm">
                         <p>
-                          Only directory users whose LDAP entry matches every attribute below are
-                          authorized to authenticate as this identity.
+                          仅当目录用户的 LDAP 条目匹配以下所有属性时，才被授权以此身份进行认证。
                         </p>
                         <p>
-                          You can allow multiple values for an attribute by separating them with a
-                          comma.
+                          您可以用逗号分隔多个值，以允许属性包含多个值。
                         </p>
                         <div className="space-y-2">
-                          <p>Example:</p>
+                          <p>示例：</p>
                           <p className="text-xs font-bold">
                             &apos;uid&apos; → &apos;user1,user2,user3&apos;
                             <br />
@@ -824,8 +820,7 @@ export const IdentityLdapAuthForm = ({
                           </p>
                         </div>
                         <p>
-                          The above example would allow users with the UID user1, user2, or user3 to
-                          authenticate but only if their emails also match user@example.com
+                          上述示例允许 UID 为 user1、user2 或 user3 的用户进行身份验证，但前提是其电子邮件地址也匹配 user@example.com
                         </p>
                       </div>
                     </TooltipContent>
@@ -869,7 +864,7 @@ export const IdentityLdapAuthForm = ({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      aria-label="Remove required attribute"
+                      aria-label="移除必需属性"
                       className="mt-0.5"
                       onClick={() => removeAllowedField(index)}
                     >
@@ -878,7 +873,7 @@ export const IdentityLdapAuthForm = ({
                   </div>
                 ))}
                 {allowedFieldsFields.length === 0 && (
-                  <FieldError>Add at least one attribute, or allow any directory user.</FieldError>
+                  <FieldError>至少添加一个属性，或允许任意目录用户。</FieldError>
                 )}
                 <Button
                   type="button"
@@ -893,7 +888,7 @@ export const IdentityLdapAuthForm = ({
                   }
                 >
                   <PlusIcon />
-                  Add attribute
+                  添加属性
                 </Button>
               </div>
             )}
@@ -923,14 +918,14 @@ export const IdentityLdapAuthForm = ({
                     htmlFor="ldapCaCertificate"
                     className="inline-flex items-center gap-1.5"
                   >
-                    CA Certificate (optional)
+                    CA 证书（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
                         {templateTooltipText ||
-                          "An optional PEM-encoded CA cert for the LDAP server. This is used by the TLS client for secure communication with the LDAP server."}
+                          "LDAP 服务器的可选 PEM 编码 CA 证书。TLS 客户端将使用此证书与 LDAP 服务器进行安全通信。"}
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -949,12 +944,12 @@ export const IdentityLdapAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })
               }
-              tooltip="The IPs or CIDR ranges that access tokens can be used from. By default, each token is given the 0.0.0.0/0, allowing usage from any network address."
+              tooltip="允许使用访问令牌的 IP 或 CIDR 范围。默认情况下，每个令牌都会分配 0.0.0.0/0，允许从任何网络地址使用。"
             />
           </FieldGroup>
         </TabsContent>

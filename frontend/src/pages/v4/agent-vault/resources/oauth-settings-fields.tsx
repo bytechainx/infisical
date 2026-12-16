@@ -86,7 +86,7 @@ export const OAuthSettingsFields = ({
     <>
       {showServerUrl && (
         <Field
-          label="Server URL"
+          label="服务器 URL"
           name="serverUrl"
           description={serverUrlDescription}
           error={errors.serverUrl}
@@ -103,13 +103,13 @@ export const OAuthSettingsFields = ({
         </Field>
       )}
       <Field
-        label="Scopes"
+        label="范围"
         name="scopes"
         optional
         description={
           hasCommaSeparatedScope(values.scopes)
-            ? "Separate scopes with spaces, not commas."
-            : "Separate scopes with spaces. Leave empty to use the server's default scopes."
+            ? "请使用空格分隔作用域，不要使用逗号。"
+            : "请使用空格分隔作用域。留空则使用服务器的默认作用域。"
         }
         error={errors.scopes}
       >
@@ -124,37 +124,37 @@ export const OAuthSettingsFields = ({
         />
       </Field>
       <Field
-        label="OAuth app"
+        label="OAuth 应用"
         description={
           hasManualEndpoint
-            ? "Clear the authorization and token URLs to use automatic setup."
+            ? "清空授权和令牌 URL 以使用自动设置。"
             : undefined
         }
       >
         <Select
-          label="OAuth app"
+          label="OAuth 应用"
           value={isOwnApp ? OWN_APP : AUTOMATIC}
           disabled={disabled}
           options={[
-            { value: AUTOMATIC, label: "Automatic setup", disabled: hasManualEndpoint },
-            { value: OWN_APP, label: "Your own OAuth app" }
+            { value: AUTOMATIC, label: "自动设置", disabled: hasManualEndpoint },
+            { value: OWN_APP, label: "您自己的 OAuth 应用" }
           ]}
           onChange={(value) => onOwnAppChange(value === OWN_APP)}
         />
       </Field>
       {isOwnApp && (
         <>
-          <Field label="Redirect URI" description="Add this as a redirect URI in your OAuth app.">
+          <Field label="重定向 URI" description="将此地址添加为 OAuth 应用中的重定向 URI。">
             <Inline gap={8}>
               <InlineGrow>
-                <Input mono readOnly value={registerUri} aria-label="Redirect URI" />
+                <Input mono readOnly value={registerUri} aria-label="重定向 URI" />
               </InlineGrow>
-              <CopyButton value={registerUri} label="Copy redirect URI" iconOnly />
+              <CopyButton value={registerUri} label="复制重定向 URI" iconOnly />
             </Inline>
           </Field>
           <Inline gap={12} align="start" wrap>
             <InlineGrow>
-              <Field label="Client ID" name="clientId" error={errors.clientId}>
+              <Field label="客户端 ID" name="clientId" error={errors.clientId}>
                 <Input
                   mono
                   maxLength={2048}
@@ -168,12 +168,12 @@ export const OAuthSettingsFields = ({
               </Field>
             </InlineGrow>
             <InlineGrow>
-              <Field label="Client secret" name="clientSecret" optional error={errors.clientSecret}>
+              <Field label="客户端密钥" name="clientSecret" optional error={errors.clientSecret}>
                 <Input
                   type="password"
                   maxLength={4096}
                   autoComplete="new-password"
-                  placeholder={hasStoredSecret ? "Leave blank to keep the saved secret" : undefined}
+                  placeholder={hasStoredSecret ? "留空以保留已保存的密钥" : undefined}
                   value={values.clientSecret}
                   invalid={Boolean(errors.clientSecret)}
                   disabledReason={
@@ -191,15 +191,14 @@ export const OAuthSettingsFields = ({
       )}
       <Accordion type="single" collapsible value={advanced} onValueChange={onAdvancedChange}>
         <AccordionItem value={OAUTH_SETTINGS_ADVANCED}>
-          <AccordionTrigger>Advanced OAuth options</AccordionTrigger>
+          <AccordionTrigger>高级 OAuth 选项</AccordionTrigger>
           <AccordionContent>
             <Stack gap={16}>
               <SmallText muted>
-                Set the authorization and token URLs only for a server Infisical can&apos;t
-                discover. Both are then required, with a client ID and at least one scope.
+                仅当 Infisical 无法自动发现服务器时，才需设置授权 URL 和令牌 URL。此时两者均为必填项，且需提供客户端 ID 及至少一个作用域。
               </SmallText>
               <Field
-                label="Authorization URL"
+                label="授权 URL"
                 name="authorizationEndpoint"
                 error={errors.authorizationEndpoint}
               >
@@ -213,7 +212,7 @@ export const OAuthSettingsFields = ({
                   onChange={(event) => onChange("authorizationEndpoint", event.target.value)}
                 />
               </Field>
-              <Field label="Token URL" name="tokenEndpoint" error={errors.tokenEndpoint}>
+              <Field label="令牌 URL" name="tokenEndpoint" error={errors.tokenEndpoint}>
                 <Input
                   value={values.tokenEndpoint}
                   placeholder="https://auth.example.com/token"
@@ -225,10 +224,10 @@ export const OAuthSettingsFields = ({
                 />
               </Field>
               <Field
-                label="Issuer"
+                label="颁发者"
                 name="issuer"
                 optional
-                description="Defaults to the authorization URL's origin."
+                description="默认为授权 URL 的源地址。"
                 error={errors.issuer}
               >
                 <Input
@@ -243,18 +242,18 @@ export const OAuthSettingsFields = ({
               </Field>
               {isOwnApp ? (
                 <Field
-                  label="Token auth method"
+                  label="令牌认证方式"
                   name="tokenEndpointAuthMethod"
-                  description="How the client authenticates to the token URL."
+                  description="客户端如何向令牌 URL 进行身份验证。"
                   error={errors.tokenEndpointAuthMethod}
                 >
                   <Select
-                    label="Token auth method"
+                    label="令牌认证方式"
                     value={values.tokenEndpointAuthMethod || AUTOMATIC}
                     invalid={Boolean(errors.tokenEndpointAuthMethod)}
                     disabled={disabled}
                     options={[
-                      { value: AUTOMATIC, label: "Automatic" },
+                      { value: AUTOMATIC, label: "自动" },
                       ...Object.values(AgentVaultOauthClientAuthMethod).map((method) => ({
                         value: method,
                         label: OAUTH_AUTH_METHOD_LABELS[method]
@@ -270,10 +269,10 @@ export const OAuthSettingsFields = ({
                 </Field>
               ) : (
                 <Field
-                  label="Client name"
+                  label="客户端名称"
                   name="clientName"
                   optional
-                  description="The name the server shows when it asks to approve the sign-in. Defaults to the project's name."
+                  description="服务器请求批准登录时显示的名称。默认为项目名称。"
                   error={errors.clientName}
                 >
                   <Input
@@ -288,10 +287,10 @@ export const OAuthSettingsFields = ({
               )}
               {showRedirectUri && (
                 <Field
-                  label="Custom redirect URI"
+                  label="自定义重定向 URI"
                   name="redirectUri"
                   optional
-                  description="Only for a sign-in your own app finishes. It can't then be started from here."
+                  description="仅适用于由您自己的应用完成登录的场景。之后无法从此处发起。"
                   error={errors.redirectUri}
                 >
                   <Input

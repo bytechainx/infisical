@@ -83,7 +83,7 @@ const Page = () => {
       await deletePolicy({ policyId: policy.id });
 
       createNotification({
-        text: `Certificate policy "${policy.name}" deleted successfully`,
+        text: `证书策略“${policy.name}”已成功删除`,
         type: "success"
       });
 
@@ -96,7 +96,7 @@ const Page = () => {
       });
     } catch (error) {
       createNotification({
-        text: `Failed to delete certificate policy: ${(error as Error)?.message || "Unknown error"}`,
+        text: `删除证书策略失败：${(error as Error)?.message || "Unknown error"}`,
         type: "error"
       });
     }
@@ -128,7 +128,7 @@ const Page = () => {
                         }}
                       >
                         <FontAwesomeIcon icon={faChevronLeft} />
-                        {sourceProfile?.slug || "Certificate Profile"}
+                        {sourceProfile?.slug || "证书配置文件"}
                       </Link>
                     ) : (
                       <Link
@@ -138,12 +138,12 @@ const Page = () => {
                         }}
                       >
                         <FontAwesomeIcon icon={faChevronLeft} />
-                        Certificate Policies
+                        证书策略
                       </Link>
                     )
                   }
                   scope={ProjectType.CertificateManager}
-                  description="Manage certificate policy"
+                  description="管理证书策略"
                   title={policy.name}
                 />
                 <div className="flex flex-col gap-5 lg:flex-row">
@@ -180,8 +180,8 @@ const Page = () => {
 
                 <ConfirmationAlertDialog
                   isOpen={isDeleteModalOpen}
-                  title={`Delete Certificate Policy ${policy.name}?`}
-                  description="This action is irreversible."
+                  title={`删除证书策略 ${policy.name}？`}
+                  description="此操作不可逆。"
                   onOpenChange={(isOpen) => setIsDeleteModalOpen(isOpen)}
                   confirmKey={policy.name}
                   onConfirm={handleDeleteConfirm}
@@ -198,7 +198,7 @@ const Page = () => {
 export const CertificatePolicyDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Certificate Policy" />
+      <PageTitle title="证书策略" />
       <link rel="icon" href="/infisical.ico" />
       <Page />
     </>

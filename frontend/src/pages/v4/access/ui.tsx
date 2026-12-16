@@ -66,7 +66,7 @@ export const EditDetailsButton = ({
     disabledReason={allowed ? undefined : RESTRICTED}
     onClick={onClick}
   >
-    Edit
+    编辑
   </Button>
 );
 
@@ -225,7 +225,7 @@ export const RoleBadges = ({
       </Badge>
     );
     return grant.isTemporary ? (
-      <Tooltip key={grant.id} content={expired ? "Access expired" : "Temporary access"}>
+      <Tooltip key={grant.id} content={expired ? "访问已过期" : "临时访问"}>
         {node}
       </Tooltip>
     ) : (

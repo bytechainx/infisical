@@ -12,14 +12,14 @@ const ORG_FEATURES: {
 }[] = [
   {
     key: "audit-logs",
-    label: "Audit logs",
+    label: "审计日志",
     isEnabled: (plan) => plan.auditLogs,
     detail: (plan) =>
       plan.auditLogsRetentionDays ? `${plan.auditLogsRetentionDays}-day retention` : null
   },
   {
     key: "audit-log-streams",
-    label: "Audit log streaming",
+    label: "审计日志流式传输",
     isEnabled: (plan) => plan.auditLogStreams,
     detail: (plan) =>
       plan.auditLogStreamLimit > 0
@@ -29,14 +29,14 @@ const ORG_FEATURES: {
   { key: "saml", label: "SAML SSO", isEnabled: (plan) => plan.samlSSO },
   { key: "oidc", label: "OIDC SSO", isEnabled: (plan) => plan.oidcSSO },
   { key: "ldap", label: "LDAP", isEnabled: (plan) => plan.ldap },
-  { key: "scim", label: "SCIM provisioning", isEnabled: (plan) => plan.scim },
-  { key: "groups", label: "User groups", isEnabled: (plan) => plan.groups },
-  { key: "rbac", label: "Custom roles", isEnabled: (plan) => plan.rbac },
-  { key: "mfa", label: "MFA enforcement", isEnabled: (plan) => plan.enforceMfa },
-  { key: "ip-allowlist", label: "IP allowlisting", isEnabled: (plan) => plan.ipAllowlisting },
+  { key: "scim", label: "SCIM 预配", isEnabled: (plan) => plan.scim },
+  { key: "groups", label: "用户组", isEnabled: (plan) => plan.groups },
+  { key: "rbac", label: "自定义角色", isEnabled: (plan) => plan.rbac },
+  { key: "mfa", label: "MFA 强制执行", isEnabled: (plan) => plan.enforceMfa },
+  { key: "ip-allowlist", label: "IP 白名单", isEnabled: (plan) => plan.ipAllowlisting },
   {
     key: "sub-orgs",
-    label: "Sub-organizations",
+    label: "子组织",
     isEnabled: (plan) => Boolean(plan.subOrganization)
   }
 ];
@@ -52,9 +52,9 @@ export const OrganizationFeatures = () => {
         <AccordionItem value="features">
           <AccordionTrigger>
             <span className="flex items-baseline gap-2">
-              <span className="text-[13px]">Organization Features</span>
+              <span className="text-[13px]">组织功能</span>
               <span className="text-xs font-normal text-muted">
-                Unlocked by your plans and applied across every product
+                由您的套餐解锁并应用于所有产品
               </span>
             </span>
           </AccordionTrigger>

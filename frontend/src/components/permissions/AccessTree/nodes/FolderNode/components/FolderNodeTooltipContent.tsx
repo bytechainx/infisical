@@ -46,14 +46,14 @@ export const FolderNodeTooltipContent = ({ action, access, actionRuleMap, subjec
         <>
           <div className="flex items-center gap-1.5 text-success capitalize">
             <CircleCheckIcon className="size-3.5" />
-            <span>Full {formatActionName(action)} Permissions</span>
+            <span>完整 {formatActionName(action)} 权限</span>
           </div>
           <p className="text-accent">
-            Policy grants unconditional{" "}
+            策略无条件授予{" "}
             <span className="font-medium text-foreground">
               {formatActionName(action).toLowerCase()}
             </span>{" "}
-            permission for {subject.replaceAll("-", " ")} in this folder.
+            的权限 {subject.replaceAll("-", " ")} 在此文件夹中。
           </p>
         </>
       );
@@ -63,14 +63,14 @@ export const FolderNodeTooltipContent = ({ action, access, actionRuleMap, subjec
         <>
           <div className="flex items-center gap-1.5 text-warning capitalize">
             <CircleMinusIcon className="size-3.5" />
-            <span>Conditional {formatActionName(action)} Permissions</span>
+            <span>按条件 {formatActionName(action)} 权限</span>
           </div>
           <p className="mb-1 text-accent">
-            Policy conditionally allows{" "}
+            策略有条件允许{" "}
             <span className="font-medium text-foreground">
               {formatActionName(action).toLowerCase()}
             </span>{" "}
-            permission for {subject.replaceAll("-", " ")} in this folder.
+            的权限 {subject.replaceAll("-", " ")} 在此文件夹中。
           </p>
           <ul className="flex list-disc flex-col gap-2 pl-4">
             {actionRuleMap.map((ruleMap, index) => {
@@ -85,8 +85,8 @@ export const FolderNodeTooltipContent = ({ action, access, actionRuleMap, subjec
               ) {
                 return (
                   <li key={`${action}_${index + 1}`}>
-                    <span className="italic">{rule.inverted ? "Forbids" : "Allows"}</span>
-                    <span> when:</span>
+                    <span className="italic">{rule.inverted ? "禁止" : "允许"}</span>
+                    <span> 当以下条件满足时：</span>
                     {Object.entries(rule.conditions).map(([key, condition]) => {
                       if (key.match(/secretPath|environment/)) {
                         return null;
@@ -138,14 +138,14 @@ export const FolderNodeTooltipContent = ({ action, access, actionRuleMap, subjec
         <>
           <div className="flex items-center gap-1.5 text-danger capitalize">
             <CircleXIcon className="size-3.5" />
-            <span>No {formatActionName(action)} Permissions</span>
+            <span>否 {formatActionName(action)} 权限</span>
           </div>
           <p className="text-accent">
-            Policy always forbids{" "}
+            策略始终禁止{" "}
             <span className="font-medium text-foreground">
               {formatActionName(action).toLowerCase()}
             </span>{" "}
-            permission for {subject.replaceAll("-", " ")} in this folder.
+            的权限 {subject.replaceAll("-", " ")} 在此文件夹中。
           </p>
         </>
       );

@@ -13,7 +13,7 @@ export const NotPortedPage = () => {
   return (
     <Empty>
       <EmptyHeader>
-        <EmptyTitle>This page isn&apos;t in v4 yet</EmptyTitle>
+        <EmptyTitle>此页面尚未迁移至 v4</EmptyTitle>
       </EmptyHeader>
     </Empty>
   );

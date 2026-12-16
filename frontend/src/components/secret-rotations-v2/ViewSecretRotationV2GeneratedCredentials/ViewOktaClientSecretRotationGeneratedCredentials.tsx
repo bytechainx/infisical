@@ -19,16 +19,16 @@ export const ViewOktaClientSecretRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Client ID">{activeCredentials?.clientId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Client Secret">
+          <CredentialDisplay label="客户端 ID">{activeCredentials?.clientId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="客户端密钥">
             {activeCredentials?.clientSecret}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Client ID">{inactiveCredentials?.clientId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Client Secret">
+          <CredentialDisplay label="客户端 ID">{inactiveCredentials?.clientId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="客户端密钥">
             {inactiveCredentials?.clientSecret}
           </CredentialDisplay>
         </>

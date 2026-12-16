@@ -44,19 +44,19 @@ const generateFormSchema = (availableEnvironmentNames: string[]) => {
       .string()
       .min(1)
       .refine((val) => isValidPath(val), {
-        message: "Vault secret path has to be a valid path"
+        message: "Vault 密钥路径必须是有效路径"
       }),
     vaultEnginePath: z
       .string()
       .min(1)
       .refine((val) => isValidPath(val), {
-        message: "Vault engine path has to be a valid path"
+        message: "Vault 引擎路径必须是有效路径"
       }),
     vaultSecretPath: z
       .string()
       .min(1)
       .refine((val) => isValidPath(val), {
-        message: "Vault secret path has to be a valid path"
+        message: "Vault 密钥路径必须是有效路径"
       }),
     selectedSourceEnvironment: z.enum(availableEnvironmentNames as any as [string, ...string[]])
   });
@@ -120,7 +120,7 @@ export const HashicorpVaultConfigurePage = () => {
 
   return integrationAuth ? (
     <div className="flex h-full w-full flex-col items-center justify-center gap-6">
-      <PageTitle title="Set Up Vault Integration" />
+      <PageTitle title="配置 Vault 集成" />
       <form onSubmit={handleSubmit(handleFormSubmit)} noValidate className="w-full max-w-lg">
         <Card>
           <CardHeader>
@@ -129,14 +129,13 @@ export const HashicorpVaultConfigurePage = () => {
                 src="/images/integrations/Vault.png"
                 height={30}
                 width={30}
-                alt="HCP Vault logo"
+                alt="HCP Vault 徽标"
               />
-              HashiCorp Vault Integration
+              HashiCorp Vault 集成
               <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/hashicorp-vault" />
             </CardTitle>
             <CardDescription>
-              Select which environment or folder in Infisical you want to sync to which path in
-              HashiCorp Vault.
+              选择您希望同步的 Infisical 环境或文件夹，以及对应的 HashiCorp Vault 路径。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -146,7 +145,7 @@ export const HashicorpVaultConfigurePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HashicorpVaultConfigurePage-field-1">
-                    Project Environment
+                    项目环境
                     <span className="text-danger">*</span>
                   </FieldLabel>
                   <Select value={field.value} onValueChange={field.onChange}>
@@ -184,7 +183,7 @@ export const HashicorpVaultConfigurePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HashicorpVaultConfigurePage-field-2">
-                    Secrets Path
+                    密钥路径
                     <span className="text-danger">*</span>
                   </FieldLabel>
                   <Input
@@ -199,7 +198,7 @@ export const HashicorpVaultConfigurePage = () => {
                   />
                   {!error && (
                     <FieldDescription id="HashicorpVaultConfigurePage-field-2-feedback">
-                      A path to your secrets in Infisical.
+                      您密钥在 Infisical 中的路径。
                     </FieldDescription>
                   )}
                   {Boolean(error) && (
@@ -217,7 +216,7 @@ export const HashicorpVaultConfigurePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HashicorpVaultConfigurePage-field-3">
-                    Vault KV Secrets Engine Path
+                    Vault KV 密钥引擎路径
                     <span className="text-danger">*</span>
                   </FieldLabel>
                   <Input
@@ -232,7 +231,7 @@ export const HashicorpVaultConfigurePage = () => {
                   />
                   {!error && (
                     <FieldDescription id="HashicorpVaultConfigurePage-field-3-feedback">
-                      A path where your KV Secrets Engine is enabled.
+                      启用了您 KV Secrets Engine 的路径。
                     </FieldDescription>
                   )}
                   {Boolean(error) && (
@@ -250,7 +249,7 @@ export const HashicorpVaultConfigurePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HashicorpVaultConfigurePage-field-4">
-                    Vault Secret(s) Path
+                    Vault 密钥路径
                     <span className="text-danger">*</span>
                   </FieldLabel>
                   <Input
@@ -265,7 +264,7 @@ export const HashicorpVaultConfigurePage = () => {
                   />
                   {!error && (
                     <FieldDescription id="HashicorpVaultConfigurePage-field-4-feedback">
-                      A path for storing secrets within the KV Secrets Engine.
+                      用于在 KV Secrets Engine 中存储密钥的路径。
                     </FieldDescription>
                   )}
                   {Boolean(error) && (
@@ -279,23 +278,22 @@ export const HashicorpVaultConfigurePage = () => {
           </CardContent>
           <CardFooter className="justify-end border-t pt-4">
             <Button type="submit" isPending={isSubmitting} variant="project">
-              Create Integration
+              创建集成
             </Button>
           </CardFooter>
         </Card>
       </form>
       <Alert variant="info" className="w-full max-w-lg">
         <InfoIcon />
-        <AlertTitle>Pro Tip</AlertTitle>
+        <AlertTitle>实用提示</AlertTitle>
         <AlertDescription>
-          After creating an integration, your secrets will start syncing immediately. This might
-          cause an unexpected override of current secrets in Vault with secrets from Infisical.
+          创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 Vault 中的现有密钥。
         </AlertDescription>
       </Alert>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Vault Integration" />
+      <PageTitle title="配置 Vault 集成" />
       {isintegrationAuthLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -307,7 +305,7 @@ export const HashicorpVaultConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -316,7 +314,7 @@ export const HashicorpVaultConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

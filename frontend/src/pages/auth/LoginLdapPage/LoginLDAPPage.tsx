@@ -48,7 +48,7 @@ export const LoginLdapPage = () => {
 
       if (!nextUrl) {
         createNotification({
-          text: "Login unsuccessful. Double-check your credentials and try again.",
+          text: "登录失败，请核对凭据后重试。",
           type: "error"
         });
 
@@ -58,7 +58,7 @@ export const LoginLdapPage = () => {
       saveLastLogin({ method: LoginMethod.LDAP, organizationSlug });
 
       createNotification({
-        text: "Successfully logged in",
+        text: "登录成功",
         type: "success"
       });
 
@@ -66,7 +66,7 @@ export const LoginLdapPage = () => {
       window.close();
     } catch {
       createNotification({
-        text: "Login unsuccessful. Double-check your credentials and try again.",
+        text: "登录失败，请核对凭据后重试。",
         type: "error"
       });
     }
@@ -84,7 +84,7 @@ export const LoginLdapPage = () => {
           <CardHeader className="mb-4 gap-4">
             <div className="flex items-center gap-1.5">
               <IconButton
-                aria-label="Back to login"
+                aria-label="返回登录"
                 variant="ghost-muted"
                 size="xs"
                 className="-ml-2"
@@ -93,7 +93,7 @@ export const LoginLdapPage = () => {
                 <ChevronLeft />
               </IconButton>
               <CardTitle className="ml-0.5 bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-                LDAP Login
+                LDAP 登录
               </CardTitle>
             </div>
           </CardHeader>
@@ -104,7 +104,7 @@ export const LoginLdapPage = () => {
                 value={organizationSlug}
                 onChange={(e) => setOrganizationSlug(e.target.value)}
                 type="text"
-                placeholder="Enter your organization slug..."
+                placeholder="输入您的组织 Slug..."
                 required
                 className="h-10"
               />
@@ -115,7 +115,7 @@ export const LoginLdapPage = () => {
               onChange={(e) => setUsername(e.target.value)}
               type="text"
               autoComplete="username"
-              placeholder="Enter your LDAP username..."
+              placeholder="输入您的 LDAP 用户名..."
               required
               disabled={passedUsername !== undefined}
               className="h-10"
@@ -125,13 +125,13 @@ export const LoginLdapPage = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               type="password"
-              placeholder="Enter your LDAP password..."
+              placeholder="输入您的 LDAP 密码..."
               required
               autoComplete="current-password"
               className="h-10"
             />
             <Button type="submit" variant="project" size="lg" isFullWidth isDisabled={!isFormValid}>
-              Continue with LDAP
+              使用 LDAP 继续
             </Button>
           </CardContent>
         </AuthPagePanel>

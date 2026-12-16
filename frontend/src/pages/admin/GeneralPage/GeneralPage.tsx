@@ -17,8 +17,8 @@ export const GeneralPage = () => {
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="General"
-            description="Manage general settings for your Infisical instance."
+            title="常规"
+            description="管理您的 Infisical 实例的常规设置。"
           />
           <div className="space-y-6">
             <GeneralPageForm />

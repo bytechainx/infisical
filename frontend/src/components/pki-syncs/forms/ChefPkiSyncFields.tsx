@@ -31,16 +31,13 @@ export const ChefPkiSyncFields = () => {
         render={({ field: { value, onChange, ...field }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Data Bag Name
+              数据包名称
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Enter your Chef data bag name where certificates will be stored. This data bag
-                  will be used to store SSL/TLS certificates, private keys, and certificate chains.
-                  Data bag names must contain only alphanumeric characters, underscores, and
-                  hyphens.
+                  输入用于存储证书的 Chef Data Bag 名称。此 Data Bag 将用于存储 SSL/TLS 证书、私钥和证书链。Data Bag 名称只能包含字母、数字、下划线和连字符。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

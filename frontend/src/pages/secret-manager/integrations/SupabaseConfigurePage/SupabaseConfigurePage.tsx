@@ -90,14 +90,14 @@ export const SupabaseConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Supabase Integration" />
+      <PageTitle title="配置 Supabase 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Supabase Integration</CardTitle>
+          <CardTitle>Supabase 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="SupabaseConfigurePage-field-1">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="SupabaseConfigurePage-field-1">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -122,17 +122,17 @@ export const SupabaseConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="SupabaseConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="SupabaseConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="SupabaseConfigurePage-field-2"
               aria-describedby="SupabaseConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="SupabaseConfigurePage-field-3">Supabase Project</FieldLabel>
+            <FieldLabel htmlFor="SupabaseConfigurePage-field-3">Supabase 项目</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -157,7 +157,7 @@ export const SupabaseConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -171,14 +171,14 @@ export const SupabaseConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Supabase Integration" />
+      <PageTitle title="配置 Supabase 集成" />
       <div />
     </>
   );

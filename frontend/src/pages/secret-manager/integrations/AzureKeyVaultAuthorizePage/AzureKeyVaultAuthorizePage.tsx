@@ -50,7 +50,7 @@ export function AzureKeyVaultAuthorizePage() {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Azure Key Vault Integration" />
+      <PageTitle title="授权 Azure Key Vault 集成" />
       <link rel="icon" href="/infisical.ico" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
@@ -59,12 +59,12 @@ export function AzureKeyVaultAuthorizePage() {
               src="/images/integrations/Microsoft Azure.png"
               height={30}
               width={30}
-              alt="Azure Key Vault logo"
+              alt="Azure Key Vault 徽标"
             />
-            <span>Azure Key Vault Integration</span>
+            <span>Azure Key Vault 集成</span>
           </CardTitle>
           <CardDescription>
-            Authenticate with a specific tenant ID or let OAuth handle it automatically.
+            使用特定的租户 ID 进行身份验证，或让 OAuth 自动处理。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -74,7 +74,7 @@ export function AzureKeyVaultAuthorizePage() {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -87,7 +87,7 @@ export function AzureKeyVaultAuthorizePage() {
               name="tenantId"
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="azurekeyvault-tenantid">Tenant ID (optional)</FieldLabel>
+                  <FieldLabel htmlFor="azurekeyvault-tenantid">租户 ID（可选）</FieldLabel>
                   <Input
                     {...field}
                     placeholder="2e39537c-9a01-4bd6-a7b8-c3b88cbb8db9"
@@ -104,7 +104,7 @@ export function AzureKeyVaultAuthorizePage() {
           </CardContent>
           <CardFooter className="justify-end">
             <Button size="sm" type="submit" variant="project">
-              Connect to Azure Key Vault
+              连接到 Azure Key Vault
             </Button>
           </CardFooter>
         </form>

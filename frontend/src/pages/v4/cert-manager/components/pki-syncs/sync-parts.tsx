@@ -49,11 +49,11 @@ export const SYNC_STATE: Record<
     order: number;
   }
 > = {
-  [PkiSyncStatus.Failed]: { label: "Failed to sync", tone: "bad", icon: "alert", order: 0 },
-  [PkiSyncStatus.Pending]: { label: "Queued", tone: "neutral", icon: "clock", order: 1 },
-  [PkiSyncStatus.Running]: { label: "Syncing", tone: "neutral", icon: "clock", order: 1 },
-  [PkiSyncStatus.Succeeded]: { label: "Synced", tone: "ok", icon: "check-c", order: 2 },
-  never: { label: "Not synced", tone: "neutral", icon: "clock", order: 3 }
+  [PkiSyncStatus.Failed]: { label: "同步失败", tone: "bad", icon: "alert", order: 0 },
+  [PkiSyncStatus.Pending]: { label: "排队中", tone: "neutral", icon: "clock", order: 1 },
+  [PkiSyncStatus.Running]: { label: "同步中", tone: "neutral", icon: "clock", order: 1 },
+  [PkiSyncStatus.Succeeded]: { label: "已同步", tone: "ok", icon: "check-c", order: 2 },
+  never: { label: "未同步", tone: "neutral", icon: "clock", order: 3 }
 };
 
 export const syncStateOf = (sync: TPkiSync): SyncState => sync.syncStatus ?? "never";
@@ -91,7 +91,7 @@ export const SyncStatus = ({ sync, badge }: { sync: TPkiSync; badge?: BadgeSize 
     sync.syncStatus === PkiSyncStatus.Succeeded || sync.syncStatus === PkiSyncStatus.Failed;
   if (!sync.syncStatus) {
     return (
-      <Tooltip content="This sync hasn't run yet, so nothing has been pushed to the destination.">
+      <Tooltip content="此同步尚未运行，因此尚未向目标推送任何内容。">
         {status}
       </Tooltip>
     );
@@ -103,7 +103,7 @@ export const SyncStatus = ({ sync, badge }: { sync: TPkiSync; badge?: BadgeSize 
       content={
         <Stack gap={8}>
           {sync.lastSyncedAt && (
-            <span>Last synced {formatDateTime(String(sync.lastSyncedAt))}</span>
+            <span>上次同步 {formatDateTime(String(sync.lastSyncedAt))}</span>
           )}
           {failure && <span style={{ whiteSpace: "pre-wrap" }}>{failure}</span>}
         </Stack>
@@ -222,7 +222,7 @@ export const AutoSyncOff = ({ badge }: { badge?: BadgeSize }) => (
     reason="Certificate changes aren't synced to the destination until you turn auto-sync back on."
     data-row-interactive
   >
-    Auto-sync off
+    自动同步已关闭
   </Badge>
 );
 
@@ -285,7 +285,7 @@ export const PkiSyncMenuItems = ({
     <>
       <DropdownMenuItem onSelect={onCopyId}>
         <Icon name="copy" />
-        Copy sync ID
+        复制同步 ID
       </DropdownMenuItem>
       {syncOption?.canImportCertificates && (
         <DropdownMenuItem
@@ -293,7 +293,7 @@ export const PkiSyncMenuItems = ({
           onSelect={() => onOpen("import")}
         >
           <Icon name="download" />
-          Import certificates from {name}
+          从以下来源导入证书 {name}
         </DropdownMenuItem>
       )}
       {syncOption?.canRemoveCertificates && (
@@ -302,7 +302,7 @@ export const PkiSyncMenuItems = ({
           onSelect={() => onOpen("remove")}
         >
           <Icon icon={EraserIcon} />
-          Remove synced certificates
+          移除已同步的证书
         </DropdownMenuItem>
       )}
       <DropdownMenuItem
@@ -310,7 +310,7 @@ export const PkiSyncMenuItems = ({
         onSelect={onToggleAutoSync}
       >
         <Icon icon={sync.isAutoSyncEnabled ? ToggleLeftIcon : ToggleRightIcon} />
-        {sync.isAutoSyncEnabled ? "Turn off auto-sync" : "Turn on auto-sync"}
+        {sync.isAutoSyncEnabled ? "关闭自动同步" : "开启自动同步"}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem
@@ -319,7 +319,7 @@ export const PkiSyncMenuItems = ({
         onSelect={() => onOpen("delete")}
       >
         <Icon name="trash" />
-        Delete sync
+        删除同步
       </DropdownMenuItem>
     </>
   );
@@ -366,14 +366,14 @@ const PaloAltoReplacementField = ({
   );
   return (
     <Field
-      label="Replacement certificate"
-      description="The SSL/TLS service profile can't be left without a certificate. Choose the one it should switch to."
+      label="替换证书"
+      description="SSL/TLS 服务配置文件不能没有证书。请选择要切换到的证书。"
     >
       <Combobox
-        label="Replacement certificate"
+        label="替换证书"
         loading={isPending || syncPending}
         value={(value.replacementCertificateName as string | undefined) ?? ""}
-        placeholder="Select a certificate on the device"
+        placeholder="选择设备上的证书"
         options={options.map((certificate) => ({
           value: certificate.name,
           label: getPaloAltoNetworksProfileLabel(certificate)
@@ -439,15 +439,15 @@ export const PkiSyncDialog = ({
   return (
     <>
       <AlertDialog open={dialog?.kind === "delete"} onOpenChange={(next) => !next && close()}>
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${sync?.name ?? "sync"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${sync?.name ?? "sync"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes the {name} certificate sync. You can&apos;t undo this.
+              此操作将永久删除该 {name} 证书同步。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -466,7 +466,7 @@ export const PkiSyncDialog = ({
                 if (done) onDeleted?.();
               }}
             >
-              Delete sync
+              删除同步
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -474,14 +474,13 @@ export const PkiSyncDialog = ({
       <AlertDialog open={dialog?.kind === "import"} onOpenChange={(next) => !next && close()}>
         <AlertDialogContent pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Import certificates from {name}?</AlertDialogTitle>
+            <AlertDialogTitle>从以下来源导入证书 {name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Infisical retrieves the certificates in {name} and makes them available here. Only
-              certificates that aren&apos;t imported yet are processed.
+              Infisical 将检索以下位置中的证书 {name} 并使其在此处可用。仅处理尚未导入的证书。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
@@ -498,7 +497,7 @@ export const PkiSyncDialog = ({
                 );
               }}
             >
-              Import certificates
+              导入证书
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -506,10 +505,9 @@ export const PkiSyncDialog = ({
       <AlertDialog open={dialog?.kind === "remove"} onOpenChange={(next) => !next && close()}>
         <AlertDialogContent tone="danger" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove synced certificates from {name}?</AlertDialogTitle>
+            <AlertDialogTitle>移除已同步的证书，目标为 {name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              This deletes the certificates the sync added to {name}. Certificates added there any
-              other way stay.
+              这将删除同步已添加到以下目标的证书： {name}。通过其他方式添加到该处的证书将予以保留。
             </AlertDialogDescription>
           </AlertDialogHeader>
           {sync && hasPkiSyncRemovalOptions(sync.destination) && (
@@ -520,7 +518,7 @@ export const PkiSyncDialog = ({
             />
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -539,7 +537,7 @@ export const PkiSyncDialog = ({
                 );
               }}
             >
-              Remove certificates
+              移除证书
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

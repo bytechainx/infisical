@@ -154,12 +154,12 @@ export const AddToProductDialog = ({
 
     if (failedCount) {
       createNotification({
-        text: `Added ${actorLabel} to ${targetProjects.length - failedCount} of ${targetProjects.length} ${product.name} projects`,
+        text: `已将 ${actorLabel} 添加到 ${targetProjects.length - failedCount}/${targetProjects.length} 个 ${product.name} 项目`,
         type: "warning"
       });
     } else {
       createNotification({
-        text: `Successfully added ${actorLabel} to ${product.name}`,
+        text: `已成功将 ${actorLabel} 添加到 ${product.name}`,
         type: "success"
       });
     }
@@ -173,7 +173,7 @@ export const AddToProductDialog = ({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
-            Choose a product, then the projects to add this {actorLabel} to.
+            选择一个产品，然后选择要添加此项的项目： {actorLabel} 至。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
@@ -182,7 +182,7 @@ export const AddToProductDialog = ({
             name="productType"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="add-to-product-product">Product</FieldLabel>
+                <FieldLabel htmlFor="add-to-product-product">产品</FieldLabel>
                 <Select
                   value={value ?? ""}
                   onValueChange={(type) => {
@@ -199,8 +199,8 @@ export const AddToProductDialog = ({
                     <SelectValue
                       placeholder={
                         !isProjectsLoading && isMembershipsReady && !availableProducts.length
-                          ? "Already a member of everything you can access"
-                          : "Select a product..."
+                          ? "已是您可访问的所有项的成员"
+                          : "选择产品..."
                       }
                     />
                   </SelectTrigger>
@@ -221,7 +221,7 @@ export const AddToProductDialog = ({
                 <FieldError>
                   {error?.message ??
                     (isMembershipsError
-                      ? `Could not load this ${actorLabel}'s memberships. Close and try again.`
+                      ? `无法加载此 ${actorLabel} 的成员资格。请关闭后重试。`
                       : undefined)}
                 </FieldError>
               </Field>
@@ -233,7 +233,7 @@ export const AddToProductDialog = ({
               name="projects"
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="add-to-product-projects">Projects</FieldLabel>
+                  <FieldLabel htmlFor="add-to-product-projects">项目</FieldLabel>
                   <Combobox
                     id="add-to-product-projects"
                     multiple
@@ -242,11 +242,11 @@ export const AddToProductDialog = ({
                     options={productProjects}
                     getOptionValue={(option) => option.id}
                     getOptionLabel={(option) => option.name}
-                    placeholder="Select projects..."
-                    searchPlaceholder="Search projects..."
+                    placeholder="选择项目..."
+                    searchPlaceholder="搜索项目..."
                     searchAriaLabel="Search projects"
                     clearAriaLabel="Clear all projects"
-                    emptyMessage="No projects found."
+                    emptyMessage="未找到项目。"
                     isError={Boolean(error)}
                     modal
                   />
@@ -261,7 +261,7 @@ export const AddToProductDialog = ({
               name="role"
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="add-to-product-role">Role</FieldLabel>
+                  <FieldLabel htmlFor="add-to-product-role">角色</FieldLabel>
                   <ProjectRoleSelect
                     inputId="add-to-product-role"
                     value={value}
@@ -283,7 +283,7 @@ export const AddToProductDialog = ({
               isDisabled={isSubmitting}
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -291,7 +291,7 @@ export const AddToProductDialog = ({
               isPending={isSubmitting}
               isDisabled={isSubmitting || !isMembershipsReady || !product}
             >
-              Add to Product
+              添加到产品
             </Button>
           </DialogFooter>
         </form>

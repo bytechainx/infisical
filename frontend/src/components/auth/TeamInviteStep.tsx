@@ -83,12 +83,12 @@ export default function TeamInviteStep({
       if (data.grantFailures) {
         createNotification({
           type: "warning",
-          text: "Invites were sent, but some product access could not be granted. Grant access from each product's Access Control page."
+          text: "邀请已发送，但部分产品访问权限未能授予。请从各产品的访问控制页面授予访问权限。"
         });
       } else {
         createNotification({
           type: "success",
-          text: `${parsed.length} invitation${parsed.length === 1 ? "" : "s"} sent`
+          text: `已发送 ${parsed.length} 份邀请${parsed.length === 1 ? "" : "s"}`
         });
       }
     } catch {
@@ -109,13 +109,13 @@ export default function TeamInviteStep({
             {t("signup.step5-invite-team")}
           </CardTitle>
           <CardDescription className="text-sm text-label">
-            Bring in the people who&apos;ll work with {productName ?? "Infisical"} day to day.
+            邀请将参与协作的人员： {productName ?? "Infisical"} 日常使用。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={Boolean(validationError)}>
             <EmailInput
-              aria-label="Teammate emails"
+              aria-label="团队成员邮箱"
               aria-describedby="signup-invite-feedback"
               value={emails}
               isDisabled={isSending}
@@ -134,8 +134,8 @@ export default function TeamInviteStep({
               description={
                 grantCount > 0 ? (
                   <>
-                    They&apos;ll join your organization and get access to the{" "}
-                    {grantCount > 1 ? "products" : "product"} you just set up.
+                    他们将加入您的组织并可访问{" "}
+                    {grantCount > 1 ? "产品" : "产品"} 您刚刚设置的。
                   </>
                 ) : undefined
               }
@@ -143,11 +143,11 @@ export default function TeamInviteStep({
           </Field>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Button variant="neutral" onClick={onBack} isDisabled={isSending}>
-              Back
+              返回
             </Button>
             <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
               <Button onClick={() => onComplete()} isDisabled={isSending} variant="ghost">
-                Skip for now
+                暂时跳过
               </Button>
               <Button
                 onClick={() => {
@@ -161,7 +161,7 @@ export default function TeamInviteStep({
                 isPending={isSending}
                 isDisabled={!emails.length && !draft.trim()}
               >
-                Send invites
+                发送邀请
               </Button>
             </div>
           </div>

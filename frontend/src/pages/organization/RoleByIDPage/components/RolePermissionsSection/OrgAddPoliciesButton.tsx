@@ -21,7 +21,7 @@ export const OrgAddPoliciesButton = ({ isDisabled, invalidSubjects }: Props) => 
     >
       <Button type="button" isDisabled={isDisabled} variant="outline">
         <PlusIcon />
-        Add Policies
+        添加策略
       </Button>
     </OrgPolicySelectionPopover>
   );

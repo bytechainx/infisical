@@ -75,11 +75,11 @@ const isOAuthVariable = (variable: TAgentVaultVariable) =>
 
 const UsedBy = ({ variable }: { variable: TAgentVaultVariable }) => {
   const services = variable.usedByServices;
-  if (!services.length) return <Meta>Unused</Meta>;
+  if (!services.length) return <Meta>未使用</Meta>;
   return (
     <NameList
-      label={`Services that use ${variable.key}`}
-      caption="More services that use this variable."
+      label={`使用 ${variable.key} 的服务`}
+      caption="使用此变量的更多服务。"
       shown={SERVICES_SHOWN}
       wrap={false}
       items={services.map((service) => {
@@ -89,8 +89,8 @@ const UsedBy = ({ variable }: { variable: TAgentVaultVariable }) => {
           name: service.name,
           media: <ServiceIcon hostPattern={service.hostPattern} serviceType={service.type} />,
           tooltip: bundles.length
-            ? `In ${bundles.map((bundle) => bundle.name).join(", ")}`
-            : "Not in an access bundle yet",
+            ? `在 ${bundles.map((bundle) => bundle.name).join(", ")} 中`
+            : "尚未加入任何访问包",
           detail: service.hostPattern
         };
       })}
@@ -158,7 +158,7 @@ const VariableMenu = ({
     {canCopy && (
       <DropdownMenuItem onSelect={onCopy}>
         <Icon name="copy" />
-        Copy value
+        复制值
       </DropdownMenuItem>
     )}
     {canAuthorize && (
@@ -174,7 +174,7 @@ const VariableMenu = ({
     {canDelete && (
       <DropdownMenuItem variant="destructive" onSelect={onDelete}>
         <Icon name="trash" />
-        Delete variable
+        删除变量
       </DropdownMenuItem>
     )}
   </>
@@ -204,11 +204,11 @@ const DeleteVariableDialog = ({
     <AlertDialog open={Boolean(variable)} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent tone="danger">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${variable?.key ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${variable?.key ?? ""}？`}</AlertDialogTitle>
           <AlertDialogDescription>{deleteDescription}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{inUse ? "Close" : "Cancel"}</AlertDialogCancel>
+          <AlertDialogCancel>{inUse ? "关闭" : "取消"}</AlertDialogCancel>
           {!inUse && (
             <AlertDialogAction
               variant="destructive"
@@ -223,7 +223,7 @@ const DeleteVariableDialog = ({
                 onClose();
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           )}
         </AlertDialogFooter>
@@ -234,11 +234,11 @@ const DeleteVariableDialog = ({
 
 const VariablesHeader = ({ isPersonal, actions }: { isPersonal: boolean; actions?: ReactNode }) => (
   <PageHeader
-    title={isPersonal ? "Personal variables" : "Global variables"}
+    title={isPersonal ? "个人变量" : "全局变量"}
     description={
       isPersonal
-        ? "Values your personal values use in the services that ask each member for one."
-        : "Values and OAuth sign-ins that services use in their credentials."
+        ? "在要求每位成员单独提供值的服务中所使用的个人值。"
+        : "服务在其凭据中使用的值和 OAuth 登录信息。"
     }
     badges={<DocumentationLink href={AgentVaultDocs.variables} subject="variables" />}
     actions={actions}
@@ -270,7 +270,7 @@ const RetirementNotice = ({
 }) => (
   <Alert
     tone="warn"
-    title={isPersonal ? "Personal variables are being retired" : "Variables are being retired"}
+    title={isPersonal ? "个人变量即将停用" : "变量功能即将停用"}
     badges={
       <DocumentationLink href={AgentVaultDocs.movingOffVariables} subject="moving off variables" />
     }
@@ -425,7 +425,7 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
   const columns: DataTableColumn<TAgentVaultVariable>[] = [
     {
       id: "key",
-      header: "Key",
+      header: "密钥",
       primary: true,
       mono: true,
       sortable: true,
@@ -438,23 +438,23 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
       : [
           {
             id: "type",
-            header: "Type",
+            header: "类型",
             width: 96,
             render: (variable: TAgentVaultVariable) => (
-              <span>{isOAuthVariable(variable) ? "OAuth" : "Text"}</span>
+              <span>{isOAuthVariable(variable) ? "OAuth" : "文本"}</span>
             )
           } satisfies DataTableColumn<TAgentVaultVariable>
         ]),
     {
       id: "value",
-      header: "Value",
+      header: "值",
       grow: true,
       minWidth: 200,
       render: (variable) => {
         if (isOAuthVariable(variable) && isAuthorizing && authorizing?.id === variable.id)
           return (
             <Inline gap={8} align="center" wrap={false}>
-              <Meta>Waiting for sign-in...</Meta>
+              <Meta>等待登录...</Meta>
               <Button
                 variant="ghost"
                 size="xs"
@@ -464,7 +464,7 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
                   setAuthorizing(undefined);
                 }}
               >
-                Cancel
+                取消
               </Button>
             </Inline>
           );
@@ -483,14 +483,14 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
     },
     {
       id: "serviceCount",
-      header: "Used by",
+      header: "使用方",
       sortable: true,
       width: 304,
       render: (variable) => <UsedBy variable={variable} />
     },
     {
       id: "updated",
-      header: "Updated",
+      header: "已更新",
       width: 128,
       render: (variable) => <DateCell value={variable.updatedAt} />
     }
@@ -504,7 +504,7 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
           inline: canEdit
             ? [
                 {
-                  label: "Edit variable",
+                  label: "编辑变量",
                   icon: "pencil",
                   onSelect: openEdit
                 }
@@ -536,7 +536,7 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
       disabledReason={isAtLimit ? limitReason : undefined}
       onClick={openCreate}
     >
-      Create OAuth variable
+      创建 OAuth 变量
     </Button>
   );
 
@@ -545,13 +545,13 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
       <VariablesHeader isPersonal={isPersonal} actions={createAction} />
       <RetirementNotice isPersonal={isPersonal} canAddOAuth={canAddOAuth} />
       <FilterBar
-        label={isPersonal ? "Personal variable filters" : "Global variable filters"}
+        label={isPersonal ? "个人变量筛选器" : "全局变量筛选器"}
         searchValue={search}
         search={
           <Input
             icon="search"
-            aria-label="Search variables"
-            placeholder="Search variables..."
+            aria-label="搜索变量"
+            placeholder="搜索变量..."
             slashShortcut
             maxLength={255}
             value={search}
@@ -563,7 +563,7 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
         }
       />
       <DataTable
-        label={isPersonal ? "Personal variables" : "Global variables"}
+        label={isPersonal ? "个人变量" : "全局变量"}
         rows={variables}
         columns={columns}
         loading={isPending}
@@ -583,11 +583,11 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
               size="sm"
               media="bare"
               icon="braces"
-              title={isPersonal ? "No personal variables" : "No global variables"}
+              title={isPersonal ? "暂无个人变量" : "无全局变量"}
               description={
                 isPersonal
-                  ? "Enter values directly in your personal values instead."
-                  : "Put values directly in a service's credential instead."
+                  ? "请直接在您的个人值中输入值。"
+                  : "改为将值直接放入服务的凭据中。"
               }
             />
           )
@@ -595,7 +595,7 @@ const Variables = ({ projectId, scope }: { projectId: string; scope: AgentVaultV
         pagination={
           totalCount > 0 ? (
             <Pagination
-              label="Variable pages"
+              label="变量页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -647,8 +647,8 @@ export const AgentVaultVariablesPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Variables" />
-        <PageLoader label="Loading variables" />
+        <PageTitle title="变量" />
+        <PageLoader label="正在加载变量" />
       </>
     );
   const canReadGlobalVariables = permission.can(
@@ -663,7 +663,7 @@ export const AgentVaultVariablesPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title={isPersonal ? "Personal Variables" : "Global Variables"} />
+      <PageTitle title={isPersonal ? "个人变量" : "全局变量"} />
       <Variables key={`${projectId}:${scope}`} projectId={projectId} scope={scope} />
     </TooltipProvider>
   );

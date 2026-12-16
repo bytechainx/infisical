@@ -2,7 +2,7 @@ import { PreserveItemOnRenewalField } from "./PreserveItemOnRenewalField";
 
 export const F5BigIpSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve certificate on renewal"
-    description="Applies to certificate renewals only. When enabled, the renewed certificate replaces the existing one under the same name, so any profile that uses it keeps working. When disabled, it is uploaded with a new name and the original stays on the BIG-IP."
+    label="续订时保留证书"
+    description="仅适用于证书续订。启用后，续订的证书将以相同名称替换现有证书，所有使用该证书的配置文件均可继续正常使用。禁用后，将以新名称上传，原证书将保留在 BIG-IP 上。"
   />
 );

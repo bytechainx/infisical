@@ -7,12 +7,12 @@ import {
 type TAccessDurationOption = { value: string; label: string };
 
 const ACCESS_DURATION_PRESETS: TAccessDurationOption[] = [
-  { value: "15m", label: "15 minutes" },
-  { value: "1h", label: "1 hour" },
-  { value: "4h", label: "4 hours" },
-  { value: "1d", label: "1 day" },
-  { value: "3d", label: "3 days" },
-  { value: "7d", label: "1 week" }
+  { value: "15m", label: "15 分钟" },
+  { value: "1h", label: "1 小时" },
+  { value: "4h", label: "4 小时" },
+  { value: "1d", label: "1 天" },
+  { value: "3d", label: "3 天" },
+  { value: "7d", label: "1 周" }
 ];
 
 export const getAccessDurationOptions = (maxSeconds?: number | null): TAccessDurationOption[] => {

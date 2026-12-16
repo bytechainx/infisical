@@ -70,7 +70,7 @@ export const QoverySyncFields = () => {
               id="secret-sync-qovery-organization-id-label"
               htmlFor="secret-sync-qovery-organization-id"
             >
-              Organization
+              组织
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -91,7 +91,7 @@ export const QoverySyncFields = () => {
                   setValue("destinationConfig.environmentName", "");
                 }}
                 options={organizations}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -112,7 +112,7 @@ export const QoverySyncFields = () => {
               id="secret-sync-qovery-project-id-label"
               htmlFor="secret-sync-qovery-project-id"
             >
-              Project
+              项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -131,7 +131,7 @@ export const QoverySyncFields = () => {
                   setValue("destinationConfig.environmentName", "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -152,7 +152,7 @@ export const QoverySyncFields = () => {
               id="secret-sync-qovery-environment-id-label"
               htmlFor="secret-sync-qovery-environment-id"
             >
-              Environment <span className="text-xs text-muted">(optional)</span>
+              环境 <span className="text-xs text-muted">（可选）</span>
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -177,15 +177,14 @@ export const QoverySyncFields = () => {
                   setValue("destinationConfig.environmentName", "");
                 }}
                 options={environments}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
                 modal
               />
               <FieldDescription id="secret-sync-qovery-environment-id-description">
-                Leave empty to sync at the project level, or select an environment to sync at the
-                environment level.
+                留空以按项目级别同步，或选择一个环境以按环境级别同步。
               </FieldDescription>
               <FieldError id="secret-sync-qovery-environment-id-error" errors={[error]} />
             </FieldContent>

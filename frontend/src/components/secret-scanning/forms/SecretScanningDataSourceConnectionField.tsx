@@ -70,7 +70,7 @@ export const SecretScanningDataSourceConnectionField = ({
           <Field data-invalid={Boolean(error)} data-disabled={isUpdate}>
             <div className="flex items-center gap-1">
               <FieldLabel htmlFor="secret-scanning-data-source-connection">
-                {connectionName} Connection
+                {connectionName} 连接
               </FieldLabel>
               <Tooltip hoverable delayDuration={50}>
                 <TooltipTrigger asChild>
@@ -78,13 +78,13 @@ export const SecretScanningDataSourceConnectionField = ({
                     type="button"
                     variant="ghost-muted"
                     size="2xs"
-                    aria-label="About app connections"
+                    aria-label="关于应用连接"
                   >
                     <InfoIcon />
                   </IconButton>
                 </TooltipTrigger>
                 <TooltipContent sideOffset={5}>
-                  App Connections can be created from the Organization Settings page.
+                  可在组织设置页面创建应用连接。
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -120,7 +120,7 @@ export const SecretScanningDataSourceConnectionField = ({
                 isDisabled={isUpdate}
                 isError={Boolean(error)}
                 aria-describedby={`secret-scanning-data-source-connection-help${error ? " secret-scanning-data-source-connection-error" : ""}`}
-                placeholder="Select connection..."
+                placeholder="选择连接..."
                 searchAriaLabel={`Search ${connectionName} connections`}
                 loadingMessage={`Loading ${connectionName} connections...`}
                 getOptionLabel={(option) => option.name}
@@ -134,18 +134,18 @@ export const SecretScanningDataSourceConnectionField = ({
               />
               <FieldDescription id="secret-scanning-data-source-connection-help">
                 {isUpdate ? (
-                  "Cannot be updated"
+                  "无法更新"
                 ) : (
                   <>
-                    Check out{" "}
+                    去结账{" "}
                     <a
                       href={`https://infisical.com/docs/integrations/app-connections/${app}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      our docs
+                      我们的文档
                     </a>{" "}
-                    to ensure your connection has the required permissions for secret scanning.
+                    以确保您的连接具备密钥扫描所需的权限。
                   </>
                 )}
               </FieldDescription>
@@ -159,8 +159,7 @@ export const SecretScanningDataSourceConnectionField = ({
       {!isUpdate && !isPending && !availableConnections?.length && !canCreateConnection && (
         <p className="flex items-center gap-1.5 text-xs text-warning">
           <InfoIcon className="size-3.5" />
-          You do not have access to any {connectionName} Connections. Contact an admin to create
-          one.
+          您无权访问任何 {connectionName} 连接。请联系管理员创建。
         </p>
       )}
       <AddAppConnectionModal

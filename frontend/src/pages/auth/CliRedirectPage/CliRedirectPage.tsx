@@ -51,7 +51,7 @@ export const CliRedirectPage = () => {
 
   return (
     <AuthPageLayout variant="focused">
-      <PageTitle title="CLI Login Successful" />
+      <PageTitle title="CLI 登录成功" />
       <link rel="icon" href="/infisical.ico" />
       {cliToken ? (
         <AuthPagePanel className="text-center">
@@ -63,17 +63,16 @@ export const CliRedirectPage = () => {
               <KeyRoundIcon className="size-5" strokeWidth={1.75} />
             </div>
             <CardTitle className="justify-center text-center font-alliance text-2xl font-normal">
-              Unable to reach CLI
+              无法连接至 CLI
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <p className="text-sm text-label">
-              Your login was successful, but Infisical couldn&apos;t automatically push your login
-              token to the CLI. Please copy the token below and manually provide it to your CLI.
+              您已成功登录，但 Infisical 无法自动将登录令牌推送至 CLI。请复制下方令牌并手动提供给您的 CLI。
             </p>
             <InputGroup>
               <SecretInput
-                aria-label="CLI login token"
+                aria-label="CLI 登录令牌"
                 readOnly
                 variant="plain"
                 value={cliToken as string}
@@ -83,7 +82,7 @@ export const CliRedirectPage = () => {
               />
               <InputGroupAddon align="inline-end">
                 <InputGroupButton
-                  aria-label={isTokenVisible ? "Hide token" : "Reveal token"}
+                  aria-label={isTokenVisible ? "隐藏令牌" : "显示令牌"}
                   onClick={() => setIsTokenVisible((current) => !current)}
                 >
                   {isTokenVisible ? <EyeOffIcon /> : <EyeIcon />}
@@ -92,7 +91,7 @@ export const CliRedirectPage = () => {
             </InputGroup>
             <Button variant="project" size="lg" isFullWidth onClick={copyUrlToClipboard}>
               {isUrlCopied ? <CheckIcon /> : <CopyIcon />}
-              Copy to clipboard
+              复制到剪贴板
             </Button>
           </CardContent>
         </AuthPagePanel>
@@ -106,17 +105,17 @@ export const CliRedirectPage = () => {
               <TerminalIcon className="size-5" strokeWidth={1.75} />
             </div>
             <CardTitle className="justify-center text-center font-alliance text-2xl font-normal">
-              Head back to your terminal
+              返回您的终端
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <p className="text-sm text-label">
-              You&apos;ve successfully logged in to the Infisical CLI
+              您已成功登录 Infisical CLI
             </p>
             {dashboardOrgId && (
               <Button asChild variant="outline" className="self-center">
                 <Link to="/organizations/$orgId/projects" params={{ orgId: dashboardOrgId }}>
-                  Open Infisical Dashboard
+                  打开 Infisical 控制台
                 </Link>
               </Button>
             )}

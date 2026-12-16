@@ -39,13 +39,13 @@ const schema = z.object({
 });
 
 const expiresInOptions = [
-  { label: "5 minutes", value: "5m" },
-  { label: "30 minutes", value: "30m" },
-  { label: "1 hour", value: "1h" },
-  { label: "1 day", value: "1d" },
-  { label: "7 days", value: "7d" },
-  { label: "14 days", value: "14d" },
-  { label: "30 days", value: "30d" }
+  { label: "5 分钟", value: "5m" },
+  { label: "30 分钟", value: "30m" },
+  { label: "1 小时", value: "1h" },
+  { label: "1 天", value: "1d" },
+  { label: "7 天", value: "7d" },
+  { label: "14 天", value: "14d" },
+  { label: "30 天", value: "30d" }
 ];
 
 const formatExpiry = (expiresIn: string) => {
@@ -102,12 +102,12 @@ export const RequestSecretForm = () => {
     try {
       await copyToClipboard(link.toString());
       createNotification({
-        text: "Secret request link copied to clipboard.",
+        text: "密钥请求链接已复制到剪贴板。",
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Request link created. Copy it below, your browser blocked clipboard access.",
+        text: "请求链接已创建。由于浏览器阻止了剪贴板访问，请在下方复制。",
         type: "info"
       });
     }
@@ -119,10 +119,9 @@ export const RequestSecretForm = () => {
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
           <div>
-            <p className="text-sm font-medium text-foreground">Request Link Created</p>
+            <p className="text-sm font-medium text-foreground">已创建请求链接</p>
             <p className="mt-0.5 text-xs text-accent">
-              Send this link to whoever holds the secret. The value they submit is encrypted and
-              only visible to your organization.
+              将此链接发送给持有密钥的人员。其提交的值经过加密，仅对您的组织可见。
             </p>
           </div>
         </div>
@@ -134,7 +133,7 @@ export const RequestSecretForm = () => {
           </div>
           {linkExpiresAt && (
             <div className="border-t border-border px-3 py-2 text-2xs text-muted">
-              Accepts a secret until {linkExpiresAt}
+              接受密钥截止至 {linkExpiresAt}
             </div>
           )}
         </div>
@@ -148,7 +147,7 @@ export const RequestSecretForm = () => {
             setLinkExpiresAt(null);
           }}
         >
-          Request Another Secret
+          请求另一个密钥
           <ReplyIcon />
         </Button>
       </div>
@@ -164,19 +163,19 @@ export const RequestSecretForm = () => {
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel htmlFor="request-secret-name">
-                Name <span className="text-xs text-muted italic">- Optional</span>
+                名称 <span className="text-xs text-muted italic">- 可选</span>
               </FieldLabel>
               <Input
                 {...field}
                 id="request-secret-name"
                 name="secret-request-name"
                 autoComplete="off"
-                placeholder="API Key"
+                placeholder="API 密钥"
                 type="text"
                 isError={Boolean(error)}
               />
               <FieldDescription>
-                Only visible to your organization, never to the sender.
+                仅对您的组织可见，对发送方不可见。
               </FieldDescription>
               {error && <FieldError>{error.message}</FieldError>}
             </Field>
@@ -189,14 +188,13 @@ export const RequestSecretForm = () => {
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field>
               <FieldLabel htmlFor="request-secret-expires-in">
-                Expires In
+                有效期
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info className="size-3 cursor-help text-muted" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">
-                    Once the link expires no one can submit a secret through it. A secret submitted
-                    before then stays available to you.
+                    链接过期后，任何人都无法再通过该链接提交密钥。在此之前提交的密钥仍可供您查看。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -214,7 +212,7 @@ export const RequestSecretForm = () => {
               </Select>
               {resolvedExpiry && (
                 <FieldDescription>
-                  The link stops accepting a secret on {resolvedExpiry}.
+                  此链接将在以下时间停止接收密钥： {resolvedExpiry}.
                 </FieldDescription>
               )}
               {error && <FieldError>{error.message}</FieldError>}
@@ -228,20 +226,20 @@ export const RequestSecretForm = () => {
           defaultValue={SecretSharingAccessType.Organization}
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel htmlFor="request-secret-access-type">Who Can Respond</FieldLabel>
+              <FieldLabel htmlFor="request-secret-access-type">谁可以响应</FieldLabel>
               <Select value={field.value} onValueChange={(e) => onChange(e)}>
                 <SelectTrigger className="w-full" id="request-secret-access-type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={SecretSharingAccessType.Anyone}>Anyone</SelectItem>
+                  <SelectItem value={SecretSharingAccessType.Anyone}>任何人</SelectItem>
                   <SelectItem value={SecretSharingAccessType.Organization}>
-                    People within your organization
+                    您组织内的人员
                   </SelectItem>
                 </SelectContent>
               </Select>
               <FieldDescription>
-                Restricting to your organization requires the sender to sign in to Infisical.
+                限制仅限您的组织访问时，发送者必须登录 Infisical。
               </FieldDescription>
               {error && <FieldError>{error.message}</FieldError>}
             </Field>
@@ -255,7 +253,7 @@ export const RequestSecretForm = () => {
             isPending={isSubmitting}
             isDisabled={isSubmitting}
           >
-            Create Request Link
+            创建请求链接
           </Button>
         </div>
       </FieldGroup>

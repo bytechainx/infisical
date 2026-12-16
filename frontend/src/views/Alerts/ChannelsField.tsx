@@ -80,9 +80,9 @@ export const ChannelsField = ({
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-1">
             <Label>
-              Channels <span className="text-danger">*</span>
+              频道 <span className="text-danger">*</span>
             </Label>
-            <span className="text-xs text-muted">Add at least one delivery channel.</span>
+            <span className="text-xs text-muted">至少添加一个投递渠道。</span>
           </div>
           <AddChannelMenu
             onAdd={appendChannel}
@@ -103,7 +103,7 @@ export const ChannelsField = ({
 
         {fields.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border p-4 text-center text-sm text-muted">
-            No channels yet. Add at least one channel to receive notifications.
+            暂无频道。请至少添加一个频道以接收通知。
           </div>
         ) : (
           <div className="flex flex-col gap-3">

@@ -26,8 +26,8 @@ export const SecretScanningDataSourcesPage = () => {
             <div className="mx-auto mb-6 w-full max-w-8xl">
               <PageHeader
                 scope={ProjectType.SecretScanning}
-                title="Data Sources"
-                description="Connected systems Secret Scanning reads from."
+                title="数据源"
+                description="密钥扫描从中读取数据的已连接系统。"
               />
               <SecretScanningDataSourcesSection />
             </div>

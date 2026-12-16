@@ -44,7 +44,7 @@ export const normalizeOAuth2Scope = (scope?: string) =>
   [...new Set((scope ?? "").split(/\s+/).filter(Boolean))].join(" ");
 
 const urlSchema = (label: string) =>
-  z.string().trim().min(1, `${label} is required`).max(2048).url(`${label} must be a valid URL`);
+  z.string().trim().min(1, `${label} 为必填项`).max(2048).url(`${label} 必须是有效的 URL`);
 
 const scopeSchema = z
   .string()
@@ -69,17 +69,17 @@ const extraParamsSchema = z
       key: z
         .string()
         .trim()
-        .min(1, "Parameter name is required")
+        .min(1, "参数名称为必填项")
         .max(128)
-        .regex(PARAM_KEY_REGEX, "Parameter name contains invalid characters")
+        .regex(PARAM_KEY_REGEX, "参数名称包含无效字符")
         .refine(
           (key) => !OAUTH2_RESERVED_PARAMS.has(key.toLowerCase()),
-          "Infisical sets this parameter"
+          "Infisical 会设置此参数"
         ),
-      value: z.string().trim().min(1, "Parameter value is required").max(2048)
+      value: z.string().trim().min(1, "参数值为必填项").max(2048)
     })
   )
-  .max(OAUTH2_MAX_EXTRA_PARAMS, `At most ${OAUTH2_MAX_EXTRA_PARAMS} extra parameters are allowed`)
+  .max(OAUTH2_MAX_EXTRA_PARAMS, `最多允许 ${OAUTH2_MAX_EXTRA_PARAMS} 个额外参数`)
   .superRefine((params, context) => {
     const seen = new Set<string>();
     params.forEach(({ key }, index) => {
@@ -98,7 +98,7 @@ const oauth2BaseInputs = {
   grantType: z.literal(OAuth2GrantType.ClientCredentials),
   tokenUrl: urlSchema("Token URL"),
   revocationUrl: urlSchema("Revocation URL"),
-  clientId: z.string().trim().min(1, "Client ID is required").max(1024),
+  clientId: z.string().trim().min(1, "客户端 ID 为必填项").max(1024),
   scope: scopeSchema,
   extraParams: extraParamsSchema
 };
@@ -111,7 +111,7 @@ const makeClientAuthSchema = <T extends z.ZodTypeAny>(clientSecret: T) =>
 
 const oauth2CreateInputsSchema = z.object({
   ...oauth2BaseInputs,
-  clientAuth: makeClientAuthSchema(z.string().trim().min(1, "Client secret is required").max(4096))
+  clientAuth: makeClientAuthSchema(z.string().trim().min(1, "客户端密钥为必填项").max(4096))
 });
 
 // the stored secret is never returned, so an empty value on edit keeps it

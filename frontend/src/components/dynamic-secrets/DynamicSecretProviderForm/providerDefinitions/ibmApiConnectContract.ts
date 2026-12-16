@@ -35,14 +35,14 @@ const validateIbmTtl = (value: string, context: z.RefinementCtx) => {
 };
 
 export const ibmApiConnectCreateInputsSchema = z.object({
-  clientId: z.string().trim().min(1, "Client ID is required"),
-  clientSecret: z.string().trim().min(1, "Client Secret is required"),
-  instanceUrl: z.string().url("Must be a valid URL").trim().min(1, "Instance URL is required"),
-  apiKey: z.string().trim().min(1, "API Key is required"),
-  orgId: z.string().trim().min(1, "Organization is required"),
-  catalogId: z.string().trim().min(1, "Catalog is required"),
-  consumerOrgId: z.string().trim().min(1, "Consumer Organization is required"),
-  appId: z.string().trim().min(1, "Application is required"),
+  clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+  clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+  instanceUrl: z.string().url("必须是有效的 URL").trim().min(1, "实例 URL 为必填项"),
+  apiKey: z.string().trim().min(1, "API 密钥为必填项"),
+  orgId: z.string().trim().min(1, "组织为必填项"),
+  catalogId: z.string().trim().min(1, "目录为必填项"),
+  consumerOrgId: z.string().trim().min(1, "使用方组织为必填项"),
+  appId: z.string().trim().min(1, "应用为必填项"),
   gatewayId: z.string().optional(),
   gatewayPoolId: z.string().optional()
 });
@@ -65,7 +65,7 @@ export const normalizeIbmApiConnectGatewayValueForMode = (
 ) => (mode === "create" ? (value ?? undefined) : value);
 
 const ibmBaseSchema = {
-  name: z.string().refine((value) => value.toLowerCase() === value, "Must be lowercase"),
+  name: z.string().refine((value) => value.toLowerCase() === value, "必须为小写"),
   defaultTTL: z.string().superRefine(validateIbmTtl),
   maxTTL: z
     .string()
@@ -82,7 +82,7 @@ export const ibmApiConnectCreateFormSchema = z
   })
   .refine((value) => !value.maxTTL || ms(value.maxTTL)! >= ms(value.defaultTTL)!, {
     path: ["maxTTL"],
-    message: "Max TTL must be greater than or equal to Default TTL"
+    message: "最大 TTL 必须大于或等于默认 TTL"
   }) as z.ZodType<TIbmApiConnectCreateFormValues>;
 
 export const ibmApiConnectEditFormSchema = z
@@ -93,7 +93,7 @@ export const ibmApiConnectEditFormSchema = z
   })
   .refine((value) => !value.maxTTL || ms(value.maxTTL)! >= ms(value.defaultTTL)!, {
     path: ["maxTTL"],
-    message: "Max TTL must be greater than or equal to Default TTL"
+    message: "最大 TTL 必须大于或等于默认 TTL"
   }) as z.ZodType<TIbmApiConnectEditFormValues>;
 
 export const getIbmApiConnectCreateDefaultValues = (

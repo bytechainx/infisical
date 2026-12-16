@@ -165,7 +165,7 @@ export const AddSignerMemberModal = ({
             addIdentityMember.mutateAsync({ signerId, identityId: identity.value, role })
           )
         );
-        createNotification({ type: "success", text: "Members added" });
+        createNotification({ type: "success", text: "已添加成员" });
       }
       if (kind === "group" && selectedGroups.length > 0) {
         await Promise.all(
@@ -173,13 +173,13 @@ export const AddSignerMemberModal = ({
             addGroupMember.mutateAsync({ signerId, groupId: group.value, role })
           )
         );
-        createNotification({ type: "success", text: "Members added" });
+        createNotification({ type: "success", text: "已添加成员" });
       }
       close();
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to add members"
+        text: err instanceof Error ? err.message : "添加成员失败"
       });
     } finally {
       setSubmitting(false);
@@ -211,9 +211,9 @@ export const AddSignerMemberModal = ({
       <Dialog open={isOpen} onOpenChange={handleClose}>
         <DialogContent className="max-w-xl" isPending={submitting}>
           <DialogHeader>
-            <DialogTitle>Add member</DialogTitle>
+            <DialogTitle>添加成员</DialogTitle>
             <DialogDescription>
-              Pick existing org members, machine identities, or groups to attach to this signer.
+              选择现有组织成员、机器身份或用户组以关联到此签名者。
             </DialogDescription>
           </DialogHeader>
 
@@ -229,13 +229,13 @@ export const AddSignerMemberModal = ({
                 <FieldGroup>
                   <ButtonGroup className="w-full">
                     {[
-                      { value: "user" as const, label: "Users", icon: UserIcon },
+                      { value: "user" as const, label: "用户", icon: UserIcon },
                       {
                         value: "identity" as const,
-                        label: "Machine Identities",
+                        label: "机器身份",
                         icon: HardDriveIcon
                       },
-                      { value: "group" as const, label: "Groups", icon: UsersIcon }
+                      { value: "group" as const, label: "组", icon: UsersIcon }
                     ].map((opt) => {
                       const Icon = opt.icon;
                       return (
@@ -253,7 +253,7 @@ export const AddSignerMemberModal = ({
                   </ButtonGroup>
 
                   <Field>
-                    <FieldLabel htmlFor={memberId}>Select {selectionLabel}</FieldLabel>
+                    <FieldLabel htmlFor={memberId}>选择 {selectionLabel}</FieldLabel>
                     <FieldContent>
                       <Combobox
                         key={kind}
@@ -273,7 +273,7 @@ export const AddSignerMemberModal = ({
                   </Field>
 
                   <Field>
-                    <FieldLabel>Role</FieldLabel>
+                    <FieldLabel>角色</FieldLabel>
                     <FieldContent>
                       <Select value={role} onValueChange={(v) => setRole(v as SignerMemberRole)}>
                         <SelectTrigger className="w-full">
@@ -300,10 +300,10 @@ export const AddSignerMemberModal = ({
 
           <DialogFooter>
             <Button variant="ghost" onClick={() => handleClose(false)} isDisabled={submitting}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" form={formId} variant="project" isPending={submitting}>
-              Add members
+              添加成员
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -312,8 +312,8 @@ export const AddSignerMemberModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your member selections and role will be lost."
+        title="放弃更改？"
+        description="您选择的成员和角色将会丢失。"
       />
     </>
   );

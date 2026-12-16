@@ -73,24 +73,24 @@ export const IntegrationsListPage = () => {
         <div className="mb-8 flex flex-col">
           <PageHeader
             scope={ProjectType.SecretManager}
-            title="Project Integrations"
-            description="Manage integrations with third-party services."
+            title="项目集成"
+            description="管理与第三方服务的集成。"
           />
           <Tabs value={selectedTab} onValueChange={updateSelectedTab}>
-            <TabsList variant="project" aria-label="Project integrations sections">
+            <TabsList variant="project" aria-label="项目集成分区">
               <TabsTrigger value={IntegrationsListPageTabs.AppConnections}>
-                App Connections
+                应用连接
               </TabsTrigger>
-              <TabsTrigger value={IntegrationsListPageTabs.SecretSyncs}>Secret Syncs</TabsTrigger>
+              <TabsTrigger value={IntegrationsListPageTabs.SecretSyncs}>密钥同步</TabsTrigger>
               <TabsTrigger value={IntegrationsListPageTabs.FrameworkIntegrations}>
-                Framework Integrations
+                框架集成
               </TabsTrigger>
               <TabsTrigger value={IntegrationsListPageTabs.InfrastructureIntegrations}>
-                Infrastructure Integrations
+                基础设施集成
               </TabsTrigger>
               {showNativeIntegrations && (
                 <TabsTrigger value={IntegrationsListPageTabs.NativeIntegrations}>
-                  Native Integrations
+                  原生集成
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <span>
@@ -98,8 +98,8 @@ export const IntegrationsListPage = () => {
                       </span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Native Integrations are being retired on {NATIVE_INTEGRATION_DEPRECATION_DATE}
-                      . Migrate to Secret Syncs.
+                      原生集成将于以下日期停用 {NATIVE_INTEGRATION_DEPRECATION_DATE}
+                      。请迁移至密钥同步。
                     </TooltipContent>
                   </Tooltip>
                 </TabsTrigger>

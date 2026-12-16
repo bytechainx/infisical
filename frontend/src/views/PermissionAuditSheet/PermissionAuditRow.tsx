@@ -45,7 +45,7 @@ export const PermissionAuditRow = ({ audit }: Props) => {
                 <HoverCardTrigger asChild>
                   <button
                     type="button"
-                    aria-label="View additional sources"
+                    aria-label="查看其他来源"
                     className="cursor-pointer"
                   >
                     <Badge variant="neutral">+{extraSources.length}</Badge>

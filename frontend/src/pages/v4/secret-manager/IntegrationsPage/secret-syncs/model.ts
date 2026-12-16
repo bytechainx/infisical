@@ -76,11 +76,11 @@ export const SYNC_STATE: Record<
     order: number;
   }
 > = {
-  [SecretSyncStatus.Failed]: { label: "Failed to sync", tone: "bad", icon: "alert", order: 0 },
-  [SecretSyncStatus.Running]: { label: "Syncing", tone: "neutral", icon: "clock", order: 1 },
-  [SecretSyncStatus.Pending]: { label: "Queued", tone: "neutral", icon: "clock", order: 1 },
-  [SecretSyncStatus.Succeeded]: { label: "Synced", tone: "ok", icon: "check-c", order: 2 },
-  never: { label: "Not synced yet", tone: "neutral", icon: "clock", order: 3 }
+  [SecretSyncStatus.Failed]: { label: "同步失败", tone: "bad", icon: "alert", order: 0 },
+  [SecretSyncStatus.Running]: { label: "同步中", tone: "neutral", icon: "clock", order: 1 },
+  [SecretSyncStatus.Pending]: { label: "排队中", tone: "neutral", icon: "clock", order: 1 },
+  [SecretSyncStatus.Succeeded]: { label: "已同步", tone: "ok", icon: "check-c", order: 2 },
+  never: { label: "尚未同步", tone: "neutral", icon: "clock", order: 3 }
 };
 
 export const messageOf = (status: SecretSyncStatus | null, message: string | null) => {
@@ -108,17 +108,17 @@ export const initialSyncCopy = (key: SecretSyncInitialSyncBehavior, destinationN
   const shortName = shortNameOf(destinationName);
   if (key === SecretSyncInitialSyncBehavior.OverwriteDestination)
     return {
-      title: `Overwrite ${destinationName}`,
-      description: `Infisical writes its secrets to ${destinationName} and imports nothing. Depending on your options, secrets in ${shortName} can be removed.`
+      title: `覆盖 ${destinationName}`,
+      description: `Infisical 会将其密钥写入 ${destinationName} 且不导入任何内容。根据您的选项，${shortName} 中的密钥可能会被移除。`
     };
   if (key === SecretSyncInitialSyncBehavior.ImportPrioritizeSource)
     return {
-      title: `Import from ${shortName}, prioritize Infisical`,
-      description: `Imports secrets from ${destinationName} first. Where a secret exists in both, the Infisical value is kept.`
+      title: `从 ${shortName} 导入，Infisical 优先`,
+      description: `先从 ${destinationName} 导入密钥。若双方均存在同一密钥，则保留 Infisical 中的值。`
     };
   return {
-    title: `Import from ${shortName}, prioritize ${shortName}`,
-    description: `Imports secrets from ${destinationName} first. Where a secret exists in both, the ${shortName} value overwrites Infisical.`
+    title: `从 ${shortName} 导入，${shortName} 优先`,
+    description: `先从 ${destinationName} 导入密钥。若双方均存在同一密钥，则使用 ${shortName} 的值覆盖 Infisical。`
   };
 };
 

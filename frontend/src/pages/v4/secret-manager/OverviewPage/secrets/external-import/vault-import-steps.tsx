@@ -45,7 +45,7 @@ function PathBadges({ paths, limit }: { paths: string[]; limit?: number }) {
       ))}
       {paths.length > shown.length && (
         <Badge tone="outline" title={paths.slice(shown.length).join("\n")}>
-          +{paths.length - shown.length} more
+          +{paths.length - shown.length} 更多
         </Badge>
       )}
     </Inline>
@@ -59,14 +59,14 @@ function LookupError({ what, query }: { what: string; query: Queryable<unknown> 
   return (
     <Alert
       tone="bad"
-      title={`Couldn't load ${what}`}
+      title={`无法加载 ${what}`}
       actions={
         <Button variant="outline" size="sm" icon="sync" onClick={() => query.refetch?.()}>
-          Retry
+          重试
         </Button>
       }
     >
-      {errorMessage(query.error) ?? "Check the app connection and try again."}
+      {errorMessage(query.error) ?? "请检查应用连接后重试。"}
     </Alert>
   );
 }
@@ -86,15 +86,15 @@ function VaultMountField({
   const noKv = Boolean(namespace) && !mounts.isPending && !mounts.error && !kvMounts.length;
   return (
     <Field
-      label="Secrets engine"
-      description={noKv ? "This namespace has no KV secrets engines." : undefined}
+      label="密钥引擎"
+      description={noKv ? "此命名空间没有 KV 密钥引擎。" : undefined}
     >
       <Combobox
-        label="Secrets engine"
+        label="密钥引擎"
         disabled={!namespace || !kvMounts.length}
         loading={mounts.isPending && Boolean(namespace)}
-        placeholder={namespace ? "Select secrets engine" : "Select a namespace first"}
-        emptyText="No KV secrets engines found"
+        placeholder={namespace ? "选择密钥引擎" : "请先选择一个命名空间"}
+        emptyText="未找到 KV 密钥引擎"
         options={kvMounts.map((mount) => ({
           value: trimSlash(mount.path),
           label: trimSlash(mount.path),
@@ -124,8 +124,8 @@ function VaultPathsField({
   return (
     <>
       <Field
-        label="Secret paths"
-        description={`Up to ${MAX_IMPORT_PATHS} per import.`}
+        label="密钥路径"
+        description={`每次导入最多 ${MAX_IMPORT_PATHS} 个。`}
         error={
           overLimit
             ? `${selected.length} selected. Deselect ${plural(selected.length - MAX_IMPORT_PATHS, "path")} and import the rest in another run.`
@@ -135,22 +135,21 @@ function VaultPathsField({
         <Combobox
           multiple
           clearable
-          label="Secret paths"
+          label="密钥路径"
           disabled={!mountPath || !available.length}
           invalid={overLimit}
-          placeholder={mountPath ? "Select secret paths" : "Select a secrets engine first"}
-          emptyText="No Vault secret paths found"
+          placeholder={mountPath ? "选择密钥路径" : "请先选择密钥引擎"}
+          emptyText="未找到 Vault 密钥路径"
           options={available.map((option) => ({ value: option, label: option }))}
           value={selected}
           onValueChange={(value) => dispatch({ type: "selection", value })}
         />
       </Field>
       {skipped.length > 0 && (
-        <Alert tone="warn" title={`${plural(skipped.length, "secret path")} unavailable`}>
+        <Alert tone="warn" title={`${plural(skipped.length, "secret path")} 不可用`}>
           <Stack gap={8}>
             <span>
-              Vault imports don&apos;t support wildcard (+) paths. Grant the policy behind this app
-              connection access to absolute paths instead.
+              Vault 导入不支持通配符 (+) 路径。请改为授予此应用连接背后策略对绝对路径的访问权限。
             </span>
             <PathBadges paths={skipped} limit={VISIBLE_SKIPPED_PATHS} />
           </Stack>
@@ -187,24 +186,24 @@ export function VaultSourceStep({
 
   return (
     <Stack gap={16}>
-      <Field label="App connection">
+      <Field label="应用连接">
         <ConnectionCombobox
-          label="App connection"
-          placeholder="Select app connection"
-          emptyText="No app connections found"
+          label="应用连接"
+          placeholder="选择应用连接"
+          emptyText="未找到应用连接"
           connections={connections}
           app={AppConnection.HCVault}
           value={connectionId ?? ""}
           onValueChange={(value) => dispatch({ type: "connection", value })}
         />
       </Field>
-      <Field label="Namespace">
+      <Field label="命名空间">
         <Combobox
-          label="Namespace"
+          label="命名空间"
           disabled={!connectionId}
           loading={namespaces.isPending && Boolean(connectionId)}
-          placeholder={connectionId ? "Select namespace" : "Select an app connection first"}
-          emptyText="No Vault namespaces found"
+          placeholder={connectionId ? "选择命名空间" : "请先选择应用连接"}
+          emptyText="未找到 Vault 命名空间"
           options={(namespaces.data ?? []).map((option) => ({
             value: option.name,
             label: option.name === "/" ? "root" : option.name
@@ -269,8 +268,8 @@ export function VaultReviewStep({
   return (
     <Stack gap={16}>
       <Checkbox
-        label="Preserve folder structure"
-        description="Create folders that match each Vault secret path."
+        label="保留文件夹结构"
+        description="创建与各 Vault 密钥路径相匹配的文件夹。"
         checked={keepStructure}
         onChange={onKeepStructureChange}
       />
@@ -279,12 +278,12 @@ export function VaultReviewStep({
           tone="warn"
           title={
             invalid.length > 1
-              ? `${invalid.length} secret paths can't become folders`
-              : "1 secret path can't become a folder"
+              ? `${invalid.length} 个密钥路径无法转换为文件夹`
+              : "1 个密钥路径无法转换为文件夹"
           }
         >
           <Stack gap={8}>
-            <span>Folder names allow only letters, numbers, dashes and underscores.</span>
+            <span>文件夹名称仅允许包含字母、数字、连字符和下划线。</span>
             <PathBadges paths={invalid} />
           </Stack>
         </Alert>
@@ -293,7 +292,7 @@ export function VaultReviewStep({
         <SmallText muted>{preview.headline}</SmallText>
         <FileTree
           key={folderIds.join("|")}
-          label="Import preview"
+          label="导入预览"
           items={previewTree(preview.rows)}
           defaultExpanded={folderIds}
           selectable="none"

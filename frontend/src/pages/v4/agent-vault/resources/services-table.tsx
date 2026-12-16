@@ -157,7 +157,7 @@ const OAuthAttention = ({ service }: { service: TAgentVaultService }) => {
   if (!credential.variable) return <OAuthStatusBadge status={credential.status} />;
   return (
     <TooltipText
-      content={`Uses the ${credential.variable.key} variable. Authorize it on the Variables page.`}
+      content={`使用了 ${credential.variable.key} 变量。请在“变量”页面为其授权。`}
     >
       <OAuthStatusBadge status={credential.status} />
     </TooltipText>
@@ -169,7 +169,7 @@ const AppAvailabilityBadge = ({ service }: { service: TAgentVaultService }) => {
   if (!reason) return null;
   return (
     <Badge tone="soft" reason={`${reason} Apps connected through an MCP gateway can't use it yet.`}>
-      Not available to apps
+      对应用不可用
     </Badge>
   );
 };
@@ -231,7 +231,7 @@ export const ServicesTable = ({
   const columns: DataTableColumn<TListedService>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -248,7 +248,7 @@ export const ServicesTable = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       sortable: true,
       width: 112,
       dropFirst: true,
@@ -256,7 +256,7 @@ export const ServicesTable = ({
     },
     {
       id: "target",
-      header: "Target",
+      header: "目标",
       sortable: isBundle,
       width: 240,
       render: (service) => <Target service={service} />
@@ -266,7 +266,7 @@ export const ServicesTable = ({
       : [
           {
             id: "accessBundles",
-            header: fromAllView ? "Access bundles" : "Access",
+            header: fromAllView ? "访问包" : "访问",
             width: 200,
             render: (service: TListedService) => {
               const bundles = service.accessBundles ?? [];
@@ -280,8 +280,8 @@ export const ServicesTable = ({
                   shown={
                     <>
                       {isGranted && (
-                        <TooltipText content="Granted on its own, to you or a group you're in, without an access bundle">
-                          <Badge tone="soft">Direct grant</Badge>
+                        <TooltipText content="独立授予您或您所在用户组，无需通过访问捆绑包">
+                          <Badge tone="soft">直接授权</Badge>
                         </TooltipText>
                       )}
                       {bundles.slice(0, bundlesShown).map((bundle) => (
@@ -306,7 +306,7 @@ export const ServicesTable = ({
         ]),
     {
       id: "createdAt",
-      header: "Created",
+      header: "已创建",
       sortable: true,
       width: 128,
       dropFirst: true,
@@ -319,7 +319,7 @@ export const ServicesTable = ({
     inline: canManage
       ? [
           {
-            label: "Edit service",
+            label: "编辑服务",
             icon: "pencil",
             onSelect: onEdit
           }
@@ -335,14 +335,14 @@ export const ServicesTable = ({
           <DropdownMenuItem onSelect={() => onSetUp(service)}>
             <Icon name="key" />
             {service.personalValues.isConfigured
-              ? "Update my personal values"
-              : "Set up my personal values"}
+              ? "更新我的个人值"
+              : "配置我的个人值"}
           </DropdownMenuItem>
         )}
         {manageAccess && (
           <DropdownMenuItem onSelect={() => manageAccess(service)}>
             <Icon name="users" />
-            Manage access
+            管理访问权限
           </DropdownMenuItem>
         )}
         {canManage && (
@@ -350,7 +350,7 @@ export const ServicesTable = ({
             {(service.personalValues || manageAccess) && <DropdownMenuSeparator />}
             <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(service)}>
               {isBundle ? <Icon icon={UnlinkIcon} /> : <Icon name="trash" />}
-              {isBundle ? "Remove from bundle" : "Delete service"}
+              {isBundle ? "从捆绑包中移除" : "删除服务"}
             </DropdownMenuItem>
           </>
         )}
@@ -361,7 +361,7 @@ export const ServicesTable = ({
   return (
     <>
       <DataTable
-        label="Services"
+        label="服务"
         rows={services}
         columns={columns}
         loading={loading}
@@ -377,21 +377,21 @@ export const ServicesTable = ({
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText={isBundle ? "remove" : "delete"}>
+        <AlertDialogContent tone="danger" confirmText={isBundle ? "移除" : "删除"}>
           <AlertDialogHeader>
             <AlertDialogTitle>
               {isBundle
-                ? `Remove ${removing?.name ?? ""} from this bundle?`
-                : `Delete ${removing?.name ?? ""}?`}
+                ? `确定要从此包中移除 ${removing?.name ?? ""} 吗？`
+                : `删除 ${removing?.name ?? ""}？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {isBundle
-                ? "Sessions on this bundle lose the service at the next proxy poll. It stays in the project, and members who can't reach it another way lose their personal values for it."
-                : "It leaves every access bundle it's in, its direct grants are revoked, agents lose the credential at the next proxy poll, and members' personal values for it are deleted. This cannot be undone."}
+                ? "使用此捆绑包的会话将在下次代理轮询时失去对该服务的访问。该服务仍保留在项目中，无法通过其他方式访问该服务的成员将丢失其对应的个人值。"
+                : "它将从所属的每个访问包中移除，其直接授权将被吊销，Agent 将在下次代理轮询时失去该凭据，且成员为此凭据设置的个人值将被删除。此操作无法撤销。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -413,7 +413,7 @@ export const ServicesTable = ({
                 setRemoving(undefined);
               }}
             >
-              {isBundle ? "Remove" : "Delete"}
+              {isBundle ? "移除" : "删除"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

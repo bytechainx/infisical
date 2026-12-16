@@ -11,14 +11,14 @@ export const TtlFormLabel = ({ label }: { label: string }) => (
       </TooltipTrigger>
       <TooltipContent className="max-w-lg">
         <span>
-          Examples: 30m, 1h, 3d, etc.{" "}
+          示例：30m、1h、3d 等。{" "}
           <a
             href="https://github.com/vercel/ms?tab=readme-ov-file#examples"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium"
           >
-            <span className="underline underline-offset-2">See More Examples</span>{" "}
+            <span className="underline underline-offset-2">查看更多示例</span>{" "}
             <ExternalLinkIcon className="mb-0.5 inline size-3" />
           </a>
         </span>

@@ -44,19 +44,19 @@ enum RunFilter {
 }
 
 const FILTERS: Record<RunFilter, { label: string; matches: (run: TInfraRun) => boolean }> = {
-  [RunFilter.All]: { label: "All", matches: () => true },
+  [RunFilter.All]: { label: "全部", matches: () => true },
   [RunFilter.NeedsAttention]: {
-    label: "Needs Attention",
+    label: "需要注意",
     matches: (run) =>
       isInfraRunActive(run) ||
       [InfraRunStatus.NeedsConfirmation, InfraRunStatus.Errored].includes(run.status)
   },
   [RunFilter.Speculative]: {
-    label: "Speculative",
+    label: "推测性",
     matches: (run) => run.kind === InfraRunKind.Speculative
   },
   [RunFilter.Applied]: {
-    label: "Applied",
+    label: "已应用",
     matches: (run) => run.status === InfraRunStatus.Applied
   }
 };
@@ -80,20 +80,19 @@ export const InfraRunsPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Runs" />
+      <PageTitle title="运行" />
       <PageHeader
         scope={ProjectType.InfraManager}
         icon={ListChecksIcon}
-        title="Runs"
-        description="Every plan and apply for this project, including speculative plans from pull requests."
+        title="运行"
+        description="此项目的所有 plan 和 apply 操作，包括来自 Pull Request 的推测性计划。"
       />
       <InfraLoadError message={loadError} />
       <Card>
         <CardHeader>
-          <CardTitle>Runs</CardTitle>
+          <CardTitle>运行</CardTitle>
           <CardDescription>
-            A run plans your changes and, once confirmed, applies them. Speculative plans never
-            change infrastructure.
+            每次运行会先规划您的更改，并在确认后应用。推测性计划绝不会更改基础设施。
           </CardDescription>
           <CardAction>
             <StartRunButton />
@@ -120,7 +119,7 @@ export const InfraRunsPage = () => {
               <InputGroupInput
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search runs by message, branch, commit or user..."
+                placeholder="按消息、分支、提交或用户搜索运行记录..."
               />
             </InputGroup>
           </CardContent>
@@ -130,12 +129,12 @@ export const InfraRunsPage = () => {
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  {runs.length ? "No runs match your filters" : "No runs yet"}
+                  {runs.length ? "没有符合您筛选条件的运行记录" : "暂无运行记录"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {runs.length
-                    ? "Try a different filter or search term."
-                    : "Start a run, or connect a repository in Settings to run on every push."}
+                    ? "请尝试其他筛选条件或搜索词。"
+                    : "启动一次运行，或在设置中连接代码仓库以在每次推送时运行。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -146,7 +145,7 @@ export const InfraRunsPage = () => {
         {hasMoreRuns && (
           <CardContent>
             <Button variant="outline" isPending={isLoadingMoreRuns} onClick={loadMoreRuns}>
-              Load Older Runs
+              加载更早的运行记录
             </Button>
           </CardContent>
         )}

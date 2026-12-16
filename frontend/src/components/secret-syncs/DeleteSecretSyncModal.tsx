@@ -52,7 +52,7 @@ export const DeleteSecretSyncModal = ({ isOpen, onOpenChange, secretSync, onComp
     });
 
     createNotification({
-      text: `Successfully removed ${destinationName} Sync`,
+      text: `已成功移除 ${destinationName} 同步`,
       type: "success"
     });
 
@@ -69,10 +69,10 @@ export const DeleteSecretSyncModal = ({ isOpen, onOpenChange, secretSync, onComp
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you sure you want to delete {name}?</AlertDialogTitle>
+          <AlertDialogTitle>确定要删除 {name}?</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <Alert variant="danger" appearance="borderless">
-              <AlertDescription>This action is irreversible.</AlertDescription>
+              <AlertDescription>此操作不可逆。</AlertDescription>
             </Alert>
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -84,9 +84,9 @@ export const DeleteSecretSyncModal = ({ isOpen, onOpenChange, secretSync, onComp
         {syncOption?.canRemoveSecretsOnDeletion && (
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>Remove Synced Secrets</FieldTitle>
+              <FieldTitle>移除已同步的密钥</FieldTitle>
               <FieldDescription>
-                Also delete the secrets synced to {destinationName}. This cannot be undone.
+                同时删除已同步至以下目标的密钥： {destinationName}。此操作无法撤销。
               </FieldDescription>
             </FieldContent>
             <Toggle
@@ -98,7 +98,7 @@ export const DeleteSecretSyncModal = ({ isOpen, onOpenChange, secretSync, onComp
           </Field>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={(event) => {
@@ -106,7 +106,7 @@ export const DeleteSecretSyncModal = ({ isOpen, onOpenChange, secretSync, onComp
               handleDeleteSecretSync().catch(() => undefined);
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

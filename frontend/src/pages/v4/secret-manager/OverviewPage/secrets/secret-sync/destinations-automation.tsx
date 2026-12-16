@@ -30,17 +30,17 @@ function RundeckDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.project", "")} />
       <ComboField
         name="destinationConfig.project"
-        label="Project"
+        label="项目"
         options={projects.map(({ name }) => ({ value: name, label: name }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
       />
       <TextField
         name="destinationConfig.path"
-        label="Path"
+        label="路径"
         placeholder="/production"
         description={
           <>
-            Secrets are stored in Rundeck Key Storage under{" "}
+            密钥存储在 Rundeck 密钥存储的以下路径下{" "}
             <code>keys/project/[project][path]</code>.
           </>
         }
@@ -57,26 +57,26 @@ function WindmillDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.workspace", "")} />
       <ComboField
         name="destinationConfig.workspace"
-        label="Workspace"
-        tooltip="The workspace must exist on the connection's Windmill instance."
+        label="工作区"
+        tooltip="工作空间必须存在于该连接的 Windmill 实例上。"
         options={workspaces.map(({ name }) => ({ value: name, label: name }))}
-        placeholder="Select a workspace..."
+        placeholder="选择工作区..."
       />
       <TextField
         name="destinationConfig.path"
-        label="Path"
+        label="路径"
         placeholder="f/folder-name/"
         tooltip={
           <>
-            Must follow the Windmill{" "}
+            必须遵循 Windmill{" "}
             <a
               href="https://www.windmill.dev/docs/core_concepts/roles_and_permissions#path"
               target="_blank"
               rel="noopener noreferrer"
             >
-              owner path convention
+              所有者路径约定
             </a>
-            , for example <code>f/folder/path/</code>.
+            ，例如 <code>f/folder/path/</code>.
           </>
         }
       />
@@ -112,13 +112,13 @@ function ChecklyDestination() {
       />
       <ComboField
         name="destinationConfig.accountId"
-        label="Account"
+        label="账户"
         options={accounts.map((account) => ({
           value: account.id,
           label: account.name,
           meta: account.id
         }))}
-        placeholder="Select an account..."
+        placeholder="选择账户..."
         onSelect={(id) => {
           setValue(
             "destinationConfig.accountName",
@@ -132,13 +132,13 @@ function ChecklyDestination() {
         name="destinationConfig.groupId"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Group"
+            label="组"
             optional
-            description="Scopes secrets to a check group instead of the account."
+            description="将密钥的作用域限定为检查组而非整个账户。"
             error={error?.message}
           >
             <Combobox
-              label="Group"
+              label="组"
               value={field.value ?? ""}
               onValueChange={(id) => {
                 const nextId = id === field.value ? "" : id;
@@ -153,7 +153,7 @@ function ChecklyDestination() {
                 label: group.name,
                 meta: group.id
               }))}
-              placeholder="Select a group..."
+              placeholder="选择一个用户组..."
               disabled={!connectionId || !accountId}
               invalid={Boolean(error)}
             />
@@ -170,9 +170,9 @@ function DevinDestination() {
       <ConnectionField />
       <TextField
         name="destinationConfig.orgId"
-        label="Organization ID"
+        label="组织 ID"
         placeholder="org-..."
-        tooltip="Find it in your Devin organization settings."
+        tooltip="可在您的 Devin 组织设置中找到。"
       />
     </Stack>
   );
@@ -195,13 +195,13 @@ function OnaDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Ona project"
+        label="Ona 项目"
         options={projects.map((project) => ({
           value: project.id,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={(id) =>
           setValue(
             "destinationConfig.projectName",
@@ -254,9 +254,9 @@ function TriggerDevDestination() {
           resetProject();
         }}
       />
-      <SyncField label="Organization">
+      <SyncField label="组织">
         <Combobox
-          label="Organization"
+          label="组织"
           value={orgId}
           onValueChange={(id) => {
             if (id === orgId) return;
@@ -268,29 +268,29 @@ function TriggerDevDestination() {
             label: organization.name,
             meta: organization.slug
           }))}
-          placeholder="Select an organization..."
+          placeholder="选择组织..."
           disabled={!connectionId}
         />
       </SyncField>
       <ComboField
         name="destinationConfig.projectRef"
-        label="Project"
+        label="项目"
         options={projects
           .filter((project) => project.organization.id === orgId)
           .map((project) => ({ value: project.id, label: project.name, meta: project.id }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         disabled={!orgId}
         onSelect={() => setValue("destinationConfig.environment", "")}
       />
       <ComboField
         name="destinationConfig.environment"
-        label="Environment"
+        label="环境"
         options={environments.map((environment) => ({
           value: environment.slug,
           label: TRIGGER_DEV_ENVIRONMENT_TYPES[environment.type] ?? environment.slug,
           meta: environment.slug
         }))}
-        placeholder="Select an environment..."
+        placeholder="选择环境..."
         disabled={!projectRef}
       />
     </Stack>
@@ -301,8 +301,8 @@ function TriggerDevOptions() {
   return (
     <SwitchField
       name="syncOptions.markAsSecret"
-      label="Mark variables as secret"
-      description="Synced variables are redacted in Trigger.dev."
+      label="将变量标记为密钥"
+      description="已同步的变量在 Trigger.dev 中会进行脱敏处理。"
     />
   );
 }
@@ -336,12 +336,12 @@ function JenkinsDestination() {
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Scope"
+            label="范围"
             description={scope ? JENKINS_SCOPE_HELP[scope] : undefined}
             error={error?.message}
           >
             <Select
-              label="Scope"
+              label="范围"
               value={field.value ?? ""}
               onValueChange={(next) => {
                 field.onChange(next);
@@ -359,16 +359,16 @@ function JenkinsDestination() {
       {scope === JenkinsSyncScope.Folder && (
         <ComboField
           name="destinationConfig.folderPath"
-          label="Folder"
+          label="文件夹"
           options={(folders.data ?? []).map(({ fullName }) => ({
             value: fullName,
             label: fullName
           }))}
-          placeholder="Select a folder..."
+          placeholder="选择文件夹..."
           loading={folders.isPending && Boolean(connectionId)}
           emptyText={
             folders.error
-              ? "Unable to load Jenkins folders. Check the connection's credentials and that its user has Job/Read on the folders."
+              ? "无法加载 Jenkins 文件夹。请检查该连接的凭证，并确保其用户对这些文件夹拥有 Job/Read 权限。"
               : undefined
           }
         />

@@ -49,10 +49,10 @@ const HEALTH: Record<
     icon: "check-c" | "alert-c" | "alert" | "clock";
   }
 > = {
-  [PamHeartbeatStatus.Healthy]: { label: "Healthy", tone: "ok", icon: "check-c" },
-  [PamHeartbeatStatus.InvalidCredentials]: { label: "Out of sync", tone: "bad", icon: "alert-c" },
-  [PamHeartbeatStatus.CannotCheck]: { label: "Unreachable", tone: "warn", icon: "alert" },
-  [PamHeartbeatStatus.Unknown]: { label: "Unchecked", tone: "neutral", icon: "clock" }
+  [PamHeartbeatStatus.Healthy]: { label: "健康", tone: "ok", icon: "check-c" },
+  [PamHeartbeatStatus.InvalidCredentials]: { label: "不同步", tone: "bad", icon: "alert-c" },
+  [PamHeartbeatStatus.CannotCheck]: { label: "不可达", tone: "warn", icon: "alert" },
+  [PamHeartbeatStatus.Unknown]: { label: "未选中", tone: "neutral", icon: "clock" }
 };
 
 export const CredentialHealth = ({
@@ -96,7 +96,7 @@ export const CredentialHealth = ({
 
   return (
     <Card
-      title="Credential health"
+      title="凭据健康状态"
       badges={
         <StatusText tone={tone} icon={icon}>
           {label}
@@ -111,15 +111,15 @@ export const CredentialHealth = ({
           }
           onClick={runCheck}
         >
-          Check now
+          立即检查
         </Button>
       }
     >
       <Stack gap={12}>
         <Text muted>
           {heartbeat.enabled
-            ? `Checked every ${formatRotationInterval(heartbeat.intervalSeconds)}, from ${heartbeat.templateName}.`
-            : `Scheduled checks are off for ${heartbeat.templateName}.`}
+            ? `每 ${formatRotationInterval(heartbeat.intervalSeconds)} 检查一次，起始时间为 ${heartbeat.templateName}。`
+            : `已关闭 ${heartbeat.templateName} 的定时检查。`}
         </Text>
         <DataList variant="props" items={items} />
         {!healthy && heartbeat.lastMessage && (
@@ -152,21 +152,21 @@ const DEPENDENCY_TYPES: Record<string, string> = {
 
 const DEPENDENCY_FIELDS: Record<string, { key: string; label: string }[]> = {
   "windows-service": [
-    { key: "pathName", label: "Binary path" },
-    { key: "state", label: "State" }
+    { key: "pathName", label: "二进制文件路径" },
+    { key: "state", label: "状态" }
   ],
   "scheduled-task": [
-    { key: "taskPath", label: "Task path" },
-    { key: "state", label: "State" }
+    { key: "taskPath", label: "任务路径" },
+    { key: "state", label: "状态" }
   ],
-  "iis-app-pool": [{ key: "state", label: "State" }]
+  "iis-app-pool": [{ key: "state", label: "状态" }]
 };
 
 const DependencyStatus = ({ dependency }: { dependency: TPamAccountDependency }) => {
   if (dependency.rotationStatus === PamRotationStatus.Success)
     return (
       <StatusText tone="ok" icon="check-c">
-        Rotated
+        已轮换
       </StatusText>
     );
   if (dependency.rotationStatus === PamRotationStatus.Failed)
@@ -176,10 +176,10 @@ const DependencyStatus = ({ dependency }: { dependency: TPamAccountDependency })
         tone="bad"
         icon="alert"
       >
-        Failed
+        失败
       </StatusText>
     );
-  return <StatusText icon="clock">Never</StatusText>;
+  return <StatusText icon="clock">从不</StatusText>;
 };
 
 const dependencyDetails = (dependency: TPamAccountDependency): DataListItem[] => {
@@ -217,7 +217,7 @@ const Dependencies = ({ accountId }: { accountId: string }) => {
   const columns: DataTableColumn<TPamAccountDependency>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (dependency) => dependency.name,
@@ -225,7 +225,7 @@ const Dependencies = ({ accountId }: { accountId: string }) => {
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 160,
       render: (dependency) => (
         <Badge tone="outline">{DEPENDENCY_TYPES[dependency.type] ?? dependency.type}</Badge>
@@ -233,13 +233,13 @@ const Dependencies = ({ accountId }: { accountId: string }) => {
     },
     {
       id: "machine",
-      header: "Machine",
+      header: "机器",
       width: 200,
       render: (dependency) => <MiddleTruncate text={dependency.machine} mono />
     },
     {
       id: "status",
-      header: "Rotation status",
+      header: "轮换状态",
       width: 140,
       render: (dependency) => <DependencyStatus dependency={dependency} />
     }
@@ -249,7 +249,7 @@ const Dependencies = ({ accountId }: { accountId: string }) => {
     <Card
       variant="framed"
       flush
-      title="Dependencies"
+      title="依赖项"
       badges={<Count tone="hue">{dependencies.length}</Count>}
       hint={`Rotating this account updates ${dependencies.length} ${dependencies.length === 1 ? "dependency" : "dependencies"} across ${machines} ${machines === 1 ? "machine" : "machines"}.`}
       footer={
@@ -262,7 +262,7 @@ const Dependencies = ({ accountId }: { accountId: string }) => {
       }
     >
       <DataTable
-        label="Dependencies"
+        label="依赖项"
         rows={dependencies}
         columns={columns}
         getRowId={(dependency) => dependency.id}
@@ -285,7 +285,7 @@ const rotationAccountOptions = (
   accountId: string
 ) => {
   const options = [
-    { value: NONE, label: "None (not configured)" },
+    { value: NONE, label: "无（未配置）" },
     ...candidates.flatMap((group) =>
       group.accounts.map((candidate) => ({
         value: candidate.id,
@@ -338,10 +338,10 @@ const RotationSummary = ({
 
   return (
     <Card
-      title="Rotation"
+      title="轮换"
       badges={
         <StatusText tone={rotation.enabled ? "ok" : "neutral"} icon="sync">
-          {rotation.enabled ? "Automatic" : "On demand"}
+          {rotation.enabled ? "自动" : "按需"}
         </StatusText>
       }
       action={
@@ -352,7 +352,7 @@ const RotationSummary = ({
           disabledReason={rotateReason}
           onClick={runRotate}
         >
-          Rotate now
+          立即轮换
         </Button>
       }
     >
@@ -387,7 +387,7 @@ const RotationSummary = ({
           ]}
         />
         {rotation.rotationStatus === PamRotationStatus.Failed && rotation.lastRotationError && (
-          <Alert tone="bad" title="Last rotation failed">
+          <Alert tone="bad" title="上次轮换失败">
             <span style={{ whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
               {rotation.lastRotationError}
             </span>
@@ -433,8 +433,8 @@ export const RotationPanel = ({
         <EmptyState
           size="sm"
           icon="alert"
-          title="Could not load rotation settings"
-          description={errorMessage(rotationError) || "Close the sheet and try again."}
+          title="无法加载轮换设置"
+          description={errorMessage(rotationError) || "关闭面板并重试。"}
         />
       </SheetBody>
     );
@@ -470,29 +470,28 @@ export const RotationPanel = ({
         <Stack gap={16}>
           <RotationSummary accountId={accountId} rotation={rotation} canManage={canManage} />
           {rotation.sharedIdentity.length > 0 && (
-            <Alert tone="warn" title="Shared identity">
+            <Alert tone="warn" title="共享身份">
               <Stack gap={4}>
                 <span>
-                  Rotating this account changes a credential these accounts also store. They
-                  aren&apos;t updated automatically and need their credentials refreshed.
+                  轮换此账户会更改这些账户同时存储的凭据。它们不会自动更新，需要刷新其凭据。
                 </span>
                 {rotation.sharedIdentity.map((ref) => (
                   <span key={ref.id}>
                     {ref.discoverySources.length
-                      ? `${ref.name}, credential for discovery ${ref.discoverySources.length > 1 ? "sources" : "source"} ${ref.discoverySources.join(", ")}`
+                      ? `${ref.name}，用于发现 ${ref.discoverySources.length > 1 ? "sources" : "source"} ${ref.discoverySources.join(", ")} 的凭据`
                       : ref.name}
                   </span>
                 ))}
               </Stack>
             </Alert>
           )}
-          <SettingsCard title="Rotation account">
+          <SettingsCard title="轮换账户">
             <Field
-              label="Rotation account"
-              description="The privileged account used to rotate this password. Pick this account to rotate its own password."
+              label="轮换账户"
+              description="用于轮换此密码的特权账户。选择此账户即可轮换其自身的密码。"
             >
               <Combobox
-                label="Rotation account"
+                label="轮换账户"
                 value={draft ?? stored}
                 options={options}
                 disabledReason={rotationAccountBlock}
@@ -502,8 +501,8 @@ export const RotationPanel = ({
           </SettingsCard>
           {metadata?.supportsDependencies && <Dependencies accountId={accountId} />}
           {!rotation.isReady && (
-            <Alert tone="warn" title="Not rotating yet">
-              This account won&apos;t rotate until a rotation account is set.
+            <Alert tone="warn" title="尚未轮换">
+              在设置轮换账户之前，此账户不会进行轮换。
             </Alert>
           )}
         </Stack>
@@ -543,10 +542,10 @@ const probeCors = async (url: string) => {
   } catch {
     toast({
       tone: "bad",
-      title: "Bucket CORS not configured",
-      description: "Session playback needs the bucket to allow GET requests from this origin.",
+      title: "存储桶未配置 CORS",
+      description: "会话回放需要存储桶允许来自此源的 GET 请求。",
       action: {
-        label: "CORS setup docs",
+        label: "CORS 配置文档",
         onClick: () =>
           window.open(
             "https://infisical.com/docs/documentation/platform/pam/recording-storage",
@@ -593,11 +592,11 @@ const GatewayOverride = ({
 
   return (
     <SettingsCard
-      title="Gateway"
+      title="网关"
       description={
         overriding
-          ? `Overrides the template default, ${inherited}.`
-          : `Inherited from ${account.templateName}: ${inherited}`
+          ? `覆盖模板默认值 ${inherited}。`
+          : `继承自 ${account.templateName}：${inherited}`
       }
       action={
         overriding ? (
@@ -608,19 +607,19 @@ const GatewayOverride = ({
               onChange({ gatewayId: null, gatewayPoolId: null });
             }}
           >
-            Remove override
+            移除覆盖
           </Button>
         ) : (
           <Button variant="outline" icon="pencil" onClick={() => setPicking(true)}>
-            Override
+            覆盖
           </Button>
         )
       }
     >
       {overriding && (
-        <Field label="Gateway">
+        <Field label="网关">
           <GatewayPicker
-            label="Gateway"
+            label="网关"
             required
             value={value}
             onChange={(next) => {
@@ -662,11 +661,11 @@ const RecordingOverride = ({
 
   return (
     <SettingsCard
-      title="Recording"
+      title="记录"
       description={
         overriding
-          ? "Overrides the template's recording storage for this account."
-          : `Inherited from ${account.templateName}: ${inherited}`
+          ? "为此账户覆盖模板的录制存储配置。"
+          : `继承自 ${account.templateName}：${inherited}`
       }
       action={
         overriding ? (
@@ -677,27 +676,26 @@ const RecordingOverride = ({
               onChange({ connectionId: null, bucket: "", region: "", keyPrefix: "" });
             }}
           >
-            Remove override
+            移除覆盖
           </Button>
         ) : (
           <Button variant="outline" icon="pencil" onClick={() => setPicking(true)}>
-            Override
+            覆盖
           </Button>
         )
       }
     >
       {overriding && (
         <Stack gap={16}>
-          <Alert tone="warn" title="Changing the bucket affects existing recordings">
-            Recordings stay in the old bucket and become inaccessible unless you migrate each
-            object. Keep the same bucket and key prefix when rotating credentials.
+          <Alert tone="warn" title="更改存储桶会影响现有录制内容">
+            录制文件仍保留在旧存储桶中，除非您逐个迁移对象，否则将无法访问。轮换凭据时请保持相同的存储桶和键前缀。
           </Alert>
-          <Field label="Connection">
+          <Field label="连接">
             <Combobox
-              label="Connection"
+              label="连接"
               value={values.connectionId ?? NONE}
               options={[
-                { value: NONE, label: "None" },
+                { value: NONE, label: "无" },
                 ...connections.map((connection) => ({
                   value: connection.id,
                   label: connection.name,
@@ -708,7 +706,7 @@ const RecordingOverride = ({
               onValueChange={(next) => edit({ connectionId: next === NONE ? null : next })}
             />
           </Field>
-          <Field label="Bucket">
+          <Field label="存储桶">
             <Input
               mono
               placeholder="my-recordings-bucket"
@@ -717,7 +715,7 @@ const RecordingOverride = ({
             />
           </Field>
           {!isS3Compatible && (
-            <Field label="Region">
+            <Field label="区域">
               <Input
                 mono
                 width="md"
@@ -727,7 +725,7 @@ const RecordingOverride = ({
               />
             </Field>
           )}
-          <Field label="Key prefix" optional>
+          <Field label="密钥前缀" optional>
             <Input
               mono
               placeholder="recordings/"
@@ -817,7 +815,7 @@ export const OverridesPanel = ({
   if (!showGateway && !showRecording)
     return (
       <SheetBody {...panel}>
-        <Text muted>No settings available for this account type.</Text>
+        <Text muted>此账户类型没有可用设置。</Text>
       </SheetBody>
     );
   return (

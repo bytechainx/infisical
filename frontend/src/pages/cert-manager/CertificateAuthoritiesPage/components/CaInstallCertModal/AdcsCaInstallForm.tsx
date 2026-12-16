@@ -33,12 +33,12 @@ import { UsePopUpState } from "@app/hooks/usePopUp";
 import { PathLengthDescription, PathLengthSelect, useLockedPathLength } from "./PathLengthSelect";
 
 const schema = z.object({
-  appConnectionId: z.string().min(1, "App connection is required"),
-  template: z.string().min(1, "Certificate template is required"),
+  appConnectionId: z.string().min(1, "应用连接为必填项"),
+  template: z.string().min(1, "证书模板为必填项"),
   validityPeriod: z.coerce
     .number()
     .int()
-    .min(1, "Must be at least 1 day")
+    .min(1, "必须至少为 1 天")
     .optional()
     .or(z.literal("")),
   maxPathLength: z.string()
@@ -129,14 +129,14 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       reset();
       handlePopUpToggle("installCaCert", false);
       createNotification({
-        text: "Certificate installation has been queued",
+        text: "证书安装已加入队列",
         type: "success"
       });
     } catch (err) {
       createNotification({
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          "Failed to install certificate via Azure AD CS",
+          "通过 Azure AD CS 安装证书失败",
         type: "error"
       });
     }
@@ -151,7 +151,7 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Azure AD CS Connection <span className="text-danger">*</span>
+                Azure AD CS 连接 <span className="text-danger">*</span>
               </FieldLabel>
               <Combobox
                 isError={Boolean(error)}
@@ -163,7 +163,7 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                   onChange(option.id);
                 }}
                 options={availableAdcsConnections || []}
-                placeholder="Select an Azure AD CS connection..."
+                placeholder="选择 Azure AD CS 连接..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 creation={connectionCreation}
@@ -178,7 +178,7 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Certificate Template <span className="text-danger">*</span>
+                证书模板 <span className="text-danger">*</span>
               </FieldLabel>
               <Combobox
                 isError={Boolean(error)}
@@ -190,7 +190,7 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                 onValueChange={(option) => onChange(option.value)}
                 options={templates.map((t) => ({ label: t, value: t }))}
                 placeholder={
-                  selectedConnectionId ? "Select a template..." : "Select a connection first"
+                  selectedConnectionId ? "选择模板..." : "请先选择一个连接"
                 }
                 getOptionLabel={(option) => option.label}
                 getOptionValue={(option) => option.value}
@@ -204,9 +204,9 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           name="validityPeriod"
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel>Validity Period (Days)</FieldLabel>
+              <FieldLabel>有效期（天）</FieldLabel>
               <Input {...field} isError={Boolean(error)} type="number" placeholder="365" />
-              <FieldDescription>Number of days the certificate should be valid</FieldDescription>
+              <FieldDescription>证书有效天数</FieldDescription>
               <FieldError errors={[error]} />
             </Field>
           )}
@@ -216,7 +216,7 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           name="maxPathLength"
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel>Path Length</FieldLabel>
+              <FieldLabel>路径长度</FieldLabel>
               <PathLengthSelect
                 value={field.value}
                 onChange={onChange}
@@ -232,11 +232,11 @@ export const AdcsCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Install
+          安装
         </Button>
       </DialogFooter>
     </form>

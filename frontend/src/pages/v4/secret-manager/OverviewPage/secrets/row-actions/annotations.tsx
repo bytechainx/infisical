@@ -57,11 +57,11 @@ export function CommentForm({
   if (!canEdit)
     return (
       <Stack gap={12}>
-        <div className={styles.formLabel}>Comment</div>
+        <div className={styles.formLabel}>评论</div>
         <div className={styles.readComment}>{comment}</div>
         <Inline justify="end">
           <Button variant="ghost" size="xs" onClick={onClose}>
-            Close
+            关闭
           </Button>
         </Inline>
       </Stack>
@@ -74,25 +74,25 @@ export function CommentForm({
         onSave(draft);
       }}
     >
-      <FieldLabel htmlFor="secret-comment">Comment</FieldLabel>
+      <FieldLabel htmlFor="secret-comment">评论</FieldLabel>
       <Textarea
         id="secret-comment"
         autoFocus
         className={styles.fixedTextarea}
         value={draft}
-        placeholder="Add a comment..."
+        placeholder="添加评论..."
         onChange={(event) => setDraft(event.target.value)}
       />
       <Inline gap={8} justify="end">
         <Button type="button" variant="ghost" size="xs" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
           size="xs"
           disabledReason={draft === comment ? "No changes to save" : undefined}
         >
-          Save comment
+          保存备注
         </Button>
       </Inline>
     </form>
@@ -125,12 +125,12 @@ export function TagForm({
         onSave(draft);
       }}
     >
-      <div className={styles.formLabel}>Tags</div>
+      <div className={styles.formLabel}>标签</div>
       <MultiSelect
-        label="Tags"
+        label="标签"
         options={all.map((tag) => ({ value: tag, label: tag }))}
         value={draft}
-        placeholder="Select or create tags..."
+        placeholder="选择或创建标签..."
         searchable
         disabled={!canEdit}
         onChange={setDraft}
@@ -146,11 +146,11 @@ export function TagForm({
         }
       />
       {!canEdit && (
-        <SmallText muted>You do not have permission to edit tags on this secret.</SmallText>
+        <SmallText muted>您无权编辑此密钥的标签。</SmallText>
       )}
       <Inline gap={8} justify="end">
         <Button type="button" variant="ghost" size="xs" onClick={onClose}>
-          Close
+          关闭
         </Button>
         {canEdit && (
           <Button
@@ -160,7 +160,7 @@ export function TagForm({
               JSON.stringify(draft) === JSON.stringify(tags) ? "No changes to save" : undefined
             }
           >
-            Save tags
+            保存标签
           </Button>
         )}
       </Inline>
@@ -206,13 +206,13 @@ export function MetadataForm({
       }}
     >
       <div>
-        <div className={styles.formLabel}>Metadata</div>
-        <SmallText muted>Encrypted metadata is not searchable in the UI or API.</SmallText>
+        <div className={styles.formLabel}>元数据</div>
+        <SmallText muted>已加密的元数据无法在 UI 或 API 中搜索。</SmallText>
       </div>
       <div className={styles.metadataList} data-scroll-fade="y">
         {entries.length === 0 && (
           <SmallText muted className={styles.center}>
-            No metadata entries.
+            无元数据条目。
           </SmallText>
         )}
         {entries.map((entry, index) => (
@@ -222,32 +222,32 @@ export function MetadataForm({
             data-invalid={errors.includes(entry.id) || undefined}
           >
             <div className={styles.grow}>
-              {index === 0 && <span className={styles.columnLabel}>Key</span>}
+              {index === 0 && <span className={styles.columnLabel}>密钥</span>}
               <Input
-                aria-label={`Metadata key ${index + 1}`}
+                aria-label={`元数据键 ${index + 1}`}
                 value={entry.key}
-                placeholder="Enter key"
+                placeholder="输入键"
                 disabled={!canEdit}
                 invalid={errors.includes(entry.id)}
                 onChange={(event) => update(entry.id, { key: event.target.value })}
               />
-              {errors.includes(entry.id) && <FieldError>Key is required</FieldError>}
+              {errors.includes(entry.id) && <FieldError>密钥为必填项</FieldError>}
             </div>
             <div className={styles.grow}>
-              {index === 0 && <span className={styles.columnLabel}>Value</span>}
+              {index === 0 && <span className={styles.columnLabel}>值</span>}
               <Input
-                aria-label={`Metadata value ${index + 1}`}
+                aria-label={`元数据值 ${index + 1}`}
                 value={entry.value}
-                placeholder="Enter value"
+                placeholder="输入值"
                 disabled={!canEdit}
                 onChange={(event) => update(entry.id, { value: event.target.value })}
               />
             </div>
             <div className={styles.encryptCell}>
-              {index === 0 && <span className={styles.columnLabel}>Encrypt</span>}
+              {index === 0 && <span className={styles.columnLabel}>加密</span>}
               <span className={styles.controlBox}>
                 <Switch
-                  aria-label={`Encrypt metadata entry ${index + 1}`}
+                  aria-label={`加密元数据条目 ${index + 1}`}
                   checked={entry.encrypted}
                   disabled={!canEdit}
                   onCheckedChange={(checked) => update(entry.id, { encrypted: checked })}
@@ -269,7 +269,7 @@ export function MetadataForm({
                   setEntries((current) => current.filter((item) => item.id !== entry.id))
                 }
               >
-                {`Remove metadata entry ${index + 1}`}
+                {`移除元数据条目 ${index + 1}`}
               </Button>
             </div>
           </div>
@@ -289,19 +289,19 @@ export function MetadataForm({
               ])
             }
           >
-            Add entry
+            添加条目
           </Button>
         </span>
       ) : (
-        <SmallText muted>You do not have permission to edit metadata on this secret.</SmallText>
+        <SmallText muted>您没有编辑此密钥元数据的权限。</SmallText>
       )}
       <Inline gap={8} justify="end">
         <Button type="button" variant="ghost" size="xs" onClick={onClose}>
-          Close
+          关闭
         </Button>
         {canEdit && (
           <Button type="submit" size="xs" disabledReason={dirty ? undefined : "No changes to save"}>
-            Save metadata
+            保存元数据
           </Button>
         )}
       </Inline>
@@ -349,7 +349,7 @@ function DateButton({
           aria-invalid={invalid || undefined}
           className={styles.dateButton}
         >
-          {value ? format(value, "P") : <span className={styles.placeholder}>Pick a date</span>}
+          {value ? format(value, "P") : <span className={styles.placeholder}>选择日期</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent align={align}>
@@ -439,7 +439,7 @@ function ScheduleFields({
   const every = form.repeatDays && form.repeatDays > 1 ? `${form.repeatDays} days` : "day";
   return (
     <>
-      <Field label="Recurrence">
+      <Field label="重复周期">
         <Select
           value={form.type}
           disabled={!canEdit}
@@ -464,11 +464,11 @@ function ScheduleFields({
       {form.type === RECURRING ? (
         <div className={styles.pair}>
           <Field
-            label="Interval (days)"
+            label="间隔（天）"
             error={errors.repeatDays}
             description={
               form.repeatDays
-                ? `Every ${every}${form.fromDate ? ` from ${format(form.fromDate, "MM/dd/yy")}` : ""}`
+                ? `每 ${every}${form.fromDate ? ` from ${format(form.fromDate, "MM/dd/yy")}` : ""}`
                 : undefined
             }
             className={styles.grow}
@@ -486,7 +486,7 @@ function ScheduleFields({
               }}
             />
           </Field>
-          <Field label="Start date" error={errors.fromDate} className={styles.grow}>
+          <Field label="开始日期" error={errors.fromDate} className={styles.grow}>
             <DateButton
               id="reminder-start-date"
               align="end"
@@ -498,7 +498,7 @@ function ScheduleFields({
           </Field>
         </div>
       ) : (
-        <Field label="Reminder date" error={errors.nextReminderDate}>
+        <Field label="提醒日期" error={errors.nextReminderDate}>
           <DateButton
             id="reminder-date"
             align="start"
@@ -541,18 +541,18 @@ function ReminderFields({
   return (
     <div className={styles.sheetForm}>
       <ScheduleFields form={form} errors={errors} canEdit={canEdit} onChange={onPatch} />
-      <Field label="Note">
+      <Field label="备注">
         <Textarea
           value={form.message}
-          placeholder="Remember to rotate this secret every month."
+          placeholder="请记得每月轮换此密钥。"
           disabled={!canEdit}
           onChange={(event) => onPatch({ message: event.target.value })}
         />
       </Field>
       <div className={styles.channels}>
-        <div className={styles.formLabel}>Channels</div>
+        <div className={styles.formLabel}>频道</div>
         {hasNoRecipients && (
-          <SmallText muted>This reminder has nobody to notify. Choose recipients.</SmallText>
+          <SmallText muted>此提醒尚未设置通知对象。请选择接收人。</SmallText>
         )}
         <ChannelsStep
           channels={form.channels}
@@ -572,7 +572,7 @@ function ReminderFields({
         {errors.channels && <FieldError>{errors.channels}</FieldError>}
       </div>
       {!canEdit && (
-        <SmallText muted>You do not have permission to manage reminders on this secret.</SmallText>
+        <SmallText muted>您没有管理此密钥提醒的权限。</SmallText>
       )}
     </div>
   );
@@ -689,7 +689,7 @@ export function ReminderSheet({
   if (isLoading && alerts.error)
     content = (
       <SmallText muted>
-        Couldn&apos;t load this reminder&apos;s channels. Close and reopen to try again.
+        无法加载此提醒的渠道。请关闭并重新打开后重试。
       </SmallText>
     );
   else if (isLoading)
@@ -711,8 +711,8 @@ export function ReminderSheet({
           if (next) onOpenChange(true);
           else if (!pending) requestDiscard();
         }}
-        title={reminder ? "Edit reminder" : "Add reminder"}
-        description={`Notify the channels below when ${secretName} in ${environmentLabel} is due for rotation.`}
+        title={reminder ? "编辑提醒" : "添加提醒"}
+        description={`当 ${environmentLabel} 中的 ${secretName} 到期需要轮换时，通知以下渠道。`}
         cancelLabel="Close"
         completeLabel={reminder ? "Update reminder" : "Create reminder"}
         onComplete={save}
@@ -728,13 +728,13 @@ export function ReminderSheet({
               disabledReason={pending === "save" ? "Wait for the save to finish" : undefined}
               onClick={() => run("delete", () => onSave(undefined))}
             >
-              Delete
+              删除
             </Button>
           )
         }
         steps={[
           {
-            title: "Reminder",
+            title: "提醒",
             disabledReason: reminderDisabledReason({
               canEdit,
               isLoading,

@@ -394,11 +394,11 @@ export const EditSignerModal = ({ isOpen, onOpenChange, signer }: Props) => {
               </div>
               <div>
                 <div className="flex items-center gap-x-2 text-label">
-                  Edit Signer
+                  编辑签名者
                   <DocumentationLinkBadge href={PkiDocsUrls.codeSigning.signers.edit} />
                 </div>
                 <p className="text-sm leading-4 text-muted">
-                  Update the signer&apos;s name, validity, and certificate authority.
+                  更新签名者名称、有效期和证书颁发机构。
                 </p>
               </div>
             </div>
@@ -409,7 +409,7 @@ export const EditSignerModal = ({ isOpen, onOpenChange, signer }: Props) => {
           <div className="flex min-h-0 flex-1 overflow-hidden">
             <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
               <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                Edit steps
+                编辑步骤
               </p>
               <Stepper
                 activeStep={step}
@@ -473,11 +473,11 @@ export const EditSignerModal = ({ isOpen, onOpenChange, signer }: Props) => {
               <div className="mb-auto">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                    Step {step + 1} · {currentStep.rightLabel}
+                    步骤 {step + 1} · {currentStep.rightLabel}
                   </p>
                   <DocumentationLinkBadge href={currentStep.docsUrl} />
                 </div>
-                <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+                <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {currentStep.rightDescription}
                 </p>
@@ -489,11 +489,11 @@ export const EditSignerModal = ({ isOpen, onOpenChange, signer }: Props) => {
             <span className="text-xs text-warning">{getFooterHint()}</span>
             <div className="flex items-center gap-3">
               <span className="text-xs text-muted">
-                Step {step + 1} of {visibleSteps.length}
+                步骤 {step + 1} 共 {visibleSteps.length}
               </span>
               {step > 0 && (
                 <Button variant="outline" onClick={goBack}>
-                  Back
+                  返回
                 </Button>
               )}
               <Button variant="project" onClick={goNext} isPending={submitting}>

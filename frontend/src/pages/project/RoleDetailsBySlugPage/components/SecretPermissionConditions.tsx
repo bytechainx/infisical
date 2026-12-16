@@ -52,23 +52,23 @@ export const SecretPermissionConditions = ({ position = 0, isDisabled }: Props) 
       selectOptions={[
         {
           value: "environment",
-          label: "Environment Slug",
-          description: "The environment slug (e.g., dev, staging, prod)"
+          label: "环境标识",
+          description: "环境标识符（例如 dev、staging、prod）"
         },
         {
           value: "secretPath",
-          label: "Secret Path",
-          description: "The path within an environment (e.g., /app/config)"
+          label: "密钥路径",
+          description: "环境中的路径（例如 /app/config）"
         },
         {
           value: "secretName",
-          label: "Secret Name",
-          description: "The name of a specific secret"
+          label: "密钥名称",
+          description: "特定密钥的名称"
         },
         {
           value: "secretTags",
-          label: "Secret Tags",
-          description: "Tags associated with secrets"
+          label: "密钥标签",
+          description: "与密钥关联的标签"
         }
       ]}
       selectedActions={selectedActions}

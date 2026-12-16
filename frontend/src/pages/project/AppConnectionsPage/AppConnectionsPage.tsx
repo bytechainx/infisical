@@ -23,9 +23,9 @@ const AppConnectionsPageContent = withProjectPermission(
               scope={currentProject.type}
               className="w-full"
               title={
-                hidesProjects(currentProject.type) ? "App Connections" : "Project App Connections"
+                hidesProjects(currentProject.type) ? "应用连接" : "项目应用连接"
               }
-              description={`Manage ${getProjectLabel(currentProject.type)} App Connections`}
+              description={`管理 ${getProjectLabel(currentProject.type)} 应用连接`}
             />
 
             <AppConnectionsTable projectId={currentProject.id} projectType={currentProject.type} />
@@ -43,7 +43,7 @@ const AppConnectionsPageContent = withProjectPermission(
 
 export const AppConnectionsPage = () => (
   <>
-    <PageTitle title="App Connections" />
+    <PageTitle title="应用连接" />
     <AppConnectionsPageContent />
   </>
 );

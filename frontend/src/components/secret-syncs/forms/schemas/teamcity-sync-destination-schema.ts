@@ -7,7 +7,7 @@ export const TeamCitySyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.TeamCity),
     destinationConfig: z.object({
-      project: z.string().trim().min(1, "Project required"),
+      project: z.string().trim().min(1, "项目为必填项"),
       buildConfig: z.string().trim().optional()
     })
   })

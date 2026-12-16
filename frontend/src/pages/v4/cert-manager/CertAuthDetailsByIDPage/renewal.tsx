@@ -59,17 +59,17 @@ const RenewalAlert = ({
   renewal: TCaAutoRenewalConfig;
 }) => {
   if (renewal.lastRenewalStatus === CaRenewalStatus.PENDING)
-    return <Alert tone="info">Certificate installation in progress.</Alert>;
+    return <Alert tone="info">证书正在安装中。</Alert>;
   if (!renewal.autoRenewalEnabled) return null;
   if (renewal.lastRenewalStatus === CaRenewalStatus.FAILED)
     return renewal.lastRenewalMessage ? (
-      <Alert tone="bad" title="Last renewal failed">
+      <Alert tone="bad" title="上次续期失败">
         {renewal.lastRenewalMessage}
       </Alert>
     ) : null;
   if (!renewal.autoRenewalDaysBeforeExpiry || !ca.configuration.notAfter) return null;
   const next = addDays(new Date(ca.configuration.notAfter), -renewal.autoRenewalDaysBeforeExpiry);
-  return <Alert tone="info">{`Next auto renewal on ${format(next, "MMM d, yyyy")}.`}</Alert>;
+  return <Alert tone="info">{`下次自动续订时间：${format(next, "MMM d, yyyy")}。`}</Alert>;
 };
 
 const RenewalDaysField = ({
@@ -98,7 +98,7 @@ const RenewalDaysField = ({
   };
 
   return (
-    <Field label="Days before expiry" error={error}>
+    <Field label="过期前天数" error={error}>
       <Input
         type="number"
         width="xs"
@@ -146,12 +146,12 @@ export const RenewalCard = ({
   };
 
   return (
-    <Card variant="framed" title="Renewal">
+    <Card variant="framed" title="续期">
       <Stack gap={16}>
         <Switch
           layout="row"
-          label="Auto renewal"
-          description="Renews the CA certificate before it expires."
+          label="自动续期"
+          description="在 CA 证书到期前进行续订。"
           checked={renewal.autoRenewalEnabled}
           disabledReason={editBlock ?? (update.isPending ? "Saving" : undefined)}
           onCheckedChange={(checked) =>

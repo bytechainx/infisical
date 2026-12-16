@@ -51,13 +51,13 @@ export const CamundaSyncFields = () => {
               id="secret-sync-camunda-cluster-uuid-label"
               htmlFor="secret-sync-camunda-cluster-uuid"
             >
-              Cluster
+              集群
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure that your credential has been granted access to the cluster.
+                  请确保您的凭据已被授予访问该集群的权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -75,7 +75,7 @@ export const CamundaSyncFields = () => {
                   setValue("destinationConfig.clusterName", option?.name ?? "");
                 }}
                 options={clusters}
-                placeholder="Select a cluster..."
+                placeholder="选择集群..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.uuid}
                 getOptionKeywords={(option) => [option.uuid]}

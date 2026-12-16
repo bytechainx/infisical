@@ -54,12 +54,11 @@ function OutputFields({
       {output.notice && (
         <Stack gap={8}>
           <SmallText muted>
-            Important: Copy these credentials now. You will not be able to see them again after you
-            leave this view.
+            重要提示：请立即复制这些凭据。离开此视图后，您将无法再次查看它们。
           </SmallText>
           {output.notice === "one-time-delayed" && (
             <SmallText muted>
-              It may take a few minutes before the credentials are available for use.
+              凭据可能需要几分钟才能使用。
             </SmallText>
           )}
         </Stack>
@@ -92,18 +91,18 @@ function TotpOutput({
 
   return (
     <div className={styles.output}>
-      <Field wide label="Time-based one-time password">
-        <SecretValue value={totp} label="Time-based one-time password" />
+      <Field wide label="基于时间的一次性密码">
+        <SecretValue value={totp} label="基于时间的一次性密码" />
       </Field>
       <span className={styles.countdown} data-tone={remainingTime < 10 ? "bad" : undefined}>
         <Icon name="clock" size={16} />
         {remainingTime > 0
-          ? `Expires in ${remainingTime} ${remainingTime > 1 ? "seconds" : "second"}`
-          : "Expired"}
+          ? `将在 ${remainingTime} ${remainingTime > 1 ? "seconds" : "second"} 后过期`
+          : "已过期"}
       </span>
       {remainingTime === 0 && (
         <div>
-          <Button onClick={onRegenerate}>Regenerate</Button>
+          <Button onClick={onRegenerate}>重新生成</Button>
         </div>
       )}
     </div>
@@ -141,7 +140,7 @@ function SshOutput({
             <div className={styles.grow}>
               <SecretValue value={value} label={label} />
             </div>
-            <Tooltip content={`Download ${filename}`}>
+            <Tooltip content={`下载 ${filename}`}>
               <Button
                 variant="outline"
                 size="icon"
@@ -170,8 +169,7 @@ function SshOutput({
         </Field>
       ))}
       <SmallText muted>
-        Important: Copy or download these credentials now. You will not be able to see them again
-        after you leave this view.
+        重要提示：请立即复制或下载这些凭据。离开此视图后，您将无法再次查看它们。
       </SmallText>
     </div>
   );
@@ -179,7 +177,7 @@ function SshOutput({
 
 const ttlSchema = z
   .string()
-  .refine((val) => (toMs(val) ?? 0) > 0, "TTL must be a positive number")
+  .refine((val) => (toMs(val) ?? 0) > 0, "TTL 必须为正数")
   .optional();
 
 const formSchema = z.object({
@@ -205,7 +203,7 @@ export function DynamicSecretLeaseProvision({
   const schema =
     provisioner === "ssh"
       ? formSchema.extend({
-          principals: z.array(z.string().trim().min(1)).min(1, "At least one principal is required")
+          principals: z.array(z.string().trim().min(1)).min(1, "至少需要一个主体")
         })
       : formSchema;
   const { control, handleSubmit, setValue, watch } = useForm<TForm>({
@@ -241,7 +239,7 @@ export function DynamicSecretLeaseProvision({
   if (!result && capabilities.autoGenerate) {
     body = (
       <div className={styles.loading}>
-        <Spinner label="Provisioning lease" />
+        <Spinner label="置备租约" />
       </div>
     );
   } else if (result && output.type === "totp") {
@@ -272,8 +270,8 @@ export function DynamicSecretLeaseProvision({
               render={({ field, fieldState: { error } }) => (
                 <Field
                   wide
-                  label="Namespace"
-                  description="Defaults to the first configured namespace."
+                  label="命名空间"
+                  description="默认使用第一个已配置的命名空间。"
                   error={error?.message}
                 >
                   <Input {...field} invalid={Boolean(error)} />
@@ -289,8 +287,8 @@ export function DynamicSecretLeaseProvision({
                 <Stack gap={8}>
                   <Field
                     wide
-                    label="Principals"
-                    description="Usernames to embed in the certificate. Each must be on the allowed list."
+                    label="主体"
+                    description="要嵌入证书中的用户名。每个用户名都必须在允许列表中。"
                     error={error?.message}
                   >
                     <Inline gap={8}>
@@ -298,7 +296,7 @@ export function DynamicSecretLeaseProvision({
                         <Input
                           value={principalInput}
                           invalid={Boolean(error)}
-                          placeholder="Enter principal name..."
+                          placeholder="输入主体名称..."
                           onChange={(event) => setPrincipalInput(event.target.value)}
                           onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
                             if (event.key !== "Enter") return;
@@ -316,14 +314,14 @@ export function DynamicSecretLeaseProvision({
                           principalInput.trim() ? undefined : "Enter a principal first"
                         }
                       >
-                        Add
+                        添加
                       </Button>
                     </Inline>
                   </Field>
                   {principals.map((principal, index) => (
                     <Inline key={principal} gap={8}>
                       <div className={styles.grow}>
-                        <Input value={principal} readOnly aria-label={`Principal ${principal}`} />
+                        <Input value={principal} readOnly aria-label={`主体 ${principal}`} />
                       </div>
                       <Button
                         type="button"
@@ -331,7 +329,7 @@ export function DynamicSecretLeaseProvision({
                         size="icon"
                         iconOnly
                         icon="trash"
-                        aria-label={`Remove principal ${principal}`}
+                        aria-label={`移除主体 ${principal}`}
                         onClick={() =>
                           setValue(
                             "principals",
@@ -352,7 +350,7 @@ export function DynamicSecretLeaseProvision({
             render={({ field, fieldState: { error } }) => (
               <Field
                 wide
-                label="Default TTL"
+                label="默认有效期"
                 description={provisioner === "default" ? ttlFeedback : undefined}
                 error={error?.message}
               >

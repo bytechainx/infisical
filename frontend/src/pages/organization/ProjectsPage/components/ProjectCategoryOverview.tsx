@@ -233,7 +233,7 @@ export const ProjectCategoryOverview = () => {
       case ProjectType.CertificateManager:
         return [
           { label: "certificates", value: productStats.certificateManager.certificatesCount },
-          { label: "CAs", value: productStats.certificateManager.certificateAuthoritiesCount },
+          { label: "CA", value: productStats.certificateManager.certificateAuthoritiesCount },
           { label: "signers", value: productStats.certificateManager.signersCount }
         ];
       case ProjectType.KMS:
@@ -244,14 +244,14 @@ export const ProjectCategoryOverview = () => {
         ];
       case ProjectType.SecretScanning:
         return [
-          { label: "data sources", value: productStats.secretScanning.dataSourcesCount },
+          { label: "数据源", value: productStats.secretScanning.dataSourcesCount },
           { label: "resources", value: productStats.secretScanning.resourcesCount },
           { label: "findings", value: productStats.secretScanning.findingsCount }
         ];
       case ProjectType.PAM:
         return [
           { label: "accounts", value: productStats.pam.accountsCount },
-          { label: "account templates", value: productStats.pam.accountTemplatesCount },
+          { label: "账户模板", value: productStats.pam.accountTemplatesCount },
           { label: "folders", value: productStats.pam.foldersCount }
         ];
       case ProjectType.AgentVault:
@@ -295,7 +295,7 @@ export const ProjectCategoryOverview = () => {
         createNotification({
           type: "error",
           text:
-            err instanceof Error ? err.message : "Failed to join the Certificate Manager project."
+            err instanceof Error ? err.message : "加入证书管理项目失败。"
         });
       }
     } else if (canRequestAccess) {
@@ -303,7 +303,7 @@ export const ProjectCategoryOverview = () => {
     } else {
       createNotification({
         type: "error",
-        text: "You don't have access to this Certificate Manager project."
+        text: "您无权访问此证书管理项目。"
       });
     }
   };
@@ -332,7 +332,7 @@ export const ProjectCategoryOverview = () => {
         text:
           err instanceof Error
             ? err.message
-            : "Failed to resolve the Privileged Access Manager project."
+            : "解析特权访问管理 (PAM) 项目失败。"
       });
       return;
     }
@@ -355,7 +355,7 @@ export const ProjectCategoryOverview = () => {
           text:
             err instanceof Error
               ? err.message
-              : "Failed to join the Privileged Access Manager project."
+              : "加入特权访问管理 (PAM) 项目失败。"
         });
       }
     } else if (canRequestAccess) {
@@ -363,7 +363,7 @@ export const ProjectCategoryOverview = () => {
     } else {
       createNotification({
         type: "error",
-        text: "You don't have access to Privileged Access Manager."
+        text: "您无权访问特权访问管理 (PAM)。"
       });
     }
   };
@@ -389,7 +389,7 @@ export const ProjectCategoryOverview = () => {
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to resolve the Secret Scanning project."
+        text: err instanceof Error ? err.message : "解析密钥扫描项目失败。"
       });
       return;
     }
@@ -414,7 +414,7 @@ export const ProjectCategoryOverview = () => {
     } else {
       createNotification({
         type: "error",
-        text: "You don't have access to Secret Scanning."
+        text: "您无权访问密钥扫描。"
       });
     }
   };
@@ -602,8 +602,7 @@ export const ProjectCategoryOverview = () => {
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>
-                  You don&apos;t have access to {getProjectTitle(type)}. Ask an organization admin
-                  for access.
+                  您无权访问 {getProjectTitle(type)}。请联系组织管理员获取访问权限。
                 </TooltipContent>
               </Tooltip>
             );
@@ -659,7 +658,7 @@ export const ProjectCategoryOverview = () => {
         isOpen={isRequestAccessOpen}
         onOpenChange={setIsRequestAccessOpen}
         project={requestAccessProject}
-        subTitle="Requesting access to Certificate Manager. You may include an optional note for admins to review your request."
+        subTitle="正在请求访问证书管理。您可以附带一条可选备注，供管理员审核您的请求。"
       />
 
       <RequestProjectAccessModal
@@ -669,7 +668,7 @@ export const ProjectCategoryOverview = () => {
           if (!isOpen) setPendingPamProjectId(null);
         }}
         project={pamRequestAccessProject}
-        subTitle="Requesting access to Privileged Access Manager. You may include an optional note for admins to review your request."
+        subTitle="正在请求访问特权访问管理 (PAM)。您可以附带一条可选备注，供管理员审核您的请求。"
       />
 
       <RequestProjectAccessModal
@@ -679,7 +678,7 @@ export const ProjectCategoryOverview = () => {
           if (!isOpen) setPendingSecretScanningProjectId(null);
         }}
         project={secretScanningRequestAccessProject}
-        subTitle="Requesting access to Secret Scanning. You may include an optional note for admins to review your request."
+        subTitle="正在请求访问密钥扫描。您可以附带一条可选备注，供管理员审核您的请求。"
       />
 
       <CertManagerNotConfiguredModal

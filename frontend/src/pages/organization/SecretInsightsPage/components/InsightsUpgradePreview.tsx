@@ -149,15 +149,14 @@ export const InsightsUpgradePreview = ({ onUpgrade }: Props) => {
               <EmptyMedia variant="icon">
                 <LockIcon />
               </EmptyMedia>
-              <EmptyTitle id={titleId}>Insights Is Not Included in Your Current Plan</EmptyTitle>
+              <EmptyTitle id={titleId}>您当前的方案不包含数据洞察功能</EmptyTitle>
               <EmptyDescription>
-                Upgrade to see secret health, access volume, and authentication trends across your
-                projects.
+                升级以查看跨项目的密钥健康状况、访问量及认证趋势。
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
               <Button variant="project" onClick={onUpgrade}>
-                Upgrade Plan
+                升级套餐
               </Button>
             </EmptyContent>
           </Empty>

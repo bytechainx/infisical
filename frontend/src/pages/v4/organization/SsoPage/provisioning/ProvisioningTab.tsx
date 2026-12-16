@@ -15,7 +15,7 @@ import { ScimEvents } from "./scim-events";
 
 export const ProvisioningTab = () => {
   const { permission, isPending } = useOrgPermission();
-  if (isPending) return <Loader label="Loading provisioning settings" />;
+  if (isPending) return <Loader label="正在加载预配设置" />;
   if (permission.cannot(OrgPermissionActions.Read, OrgPermissionSubjects.Scim)) {
     return (
       <AccessRestricted

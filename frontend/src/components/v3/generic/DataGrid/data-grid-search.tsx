@@ -166,7 +166,7 @@ function DataGridSearchImpl({
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          placeholder="Find in table..."
+          placeholder="在表格中查找..."
           className="h-8 w-64"
           ref={inputRef}
           value={searchQuery}
@@ -175,7 +175,7 @@ function DataGridSearchImpl({
         />
         <div className="flex items-center gap-1">
           <Button
-            aria-label="Previous match"
+            aria-label="上一个匹配项"
             variant="ghost"
             size="xs"
             className="size-7"
@@ -186,7 +186,7 @@ function DataGridSearchImpl({
             <ChevronUp />
           </Button>
           <Button
-            aria-label="Next match"
+            aria-label="下一个匹配项"
             variant="ghost"
             size="xs"
             className="size-7"
@@ -197,7 +197,7 @@ function DataGridSearchImpl({
             <ChevronDown />
           </Button>
           <Button
-            aria-label="Close search"
+            aria-label="关闭搜索"
             variant="ghost"
             size="xs"
             className="size-7"
@@ -211,12 +211,12 @@ function DataGridSearchImpl({
         {/* eslint-disable-next-line no-nested-ternary */}
         {searchMatches.length > 0 ? (
           <span>
-            {matchIndex + 1} of {searchMatches.length}
+            {matchIndex + 1} 共 {searchMatches.length}
           </span>
         ) : searchQuery ? (
-          <span>No results</span>
+          <span>无结果</span>
         ) : (
-          <span>Type to search</span>
+          <span>输入以搜索</span>
         )}
       </div>
     </div>

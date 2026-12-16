@@ -118,10 +118,10 @@ const DEFAULT_NAMES: Record<AlertEventType, string> = {
 };
 
 const SCAN_TRIGGER_OPTIONS = [
-  { value: SecretScanningScanTrigger.Push, label: "Push" },
-  { value: SecretScanningScanTrigger.PullRequest, label: "Pull request" },
-  { value: SecretScanningScanTrigger.Manual, label: "Manual scan" },
-  { value: SecretScanningScanTrigger.ResourcesAdded, label: "New resource" }
+  { value: SecretScanningScanTrigger.Push, label: "推送" },
+  { value: SecretScanningScanTrigger.PullRequest, label: "拉取请求" },
+  { value: SecretScanningScanTrigger.Manual, label: "手动扫描" },
+  { value: SecretScanningScanTrigger.ResourcesAdded, label: "新建资源" }
 ];
 
 const DEFAULT_ALERT_BEFORE_DAYS = 7;
@@ -133,13 +133,13 @@ const eventLabel = (alert: TAlert) =>
 const formSchema = z
   .object({
     eventType: z.nativeEnum(AlertEventType),
-    name: z.string().trim().min(1, "Name is required").max(255),
+    name: z.string().trim().min(1, "名称为必填项").max(255),
     description: z.string().trim().max(1000),
     enabled: z.boolean(),
     alertBeforeDays: z.string(),
     dailyReminder: z.boolean(),
     scanTriggers: z.array(z.nativeEnum(SecretScanningScanTrigger)),
-    channels: z.array(channelFormSchema).min(1, "Add at least one channel").max(MAX_CHANNELS)
+    channels: z.array(channelFormSchema).min(1, "请至少添加一个渠道").max(MAX_CHANNELS)
   })
   .superRefine((form, ctx) => {
     if (form.eventType !== AlertEventType.IdentityAuthenticationExpiry) return;
@@ -293,12 +293,12 @@ const AlertSheet = ({
           }
           guard.requestDiscard();
         }}
-        title={alert ? "Edit alert" : "Create alert"}
+        title={alert ? "编辑告警" : "创建告警"}
         completeLabel={alert ? "Save alert" : "Create alert"}
         onComplete={onComplete}
         steps={[
           {
-            title: "Details",
+            title: "详情",
             summary: EVENT_LABELS[draft.eventType],
             validate: () => {
               const result = formSchema.safeParse(draft);
@@ -312,11 +312,11 @@ const AlertSheet = ({
               <Stack gap={16}>
                 <Field
                   wide
-                  label="Event"
+                  label="事件"
                   description={ALERT_EVENT_TYPE_DESCRIPTIONS[draft.eventType]}
                 >
                   <Select
-                    label="Event"
+                    label="事件"
                     value={draft.eventType}
                     disabled={Boolean(alert) || eventTypes.length === 1}
                     options={availableFirst(
@@ -337,7 +337,7 @@ const AlertSheet = ({
                     }}
                   />
                 </Field>
-                <Field wide label="Name" error={errors.name}>
+                <Field wide label="名称" error={errors.name}>
                   <Input
                     value={draft.name}
                     invalid={Boolean(errors.name)}
@@ -345,7 +345,7 @@ const AlertSheet = ({
                     onChange={(event) => update({ name: event.target.value })}
                   />
                 </Field>
-                <Field wide label="Description" optional error={errors.description}>
+                <Field wide label="描述" optional error={errors.description}>
                   <Textarea
                     rows={3}
                     value={draft.description}
@@ -355,7 +355,7 @@ const AlertSheet = ({
                 </Field>
                 {isExpiry && (
                   <Stack gap={8}>
-                    <Field label="Days before expiry" error={errors.alertBeforeDays}>
+                    <Field label="过期前天数" error={errors.alertBeforeDays}>
                       <Input
                         type="number"
                         width="xs"
@@ -367,7 +367,7 @@ const AlertSheet = ({
                       />
                     </Field>
                     <Checkbox
-                      label="Repeat daily until the credential is rotated"
+                      label="每天重复，直到凭证完成轮换"
                       checked={draft.dailyReminder}
                       onChange={(dailyReminder) => update({ dailyReminder })}
                     />
@@ -376,16 +376,16 @@ const AlertSheet = ({
                 {isSecretScanning && (
                   <Field
                     wide
-                    label="Scans"
+                    label="扫描"
                     optional
-                    description="Leave empty to alert on every kind of scan. To stop alerts from pull requests, select every kind except Pull request."
+                    description="留空表示在所有类型的扫描时发出告警。如需停止来自 Pull request 的告警，请选中除 Pull request 之外的所有类型。"
                   >
                     <Combobox
                       multiple
-                      label="Scans"
+                      label="扫描"
                       options={SCAN_TRIGGER_OPTIONS}
                       value={draft.scanTriggers}
-                      placeholder="All scans"
+                      placeholder="所有扫描"
                       onChange={(values) =>
                         update({ scanTriggers: values as SecretScanningScanTrigger[] })
                       }
@@ -394,7 +394,7 @@ const AlertSheet = ({
                 )}
                 <Switch
                   layout="row"
-                  label="Enabled"
+                  label="已启用"
                   checked={draft.enabled}
                   onCheckedChange={(enabled) => update({ enabled })}
                 />
@@ -402,8 +402,8 @@ const AlertSheet = ({
             )
           },
           {
-            title: "Channels",
-            heading: "Notification channels",
+            title: "频道",
+            heading: "通知渠道",
             validate: () => {
               if (!draft.channels.length) return { message: "Add at least one channel." };
               const next = validateChannels(draft.channels);
@@ -436,7 +436,7 @@ const AlertSheet = ({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved changes to this alert will be lost."
+        description="您对此告警的未保存更改将会丢失。"
       />
     </>
   );
@@ -471,7 +471,7 @@ const AlertRow = ({
       <Stack gap={2} style={{ minWidth: 0 }}>
         <SmallText truncate>{alert.name}</SmallText>
         <SmallText muted truncate>
-          {channels ? `${eventLabel(alert)} via ${channels}` : eventLabel(alert)}
+          {channels ? `${eventLabel(alert)}（通过 ${channels}）` : eventLabel(alert)}
         </SmallText>
       </Stack>
       <InlineItem shrink={false}>
@@ -498,24 +498,24 @@ const AlertRow = ({
                   iconOnly
                   disabledReason={canEdit ? undefined : RESTRICTED}
                 >
-                  {`Options for ${alert.name}`}
+                  {`${alert.name} 的选项`}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onSelect={onEdit}>
                   <Icon name="settings" />
-                  Edit
+                  编辑
                 </DropdownMenuItem>
                 <DropdownMenuItem variant="destructive" onSelect={onRemove}>
                   <Icon name="trash" />
-                  Remove
+                  移除
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </Inline>
         ) : (
           <Badge tone={alert.enabled ? "ok" : "outline"}>
-            {alert.enabled ? "Active" : "Disabled"}
+            {alert.enabled ? "启用" : "已禁用"}
           </Badge>
         )}
       </InlineItem>
@@ -551,10 +551,10 @@ const ResourceAlertMenu = ({
         <Popover open={listOpen} onOpenChange={setListOpen}>
           <PopoverTrigger asChild>
             <Button variant="outline" icon="bell">
-              Alerts
+              告警
               <Count
                 tone={enabledCount ? "accent" : "neutral"}
-                aria-label={`${enabledCount} enabled`}
+                aria-label={`已启用 ${enabledCount}`}
               >
                 {enabledCount}
               </Count>
@@ -563,8 +563,8 @@ const ResourceAlertMenu = ({
           <PopoverContent align="end" style={{ width: 384 }}>
             <PopoverHeader>
               <Inline gap={8} justify="between">
-                <PopoverTitle>Alerts</PopoverTitle>
-                <SmallText muted>{`${enabledCount} of ${alerts.length} enabled`}</SmallText>
+                <PopoverTitle>告警</PopoverTitle>
+                <SmallText muted>{`已启用 ${enabledCount} / ${alerts.length}`}</SmallText>
               </Inline>
             </PopoverHeader>
             <Stack gap={12}>
@@ -590,7 +590,7 @@ const ResourceAlertMenu = ({
                     disabledReason={canEdit ? undefined : RESTRICTED}
                     onClick={() => open()}
                   >
-                    Add alert
+                    添加告警
                   </Button>
                 </div>
               )}
@@ -604,7 +604,7 @@ const ResourceAlertMenu = ({
           disabledReason={canEdit ? undefined : RESTRICTED}
           onClick={() => open()}
         >
-          Alerts
+          告警
         </Button>
       )}
       {editable && editing && (
@@ -621,15 +621,15 @@ const ResourceAlertMenu = ({
         open={Boolean(deleting)}
         onOpenChange={(next) => !next && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove" pending={deleteAlert.isPending}>
+        <AlertDialogContent tone="danger" confirmText="移除" pending={deleteAlert.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove ${deleting?.name ?? "alert"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`移除 ${deleting?.name ?? "alert"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              The alert stops sending notifications. This cannot be undone.
+              该告警将停止发送通知。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -644,7 +644,7 @@ const ResourceAlertMenu = ({
                 }
               }}
             >
-              Remove alert
+              移除告警
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -669,7 +669,7 @@ export const ResourceAlertAction = (props: TResourceAlertsProps) => {
           query.error ? "Couldn't load alerts. Reload the page to try again." : undefined
         }
       >
-        Alerts
+        告警
       </Button>
     );
   if (!query.data.length && props.readOnly) return null;

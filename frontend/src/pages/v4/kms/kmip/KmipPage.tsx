@@ -93,7 +93,7 @@ const KmipPageContent = () => {
       setPage(Math.ceil(totalCount / perPage));
   }, [totalCount, page, perPage]);
 
-  if (permissionPending) return <Loader size="page" label="Loading KMIP clients" />;
+  if (permissionPending) return <Loader size="page" label="正在加载 KMIP 客户端" />;
 
   const can = (action: ProjectPermissionKmipActions) =>
     permission.can(action, ProjectPermissionSub.Kmip);
@@ -105,7 +105,7 @@ const KmipPageContent = () => {
   const columns: DataTableColumn<TKmipClient>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       width: 220,
@@ -113,13 +113,13 @@ const KmipPageContent = () => {
     },
     {
       id: "description",
-      header: "Description",
+      header: "描述",
       grow: true,
       render: (client) => client.description?.trim() || <span className={css.muted}>-</span>
     },
     {
       id: "permissions",
-      header: "Permissions",
+      header: "权限",
       grow: true,
       render: (client) =>
         client.permissions.length ? (
@@ -134,8 +134,8 @@ const KmipPageContent = () => {
     <EmptyState
       size="sm"
       icon="server"
-      title="No KMIP clients yet"
-      description="Add a KMIP client to grant a device or application access to this project's keys."
+      title="暂无 KMIP 客户端"
+      description="添加 KMIP 客户端以授予设备或应用程序访问此项目密钥的权限。"
     />
   );
   if (error)
@@ -144,7 +144,7 @@ const KmipPageContent = () => {
         ghost={false}
         size="sm"
         icon="alert-c"
-        title="Couldn't load KMIP clients"
+        title="无法加载 KMIP 客户端"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -155,7 +155,7 @@ const KmipPageContent = () => {
       <Stack gap={24}>
         <PageHeader
           title="KMIP"
-          description="Connect KMIP-compatible devices and applications to this project's keys."
+          description="将兼容 KMIP 的设备和应用连接到此项目的密钥。"
           badges={<DocumentationLink href={KMIP_CLIENT_DOCS} subject="KMIP" />}
           actions={
             canRead ? (
@@ -167,7 +167,7 @@ const KmipPageContent = () => {
                   setOverlay(hasPlan === false ? { kind: "upgrade" } : { kind: "client" })
                 }
               >
-                Add KMIP client
+                添加 KMIP 客户端
               </Button>
             ) : undefined
           }
@@ -176,8 +176,8 @@ const KmipPageContent = () => {
           <>
             <Input
               icon="search"
-              aria-label="Search KMIP clients by name"
-              placeholder="Search KMIP clients by name"
+              aria-label="按名称搜索 KMIP 客户端"
+              placeholder="按名称搜索 KMIP 客户端"
               slashShortcut
               value={search}
               onChange={(event) => {
@@ -186,7 +186,7 @@ const KmipPageContent = () => {
               }}
             />
             <DataTable
-              label="KMIP clients"
+              label="KMIP 客户端"
               rows={clients}
               columns={columns}
               loading={isPending && !error}
@@ -201,7 +201,7 @@ const KmipPageContent = () => {
               rowActions={{
                 inline: [
                   {
-                    label: "Generate certificate",
+                    label: "生成证书",
                     icon: "cert",
                     disabledReason: () => (canIssue ? undefined : RESTRICTED),
                     onSelect: (client) => setOverlay({ kind: "certificate", client })
@@ -214,7 +214,7 @@ const KmipPageContent = () => {
                       onSelect={() => setOverlay({ kind: "client", client })}
                     >
                       <Icon name="pencil" />
-                      Edit KMIP client
+                      编辑 KMIP 客户端
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -223,7 +223,7 @@ const KmipPageContent = () => {
                       onSelect={() => setOverlay({ kind: "delete", client })}
                     >
                       <Icon name="trash" />
-                      Delete KMIP client
+                      删除 KMIP 客户端
                     </DropdownMenuItem>
                   </>
                 )
@@ -231,7 +231,7 @@ const KmipPageContent = () => {
               pagination={
                 !isPending && totalCount > 0 ? (
                   <Pagination
-                    label="KMIP client pages"
+                    label="KMIP 客户端页面"
                     variant="compact"
                     page={page}
                     total={totalCount}
@@ -285,15 +285,15 @@ const KmipPageContent = () => {
       )}
       {overlay?.kind === "delete" && (
         <AlertDialog open onOpenChange={(open) => !open && setOverlay(undefined)}>
-          <AlertDialogContent tone="danger" confirmText="delete">
+          <AlertDialogContent tone="danger" confirmText="删除">
             <AlertDialogHeader>
-              <AlertDialogTitle>{`Delete KMIP client ${overlay.client.name}?`}</AlertDialogTitle>
+              <AlertDialogTitle>{`删除 KMIP 客户端 ${overlay.client.name}？`}</AlertDialogTitle>
               <AlertDialogDescription>
-                This permanently removes the KMIP client. This cannot be undone.
+                此操作将永久移除该 KMIP 客户端。此操作无法撤销。
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
                 loading={remove.isPending}
@@ -307,7 +307,7 @@ const KmipPageContent = () => {
                   }
                 }}
               >
-                Delete KMIP client
+                删除 KMIP 客户端
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

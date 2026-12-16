@@ -69,8 +69,8 @@ export const DiscoveryScanLogsSection = ({
       <CardHeader className="border-b">
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Scan Runs</CardTitle>
-            <CardDescription>History of scan executions</CardDescription>
+            <CardTitle>扫描运行记录</CardTitle>
+            <CardDescription>扫描执行历史</CardDescription>
           </div>
           <Button
             variant="outline"
@@ -80,7 +80,7 @@ export const DiscoveryScanLogsSection = ({
             isPending={isTriggerPending}
           >
             <FontAwesomeIcon icon={faSyncAlt} className="mr-1" />
-            Trigger Scan
+            触发扫描
           </Button>
         </div>
       </CardHeader>
@@ -93,8 +93,8 @@ export const DiscoveryScanLogsSection = ({
         {!isPending && scans.length === 0 && (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>No scan history</EmptyTitle>
-              <EmptyDescription>Trigger a scan to see scan history</EmptyDescription>
+              <EmptyTitle>暂无扫描历史</EmptyTitle>
+              <EmptyDescription>触发一次扫描以查看扫描历史记录</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}
@@ -103,14 +103,14 @@ export const DiscoveryScanLogsSection = ({
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Started</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Targets</TableHead>
-                  <TableHead>Certs Found</TableHead>
-                  <TableHead>Installations</TableHead>
-                  {showRemovedInstallations && <TableHead>Removed</TableHead>}
-                  <TableHead>Duration</TableHead>
-                  <TableHead>Message</TableHead>
+                  <TableHead>已开始</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>目标</TableHead>
+                  <TableHead>已找到的证书</TableHead>
+                  <TableHead>安装</TableHead>
+                  {showRemovedInstallations && <TableHead>已移除</TableHead>}
+                  <TableHead>时长</TableHead>
+                  <TableHead>消息</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

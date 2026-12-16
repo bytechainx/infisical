@@ -50,7 +50,7 @@ export const Cloud66SyncFields = () => {
               id="secret-sync-cloud66-stack-id-label"
               htmlFor="secret-sync-cloud66-stack-id"
             >
-              Stack
+              堆栈
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -67,7 +67,7 @@ export const Cloud66SyncFields = () => {
                   setValue("destinationConfig.stackName", selectedStack?.name ?? "");
                 }}
                 options={stacks}
-                placeholder="Select a stack..."
+                placeholder="选择堆栈..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -81,10 +81,9 @@ export const Cloud66SyncFields = () => {
 
       <Alert variant="warning">
         <TriangleAlert />
-        <AlertTitle>Hyphens are not supported in keys</AlertTitle>
+        <AlertTitle>键名不支持连字符</AlertTitle>
         <AlertDescription>
-          Cloud 66 does not allow environment variable names containing hyphens (-). Secrets whose
-          keys contain a hyphen will be skipped during sync.
+          Cloud 66 不允许环境变量名称包含连字符 (-)。密钥名中包含连字符的密钥将在同步时被跳过。
         </AlertDescription>
       </Alert>
     </FieldGroup>

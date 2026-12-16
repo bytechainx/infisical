@@ -21,7 +21,7 @@ export const Route = createFileRoute(
   context: () => ({
     breadcrumbs: [
       {
-        label: "Networking"
+        label: "网络"
       }
     ]
   })

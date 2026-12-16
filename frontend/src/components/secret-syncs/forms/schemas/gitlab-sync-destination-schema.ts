@@ -10,8 +10,8 @@ export const GitlabSyncDestinationSchema = BaseSecretSyncSchema().merge(
     destinationConfig: z.discriminatedUnion("scope", [
       z.object({
         scope: z.literal(GitLabSyncScope.Project),
-        projectId: z.string().trim().min(1, "Project ID required"),
-        projectName: z.string().trim().min(1, "Project name required"),
+        projectId: z.string().trim().min(1, "项目 ID 为必填项"),
+        projectName: z.string().trim().min(1, "项目名称为必填项"),
         targetEnvironment: z.string().optional(),
         shouldProtectSecrets: z.boolean().optional().default(false),
         shouldMaskSecrets: z.boolean().optional().default(false),
@@ -20,8 +20,8 @@ export const GitlabSyncDestinationSchema = BaseSecretSyncSchema().merge(
       z.object({
         scope: z.literal(GitLabSyncScope.Group),
         targetEnvironment: z.string().optional(),
-        groupId: z.string().trim().min(1, "Group ID required"),
-        groupName: z.string().trim().min(1, "Group name required"),
+        groupId: z.string().trim().min(1, "用户组 ID 为必填项"),
+        groupName: z.string().trim().min(1, "用户组名称为必填项"),
         shouldProtectSecrets: z.boolean().optional().default(false),
         shouldMaskSecrets: z.boolean().optional().default(false),
         shouldHideSecrets: z.boolean().optional().default(false)

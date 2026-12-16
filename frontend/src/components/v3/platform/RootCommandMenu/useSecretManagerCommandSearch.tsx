@@ -67,7 +67,7 @@ export const useSecretManagerCommandSearch = (project: Project) => {
   const groups = useMemo<GlobalCommandMenuGroup[]>(
     () => [
       {
-        heading: "Project resources",
+        heading: "项目资源",
         items: matches.map((match) => ({
           id: match.id,
           label: match.label,

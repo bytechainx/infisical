@@ -15,14 +15,14 @@ import { MfaSessionStatus, useMfaSessionStatus } from "@app/hooks/api/mfaSession
 
 const MfaAuthPage = ({ children }: { children: ReactNode }) => (
   <AuthPageLayout variant="focused" showFooter={false}>
-    <PageTitle title="Two-Factor Authentication" />
+    <PageTitle title="双因素认证" />
     <AuthPagePanel>{children}</AuthPagePanel>
   </AuthPageLayout>
 );
 
 const notifyAndClose = () => {
   createNotification({
-    text: "MFA verification successful! Closing window...",
+    text: "MFA 验证成功！正在关闭窗口...",
     type: "success"
   });
 
@@ -46,8 +46,8 @@ export const MfaSessionPage = () => {
     return (
       <MfaAuthPage>
         <VerificationCodeHeader
-          title={<span className="text-danger">Session expired</span>}
-          description="This MFA session has expired or is invalid. Please try your action again."
+          title={<span className="text-danger">会话已过期</span>}
+          description="此 MFA 会话已过期或无效。请重试您的操作。"
         />
       </MfaAuthPage>
     );
@@ -56,7 +56,7 @@ export const MfaSessionPage = () => {
   if (!sessionStatus) {
     return (
       <MfaAuthPage>
-        <VerificationCodeHeader title="Loading verification…" />
+        <VerificationCodeHeader title="正在加载验证…" />
       </MfaAuthPage>
     );
   }
@@ -65,8 +65,8 @@ export const MfaSessionPage = () => {
     return (
       <MfaAuthPage>
         <VerificationCodeHeader
-          title="Verification complete"
-          description="This window will close automatically…"
+          title="验证完成"
+          description="此窗口将自动关闭…"
         />
       </MfaAuthPage>
     );
@@ -75,7 +75,7 @@ export const MfaSessionPage = () => {
   return (
     <MfaAuthPage>
       <VerificationCodeHeader
-        title="Two-factor authentication"
+        title="双因素认证"
         description={MFA_CHALLENGE_PROMPTS[sessionStatus.mfaMethod]}
       />
 

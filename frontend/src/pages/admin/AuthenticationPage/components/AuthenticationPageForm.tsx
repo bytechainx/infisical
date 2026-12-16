@@ -39,7 +39,7 @@ const loginMethods: Array<{
   label: string;
   name: keyof TAuthForm;
 }> = [
-  { id: "email-enabled", label: "Email", name: "isEmailEnabled" },
+  { id: "email-enabled", label: "邮箱", name: "isEmailEnabled" },
   { id: "google-enabled", label: "Google SSO", name: "isGoogleEnabled" },
   { id: "enable-github", label: "GitHub SSO", name: "isGithubEnabled" },
   { id: "enable-gitlab", label: "GitLab SSO", name: "isGitlabEnabled" },
@@ -114,7 +114,7 @@ export const AuthenticationPageForm = () => {
     if (!enabledMethods.length) {
       createNotification({
         type: "error",
-        text: "At least one login method should be enabled."
+        text: "应至少启用一种登录方式。"
       });
       return;
     }
@@ -124,7 +124,7 @@ export const AuthenticationPageForm = () => {
     });
 
     createNotification({
-      text: "Login methods have been successfully updated.",
+      text: "登录方式已成功更新。",
       type: "success"
     });
   };
@@ -132,9 +132,9 @@ export const AuthenticationPageForm = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Login Methods</CardTitle>
+        <CardTitle>登录方式</CardTitle>
         <CardDescription>
-          Select the login methods available to all users of this instance.
+          选择可供此实例所有用户使用的登录方式。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -149,7 +149,7 @@ export const AuthenticationPageForm = () => {
                   <Field orientation="horizontal">
                     <FieldContent>
                       <FieldTitle>{label}</FieldTitle>
-                      <FieldDescription>Allow users to authenticate with {label}.</FieldDescription>
+                      <FieldDescription>允许用户使用以下方式进行身份验证： {label}.</FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </FieldContent>
                     <Toggle
@@ -171,7 +171,7 @@ export const AuthenticationPageForm = () => {
             isPending={isSubmitting}
             isDisabled={!isDirty}
           >
-            Save
+            保存
           </Button>
         </form>
       </CardContent>

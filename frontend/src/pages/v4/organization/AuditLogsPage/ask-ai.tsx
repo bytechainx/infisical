@@ -116,7 +116,7 @@ export const AskAiInput = ({
   return (
     <Input
       icon="sparkles"
-      aria-label="Ask AI"
+      aria-label="询问 AI"
       slashShortcut
       maxLength={500}
       value={question}
@@ -147,7 +147,7 @@ export const AskAiInput = ({
             disabledReason={question.trim() ? undefined : "Type a question first"}
             onClick={ask}
           >
-            Ask AI
+            询问 AI
           </Button>
         )
       }

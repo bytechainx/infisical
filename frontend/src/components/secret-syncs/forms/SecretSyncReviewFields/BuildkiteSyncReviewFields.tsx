@@ -11,17 +11,17 @@ export const BuildkiteSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Organization</DetailLabel>
+        <DetailLabel>组织</DetailLabel>
         <DetailValue>{organizationSlug}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Cluster</DetailLabel>
+        <DetailLabel>集群</DetailLabel>
         <DetailValue>{clusterName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Pipelines</DetailLabel>
+        <DetailLabel>流水线</DetailLabel>
         <DetailValue>
-          {pipelines?.length ? pipelines.map(({ name }) => name).join(", ") : "None selected"}
+          {pipelines?.length ? pipelines.map(({ name }) => name).join(", ") : "未选择"}
         </DetailValue>
       </Detail>
     </>

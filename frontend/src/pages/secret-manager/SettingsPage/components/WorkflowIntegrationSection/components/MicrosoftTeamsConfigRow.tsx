@@ -75,7 +75,7 @@ export const MicrosoftTeamsConfigRow = ({ handlePopUpOpen, microsoftTeamsConfig 
         )}
       />
       <TableCell>
-        <span className="text-muted">Not supported</span>
+        <span className="text-muted">不支持</span>
       </TableCell>
       <TableCell>
         <div className="flex items-center justify-end">
@@ -84,7 +84,7 @@ export const MicrosoftTeamsConfigRow = ({ handlePopUpOpen, microsoftTeamsConfig 
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Actions for Microsoft Teams integration"
+                aria-label="Microsoft Teams 集成操作"
               >
                 <MoreHorizontal />
               </IconButton>
@@ -104,7 +104,7 @@ export const MicrosoftTeamsConfigRow = ({ handlePopUpOpen, microsoftTeamsConfig 
                     }
                   >
                     <Pencil />
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -124,7 +124,7 @@ export const MicrosoftTeamsConfigRow = ({ handlePopUpOpen, microsoftTeamsConfig 
                     }
                   >
                     <Trash2 />
-                    Remove
+                    移除
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>

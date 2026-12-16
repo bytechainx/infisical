@@ -161,7 +161,7 @@ export const ImportDiscoveredModal = ({
       type: failed > 0 || rotationFailures.length > 0 ? "info" : "success",
       ...(rotationFailures.length > 0
         ? {
-            title: `${summary}. ${rotationFailures.length} could not be rotated`,
+            title: `${summary}。无法轮换 ${rotationFailures.length}`,
             text: failureLines.join("\n")
           }
         : { text: summary })
@@ -180,16 +180,16 @@ export const ImportDiscoveredModal = ({
       <DialogContent className="max-w-xl" isPending={isImporting}>
         <DialogHeader>
           <DialogTitle>
-            Import {accounts.length} Account{accounts.length === 1 ? "" : "s"}
+            导入 {accounts.length} 账户{accounts.length === 1 ? "" : "s"}
           </DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           <Field>
-            <FieldLabel>Destination Folder</FieldLabel>
+            <FieldLabel>目标文件夹</FieldLabel>
             <FieldContent>
               <Select value={folderId} onValueChange={setFolderId}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a folder" />
+                  <SelectValue placeholder="选择文件夹" />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {folders.map((folder) => (
@@ -207,7 +207,7 @@ export const ImportDiscoveredModal = ({
             const matchingTemplates = templates.filter((t) => t.type === type);
             return (
               <Field key={type}>
-                <FieldLabel>{typeName} Template</FieldLabel>
+                <FieldLabel>{typeName} 模板</FieldLabel>
                 <FieldContent>
                   <Select
                     value={templateByType[type] ?? ""}
@@ -216,7 +216,7 @@ export const ImportDiscoveredModal = ({
                     }
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder={`Select a ${typeName} template`} />
+                      <SelectValue placeholder={`选择 ${typeName} 模板`} />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {matchingTemplates.map((template) => (
@@ -235,7 +235,7 @@ export const ImportDiscoveredModal = ({
             <Field>
               <div className="flex items-center justify-between gap-4">
                 <FieldLabel htmlFor="rotate-on-import" className="mb-0">
-                  Rotate account passwords on import
+                  导入时轮换账户密码
                 </FieldLabel>
                 <Toggle
                   id="rotate-on-import"
@@ -255,7 +255,7 @@ export const ImportDiscoveredModal = ({
               return (
                 <Field key={`rotation-${type}`}>
                   <FieldLabel htmlFor={`rotation-account-${type}`}>
-                    {typeName} Rotation Account
+                    {typeName} 轮换账户
                   </FieldLabel>
                   <FieldContent>
                     <Combobox
@@ -269,10 +269,10 @@ export const ImportDiscoveredModal = ({
                       getOptionLabel={(a) =>
                         a.folderName ? `${a.folderName} / ${a.name}` : a.name
                       }
-                      placeholder={`Select a ${typeName} account`}
+                      placeholder={`选择 ${typeName} 账户`}
                     />
                     <FieldDescription>
-                      Only accounts whose credentials you can view are listed.
+                      仅列出您可以查看其凭据的账户。
                     </FieldDescription>
                   </FieldContent>
                 </Field>
@@ -281,14 +281,14 @@ export const ImportDiscoveredModal = ({
 
           <p className="text-xs text-muted">
             {isRotating
-              ? "A rotation account can only rotate accounts on its own host or domain. Accounts with no rotation account come in without a credential."
-              : `Imported accounts come in without a credential and stay unusable until one is added${rotatableTypes.length > 0 ? " or their password is rotated" : ""}.`}
+              ? "轮换账户只能轮换同一主机或域下的账户。未配置轮换账户的账户在导入时将不附带凭据。"
+              : `导入的账户不附带凭据，在添加凭据之前将保持不可用状态${rotatableTypes.length > 0 ? " or their password is rotated" : ""}。`}
           </p>
         </div>
 
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -297,7 +297,7 @@ export const ImportDiscoveredModal = ({
             isPending={isImporting}
             onClick={handleImport}
           >
-            Import
+            导入
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -94,15 +94,15 @@ export const TransformationsFields = ({
       onValueChange={onOpenChange}
     >
       <AccordionItem value={ADVANCED_ITEM}>
-        <AccordionTrigger>Advanced Options</AccordionTrigger>
+        <AccordionTrigger>高级选项</AccordionTrigger>
         <AccordionContent>
           <div className="flex flex-col gap-5">
             {children}
             <div className="flex flex-col gap-3">
               <div>
-                <p className="text-sm font-medium">Custom headers</p>
+                <p className="text-sm font-medium">自定义请求头</p>
                 <p className="mt-1 text-xs text-muted">
-                  Added to every request to this service, on top of the credential.
+                  除凭据外，还会附加到发往此服务的每个请求中。
                 </p>
               </div>
               {customHeaders.fields.length > 0 && (
@@ -115,10 +115,10 @@ export const TransformationsFields = ({
                         render={({ field, fieldState }) => (
                           <Field className="flex-1">
                             <FieldContent>
-                              {index === 0 && <FieldLabel className="text-xs">Name</FieldLabel>}
+                              {index === 0 && <FieldLabel className="text-xs">名称</FieldLabel>}
                               <Input
                                 {...field}
-                                aria-label="Header name"
+                                aria-label="请求头名称"
                                 placeholder="X-Org-Id"
                                 isError={Boolean(fieldState.error)}
                               />
@@ -133,11 +133,11 @@ export const TransformationsFields = ({
                         render={({ field, fieldState }) => (
                           <Field className="w-28">
                             <FieldContent>
-                              {index === 0 && <FieldLabel className="text-xs">Prefix</FieldLabel>}
+                              {index === 0 && <FieldLabel className="text-xs">前缀</FieldLabel>}
                               <Input
                                 {...field}
-                                aria-label="Header prefix"
-                                placeholder="Token"
+                                aria-label="请求头前缀"
+                                placeholder="令牌"
                                 isError={Boolean(fieldState.error)}
                               />
                               <FieldError>{fieldState.error?.message}</FieldError>
@@ -151,12 +151,12 @@ export const TransformationsFields = ({
                         render={({ field, fieldState }) => (
                           <Field className="flex-1">
                             <FieldContent>
-                              {index === 0 && <FieldLabel className="text-xs">Value</FieldLabel>}
+                              {index === 0 && <FieldLabel className="text-xs">值</FieldLabel>}
                               <SecretInput
                                 field={field}
-                                label="Header value"
+                                label="请求头值"
                                 ariaLabel="Header value"
-                                placeholder="Enter the value"
+                                placeholder="输入值"
                                 isError={Boolean(fieldState.error)}
                                 isUntouched={field.value === UNCHANGED_SECRET}
                                 hasStoredSecret={Boolean(getValues(`customHeaders.${index}.id`))}
@@ -190,7 +190,7 @@ export const TransformationsFields = ({
                   onClick={() => customHeaders.append({ name: "", prefix: "", value: "" })}
                 >
                   <PlusIcon className="mr-1 size-4" />
-                  Add Custom Header
+                  添加自定义请求头
                 </Button>
               )}
 
@@ -204,10 +204,9 @@ export const TransformationsFields = ({
             {hasSubstitutions && (
               <div className="flex flex-col gap-3">
                 <div>
-                  <p className="text-sm font-medium">Substitutions</p>
+                  <p className="text-sm font-medium">替换</p>
                   <p className="mt-1 text-xs text-muted">
-                    Your agent sends a placeholder. The proxy swaps it for the real value before
-                    forwarding.
+                    您的智能体发送占位符。代理在转发前会将其替换为真实值。
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">
@@ -223,11 +222,11 @@ export const TransformationsFields = ({
                           render={({ field, fieldState }) => (
                             <Field className="flex-1">
                               <FieldContent>
-                                <FieldLabel className="text-xs">Replace</FieldLabel>
+                                <FieldLabel className="text-xs">替换</FieldLabel>
                                 <InputGroup>
                                   <InputGroupInput
                                     {...field}
-                                    aria-label="Placeholder"
+                                    aria-label="占位符"
                                     placeholder="__API_TOKEN__"
                                     isError={Boolean(fieldState.error)}
                                   />
@@ -252,12 +251,12 @@ export const TransformationsFields = ({
                           render={({ field, fieldState }) => (
                             <Field className="flex-1">
                               <FieldContent>
-                                <FieldLabel className="text-xs">With</FieldLabel>
+                                <FieldLabel className="text-xs">与</FieldLabel>
                                 <SecretInput
                                   field={field}
-                                  label="Substitution value"
+                                  label="替换值"
                                   ariaLabel="Substitution value"
-                                  placeholder="Enter the real value"
+                                  placeholder="输入真实值"
                                   isError={Boolean(fieldState.error)}
                                   isUntouched={field.value === UNCHANGED_SECRET}
                                   hasStoredSecret={Boolean(getValues(`substitutions.${index}.id`))}
@@ -287,7 +286,7 @@ export const TransformationsFields = ({
                           <Field>
                             <FieldContent>
                               <FieldLabel className="text-xs">
-                                Replace In
+                                替换位置
                                 <HoverCard openDelay={200} closeDelay={150}>
                                   <HoverCardTrigger asChild>
                                     <InfoIcon />
@@ -339,7 +338,7 @@ export const TransformationsFields = ({
                       }
                     >
                       <PlusIcon className="mr-1 size-4" />
-                      Add Substitution
+                      添加替换项
                     </Button>
                   )}
 

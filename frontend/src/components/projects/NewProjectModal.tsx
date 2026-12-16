@@ -58,11 +58,11 @@ import { ProjectType } from "@app/hooks/api/projects/types";
 import { InfisicalProjectTemplate, useListProjectTemplates } from "@app/hooks/api/projectTemplates";
 
 const formSchema = z.object({
-  name: z.string().trim().min(1, "Required").max(64, "Too long, maximum length is 64 characters"),
+  name: z.string().trim().min(1, "必填").max(64, "过长，最大长度为 64 个字符"),
   description: z
     .string()
     .trim()
-    .max(1024, "Description too long, max length is 1024 characters")
+    .max(1024, "描述过长，最大长度为 1024 个字符")
     .optional(),
   type: z.nativeEnum(ProjectType),
   kmsKeyId: z.string(),
@@ -167,7 +167,7 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
     });
     await refetchWorkspaces();
 
-    createNotification({ text: "Project created", type: "success" });
+    createNotification({ text: "项目已创建", type: "success" });
     reset();
     onOpenChange(false);
     navigate({
@@ -188,11 +188,11 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
             defaultValue=""
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="new-project-name">Project Name</FieldLabel>
+                <FieldLabel htmlFor="new-project-name">项目名称</FieldLabel>
                 <Input
                   id="new-project-name"
                   {...field}
-                  placeholder="Type your project name"
+                  placeholder="输入您的项目名称"
                   isError={Boolean(error)}
                   autoComplete="off"
                   name="new-project-name"
@@ -208,11 +208,11 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="new-project-description">
-                  Project Description <span className="text-muted">- Optional</span>
+                  项目描述 <span className="text-muted">- 可选</span>
                 </FieldLabel>
                 <TextArea
                   id="new-project-description"
-                  placeholder="Project description"
+                  placeholder="项目描述"
                   {...field}
                   rows={3}
                   isError={Boolean(error)}
@@ -225,7 +225,7 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
         </div>
         <Accordion type="single" collapsible variant="ghost">
           <AccordionItem value="advance-settings" className="border-b-0">
-            <AccordionTrigger>Advanced Settings</AccordionTrigger>
+            <AccordionTrigger>高级设置</AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-col gap-4">
                 {hasProjectTemplates(selectedProjectType) && (
@@ -240,18 +240,17 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
                         {(isAllowed) => (
                           <Field>
                             <FieldLabel htmlFor="new-project-template">
-                              Project Template
+                              项目模板
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <InfoIcon className="text-muted" />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>
-                                    Create this project from a template to provision it with custom
-                                    environments and roles.
+                                    从模板创建此项目，以配置自定义环境和角色。
                                   </p>
                                   {subscription && !subscription.projectTemplates && (
-                                    <p className="pt-2">Project templates are a paid feature.</p>
+                                    <p className="pt-2">项目模板为付费功能。</p>
                                   )}
                                 </TooltipContent>
                               </Tooltip>
@@ -301,11 +300,11 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
                         }}
                       >
                         <SelectTrigger id="new-project-kms" className="w-full">
-                          <SelectValue placeholder="Default Infisical KMS" />
+                          <SelectValue placeholder="默认 Infisical KMS" />
                         </SelectTrigger>
                         <SelectContent position="popper">
                           <SelectItem value={INTERNAL_KMS_KEY_ID} key="kms-internal">
-                            Default Infisical KMS
+                            默认 Infisical KMS
                           </SelectItem>
                           {externalKmsList?.map((kms) => (
                             <SelectItem value={kms.id} key={`kms-${kms.id}`}>
@@ -317,7 +316,7 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
                             <SelectItem value={ADD_EXTERNAL_KMS_OPTION} key="kms-add-external">
                               <span className="flex items-center gap-2 text-accent">
                                 <Plus />
-                                Add external KMS
+                                添加外部 KMS
                               </span>
                             </SelectItem>
                           ) : (
@@ -332,13 +331,13 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
                                   >
                                     <span className="flex items-center gap-2 text-accent">
                                       <Plus />
-                                      Add external KMS
+                                      添加外部 KMS
                                     </span>
                                   </SelectItem>
                                 </span>
                               </TooltipTrigger>
                               <TooltipContent side="right">
-                                You do not have permission to add an external KMS.
+                                您没有权限添加外部 KMS。
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -356,7 +355,7 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
       <DialogFooter>
         <DialogClose asChild>
           <Button type="button" variant="ghost">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -366,7 +365,7 @@ const NewProjectForm = ({ onOpenChange, projectType: fixedProjectType }: NewProj
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          Create Project
+          创建项目
         </Button>
       </DialogFooter>
       <UpgradeGate

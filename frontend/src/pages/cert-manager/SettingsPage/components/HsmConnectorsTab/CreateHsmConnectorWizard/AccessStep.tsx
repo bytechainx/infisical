@@ -22,13 +22,12 @@ export const AccessStep = ({ form }: Props) => (
       render={({ field, fieldState: { error } }) => (
         <Field>
           <FieldLabel>
-            Slot label <span className="text-danger">*</span>
+            插槽标签 <span className="text-danger">*</span>
           </FieldLabel>
           <FieldContent>
             <Input {...field} placeholder="fortanix-prod" isError={Boolean(error)} />
             <FieldDescription>
-              The PKCS#11 token label of the slot Infisical will use on the HSM. Ask your HSM
-              administrator if you are not sure.
+              Infisical 将在 HSM 上使用的槽位的 PKCS#11 令牌标签。如果不确定，请咨询您的 HSM 管理员。
             </FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>
@@ -48,12 +47,12 @@ export const AccessStep = ({ form }: Props) => (
             <Input
               {...field}
               type="password"
-              placeholder="Enter the slot PIN"
+              placeholder="输入插槽 PIN"
               autoComplete="new-password"
               isError={Boolean(error)}
             />
             <FieldDescription>
-              The PIN Infisical uses to log in to that slot through the Gateway.
+              Infisical 通过网关登录到该槽位所使用的 PIN。
             </FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>
@@ -66,7 +65,7 @@ export const AccessStep = ({ form }: Props) => (
       control={form.control}
       render={({ field, fieldState: { error } }) => (
         <Field>
-          <FieldLabel>Key label prefix</FieldLabel>
+          <FieldLabel>密钥标签前缀</FieldLabel>
           <FieldContent>
             <Input
               {...field}
@@ -75,8 +74,7 @@ export const AccessStep = ({ form }: Props) => (
               isError={Boolean(error)}
             />
             <FieldDescription>
-              Prepended to the label of every key Infisical creates on this HSM. Makes them easy to
-              identify in your HSM tooling.
+              前置添加到 Infisical 在此 HSM 上创建的每个密钥的标签中，便于您在 HSM 工具中进行识别。
             </FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>

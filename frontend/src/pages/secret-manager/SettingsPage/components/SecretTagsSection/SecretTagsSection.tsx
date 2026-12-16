@@ -59,7 +59,7 @@ export const SecretTagsSection = (): JSX.Element => {
     });
 
     createNotification({
-      text: "Successfully deleted tag",
+      text: "标签删除成功",
       type: "success"
     });
 
@@ -70,10 +70,9 @@ export const SecretTagsSection = (): JSX.Element => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Secret Tags</CardTitle>
+        <CardTitle>密钥标签</CardTitle>
         <CardDescription>
-          Every secret can be assigned to one or more tags. Here you can add and remove tags for the
-          current project.
+          每个密钥都可以分配一个或多个标签。您可以在此处为当前项目添加和移除标签。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan I={ProjectPermissionActions.Create} a={ProjectPermissionSub.Tags}>
@@ -87,7 +86,7 @@ export const SecretTagsSection = (): JSX.Element => {
                 isDisabled={!isAllowed}
               >
                 <PlusIcon className="size-4" />
-                Create Tag
+                创建标签
               </Button>
             )}
           </ProjectPermissionCan>
@@ -119,16 +118,15 @@ export const SecretTagsSection = (): JSX.Element => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Tag</AlertDialogTitle>
+            <AlertDialogTitle>删除标签</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this tag? This action cannot be undone.
+              确定要删除此标签吗？此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="w-full pb-4">
             <p className="mb-2 text-sm text-muted">
-              Enter the tag slug{" "}
-              <span className="font-medium text-foreground">{deleteTagData?.name ?? ""}</span> to
-              confirm the deletion
+              输入标签 Slug{" "}
+              <span className="font-medium text-foreground">{deleteTagData?.name ?? ""}</span> 以确认删除
             </p>
             <Input
               value={deleteConfirmation}
@@ -137,13 +135,13 @@ export const SecretTagsSection = (): JSX.Element => {
             />
           </div>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={onDeleteApproved}
               disabled={!deleteTagData?.name || deleteConfirmation !== deleteTagData.name}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -43,28 +43,28 @@ export const SecretScanningNav = ({
   );
 
   const generalItems: NavItem[] = [
-    { label: "Data Sources", icon: Database, pathSuffix: "data-sources" },
+    { label: "数据源", icon: Database, pathSuffix: "data-sources" },
     {
-      label: "Findings",
+      label: "发现项",
       icon: Search,
       pathSuffix: "findings",
       badgeCount: unresolvedFindings || undefined,
       badgeVariant: "danger" as const
     },
-    { label: "App Connections", icon: Cable, pathSuffix: "app-connections" }
+    { label: "应用连接", icon: Cable, pathSuffix: "app-connections" }
   ];
 
   const administrationItems: NavItem[] = [
     {
-      label: "Access Control",
+      label: "访问控制",
       icon: Shield,
       pathSuffix: "access-management",
       activeMatch: /\/groups\/|\/identities\/|\/members\/|\/roles\//,
       submenu: PROJECT_ACCESS_CONTROL_SUBMENU
     },
-    { label: "Audit Logs", icon: FileText, pathSuffix: "audit-logs" },
+    { label: "审计日志", icon: FileText, pathSuffix: "audit-logs" },
     {
-      label: "Settings",
+      label: "设置",
       icon: Settings,
       pathSuffix: "settings",
       submenu: getSecretScanningSettingsSubmenu(Boolean(instanceState?.isMultiInstance))
@@ -74,7 +74,7 @@ export const SecretScanningNav = ({
   return (
     <>
       <ProjectNavList items={generalItems} onSubmenuOpen={onSubmenuOpen} />
-      <SidebarCollapsibleGroup label="Administration">
+      <SidebarCollapsibleGroup label="管理">
         <ProjectNavList items={administrationItems} onSubmenuOpen={onSubmenuOpen} />
       </SidebarCollapsibleGroup>
     </>

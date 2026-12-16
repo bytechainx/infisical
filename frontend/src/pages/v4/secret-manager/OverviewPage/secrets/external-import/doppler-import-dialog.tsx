@@ -81,8 +81,8 @@ export function DopplerImportDialog({
         .catch(readableFailure("Couldn't import secrets from Doppler."));
       toast(
         response.status === ExternalMigrationImportStatus.ApprovalRequired
-          ? { title: "Secret change request created successfully. Awaiting approval." }
-          : { tone: "ok", title: "Successfully imported secrets from Doppler" }
+          ? { title: "密钥变更请求已成功创建，正在等待审批。" }
+          : { tone: "ok", title: "成功从 Doppler 导入密钥" }
       );
       onClose();
     } catch (error) {
@@ -99,10 +99,10 @@ export function DopplerImportDialog({
         open
         title={
           <ProviderLabel kind="app-connection" value={AppConnection.Doppler}>
-            Import from Doppler
+            从 Doppler 导入
           </ProviderLabel>
         }
-        description={`Secrets go to ${environment.label} at ${path}.`}
+        description={`密钥将写入 ${environment.label} 的 ${path}。`}
         onOpenChange={(next) => {
           if (next || completed.current) return;
           requestDiscard();
@@ -111,7 +111,7 @@ export function DopplerImportDialog({
         onComplete={submit}
         steps={[
           {
-            title: "Source",
+            title: "来源",
             validate: () => {
               const fields: Record<string, string> = {};
               if (!draft.connectionId) fields.connection = "Select a Doppler connection";
@@ -122,11 +122,11 @@ export function DopplerImportDialog({
             content: (
               <Stack gap={16}>
                 {connections.length > 1 && (
-                  <Field label="Doppler connection" name="connection">
+                  <Field label="Doppler 连接" name="connection">
                     <Combobox
-                      label="Doppler connection"
-                      placeholder="Select Doppler connection"
-                      emptyText="No Doppler connections found"
+                      label="Doppler 连接"
+                      placeholder="选择 Doppler 连接"
+                      emptyText="未找到 Doppler 连接"
                       options={connections.map((connection) => ({
                         value: connection.id,
                         label: connection.name
@@ -139,19 +139,19 @@ export function DopplerImportDialog({
                   </Field>
                 )}
                 <Field
-                  label="Source project"
+                  label="源项目"
                   name="project"
                   error={projects.error ? "Failed to load Doppler projects." : undefined}
                 >
                   <Combobox
-                    label="Source project"
+                    label="源项目"
                     disabled={!draft.connectionId}
                     loading={Boolean(draft.connectionId) && projects.isPending}
                     invalid={Boolean(projects.error)}
                     placeholder={
-                      draft.connectionId ? "Select source project" : "Select a connection first"
+                      draft.connectionId ? "选择源项目" : "请先选择一个连接"
                     }
-                    emptyText="No Doppler projects found"
+                    emptyText="未找到 Doppler 项目"
                     options={(projects.data ?? []).map((project) => ({
                       value: project.slug,
                       label: project.name,
@@ -164,17 +164,17 @@ export function DopplerImportDialog({
                   />
                 </Field>
                 <Field
-                  label="Source config"
+                  label="源配置"
                   name="config"
                   error={configs.error ? "Failed to load Doppler configs." : undefined}
                 >
                   <Combobox
-                    label="Source config"
+                    label="源配置"
                     disabled={!draft.project}
                     loading={Boolean(draft.project) && configs.isPending}
                     invalid={Boolean(configs.error)}
-                    placeholder={draft.project ? "Select source config" : "Select a project first"}
-                    emptyText="No Doppler configs found"
+                    placeholder={draft.project ? "选择源配置" : "请先选择一个项目"}
+                    emptyText="未找到 Doppler 配置"
                     options={configOptions}
                     value={draft.config}
                     onValueChange={(config) => setDraft((current) => ({ ...current, config }))}
@@ -187,8 +187,8 @@ export function DopplerImportDialog({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard Doppler import?"
-        description="Your selected Doppler project and config will be lost."
+        title="确定要放弃 Doppler 导入吗？"
+        description="您选择的 Doppler 项目和配置将会丢失。"
       />
     </>
   );

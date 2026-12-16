@@ -89,8 +89,8 @@ export const ApprovalRequestDetailSheet = ({
           createNotification({
             text:
               decision === PamAccessRequestDecision.Approved
-                ? "Request approved"
-                : "Request denied",
+                ? "请求已批准"
+                : "请求已被拒绝",
             type: "success"
           });
           onOpenChange(false);
@@ -102,7 +102,7 @@ export const ApprovalRequestDetailSheet = ({
   const handleRevoke = async () => {
     if (!request) return;
     await revokeMutation.mutateAsync({ grantId: request.grantId! });
-    createNotification({ text: "Access revoked", type: "success" });
+    createNotification({ text: "访问权限已撤销", type: "success" });
     setIsRevokeConfirmOpen(false);
     onOpenChange(false);
   };
@@ -112,8 +112,8 @@ export const ApprovalRequestDetailSheet = ({
       <ConfirmationAlertDialog
         isOpen={isRevokeConfirmOpen}
         onOpenChange={setIsRevokeConfirmOpen}
-        title="Revoke Access"
-        description="Are you sure you want to revoke this user's approved access?"
+        title="撤销访问"
+        description="确定要撤销此用户已获批的访问权限吗？"
         confirmKey="revoke"
         confirmLabel="Revoke"
         onConfirm={handleRevoke}
@@ -133,36 +133,36 @@ export const ApprovalRequestDetailSheet = ({
             </div>
           )
         }
-        title={request?.accountName ?? "Access Request"}
-        subtitle={request ? `Request from ${request.requesterName}` : undefined}
+        title={request?.accountName ?? "访问请求"}
+        subtitle={request ? `来自 ${request.requesterName} 的请求` : undefined}
         typeBadge={status.label}
         metadata={[
-          { label: "Requester", value: request?.requesterName ?? "-" },
+          { label: "请求者", value: request?.requesterName ?? "-" },
           request && isMachineIdentityRequest(request)
-            ? { label: "Actor", value: "Machine Identity" }
-            : { label: "Email", value: request?.requesterEmail ?? "-" },
-          { label: "Folder", value: request?.folderName ?? "-" },
+            ? { label: "参与者", value: "Machine Identity" }
+            : { label: "邮箱", value: request?.requesterEmail ?? "-" },
+          { label: "文件夹", value: request?.folderName ?? "-" },
           {
-            label: "Grants",
+            label: "授予",
             value:
               request?.accessType === PamAccessType.Credential
                 ? "Credential access"
                 : "Session access"
           },
-          ...(request?.host ? [{ label: "Host", value: request.host }] : []),
+          ...(request?.host ? [{ label: "主机", value: request.host }] : []),
           {
-            label: "Requested At",
+            label: "请求时间",
             value: request ? format(new Date(request.createdAt), "MMM d, yyyy h:mm a") : "-"
           },
           ...(request?.grantExpiresAt
             ? [
                 {
-                  label: "Expires",
+                  label: "到期",
                   value: format(new Date(request.grantExpiresAt), "MMM d, yyyy h:mm a")
                 }
               ]
             : []),
-          { label: "Reason", value: requestData?.reason || "No reason provided" },
+          { label: "原因", value: requestData?.reason || "No reason provided" },
           ...(request?.autoApproval?.inputs ?? []).map((input) => ({
             label: input.label,
             value: <LinkedRecordValue input={input} />
@@ -179,7 +179,7 @@ export const ApprovalRequestDetailSheet = ({
                     isPending={reviewMutation.isPending}
                   >
                     <X className="mr-1.5 size-4" />
-                    Deny
+                    拒绝
                   </Button>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -191,19 +191,19 @@ export const ApprovalRequestDetailSheet = ({
                           isDisabled={isOwnRequest}
                         >
                           <Check className="mr-1.5 size-4" />
-                          Approve
+                          批准
                         </Button>
                       </div>
                     </TooltipTrigger>
                     {isOwnRequest && (
-                      <TooltipContent>You cannot approve your own request</TooltipContent>
+                      <TooltipContent>您不能审批自己的请求</TooltipContent>
                     )}
                   </Tooltip>
                 </>
               )}
               {canRevoke && (
                 <Button variant="danger" onClick={() => setIsRevokeConfirmOpen(true)}>
-                  Revoke Access
+                  撤销访问
                 </Button>
               )}
             </>
@@ -217,15 +217,14 @@ export const ApprovalRequestDetailSheet = ({
                 <ShieldAlert className="mt-0.5 size-4 shrink-0 text-danger" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-foreground">
-                    Approval bypassed with break-glass
+                    已通过紧急通道（break-glass）绕过审批
                   </p>
                   <p className="mt-1 text-xs text-muted">
-                    {request.requesterName} granted themselves this access without waiting for an
-                    approver.
+                    {request.requesterName} 在未等待审批人的情况下自行授予了此访问权限。
                   </p>
                   {request.bypassReason && (
                     <p className="mt-2 text-xs text-foreground">
-                      <span className="text-muted">Reason:</span> {request.bypassReason}
+                      <span className="text-muted">原因：</span> {request.bypassReason}
                     </p>
                   )}
                 </div>
@@ -234,15 +233,15 @@ export const ApprovalRequestDetailSheet = ({
 
             {isPending && (
               <div>
-                <p className="mb-2 text-sm font-medium text-foreground">Approval comment</p>
+                <p className="mb-2 text-sm font-medium text-foreground">审批备注</p>
                 <TextArea
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   rows={4}
-                  placeholder="Optional context for the requester"
+                  placeholder="给请求人的可选说明"
                 />
                 <p className="mt-1.5 text-xs text-muted">
-                  Visible to the requester and recorded in audit logs
+                  对请求人可见，并记录在审计日志中
                 </p>
               </div>
             )}
@@ -250,16 +249,15 @@ export const ApprovalRequestDetailSheet = ({
             {request?.accessType === PamAccessType.Credential && (
               <Alert variant="warning">
                 <KeyRound />
-                <AlertTitle>Approving reveals the stored credential</AlertTitle>
+                <AlertTitle>批准后将显示存储的凭据</AlertTitle>
                 <AlertDescription>
-                  The requester will be able to read this account&apos;s password or key directly
-                  for the duration below, outside a recorded session.
+                  请求者将能够在以下时长内直接读取此账户的密码或密钥，无需通过录制会话。
                 </AlertDescription>
               </Alert>
             )}
 
             <div>
-              <p className="mb-2 text-sm font-medium text-foreground">Requested duration</p>
+              <p className="mb-2 text-sm font-medium text-foreground">请求的持续时间</p>
               <div className="flex items-center gap-2 rounded-md border border-border bg-container px-3 py-2.5 text-sm text-foreground">
                 <Clock className="size-4 text-muted" />
                 {formatDuration(requestData?.duration)}
@@ -267,29 +265,27 @@ export const ApprovalRequestDetailSheet = ({
               {grantedSeconds !== null &&
                 isAccessDurationCapped(requestData?.duration, grantedSeconds) && (
                   <p className="mt-1.5 text-xs text-muted">
-                    Granted {formatAccessDurationLimit(grantedSeconds)}, the template&apos;s Max
-                    Access Duration at approval time.
+                    已授予 {formatAccessDurationLimit(grantedSeconds)}，即审批时模板的最大访问时长。
                   </p>
                 )}
               {isPending &&
                 maxAccessDurationSeconds !== null &&
                 isAccessDurationCapped(requestData?.duration, maxAccessDurationSeconds) && (
                   <p className="mt-1.5 text-xs text-warning">
-                    Approving grants {formatAccessDurationLimit(maxAccessDurationSeconds)}, the most
-                    this account&apos;s template now allows.
+                    批准后将授予 {formatAccessDurationLimit(maxAccessDurationSeconds)}，这是此账户模板当前允许的最大值。
                   </p>
                 )}
             </div>
 
             {!isPending && !canRevoke && (
               <p className="text-sm text-muted">
-                This request has been {status.label.toLowerCase()} and can no longer be actioned.
+                此请求已 {status.label.toLowerCase()} 且无法再进行操作。
               </p>
             )}
 
             {request?.autoApproval && (
               <div>
-                <p className="mb-2 text-sm font-medium text-foreground">Auto-approval status</p>
+                <p className="mb-2 text-sm font-medium text-foreground">自动审批状态</p>
                 <AutoApprovalResults outcome={request.autoApproval} />
               </div>
             )}

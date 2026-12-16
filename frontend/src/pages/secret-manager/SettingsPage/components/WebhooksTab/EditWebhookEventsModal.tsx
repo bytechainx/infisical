@@ -118,13 +118,13 @@ export const EditWebhookEventsModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Edit Webhook Events</DialogTitle>
-          <DialogDescription>Select which events should trigger this webhook.</DialogDescription>
+          <DialogTitle>编辑 Webhook 事件</DialogTitle>
+          <DialogDescription>选择应触发此 Webhook 的事件。</DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSave} className="flex flex-col gap-6">
           <Field>
-            <FieldLabel htmlFor="webhook-events">Events</FieldLabel>
+            <FieldLabel htmlFor="webhook-events">事件</FieldLabel>
             <Combobox
               multiple
               id="webhook-events"
@@ -134,19 +134,19 @@ export const EditWebhookEventsModal = ({
               getOptionValue={(option) => option.value}
               getOptionKeywords={(option) => [option.value]}
               getOptionLabel={(option) => option.label}
-              placeholder="Select events..."
+              placeholder="选择事件..."
               renderOption={renderEventOption}
             />
             {!hasSelection && (
               <FieldDescription>
-                No events selected. The webhook will trigger on all events by default.
+                未选择事件。默认情况下，Webhook 将在所有事件发生时触发。
               </FieldDescription>
             )}
           </Field>
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="ghost">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -155,7 +155,7 @@ export const EditWebhookEventsModal = ({
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Save Changes
+              保存更改
             </Button>
           </DialogFooter>
         </form>

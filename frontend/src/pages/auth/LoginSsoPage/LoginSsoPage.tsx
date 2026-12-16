@@ -75,7 +75,7 @@ export const LoginSsoPage = ({ type }: Props) => {
 
   return (
     <AuthPageLayout variant="focused">
-      <PageTitle title={`${type} Login`} />
+      <PageTitle title={`${type} 登录`} />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <meta property="og:title" content={t("login.og-title") ?? ""} />
@@ -85,7 +85,7 @@ export const LoginSsoPage = ({ type }: Props) => {
           <CardHeader className="mb-6 gap-2">
             <div className="flex items-center gap-1.5">
               <IconButton
-                aria-label="Back to login"
+                aria-label="返回登录"
                 variant="ghost-muted"
                 size="xs"
                 className="-ml-2"
@@ -94,14 +94,14 @@ export const LoginSsoPage = ({ type }: Props) => {
                 <ChevronLeft />
               </IconButton>
               <CardTitle className="ml-0.5 bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-                {type} Login
+                {type} 登录
               </CardTitle>
             </div>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {!organizationSlug && (
               <Field>
-                <FieldLabel htmlFor={`${type.toLowerCase()}-work-email`}>Work Email</FieldLabel>
+                <FieldLabel htmlFor={`${type.toLowerCase()}-work-email`}>工作邮箱</FieldLabel>
                 <Input
                   variant="outlined"
                   id={`${type.toLowerCase()}-work-email`}
@@ -121,7 +121,7 @@ export const LoginSsoPage = ({ type }: Props) => {
               isDisabled={!canSubmit}
               onClick={handleLogin}
             >
-              Continue with {type}
+              使用以下方式继续 {type}
             </Button>
           </CardContent>
         </AuthPagePanel>

@@ -28,14 +28,14 @@ export const PolicyAlgorithmsSection = ({ policy }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Algorithms</CardTitle>
-        <CardDescription>Allowed cryptographic algorithms for issued certificates</CardDescription>
+        <CardTitle>算法</CardTitle>
+        <CardDescription>允许用于签发证书的加密算法</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           {signatures.length > 0 && (
             <Detail>
-              <DetailLabel>Signature Algorithms</DetailLabel>
+              <DetailLabel>签名算法</DetailLabel>
               <DetailValue className="flex flex-wrap gap-1">
                 {signatures.map((sig) => (
                   <Badge key={sig} variant="neutral">
@@ -48,7 +48,7 @@ export const PolicyAlgorithmsSection = ({ policy }: Props) => {
 
           {keys.length > 0 && (
             <Detail>
-              <DetailLabel>Key Algorithms</DetailLabel>
+              <DetailLabel>密钥算法</DetailLabel>
               <DetailValue className="flex flex-wrap gap-1">
                 {keys.map((key) => (
                   <Badge key={key} variant="neutral">

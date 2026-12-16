@@ -43,14 +43,14 @@ export const CredentialDisplay = ({ children, label, isSensitive }: Props) => {
                     if (!(await copyToClipboardOrNotify(children))) return;
                     setCopyCredential(children);
                   }}
-                  aria-label="Copy credential"
+                  aria-label="复制凭据"
                   variant="ghost"
                   size="xs"
                 >
                   <FontAwesomeIcon icon={isCopyingCredential ? faCheck : faCopy} />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>{`Copy ${label}`}</TooltipContent>
+              <TooltipContent>{`复制 ${label}`}</TooltipContent>
             </Tooltip>
           </span>
           {isSensitive && (
@@ -61,18 +61,18 @@ export const CredentialDisplay = ({ children, label, isSensitive }: Props) => {
                     variant="ghost"
                     size="xs"
                     onClick={toggleShowCredential}
-                    aria-label={`${showCredential ? "Hide" : "Show"} credential`}
+                    aria-label={`${showCredential ? "Hide" : "Show"} 凭据`}
                   >
                     <FontAwesomeIcon icon={faEyeSlash} />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>{`Show ${label}`}</TooltipContent>
+                <TooltipContent>{`显示 ${label}`}</TooltipContent>
               </Tooltip>
             </span>
           )}
         </DetailValue>
       ) : (
-        <DetailValue className="text-muted italic">None</DetailValue>
+        <DetailValue className="text-muted italic">无</DetailValue>
       )}
     </Detail>
   );

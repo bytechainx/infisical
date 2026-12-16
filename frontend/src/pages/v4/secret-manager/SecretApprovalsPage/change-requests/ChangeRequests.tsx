@@ -54,12 +54,12 @@ const canAutoApprove = (request: ChangeRequest) =>
 const listStatus = (request: ChangeRequest, userId: string) => {
   if (request.status === "close")
     return request.hasMerged
-      ? { label: "Merged", tone: "ok" as const, at: stamp(request.updatedAt) }
-      : { label: "Rejected", tone: "bad" as const, at: stamp(request.updatedAt) };
-  if (request.autoApprovedAt) return { label: "Pending merge", tone: "info" as const };
+      ? { label: "已合并", tone: "ok" as const, at: stamp(request.updatedAt) }
+      : { label: "已拒绝", tone: "bad" as const, at: stamp(request.updatedAt) };
+  if (request.autoApprovedAt) return { label: "待合并", tone: "info" as const };
   if (canAutoApprove(request))
     return {
-      label: "Can auto-approve",
+      label: "可自动批准",
       tone: "accent" as const,
       reason:
         "You opened this request and it can be approved automatically. Open it to check it against the policy's auto-approval rules."
@@ -67,13 +67,13 @@ const listStatus = (request: ChangeRequest, userId: string) => {
   const needsMe =
     request.policy.approvers.some((approver) => approver.userId === userId) &&
     !request.reviewers.some((reviewer) => reviewer.userId === userId);
-  if (needsMe) return { label: "Needs review", tone: "warn" as const };
+  if (needsMe) return { label: "需要审核", tone: "warn" as const };
   const approved = request.reviewers.filter(
     (reviewer) => reviewer.status === ApprovalStatus.APPROVED
   ).length;
   if (approved >= request.policy.approvals)
-    return { label: "Pending merge", tone: "info" as const };
-  return { label: "Review in progress", tone: "warn" as const };
+    return { label: "待合并", tone: "info" as const };
+  return { label: "审核进行中", tone: "warn" as const };
 };
 
 export const ChangeRequests = ({
@@ -165,7 +165,7 @@ export const ChangeRequests = ({
   const tooMany = () =>
     toast({
       tone: "bad",
-      title: `You can select up to ${MAX_SELECTION} change requests at once`
+      title: `一次最多可选择 ${MAX_SELECTION} 个变更请求`
     });
   const changeSelection = (ids: string[]) => {
     selectionVersion.current += 1;
@@ -235,7 +235,7 @@ export const ChangeRequests = ({
   const columns: DataTableColumn<ChangeRequest>[] = [
     {
       id: "change",
-      header: "Change",
+      header: "更改",
       primary: true,
       width: 240,
       text: (row) => row.commits.map((commit) => commit.secretKey).join(", "),
@@ -247,7 +247,7 @@ export const ChangeRequests = ({
     },
     {
       id: "environment",
-      header: "Environment",
+      header: "环境",
       sortable: true,
       width: 160,
       text: (row) => environmentName(row.environment),
@@ -255,7 +255,7 @@ export const ChangeRequests = ({
     },
     {
       id: "path",
-      header: "Secret path",
+      header: "密钥路径",
       mono: true,
       grow: true,
       text: pathOf,
@@ -263,7 +263,7 @@ export const ChangeRequests = ({
     },
     {
       id: "author",
-      header: "Author",
+      header: "作者",
       sortable: true,
       width: 220,
       text: authorName,
@@ -272,16 +272,16 @@ export const ChangeRequests = ({
           {row.committerUser || row.committerIdentity ? (
             <InlineItem truncate>{authorName(row)}</InlineItem>
           ) : (
-            <Meta mono={false}>Deleted user</Meta>
+            <Meta mono={false}>已删除用户</Meta>
           )}
           {row.committerUser && row.committerUserId === user.id && (
             <InlineItem shrink={false}>
-              <Badge tone="soft">You</Badge>
+              <Badge tone="soft">您</Badge>
             </InlineItem>
           )}
           {row.committerIdentity && (
             <InlineItem shrink={false}>
-              <Badge tone="soft">Machine</Badge>
+              <Badge tone="soft">机器</Badge>
             </InlineItem>
           )}
         </Inline>
@@ -289,7 +289,7 @@ export const ChangeRequests = ({
     },
     {
       id: "opened",
-      header: "Opened",
+      header: "已打开",
       sortable: true,
       width: 132,
       render: (row) => (
@@ -302,7 +302,7 @@ export const ChangeRequests = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 184,
       render: (row) => {
         const state = listStatus(row, user.id);
@@ -316,7 +316,7 @@ export const ChangeRequests = ({
             {state.at ? <Tooltip content={state.at}>{badge}</Tooltip> : badge}
             {failures[row.id] && (
               <Tooltip content={failures[row.id]}>
-                <span role="img" aria-label={`Review failed: ${failures[row.id]}`}>
+                <span role="img" aria-label={`审核失败：${failures[row.id]}`}>
                   <Icon name="alert-c" size="var(--cipher-size-icon-label)" />
                 </span>
               </Tooltip>
@@ -332,10 +332,10 @@ export const ChangeRequests = ({
       size="sm"
       media="bare"
       icon="inbox"
-      title={isOpen ? "No open change requests" : "No closed change requests"}
+      title={isOpen ? "暂无待处理的变更请求" : "无已关闭的变更请求"}
       actions={
         isOpen && showConfigurePolicy ? (
-          <Button onClick={onConfigurePolicies}>Configure policy</Button>
+          <Button onClick={onConfigurePolicies}>配置策略</Button>
         ) : undefined
       }
     />
@@ -358,20 +358,20 @@ export const ChangeRequests = ({
         size="sm"
         media="bare"
         icon="alert"
-        title="Change requests could not be loaded"
-        description="Refresh the page to try again."
+        title="无法加载变更请求"
+        description="刷新页面后重试。"
       />
     );
 
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Change request filters"
+        label="变更请求筛选器"
         editor="batched"
         fields={[
           {
             key: "environment",
-            label: "Environment",
+            label: "环境",
             type: "select",
             searchable: true,
             options: environmentOptions
@@ -380,7 +380,7 @@ export const ChangeRequests = ({
             ? [
                 {
                   key: "author",
-                  label: "Author",
+                  label: "作者",
                   type: "select" as const,
                   searchable: true,
                   options: authorOptions
@@ -396,8 +396,8 @@ export const ChangeRequests = ({
         search={
           <Input
             icon="search"
-            aria-label="Search change requests"
-            placeholder="Search by author, environment, path or secret"
+            aria-label="搜索变更请求"
+            placeholder="按作者、环境、路径或密钥搜索"
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -409,7 +409,7 @@ export const ChangeRequests = ({
         actions={
           <ToggleGroup
             type="single"
-            aria-label="Change request status"
+            aria-label="变更请求状态"
             value={status}
             onValueChange={(next) => {
               if (!next) return;
@@ -418,13 +418,13 @@ export const ChangeRequests = ({
               refilter();
             }}
           >
-            <ToggleGroupItem value="open">{`Open ${count?.open ?? 0}`}</ToggleGroupItem>
-            <ToggleGroupItem value="close">{`Closed ${count?.closed ?? 0}`}</ToggleGroupItem>
+            <ToggleGroupItem value="open">{`打开 ${count?.open ?? 0}`}</ToggleGroupItem>
+            <ToggleGroupItem value="close">{`已关闭 ${count?.closed ?? 0}`}</ToggleGroupItem>
           </ToggleGroup>
         }
       />
       <DataTable
-        label={isOpen ? "Open change requests" : "Closed change requests"}
+        label={isOpen ? "待处理变更请求" : "已关闭的变更请求"}
         rows={requests}
         columns={columns}
         loading={isPending && !error}
@@ -442,7 +442,7 @@ export const ChangeRequests = ({
         pagination={
           totalCount > 0 ? (
             <Pagination
-              label="Change request pages"
+              label="变更请求页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -469,7 +469,7 @@ export const ChangeRequests = ({
               onClear={clearSelection}
               noun={selectedList.length === 1 ? "change request" : "change requests"}
               actions={[
-                { label: "Review and merge", icon: "git", onClick: () => setReviewing(true) }
+                { label: "审核并合并", icon: "git", onClick: () => setReviewing(true) }
               ]}
             />
           ) : undefined

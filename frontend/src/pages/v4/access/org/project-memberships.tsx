@@ -71,16 +71,16 @@ type SubjectCopy = {
 const copy: Record<MembershipSubject, SubjectCopy> = {
   user: {
     actor: "user",
-    title: "Add user to product",
-    emptyTitle: "This user does not have access to any products",
+    title: "将用户添加到产品",
+    emptyTitle: "此用户没有任何产品的访问权限",
     projectTab: ProjectAccessControlTabs.Member,
     removeTitle: (label: string) => `Do you want to remove this user from ${label}?`,
     removeDescription: () => "They lose their direct access to it."
   },
   identity: {
     actor: "machine identity",
-    title: "Add machine identity to product",
-    emptyTitle: "This machine identity does not have access to any products",
+    title: "将机器身份添加到产品",
+    emptyTitle: "此机器身份没有任何产品的访问权限",
     projectTab: ProjectAccessControlTabs.Identities,
     removeTitle: () => "Remove machine identity",
     removeDescription: (name: string, label: string) =>
@@ -88,8 +88,8 @@ const copy: Record<MembershipSubject, SubjectCopy> = {
   },
   group: {
     actor: "group",
-    title: "Add group to product",
-    emptyTitle: "This group does not have access to any products",
+    title: "将用户组添加到产品",
+    emptyTitle: "此用户组没有任何产品的访问权限",
     projectTab: ProjectAccessControlTabs.Groups,
     removeTitle: (label: string) => `Are you sure you want to remove the group from ${label}?`,
     removeDescription: () => "Members lose access granted through this group."
@@ -126,7 +126,7 @@ const reportAdded = (
   if (rejected.length)
     toast({
       tone: "neutral",
-      title: `Added ${actor} to ${results.length - rejected.length} of ${results.length} ${productLabel} projects`
+      title: `已将 ${actor} 添加到 ${results.length - rejected.length}/${results.length} 个 ${productLabel} 项目`
     });
   else saved(`Successfully added ${actor} to ${productLabel}`);
   return true;
@@ -237,13 +237,13 @@ const AddToProductDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Product" error={product ? undefined : error}>
+            <Field label="产品" error={product ? undefined : error}>
               <Select
-                label="Product"
+                label="产品"
                 placeholder={
                   projectsPending || !membershipsReady || availableProducts.length
-                    ? "Select a product..."
-                    : "Already a member of everything you can access"
+                    ? "选择产品..."
+                    : "已是您可访问的所有项的成员"
                 }
                 value={productType ?? ""}
                 invalid={Boolean(error && !product)}
@@ -261,10 +261,10 @@ const AddToProductDialog = ({
               />
             </Field>
             {pickerShown && (
-              <Field label="Projects" error={product ? error : undefined}>
+              <Field label="项目" error={product ? error : undefined}>
                 <MultiSelect
-                  label="Projects"
-                  placeholder="Select projects..."
+                  label="项目"
+                  placeholder="选择项目..."
                   searchable
                   invalid={Boolean(error && product)}
                   options={productProjects.map((project) => ({
@@ -282,21 +282,21 @@ const AddToProductDialog = ({
             )}
             {product && (
               <Field
-                label="Role"
+                label="角色"
                 description={
                   !product.roles && targets.length > 1
-                    ? "Only built-in roles are available for multiple projects."
+                    ? "多项目仅支持内置角色。"
                     : undefined
                 }
               >
-                <RoleSelect label="Role" value={role} options={roleChoices} onChange={setRole} />
+                <RoleSelect label="角色" value={role} options={roleChoices} onChange={setRole} />
               </Field>
             )}
           </Stack>
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => close(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="primary"
@@ -305,7 +305,7 @@ const AddToProductDialog = ({
             loading={pending}
             disabledReason={membershipsReady ? undefined : "Loading current memberships"}
           >
-            Add to product
+            添加到产品
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -459,7 +459,7 @@ export const ProjectMembershipsSection = ({
   const columns: DataTableColumn<ProjectMembershipRow>[] = [
     {
       id: "product",
-      header: "Product",
+      header: "产品",
       width: 280,
       text: (row) => productName(row.project.type),
       render: (row) => (
@@ -473,20 +473,20 @@ export const ProjectMembershipsSection = ({
     },
     {
       id: "project",
-      header: "Project",
+      header: "项目",
       sortable: true,
       grow: true,
       text: (row) => (isNamedByProduct(row.project.type) ? "" : row.project.name),
       render: (row) =>
         isNamedByProduct(row.project.type) ? null : <MiddleTruncate text={row.project.name} />
     },
-    ...(subject === "group" ? [] : [{ id: "role", header: "Role", width: 160, render: roleLabel }]),
+    ...(subject === "group" ? [] : [{ id: "role", header: "角色", width: 160, render: roleLabel }]),
     ...(subject === "user"
       ? []
       : [
           {
             id: "added",
-            header: "Added on",
+            header: "添加于",
             width: 130,
             render: (row: ProjectMembershipRow) => formatDate(row.createdAt)
           }
@@ -502,8 +502,8 @@ export const ProjectMembershipsSection = ({
       >
         <Icon name="trash" />
         {isNamedByProduct(row.project.type)
-          ? `Remove from ${productName(row.project.type)}`
-          : "Remove from project"}
+          ? `从 ${productName(row.project.type)} 中移除`
+          : "从项目中移除"}
       </DropdownMenuItem>
     )
   };
@@ -512,20 +512,20 @@ export const ProjectMembershipsSection = ({
   const removingLabel = removing ? labelOf(removing) : "";
 
   let empty = <EmptyState size="sm" icon="folder" title={text.emptyTitle} />;
-  if (error) empty = <EmptyState size="sm" icon="alert" title="Could not load products" />;
+  if (error) empty = <EmptyState size="sm" icon="alert" title="无法加载产品" />;
   else if (searching) empty = <NoResultsState onClear={() => list.setSearch("")} />;
 
   return (
     <>
       <Card
         variant="framed"
-        title="Products"
+        title="产品"
         action={
           <Inline gap={8} wrap={false}>
             <ListToolbar
               search={list.search}
               onSearch={list.setSearch}
-              placeholder="Search by project name"
+              placeholder="按项目名称搜索"
             />
             {canAdd && (
               <Button
@@ -534,14 +534,14 @@ export const ProjectMembershipsSection = ({
                 disabledReason={addAllowed ? undefined : RESTRICTED}
                 onClick={() => setAdding(true)}
               >
-                Add to product
+                添加到产品
               </Button>
             )}
           </Inline>
         }
       >
         <DataTable
-          label={`Products for ${subjectName}`}
+          label={`适用于 ${subjectName} 的产品`}
           rows={list.pageRows}
           columns={columns}
           loading={isPending}
@@ -566,7 +566,7 @@ export const ProjectMembershipsSection = ({
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove">
+        <AlertDialogContent tone="danger" confirmText="移除">
           <AlertDialogHeader>
             <AlertDialogTitle>{text.removeTitle(removingLabel)}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -574,7 +574,7 @@ export const ProjectMembershipsSection = ({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -583,7 +583,7 @@ export const ProjectMembershipsSection = ({
                 setRemoving(undefined);
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

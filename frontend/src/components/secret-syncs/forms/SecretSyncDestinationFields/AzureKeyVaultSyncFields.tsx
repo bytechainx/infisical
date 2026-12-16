@@ -38,14 +38,13 @@ export const AzureKeyVaultSyncFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Vault Base URL
+              Vault 基础 URL
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  Enter your Azure Key Vault URL. This is the base URL for your Azure Key Vault,
-                  e.g. https://example.vault.azure.net.
+                  输入您的 Azure Key Vault URL。这是您 Azure Key Vault 的基础 URL，例如 https://example.vault.azure.net。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -62,10 +61,9 @@ export const AzureKeyVaultSyncFields = () => {
       />
       <Alert variant="info">
         <Info />
-        <AlertTitle>Key Naming</AlertTitle>
+        <AlertTitle>密钥命名</AlertTitle>
         <AlertDescription>
-          Secret keys with underscores (_) will be converted to hyphens (-) when syncing to Azure
-          Key Vault. Secrets imported from Azure Key Vault keep hyphens in the secret name.
+          同步到 Azure Key Vault 时，密钥中的下划线 (_) 将转换为连字符 (-)。从 Azure Key Vault 导入的密钥将在密钥名称中保留连字符。
         </AlertDescription>
       </Alert>
     </FieldGroup>

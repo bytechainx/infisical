@@ -127,7 +127,7 @@ export const PoliciesPage = () => {
   if (!currentProject) {
     return (
       <>
-        <PageTitle title="Certificate Manager" />
+        <PageTitle title="证书管理" />
         <PageLoader />
       </>
     );
@@ -135,12 +135,12 @@ export const PoliciesPage = () => {
 
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Certificate Manager" />
+      <PageTitle title="证书管理" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
-          title="Certificate Manager"
-          description="Streamline certificate management by creating and maintaining templates, profiles, and certificates in one place"
+          title="证书管理"
+          description="在一个位置创建和维护模板、配置文件及证书，简化证书管理流程"
         />
         <div>
           {activeTab === TabSections.Certificates &&

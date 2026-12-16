@@ -62,7 +62,7 @@ const JoinButton = ({ subOrg }: { subOrg: TSubOrganization }) => {
         }
       }}
     >
-      Join
+      加入
     </Button>
   );
 };
@@ -78,16 +78,15 @@ const DeleteSubOrgDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open={Boolean(subOrg)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete {subOrg?.name}?</AlertDialogTitle>
+          <AlertDialogTitle>删除 {subOrg?.name}?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently removes the sub-organization and all of its data. This cannot be
-            undone.
+            此操作将永久移除该子组织及其所有数据。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -105,7 +104,7 @@ const DeleteSubOrgDialog = ({
               }
             }}
           >
-            Delete sub-organization
+            删除子组织
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -124,7 +123,7 @@ const subOrgColumns = ({
 }): DataTableColumn<TSubOrganization>[] => [
   {
     id: "name",
-    header: "Name",
+    header: "名称",
     primary: true,
     sortable: true,
     text: (row) => row.name,
@@ -133,22 +132,22 @@ const subOrgColumns = ({
   },
   {
     id: "slug",
-    header: "Slug",
+    header: "标识",
     width: 240,
     mono: true,
     text: (row) => row.slug,
     render: (row) => row.slug
   },
-  { id: "created", header: "Created", width: 140, render: (row) => formatDate(row.createdAt) },
+  { id: "created", header: "已创建", width: 140, render: (row) => formatDate(row.createdAt) },
   {
     id: "status",
-    header: "Status",
+    header: "状态",
     width: 120,
     render: (row) => {
       if (memberIds.has(row.id))
         return (
           <Badge tone="info" icon="check">
-            Joined
+            已加入
           </Badge>
         );
       return canJoin ? <JoinButton subOrg={row} /> : false;
@@ -174,13 +173,13 @@ const subOrgActions = ({
         {canEdit && (
           <DropdownMenuItem onSelect={() => onEdit(row)}>
             <Icon name="pencil" />
-            Edit
+            编辑
           </DropdownMenuItem>
         )}
         {canDelete && (
           <DropdownMenuItem variant="destructive" onSelect={() => onDelete(row)}>
             <Icon name="trash" />
-            Delete
+            删除
           </DropdownMenuItem>
         )}
       </>
@@ -241,10 +240,10 @@ export const SubOrgsTab = () => {
 
   return (
     <Stack gap={24}>
-      <PageHeader title="Sub-organizations" />
+      <PageHeader title="子组织" />
       <Card
         variant="framed"
-        title="Sub-organizations"
+        title="子组织"
         action={
           <Inline gap={8} wrap={false}>
             <ListToolbar
@@ -253,7 +252,7 @@ export const SubOrgsTab = () => {
                 setSearch(value);
                 setPage(1);
               }}
-              placeholder="Search sub-organizations"
+              placeholder="搜索子组织"
             />
             <Button
               variant="accent"
@@ -261,14 +260,14 @@ export const SubOrgsTab = () => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => setEditing({ mode: "create" })}
             >
-              Add sub-organization
+              添加子组织
             </Button>
           </Inline>
         }
       >
         {hasRows ? (
           <DataTable
-            label="Sub-organizations"
+            label="子组织"
             rows={rows}
             columns={columns}
             loading={isPending}
@@ -308,7 +307,7 @@ export const SubOrgsTab = () => {
                 setPage(1);
               }}
             />
-          )) || <EmptyState size="sm" icon="building" title="No sub-organizations" />
+          )) || <EmptyState size="sm" icon="building" title="暂无子组织" />
         )}
       </Card>
       {editing && (

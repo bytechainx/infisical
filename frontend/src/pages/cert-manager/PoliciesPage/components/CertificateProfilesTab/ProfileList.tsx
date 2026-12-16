@@ -39,7 +39,7 @@ export const ProfileList = ({ onEditProfile, onCloneProfile, onDeleteProfile }: 
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Certificate Manager is not set up</EmptyTitle>
+          <EmptyTitle>证书管理尚未设置</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -59,9 +59,9 @@ export const ProfileList = ({ onEditProfile, onCloneProfile, onDeleteProfile }: 
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No existing certificate profiles</EmptyTitle>
+          <EmptyTitle>暂无现有证书配置文件</EmptyTitle>
           <EmptyDescription>
-            Create your first profile to start issuing certificates on an Application.
+            创建您的首个配置文件，开始在应用上签发证书。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -72,9 +72,9 @@ export const ProfileList = ({ onEditProfile, onCloneProfile, onDeleteProfile }: 
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Issuing CA</TableHead>
-          <TableHead>Certificate Policy</TableHead>
+          <TableHead>名称</TableHead>
+          <TableHead>签发 CA</TableHead>
+          <TableHead>证书策略</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>

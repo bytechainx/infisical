@@ -211,12 +211,12 @@ const dateCell = (prod: BillingCatalogProduct, ent: BillingEntitlement, isManage
 };
 
 const statusBadge = (ent: BillingEntitlement) => {
-  if (ent.status === "grace") return <Badge variant="warning">Grace</Badge>;
+  if (ent.status === "grace") return <Badge variant="warning">宽限期</Badge>;
   if (ent.trialPaymentDueAt || ent.trialPlanPaymentDueAt) {
-    return <Badge variant="warning">Payment Needed</Badge>;
+    return <Badge variant="warning">需要付款</Badge>;
   }
-  if (ent.isTrialing || ent.trialPlan) return <Badge variant="info">Trial</Badge>;
-  return <Badge variant="success">Active</Badge>;
+  if (ent.isTrialing || ent.trialPlan) return <Badge variant="info">试用</Badge>;
+  return <Badge variant="success">启用</Badge>;
 };
 
 const ROW_GRID =
@@ -282,10 +282,10 @@ export const SubscriptionsTable = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Subscriptions</CardTitle>
+        <CardTitle>订阅</CardTitle>
       </CardHeader>
       <div className="-mx-5 -mb-5 thin-scrollbar overflow-x-auto rounded-b-card">
-        <div role="table" aria-label="Subscriptions" className="min-w-[62.5rem]">
+        <div role="table" aria-label="订阅" className="min-w-[62.5rem]">
           <div
             role="row"
             className={cn(
@@ -293,12 +293,12 @@ export const SubscriptionsTable = ({
               "h-[30px] border-y border-border bg-container-hover text-xs text-accent"
             )}
           >
-            <span role="columnheader">Product</span>
-            <span role="columnheader">Usage</span>
-            <span role="columnheader">Price</span>
-            <span role="columnheader">Next Billing Date</span>
-            <span role="columnheader">Status</span>
-            <span role="columnheader" aria-label="Actions" />
+            <span role="columnheader">产品</span>
+            <span role="columnheader">用量</span>
+            <span role="columnheader">价格</span>
+            <span role="columnheader">下次账单日期</span>
+            <span role="columnheader">状态</span>
+            <span role="columnheader" aria-label="操作" />
           </div>
           {products.map((prod) => {
             const ent = entitlements[prod.id];
@@ -337,7 +337,7 @@ export const SubscriptionsTable = ({
                 >
                   <button
                     type="button"
-                    aria-label={`View ${prod.name} usage and limits`}
+                    aria-label={`查看 ${prod.name} 使用情况和限额`}
                     className="absolute inset-0 z-[1] cursor-pointer outline-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                     onClick={() => setOpenId(prod.id)}
                   />
@@ -349,7 +349,7 @@ export const SubscriptionsTable = ({
                       primary={
                         <span className="flex items-center gap-1.5">
                           {prod.name}
-                          {prod.addon && <Badge variant="neutral">Add-on</Badge>}
+                          {prod.addon && <Badge variant="neutral">附加组件</Badge>}
                         </span>
                       }
                       secondary={
@@ -361,7 +361,7 @@ export const SubscriptionsTable = ({
                   </span>
                   <span role="cell" className="@container min-w-0 overflow-hidden">
                     {dims.length === 0 ? (
-                      <span className="text-xs text-muted">No usage-based limits</span>
+                      <span className="text-xs text-muted">无基于用量的限制</span>
                     ) : (
                       <span className="grid auto-cols-[9rem] grid-flow-col items-center justify-start gap-x-6">
                         {visible.map((dim, index) => (

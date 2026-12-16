@@ -92,44 +92,44 @@ type StepKey = "setup" | "csr" | "storedCsr" | "subject" | "options" | "extensio
 type StepCopy = { title: string; description: string };
 
 const STEP_COPY: Record<StepKey, StepCopy> = {
-  setup: { title: "Renewal setup", description: "Choose how this renewal handles the key pair." },
+  setup: { title: "续期设置", description: "选择此次续期如何处理密钥对。" },
   csr: {
-    title: "Signing request",
-    description: "Provide the CSR and set the validity for this renewal."
+    title: "签名请求",
+    description: "请提供此次续期的 CSR 并设置有效期。"
   },
-  storedCsr: { title: "Validity", description: "Set the validity for this renewal." },
+  storedCsr: { title: "有效期", description: "设置此次续期的有效期。" },
   subject: {
-    title: "Subject",
-    description: "These are copied from the current certificate. Change only what should differ."
+    title: "主题",
+    description: "以下内容已从当前证书复制。仅修改需要变更的部分。"
   },
   options: {
-    title: "Options",
-    description: "Set validity, algorithms, and key usages within the profile's policy."
+    title: "选项",
+    description: "在配置文件策略范围内设置有效期、算法和密钥用途。"
   },
   extensions: {
-    title: "Custom extensions",
-    description: "These are copied from the current certificate. Change only what should differ."
+    title: "自定义扩展",
+    description: "以下内容已从当前证书复制。仅修改需要变更的部分。"
   }
 };
 
 const REPLAYED_COPY: Partial<Record<StepKey, Partial<StepCopy>>> = {
   subject: {
-    description: "These are copied from the original request. Change only what should differ."
+    description: "以下内容已从原始请求复制。仅修改需要变更的部分。"
   },
   extensions: {
-    description: "These are copied from the original request. Change only what should differ."
+    description: "以下内容已从原始请求复制。仅修改需要变更的部分。"
   }
 };
 
 const EXTERNAL_TEMPLATE_COPY: Partial<Record<StepKey, Partial<StepCopy>>> = {
-  options: { description: "Choose the key algorithm for the renewed certificate." },
-  csr: { description: "Provide the CSR for this renewal." }
+  options: { description: "选择续期证书的密钥算法。" },
+  csr: { description: "请提供此次续期的 CSR。" }
 };
 
 const REISSUE_COPY: Partial<Record<StepKey, Partial<StepCopy>>> = {
-  setup: { description: "Choose the DigiCert order and the key pair." },
-  csr: { description: "Provide the CSR for this reissue." },
-  options: { description: "Set algorithms and key usages within the profile's policy." }
+  setup: { description: "选择 DigiCert 订单和密钥对。" },
+  csr: { description: "请提供此次重新签发的 CSR。" },
+  options: { description: "在配置文件的策略内设置算法和密钥用途。" }
 };
 
 const STEP_FIELDS: Record<StepKey, string[]> = {
@@ -510,29 +510,29 @@ const RenewWizard = ({
   });
 
   const removalWarning = removedNames.length > 0 && !nameRemovalError && (
-    <Alert tone="warn" title="DigiCert will revoke the current certificate">
-      {`This reissue removes ${removedNames.join(", ")}. Once the new certificate is issued, DigiCert revokes the current certificate and any earlier reissues and duplicates on this order within 72 hours.`}
+    <Alert tone="warn" title="DigiCert 将吊销当前证书">
+      {`此次重新签发将移除 ${removedNames.join(", ")}。新证书签发后，DigiCert 将在 72 小时内吊销当前证书以及此订单下此前的所有重新签发证书和副本。`}
     </Alert>
   );
 
   const keySourceOptions = [
     {
       value: CertificateRenewalKeySource.Reuse,
-      title: "Reuse the existing key pair",
+      title: "复用现有密钥对",
       description: cert.hasPrivateKey
-        ? "Keep the same private and public key."
-        : "Renew from the signing request Infisical holds for this key. Its names stay the same; only validity and extensions can change.",
+        ? "保留相同的私钥和公钥。"
+        : "基于 Infisical 为此密钥保存的签名请求进行续期。其名称保持不变，仅可更改有效期和扩展字段。",
       refusal: refusals.reuse
     },
     {
       value: CertificateRenewalKeySource.New,
-      title: "Generate a new key pair",
-      description: "Issue the certificate with a brand new key."
+      title: "生成新密钥对",
+      description: "使用全新密钥签发证书。"
     },
     {
       value: CertificateRenewalKeySource.Csr,
-      title: "Use a CSR",
-      description: "Provide a certificate signing request with its own key.",
+      title: "使用 CSR",
+      description: "请提供自带密钥的证书签名请求。",
       refusal: refusals.csr
     }
   ];
@@ -541,7 +541,7 @@ const RenewWizard = ({
     setup: (
       <Stack gap={24}>
         {isReissueAvailable && (
-          <Field label="DigiCert order" group>
+          <Field label="DigiCert 订单" group>
             <RadioGroup
               value={draft.reissue ? "reissue" : "new-order"}
               onValueChange={(choice) => {
@@ -555,18 +555,18 @@ const RenewWizard = ({
             >
               <RadioGroupCard
                 value="new-order"
-                title="Place a new order"
-                description="Issues the certificate on a new DigiCert order."
+                title="下新订单"
+                description="在新的 DigiCert 订单上签发该证书。"
               />
               <RadioGroupCard
                 value="reissue"
-                title="Reissue the existing order"
-                description="Issues the certificate on the same DigiCert order, so it can't outlast the order. For longer coverage, place a new order. Removing or changing a name revokes the current certificate and any earlier copies on the order within 72 hours."
+                title="重新签发当前订单"
+                description="在同一个 DigiCert 订单上签发证书，因此其有效期不能超过该订单。如需更长有效期，请下新订单。移除或更改名称将在 72 小时内吊销当前证书及该订单上的所有早期副本。"
               />
             </RadioGroup>
           </Field>
         )}
-        <Field label="Key pair" group>
+        <Field label="密钥对" group>
           <RadioGroup
             value={draft.keySource}
             onValueChange={(next) => {
@@ -605,9 +605,9 @@ const RenewWizard = ({
     csr: (
       <Stack gap={16}>
         <Field
-          label="Certificate signing request"
+          label="证书签名请求"
           error={errors.csr ?? nameRemovalError}
-          description="The subject, key, and extensions are taken from this CSR."
+          description="主题、密钥和扩展字段均取自此 CSR。"
         >
           <Textarea
             mono
@@ -720,7 +720,7 @@ const RenewWizard = ({
         {!isExternalTemplate && (
           <>
             <UsageChecks
-              legend="Key usages"
+              legend="密钥用途"
               options={unionUsageOptions(
                 filteredKeyUsages,
                 KEY_USAGES_OPTIONS,
@@ -732,7 +732,7 @@ const RenewWizard = ({
               onChange={(keyUsages) => patch({ keyUsages })}
             />
             <UsageChecks
-              legend="Extended key usages"
+              legend="扩展密钥用途"
               options={unionUsageOptions(
                 filteredExtendedKeyUsages,
                 EXTENDED_KEY_USAGES_OPTIONS,
@@ -811,14 +811,13 @@ const RenewWizard = ({
       >
         <AlertDialogContent tone="danger" pending={isConfirmPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Reissue without ${removedNames.join(", ")}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要在不包含 ${removedNames.join(", ")} 的情况下重新签发吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Once the new certificate is issued, DigiCert revokes the current certificate and any
-              earlier reissues and duplicates on this order within 72 hours.
+              新证书签发后，DigiCert 将在 72 小时内吊销当前证书以及此订单下的任何早期重签和副本证书。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={isConfirmPending}
@@ -835,14 +834,14 @@ const RenewWizard = ({
                 }
               }}
             >
-              Reissue certificate
+              重新签发证书
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your renewal settings will be lost."
+        description="您的续期设置将会丢失。"
       />
     </>
   );
@@ -875,14 +874,14 @@ export const RenewCertificateSheet = ({
         variant="sheet"
         completeVariant="accent"
         size="lg"
-        title="Renew certificate"
+        title="续订证书"
         description={certificateName(cert)}
         open
         onOpenChange={(next) => !next && onClose()}
         steps={[
           {
-            title: "Renewal setup",
-            content: <Loader label="Loading renewal settings" />,
+            title: "续期设置",
+            content: <Loader label="正在加载续期设置" />,
             disabledReason: "Loading renewal settings"
           }
         ]}

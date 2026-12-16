@@ -22,7 +22,7 @@ import { TProjectIdentity, useUpdateProjectIdentity } from "@app/hooks/api";
 import { ProjectType } from "@app/hooks/api/projects/types";
 
 const schema = z.object({
-  name: z.string().min(1, "Required"),
+  name: z.string().min(1, "必填"),
   hasDeleteProtection: z.boolean(),
   metadata: z
     .object({
@@ -80,7 +80,7 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
       onClose();
 
       createNotification({
-        text: "Successfully updated machine identity",
+        text: "机器身份更新成功",
         type: "success"
       });
 
@@ -98,12 +98,12 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
         name="name"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <FieldContent>
               <Input
                 {...field}
                 autoFocus
-                placeholder="Machine 1"
+                placeholder="机器 1"
                 isError={Boolean(error)}
                 autoComplete="off"
                 name="project-identity-name"
@@ -125,16 +125,16 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
               onCheckedChange={onChange}
             />
             <FieldContent>
-              <Label htmlFor="delete-protection-enabled">Delete Protection</Label>
+              <Label htmlFor="delete-protection-enabled">删除保护</Label>
               <FieldDescription>
-                Prevents this identity from being deleted while enabled.
+                启用后，将禁止删除此身份。
               </FieldDescription>
             </FieldContent>
           </Field>
         )}
       />
       <div className="flex flex-col gap-2">
-        <Label>Metadata</Label>
+        <Label>元数据</Label>
         <div
           className={`flex max-h-[30vh] thin-scrollbar flex-col gap-3 overflow-y-auto rounded-md border border-border bg-container/50 p-4 ${
             metadataFormFields.fields.length === 0 ? "border-dashed" : ""
@@ -142,13 +142,13 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
         >
           {metadataFormFields.fields.length === 0 ? (
             <p className="text-center text-sm text-muted">
-              No metadata entries. Click below to add.
+              暂无元数据条目。点击下方添加。
             </p>
           ) : (
             metadataFormFields.fields.map(({ id: metadataFieldId }, i) => (
               <div key={metadataFieldId} className="flex items-start gap-2">
                 <Field className="flex-1">
-                  {i === 0 && <FieldLabel className="text-xs">Key</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">密钥</FieldLabel>}
                   <FieldContent>
                     <Controller
                       control={control}
@@ -163,7 +163,7 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
                   </FieldContent>
                 </Field>
                 <Field className="flex-1">
-                  {i === 0 && <FieldLabel className="text-xs">Value</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">值</FieldLabel>}
                   <FieldContent>
                     <Controller
                       control={control}
@@ -178,7 +178,7 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
                   </FieldContent>
                 </Field>
                 <IconButton
-                  aria-label="Remove metadata entry"
+                  aria-label="移除元数据条目"
                   variant="ghost"
                   size="sm"
                   type="button"
@@ -199,13 +199,13 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
             onClick={() => metadataFormFields.append({ key: "", value: "" })}
           >
             <PlusIcon className="mr-1 size-4" />
-            Add Entry
+            添加条目
           </Button>
         </div>
       </div>
       <div className="flex items-center justify-end gap-2">
         <Button type="button" variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -213,7 +213,7 @@ export const ProjectIdentityModal = ({ onClose, identity }: ContentProps) => {
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          Update
+          更新
         </Button>
       </div>
     </form>

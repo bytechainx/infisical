@@ -41,17 +41,17 @@ const Wire = ({
 export const SubstitutionExample = () => (
   <div className="flex flex-col gap-2">
     <p className="text-xs text-foreground">
-      Where should the placeholder be swapped for the real value?
+      应在何处将占位符替换为真实值？
     </p>
-    <Wire title="Agent sends" token={PLACEHOLDER} />
+    <Wire title="Agent 发送" token={PLACEHOLDER} />
     <p className="flex items-center gap-1.5 text-[11px] text-muted">
       <ArrowDownIcon className="size-3 shrink-0" />
-      Infisical substitutes in the parts you select
+      Infisical 会代入您选择的部分
     </p>
-    <Wire title="Service receives" token={REAL_VALUE} isResolved />
+    <Wire title="服务接收" token={REAL_VALUE} isResolved />
     <p className="text-[11px] text-muted">
-      This example needs <span className="text-foreground">URL Path</span> and{" "}
-      <span className="text-foreground">Headers</span>.
+      此示例需要 <span className="text-foreground">URL 路径</span> 和{" "}
+      <span className="text-foreground">请求头</span>.
     </p>
   </div>
 );

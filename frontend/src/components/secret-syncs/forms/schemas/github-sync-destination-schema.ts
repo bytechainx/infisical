@@ -18,7 +18,7 @@ export const GitHubSyncDestinationSchema = BaseSecretSyncSchema().merge(
         z.object({
           scope: z.literal(GitHubSyncScope.Organization),
           secretType: SecretTypeSchema,
-          org: z.string().min(1, "Organization name required"),
+          org: z.string().min(1, "组织名称为必填项"),
           visibility: z.nativeEnum(GitHubSyncVisibility),
           selectedRepositoryIds: z
             .number()
@@ -29,15 +29,15 @@ export const GitHubSyncDestinationSchema = BaseSecretSyncSchema().merge(
         z.object({
           scope: z.literal(GitHubSyncScope.Repository),
           secretType: SecretTypeSchema,
-          owner: z.string().min(1, "Repository owner name required"),
-          repo: z.string().min(1, "Repository name required")
+          owner: z.string().min(1, "仓库所有者名称为必填项"),
+          repo: z.string().min(1, "仓库名称为必填项")
         }),
         z.object({
           scope: z.literal(GitHubSyncScope.RepositoryEnvironment),
           secretType: SecretTypeSchema,
-          owner: z.string().min(1, "Repository owner name required"),
-          repo: z.string().min(1, "Repository name required"),
-          env: z.string().min(1, "Environment name required")
+          owner: z.string().min(1, "仓库所有者名称为必填项"),
+          repo: z.string().min(1, "仓库名称为必填项"),
+          env: z.string().min(1, "环境名称为必填项")
         })
       ])
       .superRefine((options, ctx) => {

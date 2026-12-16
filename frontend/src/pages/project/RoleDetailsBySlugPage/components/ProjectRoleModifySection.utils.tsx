@@ -746,7 +746,7 @@ export const projectRoleFormSchema = z.object({
     .string()
     .trim()
     .toLowerCase()
-    .refine((val) => val !== "custom", { message: "Cannot use custom as its a keyword" }),
+    .refine((val) => val !== "custom", { message: "不能使用 custom，因为它是关键字" }),
   permissions: z
     .object({
       [ProjectPermissionSub.Secrets]: SecretPolicyActionWithConditionsSchema.array().default([]),
@@ -2202,1589 +2202,1589 @@ export type TProjectPermissionObject = {
 
 export const PROJECT_PERMISSION_OBJECT: TProjectPermissionObject = {
   [ProjectPermissionSub.Secrets]: {
-    title: "Secrets",
-    description: "Manage secret values, metadata, and access within project environments",
+    title: "密钥",
+    description: "管理项目环境中的密钥值、元数据和访问权限",
     actions: [
       {
-        label: "Read (legacy)",
+        label: "读取（旧版）",
         description:
-          "This is a legacy action and will be removed in the future. Use Describe Secret and Read Value instead.",
+          "这是一个旧版操作，未来将被移除。请改用“描述密钥”和“读取值”。",
         value: ProjectPermissionSecretActions.DescribeAndReadValue
       },
       {
-        label: "Describe Secret",
+        label: "描述密钥",
         description:
-          "View secret metadata (name, tags, access insights, etc.) without revealing the actual secret value",
+          "查看密钥元数据（名称、标签、访问洞察等），但不显示实际密钥值",
         value: ProjectPermissionSecretActions.DescribeSecret
       },
       {
-        label: "Read Value",
-        description: "Access and view the actual secret value",
+        label: "读取值",
+        description: "访问并查看实际密钥值",
         value: ProjectPermissionSecretActions.ReadValue
       },
       {
-        label: "Modify",
-        description: "Edit existing secrets and their values",
+        label: "修改",
+        description: "编辑现有密钥及其值",
         value: ProjectPermissionSecretActions.Edit
       },
       {
-        label: "Remove",
-        description: "Delete secrets from the project",
+        label: "移除",
+        description: "从项目中删除密钥",
         value: ProjectPermissionSecretActions.Delete
       },
       {
-        label: "Create",
-        description: "Create new secrets in the project",
+        label: "创建",
+        description: "在项目中创建新密钥",
         value: ProjectPermissionSecretActions.Create
       }
     ]
   },
   [ProjectPermissionSub.SecretFolders]: {
-    title: "Secret Folders",
-    description: "Organize secrets into hierarchical folder structures",
+    title: "密钥文件夹",
+    description: "将密钥组织为分层文件夹结构",
     actions: [
-      { label: "Create", value: "create", description: "Create new folders to organize secrets" },
-      { label: "Modify", value: "edit", description: "Rename or modify folder properties" },
-      { label: "Remove", value: "delete", description: "Delete folders and their contents" }
+      { label: "创建", value: "create", description: "创建新文件夹以整理密钥" },
+      { label: "修改", value: "edit", description: "重命名或修改文件夹属性" },
+      { label: "移除", value: "delete", description: "删除文件夹及其内容" }
     ]
   },
   [ProjectPermissionSub.SecretImports]: {
-    title: "Secret Imports",
-    description: "Import and reference secrets from other environments or projects",
+    title: "密钥导入",
+    description: "从其他环境或项目导入并引用密钥",
     actions: [
-      { label: "Read", value: "read", description: "View imported secrets from other projects" },
-      { label: "Create", value: "create", description: "Set up new secret imports" },
-      { label: "Modify", value: "edit", description: "Change import configuration" },
-      { label: "Remove", value: "delete", description: "Remove secret imports" }
+      { label: "读取", value: "read", description: "查看从其他项目导入的密钥" },
+      { label: "创建", value: "create", description: "设置新的密钥导入" },
+      { label: "修改", value: "edit", description: "更改导入配置" },
+      { label: "移除", value: "delete", description: "移除密钥导入" }
     ]
   },
   [ProjectPermissionSub.DynamicSecrets]: {
-    title: "Dynamic Secrets",
-    description: "Configure auto-rotating credentials for databases and services",
+    title: "动态密钥",
+    description: "为数据库和服务配置自动轮换凭据",
     actions: [
       {
-        label: "Read Root Credentials",
+        label: "读取根凭据",
         value: ProjectPermissionDynamicSecretActions.ReadRootCredential,
-        description: "View the root credentials used for dynamic secret generation"
+        description: "查看用于生成动态密钥的根凭据"
       },
       {
-        label: "Create Root Credentials",
+        label: "创建根凭据",
         value: ProjectPermissionDynamicSecretActions.CreateRootCredential,
-        description: "Configure new root credentials for dynamic secrets"
+        description: "为动态密钥配置新的根凭据"
       },
       {
-        label: "Modify Root Credentials",
+        label: "修改根凭据",
         value: ProjectPermissionDynamicSecretActions.EditRootCredential,
-        description: "Update existing root credentials configuration"
+        description: "更新现有根凭据配置"
       },
       {
-        label: "Remove Root Credentials",
+        label: "移除根凭据",
         value: ProjectPermissionDynamicSecretActions.DeleteRootCredential,
-        description: "Delete root credentials configuration"
+        description: "删除根凭据配置"
       },
       {
-        label: "Manage Leases",
+        label: "管理租约",
         value: ProjectPermissionDynamicSecretActions.Lease,
-        description: "Create and revoke dynamic secret leases"
+        description: "创建并吊销动态密钥租约"
       }
     ]
   },
   [ProjectPermissionSub.Cmek]: {
     title: "KMS",
-    description: "Manage encryption keys and cryptographic operations",
+    description: "管理加密密钥和加密操作",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionCmekActions.Read,
-        description: "View KMS keys and their metadata"
+        description: "查看 KMS 密钥及其元数据"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionCmekActions.Create,
-        description: "Create new KMS encryption keys"
+        description: "创建新的 KMS 加密密钥"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionCmekActions.Edit,
-        description: "Update KMS key configuration"
+        description: "更新 KMS 密钥配置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionCmekActions.Delete,
-        description: "Delete KMS keys"
+        description: "删除 KMS 密钥"
       },
       {
-        label: "Encrypt",
+        label: "加密",
         value: ProjectPermissionCmekActions.Encrypt,
-        description: "Use KMS keys to encrypt data"
+        description: "使用 KMS 密钥加密数据"
       },
       {
-        label: "Decrypt",
+        label: "解密",
         value: ProjectPermissionCmekActions.Decrypt,
-        description: "Use KMS keys to decrypt data"
+        description: "使用 KMS 密钥解密数据"
       },
       {
-        label: "Sign",
+        label: "签名",
         value: ProjectPermissionCmekActions.Sign,
-        description: "Create cryptographic signatures using KMS keys"
+        description: "使用 KMS 密钥创建加密签名"
       },
       {
-        label: "Verify",
+        label: "验证",
         value: ProjectPermissionCmekActions.Verify,
-        description: "Verify signatures using KMS keys"
+        description: "使用 KMS 密钥验证签名"
       },
       {
-        label: "Generate MAC",
+        label: "生成 MAC",
         value: ProjectPermissionCmekActions.GenerateMac,
-        description: "Generate MACs using KMS keys"
+        description: "使用 KMS 密钥生成 MAC"
       },
       {
-        label: "Verify MAC",
+        label: "验证 MAC",
         value: ProjectPermissionCmekActions.VerifyMac,
-        description: "Verify MACs using KMS keys"
+        description: "使用 KMS 密钥验证 MAC"
       },
       {
-        label: "Rotate",
+        label: "轮换",
         value: ProjectPermissionCmekActions.Rotate,
-        description: "Rotate KMS key material"
+        description: "轮换 KMS 密钥材料"
       },
       {
-        label: "Export Private Key",
+        label: "导出私钥",
         value: ProjectPermissionCmekActions.ExportPrivateKey,
-        description: "Export the private key from KMS (sensitive operation)"
+        description: "从 KMS 导出私钥（敏感操作）"
       },
       {
-        label: "Publish Public Key",
+        label: "发布公钥",
         value: ProjectPermissionCmekActions.PublishPublicKey,
-        description: "Publish a sign-verify key's public key at an unauthenticated JWKS URL"
+        description: "在无需认证的 JWKS URL 上发布签名验证密钥的公钥"
       }
     ]
   },
   [ProjectPermissionSub.Kms]: {
-    title: "Project KMS Configuration",
-    description: "Configure key management system settings for the project",
+    title: "项目 KMS 配置",
+    description: "为项目配置密钥管理系统设置",
     actions: [
       {
-        label: "Modify",
+        label: "修改",
         value: "edit",
-        description: "Change KMS configuration settings for the project"
+        description: "更改项目的 KMS 配置设置"
       }
     ]
   },
   [ProjectPermissionSub.Integrations]: {
-    title: "Native Integrations",
-    description: "Connect secrets to third-party services and platforms",
+    title: "原生集成",
+    description: "将密钥连接到第三方服务和平台",
     actions: [
-      { label: "Read", value: "read", description: "View configured integrations" },
+      { label: "读取", value: "read", description: "查看已配置的集成" },
       {
-        label: "Create",
+        label: "创建",
         value: "create",
-        description: "Set up new integrations with external services"
+        description: "设置与外部服务的新集成"
       },
-      { label: "Modify", value: "edit", description: "Update integration configuration" },
-      { label: "Remove", value: "delete", description: "Delete integrations" }
+      { label: "修改", value: "edit", description: "更新集成配置" },
+      { label: "移除", value: "delete", description: "删除集成" }
     ]
   },
   [ProjectPermissionSub.Project]: {
-    title: "Project",
-    description: "Manage project settings, details, and lifecycle",
+    title: "项目",
+    description: "管理项目设置、详细信息和生命周期",
     actions: [
       {
-        label: "Update project details",
+        label: "更新项目详情",
         value: "edit",
-        description: "Modify project name, description, and settings"
+        description: "修改项目名称、描述和设置"
       },
       {
-        label: "Delete project",
+        label: "删除项目",
         value: "delete",
-        description: "Permanently delete the entire project"
+        description: "永久删除整个项目"
       }
     ]
   },
   [ProjectPermissionSub.Role]: {
-    title: "Roles",
-    description: "Define and configure custom permission roles",
+    title: "角色",
+    description: "定义并配置自定义权限角色",
     actions: [
-      { label: "Read", value: "read", description: "View roles and their permissions" },
-      { label: "Create", value: "create", description: "Create new custom roles" },
-      { label: "Modify", value: "edit", description: "Update role permissions and policies" },
-      { label: "Remove", value: "delete", description: "Delete custom roles" }
+      { label: "读取", value: "read", description: "查看角色及其权限" },
+      { label: "创建", value: "create", description: "创建新的自定义角色" },
+      { label: "修改", value: "edit", description: "更新角色权限和策略" },
+      { label: "移除", value: "delete", description: "删除自定义角色" }
     ]
   },
   [ProjectPermissionSub.Member]: {
-    title: "User Management",
-    description: "Manage project member access and role assignments",
+    title: "用户管理",
+    description: "管理项目成员的访问权限和角色分配",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionMemberActions.Read,
-        description: "View project members and their roles"
+        description: "查看项目成员及其角色"
       },
       {
-        label: "Add",
+        label: "添加",
         value: ProjectPermissionMemberActions.Create,
-        description: "Invite new users to the project"
+        description: "邀请新用户加入项目"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionMemberActions.Edit,
-        description: "Change user roles and permissions"
+        description: "更改用户角色和权限"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionMemberActions.Delete,
-        description: "Remove users from the project"
+        description: "从项目中移除用户"
       },
       {
-        label: "Grant Privileges (Legacy)",
+        label: "授予权限（旧版）",
         value: ProjectPermissionMemberActions.GrantPrivileges,
         description:
-          "Legacy action that combines role assignment and additional privileges granting without any conditions. Use Assign Roles and Assign Additional Privileges instead."
+          "旧版操作，会无条件合并角色分配与额外权限授予。请改用“分配角色”和“分配额外权限”。"
       },
       {
-        label: "Assign Roles",
+        label: "分配角色",
         value: ProjectPermissionMemberActions.AssignRole,
-        description: "Assign or update roles for project members"
+        description: "为项目成员分配或更新角色"
       },
       {
-        label: "Assign Additional Privileges",
+        label: "分配额外权限",
         value: ProjectPermissionMemberActions.AssignAdditionalPrivileges,
-        description: "Grant additional privileges to project members"
+        description: "向项目成员授予额外特权"
       },
       {
-        label: "Assume Privileges",
+        label: "临时提权",
         value: ProjectPermissionMemberActions.AssumePrivileges,
-        description: "Temporarily assume another user's privileges"
+        description: "临时获取其他用户的权限"
       }
     ]
   },
   [ProjectPermissionSub.Identity]: {
-    title: "Machine Identity Management",
-    description: "Manage machine identities and their access to secrets",
+    title: "机器身份管理",
+    description: "管理机器身份及其对密钥的访问权限",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionIdentityActions.Read,
-        description: "View machine identities and their configuration"
+        description: "查看机器身份及其配置"
       },
       {
-        label: "Add",
+        label: "添加",
         value: ProjectPermissionIdentityActions.Create,
-        description: "Create new machine identities for automation"
+        description: "创建用于自动化的新机器身份"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionIdentityActions.Edit,
-        description: "Update machine identity settings"
+        description: "更新机器身份设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionIdentityActions.Delete,
-        description: "Delete machine identities"
+        description: "删除机器身份"
       },
       {
-        label: "Grant Privileges (Legacy)",
+        label: "授予权限（旧版）",
         value: ProjectPermissionIdentityActions.GrantPrivileges,
         description:
-          "Legacy action that combines role assignment and additional privileges granting without any conditions. Use Assign Roles and Assign Additional Privileges instead."
+          "旧版操作，会无条件合并角色分配与额外权限授予。请改用“分配角色”和“分配额外权限”。"
       },
       {
-        label: "Assign Roles",
+        label: "分配角色",
         value: ProjectPermissionIdentityActions.AssignRole,
-        description: "Assign or update roles for machine identities"
+        description: "为机器身份分配或更新角色"
       },
       {
-        label: "Assign Additional Privileges",
+        label: "分配额外权限",
         value: ProjectPermissionIdentityActions.AssignAdditionalPrivileges,
-        description: "Grant additional privileges to machine identities"
+        description: "向机器身份授予额外特权"
       },
       {
-        label: "Assume Privileges",
+        label: "临时提权",
         value: ProjectPermissionIdentityActions.AssumePrivileges,
-        description: "Temporarily assume another identity's privileges"
+        description: "临时获取其他身份的权限"
       },
       {
-        label: "Revoke Auth",
+        label: "吊销认证",
         value: ProjectPermissionIdentityActions.RevokeAuth,
-        description: "Revoke authentication for a machine identity"
+        description: "撤销机器身份的认证"
       },
       {
-        label: "Configure Auth Methods",
+        label: "配置身份验证方式",
         value: ProjectPermissionIdentityActions.EditAuth,
-        description: "Add or update authentication methods for a machine identity"
+        description: "为机器身份添加或更新身份验证方式"
       },
       {
-        label: "Create Token",
+        label: "创建令牌",
         value: ProjectPermissionIdentityActions.CreateToken,
-        description: "Generate access tokens for machine identities"
+        description: "为机器身份生成访问令牌"
       },
       {
-        label: "Get Token",
+        label: "获取令牌",
         value: ProjectPermissionIdentityActions.GetToken,
-        description: "View existing access tokens"
+        description: "查看现有访问令牌"
       },
       {
-        label: "Delete Token",
+        label: "删除令牌",
         value: ProjectPermissionIdentityActions.DeleteToken,
-        description: "Revoke access tokens"
+        description: "撤销访问令牌"
       }
     ]
   },
   [ProjectPermissionSub.Groups]: {
-    title: "Group Management",
-    description: "Organize users into groups for bulk permission management",
+    title: "用户组管理",
+    description: "将用户组织到用户组中以便批量管理权限",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionGroupActions.Read,
-        description: "View groups and their members"
+        description: "查看用户组及其成员"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionGroupActions.Create,
-        description: "Create new user groups"
+        description: "创建新用户组"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionGroupActions.Edit,
-        description: "Update group membership and settings"
+        description: "更新用户组成员关系与设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionGroupActions.Delete,
-        description: "Delete groups"
+        description: "删除用户组"
       },
       {
-        label: "Grant Privileges (legacy)",
+        label: "授予权限（旧版）",
         value: ProjectPermissionGroupActions.GrantPrivileges,
-        description: "Legacy action. Use Assign Roles instead."
+        description: "旧版操作，请改用“分配角色”。"
       },
       {
-        label: "Assign Roles",
+        label: "分配角色",
         value: ProjectPermissionGroupActions.AssignRole,
-        description: "Assign project roles to groups"
+        description: "为用户组分配项目角色"
       }
     ]
   },
   [ProjectPermissionSub.Webhooks]: {
     title: "Webhooks",
-    description: "Configure automated notifications for secret events",
+    description: "为密钥事件配置自动通知",
     actions: [
-      { label: "Read", value: "read", description: "View configured webhooks" },
+      { label: "读取", value: "read", description: "查看已配置的 Webhook" },
       {
-        label: "Create",
+        label: "创建",
         value: "create",
-        description: "Set up new webhooks for event notifications"
+        description: "设置用于事件通知的新 Webhook"
       },
-      { label: "Modify", value: "edit", description: "Update webhook configuration and triggers" },
-      { label: "Remove", value: "delete", description: "Delete webhooks" }
+      { label: "修改", value: "edit", description: "更新 Webhook 配置和触发器" },
+      { label: "移除", value: "delete", description: "删除 Webhook" }
     ]
   },
   [ProjectPermissionSub.ServiceTokens]: {
-    title: "Service Tokens",
-    description: "Create and manage tokens for programmatic access",
+    title: "服务令牌",
+    description: "创建并管理用于编程访问的令牌",
     actions: [
-      { label: "Read", value: "read", description: "View service tokens" },
+      { label: "读取", value: "read", description: "查看服务令牌" },
       {
-        label: "Create",
+        label: "创建",
         value: "create",
-        description: "Generate new service tokens for API access"
+        description: "生成用于 API 访问的新服务令牌"
       },
-      { label: "Modify", value: "edit", description: "Update service token configuration" },
-      { label: "Remove", value: "delete", description: "Revoke service tokens" }
+      { label: "修改", value: "edit", description: "更新服务令牌配置" },
+      { label: "移除", value: "delete", description: "吊销服务令牌" }
     ]
   },
   [ProjectPermissionSub.HoneyTokens]: {
-    title: "Honey Tokens",
-    description: "Create and manage honey tokens and triggered events",
+    title: "蜜罐令牌",
+    description: "创建和管理蜜罐令牌及触发的事件",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionHoneyTokenActions.Read,
-        description: "View honey tokens and events"
+        description: "查看蜜罐令牌和事件"
       },
       {
-        label: "Read Credentials",
+        label: "读取凭据",
         value: ProjectPermissionHoneyTokenActions.ReadCredentials,
-        description: "Reveal honey token credentials"
+        description: "显示蜜罐令牌凭据"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionHoneyTokenActions.Create,
-        description: "Create honey tokens"
+        description: "创建蜜罐令牌"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionHoneyTokenActions.Edit,
-        description: "Update honey token metadata and mappings"
+        description: "更新蜜罐令牌元数据和映射"
       },
       {
-        label: "Reset",
+        label: "重置",
         value: ProjectPermissionHoneyTokenActions.Reset,
-        description: "Reset triggered honey tokens"
+        description: "重置已触发的蜜罐令牌"
       },
       {
-        label: "Revoke",
+        label: "撤销",
         value: ProjectPermissionHoneyTokenActions.Revoke,
-        description: "Revoke honey tokens and credentials"
+        description: "吊销蜜罐令牌和凭据"
       }
     ]
   },
   [ProjectPermissionSub.AgentVaultAccessBundles]: {
-    title: "Access Bundles",
-    description: "Manage what an agent can reach and who can reach it",
+    title: "访问包",
+    description: "管理代理可访问的目标以及谁可以访问它",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAgentVaultAccessBundleActions.Read,
-        description: "View access bundles and their connections"
+        description: "查看访问包及其连接"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAgentVaultAccessBundleActions.Create,
-        description: "Create access bundles and add connections"
+        description: "创建访问包并添加连接"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionAgentVaultAccessBundleActions.Edit,
-        description: "Update access bundles and their credentials"
+        description: "更新访问包及其凭据"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionAgentVaultAccessBundleActions.Delete,
-        description: "Delete access bundles"
+        description: "删除访问包"
       },
       {
-        label: "Manage Members",
+        label: "管理成员",
         value: ProjectPermissionAgentVaultAccessBundleActions.ManageMembers,
-        description: "Grant and revoke access to a bundle"
+        description: "授予和撤销对捆绑包的访问权限"
       }
     ]
   },
   [ProjectPermissionSub.AgentVaultSessions]: {
-    title: "Sessions",
-    description: "Mint and revoke the tokens agents run with",
+    title: "会话",
+    description: "签发并吊销代理运行所使用的令牌",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAgentVaultSessionActions.Read,
-        description: "View your own sessions"
+        description: "查看您自己的会话"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAgentVaultSessionActions.Create,
-        description: "Mint a session over access bundles you can reach"
+        description: "为您可访问的访问包签发会话"
       },
       {
-        label: "Edit",
+        label: "编辑",
         value: ProjectPermissionAgentVaultSessionActions.Edit,
-        description: "Change the label of your own sessions"
+        description: "更改您自己会话的标签"
       },
       {
-        label: "Revoke",
+        label: "撤销",
         value: ProjectPermissionAgentVaultSessionActions.Revoke,
-        description: "Revoke your own sessions"
+        description: "撤销您自己的会话"
       },
       {
-        label: "Read Any",
+        label: "读取任意",
         value: ProjectPermissionAgentVaultSessionActions.ReadAny,
-        description: "View everyone's sessions and their session logs"
+        description: "查看所有人的会话及其会话日志"
       },
       {
-        label: "Edit Any",
+        label: "编辑任意",
         value: ProjectPermissionAgentVaultSessionActions.EditAny,
-        description: "Change the label of anyone's session"
+        description: "更改任何人的会话标签"
       },
       {
-        label: "Revoke Any",
+        label: "撤销任意",
         value: ProjectPermissionAgentVaultSessionActions.RevokeAny,
-        description: "Revoke anyone's session"
+        description: "撤销任意用户的会话"
       },
       {
-        label: "Create With Inline Services",
+        label: "使用内联服务创建",
         value: ProjectPermissionAgentVaultSessionActions.CreateWithInlineServices,
-        description: "Send services that last only as long as the session"
+        description: "发送仅在会话期间有效的服务"
       },
       {
-        label: "Create With Inline Skills",
+        label: "使用内联技能创建",
         value: ProjectPermissionAgentVaultSessionActions.CreateWithInlineSkills,
-        description: "Send skills that last only as long as the session"
+        description: "发送仅在会话期间有效的技能"
       }
     ]
   },
   [ProjectPermissionSub.AgentVaultProxies]: {
-    title: "Proxies",
-    description: "Manage the egress proxies that attach credentials",
+    title: "代理",
+    description: "管理附加凭据的出口代理",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAgentVaultProxyActions.Read,
-        description: "View proxies, their health and certificate authority fingerprints"
+        description: "查看代理、其健康状况及证书颁发机构指纹"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAgentVaultProxyActions.Create,
-        description: "Register a proxy and issue its enrollment token"
+        description: "注册代理并签发其注册令牌"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionAgentVaultProxyActions.Edit,
-        description: "Update proxy settings"
+        description: "更新代理设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionAgentVaultProxyActions.Delete,
-        description: "Delete proxies"
+        description: "删除代理"
       },
       {
-        label: "Issue token",
+        label: "签发令牌",
         value: ProjectPermissionAgentVaultProxyActions.IssueToken,
-        description: "Issue a replacement enrollment token for a proxy"
+        description: "为代理签发替换注册令牌"
       },
       {
-        label: "Revoke",
+        label: "撤销",
         value: ProjectPermissionAgentVaultProxyActions.Revoke,
-        description: "Revoke a proxy's access token"
+        description: "撤销代理的访问令牌"
       }
     ]
   },
   [ProjectPermissionSub.AgentVaultSkills]: {
-    title: "Skills",
-    description: "Manage the skills access bundles deliver to agents",
+    title: "技能",
+    description: "管理访问包向 Agent 交付的技能",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAgentVaultSkillActions.Read,
-        description: "View skills, their versions and files"
+        description: "查看技能、其版本与文件"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAgentVaultSkillActions.Create,
-        description: "Add skills"
+        description: "添加技能"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionAgentVaultSkillActions.Edit,
-        description: "Publish and restore skill versions"
+        description: "发布和恢复技能版本"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionAgentVaultSkillActions.Delete,
-        description: "Delete skills"
+        description: "删除技能"
       }
     ]
   },
   [ProjectPermissionSub.AgentVaultVariables]: {
-    title: "Variables",
-    description: "Manage the global variables services can use",
+    title: "变量",
+    description: "管理服务可以使用的全局变量",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAgentVaultVariableActions.Read,
-        description: "View global variables and the services that use them"
+        description: "查看全局变量及使用它们的服务"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAgentVaultVariableActions.Create,
-        description: "Add global variables"
+        description: "添加全局变量"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionAgentVaultVariableActions.Edit,
-        description: "Change a global variable's key or value"
+        description: "更改全局变量的键或值"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionAgentVaultVariableActions.Delete,
-        description: "Delete global variables"
+        description: "删除全局变量"
       },
       {
-        label: "Read Value",
+        label: "读取值",
         value: ProjectPermissionAgentVaultVariableActions.ReadValue,
-        description: "Reveal a global variable's value"
+        description: "显示全局变量的值"
       }
     ]
   },
   [ProjectPermissionSub.IacRuns]: {
-    title: "Runs",
-    description: "Plan and apply infrastructure changes",
+    title: "运行",
+    description: "规划并应用基础设施变更",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionIacRunActions.Read,
-        description: "View runs, their plans and logs"
+        description: "查看运行记录、执行计划与日志"
       },
       {
-        label: "Plan",
+        label: "方案",
         value: ProjectPermissionIacRunActions.Plan,
-        description: "Start runs and speculative plans"
+        description: "启动运行和推测计划"
       },
       {
-        label: "Apply",
+        label: "应用",
         value: ProjectPermissionIacRunActions.Apply,
-        description: "Confirm a plan so it is applied, and discard one"
+        description: "确认应用计划或丢弃计划"
       },
       {
-        label: "Cancel",
+        label: "取消",
         value: ProjectPermissionIacRunActions.Cancel,
-        description: "Cancel a run in progress"
+        description: "取消正在进行的运行"
       }
     ]
   },
   [ProjectPermissionSub.IacVariables]: {
-    title: "Variables",
-    description: "Manage the variables passed to runs",
+    title: "变量",
+    description: "管理传递给运行任务的变量",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionIacVariableActions.Read,
-        description: "View variables (sensitive values are never returned)"
+        description: "查看变量（绝不返回敏感值）"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionIacVariableActions.Create,
-        description: "Add Terraform variables"
+        description: "添加 Terraform 变量"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionIacVariableActions.Edit,
-        description: "Change a Terraform variable's key, value or settings"
+        description: "更改 Terraform 变量的键、值或设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionIacVariableActions.Delete,
-        description: "Delete Terraform variables"
+        description: "删除 Terraform 变量"
       },
       {
-        label: "Manage environment variables",
+        label: "管理环境变量",
         value: ProjectPermissionIacVariableActions.ManageEnvironment,
         description:
-          "Add, change and delete environment variables. These can change what a run executes, so this also lets a member read sensitive variables and the raw state"
+          "添加、修改和删除环境变量。由于这些变量会影响运行的执行内容，此权限还允许成员读取敏感变量和原始状态。"
       }
     ]
   },
   [ProjectPermissionSub.IacState]: {
-    title: "State",
-    description: "View and protect the project's state",
+    title: "状态",
+    description: "查看并保护项目状态",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionIacStateActions.Read,
-        description: "View resources, outputs and state versions"
+        description: "查看资源、输出及状态版本"
       },
       {
-        label: "Read raw state",
+        label: "读取原始状态",
         value: ProjectPermissionIacStateActions.ReadRaw,
-        description: "Download the raw state file, which can hold secrets"
+        description: "下载原始状态文件，其中可能包含密钥"
       },
       {
-        label: "Lock",
+        label: "锁定",
         value: ProjectPermissionIacStateActions.Lock,
-        description: "Lock the project and release your own lock"
+        description: "锁定项目并释放您自己的锁"
       },
       {
-        label: "Force unlock",
+        label: "强制解锁",
         value: ProjectPermissionIacStateActions.ForceUnlock,
-        description: "Release a lock held by a run or another member, ending that run"
+        description: "释放由某次运行或其他成员持有的锁，从而终止该次运行"
       },
       {
-        label: "Import state",
+        label: "导入状态",
         value: ProjectPermissionIacStateActions.Import,
-        description: "Replace the current state with an uploaded state file"
+        description: "使用上传的状态文件替换当前状态"
       }
     ]
   },
   [ProjectPermissionSub.IacSettings]: {
-    title: "Infrastructure settings",
-    description: "Manage the engine, executor and repository",
+    title: "基础设施设置",
+    description: "管理引擎、执行器和仓库",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionIacSettingsActions.Read,
-        description: "View the engine, executor and repository settings"
+        description: "查看引擎、执行器与仓库设置"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionIacSettingsActions.Edit,
-        description: "Change the engine, executor, auto-apply and repository settings"
+        description: "更改引擎、执行器、自动应用和仓库设置"
       }
     ]
   },
   [ProjectPermissionSub.AgentVaultHooks]: {
-    title: "Hooks",
-    description: "Manage the hooks that check a service's requests before they are sent",
+    title: "钩子",
+    description: "管理在服务发送请求前对其进行检查的 Hook",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAgentVaultHookActions.Read,
-        description: "View hooks and use them on services"
+        description: "查看 Hook 并在服务上使用"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAgentVaultHookActions.Create,
-        description: "Add hooks"
+        description: "添加钩子"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionAgentVaultHookActions.Edit,
-        description: "Change a hook's name, description, URL or secret"
+        description: "更改 Hook 的名称、描述、URL 或密钥"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionAgentVaultHookActions.Delete,
-        description: "Delete hooks"
+        description: "删除钩子"
       }
     ]
   },
   [ProjectPermissionSub.ProxiedServices]: {
-    title: "Proxied Services",
-    description: "Manage proxied services and route agent traffic through them",
+    title: "代理服务",
+    description: "管理代理服务并通过其路由 Agent 流量",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionProxiedServiceActions.Read,
-        description: "View proxied services"
+        description: "查看代理服务"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionProxiedServiceActions.Create,
-        description: "Create proxied services"
+        description: "创建代理服务"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionProxiedServiceActions.Edit,
-        description: "Update proxied service configuration"
+        description: "更新代理服务配置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionProxiedServiceActions.Delete,
-        description: "Delete proxied services"
+        description: "删除代理服务"
       },
       {
-        label: "Proxy",
+        label: "代理",
         value: ProjectPermissionProxiedServiceActions.Proxy,
-        description: "Route traffic through proxied services (for agent identities)"
+        description: "通过代理服务路由流量（适用于代理身份）"
       },
       {
-        label: "Report Usage",
+        label: "报告用量",
         value: ProjectPermissionProxiedServiceActions.ReportUsage,
-        description: "Record last-used timestamps for proxied services (for the agent proxy)"
+        description: "记录被代理服务的最后使用时间戳（用于 Agent 代理）"
       }
     ]
   },
   [ProjectPermissionSub.Settings]: {
-    title: "Settings",
-    description: "Configure project-level settings and preferences",
+    title: "设置",
+    description: "配置项目级设置和偏好",
     actions: [
-      { label: "Read", value: "read", description: "View project settings" },
-      { label: "Modify", value: "edit", description: "Change project settings and configuration" }
+      { label: "读取", value: "read", description: "查看项目设置" },
+      { label: "修改", value: "edit", description: "更改项目设置和配置" }
     ]
   },
   [ProjectPermissionSub.SecretValidationRules]: {
-    title: "Secret Validation Rules",
-    description: "Define the constraints secrets and generated credentials must satisfy",
+    title: "密钥验证规则",
+    description: "定义密钥和生成的凭据必须满足的约束条件",
     actions: [
-      { label: "Read", value: "read", description: "View validation rules" },
-      { label: "Create", value: "create", description: "Add validation rules" },
-      { label: "Modify", value: "edit", description: "Change validation rules" },
-      { label: "Remove", value: "delete", description: "Delete validation rules" }
+      { label: "读取", value: "read", description: "查看校验规则" },
+      { label: "创建", value: "create", description: "添加校验规则" },
+      { label: "修改", value: "edit", description: "更改校验规则" },
+      { label: "移除", value: "delete", description: "删除校验规则" }
     ]
   },
   [ProjectPermissionSub.Environments]: {
-    title: "Environment Management",
-    description: "Create and manage project environments",
+    title: "环境管理",
+    description: "创建并管理项目环境",
     actions: [
-      { label: "Read", value: "read", description: "View environments (dev, staging, prod, etc.)" },
-      { label: "Create", value: "create", description: "Create new environments" },
-      { label: "Modify", value: "edit", description: "Update environment configuration" },
-      { label: "Remove", value: "delete", description: "Delete environments" }
+      { label: "读取", value: "read", description: "查看环境（dev、staging、prod 等）" },
+      { label: "创建", value: "create", description: "创建新环境" },
+      { label: "修改", value: "edit", description: "更新环境配置" },
+      { label: "移除", value: "delete", description: "删除环境" }
     ]
   },
   [ProjectPermissionSub.Commits]: {
-    title: "Commits",
-    description: "View and manage secret version history",
+    title: "提交记录",
+    description: "查看和管理密钥版本历史",
     actions: [
       {
-        label: "View",
+        label: "查看",
         value: ProjectPermissionCommitsActions.Read,
-        description: "View secret change history and commits"
+        description: "查看密钥变更历史和提交记录"
       },
       {
-        label: "Perform Rollback",
+        label: "执行回滚",
         value: ProjectPermissionCommitsActions.PerformRollback,
-        description: "Rollback secrets to a previous commit"
+        description: "将密钥回滚到先前的提交"
       }
     ]
   },
   [ProjectPermissionSub.Tags]: {
-    title: "Tags",
-    description: "Organize and categorize secrets with labels",
+    title: "标签",
+    description: "使用标签整理和分类密钥",
     actions: [
-      { label: "Read", value: "read", description: "View secret tags" },
-      { label: "Create", value: "create", description: "Create new tags for organizing secrets" },
-      { label: "Modify", value: "edit", description: "Update tag properties" },
-      { label: "Remove", value: "delete", description: "Delete tags" }
+      { label: "读取", value: "read", description: "查看密钥标签" },
+      { label: "创建", value: "create", description: "创建用于整理密钥的新标签" },
+      { label: "修改", value: "edit", description: "更新标签属性" },
+      { label: "移除", value: "delete", description: "删除标签" }
     ]
   },
   [ProjectPermissionSub.AuditLogs]: {
-    title: "Audit Logs",
-    description: "View project activity and audit trail, and choose which events are recorded",
+    title: "审计日志",
+    description: "查看项目活动和审计追踪，并选择要记录的事件",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAuditLogsActions.Read,
-        description: "View audit logs and security events"
+        description: "查看审计日志和安全事件"
       },
       {
-        label: "Edit",
+        label: "编辑",
         value: ProjectPermissionAuditLogsActions.Edit,
         description: isInfisicalCloud()
-          ? "Choose which audit log event classes the project records"
-          : "Choose which audit log event classes the project records and how long it keeps its audit logs"
+          ? "选择项目要记录的审计日志事件类别"
+          : "选择项目要记录的审计日志事件类别以及审计日志的保留时长"
       }
     ]
   },
   [ProjectPermissionSub.Insights]: {
-    title: "Insights",
-    description: "View project analytics and insights dashboards, and generate reports",
+    title: "洞察",
+    description: "查看项目分析与洞察仪表盘，并生成报告",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionInsightsActions.Read,
         description:
-          "View secret access volume, locations, auth methods, calendar insights, and reports"
+          "查看密钥访问量、位置、认证方式、日历洞察和报告"
       },
       {
-        label: "Generate Report",
+        label: "生成报告",
         value: ProjectPermissionInsightsActions.GenerateReport,
-        description: "Generate new reports"
+        description: "生成新报告"
       },
       {
-        label: "Delete Report",
+        label: "删除报告",
         value: ProjectPermissionInsightsActions.DeleteReport,
-        description: "Delete reports"
+        description: "删除报告"
       }
     ]
   },
   [ProjectPermissionSub.IpAllowList]: {
-    title: "IP Allowlist",
-    description: "Restrict project access by IP address",
+    title: "IP 允许列表",
+    description: "按 IP 地址限制项目访问",
     actions: [
-      { label: "Read", value: "read", description: "View IP allowlist configuration" },
-      { label: "Create", value: "create", description: "Add IP addresses to the allowlist" },
-      { label: "Modify", value: "edit", description: "Update IP allowlist entries" },
-      { label: "Remove", value: "delete", description: "Remove IP addresses from the allowlist" }
+      { label: "读取", value: "read", description: "查看 IP 允许列表配置" },
+      { label: "创建", value: "create", description: "将 IP 地址添加到允许列表" },
+      { label: "修改", value: "edit", description: "更新 IP 允许列表条目" },
+      { label: "移除", value: "delete", description: "从允许列表中移除 IP 地址" }
     ]
   },
   [ProjectPermissionSub.CertificateAuthorities]: {
-    title: "Certificate Authorities",
-    description: "Manage PKI root and intermediate certificate authorities",
+    title: "证书颁发机构",
+    description: "管理 PKI 根证书颁发机构和中间证书颁发机构",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionCertificateAuthorityActions.Read,
-        description: "View certificate authorities and their configuration"
+        description: "查看证书颁发机构及其配置"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionCertificateAuthorityActions.Create,
-        description: "Create new certificate authorities"
+        description: "创建新的证书颁发机构"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionCertificateAuthorityActions.Edit,
-        description: "Update certificate authority settings"
+        description: "更新证书颁发机构设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionCertificateAuthorityActions.Delete,
-        description: "Delete certificate authorities"
+        description: "删除证书颁发机构"
       },
       {
-        label: "Issue CA Certificate",
+        label: "签发 CA 证书",
         value: ProjectPermissionCertificateAuthorityActions.IssueCACertificate,
-        description: "Issue certificates from a certificate authority"
+        description: "从证书颁发机构签发证书"
       },
       {
-        label: "Sign Intermediate",
+        label: "签发中间 CA",
         value: ProjectPermissionCertificateAuthorityActions.SignIntermediate,
-        description: "Sign intermediate CA certificates"
+        description: "签发中间 CA 证书"
       }
     ]
   },
   [ProjectPermissionSub.Certificates]: {
-    title: "Certificates",
-    description: "Issue and manage X.509 certificates",
+    title: "证书",
+    description: "颁发和管理 X.509 证书",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionCertificateActions.Read,
-        description: "View certificates and their metadata"
+        description: "查看证书及其元数据"
       },
       {
-        label: "Read Private Key",
+        label: "读取私钥",
         value: ProjectPermissionCertificateActions.ReadPrivateKey,
-        description: "Access and view certificate private keys (sensitive operation)"
+        description: "访问并查看证书私钥（敏感操作）"
       },
       {
-        label: "Import",
+        label: "导入",
         value: ProjectPermissionCertificateActions.Import,
-        description: "Import existing certificates into the system"
+        description: "将现有证书导入系统"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionCertificateActions.Edit,
-        description: "Update certificate properties"
+        description: "更新证书属性"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionCertificateActions.Delete,
-        description: "Delete certificates"
+        description: "删除证书"
       }
     ]
   },
   [ProjectPermissionSub.CertificateTemplates]: {
-    title: "Certificate Templates",
-    description: "Define templates for certificate issuance",
+    title: "证书模板",
+    description: "定义证书签发模板",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionPkiTemplateActions.Read,
-        description: "View certificate templates and their configuration"
+        description: "查看证书模板及其配置"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionPkiTemplateActions.Create,
-        description: "Create new certificate templates"
+        description: "创建新的证书模板"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionPkiTemplateActions.Edit,
-        description: "Update certificate template settings"
+        description: "更新证书模板设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionPkiTemplateActions.Delete,
-        description: "Delete certificate templates"
+        description: "删除证书模板"
       },
       {
-        label: "List Certificates",
+        label: "列出证书",
         value: ProjectPermissionPkiTemplateActions.ListCerts,
-        description: "View certificates issued from a template"
+        description: "查看从模板签发的证书"
       }
     ]
   },
   [ProjectPermissionSub.CertificateProfiles]: {
-    title: "Certificate Profiles",
-    description: "Configure certificate profile settings",
+    title: "证书配置文件",
+    description: "配置证书配置文件设置",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionCertificateProfileActions.Read,
-        description: "View certificate profiles and their configuration"
+        description: "查看证书配置文件及其配置"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionCertificateProfileActions.Create,
-        description: "Create new certificate profiles"
+        description: "创建新的证书配置文件"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionCertificateProfileActions.Edit,
-        description: "Update certificate profile settings"
+        description: "更新证书配置文件设置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionCertificateProfileActions.Delete,
-        description: "Delete certificate profiles"
+        description: "删除证书配置文件"
       },
       {
-        label: "Request Certificates",
+        label: "请求证书",
         value: ProjectPermissionCertificateProfileActions.IssueCert,
-        description: "Request new certificates using a profile"
+        description: "使用配置文件请求新证书"
       }
     ]
   },
   [ProjectPermissionSub.CertificatePolicies]: {
-    title: "Certificate Policies",
-    description: "Define policies for certificate lifecycle management",
+    title: "证书策略",
+    description: "定义证书生命周期管理策略",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionCertificatePolicyActions.Read,
-        description: "View certificate policies and their rules"
+        description: "查看证书策略及其规则"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionCertificatePolicyActions.Create,
-        description: "Create new certificate policies"
+        description: "创建新的证书策略"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionCertificatePolicyActions.Edit,
-        description: "Update certificate policy rules"
+        description: "更新证书策略规则"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionCertificatePolicyActions.Delete,
-        description: "Delete certificate policies"
+        description: "删除证书策略"
       }
     ]
   },
   [ProjectPermissionSub.Application]: {
-    title: "Applications",
-    description: "Manage services and workloads that issue their own certificates",
+    title: "应用",
+    description: "管理自行签发证书的服务和工作负载",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionApplicationActions.Read,
         description:
-          "See all applications in Certificate Manager. An application's details stay hidden unless you are a member of it"
+          "查看证书管理器中的所有应用。除非您是该应用的成员，否则其详细信息将保持隐藏"
       },
       {
-        label: "List",
+        label: "列表",
         value: ProjectPermissionApplicationActions.List,
-        description: "List the applications in Certificate Manager"
+        description: "列出证书管理中的应用"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionApplicationActions.Create,
-        description: "Create new applications"
+        description: "创建新应用"
       }
     ]
   },
   [ProjectPermissionSub.PkiSubscribers]: {
-    title: "PKI Subscribers",
-    description: "Manage entities that receive certificates",
+    title: "PKI 订阅者",
+    description: "管理接收证书的实体",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionPkiSubscriberActions.Read,
-        description: "View PKI subscribers and their details"
+        description: "查看 PKI 订阅者及其详情"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionPkiSubscriberActions.Create,
-        description: "Register new PKI subscribers"
+        description: "注册新 PKI 订阅者"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionPkiSubscriberActions.Edit,
-        description: "Update subscriber configuration"
+        description: "更新订阅者配置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionPkiSubscriberActions.Delete,
-        description: "Remove PKI subscribers"
+        description: "移除 PKI 订阅者"
       },
       {
-        label: "List Certificates",
+        label: "列出证书",
         value: ProjectPermissionPkiSubscriberActions.ListCerts,
-        description: "View certificates associated with a subscriber"
+        description: "查看与订阅者关联的证书"
       }
     ]
   },
   [ProjectPermissionSub.PkiCollections]: {
-    title: "PKI Collections",
-    description: "Organize certificates into collections",
+    title: "PKI 集合",
+    description: "将证书整理到集合中",
     actions: [
-      { label: "Read", value: "read", description: "View PKI collections" },
-      { label: "Create", value: "create", description: "Create new certificate collections" },
-      { label: "Modify", value: "edit", description: "Update collection properties" },
-      { label: "Remove", value: "delete", description: "Delete PKI collections" }
+      { label: "读取", value: "read", description: "查看 PKI 集合" },
+      { label: "创建", value: "create", description: "创建新的证书集合" },
+      { label: "修改", value: "edit", description: "更新集合属性" },
+      { label: "移除", value: "delete", description: "删除 PKI 集合" }
     ]
   },
   [ProjectPermissionSub.PkiAlerts]: {
-    title: "PKI Alerts",
-    description: "Configure certificate expiration and renewal alerts",
+    title: "PKI 告警",
+    description: "配置证书过期与续期告警",
     actions: [
-      { label: "Read", value: "read", description: "View PKI alerts and notifications" },
-      { label: "Create", value: "create", description: "Set up new certificate expiration alerts" },
-      { label: "Modify", value: "edit", description: "Update alert configuration" },
-      { label: "Remove", value: "delete", description: "Delete PKI alerts" }
+      { label: "读取", value: "read", description: "查看 PKI 告警与通知" },
+      { label: "创建", value: "create", description: "配置新的证书过期告警" },
+      { label: "修改", value: "edit", description: "更新告警配置" },
+      { label: "移除", value: "delete", description: "删除 PKI 告警" }
     ]
   },
   [ProjectPermissionSub.CertificateInventoryViews]: {
-    title: "Inventory Views",
-    description: "Manage saved certificate inventory views and filters",
+    title: "清单视图",
+    description: "管理已保存的证书清单视图和筛选器",
     actions: [
-      { label: "Read", value: "read", description: "View saved inventory views" },
-      { label: "Create", value: "create", description: "Create new inventory views" },
-      { label: "Modify", value: "edit", description: "Update inventory views and toggle sharing" },
-      { label: "Remove", value: "delete", description: "Delete inventory views" }
+      { label: "读取", value: "read", description: "查看已保存的清单视图" },
+      { label: "创建", value: "create", description: "创建新的资产清单视图" },
+      { label: "修改", value: "edit", description: "更新清单视图并切换共享状态" },
+      { label: "移除", value: "delete", description: "删除资产清单视图" }
     ]
   },
   [ProjectPermissionSub.SecretApproval]: {
-    title: "Approval Policies",
-    description: "Define approval workflows for secret changes and access requests",
+    title: "审批策略",
+    description: "为密钥变更和访问请求定义审批工作流",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionActions.Read,
-        description: "View approval policies"
+        description: "查看审批策略"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionActions.Create,
-        description: "Create new approval policies"
+        description: "创建新的审批策略"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionActions.Edit,
-        description: "Update approval policy rules"
+        description: "更新审批策略规则"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionActions.Delete,
-        description: "Delete approval policies"
+        description: "删除审批策略"
       }
     ]
   },
   [ProjectPermissionSub.SecretRotation]: {
-    title: "Secret Rotation",
-    description: "Configure automatic secret rotation policies",
+    title: "密钥轮换",
+    description: "配置自动密钥轮换策略",
     actions: [
       {
-        label: "Read Config",
+        label: "读取配置",
         value: ProjectPermissionSecretRotationActions.Read,
-        description: "View secret rotation configurations"
+        description: "查看密钥轮换配置"
       },
       {
-        label: "Read Generated Credentials",
+        label: "读取生成的凭据",
         value: ProjectPermissionSecretRotationActions.ReadGeneratedCredentials,
-        description: "Access rotated credential values"
+        description: "访问轮换后的凭据值"
       },
       {
-        label: "Create Config",
+        label: "创建配置",
         value: ProjectPermissionSecretRotationActions.Create,
-        description: "Create new secret rotation configuration"
+        description: "创建新的密钥轮换配置"
       },
       {
-        label: "Modify Config",
+        label: "修改配置",
         value: ProjectPermissionSecretRotationActions.Edit,
-        description: "Update rotation configuration"
+        description: "更新轮换配置"
       },
       {
-        label: "Remove Config",
+        label: "移除配置",
         value: ProjectPermissionSecretRotationActions.Delete,
-        description: "Delete rotation configurations"
+        description: "删除轮换配置"
       },
       {
-        label: "Rotate Secrets",
+        label: "轮换密钥",
         value: ProjectPermissionSecretRotationActions.RotateSecrets,
-        description: "Manually trigger secret rotation"
+        description: "手动触发密钥轮换"
       }
     ]
   },
   [ProjectPermissionSub.SecretRollback]: {
-    title: "Secret Rollback",
-    description: "Restore secrets to previous versions",
+    title: "密钥回滚",
+    description: "将密钥恢复到以前的版本",
     actions: [
       {
-        label: "Perform rollback",
+        label: "执行回滚",
         value: "create",
-        description: "Rollback secrets to a previous version"
+        description: "将密钥回滚到先前的版本"
       },
-      { label: "View", value: "read", description: "View rollback history" }
+      { label: "查看", value: "read", description: "查看回滚历史" }
     ]
   },
   [ProjectPermissionSub.SecretSyncs]: {
-    title: "Secret Syncs",
-    description: "Sync secrets across environments and projects",
+    title: "密钥同步",
+    description: "跨环境和项目同步密钥",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionSecretSyncActions.Read,
-        description: "View secret sync configurations"
+        description: "查看密钥同步配置"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionSecretSyncActions.Create,
-        description: "Set up new secret syncs to external destinations"
+        description: "设置到外部目标的新密钥同步"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionSecretSyncActions.Edit,
-        description: "Update sync configuration"
+        description: "更新同步配置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionSecretSyncActions.Delete,
-        description: "Delete secret sync configurations"
+        description: "删除密钥同步配置"
       },
       {
-        label: "Trigger Syncs",
+        label: "触发同步",
         value: ProjectPermissionSecretSyncActions.SyncSecrets,
-        description: "Manually trigger secret synchronization"
+        description: "手动触发密钥同步"
       },
       {
-        label: "Import Secrets from Destination",
+        label: "从目标位置导入密钥",
         value: ProjectPermissionSecretSyncActions.ImportSecrets,
-        description: "Import secrets from the sync destination"
+        description: "从同步目标导入密钥"
       },
       {
-        label: "Remove Secrets from Destination",
+        label: "从目标位置移除密钥",
         value: ProjectPermissionSecretSyncActions.RemoveSecrets,
-        description: "Remove synced secrets from the destination"
+        description: "从目标中移除已同步的密钥"
       }
     ]
   },
   [ProjectPermissionSub.PkiSyncs]: {
-    title: "Certificate Syncs",
-    description: "Sync certificates across PKI instances",
+    title: "证书同步",
+    description: "跨 PKI 实例同步证书",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionPkiSyncActions.Read,
-        description: "View certificate sync configurations"
+        description: "查看证书同步配置"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionPkiSyncActions.Create,
-        description: "Set up new certificate syncs"
+        description: "配置新的证书同步"
       },
       {
-        label: "Modify",
+        label: "修改",
         value: ProjectPermissionPkiSyncActions.Edit,
-        description: "Update sync configuration"
+        description: "更新同步配置"
       },
       {
-        label: "Remove",
+        label: "移除",
         value: ProjectPermissionPkiSyncActions.Delete,
-        description: "Delete certificate sync configurations"
+        description: "删除证书同步配置"
       },
       {
-        label: "Trigger Syncs",
+        label: "触发同步",
         value: ProjectPermissionPkiSyncActions.SyncCertificates,
-        description: "Manually trigger certificate synchronization"
+        description: "手动触发证书同步"
       },
       {
-        label: "Import Certificates from Destination",
+        label: "从目标位置导入证书",
         value: ProjectPermissionPkiSyncActions.ImportCertificates,
-        description: "Import certificates from the sync destination"
+        description: "从同步目标导入证书"
       },
       {
-        label: "Remove Certificates from Destination",
+        label: "从目标位置移除证书",
         value: ProjectPermissionPkiSyncActions.RemoveCertificates,
-        description: "Remove synced certificates from the destination"
+        description: "从目标位置移除已同步的证书"
       },
       {
-        label: "Set Health Check",
+        label: "设置健康检查",
         value: ProjectPermissionPkiSyncActions.SetHealthCheckCommand,
-        description: "Set the command a sync runs on the destination host before delivering"
+        description: "设置同步在分发前于目标主机上运行的命令"
       },
       {
-        label: "Set Post-Sync Command",
+        label: "设置同步后命令",
         value: ProjectPermissionPkiSyncActions.SetPostSyncCommand,
-        description: "Set the command a sync runs on the destination host after delivering"
+        description: "设置同步在分发后于目标主机上运行的命令"
       },
       {
-        label: "Set Target Host",
+        label: "设置目标主机",
         value: ProjectPermissionPkiSyncActions.SetTargetHost,
         description:
-          "Choose which host a sync delivers to when using an LDAP connection. The sync authenticates to that host with the connection's credential"
+          "选择使用 LDAP 连接时同步要下发到的主机。同步将使用该连接的凭据向该主机进行身份验证"
       }
     ]
   },
   [ProjectPermissionSub.PkiDiscovery]: {
-    title: "PKI Discovery",
-    description: "Discover and inventory certificates",
+    title: "PKI 发现",
+    description: "发现并盘点证书",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: "read",
-        description: "View PKI discovery configurations and results"
+        description: "查看 PKI 发现配置与结果"
       },
-      { label: "Create", value: "create", description: "Set up new PKI discovery scans" },
-      { label: "Modify", value: "edit", description: "Update discovery configuration" },
-      { label: "Remove", value: "delete", description: "Delete PKI discovery configurations" },
-      { label: "Run Scan", value: "run-scan", description: "Trigger a certificate discovery scan" }
+      { label: "创建", value: "create", description: "配置新的 PKI 发现扫描" },
+      { label: "修改", value: "edit", description: "更新发现配置" },
+      { label: "移除", value: "delete", description: "删除 PKI 发现配置" },
+      { label: "运行扫描", value: "run-scan", description: "触发证书发现扫描" }
     ]
   },
   [ProjectPermissionSub.PkiCertificateInstallations]: {
-    title: "Certificate Installations",
-    description: "Install certificates to target systems",
+    title: "证书安装",
+    description: "将证书安装到目标系统",
     actions: [
-      { label: "Read", value: "read", description: "View certificate installation records" },
-      { label: "Modify", value: "edit", description: "Update installation properties" },
-      { label: "Remove", value: "delete", description: "Remove certificate installation records" }
+      { label: "读取", value: "read", description: "查看证书安装记录" },
+      { label: "修改", value: "edit", description: "更新安装属性" },
+      { label: "移除", value: "delete", description: "移除证书安装记录" }
     ]
   },
   [ProjectPermissionSub.CodeSigners]: {
-    title: "PKI Code Signing",
-    description: "Manage signers and signing operations",
+    title: "PKI 代码签名",
+    description: "管理签名者和签名操作",
     actions: [
-      { label: "Read", value: "read", description: "View code signers and signing operations" },
-      { label: "Create", value: "create", description: "Create new code signers" },
-      { label: "Modify", value: "edit", description: "Update code signer configuration" },
-      { label: "Remove", value: "delete", description: "Delete code signers" },
-      { label: "Sign", value: "sign", description: "Perform code signing operations" }
+      { label: "读取", value: "read", description: "查看代码签名者与签名操作" },
+      { label: "创建", value: "create", description: "创建新的代码签名者" },
+      { label: "修改", value: "edit", description: "更新代码签名者配置" },
+      { label: "移除", value: "delete", description: "删除代码签名者" },
+      { label: "签名", value: "sign", description: "执行代码签名操作" }
     ]
   },
   [ProjectPermissionSub.Kmip]: {
     title: "KMIP",
-    description: "Manage keys via KMIP protocol",
+    description: "通过 KMIP 协议管理密钥",
     actions: [
       {
-        label: "Read Clients",
+        label: "读取客户端",
         value: ProjectPermissionKmipActions.ReadClients,
-        description: "View KMIP clients and their configuration"
+        description: "查看 KMIP 客户端及其配置"
       },
       {
-        label: "Create Clients",
+        label: "创建客户端",
         value: ProjectPermissionKmipActions.CreateClients,
-        description: "Register new KMIP clients"
+        description: "注册新 KMIP 客户端"
       },
       {
-        label: "Modify Clients",
+        label: "修改客户端",
         value: ProjectPermissionKmipActions.UpdateClients,
-        description: "Update KMIP client settings"
+        description: "更新 KMIP 客户端设置"
       },
       {
-        label: "Delete Clients",
+        label: "删除客户端",
         value: ProjectPermissionKmipActions.DeleteClients,
-        description: "Remove KMIP clients"
+        description: "移除 KMIP 客户端"
       },
       {
-        label: "Generate Client Certificates",
+        label: "生成客户端证书",
         value: ProjectPermissionKmipActions.GenerateClientCertificates,
-        description: "Generate authentication certificates for KMIP clients"
+        description: "为 KMIP 客户端生成身份验证证书"
       }
     ]
   },
   [ProjectPermissionSub.SecretScanningDataSources]: {
-    title: "Secret Scanning Data Sources",
-    description: "Configure data sources for secret scanning",
+    title: "密钥扫描数据源",
+    description: "为密钥扫描配置数据源",
     actions: [
       {
-        label: "Read Data Sources",
+        label: "读取数据源",
         value: ProjectPermissionSecretScanningDataSourceActions.Read,
-        description: "View configured data sources for secret scanning"
+        description: "查看已配置的密钥扫描数据源"
       },
       {
-        label: "Create Data Sources",
+        label: "创建数据源",
         value: ProjectPermissionSecretScanningDataSourceActions.Create,
-        description: "Add new data sources"
+        description: "添加新数据源"
       },
       {
-        label: "Modify Data Sources",
+        label: "修改数据源",
         value: ProjectPermissionSecretScanningDataSourceActions.Edit,
-        description: "Update data source configuration"
+        description: "更新数据源配置"
       },
       {
-        label: "Delete Data Sources",
+        label: "删除数据源",
         value: ProjectPermissionSecretScanningDataSourceActions.Delete,
-        description: "Remove data sources"
+        description: "移除数据源"
       },
       {
-        label: "Read Resources",
+        label: "读取资源",
         value: ProjectPermissionSecretScanningDataSourceActions.ReadResources,
-        description: "View discovered resources within data sources"
+        description: "查看数据源中已发现的资源"
       },
       {
-        label: "Read Scans",
+        label: "读取扫描",
         value: ProjectPermissionSecretScanningDataSourceActions.ReadScans,
-        description: "View scan history and results"
+        description: "查看扫描历史与结果"
       },
       {
-        label: "Trigger Scans",
+        label: "触发扫描",
         value: ProjectPermissionSecretScanningDataSourceActions.TriggerScans,
-        description: "Manually initiate secret scanning"
+        description: "手动发起密钥扫描"
       }
     ]
   },
   [ProjectPermissionSub.SecretScanningFindings]: {
-    title: "Secret Scanning Findings",
-    description: "View and manage detected secret exposures",
+    title: "密钥扫描发现",
+    description: "查看和管理检测到的密钥暴露风险",
     actions: [
       {
-        label: "Read Findings",
+        label: "读取发现项",
         value: ProjectPermissionSecretScanningFindingActions.Read,
-        description: "View detected secrets and vulnerabilities"
+        description: "查看检测到的密钥与漏洞"
       },
       {
-        label: "Update Findings",
+        label: "更新发现结果",
         value: ProjectPermissionSecretScanningFindingActions.Update,
-        description: "Mark findings as resolved or false positive"
+        description: "将发现结果标记为已解决或误报"
       }
     ]
   },
   [ProjectPermissionSub.SecretScanningConfigs]: {
-    title: "Secret Scanning Config",
-    description: "Configure secret scanning rules and settings",
+    title: "密钥扫描配置",
+    description: "配置密钥扫描规则和设置",
     actions: [
       {
-        label: "Read Config",
+        label: "读取配置",
         value: ProjectPermissionSecretScanningConfigActions.Read,
-        description: "View secret scanning configuration"
+        description: "查看密钥扫描配置"
       },
       {
-        label: "Update Config",
+        label: "更新配置",
         value: ProjectPermissionSecretScanningConfigActions.Update,
-        description: "Modify scanning rules and settings"
+        description: "修改扫描规则与设置"
       }
     ]
   },
   [ProjectPermissionSub.SecretEventSubscriptions]: {
-    title: "Secret Event Subscriptions",
-    description: "Subscribe to secret lifecycle events",
+    title: "密钥事件订阅",
+    description: "订阅密钥生命周期事件",
     actions: [
       {
-        label: "Subscribe to Creation Events",
+        label: "订阅创建事件",
         value: ProjectPermissionSecretEventActions.SubscribeToCreationEvents,
-        description: "Receive notifications when secrets are created"
+        description: "在创建密钥时接收通知"
       },
       {
-        label: "Subscribe to Deletion Events",
+        label: "订阅删除事件",
         value: ProjectPermissionSecretEventActions.SubscribeToDeletionEvents,
-        description: "Receive notifications when secrets are deleted"
+        description: "在删除密钥时接收通知"
       },
       {
-        label: "Subscribe to Update Events",
+        label: "订阅更新事件",
         value: ProjectPermissionSecretEventActions.SubscribeToUpdateEvents,
-        description: "Receive notifications when secrets are updated"
+        description: "在更新密钥时接收通知"
       },
       {
-        label: "Subscribe to Import Mutation Events",
+        label: "订阅导入变更事件",
         value: ProjectPermissionSecretEventActions.SubscribeToImportMutationEvents,
-        description: "Receive notifications when secret imports change"
+        description: "在密钥导入发生变更时接收通知"
       }
     ]
   },
   [ProjectPermissionSub.AppConnections]: {
-    title: "App Connections",
-    description: "Manage connections to external platforms and services",
+    title: "应用连接",
+    description: "管理与外部平台和服务的连接",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionAppConnectionActions.Read,
-        description: "View configured app connections"
+        description: "查看已配置的应用连接"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionAppConnectionActions.Create,
-        description: "Create new connections to external platforms and services"
+        description: "创建到外部平台和服务的新连接"
       },
       {
-        label: "Update",
+        label: "更新",
         value: ProjectPermissionAppConnectionActions.Edit,
-        description: "Modify app connection settings"
+        description: "修改应用连接设置"
       },
       {
-        label: "Delete",
+        label: "删除",
         value: ProjectPermissionAppConnectionActions.Delete,
-        description: "Remove app connections"
+        description: "移除应用连接"
       },
       {
-        label: "Connect",
+        label: "连接",
         value: ProjectPermissionAppConnectionActions.Connect,
-        description: "Establish connections to external platforms and services"
+        description: "建立与外部平台和服务的连接"
       },
       {
-        label: "Rotate Credentials",
+        label: "轮换凭据",
         value: ProjectPermissionAppConnectionActions.RotateCredentials,
-        description: "Rotate credentials for app connections"
+        description: "轮换应用连接的凭据"
       }
     ]
   },
   [ProjectPermissionSub.HsmConnectors]: {
-    title: "HSM Connectors",
-    description: "Manage HSM Connectors that bridge Infisical to your HSM",
+    title: "HSM 连接器",
+    description: "管理将 Infisical 桥接至您的 HSM 的 HSM 连接器",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionHsmConnectorActions.Read,
-        description: "View HSM Connectors and their configuration (PIN is never returned)"
+        description: "查看 HSM 连接器及其配置（绝不返回 PIN）"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionHsmConnectorActions.Create,
-        description: "Create a new HSM Connector"
+        description: "创建新的 HSM 连接器"
       },
       {
-        label: "Update",
+        label: "更新",
         value: ProjectPermissionHsmConnectorActions.Edit,
-        description: "Edit name, description, key name prefix, routing, or rotate the PIN"
+        description: "编辑名称、描述、密钥名称前缀、路由或轮换 PIN"
       },
       {
-        label: "Delete",
+        label: "删除",
         value: ProjectPermissionHsmConnectorActions.Delete,
-        description: "Delete an HSM Connector (blocked if any certificate references it)"
+        description: "删除 HSM 连接器（若有证书引用则将被阻止）"
       },
       {
-        label: "Verify",
+        label: "验证",
         value: ProjectPermissionHsmConnectorActions.Test,
-        description: "Verify the connector reaches the HSM through the gateway"
+        description: "验证连接器能否通过网关连接到 HSM"
       },
       {
-        label: "Attach",
+        label: "附加",
         value: ProjectPermissionHsmConnectorActions.Attach,
         description:
-          "Attach an HSM Connector when issuing a certificate (mints a fresh keypair on the HSM)"
+          "签发证书时附加 HSM 连接器（将在 HSM 上生成新的密钥对）"
       }
     ]
   },
   [ProjectPermissionSub.ApprovalRequests]: {
-    title: "Access Requests",
-    description: "View and submit access requests",
+    title: "访问请求",
+    description: "查看和提交访问请求",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionApprovalRequestActions.Read,
-        description: "View all pending access requests"
+        description: "查看所有待处理的访问请求"
       },
       {
-        label: "Create",
+        label: "创建",
         value: ProjectPermissionApprovalRequestActions.Create,
-        description: "Submit new access requests"
+        description: "提交新的访问请求"
       }
     ]
   },
   [ProjectPermissionSub.ApprovalRequestGrants]: {
-    title: "Access Grants",
-    description: "Manage granted access from approved requests",
+    title: "访问授权",
+    description: "管理通过已批准请求授予的访问权限",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionApprovalRequestGrantActions.Read,
-        description: "View active and past access grants"
+        description: "查看当前及历史访问授权"
       },
       {
-        label: "Revoke",
+        label: "撤销",
         value: ProjectPermissionApprovalRequestGrantActions.Revoke,
-        description: "Revoke active access grants"
+        description: "撤销活动访问授权"
       }
     ]
   },
   [ProjectPermissionSub.ProjectFolderGrant]: {
-    title: "Project Folder Grants",
-    description: "Grant or revoke access to secrets in specific environments and paths",
+    title: "项目文件夹授权",
+    description: "授予或撤销对特定环境和路径下密钥的访问权限",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionProjectFolderGrantActions.ReadGrant,
-        description: "View existing project folder grants"
+        description: "查看现有项目文件夹授权"
       },
       {
-        label: "Create Grant",
+        label: "创建授权",
         value: ProjectPermissionProjectFolderGrantActions.CreateGrant,
-        description: "Grant access to secrets in specified environments and secret paths"
+        description: "授予对指定环境和密钥路径中密钥的访问权限"
       },
       {
-        label: "Revoke Grant",
+        label: "撤销授权",
         value: ProjectPermissionProjectFolderGrantActions.RevokeGrant,
-        description: "Revoke previously granted access to secrets"
+        description: "吊销此前授予的密钥访问权限"
       }
     ]
   },
   [ProjectPermissionSub.SecretApprovalRequest]: {
-    title: "Secret Approval Requests",
-    description: "View secret change requests pending approval",
+    title: "密钥审批请求",
+    description: "查看待审批的密钥变更请求",
     actions: [
       {
-        label: "Read",
+        label: "读取",
         value: ProjectPermissionSecretApprovalRequestActions.Read,
-        description: "View pending secret change requests"
+        description: "查看待处理的密钥变更请求"
       }
     ]
   }
@@ -3966,7 +3966,7 @@ const projectManagerTemplate = (
 ): RoleTemplate => ({
   id: "project-manager",
   name: "Project Management Policies",
-  description: "Grants access to manage project members and settings",
+  description: "授予管理项目成员和设置的权限",
   icon: UsersIcon,
   permissions: [
     {
@@ -4009,7 +4009,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "kms-viewer",
       name: "KMS Viewing Policies",
-      description: "Grants read access to KMS keys and KMIP clients",
+      description: "授予 KMS 密钥和 KMIP 客户端的读取权限",
       icon: EyeIcon,
       permissions: [
         {
@@ -4025,7 +4025,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "key-editor",
       name: "KMS Key Editing Policies",
-      description: "Grants read and edit access to KMS keys",
+      description: "授予 KMS 密钥的读取和编辑权限",
       icon: KeyRoundIcon,
       permissions: [
         {
@@ -4037,7 +4037,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "kmip-editor",
       name: "KMIP Client Editing Policies",
-      description: "Grants read and edit access to KMIP clients",
+      description: "授予 KMIP 客户端的读取和编辑权限",
       icon: ServerIcon,
       permissions: [
         {
@@ -4052,7 +4052,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "cert-viewer",
       name: "Certificate Viewing Policies",
-      description: "Grants read access to certificates and related resources",
+      description: "授予证书及相关资源的读取权限",
       icon: EyeIcon,
       permissions: [
         {
@@ -4095,7 +4095,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "cert-editor",
       name: "Certificate Editing Policies",
-      description: "Grants read and edit access to certificates and related resources",
+      description: "授予证书及相关资源的读取和编辑权限",
       icon: PencilIcon,
       permissions: [
         {
@@ -4138,7 +4138,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "scanning-viewer",
       name: "Secret Scanning Viewing Policies",
-      description: "Grants read access to data sources and findings",
+      description: "授予数据源及扫描发现的读取权限",
       icon: EyeIcon,
       permissions: [
         {
@@ -4162,7 +4162,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "scanning-editor",
       name: "Secret Scanning Editing Policies",
-      description: "Grants read and edit access to data sources and findings",
+      description: "授予数据源及扫描发现的读取和编辑权限",
       icon: PencilIcon,
       permissions: [
         {
@@ -4190,7 +4190,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "secret-viewer",
       name: "Secret Viewing Policies",
-      description: "Grants read access to secrets and related resources",
+      description: "授予密钥及相关资源的读取权限",
       icon: EyeIcon,
       permissions: [
         {
@@ -4249,7 +4249,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "secret-editor",
       name: "Secret Editing Policies",
-      description: "Grants read and edit access to secrets and related resources",
+      description: "授予密钥及相关资源的读取和编辑权限",
       icon: PencilIcon,
       permissions: [
         {
@@ -4349,7 +4349,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "agent-proxy",
       name: "Agent Proxy Policies",
-      description: "Reads secret values, mints dynamic secret leases, and reports service usage",
+      description: "读取密钥值、签发动态密钥租约并报告服务用量",
       icon: Share2Icon,
       permissions: [
         {
@@ -4372,7 +4372,7 @@ export const RoleTemplates: Record<ProjectType, RoleTemplate[]> = {
     {
       id: "agent",
       name: "Agent Policies",
-      description: "Routes traffic through proxied services",
+      description: "通过代理服务路由流量",
       icon: BotIcon,
       permissions: [
         {

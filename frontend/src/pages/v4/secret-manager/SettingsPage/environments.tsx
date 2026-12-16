@@ -60,14 +60,14 @@ import { useUpgradeGate } from "../../license";
 const GRACE_DAYS = 14;
 
 const environmentSchema = z.object({
-  name: z.string().min(1, "Enter an environment name"),
+  name: z.string().min(1, "输入环境名称"),
   slug: z
     .string()
     .trim()
-    .min(1, "Enter a slug")
-    .max(64, "Use 64 characters or fewer")
+    .min(1, "输入 Slug")
+    .max(64, "请使用不超过 64 个字符")
     .refine((value) => slugify(value, { lowercase: true }) === value, {
-      message: "Use lowercase letters, numbers, and hyphens"
+      message: "请使用小写字母、数字和连字符"
     })
 });
 
@@ -128,7 +128,7 @@ const EnvironmentDialog = ({
     <Dialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{environment ? "Edit environment" : "Create environment"}</DialogTitle>
+          <DialogTitle>{environment ? "编辑环境" : "创建环境"}</DialogTitle>
         </DialogHeader>
         <form
           id={formId}
@@ -154,7 +154,7 @@ const EnvironmentDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={issues?.name?.[0]}>
+            <Field label="名称" error={issues?.name?.[0]}>
               <Input
                 autoComplete="off"
                 value={draft.name}
@@ -169,8 +169,8 @@ const EnvironmentDialog = ({
               />
             </Field>
             <Field
-              label="Slug"
-              description="Used to reference this environment from the CLI, API, and SDKs."
+              label="标识"
+              description="用于在 CLI、API 和 SDK 中引用此环境。"
               error={issues?.slug?.[0]}
             >
               <Input
@@ -188,10 +188,10 @@ const EnvironmentDialog = ({
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DialogClose>
           <Button type="submit" form={formId} loading={pending}>
-            {environment ? "Save" : "Create environment"}
+            {environment ? "保存" : "创建环境"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -241,18 +241,15 @@ const ConfirmDialogs = ({
       <AlertDialog open={confirm?.kind === "schedule"} onOpenChange={onOpenChange}>
         <AlertDialogContent tone="danger" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Schedule deletion of {environment?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>计划删除 {environment?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              It becomes inaccessible now and is permanently deleted on{" "}
-              {format(addDays(new Date(), GRACE_DAYS), "MMM d, yyyy")}. Until then you can restore
-              it with its secrets, folders, and history. After that, its secret data is wiped and
-              can&apos;t be recovered.
+              它现在将无法访问，并将于以下日期永久删除{" "}
+              {format(addDays(new Date(), GRACE_DAYS), "MMM d, yyyy")}。在此之前，您可以恢复它及其密钥、文件夹和历史记录。超过该期限后，其密钥数据将被彻底清除且无法恢复。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <Alert tone="warn">
             <AlertDescription>
-              Service tokens and integrations that reference {environment?.slug} stop resolving. Fix
-              or remove them before the grace period ends.
+              引用以下内容的服务令牌和集成 {environment?.slug} 停止解析。请在宽限期结束前修复或移除它们。
             </AlertDescription>
           </Alert>
           <AlertDialogFooter>
@@ -262,9 +259,9 @@ const ConfirmDialogs = ({
               disabledReason={pending ? "Wait for the deletion to be scheduled" : undefined}
               onClick={() => environment && onSwitch({ kind: "hard-delete", environment })}
             >
-              Delete now
+              立即删除
             </Button>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -276,27 +273,26 @@ const ConfirmDialogs = ({
                 );
               }}
             >
-              Schedule deletion
+              计划删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <AlertDialog open={confirm?.kind === "hard-delete"} onOpenChange={onOpenChange}>
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Permanently delete {environment?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>永久删除 {environment?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              This skips the grace period. Its secrets, folders, and history are wiped now and
-              can&apos;t be recovered.
+              这将跳过宽限期。其密钥、文件夹和历史记录将立即被清除且无法恢复。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <Alert tone="bad">
             <AlertDescription>
-              Service tokens and integrations that reference {environment?.slug} fail immediately.
+              引用以下内容的服务令牌和集成 {environment?.slug} 立即失败。
             </AlertDescription>
           </Alert>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -308,7 +304,7 @@ const ConfirmDialogs = ({
                 );
               }}
             >
-              Delete now
+              立即删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -316,14 +312,13 @@ const ConfirmDialogs = ({
       <AlertDialog open={confirm?.kind === "restore"} onOpenChange={onOpenChange}>
         <AlertDialogContent tone="neutral" icon="history" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Restore {environment?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>恢复 {environment?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              It becomes accessible again with its secrets, folders, and history, and service tokens
-              and integrations that reference {environment?.slug} resolve again.
+              它将连同其密钥、文件夹和历史记录一起恢复可访问状态，且引用 {environment?.slug} 重新解析。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
@@ -334,7 +329,7 @@ const ConfirmDialogs = ({
                 );
               }}
             >
-              Restore environment
+              恢复环境
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -351,16 +346,16 @@ const PendingDeletion = ({ environment }: { environment: ProjectDeletedEnv }) =>
       content={
         <>
           {remaining
-            ? `Scheduled for ${format(deleteAfter, "MMM d, yyyy, h:mm a")}`
-            : "Awaiting the next daily cleanup"}
+            ? `已计划于 ${format(deleteAfter, "MMM d, yyyy, h:mm a")}`
+            : "等待下次每日清理"}
           <br />
-          Deleted by {actorLabel(environment.deletedBy)} on{" "}
+          删除者 {actorLabel(environment.deletedBy)} 于{" "}
           {format(new Date(environment.softDeletedAt), "MMM d, yyyy")}
         </>
       }
     >
       <StatusText tone="warn" icon="clock" tabIndex={0}>
-        {remaining ? `Deletes in ${remaining}` : "Deleting soon"}
+        {remaining ? `将于 ${remaining} 后删除` : "即将删除"}
       </StatusText>
     </Tooltip>
   );
@@ -369,21 +364,21 @@ const PendingDeletion = ({ environment }: { environment: ProjectDeletedEnv }) =>
 const deletedColumns: DataTableColumn<ProjectDeletedEnv>[] = [
   {
     id: "name",
-    header: "Name",
+    header: "名称",
     primary: true,
     grow: true,
     render: (environment) => environment.name
   },
   {
     id: "slug",
-    header: "Slug",
+    header: "标识",
     mono: true,
     width: 200,
     render: (environment) => environment.slug
   },
   {
     id: "status",
-    header: "Status",
+    header: "状态",
     width: 180,
     render: (environment) => <PendingDeletion environment={environment} />
   }
@@ -398,9 +393,9 @@ const PendingDeletionCard = ({
   canDelete: boolean;
   onConfirm: (confirm: Confirm) => void;
 }) => (
-  <Card variant="framed" title="Pending deletion" flush>
+  <Card variant="framed" title="待删除" flush>
     <DataTable
-      label="Environments pending deletion"
+      label="待删除的环境"
       rows={environments}
       columns={deletedColumns}
       getRowId={(environment) => environment.id}
@@ -408,7 +403,7 @@ const PendingDeletionCard = ({
       rowActions={{
         inline: [
           {
-            label: "Restore environment",
+            label: "恢复环境",
             icon: "history",
             disabledReason: () => (canDelete ? undefined : RESTRICTED),
             onSelect: (environment) => onConfirm({ kind: "restore", environment })
@@ -422,7 +417,7 @@ const PendingDeletionCard = ({
             onSelect={() => onConfirm({ kind: "hard-delete", environment })}
           >
             <Icon name="trash" />
-            Delete now
+            立即删除
           </DropdownMenuItem>
         )
       }}
@@ -529,7 +524,7 @@ export const EnvironmentsSettings = () => {
   const activeColumns: DataTableColumn<ProjectEnv>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 160,
@@ -541,7 +536,7 @@ export const EnvironmentsSettings = () => {
     },
     {
       id: "slug",
-      header: "Slug",
+      header: "标识",
       mono: true,
       width: 280,
       render: (environment) => environment.slug
@@ -557,7 +552,7 @@ export const EnvironmentsSettings = () => {
           onSelect={() => openEdit(environment)}
         >
           <Icon name="pencil" />
-          Edit environment
+          编辑环境
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -567,7 +562,7 @@ export const EnvironmentsSettings = () => {
           onSelect={() => setConfirm({ kind: "schedule", environment })}
         >
           <Icon name="trash" />
-          Delete environment
+          删除环境
         </DropdownMenuItem>
       </>
     )
@@ -580,7 +575,7 @@ export const EnvironmentsSettings = () => {
     <Stack gap={24}>
       <Card
         variant="framed"
-        title="Environments"
+        title="环境"
         action={
           <Button
             variant="accent"
@@ -597,7 +592,7 @@ export const EnvironmentsSettings = () => {
               });
             }}
           >
-            Create environment
+            创建环境
           </Button>
         }
       >
@@ -611,7 +606,7 @@ export const EnvironmentsSettings = () => {
         {(loading || canRead) &&
           (hasRows ? (
             <DataTable
-              label="Environments"
+              label="环境"
               rows={active}
               columns={activeColumns}
               loading={loading}
@@ -622,7 +617,7 @@ export const EnvironmentsSettings = () => {
               reorder={canEdit ? { onReorder: reorder, isRowDisabled: () => busy } : undefined}
             />
           ) : (
-            <EmptyState size="sm" icon="layers" title="No environments" />
+            <EmptyState size="sm" icon="layers" title="暂无环境" />
           ))}
       </Card>
       {canRead && deleted.length > 0 && (

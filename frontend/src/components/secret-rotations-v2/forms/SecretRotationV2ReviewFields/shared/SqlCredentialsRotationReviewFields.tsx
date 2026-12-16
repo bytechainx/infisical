@@ -20,13 +20,13 @@ export const SqlCredentialsRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Database Username 1">{username1}</ReviewField>
-        <ReviewField label="Database Username 2">{username2}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="数据库用户名 1">{username1}</ReviewField>
+        <ReviewField label="数据库用户名 2">{username2}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Username">{username}</ReviewField>
-        <ReviewField label="Password">{password}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="用户名">{username}</ReviewField>
+        <ReviewField label="密码">{password}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

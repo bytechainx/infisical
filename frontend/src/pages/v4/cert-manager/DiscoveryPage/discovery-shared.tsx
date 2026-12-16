@@ -153,42 +153,42 @@ export const DiscoveryStatusBadge = ({
   if (!discovery.isActive)
     return (
       <Badge tone="outline" dot>
-        Paused
+        已暂停
       </Badge>
     );
   switch (discovery.lastScanStatus) {
     case PkiDiscoveryScanStatus.Running:
       return (
         <Badge tone="info" dot>
-          Running
+          运行中
         </Badge>
       );
     case PkiDiscoveryScanStatus.Pending:
       return (
         <Badge tone="info" dot>
-          Pending
+          待处理
         </Badge>
       );
     case PkiDiscoveryScanStatus.Completed:
       return showWarnings && discovery.lastScanMessage ? (
         <Badge reason={discovery.lastScanMessage} tone="warn" dot>
-          Warning
+          警告
         </Badge>
       ) : (
         <Badge tone="ok" dot>
-          Active
+          启用
         </Badge>
       );
     case PkiDiscoveryScanStatus.Failed:
       return (
         <Badge tone="bad" dot>
-          Error
+          错误
         </Badge>
       );
     default:
       return (
         <Badge tone="outline" dot>
-          Not run
+          未运行
         </Badge>
       );
   }
@@ -196,10 +196,10 @@ export const DiscoveryStatusBadge = ({
 
 export const ScanStatusBadge = ({ status }: { status: PkiDiscoveryScanStatus }) => {
   const meta = {
-    [PkiDiscoveryScanStatus.Running]: { tone: "info", label: "Running" },
-    [PkiDiscoveryScanStatus.Pending]: { tone: "info", label: "Pending" },
-    [PkiDiscoveryScanStatus.Completed]: { tone: "ok", label: "Completed" },
-    [PkiDiscoveryScanStatus.Failed]: { tone: "bad", label: "Failed" }
+    [PkiDiscoveryScanStatus.Running]: { tone: "info", label: "运行中" },
+    [PkiDiscoveryScanStatus.Pending]: { tone: "info", label: "待处理" },
+    [PkiDiscoveryScanStatus.Completed]: { tone: "ok", label: "已完成" },
+    [PkiDiscoveryScanStatus.Failed]: { tone: "bad", label: "失败" }
   } as const;
   const entry = meta[status];
   return (
@@ -214,13 +214,13 @@ export const KeystoreStatusBadge = ({ installation }: { installation: TPkiInstal
     case PkiKeystoreStatus.Locked:
       return (
         <Badge tone="warn" dot>
-          Locked
+          已锁定
         </Badge>
       );
     case PkiKeystoreStatus.PasswordFailed:
       return (
         <Badge tone="bad" dot>
-          Password failed
+          密码验证失败
         </Badge>
       );
     default:
@@ -294,15 +294,15 @@ export const DeleteDiscoveryDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open={Boolean(discovery)} onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${discovery?.name ?? "discovery job"}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${discovery?.name ?? "discovery job"}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Its scan history is deleted too. You can&apos;t undo this.
+            其扫描历史记录也将一并删除。您无法撤销此操作。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -321,7 +321,7 @@ export const DeleteDiscoveryDialog = ({
               onDeleted?.();
             }}
           >
-            Delete job
+            删除任务
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -345,16 +345,15 @@ export const DeleteInstallationDialog = ({
   const name = installation ? installationName(installation) : "installation";
   return (
     <AlertDialog open={Boolean(installation)} onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${name}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            The installation record and its certificate associations are removed. You can&apos;t
-            undo this.
+            安装记录及其证书关联将被移除。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -373,7 +372,7 @@ export const DeleteInstallationDialog = ({
               onDeleted?.();
             }}
           >
-            Delete installation
+            删除安装
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -424,9 +423,9 @@ const RenameInstallationForm = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Edit installation</DialogTitle>
+            <DialogTitle>编辑安装</DialogTitle>
             <DialogDescription>
-              Rename the installation at <code>{endpointOf(installation)}</code>.
+              重命名位于以下位置的安装： <code>{endpointOf(installation)}</code>.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -439,13 +438,13 @@ const RenameInstallationForm = ({
             }}
           >
             <Field
-              label="Name"
-              description="A friendly name shown in the installations list."
+              label="名称"
+              description="在安装列表中显示的友好名称。"
               error={error}
             >
               <Input
                 value={name}
-                placeholder="My web server"
+                placeholder="我的 Web 服务器"
                 invalid={Boolean(error)}
                 onChange={(event) => {
                   setName(event.target.value);
@@ -460,17 +459,17 @@ const RenameInstallationForm = ({
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the save to finish" : undefined}
             >
-              Cancel
+              取消
             </Button>
             <Button variant="accent" type="submit" form="edit-pki-installation" loading={pending}>
-              Save
+              保存
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your new installation name will be lost."
+        description="您的新安装名称将会丢失。"
       />
     </>
   );
@@ -537,10 +536,9 @@ const KeystorePasswordForm = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>{isChange ? "Change password" : "Set password"}</DialogTitle>
+            <DialogTitle>{isChange ? "更改密码" : "设置密码"}</DialogTitle>
             <DialogDescription>
-              The password for <code>{filePath}</code>. The file is scanned again as soon as you
-              save.
+              密码适用于 <code>{filePath}</code>。保存后将立即重新扫描该文件。
             </DialogDescription>
           </DialogHeader>
           <form
@@ -553,14 +551,14 @@ const KeystorePasswordForm = ({
             }}
           >
             <Field
-              label="Keystore password"
-              description="Stored encrypted and only used to open this file. Private keys aren't imported."
+              label="密钥库密码"
+              description="将加密存储且仅用于打开此文件。不会导入私钥。"
             >
               <SecretInput
                 value={password}
                 maxLength={MAX_PASSWORD_LENGTH}
                 autoComplete="new-password"
-                placeholder="Enter the keystore password"
+                placeholder="输入密钥库密码"
                 onChange={setPassword}
               />
             </Field>
@@ -571,7 +569,7 @@ const KeystorePasswordForm = ({
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the save to finish" : undefined}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -580,14 +578,14 @@ const KeystorePasswordForm = ({
               loading={pending}
               disabledReason={password ? undefined : "Enter the keystore password"}
             >
-              Save
+              保存
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The password you entered will be lost."
+        description="您输入的密码将会丢失。"
       />
     </>
   );

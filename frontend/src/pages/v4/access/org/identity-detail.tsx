@@ -136,7 +136,7 @@ const EditIdentityDialog = ({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Update machine identity</DialogTitle>
+            <DialogTitle>更新机器身份</DialogTitle>
           </DialogHeader>
           <form
             id="update-org-identity"
@@ -146,21 +146,21 @@ const EditIdentityDialog = ({
             }}
           >
             <Stack gap={16}>
-              <Field label="Name" error={errors.name}>
+              <Field label="名称" error={errors.name}>
                 <Input
                   autoComplete="off"
-                  placeholder="Machine 1"
+                  placeholder="机器 1"
                   value={name}
                   invalid={Boolean(errors.name)}
                   onChange={(event) => setName(event.target.value)}
                 />
               </Field>
-              <Field label="Update role">
-                <RoleSelect label="Update role" value={role} roles={roles} onChange={setRole} />
+              <Field label="更新角色">
+                <RoleSelect label="更新角色" value={role} roles={roles} onChange={setRole} />
               </Field>
               <Switch
                 layout="row"
-                label="Delete protection"
+                label="删除保护"
                 checked={protectedFlag}
                 onChange={setProtected}
               />
@@ -175,10 +175,10 @@ const EditIdentityDialog = ({
           </form>
           <DialogFooter>
             <Button variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button variant="primary" type="submit" form="update-org-identity" loading={pending}>
-              Update
+              更新
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -216,18 +216,18 @@ const IdentityHeaderActions = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" iconRight="more">
-          Options
+          选项
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           onSelect={async () => {
             if (await copyText(identity.id))
-              toast({ tone: "neutral", title: "Machine identity ID copied to clipboard" });
+              toast({ tone: "neutral", title: "机器身份 ID 已复制到剪贴板" });
           }}
         >
           <Icon name="copy" />
-          Copy machine identity ID
+          复制机器身份 ID
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -265,7 +265,7 @@ export const OrgIdentityDetail = () => {
     permission.can(action, OrgPermissionSubjects.Identity);
 
   if (permissionPending || isPending)
-    return <Loader size="page" label="Loading machine identity" />;
+    return <Loader size="page" label="正在加载机器身份" />;
   if (!can(OrgPermissionIdentityActions.Read))
     return (
       <AccessRestricted
@@ -276,10 +276,10 @@ export const OrgIdentityDetail = () => {
     return (
       <EmptyState
         icon="machine"
-        title="Machine identity not found"
+        title="未找到机器身份"
         actions={
           <Button variant="outline" asChild>
-            <a href={backHref(orgId)}>Back to machine identities</a>
+            <a href={backHref(orgId)}>返回机器身份</a>
           </Button>
         }
       />
@@ -309,27 +309,27 @@ export const OrgIdentityDetail = () => {
       disabledReason={canEditAuth ? undefined : RESTRICTED}
       onClick={() => setAuthForm({})}
     >
-      Add auth method
+      添加认证方式
     </Button>
   );
 
   const authColumns: DataTableColumn<IdentityAuthMethod>[] = [
     {
       id: "method",
-      header: "Auth method",
+      header: "认证方式",
       grow: true,
       render: (method) => (
         <Inline gap={8} wrap={false}>
           <RowButton onClick={() => setAuthView(method)}>
             <ProviderLabel kind="identity-auth" value={method} />
           </RowButton>
-          {locked.includes(method) && <LockBadge label="Auth method has active lockouts" />}
+          {locked.includes(method) && <LockBadge label="认证方式存在生效中的锁定" />}
         </Inline>
       )
     },
     {
       id: "lastUsed",
-      header: "Last used",
+      header: "上次使用",
       render: (method) =>
         membership.lastLoginAuthMethod === method && membership.lastLoginTime ? (
           <span>{lastUsedLabel(membership.lastLoginTime)}</span>
@@ -342,7 +342,7 @@ export const OrgIdentityDetail = () => {
   const authActions: DataTableRowActions<IdentityAuthMethod> = {
     inline: [
       {
-        label: "Edit auth method",
+        label: "编辑身份验证方式",
         icon: "pencil",
         disabledReason: () => (canEditAuth ? undefined : RESTRICTED),
         onSelect: (method) => setAuthForm({ method })
@@ -352,7 +352,7 @@ export const OrgIdentityDetail = () => {
       <>
         <DropdownMenuItem onSelect={() => setAuthView(method)}>
           <Icon name="eye" />
-          View auth method
+          查看认证方式
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -361,7 +361,7 @@ export const OrgIdentityDetail = () => {
           onSelect={() => setRemovingAuth(method)}
         >
           <Icon name="trash" />
-          Remove auth method
+          移除认证方式
         </DropdownMenuItem>
       </>
     )
@@ -373,7 +373,7 @@ export const OrgIdentityDetail = () => {
         <PageHeader
           scope={scope}
           breadcrumb={[
-            { label: "Organization machine identities", link: go.link(backHref(orgId)) }
+            { label: "组织机器身份", link: go.link(backHref(orgId)) }
           ]}
           title={identity.name}
           actions={
@@ -392,10 +392,10 @@ export const OrgIdentityDetail = () => {
           aside={
             <Card
               variant="framed"
-              title="Details"
+              title="详情"
               action={
                 <EditDetailsButton
-                  label="Edit machine identity"
+                  label="编辑机器身份"
                   allowed={canEdit}
                   onClick={() => setEditing(true)}
                 />
@@ -418,7 +418,7 @@ export const OrgIdentityDetail = () => {
                     "Managed by",
                     <Badge key="managed" tone="outline">
                       <Icon name="building" />
-                      {isSubOrg && isOwnIdentity ? "Sub-organization" : "Organization"}
+                      {isSubOrg && isOwnIdentity ? "子组织" : "组织"}
                     </Badge>
                   ],
                   ["Organization role", orgRoleName(roles, roleRef)],
@@ -431,12 +431,12 @@ export const OrgIdentityDetail = () => {
                     identity.hasDeleteProtection ? (
                       <Badge key="protection" tone="ok">
                         <Icon name="check" />
-                        Enabled
+                        已启用
                       </Badge>
                     ) : (
                       <Badge key="protection" tone="outline">
                         <Icon name="x" />
-                        Disabled
+                        已禁用
                       </Badge>
                     )
                   ],
@@ -457,12 +457,12 @@ export const OrgIdentityDetail = () => {
           <div className={css.column}>
             <Card
               variant="framed"
-              title="Authentication"
+              title="认证"
               action={isOwnIdentity && !allConfigured ? addAuthButton : undefined}
             >
               {isOwnIdentity && methods.length > 0 && (
                 <DataTable
-                  label={`Auth methods for ${identity.name}`}
+                  label={`${identity.name} 的身份验证方法`}
                   rows={methods}
                   columns={authColumns}
                   rowActions={authActions}
@@ -474,18 +474,18 @@ export const OrgIdentityDetail = () => {
                 <EmptyState
                   size="sm"
                   icon="lock"
-                  title="This machine identity has no auth methods configured"
+                  title="此机器身份未配置任何认证方式"
                 />
               )}
               {!isOwnIdentity && (
                 <EmptyState
                   size="sm"
                   icon="building"
-                  title="Machine identity managed by organization"
+                  title="由组织托管的机器身份"
                   actions={
                     <Button variant="outline" asChild>
                       <a href={accessLinks.orgIdentity(identity.orgId, identity.id)}>
-                        Go to organization access control
+                        前往组织访问控制
                       </a>
                     </Button>
                   }

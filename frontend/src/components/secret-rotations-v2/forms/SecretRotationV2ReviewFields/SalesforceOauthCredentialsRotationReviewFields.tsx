@@ -17,12 +17,12 @@ export const SalesforceOauthCredentialsRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="External Client App">{parameters.appName}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="外部客户端应用">{parameters.appName}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Consumer Key">{consumerKey}</ReviewField>
-        <ReviewField label="Consumer Secret">{consumerSecret}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="消费者密钥">{consumerKey}</ReviewField>
+        <ReviewField label="消费者密钥">{consumerSecret}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

@@ -112,216 +112,216 @@ type TResourceConfig = {
 const RESOURCE_CONFIGS: TResourceConfig[] = [
   {
     subject: ProjectPermissionSub.Secrets,
-    label: "Secrets",
+    label: "密钥",
     Icon: KeyIcon,
     iconTileClassName: "border-accent/10 bg-accent/15 text-accent",
     actions: [
       {
         value: ProjectPermissionActions.Read,
-        label: "View",
-        description: "Read secret values",
+        label: "查看",
+        description: "读取密钥值",
         Icon: EyeIcon
       },
       {
         value: ProjectPermissionActions.Create,
-        label: "Create",
-        description: "Create new secrets",
+        label: "创建",
+        description: "创建新密钥",
         Icon: PlusIcon
       },
       {
         value: ProjectPermissionActions.Edit,
-        label: "Modify",
-        description: "Update existing secrets",
+        label: "修改",
+        description: "更新现有密钥",
         Icon: PencilIcon
       },
       {
         value: ProjectPermissionActions.Delete,
-        label: "Delete",
-        description: "Delete existing secrets",
+        label: "删除",
+        description: "删除现有密钥",
         Icon: Trash2Icon
       }
     ]
   },
   {
     subject: ProjectPermissionSub.SecretFolders,
-    label: "Folders",
+    label: "文件夹",
     Icon: FolderIcon,
     iconTileClassName: "border-folder/10 bg-folder/15 text-folder",
     actions: [
       {
         value: ProjectPermissionActions.Create,
-        label: "Create",
-        description: "Create new folders to organize secrets",
+        label: "创建",
+        description: "创建新文件夹以整理密钥",
         Icon: PlusIcon
       },
       {
         value: ProjectPermissionActions.Edit,
-        label: "Modify",
-        description: "Rename or modify folder properties",
+        label: "修改",
+        description: "重命名或修改文件夹属性",
         Icon: PencilIcon
       },
       {
         value: ProjectPermissionActions.Delete,
-        label: "Delete",
-        description: "Delete folders and their contents",
+        label: "删除",
+        description: "删除文件夹及其内容",
         Icon: Trash2Icon
       }
     ]
   },
   {
     subject: ProjectPermissionSub.DynamicSecrets,
-    label: "Dynamic Secrets",
+    label: "动态密钥",
     Icon: FingerprintIcon,
     iconTileClassName: "border-dynamic-secret/10 bg-dynamic-secret/15 text-dynamic-secret",
     actions: [
       {
         value: ProjectPermissionDynamicSecretActions.ReadRootCredential,
-        label: "View",
-        description: "View the root credentials used for dynamic secret generation",
+        label: "查看",
+        description: "查看用于生成动态密钥的根凭据",
         Icon: EyeIcon
       },
       {
         value: ProjectPermissionDynamicSecretActions.CreateRootCredential,
-        label: "Create",
-        description: "Configure new root credentials for dynamic secrets",
+        label: "创建",
+        description: "为动态密钥配置新的根凭据",
         Icon: PlusIcon
       },
       {
         value: ProjectPermissionDynamicSecretActions.EditRootCredential,
-        label: "Modify",
-        description: "Update existing root credentials configuration",
+        label: "修改",
+        description: "更新现有根凭据配置",
         Icon: PencilIcon
       },
       {
         value: ProjectPermissionDynamicSecretActions.DeleteRootCredential,
-        label: "Delete",
-        description: "Delete root credentials configuration",
+        label: "删除",
+        description: "删除根凭据配置",
         Icon: Trash2Icon
       },
       {
         value: ProjectPermissionDynamicSecretActions.Lease,
-        label: "Lease",
-        description: "Create and revoke dynamic secret leases",
+        label: "租约",
+        description: "创建并吊销动态密钥租约",
         Icon: TimerIcon
       }
     ]
   },
   {
     subject: ProjectPermissionSub.SecretRotation,
-    label: "Secret Rotation",
+    label: "密钥轮换",
     Icon: RefreshCwIcon,
     iconTileClassName: "border-secret-rotation/10 bg-secret-rotation/15 text-secret-rotation",
     actions: [
       {
         value: ProjectPermissionSecretRotationActions.Read,
-        label: "View",
-        description: "View secret rotation configurations",
+        label: "查看",
+        description: "查看密钥轮换配置",
         Icon: EyeIcon
       },
       {
         value: ProjectPermissionSecretRotationActions.ReadGeneratedCredentials,
-        label: "Read Credentials",
-        description: "Access rotated credential values",
+        label: "读取凭据",
+        description: "访问轮换后的凭据值",
         Icon: KeyRoundIcon
       },
       {
         value: ProjectPermissionSecretRotationActions.Create,
-        label: "Create",
-        description: "Create new secret rotation configuration",
+        label: "创建",
+        description: "创建新的密钥轮换配置",
         Icon: PlusIcon
       },
       {
         value: ProjectPermissionSecretRotationActions.Edit,
-        label: "Modify",
-        description: "Update rotation configuration",
+        label: "修改",
+        description: "更新轮换配置",
         Icon: PencilIcon
       },
       {
         value: ProjectPermissionSecretRotationActions.Delete,
-        label: "Delete",
-        description: "Delete rotation configurations",
+        label: "删除",
+        description: "删除轮换配置",
         Icon: Trash2Icon
       },
       {
         value: ProjectPermissionSecretRotationActions.RotateSecrets,
-        label: "Rotate",
-        description: "Manually trigger secret rotation",
+        label: "轮换",
+        description: "手动触发密钥轮换",
         Icon: RefreshCwIcon
       }
     ]
   },
   {
     subject: ProjectPermissionSub.SecretImports,
-    label: "Secret Imports",
+    label: "密钥导入",
     Icon: ImportIcon,
     iconTileClassName: "border-import/10 bg-import/15 text-import",
     actions: [
       {
         value: ProjectPermissionActions.Read,
-        label: "View",
-        description: "View imported secrets from other projects",
+        label: "查看",
+        description: "查看从其他项目导入的密钥",
         Icon: EyeIcon
       },
       {
         value: ProjectPermissionActions.Create,
-        label: "Create",
-        description: "Set up new secret imports",
+        label: "创建",
+        description: "设置新的密钥导入",
         Icon: PlusIcon
       },
       {
         value: ProjectPermissionActions.Edit,
-        label: "Modify",
-        description: "Change import configuration",
+        label: "修改",
+        description: "更改导入配置",
         Icon: PencilIcon
       },
       {
         value: ProjectPermissionActions.Delete,
-        label: "Delete",
-        description: "Remove secret imports",
+        label: "删除",
+        description: "移除密钥导入",
         Icon: Trash2Icon
       }
     ]
   },
   {
     subject: ProjectPermissionSub.HoneyTokens,
-    label: "Honey Tokens",
+    label: "蜜罐令牌",
     Icon: HexagonIcon,
     iconTileClassName: "border-warning/10 bg-warning/15 text-warning",
     actions: [
       {
         value: ProjectPermissionHoneyTokenActions.Read,
-        label: "View",
-        description: "View honey tokens and events",
+        label: "查看",
+        description: "查看蜜罐令牌和事件",
         Icon: EyeIcon
       },
       {
         value: ProjectPermissionHoneyTokenActions.ReadCredentials,
-        label: "Read Credentials",
-        description: "Reveal honey token credentials",
+        label: "读取凭据",
+        description: "显示蜜罐令牌凭据",
         Icon: KeyRoundIcon
       },
       {
         value: ProjectPermissionHoneyTokenActions.Create,
-        label: "Create",
-        description: "Create honey tokens",
+        label: "创建",
+        description: "创建蜜罐令牌",
         Icon: PlusIcon
       },
       {
         value: ProjectPermissionHoneyTokenActions.Edit,
-        label: "Modify",
-        description: "Update honey token metadata and mappings",
+        label: "修改",
+        description: "更新蜜罐令牌元数据和映射",
         Icon: PencilIcon
       },
       {
         value: ProjectPermissionHoneyTokenActions.Reset,
-        label: "Reset",
-        description: "Reset triggered honey tokens",
+        label: "重置",
+        description: "重置已触发的蜜罐令牌",
         Icon: RotateCcwIcon
       },
       {
         value: ProjectPermissionHoneyTokenActions.Revoke,
-        label: "Revoke",
-        description: "Revoke honey tokens and credentials",
+        label: "撤销",
+        description: "吊销蜜罐令牌和凭据",
         Icon: BanIcon
       }
     ]
@@ -330,7 +330,7 @@ const RESOURCE_CONFIGS: TResourceConfig[] = [
 
 const requestAccessSchema = z.object({
   environmentSlug: z.string().min(1),
-  secretPath: z.string().trim().min(1, "Enter a secret path").transform(normalizeFolderPath),
+  secretPath: z.string().trim().min(1, "输入密钥路径").transform(normalizeFolderPath),
   resources: z
     .object({
       subject: z.nativeEnum(ProjectPermissionSub),
@@ -338,7 +338,7 @@ const requestAccessSchema = z.object({
     })
     .array()
     .refine((resources) => resources.some((resource) => resource.actions.length > 0), {
-      message: "Select at least one permission"
+      message: "请至少选择一项权限"
     }),
   duration: z
     .object({
@@ -379,7 +379,7 @@ const RequestAccessSubmitButton = ({
       isPending={isPending}
       isDisabled={isNoteRequired && !note?.trim()}
     >
-      Request Access
+      请求访问权限
     </Button>
   );
 };
@@ -429,7 +429,7 @@ const DurationField = ({
 
   return (
     <Field>
-      <FieldLabel>Duration</FieldLabel>
+      <FieldLabel>时长</FieldLabel>
       <Popover
         open={isPopoverOpen}
         onOpenChange={(nextOpen) => duration.isTemporary && setIsPopoverOpen(nextOpen)}
@@ -448,13 +448,13 @@ const DurationField = ({
           </Button>
         </PopoverTrigger>
         <PopoverContent align="start" className="flex flex-col gap-4">
-          <div className="text-sm text-foreground">Configure timed access</div>
+          <div className="text-sm text-foreground">配置定时访问</div>
           <Controller
             control={form.control}
             name="duration.temporaryRange"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="temporaryRange">Duration</FieldLabel>
+                <FieldLabel htmlFor="temporaryRange">时长</FieldLabel>
                 <DurationInput
                   id="temporaryRange"
                   value={field.value}
@@ -467,7 +467,7 @@ const DurationField = ({
           />
           <div>
             <Button isFullWidth variant="project" onClick={handleApplyDuration}>
-              Apply
+              应用
             </Button>
           </div>
         </PopoverContent>
@@ -477,7 +477,7 @@ const DurationField = ({
           htmlFor="expire-access"
           className={cn(!duration.isTemporary && "text-muted opacity-70")}
         >
-          Expire Access
+          使访问权限过期
         </Label>
         <Checkbox
           id="expire-access"
@@ -490,7 +490,7 @@ const DurationField = ({
       {errors.duration?.temporaryRange && <FieldError errors={[errors.duration.temporaryRange]} />}
       {matchedPolicy?.maxTimePeriod && (
         <FieldDescription>
-          Maximum duration allowed by policy: {matchedPolicy.maxTimePeriod}
+          策略允许的最长持续时间： {matchedPolicy.maxTimePeriod}
         </FieldDescription>
       )}
     </Field>
@@ -584,8 +584,8 @@ export const RequestAccessForm = ({
     if (!matchedPolicy) {
       return (
         <>
-          Access requests are not enabled for <code className="font-mono">{requestedPath}</code> in{" "}
-          {environmentName}. Ask a project admin to add an access policy.
+          尚未为以下对象启用访问请求： <code className="font-mono">{requestedPath}</code> 在{" "}
+          {environmentName}。请联系项目管理员添加访问策略。
         </>
       );
     }
@@ -594,7 +594,7 @@ export const RequestAccessForm = ({
     if (!folderPaths.some((path) => isMatch(path))) {
       return (
         <>
-          No folder matches <code className="font-mono">{requestedPath}</code> in {environmentName}.
+          没有匹配的文件夹 <code className="font-mono">{requestedPath}</code> 在 {environmentName}.
         </>
       );
     }
@@ -643,8 +643,8 @@ export const RequestAccessForm = ({
     if (!currentProject) {
       createNotification({
         type: "error",
-        text: "No workspace found.",
-        title: "Error"
+        text: "未找到工作空间。",
+        title: "错误"
       });
       return;
     }
@@ -669,7 +669,7 @@ export const RequestAccessForm = ({
       createNotification({
         type: "error",
         text: policyMaxDurationMessage(matchedPolicy.maxTimePeriod),
-        title: "Error"
+        title: "错误"
       });
       return;
     }
@@ -692,7 +692,7 @@ export const RequestAccessForm = ({
 
     createNotification({
       type: "success",
-      text: "Successfully requested access"
+      text: "访问请求提交成功"
     });
     form.reset();
     onSuccess?.();
@@ -709,7 +709,7 @@ export const RequestAccessForm = ({
           name="environmentSlug"
           render={({ field }) => (
             <Field>
-              <FieldLabel htmlFor="environmentSlug">Environment</FieldLabel>
+              <FieldLabel htmlFor="environmentSlug">环境</FieldLabel>
               <Combobox
                 modal
                 options={currentProject?.environments ?? []}
@@ -727,8 +727,8 @@ export const RequestAccessForm = ({
                 getOptionValue={(environmentOption) => environmentOption.slug}
                 getOptionLabel={(environmentOption) => environmentOption.name}
                 id="environmentSlug"
-                placeholder="Select an environment"
-                searchPlaceholder="Search environments..."
+                placeholder="选择环境"
+                searchPlaceholder="搜索环境..."
                 searchAriaLabel="Search environments"
               />
             </Field>
@@ -741,10 +741,9 @@ export const RequestAccessForm = ({
             if (!policyPaths.length) {
               return (
                 <Field>
-                  <FieldLabel>Secret Path</FieldLabel>
+                  <FieldLabel>密钥路径</FieldLabel>
                   <FieldError>
-                    Access requests are not enabled in {environmentName}. Ask a project admin to add
-                    an access policy.
+                    尚未在以下位置启用访问请求： {environmentName}。请联系项目管理员添加访问策略。
                   </FieldError>
                 </Field>
               );
@@ -754,8 +753,8 @@ export const RequestAccessForm = ({
             let feedback = (
               <FieldDescription>
                 {isFixedPathsOnly
-                  ? `Only these paths can be requested in ${environmentName}.`
-                  : "Type a folder path or glob. Request the narrowest path you need."}
+                  ? `在 ${environmentName} 中仅可请求这些路径。`
+                  : "输入文件夹路径或 glob 模式。请仅请求所需的最小路径范围。"}
               </FieldDescription>
             );
             if (showPathIssue) feedback = <FieldError>{pathIssue}</FieldError>;
@@ -763,7 +762,7 @@ export const RequestAccessForm = ({
 
             return (
               <Field>
-                <FieldLabel htmlFor="secretPath">Secret Path</FieldLabel>
+                <FieldLabel htmlFor="secretPath">密钥路径</FieldLabel>
                 {isFixedPathsOnly ? (
                   <Combobox
                     modal
@@ -780,8 +779,8 @@ export const RequestAccessForm = ({
                     )}
                     id="secretPath"
                     isError={showPathIssue || Boolean(error)}
-                    placeholder="Select a secret path"
-                    searchPlaceholder="Search secret paths..."
+                    placeholder="选择密钥路径"
+                    searchPlaceholder="搜索密钥路径..."
                     searchAriaLabel="Search secret paths"
                   />
                 ) : (
@@ -805,19 +804,18 @@ export const RequestAccessForm = ({
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              Grants every folder in {environmentName}, including folders created later. Approvers
-              see this request flagged as entire scope.
+              授予以下位置的所有文件夹： {environmentName}，包括之后创建的文件夹。审批人将看到此请求被标记为“全部范围”。
             </AlertDescription>
           </Alert>
         )}
         {requestedPath && !pathIssue && isGlobPath(requestedPath) && (
           <Field>
-            <FieldLabel>Folders Granted</FieldLabel>
+            <FieldLabel>已授权的文件夹</FieldLabel>
             <AccessRequestScope secretPath={requestedPath} environment={selectedEnvironment} />
           </Field>
         )}
         <Field>
-          <FieldLabel>Resources & Permissions</FieldLabel>
+          <FieldLabel>资源与权限</FieldLabel>
           {resourceFields.map((resourceField, index) => {
             const config = RESOURCE_CONFIGS.find((c) => c.subject === resourceField.subject);
             if (!config) return null;
@@ -842,7 +840,7 @@ export const RequestAccessForm = ({
                     size="xs"
                     variant="ghost-muted"
                     className="ml-auto"
-                    aria-label={`Remove ${config.label}`}
+                    aria-label={`移除 ${config.label}`}
                     onClick={() => removeResource(index)}
                   >
                     <XIcon />
@@ -886,7 +884,7 @@ export const RequestAccessForm = ({
                   className="border-dashed text-label hover:text-foreground"
                 >
                   <PlusIcon />
-                  Add resource type
+                  添加资源类型
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -920,17 +918,16 @@ export const RequestAccessForm = ({
           name="note"
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel htmlFor="note">Justification</FieldLabel>
+              <FieldLabel htmlFor="note">理由</FieldLabel>
               <TextArea
                 id="note"
                 {...field}
                 maxLength={255}
-                placeholder="Add the reason for this access request..."
+                placeholder="输入此访问请求的理由..."
               />
               {matchedPolicy?.requireJustification && (
                 <FieldDescription>
-                  This path&apos;s access policy requires a justification explaining why you need
-                  access.
+                  此路径的访问策略要求填写说明您需要访问权限的理由。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -940,7 +937,7 @@ export const RequestAccessForm = ({
       </div>
       <SheetFooter className="justify-end border-t">
         <Button type="button" variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <RequestAccessSubmitButton
           form={form}

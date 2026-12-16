@@ -75,7 +75,7 @@ const Page = () => {
     });
 
     createNotification({
-      text: isCertManager ? "Successfully deleted role" : "Successfully deleted project role",
+      text: isCertManager ? "角色删除成功" : "项目角色删除成功",
       type: "success"
     });
     handlePopUpClose("deleteRole");
@@ -120,7 +120,7 @@ const Page = () => {
                 }}
               >
                 <ChevronLeftIcon aria-hidden className="size-4" />
-                {hidesProjects(currentProject?.type) ? "Roles" : "Project Roles"}
+                {hidesProjects(currentProject?.type) ? "角色" : "项目角色"}
               </Link>
             }
           >
@@ -128,7 +128,7 @@ const Page = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
-                    Options
+                    选项
                     <EllipsisIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -137,25 +137,25 @@ const Page = () => {
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(data.id))) return;
                       createNotification({
-                        text: "Copied ID to clipboard",
+                        text: "已将 ID 复制到剪贴板",
                         type: "info"
                       });
                     }}
                   >
                     <CopyIcon />
-                    Copy ID
+                    复制 ID
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(data.slug))) return;
                       createNotification({
-                        text: "Copied slug to clipboard",
+                        text: "已将 Slug 复制到剪贴板",
                         type: "info"
                       });
                     }}
                   >
                     <CopyIcon />
-                    Copy Slug
+                    复制 Slug
                   </DropdownMenuItem>
                   <ProjectPermissionCan
                     I={ProjectPermissionActions.Edit}
@@ -171,7 +171,7 @@ const Page = () => {
                         isDisabled={!isAllowed}
                       >
                         <PencilIcon />
-                        Edit Role
+                        编辑角色
                       </DropdownMenuItem>
                     )}
                   </ProjectPermissionCan>
@@ -187,7 +187,7 @@ const Page = () => {
                         isDisabled={!isAllowed}
                       >
                         <CopyIcon />
-                        Duplicate Role
+                        复制角色
                       </DropdownMenuItem>
                     )}
                   </ProjectPermissionCan>
@@ -202,7 +202,7 @@ const Page = () => {
                         isDisabled={!isAllowed}
                       >
                         <TrashIcon />
-                        Delete Role
+                        删除角色
                       </DropdownMenuItem>
                     )}
                   </ProjectPermissionCan>
@@ -214,12 +214,9 @@ const Page = () => {
             {isCertManager && isCustomRole && (
               <Alert variant="info">
                 <InfoIcon />
-                <AlertTitle>Custom roles act as Member in Certificate Manager</AlertTitle>
+                <AlertTitle>自定义角色在证书管理中作为成员生效</AlertTitle>
                 <AlertDescription>
-                  In the new Certificate Manager flow, access is granted through Application
-                  memberships (Admin or Member). Permissions defined here only apply to legacy
-                  endpoints — users with this role are treated as Member in Certificate Manager and
-                  only see resources inside Applications they are explicitly added to.
+                  在新的证书管理流程中，访问权限通过应用成员身份（管理员或成员）授予。此处定义的权限仅适用于旧版端点——拥有此角色的用户在证书管理中将被视为成员，且仅能查看其已明确加入的应用内的资源。
                 </AlertDescription>
               </Alert>
             )}

@@ -145,8 +145,8 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
     const grantFailed = (verb: string) =>
       toast({
         tone: "bad",
-        title: `Machine identity ${verb}, but applying the policy grant failed`,
-        description: "You can add it from the identity page.",
+        title: `机器身份已${verb}，但应用策略授权失败`,
+        description: "您可以从身份页面添加。",
         duration: Infinity
       });
     try {
@@ -161,8 +161,8 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
         if (created.authAttachFailed)
           toast({
             tone: "bad",
-            title: "Machine identity created, but attaching Universal Auth failed",
-            description: "Add an auth method from the identity page.",
+            title: "机器身份已创建，但附加 Universal Auth 失败",
+            description: "请从身份页面添加认证方式。",
             duration: Infinity
           });
         else saved("Successfully created machine identity");
@@ -203,8 +203,8 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
       } catch {
         toast({
           tone: "bad",
-          title: "Machine identity created, but attaching Universal Auth failed",
-          description: "Add an auth method from the identity page.",
+          title: "机器身份已创建，但附加 Universal Auth 失败",
+          description: "请从身份页面添加认证方式。",
           duration: Infinity
         });
       }
@@ -226,13 +226,13 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
       <MultiStep
         variant="sheet"
         open
-        title={`Add machine identity to ${accessNoun(scope.projectType)}`}
+        title={`将机器身份添加到 ${accessNoun(scope.projectType)}`}
         completeLabel={currentMode === "assign" ? "Add" : "Create"}
         onOpenChange={(next) => !next && requestDiscard()}
         onComplete={submit}
         steps={[
           {
-            title: "Machine identity",
+            title: "机器身份",
             validate: () => ({
               fields: {
                 name: currentMode === "create" && !name.trim() ? "Name required" : undefined,
@@ -245,7 +245,7 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
                 <Stack gap={8}>
                   <Tabs
                     variant="segmented"
-                    label="Identity assignment mode"
+                    label="身份分配模式"
                     value={currentMode}
                     onChange={(next) => {
                       setMode(next as AddIdentityMode);
@@ -253,31 +253,31 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
                       else setName("");
                     }}
                     tabs={[
-                      { value: "create", label: "Create new" },
-                      { value: "assign", label: "Assign existing" }
+                      { value: "create", label: "新建" },
+                      { value: "assign", label: "分配已有" }
                     ]}
                   />
                   <Muted>
                     {currentMode === "assign"
-                      ? "Reuse an organization machine identity across projects."
-                      : `Creates a machine identity that belongs to ${accessThis(scope.projectType)} only.`}
+                      ? "跨项目复用组织机器身份。"
+                      : `创建一个仅属于 ${accessThis(scope.projectType)} 的机器身份。`}
                   </Muted>
                 </Stack>
                 {currentMode === "create" ? (
-                  <Field label="Name" name="name">
+                  <Field label="名称" name="name">
                     <Input
-                      placeholder="Machine 1"
+                      placeholder="机器 1"
                       autoComplete="off"
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                     />
                   </Field>
                 ) : (
-                  <Field label="Machine identity" name="identity">
+                  <Field label="机器身份" name="identity">
                     <Combobox
-                      label="Machine identity"
-                      placeholder="Select machine identity..."
-                      emptyText="No machine identities available"
+                      label="机器身份"
+                      placeholder="选择机器身份..."
+                      emptyText="暂无可用机器身份"
                       options={assignable.map((identity) => ({
                         value: identity.id,
                         label: identity.name
@@ -287,21 +287,21 @@ const AddIdentityFlow = ({ projectId, onClose }: { projectId: string; onClose: (
                     />
                   </Field>
                 )}
-                <Field label="Role" name="role">
+                <Field label="角色" name="role">
                   <Combobox
-                    label="Role"
-                    placeholder="Select role..."
+                    label="角色"
+                    placeholder="选择角色..."
                     options={roleOptions(roles ?? [])}
                     value={role}
                     onChange={(value) => value && setRole(value)}
                   />
                 </Field>
                 {canGrantPrivileges && templates.length > 0 && (
-                  <Field label="Additional privileges" name="privileges" optional>
+                  <Field label="额外权限" name="privileges" optional>
                     <Combobox
                       multiple
-                      label="Additional privileges"
-                      placeholder="Select additional privileges..."
+                      label="额外权限"
+                      placeholder="选择额外权限..."
                       options={templates.map((template) => ({
                         value: template.id,
                         label: template.name,

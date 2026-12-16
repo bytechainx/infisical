@@ -61,11 +61,11 @@ const draftOf = (group: TGroupOrgMembership): GroupDraft => ({
 
 const managedByColumn = (orgId: string): DataTableColumn<TGroupOrgMembership> => ({
   id: "managedBy",
-  header: "Managed by",
+  header: "管理者",
   render: (group) => (
     <Badge tone="outline">
       <Icon name="building" />
-      {group.orgId !== orgId ? "Root organization" : "Sub-organization"}
+      {group.orgId !== orgId ? "根组织" : "子组织"}
     </Badge>
   )
 });
@@ -94,16 +94,16 @@ const GroupRowMenu = ({
     <DropdownMenuItem
       onSelect={async () => {
         if (await copyText(group.id))
-          toast({ tone: "neutral", title: "Copied group ID to clipboard" });
+          toast({ tone: "neutral", title: "已将用户组 ID 复制到剪贴板" });
       }}
     >
       <Icon name="copy" />
-      Copy group ID
+      复制组 ID
     </DropdownMenuItem>
     {!linked && (
       <DropdownMenuItem disabledReason={canEdit ? undefined : RESTRICTED} onSelect={onManage}>
         <Icon name="user" />
-        Manage members
+        管理成员
       </DropdownMenuItem>
     )}
     <DropdownMenuSeparator />
@@ -113,7 +113,7 @@ const GroupRowMenu = ({
       onSelect={onDelete}
     >
       <Icon name="trash" />
-      {linked ? "Unlink group" : "Delete group"}
+      {linked ? "取消关联用户组" : "删除用户组"}
     </DropdownMenuItem>
   </>
 );
@@ -130,17 +130,17 @@ const RemoveGroupDialog = ({
   const linked = Boolean(group && group.orgId !== orgId);
   return (
     <AlertDialog open={Boolean(group)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText={linked ? "unlink" : "delete"}>
+      <AlertDialogContent tone="danger" confirmText={linked ? "取消关联" : "删除"}>
         <AlertDialogHeader>
           <AlertDialogTitle>
             {linked
-              ? `Are you sure you want to unlink the group "${group?.name ?? ""}" from this sub-organization?`
-              : `Are you sure you want to delete the group named ${group?.name ?? ""}?`}
+              ? `确定要取消用户组“${group?.name ?? ""}”与此子组织的关联吗？`
+              : `确定要删除名为 ${group?.name ?? ""} 的用户组吗？`}
           </AlertDialogTitle>
-          <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+          <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -158,7 +158,7 @@ const RemoveGroupDialog = ({
               onClose();
             }}
           >
-            {linked ? "Unlink" : "Delete"}
+            {linked ? "取消关联" : "删除"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -207,7 +207,7 @@ export const OrgGroupsTab = () => {
   const columns: DataTableColumn<TGroupOrgMembership>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (group) => (
@@ -216,14 +216,14 @@ export const OrgGroupsTab = () => {
     },
     {
       id: "slug",
-      header: "Slug",
+      header: "标识",
       sortable: true,
       grow: true,
       render: (group) => <span>{group.slug}</span>
     },
     {
       id: "role",
-      header: "Organization role",
+      header: "组织角色",
       sortable: true,
       render: (group) => (
         <span
@@ -232,7 +232,7 @@ export const OrgGroupsTab = () => {
           role="presentation"
         >
           <Combobox
-            label={`Organization role for ${group.name}`}
+            label={`${group.name} 的组织角色`}
             value={groupRoleSlug(group)}
             disabledReason={canEdit ? undefined : RESTRICTED}
             options={roles.map((role) => ({ value: role.slug, label: role.name }))}
@@ -254,7 +254,7 @@ export const OrgGroupsTab = () => {
   const rowActions: DataTableRowActions<TGroupOrgMembership> = {
     inline: [
       {
-        label: "Edit group",
+        label: "编辑用户组",
         icon: "pencil",
         disabledReason: (group) => editReason(group.orgId !== orgId, canEdit),
         onSelect: (group) => setDialog({ group: draftOf(group) })
@@ -277,12 +277,12 @@ export const OrgGroupsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Organization group filters"
+        label="组织用户组筛选器"
         editor="batched"
         fields={[
           {
             key: "role",
-            label: "Organization role",
+            label: "组织角色",
             type: "multi-select",
             options: roles.map((role) => ({ value: role.slug, label: role.name }))
           }
@@ -295,8 +295,8 @@ export const OrgGroupsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label={`Search ${orgWord} groups...`}
-            placeholder={`Search ${orgWord} groups...`}
+            aria-label={`搜索 ${orgWord} 用户组...`}
+            placeholder={`搜索 ${orgWord} 用户组...`}
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -312,12 +312,12 @@ export const OrgGroupsTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => !groupsGate.blocked() && setDialog({})}
           >
-            {isSubOrg ? "Add" : "Create"}
+            {isSubOrg ? "添加" : "创建"}
           </Button>
         }
       />
       <DataTable
-        label="Organization groups"
+        label="组织用户组"
         rows={groups}
         columns={columns}
         rowActions={rowActions}
@@ -341,13 +341,13 @@ export const OrgGroupsTab = () => {
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="user" title={`No ${orgWord} groups found`} />
+            <EmptyState size="sm" icon="user" title={`未找到 ${orgWord} 用户组`} />
           )
         }
         pagination={
           !isPending && totalCount > 0 ? (
             <Pagination
-              label="Organization group pages"
+              label="组织用户组页面"
               variant="compact"
               page={page}
               total={totalCount}

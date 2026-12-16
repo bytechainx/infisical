@@ -104,7 +104,7 @@ export const TrendCard = <TPoint extends { period: string }>({
           </LineChart>
         </ChartContainer>
         <SmallText>
-          {`Last ${label}: ${totals.map((entry) => `${entry.label} ${entry.total.toLocaleString()}`).join(", ")}.`}
+          {`上次 ${label}：${totals.map((entry) => `${entry.label} ${entry.total.toLocaleString()}`).join(", ")}。`}
         </SmallText>
       </Stack>
     );
@@ -118,7 +118,7 @@ export const TrendCard = <TPoint extends { period: string }>({
           <ToggleGroup
             type="single"
             value={range}
-            aria-label={`${title} period`}
+            aria-label={`${title} 周期`}
             onValueChange={(next) => next && onRangeChange(next)}
           >
             {ranges.map((entry) => (

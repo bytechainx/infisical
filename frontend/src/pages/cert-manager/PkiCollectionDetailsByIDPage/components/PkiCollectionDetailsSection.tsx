@@ -23,7 +23,7 @@ export const PkiCollectionDetailsSection = ({ collectionId, handlePopUpOpen }: P
   return pkiCollection ? (
     <div className="rounded-lg border border-border-control bg-surface-base p-4">
       <div className="flex items-center justify-between border-b border-border-emphasis pb-4">
-        <h3 className="text-lg font-normal text-foreground">Collection Details</h3>
+        <h3 className="text-lg font-normal text-foreground">集合详情</h3>
         <ProjectPermissionCan
           I={ProjectPermissionActions.Edit}
           a={ProjectPermissionSub.PkiCollections}
@@ -35,7 +35,7 @@ export const PkiCollectionDetailsSection = ({ collectionId, handlePopUpOpen }: P
                   <span className="inline-flex">
                     <IconButton
                       isDisabled={!isAllowed}
-                      aria-label="Edit collection"
+                      aria-label="编辑集合"
                       variant="ghost"
                       size="xs"
                       onClick={() =>
@@ -48,7 +48,7 @@ export const PkiCollectionDetailsSection = ({ collectionId, handlePopUpOpen }: P
                     </IconButton>
                   </span>
                 </TooltipTrigger>
-                <TooltipContent>Edit Collection</TooltipContent>
+                <TooltipContent>编辑集合</TooltipContent>
               </Tooltip>
             );
           }}
@@ -56,14 +56,14 @@ export const PkiCollectionDetailsSection = ({ collectionId, handlePopUpOpen }: P
       </div>
       <div className="pt-4">
         <div className="mb-4">
-          <p className="text-sm font-medium text-label">PKI Collection ID</p>
+          <p className="text-sm font-medium text-label">PKI 集合 ID</p>
           <div className="group flex align-top">
             <p className="text-sm text-label">{pkiCollection.id}</p>
             <div className="opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <Tooltip hoverable delayDuration={50}>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="Copy ID to clipboard"
+                    aria-label="复制 ID 到剪贴板"
                     variant="ghost"
                     size="xs"
                     className="ml-2"
@@ -81,11 +81,11 @@ export const PkiCollectionDetailsSection = ({ collectionId, handlePopUpOpen }: P
           </div>
         </div>
         <div className="mb-4">
-          <p className="text-sm font-medium text-label">Name</p>
+          <p className="text-sm font-medium text-label">名称</p>
           <p className="text-sm text-label">{pkiCollection.name}</p>
         </div>
         <div>
-          <p className="text-sm font-medium text-label">Description</p>
+          <p className="text-sm font-medium text-label">描述</p>
           <p className="text-sm text-label">{pkiCollection.description}</p>
         </div>
       </div>

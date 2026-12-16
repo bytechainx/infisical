@@ -132,8 +132,8 @@ const RemoteDesktopSession = ({
       error={error}
       style={{ flex: 1, minHeight: 480 }}
       details={[
-        ...(selectedHost ? [{ label: "Host", value: selectedHost }] : []),
-        { label: "Account", value: account.name }
+        ...(selectedHost ? [{ label: "主机", value: selectedHost }] : []),
+        { label: "账户", value: account.name }
       ]}
       surface={<div ref={surfaceRef} style={{ width: "100%", height: "100%" }} />}
       onDisconnect={() => {
@@ -171,19 +171,19 @@ export const RemoteDesktopLauncher = ({
   if (hosts.length > 1 && !selectedHost)
     return (
       <AccessCard
-        title="Select a host"
+        title="选择主机"
         footer={
           <Button
             disabledReason={pendingHost ? undefined : "Select a host first"}
             onClick={() => setSelectedHost(pendingHost)}
           >
-            Connect
+            连接
           </Button>
         }
       >
-        <Field label="Host">
+        <Field label="主机">
           <Combobox
-            label="Host"
+            label="主机"
             value={pendingHost}
             onValueChange={setPendingHost}
             options={hosts.map((host) => ({ value: host, label: host }))}

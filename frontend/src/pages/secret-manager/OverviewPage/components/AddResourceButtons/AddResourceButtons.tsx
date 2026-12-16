@@ -136,7 +136,7 @@ export function AddResourceButtons({
       <DropdownMenuTrigger asChild>
         {variant === "object-type" ? (
           <IconButton
-            aria-label={isDisabled ? "Secret draft in progress" : "Add another resource type"}
+            aria-label={isDisabled ? "密钥草稿进行中" : "添加其他资源类型"}
             className="mx-auto border-0 [&>svg]:!size-4"
             isDisabled={isDisabled}
             size="2xs"
@@ -147,47 +147,47 @@ export function AddResourceButtons({
         ) : (
           <Button variant="project">
             <ChevronDown />
-            Add New
+            新增
           </Button>
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align={variant === "object-type" ? "start" : "end"}>
-        <DropdownMenuLabel>Basic</DropdownMenuLabel>
+        <DropdownMenuLabel>基础</DropdownMenuLabel>
         {variant === "toolbar" && (
-          <MenuItemTooltip isDisabled={!canCreateSecrets} content="Access Restricted">
+          <MenuItemTooltip isDisabled={!canCreateSecrets} content="访问受限">
             <DropdownMenuItem
               onClick={selectAction("secret", onAddSecret)}
               isDisabled={!canCreateSecrets}
             >
               <KeyIcon className="text-secret" />
-              New Secret
+              新密钥
             </DropdownMenuItem>
           </MenuItemTooltip>
         )}
-        <MenuItemTooltip isDisabled={!canCreateFolders} content="Access Restricted">
+        <MenuItemTooltip isDisabled={!canCreateFolders} content="访问受限">
           <DropdownMenuItem
             onClick={selectAction("folder", onAddFolder)}
             isDisabled={!canCreateFolders}
           >
             <FolderIcon className="text-folder" />
-            New Folder
+            新建文件夹
           </DropdownMenuItem>
         </MenuItemTooltip>
-        <MenuItemTooltip isDisabled={!canCreateSecrets} content="Access Restricted">
+        <MenuItemTooltip isDisabled={!canCreateSecrets} content="访问受限">
           <DropdownMenuItem
             onClick={selectAction("upload-secrets", onImportSecrets)}
             isDisabled={!canCreateSecrets}
           >
             <UploadIcon className="text-accent" />
-            Upload Secrets
+            上传密钥
           </DropdownMenuItem>
         </MenuItemTooltip>
         <MenuItemTooltip
           isDisabled={!isSecretImportAvailable || !isSingleEnvSelected}
           content={
             !isSecretImportAvailable
-              ? "Access Restricted"
-              : "Select a single environment to import secrets"
+              ? "访问受限"
+              : "选择单个环境以导入密钥"
           }
         >
           <DropdownMenuItem
@@ -195,57 +195,57 @@ export function AddResourceButtons({
             isDisabled={!isSecretImportAvailable || !isSingleEnvSelected}
           >
             <ImportIcon className="text-import" />
-            Import Secrets
+            导入密钥
           </DropdownMenuItem>
         </MenuItemTooltip>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Advanced</DropdownMenuLabel>
-        <MenuItemTooltip isDisabled={!isDyanmicSecretAvailable} content="Access Restricted">
+        <DropdownMenuLabel>高级</DropdownMenuLabel>
+        <MenuItemTooltip isDisabled={!isDyanmicSecretAvailable} content="访问受限">
           <DropdownMenuItem
             onClick={selectAction("dynamic-secret", onAddDyanamicSecret)}
             isDisabled={!isDyanmicSecretAvailable}
           >
             <FingerprintIcon className="text-dynamic-secret" />
-            Add Dynamic Secret
+            添加动态密钥
           </DropdownMenuItem>
         </MenuItemTooltip>
-        <MenuItemTooltip isDisabled={!isSecretRotationAvailable} content="Access Restricted">
+        <MenuItemTooltip isDisabled={!isSecretRotationAvailable} content="访问受限">
           <DropdownMenuItem
             onClick={selectAction("secret-rotation", onAddSecretRotation)}
             isDisabled={!isSecretRotationAvailable}
           >
             <RefreshCwIcon className="text-secret-rotation" />
-            Add Secret Rotation
+            添加密钥轮换
           </DropdownMenuItem>
         </MenuItemTooltip>
         <DropdownMenuItem onClick={selectAction("proxied-service", onAddProxiedService)}>
           <ChevronsLeftRightEllipsisIcon className="text-proxied-service" />
-          Add Proxied Service
+          添加代理服务
         </DropdownMenuItem>
         <MenuItemTooltip
           isDisabled={!isHoneyTokenAvailable || !canCreateHoneyTokens}
-          content="Access Restricted"
+          content="访问受限"
         >
           <DropdownMenuItem
             onClick={selectAction("honey-token", onAddHoneyToken)}
             isDisabled={!isHoneyTokenAvailable || !canCreateHoneyTokens}
           >
             <HexagonIcon className="text-warning" />
-            Add Honey Token
+            添加蜜罐令牌
           </DropdownMenuItem>
         </MenuItemTooltip>
         <DropdownMenuSub onOpenChange={(isOpen) => isOpen && onMenuOpen(variant, "more")}>
           <DropdownMenuSubTrigger>
             <ListPlusIcon />
-            More
+            更多
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <MenuItemTooltip
               isDisabled={isCopySecretsDisabled || !canCopySecrets}
               content={
                 !canCopySecrets
-                  ? "Access Restricted"
-                  : (copySecretsDisabledReason ?? "Copy secrets is unavailable")
+                  ? "访问受限"
+                  : (copySecretsDisabledReason ?? "复制密钥功能不可用")
               }
             >
               <DropdownMenuItem
@@ -253,15 +253,15 @@ export function AddResourceButtons({
                 isDisabled={isCopySecretsDisabled || !canCopySecrets}
               >
                 <ClipboardPasteIcon className="text-accent" />
-                Copy Secrets
+                复制密钥
               </DropdownMenuItem>
             </MenuItemTooltip>
             <MenuItemTooltip
               isDisabled={!canCreateSecretSyncs || !isSingleEnvSelected}
               content={
                 !canCreateSecretSyncs
-                  ? "Access Restricted"
-                  : "Select a single environment to add a secret sync"
+                  ? "访问受限"
+                  : "选择单个环境以添加密钥同步"
               }
             >
               <DropdownMenuItem
@@ -269,7 +269,7 @@ export function AddResourceButtons({
                 isDisabled={!canCreateSecretSyncs || !isSingleEnvSelected}
               >
                 <RefreshCwIcon className="text-accent" />
-                New Secret Sync
+                新建密钥同步
               </DropdownMenuItem>
             </MenuItemTooltip>
             {(hasVaultConnection || hasDopplerConnection) && <DropdownMenuSeparator />}
@@ -278,8 +278,8 @@ export function AddResourceButtons({
                 isDisabled={!canCreateSecrets || !isSingleEnvSelected}
                 content={
                   isSingleEnvSelected
-                    ? "Access Restricted"
-                    : "Select a single environment to import from Vault"
+                    ? "访问受限"
+                    : "选择单个环境以从 Vault 导入"
                 }
               >
                 <DropdownMenuItem
@@ -293,7 +293,7 @@ export function AddResourceButtons({
                       className="mt-0.5 h-4 w-4"
                     />
                   </div>
-                  Add from HashiCorp Vault
+                  从 HashiCorp Vault 添加
                 </DropdownMenuItem>
               </MenuItemTooltip>
             )}
@@ -302,8 +302,8 @@ export function AddResourceButtons({
                 isDisabled={!canCreateSecrets || !isSingleEnvSelected}
                 content={
                   isSingleEnvSelected
-                    ? "Access Restricted"
-                    : "Select a single environment to import from Doppler"
+                    ? "访问受限"
+                    : "选择单个环境以从 Doppler 导入"
                 }
               >
                 <DropdownMenuItem
@@ -317,7 +317,7 @@ export function AddResourceButtons({
                       className="mt-0.5 h-4 w-4"
                     />
                   </div>
-                  Add from Doppler
+                  从 Doppler 添加
                 </DropdownMenuItem>
               </MenuItemTooltip>
             )}

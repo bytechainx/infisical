@@ -16,14 +16,14 @@ export const SecretSyncModalHeader = ({ destination, isConfigured, showDocLink =
     <div className="flex w-full items-start gap-2">
       <div className="flex h-10 w-10 items-center justify-center rounded-md bg-container">
         <ProviderIcon
-          alt={`${destinationDetails.name} logo`}
+          alt={`${destinationDetails.name} 徽标`}
           icon={destinationDetails.image}
           className="h-7 w-7 object-contain"
         />
       </div>
       <div>
         <div className="flex items-center gap-x-2 font-semibold text-label">
-          {destinationDetails.name} Sync
+          {destinationDetails.name} 同步
           {showDocLink && (
             <DocumentationLinkBadge
               href={`https://infisical.com/docs/integrations/secret-syncs/${destination}`}
@@ -32,8 +32,8 @@ export const SecretSyncModalHeader = ({ destination, isConfigured, showDocLink =
         </div>
         <p className="text-sm leading-4 text-muted">
           {isConfigured
-            ? `Edit ${destinationDetails.name} Sync`
-            : `Sync secrets to ${destinationDetails.name}`}
+            ? `编辑 ${destinationDetails.name} 同步`
+            : `将密钥同步至 ${destinationDetails.name}`}
         </p>
       </div>
     </div>

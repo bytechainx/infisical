@@ -261,7 +261,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
     if (selectedCount >= MAX_BULK_SELECTION) {
       createNotification({
         type: "error",
-        text: `You can select up to ${MAX_BULK_SELECTION} change requests at once`
+        text: `一次最多可选择 ${MAX_BULK_SELECTION} 个变更请求`
       });
       return;
     }
@@ -282,7 +282,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
     if (unselected.length > available) {
       createNotification({
         type: "error",
-        text: `You can select up to ${MAX_BULK_SELECTION} change requests at once`
+        text: `一次最多可选择 ${MAX_BULK_SELECTION} 个变更请求`
       });
     }
     setSelectedRequests((prev) => ({
@@ -327,13 +327,13 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
       if (unselected.length > added.length || totalCount > approvals.length) {
         createNotification({
           type: "info",
-          text: `Selected ${added.length} more. You can select up to ${MAX_BULK_SELECTION} change requests at once, so some matching requests were left out.`
+          text: `已额外选择 ${added.length} 项。一次最多可选择 ${MAX_BULK_SELECTION} 个变更请求，因此部分匹配的请求未包含在内。`
         });
       }
     } catch {
       createNotification({
         type: "error",
-        text: "Could not load the matching change requests. Try again."
+        text: "无法加载匹配的变更请求。请重试。"
       });
     } finally {
       setIsSelectingAllMatching(false);
@@ -375,8 +375,8 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
       createNotification({
         type: failedCount ? "warning" : "success",
         text: failedCount
-          ? `Merged ${results.length - failedCount} of ${results.length} change requests. The rest stay selected.`
-          : `Merged ${results.length} change request${results.length === 1 ? "" : "s"}`
+          ? `已合并 ${results.length - failedCount}/${results.length} 个变更请求，其余请求保持选中状态。`
+          : `已合并 ${results.length} 个变更请求${results.length === 1 ? "" : "s"}`
       });
     } catch {
       clearSelection();
@@ -449,10 +449,10 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Change Requests
+            变更请求
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/pr-workflows" />
           </CardTitle>
-          <CardDescription>Review pending and closed change requests</CardDescription>
+          <CardDescription>审核待处理和已关闭的变更请求</CardDescription>
         </CardHeader>
         <CardContent className="@container flex flex-col">
           <div className="mb-4 flex flex-wrap items-center gap-2 @4xl:flex-nowrap">
@@ -463,7 +463,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
               <InputGroupInput
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                placeholder="Search by author, environment, path or secret..."
+                placeholder="按作者、环境、路径或密钥搜索..."
               />
             </InputGroup>
             <Tabs
@@ -488,17 +488,17 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
               <TabsList variant="filled">
                 <TabsTrigger value="open">
                   <GitPullRequestIcon className="size-3.5" />
-                  Open {secretApprovalRequestCount?.open ?? 0}
+                  开启 {secretApprovalRequestCount?.open ?? 0}
                 </TabsTrigger>
                 <TabsTrigger value="close">
                   <CheckIcon className="size-3.5" />
-                  Closed {secretApprovalRequestCount?.closed ?? 0}
+                  已关闭 {secretApprovalRequestCount?.closed ?? 0}
                 </TabsTrigger>
               </TabsList>
             </Tabs>
             <div className="w-42 shrink-0">
               <Combobox
-                aria-label="Filter environments"
+                aria-label="筛选环境"
                 className="w-full"
                 options={environmentOptions}
                 value={environmentOptions.find((option) => option.value === envFilter) ?? null}
@@ -507,15 +507,15 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                 getOptionValue={(option) => option.value}
                 getOptionLabel={(option) => option.label}
                 clearAriaLabel="Clear environment filter"
-                searchPlaceholder="Filter environments"
+                searchPlaceholder="筛选环境"
                 searchAriaLabel="Filter environments"
-                placeholder="All Environments"
+                placeholder="所有环境"
               />
             </div>
             {permission.can(ProjectPermissionMemberActions.Read, ProjectPermissionSub.Member) && (
               <div className="w-42 shrink-0">
                 <Combobox
-                  aria-label="Filter authors"
+                  aria-label="筛选作者"
                   className="w-full"
                   options={authorOptions}
                   value={authorOptions.find((option) => option.value === committerFilter) ?? null}
@@ -524,9 +524,9 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                   getOptionValue={(option) => option.value}
                   getOptionLabel={(option) => option.label}
                   clearAriaLabel="Clear author filter"
-                  searchPlaceholder="Filter authors"
+                  searchPlaceholder="筛选作者"
                   searchAriaLabel="Filter authors"
-                  placeholder="All Authors"
+                  placeholder="所有作者"
                 />
               </div>
             )}
@@ -535,19 +535,19 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  No {statusFilter === "open" ? "Open" : "Closed"} Change Requests
+                  否 {statusFilter === "open" ? "开启" : "已关闭"} 变更请求
                 </EmptyTitle>
                 <EmptyDescription>
                   {statusFilter === "open"
-                    ? "Change requests awaiting review will appear here."
-                    : "Merged and rejected change requests will appear here."}
+                    ? "等待审核的变更请求将显示在此处。"
+                    : "已合并和已拒绝的变更请求将显示在此处。"}
                 </EmptyDescription>
               </EmptyHeader>
               {showConfigurePoliciesCta && (
                 <EmptyContent>
                   <Button variant="project" size="sm" onClick={onConfigurePolicies}>
                     <PlusIcon />
-                    Configure Policy
+                    配置策略
                   </Button>
                 </EmptyContent>
               )}
@@ -556,9 +556,9 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
           {Boolean(!secretApprovalRequests.length && isFiltered && !isApprovalRequestLoading) && (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No Requests Match Filters</EmptyTitle>
+                <EmptyTitle>没有请求匹配筛选条件</EmptyTitle>
                 <EmptyDescription>
-                  No change requests match your current search or filters.
+                  没有匹配当前搜索或筛选条件的变更请求。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -571,7 +571,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                     <TableHead className="w-5">
                       <Checkbox
                         id="change-requests-page-select"
-                        aria-label="Select all change requests on this page"
+                        aria-label="全选此页上的变更请求"
                         isChecked={isPageSelected || isPageIndeterminate}
                         isIndeterminate={isPageIndeterminate}
                         isDisabled={!secretApprovalRequests.length}
@@ -580,24 +580,24 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                       />
                     </TableHead>
                   )}
-                  <TableHead>Change</TableHead>
+                  <TableHead>更改</TableHead>
                   <TableHead
                     sortDirection={getSortDirection(ChangeRequestOrderBy.Environment)}
                     onSortChange={(direction) =>
                       handleSort(ChangeRequestOrderBy.Environment, direction)
                     }
                   >
-                    Environment
+                    环境
                     <ChevronDownIcon
                       className={getSortIconClassName(ChangeRequestOrderBy.Environment)}
                     />
                   </TableHead>
-                  <TableHead>Secret Path</TableHead>
+                  <TableHead>密钥路径</TableHead>
                   <TableHead
                     sortDirection={getSortDirection(ChangeRequestOrderBy.Author)}
                     onSortChange={(direction) => handleSort(ChangeRequestOrderBy.Author, direction)}
                   >
-                    Author
+                    作者
                     <ChevronDownIcon
                       className={getSortIconClassName(ChangeRequestOrderBy.Author)}
                     />
@@ -608,12 +608,12 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                       handleSort(ChangeRequestOrderBy.OpenedAt, direction)
                     }
                   >
-                    Opened
+                    已打开
                     <ChevronDownIcon
                       className={getSortIconClassName(ChangeRequestOrderBy.OpenedAt)}
                     />
                   </TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead>状态</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -695,20 +695,20 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                       : undefined;
                     statusDisplay = hasMerged
                       ? {
-                          label: "Merged",
+                          label: "已合并",
                           type: "success",
                           icon: GitMergeIcon,
                           tooltipContent: closedAt
                         }
                       : {
-                          label: "Rejected",
+                          label: "已拒绝",
                           type: "danger",
                           icon: BanIcon,
                           tooltipContent: closedAt
                         };
                   } else if (secretApproval.canSubmitAutoApproval && !isMergable) {
                     statusDisplay = {
-                      label: "Can Auto-Approve",
+                      label: "可自动批准",
                       type: "project",
                       icon: ZapIcon,
                       tooltipContent:
@@ -717,15 +717,15 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                     };
                   } else if (requiresUserReview) {
                     statusDisplay = {
-                      label: "Needs Review",
+                      label: "需要审核",
                       type: "warning",
                       icon: TriangleAlertIcon
                     };
                   } else if (isMergable) {
-                    statusDisplay = { label: "Pending Merge", type: "info", icon: GitMergeIcon };
+                    statusDisplay = { label: "待合并", type: "info", icon: GitMergeIcon };
                   } else {
                     statusDisplay = {
-                      label: "Review in Progress",
+                      label: "审核进行中",
                       type: "warning",
                       icon: HourglassIcon
                     };
@@ -741,7 +741,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                         <TableCell data-row-interactive>
                           <Checkbox
                             id={`select-change-request-${reqId}`}
-                            aria-label="Select change request"
+                            aria-label="选择变更请求"
                             isChecked={isSelected}
                             variant="project"
                             onCheckedChange={() => toggleRequestSelection(secretApproval)}
@@ -766,19 +766,19 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                           <div className="flex items-center gap-2">
                             <span className="text-foreground">{committerName}</span>
                             {committerUser && committerUserId === userSession.id && (
-                              <Badge variant="neutral">You</Badge>
+                              <Badge variant="neutral">您</Badge>
                             )}
-                            {committerIdentity && <Badge variant="neutral">Machine</Badge>}
+                            {committerIdentity && <Badge variant="neutral">机器</Badge>}
                           </div>
                         ) : (
-                          <span className="text-muted">Deleted User</span>
+                          <span className="text-muted">已删除用户</span>
                         )}
                       </TableCell>
                       <TableCell>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span className="text-muted">
-                              {formatDistance(new Date(createdAt), new Date())} ago
+                              {formatDistance(new Date(createdAt), new Date())} 前
                             </span>
                           </TooltipTrigger>
                           <TooltipContent>
@@ -833,7 +833,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                               <TooltipTrigger asChild>
                                 <span
                                   role="img"
-                                  aria-label="Bulk action failed"
+                                  aria-label="批量操作失败"
                                   className="inline-flex shrink-0 text-danger"
                                 >
                                   <CircleAlertIcon className="size-4" />
@@ -849,7 +849,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                       <TableCell variant="action">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <IconButton variant="ghost" size="xs" aria-label="Request actions">
+                            <IconButton variant="ghost" size="xs" aria-label="请求操作">
                               <EllipsisIcon />
                             </IconButton>
                           </DropdownMenuTrigger>
@@ -861,7 +861,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
                                 search={(prev) => ({ ...prev, requestId: reqId })}
                               >
                                 <EyeIcon />
-                                View Request
+                                查看请求
                               </Link>
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -893,8 +893,8 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
             onClick={selectAllMatching}
           >
             {totalApprovalCount > MAX_BULK_SELECTION
-              ? `Select Up to ${MAX_BULK_SELECTION}`
-              : `Select All ${totalApprovalCount}`}
+              ? `最多选择 ${MAX_BULK_SELECTION} 项`
+              : `全选 ${totalApprovalCount}`}
           </Button>
         )}
         <Button
@@ -904,7 +904,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
           onClick={() => setIsBulkReviewOpen(true)}
         >
           <ListChecksIcon />
-          Review
+          审核
         </Button>
         {canMergeSelection && (
           <Button
@@ -915,7 +915,7 @@ export const SecretApprovalRequest = ({ onConfigurePolicies }: Props) => {
             onClick={mergeSelection}
           >
             <GitMergeIcon />
-            Merge
+            合并
           </Button>
         )}
       </SelectedActionBar>

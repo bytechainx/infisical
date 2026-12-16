@@ -61,14 +61,14 @@ type Draft = ReturnType<typeof draftOf>;
 type Errors = Partial<Record<keyof Draft, string>>;
 
 const CONNECTIONS = {
-  [CaSigningConfigType.VENAFI]: { app: AppConnection.Venafi, label: "Venafi connection" },
+  [CaSigningConfigType.VENAFI]: { app: AppConnection.Venafi, label: "Venafi 连接" },
   [CaSigningConfigType.AZURE_ADCS]: {
     app: AppConnection.AzureADCS,
-    label: "Azure AD CS connection"
+    label: "Azure AD CS 连接"
   }
 } as Partial<Record<CaSigningConfigType, { app: AppConnection; label: string }>>;
 
-const ADCS_CONNECTION = { app: AppConnection.ADCS, label: "ADCS connection" };
+const ADCS_CONNECTION = { app: AppConnection.ADCS, label: "ADCS 连接" };
 
 const validityIssue = (validity: string) =>
   validity && (!Number.isInteger(Number(validity)) || Number(validity) < 1)
@@ -118,14 +118,14 @@ const VenafiFields = ({ draft, errors, patch }: FieldsProps) => {
   );
   return (
     <>
-      <Field label="Application" error={errors.applicationId} wide>
+      <Field label="应用" error={errors.applicationId} wide>
         <Combobox
-          label="Application"
+          label="应用"
           value={draft.applicationId}
           disabled={!hasConnection}
           loading={hasConnection && applications.isPending}
           invalid={Boolean(errors.applicationId)}
-          placeholder={hasConnection ? "Select an application" : "Pick a connection first"}
+          placeholder={hasConnection ? "选择应用" : "请先选择连接"}
           options={(applications.data ?? []).map((application) => ({
             value: application.id,
             label: application.name
@@ -133,14 +133,14 @@ const VenafiFields = ({ draft, errors, patch }: FieldsProps) => {
           onValueChange={(next) => patch({ applicationId: next, issuingTemplateId: "" })}
         />
       </Field>
-      <Field label="Issuing template" error={errors.issuingTemplateId} wide>
+      <Field label="签发模板" error={errors.issuingTemplateId} wide>
         <Combobox
-          label="Issuing template"
+          label="签发模板"
           value={draft.issuingTemplateId}
           disabled={!hasApplication}
           loading={hasApplication && issuingTemplates.isPending}
           invalid={Boolean(errors.issuingTemplateId)}
-          placeholder={hasApplication ? "Select an issuing template" : "Pick an application first"}
+          placeholder={hasApplication ? "选择签发模板" : "请先选择一个应用"}
           options={(issuingTemplates.data ?? []).map((template) => ({
             value: template.id,
             label: template.name
@@ -175,14 +175,14 @@ const TemplateField = ({ draft, errors, patch, isAzure }: FieldsProps & { isAzur
   const hasConnection = Boolean(draft.appConnectionId);
   const templates = useTemplateOptions(isAzure, draft.appConnectionId);
   return (
-    <Field label="Certificate template" error={errors.template} wide>
+    <Field label="证书模板" error={errors.template} wide>
       <Combobox
-        label="Certificate template"
+        label="证书模板"
         value={draft.template}
         disabled={!hasConnection}
         loading={hasConnection && templates.isPending}
         invalid={Boolean(errors.template)}
-        placeholder={hasConnection ? "Select a template" : "Pick a connection first"}
+        placeholder={hasConnection ? "选择模板" : "请先选择连接"}
         options={templates.options}
         onValueChange={(next) => patch({ template: next })}
       />
@@ -192,9 +192,9 @@ const TemplateField = ({ draft, errors, patch, isAzure }: FieldsProps & { isAzur
 
 const ValidityField = ({ draft, errors, patch }: FieldsProps) => (
   <Field
-    label="Validity period (days)"
+    label="有效期（天）"
     optional
-    description="How many days the CA certificate is valid."
+    description="CA 证书的有效天数。"
     error={errors.validityPeriod}
   >
     <Input
@@ -264,7 +264,7 @@ const EditSigningSheet = ({
       <Sheet open={open} onOpenChange={(next) => !next && !update.isPending && requestDiscard()}>
         <SheetContent pending={update.isPending}>
           <SheetHeader>
-            <SheetTitle>Edit signing configuration</SheetTitle>
+            <SheetTitle>编辑签名配置</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <form
@@ -302,21 +302,21 @@ const EditSigningSheet = ({
           </SheetBody>
           <SheetFooter>
             <Button variant="accent" type="submit" form={formId} loading={update.isPending}>
-              Save
+              保存
             </Button>
             <Button
               variant="outline"
               disabledReason={update.isPending ? "Wait for the save to finish" : undefined}
               onClick={requestDiscard}
             >
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to the signing configuration will be lost."
+        description="您对签名配置的更改将会丢失。"
       />
     </>
   );
@@ -356,13 +356,13 @@ export const SigningConfigCard = ({
   return (
     <Card
       variant="framed"
-      title="Signing configuration"
+      title="签名配置"
       action={
         EDITABLE.has(config.type) && (
           <Button
             variant="ghost"
             size="sm"
-            aria-label="Edit signing configuration"
+            aria-label="编辑签名配置"
             disabledReason={caBlock(
               permission,
               ProjectPermissionCertificateAuthorityActions.Edit,
@@ -370,7 +370,7 @@ export const SigningConfigCard = ({
             )}
             onClick={() => setEditing(true)}
           >
-            Edit
+            编辑
           </Button>
         )
       }

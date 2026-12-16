@@ -76,12 +76,12 @@ const TokenSummary = ({
     <TokenDirection direction="output" tokens={usage.outputTokens} />
     {usage.cacheReadInputTokens > 0 && (
       <span className="tabular-nums">
-        {formatTokenCount(usage.cacheReadInputTokens)} cache read
+        {formatTokenCount(usage.cacheReadInputTokens)} 缓存读取
       </span>
     )}
     {usage.cacheWriteInputTokens > 0 && (
       <span className="tabular-nums">
-        {formatTokenCount(usage.cacheWriteInputTokens)} cache write
+        {formatTokenCount(usage.cacheWriteInputTokens)} 缓存写入
       </span>
     )}
   </span>
@@ -108,7 +108,7 @@ const UnknownUsageList = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => (
       <li key={`${entry.provider}-${entry.reason}`} className="flex flex-col gap-0.5">
         <span className="text-xs text-label">
           {llmProviderLabel(entry.provider)}:{" "}
-          {entry.requests === 1 ? "1 request" : `${entry.requests.toLocaleString()} requests`}
+          {entry.requests === 1 ? "1 个请求" : `${entry.requests.toLocaleString()} 个请求`}
         </span>
         <span className="text-sm">
           <CodeText text={llmUnknownUsageMessage(entry.reason)} />
@@ -123,7 +123,7 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
   return (
     <div className="flex w-96 max-w-[calc(100vw-2rem)] flex-col gap-3">
       <div className="flex flex-col gap-0.5 border-b border-border pb-3">
-        <span className="text-xs text-label">Tokens</span>
+        <span className="text-xs text-label">令牌</span>
         <span className="text-sm">
           <TokenSummary usage={usage} />
         </span>
@@ -132,7 +132,7 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
       {/* A hover card portals out of the open sheet, whose scroll lock would otherwise swallow the wheel. */}
       {(usage.models.length > 0 || usage.unknown.length > 0) && (
         <ScrollableContent
-          aria-label="Usage per model"
+          aria-label="各模型用量"
           edgeBehavior="fade"
           outline={false}
           maxHeight="18rem"
@@ -150,7 +150,7 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
                   <span className="flex items-center justify-between gap-3">
                     <span className="flex min-w-0 items-center gap-2">
                       <ProviderMark provider={model.provider} />
-                      <span className="truncate">{model.model ?? "Other models"}</span>
+                      <span className="truncate">{model.model ?? "其他模型"}</span>
                     </span>
                     <span className="shrink-0 tabular-nums">
                       {formatEstimatedCostUsd(model.estimatedCostUsd)}
@@ -162,8 +162,8 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
                       <>
                         <span>
                           {model.requests === 1
-                            ? "1 request"
-                            : `${model.requests.toLocaleString()} requests`}
+                            ? "1 个请求"
+                            : `${model.requests.toLocaleString()} 个请求`}
                         </span>
                         <span aria-hidden>·</span>
                       </>
@@ -172,15 +172,15 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
                     {model.webSearchRequests > 0 && (
                       <>
                         <span aria-hidden>·</span>
-                        <span>{model.webSearchRequests.toLocaleString()} web searches</span>
+                        <span>{model.webSearchRequests.toLocaleString()} 网页搜索</span>
                       </>
                     )}
                   </span>
                   {model.unpricedCalls > 0 && (
                     <span className="text-xs text-warning">
                       {model.unpricedCalls === model.calls
-                        ? "No list price for this model, or for how it ran (speed, service tier or region), so its cost isn't in the estimate."
-                        : "No list price for how some of these calls ran (speed, service tier or region), so their cost isn't in the estimate."}
+                        ? "此模型或其运行方式（速率、服务层级或区域）没有定价，因此其费用未计入估算中。"
+                        : "部分调用的运行方式（速率、服务层级或区域）没有定价，因此其费用未计入估算中。"}
                     </span>
                   )}
                 </li>
@@ -194,7 +194,7 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
                 usage.models.length > 0 && "border-t border-border pt-3"
               )}
             >
-              <p className="text-xs text-label">Not counted</p>
+              <p className="text-xs text-label">不计入</p>
               <UnknownUsageList usage={usage} />
             </div>
           )}
@@ -213,7 +213,7 @@ const EstimatedCostValue = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) =>
   hasLlmEstimate(usage) ? (
     <span className="tabular-nums">{formatEstimatedCostUsd(usage.estimatedCostUsd)}</span>
   ) : (
-    <span className="text-muted">No estimate</span>
+    <span className="text-muted">暂无预估</span>
   );
 
 const dottedTrigger =
@@ -236,7 +236,7 @@ export const SessionLlmCostDetail = ({ usage }: { usage: TAgentVaultSessionLlmUs
             <EstimatedCostValue usage={usage} />
           </span>
           {excluded > 0 && (
-            <span className="truncate text-muted">({excluded.toLocaleString()} excluded)</span>
+            <span className="truncate text-muted">({excluded.toLocaleString()} 已排除）</span>
           )}
         </button>
       </SessionAccessHoverCard>
@@ -269,7 +269,7 @@ const LlmUsageCard = ({ llm }: { llm: TAgentVaultSessionLogLlmDetail }) => {
   if (llm.unknownReason || !llm.calls?.length) {
     return (
       <div className="flex w-max max-w-[min(20rem,calc(100vw-2rem))] flex-col gap-0.5">
-        <span className="text-xs text-label">Usage unknown</span>
+        <span className="text-xs text-label">使用量未知</span>
         <span className="text-sm">
           <CodeText text={llmUnknownUsageMessage(llm.unknownReason ?? "")} />
         </span>
@@ -290,7 +290,7 @@ const LlmUsageCard = ({ llm }: { llm: TAgentVaultSessionLogLlmDetail }) => {
             <li key={index} className="flex flex-col gap-0.5 text-sm">
               <span className="flex min-w-0 items-center gap-2">
                 <ProviderMark provider={llm.provider} />
-                <span className="truncate">{call.model ?? "Unknown model"}</span>
+                <span className="truncate">{call.model ?? "未知模型"}</span>
               </span>
               <span className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted">
                 <TokenSummary usage={callTokens(call)} />
@@ -326,7 +326,7 @@ export const SessionLogLlmRequest = ({
       className="flex w-fit max-w-full min-w-0 items-center gap-1.5 rounded-sm text-left outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       <span className="truncate">{path}</span>
-      <SparklesIcon aria-label="LLM request" className="size-3 shrink-0 text-muted" />
+      <SparklesIcon aria-label="LLM 请求" className="size-3 shrink-0 text-muted" />
     </button>
   </SessionAccessHoverCard>
 );

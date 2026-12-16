@@ -23,21 +23,21 @@ const cassandraFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "cassandra-1.example.com,cassandra-2.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" },
   {
     name: "inputs.localDataCenter",
     type: "text",
-    label: "Local Data Center",
+    label: "本地数据中心",
     placeholder: "datacenter1"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "cassandra",
     layout: "half",
     autoComplete: "off"
@@ -45,15 +45,15 @@ const cassandraFields = [
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     layout: "half",
     autoComplete: "new-password"
   },
   {
     name: "inputs.keyspace",
     type: "text",
-    label: "Keyspace",
+    label: "键空间",
     placeholder: "app_keyspace",
     isOptional: true
   },
@@ -84,7 +84,7 @@ function CassandraFields() {
         <ProviderFields fields={cassandraFields} />
         <SslRejectUnauthorizedField<TCassandraFormValues> />
       </ProviderGroup>
-      <StatementAccordion title="Modify CQL Statements" fields={advancedFields} value="advanced" />
+      <StatementAccordion title="修改 CQL 语句" fields={advancedFields} value="advanced" />
     </>
   );
 }

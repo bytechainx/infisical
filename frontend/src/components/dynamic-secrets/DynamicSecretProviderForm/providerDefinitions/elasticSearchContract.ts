@@ -33,7 +33,7 @@ export const elasticSearchCreateInputsSchema = z.object({
   host: z.string().trim().min(1),
   port: z.coerce.number(),
   auth: elasticSearchAuthSchema,
-  roles: z.array(z.string().trim().min(1)).min(1, "At least one role is required"),
+  roles: z.array(z.string().trim().min(1)).min(1, "至少需要一个角色"),
   ca: z.string().optional(),
   sslRejectUnauthorized: z.boolean().default(true)
 });

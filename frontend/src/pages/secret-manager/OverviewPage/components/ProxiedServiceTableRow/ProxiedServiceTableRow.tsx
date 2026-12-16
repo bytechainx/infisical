@@ -99,7 +99,7 @@ export const ProxiedServiceTableRow = ({
           <Tooltip>
             <TooltipTrigger>
               <IconButton
-                aria-label="Edit proxied service"
+                aria-label="编辑代理服务"
                 variant="ghost"
                 size="xs"
                 className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -109,7 +109,7 @@ export const ProxiedServiceTableRow = ({
                 <EditIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent>Edit</TooltipContent>
+            <TooltipContent>编辑</TooltipContent>
           </Tooltip>
         )}
       </ProjectPermissionCan>
@@ -126,7 +126,7 @@ export const ProxiedServiceTableRow = ({
           <Tooltip>
             <TooltipTrigger>
               <IconButton
-                aria-label="Delete proxied service"
+                aria-label="删除代理服务"
                 variant="ghost"
                 size="xs"
                 className={twMerge(TABLE_ROW_ACTION_BUTTON_CLASS_NAME, "hover:text-danger")}
@@ -136,7 +136,7 @@ export const ProxiedServiceTableRow = ({
                 <Trash2Icon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent>Delete</TooltipContent>
+            <TooltipContent>删除</TooltipContent>
           </Tooltip>
         )}
       </ProjectPermissionCan>
@@ -163,7 +163,7 @@ export const ProxiedServiceTableRow = ({
           {!proxiedService.isEnabled && (
             <Badge variant="neutral">
               <BanIcon />
-              Disabled
+              已禁用
             </Badge>
           )}
           {lastUsedLabel && (
@@ -272,7 +272,7 @@ export const ProxiedServiceTableRow = ({
                   <TableRow>
                     <TableHead aria-hidden="true" className="w-10 max-w-10 min-w-10 p-0" />
                     <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>
-                      Environment
+                      环境
                     </TableHead>
                     <TableHead />
                   </TableRow>

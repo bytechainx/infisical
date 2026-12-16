@@ -41,7 +41,7 @@ export const RequestSecretTab = () => {
       secretRequestId: popUp.deleteSecretRequestConfirmation.data?.id
     });
     createNotification({
-      text: "Successfully deleted secret request",
+      text: "密钥请求删除成功",
       type: "success"
     });
 
@@ -52,10 +52,10 @@ export const RequestSecretTab = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Secret Requests
+          密钥请求
           <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/secret-sharing" />
         </CardTitle>
-        <CardDescription>Manage links that let others send you a secret.</CardDescription>
+        <CardDescription>管理允许他人向您发送密钥的链接。</CardDescription>
         <CardAction>
           <Button
             variant="project"
@@ -64,7 +64,7 @@ export const RequestSecretTab = () => {
             }}
           >
             <ReplyIcon />
-            Request Secret
+            请求密钥
           </Button>
         </CardAction>
       </CardHeader>
@@ -86,17 +86,17 @@ export const RequestSecretTab = () => {
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete secret request?</AlertDialogTitle>
+            <AlertDialogTitle>确定要删除密钥请求吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. The link for
+              此操作无法撤销。以下对象的链接：
               {` ${popUp.deleteSecretRequestConfirmation.data?.name || "this request"} `}
-              will no longer accept a secret.
+              将不再接受密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={onDeleteApproved}>
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

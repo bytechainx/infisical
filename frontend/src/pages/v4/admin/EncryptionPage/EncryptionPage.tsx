@@ -8,8 +8,8 @@ import { StrategyCard } from "./StrategyCard";
 
 export const EncryptionPage = () => (
   <Stack gap={24}>
-    <PageTitle title="Encryption" />
-    <PageHeader title="Encryption" />
+    <PageTitle title="加密" />
+    <PageHeader title="加密" />
     <StrategyCard />
     <RootKeysSection />
   </Stack>

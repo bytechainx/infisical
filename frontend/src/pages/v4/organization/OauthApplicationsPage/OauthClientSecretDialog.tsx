@@ -33,26 +33,24 @@ export const OauthClientSecretDialog = ({
       onEscapeKeyDown={(event) => event.preventDefault()}
     >
       <DialogHeader>
-        <DialogTitle>OAuth client credentials</DialogTitle>
+        <DialogTitle>OAuth 客户端凭据</DialogTitle>
         <DialogDescription>
-          Use these credentials to register {data?.clientName || "this application"} as an OAuth
-          provider on the external platform.
+          使用这些凭据进行注册 {data?.clientName || "此应用"} 作为外部平台上的 OAuth 提供商。
         </DialogDescription>
       </DialogHeader>
       <Stack gap={16}>
         <Alert tone="warn">
           <Icon name="alert" />
           <AlertDescription>
-            The client secret is only shown once. Store it securely. You will not be able to
-            retrieve it again, only rotate it.
+            客户端密钥仅显示一次，请妥善保管。之后您将无法再次查看，只能对其进行轮换。
           </AlertDescription>
         </Alert>
-        <Field label="Client ID" wide>
-          <Snippet label="Client ID" copyLabel="Copy client ID" value={data?.clientId ?? ""} />
+        <Field label="客户端 ID" wide>
+          <Snippet label="客户端 ID" copyLabel="Copy client ID" value={data?.clientId ?? ""} />
         </Field>
-        <Field label="Client secret" wide>
+        <Field label="客户端密钥" wide>
           <Snippet
-            label="Client secret"
+            label="客户端密钥"
             copyLabel="Copy client secret"
             value={data?.clientSecret ?? ""}
           />
@@ -60,7 +58,7 @@ export const OauthClientSecretDialog = ({
       </Stack>
       <DialogFooter>
         <DialogClose asChild>
-          <Button>Done</Button>
+          <Button>完成</Button>
         </DialogClose>
       </DialogFooter>
     </DialogContent>

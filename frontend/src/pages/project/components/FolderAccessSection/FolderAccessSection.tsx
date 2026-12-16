@@ -173,7 +173,7 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
     } else {
       await deleteIdentityAccess.mutateAsync({ ...target, identityId: actor.id });
     }
-    createNotification({ type: "success", text: "Folder access removed" });
+    createNotification({ type: "success", text: "已移除文件夹访问权限" });
     analytics.captureForOrganization(AnalyticsEvent.FolderAccessChanged, currentOrg.id, {
       source: folderAccessChangeSourceOf(actor),
       action: "removed",
@@ -200,18 +200,18 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Folder Access
+            文件夹访问权限
             <DocumentationLinkBadge href={FOLDER_ACCESS_DOCS_URL} />
           </CardTitle>
           <CardDescription>
-            Folder-level access for this {actorNoun}. Overrides{" "}
-            {actor.type === "user" ? "their" : "its"} project roles within each folder.
+            此对象的文件夹级访问权限 {actorNoun}。覆盖{" "}
+            {actor.type === "user" ? "其" : "其"} 在每个文件夹中的项目角色。
           </CardDescription>
           {!hideActions && (
             <CardAction>
               <Button size="xs" variant="outline" onClick={() => openGrantSheet("card_header")}>
                 <PlusIcon />
-                Grant Access
+                授予访问权限
               </Button>
             </CardAction>
           )}
@@ -220,12 +220,12 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
           {isError && (
             <Alert variant="danger">
               <CircleAlertIcon />
-              <AlertTitle>Could not load folder access</AlertTitle>
+              <AlertTitle>无法加载文件夹访问权限</AlertTitle>
               <AlertDescription>
-                <span>Retry to load this {actorNoun}&apos;s folder access.</span>
+                <span>重试加载此 {actorNoun}的文件夹访问权限。</span>
                 <Button size="xs" variant="danger" onClick={() => refetch().catch(() => undefined)}>
                   <RefreshCwIcon />
-                  Retry
+                  重试
                 </Button>
               </AlertDescription>
             </Alert>
@@ -241,10 +241,10 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-2/5">Folder</TableHead>
-                    <TableHead>Environment</TableHead>
-                    <TableHead>Access</TableHead>
-                    <TableHead>Duration</TableHead>
+                    <TableHead className="w-2/5">文件夹</TableHead>
+                    <TableHead>环境</TableHead>
+                    <TableHead>访问</TableHead>
+                    <TableHead>时长</TableHead>
                     {!hideActions && <TableHead variant="action" />}
                   </TableRow>
                 </TableHeader>
@@ -284,11 +284,11 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
                                 <TooltipTrigger asChild>
                                   <Badge variant="neutral" iconPosition="left">
                                     <FolderTreeIcon />
-                                    Recursive
+                                    递归
                                   </Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  Applies to {row.secretPath} and all of its subfolders
+                                  应用于 {row.secretPath} 及其所有子文件夹
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -320,7 +320,7 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
                                   <IconButton
                                     variant="ghost"
                                     size="xs"
-                                    aria-label="Manage folder access"
+                                    aria-label="管理文件夹访问权限"
                                     isDisabled={!canManage}
                                     onClick={(e) => {
                                       setEditTarget(row);
@@ -331,7 +331,7 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
                                   </IconButton>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  {canManage ? "Manage Access" : "Access Restricted"}
+                                  {canManage ? "管理访问权限" : "访问受限"}
                                 </TooltipContent>
                               </Tooltip>
                               <Tooltip>
@@ -339,7 +339,7 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
                                   <IconButton
                                     variant="ghost"
                                     size="xs"
-                                    aria-label="Remove folder access"
+                                    aria-label="移除文件夹访问权限"
                                     className="hover:text-danger"
                                     isDisabled={!canManage}
                                     onClick={(e) => {
@@ -351,7 +351,7 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
                                   </IconButton>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  {canManage ? "Remove Folder Access" : "Access Restricted"}
+                                  {canManage ? "移除文件夹访问权限" : "访问受限"}
                                 </TooltipContent>
                               </Tooltip>
                             </div>
@@ -366,17 +366,17 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
               <Empty className="border">
                 {hasFolderRbacPlan ? (
                   <EmptyHeader>
-                    <EmptyTitle>This {actorNoun} has no folder access</EmptyTitle>
+                    <EmptyTitle>此 {actorNoun} 没有文件夹访问权限</EmptyTitle>
                     <EmptyDescription>
-                      Grant access to a folder to override {actor.type === "user" ? "their" : "its"}{" "}
-                      project roles within it
+                      授予对文件夹的访问权限以覆盖 {actor.type === "user" ? "其" : "其"}{" "}
+                      在其中的项目角色
                     </EmptyDescription>
                   </EmptyHeader>
                 ) : (
                   <EmptyHeader>
-                    <EmptyTitle>Folder access controls aren&apos;t on your plan</EmptyTitle>
+                    <EmptyTitle>您当前的套餐不包含文件夹访问控制</EmptyTitle>
                     <EmptyDescription>
-                      Upgrade to grant this {actorNoun} access to specific folders
+                      升级以授予此项 {actorNoun} 对特定文件夹的访问权限
                     </EmptyDescription>
                   </EmptyHeader>
                 )}
@@ -388,7 +388,7 @@ export const FolderAccessSection = ({ actor, hideActions = false }: Props) => {
                       onClick={() => openGrantSheet("empty_state")}
                     >
                       <PlusIcon />
-                      Grant Access
+                      授予访问权限
                     </Button>
                   </EmptyContent>
                 )}

@@ -23,12 +23,9 @@ export const FlyioSyncOptionsFields = () => {
         <Field className="mb-4">
           <Field orientation="horizontal">
             <FieldContent>
-              <Label htmlFor="flyio-auto-redeploy">Auto-redeploy on secret change</Label>
+              <Label htmlFor="flyio-auto-redeploy">密钥变更时自动重新部署</Label>
               <FieldDescription>
-                Infisical restarts all app machines after syncing or removing secrets so they pick
-                up new values immediately. Fly.io does not expose a way to mark secrets as deployed,
-                so the dashboard may still show them as Staged — confirm deployment via the Fly.io
-                Machines view or app logs.
+                Infisical 在同步或移除密钥后会重启所有应用机器，使其立即获取新值。Fly.io 未提供将密钥标记为已部署的方式，因此控制台可能仍显示为 Staged — 请通过 Fly.io Machines 视图或应用日志确认部署。
               </FieldDescription>
             </FieldContent>
             <Toggle

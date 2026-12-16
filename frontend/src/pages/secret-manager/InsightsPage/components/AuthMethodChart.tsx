@@ -54,9 +54,9 @@ export const AuthMethodChart = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Authentication Methods</CardTitle>
+        <CardTitle>身份验证方式</CardTitle>
         <CardDescription>
-          Distribution of auth methods used for secret access over the past 30 days
+          过去 30 天内用于密钥访问的身份验证方法分布
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -64,7 +64,7 @@ export const AuthMethodChart = () => {
         {!isPending && methods.length === 0 && (
           <Empty className="border-0">
             <EmptyHeader>
-              <EmptyTitle>No secret access data available</EmptyTitle>
+              <EmptyTitle>暂无密钥访问数据</EmptyTitle>
             </EmptyHeader>
           </Empty>
         )}
@@ -145,8 +145,7 @@ export const AuthMethodChart = () => {
                           </TooltipTrigger>
                           <TooltipContent>
                             <p className="max-w-xs text-xs">
-                              Only new requests will display the auth method. Older requests may not
-                              have this information recorded.
+                              仅新请求会显示身份验证方式。较早的请求可能未记录此信息。
                             </p>
                           </TooltipContent>
                         </V3Tooltip>
@@ -162,7 +161,7 @@ export const AuthMethodChart = () => {
               <div className="mt-1 border-t border-border pt-2">
                 <div className="flex items-center gap-3">
                   <span className="size-2.5 shrink-0" />
-                  <span className="flex-1 text-sm font-medium">Total</span>
+                  <span className="flex-1 text-sm font-medium">总计</span>
                   <span className="text-sm text-muted" />
                   <span className="min-w-[60px] text-right text-sm font-medium">
                     {total.toLocaleString()}

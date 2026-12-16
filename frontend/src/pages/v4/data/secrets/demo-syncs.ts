@@ -172,7 +172,7 @@ export const seedSecretSyncs = (
   }),
   demoSync({
     name: "aws-secrets-manager-payments-prod",
-    description: "Production secrets for the payments service",
+    description: "支付服务的生产环境密钥",
     destination: SecretSync.AWSSecretsManager,
     connectionId: DEMO_SYNC_CONNECTIONS[0].id,
     environment: envOf("prod"),

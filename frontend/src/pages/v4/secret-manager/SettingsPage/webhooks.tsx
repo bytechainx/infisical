@@ -94,12 +94,12 @@ const EventsField = ({
 }) => (
   <Field
     wide
-    label="Events"
-    description={value.length ? undefined : "No events selected. The webhook fires on every event."}
+    label="事件"
+    description={value.length ? undefined : "未选择事件。Webhook 将在所有事件发生时触发。"}
   >
     <MultiSelect
-      label="Events"
-      placeholder="Select events"
+      label="事件"
+      placeholder="选择事件"
       allLabel="All events"
       options={EVENT_OPTIONS}
       value={value}
@@ -109,7 +109,7 @@ const EventsField = ({
 );
 
 const TYPE_OPTIONS = [
-  { value: WebhookType.GENERAL, label: "General" },
+  { value: WebhookType.GENERAL, label: "常规" },
   { value: WebhookType.SLACK, label: "Slack" },
   { value: WebhookType.MICROSOFT_TEAMS, label: "Microsoft Teams" }
 ];
@@ -123,7 +123,7 @@ const URL_PLACEHOLDER: Record<WebhookType, string> = {
 const webhookSchema = z
   .object({
     environment: z.string().trim(),
-    webhookUrl: z.string().trim().url("Enter a valid URL"),
+    webhookUrl: z.string().trim().url("请输入有效的 URL"),
     webhookSecretKey: z.string().trim().optional(),
     secretPath: z.string().trim(),
     type: z.nativeEnum(WebhookType)
@@ -214,22 +214,22 @@ const AddWebhookSheet = ({
           }}
         >
           <SheetHeader>
-            <SheetTitle>Add webhook</SheetTitle>
+            <SheetTitle>添加 Webhook</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <Stack gap={16}>
-              <Field wide label="Type">
+              <Field wide label="类型">
                 <Select
-                  label="Type"
+                  label="类型"
                   value={draft.type}
                   options={TYPE_OPTIONS}
                   onChange={(type) => set({ type: type as WebhookType })}
                 />
               </Field>
-              <Field wide label="Environment" error={issues?.environment?.[0]}>
+              <Field wide label="环境" error={issues?.environment?.[0]}>
                 <Combobox
-                  label="Environment"
-                  placeholder="Select an environment"
+                  label="环境"
+                  placeholder="选择环境"
                   value={draft.environment}
                   options={environments}
                   invalid={Boolean(issues?.environment)}
@@ -238,8 +238,8 @@ const AddWebhookSheet = ({
               </Field>
               <Field
                 wide
-                label="Secret path"
-                description="Enter / to match every secret path in the environment."
+                label="密钥路径"
+                description="输入 / 以匹配该环境中的所有密钥路径。"
                 error={issues?.secretPath?.[0]}
               >
                 <Input
@@ -253,12 +253,12 @@ const AddWebhookSheet = ({
               {isGeneral && (
                 <Field
                   wide
-                  label="Secret key"
+                  label="密钥"
                   optional
-                  description="Signs each request so you can verify it came from Infisical."
+                  description="对每个请求进行签名，以便您验证其是否来自 Infisical。"
                 >
                   <Input
-                    placeholder="Provided during webhook setup"
+                    placeholder="在 Webhook 设置期间提供"
                     value={draft.webhookSecretKey}
                     onChange={(event) => set({ webhookSecretKey: event.target.value })}
                   />
@@ -266,7 +266,7 @@ const AddWebhookSheet = ({
               )}
               <Field
                 wide
-                label={isGeneral ? "Webhook URL" : "Incoming webhook URL"}
+                label={isGeneral ? "Webhook 地址" : "传入 Webhook URL"}
                 error={issues?.webhookUrl?.[0]}
               >
                 <Input
@@ -282,10 +282,10 @@ const AddWebhookSheet = ({
           </SheetBody>
           <SheetFooter>
             <Button type="submit" variant="accent" loading={pending}>
-              Create webhook
+              创建 Webhook
             </Button>
             <SheetClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </SheetClose>
           </SheetFooter>
         </form>
@@ -321,7 +321,7 @@ const EditEventsDialog = ({ webhook, onClose }: { webhook: TWebhook; onClose: ()
         >
           <Stack gap={16}>
             <DialogHeader>
-              <DialogTitle>Edit webhook events</DialogTitle>
+              <DialogTitle>编辑 Webhook 事件</DialogTitle>
             </DialogHeader>
             <EventsField value={events} onChange={setEvents} />
             <DialogFooter>
@@ -330,10 +330,10 @@ const EditEventsDialog = ({ webhook, onClose }: { webhook: TWebhook; onClose: ()
                 disabledReason={pending ? "Wait for the save to finish" : undefined}
                 onClick={onClose}
               >
-                Cancel
+                取消
               </Button>
               <Button type="submit" variant="accent" loading={pending}>
-                Save
+                保存
               </Button>
             </DialogFooter>
           </Stack>
@@ -353,7 +353,7 @@ const EventsCell = ({ webhook }: { webhook: TWebhook }) => {
       content={
         enabled.length
           ? enabled.map(eventLabel).join(", ")
-          : "This webhook isn't triggered by any events."
+          : "此 Webhook 未由任何事件触发。"
       }
     >
       <Badge tone="soft">{label}</Badge>
@@ -365,7 +365,7 @@ const StatusCell = ({ webhook }: { webhook: TWebhook }) => {
   if (webhook.isDisabled)
     return (
       <StatusText tone="neutral" icon="minus">
-        Disabled
+        已禁用
       </StatusText>
     );
   const failedRun = webhook.lastStatus === "failed";
@@ -373,13 +373,13 @@ const StatusCell = ({ webhook }: { webhook: TWebhook }) => {
     <Tooltip
       content={
         <Stack gap={4}>
-          <span>Last run {format(new Date(webhook.updatedAt), "MMM d, yyyy, h:mm a")}</span>
+          <span>上次运行 {format(new Date(webhook.updatedAt), "MMM d, yyyy, h:mm a")}</span>
           {webhook.lastRunErrorMessage && <span>{webhook.lastRunErrorMessage}</span>}
         </Stack>
       }
     >
       <StatusText tone={failedRun ? "bad" : "ok"} icon={failedRun ? "alert-c" : "check-c"}>
-        {failedRun ? "Failed" : "Succeeded"}
+        {failedRun ? "失败" : "已成功"}
       </StatusText>
     </Tooltip>
   );
@@ -423,7 +423,7 @@ export const WebhooksSettings = () => {
 
   const test = (webhook: TWebhook) =>
     runOn(webhook, async () => {
-      const loading = toast({ tone: "loading", title: "Triggering webhook" });
+      const loading = toast({ tone: "loading", title: "正在触发 Webhook" });
       try {
         await testWebhook.mutateAsync({ webhookId: webhook.id, projectId });
         saved("Webhook triggered");
@@ -453,26 +453,26 @@ export const WebhooksSettings = () => {
     },
     {
       id: "environment",
-      header: "Environment",
+      header: "环境",
       width: 160,
       render: (webhook) => webhook.environment.name
     },
     {
       id: "secretPath",
-      header: "Secret path",
+      header: "密钥路径",
       width: 180,
       mono: true,
       render: (webhook) => webhook.secretPath || "/"
     },
     {
       id: "events",
-      header: "Events",
+      header: "事件",
       width: 130,
       render: (webhook) => <EventsCell webhook={webhook} />
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 130,
       render: (webhook) =>
         webhook.isDisabled || webhook.lastStatus ? <StatusCell webhook={webhook} /> : null
@@ -482,7 +482,7 @@ export const WebhooksSettings = () => {
   const rowActions: DataTableRowActions<TWebhook> = {
     inline: [
       {
-        label: "Edit events",
+        label: "编辑事件",
         icon: "pencil",
         onSelect: setEditing,
         disabledReason: () => (canEdit ? undefined : RESTRICTED)
@@ -497,7 +497,7 @@ export const WebhooksSettings = () => {
           onSelect={() => test(webhook)}
         >
           <Icon name="send" />
-          Send test
+          发送测试
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={canEdit ? undefined : RESTRICTED}
@@ -505,7 +505,7 @@ export const WebhooksSettings = () => {
           onSelect={() => toggle(webhook)}
         >
           <Icon name={webhook.isDisabled ? "check-c" : "minus"} />
-          {webhook.isDisabled ? "Enable" : "Disable"}
+          {webhook.isDisabled ? "启用" : "禁用"}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -515,7 +515,7 @@ export const WebhooksSettings = () => {
           onSelect={() => setDeleting(webhook)}
         >
           <Icon name="trash" />
-          Delete
+          删除
         </DropdownMenuItem>
       </>
     )
@@ -534,7 +534,7 @@ export const WebhooksSettings = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            Add webhook
+            添加 Webhook
           </Button>
         }
       >
@@ -553,8 +553,8 @@ export const WebhooksSettings = () => {
           <EmptyState
             size="sm"
             icon="webhook"
-            title="No webhooks yet"
-            description="Add one to notify an external service when secrets change."
+            title="暂无 Webhook"
+            description="添加一个以在密钥变更时通知外部服务。"
           />
         )}
       </Card>
@@ -566,13 +566,13 @@ export const WebhooksSettings = () => {
       >
         <AlertDialogContent tone="danger" pending={deletePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete this webhook?</AlertDialogTitle>
+            <AlertDialogTitle>删除此 Webhook？</AlertDialogTitle>
             <AlertDialogDescription>
-              {deleting?.url} stops receiving events. This can&apos;t be undone.
+              {deleting?.url} 将停止接收事件。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -588,7 +588,7 @@ export const WebhooksSettings = () => {
                 }
               }}
             >
-              Delete webhook
+              删除 Webhook
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -14,7 +14,7 @@ import type { TDashboardStats } from "@app/hooks/api/certificates/types";
 const MAX_ALGORITHMS = 5;
 
 const config = {
-  count: { label: "Certificates" }
+  count: { label: "证书" }
 } satisfies ChartConfig;
 
 const axisTick = { fill: "var(--cipher-text2)", style: { fill: "var(--cipher-text2)" } };
@@ -34,7 +34,7 @@ export const AlgorithmReadiness = ({ stats }: { stats: TDashboardStats }) => {
   if (!algorithms.length) return null;
   return (
     <Stack gap={8}>
-      <Meta mono={false}>Most used key algorithms</Meta>
+      <Meta mono={false}>最常用的密钥算法</Meta>
       <ChartContainer
         config={config}
         className="aspect-auto h-40 w-full"

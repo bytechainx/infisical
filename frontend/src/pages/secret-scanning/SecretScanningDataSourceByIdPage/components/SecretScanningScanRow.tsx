@@ -51,18 +51,18 @@ export const SecretScanningScanRow = ({ scan }: Props) => {
 
   const handleCopyId = async () => {
     if (!(await copyToClipboardOrNotify(id))) return;
-    createNotification({ text: "Scan ID copied to clipboard", type: "info" });
+    createNotification({ text: "扫描 ID 已复制到剪贴板", type: "info" });
   };
 
   const renderStatus = () => {
     switch (status) {
       case SecretScanningScanStatus.Queued:
-        return <Badge variant="neutral">Queued</Badge>;
+        return <Badge variant="neutral">排队中</Badge>;
       case SecretScanningScanStatus.Scanning:
         return (
           <Badge variant="info">
             <RotateCwIcon className="animate-spin" />
-            Running
+            运行中
           </Badge>
         );
       case SecretScanningScanStatus.Failed:
@@ -77,7 +77,7 @@ export const SecretScanningScanRow = ({ scan }: Props) => {
         return (
           <Badge variant="success">
             <CheckIcon />
-            Completed
+            已完成
           </Badge>
         );
     }
@@ -95,8 +95,8 @@ export const SecretScanningScanRow = ({ scan }: Props) => {
             </TooltipTrigger>
             <TooltipContent>
               {isHistorical
-                ? "Historical scan: the full history was scanned"
-                : "Realtime scan: new commits were scanned"}
+                ? "历史扫描：已扫描完整历史记录"
+                : "实时扫描：已扫描新提交"}
             </TooltipContent>
           </Tooltip>
           <p className="truncate">{resourceName}</p>
@@ -128,14 +128,14 @@ export const SecretScanningScanRow = ({ scan }: Props) => {
       <TableCell variant="action">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton aria-label="Scan options" variant="ghost" size="sm">
+            <IconButton aria-label="扫描选项" variant="ghost" size="sm">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={handleCopyId}>
               <CopyIcon />
-              Copy Scan ID
+              复制扫描 ID
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -85,7 +85,7 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
         >
           {(isAllowed) => (
             <Field className="mb-4">
-              <FieldLabel>Gateway</FieldLabel>
+              <FieldLabel>网关</FieldLabel>
               {isAllowed ? (
                 <GatewayPicker
                   isDisabled={!isAllowed}
@@ -113,8 +113,7 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    Restricted access. You don&apos;t have permission to attach gateways to
-                    resources.
+                    访问受限。你没有权限将网关附加到资源。
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -127,21 +126,19 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.PaloAltoNetworks].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.PaloAltoNetworks].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(PaloAltoNetworksConnectionMethod).map((method) => {
@@ -159,7 +156,7 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
         />
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-4">
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value="configuration">Configuration</TabsTrigger>
+            <TabsTrigger value="configuration">配置</TabsTrigger>
             <TabsTrigger value="ssl">SSL</TabsTrigger>
           </TabsList>
           <TabsContent value="configuration">
@@ -169,14 +166,13 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials-hostname">
-                    Hostname
+                    主机名
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The IP address or hostname of the management interface of the firewall or
-                        Panorama.
+                        防火墙或 Panorama 管理接口的 IP 地址或主机名。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -184,7 +180,7 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
                     id="credentials-hostname"
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    placeholder="e.g. firewall.example.com"
+                    placeholder="例如 firewall.example.com"
                     isError={Boolean(error?.message)}
                   />
                   <FieldError errors={[error]} />
@@ -198,14 +194,13 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="credentials-username">
-                      Username
+                      用户名
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          A PAN-OS administrator with XML API access to configuration, operational
-                          requests, commit, and import. Use an account dedicated to Infisical.
+                          具有配置、操作请求、提交和导入 XML API 访问权限的 PAN-OS 管理员。请使用专用于 Infisical 的账户。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -213,7 +208,7 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
                       id="credentials-username"
                       value={value}
                       onChange={(e) => onChange(e.target.value)}
-                      placeholder="admin"
+                      placeholder="管理员"
                       isError={Boolean(error?.message)}
                     />
                     <FieldError errors={[error]} />
@@ -226,13 +221,13 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="app-connection-palo-alto-networks-password">
-                      Password
+                      密码
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          The password of the PAN-OS administrator.
+                          PAN-OS 管理员的密码。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -259,13 +254,13 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials-port">
-                    Port <span className="text-muted">(optional)</span>
+                    端口 <span className="text-muted">（可选）</span>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The HTTPS port of the management interface. Defaults to 443.
+                        管理接口的 HTTPS 端口，默认为 443。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -289,7 +284,7 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="ssl-certificate">
-                    SSL Certificate <span className="text-muted">(optional)</span>
+                    SSL 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -308,11 +303,9 @@ export const PaloAltoNetworksConnectionForm = ({ appConnection, onSubmit }: Prop
                 <Field>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        When on, Infisical connects only if the management interface presents a
-                        trusted certificate. PAN-OS uses a self-signed certificate by default, so
-                        add its CA certificate above or turn this off.
+                        开启时，仅当管理接口提供受信任证书时，Infisical 才会连接。PAN-OS 默认使用自签名证书，因此请在上方添加其 CA 证书或关闭此选项。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

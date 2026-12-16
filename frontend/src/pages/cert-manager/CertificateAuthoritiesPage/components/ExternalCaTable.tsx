@@ -64,7 +64,7 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
   const toggleDeleteProtection = async (id: string, type: CaType, hasDeleteProtection: boolean) => {
     await updateCa({ id, type, hasDeleteProtection });
     createNotification({
-      text: `Delete protection ${hasDeleteProtection ? "enabled" : "disabled"}`,
+      text: `删除保护 ${hasDeleteProtection ? "enabled" : "disabled"}`,
       type: "success"
     });
   };
@@ -83,7 +83,7 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No existing external certificate authorities</EmptyTitle>
+          <EmptyTitle>暂无现有外部证书颁发机构</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -93,9 +93,9 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Status</TableHead>
+          <TableHead>名称</TableHead>
+          <TableHead>类型</TableHead>
+          <TableHead>状态</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -131,7 +131,7 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
               <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <IconButton variant="ghost" size="xs" aria-label="CA actions">
+                    <IconButton variant="ghost" size="xs" aria-label="CA 操作">
                       <MoreHorizontalIcon />
                     </IconButton>
                   </DropdownMenuTrigger>
@@ -155,7 +155,7 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
                           }}
                         >
                           <PencilIcon />
-                          Edit CA
+                          编辑 CA
                         </DropdownMenuItem>
                       )}
                     </ProjectPermissionCan>
@@ -202,7 +202,7 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
                           }}
                         >
                           {ca.hasDeleteProtection ? <ShieldOffIcon /> : <ShieldCheckIcon />}
-                          {`${ca.hasDeleteProtection ? "Disable" : "Enable"} Delete Protection`}
+                          {`${ca.hasDeleteProtection ? "Disable" : "Enable"} 删除保护`}
                         </DropdownMenuItem>
                       )}
                     </ProjectPermissionCan>
@@ -225,7 +225,7 @@ export const ExternalCaTable = ({ handlePopUpOpen }: Props) => {
                           }}
                         >
                           <Trash2Icon />
-                          Delete CA
+                          删除 CA
                         </DeleteCaMenuItem>
                       )}
                     </ProjectPermissionCan>

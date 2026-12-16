@@ -65,8 +65,8 @@ export const AddSecretScanningResourcesButton = ({ dataSource }: Props) => {
     setIsAddAllOpen(false);
     createNotification({
       text: added.length
-        ? `Added ${added.length} ${added.length === 1 ? singularNoun : pluralNoun}. ${getAddedResourceScanDescription(dataSource)}`
-        : `Every ${singularNoun} the connection can access is already added.`,
+        ? `已添加 ${added.length} ${added.length === 1 ? singularNoun : pluralNoun}。${getAddedResourceScanDescription(dataSource)}`
+        : `此连接可访问的所有 ${singularNoun} 均已添加。`,
       type: "success"
     });
   };
@@ -82,13 +82,13 @@ export const AddSecretScanningResourcesButton = ({ dataSource }: Props) => {
             <DropdownMenuTrigger asChild>
               <Button variant="ss" isDisabled={!isAllowed || dataSource.isDisconnected}>
                 <ChevronDownIcon />
-                Add {singularTitle}
+                添加 {singularTitle}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => setIsSheetOpen(true)}>
                 <PlusIcon />
-                Add {singularTitle}
+                添加 {singularTitle}
               </DropdownMenuItem>
               <Tooltip hoverable delayDuration={50} open={isAddAllUnsupported ? undefined : false}>
                 <TooltipTrigger asChild>
@@ -98,11 +98,11 @@ export const AddSecretScanningResourcesButton = ({ dataSource }: Props) => {
                     onClick={() => setIsAddAllOpen(true)}
                   >
                     <ListPlusIcon />
-                    Add All {pluralTitle}
+                    全部添加 {pluralTitle}
                   </DropdownMenuItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
-                  Without a group, add projects individually so each one is watched for new commits.
+                  若不使用用户组，请逐个添加项目，以便监控每个项目的新提交。
                 </TooltipContent>
               </Tooltip>
             </DropdownMenuContent>
@@ -117,16 +117,16 @@ export const AddSecretScanningResourcesButton = ({ dataSource }: Props) => {
       <AlertDialog open={isAddAllOpen} onOpenChange={setIsAddAllOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Add all {pluralNoun}?</AlertDialogTitle>
+            <AlertDialogTitle>全部添加 {pluralNoun}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Every {singularNoun} the {SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name}{" "}
-              connection can access will be added. {getAddedResourceScanDescription(dataSource)}
+              每 {singularNoun} 该 {SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name}{" "}
+              连接可访问的内容将被添加。 {getAddedResourceScanDescription(dataSource)}
               {dataSource.isDiscoveryEnabled &&
-                ` ${pluralTitle} created later are added automatically.`}
+                `后续创建的 ${pluralTitle} 将自动添加。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={addAllResources.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={addAllResources.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="ss"
               isPending={addAllResources.isPending}
@@ -135,7 +135,7 @@ export const AddSecretScanningResourcesButton = ({ dataSource }: Props) => {
                 handleAddAll();
               }}
             >
-              Add All {pluralTitle}
+              全部添加 {pluralTitle}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

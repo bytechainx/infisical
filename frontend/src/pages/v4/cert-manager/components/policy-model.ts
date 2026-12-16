@@ -107,9 +107,9 @@ export const COMMON_NAME_REFERENCE = "{{request.commonName}}";
 export const COMMON_NAME_REFERENCE_LABEL = "Same as common name";
 
 export const EFFECT_OPTIONS: { value: RuleEffect; label: string }[] = [
-  { value: "deny", label: "Deny" },
-  { value: "allow", label: "Allow" },
-  { value: "require", label: "Require" }
+  { value: "deny", label: "拒绝" },
+  { value: "allow", label: "允许" },
+  { value: "require", label: "要求" }
 ];
 
 export const KEY_USAGES = [
@@ -210,9 +210,9 @@ export const signatureToApi = (algorithm: string) => API_SIGNATURE[algorithm] ??
 export const keyToApi = (algorithm: string) => API_KEY[algorithm] ?? algorithm;
 
 export const POLICY_STATE_OPTIONS: { value: PolicyState; label: string }[] = [
-  { value: "denied", label: "Deny" },
-  { value: "allowed", label: "Allow" },
-  { value: "required", label: "Require" }
+  { value: "denied", label: "拒绝" },
+  { value: "allowed", label: "允许" },
+  { value: "required", label: "要求" }
 ];
 
 export const POLICY_STATE_LABELS: Record<PolicyState, string> = {
@@ -249,7 +249,7 @@ type ExtensionPreset = {
 const EXTENSION_PRESETS: Record<string, ExtensionPreset> = {
   "1.3.6.1.5.5.7.1.24": {
     critical: false,
-    label: "TLS feature (must-staple)",
+    label: "TLS 特性 (must-staple)",
     placeholder: "5",
     validate: (value) =>
       /^[0-9]{1,5}(,[0-9]{1,5})*$/.test(value)
@@ -258,7 +258,7 @@ const EXTENSION_PRESETS: Record<string, ExtensionPreset> = {
   },
   "1.3.6.1.4.1.311.25.2": {
     critical: false,
-    label: "AD SID security extension",
+    label: "AD SID 安全扩展",
     placeholder: "S-1-5-21-...",
     validate: (value) =>
       /^S-1-[0-9]{1,10}(-[0-9]{1,10}){1,14}$/.test(value)
@@ -267,8 +267,8 @@ const EXTENSION_PRESETS: Record<string, ExtensionPreset> = {
   },
   "1.3.6.1.4.1.311.20.2": {
     critical: false,
-    label: "Certificate template name",
-    placeholder: "Machine",
+    label: "证书模板名称",
+    placeholder: "机器",
     validate: (value) => {
       if (value.length > 64) return "Template name cannot exceed 64 characters";
       return Array.from(value).some((character) => (character.codePointAt(0) ?? 0) > 0xffff)
@@ -278,7 +278,7 @@ const EXTENSION_PRESETS: Record<string, ExtensionPreset> = {
   },
   "1.3.6.1.4.1.311.21.7": {
     critical: false,
-    label: "Certificate template information",
+    label: "证书模板信息",
     placeholder: "1.3.6.1.4.1.311.21.8.1.2:100.3",
     validate: (value) =>
       TEMPLATE_INFORMATION_PATTERN.test(value)
@@ -441,10 +441,10 @@ const UNIT_NOUN: Record<DurationUnit, string> = {
 };
 
 export const DURATION_UNITS: { value: DurationUnit; label: string }[] = [
-  { value: "hours", label: "Hours" },
-  { value: "days", label: "Days" },
-  { value: "months", label: "Months" },
-  { value: "years", label: "Years" }
+  { value: "hours", label: "小时" },
+  { value: "days", label: "天" },
+  { value: "months", label: "月" },
+  { value: "years", label: "年" }
 ];
 
 const parseValidity = (max?: string): PolicyDraft["validity"] => {

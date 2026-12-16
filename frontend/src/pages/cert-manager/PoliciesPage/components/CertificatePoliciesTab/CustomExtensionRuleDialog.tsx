@@ -41,9 +41,9 @@ export type TCustomExtensionRuleDraft = {
 };
 
 const INCLUDE_OPTIONS = [
-  { value: CertExtensionInclude.ALLOWED, label: "Allowed" },
-  { value: CertExtensionInclude.REQUIRED, label: "Required" },
-  { value: CertExtensionInclude.DENIED, label: "Denied" }
+  { value: CertExtensionInclude.ALLOWED, label: "允许" },
+  { value: CertExtensionInclude.REQUIRED, label: "必填" },
+  { value: CertExtensionInclude.DENIED, label: "已拒绝" }
 ] as const;
 
 export const CUSTOM_EXTENSION_CRITICALITY_LABELS: Record<string, string> = {
@@ -121,19 +121,18 @@ export const CustomExtensionRuleDialog = ({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {isEdit ? "Edit custom extension rule" : "Add custom extension rule"}
+            {isEdit ? "编辑自定义扩展规则" : "添加自定义扩展规则"}
           </DialogTitle>
           <DialogDescription>
-            Add one value pattern for an object identifier. Add several rules for the same OID to
-            accept more than one value.
+            为对象标识符添加一个值模式。为同一 OID 添加多条规则即可接受多个值。
           </DialogDescription>
         </DialogHeader>
         <DialogBody className="space-y-4">
           <Field>
-            <FieldLabel>Object identifier</FieldLabel>
+            <FieldLabel>对象标识符</FieldLabel>
             <FieldContent>
               <CustomExtensionOidSelect
-                placeholder="Select or enter an OID"
+                placeholder="选择或输入 OID"
                 value={draft.oid}
                 onChange={(oid) => {
                   setDraft((current) => ({ ...current, oid }));
@@ -146,24 +145,24 @@ export const CustomExtensionRuleDialog = ({
           </Field>
 
           <Field>
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <FieldContent>
               <Input
-                placeholder="e.g. Device compliance marker"
+                placeholder="例如 设备合规标记"
                 value={isPreset ? customExtensionLabelFor(draft.oid) : draft.label}
                 disabled={isPreset}
                 onChange={(e) => setDraft((current) => ({ ...current, label: e.target.value }))}
               />
               <FieldDescription>
                 {isPreset
-                  ? "Infisical names this extension."
-                  : "Optional label, shown wherever this extension appears."}
+                  ? "Infisical 将为此扩展命名。"
+                  : "可选标签，将在显示此扩展的所有位置展示。"}
               </FieldDescription>
             </FieldContent>
           </Field>
 
           <Field>
-            <FieldLabel>Rule</FieldLabel>
+            <FieldLabel>规则</FieldLabel>
             <FieldContent>
               <Select
                 value={draft.include}
@@ -171,7 +170,7 @@ export const CustomExtensionRuleDialog = ({
                   setDraft((current) => ({ ...current, include: value as CertExtensionInclude }))
                 }
               >
-                <SelectTrigger className="w-full" aria-label="Rule">
+                <SelectTrigger className="w-full" aria-label="规则">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent position="popper">
@@ -186,7 +185,7 @@ export const CustomExtensionRuleDialog = ({
           </Field>
 
           <Field>
-            <FieldLabel>Criticality</FieldLabel>
+            <FieldLabel>严重程度</FieldLabel>
             <FieldContent>
               <Select
                 value={
@@ -201,7 +200,7 @@ export const CustomExtensionRuleDialog = ({
                   }))
                 }
               >
-                <SelectTrigger className="w-full" aria-label="Criticality">
+                <SelectTrigger className="w-full" aria-label="严重程度">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent position="popper">
@@ -213,13 +212,13 @@ export const CustomExtensionRuleDialog = ({
                 </SelectContent>
               </Select>
               {isPreset && (
-                <FieldDescription>Fixed by this extension&apos;s specification.</FieldDescription>
+                <FieldDescription>由该扩展规范固定。</FieldDescription>
               )}
             </FieldContent>
           </Field>
 
           <Field>
-            <FieldLabel>Value pattern</FieldLabel>
+            <FieldLabel>值模式</FieldLabel>
             <FieldContent>
               <Input
                 placeholder="*"
@@ -227,17 +226,17 @@ export const CustomExtensionRuleDialog = ({
                 onChange={(e) => setDraft((current) => ({ ...current, value: e.target.value }))}
               />
               <FieldDescription>
-                One value this rule matches, with * as a wildcard. Use * alone for any value.
+                此规则匹配的单个值，可使用 * 作为通配符。单独使用 * 表示匹配任意值。
               </FieldDescription>
             </FieldContent>
           </Field>
         </DialogBody>
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button type="button" onClick={handleConfirm}>
-            {isEdit ? "Save rule" : "Add extension"}
+            {isEdit ? "保存规则" : "添加扩展"}
           </Button>
         </DialogFooter>
       </DialogContent>

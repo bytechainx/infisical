@@ -91,7 +91,7 @@ export const SubOrgDialog = ({
         <DialogContent pending={pending}>
           <DialogHeader>
             <DialogTitle>
-              {current ? "Edit sub-organization" : "Create sub-organization"}
+              {current ? "编辑子组织" : "创建子组织"}
             </DialogTitle>
           </DialogHeader>
           <form
@@ -104,7 +104,7 @@ export const SubOrgDialog = ({
             }}
           >
             <Stack gap={16}>
-              <Field label="Name" error={errors.name}>
+              <Field label="名称" error={errors.name}>
                 <Input
                   value={name}
                   placeholder="Acme Corp"
@@ -117,10 +117,10 @@ export const SubOrgDialog = ({
                 />
               </Field>
               <Field
-                label="Slug"
+                label="标识"
                 optional
                 error={errors.slug}
-                description={current ? undefined : "Generated from the name when left empty."}
+                description={current ? undefined : "留空时将根据名称自动生成。"}
               >
                 <Input
                   mono
@@ -145,10 +145,10 @@ export const SubOrgDialog = ({
               }
               onClick={guard.requestDiscard}
             >
-              Cancel
+              取消
             </Button>
             <Button type="submit" form={formId} loading={pending}>
-              {current ? "Save" : "Create sub-organization"}
+              {current ? "保存" : "创建子组织"}
             </Button>
           </DialogFooter>
         </DialogContent>

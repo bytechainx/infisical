@@ -34,7 +34,7 @@ export const AgentVaultFreeUsageMeter = () => {
         <div className="mb-1 hidden justify-center group-data-[collapsible=icon]:flex">
           <span
             role="img"
-            aria-label={`Free Agent Vault requests: ${summary}`}
+            aria-label={`免费 Agent Vault 请求：${summary}`}
             title={summary}
             className={twMerge("size-2 rounded-full bg-warning", isLimitReached && "bg-danger")}
           />
@@ -42,16 +42,16 @@ export const AgentVaultFreeUsageMeter = () => {
       )}
       <div className="mx-2 mb-1 rounded-md border border-border bg-container p-3 group-data-[collapsible=icon]:hidden">
         <div className="flex items-center gap-2">
-          <span className="flex-1 text-sm font-medium">Free</span>
+          <span className="flex-1 text-sm font-medium">免费</span>
           {canAddPaymentMethod && (
             <Button variant="outline" size="xs" onClick={() => openAddPaymentMethod(summary)}>
-              Add Payment Method
+              添加付款方式
             </Button>
           )}
         </div>
         <div
           role="progressbar"
-          aria-label="Free requests used this month"
+          aria-label="本月已使用的免费请求数"
           aria-valuemin={0}
           aria-valuemax={freeUsage.limit}
           aria-valuenow={Math.min(freeUsage.used, freeUsage.limit)}

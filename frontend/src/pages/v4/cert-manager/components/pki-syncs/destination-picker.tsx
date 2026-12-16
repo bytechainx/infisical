@@ -16,7 +16,7 @@ export const PkiSyncDestinationPicker = ({
 }) => {
   const { data: options, isPending } = useV4Adapter("pkiSyncs").useSyncOptions();
 
-  if (isPending) return <Loader label="Loading services" />;
+  if (isPending) return <Loader label="正在加载服务" />;
 
   return (
     <Stack gap={24}>
@@ -34,21 +34,21 @@ export const PkiSyncDestinationPicker = ({
         })}
         onSelect={(destination) => onSelect(destination as PkiSync)}
         searchLabel="Search certificate sync services"
-        searchPlaceholder="Search services..."
+        searchPlaceholder="搜索服务..."
         noun="services"
       />
       <SmallText muted>
-        Don&apos;t see the service you need?{" "}
+        找不到您要找的服务？{" "}
         <a href="https://community.infisical.com" target="_blank" rel="noopener noreferrer">
-          Let us know in the community forum
+          在社区论坛告诉我们
         </a>{" "}
-        or{" "}
+        或{" "}
         <a
           href="https://github.com/Infisical/infisical/discussions"
           target="_blank"
           rel="noopener noreferrer"
         >
-          request it on GitHub
+          在 GitHub 上申请
         </a>
         .
       </SmallText>

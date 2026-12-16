@@ -18,20 +18,20 @@ export const ViewSalesforceOauthCredentialsRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay isSensitive label="Consumer Key">
+          <CredentialDisplay isSensitive label="消费者密钥">
             {activeCredentials?.consumerKey}
           </CredentialDisplay>
-          <CredentialDisplay isSensitive label="Consumer Secret">
+          <CredentialDisplay isSensitive label="消费者密钥">
             {activeCredentials?.consumerSecret}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay isSensitive label="Consumer Key">
+          <CredentialDisplay isSensitive label="消费者密钥">
             {inactiveCredentials?.consumerKey}
           </CredentialDisplay>
-          <CredentialDisplay isSensitive label="Consumer Secret">
+          <CredentialDisplay isSensitive label="消费者密钥">
             {inactiveCredentials?.consumerSecret}
           </CredentialDisplay>
         </>

@@ -233,7 +233,7 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
     });
 
     createNotification({
-      text: `Successfully ${isAutoSyncEnabled ? "enabled" : "disabled"} auto-sync for ${destinationName} Sync`,
+      text: `已成功为 ${destinationName} 同步 ${isAutoSyncEnabled ? "enabled" : "disabled"} 自动同步`,
       type: "success"
     });
   };
@@ -248,7 +248,7 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
     });
 
     createNotification({
-      text: `Successfully triggered ${destinationName} Sync`,
+      text: `已成功触发 ${destinationName} 同步`,
       type: "success"
     });
   };
@@ -264,20 +264,20 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             ref={searchInputRef}
-            placeholder="Search certificate syncs..."
+            placeholder="搜索证书同步..."
           />
         </InputGroup>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Filter certificate syncs"
+              aria-label="筛选证书同步"
               variant={isTableFiltered ? "project" : "outline"}
             >
               <FilterIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="max-h-[70vh] thin-scrollbar overflow-y-auto" align="end">
-            <DropdownMenuLabel>Status</DropdownMenuLabel>
+            <DropdownMenuLabel>状态</DropdownMenuLabel>
             {[PkiSyncStatus.Running, PkiSyncStatus.Succeeded, PkiSyncStatus.Failed].map(
               (status) => (
                 <DropdownMenuCheckboxItem
@@ -303,7 +303,7 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
                 </DropdownMenuCheckboxItem>
               )
             )}
-            <DropdownMenuLabel>Service</DropdownMenuLabel>
+            <DropdownMenuLabel>服务</DropdownMenuLabel>
             {pkiSyncs.length ? (
               [...new Set(pkiSyncs.map(({ destination }) => destination))].map((destination) => {
                 const { name, image } = PKI_SYNC_MAP[destination];
@@ -323,7 +323,7 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
                     key={destination}
                   >
                     <div className="flex items-center gap-2">
-                      <ProviderIcon alt={`${name} integration`} icon={image} className="h-4 w-4" />
+                      <ProviderIcon alt={`${name} 集成`} icon={image} className="h-4 w-4" />
                       <span>{name}</span>
                     </div>
                   </DropdownMenuCheckboxItem>
@@ -331,7 +331,7 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
               })
             ) : (
               <DropdownMenuLabel className="font-normal text-muted">
-                No Certificate Syncs Configured
+                未配置证书同步
               </DropdownMenuLabel>
             )}
           </DropdownMenuContent>
@@ -346,21 +346,21 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
                 className="w-1/2 cursor-pointer"
                 onClick={() => handleSort(PkiSyncsOrderBy.Name)}
               >
-                Name
+                名称
                 {renderSortIcon(PkiSyncsOrderBy.Name)}
               </TableHead>
               <TableHead
                 className="w-1/4 cursor-pointer"
                 onClick={() => handleSort(PkiSyncsOrderBy.Destination)}
               >
-                Destination
+                目标
                 {renderSortIcon(PkiSyncsOrderBy.Destination)}
               </TableHead>
               <TableHead
                 className="w-1/4 min-w-42 cursor-pointer"
                 onClick={() => handleSort(PkiSyncsOrderBy.Status)}
               >
-                Status
+                状态
                 {renderSortIcon(PkiSyncsOrderBy.Status)}
               </TableHead>
               <TableHead className="w-5" />
@@ -385,12 +385,12 @@ export const PkiSyncsTable = ({ pkiSyncs, applicationName }: Props) => {
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>
-              {pkiSyncs.length ? "No syncs match search..." : "No syncs configured yet"}
+              {pkiSyncs.length ? "没有符合搜索条件的同步..." : "尚未配置任何同步"}
             </EmptyTitle>
             <EmptyDescription>
               {pkiSyncs.length
-                ? "Try adjusting your search or filters"
-                : "Create a sync to get started"}
+                ? "请尝试调整搜索条件或筛选器"
+                : "创建同步即可开始"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

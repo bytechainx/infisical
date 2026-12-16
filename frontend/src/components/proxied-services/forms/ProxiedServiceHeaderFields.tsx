@@ -64,12 +64,12 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
       <Tabs value={headerMode} onValueChange={handleModeChange}>
         <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="text-sm font-medium">Header Rewrites</p>
-            <p className="mt-1 text-xs text-muted">Sets these headers on every request.</p>
+            <p className="text-sm font-medium">请求头重写</p>
+            <p className="mt-1 text-xs text-muted">在每次请求中设置这些请求头。</p>
           </div>
-          <TabsList aria-label="Header rewrite modes">
-            <TabsTrigger value={HeaderRewritingMode.Headers}>Custom Headers</TabsTrigger>
-            <TabsTrigger value={HeaderRewritingMode.BasicAuth}>Basic Auth</TabsTrigger>
+          <TabsList aria-label="请求头重写模式">
+            <TabsTrigger value={HeaderRewritingMode.Headers}>自定义请求头</TabsTrigger>
+            <TabsTrigger value={HeaderRewritingMode.BasicAuth}>Basic 认证</TabsTrigger>
           </TabsList>
         </div>
 
@@ -77,16 +77,16 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
           <div className="flex flex-col gap-3 rounded-md border border-border bg-container/50 p-4">
             {headerFields.fields.length === 0 && (
               <p className="text-center text-sm text-muted">
-                No headers added. Click below to add.
+                尚未添加请求头。点击下方以添加。
               </p>
             )}
             {headerFields.fields.map((row, i) => (
               <div key={row.id} className="flex items-start gap-3">
                 <Field className="flex-1">
-                  {i === 0 && <FieldLabel className="text-xs">Name</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">名称</FieldLabel>}
                   <FieldContent>
                     <Input
-                      placeholder="Authorization"
+                      placeholder="授权"
                       isError={Boolean(errors.headers?.[i]?.headerName)}
                       {...register(`headers.${i}.headerName`)}
                     />
@@ -94,13 +94,13 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
                   </FieldContent>
                 </Field>
                 <Field className="w-28">
-                  {i === 0 && <FieldLabel className="text-xs">Prefix</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">前缀</FieldLabel>}
                   <FieldContent>
                     <Input placeholder="Bearer" {...register(`headers.${i}.headerPrefix`)} />
                   </FieldContent>
                 </Field>
                 <Field className="flex-1">
-                  {i === 0 && <FieldLabel className="text-xs">Value</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">值</FieldLabel>}
                   <FieldContent>
                     <CredentialSourceFields
                       projectId={projectId}
@@ -127,7 +127,7 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
                   variant="ghost"
                   size="xs"
                   type="button"
-                  aria-label="Remove header"
+                  aria-label="移除请求头"
                   className={twMerge(
                     i === 0 ? "mt-6.5" : "mt-0.5",
                     "transition-transform hover:text-danger"
@@ -155,7 +155,7 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
               }
             >
               <PlusIcon className="mr-1 size-4" />
-              Add Header
+              添加请求头
             </Button>
           </div>
         </TabsContent>
@@ -163,7 +163,7 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
         <TabsContent value={HeaderRewritingMode.BasicAuth}>
           <div className="flex gap-3 rounded-md border border-border bg-container/50 p-4">
             <Field className="flex-1">
-              <FieldLabel>Username</FieldLabel>
+              <FieldLabel>用户名</FieldLabel>
               <FieldContent>
                 <CredentialSourceFields
                   projectId={projectId}
@@ -188,8 +188,8 @@ export const ProxiedServiceHeaderFields = ({ projectId, environment, secretPath 
             </Field>
             <Field className="flex-1">
               <FieldLabel>
-                Password
-                <span className="ml-1 font-normal text-muted">(optional)</span>
+                密码
+                <span className="ml-1 font-normal text-muted">（可选）</span>
               </FieldLabel>
               <FieldContent>
                 <CredentialSourceFields

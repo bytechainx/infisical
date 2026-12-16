@@ -134,7 +134,7 @@ export const CertificateProfileSelect = ({
 
   return (
     <Combobox<ProfileOption>
-      aria-label="Certificate profile"
+      aria-label="证书配置文件"
       isLoading={isLoading}
       isClearable
       options={options}
@@ -143,8 +143,7 @@ export const CertificateProfileSelect = ({
           <p>{option.slug}</p>
           {!option.isLinkable && (
             <p className="text-xs whitespace-normal text-muted">
-              Infisical can&apos;t manage the lifecycle of a certificate issued by this authority
-              yet.
+              Infisical 尚无法管理由此证书颁发机构颁发的证书的生命周期。
             </p>
           )}
         </div>
@@ -154,8 +153,8 @@ export const CertificateProfileSelect = ({
       onValueChange={(selected) => onChange(selected?.id ?? undefined)}
       getOptionLabel={(option) => option.slug}
       getOptionValue={(option) => option.id}
-      placeholder="Select a profile..."
-      emptyMessage="This application has no certificate profiles."
+      placeholder="选择配置文件..."
+      emptyMessage="此应用没有证书配置文件。"
       creation={
         canAttach && profileCreation
           ? {

@@ -39,7 +39,7 @@ export const MetadataForm = ({
       {metadataFormFields.fields.length === 0 ? (
         <Empty className="gap-2 p-6 md:p-6">
           <EmptyHeader>
-            <EmptyTitle>No metadata entries</EmptyTitle>
+            <EmptyTitle>暂无元数据条目</EmptyTitle>
           </EmptyHeader>
           <EmptyContent>
             <Button
@@ -48,17 +48,17 @@ export const MetadataForm = ({
               onClick={() => metadataFormFields.append({ key: "", value: "" })}
             >
               <PlusIcon />
-              Add entry
+              添加条目
             </Button>
           </EmptyContent>
         </Empty>
       ) : (
         <div className="flex flex-col gap-2">
           <div className="grid grid-cols-[1fr_1fr_auto] items-start gap-2">
-            <FieldLabel htmlFor={`${fieldIdPrefix}-key-0`}>Key</FieldLabel>
+            <FieldLabel htmlFor={`${fieldIdPrefix}-key-0`}>密钥</FieldLabel>
             <FieldLabel htmlFor={`${fieldIdPrefix}-value-0`} className="col-span-2">
-              Value
-              {!isValueRequired && <span className="text-muted">(optional)</span>}
+              值
+              {!isValueRequired && <span className="text-muted">（可选）</span>}
             </FieldLabel>
             {metadataFormFields.fields.map(({ id: metadataFieldId }, i) => (
               <Fragment key={metadataFieldId}>
@@ -70,7 +70,7 @@ export const MetadataForm = ({
                       <Input
                         {...field}
                         id={`${fieldIdPrefix}-key-${i}`}
-                        aria-label={i === 0 ? undefined : "Key"}
+                        aria-label={i === 0 ? undefined : "密钥"}
                         isError={Boolean(error?.message)}
                       />
                       <FieldError errors={[error]} />
@@ -85,7 +85,7 @@ export const MetadataForm = ({
                       <Input
                         {...field}
                         id={`${fieldIdPrefix}-value-${i}`}
-                        aria-label={i === 0 ? undefined : "Value"}
+                        aria-label={i === 0 ? undefined : "值"}
                         isError={Boolean(error?.message)}
                       />
                       <FieldError errors={[error]} />
@@ -93,7 +93,7 @@ export const MetadataForm = ({
                   )}
                 />
                 <IconButton
-                  aria-label="Delete key"
+                  aria-label="删除密钥"
                   variant="outline"
                   onClick={() => metadataFormFields.remove(i)}
                 >
@@ -109,7 +109,7 @@ export const MetadataForm = ({
               onClick={() => metadataFormFields.append({ key: "", value: "" })}
             >
               <PlusIcon />
-              Add entry
+              添加条目
             </Button>
           </div>
         </div>

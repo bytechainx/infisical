@@ -77,19 +77,19 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
     }
 
     createNotification({
-      text: "Successfully resent org invitation",
+      text: "组织邀请已重新发送",
       type: "success"
     });
   };
 
   const getStatus = (m: OrgUser) => {
     if (!m.isActive) {
-      return { label: "Deactivated", variant: "neutral" as const, Icon: <BanIcon /> };
+      return { label: "已停用", variant: "neutral" as const, Icon: <BanIcon /> };
     }
 
     return m.status === "invited"
-      ? { label: "Invited", variant: "info" as const, Icon: <MailIcon /> }
-      : { label: "Active", variant: "success" as const, Icon: <UserCheckIcon /> };
+      ? { label: "已邀请", variant: "info" as const, Icon: <MailIcon /> }
+      : { label: "启用", variant: "success" as const, Icon: <UserCheckIcon /> };
   };
 
   const roleName = roles?.find(
@@ -106,8 +106,8 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
   return membership ? (
     <Card className="w-full @4xl:max-w-[24rem] @4xl:shrink-0">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>User membership details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>用户成员关系详情</CardDescription>
         {userId !== membership.user.id && (
           <CardAction>
             <OrgPermissionCan I={OrgPermissionMemberActions.Edit} a={OrgPermissionSubjects.Member}>
@@ -135,7 +135,7 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{name || <span className="text-muted">—</span>}</DetailValue>
           </Detail>
           <Detail>
@@ -155,12 +155,12 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy user ID to clipboard</TooltipContent>
+                <TooltipContent>复制用户 ID 到剪贴板</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Email</DetailLabel>
+            <DetailLabel>邮箱</DetailLabel>
             <DetailValue className="flex flex-wrap items-center gap-1">
               {membership.user.email ? (
                 <>
@@ -175,8 +175,8 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
                     </TooltipTrigger>
                     <TooltipContent>
                       {membership.user.isEmailVerified
-                        ? "Email has been verified"
-                        : "Email has not been verified"}
+                        ? "邮箱已验证"
+                        : "邮箱尚未验证"}
                     </TooltipContent>
                   </Tooltip>
                   <Tooltip hoverable delayDuration={50}>
@@ -196,7 +196,7 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
                         )}
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>Copy user email to clipboard</TooltipContent>
+                    <TooltipContent>复制用户邮箱到剪贴板</TooltipContent>
                   </Tooltip>
                 </>
               ) : (
@@ -206,18 +206,18 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
           </Detail>
           {membership.user.username !== membership.user.email && (
             <Detail>
-              <DetailLabel>Username</DetailLabel>
+              <DetailLabel>用户名</DetailLabel>
               <DetailValue>
                 {membership.user.username || <span className="text-muted">—</span>}
               </DetailValue>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Organization Role</DetailLabel>
+            <DetailLabel>组织角色</DetailLabel>
             <DetailValue>{roleName ?? <span className="text-muted">—</span>}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Status</DetailLabel>
+            <DetailLabel>状态</DetailLabel>
             <DetailValue>
               {status && (
                 <Badge variant={status.variant}>
@@ -228,13 +228,13 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Last Login Method</DetailLabel>
+            <DetailLabel>上次登录方式</DetailLabel>
             <DetailValue>
               {membership.lastLoginAuthMethod || <span className="text-muted">—</span>}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Last Logged In</DetailLabel>
+            <DetailLabel>上次登录时间</DetailLabel>
             <DetailValue>
               {membership.lastLoginTime ? (
                 format(membership.lastLoginTime, "PPpp")
@@ -244,7 +244,7 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Metadata</DetailLabel>
+            <DetailLabel>元数据</DetailLabel>
             <DetailValue className="flex flex-wrap gap-2">
               {membership?.metadata?.length ? (
                 membership.metadata?.map((el) => (
@@ -280,7 +280,7 @@ export const UserDetailsSection = ({ membershipId, handlePopUpOpen }: Props) => 
                   isPending={isPending}
                   onClick={onResendInvite}
                 >
-                  Resend Invite
+                  重新发送邀请
                 </Button>
               )}
             </OrgPermissionCan>

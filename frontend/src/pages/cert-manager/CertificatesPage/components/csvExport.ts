@@ -3,17 +3,17 @@ import { TCertificate, TCertificateSource } from "@app/hooks/api/certificates/ty
 import { getCertificateDisplayStatus, getCertSourceLabel } from "./CertificatesTable.utils";
 
 const CSV_COLUMNS = [
-  { key: "commonName", header: "Common Name" },
+  { key: "commonName", header: "通用名称" },
   { key: "altNames", header: "SANs" },
-  { key: "serialNumber", header: "Serial Number" },
-  { key: "status", header: "Status" },
-  { key: "enrollmentType", header: "Enrollment Method" },
-  { key: "keyAlgorithm", header: "Algorithm" },
-  { key: "notBefore", header: "Issued" },
-  { key: "notAfter", header: "Expires" },
+  { key: "serialNumber", header: "序列号" },
+  { key: "status", header: "状态" },
+  { key: "enrollmentType", header: "注册方式" },
+  { key: "keyAlgorithm", header: "算法" },
+  { key: "notBefore", header: "已签发" },
+  { key: "notAfter", header: "到期" },
   { key: "caName", header: "CA" },
-  { key: "profileName", header: "Profile" },
-  { key: "source", header: "Source" }
+  { key: "profileName", header: "配置" },
+  { key: "source", header: "来源" }
 ] as const;
 
 const FORMULA_PREFIXES = ["=", "+", "-", "@", "\t", "\r"];

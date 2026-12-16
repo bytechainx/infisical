@@ -120,7 +120,7 @@ export function EditSecretSheet({
         <SheetContent size="md" pending={saving}>
           <SheetHeader>
             <SheetTitle>{title}</SheetTitle>
-            <SheetDescription>{`Changes apply to ${environmentLabel} only.`}</SheetDescription>
+            <SheetDescription>{`更改仅适用于 ${environmentLabel}。`}</SheetDescription>
           </SheetHeader>
           <SheetBody>
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
@@ -139,9 +139,9 @@ export function EditSecretSheet({
                 }
               }}
             >
-              <Field label="Environment">
+              <Field label="环境">
                 <MultiSelect
-                  label="Environment"
+                  label="环境"
                   options={[{ value: secret.environment, label: environmentLabel }]}
                   value={[secret.environment]}
                   disabled
@@ -181,7 +181,7 @@ export function EditSecretSheet({
           <SheetFooter>
             <Inline gap={8} justify="end">
               <Button type="button" variant="ghost" onClick={requestDiscard}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"

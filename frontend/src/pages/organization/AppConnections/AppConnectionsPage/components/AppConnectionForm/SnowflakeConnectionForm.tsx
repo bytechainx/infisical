@@ -60,13 +60,13 @@ export const SnowflakeConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="account">
-                Account
+                账户
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Your Snowflake account identifier.
+                    您的 Snowflake 账户标识符。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -88,13 +88,13 @@ export const SnowflakeConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="username">
-                Username
+                用户名
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The login name used to authenticate with Snowflake.
+                    用于向 Snowflake 进行身份验证的登录名。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -116,13 +116,13 @@ export const SnowflakeConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="password">
-                Programmatic Access Token
+                编程访问令牌
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Programmatic Access Token (PAT) used to authenticate with Snowflake.
+                    用于向 Snowflake 进行身份验证的编程访问令牌（PAT）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

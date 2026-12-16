@@ -98,7 +98,7 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
 
             return (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 {isAllowed ? (
                   picker
                 ) : (
@@ -107,8 +107,7 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                       <span className="block w-full cursor-not-allowed">{picker}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -122,21 +121,19 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.NutanixPrismCentral].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.NutanixPrismCentral].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(NutanixPrismCentralConnectionMethod).map((m) => {
@@ -154,7 +151,7 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
         />
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-4">
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value="configuration">Configuration</TabsTrigger>
+            <TabsTrigger value="configuration">配置</TabsTrigger>
             <TabsTrigger value="ssl">SSL</TabsTrigger>
           </TabsList>
           <TabsContent value="configuration">
@@ -164,12 +161,12 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="hostname">Hostname</FieldLabel>
+                    <FieldLabel htmlFor="hostname">主机名</FieldLabel>
                     <Input
                       id="hostname"
                       value={value}
                       onChange={(e) => onChange(e.target.value)}
-                      placeholder="e.g. prism.example.com"
+                      placeholder="例如 prism.example.com"
                       isError={Boolean(error?.message)}
                     />
                     <FieldError errors={[error]} />
@@ -182,7 +179,7 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="port">
-                      Port <span className="text-muted">(optional)</span>
+                      端口 <span className="text-muted">（可选）</span>
                     </FieldLabel>
                     <Input
                       id="port"
@@ -205,13 +202,13 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="api-key">
-                      API Key
+                      API 密钥
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          A Nutanix API key with permission to manage SSL certificates.
+                          具备 SSL 证书管理权限的 Nutanix API 密钥。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -234,12 +231,12 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                   control={control}
                   render={({ field: { value, onChange }, fieldState: { error } }) => (
                     <Field className="mb-4">
-                      <FieldLabel htmlFor="username">Username</FieldLabel>
+                      <FieldLabel htmlFor="username">用户名</FieldLabel>
                       <Input
                         id="username"
                         value={value}
                         onChange={(e) => onChange(e.target.value)}
-                        placeholder="admin"
+                        placeholder="管理员"
                         isError={Boolean(error?.message)}
                       />
                       <FieldError errors={[error]} />
@@ -251,7 +248,7 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                   control={control}
                   render={({ field: { value, onChange }, fieldState: { error } }) => (
                     <Field className="mb-4">
-                      <FieldLabel htmlFor="password">Password</FieldLabel>
+                      <FieldLabel htmlFor="password">密码</FieldLabel>
                       <SecretInput
                         aria-describedby={error ? "password-error" : undefined}
                         isError={Boolean(error)}
@@ -273,7 +270,7 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="ssl-certificate">
-                    SSL Certificate <span className="text-muted">(optional)</span>
+                    SSL 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -293,11 +290,9 @@ export const NutanixPrismCentralConnectionForm = ({ appConnection, onSubmit }: P
                 <Field>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        If enabled, Infisical will only connect if Prism Central presents a valid,
-                        trusted SSL certificate. Disable this for self-signed certificates or
-                        provide a CA certificate above.
+                        启用后，仅当 Prism Central 提供有效且受信任的 SSL 证书时，Infisical 才会建立连接。若使用自签名证书，请禁用此选项或在上方提供 CA 证书。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

@@ -120,10 +120,10 @@ const BulkDeleteDialogContent = ({
         />
       )}
 
-      <AlertDialogConfirmationField inputProps={{ placeholder: "Type delete here" }} />
+      <AlertDialogConfirmationField inputProps={{ placeholder: "在此输入 delete" }} />
 
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction
           variant="danger"
           onClick={(event) => {
@@ -131,7 +131,7 @@ const BulkDeleteDialogContent = ({
             onDeleteApproved();
           }}
         >
-          Delete
+          删除
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

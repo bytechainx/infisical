@@ -64,7 +64,7 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
     await upgradePrivilegeSystem();
 
     createNotification({
-      text: "Privilege system upgrade completed",
+      text: "权限系统升级已完成",
       type: "success"
     });
 
@@ -82,56 +82,48 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent isPending={isSubmitting}>
         <DialogHeader>
-          <DialogTitle>Privilege Management System Upgrade</DialogTitle>
+          <DialogTitle>特权管理系统升级</DialogTitle>
         </DialogHeader>
         {step === "info" ? (
           <div>
             <p className="mb-4 text-sm text-label">
-              We&apos;ve developed an improved privilege management system that enhances how access
-              controls work in your organization.
+              我们开发了改进的权限管理系统，增强了组织内访问控制的工作方式。
             </p>
 
             <div className="mb-4 rounded-lg border border-border-control bg-surface-raised p-4">
               <div className="mb-3">
                 <div className="mb-3">
                   <p className="mb-3 text-sm text-label">
-                    <strong>Current system: </strong>
-                    Users with higher privilege levels can modify access for anyone below them. This
-                    rigid hierarchy makes it difficult to implement precise access control policies,
-                    forcing you to either over-grant permissions or create complex workarounds when
-                    specialized roles (like team leads) need to manage their team&apos;s access
-                    without receiving broader administrative powers.
+                    <strong>当前系统： </strong>
+                    权限级别较高的用户可以修改其下级人员的访问权限。这种僵化的层级结构难以实施精细的访问控制策略，当专业角色（如团队负责人）需要管理团队访问权限而又不应获得更广泛的管理权限时，往往迫使您过度授予权限或设计复杂的变通方案。
                   </p>
                   <p className="text-sm text-label">
-                    <strong>New system:</strong> Users need explicit permission to modify specific
-                    access levels, providing targeted control. After upgrading, you&apos;ll need to
-                    grant the new &apos;Grant Privileges&apos; permission. At the organization
-                    level, this is available for the{" "}
+                    <strong>新系统：</strong> 用户需要明确权限才能修改特定访问级别，从而提供精准控制。升级后，您需要授予新的“Grant Privileges”权限。在组织级别，此权限适用于{" "}
                     <a
                       href="https://infisical.com/docs/internals/permissions/organization-permissions#subject%3A-groups"
                       target="_blank"
                       rel="noreferrer"
                       className="underline hover:text-foreground-soft hover:decoration-project"
                     >
-                      Group
+                      组
                     </a>{" "}
-                    and{" "}
+                    和{" "}
                     <a
                       href="https://infisical.com/docs/internals/permissions/organization-permissions#subject%3A-identity"
                       target="_blank"
                       rel="noreferrer"
                       className="underline hover:text-foreground-soft hover:decoration-project"
                     >
-                      Identity
+                      身份
                     </a>{" "}
-                    subjects while at the project level, this is available for the{" "}
+                    主体，而在项目级别，此功能适用于{" "}
                     <a
                       href="https://infisical.com/docs/internals/permissions/project-permissions#subject%3A-member"
                       target="_blank"
                       rel="noreferrer"
                       className="underline hover:text-foreground-soft hover:decoration-project"
                     >
-                      Member,
+                      成员，
                     </a>{" "}
                     <a
                       href="https://infisical.com/docs/internals/permissions/project-permissions#subject%3A-groups"
@@ -139,18 +131,18 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
                       rel="noreferrer"
                       className="underline hover:text-foreground-soft hover:decoration-project"
                     >
-                      Group,
+                      用户组，
                     </a>{" "}
-                    and{" "}
+                    和{" "}
                     <a
                       href="https://infisical.com/docs/internals/permissions/project-permissions#subject%3A-identity"
                       target="_blank"
                       rel="noreferrer"
                       className="underline hover:text-foreground-soft hover:decoration-project"
                     >
-                      Identity
+                      身份
                     </a>{" "}
-                    subjects.
+                    主体。
                   </p>
                 </div>
               </div>
@@ -158,32 +150,27 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
 
             <DialogFooter>
               <Button onClick={() => setStep("upgrade")} variant={scopeVariant}>
-                Continue
+                继续
               </Button>
             </DialogFooter>
           </div>
         ) : (
           <form onSubmit={handleSubmit(handlePrivilegeSystemUpgrade)}>
             <p className="mb-4 text-sm text-label">
-              Your existing access control workflows will continue to function. However, actions
-              that involve modifying privileges or permissions will now use the new permission-based
-              system, requiring users to have explicit permission to modify given resource.
+              您现有的访问控制工作流将继续正常运行。但涉及修改特权或权限的操作现在将使用新的基于权限的系统，要求用户必须拥有修改指定资源的明确权限。
             </p>
 
             <p className="mb-4 text-sm text-label">
-              This upgrade affects operations like updating roles, managing group memberships, and
-              modifying privileges across your organization and projects.
+              此升级将影响组织和项目中的更新角色、管理用户组成员身份以及修改权限等操作。
             </p>
 
             <div className="mb-4 rounded-lg border border-border-control bg-surface-raised p-4">
               <p className="mb-4 text-sm text-label">
-                Once upgraded, your organization <span className="font-bold">cannot</span> revert to
-                the legacy privilege system. Please ensure you&apos;ve completed all preparations
-                before proceeding.
+                升级后，您的组织 <span className="font-bold">无法</span> 回退到旧版权限系统。继续前请确保已完成所有准备工作。
               </p>
 
               <div className="mb-4">
-                <p className="mb-3 text-sm font-medium">Required preparation checklist:</p>
+                <p className="mb-3 text-sm font-medium">所需准备清单：</p>
 
                 <FieldGroup>
                   <Controller
@@ -206,7 +193,7 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
                             className="cursor-pointer"
                             size="sm"
                           >
-                            I have reviewed project-level privileges and updated them if necessary
+                            我已审查项目级权限，并在必要时进行了更新
                           </FieldLabel>
                         </FieldContent>
                       </Field>
@@ -232,8 +219,7 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
                             className="cursor-pointer"
                             size="sm"
                           >
-                            I have reviewed organization-level privileges and updated them if
-                            necessary
+                            我已审查组织级权限，并在必要时进行了更新
                           </FieldLabel>
                         </FieldContent>
                       </Field>
@@ -259,8 +245,7 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
                             className="cursor-pointer"
                             size="sm"
                           >
-                            I have checked Terraform configurations and API integrations for
-                            compatibility with the new system
+                            我已检查 Terraform 配置和 API 集成与新系统的兼容性
                           </FieldLabel>
                         </FieldContent>
                       </Field>
@@ -286,7 +271,7 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
                             className="cursor-pointer"
                             size="sm"
                           >
-                            I understand that this upgrade is permanent and cannot be reversed
+                            我理解此升级为永久性操作且不可逆转
                           </FieldLabel>
                         </FieldContent>
                       </Field>
@@ -297,7 +282,7 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
             </div>
             <DialogFooter>
               <Button variant="ghost" isDisabled={isSubmitting} onClick={() => setStep("info")}>
-                Cancel
+                取消
               </Button>
               {isAdmin ? (
                 <Button
@@ -306,19 +291,19 @@ export const UpgradePrivilegeSystemModal = ({ isOpen, onOpenChange }: Props) => 
                   isDisabled={!isAllChecksCompleted}
                   isPending={isSubmitting}
                 >
-                  Upgrade
+                  升级
                 </Button>
               ) : (
                 <Tooltip hoverable delayDuration={50}>
                   <TooltipTrigger asChild>
                     <div>
                       <Button type="submit" variant={scopeVariant} isDisabled>
-                        Upgrade
+                        升级
                       </Button>
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    You cannot perform this upgrade because you are not an organization admin.
+                    您不是组织管理员，无法执行此升级。
                   </TooltipContent>
                 </Tooltip>
               )}

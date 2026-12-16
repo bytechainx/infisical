@@ -63,7 +63,7 @@ export const IdentityKubernetesAuthContent = ({ identityId }: ViewAuthMethodProp
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find Kubernetes Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 Kubernetes Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -96,13 +96,13 @@ export const IdentityKubernetesAuthContent = ({ identityId }: ViewAuthMethodProp
         <TooltipTrigger asChild>
           <Badge variant="neutral">
             <EyeOffIcon />
-            Configured
+            已配置
           </Badge>
         </TooltipTrigger>
         <TooltipContent side="right" className="max-w-md">
           {data.isTokenReviewerJwtTemplateSourced
-            ? "This JWT was copied from an auth template and is write-only, so it cannot be viewed. Edit the auth method to replace or remove it."
-            : "This JWT is write-only, so it cannot be viewed. Edit the auth method to replace or remove it."}
+            ? "此 JWT 复制自认证模板且为只写模式，因此无法查看。请编辑认证方式以替换或移除它。"
+            : "此 JWT 为只写模式，因此无法查看。请编辑认证方式以替换或移除它。"}
         </TooltipContent>
       </Tooltip>
     );
@@ -110,7 +110,7 @@ export const IdentityKubernetesAuthContent = ({ identityId }: ViewAuthMethodProp
 
   return (
     <DetailGroup className="grid grid-cols-2 gap-x-6 gap-y-5">
-      <IdentityAuthFieldDisplay className="col-span-2" label="Configuration">
+      <IdentityAuthFieldDisplay className="col-span-2" label="配置">
         {configurationLabel}
       </IdentityAuthFieldDisplay>
       <IdentityAuthAccessTokenFields
@@ -121,39 +121,39 @@ export const IdentityKubernetesAuthContent = ({ identityId }: ViewAuthMethodProp
       />
       <IdentityAuthFieldDisplay
         className="col-span-2"
-        label="Kubernetes Host / Base Kubernetes API URL"
+        label="Kubernetes 主机 / 基础 Kubernetes API URL"
       >
         {data.kubernetesHost}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Token Review Mode">
+      <IdentityAuthFieldDisplay label="令牌审核模式">
         {reviewModeLabel}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Gateway">{gatewayDisplay}</IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Token Reviewer JWT">
+      <IdentityAuthFieldDisplay label="网关">{gatewayDisplay}</IdentityAuthFieldDisplay>
+      <IdentityAuthFieldDisplay className="col-span-2" label="令牌审查 JWT">
         {tokenReviewerJwtDisplay}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Service Account Names">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的服务账户名称">
         {data.allowedNames
           ?.split(",")
           .map((name) => name.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Namespaces">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的命名空间">
         {data.allowedNamespaces
           ?.split(",")
           .map((namespace) => namespace.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Audience">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的受众">
         {data.allowedAudience}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="CA Certificate">
+      <IdentityAuthFieldDisplay className="col-span-2" label="CA 证书">
         {data.caCert && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="neutral">
                 <EyeIcon />
-                Reveal
+                显示
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xl p-2">

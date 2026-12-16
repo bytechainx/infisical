@@ -10,13 +10,13 @@ export const HpIloRotationSchema = z
   .object({
     type: z.literal(SecretRotation.HpIloLocalAccount),
     parameters: z.object({
-      username: z.string().trim().min(1, "Username is required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
       rotationMethod: z.nativeEnum(HpIloRotationMethod).optional(),
       passwordRequirements: PasswordRequirementsSchema.optional()
     }),
     secretsMapping: z.object({
-      username: z.string().min(1, "Username mapping is required"),
-      password: z.string().min(1, "Password mapping is required")
+      username: z.string().min(1, "用户名映射为必填项"),
+      password: z.string().min(1, "密码映射为必填项")
     }),
     temporaryParameters: z
       .object({

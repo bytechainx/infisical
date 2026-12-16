@@ -22,7 +22,7 @@ export const PersonalTabGroup = ({ selectedTab, onTabChange }: Props) => {
       onValueChange={(value) => onTabChange(value as PersonalSettingsTab)}
       className="mt-8"
     >
-      <TabsList variant="filled" aria-label="Personal settings sections">
+      <TabsList variant="filled" aria-label="个人设置板块">
         {tabs.map(({ name, key }) => (
           <TabsTrigger value={key} key={key}>
             {name}

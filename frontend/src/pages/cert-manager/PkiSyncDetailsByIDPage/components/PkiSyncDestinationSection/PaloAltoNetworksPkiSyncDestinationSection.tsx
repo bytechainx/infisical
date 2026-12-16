@@ -18,24 +18,24 @@ export const PaloAltoNetworksPkiSyncDestinationSection = ({ pkiSync }: Props) =>
   return (
     <>
       <Detail>
-        <DetailLabel>Device Type</DetailLabel>
-        <DetailValue>{template ? "Panorama" : "Firewall"}</DetailValue>
+        <DetailLabel>设备类型</DetailLabel>
+        <DetailValue>{template ? "Panorama" : "防火墙"}</DetailValue>
       </Detail>
       {template && (
         <>
           <Detail>
-            <DetailLabel>Template</DetailLabel>
+            <DetailLabel>模板</DetailLabel>
             <DetailValue>{template}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Push to Devices</DetailLabel>
-            <DetailValue>{pushToDevices ? "Enabled" : "Disabled"}</DetailValue>
+            <DetailLabel>推送至设备</DetailLabel>
+            <DetailValue>{pushToDevices ? "已启用" : "已禁用"}</DetailValue>
           </Detail>
         </>
       )}
       {sslTlsServiceProfileName && (
         <Detail>
-          <DetailLabel>SSL/TLS Service Profile</DetailLabel>
+          <DetailLabel>SSL/TLS 服务配置文件</DetailLabel>
           <DetailValue>
             {getPaloAltoNetworksProfileLabel({
               name: sslTlsServiceProfileName,

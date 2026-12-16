@@ -27,7 +27,7 @@ export const DatadogApplicationKeySecretRotationParametersFields = () => {
       render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip htmlFor="datadog-service-account">
-            Service Account
+            服务账户
           </FieldLabelWithTooltip>
           <Combobox
             id="datadog-service-account"
@@ -38,7 +38,7 @@ export const DatadogApplicationKeySecretRotationParametersFields = () => {
             onValueChange={(option) => onChange(option.id)}
             isClearable={false}
             options={serviceAccounts}
-            placeholder="Select a service account..."
+            placeholder="选择服务账户..."
             getOptionLabel={(option) => option.name}
             getOptionValue={(option) => option.id}
             getOptionKeywords={(option) => [option.id]}

@@ -42,123 +42,123 @@ export const DBT_PERMISSION_SET_MAP: Record<
   }
 > = {
   [DbtPermissionsSet.AccountAdmin]: {
-    label: "Account Admin",
+    label: "账户管理员",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.JobAdmin]: {
-    label: "Job Admin",
+    label: "任务管理员",
     isEnterpriseOnly: false
   },
 
   [DbtPermissionsSet.Member]: {
-    label: "Member",
+    label: "成员",
     isEnterpriseOnly: false
   },
 
   [DbtPermissionsSet.MetadataOnly]: {
-    label: "Metadata Only",
+    label: "仅元数据",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.Readonly]: {
-    label: "Readonly",
+    label: "只读",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.SemanticLayerOnly]: {
-    label: "Semantic Layer Only",
+    label: "仅语义层",
     isEnterpriseOnly: false
   },
 
   [DbtPermissionsSet.Owner]: {
-    label: "Owner",
+    label: "所有者",
     isEnterpriseOnly: true
   },
 
   [DbtPermissionsSet.AccountViewer]: {
-    label: "Account Viewer",
+    label: "账户查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Admin]: {
-    label: "Admin",
+    label: "管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Analyst]: {
-    label: "Analyst",
+    label: "分析师",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.BillingAdmin]: {
-    label: "Billing Admin",
+    label: "账单管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.CostInsightsAdmin]: {
-    label: "Cost Insights Admin",
+    label: "成本洞察管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.ConstInsightViewer]: {
-    label: "Cost Insights Viewer",
+    label: "成本洞察查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.CostManagementAdmin]: {
-    label: "Cost Management Admin",
+    label: "成本管理管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.CostManagementViewer]: {
-    label: "Cost Management Viewer",
+    label: "成本管理查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.DatabaseAdmin]: {
-    label: "Database Admin",
+    label: "数据库管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Developer]: {
-    label: "Developer",
+    label: "开发者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.FusionAdmin]: {
-    label: "Fusion Admin",
+    label: "Fusion 管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.GitAdmin]: {
-    label: "Git Admin",
+    label: "Git 管理员",
     isEnterpriseOnly: true
   },
 
   [DbtPermissionsSet.JobRunner]: {
-    label: "Job Runner",
+    label: "任务执行者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.JobViewer]: {
-    label: "Job Viewer",
+    label: "任务查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.ManageMarketplaceApps]: {
-    label: "Manage Marketplace Apps",
+    label: "管理 Marketplace 应用",
     isEnterpriseOnly: true
   },
 
   [DbtPermissionsSet.ProjectCreator]: {
-    label: "Project Creator",
+    label: "项目创建者",
     isEnterpriseOnly: true
   },
 
   [DbtPermissionsSet.ScimOnly]: {
-    label: "SCIM Only",
+    label: "仅 SCIM",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.SecurityAdmin]: {
-    label: "Security Admin",
+    label: "安全管理员",
     isEnterpriseOnly: true
   },
 
   [DbtPermissionsSet.Stakeholder]: {
-    label: "Stakeholder",
+    label: "相关方",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.TeamAdmin]: {
-    label: "Team Admin",
+    label: "团队管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.WebhooksOnly]: {
-    label: "Webhooks Only",
+    label: "仅 Webhook",
     isEnterpriseOnly: true
   }
 };
@@ -173,10 +173,10 @@ export const DbtServiceTokenRotationSchema = z
     type: z.literal(SecretRotation.DbtServiceToken),
     parameters: z.object({
       permissionGrants: DbtTokenPermissionsSchema.array(),
-      tokenName: z.string().trim().min(1, "Token name required")
+      tokenName: z.string().trim().min(1, "令牌名称为必填项")
     }),
     secretsMapping: z.object({
-      serviceToken: z.string().trim().min(1, "Service Token required")
+      serviceToken: z.string().trim().min(1, "必须提供服务令牌")
     })
   })
   .merge(BaseSecretRotationSchema);

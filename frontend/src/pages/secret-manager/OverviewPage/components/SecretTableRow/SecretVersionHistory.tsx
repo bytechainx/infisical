@@ -126,7 +126,7 @@ function VersionItem({
       return value;
     } catch (e) {
       console.error(e);
-      createNotification({ type: "error", text: "Failed to fetch secret version value" });
+      createNotification({ type: "error", text: "获取密钥版本值失败" });
       throw e;
     } finally {
       setIsFetchingValue(false);
@@ -175,7 +175,7 @@ function VersionItem({
     try {
       const value = await handleFetchSecretValue();
       await copyToClipboard(value || "");
-      createNotification({ type: "success", text: "Value copied to clipboard" });
+      createNotification({ type: "success", text: "值已复制到剪贴板" });
     } catch {
       // Error notification already handled in handleFetchSecretValue
     }
@@ -206,7 +206,7 @@ function VersionItem({
     } else {
       createNotification({
         type: "success",
-        text: `Secret restored to version ${version.version}`
+        text: `密钥已恢复至版本 ${version.version}`
       });
     }
 
@@ -218,7 +218,7 @@ function VersionItem({
     await redactSecretValue({ versionId: version.id, secretId });
     createNotification({
       type: "success",
-      text: "The secret value has been redacted successfully and is no longer persisted or viewable."
+      text: "密钥值已成功脱敏，不再持久化存储或可供查看。"
     });
     setIsRedactDialogOpen(false);
     onRestoreSuccess();
@@ -251,11 +251,11 @@ function VersionItem({
             >
               v{version.version}
             </span>
-            {isCurrentVersion && <Badge variant="info">Current</Badge>}
+            {isCurrentVersion && <Badge variant="info">当前</Badge>}
             {version.isRedacted && (
               <Badge variant="neutral" className="gap-1">
                 <EyeOffIcon className="size-3" />
-                Redacted
+                已脱敏
               </Badge>
             )}
             <div className="flex items-center gap-1 text-xs text-muted">
@@ -273,20 +273,19 @@ function VersionItem({
                     <AlertDialogMedia>
                       <RotateCcwIcon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Restore Secret Version</AlertDialogTitle>
+                    <AlertDialogTitle>恢复密钥版本</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Are you sure you want to restore this secret to version {version.version}?
-                      This will overwrite the current value.
+                      确定要将此密钥恢复到版本 {version.version}？这将覆盖当前值。
                       {version.isRedacted && (
                         <span className="mt-2 block text-danger">
-                          Note: This version was redacted, so the value will be set to empty.
+                          注意：此版本已被脱敏，因此该值将设为空。
                         </span>
                       )}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={handleRestore}>Restore</AlertDialogAction>
+                    <AlertDialogCancel>取消</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleRestore}>恢复</AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
@@ -296,16 +295,15 @@ function VersionItem({
                     <AlertDialogMedia>
                       <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Redact Secret Version</AlertDialogTitle>
+                    <AlertDialogTitle>脱敏密钥版本</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Are you sure you want to redact the secret value on version {version.version}?
-                      This action is irreversible.
+                      确定要抹除该密钥值，对应版本 {version.version}？此操作不可逆。
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel>取消</AlertDialogCancel>
                     <AlertDialogAction variant="danger" onClick={handleRedact}>
-                      Redact
+                      脱敏
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -324,7 +322,7 @@ function VersionItem({
                         <CopyIcon />
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>Copy Value</TooltipContent>
+                    <TooltipContent>复制值</TooltipContent>
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -337,7 +335,7 @@ function VersionItem({
                         {isValueVisible ? <EyeOffIcon /> : <EyeIcon />}
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>{isValueVisible ? "Hide Value" : "Show Value"}</TooltipContent>
+                    <TooltipContent>{isValueVisible ? "隐藏值" : "显示值"}</TooltipContent>
                   </Tooltip>
                 </>
               )}
@@ -364,7 +362,7 @@ function VersionItem({
                         </IconButton>
                       </TooltipTrigger>
                       <TooltipContent>
-                        {isAllowed ? "Restore Version" : "Access Denied"}
+                        {isAllowed ? "恢复版本" : "访问被拒绝"}
                       </TooltipContent>
                     </Tooltip>
                   )}
@@ -394,7 +392,7 @@ function VersionItem({
                         </IconButton>
                       </TooltipTrigger>
                       <TooltipContent>
-                        {isAllowed ? "Redact Secret Value" : "Access Denied"}
+                        {isAllowed ? "脱敏密钥值" : "访问被拒绝"}
                       </TooltipContent>
                     </Tooltip>
                   )}
@@ -414,16 +412,16 @@ function VersionItem({
               <div className="mb-1 flex items-center gap-1.5 text-xs text-muted">
                 <EyeOffIcon className="size-3" />
                 <span>
-                  Redacted by{" "}
+                  脱敏人：{" "}
                   <span className="font-medium">
                     {!version.redactedByActor.projectMembershipId
-                      ? `${version.redactedByActor.username || version.redactedByActor.email} (Removed from project)`
+                      ? `${version.redactedByActor.username || version.redactedByActor.email}（已从项目中移除）`
                       : version.redactedByActor.username ||
                         version.redactedByActor.email ||
-                        "Unknown User"}
+                        "未知用户"}
                   </span>
                   {version.redactedAt && (
-                    <span> on {format(new Date(version.redactedAt), "MMM d, yyyy, h:mm a")}</span>
+                    <span> 于 {format(new Date(version.redactedAt), "MMM d, yyyy, h:mm a")}</span>
                   )}
                 </span>
               </div>
@@ -438,14 +436,14 @@ function VersionItem({
                   isFetchingValue ? (
                     <span className="tracking-widest">••••••••••••••••••••</span>
                   ) : (
-                    secretValue || <span className="text-muted-foreground">EMPTY</span>
+                    secretValue || <span className="text-muted-foreground">空</span>
                   )
                 ) : (
                   <span className="tracking-widest">••••••••••••••••••••</span>
                 )}
               </div>
             </TooltipTrigger>
-            <TooltipContent>Access Denied</TooltipContent>
+            <TooltipContent>访问被拒绝</TooltipContent>
           </Tooltip>
         )}
 
@@ -461,7 +459,7 @@ function VersionItem({
               <ServerCogIcon className="size-3" />
             )}
             <span>
-              {version.version === 1 ? "Created" : "Modified"} by{" "}
+              {version.version === 1 ? "已创建" : "已修改"} 由{" "}
               {actorLink ? (
                 <Link {...actorLink} className="font-medium text-accent underline">
                   {actorName}
@@ -540,9 +538,9 @@ export function SecretVersionHistory({
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Access Denied</EmptyTitle>
+          <EmptyTitle>访问被拒绝</EmptyTitle>
           <EmptyDescription>
-            You do not have permission to view this secrets history
+            您没有权限查看此密钥历史记录
           </EmptyDescription>
         </EmptyHeader>
       </Empty>

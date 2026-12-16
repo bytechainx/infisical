@@ -19,26 +19,26 @@ export const LdapPasswordRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
+      <SecretRotationReviewSection label="参数">
         <ReviewField label="DN/UPN">{parameters.dn}</ReviewField>
       </SecretRotationReviewSection>
       {passwordRequirements && (
-        <SecretRotationReviewSection label="Password Requirements">
-          <ReviewField label="Length">{passwordRequirements.length}</ReviewField>
-          <ReviewField label="Minimum Digits">{passwordRequirements.required.digits}</ReviewField>
-          <ReviewField label="Minimum Lowercase Characters">
+        <SecretRotationReviewSection label="密码要求">
+          <ReviewField label="长度">{passwordRequirements.length}</ReviewField>
+          <ReviewField label="最少数字数">{passwordRequirements.required.digits}</ReviewField>
+          <ReviewField label="最少小写字母数">
             {passwordRequirements.required.lowercase}
           </ReviewField>
-          <ReviewField label="Minimum Uppercase Characters">
+          <ReviewField label="最少大写字母数">
             {passwordRequirements.required.uppercase}
           </ReviewField>
-          <ReviewField label="Minimum Symbols">{passwordRequirements.required.symbols}</ReviewField>
-          <ReviewField label="Allowed Symbols">{passwordRequirements.allowedSymbols}</ReviewField>
+          <ReviewField label="最少符号数">{passwordRequirements.required.symbols}</ReviewField>
+          <ReviewField label="允许的符号">{passwordRequirements.allowedSymbols}</ReviewField>
         </SecretRotationReviewSection>
       )}
-      <SecretRotationReviewSection label="Secrets Mapping">
+      <SecretRotationReviewSection label="密钥映射">
         <ReviewField label="DN/UPN">{dn}</ReviewField>
-        <ReviewField label="Password">{password}</ReviewField>
+        <ReviewField label="密码">{password}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

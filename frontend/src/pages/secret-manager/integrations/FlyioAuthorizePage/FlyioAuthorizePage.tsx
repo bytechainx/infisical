@@ -75,16 +75,15 @@ export const FlyioAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Fly.io Integration" />
+      <PageTitle title="授权 Fly.io 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Flyio.svg" height={30} width={30} alt="Fly.io logo" />
-            <span>Fly.io Integration</span>
+            <img src="/images/integrations/Flyio.svg" height={30} width={30} alt="Fly.io 徽标" />
+            <span>Fly.io 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding your access token, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加访问令牌后，系统将提示您为特定的 Infisical 项目和环境设置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -94,7 +93,7 @@ export const FlyioAuthorizePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -107,7 +106,7 @@ export const FlyioAuthorizePage = () => {
               name="accessToken"
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="flyio-accesstoken">Fly.io Access Token</FieldLabel>
+                  <FieldLabel htmlFor="flyio-accesstoken">Fly.io 访问令牌</FieldLabel>
                   <Input
                     {...field}
                     placeholder=""
@@ -126,7 +125,7 @@ export const FlyioAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button size="sm" type="submit" isPending={isLoading} variant="project">
-              Connect to Fly.io
+              连接到 Fly.io
             </Button>
           </CardFooter>
         </form>

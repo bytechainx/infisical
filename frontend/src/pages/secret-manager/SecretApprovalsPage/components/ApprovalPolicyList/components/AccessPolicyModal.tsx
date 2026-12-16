@@ -446,7 +446,7 @@ const Form = ({
     }
     createNotification({
       type: "success",
-      text: "Successfully created policy"
+      text: "成功创建策略"
     });
     return { changePolicy };
   };
@@ -511,7 +511,7 @@ const Form = ({
     }
     createNotification({
       type: "success",
-      text: "Successfully updated policy"
+      text: "成功更新策略"
     });
     return { changePolicy };
   };
@@ -531,7 +531,7 @@ const Form = ({
       console.error(error);
       createNotification({
         type: "warning",
-        text: "The policy was saved, but the imports that ignore it couldn't be listed. Check this path's imports and recreate any that read their source directly."
+        text: "策略已保存，但无法列出忽略该策略的导入项。请检查此路径的导入项，并重建任何直接读取其来源的导入项。"
       });
       return false;
     }
@@ -546,7 +546,7 @@ const Form = ({
       )
     ) {
       setShowAutoApprovalErrors(true);
-      createNotification({ type: "error", text: "Finish the auto-approval rules before saving" });
+      createNotification({ type: "error", text: "保存前请先完成自动审批规则配置" });
       return;
     }
 
@@ -608,7 +608,7 @@ const Form = ({
       ...groups.map(({ group }) => ({
         value: toRequesterCheckValue(AutoApprovalApproverType.Group, group.id),
         label: group.name,
-        subtitle: "Group",
+        subtitle: "组",
         kind: AutoApprovalApproverType.Group
       })),
       ...members.map((member) => ({
@@ -803,8 +803,8 @@ const Form = ({
     return (
       <Combobox
         multiple
-        aria-label={`Approvers for step ${index + 1}`}
-        placeholder="Select approvers or enter a member email..."
+        aria-label={`步骤 ${index + 1} 的审批人`}
+        placeholder="选择审批人或输入成员邮箱..."
         options={approverOptions}
         getOptionValue={getApproverOptionValue}
         getOptionLabel={getApproverOptionLabel}
@@ -863,14 +863,14 @@ const Form = ({
       render={({ field: { value, onChange } }) => (
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Require Justification</FieldTitle>
+            <FieldTitle>要求填写理由</FieldTitle>
             <FieldDescription>
-              Requesters must add a justification explaining why they need access
+              请求人必须填写说明，解释为何需要访问权限
             </FieldDescription>
           </FieldContent>
           <Toggle
             id="require-justification"
-            aria-label="Require justification"
+            aria-label="要求填写理由"
             variant="project"
             checked={value ?? false}
             onCheckedChange={onChange}
@@ -889,9 +889,9 @@ const Form = ({
         {hasApproverOptionsError && (
           <Alert variant="danger">
             <CircleAlertIcon />
-            <AlertTitle>Could not load all approver suggestions</AlertTitle>
+            <AlertTitle>无法加载所有审批人建议</AlertTitle>
             <AlertDescription>
-              <span>You can enter exact project member emails or retry.</span>
+              <span>您可以输入准确的项目成员邮箱或重试。</span>
               <Button
                 size="xs"
                 variant="danger"
@@ -901,7 +901,7 @@ const Form = ({
                 onClick={onRetryApproverOptions}
               >
                 <RefreshCwIcon />
-                Retry
+                重试
               </Button>
             </AlertDescription>
           </Alert>
@@ -913,15 +913,13 @@ const Form = ({
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Policy Type
+                策略类型
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <InfoIcon />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Change policies govern secret changes within a given environment and secret
-                    path. Access policies allow underprivileged users to request access to an
-                    environment and secret path.
+                    变更策略用于管控指定环境和密钥路径内的密钥变更；访问策略允许权限不足的用户申请访问指定环境和密钥路径。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -929,7 +927,7 @@ const Form = ({
                 <Combobox
                   modal
                   isClearable={false}
-                  aria-label="Policy type"
+                  aria-label="策略类型"
                   options={Object.values(PolicyType)}
                   value={value ?? null}
                   onValueChange={(policyType) => {
@@ -938,8 +936,8 @@ const Form = ({
                   }}
                   getOptionValue={(policyType) => policyType}
                   getOptionLabel={(policyType) => policyDetails[policyType].name}
-                  placeholder="Select policy type"
-                  searchPlaceholder="Search policy types..."
+                  placeholder="选择策略类型"
+                  searchPlaceholder="搜索策略类型..."
                   searchAriaLabel="Search policy types"
                   isDisabled={isEditMode}
                   isError={Boolean(error)}
@@ -954,12 +952,12 @@ const Form = ({
           name="name"
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Policy Name</FieldLabel>
+              <FieldLabel>策略名称</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="e.g. Production Approvals"
+                  placeholder="例如 生产环境审批"
                   suggestedValue={suggestedName}
                   isError={Boolean(error)}
                   autoComplete="off"
@@ -977,15 +975,13 @@ const Form = ({
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Secret Path
+                密钥路径
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <InfoIcon />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Secret paths support glob patterns. Use * to match a single level and ** to
-                    match all nested levels. Example: /** matches all paths, /services/* matches
-                    immediate children.
+                    密钥路径支持 glob 模式。使用 * 匹配单级路径，使用 ** 匹配所有嵌套层级。例如：/** 匹配所有路径，/services/* 匹配直接子路径。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -1008,16 +1004,16 @@ const Form = ({
           name="environments"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Environments</FieldLabel>
+              <FieldLabel>环境</FieldLabel>
               <FieldContent>
                 <Combobox
                   multiple
                   modal
-                  aria-label="Environments"
+                  aria-label="环境"
                   value={value}
                   onValueChange={onChange}
-                  placeholder="Select environments..."
-                  searchPlaceholder="Search environments..."
+                  placeholder="选择环境..."
+                  searchPlaceholder="搜索环境..."
                   searchAriaLabel="Search environments"
                   options={availableEnvironments}
                   getOptionValue={(option) => option.slug}
@@ -1037,13 +1033,13 @@ const Form = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className="flex-1">
                   <FieldLabel>
-                    Max. Time Period
+                    最长时间段
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The maximum amount of time someone can request access for. Ex: 1h, 3w, 30d
+                        用户可请求访问的最长时长。例如：1h、3w、30d
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -1051,7 +1047,7 @@ const Form = ({
                     <Input
                       {...field}
                       value={field.value || ""}
-                      placeholder="permanent"
+                      placeholder="永久"
                       isError={Boolean(error)}
                     />
                     <FieldError errors={[error]} />
@@ -1065,13 +1061,13 @@ const Form = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className="flex-1">
                   <FieldLabel>
-                    Request Expiration
+                    请求过期时间
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Time before unapproved requests expire. Ex: 1h, 3d, 72h
+                        未审批请求过期前的时长。例如：1h、3d、72h
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -1079,7 +1075,7 @@ const Form = ({
                     <Input
                       {...field}
                       value={field.value || ""}
-                      placeholder="never expires"
+                      placeholder="永不过期"
                       isError={Boolean(error)}
                     />
                     <FieldError errors={[error]} />
@@ -1096,7 +1092,7 @@ const Form = ({
             defaultValue={1}
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Min. Approvals Required</FieldLabel>
+                <FieldLabel>所需最少审批数</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
@@ -1116,9 +1112,9 @@ const Form = ({
             <Separator />
             <div className="flex flex-col gap-3">
               <div>
-                <p className="text-sm font-medium text-foreground">Approval Workflow</p>
+                <p className="text-sm font-medium text-foreground">审批工作流</p>
                 <p className="text-xs text-muted">
-                  Configure how requests under this policy are approved.
+                  配置此策略下请求的审批方式。
                 </p>
               </div>
               <Controller
@@ -1129,10 +1125,10 @@ const Form = ({
                     value={value ? "external" : "infisical"}
                     onValueChange={(next) => handleWorkflowChange(next === "external", onChange)}
                   >
-                    <TabsList variant="filled" className="w-full" aria-label="Approval workflow">
+                    <TabsList variant="filled" className="w-full" aria-label="审批工作流">
                       <TabsTrigger value="infisical">Infisical</TabsTrigger>
                       <TabsTrigger value="external" disabled={isLegacyApprovalPolicy}>
-                        External Approval System
+                        外部审批系统
                       </TabsTrigger>
                     </TabsList>
                   </Tabs>
@@ -1150,9 +1146,9 @@ const Form = ({
         ) : (
           <>
             <div>
-              <p className="text-sm font-medium text-foreground">Approvers</p>
+              <p className="text-sm font-medium text-foreground">审批人</p>
               <p className="text-xs text-muted">
-                Select readable members or groups, or enter an exact project member email.
+                选择具有读取权限的成员或用户组，或输入精确的项目成员邮箱。
               </p>
             </div>
             {isAccessPolicyType ? (
@@ -1160,7 +1156,7 @@ const Form = ({
                 {sequenceApproversFieldArray.fields.length === 1 ? (
                   <div className="flex items-start gap-3">
                     <Field className="min-w-0 flex-1">
-                      <FieldLabel>Approvers</FieldLabel>
+                      <FieldLabel>审批人</FieldLabel>
                       <FieldContent>
                         {renderApproverSelect(0)}
                         <FieldError
@@ -1172,7 +1168,7 @@ const Form = ({
                       </FieldContent>
                     </Field>
                     <Field className="w-28">
-                      <FieldLabel>Min. Approvals</FieldLabel>
+                      <FieldLabel>最少审批数</FieldLabel>
                       <FieldContent>{renderMinApprovals(0, "h-9 w-full")}</FieldContent>
                     </Field>
                   </div>
@@ -1196,7 +1192,7 @@ const Form = ({
                                 <IconButton
                                   type="button"
                                   draggable
-                                  aria-label={`Reorder step ${index + 1}`}
+                                  aria-label={`调整步骤 ${index + 1} 的顺序`}
                                   variant="ghost-muted"
                                   size="xs"
                                   onDragStart={(e) => handleDragStart(e, index)}
@@ -1207,9 +1203,9 @@ const Form = ({
                                   <GripVerticalIcon />
                                 </IconButton>
                               </TooltipTrigger>
-                              <TooltipContent>Drag or use arrow keys to reorder</TooltipContent>
+                              <TooltipContent>拖动或使用方向键重新排序</TooltipContent>
                             </Tooltip>
-                            <Badge variant="neutral">Step {index + 1}</Badge>
+                            <Badge variant="neutral">步骤 {index + 1}</Badge>
                           </ItemMedia>
                           <ItemContent className="min-w-0">
                             {renderApproverSelect(index)}
@@ -1222,13 +1218,13 @@ const Form = ({
                           </ItemContent>
                           <ItemActions>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs text-muted">Min</span>
+                              <span className="text-xs text-muted">最小</span>
                               {renderMinApprovals(index, "h-8 w-14")}
                             </div>
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <IconButton
-                                  aria-label="Remove step"
+                                  aria-label="移除步骤"
                                   variant="ghost"
                                   size="xs"
                                   onClick={() => sequenceApproversFieldArray.remove(index)}
@@ -1237,7 +1233,7 @@ const Form = ({
                                   <Trash2Icon />
                                 </IconButton>
                               </TooltipTrigger>
-                              <TooltipContent>Remove Step</TooltipContent>
+                              <TooltipContent>移除步骤</TooltipContent>
                             </Tooltip>
                           </ItemActions>
                         </Item>
@@ -1259,19 +1255,19 @@ const Form = ({
                     }
                   >
                     <PlusIcon />
-                    Add Step
+                    添加步骤
                   </Button>
                   <FieldError errors={[errors.sequenceApprovers]} />
                 </div>
               </>
             ) : (
               <Field>
-                <FieldLabel>Approvers</FieldLabel>
+                <FieldLabel>审批人</FieldLabel>
                 <FieldContent>
                   <Combobox
                     multiple
-                    aria-label="Approvers"
-                    placeholder="Select approvers or enter a member email..."
+                    aria-label="审批人"
+                    placeholder="选择审批人或输入成员邮箱..."
                     options={approverOptions}
                     getOptionValue={getApproverOptionValue}
                     getOptionLabel={getApproverOptionLabel}
@@ -1311,14 +1307,14 @@ const Form = ({
               render={({ field: { value, onChange } }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Self Approvals</FieldTitle>
+                    <FieldTitle>自我审批</FieldTitle>
                     <FieldDescription>
-                      Allow approvers to review their own requests
+                      允许审批人审核自己的请求
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     id="self-approvals"
-                    aria-label="Allow self approvals"
+                    aria-label="允许自行审批"
                     variant="project"
                     checked={value}
                     onCheckedChange={onChange}
@@ -1333,15 +1329,14 @@ const Form = ({
                 render={({ field: { value, onChange } }) => (
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldTitle>Require Approval for Imported Secrets</FieldTitle>
+                      <FieldTitle>要求对导入的密钥进行审批</FieldTitle>
                       <FieldDescription>
-                        Imports from this project into this path need approval to change their
-                        values.
+                        从该项目导入到此路径的密钥需要审批才能更改其值。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
                       id="enforce-import-replication"
-                      aria-label="Require approval for imported secrets"
+                      aria-label="要求对导入的密钥进行审批"
                       variant="project"
                       checked={value}
                       onCheckedChange={onChange}
@@ -1357,15 +1352,14 @@ const Form = ({
                 render={({ field: { value, onChange } }) => (
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldTitle>Bypass Approval for Machine Identities</FieldTitle>
+                      <FieldTitle>对机器身份跳过审批</FieldTitle>
                       <FieldDescription>
-                        When enabled, machine identities can modify secrets without requiring
-                        approval
+                        启用后，机器身份无需审批即可修改密钥
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
                       id="bypass-machine-identities"
-                      aria-label="Bypass approval for machine identities"
+                      aria-label="对机器身份跳过审批"
                       variant="project"
                       checked={value}
                       onCheckedChange={onChange}
@@ -1381,14 +1375,14 @@ const Form = ({
               render={({ field: { value, onChange } }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Bypass Approvals</FieldTitle>
+                    <FieldTitle>绕过审批</FieldTitle>
                     <FieldDescription>
-                      Allow certain users to bypass policy in break-glass situations
+                      允许特定用户在应急情况下绕过策略
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     id="bypass-approvals"
-                    aria-label="Allow approval bypass"
+                    aria-label="允许绕过审批"
                     variant="project"
                     checked={value === EnforcementLevel.Soft}
                     onCheckedChange={(v) =>
@@ -1401,12 +1395,12 @@ const Form = ({
             {enforcementLevel === EnforcementLevel.Soft && (
               <>
                 <Field>
-                  <FieldLabel>Bypassers</FieldLabel>
+                  <FieldLabel>绕过者</FieldLabel>
                   <FieldContent>
                     <Combobox
                       multiple
-                      aria-label="Bypassers"
-                      placeholder="Select bypassers or enter a member email..."
+                      aria-label="绕过者"
+                      placeholder="选择绕过人员或输入成员邮箱..."
                       options={bypasserOptions}
                       getOptionValue={getApproverOptionValue}
                       getOptionLabel={getApproverOptionLabel}
@@ -1444,8 +1438,8 @@ const Form = ({
                     <TriangleAlertIcon />
                     <AlertDescription>
                       {isAccessPolicyType && allowedSelfApprovals === false
-                        ? "Self approvals are off, so nobody can bypass this policy until you select bypassers."
-                        : "Not selecting specific users or groups will allow anyone to bypass this policy."}
+                        ? "自我审批已关闭，因此在您选择可绕过人员之前，任何人都无法绕过此策略。"
+                        : "如果不选择特定用户或用户组，将允许任何人绕过此策略。"}
                     </AlertDescription>
                   </Alert>
                 )}
@@ -1456,16 +1450,14 @@ const Form = ({
                 <Separator />
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Auto-Approval</FieldTitle>
+                    <FieldTitle>自动审批</FieldTitle>
                     <FieldDescription>
-                      Approve requests automatically when they pass every condition of a rule.
-                      Requests that don&apos;t pass go to the approvers above, and the bypass
-                      settings still apply to them.
+                      当请求满足某条规则的所有条件时自动批准。未通过的请求将转交上述审批人处理，且绕过设置对其仍然有效。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     id="auto-approval"
-                    aria-label="Auto-approval"
+                    aria-label="自动审批"
                     variant="project"
                     checked={isAutoApprovalOn}
                     onCheckedChange={setIsAutoApprovalOn}
@@ -1485,8 +1477,7 @@ const Form = ({
                     <Alert>
                       <InfoIcon />
                       <AlertDescription>
-                        Auto-approval approves the change request but never merges it. The requester
-                        merges it themselves when ready.
+                        自动审批仅批准变更请求，但不会自动合并。请求者需在就绪后自行合并。
                       </AlertDescription>
                     </Alert>
                   </>
@@ -1510,15 +1501,13 @@ const Form = ({
             <AlertDialogMedia>
               <TriangleAlertIcon className="text-warning" />
             </AlertDialogMedia>
-            <AlertDialogTitle>Recreate Imports That Ignore This Policy</AlertDialogTitle>
+            <AlertDialogTitle>重建忽略此策略的导入</AlertDialogTitle>
             <AlertDialogDescription>
-              The policy was saved.{" "}
+              策略已保存。{" "}
               {directImports?.length === 1
-                ? "This import reads its source directly"
-                : `These ${directImports?.length} imports read their source directly`}
-              , so changes to their values won&apos;t need approval. Recreate each one as an import
-              that respects approval policies, and delete the old one after the new import&apos;s
-              first change request is merged.
+                ? "此导入直接从源读取数据"
+                : `这些 ${directImports?.length} 导入直接从其源读取`}
+              ，因此对其值的更改将无需审批。请将其重新创建为遵循审批策略的导入项，并在新导入项的首个变更请求合并后删除旧项。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <ul className="flex max-h-60 flex-col overflow-y-auto rounded-md border border-border text-sm">
@@ -1529,23 +1518,23 @@ const Form = ({
               >
                 <Badge variant="neutral">{secretImport.environment.name}</Badge>
                 <span className="font-mono text-xs">{secretImport.secretPath}</span>
-                <span className="text-muted">imports</span>
+                <span className="text-muted">导入</span>
                 <Badge variant="neutral">{secretImport.sourceEnvironment.name}</Badge>
                 <span className="font-mono text-xs">{secretImport.sourceSecretPath}</span>
               </li>
             ))}
           </ul>
           <AlertDialogFooter>
-            <AlertDialogAction variant="project">Done</AlertDialogAction>
+            <AlertDialogAction variant="project">完成</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <SheetFooter className="justify-end border-t">
         <Button onClick={onRequestClose} variant="outline" type="button" isDisabled={isSubmitting}>
-          Close
+          关闭
         </Button>
         <Button type="submit" variant="project" isPending={isSubmitting} isDisabled={isSubmitting}>
-          {isEditMode ? "Update Policy" : "Add Policy"}
+          {isEditMode ? "更新策略" : "添加策略"}
         </Button>
       </SheetFooter>
     </form>
@@ -1580,7 +1569,7 @@ export const AccessPolicyForm = ({ isOpen, onToggle, editValues, ...props }: Pro
       <Sheet open={isOpen} onOpenChange={handleSheetOpenChange}>
         <SheetContent className="flex h-full flex-col gap-y-0 overflow-y-auto sm:max-w-xl">
           <SheetHeader className="border-b">
-            <SheetTitle>{isEditMode ? "Edit Policy" : "Add Policy"}</SheetTitle>
+            <SheetTitle>{isEditMode ? "编辑策略" : "添加策略"}</SheetTitle>
           </SheetHeader>
           <Form
             {...props}
@@ -1597,8 +1586,8 @@ export const AccessPolicyForm = ({ isOpen, onToggle, editValues, ...props }: Pro
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved policy changes will be lost."
+        title="放弃更改？"
+        description="您未保存的策略更改将会丢失。"
       />
     </>
   );

@@ -33,7 +33,7 @@ export const ReviewField = ({
       {hasValue ? (
         <DetailValue className={truncate ? "truncate" : undefined}>{children}</DetailValue>
       ) : (
-        <DetailValue className="text-muted italic">None</DetailValue>
+        <DetailValue className="text-muted italic">无</DetailValue>
       )}
     </Detail>
   );

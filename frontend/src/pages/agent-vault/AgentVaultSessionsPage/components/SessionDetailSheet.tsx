@@ -72,7 +72,7 @@ const moreButton = (count: number) => (
     type="button"
     className="shrink-0 rounded-sm text-muted outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
   >
-    <span className="underline decoration-dotted underline-offset-2">{`+${count} more`}</span>
+    <span className="underline decoration-dotted underline-offset-2">{`+${count} 更多`}</span>
   </button>
 );
 
@@ -170,8 +170,8 @@ const SkillsRow = ({
           </TooltipTrigger>
           <TooltipContent className="max-w-sm">
             {isInline
-              ? "Sent with this session when it was created"
-              : "A project skill picked when this session was created"}
+              ? "创建此会话时随附发送"
+              : "创建此会话时选择的项目技能"}
             <span className="block">{skill.description}</span>
           </TooltipContent>
         </Tooltip>
@@ -267,9 +267,9 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
         {!session && !isPending && (
           <Empty className="m-4 border">
             <EmptyHeader>
-              <EmptyTitle>Session not found</EmptyTitle>
+              <EmptyTitle>未找到会话</EmptyTitle>
               <EmptyDescription>
-                This session doesn&apos;t exist, or you don&apos;t have access to it.
+                此会话不存在，或您没有访问权限。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -282,7 +282,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                   <SheetTitle
                     className={twMerge("min-w-0 break-words", !session.label && "text-muted")}
                   >
-                    {session.label ?? "Unlabeled Session"}
+                    {session.label ?? "未加标签的会话"}
                   </SheetTitle>
                   <SessionStatusBadge status={session.status} />
                   {canEdit && (
@@ -290,7 +290,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                       variant="ghost"
                       size="xs"
                       className="shrink-0"
-                      aria-label="Edit session"
+                      aria-label="编辑会话"
                       onClick={() => onEdit(session)}
                     >
                       <PencilIcon />
@@ -298,8 +298,8 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                   )}
                 </div>
                 <SheetDescription>
-                  The session&apos;s details and every request{" "}
-                  {app ? mcpAppLabel(app) : "the agent"} made.
+                  会话详情及每项请求{" "}
+                  {app ? mcpAppLabel(app) : "该 Agent"} 已完成。
                 </SheetDescription>
               </div>
               {session.status === AgentVaultSessionStatus.Active && canRevoke && (
@@ -310,7 +310,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                   onClick={() => onRevoke(session)}
                 >
                   <BanIcon />
-                  Revoke Session
+                  吊销会话
                 </Button>
               )}
             </SheetHeader>
@@ -318,15 +318,15 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
             <div className="flex min-h-0 flex-1 flex-col gap-4 p-4">
               {/* -ml-px and -mt-px push the dividers at the leading edge and top row past the clipped edge, so only dividers between sections show */}
               <div className="flex shrink-0 flex-wrap overflow-hidden rounded-md border border-border bg-container *:-mt-px *:-ml-px">
-                <DetailSection label="Identity" rowsPerColumn={rowsPerColumn}>
+                <DetailSection label="身份" rowsPerColumn={rowsPerColumn}>
                   {app && (
-                    <DetailRow label="App">
+                    <DetailRow label="应用">
                       <McpAppIcon app={app} className="size-4 rounded-sm text-[10px]" />
                       <McpAppName app={app} />
                     </DetailRow>
                   )}
                   <DetailRow
-                    label={isMachineIdentity ? "Machine Identity" : "User"}
+                    label={isMachineIdentity ? "机器身份" : "用户"}
                     className={twMerge(isOwnerDeleted && "text-muted")}
                   >
                     {isMachineIdentity ? (
@@ -341,7 +341,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                   </DetailRow>
                   {session.onBehalfOf && (
                     <DetailRow
-                      label="On Behalf Of"
+                      label="代表"
                       className={twMerge(!session.onBehalfOf.id && "text-muted")}
                     >
                       <UserIcon className="size-4 shrink-0 text-muted" />
@@ -356,9 +356,9 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                 </DetailSection>
 
                 {hasAccess && (
-                  <DetailSection label="Access" rowsPerColumn={rowsPerColumn}>
+                  <DetailSection label="访问" rowsPerColumn={rowsPerColumn}>
                     {app && (
-                      <DetailRow label="Services">
+                      <DetailRow label="服务">
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span className="truncate">{APP_SESSION_ACCESS}</span>
@@ -368,7 +368,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                       </DetailRow>
                     )}
                     {session.accessBundle && (
-                      <DetailRow label="Access Bundle">
+                      <DetailRow label="访问权限包">
                         {session.accessBundle.id ? (
                           <Link
                             to="/organizations/$orgId/projects/agent-vault/$projectId/access-bundles/$accessBundleId"
@@ -387,13 +387,13 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                         ) : (
                           <span className="flex min-w-0 items-center gap-2 text-muted">
                             <PackageIcon className="size-4 shrink-0" />
-                            <span className="truncate">{session.accessBundle.name} (deleted)</span>
+                            <span className="truncate">{session.accessBundle.name} （已删除）</span>
                           </span>
                         )}
                       </DetailRow>
                     )}
                     {listedServices.length > 0 && (
-                      <DetailRow label="Services" className="gap-x-3">
+                      <DetailRow label="服务" className="gap-x-3">
                         {shownServices.map((service) => (
                           <Tooltip key={service.id}>
                             <TooltipTrigger asChild>
@@ -407,7 +407,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                               </span>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-sm">
-                              A project service picked when this session was created
+                              创建此会话时选择的项目服务
                               {service.description && (
                                 <span className="block">{service.description}</span>
                               )}
@@ -424,7 +424,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                       </DetailRow>
                     )}
                     {inlineServices.length > 0 && (
-                      <DetailRow label="Inline Services" className="gap-x-3">
+                      <DetailRow label="内联服务" className="gap-x-3">
                         {shownInlineServices.map((service) => {
                           const hookText = inlineServiceHookText(service);
                           return (
@@ -440,7 +440,7 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                                 </span>
                               </TooltipTrigger>
                               <TooltipContent className="max-w-sm">
-                                Sent with this session when it was created, for{" "}
+                                创建此会话时随附发送，用于{" "}
                                 {inlineServiceTarget(service)}
                                 {hookText && <span className="block break-all">{hookText}</span>}
                               </TooltipContent>
@@ -457,25 +457,25 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                       </DetailRow>
                     )}
                     {listedSkills.length > 0 && (
-                      <SkillsRow label="Skills" skills={listedSkills} isInline={false} />
+                      <SkillsRow label="技能" skills={listedSkills} isInline={false} />
                     )}
                     {inlineSkills.length > 0 && (
-                      <SkillsRow label="Inline Skills" skills={inlineSkills} isInline />
+                      <SkillsRow label="内联技能" skills={inlineSkills} isInline />
                     )}
                   </DetailSection>
                 )}
 
-                <DetailSection label="Activity" rowsPerColumn={rowsPerColumn}>
-                  <DetailRow label="Created">
+                <DetailSection label="活动" rowsPerColumn={rowsPerColumn}>
+                  <DetailRow label="已创建">
                     {format(new Date(session.createdAt), "MMM d, yyyy h:mm a")}
                   </DetailRow>
                   {session.revokedAt && (
-                    <DetailRow label="Revoked">
+                    <DetailRow label="已撤销">
                       {format(new Date(session.revokedAt), "MMM d, yyyy h:mm a")}
                     </DetailRow>
                   )}
                   {session.status !== AgentVaultSessionStatus.Revoked && (
-                    <DetailRow label={hasExpired && !app ? "Expired" : "Expires"}>
+                    <DetailRow label={hasExpired && !app ? "已过期" : "到期"}>
                       <SessionExpiry
                         expiresAt={app ? null : session.expiresAt}
                         neverHint={appSessionNeverHint(session)}
@@ -483,12 +483,12 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                     </DetailRow>
                   )}
                   {session.stats && (
-                    <DetailRow label="Requests">
+                    <DetailRow label="请求">
                       <SessionRequestCount stats={session.stats} />
                     </DetailRow>
                   )}
                   {session.llmUsage && (
-                    <DetailRow label="Estimated Cost">
+                    <DetailRow label="预估费用">
                       <SessionLlmCostDetail usage={session.llmUsage} />
                     </DetailRow>
                   )}
@@ -497,12 +497,12 @@ export const SessionDetailSheet = ({ session, isPending = false, onRevoke, onEdi
                 {metadataEntries.length > 0 && (
                   // One labeled cell holding the key/value pairs, so user-defined keys never read as built-in fields.
                   <DetailSection
-                    label="Metadata"
+                    label="元数据"
                     rowsPerColumn={rowsPerColumn}
                     className="min-w-72 flex-[3_1_18rem]"
                   >
                     <DetailRow
-                      label="Metadata"
+                      label="元数据"
                       className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5"
                     >
                       {shownMetadata.map(([key, value], index) => (

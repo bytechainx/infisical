@@ -40,9 +40,9 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
   return (
     <Stack gap={8} className={css.headerFields}>
       <Stack gap={2}>
-        <Text>Custom headers</Text>
+        <Text>自定义请求头</Text>
         <SmallText muted>
-          Added to every request to this service, on top of the credential.
+          除凭据外，还会附加到发往此服务的每个请求中。
         </SmallText>
       </Stack>
       {rows.map((row, index) => {
@@ -54,12 +54,12 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
           <div key={row.id ?? `new-${index}`} className={css.fieldRow}>
             <div className={css.nameCell}>
               <span className={css.miniLabel} data-repeat={index > 0 || undefined}>
-                Name
+                名称
               </span>
               <Field error={nameError}>
                 <Input
                   mono
-                  aria-label={`Header ${index + 1} name`}
+                  aria-label={`标头 ${index + 1} 名称`}
                   value={row.name}
                   placeholder="X-Org-Id"
                   invalid={Boolean(nameError)}
@@ -69,14 +69,14 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
             </div>
             <div className={css.prefixCell}>
               <span className={css.miniLabel} data-repeat={index > 0 || undefined}>
-                Prefix
+                前缀
               </span>
               <Field error={prefixError}>
                 <Input
                   mono
-                  aria-label={`Header ${index + 1} prefix`}
+                  aria-label={`标头 ${index + 1} 前缀`}
                   value={row.prefix}
-                  placeholder="Token"
+                  placeholder="令牌"
                   invalid={Boolean(prefixError)}
                   onChange={(event) => update(index, { prefix: event.target.value })}
                 />
@@ -84,7 +84,7 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
             </div>
             <div className={css.valueCell}>
               <span className={css.miniLabel} data-repeat={index > 0 || undefined}>
-                Value
+                值
               </span>
               <Field
                 error={valueError}
@@ -98,10 +98,10 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
                 }
               >
                 <StoredSecretInput
-                  label={`Header ${index + 1} value`}
+                  label={`标头 ${index + 1} 值`}
                   value={row.value}
                   hasStored={Boolean(row.id)}
-                  placeholder="Value"
+                  placeholder="值"
                   invalid={Boolean(valueError)}
                   onChange={(value) => update(index, { value })}
                 />
@@ -121,7 +121,7 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
                   )
                 }
               >
-                {`Remove header ${index + 1}`}
+                {`移除请求头 ${index + 1}`}
               </Button>
             </span>
           </div>
@@ -137,7 +137,7 @@ export const CustomHeaderFields = ({ api }: { api: TServiceFormApi }) => {
             icon="plus"
             onClick={() => set("customHeaders", [...rows, { name: "", prefix: "", value: "" }])}
           >
-            Add custom header
+            添加自定义请求头
           </Button>
         </div>
       )}
@@ -157,10 +157,9 @@ export const SubstitutionFields = ({ api }: { api: TServiceFormApi }) => {
   return (
     <Stack gap={8}>
       <Stack gap={2}>
-        <Text>Substitutions</Text>
+        <Text>替换</Text>
         <SmallText muted>
-          Your agent sends a placeholder, and the proxy swaps it for the real value before
-          forwarding.
+          您的智能体发送占位符，代理在转发前会将其替换为真实值。
         </SmallText>
       </Stack>
       {rows.map((row, index) => {
@@ -170,11 +169,11 @@ export const SubstitutionFields = ({ api }: { api: TServiceFormApi }) => {
             <Stack gap={8}>
               <div className={css.fieldRow}>
                 <div className={css.grow}>
-                  <span className={css.miniLabel}>Replace</span>
+                  <span className={css.miniLabel}>替换</span>
                   <Field error={err(`${path}.placeholder`)}>
                     <Input
                       mono
-                      aria-label={`Substitution ${index + 1} placeholder`}
+                      aria-label={`替换 ${index + 1} 占位符`}
                       value={row.placeholder}
                       placeholder="__API_TOKEN__"
                       invalid={Boolean(err(`${path}.placeholder`))}
@@ -183,7 +182,7 @@ export const SubstitutionFields = ({ api }: { api: TServiceFormApi }) => {
                   </Field>
                 </div>
                 <div className={css.grow}>
-                  <span className={css.miniLabel}>With</span>
+                  <span className={css.miniLabel}>与</span>
                   <Field
                     error={err(`${path}.value`)}
                     description={
@@ -199,10 +198,10 @@ export const SubstitutionFields = ({ api }: { api: TServiceFormApi }) => {
                     }
                   >
                     <StoredSecretInput
-                      label={`Substitution ${index + 1} value`}
+                      label={`替换 ${index + 1} 值`}
                       value={row.value}
                       hasStored={Boolean(row.id)}
-                      placeholder="Real value"
+                      placeholder="真实值"
                       invalid={Boolean(err(`${path}.value`))}
                       onChange={(value) => update(index, { value })}
                     />
@@ -222,11 +221,11 @@ export const SubstitutionFields = ({ api }: { api: TServiceFormApi }) => {
                       )
                     }
                   >
-                    {`Remove substitution ${index + 1}`}
+                    {`移除替换项 ${index + 1}`}
                   </Button>
                 </span>
               </div>
-              <Field label="Replace in" group error={err(`${path}.surfaces`)}>
+              <Field label="替换位置" group error={err(`${path}.surfaces`)}>
                 <Inline gap={16} wrap>
                   {SURFACES.map((surface) => (
                     <Checkbox
@@ -263,7 +262,7 @@ export const SubstitutionFields = ({ api }: { api: TServiceFormApi }) => {
               ])
             }
           >
-            Add substitution
+            添加替换项
           </Button>
         </div>
       )}

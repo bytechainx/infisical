@@ -69,7 +69,7 @@ export const AppConnectionRow = ({
   const handleCopyId = useCallback(async () => {
     if (!(await copyToClipboardOrNotify(id))) return;
     setIsIdCopied.on();
-    createNotification({ text: "Connection ID copied to clipboard", type: "info" });
+    createNotification({ text: "连接 ID 已复制到剪贴板", type: "info" });
     setTimeout(() => setIsIdCopied.off(), 2000);
   }, [id, setIsIdCopied]);
 
@@ -84,7 +84,7 @@ export const AppConnectionRow = ({
         <div className="flex items-center gap-2">
           <div className="relative">
             <ProviderIcon
-              alt={`${connectionDetails.name} integration`}
+              alt={`${connectionDetails.name} 集成`}
               icon={connectionDetails.image}
               className="mr-0.5 w-5"
             />
@@ -122,12 +122,12 @@ export const AppConnectionRow = ({
                 <div>
                   <Badge variant="info">
                     <ServerIcon />
-                    Platform Managed
+                    平台托管
                   </Badge>
                 </div>
               </TooltipTrigger>
               <TooltipContent side="left">
-                This connection&apos;s credentials are managed by Infisical.
+                此连接的凭证由 Infisical 管理。
               </TooltipContent>
             </Tooltip>
           )}
@@ -143,7 +143,7 @@ export const AppConnectionRow = ({
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => handleCopyId()}>
                 {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-                Copy Connection ID
+                复制连接 ID
               </DropdownMenuItem>
               <ProjectPermissionCan
                 I={ProjectPermissionAppConnectionActions.Edit}
@@ -155,7 +155,7 @@ export const AppConnectionRow = ({
                     onClick={() => onEditDetails(appConnection)}
                   >
                     <PencilIcon />
-                    Edit Details
+                    编辑详情
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -169,7 +169,7 @@ export const AppConnectionRow = ({
                     onClick={() => onEditCredentials(appConnection)}
                   >
                     <AsteriskIcon />
-                    {isPlatformManagedCredentials ? "View" : "Edit"} Credentials
+                    {isPlatformManagedCredentials ? "查看" : "编辑"} 凭据
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -185,14 +185,14 @@ export const AppConnectionRow = ({
                         onClick={() => onRotateCredentials(appConnection)}
                       >
                         <RotateCwIcon />
-                        Rotate Credentials
+                        轮换凭据
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         isDisabled={!isAllowed}
                         onClick={() => onToggleAutoRotation(appConnection)}
                       >
                         {isAutoRotationEnabled ? <PauseIcon /> : <PlayIcon />}
-                        {isAutoRotationEnabled ? "Disable" : "Enable"} Auto-Rotation
+                        {isAutoRotationEnabled ? "禁用" : "启用"} 自动轮换
                       </DropdownMenuItem>
                     </>
                   )}
@@ -209,7 +209,7 @@ export const AppConnectionRow = ({
                     onClick={() => onDelete(appConnection)}
                   >
                     <Trash2Icon />
-                    Delete Connection
+                    删除连接
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>

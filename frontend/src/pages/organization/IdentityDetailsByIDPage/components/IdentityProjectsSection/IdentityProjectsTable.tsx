@@ -106,8 +106,8 @@ export const IdentityProjectsTable = ({ identityId, handlePopUpOpen }: Props) =>
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Could not load products</EmptyTitle>
-          <EmptyDescription>Refresh the page to try again.</EmptyDescription>
+          <EmptyTitle>无法加载产品</EmptyTitle>
+          <EmptyDescription>刷新页面后重试。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -123,15 +123,15 @@ export const IdentityProjectsTable = ({ identityId, handlePopUpOpen }: Props) =>
           setSearch(e.target.value);
           setPage(1);
         }}
-        placeholder="Search by project name..."
+        placeholder="按项目名称搜索..."
       />
       {projectMemberships.length ? (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-1/4">Product</TableHead>
+              <TableHead className="w-1/4">产品</TableHead>
               <TableHead onClick={toggleOrderDirection} className="w-1/4">
-                Project
+                项目
                 <ChevronDownIcon
                   className={twMerge(
                     orderDirection === OrderByDirection.DESC && "rotate-180",
@@ -139,8 +139,8 @@ export const IdentityProjectsTable = ({ identityId, handlePopUpOpen }: Props) =>
                   )}
                 />
               </TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Added On</TableHead>
+              <TableHead>角色</TableHead>
+              <TableHead>添加于</TableHead>
               <TableHead className="w-5" />
             </TableRow>
           </TableHeader>
@@ -161,13 +161,13 @@ export const IdentityProjectsTable = ({ identityId, handlePopUpOpen }: Props) =>
           <EmptyHeader>
             <EmptyTitle>
               {projectSearch
-                ? "No memberships match this search"
-                : "This machine identity does not have access to any products"}
+                ? "没有与此搜索匹配的成员关系"
+                : "此机器身份没有任何产品的访问权限"}
             </EmptyTitle>
             <EmptyDescription>
               {projectSearch
-                ? "Adjust search filters to view memberships."
-                : "Add this machine identity to a product to give it access."}
+                ? "调整搜索筛选条件以查看成员身份。"
+                : "将此机器身份添加到产品，以授予其访问权限。"}
             </EmptyDescription>
             {!projectSearch && (
               <EmptyContent>
@@ -177,7 +177,7 @@ export const IdentityProjectsTable = ({ identityId, handlePopUpOpen }: Props) =>
                   onClick={() => handlePopUpOpen("addIdentityToProduct")}
                 >
                   <PlusIcon />
-                  Add to Product
+                  添加到产品
                 </Button>
               </EmptyContent>
             )}

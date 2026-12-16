@@ -58,15 +58,13 @@ export const CircleCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="host">
-                Instance Hostname <span className="text-muted">(optional)</span>
+                实例主机名 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The host URL of your CircleCI instance. This is used to connect to your CircleCI
-                    instance. If not specified, the default value of &apos;circleci.com&apos; will
-                    be used.
+                    您的 CircleCI 实例的主机 URL。此项用于连接到您的 CircleCI 实例。如果未指定，将使用默认值 'circleci.com'。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -89,21 +87,20 @@ export const CircleCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.CircleCI].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.CircleCI].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(CircleCIConnectionMethod).map((method) => {
@@ -127,14 +124,13 @@ export const CircleCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="api-token">
-                API Token
+                API 令牌
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Your CircleCI API Token. You can generate one from CircleCI User Settings &gt;
-                    Personal API Tokens.
+                    您的 CircleCI API 令牌。您可以从 CircleCI User Settings &gt; Personal API Tokens 生成。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

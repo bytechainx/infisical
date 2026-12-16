@@ -103,10 +103,10 @@ const GithubOrgSyncConfigDialog = ({
             <DialogHeader>
               <DialogTitle>
                 <ProviderLabel kind="app-connection" value={AppConnection.GitHub}>
-                  Manage GitHub organization sync
+                  管理 GitHub 组织同步
                 </ProviderLabel>
               </DialogTitle>
-              <DialogDescription>Sync your GitHub teams to Infisical groups.</DialogDescription>
+              <DialogDescription>将您的 GitHub 团队同步至 Infisical 用户组。</DialogDescription>
             </DialogHeader>
             <Stack gap={16}>
               <Controller
@@ -114,8 +114,8 @@ const GithubOrgSyncConfigDialog = ({
                 defaultValue=""
                 name="githubOrgName"
                 render={({ field, fieldState: { error } }) => (
-                  <Field label="GitHub organization name" error={error?.message}>
-                    <Input placeholder="example" invalid={Boolean(error)} {...field} />
+                  <Field label="GitHub 组织名称" error={error?.message}>
+                    <Input placeholder="示例" invalid={Boolean(error)} {...field} />
                   </Field>
                 )}
               />
@@ -125,9 +125,9 @@ const GithubOrgSyncConfigDialog = ({
                 name="githubOrgAccessToken"
                 render={({ field, fieldState: { error } }) => (
                   <Field
-                    label="GitHub access token"
+                    label="GitHub 访问令牌"
                     optional
-                    description="Required for manual sync. The token needs the read:org scope."
+                    description="手动同步所需。令牌需要 read:org 作用域。"
                     error={error?.message}
                   >
                     <Input
@@ -150,16 +150,16 @@ const GithubOrgSyncConfigDialog = ({
                   className="mr-auto"
                   onClick={() => setDeleting(true)}
                 >
-                  Delete
+                  删除
                 </Button>
               )}
               <DialogClose asChild>
                 <Button type="button" variant="outline">
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
               <Button type="submit" loading={isSubmitting}>
-                {isUpdate ? "Update" : "Configure"}
+                {isUpdate ? "更新" : "配置"}
               </Button>
             </DialogFooter>
           </form>
@@ -168,13 +168,13 @@ const GithubOrgSyncConfigDialog = ({
       <AlertDialog open={deleting} onOpenChange={setDeleting}>
         <AlertDialogContent tone="danger" pending={deleteConfig.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete GitHub organization sync?</AlertDialogTitle>
+            <AlertDialogTitle>确定要删除 GitHub 组织同步吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              Organization members will no longer have their groups synced from GitHub teams.
+              组织成员将不再从 GitHub 团队同步其用户组。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction asChild>
               <Button
                 variant="destructive"
@@ -191,7 +191,7 @@ const GithubOrgSyncConfigDialog = ({
                   }
                 }}
               >
-                Delete
+                删除
               </Button>
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -256,7 +256,7 @@ export const GithubOrgSync = () => {
         variant="framed"
         title={
           <ProviderLabel kind="app-connection" value={AppConnection.GitHub}>
-            GitHub organization sync
+            GitHub 组织同步
           </ProviderLabel>
         }
         action={
@@ -275,14 +275,14 @@ export const GithubOrgSync = () => {
                   })
             }
           >
-            Configure
+            配置
           </Button>
         }
       >
         {isPending || data ? (
           <Stack gap={16}>
             <Detail>
-              <DetailLabel>Organization</DetailLabel>
+              <DetailLabel>组织</DetailLabel>
               <DetailValue>
                 {isPending ? <Skeleton className="h-5 w-40" /> : data?.githubOrgName}
               </DetailValue>
@@ -294,8 +294,8 @@ export const GithubOrgSync = () => {
               >
                 <Switch
                   layout="row"
-                  label="Enable GitHub sync"
-                  description="Provision and deprovision groups from GitHub teams."
+                  label="启用 GitHub 同步"
+                  description="从 GitHub 团队预配和取消预配用户组。"
                   checked={Boolean(data.isActive)}
                   disabled={!canEdit || updateConfig.isPending}
                   onChange={async (isActive) => {
@@ -312,9 +312,9 @@ export const GithubOrgSync = () => {
             {data?.isActive && (
               <Inline gap={16} align="center" justify="between">
                 <Stack gap={4}>
-                  <Text>Sync now</Text>
+                  <Text>立即同步</Text>
                   <SmallText muted>
-                    Updates team memberships for members who have signed in with GitHub before.
+                    为曾通过 GitHub 登录的成员更新团队成员身份。
                   </SmallText>
                 </Stack>
                 <Button
@@ -327,13 +327,13 @@ export const GithubOrgSync = () => {
                   }
                   onClick={handleBulkSync}
                 >
-                  Sync now
+                  立即同步
                 </Button>
               </Inline>
             )}
           </Stack>
         ) : (
-          <SmallText muted>Not configured</SmallText>
+          <SmallText muted>未配置</SmallText>
         )}
       </Card>
       <GithubOrgSyncConfigDialog data={data} open={configuring} onOpenChange={setConfiguring} />

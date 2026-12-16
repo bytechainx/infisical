@@ -73,11 +73,11 @@ export const UnusedAccessCard = () => {
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>Could not load overprivileged access</EmptyTitle>
+            <EmptyTitle>无法加载过度特权访问</EmptyTitle>
             <EmptyDescription>
               {(axios.isAxiosError(error) &&
                 (error.response?.data as { message?: string })?.message) ||
-                "Try again in a moment."}
+                "请稍后再试。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -110,24 +110,23 @@ export const UnusedAccessCard = () => {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Type</TableHead>
+              <TableHead>名称</TableHead>
+              <TableHead>类型</TableHead>
               <TableHead className="whitespace-nowrap">
                 <span className="inline-flex items-center gap-1">
-                  Secrets Not Read
+                  未读取密钥
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-64">
-                      Of the secrets each identity can read, how many it has not read in the last 30
-                      days.
+                      在每个身份可读取的密钥中，过去 30 天内未读取的数量。
                     </TooltipContent>
                   </Tooltip>
                 </span>
               </TableHead>
-              <TableHead>Environments</TableHead>
-              <TableHead className="whitespace-nowrap">Access Paths</TableHead>
+              <TableHead>环境</TableHead>
+              <TableHead className="whitespace-nowrap">访问路径</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -157,8 +156,8 @@ export const UnusedAccessCard = () => {
                         <span>
                           {row.unusedSecretCount}{" "}
                           <span className="text-muted">
-                            of {row.accessibleSecretCount}{" "}
-                            {row.accessibleSecretCount === 1 ? "secret unread" : "secrets unread"}
+                            共 {row.accessibleSecretCount}{" "}
+                            {row.accessibleSecretCount === 1 ? "条未读密钥" : "条未读密钥"}
                           </span>
                         </span>
                         <span className={cn("tabular-nums", tone.text)}>{percent}%</span>
@@ -215,16 +214,15 @@ export const UnusedAccessCard = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Overprivileged Access
+            过度特权访问
             {updatesIn && (
               <Badge variant="neutral" className="ml-2">
-                Updates in {updatesIn}
+                更新于 {updatesIn}
               </Badge>
             )}
           </CardTitle>
           <CardDescription>
-            Users and machine identities with access to secrets they have not read in the last 30
-            days. Select one to see those secrets.
+            过去 30 天内未读取过其有权访问密钥的用户和机器身份。选择一个以查看这些密钥。
           </CardDescription>
           <CardAction>
             <InputGroup className="w-64">
@@ -238,7 +236,7 @@ export const UnusedAccessCard = () => {
                   setSearch(event.target.value);
                   setPage(1);
                 }}
-                placeholder="Search by name..."
+                placeholder="按名称搜索..."
               />
             </InputGroup>
           </CardAction>

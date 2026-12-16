@@ -186,7 +186,7 @@ export const FolderTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Move folder"
+                  aria-label="移动文件夹"
                   variant="ghost"
                   size="xs"
                   className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -199,14 +199,14 @@ export const FolderTableRow = ({
                   <FolderInputIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>{canEditFolder ? "Move Folder" : "Access Restricted"}</TooltipContent>
+              <TooltipContent>{canEditFolder ? "移动文件夹" : "访问受限"}</TooltipContent>
             </Tooltip>
           )}
           {pendingAction !== PendingAction.Delete && (
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Edit folder"
+                  aria-label="编辑文件夹"
                   variant="ghost"
                   size="xs"
                   className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -219,14 +219,14 @@ export const FolderTableRow = ({
                   <EditIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>{canEditFolder ? "Edit Folder" : "Access Restricted"}</TooltipContent>
+              <TooltipContent>{canEditFolder ? "编辑文件夹" : "访问受限"}</TooltipContent>
             </Tooltip>
           )}
           {onToggleFolderAccess && pendingAction !== PendingAction.Delete && (
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Manage folder access"
+                  aria-label="管理文件夹访问权限"
                   variant="ghost"
                   size="xs"
                   className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -240,7 +240,7 @@ export const FolderTableRow = ({
                 </IconButton>
               </TooltipTrigger>
               <TooltipContent>
-                {canManageFolderAccess ? "Manage Access" : "Access Restricted"}
+                {canManageFolderAccess ? "管理访问权限" : "访问受限"}
               </TooltipContent>
             </Tooltip>
           )}
@@ -248,7 +248,7 @@ export const FolderTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Save pending folder changes"
+                  aria-label="保存待定文件夹更改"
                   variant="ghost"
                   className={twMerge(TABLE_ROW_ACTION_BUTTON_CLASS_NAME, "hover:text-success")}
                   size="xs"
@@ -270,14 +270,14 @@ export const FolderTableRow = ({
                   <SaveIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Save pending changes</TooltipContent>
+              <TooltipContent>保存待处理更改</TooltipContent>
             </Tooltip>
           )}
           {pendingAction ? (
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Discard pending folder changes"
+                  aria-label="放弃待处理的文件夹更改"
                   variant="ghost"
                   className={twMerge(TABLE_ROW_ACTION_BUTTON_CLASS_NAME, "hover:text-danger")}
                   size="xs"
@@ -289,13 +289,13 @@ export const FolderTableRow = ({
                   <Undo2Icon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Discard pending changes</TooltipContent>
+              <TooltipContent>放弃待处理更改</TooltipContent>
             </Tooltip>
           ) : (
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Delete folder"
+                  aria-label="删除文件夹"
                   variant="ghost"
                   size="xs"
                   className={twMerge(TABLE_ROW_ACTION_BUTTON_CLASS_NAME, "hover:text-danger")}
@@ -309,7 +309,7 @@ export const FolderTableRow = ({
                 </IconButton>
               </TooltipTrigger>
               <TooltipContent>
-                {canDeleteFolder ? "Delete Folder" : "Access Restricted"}
+                {canDeleteFolder ? "删除文件夹" : "访问受限"}
               </TooltipContent>
             </Tooltip>
           )}

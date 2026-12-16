@@ -114,7 +114,7 @@ export const MfaSessionChallenge = ({
           isPending={isLoading}
           isDisabled={isLoading}
         >
-          Authenticate with passkey
+          使用通行密钥认证
         </Button>
         {error && <FieldError>{error}</FieldError>}
       </div>

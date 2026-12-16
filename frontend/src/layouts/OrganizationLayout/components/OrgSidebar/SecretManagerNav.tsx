@@ -16,31 +16,31 @@ export const SecretManagerNav = ({
 
   const generalItems: NavItem[] = [
     {
-      label: "Secrets",
+      label: "密钥",
       icon: ProjectIcon,
       pathSuffix: "overview",
       activeMatch: /\/secrets\//
     },
     {
-      label: "Access Control",
+      label: "访问控制",
       icon: Shield,
       pathSuffix: "access-management",
       activeMatch: /\/groups\/|\/identities\/|\/members\/|\/roles\//
     },
     {
-      label: "Integrations",
+      label: "集成",
       icon: Blocks,
       pathSuffix: "integrations",
       // Keep highlighted on integration detail pages and the standalone app-connections page
       activeMatch: /\/app-connections|\/integrations\//
     },
     {
-      label: "Insights",
+      label: "洞察",
       icon: ActivityIcon,
       pathSuffix: "insights"
     },
     {
-      label: "Approvals",
+      label: "审批",
       icon: BookCheck,
       pathSuffix: "approval",
       badgeCount: pendingRequestsCount || undefined
@@ -48,14 +48,14 @@ export const SecretManagerNav = ({
   ];
 
   const administrationItems: NavItem[] = [
-    { label: "Audit Logs", icon: FileText, pathSuffix: "audit-logs" },
-    { label: "Settings", icon: Settings, pathSuffix: "settings", submenu: SM_SETTINGS_SUBMENU }
+    { label: "审计日志", icon: FileText, pathSuffix: "audit-logs" },
+    { label: "设置", icon: Settings, pathSuffix: "settings", submenu: SM_SETTINGS_SUBMENU }
   ];
 
   return (
     <>
       <ProjectNavList items={generalItems} onSubmenuOpen={onSubmenuOpen} />
-      <SidebarCollapsibleGroup label="Administration">
+      <SidebarCollapsibleGroup label="管理">
         <ProjectNavList items={administrationItems} onSubmenuOpen={onSubmenuOpen} />
       </SidebarCollapsibleGroup>
     </>

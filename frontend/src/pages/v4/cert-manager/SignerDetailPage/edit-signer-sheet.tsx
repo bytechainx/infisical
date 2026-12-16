@@ -192,7 +192,7 @@ const BasicsFields = ({
   onDescriptionChange: (description: string) => void;
 }) => (
   <Stack gap={16}>
-    <Field label="Name" description="Lowercase, with dashes." error={nameError} wide>
+    <Field label="名称" description="小写字母，使用连字符分隔。" error={nameError} wide>
       <Input
         value={name}
         autoComplete="off"
@@ -200,7 +200,7 @@ const BasicsFields = ({
         onChange={(event) => onNameChange(event.target.value)}
       />
     </Field>
-    <Field label="Description" optional wide>
+    <Field label="描述" optional wide>
       <Textarea
         value={description}
         rows={3}
@@ -317,10 +317,10 @@ const EditSheet = ({
   });
 
   const basicsStep = {
-    title: "Basics",
+    title: "基础",
     summary: name || undefined,
     description: isNameOnly
-      ? "This signer is being revoked, so only its name and description can change."
+      ? "此签名者正在被吊销，因此仅可更改其名称和描述。"
       : undefined,
     aside: stepAside("Changing the name or description doesn't affect the certificate."),
     validate: () => {
@@ -351,7 +351,7 @@ const EditSheet = ({
         variant="sheet"
         completeVariant="accent"
         layout="aside"
-        title={`Edit ${signer.name}`}
+        title={`编辑 ${signer.name}`}
         badges={
           <>
             <SignerStatusBadge signer={signer} />
@@ -373,7 +373,7 @@ const EditSheet = ({
             : [
                 basicsStep,
                 {
-                  title: "Certificate",
+                  title: "证书",
                   summary: ca?.name,
                   validate: () => {
                     const next = certificateErrors(
@@ -398,7 +398,7 @@ const EditSheet = ({
                   )
                 },
                 {
-                  title: "Signing key",
+                  title: "签名密钥",
                   description: keyNote,
                   aside: stepAside(
                     "Changing the key source or algorithm reissues the certificate with a new key. Some CAs require a key held in an HSM."
@@ -430,8 +430,8 @@ const EditSheet = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard changes?"
-        description="Your changes to this signer will be lost."
+        title="放弃更改？"
+        description="您对此签名者的更改将会丢失。"
       />
     </>
   );

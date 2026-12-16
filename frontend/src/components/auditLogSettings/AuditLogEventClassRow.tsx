@@ -45,7 +45,7 @@ export const AuditLogEventClassRow = ({
       checked={isEnabled}
       disabled={Boolean(lockedReason) || isDisabled}
       onCheckedChange={onCheckedChange}
-      aria-label={`${auditLogEventClassToNameMap[eventClass]} events`}
+      aria-label={`${auditLogEventClassToNameMap[eventClass]} 个事件`}
     />
   );
 

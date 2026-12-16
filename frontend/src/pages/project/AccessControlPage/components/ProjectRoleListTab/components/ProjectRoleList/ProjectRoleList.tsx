@@ -138,7 +138,7 @@ export const ProjectRoleList = () => {
     }
 
     await updateProject({ projectId, defaultMembershipRoleSlug });
-    createNotification({ type: "success", text: "Successfully updated default membership role" });
+    createNotification({ type: "success", text: "成功更新默认成员角色" });
   };
 
   const handleRoleDelete = async () => {
@@ -150,7 +150,7 @@ export const ProjectRoleList = () => {
     });
     createNotification({
       type: "success",
-      text: `${isCertManager ? "Role" : "Project role"} "${name}" deleted`
+      text: `已删除 ${isCertManager ? "Role" : "Project role"}“${name}”`
     });
     handlePopUpClose("deleteRole");
   };
@@ -224,13 +224,13 @@ export const ProjectRoleList = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            {projectsHidden ? "Roles" : "Project Roles"}
+            {projectsHidden ? "角色" : "项目角色"}
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/role-based-access-controls#project-level-access-controls" />
           </CardTitle>
           <CardDescription>
             {isCertManager
-              ? "View built-in roles for Certificate Manager"
-              : "Create and manage project roles"}
+              ? "查看证书管理器的内置角色"
+              : "创建并管理项目角色"}
           </CardDescription>
           {!isCertManager && (
             <CardAction>
@@ -247,7 +247,7 @@ export const ProjectRoleList = () => {
                     isDisabled={!isAllowed}
                   >
                     <PlusIcon />
-                    {projectsHidden ? "Add Role" : "Create Custom Project Role"}
+                    {projectsHidden ? "添加角色" : "创建自定义项目角色"}
                   </Button>
                 )}
               </ProjectPermissionCan>
@@ -263,7 +263,7 @@ export const ProjectRoleList = () => {
               <InputGroupInput
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={projectsHidden ? "Search roles..." : "Search project roles..."}
+                placeholder={projectsHidden ? "搜索角色..." : "搜索项目角色..."}
               />
             </InputGroup>
           </div>
@@ -274,19 +274,19 @@ export const ProjectRoleList = () => {
                   {/* eslint-disable-next-line no-nested-ternary */}
                   {roles?.length
                     ? projectsHidden
-                      ? "No roles match search"
-                      : "No project roles match search"
+                      ? "没有符合搜索条件的角色"
+                      : "没有符合搜索条件的项目角色"
                     : projectsHidden
-                      ? "No roles available"
-                      : "This project does not have any roles"}
+                      ? "无可用角色"
+                      : "此项目没有任何角色"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {/* eslint-disable-next-line no-nested-ternary */}
                   {roles?.length
-                    ? "Adjust your search criteria."
+                    ? "请调整搜索条件。"
                     : isCertManager
-                      ? "Built-in roles will appear here."
-                      : "Add a role to get started."}
+                      ? "内置角色将显示在此处。"
+                      : "添加一个角色即可开始。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -300,7 +300,7 @@ export const ProjectRoleList = () => {
                       sortDirection={getSortDirection(RolesOrderBy.Name)}
                       onSortChange={(direction) => handleSort(RolesOrderBy.Name, direction)}
                     >
-                      Name
+                      名称
                       <ChevronDownIcon
                         className={twMerge(
                           "transition-transform",
@@ -316,7 +316,7 @@ export const ProjectRoleList = () => {
                       sortDirection={getSortDirection(RolesOrderBy.Slug)}
                       onSortChange={(direction) => handleSort(RolesOrderBy.Slug, direction)}
                     >
-                      Slug
+                      标识
                       <ChevronDownIcon
                         className={twMerge(
                           "transition-transform",
@@ -331,7 +331,7 @@ export const ProjectRoleList = () => {
                       sortDirection={getSortDirection(RolesOrderBy.Source)}
                       onSortChange={(direction) => handleSort(RolesOrderBy.Source, direction)}
                     >
-                      Source
+                      来源
                       <ChevronDownIcon
                         className={twMerge(
                           "transition-transform",
@@ -343,7 +343,7 @@ export const ProjectRoleList = () => {
                       />
                     </TableHead>
                     <TableHead variant="action">
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">操作</span>
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -391,11 +391,10 @@ export const ProjectRoleList = () => {
                             {isDefaultProjectRole && (
                               <Tooltip>
                                 <TooltipTrigger asChild data-row-interactive>
-                                  <Badge variant="info">Default</Badge>
+                                  <Badge variant="info">默认</Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  Users added to this project will be assigned the {name} role
-                                  unless otherwise specified.
+                                  添加到此项目的用户将被分配 {name} 角色，除非另有说明。
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -407,12 +406,12 @@ export const ProjectRoleList = () => {
                             {isCustomProjectRole(slug) ? (
                               <>
                                 <WrenchIcon />
-                                Custom
+                                自定义
                               </>
                             ) : (
                               <>
                                 <ServerIcon />
-                                Platform
+                                平台
                               </>
                             )}
                           </Badge>
@@ -421,7 +420,7 @@ export const ProjectRoleList = () => {
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <IconButton
-                                aria-label={`Open actions for ${name}`}
+                                aria-label={`打开 ${name} 的操作`}
                                 variant="ghost"
                                 size="xs"
                                 onClick={(event) => event.stopPropagation()}
@@ -438,7 +437,7 @@ export const ProjectRoleList = () => {
                                   <DropdownMenuItem asChild isDisabled={!isAllowed}>
                                     <Link {...roleLink}>
                                       {isNonMutatable ? <EyeIcon /> : <PencilIcon />}
-                                      {`${isNonMutatable ? "View" : "Edit"} Role`}
+                                      {`${isNonMutatable ? "View" : "Edit"} 角色`}
                                     </Link>
                                   </DropdownMenuItem>
                                 )}
@@ -457,7 +456,7 @@ export const ProjectRoleList = () => {
                                       isDisabled={!isAllowed}
                                     >
                                       <CopyIcon />
-                                      Duplicate Role
+                                      复制角色
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -471,7 +470,7 @@ export const ProjectRoleList = () => {
                                   isDisabled={!isAdmin}
                                 >
                                   <IdCardIcon />
-                                  Set as Default Role
+                                  设为默认角色
                                 </DropdownMenuItem>
                               )}
                               {!isNonMutatable && (
@@ -492,7 +491,7 @@ export const ProjectRoleList = () => {
                                             isDisabled={!isAllowed || isDefaultProjectRole}
                                           >
                                             <TrashIcon />
-                                            Delete Role
+                                            删除角色
                                           </DropdownMenuItem>
                                         )}
                                       </ProjectPermissionCan>
@@ -500,8 +499,7 @@ export const ProjectRoleList = () => {
                                   </TooltipTrigger>
                                   {isDefaultProjectRole && (
                                     <TooltipContent side="left">
-                                      Cannot delete the project&apos;s default role. Set a different
-                                      default role to allow deletion.
+                                      无法删除项目的默认角色。请先设置其他默认角色后再删除。
                                     </TooltipContent>
                                   )}
                                 </Tooltip>
@@ -555,10 +553,10 @@ export const ProjectRoleList = () => {
         alternative={
           canOfferFolderAccess
             ? {
-                title: "Only Need Folder-Level Access?",
+                title: "仅需文件夹级访问权限？",
                 description:
-                  "Folder access controls grant users and machine identities access to specific environments and folders without a custom role. They're included with Secrets Management Pro.",
-                actionLabel: "View Pro Plan",
+                  "文件夹访问控制无需自定义角色即可向用户和机器身份授予特定环境和文件夹的访问权限。该功能包含在密钥管理 Pro 版中。",
+                actionLabel: "查看 Pro 方案",
                 onSelect: () => {
                   handlePopUpToggle("upgradePlan", false);
                   handlePopUpOpen("folderAccessUpgrade");

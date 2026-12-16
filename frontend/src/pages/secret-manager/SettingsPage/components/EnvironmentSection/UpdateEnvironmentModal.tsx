@@ -29,7 +29,7 @@ type Props = {
 };
 
 const schema = z.object({
-  name: z.string().min(1, { message: "Environment Name field must be at least 1 character" }),
+  name: z.string().min(1, { message: "环境名称字段至少需要 1 个字符" }),
   slug: slugSchema({ min: 1, max: 64 })
 });
 
@@ -56,7 +56,7 @@ export const UpdateEnvironmentModal = ({ popUp, handlePopUpClose, handlePopUpTog
     });
 
     createNotification({
-      text: "Successfully updated environment",
+      text: "环境更新成功",
       type: "success"
     });
 
@@ -73,7 +73,7 @@ export const UpdateEnvironmentModal = ({ popUp, handlePopUpClose, handlePopUpTog
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Update Environment</DialogTitle>
+          <DialogTitle>更新环境</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
           <Controller
@@ -82,7 +82,7 @@ export const UpdateEnvironmentModal = ({ popUp, handlePopUpClose, handlePopUpTog
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="updateEnvName">Environment Name</FieldLabel>
+                <FieldLabel htmlFor="updateEnvName">环境名称</FieldLabel>
                 <Input
                   id="updateEnvName"
                   isError={Boolean(error)}
@@ -100,11 +100,11 @@ export const UpdateEnvironmentModal = ({ popUp, handlePopUpClose, handlePopUpTog
             name="slug"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="updateEnvSlug">Environment Slug</FieldLabel>
+                <FieldLabel htmlFor="updateEnvSlug">环境标识</FieldLabel>
                 <Input id="updateEnvSlug" isError={Boolean(error)} {...field} />
                 <FieldError>{error?.message}</FieldError>
                 <FieldDescription>
-                  Slugs are shorthand identifiers used to reference this environment.
+                  Slug 是用于引用此环境的简短标识符。
                 </FieldDescription>
               </Field>
             )}
@@ -112,11 +112,11 @@ export const UpdateEnvironmentModal = ({ popUp, handlePopUpClose, handlePopUpTog
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button type="submit" variant="project" isPending={isPending} isDisabled={isPending}>
-              Update
+              更新
             </Button>
           </DialogFooter>
         </form>

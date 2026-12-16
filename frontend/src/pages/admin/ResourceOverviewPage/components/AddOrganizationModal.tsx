@@ -60,7 +60,7 @@ const AddOrgSchema = z.object({
       username: z.string().nullish()
     })
     .array()
-    .min(1, "At least one admin is required")
+    .min(1, "至少需要一名管理员")
 });
 
 type FormData = z.infer<typeof AddOrgSchema>;
@@ -102,7 +102,7 @@ const Content = ({ onClose }: ContentProps) => {
 
     createNotification({
       type: "success",
-      text: "Successfully created organization"
+      text: "组织创建成功"
     });
     onClose();
   };
@@ -112,13 +112,13 @@ const Content = ({ onClose }: ContentProps) => {
       <Controller
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="new-organization-name">Name</FieldLabel>
+            <FieldLabel htmlFor="new-organization-name">名称</FieldLabel>
             <Input
               id="new-organization-name"
               autoFocus
               value={value}
               onChange={onChange}
-              placeholder="My Organization"
+              placeholder="我的组织"
               isError={Boolean(error)}
               autoComplete="off"
               name="new-organization-name"
@@ -139,7 +139,7 @@ const Content = ({ onClose }: ContentProps) => {
 
           return (
             <Field>
-              <FieldLabel htmlFor={adminSelectId}>Assign Organization Admins</FieldLabel>
+              <FieldLabel htmlFor={adminSelectId}>分配组织管理员</FieldLabel>
               <Combobox<Invitee>
                 id={adminSelectId}
                 multiple
@@ -160,10 +160,10 @@ const Content = ({ onClose }: ContentProps) => {
                       { id: `invite:${email.toLowerCase()}`, email: email.toLowerCase() }
                     ])
                 }}
-                placeholder="Search users or invite by email..."
-                searchPlaceholder="Search users or enter an email..."
+                placeholder="搜索用户或通过邮箱邀请..."
+                searchPlaceholder="搜索用户或输入邮箱..."
                 searchAriaLabel="Search users or enter an email to invite"
-                emptyMessage="No users found. Enter a valid email address to invite a new user."
+                emptyMessage="未找到用户。请输入有效的邮箱地址以邀请新用户。"
                 isLoading={isSearching}
                 isError={Boolean(error)}
                 shouldFilter={false}
@@ -183,10 +183,10 @@ const Content = ({ onClose }: ContentProps) => {
       />
       <DialogFooter>
         <Button variant="ghost" type="button" onClick={() => onClose()}>
-          Cancel
+          取消
         </Button>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Add organization
+          添加组织
         </Button>
       </DialogFooter>
     </form>
@@ -198,9 +198,9 @@ export const AddOrganizationModal = ({ isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader className="text-left">
-          <DialogTitle>Add Organization</DialogTitle>
+          <DialogTitle>添加组织</DialogTitle>
           <DialogDescription>
-            Create an organization and assign its initial admins.
+            创建组织并分配初始管理员。
           </DialogDescription>
         </DialogHeader>
         <Content onClose={() => onOpenChange(false)} />

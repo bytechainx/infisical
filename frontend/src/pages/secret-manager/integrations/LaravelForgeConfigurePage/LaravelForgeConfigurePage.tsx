@@ -91,14 +91,14 @@ export const LaravelForgeConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Laravel Forge Integration" />
+      <PageTitle title="配置 Laravel Forge 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Laravel Forge Integration</CardTitle>
+          <CardTitle>Laravel Forge 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="LaravelForgeConfigurePage-field-1">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="LaravelForgeConfigurePage-field-1">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -123,17 +123,17 @@ export const LaravelForgeConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="LaravelForgeConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="LaravelForgeConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="LaravelForgeConfigurePage-field-2"
               aria-describedby="LaravelForgeConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="LaravelForgeConfigurePage-field-3">Laravel Forge Sites</FieldLabel>
+            <FieldLabel htmlFor="LaravelForgeConfigurePage-field-3">Laravel Forge 站点</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -158,7 +158,7 @@ export const LaravelForgeConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No sites found
+                    未找到站点
                   </SelectItem>
                 )}
               </SelectContent>
@@ -172,14 +172,14 @@ export const LaravelForgeConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Laravel Forge Integration" />
+      <PageTitle title="配置 Laravel Forge 集成" />
       <div />
     </>
   );

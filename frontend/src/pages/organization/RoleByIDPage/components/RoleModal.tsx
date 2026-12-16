@@ -29,7 +29,7 @@ import { slugSchema } from "@app/lib/schemas";
 
 const schema = z
   .object({
-    name: z.string().min(1, "Name required"),
+    name: z.string().min(1, "名称为必填项"),
     description: z.string(),
     slug: slugSchema({ min: 1 })
   })
@@ -136,7 +136,7 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
     }
 
     createNotification({
-      text: `Successfully ${popUp?.role?.data ? "updated" : "created"} role`,
+      text: `已成功 ${popUp?.role?.data ? "updated" : "created"} 角色`,
       type: "success"
     });
 
@@ -154,7 +154,7 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
       >
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>{popUp?.role?.data ? "Update" : "Create"} Role</DialogTitle>
+            <DialogTitle>{popUp?.role?.data ? "更新" : "创建"} 角色</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit(onFormSubmit)}>
             <FieldGroup>
@@ -164,10 +164,10 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 name="name"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="name">Name</FieldLabel>
+                    <FieldLabel htmlFor="name">名称</FieldLabel>
                     <Input
                       id="name"
-                      placeholder="Billing Team"
+                      placeholder="账单团队"
                       isError={Boolean(error)}
                       {...field}
                       onChange={(e) => {
@@ -191,8 +191,8 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 name="slug"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="slug">Slug</FieldLabel>
-                    <Input id="slug" placeholder="billing" isError={Boolean(error)} {...field} />
+                    <FieldLabel htmlFor="slug">标识</FieldLabel>
+                    <Input id="slug" placeholder="账单" isError={Boolean(error)} {...field} />
                     <FieldError>{error?.message}</FieldError>
                   </Field>
                 )}
@@ -203,10 +203,10 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 name="description"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="description">Description (optional)</FieldLabel>
+                    <FieldLabel htmlFor="description">描述（可选）</FieldLabel>
                     <Input
                       id="description"
-                      placeholder="To manage billing"
+                      placeholder="如需管理账单"
                       isError={Boolean(error)}
                       {...field}
                     />
@@ -218,7 +218,7 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
             <DialogFooter className="mt-6">
               <DialogClose asChild>
                 <Button type="button" variant="ghost">
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
               <Button
@@ -227,7 +227,7 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 isPending={isSubmitting}
                 isDisabled={isSubmitting}
               >
-                {popUp?.role?.data ? "Update" : "Create"}
+                {popUp?.role?.data ? "更新" : "创建"}
               </Button>
             </DialogFooter>
           </form>

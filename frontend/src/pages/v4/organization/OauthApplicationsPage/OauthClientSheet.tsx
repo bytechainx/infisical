@@ -64,11 +64,11 @@ const MIN_ACCESS_TOKEN_TTL_SECONDS = 60;
 const MAX_ACCESS_TOKEN_TTL_SECONDS = 90 * 24 * 60 * 60;
 
 const TTL_UNITS = [
-  { value: "s", label: "Seconds", seconds: 1 },
-  { value: "m", label: "Minutes", seconds: 60 },
-  { value: "h", label: "Hours", seconds: 60 * 60 },
-  { value: "d", label: "Days", seconds: 24 * 60 * 60 },
-  { value: "w", label: "Weeks", seconds: 7 * 24 * 60 * 60 }
+  { value: "s", label: "秒", seconds: 1 },
+  { value: "m", label: "分钟", seconds: 60 },
+  { value: "h", label: "小时", seconds: 60 * 60 },
+  { value: "d", label: "天", seconds: 24 * 60 * 60 },
+  { value: "w", label: "周", seconds: 7 * 24 * 60 * 60 }
 ] as const;
 
 type TTtlUnit = (typeof TTL_UNITS)[number]["value"];
@@ -93,15 +93,15 @@ enum OauthClientFlow {
 
 const oauthClientFormSchema = z
   .object({
-    name: z.string().trim().min(1, "Name is required").max(64),
+    name: z.string().trim().min(1, "名称为必填项").max(64),
     description: z.string().trim().max(256).optional(),
     flow: z.nativeEnum(OauthClientFlow),
     redirectUris: z.string().trim(),
     requirePkce: z.boolean(),
     accessTokenTtlValue: z
-      .number({ invalid_type_error: "A lifetime value is required" })
+      .number({ invalid_type_error: "生命周期值为必填项" })
       .int()
-      .min(1, "Value must be at least 1"),
+      .min(1, "值不能小于 1"),
     accessTokenTtlUnit: z.enum(TTL_UNIT_VALUES, {
       invalid_type_error: "Please select a valid time unit"
     }),
@@ -153,17 +153,17 @@ type TOauthClientForm = z.infer<typeof oauthClientFormSchema>;
 const FLOW_OPTIONS = [
   {
     value: OauthClientFlow.AuthorizationCode,
-    title: "Authorization code",
+    title: "授权码",
     rfc: "RFC 6749",
     description:
-      "The user signs in and approves the application in their browser. The token is limited to the scopes they consent to."
+      "用户在浏览器中登录并批准该应用。令牌的权限仅限于其同意的范围。"
   },
   {
     value: OauthClientFlow.TokenExchange,
-    title: "Token exchange",
+    title: "令牌交换",
     rfc: "RFC 8693",
     description:
-      "The application presents a user's token from your identity provider and receives that user's Infisical token. No browser and no consent screen, and the token carries that user's full permissions."
+      "该应用提交来自您身份提供商的用户令牌，并获取该用户的 Infisical 令牌。无需浏览器或授权确认页面，且该令牌拥有该用户的全部权限。"
   }
 ] as const;
 
@@ -266,7 +266,7 @@ export const OauthClientSheet = ({
   const ssoLink = (
     <Button variant="link" underline="hover" asChild>
       <Link to={v4Path("/organizations/$orgId/sso")} params={{ orgId }}>
-        SSO & provisioning
+        SSO 与预配
       </Link>
     </Button>
   );
@@ -283,7 +283,7 @@ export const OauthClientSheet = ({
         <form noValidate onSubmit={handleSubmit(onFormSubmit)}>
           <SheetHeader>
             <SheetTitle>
-              {isEditing ? "Edit OAuth application" : "Add OAuth application"}
+              {isEditing ? "编辑 OAuth 应用" : "添加 OAuth 应用"}
             </SheetTitle>
           </SheetHeader>
           <SheetBody>
@@ -292,10 +292,10 @@ export const OauthClientSheet = ({
                 control={control}
                 name="name"
                 render={({ field, fieldState: { error } }) => (
-                  <Field label="Name" error={error?.message} wide>
+                  <Field label="名称" error={error?.message} wide>
                     <Input
                       {...field}
-                      placeholder="e.g. Coder"
+                      placeholder="例如 Coder"
                       autoComplete="off"
                       invalid={Boolean(error)}
                     />
@@ -306,10 +306,10 @@ export const OauthClientSheet = ({
                 control={control}
                 name="description"
                 render={({ field, fieldState: { error } }) => (
-                  <Field label="Description" optional error={error?.message} wide>
+                  <Field label="描述" optional error={error?.message} wide>
                     <Input
                       {...field}
-                      placeholder="What this application is used for"
+                      placeholder="此应用的用途"
                       invalid={Boolean(error)}
                     />
                   </Field>
@@ -321,7 +321,7 @@ export const OauthClientSheet = ({
                     control={control}
                     name="accessTokenTtlValue"
                     render={({ field, fieldState: { error } }) => (
-                      <Field label="Access token lifetime" error={error?.message} wide>
+                      <Field label="访问令牌有效期" error={error?.message} wide>
                         <Input
                           {...field}
                           type="number"
@@ -338,9 +338,9 @@ export const OauthClientSheet = ({
                     control={control}
                     name="accessTokenTtlUnit"
                     render={({ field, fieldState: { error } }) => (
-                      <Field label="Time unit" error={error?.message} wide>
+                      <Field label="时间单位" error={error?.message} wide>
                         <Select
-                          placeholder="Select time unit"
+                          placeholder="选择时间单位"
                           options={TTL_UNITS.map(({ value, label }) => ({ value, label }))}
                           value={field.value}
                           onChange={(value) => field.onChange(value as TTtlUnit)}
@@ -351,16 +351,15 @@ export const OauthClientSheet = ({
                   />
                 </Grid>
                 <FieldDescription>
-                  How long tokens issued to this application stay valid. Your organization&apos;s
-                  session length still applies, so the shorter of the two wins.
+                  颁发给此应用的令牌保持有效的时长。您所在组织的会话时长仍然适用，取两者中较短的时间。
                 </FieldDescription>
               </Stack>
               <Controller
                 control={control}
                 name="flow"
                 render={({ field: { value, onChange } }) => (
-                  <Field label="Flow" group wide>
-                    <RadioGroup value={value} onValueChange={onChange} aria-label="Flow">
+                  <Field label="流程" group wide>
+                    <RadioGroup value={value} onValueChange={onChange} aria-label="流程">
                       {FLOW_OPTIONS.map((option) => (
                         <FieldLabel
                           key={option.value}
@@ -391,13 +390,12 @@ export const OauthClientSheet = ({
                   <AlertDescription>
                     {hasActiveOidcSso ? (
                       <>
-                        User tokens are verified against the OIDC SSO issuer configured under{" "}
-                        {ssoLink}. Disabling OIDC SSO stops token exchange working.
+                        用户令牌将根据以下位置配置的 OIDC SSO 颁发者进行验证{" "}
+                        {ssoLink}。禁用 OIDC SSO 将导致令牌交换停止工作。
                       </>
                     ) : (
                       <>
-                        Token exchange verifies user tokens against your organization&apos;s OIDC
-                        SSO issuer. Set one up under {ssoLink} first.
+                        令牌交换会依据您组织的 OIDC SSO 颁发者验证用户令牌。请前往以下位置进行设置： {ssoLink} 首先。
                       </>
                     )}
                   </AlertDescription>
@@ -410,8 +408,8 @@ export const OauthClientSheet = ({
                     name="redirectUris"
                     render={({ field, fieldState: { error } }) => (
                       <Field
-                        label="Redirect URIs"
-                        description="One URI per line. The authorization flow only redirects to these exact URIs."
+                        label="重定向 URI"
+                        description="每行一个 URI。授权流程仅会重定向至这些精确匹配的 URI。"
                         error={error?.message}
                         wide
                       >
@@ -429,8 +427,8 @@ export const OauthClientSheet = ({
                     name="requirePkce"
                     render={({ field: { value, onChange } }) => (
                       <Checkbox
-                        label="Require PKCE (S256)"
-                        description="Reject authorization requests that do not include a PKCE code challenge."
+                        label="要求 PKCE (S256)"
+                        description="拒绝不包含 PKCE 代码质询的授权请求。"
                         checked={value}
                         onCheckedChange={(checked) => onChange(checked === true)}
                       />
@@ -445,15 +443,15 @@ export const OauthClientSheet = ({
                     name="tokenExchangeAudience"
                     render={({ field, fieldState: { error } }) => (
                       <Field
-                        label="Audience"
-                        description="The audience your identity provider puts in tokens it issues for this application."
+                        label="受众"
+                        description="您的身份提供商在为此应用签发的令牌中设置的受众 (Audience)。"
                         error={error?.message}
                         wide
                       >
                         <Input
                           {...field}
                           mono
-                          placeholder="e.g. api://internal-mcp"
+                          placeholder="例如 api://internal-mcp"
                           invalid={Boolean(error)}
                         />
                       </Field>
@@ -464,8 +462,8 @@ export const OauthClientSheet = ({
                     name="tokenExchangeIdpSatisfiesMfa"
                     render={({ field: { value, onChange } }) => (
                       <Checkbox
-                        label="Identity provider enforces MFA"
-                        description="Token exchange has no Infisical MFA challenge to run. Turn this on to declare that your identity provider already enforces MFA."
+                        label="身份提供商强制启用 MFA"
+                        description="令牌交换没有可运行的 Infisical MFA 验证质询。开启此项以声明您的身份提供商已强制执行 MFA。"
                         checked={value}
                         onCheckedChange={(checked) => onChange(checked === true)}
                       />
@@ -483,10 +481,10 @@ export const OauthClientSheet = ({
                 isMissingOidcSso ? "Token exchange needs OIDC SSO set up first" : undefined
               }
             >
-              {isEditing ? "Save changes" : "Create application"}
+              {isEditing ? "保存更改" : "创建应用"}
             </Button>
             <SheetClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </SheetClose>
           </SheetFooter>
         </form>

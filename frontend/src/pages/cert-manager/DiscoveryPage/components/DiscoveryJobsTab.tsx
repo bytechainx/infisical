@@ -161,9 +161,9 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Discovery Jobs</CardTitle>
+        <CardTitle>发现任务</CardTitle>
         <CardDescription>
-          Configure scans to find certificates served on your network or stored on your servers.
+          配置扫描以发现网络上提供或服务器上存储的证书。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -173,7 +173,7 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
             {(isAllowed) => (
               <Button variant="project" onClick={handleCreateJob} isDisabled={!isAllowed}>
                 <PlusIcon />
-                Add Job
+                添加任务
               </Button>
             )}
           </ProjectPermissionCan>
@@ -188,7 +188,7 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
             <InputGroupInput
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              placeholder="Search by name or description…"
+              placeholder="按名称或描述搜索..."
             />
           </InputGroup>
         </div>
@@ -203,10 +203,9 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
         ) : discoveries.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No discovery jobs defined</EmptyTitle>
+              <EmptyTitle>未定义发现作业</EmptyTitle>
               <EmptyDescription>
-                Define a job to scan your network or your servers and surface the certificates it
-                finds.
+                定义一个任务以扫描您的网络或服务器，并列出发现的证书。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -215,12 +214,12 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Target</TableHead>
-                  <TableHead>Scope</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Last Scan</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>类型</TableHead>
+                  <TableHead>目标</TableHead>
+                  <TableHead>范围</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>上次扫描</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -268,7 +267,7 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
                     <TableCell>
                       {discovery.lastScannedAt
                         ? format(new Date(discovery.lastScannedAt), "MMM dd, yyyy HH:mm")
-                        : "Never"}
+                        : "从不"}
                     </TableCell>
                     <TableCell data-row-interactive>
                       <DropdownMenu>
@@ -293,7 +292,7 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
                                 onClick={() => handleTriggerScan(discovery)}
                               >
                                 <RefreshCwIcon />
-                                Run Scan
+                                运行扫描
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -306,7 +305,7 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
                                 isDisabled={!isAllowed}
                                 onClick={() => handlePopUpOpen("editJob", discovery)}
                               >
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -319,7 +318,7 @@ export const DiscoveryJobsTab = ({ projectId }: Props) => {
                                 isDisabled={!isAllowed}
                                 onClick={() => handlePopUpOpen("deleteJob", discovery)}
                               >
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>

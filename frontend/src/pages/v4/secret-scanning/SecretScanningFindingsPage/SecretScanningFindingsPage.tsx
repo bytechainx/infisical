@@ -33,13 +33,13 @@ const Findings = ({ projectId }: { projectId: string }) => {
   const header = (
     <>
       <PageHeader
-        title="Findings"
-        description="Secrets detected across every data source."
+        title="发现项"
+        description="在所有数据源中检测到的密钥。"
         actions={
           valueSearch.canSearch &&
           valueSearch.hasPlan && (
             <Button variant="outline" icon="search" onClick={valueSearch.open}>
-              Check where a value is stored
+              查看值的存储位置
             </Button>
           )
         }
@@ -51,7 +51,7 @@ const Findings = ({ projectId }: { projectId: string }) => {
             />
             {unresolved > 0 && (
               <Badge tone="warn" dot>
-                {unresolved} need attention
+                {unresolved} 需要注意
               </Badge>
             )}
           </Inline>
@@ -61,7 +61,7 @@ const Findings = ({ projectId }: { projectId: string }) => {
     </>
   );
 
-  if (isPending) return <Loader size="page" label="Loading findings" />;
+  if (isPending) return <Loader size="page" label="正在加载发现结果" />;
   if (
     !permission.can(
       ProjectPermissionSecretScanningFindingActions.Read,
@@ -103,13 +103,13 @@ const Findings = ({ projectId }: { projectId: string }) => {
 const SecretScanningFindingsPageContent = () => {
   const { orgId } = useParams({ from: route });
   const { data: projectId } = useV4Adapter("secretScanning").useProjectId(orgId);
-  if (!projectId) return <Loader size="page" label="Loading findings" />;
+  if (!projectId) return <Loader size="page" label="正在加载发现结果" />;
   return <Findings projectId={projectId} />;
 };
 
 export const SecretScanningFindingsPage = () => (
   <>
-    <PageTitle title="Secret Scanning Findings" />
+    <PageTitle title="密钥扫描发现" />
     <SecretScanningFindingsPageContent />
   </>
 );

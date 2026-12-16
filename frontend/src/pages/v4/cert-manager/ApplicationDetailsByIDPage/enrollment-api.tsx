@@ -46,33 +46,33 @@ const ApiFields = ({
   onDaysCommit?: () => void;
 }) => (
   <Stack gap={24}>
-    <FieldSet legend="Endpoint">
+    <FieldSet legend="端点">
       <Field
-        label="API endpoint URL"
-        description="Send a POST with applicationId, profileId and an attributes object to issue a certificate."
+        label="API 端点 URL"
+        description="发送包含 applicationId、profileId 和 attributes 对象的 POST 请求以签发证书。"
         help={
           <DocumentationLink href={ENROLLMENT_DOCS.apiReference} subject="the certificates API" />
         }
       >
         <Snippet
-          label="API endpoint URL"
+          label="API 端点 URL"
           copyLabel="Copy API endpoint URL"
           value={`${window.location.origin}/api/v1/cert-manager/certificates`}
         />
       </Field>
     </FieldSet>
-    <FieldSet legend="Renewal">
+    <FieldSet legend="续期">
       <Switch
         layout="row"
-        label="Auto-renew"
-        description="Renew certificates issued through this profile before they expire."
+        label="自动续期"
+        description="在通过此证书配置文件签发的证书过期前进行续订。"
         checked={value.autoRenew}
         onCheckedChange={onToggle}
       />
       {value.autoRenew && (
         <Field
-          label="Renew before (days)"
-          description="How many days before expiry renewal starts."
+          label="提前续期（天）"
+          description="在到期前多少天开始续期。"
           error={error}
         >
           <Input
@@ -113,7 +113,7 @@ const ConfiguredApi = ({
   const stored = useMemo(() => ({ autoRenew, renewBeforeDays }), [autoRenew, renewBeforeDays]);
   const { value, edit, save, pending } = useAutosave({
     value: stored,
-    errorMessage: "Couldn't update API enrollment. Try again.",
+    errorMessage: "无法更新 API 注册。请重试。",
     onSave: async (next) => {
       await run(() => set.mutateAsync({ applicationId, profileId, ...toPayload(next) }));
       saved("API enrollment updated");

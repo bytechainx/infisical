@@ -20,11 +20,11 @@ export const GitLabSyncDestinationSection = ({ secretSync }: Props) => {
       {secretSync.destinationConfig.scope === GitLabSyncScope.Project && (
         <>
           <Detail>
-            <DetailLabel>Project Name</DetailLabel>
+            <DetailLabel>项目名称</DetailLabel>
             <DetailValue>{secretSync.destinationConfig.projectName}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Project ID</DetailLabel>
+            <DetailLabel>项目 ID</DetailLabel>
             <DetailValue>{secretSync.destinationConfig.projectId}</DetailValue>
           </Detail>
         </>
@@ -32,32 +32,32 @@ export const GitLabSyncDestinationSection = ({ secretSync }: Props) => {
       {secretSync.destinationConfig.scope === GitLabSyncScope.Group && (
         <>
           <Detail>
-            <DetailLabel>Group Name</DetailLabel>
+            <DetailLabel>用户组名称</DetailLabel>
             <DetailValue>{secretSync.destinationConfig.groupName}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Group ID</DetailLabel>
+            <DetailLabel>用户组 ID</DetailLabel>
             <DetailValue>{secretSync.destinationConfig.groupId}</DetailValue>
           </Detail>
         </>
       )}
       {targetEnvironment && (
         <Detail>
-          <DetailLabel>Environment</DetailLabel>
+          <DetailLabel>环境</DetailLabel>
           <DetailValue>{targetEnvironment}</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Protect Secrets</DetailLabel>
-        <DetailValue>{shouldProtectSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>保护密钥</DetailLabel>
+        <DetailValue>{shouldProtectSecrets ? "是" : "否"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Mask Secrets</DetailLabel>
-        <DetailValue>{shouldMaskSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>掩码密钥</DetailLabel>
+        <DetailValue>{shouldMaskSecrets ? "是" : "否"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Hide Secrets</DetailLabel>
-        <DetailValue>{shouldHideSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>隐藏密钥</DetailLabel>
+        <DetailValue>{shouldHideSecrets ? "是" : "否"}</DetailValue>
       </Detail>
     </>
   );

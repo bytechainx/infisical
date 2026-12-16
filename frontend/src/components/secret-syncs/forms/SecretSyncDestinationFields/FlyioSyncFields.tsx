@@ -39,7 +39,7 @@ export const FlyioSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel id="secret-sync-flyio-app-id-label" htmlFor="secret-sync-flyio-app-id">
-              App
+              应用
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -55,7 +55,7 @@ export const FlyioSyncFields = () => {
                   onChange(selected?.id ?? null);
                 }}
                 options={apps}
-                placeholder="Select an app..."
+                placeholder="选择应用..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

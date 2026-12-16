@@ -34,7 +34,7 @@ export const SIGNUP_PRODUCTS: SignupProductMeta[] = [
   {
     type: ProjectType.SecretManager,
     name: "Secrets Management",
-    description: "Store, sync, and rotate secrets across environments.",
+    description: "跨环境存储、同步和轮换密钥。",
     completedDescription: "Your first project is created. Jump in and add your first resources.",
     icon: getProjectLucideIcon(ProjectType.SecretManager),
     iconClassName: "text-product-sm",
@@ -46,7 +46,7 @@ export const SIGNUP_PRODUCTS: SignupProductMeta[] = [
   {
     type: ProjectType.CertificateManager,
     name: "Certificate Management (PKI)",
-    description: "Issue and renew certificates for TLS, mTLS, and code signing.",
+    description: "为 TLS、mTLS 和代码签名颁发和续期证书。",
     completedDescription: "Everything is ready. Jump in and issue your first certificates.",
     icon: getProjectLucideIcon(ProjectType.CertificateManager),
     iconClassName: "text-product-pki",
@@ -58,7 +58,7 @@ export const SIGNUP_PRODUCTS: SignupProductMeta[] = [
   {
     type: ProjectType.KMS,
     name: "KMS",
-    description: "Manage encryption and signing keys.",
+    description: "管理加密和签名密钥。",
     completedDescription: "Your first project is created. Jump in and add your first resources.",
     icon: getProjectLucideIcon(ProjectType.KMS),
     iconClassName: "text-product-kms",
@@ -70,7 +70,7 @@ export const SIGNUP_PRODUCTS: SignupProductMeta[] = [
   {
     type: ProjectType.PAM,
     name: "Privileged Access Management",
-    description: "Secure and record access to servers and databases.",
+    description: "保护并记录对服务器和数据库的访问。",
     completedDescription: "Everything is ready. Jump in and connect your first resources.",
     icon: getProjectLucideIcon(ProjectType.PAM),
     iconClassName: "text-product-pam",
@@ -82,7 +82,7 @@ export const SIGNUP_PRODUCTS: SignupProductMeta[] = [
   {
     type: ProjectType.AgentVault,
     name: "Agent Vault",
-    description: "Run AI agents with the access, context, and capabilities they need to do work.",
+    description: "以完成工作所需的访问权限、上下文和能力运行 AI 代理。",
     completedDescription: "Everything is ready. Jump in and create your first access bundle.",
     icon: getProjectLucideIcon(ProjectType.AgentVault),
     iconClassName: "text-product-av",
@@ -94,7 +94,7 @@ export const SIGNUP_PRODUCTS: SignupProductMeta[] = [
   {
     type: ProjectType.SecretScanning,
     name: "Secret Scanning",
-    description: "Find exposed secrets in repositories, builds, and artifacts.",
+    description: "在代码仓库、构建产物和制品中发现泄露的密钥。",
     completedDescription: "Everything is ready. Jump in and connect your first data source.",
     icon: getProjectLucideIcon(ProjectType.SecretScanning),
     iconClassName: "text-product-ss",

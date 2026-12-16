@@ -45,17 +45,17 @@ import { useCreateServiceToken } from "@app/hooks/api";
 import { UsePopUpState } from "@app/hooks/usePopUp";
 
 const apiTokenExpiry = [
-  { label: "1 Day", value: 86400 },
-  { label: "7 Days", value: 604800 },
-  { label: "1 Month", value: 2592000 },
-  { label: "6 months", value: 15552000 },
-  { label: "12 months", value: 31104000 },
-  { label: "Never", value: null }
+  { label: "1 天", value: 86400 },
+  { label: "7 天", value: 604800 },
+  { label: "1 个月", value: 2592000 },
+  { label: "6 个月", value: 15552000 },
+  { label: "12 个月", value: 31104000 },
+  { label: "从不", value: null }
 ];
 
 const permissionOptions = [
-  { label: "Read (default)", value: "read" },
-  { label: "Write (optional)", value: "write" }
+  { label: "读取（默认）", value: "read" },
+  { label: "写入（可选）", value: "write" }
 ] as const;
 
 const schema = z.object({
@@ -65,7 +65,7 @@ const schema = z.object({
       environment: z.string().max(50),
       secretPath: z
         .string()
-        .min(1, "Secret path cannot be empty")
+        .min(1, "密钥路径不能为空")
         .default("/")
         .transform((val) =>
           typeof val === "string" && val.at(-1) === "/" && val.length > 1 ? val.slice(0, -1) : val
@@ -147,7 +147,7 @@ const ServiceTokenForm = () => {
 
     setToken(serviceToken);
     createNotification({
-      text: "Successfully created a service token",
+      text: "服务令牌创建成功",
       type: "success"
     });
   };
@@ -171,26 +171,26 @@ const ServiceTokenForm = () => {
                     id={`${fieldId}-token`}
                     value={newToken}
                     readOnly
-                    aria-label="Service token"
+                    aria-label="服务令牌"
                     className="font-mono"
                   />
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <IconButton
                         variant="outline"
-                        aria-label="Copy service token"
+                        aria-label="复制服务令牌"
                         onClick={copyTokenToClipboard}
                       >
                         {isTokenCopied ? <ClipboardCheckIcon /> : <Copy />}
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>{isTokenCopied ? "Copied" : "Copy"}</TooltipContent>
+                    <TooltipContent>{isTokenCopied ? "已复制" : "复制"}</TooltipContent>
                   </Tooltip>
                 </ButtonGroup>
               </Field>
               <Alert variant="info">
                 <Info />
-                <AlertTitle>Copy this token now</AlertTitle>
+                <AlertTitle>立即复制此令牌</AlertTitle>
                 <AlertDescription>
                   {t("section.token.add-dialog.copy-service-token-description")}
                 </AlertDescription>
@@ -213,7 +213,7 @@ const ServiceTokenForm = () => {
                         id={`${fieldId}-name`}
                         autoFocus
                         isError={Boolean(error)}
-                        placeholder="Type your token name"
+                        placeholder="输入您的令牌名称"
                         autoComplete="off"
                         name="service-token-name"
                       />
@@ -235,7 +235,7 @@ const ServiceTokenForm = () => {
                             htmlFor={`${fieldId}-scope-${index}-environment`}
                             className={index === 0 ? undefined : "sr-only"}
                           >
-                            Environment
+                            环境
                           </FieldLabel>
                           <FieldContent>
                             <Select value={value} onValueChange={onChange}>
@@ -244,7 +244,7 @@ const ServiceTokenForm = () => {
                                 isError={Boolean(error)}
                                 className="w-full"
                               >
-                                <SelectValue placeholder="Select environment">
+                                <SelectValue placeholder="选择环境">
                                   <span className="truncate">
                                     {
                                       currentProject?.environments.find((env) => env.slug === value)
@@ -276,14 +276,14 @@ const ServiceTokenForm = () => {
                             htmlFor={`${fieldId}-scope-${index}-secret-path`}
                             className={index === 0 ? undefined : "sr-only"}
                           >
-                            Secrets Path
+                            密钥路径
                           </FieldLabel>
                           <FieldContent>
                             <Input
                               {...field}
                               id={`${fieldId}-scope-${index}-secret-path`}
                               isError={Boolean(error)}
-                              placeholder="can be /, /nested/**, /**/deep"
+                              placeholder="可为 /, /nested/**, /**/deep"
                             />
                             <FieldError errors={[error]} />
                           </FieldContent>
@@ -300,7 +300,7 @@ const ServiceTokenForm = () => {
                           <IconButton
                             variant="ghost"
                             type="button"
-                            aria-label="Remove scope"
+                            aria-label="移除范围"
                             className="hover:text-danger"
                             isDisabled={isOnlyScope}
                             onClick={() => remove(index)}
@@ -310,7 +310,7 @@ const ServiceTokenForm = () => {
                         </span>
                       </TooltipTrigger>
                       {isOnlyScope && (
-                        <TooltipContent>At least one scope is required</TooltipContent>
+                        <TooltipContent>至少需要一个范围</TooltipContent>
                       )}
                     </Tooltip>
                   </div>
@@ -328,7 +328,7 @@ const ServiceTokenForm = () => {
                   }
                 >
                   <PlusIcon className="mr-1 size-4" />
-                  Add Scope
+                  添加作用域
                 </Button>
               </div>
               <Controller
@@ -337,7 +337,7 @@ const ServiceTokenForm = () => {
                 defaultValue={String(apiTokenExpiry?.[0]?.value)}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor={`${fieldId}-expiration`}>Expiration</FieldLabel>
+                    <FieldLabel htmlFor={`${fieldId}-expiration`}>过期时间</FieldLabel>
                     <FieldContent>
                       <Select value={value} onValueChange={onChange}>
                         <SelectTrigger
@@ -345,7 +345,7 @@ const ServiceTokenForm = () => {
                           isError={Boolean(error)}
                           className="w-full"
                         >
-                          <SelectValue placeholder="Select expiration" />
+                          <SelectValue placeholder="选择过期时间" />
                         </SelectTrigger>
                         <SelectContent>
                           {apiTokenExpiry.map(({ label, value: optionValue }) => (
@@ -371,7 +371,7 @@ const ServiceTokenForm = () => {
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <FieldSet>
                     <FieldLegend className="mb-4" variant="label">
-                      Permissions
+                      权限
                     </FieldLegend>
                     <FieldGroup>
                       {permissionOptions.map(({ label, value: optionValue }) => (
@@ -409,14 +409,14 @@ const ServiceTokenForm = () => {
         {hasServiceToken ? (
           <SheetClose asChild>
             <Button type="button" variant={scopeVariant}>
-              Done
+              完成
             </Button>
           </SheetClose>
         ) : (
           <>
             <SheetClose asChild>
               <Button type="button" variant="outline" isDisabled={isSubmitting}>
-                Cancel
+                取消
               </Button>
             </SheetClose>
             <Button
@@ -426,7 +426,7 @@ const ServiceTokenForm = () => {
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Create
+              创建
             </Button>
           </>
         )}

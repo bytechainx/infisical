@@ -31,16 +31,15 @@ const GeneratedKey = ({
   return (
     <DialogContent style={{ maxWidth: 720 }}>
       <DialogHeader>
-        <DialogTitle>Copy your new encryption key</DialogTitle>
+        <DialogTitle>复制您的新加密密钥</DialogTitle>
         <DialogDescription>
-          This is the only time it is shown. If you lose it before applying it, discard it and
-          generate another.
+          这仅会显示一次。如果在应用前丢失，请将其废弃并重新生成。
         </DialogDescription>
       </DialogHeader>
       <Stack gap={16}>
-        <Field label="Set this environment variable" wide>
+        <Field label="设置此环境变量" wide>
           <Snippet
-            label="Encryption key environment variable"
+            label="加密密钥环境变量"
             value={`ENCRYPTION_KEY=${generatedKey.key}`}
             copyLabel="Copy encryption key"
             onCopy={() => saved("Copied encryption key")}
@@ -48,11 +47,11 @@ const GeneratedKey = ({
         </Field>
         <Field
           wide
-          label="Label"
-          description="Store this alongside the key. It is how you identify which key a database backup needs."
+          label="标签"
+          description="请将此内容与密钥一同保存，用于识别数据库备份所需的密钥。"
         >
           <Snippet
-            label="Key label"
+            label="密钥标签"
             value={generatedKey.label}
             copyLabel="Copy key label"
             onCopy={() => saved("Copied key label")}
@@ -64,23 +63,21 @@ const GeneratedKey = ({
             onChange={setAcceptsReplacement}
             label={
               <>
-                Applying this key removes{" "}
+                应用此密钥将移除{" "}
                 {removes.label ? (
                   <>
-                    the key labeled <Code>{removes.label}</Code>
+                    标记为以下的密钥： <Code>{removes.label}</Code>
                   </>
                 ) : (
-                  "the key still expiring from an earlier rotation"
+                  "来自之前轮换且仍在过期中的密钥"
                 )}
-                . Any instance that started on this removed key will fail. The current active key
-                will not be removed, it will become the new expiring key.
+                。任何基于此已移除密钥启动的实例都将失败。当前活动密钥不会被移除，它将成为新的即将过期密钥。
               </>
             }
           />
         )}
         <Alert tone="info">
-          Nothing has changed yet. Deploy this value, and the rotation takes effect when the first
-          instance starts with it.
+          尚未发生更改。部署此值后，轮换将在首个实例使用该值启动时生效。
         </Alert>
       </Stack>
       <DialogFooter>
@@ -91,7 +88,7 @@ const GeneratedKey = ({
           }
           onClick={onClose}
         >
-          I have stored the key
+          我已保存密钥
         </Button>
       </DialogFooter>
     </DialogContent>

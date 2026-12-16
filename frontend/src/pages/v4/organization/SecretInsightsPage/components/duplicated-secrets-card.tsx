@@ -43,14 +43,14 @@ const counted = (count: number, noun: string) => `${count} ${count === 1 ? noun 
 const columns: DataTableColumn<Entry>[] = [
   {
     id: "project",
-    header: "Project",
+    header: "项目",
     width: 200,
     text: (entry) => entry.projectName,
     render: (entry) => entry.projectName
   },
   {
     id: "key",
-    header: "Secret Key",
+    header: "密钥",
     primary: true,
     mono: true,
     grow: true,
@@ -60,7 +60,7 @@ const columns: DataTableColumn<Entry>[] = [
   },
   {
     id: "environment",
-    header: "Environment",
+    header: "环境",
     width: 160,
     stack: "meta",
     text: (entry) => entry.environment.name,
@@ -68,7 +68,7 @@ const columns: DataTableColumn<Entry>[] = [
   },
   {
     id: "path",
-    header: "Path",
+    header: "路径",
     mono: true,
     minWidth: 160,
     maxWidth: 320,
@@ -80,7 +80,7 @@ const columns: DataTableColumn<Entry>[] = [
 const Frame = ({ children, footer }: { children: ReactNode; footer?: ReactNode }) => (
   <Card
     variant="framed"
-    title="Duplicated Secrets"
+    title="重复的密钥"
     hint="Secrets that share the same value, across every project in the organization."
     footer={footer}
     footerPlacement="frame"
@@ -141,7 +141,7 @@ const DuplicateGroups = ({ groups }: { groups: TOrgDuplicatedSecretGroup[] }) =>
               <AccordionTrigger>
                 <Inline gap={12} wrap={false}>
                   <InlineGrow>
-                    <Text>{`${group.secrets.length} secrets share an identical value`}</Text>
+                    <Text>{`有 ${group.secrets.length} 个密钥的值完全相同`}</Text>
                   </InlineGrow>
                   <Badge tone="soft">
                     {isCrossProject
@@ -152,7 +152,7 @@ const DuplicateGroups = ({ groups }: { groups: TOrgDuplicatedSecretGroup[] }) =>
               </AccordionTrigger>
               <AccordionContent>
                 <DataTable
-                  label={`Secrets sharing value group ${groupIndex + 1}`}
+                  label={`共享值组 ${groupIndex + 1} 的密钥`}
                   rows={rows}
                   columns={columns}
                   stackBelow={640}
@@ -161,7 +161,7 @@ const DuplicateGroups = ({ groups }: { groups: TOrgDuplicatedSecretGroup[] }) =>
                   rowActions={{
                     inline: [
                       {
-                        label: "Go to Secret",
+                        label: "前往密钥",
                         icon: ArrowRightIcon,
                         disabledReason: (entry) =>
                           memberProjectIds.has(entry.projectId)
@@ -211,8 +211,8 @@ const DuplicatedSecretsBody = ({ orgId }: { orgId: string }) => {
           orgId={orgId}
           status={status}
           feature={FEATURE}
-          title="Duplicate detection is off"
-          description="Finds secrets that share a value across the organization."
+          title="重复检测已关闭"
+          description="查找在整个组织中共享同一值的密钥。"
         />
       </Frame>
     );
@@ -228,15 +228,15 @@ const DuplicatedSecretsBody = ({ orgId }: { orgId: string }) => {
         <EmptyState
           size="sm"
           icon="alert"
-          title="Duplicated secrets didn't load"
-          description="Reload the page to try again."
+          title="未能加载重复的密钥"
+          description="请重新加载页面并重试。"
         />
       </Frame>
     );
   if (!data?.groups.length)
     return (
       <Frame>
-        <EmptyState size="sm" icon="check-c" title="No duplicated secrets found" />
+        <EmptyState size="sm" icon="check-c" title="未找到重复密钥" />
       </Frame>
     );
   return <DuplicateGroups groups={data.groups} />;

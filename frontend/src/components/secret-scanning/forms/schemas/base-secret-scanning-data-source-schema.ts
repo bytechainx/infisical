@@ -14,7 +14,7 @@ type SchemaOptions = {
 export const BaseSecretScanningDataSourceSchema = ({ isConnectionRequired }: SchemaOptions) =>
   z.object({
     name: slugSchema({ field: "Name" }),
-    description: z.string().trim().max(256, "Cannot exceed 256 characters").nullish(),
+    description: z.string().trim().max(256, "不能超过 256 个字符").nullish(),
     connection: isConnectionRequired
       ? z.object(
           { name: z.string(), id: z.string().uuid() },

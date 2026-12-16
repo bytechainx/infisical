@@ -52,21 +52,20 @@ export const RecoveryOptionsCard = () => {
       <CardHeader>
         <div className="flex items-center gap-4">
           <h3 id="recovery-options-title" className="shrink-0 font-alliance text-sm font-normal">
-            Recovery options
+            恢复选项
           </h3>
           <Separator className="flex-1" />
         </div>
       </CardHeader>
       <div className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-0.5 py-3 sm:grid-cols-[1.5rem_minmax(0,1fr)_auto]">
         <KeyRoundIcon className="row-span-2 row-start-1 size-6 text-muted" />
-        <p className="col-start-2 row-start-1 text-sm text-foreground">Recovery codes</p>
+        <p className="col-start-2 row-start-1 text-sm text-foreground">恢复码</p>
         <p className="col-start-2 row-start-2 text-sm text-muted">
-          Recovery codes let you sign in if you lose access to your other methods. Each code works
-          once.
+          如果您无法使用其他验证方式，可使用恢复代码登录。每个代码仅可使用一次。
         </p>
         <div className="col-start-2 row-start-3 flex flex-wrap items-center gap-2 justify-self-end sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:self-center">
           <Button variant="outline" size="sm" isDisabled={isBusy} onClick={viewCodes}>
-            <EyeIcon /> View
+            <EyeIcon /> 查看
           </Button>
           <Button
             variant="outline"
@@ -74,7 +73,7 @@ export const RecoveryOptionsCard = () => {
             isDisabled={isBusy}
             onClick={() => setIsConfirmOpen(true)}
           >
-            <RefreshCwIcon /> Regenerate
+            <RefreshCwIcon /> 重新生成
           </Button>
         </div>
       </div>
@@ -97,9 +96,9 @@ export const RecoveryOptionsCard = () => {
           }
         >
           <DialogHeader>
-            <DialogTitle>Recovery codes</DialogTitle>
+            <DialogTitle>恢复码</DialogTitle>
             <DialogDescription>
-              Store these somewhere safe. Each code can only be used once.
+              请将它们妥善保存在安全的地方。每个代码仅可使用一次。
             </DialogDescription>
           </DialogHeader>
           <div className="max-h-80 overflow-y-auto">
@@ -123,16 +122,15 @@ export const RecoveryOptionsCard = () => {
       <AlertDialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Regenerate recovery codes?</AlertDialogTitle>
+            <AlertDialogTitle>重新生成恢复码？</AlertDialogTitle>
             <AlertDialogDescription>
-              This generates a new set of recovery codes and immediately invalidates all existing
-              ones. You&apos;ll be asked to verify with MFA first. Make sure to save the new codes.
+              这将生成一组新的恢复代码，并立即使所有现有恢复代码失效。系统将要求您先通过 MFA 验证。请务必保存新代码。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" isPending={isBusy} onClick={handleRegenerate}>
-              Regenerate
+              重新生成
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

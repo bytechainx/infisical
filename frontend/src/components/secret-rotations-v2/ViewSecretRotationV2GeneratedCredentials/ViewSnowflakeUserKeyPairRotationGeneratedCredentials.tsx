@@ -19,16 +19,16 @@ export const ViewSnowflakeUserKeyPairRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Public Key">{activeCredentials?.publicKey}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Private Key">
+          <CredentialDisplay label="公钥">{activeCredentials?.publicKey}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="私钥">
             {activeCredentials?.privateKey}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Public Key">{inactiveCredentials?.publicKey}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Private Key">
+          <CredentialDisplay label="公钥">{inactiveCredentials?.publicKey}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="私钥">
             {inactiveCredentials?.privateKey}
           </CredentialDisplay>
         </>

@@ -24,19 +24,19 @@ import { useCreateKmipClient, useUpdateKmipClient } from "@app/hooks/api/kmip";
 import { KmipPermission, TKmipClient } from "@app/hooks/api/kmip/types";
 
 const KMIP_PERMISSIONS_OPTIONS = [
-  { value: KmipPermission.Check, label: "Check" },
-  { value: KmipPermission.Create, label: "Create" },
-  { value: KmipPermission.Get, label: "Get" },
-  { value: KmipPermission.Locate, label: "Locate" },
-  { value: KmipPermission.Destroy, label: "Destroy" },
-  { value: KmipPermission.Activate, label: "Activate" },
-  { value: KmipPermission.Revoke, label: "Revoke" },
-  { value: KmipPermission.GetAttributes, label: "Get Attributes" },
-  { value: KmipPermission.Register, label: "Register" }
+  { value: KmipPermission.Check, label: "检查" },
+  { value: KmipPermission.Create, label: "创建" },
+  { value: KmipPermission.Get, label: "获取" },
+  { value: KmipPermission.Locate, label: "定位" },
+  { value: KmipPermission.Destroy, label: "销毁" },
+  { value: KmipPermission.Activate, label: "激活" },
+  { value: KmipPermission.Revoke, label: "撤销" },
+  { value: KmipPermission.GetAttributes, label: "获取属性" },
+  { value: KmipPermission.Register, label: "注册" }
 ] as const;
 
 const formSchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "名称为必填项"),
   description: z.string().max(500).optional(),
   permissions: z.object({
     [KmipPermission.Check]: z.boolean().optional(),
@@ -106,7 +106,7 @@ const KmipClientForm = ({ onComplete, kmipClient }: FormProps) => {
 
     await mutation;
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "added"} KMIP client`,
+      text: `已成功 ${isUpdate ? "updated" : "added"} KMIP 客户端`,
       type: "success"
     });
     onComplete();
@@ -117,7 +117,7 @@ const KmipClientForm = ({ onComplete, kmipClient }: FormProps) => {
       <div className="thin-scrollbar flex-1 space-y-4 overflow-y-auto p-4">
         <Field data-invalid={Boolean(errors.name)}>
           <FieldLabel htmlFor="kmip-client-name">
-            Name{" "}
+            名称{" "}
             <span aria-hidden className="text-danger">
               *
             </span>
@@ -125,7 +125,7 @@ const KmipClientForm = ({ onComplete, kmipClient }: FormProps) => {
           <Input
             id="kmip-client-name"
             autoFocus
-            placeholder="My KMIP Client"
+            placeholder="我的 KMIP 客户端"
             {...register("name")}
             autoComplete="off"
             aria-required
@@ -134,7 +134,7 @@ const KmipClientForm = ({ onComplete, kmipClient }: FormProps) => {
           <FieldError>{errors.name?.message}</FieldError>
         </Field>
         <Field data-invalid={Boolean(errors.description)}>
-          <FieldLabel htmlFor="kmip-client-description">Description (optional)</FieldLabel>
+          <FieldLabel htmlFor="kmip-client-description">描述（可选）</FieldLabel>
           <TextArea
             id="kmip-client-description"
             {...register("description")}
@@ -152,7 +152,7 @@ const KmipClientForm = ({ onComplete, kmipClient }: FormProps) => {
                   id="kmip-client-permissions-label"
                   className="text-sm font-medium text-accent"
                 >
-                  Permissions
+                  权限
                 </span>
                 <div
                   role="group"
@@ -191,11 +191,11 @@ const KmipClientForm = ({ onComplete, kmipClient }: FormProps) => {
       <SheetFooter className="justify-end border-t">
         <SheetClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </SheetClose>
         <Button variant="project" type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
-          {isUpdate ? "Update" : "Add"} KMIP Client
+          {isUpdate ? "更新" : "添加"} KMIP 客户端
         </Button>
       </SheetFooter>
     </form>
@@ -207,9 +207,9 @@ export const KmipClientModal = ({ isOpen, onOpenChange, kmipClient }: Props) => 
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>{kmipClient ? "Update" : "Add"} KMIP Client</SheetTitle>
+          <SheetTitle>{kmipClient ? "更新" : "添加"} KMIP 客户端</SheetTitle>
           <SheetDescription>
-            Set the client name and the KMIP operations it can perform.
+            设置客户端名称及其可执行的 KMIP 操作。
           </SheetDescription>
         </SheetHeader>
         {isOpen && (

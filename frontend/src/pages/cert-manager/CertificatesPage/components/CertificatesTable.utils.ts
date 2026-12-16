@@ -290,22 +290,22 @@ type TCertificateStatusSource = {
 
 export const getCertificateDisplayStatus = (certificate: TCertificateStatusSource) => {
   if (certificate.deletedAt) {
-    return { status: CertStatus.DELETED, label: "Deleted", variant: "neutral" as const };
+    return { status: CertStatus.DELETED, label: "已删除", variant: "neutral" as const };
   }
 
   if (certificate.status === CertStatus.REVOKED) {
-    return { status: CertStatus.REVOKED, label: "Revoked", variant: "danger" as const };
+    return { status: CertStatus.REVOKED, label: "已撤销", variant: "danger" as const };
   }
 
   if (new Date(certificate.notAfter) < new Date()) {
-    return { status: CertStatus.EXPIRED, label: "Expired", variant: "danger" as const };
+    return { status: CertStatus.EXPIRED, label: "已过期", variant: "danger" as const };
   }
 
   if (certificate.renewedByCertificateId) {
-    return { status: CertStatus.RENEWED, label: "Renewed", variant: "neutral" as const };
+    return { status: CertStatus.RENEWED, label: "已续订", variant: "neutral" as const };
   }
 
-  return { status: CertStatus.ACTIVE, label: "Active", variant: "success" as const };
+  return { status: CertStatus.ACTIVE, label: "启用", variant: "success" as const };
 };
 
 type TCertificateChange = {
@@ -528,9 +528,9 @@ export const getProviderReference = (
         caType: metadata.type,
         provider: "DigiCert CertCentral",
         references: [
-          { label: "DigiCert Order ID", value: String(metadata.orderId) },
+          { label: "DigiCert 订单 ID", value: String(metadata.orderId) },
           ...(metadata.certificateId !== undefined
-            ? [{ label: "DigiCert Certificate ID", value: String(metadata.certificateId) }]
+            ? [{ label: "DigiCert 证书 ID", value: String(metadata.certificateId) }]
             : [])
         ]
       };
@@ -538,19 +538,19 @@ export const getProviderReference = (
       return {
         caType: metadata.type,
         provider: "GoDaddy",
-        references: [{ label: "Certificate ID", value: metadata.certificateId }]
+        references: [{ label: "证书 ID", value: metadata.certificateId }]
       };
     case CaType.ZEROSSL:
       return {
         caType: metadata.type,
         provider: "ZeroSSL",
-        references: [{ label: "Certificate ID", value: metadata.certificateId }]
+        references: [{ label: "证书 ID", value: metadata.certificateId }]
       };
     case CaType.AWS_ACM_PUBLIC_CA:
       return {
         caType: metadata.type,
         provider: "AWS ACM Public CA",
-        references: [{ label: "Certificate ARN", value: metadata.arn }]
+        references: [{ label: "证书 ARN", value: metadata.arn }]
       };
     case CaType.GCP_CAS:
       return {
@@ -558,7 +558,7 @@ export const getProviderReference = (
         provider: "Google Cloud CA Service",
         references: [
           {
-            label: "Certificate Resource Name",
+            label: "证书资源名称",
             value: metadata.certificateName,
             copyLabel: "Copy certificate resource name"
           }

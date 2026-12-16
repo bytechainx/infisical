@@ -11,7 +11,7 @@ import {
 
 import { HeaderRewritingMode, TCredentialSourceForm, TProxiedServiceForm } from "./schema";
 
-const NONE = <span className="text-muted italic">None</span>;
+const NONE = <span className="text-muted italic">无</span>;
 
 const hasSource = (src?: TCredentialSourceForm) =>
   Boolean(src?.secretKey || src?.dynamicSecretName);
@@ -38,21 +38,21 @@ export const ProxiedServiceReviewFields = () => {
   return (
     <div className="mb-4 flex flex-col gap-y-8">
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Details</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">详情</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{name}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Host Pattern</DetailLabel>
+            <DetailLabel>主机模式</DetailLabel>
             <DetailValue className="font-mono">{hostPattern}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Status</DetailLabel>
+            <DetailLabel>状态</DetailLabel>
             <DetailValue>
               <Badge variant={isEnabled ? "success" : "neutral"}>
-                {isEnabled ? "Enabled" : "Disabled"}
+                {isEnabled ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>
@@ -61,20 +61,20 @@ export const ProxiedServiceReviewFields = () => {
 
       <DetailGroup>
         <DetailGroupHeader className="border-b border-border pb-2">
-          Header Rewrites
+          请求头重写
         </DetailGroupHeader>
         {isBasicAuth ? (
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             <Detail>
-              <DetailLabel>Type</DetailLabel>
-              <DetailValue>Basic Auth</DetailValue>
+              <DetailLabel>类型</DetailLabel>
+              <DetailValue>Basic 认证</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Username</DetailLabel>
+              <DetailLabel>用户名</DetailLabel>
               <SourceValue src={basicAuth?.username} />
             </Detail>
             <Detail>
-              <DetailLabel>Password</DetailLabel>
+              <DetailLabel>密码</DetailLabel>
               {hasSource(basicAuth?.password) ? (
                 <SourceValue src={basicAuth?.password} />
               ) : (
@@ -92,14 +92,14 @@ export const ProxiedServiceReviewFields = () => {
                     className="flex flex-wrap gap-x-8 gap-y-4"
                   >
                     <Detail>
-                      <DetailLabel>Header</DetailLabel>
+                      <DetailLabel>请求头</DetailLabel>
                       <DetailValue className="font-mono">
                         {h.headerName}
                         {h.headerPrefix ? `: ${h.headerPrefix} …` : ""}
                       </DetailValue>
                     </Detail>
                     <Detail>
-                      <DetailLabel>Value</DetailLabel>
+                      <DetailLabel>值</DetailLabel>
                       <SourceValue src={h} />
                     </Detail>
                   </div>
@@ -109,7 +109,7 @@ export const ProxiedServiceReviewFields = () => {
       </DetailGroup>
 
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Substitutions</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">替换</DetailGroupHeader>
         <div className="flex flex-col gap-3">
           {substitutions.length === 0
             ? NONE
@@ -119,17 +119,17 @@ export const ProxiedServiceReviewFields = () => {
                   className="flex flex-wrap gap-x-8 gap-y-4"
                 >
                   <Detail>
-                    <DetailLabel>Env Var</DetailLabel>
+                    <DetailLabel>环境变量</DetailLabel>
                     <DetailValue className="font-mono">{s.placeholderKey}</DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>Replace In</DetailLabel>
+                    <DetailLabel>替换位置</DetailLabel>
                     <DetailValue className="capitalize">
                       {s.surfaces.join(", ") || NONE}
                     </DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>Value</DetailLabel>
+                    <DetailLabel>值</DetailLabel>
                     <SourceValue src={s} />
                   </Detail>
                 </div>

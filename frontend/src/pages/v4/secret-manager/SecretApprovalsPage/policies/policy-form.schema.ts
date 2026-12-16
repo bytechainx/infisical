@@ -23,7 +23,7 @@ const userApproverSchema = z
     isOrgMembershipActive: z.boolean().optional()
   })
   .refine(({ id, username }) => Boolean(id || username), {
-    message: "Select a member or enter their exact email address"
+    message: "选择成员或输入其准确邮箱地址"
   });
 
 const userBypasserSchema = z
@@ -35,7 +35,7 @@ const userBypasserSchema = z
     isOrgMembershipActive: z.boolean().optional()
   })
   .refine(({ id, username }) => Boolean(id || username), {
-    message: "Select a member or enter their exact email address"
+    message: "选择成员或输入其准确邮箱地址"
   });
 
 const durationSchema = z

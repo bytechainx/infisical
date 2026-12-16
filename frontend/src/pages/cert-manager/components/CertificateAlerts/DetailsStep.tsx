@@ -60,7 +60,7 @@ export const DetailsStep = ({ form, scope, isEditing }: Props) => {
         control={form.control}
         render={({ field }) => (
           <Field>
-            <FieldLabel>Alert Type</FieldLabel>
+            <FieldLabel>告警类型</FieldLabel>
             <FieldContent>
               <Select
                 value={field.value}
@@ -96,11 +96,11 @@ export const DetailsStep = ({ form, scope, isEditing }: Props) => {
         control={form.control}
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Alert Name</FieldLabel>
+            <FieldLabel>告警名称</FieldLabel>
             <FieldContent>
               <Input
                 {...field}
-                placeholder="e.g. tls-expiry-alert"
+                placeholder="例如 tls-expiry-alert"
                 isError={Boolean(error)}
                 autoComplete="off"
               />
@@ -114,15 +114,15 @@ export const DetailsStep = ({ form, scope, isEditing }: Props) => {
         control={form.control}
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Description (Optional)</FieldLabel>
+            <FieldLabel>描述（可选）</FieldLabel>
             <FieldContent>
               <TextArea
                 {...field}
-                placeholder="Alert description..."
+                placeholder="告警描述..."
                 rows={3}
                 isError={Boolean(error)}
               />
-              <FieldDescription>Included in every notification this alert sends.</FieldDescription>
+              <FieldDescription>包含在此告警发送的每条通知中。</FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
           </Field>
@@ -135,11 +135,11 @@ export const DetailsStep = ({ form, scope, isEditing }: Props) => {
             control={form.control}
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Alert Before</FieldLabel>
+                <FieldLabel>提前告警</FieldLabel>
                 <FieldContent>
                   <Input {...field} placeholder="30d" isError={Boolean(error)} autoComplete="off" />
                   <FieldDescription>
-                    Format: number + unit (d=days, w=weeks, m=months, y=years). Example: 30d
+                    格式：数字 + 单位（d=天，w=周，m=月，y=年）。示例：30d
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </FieldContent>
@@ -153,11 +153,10 @@ export const DetailsStep = ({ form, scope, isEditing }: Props) => {
               <Field orientation="horizontal">
                 <FieldContent>
                   <FieldLabel htmlFor="certificate-alert-daily-reminder">
-                    Repeat daily until expiry
+                    每日重复直至过期
                   </FieldLabel>
                   <FieldDescription>
-                    Send a reminder every day from the alert threshold until the certificate
-                    expires.
+                    自告警阈值起每天发送一次提醒，直至证书过期。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle

@@ -166,7 +166,7 @@ const LogEntry = ({
           {destructive && (
             <span className="flex items-center gap-1 text-[11px] font-medium text-danger">
               <AlertTriangleIcon className="size-3" />
-              Destructive
+              破坏性
             </span>
           )}
         </div>
@@ -277,7 +277,7 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
 
   const metadata: { label: string; value: ReactNode }[] = [
     {
-      label: "Status",
+      label: "状态",
       value: (
         <Badge variant={statusConfig.variant}>
           {isActive && <LiveDot />}
@@ -288,36 +288,36 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
     // identityId is SET NULL on identity deletion; a machine session with a deleted identity
     // has neither actor FK and an empty actorEmail
     session.identityId || (!session.userId && !session.actorEmail)
-      ? { label: "Actor", value: "Machine Identity" }
-      : { label: "Email", value: session.actorEmail },
-    { label: "Folder", value: session.folderName || emptyValue },
+      ? { label: "参与者", value: "Machine Identity" }
+      : { label: "邮箱", value: session.actorEmail },
+    { label: "文件夹", value: session.folderName || emptyValue },
     {
-      label: "Started",
+      label: "已开始",
       value: session.startedAt
         ? format(new Date(session.startedAt), "MMM d, yyyy h:mm a")
         : emptyValue
     },
     {
-      label: "Ended",
+      label: "已结束",
       value: session.endedAt ? format(new Date(session.endedAt), "MMM d, yyyy h:mm a") : "Ongoing"
     },
-    { label: "Duration", value: duration === "—" ? emptyValue : duration },
-    { label: "IP Address", value: session.actorIp },
-    ...(session.reason ? [{ label: "Reason", value: session.reason }] : [])
+    { label: "时长", value: duration === "—" ? emptyValue : duration },
+    { label: "IP 地址", value: session.actorIp },
+    ...(session.reason ? [{ label: "原因", value: session.reason }] : [])
   ];
 
   const actions =
     isActive && canTerminate ? (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <IconButton variant="ghost" size="xs" aria-label="Session actions" className="text-muted">
+          <IconButton variant="ghost" size="xs" aria-label="会话操作" className="text-muted">
             <MoreHorizontalIcon className="size-4" />
           </IconButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
           <DropdownMenuItem variant="danger" onClick={() => onTerminate(session)}>
             <Ban />
-            Terminate Session
+            终止会话
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -330,7 +330,7 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
     logContent = (
       <div className="flex flex-col items-center justify-center gap-2 p-10 text-center">
         <AlertTriangleIcon className="size-6 text-danger" />
-        <p className="text-sm text-muted">Failed to load session logs.</p>
+        <p className="text-sm text-muted">加载会话日志失败。</p>
       </div>
     );
   } else if (showLogSkeleton) {
@@ -346,7 +346,7 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
       <div className="flex flex-col items-center justify-center gap-2 p-10 text-center">
         <ClipboardListIcon className="size-6 text-muted" />
         <p className="text-sm text-muted">
-          {logSearch ? "No logs match your search" : "No logs recorded for this session"}
+          {logSearch ? "没有日志匹配您的搜索" : "此会话未记录任何日志"}
         </p>
       </div>
     );
@@ -438,7 +438,7 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
         <div className="flex flex-col items-center justify-center gap-2 p-10 text-center">
           <ClipboardListIcon className="size-6 text-muted" />
           <p className="text-sm text-muted">
-            {logSearch ? "No logs match your search" : "No logs recorded for this session"}
+            {logSearch ? "没有日志匹配您的搜索" : "此会话未记录任何日志"}
           </p>
         </div>
       ) : (
@@ -454,17 +454,17 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
     ? [
         {
           value: "recording",
-          label: "Session Recording",
+          label: "会话录制",
           icon: <MonitorPlayIcon className="mr-1.5 size-4" />,
           content: (
             <div className="flex flex-1 flex-col gap-4 p-4">
               <Card>
                 <CardHeader className="flex items-center justify-between border-b">
-                  <CardTitle className="text-base">Session Recording</CardTitle>
+                  <CardTitle className="text-base">会话录制</CardTitle>
                   {isActive && (
                     <Badge variant="pam">
                       <LiveDot className="bg-product-pam" />
-                      Live
+                      实时
                     </Badge>
                   )}
                 </CardHeader>
@@ -479,7 +479,7 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
                     <Suspense
                       fallback={
                         <div className="flex items-center justify-center p-10 text-sm text-muted">
-                          Loading player...
+                          正在加载播放器...
                         </div>
                       }
                     >
@@ -495,17 +495,17 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
     : [
         {
           value: "logs",
-          label: "Session Logs",
+          label: "会话日志",
           icon: <ClipboardListIcon className="mr-1.5 size-4" />,
           content: (
             <div className="flex flex-1 flex-col gap-4 p-4">
               <Card>
                 <CardHeader className="flex items-center justify-between border-b">
-                  <CardTitle className="text-base">Session Logs</CardTitle>
+                  <CardTitle className="text-base">会话日志</CardTitle>
                   {isActive && (
                     <Badge variant="pam">
                       <LiveDot className="bg-product-pam" />
-                      Live
+                      实时
                     </Badge>
                   )}
                 </CardHeader>
@@ -517,7 +517,7 @@ export const SessionDetailSheet = ({ sessionId, isOpen, onOpenChange, onTerminat
                     <InputGroupInput
                       value={logSearch}
                       onChange={(e) => setLogSearch(e.target.value)}
-                      placeholder="Search logs..."
+                      placeholder="搜索日志..."
                     />
                   </InputGroup>
                   <div className="overflow-hidden rounded-md border border-border bg-popover">

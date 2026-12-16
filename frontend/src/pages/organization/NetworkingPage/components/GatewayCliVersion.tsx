@@ -33,7 +33,7 @@ const ReportedCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
             </span>
           </TooltipTrigger>
           <TooltipContent className="max-w-xs">
-            {`Reported by the gateway on ${format(new Date(gateway.cliVersionReportedAt), "PPpp")}.`}
+            {`由网关上报于 ${format(new Date(gateway.cliVersionReportedAt), "PPpp")}。`}
           </TooltipContent>
         </Tooltip>
       );
@@ -43,11 +43,10 @@ const ReportedCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="cursor-default text-muted">Older than v0.43.131</span>
+          <span className="cursor-default text-muted">早于 v0.43.131</span>
         </TooltipTrigger>
         <TooltipContent className="max-w-xs">
-          This gateway runs an Infisical CLI release that doesn&apos;t report its version. Upgrade
-          it to v0.43.131 or later to see the exact version here.
+          此网关运行的 Infisical CLI 版本不会上报其版本号。请升级至 v0.43.131 或更高版本以在此处查看确切版本。
         </TooltipContent>
       </Tooltip>
     );
@@ -61,7 +60,7 @@ const ReportedCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
         <span className="cursor-default text-muted">—</span>
       </TooltipTrigger>
       <TooltipContent className="max-w-xs">
-        The gateway hasn&apos;t reported its Infisical CLI version yet.
+        网关尚未上报其 Infisical CLI 版本。
       </TooltipContent>
     </Tooltip>
   );
@@ -77,7 +76,7 @@ export const GatewayCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
         <HoverCardTrigger asChild>
           <button
             type="button"
-            aria-label="Update recommended"
+            aria-label="建议更新"
             className="inline-flex cursor-default"
           >
             <TriangleAlertIcon className="size-3.5 shrink-0 text-warning" />
@@ -86,11 +85,11 @@ export const GatewayCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
         <HoverCardContent className="w-72">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium text-foreground">Update recommended</span>
+              <span className="text-sm font-medium text-foreground">建议更新</span>
               <DocumentationLinkBadge href={GATEWAY_UPDATE_DOCS} />
             </div>
             <p className="text-xs text-muted">
-              {`Update this gateway to Infisical CLI ${formatGatewayCliVersion(gateway.recommendedCliVersion)}.`}
+              {`将此网关更新至 Infisical CLI ${formatGatewayCliVersion(gateway.recommendedCliVersion)}。`}
             </p>
           </div>
         </HoverCardContent>

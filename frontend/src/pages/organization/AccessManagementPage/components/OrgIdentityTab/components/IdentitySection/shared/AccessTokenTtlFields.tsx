@@ -58,7 +58,7 @@ const TtlDurationField = ({
       isError={Boolean(error)}
     />
     <FieldDescription>
-      Max: {maxLabel}.{zeroHint && ` ${zeroHint}`}
+      最大： {maxLabel}.{zeroHint && ` ${zeroHint}`}
     </FieldDescription>
     <FieldError>{error}</FieldError>
   </Field>
@@ -86,16 +86,16 @@ export const AccessTokenTtlFields = ({ control, maxAccessTokenTTL }: Props) => {
     <>
       <TtlDurationField
         id="accessTokenTTL"
-        label="Access Token TTL"
-        tooltip="The lifetime for an access token. This value will be referenced at renewal time."
+        label="访问令牌有效期"
+        tooltip="访问令牌的有效期。此值将在续期时作为参考。"
         field={ttlField}
         error={ttlState.error?.message}
         maxLabel={maxLabel}
       />
       <TtlDurationField
         id="accessTokenMaxTTL"
-        label="Access Token Max TTL"
-        tooltip="The maximum lifetime for an access token. This value will be referenced at renewal time."
+        label="访问令牌最长有效期"
+        tooltip="访问令牌的最长有效期。此值将在续期时作为参考。"
         field={maxTtlField}
         error={maxTtlState.error?.message}
         maxLabel={maxLabel}

@@ -128,5 +128,5 @@ export const usePkiSyncPermissions = (
 };
 
 export const copySyncId = async (sync: TPkiSync) => {
-  if (await copyText(sync.id)) toast({ title: "Sync ID copied" });
+  if (await copyText(sync.id)) toast({ title: "同步 ID 已复制" });
 };

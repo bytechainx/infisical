@@ -11,7 +11,7 @@ export const SnowflakeSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Database</DetailLabel>
+        <DetailLabel>数据库</DetailLabel>
         <DetailValue>{destinationConfig.database}</DetailValue>
       </Detail>
       <Detail>

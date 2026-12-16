@@ -142,7 +142,7 @@ export function EnvironmentSelect({
               </Button>
             </PopoverTrigger>
           </TooltipTrigger>
-          <TooltipContent>Save or discard pending changes to switch environments</TooltipContent>
+          <TooltipContent>保存或放弃待定更改以切换环境</TooltipContent>
         </Tooltip>
         <PopoverContent
           align="start"
@@ -150,18 +150,18 @@ export function EnvironmentSelect({
         >
           <Command className="min-w-0">
             <CommandInput
-              aria-label="Filter environments"
+              aria-label="筛选环境"
               value={inputValue}
               onValueChange={setInputValue}
-              placeholder="Filter environments"
+              placeholder="筛选环境"
             />
             <CommandList>
-              <CommandEmpty>No environment found.</CommandEmpty>
+              <CommandEmpty>未找到环境。</CommandEmpty>
               {Boolean(projectEnvs.length) && !inputValue && (
                 <>
                   <CommandGroup>
                     <CommandItem forceMount keywords={[]} onSelect={handleSelectAll}>
-                      All Environments
+                      所有环境
                       <CheckIcon
                         className={cn(
                           "ml-auto h-4 w-4",
@@ -195,14 +195,14 @@ export function EnvironmentSelect({
                         <span className="ml-auto inline-flex shrink-0">
                           <Checkbox
                             variant="project"
-                            aria-label={`Select ${env.name}`}
+                            aria-label={`选择 ${env.name}`}
                             isChecked={selectedEnvs.some((e) => e.id === env.id)}
                             onCheckedChange={() => handleToggleEnv(env.id)}
                             onClick={(e) => e.stopPropagation()}
                           />
                         </span>
                       </TooltipTrigger>
-                      <TooltipContent side="right">Add/remove from view</TooltipContent>
+                      <TooltipContent side="right">从视图中添加/移除</TooltipContent>
                     </Tooltip>
                   </CommandItem>
                 ))}
@@ -222,13 +222,13 @@ export function EnvironmentSelect({
                     onSelect={handleAddEnvironment}
                   >
                     <PlusIcon className="h-4 w-4 shrink-0" />
-                    <span>Add Environment</span>
+                    <span>添加环境</span>
                   </CommandItem>
                 )}
               </ProjectPermissionCan>
             </CommandGroup>
             <div className="border-t border-border px-2 py-1.5 text-[10px] text-muted">
-              Use the checkboxes to select multiple environments.
+              使用复选框选择多个环境。
             </div>
           </Command>
         </PopoverContent>

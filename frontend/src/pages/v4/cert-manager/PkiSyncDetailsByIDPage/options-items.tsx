@@ -57,7 +57,7 @@ export const pkiSyncOptionItems = (pkiSync: TPkiSync): DataListItem[] => {
       [
         sentenceCase(label),
         <Badge key={key} tone={value ? "ok" : "outline"}>
-          {value ? "Enabled" : "Disabled"}
+          {value ? "已启用" : "已禁用"}
         </Badge>
       ]
     ];
@@ -109,10 +109,10 @@ export const pkiSyncOptionItems = (pkiSync: TPkiSync): DataListItem[] => {
 };
 
 const FIELD_MAPPING_ROWS = [
-  { key: "certificate", label: "Certificate field", fallback: "certificate" },
-  { key: "privateKey", label: "Private key field", fallback: "private_key" },
-  { key: "certificateChain", label: "Certificate chain field", fallback: "certificate_chain" },
-  { key: "caCertificate", label: "CA certificate field", fallback: "ca_certificate" }
+  { key: "certificate", label: "证书字段", fallback: "certificate" },
+  { key: "privateKey", label: "私钥字段", fallback: "private_key" },
+  { key: "certificateChain", label: "证书链字段", fallback: "certificate_chain" },
+  { key: "caCertificate", label: "CA 证书字段", fallback: "ca_certificate" }
 ] as const;
 
 export const pkiSyncFieldMappingItems = (pkiSync: TPkiSync): DataListItem[] => {
@@ -192,7 +192,7 @@ export function PkiSyncCommandsCard({
       "Health check",
       <HostCommandValue
         key="health-check"
-        label="Health check"
+        label="健康检查"
         command={healthCheckCommand}
         showCommandLabel="Show check"
         dialogDescription="Runs on the destination host before this sync delivers anything. A non-zero exit stops the sync."
@@ -204,12 +204,12 @@ export function PkiSyncCommandsCard({
         lastHealthCheckRanAt ? (
           <Inline key="last-checked" gap={8} align="center" wrap={false}>
             <Badge tone={checkFailed ? "bad" : "ok"} dot>
-              {checkFailed ? "Failed" : "Passed"}
+              {checkFailed ? "失败" : "已通过"}
             </Badge>
             <Meta>{formatDateTime(lastHealthCheckRanAt)}</Meta>
           </Inline>
         ) : (
-          <Meta key="last-checked">Never</Meta>
+          <Meta key="last-checked">从不</Meta>
         )
       ]);
     if (checkErrorMessage) items.push(["Last check error", checkErrorMessage]);
@@ -219,7 +219,7 @@ export function PkiSyncCommandsCard({
       "Post-sync command",
       <HostCommandValue
         key="post-sync"
-        label="Post-sync command"
+        label="同步后命令"
         command={postSyncCommand}
         showCommandLabel="Show command"
         dialogDescription="Runs on the destination host after this sync delivers a certificate."
@@ -227,7 +227,7 @@ export function PkiSyncCommandsCard({
     ]);
 
   return (
-    <Card variant="framed" title="Commands" action={action}>
+    <Card variant="framed" title="命令" action={action}>
       <DataList variant="props" density="compact" items={items} />
     </Card>
   );

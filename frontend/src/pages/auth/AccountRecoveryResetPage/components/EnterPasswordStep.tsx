@@ -29,10 +29,10 @@ const createSchema = (passwordPolicy: TPasswordPolicy) =>
   z
     .object({
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password")
+      confirmPassword: z.string().min(1, "请确认你的密码")
     })
     .refine(({ confirmPassword, password }) => confirmPassword === password, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -88,10 +88,10 @@ export const EnterPasswordStep = ({ verificationToken, onComplete, onBack }: Pro
       className="mx-auto flex w-full max-w-md flex-col items-center justify-center gap-y-4"
     >
       <h1 className="bg-gradient-to-b from-foreground-inverse to-foreground-soft bg-clip-text text-center text-xl font-normal text-transparent">
-        Enter new password
+        输入新密码
       </h1>
       <p className="w-max justify-center text-center text-sm text-muted-cool">
-        Make sure you save it somewhere safe.
+        请务必将其妥善保存在安全的地方。
       </p>
       <div className="mt-8 w-full">
         <PasswordField
@@ -110,7 +110,7 @@ export const EnterPasswordStep = ({ verificationToken, onComplete, onBack }: Pro
         contentClassName={isPasswordValidated ? "overflow-visible" : undefined}
       >
         <Field data-invalid={showDangerState && Boolean(errors.confirmPassword)}>
-          <FieldLabel htmlFor="account-recovery-confirm-password">Confirm Password</FieldLabel>
+          <FieldLabel htmlFor="account-recovery-confirm-password">确认密码</FieldLabel>
           <InputGroup variant="outlined">
             <InputGroupInput
               {...register("confirmPassword")}
@@ -124,7 +124,7 @@ export const EnterPasswordStep = ({ verificationToken, onComplete, onBack }: Pro
               <InputGroupButton
                 onClick={() => setShowConfirmPassword((current) => !current)}
                 aria-label={
-                  showConfirmPassword ? "Hide password confirmation" : "Show password confirmation"
+                  showConfirmPassword ? "隐藏密码确认" : "显示确认密码"
                 }
               >
                 {showConfirmPassword ? <EyeOff /> : <Eye />}
@@ -139,7 +139,7 @@ export const EnterPasswordStep = ({ verificationToken, onComplete, onBack }: Pro
                 <X className="mt-0.5 size-3.5 shrink-0 text-danger" />
               )}
               <span className={doPasswordsMatch ? "text-muted" : "text-danger"}>
-                {doPasswordsMatch ? "Passwords match" : "Passwords do not match"}
+                {doPasswordsMatch ? "密码匹配" : "密码不匹配"}
               </span>
             </div>
           </AnimatedCollapse>
@@ -149,12 +149,12 @@ export const EnterPasswordStep = ({ verificationToken, onComplete, onBack }: Pro
         </Field>
       </AnimatedCollapse>
       <Button type="submit" isFullWidth isPending={isLoading} isDisabled={isLoading}>
-        Change Password
+        更改密码
       </Button>
       <div>
         <Button type="button" variant="ghost" className="mt-6 text-label" onClick={onBack}>
           <ChevronLeft className="mr-2 h-4 w-4" />
-          <span className="text-sm">Back to recovery options</span>
+          <span className="text-sm">返回恢复选项</span>
         </Button>
       </div>
     </form>

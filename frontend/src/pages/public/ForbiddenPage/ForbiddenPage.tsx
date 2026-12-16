@@ -46,18 +46,17 @@ export const ForbiddenPage = ({ error }: Props = {}) => {
     <ErrorPageFrame
       pageTitle="Access Denied"
       badgeIcon={<LockIcon />}
-      badgeText="403 · Access Denied"
+      badgeText="403 · 拒绝访问"
       heading={
         <>
-          You&rsquo;ve hit a wall.
+          您遇到了一堵墙。
           <br />
-          <span className="text-2xl">Your secrets are behind it.</span>
+          <span className="text-2xl">您的密钥就在墙后。</span>
         </>
       }
       description={
         <>
-          You don&rsquo;t have permission to view this page. Check with your admin, or head back
-          home.
+          您没有权限查看此页面。请联系您的管理员，或返回首页。
         </>
       }
       actions={
@@ -65,19 +64,19 @@ export const ForbiddenPage = ({ error }: Props = {}) => {
           <Button variant="project" asChild>
             <Link to="/">
               <HouseIcon />
-              Back to Home
+              返回首页
             </Link>
           </Button>
           <Button variant="outline" onClick={() => window.history.back()}>
             <ArrowLeftIcon />
-            Go Back
+            返回
           </Button>
         </>
       }
       statusRows={[
         {
           icon: <ShieldXIcon />,
-          label: "Access",
+          label: "访问",
           state: "Denied (403)",
           tone: "warning"
         }

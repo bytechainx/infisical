@@ -82,21 +82,20 @@ export const useRotationConfirmation = () => {
       <AlertDialog open={resolve !== null} onOpenChange={(next) => !next && settle(false)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn on automatic rotation?</AlertDialogTitle>
+            <AlertDialogTitle>确定要开启自动轮换吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              Infisical will rotate this credential on the schedule you set and revoke the one you
-              entered, so you can no longer manage it yourself.
+              Infisical 将按您设置的计划轮换此凭据并吊销您输入的凭据，因此您将无法再自行管理它。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
                 settle(true);
               }}
             >
-              Turn on rotation
+              开启轮换
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -121,22 +120,20 @@ export const usePlatformManagedConfirmation = () => {
       <AlertDialog open={resolve !== null} onOpenChange={(next) => !next && settle(false)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Platform Managed Credentials</AlertDialogTitle>
+            <AlertDialogTitle>平台托管凭据</AlertDialogTitle>
             <AlertDialogDescription>
-              Once created, Infisical will update the password of this connection and you will no
-              longer be able to access it. Are you sure you want Infisical to manage the credentials
-              of this connection?
+              创建后，Infisical 将更新此连接的密码，您将无法再直接访问它。确定要让 Infisical 管理此连接的凭据吗？
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
                 settle(true);
               }}
             >
-              Grant Infisical Ownership
+              授予 Infisical 所有权
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -152,36 +149,34 @@ const FederatedCredentialDetails = ({
   credential: FederatedCredential | undefined;
 }) => (
   <FieldSet>
-    <FieldLegend>Federated credential</FieldLegend>
+    <FieldLegend>联合凭据</FieldLegend>
     <FieldDescription>
-      Add a federated credential with these values to the managed identity in Azure, then verify the
-      connection.
+      使用这些值在 Azure 的托管身份中添加联合凭据，然后验证连接。
     </FieldDescription>
     {credential ? (
       <>
         {credential.issuerUrl ? (
-          <Field label="Issuer">
-            <Snippet label="Issuer" copyLabel="Copy issuer" value={credential.issuerUrl} />
+          <Field label="颁发者">
+            <Snippet label="颁发者" copyLabel="Copy issuer" value={credential.issuerUrl} />
           </Field>
         ) : (
-          <Alert tone="bad" title="No issuer">
-            The issuer is unavailable because SITE_URL is not set. Set it to this instance&apos;s
-            public URL.
+          <Alert tone="bad" title="无签发者">
+            由于未设置 SITE_URL，颁发者不可用。请将其设置为此实例的公共 URL。
           </Alert>
         )}
-        <Field label="Subject identifier">
+        <Field label="主题标识符">
           <Snippet
-            label="Subject identifier"
+            label="主题标识符"
             copyLabel="Copy subject identifier"
             value={credential.subjectIdentifier}
           />
         </Field>
-        <Field label="Audience">
-          <Snippet label="Audience" copyLabel="Copy audience" value={credential.audience} />
+        <Field label="受众">
+          <Snippet label="受众" copyLabel="Copy audience" value={credential.audience} />
         </Field>
       </>
     ) : (
-      <Alert tone="warn">The server didn&apos;t return the federated credential.</Alert>
+      <Alert tone="warn">服务器未返回联合凭证。</Alert>
     )}
   </FieldSet>
 );
@@ -192,8 +187,8 @@ enum BindingScope {
 }
 
 const BINDING_SCOPE_OPTIONS = [
-  { value: BindingScope.Connection, label: "This connection only" },
-  { value: BindingScope.Project, label: "Any connection in this Infisical project" }
+  { value: BindingScope.Connection, label: "仅限此连接" },
+  { value: BindingScope.Project, label: "此 Infisical 项目中的任意连接" }
 ];
 
 const PROJECT_ID_PLACEHOLDER = "<GCP_PROJECT_ID>";
@@ -230,7 +225,7 @@ const GcpWorkloadIdentitySetup = ({
   const scope = projectId ? bindingScope : BindingScope.Connection;
 
   if (!credential)
-    return <Alert tone="warn">The server didn&apos;t return the federated credential.</Alert>;
+    return <Alert tone="warn">服务器未返回联合凭证。</Alert>;
 
   const { issuerUrl, subjectIdentifier } = credential;
   const audience =
@@ -248,41 +243,39 @@ const GcpWorkloadIdentitySetup = ({
 
   return (
     <FieldSet>
-      <FieldLegend>Federated credential</FieldLegend>
+      <FieldLegend>联合凭据</FieldLegend>
       <FieldDescription>
         {isEdited
-          ? "These values use the credentials you entered, which are saved once verification succeeds. Configure GCP with them, then verify the connection."
-          : "Configure GCP with these values, then verify the connection."}
+          ? "这些值使用您输入的凭证，验证成功后将予以保存。请使用它们配置 GCP，然后验证连接。"
+          : "使用这些值配置 GCP，然后验证连接。"}
       </FieldDescription>
       {issuerUrl ? (
-        <Field label="Issuer">
-          <Snippet label="Issuer" copyLabel="Copy issuer" value={issuerUrl} />
+        <Field label="颁发者">
+          <Snippet label="颁发者" copyLabel="Copy issuer" value={issuerUrl} />
         </Field>
       ) : (
-        <Alert tone="bad" title="No issuer">
-          The issuer is unavailable because SITE_URL is not set. Set it to this instance&apos;s
-          public HTTPS URL, which GCP must be able to reach.
+        <Alert tone="bad" title="无签发者">
+          由于未设置 SITE_URL，颁发者不可用。请将其设置为此实例的公共 HTTPS URL，且 GCP 必须能够访问该地址。
         </Alert>
       )}
-      <Field label="Subject identifier">
+      <Field label="主题标识符">
         <Snippet
-          label="Subject identifier"
+          label="主题标识符"
           copyLabel="Copy subject identifier"
           value={subjectIdentifier}
         />
       </Field>
-      <Field label="Audience">
-        <Snippet label="Audience" copyLabel="Copy audience" value={audience} />
+      <Field label="受众">
+        <Snippet label="受众" copyLabel="Copy audience" value={audience} />
       </Field>
       {provider && member && (
         <FieldSet>
-          <FieldLegend>Setup commands</FieldLegend>
+          <FieldLegend>配置命令</FieldLegend>
           <FieldDescription>
-            Run these with the gcloud CLI. Replace {PROJECT_ID_PLACEHOLDER} with the ID of the
-            project whose number is {provider.projectNumber}.
+            使用 gcloud CLI 运行这些命令。请替换 {PROJECT_ID_PLACEHOLDER} 替换为该编号对应的项目 ID： {provider.projectNumber}.
           </FieldDescription>
           <CodeBlock
-            label="Create the pool, if it doesn't exist"
+            label="如果池不存在，则自动创建"
             language="shell"
             wrap
             code={[
@@ -294,7 +287,7 @@ const GcpWorkloadIdentitySetup = ({
           />
           {issuerUrl && (
             <CodeBlock
-              label="Create the provider"
+              label="创建提供商"
               language="shell"
               wrap
               code={[
@@ -309,40 +302,38 @@ const GcpWorkloadIdentitySetup = ({
           )}
           {projectId && (
             <Field
-              label="Grant access to"
+              label="授予访问权限给"
               description={
                 scope === BindingScope.Project
-                  ? "Matches the project_id claim, so every GCP connection in this project can use the grant."
-                  : "Matches this connection's subject, so no other connection can use the grant."
+                  ? "匹配 project_id 声明，因此该项目中所有 GCP 连接均可使用此授权。"
+                  : "匹配此连接的 subject，因此其他连接无法使用此授权。"
               }
             >
               <Select
-                label="Grant access to"
+                label="授予访问权限给"
                 options={BINDING_SCOPE_OPTIONS}
                 value={bindingScope}
                 onValueChange={(next) => setBindingScope(next as BindingScope)}
               />
             </Field>
           )}
-          <Field label={scope === BindingScope.Project ? "Principal set" : "Principal"}>
+          <Field label={scope === BindingScope.Project ? "主体集" : "主体"}>
             <Snippet
-              label={scope === BindingScope.Project ? "Principal set" : "Principal"}
+              label={scope === BindingScope.Project ? "主体集" : "主体"}
               copyLabel="Copy principal"
               value={member}
             />
           </Field>
           {!serviceAccountEmail && (
             <FieldDescription>
-              Infisical uses the federated token directly, without a service account. Grant the
-              roles this connection needs, such as Secret Manager roles, to the principal above.
-              Replace &lt;ROLE&gt; with each role.
+              Infisical 直接使用联合令牌，无需服务账户。请将此连接所需的角色（例如密钥管理角色）授予上述主体。请将 &amp;lt;ROLE&amp;gt; 替换为每个角色。
             </FieldDescription>
           )}
           <CodeBlock
             label={
               serviceAccountEmail
-                ? "Let the principal impersonate the service account"
-                : "Grant a role to the principal"
+                ? "允许主体模拟该服务账户"
+                : "向主体授予角色"
             }
             language="shell"
             wrap
@@ -360,8 +351,7 @@ const GcpWorkloadIdentitySetup = ({
             ).join("\n")}
           />
           <Alert tone="warn">
-            Don&apos;t grant access to the whole pool (principalSet://.../*). The provider accepts
-            every token this Infisical organization issues, so the binding is what limits access.
+            请勿向整个身份池（principalSet://.../*）授予访问权限。该提供程序会接受此 Infisical 组织签发的所有令牌，因此需要通过绑定来限制访问范围。
           </Alert>
         </FieldSet>
       )}
@@ -387,17 +377,17 @@ const SCOPE_OPTIONS = [
   {
     value: DatabricksConnectionScope.Secrets,
     label: DatabricksConnectionScope.Secrets,
-    description: "Syncs secrets to Databricks secret scopes."
+    description: "将密钥同步至 Databricks 密钥作用域。"
   },
   {
     value: DatabricksConnectionScope.Authentication,
     label: DatabricksConnectionScope.Authentication,
-    description: "Creates and deletes service principal secrets during rotation."
+    description: "在轮换期间创建和删除服务主体密钥。"
   },
   {
     value: DatabricksConnectionScope.Scim,
     label: DatabricksConnectionScope.Scim,
-    description: "Lists service principals when setting up a rotation."
+    description: "在设置轮换时列出服务主体。"
   }
 ];
 
@@ -411,12 +401,12 @@ export const DatabricksScopesField = ({
   disabled?: boolean;
 }) => (
   <Field
-    label="Scopes"
+    label="范围"
     optional
-    description="Leave empty to request all-apis, which allows every API the service principal can access."
+    description="留空以请求 all-apis，从而允许服务主体可访问的所有 API。"
   >
     <MultiSelect
-      label="Scopes"
+      label="范围"
       placeholder="all-apis"
       options={SCOPE_OPTIONS}
       value={value}

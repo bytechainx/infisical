@@ -12,13 +12,13 @@ export const CollapsedRowsFooter = ({
   <CardFooter className="justify-end">
     {onShowFewer && (
       <Button variant="ghost" size="xs" onClick={onShowFewer}>
-        Show Fewer
+        显示更少
         <ChevronUpIcon />
       </Button>
     )}
     {onShowMore && (
       <Button variant="ghost" size="xs" onClick={onShowMore}>
-        Show More
+        显示更多
         <ChevronDownIcon />
       </Button>
     )}

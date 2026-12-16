@@ -36,21 +36,21 @@ const cassandraFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "cassandra-1.example.com,cassandra-2.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" },
   {
     name: "inputs.localDataCenter",
     type: "text",
-    label: "Local Data Center",
+    label: "本地数据中心",
     placeholder: "datacenter1"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "cassandra",
     layout: "half",
     autoComplete: "off"
@@ -58,15 +58,15 @@ const cassandraFields = [
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     layout: "half",
     autoComplete: "new-password"
   },
   {
     name: "inputs.keyspace",
     type: "text",
-    label: "Keyspace",
+    label: "键空间",
     placeholder: "app_keyspace",
     isOptional: true
   },
@@ -107,11 +107,11 @@ const CassandraVaultImport = ({ onImport }: { onImport: (role: VaultDatabaseRole
       <Alert variant="info">
         <InfoIcon />
         <AlertDescription>
-          <span>Load values from HashiCorp Vault.</span>
+          <span>从 HashiCorp Vault 加载值。</span>
           <AlertAction>
             <Button type="button" size="sm" variant="info" onClick={() => setIsOpen(true)}>
               <img src="/images/integrations/Vault.png" alt="" className="size-4" />
-              Load from Vault
+              从 Vault 加载
             </Button>
           </AlertAction>
         </AlertDescription>
@@ -150,12 +150,12 @@ const CassandraFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => 
       }
       createNotification({
         type: "info",
-        text: "Configuration loaded successfully from HashiCorp Vault"
+        text: "已成功从 HashiCorp Vault 加载配置"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to load configuration from HashiCorp Vault"
+        text: "从 HashiCorp Vault 加载配置失败"
       });
     }
   };
@@ -167,7 +167,7 @@ const CassandraFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => 
         <DynamicSecretProviderFields fields={cassandraFields} />
         <SslRejectUnauthorizedField />
       </DynamicSecretProviderGroup>
-      <StatementAccordion title="Modify CQL Statements" fields={advancedFields} value="advanced" />
+      <StatementAccordion title="修改 CQL 语句" fields={advancedFields} value="advanced" />
     </>
   );
 };

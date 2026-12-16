@@ -12,12 +12,12 @@ export const TravisCISyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Repository</DetailLabel>
+        <DetailLabel>仓库</DetailLabel>
         <DetailValue>{config.repositorySlug}</DetailValue>
       </Detail>
       {config.branch && (
         <Detail>
-          <DetailLabel>Branch</DetailLabel>
+          <DetailLabel>分支</DetailLabel>
           <DetailValue>{config.branch}</DetailValue>
         </Detail>
       )}

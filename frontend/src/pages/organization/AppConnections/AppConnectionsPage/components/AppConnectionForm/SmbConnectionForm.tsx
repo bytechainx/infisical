@@ -90,15 +90,14 @@ export const SmbConnectionForm = ({ appConnection, onSubmit }: Props) => {
 
               return (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="gateway">Gateway</FieldLabel>
+                  <FieldLabel htmlFor="gateway">网关</FieldLabel>
                   {isAllowed ? (
                     picker
                   ) : (
                     <Tooltip>
                       <TooltipTrigger asChild>{picker}</TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Restricted access. You don&apos;t have permission to attach gateways to
-                        resources.
+                        访问受限。你没有权限将网关附加到资源。
                       </TooltipContent>
                     </Tooltip>
                   )}
@@ -112,11 +111,11 @@ export const SmbConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="host">Host</FieldLabel>
+              <FieldLabel htmlFor="host">主机</FieldLabel>
               <Input
                 id="host"
                 {...field}
-                placeholder="Hostname or IP address of Windows server"
+                placeholder="Windows 服务器的主机名或 IP 地址"
                 isError={Boolean(error?.message)}
               />
               <FieldError errors={[error]} />
@@ -128,7 +127,7 @@ export const SmbConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="port">Port</FieldLabel>
+              <FieldLabel htmlFor="port">端口</FieldLabel>
               <Input
                 id="port"
                 type="number"
@@ -147,12 +146,12 @@ export const SmbConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="domain">
-                Domain <span className="text-muted">(optional)</span>
+                域名 <span className="text-muted">（可选）</span>
               </FieldLabel>
               <Input
                 id="domain"
                 {...field}
-                placeholder="e.g., MYDOMAIN (for domain-joined servers)"
+                placeholder="例如，MYDOMAIN（适用于已加入域的服务器）"
                 isError={Boolean(error?.message)}
               />
               <FieldError errors={[error]} />
@@ -164,11 +163,11 @@ export const SmbConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="username">Username</FieldLabel>
+              <FieldLabel htmlFor="username">用户名</FieldLabel>
               <Input
                 id="username"
                 {...field}
-                placeholder="Administrator"
+                placeholder="管理员"
                 isError={Boolean(error?.message)}
               />
               <FieldError errors={[error]} />
@@ -180,7 +179,7 @@ export const SmbConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="password">Password</FieldLabel>
+              <FieldLabel htmlFor="password">密码</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "password-error" : undefined}
                 id="password"

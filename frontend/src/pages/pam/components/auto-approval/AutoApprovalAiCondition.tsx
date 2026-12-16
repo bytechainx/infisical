@@ -58,23 +58,23 @@ export const AutoApprovalAiCondition = ({ source, condition, ai, isError, onChan
   return (
     <div className="flex flex-col gap-4 pt-1 pb-1">
       <div className="flex flex-col gap-1">
-        <p className="px-1.5 text-xs font-medium text-foreground">Instructions</p>
+        <p className="px-1.5 text-xs font-medium text-foreground">说明</p>
         <TextArea
-          aria-label="AI instructions"
+          aria-label="AI 指令"
           value={condition.prompt ?? ""}
           onChange={(e) => onChange({ ...condition, prompt: e.target.value })}
-          placeholder="Approve if the linked ticket is an open incident assigned to the requester."
+          placeholder="如果关联工单是分配给请求者的未关闭事件，则自动批准。"
           maxLength={AUTO_APPROVAL_LIMITS.aiPromptLength}
           isError={isError}
           rows={3}
         />
       </div>
       <div className="flex flex-col gap-1">
-        <p className="px-1.5 text-xs font-medium text-foreground">Additional Context</p>
+        <p className="px-1.5 text-xs font-medium text-foreground">附加上下文</p>
         <Combobox
           multiple
           isClearable={false}
-          aria-label="Additional context"
+          aria-label="附加上下文"
           size="sm"
           options={options}
           value={selected}
@@ -94,19 +94,18 @@ export const AutoApprovalAiCondition = ({ source, condition, ai, isError, onChan
               {option.name}
             </span>
           )}
-          placeholder="Connections the AI can read from..."
-          emptyMessage="No connections the AI can read from."
+          placeholder="AI 可读取的连接..."
+          emptyMessage="没有 AI 可读取的连接。"
           creation={
             contextIds.length < AUTO_APPROVAL_LIMITS.aiContextConnections ? creation : undefined
           }
         />
         <p className="px-1.5 text-xs text-muted">
-          The AI can read from these connections and the ones your request form fields use, for
-          example to look up a Jira ticket.
+          AI 可以从这些连接以及您请求表单字段所使用的连接中读取数据，例如用于查询 Jira 工单。
         </p>
         {hasUnavailable && (
           <p className="px-1.5 text-xs text-muted">
-            Connection unavailable. You may not have access to it.
+            连接不可用。您可能没有访问权限。
           </p>
         )}
       </div>
@@ -114,9 +113,8 @@ export const AutoApprovalAiCondition = ({ source, condition, ai, isError, onChan
         <TriangleAlert />
         <AlertDescription className="text-xs">
           <p>
-            The requester writes the reason and the request form fields, and can try to give the AI
-            instructions in them. Keep the <b>is assigned to the requester</b> and{" "}
-            <b>hasn&apos;t been used before</b> checks in this rule.
+            请求者会填写原因和请求表单字段，并可能尝试在其中向 AI 提供指令。请保持 <b>已分配给请求者</b> 和{" "}
+            <b>此前尚未使用过</b> 项此规则中的检查。
           </p>
         </AlertDescription>
       </Alert>

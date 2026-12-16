@@ -154,7 +154,7 @@ const seedHooks: TDemoHook[] = [
   {
     id: uuid("c9", 1),
     name: "linear-writes",
-    description: "Asks the on-call engineer before an agent edits Linear issues",
+    description: "在智能体编辑 Linear 问题前询问值班工程师",
     url: "https://hooks.acme.dev/agent-vault/linear",
     createdAt: at(-30 * DAY),
     updatedAt: at(-4 * DAY)
@@ -170,7 +170,7 @@ const seedHooks: TDemoHook[] = [
   {
     id: uuid("c9", 3),
     name: "payments-guard",
-    description: "Refuses refunds over the daily limit",
+    description: "拒绝超过每日限额的退款",
     url: "https://hooks.acme.dev/agent-vault/payments",
     createdAt: at(-2 * DAY),
     updatedAt: at(-2 * DAY)
@@ -525,7 +525,7 @@ const seedBundles: TDemoBundle[] = [
   {
     id: uuid("b1", 1),
     name: "github-read-only",
-    description: "Repository metadata and pull requests",
+    description: "仓库元数据与 Pull Request",
     createdAt: at(-60 * DAY),
     updatedAt: at(-7 * DAY),
     serviceIds: [serviceId(1), serviceId(10)],
@@ -535,7 +535,7 @@ const seedBundles: TDemoBundle[] = [
   {
     id: uuid("b1", 2),
     name: "billing-apis",
-    description: "Stripe test mode, the internal billing service and the orders database",
+    description: "Stripe 测试模式、内部账单服务和订单数据库",
     createdAt: at(-45 * DAY),
     updatedAt: at(-3 * DAY),
     serviceIds: [serviceId(2), serviceId(3), serviceId(8)],
@@ -550,7 +550,7 @@ const seedBundles: TDemoBundle[] = [
   {
     id: uuid("b1", 3),
     name: "support-tooling",
-    description: "Zendesk and Linear for the support agents",
+    description: "面向客服智能体的 Zendesk 与 Linear",
     createdAt: at(-32 * DAY),
     updatedAt: at(-2 * DAY),
     serviceIds: [serviceId(4), serviceId(5)],
@@ -560,7 +560,7 @@ const seedBundles: TDemoBundle[] = [
   {
     id: uuid("b1", 4),
     name: "observability",
-    description: "Datadog and Sentry read access",
+    description: "Datadog 和 Sentry 读取权限",
     createdAt: at(-20 * DAY),
     updatedAt: at(-1 * DAY),
     serviceIds: [serviceId(6), serviceId(7)],
@@ -740,7 +740,7 @@ const seedProxies: TAgentVaultProxy[] = [
   {
     id: uuid("d2", 1),
     name: "prod-us-east",
-    description: "Kubernetes cluster for production agents",
+    description: "用于生产环境代理的 Kubernetes 集群",
     heartbeat: at(-1),
     isHealthy: true,
     rootCaFingerprint: "3F:1C:9A:22:7B:E0:41:5D:AA:08:6C:93:F2:17:B4:0E",
@@ -766,7 +766,7 @@ const seedProxies: TAgentVaultProxy[] = [
   {
     id: uuid("d2", 3),
     name: "dev-laptop-sarah",
-    description: "Local Docker proxy for testing sessions",
+    description: "用于测试会话的本地 Docker 代理",
     heartbeat: null,
     isHealthy: false,
     rootCaFingerprint: null,
@@ -812,7 +812,7 @@ const seedMcpGateways: TAgentVaultMcpGateway[] = [
     id: uuid("d3", 1),
     projectId: "agent-platform",
     name: "mcp-prod",
-    description: "MCP access for Claude and ChatGPT",
+    description: "Claude 和 ChatGPT 的 MCP 访问",
     publicUrl: "https://mcp.acme.com",
     mcpUrl: "https://mcp.acme.com/mcp",
     heartbeat: at(-1),
@@ -1769,11 +1769,11 @@ export const agentVaultResourcesDemo: AgentVaultResourcesAdapter = {
     }
   ),
   useListMcpTools: fixtureMutation(() => [
-    { name: "list_issues", description: "List issues that match a filter" },
-    { name: "create_issue", description: "Create an issue in a team" },
-    { name: "update_issue", description: "Change an issue's state, assignee or labels" },
-    { name: "list_projects", description: "List the projects in the workspace" },
-    { name: "delete_issue", description: "Delete an issue" }
+    { name: "list_issues", description: "列出符合筛选条件的议题" },
+    { name: "create_issue", description: "在团队中创建问题" },
+    { name: "update_issue", description: "更改问题状态、经办人或标签" },
+    { name: "list_projects", description: "列出工作空间中的项目" },
+    { name: "delete_issue", description: "删除问题" }
   ]),
   useSetPersonalValues: mutation(
     (

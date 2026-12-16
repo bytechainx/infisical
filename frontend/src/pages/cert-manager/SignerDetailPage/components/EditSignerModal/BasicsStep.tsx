@@ -21,17 +21,17 @@ export const BasicsStep = ({ form }: { form: ReturnType<typeof useForm<BasicsFor
       render={({ field, fieldState: { error } }) => (
         <Field>
           <FieldLabel>
-            Signer name <span className="text-danger">*</span>
+            签名者名称 <span className="text-danger">*</span>
           </FieldLabel>
           <FieldContent>
             <Input
               {...field}
-              placeholder="e.g. mobile-app-prod"
+              placeholder="例如 mobile-app-prod"
               isError={Boolean(error)}
               autoComplete="off"
               name="signer-name"
             />
-            <FieldDescription>Lowercase, with dashes.</FieldDescription>
+            <FieldDescription>小写字母，使用连字符分隔。</FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>
         </Field>
@@ -42,12 +42,12 @@ export const BasicsStep = ({ form }: { form: ReturnType<typeof useForm<BasicsFor
       control={form.control}
       render={({ field, fieldState: { error } }) => (
         <Field>
-          <FieldLabel>Description</FieldLabel>
+          <FieldLabel>描述</FieldLabel>
           <FieldContent>
             <TextArea
               {...field}
               value={field.value ?? ""}
-              placeholder="What this signer signs (e.g. iOS + Android production bundles)."
+              placeholder="此签名者用于签名的内容（例如 iOS + Android 生产包）。"
               rows={3}
               isError={Boolean(error)}
             />

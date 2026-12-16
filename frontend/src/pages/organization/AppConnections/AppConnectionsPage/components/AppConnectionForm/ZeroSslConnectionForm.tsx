@@ -44,18 +44,18 @@ export const ZeroSslConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="zerossl-api-key">
-                API Access Key <span className="text-danger">*</span>
+                API 访问密钥 <span className="text-danger">*</span>
               </FieldLabel>
               <SecretInput
                 {...field}
                 id="zerossl-api-key"
                 value={field.value}
                 onChange={(e) => field.onChange(e.target.value)}
-                placeholder="Enter ZeroSSL API access key"
+                placeholder="输入 ZeroSSL API 访问密钥"
                 isError={Boolean(error)}
               />
               <FieldDescription>
-                Find your API Access Key under Developer in your ZeroSSL dashboard.
+                在您的 ZeroSSL 控制台的 Developer 下找到您的 API 访问密钥。
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>

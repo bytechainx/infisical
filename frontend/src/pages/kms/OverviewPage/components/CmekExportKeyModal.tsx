@@ -85,7 +85,7 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8">
-        <Spinner size="lg" label="Loading key material" />
+        <Spinner size="lg" label="正在加载密钥材料" />
       </div>
     );
   }
@@ -95,12 +95,12 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
       {canExportKeyMaterial && privateKeyData?.privateKey && (
         <>
           <div className="mb-4 flex items-center justify-between">
-            <h2>{isAsymmetricKey ? "Private Key (Base64)" : "Key Material (Base64)"}</h2>
+            <h2>{isAsymmetricKey ? "私钥 (Base64)" : "密钥材料 (Base64)"}</h2>
             <div className="flex gap-2">
               <Tooltip hoverable selectable={false} delayDuration={50}>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label={isAsymmetricKey ? "Copy Private Key" : "Copy Key Material"}
+                    aria-label={isAsymmetricKey ? "复制私钥" : "复制密钥材料"}
                     variant="outline"
                     size="sm"
                     onClick={async () => {
@@ -117,7 +117,7 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
               <Tooltip hoverable selectable={false} delayDuration={50}>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label={isAsymmetricKey ? "Download Private Key" : "Download Key Material"}
+                    aria-label={isAsymmetricKey ? "下载私钥" : "下载密钥材料"}
                     variant="outline"
                     size="sm"
                     onClick={() => {
@@ -130,7 +130,7 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
                     <FontAwesomeIcon icon={faDownload} />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent sideOffset={5}>Download</TooltipContent>
+                <TooltipContent sideOffset={5}>下载</TooltipContent>
               </Tooltip>
             </div>
           </div>
@@ -143,12 +143,12 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
       {isAsymmetricKey && canReadPublicKey && publicKeyData?.publicKey && (
         <>
           <div className="mb-4 flex items-center justify-between">
-            <h2>Public Key (Base64)</h2>
+            <h2>公钥 (Base64)</h2>
             <div className="flex gap-2">
               <Tooltip hoverable selectable={false} delayDuration={50}>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="Copy Public Key"
+                    aria-label="复制公钥"
                     variant="outline"
                     size="sm"
                     onClick={async () => {
@@ -164,7 +164,7 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
               <Tooltip hoverable selectable={false} delayDuration={50}>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="Download Public Key"
+                    aria-label="下载公钥"
                     variant="outline"
                     size="sm"
                     onClick={() => {
@@ -174,7 +174,7 @@ const ExportKeyForm = ({ cmek }: FormProps) => {
                     <FontAwesomeIcon icon={faDownload} />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent sideOffset={5}>Download</TooltipContent>
+                <TooltipContent sideOffset={5}>下载</TooltipContent>
               </Tooltip>
             </div>
           </div>
@@ -192,7 +192,7 @@ export const CmekExportKeyModal = ({ isOpen, onOpenChange, cmek }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Export Key</DialogTitle>
+          <DialogTitle>导出密钥</DialogTitle>
         </DialogHeader>
         {cmek && <ExportKeyForm cmek={cmek} />}
       </DialogContent>

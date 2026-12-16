@@ -86,31 +86,31 @@ const AWS_PCA_MAX_CA_PATH_LENGTH = 3;
 
 const STEP_COPY: Record<StepKey, { title: string; aside: string }> = {
   profile: {
-    title: "Profile",
+    title: "配置",
     aside:
       "The profile sets the issuing CA and the policy that limits what this certificate can contain."
   },
   csr: {
-    title: "Signing request",
+    title: "签名请求",
     aside:
       "The subject, key and extensions come from your CSR. The profile's policy still checks the request at issuance."
   },
   subject: {
-    title: "Subject",
+    title: "主题",
     aside: "The profile's policy limits which subject fields and alternative names you can set."
   },
   options: {
-    title: "Options",
+    title: "选项",
     aside:
       "These values are checked against the profile's policy at issuance. Fields the profile or an external CA controls are hidden or read-only."
   },
   extensions: {
-    title: "Custom extensions",
+    title: "自定义扩展",
     aside:
       "The profile's policy limits which custom extensions are allowed and what values they can take."
   },
   metadata: {
-    title: "Metadata",
+    title: "元数据",
     aside:
       "Metadata is stored with the certificate for your own tracking and automation. It doesn't change the issued certificate."
   }
@@ -539,12 +539,12 @@ export const RequestCertificateSheet = ({
 
   const digicertNotice = digicertProduct && (
     <Alert tone="info">
-      {`This profile orders through the DigiCert ${digicertProduct} product, which rejects unsupported subject values when the order is placed.`}
+      {`此配置文件通过 DigiCert ${digicertProduct} 产品签发订单，下单时若包含不受支持的主题值将被拒绝。`}
     </Alert>
   );
   const validityField = (
     <ValidityField
-      label="Time to live (TTL)"
+      label="生存时间（TTL）"
       value={draft.ttl}
       onChange={(ttl) => patch({ ttl }, ["ttl"])}
       description={isZeroSsl ? ZEROSSL_TTL_HINT : undefined}
@@ -567,15 +567,15 @@ export const RequestCertificateSheet = ({
     profile: (
       <Stack gap={16}>
         <Field
-          label="Request method"
-          description="Managed generates and manages the private key for you. CSR lets you provide your own certificate signing request when you need to manage your own private key."
+          label="请求方法"
+          description="“托管”模式将为您生成并管理私钥。当您需要自行管理私钥时，“CSR”模式允许您提供自己的证书签名请求。"
         >
           <Select
-            aria-label="Request method"
+            aria-label="请求方法"
             width="md"
             options={[
-              { value: "managed", label: "Managed" },
-              { value: "csr", label: "Certificate signing request (CSR)" }
+              { value: "managed", label: "已管理" },
+              { value: "csr", label: "证书签名请求 (CSR)" }
             ]}
             value={draft.method}
             onChange={(method) => patch({ method: method as Method })}
@@ -583,15 +583,15 @@ export const RequestCertificateSheet = ({
         </Field>
         {!fixedProfileId && (
           <Field
-            label="Certificate profile"
+            label="证书配置文件"
             error={errors.profileId}
             description={[profileHint, isAdcs ? EXTERNAL_CA_TEMPLATE_HINT : undefined]
               .filter(Boolean)
               .join(" ")}
           >
             <Combobox
-              label="Certificate profile"
-              placeholder="Select a certificate profile"
+              label="证书配置文件"
+              placeholder="选择证书配置文件"
               invalid={Boolean(errors.profileId)}
               options={availableFirst(
                 profileOptions.map(({ profile: option, isApiEnabled }) => ({
@@ -612,7 +612,7 @@ export const RequestCertificateSheet = ({
     csr: (
       <Stack gap={16}>
         {digicertNotice}
-        <Field label="Certificate signing request (CSR)" error={errors.csr}>
+        <Field label="证书签名请求 (CSR)" error={errors.csr}>
           <Textarea
             mono
             rows={13}
@@ -705,7 +705,7 @@ export const RequestCertificateSheet = ({
         {!isAdcs && (
           <>
             <UsageChecks
-              legend="Key usages"
+              legend="密钥用途"
               options={filteredKeyUsages}
               required={constraints.requiredKeyUsages}
               value={draft.keyUsages}
@@ -713,7 +713,7 @@ export const RequestCertificateSheet = ({
               onChange={(keyUsages) => patch({ keyUsages })}
             />
             <UsageChecks
-              legend="Extended key usages"
+              legend="扩展密钥用途"
               options={filteredExtendedKeyUsages}
               required={constraints.requiredExtendedKeyUsages}
               value={draft.extendedKeyUsages}
@@ -747,7 +747,7 @@ export const RequestCertificateSheet = ({
     ),
     metadata: (
       <FieldSet
-        legend="Metadata"
+        legend="元数据"
         actions={
           <Button
             variant="outline"
@@ -757,12 +757,12 @@ export const RequestCertificateSheet = ({
               patch({ metadata: [...draft.metadata, { id: ruleKey(), name: "", value: "" }] })
             }
           >
-            Add entry
+            添加条目
           </Button>
         }
       >
         <Stack gap={8}>
-          {draft.metadata.length === 0 && <SmallText muted>No metadata added.</SmallText>}
+          {draft.metadata.length === 0 && <SmallText muted>未添加元数据。</SmallText>}
           {draft.metadata.map((row) => {
             const update = (next: Partial<Draft["metadata"][number]>) =>
               patch({
@@ -775,8 +775,8 @@ export const RequestCertificateSheet = ({
                 <InlineGrow>
                   <Field error={rowErrors[row.id]}>
                     <Input
-                      aria-label="Metadata key"
-                      placeholder="Key"
+                      aria-label="元数据键"
+                      placeholder="密钥"
                       value={row.name}
                       invalid={Boolean(rowErrors[row.id])}
                       onChange={(event) => update({ name: event.target.value })}
@@ -785,8 +785,8 @@ export const RequestCertificateSheet = ({
                 </InlineGrow>
                 <InlineGrow>
                   <Input
-                    aria-label="Metadata value"
-                    placeholder="Value (optional)"
+                    aria-label="元数据值"
+                    placeholder="值（可选）"
                     value={row.value}
                     onChange={(event) => update({ value: event.target.value })}
                   />
@@ -799,7 +799,7 @@ export const RequestCertificateSheet = ({
                     patch({ metadata: draft.metadata.filter((entry) => entry.id !== row.id) })
                   }
                 >
-                  Remove metadata entry
+                  移除元数据条目
                 </Button>
               </Inline>
             );
@@ -829,7 +829,7 @@ export const RequestCertificateSheet = ({
         variant="sheet"
         completeVariant="accent"
         layout="aside"
-        title="Request certificate"
+        title="申请证书"
         open
         step={Math.min(step, steps.length - 1)}
         onStepChange={stepClose.step(setStep)}
@@ -845,7 +845,7 @@ export const RequestCertificateSheet = ({
           setDiscarding(false);
           close();
         }}
-        description="Your certificate request will be lost."
+        description="您的证书请求将会丢失。"
       />
     </>
   );

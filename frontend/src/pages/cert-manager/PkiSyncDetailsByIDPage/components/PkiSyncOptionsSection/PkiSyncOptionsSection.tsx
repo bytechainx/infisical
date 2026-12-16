@@ -35,7 +35,7 @@ export const PkiSyncOptionsSection = ({ pkiSync }: Props) => {
       <Separator />
       <Accordion type="multiple" variant="ghost">
         <AccordionItem value="sync-options">
-          <AccordionTrigger className="py-4">Sync Options</AccordionTrigger>
+          <AccordionTrigger className="py-4">同步选项</AccordionTrigger>
           <AccordionContent>
             <DetailGroup>
               {BOOLEAN_SYNC_OPTION_FIELDS.map(({ key, label }) => {
@@ -47,7 +47,7 @@ export const PkiSyncOptionsSection = ({ pkiSync }: Props) => {
                     <DetailLabel>{label}</DetailLabel>
                     <DetailValue>
                       <Badge variant={value ? "success" : "neutral"}>
-                        {value ? "Enabled" : "Disabled"}
+                        {value ? "已启用" : "已禁用"}
                       </Badge>
                     </DetailValue>
                   </Detail>

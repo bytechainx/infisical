@@ -46,12 +46,12 @@ import {
 } from "./sync-fields";
 
 const TERRAFORM_SCOPES = [
-  { value: TerraformCloudSyncScope.VariableSet, label: "Variable set" },
-  { value: TerraformCloudSyncScope.Workspace, label: "Workspace" }
+  { value: TerraformCloudSyncScope.VariableSet, label: "变量集" },
+  { value: TerraformCloudSyncScope.Workspace, label: "工作区" }
 ];
 
 const TERRAFORM_CATEGORIES = [
-  { value: TerraformCloudSyncCategory.Environment, label: "Environment" },
+  { value: TerraformCloudSyncCategory.Environment, label: "环境" },
   { value: TerraformCloudSyncCategory.Terraform, label: "Terraform" }
 ];
 
@@ -81,24 +81,24 @@ function TerraformCloudDestination() {
       />
       <ComboField
         name="destinationConfig.org"
-        label="Organization"
+        label="组织"
         options={organizations.map((org) => ({ value: org.id, label: org.name }))}
-        placeholder="Select an organization..."
+        placeholder="选择组织..."
         onSelect={resetTargets}
       />
       <SelectField
         name="destinationConfig.category"
-        label="Category"
+        label="分类"
         tooltip={
           <Stack gap={8}>
             <span>
-              Environment variables configure Terraform&apos;s behavior, such as credentials.
+              环境变量用于配置 Terraform 的行为，例如凭据。
             </span>
-            <span>Terraform variables are input values in your configuration.</span>
+            <span>Terraform 变量是您配置中的输入值。</span>
           </Stack>
         }
         options={TERRAFORM_CATEGORIES}
-        placeholder="Select a category..."
+        placeholder="选择类别..."
         defaultValue={TerraformCloudSyncCategory.Environment}
       />
       <Controller
@@ -106,7 +106,7 @@ function TerraformCloudDestination() {
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Scope"
+            label="范围"
             error={error?.message}
             tooltip={
               <Stack gap={8}>
@@ -125,7 +125,7 @@ function TerraformCloudDestination() {
                 resetTargets();
               }}
               options={TERRAFORM_SCOPES}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -134,13 +134,13 @@ function TerraformCloudDestination() {
       {scope === TerraformCloudSyncScope.VariableSet && (
         <ComboField
           name="destinationConfig.variableSetId"
-          label="Variable set"
+          label="变量集"
           options={(selectedOrg?.variableSets ?? []).map((variableSet) => ({
             value: variableSet.id,
             label: variableSet.name,
             meta: variableSet.id
           }))}
-          placeholder="Select a variable set..."
+          placeholder="选择变量集..."
           disabled={!orgId}
           onSelect={(id) =>
             setValue(
@@ -153,13 +153,13 @@ function TerraformCloudDestination() {
       {scope === TerraformCloudSyncScope.Workspace && (
         <ComboField
           name="destinationConfig.workspaceId"
-          label="Workspace"
+          label="工作区"
           options={(selectedOrg?.workspaces ?? []).map((workspace) => ({
             value: workspace.id,
             label: workspace.name,
             meta: workspace.id
           }))}
-          placeholder="Select a workspace..."
+          placeholder="选择工作区..."
           disabled={!orgId}
           onSelect={(id) =>
             setValue(
@@ -182,7 +182,7 @@ const terraformCloudReview = (config: FieldValues): ReviewItems => [
   ["Category", labelFor(TERRAFORM_CATEGORIES, config.category)]
 ];
 
-const OCTOPUS_SCOPES = [{ value: OctopusDeploySyncScope.Project, label: "Project" }];
+const OCTOPUS_SCOPES = [{ value: OctopusDeploySyncScope.Project, label: "项目" }];
 
 const EMPTY_OCTOPUS_SCOPE_VALUES = {
   environments: [],
@@ -194,12 +194,12 @@ const EMPTY_OCTOPUS_SCOPE_VALUES = {
 };
 
 const OCTOPUS_SCOPE_FIELDS = [
-  { key: "environments", label: "Environments", noun: "environments" },
-  { key: "roles", label: "Target tags", noun: "target tags" },
-  { key: "machines", label: "Targets", noun: "targets" },
-  { key: "processes", label: "Processes", noun: "processes" },
-  { key: "actions", label: "Deployment steps", noun: "deployment steps" },
-  { key: "channels", label: "Channels", noun: "channels" }
+  { key: "environments", label: "环境", noun: "environments" },
+  { key: "roles", label: "目标标签", noun: "target tags" },
+  { key: "machines", label: "目标", noun: "targets" },
+  { key: "processes", label: "进程", noun: "processes" },
+  { key: "actions", label: "部署步骤", noun: "deployment steps" },
+  { key: "channels", label: "频道", noun: "channels" }
 ] as const;
 
 function OctopusDeployDestination() {
@@ -244,10 +244,10 @@ function OctopusDeployDestination() {
       />
       <ComboField
         name="destinationConfig.spaceId"
-        label="Space"
+        label="空间"
         options={spaces.map((space) => ({ value: space.id, label: space.name, meta: space.slug }))}
-        emptyText="No spaces found."
-        placeholder="Select a space..."
+        emptyText="未找到任何空间。"
+        placeholder="选择一个空间..."
         onSelect={(id) => {
           setValue(
             "destinationConfig.spaceName",
@@ -260,7 +260,7 @@ function OctopusDeployDestination() {
         control={control}
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Scope" error={error?.message}>
+          <SyncField label="范围" error={error?.message}>
             <Select
               value={field.value ?? ""}
               onValueChange={(next) => {
@@ -268,7 +268,7 @@ function OctopusDeployDestination() {
                 resetProject();
               }}
               options={OCTOPUS_SCOPES}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -277,14 +277,14 @@ function OctopusDeployDestination() {
       {scope === OctopusDeploySyncScope.Project && (
         <ComboField
           name="destinationConfig.projectId"
-          label="Project"
+          label="项目"
           options={projects.map((project) => ({
             value: project.id,
             label: project.name,
             meta: project.slug
           }))}
-          emptyText="No projects found."
-          placeholder="Select a project..."
+          emptyText="未找到项目。"
+          placeholder="选择项目..."
           disabled={!spaceId}
           onSelect={(id) => {
             setValue(
@@ -297,7 +297,7 @@ function OctopusDeployDestination() {
       )}
       <Accordion type="single" collapsible value={openItem} onValueChange={setOpenItem}>
         <AccordionItem value="advanced">
-          <AccordionTrigger>Advanced</AccordionTrigger>
+          <AccordionTrigger>高级</AccordionTrigger>
           <AccordionContent>
             <Stack gap={16}>
               {OCTOPUS_SCOPE_FIELDS.map(({ key, label, noun }) => (
@@ -309,8 +309,8 @@ function OctopusDeployDestination() {
                     value: entry.id,
                     label: entry.name
                   }))}
-                  emptyText={`No ${noun} found.`}
-                  placeholder={`Select ${noun}...`}
+                  emptyText={`未找到 ${noun}。`}
+                  placeholder={`选择 ${noun}...`}
                   disabled={scope !== OctopusDeploySyncScope.Project || !projectId}
                 />
               ))}
@@ -356,13 +356,13 @@ const octopusDeployReview = (config: FieldValues): ReviewItems => [
 ];
 
 const SPACELIFT_CONFIG_TYPES = [
-  { value: SpaceliftConfigType.EnvironmentVariable, label: "Environment variables" },
-  { value: SpaceliftConfigType.FileMount, label: "File mount" }
+  { value: SpaceliftConfigType.EnvironmentVariable, label: "环境变量" },
+  { value: SpaceliftConfigType.FileMount, label: "文件挂载" }
 ];
 
 const SPACELIFT_FILE_FORMATS = [
-  { value: SpaceliftFileMountFormat.DotEnv, label: ".env file" },
-  { value: SpaceliftFileMountFormat.SecretPerFile, label: "One secret per file" }
+  { value: SpaceliftFileMountFormat.DotEnv, label: ".env 文件" },
+  { value: SpaceliftFileMountFormat.SecretPerFile, label: "每个文件一个密钥" }
 ];
 
 function SpaceliftDestination() {
@@ -382,13 +382,13 @@ function SpaceliftDestination() {
       />
       <ComboField
         name="destinationConfig.contextId"
-        label="Context"
+        label="上下文"
         options={contexts.map((context) => ({
           value: context.id,
           label: context.name,
           meta: context.id
         }))}
-        placeholder="Select a context..."
+        placeholder="选择上下文..."
         onSelect={(id) =>
           setValue(
             "destinationConfig.contextName",
@@ -400,7 +400,7 @@ function SpaceliftDestination() {
         control={control}
         name="destinationConfig.configType"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Config type" error={error?.message}>
+          <SyncField label="配置类型" error={error?.message}>
             <Select
               value={field.value ?? ""}
               onValueChange={(next) => {
@@ -413,7 +413,7 @@ function SpaceliftDestination() {
                 setValue("destinationConfig.fileMountFormat", undefined);
               }}
               options={SPACELIFT_CONFIG_TYPES}
-              placeholder="Select a config type..."
+              placeholder="选择配置类型..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -423,29 +423,28 @@ function SpaceliftDestination() {
         <>
           <SelectField
             name="destinationConfig.fileMountFormat"
-            label="File format"
+            label="文件格式"
             options={SPACELIFT_FILE_FORMATS}
-            placeholder="Select a file format..."
+            placeholder="选择文件格式..."
             defaultValue={SpaceliftFileMountFormat.DotEnv}
           />
           {fileMountFormat === SpaceliftFileMountFormat.SecretPerFile ? (
             <TextField
               name="destinationConfig.mountPath"
-              label="Directory path"
+              label="目录路径"
               optional
               placeholder="secrets/"
               tooltip={
                 <>
-                  Files are mounted at{" "}
-                  <code>/mnt/workspace/&lt;directory&gt;/&lt;secret-key&gt;</code>. Leave empty to
-                  mount directly in <code>/mnt/workspace/</code>.
+                  文件挂载路径为{" "}
+                  <code>/mnt/workspace/&lt;directory&gt;/&lt;secret-key&gt;</code>。留空则直接挂载到 <code>/mnt/workspace/</code>.
                 </>
               }
             />
           ) : (
             <TextField
               name="destinationConfig.mountPath"
-              label="File path"
+              label="文件路径"
               placeholder="secrets.env"
             />
           )}
@@ -465,13 +464,12 @@ function SpaceliftOptions() {
     <Stack gap={16}>
       <SwitchField
         name="syncOptions.writeOnly"
-        label="Mark as secret"
-        description="Secret values are only available to runs and tasks, not the web UI or API."
+        label="标记为密钥"
+        description="密钥值仅对运行和任务可用，无法在 Web 界面或 API 中访问。"
       />
       {writeOnly && !disableSecretDeletion && (
-        <Alert tone="warn" title="Secret values cannot be read back">
-          Infisical can&apos;t read existing values in the Spacelift context, so any secret not in
-          Infisical is deleted during sync. Turn on secret deletion protection to keep them.
+        <Alert tone="warn" title="无法回读密钥值">
+          Infisical 无法读取 Spacelift 上下文中的现有值，因此在同步期间会删除任何不在 Infisical 中的密钥。请开启密钥删除保护以保留它们。
         </Alert>
       )}
     </Stack>
@@ -514,9 +512,9 @@ function HumanitecDestination() {
       />
       <ComboField
         name="destinationConfig.org"
-        label="Organization"
+        label="组织"
         options={organizations.map((org) => ({ value: org.id, label: org.name }))}
-        placeholder="Select an organization..."
+        placeholder="选择组织..."
         onSelect={() => {
           setValue("destinationConfig.app", "");
           setValue("destinationConfig.env", "");
@@ -524,14 +522,14 @@ function HumanitecDestination() {
       />
       <ComboField
         name="destinationConfig.app"
-        label="App"
-        tooltip="The app must exist in the selected organization, and the connection's service account needs write permission on it."
+        label="应用"
+        tooltip="该应用必须存在于所选组织中，且该连接的服务账户需要对其拥有写入权限。"
         options={(selectedOrg?.apps ?? []).map((app) => ({
           value: app.id,
           label: app.name,
           meta: app.id
         }))}
-        placeholder="Select an app..."
+        placeholder="选择应用..."
         disabled={!orgId}
         onSelect={() => setValue("destinationConfig.env", "")}
       />
@@ -540,7 +538,7 @@ function HumanitecDestination() {
         name="destinationConfig.scope"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Scope"
+            label="范围"
             error={error?.message}
             tooltip={
               <Stack gap={8}>
@@ -562,7 +560,7 @@ function HumanitecDestination() {
                 value,
                 label: HUMANITEC_SYNC_SCOPES[value].name
               }))}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
               invalid={Boolean(error)}
             />
           </SyncField>
@@ -571,9 +569,9 @@ function HumanitecDestination() {
       {scope === HumanitecSyncScope.Environment && (
         <ComboField
           name="destinationConfig.env"
-          label="Environment"
+          label="环境"
           options={(selectedApp?.envs ?? []).map((env) => ({ value: env.id, label: env.name }))}
-          placeholder="Select an environment..."
+          placeholder="选择环境..."
           disabled={!appId}
         />
       )}
@@ -616,14 +614,14 @@ function NorthflankDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
-        tooltip="The project must exist in the connection's Northflank team, and the connection needs access to it."
+        label="项目"
+        tooltip="该项目必须存在于该连接的 Northflank 团队中，且该连接需要拥有访问权限。"
         options={projects.map((project) => ({
           value: project.id,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={(id) => {
           setValue(
             "destinationConfig.projectName",
@@ -634,14 +632,14 @@ function NorthflankDestination() {
       />
       <ComboField
         name="destinationConfig.secretGroupId"
-        label="Secret group"
-        tooltip="The secret group must exist in the selected project, and the connection needs access to it."
+        label="密钥组"
+        tooltip="密钥组必须存在于所选项目中，且该连接需要拥有访问权限。"
         options={secretGroups.map((group) => ({
           value: group.id,
           label: group.name,
           meta: group.id
         }))}
-        placeholder="Select a secret group..."
+        placeholder="选择密钥组..."
         disabled={!projectId}
         onSelect={(id) =>
           setValue(
@@ -697,9 +695,9 @@ function QoveryDestination() {
       />
       <ComboField
         name="destinationConfig.organizationId"
-        label="Organization"
+        label="组织"
         options={organizations.map((org) => ({ value: org.id, label: org.name }))}
-        placeholder="Select an organization..."
+        placeholder="选择组织..."
         onSelect={(id) => {
           setValue(
             "destinationConfig.organizationName",
@@ -712,9 +710,9 @@ function QoveryDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
+        label="项目"
         options={projects.map((project) => ({ value: project.id, label: project.name }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         disabled={!organizationId}
         onSelect={(id) => {
           setValue(
@@ -728,9 +726,9 @@ function QoveryDestination() {
         control={control}
         name="destinationConfig.environmentId"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Environment" optional error={error?.message}>
+          <SyncField label="环境" optional error={error?.message}>
             <Combobox
-              label="Environment"
+              label="环境"
               value={field.value || NO_QOVERY_ENVIRONMENT}
               onValueChange={(id) => {
                 const environment = environments.find((entry) => entry.id === id);
@@ -738,13 +736,13 @@ function QoveryDestination() {
                 setValue("destinationConfig.environmentName", environment?.name ?? "");
               }}
               options={[
-                { value: NO_QOVERY_ENVIRONMENT, label: "None (project level)" },
+                { value: NO_QOVERY_ENVIRONMENT, label: "无（项目级别）" },
                 ...environments.map((environment) => ({
                   value: environment.id,
                   label: environment.name
                 }))
               ]}
-              placeholder="Select an environment..."
+              placeholder="选择环境..."
               disabled={!connectionId || !projectId}
               invalid={Boolean(error)}
             />
@@ -765,8 +763,8 @@ function QoveryOptions() {
         <Switch
           ref={field.ref}
           layout="row"
-          label="Sync as environment variables"
-          description="When off, values are written as environment secrets and hidden in Qovery."
+          label="同步为环境变量"
+          description="关闭时，值将写入为环境密钥并在 Qovery 中隐藏。"
           checked={field.value === QoveryVariableType.Variable}
           onCheckedChange={(checked) =>
             field.onChange(checked ? QoveryVariableType.Variable : QoveryVariableType.Secret)

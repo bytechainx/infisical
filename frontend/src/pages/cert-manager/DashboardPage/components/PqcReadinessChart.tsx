@@ -48,16 +48,16 @@ export const PqcReadinessChart = ({ stats, getLink, onNavigate }: Props) => {
   return (
     <Card className="flex h-auto w-full min-w-[280px] shrink-0 flex-col md:w-[320px]">
       <CardHeader className="pb-0">
-        <CardTitle className="text-base font-normal">PQC Readiness</CardTitle>
+        <CardTitle className="text-base font-normal">PQC 就绪度</CardTitle>
         <CardDescription className="text-xs">
-          Post-quantum vs. classical key algorithms
+          后量子密钥算法与经典密钥算法对比
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 items-center pt-2">
         {nonZeroData.length === 0 ? (
           <Empty className="h-[200px]">
             <EmptyHeader>
-              <EmptyTitle>No data available</EmptyTitle>
+              <EmptyTitle>暂无可用数据</EmptyTitle>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -137,7 +137,7 @@ export const PqcReadinessChart = ({ stats, getLink, onNavigate }: Props) => {
                 })}
               </div>
               <div className="mt-2 flex items-center border-t border-border px-1 pt-2 text-xs">
-                <span className="flex-1 font-medium text-foreground">Total</span>
+                <span className="flex-1 font-medium text-foreground">总计</span>
                 <span className="shrink-0 text-right font-semibold text-foreground">{total}</span>
               </div>
             </div>

@@ -79,7 +79,7 @@ export const RetirementNotice = ({ orgId, projectId }: { orgId: string; projectI
       tone="warn"
       title={
         <>
-          Migrate to secret syncs{" "}
+          迁移至密钥同步{" "}
           <DocumentationLink
             href={MIGRATION_DOCS}
             subject="migrating native integrations to secret syncs"
@@ -92,12 +92,11 @@ export const RetirementNotice = ({ orgId, projectId }: { orgId: string; projectI
           size="sm"
           onClick={() => go(integrationsHref(orgId, projectId, SECRET_SYNCS_TAB))}
         >
-          Go to secret syncs
+          前往密钥同步
         </Button>
       }
     >
-      Native integrations are being retired on {NATIVE_INTEGRATION_DEPRECATION_DATE}. Existing
-      integrations keep syncing until then; secret syncs support the same services.
+      原生集成将于以下日期停用 {NATIVE_INTEGRATION_DEPRECATION_DATE}。现有集成在此之前将继续同步；密钥同步支持相同的服务。
     </Alert>
   );
 };
@@ -207,7 +206,7 @@ export const NativeIntegrationsTab = ({
       size="sm"
       media="bare"
       icon="sync"
-      title="This project has no native integrations"
+      title="此项目没有原生集成"
     />
   );
   if (error)
@@ -217,7 +216,7 @@ export const NativeIntegrationsTab = ({
         size="sm"
         media="bare"
         icon="alert-c"
-        title="Couldn't load native integrations"
+        title="无法加载原生集成"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -236,7 +235,7 @@ export const NativeIntegrationsTab = ({
   const columns: DataTableColumn<TIntegration>[] = [
     {
       id: "integration",
-      header: "Provider",
+      header: "提供商",
       primary: true,
       sortable: true,
       grow: true,
@@ -251,7 +250,7 @@ export const NativeIntegrationsTab = ({
     },
     {
       id: "source",
-      header: "Source",
+      header: "来源",
       sortable: true,
       width: 240,
       text: (integration) => `${environmentName(integration)} ${integration.secretPath}`,
@@ -260,7 +259,7 @@ export const NativeIntegrationsTab = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       sortable: true,
       width: 150,
       text: (integration) => SYNC_STATE_LABEL[syncStateOf(integration)],
@@ -268,7 +267,7 @@ export const NativeIntegrationsTab = ({
     },
     {
       id: "lastSync",
-      header: "Last sync",
+      header: "上次同步",
       sortable: true,
       width: 190,
       text: (integration) =>
@@ -282,12 +281,12 @@ export const NativeIntegrationsTab = ({
     <Stack gap="toolbar">
       <RetirementNotice orgId={orgId} projectId={projectId} />
       <FilterBar
-        label="Native integration filters"
+        label="原生集成筛选器"
         editor="batched"
         fields={[
           {
             key: "status",
-            label: "Status",
+            label: "状态",
             type: "multi-select",
             options: (["synced", "failed", "pending"] as const).map((state) => ({
               value: state,
@@ -296,7 +295,7 @@ export const NativeIntegrationsTab = ({
           },
           {
             key: "integration",
-            label: "Integration",
+            label: "集成",
             type: "multi-select",
             options: [...new Set(integrations.map((entry) => entry.integration))].map((slug) => ({
               value: slug,
@@ -305,7 +304,7 @@ export const NativeIntegrationsTab = ({
           },
           {
             key: "environment",
-            label: "Environment",
+            label: "环境",
             type: "multi-select",
             options: environments.map((environment) => ({
               value: environment.id,
@@ -321,8 +320,8 @@ export const NativeIntegrationsTab = ({
         search={
           <Input
             icon="search"
-            aria-label="Search native integrations"
-            placeholder="Search native integrations..."
+            aria-label="搜索原生集成"
+            placeholder="搜索原生集成..."
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -333,12 +332,12 @@ export const NativeIntegrationsTab = ({
         }
         actions={
           <Button variant="outline" icon="plus" onClick={() => setBlocked(true)}>
-            Add integration
+            添加集成
           </Button>
         }
       />
       <DataTable
-        label="Native integrations"
+        label="原生集成"
         rows={filtered.slice((current - 1) * pageSize, current * pageSize)}
         columns={columns}
         loading={isPending && !error}
@@ -351,7 +350,7 @@ export const NativeIntegrationsTab = ({
           setPage(1);
         }}
         rowActions={{
-          inline: [{ label: "Sync now", icon: "sync", onSelect: syncNow }],
+          inline: [{ label: "立即同步", icon: "sync", onSelect: syncNow }],
           menuLabel: "Integration options",
           renderMenu: (integration) => (
             <DropdownMenuItem
@@ -361,7 +360,7 @@ export const NativeIntegrationsTab = ({
               onSelect={() => setDeleting(integration)}
             >
               <Icon name="trash" />
-              Delete integration
+              删除集成
             </DropdownMenuItem>
           )
         }}
@@ -369,7 +368,7 @@ export const NativeIntegrationsTab = ({
         pagination={
           filtered.length > 0 ? (
             <Pagination
-              label="Native integration pages"
+              label="原生集成分页"
               variant="compact"
               page={current}
               onPageChange={setPage}

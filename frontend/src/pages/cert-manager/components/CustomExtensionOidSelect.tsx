@@ -62,10 +62,10 @@ export const CustomExtensionOidSelect = ({
   return (
     <div className={className}>
       <Combobox<TOidOption>
-        aria-label="Object identifier"
+        aria-label="对象标识符"
         placeholder={placeholder}
-        searchPlaceholder="Select or enter an OID"
-        emptyMessage="Enter an OID"
+        searchPlaceholder="选择或输入 OID"
+        emptyMessage="输入 OID"
         options={options}
         value={selected}
         onValueChange={(option) => {
@@ -91,7 +91,7 @@ export const CustomExtensionOidSelect = ({
         renderOption={(option) => (
           <div>
             <p className="font-mono text-xs">{option.oid}</p>
-            <p className="text-xs text-muted">{option.isCustom ? "Use this OID" : option.name}</p>
+            <p className="text-xs text-muted">{option.isCustom ? "使用此 OID" : option.name}</p>
           </div>
         )}
         isError={isError}

@@ -88,24 +88,24 @@ export const ProductUpgradeDialog = (props: Props | LoadingProps) => {
       title={upgradeLabel}
       description={
         requiredPlanName
-          ? `Available with the ${requiredPlanName} plan and higher.`
-          : "Review available plans for your team."
+          ? `适用于 ${requiredPlanName} 及更高版本的方案。`
+          : "查看适用于您团队的可用套餐。"
       }
       color={product.color}
       onOpenChange={onOpenChange}
       footer={footer}
     >
       <Tabs value={selectedTier} onValueChange={onTierChange} className="gap-6">
-        <TabsList className="w-full" aria-label={`${product.name} plans`}>
+        <TabsList className="w-full" aria-label={`${product.name} 方案`}>
           {plans.map((candidate) => (
             <TabsTrigger key={candidate.tier} value={candidate.tier} className="items-center">
               {candidate.name}
-              {candidate.tier === currentPlanTier && <span className="text-muted">· Current</span>}
+              {candidate.tier === currentPlanTier && <span className="text-muted">· 当前</span>}
             </TabsTrigger>
           ))}
         </TabsList>
         <TabsContent value={selectedTier} className="mt-0 outline-none focus-visible:ring-0">
-          <section aria-label="Selected plan features" className="flex flex-col gap-6">
+          <section aria-label="所选方案功能" className="flex flex-col gap-6">
             {notice}
             {features.length > 0 && (
               <ul className="grid gap-4">

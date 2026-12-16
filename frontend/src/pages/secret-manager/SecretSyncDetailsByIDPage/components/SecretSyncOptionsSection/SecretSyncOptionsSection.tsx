@@ -139,18 +139,18 @@ export const SecretSyncOptionsSection = ({ secretSync }: Props) => {
       <Separator className="mt-4" />
       <Accordion type="multiple" variant="ghost">
         <AccordionItem value="sync-options">
-          <AccordionTrigger>Sync Options</AccordionTrigger>
+          <AccordionTrigger>同步选项</AccordionTrigger>
           <AccordionContent>
             <DetailGroup>
               <Detail>
-                <DetailLabel>Initial Sync Behavior</DetailLabel>
+                <DetailLabel>初始同步行为</DetailLabel>
                 <DetailValue>
                   {initialSyncBehaviorDetails.name}
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
                         type="button"
-                        aria-label="About Initial Sync Behavior"
+                        aria-label="关于初始同步行为"
                         className="ml-1 inline-flex align-middle text-label-secondary"
                       >
                         <InfoIcon className="size-3" />
@@ -163,7 +163,7 @@ export const SecretSyncOptionsSection = ({ secretSync }: Props) => {
                 </DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Key Schema</DetailLabel>
+                <DetailLabel>键模式</DetailLabel>
                 {keySchema ? (
                   <DetailValue>{keySchema}</DetailValue>
                 ) : (
@@ -172,10 +172,10 @@ export const SecretSyncOptionsSection = ({ secretSync }: Props) => {
               </Detail>
               {AdditionalSyncOptionsComponent}
               <Detail>
-                <DetailLabel>Secret Deletion Protection</DetailLabel>
+                <DetailLabel>密钥删除保护</DetailLabel>
                 <DetailValue>
                   <Badge variant={disableSecretDeletion ? "success" : "neutral"}>
-                    {disableSecretDeletion ? "Enabled" : "Disabled"}
+                    {disableSecretDeletion ? "已启用" : "已禁用"}
                   </Badge>
                 </DetailValue>
               </Detail>

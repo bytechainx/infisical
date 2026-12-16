@@ -15,12 +15,12 @@ export const SecretsMappingTable = ({ items }: Props) => {
         <thead>
           <tr className="text-left">
             <th className="pb-2 whitespace-nowrap">
-              <FieldLabelWithTooltip>Rotated Credentials</FieldLabelWithTooltip>
+              <FieldLabelWithTooltip>已轮换凭据</FieldLabelWithTooltip>
             </th>
             <th />
             <th className="pb-2">
-              <FieldLabelWithTooltip tooltip="The name of the secret that the active credentials will be mapped to.">
-                Secret Name
+              <FieldLabelWithTooltip tooltip="活动凭证将映射到的密钥名称。">
+                密钥名称
               </FieldLabelWithTooltip>
             </th>
           </tr>

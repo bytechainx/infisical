@@ -90,7 +90,7 @@ export const CreateFolderDialog = ({
       name: nameError(name),
       description:
         description.length > DESCRIPTION_MAX
-          ? `Must be ${DESCRIPTION_MAX} characters or fewer`
+          ? `不得超过 ${DESCRIPTION_MAX} 个字符`
           : undefined
     };
     setErrors(next);
@@ -122,7 +122,7 @@ export const CreateFolderDialog = ({
       >
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Add folder</DialogTitle>
+            <DialogTitle>添加文件夹</DialogTitle>
           </DialogHeader>
           <form
             id="pam-create-folder"
@@ -132,7 +132,7 @@ export const CreateFolderDialog = ({
             }}
           >
             <Stack gap={16}>
-              <Field label="Name" error={errors.name}>
+              <Field label="名称" error={errors.name}>
                 <Input
                   autoComplete="off"
                   placeholder="backend-team"
@@ -144,10 +144,10 @@ export const CreateFolderDialog = ({
                   }}
                 />
               </Field>
-              <Field label="Description" optional error={errors.description}>
+              <Field label="描述" optional error={errors.description}>
                 <Textarea
                   rows={3}
-                  placeholder="Who needs access and what accounts will this contain?"
+                  placeholder="谁需要访问权限，以及这将包含哪些账户？"
                   value={description}
                   aria-invalid={Boolean(errors.description) || undefined}
                   onChange={(event) => {
@@ -161,10 +161,10 @@ export const CreateFolderDialog = ({
           <DialogFooter>
             <Inline gap={8} justify="end">
               <Button variant="outline" onClick={guard.requestDiscard}>
-                Cancel
+                取消
               </Button>
               <Button variant="accent" type="submit" form="pam-create-folder" loading={pending}>
-                Add folder
+                添加文件夹
               </Button>
             </Inline>
           </DialogFooter>
@@ -172,7 +172,7 @@ export const CreateFolderDialog = ({
       </Dialog>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="The folder you started will be lost."
+        description="您开始配置的文件夹将会丢失。"
       />
     </>
   );
@@ -196,13 +196,13 @@ export const DeleteFolderDialog = ({
       <AlertDialog open={Boolean(folder)} onOpenChange={onOpenChange}>
         <AlertDialogContent tone="neutral">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${folder?.name ?? ""}`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${folder?.name ?? ""}`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`This folder contains ${count} account${count === 1 ? "" : "s"}. Move or delete ${count === 1 ? "it" : "them"} before this folder can be deleted.`}
+              {`此文件夹包含 ${count} 个账户${count === 1 ? "" : "s"}。请先移动或删除 ${count === 1 ? "it" : "them"}，然后再删除此文件夹。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>关闭</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -211,9 +211,9 @@ export const DeleteFolderDialog = ({
     <ConfirmAction
       open={Boolean(folder)}
       onOpenChange={onOpenChange}
-      title={`Delete ${folder?.name ?? ""}`}
-      description="This permanently deletes the folder. This cannot be undone."
-      confirmText="delete"
+      title={`删除 ${folder?.name ?? ""}`}
+      description="这将永久删除该文件夹。此操作无法撤销。"
+      confirmText="删除"
       action="Delete folder"
       onConfirm={async () => {
         if (!folder) return false;
@@ -244,8 +244,8 @@ export const JoinFolderDialog = ({
       open={Boolean(folder)}
       onOpenChange={onOpenChange}
       tone="neutral"
-      title="Join folder as admin"
-      description={`You'll become an admin of ${folder?.name ?? ""}, with full access to its accounts and members. Any role you already hold on this folder is replaced. The folder's existing admins are notified, and this is recorded in the audit log.`}
+      title="以管理员身份加入文件夹"
+      description={`您将成为 ${folder?.name ?? ""} 的管理员，并拥有其账户和成员的完整访问权限。您在此文件夹上原有的任何角色都将被替换。该文件夹的现有管理员会收到通知，且此操作将记入审计日志。`}
       action="Join as admin"
       onConfirm={async () => {
         if (!folder) return false;
@@ -276,9 +276,9 @@ export const DeleteAccountDialog = ({
     <ConfirmAction
       open={Boolean(account)}
       onOpenChange={onOpenChange}
-      title={`Delete ${account?.name ?? ""}`}
-      description={`This permanently deletes the${account?.typeName ? ` ${account.typeName}` : ""} account. This cannot be undone.`}
-      confirmText="delete"
+      title={`删除 ${account?.name ?? ""}`}
+      description={`此操作将永久删除${account?.typeName ? ` ${account.typeName}` : ""}账户，且无法撤销。`}
+      confirmText="删除"
       action="Delete account"
       onConfirm={async () => {
         if (!account) return false;
@@ -327,7 +327,7 @@ const FolderSettings = ({
     name: nameError(draft.name),
     description:
       draft.description.length > DESCRIPTION_MAX
-        ? `Must be ${DESCRIPTION_MAX} characters or fewer`
+        ? `不得超过 ${DESCRIPTION_MAX} 个字符`
         : undefined
   };
 
@@ -367,9 +367,9 @@ const FolderSettings = ({
             save();
           }}
         >
-          <SettingsCard title="General">
+          <SettingsCard title="常规">
             <Stack gap={16}>
-              <Field label="Name" error={showErrors ? errors.name : undefined}>
+              <Field label="名称" error={showErrors ? errors.name : undefined}>
                 <Input
                   autoComplete="off"
                   value={draft.name}
@@ -377,7 +377,7 @@ const FolderSettings = ({
                   onChange={(event) => setDraft({ ...draft, name: event.target.value })}
                 />
               </Field>
-              <Field label="Description" optional error={errors.description}>
+              <Field label="描述" optional error={errors.description}>
                 <Textarea
                   rows={3}
                   value={draft.description}
@@ -502,7 +502,7 @@ export const FolderSheet = ({
     <>
       <Sheet open={Boolean(folderId)} onOpenChange={(open) => !open && guard.requestClose()}>
         <SheetContent size="xl">
-          <SheetAside mainLabel="Folder" title={folder?.name ?? "Folder"}>
+          <SheetAside mainLabel="Folder" title={folder?.name ?? "文件夹"}>
             {folder ? (
               <DataList
                 variant="props"
@@ -524,7 +524,7 @@ export const FolderSheet = ({
                 folder &&
                 activeTab && (
                   <Tabs value={activeTab} onChange={guard.requestTab}>
-                    <TabsList aria-label="Folder sections">
+                    <TabsList aria-label="文件夹分区">
                       {tabs.map(({ value, label }) => (
                         <TabsTrigger
                           key={value}
@@ -542,7 +542,7 @@ export const FolderSheet = ({
             />
           )}
           <SheetViews view={view} onViewChange={setView}>
-            <SheetView id={FOLDER_VIEW} title={folder?.name ?? "Folder"}>
+            <SheetView id={FOLDER_VIEW} title={folder?.name ?? "文件夹"}>
               <FolderSheetBody
                 folder={folder}
                 activeTab={activeTab}
@@ -554,7 +554,7 @@ export const FolderSheet = ({
             </SheetView>
             <SheetView
               id={ALERT_VIEW}
-              title={alertView.alert ? "Edit alert" : "New alert"}
+              title={alertView.alert ? "编辑告警" : "新建告警"}
               dirty={alertDirty}
               discardDescription="Your unsaved changes to this alert will be lost."
             >
@@ -572,7 +572,7 @@ export const FolderSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved folder changes will be lost."
+        description="您未保存的文件夹更改将会丢失。"
       />
     </>
   );

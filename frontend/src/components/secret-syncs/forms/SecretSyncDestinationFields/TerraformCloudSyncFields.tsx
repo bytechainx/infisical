@@ -66,7 +66,7 @@ export const TerraformCloudSyncFields = () => {
               id="secret-sync-terraform-cloud-org-label"
               htmlFor="secret-sync-terraform-cloud-org"
             >
-              Organization
+              组织
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -87,7 +87,7 @@ export const TerraformCloudSyncFields = () => {
                   setValue("destinationConfig.workspaceName", "");
                 }}
                 options={organizations}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id.toString()}
                 getOptionKeywords={(option) => [option.id.toString()]}
@@ -105,7 +105,7 @@ export const TerraformCloudSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Category
+              分类
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -115,15 +115,14 @@ export const TerraformCloudSyncFields = () => {
                     <li>
                       <p className="text-label">
                         <span className="font-medium text-foreground-soft">
-                          Environment variables configure Terraform&apos;s behavior (e.g.,
-                          credentials).
+                          环境变量用于配置 Terraform 的行为（例如凭据）。
                         </span>
                       </p>
                     </li>
                     <li>
                       <p className="text-label">
                         <span className="font-medium text-foreground-soft">
-                          Terraform variables are used as input values in your configuration.
+                          Terraform 变量用作您配置中的输入值。
                         </span>
                       </p>
                     </li>
@@ -138,7 +137,7 @@ export const TerraformCloudSyncFields = () => {
                 defaultValue={TerraformCloudSyncCategory.Environment}
               >
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select category..." />
+                  <SelectValue placeholder="选择类别..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.entries(TerraformCloudSyncCategory).map(([envKey, envValue]) => (
@@ -160,7 +159,7 @@ export const TerraformCloudSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Scope
+              范围
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -168,8 +167,7 @@ export const TerraformCloudSyncFields = () => {
                 <TooltipContent className="max-w-lg">
                   <div className="flex flex-col gap-3">
                     <p>
-                      Specify how Infisical should manage secrets from Terraform Cloud. The
-                      following options are available:
+                      指定 Infisical 应如何管理来自 Terraform Cloud 的密钥。可用选项如下：
                     </p>
                     <ul className="flex list-disc flex-col gap-3 pl-4">
                       {Object.values(TERRAFORM_CLOUD_SYNC_SCOPES).map(({ name, description }) => (
@@ -197,7 +195,7 @@ export const TerraformCloudSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(TerraformCloudSyncScope).map((scope) => (
@@ -222,7 +220,7 @@ export const TerraformCloudSyncFields = () => {
                 id="secret-sync-terraform-cloud-variable-set-id-label"
                 htmlFor="secret-sync-terraform-cloud-variable-set-id"
               >
-                Variable Set
+                变量集
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -246,7 +244,7 @@ export const TerraformCloudSyncFields = () => {
                     }
                   }}
                   options={variableSets}
-                  placeholder="Select a variable set..."
+                  placeholder="选择变量集..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}
@@ -271,7 +269,7 @@ export const TerraformCloudSyncFields = () => {
                 id="secret-sync-terraform-cloud-workspace-id-label"
                 htmlFor="secret-sync-terraform-cloud-workspace-id"
               >
-                Workspace
+                工作区
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -295,7 +293,7 @@ export const TerraformCloudSyncFields = () => {
                     }
                   }}
                   options={workspaces}
-                  placeholder="Select a workspace..."
+                  placeholder="选择工作区..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}

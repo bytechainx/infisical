@@ -33,7 +33,7 @@ const AppConnectionsTab = withPermission(
       >
         <InfoIcon />
         <AlertDescription>
-          App connections can also be created and managed independently in projects now.
+          现在也可以在项目中独立创建和管理应用连接。
         </AlertDescription>
       </DismissableAlert>
       <AppConnectionsTable />
@@ -58,17 +58,17 @@ export const IntegrationsPage = () => {
   const tabs = [
     {
       key: IntegrationsListPageTabs.AppConnections as string,
-      label: "App Connections",
+      label: "应用连接",
       component: AppConnectionsTab
     },
     {
       key: "workflow-integrations",
-      label: "Workflow Integrations",
+      label: "工作流集成",
       component: OrgWorkflowIntegrationTab
     },
     {
       key: "external-migrations",
-      label: "External Migrations",
+      label: "外部迁移",
       component: ExternalMigrationsTab
     }
   ];
@@ -87,23 +87,23 @@ export const IntegrationsPage = () => {
 
   return (
     <>
-      <PageTitle title="Integrations" />
+      <PageTitle title="集成" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <div className="flex w-full justify-center bg-page text-foreground-inverse">
         <div className="flex w-full max-w-8xl flex-col">
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            title="Integrations"
-            description="Connect Infisical to external services and manage organization-wide integrations."
+            title="集成"
+            description="将 Infisical 连接到外部服务并管理组织级集成。"
           />
           <Tabs value={activeTab} onValueChange={updateSelectedTab}>
             <TabsList
               variant={isSubOrganization ? "sub-org" : "org"}
               aria-label={
                 isSubOrganization
-                  ? "Sub-organization integrations sections"
-                  : "Organization integrations sections"
+                  ? "子组织集成部分"
+                  : "组织集成分区"
               }
             >
               {tabs.map(({ key, label }) => (

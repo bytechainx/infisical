@@ -81,28 +81,28 @@ type Filter = { types: AccessMember["type"][]; kinds: Kind[] };
 const FOLDER_ROLE_TIERS = [
   {
     value: SecretFolderRole.List,
-    label: "List",
-    description: "Secret and import names only, no values."
+    label: "列表",
+    description: "仅包含密钥和导入名称，不包含值。"
   },
   {
     value: SecretFolderRole.Read,
-    label: "Read",
-    description: "Also reads values and generates dynamic credentials."
+    label: "读取",
+    description: "同时读取值并生成动态凭据。"
   },
   {
     value: SecretFolderRole.Edit,
-    label: "Edit",
-    description: "Also adds, edits, and deletes secrets."
+    label: "编辑",
+    description: "同时添加、编辑和删除密钥。"
   },
   {
     value: SecretFolderRole.Manage,
-    label: "Manage",
-    description: "Also manages rotations, dynamic secrets, and honey tokens."
+    label: "管理",
+    description: "同时管理轮换、动态密钥和蜜罐令牌。"
   },
   {
     value: SecretFolderRole.FullAccess,
-    label: "Full access",
-    description: "Also deletes the folder and grants or revokes access to it."
+    label: "完全访问",
+    description: "同时删除该文件夹并授予或撤销对它的访问权限。"
   }
 ];
 const tierLabel = (tier: SecretFolderRole) =>
@@ -114,25 +114,25 @@ const KIND_FIELD = "access";
 const FILTER_FIELDS = [
   {
     key: TYPE_FIELD,
-    label: "Type",
+    label: "类型",
     type: "multi-select" as const,
     options: [
-      { value: "user", label: "Users" },
-      { value: "identity", label: "Machine identities" }
+      { value: "user", label: "用户" },
+      { value: "identity", label: "机器身份" }
     ]
   },
   {
     key: KIND_FIELD,
-    label: "Access",
+    label: "访问",
     type: "multi-select" as const,
     options: [
-      { value: "admin", label: "Admin" },
-      { value: "project-role", label: "Project role" },
-      { value: "folder-grant", label: "Folder grant" },
-      { value: "override", label: "Overrides project role" },
-      { value: "temporary", label: "Temporary" },
-      { value: "recursive", label: "Applies to subfolders" },
-      { value: "inherited", label: "Inherited from parent folder" }
+      { value: "admin", label: "管理员" },
+      { value: "project-role", label: "项目角色" },
+      { value: "folder-grant", label: "文件夹授权" },
+      { value: "override", label: "覆盖项目角色" },
+      { value: "temporary", label: "临时" },
+      { value: "recursive", label: "应用于子文件夹" },
+      { value: "inherited", label: "继承自父文件夹" }
     ]
   }
 ];
@@ -181,7 +181,7 @@ function TierOptions({
     >
       {tier.label}
       <span className={styles.tierCheck} data-active={activeTier === tier.value || undefined}>
-        <Icon name="check" label={activeTier === tier.value ? "Current tier" : undefined} />
+        <Icon name="check" label={activeTier === tier.value ? "当前套餐层级" : undefined} />
       </span>
     </DropdownMenuItem>
   ));
@@ -294,7 +294,7 @@ function GrantRow({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button layout="trigger" variant="accent" size="sm" disabledReason={block}>
-            Grant access
+            授予访问权限
           </Button>
         </DropdownMenuTrigger>
         <TierDropdown footerNote={footerNote} onSelectTier={onSetTier} />
@@ -317,15 +317,15 @@ function GrantValue({ access, isOverride }: { access: FolderGrant; isOverride: b
       : null;
   return (
     <AccessValue value={tierLabel(access.permission)} scope="Folder">
-      {isOverride && <Badge tone="outline">Override</Badge>}
+      {isOverride && <Badge tone="outline">覆盖</Badge>}
       {remainingTime ? (
         <Tooltip
-          content={`Access ${remainingTime.isExpired ? "expired" : "expires"} on ${formatExpiryFull(remainingTime.expiresAt)}`}
+          content={`访问 ${formatExpiryFull(remainingTime.expiresAt)} 上的 ${remainingTime.isExpired ? "expired" : "expires"}`}
         >
           <span className={styles.badgeSlot}>
             <Badge tone={remainingTime.isExpired ? "bad" : "outline"}>
               <Icon name="clock" />
-              {remainingTime.isExpired ? "Expired" : remainingTime.value}
+              {remainingTime.isExpired ? "已过期" : remainingTime.value}
             </Badge>
           </span>
         </Tooltip>
@@ -341,9 +341,9 @@ function TemporaryAccessLabel({ access }: { access: FolderGrant }) {
   const remainingTime = formatExpirationTime(access.temporaryAccessEndTime, Date.now());
   return (
     <span className={styles.menuSplit}>
-      Edit temporary access
+      编辑临时访问权限
       <span className={styles.menuMeta}>
-        {remainingTime.isExpired ? "Expired" : `${remainingTime.value} left`}
+        {remainingTime.isExpired ? "已过期" : `剩余 ${remainingTime.value}`}
       </span>
     </span>
   );
@@ -456,35 +456,34 @@ const removalCopy = (actor: Actor, folderPath: string) => {
   const noun = isOverride ? "override" : "access";
   const nextAccess = isOverride ? projectRoleOf(actor) : "No access";
   const otherwise = grantState === "temporary" && expiry && (
-    <> It would otherwise expire on {expiry}.</>
+    <> 否则它将于 {expiry}.</>
   );
   if (grantState === "expired")
     return {
-      title: "Clear expired access",
+      title: "清除已过期访问权限",
       nextAccess,
       completeVariant: "accent" as const,
-      description: <>This grant expired on {expiry}. Clearing it does not change their access.</>
+      description: <>此授权过期于 {expiry}。清除该项不会更改其访问权限。</>
     };
   const title = grantState === "temporary" ? `End temporary ${noun}` : undefined;
   if (isOverride)
     return {
-      title: title ?? "Remove access override",
+      title: title ?? "移除访问权限覆盖",
       nextAccess,
       completeVariant: "accent" as const,
       description: (
         <>
-          {name} falls back to their <span className={styles.strong}>{roleNames}</span> project role
-          in {path}, which can broaden or narrow their access.{otherwise}
+          {name} 回退到其 <span className={styles.strong}>{roleNames}</span> 项目角色位于 {path}，这可能会扩大或缩小其访问权限。{otherwise}
         </>
       )
     };
   return {
-    title: title ?? "Remove folder access",
+    title: title ?? "移除文件夹访问权限",
     nextAccess,
     completeVariant: "destructive" as const,
     description: (
       <>
-        {name} loses access to {path}. No project role grants them access to this folder.
+        {name} 失去以下访问权限： {path}。没有任何项目角色授予其访问此文件夹的权限。
         {otherwise}
       </>
     )
@@ -498,12 +497,12 @@ const grantCopy = (actor: Actor, tier: SecretFolderRole) => {
   else if (actor.roles.length)
     description = (
       <>
-        {tierLabel(tier)} overrides their{" "}
-        <span className={styles.strong}>{actor.roles.join(", ")}</span> project role in this folder.
+        {tierLabel(tier)} 覆盖其{" "}
+        <span className={styles.strong}>{actor.roles.join(", ")}</span> 在此文件夹中的项目角色。
       </>
     );
   return {
-    title: actor.access ? "Change folder access" : "Grant folder access",
+    title: actor.access ? "更改文件夹访问权限" : "授予文件夹访问权限",
     nextAccess: `${tierLabel(tier)} on this folder`,
     completeVariant: "accent" as const,
     description
@@ -619,20 +618,20 @@ function ReviewAccessDialog({
         }}
         steps={[
           {
-            title: "Review",
+            title: "审核",
             disabledReason: isUnchanged ? "Nothing to change" : undefined,
             completeVariant: copy.completeVariant,
             content: (
               <div className={styles.review}>
                 <DetailGroup>
                   <Detail>
-                    <DetailLabel>{actor.type === "user" ? "User" : "Machine identity"}</DetailLabel>
+                    <DetailLabel>{actor.type === "user" ? "用户" : "机器身份"}</DetailLabel>
                     <DetailValue>
                       {actor.type === "user" ? <ActorIdentity actor={actor} /> : actor.name}
                     </DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>Folder</DetailLabel>
+                    <DetailLabel>文件夹</DetailLabel>
                     <DetailValue>
                       <span className={styles.reviewPath}>
                         {environmentName}
@@ -641,11 +640,11 @@ function ReviewAccessDialog({
                     </DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>Current access</DetailLabel>
+                    <DetailLabel>当前访问权限</DetailLabel>
                     <DetailValue>{currentAccessOf(actor)}</DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>New access</DetailLabel>
+                    <DetailLabel>新增访问权限</DetailLabel>
                     <DetailValue>{nextAccess}</DetailValue>
                   </Detail>
                 </DetailGroup>
@@ -654,14 +653,14 @@ function ReviewAccessDialog({
                   <div className={styles.stackTight}>
                     <Switch
                       layout="row"
-                      label="Temporary access"
+                      label="临时访问"
                       checked={isTemporary}
                       onCheckedChange={setIsTemporary}
                     />
                     {isTemporary && (
                       <Field
-                        label="Duration"
-                        description="Starts when you confirm."
+                        label="时长"
+                        description="确认后开始。"
                         error={rangeError ?? temporaryError}
                       >
                         <DurationInput
@@ -681,7 +680,7 @@ function ReviewAccessDialog({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="The temporary access you set will be lost."
+        description="您设置的临时访问权限将会丢失。"
       />
     </>
   );
@@ -737,7 +736,7 @@ function FolderScopePicker({
           variant="outline"
           size="sm"
           icon="folder"
-          aria-label={`Folder: ${value}`}
+          aria-label={`文件夹：${value}`}
           className={styles.scopePath}
         >
           <MiddleTruncate mono text={value} />
@@ -745,7 +744,7 @@ function FolderScopePicker({
       </PopoverTrigger>
       <PopoverContent align="start" surface="menu" className={styles.scopeTree}>
         <FileTree
-          label="Folders"
+          label="文件夹"
           items={toFolderTree(paths)}
           size="sm"
           selectable="folders"
@@ -792,7 +791,7 @@ function NoAccessSection({
       <AccordionItem value={NO_ACCESS_SECTION}>
         <AccordionTrigger>
           <span className={styles.noAccessTrigger}>
-            No access
+            无访问权限
             <Separator className={styles.grow} />
           </span>
         </AccordionTrigger>
@@ -800,7 +799,7 @@ function NoAccessSection({
           <div className={styles.accessBody}>
             {candidates.length > 0 && (
               <section className={styles.section}>
-                <SectionLabel title="In project" count={candidates.length} />
+                <SectionLabel title="在项目中" count={candidates.length} />
                 {candidates.map((actor) => (
                   <GrantRow
                     key={memberKey(actor)}
@@ -814,7 +813,7 @@ function NoAccessSection({
             {orgCandidates.length > 0 && (
               <section className={styles.section}>
                 <SectionLabel
-                  title="In organization, not in project"
+                  title="在组织中，但不在项目中"
                   count={orgCandidates.length}
                 />
                 {orgCandidates.map((actor) => (
@@ -882,11 +881,11 @@ const rosterOf = (
 };
 
 const emptyStateOf = (rosterCount: number, manageBlock?: string) => {
-  if (manageBlock) return { title: "Access restricted", description: `${manageBlock}.` };
-  if (rosterCount === 0) return { title: "No project members" };
+  if (manageBlock) return { title: "访问受限", description: `${manageBlock}.` };
+  if (rosterCount === 0) return { title: "暂无项目成员" };
   return {
-    title: "No access on this page",
-    description: "Grant access from the No access section, or check another page."
+    title: "无权访问此页面",
+    description: "请从“无访问权限”部分授予访问权限，或查看其他页面。"
   };
 };
 
@@ -989,13 +988,13 @@ export function FolderAccessSheet({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <SheetHeader>
-            <SheetTitle>Manage permissions</SheetTitle>
+            <SheetTitle>管理权限</SheetTitle>
           </SheetHeader>
           <SheetSubheader className={styles.crumbs}>
             <Combobox
               width="sm"
               icon="layers"
-              label="Environment"
+              label="环境"
               value={environmentSlug}
               options={environments}
               onValueChange={onEnvironmentChange}
@@ -1009,7 +1008,7 @@ export function FolderAccessSheet({
           <SheetBody>
             <div className={styles.accessBody}>
               <FilterBar
-                label="Access filters"
+                label="访问筛选器"
                 editor="batched"
                 fields={FILTER_FIELDS}
                 value={filters}
@@ -1017,8 +1016,8 @@ export function FolderAccessSheet({
                 search={
                   <Input
                     icon="search"
-                    aria-label="Search users and machine identities"
-                    placeholder="Search users and machine identities..."
+                    aria-label="搜索用户和机器身份"
+                    placeholder="搜索用户和机器身份..."
                     value={search}
                     onChange={(event) => {
                       setSearch(event.target.value);
@@ -1033,7 +1032,7 @@ export function FolderAccessSheet({
                           icon="x"
                           onClick={() => setSearch("")}
                         >
-                          Clear search
+                          清除搜索
                         </Button>
                       ) : undefined
                     }
@@ -1089,7 +1088,7 @@ export function FolderAccessSheet({
             </div>
           </SheetBody>
           <SheetFooter className={styles.footerNote}>
-            <SmallText muted>Changes save automatically</SmallText>
+            <SmallText muted>更改会自动保存</SmallText>
           </SheetFooter>
         </SheetContent>
       </Sheet>

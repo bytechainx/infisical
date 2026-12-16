@@ -197,7 +197,7 @@ function StepperStep({
         type="button"
         onClick={handleClick}
         disabled={disabled}
-        aria-label={stepName ? `Go to step: ${stepName}` : `Go to step ${index + 1}`}
+        aria-label={stepName ? `前往步骤：${stepName}` : `前往第 ${index + 1} 步`}
         className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         {indicator}

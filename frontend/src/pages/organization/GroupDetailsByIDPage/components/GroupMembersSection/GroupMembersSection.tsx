@@ -57,7 +57,7 @@ export const GroupMembersSection = ({ groupId, groupSlug, isLinkedGroup = false 
       });
 
       createNotification({
-        text: `Successfully removed user ${memberData.username} from the group`,
+        text: `已成功从用户组中移除用户 ${memberData.username}`,
         type: "success"
       });
     } else {
@@ -68,7 +68,7 @@ export const GroupMembersSection = ({ groupId, groupSlug, isLinkedGroup = false 
       });
 
       createNotification({
-        text: `Successfully removed identity ${memberData.name} from the group`,
+        text: `已成功从用户组中移除身份 ${memberData.name}`,
         type: "success"
       });
     }
@@ -88,8 +88,8 @@ export const GroupMembersSection = ({ groupId, groupSlug, isLinkedGroup = false 
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Group Members</CardTitle>
-          <CardDescription>Manage members of this group</CardDescription>
+          <CardTitle>用户组成员</CardTitle>
+          <CardDescription>管理此用户组的成员</CardDescription>
           <CardAction>
             {!isLinkedGroup && (
               <OrgPermissionCan I={OrgPermissionGroupActions.Edit} a={OrgPermissionSubjects.Groups}>
@@ -106,7 +106,7 @@ export const GroupMembersSection = ({ groupId, groupSlug, isLinkedGroup = false 
                     variant="outline"
                   >
                     <PlusIcon />
-                    Add Member
+                    添加成员
                   </Button>
                 )}
               </OrgPermissionCan>
@@ -129,8 +129,8 @@ export const GroupMembersSection = ({ groupId, groupSlug, isLinkedGroup = false 
       />
       <ConfirmationAlertDialog
         isOpen={popUp.removeMemberFromGroup.isOpen}
-        title={`Are you sure you want to remove ${getMemberName(popUp?.removeMemberFromGroup?.data)} from the group?`}
-        description="This action is irreversible."
+        title={`确定要将 ${getMemberName(popUp?.removeMemberFromGroup?.data)} 从用户组中移除吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("removeMemberFromGroup", isOpen)}
         confirmKey="confirm"
         onConfirm={() => {

@@ -206,7 +206,7 @@ export const ProjectNav = () => {
             {showProductSettings && (
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" asChild closeOnMobile tooltip="Product Settings">
+                  <SidebarMenuButton size="lg" asChild closeOnMobile tooltip="产品设置">
                     <Link
                       to="/organizations/$orgId/projects/product-settings/$type"
                       params={{
@@ -215,7 +215,7 @@ export const ProjectNav = () => {
                       }}
                     >
                       <SlidersHorizontal className="size-4" />
-                      <span>Product Settings</span>
+                      <span>产品设置</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

@@ -12,11 +12,11 @@ export const TeamCitySyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{project}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Build Configuration</DetailLabel>
+        <DetailLabel>构建配置</DetailLabel>
         <DetailValue>{buildConfig}</DetailValue>
       </Detail>
     </>

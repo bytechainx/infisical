@@ -34,15 +34,15 @@ const connectionFields = [
   {
     name: "inputs.binddn",
     type: "text",
-    label: "Bind DN",
+    label: "绑定 DN",
     placeholder: "cn=admin,dc=example,dc=com",
     layout: "half"
   },
   {
     name: "inputs.bindpass",
     type: "secret",
-    label: "Bind Password",
-    placeholder: "Enter bind password",
+    label: "绑定密码",
+    placeholder: "输入绑定密码",
     layout: "half",
     autoComplete: "new-password"
   },
@@ -56,13 +56,13 @@ const connectionFields = [
 ] satisfies readonly TDynamicSecretProviderField<TLdapCreateFormValues>[];
 
 const dynamicLdifFields = [
-  { name: "inputs.creationLdif", type: "textarea", label: "Creation LDIF" },
-  { name: "inputs.revocationLdif", type: "textarea", label: "Revocation LDIF" },
-  { name: "inputs.rollbackLdif", type: "textarea", label: "Rollback LDIF", isOptional: true }
+  { name: "inputs.creationLdif", type: "textarea", label: "创建 LDIF" },
+  { name: "inputs.revocationLdif", type: "textarea", label: "吊销 LDIF" },
+  { name: "inputs.rollbackLdif", type: "textarea", label: "回滚 LDIF", isOptional: true }
 ] satisfies readonly TDynamicSecretProviderField<TLdapCreateFormValues>[];
 
 const staticLdifFields = [
-  { name: "inputs.rotationLdif", type: "textarea", label: "Rotation LDIF" }
+  { name: "inputs.rotationLdif", type: "textarea", label: "轮换 LDIF" }
 ] satisfies readonly TDynamicSecretProviderField<TLdapCreateFormValues>[];
 
 function LdapFields() {
@@ -80,13 +80,13 @@ function LdapFields() {
           control={control}
           name="inputs.credentialType"
           render={({ field, fieldState: { error } }) => (
-            <Field wide label="Credential Type" error={fieldError(error)}>
+            <Field wide label="凭据类型" error={fieldError(error)}>
               <Select
                 value={field.value}
                 invalid={Boolean(error)}
                 options={[
-                  { value: LdapCredentialType.Dynamic, label: "Dynamic" },
-                  { value: LdapCredentialType.Static, label: "Static" }
+                  { value: LdapCredentialType.Dynamic, label: "动态" },
+                  { value: LdapCredentialType.Static, label: "静态" }
                 ]}
                 onValueChange={(value) => {
                   if (!value || value === field.value) return;

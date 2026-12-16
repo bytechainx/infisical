@@ -3,30 +3,30 @@
 export const SECRETS_MANAGEMENT_ACCESS_LEVELS = [
   {
     level: "describe",
-    title: "Describe Only",
-    badge: { label: "Metadata", variant: "neutral" },
+    title: "仅描述",
+    badge: { label: "元数据", variant: "neutral" },
     requires: "secrets:describe",
     scopes: ["secrets:describe"],
     description:
-      "See projects, environments, folders, and metadata about secrets. Secret values are never readable."
+      "查看项目、环境、文件夹以及密钥的元数据。密钥值始终不可读取。"
   },
   {
     level: "read",
-    title: "Read Only",
-    badge: { label: "Read Values", variant: "info" },
+    title: "只读",
+    badge: { label: "读取值", variant: "info" },
     requires: "secrets:read",
     scopes: ["secrets:read"],
     description:
-      "Everything in Describe Only, plus the ability to read secrets, including their values."
+      "包含“仅描述”的所有权限，外加读取密钥（包括其值）的能力。"
   },
   {
     level: "full",
-    title: "Full Access",
-    badge: { label: "Read + Write", variant: "warning" },
+    title: "完全访问",
+    badge: { label: "读 + 写", variant: "warning" },
     requires: "secrets:write",
     scopes: ["secrets:describe", "secrets:read", "secrets:write"],
     description:
-      "Everything in Read Only, plus create, change and delete secrets, environments, secret imports and dynamic secrets, attach gateways to dynamic secrets, create, renew and revoke dynamic secret leases, create folders, and create projects."
+      "包含“只读”的所有权限，外加创建、修改和删除密钥、环境、密钥导入及动态密钥，为动态密钥关联网关，创建、续期和吊销动态密钥租约，创建文件夹以及创建项目的能力。"
   }
 ] as const;
 

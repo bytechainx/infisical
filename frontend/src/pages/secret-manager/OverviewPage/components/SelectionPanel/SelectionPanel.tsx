@@ -330,7 +330,7 @@ export const SelectionPanel = ({
       handlePopUpClose("bulkDeleteEntries");
       createNotification({
         type: "info",
-        text: "You don't have access to delete selected items"
+        text: "您无权删除所选项"
       });
     } else if (areAllEntriesDeleted) {
       handlePopUpClose("bulkDeleteEntries");
@@ -338,23 +338,23 @@ export const SelectionPanel = ({
       if (hasDirectDelete && hasApprovalRequest) {
         createNotification({
           type: "info",
-          text: `Some ${resourceLabel} were deleted and an approval request was generated for protected environments`
+          text: `部分 ${resourceLabel} 已被删除，并已为受保护环境生成审批请求`
         });
       } else if (hasApprovalRequest) {
         createNotification({
           type: "info",
-          text: `An approval request has been generated for the selected ${resourceLabel}`
+          text: `已为所选 ${resourceLabel} 生成审批请求`
         });
       } else {
         createNotification({
           type: "success",
-          text: `Successfully deleted selected ${resourceLabel}`
+          text: `已成功删除所选 ${resourceLabel}`
         });
       }
     } else if (areSomeEntriesDeleted) {
       createNotification({
         type: "warning",
-        text: `Deletion partially completed. The following environments could not be processed: ${failedEnvs.join(", ")}.`
+        text: `删除部分完成。以下环境无法处理：${failedEnvs.join(", ")}。`
       });
     }
   };
@@ -502,8 +502,8 @@ export const SelectionPanel = ({
     ) {
       createNotification({
         type: "error",
-        title: "Cannot copy secrets as .env",
-        text: "Some selected secret names aren’t compatible with .env format. Names must contain only letters, numbers, and underscores, and cannot start with a number. Nothing was copied."
+        title: "无法将密钥复制为 .env 格式",
+        text: "所选的部分密钥名称与 .env 格式不兼容。名称只能包含字母、数字和下划线，且不能以数字开头。未复制任何内容。"
       });
       return;
     }
@@ -558,10 +558,10 @@ export const SelectionPanel = ({
       );
       await copyToClipboard(lines.join("\n"));
       attempt.flow({ ...flow, phase: "clipboard-written", provenance: "committed" });
-      createNotification({ type: "success", text: "Selected secrets copied to clipboard" });
+      createNotification({ type: "success", text: "已将所选密钥复制到剪贴板" });
     } catch {
       attempt.flow({ ...flow, phase: "failed" });
-      createNotification({ type: "error", text: "Failed to copy selected secrets to clipboard" });
+      createNotification({ type: "error", text: "复制选中的密钥到剪贴板失败" });
     } finally {
       setIsCopying(false);
     }
@@ -592,10 +592,10 @@ export const SelectionPanel = ({
                 size="xs"
               >
                 <TagsIcon />
-                Add Tags
+                添加标签
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Access denied</TooltipContent>
+            <TooltipContent>访问被拒绝</TooltipContent>
           </Tooltip>
         )}
         {shouldShowMove && (
@@ -616,7 +616,7 @@ export const SelectionPanel = ({
                 size="xs"
               >
                 <FolderInputIcon />
-                Move
+                移动
               </Button>
             </TooltipTrigger>
             <TooltipContent>{moveDisabledReason}</TooltipContent>
@@ -627,7 +627,7 @@ export const SelectionPanel = ({
             <DropdownMenuTrigger asChild>
               <Button variant="project" size="xs" isPending={isCopying} isDisabled={isCopying}>
                 <CopyPlus />
-                Copy
+                复制
                 <ChevronDownIcon />
               </Button>
             </DropdownMenuTrigger>
@@ -652,7 +652,7 @@ export const SelectionPanel = ({
                       }}
                     >
                       <CopyPlus />
-                      Copy to New Source
+                      复制到新源
                     </DropdownMenuItem>
                   </span>
                 </TooltipTrigger>
@@ -666,7 +666,7 @@ export const SelectionPanel = ({
                       onSelect={handleCopyToClipboard}
                     >
                       <ClipboardIcon />
-                      Copy to Clipboard
+                      复制到剪贴板
                     </DropdownMenuItem>
                   </span>
                 </TooltipTrigger>
@@ -693,7 +693,7 @@ export const SelectionPanel = ({
                 size="xs"
               >
                 <TrashIcon />
-                Delete
+                删除
               </Button>
             </TooltipTrigger>
             <TooltipContent>{deleteDisabledReason}</TooltipContent>

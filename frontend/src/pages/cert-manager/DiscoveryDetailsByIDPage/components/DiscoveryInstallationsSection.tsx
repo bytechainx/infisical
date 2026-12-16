@@ -60,8 +60,8 @@ export const DiscoveryInstallationsSection = ({ discoveryId, projectId, isScanRu
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Installations</CardTitle>
-        <CardDescription>Certificate installations discovered by this job</CardDescription>
+        <CardTitle>安装</CardTitle>
+        <CardDescription>此任务发现的证书安装实例</CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         {isPending && (
@@ -72,8 +72,8 @@ export const DiscoveryInstallationsSection = ({ discoveryId, projectId, isScanRu
         {!isPending && installations.length === 0 && (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>No installations found</EmptyTitle>
-              <EmptyDescription>Run a scan to discover certificate installations</EmptyDescription>
+              <EmptyTitle>未找到安装记录</EmptyTitle>
+              <EmptyDescription>运行扫描以发现证书安装情况</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}
@@ -82,10 +82,10 @@ export const DiscoveryInstallationsSection = ({ discoveryId, projectId, isScanRu
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Certificate</TableHead>
-                  <TableHead>Gateway</TableHead>
-                  <TableHead>Last Seen</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>证书</TableHead>
+                  <TableHead>网关</TableHead>
+                  <TableHead>上次在线</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

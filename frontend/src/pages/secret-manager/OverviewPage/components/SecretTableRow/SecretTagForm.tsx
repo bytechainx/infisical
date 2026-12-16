@@ -142,7 +142,7 @@ export const SecretTagForm = ({
     } else {
       createNotification({
         type: "success",
-        text: "Successfully updated tags"
+        text: "标签更新成功"
       });
     }
     onSaved?.(data.tags.length === 0);
@@ -152,7 +152,7 @@ export const SecretTagForm = ({
   if (isBatchMode) {
     return (
       <div className="space-y-3">
-        <AnnotationPopoverHeader title="Tags" dragHandleProps={dragHandleProps} />
+        <AnnotationPopoverHeader title="标签" dragHandleProps={dragHandleProps} />
         <Controller
           name="tags"
           control={control}
@@ -169,7 +169,7 @@ export const SecretTagForm = ({
               }
               isDisabled={!canEditSecret || isBatchSavePending}
               isLoading={isTagsLoading}
-              placeholder="Select or create tags..."
+              placeholder="选择或创建标签..."
               options={projectTags?.map((tag) => ({ label: tag.slug, value: tag.id }))}
               value={field.value}
               onValueChange={field.onChange}
@@ -184,12 +184,12 @@ export const SecretTagForm = ({
         />
         {!canEditSecret && (
           <p className="text-xs text-muted">
-            You do not have permission to edit tags on this secret.
+            您无权编辑此密钥的标签。
           </p>
         )}
         <div className="flex justify-end gap-2">
           <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-            Close
+            关闭
           </Button>
           {onBatchSave && canEditSecret && (
             <Button
@@ -203,7 +203,7 @@ export const SecretTagForm = ({
                 onBatchSave();
               }}
             >
-              Save Tags
+              保存标签
             </Button>
           )}
         </div>
@@ -213,7 +213,7 @@ export const SecretTagForm = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
-      <AnnotationPopoverHeader title="Tags" dragHandleProps={dragHandleProps} />
+      <AnnotationPopoverHeader title="标签" dragHandleProps={dragHandleProps} />
       <Controller
         name="tags"
         control={control}
@@ -230,7 +230,7 @@ export const SecretTagForm = ({
             }
             isDisabled={!canEditSecret}
             isLoading={isTagsLoading}
-            placeholder="Select or create tags..."
+            placeholder="选择或创建标签..."
             options={projectTags?.map((tag) => ({ label: tag.slug, value: tag.id }))}
             value={field.value}
             onValueChange={field.onChange}
@@ -245,12 +245,12 @@ export const SecretTagForm = ({
       />
       {!canEditSecret && (
         <p className="text-xs text-muted">
-          You do not have permission to edit tags on this secret.
+          您无权编辑此密钥的标签。
         </p>
       )}
       <div className="flex justify-end gap-2">
         <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-          Close
+          关闭
         </Button>
         {canEditSecret && (
           <Button
@@ -260,7 +260,7 @@ export const SecretTagForm = ({
             isDisabled={!isDirty || isPending}
             isPending={isPending}
           >
-            Save Tags
+            保存标签
           </Button>
         )}
       </div>

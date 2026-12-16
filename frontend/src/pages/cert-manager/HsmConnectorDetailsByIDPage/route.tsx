@@ -11,7 +11,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "HSM Connectors",
+          label: "HSM 连接器",
           link: linkOptions({
             to: "/organizations/$orgId/cert-manager/settings",
             params: {
@@ -21,7 +21,7 @@ export const Route = createFileRoute(
           })
         },
         {
-          label: "HSM Connector"
+          label: "HSM 连接器"
         }
       ]
     };

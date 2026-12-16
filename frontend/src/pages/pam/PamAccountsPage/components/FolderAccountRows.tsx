@@ -64,7 +64,7 @@ export const FolderAccountRows = ({
             {isNotMember ? (
               <>
                 <span className="shrink-0 font-medium text-foreground">{folder.name}</span>
-                <Badge variant="neutral">Not a Member</Badge>
+                <Badge variant="neutral">非成员</Badge>
               </>
             ) : (
               <>

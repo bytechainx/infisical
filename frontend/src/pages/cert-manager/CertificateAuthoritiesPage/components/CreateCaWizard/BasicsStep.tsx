@@ -43,7 +43,7 @@ export const BasicsStep = ({ form }: Props) => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Name <span className="text-danger">*</span>
+              名称 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Input
@@ -54,7 +54,7 @@ export const BasicsStep = ({ form }: Props) => {
                 autoComplete="off"
                 name="certificate-authority-name"
               />
-              <FieldDescription>A unique slug used to reference this CA.</FieldDescription>
+              <FieldDescription>用于引用此 CA 的唯一标识 (Slug)。</FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
           </Field>
@@ -67,7 +67,7 @@ export const BasicsStep = ({ form }: Props) => {
         render={({ field }) => (
           <Field>
             <FieldLabel>
-              CA Type <span className="text-danger">*</span>
+              CA 类型 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Select value={field.value} onValueChange={field.onChange}>
@@ -75,14 +75,14 @@ export const BasicsStep = ({ form }: Props) => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent position="popper">
-                  <SelectItem value={InternalCaType.ROOT}>Root</SelectItem>
-                  <SelectItem value={InternalCaType.INTERMEDIATE}>Intermediate</SelectItem>
+                  <SelectItem value={InternalCaType.ROOT}>根目录</SelectItem>
+                  <SelectItem value={InternalCaType.INTERMEDIATE}>中间 CA</SelectItem>
                 </SelectContent>
               </Select>
               <FieldDescription>
                 {field.value === InternalCaType.ROOT
-                  ? "Self-signed and active immediately."
-                  : "Created pending a certificate; generate its CSR and have a parent CA sign it."}
+                  ? "自签名并立即生效。"
+                  : "已创建，正等待证书；请生成其 CSR 并由父级 CA 签发。"}
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -95,9 +95,9 @@ export const BasicsStep = ({ form }: Props) => {
         render={({ field: { value, onChange } }) => (
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel htmlFor="ca-delete-protection">Delete Protection</FieldLabel>
+              <FieldLabel htmlFor="ca-delete-protection">删除保护</FieldLabel>
               <FieldDescription>
-                Prevents this certificate authority from being deleted until turned off.
+                在关闭此选项前，防止此证书颁发机构被删除。
               </FieldDescription>
             </FieldContent>
             <Toggle

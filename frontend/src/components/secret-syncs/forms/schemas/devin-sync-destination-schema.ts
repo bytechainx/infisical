@@ -10,8 +10,8 @@ export const DevinSyncDestinationSchema = BaseSecretSyncSchema().merge(
       orgId: z
         .string()
         .trim()
-        .min(1, "Organization ID required")
-        .startsWith("org-", "Organization ID must start with 'org-'")
+        .min(1, "组织 ID 为必填项")
+        .startsWith("org-", "组织 ID 必须以 'org-' 开头")
     })
   })
 );

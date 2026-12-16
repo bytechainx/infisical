@@ -54,12 +54,12 @@ const ACCEPTED_FORMATS_LABEL = "PNG or JPEG";
 const formSchema = z.object({
   primaryColor: z
     .string()
-    .regex(hexColorRegex, "Must be a valid hex color (e.g., #FF5733)")
+    .regex(hexColorRegex, "必须是有效的十六进制颜色值（例如 #FF5733）")
     .or(z.literal(""))
     .optional(),
   secondaryColor: z
     .string()
-    .regex(hexColorRegex, "Must be a valid hex color (e.g., #FF5733)")
+    .regex(hexColorRegex, "必须是有效的十六进制颜色值（例如 #FF5733）")
     .or(z.literal(""))
     .optional()
 });
@@ -187,7 +187,7 @@ const AssetUploadCard = ({
             isDisabled={!isAllowed || isPending}
           >
             <UploadIcon />
-            Upload {title}
+            上传 {title}
           </Button>
           {previewUrl && (
             <Button
@@ -197,7 +197,7 @@ const AssetUploadCard = ({
               isDisabled={!isAllowed || isPending}
             >
               <Trash2 />
-              Delete
+              删除
             </Button>
           )}
           <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
@@ -206,15 +206,15 @@ const AssetUploadCard = ({
                 <AlertDialogMedia>
                   <Trash2 />
                 </AlertDialogMedia>
-                <AlertDialogTitle>Delete {title}?</AlertDialogTitle>
+                <AlertDialogTitle>删除 {title}?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This will remove the {title.toLowerCase()} from your shared secret pages.
+                  这将移除该 {title.toLowerCase()} 来自您的密钥共享页面。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction variant="danger" onClick={handleDelete}>
-                  Delete
+                  删除
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -227,7 +227,7 @@ const AssetUploadCard = ({
         previewUrl && (
           <img
             src={previewUrl}
-            alt={`${title} preview`}
+            alt={`${title} 预览`}
             className="aspect-square h-full w-auto rounded border border-border object-contain p-1"
           />
         )
@@ -277,7 +277,7 @@ export const SecretSharingBrandingSection = () => {
     reset(data);
 
     createNotification({
-      text: "Successfully updated branding colors",
+      text: "品牌配色更新成功",
       type: "success"
     });
   };
@@ -285,7 +285,7 @@ export const SecretSharingBrandingSection = () => {
   const handleFileUpload = async (assetType: "brand-logo" | "brand-favicon", file: File) => {
     await uploadAsset({ assetType, file });
     createNotification({
-      text: `Successfully uploaded ${assetType.replace("brand-", "")}`,
+      text: `已成功上传 ${assetType.replace("brand-", "")}`,
       type: "success"
     });
   };
@@ -293,7 +293,7 @@ export const SecretSharingBrandingSection = () => {
   const handleFileDelete = async (assetType: "brand-logo" | "brand-favicon") => {
     await deleteAsset({ assetType });
     createNotification({
-      text: `Successfully deleted ${assetType.replace("brand-", "")}`,
+      text: `已成功删除 ${assetType.replace("brand-", "")}`,
       type: "success"
     });
   };
@@ -302,27 +302,27 @@ export const SecretSharingBrandingSection = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Custom Branding
+          自定义品牌
           {!isFeatureEnabled && (
             <Badge variant="info">
               <LockIcon />
-              Enterprise
+              企业版
             </Badge>
           )}
         </CardTitle>
         <CardDescription>
-          Customize the appearance of your shared secret pages with your own branding.
+          使用您自己的品牌外观自定义共享密钥页面的样式。
         </CardDescription>
       </CardHeader>
       <CardContent>
         {!isFeatureEnabled ? (
           <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-container p-4">
             <p className="text-sm text-muted">
-              Custom branding for secret sharing pages is available on Enterprise plans.
+              密钥共享页面的自定义品牌外观仅适用于企业版方案。
             </p>
             <Button size="xs" variant="project" asChild>
               <a href="https://infisical.com/schedule-demo" target="_blank" rel="noreferrer">
-                Talk to Us
+                联系我们
               </a>
             </Button>
           </div>
@@ -333,8 +333,8 @@ export const SecretSharingBrandingSection = () => {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <AssetUploadCard
                     assetType="brand-logo"
-                    title="Logo"
-                    description={`Displayed on shared secret pages. ${ACCEPTED_FORMATS_LABEL}, max 1MB.`}
+                    title="徽标"
+                    description={`显示在共享密钥页面上。${ACCEPTED_FORMATS_LABEL}，最大 1 MB。`}
                     hasAsset={brandingConfig?.hasLogo ?? false}
                     isAllowed={isAllowed}
                     isPending={isPending}
@@ -344,7 +344,7 @@ export const SecretSharingBrandingSection = () => {
                   <AssetUploadCard
                     assetType="brand-favicon"
                     title="Favicon"
-                    description={`Displayed in browser tab. ${ACCEPTED_FORMATS_LABEL}, max 1MB.`}
+                    description={`显示在浏览器标签页中。${ACCEPTED_FORMATS_LABEL}，最大 1 MB。`}
                     hasAsset={brandingConfig?.hasFavicon ?? false}
                     isAllowed={isAllowed}
                     isPending={isPending}
@@ -365,13 +365,13 @@ export const SecretSharingBrandingSection = () => {
                       render={({ field, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel>
-                            Primary Color
+                            主色调
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <InfoIcon className="text-muted" />
                               </TooltipTrigger>
                               <TooltipContent className="max-w-xs">
-                                Background color for the page (hex format, e.g., #82cec0)
+                                页面背景颜色（十六进制格式，例如 #82cec0）
                               </TooltipContent>
                             </Tooltip>
                           </FieldLabel>
@@ -392,13 +392,13 @@ export const SecretSharingBrandingSection = () => {
                       render={({ field, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel>
-                            Secondary Color
+                            辅助色
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <InfoIcon className="text-muted" />
                               </TooltipTrigger>
                               <TooltipContent className="max-w-xs">
-                                Panel and component background color (hex format, e.g., #14211e)
+                                面板与组件背景色（十六进制格式，例如 #14211e）
                               </TooltipContent>
                             </Tooltip>
                           </FieldLabel>
@@ -421,7 +421,7 @@ export const SecretSharingBrandingSection = () => {
                       isPending={isUpdatingOrg}
                       isDisabled={!isDirty || !isAllowed}
                     >
-                      Save Colors
+                      保存颜色
                     </Button>
                   </div>
                 </form>

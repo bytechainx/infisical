@@ -75,10 +75,10 @@ export const SheetForm = ({
             loading={pending}
             disabledReason={loading ? "Wait for the settings to load" : saveDisabledReason}
           >
-            Save
+            保存
           </Button>
           <SheetClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </SheetClose>
         </SheetFooter>
       }
@@ -114,20 +114,20 @@ export const NoOrgIntegration = ({
   return (
     <Alert
       tone="info"
-      title={`No ${PLATFORM_LABELS[platform]} integrations connected`}
+      title={`尚未连接任何 ${PLATFORM_LABELS[platform]} 集成`}
       actions={
         <Button
           variant="outline"
           size="sm"
           onClick={() => go(orgHref(orgId, "/integrations?selectedTab=workflow-integrations"))}
         >
-          Go to organization integrations
+          前往组织集成
         </Button>
       }
     >
       {isSlack
-        ? "Connect a Slack workspace to your organization before configuring project notifications."
-        : "Connect a Microsoft Teams tenant to your organization before configuring project notifications."}
+        ? "配置项目通知前，请先将 Slack 工作空间连接到您的组织。"
+        : "配置项目通知前，请先将 Microsoft Teams 租户连接到您的组织。"}
     </Alert>
   );
 };

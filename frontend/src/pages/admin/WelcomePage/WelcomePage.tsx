@@ -15,7 +15,7 @@ export const WelcomePage = ({ organizationId }: Props) => {
 
   return (
     <AuthPageLayout variant="focused" contentClassName="max-w-xl">
-      <PageTitle title="Instance Ready" />
+      <PageTitle title="实例就绪" />
       <link rel="icon" href="/infisical.ico" />
       <AuthPagePanel>
         <CardHeader className="gap-0">
@@ -24,10 +24,10 @@ export const WelcomePage = ({ organizationId }: Props) => {
             <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 size-2 bg-project" />
           </div>
           <CardTitle className="font-alliance text-3xl leading-tight font-normal">
-            Your instance is ready.
+            您的实例已就绪。
           </CardTitle>
           <CardDescription className="mt-2 max-w-lg font-sans text-base leading-relaxed">
-            Choose where you want to go next:
+            选择您下一步想要前往的位置：
           </CardDescription>
         </CardHeader>
 
@@ -47,11 +47,11 @@ export const WelcomePage = ({ organizationId }: Props) => {
                 <span className="flex items-start gap-2">
                   <Building2 className="size-5 text-foreground" />
                   <span className="font-sans text-base font-medium text-foreground">
-                    Go to dashboard
+                    前往仪表板
                   </span>
                 </span>
                 <span className="block text-sm leading-relaxed text-foreground/70">
-                  Create projects, manage secrets, and invite your team.
+                  创建项目、管理密钥并邀请您的团队。
                 </span>
               </span>
               <ArrowRight className="size-4 text-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
@@ -66,11 +66,11 @@ export const WelcomePage = ({ organizationId }: Props) => {
                 <span className="flex items-start gap-2">
                   <ServerCog className="size-5 text-foreground" />
                   <span className="font-sans text-base font-medium text-foreground">
-                    Access server console
+                    访问服务器控制台
                   </span>
                 </span>
                 <span className="block text-sm leading-relaxed text-label">
-                  Make fine-grained adjustments to the instance configuration.
+                  对实例配置进行精细调整。
                 </span>
               </span>
               <ArrowRight className="size-4 text-label transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
@@ -78,7 +78,7 @@ export const WelcomePage = ({ organizationId }: Props) => {
           </div>
 
           <p className="border-t border-border pt-6 text-xs leading-relaxed text-label">
-            You can always access the Server Console later from the app navigation header.
+            您可以随时从应用导航栏访问服务器控制台。
           </p>
         </CardContent>
       </AuthPagePanel>

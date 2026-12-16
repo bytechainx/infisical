@@ -51,16 +51,16 @@ const addDomainFormSchema = z.object({
     .string()
     .trim()
     .toLowerCase()
-    .min(1, "Domain is required")
+    .min(1, "域名为必填项")
     .refine((val) => val.includes(".") && !val.startsWith(".") && !val.endsWith("."), {
-      message: "Please provide a valid domain name (e.g., company.com)"
+      message: "请提供有效的域名（例如 company.com）"
     })
 });
 
 const STATUS_BADGE: Record<TEmailDomain["status"], { label: string; tone: BadgeTone }> = {
-  pending: { label: "Pending", tone: "info" },
-  verified: { label: "Verified", tone: "ok" },
-  expired: { label: "Expired", tone: "bad" }
+  pending: { label: "待处理", tone: "info" },
+  verified: { label: "已验证", tone: "ok" },
+  expired: { label: "已过期", tone: "bad" }
 };
 
 const formatDate = (value: string) => format(new Date(value), "MMM d, yyyy");
@@ -75,7 +75,7 @@ const VerifyEmailDomainDialog = ({
   const verifyDomain = useV4Adapter("sso").useVerifyEmailDomain();
   const [pending, setPending] = useState(false);
   const record = emailDomain?.verificationRecord;
-  const copied = () => toast({ tone: "neutral", title: "Copied to clipboard" });
+  const copied = () => toast({ tone: "neutral", title: "已复制到剪贴板" });
 
   const handleVerify = async () => {
     if (!emailDomain) return;
@@ -95,24 +95,24 @@ const VerifyEmailDomainDialog = ({
     <Dialog open={Boolean(emailDomain)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Verify email domain</DialogTitle>
+          <DialogTitle>验证邮箱域名</DialogTitle>
           <DialogDescription>
-            Add the following DNS TXT record to verify ownership of {emailDomain?.domain ?? ""}.
+            添加以下 DNS TXT 记录以验证所有权： {emailDomain?.domain ?? ""}.
           </DialogDescription>
         </DialogHeader>
         <Stack gap={16}>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Record type</DetailLabel>
+              <DetailLabel>记录类型</DetailLabel>
               <DetailValue>
                 <Badge mono>{record?.type ?? "TXT"}</Badge>
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Record name</DetailLabel>
+              <DetailLabel>记录名称</DetailLabel>
               <DetailValue>
                 <Snippet
-                  label="Record name"
+                  label="记录名称"
                   copyLabel="Copy record name"
                   value={record?.name ?? ""}
                   onCopy={copied}
@@ -120,10 +120,10 @@ const VerifyEmailDomainDialog = ({
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Record value</DetailLabel>
+              <DetailLabel>记录值</DetailLabel>
               <DetailValue>
                 <Snippet
-                  label="Record value"
+                  label="记录值"
                   copyLabel="Copy record value"
                   value={record?.value ?? ""}
                   onCopy={copied}
@@ -132,19 +132,18 @@ const VerifyEmailDomainDialog = ({
             </Detail>
           </DetailGroup>
           <Alert tone="warn">
-            <AlertTitle>DNS changes can take up to 48 hours to propagate</AlertTitle>
+            <AlertTitle>DNS 更改最多可能需要 48 小时才能生效</AlertTitle>
             <AlertDescription>
-              Most updates propagate within minutes. The verification code expires 7 days after
-              creation.
+              大多数更新会在几分钟内生效。验证码将在创建 7 天后过期。
             </AlertDescription>
           </Alert>
         </Stack>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Close</Button>
+            <Button variant="outline">关闭</Button>
           </DialogClose>
           <Button loading={pending} onClick={handleVerify}>
-            Verify domain
+            验证域名
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -182,8 +181,8 @@ export const AddEmailDomainDialog = ({
       >
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Add email domain</DialogTitle>
-            <DialogDescription>Add a domain to verify ownership via DNS.</DialogDescription>
+            <DialogTitle>添加邮箱域名</DialogTitle>
+            <DialogDescription>添加域名以通过 DNS 验证所有权。</DialogDescription>
           </DialogHeader>
           <form
             id={formId}
@@ -211,7 +210,7 @@ export const AddEmailDomainDialog = ({
               }
             }}
           >
-            <Field label="Domain" error={error}>
+            <Field label="域名" error={error}>
               <Input
                 mono
                 autoComplete="off"
@@ -224,10 +223,10 @@ export const AddEmailDomainDialog = ({
           </form>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </DialogClose>
             <Button type="submit" form={formId} loading={pending}>
-              Add domain
+              添加域名
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -266,7 +265,7 @@ const EmailDomainsTable = ({
   const columns: DataTableColumn<TEmailDomain>[] = [
     {
       id: "domain",
-      header: "Domain",
+      header: "域名",
       primary: true,
       grow: true,
       mono: true,
@@ -275,7 +274,7 @@ const EmailDomainsTable = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 210,
       render: (row) => {
         const badge = STATUS_BADGE[row.status] ?? STATUS_BADGE.pending;
@@ -284,7 +283,7 @@ const EmailDomainsTable = ({
             <Badge tone={badge.tone}>{badge.label}</Badge>
             {row.status === "pending" && canVerify && (
               <Button variant="link" size="xs" underline="hover" onClick={() => onVerify(row)}>
-                Verify domain
+                验证域名
               </Button>
             )}
           </Inline>
@@ -293,13 +292,13 @@ const EmailDomainsTable = ({
     },
     {
       id: "verifiedAt",
-      header: "Verified at",
+      header: "验证时间",
       width: 130,
       render: (row) => (row.verifiedAt ? formatDate(row.verifiedAt) : "None")
     },
     {
       id: "expiresAt",
-      header: "Expires at",
+      header: "到期时间",
       width: 130,
       render: (row) => (row.status === "pending" ? formatDate(row.codeExpiresAt) : "None")
     }
@@ -323,7 +322,7 @@ const EmailDomainsTable = ({
     <>
       {isPending || rows.length > 0 ? (
         <DataTable
-          label="Email domains"
+          label="邮箱域名"
           rows={rows}
           columns={columns}
           loading={isPending}
@@ -339,7 +338,7 @@ const EmailDomainsTable = ({
                     onSelect={() => onVerify(row)}
                   >
                     <Icon name="shield-check" />
-                    Verify
+                    验证
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem
@@ -348,7 +347,7 @@ const EmailDomainsTable = ({
                   onSelect={() => setRemoving(row)}
                 >
                   <Icon name="trash" />
-                  Delete
+                  删除
                 </DropdownMenuItem>
               </>
             )
@@ -358,21 +357,20 @@ const EmailDomainsTable = ({
         <EmptyState
           size="sm"
           icon={emailDomains.length ? "search" : "globe"}
-          title="No email domains found"
-          description="Add an email domain to set up your IdP."
+          title="未找到邮箱域名"
+          description="添加电子邮件域名以设置您的 IdP。"
         />
       )}
       <AlertDialog open={Boolean(removing)} onOpenChange={(open) => !open && setRemoving(null)}>
         <AlertDialogContent tone="danger" pending={removePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove domain &quot;{removing?.domain}&quot;?</AlertDialogTitle>
+            <AlertDialogTitle>移除域名 "{removing?.domain}&quot;?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will remove the domain from your organization. Any SSO login associated with this
-              domain will no longer work.
+              这将从您的组织中移除该域名。与此域名关联的任何 SSO 登录都将失效。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -380,7 +378,7 @@ const EmailDomainsTable = ({
                 handleRemove();
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -413,8 +411,8 @@ export const EmailDomainsSection = () => {
         <EmptyState
           size="sm"
           icon="lock"
-          title="Your current plan does not include email domain verification."
-          description="Upgrade your plan to verify email domains for SSO and identity provider enforcement."
+          title="您当前的套餐不包含邮箱域名验证功能。"
+          description="升级您的方案以验证用于 SSO 和身份提供商强制执行的邮箱域名。"
         />
       );
     }
@@ -433,7 +431,7 @@ export const EmailDomainsSection = () => {
     <>
       <Card
         variant="framed"
-        title="Email domains"
+        title="邮箱域名"
         badges={
           <DocumentationLink
             href="https://infisical.com/docs/documentation/platform/email-domain"
@@ -443,7 +441,7 @@ export const EmailDomainsSection = () => {
         action={
           <Inline gap={8} wrap={false}>
             {hasEmailDomainVerification && canRead && (
-              <ListToolbar search={search} onSearch={setSearch} placeholder="Search domains" />
+              <ListToolbar search={search} onSearch={setSearch} placeholder="搜索域名" />
             )}
             {hasEmailDomainVerification && (
               <Button
@@ -452,7 +450,7 @@ export const EmailDomainsSection = () => {
                 disabledReason={canCreate ? undefined : RESTRICTED}
                 onClick={() => setAdding(true)}
               >
-                Add domain
+                添加域名
               </Button>
             )}
           </Inline>

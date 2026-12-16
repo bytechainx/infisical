@@ -96,15 +96,15 @@ export const DigitalOceanAppPlatformConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up DigitalOcean App Platform Integration" />
+      <PageTitle title="配置 DigitalOcean App Platform 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Digital Ocean App Platform Integration</CardTitle>
+          <CardTitle>Digital Ocean App Platform 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-4" data-invalid={false}>
             <FieldLabel htmlFor="digitaloceanappplatform-project-environment">
-              Project Environment
+              项目环境
             </FieldLabel>
             <Select
               value={selectedSourceEnvironment}
@@ -126,17 +126,17 @@ export const DigitalOceanAppPlatformConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="digitaloceanappplatform-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="digitaloceanappplatform-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="digitaloceanappplatform-secrets-path"
             />
           </Field>
           <Field className="mt-4" data-invalid={false}>
             <FieldLabel htmlFor="digitaloceanappplatform-digital-ocean-app-platform-service">
-              Digital Ocean App Platform Service
+              Digital Ocean App Platform 服务
             </FieldLabel>
             <Select
               value={targetApp}
@@ -161,7 +161,7 @@ export const DigitalOceanAppPlatformConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No services found
+                    未找到服务
                   </SelectItem>
                 )}
               </SelectContent>
@@ -175,14 +175,14 @@ export const DigitalOceanAppPlatformConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="outline"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up DigitalOcean App Platform Integration" />
+      <PageTitle title="配置 DigitalOcean App Platform 集成" />
       <div />
     </>
   );

@@ -85,13 +85,13 @@ export const AdminSignUpForm = ({
         <div className="grid grid-cols-2 gap-4">
           <Field data-invalid={showDangerState && Boolean(errors.firstName)}>
             <FieldLabel className="sr-only" htmlFor="admin-signup-first-name">
-              First Name
+              名
             </FieldLabel>
             <Input
               variant="outlined"
               {...register("firstName")}
               id="admin-signup-first-name"
-              placeholder="First Name"
+              placeholder="名"
               autoComplete="given-name"
               isError={showDangerState && Boolean(errors.firstName)}
             />
@@ -101,13 +101,13 @@ export const AdminSignUpForm = ({
           </Field>
           <Field data-invalid={showDangerState && Boolean(errors.lastName)}>
             <FieldLabel className="sr-only" htmlFor="admin-signup-last-name">
-              Last Name
+              姓
             </FieldLabel>
             <Input
               variant="outlined"
               {...register("lastName")}
               id="admin-signup-last-name"
-              placeholder="Last Name"
+              placeholder="姓"
               autoComplete="family-name"
               isError={showDangerState && Boolean(errors.lastName)}
             />
@@ -118,14 +118,14 @@ export const AdminSignUpForm = ({
         </div>
         <Field data-invalid={showDangerState && Boolean(errors.email)}>
           <FieldLabel className="sr-only" htmlFor="admin-signup-email">
-            Email
+            邮箱
           </FieldLabel>
           <Input
             variant="outlined"
             {...register("email")}
             id="admin-signup-email"
             type="email"
-            placeholder="Email"
+            placeholder="邮箱"
             autoComplete="email"
             isError={showDangerState && Boolean(errors.email)}
           />
@@ -148,7 +148,7 @@ export const AdminSignUpForm = ({
           contentClassName={isPasswordValidated ? "overflow-visible" : undefined}
         >
           <Field data-invalid={showDangerState && Boolean(errors.confirmPassword)}>
-            <FieldLabel htmlFor="admin-signup-confirm-password">Confirm Password</FieldLabel>
+            <FieldLabel htmlFor="admin-signup-confirm-password">确认密码</FieldLabel>
             <InputGroup variant="outlined">
               <InputGroupInput
                 {...register("confirmPassword")}
@@ -163,8 +163,8 @@ export const AdminSignUpForm = ({
                   onClick={() => setShowConfirmPassword((current) => !current)}
                   aria-label={
                     showConfirmPassword
-                      ? "Hide password confirmation"
-                      : "Show password confirmation"
+                      ? "隐藏密码确认"
+                      : "显示确认密码"
                   }
                 >
                   {showConfirmPassword ? <EyeOff /> : <Eye />}
@@ -179,7 +179,7 @@ export const AdminSignUpForm = ({
                   <X className="mt-0.5 size-3.5 shrink-0 text-danger" />
                 )}
                 <span className={doPasswordsMatch ? "text-muted" : "text-danger"}>
-                  {doPasswordsMatch ? "Passwords match" : "Passwords do not match"}
+                  {doPasswordsMatch ? "密码匹配" : "密码不匹配"}
                 </span>
               </div>
             </AnimatedCollapse>
@@ -191,14 +191,14 @@ export const AdminSignUpForm = ({
         {config.isInstanceSetupTokenRequired && (
           <Field data-invalid={showSetupTokenError}>
             <FieldLabel className="sr-only" htmlFor="admin-signup-setup-token">
-              Setup token
+              配置令牌
             </FieldLabel>
             <Input
               variant="outlined"
               {...register("setupToken")}
               id="admin-signup-setup-token"
               type="password"
-              placeholder="Setup token"
+              placeholder="配置令牌"
               autoComplete="off"
               isError={showSetupTokenError}
             />
@@ -214,7 +214,7 @@ export const AdminSignUpForm = ({
         isPending={isSubmitting}
         isDisabled={!canSubmit}
       >
-        Continue
+        继续
       </Button>
     </form>
   );

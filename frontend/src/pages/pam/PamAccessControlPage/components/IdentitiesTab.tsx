@@ -103,14 +103,14 @@ export const IdentitiesTab = () => {
       return (
         <Badge variant="sub-org">
           <SubOrgIcon />
-          Sub-Organization
+          子组织
         </Badge>
       );
     }
     return (
       <Badge variant="org">
         <OrgIcon />
-        Organization
+        组织
       </Badge>
     );
   };
@@ -126,13 +126,13 @@ export const IdentitiesTab = () => {
         projectId: currentProject.id
       });
       queryClient.invalidateQueries({ queryKey: pamKeys.productIdentities() });
-      createNotification({ text: "Identity deleted", type: "success" });
+      createNotification({ text: "身份已删除", type: "success" });
     } else {
       await removeIdentity.mutateAsync({
         identityId: identityToRemove.identityId,
         projectId: currentProject.id
       });
-      createNotification({ text: "Identity removed", type: "success" });
+      createNotification({ text: "身份已移除", type: "success" });
     }
 
     setIdentityToRemove(null);
@@ -149,7 +149,7 @@ export const IdentitiesTab = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search identities..."
+              placeholder="搜索身份..."
             />
           </InputGroup>
           <ProjectPermissionCan
@@ -163,7 +163,7 @@ export const IdentitiesTab = () => {
                 onClick={() => setIsAddIdentityOpen(true)}
               >
                 <Plus className="mr-1 size-4" />
-                Add Identity
+                添加身份
               </Button>
             )}
           </ProjectPermissionCan>
@@ -174,12 +174,12 @@ export const IdentitiesTab = () => {
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  {search ? "No identities match your search" : "No identities found"}
+                  {search ? "没有匹配搜索条件的身份" : "未找到身份"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {search
-                    ? "Try a different search term."
-                    : "Add machine identities to manage access."}
+                    ? "试试其他搜索词。"
+                    : "添加机器身份以管理访问权限。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -188,10 +188,10 @@ export const IdentitiesTab = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Identity</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Managed by</TableHead>
-                <TableHead>Added</TableHead>
+                <TableHead>身份</TableHead>
+                <TableHead>角色</TableHead>
+                <TableHead>管理者</TableHead>
+                <TableHead>已添加</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -249,7 +249,7 @@ export const IdentitiesTab = () => {
                         <IconButton
                           variant="ghost"
                           size="xs"
-                          aria-label="Identity actions"
+                          aria-label="身份操作"
                           className="text-muted"
                         >
                           <MoreHorizontalIcon className="size-4" />
@@ -266,7 +266,7 @@ export const IdentitiesTab = () => {
                               onClick={() => setSelectedIdentity(member)}
                             >
                               <PencilIcon />
-                              Edit
+                              编辑
                             </DropdownMenuItem>
                           )}
                         </ProjectPermissionCan>
@@ -282,7 +282,7 @@ export const IdentitiesTab = () => {
                               onClick={() => setIdentityToRemove(member)}
                             >
                               <Trash2Icon />
-                              {isPamManaged(member) ? "Delete" : "Remove"}
+                              {isPamManaged(member) ? "删除" : "移除"}
                             </DropdownMenuItem>
                           )}
                         </ProjectPermissionCan>
@@ -317,23 +317,21 @@ export const IdentitiesTab = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {isRemovingManagedIdentity ? "Delete Identity" : "Remove Identity From PAM"}
+              {isRemovingManagedIdentity ? "删除身份" : "从 PAM 中移除身份"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {isRemovingManagedIdentity ? (
                 <>
-                  Permanently delete{" "}
-                  <span className="font-medium text-foreground">{identityToRemove?.name}</span>.
-                  This identity is managed by PAM and cannot be recovered.
+                  永久删除{" "}
+                  <span className="font-medium text-foreground">{identityToRemove?.name}</span>。此身份由 PAM 托管，无法恢复。
                 </>
               ) : (
                 <>
-                  Remove{" "}
+                  移除{" "}
                   <span className="font-medium text-foreground">
-                    {identityToRemove?.name ?? "this identity"}
+                    {identityToRemove?.name ?? "此身份"}
                   </span>{" "}
-                  from PAM. The identity loses its PAM access but remains available in your
-                  organization.
+                  从 PAM 中移除。该身份将失去其 PAM 访问权限，但仍保留在您的组织中。
                 </>
               )}
             </AlertDialogDescription>
@@ -342,7 +340,7 @@ export const IdentitiesTab = () => {
             onConfirm={() => handleDeleteIdentity().catch(() => undefined)}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -350,7 +348,7 @@ export const IdentitiesTab = () => {
                 handleDeleteIdentity().catch(() => undefined);
               }}
             >
-              {isRemovingManagedIdentity ? "Delete Identity" : "Remove From PAM"}
+              {isRemovingManagedIdentity ? "删除身份" : "从 PAM 中移除"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

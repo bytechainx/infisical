@@ -111,7 +111,7 @@ const plan = (overrides: Partial<SubscriptionPlan>) =>
 
 const identities: BillingEntitlementDim = {
   key: "secret_identities",
-  label: "Secret identities",
+  label: "密钥身份",
   noun: "identity",
   unit: "identity",
   metered: false,
@@ -131,7 +131,7 @@ const identities: BillingEntitlementDim = {
 const certDims: BillingEntitlementDim[] = [
   {
     key: "internal_cas",
-    label: "Internal CAs",
+    label: "内部 CA",
     noun: "CA",
     unit: "CA",
     metered: false,
@@ -144,7 +144,7 @@ const certDims: BillingEntitlementDim[] = [
   },
   {
     key: "active_certs",
-    label: "Active certificates",
+    label: "有效证书",
     noun: "certificate",
     unit: "certificate",
     metered: false,
@@ -157,7 +157,7 @@ const certDims: BillingEntitlementDim[] = [
   },
   {
     key: "wildcard_certs",
-    label: "Wildcard certificates",
+    label: "通配符证书",
     noun: "certificate",
     unit: "certificate",
     metered: false,
@@ -202,7 +202,7 @@ const catalog: BillingCatalogProduct[] = [
         dims: [
           {
             key: "secret_identities",
-            label: "Secret identities",
+            label: "密钥身份",
             noun: "identity",
             monthly: 24,
             annual: 216,
@@ -216,7 +216,7 @@ const catalog: BillingCatalogProduct[] = [
         dims: [
           {
             key: "secret_identities",
-            label: "Secret identities",
+            label: "密钥身份",
             noun: "identity",
             monthly: 36,
             annual: 324,
@@ -227,13 +227,13 @@ const catalog: BillingCatalogProduct[] = [
       productPlan("enterprise", "Enterprise", 3)
     ],
     compare: [
-      { label: "Environments", cells: { pro: 3, advanced: 10, enterprise: "Unlimited" } },
+      { label: "环境", cells: { pro: 3, advanced: 10, enterprise: "Unlimited" } },
       {
-        label: "Audit log retention",
+        label: "审计日志保留",
         cells: { pro: "30 days", advanced: "90 days", enterprise: "365 days" }
       },
-      { label: "Dynamic secrets", cells: { pro: false, advanced: true, enterprise: true } },
-      { label: "Secret rotation", cells: { pro: false, advanced: true, enterprise: true } },
+      { label: "动态密钥", cells: { pro: false, advanced: true, enterprise: true } },
+      { label: "密钥轮换", cells: { pro: false, advanced: true, enterprise: true } },
       { label: "SCIM", cells: { pro: false, advanced: false, enterprise: true } }
     ]
   },
@@ -249,10 +249,10 @@ const catalog: BillingCatalogProduct[] = [
       productPlan("enterprise", "Enterprise", 2)
     ],
     compare: [
-      { label: "Internal CAs", cells: { pro: 5, enterprise: "Unlimited" } },
-      { label: "ACME enrollment", cells: { pro: true, enterprise: true } },
-      { label: "Certificate alerts", cells: { pro: true, enterprise: true } },
-      { label: "External CA integrations", cells: { pro: false, enterprise: true } }
+      { label: "内部 CA", cells: { pro: 5, enterprise: "Unlimited" } },
+      { label: "ACME 注册", cells: { pro: true, enterprise: true } },
+      { label: "证书告警", cells: { pro: true, enterprise: true } },
+      { label: "外部 CA 集成", cells: { pro: false, enterprise: true } }
     ]
   },
   {
@@ -269,7 +269,7 @@ const catalog: BillingCatalogProduct[] = [
         dims: [
           {
             key: "pam_identities",
-            label: "PAM identities",
+            label: "PAM 身份",
             noun: "identity",
             monthly: 30,
             annual: 288,
@@ -292,7 +292,7 @@ const catalog: BillingCatalogProduct[] = [
         dims: [
           {
             key: "agent_vault_brokered_requests",
-            label: "Brokered requests",
+            label: "代理请求",
             noun: "1,000 requests",
             monthly: 2,
             annual: 0,

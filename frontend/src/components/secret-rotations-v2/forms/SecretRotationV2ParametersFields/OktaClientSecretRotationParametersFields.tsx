@@ -26,7 +26,7 @@ export const OktaClientSecretRotationParametersFields = () => {
       render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip htmlFor="okta-application">
-            OpenID Connect Application
+            OpenID Connect 应用
           </FieldLabelWithTooltip>
           <Combobox
             id="okta-application"
@@ -40,7 +40,7 @@ export const OktaClientSecretRotationParametersFields = () => {
             }}
             isClearable={false}
             options={apps}
-            placeholder="Select an application..."
+            placeholder="选择一个应用..."
             getOptionLabel={(option) => option.label}
             getOptionValue={(option) => option.id}
             getOptionKeywords={(option) => [option.id]}

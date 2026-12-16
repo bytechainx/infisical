@@ -28,7 +28,7 @@ export const RunLog = ({ label, log, startAtEnd }: Props) => {
           onClick={jumpToLatest}
         >
           <ArrowDownIcon />
-          Jump to latest
+          跳转到最新
         </Button>
       )}
     </div>

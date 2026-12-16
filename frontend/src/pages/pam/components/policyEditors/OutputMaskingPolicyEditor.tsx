@@ -42,22 +42,22 @@ import { PolicyEditorProps } from "./types";
 const PRESETS: { key: PamOutputMaskingPreset; label: string; example: string }[] = [
   {
     key: PamOutputMaskingPreset.AccountCredentials,
-    label: "Account Credentials",
+    label: "账户凭据",
     example: "password, keys, tokens"
   },
-  { key: PamOutputMaskingPreset.Email, label: "Email Addresses", example: "jane@acme.com" },
-  { key: PamOutputMaskingPreset.PhoneNumber, label: "Phone Numbers", example: "(555) 123-4567" },
-  { key: PamOutputMaskingPreset.Ssn, label: "Social Security Numbers", example: "123-45-6789" },
+  { key: PamOutputMaskingPreset.Email, label: "邮箱地址", example: "jane@acme.com" },
+  { key: PamOutputMaskingPreset.PhoneNumber, label: "电话号码", example: "(555) 123-4567" },
+  { key: PamOutputMaskingPreset.Ssn, label: "社会安全号码", example: "123-45-6789" },
   {
     key: PamOutputMaskingPreset.CreditCard,
-    label: "Credit Card Numbers",
+    label: "信用卡号",
     example: "4111 1111 1111 1111"
   },
-  { key: PamOutputMaskingPreset.IpAddress, label: "IPv4 Addresses", example: "192.168.1.10" },
+  { key: PamOutputMaskingPreset.IpAddress, label: "IPv4 地址", example: "192.168.1.10" },
   { key: PamOutputMaskingPreset.Jwt, label: "JSON Web Tokens", example: "eyJhbGciOiJIUzI1NiJ9…" },
   {
     key: PamOutputMaskingPreset.ConnectionString,
-    label: "Connection String Passwords",
+    label: "连接字符串密码",
     example: "passwords in URLs"
   }
 ];
@@ -124,12 +124,12 @@ export const OutputMaskingPolicyEditor = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">
-              <SelectItem value={COLUMNS_OFF}>Off</SelectItem>
+              <SelectItem value={COLUMNS_OFF}>关闭</SelectItem>
               <SelectItem value={PamColumnMaskingMode.ShowOnlyListed}>
-                Show only listed {nounPlural} (recommended)
+                仅显示已列出项 {nounPlural} （推荐）
               </SelectItem>
               <SelectItem value={PamColumnMaskingMode.MaskListed}>
-                Mask listed {nounPlural} (best effort)
+                掩码已列出的项 {nounPlural} （尽力而为）
               </SelectItem>
             </SelectContent>
           </Select>
@@ -137,7 +137,7 @@ export const OutputMaskingPolicyEditor = ({
             <>
               <TagsInput
                 id="output-masking-columns-rules"
-                aria-label={`${nounTitle} to ${columns.mode === PamColumnMaskingMode.MaskListed ? "mask" : "show"}`}
+                aria-label={`${nounTitle} 至 ${columns.mode === PamColumnMaskingMode.MaskListed ? "mask" : "show"}`}
                 value={columns.rules}
                 onValueChange={(rules) =>
                   update({ presets, patterns, columns: { ...columns, rules } })
@@ -154,8 +154,8 @@ export const OutputMaskingPolicyEditor = ({
                 <FieldError>{ruleValidationError}</FieldError>
               ) : (
                 <FieldDescription>
-                  One {shape.format} per entry. Use * as a wildcard inside a name, such as{" "}
-                  {shape.wildcardExample}. Matching ignores case.
+                  单个 {shape.format} 每条记录。在名称中使用 * 作为通配符，例如{" "}
+                  {shape.wildcardExample}。匹配时忽略大小写。
                 </FieldDescription>
               )}
               <FieldDescription>
@@ -168,7 +168,7 @@ export const OutputMaskingPolicyEditor = ({
         </Field>
       )}
       <Field>
-        <FieldLabel htmlFor="output-masking-presets">Presets</FieldLabel>
+        <FieldLabel htmlFor="output-masking-presets">预设</FieldLabel>
         <Combobox
           id="output-masking-presets"
           multiple
@@ -185,13 +185,13 @@ export const OutputMaskingPolicyEditor = ({
               <span className="shrink-0 font-mono text-xs text-muted">{option.example}</span>
             </div>
           )}
-          placeholder="Select presets..."
+          placeholder="选择预设..."
           searchAriaLabel="Search presets"
           clearAriaLabel="Clear all presets"
         />
       </Field>
       <Field>
-        <FieldLabel htmlFor="output-masking-patterns">Custom Patterns</FieldLabel>
+        <FieldLabel htmlFor="output-masking-patterns">自定义模式</FieldLabel>
         <TextArea
           id="output-masking-patterns"
           rows={3}
@@ -200,32 +200,32 @@ export const OutputMaskingPolicyEditor = ({
           onChange={(e) => update({ presets, columns, patterns: e.target.value })}
         />
         <FieldDescription>
-          One regex per line, masked in addition to the presets above.
+          每行一个正则表达式，除上述预设外还将对匹配内容进行脱敏。
         </FieldDescription>
       </Field>
       <AlertDialog open={isModeSwitchOpen} onOpenChange={setIsModeSwitchOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear Listed {nounTitle}?</AlertDialogTitle>
+            <AlertDialogTitle>清除已列出项 {nounTitle}?</AlertDialogTitle>
             <AlertDialogDescription>{modeSwitch?.warning}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => modeSwitch && applyMode(modeSwitch.mode)}
             >
-              {modeSwitch?.mode === COLUMNS_OFF ? "Turn Off" : "Switch Mode"}
+              {modeSwitch?.mode === COLUMNS_OFF ? "关闭" : "切换模式"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <Alert variant="warning">
-        <AlertTitle>Output Masking is best effort</AlertTitle>
+        <AlertTitle>输出脱敏将尽力执行</AlertTitle>
         <AlertDescription>
           {shape
-            ? `Masking hides values from accidental exposure, such as an AI agent reading query results. A user who wants to see them can get around patterns and Mask listed ${nounPlural}, for example by encoding the data first, and can work out a masked value by filtering on its ${shape.noun}. Restrict data an account must never see with database grants.`
-            : "Masking hides values from accidental exposure, such as an AI agent reading command output. A user who wants to see them can get around it, for example by encoding the data first."}
+            ? `掩码可防止值意外暴露（例如 AI Agent 读取查询结果时）。但有意查看这些值的用户仍可绕过 ${nounPlural} 列出的模式与掩码（例如先对数据进行编码），也可通过按其 ${shape.noun} 筛选来推断被掩码的值。对于账户绝不可见的数据，请使用数据库授权进行限制。`
+            : "掩码可防止值意外暴露，例如在 AI Agent 读取命令输出时。想要查看值的用户仍可绕过此限制，例如先对数据进行编码。"}
         </AlertDescription>
       </Alert>
     </Field>

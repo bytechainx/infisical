@@ -111,7 +111,7 @@ const templates = createFixtureStore<TProjectTemplate[]>([
     {
       id: "template-default",
       name: "default",
-      description: "Create projects with Infisical's default environments and roles.",
+      description: "使用 Infisical 的默认环境和角色创建项目。",
       roles: builtInRoles,
       environments: standardEnvironments()
     },
@@ -121,7 +121,7 @@ const templates = createFixtureStore<TProjectTemplate[]>([
     {
       id: "template-backend-services",
       name: "backend-services",
-      description: "API and worker services with a shared deploy pipeline.",
+      description: "共用同一部署流水线的 API 和 Worker 服务。",
       environments: standardEnvironments(),
       roles: [
         {
@@ -170,7 +170,7 @@ const templates = createFixtureStore<TProjectTemplate[]>([
     {
       id: "template-data-platform",
       name: "data-platform",
-      description: "Warehouses, pipelines and notebooks.",
+      description: "数据仓库、管道和 Notebook。",
       environments: environments(["Development", "dev"], ["QA", "qa"], ["Production", "prod"]),
       roles: [
         {
@@ -205,7 +205,7 @@ const templates = createFixtureStore<TProjectTemplate[]>([
       id: "template-kms-default",
       name: "default",
       type: ProjectType.KMS,
-      description: "Create projects with Infisical's default roles.",
+      description: "使用 Infisical 的默认角色创建项目。",
       roles: kmsBuiltInRoles
     },
     400
@@ -215,7 +215,7 @@ const templates = createFixtureStore<TProjectTemplate[]>([
       id: "template-kms-signing",
       name: "release-signing",
       type: ProjectType.KMS,
-      description: "Keys for signing release artifacts.",
+      description: "用于签名发布产物的密钥。",
       roles: [
         {
           slug: "key-operator",

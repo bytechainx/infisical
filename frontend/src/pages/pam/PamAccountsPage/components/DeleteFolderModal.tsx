@@ -31,14 +31,13 @@ export const DeleteFolderModal = ({
       <AlertDialog open={isOpen} onOpenChange={onOpenChange}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${folderName}"`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${folderName}”`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This folder contains {accountCount} account{accountCount === 1 ? "" : "s"}. Move or
-              delete {accountCount === 1 ? "it" : "them"} before this folder can be deleted.
+              此文件夹包含 {accountCount} 账户{accountCount === 1 ? "" : "s"}。移动或删除 {accountCount === 1 ? "它" : "它们"} 然后才能删除此文件夹。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>关闭</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -49,8 +48,8 @@ export const DeleteFolderModal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete "${folderName}"`}
-      description="This permanently deletes the folder. This cannot be undone."
+      title={`删除“${folderName}”`}
+      description="这将永久删除该文件夹。此操作无法撤销。"
       confirmKey={folderName}
       isPending={isLoading}
       onConfirm={onConfirm}

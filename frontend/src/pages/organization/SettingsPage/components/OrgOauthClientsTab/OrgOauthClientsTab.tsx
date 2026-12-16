@@ -85,7 +85,7 @@ export const OrgOauthClientsTab = () => {
     try {
       await deleteOauthClient({ clientDbId: clientPendingDeletion.id });
       createNotification({
-        text: "Successfully deleted OAuth application",
+        text: "OAuth 应用删除成功",
         type: "success"
       });
       handlePopUpClose("deleteClient");
@@ -109,7 +109,7 @@ export const OrgOauthClientsTab = () => {
         clientSecret
       });
       createNotification({
-        text: "Successfully rotated client secret",
+        text: "客户端密钥轮换成功",
         type: "success"
       });
     } catch {
@@ -129,11 +129,10 @@ export const OrgOauthClientsTab = () => {
         <CardHeader>
           <CardTitle>
             <KeyRound className="size-4 text-accent" />
-            OAuth Applications
+            OAuth 应用
           </CardTitle>
           <CardDescription>
-            Register external platforms to request delegated access to Infisical on a user&apos;s
-            behalf via OAuth 2.0, limited to that user&apos;s permissions.
+            注册外部平台以通过 OAuth 2.0 代表用户请求对 Infisical 的委托访问权限，权限仅限于该用户的现有权限。
           </CardDescription>
           <CardAction>
             <OrgPermissionCan
@@ -147,7 +146,7 @@ export const OrgOauthClientsTab = () => {
                   onClick={() => handlePopUpOpen("clientForm")}
                 >
                   <Plus />
-                  Add Application
+                  添加应用
                 </Button>
               )}
             </OrgPermissionCan>
@@ -171,7 +170,7 @@ export const OrgOauthClientsTab = () => {
                   <Search />
                 </InputGroupAddon>
                 <InputGroupInput
-                  placeholder="Search applications"
+                  placeholder="搜索应用"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -179,10 +178,9 @@ export const OrgOauthClientsTab = () => {
               {!isPending && filteredClients.length === 0 ? (
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No OAuth applications found</EmptyTitle>
+                    <EmptyTitle>未找到 OAuth 应用</EmptyTitle>
                     <EmptyDescription>
-                      Add an application to let an external platform access Infisical on a
-                      user&apos;s behalf via OAuth 2.0.
+                      添加应用，允许外部平台通过 OAuth 2.0 代表用户访问 Infisical。
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -190,12 +188,12 @@ export const OrgOauthClientsTab = () => {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Name</TableHead>
-                      <TableHead>Client ID</TableHead>
-                      <TableHead>Flow</TableHead>
+                      <TableHead>名称</TableHead>
+                      <TableHead>客户端 ID</TableHead>
+                      <TableHead>流程</TableHead>
                       <TableHead>PKCE</TableHead>
-                      <TableHead>Created</TableHead>
-                      <TableHead className="w-px text-right" aria-label="Actions" />
+                      <TableHead>已创建</TableHead>
+                      <TableHead className="w-px text-right" aria-label="操作" />
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -237,10 +235,10 @@ export const OrgOauthClientsTab = () => {
                           </TableCell>
                           <TableCell>
                             {!usesAuthorizationCode && (
-                              <span className="text-muted">Not applicable</span>
+                              <span className="text-muted">不适用</span>
                             )}
                             {usesAuthorizationCode &&
-                              (client.requirePkce ? "Required" : "Optional")}
+                              (client.requirePkce ? "必填" : "可选")}
                           </TableCell>
                           <TableCell>{format(new Date(client.createdAt), "MMM d, yyyy")}</TableCell>
                           <TableCell className="text-right">
@@ -249,7 +247,7 @@ export const OrgOauthClientsTab = () => {
                                 <IconButton
                                   variant="ghost"
                                   size="xs"
-                                  aria-label={`Actions for ${client.name}`}
+                                  aria-label={`${client.name} 的操作`}
                                 >
                                   <MoreHorizontal />
                                 </IconButton>
@@ -265,7 +263,7 @@ export const OrgOauthClientsTab = () => {
                                       onClick={() => handlePopUpOpen("clientForm", client)}
                                     >
                                       <Pencil />
-                                      Edit
+                                      编辑
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>
@@ -279,7 +277,7 @@ export const OrgOauthClientsTab = () => {
                                       onClick={() => handlePopUpOpen("rotateSecret", client)}
                                     >
                                       <RefreshCw />
-                                      Rotate Secret
+                                      轮换密钥
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>
@@ -294,7 +292,7 @@ export const OrgOauthClientsTab = () => {
                                       onClick={() => handlePopUpOpen("deleteClient", client)}
                                     >
                                       <Trash2 />
-                                      Delete
+                                      删除
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>
@@ -330,8 +328,8 @@ export const OrgOauthClientsTab = () => {
       <ConfirmationAlertDialog
         isOpen={popUp.deleteClient.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteClient", isOpen)}
-        title={`Delete "${clientPendingDeletion?.name ?? ""}"?`}
-        description="External platforms using this application will no longer be able to access Infisical on a user's behalf, and existing tokens will be revoked."
+        title={`删除“${clientPendingDeletion?.name ?? ""}”？`}
+        description="使用此应用的外部平台将无法再代表用户访问 Infisical，且现有令牌将被吊销。"
         confirmKey={clientPendingDeletion?.name ?? ""}
         confirmLabel="Delete Application"
         onConfirm={onDeleteClient}
@@ -346,18 +344,17 @@ export const OrgOauthClientsTab = () => {
               <RefreshCw />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Rotate secret for &quot;
+              轮换密钥 "
               {(popUp?.rotateSecret?.data as TOauthClient | undefined)?.name}&quot;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              The current client secret stops working immediately. You will need to update the
-              external platform with the new secret.
+              当前客户端密钥将立即失效。您需要在外部平台中更新为新密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={onRotateSecret}>
-              Rotate Secret
+              轮换密钥
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

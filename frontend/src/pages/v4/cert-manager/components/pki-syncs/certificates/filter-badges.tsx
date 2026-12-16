@@ -14,9 +14,9 @@ import {
 } from "@app/components/pki-syncs/forms/pki-sync-filter-fns";
 import type { TPkiSyncFilters } from "@app/hooks/api/pkiSyncs/types";
 
-const AnyFilter = () => <SmallText muted>Any</SmallText>;
+const AnyFilter = () => <SmallText muted>任意</SmallText>;
 
-const NoFilter = () => <SmallText muted>None</SmallText>;
+const NoFilter = () => <SmallText muted>无</SmallText>;
 
 const OverflowCard = ({ count, children }: { count: number; children: ReactNode }) => (
   <HoverCard openDelay={100}>
@@ -91,7 +91,7 @@ export const buildPkiSyncFilterSummary = ({
   const summary: (TPkiSyncFilterSummaryField & { kind: TFilterKind })[] = [
     {
       kind: "profileIds",
-      label: "Profiles",
+      label: "配置文件",
       value: filters?.profileIds?.length ? (
         <PkiSyncFilterValueBadges
           values={filters.profileIds.map((id) => profileNameById.get(id) ?? id)}
@@ -102,7 +102,7 @@ export const buildPkiSyncFilterSummary = ({
     },
     {
       kind: "certificateOrderIds",
-      label: "Certificate orders",
+      label: "证书订单",
       value: filters?.certificateOrderIds?.length ? (
         <PkiSyncFilterCountLabel
           count={filters.certificateOrderIds.length}
@@ -116,7 +116,7 @@ export const buildPkiSyncFilterSummary = ({
     },
     {
       kind: "metadata",
-      label: "Metadata",
+      label: "元数据",
       value: metadataPairs.length ? (
         <PkiSyncFilterValueBadges values={metadataPairs} />
       ) : (

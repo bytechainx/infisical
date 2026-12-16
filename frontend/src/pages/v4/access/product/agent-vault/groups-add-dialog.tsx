@@ -55,7 +55,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
     setPending(true);
     try {
       const { skipped } = await addMembers.mutateAsync({ groupIds: [group], role });
-      if (skipped.length) toast({ title: `${selected.label} already has access to this project` });
+      if (skipped.length) toast({ title: `${selected.label} 已拥有此项目的访问权限` });
       else saved(`${selected.label} added`);
       onClose();
     } catch (error) {
@@ -67,24 +67,24 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
 
   const cancel = (
     <Button variant="ghost" onClick={onClose}>
-      Cancel
+      取消
     </Button>
   );
 
   return (
     <DialogContent pending={pending}>
       <DialogHeader>
-        <DialogTitle>Add group</DialogTitle>
+        <DialogTitle>添加组</DialogTitle>
         <DialogDescription>
-          Everyone in the group gets access, including people added to it later.
+          该用户组中的所有成员都将获得访问权限，包括之后加入该用户组的成员。
         </DialogDescription>
       </DialogHeader>
       {nothingToAdd ? (
         <>
           <Muted>
             {orgHasNoGroups
-              ? "Your organization has no groups yet. Create one at the organization level to add it to this project."
-              : "Every group in your organization is already added. To add another, create one at the organization level first."}
+              ? "您的组织尚未创建任何用户组。请在组织级别创建一个用户组，然后再将其添加到此项目。"
+              : "组织中的所有用户组均已添加。如需添加其他用户组，请先在组织级别创建一个。"}
           </Muted>
           <DialogFooter>
             {cancel}
@@ -95,7 +95,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
                 go(accessLinks.org(orgId, OrgAccessControlTabSections.Groups));
               }}
             >
-              Go to organization groups
+              前往组织用户组
               <Icon icon={ArrowRightIcon} />
             </Button>
           </DialogFooter>
@@ -111,14 +111,14 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
           >
             <Stack gap={16}>
               <Field
-                label="Group"
+                label="组"
                 description={
-                  truncated ? "Search by name to find groups that are not listed." : undefined
+                  truncated ? "按名称搜索未列出的用户组。" : undefined
                 }
               >
                 <Combobox
-                  label="Group"
-                  placeholder="Select group..."
+                  label="组"
+                  placeholder="选择用户组..."
                   noMatchText="No groups match your search"
                   options={options}
                   value={group}
@@ -141,7 +141,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
               loading={pending}
               disabledReason={group ? undefined : "Select a group first"}
             >
-              Add group
+              添加组
             </Button>
           </DialogFooter>
         </>

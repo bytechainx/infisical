@@ -47,8 +47,8 @@ export const GatewayPoliciesSection = () => {
 
     createNotification({
       text: state
-        ? "Resources in this organization now require a gateway pool"
-        : "Resources in this organization can now use individual gateways",
+        ? "此组织中的资源现需使用网关池"
+        : "此组织中的资源现可使用独立网关",
       type: "success"
     });
   };
@@ -59,21 +59,20 @@ export const GatewayPoliciesSection = () => {
         <CardHeader className="border-b">
           <CardTitle>
             <ShieldCheck className="size-4 text-accent" />
-            Enforcement
-            {isPoolRequired && <Badge variant="success">Active</Badge>}
+            强制执行
+            {isPoolRequired && <Badge variant="success">启用</Badge>}
           </CardTitle>
           <CardDescription>
-            Control how resources in your organization use gateways.
+            控制您组织中的资源如何使用网关。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <FieldGroup>
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Require Gateway Pools</FieldTitle>
+                <FieldTitle>需要网关池</FieldTitle>
                 <FieldDescription>
-                  Only allow resources to connect through a gateway pool, not an individual gateway.
-                  Resources already using an individual gateway keep working.
+                  仅允许资源通过网关池连接，不允许通过单个网关连接。已在使用单个网关的资源将继续正常工作。
                 </FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Settings}>

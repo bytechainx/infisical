@@ -67,12 +67,12 @@ export const PkiAlertsV2Page = ({ hideContainer = false }: Props) => {
       await deletePkiAlert({ alertId: deleteModal.alertId });
       setDeleteModal({ isOpen: false });
       createNotification({
-        text: "PKI alert deleted successfully",
+        text: "PKI 告警已成功删除",
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Failed to delete PKI alert",
+        text: "删除 PKI 告警失败",
         type: "error"
       });
     }
@@ -85,19 +85,18 @@ export const PkiAlertsV2Page = ({ hideContainer = false }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Certificate Alerts <Badge variant="neutral">Legacy</Badge>
+            证书告警 <Badge variant="neutral">旧版</Badge>
           </CardTitle>
           <CardDescription>
-            Legacy alerts can only be viewed or deleted. Create new alerts in an application&apos;s
-            Settings tab, or under Settings &gt; Alerts for all of Certificate Manager.
+            旧版告警仅支持查看或删除。请在应用的“设置”选项卡中，或在证书管理的“设置 &amp;gt; 告警”下为全部内容创建新告警。
           </CardDescription>
           <InputGroup>
             <InputGroupAddon>
               <SearchIcon />
             </InputGroupAddon>
             <InputGroupInput
-              aria-label="Search alerts"
-              placeholder="Search alerts..."
+              aria-label="搜索告警"
+              placeholder="搜索告警..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
@@ -109,8 +108,8 @@ export const PkiAlertsV2Page = ({ hideContainer = false }: Props) => {
               <EmptyHeader>
                 <EmptyTitle>
                   {search
-                    ? "No alerts found matching your search."
-                    : "No PKI alerts configured yet."}
+                    ? "未找到匹配搜索条件的告警。"
+                    : "尚未配置 PKI 告警。"}
                 </EmptyTitle>
               </EmptyHeader>
             </Empty>
@@ -118,12 +117,12 @@ export const PkiAlertsV2Page = ({ hideContainer = false }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Event Type</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Alert Before</TableHead>
-                  <TableHead>Last Run</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>事件类型</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>提前告警</TableHead>
+                  <TableHead>上次运行</TableHead>
+                  <TableHead className="text-right">操作</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -164,9 +163,9 @@ export const PkiAlertsV2Page = ({ hideContainer = false }: Props) => {
       />
       <ConfirmationAlertDialog
         isOpen={deleteModal.isOpen}
-        description="This action is irreversible."
+        description="此操作不可逆。"
         confirmKey="delete"
-        title={`Delete PKI Alert "${deleteModal.name}"`}
+        title={`删除 PKI 告警“${deleteModal.name}”`}
         onOpenChange={(isOpen) => setDeleteModal({ isOpen, alertId: undefined, name: undefined })}
         onConfirm={handleDeleteAlert}
       />

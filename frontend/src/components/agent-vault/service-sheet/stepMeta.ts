@@ -25,8 +25,8 @@ const REVIEW_STEP: StepMeta = {
   step: ServiceStep.Review,
   name: "Review",
   shortDescription: "Confirm and add",
-  title: "Review",
-  subtitle: "Check everything before you save. You can change it later.",
+  title: "审核",
+  subtitle: "保存前请核对所有设置，之后您仍可修改。",
   rightLabel: "REVIEW",
   rightDescription: "Review your settings before saving."
 };
@@ -44,8 +44,8 @@ const hookStep = (kind: THookStepKind): StepMeta => ({
   step: ServiceStep.Hook,
   name: "Hook",
   shortDescription: "Your server checks requests",
-  title: "Hook",
-  subtitle: "The saved hook that checks this service's requests, and which requests it checks.",
+  title: "钩子",
+  subtitle: "用于检查此服务请求的已保存钩子，以及它所检查的请求范围。",
   rightLabel: "HOOK",
   rightDescription: HOOK_STEP_RIGHT[kind],
   rightTip:
@@ -59,8 +59,8 @@ export const SERVICE_STEPS: StepMeta[] = [
     step: ServiceStep.Details,
     name: "Details",
     shortDescription: "Name, hosts and rules",
-    title: "Details",
-    subtitle: "What this service is called, the hosts it covers, and the requests it allows.",
+    title: "详情",
+    subtitle: "此服务的名称、覆盖的主机以及允许的请求。",
     rightLabel: "DETAILS",
     rightDescription:
       "The proxy only attaches the credential to requests that reach the hosts you list here. Every path is allowed unless you name the ones you want."
@@ -69,8 +69,8 @@ export const SERVICE_STEPS: StepMeta[] = [
     step: ServiceStep.Credential,
     name: "Credential",
     shortDescription: "How to authenticate",
-    title: "Credential",
-    subtitle: "How requests to this service are authenticated, and anything else to add to them.",
+    title: "凭据",
+    subtitle: "发往此服务的请求的身份验证方式，以及需要附加的其他内容。",
     rightLabel: "CREDENTIAL",
     rightDescription:
       "Agents reach this service without ever holding the credential themselves. Custom headers go out on top of it, and a substitution swaps a placeholder your agent already sends for the real value.",
@@ -86,8 +86,8 @@ export const MCP_SERVICE_STEPS: StepMeta[] = [
     step: ServiceStep.Details,
     name: "Details",
     shortDescription: "Name, transport and server",
-    title: "Details",
-    subtitle: "What this service is called and the MCP server it connects to.",
+    title: "详情",
+    subtitle: "此服务的名称及其连接的 MCP 服务器。",
     rightLabel: "DETAILS",
     rightDescription:
       "The agent connects to this server through the proxy, which adds the credential."
@@ -96,8 +96,8 @@ export const MCP_SERVICE_STEPS: StepMeta[] = [
     step: ServiceStep.Credential,
     name: "Credential",
     shortDescription: "How to authenticate",
-    title: "Credential",
-    subtitle: "How the proxy authenticates to this MCP server.",
+    title: "凭据",
+    subtitle: "代理向此 MCP 服务器进行身份验证的方式。",
     rightLabel: "CREDENTIAL",
     rightDescription:
       "The proxy authenticates to the MCP server for the agent. You choose which of its tools the agent can call on the next step."
@@ -106,8 +106,8 @@ export const MCP_SERVICE_STEPS: StepMeta[] = [
     step: ServiceStep.Tools,
     name: "Tools",
     shortDescription: "Tools agents can call",
-    title: "Tools",
-    subtitle: "Which of the server's tools agents can call through this service.",
+    title: "工具",
+    subtitle: "智能体可通过此服务调用的服务器工具。",
     rightLabel: "TOOLS",
     rightDescription:
       "The proxy refuses a call to any tool that isn't selected and hides it from the agent's tool list. The rule applies to every member and session using this service.",
@@ -156,7 +156,7 @@ export const nativeServiceSteps = (serviceType: TAgentVaultNativeServiceType): S
       step: ServiceStep.Details,
       name: "Details",
       shortDescription: "Name and server",
-      title: "Details",
+      title: "详情",
       subtitle: copy.details,
       rightLabel: "DETAILS",
       rightDescription: copy.detailsRight
@@ -165,7 +165,7 @@ export const nativeServiceSteps = (serviceType: TAgentVaultNativeServiceType): S
       step: ServiceStep.Credential,
       name: "Credential",
       shortDescription: "How to log in",
-      title: "Credential",
+      title: "凭据",
       subtitle: copy.credential,
       rightLabel: "CREDENTIAL",
       rightDescription: copy.credentialRight

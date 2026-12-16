@@ -64,18 +64,18 @@ export const ProductRoleDialog = ({ member, onOpenChange, subject }: Props) => {
     <Dialog open={Boolean(member)} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Change Role</DialogTitle>
-          <DialogDescription>Choose what {subject} can do in this project.</DialogDescription>
+          <DialogTitle>更改角色</DialogTitle>
+          <DialogDescription>选择需要 {subject} 在此项目中可以执行的操作。</DialogDescription>
         </DialogHeader>
         <Field>
-          <FieldLabel>Product Role</FieldLabel>
+          <FieldLabel>产品角色</FieldLabel>
           <FieldContent>
             <ProductRoleField value={role} onChange={setRole} idPrefix="change-role" />
           </FieldContent>
         </Field>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="av"
@@ -83,7 +83,7 @@ export const ProductRoleDialog = ({ member, onOpenChange, subject }: Props) => {
             isDisabled={role === currentRole}
             onClick={handleSave}
           >
-            Save
+            保存
           </Button>
         </DialogFooter>
       </DialogContent>

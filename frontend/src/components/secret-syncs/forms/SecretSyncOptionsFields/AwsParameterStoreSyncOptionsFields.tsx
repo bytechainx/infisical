@@ -46,7 +46,7 @@ const AwsTagsEditor = () => {
         {tagFields.fields.map(({ id: tagFieldId }, i) => (
           <div key={tagFieldId} className="grid grid-cols-12 items-end gap-2">
             <div className="col-span-5">
-              {i === 0 && <p className="mb-1 text-xs text-muted">Key</p>}
+              {i === 0 && <p className="mb-1 text-xs text-muted">密钥</p>}
               <Controller
                 control={control}
                 name={`syncOptions.tags.${i}.key`}
@@ -56,7 +56,7 @@ const AwsTagsEditor = () => {
               />
             </div>
             <div className="col-span-6">
-              {i === 0 && <p className="mb-1 text-xs text-muted">Value (optional)</p>}
+              {i === 0 && <p className="mb-1 text-xs text-muted">值（可选）</p>}
               <Controller
                 control={control}
                 name={`syncOptions.tags.${i}.value`}
@@ -68,7 +68,7 @@ const AwsTagsEditor = () => {
             <div className="col-span-1 flex justify-end">
               <IconButton
                 variant="ghost-muted"
-                aria-label="Remove tag"
+                aria-label="移除标签"
                 size="sm"
                 isDisabled={!canRemove}
                 onClick={() => tagFields.remove(i)}
@@ -87,7 +87,7 @@ const AwsTagsEditor = () => {
         onClick={() => tagFields.append({ key: "", value: "" })}
       >
         <Plus />
-        Add tag
+        添加标签
       </Button>
     </div>
   );
@@ -153,7 +153,7 @@ export const AwsParameterStoreSyncOptionsFields = () => {
       <AccordionItem value={ITEM_VALUE}>
         <AccordionTrigger>
           <div className="flex w-0 flex-1 items-center justify-between gap-3">
-            <span className="text-sm font-medium text-foreground">Advanced options</span>
+            <span className="text-sm font-medium text-foreground">高级选项</span>
             <span className="truncate text-xs text-muted">{summary}</span>
           </div>
         </AccordionTrigger>
@@ -164,13 +164,13 @@ export const AwsParameterStoreSyncOptionsFields = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel className="flex items-center gap-1.5">
-                  KMS Key
+                  KMS 密钥
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <CircleHelp className="size-3 cursor-help text-muted" />
                     </TooltipTrigger>
                     <TooltipContent>
-                      The AWS KMS key to encrypt parameters with: an alias, key ID, or ARN.
+                      用于加密参数的 AWS KMS 密钥：别名、密钥 ID 或 ARN。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -200,8 +200,8 @@ export const AwsParameterStoreSyncOptionsFields = () => {
                       isDuplicate: (inputValue, option) => option.alias === inputValue,
                       isValid: isAwsKmsKeyIdentifier
                     }}
-                    placeholder="Leave blank to use default KMS key"
-                    searchPlaceholder="Search KMS keys..."
+                    placeholder="留空以使用默认 KMS 密钥"
+                    searchPlaceholder="搜索 KMS 密钥..."
                     searchAriaLabel="Search KMS keys"
                     getOptionLabel={(option) =>
                       option.alias === "alias/aws/ssm" ? `${option.alias} (Default)` : option.alias
@@ -210,10 +210,10 @@ export const AwsParameterStoreSyncOptionsFields = () => {
                     modal
                   />
                   <FieldDescription>
-                    Custom keys require <span className="font-mono">kms:ListAliases</span>,{" "}
+                    自定义密钥需要 <span className="font-mono">kms:ListAliases</span>,{" "}
                     <span className="font-mono">kms:DescribeKey</span>,{" "}
-                    <span className="font-mono">kms:Encrypt</span>, and{" "}
-                    <span className="font-mono">kms:Decrypt</span> on the selected IAM role.
+                    <span className="font-mono">kms:Encrypt</span>，以及{" "}
+                    <span className="font-mono">kms:Decrypt</span> 在所选 IAM 角色上。
                   </FieldDescription>
                 </FieldContent>
                 <FieldError errors={[error]} />
@@ -229,11 +229,10 @@ export const AwsParameterStoreSyncOptionsFields = () => {
                 <Field orientation="horizontal">
                   <FieldContent>
                     <Label htmlFor="sync-secret-metadata-tags">
-                      Sync secret metadata as resource tags
+                      将密钥元数据同步为资源标签
                     </Label>
                     <FieldDescription>
-                      Metadata attached to secrets is added as resource tags on parameters synced by
-                      Infisical. Manually configured tags take precedence when keys conflict.
+                      附加到密钥的元数据将作为资源标签添加到由 Infisical 同步的参数上。键冲突时，手动配置的标签优先。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -251,10 +250,9 @@ export const AwsParameterStoreSyncOptionsFields = () => {
           <Field className="mb-4">
             <Field orientation="horizontal">
               <FieldContent>
-                <Label htmlFor="configure-resource-tags">Configure resource tags</Label>
+                <Label htmlFor="configure-resource-tags">配置资源标签</Label>
                 <FieldDescription>
-                  Static tags applied to every synced parameter. Overwrites AWS resource tags on
-                  synced parameters with the values defined below.
+                  应用于每个已同步参数的静态标签。使用下方定义的值覆盖已同步参数上的 AWS 资源标签。
                 </FieldDescription>
               </FieldContent>
               <Toggle

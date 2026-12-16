@@ -76,7 +76,7 @@ export const ProductIcon = ({ product, size = 36 }: ProductIconProps) => {
   );
 };
 
-export const ActiveBadge = () => <Badge variant="success">Active</Badge>;
+export const ActiveBadge = () => <Badge variant="success">启用</Badge>;
 
 // A bordered empty state used inside billing cards when a section has nothing to show.
 export const CardEmpty = ({ title, description }: { title: string; description?: ReactNode }) => (
@@ -160,13 +160,13 @@ export const DimensionRateLegend = ({
           {dim.committedRate !== undefined && (
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full" style={{ background: committedTint }} />
-              Committed {`${fmtMoneyCents(dim.committedRate)} / ${dim.noun} /yr`}
+              已提交 {`${fmtMoneyCents(dim.committedRate)} / ${dim.noun} / 年`}
             </span>
           )}
           {dim.onDemandRate !== undefined && (
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-warning/85" />
-              On-demand {`${fmtMoneyCents(dim.onDemandRate)} / ${dim.noun} /mo`}
+              按需 {`${fmtMoneyCents(dim.onDemandRate)} / ${dim.noun} / 月`}
             </span>
           )}
         </Fragment>
@@ -198,7 +198,7 @@ export const DimensionMeter = ({ dim, color, hideLegend }: DimensionMeterProps) 
     right = (
       <>
         <span className="font-medium text-foreground">{(dim.committed ?? 0).toLocaleString()}</span>{" "}
-        committed
+        已提交
         {onDemandQty > 0 ? (
           <>
             {" · "}
@@ -207,7 +207,7 @@ export const DimensionMeter = ({ dim, color, hideLegend }: DimensionMeterProps) 
             </span>
           </>
         ) : (
-          <> · {dim.used.toLocaleString()} used</>
+          <> · {dim.used.toLocaleString()} 已使用</>
         )}
       </>
     );
@@ -217,7 +217,7 @@ export const DimensionMeter = ({ dim, color, hideLegend }: DimensionMeterProps) 
         <span className="font-medium text-foreground">{dim.used.toLocaleString()}</span>
         {` / ${dim.limit === null ? "Unlimited" : dim.limit.toLocaleString()}`}
         {!meteredRateInCaption(dim) && monthlyRate > 0 && (
-          <span> · {`${fmtMoney(monthlyRate)}/${dim.noun}/mo`}</span>
+          <span> · {`${fmtMoney(monthlyRate)}/${dim.noun}/月`}</span>
         )}
       </>
     );
@@ -283,7 +283,7 @@ export const Stepper = ({ value, min = 0, max = 9999, onChange, isDisabled }: St
         className="rounded-none px-3"
         isDisabled={isDisabled || value <= min}
         onClick={() => onChange(clamp(value - 1))}
-        aria-label="Decrease"
+        aria-label="减少"
       >
         <MinusIcon className="size-4" />
       </Button>
@@ -310,7 +310,7 @@ export const Stepper = ({ value, min = 0, max = 9999, onChange, isDisabled }: St
           }
         }}
         disabled={isDisabled}
-        aria-label="Quantity"
+        aria-label="数量"
         className="w-14 border-x border-border bg-transparent py-1.5 text-center text-sm font-medium text-foreground tabular-nums outline-none focus:bg-container disabled:cursor-not-allowed disabled:opacity-50"
       />
       <Button
@@ -319,7 +319,7 @@ export const Stepper = ({ value, min = 0, max = 9999, onChange, isDisabled }: St
         className="rounded-none px-3"
         isDisabled={isDisabled || value >= max}
         onClick={() => onChange(clamp(value + 1))}
-        aria-label="Increase"
+        aria-label="增加"
       >
         <PlusIcon className="size-4" />
       </Button>
@@ -334,9 +334,9 @@ export const PaymentActionRequiredNotice = ({ orgId }: { orgId: string }) => {
   return (
     <Alert variant="warning">
       <TriangleAlert />
-      <AlertTitle>Your bank didn&apos;t approve this charge</AlertTitle>
+      <AlertTitle>您的银行未批准此笔扣款</AlertTitle>
       <AlertDescription>
-        Nothing was changed. Try a different card from the billing portal, then retry.
+        未做任何更改。请尝试在账单门户中更换一张银行卡，然后重试。
         <div className="mt-3 flex flex-wrap gap-2">
           <Button
             variant="outline"
@@ -353,7 +353,7 @@ export const PaymentActionRequiredNotice = ({ orgId }: { orgId: string }) => {
               )
             }
           >
-            Open Billing Portal
+            打开账单门户
           </Button>
         </div>
       </AlertDescription>
@@ -364,9 +364,9 @@ export const PaymentActionRequiredNotice = ({ orgId }: { orgId: string }) => {
 export const PaymentApprovalNotice = ({ paymentUrl }: { paymentUrl: string }) => (
   <Alert variant="warning">
     <TriangleAlert />
-    <AlertTitle>Approve this payment with your bank</AlertTitle>
+    <AlertTitle>请通过您的银行批准此付款</AlertTitle>
     <AlertDescription>
-      Your bank needs you to confirm this charge. Approve it to finish the change.
+      您的银行需要您确认此笔扣款。请批准以完成变更。
       <div className="mt-3 flex flex-wrap gap-2">
         <Button
           variant="warning"
@@ -374,7 +374,7 @@ export const PaymentApprovalNotice = ({ paymentUrl }: { paymentUrl: string }) =>
           onClick={() => window.open(paymentUrl, "_blank", "noopener,noreferrer")}
         >
           <ExternalLink />
-          Approve Payment
+          批准付款
         </Button>
       </div>
     </AlertDescription>

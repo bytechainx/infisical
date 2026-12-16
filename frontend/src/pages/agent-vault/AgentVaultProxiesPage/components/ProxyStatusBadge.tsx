@@ -13,7 +13,7 @@ export const ProxyStatusBadge = ({
     return (
       <Badge variant="neutral">
         <CircleDashedIcon />
-        Not connected
+        未连接
       </Badge>
     );
   }
@@ -25,11 +25,11 @@ export const ProxyStatusBadge = ({
       <TooltipTrigger asChild>
         <Badge variant={proxy.isHealthy ? "success" : "warning"}>
           {proxy.isHealthy ? <CircleCheckIcon /> : <CircleSlashIcon />}
-          {proxy.isHealthy ? "Healthy" : "Unreachable"}
+          {proxy.isHealthy ? "健康" : "不可达"}
         </Badge>
       </TooltipTrigger>
       <TooltipContent>
-        Last seen {formatDistanceToNowStrict(heartbeat)} ago,{" "}
+        上次在线 {formatDistanceToNowStrict(heartbeat)} 前，{" "}
         {format(heartbeat, "MMM d, yyyy h:mm a")}
       </TooltipContent>
     </Tooltip>

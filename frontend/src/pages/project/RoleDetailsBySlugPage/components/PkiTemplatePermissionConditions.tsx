@@ -16,8 +16,8 @@ export const PkiTemplatePermissionConditions = ({ position = 0, isDisabled }: Pr
       selectOptions={[
         {
           value: "name",
-          label: "Name",
-          description: "The name of the PKI template"
+          label: "名称",
+          description: "PKI 模板的名称"
         }
       ]}
     />

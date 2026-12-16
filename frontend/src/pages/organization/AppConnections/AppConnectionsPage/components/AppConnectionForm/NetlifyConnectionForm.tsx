@@ -58,21 +58,19 @@ export const NetlifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The auth method you would like to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Netlify].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Netlify].name} 的认证方式。创建后无法更改此字段。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(NetlifyConnectionMethod).map((method) => {
@@ -95,7 +93,7 @@ export const NetlifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="app-connection-netlify-access-token">
-                Access Token Value
+                访问令牌值
               </FieldLabel>
               <SecretInput
                 aria-describedby={error ? "app-connection-netlify-access-token-error" : undefined}

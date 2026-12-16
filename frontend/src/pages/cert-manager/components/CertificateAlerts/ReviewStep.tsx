@@ -58,7 +58,7 @@ const Detail = ({
 );
 
 const EnabledBadge = ({ enabled }: { enabled: boolean }) => (
-  <Badge variant={enabled ? "success" : "neutral"}>{enabled ? "Enabled" : "Disabled"}</Badge>
+  <Badge variant={enabled ? "success" : "neutral"}>{enabled ? "已启用" : "已禁用"}</Badge>
 );
 
 const describeChannel = (channel: TChannelForm, members: TMemberEmails): string => {
@@ -125,23 +125,23 @@ export const ReviewStep = ({ form, scope, members }: Props) => {
 
   return (
     <div className="flex flex-col gap-8">
-      <Section title="Basic Information">
+      <Section title="基本信息">
         <div className="grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">
-          <Detail label="Name">{values.name}</Detail>
+          <Detail label="名称">{values.name}</Detail>
           {values.description && (
-            <Detail label="Description" className="col-span-full whitespace-pre-wrap lg:col-span-3">
+            <Detail label="描述" className="col-span-full whitespace-pre-wrap lg:col-span-3">
               <p className="wrap-anywhere">{values.description}</p>
             </Detail>
           )}
-          <Detail label="Alert Type">{CERTIFICATE_ALERT_EVENT_LABELS[values.eventType]}</Detail>
-          <Detail label="Status">
+          <Detail label="告警类型">{CERTIFICATE_ALERT_EVENT_LABELS[values.eventType]}</Detail>
+          <Detail label="状态">
             <EnabledBadge enabled={values.enabled} />
           </Detail>
           {isExpiry && (
-            <Detail label="Alert Before">{formatAlertBefore(values.alertBefore)}</Detail>
+            <Detail label="提前告警">{formatAlertBefore(values.alertBefore)}</Detail>
           )}
           {isExpiry && (
-            <Detail label="Repeat daily">
+            <Detail label="每天重复">
               <EnabledBadge enabled={values.dailyReminder} />
             </Detail>
           )}
@@ -166,7 +166,7 @@ export const ReviewStep = ({ form, scope, members }: Props) => {
         </Section>
       )}
 
-      <Section title="Notification Channels">
+      <Section title="通知渠道">
         <div className="flex flex-col gap-3">
           {values.channels.map((channel, index) => (
             <div

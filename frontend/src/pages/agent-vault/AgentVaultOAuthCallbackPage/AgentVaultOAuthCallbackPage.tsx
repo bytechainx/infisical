@@ -93,7 +93,7 @@ export const AgentVaultOAuthCallbackPage = () => {
 
   return (
     <AuthPageLayout variant="focused" showFooter={false}>
-      <title>{t("common.head-title", { title: "Agent Vault Authorization" })}</title>
+      <title>{t("common.head-title", { title: "Agent Vault 授权" })}</title>
       <AuthPagePanel>
         <CardHeader>
           <CardTitle>{title}</CardTitle>
@@ -109,7 +109,7 @@ export const AgentVaultOAuthCallbackPage = () => {
             )}
             <div>
               <Button type="button" variant="outline" onClick={() => window.close()}>
-                Close Window
+                关闭窗口
               </Button>
             </div>
           </CardContent>

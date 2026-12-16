@@ -74,7 +74,7 @@ export const EnrollmentTokenContent = ({
   const startServiceCommand = `sudo systemctl start ${gatewayName}`;
   const commandLabel = (
     <span className="flex w-full items-center justify-between gap-2">
-      <span>Command</span>
+      <span>命令</span>
       <Badge className="tabular-nums" variant={isExpired ? "danger" : "neutral"}>
         {expiryLabel}
       </Badge>
@@ -92,14 +92,14 @@ export const EnrollmentTokenContent = ({
           isCopyable={!isExpired}
           label={
             <span className="flex w-full items-center justify-between gap-2">
-              <span>Install service</span>
+              <span>安装服务</span>
               <Badge className="tabular-nums" variant={isExpired ? "danger" : "neutral"}>
                 {expiryLabel}
               </Badge>
             </span>
           }
         />
-        <CodeBlock value={startServiceCommand} label="Start service" />
+        <CodeBlock value={startServiceCommand} label="启动服务" />
       </TabsContent>
       {!isDirect && (
         <Field>
@@ -114,7 +114,7 @@ export const EnrollmentTokenContent = ({
             disabled={isRelaysLoading}
           >
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select relay" />
+              <SelectValue placeholder="选择中继" />
             </SelectTrigger>
             <SelectContent>
               {[AUTO_RELAY_OPTION, ...(relays || [])].map((item) => (
@@ -126,7 +126,7 @@ export const EnrollmentTokenContent = ({
           </Select>
           {relay.id !== "_auto" && (
             <FieldDescription>
-              * Auto Select chooses a healthy relay and fails over if needed.
+              * 自动选择将选用健康的中继，并在需要时进行故障转移。
             </FieldDescription>
           )}
         </Field>

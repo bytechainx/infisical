@@ -216,17 +216,17 @@ export const EditSignerPolicyModal = ({
       if (s.approvers.length === 0) {
         createNotification({
           type: "error",
-          text: `Step ${invalidStepIndex + 1}: pick at least one approver.`
+          text: `第 ${invalidStepIndex + 1} 步：请至少选择一位审批人。`
         });
       } else if (s.requiredApprovals < 1) {
         createNotification({
           type: "error",
-          text: `Step ${invalidStepIndex + 1}: required approvals must be at least 1.`
+          text: `第 ${invalidStepIndex + 1} 步：所需审批人数至少须为 1。`
         });
       } else {
         createNotification({
           type: "error",
-          text: `Step ${invalidStepIndex + 1}: required approvals (${s.requiredApprovals}) can't exceed ${userCount} approver${userCount === 1 ? "" : "s"}. Add a group to allow more.`
+          text: `第 ${invalidStepIndex + 1} 步：所需审批人数（${s.requiredApprovals}）不能超过 ${userCount} 位审批人${userCount === 1 ? "" : "s"}。请添加用户组以允许更多审批人。`
         });
       }
       return;
@@ -252,7 +252,7 @@ export const EditSignerPolicyModal = ({
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to save policy"
+        text: err instanceof Error ? err.message : "保存策略失败"
       });
     } finally {
       setSubmitting(false);
@@ -269,11 +269,11 @@ export const EditSignerPolicyModal = ({
         <SheetContent size="workspace" isPending={submitting}>
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2">
-              {isCreating ? "Add Approval Policy" : "Edit Approval Policy"}
+              {isCreating ? "添加审批策略" : "编辑审批策略"}
               <DocumentationLinkBadge href={PkiDocsUrls.codeSigning.approvals.policy} />
             </SheetTitle>
             <SheetDescription>
-              Choose who approves, and how much each approval gives.
+              选择审批人，以及每次审批计入的权重。
             </SheetDescription>
           </SheetHeader>
 
@@ -281,7 +281,7 @@ export const EditSignerPolicyModal = ({
             <div className="flex min-h-0 flex-1 overflow-hidden">
               <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
                 <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Setup steps
+                  设置步骤
                 </p>
                 <Stepper
                   activeStep={safeStep}
@@ -330,15 +330,15 @@ export const EditSignerPolicyModal = ({
                 <div className="mb-auto">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                      Step {safeStep + 1} · {WIZARD_STEPS[safeStep].title.toUpperCase()}
+                      步骤 {safeStep + 1} · {WIZARD_STEPS[safeStep].title.toUpperCase()}
                     </p>
                     <DocumentationLinkBadge href={WIZARD_STEPS[safeStep].docsUrl} />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+                  <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {!showLimitsTab
-                      ? 'Approvals run in order. Each step has its own approvers and a "required" count: the number of approvers that must approve before moving on.'
-                      : "Limits decide how many signatures one approval can make and how long it stays valid before expiring."}
+                      ? "审批按顺序执行。每个步骤都有各自的审批人和“所需”数量，即进入下一步前必须批准的审批人数量。"
+                      : "限制条件决定单次审批可执行多少次签名以及过期前的有效时长。"}
                   </p>
                 </div>
               </aside>
@@ -352,28 +352,26 @@ export const EditSignerPolicyModal = ({
                   isDisabled={submitting}
                   className="mr-auto"
                 >
-                  Back
+                  返回
                 </Button>
               )}
               <span className="text-xs text-muted">
                 {/* eslint-disable-next-line no-nested-ternary */}
                 {hasEmptyStep
-                  ? `Step ${firstEmptyStepIndex + 1} needs at least one approver, or remove it.`
+                  ? `步骤 ${firstEmptyStepIndex + 1} 至少需要一位审批人，否则请将其移除。`
                   : // eslint-disable-next-line no-nested-ternary
                     hasOverCommittedStep
-                    ? `Step ${firstOverCommittedStepIndex + 1}: required approvals can't exceed the number of approvers. Add a group to allow more.`
+                    ? `第 ${firstOverCommittedStepIndex + 1} 步：所需审批人数不能超过审批人总数。请添加用户组以允许更多审批人。`
                     : steps.length === 0
-                      ? "Approval is not configured"
-                      : `${steps.length} step${steps.length === 1 ? "" : "s"} · ${totalApprovers} approver${
-                          totalApprovers === 1 ? "" : "s"
-                        }`}
+                      ? "未配置审批"
+                      : `${steps.length} 个步骤${steps.length === 1 ? "" : "s"} · ${totalApprovers} 位审批人${totalApprovers === 1 ? "" : "s"}`}
               </span>
               <div className="flex items-center gap-3">
                 <span className="text-xs text-muted">
-                  Step {safeStep + 1} of {WIZARD_STEPS.length}
+                  步骤 {safeStep + 1} 共 {WIZARD_STEPS.length}
                 </span>
                 <Button variant="ghost" onClick={() => handleClose(false)} isDisabled={submitting}>
-                  Cancel
+                  取消
                 </Button>
                 {!isLast ? (
                   <Button
@@ -381,7 +379,7 @@ export const EditSignerPolicyModal = ({
                     onClick={() => setStep((s) => s + 1)}
                     isDisabled={stepOneInvalid}
                   >
-                    Continue
+                    继续
                   </Button>
                 ) : (
                   <Button
@@ -390,7 +388,7 @@ export const EditSignerPolicyModal = ({
                     isPending={submitting}
                     isDisabled={stepOneInvalid}
                   >
-                    Save policy
+                    保存策略
                   </Button>
                 )}
               </div>
@@ -402,8 +400,8 @@ export const EditSignerPolicyModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your approval policy changes will be lost."
+        title="放弃更改？"
+        description="您对审批策略的更改将丢失。"
       />
     </>
   );

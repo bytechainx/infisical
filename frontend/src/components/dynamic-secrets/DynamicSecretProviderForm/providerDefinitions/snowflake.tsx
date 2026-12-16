@@ -18,31 +18,31 @@ const snowflakeConnectionFields = [
   {
     name: "inputs.accountId",
     type: "text",
-    label: "Account Identifier",
+    label: "账户标识符",
     placeholder: "my-account",
     layout: "half"
   },
   {
     name: "inputs.orgId",
     type: "text",
-    label: "Organization Identifier",
+    label: "组织标识符",
     placeholder: "my-organization",
     layout: "half"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "INFISICAL_USER",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Programmatic Access Token",
-    placeholder: "Enter programmatic access token",
+    label: "编程访问令牌",
+    placeholder: "输入编程访问令牌",
     description:
-      "The programmatic access token used to authenticate with Snowflake. A user password is still accepted, but Snowflake is phasing out password authentication.",
+      "用于向 Snowflake 进行身份验证的编程访问令牌。目前仍支持用户密码，但 Snowflake 正逐步淘汰密码验证方式。",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -55,7 +55,7 @@ const SnowflakeFields = () => (
     <DynamicSecretProviderGroup id="snowflake-connection" presentation="panel">
       <DynamicSecretProviderFields fields={snowflakeConnectionFields} />
     </DynamicSecretProviderGroup>
-    <StatementAccordion title="Modify SQL Statements" fields={snowflakeAdvancedFields} />
+    <StatementAccordion title="修改 SQL 语句" fields={snowflakeAdvancedFields} />
   </>
 );
 

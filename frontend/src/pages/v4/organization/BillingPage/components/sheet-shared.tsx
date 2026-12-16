@@ -67,7 +67,7 @@ const COST_VALUE_TONE = {
 } as const;
 
 export const CostSummary = ({ rows }: { rows: CostSummaryRowProps[] }) => (
-  <List variant="plain" label="Cost summary">
+  <List variant="plain" label="费用摘要">
     {rows.map((row) => (
       <ListRow
         key={row.label}
@@ -206,7 +206,7 @@ export const Stepper = ({
             size="icon-xs"
             icon="minus"
             iconOnly
-            aria-label={`Decrease ${label}`}
+            aria-label={`减少 ${label}`}
             disabled={isDisabled || value <= min}
             onClick={() => onChange(clamp(value - 1))}
           />
@@ -241,7 +241,7 @@ export const Stepper = ({
             size="icon-xs"
             icon="plus"
             iconOnly
-            aria-label={`Increase ${label}`}
+            aria-label={`增加 ${label}`}
             disabled={isDisabled || value >= max}
             onClick={() => onChange(clamp(value + 1))}
           />
@@ -258,7 +258,7 @@ export const PaymentActionRequiredNotice = ({ orgId }: { orgId: string }) => {
   return (
     <Alert
       tone="warn"
-      title="Your bank didn't approve this charge"
+      title="您的银行未批准此笔扣款"
       actions={
         <Button
           variant="outline"
@@ -275,11 +275,11 @@ export const PaymentActionRequiredNotice = ({ orgId }: { orgId: string }) => {
             )
           }
         >
-          Open billing portal
+          打开账单门户
         </Button>
       }
     >
-      Nothing was changed. Try a different card from the billing portal, then retry.
+      未做任何更改。请尝试在账单门户中更换一张银行卡，然后重试。
     </Alert>
   );
 };
@@ -287,7 +287,7 @@ export const PaymentActionRequiredNotice = ({ orgId }: { orgId: string }) => {
 export const PaymentApprovalNotice = ({ paymentUrl }: { paymentUrl: string }) => (
   <Alert
     tone="warn"
-    title="Approve this payment with your bank"
+    title="请通过您的银行批准此付款"
     actions={
       <Button
         variant="outline"
@@ -295,10 +295,10 @@ export const PaymentApprovalNotice = ({ paymentUrl }: { paymentUrl: string }) =>
         icon="external"
         onClick={() => window.open(paymentUrl, "_blank", "noopener,noreferrer")}
       >
-        Approve payment
+        批准付款
       </Button>
     }
   >
-    Your bank needs you to confirm this charge. Approve it to finish the change.
+    您的银行需要您确认此笔扣款。请批准以完成变更。
   </Alert>
 );

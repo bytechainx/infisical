@@ -21,7 +21,7 @@ export const PasswordInput = ({ placeholder = PASSWORD_PLACEHOLDER, ...props }: 
           size="icon-sm"
           iconOnly
           icon={isVisible ? "eye-off" : "eye"}
-          aria-label={isVisible ? "Hide password" : "Show password"}
+          aria-label={isVisible ? "隐藏密码" : "显示密码"}
           aria-pressed={isVisible}
           onClick={() => setIsVisible((current) => !current)}
         />

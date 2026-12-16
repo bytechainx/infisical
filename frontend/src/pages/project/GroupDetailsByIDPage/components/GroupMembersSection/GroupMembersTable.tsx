@@ -120,12 +120,12 @@ export const GroupMembersTable = ({ groupMembership }: Props) => {
   const filterOptions = [
     {
       icon: <UserIcon size={16} />,
-      label: "Users",
+      label: "用户",
       value: FilterMemberType.USERS
     },
     {
       icon: <HardDriveIcon size={16} />,
-      label: "Machine Identities",
+      label: "机器身份",
       value: FilterMemberType.MACHINE_IDENTITIES
     }
   ];
@@ -140,21 +140,21 @@ export const GroupMembersTable = ({ groupMembership }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search group members..."
-            aria-label="Search group members"
+            placeholder="搜索用户组成员..."
+            aria-label="搜索用户组成员"
           />
         </InputGroup>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
               variant={memberTypeFilter.length ? scopeVariant : "outline"}
-              aria-label="Filter group members"
+              aria-label="筛选用户组成员"
             >
               <FilterIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Filter by Member Type</DropdownMenuLabel>
+            <DropdownMenuLabel>按成员类型筛选</DropdownMenuLabel>
             {filterOptions.map((option) => (
               <DropdownMenuCheckboxItem
                 key={option.value}
@@ -182,14 +182,14 @@ export const GroupMembersTable = ({ groupMembership }: Props) => {
           <TableHeader>
             <TableRow>
               <TableHead className="w-5">
-                <span className="sr-only">Member Type</span>
+                <span className="sr-only">成员类型</span>
               </TableHead>
               <TableHead
                 className="w-1/2"
                 aria-sort={orderDirection === OrderByDirection.ASC ? "ascending" : "descending"}
                 onClick={toggleOrderDirection}
               >
-                Name
+                名称
                 <ChevronDownIcon
                   className={twMerge(
                     orderDirection === OrderByDirection.DESC && "rotate-180",
@@ -197,10 +197,10 @@ export const GroupMembersTable = ({ groupMembership }: Props) => {
                   )}
                 />
               </TableHead>
-              <TableHead>Joined Group</TableHead>
+              <TableHead>已加入用户组</TableHead>
               {canAssumePrivileges && (
                 <TableHead className="w-5">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">操作</span>
                 </TableHead>
               )}
             </TableRow>
@@ -259,13 +259,13 @@ export const GroupMembersTable = ({ groupMembership }: Props) => {
           <EmptyHeader>
             <EmptyTitle>
               {isFiltered
-                ? "No group members match your filters"
-                : "This group doesn't have any members"}
+                ? "没有匹配筛选条件的用户组成员"
+                : "此用户组没有任何成员"}
             </EmptyTitle>
             <EmptyDescription>
               {isFiltered
-                ? "Adjust your search or filters to view group members."
-                : "Assign members from organization access control or contact an organization admin."}
+                ? "调整搜索或筛选条件以查看用户组成员。"
+                : "从组织访问控制中分配成员，或联系组织管理员。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

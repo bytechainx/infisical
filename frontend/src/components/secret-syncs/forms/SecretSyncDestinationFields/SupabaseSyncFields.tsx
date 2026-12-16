@@ -45,7 +45,7 @@ export const SupabaseSyncFields = () => {
               id="secret-sync-supabase-project-id-label"
               htmlFor="secret-sync-supabase-project-id"
             >
-              Select a project
+              选择项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -62,7 +62,7 @@ export const SupabaseSyncFields = () => {
                   setValue("destinationConfig.projectName", v?.name ?? "");
                 }}
                 options={projects}
-                placeholder="Select project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

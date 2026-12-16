@@ -84,7 +84,7 @@ const ALERT_EVENT_GROUPS: {
   scopes: CertificateAlertScopeKind[];
 }[] = [
   {
-    label: "Certificate lifecycle",
+    label: "证书生命周期",
     events: [
       CertificateApplicationAlertEventType.Expiry,
       CertificateApplicationAlertEventType.Issuance,
@@ -94,12 +94,12 @@ const ALERT_EVENT_GROUPS: {
     scopes: [CertificateAlertScopeKind.Application, CertificateAlertScopeKind.CertificateManager]
   },
   {
-    label: "Code signing",
+    label: "代码签名",
     events: [SignerAlertEventType.CertificateExpiry],
     scopes: [CertificateAlertScopeKind.CertificateManager]
   },
   {
-    label: "Certificate authorities",
+    label: "证书颁发机构",
     events: [CaAlertEventType.CertificateExpiry],
     scopes: [CertificateAlertScopeKind.CertificateManager]
   }
@@ -238,9 +238,9 @@ export const LAST_RUN_BADGES: Record<
   AlertRunStatus,
   { label: string; tone: "ok" | "warn" | "bad" }
 > = {
-  [AlertRunStatus.Success]: { label: "Success", tone: "ok" },
-  [AlertRunStatus.Partial]: { label: "Partial", tone: "warn" },
-  [AlertRunStatus.Failed]: { label: "Failed", tone: "bad" }
+  [AlertRunStatus.Success]: { label: "成功", tone: "ok" },
+  [AlertRunStatus.Partial]: { label: "部分", tone: "warn" },
+  [AlertRunStatus.Failed]: { label: "失败", tone: "bad" }
 };
 
 export const formatRunTimestamp = (timestamp: string) =>
@@ -318,35 +318,35 @@ export const FILTER_DEFINITIONS: Record<
   }
 > = {
   [CertificateFilterKind.Applications]: {
-    label: "Applications",
+    label: "应用",
     noun: "application",
     hint: "Certificates in one of these applications",
     allLabel: "All applications",
     unknownLabel: "Unknown application"
   },
   [CertificateFilterKind.Profiles]: {
-    label: "Certificate profiles",
+    label: "证书配置文件",
     noun: "certificate profile",
     hint: "Issued from one of these profiles",
     allLabel: "All certificate profiles",
     unknownLabel: "Unknown profile"
   },
   [CertificateFilterKind.Sources]: {
-    label: "Source",
+    label: "来源",
     noun: "source",
     hint: "Managed, imported, or discovered certificates",
     allLabel: "All sources",
     unknownLabel: "Unknown source"
   },
   [CertificateFilterKind.Signers]: {
-    label: "Signers",
+    label: "签名者",
     noun: "signer",
     hint: "Certificates of one of these signers",
     allLabel: "All signers",
     unknownLabel: "Unknown signer"
   },
   [CertificateFilterKind.CertificateAuthorities]: {
-    label: "Certificate authorities",
+    label: "证书颁发机构",
     noun: "internal CA",
     hint: "One of these internal CAs",
     allLabel: "All internal CAs",
@@ -399,7 +399,7 @@ const maxIds = (noun: string) =>
     .array(z.string())
     .max(
       MAX_CERTIFICATE_ALERT_FILTER_IDS,
-      `Select up to ${MAX_CERTIFICATE_ALERT_FILTER_IDS} ${noun}`
+      `最多选择 ${MAX_CERTIFICATE_ALERT_FILTER_IDS} 个 ${noun}`
     )
     .optional();
 
@@ -410,7 +410,7 @@ export const alertFormSchema = z
       z.nativeEnum(SignerAlertEventType),
       z.nativeEnum(CaAlertEventType)
     ]),
-    name: z.string().trim().min(1, "Name is required").max(255),
+    name: z.string().trim().min(1, "名称为必填项").max(255),
     description: alertDescriptionFormSchema,
     alertBefore: z.string().trim(),
     dailyReminder: z.boolean(),
@@ -421,7 +421,7 @@ export const alertFormSchema = z
     signerIds: maxIds("signers"),
     caIds: maxIds("CAs"),
     conditionNames: z.record(z.string()),
-    channels: z.array(channelFormSchema).min(1, "Add at least one channel").max(MAX_CHANNELS)
+    channels: z.array(channelFormSchema).min(1, "请至少添加一个渠道").max(MAX_CHANNELS)
   })
   .superRefine((form, ctx) => {
     getFilterKinds(form.eventType).forEach((kind) => {
@@ -641,16 +641,16 @@ export const buildNextChannel = (
 
 export const WEBHOOK_AUTH_COPY: Record<WebhookAuthType, { label: string; description: string }> = {
   [WebhookAuthType.Bearer]: {
-    label: "Bearer token",
-    description: "Sends the token as Authorization: Bearer <token>."
+    label: "Bearer 令牌",
+    description: "以 Authorization: Bearer <token> 格式发送令牌。"
   },
   [WebhookAuthType.Basic]: {
-    label: "Basic auth",
-    description: "Sends the username and password as Authorization: Basic <credentials>."
+    label: "Basic 认证",
+    description: "以 Authorization: Basic <credentials> 格式发送用户名和密码。"
   },
   [WebhookAuthType.Header]: {
-    label: "API key",
-    description: "Sends the key in the header you name, such as X-API-Key."
+    label: "API 密钥",
+    description: "在您指定的请求头中发送密钥，例如 X-API-Key。"
   }
 };
 
@@ -658,11 +658,11 @@ export const KEEP_PLACEHOLDER = "Leave blank to keep the saved value";
 
 export type TRecipientScope = { noun: string; title: string };
 
-const PROJECT_SCOPE: TRecipientScope = { noun: "project", title: "Project" };
+const PROJECT_SCOPE: TRecipientScope = { noun: "project", title: "项目" };
 
 export const recipientScopeFor = (resourceType: string): TRecipientScope =>
   resourceType === AlertResourceType.SecretScanning
-    ? { noun: "Secret Scanning", title: "Secret Scanning" }
+    ? { noun: "Secret Scanning", title: "密钥扫描" }
     : PROJECT_SCOPE;
 
 export const projectRecipientLabels = (scope = PROJECT_SCOPE): Record<string, string> => ({

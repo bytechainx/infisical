@@ -60,7 +60,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: HumanitecConnectionMethod.ApiToken,
         label: methodLabel(HumanitecConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "Service API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "服务 API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -73,7 +73,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: TerraformCloudConnectionMethod.ApiToken,
         label: methodLabel(TerraformCloudConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -86,7 +86,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: VercelConnectionMethod.ApiToken,
         label: methodLabel(VercelConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -102,11 +102,11 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://yourcompany.teamcity.com"
           },
-          { name: "credentials.accessToken", label: "Access token", kind: "secret" }
+          { name: "credentials.accessToken", label: "访问令牌", kind: "secret" }
         ]
       }
     ]
@@ -124,18 +124,18 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://jenkins.example.com",
             description:
-              "Include the context path if Jenkins is served under one, such as https://example.com/jenkins."
+              "如果 Jenkins 部署在上下文路径下，请一并包含该路径，例如 https://example.com/jenkins。"
           },
           {
             name: "credentials.username",
-            label: "Username",
-            description: "The Jenkins user that owns the API token."
+            label: "用户名",
+            description: "拥有该 API 令牌的 Jenkins 用户。"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -153,13 +153,13 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://coolify.example.com",
             description:
-              "Keep https://app.coolify.io for Coolify Cloud. For a self-hosted instance, enter the URL of its dashboard."
+              "对于 Coolify Cloud，请保留 https://app.coolify.io。对于自托管实例，请输入其控制台的 URL。"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -173,7 +173,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: RenderConnectionMethod.ApiKey,
         label: methodLabel(RenderConnectionMethod.ApiKey),
         credentials: { apiKey: "" },
-        fields: [{ name: "credentials.apiKey", label: "API key", kind: "secret" }]
+        fields: [{ name: "credentials.apiKey", label: "API 密钥", kind: "secret" }]
       }
     ]
   },
@@ -186,7 +186,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: FlyioConnectionMethod.AccessToken,
         label: methodLabel(FlyioConnectionMethod.AccessToken),
         credentials: { accessToken: "" },
-        fields: [{ name: "credentials.accessToken", label: "Access token", kind: "secret" }]
+        fields: [{ name: "credentials.accessToken", label: "访问令牌", kind: "secret" }]
       }
     ]
   },
@@ -200,19 +200,19 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: RailwayConnectionMethod.AccountToken,
         label: methodLabel(RailwayConnectionMethod.AccountToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "Token value", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "令牌值", kind: "secret" }]
       },
       {
         value: RailwayConnectionMethod.ProjectToken,
         label: methodLabel(RailwayConnectionMethod.ProjectToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "Token value", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "令牌值", kind: "secret" }]
       },
       {
         value: RailwayConnectionMethod.TeamToken,
         label: methodLabel(RailwayConnectionMethod.TeamToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "Token value", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "令牌值", kind: "secret" }]
       }
     ]
   },
@@ -228,13 +228,13 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             optional: true,
             placeholder: "https://api.supabase.com",
-            description: "Leave empty to use Supabase Cloud."
+            description: "留空以使用 Supabase Cloud。"
           },
-          { name: "credentials.accessKey", label: "Access key value", kind: "secret" }
+          { name: "credentials.accessKey", label: "访问密钥值", kind: "secret" }
         ]
       }
     ]
@@ -248,7 +248,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: NetlifyConnectionMethod.AccessToken,
         label: methodLabel(NetlifyConnectionMethod.AccessToken),
         credentials: { accessToken: "" },
-        fields: [{ name: "credentials.accessToken", label: "Access token", kind: "secret" }]
+        fields: [{ name: "credentials.accessToken", label: "访问令牌", kind: "secret" }]
       }
     ]
   },
@@ -261,7 +261,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: NorthflankConnectionMethod.ApiToken,
         label: methodLabel(NorthflankConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -274,7 +274,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: LaravelForgeConnectionMethod.ApiToken,
         label: methodLabel(LaravelForgeConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -290,11 +290,11 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://xxxx.octopus.app"
           },
-          { name: "credentials.apiKey", label: "API key", kind: "secret" }
+          { name: "credentials.apiKey", label: "API 密钥", kind: "secret" }
         ]
       }
     ]
@@ -311,17 +311,17 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.host",
-            label: "Instance hostname",
+            label: "实例主机名",
             mono: true,
             optional: true,
             placeholder: "circleci.com",
-            description: "Leave empty for circleci.com."
+            description: "使用 circleci.com 请留空。"
           },
           {
             name: "credentials.apiToken",
-            label: "API token",
+            label: "API 令牌",
             kind: "secret",
-            description: "Generate one in CircleCI under User Settings > Personal API Tokens."
+            description: "在 CircleCI 的 User Settings > Personal API Tokens 下生成一个。"
           }
         ]
       }
@@ -336,7 +336,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: TravisCIConnectionMethod.ApiToken,
         label: methodLabel(TravisCIConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -352,10 +352,10 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.apiToken",
-            label: "API access token",
+            label: "API 访问令牌",
             kind: "secret",
             description:
-              "Create one in Buildkite under Personal settings > API Access Tokens, with read access to organizations, clusters and pipelines, and read and write access to secrets."
+              "在 Buildkite 的 Personal settings > API Access Tokens 下创建一个令牌，授予 Organizations、Clusters 和 Pipelines 的读取权限，以及 Secrets 的读写权限。"
           }
         ]
       }
@@ -371,14 +371,14 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         label: methodLabel(ConvexConnectionMethod.PersonalAccessToken),
         credentials: { accessToken: "", instanceUrl: "" },
         fields: [
-          { name: "credentials.accessToken", label: "Access token", kind: "secret" },
+          { name: "credentials.accessToken", label: "访问令牌", kind: "secret" },
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             optional: true,
             placeholder: "https://api.convex.dev",
-            description: "Leave empty to use https://api.convex.dev."
+            description: "留空以使用 https://api.convex.dev。"
           }
         ]
       }
@@ -393,7 +393,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         value: HasuraCloudConnectionMethod.AccessToken,
         label: methodLabel(HasuraCloudConnectionMethod.AccessToken),
         credentials: { accessToken: "" },
-        fields: [{ name: "credentials.accessToken", label: "Access token", kind: "secret" }]
+        fields: [{ name: "credentials.accessToken", label: "访问令牌", kind: "secret" }]
       }
     ]
   },
@@ -409,9 +409,9 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         fields: [
           {
             name: "credentials.accessToken",
-            label: "Project access token",
+            label: "项目访问令牌",
             kind: "secret",
-            description: "Create one in the Qovery dashboard under your organization settings."
+            description: "在 Qovery 控制台的组织设置下创建一个。"
           }
         ]
       }
@@ -427,7 +427,7 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
         label: methodLabel(Cloud66ConnectionMethod.AccessToken),
         credentials: { accessToken: "" },
         fields: [
-          { name: "credentials.accessToken", label: "Personal access token", kind: "secret" }
+          { name: "credentials.accessToken", label: "个人访问令牌", kind: "secret" }
         ]
       }
     ]
@@ -448,8 +448,8 @@ export const DEPLOY_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>>
             mono: true,
             placeholder: "https://myaccount.app.spacelift.io"
           },
-          { name: "credentials.apiKeyId", label: "API key ID", mono: true },
-          { name: "credentials.apiKeySecret", label: "API key secret", kind: "secret" }
+          { name: "credentials.apiKeyId", label: "API 密钥 ID", mono: true },
+          { name: "credentials.apiKeySecret", label: "API Key 密钥", kind: "secret" }
         ]
       }
     ]

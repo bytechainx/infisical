@@ -36,13 +36,13 @@ export const DeprecationDetailBody = ({ entry }: { entry: DeprecatedEntry }) => 
         )}
         {deprecation.reason && (
           <Stack gap={4}>
-            <SmallText muted>Why</SmallText>
+            <SmallText muted>原因</SmallText>
             <Text>{deprecation.reason}</Text>
           </Stack>
         )}
         {deprecation.nextSteps && (
           <Stack gap={4}>
-            <SmallText muted>What to do</SmallText>
+            <SmallText muted>处理方式</SmallText>
             <Text>{deprecation.nextSteps}</Text>
           </Stack>
         )}

@@ -41,13 +41,13 @@ const oneTimeFields = (
 ): TDynamicSecretLeaseOutput => ({ type: "fields", fields, notice });
 
 const databaseCredentials = oneTimeFields([
-  { key: "DB_USERNAME", label: "Database User" },
-  { key: "DB_PASSWORD", label: "Database Password" }
+  { key: "DB_USERNAME", label: "数据库用户" },
+  { key: "DB_PASSWORD", label: "数据库密码" }
 ]);
 
 const credentials = oneTimeFields([
-  { key: "DB_USERNAME", label: "Username" },
-  { key: "DB_PASSWORD", label: "Password" }
+  { key: "DB_USERNAME", label: "用户名" },
+  { key: "DB_PASSWORD", label: "密码" }
 ]);
 
 const createDefaultLeaseCapabilities = (
@@ -71,8 +71,8 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "Redis", logoFileName: "Redis.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "DB_USERNAME", label: "Redis Username" },
-        { key: "DB_PASSWORD", label: "Redis Password" }
+        { key: "DB_USERNAME", label: "Redis 用户名" },
+        { key: "DB_PASSWORD", label: "Redis 密码" }
       ])
     )
   },
@@ -81,8 +81,8 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields(
         [
-          { key: "DB_USERNAME", label: "Cluster Username" },
-          { key: "DB_PASSWORD", label: "Cluster Password" }
+          { key: "DB_USERNAME", label: "集群用户名" },
+          { key: "DB_PASSWORD", label: "集群密码" }
         ],
         "one-time-delayed"
       )
@@ -93,8 +93,8 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields(
         [
-          { key: "DB_USERNAME", label: "Cluster Username" },
-          { key: "DB_PASSWORD", label: "Cluster Password" }
+          { key: "DB_USERNAME", label: "集群用户名" },
+          { key: "DB_PASSWORD", label: "集群密码" }
         ],
         "one-time-delayed"
       )
@@ -104,10 +104,10 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "AWS", logoFileName: "Amazon Web Services.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "USERNAME", label: "AWS IAM Username", isOptional: true },
-        { key: "ACCESS_KEY", label: "AWS IAM Access Key" },
-        { key: "SECRET_ACCESS_KEY", label: "AWS IAM Secret Key" },
-        { key: "SESSION_TOKEN", label: "AWS IAM Session Token", isOptional: true }
+        { key: "USERNAME", label: "AWS IAM 用户名", isOptional: true },
+        { key: "ACCESS_KEY", label: "AWS IAM 访问密钥" },
+        { key: "SECRET_ACCESS_KEY", label: "AWS IAM 密钥" },
+        { key: "SESSION_TOKEN", label: "AWS IAM 会话令牌", isOptional: true }
       ])
     )
   },
@@ -131,8 +131,8 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "Azure", logoFileName: "Microsoft Azure.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "email", label: "Email" },
-        { key: "password", label: "Password" }
+        { key: "email", label: "邮箱" },
+        { key: "password", label: "密码" }
       ])
     )
   },
@@ -144,9 +144,9 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "LDAP", logoFileName: "LDAP.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "USERNAME", label: "Username" },
-        { key: "PASSWORD", label: "Password" },
-        { key: "DN_ARRAY", label: "DNs", format: "json" }
+        { key: "USERNAME", label: "用户名" },
+        { key: "PASSWORD", label: "密码" },
+        { key: "DN_ARRAY", label: "DN 列表", format: "json" }
       ])
     )
   },
@@ -177,7 +177,7 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "Kubernetes", logoFileName: "Kubernetes.png" },
     leaseCapabilities: {
       provisioner: "kubernetes",
-      output: oneTimeFields([{ key: "TOKEN", label: "Service Account JWT" }]),
+      output: oneTimeFields([{ key: "TOKEN", label: "服务账户 JWT" }]),
       supportsRenewal: true
     }
   },
@@ -185,15 +185,15 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "Google Cloud", logoFileName: "Google Cloud Platform.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "SERVICE_ACCOUNT_EMAIL", label: "Service Account Email" },
-        { key: "TOKEN", label: "Token" }
+        { key: "SERVICE_ACCOUNT_EMAIL", label: "服务账户邮箱" },
+        { key: "TOKEN", label: "令牌" }
       ])
     )
   },
   [DynamicSecretProviders.Github]: {
     presentation: { providerFamily: "GitHub", logoFileName: "GitHub.png" },
     leaseCapabilities: {
-      ...createDefaultLeaseCapabilities(oneTimeFields([{ key: "TOKEN", label: "Token" }])),
+      ...createDefaultLeaseCapabilities(oneTimeFields([{ key: "TOKEN", label: "令牌" }])),
       fixedTtl: "1h",
       supportsRenewal: false
     }
@@ -202,8 +202,8 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "Couchbase", logoFileName: "Couchbase.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "username", label: "Username" },
-        { key: "password", label: "Password" }
+        { key: "username", label: "用户名" },
+        { key: "password", label: "密码" }
       ])
     )
   },
@@ -227,8 +227,8 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "IBM", logoFileName: "IBM.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "CLIENT_ID", label: "Client ID" },
-        { key: "CLIENT_SECRET", label: "Client Secret" }
+        { key: "CLIENT_ID", label: "客户端 ID" },
+        { key: "CLIENT_SECRET", label: "客户端密钥" }
       ])
     )
   },
@@ -237,12 +237,12 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     leaseCapabilities: {
       provisioner: "default",
       output: oneTimeFields([
-        { key: "KEY_ID", label: "Key ID", isOptional: true },
-        { key: "AUTH_KEY", label: "Auth Key", isOptional: true },
-        { key: "CLIENT_ID", label: "Client ID", isOptional: true },
-        { key: "CLIENT_SECRET", label: "Client Secret", isOptional: true },
-        { key: "FEDERATED_CREDENTIAL_ID", label: "Federated Credential ID", isOptional: true },
-        { key: "AUDIENCE", label: "Audience", isOptional: true }
+        { key: "KEY_ID", label: "密钥 ID", isOptional: true },
+        { key: "AUTH_KEY", label: "身份验证密钥", isOptional: true },
+        { key: "CLIENT_ID", label: "客户端 ID", isOptional: true },
+        { key: "CLIENT_SECRET", label: "客户端密钥", isOptional: true },
+        { key: "FEDERATED_CREDENTIAL_ID", label: "联合凭据 ID", isOptional: true },
+        { key: "AUDIENCE", label: "受众", isOptional: true }
       ]),
       supportsRenewal: false
     }
@@ -252,10 +252,10 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     leaseCapabilities: {
       provisioner: "default",
       output: oneTimeFields([
-        { key: "ACCESS_TOKEN", label: "Access Token" },
-        { key: "TOKEN_TYPE", label: "Token Type", isOptional: true },
-        { key: "EXPIRES_AT", label: "Expires At", isOptional: true },
-        { key: "SCOPE", label: "Scope", isOptional: true }
+        { key: "ACCESS_TOKEN", label: "访问令牌" },
+        { key: "TOKEN_TYPE", label: "令牌类型", isOptional: true },
+        { key: "EXPIRES_AT", label: "到期时间", isOptional: true },
+        { key: "SCOPE", label: "范围", isOptional: true }
       ]),
       supportsRenewal: false,
       ttlDescription:
@@ -271,9 +271,9 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     leaseCapabilities: {
       provisioner: "default",
       output: oneTimeFields([
-        { key: "API_KEY", label: "API Key" },
-        { key: "KEY_HASH", label: "Key Hash" },
-        { key: "KEY_NAME", label: "Key Name" }
+        { key: "API_KEY", label: "API 密钥" },
+        { key: "KEY_HASH", label: "密钥哈希" },
+        { key: "KEY_NAME", label: "密钥名称" }
       ]),
       supportsRenewal: false
     }
@@ -282,13 +282,13 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     presentation: { providerFamily: "Neon", logoFileName: "Neon.png" },
     leaseCapabilities: createDefaultLeaseCapabilities(
       oneTimeFields([
-        { key: "DATABASE_URL", label: "Connection String" },
-        { key: "DB_HOST", label: "Host" },
-        { key: "DB_NAME", label: "Database" },
-        { key: "DB_USERNAME", label: "Database User" },
-        { key: "DB_PASSWORD", label: "Database Password" },
-        { key: "BRANCH_ID", label: "Branch ID", isOptional: true },
-        { key: "BRANCH_NAME", label: "Branch Name", isOptional: true }
+        { key: "DATABASE_URL", label: "连接字符串" },
+        { key: "DB_HOST", label: "主机" },
+        { key: "DB_NAME", label: "数据库" },
+        { key: "DB_USERNAME", label: "数据库用户" },
+        { key: "DB_PASSWORD", label: "数据库密码" },
+        { key: "BRANCH_ID", label: "分支 ID", isOptional: true },
+        { key: "BRANCH_NAME", label: "分支名称", isOptional: true }
       ])
     )
   },
@@ -297,9 +297,9 @@ const DYNAMIC_SECRET_PROVIDER_RUNTIME_METADATA = {
     leaseCapabilities: {
       provisioner: "default",
       output: oneTimeFields([
-        { key: "DB_HOST", label: "Host" },
-        { key: "DB_USERNAME", label: "Database User" },
-        { key: "DB_PASSWORD", label: "Database Password" }
+        { key: "DB_HOST", label: "主机" },
+        { key: "DB_USERNAME", label: "数据库用户" },
+        { key: "DB_PASSWORD", label: "数据库密码" }
       ]),
       supportsRenewal: false
     }

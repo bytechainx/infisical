@@ -129,18 +129,17 @@ export const SecretNode = ({ data }: NodeProps & { data: SecretNodeData }) => {
             <TooltipTrigger asChild>
               <button
                 type="button"
-                aria-label="About this circular reference"
+                aria-label="关于此循环引用"
                 className="absolute -top-6 right-0"
               >
                 <Badge variant="danger">
-                  Circular
+                  循环
                   <CircleHelpIcon className="size-2" />
                 </Badge>
               </button>
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">
-              This secret contains circular references. Circular references are not expanded and
-              will lead to errors when you attempt to use them.
+              此密钥包含循环引用。循环引用不会被展开，在您尝试使用它们时将导致错误。
             </TooltipContent>
           </Tooltip>
         )}
@@ -150,12 +149,12 @@ export const SecretNode = ({ data }: NodeProps & { data: SecretNodeData }) => {
               <div
                 className={nodeClassName}
                 role="group"
-                aria-label="This is the secret whose dependencies are being viewed"
+                aria-label="这是当前正在查看依赖关系的密钥"
               >
                 {nodeContent}
               </div>
             </TooltipTrigger>
-            <TooltipContent>This is the secret whose dependencies are being viewed</TooltipContent>
+            <TooltipContent>这是当前正在查看依赖关系的密钥</TooltipContent>
           </Tooltip>
         ) : (
           <Link
@@ -172,7 +171,7 @@ export const SecretNode = ({ data }: NodeProps & { data: SecretNodeData }) => {
             className={nodeClassName}
             draggable={false}
             onClick={handleClick}
-            aria-label={`Open ${secretKey} in ${capitalizedEnv} at ${secretPath}`}
+            aria-label={`在 ${capitalizedEnv} 的 ${secretPath} 处打开 ${secretKey}`}
           >
             {nodeContent}
           </Link>

@@ -13,15 +13,15 @@ export const BitbucketSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Repository</DetailLabel>
+        <DetailLabel>仓库</DetailLabel>
         <DetailValue>{repository}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environment}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Workspace</DetailLabel>
+        <DetailLabel>工作区</DetailLabel>
         <DetailValue>{workspace}</DetailValue>
       </Detail>
     </>

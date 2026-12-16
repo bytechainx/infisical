@@ -43,7 +43,7 @@ export const StartRunDialog = ({
     <Dialog open onOpenChange={(open) => !starting && onOpenChange(open)}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Start run</DialogTitle>
+          <DialogTitle>开始运行</DialogTitle>
         </DialogHeader>
         <form
           id="infra-start-run"
@@ -73,7 +73,7 @@ export const StartRunDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Run type">
+            <Field label="运行类型">
               <RadioGroup value={kind} onValueChange={(value) => setKind(value as InfraRunKind)}>
                 {Object.values(InfraRunKind).map((value) => (
                   <RadioGroupCard
@@ -85,11 +85,11 @@ export const StartRunDialog = ({
                 ))}
               </RadioGroup>
             </Field>
-            <Field label="Message" optional description="Shown in the run list.">
+            <Field label="消息" optional description="显示在运行列表中。">
               <Input
                 value={message}
                 maxLength={255}
-                placeholder="Why this run is needed"
+                placeholder="需要执行此运行的原因"
                 onChange={(event) => setMessage(event.target.value)}
               />
             </Field>
@@ -101,10 +101,10 @@ export const StartRunDialog = ({
             disabledReason={starting ? "The run is being started." : undefined}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            取消
           </Button>
           <Button variant="accent" type="submit" form="infra-start-run" loading={starting}>
-            Start run
+            开始运行
           </Button>
         </DialogFooter>
       </DialogContent>

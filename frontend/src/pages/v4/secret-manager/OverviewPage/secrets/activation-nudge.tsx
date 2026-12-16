@@ -32,8 +32,8 @@ import styles from "./activation-nudge.module.css";
 const NUDGE_DELAY_MS = 1500;
 const SUCCESS_AUTO_DISMISS_MS = 3000;
 const SENT = {
-  title: "Invites sent",
-  description: "Your teammates will get an email to join."
+  title: "邀请已发送",
+  description: "您的团队成员将收到加入邀请邮件。"
 };
 
 export const useSecretsActivationNudge = () => {
@@ -187,20 +187,20 @@ function InviteMembersDialog({
             close();
           } else requestDiscard();
         }}
-        title="Invite your team"
-        description="Teammates get an email to join this project."
+        title="邀请您的团队"
+        description="团队成员将收到加入此项目的电子邮件。"
         completeLabel="Send invites"
         steps={[
           {
-            title: "Invite",
+            title: "邀请",
             completeIcon: "user-plus",
             validate: () =>
               emails.length ? true : { fields: { emails: "Enter at least one email address" } },
             content: (
               <Stack gap={16}>
-                <Field label="Emails" name="emails">
+                <Field label="邮箱" name="emails">
                   <TagsInput
-                    label="Emails"
+                    label="邮箱"
                     placeholder="email@example.com, email2@example.com..."
                     value={emails}
                     onChange={setEmails}
@@ -208,13 +208,13 @@ function InviteMembersDialog({
                   />
                 </Field>
                 <Field
-                  label="Project role"
+                  label="项目角色"
                   name="role"
                   help="Select which role to assign to the invited members in this project."
                 >
                   <RoleSelect
-                    aria-label="Project role"
-                    placeholder="Select role..."
+                    aria-label="项目角色"
+                    placeholder="选择角色..."
                     roles={assignable}
                     value={roleSlug ?? role?.slug}
                     onValueChange={setRoleSlug}
@@ -311,19 +311,19 @@ function InviteMembersCard({
   return (
     <div
       role="region"
-      aria-label="Invite your team"
+      aria-label="邀请您的团队"
       className={styles.nudge}
       data-lifted={lifted || undefined}
     >
       <Card
-        title={success ? SENT.title : "Invite your team"}
+        title={success ? SENT.title : "邀请您的团队"}
         action={
           <Button
             variant="ghost"
             size="icon-xs"
             icon={XIcon}
             iconOnly
-            aria-label="Dismiss"
+            aria-label="关闭"
             disabledReason={pending ? "Wait for the invites to send" : undefined}
             onClick={success ? close : dismiss}
           />
@@ -337,7 +337,7 @@ function InviteMembersCard({
                 disabledReason={pending ? "Wait for the invites to send" : undefined}
                 onClick={dismiss}
               >
-                Not now
+                暂不
               </Button>
               <Button
                 variant="primary"
@@ -347,7 +347,7 @@ function InviteMembersCard({
                 disabledReason={sendBlock}
                 onClick={submit}
               >
-                Send invites
+                发送邀请
               </Button>
             </div>
           )
@@ -359,9 +359,9 @@ function InviteMembersCard({
             {SENT.description}
           </p>
         ) : (
-          <Field label="Emails" description={roleDescription} error={error}>
+          <Field label="邮箱" description={roleDescription} error={error}>
             <TagsInput
-              label="Emails"
+              label="邮箱"
               placeholder="email@example.com, email2@example.com"
               value={emails}
               disabled={!role}

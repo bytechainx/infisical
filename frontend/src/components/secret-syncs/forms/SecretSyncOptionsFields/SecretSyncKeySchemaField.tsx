@@ -73,10 +73,9 @@ export const SecretSyncKeySchemaField = () => {
     <div className="mb-4">
       <Field orientation="horizontal">
         <FieldContent>
-          <Label htmlFor="customize-key-names">Customize key names</Label>
+          <Label htmlFor="customize-key-names">自定义密钥名称</Label>
           <FieldDescription>
-            Add a prefix or suffix so Infisical can identify which keys in {destinationName} it
-            manages. Anything else is left untouched.
+            添加前缀或后缀，以便 Infisical 识别哪些密钥位于 {destinationName} 中由其管理的密钥。其他内容将保持不变。
           </FieldDescription>
         </FieldContent>
         <Toggle
@@ -97,7 +96,7 @@ export const SecretSyncKeySchemaField = () => {
           name="syncOptions.keySchema"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mt-4">
-              <FieldLabel htmlFor="sync-key-schema">Key schema</FieldLabel>
+              <FieldLabel htmlFor="sync-key-schema">键模式</FieldLabel>
               <Input
                 id="sync-key-schema"
                 value={value ?? ""}
@@ -108,11 +107,11 @@ export const SecretSyncKeySchemaField = () => {
               <FieldError errors={[error]} />
               {!error && (
                 <FieldDescription>
-                  Provide a template to rewrite each key — use{" "}
+                  提供一个模板来重写每个键 — 使用{" "}
                   <code className="rounded bg-surface-raised/80 px-1 py-0.5 font-mono text-[11px] text-foreground/80">
                     {"{{secretKey}}"}
                   </code>{" "}
-                  as a placeholder, and optionally include{" "}
+                  作为占位符，并可选择包含{" "}
                   <code className="rounded bg-surface-raised/80 px-1 py-0.5 font-mono text-[11px] text-foreground/80">
                     {"{{environment}}"}
                   </code>
@@ -122,7 +121,7 @@ export const SecretSyncKeySchemaField = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Learn more
+                    了解更多
                   </a>
                   .
                 </FieldDescription>

@@ -95,7 +95,7 @@ const withProducts = (
   sections: [
     orgScoped(level.sections[0]),
     {
-      label: "Products",
+      label: "产品",
       items: productNavItems(blocked).map((product) => ({
         id: `org:${product.id}`,
         label: product.label,

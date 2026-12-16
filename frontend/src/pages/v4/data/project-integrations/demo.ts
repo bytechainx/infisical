@@ -20,7 +20,7 @@ const externalKms: KmsListEntry[] = [
   {
     id: "kms-aws-prod",
     name: "aws-prod-us-east-1",
-    description: "Customer managed key in the production AWS account",
+    description: "生产 AWS 账户中的客户托管密钥",
     isDisabled: false,
     createdAt: day("2026-03-02"),
     updatedAt: day("2026-03-02"),
@@ -29,7 +29,7 @@ const externalKms: KmsListEntry[] = [
   {
     id: "kms-gcp-eu",
     name: "gcp-europe-west1",
-    description: "Cloud KMS key ring for EU data residency",
+    description: "用于 EU 数据驻留的 Cloud KMS 密钥环",
     isDisabled: false,
     createdAt: day("2026-05-18"),
     updatedAt: day("2026-05-18"),
@@ -105,21 +105,21 @@ const workflowIntegrations: WorkflowIntegration[] = [
   {
     id: "wf-slack-acme",
     slug: "acme-slack",
-    description: "Main Acme Slack workspace",
+    description: "Acme 主 Slack 工作空间",
     status: WorkflowIntegrationStatus.Installed,
     integration: WorkflowIntegrationPlatform.SLACK
   },
   {
     id: "wf-slack-contractors",
     slug: "acme-contractors-slack",
-    description: "Shared workspace with contractors",
+    description: "与外包人员共享的工作空间",
     status: WorkflowIntegrationStatus.Installed,
     integration: WorkflowIntegrationPlatform.SLACK
   },
   {
     id: "wf-teams-acme",
     slug: "acme-teams",
-    description: "Acme Microsoft 365 tenant",
+    description: "Acme Microsoft 365 租户",
     status: WorkflowIntegrationStatus.Installed,
     integration: WorkflowIntegrationPlatform.MICROSOFT_TEAMS
   }
@@ -129,7 +129,7 @@ const microsoftTeamsIntegrations: MicrosoftTeamsIntegration[] = [
   {
     id: "wf-teams-acme",
     slug: "acme-teams",
-    description: "Acme Microsoft 365 tenant",
+    description: "Acme Microsoft 365 租户",
     tenantId: "4f1c7a52-8d2e-4b9a-a3c1-6e0f2d7b9a14"
   }
 ];

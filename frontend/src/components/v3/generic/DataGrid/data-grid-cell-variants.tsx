@@ -407,7 +407,7 @@ export function LongTextCell<TData>({
         onOpenAutoFocus={onOpenAutoFocus}
       >
         <Textarea
-          placeholder="Enter text..."
+          placeholder="输入文本..."
           className="max-h-[300px] min-h-[150px] resize-none overflow-y-auto rounded-none border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring"
           ref={textareaRef}
           value={value}
@@ -661,8 +661,8 @@ export function UrlCell<TData>({
       const href = getUrlHref(value);
       if (!href) {
         event.preventDefault();
-        toast.error("Invalid URL", {
-          description: "URL contains a dangerous protocol (javascript:, data:, vbscript:, or file:)"
+        toast.error("无效的 URL", {
+          description: "URL 包含危险协议（javascript:、data:、vbscript: 或 file:）"
         });
         return;
       }
@@ -1182,7 +1182,7 @@ export function MultiSelectCell<TData>({
                   );
                 })}
                 <CommandInput
-                  aria-label="Search options"
+                  aria-label="搜索选项"
                   ref={inputRef}
                   value={searchValue}
                   onValueChange={setSearchValue}
@@ -1192,7 +1192,7 @@ export function MultiSelectCell<TData>({
                 />
               </div>
               <CommandList className="max-h-full">
-                <CommandEmpty>No options found.</CommandEmpty>
+                <CommandEmpty>未找到任何选项。</CommandEmpty>
                 <CommandGroup className="max-h-[300px] scroll-py-1 overflow-x-hidden overflow-y-auto">
                   {options.map((option) => {
                     const isSelected = selectedValues.includes(option.value);
@@ -1223,7 +1223,7 @@ export function MultiSelectCell<TData>({
                     <CommandSeparator />
                     <CommandGroup>
                       <CommandItem onSelect={clearAll} className="justify-center text-muted">
-                        Clear all
+                        全部清除
                       </CommandItem>
                     </CommandGroup>
                   </>
@@ -1490,11 +1490,11 @@ export function FileCell<TData>({
 
           if (rejectedFiles.length === 1) {
             toast(firstError.reason, {
-              description: `"${truncatedName}" has been rejected`
+              description: `已拒绝“${truncatedName}”`
             });
           } else {
             toast(firstError.reason, {
-              description: `"${truncatedName}" and ${rejectedFiles.length - 1} more rejected`
+              description: `已拒绝“${truncatedName}”以及另外 ${rejectedFiles.length - 1} 项`
             });
           }
 
@@ -1532,7 +1532,7 @@ export function FileCell<TData>({
               toast.error(
                 error instanceof Error
                   ? error.message
-                  : `Failed to upload ${filesToValidate.length} file${filesToValidate.length !== 1 ? "s" : ""}`
+                  : `上传 ${filesToValidate.length} 个文件${filesToValidate.length !== 1 ? "s" : ""}失败`
               );
               setFiles((prev) => prev.filter((f) => !uploadingIds.has(f.id)));
               setUploadingFiles(new Set());
@@ -1600,7 +1600,7 @@ export function FileCell<TData>({
           });
         } catch (error) {
           toast.error(
-            error instanceof Error ? error.message : `Failed to delete ${fileToRemove.name}`
+            error instanceof Error ? error.message : `删除 ${fileToRemove.name} 失败`
           );
           setDeletingFiles((prev) => {
             const next = new Set(prev);
@@ -1642,7 +1642,7 @@ export function FileCell<TData>({
           columnId
         });
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Failed to delete files");
+        toast.error(error instanceof Error ? error.message : "删除文件失败");
         setDeletingFiles(new Set());
         return;
       }
@@ -1876,7 +1876,7 @@ export function FileCell<TData>({
           >
             <div className="flex flex-col gap-2 p-3">
               <span id={labelId} className="sr-only">
-                File upload
+                文件上传
               </span>
               <div
                 role="region"
@@ -1900,16 +1900,16 @@ export function FileCell<TData>({
                 <Upload className="size-8 text-muted" />
                 <div className="text-center text-sm">
                   <p className="font-medium">
-                    {isDragging ? "Drop files here" : "Drag files here"}
+                    {isDragging ? "将文件拖放到此处" : "将文件拖到此处"}
                   </p>
-                  <p className="text-xs text-muted">or click to browse</p>
+                  <p className="text-xs text-muted">或点击浏览</p>
                 </div>
                 <p id={descriptionId} className="text-xs text-muted">
                   {maxFileSize
-                    ? `Max size: ${formatFileSize(maxFileSize)}${maxFiles ? ` • Max ${maxFiles} files` : ""}`
+                    ? `最大大小：${formatFileSize(maxFileSize)}${maxFiles ? ` • Max ${maxFiles} files` : ""}`
                     : maxFiles
-                      ? `Max ${maxFiles} files`
-                      : "Select files to upload"}
+                      ? `最多 ${maxFiles} 个文件`
+                      : "选择要上传的文件"}
                 </p>
               </div>
               <input
@@ -1926,7 +1926,7 @@ export function FileCell<TData>({
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-medium text-muted">
-                      {files.length} {files.length === 1 ? "file" : "files"}
+                      {files.length} {files.length === 1 ? "文件" : "文件"}
                     </p>
                     <Button
                       type="button"
@@ -1936,7 +1936,7 @@ export function FileCell<TData>({
                       onClick={clearAll}
                       disabled={isPending}
                     >
-                      Clear all
+                      全部清除
                     </Button>
                   </div>
                   <div className="max-h-[200px] space-y-1 overflow-y-auto">
@@ -1986,7 +1986,7 @@ export function FileCell<TData>({
       {isDraggingOver ? (
         <div className="flex items-center justify-center gap-2 text-sm text-project">
           <Upload className="size-4" />
-          <span>Drop files here</span>
+          <span>将文件拖放到此处</span>
         </div>
       ) : files.length > 0 ? (
         <div className="flex flex-wrap items-center gap-1 overflow-hidden">

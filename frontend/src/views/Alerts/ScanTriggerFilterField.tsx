@@ -31,7 +31,7 @@ export const ScanTriggerFilterField = () => {
       render={({ field: { value, onChange } }) => (
         <Field>
           <FieldLabel>
-            Scans <span className="text-muted">(optional)</span>
+            扫描 <span className="text-muted">（可选）</span>
           </FieldLabel>
           <FieldContent>
             <Combobox
@@ -42,11 +42,10 @@ export const ScanTriggerFilterField = () => {
               onValueChange={(selected) => onChange(selected.map(({ id }) => id))}
               getOptionValue={(option) => option.id}
               getOptionLabel={(option) => option.name}
-              placeholder="All scans"
+              placeholder="所有扫描"
             />
             <FieldDescription>
-              Leave empty to alert on every kind of scan. To stop alerts from pull requests, select
-              every kind except Pull request.
+              留空表示在所有类型的扫描时发出告警。如需停止来自 Pull request 的告警，请选中除 Pull request 之外的所有类型。
             </FieldDescription>
             <FieldError errors={[errors.scanTriggers]} />
           </FieldContent>

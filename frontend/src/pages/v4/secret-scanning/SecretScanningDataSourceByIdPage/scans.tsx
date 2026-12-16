@@ -49,18 +49,18 @@ const compare = (
 
 const ScanStatus = ({ scan }: { scan: TSecretScanningScanWithDetails }) => {
   if (scan.status === SecretScanningScanStatus.Queued)
-    return <StatusText icon="clock">Queued</StatusText>;
+    return <StatusText icon="clock">排队中</StatusText>;
   if (scan.status === SecretScanningScanStatus.Scanning)
-    return <StatusText icon="sync">Running</StatusText>;
+    return <StatusText icon="sync">运行中</StatusText>;
   if (scan.status === SecretScanningScanStatus.Failed)
     return (
       <StatusText reason={scan.statusMessage ?? "The scan failed."} tone="bad" icon="x">
-        Failed
+        失败
       </StatusText>
     );
   return (
     <StatusText tone="ok" icon="check-c">
-      Completed
+      已完成
     </StatusText>
   );
 };
@@ -119,22 +119,22 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 136,
       render: (row) =>
         row.type === SecretScanningScanType.Historical ? (
           <StatusText reason="The full history was scanned" icon="history">
-            Historical
+            历史
           </StatusText>
         ) : (
           <StatusText reason="New commits were scanned" icon="git">
-            Realtime
+            实时
           </StatusText>
         )
     },
     {
       id: "started",
-      header: "Started",
+      header: "已开始",
       sortable: true,
       width: 160,
       render: (row) => (
@@ -147,7 +147,7 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 120,
       render: (row) =>
         row.startedAt && row.completedAt ? (
@@ -158,7 +158,7 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
     },
     {
       id: "findings",
-      header: "New findings",
+      header: "新发现",
       sortable: true,
       width: 136,
       render: (row) => {
@@ -173,7 +173,7 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 136,
       render: (row) => <ScanStatus scan={row} />
     }
@@ -182,7 +182,7 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Scan filters"
+        label="扫描筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -190,8 +190,8 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
         search={
           <Input
             icon="search"
-            aria-label={`Search scans by ${resource.singularNoun}`}
-            placeholder={`Search by ${resource.singularNoun}...`}
+            aria-label={`按 ${resource.singularNoun} 搜索扫描记录`}
+            placeholder={`按 ${resource.singularNoun} 搜索...`}
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -202,7 +202,7 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
         }
       />
       <DataTable
-        label="Scan history"
+        label="扫描历史"
         rows={filtered.slice((page - 1) * pageSize, page * pageSize)}
         columns={columns}
         loading={isPending}
@@ -217,11 +217,11 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
         rowActions={{
           inline: [
             {
-              label: "Copy scan ID",
+              label: "复制扫描 ID",
               icon: "copy",
               onSelect: async (row) => {
                 if (await copyText(row.id))
-                  toast({ tone: "ok", title: "Scan ID copied to clipboard" });
+                  toast({ tone: "ok", title: "扫描 ID 已复制到剪贴板" });
               }
             }
           ]
@@ -239,15 +239,15 @@ export const ScanHistoryTab = ({ dataSource }: { dataSource: TSecretScanningData
               size="sm"
               media="bare"
               icon="history"
-              title="No scans yet"
-              description={`Scans appear here when a ${resource.singularNoun} is scanned.`}
+              title="暂无扫描记录"
+              description={`当扫描 ${resource.singularNoun} 后，扫描结果将显示在此处。`}
             />
           )
         }
         pagination={
           filtered.length > 0 ? (
             <Pagination
-              label="Scan pages"
+              label="扫描页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

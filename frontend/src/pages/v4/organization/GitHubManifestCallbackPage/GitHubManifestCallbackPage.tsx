@@ -83,8 +83,8 @@ export const GitHubManifestCallbackPage = () => {
 
   return (
     <>
-      <PageTitle title="Creating GitHub App" />
-      <Loader size="page" label="Creating your GitHub App" />
+      <PageTitle title="正在创建 GitHub App" />
+      <Loader size="page" label="正在创建您的 GitHub App" />
     </>
   );
 };

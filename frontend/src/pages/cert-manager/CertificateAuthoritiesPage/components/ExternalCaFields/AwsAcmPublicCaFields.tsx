@@ -27,20 +27,20 @@ export const AwsAcmPublicCaFields = ({ control, availableConnections, isPending 
     <AppConnectionSelectField
       control={control}
       name="configuration.awsConnection"
-      label="AWS Connection"
+      label="AWS 连接"
       required
       options={availableConnections}
       isLoading={isPending}
-      tooltip="AWS App Connection used to issue, export, renew, and revoke certificates via AWS Certificate Manager (ACM)."
+      tooltip="用于通过 AWS Certificate Manager (ACM) 签发、导出、续订和吊销证书的 AWS 应用连接。"
     />
     <AppConnectionSelectField
       control={control}
       name="configuration.dnsConnection"
-      label="Route 53 Connection"
+      label="Route 53 连接"
       required
       options={availableConnections}
       isLoading={isPending}
-      tooltip="AWS App Connection used to write the ACM CNAME validation records into Route 53."
+      tooltip="用于将 ACM CNAME 验证记录写入 Route 53 的 AWS 应用连接。"
     />
     <Controller
       control={control}
@@ -49,13 +49,13 @@ export const AwsAcmPublicCaFields = ({ control, availableConnections, isPending 
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Route 53 Hosted Zone ID <span className="text-danger">*</span>
+            Route 53 托管区域 ID <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                The Route 53 hosted zone that owns the domain(s) you&apos;ll issue certificates for.
+                拥有您要颁发证书的域名的 Route 53 托管区域。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -71,7 +71,7 @@ export const AwsAcmPublicCaFields = ({ control, availableConnections, isPending 
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel id="aws-acm-public-ca-region-label" htmlFor="aws-acm-public-ca-region">
-            Region <span className="text-danger">*</span>
+            区域 <span className="text-danger">*</span>
           </FieldLabel>
           <AwsRegionSelect
             id="aws-acm-public-ca-region"

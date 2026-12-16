@@ -21,18 +21,18 @@ export const CertManagerInstanceBanner = () => {
       <FontAwesomeIcon icon={faWarning} className="mt-0.5 shrink-0 text-base text-warning" />
       {isViewingActive ? (
         <p>
-          This is your organization&apos;s active project. Use this for all work going forward.{" "}
+          这是您组织的活跃项目。后续所有工作请使用该项目。{" "}
           <Link
             to="/organizations/$orgId/projects/cert-manager/product-settings"
             params={{ orgId: currentOrg.id }}
             className="underline underline-offset-2 hover:text-warning"
           >
-            Manage projects
+            管理项目
           </Link>
         </p>
       ) : (
         <p>
-          You&apos;re viewing a legacy Certificate Manager project.{" "}
+          您正在查看旧版证书管理项目。{" "}
           {activeProject ? (
             <Link
               to="/organizations/$orgId/projects/cert-manager/$projectId/$"
@@ -40,7 +40,7 @@ export const CertManagerInstanceBanner = () => {
               reloadDocument
               className="underline underline-offset-2 hover:text-warning"
             >
-              Switch to your active project →
+              切换到当前活跃项目 →
             </Link>
           ) : (
             <a
@@ -49,7 +49,7 @@ export const CertManagerInstanceBanner = () => {
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-warning"
             >
-              Migration guide
+              迁移指南
             </a>
           )}
         </p>

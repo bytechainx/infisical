@@ -126,11 +126,11 @@ export const DeviceVerification = ({
     return (
       <div className="flex flex-col gap-3">
         <p className="text-sm text-muted">
-          You&apos;ll run one Infisical CLI command on this device to check it.
+          您将在本设备上运行一条 Infisical CLI 命令来进行检查。
         </p>
         <Button variant="pam" isFullWidth isPending={startVerification.isPending} onClick={start}>
           <TerminalSquare className="mr-1.5 size-4" />
-          Verify Device
+          验证设备
         </Button>
       </div>
     );
@@ -140,7 +140,7 @@ export const DeviceVerification = ({
     const command = `infisical pam verify-device ${ticket.code} --domain '${window.location.origin}'`;
     return (
       <div className="flex flex-col gap-3">
-        <span className="text-sm text-foreground">Run this command on this device</span>
+        <span className="text-sm text-foreground">在此设备上运行此命令</span>
         <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-container px-4 py-3">
           <code className="font-mono text-sm break-all text-foreground">
             <span className="text-product-pam">$</span> {command}
@@ -149,7 +149,7 @@ export const DeviceVerification = ({
         </div>
         <div className="flex items-center gap-2 text-xs text-muted">
           <Spinner size="xs" />
-          Waiting for the Infisical CLI. The code expires in 5 minutes.
+          正在等待 Infisical CLI。验证码将在 5 分钟后过期。
         </div>
       </div>
     );
@@ -160,9 +160,9 @@ export const DeviceVerification = ({
       <div className="flex flex-col gap-4">
         <Alert variant="warning">
           <ShieldAlert />
-          <AlertTitle>Device check expired</AlertTitle>
+          <AlertTitle>设备检查已过期</AlertTitle>
           <AlertDescription>
-            A device check is valid for 5 minutes. Check this device again.
+            设备检查有效期为 5 分钟。请重新检查此设备。
           </AlertDescription>
         </Alert>
         <Button
@@ -172,7 +172,7 @@ export const DeviceVerification = ({
           isPending={startVerification.isPending}
         >
           <RefreshCw className="mr-1.5 size-4" />
-          Check Again
+          重新检查
         </Button>
       </div>
     );
@@ -183,7 +183,7 @@ export const DeviceVerification = ({
       <div className="flex flex-col gap-3">
         <Alert variant="success">
           <CheckCircle2 />
-          <AlertTitle>Device verified</AlertTitle>
+          <AlertTitle>设备已验证</AlertTitle>
         </Alert>
       </div>
     );
@@ -194,10 +194,10 @@ export const DeviceVerification = ({
       <div className="flex flex-col gap-4">
         <Alert variant="danger">
           <ShieldAlert />
-          <AlertTitle>Device check failed</AlertTitle>
+          <AlertTitle>设备检查失败</AlertTitle>
           <AlertDescription>
             {result.message ??
-              "This device doesn't meet your organization's device requirements. Contact your IT team."}
+              "此设备不符合您组织的设备要求。请联系您的 IT 团队。"}
           </AlertDescription>
         </Alert>
         <Button
@@ -207,7 +207,7 @@ export const DeviceVerification = ({
           isPending={startVerification.isPending}
         >
           <RefreshCw className="mr-1.5 size-4" />
-          Check Again
+          重新检查
         </Button>
       </div>
     );
@@ -219,18 +219,18 @@ export const DeviceVerification = ({
         <ShieldAlert />
         <AlertTitle>
           {result.status === PamDeviceVerificationStatus.Expired
-            ? "Verification timed out"
-            : "Couldn't verify this device"}
+            ? "验证超时"
+            : "无法验证此设备"}
         </AlertTitle>
         <AlertDescription>
           {result.status === PamDeviceVerificationStatus.Expired
-            ? "The code expired before the Infisical CLI checked this device. Try again for a new code."
-            : (result.message ?? "Infisical couldn't check this device. Try again.")}
+            ? "在 Infisical CLI 检查此设备之前，验证码已过期。请重试以获取新的验证码。"
+            : (result.message ?? "Infisical 无法检查此设备。请重试。")}
         </AlertDescription>
       </Alert>
       <Button variant="outline" isFullWidth onClick={start} isPending={startVerification.isPending}>
         <RefreshCw className="mr-1.5 size-4" />
-        Try Again
+        重试
       </Button>
     </div>
   );

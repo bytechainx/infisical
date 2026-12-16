@@ -42,13 +42,13 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
     <div className="flex w-full flex-col gap-5">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Details</CardTitle>
-          <CardDescription>Installation information</CardDescription>
+          <CardTitle>详情</CardTitle>
+          <CardDescription>安装信息</CardDescription>
         </CardHeader>
         <CardContent>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>
                 {installation.name || <span className="text-muted">-</span>}
               </DetailValue>
@@ -56,19 +56,19 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
             {isStore && (
               <>
                 <Detail>
-                  <DetailLabel>Host</DetailLabel>
+                  <DetailLabel>主机</DetailLabel>
                   <DetailValue>
                     {locationDetails.hostname || <span className="text-muted">-</span>}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Address</DetailLabel>
+                  <DetailLabel>地址</DetailLabel>
                   <DetailValue>
                     {locationDetails.hostIdentifier || <span className="text-muted">-</span>}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Certificate Store</DetailLabel>
+                  <DetailLabel>证书存储</DetailLabel>
                   <DetailValue>
                     {(locationDetails.storeName &&
                       WindowsCertificateStoreLabels[locationDetails.storeName]) ||
@@ -76,19 +76,19 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Path</DetailLabel>
+                  <DetailLabel>路径</DetailLabel>
                   <DetailValue className="font-mono break-all">
                     {getStorePath(installation)}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Private Key</DetailLabel>
+                  <DetailLabel>私钥</DetailLabel>
                   <DetailValue>
-                    {locationDetails.hasPrivateKey ? "Present" : "Not present"}
+                    {locationDetails.hasPrivateKey ? "存在" : "不存在"}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Connection</DetailLabel>
+                  <DetailLabel>连接</DetailLabel>
                   <DetailValue>
                     {installation.connection?.name || <span className="text-muted">-</span>}
                   </DetailValue>
@@ -98,31 +98,31 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
             {isKubernetesSecret && (
               <>
                 <Detail>
-                  <DetailLabel>Cluster</DetailLabel>
+                  <DetailLabel>集群</DetailLabel>
                   <DetailValue>
                     {locationDetails.clusterName || <span className="text-muted">-</span>}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Cluster ID</DetailLabel>
+                  <DetailLabel>集群 ID</DetailLabel>
                   <DetailValue className="font-mono break-all">
                     {locationDetails.clusterId}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Namespace</DetailLabel>
+                  <DetailLabel>命名空间</DetailLabel>
                   <DetailValue className="font-mono break-all">
                     {locationDetails.namespace}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Secret</DetailLabel>
+                  <DetailLabel>密钥</DetailLabel>
                   <DetailValue className="font-mono break-all">
                     {locationDetails.secretName}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Connection</DetailLabel>
+                  <DetailLabel>连接</DetailLabel>
                   <DetailValue>
                     {installation.connection?.name || <span className="text-muted">-</span>}
                   </DetailValue>
@@ -132,32 +132,32 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
             {isHostFile && (
               <>
                 <Detail>
-                  <DetailLabel>Host</DetailLabel>
+                  <DetailLabel>主机</DetailLabel>
                   <DetailValue>
                     {locationDetails.hostname || <span className="text-muted">-</span>}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Address</DetailLabel>
+                  <DetailLabel>地址</DetailLabel>
                   <DetailValue>
                     {locationDetails.hostIdentifier || <span className="text-muted">-</span>}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Path</DetailLabel>
+                  <DetailLabel>路径</DetailLabel>
                   <DetailValue className="font-mono break-all">
                     {locationDetails.filePath}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Connection</DetailLabel>
+                  <DetailLabel>连接</DetailLabel>
                   <DetailValue>
                     {installation.connection?.name || <span className="text-muted">-</span>}
                   </DetailValue>
                 </Detail>
                 {locationDetails.format && (
                   <Detail>
-                    <DetailLabel>Format</DetailLabel>
+                    <DetailLabel>格式</DetailLabel>
                     <DetailValue>
                       {PkiCertificateFileFormatLabels[locationDetails.format]}
                     </DetailValue>
@@ -167,20 +167,20 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
             )}
             {isKeystore && (
               <Detail>
-                <DetailLabel>Keystore Password</DetailLabel>
+                <DetailLabel>密钥库密码</DetailLabel>
                 <DetailValue>
                   {getKeystoreStatusBadge(installation) ??
                     (installation.hasKeystorePassword ? (
-                      <Badge variant="success">Set</Badge>
+                      <Badge variant="success">设置</Badge>
                     ) : (
-                      <span className="text-muted">Not needed</span>
+                      <span className="text-muted">不需要</span>
                     ))}
                 </DetailValue>
               </Detail>
             )}
             {endpoint && !isHostFile && !isStore && (
               <Detail>
-                <DetailLabel>Endpoint</DetailLabel>
+                <DetailLabel>端点</DetailLabel>
                 <DetailValue>
                   {endpoint}
                   {locationDetails.port ? `:${locationDetails.port}` : ""}
@@ -189,24 +189,24 @@ export const InstallationDetailsSection = ({ installation }: Props) => {
             )}
             {locationDetails.gatewayName ? (
               <Detail>
-                <DetailLabel>Gateway</DetailLabel>
+                <DetailLabel>网关</DetailLabel>
                 <DetailValue>{locationDetails.gatewayName}</DetailValue>
               </Detail>
             ) : null}
             <Detail>
-              <DetailLabel>Last Seen By</DetailLabel>
+              <DetailLabel>最近发现方</DetailLabel>
               <DetailValue>
                 {installation.discoveryName || <span className="text-muted">-</span>}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Last Seen</DetailLabel>
+              <DetailLabel>上次在线</DetailLabel>
               <DetailValue>
                 {format(new Date(installation.lastSeenAt), "MMM dd, yyyy HH:mm")}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>First Seen</DetailLabel>
+              <DetailLabel>首次出现时间</DetailLabel>
               <DetailValue>
                 {format(new Date(installation.createdAt), "MMM dd, yyyy HH:mm")}
               </DetailValue>

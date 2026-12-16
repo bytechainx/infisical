@@ -75,10 +75,10 @@ const DEFAULT_NAMES: Partial<Record<AlertEventType, string>> = {
 
 const formSchema = z.object({
   eventType: z.nativeEnum(AlertEventType),
-  name: z.string().trim().min(1, "Name is required").max(255),
+  name: z.string().trim().min(1, "名称为必填项").max(255),
   description: z.string().trim().max(1000),
   enabled: z.boolean(),
-  channels: z.array(channelFormSchema).min(1, "Add at least one channel").max(MAX_CHANNELS)
+  channels: z.array(channelFormSchema).min(1, "请至少添加一个渠道").max(MAX_CHANNELS)
 });
 type TDraft = Omit<z.infer<typeof formSchema>, "channels"> & { channels: TDraftChannel[] };
 
@@ -98,9 +98,9 @@ const DetailsStep = ({
   const { eventType, enabled } = draft;
   return (
     <Stack gap={16}>
-      <Field wide label="Event" description={ALERT_EVENT_TYPE_DESCRIPTIONS[eventType]}>
+      <Field wide label="事件" description={ALERT_EVENT_TYPE_DESCRIPTIONS[eventType]}>
         <Select
-          label="Event"
+          label="事件"
           value={eventType}
           disabled={isEditing}
           options={availableFirst(
@@ -119,7 +119,7 @@ const DetailsStep = ({
           }}
         />
       </Field>
-      <Field wide label="Name" error={errors.name}>
+      <Field wide label="名称" error={errors.name}>
         <Input
           value={draft.name}
           onChange={(event) => onChange({ name: event.target.value })}
@@ -127,7 +127,7 @@ const DetailsStep = ({
           autoComplete="off"
         />
       </Field>
-      <Field wide label="Description" optional error={errors.description}>
+      <Field wide label="描述" optional error={errors.description}>
         <Textarea
           value={draft.description}
           onChange={(event) => onChange({ description: event.target.value })}
@@ -137,7 +137,7 @@ const DetailsStep = ({
       </Field>
       <Switch
         layout="row"
-        label="Enabled"
+        label="已启用"
         checked={enabled}
         onCheckedChange={(checked) => onChange({ enabled: checked })}
       />
@@ -246,7 +246,7 @@ const AlertFlow = ({
       onComplete={onComplete}
       steps={[
         {
-          title: "Details",
+          title: "详情",
           validate: () => {
             const result = formSchema.safeParse(draft);
             const next = toFieldErrors(result.success ? undefined : result.error, ([key]) =>
@@ -266,9 +266,9 @@ const AlertFlow = ({
           )
         },
         {
-          title: "Channels",
-          heading: "Notification channels",
-          description: "Add at least one destination for this alert.",
+          title: "频道",
+          heading: "通知渠道",
+          description: "请至少为此告警添加一个目标位置。",
           validate: () => {
             if (!draft.channels.length) return { message: "Add at least one channel." };
             const next = validateChannels(draft.channels);
@@ -384,7 +384,7 @@ export const FolderAlerts = ({
   const columns: DataTableColumn<TAlert>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       sortable: true,
@@ -393,7 +393,7 @@ export const FolderAlerts = ({
     },
     {
       id: "event",
-      header: "Event",
+      header: "事件",
       width: 150,
       sortable: true,
       text: eventLabel,
@@ -401,7 +401,7 @@ export const FolderAlerts = ({
     },
     {
       id: "channels",
-      header: "Channels",
+      header: "频道",
       width: 120,
       render: (alert) =>
         [
@@ -414,11 +414,11 @@ export const FolderAlerts = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 112,
       render: (alert) => (
         <Badge tone={alert.enabled ? "ok" : "outline"} dot>
-          {alert.enabled ? "Enabled" : "Disabled"}
+          {alert.enabled ? "已启用" : "已禁用"}
         </Badge>
       )
     }
@@ -428,7 +428,7 @@ export const FolderAlerts = ({
     <>
       <Card
         variant="framed"
-        title="Alerts"
+        title="告警"
         hint="Notify email, Slack, Microsoft Teams, webhook, PagerDuty, or incident.io about access requests in this folder."
         action={
           <Button
@@ -438,13 +438,13 @@ export const FolderAlerts = ({
             disabledReason={allUsed ? "Every event already has an alert" : undefined}
             onClick={() => onOpen()}
           >
-            Add alert
+            添加告警
           </Button>
         }
       >
         {isPending || alerts.length > 0 ? (
           <DataTable
-            label="Folder alerts"
+            label="文件夹告警"
             rows={sortedAlerts}
             sort={sort}
             onSortChange={setSort}
@@ -454,7 +454,7 @@ export const FolderAlerts = ({
             getRowId={(alert) => alert.id}
             rowLabel={(alert) => alert.name}
             rowActions={{
-              inline: [{ label: "Edit", icon: "settings", onSelect: (alert) => onOpen(alert) }],
+              inline: [{ label: "编辑", icon: "settings", onSelect: (alert) => onOpen(alert) }],
               renderMenu: (alert) => (
                 <>
                   <DropdownMenuItem
@@ -466,27 +466,27 @@ export const FolderAlerts = ({
                     }
                   >
                     <Icon name={alert.enabled ? "pause" : "check"} />
-                    {alert.enabled ? "Disable" : "Enable"}
+                    {alert.enabled ? "禁用" : "启用"}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(alert)}>
                     <Icon name="trash" />
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </>
               )
             }}
           />
         ) : (
-          <EmptyState size="sm" media="bare" icon="bell" title="No alerts" />
+          <EmptyState size="sm" media="bare" icon="bell" title="暂无告警" />
         )}
       </Card>
       <ConfirmAction
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete ${deleting?.name ?? "alert"}?`}
-        description="The alert and its channels are deleted, and it stops sending notifications."
-        confirmText="delete"
+        title={`删除 ${deleting?.name ?? "alert"}？`}
+        description="该告警及其通知渠道将被删除，并将停止发送通知。"
+        confirmText="删除"
         action="Delete alert"
         onConfirm={async () => {
           if (!deleting) return false;

@@ -71,7 +71,7 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
     handlePopUpToggle("revokeClientSecret", false);
 
     createNotification({
-      text: "Successfully deleted client secret",
+      text: "客户端密钥删除成功",
       type: "success"
     });
   };
@@ -83,7 +83,7 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
   return (
     <div className="col-span-2 flex flex-col gap-2">
       <div className="flex items-end justify-between border-b border-border pb-2">
-        <span className="text-foreground">Client Secrets</span>
+        <span className="text-foreground">客户端密钥</span>
         <VariablePermissionCan
           type={projectId ? "project" : "org"}
           I={projectId ? ProjectPermissionIdentityActions.Edit : OrgPermissionIdentityActions.Edit}
@@ -107,7 +107,7 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
               }}
             >
               <PlusIcon />
-              Add Client Secret
+              添加客户端密钥
             </Button>
           )}
         </VariablePermissionCan>
@@ -117,12 +117,12 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Secret</TableHead>
+                <TableHead>密钥</TableHead>
                 <TableHead className="w-full" isTruncatable>
-                  Description
+                  描述
                 </TableHead>
-                <TableHead>Number of Uses</TableHead>
-                <TableHead>Expires</TableHead>
+                <TableHead>使用次数</TableHead>
+                <TableHead>到期</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -154,7 +154,7 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton variant="ghost" size="xs" aria-label="Client secret actions">
+                          <IconButton variant="ghost" size="xs" aria-label="客户端密钥操作">
                             <EllipsisIcon />
                           </IconButton>
                         </DropdownMenuTrigger>
@@ -186,7 +186,7 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
                                 }}
                               >
                                 <Trash2Icon />
-                                Delete Secret
+                                删除密钥
                               </DropdownMenuItem>
                             )}
                           </VariablePermissionCan>
@@ -210,8 +210,8 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
       ) : (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No client secrets have been generated</EmptyTitle>
-            <EmptyDescription>Generate a client secret to get start</EmptyDescription>
+            <EmptyTitle>尚未生成任何客户端密钥</EmptyTitle>
+            <EmptyDescription>生成客户端密钥以开始使用</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}
@@ -225,18 +225,18 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
               <Trash2Icon />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Delete client secret{" "}
+              删除客户端密钥{" "}
               {revokeClientSecretData?.clientSecretPrefix
                 ? `${revokeClientSecretData.clientSecretPrefix}************`
                 : ""}
               ?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              The secret will no longer be usable. This action is irreversible.
+              该密钥将不再可用。此操作不可逆。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
@@ -244,7 +244,7 @@ export const IdentityUniversalAuthClientSecretsTable = ({ clientSecrets, identit
                   onDeleteClientSecretSubmit(revokeClientSecretData.clientSecretId);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

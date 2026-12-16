@@ -162,7 +162,7 @@ const ScopeRow = ({
               aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
             >
-              {`${isOpen ? "Hide" : "Show"} projects in ${name}`}
+              {`${name} 中的 ${isOpen ? "Hide" : "Show"} 个项目`}
             </Button>
           )}
         </span>
@@ -183,7 +183,7 @@ const ScopeRow = ({
           ))}
           {(orgLevelCount ?? 0) > 0 && (
             <span className={`${styles.spread} ${styles.secondary}`}>
-              <span>Organization level, not in a project</span>
+              <span>组织级别，不属于任何项目</span>
               <Count value={orgLevelCount ?? 0} isIdentity={isIdentity} />
             </span>
           )}
@@ -226,12 +226,12 @@ const BreakdownPanel = ({
     );
   }
   if (isError || !data) {
-    return <span className={styles.secondary}>Usage by location is unavailable.</span>;
+    return <span className={styles.secondary}>按位置统计的使用量不可用。</span>;
   }
 
   const total = data.scopedCount;
   if (isIdentity && total === 0) return null;
-  if (total === 0) return <span className={styles.secondary}>No {subject} yet.</span>;
+  if (total === 0) return <span className={styles.secondary}>否 {subject} 尚无。</span>;
 
   const rootScopes = data.scopes.filter((scope) => scope.isRoot);
   const subOrgScopes = data.scopes.filter((scope) => !scope.isRoot);
@@ -243,7 +243,7 @@ const BreakdownPanel = ({
     return (
       <Stack gap={8}>
         <PanelHeading
-          title={`${subject} by organization`}
+          title={`${subject} 按组织`}
           meta={`${total.toLocaleString()} across ${orgCount} ${
             orgCount === 1 ? "organization" : "organizations"
           }`}
@@ -266,7 +266,7 @@ const BreakdownPanel = ({
           {subOrgScopes.length === 0 && (
             <span className={`${styles.scopeRow} ${styles.secondary}`}>
               <span />
-              <span>No active sub-orgs</span>
+              <span>暂无活动子组织</span>
             </span>
           )}
         </div>
@@ -285,13 +285,13 @@ const BreakdownPanel = ({
   return (
     <Stack gap={8}>
       <PanelHeading
-        title={`${subject} by project`}
+        title={`${subject} 按项目`}
         meta={`${total.toLocaleString()} across ${projects.length} ${
           projects.length === 1 ? "project" : "projects"
         }`}
       />
       {rows.length === 0 ? (
-        <span className={styles.secondary}>No {subject.toLowerCase()} yet.</span>
+        <span className={styles.secondary}>否 {subject.toLowerCase()} 尚无。</span>
       ) : (
         <div className={styles.rows}>
           {rows.map((row) => (
@@ -343,7 +343,7 @@ const IdentitySection = ({
     action = (
       <Inline gap={8}>
         <span className={styles.secondary} data-tone="warn">
-          +{overage.toLocaleString()} over commitment
+          +{overage.toLocaleString()} 超出承诺额度
         </span>
         {canChangePlan && linkAction("Adjust commitment")}
       </Inline>
@@ -352,7 +352,7 @@ const IdentitySection = ({
     action = (
       <Inline gap={8}>
         <span className={styles.secondary}>
-          Save {fmtMoney(nudge.monthlyAnnualized - nudge.annualCommitted)}/year
+          保存 {fmtMoney(nudge.monthlyAnnualized - nudge.annualCommitted)}/year
         </span>
         {linkAction("Switch to annual")}
       </Inline>
@@ -360,27 +360,27 @@ const IdentitySection = ({
   } else if (committedRate !== null) {
     action = (
       <Inline gap={8}>
-        <span className={styles.secondary}>{fmtMoneyCents(committedRate)} per identity / yr</span>
+        <span className={styles.secondary}>{fmtMoneyCents(committedRate)} 每个身份 / 年</span>
         {canChangePlan && dimCommitManageable(dim) && linkAction("Adjust commitment")}
       </Inline>
     );
   } else if (monthlyRate > 0) {
     action = (
-      <span className={styles.secondary}>{fmtMoneyCents(monthlyRate)} per identity / mo</span>
+      <span className={styles.secondary}>{fmtMoneyCents(monthlyRate)} 每个身份 / 月</span>
     );
   }
 
   return (
-    <section className={styles.sheetSection} aria-label="Billed identities">
+    <section className={styles.sheetSection} aria-label="计费身份">
       <Stack gap={8}>
         <span className={styles.spread}>
-          <span className={styles.strong}>Billed identities</span>
+          <span className={styles.strong}>计费身份</span>
           <span className={styles.meterLabel}>
             <span className={styles.toneText} data-tone={overage > 0 ? "warn" : undefined}>
               {dim.used.toLocaleString()}x
             </span>
             <span className={styles.secondary}>
-              / {allowance === null ? "Unlimited" : allowance.toLocaleString()}
+              / {allowance === null ? "无限" : allowance.toLocaleString()}
             </span>
           </span>
         </span>
@@ -395,13 +395,13 @@ const IdentitySection = ({
               <>
                 <span className={styles.legend}>
                   <Swatch />
-                  {split.users.toLocaleString()} {split.users === 1 ? "user" : "users"}
+                  {split.users.toLocaleString()} {split.users === 1 ? "用户" : "用户"}
                 </span>
                 {split.machines > 0 && (
                   <span className={styles.legend}>
                     <Swatch tone="muted" />
                     {split.machines.toLocaleString()}{" "}
-                    {split.machines === 1 ? "machine" : "machines"}
+                    {split.machines === 1 ? "机器" : "机器"}
                   </span>
                 )}
               </>
@@ -427,13 +427,13 @@ const EntitlementTileContent = ({ dim }: { dim: BillingEntitlementDim }) => {
       <span className={styles.meterLabel}>
         <span>{dim.used.toLocaleString()}</span>
         <span className={styles.secondary}>
-          / {allowance === null ? "Unlimited" : allowance.toLocaleString()}
+          / {allowance === null ? "无限" : allowance.toLocaleString()}
         </span>
       </span>
       <UsageBar dim={dim} />
       {isNearLimit(dim) && (
         <span className={styles.secondary} data-tone="warn">
-          Approaching limit
+          接近上限
         </span>
       )}
     </>
@@ -542,10 +542,10 @@ const DetailsView = ({
       footer={
         <SheetFooter>
           {canChangePlan ? (
-            <Button onClick={onManage}>Manage plan</Button>
+            <Button onClick={onManage}>管理方案</Button>
           ) : (
             <Button variant="outline" onClick={onClose}>
-              Done
+              完成
             </Button>
           )}
         </SheetFooter>
@@ -554,7 +554,7 @@ const DetailsView = ({
       <SheetBody>
         <div className={styles.sheetSections}>
           {dims.length === 0 && (
-            <span className={styles.secondary}>This plan has no usage-based limits.</span>
+            <span className={styles.secondary}>此套餐没有基于用量的限制。</span>
           )}
           {identity && (
             <IdentitySection
@@ -644,33 +644,33 @@ const PlansView = ({
           <span className={styles.meterLabel}>
             <span>{fmtMoney(currentAnnual > 0 ? currentAnnual : currentMonthly)}</span>
             <span className={styles.secondary}>
-              {currentAnnual > 0 ? "/ yr, billed yearly" : "/ mo, billed monthly"}
+              {currentAnnual > 0 ? "/ 年，按年计费" : "/ 月，按月计费"}
             </span>
           </span>
         ) : (
-          <span>{plan?.salesLed ? "Custom pricing" : "No charge"}</span>
+          <span>{plan?.salesLed ? "自定义定价" : "不收费"}</span>
         )}
-        {ent.renewsOn && <span className={styles.secondary}>Renews {ent.renewsOn}</span>}
+        {ent.renewsOn && <span className={styles.secondary}>续期 {ent.renewsOn}</span>}
       </span>
     );
     if (canChangePlan && (ent.isTrialing || ent.trialPlan)) {
       actions = (
         <Button variant="destructive" onClick={onEndTrial}>
-          {ent.trialPlan ? "End trial" : "Cancel trial"}
+          {ent.trialPlan ? "结束试用" : "取消试用"}
         </Button>
       );
     } else if (canChangePlan && !plan?.salesLed) {
       actions = (
         <Button variant="destructive" onClick={onCancel}>
-          Cancel subscription
+          取消订阅
         </Button>
       );
     }
   } else if (plan?.salesLed) {
-    summary = <span>Custom pricing</span>;
+    summary = <span>自定义定价</span>;
     actions = (
       <Button variant="outline" onClick={onContact}>
-        Contact sales
+        联系销售
       </Button>
     );
   } else if (plan && price && price.amount > 0) {
@@ -679,14 +679,14 @@ const PlansView = ({
         <span className={styles.meterLabel}>
           <span>{fmtMoneyCents(price.amount)}</span>
           <span className={styles.secondary}>
-            {price.unit.replace(/^\/ /, "per ")}, billed{" "}
-            {visibleCadence === "annual" ? "annually" : "monthly"}
+            {price.unit.replace(/^\/ /, "per ")}，计费：{" "}
+            {visibleCadence === "annual" ? "每年" : "每月"}
           </span>
         </span>
         {supportsAnnual && supportsMonthly && (
           <Inline gap={8}>
             <Switch
-              label="Annual"
+              label="按年"
               checked={visibleCadence === "annual"}
               onChange={(checked) => setCadence(checked ? "annual" : "monthly")}
             />
@@ -700,13 +700,13 @@ const PlansView = ({
         <Inline gap={8}>
           {plan.selfServe && plan.trialable && plan.trialDays > 0 && !ent.trialPlan && (
             <Button variant="outline" onClick={() => onStartTrial(plan)}>
-              Try free for {plan.trialDays} days
+              免费试用 {plan.trialDays} 天
             </Button>
           )}
-          <Button onClick={() => onUpgrade(plan, visibleCadence)}>Upgrade to {plan.name}</Button>
+          <Button onClick={() => onUpgrade(plan, visibleCadence)}>升级至 {plan.name}</Button>
         </Inline>
       ) : (
-        <span className={styles.secondary}>Contact support to move to this plan</span>
+        <span className={styles.secondary}>联系支持团队以切换至此方案</span>
       );
   }
 
@@ -716,9 +716,9 @@ const PlansView = ({
         <SheetHeader>
           <Inline gap={8} wrap={false}>
             <Button variant="ghost" size="icon-sm" iconOnly icon="chev-left" onClick={onBack}>
-              Back to product details
+              返回产品详情
             </Button>
-            <SheetTitle>Manage {prod.name} plan</SheetTitle>
+            <SheetTitle>管理 {prod.name} 方案</SheetTitle>
           </Inline>
         </SheetHeader>
       }
@@ -739,25 +739,25 @@ const PlansView = ({
             <Tabs
               variant="segmented"
               className="items-start"
-              label={`${prod.name} plans`}
+              label={`${prod.name} 方案`}
               value={selectedTier}
               onValueChange={setSelectedTier}
               tabs={plans.map((candidate) => ({
                 value: candidate.tier,
                 label:
-                  candidate.tier === ent.planTier ? `${candidate.name} (current)` : candidate.name
+                  candidate.tier === ent.planTier ? `${candidate.name}（当前）` : candidate.name
               }))}
             />
           )}
           {heldOffCatalog && (
             <span className={styles.stacked}>
-              <span className={styles.secondary}>Your plan</span>
+              <span className={styles.secondary}>您的套餐</span>
               <span className={styles.strong}>{planNameFor(prod, ent.planTier)}</span>
             </span>
           )}
           {features.length === 0 && plan?.feature && <span>{plan.feature}</span>}
           {features.length > 0 && (
-            <section aria-label={`${plan?.name} features`} className={styles.sheetSection}>
+            <section aria-label={`${plan?.name} 功能`} className={styles.sheetSection}>
               <span className={styles.secondary}>{lede}</span>
               <ul className={styles.featureList}>
                 {features.map((feature) => (
@@ -796,16 +796,15 @@ const TrialConfirmDialog = ({
   <AlertDialog open onOpenChange={(open) => !open && onCancel()}>
     <AlertDialogContent icon="calendar" pending={isPending}>
       <AlertDialogHeader>
-        <AlertDialogTitle>Start your {plan.name} trial</AlertDialogTitle>
+        <AlertDialogTitle>开始您的 {plan.name} 试用</AlertDialogTitle>
         <AlertDialogDescription>
-          Your {plan.trialDays > 0 ? `${plan.trialDays}-day ` : ""}trial is free and nothing changes
-          about your bill. You&apos;ll keep paying for {basePlanName} until it ends, then move to{" "}
-          {plan.name} and be charged the difference. End the trial before then to stay on{" "}
+          您的 {plan.trialDays > 0 ? `${plan.trialDays} 天` : ""}试用免费，您的账单不会有任何变化。您将继续支付 {basePlanName} 直到其结束，然后切换至{" "}
+          {plan.name} 并支付差价。在此之前结束试用可继续保留{" "}
           {basePlanName}.
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction
           disabled={isPending}
           onClick={(event) => {
@@ -813,7 +812,7 @@ const TrialConfirmDialog = ({
             onConfirm();
           }}
         >
-          Start free trial
+          开始免费试用
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -873,12 +872,12 @@ export const ProductDetailsSheet = ({
         } else {
           toast({
             tone: "bad",
-            title: "Failed to complete trial setup. Missing payment details. Please try again!"
+            title: "无法完成试用设置。缺少付款详情。请重试！"
           });
         }
         return;
       }
-      toast({ tone: "ok", title: `Your ${trialPlan.name} trial has started.` });
+      toast({ tone: "ok", title: `您的 ${trialPlan.name} 试用已开始。` });
       onClose();
     } catch {
       setTrialPlan(null);
@@ -969,13 +968,13 @@ export const ProductDetailsSheet = ({
           icon="calendar"
           title={
             upgradeTrialName
-              ? `End your ${upgradeTrialName} trial`
-              : `Cancel your ${prod.name} trial`
+              ? `结束您的 ${upgradeTrialName} 试用`
+              : `取消您的 ${prod.name} 试用`
           }
           description={
             upgradeTrialName
-              ? `You'll go back to ${basePlanName} right away and won't be charged anything. This trial can't be restarted later.`
-              : "Canceling returns you to the free tier immediately and stops the trial from converting to a paid plan. This trial can't be restarted later."
+              ? `您将立即恢复为 ${basePlanName}，且不会产生任何费用。此试用之后无法重新开启。`
+              : "取消后您将立即退回免费版，并阻止试用期结束后自动转为付费套餐。此试用之后无法重新开启。"
           }
           reasonLabel={
             upgradeTrialName ? "Why are you ending your trial?" : "Why are you canceling?"
@@ -987,8 +986,8 @@ export const ProductDetailsSheet = ({
             toast({
               tone: "ok",
               title: upgradeTrialName
-                ? `Your ${upgradeTrialName} trial has ended. You're still on ${basePlanName}.`
-                : `Your ${prod.name} trial has been canceled.`
+                ? `您的 ${upgradeTrialName} 试用已结束。您当前仍在使用 ${basePlanName}。`
+                : `您的 ${prod.name} 试用已取消。`
             });
             onClose();
           }}

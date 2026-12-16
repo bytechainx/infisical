@@ -7,30 +7,30 @@ export const MAX_REPORT_RECIPIENTS = 20;
 const REPORT_OPTIONS: ReportOption<OrgAuditReportType>[] = [
   {
     type: OrgAuditReportType.OrgUsageSummary,
-    label: "Usage Summary",
-    description: "Organization-wide counts of active leases, users, and machine identities."
+    label: "用量摘要",
+    description: "全组织范围内的活跃租约、用户和机器身份计数。"
   },
   {
     type: OrgAuditReportType.OrgNeedsAttention,
-    label: "Needs Attention",
+    label: "需要注意",
     description:
-      "Projects ranked by severity: duplicated secrets, stale secrets, failed rotations and syncs, orphaned leases."
+      "按严重程度排序的项目：重复密钥、陈旧密钥、失败的轮换与同步、孤立租约。"
   },
   {
     type: OrgAuditReportType.OrgAuthMethods,
-    label: "Auth Methods (Past 7 Days)",
+    label: "身份验证方式（过去 7 天）",
     description:
-      "How often each machine identity authentication method accessed a secret value over the past week."
+      "过去一周内每种机器身份认证方式访问密钥值的频率。"
   },
   {
     type: OrgAuditReportType.OrgStaticSecretUsage,
-    label: "Static Secret Usage (Past 12 Weeks)",
-    description: "Static secrets created per week over the last twelve weeks."
+    label: "静态密钥使用情况（过去 12 周）",
+    description: "过去 12 周内每周创建的静态密钥数量。"
   },
   {
     type: OrgAuditReportType.OrgSecretAccessVolume,
-    label: "Secret Access Volume (Past 7 Days)",
-    description: "Secret access events per day over the past week."
+    label: "密钥访问量（过去 7 天）",
+    description: "过去一周每天的密钥访问事件。"
   }
 ];
 

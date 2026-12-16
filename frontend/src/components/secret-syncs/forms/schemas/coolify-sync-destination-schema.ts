@@ -10,7 +10,7 @@ export const CoolifySyncDestinationSchema = BaseSecretSyncSchema().merge(
     destination: z.literal(SecretSync.Coolify),
     destinationConfig: z.object({
       resourceType: z.nativeEnum(CoolifyResourceType),
-      resourceId: z.string().trim().min(1, "Resource is required"),
+      resourceId: z.string().trim().min(1, "资源为必填项"),
       resourceName: z.string(),
       scope: z.nativeEnum(CoolifySyncScope)
     })

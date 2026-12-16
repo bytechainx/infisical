@@ -161,12 +161,12 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
       await refetchSyncCertificates();
 
       createNotification({
-        text: "Certificate set as default.",
+        text: "证书已设为默认。",
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Failed to set certificate as default",
+        text: "将证书设为默认失败",
         type: "error"
       });
     }
@@ -182,12 +182,12 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
       await refetchSyncCertificates();
 
       createNotification({
-        text: "Default certificate cleared.",
+        text: "已清除默认证书。",
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Failed to clear default certificate",
+        text: "清除默认证书失败",
         type: "error"
       });
     }
@@ -196,12 +196,12 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Certificates</CardTitle>
+        <CardTitle>证书</CardTitle>
         <CardAction>
           <IconButton
             variant="ghost"
             size="xs"
-            aria-label="Manage certificates and filters"
+            aria-label="管理证书和筛选器"
             isDisabled={!canEdit}
             onClick={onEditCertificates}
           >
@@ -210,7 +210,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
         </CardAction>
       </CardHeader>
       <CardContent>
-        <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">Filters</p>
+        <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">筛选条件</p>
         {filterFields ? (
           <div
             className="mb-4 grid gap-x-8"
@@ -226,8 +226,8 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
         ) : (
           <p className="mb-4 text-sm text-muted">
             {pkiSync.applicationId
-              ? "No filters set. Edit this sync to choose certificates."
-              : "This sync is not attached to an Application, so its certificates cannot be changed."}
+              ? "未设置筛选条件。编辑此同步以选择证书。"
+              : "此同步未关联到应用，因此无法更改其证书。"}
           </p>
         )}
         {syncCertificates.length === 0 ? (
@@ -235,7 +235,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
             <EmptyMedia variant="icon">
               <ScrollTextIcon />
             </EmptyMedia>
-            <EmptyTitle>No certificates are part of this certificate sync</EmptyTitle>
+            <EmptyTitle>此证书同步中不包含任何证书</EmptyTitle>
           </Empty>
         ) : (
           <>
@@ -243,11 +243,11 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-full">SAN / CN</TableHead>
-                  <TableHead>Certificate Status</TableHead>
-                  <TableHead>Serial Number</TableHead>
-                  <TableHead>External ID</TableHead>
-                  <TableHead>Sync Status</TableHead>
-                  <TableHead>Expires At</TableHead>
+                  <TableHead>证书状态</TableHead>
+                  <TableHead>序列号</TableHead>
+                  <TableHead>外部 ID</TableHead>
+                  <TableHead>同步状态</TableHead>
+                  <TableHead>到期时间</TableHead>
                   {supportsDefaultCertificate && <TableHead />}
                 </TableRow>
               </TableHeader>
@@ -303,7 +303,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                             </TooltipContent>
                           </Tooltip>
                           {supportsDefaultCertificate && isDefaultCertificate && (
-                            <Badge variant="neutral">Default</Badge>
+                            <Badge variant="neutral">默认</Badge>
                           )}
                         </div>
                       </TableCell>
@@ -315,7 +315,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                       <TableCell isTruncatable>
                         <div
                           className="truncate"
-                          title={syncCert.certificateSerialNumber || "Unknown"}
+                          title={syncCert.certificateSerialNumber || "未知"}
                         >
                           {truncateSerialNumber(syncCert.certificateSerialNumber)}
                         </div>
@@ -348,7 +348,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                               <span className="inline-block">
                                 <Badge variant="danger">
                                   <TriangleAlertIcon />
-                                  Failed
+                                  失败
                                 </Badge>
                               </span>
                             </TooltipTrigger>
@@ -366,7 +366,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                           <span className={isExpired ? "text-danger" : undefined}>
                             {syncCert.certificateNotAfter
                               ? new Date(syncCert.certificateNotAfter).toLocaleDateString()
-                              : "Unknown"}
+                              : "未知"}
                           </span>
                           {hasAutoRenewal && daysUntilRenewal !== null && (
                             <Tooltip>
@@ -375,7 +375,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                                   <HistoryIcon className="size-3.5" />
                                 </span>
                               </TooltipTrigger>
-                              <TooltipContent>Auto-renews in {daysUntilRenewal}d</TooltipContent>
+                              <TooltipContent>距自动续期还有 {daysUntilRenewal}d</TooltipContent>
                             </Tooltip>
                           )}
                         </div>
@@ -388,7 +388,7 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                                 <IconButton
                                   size="xs"
                                   variant="ghost"
-                                  aria-label="Certificate actions"
+                                  aria-label="证书操作"
                                   isDisabled={!canEdit}
                                 >
                                   <EllipsisIcon />
@@ -397,13 +397,13 @@ export const PkiSyncCertificatesSection = ({ pkiSync, onEditCertificates }: Prop
                               <DropdownMenuContent align="end">
                                 {isDefaultCertificate ? (
                                   <DropdownMenuItem onClick={handleClearDefault}>
-                                    Unset Default
+                                    取消默认设置
                                   </DropdownMenuItem>
                                 ) : (
                                   <DropdownMenuItem
                                     onClick={() => handleSetAsDefault(syncCert.certificateId)}
                                   >
-                                    Set as Default
+                                    设为默认
                                   </DropdownMenuItem>
                                 )}
                               </DropdownMenuContent>

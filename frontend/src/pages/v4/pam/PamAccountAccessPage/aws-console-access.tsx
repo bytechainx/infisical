@@ -67,8 +67,8 @@ export const AwsConsoleAccess = ({ account }: { account: TPamAccount }) => {
   if (step === "mfa")
     return (
       <AccessPending
-        title="MFA verification"
-        label="Complete multi-factor authentication in the pop-up window"
+        title="MFA 验证"
+        label="在弹出窗口中完成多因素认证"
       />
     );
   if (step === "loading")
@@ -76,10 +76,10 @@ export const AwsConsoleAccess = ({ account }: { account: TPamAccount }) => {
       <AccessPending
         title={
           <ProviderLabel kind="app-connection" value={AppConnection.AWS}>
-            AWS Console
+            AWS 控制台
           </ProviderLabel>
         }
-        label="Connecting to AWS"
+        label="正在连接到 AWS"
       />
     );
   return (

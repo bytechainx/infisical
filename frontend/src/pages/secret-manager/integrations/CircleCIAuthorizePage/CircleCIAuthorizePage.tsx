@@ -66,7 +66,7 @@ export const CircleCIAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize CircleCI Integration" />
+      <PageTitle title="授权 CircleCI 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -74,13 +74,12 @@ export const CircleCIAuthorizePage = () => {
               src="/images/integrations/CircleCI.png"
               height={30}
               width={30}
-              alt="CircleCI logo"
+              alt="CircleCI 徽标"
             />
-            <span>CircleCI Integration</span>
+            <span>CircleCI 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding your API Token, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加 API 令牌后，系统将提示您为特定的 Infisical 项目和环境设置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -90,7 +89,7 @@ export const CircleCIAuthorizePage = () => {
                 href="https://infisical.com/docs/integrations/cicd/circleci"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -98,7 +97,7 @@ export const CircleCIAuthorizePage = () => {
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="circleci-circleci-api-token">CircleCI API Token</FieldLabel>
+            <FieldLabel htmlFor="circleci-circleci-api-token">CircleCI API 令牌</FieldLabel>
             <Input
               placeholder=""
               value={apiKey}
@@ -116,7 +115,7 @@ export const CircleCIAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to CircleCI
+            连接到 CircleCI
           </Button>
         </CardFooter>
       </Card>

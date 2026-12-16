@@ -32,48 +32,48 @@ export const PLATFORMS: Record<SandboxPlatform, TPlatformDetails> = {
   [SandboxPlatform.Modal]: {
     name: "Modal",
     logo: "Modal.svg",
-    description: "The proxy runs in a sidecar next to each sandbox, so nothing else can reach it.",
+    description: "代理运行在每个沙箱旁的 Sidecar 中，因此其他任何组件都无法访问它。",
     guideUrl: AgentVaultDocsUrls.modalGuide
   },
   [SandboxPlatform.Daytona]: {
     name: "Daytona",
     logo: "Daytona.png",
     description:
-      "The proxy runs in its own sandbox, and only the agent's linked sandbox can reach it.",
+      "代理运行在独立沙箱中，仅关联的 Agent 沙箱可以访问它。",
     guideUrl: AgentVaultDocsUrls.daytonaGuide
   },
   [SandboxPlatform.E2B]: {
     name: "E2B",
     logo: "E2B.svg",
-    description: "Each sandbox sends its traffic to one proxy you run, over SOCKS5.",
+    description: "每个沙箱都会通过 SOCKS5 将其流量发送至您运行的一个代理。",
     guideUrl: AgentVaultDocsUrls.e2bGuide
   },
   [SandboxPlatform.Docker]: {
     name: "Docker",
     logo: "Docker.png",
     description:
-      "The proxy runs in a container beside each agent's container, on a network with no internet access.",
+      "代理运行在每个 Agent 容器旁边的容器中，且位于无互联网访问的网络中。",
     guideUrl: AgentVaultDocsUrls.dockerGuide
   },
   [SandboxPlatform.Kubernetes]: {
     name: "Kubernetes",
     logo: "Kubernetes.png",
     description:
-      "The proxy runs in your cluster, and an orchestrator starts each agent's pod with its own session.",
+      "代理运行在您的集群中，由编排器为每个 Agent 的 Pod 启动其专属会话。",
     guideUrl: AgentVaultDocsUrls.kubernetesSetupGuide
   },
   [SandboxPlatform.AwsNitro]: {
     name: "Nitro Sandboxes",
     logo: "Amazon Web Services.png",
     description:
-      "Each agent's pod runs in its own Nitro Sandbox on Amazon EKS, and can only connect to the proxy.",
+      "每个 Agent 的 Pod 均在 Amazon EKS 上各自独立的 Nitro Sandbox 中运行，且只能连接到代理。",
     guideUrl: AgentVaultDocsUrls.awsNitroGuide
   },
   [SandboxPlatform.Cursor]: {
     name: "Cursor Cloud Agents",
     logo: "Cursor.svg",
     description:
-      "Self-hosted workers in your Kubernetes cluster, where a spawn hook gives each run its own session.",
+      "Kubernetes 集群中的自托管 Worker，其中启动钩子会为每次运行分配独立会话。",
     guideUrl: AgentVaultDocsUrls.cursorGuide
   }
 };
@@ -138,7 +138,7 @@ export const CopyPromptButton = ({ prompt }: { prompt: string }) => {
       }}
     >
       {isCopied ? <CheckIcon /> : <CopyIcon />}
-      {isCopied ? "Copied" : "Copy Prompt"}
+      {isCopied ? "已复制" : "复制提示词"}
     </Button>
   );
 };
@@ -179,7 +179,7 @@ export const SandboxPlatformPanel = ({
 
       {hasLanguages && (
         <Tabs value={language} onValueChange={(value) => onLanguageChange(value as ScriptLanguage)}>
-          <TabsList aria-label="Language">
+          <TabsList aria-label="语言">
             {scriptLanguagesFor(platform).map((scriptLanguage) => {
               const Icon = LANGUAGE_ICONS[scriptLanguage];
               return (
@@ -194,7 +194,7 @@ export const SandboxPlatformPanel = ({
       )}
 
       <Tabs value={String(activeIndex)} onValueChange={(value) => setFileIndex(Number(value))}>
-        <TabsList variant="av" aria-label="Files">
+        <TabsList variant="av" aria-label="文件">
           {scripts.map((script, index) => (
             <TabsTrigger key={script.fileName} value={String(index)}>
               {script.fileName}

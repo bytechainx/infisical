@@ -15,10 +15,10 @@ export const SpaceliftSyncOptionsReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Mark as Secret</DetailLabel>
+      <DetailLabel>标记为密钥</DetailLabel>
       <DetailValue>
         <Badge variant={writeOnly ? "success" : "neutral"}>
-          {writeOnly ? "Enabled" : "Disabled"}
+          {writeOnly ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>
@@ -36,26 +36,26 @@ export const SpaceliftSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Context</DetailLabel>
+        <DetailLabel>上下文</DetailLabel>
         <DetailValue>{contextName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Context ID</DetailLabel>
+        <DetailLabel>上下文 ID</DetailLabel>
         <DetailValue>{contextId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Config Type</DetailLabel>
+        <DetailLabel>配置类型</DetailLabel>
         <DetailValue>
-          {configType === SpaceliftConfigType.FileMount ? "File Mount" : "Environment Variables"}
+          {configType === SpaceliftConfigType.FileMount ? "文件挂载" : "环境变量"}
         </DetailValue>
       </Detail>
       {configType === SpaceliftConfigType.FileMount && (
         <Detail>
-          <DetailLabel>File Format</DetailLabel>
+          <DetailLabel>文件格式</DetailLabel>
           <DetailValue>
             {fileMountFormat === SpaceliftFileMountFormat.SecretPerFile
-              ? "One Secret Per File"
-              : ".env File"}
+              ? "每个文件一个密钥"
+              : ".env 文件"}
           </DetailValue>
         </Detail>
       )}
@@ -63,8 +63,8 @@ export const SpaceliftSyncReviewFields = () => {
         <Detail>
           <DetailLabel>
             {fileMountFormat === SpaceliftFileMountFormat.SecretPerFile
-              ? "Directory Path"
-              : "File Path"}
+              ? "目录路径"
+              : "文件路径"}
           </DetailLabel>
           <DetailValue>{mountPath}</DetailValue>
         </Detail>

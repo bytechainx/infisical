@@ -59,7 +59,7 @@ export const useConnectionOptions = <T,>(
 export function InfoTip({ content }: { content: ReactNode }) {
   return (
     <Tooltip content={content}>
-      <Button type="button" variant="ghost" size="icon-xs" aria-label="More information">
+      <Button type="button" variant="ghost" size="icon-xs" aria-label="更多信息">
         <Icon name="info" />
       </Button>
     </Tooltip>
@@ -97,7 +97,7 @@ export function RotationField({
       <Inline gap={4} wrap={false}>
         <FieldLabel htmlFor={id}>
           {label}
-          {optional && " (optional)"}
+          {optional && "（可选）"}
         </FieldLabel>
         {tooltip && <InfoTip content={tooltip} />}
         {help}
@@ -333,11 +333,11 @@ export function SecretsMappingFields({
   const { control } = useRotationForm();
   return (
     <FieldMapping
-      legend="Rotated credential mappings"
+      legend="已轮换凭据映射"
       sourceHeader="Rotated credentials"
       targetHeader="Secret name"
       targetHint={
-        <InfoTip content="The name of the secret that the active credentials will be mapped to." />
+        <InfoTip content="活动凭证将映射到的密钥名称。" />
       }
     >
       {items.map((item) => (
@@ -391,7 +391,7 @@ export function PasswordRequirementsFields({
       );
   return (
     <FieldSet>
-      <FieldLegend variant="label">Password Requirements</FieldLegend>
+      <FieldLegend variant="label">密码要求</FieldLegend>
       <Grid columns={2} gap={16}>
         {PASSWORD_FIELDS.map(([path, label]) => (
           <TextField
@@ -404,7 +404,7 @@ export function PasswordRequirementsFields({
         ))}
         <TextField
           name="parameters.passwordRequirements.allowedSymbols"
-          label="Allowed Symbols"
+          label="允许的符号"
           placeholder="-_.~!*"
           defaultValue={defaultRequirements.allowedSymbols}
         />
@@ -415,11 +415,10 @@ export function PasswordRequirementsFields({
 
 export function CreateUserStatementAlert({ statement }: { statement: string }) {
   return (
-    <Alert tone="info" title="Example Create User Statement">
+    <Alert tone="info" title="创建用户语句示例">
       <Stack gap={12}>
         <p>
-          Rotation needs two database users that only Infisical manages. Changing their login after
-          rotation can break it. Adapt this example as needed.
+          轮换需要两个仅由 Infisical 管理的数据库用户。轮换后更改其登录信息可能会破坏轮换功能。请根据需要调整此示例。
         </p>
         <div className={styles.statement}>
           <CodeBlock
@@ -430,7 +429,7 @@ export function CreateUserStatementAlert({ statement }: { statement: string }) {
             style={{ paddingInlineEnd: "var(--cipher-space-40)" }}
           />
           <span className={styles.statementCopy}>
-            <CopyButton value={statement} label="Copy statement" iconOnly />
+            <CopyButton value={statement} label="复制语句" iconOnly />
           </span>
         </div>
       </Stack>
@@ -448,7 +447,7 @@ export function ReviewSection({
   label: string;
   items: (readonly [string, ReactNode])[];
 }) {
-  const none = <SmallText muted>None</SmallText>;
+  const none = <SmallText muted>无</SmallText>;
   return (
     <Stack gap={12}>
       <Heading level={3} size="subsection">
@@ -470,7 +469,7 @@ export function PasswordRequirementsReview({
   if (!requirements) return null;
   return (
     <ReviewSection
-      label="Password Requirements"
+      label="密码要求"
       items={[
         ["Length", requirements.length],
         ["Minimum Digits", requirements.required.digits],

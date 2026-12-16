@@ -118,16 +118,16 @@ function AzureEntraIdFields({
           render={({ field, fieldState: { error } }) => (
             <Field
               wide
-              label="Users"
-              description="A unique dynamic secret is created for each selected user."
+              label="用户"
+              description="系统会为每个所选用户创建一个唯一的动态密钥。"
               error={fieldError(error)}
             >
               <Combobox
-                label="Users"
+                label="用户"
                 multiple
                 disabled={!isConfigured}
                 invalid={Boolean(error)}
-                placeholder="Select users..."
+                placeholder="选择用户..."
                 options={users.map((user) => ({
                   value: user.id,
                   label: `${user.name} (${user.email})`
@@ -153,7 +153,7 @@ export const azureEntraIdFlowProvider = defineFlowProvider({
   getDefaultValues: getAzureEntraIdCreateDefaultValues,
   toPayload: getAzureEntraIdCreatePayload,
   Renderer: AzureEntraIdFields,
-  commonFields: { name: { label: "Secret Prefix" } },
+  commonFields: { name: { label: "密钥前缀" } },
   submitLabel: "Submit",
   edit: {
     schema: azureEntraIdEditFormSchema,

@@ -48,7 +48,7 @@ export const QuickSearchMetadataList = ({ metadata = [], onApplyFilter }: Props)
                 }}
               >
                 <FilterIcon />
-                Apply Filter
+                应用筛选
               </Button>
             </div>
           </HoverCardContent>

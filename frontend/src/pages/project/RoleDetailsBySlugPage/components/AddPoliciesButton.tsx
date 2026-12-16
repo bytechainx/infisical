@@ -57,11 +57,11 @@ const VaultImportControls = ({ projectId, isDisabled, onOpenModal }: VaultImport
       <TooltipTrigger asChild>
         <DropdownMenuItem onClick={() => onOpenModal(vaultAppConnections)} isDisabled={isDisabled}>
           <DownloadIcon />
-          Add from HashiCorp Vault
+          从 HashiCorp Vault 添加
         </DropdownMenuItem>
       </TooltipTrigger>
       <TooltipContent side="left">
-        Only authorized users can import policies from HashiCorp Vault
+        仅授权用户可以从 HashiCorp Vault 导入策略
       </TooltipContent>
     </Tooltip>
   );
@@ -102,7 +102,7 @@ export const AddPoliciesButton = ({
             variant="outline"
           >
             <PlusIcon />
-            Add Policies
+            添加策略
           </Button>
         </PolicySelectionPopover>
         <DropdownMenu
@@ -110,7 +110,7 @@ export const AddPoliciesButton = ({
           onOpenChange={(isOpen) => handlePopUpToggle("addPolicyOptions", isOpen)}
         >
           <DropdownMenuTrigger asChild>
-            <IconButton type="button" variant="outline" aria-label="Open policy options">
+            <IconButton type="button" variant="outline" aria-label="打开策略选项">
               <ChevronDownIcon />
             </IconButton>
           </DropdownMenuTrigger>
@@ -123,7 +123,7 @@ export const AddPoliciesButton = ({
               isDisabled={isDisabled}
             >
               <LayersIcon />
-              Add From Template
+              从模板添加
             </DropdownMenuItem>
             {projectId && (
               <VaultImportControls

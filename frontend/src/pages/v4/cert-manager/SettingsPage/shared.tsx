@@ -32,7 +32,7 @@ export const PermissionGuard = ({
   children: ReactNode;
 }) => {
   const { permission, isPending } = useSettingsPermission();
-  if (isPending) return <Loader label="Checking access" />;
+  if (isPending) return <Loader label="正在检查访问权限" />;
   if (!allowed(permission)) return <AccessRestricted missing={[missing]} />;
   return children;
 };

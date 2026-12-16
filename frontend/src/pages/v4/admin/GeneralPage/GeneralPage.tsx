@@ -29,7 +29,7 @@ enum SignUpMode {
 
 const ALL_ORGANIZATIONS = "all";
 const NOTICE_HINT = "Supports HTML, Markdown, and plain text.";
-const storageHostnamesSchema = z.string().array().max(50, "Add at most 50 hostnames");
+const storageHostnamesSchema = z.string().array().max(50, "最多添加 50 个主机名");
 
 const useSave = () => {
   const update = useV4Adapter("admin").useUpdateServerConfig();
@@ -53,7 +53,7 @@ const SignUpCard = ({ config }: { config: TServerConfig }) => {
     draft.mode === SignUpMode.Anyone ? parsed.error?.issues[0]?.message : undefined;
   return (
     <SettingsCard
-      title="Allow user signups"
+      title="允许用户注册"
       dirty={draft.mode !== initial.mode || draft.domain !== initial.domain}
       saveDisabledReason={domainError ? "Fix the allowed email domains first" : undefined}
       onDiscard={() => setDraft(initial)}
@@ -65,21 +65,21 @@ const SignUpCard = ({ config }: { config: TServerConfig }) => {
         saved("Signup settings updated");
       }}
     >
-      <Field label="Signup mode">
+      <Field label="注册模式">
         <Select
-          label="Signup mode"
+          label="注册模式"
           value={draft.mode}
           onChange={(mode) => setDraft({ ...draft, mode: mode as SignUpMode })}
           options={[
-            { value: SignUpMode.Disabled, label: "Disabled" },
-            { value: SignUpMode.Anyone, label: "Anyone" }
+            { value: SignUpMode.Disabled, label: "已禁用" },
+            { value: SignUpMode.Anyone, label: "任何人" }
           ]}
         />
       </Field>
       {draft.mode === SignUpMode.Anyone && (
         <Field
-          label="Allowed email domains"
-          description="Leave blank to allow any email domain."
+          label="允许的邮箱域名"
+          description="留空则允许任何邮箱域名。"
           error={domainError}
         >
           <Input
@@ -102,8 +102,8 @@ const DefaultOrganizationCard = ({ config }: { config: TServerConfig }) => {
   const [draft, setDraft] = useState(initial);
   return (
     <SettingsCard
-      title="Default organization"
-      description="SAML, LDAP, OIDC and GitHub logins are scoped to this organization."
+      title="默认组织"
+      description="SAML、LDAP、OIDC 和 GitHub 登录的作用域限定为此组织。"
       dirty={draft !== initial}
       onDiscard={() => setDraft(initial)}
       onSave={async () => {
@@ -111,13 +111,13 @@ const DefaultOrganizationCard = ({ config }: { config: TServerConfig }) => {
         saved("Default organization updated");
       }}
     >
-      <Field label="Organization">
+      <Field label="组织">
         <Combobox
-          label="Organization"
+          label="组织"
           value={draft || ALL_ORGANIZATIONS}
           onChange={(next) => setDraft(next === ALL_ORGANIZATIONS ? "" : next)}
           options={[
-            { value: ALL_ORGANIZATIONS, label: "Allow all organizations" },
+            { value: ALL_ORGANIZATIONS, label: "允许所有组织" },
             ...organizations.map((org) => ({ value: org.id, label: org.name }))
           ]}
         />
@@ -130,17 +130,17 @@ const TrustLdapEmailsCard = ({ config }: { config: TServerConfig }) => {
   const update = useV4Adapter("admin").useUpdateServerConfig();
   const { value, save, status, pending } = useAutosave({
     value: config.trustLdapEmails ?? false,
-    errorMessage: "Couldn't update LDAP email verification. Try again.",
+    errorMessage: "无法更新 LDAP 邮箱验证。请重试。",
     onSave: async (trustLdapEmails) => {
       await update.mutateAsync({ trustLdapEmails });
       saved("LDAP email verification setting updated");
     }
   });
   return (
-    <SettingsCard title="LDAP email verification" saveStatus={status}>
+    <SettingsCard title="LDAP 邮箱验证" saveStatus={status}>
       <Checkbox
-        label="Trust LDAP emails"
-        description="Users provisioned through LDAP skip email verification on first login. SAML and OIDC users are unaffected."
+        label="信任 LDAP 邮箱"
+        description="通过 LDAP 预配的用户在首次登录时跳过邮箱验证。SAML 和 OIDC 用户不受影响。"
         checked={value}
         disabled={pending}
         onChange={(checked) => save(checked)}
@@ -158,8 +158,8 @@ const NoticesCard = ({ config }: { config: TServerConfig }) => {
   const [draft, setDraft] = useState(initial);
   return (
     <SettingsCard
-      title="Notices"
-      description="Shown during sign in and around every page of a session."
+      title="通知"
+      description="在登录期间以及会话的每个页面周边显示。"
       dirty={
         draft.authConsentContent !== initial.authConsentContent ||
         draft.pageFrameContent !== initial.pageFrameContent
@@ -170,15 +170,15 @@ const NoticesCard = ({ config }: { config: TServerConfig }) => {
         saved("Notices updated");
       }}
     >
-      <Field label="Auth consent content" description={NOTICE_HINT}>
+      <Field label="认证同意书内容" description={NOTICE_HINT}>
         <Textarea
           rows={8}
-          placeholder="**Auth Consent Message**"
+          placeholder="**认证同意消息**"
           value={draft.authConsentContent}
           onChange={(event) => setDraft({ ...draft, authConsentContent: event.target.value })}
         />
       </Field>
-      <Field label="Page frame content" description={NOTICE_HINT}>
+      <Field label="页面框架内容" description={NOTICE_HINT}>
         <Textarea
           rows={8}
           placeholder='<div style="background-color: red">TOP SECRET</div>'
@@ -199,8 +199,8 @@ const StorageHostnamesCard = ({ config }: { config: TServerConfig }) => {
   const error = hostnameError ?? limitError;
   return (
     <SettingsCard
-      title="Allowed storage hostnames"
-      description="Lets S3-compatible storage connections and session playback use your own storage servers, such as MinIO."
+      title="允许的存储主机名"
+      description="允许 S3 兼容存储连接和会话回放使用您自己的存储服务器（例如 MinIO）。"
       dirty={draft.join("\n") !== initial.join("\n")}
       onDiscard={() => {
         setDraft(initial);
@@ -211,18 +211,18 @@ const StorageHostnamesCard = ({ config }: { config: TServerConfig }) => {
         await save({ allowedStorageHostnames: draft });
         toast({
           tone: "ok",
-          title: "Allowed storage hostnames updated",
-          description: "Reload the page before using them in this tab."
+          title: "已更新允许的存储主机名",
+          description: "在此标签页中使用它们之前，请先重新加载页面。"
         });
       }}
     >
-      <Field label="Hostnames" description="Include the port if it isn't 443." error={error}>
+      <Field label="主机名" description="如果端口不是 443，请包含端口号。" error={error}>
         <Combobox
           multiple
           mono
-          label="Hostnames"
+          label="主机名"
           placeholder="minio.example.com"
-          emptyText="Type a hostname and press Enter"
+          emptyText="输入主机名并按 Enter"
           options={draft.map((hostname) => ({ value: hostname, label: hostname }))}
           value={draft}
           invalid={Boolean(error)}
@@ -257,8 +257,8 @@ const UsageReportCard = () => {
   return (
     <SettingsCard
       flush
-      title="Offline usage reports"
-      description="A signed report for offline license compliance and billing verification."
+      title="离线用量报告"
+      description="用于离线许可证合规性与账单核验的已签名报告。"
       action={
         <Button
           variant="outline"
@@ -270,7 +270,7 @@ const UsageReportCard = () => {
             try {
               const { csvContent, filename } = await generate.mutateAsync();
               downloadFile(csvContent, filename, "text/csv");
-              toast({ tone: "ok", title: "Usage report downloaded", description: filename });
+              toast({ tone: "ok", title: "已下载用量报告", description: filename });
             } catch {
               // The global mutation error handler already reports the failure.
             } finally {
@@ -278,7 +278,7 @@ const UsageReportCard = () => {
             }
           }}
         >
-          Generate report
+          生成报告
         </Button>
       }
     />
@@ -291,17 +291,17 @@ export const GeneralPage = () => {
   if (!config)
     return (
       <Stack gap={24}>
-        <PageTitle title="Server settings" />
-        <PageHeader title="General" />
-        <SettingsCard title="Allow user signups" loading onSave={noop} />
-        <SettingsCard title="Default organization" loading onSave={noop} />
-        <SettingsCard title="LDAP email verification" loading />
+        <PageTitle title="服务器设置" />
+        <PageHeader title="常规" />
+        <SettingsCard title="允许用户注册" loading onSave={noop} />
+        <SettingsCard title="默认组织" loading onSave={noop} />
+        <SettingsCard title="LDAP 邮箱验证" loading />
       </Stack>
     );
   return (
     <Stack gap={24}>
-      <PageTitle title="Server settings" />
-      <PageHeader title="General" />
+      <PageTitle title="服务器设置" />
+      <PageHeader title="常规" />
       <SignUpCard key={`${config.allowSignUp}:${config.allowedSignUpDomain}`} config={config} />
       <DefaultOrganizationCard key={config.defaultAuthOrgId ?? ""} config={config} />
       <TrustLdapEmailsCard config={config} />

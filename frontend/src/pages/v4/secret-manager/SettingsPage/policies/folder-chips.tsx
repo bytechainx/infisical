@@ -62,7 +62,7 @@ export const FolderChips = ({ grants }: { grants: TProjectFolderGrant[] }) => {
           <HoverCard openDelay={150} closeDelay={100}>
             <HoverCardTrigger asChild>
               <Badge tone="outline" asChild>
-                <button type="button" className={styles.more}>{`+${hidden.length} more`}</button>
+                <button type="button" className={styles.more}>{`+${hidden.length} 更多`}</button>
               </Badge>
             </HoverCardTrigger>
             <HoverCardContent align="start">
@@ -78,7 +78,7 @@ export const FolderChips = ({ grants }: { grants: TProjectFolderGrant[] }) => {
         )}
       </span>
       <span ref={measure} className={styles.ruler} aria-hidden="true">
-        <Badge tone="outline">{`+${grants.length} more`}</Badge>
+        <Badge tone="outline">{`+${grants.length} 更多`}</Badge>
         {grants.map((grant) => (
           <FolderChip key={grant.id} grant={grant} />
         ))}

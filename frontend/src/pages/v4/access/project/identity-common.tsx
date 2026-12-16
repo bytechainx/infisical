@@ -54,12 +54,12 @@ export const ManagedByBadge = ({ identity }: { identity: Pick<Identity, "project
   isProjectManaged(identity) ? (
     <Badge tone="soft">
       <Icon name="folder" />
-      Project
+      项目
     </Badge>
   ) : (
     <Badge tone="outline">
       <Icon name="building" />
-      Organization
+      组织
     </Badge>
   );
 
@@ -113,22 +113,22 @@ export const AssumePrivilegesDialog = ({
   };
   return (
     <AlertDialog open={Boolean(identityId)} onOpenChange={onOpenChange}>
-      <AlertDialogContent confirmText="assume" pending={pending}>
+      <AlertDialogContent confirmText="假设" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Assume privileges of this machine identity</AlertDialogTitle>
+          <AlertDialogTitle>代入此机器身份的特权</AlertDialogTitle>
           <AlertDialogDescription>
-            Your privileges become this machine identity&apos;s for one hour.
+            您的特权将在一小时内授予此机器身份。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             onClick={(event) => {
               event.preventDefault();
               run();
             }}
           >
-            Assume privileges
+            临时提权
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -196,18 +196,18 @@ export const IdentityRemovalDialog = ({
       <AlertDialogContent
         tone="danger"
         pending={pending}
-        confirmText={isProjectIdentity ? "delete" : "remove"}
+        confirmText={isProjectIdentity ? "删除" : "移除"}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle>{isProjectIdentity ? `Delete ${name}?` : removeTitle}</AlertDialogTitle>
+          <AlertDialogTitle>{isProjectIdentity ? `删除 ${name}？` : removeTitle}</AlertDialogTitle>
           <AlertDialogDescription>
             {isProjectIdentity
-              ? "Deletes the machine identity and revokes its access. This cannot be undone."
-              : `It loses access to ${accessThis(projectType)} but stays in the organization.`}
+              ? "将删除该机器身份并吊销其访问权限。此操作无法撤销。"
+              : `它将失去对 ${accessThis(projectType)} 的访问权限，但仍保留在组织中。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={(event) => {
@@ -215,7 +215,7 @@ export const IdentityRemovalDialog = ({
               run();
             }}
           >
-            {isProjectIdentity ? "Delete" : "Remove"}
+            {isProjectIdentity ? "删除" : "移除"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -293,10 +293,10 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
     if (state.status === "failed") {
       return {
         head: (
-          <Status icon={<CircleXIcon />} tone="danger" title="Couldn't Authorize">
+          <Status icon={<CircleXIcon />} tone="danger" title="无法授权">
             {state.message}
             {stored && isStoredConnected && isSignInChanged && (
-              <> The sign-in settings changed, so saving signs the service out.</>
+              <> 登录设置已更改，因此保存操作将退出该服务的登录。</>
             )}
           </Status>
         ),
@@ -309,7 +309,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
     if (isNewlyAuthorized) {
       return {
         head: (
-          <Status icon={<CheckIcon />} title={isStoredConnected ? "Reauthorized" : "Authorized"} />
+          <Status icon={<CheckIcon />} title={isStoredConnected ? "已重新授权" : "已授权"} />
         ),
         details: <Scopes granted={scopes} requested={[]} />
       };
@@ -325,7 +325,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
               ]
             }
           >
-            Continue in the window that opened.
+            请在已打开的窗口中继续。
           </Status>
         )
       };
@@ -333,8 +333,8 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
     if (isServerUrlChanged) {
       return {
         head: (
-          <Status icon={<TriangleAlertIcon />} tone="warning" title="Authorize Again">
-            The server URL changed, so authorize the server again. Its sign-in is for the old URL.
+          <Status icon={<TriangleAlertIcon />} tone="warning" title="重新授权">
+            服务器 URL 已更改，请重新授权该服务器。当前的登录信息对应的是旧 URL。
           </Status>
         )
       };
@@ -343,7 +343,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
       return {
         head: (
           <Status title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NotConnected]}>
-            Sign in from your app. Its redirect URI finishes the sign-in there.
+            请从您的应用登录。其重定向 URI 将在那里完成登录。
           </Status>
         )
       };
@@ -351,9 +351,8 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
     if (stored && isStoredConnected && isSignInChanged) {
       return {
         head: (
-          <Status icon={<TriangleAlertIcon />} tone="warning" title="Saving Signs the Service Out">
-            The sign-in settings changed, so the current authorization stops working. Authorize
-            again, or save and authorize later.
+          <Status icon={<TriangleAlertIcon />} tone="warning" title="保存后将注销该服务">
+            登录设置已更改，因此当前授权将失效。请重新授权，或先保存稍后再授权。
           </Status>
         )
       };
@@ -362,8 +361,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
       return {
         head: (
           <Status title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NotConnected]}>
-            Sessions can&apos;t use this service until it is authorized. You can save it first and
-            authorize it later.
+            在获得授权之前，会话无法使用此服务。您可以先保存，稍后再授权。
           </Status>
         )
       };
@@ -376,7 +374,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
           tone="danger"
           title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NeedsReauthorization]}
         >
-          {stored.lastError ?? `${host} no longer accepts this authorization.`}
+          {stored.lastError ?? `${host} 不再接受此授权。`}
         </Status>
       );
     } else if (stored.status === AgentVaultOauthStatus.NeedsAdditionalScopes) {
@@ -386,7 +384,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
           tone="warning"
           title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NeedsAdditionalScopes]}
         >
-          An agent requested scopes that aren&apos;t granted yet. Reauthorize to add them.
+          代理请求了尚未授予的权限范围。请重新授权以添加这些范围。
         </Status>
       );
     } else {
@@ -413,7 +411,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
                   )}
                 >
                   <InfoIcon className="size-3 shrink-0" />
-                  The last token refresh failed.
+                  上次令牌刷新失败。
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">{stored.lastError}</TooltipContent>
@@ -453,17 +451,17 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
       <div className="flex shrink-0 items-center gap-2">
         <Button type="button" variant="outline" size="sm" isDisabled>
           <Spinner size="xs" className="m-0 shrink-0" variant="av" />
-          Waiting for sign-in...
+          等待登录...
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={cancel}>
-          Cancel
+          取消
         </Button>
       </div>
     );
   } else if (isAppRedirect) {
     authorizeAction = (
       <span className="max-w-xs shrink-0 text-right text-xs text-muted">
-        Sign in from your app. Its redirect URI finishes the sign-in there.
+        请从您的应用登录。其重定向 URI 将在那里完成登录。
       </span>
     );
   }
@@ -484,10 +482,9 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
       {!oauthUsesVariable && (
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Each Member Connects Their Own Account</FieldTitle>
+            <FieldTitle>每位成员连接各自的账户</FieldTitle>
             <FieldDescription>
-              A session uses the account of whoever started it, or of the user it was started on
-              behalf of. Members connect from the access bundle page.{" "}
+              会话使用发起人（或被代为发起会话的用户）的账户。成员从访问包页面进行连接。{" "}
               <a
                 href={
                   isMcp
@@ -498,14 +495,14 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-foreground"
               >
-                Learn more
+                了解更多
                 <ExternalLinkIcon className="size-3" />
               </a>
             </FieldDescription>
           </FieldContent>
           <Toggle
             id={memberSwitchId}
-            aria-label="Each member connects their own account"
+            aria-label="每位成员连接各自的账户"
             variant="av"
             checked={isMemberProvided}
             onCheckedChange={changeMemberProvided}
@@ -533,7 +530,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
             <FieldError>{errors.oauthAuthorizationId?.message}</FieldError>
           ) : (
             <Field>
-              <FieldLabel>Authorization</FieldLabel>
+              <FieldLabel>授权</FieldLabel>
               <FieldContent>
                 <div className="flex flex-col gap-3">
                   {notice === "registration" && !isWaiting && (
@@ -541,19 +538,16 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
                       <TriangleAlertIcon />
                       {isOAuthAdvertised ? (
                         <>
-                          <AlertTitle>{host} needs your own OAuth app</AlertTitle>
+                          <AlertTitle>{host} 需要您自己的 OAuth 应用</AlertTitle>
                           <AlertDescription>
-                            It doesn&apos;t let Infisical register a client. Enter your OAuth
-                            app&apos;s client ID and secret, then authorize again.
+                            它不允许 Infisical 注册客户端。请输入您的 OAuth 应用客户端 ID 和客户端密钥，然后重新授权。
                           </AlertDescription>
                         </>
                       ) : (
                         <>
-                          <AlertTitle>{host} doesn&apos;t look like it uses OAuth</AlertTitle>
+                          <AlertTitle>{host} 似乎未使用 OAuth</AlertTitle>
                           <AlertDescription>
-                            It answered, but sent no OAuth challenge and serves no OAuth metadata.
-                            Check the server URL. If the server does use OAuth, enter your OAuth
-                            app&apos;s client ID and secret, then authorize again.
+                            服务器已响应，但未发送 OAuth 质询且未提供 OAuth 元数据。请检查服务器 URL。如果服务器确实使用 OAuth，请输入 OAuth 应用的客户端 ID 和客户端密钥，然后重新授权。
                           </AlertDescription>
                         </>
                       )}
@@ -562,11 +556,9 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
                   {notice === "manual" && !isWaiting && (
                     <Alert variant="warning">
                       <TriangleAlertIcon />
-                      <AlertTitle>Check {host}&apos;s sign-in endpoints</AlertTitle>
+                      <AlertTitle>检查 {host}的登录端点</AlertTitle>
                       <AlertDescription>
-                        Infisical couldn&apos;t confirm them, so they are filled in under Advanced
-                        OAuth Options for you to check. Enter your OAuth app&apos;s client ID, then
-                        authorize again.
+                        Infisical 无法确认这些信息，因此已将其填入高级 OAuth 选项中供您核对。请输入您的 OAuth 应用客户端 ID，然后重新授权。
                       </AlertDescription>
                     </Alert>
                   )}
@@ -592,7 +584,7 @@ export const ServiceOAuthFields = ({ projectId, service, onSignInChange }: Props
                         clearErrors("oauthAuthorizationId");
                       }}
                     >
-                      Keep Current Login
+                      保留当前登录
                     </Button>
                   </div>
                 )}

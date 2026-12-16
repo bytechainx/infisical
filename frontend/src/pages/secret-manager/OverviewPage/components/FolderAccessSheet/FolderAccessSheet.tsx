@@ -336,20 +336,20 @@ export const FolderAccessSheet = ({
   const emptyState = (() => {
     if (isFiltering && rosterCount > 0) {
       return {
-        title: "No matching access",
+        title: "无匹配的访问权限",
         description:
-          "No one on this page matches these filters. Clear a filter, or check another page."
+          "当前页面无人符合这些筛选条件。请清除部分筛选条件，或查看其他页面。"
       };
     }
     if (rosterCount === 0) {
       return {
-        title: "No project members",
-        description: "This project has no users or machine identities yet."
+        title: "暂无项目成员",
+        description: "此项目尚无用户或机器身份。"
       };
     }
     return {
-      title: "No access on this page",
-      description: `None of project members ${pageStart}–${pageEnd} have access to this folder. Grant access from the No Access section, or check another page.`
+      title: "无权访问此页面",
+      description: `第 ${pageStart}–${pageEnd} 位项目成员均无此文件夹的访问权限。请从“无访问权限”部分授予权限，或查看其他页面。`
     };
   })();
 
@@ -558,7 +558,7 @@ export const FolderAccessSheet = ({
         <SheetContent className="gap-y-0 sm:max-w-[640px]">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2">
-              Manage Permissions
+              管理权限
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/folder-rbac" />
             </SheetTitle>
             <FolderPathBreadcrumb environmentName={environmentName} folderPath={folderPath} />
@@ -577,12 +577,12 @@ export const FolderAccessSheet = ({
                     setPage(1);
                     if (e.target.value.trim()) setNoAccessSection(NO_ACCESS_SECTION);
                   }}
-                  placeholder="Search users and machine identities..."
+                  placeholder="搜索用户和机器身份..."
                 />
                 {search && (
                   <InputGroupAddon align="inline-end">
                     <InputGroupButton
-                      aria-label="Clear search"
+                      aria-label="清除搜索"
                       onClick={() => {
                         setSearch("");
                         setPage(1);
@@ -624,18 +624,17 @@ export const FolderAccessSheet = ({
               !orgCandidates.totals.identity &&
               !isOrgLoading &&
               !isOrgError && (
-                <p className="text-sm text-muted">No members match your search and filters.</p>
+                <p className="text-sm text-muted">没有符合您搜索和筛选条件的成员。</p>
               )}
             {isOrgError && (
               <p className="text-sm text-danger">
-                Could not load organization members. Check your member read permissions and try
-                again.
+                无法加载组织成员。请检查您的成员读取权限并重试。
               </p>
             )}
 
             {!isLoading && Boolean(actors.length) && (
               <section className="flex flex-col">
-                <SectionLabel title="Access" count={actors.length} />
+                <SectionLabel title="访问" count={actors.length} />
                 <div className="divide-y divide-border">
                   {actors.map((actor) => (
                     <FolderAccessRow
@@ -678,13 +677,13 @@ export const FolderAccessSheet = ({
               >
                 <AccordionItem value={NO_ACCESS_SECTION}>
                   <AccordionTrigger>
-                    <span className="flex-1">No Access</span>
+                    <span className="flex-1">无访问权限</span>
                     <span className="flex items-center gap-3 text-xs font-normal text-muted tabular-nums">
-                      <span className="flex items-center gap-1" title="Users">
+                      <span className="flex items-center gap-1" title="用户">
                         <UserIcon className="size-3.5" />
                         {noAccessCounts.user}
                       </span>
-                      <span className="flex items-center gap-1" title="Machine identities">
+                      <span className="flex items-center gap-1" title="机器身份">
                         <BotIcon className="size-3.5" />
                         {noAccessCounts.identity}
                       </span>
@@ -699,15 +698,15 @@ export const FolderAccessSheet = ({
                         {wantsType("user") && (
                           <TabsTrigger value="user">
                             <UserIcon className="hidden sm:block" />
-                            Users
+                            用户
                             <Badge variant="neutral">{noAccessCounts.user}</Badge>
                           </TabsTrigger>
                         )}
                         {wantsType("identity") && (
                           <TabsTrigger value="identity">
                             <BotIcon className="hidden sm:block" />
-                            <span className="sm:hidden">Identities</span>
-                            <span className="hidden sm:inline">Machine Identities</span>
+                            <span className="sm:hidden">身份</span>
+                            <span className="hidden sm:inline">机器身份</span>
                             <Badge variant="neutral">{noAccessCounts.identity}</Badge>
                           </TabsTrigger>
                         )}
@@ -725,16 +724,16 @@ export const FolderAccessSheet = ({
                               !orgTypeCandidates.length &&
                               !isOrgTypeLoading[type] && (
                                 <p className="py-2 text-xs text-muted">
-                                  No {kindLabel} without access
-                                  {isSearching ? " match your search" : ""}.
+                                  否 {kindLabel} 无访问权限
+                                  {isSearching ? "符合您的搜索条件" : ""}.
                                 </p>
                               )}
                             {Boolean(projectCandidates.length) && (
                               <section className="flex flex-col">
                                 <SectionLabel
-                                  title="In Project"
+                                  title="在项目中"
                                   count={projectCandidates.length}
-                                  description="Their project role gives no access to this folder."
+                                  description="其项目角色无权访问此文件夹。"
                                 />
                                 <div className="divide-y divide-border">
                                   {projectCandidates.map((actor) => (
@@ -756,9 +755,9 @@ export const FolderAccessSheet = ({
                             {Boolean(orgTypeCandidates.length) && (
                               <section className="flex flex-col">
                                 <SectionLabel
-                                  title="In Organization, Not in Project"
+                                  title="在组织中，但不在项目中"
                                   count={orgCandidates.totals[type]}
-                                  description="Granting access also adds them to the project."
+                                  description="授予访问权限的同时也会将其添加到该项目中。"
                                 />
                                 <div className="divide-y divide-border">
                                   {orgTypeCandidates.map((actor) => (
@@ -777,8 +776,8 @@ export const FolderAccessSheet = ({
                                 </div>
                                 {orgCandidates.totals[type] > ORG_PREVIEW_LIMIT && (
                                   <p className="py-2.5 text-xs text-muted">
-                                    Showing the first {ORG_PREVIEW_LIMIT} of{" "}
-                                    {orgCandidates.totals[type]}. Search to find someone else.
+                                    显示前 {ORG_PREVIEW_LIMIT} 共{" "}
+                                    {orgCandidates.totals[type]}。搜索以查找其他人。
                                   </p>
                                 )}
                               </section>
@@ -800,13 +799,13 @@ export const FolderAccessSheet = ({
                 onChangePage={setPage}
                 onChangePerPage={() => {}}
                 perPageList={[PER_PAGE]}
-                startAdornment={<span className="text-xs text-muted">Project members</span>}
+                startAdornment={<span className="text-xs text-muted">项目成员</span>}
               />
             )}
           </div>
 
           <SheetFooter className="border-t">
-            <span className="text-xs text-muted">Changes save automatically</span>
+            <span className="text-xs text-muted">更改会自动保存</span>
           </SheetFooter>
         </SheetContent>
       </Sheet>

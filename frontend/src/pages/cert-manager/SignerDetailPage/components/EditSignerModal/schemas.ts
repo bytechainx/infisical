@@ -36,7 +36,7 @@ export const isSameKeyLocation = (
 export const createCertificateSchema = (currentKey: TCurrentSignerKey) =>
   z
     .object({
-      caId: z.string().uuid("Certificate Authority is required"),
+      caId: z.string().uuid("必须选择证书颁发机构"),
       certificateRenewBeforeDays: z
         .preprocess(
           (v) => {
@@ -47,14 +47,14 @@ export const createCertificateSchema = (currentKey: TCurrentSignerKey) =>
           z.union([
             z
               .number()
-              .int("Must be a whole number of days")
-              .min(1, "Must be at least 1 day")
-              .max(30, "Must be at most 30 days"),
+              .int("必须为整天数")
+              .min(1, "必须至少为 1 天")
+              .max(30, "最多为 30 天"),
             z.null()
           ])
         )
         .default(null),
-      commonName: z.string().trim().min(1, "Common Name is required").max(256).optional(),
+      commonName: z.string().trim().min(1, "通用名称为必填项").max(256).optional(),
       certificateTtlDays: z.coerce.number().int().min(1).max(3650).optional(),
       currentCertificateTtlDays: z.number().nullable().optional(),
       keySource: z.nativeEnum(CertKeySource).default(CertKeySource.Infisical),
@@ -79,25 +79,25 @@ export const createCertificateSchema = (currentKey: TCurrentSignerKey) =>
         return effectiveTtlDays == null || data.certificateRenewBeforeDays < effectiveTtlDays;
       },
       {
-        message: "Renew before must be less than the certificate validity (days).",
+        message: "提前续期天数必须小于证书有效期（天）。",
         path: ["certificateRenewBeforeDays"]
       }
     )
     .refine((data) => data.keySource !== CertKeySource.Hsm || Boolean(data.hsmConnectorId), {
-      message: "Pick an HSM Connector.",
+      message: "选择一个 HSM 连接器。",
       path: ["hsmConnectorId"]
     })
     .refine((data) => !isUsingExistingCertificate(data) || Boolean(data.hsmKeyLabel), {
-      message: "Enter the label of the certificate's private key on the HSM.",
+      message: "输入证书私钥在 HSM 上的标签。",
       path: ["hsmKeyLabel"]
     })
     .refine(
       (data) =>
         !isUsingExistingCertificate(data) || !data.hsmKeyIdRequired || Boolean(data.hsmKeyId),
-      { message: "Select which key to use.", path: ["hsmKeyId"] }
+      { message: "选择要使用的密钥。", path: ["hsmKeyId"] }
     )
     .refine((data) => !isUsingExistingCertificate(data) || !data.hsmKeyUnresolved, {
-      message: "Wait for the key lookup, or enter the label of a private key on the HSM.",
+      message: "等待密钥查找完成，或输入 HSM 上私钥的标签。",
       path: ["hsmKeyLabel"]
     })
     .refine(
@@ -108,7 +108,7 @@ export const createCertificateSchema = (currentKey: TCurrentSignerKey) =>
         HSM_SUPPORTED_KEY_ALGORITHMS.includes(data.keyAlgorithm),
       {
         message:
-          "This algorithm is not supported by HSM-backed keys. Pick RSA-2048, RSA-4096, ECDSA P-256, or ECDSA P-384.",
+          "HSM 托管密钥不支持此算法。请选择 RSA-2048、RSA-4096、ECDSA P-256 或 ECDSA P-384。",
         path: ["keyAlgorithm"]
       }
     );

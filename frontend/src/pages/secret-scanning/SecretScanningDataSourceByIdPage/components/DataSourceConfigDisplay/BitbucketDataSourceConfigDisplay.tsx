@@ -7,7 +7,7 @@ type Props = {
 
 export const BitbucketDataSourceConfigDisplay = ({ dataSource }: Props) => (
   <Detail>
-    <DetailLabel>Workspace Slug</DetailLabel>
+    <DetailLabel>工作空间 Slug</DetailLabel>
     <DetailValue>{dataSource.config.workspaceSlug}</DetailValue>
   </Detail>
 );

@@ -571,10 +571,10 @@ const useBaseDemoDashboardStats = (): TDashboardStats => {
     expiredNotRenewed: count(CertStatus.EXPIRED),
     distributions: {
       byEnrollmentMethod: distribution(certs, (cert) => ({
-        label: cert.enrollmentType ?? "Other"
+        label: cert.enrollmentType ?? "其他"
       })),
-      byAlgorithm: distribution(certs, (cert) => ({ label: cert.keyAlgorithm ?? "Unknown" })),
-      byCA: distribution(certs, (cert) => ({ id: cert.caId, label: cert.caName ?? "Unknown" })),
+      byAlgorithm: distribution(certs, (cert) => ({ label: cert.keyAlgorithm ?? "未知" })),
+      byCA: distribution(certs, (cert) => ({ id: cert.caId, label: cert.caName ?? "未知" })),
       byStatus: distribution(certs, (cert) => ({ label: cert.status }))
     },
     expirationBuckets: bucketCounts(
@@ -658,7 +658,7 @@ const OPTIMAL_DASHBOARD: TDashboardStats = {
   distributions: {
     byEnrollmentMethod: [
       { label: "api", count: 9_489 },
-      { label: "Other", count: 775 },
+      { label: "其他", count: 775 },
       { label: "acme", count: 241 },
       { label: "scep", count: 194 },
       { label: "est", count: 43 },
@@ -669,7 +669,7 @@ const OPTIMAL_DASHBOARD: TDashboardStats = {
       { label: "EC_prime256v1", count: 934 },
       { label: "RSA_3072", count: 153 },
       { label: "RSA_4096", count: 90 },
-      { label: "Unknown", count: 521 }
+      { label: "未知", count: 521 }
     ],
     byCA: [
       { label: "inter-intune", count: 1_612 },
@@ -727,7 +727,7 @@ const signers: TSigner[] = [
     id: "5b1f7c3a-8e2d-4a69-b0c4-9d6e3f2a1b85",
     projectId,
     name: "release-signer",
-    description: "Signs production release artifacts",
+    description: "签名生产发布产物",
     status: SignerStatus.Active,
     certificateId: "c56e2a18-7d9f-4b03-8e61-4a0b5c3d9f72",
     keyAlgorithm: SignerKeyAlgorithm.ECDSA_P384,
@@ -739,7 +739,7 @@ const signers: TSigner[] = [
     id: "c3a8e041-6d7b-4f12-9e5c-2b4f8a0d6e93",
     projectId,
     name: "firmware-signer",
-    description: "Signs device firmware images",
+    description: "签名设备固件镜像",
     status: SignerStatus.Active,
     keyAlgorithm: SignerKeyAlgorithm.RSA_4096,
     lastSignedAt: day(-2),

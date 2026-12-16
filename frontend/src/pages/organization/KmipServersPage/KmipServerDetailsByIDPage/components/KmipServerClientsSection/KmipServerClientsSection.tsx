@@ -19,12 +19,11 @@ export const KmipServerClientsSection = () => {
     <Card className="min-w-0" aria-labelledby="kmip-server-clients-title">
       <CardHeader>
         <CardTitle>
-          <h2 id="kmip-server-clients-title">Connecting KMIP Clients</h2>
+          <h2 id="kmip-server-clients-title">连接 KMIP 客户端</h2>
           <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/kms/kmip-clients" />
         </CardTitle>
         <CardDescription>
-          KMIP clients authenticate to this server with a client certificate to run key operations.
-          Clients are managed per project from a KMS project&apos;s KMIP settings.
+          KMIP 客户端使用客户端证书向此服务器进行身份验证以执行密钥操作。客户端按项目在 KMS 项目的 KMIP 设置中进行管理。
         </CardDescription>
       </CardHeader>
       <CardContent>

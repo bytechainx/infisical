@@ -13,8 +13,8 @@ export const KempLoadMasterSyncOptions = () => {
   return (
     <>
       <PreserveItemOnRenewalField
-        label="Preserve certificate on renewal"
-        description="Applies to certificate renewals only. When enabled, the renewed certificate keeps the original certificate's identifier and replaces that entry in place, so any Virtual Service binding keeps working. When disabled, the renewed certificate is imported under a newly generated identifier and the original stays on the LoadMaster."
+        label="续订时保留证书"
+        description="仅适用于证书续订。启用后，续订的证书将保留原证书的标识符并就地替换该条目，所有 Virtual Service 绑定均可继续正常使用。禁用后，续订的证书将以新生成的标识符导入，原证书将保留在 LoadMaster 上。"
       />
       <Controller
         control={control}
@@ -22,27 +22,23 @@ export const KempLoadMasterSyncOptions = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              CA certificate name schema
+              CA 证书命名模式
               <NameSchemaHoverCard>
                 <span>
-                  This schema names each CA (intermediate) certificate that Infisical pushes into
-                  the LoadMaster&apos;s Intermediate Certs store.
+                  此命名规范用于为 Infisical 推送至 LoadMaster Intermediate Certs 存储中的每个 CA（中级）证书命名。
                 </span>
                 <div className="flex flex-col">
-                  <span>Available placeholders:</span>
+                  <span>可用占位符：</span>
                   <ul className="list-disc pl-4 text-sm">
                     <li>
-                      <code>{"{{fingerprint}}"}</code> - A hash of the CA certificate. Include it so
-                      each distinct CA gets a unique name and is never duplicated.
+                      <code>{"{{fingerprint}}"}</code> - CA 证书的哈希值。包含该值可确保每个不同的 CA 拥有唯一名称且绝不重复。
                     </li>
                     <li>
-                      <code>{"{{commonName}}"}</code> - The CA certificate&apos;s common name
+                      <code>{"{{commonName}}"}</code> - CA 证书的通用名称（Common Name）
                     </li>
                   </ul>
                   <span className="mt-1 text-xs text-muted">
-                    A placeholder is optional. A schema with no placeholder resolves to a fixed name
-                    and can hold only one CA certificate. When placeholders resolve, any characters
-                    the destination doesn&apos;t support are replaced with hyphens.
+                    占位符为可选项。不含占位符的模式将解析为固定名称，且仅可保存一个 CA 证书。解析占位符时，目标不支持的任何字符都将被替换为连字符。
                   </span>
                 </div>
               </NameSchemaHoverCard>
@@ -54,8 +50,7 @@ export const KempLoadMasterSyncOptions = () => {
               isError={Boolean(error)}
             />
             <FieldDescription>
-              Controls how CA (intermediate) certificates are named in the LoadMaster&apos;s
-              Intermediate Certs store.
+              控制 CA（中级）证书在 LoadMaster 的 Intermediate Certs 存储中的命名方式。
             </FieldDescription>
             <FieldError errors={[error]} />
           </Field>

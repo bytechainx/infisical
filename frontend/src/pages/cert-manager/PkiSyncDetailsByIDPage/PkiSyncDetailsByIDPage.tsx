@@ -77,7 +77,7 @@ const PageContent = () => {
             <EmptyMedia variant="icon">
               <BanIcon />
             </EmptyMedia>
-            <EmptyTitle>Could not find PKI Sync with ID {syncId}</EmptyTitle>
+            <EmptyTitle>未找到对应 ID 的 PKI 同步 {syncId}</EmptyTitle>
           </EmptyHeader>
         </Empty>
       </div>
@@ -125,7 +125,7 @@ const PageContent = () => {
               className={backLinkClassName}
             >
               <ChevronLeftIcon className="size-4" />
-              Back to Application
+              返回应用
             </Link>
           ) : (
             <Link
@@ -134,12 +134,12 @@ const PageContent = () => {
               className={backLinkClassName}
             >
               <ChevronLeftIcon className="size-4" />
-              Certificate Syncs
+              证书同步
             </Link>
           )}
           <div className="mb-6 flex w-full items-center gap-3">
             <ProviderIcon
-              alt={`${destinationDetails.name} sync`}
+              alt={`${destinationDetails.name} 同步`}
               icon={destinationDetails.image}
               className="mt-1.5 ml-1 w-12"
             />
@@ -148,7 +148,7 @@ const PageContent = () => {
                 {pkiSync.name}
               </p>
               <p className="mt-1 leading-3 text-accent">
-                {pkiSync.description || `${destinationDetails.name} PKI Sync`}
+                {pkiSync.description || `${destinationDetails.name} PKI 同步`}
               </p>
             </div>
             <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">
@@ -160,7 +160,7 @@ const PageContent = () => {
             <div className="mr-4 w-80">
               <Card>
                 <CardHeader className="grid-cols-[1fr_auto] border-b">
-                  <CardTitle>Details</CardTitle>
+                  <CardTitle>详情</CardTitle>
                   <CardAction className="col-start-2 row-start-1 self-start justify-self-end">
                     <PkiSyncActionTriggers
                       pkiSync={pkiSync}
@@ -204,7 +204,7 @@ const PageContent = () => {
 export const PkiSyncDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="PKI Sync" />
+      <PageTitle title="PKI 同步" />
       <link rel="icon" href="/infisical.ico" />
       <PageContent />
     </>

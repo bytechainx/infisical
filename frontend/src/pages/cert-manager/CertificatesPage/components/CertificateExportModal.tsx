@@ -189,8 +189,8 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Export Certificate</DialogTitle>
-          <DialogDescription>Choose the format for exporting your certificate.</DialogDescription>
+          <DialogTitle>导出证书</DialogTitle>
+          <DialogDescription>选择导出证书的格式。</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
           <Controller
@@ -198,7 +198,7 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
             name="format"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="certificate-export-format">Export Format</FieldLabel>
+                <FieldLabel htmlFor="certificate-export-format">导出格式</FieldLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger
                     id="certificate-export-format"
@@ -216,16 +216,15 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
                 </Select>
                 <FieldDescription>
                   {field.value === "pem"
-                    ? "Privacy Enhanced Mail - Text-based certificate format"
-                    : "PKCS12 format - Binary keystore format compatible with Java applications"}
+                    ? "Privacy Enhanced Mail — 基于文本的证书格式"
+                    : "PKCS12 格式 - 与 Java 应用兼容的二进制密钥库格式"}
                 </FieldDescription>
                 {hasCompositeInChain && (
                   <FieldDescription>{COMPOSITE_PKCS12_BLOCK}</FieldDescription>
                 )}
                 {field.value === "pkcs12" && isChainCheckError && (
                   <FieldError>
-                    Couldn&apos;t check this certificate&apos;s chain for PKCS12 export. Close and
-                    try again, or export as PEM.
+                    无法检查此证书的证书链以进行 PKCS12 导出。请关闭并重试，或导出为 PEM。
                   </FieldError>
                 )}
                 <FieldError>{error?.message}</FieldError>
@@ -237,8 +236,8 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
             <>
               <PasswordField
                 id="certificate-export-pkcs12-password"
-                label="Keystore Password"
-                placeholder="Enter keystore password"
+                label="密钥库密码"
+                placeholder="输入密钥库密码"
                 value={pkcs12Password}
                 policy={config.pkcs12PasswordPolicy}
                 registration={register("pkcs12Password")}
@@ -252,7 +251,7 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor="certificate-export-pkcs12-alias">
-                      Certificate Alias
+                      证书别名
                       <span aria-hidden className="text-danger">
                         *
                       </span>
@@ -260,13 +259,13 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
                     <Input
                       {...field}
                       id="certificate-export-pkcs12-alias"
-                      placeholder="Enter certificate alias"
+                      placeholder="输入证书别名"
                       autoComplete="off"
                       aria-required
                       isError={Boolean(error)}
                     />
                     <FieldDescription>
-                      Friendly name for the certificate in the keystore
+                      密钥库中证书的友好名称
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -278,7 +277,7 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -288,7 +287,7 @@ export const CertificateExportModal = ({ popUp, handlePopUpToggle, onFormatSelec
               isDisabled={!(certificateId || serialNumber) || isSubmitting || isPkcs12Blocked}
             >
               <DownloadIcon />
-              Export {selectedFormat.toUpperCase()}
+              导出 {selectedFormat.toUpperCase()}
             </Button>
           </DialogFooter>
         </form>

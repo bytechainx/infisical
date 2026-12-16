@@ -46,12 +46,12 @@ export const ProductUpgradeSuccessDialog = ({
         <DialogHeader className="w-full items-center gap-2 text-center">
           <DialogTitle className="leading-snug">
             {product.name} {plan.name}
-            {!isTrialing && " Plan Activated"}
+            {!isTrialing && "套餐已激活"}
           </DialogTitle>
           <DialogDescription className={isTrialing && trialEndsAt ? undefined : "sr-only"}>
             {isTrialing && trialEndsAt
-              ? `Trial ends ${trialEndsAt}.`
-              : `Your ${isTrialing ? "trial" : "plan"} is active.`}
+              ? `试用将于 ${trialEndsAt} 结束。`
+              : `您的 ${isTrialing ? "trial" : "plan"} 已激活。`}
           </DialogDescription>
         </DialogHeader>
       </DialogBody>
@@ -63,7 +63,7 @@ export const ProductUpgradeSuccessDialog = ({
           style={{ "--product-color": product.color } as CSSProperties}
           onClick={() => onOpenChange(false)}
         >
-          Continue
+          继续
         </Button>
       </DialogFooter>
     </DialogContent>

@@ -97,7 +97,7 @@ const ChangeFlag = ({
   if (!hasMerged && isStale)
     return (
       <Badge reason="This secret changed after the request was opened." tone="soft">
-        Stale
+        已失效
       </Badge>
     );
   const hasConflict = conflicts?.some(
@@ -143,7 +143,7 @@ export const ChangeItem = ({
         </span>
         <span className={styles.viewed}>
           <Checkbox
-            label={<span className={styles.viewedLabel}>Viewed</span>}
+            label={<span className={styles.viewedLabel}>已查看</span>}
             checked={viewed}
             onChange={setViewed}
           />
@@ -167,7 +167,7 @@ export const ChangeItem = ({
               onClick={() => setIsFullState(!isFullState)}
             >
               <Icon icon={isFullState ? MinimizeIcon : MaximizeIcon} />
-              {isFullState ? "Show changed properties only" : "Show full state"}
+              {isFullState ? "仅显示已更改的属性" : "显示完整状态"}
             </Button>
           )}
         </div>

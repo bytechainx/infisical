@@ -66,7 +66,7 @@ const ResultsTable = ({ result }: { result: QueryResult }) => {
   }));
   return (
     <DataTable
-      label="Query results"
+      label="查询结果"
       rows={rows}
       columns={columns}
       getRowId={(row) => String(row.index)}
@@ -85,7 +85,7 @@ const ResultsTable = ({ result }: { result: QueryResult }) => {
 
 const ServerMessages = ({ messages }: { messages: string[] }) =>
   messages.length === 0 ? null : (
-    <div role="log" aria-label="Server messages" className={styles.serverMessages}>
+    <div role="log" aria-label="服务器消息" className={styles.serverMessages}>
       {messages.join("\n")}
     </div>
   );
@@ -135,19 +135,19 @@ export const QueryPanel = ({
     if (isRunning)
       return (
         <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>
-          <Spinner size="base" label="Running query" />
+          <Spinner size="base" label="正在运行查询" />
         </div>
       );
     if (error)
       return (
         <div className={styles.padded}>
-          <Alert tone="bad" title="Query failed">
+          <Alert tone="bad" title="查询失败">
             <span className={styles.mono}>{error}</span>
           </Alert>
         </div>
       );
     if (!result)
-      return <EmptyState icon={PlayIcon} title="Run a query to see results" media="bare" />;
+      return <EmptyState icon={PlayIcon} title="运行查询以查看结果" media="bare" />;
     if (result.rows.length === 0)
       return (
         <EmptyState
@@ -155,7 +155,7 @@ export const QueryPanel = ({
           media="bare"
           title={
             result.isTruncated
-              ? "The first row is too large to display. Select fewer or smaller columns."
+              ? "第一行内容过大，无法显示。请减少选择的列数或选择较小的列。"
               : emptyResultMessage(result)
           }
         />
@@ -167,7 +167,7 @@ export const QueryPanel = ({
 
   return (
     <div className={styles.fillColumn}>
-      <div role="toolbar" aria-label={`${tab.title} actions`} className={styles.toolbar}>
+      <div role="toolbar" aria-label={`${tab.title} 项操作`} className={styles.toolbar}>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--cipher-space-8)" }}>
           {isRunning ? (
             <Button
@@ -176,7 +176,7 @@ export const QueryPanel = ({
               icon="pause"
               onClick={() => cancelQuery(tab.connectionId)}
             >
-              Cancel
+              取消
             </Button>
           ) : (
             <Button
@@ -185,7 +185,7 @@ export const QueryPanel = ({
               disabledReason={tab.sql.trim() ? undefined : "Write a query first"}
               onClick={() => run(selected || tab.sql)}
             >
-              {selected ? "Run selection" : "Run"}
+              {selected ? "运行所选内容" : "运行"}
               <Kbd keys="mod+enter" size="sm" />
             </Button>
           )}
@@ -198,7 +198,7 @@ export const QueryPanel = ({
                 disabledReason={isRunning ? "A query is running" : undefined}
                 onClick={() => run("COMMIT")}
               >
-                Commit
+                提交
               </Button>
               <Button
                 variant="outline"
@@ -207,12 +207,12 @@ export const QueryPanel = ({
                 disabledReason={isRunning ? "A query is running" : undefined}
                 onClick={() => run("ROLLBACK")}
               >
-                Rollback
+                回滚
               </Button>
             </>
           )}
         </div>
-        {tab.isInTransaction && <Badge tone="warn">Transaction open</Badge>}
+        {tab.isInTransaction && <Badge tone="warn">事务已开启</Badge>}
       </div>
       <ResizablePanels
         direction="vertical"
@@ -229,7 +229,7 @@ export const QueryPanel = ({
               dialect={dialect}
               onRun={run}
               onSelectionChange={setSelected}
-              placeholder="Start writing SQL"
+              placeholder="开始编写 SQL"
               maxLength={MAX_SQL_LENGTH}
               className="flex-1"
             />
@@ -241,7 +241,7 @@ export const QueryPanel = ({
       {!isRunning && result && !error && (
         <div className={styles.resultFooter}>
           <span className={styles.tabularNums}>
-            {`${rowLabel(result)} in ${result.executionTimeMs} ms`}
+            {`${rowLabel(result)}，耗时 ${result.executionTimeMs} ms`}
           </span>
           {result.rows.length > 0 && <ExportMenu rows={result.rows} columns={fieldNames} />}
         </div>

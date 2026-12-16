@@ -12,7 +12,7 @@ export const NetScalerPkiSyncDestinationSection = ({ pkiSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>SSL vServer Name</DetailLabel>
+      <DetailLabel>SSL vServer 名称</DetailLabel>
       <DetailValue>{pkiSync.destinationConfig.vserverName}</DetailValue>
     </Detail>
   );

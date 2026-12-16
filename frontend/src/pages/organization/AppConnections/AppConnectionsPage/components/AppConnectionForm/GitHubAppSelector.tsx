@@ -136,7 +136,7 @@ export const GitHubAppSelector = ({
     if (!app.id) return;
     try {
       await deleteGitHubApp.mutateAsync(app.id);
-      createNotification({ type: "success", text: `Deleted GitHub App "${app.name}"` });
+      createNotification({ type: "success", text: `已删除 GitHub App“${app.name}”` });
       if (getAppKey(value) === app.id) onChange(null);
       setDeleteTargetId(null);
     } catch (err) {
@@ -144,7 +144,7 @@ export const GitHubAppSelector = ({
         type: "error",
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-          (err instanceof Error ? err.message : "Failed to delete GitHub App")
+          (err instanceof Error ? err.message : "删除 GitHub App 失败")
       });
     }
   };
@@ -182,16 +182,15 @@ export const GitHubAppSelector = ({
           <div className="flex items-center gap-2 text-sm font-medium text-foreground">
             <TrashIcon className="size-4 text-danger" />
             <span>
-              Delete <span className="font-mono">{app.name}</span>?
+              删除 <span className="font-mono">{app.name}</span>?
             </span>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-accent">
-            Removes it from Infisical and uninstalls it from GitHub. The app registration itself
-            remains on GitHub until you delete it there.
+            将其从 Infisical 中移除并从 GitHub 卸载。应用注册信息本身仍会保留在 GitHub 上，直到您在 GitHub 中将其删除。
           </p>
           <div className="mt-3 flex items-center justify-end gap-2">
             <Button variant="ghost" size="xs" onClick={() => setDeleteTargetId(null)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="danger"
@@ -199,7 +198,7 @@ export const GitHubAppSelector = ({
               isPending={deleteGitHubApp.isPending}
               onClick={() => handleDelete(app)}
             >
-              Delete
+              删除
             </Button>
           </div>
         </div>
@@ -223,7 +222,7 @@ export const GitHubAppSelector = ({
           <p className="truncate font-mono text-sm text-foreground">{app.name}</p>
           <p className="truncate text-xs text-accent">
             {app.owner ? `${app.owner} · ` : ""}
-            {app.connectionCount} connection{app.connectionCount === 1 ? "" : "s"}
+            {app.connectionCount} 连接{app.connectionCount === 1 ? "" : "s"}
           </p>
         </div>
         <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 data-[selected=true]:opacity-100">
@@ -232,7 +231,7 @@ export const GitHubAppSelector = ({
               <IconButton
                 variant="ghost-muted"
                 size="xs"
-                aria-label="Open on GitHub"
+                aria-label="在 GitHub 上打开"
                 onClick={(e) => {
                   e.stopPropagation();
                   window.open(
@@ -245,7 +244,7 @@ export const GitHubAppSelector = ({
                 <ExternalLinkIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent>Open on GitHub</TooltipContent>
+            <TooltipContent>在 GitHub 上打开</TooltipContent>
           </Tooltip>
           {isInUse || !canDelete ? (
             <Tooltip>
@@ -254,7 +253,7 @@ export const GitHubAppSelector = ({
                     needs a focusable wrapper to open on hover/focus. */}
                 {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
                 <span tabIndex={0}>
-                  <IconButton variant="ghost-muted" size="xs" aria-label="Delete app" isDisabled>
+                  <IconButton variant="ghost-muted" size="xs" aria-label="删除应用" isDisabled>
                     <TrashIcon />
                   </IconButton>
                 </span>
@@ -262,11 +261,10 @@ export const GitHubAppSelector = ({
               <TooltipContent>
                 {canDelete ? (
                   <>
-                    Remove the connection{app.connectionCount === 1 ? "" : "s"} before deleting this
-                    app.
+                    移除该连接{app.connectionCount === 1 ? "" : "s"} 在删除此应用之前。
                   </>
                 ) : (
-                  "Organization apps can only be deleted from the organization's App Connections page."
+                  "组织应用只能从组织的“应用连接”页面删除。"
                 )}
               </TooltipContent>
             </Tooltip>
@@ -276,7 +274,7 @@ export const GitHubAppSelector = ({
                 <IconButton
                   variant="ghost-muted"
                   size="xs"
-                  aria-label="Delete this app"
+                  aria-label="删除此应用"
                   className="hover:text-danger"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -286,7 +284,7 @@ export const GitHubAppSelector = ({
                   <TrashIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Delete this app</TooltipContent>
+              <TooltipContent>删除此应用</TooltipContent>
             </Tooltip>
           )}
         </div>
@@ -306,7 +304,7 @@ export const GitHubAppSelector = ({
           disabled={isLoading}
         >
           <SelectTrigger className="min-w-0 flex-1">
-            <SelectValue placeholder="Select a GitHub App" />
+            <SelectValue placeholder="选择一个 GitHub App" />
           </SelectTrigger>
           <SelectContent position="popper">
             {sharedApp && (
@@ -323,7 +321,7 @@ export const GitHubAppSelector = ({
             )}
             {!sharedApp && customApps.length === 0 && !isLoading && (
               <div className="px-4 py-6 text-center text-xs leading-relaxed text-muted">
-                No GitHub Apps available yet. Use the gear button to create one.
+                暂无可用的 GitHub Apps。请使用齿轮按钮创建一个。
               </div>
             )}
           </SelectContent>
@@ -332,13 +330,13 @@ export const GitHubAppSelector = ({
           <TooltipTrigger asChild>
             <IconButton
               variant="outline"
-              aria-label="Manage GitHub Apps"
+              aria-label="管理 GitHub Apps"
               onClick={() => setIsManageOpen(true)}
             >
               <SettingsIcon />
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>Manage GitHub Apps</TooltipContent>
+          <TooltipContent>管理 GitHub Apps</TooltipContent>
         </Tooltip>
       </div>
 
@@ -351,9 +349,9 @@ export const GitHubAppSelector = ({
           className="max-w-xl"
         >
           <DialogHeader>
-            <DialogTitle>Manage GitHub Apps</DialogTitle>
+            <DialogTitle>管理 GitHub Apps</DialogTitle>
             <DialogDescription>
-              Create, inspect, and remove the GitHub Apps available to your connections.
+              创建、查看和移除可用于您连接的 GitHub App。
             </DialogDescription>
           </DialogHeader>
           <div
@@ -367,15 +365,15 @@ export const GitHubAppSelector = ({
                   <IconButton
                     variant="ghost-muted"
                     size="xs"
-                    aria-label="Back to list"
+                    aria-label="返回列表"
                     onClick={resetCreate}
                   >
                     <ChevronLeftIcon />
                   </IconButton>
-                  Create GitHub App
+                  创建 GitHub App
                 </div>
                 <Field className="mb-1">
-                  <FieldLabel htmlFor="github-app-name">App name</FieldLabel>
+                  <FieldLabel htmlFor="github-app-name">应用名称</FieldLabel>
                   <Input
                     id="github-app-name"
                     ref={nameInputRef}
@@ -396,15 +394,13 @@ export const GitHubAppSelector = ({
                 </Field>
                 <Field className="mt-3 mb-0">
                   <FieldLabel htmlFor="github-app-org">
-                    Organization
+                    组织
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Enter a GitHub organization name to create the app under that organization.
-                        This is required if you want to install the app on repositories owned by the
-                        organization. Leave blank to create the app under your personal account.
+                        输入 GitHub 组织名称以在该组织下创建应用。如果您希望将该应用安装到该组织拥有的仓库中，则此项为必填。留空则在您的个人账户下创建应用。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -412,42 +408,41 @@ export const GitHubAppSelector = ({
                     id="github-app-org"
                     value={newAppOrg}
                     onChange={(e) => setNewAppOrg(e.target.value)}
-                    placeholder="Leave blank to create on your personal account"
+                    placeholder="留空以在您的个人账户下创建"
                   />
                 </Field>
                 <Alert variant="info" className="mt-3">
                   <InfoIcon />
                   <AlertDescription>
                     <p>
-                      The app will be created on{" "}
+                      该应用将创建于{" "}
                       <span className="font-medium text-foreground">
                         {buildGitHubHostUrl(host).replace("https://", "")}
                       </span>
                       {gatewayLabel ? (
                         <>
                           {" "}
-                          through the{" "}
+                          通过{" "}
                           <span className="font-medium text-foreground">{gatewayLabel}</span>{" "}
-                          gateway
+                          网关
                         </>
                       ) : null}
-                      . You&apos;ll be redirected to complete the private app setup. GitHub fails
-                      the setup if you&apos;re signed out, so{" "}
+                      。您将被重定向以完成私有应用设置。如果您处于登出状态，GitHub 将导致设置失败，因此{" "}
                       <a
                         href={`${buildGitHubHostUrl(host)}/login`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline underline-offset-2 hover:text-foreground"
                       >
-                        sign in
+                        登录
                       </a>{" "}
-                      first.
+                      首先。
                     </p>
                   </AlertDescription>
                 </Alert>
                 <div className="mt-3 flex items-center justify-end gap-2">
                   <Button variant="ghost" size="sm" onClick={resetCreate}>
-                    Cancel
+                    取消
                   </Button>
                   <Button
                     variant={scopeVariant}
@@ -457,7 +452,7 @@ export const GitHubAppSelector = ({
                     onClick={handleContinueCreate}
                   >
                     <GithubIcon />
-                    Continue on GitHub
+                    在 GitHub 上继续
                   </Button>
                 </div>
               </div>
@@ -479,7 +474,7 @@ export const GitHubAppSelector = ({
                               {sharedApp.name}
                             </p>
                             <p className="truncate text-xs text-muted">
-                              Server admin · {sharedApp.connectionCount} connection
+                              服务器管理员 · {sharedApp.connectionCount} 连接
                               {sharedApp.connectionCount === 1 ? "" : "s"}
                             </p>
                           </div>
@@ -489,7 +484,7 @@ export const GitHubAppSelector = ({
                                 <IconButton
                                   variant="ghost-muted"
                                   size="xs"
-                                  aria-label="Open on GitHub"
+                                  aria-label="在 GitHub 上打开"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     window.open(
@@ -506,7 +501,7 @@ export const GitHubAppSelector = ({
                                   <ExternalLinkIcon />
                                 </IconButton>
                               </TooltipTrigger>
-                              <TooltipContent>Open on GitHub</TooltipContent>
+                              <TooltipContent>在 GitHub 上打开</TooltipContent>
                             </Tooltip>
                           </div>
                         </CommandItem>
@@ -529,9 +524,9 @@ export const GitHubAppSelector = ({
                           <div className="flex h-12 w-12 items-center justify-center rounded-md bg-foreground/10 text-accent">
                             <GithubIcon className="size-6" />
                           </div>
-                          <p className="text-sm font-medium text-foreground">No private apps yet</p>
+                          <p className="text-sm font-medium text-foreground">暂无私有应用</p>
                           <p className="max-w-[260px] text-xs leading-relaxed text-muted">
-                            Create a dedicated GitHub App for tighter, per-team permission scoping.
+                            创建专用 GitHub App，以实现更严格的按团队权限范围控制。
                           </p>
                         </div>
                       ) : (
@@ -551,7 +546,7 @@ export const GitHubAppSelector = ({
                     <PlusIcon className="size-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground">Create new GitHub App</p>
+                    <p className="text-sm font-medium text-foreground">创建新的 GitHub App</p>
                   </div>
                 </button>
               </>
@@ -559,7 +554,7 @@ export const GitHubAppSelector = ({
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Close</Button>
+              <Button variant="outline">关闭</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>

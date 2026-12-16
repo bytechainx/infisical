@@ -105,13 +105,13 @@ export const ProjectIdentityAuthSection = ({
       disabledReason={canEditAuth ? undefined : RESTRICTED}
       onClick={flows.add}
     >
-      Add auth method
+      添加认证方式
     </Button>
   );
   const columns: DataTableColumn<IdentityAuthMethod>[] = [
     {
       id: "method",
-      header: "Auth method",
+      header: "认证方式",
       render: (method) => (
         <Inline gap={8} wrap={false}>
           <RowButton onClick={() => flows.view(method)}>
@@ -128,7 +128,7 @@ export const ProjectIdentityAuthSection = ({
   const rowActions: DataTableRowActions<IdentityAuthMethod> = {
     inline: [
       {
-        label: "Edit auth method",
+        label: "编辑身份验证方式",
         icon: "settings",
         disabledReason: () => (canEditAuth ? undefined : RESTRICTED),
         onSelect: flows.edit
@@ -138,7 +138,7 @@ export const ProjectIdentityAuthSection = ({
       <>
         <DropdownMenuItem onSelect={() => flows.view(method)}>
           <Icon name="eye" />
-          View auth method
+          查看认证方式
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -147,7 +147,7 @@ export const ProjectIdentityAuthSection = ({
           onSelect={() => flows.remove(method)}
         >
           <Icon name="trash" />
-          Remove auth method
+          移除认证方式
         </DropdownMenuItem>
       </>
     )
@@ -157,12 +157,12 @@ export const ProjectIdentityAuthSection = ({
     <>
       <Card
         variant="framed"
-        title="Authentication"
+        title="认证"
         action={methods.length < AUTH_METHOD_ORDER.length ? addButton : undefined}
       >
         {methods.length > 0 ? (
           <DataTable
-            label="Auth methods"
+            label="认证方式"
             rows={methods}
             columns={columns}
             rowActions={rowActions}
@@ -173,7 +173,7 @@ export const ProjectIdentityAuthSection = ({
           <EmptyState
             size="sm"
             icon="key"
-            title="This machine identity has no auth methods configured"
+            title="此机器身份未配置任何认证方式"
           />
         )}
       </Card>

@@ -65,11 +65,11 @@ const formSchema = z
   .object({
     reminderType: z.enum(["Recurring", "One Time"]),
     message: z.string().optional().nullable(),
-    channels: z.array(channelFormSchema).min(1, "At least one channel is required"),
+    channels: z.array(channelFormSchema).min(1, "至少需要一个渠道"),
     repeatDays: z
       .number()
-      .min(MIN_REPEAT_DAYS, { message: `Must be at least ${MIN_REPEAT_DAYS} day` })
-      .max(MAX_REPEAT_DAYS, { message: `Must be less than ${MAX_REPEAT_DAYS} days` })
+      .min(MIN_REPEAT_DAYS, { message: `必须至少为 ${MIN_REPEAT_DAYS} 天` })
+      .max(MAX_REPEAT_DAYS, { message: `必须少于 ${MAX_REPEAT_DAYS} 天` })
       .nullable()
       .optional(),
     nextReminderDate: z.coerce.date().nullable().optional(),
@@ -259,7 +259,7 @@ export const SecretReminderForm = ({
 
     createNotification({
       type: "success",
-      text: `Successfully ${isEditMode ? "updated" : "created"} secret reminder`
+      text: `已成功 ${isEditMode ? "updated" : "created"} 密钥提醒`
     });
 
     reset();
@@ -276,7 +276,7 @@ export const SecretReminderForm = ({
 
     createNotification({
       type: "success",
-      text: "Successfully deleted reminder"
+      text: "提醒删除成功"
     });
   };
 
@@ -288,7 +288,7 @@ export const SecretReminderForm = ({
       >
         <div className="flex flex-col gap-4 p-4">
           <Field>
-            <FieldLabel className="text-xs">Recurrence</FieldLabel>
+            <FieldLabel className="text-xs">重复周期</FieldLabel>
             <FieldContent>
               <Controller
                 name="reminderType"
@@ -321,7 +321,7 @@ export const SecretReminderForm = ({
           {reminderType === ReminderType.Recurring ? (
             <div className="flex items-start gap-3">
               <Field className="flex-1">
-                <FieldLabel className="text-xs">Interval (days)</FieldLabel>
+                <FieldLabel className="text-xs">间隔（天）</FieldLabel>
                 <FieldContent>
                   <Controller
                     control={control}
@@ -344,8 +344,8 @@ export const SecretReminderForm = ({
                           <FieldError errors={[error]} />
                         ) : (
                           <FieldDescription className={field.value ? "opacity-100" : "opacity-0"}>
-                            Every {field.value && field.value > 1 ? `${field.value} days` : "day"}
-                            {fromDate ? ` from ${format(fromDate, "MM/dd/yy")}` : ""}
+                            每 {field.value && field.value > 1 ? `${field.value} 天` : "天"}
+                            {fromDate ? `来自 ${format(fromDate, "MM/dd/yy")}` : ""}
                           </FieldDescription>
                         )}
                       </>
@@ -354,7 +354,7 @@ export const SecretReminderForm = ({
                 </FieldContent>
               </Field>
               <Field className="flex-1">
-                <FieldLabel className="text-xs">Start Date</FieldLabel>
+                <FieldLabel className="text-xs">开始日期</FieldLabel>
                 <FieldContent>
                   <Controller
                     control={control}
@@ -370,7 +370,7 @@ export const SecretReminderForm = ({
                               isDisabled={!canEditSecret}
                             >
                               <CalendarIcon className="mr-2 size-4" />
-                              {field.value ? format(field.value, "P") : <span>Pick a date</span>}
+                              {field.value ? format(field.value, "P") : <span>选择日期</span>}
                             </Button>
                           </PopoverTrigger>
                           <PopoverContent align="end" className="w-auto p-0">
@@ -391,7 +391,7 @@ export const SecretReminderForm = ({
             </div>
           ) : (
             <Field>
-              <FieldLabel className="text-xs">Reminder Date</FieldLabel>
+              <FieldLabel className="text-xs">提醒日期</FieldLabel>
               <FieldContent>
                 <Controller
                   control={control}
@@ -407,7 +407,7 @@ export const SecretReminderForm = ({
                             isDisabled={!canEditSecret}
                           >
                             <CalendarIcon className="mr-2 size-4" />
-                            {field.value ? format(field.value, "P") : <span>Pick a date</span>}
+                            {field.value ? format(field.value, "P") : <span>选择日期</span>}
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent align="start" className="w-auto p-0">
@@ -428,7 +428,7 @@ export const SecretReminderForm = ({
           )}
 
           <Field>
-            <FieldLabel className="text-xs">Note</FieldLabel>
+            <FieldLabel className="text-xs">备注</FieldLabel>
             <FieldContent>
               <Controller
                 name="message"
@@ -437,7 +437,7 @@ export const SecretReminderForm = ({
                   <TextArea
                     {...field}
                     value={field.value ?? ""}
-                    placeholder="Remember to rotate this secret every month."
+                    placeholder="请记得每月轮换此密钥。"
                     disabled={!canEditSecret}
                   />
                 )}
@@ -446,16 +446,16 @@ export const SecretReminderForm = ({
           </Field>
 
           {isEditMode && isAlertLoading && (
-            <p className="text-xs text-muted">Loading channels...</p>
+            <p className="text-xs text-muted">正在加载渠道...</p>
           )}
           {isEditMode && isAlertError && (
             <p className="text-xs text-danger">
-              Couldn&apos;t load this reminder&apos;s channels. Close and reopen to try again.
+              无法加载此提醒的渠道。请关闭并重新打开后重试。
             </p>
           )}
           {hasNoAlert && (
             <p className="text-xs text-muted">
-              This reminder has nobody to notify. Choose recipients.
+              此提醒尚未设置通知对象。请选择接收人。
             </p>
           )}
           {areChannelsReady && (
@@ -468,7 +468,7 @@ export const SecretReminderForm = ({
 
           {!canEditSecret && (
             <p className="mt-2 text-xs text-muted">
-              You do not have permission to manage reminders on this secret.
+              您没有管理此密钥提醒的权限。
             </p>
           )}
         </div>
@@ -484,12 +484,12 @@ export const SecretReminderForm = ({
               isPending={isDeleting}
             >
               <TrashIcon />
-              Delete
+              删除
             </Button>
           )}
           <div className="flex-1" />
           <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-            Close
+            关闭
           </Button>
           {canEditSecret && (
             <Button
@@ -499,7 +499,7 @@ export const SecretReminderForm = ({
               isDisabled={!isDirty || isPending || !areChannelsReady}
               isPending={isCreating}
             >
-              {isEditMode ? "Update" : "Create"} Reminder
+              {isEditMode ? "更新" : "创建"} 提醒
             </Button>
           )}
         </SheetFooter>

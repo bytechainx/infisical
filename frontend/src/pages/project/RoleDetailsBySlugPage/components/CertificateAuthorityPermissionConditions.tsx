@@ -16,8 +16,8 @@ export const CertificateAuthorityPermissionConditions = ({ position = 0, isDisab
       selectOptions={[
         {
           value: "name",
-          label: "Name",
-          description: "The name of the certificate authority"
+          label: "名称",
+          description: "证书颁发机构的名称"
         }
       ]}
     />

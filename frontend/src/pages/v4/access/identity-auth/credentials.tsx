@@ -111,7 +111,7 @@ const CreatedSecretDialog = ({
       </Field>
       <DialogFooter>
         <Button variant="primary" onClick={onClose}>
-          Done
+          完成
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -138,9 +138,9 @@ const RevokeDialog = ({
         <AlertDialogDescription>{description}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction variant="destructive" onClick={onConfirm}>
-          Revoke
+          撤销
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -155,7 +155,7 @@ const CreateButton = ({ allowed, onClick }: { allowed: boolean; onClick: () => v
     disabledReason={allowed ? undefined : RESTRICTED}
     onClick={onClick}
   >
-    Create
+    创建
   </Button>
 );
 
@@ -175,7 +175,7 @@ const RevokeMenu = ({
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
       <Button variant="ghost" size="icon-sm" icon="more" iconOnly>
-        {`More actions for ${label}`}
+        {`${label} 的更多操作`}
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
@@ -185,7 +185,7 @@ const RevokeMenu = ({
           onSelect={onRename}
         >
           <Icon name="pencil" />
-          Rename
+          重命名
         </DropdownMenuItem>
       )}
       <DropdownMenuItem
@@ -194,7 +194,7 @@ const RevokeMenu = ({
         onSelect={onClick}
       >
         <Icon name="trash" />
-        Revoke
+        撤销
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
@@ -256,8 +256,8 @@ export const ClientSecrets = ({
   return (
     <>
       <List
-        label="Client secrets"
-        title="Client secrets"
+        label="客户端密钥"
+        title="客户端密钥"
         loading={isPending}
         loadingRows={2}
         action={<CreateButton allowed={canCreate} onClick={() => setCreating(true)} />}
@@ -266,7 +266,7 @@ export const ClientSecrets = ({
             size="sm"
             media="bare"
             icon="key"
-            title="No client secrets have been generated"
+            title="尚未生成任何客户端密钥"
           />
         }
       >
@@ -275,10 +275,10 @@ export const ClientSecrets = ({
             key={secret.id}
             value={secret.id}
             label={secret.description || secret.clientSecretPrefix}
-            title={secret.description || "No description"}
+            title={secret.description || "暂无描述"}
             description={
               <>
-                Starts with <code>{secret.clientSecretPrefix}</code>,{" "}
+                开头为 <code>{secret.clientSecretPrefix}</code>,{" "}
                 {usesLabel(secret.clientSecretNumUses, secret.clientSecretNumUsesLimit)},{" "}
                 {expiryLabel(secret.createdAt, secret.clientSecretTTL)}
               </>
@@ -296,7 +296,7 @@ export const ClientSecrets = ({
       <Dialog open={creating} onOpenChange={(open) => !open && close()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Create client secret</DialogTitle>
+            <DialogTitle>创建客户端密钥</DialogTitle>
           </DialogHeader>
           <form
             id="create-client-secret"
@@ -306,25 +306,25 @@ export const ClientSecrets = ({
             }}
           >
             <Stack gap={16}>
-              <Field label="Description (optional)">
+              <Field label="描述（可选）">
                 <Input
                   autoFocus
-                  placeholder="Description"
+                  placeholder="描述"
                   value={form.description}
                   onChange={(event) => setForm({ ...form, description: event.target.value })}
                 />
               </Field>
               <NumberField
-                label="TTL in seconds (optional)"
+                label="TTL（秒，可选）"
                 placeholder="0"
-                description="Leave empty or 0 to never expire."
+                description="留空或设为 0 表示永不过期。"
                 value={form.ttl}
                 error={errors.ttl}
                 onChange={(ttl) => setForm({ ...form, ttl })}
               />
               <NumberField
-                label="Max number of uses (optional)"
-                placeholder="Unlimited uses"
+                label="最大使用次数（可选）"
+                placeholder="无限次使用"
                 value={form.numUsesLimit}
                 error={errors.numUsesLimit}
                 onChange={(numUsesLimit) => setForm({ ...form, numUsesLimit })}
@@ -333,25 +333,25 @@ export const ClientSecrets = ({
           </form>
           <DialogFooter>
             <Button variant="ghost" onClick={close}>
-              Cancel
+              取消
             </Button>
             <Button variant="primary" type="submit" form="create-client-secret" loading={pending}>
-              Create
+              创建
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <CreatedSecretDialog
-        title="Client secret created"
-        description="Copy it now. You won't be able to see it again."
-        label="Client secret"
+        title="已创建客户端密钥"
+        description="请立即复制。之后将无法再次查看。"
+        label="客户端密钥"
         value={created}
         onClose={() => setCreated(undefined)}
       />
       <RevokeDialog
         open={Boolean(revoking)}
-        title={`Revoke the client secret starting with ${revoking?.clientSecretPrefix ?? ""}?`}
-        description="Anything using this client secret will stop authenticating."
+        title={`确定要吊销以 ${revoking?.clientSecretPrefix ?? ""} 开头的客户端密钥吗？`}
+        description="所有使用此客户端密钥的内容都将无法继续进行身份验证。"
         onCancel={() => setRevoking(undefined)}
         onConfirm={async () => {
           if (!revoking) return;
@@ -389,7 +389,7 @@ const RenameTokenDialog = ({
       <MultiStep
         variant="dialog"
         open
-        title="Rename access token"
+        title="重命名访问令牌"
         completeLabel="Save"
         onOpenChange={(open) => !open && requestDiscard()}
         onComplete={async () => {
@@ -402,12 +402,12 @@ const RenameTokenDialog = ({
         }}
         steps={[
           {
-            title: "Name",
+            title: "名称",
             validate: () => (name.trim() ? true : { fields: { name: "Enter a name" } }),
             content: (
-              <Field label="Name" name="name">
+              <Field label="名称" name="name">
                 <Input
-                  placeholder="My token"
+                  placeholder="我的令牌"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                 />
@@ -416,7 +416,7 @@ const RenameTokenDialog = ({
           }
         ]}
       />
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard the new name?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="确定要放弃新名称吗？" />
     </>
   );
 };
@@ -478,8 +478,8 @@ export const AccessTokens = ({
   return (
     <>
       <List
-        label="Access tokens"
-        title="Access tokens"
+        label="访问令牌"
+        title="访问令牌"
         loading={isPending}
         loadingRows={2}
         action={<CreateButton allowed={canCreate} onClick={() => setCreating(true)} />}
@@ -488,13 +488,13 @@ export const AccessTokens = ({
             size="sm"
             media="bare"
             icon="key"
-            title="No access tokens have been generated"
+            title="尚未生成任何访问令牌"
           />
         }
         footer={
           !isPending && totalCount > Math.min(perPage, 10) ? (
             <Pagination
-              label="Access token pages"
+              label="访问令牌页面"
               variant="compact"
               page={page}
               total={totalCount}
@@ -516,7 +516,7 @@ export const AccessTokens = ({
             label={token.name || token.id}
             title={<code>{token.name || "Unnamed token"}</code>}
             description={`${usesLabel(token.accessTokenNumUses, token.accessTokenNumUsesLimit)}, ${expiryLabel(token.createdAt, token.accessTokenTTL)}`}
-            badge={token.isAccessTokenRevoked ? <Badge tone="outline">Revoked</Badge> : undefined}
+            badge={token.isAccessTokenRevoked ? <Badge tone="outline">已撤销</Badge> : undefined}
             actions={
               token.isAccessTokenRevoked ? undefined : (
                 <RevokeMenu
@@ -534,7 +534,7 @@ export const AccessTokens = ({
       <Dialog open={creating} onOpenChange={(open) => !open && close()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Create access token</DialogTitle>
+            <DialogTitle>创建访问令牌</DialogTitle>
           </DialogHeader>
           <form
             id="create-access-token"
@@ -543,10 +543,10 @@ export const AccessTokens = ({
               submit();
             }}
           >
-            <Field label="Name" error={error}>
+            <Field label="名称" error={error}>
               <Input
                 autoFocus
-                placeholder="My token"
+                placeholder="我的令牌"
                 value={name}
                 invalid={Boolean(error)}
                 onChange={(event) => {
@@ -558,25 +558,25 @@ export const AccessTokens = ({
           </form>
           <DialogFooter>
             <Button variant="ghost" onClick={close}>
-              Cancel
+              取消
             </Button>
             <Button variant="primary" type="submit" form="create-access-token" loading={pending}>
-              Create
+              创建
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <CreatedSecretDialog
-        title="Access token created"
-        description="Copy it now. You won't be able to see it again."
-        label="Access token"
+        title="访问令牌已创建"
+        description="请立即复制。之后将无法再次查看。"
+        label="访问令牌"
         value={created}
         onClose={() => setCreated(undefined)}
       />
       <RevokeDialog
         open={Boolean(revoking)}
-        title={`Revoke ${revoking?.name || "this access token"}?`}
-        description="Anything using this access token will stop authenticating."
+        title={`确定要吊销 ${revoking?.name || "this access token"} 吗？`}
+        description="所有使用此访问令牌的内容都将无法继续进行身份验证。"
         onCancel={() => setRevoking(undefined)}
         onConfirm={async () => {
           if (!revoking) return;

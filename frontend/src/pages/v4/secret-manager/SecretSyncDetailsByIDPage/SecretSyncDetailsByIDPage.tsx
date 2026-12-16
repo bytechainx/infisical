@@ -100,13 +100,13 @@ const actorName = (actor: Actor) => {
 const logColumns = (onOpen: (log: AuditLog) => void): DataTableColumn<AuditLog>[] => [
   {
     id: "time",
-    header: "Time",
+    header: "时间",
     width: 200,
     render: (log) => <Meta>{formatDateTime(log.createdAt)}</Meta>
   },
   {
     id: "event",
-    header: "Event",
+    header: "事件",
     primary: true,
     grow: true,
     text: (log) => eventToNameMap[log.event.type] ?? log.event.type,
@@ -118,14 +118,14 @@ const logColumns = (onOpen: (log: AuditLog) => void): DataTableColumn<AuditLog>[
   },
   {
     id: "actor",
-    header: "Actor",
+    header: "参与者",
     width: 220,
     text: (log) => actorName(log.actor),
     render: (log) => <MiddleTruncate text={actorName(log.actor)} />
   },
   {
     id: "source",
-    header: "Source",
+    header: "来源",
     width: 160,
     dropFirst: true,
     render: (log) => userAgentTypeToNameMap[log.userAgentType] ?? log.userAgentType
@@ -154,14 +154,14 @@ const LogsCard = ({ sync }: { sync: TSecretSync }) => {
   );
   if (plan && !plan.auditLogs)
     return (
-      <Card variant="framed" title="Sync logs">
+      <Card variant="framed" title="同步日志">
         <EmptyState
           size="sm"
           icon="lock"
-          title="Upgrade your plan to view sync logs"
+          title="升级您的方案以查看同步日志"
           actions={
             <Button variant="outline" asChild>
-              <a href={orgHref(organization.id, "/billing")}>View plans</a>
+              <a href={orgHref(organization.id, "/billing")}>查看方案</a>
             </Button>
           }
         />
@@ -170,9 +170,9 @@ const LogsCard = ({ sync }: { sync: TSecretSync }) => {
   const rows = logs.error ? [] : (logs.data?.pages ?? []).flat();
   const canLoadMore = logs.hasNextPage && logs.data?.pages.at(-1)?.length === LOG_PAGE_SIZE;
   return (
-    <Card variant="framed" title="Sync logs" footerPlacement="frame">
+    <Card variant="framed" title="同步日志" footerPlacement="frame">
       <DataTable
-        label="Sync logs"
+        label="同步日志"
         stackBelow={640}
         persistentStatus={
           rows.length > 0
@@ -196,15 +196,15 @@ const LogsCard = ({ sync }: { sync: TSecretSync }) => {
               size="sm"
               media="bare"
               icon="alert-c"
-              title="Couldn't load sync logs"
+              title="无法加载同步日志"
               actions={
                 <Button variant="outline" onClick={() => logs.refetch()}>
-                  Try again
+                  重试
                 </Button>
               }
             />
           ) : (
-            <EmptyState size="sm" media="bare" icon="history" title="No sync events yet" />
+            <EmptyState size="sm" media="bare" icon="history" title="暂无同步事件" />
           )
         }
       />
@@ -260,11 +260,11 @@ const SyncDetails = ({
     <Button
       variant="ghost"
       size="sm"
-      aria-label={`Edit ${label}`}
+      aria-label={`编辑 ${label}`}
       disabledReason={reason}
       onClick={() => setEditing(section)}
     >
-      Edit
+      编辑
     </Button>
   );
 
@@ -341,7 +341,7 @@ const SyncDetails = ({
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          breadcrumb={[{ label: "Secret syncs", href: listHref }]}
+          breadcrumb={[{ label: "密钥同步", href: listHref }]}
           title={sync.name}
           badges={
             <Inline gap={8} align="center" wrap={false}>
@@ -358,12 +358,12 @@ const SyncDetails = ({
                 disabledReason={syncBlock}
                 onClick={() => actions.triggerSync(sync)}
               >
-                Trigger sync
+                触发同步
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button layout="trigger" variant="outline" icon="more">
-                    More
+                    更多
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -376,7 +376,7 @@ const SyncDetails = ({
         <DetailLayout
           asideLabel="Sync details"
           aside={
-            <Card variant="framed" title="Details" action={editButton("details", "sync details")}>
+            <Card variant="framed" title="详情" action={editButton("details", "sync details")}>
               <DataList variant="props" density="compact" items={details} />
             </Card>
           }
@@ -384,11 +384,11 @@ const SyncDetails = ({
             <>
               <Card
                 variant="framed"
-                title="Source"
+                title="来源"
                 badges={
                   sourceDeleted && (
                     <Badge tone="bad" icon="alert">
-                      Folder deleted
+                      文件夹已删除
                     </Badge>
                   )
                 }
@@ -398,7 +398,7 @@ const SyncDetails = ({
               </Card>
               <Card
                 variant="framed"
-                title="Destination"
+                title="目标"
                 action={editButton("destination", "destination")}
               >
                 <FormProvider {...reviewForm}>
@@ -407,14 +407,14 @@ const SyncDetails = ({
               </Card>
               <Card
                 variant="framed"
-                title="Sync options"
+                title="同步选项"
                 action={editButton("options", "sync options")}
               >
                 <DataList variant="props" density="compact" items={syncOptions} />
               </Card>
               <Card
                 variant="framed"
-                title="Failure alert"
+                title="失败告警"
                 action={editButton(
                   "alerts",
                   "failure alert",
@@ -463,7 +463,7 @@ const SecretSyncDetailsByIDPageContent = () => {
   } = useV4Adapter("secrets").useSecretSync(destination as SecretSync, syncId);
 
   if (permissionPending || (isPending && !error))
-    return <Loader size="page" label="Loading secret sync" />;
+    return <Loader size="page" label="正在加载密钥同步" />;
   if (!permission.can(ProjectPermissionSecretSyncActions.Read, ProjectPermissionSub.SecretSyncs))
     return (
       <AccessRestricted
@@ -479,11 +479,11 @@ const SecretSyncDetailsByIDPageContent = () => {
     return (
       <EmptyState
         icon="alert-c"
-        title="Couldn't load this secret sync"
-        description="It may have been deleted."
+        title="无法加载此密钥同步"
+        description="它可能已被删除。"
         actions={
           <Button variant="outline" onClick={() => go(syncsHref(orgId, projectId))}>
-            Back to secret syncs
+            返回密钥同步
           </Button>
         }
       />
@@ -500,7 +500,7 @@ const SecretSyncDetailsByIDPageContent = () => {
 
 export const SecretSyncDetailsByIDPage = () => (
   <>
-    <PageTitle title="Secret sync" />
+    <PageTitle title="密钥同步" />
     <SecretSyncDetailsByIDPageContent />
   </>
 );

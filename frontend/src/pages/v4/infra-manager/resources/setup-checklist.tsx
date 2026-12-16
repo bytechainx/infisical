@@ -16,8 +16,8 @@ const STEP_ICON = {
 } as const;
 
 const SETTINGS_STEP = {
-  [InfraSetupStep.Repository]: { tab: "tab-version-control", label: "Connect repository" },
-  [InfraSetupStep.Executor]: { tab: "tab-execution", label: "Choose gateway" }
+  [InfraSetupStep.Repository]: { tab: "tab-version-control", label: "连接仓库" },
+  [InfraSetupStep.Executor]: { tab: "tab-execution", label: "选择网关" }
 } as const;
 
 export const SetupChecklist = ({
@@ -48,7 +48,7 @@ export const SetupChecklist = ({
           disabledReason={startRunBlocker ?? undefined}
           onClick={onStartRun}
         >
-          Start run
+          开始运行
         </Button>
       );
     const { tab, label } = SETTINGS_STEP[step];
@@ -63,10 +63,10 @@ export const SetupChecklist = ({
 
   return (
     <Card
-      title="Get started"
-      description={`${done} of ${steps.length} steps done. Finish them to plan and apply this project's infrastructure.`}
+      title="开始使用"
+      description={`已完成 ${done} / ${steps.length} 步。完成所有步骤以规划并应用此项目的基础设施。`}
     >
-      <List label="Setup steps" variant="flush">
+      <List label="设置步骤" variant="flush">
         {steps.map(({ step, title, description, isComplete }) => (
           <ListRow
             key={step}

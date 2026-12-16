@@ -58,15 +58,15 @@ const CreateOrgForm = ({ isPreview }: { isPreview: boolean }) => {
     const organization = await createOrg({ name });
     await selectOrg({ organizationId: organization.id });
     localStorage.setItem("orgData.id", organization.id);
-    toast.success("Successfully created organization");
+    toast.success("组织创建成功");
     navigate({ to: v4Path("/organizations/$orgId/projects"), params: { orgId: organization.id } });
   };
 
   return (
-    <AuthPage variant="focused" pageTitle="Create Organization" title="Create an organization">
+    <AuthPage variant="focused" pageTitle="Create Organization" title="创建组织">
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Stack gap={16}>
-          <Field label="Name" error={errors.name?.message}>
+          <Field label="名称" error={errors.name?.message}>
             <Input {...register("name")} size="lg" autoComplete="organization" />
           </Field>
           <Inline justify="between">
@@ -79,10 +79,10 @@ const CreateOrgForm = ({ isPreview }: { isPreview: boolean }) => {
                 navigate({ to: v4Path("/login") });
               }}
             >
-              Log out
+              退出登录
             </Button>
             <Button type="submit" variant="accent" loading={isSubmitting}>
-              Create organization
+              创建组织
             </Button>
           </Inline>
         </Stack>
@@ -114,7 +114,7 @@ export const NoOrgPage = () => {
       try {
         organization = await createOrg({ name: orgName });
       } catch {
-        toast.error("Couldn't create your organization automatically. Please create one below.");
+        toast.error("无法自动创建您的组织。请在下方手动创建。");
         setFailed(true);
         hasRun.current = false;
         sessionStorage.removeItem(CREATION_STARTED_KEY);
@@ -130,7 +130,7 @@ export const NoOrgPage = () => {
         });
       } catch {
         toast.error(
-          "Created your organization, but couldn't open it automatically. Redirecting..."
+          "已创建您的组织，但无法自动打开。正在重定向..."
         );
         await queryClient.invalidateQueries({ queryKey: organizationKeys.getUserOrganizations });
         navigate({ to: v4Path("/login/select-organization") });
@@ -147,7 +147,7 @@ export const NoOrgPage = () => {
       {failed ? (
         <CreateOrgForm isPreview={Boolean(preview)} />
       ) : (
-        <Loader size="page" label="Setting up your organization" className="flex-1" />
+        <Loader size="page" label="正在设置您的组织" className="flex-1" />
       )}
       <Toaster />
     </>

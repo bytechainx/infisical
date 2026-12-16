@@ -37,10 +37,10 @@ const validateGcpTtl = (value: string, context: z.RefinementCtx) => {
 };
 
 const gcpIamInputsSchema = z.object({
-  serviceAccountEmail: z.string().email().trim().min(1, "Service account email required"),
+  serviceAccountEmail: z.string().email().trim().min(1, "服务账户邮箱为必填项"),
   tokenScopes: z
-    .array(z.object({ value: z.string().trim().min(1, "Scope is required") }))
-    .min(1, "At least one scope is required")
+    .array(z.object({ value: z.string().trim().min(1, "作用域为必填项") }))
+    .min(1, "至少需要一个范围")
 });
 
 export type TGcpIamFormValues = TDynamicSecretProviderFormValues<
@@ -59,7 +59,7 @@ const makeGcpIamSchema = (isCreate: boolean) =>
         .superRefine((value, context) => {
           if (value) validateGcpTtl(value, context);
         }),
-      name: z.string().refine((value) => value.toLowerCase() === value, "Must be lowercase"),
+      name: z.string().refine((value) => value.toLowerCase() === value, "必须为小写"),
       environment: isCreate
         ? z.object({ name: z.string(), slug: z.string() })
         : z.object({ name: z.string(), slug: z.string() }).optional(),
@@ -67,7 +67,7 @@ const makeGcpIamSchema = (isCreate: boolean) =>
     })
     .refine((data) => !data.maxTTL || ms(data.maxTTL)! >= ms(data.defaultTTL)!, {
       path: ["maxTTL"],
-      message: "Max TTL must be greater than or equal to Default TTL"
+      message: "最大 TTL 必须大于或等于默认 TTL"
     });
 
 export const gcpIamCreateFormSchema = makeGcpIamSchema(true) as z.ZodType<TGcpIamFormValues>;

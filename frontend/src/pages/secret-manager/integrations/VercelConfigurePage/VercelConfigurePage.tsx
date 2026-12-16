@@ -50,11 +50,11 @@ const vercelEnvironments = [
 
 const initialSyncBehaviors = [
   {
-    label: "No Import - Overwrite all values in Vercel",
+    label: "不导入 - 覆盖 Vercel 中的所有值",
     value: IntegrationSyncBehavior.OVERWRITE_TARGET
   },
   {
-    label: "Import - Prefer values from Infisical",
+    label: "导入 - 优先使用 Infisical 中的值",
     value: IntegrationSyncBehavior.PREFER_SOURCE
   }
 ];
@@ -179,23 +179,22 @@ export const VercelConfigurePage = () => {
     targetAppId &&
     targetEnvironment ? (
     <div className="flex h-full w-full flex-col items-center justify-center gap-6">
-      <PageTitle title="Set Up Vercel Integration" />
+      <PageTitle title="配置 Vercel 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Vercel.png" height={30} width={30} alt="Vercel logo" />
-            Vercel Integration
+            <img src="/images/integrations/Vercel.png" height={30} width={30} alt="Vercel 徽标" />
+            Vercel 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/vercel" />
           </CardTitle>
           <CardDescription>
-            Select which environment or folder in Infisical you want to sync to Vercel&apos;s
-            environment variables.
+            选择您希望同步到 Vercel 环境变量的 Infisical 环境或文件夹。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
             <FieldLabel htmlFor="VercelConfigurePage-field-1">
-              Infisical Project Environment
+              Infisical 项目环境
             </FieldLabel>
             <Select
               value={selectedSourceEnvironment}
@@ -221,17 +220,17 @@ export const VercelConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="VercelConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="VercelConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="VercelConfigurePage-field-2"
               aria-describedby="VercelConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="VercelConfigurePage-field-3">Vercel App</FieldLabel>
+            <FieldLabel htmlFor="VercelConfigurePage-field-3">Vercel 应用</FieldLabel>
             <Select
               value={targetAppId}
               onValueChange={(val) => {
@@ -262,7 +261,7 @@ export const VercelConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -271,20 +270,20 @@ export const VercelConfigurePage = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <span>
-                    <span>Don&#39;t see the project you&#39;re looking for?</span>{" "}
+                    <span>找不到您要找的项目？</span>{" "}
                     <FontAwesomeIcon icon={faCircleInfo} className="text-muted" />
                   </span>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
                   {
-                    "Double check Infisical's access permissions in Vercel by navigating to Team > Integrations > Infisical > Settings > Manage Access."
+                    "请在 Vercel 中导航至 Team > Integrations > Infisical > Settings > Manage Access，仔细检查 Infisical 的访问权限。"
                   }
                 </TooltipContent>
               </Tooltip>
             </FieldDescription>
           </Field>
           <Field>
-            <FieldLabel htmlFor="VercelConfigurePage-field-4">Vercel App Environment</FieldLabel>
+            <FieldLabel htmlFor="VercelConfigurePage-field-4">Vercel 应用环境</FieldLabel>
             <Select value={targetEnvironment} onValueChange={(val) => setTargetEnvironment(val)}>
               <SelectTrigger
                 id="VercelConfigurePage-field-4"
@@ -308,7 +307,7 @@ export const VercelConfigurePage = () => {
           {targetEnvironment === "preview" && filteredBranches && (
             <Field>
               <FieldLabel htmlFor="VercelConfigurePage-field-5">
-                Vercel Preview Branch (Optional)
+                Vercel 预览分支（可选）
               </FieldLabel>
               <Select value={targetBranch} onValueChange={(val) => setTargetBranch(val)}>
                 <SelectTrigger
@@ -329,7 +328,7 @@ export const VercelConfigurePage = () => {
             </Field>
           )}
           <Field>
-            <FieldLabel htmlFor="VercelConfigurePage-field-6">Initial Sync Behavior</FieldLabel>
+            <FieldLabel htmlFor="VercelConfigurePage-field-6">初始同步行为</FieldLabel>
             <Select
               value={initialSyncBehavior}
               onValueChange={(val) => setInitialSyncBehavior(val as IntegrationSyncBehavior)}
@@ -361,22 +360,21 @@ export const VercelConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
       <Alert variant="info" className="w-full max-w-lg">
         <InfoIcon />
-        <AlertTitle>Pro Tip</AlertTitle>
+        <AlertTitle>实用提示</AlertTitle>
         <AlertDescription>
-          After creating an integration, your secrets will start syncing immediately. This might
-          cause an unexpected override of current secrets in Vercel with secrets from Infisical.
+          创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 Vercel 中的现有密钥。
         </AlertDescription>
       </Alert>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Vercel Integration" />
+      <PageTitle title="配置 Vercel 集成" />
       {isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -388,7 +386,7 @@ export const VercelConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -397,7 +395,7 @@ export const VercelConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

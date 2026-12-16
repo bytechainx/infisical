@@ -95,14 +95,14 @@ export const CodefreshConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Codefresh Integration" />
+      <PageTitle title="配置 Codefresh 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Codefresh Integration</CardTitle>
+          <CardTitle>Codefresh 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-4" data-invalid={false}>
-            <FieldLabel htmlFor="codefresh-project-environment">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="codefresh-project-environment">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -123,16 +123,16 @@ export const CodefreshConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="codefresh-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="codefresh-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="codefresh-secrets-path"
             />
           </Field>
           <Field className="mt-4" data-invalid={false}>
-            <FieldLabel htmlFor="codefresh-codefresh-service">Codefresh Service</FieldLabel>
+            <FieldLabel htmlFor="codefresh-codefresh-service">Codefresh 服务</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -153,7 +153,7 @@ export const CodefreshConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No services found
+                    未找到服务
                   </SelectItem>
                 )}
               </SelectContent>
@@ -167,14 +167,14 @@ export const CodefreshConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="outline"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Codefresh Integration" />
+      <PageTitle title="配置 Codefresh 集成" />
       <div />
     </>
   );

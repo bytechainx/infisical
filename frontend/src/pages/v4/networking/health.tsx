@@ -59,7 +59,7 @@ const HealthLabel = ({
     <StatusText {...props} tone={tone} icon={icon} />
   );
 
-export const CheckingHealth = () => <StatusText loading>Checking…</StatusText>;
+export const CheckingHealth = () => <StatusText loading>正在检查…</StatusText>;
 
 export const useGatewayHealthCheck = () => {
   const heartbeat = useV4Adapter("networking").useTriggerGatewayHeartbeat();
@@ -68,9 +68,9 @@ export const useGatewayHealthCheck = () => {
     setChecking((current) => new Set(current).add(id));
     try {
       await heartbeat.mutateAsync(id);
-      toast({ tone: "ok", title: "Health check successful, the gateway is healthy" });
+      toast({ tone: "ok", title: "健康检查成功，网关状态正常" });
     } catch {
-      toast({ tone: "bad", title: "Health check failed, the gateway is unreachable" });
+      toast({ tone: "bad", title: "健康检查失败，网关不可达" });
     } finally {
       setChecking((current) => {
         const next = new Set(current);
@@ -95,7 +95,7 @@ export const GatewayHealth = ({
   if (!isGatewayRegistered(gateway))
     return (
       <HealthLabel tone="warn" icon="alert-c" size={size}>
-        Unregistered
+        未注册
       </HealthLabel>
     );
   const healthy = isGatewayHealthy({ ...gateway, relayId: gateway.relayId ?? null });
@@ -107,7 +107,7 @@ export const GatewayHealth = ({
         size={size}
         tabIndex={0}
       >
-        {healthy ? "Healthy" : "Unreachable"}
+        {healthy ? "健康" : "不可达"}
       </HealthLabel>
     </Tooltip>
   );
@@ -126,7 +126,7 @@ export const RelayHealth = ({
   if (!heartbeat)
     return (
       <HealthLabel tone="warn" icon="alert-c" size={size}>
-        Unregistered
+        未注册
       </HealthLabel>
     );
   const healthy = isRelayHealthy(heartbeat);
@@ -138,7 +138,7 @@ export const RelayHealth = ({
         size={size}
         tabIndex={0}
       >
-        {healthy ? "Healthy" : "Unreachable"}
+        {healthy ? "健康" : "不可达"}
       </HealthLabel>
     </Tooltip>
   );
@@ -149,13 +149,13 @@ export const PoolHealth = ({
 }: {
   pool: Pick<TGatewayPool, "memberCount" | "healthyMemberCount">;
 }) => {
-  if (pool.memberCount === 0) return <Badge tone="soft">No members</Badge>;
+  if (pool.memberCount === 0) return <Badge tone="soft">无成员</Badge>;
   let tone: "ok" | "bad" | "warn" = "warn";
   if (pool.healthyMemberCount === 0) tone = "bad";
   if (pool.healthyMemberCount === pool.memberCount) tone = "ok";
   return (
     <Badge tone={tone}>
-      {pool.healthyMemberCount}/{pool.memberCount} healthy
+      {pool.healthyMemberCount}/{pool.memberCount} 健康
     </Badge>
   );
 };
@@ -170,9 +170,9 @@ const HEALTH_LOOK: Record<
   HealthState,
   { tone: "ok" | "bad" | "warn"; icon: "check-c" | "x" | "alert-c"; label: string }
 > = {
-  healthy: { tone: "ok", icon: "check-c", label: "Healthy" },
-  unreachable: { tone: "bad", icon: "x", label: "Unreachable" },
-  unregistered: { tone: "warn", icon: "alert-c", label: "Unregistered" }
+  healthy: { tone: "ok", icon: "check-c", label: "健康" },
+  unreachable: { tone: "bad", icon: "x", label: "不可达" },
+  unregistered: { tone: "warn", icon: "alert-c", label: "未注册" }
 };
 
 const heartbeatText = (date: string | null | undefined) =>
@@ -209,7 +209,7 @@ const HealthCard = ({
     </Stack>
     {(heartbeat || heartbeats) && (
       <Stack gap={4}>
-        <SmallText muted>Last heartbeat</SmallText>
+        <SmallText muted>上次心跳</SmallText>
         {heartbeats ? (
           <DataList variant="inline" density="compact" labelWidth="cell-min" items={heartbeats} />
         ) : (
@@ -254,7 +254,7 @@ export const GatewayHealthCell = ({
           meaning="This gateway hasn't connected to Infisical yet. Run its deployment command on the host to register it."
           actions={
             <Button asChild variant="outline" size="sm">
-              <RouterLink {...detailsLink}>Deploy gateway</RouterLink>
+              <RouterLink {...detailsLink}>部署网关</RouterLink>
             </Button>
           }
         />
@@ -292,7 +292,7 @@ export const GatewayHealthCell = ({
         actions={
           onCheck && (
             <Button variant="outline" size="sm" onClick={onCheck}>
-              Run health check
+              运行健康检查
             </Button>
           )
         }
@@ -324,7 +324,7 @@ export const RelayHealthCell = ({
             relay.orgId && (
               <Button asChild variant="outline" size="sm">
                 <RouterLink {...go.link(orgHref(orgId, `/networking/relays/${relay.id}`))}>
-                  Deploy relay
+                  部署中继
                 </RouterLink>
               </Button>
             )

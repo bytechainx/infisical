@@ -5,7 +5,7 @@ import { CaType } from "@app/hooks/api/ca/enums";
 
 export const certificateImportSchema = z
   .object({
-    certificatePem: z.string().trim().min(1, "Certificate PEM is required"),
+    certificatePem: z.string().trim().min(1, "证书 PEM 为必填项"),
     privateKeyPem: z.string().trim().optional(),
     chainPem: z.string().trim().optional(),
     csr: z.string().trim().optional(),

@@ -19,11 +19,11 @@ export const LaravelForgeSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Account</DetailLabel>
+        <DetailLabel>账户</DetailLabel>
         <DetailValue>{orgName || orgSlug}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Server</DetailLabel>
+        <DetailLabel>服务器</DetailLabel>
         {server ? (
           <DetailValue>{server}</DetailValue>
         ) : (
@@ -31,7 +31,7 @@ export const LaravelForgeSyncReviewFields = () => {
         )}
       </Detail>
       <Detail>
-        <DetailLabel>Site</DetailLabel>
+        <DetailLabel>站点</DetailLabel>
         {site ? (
           <DetailValue>{site}</DetailValue>
         ) : (

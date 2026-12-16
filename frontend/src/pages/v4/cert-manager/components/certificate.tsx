@@ -131,7 +131,7 @@ export const CertificateStatusBadge = ({
     .join(" ");
   const pendingBadge = (
     <Badge tone="warn" dot size={size} collapse={Boolean(size)}>
-      Revocation pending
+      待吊销
     </Badge>
   );
   return detail ? (
@@ -148,7 +148,7 @@ export const expiresSoon = (cert: TCertificate) =>
 
 export const ExpiryBadge = ({ cert }: { cert: TCertificate }) =>
   expiresSoon(cert) ? (
-    <Badge size="sm" tone="warn">{`In ${daysLeft(cert.notAfter)} days`}</Badge>
+    <Badge size="sm" tone="warn">{`${daysLeft(cert.notAfter)} 天后`}</Badge>
   ) : null;
 
 const lifecycleBlock = (cert: TCertificate, isInventoryView: boolean) => {
@@ -290,10 +290,10 @@ export const usePendingRequestCount = (orgId: string, enabled: boolean) => {
 export const CertManagerNotSetUp = ({ orgId }: { orgId: string }) => (
   <EmptyState
     icon="cert"
-    title="Certificate Management is not set up"
+    title="证书管理尚未设置"
     actions={
       <Button variant="outline" asChild>
-        <a href={orgHref(orgId, "/projects/cert-manager")}>Set up</a>
+        <a href={orgHref(orgId, "/projects/cert-manager")}>设置</a>
       </Button>
     }
   />
@@ -321,23 +321,23 @@ export const RevokeCertificateDialog = ({
     >
       <AlertDialogContent tone="danger">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Revoke ${cert ? certificateName(cert) : "certificate"}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要吊销 ${cert ? certificateName(cert) : "certificate"} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {isRevocationApprovalRequired
-              ? "Submitting creates an approval request. The certificate isn't revoked until it's approved."
-              : "The next CRL lists it, and clients that check revocation reject it. You cannot undo this."}
+              ? "提交后将创建一个审批请求。在请求获批前，证书不会被吊销。"
+              : "下一个 CRL 将列出该证书，且检查吊销状态的客户端将拒绝它。此操作无法撤销。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <Field label="Revocation reason">
+        <Field label="吊销原因">
           <Combobox
-            label="Revocation reason"
+            label="吊销原因"
             options={crlReasons}
             value={reason}
             onChange={setReason}
           />
         </Field>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction asChild>
             <Button
               variant="destructive"
@@ -351,15 +351,15 @@ export const RevokeCertificateDialog = ({
                   if (response.status === CertificateRevocationStatus.PendingApproval) {
                     toast({
                       tone: "ok",
-                      title: "Revocation request submitted",
-                      description: "The certificate stays active until the request is approved."
+                      title: "吊销请求已提交",
+                      description: "在请求获得批准前，该证书将保持有效状态。"
                     });
                     return;
                   }
                   if (response.crlWarning) {
                     toast({
                       tone: "neutral",
-                      title: "Certificate revoked, CRL not regenerated",
+                      title: "证书已吊销，但未重新生成 CRL",
                       description: response.crlWarning
                     });
                     return;
@@ -370,7 +370,7 @@ export const RevokeCertificateDialog = ({
                 }
               }}
             >
-              {isRevocationApprovalRequired ? "Request revocation" : "Revoke certificate"}
+              {isRevocationApprovalRequired ? "请求吊销" : "吊销证书"}
             </Button>
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -402,9 +402,9 @@ export const DeleteCertificateDialog = ({
   const canRevoke = Boolean(cert?.caId && !(ca && getCaRevokeBlockedReason(ca)));
   return (
     <AlertDialog open={Boolean(cert)} onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${cert ? certificateName(cert) : "certificate"}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${cert ? certificateName(cert) : "certificate"}？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {getCertificateDeletionWarning(
               cert,
@@ -415,7 +415,7 @@ export const DeleteCertificateDialog = ({
         </AlertDialogHeader>
         <CertificateSyncImpact holdingSyncs={holdingSyncs} />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={isLoadingHoldingSyncs}
@@ -426,8 +426,8 @@ export const DeleteCertificateDialog = ({
                 if (response.status === CertificateDeletionStatus.PendingApproval) {
                   toast({
                     tone: "ok",
-                    title: "Deletion request submitted",
-                    description: "The certificate stays until the request is approved."
+                    title: "删除请求已提交",
+                    description: "在请求获得批准前，该证书将保持不变。"
                   });
                   onClose();
                   return;
@@ -439,7 +439,7 @@ export const DeleteCertificateDialog = ({
               onDeleted?.();
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

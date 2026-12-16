@@ -145,12 +145,12 @@ export const InfisicalSecretInput = forwardRef<HTMLTextAreaElement, Props>(
     const handleClickSegment = useCallback(
       (segment: string, allSegments: string[]) => {
         if (!projectId) {
-          createNotification({ text: "Project ID is not set", type: "error" });
+          createNotification({ text: "未设置项目 ID", type: "error" });
           return;
         }
 
         if (allSegments.length === 0) {
-          createNotification({ text: "Invalid secret reference", type: "error" });
+          createNotification({ text: "密钥引用无效", type: "error" });
           return;
         }
 
@@ -171,7 +171,7 @@ export const InfisicalSecretInput = forwardRef<HTMLTextAreaElement, Props>(
 
           if (!canReadSecretValue) {
             createNotification({
-              text: "You do not have permission to access this secret",
+              text: "您没有访问此密钥的权限",
               type: "error"
             });
             return;
@@ -196,7 +196,7 @@ export const InfisicalSecretInput = forwardRef<HTMLTextAreaElement, Props>(
           const pathSegments = allSegments.slice(1, -1);
           for (let i = 0; i < pathSegments.length; i += 1) {
             if (!pathSegments[i]) {
-              createNotification({ text: "Invalid secret reference", type: "error" });
+              createNotification({ text: "密钥引用无效", type: "error" });
               return;
             }
             const pathSegment = pathSegments[i];
@@ -223,7 +223,7 @@ export const InfisicalSecretInput = forwardRef<HTMLTextAreaElement, Props>(
 
           if (!canReadSecretValue) {
             createNotification({
-              text: "You do not have permission to access this secret",
+              text: "您没有访问此密钥的权限",
               type: "error"
             });
             return;

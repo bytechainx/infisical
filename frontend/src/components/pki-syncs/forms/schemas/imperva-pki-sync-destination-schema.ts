@@ -18,9 +18,9 @@ export const ImpervaPkiSyncDestinationSchema = BasePkiSyncSchema(ImpervaSyncOpti
       siteId: z
         .string()
         .trim()
-        .min(1, "Website is required")
-        .regex(/^[0-9]+$/, "Website ID must be the numeric Imperva website ID")
-        .max(20, "Website ID cannot exceed 20 characters"),
+        .min(1, "必须填写网站")
+        .regex(/^[0-9]+$/, "Website ID 必须为数字格式的 Imperva 网站 ID")
+        .max(20, "Website ID 不能超过 20 个字符"),
       siteName: z.string().trim().max(512).optional()
     })
   })
@@ -32,15 +32,15 @@ export const UpdateImpervaPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.Imperva),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

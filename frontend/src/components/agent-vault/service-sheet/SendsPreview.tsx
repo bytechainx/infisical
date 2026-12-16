@@ -92,7 +92,7 @@ export const SendsPreview = () => {
       id: "credential",
       content: (
         <>
-          {headerName || "Authorization"}: {headerPrefix ? `${headerPrefix} ` : ""}
+          {headerName || "授权"}: {headerPrefix ? `${headerPrefix} ` : ""}
           <PreviewValue
             value={secret}
             placeholder="<token>"
@@ -112,7 +112,7 @@ export const SendsPreview = () => {
           <span className="text-muted">
             {isOAuthVariableCredential({ serviceType, credentialType, oauthUsesVariable }) &&
             oauthVariableKey
-              ? `<${oauthVariableKey} access token>`
+              ? `<${oauthVariableKey} 访问令牌>`
               : "<access token>"}
           </span>
         </>
@@ -161,7 +161,7 @@ export const SendsPreview = () => {
 
   return (
     <div className="max-w-full min-w-0 overflow-hidden rounded-md border border-border bg-container">
-      <div className="border-b border-border px-3 py-2 text-xs font-medium text-label">Sends</div>
+      <div className="border-b border-border px-3 py-2 text-xs font-medium text-label">发送</div>
       <pre className="block thin-scrollbar w-full max-w-full overflow-x-auto p-3 font-mono text-xs leading-relaxed whitespace-pre text-foreground">
         {lines.map((line) => (
           <div key={line.id}>{line.content}</div>

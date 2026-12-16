@@ -142,9 +142,9 @@ const ProfileSelect = ({
   <Combobox
     label={label}
     width="md"
-    placeholder="No profile"
+    placeholder="无配置文件"
     options={availableFirst<SelectOption>([
-      { value: "", label: "No profile" },
+      { value: "", label: "无配置文件" },
       ...options.map((option) => ({
         value: option.id,
         label: option.slug,
@@ -166,7 +166,7 @@ const EntryReference = ({
   onChange: (value: string) => void;
 }) => {
   const { reference, options, freeText, isLoading } = useReference(profile);
-  if (!reference) return <span>None</span>;
+  if (!reference) return <span>无</span>;
   return freeText ? (
     <Input
       aria-label={reference.label}
@@ -413,14 +413,14 @@ export const ImportCertificatesSheet = ({
     },
     {
       id: "key",
-      header: "Private key",
+      header: "私钥",
       width: 104,
       text: (entry) => (entry.privateKeyPem ? "Yes" : "No"),
       render: (entry) => (entry.privateKeyPem ? "Yes" : "No")
     },
     {
       id: "chain",
-      header: "Chain",
+      header: "证书链",
       width: 80,
       text: (entry) => (entry.chainPem ? "Yes" : "No"),
       render: (entry) => (entry.chainPem ? "Yes" : "No")
@@ -429,12 +429,12 @@ export const ImportCertificatesSheet = ({
       ? [
           {
             id: "profile",
-            header: "Certificate profile",
+            header: "证书配置文件",
             width: 208,
             render: (entry: TPkcs12Entry) =>
               selected.has(entry.fingerprintSha256) ? (
                 <ProfileSelect
-                  label={`Certificate profile for ${entryLabel(entry)}`}
+                  label={`${entryLabel(entry)} 的证书配置文件`}
                   options={profileOptions}
                   value={profileByEntry[entry.fingerprintSha256] ?? ""}
                   onChange={(value) => {
@@ -522,7 +522,7 @@ export const ImportCertificatesSheet = ({
     },
     {
       id: "serial",
-      header: "Serial number",
+      header: "序列号",
       width: 176,
       mono: true,
       text: (row) => row.serialNumber,
@@ -530,14 +530,14 @@ export const ImportCertificatesSheet = ({
     },
     {
       id: "chain",
-      header: "Chain",
+      header: "证书链",
       width: 80,
       text: (row) => (row.hasChain ? "Yes" : "No"),
       render: (row) => (row.hasChain ? "Yes" : "No")
     },
     {
       id: "key",
-      header: "Private key",
+      header: "私钥",
       width: 104,
       text: (row) => (row.hasPrivateKey ? "Yes" : "No"),
       render: (row) => (row.hasPrivateKey ? "Yes" : "No")
@@ -546,7 +546,7 @@ export const ImportCertificatesSheet = ({
       ? [
           {
             id: "profile",
-            header: "Certificate profile",
+            header: "证书配置文件",
             width: 160,
             text: (row: ReviewRow) => row.profile ?? "None",
             render: (row: ReviewRow) => row.profile ?? "None"
@@ -575,12 +575,12 @@ export const ImportCertificatesSheet = ({
     if (isKeystore && hasRun)
       return (
         <DataTable
-          label="Import results"
+          label="导入结果"
           rows={attempted}
           columns={[
             {
               id: "name",
-              header: "Certificate",
+              header: "证书",
               primary: true,
               grow: true,
               text: entryLabel,
@@ -588,7 +588,7 @@ export const ImportCertificatesSheet = ({
             },
             {
               id: "result",
-              header: "Result",
+              header: "结果",
               width: 280,
               wrap: true,
               render: (entry) =>
@@ -596,7 +596,7 @@ export const ImportCertificatesSheet = ({
                   <Badge tone="bad">{failures[entry.fingerprintSha256]}</Badge>
                 ) : (
                   <Badge tone="ok" dot>
-                    Imported
+                    已导入
                   </Badge>
                 )
             }
@@ -607,13 +607,13 @@ export const ImportCertificatesSheet = ({
       );
     if (!isKeystore && pemError)
       return (
-        <Alert tone="bad" title="Import failed">
+        <Alert tone="bad" title="导入失败">
           {pemError}
         </Alert>
       );
     return (
       <DataTable
-        label={isKeystore ? "Certificates to import" : "Certificate to import"}
+        label={isKeystore ? "待导入的证书" : "待导入证书"}
         rows={reviewRows}
         columns={reviewColumns}
         getRowId={(row) => row.key}
@@ -625,15 +625,15 @@ export const ImportCertificatesSheet = ({
   const sourceContent = (
     <Stack gap={16}>
       <Field
-        label="Source format"
-        description="PEM takes the certificate, its chain and its private key as text. A PKCS#12 keystore is a single .p12 or .pfx file, and can hold more than one certificate."
+        label="源格式"
+        description="PEM 以文本形式提供证书、证书链及其私钥。PKCS#12 密钥库是单个 .p12 或 .pfx 文件，可包含多个证书。"
       >
         <Select
-          aria-label="Source format"
+          aria-label="源格式"
           width="md"
           options={[
             { value: "pem", label: "PEM" },
-            { value: "pkcs12", label: "PKCS#12 keystore" }
+            { value: "pkcs12", label: "PKCS#12 密钥库" }
           ]}
           value={format}
           onChange={(value) => {
@@ -646,8 +646,8 @@ export const ImportCertificatesSheet = ({
       {isKeystore ? (
         <>
           <Field
-            label="Keystore file"
-            description=".p12 or .pfx keystore, up to 1 MB"
+            label="Keystore 文件"
+            description=".p12 或 .pfx 密钥库，最大 1 MB"
             error={errors.file}
           >
             <Input
@@ -661,16 +661,16 @@ export const ImportCertificatesSheet = ({
             />
           </Field>
           <Field
-            label="Password"
+            label="密码"
             optional
             error={errors.password}
-            description="Infisical opens the keystore in your browser to list what is inside."
+            description="Infisical 会在您的浏览器中打开密钥库以列出其中的内容。"
           >
             <Input
               type="password"
               width="md"
               autoComplete="off"
-              placeholder="Leave blank if the keystore has no password"
+              placeholder="如果 keystore 没有密码，请留空"
               value={password}
               invalid={Boolean(errors.password)}
               onChange={(event) => {
@@ -682,7 +682,7 @@ export const ImportCertificatesSheet = ({
         </>
       ) : (
         <>
-          <Field label="Leaf certificate PEM" error={errors.certificatePem}>
+          <Field label="叶证书 PEM" error={errors.certificatePem}>
             <Textarea
               mono
               rows={6}
@@ -696,7 +696,7 @@ export const ImportCertificatesSheet = ({
               }}
             />
           </Field>
-          <Field label="Certificate chain PEM" optional>
+          <Field label="证书链 PEM" optional>
             <Textarea
               mono
               rows={4}
@@ -705,7 +705,7 @@ export const ImportCertificatesSheet = ({
               onChange={(event) => setPem({ ...pem, chainPem: event.target.value })}
             />
           </Field>
-          <Field label="Private key PEM" optional>
+          <Field label="私钥 PEM" optional>
             <Textarea
               mono
               rows={4}
@@ -721,7 +721,7 @@ export const ImportCertificatesSheet = ({
 
   const profileContent = isKeystore ? (
     <DataTable
-      label={`${plural(chosen.length)} to import`}
+      label={`待导入 ${plural(chosen.length)}`}
       rows={remaining}
       columns={entryColumns}
       getRowId={(entry) => entry.fingerprintSha256}
@@ -733,9 +733,9 @@ export const ImportCertificatesSheet = ({
   ) : (
     <Stack gap={16}>
       <Field
-        label="Certificate profile"
+        label="证书配置文件"
         optional
-        description="Leave empty to track this certificate without renewal, reissue or revocation."
+        description="留空表示仅跟踪此证书，不执行续期、重签或吊销。"
       >
         <ProfileSelect
           options={profileOptions}
@@ -758,9 +758,9 @@ export const ImportCertificatesSheet = ({
       />
       {isCsrApplicable && (
         <Field
-          label="Certificate signing request PEM"
+          label="证书签名请求 PEM"
           optional
-          description="The CSR generated from this certificate's private key. Infisical uses it to renew on the same key pair, including auto renewal, without holding the private key."
+          description="由此证书私钥生成的 CSR。Infisical 使用它在不持有私钥的情况下基于同一密钥对进行续期（包括自动续期）。"
         >
           <Textarea
             mono
@@ -789,8 +789,8 @@ export const ImportCertificatesSheet = ({
 
   const STEPS: Record<StepKey, MultiStepStep> = {
     source: {
-      title: "Source",
-      description: "Paste the PEM files you hold, or upload a PKCS#12 keystore.",
+      title: "来源",
+      description: "粘贴您持有的 PEM 文件，或上传 PKCS#12 密钥库。",
       content: sourceContent,
       validate: () => {
         if (!isKeystore) return readPem();
@@ -799,22 +799,22 @@ export const ImportCertificatesSheet = ({
     },
     profile: hasApplication
       ? {
-          title: "Profile",
-          description: "Choose the profile that will manage renewal and revocation.",
+          title: "配置",
+          description: "选择用于管理续期和吊销的配置文件。",
           content: profileContent,
           disabledReason: blockReason,
           validate: validateProfile
         }
       : {
-          title: "Certificates",
-          description: "Choose which certificates to import from this keystore.",
+          title: "证书",
+          description: "选择要从此密钥库导入的证书。",
           content: profileContent,
           disabledReason: blockReason,
           validate: validateProfile
         },
     review: {
-      title: "Review",
-      description: "Check what will be imported before it is stored.",
+      title: "审核",
+      description: "在存储前检查将要导入的内容。",
       content: reviewContent(),
       disabledReason: allDone ? undefined : blockReason,
       validate: () => {
@@ -833,7 +833,7 @@ export const ImportCertificatesSheet = ({
         variant="sheet"
         completeVariant={allDone ? "primary" : "accent"}
         size="lg"
-        title="Import certificate"
+        title="导入证书"
         open
         step={Math.min(step, stepKeys.length - 1)}
         onStepChange={stepClose.step((next) => {
@@ -846,7 +846,7 @@ export const ImportCertificatesSheet = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The certificates you added will not be imported."
+        description="您添加的证书将不会被导入。"
       />
     </>
   );

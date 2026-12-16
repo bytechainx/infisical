@@ -52,7 +52,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
     });
 
     createNotification({
-      text: "Updated admin Microsoft Teams configuration. It can take up to 5 minutes to take effect.",
+      text: "已更新管理员 Microsoft Teams 配置。最多可能需要 5 分钟生效。",
       type: "success"
     });
   };
@@ -81,8 +81,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
           <AccordionContent className="p-6">
             <div className="flex w-full flex-col gap-4">
               <div className="max-w-lg text-sm text-label">
-                Step 1: Create and configure Microsoft Teams bot and Azure Resources. Please refer
-                to the documentation below for more information.
+                第 1 步：创建并配置 Microsoft Teams 机器人和 Azure 资源。请参阅下方文档了解更多信息。
               </div>
               <div>
                 <Button variant="neutral" asChild>
@@ -91,21 +90,19 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Documentation
+                    文档
                   </a>
                 </Button>
               </div>
               <div className="max-w-lg text-sm text-label">
-                Step 2: Configure your instance-wide settings to enable integration with Microsoft
-                Teams. Copy the App ID and Client Secret from your Microsoft Teams bot&apos;s App
-                Registration page. The Client Secret is the password for the bot.
+                第 2 步：配置实例级设置以启用与 Microsoft Teams 的集成。从 Microsoft Teams 机器人的应用注册页面复制 App ID 和客户端密钥。客户端密钥即该机器人的密码。
               </div>
               <Controller
                 control={control}
                 name="appId"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="max-w-96">
-                    <FieldLabel htmlFor="teams-app-client-id">Application (Client) ID</FieldLabel>
+                    <FieldLabel htmlFor="teams-app-client-id">应用程序（客户端）ID</FieldLabel>
                     <Input
                       id="teams-app-client-id"
                       {...field}
@@ -122,7 +119,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
                 name="clientSecret"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="max-w-96">
-                    <FieldLabel htmlFor="teams-client-secret">Client secret</FieldLabel>
+                    <FieldLabel htmlFor="teams-client-secret">客户端密钥</FieldLabel>
                     <SecretInput
                       id="teams-client-secret"
                       {...field}
@@ -130,8 +127,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
                       onChange={(e) => field.onChange(e.target.value)}
                     />
                     <FieldDescription>
-                      Find this value under Certificates &amp; secrets in the bot&apos;s app
-                      registration.
+                      可在机器人应用注册的 Certificates &amp; secrets 下找到此值。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -143,7 +139,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
                 name="botId"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="max-w-96">
-                    <FieldLabel htmlFor="teams-app-id">Microsoft Teams App ID</FieldLabel>
+                    <FieldLabel htmlFor="teams-app-id">Microsoft Teams 应用 ID</FieldLabel>
                     <Input
                       id="teams-app-id"
                       {...field}
@@ -152,7 +148,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
                       onChange={(e) => field.onChange(e.target.value)}
                     />
                     <FieldDescription>
-                      Find this value in the app overview in the Microsoft Teams Developer Portal.
+                      可在 Microsoft Teams 开发者门户的应用概览中找到此值。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -165,7 +161,7 @@ export const MicrosoftTeamsIntegrationForm = ({ adminIntegrationsConfig }: Props
                   isPending={isSubmitting}
                   isDisabled={!isDirty}
                 >
-                  Save
+                  保存
                 </Button>
               </div>
             </div>

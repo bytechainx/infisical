@@ -65,7 +65,7 @@ export const AgentVaultIdentityDelegationSection = ({
           type: ALL_MEMBERS,
           id: ALL_MEMBERS,
           name: "All project members",
-          subtitle: "Every user in this project, including users added later",
+          subtitle: "此项目中的所有用户，包括之后添加的用户",
           addedAt: delegation.updatedAt,
           missingAccessBundles: delegation.missingAccessBundles,
           missingServices: delegation.missingServices,
@@ -77,7 +77,7 @@ export const AgentVaultIdentityDelegationSection = ({
   const columns: DataTableColumn<DelegationSubject>[] = [
     {
       id: "subject",
-      header: "User or group",
+      header: "用户或用户组",
       grow: true,
       render: (subject) => (
         <Inline gap={8}>
@@ -90,12 +90,12 @@ export const AgentVaultIdentityDelegationSection = ({
     },
     {
       id: "added",
-      header: "Added",
+      header: "已添加",
       render: (subject) => <span>{formatDate(subject.addedAt)}</span>
     },
     {
       id: "excluded",
-      header: "Excluded access",
+      header: "排除的访问权限",
       render: (subject) =>
         hasMissingAccess(subject) ? (
           <MissingAccessHint
@@ -109,17 +109,17 @@ export const AgentVaultIdentityDelegationSection = ({
     }
   ];
 
-  let body = <EmptyState size="sm" icon="user" title="No users or groups yet" />;
+  let body = <EmptyState size="sm" icon="user" title="暂无用户或用户组" />;
   if (loadFailed)
     body = (
       <EmptyState
         size="sm"
         icon="alert"
-        title="Couldn't load the delegation"
-        description="Reload to see its users and groups before you add or remove any."
+        title="无法加载委托"
+        description="在添加或移除任何用户和用户组之前，请先重新加载以查看列表。"
         actions={
           <Button variant="outline" size="sm" loading={isFetching} onClick={() => refetch()}>
-            Reload
+            重新加载
           </Button>
         }
       />
@@ -127,7 +127,7 @@ export const AgentVaultIdentityDelegationSection = ({
   else if (rows.length || isPending)
     body = (
       <DataTable
-        label="Delegation"
+        label="委派"
         rows={rows}
         columns={columns}
         getRowId={(subject) => subject.key}
@@ -141,7 +141,7 @@ export const AgentVaultIdentityDelegationSection = ({
     <>
       <Card
         variant="framed"
-        title="Delegation"
+        title="委派"
         hint="Lets this machine identity start sessions on behalf of these users and groups, using each user's personal values. It can still start its own sessions."
         badges={<DocumentationLink href={DELEGATION_DOCS_URL} subject="delegation" />}
         action={
@@ -149,7 +149,7 @@ export const AgentVaultIdentityDelegationSection = ({
           !isPending &&
           !loadFailed && (
             <Button variant="outline" icon={UserCogIcon} onClick={() => setManaging(true)}>
-              Manage delegation
+              管理委托
             </Button>
           )
         }

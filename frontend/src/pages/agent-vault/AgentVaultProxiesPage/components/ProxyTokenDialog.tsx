@@ -94,9 +94,9 @@ export const ProxyTokenDialog = ({ proxyToken, onOpenChange }: Props) => {
     <Dialog open={Boolean(proxyToken)} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl" onInteractOutside={(event) => event.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Proxy Token</DialogTitle>
+          <DialogTitle>代理令牌</DialogTitle>
           <DialogDescription>
-            Start the proxy with this token. You can run it on as many machines as you need.
+            使用此令牌启动代理。您可以根据需要在任意多台机器上运行。
           </DialogDescription>
         </DialogHeader>
 
@@ -104,22 +104,21 @@ export const ProxyTokenDialog = ({ proxyToken, onOpenChange }: Props) => {
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              This token is shown only once. It works until you rotate it or revoke the proxy&apos;s
-              access.
+              此令牌仅显示一次。在您轮换令牌或撤销代理的访问权限之前，它一直有效。
             </AlertDescription>
           </Alert>
 
-          <CodeBlock value={token} label="Proxy token" />
+          <CodeBlock value={token} label="代理令牌" />
 
           <Tabs defaultValue="cli">
-            <TabsList variant="av" aria-label="Deployment target">
+            <TabsList variant="av" aria-label="部署目标">
               <TabsTrigger value="cli">CLI</TabsTrigger>
               <TabsTrigger value="systemd">systemd</TabsTrigger>
               <TabsTrigger value="docker">Docker</TabsTrigger>
               <TabsTrigger value="kubernetes">Kubernetes</TabsTrigger>
             </TabsList>
             <TabsContent value="cli">
-              <CodeBlock value={cliCommand(token, siteUrl)} label="Command" />
+              <CodeBlock value={cliCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="systemd" className="flex flex-col gap-4">
               <CodeBlock
@@ -132,17 +131,17 @@ export const ProxyTokenDialog = ({ proxyToken, onOpenChange }: Props) => {
               />
             </TabsContent>
             <TabsContent value="docker">
-              <CodeBlock value={dockerCommand(token, siteUrl)} label="Command" />
+              <CodeBlock value={dockerCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="kubernetes">
-              <CodeBlock value={kubernetesManifest(token, siteUrl)} label="Manifest" />
+              <CodeBlock value={kubernetesManifest(token, siteUrl)} label="清单" />
             </TabsContent>
           </Tabs>
         </div>
 
         <DialogFooter>
           <Button variant="av" onClick={() => onOpenChange(false)}>
-            Done
+            完成
           </Button>
         </DialogFooter>
       </DialogContent>

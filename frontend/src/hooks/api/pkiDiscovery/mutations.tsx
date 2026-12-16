@@ -31,7 +31,7 @@ export const useCreatePkiDiscovery = () => {
       queryClient.invalidateQueries({ queryKey: pkiDiscoveryKeys.list(projectId) });
       queryClient.invalidateQueries({ queryKey: gatewayPoolsQueryKeys.allKey() });
       createNotification({
-        text: "Successfully created discovery job",
+        text: "发现任务创建成功",
         type: "success"
       });
     }
@@ -53,7 +53,7 @@ export const useUpdatePkiDiscovery = () => {
       queryClient.invalidateQueries({ queryKey: pkiDiscoveryKeys.discovery(discovery.id) });
       queryClient.invalidateQueries({ queryKey: gatewayPoolsQueryKeys.allKey() });
       createNotification({
-        text: "Successfully updated discovery job",
+        text: "发现任务更新成功",
         type: "success"
       });
     }
@@ -74,7 +74,7 @@ export const useDeletePkiDiscovery = () => {
       queryClient.invalidateQueries({ queryKey: pkiDiscoveryKeys.discovery(discovery.id) });
       queryClient.invalidateQueries({ queryKey: gatewayPoolsQueryKeys.allKey() });
       createNotification({
-        text: "Successfully deleted discovery job",
+        text: "发现任务删除成功",
         type: "success"
       });
     }
@@ -103,7 +103,7 @@ export const useTriggerPkiDiscoveryScan = () => {
       queryClient.invalidateQueries({ queryKey: pkiDiscoveryKeys.list(projectId) });
       queryClient.invalidateQueries({ queryKey: pkiInstallationKeys.list(projectId) });
       createNotification({
-        text: "Scan triggered successfully",
+        text: "已成功触发扫描",
         type: "success"
       });
     }
@@ -128,8 +128,8 @@ export const useUpdatePkiInstallation = () => {
       createNotification({
         text:
           keystorePassword === undefined
-            ? "Successfully updated installation"
-            : "Password saved. Rescanning this file.",
+            ? "安装更新成功"
+            : "密码已保存。正在重新扫描此文件。",
         type: "success"
       });
     }
@@ -151,7 +151,7 @@ export const useDeletePkiInstallation = () => {
         queryKey: pkiInstallationKeys.installation(installation.id)
       });
       createNotification({
-        text: "Successfully deleted installation",
+        text: "安装删除成功",
         type: "success"
       });
     }

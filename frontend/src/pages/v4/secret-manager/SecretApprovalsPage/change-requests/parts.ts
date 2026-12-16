@@ -46,8 +46,8 @@ export const reviewStatus: Record<
   ApprovalStatus,
   { label: string; tone: BadgeTone; icon: "check-c" | "x" | "clock" }
 > = {
-  [ApprovalStatus.APPROVED]: { label: "Approved", tone: "ok", icon: "check-c" },
-  [ApprovalStatus.REJECTED]: { label: "Rejected", tone: "bad", icon: "x" },
-  [ApprovalStatus.PENDING]: { label: "Pending", tone: "warn", icon: "clock" },
-  [ApprovalStatus.REVOKED]: { label: "Pending", tone: "warn", icon: "clock" }
+  [ApprovalStatus.APPROVED]: { label: "已批准", tone: "ok", icon: "check-c" },
+  [ApprovalStatus.REJECTED]: { label: "已拒绝", tone: "bad", icon: "x" },
+  [ApprovalStatus.PENDING]: { label: "待处理", tone: "warn", icon: "clock" },
+  [ApprovalStatus.REVOKED]: { label: "待处理", tone: "warn", icon: "clock" }
 };

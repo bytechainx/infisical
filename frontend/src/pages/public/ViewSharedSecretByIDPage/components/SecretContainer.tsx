@@ -63,7 +63,7 @@ export const SecretContainer = ({ secret, brandingTheme }: Props) => {
           variant="ghost"
           size="sm"
           className="absolute top-1.5 right-1.5"
-          aria-label={isVisible ? "Hide value" : "Reveal value"}
+          aria-label={isVisible ? "隐藏值" : "显示值"}
           onClick={() => setIsVisible.toggle()}
           style={iconButtonStyle}
         >
@@ -87,12 +87,12 @@ export const SecretContainer = ({ secret, brandingTheme }: Props) => {
         style={primaryButtonStyle}
       >
         {isCopyingSecret ? <Check /> : <Copy />}
-        {isCopyingSecret ? "Copied" : "Copy Value"}
+        {isCopyingSecret ? "已复制" : "复制值"}
       </Button>
 
       {hasCopyFailed && (
         <p className="mt-2 text-2xs text-danger">
-          Your browser blocked clipboard access. Reveal the value and copy it manually.
+          您的浏览器已阻止剪贴板访问。请显示该值并手动复制。
         </p>
       )}
 

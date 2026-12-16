@@ -41,7 +41,7 @@ const TotpFields = () => {
         name="inputs.configType"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="totp-config-type">Configuration Type</FieldLabel>
+            <FieldLabel htmlFor="totp-config-type">配置类型</FieldLabel>
             <Select
               value={field.value}
               onValueChange={(value) => {
@@ -60,7 +60,7 @@ const TotpFields = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={TotpConfigType.URL}>URL</SelectItem>
-                <SelectItem value={TotpConfigType.MANUAL}>Manual</SelectItem>
+                <SelectItem value={TotpConfigType.MANUAL}>手动</SelectItem>
               </SelectContent>
             </Select>
             <FieldError id="totp-config-type-error">{error?.message}</FieldError>
@@ -97,13 +97,13 @@ const TotpFields = () => {
             name="inputs.secret"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="totp-secret">Secret Key</FieldLabel>
+                <FieldLabel htmlFor="totp-secret">密钥</FieldLabel>
                 <Input
                   {...field}
                   id="totp-secret"
                   type="password"
                   autoComplete="new-password"
-                  placeholder="Enter Base32 secret key"
+                  placeholder="输入 Base32 密钥"
                   isError={Boolean(error)}
                   aria-describedby={error ? "totp-secret-error" : undefined}
                 />
@@ -117,7 +117,7 @@ const TotpFields = () => {
               name="inputs.period"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="totp-period">Period</FieldLabel>
+                  <FieldLabel htmlFor="totp-period">周期</FieldLabel>
                   <Input
                     {...field}
                     id="totp-period"
@@ -137,7 +137,7 @@ const TotpFields = () => {
               name="inputs.digits"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="totp-digits">Digits</FieldLabel>
+                  <FieldLabel htmlFor="totp-digits">数字</FieldLabel>
                   <Input
                     {...field}
                     id="totp-digits"
@@ -157,7 +157,7 @@ const TotpFields = () => {
               name="inputs.algorithm"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="totp-algorithm">Algorithm</FieldLabel>
+                  <FieldLabel htmlFor="totp-algorithm">算法</FieldLabel>
                   <Select
                     value={field.value}
                     onValueChange={(value) => {
@@ -185,8 +185,7 @@ const TotpFields = () => {
             />
           </div>
           <FieldDescription>
-            The period, digits, and algorithm values can remain at their defaults unless your TOTP
-            provider specifies otherwise.
+            除非您的 TOTP 提供商另有规定，否则周期、位数和算法值可保持默认值。
           </FieldDescription>
         </>
       )}

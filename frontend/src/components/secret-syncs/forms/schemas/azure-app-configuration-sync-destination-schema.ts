@@ -10,11 +10,11 @@ export const AzureAppConfigurationSyncDestinationSchema = BaseSecretSyncSchema()
       configurationUrl: z
         .string()
         .trim()
-        .min(1, { message: "Azure App Configuration URL is required" })
+        .min(1, { message: "必须填写 Azure App Configuration URL" })
         .url()
         .refine(
           (val) => val.endsWith(".azconfig.io"),
-          "URL should have the following format: https://resource-name-here.azconfig.io"
+          "URL 应采用以下格式：https://resource-name-here.azconfig.io"
         ),
       label: z.string().optional()
     })

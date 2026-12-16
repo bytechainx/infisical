@@ -55,8 +55,8 @@ const ExecutionSettingsForm = () => {
 
   return (
     <SettingsCard
-      title="Execution"
-      description="Where runs execute and which engine plans and applies your configuration."
+      title="执行"
+      description="运行执行的地点以及规划和应用配置的引擎。"
       dirty={dirty}
       onDiscard={() => {
         setDraft(initial);
@@ -83,16 +83,16 @@ const ExecutionSettingsForm = () => {
     >
       <FieldGroup>
         <Field
-          label="Executor gateway"
+          label="执行器网关"
           description={
             isSavedExecutorUnlisted
-              ? `Runs execute on ${settings.executor?.name ?? "the saved gateway"}. Pick another gateway or pool to change it.`
-              : "Runs execute on this gateway or gateway pool, inside your network. Only gateways started with --iac-runtime are listed."
+              ? `运行将在 ${settings.executor?.name ?? "the saved gateway"} 上执行。选择其他网关或资源池以进行更改。`
+              : "运行将在您网络内部的此网关或网关池上执行。仅列出使用 --iac-runtime 启动的网关。"
           }
           error={shown.executor}
         >
           <GatewayPicker
-            label="Executor gateway"
+            label="执行器网关"
             required
             allowIndividualGateways
             filterGateway={canRunIac}
@@ -104,10 +104,10 @@ const ExecutionSettingsForm = () => {
             onChange={(value) => set(value)}
           />
         </Field>
-        <Field label="Engine">
+        <Field label="引擎">
           {/* v4-check-ignore select-option-count -- one entry per InfraEngine, which has three */}
           <Select
-            aria-label="Engine"
+            aria-label="引擎"
             value={draft.engine}
             onChange={(value) => {
               const engine = value as InfraEngine;
@@ -126,8 +126,8 @@ const ExecutionSettingsForm = () => {
         {isCustom ? (
           <>
             <Field
-              label="Container image"
-              description="The gateway pulls this image for every run."
+              label="容器镜像"
+              description="网关在每次运行时都会拉取此镜像。"
               error={shown.customImage}
             >
               <Input
@@ -139,8 +139,8 @@ const ExecutionSettingsForm = () => {
               />
             </Field>
             <Field
-              label="Command"
-              description="Runs with plan and apply as its first argument."
+              label="命令"
+              description="以 plan 和 apply 作为首个参数运行。"
               error={shown.customCommand}
             >
               <Input
@@ -153,9 +153,9 @@ const ExecutionSettingsForm = () => {
             </Field>
           </>
         ) : (
-          <Field label="Version">
+          <Field label="版本">
             <Combobox
-              label="Version"
+              label="版本"
               value={draft.engineVersion}
               onChange={(engineVersion) => set({ engineVersion })}
               options={INFRA_ENGINE_DISPLAY[draft.engine].versions.map((version) => ({

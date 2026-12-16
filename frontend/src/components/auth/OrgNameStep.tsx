@@ -73,23 +73,23 @@ export default function OrgNameStep({ onComplete, callbackPort }: OrgNameStepPro
       <AuthPagePanel>
         <CardHeader className="mb-4 gap-2">
           <CardTitle className="bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-            Name your organization
+            为您的组织命名
           </CardTitle>
           <CardDescription className="text-sm text-label">
-            This is your team&apos;s shared home in Infisical. You can rename it anytime.
+            这是您团队在 Infisical 中的共享主页。您可以随时重命名。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
             <Field data-invalid={Boolean(errors.organizationName)}>
               <FieldLabel className="sr-only" htmlFor="sso-organization-name">
-                Organization Name
+                组织名称
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("organizationName")}
                 id="sso-organization-name"
-                placeholder="Organization Name"
+                placeholder="组织名称"
                 maxLength={64}
                 autoComplete="organization"
                 isError={Boolean(errors.organizationName)}
@@ -100,15 +100,15 @@ export default function OrgNameStep({ onComplete, callbackPort }: OrgNameStepPro
             </Field>
             <Field>
               <FieldLabel htmlFor="signup-attribution-source">
-                Where did you hear about us?{" "}
-                <span className="font-normal text-muted">(optional)</span>
+                您是从哪里了解到我们的？{" "}
+                <span className="font-normal text-muted">（可选）</span>
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("attributionSource")}
                 id="signup-attribution-source"
                 autoComplete="off"
-                placeholder="e.g. Hacker News, a friend, GitHub..."
+                placeholder="例如 Hacker News、朋友推荐、GitHub..."
                 maxLength={512}
               />
             </Field>
@@ -119,7 +119,7 @@ export default function OrgNameStep({ onComplete, callbackPort }: OrgNameStepPro
               isFullWidth
               isPending={isCreating || isSelecting}
             >
-              Continue
+              继续
             </Button>
           </form>
         </CardContent>

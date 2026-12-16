@@ -25,20 +25,20 @@ export type FilterFieldDefinition = {
 export const FILTER_FIELDS: FilterFieldDefinition[] = [
   {
     key: "status",
-    label: "Status",
+    label: "状态",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: [
-      { value: CertStatus.ACTIVE, label: "Active" },
-      { value: CertStatus.RENEWED, label: "Renewed" },
-      { value: CertStatus.EXPIRED, label: "Expired" },
-      { value: CertStatus.REVOKED, label: "Revoked" },
-      { value: CertStatus.DELETED, label: "Deleted" }
+      { value: CertStatus.ACTIVE, label: "启用" },
+      { value: CertStatus.RENEWED, label: "已续订" },
+      { value: CertStatus.EXPIRED, label: "已过期" },
+      { value: CertStatus.REVOKED, label: "已撤销" },
+      { value: CertStatus.DELETED, label: "已删除" }
     ]
   },
   {
     key: "notAfter",
-    label: "Expiration Date",
+    label: "过期日期",
     operators: [
       { value: "before", label: "before" },
       { value: "after", label: "after" }
@@ -47,7 +47,7 @@ export const FILTER_FIELDS: FilterFieldDefinition[] = [
   },
   {
     key: "notBefore",
-    label: "Issued Date",
+    label: "签发日期",
     operators: [
       { value: "before", label: "before" },
       { value: "after", label: "after" }
@@ -56,7 +56,7 @@ export const FILTER_FIELDS: FilterFieldDefinition[] = [
   },
   {
     key: "enrollmentType",
-    label: "Enrollment Method",
+    label: "注册方式",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: Object.entries(enrollmentTypeToNameMap)
@@ -65,10 +65,10 @@ export const FILTER_FIELDS: FilterFieldDefinition[] = [
   },
   {
     key: "keyAlgorithm",
-    label: "Algorithm",
+    label: "算法",
     operators: [
       { value: "in", label: "in" },
-      { value: "notIn", label: "not in" }
+      { value: "notIn", label: "不属于" }
     ],
     valueType: "multi-select",
     options: [
@@ -90,53 +90,53 @@ export const FILTER_FIELDS: FilterFieldDefinition[] = [
   },
   {
     key: "keySize",
-    label: "Key Size",
+    label: "密钥长度",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: [
-      { value: "256", label: "256-bit (ECDSA)" },
-      { value: "384", label: "384-bit (ECDSA)" },
-      { value: "521", label: "521-bit (ECDSA)" },
-      { value: "2048", label: "2048-bit (RSA)" },
-      { value: "3072", label: "3072-bit (RSA)" },
-      { value: "4096", label: "4096-bit (RSA)" }
+      { value: "256", label: "256 位 (ECDSA)" },
+      { value: "384", label: "384 位 (ECDSA)" },
+      { value: "521", label: "521 位 (ECDSA)" },
+      { value: "2048", label: "2048 位 (RSA)" },
+      { value: "3072", label: "3072 位 (RSA)" },
+      { value: "4096", label: "4096 位 (RSA)" }
     ]
   },
   {
     key: "source",
-    label: "Source",
+    label: "来源",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: [
-      { value: "issued", label: "Managed" },
-      { value: "discovered", label: "Discovered" },
-      { value: "imported", label: "Imported" }
+      { value: "issued", label: "已管理" },
+      { value: "discovered", label: "已发现" },
+      { value: "imported", label: "已导入" }
     ]
   },
   {
     key: "caId",
-    label: "Certificate Authority",
+    label: "证书颁发机构",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: []
   },
   {
     key: "profileId",
-    label: "Profile",
+    label: "配置",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: []
   },
   {
     key: "applicationId",
-    label: "Application",
+    label: "应用",
     operators: [{ value: "in", label: "in" }],
     valueType: "multi-select",
     options: []
   },
   {
     key: "metadata",
-    label: "Metadata",
+    label: "元数据",
     operators: [{ value: "is", label: "is" }],
     valueType: "metadata-kv"
   }

@@ -17,7 +17,7 @@ export const TrustSsoEmailsField = () => {
     await mutateAsync({ trustSsoEmails: value });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} skipping email verification`,
+      text: `已成功 ${value ? "enabled" : "disabled"} 跳过邮箱验证`,
       type: "success"
     });
   };
@@ -25,10 +25,9 @@ export const TrustSsoEmailsField = () => {
   return (
     <Field orientation="horizontal">
       <FieldContent>
-        <FieldTitle>Skip email verification</FieldTitle>
+        <FieldTitle>跳过邮箱验证</FieldTitle>
         <FieldDescription>
-          Members signing in through SAML or OIDC for the first time aren&apos;t sent a verification
-          code. Turn this on only if your identity provider verifies every email address it sends.
+          首次通过 SAML 或 OIDC 登录的成员不会收到验证码。仅当您的身份提供商验证其发送的每个电子邮件地址时，才开启此选项。
         </FieldDescription>
       </FieldContent>
       <OrgPermissionCan I={OrgPermissionSsoActions.Edit} a={OrgPermissionSubjects.Sso}>

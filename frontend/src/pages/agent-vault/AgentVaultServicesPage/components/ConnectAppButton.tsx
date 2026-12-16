@@ -103,17 +103,17 @@ export const ConnectAppButton = ({
     <>
       <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
         <PlugIcon />
-        Connect an App
+        连接应用
       </Button>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              Connect an App
+              连接应用
               <DocumentationLinkBadge href={AgentVaultDocsUrls.appsGuide} />
             </DialogTitle>
             <DialogDescription>
-              Use your MCP services from Claude, ChatGPT or another app.
+              从 Claude、ChatGPT 或其他应用中使用您的 MCP 服务。
             </DialogDescription>
           </DialogHeader>
           {selected ? (
@@ -145,17 +145,16 @@ export const ConnectAppButton = ({
                 </InputGroup>
               </Field>
               <p className="text-sm text-label">
-                Add this URL to Claude, ChatGPT or another app as a custom MCP server, then sign in
-                to Infisical.
+                将此 URL 作为自定义 MCP 服务器添加到 Claude、ChatGPT 或其他应用中，然后登录 Infisical。
               </p>
             </div>
           ) : (
             <p className="text-sm text-label">
               {neverConnectedNames.length ? (
                 <>
-                  {notConnectedText(neverConnectedNames)} Start{" "}
-                  {neverConnectedNames.length === 1 ? "it" : "them"} with{" "}
-                  <Mono>infisical agent-vault mcp-gateway</Mono> so members can connect apps.
+                  {notConnectedText(neverConnectedNames)} 开始{" "}
+                  {neverConnectedNames.length === 1 ? "它" : "它们"} 与{" "}
+                  <Mono>infisical agent-vault mcp-gateway</Mono> 以便成员可以连接应用。
                 </>
               ) : (
                 <>
@@ -164,9 +163,9 @@ export const ConnectAppButton = ({
                     params={{ orgId: currentOrg.id, projectId }}
                     className="underline underline-offset-2 hover:text-foreground"
                   >
-                    Create an MCP gateway
+                    创建 MCP 网关
                   </Link>{" "}
-                  so members can connect apps.
+                  以便成员可以连接应用。
                 </>
               )}
             </p>

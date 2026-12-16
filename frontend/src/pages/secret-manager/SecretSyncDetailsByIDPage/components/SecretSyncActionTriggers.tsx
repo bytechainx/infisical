@@ -74,7 +74,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
     if (!(await copyToClipboardOrNotify(secretSync.id))) return;
     setIsIdCopied.on();
     createNotification({
-      text: "Secret Sync ID copied to clipboard",
+      text: "密钥同步 ID 已复制到剪贴板",
       type: "info"
     });
 
@@ -92,7 +92,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
     });
 
     createNotification({
-      text: `Successfully ${isAutoSyncEnabled ? "enabled" : "disabled"} auto-sync for ${destinationName} Sync`,
+      text: `已成功为 ${destinationName} 同步 ${isAutoSyncEnabled ? "enabled" : "disabled"} 自动同步`,
       type: "success"
     });
   };
@@ -105,7 +105,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
     });
 
     createNotification({
-      text: `Successfully triggered ${destinationName} Sync`,
+      text: `已成功触发 ${destinationName} 同步`,
       type: "success"
     });
   };
@@ -116,7 +116,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <IconButton variant="ghost" size="xs" aria-label="Sync options">
+          <IconButton variant="ghost" size="xs" aria-label="同步选项">
             <EllipsisIcon />
           </IconButton>
         </DropdownMenuTrigger>
@@ -125,7 +125,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
             {(isAllowed: boolean) => (
               <DropdownMenuItem onClick={onEdit} isDisabled={!isAllowed}>
                 <PencilIcon />
-                Edit Sync
+                编辑同步
               </DropdownMenuItem>
             )}
           </ProjectPermissionCan>
@@ -136,7 +136,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
             {(isAllowed: boolean) => (
               <DropdownMenuItem onClick={handleTriggerSync} isDisabled={!isAllowed}>
                 <RefreshCwIcon />
-                Trigger Sync
+                触发同步
               </DropdownMenuItem>
             )}
           </ProjectPermissionCan>
@@ -147,7 +147,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
             }}
           >
             {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-            Copy Sync ID
+            复制同步 ID
           </DropdownMenuItem>
           {syncOption?.canImportSecrets && (
             <ProjectPermissionCan
@@ -163,12 +163,12 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div className="flex h-full w-full items-center justify-between gap-1">
-                        <span>Import Secrets</span>
+                        <span>导入密钥</span>
                         <InfoIcon className="size-3.5 text-muted" />
                       </div>
                     </TooltipTrigger>
                     <TooltipContent side="right" sideOffset={14}>
-                      Import secrets from this {destinationName} destination into Infisical.
+                      从此来源导入密钥 {destinationName} 目标位置导入 Infisical。
                     </TooltipContent>
                   </Tooltip>
                 </DropdownMenuItem>
@@ -189,12 +189,12 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div className="flex h-full w-full items-center justify-between gap-1">
-                        <span>Remove Secrets</span>
+                        <span>移除密钥</span>
                         <InfoIcon className="ml-0.5 size-3.5 text-muted" />
                       </div>
                     </TooltipTrigger>
                     <TooltipContent side="right" sideOffset={14}>
-                      Remove secrets synced by Infisical from this {destinationName} destination.
+                      移除由 Infisical 同步的密钥，目标为 {destinationName} 目标位置。
                     </TooltipContent>
                   </Tooltip>
                 </DropdownMenuItem>
@@ -205,7 +205,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
             {(isAllowed: boolean) => (
               <DropdownMenuItem isDisabled={!isAllowed} onClick={handleToggleEnableSync}>
                 {secretSync.isAutoSyncEnabled ? <ToggleLeftIcon /> : <ToggleRightIcon />}
-                {secretSync.isAutoSyncEnabled ? "Disable" : "Enable"} Auto-Sync
+                {secretSync.isAutoSyncEnabled ? "禁用" : "启用"} 自动同步
               </DropdownMenuItem>
             )}
           </ProjectPermissionCan>
@@ -217,7 +217,7 @@ export const SecretSyncActionTriggers = ({ secretSync, onEdit }: Props) => {
                 variant="danger"
               >
                 <Trash2Icon />
-                Delete Sync
+                删除同步
               </DropdownMenuItem>
             )}
           </ProjectPermissionCan>

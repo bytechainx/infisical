@@ -105,10 +105,10 @@ export const GitLabOAuthCallbackPage = () => {
 
   return (
     <div className="flex h-dvh items-center justify-center">
-      <PageTitle title="Connecting GitLab Integration" />
+      <PageTitle title="正在连接 GitLab 集成" />
       <div className="text-center">
         <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-b-2 border-project" />
-        <p className="text-label">Connecting to GitLab...</p>
+        <p className="text-label">正在连接到 GitLab...</p>
       </div>
     </div>
   );

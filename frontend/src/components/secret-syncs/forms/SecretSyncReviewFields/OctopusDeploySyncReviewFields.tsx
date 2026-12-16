@@ -33,22 +33,22 @@ export const OctopusDeploySyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Space</DetailLabel>
+        <DetailLabel>空间</DetailLabel>
         <DetailValue>{spaceName || spaceId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue className="capitalize">{scope}</DetailValue>
       </Detail>
       {scope === OctopusDeploySyncScope.Project && (
         <Detail>
-          <DetailLabel>Project</DetailLabel>
+          <DetailLabel>项目</DetailLabel>
           <DetailValue>{projectName || projectId}</DetailValue>
         </Detail>
       )}
       {environments.length > 0 && (
         <Detail>
-          <DetailLabel>Environments</DetailLabel>
+          <DetailLabel>环境</DetailLabel>
           <DetailValue>
             {scopeValuesData?.environments
               .filter((env) => environments.includes(env.id))
@@ -59,7 +59,7 @@ export const OctopusDeploySyncReviewFields = () => {
       )}
       {roles.length > 0 && (
         <Detail>
-          <DetailLabel>Target Tags</DetailLabel>
+          <DetailLabel>目标标签</DetailLabel>
           <DetailValue>
             {scopeValuesData?.roles
               .filter((role) => roles.includes(role.id))
@@ -70,7 +70,7 @@ export const OctopusDeploySyncReviewFields = () => {
       )}
       {machines.length > 0 && (
         <Detail>
-          <DetailLabel>Targets</DetailLabel>
+          <DetailLabel>目标</DetailLabel>
           <DetailValue>
             {scopeValuesData?.machines
               .filter((machine) => machines.includes(machine.id))
@@ -81,7 +81,7 @@ export const OctopusDeploySyncReviewFields = () => {
       )}
       {processes.length > 0 && (
         <Detail>
-          <DetailLabel>Processes</DetailLabel>
+          <DetailLabel>进程</DetailLabel>
           <DetailValue>
             {scopeValuesData?.processes
               .filter((process) => processes.includes(process.id))
@@ -92,7 +92,7 @@ export const OctopusDeploySyncReviewFields = () => {
       )}
       {actions.length > 0 && (
         <Detail>
-          <DetailLabel>Deployment Steps</DetailLabel>
+          <DetailLabel>部署步骤</DetailLabel>
           <DetailValue>
             {scopeValuesData?.actions
               .filter((action) => actions.includes(action.id))
@@ -103,7 +103,7 @@ export const OctopusDeploySyncReviewFields = () => {
       )}
       {channels.length > 0 && (
         <Detail>
-          <DetailLabel>Channels</DetailLabel>
+          <DetailLabel>频道</DetailLabel>
           <DetailValue>
             {scopeValuesData?.channels
               .filter((channel) => channels.includes(channel.id))

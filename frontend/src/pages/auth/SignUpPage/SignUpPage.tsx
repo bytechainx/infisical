@@ -86,7 +86,7 @@ export const SignUpPage = ({ invite }: SignUpPageProps) => {
   useEffect(() => {
     if (!isInvite && !config.allowSignUp) {
       createNotification({
-        text: "Sign up is disabled"
+        text: "注册已禁用"
       });
       navigate({ to: "/login" });
     }
@@ -266,13 +266,13 @@ export const SignUpPage = ({ invite }: SignUpPageProps) => {
     if (section === SignupSection.VerifyCode) {
       return (
         <div className="flex items-center justify-center gap-1.5 text-sm">
-          <span className="text-label">Already have an account?</span>
+          <span className="text-label">已有账户？</span>
           <Link
             to="/login"
             search={{ callback_port: callbackPort }}
             className="text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
           >
-            Log in
+            登录
           </Link>
         </div>
       );
@@ -326,7 +326,7 @@ export const SignUpPage = ({ invite }: SignUpPageProps) => {
         <div className="flex min-h-dvh items-center justify-center bg-page" role="status">
           <div className="flex flex-col items-center gap-3 text-sm text-label">
             <LoaderCircle className="size-5 animate-spin text-project motion-reduce:animate-none" />
-            <span>Preparing sign up</span>
+            <span>正在准备注册</span>
           </div>
         </div>
       </>

@@ -44,7 +44,7 @@ const ViewTable = ({
   const columns: DataTableColumn<Row>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       mono: rows[0]?.filterBy === "secret",
       text: (row) => row.name,
@@ -62,14 +62,14 @@ const ViewTable = ({
     },
     {
       id: "environment",
-      header: "Env",
+      header: "环境",
       width: 96,
       text: (row) => row.environment,
       render: (row) => row.environment
     },
     {
       id: "path",
-      header: "Path",
+      header: "路径",
       width: 128,
       mono: true,
       text: (row) => row.secretPath,
@@ -135,7 +135,7 @@ const SummaryCard = ({
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
-                View
+                查看
               </Button>
             </PopoverTrigger>
             <PopoverContent align="end" style={{ width: "min(720px, calc(100vw - 32px))" }}>
@@ -165,9 +165,9 @@ export const InsightsSummaryCards = ({
   if (isPending || !data)
     return (
       <Grid gap={16}>
-        <StatCard label="Upcoming Rotations" value="" loading />
-        <StatCard label="Upcoming Reminders" value="" loading />
-        <StatCard label="Stale Secrets" value="" loading />
+        <StatCard label="即将进行的轮换" value="" loading />
+        <StatCard label="即将到来的提醒" value="" loading />
+        <StatCard label="陈旧密钥" value="" loading />
       </Grid>
     );
 
@@ -183,7 +183,7 @@ export const InsightsSummaryCards = ({
       secretPath: item.secretPath,
       status: {
         tone: "bad" as const,
-        label: item.nextRotationAt ? `Retries ${fromNow(item.nextRotationAt)}` : "Failed"
+        label: item.nextRotationAt ? `重试 ${fromNow(item.nextRotationAt)} 次` : "失败"
       },
       filterBy: "rotation" as const
     })),
@@ -194,7 +194,7 @@ export const InsightsSummaryCards = ({
       secretPath: item.secretPath,
       status: {
         tone: "info" as const,
-        label: item.nextRotationAt ? fromNow(item.nextRotationAt) : "Scheduled"
+        label: item.nextRotationAt ? fromNow(item.nextRotationAt) : "已计划"
       },
       filterBy: "rotation" as const
     }))
@@ -232,7 +232,7 @@ export const InsightsSummaryCards = ({
   return (
     <Grid gap={16}>
       <SummaryCard
-        label="Upcoming Rotations"
+        label="即将进行的轮换"
         value={upcomingRotations.length}
         icon="sync"
         tone={failedRotations.length ? "bad" : undefined}
@@ -242,16 +242,16 @@ export const InsightsSummaryCards = ({
         }
       >
         <ViewTable
-          label="Rotations"
+          label="密钥轮换"
           rows={rotationRows}
           orgId={orgId}
           projectId={projectId}
           statusHeader="Status"
-          emptyTitle="No rotations due in the next 7 days"
+          emptyTitle="未来 7 天内无到期轮换"
         />
       </SummaryCard>
       <SummaryCard
-        label="Upcoming Reminders"
+        label="即将到来的提醒"
         value={upcomingReminders.length}
         icon="bell"
         tone={overdueReminders.length ? "bad" : undefined}
@@ -263,32 +263,32 @@ export const InsightsSummaryCards = ({
         }
       >
         <ViewTable
-          label="Reminders"
+          label="提醒"
           rows={reminderRows}
           orgId={orgId}
           projectId={projectId}
           statusHeader="Due"
-          emptyTitle="No reminders due in the next 7 days"
+          emptyTitle="未来 7 天内无到期提醒"
         />
       </SummaryCard>
       <SummaryCard
-        label="Stale Secrets"
+        label="陈旧密钥"
         value={totalStale}
         icon="clock"
         tone={totalStale ? "warn" : undefined}
         note="Unchanged for 90 days"
       >
         <ViewTable
-          label="Stale secrets"
+          label="陈旧密钥"
           rows={staleRows}
           orgId={orgId}
           projectId={projectId}
           statusHeader="Last Modified"
-          emptyTitle="No stale secrets"
+          emptyTitle="暂无陈旧密钥"
           pagination={
             totalStale > STALE_PAGE_SIZE ? (
               <Pagination
-                label="Stale secret pages"
+                label="陈旧密钥页面"
                 variant="compact"
                 page={stalePage}
                 onPageChange={setStalePage}

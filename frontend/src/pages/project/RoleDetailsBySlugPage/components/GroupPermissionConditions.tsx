@@ -49,14 +49,14 @@ export const GroupPermissionConditions = ({ position = 0, isDisabled }: Props) =
       selectOptions={[
         {
           value: "groupName",
-          label: "Group Name",
-          description: "The name of the target group"
+          label: "用户组名称",
+          description: "目标用户组的名称"
         },
         {
           value: "assignableRole",
-          label: "Assignable Roles",
+          label: "可分配角色",
           description:
-            "The roles that the actor is allowed to assign to the target groups. (e.g., admin, member, viewer)"
+            "允许操作者分配给目标用户组的角色。（例如：admin、member、viewer）"
         }
       ]}
       selectedActions={selectedActions}

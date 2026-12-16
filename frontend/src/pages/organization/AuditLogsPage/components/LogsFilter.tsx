@@ -147,7 +147,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
           variant="outline"
           size="sm"
           className="relative"
-          aria-label={`Filter audit logs, ${activeFilterCount} active ${activeFilterCount === 1 ? "filter" : "filters"}`}
+          aria-label={`筛选审计日志，已启用 ${activeFilterCount} 个 ${activeFilterCount === 1 ? "filter" : "filters"}`}
         >
           <ListFilter />
           {activeFilterCount > 0 && (
@@ -159,13 +159,13 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        aria-label="Audit log filters"
+        aria-label="审计日志筛选器"
         className="max-h-(--radix-popover-content-available-height) w-96 max-w-[calc(100vw-1rem)] overflow-y-auto"
       >
         <form onSubmit={handleSubmit(setFilter)} className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-medium">Filters</span>
+              <span className="text-sm font-medium">筛选条件</span>
               <Badge isSquare variant="info">
                 {activeFilterCount}
               </Badge>
@@ -185,14 +185,14 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
               variant="ghost"
               size="xs"
             >
-              Clear Filters
+              清除筛选
             </Button>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <LogFilterItem
-              label="Event Class"
-              tooltipText="Every event type belongs to exactly one class. Combined with an event filter, only events in both are shown."
+              label="事件类别"
+              tooltipText="每种事件类型仅属于一个类别。与事件筛选器结合使用时，仅显示同时满足两者的事件。"
               className="sm:col-span-2"
             >
               <Controller
@@ -201,7 +201,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                 render={({ field }) => (
                   <Field>
                     <Combobox
-                      aria-label="Event class"
+                      aria-label="事件类别"
                       clearAriaLabel="Clear event classes"
                       value={eventClasses.filter((eventClass) =>
                         (field.value ?? []).includes(eventClass.value)
@@ -211,7 +211,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                       onValueChange={(options) =>
                         field.onChange(options.map((option) => option.value as AuditLogEventClass))
                       }
-                      placeholder="All classes"
+                      placeholder="所有类别"
                       options={eventClasses}
                       getOptionValue={(option) => option.value}
                       getOptionLabel={(option) => option.label}
@@ -220,14 +220,14 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                 )}
               />
             </LogFilterItem>
-            <LogFilterItem label="Events" className="sm:col-span-2">
+            <LogFilterItem label="事件" className="sm:col-span-2">
               <Controller
                 control={control}
                 name="eventType"
                 render={({ field }) => (
                   <Field>
                     <Combobox
-                      aria-label="Events"
+                      aria-label="事件"
                       clearAriaLabel="Clear events"
                       value={filteredEventTypes.filter((eventType) =>
                         field.value.includes(eventType.value as EventType)
@@ -238,7 +238,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                       onValueChange={(options) =>
                         field.onChange(options.map((option) => option.value))
                       }
-                      placeholder="All events"
+                      placeholder="所有事件"
                       options={filteredEventTypes}
                       getOptionValue={(option) => option.value}
                       getOptionLabel={(option) => option.label}
@@ -247,14 +247,14 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                 )}
               />
             </LogFilterItem>
-            <LogFilterItem label="Source">
+            <LogFilterItem label="来源">
               <Controller
                 control={control}
                 name="userAgentType"
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field>
                     <Combobox
-                      aria-label="Source"
+                      aria-label="来源"
                       clearAriaLabel="Clear source"
                       value={
                         userAgentTypes.find(
@@ -263,7 +263,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                       }
                       isClearable
                       onValueChange={(option) => onChange(option?.value ?? null)}
-                      placeholder="All sources"
+                      placeholder="所有来源"
                       options={userAgentTypes}
                       getOptionValue={(option) => option.value}
                       getOptionLabel={(option) => option.label}
@@ -275,14 +275,14 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
               />
             </LogFilterItem>
             {!project && (
-              <LogFilterItem label="Project">
+              <LogFilterItem label="项目">
                 <Controller
                   control={control}
                   name="project"
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
                       <Combobox
-                        aria-label="Project"
+                        aria-label="项目"
                         clearAriaLabel="Clear project"
                         value={value ?? null}
                         isClearable
@@ -294,7 +294,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                           setValue("environment", null, { shouldDirty: true });
                           onChange(e);
                         }}
-                        placeholder="All projects"
+                        placeholder="所有项目"
                         options={workspacesInOrg.map(({ name, id, type }) => ({
                           name,
                           id,
@@ -315,11 +315,11 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
             {showSecretsSection && (
               <div className="grid grid-cols-1 gap-3 sm:col-span-2 sm:grid-cols-2">
                 <div className="flex items-center gap-3 sm:col-span-2">
-                  <p className="text-xs text-muted">Secrets</p>
+                  <p className="text-xs text-muted">密钥</p>
                   <Separator className="flex-1" />
                 </div>
                 <LogFilterItem
-                  label="Environment"
+                  label="环境"
                   hoverTooltip={
                     !selectedProject
                       ? "Select a project before filtering by environment."
@@ -333,13 +333,13 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
                       <Field>
                         <Combobox
-                          aria-label="Environment"
+                          aria-label="环境"
                           clearAriaLabel="Clear environment"
                           value={value ?? null}
                           isClearable
                           isDisabled={!selectedProject}
                           onValueChange={onChange}
-                          placeholder="All environments"
+                          placeholder="所有环境"
                           options={availableEnvironments.map(({ name, slug }) => ({
                             name,
                             slug
@@ -354,8 +354,8 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                   />
                 </LogFilterItem>
                 <LogFilterItem
-                  label="Secret Path"
-                  tooltipText="Enter the exact secret path (wildcards like * are not supported)"
+                  label="密钥路径"
+                  tooltipText="输入准确的密钥路径（不支持 * 等通配符）"
                   hoverTooltip={
                     !selectedProject
                       ? "Select a project before filtering by secret path."
@@ -369,7 +369,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                     render={({ field: { onChange, value, ...field } }) => (
                       <Field>
                         <Input
-                          placeholder="Enter secret path"
+                          placeholder="输入密钥路径"
                           disabled={!selectedProject}
                           {...field}
                           value={value}
@@ -386,9 +386,9 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                       ? "Select a project before filtering by secret key."
                       : undefined
                   }
-                  tooltipText="Enter the exact secret key name (wildcards like * are not supported)"
+                  tooltipText="输入准确的密钥名称（不支持 * 等通配符）"
                   className={twMerge(!selectedProject && "opacity-50")}
-                  label="Secret Key"
+                  label="密钥"
                 >
                   <Controller
                     control={control}
@@ -398,7 +398,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
                         <Input
                           disabled={!selectedProject}
                           {...field}
-                          placeholder="Enter secret key"
+                          placeholder="输入密钥"
                           value={value}
                           onChange={(e) =>
                             setValue("secretKey", e.target.value, { shouldDirty: true })
@@ -413,7 +413,7 @@ export const LogsFilter = ({ presets, setFilter, filter, project }: Props) => {
           </div>
           <div className="flex justify-end">
             <Button size="sm" type="submit" variant={scopeVariant} isDisabled={!formState.isDirty}>
-              Apply
+              应用
             </Button>
           </div>
         </form>

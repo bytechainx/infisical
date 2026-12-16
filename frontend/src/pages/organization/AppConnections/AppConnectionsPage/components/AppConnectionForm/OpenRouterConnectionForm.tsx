@@ -55,21 +55,20 @@ export const OpenRouterConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.OpenRouter].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.OpenRouter].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)} id="method">
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(OpenRouterConnectionMethod).map((method) => {
@@ -92,13 +91,13 @@ export const OpenRouterConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="api-key">
-                Provisioning API Key
+                置备 API 密钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The OpenRouter Provisioning API key used to manage API keys.
+                    用于管理 API 密钥的 OpenRouter Provisioning API 密钥。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

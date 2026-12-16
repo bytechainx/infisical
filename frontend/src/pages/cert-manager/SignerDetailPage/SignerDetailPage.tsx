@@ -123,17 +123,17 @@ export const SignerDetailPage = () => {
   if (isLoading)
     return (
       <>
-        <PageTitle title="Signer" />
+        <PageTitle title="签名者" />
         <PageLoader />
       </>
     );
   if (!signer)
     return (
       <>
-        <PageTitle title="Signer" />
+        <PageTitle title="签名者" />
         <Empty>
           <EmptyHeader>
-            <EmptyTitle>Signer not found</EmptyTitle>
+            <EmptyTitle>未找到签名者</EmptyTitle>
           </EmptyHeader>
         </Empty>
       </>
@@ -141,7 +141,7 @@ export const SignerDetailPage = () => {
 
   const onCopyId = async () => {
     if (!(await copyToClipboardOrNotify(signer.id))) return;
-    createNotification({ type: "success", text: "Signer ID copied" });
+    createNotification({ type: "success", text: "已复制签名者 ID" });
   };
 
   const onOpenExport = () => setIsExportOpen(true);
@@ -193,7 +193,7 @@ export const SignerDetailPage = () => {
 
   return (
     <>
-      <PageTitle title={signer.name ? `Signer: ${signer.name}` : "Signer"} />
+      <PageTitle title={signer.name ? `签名者：${signer.name}` : "签名者"} />
       <div className="h-full bg-page">
         <div className="mx-auto flex flex-col text-foreground-inverse">
           <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
@@ -204,7 +204,7 @@ export const SignerDetailPage = () => {
                   params={{ orgId: currentOrg.id }}
                 >
                   <ChevronLeftIcon size={16} />
-                  Back to Signers
+                  返回签名者
                 </Link>
               }
               scope={ProjectType.CertificateManager}
@@ -222,7 +222,7 @@ export const SignerDetailPage = () => {
                     <BadgeWithTooltip tooltip={renewalTooltip}>
                       <Badge variant="info">
                         <ClockIcon />
-                        Renewal in Progress
+                        正在续期
                       </Badge>
                     </BadgeWithTooltip>
                   )}
@@ -237,13 +237,13 @@ export const SignerDetailPage = () => {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="xs">
                     <MoreVerticalIcon />
-                    Options
+                    选项
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={2}>
                   <DropdownMenuItem onClick={onCopyId}>
                     <CopyIcon />
-                    Copy Signer ID
+                    复制签名者 ID
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={onOpenExport}
@@ -252,14 +252,14 @@ export const SignerDetailPage = () => {
                     }
                   >
                     <DownloadIcon />
-                    Export Certificate
+                    导出证书
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => setIsEditOpen(true)}
                     isDisabled={!can(SignerPermissionActions.Edit)}
                   >
                     <PencilIcon />
-                    Edit Settings
+                    编辑设置
                   </DropdownMenuItem>
                   {/* eslint-disable-next-line no-nested-ternary */}
                   {signer.status === SignerStatus.Active ? (
@@ -268,7 +268,7 @@ export const SignerDetailPage = () => {
                       isDisabled={!can(SignerPermissionActions.ManageStatus)}
                     >
                       <BanIcon />
-                      Disable Signer
+                      禁用签名者
                     </DropdownMenuItem>
                   ) : signer.status === SignerStatus.Disabled ? (
                     <DropdownMenuItem
@@ -276,7 +276,7 @@ export const SignerDetailPage = () => {
                       isDisabled={!can(SignerPermissionActions.ManageStatus)}
                     >
                       <CheckCircleIcon />
-                      Enable Signer
+                      启用签名者
                     </DropdownMenuItem>
                   ) : null}
                   {hasPendingCertificateRequest && (
@@ -288,7 +288,7 @@ export const SignerDetailPage = () => {
                       }
                     >
                       <RefreshCwIcon />
-                      Check Issuance Now
+                      立即检查签发状态
                     </DropdownMenuItem>
                   )}
                   {signer.status === SignerStatus.Failed && signer.caId && (
@@ -299,7 +299,7 @@ export const SignerDetailPage = () => {
                       isDisabled={!can(SignerPermissionActions.ReissueCertificate)}
                     >
                       <RotateCwIcon />
-                      Retry Issuance
+                      重试签发
                     </DropdownMenuItem>
                   )}
                   {canReissueRevokedCertificate && (
@@ -310,7 +310,7 @@ export const SignerDetailPage = () => {
                       }
                     >
                       <RotateCwIcon />
-                      Reissue Certificate
+                      重新签发证书
                     </DropdownMenuItem>
                   )}
                   {canRenewCertificate && (
@@ -321,7 +321,7 @@ export const SignerDetailPage = () => {
                       }
                     >
                       <RefreshCwIcon />
-                      Renew Certificate
+                      续订证书
                     </DropdownMenuItem>
                   )}
                   {canRevokeCertificate && (
@@ -331,7 +331,7 @@ export const SignerDetailPage = () => {
                       isDisabled={!can(SignerPermissionActions.RevokeCertificate)}
                     >
                       <ShieldOffIcon />
-                      Revoke Certificate
+                      吊销证书
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem
@@ -340,7 +340,7 @@ export const SignerDetailPage = () => {
                     isDisabled={!can(SignerPermissionActions.Delete)}
                   >
                     <Trash2Icon />
-                    Delete Signer
+                    删除签名者
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -349,9 +349,7 @@ export const SignerDetailPage = () => {
             <div className="flex flex-col gap-8">
               {!signer.caId && (
                 <div className="mb-4 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm text-warning">
-                  This signer has no Certificate Authority attached, so its certificate cannot be
-                  auto-renewed. Once it expires, signing will stop until you choose one in Edit
-                  Settings.
+                  此签名者未关联证书颁发机构，因此其证书无法自动续期。一旦过期，签名将停止，直至您在“编辑设置”中选择一个证书颁发机构。
                 </div>
               )}
 
@@ -365,10 +363,10 @@ export const SignerDetailPage = () => {
                   })
                 }
               >
-                <TabsList variant="project" aria-label="Signer sections">
-                  <TabsTrigger value="overview">Overview</TabsTrigger>
-                  <TabsTrigger value="approvals">Approvals</TabsTrigger>
-                  <TabsTrigger value="members">Members</TabsTrigger>
+                <TabsList variant="project" aria-label="签名者部分">
+                  <TabsTrigger value="overview">概览</TabsTrigger>
+                  <TabsTrigger value="approvals">审批</TabsTrigger>
+                  <TabsTrigger value="members">成员</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview" className="pt-2">
@@ -422,19 +420,18 @@ export const SignerDetailPage = () => {
             <AlertDialogMedia>
               <RotateCwIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Reissue Certificate for &apos;{signer.name}&apos;?</AlertDialogTitle>
+            <AlertDialogTitle>重新签发证书：'{signer.name}&apos;?</AlertDialogTitle>
             <AlertDialogDescription>
-              This issues a new certificate with a new key from the signer&apos;s certificate
-              authority, so the signer can sign again.
+              这将从签名者的证书颁发机构使用新密钥签发新证书，使签名者能够重新进行签名。
               {isDigicertSigner && (
                 <span className="mt-2 block font-medium text-warning">
-                  This places a new DigiCert order.
+                  这将提交一个新的 DigiCert 订单。
                 </span>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={reissueSigner.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={reissueSigner.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               isPending={reissueSigner.isPending}
               onClick={async (event) => {
@@ -443,7 +440,7 @@ export const SignerDetailPage = () => {
                 setIsReissueOpen(false);
               }}
             >
-              Reissue
+              重新签发
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -458,22 +455,20 @@ export const SignerDetailPage = () => {
             <AlertDialogMedia>
               <RefreshCwIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Renew Certificate for &apos;{signer.name}&apos;?</AlertDialogTitle>
+            <AlertDialogTitle>续订证书：'{signer.name}&apos;?</AlertDialogTitle>
             <AlertDialogDescription>
-              This requests a new certificate from the signer&apos;s certificate authority.
+              这将向签名者的证书颁发机构请求新证书。
               {signsUntilRenewed &&
-                " The signer keeps signing with its current certificate until the new one is issued."}
+                "在新证书签发前，签名者将继续使用当前证书进行签名。"}
               {isDigicertSigner && (
                 <span className="mt-2 block font-medium text-warning">
-                  This places a renewal order on DigiCert. If your account has no unused code
-                  signing subscription, the current order is reissued instead, and DigiCert revokes
-                  the current certificate within 72 hours.
+                  这将在 DigiCert 上提交续订订单。如果您的账户没有未使用的代码签名订阅，系统将改为重新签发当前订单，且 DigiCert 将在 72 小时内吊销当前证书。
                 </span>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={renewSigner.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={renewSigner.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               isPending={renewSigner.isPending}
               onClick={async (event) => {
@@ -482,7 +477,7 @@ export const SignerDetailPage = () => {
                 setIsRenewOpen(false);
               }}
             >
-              Renew
+              续期
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -493,22 +488,20 @@ export const SignerDetailPage = () => {
             <AlertDialogMedia>
               <AlertTriangleIcon className="text-danger" />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete Signer &apos;{signer.name}&apos;?</AlertDialogTitle>
+            <AlertDialogTitle>删除签名者 '{signer.name}&apos;?</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently removes the signer, its policy, members, requests, and signing
-              history. The certificate is preserved for audit but signing will stop immediately.
+              此操作将永久移除该签名者及其策略、成员、请求和签名历史记录。证书将保留用于审计，但签名将立即停止。
               {isDigicertSigner && (
                 <span className="mt-2 block font-medium text-warning">
-                  This also revokes the certificate on DigiCert, so it can no longer be used to sign
-                  anywhere. Other certificates on the same order stay valid.
+                  这还会在 DigiCert 上吊销该证书，使其无法再在任何地方用于签名。同一订单中的其他证书保持有效。
                   {nextDigicertOrderId &&
-                    ` DigiCert order #${nextDigicertOrderId} is canceled too.`}
+                    `DigiCert 订单 #${nextDigicertOrderId} 也已取消。`}
                 </span>
               )}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={deleteSigner.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={deleteSigner.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isDisabled={deleteSigner.isPending}
@@ -523,7 +516,7 @@ export const SignerDetailPage = () => {
                 });
               }}
             >
-              Delete Signer
+              删除签名者
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

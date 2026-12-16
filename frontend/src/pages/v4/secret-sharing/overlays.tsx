@@ -75,14 +75,14 @@ export const ShareSecretSheet = ({
       <Sheet open={open} onOpenChange={(next) => !next && requestClose()}>
         <SheetContent size="md" pending={form.pending}>
           <SheetHeader>
-            <SheetTitle>Share a secret</SheetTitle>
+            <SheetTitle>共享密钥</SheetTitle>
           </SheetHeader>
           <SheetBody>{form.body}</SheetBody>
           <SheetFooter>
             <Inline gap={8} justify="end">
               {!form.hasResult && (
                 <Button type="button" variant="ghost" onClick={requestClose}>
-                  Cancel
+                  取消
                 </Button>
               )}
               {form.submitButton}
@@ -93,13 +93,13 @@ export const ShareSecretSheet = ({
       <AlertDialog open={discarding} onOpenChange={setDiscarding}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>Discard secret?</AlertDialogTitle>
+            <AlertDialogTitle>放弃密钥？</AlertDialogTitle>
             <AlertDialogDescription>
-              The secret and options you entered will be lost.
+              您输入的密钥和选项将会丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -107,7 +107,7 @@ export const ShareSecretSheet = ({
                 close();
               }}
             >
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -147,20 +147,19 @@ export const RequestSecretDialog = ({
     <Dialog open={open} onOpenChange={close}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Request a secret</DialogTitle>
+          <DialogTitle>请求密钥</DialogTitle>
           {!result && (
             <DialogDescription>
-              Create a link that lets someone send you a secret without exposing it over chat or
-              email.
+              创建一个链接，让他人无需通过聊天或电子邮件暴露即可向您发送密钥。
             </DialogDescription>
           )}
         </DialogHeader>
         {result ? (
           <LinkResult
-            title="Request link created"
-            description="Send this link to whoever holds the secret. The value they submit is encrypted and only visible to your organization."
+            title="已创建请求链接"
+            description="将此链接发送给持有密钥的人员。其提交的值经过加密，仅对您的组织可见。"
             url={result.url}
-            meta={[{ icon: "calendar", label: `Accepts a secret until ${result.expiresAt}` }]}
+            meta={[{ icon: "calendar", label: `在 ${result.expiresAt} 前可接收密钥` }]}
           />
         ) : (
           <form
@@ -187,7 +186,7 @@ export const RequestSecretDialog = ({
               } catch (error) {
                 toast({
                   tone: "bad",
-                  title: "Could not create the request link",
+                  title: "无法创建请求链接",
                   description: error instanceof Error ? error.message : undefined
                 });
               } finally {
@@ -196,20 +195,20 @@ export const RequestSecretDialog = ({
             }}
           >
             <Field
-              label="Name"
+              label="名称"
               optional
-              description="Visible only to your organization, not the sender."
+              description="仅对您的组织可见，对发送方不可见。"
             >
               <Input
                 value={form.name}
-                placeholder="API Key"
+                placeholder="API 密钥"
                 autoComplete="off"
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
               />
             </Field>
             <Field
-              label="Expires in"
-              description={`The link stops accepting a secret on ${formatExpiry(form.expiresIn)}. A secret submitted before then stays available to you.`}
+              label="有效期"
+              description={`此链接将于 ${formatExpiry(form.expiresIn)} 停止接收密钥。在此之前提交的密钥仍可供您查看。`}
             >
               <Select
                 value={form.expiresIn}
@@ -218,16 +217,16 @@ export const RequestSecretDialog = ({
               />
             </Field>
             <Field
-              label="Who can respond"
-              description="Restricting to your organization requires the sender to sign in to Infisical."
+              label="谁可以响应"
+              description="限制仅限您的组织访问时，发送者必须登录 Infisical。"
             >
               <Select
                 value={form.accessType}
                 options={[
-                  { value: SecretSharingAccessType.Anyone, label: "Anyone" },
+                  { value: SecretSharingAccessType.Anyone, label: "任何人" },
                   {
                     value: SecretSharingAccessType.Organization,
-                    label: "People within your organization"
+                    label: "您组织内的人员"
                   }
                 ]}
                 onChange={(accessType) =>
@@ -239,14 +238,14 @@ export const RequestSecretDialog = ({
         )}
         <DialogFooter>
           {result ? (
-            <Button onClick={() => setResult(undefined)}>Request another secret</Button>
+            <Button onClick={() => setResult(undefined)}>请求另一个密钥</Button>
           ) : (
             <>
               <Button variant="outline" onClick={() => close(false)}>
-                Cancel
+                取消
               </Button>
               <Button type="submit" form={formId} loading={pending}>
-                Create request link
+                创建请求链接
               </Button>
             </>
           )}

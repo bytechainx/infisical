@@ -107,7 +107,7 @@ const EditDetailsDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Edit connection details</DialogTitle>
+          <DialogTitle>编辑连接详情</DialogTitle>
         </DialogHeader>
         <form
           id={formId}
@@ -132,7 +132,7 @@ const EditDetailsDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={shown?.name?.[0]}>
+            <Field label="名称" error={shown?.name?.[0]}>
               <Input
                 value={draft.name}
                 invalid={Boolean(shown?.name)}
@@ -140,7 +140,7 @@ const EditDetailsDialog = ({
                 onChange={(event) => setDraft({ ...draft, name: event.target.value })}
               />
             </Field>
-            <Field label="Description" optional error={shown?.description?.[0]}>
+            <Field label="描述" optional error={shown?.description?.[0]}>
               <Textarea
                 rows={3}
                 value={draft.description}
@@ -152,7 +152,7 @@ const EditDetailsDialog = ({
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DialogClose>
           <Button
             type="submit"
@@ -160,7 +160,7 @@ const EditDetailsDialog = ({
             loading={pending}
             disabledReason={dirty ? undefined : "No changes to save"}
           >
-            Save
+            保存
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -204,8 +204,8 @@ export const EditCredentialsDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Edit credentials for {connection.name}</DialogTitle>
-          <DialogDescription>Method: {method.label}</DialogDescription>
+          <DialogTitle>编辑凭据： {connection.name}</DialogTitle>
+          <DialogDescription>方式： {method.label}</DialogDescription>
         </DialogHeader>
         <form
           id={formId}
@@ -268,10 +268,10 @@ export const EditCredentialsDialog = ({
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DialogClose>
           <Button type="submit" form={formId} loading={pending}>
-            Update credentials
+            更新凭据
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -290,15 +290,15 @@ const DeleteConnectionDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete {connection.name}?</AlertDialogTitle>
+          <AlertDialogTitle>删除 {connection.name}?</AlertDialogTitle>
           <AlertDialogDescription>
-            Anything that uses this connection stops working. This can&apos;t be undone.
+            所有使用此连接的内容都将停止工作。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -316,7 +316,7 @@ const DeleteConnectionDialog = ({
               }
             }}
           >
-            Delete connection
+            删除连接
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -353,7 +353,7 @@ export const SessionLogConnectionsSheet = ({
   const columns: DataTableColumn<TAppConnection>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -362,7 +362,7 @@ export const SessionLogConnectionsSheet = ({
           badges={
             row.id === inUseId && (
               <Badge tone="info" collapse>
-                In use
+                使用中
               </Badge>
             )
           }
@@ -374,7 +374,7 @@ export const SessionLogConnectionsSheet = ({
     },
     {
       id: "method",
-      header: "Method",
+      header: "方式",
       width: 200,
       text: (row) => getAppConnectionMethodDetails(row.method).name,
       render: (row) => getAppConnectionMethodDetails(row.method).name
@@ -393,23 +393,23 @@ export const SessionLogConnectionsSheet = ({
                 disabledReason={canCreate ? undefined : RESTRICTED}
                 onClick={() => setAdding(true)}
               >
-                Add connection
+                添加连接
               </Button>
             }
           >
             <SheetTitle>
               <ProviderLabel kind="app-connection" value={AppConnection.AWS}>
-                AWS connections
+                AWS 连接
               </ProviderLabel>
             </SheetTitle>
             <SheetDescription>
-              Only this project can use these. Organization connections live in Integrations.
+              仅此项目可以使用这些连接。组织级连接位于“集成”中。
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <DataTable
               ghost={false}
-              label="AWS connections"
+              label="AWS 连接"
               rows={connections}
               columns={columns}
               loading={isPending}
@@ -418,7 +418,7 @@ export const SessionLogConnectionsSheet = ({
               rowActions={{
                 inline: [
                   {
-                    label: "Edit credentials",
+                    label: "编辑凭据",
                     icon: "key",
                     disabledReason: (row) => (canEdit(row.id) ? undefined : RESTRICTED),
                     onSelect: (row) => setEditing({ kind: "credentials", connection: row })
@@ -439,14 +439,14 @@ export const SessionLogConnectionsSheet = ({
                         }}
                       >
                         <Icon name="copy" />
-                        Copy connection ID
+                        复制连接 ID
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         disabledReason={canEdit(row.id) ? undefined : RESTRICTED}
                         onSelect={() => setEditing({ kind: "details", connection: row })}
                       >
                         <Icon name="settings" />
-                        Edit details
+                        编辑详情
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
@@ -455,7 +455,7 @@ export const SessionLogConnectionsSheet = ({
                         onSelect={() => setEditing({ kind: "delete", connection: row })}
                       >
                         <Icon name="trash" />
-                        Delete connection
+                        删除连接
                       </DropdownMenuItem>
                     </>
                   );
@@ -465,11 +465,11 @@ export const SessionLogConnectionsSheet = ({
                 <EmptyState
                   size="sm"
                   icon="link"
-                  title="No connections yet"
+                  title="暂无连接"
                   description={
                     orgConnectionInUse
-                      ? `Session logs use ${orgConnectionInUse.name}, an organization connection. Edit it in Integrations.`
-                      : "Add an AWS connection, then choose it for session logs."
+                      ? `会话日志使用组织连接 ${orgConnectionInUse.name}。请在“集成”中编辑。`
+                      : "添加 AWS 连接，然后将其选用于会话日志。"
                   }
                 />
               }

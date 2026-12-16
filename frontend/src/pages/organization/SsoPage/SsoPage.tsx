@@ -18,7 +18,7 @@ export const SsoPage = () => {
 
   const tabs = [
     { key: "sso", label: "SSO", component: OrgSsoTab },
-    { key: "provisioning", label: "Provisioning", component: OrgProvisioningTab }
+    { key: "provisioning", label: "置备", component: OrgProvisioningTab }
   ];
 
   const activeTab = tabs.some((tab) => tab.key === selectedTab) ? selectedTab : "sso";
@@ -33,20 +33,20 @@ export const SsoPage = () => {
 
   return (
     <>
-      <PageTitle title="SSO & Provisioning" />
+      <PageTitle title="SSO 与预配" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <div className="flex w-full justify-center bg-page text-foreground-inverse">
         <div className="flex w-full max-w-8xl flex-col">
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            title="SSO & Provisioning"
-            description="Configure how users sign in and how accounts are provisioned in your organization."
+            title="SSO 与预配"
+            description="配置您组织中用户的登录方式和账户预置方式。"
           />
           <Tabs value={activeTab} onValueChange={updateSelectedTab}>
             <TabsList
               variant={isSubOrganization ? "sub-org" : "org"}
-              aria-label="SSO and provisioning sections"
+              aria-label="SSO 与预配部分"
             >
               {tabs.map(({ key, label }) => (
                 <TabsTrigger value={key} key={`tab-${key}`}>

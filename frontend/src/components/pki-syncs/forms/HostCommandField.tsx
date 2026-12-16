@@ -54,7 +54,7 @@ export const HostCommandField = ({
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)} data-disabled={!canEditCommand}>
           <FieldLabel htmlFor={id}>
-            {label} <span className="text-muted">(optional)</span>
+            {label} <span className="text-muted">（可选）</span>
             <HostCommandVariablesTooltip
               variables={variables}
               descriptions={buildHostCommandTooltipDescriptions(descriptions)}

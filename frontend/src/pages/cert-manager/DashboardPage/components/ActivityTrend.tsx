@@ -45,7 +45,7 @@ export const ActivityTrend = ({ data, onRangeChange, currentRange }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Certificate Activity Trend</CardTitle>
+        <CardTitle>证书活动趋势</CardTitle>
         <CardAction>
           <div className="flex gap-0.5">
             {ranges.map((r) => (
@@ -65,7 +65,7 @@ export const ActivityTrend = ({ data, onRangeChange, currentRange }: Props) => {
         {!hasAnyData ? (
           <Empty className="h-[250px]">
             <EmptyHeader>
-              <EmptyTitle>No activity in this period</EmptyTitle>
+              <EmptyTitle>此时间段内无活动</EmptyTitle>
             </EmptyHeader>
           </Empty>
         ) : (

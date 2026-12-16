@@ -39,38 +39,38 @@ type StatusFilter = "pending" | "issued" | "failed";
 
 const statusField: FilterBarField = {
   key: "status",
-  label: "Status",
+  label: "状态",
   type: "select",
   options: [
-    { value: "pending", label: "Pending" },
-    { value: "issued", label: "Issued" },
-    { value: "failed", label: "Failed" }
+    { value: "pending", label: "待处理" },
+    { value: "issued", label: "已签发" },
+    { value: "failed", label: "失败" }
   ]
 };
 
 const statusMeta: Record<string, { label: string; tone: BadgeTone; fallback?: string }> = {
-  [CertificateRequestStatus.ISSUED]: { label: "Issued", tone: "ok" },
+  [CertificateRequestStatus.ISSUED]: { label: "已签发", tone: "ok" },
   [CertificateRequestStatus.FAILED]: {
-    label: "Failed",
+    label: "失败",
     tone: "bad",
     fallback: "Certificate request failed"
   },
   [CertificateRequestStatus.REJECTED]: {
-    label: "Failed",
+    label: "失败",
     tone: "bad",
     fallback: "Certificate request failed"
   },
   [CertificateRequestStatus.PENDING]: {
-    label: "Pending issuance",
+    label: "等待签发",
     tone: "info",
     fallback: "Awaiting issuance"
   },
   [CertificateRequestStatus.PENDING_VALIDATION]: {
-    label: "Pending validation",
+    label: "等待校验",
     tone: "warn",
     fallback: "Awaiting CA validation"
   },
-  [CertificateRequestStatus.PENDING_APPROVAL]: { label: "Pending approval", tone: "warn" }
+  [CertificateRequestStatus.PENDING_APPROVAL]: { label: "待审批", tone: "warn" }
 };
 
 const requestName = (request: TCertificateRequestListItem) =>
@@ -102,7 +102,7 @@ const RequestStatus = ({
           )
         )}
       >
-        Pending approval
+        待审批
       </Badge>
     );
   const badge = (
@@ -176,10 +176,10 @@ export const RequestsTab = ({
       const result = await trigger.mutateAsync({ requestId: request.id });
       const suffix = result.orderStatus ? ` (${result.orderStatus})` : "";
       if (result.status === CertificateRequestStatus.ISSUED)
-        toast({ tone: "ok", title: "Certificate issued" });
+        toast({ tone: "ok", title: "证书已签发" });
       else if (result.status === CertificateRequestStatus.FAILED)
-        toast({ tone: "bad", title: `Validation failed${suffix}` });
-      else toast({ tone: "neutral", title: `Still pending validation${suffix}` });
+        toast({ tone: "bad", title: `验证失败${suffix}` });
+      else toast({ tone: "neutral", title: `仍在等待验证${suffix}` });
     } catch (error) {
       failed("Failed to trigger validation", error);
     } finally {
@@ -193,10 +193,10 @@ export const RequestsTab = ({
       const result = await cancel.mutateAsync({ requestId: request.id });
       toast(
         result.cancelled
-          ? { tone: "ok", title: "Certificate request cancelled" }
+          ? { tone: "ok", title: "证书请求已取消" }
           : {
               tone: "neutral",
-              title: "The request already finished, so it can't be cancelled"
+              title: "请求已完成，因此无法取消"
             }
       );
     } catch (error) {
@@ -217,7 +217,7 @@ export const RequestsTab = ({
     },
     {
       id: "serial",
-      header: "Serial number",
+      header: "序列号",
       width: 144,
       mono: true,
       text: (request) => request.certificate?.serialNumber ?? "",
@@ -225,7 +225,7 @@ export const RequestsTab = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 176,
       render: (request) => (
         <RequestStatus request={request} orgId={orgId} applicationName={application.name} />
@@ -233,7 +233,7 @@ export const RequestsTab = ({
     },
     {
       id: "profile",
-      header: "Profile",
+      header: "配置",
       width: 144,
       mono: true,
       text: (request) => request.profileName ?? "",
@@ -241,7 +241,7 @@ export const RequestsTab = ({
     },
     {
       id: "created",
-      header: "Requested",
+      header: "已请求",
       width: 128,
       render: (request) => (
         <Tooltip content={formatDateTime(request.createdAt)}>
@@ -254,13 +254,13 @@ export const RequestsTab = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Request filters"
+        label="请求筛选条件"
         editor="batched"
         fields={[
           statusField,
           {
             key: "profileId",
-            label: "Profile",
+            label: "配置",
             type: "multi-select",
             options: profiles.map((profile) => ({
               value: profile.profileId,
@@ -277,8 +277,8 @@ export const RequestsTab = ({
         search={
           <Input
             icon="search"
-            aria-label="Search certificate requests"
-            placeholder="Search by SAN or CN"
+            aria-label="搜索证书申请"
+            placeholder="按 SAN 或 CN 搜索"
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -294,7 +294,7 @@ export const RequestsTab = ({
             disabledReason={canRequest ? undefined : RESTRICTED}
             onClick={() => setRequesting(true)}
           >
-            Request certificate
+            申请证书
           </Button>
         }
       />
@@ -306,7 +306,7 @@ export const RequestsTab = ({
         />
       )}
       <DataTable
-        label={`Certificate requests in ${application.name}`}
+        label={`${application.name} 中的证书请求`}
         rows={rows}
         loading={isPending}
         columns={columns}
@@ -337,7 +337,7 @@ export const RequestsTab = ({
                     }
                   >
                     <Icon name="eye" />
-                    View certificate
+                    查看证书
                   </DropdownMenuItem>
                 )}
                 {request.status === CertificateRequestStatus.PENDING_VALIDATION && (
@@ -346,7 +346,7 @@ export const RequestsTab = ({
                     onSelect={() => runValidation(request)}
                   >
                     <Icon name="sync" />
-                    Trigger validation
+                    触发验证
                   </DropdownMenuItem>
                 )}
                 {cancellable && (
@@ -356,7 +356,7 @@ export const RequestsTab = ({
                     onSelect={() => cancelRequest(request)}
                   >
                     <Icon name="x" />
-                    Cancel request
+                    取消请求
                   </DropdownMenuItem>
                 )}
               </>
@@ -369,7 +369,7 @@ export const RequestsTab = ({
               ghost={false}
               size="sm"
               icon="alert"
-              title="Couldn't load certificate requests"
+              title="无法加载证书请求"
             />
           )) ||
           (filtered ? (
@@ -382,14 +382,14 @@ export const RequestsTab = ({
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="inbox" title="No certificate requests yet" />
+            <EmptyState size="sm" icon="inbox" title="暂无证书请求" />
           ))
         }
         persistentStatus={totalCount ? plural(totalCount, "request", "requests") : undefined}
         pagination={
           showPagination(totalCount) ? (
             <Pagination
-              label="Certificate request pages"
+              label="证书请求页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

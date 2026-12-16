@@ -220,10 +220,10 @@ export function FolderBreadcrumb({ secretPath = "" }: Props) {
     try {
       await copyToClipboard(fullPath);
       attempt.flow({ ...flow, phase: "clipboard-written" });
-      createNotification({ type: "success", text: "Folder path copied to clipboard" });
+      createNotification({ type: "success", text: "文件夹路径已复制到剪贴板" });
     } catch {
       attempt.flow({ ...flow, phase: "failed" });
-      createNotification({ type: "error", text: "Failed to copy folder path to clipboard" });
+      createNotification({ type: "error", text: "复制文件夹路径到剪贴板失败" });
     }
   }, [fullPath, telemetry]);
 
@@ -234,7 +234,7 @@ export function FolderBreadcrumb({ secretPath = "" }: Props) {
           variant="ghost"
           size="xs"
           aria-current="page"
-          aria-label={`Open actions for ${path}`}
+          aria-label={`打开 ${path} 的操作`}
           title={path}
           className={`${breadcrumbLinkClassName} max-w-full min-w-0 shrink gap-1 text-sm font-normal focus-visible:ring-inset`}
         >
@@ -245,7 +245,7 @@ export function FolderBreadcrumb({ secretPath = "" }: Props) {
       <DropdownMenuContent align="start">
         <DropdownMenuItem onSelect={handleCopyPath}>
           <CopyIcon />
-          Copy path
+          复制路径
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -309,7 +309,7 @@ export function FolderBreadcrumb({ secretPath = "" }: Props) {
                 from="/organizations/$orgId/projects/secret-management/$projectId/overview"
                 to="."
                 search={(prev) => ({ ...prev, secretPath: getCrumbPath(0) })}
-                aria-label="Root folder"
+                aria-label="根文件夹"
                 title="/"
               >
                 <HomeIcon className="size-4 shrink-0 text-accent" aria-hidden="true" />
@@ -368,7 +368,7 @@ export function FolderBreadcrumb({ secretPath = "" }: Props) {
               <BreadcrumbItem>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <IconButton aria-label="Show hidden folders" variant="ghost-muted" size="xs">
+                    <IconButton aria-label="显示隐藏文件夹" variant="ghost-muted" size="xs">
                       <BreadcrumbEllipsis className="size-6" />
                     </IconButton>
                   </DropdownMenuTrigger>

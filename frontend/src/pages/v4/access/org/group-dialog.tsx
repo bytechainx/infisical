@@ -83,7 +83,7 @@ const RoleField = ({
     <Field label={label}>
       <RoleSelect
         label={label}
-        placeholder="Select role..."
+        placeholder="选择角色..."
         value={value ?? defaultRole}
         roles={roles}
         onChange={onChange}
@@ -134,10 +134,10 @@ const GroupForm = ({
       }}
     >
       <Stack gap={16}>
-        <Field label="Name" error={errors.name}>
+        <Field label="名称" error={errors.name}>
           <Input
             autoComplete="off"
-            placeholder="Engineering"
+            placeholder="工程"
             value={name}
             invalid={Boolean(errors.name)}
             onChange={(event) => {
@@ -146,9 +146,9 @@ const GroupForm = ({
             }}
           />
         </Field>
-        <Field label="Slug" error={errors.slug}>
+        <Field label="标识" error={errors.slug}>
           <Input
-            placeholder="engineering"
+            placeholder="工程"
             value={slug}
             invalid={Boolean(errors.slug)}
             onChange={(event) => {
@@ -186,7 +186,7 @@ const GroupDialogShell = ({
       {children}
       <DialogFooter>
         <Button variant="ghost" onClick={() => onOpenChange(false)}>
-          Cancel
+          取消
         </Button>
         <Button variant="primary" type="submit" form={FORM_ID} loading={pending}>
           {submitLabel}
@@ -203,7 +203,7 @@ const OwnedGroupDialog = ({ group, open, roleLabel, onOpenChange }: GroupDialogP
     <GroupDialogShell
       open={open}
       onOpenChange={onOpenChange}
-      title={isCreate ? "Create group" : "Update group"}
+      title={isCreate ? "创建用户组" : "更新用户组"}
       submitLabel={isCreate ? "Create" : "Update"}
       pending={pending}
     >
@@ -275,7 +275,7 @@ const SubOrgAddGroupDialog = ({ open, roleLabel, onOpenChange }: GroupDialogProp
       <MultiStep
         variant="dialog"
         open={open}
-        title="Add group to sub-organization"
+        title="将用户组添加到子组织"
         completeLabel={draft.mode === "assign" ? "Link" : "Create"}
         onOpenChange={(next) => !next && requestDiscard()}
         onComplete={async () => {
@@ -310,29 +310,29 @@ const SubOrgAddGroupDialog = ({ open, roleLabel, onOpenChange }: GroupDialogProp
         }}
         steps={[
           {
-            title: "Group",
+            title: "组",
             validate: () => validateSubOrgGroup(draft),
             content: (
               <Stack gap={16}>
                 <Tabs
                   variant="segmented"
-                  label="Group assignment mode"
+                  label="用户组分配模式"
                   value={draft.mode}
                   onChange={(next) => update({ mode: next as SubOrgGroupDraft["mode"] })}
                   tabs={[
-                    { value: "create", label: "Create new" },
-                    { value: "assign", label: "Link existing" }
+                    { value: "create", label: "新建" },
+                    { value: "assign", label: "关联现有项" }
                   ]}
                 />
                 {draft.mode === "assign" ? (
-                  <Field label="Group" name="group">
+                  <Field label="组" name="group">
                     <Combobox
-                      label="Group"
-                      placeholder="Select group..."
+                      label="组"
+                      placeholder="选择用户组..."
                       emptyText={
                         availablePending
-                          ? "Loading groups..."
-                          : "Every parent organization group is already here"
+                          ? "正在加载用户组..."
+                          : "所有父组织用户组均已在此"
                       }
                       options={available.map((entry) => ({ value: entry.id, label: entry.name }))}
                       value={draft.groupId}
@@ -341,10 +341,10 @@ const SubOrgAddGroupDialog = ({ open, roleLabel, onOpenChange }: GroupDialogProp
                   </Field>
                 ) : (
                   <>
-                    <Field label="Name" name="name">
+                    <Field label="名称" name="name">
                       <Input
                         autoComplete="off"
-                        placeholder="Engineering"
+                        placeholder="工程"
                         value={draft.name}
                         onChange={(event) =>
                           update({
@@ -354,9 +354,9 @@ const SubOrgAddGroupDialog = ({ open, roleLabel, onOpenChange }: GroupDialogProp
                         }
                       />
                     </Field>
-                    <Field label="Slug" name="slug">
+                    <Field label="标识" name="slug">
                       <Input
-                        placeholder="engineering"
+                        placeholder="工程"
                         value={draft.slug}
                         onChange={(event) => update({ slug: event.target.value, slugDirty: true })}
                       />
@@ -364,7 +364,7 @@ const SubOrgAddGroupDialog = ({ open, roleLabel, onOpenChange }: GroupDialogProp
                   </>
                 )}
                 <RoleField
-                  label={roleLabel ?? "Role"}
+                  label={roleLabel ?? "角色"}
                   value={draft.role}
                   onChange={(next) => update({ role: next })}
                 />
@@ -373,7 +373,7 @@ const SubOrgAddGroupDialog = ({ open, roleLabel, onOpenChange }: GroupDialogProp
           }
         ]}
       />
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard this group?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="确定要放弃此用户组吗？" />
     </>
   );
 };

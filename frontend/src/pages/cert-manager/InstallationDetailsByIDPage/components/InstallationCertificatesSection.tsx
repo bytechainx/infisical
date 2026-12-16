@@ -39,8 +39,8 @@ export const InstallationCertificatesSection = ({ certificates, emptyState }: Pr
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Discovered Certificates</CardTitle>
-        <CardDescription>Certificates found on this installation</CardDescription>
+        <CardTitle>已发现的证书</CardTitle>
+        <CardDescription>在此安装实例上发现的证书</CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         {certificates.length === 0 && emptyState ? (
@@ -48,8 +48,8 @@ export const InstallationCertificatesSection = ({ certificates, emptyState }: Pr
         ) : certificates.length === 0 ? (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>No certificates found on this installation</EmptyTitle>
-              <EmptyDescription>Run a scan to discover certificates</EmptyDescription>
+              <EmptyTitle>此安装中未找到任何证书</EmptyTitle>
+              <EmptyDescription>运行扫描以发现证书</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -57,10 +57,10 @@ export const InstallationCertificatesSection = ({ certificates, emptyState }: Pr
             <TableHeader>
               <TableRow>
                 <TableHead>SAN / CN</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Serial Number</TableHead>
-                <TableHead>Expires</TableHead>
-                <TableHead>Last Seen</TableHead>
+                <TableHead>状态</TableHead>
+                <TableHead>序列号</TableHead>
+                <TableHead>到期</TableHead>
+                <TableHead>上次在线</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -83,12 +83,12 @@ export const InstallationCertificatesSection = ({ certificates, emptyState }: Pr
                       </RowLink>
                     </TableCell>
                     <TableCell>
-                      {cert.deletedAt && <Badge variant="neutral">Deleted</Badge>}
+                      {cert.deletedAt && <Badge variant="neutral">已删除</Badge>}
                       {!cert.deletedAt && expiryDetails && (
                         <Badge variant={expiryDetails.variant}>{expiryDetails.label}</Badge>
                       )}
                       {!cert.deletedAt && !expiryDetails && (
-                        <Badge variant="neutral">Unknown</Badge>
+                        <Badge variant="neutral">未知</Badge>
                       )}
                     </TableCell>
                     <TableCell isTruncatable>

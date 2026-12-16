@@ -23,69 +23,69 @@ export const PROXIED_SERVICE_STEPS = [
   {
     step: ProxiedServiceStep.Details,
     name: "Details",
-    title: "Service details",
+    title: "服务详情",
     rightDescription:
       "The host pattern decides which outbound requests the agent proxy applies these credentials to."
   },
   {
     step: ProxiedServiceStep.Headers,
     name: "Header rewrites",
-    title: "Header rewrites",
+    title: "请求头重写",
     rightDescription:
       "The proxy sets these headers on every outbound request, overwriting what the agent sent. Use it for Bearer tokens, API key headers, or basic auth."
   },
   {
     step: ProxiedServiceStep.Substitution,
     name: "Substitution",
-    title: "Secret substitution",
+    title: "密钥替换",
     rightDescription:
       "The agent gets a placeholder as an environment variable, and the proxy swaps it for the real secret wherever it appears in the parts you pick (path, query, header, body). Use it when the credential sits in the URL or the client validates its format."
   },
   {
     step: ProxiedServiceStep.Review,
     name: "Review",
-    title: "Review",
+    title: "审核",
     rightDescription: "You can edit any of this later from the folder view."
   }
 ];
 
 const BROKERABLE_DYNAMIC_SECRETS: Record<string, { name: string; label: string }[]> = {
-  kubernetes: [{ name: "TOKEN", label: "Service Account JWT" }],
-  github: [{ name: "TOKEN", label: "Token" }],
-  "gcp-iam": [{ name: "TOKEN", label: "Token" }],
+  kubernetes: [{ name: "TOKEN", label: "服务账户 JWT" }],
+  github: [{ name: "TOKEN", label: "令牌" }],
+  "gcp-iam": [{ name: "TOKEN", label: "令牌" }],
   "ibm-api-connect": [
-    { name: "CLIENT_ID", label: "Client ID" },
-    { name: "CLIENT_SECRET", label: "Client Secret" }
+    { name: "CLIENT_ID", label: "客户端 ID" },
+    { name: "CLIENT_SECRET", label: "客户端密钥" }
   ],
   "elastic-search": [
-    { name: "DB_USERNAME", label: "Username" },
-    { name: "DB_PASSWORD", label: "Password" }
+    { name: "DB_USERNAME", label: "用户名" },
+    { name: "DB_PASSWORD", label: "密码" }
   ],
   clickhouse: [
-    { name: "DB_USERNAME", label: "Database User" },
-    { name: "DB_PASSWORD", label: "Database Password" }
+    { name: "DB_USERNAME", label: "数据库用户" },
+    { name: "DB_PASSWORD", label: "数据库密码" }
   ],
   couchbase: [
-    { name: "username", label: "Username" },
-    { name: "password", label: "Password" }
+    { name: "username", label: "用户名" },
+    { name: "password", label: "密码" }
   ],
   "rabbit-mq": [
-    { name: "DB_USERNAME", label: "Username" },
-    { name: "DB_PASSWORD", label: "Password" }
+    { name: "DB_USERNAME", label: "用户名" },
+    { name: "DB_PASSWORD", label: "密码" }
   ],
   snowflake: [
-    { name: "DB_USERNAME", label: "Username" },
-    { name: "DB_PASSWORD", label: "Password" }
+    { name: "DB_USERNAME", label: "用户名" },
+    { name: "DB_PASSWORD", label: "密码" }
   ],
   milvus: [
-    { name: "DB_USERNAME", label: "Database User" },
-    { name: "DB_PASSWORD", label: "Database Password" }
+    { name: "DB_USERNAME", label: "数据库用户" },
+    { name: "DB_PASSWORD", label: "数据库密码" }
   ],
   "azure-entra-id": [
-    { name: "email", label: "Email" },
-    { name: "password", label: "Password" }
+    { name: "email", label: "邮箱" },
+    { name: "password", label: "密码" }
   ],
-  totp: [{ name: "TOTP", label: "Time-based one-time password" }]
+  totp: [{ name: "TOTP", label: "基于时间的一次性密码" }]
 };
 
 export const proxySources = (

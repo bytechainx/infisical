@@ -78,22 +78,22 @@ export const PaymentSheet = ({
   <BillingSheet
     isOpen={isOpen}
     onOpenChange={onOpenChange}
-    title="Payment method"
-    description="The card charged for your subscription and usage."
+    title="付款方式"
+    description="用于支付订阅和用量费用的银行卡。"
     action={
       canManage && (
         <Button iconRight="external" onClick={onUpdate}>
-          {overview.payment ? "Update payment method" : "Add payment method"}
+          {overview.payment ? "更新付款方式" : "添加付款方式"}
         </Button>
       )
     }
   >
     {overview.payment ? (
       <Stack gap={16}>
-        <Field label="Card">
-          {overview.payment.brand.toUpperCase()} ending in {overview.payment.last4}
+        <Field label="银行卡">
+          {overview.payment.brand.toUpperCase()} 结尾为 {overview.payment.last4}
         </Field>
-        <Field label="Expires">
+        <Field label="到期">
           {String(overview.payment.expMonth).padStart(2, "0")} /{" "}
           {String(overview.payment.expYear).slice(-2)}
         </Field>
@@ -102,8 +102,8 @@ export const PaymentSheet = ({
       <EmptyState
         size="sm"
         icon="lock"
-        title="No payment method"
-        description="You haven't added a payment method yet."
+        title="暂无付款方式"
+        description="您尚未添加付款方式。"
       />
     )}
   </BillingSheet>
@@ -118,35 +118,35 @@ export const DetailsSheet = ({
 }: SheetProps & { canManage: boolean; onEdit: () => void }) => {
   const details = overview.billingDetails;
   const addressLines = formatAddressLines(details?.address ?? null);
-  const none = <span className={styles.secondary}>None</span>;
+  const none = <span className={styles.secondary}>无</span>;
 
   return (
     <BillingSheet
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title="Billing details"
-      description="The name, email and address shown on your invoices."
+      title="账单详情"
+      description="发票上显示的名称、电子邮件和地址。"
       action={
         canManage && (
           <Button iconRight="external" onClick={onEdit}>
-            Edit billing details
+            编辑账单详情
           </Button>
         )
       }
     >
       {details ? (
         <Stack gap={16}>
-          <Field label="Billing name">{details.name || none}</Field>
-          <Field label="Billing email">{details.email || none}</Field>
+          <Field label="账单名称">{details.name || none}</Field>
+          <Field label="账单邮箱">{details.email || none}</Field>
           {addressLines.length > 0 && (
-            <Field label="Billing address">
+            <Field label="账单地址">
               {addressLines.map((line) => (
                 <div key={line}>{line}</div>
               ))}
             </Field>
           )}
           {details.taxIds.length > 0 && (
-            <Field label="Tax ID">
+            <Field label="税号">
               {details.taxIds.map((taxId) => (
                 <div key={`${taxId.type}-${taxId.value}`}>
                   {taxId.value}{" "}
@@ -159,8 +159,8 @@ export const DetailsSheet = ({
       ) : (
         <EmptyState
           size="sm"
-          title="No billing details"
-          description="Your billing name, email and address will appear here once added."
+          title="暂无账单详情"
+          description="添加后，您的账单名称、邮箱和地址将显示在此处。"
         />
       )}
     </BillingSheet>
@@ -171,33 +171,33 @@ export const InvoicesSheet = ({ overview, isOpen, onOpenChange }: SheetProps) =>
   <BillingSheet
     isOpen={isOpen}
     onOpenChange={onOpenChange}
-    title="Invoices"
-    description="Every invoice issued for this organization."
+    title="发票"
+    description="为此组织开具的所有发票。"
   >
     {overview.invoices.length === 0 ? (
       <EmptyState
         size="sm"
         icon="file"
-        title="No invoices yet"
-        description="Your first invoice appears after your next billing date."
+        title="暂无发票"
+        description="您的首张账单将在下个账单日之后生成。"
       />
     ) : (
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Date</TableHead>
-            <TableHead>Amount</TableHead>
-            <TableHead>Status</TableHead>
+            <TableHead>日期</TableHead>
+            <TableHead>金额</TableHead>
+            <TableHead>状态</TableHead>
             <TableHead>
-              <span className={styles.truncate}>Invoice</span>
+              <span className={styles.truncate}>发票</span>
             </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {overview.invoices.map((inv) => {
-            let status = <Badge tone="bad">Unpaid</Badge>;
-            if (inv.amount < 0) status = <Badge tone="soft">Credit</Badge>;
-            else if (inv.paid) status = <Badge tone="ok">Paid</Badge>;
+            let status = <Badge tone="bad">未支付</Badge>;
+            if (inv.amount < 0) status = <Badge tone="soft">额度</Badge>;
+            else if (inv.paid) status = <Badge tone="ok">已支付</Badge>;
             return (
               <TableRow key={inv.id}>
                 <TableCell>{inv.date}</TableCell>
@@ -209,7 +209,7 @@ export const InvoicesSheet = ({ overview, isOpen, onOpenChange }: SheetProps) =>
                       PDF
                     </a>
                   ) : (
-                    <span className={styles.secondary}>None</span>
+                    <span className={styles.secondary}>无</span>
                   )}
                 </TableCell>
               </TableRow>

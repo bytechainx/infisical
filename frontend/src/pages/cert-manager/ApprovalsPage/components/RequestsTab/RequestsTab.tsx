@@ -160,22 +160,22 @@ export const RequestsTab = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Certificate Approval Requests</CardTitle>
+        <CardTitle>证书审批请求</CardTitle>
         <CardDescription>
-          Review and manage certificate requests that require approval.
+          审核并管理需要审批的证书请求。
         </CardDescription>
         <div className="col-span-full flex gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <IconButton
-                aria-label="Filter Requests"
+                aria-label="筛选请求"
                 variant={isTableFiltered ? "project" : "outline"}
               >
                 <FontAwesomeIcon icon={faFilter} />
               </IconButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
-              <DropdownMenuLabel>Filter By</DropdownMenuLabel>
+              <DropdownMenuLabel>筛选条件</DropdownMenuLabel>
               <DropdownMenuRadioGroup
                 value={filter}
                 onValueChange={(value) => {
@@ -184,23 +184,23 @@ export const RequestsTab = () => {
                 }}
               >
                 <DropdownMenuRadioItem value={ApprovalRequestStatus.Pending}>
-                  Open Requests
+                  待处理请求
                 </DropdownMenuRadioItem>
                 <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>Closed Requests</DropdownMenuSubTrigger>
+                  <DropdownMenuSubTrigger>已关闭的请求</DropdownMenuSubTrigger>
                   <DropdownMenuSubContent>
-                    <DropdownMenuLabel>Filter by Status</DropdownMenuLabel>
+                    <DropdownMenuLabel>按状态筛选</DropdownMenuLabel>
                     <DropdownMenuRadioItem value={ApprovalRequestStatus.Approved}>
-                      Approved
+                      已批准
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value={ApprovalRequestStatus.Cancelled}>
-                      Cancelled
+                      已取消
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value={ApprovalRequestStatus.Rejected}>
-                      Rejected
+                      已拒绝
                     </DropdownMenuRadioItem>
                     <DropdownMenuRadioItem value={ApprovalRequestStatus.Expired}>
-                      Expired
+                      已过期
                     </DropdownMenuRadioItem>
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
@@ -217,7 +217,7 @@ export const RequestsTab = () => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search certificate requests..."
+              placeholder="搜索证书请求..."
             />
           </InputGroup>
         </div>
@@ -227,11 +227,11 @@ export const RequestsTab = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Requester</TableHead>
-                <TableHead>Profile</TableHead>
-                <TableHead>Common Name</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Requested</TableHead>
+                <TableHead>请求者</TableHead>
+                <TableHead>配置</TableHead>
+                <TableHead>通用名称</TableHead>
+                <TableHead>状态</TableHead>
+                <TableHead>已请求</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -258,7 +258,7 @@ export const RequestsTab = () => {
                             }
                             className="text-sm font-medium text-foreground"
                           >
-                            {request.requesterName || "Unknown"}
+                            {request.requesterName || "未知"}
                           </RowLink>
                           <div className="text-xs text-muted">{request.requesterEmail}</div>
                         </div>
@@ -269,7 +269,7 @@ export const RequestsTab = () => {
                         {needsApproval ? (
                           <Badge variant="warning">
                             <FontAwesomeIcon icon={faExclamationCircle} />
-                            Approval Required
+                            需要审批
                           </Badge>
                         ) : (
                           <Badge
@@ -296,7 +296,7 @@ export const RequestsTab = () => {
               <EmptyMedia variant="icon">
                 <FontAwesomeIcon icon={requests.length ? faSearch : faFileCircleQuestion} />
               </EmptyMedia>
-              <EmptyTitle>No Certificate Approval Requests Found</EmptyTitle>
+              <EmptyTitle>未找到证书审批请求</EmptyTitle>
             </EmptyHeader>
           </Empty>
         )}

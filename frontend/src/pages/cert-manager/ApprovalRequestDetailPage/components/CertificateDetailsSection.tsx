@@ -124,7 +124,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle role="heading" aria-level={2}>
-            {isCertRenewalRequest(requestData) ? "Renewal Request" : "Request"} for{" "}
+            {isCertRenewalRequest(requestData) ? "续订请求" : "请求"} 用于{" "}
             {getRenewedCertificateName(requestData) ||
               certRequest?.altNames?.[0]?.value ||
               certRequest?.commonName ||
@@ -143,7 +143,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
             </div>
             <div>
               <p className="text-sm font-medium text-foreground">
-                {request.requesterName || "Unknown"}
+                {request.requesterName || "未知"}
               </p>
               <p className="text-sm text-muted">{request.requesterEmail}</p>
             </div>
@@ -155,14 +155,14 @@ export const CertificateDetailsSection = ({ request }: Props) => {
         <CardHeader>
           <CardTitle role="heading" aria-level={3}>
             <FontAwesomeIcon icon={faLock} className="text-sm text-muted" />
-            Certificate Specifications
+            证书规格
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-x-8 gap-y-3">
             {certRequest?.keyAlgorithm && (
               <div>
-                <p className="text-xs text-muted">Key Algorithm</p>
+                <p className="text-xs text-muted">密钥算法</p>
                 <p className="mt-0.5 text-sm text-foreground">
                   {formatKeyAlgorithm(certRequest.keyAlgorithm)}
                 </p>
@@ -170,7 +170,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
             )}
             {certRequest?.signatureAlgorithm && (
               <div>
-                <p className="text-xs text-muted">Signature Algorithm</p>
+                <p className="text-xs text-muted">签名算法</p>
                 <p className="mt-0.5 text-sm text-foreground">
                   {getAlgorithmDisplayName(certRequest.signatureAlgorithm)}
                 </p>
@@ -178,40 +178,39 @@ export const CertificateDetailsSection = ({ request }: Props) => {
             )}
             {ttl && !notBefore && !notAfter && (
               <div>
-                <p className="text-xs text-muted">Validity</p>
+                <p className="text-xs text-muted">有效期</p>
                 <p className="mt-0.5 text-sm text-foreground">{formatValidity(ttl)}</p>
               </div>
             )}
             {(notBefore || notAfter) && (
               <div>
-                <p className="text-xs text-muted">Valid From</p>
+                <p className="text-xs text-muted">生效时间</p>
                 <p className="mt-0.5 text-sm text-foreground">
-                  {notBefore ? <UtcDateWithLocalTooltip date={notBefore} /> : "When approved"}
+                  {notBefore ? <UtcDateWithLocalTooltip date={notBefore} /> : "审批通过后"}
                 </p>
               </div>
             )}
             {(notAfter || (notBefore && ttl)) && (
               <div>
-                <p className="text-xs text-muted">Valid Until</p>
+                <p className="text-xs text-muted">有效期至</p>
                 <p
                   className={`mt-0.5 text-sm ${hasNotAfterPassed ? "text-danger" : "text-foreground"}`}
                 >
                   {notAfter ? (
                     <UtcDateWithLocalTooltip date={notAfter} />
                   ) : (
-                    ttl && `${formatValidity(ttl)} after approval`
+                    ttl && `审批后 ${formatValidity(ttl)}`
                   )}
                 </p>
                 {hasNotAfterPassed && (
                   <p className="mt-1 text-xs text-danger">
-                    This date has passed, so approving won&apos;t issue a certificate. Reject the
-                    request and ask for a new one.
+                    此日期已过，因此批准后不会签发证书。请拒绝该请求并要求重新提交。
                   </p>
                 )}
               </div>
             )}
             <div>
-              <p className="text-xs text-muted">Certificate Authority</p>
+              <p className="text-xs text-muted">证书颁发机构</p>
               {isProfileLoading && <Skeleton className="mt-0.5 h-4 w-24" />}
               {!isProfileLoading && isInternalCa && caId && (
                 <Badge variant="outline" asChild className="mt-1">
@@ -234,7 +233,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
               )}
             </div>
             <div>
-              <p className="text-xs text-muted">Certificate Profile</p>
+              <p className="text-xs text-muted">证书配置文件</p>
               <p className="mt-0.5 text-sm text-foreground">{requestData.profileName}</p>
             </div>
           </div>
@@ -245,44 +244,44 @@ export const CertificateDetailsSection = ({ request }: Props) => {
         <CardHeader>
           <CardTitle role="heading" aria-level={3}>
             <FontAwesomeIcon icon={faGlobe} className="text-sm text-muted" />
-            Subject Information
+            主题信息
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-x-8 gap-y-3">
             {certRequest?.commonName && (
               <div>
-                <p className="text-xs text-muted">Common Name (CN)</p>
+                <p className="text-xs text-muted">通用名称 (CN)</p>
                 <p className="mt-0.5 text-sm text-foreground">{certRequest.commonName}</p>
               </div>
             )}
             {organization && (
               <div>
-                <p className="text-xs text-muted">Organization (O)</p>
+                <p className="text-xs text-muted">组织 (O)</p>
                 <p className="mt-0.5 text-sm text-foreground">{organization}</p>
               </div>
             )}
             {organizationalUnit && (
               <div>
-                <p className="text-xs text-muted">Organizational Unit (OU)</p>
+                <p className="text-xs text-muted">组织单位 (OU)</p>
                 <p className="mt-0.5 text-sm text-foreground">{organizationalUnit}</p>
               </div>
             )}
             {country && (
               <div>
-                <p className="text-xs text-muted">Country (C)</p>
+                <p className="text-xs text-muted">国家/地区 (C)</p>
                 <p className="mt-0.5 text-sm text-foreground">{country}</p>
               </div>
             )}
             {state && (
               <div>
-                <p className="text-xs text-muted">State (ST)</p>
+                <p className="text-xs text-muted">州/省 (ST)</p>
                 <p className="mt-0.5 text-sm text-foreground">{state}</p>
               </div>
             )}
             {locality && (
               <div>
-                <p className="text-xs text-muted">Locality (L)</p>
+                <p className="text-xs text-muted">城市/地区 (L)</p>
                 <p className="mt-0.5 text-sm text-foreground">{locality}</p>
               </div>
             )}
@@ -290,7 +289,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
 
           {hasDomainComponents && (
             <div className="mt-4 border-t border-border-control pt-4">
-              <p className="mb-3 text-xs text-muted">Domain Components (DC)</p>
+              <p className="mb-3 text-xs text-muted">域组件 (DC)</p>
               <div className="flex flex-wrap gap-2">
                 {domainComponents!.map((dc) => (
                   <span
@@ -306,7 +305,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
 
           {hasAltNames && (
             <div className="mt-4 border-t border-border-control pt-4">
-              <p className="mb-3 text-xs text-muted">Subject Alternative Names (SANs)</p>
+              <p className="mb-3 text-xs text-muted">主题备用名称 (SANs)</p>
               <div className="flex flex-wrap gap-2">
                 {altNames.map((san: { type: string; value: string }) => (
                   <span
@@ -330,7 +329,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
             !state &&
             !locality &&
             !hasDomainComponents &&
-            !hasAltNames && <p className="text-sm text-muted">No subject information specified</p>}
+            !hasAltNames && <p className="text-sm text-muted">未指定主题信息</p>}
         </CardContent>
       </Card>
 
@@ -339,7 +338,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
           <CardHeader>
             <CardTitle role="heading" aria-level={3}>
               <FontAwesomeIcon icon={faPuzzlePiece} className="text-sm text-muted" />
-              Custom Extensions
+              自定义扩展
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -353,18 +352,18 @@ export const CertificateDetailsSection = ({ request }: Props) => {
           <CardHeader>
             <CardTitle role="heading" aria-level={3}>
               <FontAwesomeIcon icon={faShieldHalved} className="text-sm text-muted" />
-              Basic Constraints
+              基本约束
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-x-8 gap-y-3">
               <div>
-                <p className="text-xs text-muted">Certificate Authority</p>
-                <p className="mt-0.5 text-sm text-foreground">Yes (CA Certificate)</p>
+                <p className="text-xs text-muted">证书颁发机构</p>
+                <p className="mt-0.5 text-sm text-foreground">是（CA 证书）</p>
               </div>
               {basicConstraints.pathLength !== undefined && (
                 <div>
-                  <p className="text-xs text-muted">Path Length</p>
+                  <p className="text-xs text-muted">路径长度</p>
                   <p className="mt-0.5 text-sm text-foreground">{basicConstraints.pathLength}</p>
                 </div>
               )}
@@ -378,13 +377,13 @@ export const CertificateDetailsSection = ({ request }: Props) => {
           <CardHeader>
             <CardTitle role="heading" aria-level={3}>
               <FontAwesomeIcon icon={faKey} className="text-sm text-muted" />
-              Key Usages
+              密钥用途
             </CardTitle>
           </CardHeader>
           <CardContent>
             {hasKeyUsages && certRequest?.keyUsages && (
               <div className="mb-4">
-                <p className="mb-3 text-xs text-muted">Key Usages</p>
+                <p className="mb-3 text-xs text-muted">密钥用途</p>
                 <div className="flex flex-wrap gap-2">
                   {certRequest.keyUsages.map((usage: string) => (
                     <span
@@ -400,7 +399,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
 
             {hasExtendedKeyUsages && certRequest?.extendedKeyUsages && (
               <div className={hasKeyUsages ? "border-t border-border-control pt-4" : ""}>
-                <p className="mb-3 text-xs text-muted">Extended Key Usages</p>
+                <p className="mb-3 text-xs text-muted">扩展密钥用途</p>
                 <div className="flex flex-wrap gap-2">
                   {certRequest.extendedKeyUsages.map((usage: string) => (
                     <span
@@ -421,7 +420,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
         <CardHeader>
           <CardTitle role="heading" aria-level={3}>
             <FontAwesomeIcon icon={faTags} className="text-sm text-muted" />
-            Metadata
+            元数据
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -445,7 +444,7 @@ export const CertificateDetailsSection = ({ request }: Props) => {
               )}
             </div>
           ) : (
-            <p className="text-sm text-muted">No metadata attached to this request.</p>
+            <p className="text-sm text-muted">此请求未附加任何元数据。</p>
           )}
         </CardContent>
       </Card>

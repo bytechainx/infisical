@@ -24,7 +24,7 @@ export const DeleteSkillDialog = ({ skill, onOpenChange, onDeleted }: Props) => 
     } catch {
       return;
     }
-    createNotification({ text: `Skill "${skill.name}" deleted`, type: "success" });
+    createNotification({ text: `已删除技能“${skill.name}”`, type: "success" });
     onOpenChange(false);
     await onDeleted?.();
   };
@@ -33,11 +33,11 @@ export const DeleteSkillDialog = ({ skill, onOpenChange, onDeleted }: Props) => 
     <ConfirmationAlertDialog
       isOpen={Boolean(skill)}
       onOpenChange={onOpenChange}
-      title={`Delete "${skill?.name}"`}
+      title={`删除“${skill?.name}”`}
       description={
         accessBundles.length > 0
-          ? "Deleting it removes it from every access bundle below and deletes every version. This cannot be undone."
-          : "This skill isn't in any access bundle. Every version of it is deleted. This cannot be undone."
+          ? "删除后会将其从下方的所有访问包中移除，并删除所有版本。此操作无法撤销。"
+          : "此技能未包含在任何访问包中。其所有版本都将被删除。此操作无法撤销。"
       }
       confirmKey={skill?.name ?? ""}
       isPending={deleteSkill.isPending}
@@ -46,7 +46,7 @@ export const DeleteSkillDialog = ({ skill, onOpenChange, onDeleted }: Props) => 
       {accessBundles.length > 0 && (
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium">
-            Used by {accessBundles.length} access bundle{accessBundles.length === 1 ? "" : "s"}
+            使用方 {accessBundles.length} 访问权限包{accessBundles.length === 1 ? "" : "s"}
           </p>
           <ul className="flex max-h-48 thin-scrollbar flex-col gap-2 overflow-y-auto rounded-md border border-border bg-container/50 p-3">
             {accessBundles.map((bundle) => (

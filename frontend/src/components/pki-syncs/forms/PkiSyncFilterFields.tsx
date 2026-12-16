@@ -129,7 +129,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                                   size="xs"
                                   variant="ghost-muted"
                                   className="shrink-0"
-                                  aria-label={`Remove ${labelFor(id)}`}
+                                  aria-label={`移除 ${labelFor(id)}`}
                                   onClick={() => removeId(id)}
                                 >
                                   <XIcon />
@@ -143,7 +143,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                         type="button"
                         size="xs"
                         variant="ghost-muted"
-                        aria-label={`Remove ${labelFor(first)}`}
+                        aria-label={`移除 ${labelFor(first)}`}
                         onClick={() => removeId(first)}
                       >
                         <XIcon />
@@ -160,7 +160,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                 onClick={() => onOpenPicker()}
               >
                 <PlusIcon className="size-3" />
-                Add
+                添加
               </Button>
             </div>
           );
@@ -172,7 +172,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
               <Combobox
                 id="pki-sync-filter-profile-ids"
                 multiple
-                placeholder="Select profiles"
+                placeholder="选择配置文件"
                 searchAriaLabel="Search profiles"
                 options={profileOptions}
                 value={profileOptions.filter((option) =>
@@ -199,7 +199,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                   <div key={index} className="flex items-center gap-3">
                     <Input
                       className="min-w-0 flex-1"
-                      placeholder="Key"
+                      placeholder="密钥"
                       value={pair.key}
                       onChange={(e) =>
                         setFilter(
@@ -212,7 +212,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                     />
                     <Input
                       className="min-w-0 flex-1"
-                      placeholder="Any value"
+                      placeholder="任意值"
                       value={pair.value ?? ""}
                       onChange={(e) =>
                         setFilter(
@@ -228,7 +228,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                       size="xs"
                       variant="ghost"
                       className="hover:text-danger"
-                      aria-label="Remove metadata pair"
+                      aria-label="移除元数据键值对"
                       onClick={() => {
                         if (metadata.length === 1) {
                           removeFilter("metadata");
@@ -264,7 +264,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                 {index > 0 && (
                   <div className="flex items-center gap-3">
                     <span className="h-px flex-1 bg-border" />
-                    <span className="text-xs font-medium text-muted">AND</span>
+                    <span className="text-xs font-medium text-muted">和</span>
                     <span className="h-px flex-1 bg-border" />
                   </div>
                 )}
@@ -284,7 +284,7 @@ export const PkiSyncFilterFields = ({ applicationId, orderNameById, onOpenPicker
                       size="xs"
                       variant="ghost"
                       className="mt-6.5 hover:text-danger"
-                      aria-label={`Remove ${FILTER_LABELS[kind]} filter`}
+                      aria-label={`移除 ${FILTER_LABELS[kind]} 筛选条件`}
                       onClick={() => removeFilter(kind)}
                     >
                       <TrashIcon className="size-4" />

@@ -35,17 +35,13 @@ export const WindowsCertificateStorePkiSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Certificate Store
+              证书存储
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  IIS can serve a site&apos;s certificate from either store. Web Hosting is the
-                  store IIS provides for site certificates, built to hold many of them. Personal is
-                  the default because other Windows services also read certificates from it. The
-                  sync imports the certificate and its private key into the Local Machine store you
-                  select.
+                  IIS 可以从任一存储区提供站点证书。Web Hosting 是 IIS 为站点证书提供的专用存储区，适用于存放大量证书；Personal 是默认存储区，因为其他 Windows 服务也会从中读取证书。同步操作会将证书及其私钥导入您选择的本地计算机存储区。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -62,8 +58,7 @@ export const WindowsCertificateStorePkiSyncFields = () => {
               </SelectContent>
             </Select>
             <FieldDescription>
-              The connection&apos;s account must be a local administrator to change IIS bindings and
-              add certificates to the certificate store.
+              此连接的账户必须是本地管理员，才能更改 IIS 绑定并将证书添加到证书存储。
             </FieldDescription>
             <FieldError errors={[error]} />
           </Field>

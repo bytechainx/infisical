@@ -77,12 +77,12 @@ export function ReviewSheet({
   const single = pending.length === 1;
   const shown = groups ?? [
     {
-      label: "Folders",
+      label: "文件夹",
       icon: <ResourceKindIcon kind="folder" />,
       changes: pending.filter((change) => pendingTarget(change).kind === "folder")
     },
     {
-      label: "Secrets",
+      label: "密钥",
       icon: <Icon name="key" />,
       changes: pending.filter((change) => pendingTarget(change).kind === "secret")
     }
@@ -93,10 +93,10 @@ export function ReviewSheet({
         <SheetHeader>
           <SheetTitle>
             <span className={styles.titleLine}>
-              Review changes
+              审核更改
               <Badge tone="warn">
                 <Icon icon={ClipboardCheckIcon} />
-                {`${pending.length} change${single ? "" : "s"}`}
+                {`${pending.length} 项更改${single ? "" : "s"}`}
               </Badge>
             </span>
           </SheetTitle>
@@ -130,19 +130,19 @@ export function ReviewSheet({
         <SheetFooter>
           <div className={styles.footer}>
             {!single && (
-              <Field label="Commit message">
+              <Field label="提交信息">
                 <Input
                   autoFocus
                   value={message}
                   maxLength={255}
-                  placeholder="Describe your changes..."
+                  placeholder="描述您的更改..."
                   onChange={(event) => setMessage(event.target.value)}
                 />
               </Field>
             )}
             <Inline gap={8} justify="end">
               <Button variant="ghost" onClick={() => onOpenChange(false)}>
-                Cancel
+                取消
               </Button>
               <Button
                 icon="check"

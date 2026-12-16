@@ -150,8 +150,8 @@ const STEPS = [
     name: "Details",
     key: "details",
     shortDescription: "Name and description",
-    title: "Details",
-    subtitle: "Name this profile and describe what it is used for.",
+    title: "详情",
+    subtitle: "为此配置文件命名，并描述其用途。",
     rightLabel: "DETAILS",
     rightDescription:
       "A clear name and description help your team identify what this profile issues. The name is used to reference the profile when requesting certificates.",
@@ -161,8 +161,8 @@ const STEPS = [
     name: "Issuer",
     key: "issuer",
     shortDescription: "CA and policy",
-    title: "Issuer",
-    subtitle: "Choose how certificates are issued and which policy governs them.",
+    title: "颁发者",
+    subtitle: "选择证书的签发方式及其遵循的策略。",
     rightLabel: "ISSUER",
     rightDescription:
       "Choose this profile's issuer. A Certificate Authority issues from an existing CA in your organization, while Self-Signed produces standalone certificates. The certificate policy defines the rules every certificate issued from this profile must satisfy.",
@@ -177,8 +177,8 @@ const STEPS = [
     name: "Certificate Defaults",
     key: "certificate-defaults",
     shortDescription: "Default values",
-    title: "Certificate Defaults",
-    subtitle: "Set default values applied when a request omits its own.",
+    title: "证书默认值",
+    subtitle: "设置当请求未提供自有值时应用的默认值。",
     rightLabel: "CERTIFICATE DEFAULTS",
     rightDescription:
       "These defaults pre-fill certificate requests issued from this profile. A request can override any of them, within the bounds of the selected policy. Leave a field empty to apply no default.",
@@ -189,23 +189,23 @@ const STEPS = [
 const descriptionSchema = z
   .string()
   .trim()
-  .max(255, "Description must be less than 255 characters")
+  .max(255, "描述必须少于 255 个字符")
   .optional();
 
 const baseProfileSchema = z.object({
   slug: z
     .string()
     .trim()
-    .min(1, "Name is required")
-    .max(255, "Name must be 255 characters or fewer")
-    .regex(/^[a-z0-9-]+$/, "Name can only contain lowercase letters, numbers, and hyphens"),
+    .min(1, "名称为必填项")
+    .max(255, "名称不能超过 255 个字符")
+    .regex(/^[a-z0-9-]+$/, "名称只能包含小写字母、数字和连字符"),
   description: descriptionSchema,
   issuerType: z.nativeEnum(IssuerType),
   certificateAuthorityId: z.string().nullable().optional(),
-  certificatePolicyId: z.string().min(1, "Certificate Policy is required"),
+  certificatePolicyId: z.string().min(1, "证书策略为必填项"),
   externalConfigs: z
     .object({
-      template: z.string().min(1, "Azure ADCS template is required")
+      template: z.string().min(1, "Azure ADCS 模板为必填项")
     })
     .optional(),
   defaults: certificateDefaultsSchema
@@ -272,7 +272,7 @@ const ExternalCaTemplateSelect = ({
     render={({ field: { onChange, value, ref, onBlur, name }, fieldState: { error } }) => (
       <Field>
         <FieldLabel>
-          Windows ADCS Template <span className="text-danger">*</span>
+          Windows ADCS 模板 <span className="text-danger">*</span>
         </FieldLabel>
         <FieldContent>
           <Combobox
@@ -505,7 +505,7 @@ const getSubStepStatus = (index: number, activeStep: number) => {
 
 const PolicySubSteps = ({ activeStep, onCancel }: { activeStep: number; onCancel: () => void }) => (
   <li className="-mt-6 mb-8 ml-3.5 border-l border-border pl-5">
-    <p className="mb-3 text-[10px] font-medium tracking-wider text-muted uppercase">New policy</p>
+    <p className="mb-3 text-[10px] font-medium tracking-wider text-muted uppercase">新建策略</p>
     <ol className="flex flex-col gap-y-2.5">
       {CERTIFICATE_POLICY_STEPS.map((s, i) => {
         const status = getSubStepStatus(i, activeStep);
@@ -535,7 +535,7 @@ const PolicySubSteps = ({ activeStep, onCancel }: { activeStep: number; onCancel
       onClick={onCancel}
       className="mt-4 cursor-pointer text-left text-xs text-muted underline-offset-2 hover:text-foreground hover:underline"
     >
-      Use an existing policy
+      使用现有策略
     </button>
   </li>
 );
@@ -843,7 +843,7 @@ export const CreateProfileForm = ({
     // Both AD CS variants require a template on the profile's external config.
     if ((isAzureAdcsCa || isAdcsCa) && !data.externalConfigs?.template?.trim()) {
       createNotification({
-        text: `${isAzureAdcsCa ? "Azure ADCS" : "ADCS"} Certificate Authority requires a template to be specified`,
+        text: `${isAzureAdcsCa ? "Azure ADCS" : "ADCS"} 证书颁发机构需要指定模板`,
         type: "error"
       });
       return;
@@ -959,7 +959,7 @@ export const CreateProfileForm = ({
     }
 
     createNotification({
-      text: `Certificate profile ${isEdit ? "updated" : "created"} successfully`,
+      text: `证书配置文件 ${isEdit ? "updated" : "created"} 成功`,
       type: "success"
     });
 
@@ -994,7 +994,7 @@ export const CreateProfileForm = ({
     const isValid = await isStepValid(selectedStepIndex);
     if (!isValid) {
       createNotification({
-        text: "Please fix the highlighted fields before continuing.",
+        text: "请修正高亮显示的字段后再继续。",
         type: "error"
       });
       return;
@@ -1057,22 +1057,22 @@ export const CreateProfileForm = ({
     <>
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
-          {isEdit && "Edit Certificate Profile"}
-          {!isEdit && isClone && "Clone Certificate Profile"}
-          {!isEdit && !isClone && "Create Certificate Profile"}
+          {isEdit && "编辑证书配置文件"}
+          {!isEdit && isClone && "克隆证书配置文件"}
+          {!isEdit && !isClone && "创建证书配置文件"}
           <DocumentationLinkBadge href={PkiDocsUrls.settings.profiles} />
         </SheetTitle>
         <SheetDescription>
-          {isPolicyWizardOpen && `${currentStep.name}: new certificate policy`}
-          {!isPolicyWizardOpen && isEdit && `Update configuration for ${profile?.slug}`}
+          {isPolicyWizardOpen && `${currentStep.name}：新证书策略`}
+          {!isPolicyWizardOpen && isEdit && `更新 ${profile?.slug} 的配置`}
           {!isPolicyWizardOpen &&
             !isEdit &&
             isClone &&
-            `Create a new profile based on ${profile?.slug}`}
+            `基于 ${profile?.slug} 创建新配置文件`}
           {!isPolicyWizardOpen &&
             !isEdit &&
             !isClone &&
-            "Define the CA and policy used to issue certificates from this profile"}
+            "定义用于从此配置文件签发证书的 CA 和策略"}
         </SheetDescription>
       </SheetHeader>
 
@@ -1095,7 +1095,7 @@ export const CreateProfileForm = ({
             );
             if (stepIndex >= 0) setSelectedStepIndex(stepIndex);
             createNotification({
-              text: "Please fix the highlighted errors before saving.",
+              text: "请在保存前修复突出显示的错误。",
               type: "error"
             });
           })();
@@ -1108,7 +1108,7 @@ export const CreateProfileForm = ({
         >
           <aside className="flex w-60 shrink-0 flex-col border-r border-border p-4">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Setup steps
+              设置步骤
             </p>
             <Stepper
               activeStep={selectedStepIndex}
@@ -1158,7 +1158,7 @@ export const CreateProfileForm = ({
                 <div className="mb-4 flex items-center gap-2 text-xs text-muted">
                   <ShieldCheck className="size-3.5 shrink-0" />
                   <span>
-                    Defining the policy for <span className="text-accent">{watchedSlug}</span>
+                    正在定义以下对象的策略： <span className="text-accent">{watchedSlug}</span>
                   </span>
                 </div>
               }
@@ -1178,7 +1178,7 @@ export const CreateProfileForm = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field data-invalid={Boolean(error)}>
                         <FieldLabel>
-                          Name <span className="text-danger">*</span>
+                          名称 <span className="text-danger">*</span>
                         </FieldLabel>
                         <FieldContent>
                           <Input
@@ -1192,7 +1192,7 @@ export const CreateProfileForm = ({
                           />
                           <FieldFeedback
                             id="certificate-profile-name-feedback"
-                            description="Use lowercase letters, numbers, and hyphens. Spaces become hyphens."
+                            description="请使用小写字母、数字和连字符。空格将转换为连字符。"
                             error={error?.message}
                           />
                         </FieldContent>
@@ -1205,12 +1205,12 @@ export const CreateProfileForm = ({
                     name="description"
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel>Description</FieldLabel>
+                        <FieldLabel>描述</FieldLabel>
                         <FieldContent>
                           <TextArea
                             {...field}
                             value={field.value ?? ""}
-                            placeholder="Enter profile description"
+                            placeholder="输入配置文件描述"
                             rows={3}
                             isError={Boolean(error)}
                           />
@@ -1230,7 +1230,7 @@ export const CreateProfileForm = ({
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
                       <Field>
                         <FieldLabel>
-                          Issuer Type <span className="text-danger">*</span>
+                          颁发者类型 <span className="text-danger">*</span>
                         </FieldLabel>
                         <FieldContent>
                           <Select
@@ -1247,15 +1247,12 @@ export const CreateProfileForm = ({
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent position="popper">
-                              <SelectItem value={IssuerType.CA}>Certificate Authority</SelectItem>
-                              <SelectItem value={IssuerType.SELF_SIGNED}>Self-Signed</SelectItem>
+                              <SelectItem value={IssuerType.CA}>证书颁发机构</SelectItem>
+                              <SelectItem value={IssuerType.SELF_SIGNED}>自签名</SelectItem>
                             </SelectContent>
                           </Select>
                           <FieldDescription>
-                            Certificate Authority issues from an existing CA in your organization,
-                            which is the standard path for production use. Self-Signed produces
-                            standalone certificates with no CA chain, suitable for testing or
-                            one-off identities only.
+                            证书颁发机构方式通过您组织中的现有 CA 签发证书，这是生产环境的标准路径。自签名方式生成不含 CA 链的独立证书，仅适用于测试或一次性身份验证。
                           </FieldDescription>
                           <FieldError errors={[error]} />
                         </FieldContent>
@@ -1275,7 +1272,7 @@ export const CreateProfileForm = ({
                         return (
                           <Field>
                             <FieldLabel>
-                              Certificate Authority <span className="text-danger">*</span>
+                              证书颁发机构 <span className="text-danger">*</span>
                             </FieldLabel>
                             <FieldContent>
                               <Combobox
@@ -1298,20 +1295,20 @@ export const CreateProfileForm = ({
                                 getOptionGroup={(ca) =>
                                   getGroupHeaderLabel(ca.groupType as "internal" | "external")
                                 }
-                                placeholder="Select a certificate authority"
+                                placeholder="选择证书颁发机构"
                                 isError={Boolean(error)}
                                 creation={!isEdit ? caCreation : undefined}
                               />
                               <FieldError errors={[error]} />
                               {!hasCas && (
                                 <FieldDescription className="text-warning">
-                                  No certificate authorities available.{" "}
+                                  无可用的证书颁发机构。{" "}
                                   <Link
                                     to="/organizations/$orgId/cert-manager/certificate-authorities"
                                     params={{ orgId: orgId ?? "" }}
                                     className="underline hover:text-warning"
                                   >
-                                    Create one in Certificate Authorities
+                                    在证书颁发机构中创建一个
                                   </Link>
                                 </FieldDescription>
                               )}
@@ -1327,7 +1324,7 @@ export const CreateProfileForm = ({
                       control={control}
                       templates={azureAdcsTemplatesData?.templates || []}
                       valueKey="id"
-                      placeholder="Select an Azure ADCS certificate template"
+                      placeholder="选择 Azure ADCS 证书模板"
                     />
                   )}
 
@@ -1336,7 +1333,7 @@ export const CreateProfileForm = ({
                       control={control}
                       templates={adcsTemplatesData?.templates || []}
                       valueKey="name"
-                      placeholder="Select an ADCS certificate template"
+                      placeholder="选择 ADCS 证书模板"
                     />
                   )}
 
@@ -1349,7 +1346,7 @@ export const CreateProfileForm = ({
                     }) => (
                       <Field>
                         <FieldLabel>
-                          Certificate Policy <span className="text-danger">*</span>
+                          证书策略 <span className="text-danger">*</span>
                         </FieldLabel>
                         <FieldContent>
                           <Combobox
@@ -1367,8 +1364,8 @@ export const CreateProfileForm = ({
                             getOptionValue={(option) => option.id}
                             placeholder={
                               certificatePolicies.length === 0 && !canCreatePolicy
-                                ? "No certificate policies available"
-                                : "Select a certificate policy"
+                                ? "无可用的证书策略"
+                                : "选择证书策略"
                             }
                             isError={Boolean(error)}
                             creation={
@@ -1383,9 +1380,7 @@ export const CreateProfileForm = ({
                             }
                           />
                           <FieldDescription>
-                            The rules that govern certificates issued from this profile: allowed
-                            key/signature algorithms, key usages, TTL bounds, and subject
-                            constraints.
+                            约束从此配置文件颁发证书的规则：允许的密钥/签名算法、密钥用途、TTL 范围及主题约束。
                           </FieldDescription>
                           <FieldError errors={[error]} />
                         </FieldContent>
@@ -1417,8 +1412,8 @@ export const CreateProfileForm = ({
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
                   {activePolicyStep
-                    ? `Step ${selectedStepIndex + 1}.${(policyStepIndex ?? 0) + 1} · ${activePolicyStep.rightLabel}`
-                    : `Step ${selectedStepIndex + 1} · ${currentStep.rightLabel}`}
+                    ? `第 ${selectedStepIndex + 1}.${(policyStepIndex ?? 0) + 1} 步 · ${activePolicyStep.rightLabel}`
+                    : `第 ${selectedStepIndex + 1} 步 · ${currentStep.rightLabel}`}
                 </p>
                 <DocumentationLinkBadge
                   href={
@@ -1426,7 +1421,7 @@ export const CreateProfileForm = ({
                   }
                 />
               </div>
-              <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+              <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {activePolicyStep
                   ? activePolicyStep.rightDescription
@@ -1446,13 +1441,13 @@ export const CreateProfileForm = ({
                 isDisabled={isSubmitting || isPolicySubmitting || Boolean(savedProfile)}
                 onClick={isPolicyWizardOpen ? goBackInPolicy : goBack}
               >
-                Back
+                返回
               </Button>
             )}
             <span className="text-xs text-muted">
               {isPolicyWizardOpen
-                ? `Profile step ${selectedStepIndex + 1} of ${steps.length} · Policy step ${(policyStepIndex ?? 0) + 1} of ${CERTIFICATE_POLICY_STEPS.length}`
-                : `Step ${selectedStepIndex + 1} of ${steps.length}`}
+                ? `配置文件第 ${selectedStepIndex + 1}/${steps.length} 步 · 策略第 ${(policyStepIndex ?? 0) + 1}/${CERTIFICATE_POLICY_STEPS.length} 步`
+                : `第 ${selectedStepIndex + 1} 步，共 ${steps.length} 步`}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -1462,7 +1457,7 @@ export const CreateProfileForm = ({
               isDisabled={isSubmitting || isPolicySubmitting}
               onClick={handleClose}
             >
-              Cancel
+              取消
             </Button>
             {/* eslint-disable-next-line no-nested-ternary */}
             {isPolicyWizardOpen ? (
@@ -1473,7 +1468,7 @@ export const CreateProfileForm = ({
                 isPending={isPolicySubmitting}
                 isDisabled={isPolicySubmitting}
               >
-                {isFinalPolicyStep ? "Create Policy" : "Continue"}
+                {isFinalPolicyStep ? "创建策略" : "继续"}
               </Button>
             ) : isFinalStep ? (
               <Button
@@ -1487,7 +1482,7 @@ export const CreateProfileForm = ({
               </Button>
             ) : (
               <Button key="continue-cta" type="submit" variant="project" isDisabled={isSubmitting}>
-                Continue
+                继续
               </Button>
             )}
           </div>
@@ -1527,8 +1522,8 @@ export const CreateProfileModal = ({ isOpen, onClose, ...props }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Profile Changes?"
-        description="Your unsaved profile configuration will be lost."
+        title="放弃配置文件更改？"
+        description="您未保存的配置文件设置将丢失。"
       />
     </>
   );

@@ -42,7 +42,7 @@ type TToolOption = { name: string; description: string | null; isUnlisted: boole
 
 const formatAddLabel = (inputValue: string) => (
   <>
-    Add <span className="font-mono">{inputValue}</span>
+    添加 <span className="font-mono">{inputValue}</span>
   </>
 );
 
@@ -188,10 +188,9 @@ export const McpToolsFields = ({
         render={({ field }) => (
           <Field orientation="horizontal" className="rounded-md border border-border p-4">
             <FieldContent>
-              <FieldTitle>All Tools</FieldTitle>
+              <FieldTitle>所有工具</FieldTitle>
               <FieldDescription>
-                Agents can call every tool the server offers, including ones it adds later. Turn
-                this off to pick the tools agents can call.
+                Agent 可调用服务器提供的所有工具（包括后续新增的工具）。关闭此开关以手动选择 Agent 可调用的工具。
               </FieldDescription>
             </FieldContent>
             <Toggle
@@ -213,7 +212,7 @@ export const McpToolsFields = ({
           render={({ fieldState }) => (
             <Field>
               <div className="flex items-center justify-between gap-2">
-                <FieldLabel htmlFor={`${baseId}-tools`}>Allowed Tools</FieldLabel>
+                <FieldLabel htmlFor={`${baseId}-tools`}>允许的工具</FieldLabel>
                 {isCredentialMemberProvided ? (
                   <McpToolsLoadButton
                     projectId={projectId}
@@ -257,7 +256,7 @@ export const McpToolsFields = ({
                     <span className="flex min-w-0 flex-col">
                       <span className="flex items-center gap-2">
                         <span className="truncate font-mono">{option.name}</span>
-                        {option.isUnlisted && <Badge variant="neutral">Custom</Badge>}
+                        {option.isUnlisted && <Badge variant="neutral">自定义</Badge>}
                       </span>
                       {option.description && (
                         <span className="truncate text-xs text-muted" title={option.description}>
@@ -267,9 +266,9 @@ export const McpToolsFields = ({
                     </span>
                   )}
                   placeholder={
-                    serverTools ? "Select tools..." : "Select tools, or type a tool's name..."
+                    serverTools ? "选择工具..." : "选择工具，或输入工具名称..."
                   }
-                  searchPlaceholder="Search or add a tool..."
+                  searchPlaceholder="搜索或添加工具..."
                   searchAriaLabel="Search tools"
                   clearAriaLabel="Clear all tools"
                   emptyMessage={(inputValue) =>
@@ -292,10 +291,9 @@ export const McpToolsFields = ({
                 {isAuthorizationExpired && (
                   <Alert variant="warning">
                     <TriangleAlertIcon />
-                    <AlertTitle>Authorize again to reload the tools</AlertTitle>
+                    <AlertTitle>重新授权以重新加载工具</AlertTitle>
                     <AlertDescription>
-                      The sign-in on the Credential step expired or didn&apos;t finish. Your
-                      selection is kept.
+                      “凭证”步骤中的登录已过期或未完成。您的选择已保留。
                       <Button
                         type="button"
                         variant="outline"
@@ -303,14 +301,14 @@ export const McpToolsFields = ({
                         className="mt-2"
                         onClick={onGoToCredential}
                       >
-                        Go to Credential Step
+                        前往凭据步骤
                       </Button>
                     </AlertDescription>
                   </Alert>
                 )}
 
                 {loadError && !isAuthorizationExpired && (
-                  <FieldError>{loadError} You can still add a tool by typing its name.</FieldError>
+                  <FieldError>{loadError} 您仍可通过输入工具名称来添加工具。</FieldError>
                 )}
                 <FieldError>{fieldState.error?.message}</FieldError>
               </FieldContent>

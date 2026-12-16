@@ -48,8 +48,8 @@ export const CertificateInstallationsSection = ({ certificateId }: Props) => {
     return (
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Installations</CardTitle>
-          <CardDescription>Locations where this certificate was discovered</CardDescription>
+          <CardTitle>安装</CardTitle>
+          <CardDescription>发现此证书的位置</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex h-40 w-full items-center justify-center">
@@ -69,16 +69,16 @@ export const CertificateInstallationsSection = ({ certificateId }: Props) => {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Installations</CardTitle>
-        <CardDescription>Locations where this certificate was discovered</CardDescription>
+        <CardTitle>安装</CardTitle>
+        <CardDescription>发现此证书的位置</CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Gateway</TableHead>
-              <TableHead>Last Seen</TableHead>
+              <TableHead>名称</TableHead>
+              <TableHead>网关</TableHead>
+              <TableHead>上次在线</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

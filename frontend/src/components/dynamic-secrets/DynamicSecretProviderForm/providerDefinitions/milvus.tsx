@@ -66,33 +66,33 @@ const connectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "http://localhost",
-    description: "The URL scheme defaults to HTTPS when a CA is provided and HTTP otherwise.",
+    description: "当提供 CA 时，URL 协议方案默认为 HTTPS，否则默认为 HTTP。",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", placeholder: "19530", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", placeholder: "19530", layout: "half" },
   {
     name: "inputs.username",
     type: "text",
-    label: "Username",
+    label: "用户名",
     placeholder: "root",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.database",
     type: "text",
-    label: "Default Database",
+    label: "默认数据库",
     placeholder: "default",
-    description: "Used as dbName for privileges that do not override it."
+    description: "用作未对其覆盖的权限的 dbName。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TMilvusFormValues>[];
 
@@ -100,17 +100,17 @@ const trailingFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
-    description: "Milvus usernames are limited to 32 characters; longer output is truncated."
+    description: "Milvus 用户名限制为 32 个字符；超出部分将被截断。"
   },
   {
     name: "inputs.ca",
     type: "textarea",
-    label: "CA Certificate",
+    label: "CA 证书",
     placeholder: "-----BEGIN CERTIFICATE----- ...",
     isOptional: true,
-    description: "PEM-encoded CA certificate used to verify the Milvus server.",
+    description: "用于验证 Milvus 服务器的 PEM 编码 CA 证书。",
     rows: 3
   }
 ] satisfies readonly TDynamicSecretProviderField<TMilvusFormValues>[];
@@ -119,15 +119,15 @@ const MilvusMetadataFields = () => {
   const { control } = useFormContext<TMilvusFormValues>();
   const fields = useFieldArray({ control, name: "metadata" });
   return (
-    <DynamicSecretProviderGroup id="milvus-metadata" presentation="panel" surface title="Metadata">
+    <DynamicSecretProviderGroup id="milvus-metadata" presentation="panel" surface title="元数据">
       {fields.fields.length === 0 ? (
         <Empty className="gap-2 border p-6 md:p-6">
           <EmptyHeader>
-            <EmptyTitle>No metadata entries</EmptyTitle>
+            <EmptyTitle>暂无元数据条目</EmptyTitle>
           </EmptyHeader>
           <EmptyContent>
             <Button type="button" size="sm" onClick={() => fields.append({ key: "", value: "" })}>
-              <PlusIcon /> Add Entry
+              <PlusIcon /> 添加条目
             </Button>
           </EmptyContent>
         </Empty>
@@ -140,7 +140,7 @@ const MilvusMetadataFields = () => {
                 name={`metadata.${index}.key`}
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={`milvus-metadata-${index}-key`}>Key</FieldLabel>
+                    <FieldLabel htmlFor={`milvus-metadata-${index}-key`}>密钥</FieldLabel>
                     <Input
                       {...field}
                       id={`milvus-metadata-${index}-key`}
@@ -156,7 +156,7 @@ const MilvusMetadataFields = () => {
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor={`milvus-metadata-${index}-value`}>
-                      Value <span className="font-normal text-muted">(optional)</span>
+                      值 <span className="font-normal text-muted">（可选）</span>
                     </FieldLabel>
                     <Input
                       {...field}
@@ -170,7 +170,7 @@ const MilvusMetadataFields = () => {
               <IconButton
                 type="button"
                 variant="outline"
-                aria-label={`Remove metadata entry ${index + 1}`}
+                aria-label={`移除元数据条目 ${index + 1}`}
                 onClick={() => fields.remove(index)}
               >
                 <Trash2Icon />
@@ -183,7 +183,7 @@ const MilvusMetadataFields = () => {
             className="self-start"
             onClick={() => fields.append({ key: "", value: "" })}
           >
-            <PlusIcon /> Add Entry
+            <PlusIcon /> 添加条目
           </Button>
         </div>
       )}
@@ -210,7 +210,7 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
               aria-describedby={isAllowed ? undefined : "milvus-gateway-description"}
               data-disabled={!isAllowed}
             >
-              <FieldLabel id="milvus-gateway-label">Gateway</FieldLabel>
+              <FieldLabel id="milvus-gateway-label">网关</FieldLabel>
               <GatewayPicker
                 isDisabled={!isAllowed}
                 value={{ gatewayId: gatewayId ?? null, gatewayPoolId: gatewayPoolId ?? null }}
@@ -221,7 +221,7 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
               />
               {!isAllowed && (
                 <FieldDescription id="milvus-gateway-description">
-                  You don&apos;t have permission to attach gateways to resources.
+                  你没有权限将网关附加到资源。
                 </FieldDescription>
               )}
             </Field>
@@ -234,8 +234,8 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
         id="milvus-privileges"
         presentation="panel"
         surface
-        title="Privileges"
-        description="Privileges granted to the ephemeral role assigned to the lease user."
+        title="特权"
+        description="授予分配给租约用户的临时角色的权限。"
       >
         <div className="flex flex-col gap-3">
           {privileges.fields.map(({ id }, index) => (
@@ -248,7 +248,7 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
                 name={`inputs.privileges.${index}.objectType`}
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={`milvus-privilege-${index}-type`}>Object Type</FieldLabel>
+                    <FieldLabel htmlFor={`milvus-privilege-${index}-type`}>对象类型</FieldLabel>
                     <Select
                       value={field.value}
                       onValueChange={(value) => {
@@ -286,7 +286,7 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
                       <FieldLabel htmlFor={`milvus-privilege-${index}-${key}`}>
                         {privilegeLabels[key]}
                         {key === "dbName" && (
-                          <span className="font-normal text-muted"> (optional)</span>
+                          <span className="font-normal text-muted"> （可选）</span>
                         )}
                       </FieldLabel>
                       <Input
@@ -308,7 +308,7 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
                 <IconButton
                   type="button"
                   variant="outline"
-                  aria-label={`Remove privilege ${index + 1}`}
+                  aria-label={`移除权限 ${index + 1}`}
                   onClick={() => privileges.remove(index)}
                 >
                   <Trash2Icon />
@@ -329,12 +329,12 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
               })
             }
           >
-            <PlusIcon /> Add Privilege
+            <PlusIcon /> 添加权限
           </Button>
         </div>
       </DynamicSecretProviderGroup>
 
-      <DynamicSecretProviderGroup id="milvus-advanced" presentation="collapse" title="Advanced">
+      <DynamicSecretProviderGroup id="milvus-advanced" presentation="collapse" title="高级">
         <DynamicSecretProviderFields fields={trailingFields} />
         <Controller
           control={control}
@@ -342,10 +342,10 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
           render={({ field, fieldState: { error } }) => (
             <Field orientation="horizontal" data-invalid={Boolean(error)}>
               <FieldContent>
-                <FieldTitle>SSL Reject Unauthorized</FieldTitle>
+                <FieldTitle>SSL 拒绝未授权</FieldTitle>
                 <FieldFeedback
                   id="milvus-ssl-reject-feedback"
-                  description="Verify the server certificate against the supplied certificate authorities."
+                  description="根据提供的证书颁发机构验证服务器证书。"
                   error={error?.message}
                 />
               </FieldContent>
@@ -354,7 +354,7 @@ const MilvusFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) => {
                 checked={field.value ?? true}
                 onBlur={field.onBlur}
                 onCheckedChange={field.onChange}
-                aria-label="SSL Reject Unauthorized"
+                aria-label="SSL 拒绝未授权"
               />
             </Field>
           )}

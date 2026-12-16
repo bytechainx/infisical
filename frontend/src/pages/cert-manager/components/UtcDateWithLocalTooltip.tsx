@@ -12,6 +12,6 @@ export const UtcDateWithLocalTooltip = ({ date }: { date: string }) => (
         {formatDateUTC(date)}
       </button>
     </TooltipTrigger>
-    <TooltipContent side="right">{`${format(new Date(date), "EEE, dd MMM yyyy HH:mm:ss")} (Local)`}</TooltipContent>
+    <TooltipContent side="right">{`${format(new Date(date), "EEE, dd MMM yyyy HH:mm:ss")}（本地）`}</TooltipContent>
   </Tooltip>
 );

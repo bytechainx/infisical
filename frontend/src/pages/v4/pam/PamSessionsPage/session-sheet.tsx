@@ -101,7 +101,7 @@ const SessionRecording = ({ session }: { session: TPamSession }) => {
   const loading = <Skeleton height={320} />;
   if (error)
     return (
-      <Alert tone="bad" title="Could not load the session recording">
+      <Alert tone="bad" title="无法加载会话录制">
         {typeof error === "string" ? error : undefined}
       </Alert>
     );
@@ -143,7 +143,7 @@ const LogEntry = ({ line, query }: { line: LogLine; query: string }) => {
       <code ref={measure} className={styles.text} data-expanded={expanded || undefined}>
         <Highlight text={line.text} query={query} />
       </code>
-      {destructive && <Badge tone="bad">Destructive</Badge>}
+      {destructive && <Badge tone="bad">破坏性</Badge>}
     </>
   );
   return (
@@ -214,7 +214,7 @@ const SessionLogs = ({ session }: { session: TPamSession }) => {
 
   if (error)
     return (
-      <Alert tone="bad" title="Could not load the session logs">
+      <Alert tone="bad" title="无法加载会话日志">
         {typeof error === "string" ? error : undefined}
       </Alert>
     );
@@ -223,13 +223,13 @@ const SessionLogs = ({ session }: { session: TPamSession }) => {
     <Stack gap={12}>
       <Input
         icon="search"
-        aria-label="Search logs"
-        placeholder="Search logs..."
+        aria-label="搜索日志"
+        placeholder="搜索日志..."
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
       <List
-        label="Session logs"
+        label="会话日志"
         loading={isPending && entries.length === 0}
         empty={
           term ? (
@@ -239,7 +239,7 @@ const SessionLogs = ({ session }: { session: TPamSession }) => {
               size="sm"
               media="bare"
               icon="file-text"
-              title="No logs recorded for this session"
+              title="此会话未记录任何日志"
             />
           )
         }
@@ -304,11 +304,11 @@ const SessionMain = ({ session, error }: { session?: TPamSession; error: unknown
       <Stack gap={12}>
         <Inline gap={8} align="center">
           <Heading level={3} size="subsection">
-            {isRdp ? "Session recording" : "Session logs"}
+            {isRdp ? "会话录制" : "会话日志"}
           </Heading>
           {session.status === PamSessionStatus.Active && (
             <Badge tone="accent" dot>
-              Live
+              实时
             </Badge>
           )}
         </Inline>
@@ -321,8 +321,8 @@ const SessionMain = ({ session, error }: { session?: TPamSession; error: unknown
       <EmptyState
         size="sm"
         icon="alert"
-        title="Could not load this session"
-        description={errorMessage(error) || "Please try again."}
+        title="无法加载此会话"
+        description={errorMessage(error) || "请重试。"}
       />
     );
   return (
@@ -358,7 +358,7 @@ export const SessionSheet = ({
         <SheetAside
           mainLabel={isRdp ? "Recording" : "Logs"}
           media={meta && <ProviderLogo icon={meta.icon} alt={meta.name} />}
-          title={session?.accountName ?? "Session"}
+          title={session?.accountName ?? "会话"}
           description={session?.actorName}
           badges={meta && <Badge tone="outline">{meta.name}</Badge>}
         >
@@ -370,7 +370,7 @@ export const SessionSheet = ({
         {session && canTerminate && (
           <SheetFooter>
             <Button variant="destructive" icon="x" onClick={() => onTerminate(session)}>
-              Terminate session
+              终止会话
             </Button>
           </SheetFooter>
         )}

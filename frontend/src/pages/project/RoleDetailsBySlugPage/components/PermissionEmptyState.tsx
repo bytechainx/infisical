@@ -17,8 +17,8 @@ export const PermissionEmptyState = () => {
   return (
     <Empty className="border py-8">
       <EmptyHeader>
-        <EmptyTitle>No policies applied</EmptyTitle>
-        <EmptyDescription>Add policies to configure permissions for this role.</EmptyDescription>
+        <EmptyTitle>未应用任何策略</EmptyTitle>
+        <EmptyDescription>添加策略以配置此角色的权限。</EmptyDescription>
       </EmptyHeader>
     </Empty>
   );

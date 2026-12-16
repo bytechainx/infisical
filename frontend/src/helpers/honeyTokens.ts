@@ -21,8 +21,8 @@ export const HONEY_TOKEN_CREDENTIAL_FIELDS: Record<
   { key: string; label: string }[]
 > = {
   [HoneyTokenType.AWS]: [
-    { key: "accessKeyId", label: "Access Key ID" },
-    { key: "secretAccessKey", label: "Secret Access Key" }
+    { key: "accessKeyId", label: "访问密钥 ID" },
+    { key: "secretAccessKey", label: "密钥访问密钥" }
   ]
 };
 

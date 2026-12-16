@@ -62,7 +62,7 @@ export const GroupMembershipIdentityRow = ({
                     }
                     isDisabled={!isAllowed}
                   >
-                    Remove Identity From Group
+                    从用户组中移除身份
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>

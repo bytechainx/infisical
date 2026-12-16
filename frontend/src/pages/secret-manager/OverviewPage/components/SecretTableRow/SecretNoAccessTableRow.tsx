@@ -27,7 +27,7 @@ export const SecretNoAccessTableRow = ({ environments = [], count }: Props) => {
                 <TooltipTrigger asChild>
                   <LockIcon className="text-secret/50" />
                 </TooltipTrigger>
-                <TooltipContent>You do not have permission to view this secret</TooltipContent>
+                <TooltipContent>您没有权限查看此密钥</TooltipContent>
               </Tooltip>
             </div>
           </TableCell>

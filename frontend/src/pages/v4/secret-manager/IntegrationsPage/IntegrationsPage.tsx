@@ -72,25 +72,25 @@ const IntegrationsPageContent = () => {
   }, [entryReady]);
 
   if (!entryChecked.current && !entryReady)
-    return <Loader size="page" label="Loading integrations" />;
+    return <Loader size="page" label="正在加载集成" />;
 
   const showNative = integrationCount > 0 || selectedTab === NATIVE_INTEGRATIONS_TAB;
   const tabs = [
-    { value: APP_CONNECTIONS_TAB, label: "App connections" },
-    { value: SECRET_SYNCS_TAB, label: "Secret syncs" },
-    { value: "framework-integrations", label: "Framework integrations" },
-    { value: "infrastructure-integrations", label: "Infrastructure integrations" },
+    { value: APP_CONNECTIONS_TAB, label: "应用连接" },
+    { value: SECRET_SYNCS_TAB, label: "密钥同步" },
+    { value: "framework-integrations", label: "框架集成" },
+    { value: "infrastructure-integrations", label: "基础设施集成" },
     ...(showNative
       ? [
           {
             value: NATIVE_INTEGRATIONS_TAB,
             label: (
               <Tooltip
-                content={`Retiring on ${NATIVE_INTEGRATION_DEPRECATION_DATE}. Migrate to secret syncs.`}
+                content={`将于 ${NATIVE_INTEGRATION_DEPRECATION_DATE} 停用。请迁移至密钥同步。`}
               >
                 <Inline gap={4} align="center" wrap={false}>
-                  Native integrations
-                  <Icon name="alert" size="var(--cipher-size-icon-small)" aria-label="Retiring" />
+                  原生集成
+                  <Icon name="alert" size="var(--cipher-size-icon-small)" aria-label="正在停用" />
                 </Inline>
               </Tooltip>
             )
@@ -106,11 +106,11 @@ const IntegrationsPageContent = () => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Integrations"
+          title="集成"
           badges={documentationFor(activeTab)}
           tabs={
             <Tabs
-              label="Integration sections"
+              label="集成分区"
               value={activeTab}
               onValueChange={(next) => select(next)}
               tabs={tabs.map((tab) => ({ ...tab, content: null }))}
@@ -145,7 +145,7 @@ const IntegrationsPageContent = () => {
 
 export const IntegrationsPage = () => (
   <>
-    <PageTitle title="Integrations" />
+    <PageTitle title="集成" />
     <IntegrationsPageContent />
   </>
 );

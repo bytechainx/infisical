@@ -34,7 +34,7 @@ const LinuxServerSyncOptionsSchema = z.object({
     .string()
     .trim()
     .refine((m) => !m || /^0?[0-7]{3}$/.test(m), {
-      message: "File mode must be a 3-digit octal value (e.g. 644)"
+      message: "文件权限模式必须为 3 位八进制值（例如 644）"
     })
     .transform((v) => v || undefined)
     .optional(),
@@ -42,7 +42,7 @@ const LinuxServerSyncOptionsSchema = z.object({
     .string()
     .trim()
     .refine((m) => !m || /^0?[0-7]{3}$/.test(m), {
-      message: "Private key file mode must be a 3-digit octal value (e.g. 600)"
+      message: "私钥文件权限模式必须为 3 位八进制数（例如 600）"
     })
     .transform((v) => v || undefined)
     .optional(),
@@ -51,7 +51,7 @@ const LinuxServerSyncOptionsSchema = z.object({
     .trim()
     .max(32)
     .refine((v) => !v || /^[a-z_][a-z0-9_-]*\$?$/i.test(v), {
-      message: "Owner must be a valid Linux user name"
+      message: "所有者必须是有效的 Linux 用户名"
     })
     .transform((v) => v || undefined)
     .optional(),
@@ -60,7 +60,7 @@ const LinuxServerSyncOptionsSchema = z.object({
     .trim()
     .max(32)
     .refine((v) => !v || /^[a-z_][a-z0-9_-]*\$?$/i.test(v), {
-      message: "Group must be a valid Linux group name"
+      message: "用户组必须是有效的 Linux 组名"
     })
     .transform((v) => v || undefined)
     .optional(),
@@ -69,7 +69,7 @@ const LinuxServerSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         const compiled = compileNameSchema(val);
@@ -77,7 +77,7 @@ const LinuxServerSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must resolve to a single file name of 1-200 characters using only letters, digits, dots (.), dashes (-), and underscores (_). Available placeholders: {{certificateId}}, {{shortCertificateId}}, {{profileId}}, {{applicationId}}, {{applicationName}}, {{commonName}}. A schema with no placeholder can be linked to only one certificate."
+          "证书名称模式解析后必须为 1-200 个字符的单个文件名，且仅可使用字母、数字、点号 (.)、短横线 (-) 和下划线 (_)。可用占位符：{{certificateId}}、{{shortCertificateId}}、{{profileId}}、{{applicationId}}、{{applicationName}}、{{commonName}}。不包含占位符的模式只能关联一张证书。"
       }
     )
 });
@@ -85,11 +85,11 @@ const LinuxServerSyncOptionsSchema = z.object({
 const DestinationPathSchema = z
   .string()
   .trim()
-  .min(1, "Destination path is required")
-  .max(4096, "Destination path is too long")
-  .refine((p) => p.startsWith("/"), { message: "Destination path must be absolute (start with /)" })
+  .min(1, "必须填写目标路径")
+  .max(4096, "目标路径过长")
+  .refine((p) => p.startsWith("/"), { message: "目标路径必须为绝对路径（以 / 开头）" })
   .refine((p) => !/(^|\/)\.\.(\/|$)/.test(p), {
-    message: "Destination path must not contain '..'"
+    message: "目标路径不能包含 '..'"
   });
 
 export const LinuxServerPkiSyncDestinationSchema = BasePkiSyncSchema(
@@ -108,7 +108,7 @@ export const LinuxServerPkiSyncDestinationSchema = BasePkiSyncSchema(
         .optional()
         .refine((value) => !value || HOST_KEY_LINE.test(value), {
           message:
-            "Paste the output of 'ssh-keyscan <host>', for example: ssh-rsa AAAAB3NzaC1yc2E..."
+            "粘贴 'ssh-keyscan <host>' 的输出，例如：ssh-rsa AAAAB3NzaC1yc2E..."
         })
     }),
     credentials: z
@@ -125,8 +125,8 @@ export const UpdateLinuxServerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.LinuxServer),
       connection: PkiSyncConnectionSchema
     })

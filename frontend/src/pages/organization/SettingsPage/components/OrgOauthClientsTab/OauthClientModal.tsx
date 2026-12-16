@@ -70,11 +70,11 @@ const MIN_ACCESS_TOKEN_TTL_SECONDS = 60;
 const MAX_ACCESS_TOKEN_TTL_SECONDS = 90 * 24 * 60 * 60;
 
 const TTL_UNITS = [
-  { value: "s", label: "Seconds", seconds: 1 },
-  { value: "m", label: "Minutes", seconds: 60 },
-  { value: "h", label: "Hours", seconds: 60 * 60 },
-  { value: "d", label: "Days", seconds: 24 * 60 * 60 },
-  { value: "w", label: "Weeks", seconds: 7 * 24 * 60 * 60 }
+  { value: "s", label: "秒", seconds: 1 },
+  { value: "m", label: "分钟", seconds: 60 },
+  { value: "h", label: "小时", seconds: 60 * 60 },
+  { value: "d", label: "天", seconds: 24 * 60 * 60 },
+  { value: "w", label: "周", seconds: 7 * 24 * 60 * 60 }
 ] as const;
 
 type TTtlUnit = (typeof TTL_UNITS)[number]["value"];
@@ -99,15 +99,15 @@ enum OauthClientFlow {
 
 const oauthClientFormSchema = z
   .object({
-    name: z.string().trim().min(1, "Name is required").max(64),
+    name: z.string().trim().min(1, "名称为必填项").max(64),
     description: z.string().trim().max(256).optional(),
     flow: z.nativeEnum(OauthClientFlow),
     redirectUris: z.string().trim(),
     requirePkce: z.boolean(),
     accessTokenTtlValue: z
-      .number({ invalid_type_error: "A lifetime value is required" })
+      .number({ invalid_type_error: "生命周期值为必填项" })
       .int()
-      .min(1, "Value must be at least 1"),
+      .min(1, "值不能小于 1"),
     accessTokenTtlUnit: z.enum(TTL_UNIT_VALUES, {
       invalid_type_error: "Please select a valid time unit"
     }),
@@ -159,17 +159,17 @@ type TOauthClientForm = z.infer<typeof oauthClientFormSchema>;
 const FLOW_OPTIONS = [
   {
     value: OauthClientFlow.AuthorizationCode,
-    title: "Authorization code",
+    title: "授权码",
     rfc: "RFC 6749",
     description:
-      "The user signs in and approves the application in their browser. The token is limited to the scopes they consent to."
+      "用户在浏览器中登录并批准该应用。令牌的权限仅限于其同意的范围。"
   },
   {
     value: OauthClientFlow.TokenExchange,
-    title: "Token exchange",
+    title: "令牌交换",
     rfc: "RFC 8693",
     description:
-      "The application presents a user's token from your identity provider and receives that user's Infisical token. No browser and no consent screen, and the token carries that user's full permissions."
+      "该应用提交来自您身份提供商的用户令牌，并获取该用户的 Infisical 令牌。无需浏览器或授权确认页面，且该令牌拥有该用户的全部权限。"
   }
 ] as const;
 
@@ -257,7 +257,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
           tokenExchangeAudience: isTokenExchange ? form.tokenExchangeAudience : null
         });
         createNotification({
-          text: "Successfully updated OAuth application",
+          text: "OAuth 应用更新成功",
           type: "success"
         });
       } else {
@@ -267,7 +267,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
           tokenExchangeAudience: isTokenExchange ? form.tokenExchangeAudience : undefined
         });
         createNotification({
-          text: "Successfully created OAuth application",
+          text: "OAuth 应用创建成功",
           type: "success"
         });
         onCreated?.(client, clientSecret);
@@ -292,11 +292,10 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex h-full min-h-0 flex-col">
           <SheetHeader>
             <SheetTitle>
-              {isEditing ? "Edit OAuth application" : "Add OAuth application"}
+              {isEditing ? "编辑 OAuth 应用" : "添加 OAuth 应用"}
             </SheetTitle>
             <SheetDescription>
-              External platforms use this application to request delegated access to Infisical on a
-              user&apos;s behalf via OAuth 2.0, limited to that user&apos;s permissions.
+              外部平台使用此应用通过 OAuth 2.0 代表用户请求对 Infisical 的委派访问权限，且受限于该用户的权限范围。
             </SheetDescription>
           </SheetHeader>
           <div className="min-h-0 thin-scrollbar flex-1 overflow-y-auto p-4">
@@ -306,10 +305,10 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                 name="name"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="oauth-client-name">Name</FieldLabel>
+                    <FieldLabel htmlFor="oauth-client-name">名称</FieldLabel>
                     <Input
                       id="oauth-client-name"
-                      placeholder="e.g. Coder"
+                      placeholder="例如 Coder"
                       isError={Boolean(error)}
                       {...field}
                       autoComplete="off"
@@ -325,11 +324,11 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                 render={({ field, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor="oauth-client-description">
-                      Description (optional)
+                      描述（可选）
                     </FieldLabel>
                     <Input
                       id="oauth-client-description"
-                      placeholder="What this application is used for"
+                      placeholder="此应用的用途"
                       isError={Boolean(error)}
                       {...field}
                     />
@@ -345,7 +344,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                     render={({ field, fieldState: { error } }) => (
                       <Field className="flex-1">
                         <FieldLabel htmlFor="oauth-client-access-token-ttl-value">
-                          Access token lifetime
+                          访问令牌有效期
                         </FieldLabel>
                         <Input
                           {...field}
@@ -367,7 +366,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                     render={({ field, fieldState: { error } }) => (
                       <Field className="flex-1">
                         <FieldLabel htmlFor="oauth-client-access-token-ttl-unit">
-                          Time unit
+                          时间单位
                         </FieldLabel>
                         <Select value={field.value} onValueChange={field.onChange}>
                           <SelectTrigger
@@ -375,7 +374,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                             className="w-full"
                             isError={Boolean(error)}
                           >
-                            <SelectValue placeholder="Select time unit" />
+                            <SelectValue placeholder="选择时间单位" />
                           </SelectTrigger>
                           <SelectContent position="popper">
                             {TTL_UNITS.map(({ value, label }) => (
@@ -391,8 +390,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                   />
                 </div>
                 <FieldDescription>
-                  How long tokens issued to this application stay valid. Your organization&apos;s
-                  session length still applies, so the shorter of the two wins.
+                  颁发给此应用的令牌保持有效的时长。您所在组织的会话时长仍然适用，取两者中较短的时间。
                 </FieldDescription>
               </Field>
               <Controller
@@ -400,8 +398,8 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                 name="flow"
                 render={({ field: { value, onChange } }) => (
                   <Field>
-                    <FieldLabel>Flow</FieldLabel>
-                    <RadioGroup value={value} onValueChange={onChange} aria-label="Flow">
+                    <FieldLabel>流程</FieldLabel>
+                    <RadioGroup value={value} onValueChange={onChange} aria-label="流程">
                       {FLOW_OPTIONS.map((option) => (
                         <FieldLabel
                           key={option.value}
@@ -433,28 +431,27 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                   <AlertDescription className="text-xs">
                     {hasActiveOidcSso ? (
                       <p>
-                        User tokens are verified against the OIDC SSO issuer configured under{" "}
+                        用户令牌将根据以下位置配置的 OIDC SSO 颁发者进行验证{" "}
                         <Link
                           to="/organizations/$orgId/sso"
                           params={{ orgId: currentOrg?.id ?? "" }}
                           className="underline underline-offset-2 hover:text-foreground"
                         >
-                          Settings &gt; SSO & Provisioning
+                          设置 &amp;gt; SSO 与配置
                         </Link>
-                        . Disabling OIDC SSO stops token exchange working.
+                        。禁用 OIDC SSO 将导致令牌交换停止工作。
                       </p>
                     ) : (
                       <p>
-                        Token exchange verifies user tokens against your organization&apos;s OIDC
-                        SSO issuer. Set one up under{" "}
+                        令牌交换会依据您组织的 OIDC SSO 颁发者验证用户令牌。请前往以下位置进行设置：{" "}
                         <Link
                           to="/organizations/$orgId/sso"
                           params={{ orgId: currentOrg?.id ?? "" }}
                           className="underline underline-offset-2 hover:text-foreground"
                         >
-                          Settings &gt; SSO & Provisioning
+                          设置 &amp;gt; SSO 与配置
                         </Link>{" "}
-                        first.
+                        首先。
                       </p>
                     )}
                   </AlertDescription>
@@ -467,7 +464,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                     name="redirectUris"
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel htmlFor="oauth-client-redirect-uris">Redirect URIs</FieldLabel>
+                        <FieldLabel htmlFor="oauth-client-redirect-uris">重定向 URI</FieldLabel>
                         <TextArea
                           id="oauth-client-redirect-uris"
                           placeholder="https://coder.example.com/external-auth/infisical/callback"
@@ -475,8 +472,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                           {...field}
                         />
                         <FieldDescription>
-                          One URI per line. The authorization flow only redirects to these exact
-                          URIs.
+                          每行一个 URI。授权流程仅会重定向至这些精确匹配的 URI。
                         </FieldDescription>
                         <FieldError>{error?.message}</FieldError>
                       </Field>
@@ -488,9 +484,9 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                     render={({ field: { value, onChange } }) => (
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <FieldTitle>Require PKCE (S256)</FieldTitle>
+                          <FieldTitle>要求 PKCE (S256)</FieldTitle>
                           <FieldDescription>
-                            Reject authorization requests that do not include a PKCE code challenge.
+                            拒绝不包含 PKCE 代码质询的授权请求。
                           </FieldDescription>
                         </FieldContent>
                         <Toggle
@@ -512,17 +508,16 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                     render={({ field, fieldState: { error } }) => (
                       <Field>
                         <FieldLabel htmlFor="oauth-client-token-exchange-audience">
-                          Audience
+                          受众
                         </FieldLabel>
                         <Input
                           id="oauth-client-token-exchange-audience"
-                          placeholder="e.g. api://internal-mcp"
+                          placeholder="例如 api://internal-mcp"
                           isError={Boolean(error)}
                           {...field}
                         />
                         <FieldDescription>
-                          The audience your identity provider puts in tokens it issues for this
-                          application.
+                          您的身份提供商在为此应用签发的令牌中设置的受众 (Audience)。
                         </FieldDescription>
                         <FieldError>{error?.message}</FieldError>
                       </Field>
@@ -534,10 +529,9 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
                     render={({ field: { value, onChange } }) => (
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <FieldTitle>Identity provider enforces MFA</FieldTitle>
+                          <FieldTitle>身份提供商强制启用 MFA</FieldTitle>
                           <FieldDescription>
-                            Token exchange has no Infisical MFA challenge to run. Turn this on to
-                            declare that your identity provider already enforces MFA.
+                            令牌交换没有可运行的 Infisical MFA 验证质询。开启此项以声明您的身份提供商已强制执行 MFA。
                           </FieldDescription>
                         </FieldContent>
                         <Toggle
@@ -555,7 +549,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
           </div>
           <SheetFooter className="justify-end border-t">
             <Button variant="ghost" type="button" onClick={() => handlePopUpClose("clientForm")}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="org"
@@ -563,7 +557,7 @@ export const OauthClientModal = ({ popUp, handlePopUpClose, onCreated }: Props) 
               isPending={isCreating || isUpdating}
               isDisabled={isCreating || isUpdating || isMissingOidcSso}
             >
-              {isEditing ? "Save Changes" : "Create Application"}
+              {isEditing ? "保存更改" : "创建应用"}
             </Button>
           </SheetFooter>
         </form>

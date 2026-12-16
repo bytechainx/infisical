@@ -38,7 +38,7 @@ export const ConfirmAction = ({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant={tone === "danger" ? "destructive" : "primary"}
             loading={pending}

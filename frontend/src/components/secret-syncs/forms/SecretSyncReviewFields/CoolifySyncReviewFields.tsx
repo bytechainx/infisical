@@ -18,7 +18,7 @@ export const CoolifySyncReviewFields = () => {
       </Detail>
       {resourceType === CoolifyResourceType.Application && (
         <Detail>
-          <DetailLabel>Scope</DetailLabel>
+          <DetailLabel>范围</DetailLabel>
           <DetailValue>{COOLIFY_SYNC_SCOPE_LABELS[scope]}</DetailValue>
         </Detail>
       )}

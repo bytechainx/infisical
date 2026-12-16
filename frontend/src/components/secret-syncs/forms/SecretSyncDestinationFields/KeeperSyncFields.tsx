@@ -48,14 +48,13 @@ export const KeeperSyncFields = () => {
               id="secret-sync-keeper-folder-uid-label"
               htmlFor="secret-sync-keeper-folder-uid"
             >
-              Shared Folder
+              共享文件夹
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Secrets are synced as login records in this shared folder. The record title holds
-                  the secret key and the password field holds the secret value.
+                  密钥将作为登录记录同步到此共享文件夹中。记录标题保存密钥，密码字段保存密钥值。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -73,7 +72,7 @@ export const KeeperSyncFields = () => {
                   setValue("destinationConfig.folderName", option?.name ?? "");
                 }}
                 options={sharedFolders}
-                placeholder="Select a shared folder..."
+                placeholder="选择共享文件夹..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.uid}
                 getOptionKeywords={(option) => [option.uid]}

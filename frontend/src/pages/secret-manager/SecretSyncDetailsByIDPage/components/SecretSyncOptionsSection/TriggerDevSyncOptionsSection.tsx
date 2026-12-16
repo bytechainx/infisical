@@ -12,10 +12,10 @@ export const TriggerDevSyncOptionsSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Mark Variables As Secret</DetailLabel>
+      <DetailLabel>将变量标记为密钥</DetailLabel>
       <DetailValue>
         <Badge variant={markAsSecret ? "success" : "danger"}>
-          {markAsSecret ? "Enabled" : "Disabled"}
+          {markAsSecret ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>

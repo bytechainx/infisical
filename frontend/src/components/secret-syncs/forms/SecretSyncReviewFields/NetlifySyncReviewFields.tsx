@@ -17,11 +17,11 @@ export const NetlifySyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Account</DetailLabel>
+        <DetailLabel>账户</DetailLabel>
         <DetailValue>{accountName || accountId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Site</DetailLabel>
+        <DetailLabel>站点</DetailLabel>
         {site ? (
           <DetailValue>{site}</DetailValue>
         ) : (
@@ -29,7 +29,7 @@ export const NetlifySyncReviewFields = () => {
         )}
       </Detail>
       <Detail>
-        <DetailLabel>Context</DetailLabel>
+        <DetailLabel>上下文</DetailLabel>
         {context ? (
           <DetailValue>{context}</DetailValue>
         ) : (

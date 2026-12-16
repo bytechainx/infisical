@@ -145,7 +145,7 @@ export const UpdateExternalKmsSchema = z.object({
     .trim()
     .min(1)
     .refine((v) => slugify(v) === v, {
-      message: "Alias must be a valid slug"
+      message: "别名必须是有效的 slug"
     })
     .optional(),
   description: z.string().trim().optional(),
@@ -162,14 +162,14 @@ const GcpCredentialFileSchema =
     ? z.any()
     : z
         .instanceof(FileList)
-        .refine((files) => files?.length === 1, "Credential file is required.")
+        .refine((files) => files?.length === 1, "必须提供凭据文件。")
         .refine(
           (files) => files?.[0]?.size <= GCP_CREDENTIAL_MAX_FILE_SIZE,
-          "Max file size is 8KB."
+          "文件大小上限为 8 KB。"
         )
         .refine(
           (files) => GCP_CREDENTIAL_ACCEPTED_FILE_TYPES.includes(files?.[0]?.type),
-          "Only .json files are accepted."
+          "仅接受 .json 文件。"
         );
 
 const AddExternalKmsGcpFormSchemaStandardInputs = z.object({

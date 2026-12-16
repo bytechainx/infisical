@@ -123,7 +123,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
     onClose();
 
     createNotification({
-      text: `Successfully added group to ${productLabel.toLowerCase()}`,
+      text: `已成功将用户组添加到 ${productLabel.toLowerCase()}`,
       type: "success"
     });
   };
@@ -134,21 +134,21 @@ const Content = ({ onClose }: { onClose: () => void }) => {
 
   if (isDataPending) {
     return (
-      <div className="flex flex-col gap-4" role="status" aria-label="Loading groups and roles">
+      <div className="flex flex-col gap-4" role="status" aria-label="正在加载用户组和角色">
         <Field>
-          <FieldLabel>Group</FieldLabel>
+          <FieldLabel>组</FieldLabel>
           <Skeleton className="h-9 w-full" />
         </Field>
         <Field>
-          <FieldLabel>Role</FieldLabel>
+          <FieldLabel>角色</FieldLabel>
           <Skeleton className="h-9 w-full" />
         </Field>
         <DialogFooter>
           <Button variant="ghost" type="button" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button variant={scopeVariant} type="button" isPending isDisabled>
-            Add
+            添加
           </Button>
         </DialogFooter>
       </div>
@@ -160,14 +160,14 @@ const Content = ({ onClose }: { onClose: () => void }) => {
       <div className="flex flex-col gap-4">
         <Alert variant="danger">
           <CircleAlertIcon />
-          <AlertTitle>Unable to load groups and roles</AlertTitle>
+          <AlertTitle>无法加载用户组和角色</AlertTitle>
           <AlertDescription>
-            We couldn&apos;t load the information needed to add a group. Try again.
+            无法加载添加用户组所需的信息。请重试。
           </AlertDescription>
         </Alert>
         <DialogFooter>
           <Button variant="ghost" type="button" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="outline"
@@ -178,7 +178,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
               await Promise.all([refetchGroups(), refetchGroupMemberships(), refetchRoles()]);
             }}
           >
-            Try again
+            重试
           </Button>
         </DialogFooter>
       </div>
@@ -205,13 +205,13 @@ const Content = ({ onClose }: { onClose: () => void }) => {
         name="group"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="group">Group</FieldLabel>
+            <FieldLabel htmlFor="group">组</FieldLabel>
             <Combobox
               id="group"
               value={value}
               isClearable={false}
               onValueChange={onChange}
-              placeholder="Select group..."
+              placeholder="选择用户组..."
               searchAriaLabel="Search groups"
               autoFocus
               isError={Boolean(error)}
@@ -223,7 +223,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
               emptyMessage={noOptionsMessage}
             />
             <FieldDescription>
-              {isGroupListTruncated ? "Search by name to find groups that are not listed." : null}
+              {isGroupListTruncated ? "按名称搜索未列出的用户组。" : null}
             </FieldDescription>
             <FieldError>{error?.message}</FieldError>
           </Field>
@@ -234,14 +234,14 @@ const Content = ({ onClose }: { onClose: () => void }) => {
         name="role"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="role">Role</FieldLabel>
+            <FieldLabel htmlFor="role">角色</FieldLabel>
             <Combobox
               id="role"
               value={value}
               isClearable={false}
               onValueChange={onChange}
               options={roles ?? []}
-              placeholder="Select role..."
+              placeholder="选择角色..."
               searchAriaLabel="Search roles"
               isError={Boolean(error)}
               getOptionValue={(option) => option.slug}
@@ -255,7 +255,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
       />
       <DialogFooter>
         <Button variant="ghost" type="button" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           variant={scopeVariant}
@@ -263,7 +263,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          Add
+          添加
         </Button>
       </DialogFooter>
     </form>
@@ -271,8 +271,8 @@ const Content = ({ onClose }: { onClose: () => void }) => {
     <div className="flex flex-col gap-4">
       <p className="text-sm">
         {totalOrgGroups === 0
-          ? `Your organization has no groups yet. Create one at the organization level to add it to ${hidesProjects(currentProject?.type) ? productLabel : "this project"}.`
-          : "Every group in your organization is already added. To add another group, create one at the organization level first."}
+          ? `您的组织尚无用户组。请先在组织级别创建一个用户组，然后再将其添加到 ${hidesProjects(currentProject?.type) ? productLabel : "this project"}。`
+          : "您组织中的所有用户组均已添加。要添加其他用户组，请先在组织级别创建一个。"}
       </p>
       <DialogFooter>
         <Button asChild variant="outline">
@@ -281,7 +281,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
             params={{ orgId }}
             search={{ selectedTab: "groups" }}
           >
-            Go to organization groups <ArrowRightIcon />
+            前往组织用户组 <ArrowRightIcon />
           </Link>
         </Button>
       </DialogFooter>
@@ -300,9 +300,9 @@ export const GroupModal = ({ popUp, handlePopUpToggle }: Props) => {
     >
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{`Add Group to ${productLabel}`}</DialogTitle>
+          <DialogTitle>{`将用户组添加到 ${productLabel}`}</DialogTitle>
           <DialogDescription>
-            Select an organization group and assign its {productLabel.toLowerCase()} role.
+            选择一个组织用户组并分配其 {productLabel.toLowerCase()} 角色。
           </DialogDescription>
         </DialogHeader>
         <Content onClose={() => handlePopUpToggle("group", false)} />

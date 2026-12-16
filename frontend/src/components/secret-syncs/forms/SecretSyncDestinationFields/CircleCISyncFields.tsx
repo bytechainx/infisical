@@ -54,7 +54,7 @@ export const CircleCISyncFields = () => {
               id="secret-sync-circle-ci-org-name-label"
               htmlFor="secret-sync-circle-ci-org-name"
             >
-              Organization
+              组织
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -72,7 +72,7 @@ export const CircleCISyncFields = () => {
                   setValue("destinationConfig.projectName", "");
                 }}
                 options={organizations}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal
@@ -92,7 +92,7 @@ export const CircleCISyncFields = () => {
               id="secret-sync-circle-ci-project-id-label"
               htmlFor="secret-sync-circle-ci-project-id"
             >
-              Project
+              项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -112,7 +112,7 @@ export const CircleCISyncFields = () => {
                   setValue("destinationConfig.projectName", selectedProject?.name ?? "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

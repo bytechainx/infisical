@@ -81,7 +81,7 @@ const VisualizeAccess = ({
   return (
     <>
       <Button type="button" variant="outline" icon="apps" onClick={() => setOpen(true)}>
-        Visualize access
+        可视化访问权限
       </Button>
       {open && (
         <AccessTreeSheet
@@ -144,18 +144,18 @@ const RuleSheet = ({
     <Sheet open onOpenChange={(open) => !open && onClose()}>
       <SheetContent size="lg">
         <SheetHeader>
-          <SheetTitle>{isNew ? "Add rule" : "Edit rule"}</SheetTitle>
+          <SheetTitle>{isNew ? "添加规则" : "编辑规则"}</SheetTitle>
           <SheetDescription>
-            Allow or forbid actions on one policy, optionally only where conditions match.
+            在一条策略中允许或禁止操作，也可选择仅在满足条件时生效。
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
           <Stack gap={16}>
-            <Field label="Policy" error={policyError} description={config?.description}>
+            <Field label="策略" error={policyError} description={config?.description}>
               <Combobox
-                label="Policy"
-                placeholder="Select a policy..."
-                emptyText="No policies found."
+                label="策略"
+                placeholder="选择策略..."
+                emptyText="未找到策略。"
                 disabled={!editable}
                 invalid={Boolean(policyError)}
                 options={[...subjects]
@@ -185,18 +185,18 @@ const RuleSheet = ({
                 }}
               />
             </Field>
-            <Field label="Effect">
+            <Field label="效果">
               <Gate
                 allowed={conditional}
                 reason="This policy does not support Forbid rules or conditions"
               >
                 <Select
-                  label="Effect"
+                  label="效果"
                   value={String(rule.inverted)}
                   disabled={!editable || !conditional}
                   options={[
-                    { value: "false", label: "Allow" },
-                    { value: "true", label: "Forbid" }
+                    { value: "false", label: "允许" },
+                    { value: "true", label: "禁止" }
                   ]}
                   onChange={(value) => setRule({ ...rule, inverted: value === "true" })}
                 />
@@ -204,13 +204,13 @@ const RuleSheet = ({
             </Field>
             {config && (
               <>
-                <Field label="Actions" error={errors?.actions} wide>
+                <Field label="操作" error={errors?.actions} wide>
                   <Combobox
                     multiple
                     clearable
-                    label="Actions"
-                    placeholder="Select actions..."
-                    emptyText="No permission actions found."
+                    label="操作"
+                    placeholder="选择操作..."
+                    emptyText="未找到权限操作。"
                     disabled={!editable}
                     invalid={Boolean(errors?.actions)}
                     options={visibleActions(scope, config, rule).map((action) => ({
@@ -236,7 +236,7 @@ const RuleSheet = ({
                   />
                 ) : (
                   <Muted>
-                    {`This policy applies everywhere in the ${scope === "project" ? "project" : "organization"}; it has no conditions.`}
+                    {`此策略适用于 ${scope === "project" ? "project" : "organization"} 中的所有位置，没有任何条件限制。`}
                   </Muted>
                 )}
               </>
@@ -252,14 +252,14 @@ const RuleSheet = ({
             />
             <Inline gap={8}>
               <Button variant="ghost" onClick={onClose}>
-                Cancel
+                取消
               </Button>
               <Button
                 variant="primary"
                 disabledReason={editable ? undefined : reason}
                 onClick={save}
               >
-                {isNew ? "Add rule" : "Save rule"}
+                {isNew ? "添加规则" : "保存规则"}
               </Button>
             </Inline>
           </Inline>
@@ -322,14 +322,14 @@ export const RuleTable = (props: RuleTableProps) => {
   const columns: DataTableColumn<Row>[] = [
     {
       id: "effect",
-      header: "Effect",
+      header: "效果",
       width: 96,
       render: (row) =>
-        row.rule.inverted ? <Badge tone="bad">Forbid</Badge> : <Badge tone="soft">Allow</Badge>
+        row.rule.inverted ? <Badge tone="bad">禁止</Badge> : <Badge tone="soft">允许</Badge>
     },
     {
       id: "policy",
-      header: "Policy",
+      header: "策略",
       grow: true,
       text: (row) => row.config.title,
       render: (row) => (
@@ -347,13 +347,13 @@ export const RuleTable = (props: RuleTableProps) => {
               </Meta>
             </Tooltip>
           )}
-          {errors?.[row.config.subject]?.[row.index] && <Badge tone="bad">Needs attention</Badge>}
+          {errors?.[row.config.subject]?.[row.index] && <Badge tone="bad">需要注意</Badge>}
         </Inline>
       )
     },
     {
       id: "actions-text",
-      header: "Actions",
+      header: "操作",
       grow: true,
       render: (row) =>
         row.rule.actions.length ? (
@@ -361,12 +361,12 @@ export const RuleTable = (props: RuleTableProps) => {
             {actionsText(scope, row.config.subject, row.rule.actions)}
           </span>
         ) : (
-          <Muted>No actions</Muted>
+          <Muted>无操作</Muted>
         )
     },
     {
       id: "where",
-      header: "Where",
+      header: "位置",
       grow: true,
       render: (row) =>
         row.rule.conditions.length ? (
@@ -374,7 +374,7 @@ export const RuleTable = (props: RuleTableProps) => {
             {conditionsText(row.config.subject, row.rule.conditions)}
           </span>
         ) : (
-          <Muted>Everywhere</Muted>
+          <Muted>全部位置</Muted>
         )
     }
   ];
@@ -382,7 +382,7 @@ export const RuleTable = (props: RuleTableProps) => {
   const rowActions: DataTableRowActions<Row> = {
     inline: [
       {
-        label: editable ? "Edit rule" : "View rule",
+        label: editable ? "编辑规则" : "查看规则",
         icon: "settings",
         onSelect: edit
       }
@@ -402,7 +402,7 @@ export const RuleTable = (props: RuleTableProps) => {
           }
         >
           <Icon name="copy" />
-          Duplicate rule
+          复制规则
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -411,7 +411,7 @@ export const RuleTable = (props: RuleTableProps) => {
           onSelect={() => removeRows([row.key])}
         >
           <Icon name="trash" />
-          Delete rule
+          删除规则
         </DropdownMenuItem>
       </>
     )
@@ -426,16 +426,16 @@ export const RuleTable = (props: RuleTableProps) => {
     <>
       <Card
         variant="framed"
-        title="Policies"
+        title="策略"
         flush
         action={
           <Inline gap={8}>
             <ListToolbar
               search={search}
               onSearch={setSearch}
-              placeholder="Search rules"
+              placeholder="搜索规则"
               filter={{
-                label: "Filter by policy",
+                label: "按策略筛选",
                 options: subjects
                   .filter((config) => draft[config.subject]?.length)
                   .map((config) => ({ value: config.subject, label: config.title })),
@@ -459,7 +459,7 @@ export const RuleTable = (props: RuleTableProps) => {
                 })
               }
             >
-              Add rule
+              添加规则
             </Button>
           </Inline>
         }
@@ -467,12 +467,12 @@ export const RuleTable = (props: RuleTableProps) => {
           all.length > 0 ? (
             <span
               className={styles.legend}
-            >{`${ruleCount}. Rules on the same policy combine, and a Forbid wins over an Allow.`}</span>
+            >{`${ruleCount}。同一策略上的规则会合并生效，且“拒绝 (Forbid)”优先于“允许 (Allow)”。`}</span>
           ) : undefined
         }
       >
         <DataTable
-          label="Role rules"
+          label="角色规则"
           rows={rows}
           columns={columns}
           rowActions={rowActions}
@@ -483,7 +483,7 @@ export const RuleTable = (props: RuleTableProps) => {
           onSelectionChange={setSelected}
           actionBar={
             <FloatingActionBar
-              label="Selected rule actions"
+              label="所选规则操作"
               count={selected.length}
               total={rows.length}
               onSelectAll={() => setSelected(rows.map((row) => row.key))}
@@ -491,7 +491,7 @@ export const RuleTable = (props: RuleTableProps) => {
               noun={selected.length === 1 ? "rule" : "rules"}
               actions={[
                 {
-                  label: "Delete",
+                  label: "删除",
                   icon: "trash",
                   danger: true,
                   disabled: !editable,
@@ -511,7 +511,7 @@ export const RuleTable = (props: RuleTableProps) => {
                 }}
               />
             ) : (
-              <EmptyState size="sm" icon="lock" title="No rules yet" />
+              <EmptyState size="sm" icon="lock" title="暂无规则" />
             )
           }
         />

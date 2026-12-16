@@ -66,13 +66,13 @@ const schema = z
     pollInterval: z
       .string()
       .or(z.number())
-      .refine((value) => String(value).trim() !== "", "Poll interval is required")
+      .refine((value) => String(value).trim() !== "", "必须填写轮询间隔")
       .pipe(
         z.coerce
-          .number({ invalid_type_error: "Poll interval is required" })
-          .int("Poll interval must be a whole number of seconds")
-          .min(10, "Poll interval must be at least 10 seconds")
-          .max(300, "Poll interval must be at most 300 seconds")
+          .number({ invalid_type_error: "必须填写轮询间隔" })
+          .int("轮询间隔必须为整数秒")
+          .min(10, "轮询间隔不能少于 10 秒")
+          .max(300, "轮询间隔不能超过 300 秒")
       )
   })
   .superRefine((data, ctx) => {
@@ -118,7 +118,7 @@ const AdvancedOptions = ({
       onValueChange={setOpenItem}
     >
       <AccordionItem value={ADVANCED_ITEM}>
-        <AccordionTrigger>Advanced Options</AccordionTrigger>
+        <AccordionTrigger>高级选项</AccordionTrigger>
         <AccordionContent>
           <div className="flex flex-col gap-4">{children}</div>
         </AccordionContent>
@@ -196,7 +196,7 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
           pollInterval: data.pollInterval,
           ...(isUrlChanged && { publicUrl })
         });
-        createNotification({ text: `MCP gateway "${data.name}" updated`, type: "success" });
+        createNotification({ text: `MCP 网关“${data.name}”已更新`, type: "success" });
       } else {
         const result = await createMcpGateway.mutateAsync({
           name: data.name,
@@ -204,7 +204,7 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
           publicUrl,
           pollInterval: data.pollInterval
         });
-        createNotification({ text: `MCP gateway "${data.name}" created`, type: "success" });
+        createNotification({ text: `MCP 网关“${data.name}”已创建`, type: "success" });
         onCreated?.(result);
       }
 
@@ -248,14 +248,13 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
       render={({ field, fieldState }) => (
         <Field>
           <FieldLabel>
-            Poll Interval
+            轮询间隔
             <Tooltip>
               <TooltipTrigger asChild>
                 <InfoIcon />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                How often the MCP gateway refreshes its configuration, in seconds. This determines
-                how long a change in these settings takes to reach a running MCP gateway.
+                MCP 网关刷新配置的频率（单位：秒）。这决定了这些设置的变更需要多长时间才能同步到正在运行的 MCP 网关。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -275,9 +274,9 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
           {/* DialogContent spaces its own children; the form is the only one, so it has to carry the layout. */}
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
             <DialogHeader>
-              <DialogTitle>{isUpdate ? "Edit Settings" : "Create MCP Gateway"}</DialogTitle>
+              <DialogTitle>{isUpdate ? "编辑设置" : "创建 MCP 网关"}</DialogTitle>
               <DialogDescription>
-                Lets apps like Claude and ChatGPT use your MCP services.
+                允许 Claude 和 ChatGPT 等应用使用您的 MCP 服务。
               </DialogDescription>
             </DialogHeader>
 
@@ -287,7 +286,7 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
                 name="name"
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Name</FieldLabel>
+                    <FieldLabel>名称</FieldLabel>
                     <FieldContent>
                       <Input
                         {...field}
@@ -304,11 +303,11 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
                 name="description"
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Description</FieldLabel>
+                    <FieldLabel>描述</FieldLabel>
                     <FieldContent>
                       <Input
                         {...field}
-                        placeholder="MCP access for the support team"
+                        placeholder="支持团队的 MCP 访问权限"
                         isError={Boolean(fieldState.error)}
                       />
                       <FieldError>{fieldState.error?.message}</FieldError>
@@ -321,7 +320,7 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
                 name="publicUrl"
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel htmlFor="mcp-gateway-public-url">Public URL</FieldLabel>
+                    <FieldLabel htmlFor="mcp-gateway-public-url">公开 URL</FieldLabel>
                     <FieldContent>
                       <Input
                         {...field}
@@ -332,7 +331,7 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
                         isError={Boolean(fieldState.error)}
                       />
                       <FieldDescription>
-                        Only the address, with no path. Apps connect at this address plus /mcp.
+                        仅填写地址，不含路径。应用将通过此地址加上 /mcp 进行连接。
                       </FieldDescription>
                       <FieldError>{fieldState.error?.message}</FieldError>
                     </FieldContent>
@@ -360,10 +359,10 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
 
             <DialogFooter>
               <Button type="button" variant="ghost" isDisabled={isPending} onClick={requestDiscard}>
-                Cancel
+                取消
               </Button>
               <Button type="submit" variant="av" isPending={isPending}>
-                {isUpdate ? "Save" : "Create"}
+                {isUpdate ? "保存" : "创建"}
               </Button>
             </DialogFooter>
           </form>
@@ -377,15 +376,13 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
           >
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Change Public URL?</AlertDialogTitle>
+                <AlertDialogTitle>更改公共 URL？</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This disconnects the apps connected through the old URL. Running MCP gateways stop
-                  serving them at their next poll. Point the new address at the MCP gateway, then
-                  members connect their apps again with the new MCP URL.
+                  这将断开通过旧 URL 连接的应用。正在运行的 MCP 网关将在下次轮询时停止为其提供服务。请将新地址指向 MCP 网关，随后成员需使用新的 MCP URL 重新连接其应用。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+                <AlertDialogCancel variant="outline">取消</AlertDialogCancel>
                 {/* A plain button rather than AlertDialogAction, which closes before the save settles. */}
                 <Button
                   variant="danger"
@@ -399,7 +396,7 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
                     setDataToConfirm(null);
                   }}
                 >
-                  Change URL
+                  更改 URL
                 </Button>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -410,8 +407,8 @@ export const McpGatewayFormDialog = ({ isOpen, onOpenChange, mcpGateway, onCreat
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your changes to this MCP gateway will be lost."
+        title="放弃更改？"
+        description="您对此 MCP 网关的更改将会丢失。"
       />
     </>
   );

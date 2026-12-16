@@ -104,7 +104,7 @@ export function ReorderImportsSheet({
     >
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Reorder imports</SheetTitle>
+          <SheetTitle>重新排序导入</SheetTitle>
           <SheetDescription>
             {`${environmentLabel(entry.environment)}, ${entry.path}`}
           </SheetDescription>
@@ -114,17 +114,17 @@ export function ReorderImportsSheet({
             <EmptyState
               size="sm"
               icon="alert-c"
-              title="Couldn't load secret imports"
-              description={errorMessage(error) ?? "Try again in a moment."}
+              title="无法加载密钥导入"
+              description={errorMessage(error) ?? "请稍后再试。"}
               actions={
                 <Button variant="outline" onClick={() => refetch()}>
-                  Retry
+                  重试
                 </Button>
               }
             />
           ) : (
             <SortableList
-              label="Secret imports"
+              label="密钥导入"
               items={items}
               getKey={(item) => item.id}
               getLabel={(item) => item.importPath}
@@ -135,7 +135,7 @@ export function ReorderImportsSheet({
                   <Inline gap={8} align="center" wrap={false}>
                     <Text truncate>{item.importPath}</Text>
                     {index === items.length - 1 && items.length > 1 && (
-                      <Badge tone="soft">Wins on conflict</Badge>
+                      <Badge tone="soft">冲突时优先保留</Badge>
                     )}
                   </Inline>
                   <SmallText muted truncate>

@@ -93,7 +93,7 @@ const EditHostDialog = ({
     >
       <DialogContent pending={updateRelay.isPending}>
         <DialogHeader>
-          <DialogTitle>Edit relay</DialogTitle>
+          <DialogTitle>编辑中继</DialogTitle>
         </DialogHeader>
         <form
           id="edit-relay-host"
@@ -109,20 +109,20 @@ const EditHostDialog = ({
             }
           }}
         >
-          <Field label="Host">
+          <Field label="主机">
             <Input
               autoFocus
               mono
               autoComplete="off"
               value={host}
-              placeholder="10.0.0.5 or relay.example.com"
+              placeholder="10.0.0.5 或 relay.example.com"
               onChange={(event) => setHost(event.target.value)}
             />
           </Field>
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="primary"
@@ -135,7 +135,7 @@ const EditHostDialog = ({
               undefined
             }
           >
-            Update
+            更新
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -174,15 +174,15 @@ const RelayDeployCard = ({ relay }: { relay: TRelayWithAuthMethod }) => {
     deploymentMethod === "systemd"
       ? [
           {
-            label: "Install service",
+            label: "安装服务",
             code: `sudo infisical relay systemd install ${relay.name} ${enroll} ${domain}`,
             expiring: !isAws
           },
-          { label: "Start service", code: `sudo systemctl start ${relay.name}`, expiring: false }
+          { label: "启动服务", code: `sudo systemctl start ${relay.name}`, expiring: false }
         ]
       : [
           {
-            label: "Command",
+            label: "命令",
             code: `infisical relay start --name=${relay.name} ${enroll} ${domain}`,
             expiring: !isAws
           }
@@ -192,7 +192,7 @@ const RelayDeployCard = ({ relay }: { relay: TRelayWithAuthMethod }) => {
   return (
     <Card
       variant="framed"
-      title="Deployment"
+      title="部署"
       badges={
         <DocumentationLink
           href="https://infisical.com/docs/cli/overview"
@@ -203,12 +203,12 @@ const RelayDeployCard = ({ relay }: { relay: TRelayWithAuthMethod }) => {
         canEdit && showCommands ? (
           <Tabs
             variant="segmented"
-            label="Deployment method"
+            label="部署方式"
             value={deploymentMethod}
             onChange={setDeploymentMethod}
             tabs={[
               { value: "cli", label: "CLI" },
-              { value: "systemd", label: "System service" }
+              { value: "systemd", label: "系统服务" }
             ]}
           />
         ) : undefined
@@ -229,7 +229,7 @@ const RelayDeployCard = ({ relay }: { relay: TRelayWithAuthMethod }) => {
               />
             ))}
           {isAws && (
-            <SmallText muted>Requires AWS credentials matching the configured allowlist.</SmallText>
+            <SmallText muted>需要与已配置的允许列表匹配的 AWS 凭据。</SmallText>
           )}
           {!isAws && (
             <Inline gap={8}>
@@ -239,7 +239,7 @@ const RelayDeployCard = ({ relay }: { relay: TRelayWithAuthMethod }) => {
                 loading={mint.isPending}
                 onClick={handleGenerate}
               >
-                {enrollment ? "Regenerate command" : "Generate deploy command"}
+                {enrollment ? "重新生成命令" : "生成部署命令"}
               </Button>
             </Inline>
           )}
@@ -261,7 +261,7 @@ const ConnectedGatewaysCard = ({ relayId }: { relayId: string }) => {
   const columns: DataTableColumn<TRelayConnectedGateway>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       render: (row) => (
@@ -270,24 +270,24 @@ const ConnectedGatewaysCard = ({ relayId }: { relayId: string }) => {
         </RowLink>
       )
     },
-    { id: "status", header: "Status", render: (row) => <RelayHealth heartbeat={row.heartbeat} /> },
-    { id: "created", header: "Created", render: (row) => relative(row.createdAt) },
+    { id: "status", header: "状态", render: (row) => <RelayHealth heartbeat={row.heartbeat} /> },
+    { id: "created", header: "已创建", render: (row) => relative(row.createdAt) },
     {
       id: "lastSeen",
-      header: "Last seen",
+      header: "上次在线",
       render: (row) => (row.heartbeat ? relative(row.heartbeat) : null)
     }
   ];
   return (
-    <Card variant="framed" title="Connected gateways" flush>
+    <Card variant="framed" title="已连接的网关" flush>
       <DataTable
-        label="Connected gateways"
+        label="已连接的网关"
         rows={rows}
         columns={columns}
         loading={isPending}
         getRowId={(row) => row.id}
         rowLabel={(row) => row.name}
-        empty={<EmptyState size="sm" media="bare" icon="server" title="No connected gateways" />}
+        empty={<EmptyState size="sm" media="bare" icon="server" title="暂无已连接的网关" />}
       />
     </Card>
   );
@@ -304,12 +304,12 @@ const AuthenticationCard = ({
   const updateRelay = useV4Adapter("networking").useUpdateRelay();
   const { authMethod } = relay;
   return (
-    <Card variant="framed" title="Authentication">
+    <Card variant="framed" title="认证">
       {authMethod.method === "identity" ? (
         <Stack gap={16}>
-          <Alert tone="warn" title="Authenticated via machine identity (legacy)">
-            <p>This relay is still using machine identity. We recommend creating a new relay.</p>
-            <a href={backHref(orgId)}>Create a new relay</a>
+          <Alert tone="warn" title="已通过机器身份认证（旧版）">
+            <p>此中继仍在使用机器身份。建议创建新中继。</p>
+            <a href={backHref(orgId)}>创建新中继</a>
           </Alert>
           {authMethod.config.identityName && (
             <DataList
@@ -359,7 +359,7 @@ const RelayDetailsByIDPageContent = () => {
   const [dialog, setDialog] = useState<"host" | "revoke" | "delete">();
 
   if (permissionPending || (canList && isPending))
-    return <Loader size="page" label="Loading relay" />;
+    return <Loader size="page" label="正在加载中继" />;
   if (!canList)
     return (
       <AccessRestricted
@@ -370,10 +370,10 @@ const RelayDetailsByIDPageContent = () => {
     return (
       <EmptyState
         icon="server"
-        title="Relay not found"
+        title="未找到中继"
         actions={
           <Button variant="outline" asChild>
-            <a href={backHref(orgId)}>Back to relays</a>
+            <a href={backHref(orgId)}>返回中继</a>
           </Button>
         }
       />
@@ -389,24 +389,24 @@ const RelayDetailsByIDPageContent = () => {
     <Stack gap={24}>
       <PageHeader
         scope={scope}
-        breadcrumb={[{ label: "Relays", link: go.link(backHref(orgId)) }]}
+        breadcrumb={[{ label: "中继", link: go.link(backHref(orgId)) }]}
         title={relay.name}
         actions={
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" iconRight="more">
-                Options
+                选项
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem
                 onSelect={async () => {
                   if (await copyText(relay.id))
-                    toast({ tone: "neutral", title: "Relay ID copied to clipboard" });
+                    toast({ tone: "neutral", title: "中继 ID 已复制到剪贴板" });
                 }}
               >
                 <Icon name="copy" />
-                Copy relay ID
+                复制中继 ID
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               {relay.canRevoke && (
@@ -416,7 +416,7 @@ const RelayDetailsByIDPageContent = () => {
                   onSelect={() => setDialog("revoke")}
                 >
                   <Icon icon={BanIcon} />
-                  Revoke access
+                  撤销访问
                 </DropdownMenuItem>
               )}
               <DropdownMenuItem
@@ -425,7 +425,7 @@ const RelayDetailsByIDPageContent = () => {
                 onSelect={() => setDialog("delete")}
               >
                 <Icon name="trash" />
-                Delete relay
+                删除中继
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -436,10 +436,10 @@ const RelayDetailsByIDPageContent = () => {
         aside={
           <Card
             variant="framed"
-            title="Details"
+            title="详情"
             action={
               <EditDetailsButton
-                label="Edit relay host"
+                label="编辑中继主机"
                 allowed={canEdit}
                 onClick={() => setDialog("host")}
               />
@@ -484,9 +484,9 @@ const RelayDetailsByIDPageContent = () => {
       <ConfirmDialog
         open={dialog === "revoke"}
         onOpenChange={(open) => setDialog(open ? "revoke" : undefined)}
-        title={`Revoke access for ${relay.name}?`}
-        description="The relay will be disconnected and active tokens invalidated. It must re-authenticate to reconnect."
-        confirmText="revoke"
+        title={`撤销 ${relay.name} 的访问权限？`}
+        description="中继将断开连接，且活动令牌将失效。它必须重新进行身份验证才能重连。"
+        confirmText="撤销"
         action="Revoke access"
         onConfirm={async () => {
           await revokeRelay.mutateAsync({ relayId: relay.id });
@@ -496,9 +496,9 @@ const RelayDetailsByIDPageContent = () => {
       <ConfirmDialog
         open={dialog === "delete"}
         onOpenChange={(open) => setDialog(open ? "delete" : undefined)}
-        title={`Delete ${relay.name}?`}
-        description="This permanently removes the relay from your organization. Deleting it cannot be undone."
-        confirmText="delete"
+        title={`删除 ${relay.name}？`}
+        description="此操作将从您的组织中永久移除该中继。删除后无法撤销。"
+        confirmText="删除"
         action="Delete relay"
         onConfirm={async () => {
           await deleteRelay.mutateAsync(relay.id);
@@ -512,7 +512,7 @@ const RelayDetailsByIDPageContent = () => {
 
 export const RelayDetailsByIDPage = () => (
   <>
-    <PageTitle title="Relay" />
+    <PageTitle title="中继" />
     <RelayDetailsByIDPageContent />
   </>
 );

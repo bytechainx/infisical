@@ -57,14 +57,14 @@ const formSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.GitLab),
     method: z.literal(GitLabConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().min(1, "Access token is required"),
+      accessToken: z.string().min(1, "访问令牌为必填项"),
       accessTokenType: z.nativeEnum(GitLabAccessTokenType),
       instanceUrl: z
         .string()
         .trim()
         .transform((value) => value || undefined)
         .refine((value) => (!value ? true : z.string().url().safeParse(value).success), {
-          message: "Invalid instance URL"
+          message: "无效的实例 URL"
         })
         .optional()
     })
@@ -73,13 +73,13 @@ const formSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.GitLab),
     method: z.literal(GitLabConnectionMethod.OAuth),
     credentials: z.object({
-      code: z.string().min(1, "Code is required"),
+      code: z.string().min(1, "验证码为必填项"),
       instanceUrl: z
         .string()
         .trim()
         .transform((value) => value || undefined)
         .refine((value) => (!value ? true : z.string().url().safeParse(value).success), {
-          message: "Invalid instance URL"
+          message: "无效的实例 URL"
         })
         .optional()
     })
@@ -223,13 +223,13 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="gitlab-instance-url">
-                Self-hosted URL <span className="text-muted">(optional)</span>
+                自托管 URL <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Will default to GitLab Cloud if not specified.
+                    未指定时将默认使用 GitLab Cloud。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -251,15 +251,14 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.GitLab].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.GitLab].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -277,13 +276,13 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
                   className="w-full"
                   isError={Boolean(error?.message) || isMissingConfig}
                 >
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GitLabConnectionMethod).map((method) => (
                     <SelectItem value={method} key={method}>
                       {getAppConnectionMethodDetails(method).name}{" "}
-                      {method === GitLabConnectionMethod.AccessToken ? " (Recommended)" : ""}
+                      {method === GitLabConnectionMethod.AccessToken ? "（推荐）" : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -300,7 +299,7 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel>Access Token Type</FieldLabel>
+                  <FieldLabel>访问令牌类型</FieldLabel>
                   <Select
                     disabled={isUpdate}
                     value={value}
@@ -312,12 +311,12 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
                     }}
                   >
                     <SelectTrigger className="w-full" isError={Boolean(error?.message)}>
-                      <SelectValue placeholder="Select a type..." />
+                      <SelectValue placeholder="选择类型..." />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {Object.values(GitLabAccessTokenType).map((method) => (
                         <SelectItem value={method} key={method}>
-                          {method.charAt(0).toUpperCase() + method.slice(1)} Access Token
+                          {method.charAt(0).toUpperCase() + method.slice(1)} 访问令牌
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -332,12 +331,12 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="gitlab-access-token">
-                    Access Token
+                    访问令牌
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
-                      <TooltipContent className="max-w-sm">Your GitLab Access Token</TooltipContent>
+                      <TooltipContent className="max-w-sm">您的 GitLab 访问令牌</TooltipContent>
                     </Tooltip>
                   </FieldLabel>
                   <SecretInput
@@ -367,10 +366,10 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
             }
           >
             {isRedirecting && selectedMethod === GitLabConnectionMethod.OAuth
-              ? "Redirecting to GitLab..."
+              ? "正在重定向到 GitLab..."
               : isUpdate
-                ? "Reconnect to GitLab"
-                : "Connect to GitLab"}
+                ? "重新连接到 GitLab"
+                : "连接到 GitLab"}
           </Button>
           <Button
             type="button"
@@ -378,7 +377,7 @@ export const GitLabConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

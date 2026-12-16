@@ -193,7 +193,7 @@ const TagsInput = React.forwardRef<HTMLInputElement, TagsInputProps>(
                   {isInvalid && <span className="sr-only">({tagError})</span>}
                   {!isDisabled && (
                     <ComboboxPrimitive.ChipRemove
-                      aria-label={`Remove ${tag}`}
+                      aria-label={`移除 ${tag}`}
                       // Removal is Base UI's, through the controlled Root. Doing it here too would fire the
                       // caller's handler twice. Adding is ours, in `commit`, since there is no options list.
                       onClick={() => onValidationError?.(null)}

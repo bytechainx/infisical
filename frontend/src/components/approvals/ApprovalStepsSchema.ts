@@ -17,7 +17,7 @@ export const ApprovalStepSchema = z.object({
       id: z.string().uuid()
     })
     .array()
-    .min(1, "At least one approver is required")
+    .min(1, "至少需要一名审批人")
 });
 
 export const ApprovalStepsSchema = ApprovalStepSchema.array().min(

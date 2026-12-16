@@ -55,7 +55,7 @@ export const AddOrgIncidentContactModal = ({
     });
 
     createNotification({
-      text: "Successfully added incident contact",
+      text: "事件联系人添加成功",
       type: "success"
     });
 
@@ -76,9 +76,9 @@ export const AddOrgIncidentContactModal = ({
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add an Incident Contact</DialogTitle>
+          <DialogTitle>添加事件联系人</DialogTitle>
           <DialogDescription>
-            This contact will be notified in the unlikely event of a severe incident.
+            在极少数发生严重事件的情况下，将通知此联系人。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
@@ -88,7 +88,7 @@ export const AddOrgIncidentContactModal = ({
             name="email"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="incident-contact-email">Email</FieldLabel>
+                <FieldLabel htmlFor="incident-contact-email">邮箱</FieldLabel>
                 <Input
                   id="incident-contact-email"
                   placeholder="contact@acme.com"
@@ -101,10 +101,10 @@ export const AddOrgIncidentContactModal = ({
           />
           <DialogFooter>
             <Button variant="ghost" type="button" onClick={() => handlePopUpClose("addContact")}>
-              Cancel
+              取消
             </Button>
             <Button variant="org" type="submit" isPending={isPending} isDisabled={isPending}>
-              Add Incident Contact
+              添加事件联系人
             </Button>
           </DialogFooter>
         </form>

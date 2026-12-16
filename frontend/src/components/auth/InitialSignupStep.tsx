@@ -89,7 +89,7 @@ export default function InitialSignupStep({
       } catch {
         createNotification({
           type: "error",
-          text: "Captcha verification failed. Please try again."
+          text: "验证码验证失败。请重试。"
         });
         captchaRef.current?.resetCaptcha();
         return;
@@ -126,10 +126,10 @@ export default function InitialSignupStep({
       <AuthPagePanel>
         <CardHeader className="mb-6 gap-2">
           <CardTitle className="ml-0.5 bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-            Sign up
+            注册
           </CardTitle>
           <CardDescription className="ml-0.5 text-base">
-            Create your Infisical account
+            创建您的 Infisical 账户
           </CardDescription>
           <CardAction>
             <RegionSelect compact />
@@ -139,15 +139,15 @@ export default function InitialSignupStep({
           <div className="flex w-full flex-col gap-2">
             {shouldDisplaySignupMethod(LoginMethod.GITHUB) && (
               <Button
-                aria-label="Continue with GitHub"
+                aria-label="使用 GitHub 继续"
                 variant="outline"
                 size="lg"
                 isFullWidth
                 onClick={() => handleSocialSignup(LoginMethod.GITHUB)}
               >
                 <FontAwesomeIcon icon={faGithub} />
-                Continue with GitHub
-                <ButtonBadge variant="project">Recommended</ButtonBadge>
+                使用 GitHub 继续
+                <ButtonBadge variant="project">推荐</ButtonBadge>
               </Button>
             )}
             {shouldDisplaySignupMethod(LoginMethod.GOOGLE) && (
@@ -164,19 +164,19 @@ export default function InitialSignupStep({
             )}
             {shouldDisplaySignupMethod(LoginMethod.GITLAB) && (
               <Button
-                aria-label="Continue with GitLab"
+                aria-label="使用 GitLab 继续"
                 variant="outline"
                 size="lg"
                 isFullWidth
                 onClick={() => handleSocialSignup(LoginMethod.GITLAB)}
               >
                 <FontAwesomeIcon icon={faGitlab} />
-                Continue with GitLab
+                使用 GitLab 继续
               </Button>
             )}
           </div>
           {hasSsoSignupMethod && shouldDisplaySignupMethod(LoginMethod.EMAIL) && (
-            <FieldSeparator>or</FieldSeparator>
+            <FieldSeparator>或</FieldSeparator>
           )}
           {shouldDisplaySignupMethod(LoginMethod.EMAIL) && (
             <div className="flex w-full flex-col gap-4">
@@ -212,20 +212,20 @@ export default function InitialSignupStep({
                 isDisabled={!isEmailValid || isPending || isCaptchaPending || !isCaptchaReady}
                 isPending={isPending || isCaptchaPending}
               >
-                Continue with Email
+                使用邮箱继续
               </Button>
             </div>
           )}
         </CardContent>
       </AuthPagePanel>
       <div className="mt-3 flex items-center justify-center gap-1.5 text-sm">
-        <span className="text-label">Already have an account?</span>
+        <span className="text-label">已有账户？</span>
         <Link
           to="/login"
           search={{ callback_port: callbackPort }}
           className="text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
         >
-          Log in
+          登录
         </Link>
       </div>
     </div>

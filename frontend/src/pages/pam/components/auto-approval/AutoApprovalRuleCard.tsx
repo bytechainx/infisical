@@ -185,7 +185,7 @@ const ConditionRow = ({
     <div className="relative flex flex-col gap-1 py-1.5 pr-1.5 pl-2.5">
       {showConnector && (
         <span className="absolute top-0 left-4 -translate-y-1/2 bg-card px-1 text-[10px] leading-none font-medium tracking-wider text-muted uppercase">
-          and
+          和
         </span>
       )}
       <div className="flex items-start gap-x-3">
@@ -195,7 +195,7 @@ const ConditionRow = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Remove condition"
+          aria-label="移除条件"
           className="shrink-0 text-muted hover:text-danger"
           onClick={onRemove}
         >
@@ -214,9 +214,9 @@ const ConditionRow = ({
           <Sparkles className="size-3.5 text-muted" />
           AI
         </Badge>
-        <span className="text-sm text-foreground">approves the request</span>
+        <span className="text-sm text-foreground">批准该请求</span>
         <span className="text-xs text-muted">
-          {ai.model ? `using ${ai.model}` : "AI features aren't set up in Organization Settings"}
+          {ai.model ? `使用 ${ai.model}` : "尚未在组织设置中配置 AI 功能"}
         </span>
       </>,
       <AutoApprovalAiCondition
@@ -234,25 +234,23 @@ const ConditionRow = ({
       <>
         <Badge variant="neutral">
           <Laptop className="size-3.5 text-muted" />
-          Device
+          设备
         </Badge>
-        <span className="text-sm text-foreground">passes the posture checks</span>
+        <span className="text-sm text-foreground">通过安全态势检查</span>
         <Tooltip>
           <TooltipTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label="About this check" className="-ml-2">
+            <IconButton variant="ghost" size="xs" aria-label="关于此检查" className="-ml-2">
               <InfoIcon className="text-muted" />
             </IconButton>
           </TooltipTrigger>
           <TooltipContent className="max-w-64">
-            Uses the checks in the account template&apos;s Require Device Posture policy. Access
-            this rule approves is limited to the serial number the user&apos;s computer reported.
+            使用账户模板的“要求设备状态”策略中的检查。此规则批准的访问仅限于用户计算机上报的序列号。
           </TooltipContent>
         </Tooltip>
       </>,
       !rule.conditions.some(isRequesterCheck) ? (
         <p className="px-1.5 text-xs text-warning">
-          A user who knows a compliant company device&apos;s serial number could pass this check.
-          Add a condition the requester can&apos;t control, such as Requester is.
+          知道合规公司设备序列号的用户可能会通过此检查。请添加一个请求者无法控制的条件，例如“请求者为”。
         </p>
       ) : null
     );
@@ -267,17 +265,17 @@ const ConditionRow = ({
       <>
         <Badge variant="neutral">
           <UserIcon className="size-3.5 text-muted" />
-          Requester
+          请求者
         </Badge>
         <span className="text-sm text-foreground">{label}</span>
-        <span className="text-xs text-muted">one of</span>
+        <span className="text-xs text-muted">之一</span>
       </>,
       <div className="pb-1">
         <Combobox
           multiple
           singleLine
           isClearable={false}
-          aria-label={`Requester ${label}`}
+          aria-label={`请求人 ${label}`}
           options={requesterOptions}
           value={condition.values.map(
             (value) =>
@@ -300,8 +298,8 @@ const ConditionRow = ({
           includeMissingSelectedOptions
           isError={Boolean(error)}
           size="sm"
-          placeholder="Choose users or groups..."
-          emptyMessage="No users or groups match. Add them under Access Control first."
+          placeholder="选择用户或用户组..."
+          emptyMessage="没有匹配的用户或用户组。请先在“访问控制”下添加。"
         />
       </div>
     );
@@ -335,11 +333,11 @@ const ConditionRow = ({
     <>
       <Badge variant="neutral">
         {connection && <ConnectionIcon app={connection.app} className="size-3.5" />}
-        {subjectLabel ?? "Unavailable record"}
+        {subjectLabel ?? "不可用记录"}
       </Badge>
       <span className="text-sm text-foreground">{constraint?.label ?? condition.constraint}</span>
       {constraint?.value === AutoApprovalConstraintValue.Many && (
-        <span className="text-xs text-muted">one of</span>
+        <span className="text-xs text-muted">之一</span>
       )}
     </>,
     constraint && constraint.value !== AutoApprovalConstraintValue.None && (
@@ -491,8 +489,8 @@ export const AutoApprovalRuleCard = ({
             id={nameInputId}
             value={rule.name}
             onChange={(e) => onChange({ ...rule, name: e.target.value })}
-            placeholder="Name this rule"
-            aria-label="Rule name"
+            placeholder="命名此规则"
+            aria-label="规则名称"
             aria-invalid={showErrors && !rule.name.trim()}
             maxLength={128}
             className={cn(
@@ -504,7 +502,7 @@ export const AutoApprovalRuleCard = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Remove rule"
+          aria-label="移除规则"
           className="text-muted hover:text-danger"
           onClick={onRemove}
         >
@@ -513,10 +511,10 @@ export const AutoApprovalRuleCard = ({
       </div>
 
       <div className="grid grid-cols-[7rem_minmax(0,1fr)] items-baseline gap-x-6 gap-y-5 p-4">
-        <SectionLabel>When</SectionLabel>
-        <p className="text-sm text-foreground">The request is submitted</p>
+        <SectionLabel>时间</SectionLabel>
+        <p className="text-sm text-foreground">请求已提交</p>
 
-        <SectionLabel>Conditions</SectionLabel>
+        <SectionLabel>条件</SectionLabel>
         <div className="flex flex-col items-start gap-2">
           {rule.conditions.length > 0 && (
             <div className="flex w-full flex-col divide-y divide-border rounded-md border border-border">
@@ -589,7 +587,7 @@ export const AutoApprovalRuleCard = ({
               <DropdownMenuTrigger asChild disabled={Boolean(addConditionBlocker)}>
                 <Button type="button" variant="ghost" size="sm">
                   <Plus />
-                  Add Condition
+                  添加条件
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
@@ -621,7 +619,7 @@ export const AutoApprovalRuleCard = ({
                 {requesterChecks.length > 0 && (
                   <>
                     {menuGroups.length > 0 && <DropdownMenuSeparator />}
-                    <DropdownMenuLabel>Requester · Infisical</DropdownMenuLabel>
+                    <DropdownMenuLabel>请求人 · Infisical</DropdownMenuLabel>
                     {requesterChecks.map((constraint) => (
                       <DropdownMenuItem
                         key={constraint.id}
@@ -633,7 +631,7 @@ export const AutoApprovalRuleCard = ({
                           })
                         }
                       >
-                        Requester {constraint.label}...
+                        请求者 {constraint.label}...
                       </DropdownMenuItem>
                     ))}
                   </>
@@ -643,7 +641,7 @@ export const AutoApprovalRuleCard = ({
                     {(menuGroups.length > 0 || requesterChecks.length > 0) && (
                       <DropdownMenuSeparator />
                     )}
-                    <DropdownMenuLabel>Device</DropdownMenuLabel>
+                    <DropdownMenuLabel>设备</DropdownMenuLabel>
                     <DropdownMenuItem
                       onClick={() =>
                         onChange({
@@ -662,7 +660,7 @@ export const AutoApprovalRuleCard = ({
                       }
                     >
                       <Laptop className="text-muted" />
-                      Device passes the posture checks
+                      设备通过态势检查
                     </DropdownMenuItem>
                   </>
                 )}
@@ -693,11 +691,11 @@ export const AutoApprovalRuleCard = ({
                       }
                     >
                       <Sparkles className="text-info" />
-                      AI approves the request
+                      AI 批准该请求
                     </DropdownMenuItem>
                     {!ai.model && (
                       <p className="max-w-64 px-2 pb-1.5 text-xs text-muted">
-                        Set up AI features under Organization Settings &gt; General first.
+                        请先在“组织设置 &amp;gt; 常规”下设置 AI 功能。
                       </p>
                     )}
                   </>
@@ -710,7 +708,7 @@ export const AutoApprovalRuleCard = ({
                       canAddDevicePosture) && <DropdownMenuSeparator />}
                     <DropdownMenuItem onClick={onCreateConnection}>
                       <Plus />
-                      Create App Connection
+                      创建应用连接
                     </DropdownMenuItem>
                   </>
                 )}
@@ -721,8 +719,8 @@ export const AutoApprovalRuleCard = ({
           {ruleError && <p className="text-xs text-danger">{ruleError}</p>}
         </div>
 
-        <SectionLabel>Then</SectionLabel>
-        <p className="text-sm text-foreground">Approve automatically</p>
+        <SectionLabel>然后</SectionLabel>
+        <p className="text-sm text-foreground">自动批准</p>
       </div>
     </div>
   );

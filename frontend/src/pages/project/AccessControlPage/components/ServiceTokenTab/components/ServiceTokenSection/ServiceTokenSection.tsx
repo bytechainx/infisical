@@ -62,7 +62,7 @@ export const ServiceTokenSection = withProjectPermission(
       try {
         await deleteServiceToken.mutateAsync(deleteModalData.id);
         createNotification({
-          text: "Successfully deleted service token",
+          text: "服务令牌删除成功",
           type: "success"
         });
 
@@ -78,7 +78,7 @@ export const ServiceTokenSection = withProjectPermission(
         <Card>
           <CardHeader>
             <CardTitle>
-              Service Tokens
+              服务令牌
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/token" />
             </CardTitle>
             <CardDescription>{t("section.token.service-tokens-description")}</CardDescription>
@@ -96,7 +96,7 @@ export const ServiceTokenSection = withProjectPermission(
                     isDisabled={!isAllowed}
                   >
                     <PlusIcon />
-                    Create Token
+                    创建令牌
                   </Button>
                 )}
               </ProjectPermissionCan>
@@ -117,11 +117,11 @@ export const ServiceTokenSection = withProjectPermission(
         >
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete token?</AlertDialogTitle>
+              <AlertDialogTitle>确定要删除令牌吗？</AlertDialogTitle>
               <AlertDialogDescription asChild>
                 <Alert variant="danger" appearance="borderless">
                   <AlertDescription>
-                    This permanently revokes the service token and cannot be undone.
+                    这将永久吊销该服务令牌，且无法撤销。
                   </AlertDescription>
                 </Alert>
               </AlertDialogDescription>
@@ -143,7 +143,7 @@ export const ServiceTokenSection = withProjectPermission(
               </Field>
             </AlertDialogConfirmationField>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="danger"
                 isDisabled={!isDeleteConfirmed}
@@ -152,7 +152,7 @@ export const ServiceTokenSection = withProjectPermission(
                   onDeleteApproved();
                 }}
               >
-                Delete Token
+                删除令牌
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

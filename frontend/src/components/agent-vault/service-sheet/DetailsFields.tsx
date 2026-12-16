@@ -30,24 +30,24 @@ export const DetailsFields = () => {
         name="name"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <FieldContent>
               <Input {...field} placeholder="datadog-us5" isError={Boolean(fieldState.error)} />
-              <FieldDescription>Use lowercase letters, numbers, and hyphens.</FieldDescription>
+              <FieldDescription>请使用小写字母、数字和连字符。</FieldDescription>
               <FieldError>{fieldState.error?.message}</FieldError>
             </FieldContent>
           </Field>
         )}
       />
 
-      <DescriptionField placeholder="Query metrics and logs for the US5 site" />
+      <DescriptionField placeholder="查询 US5 站点的指标和日志" />
 
       <Controller
         control={control}
         name="hosts"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel>Hosts</FieldLabel>
+            <FieldLabel>主机</FieldLabel>
             <FieldContent>
               <Controller
                 control={control}
@@ -66,14 +66,13 @@ export const DetailsFields = () => {
                       reason ? trigger("hosts") : clearErrors("hosts")
                     }
                     isError={Boolean(fieldState.error)}
-                    aria-label="Hosts"
+                    aria-label="主机"
                     placeholder="api.datadoghq.com"
                   />
                 )}
               />
               <FieldDescription>
-                The credential is only sent to these hosts. Wildcards like *.example.com are
-                allowed.
+                该凭据仅发送至这些主机。允许使用诸如 *.example.com 的通配符。
               </FieldDescription>
               <FieldError
                 errors={Array.isArray(fieldState.error) ? fieldState.error : [fieldState.error]}
@@ -88,7 +87,7 @@ export const DetailsFields = () => {
         name="methods"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel>Methods</FieldLabel>
+            <FieldLabel>方式</FieldLabel>
             <FieldContent>
               <Field orientation="horizontal">
                 <Checkbox
@@ -98,12 +97,12 @@ export const DetailsFields = () => {
                     field.onChange(checked === true ? [...HTTP_METHODS] : [])
                   }
                 />
-                <FieldLabel htmlFor="all-methods">All Methods</FieldLabel>
+                <FieldLabel htmlFor="all-methods">所有方式</FieldLabel>
               </Field>
 
               <div
                 role="group"
-                aria-label="Methods"
+                aria-label="方式"
                 className="mt-2 ml-6 grid w-fit grid-cols-4 gap-x-8 gap-y-2"
               >
                 {HTTP_METHODS.map((method) => (
@@ -139,14 +138,13 @@ export const DetailsFields = () => {
         render={({ field, fieldState }) => (
           <Field>
             <FieldLabel>
-              Paths
+              路径
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InfoIcon />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">
-                  The routes this service allows on its hosts. A prefix matches whole segments, so
-                  /api/v1 covers /api/v1/users but not /api/v10.
+                  此服务在其主机上允许的路由。前缀按完整路径段匹配，因此 /api/v1 涵盖 /api/v1/users，但不涵盖 /api/v10。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -168,12 +166,12 @@ export const DetailsFields = () => {
                       reason ? trigger("pathPrefixes") : clearErrors("pathPrefixes")
                     }
                     isError={Boolean(fieldState.error)}
-                    aria-label="Path prefixes"
+                    aria-label="路径前缀"
                     placeholder="/api/v1"
                   />
                 )}
               />
-              <FieldDescription>Leave empty to allow every path.</FieldDescription>
+              <FieldDescription>留空表示允许所有路径。</FieldDescription>
               <FieldError
                 errors={Array.isArray(fieldState.error) ? fieldState.error : [fieldState.error]}
               />

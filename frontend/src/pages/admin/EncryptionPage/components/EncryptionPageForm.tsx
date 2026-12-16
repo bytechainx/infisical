@@ -79,7 +79,7 @@ export const EncryptionPageForm = () => {
 
     createNotification({
       type: "success",
-      text: "Encryption strategy updated successfully"
+      text: "加密策略更新成功"
     });
   }, []);
 
@@ -87,10 +87,9 @@ export const EncryptionPageForm = () => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>KMS Encryption Strategy</CardTitle>
+          <CardTitle>KMS 加密策略</CardTitle>
           <CardDescription>
-            Select which type of encryption strategy you want to use for your KMS root key. HSM is
-            supported on Enterprise plans.
+            选择要用于 KMS 根密钥的加密策略类型。Enterprise 套餐支持 HSM。
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -102,7 +101,7 @@ export const EncryptionPageForm = () => {
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field className="max-w-sm">
                     <FieldLabel htmlFor="server-encryption-strategy">
-                      Encryption strategy
+                      加密策略
                     </FieldLabel>
                     <Select value={value} onValueChange={onChange}>
                       <SelectTrigger
@@ -133,20 +132,19 @@ export const EncryptionPageForm = () => {
                 isPending={isSubmitting}
                 isDisabled={!isDirty}
               >
-                Save
+                保存
               </Button>
 
               {config.fipsEnabled && (
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Badge variant="info">
-                      FIPS mode enabled
+                      已启用 FIPS 模式
                       <InfoIcon />
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent>
-                    FIPS mode is enabled. Cryptographic operations within the FIPS boundaries are
-                    validated as FIPS compliant.
+                    已启用 FIPS 模式。FIPS 边界内的加密操作均已验证符合 FIPS 标准。
                   </TooltipContent>
                 </Tooltip>
               )}

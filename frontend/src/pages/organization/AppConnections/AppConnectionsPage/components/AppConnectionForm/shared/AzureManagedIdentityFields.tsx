@@ -27,18 +27,18 @@ export const AzureManagedIdentityConnectionDetails = ({
 }) => (
   <>
     <Field className="mb-4">
-      <FieldLabel htmlFor="app-connection-name">Name</FieldLabel>
+      <FieldLabel htmlFor="app-connection-name">名称</FieldLabel>
       <Input id="app-connection-name" value={appConnection.name} readOnly disabled />
     </Field>
     <Field className="mb-4">
       <FieldLabel htmlFor="app-connection-description">
-        Description <span className="text-muted">(optional)</span>
+        描述 <span className="text-muted">（可选）</span>
       </FieldLabel>
       <TextArea
         id="app-connection-description"
         className="resize-none"
         rows={2}
-        placeholder="Connection description..."
+        placeholder="连接描述..."
         value={appConnection.description ?? ""}
         readOnly
         disabled
@@ -75,13 +75,13 @@ export const AzureManagedIdentityFields = ({
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel htmlFor="credentials.tenantId">
-              Tenant ID
+              租户 ID
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The Azure Active Directory (Entra ID) Tenant ID.
+                  Azure Active Directory (Entra ID) 租户 ID。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -105,7 +105,7 @@ export const AzureManagedIdentityFields = ({
         control={control}
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel htmlFor="credentials.clientId">Client ID</FieldLabel>
+            <FieldLabel htmlFor="credentials.clientId">客户端 ID</FieldLabel>
             <Input
               {...field}
               onChange={(e) => {
@@ -118,7 +118,7 @@ export const AzureManagedIdentityFields = ({
               isError={Boolean(error)}
             />
             <FieldDescription>
-              The client ID of the user-assigned managed identity.
+              用户分配的托管身份的客户端 ID。
             </FieldDescription>
             <FieldError errors={[error]} />
           </Field>
@@ -126,39 +126,37 @@ export const AzureManagedIdentityFields = ({
       />
       {children}
       <div className="mb-4 flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
-        <span className="text-sm font-medium">Federated Credential</span>
+        <span className="text-sm font-medium">联合凭据</span>
         {isUpdate ? (
           <>
             <p className="text-xs leading-normal text-accent">
-              Add these values to the managed identity in Azure, then verify the connection.
+              将这些值添加到 Azure 中的托管身份，然后验证连接。
             </p>
             {federatedCredential && (
               <>
                 {federatedCredential.issuerUrl ? (
-                  <FederatedCredentialValue label="Issuer" value={federatedCredential.issuerUrl} />
+                  <FederatedCredentialValue label="颁发者" value={federatedCredential.issuerUrl} />
                 ) : (
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-xs text-accent">Issuer</span>
+                    <span className="text-xs text-accent">颁发者</span>
                     <p className="text-xs leading-normal text-danger">
-                      The issuer is unavailable because SITE_URL is not set. Set it to this
-                      instance&apos;s public URL.
+                      由于未设置 SITE_URL，颁发者不可用。请将其设置为此实例的公共 URL。
                     </p>
                   </div>
                 )}
                 <FederatedCredentialValue
-                  label="Subject Identifier"
+                  label="主题标识符"
                   value={federatedCredential.subjectIdentifier}
                   className={GENERATED_VALUE_BORDER[scopeVariant]}
                 />
-                <FederatedCredentialValue label="Audience" value={federatedCredential.audience} />
+                <FederatedCredentialValue label="受众" value={federatedCredential.audience} />
               </>
             )}
           </>
         ) : (
           <>
             <p className="text-xs leading-normal text-accent">
-              The subject identifier includes the connection ID, so Infisical creates the connection
-              first. Configure the federated credential to generate it.
+              主题标识符包含连接 ID，因此 Infisical 会先创建连接。请配置联合凭据以生成该连接。
             </p>
             <Button
               type="submit"
@@ -168,7 +166,7 @@ export const AzureManagedIdentityFields = ({
               isDisabled={isSubmitting}
             >
               <KeyRoundIcon />
-              {isSubmitting ? "Creating Connection" : "Configure Federated Credential"}
+              {isSubmitting ? "正在创建连接" : "配置联合凭据"}
             </Button>
           </>
         )}

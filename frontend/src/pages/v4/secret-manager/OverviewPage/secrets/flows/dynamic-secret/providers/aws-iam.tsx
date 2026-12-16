@@ -25,8 +25,8 @@ import { fieldError, ProviderFields, ProviderGroup } from "../fields";
 import { defineFlowProvider } from "../types";
 
 const methodOptions = [
-  { label: "Assume Role", value: DynamicSecretAwsIamAuth.AssumeRole },
-  { label: "Access Key", value: DynamicSecretAwsIamAuth.AccessKey }
+  { label: "代入角色", value: DynamicSecretAwsIamAuth.AssumeRole },
+  { label: "访问密钥", value: DynamicSecretAwsIamAuth.AccessKey }
 ];
 
 function AwsIamFields() {
@@ -40,17 +40,17 @@ function AwsIamFields() {
     {
       name: "inputs.method",
       type: "select",
-      label: "Authentication Method",
+      label: "认证方式",
       options: methodOptions
     },
     {
       name: "inputs.credentialType",
       type: "select",
-      label: "Credential Type",
+      label: "凭据类型",
       options: [
-        { label: "IAM User", value: DynamicSecretAwsIamCredentialType.IamUser },
+        { label: "IAM 用户", value: DynamicSecretAwsIamCredentialType.IamUser },
         {
-          label: "Temporary Credentials",
+          label: "临时凭证",
           value: DynamicSecretAwsIamCredentialType.TemporaryCredentials
         }
       ]
@@ -60,15 +60,15 @@ function AwsIamFields() {
           {
             name: "inputs.accessKey",
             type: "text",
-            label: "Access Key",
+            label: "访问密钥",
             placeholder: "AKIA...",
             layout: "half"
           } as const,
           {
             name: "inputs.secretAccessKey",
             type: "secret",
-            label: "Secret Access Key",
-            placeholder: "Enter secret access key",
+            label: "密钥访问密钥",
+            placeholder: "输入私有访问密钥",
             layout: "half",
             autoComplete: "new-password"
           } as const
@@ -79,7 +79,7 @@ function AwsIamFields() {
           {
             name: "inputs.roleArn",
             type: "text",
-            label: "Role ARN",
+            label: "角色 ARN",
             placeholder: "arn:aws:iam::123456789012:role/example-role"
           } as const
         ]
@@ -89,17 +89,17 @@ function AwsIamFields() {
           {
             name: "inputs.awsPath",
             type: "text",
-            label: "AWS Path",
+            label: "AWS 路径",
             placeholder: "/service-accounts/",
             isOptional: true
           } as const
         ]
       : []),
-    { name: "inputs.region", type: "text", label: "Region", placeholder: "us-east-1" },
+    { name: "inputs.region", type: "text", label: "区域", placeholder: "us-east-1" },
     {
       name: "inputs.permissionBoundaryPolicyArn",
       type: "text",
-      label: "Permission Boundary Policy ARN",
+      label: "权限边界策略 ARN",
       placeholder: "arn:aws:iam::123456789012:policy/example-policy",
       isOptional: true
     },
@@ -108,20 +108,20 @@ function AwsIamFields() {
           {
             name: "inputs.userGroups",
             type: "text",
-            label: "AWS IAM Groups",
+            label: "AWS IAM 用户组",
             placeholder: "developers,operators",
             isOptional: true
           },
           {
             name: "inputs.policyArns",
             type: "textarea",
-            label: "AWS Policy ARNs",
+            label: "AWS 策略 ARN",
             isOptional: true
           },
           {
             name: "inputs.policyDocument",
             type: "textarea",
-            label: "AWS IAM Policy Document",
+            label: "AWS IAM 策略文档",
             isOptional: true
           }
         ] as const)
@@ -131,13 +131,13 @@ function AwsIamFields() {
           {
             name: "inputs.sessionPolicyArns",
             type: "textarea",
-            label: "AWS Session Policy ARNs",
+            label: "AWS 会话策略 ARN",
             isOptional: true
           },
           {
             name: "inputs.sessionPolicyDocument",
             type: "textarea",
-            label: "AWS Session Policy Document",
+            label: "AWS 会话策略文档",
             isOptional: true
           }
         ] as const)
@@ -147,7 +147,7 @@ function AwsIamFields() {
           {
             name: "usernameTemplate",
             type: "text",
-            label: "Username Template",
+            label: "用户名模板",
             placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
           }
         ] as const)
@@ -159,7 +159,7 @@ function AwsIamFields() {
         <ProviderFields fields={fields} />
       </ProviderGroup>
       {isIamUser && (
-        <ProviderGroup id="aws-iam-tags" surface title="Tags">
+        <ProviderGroup id="aws-iam-tags" surface title="标签">
           <Stack gap={12} align="start">
             {tags.fields.map(({ id }, index) => (
               <div key={id} className="flex w-full items-start gap-3">
@@ -173,8 +173,8 @@ function AwsIamFields() {
                         <Stack gap={4}>
                           <Input
                             {...field}
-                            aria-label={`Tag ${part} ${index + 1}`}
-                            placeholder={part === "key" ? "Key" : "Value"}
+                            aria-label={`标签 ${part} ${index + 1}`}
+                            placeholder={part === "key" ? "密钥" : "值"}
                             invalid={Boolean(error)}
                           />
                           {fieldError(error) && <FieldError>{fieldError(error)}</FieldError>}
@@ -188,10 +188,10 @@ function AwsIamFields() {
                   variant="outline"
                   icon="trash"
                   iconOnly
-                  aria-label={`Remove tag ${index + 1}`}
+                  aria-label={`移除标签 ${index + 1}`}
                   onClick={() => tags.remove(index)}
                 >
-                  Remove tag {index + 1}
+                  移除标签 {index + 1}
                 </Button>
               </div>
             ))}
@@ -202,7 +202,7 @@ function AwsIamFields() {
               icon="plus"
               onClick={() => tags.append({ key: "", value: "" })}
             >
-              Add Tag
+              添加标签
             </Button>
           </Stack>
         </ProviderGroup>

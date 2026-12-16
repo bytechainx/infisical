@@ -9,14 +9,14 @@ export const OctopusDeploySyncDestinationSchema = BaseSecretSyncSchema().merge(
     destination: z.literal(SecretSync.OctopusDeploy),
     destinationConfig: z.intersection(
       z.object({
-        spaceId: z.string().trim().min(1, { message: "Space ID is required" }),
-        spaceName: z.string().trim().min(1, { message: "Space Name is required" })
+        spaceId: z.string().trim().min(1, { message: "空间 ID 为必填项" }),
+        spaceName: z.string().trim().min(1, { message: "空间名称为必填项" })
       }),
       z.discriminatedUnion("scope", [
         z.object({
           scope: z.literal(OctopusDeploySyncScope.Project),
-          projectId: z.string().trim().min(1, { message: "Project ID is required" }),
-          projectName: z.string().trim().min(1, { message: "Project Name is required" }),
+          projectId: z.string().trim().min(1, { message: "项目 ID 为必填项" }),
+          projectName: z.string().trim().min(1, { message: "项目名称为必填项" }),
           scopeValues: z
             .object({
               environments: z.array(z.string()).optional(),

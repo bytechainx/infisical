@@ -20,11 +20,11 @@ import { useV4Session } from "../../../../data/session/contract";
 import type { Secret } from "../../secrets-model";
 
 const ACTION_OPTIONS = [
-  { value: ProjectPermissionSecretActions.DescribeSecret, label: "Describe" },
-  { value: ProjectPermissionSecretActions.ReadValue, label: "Read Value" },
-  { value: ProjectPermissionSecretActions.Create, label: "Create" },
-  { value: ProjectPermissionSecretActions.Edit, label: "Edit" },
-  { value: ProjectPermissionSecretActions.Delete, label: "Delete" }
+  { value: ProjectPermissionSecretActions.DescribeSecret, label: "描述" },
+  { value: ProjectPermissionSecretActions.ReadValue, label: "读取值" },
+  { value: ProjectPermissionSecretActions.Create, label: "创建" },
+  { value: ProjectPermissionSecretActions.Edit, label: "编辑" },
+  { value: ProjectPermissionSecretActions.Delete, label: "删除" }
 ];
 const DEFAULT_ACTIONS: string[] = [
   ProjectPermissionSecretActions.DescribeSecret,
@@ -164,7 +164,7 @@ export function GrantAccessDialog({
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title="Grant organization user access"
+        title="授予组织用户访问权限"
         open
         onOpenChange={(next) => {
           if (next || submitting.current) return;
@@ -174,32 +174,32 @@ export function GrantAccessDialog({
         onComplete={submit}
         steps={[
           {
-            title: "Access",
+            title: "访问",
             disabledReason,
             content: (
               <Stack gap={16}>
-                <Field label="Users">
+                <Field label="用户">
                   <Combobox
                     multiple
-                    label="Users"
-                    placeholder="Search users..."
-                    emptyText={available.isPending ? "Loading" : "No users available to add."}
+                    label="用户"
+                    placeholder="搜索用户..."
+                    emptyText={available.isPending ? "加载中" : "没有可添加的用户。"}
                     options={options}
                     value={users}
                     onChange={setUsers}
                   />
                 </Field>
                 <Field
-                  label="Grant access"
+                  label="授予访问权限"
                   description={
                     parentPicked.length
-                      ? `${parentPicked.length} ${parentPicked.length === 1 ? "user" : "users"} will be added to this sub-organization first.`
+                      ? `${parentPicked.length} ${parentPicked.length === 1 ? "user" : "users"} 将首先添加到此子组织中。`
                       : undefined
                   }
                 >
                   <MultiSelect
-                    label="Grant access"
-                    placeholder="Select permissions..."
+                    label="授予访问权限"
+                    placeholder="选择权限..."
                     options={ACTION_OPTIONS}
                     value={actions}
                     onChange={setActions}
@@ -212,7 +212,7 @@ export function GrantAccessDialog({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your user selection will be lost."
+        description="您选择的用户将会丢失。"
       />
     </>
   );

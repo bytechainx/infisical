@@ -46,7 +46,7 @@ const ExternalSharing = ({ organization, canEdit }: Props) => {
   const enabled = organization.allowSecretSharingOutsideOrganization ?? true;
   const toggle = (
     <Switch
-      aria-label="Allow sharing outside this organization"
+      aria-label="允许共享给此组织外部人员"
       checked={enabled}
       disabled={!canEdit || updateOrganization.isPending}
       onCheckedChange={async (value) => {
@@ -58,8 +58,8 @@ const ExternalSharing = ({ organization, canEdit }: Props) => {
           toast({
             tone: "ok",
             title: value
-              ? "Secrets can now be shared outside this organization"
-              : "Secrets can no longer be shared outside this organization"
+              ? "已允许在此组织外部共享密钥"
+              : "已禁止在此组织外部共享密钥"
           });
         } catch (error) {
           failed("Could not update external sharing", error);
@@ -70,8 +70,8 @@ const ExternalSharing = ({ organization, canEdit }: Props) => {
   return (
     <SettingsCard
       flush
-      title="Allow sharing outside this organization"
-      description="When off, shared secrets can only be opened by members of this organization."
+      title="允许共享给此组织外部人员"
+      description="关闭时，共享密钥仅可由本组织成员打开。"
       action={
         canEdit ? (
           toggle
@@ -115,8 +115,8 @@ const ShareLimits = ({ organization, canEdit }: Props) => {
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   return (
     <SettingsCard
-      title="Secret share limits"
-      description="The most any shared secret in this organization can allow. New links cannot exceed them."
+      title="密钥共享限制"
+      description="此组织中任意共享密钥可允许的最高上限。新链接不得超过这些限制。"
       dirty={dirty}
       locked={canEdit ? undefined : NO_EDIT}
       onDiscard={() => setDraft(saved)}
@@ -129,12 +129,12 @@ const ShareLimits = ({ organization, canEdit }: Props) => {
           maxSharedSecretViewLimit: draft.shouldLimitView ? views : null
         });
         setSaved(draft);
-        toast({ tone: "ok", title: "Updated secret share limits" });
+        toast({ tone: "ok", title: "已更新密钥共享限制" });
       }}
     >
       <Stack gap={16}>
         <Inline gap={12} align="start" wrap={false} className={styles.pair}>
-          <Field label="Max lifetime" error={lifetimeError} className={styles.grow}>
+          <Field label="最长生命周期" error={lifetimeError} className={styles.grow}>
             <Input
               type="number"
               min={1}
@@ -144,31 +144,31 @@ const ShareLimits = ({ organization, canEdit }: Props) => {
               onChange={(event) => setDraft({ ...draft, lifetimeValue: event.target.value })}
             />
           </Field>
-          <Field label="Time unit" className={styles.grow}>
+          <Field label="时间单位" className={styles.grow}>
             <Select
               value={draft.lifetimeUnit}
               options={[
-                { value: "m", label: "Minutes" },
-                { value: "h", label: "Hours" },
-                { value: "d", label: "Days" }
+                { value: "m", label: "分钟" },
+                { value: "h", label: "小时" },
+                { value: "d", label: "天" }
               ]}
               onChange={(lifetimeUnit) => setDraft({ ...draft, lifetimeUnit })}
             />
           </Field>
         </Inline>
         <Inline gap={12} align="start" wrap={false} className={styles.pair}>
-          <Field label="Max views" className={styles.grow}>
+          <Field label="最大查看次数" className={styles.grow}>
             <Select
               value={String(draft.shouldLimitView)}
               options={[
-                { value: "false", label: "Unlimited" },
-                { value: "true", label: "Limited" }
+                { value: "false", label: "无限" },
+                { value: "true", label: "受限" }
               ]}
               onChange={(value) => setDraft({ ...draft, shouldLimitView: value === "true" })}
             />
           </Field>
           {draft.shouldLimitView ? (
-            <Field label="View limit" error={viewError} className={styles.grow}>
+            <Field label="查看限制" error={viewError} className={styles.grow}>
               <Input
                 type="number"
                 min={1}
@@ -213,7 +213,7 @@ const AssetRow = ({
       {hasAsset && (
         <div className={styles.assetPreview}>
           {isPending && <Skeleton className={styles.assetImage} />}
-          {preview && <img src={preview} alt={`${title} preview`} className={styles.assetImage} />}
+          {preview && <img src={preview} alt={`${title} 预览`} className={styles.assetImage} />}
         </div>
       )}
       <div className={styles.grow}>
@@ -231,16 +231,16 @@ const AssetRow = ({
           picker.value = "";
           if (!file) return;
           if (file.size > MAX_FILE_SIZE) {
-            toast({ tone: "bad", title: "File too large. Maximum size is 1MB" });
+            toast({ tone: "bad", title: "文件过大。最大大小为 1MB" });
             return;
           }
           if (!ALLOWED_FILE_TYPES.includes(file.type)) {
-            toast({ tone: "bad", title: "Invalid file type. Upload a PNG or JPEG image." });
+            toast({ tone: "bad", title: "无效的文件类型。请上传 PNG 或 JPEG 图片。" });
             return;
           }
           try {
             await upload.mutateAsync({ assetType, file });
-            toast({ tone: "ok", title: `Uploaded ${noun}` });
+            toast({ tone: "ok", title: `已上传 ${noun}` });
           } catch (error) {
             failed(`Could not upload the ${noun}`, error);
           }
@@ -259,7 +259,7 @@ const AssetRow = ({
             }
             onClick={() => setDeleting(true)}
           >
-            Delete
+            删除
           </Button>
         )}
         <Button
@@ -271,32 +271,32 @@ const AssetRow = ({
           }
           onClick={() => input.current?.click()}
         >
-          {hasAsset ? "Replace" : "Upload"}
+          {hasAsset ? "替换" : "上传"}
         </Button>
       </Inline>
       <AlertDialog open={deleting} onOpenChange={setDeleting}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${noun}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${noun}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`Shared secret pages stop showing your ${noun}.`}
+              {`共享密钥页面将不再显示您的 ${noun}。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
                 setDeleting(false);
                 try {
                   await remove.mutateAsync({ assetType });
-                  toast({ tone: "ok", title: `Deleted ${noun}` });
+                  toast({ tone: "ok", title: `已删除 ${noun}` });
                 } catch (error) {
                   failed(`Could not delete the ${noun}`, error);
                 }
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -342,7 +342,7 @@ const ColorField = ({
             return () => node.removeEventListener("change", commit);
           }}
           type="color"
-          aria-label={`Pick ${label.toLowerCase()}`}
+          aria-label={`选择 ${label.toLowerCase()}`}
           className={styles.swatch}
           value={HEX_COLOR.test(value) ? value : placeholder}
           disabled={disabled}
@@ -366,7 +366,7 @@ const Branding = ({ organization, canEdit }: Props) => {
   );
   const { value, edit, save, status, pending } = useAutosave({
     value: stored,
-    errorMessage: "Couldn't update brand colors. Try again.",
+    errorMessage: "无法更新品牌配色。请重试。",
     onSave: async ({ primaryColor, secondaryColor }) => {
       await updateOrganization.mutateAsync({
         orgId: organization.id,
@@ -378,25 +378,25 @@ const Branding = ({ organization, canEdit }: Props) => {
               }
             : null
       });
-      toast({ tone: "ok", title: "Updated branding colors" });
+      toast({ tone: "ok", title: "已更新品牌配色" });
     }
   });
-  if (isPending) return <SettingsCard title="Custom branding" loading />;
+  if (isPending) return <SettingsCard title="自定义品牌" loading />;
   if (!entitled)
     return (
       <SettingsCard
         flush
         title={
           <Inline gap={8}>
-            Custom branding
-            <Badge tone="info">Enterprise</Badge>
+            自定义品牌
+            <Badge tone="info">企业版</Badge>
           </Inline>
         }
-        description="Show your own logo, favicon and colors on shared secret pages."
+        description="在共享密钥页面上显示您自己的徽标、网站图标和配色。"
         action={
           <Button asChild variant="outline" size="sm">
             <a href="https://infisical.com/schedule-demo" target="_blank" rel="noreferrer">
-              Talk to us
+              联系我们
             </a>
           </Button>
         }
@@ -416,30 +416,30 @@ const Branding = ({ organization, canEdit }: Props) => {
   };
   return (
     <>
-      <SettingsCard title="Branding assets" flush>
+      <SettingsCard title="品牌资产" flush>
         <div className={styles.assets}>
           <AssetRow
             assetType="brand-logo"
-            title="Logo"
-            description="Shown on shared secret pages. PNG or JPEG, max 1MB."
+            title="徽标"
+            description="显示在共享密钥页面上。支持 PNG 或 JPEG，最大 1MB。"
             hasAsset={config?.hasLogo ?? false}
             canEdit={canEdit}
           />
           <AssetRow
             assetType="brand-favicon"
             title="Favicon"
-            description="Shown in the browser tab. PNG or JPEG, max 1MB."
+            description="显示在浏览器标签页中。支持 PNG 或 JPEG，最大 1MB。"
             hasAsset={config?.hasFavicon ?? false}
             canEdit={canEdit}
           />
         </div>
       </SettingsCard>
-      <SettingsCard title="Brand colors" locked={canEdit ? undefined : NO_EDIT} saveStatus={status}>
+      <SettingsCard title="品牌颜色" locked={canEdit ? undefined : NO_EDIT} saveStatus={status}>
         <Inline gap={12} align="start" wrap={false} className={styles.pair}>
           <div className={styles.grow}>
             <ColorField
-              label="Primary color"
-              description="Page background."
+              label="主色调"
+              description="页面背景。"
               placeholder={DEFAULT_PRIMARY}
               value={value.primaryColor}
               error={errors.primary}
@@ -450,8 +450,8 @@ const Branding = ({ organization, canEdit }: Props) => {
           </div>
           <div className={styles.grow}>
             <ColorField
-              label="Secondary color"
-              description="Panel and component background."
+              label="辅助色"
+              description="面板与组件背景。"
               placeholder={DEFAULT_SECONDARY}
               value={value.secondaryColor}
               error={errors.secondary}

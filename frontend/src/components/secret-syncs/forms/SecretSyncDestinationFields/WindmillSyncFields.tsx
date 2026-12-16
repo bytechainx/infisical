@@ -50,13 +50,13 @@ export const WindmillSyncFields = () => {
               id="secret-sync-windmill-workspace-label"
               htmlFor="secret-sync-windmill-workspace"
             >
-              Workspace
+              工作区
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the workspace exists in the connection&apos;s Windmill instance URL.
+                  请确保该工作空间存在于连接的 Windmill 实例 URL 中。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -71,7 +71,7 @@ export const WindmillSyncFields = () => {
                 value={workspaces?.find((workspace) => workspace.name === value) ?? null}
                 onValueChange={(option) => onChange(option?.name ?? null)}
                 options={workspaces}
-                placeholder="Select a workspace..."
+                placeholder="选择工作区..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal
@@ -87,20 +87,20 @@ export const WindmillSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Path
+              路径
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The workspace path where secrets should be synced to. Path must follow Windmill{" "}
+                  要将密钥同步到的工作空间路径。路径必须遵循 Windmill{" "}
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
                     href="https://www.windmill.dev/docs/core_concepts/roles_and_permissions#path"
                   >
                     <span className="cursor-pointer underline decoration-project underline-offset-2 hover:text-foreground-secondary">
-                      owner path convention
+                      所有者路径约定
                     </span>
                     .
                   </a>

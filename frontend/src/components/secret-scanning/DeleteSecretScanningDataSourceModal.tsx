@@ -35,7 +35,7 @@ export const DeleteSecretScanningDataSourceModal = ({
     });
 
     createNotification({
-      text: `Successfully deleted ${dataSourceType} Data Source`,
+      text: `已成功删除 ${dataSourceType} 数据源`,
       type: "success"
     });
 
@@ -47,12 +47,11 @@ export const DeleteSecretScanningDataSourceModal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete ${name}?`}
+      title={`删除 ${name}？`}
       description={
         <Alert variant="danger" appearance="borderless">
           <AlertDescription>
-            This permanently deletes the findings and scan history of this data source. This cannot
-            be undone.
+            此操作将永久删除此数据源的发现结果和扫描历史记录。此操作无法撤销。
           </AlertDescription>
         </Alert>
       }

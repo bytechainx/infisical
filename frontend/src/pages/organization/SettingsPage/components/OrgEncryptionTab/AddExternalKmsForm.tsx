@@ -31,13 +31,13 @@ const EXTERNAL_KMS_LIST = [
     icon: "Amazon Web Services.png",
     provider: ExternalKmsProvider.Aws,
     title: "AWS KMS",
-    description: "Use an AWS KMS key to encrypt organization data."
+    description: "使用 AWS KMS 密钥加密组织数据。"
   },
   {
     icon: "Google Cloud Platform.png",
     provider: ExternalKmsProvider.Gcp,
     title: "GCP KMS",
-    description: "Use a Google Cloud KMS key to encrypt organization data."
+    description: "使用 Google Cloud KMS 密钥加密组织数据。"
   }
 ];
 
@@ -62,12 +62,12 @@ export const AddExternalKmsForm = ({ isOpen, onToggle }: Props) => {
       <SheetContent className="gap-0 sm:max-w-lg">
         <SheetHeader className="border-b">
           <SheetTitle>
-            {selectedProvider ? `Add ${PROVIDER_TITLES[selectedProvider]}` : "Add External KMS"}
+            {selectedProvider ? `添加 ${PROVIDER_TITLES[selectedProvider]}` : "添加外部 KMS"}
           </SheetTitle>
           <SheetDescription>
             {selectedProvider
-              ? `Configure ${PROVIDER_TITLES[selectedProvider]} for organization data encryption.`
-              : "Select a provider for organization data encryption."}
+              ? `配置 ${PROVIDER_TITLES[selectedProvider]} 以用于组织数据加密。`
+              : "选择用于组织数据加密的提供商。"}
           </SheetDescription>
         </SheetHeader>
         {!selectedProvider && (
@@ -98,7 +98,7 @@ export const AddExternalKmsForm = ({ isOpen, onToggle }: Props) => {
             </div>
             <SheetFooter className="justify-end border-t">
               <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-                Cancel
+                取消
               </Button>
             </SheetFooter>
           </>

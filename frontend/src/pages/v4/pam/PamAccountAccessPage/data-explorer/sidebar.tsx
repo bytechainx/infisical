@@ -38,7 +38,7 @@ export const ExplorerSidebar = ({
   const shown = tables.filter(({ name }) => name.toLowerCase().includes(text.toLowerCase()));
 
   return (
-    <aside aria-label="Tables" className={styles.sidebar}>
+    <aside aria-label="数据表" className={styles.sidebar}>
       <div
         style={{
           display: "flex",
@@ -60,17 +60,17 @@ export const ExplorerSidebar = ({
           />
         )}
         <Input
-          aria-label="Search tables"
+          aria-label="搜索表"
           type="search"
           icon="search"
-          placeholder="Search tables"
+          placeholder="搜索表"
           value={text}
           onChange={(event) => setSearch({ schema: selectedSchema, text: event.target.value })}
         />
       </div>
       <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "0 var(--cipher-space-4)" }}>
         <List
-          label={`Tables in ${selectedSchema}`}
+          label={`${selectedSchema} 中的表`}
           variant="bare"
           size="sm"
           loading={isLoadingTables && tables.length === 0}

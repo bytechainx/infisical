@@ -104,7 +104,7 @@ export const CreateSecretSyncModal = ({
           <SheetHeader className="border-b">
             {selectedSync ? (
               <>
-                <SheetTitle className="sr-only">Configure secret sync</SheetTitle>
+                <SheetTitle className="sr-only">配置密钥同步</SheetTitle>
                 <SecretSyncModalHeader
                   isConfigured={false}
                   destination={selectedSync}
@@ -113,10 +113,9 @@ export const CreateSecretSyncModal = ({
               </>
             ) : (
               <>
-                <SheetTitle>Choose a destination</SheetTitle>
+                <SheetTitle>选择目标</SheetTitle>
                 <SheetDescription>
-                  Where should Infisical write these secrets? You can change this later only by
-                  creating a new sync.
+                  Infisical 应将这些密钥写入何处？后续仅可通过创建新同步来更改此设置。
                 </SheetDescription>
               </>
             )}
@@ -155,8 +154,8 @@ export const CreateSecretSyncModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Sync Setup?"
-        description="Your progress configuring this sync will be lost."
+        title="放弃同步设置？"
+        description="配置此同步的进度将会丢失。"
       />
     </>
   );

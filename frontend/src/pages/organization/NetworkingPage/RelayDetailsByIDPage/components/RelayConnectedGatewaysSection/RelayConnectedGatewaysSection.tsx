@@ -44,9 +44,9 @@ const STATUS_CONFIG: Record<
   StatusGroup,
   { label: string; variant: "success" | "danger" | "warning" }
 > = {
-  healthy: { label: "Healthy", variant: "success" },
-  unreachable: { label: "Unreachable", variant: "danger" },
-  unregistered: { label: "Unregistered", variant: "warning" }
+  healthy: { label: "健康", variant: "success" },
+  unreachable: { label: "不可达", variant: "danger" },
+  unregistered: { label: "未注册", variant: "warning" }
 };
 
 const STATUS_ORDER: StatusGroup[] = ["healthy", "unreachable", "unregistered"];
@@ -78,13 +78,13 @@ export const RelayConnectedGatewaysSection = ({ relayId }: { relayId: string }) 
     <Card className="min-w-0" aria-labelledby="relay-connected-gateways-title">
       <CardHeader>
         <CardTitle>
-          <h2 id="relay-connected-gateways-title">Connected Gateways</h2>
+          <h2 id="relay-connected-gateways-title">已连接的网关</h2>
         </CardTitle>
-        <CardDescription>Gateways currently routing through this relay</CardDescription>
+        <CardDescription>当前通过此中继路由的网关</CardDescription>
       </CardHeader>
       <CardContent>
         {isPending && (
-          <div className="space-y-2" aria-label="Loading connected gateways">
+          <div className="space-y-2" aria-label="正在加载已连接的网关">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
@@ -93,9 +93,9 @@ export const RelayConnectedGatewaysSection = ({ relayId }: { relayId: string }) 
         {!isPending && total === 0 && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No connected gateways</EmptyTitle>
+              <EmptyTitle>暂无已连接的网关</EmptyTitle>
               <EmptyDescription>
-                Gateways that route through this relay will show up here.
+                通过此中继路由的网关将显示在此处。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

@@ -70,7 +70,7 @@ export const AccessBundleDialog = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>{isCreate ? "Create access bundle" : "Edit access bundle"}</DialogTitle>
+            <DialogTitle>{isCreate ? "创建访问包" : "编辑访问包"}</DialogTitle>
           </DialogHeader>
           <form
             id="agent-vault-access-bundle"
@@ -112,9 +112,9 @@ export const AccessBundleDialog = ({
           >
             <Stack gap={16}>
               <Field
-                label="Name"
+                label="名称"
                 error={errors.name}
-                description="Use lowercase letters, numbers, and hyphens."
+                description="请使用小写字母、数字和连字符。"
               >
                 <Input
                   placeholder="on-call-infrastructure"
@@ -124,9 +124,9 @@ export const AccessBundleDialog = ({
                   onChange={(event) => setName(event.target.value)}
                 />
               </Field>
-              <Field label="Description" optional error={errors.description}>
+              <Field label="描述" optional error={errors.description}>
                 <Input
-                  placeholder="Paging, metrics, issue tracking"
+                  placeholder="告警传呼、指标监控、问题追踪"
                   value={description}
                   maxLength={256}
                   invalid={Boolean(errors.description)}
@@ -141,7 +141,7 @@ export const AccessBundleDialog = ({
               disabledReason={pending ? "Wait for the save to finish" : undefined}
               onClick={requestDiscard}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -149,7 +149,7 @@ export const AccessBundleDialog = ({
               form="agent-vault-access-bundle"
               loading={pending}
             >
-              {isCreate ? "Create" : "Save"}
+              {isCreate ? "创建" : "保存"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -173,16 +173,15 @@ export const DeleteAccessBundleDialog = ({
   const remove = useV4Adapter("agentVaultResources").useDeleteAccessBundle(projectId);
   return (
     <AlertDialog open={Boolean(accessBundle)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${accessBundle?.name ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${accessBundle?.name ?? ""}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Its access grants are deleted with it, and its services stay in the project. Any active
-            session using this bundle loses access at the next proxy poll. This cannot be undone.
+            其访问授权将随之一同删除，其服务仍保留在项目中。使用此包的任何活动会话将在下次代理轮询时失去访问权限。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -197,7 +196,7 @@ export const DeleteAccessBundleDialog = ({
               }
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

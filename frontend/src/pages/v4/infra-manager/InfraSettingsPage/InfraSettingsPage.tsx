@@ -19,14 +19,14 @@ export const InfraSettingsPage = () => {
         {
           key: "tab-execution",
           name: "Execution",
-          description: "The gateway and engine this project's runs use.",
+          description: "此项目运行所使用的网关和引擎。",
           Body: ExecutionSettings
         },
         {
           key: "tab-version-control",
           name: "Version control",
           description:
-            "The repository that holds this project's configuration, and what its runs do.",
+            "存放此项目配置的仓库，以及其运行任务执行的操作。",
           Body: VersionControlSettings
         },
         { key: "tab-project-general", name: "General", Body: ProjectGeneralSettings }

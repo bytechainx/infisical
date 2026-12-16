@@ -108,8 +108,8 @@ const VersionControlSettingsForm = () => {
 
   return (
     <SettingsCard
-      title="Version control"
-      description="Connect a repository to start runs from pushes and plan pull requests."
+      title="版本控制"
+      description="连接代码仓库，以便从推送触发运行并为 Pull Request 生成计划。"
       dirty={dirty}
       onDiscard={() => {
         setDraft(initial);
@@ -135,8 +135,8 @@ const VersionControlSettingsForm = () => {
       <FieldGroup>
         <Switch
           layout="row"
-          label="Connect a repository"
-          description="Runs read their code from this repository. Without one, no run can start."
+          label="连接仓库"
+          description="运行任务从此仓库读取代码。若未指定仓库，则无法启动任何运行。"
           checked={draft.connected}
           onCheckedChange={(connected) => set({ connected })}
         />
@@ -155,16 +155,16 @@ const VersionControlSettingsForm = () => {
               }
             />
             <Field
-              label="Repository"
-              description="The repositories the GitHub App installation can access."
+              label="仓库"
+              description="GitHub App 安装可访问的仓库。"
               error={shown.repository ?? loadErrorText(repositories.error)}
             >
               <Combobox
-                label="Repository"
+                label="仓库"
                 mono
-                placeholder="Select a repository"
-                searchPlaceholder="Search repositories"
-                emptyText="The installation has no access to any repository."
+                placeholder="选择仓库"
+                searchPlaceholder="搜索仓库"
+                emptyText="此安装无权访问任何仓库。"
                 options={withSaved(repositories.data, draft.repository)}
                 value={draft.repository}
                 loading={repositories.isPending}
@@ -176,15 +176,15 @@ const VersionControlSettingsForm = () => {
               />
             </Field>
             <Field
-              label="Branch"
-              description="Pushes to this branch start plan and apply runs."
+              label="分支"
+              description="推送到此分支将触发 plan 和 apply 运行。"
               error={shown.branch ?? loadErrorText(branches.error)}
             >
               <Combobox
-                label="Branch"
+                label="分支"
                 mono
-                placeholder="Select a branch"
-                searchPlaceholder="Search branches"
+                placeholder="选择分支"
+                searchPlaceholder="搜索分支"
                 options={withSaved(branches.data, draft.branch)}
                 value={draft.branch}
                 loading={branches.isPending}
@@ -194,9 +194,9 @@ const VersionControlSettingsForm = () => {
               />
             </Field>
             <Field
-              label="Working directory"
+              label="工作目录"
               optional
-              description="The directory in the repository that holds this project's configuration. Leave empty to use the repository root."
+              description="仓库中存放此项目配置的目录。留空则使用仓库根目录。"
               error={shown.workingDirectory}
             >
               <Input
@@ -207,10 +207,10 @@ const VersionControlSettingsForm = () => {
                 onChange={(event) => set({ workingDirectory: event.target.value })}
               />
             </Field>
-            <Field label="Start a run on">
+            <Field label="开始运行于">
               {/* v4-check-ignore select-option-count -- one entry per InfraTriggerMode, which has two */}
               <Select
-                aria-label="Start a run on"
+                aria-label="开始运行于"
                 value={draft.triggerMode}
                 onChange={(value) => set({ triggerMode: value as InfraTriggerMode })}
                 options={Object.values(InfraTriggerMode).map((mode) => ({
@@ -222,12 +222,12 @@ const VersionControlSettingsForm = () => {
             </Field>
             {draft.triggerMode === InfraTriggerMode.Paths && (
               <Field
-                label="Watched paths"
-                description="Files or directories relative to the repository root. A directory matches everything under it. Press Enter to add one."
+                label="监控路径"
+                description="相对于仓库根目录的文件或目录。目录将匹配其下的所有内容。按 Enter 键添加一项。"
                 error={shown.triggerPaths}
               >
                 <TagsInput
-                  label="Watched paths"
+                  label="监控路径"
                   mono
                   placeholder="infra/modules"
                   invalid={Boolean(shown.triggerPaths)}
@@ -238,16 +238,16 @@ const VersionControlSettingsForm = () => {
             )}
             <Switch
               layout="row"
-              label="Speculative plans on pull requests"
-              description="Plan every pull request that targets the branch. These plans can't be applied and don't lock state."
+              label="在 Pull Request 上运行推测计划"
+              description="为每个以该分支为目标的 Pull Request 生成计划。这些计划无法应用，也不会锁定状态。"
               checked={draft.speculativePlansEnabled}
               onCheckedChange={(speculativePlansEnabled) => set({ speculativePlansEnabled })}
             />
             {draft.speculativePlansEnabled && (
               <Switch
                 layout="row"
-                label="Comment the plan on the pull request"
-                description="Post a summary of what would change, with a link to the full plan."
+                label="在 Pull Request 中评论该计划"
+                description="发布变更摘要，并附带完整计划的链接。"
                 checked={draft.postPlanComments}
                 onCheckedChange={(postPlanComments) => set({ postPlanComments })}
               />
@@ -267,16 +267,16 @@ const RunBehaviorSettingsForm = () => {
 
   return (
     <SettingsCard
-      title="Run behavior"
-      description="What happens when a run's plan finishes, however the run was started."
+      title="运行行为"
+      description="无论运行是如何触发的，其执行计划完成后的后续操作。"
       dirty={autoApply !== settings.autoApply}
       onDiscard={() => setAutoApply(settings.autoApply)}
       onSave={() => actions.updateSettings(projectId, { autoApply })}
     >
       <Switch
         layout="row"
-        label="Auto-apply"
-        description="Apply a successful plan without waiting for someone to confirm it. Pull request plans are never applied, and destroy runs always wait."
+        label="自动应用"
+        description="计划成功后立即应用，无需等待人工确认。Pull Request 计划永远不会自动应用，销毁运行也始终会等待确认。"
         checked={autoApply}
         onCheckedChange={setAutoApply}
       />

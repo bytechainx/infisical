@@ -89,7 +89,7 @@ const TerminateCell = ({
   return (
     <Button variant="danger" size="xs" onClick={(e) => onTerminate(session, e)}>
       <Ban className="mr-1 size-3" />
-      Terminate
+      终止
     </Button>
   );
 };
@@ -187,7 +187,7 @@ export const PamSessionsPage = () => {
       sessionId: sessionToTerminate.id,
       projectId: currentProject.id
     });
-    createNotification({ text: "Session terminated", type: "success" });
+    createNotification({ text: "会话已终止", type: "success" });
     setSessionToTerminate(null);
   };
 
@@ -203,21 +203,21 @@ export const PamSessionsPage = () => {
 
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title="Sessions" />
+      <PageTitle title="会话" />
       <PageHeader
         scope={ProjectType.PAM}
         icon={Video}
-        title="Sessions"
-        description="Monitor and manage active and historical sessions."
+        title="会话"
+        description="监控和管理活动及历史会话。"
       />
 
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>
-            Sessions
+            会话
             <DocumentationLinkBadge href={PamDocsUrls.sessions.overview} />
           </CardTitle>
-          <CardDescription>Monitor and manage active and historical sessions.</CardDescription>
+          <CardDescription>监控和管理活动及历史会话。</CardDescription>
         </CardHeader>
         <CardContent className="flex items-center gap-4">
           <div className="flex-1">
@@ -228,19 +228,19 @@ export const PamSessionsPage = () => {
               <InputGroupInput
                 value={search}
                 onChange={handleSearchChange}
-                placeholder="Search by account, user, or folder..."
+                placeholder="按账户、用户或文件夹搜索..."
               />
             </InputGroup>
           </div>
           <Select value={statusFilter} onValueChange={handleStatusChange}>
             <SelectTrigger>
               <Activity className="mr-1.5 size-4 text-muted" />
-              <SelectValue placeholder="All" />
+              <SelectValue placeholder="全部" />
             </SelectTrigger>
             <SelectContent position="popper">
-              <SelectItem value="all">All</SelectItem>
-              <SelectItem value={PamSessionStatus.Active}>Active</SelectItem>
-              <SelectItem value={PamSessionStatus.Ended}>Ended</SelectItem>
+              <SelectItem value="all">全部</SelectItem>
+              <SelectItem value={PamSessionStatus.Active}>启用</SelectItem>
+              <SelectItem value={PamSessionStatus.Ended}>已结束</SelectItem>
             </SelectContent>
           </Select>
         </CardContent>
@@ -251,13 +251,13 @@ export const PamSessionsPage = () => {
               <EmptyHeader>
                 <EmptyTitle>
                   {search || statusFilter !== "all"
-                    ? "No sessions match your filters"
-                    : "No sessions found"}
+                    ? "没有符合您筛选条件的会话"
+                    : "未找到会话"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {search || statusFilter !== "all"
-                    ? "Try adjusting your search or filters."
-                    : "Sessions will appear here when users connect to resources."}
+                    ? "请尝试调整搜索条件或筛选器。"
+                    : "当用户连接到资源时，会话将显示在此处。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -266,12 +266,12 @@ export const PamSessionsPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>User</TableHead>
-                <TableHead>Account</TableHead>
-                <TableHead>Folder</TableHead>
-                <TableHead>Started</TableHead>
-                <TableHead>Duration</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>用户</TableHead>
+                <TableHead>账户</TableHead>
+                <TableHead>文件夹</TableHead>
+                <TableHead>已开始</TableHead>
+                <TableHead>时长</TableHead>
+                <TableHead>状态</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -302,7 +302,7 @@ export const PamSessionsPage = () => {
                           {/* identityId is SET NULL on identity deletion; a machine session with a
                               deleted identity has neither actor FK and an empty actorEmail */}
                           {session.identityId || (!session.userId && !session.actorEmail) ? (
-                            "Machine Identity"
+                            "机器身份"
                           ) : (
                             <HighlightText text={session.actorEmail} highlight={search} />
                           )}
@@ -385,8 +385,8 @@ export const PamSessionsPage = () => {
         onOpenChange={(open) => {
           if (!open) setSessionToTerminate(null);
         }}
-        title="Terminate Session"
-        description="Are you sure you want to terminate this session? The user's connection will be immediately dropped."
+        title="终止会话"
+        description="确定要终止此会话吗？用户的连接将立即断开。"
         confirmKey="terminate"
         confirmLabel="Terminate"
         onConfirm={confirmTerminate}

@@ -58,10 +58,10 @@ type Props = {
 type StateFilter = AuditState | "all";
 
 const STATE_FILTERS: { id: StateFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "allow", label: "Allowed" },
-  { id: "conditional", label: "Conditional" },
-  { id: "forbid", label: "Forbidden" }
+  { id: "all", label: "全部" },
+  { id: "allow", label: "允许" },
+  { id: "conditional", label: "按条件" },
+  { id: "forbid", label: "禁止访问" }
 ];
 
 const TARGET_ICON: Record<PermissionAuditTargetType, typeof UserIcon> = {
@@ -173,24 +173,24 @@ export const PermissionAuditSheet = ({
         <SheetHeader className="border-b border-border-subtle px-6 py-5">
           <div className="min-w-0 flex-1">
             <SheetTitle className="flex items-center gap-2">
-              Permission Audit
+              权限审计
               <span className="text-muted">·</span>
               <span className="inline-flex items-center gap-1 text-sm font-normal text-foreground-secondary">
                 <TargetIcon className="size-3.5" />
                 {targetName}
               </span>
-              <Badge variant="info">Effective Access</Badge>
+              <Badge variant="info">生效的访问权限</Badge>
             </SheetTitle>
             <SheetDescription className="mt-1 text-xs">
-              Combined view of all permissions granted to{" "}
+              授予以下对象的全部权限汇总视图{" "}
               <span className="text-foreground">{targetName}</span>
               {projectName ? (
                 <>
                   {" "}
-                  in <span className="text-foreground">{projectName}</span>
+                  在 <span className="text-foreground">{projectName}</span>
                 </>
               ) : null}{" "}
-              — direct roles, group-inherited roles, and additional privileges.
+              — 直接角色、用户组继承角色以及额外特权。
             </SheetDescription>
           </div>
         </SheetHeader>
@@ -217,7 +217,7 @@ export const PermissionAuditSheet = ({
               <SearchIcon className="size-4" />
             </InputGroupAddon>
             <InputGroupInput
-              placeholder="Search resources, actions, or sources..."
+              placeholder="搜索资源、操作或来源..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -230,26 +230,26 @@ export const PermissionAuditSheet = ({
                 size="md"
                 onClick={handleExportCsv}
                 isDisabled={isLoading || resources.length === 0}
-                aria-label="Export CSV"
+                aria-label="导出 CSV"
                 className="shrink-0"
               >
                 <DownloadIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent>Export CSV</TooltipContent>
+            <TooltipContent>导出 CSV</TooltipContent>
           </Tooltip>
 
           <div className="flex shrink-0 items-center gap-3 text-xs text-muted">
             <span className="flex items-center gap-1">
-              <CheckIcon className="size-3 text-success" /> Allow
+              <CheckIcon className="size-3 text-success" /> 允许
             </span>
             <span className="flex items-center gap-1">
-              <SplitIcon className="size-3 text-warning" /> Conditional
+              <SplitIcon className="size-3 text-warning" /> 按条件
             </span>
             <span className="flex items-center gap-1">
-              <BanIcon className="size-3 text-danger" /> Forbid
+              <BanIcon className="size-3 text-danger" /> 禁止
             </span>
-            <span className="flex items-center gap-1 text-muted">— No Grant (Forbid)</span>
+            <span className="flex items-center gap-1 text-muted">— 不授予（禁止）</span>
           </div>
         </div>
 
@@ -272,8 +272,8 @@ export const PermissionAuditSheet = ({
           {!isLoading && filteredResources.length === 0 && (
             <Empty className="rounded-md border border-border">
               <EmptyHeader>
-                <EmptyTitle>No matching resources</EmptyTitle>
-                <EmptyDescription>Try clearing the search or state filter.</EmptyDescription>
+                <EmptyTitle>无匹配的资源</EmptyTitle>
+                <EmptyDescription>请尝试清除搜索词或状态筛选条件。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}

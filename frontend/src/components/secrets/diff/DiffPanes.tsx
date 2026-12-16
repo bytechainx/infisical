@@ -48,7 +48,7 @@ export const DiffPanes = ({
 
   const renderFields = (side: "previous" | "next") => {
     if (!fields.length) {
-      return <span className="text-sm text-muted">No property changes.</span>;
+      return <span className="text-sm text-muted">无属性更改。</span>;
     }
 
     return fields.map((field) => (
@@ -69,9 +69,9 @@ export const DiffPanes = ({
         {showPrevious ? (
           <div className="flex w-full min-w-0 cursor-default flex-col rounded-lg border border-danger/35 bg-danger/5 p-4 @2xl:w-1/2">
             <div className="mb-4 flex flex-row justify-between">
-              <span className="text-md font-medium">Previous {resourceLabel}</span>
+              <span className="text-md font-medium">上一步 {resourceLabel}</span>
               <Badge variant="danger">
-                <CircleXIcon /> Previous
+                <CircleXIcon /> 上一步
               </Badge>
             </div>
             {renderFields("previous")}
@@ -83,11 +83,11 @@ export const DiffPanes = ({
         {showNext ? (
           <div className="flex w-full min-w-0 cursor-default flex-col rounded-lg border border-success/35 bg-success/5 p-4 @2xl:w-1/2">
             <div className="mb-4 flex flex-row justify-between">
-              <span className="text-md font-medium">New {resourceLabel}</span>
+              <span className="text-md font-medium">新建 {resourceLabel}</span>
               <div className="flex items-center gap-2">
                 {newPaneBadge}
                 <Badge variant="success">
-                  <CircleCheckIcon /> New
+                  <CircleCheckIcon /> 新建
                 </Badge>
               </div>
             </div>

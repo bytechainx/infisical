@@ -12,7 +12,7 @@ export const Route = createFileRoute(
     productType: ProjectType.KMS,
     breadcrumbs: [
       {
-        label: "KMIP Servers"
+        label: "KMIP 服务器"
       }
     ]
   })

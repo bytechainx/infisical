@@ -169,7 +169,7 @@ export const AlertsTab = () => {
   const columns: DataTableColumn<TAlert>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       maxWidth: 280,
@@ -179,29 +179,29 @@ export const AlertsTab = () => {
     },
     {
       id: "type",
-      header: "Alert type",
+      header: "告警类型",
       render: (alert) =>
         ALERT_EVENT_LABELS[alert.eventType as TCertificateAlertEventType] ?? alert.eventType
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       render: (alert) => (
         <Badge tone={alert.enabled ? "ok" : "outline"}>
-          {alert.enabled ? "Enabled" : "Disabled"}
+          {alert.enabled ? "已启用" : "已禁用"}
         </Badge>
       )
     },
-    { id: "filters", header: "Filters", render: (alert) => <FiltersSummary alert={alert} /> },
+    { id: "filters", header: "筛选条件", render: (alert) => <FiltersSummary alert={alert} /> },
     {
       id: "before",
-      header: "Alert before",
+      header: "提前告警",
       render: (alert) =>
-        formatAlertBefore(alert.condition?.alertBefore) ?? <Meta mono={false}>None</Meta>
+        formatAlertBefore(alert.condition?.alertBefore) ?? <Meta mono={false}>无</Meta>
     },
     {
       id: "last-run",
-      header: "Last run",
+      header: "上次运行",
       render: (alert) =>
         alert.lastRun ? (
           <Inline gap={8} align="center" wrap={false}>
@@ -213,7 +213,7 @@ export const AlertsTab = () => {
             </Tooltip>
           </Inline>
         ) : (
-          <Meta mono={false}>Never</Meta>
+          <Meta mono={false}>从不</Meta>
         )
     }
   ];
@@ -221,8 +221,8 @@ export const AlertsTab = () => {
   const rowActions: DataTableRowActions<TAlert> = {
     inline: [
       canEdit
-        ? { label: "Edit", icon: "settings", onSelect: (alert) => openWizard(alert) }
-        : { label: "View details", icon: "eye", onSelect: setViewing }
+        ? { label: "编辑", icon: "settings", onSelect: (alert) => openWizard(alert) }
+        : { label: "查看详情", icon: "eye", onSelect: setViewing }
     ],
     renderMenu: (alert) => (
       <>
@@ -232,14 +232,14 @@ export const AlertsTab = () => {
           }}
         >
           <Icon name="copy" />
-          Copy ID
+          复制 ID
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={canEdit ? undefined : RESTRICTED}
           onSelect={() => toggle(alert).catch(() => undefined)}
         >
           <Icon name={alert.enabled ? "x" : "check"} />
-          {alert.enabled ? "Disable" : "Enable"}
+          {alert.enabled ? "禁用" : "启用"}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -248,7 +248,7 @@ export const AlertsTab = () => {
           onSelect={() => setDeleting(alert)}
         >
           <Icon name="trash" />
-          Delete
+          删除
         </DropdownMenuItem>
       </>
     )
@@ -258,15 +258,15 @@ export const AlertsTab = () => {
   return (
     <Stack gap={16}>
       {isError && (
-        <Alert tone="warn" title="Some alerts couldn't be loaded">
+        <Alert tone="warn" title="部分告警无法加载">
           <AlertDescription>
-            Reload the page to try again. Alerts that failed to load aren&apos;t listed.
+            请重新加载页面以重试。加载失败的告警未列出。
           </AlertDescription>
         </Alert>
       )}
       <Card
         variant="framed"
-        title="Alerts"
+        title="告警"
         action={
           <Button
             variant="outline"
@@ -274,13 +274,13 @@ export const AlertsTab = () => {
             disabledReason={canCreate ? undefined : CREATE_RESTRICTED}
             onClick={() => openWizard()}
           >
-            Create alert
+            创建告警
           </Button>
         }
       >
         {hasRows ? (
           <DataTable
-            label="Alerts"
+            label="告警"
             rows={alerts}
             columns={columns}
             rowActions={rowActions}
@@ -293,8 +293,8 @@ export const AlertsTab = () => {
           !isError && (
             <EmptyState
               icon="bell"
-              title="No alerts"
-              description="Create one to get notified about certificate events across Certificate Management."
+              title="暂无告警"
+              description="创建一个以接收证书管理中的证书事件通知。"
             />
           )
         )}
@@ -315,16 +315,15 @@ export const AlertsTab = () => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {deleting?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {deleting?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              The alert and its notification channels are deleted, and it stops sending
-              notifications.
+              该告警及其通知渠道将被删除，且不再发送通知。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -340,7 +339,7 @@ export const AlertsTab = () => {
                 }
               }}
             >
-              Delete alert
+              删除告警
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

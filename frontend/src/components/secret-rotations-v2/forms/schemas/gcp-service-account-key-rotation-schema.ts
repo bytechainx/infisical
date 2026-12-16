@@ -12,12 +12,12 @@ export const GcpServiceAccountKeyRotationSchema = z
       serviceAccountEmail: z
         .string()
         .trim()
-        .min(1, "Service Account Email required")
+        .min(1, "服务账户邮箱为必填项")
         .max(GCP_SERVICE_ACCOUNT_EMAIL_MAX_LENGTH)
-        .email("Service Account Email must be a valid email address")
+        .email("服务账户邮箱必须是有效的电子邮箱地址")
     }),
     secretsMapping: z.object({
-      serviceAccountKey: z.string().trim().min(1, "Service Account Key secret name required")
+      serviceAccountKey: z.string().trim().min(1, "必须填写服务账户密钥的名称")
     })
   })
   .merge(BaseSecretRotationSchema);

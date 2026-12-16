@@ -67,7 +67,7 @@ const Page = withPermission(
       });
 
       createNotification({
-        text: "Successfully deactivated user in organization",
+        text: "已成功在组织中停用该用户",
         type: "success"
       });
 
@@ -81,7 +81,7 @@ const Page = withPermission(
       });
 
       createNotification({
-        text: "Successfully removed user from org",
+        text: "已成功从组织中移除用户",
         type: "success"
       });
 
@@ -108,7 +108,7 @@ const Page = withPermission(
               className="mb-4 flex w-fit items-center gap-x-1 text-sm text-muted transition duration-100 hover:text-muted/80"
             >
               <ChevronLeftIcon size={16} />
-              {isSubOrganization ? "Sub-" : ""}Organization Users
+              {isSubOrganization ? "子" : ""}组织用户
             </Link>
             <PageHeader
               scope={isSubOrganization ? "namespace" : "org"}
@@ -118,15 +118,15 @@ const Page = withPermission(
                   : (membership.user.username ??
                     membership.user.email ??
                     membership.inviteEmail ??
-                    "Unknown User")
+                    "未知用户")
               }
-              description={`Configure and manage${isSubOrganization ? " sub-" : " "}organization user membership`}
+              description={`配置并管理${isSubOrganization ? " sub-" : " "}组织用户成员资格`}
             >
               {userId !== membership.user.id && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline">
-                      Options
+                      选项
                       <EllipsisIcon />
                     </Button>
                   </DropdownMenuTrigger>
@@ -135,12 +135,12 @@ const Page = withPermission(
                       onClick={async () => {
                         if (!(await copyToClipboardOrNotify(membership.user.id))) return;
                         createNotification({
-                          text: "User ID copied to clipboard",
+                          text: "用户 ID 已复制到剪贴板",
                           type: "info"
                         });
                       }}
                     >
-                      Copy User ID
+                      复制用户 ID
                     </DropdownMenuItem>
                     <OrgPermissionCan
                       I={OrgPermissionMemberActions.Edit}
@@ -158,7 +158,7 @@ const Page = withPermission(
                             })
                           }
                         >
-                          Edit User
+                          编辑用户
                         </DropdownMenuItem>
                       )}
                     </OrgPermissionCan>
@@ -188,7 +188,7 @@ const Page = withPermission(
                             });
                           }}
                         >
-                          {`${membership.isActive ? "Deactivate" : "Activate"} User`}
+                          {`${membership.isActive ? "Deactivate" : "Activate"} 用户`}
                         </DropdownMenuItem>
                       )}
                     </OrgPermissionCan>
@@ -207,7 +207,7 @@ const Page = withPermission(
                             });
                           }}
                         >
-                          Remove User
+                          移除用户
                         </DropdownMenuItem>
                       )}
                     </OrgPermissionCan>
@@ -227,10 +227,8 @@ const Page = withPermission(
         )}
         <ConfirmationAlertDialog
           isOpen={popUp.removeMember.isOpen}
-          title={`Are you sure you want to remove member with username ${
-            (popUp?.removeMember?.data as { username: string })?.username || ""
-          }?`}
-          description="This action is irreversible."
+          title={`确定要移除用户名为 ${(popUp?.removeMember?.data as { username: string })?.username || ""} 的成员吗？`}
+          description="此操作不可逆。"
           onOpenChange={(isOpen) => handlePopUpToggle("removeMember", isOpen)}
           confirmKey="confirm"
           onConfirm={() =>
@@ -241,10 +239,8 @@ const Page = withPermission(
         />
         <ConfirmationAlertDialog
           isOpen={popUp.deactivateMember.isOpen}
-          title={`Are you sure you want to deactivate member with username ${
-            (popUp?.deactivateMember?.data as { username: string })?.username || ""
-          }?`}
-          description="This action is irreversible."
+          title={`确定要停用用户名为 ${(popUp?.deactivateMember?.data as { username: string })?.username || ""} 的成员吗？`}
+          description="此操作不可逆。"
           onOpenChange={(isOpen) => handlePopUpToggle("deactivateMember", isOpen)}
           confirmKey="confirm"
           onConfirm={() =>

@@ -37,7 +37,7 @@ export const IdentitySpiffeAuthContent = ({ identityId }: ViewAuthMethodProps) =
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find SPIFFE Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 SPIFFE Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -47,22 +47,22 @@ export const IdentitySpiffeAuthContent = ({ identityId }: ViewAuthMethodProps) =
 
   return (
     <DetailGroup className="grid grid-cols-2 gap-x-6 gap-y-5">
-      <IdentityAuthFieldDisplay className="col-span-2" label="Trust Domain">
+      <IdentityAuthFieldDisplay className="col-span-2" label="信任域">
         {data.trustDomain}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed SPIFFE IDs">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的 SPIFFE ID">
         {data.allowedSpiffeIds
           ?.split(",")
           .map((id) => id.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Audiences">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的受众">
         {data.allowedAudiences
           ?.split(",")
           .map((aud) => aud.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Trust Bundle Profile">
+      <IdentityAuthFieldDisplay label="信任包配置文件">
         {PROFILE_DISPLAY_MAP[dist.profile] || dist.profile}
       </IdentityAuthFieldDisplay>
       {dist.profile === SpiffeTrustBundleProfile.STATIC ? (
@@ -72,7 +72,7 @@ export const IdentitySpiffeAuthContent = ({ identityId }: ViewAuthMethodProps) =
               <TooltipTrigger asChild>
                 <Badge variant="neutral">
                   <EyeIcon />
-                  Reveal
+                  显示
                 </Badge>
               </TooltipTrigger>
               <TooltipContent side="right" className="max-w-xl p-2">
@@ -85,16 +85,16 @@ export const IdentitySpiffeAuthContent = ({ identityId }: ViewAuthMethodProps) =
         </IdentityAuthFieldDisplay>
       ) : (
         <>
-          <IdentityAuthFieldDisplay className="col-span-2" label="Bundle Endpoint URL">
+          <IdentityAuthFieldDisplay className="col-span-2" label="Bundle 端点 URL">
             {dist.endpointUrl}
           </IdentityAuthFieldDisplay>
-          <IdentityAuthFieldDisplay className="col-span-2" label="Root CA Certificate">
+          <IdentityAuthFieldDisplay className="col-span-2" label="根 CA 证书">
             {dist.caCert && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Badge variant="neutral">
                     <EyeIcon />
-                    Reveal
+                    显示
                   </Badge>
                 </TooltipTrigger>
                 <TooltipContent side="right" className="max-w-xl p-2">
@@ -103,12 +103,12 @@ export const IdentitySpiffeAuthContent = ({ identityId }: ViewAuthMethodProps) =
               </Tooltip>
             )}
           </IdentityAuthFieldDisplay>
-          <IdentityAuthFieldDisplay label="Last Refreshed">
+          <IdentityAuthFieldDisplay label="上次刷新时间">
             {dist.cachedBundleLastRefreshedAt
               ? new Date(dist.cachedBundleLastRefreshedAt).toLocaleString()
               : null}
           </IdentityAuthFieldDisplay>
-          <IdentityAuthFieldDisplay label="Bundle Refresh Hint (seconds)">
+          <IdentityAuthFieldDisplay label="Bundle 刷新提示（秒）">
             {dist.refreshHintSeconds}
           </IdentityAuthFieldDisplay>
         </>

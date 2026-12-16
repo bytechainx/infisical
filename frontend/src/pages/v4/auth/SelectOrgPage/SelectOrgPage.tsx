@@ -114,15 +114,15 @@ const SelectOrgView = ({
   return (
     <AuthPage
       pageTitle="Select Organization"
-      title="Choose an organization"
+      title="选择组织"
       description={
         <>
-          Signed in as <span className={styles.recipient}>{username}</span>
+          已登录为 <span className={styles.recipient}>{username}</span>
         </>
       }
       titleAction={
         <Button type="button" variant="link" onClick={onSignOut}>
-          Sign out
+          退出登录
         </Button>
       }
       variant="focused"
@@ -133,8 +133,8 @@ const SelectOrgView = ({
           icon="search"
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
-          placeholder={rootOrg ? "Search sub-organizations" : "Search organizations"}
-          aria-label={rootOrg ? "Search sub-organizations" : "Search organizations"}
+          placeholder={rootOrg ? "搜索子组织" : "搜索组织"}
+          aria-label={rootOrg ? "搜索子组织" : "搜索组织"}
         />
         {rootOrg && (
           <div>
@@ -148,12 +148,12 @@ const SelectOrgView = ({
                 setSearchTerm("");
               }}
             >
-              All organizations
+              所有组织
             </Button>
           </div>
         )}
         <List
-          label={rootOrg ? `${rootOrg.name} sub-organizations` : "Your organizations"}
+          label={rootOrg ? `${rootOrg.name} 个子组织` : "您的组织"}
           loading={isLoading}
           empty={rootOrg ? "No sub-organizations found" : "No organizations found"}
         >
@@ -168,7 +168,7 @@ const SelectOrgView = ({
               <ListRow
                 key={row.id}
                 value={row.id}
-                label={`Log in to ${row.name}`}
+                label={`登录到 ${row.name}`}
                 title={row.name}
                 description={description}
                 onClick={() => onSelect(row.org, row.subOrgId)}
@@ -178,13 +178,13 @@ const SelectOrgView = ({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      aria-label={`View sub-organizations of ${row.name}`}
+                      aria-label={`查看 ${row.name} 的子组织`}
                       onClick={() => {
                         setRootOrgId(row.org.id);
                         setSearchTerm("");
                       }}
                     >
-                      {subOrgCount} sub-{subOrgCount === 1 ? "organization" : "organizations"}
+                      {subOrgCount} sub-{subOrgCount === 1 ? "组织" : "组织"}
                     </Button>
                   ) : undefined
                 }
@@ -238,7 +238,7 @@ const LiveSelectOrg = () => {
     const canBypassOrgAuth = org.bypassOrgAuthEnabled && isBreakglassRoute;
 
     if (isBreakglassRoute && !org.bypassOrgAuthEnabled) {
-      toast.error("This organization does not have bypass org auth enabled");
+      toast.error("此组织未启用“绕过组织身份验证”");
       return;
     }
 
@@ -262,7 +262,7 @@ const LiveSelectOrg = () => {
         await handleLogout();
         return;
       }
-      toast.error(error?.response?.data?.message || "Failed to select organization.");
+      toast.error(error?.response?.data?.message || "选择组织失败。");
       return;
     }
 
@@ -301,7 +301,7 @@ const LiveSelectOrg = () => {
     }
 
     setAuthToken(token);
-    toast.success("Successfully logged in");
+    toast.success("登录成功");
     if (needsFactorSetup) {
       navigate({ to: "/personal-settings", search: { selectedTab: "authentication" } });
       return;
@@ -337,7 +337,7 @@ const LiveSelectOrg = () => {
     }
   }, [mfaMethodFromSearch, orgs?.length, orgId]);
 
-  if (userLoading || !user) return <Loader size="page" label="Loading" className="flex-1" />;
+  if (userLoading || !user) return <Loader size="page" label="加载中" className="flex-1" />;
 
   if (shouldShowMfa) {
     return (
@@ -348,7 +348,7 @@ const LiveSelectOrg = () => {
         onSessionExpired={async () => {
           setShouldShowMfa(false);
           if (!mfaOrgInfo.current) return;
-          toast.info("Your verification session expired, so we started a new one.");
+          toast.info("您的验证会话已过期，我们已为您开启新的验证会话。");
           await handleSelectOrganization(mfaOrgInfo.current.rootOrg, mfaOrgInfo.current.subOrgId);
         }}
         successCallback={(options) =>

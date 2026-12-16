@@ -27,7 +27,7 @@ export const IdentityGcpAuthContent = ({ identityId }: ViewAuthMethodProps) => {
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find GCP Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 GCP Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -41,10 +41,10 @@ export const IdentityGcpAuthContent = ({ identityId }: ViewAuthMethodProps) => {
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay label="Type">
-        {data.type === "gce" ? "GCP ID Token Auth" : "GCP IAM Auth"}
+      <IdentityAuthFieldDisplay label="类型">
+        {data.type === "gce" ? "GCP ID 令牌认证" : "GCP IAM 认证"}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Service Account Emails">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的服务账户邮箱">
         {data.allowedServiceAccounts
           ?.split(",")
           .map((account) => account.trim())
@@ -52,13 +52,13 @@ export const IdentityGcpAuthContent = ({ identityId }: ViewAuthMethodProps) => {
       </IdentityAuthFieldDisplay>
       {data.type === "gce" && (
         <>
-          <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Projects">
+          <IdentityAuthFieldDisplay className="col-span-2" label="允许的项目">
             {data.allowedProjects
               ?.split(",")
               .map((project) => project.trim())
               .join(", ")}
           </IdentityAuthFieldDisplay>
-          <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Zones">
+          <IdentityAuthFieldDisplay className="col-span-2" label="允许的区域">
             {data.allowedZones
               ?.split(",")
               .map((zone) => zone.trim())

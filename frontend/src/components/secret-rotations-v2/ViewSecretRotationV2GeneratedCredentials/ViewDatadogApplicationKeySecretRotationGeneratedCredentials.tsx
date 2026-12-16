@@ -19,20 +19,20 @@ export const ViewDatadogApplicationKeySecretRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Application Key ID">
+          <CredentialDisplay label="应用密钥 ID">
             {activeCredentials?.applicationKeyId}
           </CredentialDisplay>
-          <CredentialDisplay isSensitive label="Application Key">
+          <CredentialDisplay isSensitive label="应用密钥">
             {activeCredentials?.applicationKey}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Application Key ID">
+          <CredentialDisplay label="应用密钥 ID">
             {inactiveCredentials?.applicationKeyId}
           </CredentialDisplay>
-          <CredentialDisplay isSensitive label="Application Key">
+          <CredentialDisplay isSensitive label="应用密钥">
             {inactiveCredentials?.applicationKey}
           </CredentialDisplay>
         </>

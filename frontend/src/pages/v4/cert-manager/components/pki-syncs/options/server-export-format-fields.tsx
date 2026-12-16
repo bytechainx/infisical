@@ -41,7 +41,7 @@ export function ServerExportFormatFields({ isUpdate }: { isUpdate?: boolean }) {
   return (
     <>
       <Field
-        label="Export format"
+        label="导出格式"
         help="PEM writes separate certificate, chain, and key files. PKCS#12 writes a single password-protected .pfx bundle. Java KeyStore writes a password-protected .jks keystore for Java servers such as Tomcat and WebLogic."
         error={exportFormatField.error}
       >
@@ -54,22 +54,21 @@ export function ServerExportFormatFields({ isUpdate }: { isUpdate?: boolean }) {
               value: format,
               label: PKI_SYNC_EXPORT_FORMAT_LABELS[format],
               disabled,
-              description: disabled ? "Not available in FIPS mode" : undefined
+              description: disabled ? "FIPS 模式下不可用" : undefined
             };
           })}
           invalid={Boolean(exportFormatField.error)}
         />
       </Field>
       {exportFormat === PkiSyncExportFormat.Jks && isJksBlockedByFips && (
-        <Alert tone="warn" title="JKS isn't available in FIPS mode">
-          The format can only protect private keys with cryptography that is not FIPS-approved, so
-          this sync will not deliver certificates. Switch the export format to PEM.
+        <Alert tone="warn" title="FIPS 模式下不支持 JKS">
+          该格式仅能使用未经 FIPS 批准的加密算法保护私钥，因此此同步不会分发证书。请将导出格式切换为 PEM。
         </Alert>
       )}
       {exportFormat === PkiSyncExportFormat.Pem && (
         <>
           <Field
-            label="Certificate file extension"
+            label="证书文件扩展名"
             help="The extension for the certificate and chain files. Both hold the same PEM-encoded content; choose the one the consuming service expects."
             error={pemExtension.error}
           >
@@ -82,15 +81,15 @@ export function ServerExportFormatFields({ isUpdate }: { isUpdate?: boolean }) {
           </Field>
           <SyncSwitchField
             name="syncOptions.combineCertificateChain"
-            label="Combine certificate and chain"
-            description="When enabled, the certificate file holds the leaf certificate followed by the chain (a full-chain file, as nginx expects) and no separate chain file is written."
+            label="合并证书与证书链"
+            description="启用时，证书文件将依次包含叶证书和证书链（即 nginx 所需的完整证书链文件），不再单独写入证书链文件。"
           />
         </>
       )}
       {isKeystore && (
         <>
           <Field
-            label={`${keystoreLabel} password`}
+            label={`${keystoreLabel} 密码`}
             help={
               isUpdate
                 ? `Protects the ${keystoreFile}. Leave blank to keep the current password.`
@@ -103,31 +102,31 @@ export function ServerExportFormatFields({ isUpdate }: { isUpdate?: boolean }) {
               type="password"
               value={exportPassword.value ?? ""}
               onChange={(event) => exportPassword.onChange(event.target.value)}
-              placeholder="Enter a password"
+              placeholder="输入密码"
               autoComplete="new-password"
               invalid={Boolean(exportPassword.error)}
             />
           </Field>
           <TextField
             name="syncOptions.keystoreAlias"
-            label="Keystore alias"
+            label="密钥库别名"
             help="The alias of the private key entry, for example the value of Tomcat's certificateKeyAlias. Defaults to the certificate's file name. Each renewal replaces the entry under this alias."
-            placeholder="Defaults to the certificate file name"
+            placeholder="默认为证书文件名"
           />
         </>
       )}
       {exportFormat === PkiSyncExportFormat.Jks && (
         <SyncSwitchField
           name="syncOptions.includeTruststore"
-          label="Include truststore"
-          description="When enabled, a separate .truststore.jks file holding the certificate's CA chain and root CA as trusted entries is written next to the keystore. It uses the same password."
+          label="包含信任库"
+          description="启用时，会在密钥库旁额外写入一个 .truststore.jks 文件，其中包含证书的 CA 链和根 CA 作为受信任条目，并使用相同的密码。"
         />
       )}
       {!isKeystore && (
         <SyncSwitchField
           name="syncOptions.includePrivateKey"
-          label="Include private key"
-          description="When enabled, the certificate's private key is written alongside the certificate as a .key file. The sync fails for a certificate whose key is not available (for example, one issued from an external CSR)."
+          label="包含私钥"
+          description="启用时，证书的私钥将作为 .key 文件与证书一同写入。对于密钥不可用的证书（例如由外部 CSR 签发的证书），同步将失败。"
           defaultChecked
         />
       )}

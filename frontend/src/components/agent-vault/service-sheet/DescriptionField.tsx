@@ -23,7 +23,7 @@ export const DescriptionField = ({ placeholder }: { placeholder: string }) => {
       render={({ field, fieldState }) => (
         <Field>
           <FieldLabel htmlFor={inputId}>
-            Description <span className="text-muted">(optional)</span>
+            描述 <span className="text-muted">（可选）</span>
           </FieldLabel>
           <FieldContent>
             <Input
@@ -33,7 +33,7 @@ export const DescriptionField = ({ placeholder }: { placeholder: string }) => {
               isError={Boolean(fieldState.error)}
             />
             <FieldDescription>
-              Agents in a session can read this, so never include credentials.
+              会话中的 Agent 可以读取此内容，因此切勿包含凭据。
             </FieldDescription>
             <FieldError>{fieldState.error?.message}</FieldError>
           </FieldContent>

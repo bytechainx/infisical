@@ -46,8 +46,8 @@ const AssignForm = ({ cert, onClose }: { cert: TCertificate; onClose: () => void
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title={`Assign ${name} to an application`}
-        description="Once assigned, the certificate can't move to another application."
+        title={`将 ${name} 分配给应用`}
+        description="一旦分配，该证书便无法移至其他应用。"
         open
         onOpenChange={(next) => {
           if (next || assign.isPending) return;
@@ -57,14 +57,14 @@ const AssignForm = ({ cert, onClose }: { cert: TCertificate; onClose: () => void
         onComplete={submit}
         steps={[
           {
-            title: "Application",
+            title: "应用",
             disabledReason: applicationId ? undefined : "Select an application",
             content: (
-              <Field label="Application">
+              <Field label="应用">
                 <Combobox
-                  label="Application"
-                  placeholder="Select an application"
-                  emptyText={isPending ? "Loading" : "No applications yet"}
+                  label="应用"
+                  placeholder="选择应用"
+                  emptyText={isPending ? "加载中" : "暂无应用"}
                   noMatchText="No matching applications"
                   options={options}
                   value={applicationId}
@@ -79,7 +79,7 @@ const AssignForm = ({ cert, onClose }: { cert: TCertificate; onClose: () => void
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The selected application will be lost."
+        description="所选应用将会丢失。"
       />
     </>
   );

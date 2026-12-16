@@ -155,14 +155,14 @@ const RuleRow = ({
         <InlineGrow>
           <Inline gap={8} align="center">
             <OptionSelect
-              label={`${label} type`}
+              label={`${label} 类型`}
               width="xs"
               options={options}
               value={type}
               onChange={(next) => onChange({ type: next })}
             />
             <Select
-              aria-label={`${label} rule`}
+              aria-label={`${label} 规则`}
               width="xs"
               options={EFFECT_OPTIONS}
               value={effect}
@@ -172,7 +172,7 @@ const RuleRow = ({
           </Inline>
         </InlineGrow>
         <Button variant="ghost" icon="trash" iconOnly onClick={onRemove}>
-          {`Remove ${label.toLowerCase()}`}
+          {`移除 ${label.toLowerCase()}`}
         </Button>
       </Inline>
       {error ? (
@@ -228,9 +228,9 @@ export const SanValueCombobox = ({
   return (
     <Combobox
       ref={trigger}
-      label="SAN value"
+      label="SAN 值"
       placeholder={SAN_PLACEHOLDERS[type]}
-      searchPlaceholder="Type a value"
+      searchPlaceholder="输入值"
       mono={Boolean(literal)}
       aria-describedby={describedBy}
       invalid={Boolean(describedBy)}
@@ -239,7 +239,7 @@ export const SanValueCombobox = ({
         {
           value: COMMON_NAME_REFERENCE,
           label: COMMON_NAME_REFERENCE_LABEL,
-          description: "The common name of each request",
+          description: "每个请求的公用名",
           keywords: [COMMON_NAME_REFERENCE]
         },
         ...(literal ? [{ value, label: value }] : [])
@@ -351,18 +351,18 @@ const ExtensionRuleDialog = ({
         >
           <DialogHeader>
             <DialogTitle>
-              {rule ? "Edit custom extension rule" : "Add custom extension rule"}
+              {rule ? "编辑自定义扩展规则" : "添加自定义扩展规则"}
             </DialogTitle>
           </DialogHeader>
           <Stack gap={16}>
             <Field
-              label="Object identifier"
-              description="Add several rules for one OID to accept more than one value."
+              label="对象标识符"
+              description="为一个 OID 添加多条规则以接受多个值。"
               error={error}
             >
               <Combobox
-                label="Object identifier"
-                placeholder="Select or enter an OID"
+                label="对象标识符"
+                placeholder="选择或输入 OID"
                 mono
                 invalid={Boolean(error)}
                 options={oidOptions([draft.oid])}
@@ -379,21 +379,21 @@ const ExtensionRuleDialog = ({
               />
             </Field>
             <Field
-              label="Name"
+              label="名称"
               optional={!preset}
-              description={preset ? "Infisical names this extension." : undefined}
+              description={preset ? "Infisical 将为此扩展命名。" : undefined}
             >
               <Input
-                placeholder="Device compliance marker"
+                placeholder="设备合规标记"
                 value={preset ? extensionLabel(draft.oid) : draft.label}
                 disabled={preset}
                 autoComplete="off"
                 onChange={(event) => set({ label: event.target.value })}
               />
             </Field>
-            <Field label="Rule">
+            <Field label="规则">
               <Select
-                aria-label="Rule"
+                aria-label="规则"
                 options={(["allowed", "required", "denied"] as const).map((value) => ({
                   value,
                   label: POLICY_STATE_LABELS[value]
@@ -403,11 +403,11 @@ const ExtensionRuleDialog = ({
               />
             </Field>
             <Field
-              label="Criticality"
-              description={preset ? "Fixed by this extension's specification." : undefined}
+              label="严重程度"
+              description={preset ? "由该扩展规范固定。" : undefined}
             >
               <Select
-                aria-label="Criticality"
+                aria-label="严重程度"
                 disabled={preset}
                 options={[
                   { value: ANY_CRITICALITY, label: CRITICALITY_LABELS[""] },
@@ -426,8 +426,8 @@ const ExtensionRuleDialog = ({
               />
             </Field>
             <Field
-              label="Value pattern"
-              description="One value this rule matches, with * as a wildcard. Use * alone for any value."
+              label="值模式"
+              description="此规则匹配的单个值，可使用 * 作为通配符。单独使用 * 表示匹配任意值。"
             >
               <Input
                 mono
@@ -441,10 +441,10 @@ const ExtensionRuleDialog = ({
           <DialogFooter>
             <Inline gap={8} justify="end">
               <Button variant="outline" type="button" onClick={onClose}>
-                Cancel
+                取消
               </Button>
               <Button variant="accent" type="submit">
-                {rule ? "Save rule" : "Add rule"}
+                {rule ? "保存规则" : "添加规则"}
               </Button>
             </Inline>
           </DialogFooter>
@@ -497,10 +497,10 @@ const BasicsStep = ({
     <div className={styles.sections}>
       <Stack gap={16}>
         <Field
-          label="Policy name"
+          label="策略名称"
           description={
             defaultName
-              ? "Pre-filled from the profile name. Edit it if other profiles will share this policy."
+              ? "已根据配置文件名称预填。如果其他配置文件将共享此策略，请进行编辑。"
               : undefined
           }
           error={errors.name}
@@ -520,14 +520,14 @@ const BasicsStep = ({
           />
         </Field>
         <Field
-          label="Preset"
-          description="Fills every step with a recommended baseline that you can refine."
+          label="预设"
+          description="为每个步骤填充推荐基线，您可在后续进一步调整。"
           wide
         >
           <Combobox
-            label="Preset"
+            label="预设"
             options={[
-              { value: "custom", label: "Custom" },
+              { value: "custom", label: "自定义" },
               ...POLICY_PRESETS.map((preset) => ({
                 value: preset.id,
                 label: preset.name
@@ -548,12 +548,12 @@ const BasicsStep = ({
       </Stack>
       <Separator />
       <Stack gap={8}>
-        <Eyebrow>Optional</Eyebrow>
-        <Field label="Description" error={errors.description} wide>
+        <Eyebrow>可选</Eyebrow>
+        <Field label="描述" error={errors.description} wide>
           <Textarea
             rows={3}
             value={draft.description}
-            placeholder="What this policy enforces"
+            placeholder="此策略强制执行的内容"
             onChange={(event) =>
               setDraft((current) => ({
                 ...current,
@@ -614,7 +614,7 @@ const SubjectStep = ({
   return (
     <div className={styles.sections}>
       <SectionToggle
-        label="Restrict subject attributes"
+        label="限制主体属性"
         checked={draft.restrict.subject}
         onCheckedChange={(on) => restrict("subject", on, { attributes: [] })}
       >
@@ -622,14 +622,13 @@ const SubjectStep = ({
           <Stack gap={12}>
             {draft.attributes.length === 0 && (
               <SmallText muted>
-                No attributes yet, so certificates from this policy cannot include any subject
-                attributes.
+                暂无属性，因此根据此策略颁发的证书不能包含任何使用者属性。
               </SmallText>
             )}
             {draft.attributes.map((rule) => (
               <RuleRow
                 key={rule.key}
-                label="Subject attribute"
+                label="主题属性"
                 type={rule.type}
                 options={subjectOptions}
                 effect={rule.effect}
@@ -648,7 +647,7 @@ const SubjectStep = ({
               >
                 {(describedBy) => (
                   <Input
-                    aria-label="Subject attribute value"
+                    aria-label="主题属性值"
                     aria-describedby={describedBy}
                     invalid={Boolean(describedBy)}
                     mono={rule.type === "domain_component"}
@@ -657,10 +656,8 @@ const SubjectStep = ({
                     autoComplete="off"
                     trailing={
                       rule.type === "domain_component" ? (
-                        <FieldHelp label="Domain component format">
-                          Enter the components most specific first, separated by commas:
-                          corp,example,com matches DC=corp,DC=example,DC=com. A * matches one
-                          component. A denied chain is rejected wherever it appears.
+                        <FieldHelp label="域组件格式">
+                          按从最具体到最通用的顺序输入组件，用逗号分隔：corp,example,com 匹配 DC=corp,DC=example,DC=com。* 匹配一个组件。被拒绝的链无论出现在何处都会被驳回。
                         </FieldHelp>
                       ) : undefined
                     }
@@ -688,7 +685,7 @@ const SubjectStep = ({
                   })
                 }
               >
-                Add attribute
+                添加属性
               </Button>
             </div>
           </Stack>
@@ -696,7 +693,7 @@ const SubjectStep = ({
       </SectionToggle>
       <Separator />
       <SectionToggle
-        label="Restrict subject alternative names"
+        label="限制主体备用名称"
         checked={draft.restrict.sans}
         onCheckedChange={(on) => restrict("sans", on, { sans: [] })}
       >
@@ -704,8 +701,7 @@ const SubjectStep = ({
           <Stack gap={12}>
             {draft.sans.length === 0 && (
               <SmallText muted>
-                No SANs yet, so certificates from this policy cannot include any subject alternative
-                names.
+                暂无 SAN，因此根据此策略颁发的证书不能包含任何使用者可选名称（SAN）。
               </SmallText>
             )}
             {draft.sans.map((rule) => (
@@ -757,7 +753,7 @@ const SubjectStep = ({
                   })
                 }
               >
-                Add SAN
+                添加 SAN
               </Button>
             </div>
           </Stack>
@@ -767,17 +763,14 @@ const SubjectStep = ({
       <Stack gap={12}>
         <Switch
           layout="row"
-          label="Allow wildcards in the common name and DNS SANs"
-          description="When off, a common name or DNS SAN containing *, such as *.example.com, is refused, even when a rule allows it."
+          label="允许在公用名和 DNS SAN 中使用通配符"
+          description="关闭时，即使规则允许，包含 * 的通用名称或 DNS SAN（例如 *.example.com）也会被拒绝。"
           checked={draft.allowWildcardCertificates}
           onCheckedChange={(on) => change({ allowWildcardCertificates: on })}
         />
         {wasAllowingWildcards && !draft.allowWildcardCertificates && (
           <Alert tone="warn">
-            Once saved, this policy refuses requests that rely on a wildcard default common name or
-            DNS SAN, renewals that keep a wildcard name, and wildcard requests still waiting for
-            approval. A wildcard certificate whose renewal is refused stops renewing automatically,
-            even if you turn this back on, until you renew it manually.
+            保存后，此策略将拒绝依赖通配符默认公用名或 DNS SAN 的请求、保留通配符名称的续期请求，以及仍在等待审批的通配符请求。续期被拒绝的通配符证书将停止自动续期，即使之后重新开启此选项也不会恢复，直到您手动续期为止。
           </Alert>
         )}
       </Stack>
@@ -841,14 +834,14 @@ const AlgorithmsStep = ({
                 <Inline gap={8} align="center">
                   {labelText}
                   <Badge size="sm" tone="info">
-                    Enterprise
+                    企业版
                   </Badge>
                 </Inline>
               ) : (
                 labelText
               )
             }
-            description={fipsUnavailable ? "Not available in FIPS mode" : undefined}
+            description={fipsUnavailable ? "FIPS 模式下不可用" : undefined}
             checked={isSelected}
             disabled={!isSelected && fipsUnavailable}
             onCheckedChange={(checked) => toggleAlgorithm(key, algorithm, checked === true, clear)}
@@ -860,7 +853,7 @@ const AlgorithmsStep = ({
   return (
     <div className={styles.sections}>
       <SectionToggle
-        label="Restrict signature algorithms"
+        label="限制签名算法"
         checked={draft.restrict.signature}
         error={errors.signature}
         onCheckedChange={(on) => {
@@ -875,7 +868,7 @@ const AlgorithmsStep = ({
       </SectionToggle>
       <Separator />
       <SectionToggle
-        label="Restrict key algorithms"
+        label="限制密钥算法"
         checked={draft.restrict.keyAlgorithm}
         error={errors.keyAlgorithm}
         onCheckedChange={(on) => {
@@ -901,7 +894,7 @@ const UsagesStep = ({
   return (
     <div className={styles.sections}>
       <SectionToggle
-        label="Restrict key usages"
+        label="限制密钥用法"
         checked={draft.restrict.keyUsages}
         onCheckedChange={(on) => {
           restrict("keyUsages", on, {
@@ -919,7 +912,7 @@ const UsagesStep = ({
       </SectionToggle>
       <Separator />
       <SectionToggle
-        label="Restrict extended key usages"
+        label="限制扩展密钥用法"
         checked={draft.restrict.extendedKeyUsages}
         onCheckedChange={(on) =>
           restrict("extendedKeyUsages", on, {
@@ -948,7 +941,7 @@ const ExtensionsStep = ({
   const extensionColumns: DataTableColumn<ExtensionRule>[] = [
     {
       id: "extension",
-      header: "Extension",
+      header: "扩展",
       primary: true,
       grow: true,
       text: (rule) => extensionLabel(rule.oid, rule.label),
@@ -957,14 +950,14 @@ const ExtensionsStep = ({
     },
     {
       id: "rule",
-      header: "Rule",
+      header: "规则",
       width: 96,
       text: (rule) => POLICY_STATE_LABELS[rule.effect],
       render: (rule) => POLICY_STATE_LABELS[rule.effect]
     },
     {
       id: "criticality",
-      header: "Criticality",
+      header: "严重程度",
       width: 200,
       wrap: true,
       text: (rule) => CRITICALITY_LABELS[presetCriticality(rule.oid) ?? rule.critical],
@@ -972,7 +965,7 @@ const ExtensionsStep = ({
     },
     {
       id: "value",
-      header: "Value pattern",
+      header: "值模式",
       width: 160,
       mono: true,
       text: (rule) => rule.value,
@@ -983,7 +976,7 @@ const ExtensionsStep = ({
   return (
     <>
       <SectionToggle
-        label="Restrict custom extensions"
+        label="限制自定义扩展"
         checked={draft.restrict.customExtensions}
         error={errors.extensions}
         onCheckedChange={(on) => {
@@ -997,11 +990,11 @@ const ExtensionsStep = ({
         <Stack gap={12}>
           {draft.customExtensions.length === 0 ? (
             <SmallText muted>
-              No rules yet, so certificates from this policy cannot include any custom extensions.
+              暂无规则，因此基于此策略签发的证书不能包含任何自定义扩展。
             </SmallText>
           ) : (
             <DataTable
-              label="Custom extension rules"
+              label="自定义扩展规则"
               rows={draft.customExtensions}
               columns={extensionColumns}
               getRowId={(rule) => rule.key}
@@ -1011,7 +1004,7 @@ const ExtensionsStep = ({
                   <>
                     <DropdownMenuItem onSelect={() => setEditingRule(rule)}>
                       <Icon name="pencil" />
-                      Edit rule
+                      编辑规则
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -1028,7 +1021,7 @@ const ExtensionsStep = ({
                       }
                     >
                       <Icon name="trash" />
-                      Remove rule
+                      移除规则
                     </DropdownMenuItem>
                   </>
                 )
@@ -1037,7 +1030,7 @@ const ExtensionsStep = ({
           )}
           <div>
             <Button variant="outline" size="sm" icon="plus" onClick={() => setEditingRule("new")}>
-              Add rule
+              添加规则
             </Button>
           </div>
         </Stack>
@@ -1074,12 +1067,12 @@ const ConstraintsStep = ({
   return (
     <div className={styles.sections}>
       <SectionToggle
-        label="Set maximum validity"
+        label="设置最长有效期"
         checked={draft.restrict.validity}
         onCheckedChange={(on) => restrict("validity", on)}
       >
         <Inline gap={12} align="end">
-          <Field label="Duration">
+          <Field label="时长">
             <Input
               type="number"
               min={1}
@@ -1104,9 +1097,9 @@ const ConstraintsStep = ({
               }}
             />
           </Field>
-          <Field label="Unit">
+          <Field label="单位">
             <Select
-              aria-label="Unit"
+              aria-label="单位"
               width="sm"
               options={DURATION_UNITS}
               value={draft.validity.unit}
@@ -1124,14 +1117,14 @@ const ConstraintsStep = ({
       </SectionToggle>
       <Separator />
       <SectionToggle
-        label="Configure basic constraints"
+        label="配置基本约束"
         checked={draft.restrict.basicConstraints}
         onCheckedChange={(on) => restrict("basicConstraints", on)}
       >
         <Stack gap={16}>
-          <Field label="CA certificate (isCA)" wide>
+          <Field label="CA 证书 (isCA)" wide>
             <Select
-              aria-label="CA certificate"
+              aria-label="CA 证书"
               options={POLICY_STATE_OPTIONS}
               value={draft.basicConstraints.isCA}
               onChange={(isCA) =>
@@ -1146,9 +1139,9 @@ const ConstraintsStep = ({
           </Field>
           {draft.basicConstraints.isCA !== "denied" && (
             <Field
-              label="Maximum path length"
+              label="最大路径长度"
               optional
-              description="How many sub-CA levels can exist below this certificate. Leave empty for no limit."
+              description="此证书下允许存在的子 CA 层级数。留空表示不限制。"
               wide
             >
               <Input
@@ -1236,7 +1229,7 @@ export const CertificatePolicySheet = ({
         variant="sheet"
         completeVariant="accent"
         layout="aside"
-        title={isEdit ? "Edit certificate policy" : "Create certificate policy"}
+        title={isEdit ? "编辑证书策略" : "创建证书策略"}
         open
         step={step}
         onStepChange={stepClose.step(setStep)}
@@ -1361,7 +1354,7 @@ export const CertificatePolicySheet = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your unsaved policy changes will be lost."
+        description="您未保存的策略更改将会丢失。"
       />
       {upgradeGate}
     </>

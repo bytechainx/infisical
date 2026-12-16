@@ -87,7 +87,7 @@ export const PolicyTemplateSelect = ({ projectType }: Props) => {
       multiple
       value={value}
       options={options}
-      placeholder="Select additional privileges..."
+      placeholder="选择额外权限..."
       searchAriaLabel="Search additional privileges"
       getOptionValue={(option) => option.id}
       getOptionKeywords={(option) => [option.id]}

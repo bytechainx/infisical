@@ -51,8 +51,8 @@ export const SecretAccessChart = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Secret Access Volume</CardTitle>
-        <CardDescription>Secret read requests over the past 7 days</CardDescription>
+        <CardTitle>密钥访问量</CardTitle>
+        <CardDescription>过去 7 天的密钥读取请求</CardDescription>
       </CardHeader>
       <CardContent>
         {isPending ? (
@@ -63,7 +63,7 @@ export const SecretAccessChart = () => {
             {topActors.length > 0 && (
               <div className="flex flex-col gap-2">
                 <span className="text-xs text-accent">
-                  Top actors — {totalRequests.toLocaleString()} total requests
+                  主要操作者 — {totalRequests.toLocaleString()} 总请求数
                 </span>
                 <div className="flex flex-wrap gap-x-4 gap-y-1">
                   {topActors.map((actor) => (

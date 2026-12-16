@@ -96,16 +96,16 @@ export const AgentVaultServicesPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Services" />
+      <PageTitle title="服务" />
 
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={PlugIcon}
-        title="Services"
+        title="服务"
         description={
           canManageServices
-            ? "Define each API, MCP server, database and SSH server once, then add it to the access bundles that need it."
-            : "The services your access bundles give you, and the personal values each one needs from you."
+            ? "只需定义一次各个 API、MCP 服务器、数据库和 SSH 服务器，随后即可将其添加到所需的访问包中。"
+            : "您的访问包为您提供的服务，以及每项服务需要您提供的个人值。"
         }
       >
         <ConnectAppButton {...mcpEndpoints} />
@@ -117,15 +117,14 @@ export const AgentVaultServicesPage = () => {
           <AlertDescription>
             <p>
               {requiringSetupCount === 1
-                ? `${firstRequiringSetup.name} requires your personal values.`
-                : `${requiringSetupCount} services require your personal values.`}{" "}
-              Your sessions can&apos;t reach {requiringSetupCount === 1 ? "it" : "them"} until you
-              set {requiringSetupCount === 1 ? "it" : "them"} up.
+                ? `${firstRequiringSetup.name} 需要您的个人值。`
+                : `${requiringSetupCount} 个服务需要您的个人值。`}{" "}
+              您的会话无法访问 {requiringSetupCount === 1 ? "它" : "它们"} 直到您设置 {requiringSetupCount === 1 ? "它" : "它们"} 完成。
             </p>
             {!onlyRequiringSetup && (
               <AlertAction>
                 <Button variant="outline" size="sm" onClick={toggleRequiringSetup}>
-                  View Services
+                  查看服务
                 </Button>
               </AlertAction>
             )}
@@ -142,7 +141,7 @@ export const AgentVaultServicesPage = () => {
         emptyDescription={
           canManageServices
             ? undefined
-            : "No access bundle granted to you holds a service yet. Ask an admin to grant you one."
+            : "授予您的访问包中尚不包含任何服务。请联系管理员为您授予。"
         }
         onAdd={() => {
           setServiceToEdit(null);
@@ -185,14 +184,14 @@ export const AgentVaultServicesPage = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <IconButton
-                  aria-label="Filter services"
+                  aria-label="筛选服务"
                   variant={onlyRequiringSetup ? "av" : "outline"}
                 >
                   <FilterIcon />
                 </IconButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Personal Values</DropdownMenuLabel>
+                <DropdownMenuLabel>个人值</DropdownMenuLabel>
                 <DropdownMenuCheckboxItem
                   checked={onlyRequiringSetup}
                   onClick={(e) => {
@@ -201,7 +200,7 @@ export const AgentVaultServicesPage = () => {
                   }}
                 >
                   <TriangleAlertIcon className="text-warning" />
-                  Requires Setup
+                  需要配置
                 </DropdownMenuCheckboxItem>
               </DropdownMenuContent>
             </DropdownMenu>

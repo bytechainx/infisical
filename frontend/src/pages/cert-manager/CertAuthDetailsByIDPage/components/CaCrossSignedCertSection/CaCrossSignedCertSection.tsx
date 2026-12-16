@@ -108,7 +108,7 @@ export const CaCrossSignedCertSection = ({ caId }: Props) => {
       return (
         <Alert variant="danger">
           <CircleXIcon />
-          <AlertTitle>Couldn&apos;t load the cross-signed certificate</AlertTitle>
+          <AlertTitle>无法加载交叉签名证书</AlertTitle>
           <AlertDescription>{getServerErrorMessage(error, "Try again.")}</AlertDescription>
         </Alert>
       );
@@ -132,19 +132,19 @@ export const CaCrossSignedCertSection = ({ caId }: Props) => {
       <Card className="w-full">
         <CardHeader className="border-b">
           <CardTitle>
-            Cross-Signed Certificate
+            交叉签名证书
             <DocumentationLinkBadge href={PkiDocsUrls.ca.crossSignedCertificates} />
             {!isEntitled && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Badge variant="info">Enterprise</Badge>
+                  <Badge variant="info">企业版</Badge>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">{ENTERPRISE_PLAN_TEXT}</TooltipContent>
               </Tooltip>
             )}
           </CardTitle>
           <CardDescription>
-            Keeps clients that trust your old CA working while you migrate
+            在迁移期间使信任旧 CA 的客户端继续正常工作
           </CardDescription>
           {crossSignedCert && (
             <CardAction>

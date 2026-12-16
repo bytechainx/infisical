@@ -12,10 +12,10 @@ export const FlyioSyncOptionsReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Auto Redeploy</DetailLabel>
+      <DetailLabel>自动重新部署</DetailLabel>
       <DetailValue>
         <Badge variant={autoRedeploy ? "success" : "danger"}>
-          {autoRedeploy ? "Enabled" : "Disabled"}
+          {autoRedeploy ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>
@@ -33,7 +33,7 @@ export const FlyioSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>App</DetailLabel>
+      <DetailLabel>应用</DetailLabel>
       <DetailValue>{displayName}</DetailValue>
     </Detail>
   );

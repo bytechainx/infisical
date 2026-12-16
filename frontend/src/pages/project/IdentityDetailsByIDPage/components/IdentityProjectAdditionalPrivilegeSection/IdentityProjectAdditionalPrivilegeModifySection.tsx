@@ -206,7 +206,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
         slug: el.slug || undefined,
         type: accessType
       });
-      createNotification({ type: "success", text: "Successfully created privilege" });
+      createNotification({ type: "success", text: "成功创建权限" });
     } else {
       if (!projectId || !privilegeDetails?.id) return;
       await updateIdentityProjectAdditionalPrivilege({
@@ -217,7 +217,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
         slug: el.slug || undefined,
         type: accessType
       });
-      createNotification({ type: "success", text: "Successfully updated privilege" });
+      createNotification({ type: "success", text: "成功更新权限" });
     }
     onGoBack();
   };
@@ -275,7 +275,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                     render={({ field }) => (
                       <Field>
                         <FieldLabel>
-                          Privilege Name <span className="text-muted">(optional)</span>
+                          特权名称 <span className="text-muted">（可选）</span>
                         </FieldLabel>
                         <Input {...field} />
                       </Field>
@@ -286,7 +286,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                   <Popover>
                     <PopoverTrigger disabled={isIdentityEditDisabled} asChild>
                       <div className="w-full max-w-md grow">
-                        <FieldLabel>Duration</FieldLabel>
+                        <FieldLabel>时长</FieldLabel>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
@@ -307,9 +307,9 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                     <PopoverContent side="right" onWheel={(e) => e.stopPropagation()}>
                       <div className="flex flex-col space-y-4">
                         <div className="border-b border-b-border pb-2 text-sm text-muted">
-                          Configure Timed Access
+                          配置定时访问
                         </div>
-                        {isExpired && <Badge variant="danger">Expired</Badge>}
+                        {isExpired && <Badge variant="danger">已过期</Badge>}
                         <Controller
                           control={form.control}
                           defaultValue="1h"
@@ -318,7 +318,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                             <>
                               <Field>
                                 <FieldLabel>
-                                  <TtlFormLabel label="Validity" />
+                                  <TtlFormLabel label="有效期" />
                                 </FieldLabel>
                                 <Input {...field} isError={Boolean(error?.message)} />
                                 {error?.message && <FieldError>{error.message}</FieldError>}
@@ -352,7 +352,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                                     );
                                   }}
                                 >
-                                  {isTemporary ? "Restart" : "Configure"}
+                                  {isTemporary ? "重启" : "配置"}
                                 </Button>
                                 {isTemporary && (
                                   <Button
@@ -368,7 +368,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                                       );
                                     }}
                                   >
-                                    Remove Duration
+                                    移除时长
                                   </Button>
                                 )}
                               </div>
@@ -384,7 +384,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
             <Separator />
             <div>
               <div className="mb-3 flex w-full items-center justify-between">
-                <div className="text-lg">Policies</div>
+                <div className="text-lg">策略</div>
                 <div className="flex items-center gap-2">
                   {isDirty && (
                     <Button
@@ -417,7 +417,7 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
                         }
                       }}
                     >
-                      Discard
+                      放弃
                     </Button>
                   )}
                   {currentProject && (
@@ -474,11 +474,11 @@ export const IdentityProjectAdditionalPrivilegeModifySection = ({
         </div>
         <SheetFooter className="justify-end border-t">
           <Button variant="ghost" onClick={onGoBack}>
-            Cancel
+            取消
           </Button>
           <Button variant={scopeVariant} type="submit" disabled={isSubmitting || !isDirty}>
             <SaveIcon />
-            Save
+            保存
           </Button>
         </SheetFooter>
       </FormProvider>

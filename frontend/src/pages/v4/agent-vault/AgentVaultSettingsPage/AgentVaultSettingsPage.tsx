@@ -32,7 +32,7 @@ export const AgentVaultSettingsPage = () => {
         {
           key: "tab-session-logs",
           name: "Session logs",
-          description: "Record your agents' requests and choose where the logs are stored.",
+          description: "记录您的 Agent 请求并选择日志存储位置。",
           hidden: !canReadSessionLogSettings,
           Body: SessionLogsTab
         },

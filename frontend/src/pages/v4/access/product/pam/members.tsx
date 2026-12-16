@@ -108,7 +108,7 @@ const AddMemberDialog = ({
     <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Add members</DialogTitle>
+          <DialogTitle>添加成员</DialogTitle>
         </DialogHeader>
         <form
           id="add-pam-members"
@@ -118,13 +118,13 @@ const AddMemberDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Users">
+            <Field label="用户">
               <Combobox
                 multiple
-                label="Users"
-                placeholder="Select one or more users..."
+                label="用户"
+                placeholder="选择一个或多个用户..."
                 disabled={candidates.isPending}
-                emptyText="All organization members have already been added."
+                emptyText="所有组织成员均已添加。"
                 options={available.map((user) => ({
                   value: user.id,
                   label: personName(user) ?? user.email ?? user.username
@@ -133,22 +133,22 @@ const AddMemberDialog = ({
                 onChange={setUsers}
               />
             </Field>
-            <Field label="Product role">
+            <Field label="产品角色">
               <ProductRoleField id="pam-add-member-role" value={role} onChange={setRole} />
             </Field>
             {requesterEmail && requesterIsMember && (
-              <Alert tone="bad">Requested user is already a member of this product.</Alert>
+              <Alert tone="bad">请求的用户已是此产品的成员。</Alert>
             )}
             {requesterEmail && !requesterIsMember && requester && (
               <Alert tone="info">
-                {`Assign a role to give ${personName(requester) ?? requester.email ?? requester.username} access.`}
+                {`分配角色以向 ${personName(requester) ?? requester.email ?? requester.username} 授予访问权限。`}
               </Alert>
             )}
           </Stack>
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={close}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -157,7 +157,7 @@ const AddMemberDialog = ({
             loading={pending}
             disabledReason={users.length ? undefined : "Select at least one user first"}
           >
-            {users.length > 1 ? "Add members" : "Add member"}
+            {users.length > 1 ? "添加成员" : "添加成员"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -223,7 +223,7 @@ export const PamMembersTab = () => {
   const columns: DataTableColumn<TWorkspaceUser>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (member) => (
@@ -236,7 +236,7 @@ export const PamMembersTab = () => {
               reason="Access begins once they accept their organization invitation."
               tone="outline"
             >
-              Pending invitation
+              待接受邀请
             </Badge>
           )}
         </Inline>
@@ -244,7 +244,7 @@ export const PamMembersTab = () => {
     },
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       sortable: true,
       grow: true,
       render: (member) => (
@@ -253,7 +253,7 @@ export const PamMembersTab = () => {
     },
     {
       id: "role",
-      header: "Product role",
+      header: "产品角色",
       render: (member) => <RoleBadges roles={member.roles} />
     }
   ];
@@ -267,7 +267,7 @@ export const PamMembersTab = () => {
           onSelect={() => setEditing(member)}
         >
           <Icon name="pencil" />
-          Edit product role
+          编辑产品角色
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -276,7 +276,7 @@ export const PamMembersTab = () => {
           onSelect={() => setRemoving(member)}
         >
           <Icon icon={UserXIcon} />
-          Remove member
+          移除成员
         </DropdownMenuItem>
       </>
     )
@@ -297,7 +297,7 @@ export const PamMembersTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Member filters"
+        label="成员筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -305,8 +305,8 @@ export const PamMembersTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search members..."
-            placeholder="Search members..."
+            aria-label="搜索成员..."
+            placeholder="搜索成员..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -319,12 +319,12 @@ export const PamMembersTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            Add member
+            添加成员
           </Button>
         }
       />
       <DataTable
-        label="Members"
+        label="成员"
         rows={list.pageRows}
         columns={columns}
         rowActions={rowActions}
@@ -336,12 +336,12 @@ export const PamMembersTab = () => {
         onSortChange={list.setSort}
         empty={
           (Boolean(members.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load members" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载成员" />
           )) ||
           (list.search.trim() ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="user" title="No members found" />
+            <EmptyState size="sm" icon="user" title="未找到成员" />
           ))
         }
         pagination={members.isPending ? undefined : list.pagination}
@@ -362,10 +362,10 @@ export const PamMembersTab = () => {
       <ProductRemoveDialog
         open={Boolean(removing)}
         onOpenChange={(next) => !next && setRemoving(undefined)}
-        title={`Remove ${removing ? (displayName(removing) ?? "this member") : ""}?`}
-        description="They lose their access to this product."
-        confirmText="remove"
-        actionLabel="Remove member"
+        title={`移除 ${removing ? (displayName(removing) ?? "this member") : ""}？`}
+        description="他们将失去对此产品的访问权限。"
+        confirmText="移除"
+        actionLabel="移除成员"
         onConfirm={remove}
       />
     </Stack>

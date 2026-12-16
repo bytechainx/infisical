@@ -42,9 +42,9 @@ export const RootOrgFilter = ({
   return (
     <Combobox
       id="billing-root-org-filter"
-      label="Organization"
-      placeholder="Select an organization"
-      emptyText="No organizations found"
+      label="组织"
+      placeholder="选择组织"
+      emptyText="未找到组织"
       noMatchText={
         totalCount > orgs.length
           ? `No match in the first ${orgs.length.toLocaleString()} of ${totalCount.toLocaleString()}. Type to search.`

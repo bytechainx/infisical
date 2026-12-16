@@ -28,10 +28,9 @@ export const InfraSetupChecklist = ({ steps }: { steps: TInfraSetupStep[] }) => 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Get Started</CardTitle>
+        <CardTitle>开始使用</CardTitle>
         <CardDescription>
-          {steps.filter((step) => step.isComplete).length} of {steps.length} steps done. Finish them
-          to plan and apply this project&apos;s infrastructure.
+          {steps.filter((step) => step.isComplete).length} 共 {steps.length} 步已完成。完成所有步骤以规划并应用此项目的基础设施。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -51,7 +50,7 @@ export const InfraSetupChecklist = ({ steps }: { steps: TInfraSetupStep[] }) => 
               </span>
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className={twMerge("text-sm font-medium", isComplete && "text-muted")}>
-                  <span className="sr-only">{isComplete ? "Done: " : "To do: "}</span>
+                  <span className="sr-only">{isComplete ? "已完成：" : "待办："}</span>
                   {title}
                 </span>
                 <span className="text-xs text-muted">{description}</span>
@@ -66,7 +65,7 @@ export const InfraSetupChecklist = ({ steps }: { steps: TInfraSetupStep[] }) => 
                     params={{ orgId: currentOrg.id, projectId }}
                     search={{ selectedTab: SETTINGS_TAB[step] }}
                   >
-                    {step === InfraSetupStep.Repository ? "Connect Repository" : "Choose Gateway"}
+                    {step === InfraSetupStep.Repository ? "连接仓库" : "选择网关"}
                   </Link>
                 </Button>
               )}

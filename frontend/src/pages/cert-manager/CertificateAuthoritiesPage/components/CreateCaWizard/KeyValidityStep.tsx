@@ -113,7 +113,7 @@ export const KeyValidityStep = ({
         render={({ field }) => (
           <Field>
             <FieldLabel>
-              Key source <span className="text-danger">*</span>
+              密钥来源 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Select
@@ -146,16 +146,16 @@ export const KeyValidityStep = ({
                   <SelectItem value={CertKeySource.Hsm} disabled={!isHsmLicensed || !canAttachHsm}>
                     <div className="flex items-center gap-2">
                       HSM
-                      {!isHsmLicensed && <Badge variant="info">Enterprise</Badge>}
+                      {!isHsmLicensed && <Badge variant="info">企业版</Badge>}
                       {isHsmLicensed && !canAttachHsm && (
-                        <Badge variant="warning">Permission required</Badge>
+                        <Badge variant="warning">需要权限</Badge>
                       )}
                     </div>
                   </SelectItem>
                   <SelectItem value={CertKeySource.AwsKms} disabled={!isAwsKmsLicensed}>
                     <div className="flex items-center gap-2">
                       AWS KMS
-                      {!isAwsKmsLicensed && <Badge variant="info">Enterprise</Badge>}
+                      {!isAwsKmsLicensed && <Badge variant="info">企业版</Badge>}
                     </div>
                   </SelectItem>
                 </SelectContent>
@@ -173,7 +173,7 @@ export const KeyValidityStep = ({
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                HSM Connector <span className="text-danger">*</span>
+                HSM 连接器 <span className="text-danger">*</span>
               </FieldLabel>
               <FieldContent>
                 <Combobox<HsmConnectorOption>
@@ -193,7 +193,7 @@ export const KeyValidityStep = ({
                   }}
                   getOptionLabel={(opt) => `${opt.name} (${opt.slotLabel})`}
                   getOptionValue={(opt) => opt.id}
-                  placeholder="Select an HSM Connector..."
+                  placeholder="选择 HSM 连接器..."
                   creation={
                     isHsmLicensed && canAttachHsm && canCreateHsm
                       ? {
@@ -212,7 +212,7 @@ export const KeyValidityStep = ({
                   isError={Boolean(error)}
                 />
                 <FieldDescription>
-                  The HSM on which Infisical will generate the CA signing key.
+                  Infisical 将在其上生成 CA 签名密钥的 HSM。
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>
@@ -229,7 +229,7 @@ export const KeyValidityStep = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  AWS Connection <span className="text-danger">*</span>
+                  AWS 连接 <span className="text-danger">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -252,14 +252,14 @@ export const KeyValidityStep = ({
                     getOptionValue={(option) => option.id}
                     renderOption={(option) => <AppConnectionOptionContent data={option} />}
                     creation={connectionCreation}
-                    placeholder="Select an AWS connection..."
+                    placeholder="选择 AWS 连接..."
                     emptyMessage={() =>
                       "No AWS connections available. Contact an admin to create one."
                     }
                     isError={Boolean(error)}
                   />
                   <FieldDescription>
-                    The AWS connection Infisical uses to create the key and send signing requests.
+                    Infisical 用于创建密钥并发送签名请求的 AWS 连接。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </FieldContent>
@@ -272,7 +272,7 @@ export const KeyValidityStep = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel id="ca-aws-kms-region-label" htmlFor="ca-aws-kms-region">
-                  Region <span className="text-danger">*</span>
+                  区域 <span className="text-danger">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <AwsRegionSelect
@@ -283,7 +283,7 @@ export const KeyValidityStep = ({
                     aria-labelledby="ca-aws-kms-region-label"
                   />
                   <FieldDescription>
-                    The AWS region where the CA signing key is created.
+                    用于创建 CA 签名密钥的 AWS 区域。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </FieldContent>
@@ -295,7 +295,7 @@ export const KeyValidityStep = ({
 
       <Field>
         <FieldLabel id="ca-key-type-label">
-          Key type <span className="text-danger">*</span>
+          密钥类型 <span className="text-danger">*</span>
         </FieldLabel>
         <FieldContent>
           <Select
@@ -328,7 +328,7 @@ export const KeyValidityStep = ({
                   <div className="flex items-center gap-2">
                     {CA_KEY_TYPE_LABELS[type]}
                     {type !== CaKeyType.Classical && !subscription?.pkiPqc && (
-                      <Badge variant="info">Enterprise</Badge>
+                      <Badge variant="info">企业版</Badge>
                     )}
                   </div>
                 </SelectItem>
@@ -347,7 +347,7 @@ export const KeyValidityStep = ({
           return (
             <Field>
               <FieldLabel>
-                Key algorithm <span className="text-danger">*</span>
+                密钥算法 <span className="text-danger">*</span>
               </FieldLabel>
               <FieldContent>
                 <Select
@@ -377,9 +377,9 @@ export const KeyValidityStep = ({
                         >
                           <div className="flex items-center gap-2">
                             {label}
-                            {pqcLocked && <Badge variant="info">Enterprise</Badge>}
+                            {pqcLocked && <Badge variant="info">企业版</Badge>}
                             {isAlgorithmUnavailableInFips(value, config.fipsEnabled) && (
-                              <span className="text-xs text-muted">Not available in FIPS mode</span>
+                              <span className="text-xs text-muted">FIPS 模式下不可用</span>
                             )}
                           </div>
                         </SelectItem>
@@ -387,7 +387,7 @@ export const KeyValidityStep = ({
                     })}
                   </SelectContent>
                 </Select>
-                <FieldDescription>Algorithm of the CA key pair.</FieldDescription>
+                <FieldDescription>CA 密钥对的算法。</FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>
             </Field>
@@ -403,12 +403,12 @@ export const KeyValidityStep = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  Valid Until <span className="text-danger">*</span>
+                  有效期至 <span className="text-danger">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Input {...field} placeholder="YYYY-MM-DD" isError={Boolean(error)} />
                   <FieldDescription>
-                    When the self-signed Root CA certificate expires.
+                    自签名根 CA 证书过期时间。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </FieldContent>
@@ -420,7 +420,7 @@ export const KeyValidityStep = ({
             control={form.control}
             render={({ field }) => (
               <Field>
-                <FieldLabel>Path Length</FieldLabel>
+                <FieldLabel>路径长度</FieldLabel>
                 <FieldContent>
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger className="w-full">
@@ -435,7 +435,7 @@ export const KeyValidityStep = ({
                     </SelectContent>
                   </Select>
                   <FieldDescription>
-                    How many intermediate CAs may follow this CA in the chain. -1 means no limit.
+                    证书链中此 CA 之后可跟随的中间 CA 数量。-1 表示不限制。
                   </FieldDescription>
                 </FieldContent>
               </Field>

@@ -1,0 +1,374 @@
+{
+  "page-titles": {
+    "admin-login": "管理员登录",
+    "organization-setup": "设置组织",
+    "access-control": "访问控制",
+    "projects": "项目",
+    "create-organization": "创建组织",
+    "user": "用户",
+    "machine-identity": "机器身份",
+    "group": "小组",
+    "role": "角色",
+    "gateway": "网关",
+    "relay": "中继",
+    "kmip-server": "KMIP 服务器",
+    "select-organization": "选择组织",
+    "secret-approvals": "密钥审批",
+    "secret-scanning-findings": "密钥扫描结果",
+    "secret-scanning-data-sources": "密钥扫描数据源",
+    "kmip": "KMIP",
+    "server-settings": "服务器设置",
+    "authentication": "认证",
+    "encryption": "加密",
+    "environment-variables": "环境变量",
+    "caching": "缓存",
+    "integrations": "集成"
+  },
+  "activity": {
+    "title": "审计日志",
+    "subtitle": "此 Infisical 项目的事件历史记录。",
+    "event": {
+      "readSecrets": "查看密钥",
+      "updateSecrets": "更新密钥",
+      "addSecrets": "添加密钥",
+      "deleteSecrets": "删除密钥"
+    },
+    "ip-address": "IP 地址"
+  },
+  "billing": {
+    "title": "用量与账单",
+    "description": "在此查看和管理组织的订阅",
+    "subscription": "订阅",
+    "starter": {
+      "name": "入门版",
+      "price-explanation": "最多 5 名团队成员",
+      "text": "免费管理最多 3 个项目和 5 名团队成员！",
+      "subtext": ""
+    },
+    "professional": {
+      "name": "专业版",
+      "price-explanation": "/成员/月",
+      "subtext": "包含不限数量的项目与成员。",
+      "text": "随业务成长轻松管理密钥。"
+    },
+    "enterprise": {
+      "name": "企业版",
+      "text": "随业务成长轻松管理密钥。"
+    },
+    "current-usage": "当前用量",
+    "free": "免费",
+    "downgrade": "降级",
+    "upgrade": "升级",
+    "learn-more": "了解更多",
+    "custom-pricing": "定制价格",
+    "schedule-demo": "预约演示"
+  },
+  "common": {
+    "head-title": "{{title}} | Infisical",
+    "head-title-scoped": "{{title}} · {{scope}} | Infisical",
+    "error_project-already-exists": "同名项目已存在。",
+    "email": "邮箱",
+    "password": "密码",
+    "first-name": "名",
+    "last-name": "姓",
+    "logout": "退出登录",
+    "validate-required": "请输入{{name}}",
+    "maintenance-alert": "我们目前遇到一些技术故障，正在紧急处理，请几分钟后再试。",
+    "click-to-copy": "点击复制",
+    "project-id": "项目 ID",
+    "save-changes": "保存更改",
+    "saved": "已保存",
+    "drop-zone": "将 .env、.json、.csv 或 .yml 文件拖放到此处。",
+    "drop-zone-keys": "将 .env、.json、.csv 或 .yml 文件拖放到此处以添加更多密钥。",
+    "role": "角色",
+    "role_admin": "管理员",
+    "display-name": "显示名称",
+    "environment": "环境",
+    "expired-in": "到期于",
+    "language": "语言",
+    "search": "搜索...",
+    "note": "备注",
+    "view-more": "查看更多",
+    "end-of-history": "已到历史记录末尾",
+    "select-event": "选择事件",
+    "event": "事件",
+    "user": "用户",
+    "source": "来源",
+    "time": "时间",
+    "timestamp": "时间戳"
+  },
+  "dashboard": {
+    "title": "密钥",
+    "og-title": "几秒钟管理你的 .env 文件",
+    "og-description": "Infisical 是一个简单的端到端加密平台，帮助团队同步和管理 .env 文件。",
+    "search-keys": "搜索密钥...",
+    "add-key": "添加密钥",
+    "personal": "个人",
+    "personal-description": "个人密钥仅对你可见",
+    "shared": "共享",
+    "shared-description": "共享密钥对你的整个团队可见",
+    "make-shared": "设为共享",
+    "make-personal": "设为个人",
+    "add-secret": "添加新密钥",
+    "check-docs": {
+      "button": "查看文档",
+      "title": "做得好！",
+      "line1": "恭喜添加更多密钥。",
+      "line2": "以下是将它们接入代码库的方法。"
+    },
+    "sidebar": {
+      "secret": "密钥",
+      "key": "键",
+      "value": "值",
+      "override": "用个人值覆盖",
+      "version-history": "版本历史",
+      "comments": "评论与备注",
+      "personal-explanation": "此密钥为个人密钥，不与任何队友共享。",
+      "generate-random-hex": "生成随机十六进制",
+      "digits": "位",
+      "delete-key-dialog": {
+        "title": "删除密钥",
+        "confirm-delete-message": "确定要删除此密钥吗？此操作无法撤销。"
+      }
+    }
+  },
+  "approval": {
+    "title": "管理面板",
+    "og-title": "管理你的密钥变更审批",
+    "og-description": "Infisical 是一个简单的端到端加密平台，帮助团队同步和管理 .env 文件。"
+  },
+  "integrations": {
+    "title": "项目集成",
+    "description": "管理 Infisical 与第三方服务的集成。",
+    "no-integrations1": "你还没有设置任何集成。设置后将显示在此处。",
+    "no-integrations2": "首先点击下方任意选项，只需 5 次点击即可完成设置。",
+    "available": "平台与云集成",
+    "available-text1": "点击想要连接的集成，环境变量将自动流入所选第三方服务。",
+    "available-text2": "注意：与 Heroku 集成时，出于安全原因无法保持端到端加密。理论上这让 Infisical 可以解密环境变量；实际上我们向你保证绝不会这么做，以便保护你的密钥免受网络攻击者侵害。Infisical 核心服务始终保持端到端加密。如有疑问请联系 support@infisical.com。",
+    "cloud-integrations": "原生集成",
+    "framework-integrations": "框架集成",
+    "click-to-start": "点击集成以开始同步密钥。",
+    "click-to-setup": "点击框架以获取设置说明。",
+    "grant-access-to-secrets": "授予 Infisical 访问密钥的权限",
+    "why-infisical-needs-access": "大多数云集成需要 Infisical 能够解密密钥以便转发。",
+    "grant-access-button": "授予访问权限"
+  },
+  "login": {
+    "title": "登录",
+    "og-title": "登录 Infisical",
+    "og-description": "Infisical 是一个简单的端到端加密平台，帮助团队同步和管理 .env 文件。",
+    "login": "登录",
+    "need-account": "还没有 Infisical 账号？",
+    "create-account": "创建账号",
+    "forgot-password": "忘记密码？",
+    "error-login": "邮箱或密码错误。",
+    "continue-with-google": "使用 Google 继续",
+    "continue-with-email": "使用邮箱继续",
+    "other-option": "使用其他方式登录"
+  },
+  "mfa": {
+    "title": "注册",
+    "og-title": "用一行代码替代 .env 文件，3 分钟注册 Infisical。",
+    "og-description": "Infisical 是一个简单的端到端加密平台，帮助团队同步和管理 API 密钥与环境变量。支持 Node.js、Next.js、Gatsby、Nest.js 等。",
+    "signup": "注册",
+    "already-have-account": "已有账号？登录",
+    "forgot-password": "忘记密码？",
+    "verify": "验证",
+    "step1-start": "开始吧",
+    "step1-privacy": "创建账号即表示你同意我们的条款并已阅读并知悉隐私政策。",
+    "step1-submit": "开始使用",
+    "step2-message": "我们已将验证码发送至",
+    "step2-code-error": "验证码错误，剩余尝试次数：",
+    "step2-resend-alert": "没收到验证码？",
+    "step2-resend-submit": "重新发送",
+    "step2-resend-progress": "正在重新发送...",
+    "step2-spam-alert": "请检查垃圾邮件箱。",
+    "step3-message": "创建账号",
+    "step4-message": "保存应急工具包",
+    "step4-description1": "如果无法登录账号，应急工具包是唯一的登录方式。",
+    "step4-description2": "建议下载并妥善保存。",
+    "step4-description3": "其中包含你的密钥，一旦丢失我们无法访问或恢复。",
+    "step4-download": "下载 PDF",
+    "step5-send-invites": "发送邀请",
+    "step5-invite-team": "邀请团队成员",
+    "step5-subtitle": "Infisical 适合与团队一起使用，邀请他们来体验吧。",
+    "step5-skip": "跳过"
+  },
+  "nav": {
+    "support": {
+      "slack": "加入 Slack 论坛",
+      "docs": "阅读文档",
+      "issue": "提交 Github Issue",
+      "email": "给我们发邮件"
+    },
+    "user": {
+      "signed-in-as": "当前登录身份",
+      "current-organization": "当前组织",
+      "usage-billing": "用量与账单",
+      "invite": "邀请成员",
+      "other-organizations": "其他组织"
+    },
+    "menu": {
+      "project": "项目",
+      "secrets": "密钥",
+      "members": "成员",
+      "integrations": "集成",
+      "project-settings": "项目设置"
+    }
+  },
+  "section": {
+    "api-key": {
+      "api-keys": "服务令牌",
+      "api-keys-description": "每个服务令牌仅限于其被授权的环境和路径内的项目资源。",
+      "add-new": "添加新令牌",
+      "add-dialog": {
+        "title": "添加 API 密钥",
+        "description": "指定名称和有效期。API 密钥生成后仅显示一次，随后即消失，请务必妥善保存。",
+        "name": "API 密钥名称",
+        "add": "添加 API 密钥",
+        "copy-service-token": "复制 API 密钥",
+        "copy-service-token-description": "关闭此弹窗后，你将无法再次看到 API 密钥"
+      }
+    },
+    "incident": {
+      "incident-contacts": "事故联系人",
+      "incident-contacts-description": "万一发生严重事故，将通知这些联系人。",
+      "no-incident-contacts": "未找到事故联系人。",
+      "add-contact": "添加联系人",
+      "add-dialog": {
+        "title": "添加事故联系人",
+        "description": "万一发生严重事故，将通知此联系人。",
+        "add-incident": "添加事故联系人"
+      }
+    },
+    "members": {
+      "add-member": "添加成员",
+      "org-members": "组织成员",
+      "org-members-description": "管理组织成员，之后可将这些用户编入项目。",
+      "search-members": "搜索成员...",
+      "add-dialog": {
+        "add-member-to-project": "添加用户到项目",
+        "already-all-invited": "组织中的所有用户都已被邀请。",
+        "add-user-org-first": "请先向组织添加更多用户。",
+        "user-will-email": "用户将收到一封包含访问说明的邮件。",
+        "looking-add": "<0>如果要向组织添加用户，</0><1>点击此处</1>",
+        "add-user-to-org": "添加用户到组织"
+      }
+    },
+    "password": {
+      "password": "密码",
+      "change": "修改密码",
+      "current": "当前密码",
+      "current-wrong": "当前密码可能错误",
+      "new": "新密码",
+      "validate-base": "密码应包含：",
+      "validate-tooShort": "至少 14 个字符",
+      "validate-tooLong": "最多 100 个字符",
+      "validate-noLetterChar": "至少 1 个字母",
+      "validate-noNumOrSpecialChar": "至少 1 个数字或特殊字符",
+      "validate-repeatedChar": "最多 3 个连续重复字符",
+      "validate-escapeChar": "不允许使用转义字符。",
+      "validate-lowEntropy": "密码包含个人信息。",
+      "validate-breached": "该密码曾出现在数据泄露事件中。"
+    },
+    "token": {
+      "service-tokens": "服务令牌",
+      "service-tokens-description": "每个服务令牌仅限于其被授权的环境和路径内的项目资源。",
+      "add-new": "添加新令牌",
+      "add-dialog": {
+        "title": "为 {{target}} 添加服务令牌",
+        "description": "令牌生成后仅显示一次，随后即消失，请务必妥善保存。",
+        "name": "服务令牌名称",
+        "add": "添加服务令牌",
+        "copy-service-token": "复制服务令牌",
+        "copy-service-token-description": "关闭此弹窗后，你将无法再次看到服务令牌"
+      }
+    }
+  },
+  "settings": {
+    "webhooks": {
+      "title": "Webhook",
+      "description": "管理 Webhook 以便为各种集成设置部署钩子。"
+    },
+    "members": {
+      "title": "项目成员",
+      "description": "此页面显示所选项目的成员，并允许你修改其权限。"
+    },
+    "org": {
+      "title": "设置",
+      "description": "管理组织成员，之后可将这些用户编入项目。"
+    },
+    "personal": {
+      "title": "个人设置",
+      "description": "在此查看和管理你的个人信息。",
+      "emergency": {
+        "name": "应急工具包",
+        "text1": "应急工具包包含登录 Infisical 账号所需的信息。",
+        "text2": "只有最新签发的应急工具包有效。如需获取新的应急工具包，请验证你的密码。",
+        "download": "下载应急工具包"
+      },
+      "change-language": "更改语言",
+      "api-keys": {
+        "title": "API 密钥",
+        "description": "管理个人 API 密钥以访问 Infisical API。",
+        "add-new": "新增"
+      }
+    },
+    "project": {
+      "title": "项目设置",
+      "description": "这些设置仅适用于当前所选项目。",
+      "danger-zone": "危险区域",
+      "delete-project": "删除项目",
+      "project-to-delete": "待删除项目",
+      "danger-zone-note": "删除项目后无法撤销，所有密钥将被立即移除。如确定要删除，请在下方输入项目名称。",
+      "delete-project-note": "注意：只有在拥有多个项目时才能删除项目",
+      "project-id-description": "要将 Infisical 集成到代码库并自动注入环境变量，请使用以下项目 ID。",
+      "project-id-description2": "更多指引（包括各种语言和框架的代码片段）请参阅 ",
+      "auto-generated": "这是项目自动生成的唯一标识符，无法更改。",
+      "docs": "Infisical 文档",
+      "enforce-capitalization": "强制大写",
+      "enforce-capitalization-description": "按照标准，Infisical 强制使用大写密钥名。如需禁用此功能，可在此处设置。"
+    }
+  },
+  "signup": {
+    "title": "注册",
+    "og-title": "用一行代码替代 .env 文件，3 分钟注册 Infisical。",
+    "og-description": "Infisical 是一个简单的端到端加密平台，帮助团队同步和管理 API 密钥与环境变量。支持 Node.js、Next.js、Gatsby、Nest.js 等。",
+    "signup": "注册",
+    "next": "下一步",
+    "already-have-account": "已有账号？登录",
+    "forgot-password": "忘记密码？",
+    "initial-title": "创建你的 Infisical 账号",
+    "continue-with-google": "使用 Google 继续",
+    "continue-with-email": "使用邮箱继续",
+    "create-policy": "注册即表示你同意我们的服务条款和隐私政策。",
+    "product-updates-notice": "我们可能会向你发送产品更新和偶尔的 Infisical 相关邮件。你可以随时取消订阅。",
+    "verify": "验证",
+    "step1-start": "开始吧",
+    "step1-privacy": "创建账号即表示你同意我们的条款并已阅读并知悉隐私政策。",
+    "step1-submit": "开始使用",
+    "step2-message": "我们已将验证码发送至",
+    "step2-code-error": "验证码错误，请重试。",
+    "step2-code-error-tries": "验证码错误，还可尝试 {{triesLeft}} 次。",
+    "step2-code-error-tries-singular": "验证码错误，还可尝试 1 次。",
+    "step2-code-error-exhausted": "请重新获取验证码。",
+    "step2-resend-alert": "没收到验证码？",
+    "step2-resend-submit": "重新发送",
+    "step2-resend-progress": "正在重新发送...",
+    "step2-spam-alert": "请检查垃圾邮件箱。",
+    "step3-message": "创建账号",
+    "step4-message": "保存应急工具包",
+    "step4-description1": "如果无法登录账号，应急工具包是唯一的登录方式。",
+    "step4-description2": "建议下载并妥善保存。",
+    "step4-description3": "其中包含你的密钥，一旦丢失我们无法访问或恢复。",
+    "step4-download": "下载 PDF",
+    "step5-send-invites": "发送邀请",
+    "step5-invite-team": "邀请团队成员",
+    "step5-subtitle": "Infisical 适合与团队一起使用，邀请他们来体验吧。",
+    "step5-skip": "跳过"
+  },
+  "admin": {
+    "signup-title": "管理员注册",
+    "dashboard": "管理后台"
+  }
+}

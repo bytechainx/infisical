@@ -32,29 +32,29 @@ const rabbitMqConnectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "https://your-rabbitmq-host.com",
     layout: "half"
   },
   {
     name: "inputs.port",
     type: "number",
-    label: "Management Port",
-    description: "Default: 15672.",
+    label: "管理端口",
+    description: "默认值：15672。",
     layout: "half"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "Username",
+    label: "用户名",
     placeholder: "admin",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter management password",
+    label: "密码",
+    placeholder: "输入管理密码",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -76,29 +76,29 @@ const virtualHostFields = [
   {
     name: "inputs.virtualHost.name",
     type: "text",
-    label: "Name",
+    label: "名称",
     placeholder: "/virtual-host",
-    description: "Default: /.",
+    description: "默认值：/。",
     layout: "half"
   },
   {
     name: "inputs.virtualHost.permissions.read",
     type: "text",
-    label: "Read Permissions",
+    label: "读取权限",
     placeholder: ".*",
     layout: "half"
   },
   {
     name: "inputs.virtualHost.permissions.write",
     type: "text",
-    label: "Write Permissions",
+    label: "写入权限",
     placeholder: ".*",
     layout: "half"
   },
   {
     name: "inputs.virtualHost.permissions.configure",
     type: "text",
-    label: "Configure Permissions",
+    label: "配置权限",
     placeholder: ".*",
     layout: "half"
   }
@@ -119,7 +119,7 @@ function RabbitMqFields() {
 
   return (
     <>
-      <ProviderGroup id="rabbitmq-virtual-host" presentation="panel" surface title="Virtual Host">
+      <ProviderGroup id="rabbitmq-virtual-host" presentation="panel" surface title="虚拟主机">
         <ProviderFields fields={virtualHostFields} />
       </ProviderGroup>
 
@@ -127,8 +127,8 @@ function RabbitMqFields() {
         id="rabbitmq-tags"
         presentation="panel"
         surface
-        title="Tags"
-        description="Built-in tags, such as management or administrator, or custom ones."
+        title="标签"
+        description="内置标签（如 management 或 administrator）或自定义标签。"
       >
         <Stack gap={12} align="start">
           {tags.map((_, index) => (
@@ -138,10 +138,10 @@ function RabbitMqFields() {
               control={control}
               name={`inputs.tags.${index}`}
               render={({ field, fieldState: { error } }) => (
-                <Field wide label="Tag" error={fieldError(error)}>
+                <Field wide label="标签" error={fieldError(error)}>
                   <Inline gap={8} align="start" wrap={false}>
                     <div className="min-w-0 flex-1">
-                      <Input {...field} placeholder="management" invalid={Boolean(error)} />
+                      <Input {...field} placeholder="管理" invalid={Boolean(error)} />
                     </div>
                     <Button
                       type="button"
@@ -149,7 +149,7 @@ function RabbitMqFields() {
                       size="icon"
                       icon="trash"
                       iconOnly
-                      aria-label={`Remove tag ${index + 1}`}
+                      aria-label={`移除标签 ${index + 1}`}
                       onClick={() =>
                         setValue(
                           "inputs.tags",
@@ -170,12 +170,12 @@ function RabbitMqFields() {
             icon="plus"
             onClick={() => setValue("inputs.tags", [...tags, ""], { shouldDirty: true })}
           >
-            Add Tag
+            添加标签
           </Button>
         </Stack>
       </ProviderGroup>
 
-      <ProviderGroup id="rabbitmq-advanced" presentation="collapse" title="Advanced">
+      <ProviderGroup id="rabbitmq-advanced" presentation="collapse" title="高级">
         <ProviderFields fields={advancedFields} />
         <SslRejectUnauthorizedField<TRabbitMqFormValues> />
       </ProviderGroup>

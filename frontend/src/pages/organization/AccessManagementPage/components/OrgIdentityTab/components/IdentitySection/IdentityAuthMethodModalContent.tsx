@@ -76,7 +76,7 @@ const commonIdentityAuthMethods: TIdentityAuthMethodOption[] = [
   },
   {
     icon: <KeyIcon className="size-4 text-accent" />,
-    label: "Token Auth",
+    label: "令牌认证",
     value: IdentityAuthMethod.TOKEN_AUTH
   }
 ];
@@ -84,57 +84,57 @@ const commonIdentityAuthMethods: TIdentityAuthMethodOption[] = [
 const otherIdentityAuthMethods: TIdentityAuthMethodOption[] = [
   {
     icon: getProviderIcon("Kubernetes.png"),
-    label: "Kubernetes Auth",
+    label: "Kubernetes 认证",
     value: IdentityAuthMethod.KUBERNETES_AUTH
   },
   {
     icon: getProviderIcon("Google Cloud Platform.png"),
-    label: "GCP Auth",
+    label: "GCP 认证",
     value: IdentityAuthMethod.GCP_AUTH
   },
   {
     icon: getProviderIcon("Alibaba Cloud.png"),
-    label: "Alibaba Cloud Auth",
+    label: "阿里云认证",
     value: IdentityAuthMethod.ALICLOUD_AUTH
   },
   {
     icon: getProviderIcon("Amazon Web Services.png"),
-    label: "AWS Auth",
+    label: "AWS 认证",
     value: IdentityAuthMethod.AWS_AUTH
   },
   {
     icon: getProviderIcon("Microsoft Azure.png"),
-    label: "Azure Auth",
+    label: "Azure 身份验证",
     value: IdentityAuthMethod.AZURE_AUTH
   },
   {
     icon: getProviderIcon("Oracle.png"),
-    label: "OCI Auth",
+    label: "OCI 认证",
     value: IdentityAuthMethod.OCI_AUTH
   },
   {
     icon: <BadgeCheckIcon className="size-4 text-accent" />,
-    label: "OIDC Auth",
+    label: "OIDC 认证",
     value: IdentityAuthMethod.OIDC_AUTH
   },
   {
     icon: getProviderIcon("LDAP.png"),
-    label: "LDAP Auth",
+    label: "LDAP 认证",
     value: IdentityAuthMethod.LDAP_AUTH
   },
   {
     icon: <FileKeyIcon className="size-4 text-accent" />,
-    label: "TLS Certificate Auth",
+    label: "TLS 证书认证",
     value: IdentityAuthMethod.TLS_CERT_AUTH
   },
   {
     icon: <BracesIcon className="size-4 text-accent" />,
-    label: "JWT Auth",
+    label: "JWT 认证",
     value: IdentityAuthMethod.JWT_AUTH
   },
   {
     icon: <NetworkIcon className="size-4 text-accent" />,
-    label: "SPIFFE Auth",
+    label: "SPIFFE 身份验证",
     value: IdentityAuthMethod.SPIFFE_AUTH
   }
 ].sort((a, b) => a.label.localeCompare(b.label));
@@ -402,7 +402,7 @@ export const IdentityAuthMethodModalContent = ({
 
           return (
             <Field className="mb-2">
-              <FieldLabel htmlFor="auth-method">Auth Method</FieldLabel>
+              <FieldLabel htmlFor="auth-method">认证方式</FieldLabel>
               <Combobox<TIdentityAuthMethodSelectOption>
                 id="auth-method"
                 value={selectedAuthMethod}
@@ -413,10 +413,10 @@ export const IdentityAuthMethodModalContent = ({
                 isOptionDisabled={({ isConfigured }) => isConfigured}
                 getOptionLabel={({ label }) => label}
                 getOptionValue={({ value: methodValue }) => methodValue}
-                placeholder="Select auth method..."
-                searchPlaceholder="Search auth methods..."
+                placeholder="选择身份验证方式..."
+                searchPlaceholder="搜索身份验证方法..."
                 searchAriaLabel="Search auth methods"
-                emptyMessage="No auth methods found."
+                emptyMessage="未找到身份验证方式。"
                 modal
                 onValueChange={(nextAuthMethod) => {
                   if (!nextAuthMethod.isConfigured) {
@@ -428,7 +428,7 @@ export const IdentityAuthMethodModalContent = ({
                   <span className="flex min-w-0 items-center gap-2">
                     {option.icon}
                     <span className="truncate">{option.label}</span>
-                    {option.showConfiguredBadge && <Badge variant="info">Configured</Badge>}
+                    {option.showConfiguredBadge && <Badge variant="info">已配置</Badge>}
                   </span>
                 )}
                 renderValue={(option) => (

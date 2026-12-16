@@ -170,7 +170,7 @@ const DownloadMenu = ({
             loading={exporter.isPending}
             disabledReason={block}
           >
-            Download
+            下载
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -212,8 +212,8 @@ const backCrumbOf = (orgId: string, applicationName?: string, fromHsmConnector?:
   if (applicationName)
     return { label: applicationName, href: applicationHref(orgId, applicationName) };
   if (fromHsmConnector)
-    return { label: "HSM connector", href: `${org}/hsm-connectors/${fromHsmConnector}` };
-  return { label: "Inventory", href: `${org}/inventory` };
+    return { label: "HSM 连接器", href: `${org}/hsm-connectors/${fromHsmConnector}` };
+  return { label: "资产清单", href: `${org}/inventory` };
 };
 
 const when = (condition: unknown, item: DataListItem): DataListItem[] => (condition ? [item] : []);
@@ -227,7 +227,7 @@ const dateTime = (value?: string | null) => {
 
 const ChangeValue = ({ change }: { change: Parameters<typeof getCertificateChangeSummary>[0] }) => {
   const summary = getCertificateChangeSummary(change);
-  if (!summary) return <SmallText muted>Not recorded</SmallText>;
+  if (!summary) return <SmallText muted>未记录</SmallText>;
   const kindLabel = summary.actorKind === "machine-identity" ? "Machine identity" : "User";
   return (
     <Stack gap={2}>
@@ -450,7 +450,7 @@ const CertificateAside = ({
   orgId: string;
   applicationName?: string;
 }) => (
-  <Card variant="framed" title="Details">
+  <Card variant="framed" title="详情">
     <DataList
       variant="props"
       density="compact"
@@ -510,35 +510,35 @@ const CertificateActionsMenu = ({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button layout="trigger" variant="outline" icon="more">
-            More
+            更多
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem disabledReason={blocks.export} onSelect={() => setExporting(true)}>
             <Icon name="copy" />
-            Export certificate
+            导出证书
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem disabledReason={renewReason} onSelect={() => setRenewing(true)}>
             <Icon name="sync" />
-            Renew now
+            立即续期
           </DropdownMenuItem>
           <DropdownMenuItem
             disabledReason={autoRenewReason}
             onSelect={() => setManagingRenewal(true)}
           >
             <Icon name="clock" />
-            {isAutoRenewalEnabled ? "Manage auto renewal" : "Enable auto renewal"}
+            {isAutoRenewalEnabled ? "管理自动续期" : "启用自动续期"}
           </DropdownMenuItem>
           {isAutoRenewalEnabled && !blocks.autoRenew && (
             <DropdownMenuItem disabledReason={editReason} onSelect={disableAutoRenewal}>
               <Icon name="x" />
-              Disable auto renewal
+              禁用自动续期
             </DropdownMenuItem>
           )}
           <DropdownMenuItem disabledReason={syncReason} onSelect={() => setManagingSyncs(true)}>
             <Icon name="link" />
-            Manage certificate syncs
+            管理证书同步
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
@@ -548,7 +548,7 @@ const CertificateActionsMenu = ({
             onSelect={() => setRevoking(true)}
           >
             <Icon name="x" />
-            {revocation.isRevocationApprovalRequired ? "Request revocation" : "Revoke certificate"}
+            {revocation.isRevocationApprovalRequired ? "请求吊销" : "吊销证书"}
           </DropdownMenuItem>
           <DropdownMenuItem
             variant="destructive"
@@ -556,7 +556,7 @@ const CertificateActionsMenu = ({
             onSelect={() => setDeleting(true)}
           >
             <Icon name="trash" />
-            Delete certificate
+            删除证书
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -611,7 +611,7 @@ const CustomExtensionsList = ({
   extensions: NonNullable<TCertificate["customExtensions"]>;
 }) =>
   extensions.length ? (
-    <List label="Custom extensions" title="Custom extensions" size="sm">
+    <List label="自定义扩展" title="自定义扩展" size="sm">
       {extensions.map((extension) => {
         const label = customExtensionLabelFor(extension.oid);
         const isNamed = label !== extension.oid;
@@ -623,7 +623,7 @@ const CustomExtensionsList = ({
             title={isNamed ? label : <code>{extension.oid}</code>}
             description={extension.displayValue ?? extension.value}
             meta={isNamed ? <code>{extension.oid}</code> : undefined}
-            badge={extension.critical ? <Badge tone="warn">Critical</Badge> : undefined}
+            badge={extension.critical ? <Badge tone="warn">严重</Badge> : undefined}
           />
         );
       })}
@@ -690,7 +690,7 @@ const CertificateDetail = ({
       >
         {revocation.isPending && revocation.requestId && (
           <Alert tone="warn">
-            {"This certificate isn't revoked until its "}
+            {"此证书尚未被吊销，直至其"}
             <Button variant="link" asChild>
               <a
                 href={orgHref(
@@ -698,15 +698,15 @@ const CertificateDetail = ({
                   `/cert-manager/approvals/${revocation.requestId}?policyType=${ApprovalPolicyType.CertRevocation}&${applicationName ? `applicationName=${encodeURIComponent(applicationName)}` : "from=root-requests"}`
                 )}
               >
-                revocation request
+                吊销请求
               </a>
             </Button>
-            {" is approved."}
+            {"已批准。"}
             {revocation.revokeReplacesRequestReason && ` ${revocation.revokeReplacesRequestReason}`}
           </Alert>
         )}
         <Grid min="card" gap={24} style={{ alignItems: "start" }}>
-          <Card variant="framed" title="Subject">
+          <Card variant="framed" title="主题">
             <DataList
               variant="props"
               density="compact"
@@ -720,7 +720,7 @@ const CertificateDetail = ({
               ]}
             />
           </Card>
-          <Card variant="framed" title="Extensions">
+          <Card variant="framed" title="扩展">
             <DataList
               variant="props"
               density="compact"
@@ -745,11 +745,11 @@ const CertificateDetail = ({
           </Card>
         </Grid>
         <List
-          label="Subject alternative names"
-          title="Subject alternative names"
+          label="使用者备用名称"
+          title="使用者备用名称"
           size="sm"
           empty={
-            <EmptyState size="sm" media="bare" icon="cert" title="No subject alternative names" />
+            <EmptyState size="sm" media="bare" icon="cert" title="无主题备用名称" />
           }
         >
           {sans.map((san) => (
@@ -757,7 +757,7 @@ const CertificateDetail = ({
           ))}
         </List>
         <CustomExtensionsList extensions={cert.customExtensions ?? []} />
-        <List label="Certificate chain" title="Certificate chain" size="sm">
+        <List label="证书链" title="证书链" size="sm">
           <ListRow
             value="leaf"
             label={name}
@@ -778,8 +778,8 @@ const CertificateDetail = ({
           ))}
         </List>
         <List
-          label="Installations"
-          title="Installations"
+          label="安装"
+          title="安装"
           size="sm"
           loading={installationsPending}
           loadingRows={2}
@@ -788,8 +788,8 @@ const CertificateDetail = ({
               size="sm"
               media="bare"
               icon="search"
-              title="Not found on any host yet"
-              description="Discovery scans list the hosts that serve this certificate."
+              title="尚未在任何主机上找到"
+              description="发现扫描会列出提供此证书的主机。"
             />
           }
         >
@@ -822,19 +822,19 @@ const CertificateDetails = () => {
   const { fromHsmConnector } = useSearch({ strict: false });
   const { projectId, isPending: isResolving } = useCertManagerProjectId(orgId);
   const { data, isPending } = useV4Adapter("certificates").useCertificate(certificateId);
-  if (isResolving || isPending) return <Loader size="page" label="Loading certificate" />;
+  if (isResolving || isPending) return <Loader size="page" label="正在加载证书" />;
   if (!data?.certificate || !projectId)
     return (
       <EmptyState
         icon="cert"
-        title="Certificate not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到证书"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
             {applicationName ? (
-              <a href={applicationHref(orgId, applicationName)}>Back to {applicationName}</a>
+              <a href={applicationHref(orgId, applicationName)}>返回 {applicationName}</a>
             ) : (
-              <a href={orgHref(orgId, "/cert-manager/inventory")}>Back to inventory</a>
+              <a href={orgHref(orgId, "/cert-manager/inventory")}>返回资产清单</a>
             )}
           </Button>
         }
@@ -853,7 +853,7 @@ const CertificateDetails = () => {
 
 export const CertificateDetailsByIDPage = () => (
   <>
-    <PageTitle title="Certificate" />
+    <PageTitle title="证书" />
     <CertificateDetails />
   </>
 );

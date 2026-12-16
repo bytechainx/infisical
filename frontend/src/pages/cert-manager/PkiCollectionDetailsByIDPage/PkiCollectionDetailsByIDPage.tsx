@@ -55,7 +55,7 @@ export const PkiCollectionPage = () => {
     });
 
     createNotification({
-      text: "Successfully deleted PKI collection",
+      text: "成功删除 PKI 集合",
       type: "success"
     });
     handlePopUpClose("deletePkiCollection");
@@ -80,16 +80,16 @@ export const PkiCollectionPage = () => {
                 }}
               >
                 <FontAwesomeIcon icon={faChevronLeft} />
-                Certificates
+                证书
               </Link>
             }
             scope={ProjectType.CertificateManager}
             title={data.name}
-            description="Manage certificate collection"
+            description="管理证书集合"
           >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline">More</Button>
+                <Button variant="outline">更多</Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <ProjectPermissionCan
@@ -105,7 +105,7 @@ export const PkiCollectionPage = () => {
                       }}
                       isDisabled={!isAllowed}
                     >
-                      Edit PKI Collection
+                      编辑 PKI 集合
                     </DropdownMenuItem>
                   )}
                 </ProjectPermissionCan>
@@ -124,7 +124,7 @@ export const PkiCollectionPage = () => {
                       isDisabled={!isAllowed}
                       variant="danger"
                     >
-                      Delete PKI Collection
+                      删除 PKI 集合
                     </DropdownMenuItem>
                   )}
                 </ProjectPermissionCan>
@@ -153,8 +153,8 @@ export const PkiCollectionPage = () => {
       <PkiCollectionModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deletePkiCollection.isOpen}
-        description="This action is irreversible."
-        title={`Are you sure you want to delete the PKI collection ${data?.name ?? ""}?`}
+        description="此操作不可逆。"
+        title={`确定要删除 PKI 集合 ${data?.name ?? ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deletePkiCollection", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>
@@ -170,7 +170,7 @@ export const PkiCollectionPage = () => {
 export const PkiCollectionDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="PKI Collection" />
+      <PageTitle title="PKI 集合" />
       <link rel="icon" href="/infisical.ico" />
       <ProjectPermissionCan
         renderGuardBanner

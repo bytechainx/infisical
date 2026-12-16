@@ -62,21 +62,19 @@ export const ServiceNowConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.ServiceNow].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.ServiceNow].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(ServiceNowConnectionMethod).map((method) => {
@@ -98,7 +96,7 @@ export const ServiceNowConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="instance-url">Instance URL</FieldLabel>
+              <FieldLabel htmlFor="instance-url">实例地址</FieldLabel>
               <Input
                 id="instance-url"
                 {...field}
@@ -116,7 +114,7 @@ export const ServiceNowConnectionForm = ({ appConnection, onSubmit }: Props) => 
             shouldUnregister
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="credentials-username">Username</FieldLabel>
+                <FieldLabel htmlFor="credentials-username">用户名</FieldLabel>
                 <Input
                   id="credentials-username"
                   value={value}
@@ -134,7 +132,7 @@ export const ServiceNowConnectionForm = ({ appConnection, onSubmit }: Props) => 
             shouldUnregister
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel>Password</FieldLabel>
+                <FieldLabel>密码</FieldLabel>
                 <SecretInput value={value} onChange={(e) => onChange(e.target.value)} />
                 <FieldError errors={[error]} />
               </Field>

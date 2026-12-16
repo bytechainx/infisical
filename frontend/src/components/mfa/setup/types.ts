@@ -5,12 +5,12 @@ import { MfaMethod } from "@app/hooks/api/auth/types";
 const MFA_METHOD_OPTIONS: { value: MfaMethod; label: string; icon: LucideIcon }[] = [
   {
     value: MfaMethod.TOTP,
-    label: "Authenticator app",
+    label: "验证器应用",
     icon: SmartphoneIcon
   },
   {
     value: MfaMethod.EMAIL,
-    label: "Email",
+    label: "邮箱",
     icon: MailIcon
   },
   {

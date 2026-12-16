@@ -47,8 +47,8 @@ export const f5BigIpConnectionFormSchema = z.discriminatedUnion("method", [
       hostname: z
         .string()
         .trim()
-        .min(1, "Hostname is required")
-        .max(512, "Hostname cannot exceed 512 characters"),
+        .min(1, "主机名为必填项")
+        .max(512, "主机名不能超过 512 个字符"),
       port: z
         .union([z.coerce.number().int().min(1).max(65535), z.literal("")])
         .optional()
@@ -56,13 +56,13 @@ export const f5BigIpConnectionFormSchema = z.discriminatedUnion("method", [
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
         .trim()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters"),
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符"),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -84,8 +84,8 @@ export const netScalerConnectionFormSchema = z.discriminatedUnion("method", [
       hostname: z
         .string()
         .trim()
-        .min(1, "Hostname is required")
-        .max(512, "Hostname cannot exceed 512 characters"),
+        .min(1, "主机名为必填项")
+        .max(512, "主机名不能超过 512 个字符"),
       port: z
         .union([z.coerce.number().int().min(1).max(65535), z.literal("")])
         .optional()
@@ -93,13 +93,13 @@ export const netScalerConnectionFormSchema = z.discriminatedUnion("method", [
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
         .trim()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters"),
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符"),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -121,10 +121,10 @@ export const paloAltoNetworksConnectionFormSchema = z.discriminatedUnion("method
       hostname: z
         .string()
         .trim()
-        .min(1, "Hostname is required")
-        .max(512, "Hostname cannot exceed 512 characters")
+        .min(1, "主机名为必填项")
+        .max(512, "主机名不能超过 512 个字符")
         .refine((val) => !val.includes("/") && !val.includes("@") && !val.includes("?"), {
-          message: "Hostname must not contain /, @, or ? characters"
+          message: "主机名不能包含 /、@ 或 ? 字符"
         }),
       port: z
         .union([z.coerce.number().int().min(1).max(65535), z.literal("")])
@@ -133,12 +133,12 @@ export const paloAltoNetworksConnectionFormSchema = z.discriminatedUnion("method
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters"),
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符"),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -160,8 +160,8 @@ export const kempLoadMasterConnectionFormSchema = z.discriminatedUnion("method",
       hostname: z
         .string()
         .trim()
-        .min(1, "Hostname is required")
-        .max(512, "Hostname cannot exceed 512 characters"),
+        .min(1, "主机名为必填项")
+        .max(512, "主机名不能超过 512 个字符"),
       port: z
         .union([z.coerce.number().int().min(1).max(65535), z.literal("")])
         .optional()
@@ -169,13 +169,13 @@ export const kempLoadMasterConnectionFormSchema = z.discriminatedUnion("method",
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
         .trim()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters"),
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符"),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -197,20 +197,20 @@ export const impervaConnectionFormSchema = z.discriminatedUnion("method", [
       apiId: z
         .string()
         .trim()
-        .min(1, "API ID is required")
-        .max(256, "API ID cannot exceed 256 characters")
-        .regex(/^[\x21-\x7e]+$/, "API ID cannot contain spaces or line breaks"),
+        .min(1, "API ID 为必填项")
+        .max(256, "API ID 长度不能超过 256 个字符")
+        .regex(/^[\x21-\x7e]+$/, "API ID 不能包含空格或换行符"),
       apiKey: z
         .string()
         .trim()
-        .min(1, "API key is required")
-        .max(512, "API key cannot exceed 512 characters")
-        .regex(/^[\x21-\x7e]+$/, "API key cannot contain spaces or line breaks"),
+        .min(1, "API 密钥为必填项")
+        .max(512, "API 密钥不能超过 512 个字符")
+        .regex(/^[\x21-\x7e]+$/, "API 密钥不能包含空格或换行符"),
       accountId: z
         .string()
         .trim()
-        .max(32, "Account ID cannot exceed 32 characters")
-        .regex(/^[0-9]*$/, "Account ID must be numeric")
+        .max(32, "账户 ID 长度不能超过 32 个字符")
+        .regex(/^[0-9]*$/, "账户 ID 必须为数字")
         .optional()
         .transform((value) => value || undefined)
     })
@@ -234,12 +234,12 @@ export const redfishConnectionFormSchema = z.discriminatedUnion("method", [
       hostname: z
         .string()
         .trim()
-        .min(1, "Hostname is required")
-        .max(512, "Hostname cannot exceed 512 characters")
+        .min(1, "主机名为必填项")
+        .max(512, "主机名不能超过 512 个字符")
         .refine(
           (val) => isValidHostname(val) || isIPv4(val) || (isIPv6(val) && !val.includes("%")),
           {
-            message: "Enter a hostname or IP address without a scheme, port, brackets, or path"
+            message: "输入主机名或 IP 地址，不包含协议头、端口、括号或路径"
           }
         ),
       port: z
@@ -249,12 +249,12 @@ export const redfishConnectionFormSchema = z.discriminatedUnion("method", [
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters"),
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符"),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -273,8 +273,8 @@ const nutanixPrismCentralCredentialsBase = z.object({
   hostname: z
     .string()
     .trim()
-    .min(1, "Hostname is required")
-    .max(512, "Hostname cannot exceed 512 characters")
+    .min(1, "主机名为必填项")
+    .max(512, "主机名不能超过 512 个字符")
     .refine(
       (val) =>
         !val.includes("/") &&
@@ -282,7 +282,7 @@ const nutanixPrismCentralCredentialsBase = z.object({
         !val.includes("?") &&
         !val.includes(":") &&
         !val.includes("#"),
-      { message: "Hostname must not contain /, @, ?, :, or # characters" }
+      { message: "主机名不能包含 /、@、?、: 或 # 字符" }
     ),
   port: z
     .union([z.coerce.number().int().min(1).max(65535), z.literal("")])
@@ -303,7 +303,7 @@ export const nutanixPrismCentralConnectionFormSchema = z.discriminatedUnion("met
       apiKey: z
         .string()
         .trim()
-        .regex(/^[0-9a-f]{32}$/, "API key must be a 32-character lowercase hexadecimal string")
+        .regex(/^[0-9a-f]{32}$/, "API 密钥必须是 32 位小写十六进制字符串")
     })
   }),
   nutanixPrismCentralRootSchema.extend({
@@ -312,13 +312,13 @@ export const nutanixPrismCentralConnectionFormSchema = z.discriminatedUnion("met
       username: z
         .string()
         .trim()
-        .min(1, "Username is required")
-        .max(256, "Username cannot exceed 256 characters"),
+        .min(1, "用户名为必填项")
+        .max(256, "用户名不能超过 256 个字符"),
       password: z
         .string()
         .trim()
-        .min(1, "Password is required")
-        .max(512, "Password cannot exceed 512 characters")
+        .min(1, "密码为必填项")
+        .max(512, "密码不能超过 512 个字符")
     })
   })
 ]);
@@ -334,10 +334,10 @@ export const portainerConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid Instance URL")
-        .min(1, "Instance URL required")
+        .url("无效的实例 URL")
+        .min(1, "实例地址为必填项")
         .max(255),
-      apiToken: z.string().trim().min(1, "API Token required").max(255)
+      apiToken: z.string().trim().min(1, "API 令牌为必填项").max(255)
     })
   })
 ]);
@@ -353,11 +353,11 @@ export const venafiTppConnectionFormSchema = z.discriminatedUnion("method", [
       tppUrl: z
         .string()
         .trim()
-        .min(1, "TPP URL required")
-        .refine((value) => value.startsWith("https://"), "TPP URL must use HTTPS"),
-      clientId: z.string().trim().min(1, "Client ID required"),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+        .min(1, "TPP URL 为必填项")
+        .refine((value) => value.startsWith("https://"), "TPP URL 必须使用 HTTPS"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     })
   })
 ]);
@@ -370,7 +370,7 @@ export const venafiConnectionFormSchema = z.discriminatedUnion("method", [
   venafiRootSchema.extend({
     method: z.literal(VenafiConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required"),
+      apiKey: z.string().trim().min(1, "API 密钥为必填项"),
       region: z.nativeEnum(VenafiRegion)
     })
   })
@@ -384,7 +384,7 @@ export const digiCertConnectionFormSchema = z.discriminatedUnion("method", [
   digiCertRootSchema.extend({
     method: z.literal(DigiCertConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required"),
+      apiKey: z.string().trim().min(1, "API 密钥为必填项"),
       region: z.nativeEnum(DigiCertRegion)
     })
   })
@@ -398,8 +398,8 @@ export const dnsMadeEasyConnectionFormSchema = z.discriminatedUnion("method", [
   dnsMadeEasyRootSchema.extend({
     method: z.literal(DNSMadeEasyConnectionMethod.APIKeySecret),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required"),
-      secretKey: z.string().trim().min(1, "Secret Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项"),
+      secretKey: z.string().trim().min(1, "密钥为必填项")
     })
   })
 ]);
@@ -412,8 +412,8 @@ export const ultraDnsConnectionFormSchema = z.discriminatedUnion("method", [
   ultraDnsRootSchema.extend({
     method: z.literal(UltraDNSConnectionMethod.UsernamePassword),
     credentials: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项"),
       environment: z.nativeEnum(UltraDNSEnvironment)
     })
   })
@@ -427,8 +427,8 @@ export const goDaddyConnectionFormSchema = z.discriminatedUnion("method", [
   goDaddyRootSchema.extend({
     method: z.literal(GoDaddyConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required"),
-      apiSecret: z.string().trim().min(1, "API Secret required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项"),
+      apiSecret: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -444,8 +444,8 @@ export const zeroSslConnectionFormSchema = z.discriminatedUnion("method", [
       apiKey: z
         .string()
         .trim()
-        .min(1, "API Access Key required")
-        .max(255, "API Access Key must be at most 255 characters")
+        .min(1, "API 访问密钥为必填项")
+        .max(255, "API 访问密钥长度不能超过 255 个字符")
     })
   })
 ]);
@@ -458,8 +458,8 @@ export const zabbixConnectionFormSchema = z.discriminatedUnion("method", [
   zabbixRootSchema.extend({
     method: z.literal(ZabbixConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required"),
-      instanceUrl: z.string().trim().url("Invalid instance URL")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项"),
+      instanceUrl: z.string().trim().url("无效的实例 URL")
     })
   })
 ]);
@@ -475,14 +475,14 @@ export const oktaConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid Instance URL")
-        .min(1, "Instance URL required")
+        .url("无效的实例 URL")
+        .min(1, "实例地址为必填项")
         .max(255),
       apiToken: z
         .string()
         .trim()
-        .min(1, "API Token required")
-        .regex(/^00[a-zA-Z0-9_-]{40}$/, "Invalid Okta API Token format")
+        .min(1, "API 令牌为必填项")
+        .regex(/^00[a-zA-Z0-9_-]{40}$/, "无效的 Okta API 令牌格式")
     })
   })
 ]);
@@ -495,10 +495,10 @@ export const auth0ConnectionFormSchema = z.discriminatedUnion("method", [
   auth0RootSchema.extend({
     method: z.literal(Auth0ConnectionMethod.ClientCredentials),
     credentials: z.object({
-      domain: z.string().trim().min(1, "Domain required"),
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required"),
-      audience: z.string().url().trim().min(1, "Audience required")
+      domain: z.string().trim().min(1, "域名为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+      audience: z.string().url().trim().min(1, "受众 (Audience) 为必填项")
     })
   })
 ]);
@@ -511,13 +511,13 @@ export const externalInfisicalConnectionFormSchema = z.discriminatedUnion("metho
   externalInfisicalRootSchema.extend({
     method: z.literal(ExternalInfisicalConnectionMethod.MachineIdentityUniversalAuth),
     credentials: z.object({
-      instanceUrl: z.string().trim().url("Must be a valid URL").min(1, "Instance URL is required"),
+      instanceUrl: z.string().trim().url("必须是有效的 URL").min(1, "实例 URL 为必填项"),
       machineIdentityClientId: z
         .string()
         .trim()
-        .uuid("Must be a valid UUID")
-        .min(1, "Client ID is required"),
-      machineIdentityClientSecret: z.string().trim().min(1, "Client Secret is required")
+        .uuid("必须是有效的 UUID")
+        .min(1, "客户端 ID 为必填项"),
+      machineIdentityClientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
 ]);
@@ -530,7 +530,7 @@ export const dopplerConnectionFormSchema = z.discriminatedUnion("method", [
   dopplerRootSchema.extend({
     method: z.literal(DopplerConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -543,8 +543,8 @@ export const onePassConnectionFormSchema = z.discriminatedUnion("method", [
   onePassRootSchema.extend({
     method: z.literal(OnePassConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required"),
-      instanceUrl: z.string().trim().url("Invalid Connect Server instance URL")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项"),
+      instanceUrl: z.string().trim().url("无效的 Connect Server 实例 URL")
     })
   })
 ]);
@@ -554,7 +554,7 @@ export const KUBERNETES_CLUSTER_URL_EXAMPLE = "https://k8s.example.com:6443";
 const kubernetesClusterUrlSchema = z
   .string()
   .trim()
-  .min(1, "Cluster URL required")
+  .min(1, "必须填写集群 URL")
   .max(2048)
   .superRefine((value, ctx) => {
     let parsed: URL;
@@ -602,7 +602,7 @@ export const kubernetesConnectionBaseFormSchema = z.discriminatedUnion("method",
     method: z.literal(KubernetesConnectionMethod.ServiceAccountToken),
     credentials: z.object({
       url: kubernetesClusterUrlSchema,
-      token: z.string().trim().min(1, "Service account token required").max(8192),
+      token: z.string().trim().min(1, "服务账户令牌为必填项").max(8192),
       sslRejectUnauthorized: z.boolean(),
       sslCertificate: z
         .string()
@@ -610,7 +610,7 @@ export const kubernetesConnectionBaseFormSchema = z.discriminatedUnion("method",
         .max(16384)
         .refine(
           (value) => !value || value.includes("-----BEGIN CERTIFICATE-----"),
-          "CA certificate must be in PEM format"
+          "CA 证书必须为 PEM 格式"
         )
         .refine(
           (value) =>
@@ -619,7 +619,7 @@ export const kubernetesConnectionBaseFormSchema = z.discriminatedUnion("method",
               .split("-----BEGIN ")
               .slice(1)
               .every((block) => block.startsWith("CERTIFICATE-----")),
-          "CA certificate can only contain certificates. Remove the private key or any other block from it."
+          "CA 证书只能包含证书内容。请从中移除私钥或其他任何块。"
         )
         .optional()
         .transform((value) => value || undefined)

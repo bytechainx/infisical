@@ -82,7 +82,7 @@ const Content = ({ onClose }: ContentProps) => {
 
     createNotification({
       type: "success",
-      text: "Successfully granted server admin status"
+      text: "已成功授予服务器管理员身份"
     });
     onClose();
   };
@@ -92,11 +92,11 @@ const Content = ({ onClose }: ContentProps) => {
       <Controller
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor={userSelectId}>User</FieldLabel>
+            <FieldLabel htmlFor={userSelectId}>用户</FieldLabel>
             <Combobox
               id={userSelectId}
               isLoading={searchUserFilter !== debouncedSearchTerm || isPending}
-              placeholder="Search users..."
+              placeholder="搜索用户..."
               searchAriaLabel="Search users"
               options={users}
               getOptionLabel={(user) => getUserLabel(user)}
@@ -117,10 +117,10 @@ const Content = ({ onClose }: ContentProps) => {
       />
       <DialogFooter>
         <Button variant="ghost" type="button" onClick={() => onClose()}>
-          Cancel
+          取消
         </Button>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Grant
+          授予
         </Button>
       </DialogFooter>
     </form>
@@ -132,8 +132,8 @@ export const AddServerAdminModal = ({ isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader className="text-left">
-          <DialogTitle>Grant Server Admin</DialogTitle>
-          <DialogDescription>Grant server admin status to a user.</DialogDescription>
+          <DialogTitle>授予服务器管理员权限</DialogTitle>
+          <DialogDescription>向用户授予服务器管理员身份。</DialogDescription>
         </DialogHeader>
         <Content onClose={() => onOpenChange(false)} />
       </DialogContent>

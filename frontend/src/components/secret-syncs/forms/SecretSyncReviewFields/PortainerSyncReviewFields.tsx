@@ -30,11 +30,11 @@ export const PortainerSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environmentName ?? environmentId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Stack</DetailLabel>
+        <DetailLabel>堆栈</DetailLabel>
         <DetailValue>{stackName ?? stackId}</DetailValue>
       </Detail>
     </>

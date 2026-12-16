@@ -7,6 +7,6 @@ export const Route = createFileRoute(
 )({
   component: InfraOverviewPage,
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Overview" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "概览" }] };
   }
 });

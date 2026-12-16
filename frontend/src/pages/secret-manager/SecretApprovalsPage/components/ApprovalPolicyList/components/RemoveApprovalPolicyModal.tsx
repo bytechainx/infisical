@@ -75,7 +75,7 @@ export const RemoveApprovalPolicyModal = ({
     }
     createNotification({
       type: "success",
-      text: "Successfully deleted policy"
+      text: "成功删除策略"
     });
     onOpenChange(false);
   };
@@ -84,27 +84,27 @@ export const RemoveApprovalPolicyModal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title="Remove this policy?"
+      title="确定要移除此策略吗？"
       description={
         <div className="flex flex-col gap-3">
-          <p>Removing this policy cannot be undone.</p>
+          <p>移除此策略后无法撤销。</p>
           {isCheckingRequests ? (
             <div className="flex w-full items-center gap-2">
               <LoaderCircleIcon className="size-4 animate-spin text-muted" />
-              <span className="text-sm text-muted">Checking for open requests...</span>
+              <span className="text-sm text-muted">正在检查未关闭的请求...</span>
             </div>
           ) : (
             <Alert variant={hasOpenRequests ? "warning" : "success"}>
               {hasOpenRequests ? <TriangleAlertIcon /> : <CheckIcon />}
               <AlertTitle>
                 {hasOpenRequests
-                  ? `This policy has ${openCount} open request${(openCount ?? 0) > 1 ? "s" : ""}`
-                  : "This policy has no open requests"}
+                  ? `此策略有 ${openCount} 个待处理请求${(openCount ?? 0) > 1 ? "s" : ""}`
+                  : "此策略没有待处理的请求"}
               </AlertTitle>
               <AlertDescription>
                 {hasOpenRequests
-                  ? "Removing this policy will close all open requests."
-                  : "This policy is safe to remove."}
+                  ? "移除此策略将关闭所有待处理请求。"
+                  : "此策略可安全移除。"}
               </AlertDescription>
             </Alert>
           )}

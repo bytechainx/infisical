@@ -58,21 +58,19 @@ export const DopplerConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Token Type
+                令牌类型
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The type of token you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Doppler].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Doppler].name} 的令牌类型。创建后无法更改此字段。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(DopplerConnectionMethod).map((method) => (
@@ -92,7 +90,7 @@ export const DopplerConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-token">API Token</FieldLabel>
+              <FieldLabel htmlFor="api-token">API 令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-token-error" : undefined}
                 isError={Boolean(error)}

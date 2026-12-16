@@ -44,7 +44,7 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
 
   const onDelete = async () => {
     await deleteKmipServer(kmipServer.id);
-    createNotification({ type: "success", text: "Successfully deleted KMIP server" });
+    createNotification({ type: "success", text: "成功删除 KMIP 服务器" });
     navigate({
       to: "/organizations/$orgId/projects/kms/kmip-servers",
       params: { orgId }
@@ -54,7 +54,7 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
   const onRevoke = async () => {
     try {
       await revokeKmipServer({ kmipServerId: kmipServer.id });
-      createNotification({ type: "success", text: "KMIP server access revoked" });
+      createNotification({ type: "success", text: "已吊销 KMIP 服务器访问权限" });
       handlePopUpToggle("revokeKmipServer", false);
     } catch {
       // MutationCache.onError already surfaces the API error.
@@ -68,13 +68,13 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
       <PageHeader
         scope={isSubOrganization ? "namespace" : "org"}
         title={kmipServer.name}
-        description="KMIP server configuration and authentication"
+        description="KMIP 服务器配置与身份验证"
         backLink={backLink}
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
-              Options
+              选项
               <EllipsisIcon />
             </Button>
           </DropdownMenuTrigger>
@@ -82,11 +82,11 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
             <DropdownMenuItem
               onClick={async () => {
                 if (!(await copyToClipboardOrNotify(kmipServer.id))) return;
-                createNotification({ type: "info", text: "KMIP server ID copied to clipboard" });
+                createNotification({ type: "info", text: "KMIP 服务器 ID 已复制到剪贴板" });
               }}
             >
               <CopyIcon />
-              Copy KMIP Server ID
+              复制 KMIP 服务器 ID
             </DropdownMenuItem>
             {canRevoke && (
               <OrgPermissionCan
@@ -100,7 +100,7 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
                     onClick={() => handlePopUpOpen("revokeKmipServer")}
                   >
                     <BanIcon />
-                    Revoke Access
+                    撤销访问
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>
@@ -116,7 +116,7 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
                   onClick={() => handlePopUpOpen("deleteKmipServer")}
                 >
                   <TrashIcon />
-                  Delete KMIP Server
+                  删除 KMIP 服务器
                 </DropdownMenuItem>
               )}
             </OrgPermissionCan>
@@ -127,13 +127,11 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
       <ConfirmationAlertDialog
         isOpen={popUp.deleteKmipServer.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteKmipServer", isOpen)}
-        title={`Delete KMIP Server ${kmipServer.name}?`}
+        title={`删除 KMIP 服务器 ${kmipServer.name}？`}
         description={
           <Alert variant="danger" appearance="borderless">
             <AlertDescription>
-              This permanently removes the KMIP server {kmipServer.name} from your organization.
-              Deployed instances lose access and KMIP clients can no longer reach it. This cannot be
-              undone.
+              这将永久移除该 KMIP 服务器 {kmipServer.name} 从您的组织中移除。已部署的实例将失去访问权限，且 KMIP 客户端将无法再连接到它。此操作无法撤销。
             </AlertDescription>
           </Alert>
         }
@@ -148,14 +146,13 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revoke Access for KMIP Server {kmipServer.name}?</AlertDialogTitle>
+            <AlertDialogTitle>吊销 KMIP 服务器的访问权限 {kmipServer.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              The KMIP server is disconnected and its active tokens are invalidated. It must
-              re-authenticate to reconnect.
+              KMIP 服务器已断开连接，其有效令牌均已失效。必须重新进行身份验证才能重新连接。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isRevoking}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isRevoking}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={isRevoking}
@@ -164,7 +161,7 @@ export const KmipServerPageHeader = ({ kmipServer, orgId, backLink }: Props) => 
                 onRevoke();
               }}
             >
-              Revoke Access
+              撤销访问
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

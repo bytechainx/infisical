@@ -15,8 +15,8 @@ export const EncryptionPage = () => {
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="Encryption"
-            description="Manage encryption settings for your Infisical instance."
+            title="加密"
+            description="管理您的 Infisical 实例的加密设置。"
           />
           <div>
             <EncryptionPageForm />

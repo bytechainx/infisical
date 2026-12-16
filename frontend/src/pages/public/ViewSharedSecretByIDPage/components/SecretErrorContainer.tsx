@@ -24,13 +24,13 @@ export const SecretErrorContainer = ({ error, brandingTheme }: Props) => {
         style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined}
       />
       <AlertTitle style={brandingTheme ? { color: brandingTheme.textColor } : undefined}>
-        Unable to view shared secret
+        无法查看共享密钥
       </AlertTitle>
       <AlertDescription
         className="break-words"
         style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined}
       >
-        {error || "The secret you are looking for is missing or has expired"}
+        {error || "您查找的密钥不存在或已过期"}
       </AlertDescription>
     </Alert>
   );

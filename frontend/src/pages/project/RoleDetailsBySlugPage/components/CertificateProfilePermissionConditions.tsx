@@ -16,8 +16,8 @@ export const CertificateProfilePermissionConditions = ({ position = 0, isDisable
       selectOptions={[
         {
           value: "slug",
-          label: "Name",
-          description: "The slug/name of the certificate profile"
+          label: "名称",
+          description: "证书配置文件的 slug/名称"
         }
       ]}
     />

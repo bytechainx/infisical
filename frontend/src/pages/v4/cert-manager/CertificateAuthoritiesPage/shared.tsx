@@ -100,12 +100,12 @@ export const CaStatusDialog = ({
           </AlertDialogTitle>
           <AlertDialogDescription>
             {enabling
-              ? "It starts issuing certificates again."
-              : "It stops issuing new certificates. Certificates it already issued stay valid."}
+              ? "它将重新开始颁发证书。"
+              : "它将停止颁发新证书。已颁发的证书仍保持有效。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant={enabling ? "primary" : "destructive"}
             loading={pending}
@@ -128,7 +128,7 @@ export const CaStatusDialog = ({
               onClose();
             }}
           >
-            {enabling ? "Enable" : "Disable"}
+            {enabling ? "启用" : "禁用"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -163,17 +163,17 @@ export const DeleteCaDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open={Boolean(ca)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${ca?.name ?? "certificate authority"}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${ca?.name ?? "certificate authority"}？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {ca?.type === CaType.INTERNAL
-              ? `This also deletes the CAs and certificates below it in your CA hierarchy. CA certificate expiration alerts that target only this CA are deleted.${keyNote(ca)}`
-              : "This also deletes the certificates issued through this CA from Infisical."}
+              ? `这也会删除 CA 层级结构中位于其下方的其他 CA 和证书。仅针对此 CA 的 CA 证书过期告警也将被删除。${keyNote(ca)}`
+              : "这也会从 Infisical 中删除通过此 CA 签发的证书。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -193,7 +193,7 @@ export const DeleteCaDialog = ({
               onDeleted?.();
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -221,7 +221,7 @@ export const PemField = ({
         iconOnly
         onClick={() => downloadTxtFile(filename, value)}
       >
-        {`Download ${label.toLowerCase()}`}
+        {`下载 ${label.toLowerCase()}`}
       </Button>
     }
   >
@@ -241,15 +241,15 @@ export const CaCertificateDialog = ({ caId, onClose }: { caId?: string; onClose:
     <Dialog open={Boolean(caId)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>CA certificate</DialogTitle>
-          {data && <DialogDescription>{`Serial number ${data.serialNumber}`}</DialogDescription>}
+          <DialogTitle>CA 证书</DialogTitle>
+          {data && <DialogDescription>{`序列号 ${data.serialNumber}`}</DialogDescription>}
         </DialogHeader>
         {data ? (
           <Stack gap={16}>
-            <PemField label="Certificate" value={data.certificate} filename="certificate.pem" />
+            <PemField label="证书" value={data.certificate} filename="certificate.pem" />
             {data.certificateChain && (
               <PemField
-                label="Certificate chain"
+                label="证书链"
                 value={data.certificateChain}
                 filename="certificate-chain.pem"
               />
@@ -258,7 +258,7 @@ export const CaCertificateDialog = ({ caId, onClose }: { caId?: string; onClose:
         ) : (
           <Loader
             label={
-              error && !isPending ? "Failed to load the CA certificate" : "Loading certificate"
+              error && !isPending ? "加载 CA 证书失败" : "正在加载证书"
             }
           />
         )}

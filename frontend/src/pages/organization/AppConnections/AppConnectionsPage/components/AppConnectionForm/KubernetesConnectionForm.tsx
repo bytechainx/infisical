@@ -94,15 +94,13 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Kubernetes].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Kubernetes].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -116,7 +114,7 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
                 }}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(KubernetesConnectionMethod).map((option) => {
@@ -130,8 +128,8 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
               </Select>
               <FieldDescription>
                 {usesGatewayServiceAccount
-                  ? "Infisical authenticates as the service account of a gateway that runs inside the cluster. No credentials are stored."
-                  : "Infisical authenticates with the cluster URL and the token of a service account."}
+                  ? "Infisical 作为运行在集群内部的网关服务账户进行身份验证。不会存储任何凭据。"
+                  : "Infisical 使用集群 URL 和服务账户的令牌进行身份验证。"}
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>
@@ -148,7 +146,7 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
               render={({ fieldState: { error } }) => {
                 return (
                   <Field className="mb-4">
-                    <FieldLabel>Gateway</FieldLabel>
+                    <FieldLabel>网关</FieldLabel>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div>
@@ -169,15 +167,14 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
                       </TooltipTrigger>
                       {!isAllowed && (
                         <TooltipContent>
-                          Restricted access. You don&apos;t have permission to attach gateways to
-                          resources.
+                          访问受限。你没有权限将网关附加到资源。
                         </TooltipContent>
                       )}
                     </Tooltip>
                     <FieldDescription>
                       {usesGatewayServiceAccount
-                        ? "Select the gateway that runs inside the cluster. You can change it later, but this method always needs one."
-                        : "Select a gateway that can reach the cluster's API server. Infisical connects to the cluster only through it."}
+                        ? "选择在集群内部运行的网关。您稍后可以更改，但此方式始终需要配置一个网关。"
+                        : "选择一个能够访问集群 API 服务器的网关。Infisical 仅通过该网关连接到集群。"}
                     </FieldDescription>
                     <FieldError errors={[error]} />
                   </Field>
@@ -193,14 +190,14 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="cluster-url">Cluster URL</FieldLabel>
+                  <FieldLabel htmlFor="cluster-url">集群 URL</FieldLabel>
                   <Input
                     id="cluster-url"
                     {...field}
                     placeholder={CLUSTER_URL_EXAMPLE}
                     isError={Boolean(error?.message)}
                   />
-                  <FieldDescription>The address of the cluster&apos;s API server.</FieldDescription>
+                  <FieldDescription>集群 API 服务器的地址。</FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>
               )}
@@ -210,7 +207,7 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="service-account-token">Service Account Token</FieldLabel>
+                  <FieldLabel htmlFor="service-account-token">服务账户令牌</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "service-account-token-error" : undefined}
                     id="service-account-token"
@@ -229,10 +226,9 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
                 <Field className="mt-2 mb-4">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Verify TLS Certificate</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">验证 TLS 证书</Label>
                       <FieldDescription>
-                        If enabled, Infisical only connects when the API server presents a valid,
-                        trusted certificate.
+                        启用后，仅当 API 服务器提供有效且受信任的证书时，Infisical 才会建立连接。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
@@ -252,7 +248,7 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="ssl-certificate">
-                    CA Certificate <span className="text-muted">(optional)</span>
+                    CA 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -263,8 +259,7 @@ export const KubernetesConnectionForm = ({ appConnection, onSubmit }: Props) => 
                     isError={Boolean(error?.message)}
                   />
                   <FieldDescription>
-                    Paste the cluster&apos;s CA certificate if the API server&apos;s certificate is
-                    issued by a private CA. Leave empty to verify against the system trust store.
+                    如果 API 服务器的证书由私有 CA 签发，请粘贴集群的 CA 证书。留空则使用系统信任存储进行验证。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>

@@ -34,9 +34,9 @@ export const CliCommand = ({
   account: { name: string; folderName: string | null };
   host?: string;
 }) => (
-  <Field label="Command">
+  <Field label="命令">
     <Snippet
-      label="Command"
+      label="命令"
       copyLabel="Copy command"
       prompt="$"
       maxLines={6}
@@ -55,14 +55,14 @@ const MethodPicker = ({
   onChange: (method: LaunchMethod) => void;
 }) => (
   <RadioGroup
-    aria-label="Launch method"
+    aria-label="启动方式"
     columns={2}
     value={method}
     onValueChange={(value) => onChange(value as LaunchMethod)}
   >
     <RadioGroupCard
       value="browser"
-      title="Browser"
+      title="浏览器"
       media={<Icon name="globe" />}
       description={browserReason}
       disabled={Boolean(browserReason)}
@@ -93,7 +93,7 @@ const LaunchFooter = ({
   return (
     <Inline justify="end">
       {hostMissing ? (
-        <Button disabledReason="Choose a host first">Open in new tab</Button>
+        <Button disabledReason="Choose a host first">在新标签页中打开</Button>
       ) : (
         <Button asChild>
           <Link
@@ -108,7 +108,7 @@ const LaunchFooter = ({
             target="_blank"
             rel="noopener"
           >
-            Open in new tab
+            在新标签页中打开
           </Link>
         </Button>
       )}
@@ -141,7 +141,7 @@ export const LaunchSessionSheet = ({
         <SheetAside
           mainLabel="Launch"
           media={meta && <ProviderLogo icon={meta.icon} alt={meta.name} />}
-          title={account?.name ?? (isPending ? "Loading account" : "Account not found")}
+          title={account?.name ?? (isPending ? "正在加载账户" : "未找到账户")}
           description={account?.folderName ?? undefined}
           badges={meta && <Badge tone="outline">{meta.name}</Badge>}
         >
@@ -160,10 +160,10 @@ export const LaunchSessionSheet = ({
                 onChange={(next) => choose({ method: next })}
               />
               {hosts.length > 1 && (
-                <Field label="Host">
+                <Field label="主机">
                   <Combobox
-                    label="Host"
-                    placeholder="Choose a host"
+                    label="主机"
+                    placeholder="选择主机"
                     options={hosts.map((value) => ({ value, label: value }))}
                     value={current.host}
                     onValueChange={(next) => choose({ host: next })}

@@ -10,12 +10,12 @@ import { CertificateProfilesTab } from "../PoliciesPage/components";
 export const CertificateProfilesPage = () => {
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Certificate Profiles" />
+      <PageTitle title="证书配置文件" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
-          title="Certificate Profiles"
-          description="Reusable presets that pair a certificate authority with a policy to issue certificates."
+          title="证书配置文件"
+          description="将证书颁发机构与策略配对以签发证书的可复用预设。"
         />
         <ProjectPermissionCan
           renderGuardBanner

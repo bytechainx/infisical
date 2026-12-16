@@ -60,7 +60,7 @@ export const InactiveProductCard = ({
           <ProductIcon product={prod} size={28} />
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             <CardTitle>{prod.name}</CardTitle>
-            {prod.addon && <Badge variant="neutral">Add-on</Badge>}
+            {prod.addon && <Badge variant="neutral">附加组件</Badge>}
           </div>
         </div>
       </div>
@@ -69,7 +69,7 @@ export const InactiveProductCard = ({
       </span>
       {agentVaultFreeUsage && (
         <span className="text-xs text-muted">
-          Free · {formatFreeUsageSummary(agentVaultFreeUsage)}
+          免费 · {formatFreeUsageSummary(agentVaultFreeUsage)}
         </span>
       )}
       {canActivate && (
@@ -81,13 +81,13 @@ export const InactiveProductCard = ({
           onClick={() => onManage(prod.id)}
         >
           {trialPlan && trialPlan.trialDays > 0
-            ? `Try Free for ${trialPlan.trialDays} Days`
-            : "View Plans"}
+            ? `免费试用 ${trialPlan.trialDays} 天`
+            : "查看方案"}
         </Button>
       )}
       {canContactSales && (
         <Button variant="outline" size="xs" className="self-start" onClick={() => onContact(prod)}>
-          Contact Sales
+          联系销售
         </Button>
       )}
     </Card>

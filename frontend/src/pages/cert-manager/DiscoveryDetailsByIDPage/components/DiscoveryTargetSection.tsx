@@ -27,13 +27,13 @@ const LinuxServerTargetSection = ({ discovery }: Props) => {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Target Configuration</CardTitle>
-        <CardDescription>Servers and folders scanned by this discovery job</CardDescription>
+        <CardTitle>目标配置</CardTitle>
+        <CardDescription>此发现作业扫描的服务器和文件夹</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>SSH Connections</DetailLabel>
+            <DetailLabel>SSH 连接</DetailLabel>
             <DetailValue>
               <OverflowBadgeList
                 items={connectionIds}
@@ -43,7 +43,7 @@ const LinuxServerTargetSection = ({ discovery }: Props) => {
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Search Folders</DetailLabel>
+            <DetailLabel>搜索文件夹</DetailLabel>
             <DetailValue>
               <OverflowBadgeList
                 items={targetConfig.searchFolderPaths ?? []}
@@ -54,7 +54,7 @@ const LinuxServerTargetSection = ({ discovery }: Props) => {
           </Detail>
           {Boolean(targetConfig.skipFolderPaths?.length) && (
             <Detail>
-              <DetailLabel>Skip Folders</DetailLabel>
+              <DetailLabel>跳过文件夹</DetailLabel>
               <DetailValue>
                 <OverflowBadgeList
                   items={targetConfig.skipFolderPaths ?? []}
@@ -65,14 +65,14 @@ const LinuxServerTargetSection = ({ discovery }: Props) => {
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Folder Depth</DetailLabel>
+            <DetailLabel>文件夹深度</DetailLabel>
             <DetailValue>{targetConfig.maxFolderDepth}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Include trust stores and CA bundles</DetailLabel>
+            <DetailLabel>包含信任库和 CA 证书包</DetailLabel>
             <DetailValue>
               <Badge variant={targetConfig.importStandaloneCaCertificates ? "success" : "neutral"}>
-                {targetConfig.importStandaloneCaCertificates ? "Enabled" : "Disabled"}
+                {targetConfig.importStandaloneCaCertificates ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>
@@ -89,15 +89,15 @@ const WindowsServerTargetSection = ({ discovery }: Props) => {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Target Configuration</CardTitle>
+        <CardTitle>目标配置</CardTitle>
         <CardDescription>
-          Servers and certificate stores scanned by this discovery job
+          此发现作业扫描的服务器和证书存储区
         </CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Windows (WinRM) Connections</DetailLabel>
+            <DetailLabel>Windows (WinRM) 连接</DetailLabel>
             <DetailValue>
               <OverflowBadgeList
                 items={targetConfig.connectionIds ?? []}
@@ -107,7 +107,7 @@ const WindowsServerTargetSection = ({ discovery }: Props) => {
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Certificate Stores</DetailLabel>
+            <DetailLabel>证书存储区</DetailLabel>
             <DetailValue>
               <div className="flex flex-wrap gap-1">
                 {(targetConfig.certificateStores ?? []).map((store) => (
@@ -119,10 +119,10 @@ const WindowsServerTargetSection = ({ discovery }: Props) => {
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Include CA Certificates</DetailLabel>
+            <DetailLabel>包含 CA 证书</DetailLabel>
             <DetailValue>
               <Badge variant={targetConfig.importStandaloneCaCertificates ? "success" : "neutral"}>
-                {targetConfig.importStandaloneCaCertificates ? "Enabled" : "Disabled"}
+                {targetConfig.importStandaloneCaCertificates ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>
@@ -140,13 +140,13 @@ const KubernetesTargetSection = ({ discovery }: Props) => {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Target Configuration</CardTitle>
-        <CardDescription>Clusters and namespaces scanned by this discovery job</CardDescription>
+        <CardTitle>目标配置</CardTitle>
+        <CardDescription>此发现任务扫描的集群和命名空间</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Kubernetes Connections</DetailLabel>
+            <DetailLabel>Kubernetes 连接</DetailLabel>
             <DetailValue>
               <OverflowBadgeList
                 items={targetConfig.connectionIds ?? []}
@@ -156,7 +156,7 @@ const KubernetesTargetSection = ({ discovery }: Props) => {
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Namespaces</DetailLabel>
+            <DetailLabel>命名空间</DetailLabel>
             <DetailValue>
               {namespaces.length ? (
                 <OverflowBadgeList
@@ -165,7 +165,7 @@ const KubernetesTargetSection = ({ discovery }: Props) => {
                   getLabel={getItemLabel}
                 />
               ) : (
-                <Badge variant="neutral">All namespaces</Badge>
+                <Badge variant="neutral">所有命名空间</Badge>
               )}
             </DetailValue>
           </Detail>
@@ -196,14 +196,14 @@ export const DiscoveryTargetSection = ({ discovery }: Props) => {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Target Configuration</CardTitle>
-        <CardDescription>Targets scanned by this discovery job</CardDescription>
+        <CardTitle>目标配置</CardTitle>
+        <CardDescription>此发现任务扫描的目标</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           {domains.length > 0 && (
             <Detail>
-              <DetailLabel>Domains</DetailLabel>
+              <DetailLabel>域名</DetailLabel>
               <DetailValue>
                 <div className="flex flex-wrap gap-1">
                   {domains.map((domain) => (
@@ -217,7 +217,7 @@ export const DiscoveryTargetSection = ({ discovery }: Props) => {
           )}
           {ipRanges.length > 0 && (
             <Detail>
-              <DetailLabel>IP Ranges</DetailLabel>
+              <DetailLabel>IP 范围</DetailLabel>
               <DetailValue>
                 <div className="flex flex-wrap gap-1">
                   {ipRanges.map((range) => (
@@ -230,7 +230,7 @@ export const DiscoveryTargetSection = ({ discovery }: Props) => {
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Ports</DetailLabel>
+            <DetailLabel>端口</DetailLabel>
             <DetailValue>
               <div className="flex flex-wrap gap-1">
                 {ports.length === 0 ? (

@@ -164,7 +164,7 @@ const PersonalValuesForm = ({
   if (status === "saved")
     detail = (
       <Stack gap={2}>
-        {lastSetAt && <SmallText muted>Saved on {formatDay(lastSetAt)}</SmallText>}
+        {lastSetAt && <SmallText muted>保存于 {formatDay(lastSetAt)}</SmallText>}
         {fields.map((field) => {
           const keys = storedKeysOf(field);
           return keys.length ? (
@@ -216,11 +216,11 @@ const PersonalValuesForm = ({
         <DialogHeader>
           <DialogTitle>
             {isComplete
-              ? `Your ${noun} for ${service.name}`
-              : `Add your ${noun} for ${service.name}`}
+              ? `您用于 ${service.name} 的 ${noun}`
+              : `添加您用于 ${service.name} 的 ${noun}`}
           </DialogTitle>
           <DialogDescription>
-            {`Your sessions use your own ${noun} for this service. Only your sessions can use ${pronoun}.`}
+            {`您的会话会使用您自己的 ${noun} 来访问此服务。仅您的会话可以使用 ${pronoun}。`}
           </DialogDescription>
         </DialogHeader>
         <Item
@@ -272,8 +272,8 @@ const PersonalValuesForm = ({
                       hasStored={false}
                       placeholder={
                         savedFields.has(field)
-                          ? "Leave blank to keep your saved value"
-                          : "Enter a value"
+                          ? "留空以保留已保存的值"
+                          : "输入值"
                       }
                       value={values[field] ?? ""}
                       invalid={Boolean(errors[field])}
@@ -293,7 +293,7 @@ const PersonalValuesForm = ({
                 disabledReason={busyReason}
                 onClick={() => setRemoving(true)}
               >
-                Remove
+                移除
               </Button>
             ) : (
               <span />
@@ -305,7 +305,7 @@ const PersonalValuesForm = ({
                   disabledReason={busyReason}
                   onClick={isComplete ? stopEditing : () => onOpenChange(false)}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="accent"
@@ -314,16 +314,16 @@ const PersonalValuesForm = ({
                   loading={pending}
                   disabledReason={nothingTyped ? "Enter a value first" : undefined}
                 >
-                  Save
+                  保存
                 </Button>
               </Inline>
             ) : (
               <Inline gap={8}>
                 <Button variant="ghost" onClick={() => onOpenChange(false)}>
-                  Close
+                  关闭
                 </Button>
                 <Button ref={updateButton} variant="outline" onClick={startEditing}>
-                  Update
+                  更新
                 </Button>
               </Inline>
             )}
@@ -333,13 +333,13 @@ const PersonalValuesForm = ({
       <AlertDialog open={removing} onOpenChange={setRemoving}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove your ${noun} for ${service.name}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要移除您用于 ${service.name} 的 ${noun} 吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`Until you add ${pronoun} again, your sessions can't reach ${service.name}.`}
+              {`在重新添加 ${pronoun} 之前，您的会话无法访问 ${service.name}。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -352,7 +352,7 @@ const PersonalValuesForm = ({
                 }
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

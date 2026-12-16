@@ -92,7 +92,7 @@ type AlertProps = {
 const FORM_STEPS = [
   {
     name: "Configuration",
-    title: "Configure the rotation",
+    title: "配置轮换",
     fields: [
       "isAutoRotationEnabled",
       "environment",
@@ -103,27 +103,27 @@ const FORM_STEPS = [
   },
   {
     name: "Parameters",
-    title: "Set provider parameters",
+    title: "设置提供程序参数",
     fields: ["parameters", "temporaryParameters"]
   },
   {
     name: "Mappings",
-    title: "Map generated credentials",
+    title: "映射生成的凭据",
     fields: ["secretsMapping"]
   },
   {
     name: "Details",
-    title: "Add rotation details",
+    title: "添加轮换详情",
     fields: ["name", "description"]
   },
   {
     name: "Alerts",
-    title: "Failure alert",
+    title: "失败告警",
     fields: FAILURE_ALERT_FIELDS
   },
   {
     name: "Review",
-    title: "Review the rotation",
+    title: "审核轮换",
     fields: []
   }
 ];
@@ -146,7 +146,7 @@ function ProviderLogo({ type, size = "md" }: { type: SecretRotation; size?: "sm"
     <Media size={size}>
       <img
         src={providerIconPath(image, theme ?? "light")}
-        alt={`${name} logo`}
+        alt={`${name} 徽标`}
         width={20}
         height={20}
       />
@@ -176,7 +176,7 @@ function ProviderSelect({ onSelect }: { onSelect: (type: SecretRotation) => void
       mediaStyle="logo"
       onSelect={(type) => onSelect(type as SecretRotation)}
       searchLabel="Search secret rotation providers"
-      searchPlaceholder="Search providers..."
+      searchPlaceholder="搜索提供方..."
       noun="providers"
     />
   );
@@ -238,9 +238,9 @@ function ConfigurationFields({
           control={control}
           name="environment"
           render={({ field, fieldState: { error } }) => (
-            <RotationField label="Environment" error={error?.message}>
+            <RotationField label="环境" error={error?.message}>
               <Combobox
-                label="Environment"
+                label="环境"
                 value={field.value?.id ?? ""}
                 onValueChange={(id) =>
                   field.onChange(environments.find((environment) => environment.id === id))
@@ -249,7 +249,7 @@ function ConfigurationFields({
                   value: environment.id,
                   label: environment.name
                 }))}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 invalid={Boolean(error)}
               />
             </RotationField>
@@ -271,7 +271,7 @@ function ConfigurationFields({
               )
             }
             error={error?.message ?? error?.root?.message}
-            description={isUpdate ? "Cannot be updated" : undefined}
+            description={isUpdate ? "无法更新" : undefined}
           >
             <Combobox
               label={connectionLabel}
@@ -289,8 +289,8 @@ function ConfigurationFields({
                 meta: apps.length > 1 ? appConnectionName(connection.app) : undefined,
                 media: providerMedia("app-connection", connection.app as string as ApiAppConnection)
               }))}
-              placeholder="Select connection..."
-              emptyText={`No ${apps.map(appConnectionName).join(" or ")} connections yet.`}
+              placeholder="选择连接..."
+              emptyText={`暂无 ${apps.map(appConnectionName).join(" or ")} 连接。`}
               invalid={Boolean(error)}
               disabled={isUpdate}
               loading={loaded.isPending}
@@ -302,7 +302,7 @@ function ConfigurationFields({
       {create.sheet}
       <TextField
         name="rotationInterval"
-        label="Rotation Interval (In Days)"
+        label="轮换间隔（天）"
         placeholder="30"
         type="number"
       />
@@ -312,7 +312,7 @@ function ConfigurationFields({
         render={({ field, fieldState: { error } }) => {
           const local = getRotateAtLocal(field.value);
           return (
-            <RotationField label="Rotate At (Local Time)" error={error?.message}>
+            <RotationField label="轮换时间（本地时间）" error={error?.message}>
               <TimeInput
                 ref={field.ref}
                 value={`${pad(local.getHours())}:${pad(local.getMinutes())}`}
@@ -339,8 +339,8 @@ function ConfigurationFields({
           <Switch
             ref={field.ref}
             layout="row"
-            label={`Auto-Rotation ${field.value ? "Enabled" : "Disabled"}`}
-            description={field.value ? undefined : "You can still rotate secrets manually."}
+            label={`自动轮换 ${field.value ? "Enabled" : "Disabled"}`}
+            description={field.value ? undefined : "您仍可手动轮换密钥。"}
             checked={Boolean(field.value)}
             onCheckedChange={field.onChange}
           />
@@ -349,14 +349,13 @@ function ConfigurationFields({
       {!IS_ROTATION_DUAL_CREDENTIALS[type] && isAutoRotationEnabled && (
         <Alert tone="warn">
           {/* v4-check-ignore bare-provider-name -- the provider name opens a sentence */}
-          {SECRET_ROTATION_MAP[type].name} rotates a single credential set, so auto-rotation can
-          interrupt services that use it. Turn it off if you need continuity.{" "}
+          {SECRET_ROTATION_MAP[type].name} 仅轮换单组凭据，因此自动轮换可能会中断正在使用它的服务。如需服务连续性，请将其关闭。{" "}
           <a
             href="https://infisical.com/docs/documentation/platform/secret-rotation/overview#how-rotation-works"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Read more
+            了解更多
           </a>
           .
         </Alert>
@@ -370,15 +369,15 @@ function DetailsFields() {
     <Stack gap={16}>
       <TextField
         name="name"
-        label="Name"
+        label="名称"
         placeholder="my-secret-rotation"
-        description="Must be slug-friendly"
+        description="必须符合 slug 格式规范"
       />
       <TextField
         name="description"
-        label="Description"
+        label="描述"
         optional
-        placeholder="Describe the purpose of this rotation..."
+        placeholder="描述此次轮换的目的..."
         multiline
         rows={4}
       />
@@ -398,7 +397,7 @@ function ReviewFields({ project, alert }: { project: string; alert: AlertProps }
   return (
     <Stack gap={24}>
       <ReviewSection
-        label="Configuration"
+        label="配置"
         items={[
           ["Connection", values.connection?.name],
           ["Environment", values.environment?.name],
@@ -412,14 +411,14 @@ function ReviewFields({ project, alert }: { project: string; alert: AlertProps }
       />
       <TypeReview />
       <ReviewSection
-        label="Details"
+        label="详情"
         items={[
           ["Name", values.name],
           ["Description", values.description]
         ]}
       />
       <ReviewSection
-        label="Failure alert"
+        label="失败告警"
         items={
           alert.unavailable
             ? [
@@ -754,7 +753,7 @@ export function SecretRotationFlow({
     ? formSteps
     : [
         {
-          title: "Provider",
+          title: "提供商",
           summary: type ? SECRET_ROTATION_MAP[type].name : undefined,
           footer: false,
           content: <ProviderSelect onSelect={select} />
@@ -785,7 +784,7 @@ export function SecretRotationFlow({
         }}
         media={type ? <ProviderLogo type={type} /> : undefined}
         title={
-          type ? `${SECRET_ROTATION_MAP[type].name} secret rotation` : "Choose a rotation provider"
+          type ? `${SECRET_ROTATION_MAP[type].name} 密钥轮换` : "选择轮换提供程序"
         }
         badges={
           type ? (
@@ -795,7 +794,7 @@ export function SecretRotationFlow({
             />
           ) : undefined
         }
-        footerStart={isDirty ? <SmallText muted>Unsaved changes</SmallText> : undefined}
+        footerStart={isDirty ? <SmallText muted>未保存的更改</SmallText> : undefined}
         completeLabel={`${isUpdate ? "Update" : "Create"} secret rotation`}
         onComplete={async () => {
           await form.handleSubmit(submit)();
@@ -806,11 +805,11 @@ export function SecretRotationFlow({
       <DiscardChangesAlertDialog
         open={discard !== null}
         onOpenChange={(next) => !next && setDiscard(null)}
-        title={isUpdate ? "Discard changes?" : "Discard Secret Rotation Setup?"}
+        title={isUpdate ? "放弃更改？" : "放弃密钥轮换设置？"}
         description={
           isUpdate
-            ? "Your unsaved changes to this secret rotation will be lost."
-            : "Your progress configuring this secret rotation will be lost."
+            ? "您对此密钥轮换的未保存更改将会丢失。"
+            : "您配置此密钥轮换的进度将会丢失。"
         }
         onDiscard={() => {
           if (discard === "close") close();

@@ -15,8 +15,8 @@ export const EnvironmentPage = () => {
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="Environment Variables"
-            description="Manage the environment variables for your Infisical instance."
+            title="环境变量"
+            description="管理您的 Infisical 实例的环境变量。"
           />
           <EnvironmentPageForm />
         </div>

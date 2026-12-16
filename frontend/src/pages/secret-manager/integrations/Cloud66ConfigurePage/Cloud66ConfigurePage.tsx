@@ -99,14 +99,14 @@ export const Cloud66ConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Cloud 66 Integration" />
+      <PageTitle title="配置 Cloud 66 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Cloud 66 Integration</CardTitle>
+          <CardTitle>Cloud 66 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-4" data-invalid={false}>
-            <FieldLabel htmlFor="cloud66-project-environment">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="cloud66-project-environment">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -127,16 +127,16 @@ export const Cloud66ConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="cloud66-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="cloud66-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="cloud66-secrets-path"
             />
           </Field>
           <Field className="mt-4" data-invalid={false}>
-            <FieldLabel htmlFor="cloud66-cloud-66-application">Cloud 66 Application</FieldLabel>
+            <FieldLabel htmlFor="cloud66-cloud-66-application">Cloud 66 应用</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -157,7 +157,7 @@ export const Cloud66ConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No applications found
+                    未找到应用程序
                   </SelectItem>
                 )}
               </SelectContent>
@@ -171,14 +171,14 @@ export const Cloud66ConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="outline"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Cloud 66 Integration" />
+      <PageTitle title="配置 Cloud 66 集成" />
       <div />
     </>
   );

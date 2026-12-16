@@ -52,7 +52,7 @@ export const PqcTrend = ({ data, onRangeChange, currentRange }: Props) => {
   return (
     <Card className="h-auto w-full flex-1 md:w-auto">
       <CardHeader>
-        <CardTitle>PQC Adoption Trend</CardTitle>
+        <CardTitle>PQC 采用趋势</CardTitle>
         <CardAction>
           <div className="flex gap-0.5">
             {ranges.map((r) => (
@@ -72,7 +72,7 @@ export const PqcTrend = ({ data, onRangeChange, currentRange }: Props) => {
         {!hasAnyData ? (
           <Empty className="h-[250px]">
             <EmptyHeader>
-              <EmptyTitle>No certificates issued in this period</EmptyTitle>
+              <EmptyTitle>此时间段内未签发任何证书</EmptyTitle>
             </EmptyHeader>
           </Empty>
         ) : (

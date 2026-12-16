@@ -13,23 +13,23 @@ export const LdapPasswordRotationSchema = z
       dn: z
         .string()
         .trim()
-        .min(1, "DN/UPN required")
+        .min(1, "DN/UPN 为必填项")
         .refine(
           (value) => DistinguishedNameRegex.test(value) || UserPrincipalNameRegex.test(value),
           {
-            message: "Invalid DN/UPN format"
+            message: "DN/UPN 格式无效"
           }
         ),
       passwordRequirements: PasswordRequirementsSchema.optional(),
       rotationMethod: z.nativeEnum(LdapPasswordRotationMethod).optional()
     }),
     secretsMapping: z.object({
-      dn: z.string().trim().min(1, "DN/UPN required"),
-      password: z.string().trim().min(1, "Password required")
+      dn: z.string().trim().min(1, "DN/UPN 为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     }),
     temporaryParameters: z
       .object({
-        password: z.string().min(1, "Password required")
+        password: z.string().min(1, "密码为必填项")
       })
       .optional()
   })

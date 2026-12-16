@@ -76,15 +76,15 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
     return (
       <Card className="w-full">
         <CardHeader className="border-b">
-          <CardTitle>Defaults</CardTitle>
-          <CardDescription>Values applied when issuing certificates</CardDescription>
+          <CardTitle>默认值</CardTitle>
+          <CardDescription>签发证书时应用的值</CardDescription>
         </CardHeader>
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No defaults configured</EmptyTitle>
+              <EmptyTitle>未配置默认值</EmptyTitle>
               <EmptyDescription>
-                This profile has no default values applied when issuing certificates.
+                此配置文件在签发证书时不应用任何默认值。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -100,17 +100,17 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
       id: "cryptography",
       node: (
         <>
-          <SectionHeader icon={<KeyRoundIcon />} title="Cryptography" />
+          <SectionHeader icon={<KeyRoundIcon />} title="密码学" />
           <div className="grid grid-cols-2 gap-x-8 gap-y-4">
             {defaults.ttlDays !== undefined && defaults.ttlDays !== null && (
               <Detail>
                 <DetailLabel>TTL</DetailLabel>
-                <DetailValue>{defaults.ttlDays} days</DetailValue>
+                <DetailValue>{defaults.ttlDays} 天</DetailValue>
               </Detail>
             )}
             {defaults.keyAlgorithm && (
               <Detail>
-                <DetailLabel>Key Algorithm</DetailLabel>
+                <DetailLabel>密钥算法</DetailLabel>
                 <DetailValue>
                   <Badge variant="neutral">{getAlgorithmDisplayName(defaults.keyAlgorithm)}</Badge>
                 </DetailValue>
@@ -118,7 +118,7 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
             )}
             {defaults.signatureAlgorithm && (
               <Detail>
-                <DetailLabel>Signature Algorithm</DetailLabel>
+                <DetailLabel>签名算法</DetailLabel>
                 <DetailValue>
                   <Badge variant="neutral">
                     {getAlgorithmDisplayName(defaults.signatureAlgorithm)}
@@ -137,11 +137,11 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
       id: "key-usages",
       node: (
         <>
-          <SectionHeader icon={<ShieldCheckIcon />} title="Key Usages" />
+          <SectionHeader icon={<ShieldCheckIcon />} title="密钥用途" />
           <div className="grid grid-cols-2 gap-x-8 gap-y-4">
             {defaults.keyUsages && defaults.keyUsages.length > 0 && (
               <Detail>
-                <DetailLabel>Key Usages</DetailLabel>
+                <DetailLabel>密钥用途</DetailLabel>
                 <DetailValue className="flex flex-wrap gap-1">
                   {defaults.keyUsages.map((usage) => (
                     <Badge key={usage} variant="neutral">
@@ -153,7 +153,7 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
             )}
             {defaults.extendedKeyUsages && defaults.extendedKeyUsages.length > 0 && (
               <Detail>
-                <DetailLabel>Extended Key Usages</DetailLabel>
+                <DetailLabel>扩展密钥用途</DetailLabel>
                 <DetailValue className="flex flex-wrap gap-1">
                   {defaults.extendedKeyUsages.map((usage) => (
                     <Badge key={usage} variant="neutral">
@@ -174,19 +174,19 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
       id: "basic-constraints",
       node: (
         <>
-          <SectionHeader icon={<ScrollTextIcon />} title="Basic Constraints" />
+          <SectionHeader icon={<ScrollTextIcon />} title="基本约束" />
           <div className="grid grid-cols-2 gap-x-8 gap-y-4">
             <Detail>
-              <DetailLabel>Is CA</DetailLabel>
+              <DetailLabel>是否为 CA</DetailLabel>
               <DetailValue>
                 <Badge variant={defaults.basicConstraints.isCA ? "success" : "neutral"}>
-                  {defaults.basicConstraints.isCA ? "Yes" : "No"}
+                  {defaults.basicConstraints.isCA ? "是" : "否"}
                 </Badge>
               </DetailValue>
             </Detail>
             {defaults.basicConstraints.pathLength !== undefined && (
               <Detail>
-                <DetailLabel>Max Path Length</DetailLabel>
+                <DetailLabel>最大路径长度</DetailLabel>
                 <DetailValue>{defaults.basicConstraints.pathLength}</DetailValue>
               </Detail>
             )}
@@ -201,47 +201,47 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
       id: "subject",
       node: (
         <>
-          <SectionHeader icon={<UserIcon />} title="Subject" />
+          <SectionHeader icon={<UserIcon />} title="主题" />
           <div className="grid grid-cols-2 gap-x-8 gap-y-4">
             {defaults.commonName && (
               <Detail>
-                <DetailLabel>Common Name (CN)</DetailLabel>
+                <DetailLabel>通用名称 (CN)</DetailLabel>
                 <DetailValue>{defaults.commonName}</DetailValue>
               </Detail>
             )}
             {defaults.organization && (
               <Detail>
-                <DetailLabel>Organization (O)</DetailLabel>
+                <DetailLabel>组织 (O)</DetailLabel>
                 <DetailValue>{defaults.organization}</DetailValue>
               </Detail>
             )}
             {defaults.organizationalUnit && (
               <Detail>
-                <DetailLabel>Organizational Unit (OU)</DetailLabel>
+                <DetailLabel>组织单位 (OU)</DetailLabel>
                 <DetailValue>{defaults.organizationalUnit}</DetailValue>
               </Detail>
             )}
             {defaults.country && (
               <Detail>
-                <DetailLabel>Country (C)</DetailLabel>
+                <DetailLabel>国家/地区 (C)</DetailLabel>
                 <DetailValue>{defaults.country}</DetailValue>
               </Detail>
             )}
             {defaults.state && (
               <Detail>
-                <DetailLabel>State/Province (ST)</DetailLabel>
+                <DetailLabel>州/省 (ST)</DetailLabel>
                 <DetailValue>{defaults.state}</DetailValue>
               </Detail>
             )}
             {defaults.locality && (
               <Detail>
-                <DetailLabel>Locality (L)</DetailLabel>
+                <DetailLabel>城市/地区 (L)</DetailLabel>
                 <DetailValue>{defaults.locality}</DetailValue>
               </Detail>
             )}
             {defaults.domainComponents && defaults.domainComponents.length > 0 && (
               <Detail>
-                <DetailLabel>Domain Components (DC)</DetailLabel>
+                <DetailLabel>域组件 (DC)</DetailLabel>
                 <DetailValue>
                   <div className="flex flex-wrap gap-1">
                     {defaults.domainComponents.map((dc) => (
@@ -264,7 +264,7 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
       id: "subjectAltNames",
       node: (
         <>
-          <SectionHeader icon={<AtSignIcon />} title="Subject Alternative Names" />
+          <SectionHeader icon={<AtSignIcon />} title="使用者备用名称" />
           <div className="grid grid-cols-2 gap-x-8 gap-y-4">
             {[...new Set(defaults.subjectAltNames?.map((san) => san.type))].map((type) => (
               <Detail key={type}>
@@ -293,7 +293,7 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
       id: "customExtensions",
       node: (
         <>
-          <p className="mb-3 text-sm font-medium text-foreground">Custom extensions</p>
+          <p className="mb-3 text-sm font-medium text-foreground">自定义扩展</p>
           <CustomExtensionList
             extensions={defaults.customExtensions.map((extension) => ({
               oid: extension.oid,
@@ -310,8 +310,8 @@ export const ProfileDefaultsSection = ({ profile }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Defaults</CardTitle>
-        <CardDescription>Values applied when issuing certificates</CardDescription>
+        <CardTitle>默认值</CardTitle>
+        <CardDescription>签发证书时应用的值</CardDescription>
       </CardHeader>
       <CardContent>
         {sections.map((section, idx) => (

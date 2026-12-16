@@ -14,6 +14,6 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ hookId: undefined })]
   },
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Hooks" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "钩子" }] };
   }
 });

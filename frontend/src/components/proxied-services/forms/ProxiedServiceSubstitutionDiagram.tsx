@@ -62,32 +62,30 @@ export const ProxiedServiceSubstitutionDiagram = () => {
   return (
     <div className="rounded-md border border-border bg-container/40 p-3">
       <div className="mb-2.5 flex items-center gap-1.5">
-        <p className="text-xs font-semibold text-foreground">On the wire</p>
+        <p className="text-xs font-semibold text-foreground">传输中</p>
         <Tooltip>
           <TooltipTrigger asChild>
             <InfoIcon className="size-3 cursor-help text-muted" />
           </TooltipTrigger>
           <TooltipContent className="max-w-xs">
-            When an agent launches with{" "}
-            <span className="font-mono">infisical secrets agent-proxy connect</span>, Infisical sets
-            each placeholder as an environment variable on it. The agent sends the placeholder in
-            its requests, and the proxy swaps it for the real secret on the wire.
+            当智能体使用以下方式启动时：{" "}
+            <span className="font-mono">infisical secrets agent-proxy connect</span>，Infisical 会将每个占位符设置为其环境变量。Agent 在请求中发送占位符，由 Proxy 在传输过程中将其替换为真实密钥。
           </TooltipContent>
         </Tooltip>
       </div>
 
-      <Node icon={<BotIcon className="size-3.5 text-label-secondary" />} title="Your Agent">
+      <Node icon={<BotIcon className="size-3.5 text-label-secondary" />} title="您的 Agent">
         <p className="font-mono text-[11px] break-all">
           <span className="text-label-secondary">{envVar}</span>
           <span className="text-muted">=</span>
           <span className="text-foreground">{placeholder}</span>
         </p>
         <p className="mt-1 text-[11px] leading-tight text-muted">
-          Infisical sets this env var to a fake, real-looking value.
+          Infisical 会将此环境变量设置为一个逼真的伪造值。
         </p>
       </Node>
 
-      <Connector label="Agent sends the placeholder in its request" />
+      <Connector label="Agent 在其请求中发送占位符" />
 
       <Node
         icon={<ChevronsLeftRightEllipsisIcon className="size-3.5 text-proxied-service" />}
@@ -97,18 +95,18 @@ export const ProxiedServiceSubstitutionDiagram = () => {
         <p className="flex flex-wrap items-center gap-1 font-mono text-[11px]">
           <span className="text-muted line-through">{placeholder}</span>
           <ArrowRightIcon className="size-3 shrink-0 text-muted" />
-          <span className="text-foreground">real secret</span>
+          <span className="text-foreground">真实密钥</span>
         </p>
         <p className="mt-1 text-[11px] leading-tight text-muted">
-          Swaps the placeholder for the real secret.
+          将占位符替换为真实密钥。
         </p>
       </Node>
 
-      <Connector label="Forwards the real request" />
+      <Connector label="转发真实请求" />
 
-      <Node icon={<GlobeIcon className="size-3.5 text-label-secondary" />} title="External Service">
+      <Node icon={<GlobeIcon className="size-3.5 text-label-secondary" />} title="外部服务">
         <p className="text-[11px] leading-tight text-muted">
-          Receives the real credential. Your agent never held it.
+          接收真实凭据。您的 Agent 从未持有过它。
         </p>
       </Node>
     </div>

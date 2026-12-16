@@ -66,19 +66,19 @@ const RecoveryCodesDialog = ({ codes, onClose }: { codes: Codes | null; onClose:
       <DialogContent pending={locked} showCloseButton={!locked}>
         <DialogHeader>
           <DialogTitle>
-            {codes?.acknowledge ? "Save your recovery codes" : "Recovery codes"}
+            {codes?.acknowledge ? "保存您的恢复码" : "恢复码"}
           </DialogTitle>
           <DialogDescription>
             {codes?.acknowledge
-              ? "Store these somewhere safe. Each code works once, and this is the only time they are shown."
-              : "Store these somewhere safe. Each code works once."}
+              ? "请将它们妥善保存在安全的地方。每个代码仅可使用一次，且仅在此处显示一次。"
+              : "请将它们妥善保存在安全的地方。每个代码仅可使用一次。"}
           </DialogDescription>
         </DialogHeader>
         <Stack gap={16}>
           <RecoveryCodesPanel recoveryCodes={codes?.recoveryCodes ?? []} />
           {codes?.acknowledge && (
             <Checkbox
-              label="I have saved my recovery codes in a safe place"
+              label="我已将恢复代码保存在安全的地方"
               checked={acknowledged}
               onCheckedChange={(checked) => setAcknowledged(checked === true)}
             />
@@ -92,7 +92,7 @@ const RecoveryCodesDialog = ({ codes, onClose }: { codes: Codes | null; onClose:
               }
               onClick={close}
             >
-              Done
+              完成
             </Button>
           </DialogFooter>
         )}
@@ -131,21 +131,19 @@ const PasskeysSheet = ({
 
   let list = (
     <List
-      label="Passkeys"
+      label="通行密钥"
       loading={isPending}
       loadingRows={2}
-      empty={<EmptyState size="sm" media="bare" icon="lock" title="No passkeys registered yet" />}
+      empty={<EmptyState size="sm" media="bare" icon="lock" title="尚未注册任何通行密钥" />}
     >
       {credentials.map((credential) => (
         <ListRow
           key={credential.id}
           value={credential.id}
-          label={credential.name || "Unnamed passkey"}
-          title={credential.name || "Unnamed passkey"}
+          label={credential.name || "未命名的通行密钥"}
+          title={credential.name || "未命名的通行密钥"}
           media={lucide(Fingerprint)}
-          description={`Added ${dateOnly(credential.createdAt)}${
-            credential.lastUsedAt ? `, last used ${dateOnly(credential.lastUsedAt)}` : ""
-          }`}
+          description={`已添加 ${dateOnly(credential.createdAt)}${credential.lastUsedAt ? `, last used ${dateOnly(credential.lastUsedAt)}` : ""}`}
           actions={
             <Button
               variant="danger-ghost"
@@ -155,7 +153,7 @@ const PasskeysSheet = ({
                 setRemoving({ id: credential.id, name: credential.name || "Unnamed passkey" })
               }
             >
-              Remove
+              移除
             </Button>
           }
         />
@@ -166,10 +164,10 @@ const PasskeysSheet = ({
     list = (
       <Alert
         tone="bad"
-        title="Passkeys could not be loaded"
+        title="无法加载通行密钥"
         actions={
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         }
       />
@@ -186,9 +184,9 @@ const PasskeysSheet = ({
       >
         <SheetContent side="right" size="md">
           <SheetHeader>
-            <SheetTitle>Manage passkeys</SheetTitle>
+            <SheetTitle>管理通行密钥</SheetTitle>
             <SheetDescription>
-              Passkeys use Face ID, Touch ID, a security key, or your device to sign in.
+              通行密钥使用 Face ID、Touch ID、安全密钥或您的设备进行登录。
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
@@ -200,7 +198,7 @@ const PasskeysSheet = ({
                 }}
               >
                 <Inline gap={8} align="end" wrap={false}>
-                  <Field label="Passkey name" optional className="flex-1">
+                  <Field label="通行密钥名称" optional className="flex-1">
                     <Input value={name} onChange={(event) => setName(event.target.value)} />
                   </Field>
                   <Button
@@ -210,7 +208,7 @@ const PasskeysSheet = ({
                     loading={isRegistering}
                     disabledReason={stepUp ? "Verify your identity first" : undefined}
                   >
-                    Add
+                    添加
                   </Button>
                 </Inline>
               </form>
@@ -219,15 +217,13 @@ const PasskeysSheet = ({
                   challenge={stepUp}
                   onVerified={() => {
                     setStepUp(null);
-                    toast.success("Verified. Select Add to register your passkey.");
+                    toast.success("已验证。选择“添加”以注册您的通行密钥。");
                   }}
                 />
               )}
               {hasSecurityKey && (
-                <Alert tone="warn" title="Using a hardware security key?">
-                  Previously added security keys (like YubiKey) may use a signing algorithm that
-                  fails two-factor authentication on some instances. If signing in with your
-                  security key fails, remove it here and add it again.
+                <Alert tone="warn" title="正在使用硬件安全密钥吗？">
+                  此前添加的安全密钥（如 YubiKey）可能使用了在某些实例上会导致双因素认证失败的签名算法。如果使用安全密钥登录失败，请在此处将其移除并重新添加。
                 </Alert>
               )}
               {list}
@@ -238,13 +234,13 @@ const PasskeysSheet = ({
       <AlertDialog open={Boolean(removing)} onOpenChange={(next) => !next && setRemoving(null)}>
         <AlertDialogContent tone="danger" pending={removePasskey.isBusy}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove {removing?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>移除 {removing?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              It will no longer work as a second factor. You can register it again at any time.
+              它将不再作为双因素认证方式使用。您可以随时重新注册。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -252,7 +248,7 @@ const PasskeysSheet = ({
                 if (removing) removePasskey.run(removing.id, () => setRemoving(null));
               }}
             >
-              Remove passkey
+              移除通行密钥
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -284,23 +280,23 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
     return (
       <Alert
         tone="bad"
-        title="Two-factor authentication settings could not be loaded"
+        title="无法加载双因素认证设置"
         actions={
           <Button
             variant="outline"
             size="sm"
             onClick={() => Promise.all(queries.map((query) => query.refetch()))}
           >
-            Retry
+            重试
           </Button>
         }
       >
-        Check your connection and try again.
+        请检查您的连接并重试。
       </Alert>
     );
 
   if (queries.some((query) => query.isPending))
-    return <SettingsCard title="Two-factor authentication" loading />;
+    return <SettingsCard title="双因素认证" loading />;
 
   const isEnforced = (organizations.data ?? []).some((org) => org.enforceMfa);
   const isEmailAvailable = Boolean(server.data?.emailConfigured);
@@ -330,11 +326,11 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
         flush
         title={
           <Inline gap={8} wrap={false}>
-            Two-factor authentication
+            双因素认证
             {user.isMfaEnabled ? (
-              <Badge tone="ok">Enabled</Badge>
+              <Badge tone="ok">已启用</Badge>
             ) : (
-              <Badge tone="bad">Not enabled</Badge>
+              <Badge tone="bad">未启用</Badge>
             )}
           </Inline>
         }
@@ -349,7 +345,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
               }
               onClick={() => setConfirm("disable")}
             >
-              Disable 2FA
+              禁用 2FA
             </Button>
           ) : (
             <Button
@@ -361,81 +357,81 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
               }
               onClick={() => setConfirm("enable")}
             >
-              Enable 2FA
+              启用 2FA
             </Button>
           )
         }
       >
-        <List label="Two-factor methods">
+        <List label="双因素方式">
           <ListRow
             value="email"
-            label="Email"
+            label="邮箱"
             title={MFA_METHOD_LABELS[MfaMethod.EMAIL]}
             media={lucide(Mail)}
             badge={
               isEmailAvailable ? (
-                <Badge tone="ok">Configured</Badge>
+                <Badge tone="ok">已配置</Badge>
               ) : (
-                <Badge tone="soft">Unavailable</Badge>
+                <Badge tone="soft">不可用</Badge>
               )
             }
             description={
               isEmailAvailable
-                ? "One-time codes sent to your account email address."
-                : "Unavailable because SMTP is not configured for this instance."
+                ? "发送至您账户邮箱的一次性验证码。"
+                : "不可用，因为此实例尚未配置 SMTP。"
             }
           />
           <ListRow
             value="totp"
-            label="Authenticator app"
+            label="验证器应用"
             title={MFA_METHOD_LABELS[MfaMethod.TOTP]}
             media={lucide(Smartphone)}
             badge={
               isTotpConfigured ? (
-                <Badge tone="ok">Configured</Badge>
+                <Badge tone="ok">已配置</Badge>
               ) : (
-                <Badge tone="soft">None</Badge>
+                <Badge tone="soft">无</Badge>
               )
             }
-            description="One-time codes from a TOTP authenticator app."
+            description="来自 TOTP 身份验证器应用的一次性验证码。"
             actions={
               isTotpConfigured ? (
                 <Button variant="outline" size="xs" onClick={() => setConfirm("remove-totp")}>
-                  Remove
+                  移除
                 </Button>
               ) : (
                 <Button variant="outline" size="xs" onClick={() => setSettingUpTotp(true)}>
-                  Set up
+                  设置
                 </Button>
               )
             }
           />
           <ListRow
             value="passkeys"
-            label="Passkeys"
-            title="Passkeys"
+            label="通行密钥"
+            title="通行密钥"
             media={lucide(Fingerprint)}
             badge={
               passkeyCount > 0 ? (
-                <Badge tone="ok">{passkeyCount} registered</Badge>
+                <Badge tone="ok">{passkeyCount} 已注册</Badge>
               ) : (
-                <Badge tone="soft">None</Badge>
+                <Badge tone="soft">无</Badge>
               )
             }
-            description="Face ID, Touch ID, a security key, or your device."
+            description="Face ID、Touch ID、安全密钥或您的设备。"
             actions={
               <Button variant="outline" size="xs" onClick={() => setManagingPasskeys(true)}>
-                Manage
+                管理
               </Button>
             }
           />
           {user.isMfaEnabled && (
             <ListRow
               value="recovery-codes"
-              label="Recovery codes"
-              title="Recovery codes"
+              label="恢复码"
+              title="恢复码"
               media={lucide(KeyRound)}
-              description="Sign in if you lose access to your other methods. Each code works once."
+              description="当您无法使用其他登录方式时用于登录。每个代码仅可使用一次。"
               actions={
                 <Inline gap={8} wrap={false}>
                   <Button
@@ -451,7 +447,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
                       )
                     }
                   >
-                    View
+                    查看
                   </Button>
                   <Button
                     variant="outline"
@@ -462,7 +458,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
                     }
                     onClick={() => setConfirm("regenerate")}
                   >
-                    Regenerate
+                    重新生成
                   </Button>
                 </Inline>
               }
@@ -470,15 +466,15 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
           )}
           <ListRow
             value="preferred"
-            label="Preferred method"
-            title="Preferred method"
+            label="首选方式"
+            title="首选方式"
             media={lucide(Star)}
-            description="Used first when you sign in."
+            description="登录时优先使用。"
             actions={
               <Select
-                aria-label="Preferred 2FA method"
+                aria-label="首选 2FA 方式"
                 size="sm"
-                placeholder="Select a method"
+                placeholder="选择方法"
                 disabled={changePreferred.isBusy || availableMethods.length === 0}
                 options={availableMethods.map((method) => ({
                   value: method,
@@ -495,14 +491,13 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
       <AlertDialog open={confirm === "enable"} onOpenChange={(open) => !open && setConfirm(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Enable two-factor authentication?</AlertDialogTitle>
+            <AlertDialogTitle>确定要启用双因素认证吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              {selectedMethod && MFA_METHOD_LABELS[selectedMethod]} becomes your preferred method.
-              You&apos;ll be shown a set of recovery codes to save right after.
+              {selectedMethod && MFA_METHOD_LABELS[selectedMethod]} 将成为您的首选方式。随后系统将显示一组恢复代码供您保存。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 setConfirm(null);
@@ -512,7 +507,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
                   );
               }}
             >
-              Enable
+              启用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -521,15 +516,13 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
       <AlertDialog open={confirm === "disable"} onOpenChange={(open) => !open && setConfirm(null)}>
         <AlertDialogContent tone="danger" pending={disable.isBusy}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Disable two-factor authentication?</AlertDialogTitle>
+            <AlertDialogTitle>禁用双重身份验证？</AlertDialogTitle>
             <AlertDialogDescription>
-              You will first verify with MFA. After that, sign-in no longer asks for a second
-              factor. Your methods are kept, but your recovery codes are invalidated. Re-enabling
-              issues a fresh set.
+              您将先通过 MFA 验证。之后，登录时将不再要求二次验证。您的验证方式会保留，但恢复代码将失效。重新启用时将生成一组新的恢复代码。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -537,7 +530,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
                 disable.run(() => setConfirm(null));
               }}
             >
-              Disable 2FA
+              禁用 2FA
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -549,14 +542,13 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
       >
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>Regenerate recovery codes?</AlertDialogTitle>
+            <AlertDialogTitle>重新生成恢复码？</AlertDialogTitle>
             <AlertDialogDescription>
-              This creates a new set and immediately invalidates all existing codes. You&apos;ll
-              verify with MFA first.
+              这将生成一组新代码，并立即使所有现有代码失效。您需要先通过 MFA 验证。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -566,7 +558,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
                 );
               }}
             >
-              Regenerate
+              重新生成
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -578,13 +570,13 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
       >
         <AlertDialogContent tone="danger" pending={removeTotp.isBusy}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove authenticator app?</AlertDialogTitle>
+            <AlertDialogTitle>移除身份验证器应用？</AlertDialogTitle>
             <AlertDialogDescription>
-              You&apos;ll need to set it up again to use it as a second factor.
+              您需要重新设置才能将其用作第二因素。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -592,7 +584,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
                 removeTotp.run(() => setConfirm(null));
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -601,7 +593,7 @@ export const TwoFactorCard = ({ user }: { user: PersonalUser }) => {
       <Dialog open={settingUpTotp} onOpenChange={setSettingUpTotp}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Set up {MFA_METHOD_LABELS[MfaMethod.TOTP].toLowerCase()}</DialogTitle>
+            <DialogTitle>设置 {MFA_METHOD_LABELS[MfaMethod.TOTP].toLowerCase()}</DialogTitle>
           </DialogHeader>
           {settingUpTotp && (
             <TotpVerify api={personal} onVerified={() => setSettingUpTotp(false)} />

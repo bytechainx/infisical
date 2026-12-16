@@ -33,21 +33,21 @@ const STEPS = ["Account", "Organization", "Sign-up", "Email"];
 const createAdminSignUpSchema = (passwordPolicy: TPasswordPolicy, isSetupTokenRequired: boolean) =>
   z
     .object({
-      firstName: z.string().trim().min(1, "First name is required"),
+      firstName: z.string().trim().min(1, "名为必填项"),
       lastName: z.string().trim().optional(),
-      email: z.string().trim().min(1, "Email is required").email("Enter a valid email address"),
+      email: z.string().trim().min(1, "邮箱为必填项").email("请输入有效的邮箱地址"),
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password"),
+      confirmPassword: z.string().min(1, "请确认你的密码"),
       setupToken: isSetupTokenRequired
         ? z
             .string()
             .trim()
-            .min(1, "Setup token is required")
-            .max(32, "Setup token must be at most 32 characters")
+            .min(1, "必须提供配置令牌")
+            .max(32, "设置令牌最多只能包含 32 个字符")
         : z.string().trim().optional()
     })
     .refine(({ confirmPassword, password }) => confirmPassword === password, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -109,28 +109,28 @@ const AccountStep = ({
     <AuthPage
       variant="focused"
       pageTitle="Set Up Your Instance"
-      title="Create your Super Admin account"
-      description="Use this account to manage your Infisical instance."
+      title="创建您的超级管理员账户"
+      description="使用此账户管理您的 Infisical 实例。"
       progress={progress}
     >
       <form onSubmit={handleSubmit(onContinue)} noValidate>
         <Stack gap={16}>
           <div className={styles.split}>
             <Field
-              label="First name"
+              label="名"
               error={showDangerState ? errors.firstName?.message : undefined}
             >
               <Input {...register("firstName")} size="lg" autoComplete="given-name" />
             </Field>
             <Field
-              label="Last name"
+              label="姓"
               optional
               error={showDangerState ? errors.lastName?.message : undefined}
             >
               <Input {...register("lastName")} size="lg" autoComplete="family-name" />
             </Field>
           </div>
-          <Field label="Email" error={showDangerState ? errors.email?.message : undefined}>
+          <Field label="邮箱" error={showDangerState ? errors.email?.message : undefined}>
             <Input {...register("email")} size="lg" type="email" autoComplete="email" />
           </Field>
           <NewPasswordFields
@@ -143,7 +143,7 @@ const AccountStep = ({
           />
           {config.isInstanceSetupTokenRequired && (
             <Field
-              label="Setup token"
+              label="配置令牌"
               error={
                 showDangerState || errors.setupToken?.type === "server"
                   ? errors.setupToken?.message
@@ -163,7 +163,7 @@ const AccountStep = ({
               isPasswordValidated ? undefined : "Enter a password that meets the policy"
             }
           >
-            Continue
+            继续
           </Button>
         </Stack>
       </form>
@@ -192,7 +192,7 @@ export const AdminSignUpPage = () => {
   });
 
   const progress = (
-    <ProgressSteps label="Set up your instance" steps={STEPS} current={activeStep} />
+    <ProgressSteps label="设置您的实例" steps={STEPS} current={activeStep} />
   );
 
   const handleOrganizationSubmit = handleSubmit(async ({ organizationName }) => {
@@ -257,14 +257,14 @@ export const AdminSignUpPage = () => {
     <AuthPage
       variant="focused"
       pageTitle="Set Up Your Instance"
-      title="Create your organization"
-      description="The first workspace for your projects, secrets and team."
+      title="创建您的组织"
+      description="用于管理您的项目、密钥和团队的第一个工作空间。"
       progress={progress}
     >
       <form onSubmit={handleOrganizationSubmit} noValidate>
         <Stack gap={16}>
           {formError && <Alert tone="bad" title={formError} />}
-          <Field label="Organization name" error={errors.organizationName?.message}>
+          <Field label="组织名称" error={errors.organizationName?.message}>
             <Input
               {...register("organizationName")}
               size="lg"
@@ -279,10 +279,10 @@ export const AdminSignUpPage = () => {
               icon="chev-left"
               onClick={() => setActiveStep(0)}
             >
-              Back
+              返回
             </Button>
             <Button type="submit" variant="accent" loading={isPending}>
-              Create organization
+              创建组织
             </Button>
           </Inline>
         </Stack>

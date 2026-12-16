@@ -144,16 +144,16 @@ const InvalidKeysAlert = ({
   invalid: { index: number; name: string; error: string }[];
 }) => (
   <Alert tone="bad">
-    <AlertTitle>{`${plural(invalid.length, "key")} can't be imported`}</AlertTitle>
+    <AlertTitle>{`${plural(invalid.length, "key")} 无法导入`}</AlertTitle>
     <AlertDescription>
       <Stack gap={4}>
         {invalid.slice(0, ERRORS_SHOWN).map(({ name, error, index }) => (
           <span key={index}>{`${name}: ${error}`}</span>
         ))}
         {invalid.length > ERRORS_SHOWN && (
-          <span>{`${invalid.length - ERRORS_SHOWN} more flagged in the list.`}</span>
+          <span>{`列表中还有 ${invalid.length - ERRORS_SHOWN} 项被标记。`}</span>
         )}
-        <span>Fix the file and upload it again.</span>
+        <span>请修复文件后重新上传。</span>
       </Stack>
     </AlertDescription>
   </Alert>
@@ -167,7 +167,7 @@ const rowName = ({ entry }: ReviewRow) =>
 const REVIEW_COLUMNS: DataTableColumn<ReviewRow>[] = [
   {
     id: "name",
-    header: "Name",
+    header: "名称",
     primary: true,
     grow: true,
     text: rowName,
@@ -187,8 +187,8 @@ const REVIEW_COLUMNS: DataTableColumn<ReviewRow>[] = [
     ),
     badges: ({ entry }) =>
       entry.isExportable === false && (
-        <Tooltip content="Not exportable" side="top">
-          <span aria-label="Not exportable" role="img">
+        <Tooltip content="不可导出" side="top">
+          <span aria-label="不可导出" role="img">
             <Icon name="lock" size="var(--cipher-size-icon-small)" />
           </span>
         </Tooltip>
@@ -196,7 +196,7 @@ const REVIEW_COLUMNS: DataTableColumn<ReviewRow>[] = [
   },
   {
     id: "usage",
-    header: "Usage",
+    header: "用量",
     grow: true,
     text: ({ entry }) => {
       const raw = entry.keyType ?? (entry as { keyUsage?: unknown }).keyUsage;
@@ -208,7 +208,7 @@ const REVIEW_COLUMNS: DataTableColumn<ReviewRow>[] = [
   },
   {
     id: "algorithm",
-    header: "Algorithm",
+    header: "算法",
     width: 144,
     text: ({ entry }) =>
       typeof entry.algorithm === "string" ? algorithmLabel(entry.algorithm) : ""
@@ -217,7 +217,7 @@ const REVIEW_COLUMNS: DataTableColumn<ReviewRow>[] = [
 
 const ReviewTable = ({ keys, errors }: { keys: ParsedKey[]; errors: (string | undefined)[] }) => (
   <DataTable
-    label="Keys to import"
+    label="要导入的密钥"
     rows={keys.map((raw, index) => ({
       index,
       entry: raw && typeof raw === "object" ? raw : {},
@@ -323,8 +323,8 @@ export const ImportKeysDialog = ({
       }
       toast({
         tone: "bad",
-        title: `${plural(errors.length, "key")} failed to import`,
-        description: `Imported ${imported.length} of ${imported.length + errors.length}.`
+        title: `${plural(errors.length, "key")} 导入失败`,
+        description: `已导入 ${imported.length}/${imported.length + errors.length}。`
       });
       setFailures(errors);
     } catch (error) {
@@ -357,8 +357,8 @@ export const ImportKeysDialog = ({
           {!failures && (
             <DialogDescription>
               {parsed
-                ? `${plural(parsed.keys.length, "key")} found${counts ? `: ${counts}` : ""}.`
-                : "Upload a JSON file exported from Infisical KMS."}
+                ? `已找到 ${plural(parsed.keys.length, "key")}${counts ? `: ${counts}` : ""}。`
+                : "上传从 Infisical KMS 导出的 JSON 文件。"}
             </DialogDescription>
           )}
         </DialogHeader>
@@ -379,7 +379,7 @@ export const ImportKeysDialog = ({
         />
         {failures && (
           <Alert tone="bad">
-            <AlertTitle>{`${plural(failures.length, "key")} failed to import`}</AlertTitle>
+            <AlertTitle>{`${plural(failures.length, "key")} 导入失败`}</AlertTitle>
             <AlertDescription>
               <Stack gap={4}>
                 {failures.map((failure, index) => (
@@ -409,10 +409,10 @@ export const ImportKeysDialog = ({
             >
               <EmptyState
                 icon="upload"
-                title={dragging ? "Drop the file to upload it" : "Drop a .json file here"}
+                title={dragging ? "松开文件即可上传" : "将 .json 文件拖放到此处"}
                 actions={
                   <Button variant="outline" onClick={() => fileInput.current?.click()}>
-                    Choose file
+                    选择文件
                   </Button>
                 }
               />
@@ -424,12 +424,11 @@ export const ImportKeysDialog = ({
             )}
             <Accordion type="single" collapsible>
               <AccordionItem value="format">
-                <AccordionTrigger>Expected format</AccordionTrigger>
+                <AccordionTrigger>预期格式</AccordionTrigger>
                 <AccordionContent>
                   <Stack gap={8}>
                     <span>
-                      A JSON array of keys. Set isExportable to false to block exporting a
-                      key&apos;s material for good; it can&apos;t be changed after import.
+                      包含密钥的 JSON 数组。将 isExportable 设为 false 可永久禁止导出密钥材料；导入后无法更改。
                     </span>
                     <CodeBlock
                       label="keys.json"
@@ -448,7 +447,7 @@ export const ImportKeysDialog = ({
           <Inline gap={8} justify="end">
             {failures && (
               <Button variant="primary" onClick={onClose}>
-                Done
+                完成
               </Button>
             )}
             {!failures && parsed && (
@@ -458,7 +457,7 @@ export const ImportKeysDialog = ({
                   disabledReason={pending ? "Wait for the import to finish" : undefined}
                   onClick={reset}
                 >
-                  Back
+                  返回
                 </Button>
                 <Button
                   variant="accent"
@@ -466,13 +465,13 @@ export const ImportKeysDialog = ({
                   disabledReason={errorCount ? "Fix the errors in the file first" : undefined}
                   onClick={runImport}
                 >
-                  {`Import ${plural(parsed.keys.length, "key")}`}
+                  {`导入 ${plural(parsed.keys.length, "key")}`}
                 </Button>
               </>
             )}
             {!failures && !parsed && (
               <Button variant="outline" onClick={onClose}>
-                Cancel
+                取消
               </Button>
             )}
           </Inline>

@@ -85,11 +85,11 @@ const DurationEditor = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="border-b border-b-border pb-2 text-sm text-muted">Configure Timed Access</div>
-      {isExpired && <Badge variant="danger">Expired</Badge>}
+      <div className="border-b border-b-border pb-2 text-sm text-muted">配置定时访问</div>
+      {isExpired && <Badge variant="danger">已过期</Badge>}
       <Field>
         <FieldLabel htmlFor={inputId}>
-          <TtlFormLabel label="Validity" />
+          <TtlFormLabel label="有效期" />
         </FieldLabel>
         <Input
           id={inputId}
@@ -107,11 +107,11 @@ const DurationEditor = ({
           isDisabled={!isValid}
           onClick={() => onApply(draft)}
         >
-          {isTemporary ? "Restart" : "Configure"}
+          {isTemporary ? "重启" : "配置"}
         </Button>
         {isTemporary && (
           <Button type="button" size="xs" variant="danger" onClick={onRemove}>
-            Remove Duration
+            移除时长
           </Button>
         )}
       </div>
@@ -161,7 +161,7 @@ export const IdentityRoleAssignmentRow = ({
         name={`roles.${index}.slug`}
         render={({ field }) => (
           <Field className="min-w-48 flex-1">
-            {showLabels && <FieldLabel htmlFor={selectId}>Role</FieldLabel>}
+            {showLabels && <FieldLabel htmlFor={selectId}>角色</FieldLabel>}
             <Select
               value={field.value}
               onValueChange={(value) => {
@@ -185,7 +185,7 @@ export const IdentityRoleAssignmentRow = ({
                       key={id}
                       disabled={!isAssignable}
                       description={
-                        isAssignable ? undefined : "You don't have permission to assign this role"
+                        isAssignable ? undefined : "您没有分配此角色的权限"
                       }
                     >
                       {name}
@@ -198,7 +198,7 @@ export const IdentityRoleAssignmentRow = ({
                     <SelectItem value={CREATE_ROLE_OPTION}>
                       <span className="flex items-center gap-2">
                         <PlusIcon className="size-4" />
-                        Create Custom Role
+                        创建自定义角色
                       </span>
                     </SelectItem>
                   </>
@@ -209,7 +209,7 @@ export const IdentityRoleAssignmentRow = ({
         )}
       />
       <Field className="w-44 shrink-0">
-        {showLabels && <FieldLabel htmlFor={durationId}>Duration</FieldLabel>}
+        {showLabels && <FieldLabel htmlFor={durationId}>时长</FieldLabel>}
         <Popover>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -270,7 +270,7 @@ export const IdentityRoleAssignmentRow = ({
           type="button"
           size="md"
           variant="danger"
-          aria-label="Remove role"
+          aria-label="移除角色"
           isDisabled={isEditDisabled || !canRemove}
           onClick={onRemove}
         >
@@ -324,7 +324,7 @@ export const IdentityRoleModify = ({ identityProjectMembership, onClose }: Props
       identityId: identityProjectMembership.identity.id,
       roles
     });
-    createNotification({ text: "Successfully updated roles", type: "success" });
+    createNotification({ text: "成功更新角色", type: "success" });
     onClose();
   };
 
@@ -371,7 +371,7 @@ export const IdentityRoleModify = ({ identityProjectMembership, onClose }: Props
               }}
             >
               <PlusIcon />
-              Add Role
+              添加角色
             </Button>
           )}
         </ProjectPermissionCan>
@@ -383,7 +383,7 @@ export const IdentityRoleModify = ({ identityProjectMembership, onClose }: Props
           isDisabled={roleForm.formState.isSubmitting}
           onClick={onClose}
         >
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -391,7 +391,7 @@ export const IdentityRoleModify = ({ identityProjectMembership, onClose }: Props
           isDisabled={!roleForm.formState.isDirty || isEditDisabled}
           isPending={roleForm.formState.isSubmitting}
         >
-          Save Roles
+          保存角色
         </Button>
       </SheetFooter>
       <UpgradeGate

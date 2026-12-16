@@ -58,22 +58,21 @@ export const QoveryAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Qovery Integration" />
+      <PageTitle title="授权 Qovery 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Qovery.png" height={30} width={30} alt="Qovery logo" />
-            Qovery Integration
+            <img src="/images/integrations/Qovery.png" height={30} width={30} alt="Qovery 徽标" />
+            Qovery 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/qovery" />
           </CardTitle>
           <CardDescription>
-            After adding your API key, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加 API 密钥后，系统将提示您为特定的 Infisical 项目和环境设置集成。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={accessTokenErrorText !== ""}>
-            <FieldLabel htmlFor="QoveryAuthorizePage-field-1">Qovery API token</FieldLabel>
+            <FieldLabel htmlFor="QoveryAuthorizePage-field-1">Qovery API 令牌</FieldLabel>
             <Input
               id="QoveryAuthorizePage-field-1"
               aria-describedby="QoveryAuthorizePage-field-1-feedback"
@@ -93,7 +92,7 @@ export const QoveryAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Qovery
+            连接到 Qovery
           </Button>
         </CardFooter>
       </Card>

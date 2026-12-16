@@ -151,7 +151,7 @@ const PriceLineView = ({ line, headline }: { line: PriceLine; headline?: boolean
         {line.amount}
       </span>
       <span className="text-xs text-muted">{line.unit}</span>
-      {line.metered && <Badge variant="neutral">Usage-based</Badge>}
+      {line.metered && <Badge variant="neutral">按用量计费</Badge>}
     </div>
     {line.bands && (
       <div className="mt-2">
@@ -223,7 +223,7 @@ const PlanPricing = ({
       {usageLines.length > 0 && (
         <div className="flex flex-col gap-2 border-t border-border pt-3">
           <span className="text-[10px] font-medium tracking-wide text-muted uppercase">
-            Plus per-unit usage
+            外加按单位用量计费
           </span>
           {usageLines.map(({ key, line }) => (
             <PriceLineView key={key} line={line} />
@@ -302,7 +302,7 @@ const PlanCard = ({
   if (plan.salesLed && !isCurrent) {
     cta = (
       <Button variant="org" size="sm" className="w-full justify-center" onClick={onContact}>
-        Contact sales
+        联系销售
         <ArrowRight />
       </Button>
     );
@@ -315,7 +315,7 @@ const PlanCard = ({
         isDisabled={!selfServe}
         onClick={onChangeCommitment}
       >
-        {hasCommitment ? "Change commitment" : "Set commitment"}
+        {hasCommitment ? "更改承诺方案" : "设置承诺"}
         <EditIcon />
       </Button>
     );
@@ -340,7 +340,7 @@ const PlanCard = ({
         isDisabled={!selfServe}
         onClick={() => onActivate(plan.tier)}
       >
-        Activate
+        激活
       </Button>
     );
   } else if (entitled && !isCurrent && plan.selfServe && (offersTrial || plan.upgradeable)) {
@@ -364,7 +364,7 @@ const PlanCard = ({
         isDisabled={!selfServe}
         onClick={() => onUpgrade(plan.tier)}
       >
-        Upgrade now
+        立即升级
       </Button>
     );
   }
@@ -381,7 +381,7 @@ const PlanCard = ({
           {isCurrent && (
             <Badge variant="success">
               <Check className="text-success" />
-              Current plan
+              当前套餐
             </Badge>
           )}
         </div>
@@ -405,17 +405,17 @@ const PlanCard = ({
               />
             )}
             <span className="text-xs font-medium whitespace-nowrap text-foreground">
-              {cardCadence === "annual" ? "Billed annually" : "Billed monthly"}
+              {cardCadence === "annual" ? "按年计费" : "按月计费"}
             </span>
             {cardCadence === "annual" && savingsPct > 0 && (
               <Badge variant="success" className="shrink-0">
-                Save {savingsPct}%
+                保存 {savingsPct}%
               </Badge>
             )}
           </div>
         )}
         {isCustom ? (
-          <span className="text-2xl font-medium text-foreground">Custom</span>
+          <span className="text-2xl font-medium text-foreground">自定义</span>
         ) : (
           <PlanPricing plan={plan} cadence={cardCadence} trialUsage={trialUsage} />
         )}
@@ -437,7 +437,7 @@ const CurrentUsageCard = ({
   return (
     <div className="flex flex-col gap-3.5 rounded-xl border border-border bg-card p-[18px]">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-medium text-foreground">Your current usage</span>
+        <span className="text-sm font-medium text-foreground">您当前的使用量</span>
         <span className="text-sm text-muted">
           <span className="font-semibold text-foreground">{fmtMoney(entitlement.amount ?? 0)}</span>{" "}
           / {cadencePeriod(entitlement.cadence)}
@@ -450,7 +450,7 @@ const CurrentUsageCard = ({
               <DimensionMeter dim={dim} color={color} />
               {dim.metered && dim.usage && (
                 <span className="text-xs text-muted">
-                  This period ({dim.usage.periodStart} – {dim.usage.periodEnd})
+                  当前周期（{dim.usage.periodStart} – {dim.usage.periodEnd})
                   {meteredUsageCaption(dim) ? `: ${meteredUsageCaption(dim)}` : ""}
                 </span>
               )}
@@ -470,11 +470,11 @@ const CompareTable = ({
   compare: BillingCompareRow[];
 }) => (
   <div>
-    <div className="mb-3 text-xs font-medium text-label">Compare Plans</div>
+    <div className="mb-3 text-xs font-medium text-label">对比方案</div>
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead aria-label="Feature" />
+          <TableHead aria-label="功能" />
           {plans.map((plan) => (
             <TableHead key={plan.tier} className="text-center">
               {plan.name}
@@ -501,7 +501,7 @@ const CompareTable = ({
 const IncludesList = ({ includes }: { includes: string[] }) => (
   <div>
     <div className="mb-3 text-xs font-medium tracking-wide text-muted uppercase">
-      What&apos;s included
+      包含内容
     </div>
     <div className="grid gap-x-5 gap-y-2.5 sm:grid-cols-2">
       {includes.map((feature) => (
@@ -646,7 +646,7 @@ export const ProductSheet = ({
         } else {
           createNotification({
             type: "error",
-            text: "Failed to complete trial setup. Missing payment details. Please try again!"
+            text: "无法完成试用设置。缺少付款详情。请重试！"
           });
         }
         return;
@@ -654,7 +654,7 @@ export const ProductSheet = ({
       // trial_started: a card is on file and the trial is active now.
       createNotification({
         type: "success",
-        text: `Your ${prod.name} trial has started.`
+        text: `您的 ${prod.name} 试用已开始。`
       });
       onEntitlementChanged?.();
       onClose();
@@ -667,8 +667,8 @@ export const ProductSheet = ({
     createNotification({
       type: "success",
       text: upgradeTrialPlan
-        ? `Your ${upgradeTrialPlan} trial has ended. You're still on ${basePlanName}.`
-        : `Your ${prod.name} trial has been canceled.`
+        ? `您的 ${upgradeTrialPlan} 试用已结束。您当前仍在使用 ${basePlanName}。`
+        : `您的 ${prod.name} 试用已取消。`
     });
     onClose();
   };
@@ -758,7 +758,7 @@ export const ProductSheet = ({
                 <div className="min-w-0 flex-1">
                   <SheetTitle className="flex flex-wrap items-center gap-2 text-base">
                     {prod.name}
-                    {prod.addon && <Badge variant="neutral">Add-on</Badge>}
+                    {prod.addon && <Badge variant="neutral">附加组件</Badge>}
                     {entitled && <ActiveBadge />}
                   </SheetTitle>
                   <SheetDescription className="mt-1">{prod.tagline}</SheetDescription>
@@ -773,10 +773,9 @@ export const ProductSheet = ({
                 {!selfServe && (
                   <Alert variant="info">
                     <Info />
-                    <AlertTitle>Managed Billing</AlertTitle>
+                    <AlertTitle>托管账单</AlertTitle>
                     <AlertDescription>
-                      Contact your Infisical account manager to adjust products, commitments, or
-                      your subscription.
+                      请联系您的 Infisical 客户经理以调整产品、承诺用量或订阅。
                     </AlertDescription>
                   </Alert>
                 )}
@@ -819,7 +818,7 @@ export const ProductSheet = ({
                         isDisabled={!selfServe}
                         onClick={() => setShowCancelTrial(true)}
                       >
-                        {upgradeTrialPlan ? "End trial" : "Cancel trial"}
+                        {upgradeTrialPlan ? "结束试用" : "取消试用"}
                       </Button>
                     ) : (
                       <Button
@@ -827,22 +826,22 @@ export const ProductSheet = ({
                         isDisabled={!selfServe}
                         onClick={() => onRemove(prod.id)}
                       >
-                        Remove product
+                        移除产品
                       </Button>
                     )}
                     <Button variant="outline" onClick={onClose}>
-                      Close
+                      关闭
                     </Button>
                   </>
                 ) : (
                   <>
                     <span className="text-xs text-muted">
                       {offersYearly
-                        ? "Choose monthly or yearly at checkout · cancel any time"
-                        : "Billed monthly · cancel any time"}
+                        ? "结账时可选择按月或按年计费 · 随时可取消"
+                        : "按月计费 · 随时取消"}
                     </span>
                     <Button variant="outline" onClick={onClose}>
-                      Close
+                      关闭
                     </Button>
                   </>
                 )}
@@ -866,16 +865,16 @@ export const ProductSheet = ({
               <Sparkles />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Start your {trialConfirmPlan?.name ?? prod.name} trial
+              开始您的 {trialConfirmPlan?.name ?? prod.name} 试用
             </AlertDialogTitle>
             <AlertDialogDescription>
               {trialIsUpgrade
-                ? `Your ${trialLengthLabel}trial is free and nothing changes about your bill. You'll keep paying for ${basePlanName} until it ends, then move to ${trialConfirmPlan?.name} and be charged the difference. End the trial before then to stay on ${basePlanName}.`
-                : `Your ${trialLengthLabel}trial is free. After it ends, your subscription continues automatically and you'll be billed monthly based on usage. Cancel before the trial ends to avoid charges.`}
+                ? `您的 ${trialLengthLabel}试用免费，且当前账单不会有任何变化。在试用结束前您将继续按 ${basePlanName} 付费，随后切换至 ${trialConfirmPlan?.name} 并补收差价。若想继续使用 ${basePlanName}，请在试用结束前终止试用。`
+                : `您的 ${trialLengthLabel}试用免费。试用结束后，您的订阅将自动继续，并按月根据用量计费。请在试用结束前取消以避免产生费用。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="org"
               isDisabled={startTrial.isPending}
@@ -885,7 +884,7 @@ export const ProductSheet = ({
                 handleConfirmTrial();
               }}
             >
-              Start free trial
+              开始免费试用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -899,13 +898,13 @@ export const ProductSheet = ({
           icon={<CalendarX2Icon />}
           title={
             upgradeTrialPlan
-              ? `End your ${upgradeTrialPlan} trial`
-              : `Cancel your ${prod.name} trial`
+              ? `结束您的 ${upgradeTrialPlan} 试用`
+              : `取消您的 ${prod.name} 试用`
           }
           description={
             upgradeTrialPlan
-              ? `You'll go back to ${basePlanName} right away and won't be charged anything. This trial can't be restarted later.`
-              : "Canceling returns you to the free tier immediately and stops the trial from converting to a paid plan. This trial can't be restarted later."
+              ? `您将立即恢复为 ${basePlanName}，且不会产生任何费用。此试用之后无法重新开启。`
+              : "取消后您将立即退回免费版，并阻止试用期结束后自动转为付费套餐。此试用之后无法重新开启。"
           }
           reasonLabel={
             upgradeTrialPlan ? "Why are you ending your trial?" : "Why are you canceling?"

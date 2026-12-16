@@ -63,7 +63,7 @@ export const getGatewayTransportHealth = (gateway: {
   if (gateway.directAddress) {
     transports.push({
       transport: "direct",
-      label: "Direct",
+      label: "直接",
       isHealthy: isFresh(gateway.directHeartbeat),
       probedAt: gateway.directHeartbeat ?? null
     });
@@ -71,7 +71,7 @@ export const getGatewayTransportHealth = (gateway: {
   if (gateway.relayId) {
     transports.push({
       transport: "relay",
-      label: "Relay",
+      label: "中继",
       isHealthy: isFresh(gateway.heartbeat),
       probedAt: gateway.heartbeat ?? null
     });

@@ -121,7 +121,7 @@ const FormSheet = ({
               disabledReason={pending ? "Wait for the KMS to save" : undefined}
               onClick={onBack}
             >
-              Back
+              返回
             </Button>
           ) : (
             <span />
@@ -132,7 +132,7 @@ const FormSheet = ({
               disabledReason={pending ? "Wait for the KMS to save" : undefined}
               onClick={onCancel}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -177,7 +177,7 @@ const DetailFields = ({
   onDescription: (value: string) => void;
 }) => (
   <>
-    <Field label="Alias" error={errors.name}>
+    <Field label="别名" error={errors.name}>
       <Input
         value={name}
         invalid={Boolean(errors.name)}
@@ -185,10 +185,10 @@ const DetailFields = ({
         onChange={(event) => onName(event.target.value)}
       />
     </Field>
-    <Field label="Description" optional>
+    <Field label="描述" optional>
       <Input
         value={description}
-        placeholder="KMS for production organization data"
+        placeholder="用于生产环境组织数据的 KMS"
         onChange={(event) => onDescription(event.target.value)}
       />
     </Field>
@@ -352,16 +352,16 @@ export const AwsKmsForm = ({
       )}
       {showCredentials && (
         <>
-          <Field label="Authentication mode">
+          <Field label="认证模式">
             <Select
-              label="Authentication mode"
+              label="认证模式"
               value={draft.type}
               options={[
                 {
                   value: KmsAwsCredentialType.AssumeRole,
-                  label: "AWS assume role"
+                  label: "AWS 代入角色"
                 },
-                { value: KmsAwsCredentialType.AccessKey, label: "Access key" }
+                { value: KmsAwsCredentialType.AccessKey, label: "访问密钥" }
               ]}
               onChange={(type) =>
                 edit({
@@ -375,7 +375,7 @@ export const AwsKmsForm = ({
           </Field>
           {draft.type === KmsAwsCredentialType.AccessKey ? (
             <>
-              <Field label="Access key ID" error={errors.accessKey}>
+              <Field label="访问密钥 ID" error={errors.accessKey}>
                 <Input
                   mono
                   value={draft.accessKey}
@@ -383,7 +383,7 @@ export const AwsKmsForm = ({
                   onChange={(event) => edit({ accessKey: event.target.value })}
                 />
               </Field>
-              <Field label="Secret access key" error={errors.secretKey}>
+              <Field label="密钥访问密钥" error={errors.secretKey}>
                 <SecretInput
                   value={draft.secretKey}
                   invalid={Boolean(errors.secretKey)}
@@ -395,34 +395,34 @@ export const AwsKmsForm = ({
           ) : (
             <>
               <Field
-                label="IAM role ARN"
+                label="IAM 角色 ARN"
                 error={errors.assumeRoleArn}
                 description={
                   <>
-                    Infisical sends your{" "}
+                    Infisical 会发送您的{" "}
                     <HoverCard openDelay={150} closeDelay={150}>
                       <HoverCardTrigger asChild>
                         <Button variant="link" underline="hover">
-                          organization ID
+                          组织 ID
                         </Button>
                       </HoverCardTrigger>
                       <HoverCardContent align="start" className="w-96">
                         <Stack gap={12}>
-                          <Field label="External ID">
+                          <Field label="外部 ID">
                             <Snippet
-                              label="External ID"
+                              label="外部 ID"
                               copyLabel="Copy organization ID"
                               value={orgId}
                             />
                           </Field>
                           <SmallText>
-                            Require it in the role&apos;s trust policy with the{" "}
-                            <Code>sts:ExternalId</Code> condition.
+                            在角色的信任策略中要求使用{" "}
+                            <Code>sts:ExternalId</Code> 条件。
                           </SmallText>
                         </Stack>
                       </HoverCardContent>
                     </HoverCard>{" "}
-                    as the External ID when it assumes this role.
+                    作为担任此角色时的 External ID。
                   </>
                 }
               >
@@ -438,8 +438,8 @@ export const AwsKmsForm = ({
                 <Alert tone="warn">
                   <AlertTitle>
                     {storedExternalId
-                      ? "External ID not tied to this organization"
-                      : "No External ID on this key"}{" "}
+                      ? "外部 ID 未绑定到此组织"
+                      : "此密钥上没有外部 ID"}{" "}
                     <DocumentationLink
                       href={`${AWS_KMS_DOCS_URL}#update-the-external-id-of-an-existing-aws-kms-key`}
                       subject="updating the External ID"
@@ -447,17 +447,17 @@ export const AwsKmsForm = ({
                   </AlertTitle>
                   <AlertDescription>
                     {storedExternalId
-                      ? "This key keeps working with its current External ID. Before updating its credentials, add your organization ID to the role's trust policy next to the current value. Remove the old value after the update."
-                      : "This key keeps working without an External ID. Update its credentials first so Infisical sends your organization ID, then require that value in the role's trust policy."}
+                      ? "此密钥仍可使用当前的外部 ID。更新其凭证前，请将您的组织 ID 添加到角色信任策略中的当前值旁。更新完成后再移除旧值。"
+                      : "此密钥在没有外部 ID 的情况下仍可正常工作。请先更新其凭证以便 Infisical 发送您的组织 ID，然后在角色的信任策略中要求该值。"}
                   </AlertDescription>
                 </Alert>
               )}
             </>
           )}
-          <Field label="AWS region" error={errors.awsRegion}>
+          <Field label="AWS 区域" error={errors.awsRegion}>
             <Combobox
-              label="AWS region"
-              placeholder="Select an AWS region"
+              label="AWS 区域"
+              placeholder="选择 AWS 区域"
               value={draft.awsRegion}
               invalid={Boolean(errors.awsRegion)}
               options={AWS_REGIONS.map((region) => ({
@@ -470,9 +470,9 @@ export const AwsKmsForm = ({
           </Field>
           {mode === "create" ? (
             <Field
-              label="AWS KMS key ID"
+              label="AWS KMS 密钥 ID"
               optional
-              description="Leave blank to create a new AWS KMS key automatically."
+              description="留空将自动创建新的 AWS KMS 密钥。"
             >
               <Input
                 mono
@@ -481,7 +481,7 @@ export const AwsKmsForm = ({
               />
             </Field>
           ) : (
-            <Field label="AWS KMS key ID">
+            <Field label="AWS KMS 密钥 ID">
               <Input
                 mono
                 value={draft.kmsKeyId}
@@ -788,10 +788,10 @@ export const GcpKmsForm = ({
       )}
       {showCredentials && (
         <>
-          <Field label="GCP region" error={errors.region}>
+          <Field label="GCP 区域" error={errors.region}>
             <Combobox
-              label="GCP region"
-              placeholder="Select a GCP region"
+              label="GCP 区域"
+              placeholder="选择 GCP 区域"
               value={region}
               invalid={Boolean(errors.region)}
               options={GCP_REGIONS.map((entry) => ({
@@ -803,7 +803,7 @@ export const GcpKmsForm = ({
             />
           </Field>
           <Field
-            label="Service account credential JSON"
+            label="服务账户凭据 JSON"
             optional={mode === "credentials"}
             error={errors.credential}
           >
@@ -814,12 +814,12 @@ export const GcpKmsForm = ({
                 icon="upload"
                 onClick={() => fileInput.current?.click()}
               >
-                {file ? "Choose another file" : "Choose file"}
+                {file ? "选择其他文件" : "选择文件"}
               </Button>
               {file && <SmallText>{file.name}</SmallText>}
               {file && (
                 <Button variant="ghost" size="sm" onClick={removeFile}>
-                  Remove
+                  移除
                 </Button>
               )}
               <input
@@ -827,7 +827,7 @@ export const GcpKmsForm = ({
                 hidden
                 type="file"
                 accept=".json,application/json"
-                aria-label="Service account credential JSON"
+                aria-label="服务账户凭据 JSON"
                 onChange={(event) => {
                   const { currentTarget } = event;
                   chooseFile(currentTarget.files?.[0]);
@@ -837,13 +837,13 @@ export const GcpKmsForm = ({
             </Inline>
           </Field>
           <Field
-            label="GCP key"
+            label="GCP 密钥"
             error={
               errors.keyName ?? (keyLookup.failed ? "Failed to load GCP KMS keys." : undefined)
             }
           >
             <Combobox
-              label="GCP key"
+              label="GCP 密钥"
               placeholder={keyPlaceholderOf({
                 loading: keyLookup.loading,
                 loaded: keyLookup.loaded,

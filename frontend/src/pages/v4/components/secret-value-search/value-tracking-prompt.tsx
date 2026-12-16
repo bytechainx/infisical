@@ -34,11 +34,11 @@ export const ValueTrackingPrompt = ({
       <EmptyState
         size="sm"
         icon="alert"
-        title={`Couldn't enable ${feature}`}
-        description={status.message ?? "Unknown error"}
+        title={`无法启用 ${feature}`}
+        description={status.message ?? "未知错误"}
         actions={
           <Button variant="outline" onClick={enable}>
-            Retry
+            重试
           </Button>
         }
       />
@@ -47,7 +47,7 @@ export const ValueTrackingPrompt = ({
     return (
       <Stack gap={8}>
         <Progress
-          label={`Enabling ${feature}`}
+          label={`正在启用 ${feature}`}
           value={status?.projectsTotal ? status.projectsDone : null}
           max={status?.projectsTotal || undefined}
           valueLabel={
@@ -56,7 +56,7 @@ export const ValueTrackingPrompt = ({
               : undefined
           }
         />
-        <SmallText muted>You can leave this page. This finishes in the background.</SmallText>
+        <SmallText muted>您可以离开此页面。该操作将在后台完成。</SmallText>
       </Stack>
     );
   return (
@@ -67,7 +67,7 @@ export const ValueTrackingPrompt = ({
       description={description}
       actions={
         <Button variant="primary" onClick={enable}>
-          Enable
+          启用
         </Button>
       }
     />

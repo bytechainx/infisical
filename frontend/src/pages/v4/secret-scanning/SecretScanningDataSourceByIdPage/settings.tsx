@@ -51,7 +51,7 @@ type Toggle =
 
 const detailsSchema = z.object({
   name: slugSchema({ field: "Name" }),
-  description: z.string().trim().max(256, "Cannot exceed 256 characters")
+  description: z.string().trim().max(256, "不能超过 256 个字符")
 });
 
 const configItems = (dataSource: TSecretScanningDataSource): DataListItem[] => {
@@ -105,7 +105,7 @@ const General = ({
 
   return (
     <SettingsCard
-      title="General"
+      title="常规"
       dirty={draft.name !== initial.name || draft.description !== initial.description}
       locked={canEdit ? undefined : RESTRICTED}
       onDiscard={() => {
@@ -133,7 +133,7 @@ const General = ({
       }}
     >
       <Stack gap={16}>
-        <Field label="Name" error={issues?.name?.[0]}>
+        <Field label="名称" error={issues?.name?.[0]}>
           <Input
             value={draft.name}
             invalid={Boolean(issues?.name)}
@@ -142,7 +142,7 @@ const General = ({
             onChange={(event) => setDraft({ ...draft, name: event.target.value })}
           />
         </Field>
-        <Field label="Description" optional error={issues?.description?.[0]}>
+        <Field label="描述" optional error={issues?.description?.[0]}>
           <Textarea
             rows={2}
             value={draft.description}
@@ -177,34 +177,34 @@ const Scanning = ({
   }[] = [
     {
       name: "isScanNewCommitsEnabled",
-      label: "Scan new commits",
-      description: `Run a diff scan on every new commit, across new and existing ${pluralNoun}.`
+      label: "扫描新提交",
+      description: `对每次新提交运行差异扫描，覆盖新增和现有的 ${pluralNoun}。`
     },
     {
       name: "isScanMergeCommitsEnabled",
-      label: "Scan merge commits",
+      label: "扫描合并提交",
       blocked: !dataSource.isScanNewCommitsEnabled,
       blockedReason: "Turn on Scan new commits to scan merge commits.",
       description:
-        "Scan the changes merge commits bring in. If this is off, changes made while resolving a merge conflict aren't scanned."
+        "扫描合并提交引入的变更。若关闭此选项，解决合并冲突时所做的变更将不会被扫描。"
     },
     {
       name: "isHistoricalScanEnabled",
-      label: "Historical scan",
-      description: `Scan newly added ${pluralNoun} for existing secrets as soon as they're enabled.`
+      label: "历史扫描",
+      description: `在新增的 ${pluralNoun} 启用后，立即扫描其中的现有密钥。`
     },
     {
       name: "isDiscoveryEnabled",
-      label: `Discover new ${pluralNoun}`,
+      label: `发现新 ${pluralNoun}`,
       blocked: !supportsDiscovery,
       description: supportsDiscovery
-        ? `Enable scanning for new ${pluralNoun} added to ${platform} automatically.`
-        : "GitLab only reports new projects through group webhooks, so discovery needs a group-scoped data source."
+        ? `自动为添加到 ${platform} 的新 ${pluralNoun} 启用扫描。`
+        : "GitLab 仅通过群组 Webhook 报告新项目，因此发现功能需要群组范围的数据源。"
     }
   ];
 
   return (
-    <Card variant="framed" title="Scanning">
+    <Card variant="framed" title="扫描中">
       <Stack gap={16}>
         {items.length > 0 && <DataList variant="props" density="compact" items={items} />}
         {toggles.map(({ name, label, description, blocked, blockedReason }) => (
@@ -267,8 +267,8 @@ export const SettingsTab = ({
       <General dataSource={dataSource} canEdit={canEdit} />
       <Scanning dataSource={dataSource} canEdit={canEdit} />
       <SettingsCard
-        title="Notifications"
-        description={`Choose who's alerted when a scan of ${dataSource.name} finds secrets or fails.`}
+        title="通知"
+        description={`选择当 ${dataSource.name} 的扫描发现密钥或失败时通知的对象。`}
         action={
           <ResourceAlertAction
             resourceType={AlertResourceType.SecretScanning}
@@ -280,28 +280,28 @@ export const SettingsTab = ({
       />
       <SettingsCard
         tone="danger"
-        title="Delete data source"
-        description={`Stops scanning ${dataSource.name} and permanently deletes its findings and scan history.`}
+        title="删除数据源"
+        description={`停止扫描 ${dataSource.name}，并永久删除其发现项和扫描历史记录。`}
         action={
           <Button
             variant="destructive"
             disabledReason={canDelete ? undefined : RESTRICTED}
             onClick={() => setDeleting(true)}
           >
-            Delete data source
+            删除数据源
           </Button>
         }
       />
       <AlertDialog open={deleting} onOpenChange={setDeleting}>
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${dataSource.name}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${dataSource.name}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Its findings and scan history are deleted too. You cannot undo this.
+              其发现结果和扫描历史记录也将一并删除。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -324,7 +324,7 @@ export const SettingsTab = ({
                 onDeleted();
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

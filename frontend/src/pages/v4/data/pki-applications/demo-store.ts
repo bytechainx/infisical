@@ -323,7 +323,7 @@ export const demoCertificateRequests = createFixtureStore([
     "ledger-worker.payments.internal",
     "mtls-client",
     49,
-    { errorMessage: "The EST passphrase did not match the configured value" }
+    { errorMessage: "EST 密码短语与配置值不匹配" }
   ),
   request(
     "creq-7a1d2c3b-4e5f-4a6b-8c9d-0e1f2a3b4c55",

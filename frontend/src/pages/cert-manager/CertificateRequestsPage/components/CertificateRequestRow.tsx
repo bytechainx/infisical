@@ -45,21 +45,21 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
     try {
       const result = await triggerValidation({ requestId: request.id });
       if (result.status === CertificateRequestStatus.ISSUED) {
-        createNotification({ text: "Certificate issued successfully", type: "success" });
+        createNotification({ text: "证书签发成功", type: "success" });
       } else if (result.status === CertificateRequestStatus.FAILED) {
         createNotification({
-          text: `Validation failed${result.orderStatus ? ` (${result.orderStatus})` : ""}`,
+          text: `验证失败${result.orderStatus ? ` (${result.orderStatus})` : ""}`,
           type: "error"
         });
       } else {
         createNotification({
-          text: `Still pending validation${result.orderStatus ? ` (${result.orderStatus})` : ""}`,
+          text: `仍在等待验证${result.orderStatus ? ` (${result.orderStatus})` : ""}`,
           type: "info"
         });
       }
     } catch (err) {
       createNotification({
-        text: err instanceof Error ? err.message : "Failed to trigger validation",
+        text: err instanceof Error ? err.message : "触发验证失败",
         type: "error"
       });
     }
@@ -69,16 +69,16 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
     try {
       const result = await cancelRequest({ requestId: request.id });
       if (result.cancelled) {
-        createNotification({ text: "Certificate request cancelled", type: "success" });
+        createNotification({ text: "证书请求已取消", type: "success" });
       } else {
         createNotification({
-          text: "Could not cancel — the request already reached a terminal state",
+          text: "无法取消 — 请求已达到终态",
           type: "info"
         });
       }
     } catch (err) {
       createNotification({
-        text: err instanceof Error ? err.message : "Failed to cancel certificate request",
+        text: err instanceof Error ? err.message : "取消证书请求失败",
         type: "error"
       });
     }
@@ -89,16 +89,16 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
 
     switch (status) {
       case CertificateRequestStatus.ISSUED:
-        return <Badge variant="success">Issued</Badge>;
+        return <Badge variant="success">已签发</Badge>;
       case CertificateRequestStatus.FAILED:
       case CertificateRequestStatus.REJECTED:
         return (
           <Tooltip>
             <TooltipTrigger>
-              <Badge variant="danger">Failed</Badge>
+              <Badge variant="danger">失败</Badge>
             </TooltipTrigger>
             <TooltipContent className="max-w-sm break-words">
-              {errorMessage || "Certificate request failed"}
+              {errorMessage || "证书请求失败"}
             </TooltipContent>
           </Tooltip>
         );
@@ -106,10 +106,10 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
         return (
           <Tooltip>
             <TooltipTrigger>
-              <Badge variant="info">Pending Issuance</Badge>
+              <Badge variant="info">等待签发</Badge>
             </TooltipTrigger>
             <TooltipContent className="max-w-sm break-words">
-              {pendingMessage || "Awaiting issuance"}
+              {pendingMessage || "等待签发"}
             </TooltipContent>
           </Tooltip>
         );
@@ -117,10 +117,10 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
         return (
           <Tooltip>
             <TooltipTrigger>
-              <Badge variant="warning">Pending Validation</Badge>
+              <Badge variant="warning">等待校验</Badge>
             </TooltipTrigger>
             <TooltipContent className="max-w-sm break-words">
-              {pendingMessage || "Awaiting CA validation"}
+              {pendingMessage || "等待 CA 验证"}
             </TooltipContent>
           </Tooltip>
         );
@@ -136,13 +136,13 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
                 }}
                 search={applicationName ? { applicationName } : undefined}
               >
-                Pending Approval
+                待审批
                 <ExternalLinkIcon />
               </Link>
             </Badge>
           );
         }
-        return <Badge variant="project">Pending Approval</Badge>;
+        return <Badge variant="project">待审批</Badge>;
       default:
         return (
           <Badge variant="outline">
@@ -194,24 +194,24 @@ export const CertificateRequestRow = ({ request, onViewCertificates, application
         {hasMenu && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton variant="ghost" size="xs" aria-label="Request actions">
+              <IconButton variant="ghost" size="xs" aria-label="请求操作">
                 <FontAwesomeIcon icon={faEllipsis} />
               </IconButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" sideOffset={3}>
               {request.status === CertificateRequestStatus.ISSUED && request.certificateId && (
                 <DropdownMenuItem onClick={() => onViewCertificates?.(request.certificateId!)}>
-                  View Certificate
+                  查看证书
                 </DropdownMenuItem>
               )}
               {request.status === CertificateRequestStatus.PENDING_VALIDATION && (
                 <DropdownMenuItem onClick={handleTriggerValidation} isDisabled={isTriggering}>
-                  {isTriggering ? "Triggering…" : "Trigger Validation"}
+                  {isTriggering ? "正在触发…" : "触发验证"}
                 </DropdownMenuItem>
               )}
               {isCancellable && (
                 <DropdownMenuItem onClick={handleCancel} isDisabled={isCancelling}>
-                  {isCancelling ? "Cancelling…" : "Cancel Request"}
+                  {isCancelling ? "正在取消..." : "取消请求"}
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>

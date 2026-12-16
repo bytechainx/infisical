@@ -578,20 +578,20 @@ export const membersClearedNotice = (
     if (typeChanged) {
       return {
         title: connectionsRemoved,
-        description: `Every member's connection to ${storedHost} will be removed${nextCredentialTail(data)}`
+        description: `所有成员与 ${storedHost} 的连接都将被移除${nextCredentialTail(data)}`
       };
     }
     if (!isCredentialMemberProvided(data)) {
       return {
         title: connectionsRemoved,
-        description: `Every member's connection to ${storedHost} will be removed${nextCredentialTail(data)}`
+        description: `所有成员与 ${storedHost} 的连接都将被移除${nextCredentialTail(data)}`
       };
     }
     const isServerChanged = isMcp && data.serverUrl.trim() !== storedServerUrl;
     if (isServerChanged || isMemberOAuthSignInChanged(data, service)) {
       return {
         title: connectionsRemoved,
-        description: "Every member's connection will be removed. Each member has to connect again."
+        description: "所有成员的连接都将被移除。每位成员都必须重新连接。"
       };
     }
     return null;
@@ -604,8 +604,8 @@ export const membersClearedNotice = (
     isCredentialMemberProvided(data)
   ) {
     return {
-      title: "Remove Your Connection?",
-      description: `Your connection to ${storedHost} will be removed. Sessions can't use this service until each member connects their own account.`
+      title: "确定要移除您的连接吗？",
+      description: `您与 ${storedHost} 的连接将被移除。在每位成员连接各自的账户之前，会话将无法使用此服务。`
     };
   }
 
@@ -613,15 +613,15 @@ export const membersClearedNotice = (
   if (typeChanged) {
     const noun = typedValuesNoun(storedFields, storedType);
     return {
-      title: "Remove Members' Values?",
-      description: `Every member's ${noun} for this service will be removed${nextCredentialTail(data)}`
+      title: "移除成员的值？",
+      description: `每位成员在此服务中的 ${noun} 都将被移除${nextCredentialTail(data)}`
     };
   }
   const takenBack = storedFields.filter((field) => !data.memberProvidedFields.includes(field));
   if (!takenBack.length) return null;
   const noun = typedValuesNoun(takenBack, storedType);
   return {
-    title: "Remove Members' Values?",
-    description: `Every member's ${noun} for this service will be removed, and sessions will use the ${noun} you set.`
+    title: "移除成员的值？",
+    description: `每位成员在此服务中的 ${noun} 都将被移除，且会话将使用您设置的 ${noun}。`
   };
 };

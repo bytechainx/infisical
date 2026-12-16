@@ -46,14 +46,14 @@ export const buildStatementFields = <TValues extends FieldValues>(
     {
       name: "inputs.creationStatement" as Path<TValues>,
       type: "textarea",
-      label: "Creation Statement",
+      label: "创建语句",
       ...(resolvedCopy.creation ? { description: resolvedCopy.creation } : {}),
       rows: creationRows
     },
     {
       name: "inputs.revocationStatement" as Path<TValues>,
       type: "textarea",
-      label: "Revocation Statement",
+      label: "撤销语句",
       ...(resolvedCopy.revocation ? { description: resolvedCopy.revocation } : {}),
       rows: 3
     }
@@ -63,7 +63,7 @@ export const buildStatementFields = <TValues extends FieldValues>(
     fields.push({
       name: "inputs.renewStatement" as Path<TValues>,
       type: "textarea",
-      label: "Renew Statement",
+      label: "续订声明",
       ...(resolvedCopy.renew ? { description: resolvedCopy.renew } : {}),
       isOptional: renewOptional,
       rows: 3

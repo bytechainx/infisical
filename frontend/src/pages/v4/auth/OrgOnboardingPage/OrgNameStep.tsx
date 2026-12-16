@@ -65,27 +65,27 @@ export const OrgNameStep = ({ onComplete, callbackPort, isPreview }: Props) => {
   return (
     <AuthPage
       pageTitle="Organization Setup"
-      title="Name your organization"
-      description="You can rename it anytime."
+      title="为您的组织命名"
+      description="您可以随时重命名。"
       bottom={
         <span>
-          By signing up, you agree to our{" "}
+          注册即表示您同意我们的{" "}
           <a
             href="https://infisical.com/terms/cloud"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.link}
           >
-            Terms of Service
+            服务条款
           </a>{" "}
-          and{" "}
+          和{" "}
           <a
             href="https://infisical.com/privacy"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.link}
           >
-            Privacy Policy
+            隐私政策
           </a>
           .
         </span>
@@ -93,7 +93,7 @@ export const OrgNameStep = ({ onComplete, callbackPort, isPreview }: Props) => {
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Stack gap={16}>
-          <Field label="Organization name" error={errors.organizationName?.message}>
+          <Field label="组织名称" error={errors.organizationName?.message}>
             <Input
               {...register("organizationName")}
               size="lg"
@@ -101,12 +101,12 @@ export const OrgNameStep = ({ onComplete, callbackPort, isPreview }: Props) => {
               autoComplete="organization"
             />
           </Field>
-          <Field label="Where did you hear about us?" optional>
+          <Field label="您是从哪里了解到我们的？" optional>
             <Input
               {...register("attributionSource")}
               size="lg"
               autoComplete="off"
-              placeholder="Hacker News, a friend, GitHub"
+              placeholder="Hacker News、朋友推荐、GitHub"
               maxLength={512}
             />
           </Field>
@@ -117,7 +117,7 @@ export const OrgNameStep = ({ onComplete, callbackPort, isPreview }: Props) => {
             className="w-full"
             loading={isCreating || isSelecting}
           >
-            Create organization
+            创建组织
           </Button>
         </Stack>
       </form>

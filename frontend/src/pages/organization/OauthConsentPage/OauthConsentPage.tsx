@@ -63,33 +63,33 @@ const PRODUCT_ACCESS = [
     // A capability is granted when any one of its scopes is. The MCP tools accept read in place of describe.
     capabilities: [
       {
-        label: "List projects, environments and folders",
+        label: "列出项目、环境和文件夹",
         anyOf: ["secrets:describe", "secrets:read"]
       },
-      { label: "See secret keys and metadata", anyOf: ["secrets:describe", "secrets:read"] },
-      { label: "See insights, such as stale secrets", anyOf: ["secrets:describe", "secrets:read"] },
-      { label: "See audit logs", anyOf: ["secrets:describe", "secrets:read"] },
-      { label: "List dynamic secrets", anyOf: ["secrets:describe", "secrets:read"] },
-      { label: "Read secret values", anyOf: ["secrets:read"], isSensitive: true },
-      { label: "Create and change secrets", anyOf: ["secrets:write"], isSensitive: true },
-      { label: "Delete secrets", anyOf: ["secrets:write"], isSensitive: true },
+      { label: "查看密钥和元数据", anyOf: ["secrets:describe", "secrets:read"] },
+      { label: "查看陈旧密钥等洞察信息", anyOf: ["secrets:describe", "secrets:read"] },
+      { label: "查看审计日志", anyOf: ["secrets:describe", "secrets:read"] },
+      { label: "列出动态密钥", anyOf: ["secrets:describe", "secrets:read"] },
+      { label: "读取密钥值", anyOf: ["secrets:read"], isSensitive: true },
+      { label: "创建和修改密钥", anyOf: ["secrets:write"], isSensitive: true },
+      { label: "删除密钥", anyOf: ["secrets:write"], isSensitive: true },
       {
-        label: "Create, change and delete environments",
+        label: "创建、修改和删除环境",
         anyOf: ["secrets:write"],
         isSensitive: true
       },
-      { label: "Create, change and delete secret imports", anyOf: ["secrets:write"] },
+      { label: "创建、修改和删除密钥导入", anyOf: ["secrets:write"] },
       {
-        label: "Create, change and delete dynamic secrets, and attach gateways to them",
+        label: "创建、修改和删除动态密钥，并为其关联网关",
         anyOf: ["secrets:write"],
         isSensitive: true
       },
       {
-        label: "Create, renew and revoke dynamic secret leases",
+        label: "创建、续期和吊销动态密钥租约",
         anyOf: ["secrets:write"],
         isSensitive: true
       },
-      { label: "Create folders and projects", anyOf: ["secrets:write"] }
+      { label: "创建文件夹和项目", anyOf: ["secrets:write"] }
     ]
   } as const
 ];
@@ -235,16 +235,16 @@ export const OauthConsentPage = () => {
   if (isRedirecting) {
     return (
       <>
-        <PageTitle title="Authorize Application" />
+        <PageTitle title="授权应用" />
         <div className="flex min-h-dvh flex-col items-center justify-center bg-page">
           <Card className="w-full max-w-md items-center text-center">
             <div className="flex size-16 items-center justify-center rounded-full bg-success/10">
               <CheckCircle2 className="size-8 text-success" />
             </div>
-            <CardTitle className="justify-center">Authorization Successful</CardTitle>
+            <CardTitle className="justify-center">授权成功</CardTitle>
             <CardDescription className="flex items-center justify-center gap-2">
               <Loader2 className="size-3.5 animate-spin" />
-              Redirecting back to the application
+              正在重定向回应用
             </CardDescription>
           </Card>
         </div>
@@ -279,12 +279,12 @@ export const OauthConsentPage = () => {
       ) : (
         <div className="flex flex-col items-center gap-1">
           <h1 className="font-alliance text-xl font-normal text-foreground">
-            {authorizeInfo ? clientName : "Authorize Application"}
+            {authorizeInfo ? clientName : "授权应用"}
           </h1>
           <p className="max-w-84 text-sm text-label">
             {authorizeInfo
-              ? "wants to access your Infisical organization and act on your behalf."
-              : "An external application is requesting access to your Infisical account."}
+              ? "想要访问您的 Infisical 组织并代表您执行操作。"
+              : "外部应用正在请求访问您的 Infisical 账户。"}
           </p>
         </div>
       )}
@@ -299,7 +299,7 @@ export const OauthConsentPage = () => {
       <div className="flex flex-col gap-2">
         <dl className="divide-y divide-border rounded-lg border border-border bg-container">
           {isPublicClient && (
-            <ConsentDetailRow label="Organization">
+            <ConsentDetailRow label="组织">
               <OrgIcon aria-hidden className="size-3.5 shrink-0 text-org" />
               {isOrganizationPending ? (
                 <Skeleton className="h-4 w-20" />
@@ -310,7 +310,7 @@ export const OauthConsentPage = () => {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="link" size="xs" className="text-org" isDisabled={isConsenting}>
-                      Switch
+                      切换
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="max-w-72 min-w-48">
@@ -328,16 +328,16 @@ export const OauthConsentPage = () => {
               )}
             </ConsentDetailRow>
           )}
-          <ConsentDetailRow label="Account">
+          <ConsentDetailRow label="账户">
             <span className="min-w-0 truncate">{user.email || user.username}</span>
           </ConsentDetailRow>
-          <ConsentDetailRow label="Application">
+          <ConsentDetailRow label="应用">
             <span className="min-w-0 truncate">{clientName}</span>
             {/* The name comes from the application's own metadata document, so any site can claim any name. */}
-            {isPublicClient && <Badge variant="warning">Self-reported</Badge>}
+            {isPublicClient && <Badge variant="warning">自主上报</Badge>}
           </ConsentDetailRow>
           {isRequestValidated && (
-            <ConsentDetailRow label="Redirects to">
+            <ConsentDetailRow label="重定向至">
               <code
                 title={search.redirect_uri}
                 className="min-w-0 truncate font-mono text-xs text-foreground"
@@ -351,9 +351,8 @@ export const OauthConsentPage = () => {
           <p className="flex gap-2 text-xs text-accent">
             <InfoIcon aria-hidden className="mt-px size-3.5 shrink-0" />
             <span>
-              Infisical can&apos;t verify this app&apos;s name, which{" "}
-              {authorizeInfo.publicClientHost} provides. Continue only if you started this sign-in
-              from {clientName}.
+              Infisical 无法验证此应用的名称，这{" "}
+              {authorizeInfo.publicClientHost} 提供。仅当您从以下位置发起此次登录时才继续： {clientName}.
             </span>
           </p>
         )}
@@ -372,12 +371,11 @@ export const OauthConsentPage = () => {
       return (
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-4">
-            <p className="text-sm font-medium text-foreground">Account access</p>
-            <p className="text-xs text-accent">Within your existing permissions</p>
+            <p className="text-sm font-medium text-foreground">账户访问权限</p>
+            <p className="text-xs text-accent">在您现有的权限范围内</p>
           </div>
           <p className="text-sm text-label">
-            {clientName} will be able to act on your behalf with your existing Infisical permissions
-            until you revoke its session.
+            {clientName} 将能够使用您现有的 Infisical 权限代表您执行操作，直到您吊销其会话。
           </p>
         </div>
       );
@@ -399,9 +397,9 @@ export const OauthConsentPage = () => {
               id={`oauth-access-${productAccess.key}`}
               className="text-sm font-medium text-foreground"
             >
-              {productAccess.product} access
+              {productAccess.product} 访问
             </p>
-            <p className="text-xs text-accent">Within your existing permissions</p>
+            <p className="text-xs text-accent">在您现有的权限范围内</p>
           </div>
           <RadioGroup
             aria-labelledby={`oauth-access-${productAccess.key}`}
@@ -445,15 +443,15 @@ export const OauthConsentPage = () => {
             <AccordionItem value="capabilities">
               <AccordionTrigger className="flex-row-reverse justify-between px-3.5 text-xs data-[state=open]:border-b">
                 <span>
-                  Review what {clientName} can do{" "}
+                  查看 {clientName} 可以执行的操作{" "}
                   <span className="text-accent">
-                    ({grantedCount} of {capabilities.length})
+                    ({grantedCount} 共 {capabilities.length})
                   </span>
                 </span>
               </AccordionTrigger>
               <AccordionContent className="px-3.5 group-data-[variant=ghost]/accordion:pb-2">
                 <ScrollableContent
-                  aria-label={`What ${clientName} can do`}
+                  aria-label={`${clientName} 可执行的操作`}
                   size="sm"
                   edgeBehavior="fade"
                   outline={false}
@@ -472,9 +470,9 @@ export const OauthConsentPage = () => {
                         ) : (
                           <XIcon aria-hidden className="size-3.5 shrink-0 text-muted" />
                         )}
-                        <span className="sr-only">{isGranted ? "Allowed:" : "Not allowed:"}</span>
+                        <span className="sr-only">{isGranted ? "允许：" : "不允许："}</span>
                         <span className="min-w-0 flex-1">{label}</span>
-                        {isGranted && isSensitive && <Badge variant="warning">Sensitive</Badge>}
+                        {isGranted && isSensitive && <Badge variant="warning">敏感</Badge>}
                       </li>
                     ))}
                   </ul>
@@ -489,7 +487,7 @@ export const OauthConsentPage = () => {
 
   return (
     <div className="flex h-dvh flex-col items-center overflow-y-auto bg-page px-4 py-10">
-      <PageTitle title="Authorize Application" />
+      <PageTitle title="授权应用" />
       <link rel="icon" href="/infisical.ico" />
 
       <Card className="my-auto w-full max-w-md shrink-0 gap-5 p-6 pt-7">
@@ -506,8 +504,7 @@ export const OauthConsentPage = () => {
               >
                 <TriangleAlertIcon />
                 <AlertDescription>
-                  {clientName} will have access to read secret values. Use Describe Only access to
-                  avoid secret values leaving Infisical.
+                  {clientName} 将有权读取密钥值。使用“仅描述”访问权限可避免密钥值离开 Infisical。
                 </AlertDescription>
               </Alert>
             </div>
@@ -518,31 +515,28 @@ export const OauthConsentPage = () => {
           <Alert variant="danger">
             <AlertDescription>
               {(authorizeInfoError as { response?: { data?: { message?: string } } })?.response
-                ?.data?.message || "This authorization request is invalid."}
+                ?.data?.message || "此授权请求无效。"}
             </AlertDescription>
           </Alert>
         )}
         {isRequestValidated && isSubOrganizationSession && (
           <Alert variant="danger">
             <AlertDescription>
-              You can authorize {clientName} only from a parent organization. Switch to a parent
-              organization to continue.
+              您可以授权 {clientName} 仅可从父组织执行。请切换到父组织以继续。
             </AlertDescription>
           </Alert>
         )}
         {isRequestValidated && isMcpTurnedOff && (
           <Alert variant="danger">
             <AlertDescription>
-              MCP access is turned off for {organization?.name}. An organization admin can turn it
-              back on in Organization Settings.
+              MCP 访问已对以下对象关闭： {organization?.name}。组织管理员可在组织设置中重新开启。
             </AlertDescription>
           </Alert>
         )}
         {isRequestValidated && isPkceMissing && (
           <Alert variant="danger">
             <AlertDescription>
-              This application requires PKCE, but the authorization request is missing a code
-              challenge. The application must initiate the request with PKCE enabled.
+              此应用需要 PKCE，但授权请求缺少 code challenge。应用必须在启用 PKCE 的情况下发起请求。
             </AlertDescription>
           </Alert>
         )}
@@ -555,7 +549,7 @@ export const OauthConsentPage = () => {
               onClick={handleDeny}
               isDisabled={isConsenting || !isRequestValidated}
             >
-              Deny
+              拒绝
             </Button>
             <Button
               variant="org"
@@ -573,7 +567,7 @@ export const OauthConsentPage = () => {
               }
             >
               <span className="truncate">
-                {authorizeInfo ? `Authorize ${clientName}` : "Authorize"}
+                {authorizeInfo ? `授权 ${clientName}` : "授权"}
               </span>
             </Button>
           </div>

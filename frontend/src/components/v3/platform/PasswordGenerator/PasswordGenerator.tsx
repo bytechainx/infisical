@@ -45,7 +45,7 @@ type RuleOption = {
 };
 
 const NONE_RULE_OPTION: RuleOption = {
-  label: "None (Custom Generation)",
+  label: "无（自定义生成）",
   value: "",
   matchesCurrentScope: false
 };
@@ -118,7 +118,7 @@ const describeConstraints = (constraints: TValueConstraints) => {
   if (constraints.uniqueAcrossLastVersions !== undefined) {
     chips.push({
       key: "uniqueAcrossLastVersions",
-      label: "Prevent reuse of previous secret values"
+      label: "禁止重复使用之前的密钥值"
     });
   }
 
@@ -133,11 +133,11 @@ const RuleOptionContent = ({ option }: { option: RuleOption }) => (
         <TooltipTrigger asChild>
           <Badge variant="project">
             <ShieldCheckIcon className="size-3" />
-            Current scope
+            当前范围
           </Badge>
         </TooltipTrigger>
         <TooltipContent>
-          This validation rule applies to the current environment and folder
+          此校验规则适用于当前环境和文件夹
         </TooltipContent>
       </Tooltip>
     )}
@@ -303,7 +303,7 @@ export const PasswordGenerator = ({
           cloneElement(trigger, { disabled: isDisabled })
         ) : (
           <IconButton
-            aria-label="Generate random value"
+            aria-label="生成随机值"
             variant="outline"
             size="md"
             isDisabled={isDisabled}
@@ -315,8 +315,8 @@ export const PasswordGenerator = ({
       <PopoverContent className="w-[30rem]" align="end">
         <div className="flex flex-col gap-4">
           <div>
-            <p className="text-sm font-medium">Generate Random Value</p>
-            <p className="mt-0.5 text-xs text-muted">Generate strong unique values</p>
+            <p className="text-sm font-medium">生成随机值</p>
+            <p className="mt-0.5 text-xs text-muted">生成高强度唯一值</p>
           </div>
 
           {showRuleSelector && (
@@ -326,7 +326,7 @@ export const PasswordGenerator = ({
                 className="mb-1.5 flex items-center gap-1.5 text-xs text-accent"
               >
                 <ShieldCheckIcon className="size-3" />
-                Conform to Validation Rule
+                符合校验规则
               </Label>
               <Combobox
                 id={ruleSelectId}
@@ -349,7 +349,7 @@ export const PasswordGenerator = ({
               <p className="flex-1 font-mono text-sm break-all select-all">{password}</p>
               <div className="flex shrink-0 gap-1">
                 <IconButton
-                  aria-label="Generate another value"
+                  aria-label="重新生成一个值"
                   variant="ghost"
                   size="xs"
                   onClick={() => setRefresh((prev) => !prev)}
@@ -357,7 +357,7 @@ export const PasswordGenerator = ({
                   <RefreshCwIcon />
                 </IconButton>
                 <IconButton
-                  aria-label="Copy generated value"
+                  aria-label="复制生成的值"
                   variant="ghost"
                   size="xs"
                   onClick={copyPassword}
@@ -371,16 +371,14 @@ export const PasswordGenerator = ({
           {selectedRule ? (
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5">
-                <Label className="text-xs text-accent">Constraints</Label>
+                <Label className="text-xs text-accent">约束</Label>
                 {hasRegexLengthConflict && (
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <TriangleAlertIcon className="size-3.5 shrink-0 text-warning" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-64">
-                      When a regex pattern is set, it takes precedence over min/max length
-                      constraints. Consider defining length requirements directly in your regex
-                      pattern instead.
+                      设置正则表达式模式后，其优先级高于最小/最大长度限制。建议直接在正则表达式模式中定义长度要求。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -410,7 +408,7 @@ export const PasswordGenerator = ({
             <>
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <Label className="text-xs text-accent">Length: {passwordOptions.length}</Label>
+                  <Label className="text-xs text-accent">长度： {passwordOptions.length}</Label>
                 </div>
                 <input
                   type="range"
@@ -486,7 +484,7 @@ export const PasswordGenerator = ({
 
           {onUsePassword && (
             <Button variant="project" size="xs" onClick={usePassword} className="w-full">
-              Use Value
+              使用该值
             </Button>
           )}
         </div>

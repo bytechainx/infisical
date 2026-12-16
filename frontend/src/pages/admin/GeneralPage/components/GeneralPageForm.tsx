@@ -58,7 +58,7 @@ const defaultOrganizationFormSchema = formSchema.pick({ defaultAuthOrgId: true }
 const trustLdapEmailsFormSchema = formSchema.pick({ trustLdapEmails: true });
 const noticesFormSchema = formSchema.pick({ authConsentContent: true, pageFrameContent: true });
 const storageHostnamesFormSchema = z.object({
-  allowedStorageHostnames: z.string().array().max(50, "Add at most 50 hostnames")
+  allowedStorageHostnames: z.string().array().max(50, "最多添加 50 个主机名")
 });
 
 const NO_STORAGE_HOSTNAMES: string[] = [];
@@ -98,7 +98,7 @@ const GeneralSettingsCard = ({
         isPending={isSubmitting}
         isDisabled={!isDirty}
       >
-        Save
+        保存
       </Button>
     </CardFooter>
   </Card>
@@ -141,7 +141,7 @@ const SignUpSettingsCard = ({ allowSignUp, allowedSignUpDomain }: SignUpSettings
     });
     reset(formData);
     createNotification({
-      text: "Signup settings updated.",
+      text: "注册设置已更新。",
       type: "success"
     });
   };
@@ -149,8 +149,8 @@ const SignUpSettingsCard = ({ allowSignUp, allowedSignUpDomain }: SignUpSettings
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <GeneralSettingsCard
-        title="Allow User Signups"
-        description="Choose whether users can sign up for this Infisical instance."
+        title="允许用户注册"
+        description="选择是否允许用户注册此 Infisical 实例。"
         isSubmitting={isSubmitting}
         isDirty={isDirty}
       >
@@ -160,14 +160,14 @@ const SignUpSettingsCard = ({ allowSignUp, allowedSignUpDomain }: SignUpSettings
             name="signUpMode"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field className="max-w-sm">
-                <FieldLabel htmlFor="signup-mode">Signup mode</FieldLabel>
+                <FieldLabel htmlFor="signup-mode">注册模式</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger id="signup-mode" className="w-full" isError={Boolean(error)}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={SignUpModes.Disabled}>Disabled</SelectItem>
-                    <SelectItem value={SignUpModes.Anyone}>Anyone</SelectItem>
+                    <SelectItem value={SignUpModes.Disabled}>已禁用</SelectItem>
+                    <SelectItem value={SignUpModes.Anyone}>任何人</SelectItem>
                   </SelectContent>
                 </Select>
                 <FieldError>{error?.message}</FieldError>
@@ -181,7 +181,7 @@ const SignUpSettingsCard = ({ allowSignUp, allowedSignUpDomain }: SignUpSettings
               name="allowedSignUpDomain"
               render={({ field, fieldState: { error } }) => (
                 <Field className="max-w-sm" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="allowed-signup-domains">Allowed email domains</FieldLabel>
+                  <FieldLabel htmlFor="allowed-signup-domains">允许的邮箱域名</FieldLabel>
                   <InputGroup>
                     <InputGroupAddon>
                       <AtSign />
@@ -197,7 +197,7 @@ const SignUpSettingsCard = ({ allowSignUp, allowedSignUpDomain }: SignUpSettings
                   </InputGroup>
                   <FieldFeedback
                     id="allowed-signup-domains-feedback"
-                    description="Leave blank to allow any email domain."
+                    description="留空则允许任何邮箱域名。"
                     error={error?.message}
                   />
                 </Field>
@@ -241,7 +241,7 @@ const DefaultOrganizationSettingsCard = ({
     });
     reset(formData);
     createNotification({
-      text: "Default organization updated.",
+      text: "已更新默认组织。",
       type: "success"
     });
   };
@@ -249,8 +249,8 @@ const DefaultOrganizationSettingsCard = ({
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <GeneralSettingsCard
-        title="Default Organization"
-        description="Select the default organization you want to set for SAML, LDAP, OIDC, and GitHub logins. When selected, user logins will be automatically scoped to the selected organization."
+        title="默认组织"
+        description="选择要为 SAML、LDAP、OIDC 和 GitHub 登录设置的默认组织。选定后，用户登录将自动限定在所选组织范围内。"
         isSubmitting={isSubmitting}
         isDirty={isDirty}
       >
@@ -259,16 +259,16 @@ const DefaultOrganizationSettingsCard = ({
           name="defaultAuthOrgId"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="max-w-sm">
-              <FieldLabel htmlFor="default-auth-org">Organization</FieldLabel>
+              <FieldLabel htmlFor="default-auth-org">组织</FieldLabel>
               <Select
                 value={value || "all"}
                 onValueChange={(next) => onChange(next === "all" ? "" : next)}
               >
                 <SelectTrigger id="default-auth-org" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Allow all organizations" />
+                  <SelectValue placeholder="允许所有组织" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Allow all organizations</SelectItem>
+                  <SelectItem value="all">允许所有组织</SelectItem>
                   {organizations.data?.map((org) => (
                     <SelectItem key={org.id} value={org.id}>
                       {org.name}
@@ -311,7 +311,7 @@ const TrustLdapEmailsSettingsCard = ({ trustLdapEmails }: TrustLdapEmailsSetting
     await updateServerConfig(formData);
     reset(formData);
     createNotification({
-      text: "LDAP email verification setting updated.",
+      text: "LDAP 邮箱验证设置已更新。",
       type: "success"
     });
   };
@@ -323,15 +323,15 @@ const TrustLdapEmailsSettingsCard = ({ trustLdapEmails }: TrustLdapEmailsSetting
         name="trustLdapEmails"
         render={({ field }) => (
           <GeneralSettingsCard
-            title="LDAP Email Verification"
-            description="Choose whether users provisioned through LDAP must verify their email address on first login. SAML and OIDC users remain unaffected."
+            title="LDAP 邮箱验证"
+            description="选择通过 LDAP 配置的用户在首次登录时是否必须验证其电子邮箱地址。SAML 和 OIDC 用户不受影响。"
             isSubmitting={isSubmitting}
             isDirty={isDirty}
           >
             <div className="flex items-center gap-3">
               <Toggle
                 id="trust-ldap-emails"
-                aria-label="Trust LDAP emails"
+                aria-label="信任 LDAP 邮箱"
                 variant="neutral"
                 checked={field.value}
                 onCheckedChange={field.onChange}
@@ -340,7 +340,7 @@ const TrustLdapEmailsSettingsCard = ({ trustLdapEmails }: TrustLdapEmailsSetting
                 htmlFor="trust-ldap-emails"
                 className="cursor-pointer text-sm font-medium text-foreground"
               >
-                Trust LDAP emails
+                信任 LDAP 邮箱
               </FieldLabel>
             </div>
           </GeneralSettingsCard>
@@ -381,7 +381,7 @@ const NoticesSettingsCard = ({
     await updateServerConfig(formData);
     reset(formData);
     createNotification({
-      text: "Notices updated.",
+      text: "通知已更新。",
       type: "success"
     });
   };
@@ -389,8 +389,8 @@ const NoticesSettingsCard = ({
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <GeneralSettingsCard
-        title="Notices"
-        description="Configure system-wide notification banners and security messages. These settings control the text displayed during authentication and throughout a user's session."
+        title="通知"
+        description="配置系统级通知横幅和安全消息。这些设置控制身份验证期间及用户整个会话期间显示的文本。"
         isSubmitting={isSubmitting}
         isDirty={isDirty}
       >
@@ -398,15 +398,15 @@ const NoticesSettingsCard = ({
           <Controller
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="auth-consent-content">Auth consent content</FieldLabel>
+                <FieldLabel htmlFor="auth-consent-content">认证同意书内容</FieldLabel>
                 <TextArea
                   id="auth-consent-content"
-                  placeholder="**Auth Consent Message**"
+                  placeholder="**认证同意消息**"
                   {...field}
                   rows={3}
                   className="h-48 max-w-lg resize-none"
                 />
-                <FieldDescription>Supports HTML, Markdown, and plain text.</FieldDescription>
+                <FieldDescription>支持 HTML、Markdown 和纯文本。</FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
             )}
@@ -416,7 +416,7 @@ const NoticesSettingsCard = ({
           <Controller
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="page-frame-content">Page frame content</FieldLabel>
+                <FieldLabel htmlFor="page-frame-content">页面框架内容</FieldLabel>
                 <TextArea
                   id="page-frame-content"
                   placeholder='<div style="background-color: red">TOP SECRET</div>'
@@ -424,7 +424,7 @@ const NoticesSettingsCard = ({
                   rows={3}
                   className="h-48 max-w-lg resize-none"
                 />
-                <FieldDescription>Supports HTML, Markdown, and plain text.</FieldDescription>
+                <FieldDescription>支持 HTML、Markdown 和纯文本。</FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
             )}
@@ -464,7 +464,7 @@ const StorageHostnamesSettingsCard = ({
     await updateServerConfig(formData);
     reset(formData);
     createNotification({
-      text: "Allowed storage hostnames updated. Reload the page before using them in this tab.",
+      text: "已更新允许的存储主机名。在此标签页中使用前，请先重新加载页面。",
       type: "success"
     });
   };
@@ -472,8 +472,8 @@ const StorageHostnamesSettingsCard = ({
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <GeneralSettingsCard
-        title="Allowed Storage Hostnames"
-        description="Let S3-Compatible Storage connections and session playback use your own storage servers, such as MinIO."
+        title="允许的存储主机名"
+        description="允许 S3 兼容存储连接和会话回放使用您自己的存储服务器（例如 MinIO）。"
         isSubmitting={isSubmitting}
         isDirty={isDirty}
       >
@@ -482,7 +482,7 @@ const StorageHostnamesSettingsCard = ({
           name="allowedStorageHostnames"
           render={({ field, fieldState: { error } }) => (
             <Field className="max-w-lg" data-invalid={Boolean(hostnameError || error)}>
-              <FieldLabel htmlFor="allowed-storage-hostnames">Hostnames</FieldLabel>
+              <FieldLabel htmlFor="allowed-storage-hostnames">主机名</FieldLabel>
               <TagsInput
                 id="allowed-storage-hostnames"
                 value={field.value}
@@ -500,7 +500,7 @@ const StorageHostnamesSettingsCard = ({
               />
               <FieldFeedback
                 id="allowed-storage-hostnames-feedback"
-                description="Include the port if it isn't 443."
+                description="如果端口不是 443，请包含端口号。"
                 error={hostnameError ?? error?.message}
               />
             </Field>

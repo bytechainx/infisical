@@ -32,16 +32,15 @@ export const PolicyCustomExtensionsSection = ({ policy }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Custom Extensions</CardTitle>
+        <CardTitle>自定义扩展</CardTitle>
         <CardDescription>
-          Constraints on custom X.509 extensions in issued certificates
+          对所签发证书中自定义 X.509 扩展的约束
         </CardDescription>
       </CardHeader>
       <CardContent>
         {policy.customExtensions.length === 0 ? (
           <p className="text-sm text-muted">
-            No custom extensions are allowed. Certificates issued under this policy cannot include
-            any custom extensions.
+            不允许使用自定义扩展。根据此策略颁发的证书不能包含任何自定义扩展。
           </p>
         ) : (
           <DetailGroup>
@@ -60,13 +59,13 @@ export const PolicyCustomExtensionsSection = ({ policy }: Props) => {
                 </div>
                 <p className="font-mono text-xs text-muted">{rule.oid}</p>
                 {Boolean(rule.required?.length) && (
-                  <RuleList label="Required" values={rule.required ?? []} />
+                  <RuleList label="必填" values={rule.required ?? []} />
                 )}
                 {Boolean(rule.allowed?.length) && (
-                  <RuleList label="Allowed" values={rule.allowed ?? []} />
+                  <RuleList label="允许" values={rule.allowed ?? []} />
                 )}
                 {Boolean(rule.denied?.length) && (
-                  <RuleList label="Denied" values={rule.denied ?? []} />
+                  <RuleList label="已拒绝" values={rule.denied ?? []} />
                 )}
               </div>
             ))}

@@ -62,7 +62,7 @@ const AddDialog = ({
     <Dialog open onOpenChange={(open) => !pending && onOpenChange(open)}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{`Add ${plural}`}</DialogTitle>
+          <DialogTitle>{`添加 ${plural}`}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Field
@@ -70,18 +70,18 @@ const AddDialog = ({
           error={isOverLimit ? limitMessage : undefined}
           description={
             !isOverLimit && isTruncated
-              ? `Only the first ${PICKER_LIMIT} matches are listed. Search to find more.`
+              ? `仅列出前 ${PICKER_LIMIT} 个匹配项。请通过搜索查看更多。`
               : undefined
           }
           wide
         >
           <MultiSelect
             label={plural}
-            placeholder={`Pick ${plural}`}
-            searchPlaceholder={`Search ${plural}...`}
+            placeholder={`选择 ${plural}`}
+            searchPlaceholder={`搜索 ${plural}...`}
             onSearch={onSearchChange}
             loading={loading}
-            emptyText={`No ${plural} to add`}
+            emptyText={`没有可添加的 ${plural}`}
             noMatchText={`No ${plural} match your search`}
             invalid={isOverLimit}
             options={shown.map((option) => ({
@@ -106,7 +106,7 @@ const AddDialog = ({
             disabledReason={pending ? `Wait for the ${plural} to be added` : undefined}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -120,7 +120,7 @@ const AddDialog = ({
               if (await onAdd(selected)) onOpenChange(false);
             }}
           >
-            {selected.length > 1 ? `Add ${selected.length} ${plural}` : `Add ${noun}`}
+            {selected.length > 1 ? `添加 ${selected.length} ${plural}` : `添加 ${noun}`}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -160,7 +160,7 @@ export const AddBundleServicesDialog = ({
   return (
     <AddDialog
       noun="service"
-      description="Sessions on this bundle reach them at the next proxy poll."
+      description="使用此捆绑包的会话将在下次代理轮询时访问它们。"
       options={options}
       loading={Boolean(isFetching)}
       isTruncated={(data?.totalCount ?? 0) > (data?.services.length ?? 0)}
@@ -229,7 +229,7 @@ export const AddBundleSkillsDialog = ({
   return (
     <AddDialog
       noun="skill"
-      description="Agents running with this bundle get the skills the next time they start."
+      description="使用此访问包运行的 Agent 将在下次启动时获取这些技能。"
       options={options}
       loading={Boolean(isFetching)}
       isTruncated={(data?.totalCount ?? 0) > (data?.skills.length ?? 0)}

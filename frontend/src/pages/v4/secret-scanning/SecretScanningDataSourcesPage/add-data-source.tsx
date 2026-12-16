@@ -91,7 +91,7 @@ const ALL_PROJECTS = "all";
 const DRAFT_STORAGE_KEY = "v4-secret-scanning-data-source-draft";
 
 const nameSchema = slugSchema({ field: "Name" });
-const descriptionSchema = z.string().trim().max(256, "Cannot exceed 256 characters");
+const descriptionSchema = z.string().trim().max(256, "不能超过 256 个字符");
 
 const draftSchema = z
   .object({
@@ -192,7 +192,7 @@ const ConnectionFields = ({
     debounced || undefined
   );
   const groupOptions = [
-    { value: ALL_PROJECTS, label: "All accessible projects" },
+    { value: ALL_PROJECTS, label: "所有可访问的项目" },
     ...(draft.group && !groups.data?.some((group) => Number(group.id) === draft.group?.id)
       ? [{ value: String(draft.group.id), label: draft.group.name }]
       : []),
@@ -201,17 +201,17 @@ const ConnectionFields = ({
 
   return (
     <Stack gap={16}>
-      <Field label={`${appName} connection`} error={errors.connection} wide>
+      <Field label={`${appName} 连接`} error={errors.connection} wide>
         <Combobox
-          label={`${appName} connection`}
+          label={`${appName} 连接`}
           value={connectionId}
           loading={isPending}
           options={connections.map((connection) => ({
             value: connection.id,
             label: connection.name
           }))}
-          placeholder="Select connection..."
-          emptyText={`No ${appName} connections yet.`}
+          placeholder="选择连接..."
+          emptyText={`暂无 ${appName} 连接。`}
           invalid={Boolean(errors.connection)}
           footer={create.footer}
           onValueChange={(id) => {
@@ -229,16 +229,16 @@ const ConnectionFields = ({
         />
       </Field>
       {draft.type === SecretScanningDataSource.Bitbucket && (
-        <Field label="Workspace" error={errors.workspaceSlug} wide>
+        <Field label="工作区" error={errors.workspaceSlug} wide>
           <Combobox
-            label="Workspace"
+            label="工作区"
             value={draft.workspaceSlug}
             loading={Boolean(connectionId) && workspaces.isPending}
             disabled={!connectionId}
             options={(workspaces.data ?? []).map(({ slug }) => ({ value: slug, label: slug }))}
             onSearch={setSearch}
-            placeholder="Select a workspace..."
-            emptyText="No workspaces found."
+            placeholder="选择工作区..."
+            emptyText="未找到工作空间。"
             invalid={Boolean(errors.workspaceSlug)}
             onValueChange={(workspaceSlug) => onChange({ workspaceSlug })}
           />
@@ -246,20 +246,20 @@ const ConnectionFields = ({
       )}
       {draft.type === SecretScanningDataSource.GitLab && (
         <Field
-          label="Group"
+          label="组"
           optional
-          description="Leave empty to cover every project the connection can read. Select a group to also discover projects added to it later."
+          description="留空以涵盖此连接可读取的所有项目。选择用户组还可自动发现之后添加到该组的项目。"
           wide
         >
           <Combobox
-            label="Group"
+            label="组"
             value={draft.group ? String(draft.group.id) : ALL_PROJECTS}
             loading={Boolean(connectionId) && groups.isPending}
             disabled={!connectionId}
             options={groupOptions}
             onSearch={setSearch}
-            placeholder="All accessible projects"
-            emptyText="No groups found."
+            placeholder="所有可访问的项目"
+            emptyText="未找到用户组。"
             onValueChange={(value) => {
               const group =
                 value === ALL_PROJECTS
@@ -279,8 +279,8 @@ const ConnectionFields = ({
 };
 
 const DATA_SOURCE_ALERTS = [
-  { eventType: AlertEventType.SecretScanningSecretsDetected, label: "Secrets detected" },
-  { eventType: AlertEventType.SecretScanningScanFailed, label: "Scan failed" }
+  { eventType: AlertEventType.SecretScanningSecretsDetected, label: "已检测到密钥" },
+  { eventType: AlertEventType.SecretScanningScanFailed, label: "扫描失败" }
 ] as const;
 
 type TAlertDrafts = Record<
@@ -441,7 +441,7 @@ export const AddDataSourceSheet = ({
         variant="sheet"
         completeVariant="accent"
         size="lg"
-        title="Add data source"
+        title="添加数据源"
         open={open}
         step={step}
         onStepChange={stepClose.step(setStep)}
@@ -486,17 +486,17 @@ export const AddDataSourceSheet = ({
             if (duplicate) return { fields: { name: duplicate } };
             return readableFailure("Could not add the data source.")(error);
           }
-          toast({ tone: "ok", title: `Added ${platform} data source ${draft.name.trim()}` });
+          toast({ tone: "ok", title: `已添加 ${platform} 数据源 ${draft.name.trim()}` });
           completed.current = true;
           return true;
         }}
         steps={[
           {
-            title: "Platform",
+            title: "平台",
             summary: platform,
             render: ({ next }) =>
               optionsPending ? (
-                <Loader label="Loading platforms" />
+                <Loader label="正在加载平台" />
               ) : (
                 <Grid min="tile" gap={12}>
                   {options?.map(({ type }) => {
@@ -535,10 +535,10 @@ export const AddDataSourceSheet = ({
               )
           },
           {
-            title: "Connection",
+            title: "连接",
             summary: draft.connection?.name,
             description:
-              "The connection and scope can't be changed after the data source is added.",
+              "添加数据源后，连接和作用域不可更改。",
             validate: () => validate(["connection", "workspaceSlug"]),
             content: (
               <ConnectionFields
@@ -554,27 +554,27 @@ export const AddDataSourceSheet = ({
             )
           },
           {
-            title: "Scanning",
+            title: "扫描中",
             content: (
               <Stack gap={16}>
                 <Switch
                   layout="row"
-                  label="Historical scan"
-                  description={`Scan existing history when ${resource.pluralNoun} are added.`}
+                  label="历史扫描"
+                  description={`在添加 ${resource.pluralNoun} 时扫描现有历史记录。`}
                   checked={draft.isHistoricalScanEnabled}
                   onCheckedChange={(isHistoricalScanEnabled) => change({ isHistoricalScanEnabled })}
                 />
                 <Switch
                   layout="row"
-                  label="Auto-scan"
-                  description={`Scan ${resource.pluralNoun} when a ${resource.verb} occurs.`}
+                  label="自动扫描"
+                  description={`当发生 ${resource.verb} 时扫描 ${resource.pluralNoun}。`}
                   checked={draft.isScanNewCommitsEnabled}
                   onCheckedChange={(isScanNewCommitsEnabled) => change({ isScanNewCommitsEnabled })}
                 />
                 <Switch
                   layout="row"
-                  label="Scan merge commits"
-                  description="Scan the changes merge commits bring in. If this is off, changes made while resolving a merge conflict aren't scanned."
+                  label="扫描合并提交"
+                  description="扫描合并提交引入的变更。若关闭此选项，解决合并冲突时所做的变更将不会被扫描。"
                   checked={draft.isScanNewCommitsEnabled && draft.isScanMergeCommitsEnabled}
                   disabledReason={
                     draft.isScanNewCommitsEnabled
@@ -587,8 +587,8 @@ export const AddDataSourceSheet = ({
                 />
                 <Switch
                   layout="row"
-                  label={`Discover new ${resource.pluralNoun}`}
-                  description={`Add every ${resource.singularNoun} the connection can access, including ones created later.`}
+                  label={`发现新 ${resource.pluralNoun}`}
+                  description={`添加该连接可访问的所有 ${resource.singularNoun}，包括后续创建的。`}
                   checked={draft.isDiscoveryEnabled && discovery}
                   disabledReason={
                     discovery
@@ -601,15 +601,15 @@ export const AddDataSourceSheet = ({
             )
           },
           {
-            title: "Details",
+            title: "详情",
             summary: draft.name || undefined,
             validate: () => validate(["name", "description"]),
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Name"
+                  label="名称"
                   name="name"
-                  description="Lowercase letters, numbers and dashes."
+                  description="小写字母、数字和短横线。"
                   error={fieldErrors.name}
                   wide
                 >
@@ -621,7 +621,7 @@ export const AddDataSourceSheet = ({
                     onChange={(event) => change({ name: event.target.value })}
                   />
                 </Field>
-                <Field label="Description" optional error={fieldErrors.description} wide>
+                <Field label="描述" optional error={fieldErrors.description} wide>
                   <Textarea
                     rows={3}
                     value={draft.description}
@@ -633,7 +633,7 @@ export const AddDataSourceSheet = ({
             )
           },
           {
-            title: "Alerts",
+            title: "告警",
             validate: () => {
               if (!canChooseAlerts) return true;
               const next = Object.fromEntries(
@@ -687,14 +687,12 @@ export const AddDataSourceSheet = ({
               </Stack>
             ) : (
               <SmallText muted>
-                This data source gets the default alerts, which email Secret Scanning admins when
-                secrets are detected and when a scan fails. Choosing other alerts needs permission
-                to edit data sources.
+                此数据源接收默认告警，即在检测到密钥或扫描失败时向密钥扫描管理员发送邮件。选择其他告警需要编辑数据源的权限。
               </SmallText>
             )
           },
           {
-            title: "Review",
+            title: "审核",
             content: (
               <DataList
                 variant="props"
@@ -738,7 +736,7 @@ export const AddDataSourceSheet = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your data source setup will be lost."
+        description="您的数据源设置将会丢失。"
       />
     </>
   );

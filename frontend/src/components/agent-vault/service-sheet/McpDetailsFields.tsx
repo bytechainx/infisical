@@ -34,7 +34,7 @@ export const McpDetailsFields = () => {
         name="name"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor={nameInputId}>Name</FieldLabel>
+            <FieldLabel htmlFor={nameInputId}>名称</FieldLabel>
             <FieldContent>
               <Input
                 {...field}
@@ -42,21 +42,21 @@ export const McpDetailsFields = () => {
                 placeholder="linear-mcp"
                 isError={Boolean(fieldState.error)}
               />
-              <FieldDescription>Use lowercase letters, numbers, and hyphens.</FieldDescription>
+              <FieldDescription>请使用小写字母、数字和连字符。</FieldDescription>
               <FieldError>{fieldState.error?.message}</FieldError>
             </FieldContent>
           </Field>
         )}
       />
 
-      <DescriptionField placeholder="Create and triage issues for the platform team" />
+      <DescriptionField placeholder="为平台团队创建并分诊问题" />
 
       <Controller
         control={control}
         name="transport"
         render={({ field }) => (
           <Field>
-            <FieldLabel id={transportLabelId}>Transport</FieldLabel>
+            <FieldLabel id={transportLabelId}>传输</FieldLabel>
             <FieldContent>
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger aria-labelledby={transportLabelId} className="w-full">
@@ -71,8 +71,7 @@ export const McpDetailsFields = () => {
                 </SelectContent>
               </Select>
               <FieldDescription>
-                Most servers use Streamable HTTP. Pick SSE only for a server on the older HTTP+SSE
-                transport.
+                大多数服务器使用 Streamable HTTP。仅当服务器使用较旧的 HTTP+SSE 传输协议时才选择 SSE。
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -84,7 +83,7 @@ export const McpDetailsFields = () => {
         name="serverUrl"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor={serverUrlInputId}>Server URL</FieldLabel>
+            <FieldLabel htmlFor={serverUrlInputId}>服务器 URL</FieldLabel>
             <FieldContent>
               <Input
                 {...field}

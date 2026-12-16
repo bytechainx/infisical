@@ -67,7 +67,7 @@ export const OrgScimSection = () => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} SCIM provisioning`,
+      text: `已成功 ${value ? "enabled" : "disabled"} SCIM 预配`,
       type: "success"
     });
   };
@@ -78,14 +78,14 @@ export const OrgScimSection = () => {
         <CardHeader>
           <CardTitle>
             <UserCog className="size-4 text-accent" />
-            SCIM Provisioning
+            SCIM 预配
           </CardTitle>
-          <CardDescription>Manage SCIM configuration for member provisioning.</CardDescription>
+          <CardDescription>管理用于成员预配的 SCIM 配置。</CardDescription>
           <CardAction>
             <OrgPermissionCan I={OrgPermissionActions.Read} a={OrgPermissionSubjects.Scim}>
               {(isAllowed) => (
                 <Button variant="outline" isDisabled={!isAllowed} onClick={addScimTokenBtnClick}>
-                  Configure
+                  配置
                 </Button>
               )}
             </OrgPermissionCan>
@@ -95,9 +95,9 @@ export const OrgScimSection = () => {
           <FieldGroup>
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Enable SCIM</FieldTitle>
+                <FieldTitle>启用 SCIM</FieldTitle>
                 <FieldDescription>
-                  Allow member provisioning/deprovisioning with SCIM.
+                  允许通过 SCIM 进行成员置备/取消置备。
                 </FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Scim}>

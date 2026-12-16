@@ -65,9 +65,9 @@ export const EditInstallationModal = ({ isOpen, onClose, projectId, installation
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Installation</DialogTitle>
+          <DialogTitle>编辑安装</DialogTitle>
           <DialogDescription>
-            Rename the installation at{" "}
+            重命名位于以下位置的安装：{" "}
             <span className="font-mono break-all text-foreground">{getEndpoint(installation)}</span>
             .
           </DialogDescription>
@@ -78,16 +78,16 @@ export const EditInstallationModal = ({ isOpen, onClose, projectId, installation
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Name</FieldLabel>
+                <FieldLabel>名称</FieldLabel>
                 <Input
                   {...field}
-                  placeholder="My Web Server"
+                  placeholder="我的 Web 服务器"
                   autoComplete="off"
                   isError={Boolean(error)}
                 />
                 {!error?.message && (
                   <FieldDescription>
-                    A friendly name shown in the installations list
+                    在安装列表中显示的友好名称
                   </FieldDescription>
                 )}
                 <FieldError errors={[error]} />
@@ -96,7 +96,7 @@ export const EditInstallationModal = ({ isOpen, onClose, projectId, installation
           />
           <DialogFooter className="mt-6">
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -104,7 +104,7 @@ export const EditInstallationModal = ({ isOpen, onClose, projectId, installation
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>

@@ -148,7 +148,7 @@ const ScopeRow = ({
                 size="2xs"
                 variant="ghost-muted"
                 aria-expanded={isOpen}
-                aria-label={`${isOpen ? "Hide" : "Show"} projects in ${name}`}
+                aria-label={`${name} 中的 ${isOpen ? "Hide" : "Show"} 个项目`}
                 onClick={() => setIsOpen(!isOpen)}
               >
                 {isOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
@@ -182,7 +182,7 @@ const ScopeRow = ({
           ))}
           {(orgLevelCount ?? 0) > 0 && (
             <span className="flex items-baseline justify-between gap-3 pr-2.5 text-muted">
-              <span>Organization level · not in a project</span>
+              <span>组织级别 · 不属于任何项目</span>
               <Count value={orgLevelCount ?? 0} />
             </span>
           )}
@@ -218,13 +218,13 @@ const BreakdownPanel = ({
     );
   }
   if (isError || !data) {
-    return <span className="text-xs text-muted">Usage by location is unavailable.</span>;
+    return <span className="text-xs text-muted">按位置统计的使用量不可用。</span>;
   }
 
   const total = data.scopedCount;
   if (isIdentity && total === 0) return null;
   if (total === 0) {
-    return <span className="text-xs text-muted">No {subject} yet.</span>;
+    return <span className="text-xs text-muted">否 {subject} 尚无。</span>;
   }
 
   const rootScopes = data.scopes.filter((scope) => scope.isRoot);
@@ -240,10 +240,10 @@ const BreakdownPanel = ({
     return (
       <div className="flex flex-col gap-2.5">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="text-sm">{subject} by organization</span>
+          <span className="text-sm">{subject} 按组织</span>
           <span className="text-xs text-muted">
-            {total.toLocaleString()} across {orgCount}{" "}
-            {orgCount === 1 ? "organization" : "organizations"}
+            {total.toLocaleString()} 跨 {orgCount}{" "}
+            {orgCount === 1 ? "组织" : "组织"}
           </span>
         </div>
         {total > 0 && subOrgCount > 0 && (
@@ -268,7 +268,7 @@ const BreakdownPanel = ({
           ))}
           {subOrgScopes.length === 0 && (
             <span className={cn("px-2.5 py-2 text-xs text-muted", hasChevronSlot && "pl-9")}>
-              No active sub-orgs
+              暂无活动子组织
             </span>
           )}
         </div>
@@ -287,16 +287,16 @@ const BreakdownPanel = ({
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm">{subject} by project</span>
+        <span className="text-sm">{subject} 按项目</span>
         {total > 0 && (
           <span className="text-xs text-muted">
-            {total.toLocaleString()} across {projects.length}{" "}
-            {projects.length === 1 ? "project" : "projects"}
+            {total.toLocaleString()} 跨 {projects.length}{" "}
+            {projects.length === 1 ? "项目" : "项目"}
           </span>
         )}
       </div>
       {rows.length === 0 ? (
-        <span className="text-xs text-muted">No {subject.toLowerCase()} yet.</span>
+        <span className="text-xs text-muted">否 {subject.toLowerCase()} 尚无。</span>
       ) : (
         <div className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border bg-container">
           {rows.map((row) => (
@@ -353,10 +353,10 @@ const IdentitySection = ({
   if (overage > 0) {
     action = (
       <span className="flex items-baseline gap-2 text-xs">
-        <span className="text-warning">+{overage.toLocaleString()} over commitment</span>
+        <span className="text-warning">+{overage.toLocaleString()} 超出承诺额度</span>
         {canChangePlan && (
           <Button variant="link" size="xs" onClick={onSetCommitment}>
-            Adjust Commitment
+            调整承诺用量
           </Button>
         )}
       </span>
@@ -365,41 +365,41 @@ const IdentitySection = ({
     action = (
       <span className="flex items-baseline gap-2 text-xs">
         <span className="text-muted">
-          Save {fmtMoney(nudge.monthlyAnnualized - nudge.annualCommitted)}/year
+          保存 {fmtMoney(nudge.monthlyAnnualized - nudge.annualCommitted)}/year
         </span>
         <Button variant="link" size="xs" onClick={onSetCommitment}>
-          Switch to Annual
+          切换为按年计费
         </Button>
       </span>
     );
   } else if (committedRate !== null) {
     action = (
       <span className="flex items-baseline gap-2 text-xs">
-        <span className="text-muted">{fmtMoneyCents(committedRate)} per identity / yr</span>
+        <span className="text-muted">{fmtMoneyCents(committedRate)} 每个身份 / 年</span>
         {canChangePlan && dimCommitManageable(dim) && (
           <Button variant="link" size="xs" onClick={onSetCommitment}>
-            Adjust Commitment
+            调整承诺用量
           </Button>
         )}
       </span>
     );
   } else if (monthlyRate > 0) {
     action = (
-      <span className="text-xs text-muted">{fmtMoneyCents(monthlyRate)} per identity / mo</span>
+      <span className="text-xs text-muted">{fmtMoneyCents(monthlyRate)} 每个身份 / 月</span>
     );
   }
 
   return (
-    <section className="flex flex-col gap-4" aria-label="Billed identities">
+    <section className="flex flex-col gap-4" aria-label="计费身份">
       <div className="flex flex-col gap-2.5">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="text-sm font-medium">Billed identities</span>
+          <span className="text-sm font-medium">计费身份</span>
           <span className="flex items-baseline gap-1 tabular-nums">
             <span className={cn("text-sm", overage > 0 && "text-warning")}>
               {dim.used.toLocaleString()}
             </span>
             <span className="text-xs text-muted">
-              / {allowance === null ? "Unlimited" : allowance.toLocaleString()}
+              / {allowance === null ? "无限" : allowance.toLocaleString()}
             </span>
           </span>
         </div>
@@ -413,12 +413,12 @@ const IdentitySection = ({
             <>
               <span className="flex items-center gap-1.5 text-xs text-accent">
                 <span className="h-1.5 w-3 rounded-xs" style={{ background: productTint }} />
-                {split.users.toLocaleString()} {split.users === 1 ? "user" : "users"}
+                {split.users.toLocaleString()} {split.users === 1 ? "用户" : "用户"}
               </span>
               {split.machines > 0 && (
                 <span className="flex items-center gap-1.5 text-xs text-accent">
                   <span className="h-1.5 w-3 rounded-xs" style={{ background: productStripes }} />
-                  {split.machines.toLocaleString()} {split.machines === 1 ? "machine" : "machines"}
+                  {split.machines.toLocaleString()} {split.machines === 1 ? "机器" : "机器"}
                 </span>
               )}
             </>
@@ -443,11 +443,11 @@ const EntitlementTileContent = ({ dim }: { dim: BillingEntitlementDim }) => {
       <span className="flex items-baseline gap-1 text-sm text-foreground tabular-nums">
         {dim.used.toLocaleString()}
         <span className="text-xs text-muted">
-          / {allowance === null ? "Unlimited" : allowance.toLocaleString()}
+          / {allowance === null ? "无限" : allowance.toLocaleString()}
         </span>
       </span>
       {allowance !== null && <UsageBar dim={dim} className="h-[3px]" />}
-      {isNearLimit(dim) && <span className="text-xs text-warning">Approaching limit</span>}
+      {isNearLimit(dim) && <span className="text-xs text-warning">接近上限</span>}
     </>
   );
 };
@@ -476,7 +476,7 @@ const EntitlementsSection = ({
           <div className="flex flex-col gap-2">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-xs font-medium text-accent">{entitlementsLabel(prod)}</span>
-              <span className="text-xs text-muted">Select one to see where it&apos;s used</span>
+              <span className="text-xs text-muted">选择一项以查看其使用位置</span>
             </div>
             <TabsList
               aria-label={entitlementsLabel(prod)}
@@ -569,7 +569,7 @@ const DetailsView = ({
       </SheetHeader>
       <div className="flex thin-scrollbar flex-1 flex-col divide-y divide-border overflow-y-auto px-4 [&>section]:py-4">
         {dims.length === 0 && (
-          <span className="py-4 text-sm text-muted">This plan has no usage-based limits.</span>
+          <span className="py-4 text-sm text-muted">此套餐没有基于用量的限制。</span>
         )}
         {identity && (
           <IdentitySection
@@ -594,11 +594,11 @@ const DetailsView = ({
         <div className="flex w-full justify-end gap-2">
           {canChangePlan ? (
             <Button variant="org" size="sm" onClick={onManage}>
-              Manage Plan
+              管理方案
             </Button>
           ) : (
             <Button variant="outline" size="sm" onClick={onClose}>
-              Done
+              完成
             </Button>
           )}
         </div>
@@ -673,22 +673,22 @@ const PlansView = ({
                 {fmtMoney(currentAnnual > 0 ? currentAnnual : currentMonthly)}
               </span>
               <span className="text-xs text-muted">
-                {currentAnnual > 0 ? "/ yr · billed yearly" : "/ mo · billed monthly"}
+                {currentAnnual > 0 ? "/ 年 · 按年计费" : "/ 月 · 按月计费"}
               </span>
             </span>
           ) : (
-            <span className="text-sm">{plan?.salesLed ? "Custom pricing" : "No charge"}</span>
+            <span className="text-sm">{plan?.salesLed ? "自定义定价" : "不收费"}</span>
           )}
-          {ent.renewsOn && <span className="text-xs text-muted">Renews {ent.renewsOn}</span>}
+          {ent.renewsOn && <span className="text-xs text-muted">续期 {ent.renewsOn}</span>}
         </span>
         {canChangePlan && (ent.isTrialing || ent.trialPlan) && (
           <Button variant="danger" size="sm" onClick={onEndTrial}>
-            {ent.trialPlan ? "End Trial" : "Cancel Trial"}
+            {ent.trialPlan ? "结束试用" : "取消试用"}
           </Button>
         )}
         {canChangePlan && !plan?.salesLed && !ent.isTrialing && !ent.trialPlan && (
           <Button variant="danger" size="sm" onClick={onCancel}>
-            Cancel Subscription
+            取消订阅
           </Button>
         )}
       </>
@@ -696,9 +696,9 @@ const PlansView = ({
   } else if (plan?.salesLed) {
     footer = (
       <>
-        <span className="text-sm">Custom pricing</span>
+        <span className="text-sm">自定义定价</span>
         <Button variant="outline" size="sm" onClick={onContact}>
-          Contact Sales
+          联系销售
         </Button>
       </>
     );
@@ -709,8 +709,8 @@ const PlansView = ({
           <span className="flex items-baseline gap-1 tabular-nums">
             <span className="text-sm">{fmtMoneyCents(price.amount)}</span>
             <span className="text-xs text-muted">
-              {price.unit.replace(/^\/ /, "per ")}, billed{" "}
-              {visibleCadence === "annual" ? "annually" : "monthly"}
+              {price.unit.replace(/^\/ /, "per ")}，计费：{" "}
+              {visibleCadence === "annual" ? "每年" : "每月"}
             </span>
           </span>
           {supportsAnnual && supportsMonthly && (
@@ -722,7 +722,7 @@ const PlansView = ({
                 checked={visibleCadence === "annual"}
                 onCheckedChange={(checked) => setCadence(checked ? "annual" : "monthly")}
               />
-              <Label htmlFor={`manage-plan-annual-${prod.id}`}>Annual</Label>
+              <Label htmlFor={`manage-plan-annual-${prod.id}`}>按年</Label>
               {savings > 0 && <Badge variant="success">-{savings}%</Badge>}
             </span>
           )}
@@ -731,15 +731,15 @@ const PlansView = ({
           <span className="flex flex-wrap items-center justify-end gap-2">
             {plan.selfServe && plan.trialable && plan.trialDays > 0 && !ent.trialPlan && (
               <Button variant="outline" size="sm" onClick={() => onStartTrial(plan)}>
-                Try Free for {plan.trialDays} Days
+                免费试用 {plan.trialDays} 天
               </Button>
             )}
             <Button variant="org" size="sm" onClick={() => onUpgrade(plan, visibleCadence)}>
-              Upgrade to {plan.name}
+              升级至 {plan.name}
             </Button>
           </span>
         ) : (
-          <span className="text-xs text-muted">Contact support to move to this plan</span>
+          <span className="text-xs text-muted">联系支持团队以切换至此方案</span>
         )}
       </>
     );
@@ -749,9 +749,9 @@ const PlansView = ({
     <>
       <SheetHeader>
         <SheetTitle>
-          <Button variant="text" aria-label="Back to product details" onClick={onBack}>
+          <Button variant="text" aria-label="返回产品详情" onClick={onBack}>
             <ChevronLeftIcon />
-            Manage Plan
+            管理方案
           </Button>
         </SheetTitle>
         <SheetDescription>{prod.name}</SheetDescription>
@@ -759,19 +759,19 @@ const PlansView = ({
       <div className="flex thin-scrollbar flex-1 flex-col gap-5 overflow-y-auto p-4">
         {plans.length > 0 && (
           <Tabs value={selectedTier} onValueChange={setSelectedTier}>
-            <TabsList className="w-full" aria-label={`${prod.name} plans`}>
+            <TabsList className="w-full" aria-label={`${prod.name} 方案`}>
               {plans.map((candidate) => (
                 <TabsTrigger key={candidate.tier} value={candidate.tier}>
                   {candidate.name}
-                  {candidate.tier === ent.planTier && <span className="text-muted">· Current</span>}
+                  {candidate.tier === ent.planTier && <span className="text-muted">· 当前</span>}
                 </TabsTrigger>
               ))}
             </TabsList>
           </Tabs>
         )}
         {heldOffCatalog && (
-          <section aria-label="Current plan" className="flex flex-col gap-1">
-            <span className="text-xs text-accent">Your plan</span>
+          <section aria-label="当前套餐" className="flex flex-col gap-1">
+            <span className="text-xs text-accent">您的套餐</span>
             <p className="text-sm font-medium">{planNameFor(prod, ent.planTier)}</p>
           </section>
         )}
@@ -779,7 +779,7 @@ const PlansView = ({
           <span className="text-sm text-accent">{plan.feature}</span>
         )}
         {features.length > 0 && (
-          <section aria-label={`${plan?.name} features`} className="flex flex-col gap-4">
+          <section aria-label={`${plan?.name} 功能`} className="flex flex-col gap-4">
             <span className="text-xs text-accent">{lede}</span>
             <ul className="flex flex-col gap-4">
               {features.map((feature) => (
@@ -836,16 +836,15 @@ const TrialConfirmDialog = ({
         <AlertDialogMedia>
           <Sparkles />
         </AlertDialogMedia>
-        <AlertDialogTitle>Start your {plan.name} trial</AlertDialogTitle>
+        <AlertDialogTitle>开始您的 {plan.name} 试用</AlertDialogTitle>
         <AlertDialogDescription>
-          Your {plan.trialDays > 0 ? `${plan.trialDays}-day ` : ""}trial is free and nothing changes
-          about your bill. You&apos;ll keep paying for {basePlanName} until it ends, then move to{" "}
-          {plan.name} and be charged the difference. End the trial before then to stay on{" "}
+          您的 {plan.trialDays > 0 ? `${plan.trialDays} 天` : ""}试用免费，您的账单不会有任何变化。您将继续支付 {basePlanName} 直到其结束，然后切换至{" "}
+          {plan.name} 并支付差价。在此之前结束试用可继续保留{" "}
           {basePlanName}.
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel isDisabled={isPending}>Cancel</AlertDialogCancel>
+        <AlertDialogCancel isDisabled={isPending}>取消</AlertDialogCancel>
         <AlertDialogAction
           variant="org"
           isDisabled={isPending}
@@ -855,7 +854,7 @@ const TrialConfirmDialog = ({
             onConfirm();
           }}
         >
-          Start free trial
+          开始免费试用
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -903,12 +902,12 @@ export const ProductDetailsSheet = ({
         } else {
           createNotification({
             type: "error",
-            text: "Failed to complete trial setup. Missing payment details. Please try again!"
+            text: "无法完成试用设置。缺少付款详情。请重试！"
           });
         }
         return;
       }
-      createNotification({ type: "success", text: `Your ${trialPlan.name} trial has started.` });
+      createNotification({ type: "success", text: `您的 ${trialPlan.name} 试用已开始。` });
       onClose();
     } catch {
       setTrialPlan(null);
@@ -1005,13 +1004,13 @@ export const ProductDetailsSheet = ({
           icon={<CalendarX2Icon />}
           title={
             upgradeTrialName
-              ? `End your ${upgradeTrialName} trial`
-              : `Cancel your ${prod.name} trial`
+              ? `结束您的 ${upgradeTrialName} 试用`
+              : `取消您的 ${prod.name} 试用`
           }
           description={
             upgradeTrialName
-              ? `You'll go back to ${basePlanName} right away and won't be charged anything. This trial can't be restarted later.`
-              : "Canceling returns you to the free tier immediately and stops the trial from converting to a paid plan. This trial can't be restarted later."
+              ? `您将立即恢复为 ${basePlanName}，且不会产生任何费用。此试用之后无法重新开启。`
+              : "取消后您将立即退回免费版，并阻止试用期结束后自动转为付费套餐。此试用之后无法重新开启。"
           }
           reasonLabel={
             upgradeTrialName ? "Why are you ending your trial?" : "Why are you canceling?"
@@ -1023,8 +1022,8 @@ export const ProductDetailsSheet = ({
             createNotification({
               type: "success",
               text: upgradeTrialName
-                ? `Your ${upgradeTrialName} trial has ended. You're still on ${basePlanName}.`
-                : `Your ${prod.name} trial has been canceled.`
+                ? `您的 ${upgradeTrialName} 试用已结束。您当前仍在使用 ${basePlanName}。`
+                : `您的 ${prod.name} 试用已取消。`
             });
             onClose();
           }}

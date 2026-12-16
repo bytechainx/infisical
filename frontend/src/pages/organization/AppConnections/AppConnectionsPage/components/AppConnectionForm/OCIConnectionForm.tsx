@@ -56,21 +56,19 @@ export const OCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.OCI].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.OCI].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(OCIConnectionMethod).map((method) => {
@@ -93,15 +91,13 @@ export const OCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-user-ocid">
-                User OCID
+                用户 OCID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The unique identifier (OCID) associated with your OCI user account. You can find
-                    this in your OCI console under Identity &gt; Domains &gt; [domain] &gt; Users
-                    &gt; [user].
+                    与您的 OCI 用户账户关联的唯一标识符 (OCID)。您可以在 OCI 控制台的 Identity &amp;gt; Domains &amp;gt; [domain] &amp;gt; Users &amp;gt; [user] 下找到它。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -122,14 +118,13 @@ export const OCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-tenancy-ocid">
-                Tenancy OCID
+                租户 OCID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The unique identifier (OCID) for your tenancy in Oracle Cloud. You can find this
-                    in your OCI console under Administration &gt; Tenancy Details.
+                    您在 Oracle Cloud 中的租户的唯一标识符 (OCID)。您可以在 OCI 控制台的 Administration &amp;gt; Tenancy Details 下找到它。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -150,14 +145,13 @@ export const OCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-region">
-                Region
+                区域
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The OCI region where your resources are located (e.g., us-ashburn-1,
-                    eu-frankfurt-1).
+                    您的资源所在的 OCI 区域（例如 us-ashburn-1、eu-frankfurt-1）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -178,14 +172,13 @@ export const OCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-fingerprint">
-                Fingerprint
+                指纹
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The fingerprint of the public key associated with your OCI API key. This is
-                    generated when you create an API key in your OCI user settings.
+                    与您的 OCI API 密钥关联的公钥指纹。在 OCI 用户设置中创建 API 密钥时会生成该指纹。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -205,7 +198,7 @@ export const OCIConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="app-connection-oci-private-key">Private Key PEM</FieldLabel>
+              <FieldLabel htmlFor="app-connection-oci-private-key">私钥 PEM</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "app-connection-oci-private-key-error" : undefined}
                 id="app-connection-oci-private-key"

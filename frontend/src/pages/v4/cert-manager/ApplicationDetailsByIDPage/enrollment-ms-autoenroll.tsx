@@ -145,14 +145,14 @@ const LdapConnectionField = ({
   return (
     <>
       <Field
-        label="LDAP connection"
+        label="LDAP 连接"
         name="connectionId"
-        description="Needs an LDAP connection that uses the Active Directory provider. Looks up each computer's DNS name in the domain."
+        description="需要使用 Active Directory 提供程序的 LDAP 连接。将在域中查找每台计算机的 DNS 名称。"
         error={error}
       >
         <ConnectionCombobox
-          label="LDAP connection"
-          placeholder="Select an LDAP connection"
+          label="LDAP 连接"
+          placeholder="选择 LDAP 连接"
           connections={[
             ...listed,
             ...create.created.filter((entry) => !listed.some(({ id }) => id === entry.id))
@@ -195,17 +195,17 @@ const AllowedGroupsField = ({
   const shownError = error ?? searchError;
   return (
     <Field
-      label="AD groups"
+      label="AD 用户组"
       name="allowedGroups"
       optional
-      description="Only computers in one of these groups can enroll. Leave empty to allow every computer in the domain."
+      description="仅属于以下任一组中的计算机可以注册。留空则允许域内的所有计算机。"
       error={shownError}
     >
       <MultiSelect
-        label="AD groups"
-        placeholder="Search groups by name"
-        searchPlaceholder="Search groups by name"
-        emptyText={connectionId ? "No groups found" : "Select an LDAP connection first"}
+        label="AD 用户组"
+        placeholder="按名称搜索用户组"
+        searchPlaceholder="按名称搜索用户组"
+        emptyText={connectionId ? "未找到用户组" : "请先选择 LDAP 连接"}
         noMatchText={connectionId ? "No matching groups" : "Select an LDAP connection first"}
         footer={
           groups.data?.isTruncated
@@ -274,7 +274,7 @@ const KeytabSection = ({
   if (details)
     actions = (
       <Button variant="outline" size="sm" onClick={replace}>
-        Replace
+        替换
       </Button>
     );
   else if (initial && replacingKeytab)
@@ -284,7 +284,7 @@ const KeytabSection = ({
         size="sm"
         onClick={() => edit({ keytabFile: null, replacingKeytab: false })}
       >
-        Keep current keytab
+        保留当前 keytab
       </Button>
     );
 
@@ -292,14 +292,14 @@ const KeytabSection = ({
   if (instancePrincipalName)
     ktpass = (
       <CodeBlock
-        label="Command prompt"
+        label="命令提示符"
         wrap
         code={`ktpass -princ ${instancePrincipalName}@<REALM> -mapuser <DOMAIN>\\<service-account> -crypto AES256-SHA1 -ptype KRB5_NT_PRINCIPAL -pass * -out ${KEYTAB_FILE_NAME}`}
       />
     );
   else if (principalError)
     ktpass = (
-      <Alert tone="bad" title="Could not build the ktpass command">
+      <Alert tone="bad" title="无法构建 ktpass 命令">
         {errorMessage(principalError)}
       </Alert>
     );
@@ -307,7 +307,7 @@ const KeytabSection = ({
   return (
     <>
       {uploadShown && !value.keytabFile && reuseCandidate && (
-        <FieldSet legend={`Reuse ${reuseCandidate.profileName}'s keytab?`}>
+        <FieldSet legend={`确定要复用 ${reuseCandidate.profileName} 的 keytab 吗？`}>
           <KeytabRow
             details={`${reuseCandidate.servicePrincipalName}, key version ${reuseCandidate.keyVersion}`}
             actions={
@@ -323,7 +323,7 @@ const KeytabSection = ({
                   })
                 }
               >
-                Use this keytab
+                使用此 keytab
               </Button>
             }
           />
@@ -341,16 +341,14 @@ const KeytabSection = ({
       >
         {details && <KeytabRow details={details} />}
         {otherHost && (
-          <Alert tone="warn" title="Keytab is for another host name">
-            Computers ask for <Code>{instancePrincipalName}</Code>. Replace the keytab with one for
-            that name.
+          <Alert tone="warn" title="Keytab 适用于其他主机名">
+            计算机请求 <Code>{instancePrincipalName}</Code>。请将 keytab 替换为对应名称的 keytab。
           </Alert>
         )}
         {uploadShown && (
           <Stack gap={12}>
             <Text muted>
-              On a domain controller, turn on AES for the service account first. Without it, tickets
-              can be encrypted with RC4, which the keytab can&apos;t read.
+              请先在域控制器上为服务账户启用 AES。否则，票据可能会使用 RC4 加密，导致 keytab 无法读取。
             </Text>
             <CodeBlock
               label="PowerShell"
@@ -358,19 +356,18 @@ const KeytabSection = ({
               code="Set-ADUser <service-account> -KerberosEncryptionType AES128,AES256"
             />
             <Text muted>
-              Then run this with your realm and service account, and upload the file it creates.
+              然后使用您的 Realm 和服务账户运行此命令，并上传其生成的文件。
             </Text>
             {ktpass}
             <StatusText tone="warn" size="sm">
-              Running ktpass again for an account breaks the keytabs made earlier for it. Upload the
-              new keytab to every profile that uses one.
+              对同一账户再次运行 ktpass 会使此前为其生成的 keytab 失效。请将新的 keytab 上传至所有使用该文件的配置文件。
             </StatusText>
             <Field name="keytabFile" error={error}>
               <FileInput
                 accept=".keytab"
-                title="Upload keytab"
+                title="上传 keytab"
                 hint="The .keytab file the command created"
-                aria-label="Upload keytab"
+                aria-label="上传 keytab"
                 files={value.keytabFile ? [value.keytabFile] : undefined}
                 onFiles={(files) => {
                   if (files[0]) edit({ keytabFile: files[0] });
@@ -398,28 +395,24 @@ const ChannelBindingSection = ({
   const status = initial?.channelBinding.status;
   return (
     <FieldSet
-      legend="TLS channel binding"
-      description="Windows ties each sign-in to the HTTPS certificate the computer sees. Sign-ins tied to a different certificate are refused, so a sign-in captured by another site can't be used to get certificates here."
+      legend="TLS 通道绑定"
+      description="Windows 会将每次登录绑定到计算机所见的 HTTPS 证书。绑定到其他证书的登录将被拒绝，因此其他站点捕获的登录无法用于在此获取证书。"
     >
       {!value && status === MicrosoftAutoenrollmentChannelBindingStatus.Unverifiable && (
-        <Alert tone="warn" title="Channel bindings can't be checked">
+        <Alert tone="warn" title="无法检查通道绑定">
           {isCloud
-            ? "Infisical can't check TLS channel bindings right now, so requests are refused. Contact Infisical support."
-            : `${initial?.channelBinding.reason} Requests are refused. If this can't be fixed, turn on Skip the channel binding check below.`}
+            ? "Infisical 目前无法检查 TLS 通道绑定，因此请求已被拒绝。请联系 Infisical 支持团队。"
+            : `${initial?.channelBinding.reason} 请求已被拒绝。如果无法解决此问题，请开启下方的“跳过通道绑定检查”。`}
         </Alert>
       )}
       <Switch
         layout="row"
-        label="Skip the channel binding check"
-        description={`${
-          isCloud
+        label="跳过通道绑定检查"
+        description={`${isCloud
             ? "Turn on only if computers reach Infisical through a proxy that inspects HTTPS."
-            : "Turn on only if computers reach Infisical through a proxy that inspects HTTPS, or this instance can't check bindings."
-        } While it's on, a site that gets a computer to sign in to it can request certificates as that computer.${
-          !isCloud && !value && status === MicrosoftAutoenrollmentChannelBindingStatus.NotChecked
+            : "Turn on only if computers reach Infisical through a proxy that inspects HTTPS, or this instance can't check bindings."} 开启后，使计算机向其登录的站点即可以该计算机的身份请求证书。${!isCloud && !value && status === MicrosoftAutoenrollmentChannelBindingStatus.NotChecked
             ? ` ${initial?.channelBinding.reason}`
-            : ""
-        }`}
+            : ""}`}
         checked={value}
         onCheckedChange={(allowAnyChannelBinding) => edit({ allowAnyChannelBinding })}
       />
@@ -451,8 +444,8 @@ const ReenrollField = ({
   return (
     <>
       <Field
-        label="Re-enroll computers"
-        description="Makes every computer that can still enroll request a new certificate the next time it fetches the enrollment policy."
+        label="重新注册计算机"
+        description="使每台仍可注册的计算机在下次获取注册策略时请求新证书。"
       >
         <Inline>
           <Button
@@ -465,24 +458,22 @@ const ReenrollField = ({
             }
             onClick={() => setOpen(true)}
           >
-            Re-enroll all computers
+            重新注册所有计算机
           </Button>
         </Inline>
       </Field>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent icon="alert" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Re-enroll all computers for {templateName}?</AlertDialogTitle>
+            <AlertDialogTitle>重新注册以下项目的所有计算机： {templateName}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Every computer that holds a certificate from this profile and can still enroll
-              requests a new one the next time it fetches the enrollment policy, which can take up
-              to 8 hours. If an approval policy covers the profile, each request waits for approval.
+              每台持有此证书配置文件所签发证书且仍具备注册资格的计算机，将在下次获取注册策略时请求新证书，该过程最多可能需要 8 小时。如果该配置文件受审批策略管控，每次请求都将等待审批。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction loading={pending} onClick={confirm}>
-              Re-enroll
+              重新注册
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -665,19 +656,19 @@ export const MicrosoftAutoenrollmentEnrollmentPanel = ({
         >
           <Stack gap={24}>
             {configured && initial && (
-              <FieldSet legend="Endpoint">
+              <FieldSet legend="端点">
                 <Field
-                  label="Enrollment policy URL"
-                  description="Add it in Group Policy under Certificate Enrollment Policy, with Windows integrated authentication."
+                  label="注册策略 URL"
+                  description="在“组策略”的“证书注册策略”下添加该项，并使用 Windows 集成身份验证。"
                 >
                   <Snippet
-                    label="Enrollment policy URL"
+                    label="注册策略 URL"
                     copyLabel="Copy enrollment policy URL"
                     value={initial.policyUrl}
                   />
                 </Field>
-                <Field label="Policy ID">
-                  <Snippet label="Policy ID" copyLabel="Copy policy ID" value={initial.policyId} />
+                <Field label="策略 ID">
+                  <Snippet label="策略 ID" copyLabel="Copy policy ID" value={initial.policyId} />
                 </Field>
               </FieldSet>
             )}
@@ -698,7 +689,7 @@ export const MicrosoftAutoenrollmentEnrollmentPanel = ({
                 onChange={(connectionId) => edit({ connectionId })}
               />
             </FieldSet>
-            <FieldSet legend="Allowed computers">
+            <FieldSet legend="允许的计算机">
               <AllowedGroupsField
                 connectionId={value.connectionId}
                 value={value.allowedGroups}
@@ -711,11 +702,11 @@ export const MicrosoftAutoenrollmentEnrollmentPanel = ({
               value={value.allowAnyChannelBinding}
               edit={edit}
             />
-            <FieldSet legend="Renewal">
+            <FieldSet legend="续期">
               <Field
-                label="Renew before (days)"
+                label="提前续期（天）"
                 name="renewBeforeDays"
-                description={`Days before expiry that Windows renews the certificate.${renewalNoteOf(initial)}`}
+                description={`Windows 在证书到期前多少天进行续期。${renewalNoteOf(initial)}`}
                 error={errors.renewBeforeDays}
               >
                 <Input

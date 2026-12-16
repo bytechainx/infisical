@@ -85,8 +85,8 @@ const SERVER_STORES = [
 const TargetsStep = ({ draft, errors, set }: StepProps) => (
   <Stack gap={16}>
     <Field
-      label="Targets"
-      description={`Domains, IP addresses or CIDR ranges, one per line. Up to ${MAX_DOMAINS} domains or ${MAX_IPS} IPs, and CIDR ranges up to /${MIN_CIDR_PREFIX}.`}
+      label="目标"
+      description={`域名、IP 地址或 CIDR 范围，每行一个。最多 ${MAX_DOMAINS} 个域名或 ${MAX_IPS} 个 IP，CIDR 范围最大支持 /${MIN_CIDR_PREFIX}。`}
       error={errors.targets}
       wide
     >
@@ -100,8 +100,8 @@ const TargetsStep = ({ draft, errors, set }: StepProps) => (
       />
     </Field>
     <Field
-      label="Ports"
-      description={`Up to ${MAX_PORTS} ports, comma separated. Ranges like 8000-8004 are allowed.`}
+      label="端口"
+      description={`最多 ${MAX_PORTS} 个端口，以逗号分隔。支持诸如 8000-8004 的范围。`}
       error={errors.ports}
       wide
     >
@@ -115,17 +115,15 @@ const TargetsStep = ({ draft, errors, set }: StepProps) => (
       />
     </Field>
     <Field
-      label="Gateway"
+      label="网关"
       optional
-      description={`Use a gateway to reach targets on a private network.${
-        isInfisicalCloud()
+      description={`使用网关访问私有网络上的目标。${isInfisicalCloud()
           ? ""
-          : " Self-hosted instances can also set ALLOW_INTERNAL_IP_CONNECTIONS=true to scan private networks without one."
-      }`}
+          : " Self-hosted instances can also set ALLOW_INTERNAL_IP_CONNECTIONS=true to scan private networks without one."}`}
       wide
     >
       <GatewayPicker
-        label="Gateway"
+        label="网关"
         noGatewayLabel="No gateway"
         value={{ gatewayId: draft.gatewayId, gatewayPoolId: draft.gatewayPoolId }}
         onChange={(next) => {
@@ -219,20 +217,20 @@ const HostsStep = ({
   return (
     <>
       <Field
-        label={`${connectionLabel} connections`}
+        label={`${connectionLabel} 个连接`}
         description={
           !isPending && !connections.length && !create.footer
-            ? `You don't have access to any ${connectionLabel} connections. Ask an admin to create one.`
-            : `One connection per ${unit}. Only connections that use a gateway can be selected.`
+            ? `您没有任何 ${connectionLabel} 连接的访问权限。请联系管理员创建。`
+            : `每个 ${unit} 对应一个连接。仅可选择使用网关的连接。`
         }
         error={createdError ?? errors.connections}
         wide
       >
         <Combobox
           multiple
-          label={`${connectionLabel} connections`}
-          placeholder="Select connections"
-          emptyText={`No ${connectionLabel} connections`}
+          label={`${connectionLabel} 个连接`}
+          placeholder="选择连接"
+          emptyText={`暂无 ${connectionLabel} 连接`}
           disabled={isPending}
           invalid={Boolean(createdError ?? errors.connections)}
           options={options}
@@ -275,7 +273,7 @@ const FolderListField = ({
         mono
         label={label}
         value={value}
-        placeholder="Add a folder and press Enter"
+        placeholder="输入文件夹并按 Enter"
         invalid={Boolean(message)}
         validate={(tag, existing) => {
           if (existing.includes(tag)) return "This folder is already in the list";
@@ -293,16 +291,16 @@ const FolderListField = ({
 const FoldersStep = ({ draft, errors, set }: StepProps) => (
   <Stack gap={16}>
     <FolderListField
-      label="Search folders"
-      description="Absolute paths searched on every server. Subfolders are included."
+      label="搜索文件夹"
+      description="在每台服务器上搜索的绝对路径（包含子文件夹）。"
       value={draft.searchFolderPaths}
       error={errors.searchFolderPaths}
       maxFolders={MAX_SEARCH_FOLDERS}
       onChange={(next) => set("searchFolderPaths", next)}
     />
     <FolderListField
-      label="Skip folders"
-      description="Folders left out of the search. /proc, /sys and /dev are always skipped."
+      label="跳过文件夹"
+      description="搜索中排除的文件夹。/proc、/sys 和 /dev 始终会被跳过。"
       value={draft.skipFolderPaths}
       error={errors.skipFolderPaths}
       maxFolders={MAX_SKIP_FOLDERS}
@@ -314,8 +312,8 @@ const FoldersStep = ({ draft, errors, set }: StepProps) => (
 const OptionsStep = ({ draft, errors, set }: StepProps) => (
   <Stack gap={16}>
     <Field
-      label="Folder depth"
-      description="How many subfolders deep to search. 1 checks only the files directly inside each search folder."
+      label="文件夹深度"
+      description="要搜索的子文件夹深度。1 表示仅检查每个搜索文件夹内直接包含的文件。"
       error={errors.maxFolderDepth}
       wide
     >
@@ -332,8 +330,8 @@ const OptionsStep = ({ draft, errors, set }: StepProps) => (
     </Field>
     <Switch
       layout="row"
-      label="Include trust stores and CA bundles"
-      description="A leaf certificate always comes in with its chain. Turn this on to also import CA certificates from files that hold no leaf, such as trust bundles."
+      label="包含信任库和 CA 证书包"
+      description="叶子证书始终随其证书链一起导入。开启此选项后，也可从不含叶子证书的文件（如信任包）中导入 CA 证书。"
       checked={draft.importStandaloneCaCertificates}
       onCheckedChange={(checked) => set("importStandaloneCaCertificates", checked)}
     />
@@ -376,19 +374,19 @@ const StoreOptions = ({
 
 const StoresStep = ({ draft, errors, set }: StepProps) => (
   <Stack gap={24}>
-    <FieldSet legend="Server certificate stores">
+    <FieldSet legend="服务器证书存储">
       <StoreOptions
         stores={SERVER_STORES}
         value={draft.certificateStores}
         onChange={(next) => set("certificateStores", next)}
       />
     </FieldSet>
-    <FieldSet legend="CA certificate stores">
+    <FieldSet legend="CA 证书存储区">
       <Stack gap={16}>
         <Switch
           layout="row"
-          label="Include CA certificates"
-          description="Import the CA certificates in the selected stores. A leaf certificate always comes in with its chain."
+          label="包含 CA 证书"
+          description="导入所选存储中的 CA 证书。叶证书始终会连同其证书链一起导入。"
           checked={draft.importStandaloneCaCertificates}
           onCheckedChange={(checked) => {
             set("importStandaloneCaCertificates", checked);
@@ -416,22 +414,22 @@ const NamespacesStep = ({ draft, errors, set }: StepProps) => {
   const message = tagError ?? errors.namespaceDraft ?? errors.namespaces;
   return (
     <Field
-      label="Namespaces"
+      label="命名空间"
       optional
       description={
         draft.namespaces.length
-          ? "Only these namespaces are scanned in each cluster."
-          : "Every namespace in each cluster is scanned. Add namespaces to scan only those."
+          ? "每个集群中仅扫描这些命名空间。"
+          : "将扫描每个集群中的所有命名空间。添加命名空间以仅扫描指定范围。"
       }
       error={message}
       wide
     >
       <TagsInput
         mono
-        label="Namespaces"
+        label="命名空间"
         value={draft.namespaces}
         draft={draft.namespaceDraft}
-        placeholder="All namespaces"
+        placeholder="所有命名空间"
         invalid={Boolean(message)}
         validate={(tag, existing) => {
           if (existing.includes(tag)) return "This namespace is already in the list";
@@ -453,8 +451,8 @@ const NamespacesStep = ({ draft, errors, set }: StepProps) => {
 const DetailsStep = ({ draft, errors, set }: StepProps) => (
   <Stack gap={16}>
     <Field
-      label="Name"
-      description="Lowercase letters, numbers and hyphens."
+      label="名称"
+      description="小写字母、数字和连字符。"
       error={errors.name}
       wide
     >
@@ -467,26 +465,26 @@ const DetailsStep = ({ draft, errors, set }: StepProps) => (
         onChange={(event) => set("name", event.target.value)}
       />
     </Field>
-    <Field label="Description" optional error={errors.description} wide>
+    <Field label="描述" optional error={errors.description} wide>
       <Textarea
         rows={3}
         value={draft.description}
-        placeholder="What this job looks for"
+        placeholder="此任务检测的内容"
         aria-invalid={Boolean(errors.description) || undefined}
         onChange={(event) => set("description", event.target.value)}
       />
     </Field>
     <Switch
       layout="row"
-      label="Scan on a schedule"
-      description="Turn off to only scan when you start it."
+      label="按计划扫描"
+      description="关闭后仅在您手动启动时进行扫描。"
       checked={draft.isAutoScanEnabled}
       onCheckedChange={(checked) => set("isAutoScanEnabled", checked)}
     />
     {draft.isAutoScanEnabled && (
-      <Field label="Scan interval" error={errors.scanIntervalDays} wide>
+      <Field label="扫描间隔" error={errors.scanIntervalDays} wide>
         <Select
-          label="Scan interval"
+          label="扫描间隔"
           value={String(draft.scanIntervalDays)}
           options={SCAN_INTERVAL_OPTIONS}
           onValueChange={(next) => set("scanIntervalDays", Number(next))}
@@ -622,7 +620,7 @@ const JobSheet = ({
     if (type === PkiDiscoveryType.LinuxServer)
       return [
         {
-          title: "Hosts",
+          title: "主机",
           aside: stepAside("The scan runs from the gateway on each connection."),
           validate: check("hosts"),
           content: (
@@ -636,7 +634,7 @@ const JobSheet = ({
           )
         },
         {
-          title: "Where to look",
+          title: "查找位置",
           aside: stepAside(
             "Only certificate files are opened: .pem, .crt, .cer, .der, .p7b, .pfx, .p12, .jks and .keystore.",
             "The SSH user needs read access to these folders, such as through a group or ACL. Folders it can't read are listed in the scan."
@@ -645,7 +643,7 @@ const JobSheet = ({
           content: <FoldersStep {...stepProps} />
         },
         {
-          title: "Options",
+          title: "选项",
           aside: stepAside(
             "Private keys aren't imported.",
             "Keystores protected by a password are listed as locked. Set the password on the installation and the file is scanned again."
@@ -657,7 +655,7 @@ const JobSheet = ({
     if (type === PkiDiscoveryType.Kubernetes)
       return [
         {
-          title: "Clusters",
+          title: "集群",
           aside: stepAside(
             "Each Kubernetes connection is one cluster. The scan runs from the gateway on that connection, which reads the cluster's TLS secrets and sends back only the certificates."
           ),
@@ -674,7 +672,7 @@ const JobSheet = ({
           )
         },
         {
-          title: "Namespaces",
+          title: "命名空间",
           aside: stepAside(
             "The scan reads secrets of type kubernetes.io/tls. The gateway sends Infisical only their certificates, so private keys never reach Infisical.",
             "The service account needs list on secrets in the namespaces it scans, and get on the kube-system namespace, which identifies the cluster.",
@@ -687,7 +685,7 @@ const JobSheet = ({
     if (type === PkiDiscoveryType.WindowsServer)
       return [
         {
-          title: "Hosts",
+          title: "主机",
           aside: stepAside("The scan runs from the gateway on each connection."),
           validate: check("hosts"),
           content: (
@@ -701,7 +699,7 @@ const JobSheet = ({
           )
         },
         {
-          title: "Stores",
+          title: "存储",
           aside: stepAside(
             "The scan reads the Local Machine certificate stores. Private keys aren't read or imported, and the installation only records whether a certificate has one.",
             "Stores the connection's account can't open are listed in the scan."
@@ -712,7 +710,7 @@ const JobSheet = ({
       ];
     return [
       {
-        title: "Targets",
+        title: "目标",
         aside: stepAside(
           "Each target is checked on every port listed, and any certificate served over TLS is imported with its chain."
         ),
@@ -736,8 +734,8 @@ const JobSheet = ({
       ? []
       : [
           {
-            title: "Type",
-            heading: "Choose where to look for certificates",
+            title: "类型",
+            heading: "选择证书的查找位置",
             summary: type ? PKI_DISCOVERY_TYPE_MAP[type].name : undefined,
             disabledReason: type ? undefined : "Choose a discovery type",
             render: ({ next }: { next: () => void }) => (
@@ -763,7 +761,7 @@ const JobSheet = ({
     ...(stepProps && type
       ? [
           {
-            title: "Details",
+            title: "详情",
             summary: draft?.name || undefined,
             aside: stepAside("A scheduled job runs again at the interval you choose."),
             validate: check("details"),
@@ -773,7 +771,7 @@ const JobSheet = ({
             ? []
             : [
                 {
-                  title: "Review",
+                  title: "审核",
                   aside: stepAside(
                     "You can edit every setting except the discovery type later from the job."
                   ),
@@ -817,7 +815,7 @@ const JobSheet = ({
           if (next) return;
           requestDiscard();
         })}
-        description={type ? undefined : "Choose where to look for certificates."}
+        description={type ? undefined : "选择证书查找位置。"}
         completeLabel={completeLabel}
         onComplete={async () => {
           if (!draft) return;
@@ -835,8 +833,8 @@ const JobSheet = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard discovery job?"
-        description="Your changes to this discovery job will be lost."
+        title="放弃发现任务？"
+        description="您对此发现任务的更改将丢失。"
       />
     </>
   );

@@ -24,14 +24,14 @@ import { analytics, AnalyticsEvent, type BillingCancellationAction } from "@app/
 // Values match Stripe's subscription cancellation_details.feedback enum, the same reasons the Stripe
 // Customer Portal collects, so in-app and portal feedback share one vocabulary.
 const CANCELLATION_REASONS = [
-  { value: "too_expensive", label: "Too expensive" },
-  { value: "missing_features", label: "Missing features" },
-  { value: "switched_service", label: "Switching to another service" },
-  { value: "unused", label: "Not using it enough" },
-  { value: "too_complex", label: "Too difficult to use" },
-  { value: "low_quality", label: "Quality issues" },
-  { value: "customer_service", label: "Poor customer service" },
-  { value: "other", label: "Other" }
+  { value: "too_expensive", label: "价格过高" },
+  { value: "missing_features", label: "缺失功能" },
+  { value: "switched_service", label: "正在切换到其他服务" },
+  { value: "unused", label: "使用频率不够" },
+  { value: "too_complex", label: "使用过于复杂" },
+  { value: "low_quality", label: "质量问题" },
+  { value: "customer_service", label: "客户服务体验差" },
+  { value: "other", label: "其他" }
 ] as const;
 
 const COMMENT_MAX_LENGTH = 500;
@@ -49,7 +49,7 @@ const formSchema = z.object({
   comment: z
     .string()
     .trim()
-    .max(COMMENT_MAX_LENGTH, `Keep your comment under ${COMMENT_MAX_LENGTH} characters.`)
+    .max(COMMENT_MAX_LENGTH, `请将评论控制在 ${COMMENT_MAX_LENGTH} 个字符以内。`)
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -184,13 +184,13 @@ export const CancellationFeedbackDialog = ({
             render={({ field, fieldState }) => (
               <Stack gap={4}>
                 <Field
-                  label="Comment"
+                  label="评论"
                   optional={!isOther}
                   error={fieldState.error?.message}
                   description={
                     isCommentNudged
-                      ? "Add a comment so we can improve, or submit again to skip."
-                      : "Don't include secrets, credentials, or personal data."
+                      ? "请添加备注以便我们改进，或再次提交以跳过。"
+                      : "请勿包含密钥、凭据或个人数据。"
                   }
                 >
                   <Textarea
@@ -203,7 +203,7 @@ export const CancellationFeedbackDialog = ({
                     maxLength={COMMENT_MAX_LENGTH}
                     disabled={isSubmitting}
                     placeholder={
-                      isOther ? "What made you cancel?" : "Tell us what would have made you stay"
+                      isOther ? "您取消的原因是什么？" : "告诉我们怎样才能挽留您"
                     }
                   />
                 </Field>

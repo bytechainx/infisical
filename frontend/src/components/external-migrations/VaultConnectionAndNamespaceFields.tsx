@@ -50,7 +50,7 @@ export const VaultFieldLabel = ({
       <TooltipTrigger asChild>
         <button
           type="button"
-          aria-label={`${tooltipLabel} information`}
+          aria-label={`${tooltipLabel} 信息`}
           className="rounded-sm text-muted outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <CircleHelpIcon className="size-3.5" />
@@ -86,10 +86,10 @@ export const VaultConnectionAndNamespaceFields = ({
         <Field>
           <VaultFieldLabel
             htmlFor={connectionInputId}
-            tooltip="Select the HashiCorp Vault app connection to use for this import."
+            tooltip="选择用于此导入的 HashiCorp Vault 应用连接。"
             tooltipLabel="App Connection"
           >
-            App Connection
+            应用连接
           </VaultFieldLabel>
           <Combobox
             id={connectionInputId}
@@ -98,10 +98,10 @@ export const VaultConnectionAndNamespaceFields = ({
             options={appConnections}
             getOptionValue={(option) => option.id}
             getOptionLabel={(option) => option.name}
-            placeholder="Select app connection..."
-            searchPlaceholder="Search app connections..."
+            placeholder="选择应用连接..."
+            searchPlaceholder="搜索应用连接..."
             searchAriaLabel="Search app connections"
-            emptyMessage="No app connections found."
+            emptyMessage="未找到应用连接。"
             modal
             renderOption={(option) => (
               <div className="flex min-w-0 items-center justify-between gap-2">
@@ -109,14 +109,14 @@ export const VaultConnectionAndNamespaceFields = ({
                 {!option.projectId && (
                   <Badge variant={isSubOrganization ? "sub-org" : "org"}>
                     {isSubOrganization ? <SubOrgIcon /> : <OrgIcon />}
-                    {isSubOrganization ? "Sub-Organization" : "Organization"}
+                    {isSubOrganization ? "子组织" : "组织"}
                   </Badge>
                 )}
               </div>
             )}
           />
           <FieldDescription>
-            HashiCorp Vault app connections available to you in this project.
+            您在此项目中可用的 HashiCorp Vault 应用连接。
           </FieldDescription>
         </Field>
       )}
@@ -127,7 +127,7 @@ export const VaultConnectionAndNamespaceFields = ({
           tooltip={namespaceTooltip}
           tooltipLabel="Namespace"
         >
-          Namespace
+          命名空间
         </VaultFieldLabel>
         <Combobox
           id={namespaceInputId}
@@ -139,11 +139,11 @@ export const VaultConnectionAndNamespaceFields = ({
           isDisabled={isLoadingNamespaces || needsConnection}
           isLoading={isLoadingNamespaces}
           placeholder={
-            needsConnection ? "Select an app connection first..." : "Select namespace..."
+            needsConnection ? "请先选择一个应用连接..." : "选择命名空间..."
           }
-          searchPlaceholder="Search namespaces..."
+          searchPlaceholder="搜索命名空间..."
           searchAriaLabel="Search Vault namespaces"
-          emptyMessage="No Vault namespaces found."
+          emptyMessage="未找到 Vault 命名空间。"
           modal
         />
         <FieldDescription>{namespaceHelpText}</FieldDescription>

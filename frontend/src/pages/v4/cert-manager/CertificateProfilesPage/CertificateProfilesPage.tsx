@@ -89,7 +89,7 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
   const columns: DataTableColumn<TCertificateProfile>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (profile) => profile.slug,
@@ -102,19 +102,19 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "issuer",
-      header: "Issuing CA",
+      header: "签发 CA",
       width: 240,
       text: issuerName,
       render: (profile) =>
         profile.issuerType === IssuerType.SELF_SIGNED ? (
-          <Muted>Self-signed</Muted>
+          <Muted>自签名</Muted>
         ) : (
           issuerName(profile)
         )
     },
     {
       id: "policy",
-      header: "Certificate policy",
+      header: "证书策略",
       width: 240,
       render: (profile) => <PolicyCell orgId={orgId} policyId={profile.certificatePolicyId} />
     }
@@ -125,19 +125,19 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
       ghost={false}
       size="sm"
       icon="alert-c"
-      title="Couldn't load certificate profiles"
+      title="无法加载证书配置文件"
       description={error instanceof Error ? error.message : undefined}
     />
   ) : (
     <EmptyState
       size="sm"
       icon="file-badge"
-      title="No certificate profiles yet"
-      description="Create a profile to start issuing certificates for an application."
+      title="暂无证书配置文件"
+      description="创建配置文件，开始为应用签发证书。"
       actions={
         canCreate ? (
           <Button variant="outline" icon="plus" onClick={() => setEditing({ mode: "create" })}>
-            Create profile
+            创建配置文件
           </Button>
         ) : undefined
       }
@@ -147,8 +147,8 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
   return (
     <Stack gap={24}>
       <PageHeader
-        title="Certificate profiles"
-        description="Each profile pairs a policy with a certificate authority or self-signing, much like a certificate template in AD CS."
+        title="证书配置文件"
+        description="每个配置文件都会将策略与证书颁发机构或自签名配对，类似于 AD CS 中的证书模板。"
         badges={<DocumentationLink href={PROFILE_DOCS} subject="Certificate profiles" />}
         actions={
           <Button
@@ -157,12 +157,12 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setEditing({ mode: "create" })}
           >
-            Create profile
+            创建配置文件
           </Button>
         }
       />
       <DataTable
-        label="Certificate profiles"
+        label="证书配置文件"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -185,21 +185,21 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
                   }}
                 >
                   <Icon name="copy" />
-                  Copy profile ID
+                  复制配置文件 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={editBlocked}
                   onSelect={() => setEditing({ profile, mode: "edit" })}
                 >
                   <Icon name="pencil" />
-                  Edit profile
+                  编辑配置文件
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={canCreate ? undefined : RESTRICTED}
                   onSelect={() => setEditing({ profile, mode: "clone" })}
                 >
                   <Icon name="plus" />
-                  Clone profile
+                  克隆配置文件
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -208,7 +208,7 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
                   onSelect={() => setDeleting(profile)}
                 >
                   <Icon name="trash" />
-                  Delete profile
+                  删除配置文件
                 </DropdownMenuItem>
               </>
             );
@@ -217,7 +217,7 @@ const ProfileList = ({ orgId, projectId }: { orgId: string; projectId: string })
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Certificate profile pages"
+              label="证书配置文件页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -256,7 +256,7 @@ const Page = () => {
   const { projectId, isPending: isResolving } = useCertManagerProjectId(orgId);
   const { permission, isPending: isCheckingAccess } = useProjectPermission(projectId ?? "");
   if (isResolving || (projectId && isCheckingAccess))
-    return <Loader size="page" label="Loading certificate profiles" />;
+    return <Loader size="page" label="正在加载证书配置文件" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   if (
     !permission.can(
@@ -279,7 +279,7 @@ const Page = () => {
 
 export const CertificateProfilesPage = () => (
   <>
-    <PageTitle title="Certificate profiles" />
+    <PageTitle title="证书配置文件" />
     <Page />
   </>
 );

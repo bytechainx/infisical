@@ -31,7 +31,7 @@ export const ProxiedServiceDetailsFields = ({ isDuplicateName }: Props) => {
   return (
     <div className="flex flex-col gap-4">
       <Field>
-        <FieldLabel>Service Name</FieldLabel>
+        <FieldLabel>服务名称</FieldLabel>
         <FieldContent>
           <Input
             placeholder="stripe-api"
@@ -39,25 +39,24 @@ export const ProxiedServiceDetailsFields = ({ isDuplicateName }: Props) => {
             {...register("name")}
             autoComplete="off"
           />
-          <FieldDescription>Lowercase letters, numbers, and hyphens only.</FieldDescription>
+          <FieldDescription>仅限小写字母、数字和连字符。</FieldDescription>
           <FieldError errors={[errors.name]} />
           {isDuplicateName && !errors.name && (
-            <FieldError>A proxied service with this name already exists in this folder.</FieldError>
+            <FieldError>此文件夹中已存在同名的代理服务。</FieldError>
           )}
         </FieldContent>
       </Field>
 
       <Field>
         <FieldLabel>
-          Host Pattern
+          主机模式
           <Tooltip>
             <TooltipTrigger asChild>
               <InfoIcon />
             </TooltipTrigger>
             <TooltipContent className="max-w-xs">
               <p>
-                The hosts whose traffic this service brokers. Separate multiple with commas, for
-                example:
+                此服务代理其流量的主机。多个主机请用逗号分隔，例如：
               </p>
               <p className="mt-1.5 font-mono">
                 api.stripe.com, *.github.com/v1/*, internal.corp.com:8443
@@ -81,9 +80,9 @@ export const ProxiedServiceDetailsFields = ({ isDuplicateName }: Props) => {
         render={({ field }) => (
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>Enabled</FieldTitle>
+              <FieldTitle>已启用</FieldTitle>
               <FieldDescription>
-                When off, the proxy stops brokering this service&apos;s traffic.
+                关闭时，代理将停止中转此服务的流量。
               </FieldDescription>
             </FieldContent>
             <Toggle

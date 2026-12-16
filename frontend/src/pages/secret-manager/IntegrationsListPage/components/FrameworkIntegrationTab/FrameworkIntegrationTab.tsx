@@ -23,7 +23,7 @@ const TOOLING_INTEGRATIONS = [
     name: "CLI",
     slug: "cli",
     category: "Tooling",
-    description: "Inject secrets into any process or script with the Infisical CLI.",
+    description: "使用 Infisical CLI 将密钥注入任何进程或脚本。",
     icon: faKeyboard,
     href: "https://infisical.com/docs/cli/commands/run"
   },
@@ -31,7 +31,7 @@ const TOOLING_INTEGRATIONS = [
     name: "SDKs",
     slug: "sdks",
     category: "Tooling",
-    description: "Fetch and manage secrets programmatically with Infisical's language SDKs.",
+    description: "使用 Infisical 的多语言 SDK 以编程方式获取和管理密钥。",
     icon: faComputer,
     href: "https://infisical.com/docs/sdks/overview"
   }
@@ -65,7 +65,7 @@ export const FrameworkIntegrationTab = () => {
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search frameworks (e.g. Next.js, Django, Rails)"
+          placeholder="搜索框架（例如 Next.js、Django、Rails）"
         />
       </InputGroup>
       {filteredFrameworks.length || filteredTooling.length ? (
@@ -97,8 +97,8 @@ export const FrameworkIntegrationTab = () => {
             <EmptyMedia variant="icon">
               <Search />
             </EmptyMedia>
-            <EmptyTitle>No matching frameworks</EmptyTitle>
-            <EmptyDescription>Try a different search term.</EmptyDescription>
+            <EmptyTitle>无匹配的框架</EmptyTitle>
+            <EmptyDescription>试试其他搜索词。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}

@@ -59,11 +59,11 @@ export const RequestAccessDialog = ({
     <Dialog open={Boolean(project)} onOpenChange={(open) => (open ? undefined : close())}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Confirm access request</DialogTitle>
+          <DialogTitle>确认访问请求</DialogTitle>
           <DialogDescription>
             {project?.name
-              ? `Admins of ${project.name} review this request.`
-              : "Project admins review this request."}
+              ? `${project.name} 的管理员将审核此请求。`
+              : "项目管理员将审核此请求。"}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -73,11 +73,11 @@ export const RequestAccessDialog = ({
             submit();
           }}
         >
-          <Field label="Justification" optional={!isNoteRequired} wide>
+          <Field label="理由" optional={!isNoteRequired} wide>
             <Textarea
               rows={3}
               maxLength={2500}
-              placeholder="Why do you need access to this project?"
+              placeholder="为什么您需要访问此项目？"
               value={note}
               onChange={(event) => setNote(event.target.value)}
             />
@@ -85,7 +85,7 @@ export const RequestAccessDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={close}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="primary"
@@ -96,7 +96,7 @@ export const RequestAccessDialog = ({
               isNoteMissing ? "Add a justification explaining why you need access" : undefined
             }
           >
-            Submit request
+            提交请求
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -122,7 +122,7 @@ export const RequestAccessAction = ({ projectId }: { projectId: string }) => {
         disabledReason={requested ? "Access requested. An admin will review it." : undefined}
         onClick={() => setRequesting(project ?? { id: projectId, name: "" })}
       >
-        {requested ? "Access requested" : "Request access"}
+        {requested ? "已请求访问" : "请求访问权限"}
       </Button>
       <RequestAccessDialog
         project={requesting}

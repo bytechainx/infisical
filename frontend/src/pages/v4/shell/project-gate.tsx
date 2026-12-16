@@ -50,7 +50,7 @@ export const ProjectGate = ({
   return (
     <GateLoader value={setPageLabel}>
       {(!handedOff || pageLabel !== undefined) && (
-        <Loader size="page" label={pageLabel ?? "Loading project"} />
+        <Loader size="page" label={pageLabel ?? "正在加载项目"} />
       )}
       {!isPending && children}
     </GateLoader>

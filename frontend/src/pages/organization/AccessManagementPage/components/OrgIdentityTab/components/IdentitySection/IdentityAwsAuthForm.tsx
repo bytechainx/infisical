@@ -185,7 +185,7 @@ export const IdentityAwsAuthForm = ({
       handlePopUpToggle("identityAuthMethod", false);
     }
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
 
@@ -205,8 +205,8 @@ export const IdentityAwsAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -216,7 +216,7 @@ export const IdentityAwsAuthForm = ({
               name="allowedPrincipalArns"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="allowedPrincipalArns">Allowed Principal ARNs</FieldLabel>
+                  <FieldLabel htmlFor="allowedPrincipalArns">允许的主体 ARN</FieldLabel>
                   <Input
                     {...field}
                     id="allowedPrincipalArns"
@@ -225,7 +225,7 @@ export const IdentityAwsAuthForm = ({
                     isError={Boolean(error)}
                   />
                   <FieldDescription>
-                    At least one of allowed principal ARNs or allowed account IDs is required.
+                    允许的主体 ARN 或允许的账户 ID 至少需要填写一项。
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -236,7 +236,7 @@ export const IdentityAwsAuthForm = ({
               name="allowedAccountIds"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="allowedAccountIds">Allowed Account IDs</FieldLabel>
+                  <FieldLabel htmlFor="allowedAccountIds">允许的账户 ID</FieldLabel>
                   <Input
                     {...field}
                     id="allowedAccountIds"
@@ -244,7 +244,7 @@ export const IdentityAwsAuthForm = ({
                     isError={Boolean(error)}
                   />
                   <FieldDescription>
-                    At least one of allowed principal ARNs or allowed account IDs is required.
+                    允许的主体 ARN 或允许的账户 ID 至少需要填写一项。
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -256,7 +256,7 @@ export const IdentityAwsAuthForm = ({
               name="stsEndpoint"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="stsEndpoint">STS Endpoint</FieldLabel>
+                  <FieldLabel htmlFor="stsEndpoint">STS 端点</FieldLabel>
                   <Input
                     {...field}
                     id="stsEndpoint"
@@ -277,7 +277,7 @@ export const IdentityAwsAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

@@ -91,16 +91,16 @@ export const SecretScanningDataSourceSettings = ({ dataSource, onDeleted }: Prop
   const scanToggles: TScanToggle[] = [
     {
       name: "isScanNewCommitsEnabled",
-      label: "Scan New Commits",
-      description: `Trigger a diff scan on every new commit, across new and existing ${pluralNoun}.`,
+      label: "扫描新提交",
+      description: `在每次新提交时，对新增和现有的 ${pluralNoun} 触发差异扫描。`,
       isEnabled: dataSource.isScanNewCommitsEnabled,
       toUpdate: (isEnabled) => ({ isScanNewCommitsEnabled: isEnabled })
     },
     {
       name: "isScanMergeCommitsEnabled",
-      label: "Scan Merge Commits",
+      label: "扫描合并提交",
       description:
-        "Scan the changes merge commits bring in. If this is off, changes made while resolving a merge conflict aren't scanned.",
+        "扫描合并提交引入的变更。若关闭此选项，解决合并冲突时所做的变更将不会被扫描。",
       isEnabled: dataSource.config.isScanMergeCommitsEnabled,
       isDisabled: !dataSource.isScanNewCommitsEnabled,
       // An update replaces the whole config, so the rest of it is sent unchanged.
@@ -110,18 +110,18 @@ export const SecretScanningDataSourceSettings = ({ dataSource, onDeleted }: Prop
     },
     {
       name: "isHistoricalScanEnabled",
-      label: "Historical Scan",
-      description: `Scan newly added ${pluralNoun} for existing secrets as soon as they're enabled.`,
+      label: "历史扫描",
+      description: `在新增的 ${pluralNoun} 启用后，立即扫描其中的现有密钥。`,
       isEnabled: dataSource.isHistoricalScanEnabled,
       toUpdate: (isEnabled) => ({ isHistoricalScanEnabled: isEnabled })
     },
     {
       name: "isDiscoveryEnabled",
-      label: `Discover New ${pluralTitle}`,
+      label: `发现新 ${pluralTitle}`,
       isDisabled: !supportsDiscovery,
       description: supportsDiscovery
-        ? `Automatically enable scanning for new ${pluralNoun} added to ${platform}.`
-        : "GitLab only reports new projects through group webhooks, so discovery needs a group-scoped data source.",
+        ? `自动为添加到 ${platform} 的新 ${pluralNoun} 启用扫描。`
+        : "GitLab 仅通过群组 Webhook 报告新项目，因此发现功能需要群组范围的数据源。",
       isEnabled: dataSource.isDiscoveryEnabled,
       toUpdate: (isEnabled) => ({ isDiscoveryEnabled: isEnabled })
     }
@@ -134,9 +134,9 @@ export const SecretScanningDataSourceSettings = ({ dataSource, onDeleted }: Prop
 
         <Card>
           <CardHeader>
-            <CardTitle>Scanning</CardTitle>
+            <CardTitle>扫描中</CardTitle>
             <CardDescription>
-              Choose which {pluralNoun} and commits are scanned for secrets.
+              选择哪项 {pluralNoun} 且会扫描提交中的密钥。
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -167,9 +167,9 @@ export const SecretScanningDataSourceSettings = ({ dataSource, onDeleted }: Prop
 
         <Card>
           <CardHeader>
-            <CardTitle>Notifications</CardTitle>
+            <CardTitle>通知</CardTitle>
             <CardDescription>
-              Choose who&apos;s alerted when a scan of {dataSource.name} finds secrets or fails.
+              选择当扫描以下项时通知谁： {dataSource.name} 找到密钥或失败。
             </CardDescription>
             <CardAction>
               <AlertAction
@@ -191,10 +191,9 @@ export const SecretScanningDataSourceSettings = ({ dataSource, onDeleted }: Prop
 
         <Card>
           <CardHeader>
-            <CardTitle>Danger Zone</CardTitle>
+            <CardTitle>危险操作区</CardTitle>
             <CardDescription>
-              Stop scanning {dataSource.name} and permanently delete its findings and scan history.
-              A secret also found in another data source keeps its locations there.
+              停止扫描 {dataSource.name} 并永久删除其发现记录和扫描历史。在其他数据源中也发现的密钥将保留其在对应数据源中的位置信息。
             </CardDescription>
             <CardAction>
               <ProjectPermissionCan
@@ -208,7 +207,7 @@ export const SecretScanningDataSourceSettings = ({ dataSource, onDeleted }: Prop
                     onClick={() => handlePopUpOpen("deleteDataSource")}
                   >
                     <TrashIcon />
-                    Delete Data Source
+                    删除数据源
                   </Button>
                 )}
               </ProjectPermissionCan>

@@ -64,7 +64,7 @@ const RoleBadge = ({ role, className }: { role: TIdentityRoleBadge; className?: 
       <TooltipContent className="flex flex-col gap-0.5">
         <span className="capitalize">{label}</span>
         {role.isTemporary && (
-          <span className="opacity-70">{expired ? "Access expired" : "Temporary access"}</span>
+          <span className="opacity-70">{expired ? "访问已过期" : "临时访问"}</span>
         )}
       </TooltipContent>
     </Tooltip>
@@ -100,7 +100,7 @@ export const IdentityRoleBadges = ({
                 </Badge>
               </PopoverTrigger>
             </TooltipTrigger>
-            <TooltipContent>Click to view additional roles</TooltipContent>
+            <TooltipContent>点击查看其他角色</TooltipContent>
           </Tooltip>
           <PopoverContent
             side="right"

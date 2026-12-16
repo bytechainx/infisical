@@ -19,15 +19,15 @@ export const CloudflareWorkersSyncOptionsReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Variable Type</DetailLabel>
+        <DetailLabel>变量类型</DetailLabel>
         <DetailValue>{CLOUDFLARE_WORKERS_VARIABLE_TYPE_LABELS[variableType]}</DetailValue>
       </Detail>
       {variableType === CloudflareWorkersVariableType.Secret && (
         <Detail>
-          <DetailLabel>Sync Plaintext and JSON Variables</DetailLabel>
+          <DetailLabel>同步纯文本和 JSON 变量</DetailLabel>
           <DetailValue>
             <Badge variant={syncNonSecretBindings ? "success" : "neutral"}>
-              {syncNonSecretBindings ? "Enabled" : "Disabled"}
+              {syncNonSecretBindings ? "已启用" : "已禁用"}
             </Badge>
           </DetailValue>
         </Detail>
@@ -48,12 +48,12 @@ export const CloudflareWorkersSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Script</DetailLabel>
+        <DetailLabel>脚本</DetailLabel>
         <DetailValue>{scriptId}</DetailValue>
       </Detail>
       {previewName && (
         <Detail>
-          <DetailLabel>Preview</DetailLabel>
+          <DetailLabel>预览</DetailLabel>
           <DetailValue>{previewName}</DetailValue>
         </Detail>
       )}

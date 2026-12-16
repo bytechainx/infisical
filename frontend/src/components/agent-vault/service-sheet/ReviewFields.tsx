@@ -149,24 +149,24 @@ export const ReviewFields = ({
   return (
     <div className="mb-4 flex flex-col gap-y-8">
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Details</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">详情</DetailGroupHeader>
         {isNative && (
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>{form.name}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Host</DetailLabel>
+              <DetailLabel>主机</DetailLabel>
               <DetailValue className="break-all">{form.host.trim()}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Port</DetailLabel>
+              <DetailLabel>端口</DetailLabel>
               <DetailValue>{form.port.trim()}</DetailValue>
             </Detail>
             {hasDatabase(form.serviceType) && (
               <Detail>
-                <DetailLabel>Database</DetailLabel>
+                <DetailLabel>数据库</DetailLabel>
                 <DetailValue className="break-all">{form.database.trim()}</DetailValue>
               </Detail>
             )}
@@ -181,15 +181,15 @@ export const ReviewFields = ({
         {isMcp && (
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>{form.name}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Server URL</DetailLabel>
+              <DetailLabel>服务器 URL</DetailLabel>
               <DetailValue className="break-all">{form.serverUrl.trim()}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Transport</DetailLabel>
+              <DetailLabel>传输</DetailLabel>
               <DetailValue>{TRANSPORT_LABELS[form.transport]}</DetailValue>
             </Detail>
           </div>
@@ -197,57 +197,57 @@ export const ReviewFields = ({
         {!isNative && !isMcp && (
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>{form.name}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Hosts</DetailLabel>
+              <DetailLabel>主机</DetailLabel>
               <DetailValue>{form.hosts.join(", ")}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Methods</DetailLabel>
+              <DetailLabel>方式</DetailLabel>
               <DetailValue>
-                {isAllMethods(form.methods) ? "All" : form.methods.join(", ")}
+                {isAllMethods(form.methods) ? "全部" : form.methods.join(", ")}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Paths</DetailLabel>
+              <DetailLabel>路径</DetailLabel>
               <DetailValue>
-                {form.pathPrefixes.length ? form.pathPrefixes.join(", ") : "All"}
+                {form.pathPrefixes.length ? form.pathPrefixes.join(", ") : "全部"}
               </DetailValue>
             </Detail>
           </div>
         )}
         {form.description.trim() && (
           <Detail>
-            <DetailLabel>Description</DetailLabel>
+            <DetailLabel>描述</DetailLabel>
             <DetailValue>{form.description.trim()}</DetailValue>
           </Detail>
         )}
       </DetailGroup>
 
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Credential</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">凭据</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Detail>
-            <DetailLabel>Type</DetailLabel>
+            <DetailLabel>类型</DetailLabel>
             <DetailValue>
               {isMcp && !isOAuth
-                ? "Bearer Token"
+                ? "Bearer 令牌"
                 : credentialLabel(form.serviceType, form.credentialType)}
             </DetailValue>
           </Detail>
           {isOAuth && isOAuthVariableCredential(form) && (
             <Detail>
-              <DetailLabel>OAuth Variable</DetailLabel>
+              <DetailLabel>OAuth 变量</DetailLabel>
               <DetailValue className="font-mono">
-                {form.oauthVariableKey || storedOAuthVariableKey(service) || "Unchanged"}
+                {form.oauthVariableKey || storedOAuthVariableKey(service) || "未更改"}
               </DetailValue>
             </Detail>
           )}
           {!isMcp && isOAuthSettingsCredential(form) && (
             <Detail>
-              <DetailLabel>Provider</DetailLabel>
+              <DetailLabel>提供商</DetailLabel>
               <DetailValue>
                 {hostOf(
                   form.oauthSettings.serverUrl.trim() ||
@@ -258,19 +258,19 @@ export const ReviewFields = ({
           )}
           {isOAuth && !isOAuthVariableCredential(form) && (
             <Detail>
-              <DetailLabel>Status</DetailLabel>
+              <DetailLabel>状态</DetailLabel>
               <DetailValue>{oauthStatusLabel(form, service)}</DetailValue>
             </Detail>
           )}
           {sends && (
             <Detail>
-              <DetailLabel>Sends</DetailLabel>
+              <DetailLabel>发送</DetailLabel>
               <DetailValue>{sends}</DetailValue>
             </Detail>
           )}
           {isBasic && (
             <Detail>
-              <DetailLabel>Username</DetailLabel>
+              <DetailLabel>用户名</DetailLabel>
               <DetailValue>
                 {outcome(form.username, true, AgentVaultVariableReferenceField.CredentialUsername)}
               </DetailValue>
@@ -279,15 +279,15 @@ export const ReviewFields = ({
           {isSshKey && (
             <>
               <Detail>
-                <DetailLabel>Username</DetailLabel>
+                <DetailLabel>用户名</DetailLabel>
                 <DetailValue>{keyOutcome(form.username ?? "", hasStoredKey)}</DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Private Key</DetailLabel>
+                <DetailLabel>私钥</DetailLabel>
                 <DetailValue>{keyOutcome(form.sshPrivateKey, hasStoredKey)}</DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Certificate</DetailLabel>
+                <DetailLabel>证书</DetailLabel>
                 <DetailValue>
                   {keyOutcome(
                     form.sshCertificate,
@@ -313,14 +313,14 @@ export const ReviewFields = ({
           <div className="flex flex-col gap-3">
             {headerRows.length > 0 && (
               <CodeBlock
-                label="Custom headers"
+                label="自定义请求头"
                 isCopyable={false}
                 value={alignColumns(headerRows)}
               />
             )}
             {substitutionRows.length > 0 && (
               <CodeBlock
-                label="Substitutions"
+                label="替换"
                 isCopyable={false}
                 value={alignColumns(substitutionRows)}
               />
@@ -331,13 +331,13 @@ export const ReviewFields = ({
 
       {isMcp && (
         <DetailGroup>
-          <DetailGroupHeader className="border-b border-border pb-2">Tools</DetailGroupHeader>
+          <DetailGroupHeader className="border-b border-border pb-2">工具</DetailGroupHeader>
           <Detail className="w-full min-w-0">
             <DetailLabel>
-              {isAllTools ? "Allowed" : `Allowed (${form.allowedTools.length})`}
+              {isAllTools ? "允许" : `已允许 (${form.allowedTools.length})`}
             </DetailLabel>
             <DetailValue>
-              {isAllTools ? "All" : <ExpandableValueList values={form.allowedTools} />}
+              {isAllTools ? "全部" : <ExpandableValueList values={form.allowedTools} />}
             </DetailValue>
           </Detail>
         </DetailGroup>
@@ -345,23 +345,23 @@ export const ReviewFields = ({
 
       {showHooks && (
         <DetailGroup>
-          <DetailGroupHeader className="border-b border-border pb-2">Hook</DetailGroupHeader>
+          <DetailGroupHeader className="border-b border-border pb-2">钩子</DetailGroupHeader>
           {form.hook.hookId ? (
             <div className="flex flex-wrap gap-x-8 gap-y-4">
               <Detail>
-                <DetailLabel>Name</DetailLabel>
+                <DetailLabel>名称</DetailLabel>
                 <DetailValue>{form.hook.hookName}</DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Checks</DetailLabel>
+                <DetailLabel>检查</DetailLabel>
                 <DetailValue className="break-all">
                   {describeHookNarrowing(buildHookNarrowing(form.hook, form.serviceType)) ??
-                    (isNative ? "Every connection" : "Every request")}
+                    (isNative ? "所有连接" : "每次请求")}
                 </DetailValue>
               </Detail>
             </div>
           ) : (
-            <p className="text-sm text-muted">No hook</p>
+            <p className="text-sm text-muted">无 Hook</p>
           )}
         </DetailGroup>
       )}

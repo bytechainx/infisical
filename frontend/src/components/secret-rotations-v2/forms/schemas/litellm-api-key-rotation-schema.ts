@@ -30,10 +30,10 @@ export const LiteLLMApiKeyRotationSchema = z
       name: z
         .string()
         .trim()
-        .min(1, "Key name required")
+        .min(1, "必须填写密钥名称")
         .max(
           LITELLM_API_KEY_NAME_MAX_LENGTH,
-          `Key name must be ${LITELLM_API_KEY_NAME_MAX_LENGTH} characters or fewer`
+          `键名长度不得超过 ${LITELLM_API_KEY_NAME_MAX_LENGTH} 个字符`
         ),
       additionalOptions: z
         .string()
@@ -93,7 +93,7 @@ export const LiteLLMApiKeyRotationSchema = z
       models: z.array(z.string().trim()).optional()
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);

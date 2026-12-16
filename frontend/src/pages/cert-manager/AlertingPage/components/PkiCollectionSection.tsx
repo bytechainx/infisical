@@ -37,7 +37,7 @@ export const PkiCollectionSection = () => {
     });
 
     createNotification({
-      text: "Successfully deleted PKI collection",
+      text: "成功删除 PKI 集合",
       type: "success"
     });
 
@@ -47,7 +47,7 @@ export const PkiCollectionSection = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Certificate Collections</CardTitle>
+        <CardTitle>证书集合</CardTitle>
         <CardAction>
           <ProjectPermissionCan
             I={ProjectPermissionActions.Create}
@@ -61,7 +61,7 @@ export const PkiCollectionSection = () => {
                 variant="project"
               >
                 <FontAwesomeIcon icon={faPlus} />
-                Create
+                创建
               </Button>
             )}
           </ProjectPermissionCan>
@@ -73,10 +73,8 @@ export const PkiCollectionSection = () => {
       <PkiCollectionModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deletePkiCollection.isOpen}
-        description="This action is irreversible."
-        title={`Are you sure you want to remove the alert ${
-          (popUp?.deletePkiCollection?.data as { name: string })?.name || ""
-        }?`}
+        description="此操作不可逆。"
+        title={`确定要移除告警 ${(popUp?.deletePkiCollection?.data as { name: string })?.name || ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deletePkiCollection", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>

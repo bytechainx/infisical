@@ -180,15 +180,14 @@ export const StripeApiKeyPermissionSelector = ({ groups, value, onChange, isLoad
     <>
       <div className="flex items-baseline justify-between gap-3">
         <FieldLabel id="stripe-permissions-label" size="sm">
-          Permissions
+          权限
         </FieldLabel>
         {!isLoading && (
           <span className="shrink-0 text-xs whitespace-nowrap text-accent">{summary}</span>
         )}
       </div>
       <p className="text-xs text-muted">
-        Grant only the access your application needs. The generated key gets exactly these
-        permissions.
+        仅授予应用程序所需的访问权限。生成的密钥将严格拥有这些权限。
       </p>
       <div
         role="group"
@@ -203,23 +202,23 @@ export const StripeApiKeyPermissionSelector = ({ groups, value, onChange, isLoad
             <InputGroupInput
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search resources"
-              aria-label="Search Stripe resources"
+              placeholder="搜索资源"
+              aria-label="搜索 Stripe 资源"
               className="text-[13px]"
             />
           </InputGroup>
           <SegmentedControl
-            aria-label="Show resources"
+            aria-label="显示资源"
             value={isGrantedOnly ? "granted" : "all"}
             onValueChange={(next) => setIsGrantedOnly(next === "granted")}
             options={[
-              { value: "all", label: "All" },
-              { value: "granted", label: "Granted" }
+              { value: "all", label: "全部" },
+              { value: "granted", label: "已授予" }
             ]}
             segmentClassName="h-[26px] px-2.5"
           />
           <div className="flex shrink-0 items-center gap-1.5 text-xs whitespace-nowrap text-accent">
-            Set all
+            全部设置
             {[AccessLevel.None, AccessLevel.Read, AccessLevel.Write].map((level) => (
               <Button
                 key={level}
@@ -265,7 +264,7 @@ export const StripeApiKeyPermissionSelector = ({ groups, value, onChange, isLoad
                     />
                     <span className="flex-1">{groupName}</span>
                     <span className="shrink-0 font-normal whitespace-nowrap text-muted">
-                      {grantedCount} of {resources.length} granted
+                      {grantedCount} 共 {resources.length} 已授予
                     </span>
                   </button>
                   {isExpanded &&
@@ -286,7 +285,7 @@ export const StripeApiKeyPermissionSelector = ({ groups, value, onChange, isLoad
                             {resource.name}
                           </span>
                           <SegmentedControl
-                            aria-label={`${groupName} ${resource.name} access`}
+                            aria-label={`${groupName} ${resource.name} 访问权限`}
                             value={level}
                             onValueChange={(next) => setLevels(new Map([[resource, next]]))}
                             options={getLevels(resource).map((option) => ({
@@ -304,7 +303,7 @@ export const StripeApiKeyPermissionSelector = ({ groups, value, onChange, isLoad
             })}
           {!isLoading && !visibleGroups.length && (
             <div className="p-6 text-center text-[13px] text-accent">
-              {normalizedQuery ? "No resources match this search." : "No resources granted yet."}
+              {normalizedQuery ? "没有资源匹配此搜索。" : "尚未授予任何资源。"}
             </div>
           )}
         </div>

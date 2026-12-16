@@ -86,27 +86,27 @@ const buildSteps = (hasApplication: boolean): Record<ImportStepKey, WizardStep> 
   source: {
     name: "Source",
     shortDescription: "PEM or keystore",
-    title: "Certificate Source",
-    subtitle: "Paste the PEM files you hold, or upload a PKCS#12 keystore."
+    title: "证书来源",
+    subtitle: "粘贴您持有的 PEM 文件，或上传 PKCS#12 密钥库。"
   },
   profile: hasApplication
     ? {
         name: "Profile",
         shortDescription: "Lifecycle owner",
-        title: "Certificate Profile",
-        subtitle: "Choose the profile that will manage renewal and revocation."
+        title: "证书配置文件",
+        subtitle: "选择用于管理续期和吊销的配置文件。"
       }
     : {
         name: "Certificates",
         shortDescription: "What to import",
-        title: "Keystore Contents",
-        subtitle: "Choose which certificates to import from this keystore."
+        title: "密钥库内容",
+        subtitle: "选择要从此密钥库导入的证书。"
       },
   review: {
     name: "Review",
     shortDescription: "Confirm and import",
-    title: "Review & Import",
-    subtitle: "Check what will be imported before it is stored."
+    title: "审核并导入",
+    subtitle: "在存储前检查将要导入的内容。"
   }
 });
 
@@ -190,11 +190,11 @@ const KeystoreEntryRow = ({
             </TooltipTrigger>
             <TooltipContent className="max-w-lg break-words">{entryLabel(entry)}</TooltipContent>
           </Tooltip>
-          {isImported && <Badge variant="success">Imported</Badge>}
+          {isImported && <Badge variant="success">已导入</Badge>}
           {!isImported && lastError && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Badge variant="danger">Rejected</Badge>
+                <Badge variant="danger">已拒绝</Badge>
               </TooltipTrigger>
               <TooltipContent className="max-w-lg whitespace-pre-line">{lastError}</TooltipContent>
             </Tooltip>
@@ -203,7 +203,7 @@ const KeystoreEntryRow = ({
       </TableCell>
       <TableCell>
         <Badge variant={entry.privateKeyPem ? "success" : "neutral"}>
-          {entry.privateKeyPem ? "Yes" : "No"}
+          {entry.privateKeyPem ? "是" : "否"}
         </Badge>
       </TableCell>
       <TableCell>
@@ -212,14 +212,14 @@ const KeystoreEntryRow = ({
             <TooltipTrigger asChild>
               <span className="flex items-center gap-1 text-warning">
                 <TriangleAlert className="size-3.5" />
-                No
+                否
               </span>
             </TooltipTrigger>
             <TooltipContent>{entry.chainWarning}</TooltipContent>
           </Tooltip>
         ) : (
           <Badge variant={entry.chainPem ? "success" : "neutral"}>
-            {entry.chainPem ? "Yes" : "No"}
+            {entry.chainPem ? "是" : "否"}
           </Badge>
         )}
       </TableCell>
@@ -499,7 +499,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
       });
 
       handlePopUpToggle("certificateImport", false);
-      createNotification({ text: "Successfully imported certificate", type: "success" });
+      createNotification({ text: "证书导入成功", type: "success" });
 
       if (currentOrg && currentProject) {
         await navigate({
@@ -547,7 +547,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
 
     if (succeeded.length) {
       createNotification({
-        text: `Imported ${succeeded.length} of ${results.length} certificate${results.length === 1 ? "" : "s"}`,
+        text: `已导入 ${succeeded.length}/${results.length} 个证书${results.length === 1 ? "" : "s"}`,
         type: "success"
       });
     }
@@ -556,7 +556,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
   const renderSourceStep = () => (
     <FieldGroup>
       <Field>
-        <FieldLabel>Source Format</FieldLabel>
+        <FieldLabel>源格式</FieldLabel>
         <FieldContent>
           <Select
             value={format}
@@ -570,12 +570,11 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
             </SelectTrigger>
             <SelectContent position="popper">
               <SelectItem value={ImportFormat.Pem}>PEM</SelectItem>
-              <SelectItem value={ImportFormat.Keystore}>PKCS#12 Keystore</SelectItem>
+              <SelectItem value={ImportFormat.Keystore}>PKCS#12 密钥库</SelectItem>
             </SelectContent>
           </Select>
           <FieldDescription>
-            PEM takes the certificate, its chain and its private key as text. A PKCS#12 keystore is
-            a single .p12 or .pfx file, and can hold more than one certificate.
+            PEM 以文本形式提供证书、证书链及其私钥。PKCS#12 密钥库是单个 .p12 或 .pfx 文件，可包含多个证书。
           </FieldDescription>
         </FieldContent>
       </Field>
@@ -583,11 +582,11 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
       {isKeystore ? (
         <>
           <Field data-invalid={Boolean(fileError)}>
-            <FieldLabel>Keystore File</FieldLabel>
+            <FieldLabel>Keystore 文件</FieldLabel>
             <FieldContent>
               <FileDropzone
                 accept=".p12,.pfx"
-                description=".p12 or .pfx keystore, up to 1 MB"
+                description=".p12 或 .pfx 密钥库，最大 1 MB"
                 files={keystoreFiles}
                 onFilesSelect={(files) => {
                   setKeystoreFiles(files.slice(0, 1));
@@ -602,7 +601,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
             </FieldContent>
           </Field>
           <Field data-invalid={Boolean(passwordError)}>
-            <FieldLabel>Password</FieldLabel>
+            <FieldLabel>密码</FieldLabel>
             <FieldContent>
               <Input
                 type="password"
@@ -612,13 +611,13 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
                   setKeystorePassword(e.target.value);
                   discardKeystoreRead();
                 }}
-                placeholder="Leave blank if the keystore has no password"
+                placeholder="如果 keystore 没有密码，请留空"
               />
               {passwordError ? (
                 <FieldError>{passwordError}</FieldError>
               ) : (
                 <FieldDescription>
-                  Infisical opens the keystore in your browser to list what is inside.
+                  Infisical 会在您的浏览器中打开密钥库以列出其中的内容。
                 </FieldDescription>
               )}
             </FieldContent>
@@ -631,7 +630,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
             name="certificatePem"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel>Leaf Certificate PEM</FieldLabel>
+                <FieldLabel>叶证书 PEM</FieldLabel>
                 <TextArea {...field} />
                 {error && <FieldError>{error.message}</FieldError>}
               </Field>
@@ -642,7 +641,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
             name="chainPem"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel>Certificate Chain PEM (optional)</FieldLabel>
+                <FieldLabel>证书链 PEM（可选）</FieldLabel>
                 <TextArea {...field} />
                 {error && <FieldError>{error.message}</FieldError>}
               </Field>
@@ -653,7 +652,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
             name="privateKeyPem"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel>Private Key PEM (optional)</FieldLabel>
+                <FieldLabel>私钥 PEM（可选）</FieldLabel>
                 <TextArea {...field} />
                 {error && <FieldError>{error.message}</FieldError>}
               </Field>
@@ -693,10 +692,10 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
             />
           </TableHead>
           <TableHead className={`min-w-44 ${STICKY_HEAD}`}>SAN / CN</TableHead>
-          <TableHead className={`w-20 ${STICKY_HEAD}`}>Private Key</TableHead>
-          <TableHead className={`w-16 ${STICKY_HEAD}`}>Chain</TableHead>
+          <TableHead className={`w-20 ${STICKY_HEAD}`}>私钥</TableHead>
+          <TableHead className={`w-16 ${STICKY_HEAD}`}>证书链</TableHead>
           {hasApplication && (
-            <TableHead className={`w-56 ${STICKY_HEAD}`}>Certificate Profile</TableHead>
+            <TableHead className={`w-56 ${STICKY_HEAD}`}>证书配置文件</TableHead>
           )}
           {referenceColumnLabel && (
             <TableHead className={`w-56 ${STICKY_HEAD}`}>{referenceColumnLabel}</TableHead>
@@ -741,7 +740,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
     <FieldGroup>
       {hasApplication && !isKeystore && (
         <Field>
-          <FieldLabel>Certificate Profile (optional)</FieldLabel>
+          <FieldLabel>证书配置文件（可选）</FieldLabel>
           <FieldContent>
             <CertificateProfileSelect
               applicationId={applicationId}
@@ -754,7 +753,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
               }}
             />
             <FieldDescription>
-              Leave empty to track this certificate without renewal, reissue or revocation.
+              留空表示仅跟踪此证书，不执行续期、重签或吊销。
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -787,13 +786,11 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
           name="csr"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel>Certificate Signing Request PEM (optional)</FieldLabel>
+              <FieldLabel>证书签名请求 PEM（可选）</FieldLabel>
               <FieldContent>
                 <TextArea {...field} />
                 <FieldDescription>
-                  The CSR generated from this certificate&apos;s private key. Infisical uses it to
-                  renew on the same key pair, including auto-renewal, without holding the private
-                  key.
+                  由此证书私钥生成的 CSR。Infisical 使用它在不持有私钥的情况下基于同一密钥对进行续期（包括自动续期）。
                 </FieldDescription>
                 {error && <FieldError>{error.message}</FieldError>}
               </FieldContent>
@@ -804,7 +801,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
 
       {isKeystore && selectableEntries.length > 0 && (
         <Field>
-          <FieldLabel>{`${selectedEntries.length} certificate${selectedEntries.length === 1 ? "" : "s"} to import`}</FieldLabel>
+          <FieldLabel>{`${selectedEntries.length} 个待导入的证书${selectedEntries.length === 1 ? "" : "s"}`}</FieldLabel>
           <FieldContent>{renderEntriesTable()}</FieldContent>
         </Field>
       )}
@@ -833,7 +830,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
               <ItemContent className="min-w-0">
                 <ItemTitle className="truncate">{entryLabel(entry)}</ItemTitle>
                 <ItemDescription className="mt-1 line-clamp-none whitespace-pre-line">
-                  {error ?? "Imported"}
+                  {error ?? "已导入"}
                 </ItemDescription>
               </ItemContent>
             </Item>
@@ -881,11 +878,11 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
         <TableHeader>
           <TableRow>
             <TableHead className={`min-w-44 ${STICKY_HEAD}`}>SAN / CN</TableHead>
-            <TableHead className={`w-44 ${STICKY_HEAD}`}>Serial Number</TableHead>
-            <TableHead className={`w-16 ${STICKY_HEAD}`}>Chain</TableHead>
-            <TableHead className={`w-20 ${STICKY_HEAD}`}>Private Key</TableHead>
+            <TableHead className={`w-44 ${STICKY_HEAD}`}>序列号</TableHead>
+            <TableHead className={`w-16 ${STICKY_HEAD}`}>证书链</TableHead>
+            <TableHead className={`w-20 ${STICKY_HEAD}`}>私钥</TableHead>
             {hasApplication && (
-              <TableHead className={`w-44 ${STICKY_HEAD}`}>Certificate Profile</TableHead>
+              <TableHead className={`w-44 ${STICKY_HEAD}`}>证书配置文件</TableHead>
             )}
             {reviewReferenceLabel && (
               <TableHead className={`w-40 ${STICKY_HEAD}`}>{reviewReferenceLabel}</TableHead>
@@ -913,12 +910,12 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
               </TableCell>
               <TableCell>
                 <Badge variant={row.hasChain ? "success" : "neutral"}>
-                  {row.hasChain ? "Yes" : "No"}
+                  {row.hasChain ? "是" : "否"}
                 </Badge>
               </TableCell>
               <TableCell>
                 <Badge variant={row.hasPrivateKey ? "success" : "neutral"}>
-                  {row.hasPrivateKey ? "Yes" : "No"}
+                  {row.hasPrivateKey ? "是" : "否"}
                 </Badge>
               </TableCell>
               {hasApplication && (
@@ -926,7 +923,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
                   {row.profileName ? (
                     <span className="block truncate">{row.profileName}</span>
                   ) : (
-                    <span className="text-muted/50 italic">None</span>
+                    <span className="text-muted/50 italic">无</span>
                   )}
                 </TableCell>
               )}
@@ -946,12 +943,12 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
 
   const renderReviewStep = () => {
     if (isKeystore && hasRun) {
-      return <ReviewSection title="Results">{renderResults()}</ReviewSection>;
+      return <ReviewSection title="结果">{renderResults()}</ReviewSection>;
     }
 
     if (!isKeystore && pemError) {
       return (
-        <ReviewSection title="Import Failed">
+        <ReviewSection title="导入失败">
           <Item variant="outline" size="xs" role="listitem">
             <ItemMedia variant="icon">
               <CircleX className="text-danger" />
@@ -967,7 +964,7 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
     }
 
     return (
-      <ReviewSection title={isKeystore ? "Certificates" : "Certificate"}>
+      <ReviewSection title={isKeystore ? "证书" : "证书"}>
         {renderReviewTable()}
       </ReviewSection>
     );
@@ -1009,8 +1006,8 @@ export const CertificateImportSheet = ({ popUp, handlePopUpToggle, applicationId
       isOpen={isOpen}
       onOpenChange={(open) => handlePopUpToggle("certificateImport", open)}
       icon={<Upload className="size-5" />}
-      title="Import Certificate"
-      description="Bring a certificate you already hold under Infisical management."
+      title="导入证书"
+      description="将您已持有的证书纳入 Infisical 管理。"
       steps={steps}
       activeStep={step}
       onStepChange={(index) => {

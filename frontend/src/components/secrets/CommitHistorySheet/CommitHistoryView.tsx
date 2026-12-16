@@ -74,7 +74,7 @@ const CommitRow = ({ commit, onSelect }: { commit: Commit; onSelect: () => void 
     >
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="truncate text-sm text-foreground">
-          {commit.message || <span className="text-muted italic">No message</span>}
+          {commit.message || <span className="text-muted italic">无消息</span>}
         </p>
         <div className="flex min-w-0 items-center gap-2 text-xs text-accent">
           <span className="min-w-0 truncate">{getAuthorName(commit)}</span>
@@ -86,7 +86,7 @@ const CommitRow = ({ commit, onSelect }: { commit: Commit; onSelect: () => void 
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                Generated automatically by the platform as part of an automated event.
+                由平台作为自动化事件的一部分自动生成。
               </TooltipContent>
             </Tooltip>
           )}
@@ -158,7 +158,7 @@ export const CommitHistoryView = ({
       <SheetHeader className="gap-2">
         <SheetTitle className="flex items-center gap-2">
           <GitCommitHorizontalIcon className="size-4 text-project" />
-          Commit History
+          提交历史
         </SheetTitle>
         <div className="flex items-center gap-2 text-xs text-accent">
           <Badge variant="neutral">{environmentName}</Badge>
@@ -169,7 +169,7 @@ export const CommitHistoryView = ({
                 &middot;
               </span>
               <span>
-                {data.total} {data.total === 1 ? "commit" : "commits"}
+                {data.total} {data.total === 1 ? "提交" : "提交记录"}
               </span>
             </>
           )}
@@ -185,21 +185,21 @@ export const CommitHistoryView = ({
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search commits, keys, or folders..."
-              aria-label="Search commits"
+              placeholder="搜索提交、密钥或文件夹..."
+              aria-label="搜索提交"
             />
           </InputGroup>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="max-w-56">
                 <span className="min-w-0 truncate">
-                  Author: {selectedAuthor ? getAuthorFilterLabel(selectedAuthor) : "Anyone"}
+                  作者： {selectedAuthor ? getAuthorFilterLabel(selectedAuthor) : "任何人"}
                 </span>
                 <ChevronDownIcon />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="max-w-72">
-              <DropdownMenuItem onClick={() => setAuthor(undefined)}>Anyone</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAuthor(undefined)}>任何人</DropdownMenuItem>
               {authors?.map((candidate) => (
                 <DropdownMenuItem
                   key={`${candidate.actorType}-${candidate.actorId ?? "none"}`}
@@ -213,25 +213,25 @@ export const CommitHistoryView = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
-                {sort === "desc" ? "Newest first" : "Oldest first"}
+                {sort === "desc" ? "最新优先" : "最早优先"}
                 <ChevronDownIcon />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => setSort("desc")}>
                 <ArrowDownWideNarrowIcon />
-                Newest First
+                最新优先
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setSort("asc")}>
                 <ArrowUpWideNarrowIcon />
-                Oldest First
+                最早优先
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
 
         <ScrollableContent
-          aria-label="Commit history"
+          aria-label="提交历史"
           edgeBehavior="fade"
           outline={false}
           maxHeight="100%"
@@ -246,14 +246,14 @@ export const CommitHistoryView = ({
                 <EmptyMedia variant="icon">
                   <TriangleAlertIcon />
                 </EmptyMedia>
-                <EmptyTitle>Unable To Load Commit History</EmptyTitle>
+                <EmptyTitle>无法加载提交历史</EmptyTitle>
                 <EmptyDescription>
-                  Something went wrong loading the commits for this path.
+                  加载此路径的提交记录时出错。
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
                 <Button variant="outline" size="sm" onClick={() => refetch()}>
-                  Try Again
+                  重试
                 </Button>
               </EmptyContent>
             </Empty>
@@ -265,11 +265,11 @@ export const CommitHistoryView = ({
                 <EmptyMedia variant="icon">
                   <GitCommitHorizontalIcon />
                 </EmptyMedia>
-                <EmptyTitle>No Commits Found</EmptyTitle>
+                <EmptyTitle>未找到提交记录</EmptyTitle>
                 <EmptyDescription>
                   {isFiltered
-                    ? "No commits match your search and filters."
-                    : "Changes to secrets and folders in this path will show up here."}
+                    ? "没有匹配搜索和筛选条件的提交。"
+                    : "此路径下密钥和文件夹的变更将显示在此处。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -286,7 +286,7 @@ export const CommitHistoryView = ({
                       &middot;
                     </span>
                     <span className="text-xs text-accent">
-                      {group.commits.length} {group.commits.length === 1 ? "commit" : "commits"}
+                      {group.commits.length} {group.commits.length === 1 ? "提交" : "提交记录"}
                     </span>
                   </div>
                   <div className="relative flex flex-col gap-2 pl-6">
@@ -314,8 +314,8 @@ export const CommitHistoryView = ({
                 isDisabled={isFetchingNextPage}
                 isPending={isFetchingNextPage}
               >
-                Load {remainingCount > 0 ? remainingCount : ""}{" "}
-                {sort === "desc" ? "older" : "newer"} commits
+                加载 {remainingCount > 0 ? remainingCount : ""}{" "}
+                {sort === "desc" ? "较旧" : "较新"} 提交记录
               </Button>
             </div>
           )}

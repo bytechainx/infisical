@@ -65,17 +65,15 @@ const TurnOffDialog = ({
   const updateConfig = useV4Adapter("orgSettings").useUpdateAiConfig();
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="confirm" pending={updateConfig.isPending}>
+      <AlertDialogContent tone="danger" confirmText="确认" pending={updateConfig.isPending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Turn off AI features?</AlertDialogTitle>
+          <AlertDialogTitle>确定要关闭 AI 功能吗？</AlertDialogTitle>
           <AlertDialogDescription>
-            Every AI check in your auto-approval rules stops passing. Requests those rules would
-            have approved wait for approvers, and on policies without approvers they&apos;re
-            rejected.
+            自动审批规则中的所有 AI 检查都将停止通过。原本会由这些规则批准的请求将等待审批人处理；若策略未配置审批人，请求将被拒绝。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -91,7 +89,7 @@ const TurnOffDialog = ({
               savedToast("AI features turned off");
             }}
           >
-            Turn off
+            关闭
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -126,10 +124,10 @@ const ConnectionField = ({
     }));
   return (
     <>
-      <Field label="Anthropic connection">
+      <Field label="Anthropic 连接">
         <Combobox
-          label="Anthropic connection"
-          placeholder="Select an Anthropic connection"
+          label="Anthropic 连接"
+          placeholder="选择 Anthropic 连接"
           options={options}
           value={value}
           loading={isPending}
@@ -168,11 +166,11 @@ const ModelField = ({
     ...(isKept ? [] : [{ value, label: value }])
   ];
   return (
-    <Field label="Model" error={error ? modelsErrorText(error) : undefined}>
+    <Field label="模型" error={error ? modelsErrorText(error) : undefined}>
       <Combobox
-        label="Model"
+        label="模型"
         value={value}
-        placeholder={connectionId && isPending ? "Loading models" : "Select a model"}
+        placeholder={connectionId && isPending ? "正在加载模型" : "选择模型"}
         disabledReason={modelBlock(canEdit, connectionId, Boolean(error))}
         invalid={Boolean(error)}
         options={options}
@@ -198,15 +196,15 @@ const AiModelCard = ({ config, canEdit }: { config: TOrgAiConfig | null; canEdit
   );
   const autosave = useAutosave<Selection>({
     value: stored,
-    errorMessage: "Failed to save the AI model",
+    errorMessage: "保存 AI 模型失败",
     onSave: (next) => updateConfig.mutateAsync(next)
   });
   const { connectionId, model } = autosave.value;
   return (
     <>
       <SettingsCard
-        title="Model selection"
-        description="Used by AI checks in auto-approval rules."
+        title="模型选择"
+        description="供自动审批规则中的 AI 检查使用。"
         saveStatus={autosave.status}
         actions={
           config && (
@@ -216,7 +214,7 @@ const AiModelCard = ({ config, canEdit }: { config: TOrgAiConfig | null; canEdit
               disabledReason={turnOffBlock(canEdit, autosave.pending)}
               onClick={() => setTurningOff(true)}
             >
-              Turn off
+              关闭
             </Button>
           )
         }
@@ -248,16 +246,16 @@ const AiModelCard = ({ config, canEdit }: { config: TOrgAiConfig | null; canEdit
 export const OrgAiModel = () => {
   const { permission } = useOrgPermission();
   const { data: config, isPending, error, refetch } = useV4Adapter("orgSettings").useAiConfig();
-  if (isPending) return <SettingsCard title="Model selection" loading />;
+  if (isPending) return <SettingsCard title="模型选择" loading />;
   if (error)
     return (
-      <SettingsCard title="Model selection">
+      <SettingsCard title="模型选择">
         <Alert
           tone="bad"
-          title="Couldn't load model selection"
+          title="无法加载模型选择"
           actions={
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              Retry
+              重试
             </Button>
           }
         >

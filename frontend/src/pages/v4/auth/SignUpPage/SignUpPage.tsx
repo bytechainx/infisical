@@ -84,7 +84,7 @@ export const SignUpPage = ({ invite }: SignUpPageProps) => {
 
   useEffect(() => {
     if (!isPreview && !isInvite && !config.allowSignUp) {
-      toast("Sign up is disabled");
+      toast("注册已禁用");
       navigate({ to: v4Path("/login") });
     }
   }, [config.allowSignUp]);
@@ -146,7 +146,7 @@ export const SignUpPage = ({ invite }: SignUpPageProps) => {
   const progress =
     !isInvite && postAuthSteps.includes(section) ? (
       <ProgressSteps
-        label="Set up your organization"
+        label="配置您的组织"
         steps={postAuthSteps.map((step) => STEP_LABELS[step] ?? step)}
         current={postAuthSteps.indexOf(section)}
       />

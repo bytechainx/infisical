@@ -148,13 +148,13 @@ export const IdentityAuthTemplatesTable = ({ handlePopUpOpen, onEmptyStateChange
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>This feature has not been activated for your license.</EmptyTitle>
-            <EmptyDescription>Contact us to learn more.</EmptyDescription>
+            <EmptyTitle>您的许可证尚未激活此功能。</EmptyTitle>
+            <EmptyDescription>联系我们了解更多详情。</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <Button size="sm" variant={isSubOrganization ? "sub-org" : "org"} asChild>
               <a href={INFISICAL_SCHEDULE_DEMO_LINK} target="_blank" rel="noopener noreferrer">
-                Talk to Us
+                联系我们
               </a>
             </Button>
           </EmptyContent>
@@ -168,11 +168,11 @@ export const IdentityAuthTemplatesTable = ({ handlePopUpOpen, onEmptyStateChange
           <EmptyHeader>
             <EmptyTitle>
               {isFiltered
-                ? "No templates match search filter"
-                : "No identity auth templates have been added"}
+                ? "没有符合搜索筛选条件的模板"
+                : "尚未添加身份认证模板"}
             </EmptyTitle>
             <EmptyDescription>
-              {isFiltered ? "Adjust your search criteria." : "Create a template to get started."}
+              {isFiltered ? "请调整搜索条件。" : "创建模板即可开始。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -188,7 +188,7 @@ export const IdentityAuthTemplatesTable = ({ handlePopUpOpen, onEmptyStateChange
                 className="w-1/4 cursor-pointer"
                 onClick={() => handleSort(TemplatesOrderBy.Name)}
               >
-                Name
+                名称
                 <ChevronDownIcon
                   className={twMerge(
                     "transition-transform",
@@ -203,7 +203,7 @@ export const IdentityAuthTemplatesTable = ({ handlePopUpOpen, onEmptyStateChange
                 className="w-1/4 cursor-pointer"
                 onClick={() => handleSort(TemplatesOrderBy.AuthMethod)}
               >
-                Method
+                方式
                 <ChevronDownIcon
                   className={twMerge(
                     "transition-transform",
@@ -214,7 +214,7 @@ export const IdentityAuthTemplatesTable = ({ handlePopUpOpen, onEmptyStateChange
                   )}
                 />
               </TableHead>
-              <TableHead>Host / URL</TableHead>
+              <TableHead>主机 / URL</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -341,7 +341,7 @@ export const IdentityAuthTemplatesTable = ({ handlePopUpOpen, onEmptyStateChange
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search templates by name..."
+            placeholder="按名称搜索模板..."
           />
         </InputGroup>
       </div>

@@ -33,7 +33,7 @@ export const PkiAlertRow = ({ alert, handlePopUpOpen }: Props) => {
       <TableCell>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label="Alert options">
+            <IconButton variant="ghost" size="xs" aria-label="告警选项">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
@@ -52,7 +52,7 @@ export const PkiAlertRow = ({ alert, handlePopUpOpen }: Props) => {
                   }}
                   isDisabled={!isAllowed}
                 >
-                  Edit Alert
+                  编辑告警
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>
@@ -72,7 +72,7 @@ export const PkiAlertRow = ({ alert, handlePopUpOpen }: Props) => {
                   }}
                   isDisabled={!isAllowed}
                 >
-                  Delete Alert
+                  删除告警
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>

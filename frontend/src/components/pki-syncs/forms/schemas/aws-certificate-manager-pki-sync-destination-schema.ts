@@ -12,7 +12,7 @@ const AwsCertificateManagerSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         // For AWS Certificate Manager, {{certificateId}} or {{shortCertificateId}} is always required
@@ -42,7 +42,7 @@ const AwsCertificateManagerSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder for AWS Certificate Manager. It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders."
+          "针对 AWS Certificate Manager，证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，还可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。"
       }
     )
 });
@@ -53,7 +53,7 @@ export const AwsCertificateManagerPkiSyncDestinationSchema = BasePkiSyncSchema(
   z.object({
     destination: z.literal(PkiSync.AwsCertificateManager),
     destinationConfig: z.object({
-      region: z.string().min(1, "AWS region is required")
+      region: z.string().min(1, "AWS 区域为必填项")
     })
   })
 );
@@ -64,12 +64,12 @@ export const UpdateAwsCertificateManagerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.AwsCertificateManager),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
-        name: z.string().max(255, "Connection name must be less than 255 characters")
+        id: z.string().uuid("连接 ID 格式无效"),
+        name: z.string().max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

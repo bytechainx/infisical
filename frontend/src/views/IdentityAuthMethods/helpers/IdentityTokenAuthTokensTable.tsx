@@ -89,7 +89,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
     handlePopUpClose("revokeToken");
 
     createNotification({
-      text: `Successfully revoked token ${name ?? ""}`,
+      text: `已成功吊销令牌 ${name ?? ""}`,
       type: "success"
     });
   };
@@ -101,7 +101,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
   return (
     <div className="col-span-2 mt-3 flex flex-col gap-2">
       <div className="flex items-end justify-between border-b border-border pb-2">
-        <span className="text-foreground">Access Tokens</span>
+        <span className="text-foreground">访问令牌</span>
         <VariablePermissionCan
           type={projectId ? "project" : "org"}
           I={projectId ? ProjectPermissionIdentityActions.Edit : OrgPermissionIdentityActions.Edit}
@@ -125,7 +125,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
               }}
             >
               <PlusIcon />
-              Add Token
+              添加令牌
             </Button>
           )}
         </VariablePermissionCan>
@@ -136,10 +136,10 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-full" isTruncatable>
-                  Name
+                  名称
                 </TableHead>
-                <TableHead>Number of Uses</TableHead>
-                <TableHead>Expires</TableHead>
+                <TableHead>使用次数</TableHead>
+                <TableHead>到期</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -177,7 +177,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
                     <TableCell>
                       {/* eslint-disable-next-line no-nested-ternary */}
                       {isAccessTokenRevoked
-                        ? "Revoked"
+                        ? "已撤销"
                         : expiresAt
                           ? format(expiresAt, "yyyy-MM-dd")
                           : "—"}
@@ -185,7 +185,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
                     <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton variant="ghost" size="xs" aria-label="Token actions">
+                          <IconButton variant="ghost" size="xs" aria-label="令牌操作">
                             <EllipsisIcon />
                           </IconButton>
                         </DropdownMenuTrigger>
@@ -194,13 +194,13 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
                             onClick={async () => {
                               if (!(await copyToClipboardOrNotify(id))) return;
                               createNotification({
-                                text: "Copied token ID to clipboard",
+                                text: "已将令牌 ID 复制到剪贴板",
                                 type: "success"
                               });
                             }}
                           >
                             <CopyIcon />
-                            Copy Token ID
+                            复制令牌 ID
                           </DropdownMenuItem>
                           <VariablePermissionCan
                             type={projectId ? "project" : "org"}
@@ -229,7 +229,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
                                 }}
                               >
                                 <PencilIcon />
-                                Edit Token
+                                编辑令牌
                               </DropdownMenuItem>
                             )}
                           </VariablePermissionCan>
@@ -262,7 +262,7 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
                                   }}
                                 >
                                   <BanIcon />
-                                  Revoke Token
+                                  吊销令牌
                                 </DropdownMenuItem>
                               )}
                             </VariablePermissionCan>
@@ -292,8 +292,8 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
       ) : (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No access tokens have been generated</EmptyTitle>
-            <EmptyDescription>Create an access token to get started</EmptyDescription>
+            <EmptyTitle>尚未生成任何访问令牌</EmptyTitle>
+            <EmptyDescription>创建访问令牌即可开始</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}
@@ -307,21 +307,21 @@ export const IdentityTokenAuthTokensTable = ({ identityId }: Props) => {
               <Trash2Icon />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Revoke {revokeTokenData?.name ? `“${revokeTokenData.name}”` : "token"}?
+              撤销 {revokeTokenData?.name ? `“${revokeTokenData.name}”` : "令牌"}?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              The token will no longer be usable. This action is irreversible.
+              该令牌将不再可用。此操作不可逆。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
                 if (revokeTokenData) onRevokeTokenSubmit(revokeTokenData);
               }}
             >
-              Revoke
+              撤销
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

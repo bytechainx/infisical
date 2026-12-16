@@ -596,10 +596,10 @@ function useDataGrid<TData>({
       }
 
       toast.success(
-        `${selectedCellsArray.length} cell${selectedCellsArray.length !== 1 ? "s" : ""} copied`
+        `已复制 ${selectedCellsArray.length} 个单元格${selectedCellsArray.length !== 1 ? "s" : ""}`
       );
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to copy to clipboard");
+      toast.error(error instanceof Error ? error.message : "复制到剪贴板失败");
     }
   }, [store]);
 
@@ -692,10 +692,10 @@ function useDataGrid<TData>({
       store.setState("cutCells", new Set(selectedCellsArray));
 
       toast.success(
-        `${selectedCellsArray.length} cell${selectedCellsArray.length !== 1 ? "s" : ""} cut`
+        `已剪切 ${selectedCellsArray.length} 个单元格${selectedCellsArray.length !== 1 ? "s" : ""}`
       );
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to cut to clipboard");
+      toast.error(error instanceof Error ? error.message : "剪切到剪贴板失败");
     }
   }, [store, propsRef]);
 
@@ -995,10 +995,10 @@ function useDataGrid<TData>({
 
           if (cellsSkipped > 0) {
             toast.success(
-              `${cellsUpdated} cell${cellsUpdated !== 1 ? "s" : ""} pasted, ${cellsSkipped} skipped`
+              `已粘贴 ${cellsUpdated} 个单元格${cellsUpdated !== 1 ? "s" : ""}，跳过 ${cellsSkipped} 个`
             );
           } else {
-            toast.success(`${cellsUpdated} cell${cellsUpdated !== 1 ? "s" : ""} pasted`);
+            toast.success(`已粘贴 ${cellsUpdated} 个单元格${cellsUpdated !== 1 ? "s" : ""}`);
           }
 
           const endColumnId = navigableColumnIds[endColIndex];
@@ -1015,7 +1015,7 @@ function useDataGrid<TData>({
           restoreFocus(dataGridRef.current);
         } else if (cellsSkipped > 0) {
           toast.error(
-            `${cellsSkipped} cell${cellsSkipped !== 1 ? "s" : ""} skipped pasting for invalid data`
+            `因数据无效，已跳过粘贴 ${cellsSkipped} 个单元格${cellsSkipped !== 1 ? "s" : ""}`
           );
         }
 
@@ -1027,7 +1027,7 @@ function useDataGrid<TData>({
           });
         }
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Failed to paste. Please try again.");
+        toast.error(error instanceof Error ? error.message : "粘贴失败，请重试。");
       }
     },
     [store, navigableColumnIds, propsRef, onDataUpdate, isColumnReadOnly, selectRange, restoreFocus]

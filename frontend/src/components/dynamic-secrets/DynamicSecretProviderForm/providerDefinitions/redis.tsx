@@ -17,24 +17,24 @@ const redisConnectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "redis.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "default",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter Redis password",
-    description: "Required if your Redis instance is password protected.",
+    label: "密码",
+    placeholder: "输入 Redis 密码",
+    description: "如果您的 Redis 实例受密码保护，则此项为必填项。",
     autoComplete: "new-password",
     isOptional: true,
     layout: "half"
@@ -60,7 +60,7 @@ const RedisFields = () => (
         layout="labeled"
       />
     </DynamicSecretProviderGroup>
-    <StatementAccordion title="Modify Redis Statements" fields={redisStatementFields} />
+    <StatementAccordion title="修改 Redis 语句" fields={redisStatementFields} />
   </>
 );
 

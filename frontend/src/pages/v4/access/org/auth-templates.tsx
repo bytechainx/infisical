@@ -62,9 +62,9 @@ import { Section } from "./detail-parts";
 import { useDebounced } from "./use-debounced";
 
 const METHODS = [
-  { value: MachineIdentityAuthMethod.LDAP, label: "LDAP Auth" },
-  { value: MachineIdentityAuthMethod.KUBERNETES, label: "Kubernetes Auth" },
-  { value: MachineIdentityAuthMethod.OIDC, label: "OIDC Auth" }
+  { value: MachineIdentityAuthMethod.LDAP, label: "LDAP 认证" },
+  { value: MachineIdentityAuthMethod.KUBERNETES, label: "Kubernetes 认证" },
+  { value: MachineIdentityAuthMethod.OIDC, label: "OIDC 认证" }
 ];
 
 const methodLabel = (method: MachineIdentityAuthMethod) =>
@@ -257,11 +257,11 @@ const TemplateSheet = ({
         <SheetHeader>
           <SheetTitle>
             {isEdit
-              ? "Edit machine identity auth template"
-              : "Create machine identity auth template"}
+              ? "编辑机器身份认证模板"
+              : "创建机器身份认证模板"}
           </SheetTitle>
           <SheetDescription>
-            One auth configuration that many machine identities can share.
+            可供多个机器身份共享的单一身份验证配置。
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
@@ -274,9 +274,9 @@ const TemplateSheet = ({
           >
             <Stack gap={16}>
               {text("name", "Template name", "My Template")}
-              <Field label="Authentication method">
+              <Field label="认证方式">
                 <Select
-                  label="Authentication method"
+                  label="认证方式"
                   value={draft.method}
                   disabled={isEdit}
                   options={METHODS}
@@ -303,8 +303,8 @@ const TemplateSheet = ({
                   <EmptyState
                     size="sm"
                     icon="lock"
-                    title="This template reviews tokens through a gateway"
-                    description="Gateway settings can't be changed here. You can still rename the template."
+                    title="此模板通过网关审核令牌"
+                    description="此处无法更改网关设置。您仍可重命名该模板。"
                   />
                 ) : (
                   <>
@@ -340,10 +340,10 @@ const TemplateSheet = ({
         <SheetFooter>
           <Inline gap={8} justify="end">
             <Button variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button variant="primary" type="submit" form="identity-auth-template" loading={pending}>
-              {isEdit ? "Update template" : "Create template"}
+              {isEdit ? "更新模板" : "创建模板"}
             </Button>
           </Inline>
         </SheetFooter>
@@ -368,7 +368,7 @@ const UsagesDialog = ({
   const columns: DataTableColumn<MachineAuthTemplateUsage>[] = [
     {
       id: "name",
-      header: "Identity name",
+      header: "身份名称",
       grow: true,
       render: (usage) => (
         <RowLink link={go.link(accessLinks.orgIdentity(orgId, usage.identityId))}>
@@ -376,17 +376,17 @@ const UsagesDialog = ({
         </RowLink>
       )
     },
-    { id: "id", header: "Identity ID", render: (usage) => <code>{usage.identityId}</code> }
+    { id: "id", header: "身份 ID", render: (usage) => <code>{usage.identityId}</code> }
   ];
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{`Usages for identity auth template: ${template.name}`}</DialogTitle>
+          <DialogTitle>{`身份认证模板的使用情况：${template.name}`}</DialogTitle>
         </DialogHeader>
         <DataTable
           ghost={false}
-          label={`Machine identities using ${template.name}`}
+          label={`使用 ${template.name} 的机器身份`}
           rows={usages}
           columns={columns}
           getRowId={(usage) => usage.identityId}
@@ -397,7 +397,7 @@ const UsagesDialog = ({
             <EmptyState
               size="sm"
               icon="machine"
-              title="This template is not currently being used by any identities"
+              title="当前没有任何身份在使用此模板"
             />
           }
         />
@@ -456,7 +456,7 @@ export const AuthTemplatesSection = () => {
   const columns: DataTableColumn<IdentityAuthTemplate>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       primary: true,
       grow: true,
@@ -465,7 +465,7 @@ export const AuthTemplatesSection = () => {
     },
     {
       id: "method",
-      header: "Method",
+      header: "方式",
       sortable: true,
       render: (template) => (
         <Inline gap={8} wrap={false}>
@@ -478,7 +478,7 @@ export const AuthTemplatesSection = () => {
     },
     {
       id: "endpoint",
-      header: "Host / URL",
+      header: "主机 / URL",
       render: (template) => <span>{endpointOf(template)}</span>
     }
   ];
@@ -486,7 +486,7 @@ export const AuthTemplatesSection = () => {
   const rowActions: DataTableRowActions<IdentityAuthTemplate> = {
     inline: [
       {
-        label: "Edit template",
+        label: "编辑模板",
         icon: "settings",
         disabledReason: () => (canEdit ? undefined : RESTRICTED),
         onSelect: (template) => setEditing({ template })
@@ -496,7 +496,7 @@ export const AuthTemplatesSection = () => {
       <>
         <DropdownMenuItem onSelect={() => setUsages(template)}>
           <Icon name="eye" />
-          View usages
+          查看使用情况
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -505,7 +505,7 @@ export const AuthTemplatesSection = () => {
           onSelect={() => setDeleting(template)}
         >
           <Icon name="trash" />
-          Delete template
+          删除模板
         </DropdownMenuItem>
       </>
     )
@@ -513,7 +513,7 @@ export const AuthTemplatesSection = () => {
 
   return (
     <Section
-      title="Machine identity auth templates"
+      title="机器身份认证模板"
       action={
         <Button
           variant="outline"
@@ -521,7 +521,7 @@ export const AuthTemplatesSection = () => {
           disabledReason={canCreate ? undefined : RESTRICTED}
           onClick={() => !templatesGate.blocked() && setEditing({})}
         >
-          Create
+          创建
         </Button>
       }
     >
@@ -529,12 +529,12 @@ export const AuthTemplatesSection = () => {
         <EmptyState
           size="sm"
           icon="lock"
-          title="This feature has not been activated for your license."
-          description="Contact us to learn more."
+          title="您的许可证尚未激活此功能。"
+          description="联系我们了解更多详情。"
           actions={
             <Button variant="outline" asChild>
               <a href={INFISICAL_SCHEDULE_DEMO_LINK} target="_blank" rel="noopener noreferrer">
-                Talk to us
+                联系我们
               </a>
             </Button>
           }
@@ -545,8 +545,8 @@ export const AuthTemplatesSection = () => {
         <>
           <Input
             icon="search"
-            placeholder="Search templates by name..."
-            aria-label="Search templates by name"
+            placeholder="按名称搜索模板..."
+            aria-label="按名称搜索模板"
             value={search}
             onChange={(event) => {
               setSearch(event.target.value);
@@ -554,7 +554,7 @@ export const AuthTemplatesSection = () => {
             }}
           />
           <DataTable
-            label="Machine identity auth templates"
+            label="机器身份认证模板"
             rows={rows}
             columns={columns}
             rowActions={rowActions}
@@ -575,7 +575,7 @@ export const AuthTemplatesSection = () => {
             pagination={
               !loading && totalCount > 0 ? (
                 <Pagination
-                  label="Auth template pages"
+                  label="身份验证模板页面"
                   variant="compact"
                   page={page}
                   total={totalCount}
@@ -605,13 +605,13 @@ export const AuthTemplatesSection = () => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${deleting?.name ?? "template"}?`}</AlertDialogTitle>
-            <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+            <AlertDialogTitle>{`删除 ${deleting?.name ?? "template"}？`}</AlertDialogTitle>
+            <AlertDialogDescription>此操作无法撤销。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -625,7 +625,7 @@ export const AuthTemplatesSection = () => {
                 }
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -19,7 +19,7 @@ export const useWizardSteps = <TStepKey extends string>({
   const goBack = useCallback(() => setStep(Math.max(0, activeStep - 1)), [activeStep]);
   const goNext = useCallback(async () => {
     if (validateStep && !(await validateStep(stepFields[stepKeys[activeStep]]))) {
-      createNotification({ text: "Fix the errors on this step to continue.", type: "error" });
+      createNotification({ text: "请修复此步骤中的错误以继续。", type: "error" });
       return;
     }
     setStep(Math.min(stepKeys.length - 1, activeStep + 1));

@@ -12,11 +12,11 @@ export const CloudflareSecretsStoreSyncDestinationSection = ({ secretSync }: Pro
   return (
     <>
       <Detail>
-        <DetailLabel>Secrets Store</DetailLabel>
+        <DetailLabel>密钥存储</DetailLabel>
         <DetailValue>{destinationConfig.storeName || destinationConfig.storeId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Scopes</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>
           {destinationConfig.scopes
             .map((scope) => CLOUDFLARE_SECRETS_STORE_SCOPE_LABELS[scope])

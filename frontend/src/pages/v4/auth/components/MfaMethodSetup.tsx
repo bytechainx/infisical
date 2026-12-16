@@ -34,7 +34,7 @@ export const EnrollmentStepUp = ({
 }: VerifyProps & { challenge: TMfaStepUpChallenge }) => (
   <Stack gap={16}>
     <Text muted>
-      Verify with your existing two-factor method before adding a new one.{" "}
+      在添加新的双因素认证方式前，请先使用现有的双因素方式进行验证。{" "}
       {MFA_CHALLENGE_PROMPTS[challenge.mfaMethod]}
     </Text>
     <MfaSessionChallenge
@@ -76,7 +76,7 @@ export const TotpVerify = ({ onVerified, api = liveEnrollment }: VerifyProps) =>
     setVerificationError(undefined);
     try {
       await enrollMfa({ method: MfaMethod.TOTP, totp: totp.trim() });
-      toast.success("Authenticator app configured");
+      toast.success("验证器应用已配置");
       await onVerified();
     } catch (error) {
       const challenge = getMfaStepUpChallenge(error);
@@ -102,7 +102,7 @@ export const TotpVerify = ({ onVerified, api = liveEnrollment }: VerifyProps) =>
 
   if (isPending) {
     return (
-      <Stack gap={16} aria-label="Loading authenticator setup">
+      <Stack gap={16} aria-label="正在加载身份验证器设置">
         <Skeleton className={styles.qr} />
         <Skeleton className="h-9 w-full" />
       </Stack>
@@ -111,17 +111,17 @@ export const TotpVerify = ({ onVerified, api = liveEnrollment }: VerifyProps) =>
 
   return (
     <Stack gap={16}>
-      <Text muted>Scan the QR code with an authenticator app, then enter the code it shows.</Text>
+      <Text muted>使用身份验证器应用扫描 QR 码，然后输入其显示的验证码。</Text>
       {qrCodeUrl ? (
-        <img src={qrCodeUrl} alt="Authenticator QR code" className={styles.qr} />
+        <img src={qrCodeUrl} alt="验证器二维码" className={styles.qr} />
       ) : (
         <div className={styles.qr} />
       )}
       {manualSecret && (
-        <Snippet label="Setup key" value={manualSecret} copyLabel="Copy setup key" />
+        <Snippet label="设置密钥" value={manualSecret} copyLabel="Copy setup key" />
       )}
       <CodeForm
-        label="Verification code"
+        label="验证码"
         value={totp}
         onChange={(value) => {
           setTotp(value.replace(/\D/g, "").slice(0, 6));
@@ -156,7 +156,7 @@ export const WebAuthnVerify = ({ onVerified, api = liveEnrollment }: VerifyProps
         challenge={stepUpChallenge}
         onVerified={() => {
           setStepUpChallenge(null);
-          toast.success("Verified. Select Register passkey to continue.");
+          toast.success("已验证。选择“注册通行密钥”以继续。");
         }}
       />
     );
@@ -164,8 +164,8 @@ export const WebAuthnVerify = ({ onVerified, api = liveEnrollment }: VerifyProps
 
   return (
     <Stack gap={16}>
-      <Text muted>Register a passkey with Face ID, Touch ID, a security key or your device.</Text>
-      <Field label="Passkey name" optional>
+      <Text muted>使用 Face ID、Touch ID、安全密钥或您的设备注册通行密钥。</Text>
+      <Field label="通行密钥名称" optional>
         <Input size="lg" value={name} onChange={(event) => setName(event.target.value)} />
       </Field>
       <Button
@@ -176,7 +176,7 @@ export const WebAuthnVerify = ({ onVerified, api = liveEnrollment }: VerifyProps
         loading={isRegistering}
         onClick={handleRegister}
       >
-        Register passkey
+        注册通行密钥
       </Button>
     </Stack>
   );

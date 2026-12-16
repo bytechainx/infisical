@@ -46,23 +46,23 @@ export const AgentVaultVariablesPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Variables" />
+      <PageTitle title="变量" />
 
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={BracesIcon}
-        title="Variables"
+        title="变量"
         description={
           tab === AgentVaultVariableScope.Personal
-            ? "Your own values. Only you can read them."
-            : "Sign-ins and values shared by this project's services."
+            ? "您自己的值。仅您本人可读取。"
+            : "由此项目中的服务共享的登录信息和值。"
         }
       />
       {canReadGlobalVariables ? (
         <Tabs value={tab} onValueChange={updateTab}>
-          <TabsList variant="av" aria-label="Agent Vault variable lists">
-            <TabsTrigger value={AgentVaultVariableScope.Global}>Global Variables</TabsTrigger>
-            <TabsTrigger value={AgentVaultVariableScope.Personal}>Personal Variables</TabsTrigger>
+          <TabsList variant="av" aria-label="Agent Vault 变量列表">
+            <TabsTrigger value={AgentVaultVariableScope.Global}>全局变量</TabsTrigger>
+            <TabsTrigger value={AgentVaultVariableScope.Personal}>个人变量</TabsTrigger>
           </TabsList>
           <TabsContent value={AgentVaultVariableScope.Global}>
             <VariablesCard scope={AgentVaultVariableScope.Global} />

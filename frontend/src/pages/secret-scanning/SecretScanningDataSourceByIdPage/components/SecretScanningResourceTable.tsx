@@ -157,9 +157,9 @@ export const SecretScanningResourcesTable = ({ dataSource }: Props) => {
             <EmptyMedia variant="icon">
               <LockIcon />
             </EmptyMedia>
-            <EmptyTitle>Access restricted</EmptyTitle>
+            <EmptyTitle>访问受限</EmptyTitle>
             <EmptyDescription>
-              You don&apos;t have permission to view this data source&apos;s{" "}
+              您无权查看此数据源的{" "}
               {resourceDetails.pluralNoun}.
             </EmptyDescription>
           </EmptyHeader>
@@ -174,8 +174,8 @@ export const SecretScanningResourcesTable = ({ dataSource }: Props) => {
             <EmptyMedia variant="icon">
               <SearchIcon />
             </EmptyMedia>
-            <EmptyTitle>No {resourceDetails.pluralNoun} match your search</EmptyTitle>
-            <EmptyDescription>Try a different search term.</EmptyDescription>
+            <EmptyTitle>否 {resourceDetails.pluralNoun} 符合您的搜索条件</EmptyTitle>
+            <EmptyDescription>试试其他搜索词。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       );
@@ -187,9 +187,9 @@ export const SecretScanningResourcesTable = ({ dataSource }: Props) => {
           <EmptyMedia variant="icon">
             <FolderGitIcon />
           </EmptyMedia>
-          <EmptyTitle>No {resourceDetails.pluralNoun} yet</EmptyTitle>
+          <EmptyTitle>否 {resourceDetails.pluralNoun} 尚无</EmptyTitle>
           <EmptyDescription>
-            Add a {resourceDetails.singularNoun} to start scanning it for secrets.
+            添加 {resourceDetails.singularNoun} 以开始扫描其中的密钥。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -203,9 +203,8 @@ export const SecretScanningResourcesTable = ({ dataSource }: Props) => {
       <CardHeader>
         <CardTitle>{resourceDetails.pluralTitle}</CardTitle>
         <CardDescription>
-          {resourceDetails.pluralTitle} in this{" "}
-          {SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} data source. Select one to see its
-          findings.
+          {resourceDetails.pluralTitle} 在此{" "}
+          {SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} 数据源。选择一个以查看其发现结果。
         </CardDescription>
         {canAddResources && (
           <CardAction>
@@ -220,7 +219,7 @@ export const SecretScanningResourcesTable = ({ dataSource }: Props) => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${resourceDetails.pluralNoun}...`}
+              placeholder={`搜索 ${resourceDetails.pluralNoun}...`}
             />
           </InputGroup>
         </div>

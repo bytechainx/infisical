@@ -19,7 +19,7 @@ const dnsZoneItemSchema = z
     provider: z.nativeEnum(AcmeDnsProvider),
     appConnection: z
       .object({ id: z.string(), name: z.string() })
-      .refine(({ id }) => Boolean(id), { message: "DNS App Connection is required" }),
+      .refine(({ id }) => Boolean(id), { message: "必须选择 DNS 应用连接" }),
     hostedZoneId: z.string().trim().max(1024)
   })
   .superRefine(({ provider, hostedZoneId }, ctx) => {
@@ -62,7 +62,7 @@ const baseSchema = z.object({
 const acmeConfigurationSchema = z
   .object({
     dnsAppConnection: z.object({
-      id: z.string().min(1, "DNS Connection is required"),
+      id: z.string().min(1, "必须提供 DNS 连接"),
       name: z.string()
     }),
     dnsProviderConfig: z
@@ -80,17 +80,17 @@ const acmeConfigurationSchema = z
           });
         }
       }),
-    directoryUrl: z.string().trim().min(1, "Directory URL is required").url("Must be a valid URL"),
+    directoryUrl: z.string().trim().min(1, "目录 URL 为必填项").url("必须是有效的 URL"),
     accountEmail: z
       .string()
       .trim()
-      .min(1, "Account Email is required")
-      .email("Must be a valid email address"),
+      .min(1, "账户邮箱为必填项")
+      .email("必须是有效的邮箱地址"),
     eabKid: z.string().optional(),
     eabHmacKey: z.string().optional(),
     dnsResolver: z
       .string()
-      .ip({ message: "Must be a valid IP address" })
+      .ip({ message: "必须是有效的 IP 地址" })
       .or(z.literal(""))
       .optional()
   })
@@ -108,14 +108,14 @@ const acmeConfigurationSchema = z
 
 const azureAdCsConfigurationSchema = z.object({
   azureAdcsConnection: z.object({
-    id: z.string().min(1, "Azure ADCS Connection is required"),
+    id: z.string().min(1, "Azure ADCS 连接为必填项"),
     name: z.string()
   })
 });
 
 const adcsConfigurationSchema = z.object({
   adcsConnection: z.object({
-    id: z.string().min(1, "ADCS Connection is required"),
+    id: z.string().min(1, "ADCS 连接为必填项"),
     name: z.string()
   }),
   caName: z.string().trim().optional()
@@ -123,36 +123,36 @@ const adcsConfigurationSchema = z.object({
 
 const awsPcaConfigurationSchema = z.object({
   awsConnection: z.object({
-    id: z.string().min(1, "AWS Connection is required"),
+    id: z.string().min(1, "AWS 连接为必填项"),
     name: z.string()
   }),
-  certificateAuthorityArn: z.string().trim().min(1, "Certificate Authority ARN is required"),
-  region: z.string().min(1, "Region is required")
+  certificateAuthorityArn: z.string().trim().min(1, "证书颁发机构 ARN 为必填项"),
+  region: z.string().min(1, "区域为必填项")
 });
 
 const gcpCasConfigurationSchema = z.object({
   gcpConnection: z.object({
-    id: z.string().min(1, "GCP Connection is required"),
+    id: z.string().min(1, "必须提供 GCP 连接"),
     name: z.string()
   }),
   caPoolName: z
     .string()
     .trim()
-    .min(1, "CA Pool Name is required")
+    .min(1, "CA 池名称为必填项")
     .regex(
       GCP_CAS_CA_POOL_NAME_REGEX,
-      `Enter the full resource name: ${GCP_CAS_CA_POOL_NAME_FORMAT}`
+      `输入完整资源名称：${GCP_CAS_CA_POOL_NAME_FORMAT}`
     )
 });
 
 const digicertConfigurationSchema = z
   .object({
     digicertConnection: z.object({
-      id: z.string().min(1, "DigiCert Connection is required"),
+      id: z.string().min(1, "DigiCert 连接为必填项"),
       name: z.string()
     }),
-    organizationId: z.coerce.number().int().positive("Organization is required"),
-    productNameId: z.string().trim().min(1, "Product is required"),
+    organizationId: z.coerce.number().int().positive("组织为必填项"),
+    productNameId: z.string().trim().min(1, "产品为必填项"),
     purpose: z.nativeEnum(DigiCertCaPurpose).optional(),
     csRequiresContact: z.boolean().optional(),
     verifiedContact: z
@@ -170,11 +170,11 @@ const digicertConfigurationSchema = z
     if (cfg.purpose !== DigiCertCaPurpose.CodeSigning || !cfg.csRequiresContact) return;
     const c = cfg.verifiedContact;
     const requiredFields: { key: keyof NonNullable<typeof c>; label: string }[] = [
-      { key: "firstName", label: "First Name" },
-      { key: "lastName", label: "Last Name" },
-      { key: "email", label: "Email" },
-      { key: "jobTitle", label: "Job Title" },
-      { key: "telephone", label: "Telephone" }
+      { key: "firstName", label: "名" },
+      { key: "lastName", label: "姓" },
+      { key: "email", label: "邮箱" },
+      { key: "jobTitle", label: "职位" },
+      { key: "telephone", label: "电话" }
     ];
     requiredFields.forEach(({ key, label }) => {
       if (!c?.[key] || c[key]?.length === 0) {
@@ -200,28 +200,28 @@ const digicertConfigurationSchema = z
 
 const awsAcmPublicCaConfigurationSchema = z.object({
   awsConnection: z.object({
-    id: z.string().min(1, "AWS Connection is required"),
+    id: z.string().min(1, "AWS 连接为必填项"),
     name: z.string()
   }),
   dnsConnection: z.object({
-    id: z.string().min(1, "Route 53 Connection is required"),
+    id: z.string().min(1, "Route 53 连接为必填项"),
     name: z.string()
   }),
-  hostedZoneId: z.string().trim().min(1, "Hosted Zone ID is required"),
-  region: z.string().min(1, "Region is required")
+  hostedZoneId: z.string().trim().min(1, "Hosted Zone ID 为必填项"),
+  region: z.string().min(1, "区域为必填项")
 });
 
 const venafiTppConfigurationSchema = z.object({
   venafiTppConnection: z.object({
-    id: z.string().min(1, "Venafi TPP Connection is required"),
+    id: z.string().min(1, "需要 Venafi TPP 连接"),
     name: z.string()
   }),
-  policyDN: z.string().trim().min(1, "Policy DN is required")
+  policyDN: z.string().trim().min(1, "策略 DN 为必填项")
 });
 
 const godaddyConfigurationSchema = z.object({
   godaddyConnection: z.object({
-    id: z.string().min(1, "GoDaddy Connection is required"),
+    id: z.string().min(1, "必须提供 GoDaddy 连接"),
     name: z.string()
   }),
   productType: z.nativeEnum(GoDaddyProductType)
@@ -230,7 +230,7 @@ const godaddyConfigurationSchema = z.object({
 const zerosslConfigurationSchema = z
   .object({
     zerosslConnection: z.object({
-      id: z.string().min(1, "ZeroSSL Connection is required"),
+      id: z.string().min(1, "ZeroSSL 连接为必填项"),
       name: z.string()
     }),
     dnsZones: z.array(dnsZoneItemSchema).max(ZEROSSL_MAX_DNS_ZONES).optional()

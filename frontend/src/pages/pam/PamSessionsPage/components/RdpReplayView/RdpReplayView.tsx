@@ -195,7 +195,7 @@ export const RdpReplayView = ({ events, isStreaming = false, totalDurationMs }: 
   if (error) {
     return (
       <div className="flex flex-col gap-1 rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-xs text-danger">
-        <span>Playback halted: recording chunks are unavailable or corrupted.</span>
+        <span>播放已停止：录制分片不可用或已损坏。</span>
         <span className="text-danger/70">{error}</span>
       </div>
     );
@@ -206,7 +206,7 @@ export const RdpReplayView = ({ events, isStreaming = false, totalDurationMs }: 
       <button
         type="button"
         onClick={onPlayPause}
-        aria-label={isPlaying ? "Pause" : "Play"}
+        aria-label={isPlaying ? "暂停" : "播放"}
         className="group relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-border bg-black focus-visible:ring-2 focus-visible:ring-foreground/30 focus-visible:outline-none"
         style={{ aspectRatio: `${OUTER_ASPECT_W} / ${OUTER_ASPECT_H}` }}
       >
@@ -228,7 +228,7 @@ export const RdpReplayView = ({ events, isStreaming = false, totalDurationMs }: 
               height: `${(CANVAS_H / contentBounds.height) * 100}%`,
               display: "block"
             }}
-            aria-label="RDP session replay"
+            aria-label="RDP 会话回放"
           />
         </div>
         <AnimatePresence>
@@ -265,7 +265,7 @@ export const RdpReplayView = ({ events, isStreaming = false, totalDurationMs }: 
           variant="project"
           size="sm"
           onClick={onPlayPause}
-          aria-label={isPlaying ? "Pause" : "Play"}
+          aria-label={isPlaying ? "暂停" : "播放"}
         >
           {isPlaying ? <PauseIcon /> : <PlayIcon />}
         </IconButton>
@@ -283,7 +283,7 @@ export const RdpReplayView = ({ events, isStreaming = false, totalDurationMs }: 
           variant="ghost-muted"
           size="sm"
           onClick={onRestart}
-          aria-label="Restart from beginning"
+          aria-label="从头重新开始"
         >
           <RotateCcwIcon />
         </IconButton>

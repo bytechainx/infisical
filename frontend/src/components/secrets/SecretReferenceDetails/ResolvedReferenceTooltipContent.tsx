@@ -29,7 +29,7 @@ const ResolvedReferenceValue = ({ environment, secretPath, secretKey }: Props) =
   }
 
   if (data.secretValueHidden) return "You do not have permission to view this referenced secret.";
-  if (!data.secretValue) return <span className="text-muted">EMPTY</span>;
+  if (!data.secretValue) return <span className="text-muted">空</span>;
 
   return <p className="line-clamp-6 font-mono break-all whitespace-pre-wrap">{data.secretValue}</p>;
 };

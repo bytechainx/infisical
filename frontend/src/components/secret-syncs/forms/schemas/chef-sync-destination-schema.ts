@@ -7,8 +7,8 @@ export const ChefSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Chef),
     destinationConfig: z.object({
-      dataBagName: z.string().trim().min(1, "Data Bag required"),
-      dataBagItemName: z.string().trim().min(1, "Data Bag Item required"),
+      dataBagName: z.string().trim().min(1, "必须填写 Data Bag"),
+      dataBagItemName: z.string().trim().min(1, "必须填写 Data Bag Item"),
       shouldEncryptSecrets: z.boolean().optional()
     })
   })

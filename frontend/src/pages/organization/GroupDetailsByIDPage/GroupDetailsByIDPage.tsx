@@ -59,7 +59,7 @@ const Page = () => {
       organizationId: currentOrg?.id
     });
     createNotification({
-      text: `Successfully deleted the ${name} group`,
+      text: `已成功删除 ${name} 用户组`,
       type: "success"
     });
     navigate({
@@ -95,17 +95,17 @@ const Page = () => {
             className="mb-4 flex w-fit items-center gap-x-1 text-sm text-muted transition duration-100 hover:text-muted/80"
           >
             <ChevronLeftIcon size={16} />
-            {isSubOrganization ? "Sub-" : ""}Organization Groups
+            {isSubOrganization ? "子" : ""}组织用户组
           </Link>
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            description={`Configure and manage ${isSubOrganization ? "sub-" : ""}organization group`}
+            description={`配置并管理${isSubOrganization ? "sub-" : ""}组织用户组`}
             title={data.group.name}
           >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  Options
+                  选项
                   <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
@@ -114,12 +114,12 @@ const Page = () => {
                   onClick={async () => {
                     if (!(await copyToClipboardOrNotify(groupId))) return;
                     createNotification({
-                      text: "Group ID copied to clipboard",
+                      text: "用户组 ID 已复制到剪贴板",
                       type: "info"
                     });
                   }}
                 >
-                  Copy Group ID
+                  复制组 ID
                 </DropdownMenuItem>
                 {canEditGroup && (
                   <OrgPermissionCan
@@ -138,7 +138,7 @@ const Page = () => {
                           });
                         }}
                       >
-                        Edit Group
+                        编辑用户组
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -159,7 +159,7 @@ const Page = () => {
                         });
                       }}
                     >
-                      {isLinkedGroup ? "Unlink Group" : "Delete Group"}
+                      {isLinkedGroup ? "取消关联用户组" : "删除用户组"}
                     </DropdownMenuItem>
                   )}
                 </OrgPermissionCan>
@@ -192,14 +192,10 @@ const Page = () => {
         isOpen={popUp.deleteGroup.isOpen}
         title={
           (popUp?.deleteGroup?.data as { isLinkedGroup?: boolean })?.isLinkedGroup
-            ? `Are you sure you want to unlink the group "${
-                (popUp?.deleteGroup?.data as { name: string })?.name || ""
-              }" from this sub-organization?`
-            : `Are you sure you want to delete the group named ${
-                (popUp?.deleteGroup?.data as { name: string })?.name || ""
-              }?`
+            ? `确定要取消用户组“${(popUp?.deleteGroup?.data as { name: string })?.name || ""}”与此子组织的关联吗？`
+            : `确定要删除名为 ${(popUp?.deleteGroup?.data as { name: string })?.name || ""} 的用户组吗？`
         }
-        description="This action is irreversible."
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteGroup", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>

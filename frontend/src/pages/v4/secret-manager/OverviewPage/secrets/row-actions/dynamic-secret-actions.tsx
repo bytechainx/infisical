@@ -151,7 +151,7 @@ export function DynamicSecretActions({
         ttl: fixedTtl ?? request.ttl,
         config: request.config
       });
-      onToast("ok", { title: "Successfully leased dynamic secret" });
+      onToast("ok", { title: "已成功租用动态密钥" });
       return {
         expireAt: result.lease.expireAt,
         data: (result.data ?? {}) as Record<string, unknown>
@@ -184,7 +184,7 @@ export function DynamicSecretActions({
           renewLease
             .mutateAsync({ ...rest, dynamicSecretName: name, leaseId, ttl })
             .then(
-              () => onToast("ok", { title: "Successfully renewed lease" }),
+              () => onToast("ok", { title: "成功续订租约" }),
               failed("Failed to renew lease")
             );
         }}
@@ -195,7 +195,7 @@ export function DynamicSecretActions({
           revokeLease
             .mutateAsync({ ...rest, dynamicSecretName: name, leaseId, isForced })
             .then(
-              () => onToast("ok", { title: isForced ? "Lease deleted" : "Lease revoked" }),
+              () => onToast("ok", { title: isForced ? "租约已删除" : "租约已吊销" }),
               failed(isForced ? "Failed to delete lease" : "Failed to revoke lease")
             );
         }}
@@ -215,8 +215,8 @@ export function DynamicSecretActions({
           );
           if (duplicate) {
             onToast("bad", {
-              title: "Dynamic secret was not updated",
-              description: `A dynamic secret named ${updated.name} already exists in ${environmentLabel(updated.environment)} at ${updated.path}.`
+              title: "未能更新动态密钥",
+              description: `${environmentLabel(updated.environment)} 的 ${updated.path} 中已存在名为 ${updated.name} 的动态密钥。`
             });
             return false;
           }
@@ -232,21 +232,21 @@ export function DynamicSecretActions({
         open={kind === "delete" || kind === "force-delete"}
         onOpenChange={(next) => !next && onClose()}
       >
-        <AlertDialogContent tone="danger" confirmText={deleted?.isForced ? "confirm" : "delete"}>
+        <AlertDialogContent tone="danger" confirmText={deleted?.isForced ? "确认" : "删除"}>
           <AlertDialogHeader>
             <AlertDialogTitle>
               {deleted?.isForced
-                ? `Force delete ${deleted.entry.name}?`
-                : `Delete ${deleted?.entry.name ?? "dynamic secret"}?`}
+                ? `强制删除 ${deleted.entry.name}？`
+                : `删除 ${deleted?.entry.name ?? "dynamic secret"}？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {deleted?.isForced
-                ? "Removes it and its leases from Infisical without revoking them in the provider. This cannot be undone."
-                : "Deletes the configuration and revokes its active leases. This cannot be undone."}
+                ? "从 Infisical 中移除该项目及其租约，但不会在提供商处将其吊销。此操作无法撤销。"
+                : "将删除该配置并吊销其有效租约。此操作无法撤销。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Gate reason={deleteBlock}>
               <AlertDialogAction
                 variant="destructive"
@@ -256,12 +256,12 @@ export function DynamicSecretActions({
                   deleteDynamicSecret
                     .mutateAsync({ ...target(deleted.entry), isForced: deleted.isForced })
                     .then(
-                      () => onToast("ok", { title: "Dynamic secret deleted" }),
+                      () => onToast("ok", { title: "动态密钥已删除" }),
                       failed("Failed to delete dynamic secret")
                     );
                 }}
               >
-                {deleted?.isForced ? "Force delete" : "Delete"}
+                {deleted?.isForced ? "强制删除" : "删除"}
               </AlertDialogAction>
             </Gate>
           </AlertDialogFooter>

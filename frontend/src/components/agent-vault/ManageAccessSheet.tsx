@@ -68,9 +68,9 @@ const NO_ACCESS_SECTION = "no-access";
 const ALL_TYPES = "all";
 
 const TYPE_OPTIONS = [
-  { value: AgentVaultMemberType.User, label: "Users" },
-  { value: AgentVaultMemberType.Group, label: "Groups" },
-  { value: AgentVaultMemberType.MachineIdentity, label: "Machine Identities" }
+  { value: AgentVaultMemberType.User, label: "用户" },
+  { value: AgentVaultMemberType.Group, label: "组" },
+  { value: AgentVaultMemberType.MachineIdentity, label: "机器身份" }
 ].map((option) => ({ ...option, icon: MEMBER_KIND[option.value].icon }));
 
 const MemberTypeFilter = ({
@@ -84,15 +84,15 @@ const MemberTypeFilter = ({
     <Tooltip>
       <TooltipTrigger asChild>
         <DropdownMenuTrigger asChild>
-          <IconButton aria-label="Filter members" size="md" variant={value ? "av" : "outline"}>
+          <IconButton aria-label="筛选成员" size="md" variant={value ? "av" : "outline"}>
             <FilterIcon />
           </IconButton>
         </DropdownMenuTrigger>
       </TooltipTrigger>
-      <TooltipContent>Filter members</TooltipContent>
+      <TooltipContent>筛选成员</TooltipContent>
     </Tooltip>
     <DropdownMenuContent align="end" className="w-60">
-      <DropdownMenuLabel>Type</DropdownMenuLabel>
+      <DropdownMenuLabel>类型</DropdownMenuLabel>
       <DropdownMenuRadioGroup
         value={value ?? ALL_TYPES}
         onValueChange={(next) =>
@@ -101,7 +101,7 @@ const MemberTypeFilter = ({
       >
         <DropdownMenuRadioItem value={ALL_TYPES}>
           <UsersIcon />
-          All Types
+          所有类型
         </DropdownMenuRadioItem>
         {TYPE_OPTIONS.map((option) => (
           <DropdownMenuRadioItem key={option.value} value={option.value}>
@@ -198,16 +198,16 @@ const ManageAccessContent = ({
 
   const emptyState = typeLabel
     ? {
-        title: "No matching access",
+        title: "无匹配的访问权限",
         description: canGrantSomeone
-          ? `No ${typeLabel} have access to this bundle. Clear the filter, or grant access from the No Access section.`
-          : `No ${typeLabel} have access to this bundle. Clear the filter to see everyone with access.`
+          ? `没有 ${typeLabel} 拥有此包的访问权限。请清除筛选条件，或从“无访问权限”部分授予权限。`
+          : `没有 ${typeLabel} 拥有此包的访问权限。清除筛选条件以查看所有拥有访问权限的对象。`
       }
     : {
-        title: "No one has access yet",
+        title: "尚无人拥有访问权限",
         description: canGrantSomeone
-          ? "Grant access from the No Access section to let members create sessions with this bundle."
-          : "Add members to this project first, then grant them this bundle."
+          ? "从“无访问权限”部分授予访问权限，以允许成员使用此捆绑包创建会话。"
+          : "请先向此项目添加成员，然后再为其授予此访问包。"
       };
 
   const noCandidatesText = (() => {
@@ -248,7 +248,7 @@ const ManageAccessContent = ({
         ...actorIdsPayload([memberToRemove])
       });
       createNotification({
-        text: `Revoked "${memberToRemoveName}" from ${accessBundle.name}`,
+        text: `已从 ${accessBundle.name} 吊销“${memberToRemoveName}”`,
         type: "success"
       });
       setMemberToRemove(null);
@@ -269,7 +269,7 @@ const ManageAccessContent = ({
     if (isAvailableError) {
       return (
         <p className="py-2.5 text-xs text-danger">
-          Could not load the members without access. Close this panel and open it again to retry.
+          无法加载无访问权限的成员。请关闭此面板并重新打开以重试。
         </p>
       );
     }
@@ -291,8 +291,7 @@ const ManageAccessContent = ({
         </section>
         {candidateCount > candidates.length && !isAvailablePlaceholder && (
           <p className="py-2.5 text-xs text-muted">
-            Showing the first {AVAILABLE_PREVIEW_LIMIT} of {candidateCount}. Search to find someone
-            else.
+            显示前 {AVAILABLE_PREVIEW_LIMIT} 共 {candidateCount}。搜索以查找其他人。
           </p>
         )}
       </>
@@ -303,11 +302,11 @@ const ManageAccessContent = ({
     <>
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
-          Manage Access
+          管理访问权限
           <DocumentationLinkBadge href={AgentVaultDocsUrls.accessBundles} />
         </SheetTitle>
         <SheetDescription>
-          Manage who can create sessions with{" "}
+          管理谁可以与之创建会话：{" "}
           <span className="font-medium break-words text-foreground">{accessBundle.name}</span>.
         </SheetDescription>
       </SheetHeader>
@@ -325,12 +324,12 @@ const ManageAccessContent = ({
                 setPage(1);
                 if (e.target.value.trim()) setNoAccessSection(NO_ACCESS_SECTION);
               }}
-              placeholder="Search users, groups, and machine identities..."
+              placeholder="搜索用户、用户组和机器身份..."
             />
             {search && (
               <InputGroupAddon align="inline-end">
                 <InputGroupButton
-                  aria-label="Clear search"
+                  aria-label="清除搜索"
                   onClick={() => {
                     setSearch("");
                     setPage(1);
@@ -346,7 +345,7 @@ const ManageAccessContent = ({
 
         {isMembersError && (
           <p className="text-sm text-danger">
-            Could not load the members with access. Close this panel and open it again to retry.
+            无法加载拥有访问权限的成员。请关闭此面板并重新打开以重试。
           </p>
         )}
 
@@ -371,7 +370,7 @@ const ManageAccessContent = ({
         )}
 
         {!isMembersLoading && isSearchMiss && (
-          <p className="text-sm text-muted">No {typeLabel ?? "members"} match your search.</p>
+          <p className="text-sm text-muted">否 {typeLabel ?? "成员"} 符合您的搜索条件。</p>
         )}
 
         {!isMembersLoading && Boolean(members.length) && (
@@ -395,7 +394,7 @@ const ManageAccessContent = ({
             onChangePage={setPage}
             onChangePerPage={() => {}}
             perPageList={[PER_PAGE]}
-            startAdornment={<span className="text-xs text-muted">Members with access</span>}
+            startAdornment={<span className="text-xs text-muted">有访问权限的成员</span>}
           />
         )}
 
@@ -409,7 +408,7 @@ const ManageAccessContent = ({
           >
             <AccordionItem value={NO_ACCESS_SECTION}>
               <AccordionTrigger>
-                <span className="shrink-0">No Access</span>
+                <span className="shrink-0">无访问权限</span>
                 <span className="flex-1">
                   <Separator />
                 </span>
@@ -421,7 +420,7 @@ const ManageAccessContent = ({
       </div>
 
       <SheetFooter className="border-t">
-        <span className="text-xs text-muted">Changes save automatically</span>
+        <span className="text-xs text-muted">更改会自动保存</span>
       </SheetFooter>
 
       <AlertDialog
@@ -432,14 +431,13 @@ const ManageAccessContent = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revoke Access for &quot;{memberToRemoveName}&quot;</AlertDialogTitle>
+            <AlertDialogTitle>吊销访问权限："{memberToRemoveName}&quot;</AlertDialogTitle>
             <AlertDialogDescription>
-              They lose this access bundle. Any active session they hold stops reaching its hosts at
-              the next proxy poll.
+              他们将失去此访问包。他们持有的任何活动会话将在下一次代理轮询时停止访问其主机。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={revokeMembers.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={revokeMembers.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={revokeMembers.isPending}
@@ -448,7 +446,7 @@ const ManageAccessContent = ({
                 await handleRemove();
               }}
             >
-              Revoke Access
+              撤销访问
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

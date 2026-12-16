@@ -31,7 +31,7 @@ import { slugSchema } from "@app/lib/schemas";
 
 const schema = z
   .object({
-    name: z.string().min(1, "Name required"),
+    name: z.string().min(1, "名称为必填项"),
     description: z.string(),
     slug: slugSchema({ min: 1 })
   })
@@ -108,7 +108,7 @@ export const EditProjectRoleDialog = ({ isOpen, role, onOpenChange }: Props) => 
       }
     });
     createNotification({
-      text: `${currentProject.type === ProjectType.CertificateManager ? "Role" : "Project role"} "${name}" updated`,
+      text: `已更新 ${currentProject.type === ProjectType.CertificateManager ? "Role" : "Project role"}“${name}”`,
       type: "success"
     });
   };
@@ -135,8 +135,8 @@ export const EditProjectRoleDialog = ({ isOpen, role, onOpenChange }: Props) => 
             className="flex min-h-0 flex-1 flex-col"
           >
             <SheetHeader>
-              <SheetTitle>Edit Role</SheetTitle>
-              <SheetDescription>Update the role name, slug, and description.</SheetDescription>
+              <SheetTitle>编辑角色</SheetTitle>
+              <SheetDescription>更新角色名称、Slug 和描述。</SheetDescription>
             </SheetHeader>
             <div className="flex min-h-0 thin-scrollbar flex-1 flex-col overflow-y-auto p-4">
               <FieldGroup>
@@ -145,11 +145,11 @@ export const EditProjectRoleDialog = ({ isOpen, role, onOpenChange }: Props) => 
                   name="name"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="edit-project-role-name">Name</FieldLabel>
+                      <FieldLabel htmlFor="edit-project-role-name">名称</FieldLabel>
                       <Input
                         {...field}
                         id="edit-project-role-name"
-                        placeholder="Billing Team"
+                        placeholder="账单团队"
                         autoComplete="off"
                         data-1p-ignore
                         isError={Boolean(error)}
@@ -164,11 +164,11 @@ export const EditProjectRoleDialog = ({ isOpen, role, onOpenChange }: Props) => 
                   name="slug"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="edit-project-role-slug">Slug</FieldLabel>
+                      <FieldLabel htmlFor="edit-project-role-slug">标识</FieldLabel>
                       <Input
                         {...field}
                         id="edit-project-role-slug"
-                        placeholder="billing"
+                        placeholder="账单"
                         autoComplete="off"
                         data-1p-ignore
                         isError={Boolean(error)}
@@ -182,11 +182,11 @@ export const EditProjectRoleDialog = ({ isOpen, role, onOpenChange }: Props) => 
                   name="description"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="edit-project-role-description">Description</FieldLabel>
+                      <FieldLabel htmlFor="edit-project-role-description">描述</FieldLabel>
                       <Input
                         {...field}
                         id="edit-project-role-description"
-                        placeholder="Manage billing settings"
+                        placeholder="管理账单设置"
                         autoComplete="off"
                         data-1p-ignore
                         isError={Boolean(error)}
@@ -200,11 +200,11 @@ export const EditProjectRoleDialog = ({ isOpen, role, onOpenChange }: Props) => 
             <SheetFooter className="justify-end border-t">
               <SheetClose asChild>
                 <Button variant="ghost" isDisabled={isSubmitting}>
-                  Cancel
+                  取消
                 </Button>
               </SheetClose>
               <Button type="submit" variant={scopeVariant} isPending={isSubmitting}>
-                Save Changes
+                保存更改
               </Button>
             </SheetFooter>
           </form>

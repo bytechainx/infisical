@@ -37,8 +37,8 @@ type Props = {
 // value is required here, unlike the dashboard: this secret exists to be brokered as a credential,
 // so an empty one would only fail later as a 401 from the upstream service
 const schema = z.object({
-  key: z.string().trim().min(1, { message: "Secret key is required" }),
-  value: z.string().min(1, { message: "Secret value is required" })
+  key: z.string().trim().min(1, { message: "密钥为必填项" }),
+  value: z.string().min(1, { message: "密钥值为必填项" })
 });
 
 type TFormSchema = z.infer<typeof schema>;
@@ -94,10 +94,10 @@ export const CreateSecretModal = ({
     if ("approval" in res) {
       createNotification({
         type: "info",
-        text: "Change request submitted for review. You can use this secret once it is approved."
+        text: "变更请求已提交审核。审批通过后即可使用此密钥。"
       });
     } else {
-      createNotification({ text: "Successfully created secret", type: "success" });
+      createNotification({ text: "成功创建密钥", type: "success" });
       onComplete(key);
     }
 
@@ -122,9 +122,9 @@ export const CreateSecretModal = ({
         }}
       >
         <DialogHeader>
-          <DialogTitle>Create Secret</DialogTitle>
+          <DialogTitle>创建密钥</DialogTitle>
           <DialogDescription>
-            The secret will be created at the current secret path.
+            密钥将在当前密钥路径下创建。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
@@ -133,7 +133,7 @@ export const CreateSecretModal = ({
             name="key"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="key">Key</FieldLabel>
+                <FieldLabel htmlFor="key">密钥</FieldLabel>
                 <Input
                   id="key"
                   autoComplete="off"
@@ -151,7 +151,7 @@ export const CreateSecretModal = ({
             name="value"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="value">Value</FieldLabel>
+                <FieldLabel htmlFor="value">值</FieldLabel>
                 <SecretInput id="value" {...field} />
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -160,7 +160,7 @@ export const CreateSecretModal = ({
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -169,7 +169,7 @@ export const CreateSecretModal = ({
               isPending={isPending || isSubmitting}
               isDisabled={isPending || isSubmitting}
             >
-              Create and Use
+              创建和使用
             </Button>
           </DialogFooter>
         </form>

@@ -83,7 +83,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
     if (!(await copyToClipboardOrNotify(pkiSync.id))) return;
     setIsIdCopied.on();
     createNotification({
-      text: "PKI Sync ID copied to clipboard",
+      text: "PKI 同步 ID 已复制到剪贴板",
       type: "info"
     });
 
@@ -97,7 +97,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
       projectId
     });
     createNotification({
-      text: "PKI sync job queued successfully",
+      text: "PKI 同步任务已成功加入队列",
       type: "success"
     });
   }, [triggerSyncMutation, id, destination, projectId]);
@@ -111,9 +111,9 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
       });
       const passed = result.status === PkiSyncStatus.Succeeded;
       createNotification({
-        title: passed ? "Health check passed" : "Health check failed",
+        title: passed ? "健康检查通过" : "健康检查失败",
         text:
-          result.output || result.failureDetail || result.message || "The host reported no output.",
+          result.output || result.failureDetail || result.message || "主机未返回输出。",
         type: passed ? "success" : "error"
       });
     } catch (error) {
@@ -129,7 +129,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
       isAutoSyncEnabled: !pkiSync.isAutoSyncEnabled
     });
     createNotification({
-      text: `Auto-sync ${pkiSync.isAutoSyncEnabled ? "disabled" : "enabled"} successfully`,
+      text: `自动同步 ${pkiSync.isAutoSyncEnabled ? "disabled" : "enabled"} 成功`,
       type: "success"
     });
   }, [updatePkiSyncMutation, id, projectId, destination, pkiSync.isAutoSyncEnabled]);
@@ -138,19 +138,19 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <IconButton variant="ghost" size="xs" aria-label="Sync options">
+          <IconButton variant="ghost" size="xs" aria-label="同步选项">
             <EllipsisIcon />
           </IconButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onClick={onEdit} isDisabled={!canEditSync}>
             <PencilIcon />
-            Edit Sync
+            编辑同步
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleTriggerSync} isDisabled={!canTriggerSync}>
             <RefreshCwIcon />
-            Trigger Sync
+            触发同步
           </DropdownMenuItem>
           {syncOption?.canRunHealthCheckCommand && hasHealthCheckCommand && (
             <DropdownMenuItem
@@ -158,7 +158,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
               isDisabled={!canTriggerSync || runHealthCheckMutation.isPending}
             >
               <StethoscopeIcon />
-              Run Health Check
+              运行健康检查
             </DropdownMenuItem>
           )}
           <DropdownMenuItem
@@ -168,7 +168,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
             }}
           >
             {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-            Copy Sync ID
+            复制同步 ID
           </DropdownMenuItem>
           {syncOption?.canImportCertificates && (
             <DropdownMenuItem
@@ -179,12 +179,12 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div className="flex h-full w-full items-center justify-between gap-1">
-                    <span>Import Certificates</span>
+                    <span>导入证书</span>
                     <InfoIcon className="size-3.5 text-muted" />
                   </div>
                 </TooltipTrigger>
                 <TooltipContent side="right" sideOffset={14}>
-                  Import certificates from this {destinationName} destination into Infisical.
+                  从此来源导入证书： {destinationName} 目标位置导入 Infisical。
                 </TooltipContent>
               </Tooltip>
             </DropdownMenuItem>
@@ -197,12 +197,12 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="flex h-full w-full items-center justify-between gap-1">
-                  <span>Remove Certificates</span>
+                  <span>移除证书</span>
                   <InfoIcon className="ml-0.5 size-3.5 text-muted" />
                 </div>
               </TooltipTrigger>
               <TooltipContent side="right" sideOffset={14}>
-                Remove certificates synced by Infisical from this {destinationName} destination.
+                从此目标移除由 Infisical 同步的证书 {destinationName} 目标位置。
               </TooltipContent>
             </Tooltip>
           </DropdownMenuItem>
@@ -211,7 +211,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
             onClick={handleToggleAutoSync}
           >
             {pkiSync.isAutoSyncEnabled ? <ToggleLeftIcon /> : <ToggleRightIcon />}
-            {pkiSync.isAutoSyncEnabled ? "Disable" : "Enable"} Auto-Sync
+            {pkiSync.isAutoSyncEnabled ? "禁用" : "启用"} 自动同步
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
@@ -220,7 +220,7 @@ export const PkiSyncActionTriggers = ({ pkiSync, onEdit, onDelete }: Props) => {
             variant="danger"
           >
             <Trash2Icon />
-            Delete Sync
+            删除同步
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

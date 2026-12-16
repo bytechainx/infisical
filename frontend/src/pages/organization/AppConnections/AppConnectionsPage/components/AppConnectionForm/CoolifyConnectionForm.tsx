@@ -79,10 +79,9 @@ export const CoolifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
 
             return (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <FieldDescription>
-                  Route requests through a Gateway when your Coolify instance is not reachable from
-                  the internet.
+                  当您的 Coolify 实例无法从互联网访问时，通过网关路由请求。
                 </FieldDescription>
                 {isAllowed ? (
                   picker
@@ -92,8 +91,7 @@ export const CoolifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
                       <span className="block w-full cursor-not-allowed">{picker}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -107,21 +105,20 @@ export const CoolifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Coolify].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Coolify].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)} id="method">
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(CoolifyConnectionMethod).map((method) => {
@@ -144,14 +141,13 @@ export const CoolifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL
+                实例地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Keep https://app.coolify.io for Coolify Cloud. For a self-hosted instance, enter
-                    the URL of its dashboard.
+                    对于 Coolify Cloud，请保留 https://app.coolify.io。对于自托管实例，请输入其控制台的 URL。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -171,7 +167,7 @@ export const CoolifyConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-token">Coolify API Token</FieldLabel>
+              <FieldLabel htmlFor="api-token">Coolify API 令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-token-error" : undefined}
                 isError={Boolean(error)}

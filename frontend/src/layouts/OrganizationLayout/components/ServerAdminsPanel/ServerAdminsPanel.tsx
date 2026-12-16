@@ -51,7 +51,7 @@ export const ServerAdminsPanel = () => {
         <InputGroupInput
           value={searchUserFilter}
           onChange={(e) => setSearchUserFilter(e.target.value)}
-          placeholder="Search server admins..."
+          placeholder="搜索服务器管理员..."
         />
       </InputGroup>
       <div className="min-h-0 thin-scrollbar flex-1 overflow-y-auto">
@@ -67,12 +67,12 @@ export const ServerAdminsPanel = () => {
           <Empty className="border">
             <EmptyHeader>
               <EmptyTitle>
-                {serverAdmins.length ? "No server admins match your search" : "No server admins"}
+                {serverAdmins.length ? "没有符合您搜索条件的服务器管理员" : "暂无服务器管理员"}
               </EmptyTitle>
               <EmptyDescription>
                 {serverAdmins.length
-                  ? "Try a different name or email."
-                  : "Promote a user to server admin in the Admin Console to see them listed here."}
+                  ? "请尝试其他名称或电子邮箱。"
+                  : "在管理控制台中将用户提升为服务器管理员后，即可在此列表中看到该用户。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -81,8 +81,8 @@ export const ServerAdminsPanel = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-1/2">Name</TableHead>
-                <TableHead className="w-1/2">Email</TableHead>
+                <TableHead className="w-1/2">名称</TableHead>
+                <TableHead className="w-1/2">邮箱</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

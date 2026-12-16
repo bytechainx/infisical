@@ -92,14 +92,14 @@ export const TravisCIConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Travis CI Integration" />
+      <PageTitle title="配置 Travis CI 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Travis CI Integration</CardTitle>
+          <CardTitle>Travis CI 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="TravisCIConfigurePage-field-1">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="TravisCIConfigurePage-field-1">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -124,17 +124,17 @@ export const TravisCIConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="TravisCIConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="TravisCIConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="TravisCIConfigurePage-field-2"
               aria-describedby="TravisCIConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="TravisCIConfigurePage-field-3">Travis CI Project</FieldLabel>
+            <FieldLabel htmlFor="TravisCIConfigurePage-field-3">Travis CI 项目</FieldLabel>
             <Select
               value={targetApp}
               onValueChange={(val) => setTargetApp(val)}
@@ -159,7 +159,7 @@ export const TravisCIConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -173,14 +173,14 @@ export const TravisCIConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Travis CI Integration" />
+      <PageTitle title="配置 Travis CI 集成" />
       <div />
     </>
   );

@@ -117,7 +117,7 @@ const FilterSelect = ({
             options={options}
             value={value}
             invalid={Boolean(error)}
-            placeholder={`Select ${noun}s`}
+            placeholder={`选择 ${noun}`}
             onChange={(ids) => {
               const selected = new Set(ids);
               onChange(options.filter((option) => selected.has(option.value)));
@@ -126,7 +126,7 @@ const FilterSelect = ({
         </Field>
       </div>
       <Button type="button" variant="ghost" size="icon-sm" icon="trash" iconOnly onClick={onRemove}>
-        {`Remove ${label.toLowerCase()} filter`}
+        {`移除 ${label.toLowerCase()} 筛选条件`}
       </Button>
     </Inline>
   );
@@ -142,15 +142,15 @@ type TCertificateFilters = Pick<
 const previewColumns: DataTableColumn<TCertificate>[] = [
   {
     id: "name",
-    header: "Certificate",
+    header: "证书",
     primary: true,
     grow: true,
     render: (cert) => certificateName(cert)
   },
-  { id: "source", header: "Source", render: (cert) => getCertSourceLabel(cert.source ?? null) },
+  { id: "source", header: "来源", render: (cert) => getCertSourceLabel(cert.source ?? null) },
   {
     id: "expires",
-    header: "Expires",
+    header: "到期",
     render: (cert) => (
       <Inline gap={8} align="center" wrap={false}>
         <span>{shortDate(cert.notAfter)}</span>
@@ -201,21 +201,21 @@ const MatchedCertificatesPreview = ({
   const showRows = !preview.error && !hasUnfinishedFilter;
   let empty = isFiltered
     ? {
-        title: "No certificates match",
-        description: "No active certificate matches these filters yet."
+        title: "没有匹配的证书",
+        description: "暂无有效证书匹配这些筛选条件。"
       }
-    : { title: "No active certificates", description: "There are no active certificates yet." };
+    : { title: "暂无有效证书", description: "暂无有效证书。" };
   if (hasUnfinishedFilter)
     empty = {
-      title: "Finish the filter",
-      description: "Select at least one value in each filter, or remove it."
+      title: "完成筛选",
+      description: "请在每个筛选条件中至少选择一个值，或将其移除。"
     };
 
   return (
     <Stack gap={12}>
       <Stack gap={4}>
         <Heading level={4} size="subsection">
-          Matched certificates
+          匹配的证书
         </Heading>
         <SmallText muted>{summary}</SmallText>
       </Stack>
@@ -223,13 +223,13 @@ const MatchedCertificatesPreview = ({
         <EmptyState
           size="sm"
           icon="alert"
-          title="Certificates couldn't be loaded"
-          description="Reload the page to try again."
+          title="无法加载证书"
+          description="请重新加载页面并重试。"
         />
       ) : (
         <DataTable
           ghost={false}
-          label="Matched certificates"
+          label="匹配的证书"
           rows={showRows ? (preview.data?.certificates ?? []) : []}
           columns={previewColumns}
           getRowId={(cert) => cert.id}
@@ -306,8 +306,8 @@ export const FiltersStep = ({
           <EmptyState
             size="sm"
             icon="search"
-            title="No filters"
-            description={`${getNoFiltersDescription(eventType)} Add a filter to narrow it.`}
+            title="无筛选条件"
+            description={`${getNoFiltersDescription(eventType)} 添加筛选条件以缩小范围。`}
           />
         )}
         {addableKinds.length > 0 && (
@@ -315,7 +315,7 @@ export const FiltersStep = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="outline" size="sm" icon="plus" layout="trigger">
-                  Add filter
+                  添加筛选条件
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">

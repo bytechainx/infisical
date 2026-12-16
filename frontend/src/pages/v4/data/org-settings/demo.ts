@@ -92,7 +92,7 @@ const externalKms = createFixtureStore<StoredKms[]>([
   {
     id: "3f6c1d2e-8a4b-4c7d-9e1f-2a5b7c9d0e13",
     name: "production-aws-kms",
-    description: "Encrypts organization data in us-east-1",
+    description: "在 us-east-1 中加密组织数据",
     isDisabled: false,
     createdAt: at(120),
     updatedAt: at(12),

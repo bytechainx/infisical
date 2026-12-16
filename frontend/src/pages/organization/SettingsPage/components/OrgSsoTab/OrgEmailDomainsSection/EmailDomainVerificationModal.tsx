@@ -44,10 +44,10 @@ export const EmailDomainVerificationModal = ({
   const handleCopy = async (text: string, event: MouseEvent<HTMLButtonElement>) => {
     try {
       await copyToClipboard(text, event.currentTarget);
-      createNotification({ text: "Copied to clipboard", type: "info" });
+      createNotification({ text: "已复制到剪贴板", type: "info" });
     } catch {
       createNotification({
-        text: "Couldn't access the clipboard. Select the text and copy it manually.",
+        text: "无法访问剪贴板。请选中文本并手动复制。",
         type: "error"
       });
     }
@@ -58,7 +58,7 @@ export const EmailDomainVerificationModal = ({
     try {
       await verifyDomain({ emailDomainId: domainData.id });
       createNotification({
-        text: "Domain verified successfully!",
+        text: "域名验证成功！",
         type: "success"
       });
       handlePopUpClose("verifyDomain");
@@ -66,7 +66,7 @@ export const EmailDomainVerificationModal = ({
       createNotification({
         text:
           (error as Error)?.message ||
-          "Failed to verify domain. Please check your DNS records and try again.",
+          "验证域名失败。请检查您的 DNS 记录并重试。",
         type: "error"
       });
     }
@@ -81,25 +81,25 @@ export const EmailDomainVerificationModal = ({
     >
       <DialogContent className="max-w-lg" onOpenAutoFocus={(e) => e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Verify Email Domain</DialogTitle>
+          <DialogTitle>验证邮箱域名</DialogTitle>
           <DialogDescription>
-            Add the following DNS TXT record to verify ownership of {domainData?.domain ?? ""}.
+            添加以下 DNS TXT 记录以验证所有权： {domainData?.domain ?? ""}.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <DetailGroup className="rounded-md border border-border bg-card p-4">
             <Detail>
-              <DetailLabel>Record Type</DetailLabel>
+              <DetailLabel>记录类型</DetailLabel>
               <DetailValue>{record?.type}</DetailValue>
             </Detail>
             <Detail>
               <DetailLabel className="flex items-center justify-between">
-                Record Name
+                记录名称
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      aria-label="copy record name"
+                      aria-label="复制记录名称"
                       variant="ghost-muted"
                       size="xs"
                       onClick={(e) => handleCopy(record?.name ?? "", e)}
@@ -107,18 +107,18 @@ export const EmailDomainVerificationModal = ({
                       <Copy />
                     </IconButton>
                   </TooltipTrigger>
-                  <TooltipContent>Copy</TooltipContent>
+                  <TooltipContent>复制</TooltipContent>
                 </Tooltip>
               </DetailLabel>
               <DetailValue>{record?.name}</DetailValue>
             </Detail>
             <Detail>
               <DetailLabel className="flex items-center justify-between">
-                Record Value
+                记录值
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      aria-label="copy record value"
+                      aria-label="复制记录值"
                       variant="ghost-muted"
                       size="xs"
                       onClick={(e) => handleCopy(record?.value ?? "", e)}
@@ -126,7 +126,7 @@ export const EmailDomainVerificationModal = ({
                       <Copy />
                     </IconButton>
                   </TooltipTrigger>
-                  <TooltipContent>Copy</TooltipContent>
+                  <TooltipContent>复制</TooltipContent>
                 </Tooltip>
               </DetailLabel>
               <DetailValue>{record?.value}</DetailValue>
@@ -134,20 +134,19 @@ export const EmailDomainVerificationModal = ({
           </DetailGroup>
           <Alert variant="warning">
             <Info />
-            <AlertTitle>DNS changes can take up to 48 hours to propagate</AlertTitle>
+            <AlertTitle>DNS 更改最多可能需要 48 小时才能生效</AlertTitle>
             <AlertDescription>
-              Most updates propagate within minutes. The verification code expires 7 days after
-              creation.
+              大多数更新会在几分钟内生效。验证码将在创建 7 天后过期。
             </AlertDescription>
           </Alert>
         </div>
 
         <DialogFooter>
           <Button variant="ghost" onClick={() => handlePopUpClose("verifyDomain")}>
-            Close
+            关闭
           </Button>
           <Button variant="org" isPending={isPending} onClick={handleVerify}>
-            Verify Domain
+            验证域名
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -53,7 +53,7 @@ export const CaCrlsTable = ({ caId, caName }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>This CA does not have any CRLs</EmptyTitle>
+          <EmptyTitle>此 CA 没有任何 CRL</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -63,10 +63,10 @@ export const CaCrlsTable = ({ caId, caName }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Distribution Point URL</TableHead>
-          <TableHead className="w-px">CRL Number</TableHead>
-          <TableHead className="w-px">Last Updated</TableHead>
-          <TableHead className="w-px">Next Update</TableHead>
+          <TableHead>分发点 URL</TableHead>
+          <TableHead className="w-px">CRL 编号</TableHead>
+          <TableHead className="w-px">最后更新</TableHead>
+          <TableHead className="w-px">下次更新</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -122,7 +122,7 @@ export const CaCrlsTable = ({ caId, caName }: Props) => {
                       }}
                     >
                       <ClipboardListIcon />
-                      Copy CRL URL
+                      复制 CRL URL
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={(e) => {
@@ -136,7 +136,7 @@ export const CaCrlsTable = ({ caId, caName }: Props) => {
                       }}
                     >
                       <DownloadIcon />
-                      Download CRL
+                      下载 CRL
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

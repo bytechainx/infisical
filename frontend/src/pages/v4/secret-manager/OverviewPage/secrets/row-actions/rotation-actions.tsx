@@ -99,17 +99,17 @@ function RotateDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Rotate secrets</DialogTitle>
+          <DialogTitle>轮换密钥</DialogTitle>
           <DialogDescription>
-            Generates new credentials and retires the current ones.
+            生成新凭据并停用当前凭据。
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button disabledReason={block} onClick={onRotate}>
-            Rotate secrets
+            轮换密钥
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -134,18 +134,17 @@ function ReconcileDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Reconcile {typeName}</DialogTitle>
+          <DialogTitle>调和 {typeName}</DialogTitle>
           <DialogDescription>
-            Makes the password in Infisical match the server. Use it after a failed rotation or a
-            manual password change on the server.
+            使 Infisical 中的密码与服务器保持一致。可在轮换失败或在服务器上手动更改密码后使用。
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button disabledReason={block} onClick={onReconcile}>
-            Reconcile
+            调和
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -170,42 +169,42 @@ function DeleteDialog({
   const [deleteSecrets, setDeleteSecrets] = useState(false);
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you sure you want to delete {name}?</AlertDialogTitle>
-          <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+          <AlertDialogTitle>确定要删除 {name}?</AlertDialogTitle>
+          <AlertDialogDescription>此操作不可撤销。</AlertDialogDescription>
         </AlertDialogHeader>
         <Switch
           layout="row"
-          label="Revoke credentials"
+          label="撤销凭据"
           description={
             revokeGeneratedCredentials
-              ? "Generated credentials are revoked."
-              : "Generated credentials stay active."
+              ? "已生成的凭据已被吊销。"
+              : "已生成的凭据保持有效。"
           }
           checked={revokeGeneratedCredentials}
           onCheckedChange={setRevokeGeneratedCredentials}
         />
         <Switch
           layout="row"
-          label="Delete secrets"
+          label="删除密钥"
           description={
             deleteSecrets
-              ? "Rotation secrets are removed from the project."
-              : "Rotation secrets stay in the project."
+              ? "轮换密钥将从项目中移除。"
+              : "轮换密钥将保留在项目中。"
           }
           checked={deleteSecrets}
           onCheckedChange={setDeleteSecrets}
         />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Gate reason={block}>
             <AlertDialogAction
               variant="destructive"
               disabled={Boolean(block)}
               onClick={() => onDelete({ revokeGeneratedCredentials, deleteSecrets })}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </Gate>
         </AlertDialogFooter>
@@ -267,14 +266,14 @@ export function RotationActions({
       "validate this rotation's credentials"
     );
     if (block) {
-      onToast("bad", { title: "Credentials check failed", description: block });
+      onToast("bad", { title: "凭据检查失败", description: block });
       onClose();
       return;
     }
     checkCredentials
       .mutateAsync(target(validating))
       .then(
-        () => onToast("ok", { title: "Credentials are valid" }),
+        () => onToast("ok", { title: "凭据有效" }),
         failed("Credentials check failed")
       );
     onClose();
@@ -297,7 +296,7 @@ export function RotationActions({
     rotateRotation
       .mutateAsync(target(rotation))
       .then(
-        () => onToast("ok", { title: `Successfully rotated ${rotationType} secrets` }),
+        () => onToast("ok", { title: `已成功轮换 ${rotationType} 个密钥` }),
         failed(`Failed to rotate ${rotationType} secrets`)
       );
     onClose();
@@ -308,8 +307,8 @@ export function RotationActions({
       (result) =>
         onToast(result.reconciled ? "ok" : "neutral", {
           title: result.reconciled
-            ? `${reconcileTypeName(type)} rotation reconciled`
-            : `${reconcileTypeName(type)} rotation not reconciled`,
+            ? `${reconcileTypeName(type)} 轮换已协调`
+            : `${reconcileTypeName(type)} 轮换尚未协调`,
           description: result.message
         }),
       failed(`Failed to reconcile ${reconcileTypeName(type)} rotation`)
@@ -321,7 +320,7 @@ export function RotationActions({
     onApply(
       (current) => current.map((resource) => (resource.id === rotation.id ? updated : resource)),
       {
-        title: `Successfully updated ${rotationType} rotation`
+        title: `已成功更新 ${rotationType} 轮换`
       }
     );
   };
@@ -336,7 +335,7 @@ export function RotationActions({
     deleteRotation
       .mutateAsync({ ...target(rotation), revokeGeneratedCredentials, deleteSecrets })
       .then(
-        () => onToast("ok", { title: `Successfully deleted ${rotationType} rotation` }),
+        () => onToast("ok", { title: `已成功删除 ${rotationType} 轮换` }),
         failed(`Failed to delete ${rotationType} rotation`)
       );
     onClose();

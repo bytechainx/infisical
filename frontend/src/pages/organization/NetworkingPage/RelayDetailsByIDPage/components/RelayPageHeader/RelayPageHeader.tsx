@@ -48,24 +48,24 @@ export const RelayPageHeader = ({
   const onDelete = async () => {
     try {
       await deleteRelay(relay.id);
-      createNotification({ type: "success", text: "Successfully deleted relay" });
+      createNotification({ type: "success", text: "中继删除成功" });
       navigate({
         to: "/organizations/$orgId/networking",
         params: { orgId },
         search: { selectedTab: "relays" }
       });
     } catch {
-      createNotification({ type: "error", text: "Failed to delete relay" });
+      createNotification({ type: "error", text: "删除中继失败" });
     }
   };
 
   const onRevoke = async () => {
     try {
       await revokeRelay({ relayId: relay.id });
-      createNotification({ type: "success", text: "Relay access revoked" });
+      createNotification({ type: "success", text: "中继访问权限已吊销" });
       handlePopUpToggle("revokeRelay", false);
     } catch {
-      createNotification({ type: "error", text: "Failed to revoke relay access" });
+      createNotification({ type: "error", text: "撤销中继访问权限失败" });
     }
   };
 
@@ -76,12 +76,12 @@ export const RelayPageHeader = ({
       <PageHeader
         scope="org"
         title={relay.name}
-        description="Relay configuration and authentication"
+        description="中继配置与身份验证"
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
-              Options
+              选项
               <EllipsisIcon />
             </Button>
           </DropdownMenuTrigger>
@@ -89,11 +89,11 @@ export const RelayPageHeader = ({
             <DropdownMenuItem
               onClick={async () => {
                 if (!(await copyToClipboardOrNotify(relay.id))) return;
-                createNotification({ type: "info", text: "Relay ID copied to clipboard" });
+                createNotification({ type: "info", text: "中继 ID 已复制到剪贴板" });
               }}
             >
               <CopyIcon />
-              Copy Relay ID
+              复制中继 ID
             </DropdownMenuItem>
             {canRevoke && (
               <OrgPermissionCan
@@ -107,7 +107,7 @@ export const RelayPageHeader = ({
                     onClick={() => handlePopUpOpen("revokeRelay")}
                   >
                     <BanIcon />
-                    Revoke Access
+                    撤销访问
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>
@@ -123,7 +123,7 @@ export const RelayPageHeader = ({
                   onClick={() => handlePopUpOpen("deleteRelay")}
                 >
                   <TrashIcon />
-                  Delete Relay
+                  删除中继
                 </DropdownMenuItem>
               )}
             </OrgPermissionCan>
@@ -139,17 +139,17 @@ export const RelayPageHeader = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Relay?</AlertDialogTitle>
+            <AlertDialogTitle>删除中继？</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently removes the relay from your organization.
+              这将从您的组织中永久移除该中继。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField inputProps={{ placeholder: relay.name }} />
           <Alert variant="danger" appearance="borderless">
-            <AlertDescription>Deleting this relay cannot be undone.</AlertDescription>
+            <AlertDescription>删除此中继后无法撤销。</AlertDescription>
           </Alert>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -157,7 +157,7 @@ export const RelayPageHeader = ({
                 onDelete();
               }}
             >
-              Delete Relay
+              删除中继
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -170,15 +170,14 @@ export const RelayPageHeader = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revoke Relay Access?</AlertDialogTitle>
+            <AlertDialogTitle>确定要吊销中继访问权限吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              The relay will be disconnected and active tokens invalidated. It must re-authenticate
-              to reconnect.
+              中继将断开连接，且活动令牌将失效。它必须重新进行身份验证才能重连。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField inputProps={{ placeholder: relay.name }} />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -186,7 +185,7 @@ export const RelayPageHeader = ({
                 onRevoke();
               }}
             >
-              Revoke Access
+              撤销访问
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -297,7 +297,7 @@ export const demoPkiSyncs = createFixtureStore<TPkiSync[]>([
     PkiSyncStatus.Failed,
     26,
     {
-      description: "Checkout certificates for the Azure Front Door origin",
+      description: "检出用于 Azure Front Door 源站的证书",
       lastSyncMessage: "The service principal is missing the Key Vault Certificates Officer role"
     }
   ),
@@ -763,7 +763,7 @@ export const pkiSyncsDemo: PkiSyncsAdapter = {
     ]),
   useGcpCertificateMaps: (_args, options) =>
     idle(options?.enabled, [
-      { name: "dashboard-map", description: "Web dashboard load balancer" },
+      { name: "dashboard-map", description: "Web 控制台负载均衡器" },
       { name: "api-map" }
     ]),
   useCreateSync: fixtureMutation(({ destination, connectionId, destinationConfig, ...dto }) => {

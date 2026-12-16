@@ -66,7 +66,7 @@ export const AcmeFields = ({
       defaultValue={AcmeDnsProvider.ROUTE53}
       render={({ field: { onChange, value }, fieldState: { error } }) => (
         <Field className="mb-4">
-          <FieldLabel>DNS Provider</FieldLabel>
+          <FieldLabel>DNS 提供商</FieldLabel>
           <Select
             value={value}
             onValueChange={(val) => {
@@ -94,15 +94,15 @@ export const AcmeFields = ({
     <AppConnectionSelectField
       control={control}
       name="configuration.dnsAppConnection"
-      label="DNS App Connection"
+      label="DNS 应用连接"
       onAfterChange={onDnsSelectionChange}
       options={availableConnections}
       createApp={dnsProvider ? ACME_DNS_PROVIDER_APP_CONNECTION_MAP[dnsProvider] : undefined}
       isLoading={isPending}
       tooltip={
         dnsProvider
-          ? `${ACME_DNS_PROVIDER_NAME_MAP[dnsProvider]} uses the ${APP_CONNECTION_MAP[ACME_DNS_PROVIDER_APP_CONNECTION_MAP[dnsProvider]].name} App Connection. You can create one in the Organization Settings page.`
-          : "Select a DNS provider first"
+          ? `${ACME_DNS_PROVIDER_NAME_MAP[dnsProvider]} 使用 ${APP_CONNECTION_MAP[ACME_DNS_PROVIDER_APP_CONNECTION_MAP[dnsProvider]].name} 应用连接。您可以在“组织设置”页面中创建一个。`
+          : "请先选择一个 DNS 提供方"
       }
     />
     {dnsProvider === AcmeDnsProvider.ROUTE53 && (
@@ -113,7 +113,7 @@ export const AcmeFields = ({
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Hosted Zone ID <span className="text-danger">*</span>
+              托管区域 ID <span className="text-danger">*</span>
             </FieldLabel>
             <Input {...field} placeholder="Z040441124N1GOOMCQYX1" isError={Boolean(error)} />
             <FieldError errors={[error]} />
@@ -129,9 +129,9 @@ export const AcmeFields = ({
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Zone <span className="text-muted">(optional)</span>
+              区域 <span className="text-muted">（可选）</span>
             </FieldLabel>
-            <FieldDescription>Leave empty to detect the zone from the DNS server.</FieldDescription>
+            <FieldDescription>留空将从 DNS 服务器自动检测区域。</FieldDescription>
             <Input {...field} placeholder="example.com" isError={Boolean(error)} />
             <FieldError errors={[error]} />
           </Field>
@@ -148,14 +148,13 @@ export const AcmeFields = ({
           render={({ field: { value, onChange, ref }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Zone <span className="text-danger">*</span>
+                区域 <span className="text-danger">*</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md">
-                    The DNS zone where Infisical creates the challenge TXT records. It must contain
-                    the domains you request certificates for.
+                    Infisical 用于创建质询 TXT 记录的 DNS 区域。该区域必须包含您申请证书的域名。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -173,7 +172,7 @@ export const AcmeFields = ({
                   onChange(option.id);
                 }}
                 options={zones}
-                placeholder="Select a zone..."
+                placeholder="选择区域..."
                 getOptionLabel={(option) => option.name.replace(/\.$/, "")}
                 getOptionValue={(option) => option.id}
                 isError={Boolean(error)}
@@ -197,14 +196,13 @@ export const AcmeFields = ({
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Directory URL <span className="text-danger">*</span>
+            目录 URL <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-md">
-                The ACME directory of the CA that issues your certificates, such as Let&apos;s
-                Encrypt or ZeroSSL.
+                颁发您证书的 CA 的 ACME 目录，例如 Let's Encrypt 或 ZeroSSL。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -216,8 +214,7 @@ export const AcmeFields = ({
           {field.value?.startsWith("http://") && (
             <p className="mt-2 flex items-center gap-1.5 text-xs text-warning">
               <Info className="size-3.5" />
-              This directory is served over plain HTTP. Account credentials and EAB keys will be
-              sent unencrypted. Use HTTPS unless this is a local test directory.
+              此目录通过明文 HTTP 提供服务。账户凭据和 EAB 密钥将以未加密方式发送。除非这是本地测试目录，否则请使用 HTTPS。
             </p>
           )}
           <FieldError errors={[error]} />
@@ -231,14 +228,13 @@ export const AcmeFields = ({
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Account Email <span className="text-danger">*</span>
+            账户邮箱 <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-md">
-                The email address registered with the CA for this ACME account. CAs such as
-                Let&apos;s Encrypt use it for expiry and account notices.
+                在 CA 中为此 ACME 账户注册的电子邮件地址。Let's Encrypt 等 CA 将使用该地址发送过期和账户通知。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -256,20 +252,18 @@ export const AcmeFields = ({
         return (
           <Field className="mb-4">
             <FieldLabel>
-              EAB Key Identifier (KID){" "}
+              EAB 密钥标识符 (KID){" "}
               {eabRequired ? (
                 <span className="text-danger">*</span>
               ) : (
-                <span className="text-muted">(optional)</span>
+                <span className="text-muted">（可选）</span>
               )}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  The key identifier your CA issued for External Account Binding. It ties this ACME
-                  account to your existing account with the CA. Required by CAs such as DigiCert,
-                  ZeroSSL and Google Trust Services.
+                  您的 CA 为外部账户绑定颁发的密钥标识符。它将此 ACME 账户与您在 CA 的现有账户关联。DigiCert、ZeroSSL 和 Google Trust Services 等 CA 需要此项。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -290,14 +284,13 @@ export const AcmeFields = ({
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            EAB HMAC Key <span className="text-muted">(optional)</span>
+            EAB HMAC 密钥 <span className="text-muted">（可选）</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-md">
-                The base64-encoded HMAC key issued alongside the EAB Key Identifier. Provide both or
-                neither.
+                随 EAB 密钥标识符一起颁发的 base64 编码 HMAC 密钥。两者需同时提供或同时留空。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -323,15 +316,13 @@ export const AcmeFields = ({
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            DNS Resolver IP <span className="text-muted">(optional)</span>
+            DNS 解析器 IP <span className="text-muted">（可选）</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-md">
-                A custom DNS resolver IP address used to verify DNS propagation during ACME
-                challenges. Must be a valid IP (e.g. 8.8.8.8). Leave empty to use the system
-                default.
+                用于在 ACME 验证期间检查 DNS 解析传播的自定义 DNS 解析器 IP 地址。必须为有效的 IP（例如 8.8.8.8）。留空则使用系统默认值。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>

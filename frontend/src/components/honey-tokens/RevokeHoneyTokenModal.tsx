@@ -33,7 +33,7 @@ export const RevokeHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
     });
 
     createNotification({
-      text: `Successfully revoked honey token "${honeyToken.name}"`,
+      text: `已成功吊销蜜罐令牌“${honeyToken.name}”`,
       type: "success"
     });
 
@@ -49,13 +49,11 @@ export const RevokeHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
     >
       <AlertDialogContent className="sm:max-w-xl!">
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you sure you want to revoke {honeyToken.name}?</AlertDialogTitle>
+          <AlertDialogTitle>确定要撤销 {honeyToken.name}?</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <Alert variant="danger" appearance="borderless">
               <AlertDescription>
-                This will revoke the AWS IAM credentials and remove the associated decoy secrets
-                from this environment. The honey token record and its events will be preserved for
-                audit purposes.
+                这将吊销 AWS IAM 凭证，并从此环境中移除关联的诱饵密钥。蜜罐令牌记录及其事件将予以保留以供审计。
               </AlertDescription>
             </Alert>
           </AlertDialogDescription>
@@ -66,7 +64,7 @@ export const RevokeHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
           }}
         />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={(event) => {
@@ -74,7 +72,7 @@ export const RevokeHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
               handleRevoke().catch(() => undefined);
             }}
           >
-            Revoke
+            撤销
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

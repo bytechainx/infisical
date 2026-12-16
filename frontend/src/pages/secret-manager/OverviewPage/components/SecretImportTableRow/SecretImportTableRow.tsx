@@ -308,7 +308,7 @@ export const SecretImportTableRow = ({
       projectId: currentProject?.id || ""
     });
     createNotification({
-      text: "Please refresh the dashboard to view changes",
+      text: "请刷新仪表盘以查看更改",
       type: "success"
     });
   };
@@ -324,9 +324,9 @@ export const SecretImportTableRow = ({
           <button
             type="button"
             ref={handleRef}
-            aria-label={`${isExpanded ? "Collapse" : "Expand"} secret import ${importPath}`}
+            aria-label={`${isExpanded ? "Collapse" : "Expand"} 密钥导入 ${importPath}`}
             aria-expanded={isExpanded}
-            title="Drag to reorder; click to expand or collapse"
+            title="拖动以重新排序；点击以展开或折叠"
             className={twMerge(
               "absolute inset-0 flex cursor-grab items-center justify-center text-muted transition-opacity duration-75 active:cursor-grabbing motion-reduce:transition-none",
               isExpanded
@@ -404,7 +404,7 @@ export const SecretImportTableRow = ({
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-1.5">
                   <InfoIcon className="size-3" />
-                  <span className="text-sm">Last Replication</span>
+                  <span className="text-sm">上次复制</span>
                 </div>
                 <span className="pl-4 text-xs text-foreground/50">
                   {new Date(importItem.lastReplicated).toLocaleString()}
@@ -413,7 +413,7 @@ export const SecretImportTableRow = ({
                   <>
                     <div className="mt-1 flex items-center gap-1.5">
                       <TriangleAlertIcon className="size-3" />
-                      <span className="text-sm">Fail reason</span>
+                      <span className="text-sm">失败原因</span>
                     </div>
                     <span className="pl-4 text-xs text-muted">{importItem.replicationStatus}</span>
                   </>
@@ -436,7 +436,7 @@ export const SecretImportTableRow = ({
               <Tooltip>
                 <TooltipTrigger>
                   <IconButton
-                    aria-label="Resync secret import"
+                    aria-label="重新同步密钥导入"
                     variant="ghost"
                     size="xs"
                     className={twMerge(
@@ -453,7 +453,7 @@ export const SecretImportTableRow = ({
                     <RefreshCwIcon />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Resync</TooltipContent>
+                <TooltipContent>重新同步</TooltipContent>
               </Tooltip>
             )}
           </ProjectPermissionCan>
@@ -487,7 +487,7 @@ export const SecretImportTableRow = ({
               <Tooltip>
                 <TooltipTrigger>
                   <IconButton
-                    aria-label="Resync secret import"
+                    aria-label="重新同步密钥导入"
                     variant="ghost"
                     size="xs"
                     className={twMerge(
@@ -504,7 +504,7 @@ export const SecretImportTableRow = ({
                     <RefreshCwIcon />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Resync</TooltipContent>
+                <TooltipContent>重新同步</TooltipContent>
               </Tooltip>
             )}
           </ProjectPermissionCan>
@@ -522,7 +522,7 @@ export const SecretImportTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Delete secret import"
+                  aria-label="删除密钥导入"
                   variant="ghost"
                   size="xs"
                   className={twMerge(TABLE_ROW_ACTION_BUTTON_CLASS_NAME, "hover:text-danger")}
@@ -535,7 +535,7 @@ export const SecretImportTableRow = ({
                   <TrashIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Delete</TooltipContent>
+              <TooltipContent>删除</TooltipContent>
             </Tooltip>
           )}
         </ProjectPermissionCan>
@@ -548,10 +548,10 @@ export const SecretImportTableRow = ({
 
     return (
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-3 pl-11">
-        <span className="text-xs text-muted">Viewing secrets for:</span>
+        <span className="text-xs text-muted">正在查看以下对象的密钥：</span>
         <Select value={effectiveSelectedEnv} onValueChange={setSelectedReplicationEnv}>
           <SelectTrigger size="sm" onClick={(e) => e.stopPropagation()}>
-            <SelectValue placeholder="Select environment..." />
+            <SelectValue placeholder="选择环境..." />
           </SelectTrigger>
           <SelectContent position="popper">
             {envsWithImport.map((env) => (
@@ -584,13 +584,12 @@ export const SecretImportTableRow = ({
           <TriangleAlertIcon className="size-4 shrink-0 text-danger" />
           <EmptyTitle>
             {secretImport?.sourceProjectName
-              ? `"${secretImport.sourceProjectName}" revoked access to these secrets.`
-              : "Access to these secrets has been revoked."}
+              ? `“${secretImport.sourceProjectName}”已吊销对这些密钥的访问权限。`
+              : "对这些密钥的访问权限已被撤销。"}
           </EmptyTitle>
         </div>
         <EmptyDescription>
-          Import can no longer be resolved. Re-request access from the source project or remove this
-          import.
+          无法再解析该导入。请向源项目重新请求访问权限，或移除此导入。
         </EmptyDescription>
       </EmptyHeader>
     </Empty>
@@ -612,7 +611,7 @@ export const SecretImportTableRow = ({
                   {searchFilter ? <SearchIcon /> : <ImportIcon />}
                 </EmptyMedia>
                 <EmptyTitle>
-                  {searchFilter ? "No imported secrets match search" : "No imported secrets found"}
+                  {searchFilter ? "没有与搜索匹配的已导入密钥" : "未找到已导入的密钥"}
                 </EmptyTitle>
               </EmptyHeader>
             </Empty>
@@ -632,8 +631,8 @@ export const SecretImportTableRow = ({
             <TableHeader className="bg-container-hover">
               <TableRow>
                 <TableHead aria-hidden="true" className="w-10 max-w-10 min-w-10 p-0" />
-                <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>Name</TableHead>
-                <TableHead>Value</TableHead>
+                <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>名称</TableHead>
+                <TableHead>值</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -667,8 +666,8 @@ export const SecretImportTableRow = ({
             </EmptyMedia>
             <EmptyTitle>
               {matchingImportedSecrets.length
-                ? "No imported secrets match search"
-                : "No imported secrets found"}
+                ? "没有与搜索匹配的已导入密钥"
+                : "未找到已导入的密钥"}
             </EmptyTitle>
           </EmptyHeader>
         </Empty>
@@ -690,8 +689,8 @@ export const SecretImportTableRow = ({
           <TableHeader className="bg-container-hover">
             <TableRow>
               <TableHead aria-hidden="true" className="w-10 max-w-10 min-w-10 p-0" />
-              <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>Name</TableHead>
-              <TableHead>Value</TableHead>
+              <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>名称</TableHead>
+              <TableHead>值</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -728,9 +727,7 @@ export const SecretImportTableRow = ({
         {hasAnyDiscrepancy && (
           <p className="max-w-full px-3 py-3 pl-11 text-xs text-wrap text-warning">
             <TriangleAlertIcon className="mr-1.5 mb-0.5 inline-block size-3 shrink-0" />
-            One or more replicated imports may be out of sync. Secrets marked with a warning
-            indicator are not present across all importing environments. Select a single environment
-            to view exact import state.
+            一个或多个复制导入可能未同步。带有警告标识的密钥并未存在于所有导入环境中。请选择单个环境以查看准确的导入状态。
           </p>
         )}
       </>
@@ -749,8 +746,8 @@ export const SecretImportTableRow = ({
             </EmptyMedia>
             <EmptyTitle>
               {matchingImportedSecrets.length
-                ? "No imported secrets match search"
-                : "No imported secrets found"}
+                ? "没有与搜索匹配的已导入密钥"
+                : "未找到已导入的密钥"}
             </EmptyTitle>
           </EmptyHeader>
         </Empty>
@@ -767,8 +764,8 @@ export const SecretImportTableRow = ({
         <TableHeader className="bg-container-hover">
           <TableRow>
             <TableHead aria-hidden="true" className="w-10 max-w-10 min-w-10 p-0" />
-            <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>Name</TableHead>
-            <TableHead>Value</TableHead>
+            <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>名称</TableHead>
+            <TableHead>值</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -849,7 +846,7 @@ export const SecretImportTableRow = ({
               >
                 <Badge variant="danger">
                   <BanIcon />
-                  Secret share revoked
+                  已撤销密钥共享
                 </Badge>
               </div>
             )}
@@ -876,7 +873,7 @@ export const SecretImportTableRow = ({
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-1.5">
                           <InfoIcon className="size-3" />
-                          <span className="text-sm">Last Replication</span>
+                          <span className="text-sm">上次复制</span>
                         </div>
                         <span className="pl-4 text-xs text-foreground/50">
                           {new Date(singleEnvImport.lastReplicated).toLocaleString()}
@@ -885,7 +882,7 @@ export const SecretImportTableRow = ({
                           <>
                             <div className="mt-1 flex items-center gap-1.5">
                               <TriangleAlertIcon className="size-3" />
-                              <span className="text-sm">Fail reason</span>
+                              <span className="text-sm">失败原因</span>
                             </div>
                             <span className="pl-4 text-xs text-muted">
                               {singleEnvImport.replicationStatus}
@@ -944,7 +941,7 @@ export const SecretImportTableRow = ({
             <TableCell colSpan={totalCols} className="border-0 p-0">
               <div className="sticky left-0 max-w-(--overview-table-width) min-w-(--overview-table-width) border-y border-border bg-container">
                 <div className="flex min-h-10 flex-wrap items-center gap-2 border-b border-border px-3 py-1.5 pl-11">
-                  <span className="text-xs text-muted">Imported in:</span>
+                  <span className="text-xs text-muted">导入于：</span>
                   {environments
                     .filter((env) => isSecretImportInEnv(importEnvSlug, importPath, env.slug))
                     .map(({ name: envName, slug }) => {
@@ -965,7 +962,7 @@ export const SecretImportTableRow = ({
                     })}
                   <div className="ml-auto flex items-center gap-x-1.5 text-xs text-info">
                     <InfoIcon className="size-3" />
-                    Select a single environment to manage imports
+                    选择单个环境以管理导入
                   </div>
                 </div>
                 {renderMultiEnvExpandedSecrets()}

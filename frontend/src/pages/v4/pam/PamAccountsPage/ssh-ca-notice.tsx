@@ -34,21 +34,21 @@ export const SshCaNotice = ({
       tone="warn"
       title={
         <Inline gap={8} align="center">
-          SSH CA setup required
+          需要先设置 SSH CA
           <DocumentationLink href={SSH_CA_DOCS} subject="SSH certificate authentication" />
         </Inline>
       }
       actions={
         accountId ? (
           <Button variant="outline" size="sm" icon="copy" onClick={copy}>
-            Copy install command
+            复制安装命令
           </Button>
         ) : undefined
       }
     >
       {accountId
-        ? "The target host must trust Infisical's SSH certificate authority. Run the install command on the host as root, or certificate sessions will fail."
-        : "The target host must trust Infisical's SSH certificate authority. After creating this account, open it and copy the install command for the host."}
+        ? "目标主机必须信任 Infisical 的 SSH 证书颁发机构。请以 root 身份在主机上运行安装命令，否则证书会话将会失败。"
+        : "目标主机必须信任 Infisical 的 SSH 证书颁发机构。创建此账户后，请打开它并复制适用于该主机的安装命令。"}
     </Alert>
   );
 };

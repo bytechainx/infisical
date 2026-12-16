@@ -91,7 +91,7 @@ const TabbedContent = ({
       {showTabBar && (
         <TabsList
           variant="pam"
-          aria-label="PAM detail sections"
+          aria-label="PAM 详情分区"
           className="sticky top-0 z-10 shrink-0 bg-popover"
         >
           {tabs.map((tab) => (
@@ -156,7 +156,7 @@ export const PamDetailSheet = ({
           {isLoading ? (
             <>
               <SheetHeader className="sr-only">
-                <SheetTitle>{title || "PAM Details"}</SheetTitle>
+                <SheetTitle>{title || "PAM 详情"}</SheetTitle>
               </SheetHeader>
               <div className="flex gap-6 p-6">
                 <div className="flex w-80 shrink-0 flex-col gap-4">
@@ -188,7 +188,7 @@ export const PamDetailSheet = ({
                     {actions}
                   </div>
 
-                  <SheetTitle>{title || "PAM Details"}</SheetTitle>
+                  <SheetTitle>{title || "PAM 详情"}</SheetTitle>
                   {subtitle && <SheetDescription id={descriptionId}>{subtitle}</SheetDescription>}
                   {(typeBadge || badges) && (
                     <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -242,11 +242,11 @@ export const PamDetailSheet = ({
             <AlertDialogMedia>
               <AlertTriangle />
             </AlertDialogMedia>
-            <AlertDialogTitle>Discard changes?</AlertDialogTitle>
-            <AlertDialogDescription>Your unsaved changes will be lost.</AlertDialogDescription>
+            <AlertDialogTitle>放弃更改？</AlertDialogTitle>
+            <AlertDialogDescription>您的未保存更改将会丢失。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
@@ -254,7 +254,7 @@ export const PamDetailSheet = ({
                 onOpenChange(false);
               }}
             >
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -289,7 +289,7 @@ export const MemberExpiry = ({ expiresAt }: { expiresAt?: string | null }) => {
       <TooltipTrigger>
         <Badge variant={variant}>
           <Clock className="mr-1 size-3" />
-          {isExpired ? "Expired" : formatRelativeExpiry(expiresAt)}
+          {isExpired ? "已过期" : formatRelativeExpiry(expiresAt)}
         </Badge>
       </TooltipTrigger>
       <TooltipContent>{format(new Date(expiresAt), "MMMM do, yyyy 'at' h:mm a")}</TooltipContent>

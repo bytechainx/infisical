@@ -267,7 +267,7 @@ export const OverflowBadgeList = <T,>({
               </PopoverTrigger>
             </TooltipTrigger>
             <TooltipContent>
-              View {hiddenCount} more {hiddenCount === 1 ? "item" : "items"}
+              查看 {hiddenCount} 更多 {hiddenCount === 1 ? "项" : "项"}
             </TooltipContent>
           </Tooltip>
           <PopoverContent

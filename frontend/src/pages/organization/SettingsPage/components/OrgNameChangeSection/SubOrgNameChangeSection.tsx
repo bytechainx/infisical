@@ -86,7 +86,7 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
     queryClient.invalidateQueries();
     await router.invalidate({ sync: true });
     createNotification({
-      text: "Successfully updated sub-organization details",
+      text: "子组织详情更新成功",
       type: "success"
     });
   };
@@ -95,9 +95,9 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle>Sub-Organization Details</CardTitle>
+          <CardTitle>子组织详情</CardTitle>
           <CardDescription>
-            Update your sub-organization&apos;s display name and slug.
+            更新您子组织的显示名称和 Slug。
           </CardDescription>
         </CardHeader>
         <CardContent className="max-w-md px-6 pb-6">
@@ -108,7 +108,7 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
               name="name"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="sub-org-name">Sub-Organization Display Name</FieldLabel>
+                  <FieldLabel htmlFor="sub-org-name">子组织显示名称</FieldLabel>
                   <Input
                     id="sub-org-name"
                     placeholder="Acme Corp"
@@ -123,7 +123,7 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
               )}
             />
             <Field>
-              <FieldLabel htmlFor="sub-org-id">Sub-Organization ID</FieldLabel>
+              <FieldLabel htmlFor="sub-org-id">子组织 ID</FieldLabel>
               <Input id="sub-org-id" value={currentOrg.id} disabled />
             </Field>
             <Controller
@@ -132,7 +132,7 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
               name="slug"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="sub-org-slug">Sub-Organization Slug</FieldLabel>
+                  <FieldLabel htmlFor="sub-org-slug">子组织 Slug</FieldLabel>
                   <Input
                     id="sub-org-slug"
                     placeholder="acme-corp"
@@ -141,7 +141,7 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
                     {...field}
                   />
                   <FieldDescription>
-                    Must be slug-friendly (lowercase letters, numbers, and hyphens only).
+                    必须符合 slug 格式（仅限小写字母、数字和连字符）。
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -159,7 +159,7 @@ export const SubOrgNameChangeSection = (): JSX.Element => {
                 isPending={isPending}
                 isDisabled={!isAllowed || !isDirty}
               >
-                Save Changes
+                保存更改
               </Button>
             )}
           </OrgPermissionCan>

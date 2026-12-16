@@ -8,12 +8,12 @@ type StatusInfo = {
 };
 
 const STATUS_BADGE: Record<string, StatusInfo> = {
-  [PamAccessRequestStatus.Pending]: { variant: "warning", label: "Pending Review" },
-  [PamAccessRequestStatus.Approved]: { variant: "success", label: "Approved" },
-  [PamAccessRequestStatus.Rejected]: { variant: "danger", label: "Rejected" },
-  [PamAccessRequestStatus.Expired]: { variant: "neutral", label: "Expired" },
-  [PamAccessRequestStatus.Cancelled]: { variant: "neutral", label: "Cancelled" },
-  [PamAccessGrantStatus.Revoked]: { variant: "danger", label: "Revoked" }
+  [PamAccessRequestStatus.Pending]: { variant: "warning", label: "待审核" },
+  [PamAccessRequestStatus.Approved]: { variant: "success", label: "已批准" },
+  [PamAccessRequestStatus.Rejected]: { variant: "danger", label: "已拒绝" },
+  [PamAccessRequestStatus.Expired]: { variant: "neutral", label: "已过期" },
+  [PamAccessRequestStatus.Cancelled]: { variant: "neutral", label: "已取消" },
+  [PamAccessGrantStatus.Revoked]: { variant: "danger", label: "已撤销" }
 };
 
 // The underlying request status stays "approved" after approval; the grant carries the real
@@ -28,7 +28,7 @@ export const getRequestStatusInfo = (
       !!request.grantExpiresAt && new Date(request.grantExpiresAt).getTime() <= Date.now();
     if (grantExpired) return STATUS_BADGE[PamAccessRequestStatus.Expired];
     if (request.autoApprovedAt) {
-      return { variant: "success", label: "Auto-approved", isAutoApproved: true };
+      return { variant: "success", label: "已自动批准", isAutoApproved: true };
     }
   }
 

@@ -59,7 +59,7 @@ export const HumanitecSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel id="secret-sync-humanitec-org-label" htmlFor="secret-sync-humanitec-org">
-              Organization
+              组织
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -76,7 +76,7 @@ export const HumanitecSyncFields = () => {
                   setValue("destinationConfig.env", "");
                 }}
                 options={organizations}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id.toString()}
                 getOptionKeywords={(option) => [option.id.toString()]}
@@ -93,14 +93,13 @@ export const HumanitecSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel id="secret-sync-humanitec-app-label" htmlFor="secret-sync-humanitec-app">
-              App
+              应用
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure that the app exists in the selected organization and the service account
-                  used on this connection has write permissions for the specified app.
+                  请确保所选组织中存在该应用，且此连接使用的服务账户对指定应用具有写入权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -124,7 +123,7 @@ export const HumanitecSyncFields = () => {
                 options={
                   currentOrg ? (organizations.find((org) => org.id === currentOrg)?.apps ?? []) : []
                 }
-                placeholder="Select an app..."
+                placeholder="选择应用..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id.toString()}
                 getOptionKeywords={(option) => [option.id.toString()]}
@@ -142,7 +141,7 @@ export const HumanitecSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Scope
+              范围
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -150,8 +149,7 @@ export const HumanitecSyncFields = () => {
                 <TooltipContent className="max-w-lg">
                   <div className="flex flex-col gap-3">
                     <p>
-                      Specify how Infisical should manage secrets from Humanitec. The following
-                      options are available:
+                      指定 Infisical 应如何管理来自 Humanitec 的密钥。可用选项如下：
                     </p>
                     <ul className="flex list-disc flex-col gap-3 pl-4">
                       {Object.values(HUMANITEC_SYNC_SCOPES).map(({ name, description }) => (
@@ -176,7 +174,7 @@ export const HumanitecSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(HumanitecSyncScope).map((scope) => (
@@ -198,7 +196,7 @@ export const HumanitecSyncFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel id="secret-sync-humanitec-env-label" htmlFor="secret-sync-humanitec-env">
-                Environment
+                环境
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -216,7 +214,7 @@ export const HumanitecSyncFields = () => {
                   value={environments.find((env) => env.id === value) ?? null}
                   onValueChange={(option) => onChange(option?.id ?? null)}
                   options={environments}
-                  placeholder="Select an env..."
+                  placeholder="选择环境..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}

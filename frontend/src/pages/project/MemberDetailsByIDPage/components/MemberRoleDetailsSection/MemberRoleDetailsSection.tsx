@@ -145,7 +145,7 @@ export const MemberRoleDetailsSection = ({
       ),
       membershipId: isCertManager ? membershipDetails.user.id : membershipDetails.id
     });
-    createNotification({ type: "success", text: "Successfully removed role" });
+    createNotification({ type: "success", text: "成功移除角色" });
     handlePopUpClose("deleteRole");
   };
 
@@ -155,8 +155,8 @@ export const MemberRoleDetailsSection = ({
     <>
       <Card>
         <CardHeader>
-          <CardTitle>{hidesProjects(currentProject?.type) ? "Roles" : "Project Roles"}</CardTitle>
-          <CardDescription>Manage roles assigned to this user</CardDescription>
+          <CardTitle>{hidesProjects(currentProject?.type) ? "角色" : "项目角色"}</CardTitle>
+          <CardDescription>管理分配给此用户的角色</CardDescription>
           {!isOwnProjectMembershipDetails && hasRoles && (
             <CardAction>
               <ProjectPermissionCan
@@ -175,7 +175,7 @@ export const MemberRoleDetailsSection = ({
                       isDisabled={isEditDisabled}
                     >
                       <PencilIcon />
-                      Edit Roles
+                      编辑角色
                     </Button>
                   );
                   return isEditDisabled ? (
@@ -184,7 +184,7 @@ export const MemberRoleDetailsSection = ({
                         <span className="inline-block">{button}</span>
                       </TooltipTrigger>
                       <TooltipContent>
-                        You don&apos;t have permission to edit this user&apos;s roles
+                        您无权编辑此用户的角色
                       </TooltipContent>
                     </Tooltip>
                   ) : (
@@ -206,8 +206,8 @@ export const MemberRoleDetailsSection = ({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-1/2">Role</TableHead>
-                    <TableHead className="w-1/2">Duration</TableHead>
+                    <TableHead className="w-1/2">角色</TableHead>
+                    <TableHead className="w-1/2">时长</TableHead>
                     {!isOwnProjectMembershipDetails && <TableHead className="w-5" />}
                   </TableRow>
                 </TableHeader>
@@ -288,7 +288,7 @@ export const MemberRoleDetailsSection = ({
                                 <IconButton
                                   size="xs"
                                   variant="ghost"
-                                  aria-label="Open role actions"
+                                  aria-label="打开角色操作"
                                   onClick={(e) => e.stopPropagation()}
                                   onKeyDown={(e) => e.stopPropagation()}
                                 >
@@ -308,7 +308,7 @@ export const MemberRoleDetailsSection = ({
                                       }}
                                       isDisabled={!isAllowed || !canModifyMemberRoles}
                                     >
-                                      Modify Role
+                                      修改角色
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -328,7 +328,7 @@ export const MemberRoleDetailsSection = ({
                                       isDisabled={!isAllowed || !canModifyMemberRoles}
                                       variant="danger"
                                     >
-                                      Remove Role
+                                      移除角色
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -344,8 +344,8 @@ export const MemberRoleDetailsSection = ({
             ) : (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>This user doesn&apos;t have any roles</EmptyTitle>
-                  <EmptyDescription>Give this user one or more roles</EmptyDescription>
+                  <EmptyTitle>此用户没有任何角色</EmptyTitle>
+                  <EmptyDescription>为此用户分配一个或多个角色</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent>
                   <ProjectPermissionCan
@@ -365,7 +365,7 @@ export const MemberRoleDetailsSection = ({
                           isDisabled={isEditDisabled}
                         >
                           <PencilIcon />
-                          Edit Roles
+                          编辑角色
                         </Button>
                       );
                       return isEditDisabled ? (
@@ -374,7 +374,7 @@ export const MemberRoleDetailsSection = ({
                             <span className="inline-block">{button}</span>
                           </TooltipTrigger>
                           <TooltipContent>
-                            You don&apos;t have permission to edit this user&apos;s roles
+                            您无权编辑此用户的角色
                           </TooltipContent>
                         </Tooltip>
                       ) : (
@@ -392,10 +392,10 @@ export const MemberRoleDetailsSection = ({
       <ConfirmationAlertDialog
         isOpen={popUp.deleteRole.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteRole", isOpen)}
-        title={`Remove role "${(popUp?.deleteRole?.data as TProjectRole)?.slug}"?`}
+        title={`确定要移除角色“${(popUp?.deleteRole?.data as TProjectRole)?.slug}”吗？`}
         description={
           <Alert variant="danger" appearance="borderless">
-            <AlertDescription>This role will no longer grant access to this user.</AlertDescription>
+            <AlertDescription>此角色将不再授予该用户访问权限。</AlertDescription>
           </Alert>
         }
         confirmKey="remove"
@@ -409,11 +409,11 @@ export const MemberRoleDetailsSection = ({
       >
         <SheetContent className="flex flex-col gap-0 sm:max-w-xl">
           <SheetHeader className="border-b">
-            <SheetTitle>Roles</SheetTitle>
+            <SheetTitle>角色</SheetTitle>
             <SheetDescription>
               {isCertManager
-                ? "Select one or more of the pre-defined or custom roles to configure Certificate Manager permissions."
-                : "Select one or more of the pre-defined or custom roles to configure project permissions."}
+                ? "选择一个或多个预定义角色或自定义角色，以配置 Certificate Manager 权限。"
+                : "选择一个或多个预定义角色或自定义角色以配置项目权限。"}
             </SheetDescription>
           </SheetHeader>
           <MemberMultiRoleModify
@@ -429,9 +429,9 @@ export const MemberRoleDetailsSection = ({
       >
         <DialogContent className="overflow-visible sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Edit Role</DialogTitle>
+            <DialogTitle>编辑角色</DialogTitle>
             <DialogDescription>
-              Update this role assignment and its access duration.
+              更新此角色分配及其访问时长。
             </DialogDescription>
           </DialogHeader>
           {popUp.modifyRole.data && (

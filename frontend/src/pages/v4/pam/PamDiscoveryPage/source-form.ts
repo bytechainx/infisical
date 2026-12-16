@@ -11,9 +11,9 @@ import { type GatewayPickerValue } from "../../networking/gateway-picker";
 export const HOST_RANGE_SOURCES = {
   [PamDiscoveryType.Unix]: {
     accountType: PamAccountType.SSH,
-    placeholder: "Select SSH accounts",
+    placeholder: "选择 SSH 账户",
     description:
-      "A target is matched to an account by host, otherwise each account is tried until one connects.",
+      "目标会按主机匹配账户，否则将逐一尝试各账户直至连接成功。",
     warning:
       "Password accounts send their password to every host scanned in the range, including hosts you don't control. Use a key or certificate account for scanning.",
     configKey: "cidrRanges",
@@ -24,9 +24,9 @@ export const HOST_RANGE_SOURCES = {
   },
   [PamDiscoveryType.Postgres]: {
     accountType: PamAccountType.Postgres,
-    placeholder: "Select PostgreSQL accounts",
+    placeholder: "选择 PostgreSQL 账户",
     description:
-      "The username and password authenticate to each instance scanned. The account's database and TLS settings are reused for the connection.",
+      "用户名和密码用于对每个扫描的实例进行身份验证。连接时将复用该账户的数据库和 TLS 设置。",
     warning:
       "The account password is sent to every instance scanned, including any you don't control. Only list hosts you trust.",
     configKey: "hosts",
@@ -37,9 +37,9 @@ export const HOST_RANGE_SOURCES = {
   },
   [PamDiscoveryType.MsSQL]: {
     accountType: PamAccountType.MsSQL,
-    placeholder: "Select SQL Server accounts",
+    placeholder: "选择 SQL Server 账户",
     description:
-      "Accounts must use SQL Server authentication and hold VIEW ANY DEFINITION or ALTER ANY LOGIN to see every login. The account's database and TLS settings are reused for the connection.",
+      "账户必须使用 SQL Server 身份验证并拥有 VIEW ANY DEFINITION 或 ALTER ANY LOGIN 权限，才能查看所有登录名。该账户的数据库与 TLS 设置将复用于此连接。",
     warning:
       "The account password is sent to every instance scanned, including any you don't control. Only list hosts you trust.",
     configKey: "hosts",

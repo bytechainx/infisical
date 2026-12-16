@@ -35,12 +35,12 @@ export const CertificateAuthoritiesPage = () => {
 
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Certificate Authorities" />
+      <PageTitle title="证书颁发机构" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
-          title="Certificate Authorities"
-          description="Define the trust anchors that sign your certificates: internal CAs you operate, plus external CAs you connect to."
+          title="证书颁发机构"
+          description="定义用于签发证书的信任锚：包括您自建的内部 CA 以及连接的外部 CA。"
         />
         <ProjectPermissionCan
           renderGuardBanner
@@ -51,9 +51,9 @@ export const CertificateAuthoritiesPage = () => {
             value={selectedTab ?? CertificateAuthorityTab.Internal}
             onValueChange={(tab) => updateSelectedTab(tab as CertificateAuthorityTab)}
           >
-            <TabsList variant="project" aria-label="Certificate authority sections">
-              <TabsTrigger value={CertificateAuthorityTab.Internal}>Internal</TabsTrigger>
-              <TabsTrigger value={CertificateAuthorityTab.External}>External</TabsTrigger>
+            <TabsList variant="project" aria-label="证书颁发机构部分">
+              <TabsTrigger value={CertificateAuthorityTab.Internal}>内部</TabsTrigger>
+              <TabsTrigger value={CertificateAuthorityTab.External}>外部</TabsTrigger>
             </TabsList>
             <TabsContent value={CertificateAuthorityTab.Internal}>
               <CaSection />

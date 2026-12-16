@@ -249,7 +249,7 @@ const SsoTabContent = () => {
 
   if (subscriptionError) throw subscriptionError;
   if (areConfigsLoading) {
-    return <Loader label="Loading SSO configuration" />;
+    return <Loader label="正在加载 SSO 配置" />;
   }
 
   const showEnforcement = shouldDisplaySection([
@@ -267,7 +267,7 @@ const SsoTabContent = () => {
           disabledReason={canCreateEmailDomain ? undefined : RESTRICTED}
           onClick={() => setOpenDialog("addDomain")}
         >
-          Add domain
+          添加域名
         </Button>
       );
     }
@@ -279,29 +279,29 @@ const SsoTabContent = () => {
         }
         onClick={() => openProviderChooser()}
       >
-        Add provider
+        添加提供商
       </Button>
     );
   };
 
   const createIdentityProviderView = (
-    <Card variant="framed" title="Connect an identity provider">
+    <Card variant="framed" title="连接身份提供商">
       {anyProviderAvailable ? (
         <EmptyState
           icon="key"
-          title="No identity providers connected"
+          title="未连接任何身份提供商"
           description={
             showEmailDomainAlert
-              ? "Verify a domain first to add a connection."
-              : "Connect SAML, OIDC, or LDAP to authenticate members."
+              ? "请先验证域名再添加连接。"
+              : "连接 SAML、OIDC 或 LDAP 以验证成员身份。"
           }
           actions={emptyStateActions()}
         />
       ) : (
         <EmptyState
           icon="sign-in"
-          title="Single sign-on (SSO) has been disabled"
-          description="Contact your server administrator."
+          title="单点登录 (SSO) 已禁用"
+          description="请联系您的服务器管理员。"
         />
       )}
     </Card>
@@ -317,10 +317,9 @@ const SsoTabContent = () => {
             <>
               {canSeeEmailDomainAlert && (
                 <Alert tone="info">
-                  <AlertTitle>Email domain verification required</AlertTitle>
+                  <AlertTitle>需要验证邮箱域名</AlertTitle>
                   <AlertDescription>
-                    You must verify at least one email domain before configuring an identity
-                    provider. Add a domain in the Email domains section.
+                    在配置身份提供商之前，您必须至少验证一个邮箱域名。请在“邮箱域名”部分添加一个域名。
                   </AlertDescription>
                 </Alert>
               )}
@@ -404,7 +403,7 @@ const SsoTabContent = () => {
 
 export const SsoTab = () => {
   const { permission, isPending } = useOrgPermission();
-  if (isPending) return <Loader label="Loading permissions" />;
+  if (isPending) return <Loader label="正在加载权限" />;
   if (!permission.can(OrgPermissionSsoActions.Read, OrgPermissionSubjects.Sso)) {
     return (
       <AccessRestricted

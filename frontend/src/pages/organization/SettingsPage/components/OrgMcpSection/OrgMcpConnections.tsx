@@ -117,7 +117,7 @@ export const OrgMcpConnections = () => {
       {
         onSuccess: () =>
           createNotification({
-            text: `Revoked ${connection.clientName} for ${getMemberName(connection.user)}`,
+            text: `已吊销 ${getMemberName(connection.user)} 的 ${connection.clientName}`,
             type: "success"
           }),
         onSettled: () => setIsRevokeOpen(false)
@@ -142,11 +142,11 @@ export const OrgMcpConnections = () => {
       return (
         <Alert variant="danger">
           <AlertCircleIcon />
-          <AlertTitle>Connections could not be loaded</AlertTitle>
+          <AlertTitle>无法加载连接</AlertTitle>
           <AlertDescription>
-            <p>Check your network and try again.</p>
+            <p>请检查您的网络并重试。</p>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -157,9 +157,9 @@ export const OrgMcpConnections = () => {
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No MCP connections</EmptyTitle>
+            <EmptyTitle>暂无 MCP 连接</EmptyTitle>
             <EmptyDescription>
-              Connections appear here after a member authorizes an MCP client.
+              成员授权 MCP 客户端后，连接将显示在此处。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -172,8 +172,7 @@ export const OrgMcpConnections = () => {
           <Alert variant="info">
             <InfoIcon />
             <AlertDescription>
-              MCP access is turned off, so these clients can&apos;t run tools. The connections are
-              kept and work again when you turn MCP access back on.
+              MCP 访问已关闭，因此这些客户端无法运行工具。连接会予以保留，重新开启 MCP 访问后即可恢复使用。
             </AlertDescription>
           </Alert>
         )}
@@ -182,8 +181,8 @@ export const OrgMcpConnections = () => {
             <Search />
           </InputGroupAddon>
           <InputGroupInput
-            placeholder="Search by member, email or client"
-            aria-label="Search MCP connections"
+            placeholder="按成员、邮箱或客户端搜索"
+            aria-label="搜索 MCP 连接"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
@@ -191,8 +190,8 @@ export const OrgMcpConnections = () => {
         {!isLoading && connections.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No connections found</EmptyTitle>
-              <EmptyDescription>Try another member name, email or client.</EmptyDescription>
+              <EmptyTitle>未找到连接</EmptyTitle>
+              <EmptyDescription>请尝试其他成员名称、电子邮箱或客户端。</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -200,13 +199,13 @@ export const OrgMcpConnections = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Member</TableHead>
-                  <TableHead>Client</TableHead>
-                  <TableHead>Access Level</TableHead>
-                  <TableHead>Authorized</TableHead>
-                  <TableHead>Last Used</TableHead>
+                  <TableHead>成员</TableHead>
+                  <TableHead>客户端</TableHead>
+                  <TableHead>访问级别</TableHead>
+                  <TableHead>已授权</TableHead>
+                  <TableHead>上次使用</TableHead>
                   <TableHead className="w-px">
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">操作</span>
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -232,12 +231,10 @@ export const OrgMcpConnections = () => {
                               {!connection.isOrgMember && (
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <Badge variant="neutral">Not a Member</Badge>
+                                    <Badge variant="neutral">非成员</Badge>
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-xs">
-                                    This member was removed from the organization. Their client
-                                    can&apos;t run tools, but works again if they&apos;re added
-                                    back. Revoke the connection to end it.
+                                    此成员已从组织中移除。其客户端无法运行工具，但如果将其重新添加则会恢复正常。如需彻底终止，请吊销该连接。
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -277,7 +274,7 @@ export const OrgMcpConnections = () => {
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label={`Actions for ${connection.clientName}, ${memberName}`}
+                                aria-label={`${connection.clientName}（${memberName}）的操作`}
                               >
                                 <MoreHorizontal />
                               </IconButton>
@@ -288,7 +285,7 @@ export const OrgMcpConnections = () => {
                                 onClick={() => openRevokeDialog(connection)}
                               >
                                 <UnplugIcon />
-                                Revoke Connection
+                                撤销连接
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -317,14 +314,13 @@ export const OrgMcpConnections = () => {
     <div className="flex flex-col gap-3">
       <FieldContent>
         <FieldTitle>
-          Connections
+          连接
           {canManageConnections && !isLoading && !isError && (
             <Badge variant="neutral">{totalCount}</Badge>
           )}
         </FieldTitle>
         <FieldDescription>
-          MCP clients that members have authorized in this organization, most recently used first.
-          Revoking one signs that client out right away.
+          成员在此组织中已授权的 MCP 客户端，按最近使用时间排序。撤销授权将立即使该客户端退出登录。
         </FieldDescription>
       </FieldContent>
 
@@ -337,16 +333,14 @@ export const OrgMcpConnections = () => {
               <UnplugIcon />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Revoke {connectionToRevoke?.clientName} for {revokeMemberName}?
+              撤销 {connectionToRevoke?.clientName} 用于 {revokeMemberName}?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {connectionToRevoke?.clientName} stops working for {revokeMemberName} right away. Its
-              next tool call and its next token refresh fail. They can connect it again while MCP
-              access is on.
+              {connectionToRevoke?.clientName} 不再适用于 {revokeMemberName} 立即失效。其下一次工具调用和下一次令牌刷新都将失败。只要 MCP 访问处于开启状态，他们仍可重新连接。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -354,7 +348,7 @@ export const OrgMcpConnections = () => {
                 if (connectionToRevoke) onRevoke(connectionToRevoke);
               }}
             >
-              Revoke
+              撤销
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

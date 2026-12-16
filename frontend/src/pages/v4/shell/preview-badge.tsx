@@ -14,6 +14,6 @@ export const PreviewBadge = ({ type, collapse }: { type: ProjectType; collapse?:
     collapse={collapse}
     reason={`${PREVIEW_PRODUCTS[type]} is in preview and subject to change. Not recommended for production use.`}
   >
-    Preview
+    预览
   </Badge>
 );

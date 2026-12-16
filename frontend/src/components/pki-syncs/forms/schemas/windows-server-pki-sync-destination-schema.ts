@@ -49,16 +49,16 @@ const WindowsServerSyncOptionsSchema = z.object({
 const WindowsDestinationPathSchema = z
   .string()
   .trim()
-  .min(1, "Destination path is required")
-  .max(4096, "Destination path is too long")
+  .min(1, "必须填写目标路径")
+  .max(4096, "目标路径过长")
   .refine((p) => /^[a-zA-Z]:\\/.test(p), {
-    message: "Destination path must be an absolute Windows drive path (for example C:\\certs)"
+    message: "目标路径必须为 Windows 绝对盘符路径（例如 C:\\certs）"
   })
   .refine((p) => !/(^|[\\/])\.\.([\\/]|$)/.test(p), {
-    message: "Destination path must not contain '..'"
+    message: "目标路径不能包含 '..'"
   })
   .refine((p) => !/[\\/]{2,}/.test(p), {
-    message: "Destination path must not contain consecutive path separators"
+    message: "目标路径不能包含连续的路径分隔符"
   });
 
 export const WindowsServerPkiSyncDestinationSchema = BasePkiSyncSchema(
@@ -88,8 +88,8 @@ export const UpdateWindowsServerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.WindowsServer),
       connection: PkiSyncConnectionSchema
     })

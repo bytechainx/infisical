@@ -40,7 +40,7 @@ export const OctopusDeployScopeValues = ({ integration }: OctopusDeployScopeValu
   );
 
   if (!integration.metadata?.octopusDeployScopeValues)
-    return <span className="text-sm text-muted">Not Configured</span>;
+    return <span className="text-sm text-muted">未配置</span>;
 
   if (isPending) return <Spinner size="sm" className="mt-2 ml-2" />;
 

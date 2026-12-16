@@ -116,7 +116,7 @@ export const ViewSharedSecretByIDPage = () => {
 
       createNotification({
         type: "info",
-        text: "Login is required in order to access the shared secret."
+        text: "需要登录才能访问共享密钥。"
       });
 
       navigate({ to: "/login" });
@@ -209,7 +209,7 @@ export const ViewSharedSecretByIDPage = () => {
   if (isLoading || isLoadingBrandingConfig) {
     return (
       <>
-        <title>Securely Share Secrets</title>
+        <title>安全共享密钥</title>
         <div className="h-dvh w-screen bg-page">
           <PageLoader lottieClassName="w-34" />
         </div>
@@ -240,14 +240,14 @@ export const ViewSharedSecretByIDPage = () => {
   if (hasCustomBranding) {
     return (
       <>
-        <title>Securely Share Secrets</title>
+        <title>安全共享密钥</title>
         <meta property="og:image" content="/images/message.png" />
         <div
           className="flex min-h-dvh flex-col items-center justify-center overflow-auto px-4 py-10 scheme-dark"
           style={backgroundStyle}
         >
           {brandingConfig?.hasLogo && (
-            <img src={logoUrl} alt="Logo" className="mb-8 max-h-16 w-auto object-contain" />
+            <img src={logoUrl} alt="徽标" className="mb-8 max-h-16 w-auto object-contain" />
           )}
           <div
             className="w-full max-w-xl rounded-lg border p-5"
@@ -258,7 +258,7 @@ export const ViewSharedSecretByIDPage = () => {
             }}
           >
             <h1 className="mb-5 text-lg font-normal" style={{ color: brandingTheme?.textColor }}>
-              View Shared Secret
+              查看共享密钥
             </h1>
             {secretContent}
           </div>
@@ -270,13 +270,13 @@ export const ViewSharedSecretByIDPage = () => {
   // Default: Infisical auth page layout
   return (
     <>
-      <PageTitle title="Securely Share Secrets" />
+      <PageTitle title="安全共享密钥" />
       <meta property="og:image" content="/images/message.png" />
       <AuthPageLayout variant="focused" contentClassName="max-w-xl">
         <div className="flex flex-col items-center">
           <Card className="w-full">
             <CardHeader>
-              <CardTitle>View Shared Secret</CardTitle>
+              <CardTitle>查看共享密钥</CardTitle>
             </CardHeader>
             <CardContent>{secretContent}</CardContent>
           </Card>
@@ -286,7 +286,7 @@ export const ViewSharedSecretByIDPage = () => {
             rel="noopener noreferrer"
             className="mt-4 text-xs text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
           >
-            Share your own secret
+            共享您自己的密钥
           </a>
         </div>
       </AuthPageLayout>

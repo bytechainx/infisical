@@ -29,13 +29,13 @@ export const DeletePolicyDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open={Boolean(policy)} onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${policy?.name ?? "certificate policy"}?`}</AlertDialogTitle>
-          <AlertDialogDescription>You can&apos;t undo this.</AlertDialogDescription>
+          <AlertDialogTitle>{`删除 ${policy?.name ?? "certificate policy"}？`}</AlertDialogTitle>
+          <AlertDialogDescription>此操作无法撤销。</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -55,7 +55,7 @@ export const DeletePolicyDialog = ({
               onDeleted?.();
             }}
           >
-            Delete policy
+            删除策略
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -76,13 +76,13 @@ export const DeleteProfileDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open={Boolean(profile)} onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${profile?.slug ?? "certificate profile"}?`}</AlertDialogTitle>
-          <AlertDialogDescription>You can&apos;t undo this.</AlertDialogDescription>
+          <AlertDialogTitle>{`删除 ${profile?.slug ?? "certificate profile"}？`}</AlertDialogTitle>
+          <AlertDialogDescription>此操作无法撤销。</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -102,7 +102,7 @@ export const DeleteProfileDialog = ({
               onDeleted?.();
             }}
           >
-            Delete profile
+            删除配置文件
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

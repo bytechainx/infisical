@@ -156,15 +156,15 @@ export const DuplicatedSecretsCard = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Duplicated Secrets
+          重复的密钥
           {remainingMinutes != null && (
             <Badge variant="neutral" className="ml-2 font-normal">
-              Updates in {remainingMinutes} {remainingMinutes === 1 ? "minute" : "minutes"}
+              更新于 {remainingMinutes} {remainingMinutes === 1 ? "分钟" : "分钟"}
             </Badge>
           )}
         </CardTitle>
         <CardDescription>
-          <span>Detect secrets that share the same value across environments and paths</span>
+          <span>检测跨环境和路径共享相同值的密钥</span>
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -172,11 +172,11 @@ export const DuplicatedSecretsCard = () => {
         {!isPending && showEnableButton && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>Secret duplication detection is not enabled</EmptyTitle>
-              <EmptyDescription>Enable detection to get started.</EmptyDescription>
+              <EmptyTitle>未启用密钥重复检测</EmptyTitle>
+              <EmptyDescription>启用检测即可开始使用。</EmptyDescription>
               <EmptyContent>
                 <Button variant="project" size="xs" onClick={handleEnableClick}>
-                  Enable Detection
+                  启用检测
                 </Button>
               </EmptyContent>
             </EmptyHeader>
@@ -186,7 +186,7 @@ export const DuplicatedSecretsCard = () => {
           <div className="flex h-[200px] flex-col items-center justify-center gap-3">
             <Loader2Icon className="size-6 animate-spin text-project" />
             <p className="text-sm text-muted">
-              Indexing secrets for duplicate detection. This may take a moment...
+              正在为重复项检测索引密钥，这可能需要一点时间...
             </p>
           </div>
         )}
@@ -194,19 +194,19 @@ export const DuplicatedSecretsCard = () => {
           <div className="flex h-[200px] flex-col items-center justify-center gap-3">
             <AlertTriangleIcon className="size-6 text-danger" />
             <p className="text-sm text-danger">
-              Failed to index secrets: {statusData?.message ?? "Unknown error"}
+              索引密钥失败： {statusData?.message ?? "未知错误"}
             </p>
             <Button variant="outline" onClick={handleRetryClick}>
-              Retry
+              重试
             </Button>
           </div>
         )}
         {!isPending && secretBlindIndexEnabled && groups.length === 0 && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No duplicated secrets found</EmptyTitle>
+              <EmptyTitle>未找到重复密钥</EmptyTitle>
               <EmptyDescription>
-                All secrets across environments and paths have unique values.
+                所有环境和路径中的密钥均具有唯一值。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -225,13 +225,12 @@ export const DuplicatedSecretsCard = () => {
                       <div className="flex items-center gap-2">
                         <LockIcon className="size-3.5 text-muted" />
                         <span className="text-sm text-foreground">
-                          <span className="font-medium">{group.secrets.length} secrets</span> share
-                          an identical value
+                          <span className="font-medium">{group.secrets.length} 密钥</span> 共享相同的值
                         </span>
                       </div>
                       <Badge variant="neutral" className="flex items-center gap-1.5 font-normal">
                         <LayersIcon className="size-3" />
-                        {locationCount} {locationCount === 1 ? "location" : "locations"}
+                        {locationCount} {locationCount === 1 ? "位置" : "位置"}
                       </Badge>
                     </div>
                   </AccordionTrigger>
@@ -240,9 +239,9 @@ export const DuplicatedSecretsCard = () => {
                       <Table containerClassName="rounded-t-none overflow-x-hidden">
                         <TableHeader>
                           <TableRow>
-                            <TableHead className="w-[35%]">Secret Key</TableHead>
-                            <TableHead className="w-[25%]">Environment</TableHead>
-                            <TableHead>Path</TableHead>
+                            <TableHead className="w-[35%]">密钥</TableHead>
+                            <TableHead className="w-[25%]">环境</TableHead>
+                            <TableHead>路径</TableHead>
                             <TableHead variant="action" />
                           </TableRow>
                         </TableHeader>
@@ -286,13 +285,13 @@ export const DuplicatedSecretsCard = () => {
                                             secretPath: entry.secretPath,
                                             environments: [entry.environment.slug]
                                           }}
-                                          aria-label="Go to secret"
+                                          aria-label="前往密钥"
                                         >
                                           <ArrowRightIcon className="size-3.5" />
                                         </Link>
                                       </IconButton>
                                     </TooltipTrigger>
-                                    <TooltipContent>Go to secret folder</TooltipContent>
+                                    <TooltipContent>前往密钥文件夹</TooltipContent>
                                   </Tooltip>
                                 </TooltipProvider>
                               </TableCell>

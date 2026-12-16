@@ -18,23 +18,23 @@ export const QoverySyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Organization</DetailLabel>
+        <DetailLabel>组织</DetailLabel>
         <DetailValue>{organizationName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{projectName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
-        <DetailValue>{environmentId ? `Environment (${environmentName})` : "Project"}</DetailValue>
+        <DetailLabel>范围</DetailLabel>
+        <DetailValue>{environmentId ? `环境 (${environmentName})` : "项目"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Variable Type</DetailLabel>
+        <DetailLabel>变量类型</DetailLabel>
         <DetailValue>
           {variableType === QoveryVariableType.Variable
-            ? "Environment Variable"
-            : "Environment Secret"}
+            ? "环境变量"
+            : "环境密钥"}
         </DetailValue>
       </Detail>
     </>

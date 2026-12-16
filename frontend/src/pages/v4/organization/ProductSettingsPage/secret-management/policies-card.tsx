@@ -44,7 +44,7 @@ export const PoliciesCard = ({
   );
   const { value, save, status, pending } = useAutosave<Policies>({
     value: stored,
-    errorMessage: "Couldn't update Secrets Management policies. Try again.",
+    errorMessage: "无法更新密钥管理策略。请重试。",
     onSave: async (next) => {
       await updateOrganization.mutateAsync({
         orgId: organization.id,
@@ -69,12 +69,12 @@ export const PoliciesCard = ({
 
   return (
     <>
-      <SettingsCard title="Policies" saveStatus={status}>
+      <SettingsCard title="策略" saveStatus={status}>
         <Stack gap={16}>
           <Switch
             layout="row"
-            label="Unique secret sync destinations"
-            description="Each destination can be used by only one secret sync, so syncs can't overwrite each other."
+            label="唯一密钥同步目标"
+            description="每个目标仅可供一个密钥同步使用，以避免同步之间相互覆盖。"
             checked={value.blockDuplicates}
             disabled={pending}
             disabledReason={disabledReason}
@@ -82,8 +82,8 @@ export const PoliciesCard = ({
           />
           <Switch
             layout="row"
-            label="Cross-project secret sharing"
-            description="Secret imports and references can point at folders and secrets in other projects of this organization."
+            label="跨项目密钥共享"
+            description="密钥导入和引用可以指向此组织中其他项目的文件夹和密钥。"
             checked={value.crossProjectSharing}
             disabled={pending}
             disabledReason={disabledReason}
@@ -107,24 +107,23 @@ export const PoliciesCard = ({
       <AlertDialog open={confirmingDisable} onOpenChange={setConfirmingDisable}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>Disable cross-project secret sharing?</AlertDialogTitle>
+            <AlertDialogTitle>禁用跨项目密钥共享？</AlertDialogTitle>
             <AlertDialogDescription>
-              Projects in this organization will no longer be able to share secrets with each other.
+              此组织中的项目将无法再相互共享密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <Alert tone="warn">
             <AlertDescription>
-              Secret imports and references that point to other projects stop resolving, which can
-              break secret syncs and integrations that depend on them.
+              指向其他项目的密钥导入和引用将停止解析，这可能会导致依赖它们的密钥同步和集成中断。
             </AlertDescription>
           </Alert>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => save({ ...value, crossProjectSharing: false })}
             >
-              Disable
+              禁用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

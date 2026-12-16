@@ -7,10 +7,10 @@ export const CopyIdMenuItem = ({ id }: { id: string }) => (
   <DropdownMenuItem
     onClick={async () => {
       if (!(await copyToClipboardOrNotify(id))) return;
-      createNotification({ type: "success", text: "ID copied to clipboard" });
+      createNotification({ type: "success", text: "ID 已复制到剪贴板" });
     }}
   >
     <Copy />
-    Copy ID
+    复制 ID
   </DropdownMenuItem>
 );

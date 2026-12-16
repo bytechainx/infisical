@@ -175,7 +175,7 @@ apiRequest.interceptors.response.use(
         // Refresh failed — clear session and redirect to login
         if (!isRedirecting) {
           signOutToLogin({
-            title: "Session Expired",
+            title: "会话已过期",
             text: "Your session has expired. Redirecting to login page..."
           });
           return Promise.reject(new Error("Session expired - redirecting to login"));
@@ -192,7 +192,7 @@ apiRequest.interceptors.response.use(
       getAuthToken() &&
       !isRedirecting
     ) {
-      signOutToLogin({ title: "Sign in again", text: response.data?.message, endSession: true });
+      signOutToLogin({ title: "重新登录", text: response.data?.message, endSession: true });
       return Promise.reject(
         new Error("Session refused by organization SSO policy - redirecting to login")
       );

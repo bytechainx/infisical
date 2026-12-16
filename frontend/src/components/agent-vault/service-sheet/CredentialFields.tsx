@@ -177,7 +177,7 @@ export const SecretInput = <TName extends SecretName>({
             {isClearable && (
               <InputGroupButton
                 isDisabled={isCleared}
-                aria-label={`Clear ${lowerLabel}`}
+                aria-label={`清除 ${lowerLabel}`}
                 onClick={() => {
                   setIsCleared(true);
                   field.onChange("");
@@ -206,7 +206,7 @@ export const SecretInput = <TName extends SecretName>({
           isOpen={isStoredValueKept}
           className="flex flex-wrap items-center gap-1"
         >
-          Current value uses
+          当前值使用
           <VariableKeyChips keys={storedKeys ?? []} />
         </FieldDescription>
       )}
@@ -248,20 +248,19 @@ export const MemberProvidedToggle = ({
       <HoverCard openDelay={150} closeDelay={150}>
         <HoverCardTrigger asChild>
           <InfoIcon
-            aria-label={`About member-provided ${label.toLowerCase()}s`}
+            aria-label={`关于成员提供的 ${label.toLowerCase()}`}
             className="size-3.5 text-muted"
           />
         </HoverCardTrigger>
         <HoverCardContent className="w-80">
           {about ?? (
             <>
-              <p>Choose who sets the {label.toLowerCase()} the proxy sends for this service.</p>
+              <p>选择由谁设置 {label.toLowerCase()} 代理为此服务发送的。</p>
               <ul className="mt-2 flex list-disc flex-col gap-1 pl-4">
-                <li>Off: you set the {label.toLowerCase()} here, and every session uses it.</li>
+                <li>关闭：由您设置 {label.toLowerCase()} 在此配置后，每个会话都将使用它。</li>
                 <li>
-                  On: each member sets their own from the access bundle page, and a session uses the{" "}
-                  {label.toLowerCase()} of whoever started it, or of the user it was started on
-                  behalf of.
+                  开启：每位成员可在访问包页面自行设置，且会话将使用{" "}
+                  {label.toLowerCase()} 启动该操作的用户，或所代表用户的。
                 </li>
               </ul>
             </>
@@ -272,12 +271,12 @@ export const MemberProvidedToggle = ({
             rel="noopener noreferrer"
             className="mt-2 inline-flex items-center gap-1 underline underline-offset-2 hover:text-foreground"
           >
-            Learn more
+            了解更多
             <ExternalLinkIcon className="size-3" />
           </a>
         </HoverCardContent>
       </HoverCard>
-      <FieldLabel htmlFor={id}>Member provided</FieldLabel>
+      <FieldLabel htmlFor={id}>成员提供</FieldLabel>
       <Toggle
         id={id}
         size="sm"
@@ -297,8 +296,8 @@ export const MemberProvidedInput = ({ label }: { label: string }) => (
     </InputGroupAddon>
     <InputGroupInput
       disabled
-      aria-label={`${label}, set by each member`}
-      placeholder="Member provided"
+      aria-label={`${label}，由每位成员自行设置`}
+      placeholder="成员提供"
     />
   </InputGroup>
 );
@@ -358,7 +357,7 @@ export const CredentialFields = ({
     storedMemberFields.includes(field) &&
     !isMemberProvided(field) && (
       <FieldDescription>
-        Members&apos; saved {label.toLowerCase()}s are deleted when you save.
+        成员已保存的 {label.toLowerCase()}将在保存时删除。
       </FieldDescription>
     );
 
@@ -452,7 +451,7 @@ export const CredentialFields = ({
               <SecretInput
                 field={field}
                 label={secretLabel}
-                placeholder={isBasic ? "Enter the password" : "Enter the token"}
+                placeholder={isBasic ? "输入密码" : "输入令牌"}
                 isError={Boolean(fieldState.error)}
                 isUntouched={isUntouched}
                 hasStoredSecret={hasStoredValue(secretCredentialField)}
@@ -476,7 +475,7 @@ export const CredentialFields = ({
           name="credentialType"
           render={({ field }) => (
             <Field>
-              <FieldLabel>Credential Type</FieldLabel>
+              <FieldLabel>凭据类型</FieldLabel>
               <FieldContent>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger className="w-full">
@@ -492,7 +491,7 @@ export const CredentialFields = ({
                 </Select>
                 {isDeletingAllMemberValues && (
                   <FieldDescription>
-                    Members&apos; saved values for this service are deleted when you save.
+                    保存后，成员为此服务保存的值将被删除。
                   </FieldDescription>
                 )}
               </FieldContent>
@@ -508,11 +507,11 @@ export const CredentialFields = ({
             name="headerName"
             render={({ field, fieldState }) => (
               <Field className="w-56">
-                <FieldLabel>Header Name</FieldLabel>
+                <FieldLabel>请求头名称</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
-                    placeholder="Authorization"
+                    placeholder="授权"
                     isError={Boolean(fieldState.error)}
                   />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -525,7 +524,7 @@ export const CredentialFields = ({
             name="headerPrefix"
             render={({ field, fieldState }) => (
               <Field className="w-28">
-                <FieldLabel>Prefix</FieldLabel>
+                <FieldLabel>前缀</FieldLabel>
                 <FieldContent>
                   <Input {...field} placeholder="Bearer" isError={Boolean(fieldState.error)} />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -547,12 +546,12 @@ export const CredentialFields = ({
                 {fieldLabel("Username", AgentVaultVariableReferenceField.CredentialUsername)}
                 <FieldContent>
                   {isMemberProvided(AgentVaultVariableReferenceField.CredentialUsername) ? (
-                    <MemberProvidedInput label="Username" />
+                    <MemberProvidedInput label="用户名" />
                   ) : (
                     <SecretInput
                       field={field}
-                      label="Username"
-                      placeholder="Enter the username"
+                      label="用户名"
+                      placeholder="输入用户名"
                       isError={Boolean(fieldState.error)}
                       isUntouched={isUsernameUntouched}
                       hasStoredSecret={hasStoredValue(
@@ -593,10 +592,9 @@ export const CredentialFields = ({
 
       {credentialType === AgentVaultCredentialType.Passthrough && (
         <Alert variant="info">
-          <AlertTitle>No credential is attached</AlertTitle>
+          <AlertTitle>未附加凭据</AlertTitle>
           <AlertDescription>
-            The proxy forwards requests to these hosts unchanged. Use this when you need a host to
-            be reachable through a proxy that would otherwise block it.
+            代理会将请求原样转发至这些主机。当您需要通过原本会拦截该主机的代理进行访问时，请使用此项。
           </AlertDescription>
         </Alert>
       )}

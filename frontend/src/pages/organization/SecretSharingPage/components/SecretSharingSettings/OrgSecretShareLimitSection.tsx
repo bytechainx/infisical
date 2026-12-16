@@ -36,7 +36,7 @@ const MIN_SHARED_SECRET_LIFETIME_SECONDS = 5 * 60; // 5 minutes in seconds
 
 const formSchema = z
   .object({
-    maxLifetimeValue: z.number().min(1, "Value must be at least 1"),
+    maxLifetimeValue: z.number().min(1, "值不能小于 1"),
     maxLifetimeUnit: z.enum(["m", "h", "d"], {
       invalid_type_error: "Please select a valid time unit"
     }),
@@ -68,8 +68,8 @@ const formSchema = z
 type TForm = z.infer<typeof formSchema>;
 
 const viewLimitOptions = [
-  { label: "Unlimited", value: false },
-  { label: "Limited", value: true }
+  { label: "无限", value: false },
+  { label: "受限", value: true }
 ];
 
 export const OrgSecretShareLimitSection = () => {
@@ -120,7 +120,7 @@ export const OrgSecretShareLimitSection = () => {
     });
 
     createNotification({
-      text: "Successfully updated secret share limits",
+      text: "密钥共享限制更新成功",
       type: "success"
     });
 
@@ -128,18 +128,17 @@ export const OrgSecretShareLimitSection = () => {
   };
 
   const timeUnits = [
-    { value: "m", label: "Minutes" },
-    { value: "h", label: "Hours" },
-    { value: "d", label: "Days" }
+    { value: "m", label: "分钟" },
+    { value: "h", label: "小时" },
+    { value: "d", label: "天" }
   ];
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Secret Share Limits</CardTitle>
+        <CardTitle>密钥共享限制</CardTitle>
         <CardDescription>
-          These settings establish the maximum limits for all Shared Secret parameters within this
-          organization. Shared secrets cannot be created with values exceeding these limits.
+          这些设置为此组织内的所有共享密钥参数设定了最大限制。创建共享密钥时，参数值不得超过这些限制。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -157,14 +156,13 @@ export const OrgSecretShareLimitSection = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field className="w-full">
                       <FieldLabel>
-                        Max Lifetime
+                        最长生命周期
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Info className="size-3 cursor-help text-muted" />
                           </TooltipTrigger>
                           <TooltipContent className="max-w-xs">
-                            The max amount of time that can be set before the secret share link
-                            expires.
+                            可为密钥共享链接设置的最长过期时间。
                           </TooltipContent>
                         </Tooltip>
                       </FieldLabel>
@@ -190,14 +188,14 @@ export const OrgSecretShareLimitSection = () => {
                   name="maxLifetimeUnit"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel>Time unit</FieldLabel>
+                      <FieldLabel>时间单位</FieldLabel>
                       <Select
                         value={field.value}
                         onValueChange={field.onChange}
                         disabled={!isAllowed}
                       >
                         <SelectTrigger>
-                          <SelectValue placeholder="Select time unit" />
+                          <SelectValue placeholder="选择时间单位" />
                         </SelectTrigger>
                         <SelectContent>
                           {timeUnits.map(({ value, label }) => (
@@ -218,7 +216,7 @@ export const OrgSecretShareLimitSection = () => {
                   name="shouldLimitView"
                   render={({ field: { onChange, value, ...field }, fieldState: { error } }) => (
                     <Field className="w-48">
-                      <FieldLabel>Max Views</FieldLabel>
+                      <FieldLabel>最大查看次数</FieldLabel>
                       <Select
                         value={value.toString()}
                         onValueChange={(e) => onChange(e === "true")}
@@ -272,7 +270,7 @@ export const OrgSecretShareLimitSection = () => {
                   isPending={isSubmitting}
                   isDisabled={!isDirty || !isAllowed}
                 >
-                  Save
+                  保存
                 </Button>
               </div>
             </form>

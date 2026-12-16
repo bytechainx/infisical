@@ -26,9 +26,9 @@ export const OrgIncidentContactsSection = () => {
     <>
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle>Incident Contacts</CardTitle>
+          <CardTitle>事件联系人</CardTitle>
           <CardDescription>
-            Contacts notified in the unlikely event of a severe incident.
+            发生极少见的严重事件时通知的联系人。
           </CardDescription>
           <CardAction>
             <OrgPermissionCan
@@ -43,7 +43,7 @@ export const OrgIncidentContactsSection = () => {
                   onClick={() => handlePopUpOpen("addContact")}
                 >
                   <Plus />
-                  Add Contact
+                  添加联系人
                 </Button>
               )}
             </OrgPermissionCan>

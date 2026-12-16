@@ -115,7 +115,7 @@ export const CaSection = () => {
     await deleteCa({ id, type: CaType.INTERNAL });
 
     createNotification({
-      text: "Successfully deleted CA",
+      text: "CA 删除成功",
       type: "success"
     });
 
@@ -128,7 +128,7 @@ export const CaSection = () => {
     await updateCa({ id: caId, type: CaType.INTERNAL, status });
 
     createNotification({
-      text: `Successfully ${status === CaStatus.ACTIVE ? "enabled" : "disabled"} CA`,
+      text: `已成功 ${status === CaStatus.ACTIVE ? "enabled" : "disabled"} CA`,
       type: "success"
     });
 
@@ -139,12 +139,11 @@ export const CaSection = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Internal Certificate Authorities
+          内部证书颁发机构
           <DocumentationLinkBadge href={PkiDocsUrls.ca.internal} />
         </CardTitle>
         <CardDescription>
-          Private CAs hosted by Infisical. Use them to issue certificates directly or sign other CAs
-          to build a layered setup.
+          由 Infisical 托管的私有 CA。使用它们直接签发证书，或为其他 CA 签名以构建分层架构。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -154,7 +153,7 @@ export const CaSection = () => {
             {(isAllowed) => (
               <Button variant="project" onClick={handleCreateCa} isDisabled={!isAllowed}>
                 <PlusIcon />
-                Create Internal CA
+                创建内部 CA
               </Button>
             )}
           </ProjectPermissionCan>
@@ -169,27 +168,21 @@ export const CaSection = () => {
       <CaCertModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteCa.isOpen}
-        title={`Are you sure you want to remove the CA ${
-          (popUp?.deleteCa?.data as { dn: string })?.dn || ""
-        }?`}
-        description={`This action will delete other CAs and certificates below it in your CA hierarchy. CA certificate expiration alerts that target only this CA are deleted.${
-          pendingDeleteHsmKeyLabel ? pendingDeleteHsmKeyNote : ""
-        }${pendingDeleteAwsKmsKeyArn ? pendingDeleteAwsKmsKeyNote : ""}`}
+        title={`确定要移除 CA ${(popUp?.deleteCa?.data as { dn: string })?.dn || ""} 吗？`}
+        description={`此操作将删除 CA 层级结构中位于其下方的其他 CA 和证书。仅针对此 CA 的 CA 证书过期告警也将被删除。${pendingDeleteHsmKeyLabel ? pendingDeleteHsmKeyNote : ""}${pendingDeleteAwsKmsKeyArn ? pendingDeleteAwsKmsKeyNote : ""}`}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteCa", isOpen)}
         confirmKey="confirm"
         onConfirm={() => onRemoveCaSubmit((popUp?.deleteCa?.data as { caId: string })?.caId)}
       />
       <ConfirmationAlertDialog
         isOpen={popUp.caStatus.isOpen}
-        title={`Are you sure you want to ${
-          (popUp?.caStatus?.data as { status: string })?.status === CaStatus.ACTIVE
+        title={`确定要 ${(popUp?.caStatus?.data as { status: string })?.status === CaStatus.ACTIVE
             ? "enable"
-            : "disable"
-        } the CA ${(popUp?.caStatus?.data as { dn: string })?.dn || ""}?`}
+            : "disable"} CA ${(popUp?.caStatus?.data as { dn: string })?.dn || ""} 吗？`}
         description={
           (popUp?.caStatus?.data as { status: string })?.status === CaStatus.ACTIVE
-            ? "This action will allow the CA to start issuing certificates again."
-            : "This action will prevent the CA from issuing new certificates."
+            ? "此操作将允许 CA 重新开始签发证书。"
+            : "此操作将阻止 CA 签发新证书。"
         }
         onOpenChange={(isOpen) => handlePopUpToggle("caStatus", isOpen)}
         confirmLabel="Confirm"

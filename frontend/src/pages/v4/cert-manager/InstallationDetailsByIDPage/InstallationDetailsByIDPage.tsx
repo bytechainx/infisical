@@ -107,7 +107,7 @@ const detailItems = (installation: TPkiInstallation) => {
       items.push(["Format", PkiCertificateFileFormatLabels[locationDetails.format]]);
   }
   if (installation.locationType === PkiInstallationLocationType.Keystore) {
-    let password: React.ReactNode = <Muted>Not needed</Muted>;
+    let password: React.ReactNode = <Muted>不需要</Muted>;
     if (
       installation.metadata?.keystoreStatus === PkiKeystoreStatus.Locked ||
       installation.metadata?.keystoreStatus === PkiKeystoreStatus.PasswordFailed
@@ -116,7 +116,7 @@ const detailItems = (installation: TPkiInstallation) => {
     else if (installation.hasKeystorePassword)
       password = (
         <Badge tone="ok" dot>
-          Set
+          设置
         </Badge>
       );
     items.push(["Keystore password", password]);
@@ -139,13 +139,13 @@ const ExpiryStatus = ({ cert }: { cert: TPkiInstallationCert }) => {
   if (cert.deletedAt)
     return (
       <Badge tone="outline" dot>
-        Deleted
+        已删除
       </Badge>
     );
   if (!cert.notAfter)
     return (
       <Badge tone="outline" dot>
-        Unknown
+        未知
       </Badge>
     );
   const { variant, label } = getCertValidUntilBadgeDetails(cert.notAfter);
@@ -198,10 +198,10 @@ const InstallationDetail = ({
         </RowLink>
       )
     },
-    { id: "status", header: "Status", width: 160, render: (cert) => <ExpiryStatus cert={cert} /> },
+    { id: "status", header: "状态", width: 160, render: (cert) => <ExpiryStatus cert={cert} /> },
     {
       id: "serial",
-      header: "Serial number",
+      header: "序列号",
       mono: true,
       width: 200,
       text: (cert) => cert.serialNumber ?? "",
@@ -209,13 +209,13 @@ const InstallationDetail = ({
     },
     {
       id: "expires",
-      header: "Expires",
+      header: "到期",
       width: 120,
       render: (cert) => (cert.notAfter ? timestamp(cert.notAfter).slice(0, 12) : null)
     },
     {
       id: "seen",
-      header: "Last seen",
+      header: "上次在线",
       width: 160,
       render: (cert) => (cert.lastSeenAt ? timestamp(cert.lastSeenAt) : null)
     }
@@ -224,13 +224,13 @@ const InstallationDetail = ({
   return (
     <Stack gap={24}>
       <PageHeader
-        breadcrumb={[{ label: "Installations", link: go.link(listHref) }]}
+        breadcrumb={[{ label: "安装", link: go.link(listHref) }]}
         title={installationName(installation)}
         actions={
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button layout="trigger" variant="outline" icon="more">
-                More
+                更多
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -240,7 +240,7 @@ const InstallationDetail = ({
                 }}
               >
                 <Icon name="copy" />
-                Copy installation ID
+                复制安装 ID
               </DropdownMenuItem>
               {isPasswordSettable && (
                 <DropdownMenuItem
@@ -258,7 +258,7 @@ const InstallationDetail = ({
                 onSelect={() => setDeleting(true)}
               >
                 <Icon name="trash" />
-                Delete installation
+                删除安装
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -266,30 +266,30 @@ const InstallationDetail = ({
       />
       {keystoreStatus === PkiKeystoreStatus.PasswordFailed && (
         <Alert tone="bad">
-          <AlertTitle>The saved password did not open this keystore</AlertTitle>
+          <AlertTitle>已保存的密码无法打开此密钥库</AlertTitle>
           <AlertDescription>
             {installation.metadata?.lastError ||
-              "Change the password and the file is scanned again."}
+              "更改密码后，系统将重新扫描该文件。"}
           </AlertDescription>
         </Alert>
       )}
       {keystoreStatus !== PkiKeystoreStatus.PasswordFailed && installation.metadata?.lastError && (
         <Alert tone="warn">
-          <AlertTitle>The last read of this file failed</AlertTitle>
+          <AlertTitle>上次读取此文件失败</AlertTitle>
           <AlertDescription>{installation.metadata.lastError}</AlertDescription>
         </Alert>
       )}
       <DetailLayout
         asideLabel="Installation details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList variant="props" density="compact" items={detailItems(installation)} />
           </Card>
         }
       >
-        <Card variant="framed" flush title="Discovered certificates">
+        <Card variant="framed" flush title="已发现的证书">
           <DataTable
-            label="Discovered certificates"
+            label="已发现的证书"
             rows={installation.certificates ?? []}
             columns={columns}
             getRowId={(cert) => cert.id}
@@ -302,8 +302,8 @@ const InstallationDetail = ({
                   icon="lock"
                   title={
                     keystoreStatus === PkiKeystoreStatus.Locked
-                      ? "This keystore needs a password before its certificates can be read"
-                      : "The certificates in this keystore can be read once the right password is saved"
+                      ? "需要密码才能读取此密钥库中的证书"
+                      : "保存正确的密码后，即可读取此密钥库中的证书"
                   }
                   actions={
                     <Button
@@ -317,7 +317,7 @@ const InstallationDetail = ({
                   }
                 />
               ) : (
-                <EmptyState size="sm" icon="cert" title="No certificates found" />
+                <EmptyState size="sm" icon="cert" title="未找到证书" />
               )
             }
           />
@@ -359,7 +359,7 @@ const Page = () => {
     }
   );
   if (isResolving || access.isPending || isPending)
-    return <Loader size="page" label="Loading installation" />;
+    return <Loader size="page" label="正在加载安装信息" />;
   if (!access.installations(ProjectPermissionPkiCertificateInstallationActions.Read))
     return (
       <AccessRestricted
@@ -375,12 +375,12 @@ const Page = () => {
     return (
       <EmptyState
         icon="server"
-        title="Installation not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到安装"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
             <a href={orgHref(orgId, "/cert-manager/discovery?selectedTab=installations")}>
-              Back to installations
+              返回安装记录
             </a>
           </Button>
         }
@@ -403,7 +403,7 @@ const Page = () => {
 
 export const InstallationDetailsByIDPage = () => (
   <TooltipProvider>
-    <PageTitle title="Installation" />
+    <PageTitle title="安装" />
     <Page />
   </TooltipProvider>
 );

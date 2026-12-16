@@ -128,7 +128,7 @@ export const DataExplorerSidebar = ({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tables..."
+            placeholder="搜索表..."
             className="pl-7 text-xs text-foreground"
           />
         </div>
@@ -146,7 +146,7 @@ export const DataExplorerSidebar = ({
         )}
         {!isLoadingTables && filteredTables.length === 0 && (
           <div className="p-4 text-center text-xs text-accent">
-            {search ? "No matching tables" : "No tables in this schema"}
+            {search ? "无匹配的表" : "此 Schema 中暂无表"}
           </div>
         )}
         {!isLoadingTables && filteredTables.length > 0 && (
@@ -189,7 +189,7 @@ export const DataExplorerSidebar = ({
             onClick={handleOpenInNewTab}
             className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left hover:bg-container-hover"
           >
-            Open in new tab
+            在新标签页中打开
           </button>
         </div>
       )}

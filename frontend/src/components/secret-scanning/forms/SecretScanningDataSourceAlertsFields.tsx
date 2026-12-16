@@ -38,12 +38,12 @@ export const DATA_SOURCE_ALERTS: {
   {
     eventType: AlertEventType.SecretScanningSecretsDetected,
     field: "secretsDetectedAlert",
-    title: "Alert When Secrets Are Detected"
+    title: "检测到密钥时告警"
   },
   {
     eventType: AlertEventType.SecretScanningScanFailed,
     field: "scanFailedAlert",
-    title: "Alert When a Scan Fails"
+    title: "扫描失败时告警"
   }
 ];
 
@@ -123,8 +123,7 @@ export const SecretScanningDataSourceAlertsFields = ({
   if (isAlertsUnavailable) {
     return (
       <p className="text-sm text-danger">
-        Couldn&apos;t load this data source&apos;s alerts. Saving leaves them unchanged. Close and
-        reopen the data source to try again.
+        无法加载此数据源的告警。保存将使其保持不变。请关闭并重新打开数据源以重试。
       </p>
     );
   }
@@ -133,8 +132,8 @@ export const SecretScanningDataSourceAlertsFields = ({
     return (
       <p className="text-sm text-muted">
         {dataSourceId
-          ? "You can't change this data source's alerts. That needs permission to edit data sources."
-          : "You can't choose this data source's alerts. That needs permission to edit data sources. It will get the default alerts, which email project admins when secrets are detected and when a scan fails."}
+          ? "您无法更改此数据源的告警。这需要编辑数据源的权限。"
+          : "您无法选择此数据源的告警。这需要编辑数据源的权限。系统将应用默认告警，即在检测到密钥或扫描失败时向项目管理员发送邮件。"}
       </p>
     );
   }

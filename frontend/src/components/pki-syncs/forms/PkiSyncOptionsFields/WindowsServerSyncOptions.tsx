@@ -38,15 +38,13 @@ export const WindowsServerSyncOptions = ({ isUpdate }: Props) => {
       <ServerExportFormatFields isUpdate={isUpdate} />
       <Field className="mb-4">
         <FieldLabel>
-          File permissions <span className="text-muted">(optional)</span>
+          文件权限 <span className="text-muted">（可选）</span>
           <Tooltip>
             <TooltipTrigger asChild>
               <Info />
             </TooltipTrigger>
             <TooltipContent className="max-w-sm">
-              Grant Windows users or groups access to the delivered files (for example, restrict who
-              can read the private key). Rules are added on top of the destination folder&apos;s
-              inherited permissions.
+              授予 Windows 用户或组对所交付文件的访问权限（例如，限制谁可以读取私钥）。规则将叠加在目标文件夹的继承权限之上。
             </TooltipContent>
           </Tooltip>
         </FieldLabel>
@@ -81,9 +79,9 @@ export const WindowsServerSyncOptions = ({ isUpdate }: Props) => {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent position="popper">
-                        <SelectItem value={WindowsFileAccess.Read}>Read</SelectItem>
-                        <SelectItem value={WindowsFileAccess.Modify}>Modify</SelectItem>
-                        <SelectItem value={WindowsFileAccess.FullControl}>Full Control</SelectItem>
+                        <SelectItem value={WindowsFileAccess.Read}>读取</SelectItem>
+                        <SelectItem value={WindowsFileAccess.Modify}>修改</SelectItem>
+                        <SelectItem value={WindowsFileAccess.FullControl}>完全控制</SelectItem>
                       </SelectContent>
                     </Select>
                     <FieldError errors={[error]} />
@@ -94,7 +92,7 @@ export const WindowsServerSyncOptions = ({ isUpdate }: Props) => {
                 type="button"
                 variant="ghost"
                 size="sm"
-                aria-label="Remove permission rule"
+                aria-label="移除权限规则"
                 className="mt-1"
                 onClick={() => removeAccessRule(index)}
               >
@@ -109,7 +107,7 @@ export const WindowsServerSyncOptions = ({ isUpdate }: Props) => {
               size="sm"
               onClick={() => appendAccessRule({ identity: "", access: WindowsFileAccess.Read })}
             >
-              <Plus className="size-4" /> Add Permission
+              <Plus className="size-4" /> 添加权限
             </Button>
           </div>
         </div>

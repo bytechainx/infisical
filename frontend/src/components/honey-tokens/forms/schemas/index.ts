@@ -6,7 +6,7 @@ import { AwsHoneyTokenSchema } from "./aws-honey-token-schema";
 
 const TriggerAlertChannelsSchema = z
   .array(channelFormSchema)
-  .min(1, "At least one channel is required");
+  .min(1, "至少需要一个渠道");
 
 export type TSavedTriggerAlert = {
   enabled: boolean;

@@ -327,7 +327,7 @@ export const CreateAccountSheet = ({
       },
       {
         onSuccess: (account: { id: string }) => {
-          createNotification({ text: "Account created", type: "success" });
+          createNotification({ text: "账户已创建", type: "success" });
           onOpenChange(false);
           onCreated?.(account.id);
         },
@@ -349,7 +349,7 @@ export const CreateAccountSheet = ({
           if (unmapped.length) {
             createNotification({
               type: "error",
-              title: "Validation Error",
+              title: "校验错误",
               text: unmapped.join(", ")
             });
           }
@@ -372,10 +372,9 @@ export const CreateAccountSheet = ({
       <Sheet open={isOpen} onOpenChange={handleOpenChange}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Add Account</SheetTitle>
+            <SheetTitle>添加账户</SheetTitle>
             <SheetDescription>
-              Pick a folder and an account template. The account inherits its type and governance
-              rules from the selected template.
+              选择一个文件夹和账户模板。该账户将从所选模板继承其类型和治理规则。
             </SheetDescription>
           </SheetHeader>
 
@@ -389,7 +388,7 @@ export const CreateAccountSheet = ({
                     render={({ field }) => (
                       <Field>
                         <FieldLabel>
-                          Folder<span className="text-product-pam">*</span>
+                          文件夹<span className="text-product-pam">*</span>
                         </FieldLabel>
                         <FieldContent>
                           <Select
@@ -403,7 +402,7 @@ export const CreateAccountSheet = ({
                             }}
                           >
                             <SelectTrigger className="w-full">
-                              <SelectValue placeholder="Select folder" />
+                              <SelectValue placeholder="选择文件夹" />
                             </SelectTrigger>
                             <SelectContent position="popper">
                               {folders.map((folder) => (
@@ -421,14 +420,14 @@ export const CreateAccountSheet = ({
                                     >
                                       <span className="flex items-center gap-1.5 text-muted">
                                         <Plus className="size-4" />
-                                        Create folder
+                                        创建文件夹
                                       </span>
                                     </SelectItem>
                                   </div>
                                 </TooltipTrigger>
                                 {!isProductAdmin && (
                                   <TooltipContent side="left">
-                                    Only product admins can create folders
+                                    仅产品管理员可创建文件夹
                                   </TooltipContent>
                                 )}
                               </Tooltip>
@@ -447,7 +446,7 @@ export const CreateAccountSheet = ({
                     <Field className="min-h-0 flex-1">
                       <div className="flex items-center justify-between">
                         <FieldLabel>
-                          Account Template<span className="text-product-pam">*</span>
+                          账户模板<span className="text-product-pam">*</span>
                         </FieldLabel>
                         <Tooltip>
                           <TooltipTrigger asChild>
@@ -464,13 +463,13 @@ export const CreateAccountSheet = ({
                                     params={{ orgId: currentOrg.id }}
                                     target="_blank"
                                   >
-                                    Manage Templates
+                                    管理模板
                                     <ArrowUpRight />
                                   </Link>
                                 </Button>
                               ) : (
                                 <Button variant="ghost" size="xs" className="text-muted" isDisabled>
-                                  Manage Templates
+                                  管理模板
                                   <ArrowUpRight />
                                 </Button>
                               )}
@@ -478,7 +477,7 @@ export const CreateAccountSheet = ({
                           </TooltipTrigger>
                           {!isProductAdmin && (
                             <TooltipContent side="left">
-                              Only product admins can manage templates
+                              仅产品管理员可以管理模板
                             </TooltipContent>
                           )}
                         </Tooltip>
@@ -489,7 +488,7 @@ export const CreateAccountSheet = ({
                             <Search />
                           </InputGroupAddon>
                           <InputGroupInput
-                            placeholder="Search templates..."
+                            placeholder="搜索模板..."
                             value={templateSearch}
                             onChange={(e) => setTemplateSearch(e.target.value)}
                           />
@@ -538,8 +537,8 @@ export const CreateAccountSheet = ({
                           {filteredTemplates.length === 0 && (
                             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
                               {templates.length === 0
-                                ? "No templates yet. Create one from the Account Templates page."
-                                : "No templates match your search."}
+                                ? "暂无模板。请在“账户模板”页面创建一个。"
+                                : "没有符合您搜索条件的模板。"}
                             </div>
                           )}
                         </RadioGroup>
@@ -551,7 +550,7 @@ export const CreateAccountSheet = ({
 
               <SheetFooter className="justify-end border-t">
                 <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   type="button"
@@ -559,7 +558,7 @@ export const CreateAccountSheet = ({
                   isDisabled={!canProceed}
                   onClick={handleContinue}
                 >
-                  Next
+                  下一步
                 </Button>
               </SheetFooter>
             </>
@@ -585,12 +584,12 @@ export const CreateAccountSheet = ({
                   render={({ field, fieldState }) => (
                     <Field>
                       <FieldLabel>
-                        Name<span className="text-product-pam">*</span>
+                        名称<span className="text-product-pam">*</span>
                       </FieldLabel>
                       <FieldContent>
                         <Input
                           {...field}
-                          placeholder="My account"
+                          placeholder="我的账户"
                           isError={!!fieldState.error}
                           autoComplete="off"
                           name="pam-account-name"
@@ -606,11 +605,11 @@ export const CreateAccountSheet = ({
                   name="description"
                   render={({ field, fieldState }) => (
                     <Field>
-                      <FieldLabel>Description</FieldLabel>
+                      <FieldLabel>描述</FieldLabel>
                       <FieldContent>
                         <TextArea
                           {...field}
-                          placeholder="Optional description"
+                          placeholder="可选描述"
                           rows={2}
                           isError={!!fieldState.error}
                         />
@@ -621,7 +620,7 @@ export const CreateAccountSheet = ({
                 />
 
                 <div className="mt-2">
-                  <h3 className="mb-3 text-sm font-normal text-foreground">Connection Details</h3>
+                  <h3 className="mb-3 text-sm font-normal text-foreground">连接详情</h3>
                   <div className="flex flex-col gap-4">
                     <ConnectionDetailsForm
                       control={control}
@@ -631,7 +630,7 @@ export const CreateAccountSheet = ({
                     {needsGateway && (
                       <Field>
                         <FieldLabel>
-                          Gateway<span className="text-product-pam">*</span>
+                          网关<span className="text-product-pam">*</span>
                         </FieldLabel>
                         <FieldContent>
                           <GatewayPicker
@@ -643,10 +642,10 @@ export const CreateAccountSheet = ({
                             isRequired
                             isError={gatewayError}
                           />
-                          {gatewayError && <FieldError>A gateway is required</FieldError>}
+                          {gatewayError && <FieldError>需要网关</FieldError>}
                           {selectedGatewayUnsupported && (
                             <FieldError>
-                              {`Gateway '${selectedGatewayUnsupported}' does not support this account type. Update the gateway, or pick another one.`}
+                              {`网关“${selectedGatewayUnsupported}”不支持此账户类型。请更新该网关或选择其他网关。`}
                             </FieldError>
                           )}
                         </FieldContent>
@@ -658,12 +657,10 @@ export const CreateAccountSheet = ({
                           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
                           <div className="text-sm">
                             <p className="font-medium text-warning">
-                              External recording storage not configured
+                              未配置外部录制存储
                             </p>
                             <p className="mt-1 text-muted">
-                              This account will be created, but it will remain inaccessible until S3
-                              or Azure Blob Storage recording is configured on the account or
-                              template.
+                              此账户将被创建，但在账户或模板上配置 S3 或 Azure Blob Storage 录制之前将无法访问。
                             </p>
                           </div>
                         </div>
@@ -674,7 +671,7 @@ export const CreateAccountSheet = ({
 
                 {(selectedMetadata?.credentialFields.length ?? 0) > 0 && (
                   <div className="mt-2">
-                    <h3 className="mb-3 text-sm font-normal text-foreground">Credentials</h3>
+                    <h3 className="mb-3 text-sm font-normal text-foreground">凭据</h3>
                     <div className="flex flex-col gap-4">
                       <CredentialsForm control={control} setValue={setValue} />
                       <SshCaSetupCallout
@@ -690,10 +687,10 @@ export const CreateAccountSheet = ({
 
               <SheetFooter className="justify-end border-t">
                 <Button type="button" variant="ghost" onClick={() => setStep(1)}>
-                  Back
+                  返回
                 </Button>
                 <Button type="submit" variant="pam" isPending={createAccount.isPending}>
-                  Create
+                  创建
                 </Button>
               </SheetFooter>
             </form>
@@ -707,13 +704,13 @@ export const CreateAccountSheet = ({
             <AlertDialogMedia>
               <AlertTriangle />
             </AlertDialogMedia>
-            <AlertDialogTitle>Discard account setup?</AlertDialogTitle>
+            <AlertDialogTitle>放弃账户设置？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your progress creating this account will be lost.
+              您创建此账户的进度将丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
@@ -721,7 +718,7 @@ export const CreateAccountSheet = ({
                 onOpenChange(false);
               }}
             >
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

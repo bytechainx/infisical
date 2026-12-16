@@ -78,9 +78,9 @@ const PAGE_SIZE = 100;
 const EMBEDDED_PAGE_SIZE = 10;
 
 const tabs = [
-  { value: "audit-logs", label: "Audit logs" },
-  { value: "streams", label: "External log streams" },
-  { value: "settings", label: "Settings" }
+  { value: "audit-logs", label: "审计日志" },
+  { value: "streams", label: "外部日志流" },
+  { value: "settings", label: "设置" }
 ];
 
 const actorTypeLabel: Partial<Record<ActorType, string>> = {
@@ -194,7 +194,7 @@ const makeColumns = (
 ): DataTableColumn<AuditLog>[] => [
   {
     id: "time",
-    header: `Time (${timezone === Timezone.UTC ? "UTC" : "Local"})`,
+    header: `时间（${timezone === Timezone.UTC ? "UTC" : "Local"}）`,
     width: 184,
     mono: true,
     render: (row) => formatTime(row.createdAt, timezone)
@@ -203,7 +203,7 @@ const makeColumns = (
     ? [
         {
           id: "actor",
-          header: "Actor",
+          header: "参与者",
           width: 264,
           maxWidth: 264,
           text: (row: AuditLog) => actorName(row.actor),
@@ -213,7 +213,7 @@ const makeColumns = (
     : []),
   {
     id: "event",
-    header: "Event",
+    header: "事件",
     grow: true,
     minWidth: showActor ? undefined : 240,
     maxWidth: 380,
@@ -252,7 +252,7 @@ const makeColumns = (
   },
   {
     id: "source",
-    header: "Source",
+    header: "来源",
     width: showActor ? 280 : 200,
     render: (row) => (
       <Inline gap={8} align="baseline" wrap={false} style={{ minWidth: 0, overflow: "hidden" }}>
@@ -310,10 +310,10 @@ export const LogDetails = ({
               />
               <Stack gap={8}>
                 <Heading level={3} size="subsection">
-                  Event metadata
+                  事件元数据
                 </Heading>
                 <Json
-                  label="Event metadata"
+                  label="事件元数据"
                   value={metadataOf(log) as JsonValue}
                   defaultExpandDepth={2}
                 />
@@ -361,7 +361,7 @@ const DateRangeControls = ({
     <>
       <ToggleGroup
         type="single"
-        aria-label="Date range"
+        aria-label="日期范围"
         value={range}
         onValueChange={(next) => {
           if (AUDIT_LOG_RANGE_PRESETS.some((item) => item.value === next)) onRangeChange(next);
@@ -374,10 +374,10 @@ const DateRangeControls = ({
         ))}
       </ToggleGroup>
       <DateRangePicker
-        aria-label="Custom date range"
+        aria-label="自定义日期范围"
         commit="apply"
         align="end"
-        placeholder="Custom"
+        placeholder="自定义"
         disabled={{ after: utc ? utcToWallClock(new Date()) : new Date() }}
         value={pickerValue}
         withTime
@@ -389,13 +389,13 @@ const DateRangeControls = ({
       />
       <ToggleGroup
         type="single"
-        aria-label="Time zone"
+        aria-label="时区"
         value={timezone}
         onValueChange={(next) => {
           if (next === Timezone.Local || next === Timezone.UTC) onTimezoneChange(next);
         }}
       >
-        <ToggleGroupItem value={Timezone.Local}>Local</ToggleGroupItem>
+        <ToggleGroupItem value={Timezone.Local}>本地</ToggleGroupItem>
         <ToggleGroupItem value={Timezone.UTC}>UTC</ToggleGroupItem>
       </ToggleGroup>
     </>
@@ -441,7 +441,7 @@ const LogsTable = ({
       ? {
           from: custom.from.getTime(),
           to: Math.min(endOfMinute(custom.to).getTime(), anchor),
-          title: `${formatMoment(custom.from, timezone)} to ${formatMoment(custom.to, timezone)}${utc ? " UTC" : ""}`
+          title: `${formatMoment(custom.from, timezone)} 至 ${formatMoment(custom.to, timezone)}${utc ? " UTC" : ""}`
         }
       : {
           from: anchor - (preset ?? DEFAULT_AUDIT_LOG_RANGE).ms,
@@ -548,7 +548,7 @@ const LogsTable = ({
   const fields: FilterBarField[] = [
     {
       key: "event",
-      label: "Event type",
+      label: "事件类型",
       type: "multi-select",
       searchable: true,
       options: eventTypes.map((type) => ({
@@ -558,7 +558,7 @@ const LogsTable = ({
     },
     {
       key: "class",
-      label: "Event class",
+      label: "事件类别",
       type: "multi-select",
       options: AUDIT_LOG_EVENT_CLASSES.map((eventClass) => ({
         value: eventClass,
@@ -570,7 +570,7 @@ const LogsTable = ({
       : [
           {
             key: "actor",
-            label: "Actor type",
+            label: "操作者类型",
             type: "select" as const,
             options: Object.values(ActorType).map((type) => ({
               value: type,
@@ -582,7 +582,7 @@ const LogsTable = ({
       ? [
           {
             key: "actor_id",
-            label: "Actor",
+            label: "参与者",
             type: "select" as const,
             searchable: true,
             options: withAiActor(actorOptions)
@@ -593,7 +593,7 @@ const LogsTable = ({
       ? [
           {
             key: "actor_id",
-            label: "Actor",
+            label: "参与者",
             type: "select" as const,
             searchable: true,
             options: withAiActor(orgActorOptions),
@@ -607,7 +607,7 @@ const LogsTable = ({
       : [
           {
             key: "project",
-            label: "Project",
+            label: "项目",
             type: "select" as const,
             searchable: true,
             options: projects.map((entry) => ({ value: entry.id, label: entry.name }))
@@ -617,21 +617,21 @@ const LogsTable = ({
       ? [
           {
             key: "environment",
-            label: "Environment",
+            label: "环境",
             type: "text" as const,
             verb: "is",
             placeholder: "production"
           },
           {
             key: "secret_path",
-            label: "Secret path",
+            label: "密钥路径",
             type: "text" as const,
             verb: "is",
             placeholder: "/app/services"
           },
           {
             key: "secret_key",
-            label: "Secret key",
+            label: "密钥",
             type: "text" as const,
             verb: "is",
             placeholder: "API_KEY"
@@ -642,7 +642,7 @@ const LogsTable = ({
       ? [
           {
             key: "certificate",
-            label: "Certificate",
+            label: "证书",
             type: "text" as const,
             verb: "is",
             placeholder: "api.example.com"
@@ -651,7 +651,7 @@ const LogsTable = ({
       : []),
     {
       key: "source",
-      label: "Source",
+      label: "来源",
       type: "select",
       options: Object.values(UserAgentType).map((type) => ({
         value: type,
@@ -723,8 +723,8 @@ const LogsTable = ({
       size="sm"
       media={actorId ? undefined : "bare"}
       icon="history"
-      title={actorId ? `No events in the ${active.title}` : "No events match these filters"}
-      description={actorId ? undefined : `Nothing in the ${active.title}. Try a wider date range.`}
+      title={actorId ? `${active.title} 内暂无事件` : "没有匹配这些筛选条件的事件"}
+      description={actorId ? undefined : `${active.title} 内暂无内容。请尝试更宽的日期范围。`}
       actions={
         filtered ? (
           <Button
@@ -734,7 +734,7 @@ const LogsTable = ({
               reset();
             }}
           >
-            Clear filters
+            清除筛选
           </Button>
         ) : undefined
       }
@@ -757,10 +757,10 @@ const LogsTable = ({
         size="sm"
         media="bare"
         icon="lock"
-        title="Upgrade your plan to view audit logs"
+        title="升级您的方案以查看审计日志"
         actions={
           <Button variant="outline" onClick={onUpgrade}>
-            View plans
+            查看方案
           </Button>
         }
       />
@@ -772,22 +772,22 @@ const LogsTable = ({
         size="sm"
         media="bare"
         icon="alert"
-        title="Couldn't load audit logs"
+        title="无法加载审计日志"
         actions={
           <Button variant="outline" onClick={() => refetch()}>
-            Try again
+            重试
           </Button>
         }
       />
     );
   else if (storage?.storageDisabled)
     empty = (
-      <EmptyState size="sm" media="bare" icon="history" title="Audit log storage is disabled" />
+      <EmptyState size="sm" media="bare" icon="history" title="审计日志存储已禁用" />
     );
 
   const filterBar = (
     <FilterBar
-      label="Audit log filters"
+      label="审计日志筛选器"
       editor="batched"
       fields={fields}
       value={filters}
@@ -830,7 +830,7 @@ const LogsTable = ({
   const table = (
     <DataTable<AuditLog>
       key={[active.from, active.to, JSON.stringify(filters)].join()}
-      label={`Audit log, ${active.title}`}
+      label={`审计日志，${active.title}`}
       rows={rows}
       columns={columns}
       loading={isPending && !onUpgrade}
@@ -855,30 +855,30 @@ const LogsTable = ({
       {!actorId && storage?.volumeWarning && (
         <Alert tone="warn">
           <AlertDescription>
-            Your audit log volume is growing. To keep searches fast, stream logs to an{" "}
+            您的审计日志量正在增长。为保持检索快速，请将日志流式传输至{" "}
             <a
               // v4-check-ignore hand-built-docs-link -- inline link on a product name inside an instructional sentence
               href="https://infisical.com/docs/documentation/platform/audit-log-streams/audit-log-streams"
               target="_blank"
               rel="noopener noreferrer"
             >
-              external destination
+              外部目标
             </a>{" "}
-            or use the{" "}
+            或使用{" "}
             <a
               // v4-check-ignore hand-built-docs-link -- inline link on a product name inside an instructional sentence
               href="https://infisical.com/docs/documentation/platform/audit-logs-clickhouse-setup"
               target="_blank"
               rel="noopener noreferrer"
             >
-              ClickHouse integration
+              ClickHouse 集成
             </a>
             .
           </AlertDescription>
         </Alert>
       )}
       {actorId ? (
-        <Card variant="framed" title="Audit logs" flush footerPlacement="frame" toolbar={filterBar}>
+        <Card variant="framed" title="审计日志" flush footerPlacement="frame" toolbar={filterBar}>
           {table}
         </Card>
       ) : (
@@ -887,13 +887,13 @@ const LogsTable = ({
           <Stack gap={12}>
             <Inline gap={16} align="center" justify="between">
               <Heading level={2} size="subsection">
-                Audit log, {active.title}
+                审计日志， {active.title}
               </Heading>
               {!error && !onUpgrade && (
                 <Meta mono={false}>
                   {isPending
-                    ? "Loading events"
-                    : `Showing ${rows.length.toLocaleString("en-US")}${canLoadMore ? "+" : ""} events`}
+                    ? "正在加载事件"
+                    : `正在显示 ${rows.length.toLocaleString("en-US")}${canLoadMore ? "+" : ""} 条事件`}
                 </Meta>
               )}
             </Inline>
@@ -957,7 +957,7 @@ const OrgAuditLogSettings = () => {
   return (
     <>
       <EventClassesCard
-        description="Choose which organization-level events are recorded. Each project has its own setting."
+        description="选择要记录的组织级事件。每个项目都有各自的设置。"
         settings={settings}
         isPending={isPending}
         error={error}
@@ -967,7 +967,7 @@ const OrgAuditLogSettings = () => {
           openUpgradeGate({
             intent: {
               ...AuditLogsUpgradeIntent,
-              description: "Choose which audit events are recorded."
+              description: "选择要记录的审计事件。"
             },
             paywallKey: "organization.audit-log-settings"
           });
@@ -1004,11 +1004,11 @@ export const AuditLogsPage = () => {
   const activeTab = tabs.some((tab) => tab.value === selectedTab) ? selectedTab : "audit-logs";
   return (
     <Stack gap={24}>
-      <PageTitle title="Audit logs" />
+      <PageTitle title="审计日志" />
       <PageHeader
         scope={scope}
-        title="Audit logs"
-        description="Review who did what in this organization, and when."
+        title="审计日志"
+        description="查看此组织中何人在何时执行了何种操作。"
         badges={
           <DocumentationLink
             href="https://infisical.com/docs/documentation/platform/audit-logs"
@@ -1017,7 +1017,7 @@ export const AuditLogsPage = () => {
         }
         tabs={
           <Tabs
-            label="Audit log sections"
+            label="审计日志部分"
             value={activeTab}
             onValueChange={(next) =>
               navigate({

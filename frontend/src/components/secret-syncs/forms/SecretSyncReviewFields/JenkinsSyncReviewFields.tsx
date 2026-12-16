@@ -14,12 +14,12 @@ export const JenkinsSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{JENKINS_SYNC_SCOPE_LABELS[scope]}</DetailValue>
       </Detail>
       {scope === JenkinsSyncScope.Folder && (
         <Detail>
-          <DetailLabel>Folder</DetailLabel>
+          <DetailLabel>文件夹</DetailLabel>
           <DetailValue>{folderPath}</DetailValue>
         </Detail>
       )}

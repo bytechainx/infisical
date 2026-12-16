@@ -67,10 +67,10 @@ const PolicyActionsMenu = ({
     try {
       await copyToClipboard(policy.id);
       setIsIdCopied.on();
-      createNotification({ type: "info", text: "Approval policy ID copied to clipboard" });
+      createNotification({ type: "info", text: "审批策略 ID 已复制到剪贴板" });
       setTimeout(() => setIsIdCopied.off(), 2000);
     } catch {
-      createNotification({ type: "error", text: "Could not copy to clipboard" });
+      createNotification({ type: "error", text: "无法复制到剪贴板" });
     }
   };
 
@@ -79,27 +79,27 @@ const PolicyActionsMenu = ({
       <Tooltip hoverable delayDuration={50}>
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
-            <IconButton aria-label="More options" variant="ghost" size="xs">
+            <IconButton aria-label="更多选项" variant="ghost" size="xs">
               <EllipsisVerticalIcon />
             </IconButton>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>More options</TooltipContent>
+        <TooltipContent>更多选项</TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="end" sideOffset={5}>
         <DropdownMenuItem onClick={handleCopyId}>
           {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-          Copy ID
+          复制 ID
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => handlePopUpOpen("policy", { policyId: policy.id, policy })}
         >
           <PencilIcon />
-          Edit Policy
+          编辑策略
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => handlePopUpOpen("deletePolicy", { policyId: policy.id })}>
           <Trash2Icon />
-          Delete Policy
+          删除策略
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -136,7 +136,7 @@ export const PoliciesTable = ({ handlePopUpOpen, applicationId }: Props) => {
           <EmptyMedia variant="icon">
             <FileQuestionIcon />
           </EmptyMedia>
-          <EmptyTitle>No certificate approval policies found</EmptyTitle>
+          <EmptyTitle>未找到证书审批策略</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -146,11 +146,11 @@ export const PoliciesTable = ({ handlePopUpOpen, applicationId }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Policy Name</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Profile Name</TableHead>
-          <TableHead>Approval Steps</TableHead>
-          <TableHead>Created</TableHead>
+          <TableHead>策略名称</TableHead>
+          <TableHead>类型</TableHead>
+          <TableHead>配置文件名称</TableHead>
+          <TableHead>审批步骤</TableHead>
+          <TableHead>已创建</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -166,7 +166,7 @@ export const PoliciesTable = ({ handlePopUpOpen, applicationId }: Props) => {
                     <span className="text-sm font-medium text-foreground">{policy.name}</span>
                     {policy.scopeType !== ApprovalPolicyScope.PkiApplication && (
                       <span className="rounded bg-surface-active px-2 py-0.5 text-[10px] tracking-wide text-foreground-secondary">
-                        Legacy
+                        旧版
                       </span>
                     )}
                   </div>
@@ -187,13 +187,13 @@ export const PoliciesTable = ({ handlePopUpOpen, applicationId }: Props) => {
                       </span>
                     ))}
                     {profileNames.length > 3 && (
-                      <span className="text-xs text-muted">+{profileNames.length - 3} more</span>
+                      <span className="text-xs text-muted">+{profileNames.length - 3} 更多</span>
                     )}
                   </div>
                 </TableCell>
                 <TableCell>
                   <span className="text-sm text-foreground-secondary">
-                    {policy.steps.length} step{policy.steps.length !== 1 ? "s" : ""}
+                    {policy.steps.length} 步骤{policy.steps.length !== 1 ? "s" : ""}
                   </span>
                 </TableCell>
                 <TableCell>

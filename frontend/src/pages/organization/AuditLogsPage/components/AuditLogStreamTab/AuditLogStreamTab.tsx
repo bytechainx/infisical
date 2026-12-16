@@ -38,11 +38,11 @@ export const AuditLogStreamsTab = withPermission(
         <Card>
           <CardHeader>
             <CardTitle>
-              Audit Log Streams
+              审计日志流
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/audit-log-streams/audit-log-streams" />
             </CardTitle>
             <CardDescription>
-              Send audit logs from Infisical to external logging providers via HTTP
+              通过 HTTP 将 Infisical 审计日志发送至外部日志提供商
             </CardDescription>
             <CardAction className="flex items-center gap-2">
               <AuditLogStreamAlertAction />
@@ -65,7 +65,7 @@ export const AuditLogStreamsTab = withPermission(
                     }}
                   >
                     <PlusIcon />
-                    Add Log Stream
+                    添加日志流
                   </Button>
                 )}
               </OrgPermissionCan>

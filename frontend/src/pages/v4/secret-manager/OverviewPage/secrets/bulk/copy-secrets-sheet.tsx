@@ -453,8 +453,8 @@ function CopySecretsSession({
     );
     if (unavailable) {
       onToast("bad", {
-        title: `Could not read ${unavailable.name}`,
-        description: "Nothing was copied."
+        title: `无法读取 ${unavailable.name}`,
+        description: "未复制任何内容。"
       });
       return;
     }
@@ -473,9 +473,9 @@ function CopySecretsSession({
     if (result.error) {
       if (result.changed)
         onApply((current) => run(current).next, {
-          title: "Some items were copied before the copy stopped"
+          title: "复制停止前已复制部分项目"
         });
-      onToast("bad", { title: result.error, description: "No further items were copied." });
+      onToast("bad", { title: result.error, description: "未复制其他项。" });
       return;
     }
 
@@ -551,20 +551,20 @@ function CopySecretsSession({
             <SheetTitle
               badges={<DocumentationLink href={DOCUMENTATION_URL} subject="copying secrets" />}
             >
-              Copy secrets
+              复制密钥
             </SheetTitle>
-            <SheetDescription>A one-time copy. Later changes are not synced.</SheetDescription>
+            <SheetDescription>一次性复制。后续更改不会同步。</SheetDescription>
           </SheetHeader>
           <SheetBody className={styles.body}>
             <div className={styles.columns}>
               <section className={styles.side} aria-labelledby="copy-source-contents-heading">
                 <div className={styles.sideHead}>
                   <h3 id="copy-source-contents-heading" className={styles.sideTitle}>
-                    Source
+                    来源
                   </h3>
                   <div className={styles.location}>
                     <Combobox
-                      label="Source environment"
+                      label="源环境"
                       value={sourceEnvironmentSlug}
                       options={sourceEnvironmentOptions}
                       placeholder="Environment..."
@@ -576,7 +576,7 @@ function CopySecretsSession({
                     <Input
                       mono
                       icon="folder"
-                      aria-label="Source path"
+                      aria-label="源路径"
                       value={sourcePath}
                       autoComplete="off"
                       spellCheck={false}
@@ -593,7 +593,7 @@ function CopySecretsSession({
                   )}
                   {unavailableValueCount > 0 && (
                     <SmallText muted aria-live="polite">
-                      {`${unavailableValueCount} selected ${unavailableValueCount === 1 ? "key has" : "keys have"} no value access and will be copied without values. Existing destination values are preserved.`}
+                      {`所选的 ${unavailableValueCount} ${unavailableValueCount === 1 ? "key has" : "keys have"} 无值访问权限，复制时将不包含值。目标中的现有值将保留。`}
                     </SmallText>
                   )}
                 </div>
@@ -611,7 +611,7 @@ function CopySecretsSession({
                     />
                   ) : (
                     <div className={styles.emptyPane}>
-                      <EmptyState size="sm" icon="folder" title="Choose a source environment" />
+                      <EmptyState size="sm" icon="folder" title="选择源环境" />
                     </div>
                   )}
                 </div>
@@ -623,11 +623,11 @@ function CopySecretsSession({
               <section className={styles.side} aria-labelledby="copy-destination-contents-heading">
                 <div className={styles.sideHead}>
                   <h3 id="copy-destination-contents-heading" className={styles.sideTitle}>
-                    Destination
+                    目标
                   </h3>
                   <div className={styles.location}>
                     <Combobox
-                      label="Destination environment"
+                      label="目标环境"
                       value={destinationEnvironmentSlug}
                       options={destinationEnvironmentOptions}
                       placeholder="Environment..."
@@ -636,7 +636,7 @@ function CopySecretsSession({
                     <Input
                       mono
                       icon="folder"
-                      aria-label="Destination path"
+                      aria-label="目标路径"
                       value={destinationPath}
                       autoComplete="off"
                       spellCheck={false}
@@ -646,8 +646,8 @@ function CopySecretsSession({
                   {hasDestinationConflicts && (
                     <SmallText muted aria-live="polite">
                       {shouldOverwrite
-                        ? "Existing destination keys will be overwritten."
-                        : "Choose whether to overwrite or skip conflicting keys when you copy."}
+                        ? "目标位置中现有的键将被覆盖。"
+                        : "选择复制时覆盖还是跳过冲突的密钥。"}
                     </SmallText>
                   )}
                 </div>
@@ -670,7 +670,7 @@ function CopySecretsSession({
                       <EmptyState
                         size="sm"
                         icon="folder"
-                        title="Choose a destination environment"
+                        title="选择目标环境"
                       />
                     </div>
                   )}
@@ -678,9 +678,8 @@ function CopySecretsSession({
               </section>
             </div>
             <SmallText muted>
-              Selected shared secrets and folders are copied directly into{" "}
-              <span className={styles.pathValue}>{normalizedDestinationPath}</span>, including empty
-              folders. Managed secrets, dynamic secrets, and imports are excluded.
+              所选共享密钥和文件夹将直接复制到{" "}
+              <span className={styles.pathValue}>{normalizedDestinationPath}</span>，包括空文件夹。托管密钥、动态密钥和导入的密钥不包含在内。
             </SmallText>
           </SheetBody>
           <SheetFooter className={styles.footer}>
@@ -689,13 +688,13 @@ function CopySecretsSession({
               <div className={styles.overwrite}>
                 <Switch
                   id="copy-secrets-overwrite"
-                  label="Overwrite existing secrets"
+                  label="覆盖现有密钥"
                   checked={shouldOverwrite}
                   onCheckedChange={setShouldOverwrite}
                 />
-                <Tooltip content="Overwrite matching destination keys, including keys hidden by your access.">
+                <Tooltip content="覆盖匹配的目标键，包括受您的访问权限隐藏的键。">
                   <Button type="button" variant="ghost" size="icon-xs" icon="info" iconOnly>
-                    About overwriting existing secrets
+                    关于覆盖现有密钥
                   </Button>
                 </Tooltip>
               </div>
@@ -706,7 +705,7 @@ function CopySecretsSession({
               disabledReason={isReadingValues ? "Wait for the copy to finish" : undefined}
               onClick={onClose}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -715,7 +714,7 @@ function CopySecretsSession({
               loading={isReadingValues}
               onClick={handleSubmit}
             >
-              Copy {selectedFolderPaths.length ? `${selectedItemCount} items` : selectionLabel}
+              复制 {selectedFolderPaths.length ? `${selectedItemCount} 项` : selectionLabel}
             </Button>
           </SheetFooter>
         </SheetContent>
@@ -724,9 +723,9 @@ function CopySecretsSession({
       <AlertDialog open={isConflictDialogOpen} onOpenChange={setIsConflictDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Resolve secret conflicts</AlertDialogTitle>
+            <AlertDialogTitle>解决密钥冲突</AlertDialogTitle>
             <AlertDialogDescription>
-              These secrets already exist at the destination.
+              目标位置已存在这些密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <ul className={styles.conflicts}>
@@ -740,15 +739,15 @@ function CopySecretsSession({
             )}
           </ul>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="outline" onClick={() => handleConflictResolution("skip")}>
-              Skip conflicts
+              跳过冲突
             </AlertDialogAction>
             <AlertDialogAction
               variant="destructive"
               onClick={() => handleConflictResolution("overwrite")}
             >
-              Overwrite conflicts
+              覆盖冲突
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

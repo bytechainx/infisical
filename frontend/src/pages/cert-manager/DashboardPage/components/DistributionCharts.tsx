@@ -48,7 +48,7 @@ const foldTail = (data: TDashboardDistribution[]): Segment[] => {
   return [
     ...head,
     {
-      label: "Other",
+      label: "其他",
       count: tail.reduce((sum, d) => sum + d.count, 0),
       groupedCount: tail.length
     }
@@ -102,7 +102,7 @@ const DonutChart = ({
         {nonZeroData.length === 0 ? (
           <Empty className="h-[200px]">
             <EmptyHeader>
-              <EmptyTitle>No data available</EmptyTitle>
+              <EmptyTitle>暂无可用数据</EmptyTitle>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -183,7 +183,7 @@ const DonutChart = ({
                           </span>
                         </TooltipTrigger>
                         <TooltipContent side="top">
-                          {isOther ? `${entry.groupedCount} more` : formatLabel(entry.label)}
+                          {isOther ? `还有 ${entry.groupedCount} 项` : formatLabel(entry.label)}
                         </TooltipContent>
                       </Tooltip>
                       <span className="shrink-0 text-right text-muted">{pct}</span>
@@ -204,7 +204,7 @@ const DonutChart = ({
                 })}
               </div>
               <div className="mt-2 flex items-center border-t border-border px-1 pt-2 text-xs">
-                <span className="flex-1 font-medium text-foreground">Total</span>
+                <span className="flex-1 font-medium text-foreground">总计</span>
                 <span className="shrink-0 text-right font-semibold text-foreground">{total}</span>
               </div>
             </div>
@@ -223,20 +223,20 @@ export const DistributionCharts = ({ stats, getLink, onNavigate }: Props) => {
     data: TDashboardDistribution[];
   }[] = [
     {
-      title: "By Enrollment Method",
-      subtitle: "Distribution by enrollment type",
+      title: "按注册方式",
+      subtitle: "按注册类型分布",
       chartKey: "enrollmentMethod",
       data: stats.distributions.byEnrollmentMethod
     },
     {
-      title: "By Algorithm",
-      subtitle: "Distribution by key algorithm",
+      title: "按算法",
+      subtitle: "按密钥算法分布",
       chartKey: "algorithm",
       data: stats.distributions.byAlgorithm
     },
     {
-      title: "By Issuing CA",
-      subtitle: "Distribution by certificate authority",
+      title: "按签发 CA",
+      subtitle: "按证书颁发机构分布",
       chartKey: "ca",
       data: stats.distributions.byCA
     }

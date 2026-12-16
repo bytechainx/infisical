@@ -57,7 +57,7 @@ export const OnePassSyncFields = () => {
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the vault exists in the connection&apos;s OnePass instance URL.
+                  请确保该保管库存在于连接的 OnePass 实例 URL 中。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -72,7 +72,7 @@ export const OnePassSyncFields = () => {
                 value={vaults?.find((v) => v.id === value) || null}
                 onValueChange={(option) => onChange(option?.id ?? null)}
                 options={vaults}
-                placeholder="Select a vault..."
+                placeholder="选择保管库..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -88,17 +88,13 @@ export const OnePassSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Value Label (Optional)
+              值标签（可选）
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  It&apos;s the label of the 1Password item field which will hold your secret value.
-                  For example, if you were to sync Infisical secret &apos;foo: bar&apos;, the
-                  1Password item equivalent would have an item title of &apos;foo&apos;, and a field
-                  on that item &apos;value: bar&apos;. The field label &apos;value&apos; is what
-                  gets changed by this option.
+                  这是将保存您密钥值的 1Password 条目字段标签。例如，如果您要同步 Infisical 密钥 'foo: bar'，对应的 1Password 条目将具有标题 'foo'，以及该条目上的字段 'value: bar'。此选项更改的正是字段标签 'value'。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -106,7 +102,7 @@ export const OnePassSyncFields = () => {
               <Input
                 value={value}
                 onChange={onChange}
-                placeholder="value"
+                placeholder="值"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />

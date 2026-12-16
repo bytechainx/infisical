@@ -71,13 +71,13 @@ export const OCIVaultSyncFields = () => {
               id="secret-sync-ocivault-compartment-ocid-label"
               htmlFor="secret-sync-ocivault-compartment-ocid"
             >
-              Compartment
+              区间
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the compartment exists and that the connection has permission to view it.
+                  请确保该区间存在，且连接具有查看权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -96,7 +96,7 @@ export const OCIVaultSyncFields = () => {
                   setValue("destinationConfig.keyOcid", "");
                 }}
                 options={compartments}
-                placeholder="Select a compartment..."
+                placeholder="选择区间..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -123,8 +123,7 @@ export const OCIVaultSyncFields = () => {
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the vault exists in the selected compartment and that the connection has
-                  permission to view it.
+                  请确保所选区间中存在该保管库，且连接具有查看权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -142,7 +141,7 @@ export const OCIVaultSyncFields = () => {
                   setValue("destinationConfig.keyOcid", "");
                 }}
                 options={vaults}
-                placeholder="Select a vault..."
+                placeholder="选择保管库..."
                 getOptionLabel={(option) => option.displayName}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -163,14 +162,13 @@ export const OCIVaultSyncFields = () => {
               id="secret-sync-ocivault-key-ocid-label"
               htmlFor="secret-sync-ocivault-key-ocid"
             >
-              Encryption Key
+              加密密钥
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the key exists in the selected vault and that the connection has permission
-                  to view it.
+                  请确保所选保管库中存在该密钥，且连接具有查看权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -187,7 +185,7 @@ export const OCIVaultSyncFields = () => {
                   onChange(option?.id ?? null);
                 }}
                 options={keys}
-                placeholder="Select a key..."
+                placeholder="选择一个密钥..."
                 getOptionLabel={(option) => option.displayName}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

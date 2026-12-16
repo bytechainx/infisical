@@ -81,81 +81,71 @@ export const RemoveFolderAccessDialog = ({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           {isExpired && expiry && (
             <AlertDialogDescription>
-              This {tierLabel} grant for{" "}
-              <span className="font-medium text-foreground">{actor?.name}</span> expired on{" "}
-              {formatExpiryFull(expiry.expiresAt)} and no longer applies in{" "}
-              <span className="font-mono text-foreground">{folderPath}</span>. Clearing it does not
-              change their access.
+              此 {tierLabel} 授权给{" "}
+              <span className="font-medium text-foreground">{actor?.name}</span> 过期于{" "}
+              {formatExpiryFull(expiry.expiresAt)} 且不再适用于{" "}
+              <span className="font-mono text-foreground">{folderPath}</span>。清除该项不会更改其访问权限。
             </AlertDialogDescription>
           )}
           {!isExpired && inheritedAccess && (
             <AlertDialogDescription>
-              The {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
-              will fall back to{" "}
-              <span className="font-medium text-foreground">{inheritedTierLabel}</span>, inherited
-              from <span className="font-mono text-foreground">{inheritedAccess.secretPath}</span>,
-              in <span className="font-mono text-foreground">{folderPath}</span> on{" "}
-              {environmentName}.{tierLabel ? ` This ${tierLabel} grant` : " This grant"} currently
-              replaces it here, so removing it can broaden or narrow their access.
+              该 {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
+              将回退至{" "}
+              <span className="font-medium text-foreground">{inheritedTierLabel}</span>，继承自 <span className="font-mono text-foreground">{inheritedAccess.secretPath}</span>，位于 <span className="font-mono text-foreground">{folderPath}</span> 于{" "}
+              {environmentName}.{tierLabel ? `此 ${tierLabel} 授权` : "此授权"} 当前在此处替换了它，因此移除它可能会扩大或缩小其访问权限。
             </AlertDialogDescription>
           )}
           {!isExpired && !inheritedAccess && isOverride && (
             <AlertDialogDescription>
-              The {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
-              will fall back to their{" "}
-              <span className="font-medium text-foreground">{roleNames}</span> project role in{" "}
-              <span className="font-mono text-foreground">{folderPath}</span> on {environmentName}.
-              {tierLabel ? ` This ${tierLabel} override` : " This override"} currently replaces that
-              role here, so removing it can broaden or narrow their access.
+              该 {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
+              将回退至其{" "}
+              <span className="font-medium text-foreground">{roleNames}</span> 项目角色位于{" "}
+              <span className="font-mono text-foreground">{folderPath}</span> 于 {environmentName}.
+              {tierLabel ? `此 ${tierLabel} 覆盖` : "此覆盖"} 当前在此处替换了该角色，因此移除它可能会扩大或缩小其访问权限。
             </AlertDialogDescription>
           )}
           {!isExpired && !inheritedAccess && isRoleContextKnown && !isOverride && (
             <AlertDialogDescription>
-              The {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
-              will lose access to <span className="font-mono text-foreground">{folderPath}</span> on{" "}
-              {environmentName}. No project role grants them access to this folder.
+              该 {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
+              将无法再访问 <span className="font-mono text-foreground">{folderPath}</span> 于{" "}
+              {environmentName}。没有任何项目角色授予其访问此文件夹的权限。
             </AlertDialogDescription>
           )}
           {!isExpired && !inheritedAccess && !isRoleContextKnown && (
             <AlertDialogDescription>
-              The {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
-              will fall back to their project role permissions in{" "}
-              <span className="font-mono text-foreground">{folderPath}</span> on {environmentName}.
-              {tierLabel ? ` This ${tierLabel} grant` : " This grant"} currently replaces those
-              permissions here, so removing it can change their access.
+              该 {actorKind} <span className="font-medium text-foreground">{actor?.name}</span>{" "}
+              将回退至其在此位置的项目角色权限：{" "}
+              <span className="font-mono text-foreground">{folderPath}</span> 于 {environmentName}.
+              {tierLabel ? `此 ${tierLabel} 授权` : "此授权"} 当前在此处替换了这些权限，因此移除它可能会更改其访问权限。
             </AlertDialogDescription>
           )}
           {!isExpired && isRecursive && !inheritedAccess && (
             <AlertDialogDescription>
-              This access also applies to the subfolders of{" "}
-              <span className="font-mono text-foreground">{folderPath}</span>. Removing it returns
-              them to their project roles in those subfolders too, except where they have a role set
-              on the subfolder itself.
+              此访问权限同样适用于以下文件夹的子文件夹：{" "}
+              <span className="font-mono text-foreground">{folderPath}</span>。移除后，他们在这些子文件夹中的权限也将恢复为其项目角色，除非在子文件夹本身另行设置了角色。
             </AlertDialogDescription>
           )}
           {!isExpired && isRecursive && inheritedAccess && (
             <AlertDialogDescription>
-              This access also applies to the subfolders of{" "}
-              <span className="font-mono text-foreground">{folderPath}</span>. Removing it returns
-              them to <span className="font-medium text-foreground">{inheritedTierLabel}</span> from{" "}
-              <span className="font-mono text-foreground">{inheritedAccess.secretPath}</span> in
-              those subfolders too, except where they have a role set on the subfolder itself.
+              此访问权限同样适用于以下文件夹的子文件夹：{" "}
+              <span className="font-mono text-foreground">{folderPath}</span>。移除后将使他们恢复为 <span className="font-medium text-foreground">{inheritedTierLabel}</span> 来自{" "}
+              <span className="font-mono text-foreground">{inheritedAccess.secretPath}</span> 在这些子文件夹中也生效，除非在子文件夹本身上单独设置了角色。
             </AlertDialogDescription>
           )}
           {isTemporary && expiry && (
             <AlertDialogDescription>
-              It would otherwise expire in {expiry.value}, on {formatExpiryFull(expiry.expiresAt)}.
+              否则它将在 {expiry.value}，位于 {formatExpiryFull(expiry.expiresAt)}.
             </AlertDialogDescription>
           )}
           {!isExpired && isSelf && (
             <AlertDialogDescription>
-              This is your own access. Removing it can stop you from managing access to this folder.
+              这是您自己的访问权限。移除它可能会导致您无法管理对此文件夹的访问。
             </AlertDialogDescription>
           )}
         </AlertDialogHeader>
 
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant={confirmVariant}
             isPending={isPending}

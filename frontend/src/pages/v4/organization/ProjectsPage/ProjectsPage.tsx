@@ -81,7 +81,7 @@ const ProductStats = ({
     return link ? (
       <CipherLink link={link} className={styles.setUp}>
         <Icon icon={ArrowRightIcon} size="var(--cipher-size-icon-small)" />
-        Set up now
+        立即设置
       </CipherLink>
     ) : null;
   return (
@@ -109,9 +109,9 @@ export const ProjectsPage = () => {
   return (
     <TooltipProvider>
       <Stack gap={32}>
-        <PageTitle title="Projects" />
+        <PageTitle title="项目" />
         <PageHeader
-          title={`${organization.isSubOrganization ? "Sub-organization" : "Organization"} overview`}
+          title={`${organization.isSubOrganization ? "Sub-organization" : "Organization"} 概览`}
         />
         {demoProject && (
           <Item
@@ -119,7 +119,7 @@ export const ProjectsPage = () => {
             variant="outline"
             icon={productOf(demoProject.type).folder}
             title={demoProject.name}
-            description={`Continue in ${productOf(demoProject.type).label}`}
+            description={`在 ${productOf(demoProject.type).label} 中继续`}
             actions={<Icon name="chev-right" size={16} />}
           >
             <a href={orgHref(orgId, `${projectBase(demoProject.type, demoProject.id)}/overview`)}>
@@ -170,7 +170,7 @@ export const ProjectsPage = () => {
               <TooltipText
                 asChild
                 key={product.type}
-                content={`You don't have access to ${product.label}. Ask an organization admin for access.`}
+                content={`您无权访问 ${product.label}。请向组织管理员申请访问权限。`}
               >
                 {card}
               </TooltipText>

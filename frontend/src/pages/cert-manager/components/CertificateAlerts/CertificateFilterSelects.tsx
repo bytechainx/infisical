@@ -98,7 +98,7 @@ export const ApplicationFilterSelect = (props: Props) => {
       options={options}
       isLoading={isPending}
       onSearchChange={setSearch}
-      placeholder="Select applications"
+      placeholder="选择应用"
     />
   );
 };
@@ -122,7 +122,7 @@ export const ProfileFilterSelect = (props: Props) => {
       options={options}
       isLoading={isPending}
       onSearchChange={setSearch}
-      placeholder="Select profiles"
+      placeholder="选择配置文件"
     />
   );
 };
@@ -148,7 +148,7 @@ export const SignerFilterSelect = (props: Props) => {
       options={options}
       isLoading={isPending}
       onSearchChange={setSearch}
-      placeholder="Select signers"
+      placeholder="选择签名者"
       getStatusBadge={(status) =>
         status === SignerStatus.Active
           ? null
@@ -174,7 +174,7 @@ export const CaFilterSelect = (props: Props) => {
       kind={CertificateFilterKind.CertificateAuthorities}
       options={options}
       isLoading={isPending}
-      placeholder="Select CAs"
+      placeholder="选择 CA"
       getStatusBadge={(status) =>
         status === CaStatus.ACTIVE
           ? null
@@ -195,6 +195,6 @@ export const SourceFilterSelect = (props: Props) => (
     kind={CertificateFilterKind.Sources}
     options={SOURCE_OPTIONS}
     isLoading={false}
-    placeholder="Select sources"
+    placeholder="选择源"
   />
 );

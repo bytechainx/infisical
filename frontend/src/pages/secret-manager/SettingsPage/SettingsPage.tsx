@@ -27,46 +27,46 @@ export const SettingsPage = () => {
   const tabs = [
     {
       name: "General",
-      description: "Manage your project's name, audit log retention, and delete protection.",
+      description: "管理您的项目名称、审计日志保留期和删除保护。",
       key: "tab-project-general",
       Component: ProjectGeneralTab
     },
     {
       name: "Environments",
       description:
-        "Define the environments your secrets live in, such as development, staging, and production.",
+        "定义密钥所在的环境，例如开发环境、预发布环境和生产环境。",
       key: "tab-secret-environments",
       Component: EnvironmentsTab
     },
     {
       name: "Tags",
-      description: "Organize secrets with tags to make them easier to find and govern.",
+      description: "使用标签整理密钥，使其更易于查找和治理。",
       key: "tab-secret-tags",
       Component: TagsTab
     },
     {
       name: "Policies",
       description:
-        "Configure validation rules, retention, cross-project sharing, and other behaviors that govern this project's secrets.",
+        "配置校验规则、保留策略、跨项目共享以及其他管理本项目密钥的行为。",
       key: "tab-secret-policies",
       Component: PoliciesTab
     },
     {
       name: "Encryption",
-      description: "Choose the Key Management System used to encrypt this project's data.",
+      description: "选择用于加密此项目数据的密钥管理系统。",
       key: "tab-project-encryption",
       isHidden: currentProject?.version !== ProjectVersion.V3,
       Component: EncryptionTab
     },
     {
       name: "Workflow Integrations",
-      description: "Connect Slack and Microsoft Teams for approval and notification workflows.",
+      description: "连接 Slack 和 Microsoft Teams 以支持审批和通知工作流。",
       key: "tab-workflow-integrations",
       Component: WorkflowIntegrationTab
     },
     {
       name: "Webhooks",
-      description: "Manage webhooks that notify external services when your secrets change.",
+      description: "管理在密钥变更时通知外部服务的 Webhook。",
       key: "tab-project-webhooks",
       Component: WebhooksTab
     }

@@ -44,7 +44,7 @@ const SlackChannelsWithoutAccess = ({ index }: Props) => {
 
   return (
     <Field>
-      <FieldLabel>Slack channels</FieldLabel>
+      <FieldLabel>Slack 频道</FieldLabel>
       <FieldContent>
         {savedChannels.length > 0 && (
           <p className="text-sm text-foreground">
@@ -52,8 +52,7 @@ const SlackChannelsWithoutAccess = ({ index }: Props) => {
           </p>
         )}
         <FieldDescription>
-          Picking a Slack integration and channels needs permission to read organization settings.
-          Ask an organization admin, or select Webhook URL instead.
+          选择 Slack 集成和频道需要读取组织设置的权限。请联系组织管理员，或改为选择 Webhook URL。
         </FieldDescription>
         <FieldError
           errors={[
@@ -129,14 +128,14 @@ const SlackChannelPickers = ({ index }: Props) => {
       target="_blank"
       className="underline underline-offset-2"
     >
-      Workflow Integrations
+      工作流集成
     </Link>
   );
 
   return (
     <>
       <Field>
-        <FieldLabel htmlFor={`${channelPath}-slackIntegration`}>Slack integration</FieldLabel>
+        <FieldLabel htmlFor={`${channelPath}-slackIntegration`}>Slack 集成</FieldLabel>
         <FieldContent>
           <Controller
             control={control}
@@ -146,7 +145,7 @@ const SlackChannelPickers = ({ index }: Props) => {
               return (
                 <Combobox
                   id={`${channelPath}-slackIntegration`}
-                  placeholder="Select a Slack integration..."
+                  placeholder="选择 Slack 集成..."
                   searchAriaLabel="Search Slack integrations"
                   options={integrations}
                   value={selected ?? null}
@@ -159,10 +158,10 @@ const SlackChannelPickers = ({ index }: Props) => {
                   }}
                   emptyMessage={
                     integrationsQuery.isError ? (
-                      "Could not load Slack integrations. Close this list and open it again to retry."
+                      "无法加载 Slack 集成。请关闭此列表并重新打开以重试。"
                     ) : (
                       <span>
-                        No Slack integrations found. Connect one under {integrationsLink} first.
+                        未找到 Slack 集成。请前往 {integrationsLink} 首先。
                       </span>
                     )
                   }
@@ -194,7 +193,7 @@ const SlackChannelPickers = ({ index }: Props) => {
       </Field>
 
       <Field>
-        <FieldLabel htmlFor={`${channelPath}-slackChannels`}>Slack channels</FieldLabel>
+        <FieldLabel htmlFor={`${channelPath}-slackChannels`}>Slack 频道</FieldLabel>
         <FieldContent>
           <Controller
             control={control}
@@ -207,7 +206,7 @@ const SlackChannelPickers = ({ index }: Props) => {
                   multiple
                   id={`${channelPath}-slackChannels`}
                   placeholder={
-                    workflowIntegrationId ? "Add Slack channels..." : "Select an integration first"
+                    workflowIntegrationId ? "添加 Slack 频道..." : "请先选择集成"
                   }
                   searchAriaLabel="Search Slack channels"
                   options={slackChannels.filter(
@@ -226,19 +225,19 @@ const SlackChannelPickers = ({ index }: Props) => {
                   }
                   emptyMessage={
                     channelsQuery.isError
-                      ? "Could not load channels from Slack. If this keeps happening, reconnect the integration under Workflow Integrations."
-                      : "No channels found. Private channels appear once the Infisical app is added to them."
+                      ? "无法从 Slack 加载频道。如果此问题持续出现，请在“工作流集成”下重新连接该集成。"
+                      : "未找到频道。将 Infisical 应用添加到私有频道后，这些频道就会显示。"
                   }
                   getOptionValue={(channel) => channel.id}
                   getOptionLabel={(channel) => `#${channel.name}`}
                   renderValue={(channel) => {
                     if (isMissingChannel(channel)) {
                       return (
-                        <span className="text-warning">#{channel.name} (not found in Slack)</span>
+                        <span className="text-warning">#{channel.name} （在 Slack 中未找到）</span>
                       );
                     }
                     if (archivedChannelIds.has(channel.id)) {
-                      return <span className="text-warning">#{channel.name} (archived)</span>;
+                      return <span className="text-warning">#{channel.name} （已归档）</span>;
                     }
                     return `#${channel.name}`;
                   }}
@@ -250,8 +249,7 @@ const SlackChannelPickers = ({ index }: Props) => {
             }}
           />
           <FieldDescription>
-            Up to {MAX_SLACK_APP_CHANNELS} channels. To post to a private channel, add the Infisical
-            app to it in Slack first.
+            最多 {MAX_SLACK_APP_CHANNELS} 频道。如需向私有频道发送消息，请先在 Slack 中将 Infisical 应用添加到该频道。
           </FieldDescription>
           <FieldError errors={[channelErrors?.slackChannels as { message?: string } | undefined]} />
         </FieldContent>

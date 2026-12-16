@@ -12,21 +12,21 @@ export const NATIVE_SERVICE_META: Record<
     label: "PostgreSQL",
     image: "Postgres.png",
     icon: DatabaseIcon,
-    description: "Run SQL against a PostgreSQL database.",
+    description: "在 PostgreSQL 数据库上运行 SQL。",
     aliases: ["database", "db", "sql", "psql"]
   },
   [AgentVaultServiceType.Mysql]: {
     label: "MySQL",
     image: "MySql.png",
     icon: DatabaseIcon,
-    description: "Run SQL against a MySQL database.",
+    description: "在 MySQL 数据库上运行 SQL。",
     aliases: ["database", "db", "sql"]
   },
   [AgentVaultServiceType.Ssh]: {
     label: "SSH",
     image: "SSH.png",
     icon: SquareTerminalIcon,
-    description: "Run commands on a server over SSH.",
+    description: "通过 SSH 在服务器上运行命令。",
     aliases: ["server", "shell", "terminal"]
   }
 };

@@ -65,7 +65,7 @@ export const PortainerSyncFields = () => {
               id="secret-sync-portainer-environment-id-label"
               htmlFor="secret-sync-portainer-environment-id"
             >
-              Environment
+              环境
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -81,7 +81,7 @@ export const PortainerSyncFields = () => {
                   setValue("destinationConfig.stackId", undefined as unknown as number);
                 }}
                 options={environments}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => String(option.id)}
                 modal
@@ -100,7 +100,7 @@ export const PortainerSyncFields = () => {
               id="secret-sync-portainer-stack-id-label"
               htmlFor="secret-sync-portainer-stack-id"
             >
-              Stack
+              堆栈
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -113,7 +113,7 @@ export const PortainerSyncFields = () => {
                 value={environmentStacks.find((stack) => stack.id === value) ?? null}
                 onValueChange={(option) => onChange(option?.id)}
                 options={environmentStacks}
-                placeholder="Select a stack..."
+                placeholder="选择堆栈..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => String(option.id)}
                 modal

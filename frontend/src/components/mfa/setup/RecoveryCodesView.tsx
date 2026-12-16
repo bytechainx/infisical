@@ -45,7 +45,7 @@ export const RecoveryCodesView = ({ recoveryCodes, onSaved, acknowledgment }: Pr
       onSaved?.();
     } catch {
       createNotification({
-        text: "Failed to copy recovery codes. Please download them instead.",
+        text: "复制恢复码失败。请改为下载恢复码。",
         type: "error"
       });
     }
@@ -65,10 +65,10 @@ export const RecoveryCodesView = ({ recoveryCodes, onSaved, acknowledgment }: Pr
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Button variant="neutral" isFullWidth onClick={handleDownload}>
-          <DownloadIcon /> Download
+          <DownloadIcon /> 下载
         </Button>
         <Button variant="outline" isFullWidth onClick={handleCopy}>
-          <CopyIcon /> {copied ? "Copied" : "Copy"}
+          <CopyIcon /> {copied ? "已复制" : "复制"}
         </Button>
       </div>
       {acknowledgment && (
@@ -86,7 +86,7 @@ export const RecoveryCodesView = ({ recoveryCodes, onSaved, acknowledgment }: Pr
                 acknowledgment.labelClassName ?? "text-foreground"
               }`}
             >
-              I have saved my recovery codes in a safe place
+              我已将恢复代码保存在安全的地方
             </FieldLabel>
           </div>
           <Button

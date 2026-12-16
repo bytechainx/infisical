@@ -54,43 +54,43 @@ export const CONSTRAINT_OPTIONS: {
 }[] = [
   {
     type: ConstraintType.MinLength,
-    label: "Min Length",
-    description: "Minimum character count",
+    label: "最小长度",
+    description: "最少字符数",
     placeholder: 8,
     icon: RulerIcon
   },
   {
     type: ConstraintType.MaxLength,
-    label: "Max Length",
-    description: "Maximum character count",
+    label: "最大长度",
+    description: "最大字符数",
     placeholder: 256,
     icon: RulerIcon
   },
   {
     type: ConstraintType.RegexPattern,
-    label: "Regex Pattern",
-    description: "Must match a regular expression",
+    label: "正则表达式模式",
+    description: "必须匹配正则表达式",
     placeholder: "^[A-Z_]+$",
     icon: HashIcon
   },
   {
     type: ConstraintType.RequiredPrefix,
-    label: "Required Prefix",
-    description: "Must start with specific text",
+    label: "必需前缀",
+    description: "必须以指定文本开头",
     placeholder: "PREFIX-",
     icon: TextCursorInputIcon
   },
   {
     type: ConstraintType.RequiredSuffix,
-    label: "Required Suffix",
-    description: "Must end with specific text",
+    label: "必需后缀",
+    description: "必须以指定文本结尾",
     placeholder: "-SUFFIX",
     icon: TextIcon
   },
   {
     type: ConstraintType.PreventValueReuse,
-    label: "Prevent Value Reuse",
-    description: "Reject values already in use",
+    label: "禁止复用值",
+    description: "拒绝已使用的值",
     cardDescription: "Rejects an update when the new value matches a value already in use.",
     placeholder: 10,
     icon: EqualNotIcon,
@@ -129,39 +129,39 @@ export type TProviderOption<T extends string> = {
 };
 
 export const DYNAMIC_SECRET_PROVIDER_OPTIONS: TProviderOption<DynamicSecretRuleProvider>[] = [
-  { value: DynamicSecretRuleProvider.SqlDatabase, label: "SQL Database", icon: DatabaseIcon },
+  { value: DynamicSecretRuleProvider.SqlDatabase, label: "SQL 数据库", icon: DatabaseIcon },
   { value: DynamicSecretRuleProvider.Milvus, label: "Milvus", icon: LayersIcon }
 ];
 
 export const SECRET_ROTATION_PROVIDER_OPTIONS: TProviderOption<SecretRotationRuleProvider>[] = [
   {
     value: SecretRotationRuleProvider.PostgresCredentials,
-    label: "PostgreSQL Credentials",
+    label: "PostgreSQL 凭据",
     icon: DatabaseIcon
   },
   {
     value: SecretRotationRuleProvider.MySqlCredentials,
-    label: "MySQL Credentials",
+    label: "MySQL 凭据",
     icon: DatabaseIcon
   },
   {
     value: SecretRotationRuleProvider.MsSqlCredentials,
-    label: "MsSQL Credentials",
+    label: "MsSQL 凭据",
     icon: DatabaseIcon
   },
   {
     value: SecretRotationRuleProvider.OracleDBCredentials,
-    label: "OracleDB Credentials",
+    label: "OracleDB 凭据",
     icon: DatabaseIcon
   },
   {
     value: SecretRotationRuleProvider.UnixLinuxLocalAccount,
-    label: "Unix/Linux Local Account",
+    label: "Unix/Linux 本地账户",
     icon: TerminalIcon
   },
   {
     value: SecretRotationRuleProvider.LdapPassword,
-    label: "LDAP Password",
+    label: "LDAP 密码",
     icon: KeyRoundIcon
   }
 ];
@@ -191,7 +191,7 @@ export const constraintSchema = z
     checkOtherSecretsInScope: z.boolean().optional()
   })
   .refine((c) => c.type === ConstraintType.PreventValueReuse || c.value.length > 0, {
-    message: "Value is required",
+    message: "值为必填项",
     path: ["value"]
   })
   .superRefine((c, ctx) => {
@@ -255,35 +255,35 @@ const duplicateConstraintRefinement = (
 const staticSecretsInputsSchema = z.object({
   constraints: z
     .array(constraintSchema)
-    .min(1, "At least one constraint is required")
-    .refine(duplicateConstraintRefinement, { message: "Duplicate constraint for the same target" })
+    .min(1, "至少需要一个约束条件")
+    .refine(duplicateConstraintRefinement, { message: "同一目标存在重复约束" })
 });
 
 const dynamicSecretsInputsSchema = z.object({
   providers: z
     .array(z.nativeEnum(DynamicSecretRuleProvider))
-    .min(1, "Select at least one provider"),
+    .min(1, "请至少选择一个提供商"),
   constraints: z
     .array(constraintSchema)
-    .min(1, "At least one constraint is required")
-    .refine(duplicateConstraintRefinement, { message: "Duplicate constraint for the same target" })
+    .min(1, "至少需要一个约束条件")
+    .refine(duplicateConstraintRefinement, { message: "同一目标存在重复约束" })
 });
 
 const secretRotationsInputsSchema = z.object({
   providers: z
     .array(z.nativeEnum(SecretRotationRuleProvider))
-    .min(1, "Select at least one provider"),
+    .min(1, "请至少选择一个提供商"),
   constraints: z
     .array(constraintSchema)
-    .min(1, "At least one constraint is required")
-    .refine(duplicateConstraintRefinement, { message: "Duplicate constraint for the same target" })
+    .min(1, "至少需要一个约束条件")
+    .refine(duplicateConstraintRefinement, { message: "同一目标存在重复约束" })
 });
 
 export const ruleFormSchema = z.object({
-  name: z.string().min(1, "Name is required").max(100),
+  name: z.string().min(1, "名称为必填项").max(100),
   description: z.string().max(500).optional(),
   environment: z.string().nullable().default(null),
-  folderPath: z.string().min(1, "Folder path is required").default("/**"),
+  folderPath: z.string().min(1, "文件夹路径为必填项").default("/**"),
   // Mirrors the API rule config shape (see backend `SecretValidationRuleSchema`).
   enforcement: z.discriminatedUnion("type", [
     z.object({ type: z.literal(RuleType.StaticSecrets), ...staticSecretsInputsSchema.shape }),

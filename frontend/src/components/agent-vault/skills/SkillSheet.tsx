@@ -229,8 +229,8 @@ const SkillSheetBody = ({
       });
       createNotification({
         text: unchanged
-          ? `No changes. Version ${published.version} of "${saved.name}" already has these files.`
-          : `Saved version ${published.version} of "${saved.name}"`,
+          ? `无变更。“${saved.name}”的版本 ${published.version} 已包含这些文件。`
+          : `已保存“${saved.name}”的版本 ${published.version}`,
         type: unchanged ? "info" : "success"
       });
       setDialog(null);
@@ -298,7 +298,7 @@ const SkillSheetBody = ({
       return (
         <Empty className="min-h-96 flex-1 border">
           <EmptyHeader>
-            <EmptyTitle>Couldn&apos;t load this version</EmptyTitle>
+            <EmptyTitle>无法加载此版本</EmptyTitle>
           </EmptyHeader>
           <EmptyContent>
             <Button
@@ -308,7 +308,7 @@ const SkillSheetBody = ({
               onClick={() => refetchVersion()}
             >
               <RotateCwIcon />
-              Try Again
+              重试
             </Button>
           </EmptyContent>
         </Empty>
@@ -332,7 +332,7 @@ const SkillSheetBody = ({
       return (
         <Empty className="m-4 border">
           <EmptyHeader>
-            <EmptyTitle>Couldn&apos;t load this skill</EmptyTitle>
+            <EmptyTitle>无法加载此技能</EmptyTitle>
           </EmptyHeader>
           <EmptyContent>
             <Button
@@ -342,7 +342,7 @@ const SkillSheetBody = ({
               onClick={() => refetchSkill()}
             >
               <RotateCwIcon />
-              Try Again
+              重试
             </Button>
           </EmptyContent>
         </Empty>
@@ -352,9 +352,9 @@ const SkillSheetBody = ({
       return (
         <Empty className="m-4 border">
           <EmptyHeader>
-            <EmptyTitle>Skill not found</EmptyTitle>
+            <EmptyTitle>未找到技能</EmptyTitle>
             <EmptyDescription>
-              This skill was deleted, or you don&apos;t have access to it.
+              此技能已被删除，或您没有访问权限。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -377,7 +377,7 @@ const SkillSheetBody = ({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild disabled={hasChanges}>
                   <Button variant="outline">
-                    Options
+                    选项
                     <EllipsisIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -386,7 +386,7 @@ const SkillSheetBody = ({
                   {canEdit && (
                     <DropdownMenuItem onClick={() => setDialog("history")}>
                       <HistoryIcon />
-                      Version History
+                      版本历史
                     </DropdownMenuItem>
                   )}
                   {canEdit && (
@@ -397,7 +397,7 @@ const SkillSheetBody = ({
                       }}
                     >
                       <UploadIcon />
-                      Upload New Version
+                      上传新版本
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem
@@ -405,14 +405,14 @@ const SkillSheetBody = ({
                     onClick={() => versionData && downloadSkillVersion(skill.name, versionData)}
                   >
                     <DownloadIcon />
-                    Download
+                    下载
                   </DropdownMenuItem>
                   {canDelete && (
                     <>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem variant="danger" onClick={() => setDialog("delete")}>
                         <TrashIcon />
-                        Delete Skill
+                        删除技能
                       </DropdownMenuItem>
                     </>
                   )}
@@ -427,13 +427,13 @@ const SkillSheetBody = ({
             <Alert variant="info">
               <AlertDescription className="flex flex-wrap items-center gap-2">
                 <span className="flex-1">
-                  You are viewing v{viewedVersion}
+                  您正在查看 v{viewedVersion}
                   {olderVersionData &&
-                    `, published ${format(new Date(olderVersionData.createdAt), "MMM d, yyyy h:mm a")}`}
-                  . Agents get v{skill.latestVersion}.
+                    `，发布于 ${format(new Date(olderVersionData.createdAt), "MMM d, yyyy h:mm a")}`}
+                  。Agent 将获取 v{skill.latestVersion}.
                 </span>
                 <Button variant="outline" size="xs" onClick={() => setViewedVersion(null)}>
-                  View Latest
+                  查看最新
                 </Button>
                 {canEdit && (
                   <Button
@@ -444,7 +444,7 @@ const SkillSheetBody = ({
                     onClick={() => setRollBackVersion(viewedVersion)}
                   >
                     <HistoryIcon />
-                    Roll Back
+                    回滚
                   </Button>
                 )}
               </AlertDescription>
@@ -456,13 +456,13 @@ const SkillSheetBody = ({
 
         {canEdit && !isViewingOlder && (
           <SheetFooter className="items-center justify-end border-t">
-            {hasChanges && <span className="mr-auto text-sm text-accent">Unsaved changes</span>}
+            {hasChanges && <span className="mr-auto text-sm text-accent">未保存的更改</span>}
             <Button
               variant="ghost"
               onClick={requestStopEditing}
               isDisabled={!hasChanges || updateSkill.isPending}
             >
-              Discard
+              放弃
             </Button>
             <Button
               variant="av"
@@ -472,7 +472,7 @@ const SkillSheetBody = ({
                 refetchSkill();
               }}
             >
-              Save Version
+              保存版本
             </Button>
           </SheetFooter>
         )}
@@ -545,8 +545,8 @@ const SkillSheetBody = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your edits to this skill will be lost."
+        title="放弃更改？"
+        description="您对此技能的编辑将会丢失。"
       />
     </>
   );

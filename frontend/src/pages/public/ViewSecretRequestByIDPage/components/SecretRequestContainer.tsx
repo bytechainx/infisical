@@ -70,7 +70,7 @@ export const SecretRequestContainer = ({ brandingTheme, onSuccess, secretRequest
                       : undefined
                   }
                 >
-                  Secret Value
+                  密钥值
                 </FieldLabel>
                 <TextArea
                   {...field}
@@ -96,7 +96,7 @@ export const SecretRequestContainer = ({ brandingTheme, onSuccess, secretRequest
             type="submit"
             style={inputStyle}
           >
-            Share Secret
+            共享密钥
             <ForwardIcon />
           </Button>
         </div>

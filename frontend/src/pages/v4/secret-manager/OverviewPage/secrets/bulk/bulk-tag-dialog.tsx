@@ -90,7 +90,7 @@ function BulkTagDialogContent({
             updatedAt: new Date().toISOString()
           };
         }),
-      { title: "Successfully updated tags on selected secrets" }
+      { title: "成功更新所选密钥的标签" }
     );
     onClose();
     onCompleted?.();
@@ -105,9 +105,9 @@ function BulkTagDialogContent({
     >
       <DialogContent className={styles.tagDialog}>
         <DialogHeader>
-          <DialogTitle>Bulk tag secrets</DialogTitle>
+          <DialogTitle>批量标记密钥</DialogTitle>
           <DialogDescription>
-            {`Applies to ${selectedSecretCount} selected secret${selectedSecretCount !== 1 ? "s" : ""} in every environment.`}
+            {`适用于所有环境中的 ${selectedSecretCount} 个已选密钥${selectedSecretCount !== 1 ? "s" : ""}。`}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -124,8 +124,8 @@ function BulkTagDialogContent({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className={styles.typeColumn}>Type</TableHead>
-                    <TableHead>Name</TableHead>
+                    <TableHead className={styles.typeColumn}>类型</TableHead>
+                    <TableHead>名称</TableHead>
                     {scope.visibleEnvironments.map((environment) => (
                       <TableHead key={environment.value} className={styles.envColumn}>
                         {environment.label}
@@ -148,11 +148,11 @@ function BulkTagDialogContent({
                         <TableCell key={environment.value} className={styles.envColumn}>
                           {envSlugs.has(environment.value) ? (
                             <span className={styles.tagged}>
-                              <Icon name="tag" label="Will be tagged" />
+                              <Icon name="tag" label="将添加标签" />
                             </span>
                           ) : (
                             <span className={styles.missing}>
-                              <Icon name="minus" label="Not in this environment" />
+                              <Icon name="minus" label="不在此环境中" />
                             </span>
                           )}
                         </TableCell>
@@ -163,13 +163,13 @@ function BulkTagDialogContent({
               </Table>
             </div>
           )}
-          <Field label="Tags" error={createError}>
+          <Field label="标签" error={createError}>
             <Combobox
               multiple
-              label="Tags"
+              label="标签"
               options={tagOptions}
               value={tags}
-              placeholder="Select or create tags..."
+              placeholder="选择或创建标签..."
               noMatchText="No tags match search"
               invalid={Boolean(createError)}
               onValueChange={(value) => {
@@ -182,20 +182,20 @@ function BulkTagDialogContent({
           <Switch
             checked={isReplaceMode}
             onCheckedChange={setIsReplaceMode}
-            label="Replace existing tags"
-            description="Removes existing tags from the selected secrets first."
+            label="替换现有标签"
+            description="先从所选密钥中移除现有标签。"
           />
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
             form="bulk-tag-dialog"
             disabledReason={tags.length ? undefined : "Select at least one tag first"}
           >
-            Apply tags
+            应用标签
           </Button>
         </DialogFooter>
       </DialogContent>

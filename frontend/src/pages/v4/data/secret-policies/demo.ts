@@ -106,7 +106,7 @@ const store = createFixtureStore<PoliciesState>({
     rule({
       id: "rule-key-naming",
       name: "Key naming",
-      description: "Keys use upper snake case.",
+      description: "密钥使用全大写下划线格式。",
       keyConstraints: { regexPattern: "^[A-Z][A-Z0-9_]*$", maxLength: 64 }
     }),
     rule({

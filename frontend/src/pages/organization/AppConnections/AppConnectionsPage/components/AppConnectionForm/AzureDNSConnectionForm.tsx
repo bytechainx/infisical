@@ -124,15 +124,13 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.AzureDNS].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.AzureDNS].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -147,7 +145,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 }}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AzureDNSConnectionMethod).map((method) => {
@@ -161,7 +159,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
               </Select>
               {isUpdate && isManagedIdentity && (
                 <FieldDescription>
-                  Name and method are fixed once the connection is created.
+                  连接创建后，名称和方式将无法更改。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -176,7 +174,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="tenant-id">Tenant ID</FieldLabel>
+                  <FieldLabel htmlFor="tenant-id">租户 ID</FieldLabel>
                   <Input
                     id="tenant-id"
                     value={value}
@@ -194,7 +192,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="client-id">Client ID</FieldLabel>
+                  <FieldLabel htmlFor="client-id">客户端 ID</FieldLabel>
                   <Input
                     id="client-id"
                     value={value}
@@ -212,7 +210,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="client-secret">Client Secret</FieldLabel>
+                  <FieldLabel htmlFor="client-secret">客户端密钥</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "client-secret-error" : undefined}
                     id="client-secret"
@@ -231,7 +229,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="subscription-id">Subscription ID</FieldLabel>
+                  <FieldLabel htmlFor="subscription-id">订阅 ID</FieldLabel>
                   <Input
                     id="subscription-id"
                     value={value}
@@ -250,15 +248,13 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="credentials.clientSecretKeyId">
-                      Client Secret Key ID
+                      客户端密钥 ID
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          The Key ID of the client secret provided above. Found in Azure Portal
-                          under App Registrations &gt; Certificates &amp; Secrets. Required so
-                          Infisical can revoke the original secret after rotation.
+                          上述客户端密钥的密钥 ID。可在 Azure Portal 的“应用注册 &gt; 证书和密码”下找到。Infisical 需要此 ID 才能在轮换后吊销原密钥。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -287,7 +283,7 @@ export const AzureDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="subscription-id">Subscription ID</FieldLabel>
+                  <FieldLabel htmlFor="subscription-id">订阅 ID</FieldLabel>
                   <Input
                     id="subscription-id"
                     value={value}

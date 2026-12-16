@@ -320,7 +320,7 @@ export const BrowseGrid = ({
         : undefined;
       return {
         id: column.name,
-        header: target ? `${column.name} to ${target}` : column.name,
+        header: target ? `${column.name} 至 ${target}` : column.name,
         type: column.type,
         nullable: column.nullable,
         primaryKey: keySet.has(column.name),
@@ -371,8 +371,8 @@ export const BrowseGrid = ({
     if (keepsPlaceholder) {
       toast({
         tone: "bad",
-        title: "Save failed",
-        description: `A changed cell still contains ${MASKED_VALUE}, which would overwrite the hidden value. Replace the whole value, or discard the change.`
+        title: "保存失败",
+        description: `已修改的单元格仍包含 ${MASKED_VALUE}，这会覆盖隐藏的值。请替换整个值，或放弃更改。`
       });
       return;
     }
@@ -404,14 +404,14 @@ export const BrowseGrid = ({
         ];
       });
       if (statements.length === 0) {
-        toast({ title: "No changes to save" });
+        toast({ title: "没有要保存的更改" });
         return;
       }
       if (statements.join(";\n").length > MAX_QUERY_SIZE) {
         toast({
           tone: "bad",
-          title: "Save failed",
-          description: "Changes are too large to save at once. Try saving fewer or smaller changes."
+          title: "保存失败",
+          description: "更改内容过大，无法一次性保存。请尝试分批保存或减少单次更改量。"
         });
         return;
       }
@@ -455,7 +455,7 @@ export const BrowseGrid = ({
     <div style={{ display: "flex", flex: 1, flexDirection: "column", minHeight: 0, minWidth: 0 }}>
       <div
         role="toolbar"
-        aria-label={`${schema}.${table} actions`}
+        aria-label={`${schema}.${table} 操作`}
         style={{
           display: "flex",
           alignItems: "center",
@@ -485,13 +485,13 @@ export const BrowseGrid = ({
                 if (await discardFirst()) setConfirmingDelete(true);
               }}
             >
-              {`Delete ${selectedKeys.length} ${selectedKeys.length === 1 ? "row" : "rows"}`}
+              {`删除 ${selectedKeys.length} ${selectedKeys.length === 1 ? "row" : "rows"}`}
             </Button>
           )}
           {changeCount > 0 && (
             <>
               <Button size="sm" icon="check" loading={isSaving} onClick={save}>
-                {`Save ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
+                {`保存 ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
               </Button>
               <Button
                 variant="ghost"
@@ -500,7 +500,7 @@ export const BrowseGrid = ({
                 disabledReason={isSaving ? "Saving changes" : undefined}
                 onClick={() => setCurrent(original)}
               >
-                Discard changes
+                放弃更改
               </Button>
             </>
           )}
@@ -508,7 +508,7 @@ export const BrowseGrid = ({
         <div style={{ display: "flex", alignItems: "center", gap: "var(--cipher-space-8)" }}>
           {rowLimitNotice && (
             <Badge tone="warn" reason={rowLimitNotice}>
-              Row limit
+              行数限制
             </Badge>
           )}
           {executionTimeMs !== null && (
@@ -526,7 +526,7 @@ export const BrowseGrid = ({
             size="icon-sm"
             iconOnly
             icon="sync"
-            aria-label="Refresh"
+            aria-label="刷新"
             disabledReason={busyReason}
             onClick={async () => {
               if (await discardFirst()) await onRefresh();
@@ -607,7 +607,7 @@ export const BrowseGrid = ({
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <Pagination
                     variant="compact"
-                    label={`${schema}.${table} pages`}
+                    label={`${schema}.${table} 页`}
                     page={currentPage}
                     total={totalCount ?? undefined}
                     pageCount={unknownPageCount}
@@ -629,18 +629,18 @@ export const BrowseGrid = ({
           discardGuard.setIsDiscardDialogOpen(open);
           if (!open) settleDiscard(false);
         }}
-        description="Your staged edits to this table will be lost."
+        description="您对此表格的暂存编辑将丢失。"
       />
       <AlertDialog open={confirmingDelete} onOpenChange={setConfirmingDelete}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${selectedKeys.length} ${selectedKeys.length === 1 ? "row" : "rows"} from ${schema}.${table}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`从 ${schema}.${table} 中删除 ${selectedKeys.length} ${selectedKeys.length === 1 ? "row" : "rows"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This deletes the rows from the database and can&apos;t be undone.
+              此操作将从数据库中删除这些行，且无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -648,7 +648,7 @@ export const BrowseGrid = ({
                 setConfirmingDelete(false);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

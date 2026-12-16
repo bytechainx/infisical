@@ -26,26 +26,24 @@ export const ChargeBreakdown = ({ prorationAmount, additionalCharges, totalDueNo
   if (totalDueNow < 0) {
     body = (
       <>
-        You&apos;ll be charged <span className="font-medium">$0</span> now. This change costs{" "}
-        {fmtMoney(prorationAmount, 2)}, and a{" "}
-        <span className="font-medium">{fmtMoney(Math.abs(totalDueNow), 2)} credit</span> will be
-        applied to your future invoices.
+        您将被收取 <span className="font-medium">$0</span> 。此变更费用为{" "}
+        {fmtMoney(prorationAmount, 2)}，以及一个{" "}
+        <span className="font-medium">{fmtMoney(Math.abs(totalDueNow), 2)} 额度</span> 将应用于您的后续发票。
       </>
     );
   } else if (additionalCharges < 0) {
     body = (
       <>
-        You&apos;ll be charged <span className="font-medium">{fmtMoney(totalDueNow, 2)}</span> now:{" "}
-        {fmtMoney(prorationAmount, 2)} for this change, and a credit of{" "}
-        {fmtMoney(Math.abs(additionalCharges), 2)} from earlier changes will be applied.
+        您将被收取 <span className="font-medium">{fmtMoney(totalDueNow, 2)}</span> 现在：{" "}
+        {fmtMoney(prorationAmount, 2)} 用于此次变更，并有抵扣额度{" "}
+        {fmtMoney(Math.abs(additionalCharges), 2)} 来自先前变更的额度将被抵扣。
       </>
     );
   } else {
     body = (
       <>
-        You&apos;ll be charged <span className="font-medium">{fmtMoney(totalDueNow, 2)}</span> now:{" "}
-        {fmtMoney(prorationAmount, 2)} for this change, plus {fmtMoney(additionalCharges, 2)} in
-        pending charges from earlier changes that haven&apos;t been billed yet.
+        您将被收取 <span className="font-medium">{fmtMoney(totalDueNow, 2)}</span> 现在：{" "}
+        {fmtMoney(prorationAmount, 2)} 用于此次变更，另加 {fmtMoney(additionalCharges, 2)} 的此前变更待扣费用（尚未出账）。
       </>
     );
   }

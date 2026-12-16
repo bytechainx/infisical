@@ -56,7 +56,7 @@ export const RelayDeploySection = ({ relayId, relayName, authMethod }: Props) =>
       const result = await mint({ relayId });
       setMintedEnrollment({ ...result, relayId });
     } catch {
-      createNotification({ type: "error", text: "Failed to generate enrollment token" });
+      createNotification({ type: "error", text: "生成注册令牌失败" });
     }
   };
 
@@ -65,15 +65,15 @@ export const RelayDeploySection = ({ relayId, relayName, authMethod }: Props) =>
       <Card className="min-w-0" aria-labelledby="relay-deployment-title">
         <CardHeader>
           <CardTitle>
-            <h2 id="relay-deployment-title">Deployment</h2>
+            <h2 id="relay-deployment-title">部署</h2>
             <DocumentationLinkBadge href="https://infisical.com/docs/cli/overview" />
           </CardTitle>
-          <CardDescription>Run this relay on a target host.</CardDescription>
+          <CardDescription>在目标主机上运行此中继。</CardDescription>
           {canEditRelay && showDeploymentControls && (
             <CardAction>
-              <TabsList variant="filled" aria-label="Deployment method">
+              <TabsList variant="filled" aria-label="部署方式">
                 <TabsTrigger value="cli">CLI</TabsTrigger>
-                <TabsTrigger value="systemd">System service</TabsTrigger>
+                <TabsTrigger value="systemd">系统服务</TabsTrigger>
               </TabsList>
             </CardAction>
           )}
@@ -82,9 +82,9 @@ export const RelayDeploySection = ({ relayId, relayName, authMethod }: Props) =>
           {!canEditRelay ? (
             <Alert variant="warning" appearance="borderless">
               <LockKeyholeIcon />
-              <AlertTitle>Access restricted</AlertTitle>
+              <AlertTitle>访问受限</AlertTitle>
               <AlertDescription>
-                You don&apos;t have permission to generate relay deployment commands.
+                您无权生成中继部署命令。
               </AlertDescription>
             </Alert>
           ) : (
@@ -106,7 +106,7 @@ export const RelayDeploySection = ({ relayId, relayName, authMethod }: Props) =>
                   onClick={handleGenerate}
                 >
                   <RocketIcon className="size-4" />
-                  Generate deploy command
+                  生成部署命令
                 </Button>
               )}
 
@@ -127,7 +127,7 @@ export const RelayDeploySection = ({ relayId, relayName, authMethod }: Props) =>
                     onClick={handleGenerate}
                   >
                     <RefreshCwIcon className="size-4" />
-                    Regenerate command
+                    重新生成命令
                   </Button>
                 </>
               )}

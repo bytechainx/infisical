@@ -43,15 +43,15 @@ import { AuthPagePanel } from "./AuthPagePanel";
 const createUserInfoFormSchema = (isInvite: boolean, passwordPolicy: TPasswordPolicy) =>
   z
     .object({
-      firstName: z.string().trim().min(1, "First name is required"),
+      firstName: z.string().trim().min(1, "名为必填项"),
       lastName: z.string().trim().optional(),
       organizationName: isInvite ? z.string().optional() : GenericResourceNameSchema,
       attributionSource: z.string().trim().max(512).optional(),
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password")
+      confirmPassword: z.string().min(1, "请确认你的密码")
     })
     .refine(({ password, confirmPassword }) => password === confirmPassword, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -174,7 +174,7 @@ export default function UserInfoStep({
             {isInvite ? (
               <>
                 <span className="shrink-0 bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text text-transparent opacity-70">
-                  Join
+                  加入
                 </span>
                 <span
                   className="min-w-0 truncate bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text text-transparent"
@@ -191,7 +191,7 @@ export default function UserInfoStep({
           </CardTitle>
           {isInvite ? (
             <CardDescription className="ml-0.5 font-sans text-base break-words text-accent">
-              Set up your Infisical account
+              设置您的 Infisical 账户
             </CardDescription>
           ) : null}
         </CardHeader>
@@ -199,13 +199,13 @@ export default function UserInfoStep({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field data-invalid={showDangerState && Boolean(errors.firstName)}>
               <FieldLabel className="sr-only" htmlFor="signup-first-name">
-                First Name
+                名
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("firstName")}
                 id="signup-first-name"
-                placeholder="First Name"
+                placeholder="名"
                 autoComplete="given-name"
                 isError={showDangerState && Boolean(errors.firstName)}
               />
@@ -215,13 +215,13 @@ export default function UserInfoStep({
             </Field>
             <Field data-invalid={showDangerState && Boolean(errors.lastName)}>
               <FieldLabel className="sr-only" htmlFor="signup-last-name">
-                Last Name
+                姓
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("lastName")}
                 id="signup-last-name"
-                placeholder="Last Name"
+                placeholder="姓"
                 autoComplete="family-name"
                 isError={showDangerState && Boolean(errors.lastName)}
               />
@@ -233,13 +233,13 @@ export default function UserInfoStep({
           {!isInvite && (
             <Field data-invalid={showOrganizationNameError}>
               <FieldLabel className="sr-only" htmlFor="signup-organization-name">
-                Organization Name
+                组织名称
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("organizationName")}
                 id="signup-organization-name"
-                placeholder="Organization Name"
+                placeholder="组织名称"
                 maxLength={64}
                 autoComplete="organization"
                 isError={showOrganizationNameError}
@@ -252,22 +252,22 @@ export default function UserInfoStep({
           {!isInvite && (
             <Field>
               <FieldLabel htmlFor="signup-attribution-source">
-                Where did you hear about us?{" "}
-                <span className="font-normal text-muted">(optional)</span>
+                您是从哪里了解到我们的？{" "}
+                <span className="font-normal text-muted">（可选）</span>
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("attributionSource")}
                 id="signup-attribution-source"
                 autoComplete="off"
-                placeholder="e.g. Hacker News, a friend, GitHub..."
+                placeholder="例如 Hacker News、朋友推荐、GitHub..."
                 maxLength={512}
               />
             </Field>
           )}
           <Field className={isInvite ? undefined : "hidden"}>
             <FieldLabel className="sr-only" htmlFor="signup-email">
-              Email
+              邮箱
             </FieldLabel>
             <Input
               variant="outlined"
@@ -294,7 +294,7 @@ export default function UserInfoStep({
             contentClassName={isPasswordValidated ? "overflow-visible" : undefined}
           >
             <Field data-invalid={showDangerState && Boolean(errors.confirmPassword)}>
-              <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
+              <FieldLabel htmlFor="confirm-password">确认密码</FieldLabel>
               <InputGroup variant="outlined">
                 <InputGroupInput
                   {...register("confirmPassword")}
@@ -309,8 +309,8 @@ export default function UserInfoStep({
                     onClick={() => setShowConfirmPassword((current) => !current)}
                     aria-label={
                       showConfirmPassword
-                        ? "Hide password confirmation"
-                        : "Show password confirmation"
+                        ? "隐藏密码确认"
+                        : "显示确认密码"
                     }
                   >
                     {showConfirmPassword ? <EyeOff /> : <Eye />}
@@ -325,7 +325,7 @@ export default function UserInfoStep({
                     <X className="mt-0.5 size-3.5 shrink-0 text-danger" />
                   )}
                   <span className={doPasswordsMatch ? "text-muted" : "text-danger"}>
-                    {doPasswordsMatch ? "Passwords match" : "Passwords do not match"}
+                    {doPasswordsMatch ? "密码匹配" : "密码不匹配"}
                   </span>
                 </div>
               </AnimatedCollapse>

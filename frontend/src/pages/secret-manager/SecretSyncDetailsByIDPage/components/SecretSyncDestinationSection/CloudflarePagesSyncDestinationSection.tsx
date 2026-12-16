@@ -13,11 +13,11 @@ export const CloudflarePagesSyncDestinationSection = ({ secretSync }: Props) => 
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{projectName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environment}</DetailValue>
       </Detail>
     </>

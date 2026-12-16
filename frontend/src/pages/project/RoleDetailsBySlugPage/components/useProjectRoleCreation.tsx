@@ -38,7 +38,7 @@ export const useProjectRoleCreation = <TOption,>(): {
 
   const label = (
     <span className="flex items-center gap-1.5">
-      Create Custom Role
+      创建自定义角色
       <ExternalLinkIcon className="size-3.5" />
     </span>
   );

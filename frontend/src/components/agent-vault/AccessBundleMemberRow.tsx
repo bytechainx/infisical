@@ -62,20 +62,20 @@ export const AccessBundleMemberRow = ({ member, isDisabled, onRevoke }: MemberRo
           size="sm"
           className="shrink-0"
           isDisabled={isDisabled}
-          aria-label={`Has Access: ${memberDisplayName(member)}`}
+          aria-label={`拥有访问权限：${memberDisplayName(member)}`}
         >
-          Has Access
+          拥有访问权限
           <ChevronDownIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel>
-          Granted {format(new Date(member.grantedAt), "MMM d, yyyy")}
+          已授予 {format(new Date(member.grantedAt), "MMM d, yyyy")}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="danger" onClick={onRevoke}>
           <BanIcon />
-          Revoke Access
+          撤销访问
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -96,10 +96,10 @@ export const AccessBundleGrantRow = ({ member, isDisabled, onGrant }: GrantRowPr
       size="sm"
       className="shrink-0"
       isDisabled={isDisabled}
-      aria-label={`Grant Access to ${memberDisplayName(member)}`}
+      aria-label={`授予对 ${memberDisplayName(member)} 的访问权限`}
       onClick={onGrant}
     >
-      Grant Access
+      授予访问权限
     </Button>
   </div>
 );

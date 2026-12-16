@@ -82,13 +82,13 @@ export const CreateHoneyTokenModal = ({ onOpenChange, isOpen, ...props }: Props)
           ) : (
             <SheetTitle>
               <div className="flex items-center gap-x-2">
-                Add Honey Token
+                添加蜜罐令牌
                 <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/honey-tokens/overview" />
               </div>
             </SheetTitle>
           )}
           {!selectedType && (
-            <SheetDescription>Select a provider to create a honey token for.</SheetDescription>
+            <SheetDescription>选择要为其创建蜜罐令牌的提供商。</SheetDescription>
           )}
         </SheetHeader>
         {selectedType ? (

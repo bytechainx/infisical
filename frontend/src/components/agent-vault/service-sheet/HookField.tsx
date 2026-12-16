@@ -70,7 +70,7 @@ export const HookField = () => {
     <div className="flex flex-col gap-5">
       <Field>
         <FieldLabel htmlFor="agent-vault-service-hook">
-          Hook <span className="text-muted">(optional)</span>
+          钩子 <span className="text-muted">（可选）</span>
         </FieldLabel>
         <FieldContent>
           <Combobox<TAgentVaultHook>
@@ -98,9 +98,9 @@ export const HookField = () => {
                 <span className="truncate">{hook.name}</span>
               </span>
             )}
-            placeholder="No hook"
+            placeholder="无 Hook"
             searchAriaLabel="Search hooks"
-            emptyMessage={search ? "No hooks match your search" : "No hooks yet"}
+            emptyMessage={search ? "没有钩子匹配您的搜索" : "暂无 Hook"}
             modal
             isDisabled={!isOnPlan && !hookId}
             isOptionDisabled={() => !isOnPlan}
@@ -110,16 +110,13 @@ export const HookField = () => {
           />
           <FieldDescription>
             {isOnPlan ? (
-              `Every session that uses this service ${
-                serviceType === AgentVaultServiceType.Http ||
+              `每个使用此服务的会话 ${serviceType === AgentVaultServiceType.Http ||
                 serviceType === AgentVaultServiceType.Mcp
                   ? "sends matching requests to the hook"
-                  : "asks the hook before each connection"
-              }.`
+                  : "asks the hook before each connection"}。`
             ) : (
               <>
-                Hooks aren&apos;t included in your plan, so this service&apos;s hook can&apos;t be
-                set or changed. You can still remove it. A hook it already has keeps working.{" "}
+                您的方案不包含 Hook 功能，因此无法设置或更改此服务的 Hook。您仍可以将其移除。已有的 Hook 将继续正常运行。{" "}
                 <Button
                   type="button"
                   variant="link"
@@ -131,7 +128,7 @@ export const HookField = () => {
                     })
                   }
                 >
-                  Upgrade
+                  升级
                 </Button>
               </>
             )}

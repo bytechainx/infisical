@@ -15,8 +15,8 @@ export const CachingPage = () => {
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="Caching"
-            description="Manage caching for your Infisical instance."
+            title="缓存"
+            description="管理您的 Infisical 实例的缓存。"
           />
           <CachingPageForm />
         </div>

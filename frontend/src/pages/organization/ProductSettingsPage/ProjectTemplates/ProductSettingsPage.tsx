@@ -25,14 +25,14 @@ export const ProductSettingsPage = () => {
 
   return (
     <>
-      <PageTitle title="Product Settings" />
+      <PageTitle title="产品设置" />
       <link rel="icon" href="/infisical.ico" />
       <div>
         <div className="mx-auto w-full max-w-8xl bg-page text-foreground-inverse">
           <PageHeader
             scope={projectType}
-            title="Product Settings"
-            description={`Configure organization-wide settings for ${getProjectTitle(projectType)} projects.`}
+            title="产品设置"
+            description={`为 ${getProjectTitle(projectType)} 项目配置组织范围的设置。`}
           />
           <div className="flex flex-col gap-4 pb-8">
             <OrgPermissionCan

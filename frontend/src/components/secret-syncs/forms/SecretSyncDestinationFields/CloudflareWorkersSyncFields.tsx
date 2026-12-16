@@ -64,7 +64,7 @@ export const CloudflareWorkersSyncFields = () => {
               id="secret-sync-cloudflare-workers-script-id-label"
               htmlFor="secret-sync-cloudflare-workers-script-id"
             >
-              Worker Script
+              Worker 脚本
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -82,7 +82,7 @@ export const CloudflareWorkersSyncFields = () => {
                   clearPreview();
                 }}
                 options={scripts}
-                placeholder="Select a worker script..."
+                placeholder="选择 Worker 脚本..."
                 getOptionLabel={(option) => option.id}
                 getOptionValue={(option) => option.id}
                 modal
@@ -94,9 +94,9 @@ export const CloudflareWorkersSyncFields = () => {
       />
       <Field orientation="horizontal">
         <FieldContent>
-          <Label htmlFor="secret-sync-cloudflare-workers-preview">Sync to a Preview</Label>
+          <Label htmlFor="secret-sync-cloudflare-workers-preview">同步到预览环境</Label>
           <FieldDescription>
-            Sync to one of this Worker&apos;s Previews instead of production.
+            同步到此 Worker 的某个预览版本，而非生产环境。
           </FieldDescription>
         </FieldContent>
         <Toggle
@@ -123,7 +123,7 @@ export const CloudflareWorkersSyncFields = () => {
                 id="secret-sync-cloudflare-workers-preview-name-label"
                 htmlFor="secret-sync-cloudflare-workers-preview-name"
               >
-                Preview
+                预览
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -140,7 +140,7 @@ export const CloudflareWorkersSyncFields = () => {
                     onChange(option?.name ?? "");
                   }}
                   options={previews}
-                  placeholder="Select a Preview..."
+                  placeholder="选择预览..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id}
                   modal

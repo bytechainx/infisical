@@ -23,13 +23,13 @@ const metrics: {
 }[] = [
   {
     key: "total",
-    label: "Total certificates",
+    label: "证书总数",
     icon: "cert",
     chartTone: "hue"
   },
   {
     key: "active",
-    label: "Active",
+    label: "启用",
     icon: "check-c",
     tone: "ok",
     chartTone: "ok",
@@ -37,7 +37,7 @@ const metrics: {
   },
   {
     key: "expiringSoon",
-    label: "Expiring soon",
+    label: "即将过期",
     icon: "clock",
     tone: "warn",
     chartTone: "warn",
@@ -45,7 +45,7 @@ const metrics: {
   },
   {
     key: "expired",
-    label: "Expired",
+    label: "已过期",
     icon: "alert-c",
     tone: "bad",
     chartTone: "bad",
@@ -53,7 +53,7 @@ const metrics: {
   },
   {
     key: "revoked",
-    label: "Revoked",
+    label: "已撤销",
     icon: BanIcon,
     chartTone: "neutral",
     filters: { filterStatus: "revoked" }
@@ -107,7 +107,7 @@ export const StatusBand = ({
               series?.some((point) => point > 0) ? (
                 <StatCardChart
                   data={series}
-                  label={`${metric.label} over 30 days`}
+                  label={`30 天内 ${metric.label}`}
                   tone={metric.chartTone}
                   fill="halftone"
                   domain="fit"

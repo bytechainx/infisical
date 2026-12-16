@@ -39,11 +39,11 @@ export const QuickSearchFolderPicker = ({ projectId, environment, value, onChang
         onClear={() => onChange("/")}
         isDisabled={!environment}
         isLoading={Boolean(environment && isPending)}
-        placeholder="All folders"
-        searchPlaceholder="Search folders..."
+        placeholder="所有文件夹"
+        searchPlaceholder="搜索文件夹..."
         searchAriaLabel="Search folders"
         clearAriaLabel="Search all folders"
-        emptyMessage={isError ? "Could not load folders." : "No folders found."}
+        emptyMessage={isError ? "无法加载文件夹。" : "未找到文件夹。"}
         loadingMessage="Loading folders..."
         getOptionValue={(path) => path}
         getOptionLabel={(path) => path}

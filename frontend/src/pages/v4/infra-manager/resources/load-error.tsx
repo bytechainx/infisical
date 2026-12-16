@@ -2,7 +2,7 @@ import { Alert } from "@infisical/cipher/ui/alert";
 
 export const InfraLoadError = ({ message }: { message?: string | null }) =>
   message ? (
-    <Alert tone="bad" title="Couldn't load this project's infrastructure data">
+    <Alert tone="bad" title="无法加载此项目的基础设施数据">
       {message}
     </Alert>
   ) : null;

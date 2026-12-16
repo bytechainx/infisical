@@ -43,26 +43,26 @@ const StatCard = ({ title, icon, iconVariant, value, suffix, caption }: StatCard
 export const SummaryCard = ({ summary }: { summary: TOrgSecretsSummary }) => (
   <div className="grid gap-4 md:grid-cols-3">
     <StatCard
-      title="Dynamic Secrets in Use"
+      title="正在使用的动态密钥"
       icon={<ClockIcon />}
       iconVariant="warning"
       value={summary.activeLeases}
       suffix="active leases"
-      caption="Leases currently issued across all projects"
+      caption="当前所有项目中已签发的租约"
     />
     <StatCard
-      title="Users"
+      title="用户"
       icon={<UsersIcon />}
       iconVariant="info"
       value={summary.users}
-      caption="Members with access to secrets management projects"
+      caption="对密钥管理项目有访问权限的成员"
     />
     <StatCard
-      title="Machine Identities"
+      title="机器身份"
       icon={<BotIcon />}
       iconVariant="info"
       value={summary.identities}
-      caption="Identities with access to secrets management projects"
+      caption="有权访问密钥管理项目的身份"
     />
   </div>
 );

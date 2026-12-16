@@ -35,17 +35,17 @@ export const SslRejectUnauthorizedField = <TValues extends FieldValues>({
         <Field data-invalid={Boolean(error)} orientation="horizontal">
           {layout === "labeled" ? (
             <div className="flex flex-1 flex-col gap-0.5">
-              <FieldLabel htmlFor={id}>SSL Reject Unauthorized</FieldLabel>
+              <FieldLabel htmlFor={id}>SSL 拒绝未授权</FieldLabel>
               <FieldDescription id={descriptionId}>
-                Verify the server certificate against the supplied certificate authorities.
+                根据提供的证书颁发机构验证服务器证书。
               </FieldDescription>
               {error?.message && <FieldError id={errorId}>{error.message}</FieldError>}
             </div>
           ) : (
             <FieldContent>
-              <FieldTitle>SSL Reject Unauthorized</FieldTitle>
+              <FieldTitle>SSL 拒绝未授权</FieldTitle>
               <FieldDescription id={descriptionId}>
-                Verify the server certificate against the supplied certificate authorities.
+                根据提供的证书颁发机构验证服务器证书。
               </FieldDescription>
               {error?.message && <FieldError id={errorId}>{error.message}</FieldError>}
             </FieldContent>
@@ -58,7 +58,7 @@ export const SslRejectUnauthorizedField = <TValues extends FieldValues>({
             onBlur={field.onBlur}
             onCheckedChange={field.onChange}
             aria-invalid={Boolean(error)}
-            aria-label="SSL Reject Unauthorized"
+            aria-label="SSL 拒绝未授权"
             aria-describedby={`${descriptionId}${error?.message ? ` ${errorId}` : ""}`}
           />
         </Field>

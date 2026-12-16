@@ -107,7 +107,7 @@ export const ApplicationDetailsByIDPage = () => {
     if (!application) return;
     if (!(await copyToClipboardOrNotify(application.id))) return;
     setIsIdCopied.on();
-    createNotification({ type: "info", text: "Application ID copied to clipboard" });
+    createNotification({ type: "info", text: "已将应用 ID 复制到剪贴板" });
     setTimeout(() => setIsIdCopied.off(), 2000);
   };
 
@@ -115,7 +115,7 @@ export const ApplicationDetailsByIDPage = () => {
     if (!application) return;
     try {
       await deleteApp.mutateAsync({ applicationId: application.id });
-      createNotification({ type: "success", text: `Deleted ${application.name}` });
+      createNotification({ type: "success", text: `已删除 ${application.name}` });
       setIsDeleteOpen(false);
       navigate({
         to: "/organizations/$orgId/cert-manager/applications",
@@ -130,7 +130,7 @@ export const ApplicationDetailsByIDPage = () => {
   if (isPending) {
     return (
       <>
-        <PageTitle title="Application" />
+        <PageTitle title="应用" />
         <PageLoader />
       </>
     );
@@ -145,7 +145,7 @@ export const ApplicationDetailsByIDPage = () => {
   if (isAccessForbidden) {
     return (
       <>
-        <PageTitle title="Application" />
+        <PageTitle title="应用" />
         <AccessRestrictedDialog
           missing={[
             { action: "Access", subject: applicationName ?? "Application", labelled: true }
@@ -158,8 +158,8 @@ export const ApplicationDetailsByIDPage = () => {
   if (!application) {
     return (
       <>
-        <PageTitle title="Application" />
-        <div className="p-12 text-muted">Application not found.</div>
+        <PageTitle title="应用" />
+        <div className="p-12 text-muted">未找到应用。</div>
       </>
     );
   }
@@ -167,7 +167,7 @@ export const ApplicationDetailsByIDPage = () => {
   if (isPermissionsPending) {
     return (
       <>
-        <PageTitle title="Application" />
+        <PageTitle title="应用" />
         <PageLoader />
       </>
     );
@@ -186,7 +186,7 @@ export const ApplicationDetailsByIDPage = () => {
 
   return (
     <>
-      <PageTitle title={application.name || "Application"} />
+      <PageTitle title={application.name || "应用"} />
       <div className="h-full bg-page">
         <div className="mx-auto flex flex-col text-foreground-inverse">
           <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
@@ -197,7 +197,7 @@ export const ApplicationDetailsByIDPage = () => {
                   params={{ orgId: orgId ?? "" }}
                 >
                   <ChevronLeftIcon size={16} />
-                  Back to Applications
+                  返回应用
                 </Link>
               }
               scope={ProjectType.CertificateManager}
@@ -218,20 +218,20 @@ export const ApplicationDetailsByIDPage = () => {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
                     <MoreHorizontalIcon />
-                    Options
+                    选项
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={2}>
                   <DropdownMenuItem onClick={handleCopyId}>
                     {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-                    Copy ID
+                    复制 ID
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     isDisabled={!canEditApplication}
                     onClick={() => handleEditPopUpOpen("application", application)}
                   >
                     <PencilIcon />
-                    Edit Application
+                    编辑应用
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     variant="danger"
@@ -239,7 +239,7 @@ export const ApplicationDetailsByIDPage = () => {
                     onClick={() => setIsDeleteOpen(true)}
                   >
                     <Trash2Icon />
-                    Delete Application
+                    删除应用
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -260,16 +260,16 @@ export const ApplicationDetailsByIDPage = () => {
                 })
               }
             >
-              <TabsList variant="project" aria-label="Application sections">
+              <TabsList variant="project" aria-label="应用区块">
                 {canViewCertificates && (
-                  <TabsTrigger value="certificates">Certificate Inventory</TabsTrigger>
+                  <TabsTrigger value="certificates">证书清单</TabsTrigger>
                 )}
                 {canViewRequests && (
-                  <TabsTrigger value="requests">Certificate Requests</TabsTrigger>
+                  <TabsTrigger value="requests">证书请求</TabsTrigger>
                 )}
-                {canViewSyncs && <TabsTrigger value="syncs">Certificate Syncs</TabsTrigger>}
-                <TabsTrigger value="members">Members</TabsTrigger>
-                <TabsTrigger value="settings">Settings</TabsTrigger>
+                {canViewSyncs && <TabsTrigger value="syncs">证书同步</TabsTrigger>}
+                <TabsTrigger value="members">成员</TabsTrigger>
+                <TabsTrigger value="settings">设置</TabsTrigger>
               </TabsList>
               {canViewCertificates && (
                 <TabsContent className="pt-2" value="certificates">
@@ -311,8 +311,8 @@ export const ApplicationDetailsByIDPage = () => {
       <ConfirmationAlertDialog
         isOpen={isDeleteOpen}
         onOpenChange={setIsDeleteOpen}
-        title={`Delete ${application.name}?`}
-        description="This unattaches all Profiles, app-scoped syncs/alerts, and revokes app-only memberships. Issued certificates remain in Certificate Manager but lose their application tag. Certificate Manager alerts that target only this application are deleted."
+        title={`删除 ${application.name}？`}
+        description="此操作将解除关联所有配置文件及应用级同步/告警，并撤销仅限应用的成员身份。已签发的证书将保留在证书管理中，但会失去其应用标签。仅针对此应用的证书管理告警将被删除。"
         confirmKey={application.name}
         confirmLabel="Delete Application"
         onConfirm={handleDelete}

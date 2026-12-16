@@ -66,19 +66,19 @@ export const ScimEvents = () => {
       <CardHeader>
         <CardTitle>
           <ScrollText className="size-4 text-accent" />
-          SCIM Events
+          SCIM 事件
         </CardTitle>
         <CardDescription>
-          List of all SCIM events that were successfully provisioned from the SCIM server.
+          从 SCIM 服务器成功预配的所有 SCIM 事件列表。
         </CardDescription>
       </CardHeader>
       <CardContent>
         {isEmpty ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No SCIM events</EmptyTitle>
+              <EmptyTitle>暂无 SCIM 事件</EmptyTitle>
               <EmptyDescription>
-                SCIM events provisioned from your SCIM server will appear here.
+                从您的 SCIM 服务器预配的 SCIM 事件将显示在此处。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -87,9 +87,9 @@ export const ScimEvents = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-64">Timestamp</TableHead>
-                  <TableHead>Event</TableHead>
-                  <TableHead>Entity</TableHead>
+                  <TableHead className="w-64">时间戳</TableHead>
+                  <TableHead>事件</TableHead>
+                  <TableHead>实体</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -146,7 +146,7 @@ export const ScimEvents = () => {
               isDisabled={isFetchingNextPage || !hasNextPage}
               onClick={() => fetchNextPage()}
             >
-              {hasNextPage ? "Load More" : "End of Logs"}
+              {hasNextPage ? "加载更多" : "日志末尾"}
             </Button>
           </>
         )}

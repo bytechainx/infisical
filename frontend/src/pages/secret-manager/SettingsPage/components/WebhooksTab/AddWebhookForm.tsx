@@ -110,18 +110,18 @@ export const AddWebhookForm = ({
   const generalFormFields = (
     <>
       <Field>
-        <FieldLabel htmlFor="webhook-secret-key">Secret Key</FieldLabel>
+        <FieldLabel htmlFor="webhook-secret-key">密钥</FieldLabel>
         <Input
           id="webhook-secret-key"
-          placeholder="Provided during webhook setup"
+          placeholder="在 Webhook 设置期间提供"
           isError={Boolean(errors?.webhookSecretKey)}
           {...register("webhookSecretKey")}
         />
         <FieldError>{errors?.webhookSecretKey?.message}</FieldError>
-        <FieldDescription>To generate webhook signature for verification</FieldDescription>
+        <FieldDescription>用于生成 Webhook 签名以进行验证</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="webhook-url">Webhook URL</FieldLabel>
+        <FieldLabel htmlFor="webhook-url">Webhook 地址</FieldLabel>
         <Input id="webhook-url" isError={Boolean(errors?.webhookUrl)} {...register("webhookUrl")} />
         <FieldError>{errors?.webhookUrl?.message}</FieldError>
       </Field>
@@ -130,7 +130,7 @@ export const AddWebhookForm = ({
 
   const slackFormFields = (
     <Field>
-      <FieldLabel htmlFor="webhook-url">Incoming Webhook URL</FieldLabel>
+      <FieldLabel htmlFor="webhook-url">传入 Webhook URL</FieldLabel>
       <Input
         id="webhook-url"
         placeholder="https://hooks.slack.com/services/..."
@@ -143,7 +143,7 @@ export const AddWebhookForm = ({
 
   const microsoftTeamsFormFields = (
     <Field>
-      <FieldLabel htmlFor="webhook-url">Incoming Webhook URL</FieldLabel>
+      <FieldLabel htmlFor="webhook-url">传入 Webhook URL</FieldLabel>
       <Input
         id="webhook-url"
         placeholder="https://<tenant>.webhook.office.com/webhookb2/..."
@@ -182,7 +182,7 @@ export const AddWebhookForm = ({
         <div className="flex h-full min-h-0 flex-col">
           <form onSubmit={handleSubmit(onCreateWebhook)} className="flex h-full min-h-0 flex-col">
             <SheetHeader>
-              <SheetTitle>Create a new webhook</SheetTitle>
+              <SheetTitle>创建新的 Webhook</SheetTitle>
             </SheetHeader>
             <div className="flex thin-scrollbar flex-1 flex-col gap-4 overflow-y-auto p-4">
               <Controller
@@ -190,17 +190,17 @@ export const AddWebhookForm = ({
                 name="type"
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="webhook-type">Type</FieldLabel>
+                    <FieldLabel htmlFor="webhook-type">类型</FieldLabel>
                     <Select value={value} onValueChange={onChange}>
                       <SelectTrigger
                         id="webhook-type"
                         className="w-full"
                         aria-invalid={Boolean(error)}
                       >
-                        <SelectValue placeholder="Select a type" />
+                        <SelectValue placeholder="选择类型" />
                       </SelectTrigger>
                       <SelectContent position="popper">
-                        <SelectItem value={WebhookType.GENERAL}>General</SelectItem>
+                        <SelectItem value={WebhookType.GENERAL}>常规</SelectItem>
                         <SelectItem value={WebhookType.SLACK}>Slack</SelectItem>
                         <SelectItem value={WebhookType.MICROSOFT_TEAMS}>Microsoft Teams</SelectItem>
                       </SelectContent>
@@ -215,14 +215,14 @@ export const AddWebhookForm = ({
                 defaultValue={environments?.[0]?.slug}
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="webhook-environment">Environment</FieldLabel>
+                    <FieldLabel htmlFor="webhook-environment">环境</FieldLabel>
                     <Select value={value} onValueChange={onChange}>
                       <SelectTrigger
                         id="webhook-environment"
                         className="w-full"
                         aria-invalid={Boolean(error)}
                       >
-                        <SelectValue placeholder="Select an environment" />
+                        <SelectValue placeholder="选择环境" />
                       </SelectTrigger>
                       <SelectContent position="popper">
                         {environments.map(({ name, slug }) => (
@@ -242,7 +242,7 @@ export const AddWebhookForm = ({
                 name="secretPath"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="webhook-secret-path">Secret Path</FieldLabel>
+                    <FieldLabel htmlFor="webhook-secret-path">密钥路径</FieldLabel>
                     <SecretPathInput
                       {...field}
                       id="webhook-secret-path"
@@ -252,7 +252,7 @@ export const AddWebhookForm = ({
                     />
                     <FieldError>{error?.message}</FieldError>
                     <FieldDescription>
-                      Enter `/` to match all secret paths in the selected environment.
+                      输入 `/` 以匹配所选环境中的所有密钥路径。
                     </FieldDescription>
                   </Field>
                 )}
@@ -260,7 +260,7 @@ export const AddWebhookForm = ({
               {renderFormFields()}
               <Accordion type="single" collapsible variant="ghost" className="w-full">
                 <AccordionItem value="advanced-settings">
-                  <AccordionTrigger>Advanced Settings</AccordionTrigger>
+                  <AccordionTrigger>高级设置</AccordionTrigger>
                   <AccordionContent>
                     <Controller
                       control={control}
@@ -287,7 +287,7 @@ export const AddWebhookForm = ({
 
                         return (
                           <Field>
-                            <FieldLabel htmlFor="webhook-events">Events</FieldLabel>
+                            <FieldLabel htmlFor="webhook-events">事件</FieldLabel>
                             <Combobox
                               multiple
                               id="webhook-events"
@@ -297,13 +297,13 @@ export const AddWebhookForm = ({
                               getOptionValue={(option) => option.value}
                               getOptionKeywords={(option) => [option.value]}
                               getOptionLabel={(option) => option.label}
-                              placeholder="Select events..."
+                              placeholder="选择事件..."
                               renderOption={renderEventOption}
                             />
                             <FieldDescription>
                               {!hasSelection
-                                ? "No events selected. The webhook will fire on all events."
-                                : "Select which events will trigger this webhook."}
+                                ? "未选择事件。Webhook 将在所有事件发生时触发。"
+                                : "选择将触发此 Webhook 的事件。"}
                             </FieldDescription>
                           </Field>
                         );
@@ -316,7 +316,7 @@ export const AddWebhookForm = ({
             <SheetFooter className="justify-end border-t">
               <SheetClose asChild>
                 <Button type="button" variant="ghost">
-                  Cancel
+                  取消
                 </Button>
               </SheetClose>
               <Button
@@ -325,7 +325,7 @@ export const AddWebhookForm = ({
                 isPending={isSubmitting}
                 isDisabled={isSubmitting}
               >
-                Create webhook
+                创建 Webhook
               </Button>
             </SheetFooter>
           </form>

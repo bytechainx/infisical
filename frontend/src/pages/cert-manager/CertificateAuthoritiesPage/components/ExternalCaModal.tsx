@@ -147,70 +147,70 @@ const EXTERNAL_CA_OPTIONS: ExternalCaOption[] = [
     type: CaType.ACME,
     name: "ACME",
     category: "Protocol",
-    description: "Issue certificates from any ACME directory such as Let's Encrypt or ZeroSSL.",
+    description: "从任意 ACME 目录（例如 Let's Encrypt 或 ZeroSSL）颁发证书。",
     icon: Lock
   },
   {
     type: CaType.ADCS,
     name: "Microsoft ADCS",
     category: "Certificates",
-    description: "Issue certificates via Active Directory Certificate Services over the Gateway.",
+    description: "通过网关经由 Active Directory 证书服务签发证书。",
     image: "Windows.png"
   },
   {
     type: CaType.AZURE_AD_CS,
     name: "Azure ADCS (Web Enrollment)",
     category: "Certificates",
-    description: "Issue certificates via ADCS Web Enrollment over HTTPS.",
+    description: "通过 HTTPS 上的 ADCS Web 注册签发证书。",
     image: "Microsoft Azure.png"
   },
   {
     type: CaType.AWS_PCA,
     name: "AWS Private CA",
     category: "AWS",
-    description: "Issue certificates from AWS Private Certificate Authority.",
+    description: "从 AWS Private Certificate Authority 颁发证书。",
     image: "Amazon Web Services.png"
   },
   {
     type: CaType.AWS_ACM_PUBLIC_CA,
     name: "AWS ACM Public CA",
     category: "AWS",
-    description: "Issue publicly-trusted certificates via AWS Certificate Manager.",
+    description: "通过 AWS Certificate Manager 颁发公开受信任的证书。",
     image: "Amazon Web Services.png"
   },
   {
     type: CaType.GCP_CAS,
     name: "Google Cloud CA Service",
     category: "Google Cloud",
-    description: "Issue certificates from a CA pool in Google Cloud Certificate Authority Service.",
+    description: "从 Google Cloud Certificate Authority Service 中的 CA 池颁发证书。",
     image: "Google Cloud Platform.png"
   },
   {
     type: CaType.DIGICERT,
     name: "DigiCert CertCentral",
     category: "Certificates",
-    description: "Issue certificates from DigiCert CertCentral.",
+    description: "从 DigiCert CertCentral 颁发证书。",
     image: "DigiCert.png"
   },
   {
     type: CaType.VENAFI_TPP,
     name: "Venafi TPP",
     category: "Certificates",
-    description: "Issue certificates from Venafi Trust Protection Platform.",
+    description: "从 Venafi Trust Protection Platform 颁发证书。",
     image: "Venafi.png"
   },
   {
     type: CaType.GODADDY,
     name: "GoDaddy",
     category: "Certificates",
-    description: "Issue certificates from GoDaddy.",
+    description: "从 GoDaddy 颁发证书。",
     image: "GoDaddy.png"
   },
   {
     type: CaType.ZEROSSL,
     name: "ZeroSSL",
     category: "Certificates",
-    description: "Issue certificates from ZeroSSL.",
+    description: "从 ZeroSSL 颁发证书。",
     image: "ZeroSSL.png"
   }
 ];
@@ -245,7 +245,7 @@ const CaTypeCard = ({
           {option.image ? (
             <ProviderIcon
               icon={option.image}
-              alt={`${option.name} logo`}
+              alt={`${option.name} 徽标`}
               className="h-6 w-6 object-contain"
             />
           ) : (
@@ -253,7 +253,7 @@ const CaTypeCard = ({
           )}
         </div>
         {isLocked ? (
-          <Badge variant="info">Enterprise</Badge>
+          <Badge variant="info">企业版</Badge>
         ) : (
           <span className="text-[10px] font-medium tracking-wider text-muted uppercase">
             {option.category}
@@ -1112,7 +1112,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
     handlePopUpToggle("ca", false);
 
     createNotification({
-      text: `Successfully ${ca ? "updated" : "created"} CA`,
+      text: `已成功 ${ca ? "updated" : "created"} CA`,
       type: "success"
     });
   };
@@ -1164,10 +1164,9 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
           <SheetHeader>
             {showGrid ? (
               <>
-                <SheetTitle>Connect External CA</SheetTitle>
+                <SheetTitle>连接外部 CA</SheetTitle>
                 <SheetDescription>
-                  Select the third-party certificate authority to connect to. Infisical issues
-                  through it rather than hosting the signing key.
+                  选择要连接的第三方证书颁发机构。Infisical 将通过该机构签发证书，而不会托管签名密钥。
                 </SheetDescription>
               </>
             ) : (
@@ -1186,12 +1185,12 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                     className="mb-1 flex w-fit cursor-pointer items-center gap-1 text-xs text-muted transition-colors hover:text-foreground hover:underline"
                   >
                     <ArrowLeftIcon className="size-3" />
-                    Select Another CA
+                    选择其他 CA
                   </button>
                 )}
                 <ExternalCaHeader
                   name={headerTitle}
-                  subtitle="Define the connection and credentials used to issue certificates from this CA."
+                  subtitle="定义用于从此 CA 签发证书的连接和凭据。"
                   image={activeTypeMedia?.image}
                   icon={activeTypeMedia?.icon}
                 />
@@ -1209,7 +1208,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                 <InputGroupInput
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search certificate authorities..."
+                  placeholder="搜索证书颁发机构..."
                 />
               </InputGroup>
               <div className="grid grid-cols-2 gap-3">
@@ -1243,7 +1242,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4">
                       <FieldLabel>
-                        Name <span className="text-danger">*</span>
+                        名称 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Input
                         {...field}
@@ -1256,7 +1255,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                       />
                       {!error && (
                         <FieldDescription>
-                          Must be slug-friendly: lowercase letters, numbers, and hyphens only.
+                          必须符合 slug 格式：仅限小写字母、数字和连字符。
                         </FieldDescription>
                       )}
                       <FieldError errors={[error]} />
@@ -1271,10 +1270,10 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                       <Field orientation="horizontal" className="mb-4">
                         <FieldContent>
                           <FieldLabel htmlFor="external-ca-delete-protection">
-                            Delete Protection
+                            删除保护
                           </FieldLabel>
                           <FieldDescription>
-                            Prevents this certificate authority from being deleted until turned off.
+                            在关闭此选项前，防止此证书颁发机构被删除。
                           </FieldDescription>
                         </FieldContent>
                         <Toggle
@@ -1390,7 +1389,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                       setValue={setValue}
                       docsHref={PkiDocsUrls.ca.zerossl}
                       maxZones={ZEROSSL_MAX_DNS_ZONES}
-                      description="Link DNS zones to automate CNAME domain validation for ZeroSSL orders. The temporary records are removed when the order finishes. If any domain on an order is outside these zones, the whole order waits for manual validation in ZeroSSL."
+                      description="关联 DNS 区域以自动完成 ZeroSSL 订单的 CNAME 域名验证。订单完成后，临时记录将被移除。如果订单中的任何域名不在这些区域内，整个订单将在 ZeroSSL 中等待手动验证。"
                       connectionTooltipAction="create temporary DNS CNAME validation records"
                       zoneTooltip="The DNS zone where temporary DNS CNAME validation records are written."
                       route53Tooltip="The ID of the public Route 53 hosted zone where temporary DNS CNAME validation records are written."
@@ -1406,7 +1405,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                   isDisabled={isPendingSave}
                   onClick={requestClose}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   type="submit"
@@ -1414,7 +1413,7 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
                   isPending={isSubmitting || isCheckingCsValidation}
                   isDisabled={isSubmitting || isCheckingCsValidation}
                 >
-                  {isEditMode ? "Update" : "Create"}
+                  {isEditMode ? "更新" : "创建"}
                 </Button>
               </SheetFooter>
             </form>
@@ -1425,8 +1424,8 @@ export const ExternalCaModal = ({ popUp, handlePopUpToggle, onComplete }: Props)
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your certificate authority configuration changes will be lost."
+        title="放弃更改？"
+        description="您对证书颁发机构配置的更改将会丢失。"
       />
       {upgradeGate}
     </>

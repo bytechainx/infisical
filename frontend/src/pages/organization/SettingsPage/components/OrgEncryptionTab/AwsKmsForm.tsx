@@ -193,8 +193,8 @@ export const AwsKmsForm = ({
         createNotification({
           text:
             mode === "credentials"
-              ? "AWS external KMS credentials updated"
-              : "AWS external KMS details updated",
+              ? "已更新 AWS 外部 KMS 凭据"
+              : "已更新 AWS 外部 KMS 详情",
           type: "success"
         });
       } else {
@@ -214,7 +214,7 @@ export const AwsKmsForm = ({
         });
 
         createNotification({
-          text: "AWS external KMS created",
+          text: "已创建 AWS 外部 KMS",
           type: "success"
         });
       }
@@ -222,7 +222,7 @@ export const AwsKmsForm = ({
       onCompleted();
     } catch {
       createNotification({
-        text: kms ? "Failed to update AWS external KMS" : "Failed to create AWS external KMS",
+        text: kms ? "更新 AWS 外部 KMS 失败" : "创建 AWS 外部 KMS 失败",
         type: "error"
       });
     }
@@ -267,7 +267,7 @@ export const AwsKmsForm = ({
               name="name"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="aws-kms-alias">Alias</FieldLabel>
+                  <FieldLabel htmlFor="aws-kms-alias">别名</FieldLabel>
                   <Input
                     {...field}
                     id="aws-kms-alias"
@@ -286,13 +286,13 @@ export const AwsKmsForm = ({
               name="description"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="aws-kms-description">Description</FieldLabel>
+                  <FieldLabel htmlFor="aws-kms-description">描述</FieldLabel>
                   <Input
                     {...field}
                     id="aws-kms-description"
                     value={field.value ?? ""}
                     isError={Boolean(error)}
-                    placeholder="KMS for production organization data"
+                    placeholder="用于生产环境组织数据的 KMS"
                   />
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -308,7 +308,7 @@ export const AwsKmsForm = ({
               defaultValue={KmsAwsCredentialType.AssumeRole}
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="aws-kms-auth-mode">Authentication Mode</FieldLabel>
+                  <FieldLabel htmlFor="aws-kms-auth-mode">认证模式</FieldLabel>
                   <Select
                     value={value}
                     onValueChange={(nextValue) => {
@@ -323,13 +323,13 @@ export const AwsKmsForm = ({
                       className="w-full"
                       isError={Boolean(error)}
                     >
-                      <SelectValue placeholder="Select an authentication mode" />
+                      <SelectValue placeholder="选择认证模式" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value={KmsAwsCredentialType.AssumeRole}>
-                        AWS Assume Role
+                        AWS 代入角色
                       </SelectItem>
-                      <SelectItem value={KmsAwsCredentialType.AccessKey}>Access Key</SelectItem>
+                      <SelectItem value={KmsAwsCredentialType.AccessKey}>访问密钥</SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldError>{error?.message}</FieldError>
@@ -344,7 +344,7 @@ export const AwsKmsForm = ({
                   name="configuration.inputs.credential.data.accessKey"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="aws-kms-access-key">Access Key ID</FieldLabel>
+                      <FieldLabel htmlFor="aws-kms-access-key">访问密钥 ID</FieldLabel>
                       <Input
                         {...field}
                         id="aws-kms-access-key"
@@ -361,7 +361,7 @@ export const AwsKmsForm = ({
                   name="configuration.inputs.credential.data.secretKey"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="aws-kms-secret-key">Secret Access Key</FieldLabel>
+                      <FieldLabel htmlFor="aws-kms-secret-key">密钥访问密钥</FieldLabel>
                       <SecretInput
                         {...field}
                         id="aws-kms-secret-key"
@@ -381,7 +381,7 @@ export const AwsKmsForm = ({
                   name="configuration.inputs.credential.data.assumeRoleArn"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="aws-kms-role-arn">IAM Role ARN</FieldLabel>
+                      <FieldLabel htmlFor="aws-kms-role-arn">IAM 角色 ARN</FieldLabel>
                       <Input
                         {...field}
                         id="aws-kms-role-arn"
@@ -390,26 +390,26 @@ export const AwsKmsForm = ({
                         placeholder="arn:aws:iam::123456789012:role/InfisicalKms"
                       />
                       <FieldDescription>
-                        Infisical sends your{" "}
+                        Infisical 会发送您的{" "}
                         <HoverCard openDelay={150} closeDelay={150}>
                           <HoverCardTrigger asChild>
                             <span className="cursor-help text-foreground underline decoration-muted decoration-dotted underline-offset-4">
-                              organization ID
+                              组织 ID
                             </span>
                           </HoverCardTrigger>
                           <HoverCardContent align="start" className="w-auto max-w-sm">
-                            <p className="text-xs font-medium text-foreground">External ID</p>
+                            <p className="text-xs font-medium text-foreground">外部 ID</p>
                             <div className="mt-1 flex items-center gap-1">
                               <span className="font-mono text-xs">{currentOrg.id}</span>
                               <CopyButton value={currentOrg.id} ariaLabel="Copy organization ID" />
                             </div>
                             <p className="mt-2 text-xs text-muted">
-                              Require it in the role&apos;s trust policy with the{" "}
-                              <Code>sts:ExternalId</Code> condition.
+                              在角色的信任策略中要求使用{" "}
+                              <Code>sts:ExternalId</Code> 条件。
                             </p>
                           </HoverCardContent>
                         </HoverCard>{" "}
-                        as the External ID when it assumes this role.
+                        作为担任此角色时的 External ID。
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -420,21 +420,17 @@ export const AwsKmsForm = ({
                     <TriangleAlertIcon />
                     <AlertTitle>
                       {storedExternalId
-                        ? "External ID Not Tied to This Organization"
-                        : "No External ID on This Key"}
+                        ? "外部 ID 未绑定到此组织"
+                        : "此密钥上没有外部 ID"}
                     </AlertTitle>
                     <AlertDescription>
                       {storedExternalId ? (
                         <p>
-                          This key keeps working with its current external ID. Before updating its
-                          credentials, add your organization ID to the role&apos;s trust policy next
-                          to the current value. Remove the old value after the update.
+                          此密钥仍可使用当前的外部 ID。更新其凭证前，请将您的组织 ID 添加到角色信任策略中的当前值旁。更新完成后再移除旧值。
                         </p>
                       ) : (
                         <p>
-                          This key keeps working without an external ID. Update its credentials
-                          first so Infisical sends your organization ID, then require that value in
-                          the role&apos;s trust policy.
+                          此密钥在没有外部 ID 的情况下仍可正常工作。请先更新其凭证以便 Infisical 发送您的组织 ID，然后在角色的信任策略中要求该值。
                         </p>
                       )}
                       <DocumentationLinkBadge
@@ -454,10 +450,10 @@ export const AwsKmsForm = ({
               name="configuration.inputs.awsRegion"
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="aws-kms-region">AWS Region</FieldLabel>
+                  <FieldLabel htmlFor="aws-kms-region">AWS 区域</FieldLabel>
                   <Select value={value} onValueChange={onChange}>
                     <SelectTrigger id="aws-kms-region" className="w-full" isError={Boolean(error)}>
-                      <SelectValue placeholder="Select an AWS region" />
+                      <SelectValue placeholder="选择 AWS 区域" />
                     </SelectTrigger>
                     <SelectContent>
                       {AWS_REGIONS.map((awsRegion) => (
@@ -477,16 +473,16 @@ export const AwsKmsForm = ({
               name="configuration.inputs.kmsKeyId"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="aws-kms-key-id">AWS KMS Key ID</FieldLabel>
+                  <FieldLabel htmlFor="aws-kms-key-id">AWS KMS 密钥 ID</FieldLabel>
                   <Input
                     {...field}
                     id="aws-kms-key-id"
                     value={field.value ?? ""}
                     isError={Boolean(error)}
-                    placeholder="Optional"
+                    placeholder="可选"
                   />
                   <FieldDescription>
-                    Leave blank to create a new AWS KMS key automatically.
+                    留空将自动创建新的 AWS KMS 密钥。
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>

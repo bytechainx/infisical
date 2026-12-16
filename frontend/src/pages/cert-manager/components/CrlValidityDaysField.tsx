@@ -27,9 +27,9 @@ import {
 
 export const crlValidityDaysSchema = z.coerce
   .number()
-  .int("Must be a whole number of days")
-  .min(MIN_CRL_VALIDITY_DAYS, `Must be at least ${MIN_CRL_VALIDITY_DAYS} day`)
-  .max(MAX_CRL_VALIDITY_DAYS, `Must be ${MAX_CRL_VALIDITY_DAYS} days or less`);
+  .int("必须为整天数")
+  .min(MIN_CRL_VALIDITY_DAYS, `必须至少为 ${MIN_CRL_VALIDITY_DAYS} 天`)
+  .max(MAX_CRL_VALIDITY_DAYS, `必须不超过 ${MAX_CRL_VALIDITY_DAYS} 天`);
 
 type Props<T extends FieldValues> = {
   control: Control<T>;
@@ -54,9 +54,9 @@ export const CrlValidityDaysField = <T extends FieldValues>({
       intent: {
         ...CertificateRevocationListsUpgradeIntent,
         upgradeLabel: "Unlock CRL Validity",
-        title: "Set CRL Validity",
+        title: "设置 CRL 有效期",
         description:
-          "Custom CRL validity is included with the Enterprise plan. Review the plan to continue."
+          "Enterprise 套餐包含自定义 CRL 有效期功能。请查看套餐以继续。"
       },
       paywallKey: "cert-manager.ca-crl-validity"
     });
@@ -76,14 +76,14 @@ export const CrlValidityDaysField = <T extends FieldValues>({
           return (
             <Field>
               <FieldLabel htmlFor="crl-validity-days">
-                CRL Validity (Days)
+                CRL 有效期（天）
                 {isPlanLocked && (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Badge variant="info">Enterprise</Badge>
+                      <Badge variant="info">企业版</Badge>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
-                      Custom CRL validity is available on Infisical&apos;s Enterprise plan.
+                      自定义 CRL 有效期仅适用于 Infisical 企业版方案。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -115,14 +115,14 @@ export const CrlValidityDaysField = <T extends FieldValues>({
                         variant="outline"
                         onClick={() => handleValueChange(DEFAULT_CRL_VALIDITY_DAYS)}
                       >
-                        Reset to {DEFAULT_CRL_VALIDITY_DAYS} Days
+                        重置为 {DEFAULT_CRL_VALIDITY_DAYS} 天
                       </Button>
                     )}
                 </div>
                 <FieldDescription>
                   {isCaExpired
-                    ? "This CA has expired. Renew it to change the CRL validity."
-                    : `How long each CRL is valid, from ${MIN_CRL_VALIDITY_DAYS} to ${MAX_CRL_VALIDITY_DAYS} days. The CRL is regenerated automatically before it expires.`}
+                    ? "此 CA 已过期。请续期以更改 CRL 有效期。"
+                    : `每个 CRL 的有效期，范围为 ${MIN_CRL_VALIDITY_DAYS} 至 ${MAX_CRL_VALIDITY_DAYS} 天。CRL 会在过期前自动重新生成。`}
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>

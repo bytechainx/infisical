@@ -27,7 +27,7 @@ export const IdentityTokenAuthContent = ({ identityId }: ViewAuthMethodProps) =>
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find Token Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 Token Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );

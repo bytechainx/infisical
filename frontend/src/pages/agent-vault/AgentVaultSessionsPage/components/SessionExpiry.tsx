@@ -20,10 +20,10 @@ export const SessionExpiry = ({ expiresAt, neverHint }: Props) => {
       <Tooltip>
         <TooltipTrigger asChild>
           {/* An app session has no fixed expiry: it lasts while the app keeps using it, so no date is shown. */}
-          <span className="text-sm">{neverHint ? <>&mdash;</> : "Never"}</span>
+          <span className="text-sm">{neverHint ? <>&mdash;</> : "从不"}</span>
         </TooltipTrigger>
         <TooltipContent>
-          {neverHint ?? "This session runs until someone revokes it."}
+          {neverHint ?? "此会话将持续运行，直到被撤销。"}
         </TooltipContent>
       </Tooltip>
     );

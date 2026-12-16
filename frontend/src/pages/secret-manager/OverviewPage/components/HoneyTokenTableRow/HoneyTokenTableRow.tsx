@@ -129,13 +129,13 @@ export const HoneyTokenTableRow = ({
               variant="ghost"
               size="xs"
               className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
-              aria-label={`View details for ${honeyToken.name}`}
+              aria-label={`查看 ${honeyToken.name} 的详情`}
               onClick={() => onViewDetails(honeyToken)}
             >
               <ListIcon />
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>View details</TooltipContent>
+          <TooltipContent>查看详情</TooltipContent>
         </Tooltip>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -143,7 +143,7 @@ export const HoneyTokenTableRow = ({
               variant="ghost"
               size="xs"
               className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
-              aria-label={`More actions for ${honeyToken.name}`}
+              aria-label={`${honeyToken.name} 的更多操作`}
             >
               <EllipsisIcon />
             </IconButton>
@@ -157,7 +157,7 @@ export const HoneyTokenTableRow = ({
                 {(isAllowed) => (
                   <DropdownMenuItem isDisabled={!isAllowed} onSelect={() => onEdit(honeyToken)}>
                     <EditIcon />
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -174,7 +174,7 @@ export const HoneyTokenTableRow = ({
                     onSelect={() => onDelete(honeyToken)}
                   >
                     <TrashIcon />
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 ) : (
                   <DropdownMenuItem
@@ -183,7 +183,7 @@ export const HoneyTokenTableRow = ({
                     onSelect={() => onRevoke(honeyToken)}
                   >
                     <BanIcon />
-                    Revoke
+                    撤销
                   </DropdownMenuItem>
                 )
               }
@@ -214,9 +214,9 @@ export const HoneyTokenTableRow = ({
             <ProviderIcon
               icon={tokenInfo.image}
               style={{ width: "11px" }}
-              alt={`${tokenInfo.name} logo`}
+              alt={`${tokenInfo.name} 徽标`}
             />
-            {tokenInfo.name} Honey Token
+            {tokenInfo.name} 蜜罐令牌
           </Badge>
         )}
         {mappedKeys.length > 0 && (
@@ -224,7 +224,7 @@ export const HoneyTokenTableRow = ({
             <TooltipTrigger asChild>
               <InfoIcon className="mr-2.5 !size-3 text-accent" />
             </TooltipTrigger>
-            <TooltipContent>Mapped secrets: {mappedKeys.join(", ")}</TooltipContent>
+            <TooltipContent>已映射密钥： {mappedKeys.join(", ")}</TooltipContent>
           </Tooltip>
         )}
       </>
@@ -233,9 +233,9 @@ export const HoneyTokenTableRow = ({
 
   const renderStatusBadge = (honeyToken: TDashboardHoneyToken) => (
     <Badge variant={STATUS_BADGE_VARIANT[honeyToken.status] ?? "neutral"}>
-      {honeyToken.status === HoneyTokenStatus.Active && "Active"}
-      {honeyToken.status === HoneyTokenStatus.Triggered && "Triggered"}
-      {honeyToken.status === HoneyTokenStatus.Revoked && "Revoked"}
+      {honeyToken.status === HoneyTokenStatus.Active && "启用"}
+      {honeyToken.status === HoneyTokenStatus.Triggered && "已触发"}
+      {honeyToken.status === HoneyTokenStatus.Revoked && "已撤销"}
     </Badge>
   );
 
@@ -325,7 +325,7 @@ export const HoneyTokenTableRow = ({
                   <IconButton
                     variant="ghost"
                     size="xs"
-                    aria-label={`Copy honey token name ${honeyTokenName}`}
+                    aria-label={`复制蜜罐令牌名称 ${honeyTokenName}`}
                     className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
                     onClick={async (event) => {
                       event.stopPropagation();
@@ -336,7 +336,7 @@ export const HoneyTokenTableRow = ({
                     {isNameCopied ? <ClipboardCheckIcon /> : <CopyIcon />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy Honey Token Name</TooltipContent>
+                <TooltipContent>复制蜜罐令牌名称</TooltipContent>
               </Tooltip>
             </div>
           )}
@@ -378,7 +378,7 @@ export const HoneyTokenTableRow = ({
                   <TableRow>
                     <TableHead aria-hidden="true" className="w-10 max-w-10 min-w-10 p-0" />
                     <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>
-                      Environment
+                      环境
                     </TableHead>
                     <TableHead />
                   </TableRow>

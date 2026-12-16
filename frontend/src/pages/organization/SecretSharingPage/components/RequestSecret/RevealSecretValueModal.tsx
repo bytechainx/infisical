@@ -40,7 +40,7 @@ const Content = ({ secretValue, onClose }: ContentProps) => {
 
       <DialogFooter>
         <Button variant="ghost" onClick={onClose}>
-          Close
+          关闭
         </Button>
         <Button
           variant="project"
@@ -50,14 +50,14 @@ const Content = ({ secretValue, onClose }: ContentProps) => {
               setCopyText("Copied");
             } catch {
               createNotification({
-                text: "Could not copy the value. Your browser blocked clipboard access.",
+                text: "无法复制该值。您的浏览器阻止了剪贴板访问。",
                 type: "error"
               });
             }
           }}
         >
           {isSecretValueCopied ? <Check /> : <Copy />}
-          {isSecretValueCopied ? "Copied" : "Copy Value"}
+          {isSecretValueCopied ? "已复制" : "复制值"}
         </Button>
       </DialogFooter>
     </>
@@ -73,11 +73,11 @@ export const RevealSecretValueModal = ({ isOpen, onOpenChange, popUp }: Props) =
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Requested Secret Value</DialogTitle>
+          <DialogTitle>请求的密钥值</DialogTitle>
           <DialogDescription>
             {data?.secretRequestName
-              ? `Submitted for ${data.secretRequestName}.`
-              : "Submitted through your secret request."}
+              ? `已为 ${data.secretRequestName} 提交。`
+              : "已通过您的密钥请求提交。"}
           </DialogDescription>
         </DialogHeader>
         <Content secretValue={data?.secretValue} onClose={() => onOpenChange?.(false)} />

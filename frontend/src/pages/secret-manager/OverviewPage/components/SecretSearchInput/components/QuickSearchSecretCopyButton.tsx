@@ -54,7 +54,7 @@ export const QuickSearchSecretCopyButton = ({
       if (value === undefined) {
         createNotification({
           type: "error",
-          text: "Secret value is unavailable. Refresh the results and try again."
+          text: "密钥值不可用。请刷新结果并重试。"
         });
         return;
       }
@@ -63,11 +63,11 @@ export const QuickSearchSecretCopyButton = ({
       } catch {
         createNotification({
           type: "error",
-          text: "Could not write to the clipboard. Check your browser's clipboard permissions and try again."
+          text: "无法写入剪贴板。请检查浏览器的剪贴板权限并重试。"
         });
         return;
       }
-      createNotification({ type: "info", title: "Secret value copied.", text: "" });
+      createNotification({ type: "info", title: "已复制密钥值。", text: "" });
       setIsCopied(true);
     } finally {
       setIsCopying(false);
@@ -82,7 +82,7 @@ export const QuickSearchSecretCopyButton = ({
           className="mr-2"
           size="xs"
           isDisabled={secretValueHidden || isCopying}
-          aria-label="Copy secret value"
+          aria-label="复制密钥值"
           onClick={(e) => {
             e.stopPropagation();
             handleCopy();
@@ -93,8 +93,8 @@ export const QuickSearchSecretCopyButton = ({
       </TooltipTrigger>
       <TooltipContent>
         {secretValueHidden
-          ? "You do not have permission to view this secret value"
-          : "Copy secret value"}
+          ? "您没有权限查看此密钥值"
+          : "复制密钥值"}
       </TooltipContent>
     </Tooltip>
   );

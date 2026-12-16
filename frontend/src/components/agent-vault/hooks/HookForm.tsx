@@ -87,7 +87,7 @@ export const HookForm = ({
           })
         : await createHook.mutateAsync(buildCreateHookRequest(data));
       createNotification({
-        text: `Hook "${saved.name}" ${hook ? "updated" : "created"}`,
+        text: `Hook“${saved.name}” ${hook ? "updated" : "created"}`,
         type: "success"
       });
       onSaved(saved);
@@ -106,8 +106,7 @@ export const HookForm = ({
         <SheetHeader>
           <SheetTitle>{title}</SheetTitle>
           <SheetDescription>
-            A server of yours that the proxy asks before it sends a request. Pick it on a service to
-            check that service&apos;s requests.
+            代理在发送请求前会向您的服务器发起询问。请为服务选择该服务器，以检查该服务的请求。
           </SheetDescription>
         </SheetHeader>
 
@@ -117,12 +116,12 @@ export const HookForm = ({
             name="name"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel htmlFor="agent-vault-hook-name">Name</FieldLabel>
+                <FieldLabel htmlFor="agent-vault-hook-name">名称</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
                     id="agent-vault-hook-name"
-                    placeholder="approvals"
+                    placeholder="审批"
                     autoComplete="off"
                     spellCheck={false}
                     disabled={isReadOnly}
@@ -139,7 +138,7 @@ export const HookForm = ({
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel htmlFor="agent-vault-hook-description">
-                  Description <span className="text-muted">(optional)</span>
+                  描述 <span className="text-muted">（可选）</span>
                 </FieldLabel>
                 <FieldContent>
                   <Input
@@ -147,8 +146,8 @@ export const HookForm = ({
                     id="agent-vault-hook-description"
                     placeholder={
                       isReadOnly
-                        ? "No description"
-                        : "Asks the on-call engineer before destructive calls"
+                        ? "暂无描述"
+                        : "在执行破坏性调用前询问值班工程师"
                     }
                     disabled={isReadOnly}
                     isError={Boolean(fieldState.error)}
@@ -176,7 +175,7 @@ export const HookForm = ({
                   />
                   {isPlainHttpUrl(url) && (
                     <FieldDescription>
-                      Requests and answers are sent unencrypted over http://.
+                      请求和响应通过 http:// 以未加密方式发送。
                     </FieldDescription>
                   )}
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -190,13 +189,13 @@ export const HookForm = ({
               name="secret"
               render={({ field, fieldState }) => (
                 <Field>
-                  <FieldLabel htmlFor="agent-vault-hook-secret">Secret</FieldLabel>
+                  <FieldLabel htmlFor="agent-vault-hook-secret">密钥</FieldLabel>
                   <FieldContent>
                     <InputGroup>
                       <InputGroupInput
                         {...field}
                         id="agent-vault-hook-secret"
-                        placeholder="At least 32 characters"
+                        placeholder="至少 32 个字符"
                         // Not type="password", so password managers don't offer to fill it; masked in CSS as the
                         // service credential fields are, which also keeps the saved-secret sentinel unreadable.
                         className={cn(
@@ -222,7 +221,7 @@ export const HookForm = ({
                         <InputGroupAddon align="inline-end">
                           <InputGroupButton
                             isDisabled={!field.value}
-                            aria-label={isSecretVisible ? "Hide secret" : "Show secret"}
+                            aria-label={isSecretVisible ? "隐藏密钥" : "显示密钥"}
                             onClick={() => setIsSecretVisible((prev) => !prev)}
                           >
                             {isSecretVisible ? <EyeOffIcon /> : <EyeIcon />}
@@ -232,8 +231,8 @@ export const HookForm = ({
                     </InputGroup>
                     <FieldDescription>
                       {hook
-                        ? "Type a new secret to replace the saved one. Proxies switch to it on their next check-in."
-                        : "Signs each check the proxy sends, so your server can verify it. It is never shown again."}
+                        ? "输入新密钥以替换已保存的密钥。代理将在下次签入时切换至新密钥。"
+                        : "对代理发送的每次检查进行签名，以便您的服务器进行验证。此后将不再显示。"}
                     </FieldDescription>
                     <FieldError>{fieldState.error?.message}</FieldError>
                   </FieldContent>
@@ -246,12 +245,12 @@ export const HookForm = ({
         <SheetFooter className="justify-end border-t">
           {isReadOnly ? (
             <Button type="button" variant="outline" onClick={onCancel}>
-              Close
+              关闭
             </Button>
           ) : (
             <>
               <Button type="button" variant="ghost" onClick={onCancel} isDisabled={isSubmitting}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -259,7 +258,7 @@ export const HookForm = ({
                 isPending={isSubmitting}
                 isDisabled={isUpdate && !isDirty}
               >
-                {isUpdate ? "Save" : "Create Hook"}
+                {isUpdate ? "保存" : "创建 Hook"}
               </Button>
             </>
           )}

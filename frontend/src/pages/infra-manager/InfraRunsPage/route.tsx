@@ -7,6 +7,6 @@ export const Route = createFileRoute(
 )({
   component: InfraRunsPage,
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Runs" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "运行" }] };
   }
 });

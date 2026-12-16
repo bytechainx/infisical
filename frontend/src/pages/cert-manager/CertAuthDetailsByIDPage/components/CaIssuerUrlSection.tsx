@@ -33,12 +33,12 @@ export const CaIssuerUrlSection = ({ caId }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>CA Certificate Distribution</CardTitle>
-        <CardDescription>Public URL for distributing this CA certificate</CardDescription>
+        <CardTitle>CA 证书分发</CardTitle>
+        <CardDescription>用于分发此 CA 证书的公共 URL</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="overflow-hidden rounded-md border border-border bg-container">
-          <div className="border-b border-border px-3 py-2 text-xs text-accent">CA Issuer URL</div>
+          <div className="border-b border-border px-3 py-2 text-xs text-accent">CA 签发者 URL</div>
           <div className="flex items-start gap-2 px-3 py-2">
             <span className="min-w-0 flex-1 text-sm break-all text-foreground-secondary">
               {caIssuerUrl}
@@ -57,7 +57,7 @@ export const CaIssuerUrlSection = ({ caId }: Props) => {
                   }}
                 >
                   <ClipboardListIcon />
-                  Copy CA URL
+                  复制 CA URL
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

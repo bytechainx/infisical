@@ -133,10 +133,9 @@ export const InstallationsTab = ({ projectId }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Installations</CardTitle>
+        <CardTitle>安装</CardTitle>
         <CardDescription>
-          Every place a certificate was found during a scan, identified by its host and its port,
-          file path or certificate store, or by its cluster, namespace and secret.
+          扫描期间发现证书的每个位置，通过其主机和端口、文件路径或证书存储，或通过其集群、命名空间和密钥进行标识。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -148,7 +147,7 @@ export const InstallationsTab = ({ projectId }: Props) => {
             <InputGroupInput
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              placeholder="Search by name, host, IP, domain, or path…"
+              placeholder="按名称、主机、IP、域名或路径搜索..."
             />
           </InputGroup>
         </div>
@@ -163,10 +162,9 @@ export const InstallationsTab = ({ projectId }: Props) => {
         ) : installations.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No installations found</EmptyTitle>
+              <EmptyTitle>未找到安装记录</EmptyTitle>
               <EmptyDescription>
-                Run a discovery job to surface the certificates currently served across your
-                infrastructure.
+                运行发现作业以呈现当前整个基础设施中提供的证书。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -175,11 +173,11 @@ export const InstallationsTab = ({ projectId }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Certificate</TableHead>
-                  <TableHead>Gateway</TableHead>
-                  <TableHead>Certs</TableHead>
-                  <TableHead>Last Seen</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>证书</TableHead>
+                  <TableHead>网关</TableHead>
+                  <TableHead>证书</TableHead>
+                  <TableHead>上次在线</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -251,7 +249,7 @@ export const InstallationsTab = ({ projectId }: Props) => {
                                 isDisabled={!isAllowed}
                                 onClick={() => handlePopUpOpen("editInstallation", installation)}
                               >
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -261,8 +259,8 @@ export const InstallationsTab = ({ projectId }: Props) => {
                               onClick={() => handlePopUpOpen("setKeystorePassword", installation)}
                             >
                               {installation.hasKeystorePassword
-                                ? "Change Password"
-                                : "Set Password"}
+                                ? "更改密码"
+                                : "设置密码"}
                             </DropdownMenuItem>
                           )}
                           <ProjectPermissionCan
@@ -274,7 +272,7 @@ export const InstallationsTab = ({ projectId }: Props) => {
                                 isDisabled={!isAllowed}
                                 onClick={() => handlePopUpOpen("deleteInstallation", installation)}
                               >
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>

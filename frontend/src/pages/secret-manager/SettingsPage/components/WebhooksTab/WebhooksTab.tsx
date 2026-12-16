@@ -113,7 +113,7 @@ export const WebhooksTab = withProjectPermission(
       handlePopUpClose("addWebhook");
       createNotification({
         type: "success",
-        text: "Successfully created webhook"
+        text: "Webhook 创建成功"
       });
     };
 
@@ -125,7 +125,7 @@ export const WebhooksTab = withProjectPermission(
       });
       createNotification({
         type: "success",
-        text: "Successfully updated webhook"
+        text: "Webhook 更新成功"
       });
     };
 
@@ -146,7 +146,7 @@ export const WebhooksTab = withProjectPermission(
       handlePopUpClose("editWebhook");
       createNotification({
         type: "success",
-        text: "Successfully updated webhook events"
+        text: "Webhook 事件更新成功"
       });
     };
 
@@ -159,14 +159,14 @@ export const WebhooksTab = withProjectPermission(
       handlePopUpClose("deleteWebhook");
       createNotification({
         type: "success",
-        text: "Successfully deleted webhook"
+        text: "Webhook 删除成功"
       });
     };
 
     const handleWebhookTest = async (webhookId: string) => {
       const toastId = createNotification({
         type: "loading",
-        text: "Triggering webhook..."
+        text: "正在触发 Webhook..."
       });
       try {
         await testWebhook({
@@ -175,7 +175,7 @@ export const WebhooksTab = withProjectPermission(
         });
         createNotification({
           type: "success",
-          text: "Successfully triggered webhook"
+          text: "Webhook 触发成功"
         });
       } finally {
         dismissNotification(toastId);
@@ -200,7 +200,7 @@ export const WebhooksTab = withProjectPermission(
                   isDisabled={!isAllowed}
                 >
                   <Plus />
-                  Add Webhook
+                  添加 Webhook
                 </Button>
               )}
             </ProjectPermissionCan>
@@ -210,8 +210,8 @@ export const WebhooksTab = withProjectPermission(
           {!isWebhooksLoading && webhooks && webhooks.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No webhooks found</EmptyTitle>
-                <EmptyDescription>Add a webhook to get started.</EmptyDescription>
+                <EmptyTitle>未找到 Webhook</EmptyTitle>
+                <EmptyDescription>添加 Webhook 以开始使用。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : (
@@ -219,11 +219,11 @@ export const WebhooksTab = withProjectPermission(
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-[40%]">URL</TableHead>
-                  <TableHead className="w-1/5">Environment</TableHead>
-                  <TableHead className="w-1/5">Secret Path</TableHead>
+                  <TableHead className="w-1/5">环境</TableHead>
+                  <TableHead className="w-1/5">密钥路径</TableHead>
                   <TableHead>
                     <div className="flex items-center gap-1">
-                      <span>Events</span>
+                      <span>事件</span>
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <span>
@@ -231,13 +231,13 @@ export const WebhooksTab = withProjectPermission(
                           </span>
                         </TooltipTrigger>
                         <TooltipContent>
-                          Events that are configured to trigger this webhook.
+                          配置为触发此 Webhook 的事件。
                         </TooltipContent>
                       </Tooltip>
                     </div>
                   </TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="w-px text-right" aria-label="Actions" />
+                  <TableHead>状态</TableHead>
+                  <TableHead className="w-px text-right" aria-label="操作" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -299,18 +299,18 @@ export const WebhooksTab = withProjectPermission(
                             <TooltipTrigger asChild>
                               <span>
                                 <Badge variant="neutral">
-                                  {allEventsEnabled && "All Events"}
-                                  {!hasEnabledEvents && "No Events"}
+                                  {allEventsEnabled && "所有事件"}
+                                  {!hasEnabledEvents && "暂无事件"}
                                   {hasEnabledEvents &&
                                     !allEventsEnabled &&
-                                    `${enabledEventsCount} Event${enabledEventsCount === 1 ? "" : "s"}`}
+                                    `${enabledEventsCount} 个事件${enabledEventsCount === 1 ? "" : "s"}`}
                                 </Badge>
                               </span>
                             </TooltipTrigger>
                             <TooltipContent>
                               {hasEnabledEvents ? (
                                 <div className="text-xs">
-                                  <p className="mb-1 font-medium">Enabled Events:</p>
+                                  <p className="mb-1 font-medium">已启用的事件：</p>
                                   <ul className="list-disc space-y-0.5 pl-4">
                                     {enabledEvents.map((event) => (
                                       <li key={event}>{WEBHOOK_EVENT_METADATA[event].label}</li>
@@ -318,7 +318,7 @@ export const WebhooksTab = withProjectPermission(
                                   </ul>
                                 </div>
                               ) : (
-                                "This webhook is not triggered by any events."
+                                "此 Webhook 未由任何事件触发。"
                               )}
                             </TooltipContent>
                           </Tooltip>
@@ -326,7 +326,7 @@ export const WebhooksTab = withProjectPermission(
                         <TableCell>
                           {/* eslint-disable-next-line no-nested-ternary */}
                           {isDisabled ? (
-                            <Badge variant="neutral">Disabled</Badge>
+                            <Badge variant="neutral">已禁用</Badge>
                           ) : !lastStatus ? (
                             <span className="text-muted">-</span>
                           ) : (
@@ -344,12 +344,12 @@ export const WebhooksTab = withProjectPermission(
                                 <TooltipContent>
                                   <div className="text-xs">
                                     <div>
-                                      Updated At:{" "}
+                                      更新时间：{" "}
                                       {format(new Date(updatedAt), "yyyy-MM-dd, hh:mm aaa")}
                                     </div>
                                     {lastRunErrorMessage && (
                                       <div className="mt-2 text-danger">
-                                        Error: {lastRunErrorMessage}
+                                        错误： {lastRunErrorMessage}
                                       </div>
                                     )}
                                   </div>
@@ -365,7 +365,7 @@ export const WebhooksTab = withProjectPermission(
                                 <IconButton
                                   variant="ghost"
                                   size="xs"
-                                  aria-label={`Actions for webhook ${url}`}
+                                  aria-label={`Webhook ${url} 的操作`}
                                 >
                                   <MoreHorizontal />
                                 </IconButton>
@@ -385,7 +385,7 @@ export const WebhooksTab = withProjectPermission(
                                       }
                                     >
                                       <Send />
-                                      Test
+                                      测试
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -399,7 +399,7 @@ export const WebhooksTab = withProjectPermission(
                                       isDisabled={!isAllowed}
                                     >
                                       <Pencil />
-                                      Edit
+                                      编辑
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -417,7 +417,7 @@ export const WebhooksTab = withProjectPermission(
                                       }
                                     >
                                       {isDisabled ? <ToggleRight /> : <ToggleLeft />}
-                                      {isDisabled ? "Enable" : "Disable"}
+                                      {isDisabled ? "启用" : "禁用"}
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -432,7 +432,7 @@ export const WebhooksTab = withProjectPermission(
                                       isDisabled={!isAllowed}
                                     >
                                       <Trash2 />
-                                      Delete
+                                      删除
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>
@@ -462,15 +462,15 @@ export const WebhooksTab = withProjectPermission(
               <AlertDialogMedia>
                 <Trash2 />
               </AlertDialogMedia>
-              <AlertDialogTitle>Delete this webhook?</AlertDialogTitle>
+              <AlertDialogTitle>删除此 Webhook？</AlertDialogTitle>
               <AlertDialogDescription>
-                This webhook will stop receiving events. This action cannot be undone.
+                此 Webhook 将停止接收事件。此操作无法撤销。
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction variant="danger" onClick={handleWebhookDelete}>
-                Delete
+                删除
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

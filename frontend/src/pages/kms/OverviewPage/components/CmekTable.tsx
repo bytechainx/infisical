@@ -115,19 +115,19 @@ const getStatusBadgeProps = (
   isDisabled: boolean
 ): { variant: TBadgeProps["variant"]; label: string } => {
   if (isDisabled) {
-    return { variant: "danger", label: "Disabled" };
+    return { variant: "danger", label: "已禁用" };
   }
-  return { variant: "success", label: "Active" };
+  return { variant: "success", label: "启用" };
 };
 
 const copyWithNotification = async (value: string, label: string) => {
   try {
     await copyToClipboard(value);
-    createNotification({ type: "info", text: `${label} copied to clipboard` });
+    createNotification({ type: "info", text: `已将 ${label} 复制到剪贴板` });
   } catch {
     createNotification({
       type: "error",
-      text: `Couldn't copy the ${label}. Allow clipboard access in your browser and try again.`
+      text: `无法复制 ${label}。请在浏览器中允许剪贴板访问后重试。`
     });
   }
 };
@@ -246,7 +246,7 @@ export const CmekTable = () => {
       setSelectedKeyIds((prev) => prev.filter((id) => id !== keyId));
     }
     createNotification({
-      text: `Key successfully ${isDisabled ? "enabled" : "disabled"}`,
+      text: `密钥已成功${isDisabled ? "enabled" : "disabled"}`,
       type: "success"
     });
   };
@@ -262,14 +262,14 @@ export const CmekTable = () => {
       isPublicKeyPublished: !isPublicKeyPublished
     });
     createNotification({
-      text: `Public key of "${name}" ${isPublicKeyPublished ? "unpublished" : "published"}`,
+      text: `“${name}”的公钥 ${isPublicKeyPublished ? "unpublished" : "published"}`,
       type: "success"
     });
   };
 
   const handleBulkExport = async () => {
     if (selectedKeyIds.length > 100) {
-      createNotification({ text: "Cannot export more than 100 keys at once", type: "error" });
+      createNotification({ text: "单次最多只能导出 100 个密钥", type: "error" });
       return;
     }
 
@@ -282,11 +282,11 @@ export const CmekTable = () => {
       downloadJSON(exportData, `kms-keys-export-${new Date().toISOString().slice(0, 10)}.json`);
       setSelectedKeyIds([]);
       createNotification({
-        text: `Successfully exported ${exportedKeys.length} key(s)`,
+        text: `已成功导出 ${exportedKeys.length} 个密钥`,
         type: "success"
       });
     } catch {
-      createNotification({ text: "Failed to export keys", type: "error" });
+      createNotification({ text: "导出密钥失败", type: "error" });
     }
   };
 
@@ -367,14 +367,14 @@ export const CmekTable = () => {
                     isPending={bulkExportMutation.isPending}
                   >
                     <DownloadIcon className="mr-1 size-4" />
-                    Export
+                    导出
                   </Button>
                 </span>
               </TooltipTrigger>
               <TooltipContent>
                 {isAllowed
-                  ? "Export all selected keys as a JSON file"
-                  : "You don't have permission to export keys"}
+                  ? "将所有选中的密钥导出为 JSON 文件"
+                  : "您无权导出密钥"}
               </TooltipContent>
             </Tooltip>
           )}
@@ -384,16 +384,16 @@ export const CmekTable = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Keys
+            密钥
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/kms/keys" />
           </CardTitle>
-          <CardDescription>Manage keys and perform cryptographic operations.</CardDescription>
+          <CardDescription>管理密钥并执行加密操作。</CardDescription>
           <CardAction>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="project">
                   <ChevronDownIcon />
-                  Add Key
+                  添加密钥
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -409,10 +409,10 @@ export const CmekTable = () => {
                           isDisabled={!isAllowed}
                         >
                           <KeyIcon className="size-4" />
-                          Create Key
+                          创建密钥
                         </DropdownMenuItem>
                       </TooltipTrigger>
-                      <TooltipContent side="left">Access Restricted</TooltipContent>
+                      <TooltipContent side="left">访问受限</TooltipContent>
                     </Tooltip>
                   )}
                 </ProjectPermissionCan>
@@ -428,10 +428,10 @@ export const CmekTable = () => {
                           isDisabled={!isAllowed}
                         >
                           <ImportIcon className="size-4" />
-                          Import Keys
+                          导入密钥
                         </DropdownMenuItem>
                       </TooltipTrigger>
-                      <TooltipContent side="left">Access Restricted</TooltipContent>
+                      <TooltipContent side="left">访问受限</TooltipContent>
                     </Tooltip>
                   )}
                 </ProjectPermissionCan>
@@ -451,10 +451,10 @@ export const CmekTable = () => {
                   setSearch(e.target.value);
                 }}
                 ref={searchInputRef}
-                placeholder="Search keys by name or ID..."
+                placeholder="按名称或 ID 搜索密钥..."
               />
             </InputGroup>
-            {isFetching && <Spinner size="xs" label="Loading keys" />}
+            {isFetching && <Spinner size="xs" label="正在加载密钥" />}
           </div>
 
           {!isPending && keys.length === 0 ? (
@@ -462,13 +462,13 @@ export const CmekTable = () => {
               <EmptyHeader>
                 <EmptyTitle>
                   {debouncedSearch.trim().length > 0
-                    ? "No keys match search filter"
-                    : "No keys have been added to this project"}
+                    ? "没有匹配搜索筛选条件的密钥"
+                    : "此项目尚未添加任何密钥"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {debouncedSearch.trim().length > 0
-                    ? "Try a different search term."
-                    : "Add a key to get started."}
+                    ? "试试其他搜索词。"
+                    : "添加密钥以开始使用。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -500,7 +500,7 @@ export const CmekTable = () => {
                     />
                   </TableHead>
                   <TableHead onClick={handleSort} className="cursor-pointer">
-                    Name
+                    名称
                     <ChevronDownIcon
                       className={twMerge(
                         "ml-1 inline-block size-4 transition-transform",
@@ -508,11 +508,11 @@ export const CmekTable = () => {
                       )}
                     />
                   </TableHead>
-                  <TableHead>Key ID</TableHead>
-                  <TableHead>Key Usage</TableHead>
-                  <TableHead>Algorithm</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Version</TableHead>
+                  <TableHead>密钥 ID</TableHead>
+                  <TableHead>密钥用途</TableHead>
+                  <TableHead>算法</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>版本</TableHead>
                   <TableHead className="w-5" />
                   <TableHead variant="action" />
                 </TableRow>
@@ -596,8 +596,8 @@ export const CmekTable = () => {
                               </TooltipTrigger>
                               <TooltipContent>
                                 {isDisabled
-                                  ? "Disabled keys cannot be exported"
-                                  : "This key was created as non-exportable"}
+                                  ? "无法导出已禁用的密钥"
+                                  : "此密钥创建时设为不可导出"}
                               </TooltipContent>
                             </Tooltip>
                           ) : (
@@ -609,7 +609,7 @@ export const CmekTable = () => {
                                 e.stopPropagation();
                                 if (!isSelected && selectedKeyIds.length >= 100) {
                                   createNotification({
-                                    text: "Cannot select more than 100 keys at once",
+                                    text: "单次最多只能选择 100 个密钥",
                                     type: "error"
                                   });
                                   return;
@@ -638,7 +638,7 @@ export const CmekTable = () => {
                           <div className="flex items-center">
                             <span className="font-mono text-xs">{id}</span>
                             <IconButton
-                              aria-label="copy key id"
+                              aria-label="复制密钥 ID"
                               variant="ghost"
                               size="xs"
                               className="invisible ml-2 group-hover:visible"
@@ -675,12 +675,12 @@ export const CmekTable = () => {
                             {isPublicKeyServed && (
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Badge variant="info">Public</Badge>
+                                  <Badge variant="info">公开</Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
                                   {jwksUrl
-                                    ? `Public key published at ${jwksUrl}`
-                                    : "Public key published"}
+                                    ? `公钥已发布于 ${jwksUrl}`
+                                    : "公钥已发布"}
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -694,7 +694,7 @@ export const CmekTable = () => {
                                 <LockIcon className="size-4 text-muted" />
                               </TooltipTrigger>
                               <TooltipContent>
-                                This key was created as non-exportable
+                                此密钥创建时设为不可导出
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -703,7 +703,7 @@ export const CmekTable = () => {
                           <div className="flex justify-end">
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <IconButton variant="ghost" size="sm" aria-label="More options">
+                                <IconButton variant="ghost" size="sm" aria-label="更多选项">
                                   <EllipsisIcon className="size-4" />
                                 </IconButton>
                               </DropdownMenuTrigger>
@@ -717,7 +717,7 @@ export const CmekTable = () => {
                                       }
                                     >
                                       <LockIcon className="mr-2 size-4" />
-                                      Encrypt Data
+                                      加密数据
                                     </KeyAction>
                                     <KeyAction
                                       onClick={() => handlePopUpOpen("decryptData", cmek)}
@@ -726,7 +726,7 @@ export const CmekTable = () => {
                                       }
                                     >
                                       <UnlockIcon className="mr-2 size-4" />
-                                      Decrypt Data
+                                      解密数据
                                     </KeyAction>
                                   </>
                                 )}
@@ -739,7 +739,7 @@ export const CmekTable = () => {
                                       }
                                     >
                                       <FileSignatureIcon className="mr-2 size-4" />
-                                      Sign Data
+                                      签名数据
                                     </KeyAction>
                                     <KeyAction
                                       onClick={() => handlePopUpOpen("verifyData", cmek)}
@@ -748,7 +748,7 @@ export const CmekTable = () => {
                                       }
                                     >
                                       <CircleCheckIcon className="mr-2 size-4" />
-                                      Verify Data
+                                      验证数据
                                     </KeyAction>
                                     {kid && (
                                       <KeyAction
@@ -762,7 +762,7 @@ export const CmekTable = () => {
                                         ) : (
                                           <GlobeIcon className="mr-2 size-4" />
                                         )}
-                                        {isPublicKeyPublished ? "Unpublish" : "Publish"} Public Key
+                                        {isPublicKeyPublished ? "取消发布" : "发布"} 公钥
                                       </KeyAction>
                                     )}
                                     {isPublicKeyServed && jwksUrl && (
@@ -770,13 +770,13 @@ export const CmekTable = () => {
                                         onClick={() => copyWithNotification(jwksUrl, "JWKS URL")}
                                       >
                                         <LinkIcon className="mr-2 size-4" />
-                                        Copy JWKS URL
+                                        复制 JWKS URL
                                       </KeyAction>
                                     )}
                                     {isPublicKeyServed && kid && (
                                       <KeyAction onClick={() => copyWithNotification(kid, "kid")}>
                                         <CopyIcon className="mr-2 size-4" />
-                                        Copy kid
+                                        复制 kid
                                       </KeyAction>
                                     )}
                                   </>
@@ -790,7 +790,7 @@ export const CmekTable = () => {
                                       }
                                     >
                                       <FileSignatureIcon className="mr-2 size-4" />
-                                      Generate MAC
+                                      生成 MAC
                                     </KeyAction>
                                     <KeyAction
                                       onClick={() => handlePopUpOpen("verifyMac", cmek)}
@@ -799,7 +799,7 @@ export const CmekTable = () => {
                                       }
                                     >
                                       <CircleCheckIcon className="mr-2 size-4" />
-                                      Verify MAC
+                                      验证 MAC
                                     </KeyAction>
                                   </>
                                 )}
@@ -808,14 +808,14 @@ export const CmekTable = () => {
                                   disabledReason={exportDisabledReason}
                                 >
                                   <DownloadIcon className="mr-2 size-4" />
-                                  Export Key
+                                  导出密钥
                                 </KeyAction>
                                 <KeyAction
                                   onClick={() => handlePopUpOpen("upsertKey", cmek)}
                                   disabledReason={cannotEditKey ? "Access Restricted" : undefined}
                                 >
                                   <PencilIcon className="mr-2 size-4" />
-                                  Edit Key
+                                  编辑密钥
                                 </KeyAction>
                                 {keyUsage === KmsKeyUsage.ENCRYPT_DECRYPT && (
                                   <KeyAction
@@ -825,7 +825,7 @@ export const CmekTable = () => {
                                     }
                                   >
                                     <RotateCwIcon className="mr-2 size-4" />
-                                    Rotate Key
+                                    轮换密钥
                                   </KeyAction>
                                 )}
                                 <KeyAction
@@ -837,7 +837,7 @@ export const CmekTable = () => {
                                   ) : (
                                     <CircleXIcon className="mr-2 size-4" />
                                   )}
-                                  {isDisabled ? "Enable" : "Disable"} Key
+                                  {isDisabled ? "启用" : "禁用"} 密钥
                                 </KeyAction>
                                 <KeyAction
                                   onClick={() => handlePopUpOpen("deleteKey", cmek)}
@@ -845,7 +845,7 @@ export const CmekTable = () => {
                                   variant="danger"
                                 >
                                   <TrashIcon className="mr-2 size-4" />
-                                  Delete Key
+                                  删除密钥
                                 </KeyAction>
                               </DropdownMenuContent>
                             </DropdownMenu>

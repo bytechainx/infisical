@@ -77,7 +77,7 @@ export const OAuthCallbackPage = () => {
       await handleMicrosoftTeams();
 
       createNotification({
-        text: "Successfully created Microsoft Teams workflow integration",
+        text: "Microsoft Teams 工作流集成创建成功",
         type: "success"
       });
     })();
@@ -85,8 +85,8 @@ export const OAuthCallbackPage = () => {
 
   return (
     <>
-      <PageTitle title="Connecting Microsoft Teams" />
-      <PageLoader text="Please wait! Authentication in process." />
+      <PageTitle title="正在连接 Microsoft Teams" />
+      <PageLoader text="请稍候！正在进行身份验证。" />
     </>
   );
 };

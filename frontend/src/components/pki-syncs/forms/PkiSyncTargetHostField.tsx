@@ -71,14 +71,13 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel htmlFor="pki-sync-target-host">
-            Target Host
+            目标主机
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                The machine this sync delivers to. The LDAP connection supplies the credential, so
-                one connection can serve many hosts.
+                此同步分发的目标机器。LDAP 连接提供凭据，因此一个连接可服务多台主机。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -102,7 +101,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
               isLoading={isPending}
               getOptionLabel={(option) => option.label}
               getOptionValue={(option) => option.value}
-              placeholder="Select or enter a host..."
+              placeholder="选择或输入主机..."
               isDisabled={!canSetTargetHost}
               isError={Boolean(error)}
             />
@@ -111,8 +110,8 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
           {!error && (
             <FieldDescription>
               {isError
-                ? "The directory could not be listed, so enter the hostname."
-                : "Choose a machine from the directory, or enter a host this sync should reach."}
+                ? "无法列出目录，请输入主机名。"
+                : "从目录中选择一台机器，或输入此同步应连接的主机。"}
             </FieldDescription>
           )}
         </Field>
@@ -128,7 +127,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
         control={control}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Port</FieldLabel>
+            <FieldLabel>端口</FieldLabel>
             <Input
               type="number"
               value={value ?? ""}
@@ -142,8 +141,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
             <FieldError errors={[error]} />
             {!error && (
               <FieldDescription>
-                Leave empty to use {defaultPortHint}. Set a value only if the listener is on a
-                non-standard port.
+                留空以使用 {defaultPortHint}。仅当监听器使用非标准端口时才设置此值。
               </FieldDescription>
             )}
           </Field>
@@ -157,10 +155,9 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
             render={({ field: { value, onChange } }) => (
               <Field orientation="horizontal" className="mb-4">
                 <FieldContent>
-                  <FieldTitle>Enable SSL</FieldTitle>
+                  <FieldTitle>启用 SSL</FieldTitle>
                   <FieldDescription>
-                    Connect over HTTPS. When disabled, HTTP with NTLM message encryption is used and
-                    no server certificate is required.
+                    通过 HTTPS 连接。禁用时，将使用带 NTLM 消息加密的 HTTP，且无需服务器证书。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -178,7 +175,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel>SSL Certificate</FieldLabel>
+                  <FieldLabel>SSL 证书</FieldLabel>
                   <TextArea
                     value={(value as string) ?? ""}
                     onChange={(event) => onChange(event.target.value || undefined)}
@@ -190,8 +187,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
                   <FieldError errors={[error]} />
                   {!error && (
                     <FieldDescription>
-                      Leave empty to verify against the system trust store, or paste the
-                      listener&apos;s certificate to verify a self-signed WinRM HTTPS listener.
+                      留空以使用系统信任库进行验证，或粘贴侦听器证书以验证自签名 WinRM HTTPS 侦听器。
                     </FieldDescription>
                   )}
                 </Field>
@@ -205,10 +201,9 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
               render={({ field: { value, onChange } }) => (
                 <Field orientation="horizontal" className="mb-4">
                   <FieldContent>
-                    <FieldTitle>Reject Unauthorized</FieldTitle>
+                    <FieldTitle>拒绝未授权</FieldTitle>
                     <FieldDescription>
-                      If enabled, Infisical only connects when the listener presents a valid,
-                      trusted certificate.
+                      如果启用，Infisical 仅在监听器提供有效且受信任的证书时才进行连接。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -230,7 +225,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Trusted Host Keys <span className="text-muted">(optional)</span>
+                受信任的主机密钥 <span className="text-muted">（可选）</span>
               </FieldLabel>
               <TextArea
                 value={(value as string) ?? ""}
@@ -243,8 +238,7 @@ export const PkiSyncTargetHostField = ({ applicationId }: Props) => {
               <FieldError errors={[error]} />
               {!error && (
                 <FieldDescription>
-                  If set, the sync only connects when the host presents one of these keys. Paste the
-                  output of <code>ssh-keyscan &lt;host&gt;</code>.
+                  如果设置此项，同步操作仅在主机提供以下密钥之一时建立连接。请粘贴以下命令的输出 <code>ssh-keyscan &lt;host&gt;</code>.
                 </FieldDescription>
               )}
             </Field>

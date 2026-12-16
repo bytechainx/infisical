@@ -60,13 +60,13 @@ export const SupabaseConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL <span className="text-muted">(optional)</span>
+                实例地址 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Will default to Supabase Cloud if not specified.
+                    未指定时将默认使用 Supabase Cloud。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -87,21 +87,20 @@ export const SupabaseConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Token Type
+                令牌类型
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The type of token you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Supabase].name}. This field cannot be changed
-                    after creation.
+                    您希望用于连接的令牌类型{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Supabase].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(SupabaseConnectionMethod).map((method) => {
@@ -123,7 +122,7 @@ export const SupabaseConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="access-key">Access Key Value</FieldLabel>
+              <FieldLabel htmlFor="access-key">访问密钥值</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "access-key-error" : undefined}
                 isError={Boolean(error)}

@@ -68,7 +68,7 @@ export const TerraformCloudAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Terraform Cloud Integration" />
+      <PageTitle title="授权 Terraform Cloud 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -76,26 +76,25 @@ export const TerraformCloudAuthorizePage = () => {
               src="/images/integrations/Terraform.png"
               height={35}
               width={35}
-              alt="Terraform logo"
+              alt="Terraform 徽标"
             />
-            Terraform Cloud Integration
+            Terraform Cloud 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/terraform-cloud" />
           </CardTitle>
           <CardDescription>
-            After adding the details below, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加以下详细信息后，系统将提示您为特定的 Infisical 项目和环境配置集成。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={workspacesIdErrorText !== ""}>
             <FieldLabel htmlFor="TerraformCloudAuthorizePage-field-1">
-              Terraform Cloud Workspace ID
+              Terraform Cloud 工作空间 ID
             </FieldLabel>
             <Input
               id="TerraformCloudAuthorizePage-field-1"
               aria-describedby="TerraformCloudAuthorizePage-field-1-feedback"
               isError={workspacesIdErrorText !== ""}
-              placeholder="Workspace Id"
+              placeholder="工作空间 ID"
               value={workspacesId}
               onChange={(e) => setWorkSpacesId(e.target.value)}
             />
@@ -107,13 +106,13 @@ export const TerraformCloudAuthorizePage = () => {
           </Field>
           <Field data-invalid={apiKeyErrorText !== ""}>
             <FieldLabel htmlFor="TerraformCloudAuthorizePage-field-2">
-              Terraform Cloud API Token
+              Terraform Cloud API 令牌
             </FieldLabel>
             <Input
               id="TerraformCloudAuthorizePage-field-2"
               aria-describedby="TerraformCloudAuthorizePage-field-2-feedback"
               isError={apiKeyErrorText !== ""}
-              placeholder="API Token"
+              placeholder="API 令牌"
               value={apiKey}
               type="password"
               autoComplete="new-password"
@@ -128,7 +127,7 @@ export const TerraformCloudAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Terraform Cloud
+            连接到 Terraform Cloud
           </Button>
         </CardFooter>
       </Card>

@@ -44,7 +44,7 @@ export const SecretRotationV2ConfigurationFields = ({ isUpdate, environments }: 
           name="environment"
           render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="secret-rotation-environment">Environment</FieldLabel>
+              <FieldLabel htmlFor="secret-rotation-environment">环境</FieldLabel>
               <Combobox
                 id="secret-rotation-environment"
                 value={value ?? null}
@@ -52,7 +52,7 @@ export const SecretRotationV2ConfigurationFields = ({ isUpdate, environments }: 
                 onValueChange={onChange}
                 isClearable={false}
                 options={environments}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -82,7 +82,7 @@ export const SecretRotationV2ConfigurationFields = ({ isUpdate, environments }: 
       <Controller
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="secret-rotation-interval">Rotation Interval (In Days)</FieldLabel>
+            <FieldLabel htmlFor="secret-rotation-interval">轮换间隔（天）</FieldLabel>
             <Input
               ref={ref}
               id="secret-rotation-interval"
@@ -104,7 +104,7 @@ export const SecretRotationV2ConfigurationFields = ({ isUpdate, environments }: 
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => {
           return (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="secret-rotation-rotate-at">Rotate At (Local Time)</FieldLabel>
+              <FieldLabel htmlFor="secret-rotation-rotate-at">轮换时间（本地时间）</FieldLabel>
               <Input
                 ref={ref}
                 id="secret-rotation-rotate-at"
@@ -142,14 +142,14 @@ export const SecretRotationV2ConfigurationFields = ({ isUpdate, environments }: 
             <Field data-invalid={Boolean(error)} orientation="horizontal">
               <FieldContent>
                 <Label htmlFor="auto-rotation-enabled">
-                  Auto-Rotation {value ? "Enabled" : "Disabled"}
+                  自动轮换 {value ? "已启用" : "已禁用"}
                 </Label>
                 <FieldFeedback
                   id="auto-rotation-enabled-feedback"
                   description={
                     value
-                      ? "Secrets will automatically be rotated when the rotation interval specified above has elapsed."
-                      : "Secrets will not be rotated automatically. You can still rotate secrets manually."
+                      ? "当经过上面指定的轮换间隔后，密钥将自动轮换。"
+                      : "密钥不会自动轮换。您仍可手动轮换密钥。"
                   }
                   error={error?.message}
                 />
@@ -172,16 +172,14 @@ export const SecretRotationV2ConfigurationFields = ({ isUpdate, environments }: 
         <Alert variant="warning">
           <TriangleAlertIcon />
           <AlertDescription>
-            Due to {SECRET_ROTATION_MAP[type].name} Rotations rotating a single credential set,
-            auto-rotation may result in service interruptions. If you need to ensure service
-            continuity, we recommend disabling this option.{" "}
+            由于 {SECRET_ROTATION_MAP[type].name} 对于轮换单个凭据集的轮换任务，自动轮换可能会导致服务中断。如需确保服务连续性，建议禁用此选项。{" "}
             <a
               href="https://infisical.com/docs/documentation/platform/secret-rotation/overview#how-rotation-works"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-foreground"
             >
-              Read more
+              了解更多
             </a>
             .
           </AlertDescription>

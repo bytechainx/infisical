@@ -29,14 +29,14 @@ import { IntegrationsListPageTabs } from "@app/types/integrations";
 
 const initialSyncBehaviors = [
   {
-    label: "No Import - Overwrite all values in Azure Vault",
+    label: "不导入 - 覆盖 Azure Vault 中的所有值",
     value: IntegrationSyncBehavior.OVERWRITE_TARGET
   },
   {
-    label: "Import - Prefer values from Azure Vault",
+    label: "导入 - 优先使用 Azure Vault 中的值",
     value: IntegrationSyncBehavior.PREFER_TARGET
   },
-  { label: "Import - Prefer values from Infisical", value: IntegrationSyncBehavior.PREFER_SOURCE }
+  { label: "导入 - 优先使用 Infisical 中的值", value: IntegrationSyncBehavior.PREFER_SOURCE }
 ];
 
 export const AzureKeyVaultConfigurePage = () => {
@@ -114,14 +114,14 @@ export const AzureKeyVaultConfigurePage = () => {
 
   return integrationAuth && workspace && selectedSourceEnvironment ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Azure Key Vault Integration" />
+      <PageTitle title="配置 Azure Key Vault 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Azure Key Vault Integration</CardTitle>
+          <CardTitle>Azure Key Vault 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-4" data-invalid={false}>
-            <FieldLabel htmlFor="azurekeyvault-project-environment">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="azurekeyvault-project-environment">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -142,11 +142,11 @@ export const AzureKeyVaultConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="azurekeyvault-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="azurekeyvault-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="azurekeyvault-secrets-path"
             />
           </Field>
@@ -168,7 +168,7 @@ export const AzureKeyVaultConfigurePage = () => {
           </Field>
           <Field data-invalid={false}>
             <FieldLabel htmlFor="azurekeyvault-initial-sync-behavior">
-              Initial Sync Behavior
+              初始同步行为
             </FieldLabel>
             <Select
               value={initialSyncBehavior}
@@ -191,14 +191,14 @@ export const AzureKeyVaultConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="outline">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Azure Key Vault Integration" />
+      <PageTitle title="配置 Azure Key Vault 集成" />
       <div />
     </>
   );

@@ -25,7 +25,7 @@ export const RunStatusBadge = ({
 
 export const ChangeSummary = ({ run }: { run: TInfraRun }) => {
   const { add, change, destroy } = countRunChanges(run);
-  if (add + change + destroy === 0) return <span className="text-sm text-muted">No changes</span>;
+  if (add + change + destroy === 0) return <span className="text-sm text-muted">无更改</span>;
   return (
     <span className="flex items-center gap-2 font-mono text-sm" data-row-interactive>
       <span className="text-success">+{add}</span>

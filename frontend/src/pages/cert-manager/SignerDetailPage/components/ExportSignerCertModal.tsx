@@ -55,7 +55,7 @@ export const ExportSignerCertModal = ({ isOpen, onOpenChange, signerId, signerNa
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to download certificate"
+        text: err instanceof Error ? err.message : "下载证书失败"
       });
     }
   };
@@ -64,10 +64,9 @@ export const ExportSignerCertModal = ({ isOpen, onOpenChange, signerId, signerNa
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Export certificate</DialogTitle>
+          <DialogTitle>导出证书</DialogTitle>
           <DialogDescription>
-            The signer&apos;s public certificate. The private key never leaves the server and is not
-            included here.
+            签名者的公钥证书。私钥绝不会离开服务器，且不包含在此处。
           </DialogDescription>
         </DialogHeader>
 
@@ -80,20 +79,20 @@ export const ExportSignerCertModal = ({ isOpen, onOpenChange, signerId, signerNa
             <div className="flex flex-col gap-5">
               <section>
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-sm font-medium text-foreground">Serial number</span>
+                  <span className="text-sm font-medium text-foreground">序列号</span>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
                         variant="ghost"
                         size="xs"
                         onClick={onCopySerial}
-                        aria-label="Copy serial number"
+                        aria-label="复制序列号"
                       >
                         {didCopySerial ? <CheckIcon /> : <CopyIcon />}
-                        {didCopySerial ? "Copied" : "Copy"}
+                        {didCopySerial ? "已复制" : "复制"}
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent>Copy serial number</TooltipContent>
+                    <TooltipContent>复制序列号</TooltipContent>
                   </Tooltip>
                 </div>
                 <div className="rounded-md border border-border bg-surface-base px-3 py-2 font-mono text-xs break-all text-foreground">
@@ -103,7 +102,7 @@ export const ExportSignerCertModal = ({ isOpen, onOpenChange, signerId, signerNa
 
               <section>
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-sm font-medium text-foreground">Certificate body</span>
+                  <span className="text-sm font-medium text-foreground">证书正文</span>
                   <div className="flex items-center gap-1">
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -111,13 +110,13 @@ export const ExportSignerCertModal = ({ isOpen, onOpenChange, signerId, signerNa
                           variant="ghost"
                           size="xs"
                           onClick={onCopyPem}
-                          aria-label="Copy certificate PEM"
+                          aria-label="复制证书 PEM"
                         >
                           {didCopyPem ? <CheckIcon /> : <CopyIcon />}
-                          {didCopyPem ? "Copied" : "Copy"}
+                          {didCopyPem ? "已复制" : "复制"}
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Copy PEM</TooltipContent>
+                      <TooltipContent>复制 PEM</TooltipContent>
                     </Tooltip>
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -125,13 +124,13 @@ export const ExportSignerCertModal = ({ isOpen, onOpenChange, signerId, signerNa
                           variant="ghost"
                           size="xs"
                           onClick={onDownload}
-                          aria-label="Download certificate PEM"
+                          aria-label="下载证书 PEM"
                         >
                           <DownloadIcon />
-                          Download
+                          下载
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Download .pem</TooltipContent>
+                      <TooltipContent>下载 .pem</TooltipContent>
                     </Tooltip>
                   </div>
                 </div>

@@ -14,7 +14,7 @@ export const AnnotationPopoverHeader = ({ title, dragHandleProps }: Props) => {
       {...dragHandleProps}
       role="button"
       tabIndex={0}
-      aria-label={`Move ${title.toLowerCase()} (drag or use arrow keys)`}
+      aria-label={`移动 ${title.toLowerCase()}（拖动或使用方向键）`}
       className="-mx-4 -mt-4 flex cursor-grab touch-none items-center justify-between rounded-t-lg px-4 pt-4 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
     >
       <p className="text-sm font-medium">{title}</p>

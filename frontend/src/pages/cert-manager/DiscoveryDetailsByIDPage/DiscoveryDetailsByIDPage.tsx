@@ -115,17 +115,17 @@ const Page = () => {
               params={{ orgId: currentOrg.id }}
             >
               <ChevronLeftIcon size={16} />
-              Jobs
+              作业
             </Link>
           }
           scope={ProjectType.CertificateManager}
-          description="Certificate Discovery Job"
+          description="证书发现任务"
           title={
             <span className="inline-flex max-w-full items-center gap-x-3">
               <span className="truncate" title={discovery.name}>
                 {discovery.name}
               </span>
-              {discovery.isAutoScanEnabled && <Badge variant="info">Auto-Scan</Badge>}
+              {discovery.isAutoScanEnabled && <Badge variant="info">自动扫描</Badge>}
             </span>
           }
         >
@@ -133,7 +133,7 @@ const Page = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  Options
+                  选项
                   <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
@@ -147,7 +147,7 @@ const Page = () => {
                       isDisabled={!isAllowed}
                       onClick={() => handlePopUpOpen("editJob", discovery)}
                     >
-                      Edit
+                      编辑
                     </DropdownMenuItem>
                   )}
                 </ProjectPermissionCan>
@@ -161,7 +161,7 @@ const Page = () => {
                       isDisabled={!isAllowed}
                       onClick={() => handlePopUpOpen("deleteJob")}
                     >
-                      Delete
+                      删除
                     </DropdownMenuItem>
                   )}
                 </ProjectPermissionCan>
@@ -202,8 +202,8 @@ const Page = () => {
 
       <ConfirmationAlertDialog
         isOpen={popUp.deleteJob.isOpen}
-        title="Are you sure you want to delete this discovery job?"
-        description="This action cannot be undone. The discovery configuration will be permanently deleted."
+        title="确定要删除此发现任务吗？"
+        description="此操作无法撤销。发现配置将被永久删除。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteJob", isOpen)}
         confirmKey="confirm"
         onConfirm={handleDelete}
@@ -215,7 +215,7 @@ const Page = () => {
 export const DiscoveryDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Discovery Job Details" />
+      <PageTitle title="发现任务详情" />
       <link rel="icon" href="/infisical.ico" />
       <Page />
     </>

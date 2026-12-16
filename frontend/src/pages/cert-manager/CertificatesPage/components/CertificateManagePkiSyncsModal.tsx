@@ -206,7 +206,7 @@ export const CertificateManagePkiSyncsModal = ({
       );
 
       createNotification({
-        text: `PKI sync settings updated for certificate "${commonName}"`,
+        text: `已更新证书“${commonName}”的 PKI 同步设置`,
         type: "success"
       });
 
@@ -214,7 +214,7 @@ export const CertificateManagePkiSyncsModal = ({
     } catch (error) {
       console.error(error);
       createNotification({
-        text: "Failed to update PKI sync settings",
+        text: "更新 PKI 同步设置失败",
         type: "error"
       });
     } finally {
@@ -232,36 +232,36 @@ export const CertificateManagePkiSyncsModal = ({
       >
         <SheetContent size="form" isPending={isSubmitting}>
           <SheetHeader>
-            <SheetTitle>Manage PKI Syncs</SheetTitle>
-            <SheetDescription>{`Select which PKI syncs "${commonName}" should be part of.`}</SheetDescription>
+            <SheetTitle>管理 PKI 同步</SheetTitle>
+            <SheetDescription>{`选择“${commonName}”应加入的 PKI 同步。`}</SheetDescription>
           </SheetHeader>
           <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
             <Input
-              aria-label="Search PKI syncs"
+              aria-label="搜索 PKI 同步"
               disabled={isSubmitting}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search PKI syncs by name..."
+              placeholder="按名称搜索 PKI 同步..."
             />
             {isPending && (
               <div className="flex h-32 items-center justify-center">
-                <div className="text-muted">Loading PKI syncs...</div>
+                <div className="text-muted">正在加载 PKI 同步...</div>
               </div>
             )}
             {!isPending && pkiSyncs.length === 0 && (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>No PKI Syncs Available</EmptyTitle>
+                  <EmptyTitle>无可用 PKI 同步</EmptyTitle>
                   <EmptyDescription>
-                    Create a{" "}
+                    创建{" "}
                     <button
                       type="button"
                       onClick={handleNavigateToPkiSyncs}
                       className="cursor-pointer underline"
                     >
-                      PKI sync
+                      PKI 同步
                     </button>{" "}
-                    first to manage certificate syncing.
+                    ，然后再管理证书同步。
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -269,9 +269,9 @@ export const CertificateManagePkiSyncsModal = ({
             {!isPending && pkiSyncs.length > 0 && filteredSyncs.length === 0 && searchTerm && (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>No PKI Syncs Found</EmptyTitle>
+                  <EmptyTitle>未找到 PKI 同步</EmptyTitle>
                   <EmptyDescription>
-                    No PKI syncs match your search criteria. Try a different search term.
+                    没有匹配搜索条件的 PKI 同步。请尝试其他搜索词。
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -281,8 +281,8 @@ export const CertificateManagePkiSyncsModal = ({
                 <TableHeader>
                   <TableRow>
                     <TableHead className="w-12" />
-                    <TableHead className="w-1/2">Name</TableHead>
-                    <TableHead className="w-1/2">Destination</TableHead>
+                    <TableHead className="w-1/2">名称</TableHead>
+                    <TableHead className="w-1/2">目标</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -302,7 +302,7 @@ export const CertificateManagePkiSyncsModal = ({
                       >
                         <TableCell onClick={(event) => event.stopPropagation()}>
                           <Checkbox
-                            aria-label={`Select ${sync.name}`}
+                            aria-label={`选择 ${sync.name}`}
                             isChecked={selectedSyncIds.has(sync.id)}
                             isDisabled={managesItsOwnCertificates || isSubmitting}
                             onCheckedChange={() => handleSyncToggle(sync.id)}
@@ -347,10 +347,10 @@ export const CertificateManagePkiSyncsModal = ({
 
           <SheetFooter className="justify-end border-t">
             <Button variant="ghost" onClick={requestDiscard} isDisabled={isSubmitting}>
-              Cancel
+              取消
             </Button>
             <Button variant="project" onClick={handleSaveChanges} isPending={isSubmitting}>
-              Save Changes
+              保存更改
             </Button>
           </SheetFooter>
         </SheetContent>
@@ -359,8 +359,8 @@ export const CertificateManagePkiSyncsModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your PKI sync selection changes will be lost."
+        title="放弃更改？"
+        description="您对 PKI 同步选择的更改将会丢失。"
       />
     </>
   );

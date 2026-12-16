@@ -33,7 +33,7 @@ import { slugSchema } from "@app/lib/schemas";
 
 const DetailsFormSchema = z.object({
   name: slugSchema({ field: "Name" }),
-  description: z.string().trim().max(256, "Cannot exceed 256 characters").nullish()
+  description: z.string().trim().max(256, "不能超过 256 个字符").nullish()
 });
 
 type TDetailsForm = z.infer<typeof DetailsFormSchema>;
@@ -66,14 +66,14 @@ export const DataSourceDetailsCard = ({ dataSource, canEdit }: Props) => {
       ...form
     });
 
-    createNotification({ text: `Data source "${form.name}" updated`, type: "success" });
+    createNotification({ text: `数据源“${form.name}”已更新`, type: "success" });
   };
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>General</CardTitle>
-        <CardDescription>How this data source appears across Secret Scanning.</CardDescription>
+        <CardTitle>常规</CardTitle>
+        <CardDescription>此数据源在密钥扫描中的显示方式。</CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
         <CardContent>
@@ -83,7 +83,7 @@ export const DataSourceDetailsCard = ({ dataSource, canEdit }: Props) => {
               name="name"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="data-source-name">Name</FieldLabel>
+                  <FieldLabel htmlFor="data-source-name">名称</FieldLabel>
                   <FieldContent>
                     <Input
                       {...field}
@@ -99,7 +99,7 @@ export const DataSourceDetailsCard = ({ dataSource, canEdit }: Props) => {
             />
             {dataSource.connection && (
               <Field>
-                <FieldLabel htmlFor="data-source-connection">App Connection</FieldLabel>
+                <FieldLabel htmlFor="data-source-connection">应用连接</FieldLabel>
                 <FieldContent>
                   <InputGroup data-disabled="true">
                     <InputGroupAddon>
@@ -122,13 +122,13 @@ export const DataSourceDetailsCard = ({ dataSource, canEdit }: Props) => {
               name="description"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)} className="col-span-full">
-                  <FieldLabel htmlFor="data-source-description">Description</FieldLabel>
+                  <FieldLabel htmlFor="data-source-description">描述</FieldLabel>
                   <FieldContent>
                     <TextArea
                       {...field}
                       id="data-source-description"
                       value={field.value ?? ""}
-                      placeholder="No description"
+                      placeholder="暂无描述"
                       rows={2}
                       aria-invalid={Boolean(error)}
                       disabled={!canEdit}
@@ -148,7 +148,7 @@ export const DataSourceDetailsCard = ({ dataSource, canEdit }: Props) => {
               isPending={isSubmitting}
               isDisabled={!isDirty || isSubmitting}
             >
-              Save Changes
+              保存更改
             </Button>
           </CardFooter>
         )}

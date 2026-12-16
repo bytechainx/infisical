@@ -29,8 +29,8 @@ type CalendarItem =
   | { type: "reminder"; data: TCalendarReminder };
 
 const CATEGORIES = [
-  { label: "Rotation", tone: "info" as const },
-  { label: "Reminder", tone: "warn" as const }
+  { label: "轮换", tone: "info" as const },
+  { label: "提醒", tone: "warn" as const }
 ];
 
 const everyDays = (days: number) => `Every ${days} day${days === 1 ? "" : "s"}`;
@@ -39,17 +39,17 @@ const RotationStatus = ({ rotation }: { rotation: TCalendarRotation }) => {
   if (rotation.rotationStatus === "failed")
     return (
       <Badge tone="bad" icon="x">
-        Rotation Failed
+        轮换失败
       </Badge>
     );
-  if (!rotation.isAutoRotationEnabled) return <Badge tone="soft">Auto-Rotation Disabled</Badge>;
-  if (!rotation.nextRotationAt) return <Badge tone="info">Active</Badge>;
+  if (!rotation.isAutoRotationEnabled) return <Badge tone="soft">已禁用自动轮换</Badge>;
+  if (!rotation.nextRotationAt) return <Badge tone="info">启用</Badge>;
   const days = (new Date(rotation.nextRotationAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
   return (
     <Badge tone={days >= 7 ? "info" : "warn"} icon="sync">
       {days < 0
-        ? "Rotating"
-        : `Rotates ${formatDistanceToNow(new Date(rotation.nextRotationAt), { addSuffix: true })}`}
+        ? "轮换中"
+        : `轮换 ${formatDistanceToNow(new Date(rotation.nextRotationAt), { addSuffix: true })}`}
     </Badge>
   );
 };
@@ -67,17 +67,17 @@ const eventDate = (item: CalendarItem) => {
 const RotationDetails = ({ rotation }: { rotation: TCalendarRotation }) => (
   <>
     <Detail>
-      <DetailLabel>Interval</DetailLabel>
+      <DetailLabel>间隔</DetailLabel>
       <DetailValue>{everyDays(rotation.rotationInterval)}</DetailValue>
     </Detail>
     <Detail>
-      <DetailLabel>Status</DetailLabel>
+      <DetailLabel>状态</DetailLabel>
       <DetailValue>
         <RotationStatus rotation={rotation} />
       </DetailValue>
     </Detail>
     <Detail>
-      <DetailLabel>Secret Keys</DetailLabel>
+      <DetailLabel>密钥</DetailLabel>
       <DetailValue>
         <Stack gap={4}>
           {rotation.secretKeys.map((key) => (
@@ -95,13 +95,13 @@ const ReminderDetails = ({ reminder }: { reminder: TCalendarReminder }) => (
   <>
     {reminder.message && (
       <Detail>
-        <DetailLabel>Message</DetailLabel>
+        <DetailLabel>消息</DetailLabel>
         <DetailValue>{reminder.message}</DetailValue>
       </Detail>
     )}
     {reminder.repeatDays && (
       <Detail>
-        <DetailLabel>Repeat</DetailLabel>
+        <DetailLabel>重复</DetailLabel>
         <DetailValue>{everyDays(reminder.repeatDays)}</DetailValue>
       </Detail>
     )}
@@ -132,7 +132,7 @@ const EventSheet = ({
                 <Inline gap={8} align="center" wrap={false}>
                   <span>{title}</span>
                   <Badge tone={isRotation ? "info" : "warn"} icon={isRotation ? "sync" : "bell"}>
-                    {isRotation ? "Rotation" : "Reminder"}
+                    {isRotation ? "轮换" : "提醒"}
                   </Badge>
                 </Inline>
               </SheetTitle>
@@ -140,15 +140,15 @@ const EventSheet = ({
             <SheetBody>
               <DetailGroup>
                 <Detail>
-                  <DetailLabel>Date</DetailLabel>
+                  <DetailLabel>日期</DetailLabel>
                   <DetailValue>{eventDate(item)}</DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Environment</DetailLabel>
+                  <DetailLabel>环境</DetailLabel>
                   <DetailValue>{item.data.environment}</DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Path</DetailLabel>
+                  <DetailLabel>路径</DetailLabel>
                   <DetailValue>
                     <Meta mono>{item.data.secretPath}</Meta>
                   </DetailValue>
@@ -170,7 +170,7 @@ const EventSheet = ({
                     filterBy: isRotation ? "rotation" : "secret"
                   })}
                 >
-                  View in Overview
+                  在概览中查看
                 </Link>
               </Button>
             </SheetFooter>
@@ -217,15 +217,15 @@ export const CalendarCard = ({ orgId, projectId }: { orgId: string; projectId: s
   });
 
   return (
-    <Card title="Rotation & Reminder Calendar">
+    <Card title="轮换与提醒日历">
       <Stack gap={16}>
         {Boolean(error) && (
-          <Alert tone="bad" title="Couldn't load rotations and reminders for this month">
-            {errorMessage(error) ?? "Try again in a moment."}
+          <Alert tone="bad" title="无法加载本月的轮换与提醒">
+            {errorMessage(error) ?? "请稍后再试。"}
           </Alert>
         )}
         <EventCalendar
-          aria-label="Rotations and reminders"
+          aria-label="轮换与提醒"
           events={events}
           month={month}
           onMonthChange={setMonth}

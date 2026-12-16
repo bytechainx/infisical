@@ -44,7 +44,7 @@ const UserAgentCell = ({ userAgent }: { userAgent?: string }) => {
           <TooltipTrigger asChild>
             <CopyButton value={userAgent} ariaLabel="Copy user agent" className="shrink-0" />
           </TooltipTrigger>
-          <TooltipContent>Copy user agent</TooltipContent>
+          <TooltipContent>复制 User-Agent</TooltipContent>
         </Tooltip>
       </div>
     </TableCell>
@@ -69,7 +69,7 @@ export const HoneyTokenEventsSection = ({ honeyTokenId, projectId }: Props) => {
     <div>
       <div className="mb-4 flex items-center gap-2">
         <ActivityIcon size={16} className="text-muted" />
-        <p className="text-sm font-medium">Events</p>
+        <p className="text-sm font-medium">事件</p>
         {totalCount > 0 && (
           <Badge variant="neutral" className="text-xs">
             {totalCount}
@@ -80,18 +80,18 @@ export const HoneyTokenEventsSection = ({ honeyTokenId, projectId }: Props) => {
       {isPending && (
         <div className="flex min-h-24 items-center justify-center" role="status">
           <PageLoader />
-          <span className="sr-only">Loading honey token events</span>
+          <span className="sr-only">正在加载蜜罐令牌事件</span>
         </div>
       )}
 
       {!isPending && isError && (
         <Alert variant="danger">
           <AlertCircleIcon />
-          <AlertTitle>Honey token events could not be loaded</AlertTitle>
+          <AlertTitle>无法加载蜜罐令牌事件</AlertTitle>
           <AlertDescription>
-            <p>Check your connection and try again.</p>
+            <p>请检查您的连接并重试。</p>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -100,7 +100,7 @@ export const HoneyTokenEventsSection = ({ honeyTokenId, projectId }: Props) => {
       {!isPending && !isError && (!events || events.length === 0) && (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No events recorded yet</EmptyTitle>
+            <EmptyTitle>尚未记录任何事件</EmptyTitle>
           </EmptyHeader>
         </Empty>
       )}
@@ -109,11 +109,11 @@ export const HoneyTokenEventsSection = ({ honeyTokenId, projectId }: Props) => {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Timestamp</TableHead>
-              <TableHead>Action</TableHead>
-              <TableHead>Region</TableHead>
-              <TableHead>IP Address</TableHead>
-              <TableHead>User Agent</TableHead>
+              <TableHead>时间戳</TableHead>
+              <TableHead>操作</TableHead>
+              <TableHead>区域</TableHead>
+              <TableHead>IP 地址</TableHead>
+              <TableHead>用户代理</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

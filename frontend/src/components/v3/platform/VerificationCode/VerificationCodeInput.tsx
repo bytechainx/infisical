@@ -228,7 +228,7 @@ export const VerificationCodeInput = ({
       <input
         ref={inputRef}
         aria-invalid={isError}
-        aria-label={fields === 8 ? "Recovery code" : "Verification code"}
+        aria-label={fields === 8 ? "恢复码" : "验证码"}
         autoCapitalize="off"
         autoComplete="one-time-code"
         className="absolute inset-0 z-10 h-full w-full cursor-text opacity-0"

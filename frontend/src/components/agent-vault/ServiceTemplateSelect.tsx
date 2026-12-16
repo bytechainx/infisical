@@ -43,10 +43,10 @@ const NATIVE_SECTION_DESCRIPTION =
 
 // In the order of the sections under All Types.
 const TYPE_FILTERS: { value: TTypeFilter; label: string }[] = [
-  { value: "all", label: "All Types" },
-  { value: AgentVaultServiceType.Mcp, label: "MCP Servers" },
-  { value: AgentVaultServiceType.Http, label: "HTTP APIs" },
-  { value: "native", label: "Databases and More" }
+  { value: "all", label: "所有类型" },
+  { value: AgentVaultServiceType.Mcp, label: "MCP 服务器" },
+  { value: AgentVaultServiceType.Http, label: "HTTP API" },
+  { value: "native", label: "数据库及更多" }
 ];
 
 // MCP cards sit under the "MCP Servers" heading, so a tag would only repeat it.
@@ -108,7 +108,7 @@ const TemplateCard = ({
         ) : (
           <ProviderIcon
             icon={template.image}
-            alt={`${template.name} logo`}
+            alt={`${template.name} 徽标`}
             className="h-6 w-6 object-contain"
             onError={() => setHasImageError(true)}
           />
@@ -157,7 +157,7 @@ const NativeCard = ({
         ) : (
           <ProviderIcon
             icon={image}
-            alt={`${label} logo`}
+            alt={`${label} 徽标`}
             className="h-6 w-6 object-contain"
             onError={() => setHasImageError(true)}
           />
@@ -227,14 +227,14 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
   const customHttpCard = (
     <CustomCard
       name="Custom HTTP API"
-      description="Configure the hosts yourself."
+      description="自行配置主机。"
       onSelect={() => onSelect(null, AgentVaultServiceType.Http)}
     />
   );
   const customMcpCard = (
     <CustomCard
       name="Custom MCP Server"
-      description="Connect any remote MCP server by its URL."
+      description="通过 URL 连接任意远程 MCP 服务器。"
       onSelect={() => onSelect(null, AgentVaultServiceType.Mcp)}
     />
   );
@@ -243,7 +243,7 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
     serviceTypes.length > 0 && (
       <div>
         <SectionHeader
-          title="Databases and Other Protocols"
+          title="数据库及其他协议"
           description={NATIVE_SECTION_DESCRIPTION}
         />
         <Grid>
@@ -272,7 +272,7 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
     <>
       {showsMcp && (
         <div>
-          <SectionHeader title="MCP Servers" description={MCP_SECTION_DESCRIPTION} />
+          <SectionHeader title="MCP 服务器" description={MCP_SECTION_DESCRIPTION} />
           <Grid>
             {customMcpCard}
             {mcp.map((template) => (
@@ -283,7 +283,7 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
       )}
       {showsHttp && (
         <div>
-          <SectionHeader title="HTTP APIs" description={HTTP_SECTION_DESCRIPTION} />
+          <SectionHeader title="HTTP API" description={HTTP_SECTION_DESCRIPTION} />
           <Grid>
             {customHttpCard}
             {http.map((template) => (
@@ -300,8 +300,8 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
               <EmptyMedia variant="icon">
                 <SearchIcon />
               </EmptyMedia>
-              <EmptyTitle>No matching databases or servers</EmptyTitle>
-              <EmptyDescription>Try a different search term.</EmptyDescription>
+              <EmptyTitle>无匹配的数据库或服务器</EmptyTitle>
+              <EmptyDescription>试试其他搜索词。</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -314,7 +314,7 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
     <>
       {showsMcp && (
         <div>
-          <SectionHeader title="MCP Servers" description={MCP_SECTION_DESCRIPTION} />
+          <SectionHeader title="MCP 服务器" description={MCP_SECTION_DESCRIPTION} />
           <Grid>
             {customMcpCard}
             {AGENT_VAULT_MCP_TEMPLATES.map((template) => (
@@ -325,8 +325,8 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
       )}
       {showsHttp && (
         <div>
-          <SectionHeader title="HTTP APIs" description={HTTP_SECTION_DESCRIPTION} />
-          <SectionLabel>Popular</SectionLabel>
+          <SectionHeader title="HTTP API" description={HTTP_SECTION_DESCRIPTION} />
+          <SectionLabel>热门</SectionLabel>
           <Grid>
             {customHttpCard}
             {popular.map((template) => (
@@ -360,13 +360,13 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
   return (
     <div className="flex min-h-0 flex-1">
       <aside className="flex w-54 shrink-0 flex-col border-r border-border px-5 py-6">
-        <SectionLabel>Service Types</SectionLabel>
+        <SectionLabel>服务类型</SectionLabel>
         <Tabs
           orientation="vertical"
           value={typeFilter}
           onValueChange={(value) => setTypeFilter(value as TTypeFilter)}
         >
-          <TabsList variant="av" aria-label="Service types">
+          <TabsList variant="av" aria-label="服务类型">
             {TYPE_FILTERS.map((filter) => (
               <TabsTrigger key={filter.value} value={filter.value}>
                 {filter.label}
@@ -382,10 +382,10 @@ export const ServiceTemplateSelect = ({ onSelect }: Props) => {
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupInput
-            aria-label="Search service templates"
+            aria-label="搜索服务模板"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search templates (e.g., OpenAI, Anthropic, Linear MCP, PostgreSQL...)"
+            placeholder="搜索模板（例如 OpenAI、Anthropic、Linear MCP、PostgreSQL...）"
           />
         </InputGroup>
 

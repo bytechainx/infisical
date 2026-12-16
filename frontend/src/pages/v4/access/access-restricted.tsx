@@ -17,11 +17,11 @@ import styles from "./access-restricted.module.css";
 
 const NONE: readonly MissingPermission[] = [];
 const copyFor = (count: number) => {
-  if (!count) return { title: "You don't have access", body: "Ask an admin for access." };
+  if (!count) return { title: "您没有访问权限", body: "Ask an admin for access." };
   if (count === 1)
-    return { title: "You're one permission away", body: "Ask an admin to add it to your role." };
+    return { title: "您还差一项权限", body: "Ask an admin to add it to your role." };
   return {
-    title: `You're ${count} permissions away`,
+    title: `您还差 ${count} 项权限`,
     body: "Ask an admin to add them to your role."
   };
 };
@@ -65,7 +65,7 @@ export const AccessRestricted = ({
           </EmptyHeader>
           {labels.length > 0 && (
             <div className={styles.block}>
-              <dl className={styles.list} aria-label={`Missing ${noun}`}>
+              <dl className={styles.list} aria-label={`缺少 ${noun}`}>
                 {labels.map((label) => (
                   <div key={`${label.action}:${label.subject}`} className={styles.row}>
                     <dt>{label.action}</dt>
@@ -75,7 +75,7 @@ export const AccessRestricted = ({
               </dl>
               <CopyButton
                 iconOnly
-                label={`Copy ${noun}`}
+                label={`复制 ${noun}`}
                 value={labels.map((label) => `${label.action} on ${label.subject}`).join("\n")}
                 onCopy={() => saved(`Missing ${noun} copied`)}
               />

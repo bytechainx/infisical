@@ -16,11 +16,11 @@ export const GitLabDataSourceConfigDisplay = ({ dataSource }: Props) => {
     return (
       <>
         <Detail>
-          <DetailLabel>Scope</DetailLabel>
+          <DetailLabel>范围</DetailLabel>
           <DetailValue className="capitalize">{config.scope}</DetailValue>
         </Detail>
         <Detail>
-          <DetailLabel>Project</DetailLabel>
+          <DetailLabel>项目</DetailLabel>
           <DetailValue>{projectName || projectId}</DetailValue>
         </Detail>
       </>
@@ -29,11 +29,11 @@ export const GitLabDataSourceConfigDisplay = ({ dataSource }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Group</DetailLabel>
+      <DetailLabel>组</DetailLabel>
       <DetailValue>
         {config.scope === GitLabDataSourceScope.Group
           ? config.groupName || config.groupId
-          : "None (all accessible projects)"}
+          : "无（所有可访问的项目）"}
       </DetailValue>
     </Detail>
   );

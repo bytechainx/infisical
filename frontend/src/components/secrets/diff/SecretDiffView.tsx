@@ -84,7 +84,7 @@ export const SecretValueRenderer = ({
               <EyeOffIcon className="size-3.5 text-muted" />
             </TooltipTrigger>
             <TooltipContent side="top">
-              You do not have access to view the {isOldVersion ? "old" : "new"} secret value.
+              您无权查看 {isOldVersion ? "旧" : "新建"} 密钥值。
             </TooltipContent>
           </V3Tooltip>
         </div>
@@ -124,7 +124,7 @@ export const SecretValueRenderer = ({
               {isVisible ? <EyeOffIcon /> : <EyeIcon />}
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>{isVisible ? "Hide value" : "Reveal value"}</TooltipContent>
+          <TooltipContent>{isVisible ? "隐藏值" : "显示值"}</TooltipContent>
         </V3Tooltip>
       </div>
     );
@@ -359,12 +359,11 @@ export const SecretDiffView = ({
           <V3Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="danger">
-                <TriangleAlertIcon /> Redacted Version
+                <TriangleAlertIcon /> 已脱敏版本
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="top">
-              This secret version has been redacted. Rolling back to this version will result in an
-              empty secret value.
+              此密钥版本已被脱敏抹除。回滚到此版本将导致密钥值为空。
             </TooltipContent>
           </V3Tooltip>
         )

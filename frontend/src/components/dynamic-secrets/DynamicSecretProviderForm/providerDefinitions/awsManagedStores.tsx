@@ -23,29 +23,29 @@ const elastiCacheConnectionFields = [
   {
     name: "inputs.clusterName",
     type: "text",
-    label: "Cluster Name",
+    label: "集群名称",
     placeholder: "my-elasticache-cluster",
     layout: "half"
   },
   {
     name: "inputs.region",
     type: "text",
-    label: "Region",
+    label: "区域",
     placeholder: "us-east-1",
     layout: "half"
   },
   {
     name: "inputs.accessKeyId",
     type: "text",
-    label: "Access Key ID",
+    label: "访问密钥 ID",
     placeholder: "AKIA...",
     layout: "half"
   },
   {
     name: "inputs.secretAccessKey",
     type: "secret",
-    label: "Secret Access Key",
-    placeholder: "Enter secret access key",
+    label: "密钥访问密钥",
+    placeholder: "输入私有访问密钥",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -55,29 +55,29 @@ const memoryDbConnectionFields = [
   {
     name: "inputs.clusterName",
     type: "text",
-    label: "Cluster Name",
+    label: "集群名称",
     placeholder: "my-memorydb-cluster",
     layout: "half"
   },
   {
     name: "inputs.region",
     type: "text",
-    label: "Region",
+    label: "区域",
     placeholder: "us-east-1",
     layout: "half"
   },
   {
     name: "inputs.auth.accessKeyId",
     type: "text",
-    label: "Access Key ID",
+    label: "访问密钥 ID",
     placeholder: "AKIA...",
     layout: "half"
   },
   {
     name: "inputs.auth.secretAccessKey",
     type: "secret",
-    label: "Secret Access Key",
-    placeholder: "Enter secret access key",
+    label: "密钥访问密钥",
+    placeholder: "输入私有访问密钥",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -96,7 +96,7 @@ const AwsManagedStoreFields = ({ memoryDb = false }: { memoryDb?: boolean }) => 
       />
     </DynamicSecretProviderGroup>
     <StatementAccordion
-      title={`Modify ${memoryDb ? "MemoryDB" : "ElastiCache"} Statements`}
+      title={`修改 ${memoryDb ? "MemoryDB" : "ElastiCache"} 语句`}
       fields={statementFields}
     />
   </>

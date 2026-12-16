@@ -104,7 +104,7 @@ const RemoveButton = ({
     disabledReason={locked ? "The certificate policy requires this entry" : disabledReason}
     onClick={onRemove}
   >
-    Remove entry
+    移除条目
   </Button>
 );
 
@@ -137,7 +137,7 @@ export const SubjectAttributesField = ({
     onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
   return (
     <FieldSet
-      legend="Subject attributes"
+      legend="主题属性"
       actions={
         <Button
           variant="outline"
@@ -146,12 +146,12 @@ export const SubjectAttributesField = ({
           disabledReason={available.length ? undefined : "Every allowed attribute is in use"}
           onClick={() => onChange([...rows, { key: ruleKey(), type: available[0], value: "" }])}
         >
-          Add attribute
+          添加属性
         </Button>
       }
     >
       <Stack gap={8}>
-        {rows.length === 0 && <SmallText muted>No subject attributes.</SmallText>}
+        {rows.length === 0 && <SmallText muted>无主题属性。</SmallText>}
         {rows.map((row, index) => {
           const policy = guidance?.rows[index];
           const rowError = rowErrors?.[row.key] ?? (revealPolicy ? policy?.error : undefined);
@@ -160,7 +160,7 @@ export const SubjectAttributesField = ({
               <InlineGrow>
                 <Inline gap={8} align="start">
                   <Combobox
-                    label="Attribute type"
+                    label="属性类型"
                     width="xs"
                     disabledReason={
                       policy?.isLocked ? "The certificate policy sets this attribute" : undefined
@@ -177,7 +177,7 @@ export const SubjectAttributesField = ({
                       description={rowError ? undefined : rowMessage(policy?.hint)}
                     >
                       <Input
-                        aria-label={`${SUBJECT_LABELS[row.type]} value`}
+                        aria-label={`${SUBJECT_LABELS[row.type]} 值`}
                         placeholder={SUBJECT_PLACEHOLDERS[row.type]}
                         value={row.value}
                         invalid={Boolean(rowError)}
@@ -232,7 +232,7 @@ export const SubjectAltNamesField = ({
     onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
   return (
     <FieldSet
-      legend="Subject alternative names"
+      legend="使用者备用名称"
       actions={
         <Button
           variant="outline"
@@ -262,12 +262,12 @@ export const SubjectAltNamesField = ({
             ]);
           }}
         >
-          Add SAN
+          添加 SAN
         </Button>
       }
     >
       <Stack gap={8}>
-        {rows.length === 0 && <SmallText muted>No subject alternative names.</SmallText>}
+        {rows.length === 0 && <SmallText muted>无主题备用名称。</SmallText>}
         {rows.map((row, index) => {
           const policy = guidance?.rows[index];
           const rowError =
@@ -281,7 +281,7 @@ export const SubjectAltNamesField = ({
               <InlineGrow>
                 <Inline gap={8} align="start">
                   <Combobox
-                    label="SAN type"
+                    label="SAN 类型"
                     width="xs"
                     disabledReason={
                       (policy?.isLocked && "The certificate policy sets this name") ||
@@ -302,7 +302,7 @@ export const SubjectAltNamesField = ({
                       description={rowError ? undefined : rowMessage(policy?.hint)}
                     >
                       <Input
-                        aria-label={`${SAN_LABELS[row.type]} value`}
+                        aria-label={`${SAN_LABELS[row.type]} 值`}
                         placeholder={getSanPlaceholder(row.type, allowsWildcards && !noWildcards)}
                         value={row.value}
                         invalid={Boolean(rowError)}
@@ -342,7 +342,7 @@ export const SubjectAltNamesField = ({
         })}
         {isAtLimit && (
           <SmallText muted>
-            {`Your plan allows up to ${maxSans} subject alternative names per certificate.`}
+            {`您的方案允许每张证书最多包含 ${maxSans} 个使用者备用名称 (SAN)。`}
           </SmallText>
         )}
         {error && <FieldError>{error}</FieldError>}
@@ -427,7 +427,7 @@ const AlgorithmSelect = ({
     <Field label={label} error={error}>
       <Combobox
         label={label}
-        placeholder={options.length ? placeholder : "No algorithms available"}
+        placeholder={options.length ? placeholder : "暂无可用算法"}
         disabledReason={disabledReason}
         invalid={Boolean(error)}
         options={availableFirst(
@@ -505,12 +505,12 @@ export const AlgorithmSelectors = ({
     <Grid columns={2} gap={16}>
       {!hideSignatureAlgorithm && (
         <AlgorithmSelect
-          label="Signature algorithm"
+          label="签名算法"
           options={signatureOptions}
           value={signatureAlgorithm}
           onChange={(value) => onChange({ signatureAlgorithm: value })}
           error={signatureError}
-          placeholder="Select signature algorithm"
+          placeholder="选择签名算法"
           getIncompatibilityReason={(algorithm) =>
             getSignatureIncompatibilityReason(algorithm, caKeyAlgorithm, keyAlgorithm)
           }
@@ -522,7 +522,7 @@ export const AlgorithmSelectors = ({
         />
       )}
       <AlgorithmSelect
-        label="Key algorithm"
+        label="密钥算法"
         options={keyOptions.map((option) => ({
           ...option,
           label: certKeyAlgorithmToNameMap[option.value as CertKeyAlgorithm] ?? option.label
@@ -575,7 +575,7 @@ export const UsageChecks = ({
             return (
               <Checkbox
                 key={option.value}
-                label={isRequired ? `${option.label} (required)` : option.label}
+                label={isRequired ? `${option.label}（必填）` : option.label}
                 checked={isRequired || (!isBlocked && Boolean(value[option.value]))}
                 disabled={isRequired || isBlocked}
                 onCheckedChange={(checked) => {
@@ -588,8 +588,7 @@ export const UsageChecks = ({
         </Grid>
         {blockedUsages.length > 0 && (
           <SmallText muted>
-            Post-quantum and composite keys can only sign, so encryption and key agreement usages
-            aren&apos;t available.
+            后量子和复合密钥仅支持签名，因此加密和密钥协商用途不可用。
           </SmallText>
         )}
       </Stack>
@@ -610,11 +609,11 @@ export const BasicConstraintsField = ({
   requiresCA: boolean;
   maxPathLength?: number;
 }) => (
-  <FieldSet legend="Basic constraints">
+  <FieldSet legend="基本约束">
     <Stack gap={12}>
       <Checkbox
-        label="Issue as certificate authority"
-        description="This certificate will be issued with the CA:TRUE extension."
+        label="作为证书颁发机构签发"
+        description="此证书将携带 CA:TRUE 扩展签发。"
         checked={requiresCA || isCA}
         disabled={requiresCA}
         onCheckedChange={(checked) =>
@@ -625,12 +624,12 @@ export const BasicConstraintsField = ({
       />
       {(requiresCA || isCA) && (
         <Field
-          label="Path length"
+          label="路径长度"
           optional
           description={
             maxPathLength !== undefined
-              ? `How many sub-CA levels can exist below this certificate, from 0 to ${maxPathLength}. 0 means it can only sign end-entity certificates.`
-              : "How many sub-CA levels can exist below this certificate. Empty means unlimited; 0 means it can only sign end-entity certificates."
+              ? `此证书下可存在的子 CA 层级数，范围为 0 至 ${maxPathLength}。0 表示仅能签发终端实体证书。`
+              : "此证书下允许存在的子 CA 层级数。留空表示不限制；0 表示仅可签发终端实体证书。"
           }
         >
           <Input
@@ -638,7 +637,7 @@ export const BasicConstraintsField = ({
             min={0}
             max={maxPathLength}
             width="sm"
-            placeholder="No constraint"
+            placeholder="无约束"
             value={pathLength ?? ""}
             onChange={(event) => {
               const parsed = Number.parseInt(event.target.value, 10);
@@ -716,7 +715,7 @@ export const CustomExtensionsField = ({
     const lock = criticalityLock(oid, policyRules);
     return (
       <Checkbox
-        label="Critical"
+        label="严重"
         checked={checked}
         disabled={Boolean(lock)}
         title={lock}
@@ -726,7 +725,7 @@ export const CustomExtensionsField = ({
   };
   return (
     <FieldSet
-      legend="Custom extensions"
+      legend="自定义扩展"
       actions={
         <Button
           variant="outline"
@@ -734,13 +733,13 @@ export const CustomExtensionsField = ({
           icon="plus"
           onClick={() => onChange([...rows, { key: ruleKey(), oid: "", value: "" }])}
         >
-          Add extension
+          添加扩展
         </Button>
       }
     >
       <Stack gap={8}>
         {pinned.length === 0 && added.length === 0 && (
-          <SmallText muted>No custom extensions.</SmallText>
+          <SmallText muted>无自定义扩展。</SmallText>
         )}
         {pinned.map((declaration) => {
           const current = rows.find((row) => row.oid === declaration.oid);
@@ -749,7 +748,7 @@ export const CustomExtensionsField = ({
             <Stack key={declaration.oid} gap={4}>
               <Inline gap={12} align="center">
                 <Input
-                  aria-label="Extension"
+                  aria-label="扩展"
                   width="md"
                   mono
                   value={labelOf(declaration.oid)}
@@ -757,7 +756,7 @@ export const CustomExtensionsField = ({
                 />
                 <InlineGrow>
                   <Input
-                    aria-label="Extension value"
+                    aria-label="扩展值"
                     placeholder={extensionPlaceholder(declaration.oid)}
                     value={current?.value ?? declaration.value ?? ""}
                     invalid={Boolean(error)}
@@ -784,8 +783,8 @@ export const CustomExtensionsField = ({
               <Inline gap={12} align="center">
                 {isUnrestricted ? (
                   <Combobox
-                    label="Extension"
-                    placeholder="Select or enter an OID"
+                    label="扩展"
+                    placeholder="选择或输入 OID"
                     width="md"
                     mono
                     options={oidOptions([row.oid, ...offerable].filter(Boolean)).filter(
@@ -798,9 +797,9 @@ export const CustomExtensionsField = ({
                   />
                 ) : (
                   <Combobox
-                    label="Extension"
+                    label="扩展"
                     width="md"
-                    placeholder="Select an extension"
+                    placeholder="选择扩展"
                     options={(row.oid ? [row.oid, ...offerable] : offerable).map((oid) => ({
                       value: oid,
                       label: labelOf(oid)
@@ -811,7 +810,7 @@ export const CustomExtensionsField = ({
                 )}
                 <InlineGrow>
                   <Input
-                    aria-label="Extension value"
+                    aria-label="扩展值"
                     placeholder={extensionPlaceholder(row.oid)}
                     value={row.value}
                     invalid={Boolean(error)}
@@ -890,7 +889,7 @@ const describeIssuerChange = (field: TIssuerModifiedField) => {
 
 export const IssuerModifiedNotice = ({ fields }: { fields: TIssuerModifiedField[] }) =>
   fields.length ? (
-    <Alert tone="warn" title="Additional values set by the CA on the current certificate">
+    <Alert tone="warn" title="CA 在当前证书上设置的额外值">
       <Stack gap={4}>
         {fields.map((field) => (
           <span key={field.field}>{describeIssuerChange(field)}</span>

@@ -27,9 +27,9 @@ export const ProductSettingsPage = () => {
   const { data: subscription } = useV4Adapter("productSettings").useSubscription(orgId);
   return (
     <TooltipProvider>
-      <PageTitle title="Product Settings" />
+      <PageTitle title="产品设置" />
       <Stack gap={24}>
-        <PageHeader title="Product settings" />
+        <PageHeader title="产品设置" />
         {organization ? (
           <PoliciesCard
             organization={organization}
@@ -37,7 +37,7 @@ export const ProductSettingsPage = () => {
             crossProjectSharingLicensed={Boolean(subscription?.crossProjectSecretSharing)}
           />
         ) : (
-          <SettingsCard title="Policies" loading onSave={noop} />
+          <SettingsCard title="策略" loading onSave={noop} />
         )}
         <HoneyTokensCard
           canSetup={permission.can(

@@ -9,13 +9,13 @@ export function EnvironmentPager(props: EnvironmentScrollProps) {
   return (
     <div className="mr-1.5 flex shrink-0 items-center">
       <span className="mr-1 text-xs text-muted tabular-nums" aria-live="polite">
-        <span className="max-md:sr-only">Environments </span>
+        <span className="max-md:sr-only">环境 </span>
         {page.position}
       </span>
       <IconButton
         variant="ghost"
         size="xs"
-        aria-label="Previous environment"
+        aria-label="上一个环境"
         disabled={!page.previous}
         onClick={page.previous}
       >
@@ -24,7 +24,7 @@ export function EnvironmentPager(props: EnvironmentScrollProps) {
       <IconButton
         variant="ghost"
         size="xs"
-        aria-label="Next environment"
+        aria-label="下一个环境"
         disabled={!page.next}
         onClick={page.next}
       >

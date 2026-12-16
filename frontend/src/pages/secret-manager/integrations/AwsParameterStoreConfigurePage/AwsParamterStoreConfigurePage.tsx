@@ -183,16 +183,15 @@ export const AWSParameterStoreConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && !isIntegrationAuthAwsKmsKeysLoading ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up AWS Parameter Store Integration" />
+      <PageTitle title="配置 AWS Parameter Store 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS logo" />
-            <span>AWS Parameter Store Integration</span>
+            <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS 徽标" />
+            <span>AWS Parameter Store 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync to secerts in AWS Parameter
-            Store.
+            选择要将 Infisical 中的哪个环境同步到 AWS Parameter Store 中的密钥。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -202,7 +201,7 @@ export const AWSParameterStoreConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -211,8 +210,8 @@ export const AWSParameterStoreConfigurePage = () => {
         <CardContent className="flex flex-col gap-5">
           <Tabs defaultValue={TabSections.Connection}>
             <TabsList variant="project">
-              <TabsTrigger value={TabSections.Connection}>Connection</TabsTrigger>
-              <TabsTrigger value={TabSections.Options}>Options</TabsTrigger>
+              <TabsTrigger value={TabSections.Connection}>连接</TabsTrigger>
+              <TabsTrigger value={TabSections.Options}>选项</TabsTrigger>
             </TabsList>
             <TabsContent value={TabSections.Connection}>
               <motion.div
@@ -224,7 +223,7 @@ export const AWSParameterStoreConfigurePage = () => {
               >
                 <Field className="mb-4" data-invalid={false}>
                   <FieldLabel htmlFor="awsparameterstore-project-environment">
-                    Project Environment
+                    项目环境
                   </FieldLabel>
                   <Select
                     value={selectedSourceEnvironment}
@@ -246,16 +245,16 @@ export const AWSParameterStoreConfigurePage = () => {
                   </Select>
                 </Field>
                 <Field className="mb-4" data-invalid={false}>
-                  <FieldLabel htmlFor="awsparameterstore-secrets-path">Secrets Path</FieldLabel>
+                  <FieldLabel htmlFor="awsparameterstore-secrets-path">密钥路径</FieldLabel>
                   <Input
                     value={secretPath}
                     onChange={(evt) => setSecretPath(evt.target.value)}
-                    placeholder="Provide a path, default is /"
+                    placeholder="请提供路径，默认为 /"
                     id="awsparameterstore-secrets-path"
                   />
                 </Field>
                 <Field className="mb-4" data-invalid={false}>
-                  <FieldLabel htmlFor="awsparameterstore-aws-region">AWS Region</FieldLabel>
+                  <FieldLabel htmlFor="awsparameterstore-aws-region">AWS 区域</FieldLabel>
                   <Select
                     value={selectedAWSRegion}
                     onValueChange={(val) => {
@@ -279,7 +278,7 @@ export const AWSParameterStoreConfigurePage = () => {
                   </Select>
                 </Field>
                 <Field className="mb-4" data-invalid={pathErrorText !== ""}>
-                  <FieldLabel htmlFor="awsparameterstore-path">Path</FieldLabel>
+                  <FieldLabel htmlFor="awsparameterstore-path">路径</FieldLabel>
                   <Input
                     placeholder={`/${currentProject.name
                       .toLowerCase()
@@ -309,7 +308,7 @@ export const AWSParameterStoreConfigurePage = () => {
                 <div className="mt-2 ml-1">
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="delete-aws">
-                      Disable deleting secrets in AWS Parameter Store
+                      禁止在 AWS Parameter Store 中删除密钥
                     </FieldLabel>
                     <Toggle
                       id="delete-aws"
@@ -321,7 +320,7 @@ export const AWSParameterStoreConfigurePage = () => {
                 </div>
                 <div className="mt-4 ml-1">
                   <Field orientation="horizontal">
-                    <FieldLabel htmlFor="tag-aws">Tag in AWS Parameter Store</FieldLabel>
+                    <FieldLabel htmlFor="tag-aws">AWS Parameter Store 中的标签</FieldLabel>
                     <Toggle
                       id="tag-aws"
                       onCheckedChange={setShouldTag}
@@ -333,7 +332,7 @@ export const AWSParameterStoreConfigurePage = () => {
                 {shouldTag && (
                   <div className="mt-4">
                     <Field className="mb-4" data-invalid={false}>
-                      <FieldLabel htmlFor="awsparameterstore-tag-key">Tag Key</FieldLabel>
+                      <FieldLabel htmlFor="awsparameterstore-tag-key">标签键</FieldLabel>
                       <Input
                         placeholder="managed-by"
                         value={tagKey}
@@ -342,7 +341,7 @@ export const AWSParameterStoreConfigurePage = () => {
                       />
                     </Field>
                     <Field className="mb-4" data-invalid={false}>
-                      <FieldLabel htmlFor="awsparameterstore-tag-value">Tag Value</FieldLabel>
+                      <FieldLabel htmlFor="awsparameterstore-tag-value">标签值</FieldLabel>
                       <Input
                         placeholder="infisical"
                         value={tagValue}
@@ -353,7 +352,7 @@ export const AWSParameterStoreConfigurePage = () => {
                   </div>
                 )}
                 <Field className="mt-4 mb-4" data-invalid={false}>
-                  <FieldLabel htmlFor="awsparameterstore-encryption-key">Encryption Key</FieldLabel>
+                  <FieldLabel htmlFor="awsparameterstore-encryption-key">加密密钥</FieldLabel>
                   <Select
                     value={kmsKeyId}
                     onValueChange={(e) => {
@@ -384,7 +383,7 @@ export const AWSParameterStoreConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
@@ -392,18 +391,16 @@ export const AWSParameterStoreConfigurePage = () => {
       <div className="mt-6 flex w-full max-w-lg flex-col rounded-md border border-border-control bg-surface-raised p-4">
         <div className="flex flex-row items-center">
           <FontAwesomeIcon icon={faCircleInfo} className="text-xl text-foreground-secondary" />{" "}
-          <span className="text-md ml-3 text-foreground">Pro Tip</span>
+          <span className="text-md ml-3 text-foreground">实用提示</span>
         </div>
         <span className="mt-4 text-sm text-label">
-          After creating an integration, your secrets will start syncing immediately. This might
-          cause an unexpected override of current secrets in AWS Parameter Store with secrets from
-          Infisical.
+          创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 AWS Parameter Store 中的现有密钥。
         </span>
       </div>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up AWS Parameter Store Integration" />
+      <PageTitle title="配置 AWS Parameter Store 集成" />
       {isintegrationAuthLoading || isIntegrationAuthAwsKmsKeysLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -415,7 +412,7 @@ export const AWSParameterStoreConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -424,7 +421,7 @@ export const AWSParameterStoreConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

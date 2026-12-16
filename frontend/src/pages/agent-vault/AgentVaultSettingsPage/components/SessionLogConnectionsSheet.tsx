@@ -97,7 +97,7 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
 
   const copyConnectionId = async (connectionId: string) => {
     if (!(await copyToClipboardOrNotify(connectionId))) return;
-    createNotification({ text: "Connection ID copied to clipboard", type: "info" });
+    createNotification({ text: "连接 ID 已复制到剪贴板", type: "info" });
   };
 
   return (
@@ -105,12 +105,11 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
       <SheetContent size="form">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            Manage Connections
+            管理连接
             <DocumentationLinkBadge href={`${AgentVaultDocsUrls.sessionLogs}#connections`} />
           </SheetTitle>
           <SheetDescription>
-            AWS connections only this project can use. Organization connections are edited under
-            Integrations.
+            仅限此项目使用的 AWS 连接。组织级连接请在“集成”中进行编辑。
           </SheetDescription>
         </SheetHeader>
 
@@ -123,7 +122,7 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
               onClick={() => handlePopUpOpen("addConnection")}
             >
               <PlusIcon />
-              Add Connection
+              添加连接
             </Button>
           </div>
 
@@ -132,11 +131,11 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
           {!isPending && connections.length === 0 && (
             <Empty className="flex-none border">
               <EmptyHeader>
-                <EmptyTitle>No connections yet</EmptyTitle>
+                <EmptyTitle>暂无连接</EmptyTitle>
                 <EmptyDescription>
                   {orgConnectionInUse
-                    ? `Session logs use ${orgConnectionInUse.name}, an organization connection. Edit it under Integrations.`
-                    : "Add an AWS connection, then choose it when you set up session logs."}
+                    ? `会话日志使用组织连接 ${orgConnectionInUse.name}。请在“集成”下编辑。`
+                    : "添加 AWS 连接，然后在设置会话日志时选择该连接。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -146,8 +145,8 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-full">Name</TableHead>
-                  <TableHead>Method</TableHead>
+                  <TableHead className="w-full">名称</TableHead>
+                  <TableHead>方式</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -173,7 +172,7 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
                       <TableCell className="max-w-0">
                         <div className="flex min-w-0 items-center gap-2">
                           <ProviderIcon
-                            alt={`${AWS_CONNECTION.name} connection`}
+                            alt={`${AWS_CONNECTION.name} 连接`}
                             icon={AWS_CONNECTION.image}
                             className="w-4 shrink-0"
                           />
@@ -186,7 +185,7 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
                               <TooltipContent>{connection.description}</TooltipContent>
                             </Tooltip>
                           )}
-                          {isInUse && <Badge variant="info">In Use</Badge>}
+                          {isInUse && <Badge variant="info">使用中</Badge>}
                         </div>
                       </TableCell>
                       <TableCell>
@@ -201,7 +200,7 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label={`Actions for ${connection.name}`}
+                              aria-label={`${connection.name} 的操作`}
                             >
                               <MoreHorizontalIcon />
                             </IconButton>
@@ -209,21 +208,21 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
                           <DropdownMenuContent sideOffset={2} align="end">
                             <DropdownMenuItem onClick={() => copyConnectionId(connection.id)}>
                               <CopyIcon />
-                              Copy Connection ID
+                              复制连接 ID
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               isDisabled={!canEdit}
                               onClick={() => handlePopUpOpen("editDetails", connection)}
                             >
                               <PencilIcon />
-                              Edit Details
+                              编辑详情
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               isDisabled={!canEdit}
                               onClick={() => handlePopUpOpen("editCredentials", connection)}
                             >
                               <AsteriskIcon />
-                              Edit Credentials
+                              编辑凭据
                             </DropdownMenuItem>
                             <Tooltip>
                               <TooltipTrigger asChild>
@@ -234,14 +233,13 @@ export const SessionLogConnectionsSheet = ({ isOpen, onOpenChange }: Props) => {
                                     onClick={() => handlePopUpOpen("deleteConnection", connection)}
                                   >
                                     <Trash2Icon />
-                                    Delete Connection
+                                    删除连接
                                   </DropdownMenuItem>
                                 </div>
                               </TooltipTrigger>
                               {isInUse && (
                                 <TooltipContent side="left">
-                                  Session logs use this connection. Turn session logs off, or choose
-                                  another storage in Configure, before deleting it.
+                                  会话日志正在使用此连接。删除前请关闭会话日志，或在“配置”中选择其他存储。
                                 </TooltipContent>
                               )}
                             </Tooltip>

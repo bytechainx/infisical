@@ -67,8 +67,8 @@ export const ReviewPopover = ({
         tone: "ok",
         title:
           status === ApprovalStatus.APPROVED
-            ? "You approved this change request"
-            : "You rejected this change request"
+            ? "您已批准此变更请求"
+            : "您已拒绝此更改请求"
       });
       return;
     }
@@ -79,7 +79,7 @@ export const ReviewPopover = ({
         environment: request.environment,
         secretPath: request.secretPath
       });
-      toast({ tone: "ok", title: "Change request merged" });
+      toast({ tone: "ok", title: "变更请求已合并" });
     } catch (error) {
       failed("Approved, but the change request could not be merged", error, Infinity);
     } finally {
@@ -97,16 +97,16 @@ export const ReviewPopover = ({
     >
       <PopoverTrigger asChild>
         <Button variant={emphasis ? "primary" : "outline"} disabledReason={disabledReason}>
-          {myReview ? "Update review" : "Review changes"}
+          {myReview ? "更新审核" : "审核更改"}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" style={{ width: 384 }}>
         <Stack gap={12}>
-          <strong>{myReview ? "Update your review" : "Finish your review"}</strong>
-          <Field label="Comment" optional>
+          <strong>{myReview ? "更新您的审核" : "完成您的审核"}</strong>
+          <Field label="评论" optional>
             <Textarea
               rows={3}
-              placeholder="Leave a comment"
+              placeholder="添加评论"
               value={comment}
               onChange={(event) => setComment(event.target.value)}
             />
@@ -118,7 +118,7 @@ export const ReviewPopover = ({
               disabledReason={running ? "Wait for your review to submit" : undefined}
               onClick={() => submit(ApprovalStatus.REJECTED)}
             >
-              Reject
+              拒绝
             </Button>
             <Button
               variant={mergesOnApprove ? "outline" : "accent"}
@@ -126,7 +126,7 @@ export const ReviewPopover = ({
               disabledReason={running ? "Wait for your review to submit" : undefined}
               onClick={() => submit(ApprovalStatus.APPROVED)}
             >
-              Approve
+              批准
             </Button>
             {mergesOnApprove && (
               <Button
@@ -135,7 +135,7 @@ export const ReviewPopover = ({
                 disabledReason={running ? "Wait for your review to submit" : undefined}
                 onClick={() => submit(ApprovalStatus.APPROVED, true)}
               >
-                Approve and merge
+                批准并合并
               </Button>
             )}
           </Inline>

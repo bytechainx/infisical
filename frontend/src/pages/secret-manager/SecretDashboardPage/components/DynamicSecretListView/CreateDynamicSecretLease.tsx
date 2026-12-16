@@ -60,7 +60,7 @@ const OutputDisplay = ({
         <Tooltip>
           <TooltipTrigger asChild>
             <IconButton
-              aria-label={`Copy ${label}`}
+              aria-label={`复制 ${label}`}
               variant="ghost-muted"
               size="xs"
               className="absolute top-1 right-1"
@@ -116,7 +116,7 @@ const TotpOutputDisplay = ({
 
   return (
     <div className="h-36">
-      <OutputDisplay label="Time-based one-time password" value={totp} />
+      <OutputDisplay label="基于时间的一次性密码" value={totp} />
       {remainingTime > 0 ? (
         <div
           className={`flex items-center gap-1 text-sm ${
@@ -125,18 +125,18 @@ const TotpOutputDisplay = ({
         >
           <Clock3Icon className="size-4" />
           <span>
-            Expires in {remainingTime} {remainingTime > 1 ? "seconds" : "second"}
+            有效期 {remainingTime} {remainingTime > 1 ? "秒" : "秒"}
           </span>
         </div>
       ) : (
         <div className="flex items-center gap-1 text-sm text-danger">
           <Clock3Icon className="size-4" />
-          Expired
+          已过期
         </div>
       )}
       {shouldShowRegenerate && (
         <Button className="mt-2" onClick={() => triggerLeaseRegeneration({})}>
-          Regenerate
+          重新生成
         </Button>
       )}
     </div>
@@ -191,12 +191,11 @@ const renderOutputForm = (
       {output.notice && (
         <div className="mt-2 space-y-2 text-xs text-muted">
           <p>
-            Important: Copy these credentials now. You will not be able to see them again after you
-            close this dialog.
+            重要提示：请立即复制这些凭据。关闭此对话框后，您将无法再次查看它们。
           </p>
           {output.notice === "one-time-delayed" && (
             <p className="font-medium">
-              It may take a few minutes before the credentials are available for use.
+              凭据可能需要几分钟才能使用。
             </p>
           )}
         </div>
@@ -208,7 +207,7 @@ const renderOutputForm = (
 const kubernetesFormSchema = z.object({
   ttl: z
     .string()
-    .refine((val) => ms(val) > 0, "TTL must be a positive number")
+    .refine((val) => ms(val) > 0, "TTL 必须为正数")
     .optional(),
   namespace: z.string().optional()
 });
@@ -252,7 +251,7 @@ export const CreateKubernetesDynamicSecretLease = ({
 
     createNotification({
       type: "success",
-      text: "Successfully leased dynamic secret"
+      text: "已成功租用动态密钥"
     });
   };
 
@@ -277,7 +276,7 @@ export const CreateKubernetesDynamicSecretLease = ({
         name="namespace"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="kubernetes-lease-namespace">Namespace</FieldLabel>
+            <FieldLabel htmlFor="kubernetes-lease-namespace">命名空间</FieldLabel>
             <Input
               {...field}
               id="kubernetes-lease-namespace"
@@ -286,7 +285,7 @@ export const CreateKubernetesDynamicSecretLease = ({
             />
             <FieldFeedback
               id="kubernetes-lease-namespace-feedback"
-              description="The Kubernetes namespace to lease the dynamic secret to. If omitted, the first configured namespace is used."
+              description="用于租用动态密钥的 Kubernetes 命名空间。如果省略，将使用第一个已配置的命名空间。"
               error={error?.message}
             />
           </Field>
@@ -298,7 +297,7 @@ export const CreateKubernetesDynamicSecretLease = ({
         defaultValue="1h"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="kubernetes-lease-ttl">Default TTL</FieldLabel>
+            <FieldLabel htmlFor="kubernetes-lease-ttl">默认有效期</FieldLabel>
             <Input
               {...field}
               id="kubernetes-lease-ttl"
@@ -313,10 +312,10 @@ export const CreateKubernetesDynamicSecretLease = ({
       />
       <DialogFooter>
         <Button variant="ghost" size="sm" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button type="submit" variant="project" size="sm" isPending={isSubmitting}>
-          Provision Lease
+          预配租约
         </Button>
       </DialogFooter>
     </form>
@@ -326,9 +325,9 @@ export const CreateKubernetesDynamicSecretLease = ({
 const sshFormSchema = z.object({
   ttl: z
     .string()
-    .refine((val) => ms(val) > 0, "TTL must be a positive number")
+    .refine((val) => ms(val) > 0, "TTL 必须为正数")
     .optional(),
-  principals: z.array(z.string().trim().min(1)).min(1, "At least one principal is required")
+  principals: z.array(z.string().trim().min(1)).min(1, "至少需要一个主体")
 });
 
 type TSshForm = z.infer<typeof sshFormSchema>;
@@ -357,19 +356,19 @@ const SshLeaseOutput = ({
 
   const copyCommand = async (cmd: string) => {
     if (!(await copyToClipboardOrNotify(cmd))) return;
-    createNotification({ text: "Command copied to clipboard", type: "info" });
+    createNotification({ text: "命令已复制到剪贴板", type: "info" });
   };
 
   return (
     <div className="flex flex-col gap-4">
       <Field>
         <div className="flex items-center justify-between gap-2">
-          <FieldLabel htmlFor="ssh-lease-private-key">Private Key</FieldLabel>
+          <FieldLabel htmlFor="ssh-lease-private-key">私钥</FieldLabel>
           <div className="flex gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label="Copy private key"
+                  aria-label="复制私钥"
                   variant="ghost-muted"
                   size="xs"
                   onClick={async () => {
@@ -385,7 +384,7 @@ const SshLeaseOutput = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label="Download private key"
+                  aria-label="下载私钥"
                   variant="ghost-muted"
                   size="xs"
                   onClick={() => downloadTxtFile("key.pem", data.PRIVATE_KEY)}
@@ -393,7 +392,7 @@ const SshLeaseOutput = ({
                   <DownloadIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Download key.pem</TooltipContent>
+              <TooltipContent>下载 key.pem</TooltipContent>
             </Tooltip>
           </div>
         </div>
@@ -401,12 +400,12 @@ const SshLeaseOutput = ({
       </Field>
       <Field>
         <div className="flex items-center justify-between gap-2">
-          <FieldLabel htmlFor="ssh-lease-signed-certificate">Signed Certificate</FieldLabel>
+          <FieldLabel htmlFor="ssh-lease-signed-certificate">已签名证书</FieldLabel>
           <div className="flex gap-1">
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label="Copy signed certificate"
+                  aria-label="复制已签名证书"
                   variant="ghost-muted"
                   size="xs"
                   onClick={async () => {
@@ -422,7 +421,7 @@ const SshLeaseOutput = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label="Download signed certificate"
+                  aria-label="下载已签名证书"
                   variant="ghost-muted"
                   size="xs"
                   onClick={() => downloadTxtFile("cert.pub", data.SIGNED_KEY)}
@@ -430,7 +429,7 @@ const SshLeaseOutput = ({
                   <DownloadIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Download cert.pub</TooltipContent>
+              <TooltipContent>下载 cert.pub</TooltipContent>
             </Tooltip>
           </div>
         </div>
@@ -442,11 +441,11 @@ const SshLeaseOutput = ({
         />
       </Field>
       <Field>
-        <FieldLabel htmlFor="ssh-lease-chmod-command">Set Private Key Permissions</FieldLabel>
+        <FieldLabel htmlFor="ssh-lease-chmod-command">设置私钥权限</FieldLabel>
         <div className="flex gap-2">
           <Input id="ssh-lease-chmod-command" value={chmodCommand} readOnly />
           <IconButton
-            aria-label="Copy private key permissions command"
+            aria-label="复制私钥权限命令"
             variant="outline"
             onClick={() => copyCommand(chmodCommand)}
           >
@@ -455,11 +454,11 @@ const SshLeaseOutput = ({
         </div>
       </Field>
       <Field>
-        <FieldLabel htmlFor="ssh-lease-connect-command">Connect to the Target Host</FieldLabel>
+        <FieldLabel htmlFor="ssh-lease-connect-command">连接到目标主机</FieldLabel>
         <div className="flex gap-2">
           <Input id="ssh-lease-connect-command" value={sshCommand} readOnly />
           <IconButton
-            aria-label="Copy SSH connection command"
+            aria-label="复制 SSH 连接命令"
             variant="outline"
             onClick={() => copyCommand(sshCommand)}
           >
@@ -468,8 +467,7 @@ const SshLeaseOutput = ({
         </div>
       </Field>
       <p className="text-xs text-muted">
-        Important: Copy or download these credentials now. You will not be able to see them again
-        after you close this dialog.
+        重要提示：请立即复制或下载这些凭据。关闭此对话框后，您将无法再次查看它们。
       </p>
     </div>
   );
@@ -533,7 +531,7 @@ export const CreateSshDynamicSecretLease = ({
 
     createNotification({
       type: "success",
-      text: "Successfully leased dynamic secret"
+      text: "已成功租用动态密钥"
     });
   };
 
@@ -555,7 +553,7 @@ export const CreateSshDynamicSecretLease = ({
         name="principals"
         render={({ fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="ssh-lease-principal">Principals</FieldLabel>
+            <FieldLabel htmlFor="ssh-lease-principal">主体</FieldLabel>
             <div className="flex gap-2">
               <Input
                 id="ssh-lease-principal"
@@ -563,7 +561,7 @@ export const CreateSshDynamicSecretLease = ({
                 isError={Boolean(error)}
                 aria-describedby="ssh-lease-principals-feedback"
                 onChange={(event) => setPrincipalInput(event.target.value)}
-                placeholder="Enter principal name..."
+                placeholder="输入主体名称..."
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
                     event.preventDefault();
@@ -578,23 +576,23 @@ export const CreateSshDynamicSecretLease = ({
                 onClick={handleAddPrincipal}
                 isDisabled={!principalInput.trim()}
               >
-                <PlusIcon /> Add
+                <PlusIcon /> 添加
               </Button>
             </div>
             <FieldFeedback
               id="ssh-lease-principals-feedback"
-              description="The usernames to embed in the certificate. Each principal must be on the allowed list."
+              description="要嵌入证书中的用户名。每个主体都必须在允许列表中。"
               error={error?.message}
             />
             {principals.length > 0 && (
               <div className="flex flex-col gap-2">
                 {principals.map((principal: string, idx: number) => (
                   <div key={principal} className="flex gap-2">
-                    <Input value={principal} readOnly aria-label={`Principal ${principal}`} />
+                    <Input value={principal} readOnly aria-label={`主体 ${principal}`} />
                     <IconButton
                       type="button"
                       variant="outline"
-                      aria-label={`Remove principal ${principal}`}
+                      aria-label={`移除主体 ${principal}`}
                       onClick={() => handleRemovePrincipal(idx)}
                     >
                       <Trash2Icon />
@@ -612,7 +610,7 @@ export const CreateSshDynamicSecretLease = ({
         defaultValue="1h"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="ssh-lease-ttl">Default TTL</FieldLabel>
+            <FieldLabel htmlFor="ssh-lease-ttl">默认有效期</FieldLabel>
             <Input
               {...field}
               id="ssh-lease-ttl"
@@ -625,10 +623,10 @@ export const CreateSshDynamicSecretLease = ({
       />
       <DialogFooter>
         <Button variant="ghost" size="sm" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button type="submit" variant="project" size="sm" isPending={isSubmitting}>
-          Provision Lease
+          预配租约
         </Button>
       </DialogFooter>
     </form>
@@ -638,7 +636,7 @@ export const CreateSshDynamicSecretLease = ({
 const formSchema = z.object({
   ttl: z
     .string()
-    .refine((val) => ms(val) > 0, "TTL must be a positive number")
+    .refine((val) => ms(val) > 0, "TTL 必须为正数")
     .optional()
 });
 
@@ -689,7 +687,7 @@ export const CreateDynamicSecretLease = ({
 
     createNotification({
       type: "success",
-      text: "Successfully leased dynamic secret"
+      text: "已成功租用动态密钥"
     });
 
     setIsPreloading.off();
@@ -735,7 +733,7 @@ export const CreateDynamicSecretLease = ({
   const isOutputMode = Boolean(createDynamicSecretLease?.data);
 
   if (isPreloading) {
-    return <Spinner className="mx-auto my-12" label="Provisioning lease" />;
+    return <Spinner className="mx-auto my-12" label="置备租约" />;
   }
 
   const { fixedTtl, ttlDescription } = leaseCapabilities;
@@ -757,7 +755,7 @@ export const CreateDynamicSecretLease = ({
         defaultValue="1h"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="dynamic-secret-lease-ttl">Default TTL</FieldLabel>
+            <FieldLabel htmlFor="dynamic-secret-lease-ttl">默认有效期</FieldLabel>
             <Input
               {...field}
               id="dynamic-secret-lease-ttl"
@@ -779,10 +777,10 @@ export const CreateDynamicSecretLease = ({
       />
       <DialogFooter>
         <Button variant="ghost" size="sm" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button type="submit" variant="project" size="sm" isPending={isSubmitting}>
-          Provision Lease
+          预配租约
         </Button>
       </DialogFooter>
     </form>

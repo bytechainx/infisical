@@ -23,9 +23,9 @@ function HostCommandVariablesHelp({
   footer: ReactNode;
 }) {
   return (
-    <FieldHelp label="Available variables">
+    <FieldHelp label="可用变量">
       <Stack gap={8}>
-        <span>Available variables</span>
+        <span>可用变量</span>
         <Stack gap={6}>
           {variables.map((variable) => (
             <Inline key={variable} gap={8} align="center" wrap={false}>

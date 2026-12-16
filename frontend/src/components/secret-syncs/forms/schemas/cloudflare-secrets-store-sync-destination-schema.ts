@@ -8,12 +8,12 @@ export const CloudflareSecretsStoreSyncDestinationSchema = BaseSecretSyncSchema(
   z.object({
     destination: z.literal(SecretSync.CloudflareSecretsStore),
     destinationConfig: z.object({
-      storeId: z.string().trim().min(1, "Secrets Store required"),
+      storeId: z.string().trim().min(1, "密钥存储为必填项"),
       storeName: z.string().trim().optional(),
       scopes: z
         .nativeEnum(CloudflareSecretsStoreScope)
         .array()
-        .min(1, "At least one scope required")
+        .min(1, "至少需要一个作用域")
     })
   })
 );

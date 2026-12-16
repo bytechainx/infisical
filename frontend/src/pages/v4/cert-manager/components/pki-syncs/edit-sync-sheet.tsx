@@ -63,19 +63,19 @@ import {
 export type PkiSyncEditSection = Exclude<PkiSyncStepKey, "targetHost" | "review">;
 
 const SECTION: Record<PkiSyncEditSection, { title: string; fields: string[] }> = {
-  destination: { title: "Destination", fields: ["connection", "destinationConfig"] },
+  destination: { title: "目标", fields: ["connection", "destinationConfig"] },
   options: {
-    title: "Sync options",
+    title: "同步选项",
     fields: ["syncOptions", "credentials", "isAutoSyncEnabled"]
   },
-  iisBindings: { title: "IIS bindings", fields: ["syncOptions.iisBindings"] },
-  mappings: { title: "Field mappings", fields: ["syncOptions"] },
+  iisBindings: { title: "IIS 绑定", fields: ["syncOptions.iisBindings"] },
+  mappings: { title: "字段映射", fields: ["syncOptions"] },
   hostCommands: {
-    title: "Commands",
+    title: "命令",
     fields: ["syncOptions.healthCheckCommand", "syncOptions.postSyncCommand"]
   },
-  certificates: { title: "Certificates", fields: ["filters"] },
-  details: { title: "Details", fields: ["name", "description"] }
+  certificates: { title: "证书", fields: ["filters"] },
+  details: { title: "详情", fields: ["name", "description"] }
 };
 
 const LDAP_TARGET_DEFAULTS = {
@@ -115,8 +115,8 @@ const EditSectionFields = ({
           <PkiSyncOptionsFields destination={sync.destination} isUpdate />
           <SwitchField
             name="isAutoSyncEnabled"
-            label="Auto-sync on change"
-            description="Sync automatically when the certificates this sync holds change. Turn off to sync only manually."
+            label="变更时自动同步"
+            description="当此同步包含的证书发生变化时自动同步。关闭后将仅支持手动同步。"
           />
         </Stack>
       );
@@ -191,13 +191,13 @@ const UnlinkCertificatesDialog = ({
       <AlertDialogContent tone="danger" pending={pending}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {unlinkCount} certificate{unlinkCount === 1 ? "" : "s"} will no longer be synced
+            {unlinkCount} 证书{unlinkCount === 1 ? "" : "s"} 将不再同步
           </AlertDialogTitle>
           <AlertDialogDescription asChild>
             <div>
               <Stack gap={8}>
                 <span>
-                  These certificates no longer match the filters, so this sync stops holding them:
+                  这些证书不再符合筛选条件，因此此同步将停止持有它们：
                 </span>
                 <ul style={{ maxHeight: 160, overflowY: "auto", margin: 0 }}>
                   {pendingUnlink?.preview.toUnlink.map((certificate) => (
@@ -208,7 +208,7 @@ const UnlinkCertificatesDialog = ({
                 </ul>
                 {pendingUnlink?.preview.willRemoveFromDestination && (
                   <span>
-                    Removal is on for this sync, so they&apos;re also deleted from {destinationName}
+                    此同步已开启移除功能，因此它们也会从以下位置删除： {destinationName}
                     .
                   </span>
                 )}
@@ -224,7 +224,7 @@ const UnlinkCertificatesDialog = ({
           />
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={!removalComplete}
@@ -233,7 +233,7 @@ const UnlinkCertificatesDialog = ({
               onConfirm(needsRemovalOptions ? removalOptions : undefined);
             }}
           >
-            Save changes
+            保存更改
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -371,7 +371,7 @@ export const EditPkiSyncSheet = ({
           else guard.requestDiscard();
         }}
         media={<ProviderIcon icon={PKI_SYNC_MAP[sync.destination].image} alt="" size="sm" />}
-        title={`Edit ${SECTION[section].title.replace(/^[A-Z][a-z]/, (letters) => letters.toLowerCase())}`}
+        title={`编辑 ${SECTION[section].title.replace(/^[A-Z][a-z]/, (letters) => letters.toLowerCase())}`}
         badges={
           <DocumentationLink
             href={pkiSyncDocsHref(sync.destination)}
@@ -404,7 +404,7 @@ export const EditPkiSyncSheet = ({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved changes to this sync will be lost."
+        description="您对此同步未保存的更改将会丢失。"
       />
       <UnlinkCertificatesDialog
         sync={sync}

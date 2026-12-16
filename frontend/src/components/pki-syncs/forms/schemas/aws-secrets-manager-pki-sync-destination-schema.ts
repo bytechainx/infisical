@@ -5,15 +5,15 @@ import { PkiSync } from "@app/hooks/api/pkiSyncs";
 import { BasePkiSyncSchema } from "./base-pki-sync-schema";
 
 const AwsSecretsManagerFieldMappingsSchema = z.object({
-  certificate: z.string().min(1, "Certificate field name is required").default("certificate"),
-  privateKey: z.string().min(1, "Private key field name is required").default("private_key"),
+  certificate: z.string().min(1, "必须填写证书字段名称").default("certificate"),
+  privateKey: z.string().min(1, "私钥字段名称为必填项").default("private_key"),
   certificateChain: z
     .string()
-    .min(1, "Certificate chain field name is required")
+    .min(1, "必须填写证书链字段名称")
     .default("certificate_chain"),
   caCertificate: z
     .string()
-    .min(1, "CA certificate field name is required")
+    .min(1, "必须填写 CA 证书字段名称")
     .default("ca_certificate")
 });
 
@@ -26,7 +26,7 @@ const AwsSecretsManagerSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         const allowedOptionalPlaceholders = [
@@ -55,7 +55,7 @@ const AwsSecretsManagerSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder. It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), hyphens (-), and underscores (_) are allowed besides the placeholders."
+          "证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，还可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。除占位符外，仅允许使用字母和数字 (a-z、A-Z、0-9)、连字符 (-) 和下划线 (_)。"
       }
     ),
   fieldMappings: AwsSecretsManagerFieldMappingsSchema.optional().default({
@@ -72,7 +72,7 @@ export const AwsSecretsManagerPkiSyncDestinationSchema = BasePkiSyncSchema(
   z.object({
     destination: z.literal(PkiSync.AwsSecretsManager),
     destinationConfig: z.object({
-      region: z.string().min(1, "AWS region is required")
+      region: z.string().min(1, "AWS 区域为必填项")
     })
   })
 );
@@ -83,15 +83,15 @@ export const UpdateAwsSecretsManagerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.AwsSecretsManager),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

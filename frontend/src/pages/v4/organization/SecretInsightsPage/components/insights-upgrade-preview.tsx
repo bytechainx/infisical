@@ -132,15 +132,15 @@ export const InsightsUpgradePreview = ({ onUpgrade }: { onUpgrade: () => void })
         <section aria-labelledby={titleId} className={styles.promptCard}>
           <Card>
             <span id={titleId} hidden>
-              Insights Is Not Included in Your Current Plan
+              您当前的方案不包含数据洞察功能
             </span>
             <EmptyState
               icon="lock"
-              title="Insights Is Not Included in Your Current Plan"
-              description="Upgrade to see secret health, access volume, and authentication trends across your projects."
+              title="您当前的方案不包含数据洞察功能"
+              description="升级以查看跨项目的密钥健康状况、访问量及认证趋势。"
               actions={
                 <Button variant="primary" onClick={onUpgrade}>
-                  Upgrade Plan
+                  升级套餐
                 </Button>
               }
             />

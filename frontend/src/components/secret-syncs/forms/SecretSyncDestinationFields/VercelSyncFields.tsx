@@ -141,7 +141,7 @@ export const VercelSyncFields = () => {
         control={control}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Scope</FieldLabel>
+            <FieldLabel>范围</FieldLabel>
             <FieldContent>
               <Select
                 value={value}
@@ -166,7 +166,7 @@ export const VercelSyncFields = () => {
                 disabled={!connectionId}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(VercelSyncScope).map((s) => (
@@ -193,7 +193,7 @@ export const VercelSyncFields = () => {
                   id="secret-sync-vercel-team-id-label"
                   htmlFor="secret-sync-vercel-team-id"
                 >
-                  Team
+                  团队
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -214,7 +214,7 @@ export const VercelSyncFields = () => {
                       setValue("destinationConfig.teamName", option.name);
                     }}
                     options={(teams ?? []).map((team) => team.id)}
-                    placeholder="Select a team..."
+                    placeholder="选择一个团队..."
                     getOptionLabel={(id) =>
                       teams?.find((team) => team.id === id)?.name ?? (teamName || id)
                     }
@@ -240,7 +240,7 @@ export const VercelSyncFields = () => {
                   id="secret-sync-vercel-target-environments-label"
                   htmlFor="secret-sync-vercel-target-environments"
                 >
-                  Target Environments
+                  目标环境
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -254,7 +254,7 @@ export const VercelSyncFields = () => {
                     value={teamVercelEnvironments.filter((env) => (value || []).includes(env.slug))}
                     onValueChange={(options) => onChange(options.map((option) => option.slug))}
                     options={teamVercelEnvironments}
-                    placeholder="Select target environments..."
+                    placeholder="选择目标环境..."
                     getOptionLabel={(option) => option.name}
                     getOptionValue={(option) => option.slug}
                     getOptionKeywords={(option) => [option.slug]}
@@ -275,7 +275,7 @@ export const VercelSyncFields = () => {
                   id="secret-sync-vercel-target-projects-label"
                   htmlFor="secret-sync-vercel-target-projects"
                 >
-                  Target Projects (Optional)
+                  目标项目（可选）
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -289,7 +289,7 @@ export const VercelSyncFields = () => {
                     value={availableApps.filter((app) => (value || []).includes(app.id))}
                     onValueChange={(options) => onChange(options.map((option) => option.id))}
                     options={availableApps}
-                    placeholder="Select target projects..."
+                    placeholder="选择目标项目..."
                     getOptionLabel={(option) => option.name}
                     getOptionValue={(option) => option.id}
                     getOptionKeywords={(option) => [option.id]}
@@ -308,11 +308,10 @@ export const VercelSyncFields = () => {
               <Field orientation="horizontal">
                 <FieldContent>
                   <Label htmlFor="vercel-sync-all-custom-environments">
-                    Apply to All Custom Environments
+                    应用于所有自定义环境
                   </Label>
                   <FieldDescription>
-                    Shared environment variables will be applied to all custom environments in the
-                    Vercel team.
+                    共享环境变量将应用于 Vercel 团队中的所有自定义环境。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -335,7 +334,7 @@ export const VercelSyncFields = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel id="secret-sync-vercel-app-label" htmlFor="secret-sync-vercel-app">
-                  Vercel Project
+                  Vercel 项目
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
@@ -343,12 +342,10 @@ export const VercelSyncFields = () => {
                     <TooltipContent className="max-w-md">
                       <div className="flex flex-col gap-2">
                         <span>
-                          Ensure the project exists and the API token scope for this connection
-                          includes the desired project.
+                          请确保该项目存在，且此连接的 API 令牌作用域包含目标项目。
                         </span>
                         <span>
-                          Use the search bar to filter projects by name. By default only 10 projects
-                          are shown, but you can search for more projects by name.
+                          使用搜索栏按名称筛选项目。默认仅显示 10 个项目，但您可以按名称搜索更多项目。
                         </span>
                       </div>
                     </TooltipContent>
@@ -389,7 +386,7 @@ export const VercelSyncFields = () => {
                     shouldFilter={false}
                     includeMissingSelectedOptions={!projectSearch}
                     options={availableApps.map((app) => app.id)}
-                    placeholder="Search for a project..."
+                    placeholder="搜索项目..."
                     getOptionLabel={(id) =>
                       availableApps.find((app) => app.id === id)?.name ?? (currentAppName || id)
                     }
@@ -413,7 +410,7 @@ export const VercelSyncFields = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel id="secret-sync-vercel-env-label" htmlFor="secret-sync-vercel-env">
-                  Vercel Project Environment
+                  Vercel 项目环境
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -442,7 +439,7 @@ export const VercelSyncFields = () => {
                       }
                     }}
                     options={environmentOptions}
-                    placeholder="Select an environment..."
+                    placeholder="选择环境..."
                     getOptionLabel={(option) => option.name || option.key || ""}
                     getOptionValue={(option) => option.key || ""}
                     getOptionKeywords={(option) => [option.key || ""]}
@@ -461,13 +458,13 @@ export const VercelSyncFields = () => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="secret-sync-vercel-branch">
-                    Vercel Preview Branch (Optional)
+                    Vercel 预览分支（可选）
                   </FieldLabel>
                   <FieldContent>
                     <Combobox
                       id="secret-sync-vercel-branch"
                       isError={Boolean(error)}
-                      placeholder="Select a branch..."
+                      placeholder="选择分支..."
                       isLoading={isTeamsLoading && Boolean(connectionId) && Boolean(currentApp)}
                       isDisabled={!connectionId || !currentApp}
                       options={previewBranchOptions}
@@ -508,10 +505,9 @@ export const VercelSyncFields = () => {
             <>
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="vercel-sync-sensitive">Mark Secrets as Sensitive in Vercel</Label>
+                  <Label htmlFor="vercel-sync-sensitive">在 Vercel 中将密钥标记为敏感</Label>
                   <FieldDescription>
-                    When enabled, secrets will be created in Vercel as Sensitive. Sensitive
-                    environment variables cannot be read back via the Vercel API after creation.
+                    启用后，密钥将在 Vercel 中以 Sensitive 类型创建。敏感环境变量在创建后无法通过 Vercel API 读回。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </FieldContent>
@@ -529,12 +525,11 @@ export const VercelSyncFields = () => {
               {(isProjectDevTargeted || showTeamDevWarning) && (
                 <Alert variant="warning">
                   <TriangleAlert />
-                  <AlertTitle>Sensitive not supported for Development</AlertTitle>
+                  <AlertTitle>开发环境不支持敏感设置</AlertTitle>
                   <AlertDescription>
-                    Marking secrets as sensitive in Vercel is not supported for development
-                    environments.
+                    Vercel 中的开发环境不支持将密钥标记为敏感信息。
                     {showTeamDevWarning &&
-                      " Sensitive secrets will only be applied to your other selected environments."}
+                      "敏感密钥将仅应用于您选择的其余环境。"}
                   </AlertDescription>
                 </Alert>
               )}

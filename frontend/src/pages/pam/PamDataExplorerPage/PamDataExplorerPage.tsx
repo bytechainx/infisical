@@ -203,7 +203,7 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
         if (!resolved.matched && result.length > 0) {
           createNotification({
             type: "warning",
-            text: `Schema "${selectedSchema}" was not found. Browsing "${activeSchema}" instead.`
+            text: `未找到 Schema“${selectedSchema}”，改为浏览“${activeSchema}”。`
           });
         }
         if (activeSchema !== selectedSchema && result.length > 0 && !keepSelected) {
@@ -304,8 +304,8 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
   if (isConnecting && !isConnected) {
     return (
       <div className="flex h-dvh w-screen flex-col items-center justify-center gap-4 bg-background">
-        <Spinner label="Connecting to database" />
-        <p className="text-sm text-muted">Connecting to database...</p>
+        <Spinner label="正在连接数据库" />
+        <p className="text-sm text-muted">正在连接到数据库...</p>
       </div>
     );
   }
@@ -314,17 +314,17 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
     return (
       <WebAccessStatusCard
         icon={ShieldCheckIcon}
-        title="MFA Verification Required"
-        description="Multi-factor authentication is required to access this database account."
+        title="需要 MFA 验证"
+        description="访问此数据库账户需要多因素身份验证。"
       >
         {mfaState.verifying ? (
           <div className="flex items-center justify-center gap-2 text-xs text-muted">
-            <Spinner size="xs" label="Waiting for MFA verification" />
-            Waiting for verification...
+            <Spinner size="xs" label="等待 MFA 验证" />
+            正在等待验证...
           </div>
         ) : (
           <Button variant="pam" isFullWidth onClick={handleMfaVerification}>
-            Verify MFA
+            验证 MFA
           </Button>
         )}
       </WebAccessStatusCard>
@@ -336,11 +336,11 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
       <WebAccessStatusCard
         tone="danger"
         icon={AlertTriangleIcon}
-        title="Connection Error"
+        title="连接错误"
         description={errorMessage}
       >
         <Button variant="pam" isFullWidth onClick={handleReconnect}>
-          Try Again
+          重试
         </Button>
       </WebAccessStatusCard>
     );
@@ -350,11 +350,11 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
     return (
       <WebAccessStatusCard
         icon={PlugZap}
-        title="Disconnected"
-        description={disconnectReason ?? "The database connection was closed."}
+        title="已断开连接"
+        description={disconnectReason ?? "数据库连接已关闭。"}
       >
         <Button variant="pam" isFullWidth onClick={handleReconnect}>
-          Reconnect
+          重新连接
         </Button>
       </WebAccessStatusCard>
     );
@@ -414,7 +414,7 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
                       closeTab(tab.id);
                     }}
                     className="ml-1 rounded p-0.5 text-muted transition-colors hover:text-foreground"
-                    aria-label={`Close ${tab.title}`}
+                    aria-label={`关闭 ${tab.title}`}
                   >
                     <XIcon className="size-3" />
                   </button>
@@ -429,11 +429,11 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
               }}
               disabled={tabOpeningDisabled}
               className="ml-1 flex shrink-0 items-center gap-1.5 rounded border border-border px-2 py-1 text-xs text-muted transition-colors first:ml-0 hover:border-foreground/20 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-muted"
-              aria-label="New query tab"
-              title={atTabLimit ? `Tab limit (${MAX_TABS}) reached` : "New query tab"}
+              aria-label="新建查询标签页"
+              title={atTabLimit ? `已达到标签页上限（${MAX_TABS}）` : "新建查询标签页"}
             >
               <PlusIcon className="size-3" />
-              New query
+              新建查询
             </button>
           </div>
 
@@ -445,10 +445,10 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
               <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
                 <AlertTriangleIcon className="size-8 text-danger" />
                 <p className="text-sm text-muted">
-                  This connection was closed and cannot be reused.
+                  此连接已关闭，无法重复使用。
                 </p>
                 <Button variant="outline" size="xs" onClick={() => closeTab(tab.id)}>
-                  Close tab
+                  关闭标签页
                 </Button>
               </div>
             );
@@ -496,7 +496,7 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
           {tabs.length === 0 && (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
               <DatabaseIcon className="size-12 text-muted" />
-              <p className="text-sm text-muted">No tabs open</p>
+              <p className="text-sm text-muted">未打开任何标签页</p>
               <Button
                 variant="outline"
                 size="xs"
@@ -505,7 +505,7 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
                 }}
                 isPending={isOpeningTab}
               >
-                New query tab
+                新建查询标签页
               </Button>
             </div>
           )}
@@ -515,12 +515,12 @@ export const PamDataExplorerPage = ({ reason, mfaSessionId }: Props = {}) => {
       {/* Status bar */}
       <div className="flex items-center justify-between border-t border-border bg-card px-3 py-1.5 text-xs">
         <span className="text-muted">
-          {tables.length} table{tables.length !== 1 ? "s" : ""}
+          {tables.length} 表格{tables.length !== 1 ? "s" : ""}
         </span>
         <div className="flex items-center gap-4">
           <span>
-            <span className="text-muted">Account:</span>{" "}
-            <span className="text-muted">{account?.name ?? "Account"}</span>
+            <span className="text-muted">账户：</span>{" "}
+            <span className="text-muted">{account?.name ?? "账户"}</span>
           </span>
         </div>
       </div>

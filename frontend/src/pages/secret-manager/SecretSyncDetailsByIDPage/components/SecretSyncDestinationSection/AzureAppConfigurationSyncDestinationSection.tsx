@@ -13,11 +13,11 @@ export const AzureAppConfigurationSyncDestinationSection = ({ secretSync }: Prop
   return (
     <>
       <Detail>
-        <DetailLabel>Configuration URL</DetailLabel>
+        <DetailLabel>配置 URL</DetailLabel>
         <DetailValue>{configurationUrl}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Label</DetailLabel>
+        <DetailLabel>标签</DetailLabel>
         <DetailValue>{label}</DetailValue>
       </Detail>
     </>

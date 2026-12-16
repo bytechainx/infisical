@@ -42,8 +42,8 @@ import {
 type TCouchbaseValues = TCouchbaseCreateValues | TCouchbaseEditValues;
 
 const COUCHBASE_ROLES = [
-  { value: "read", label: "Read", description: "Read-only access to bucket data." },
-  { value: "write", label: "Write", description: "Full write access to bucket data." }
+  { value: "read", label: "读取", description: "对存储桶数据的只读访问权限。" },
+  { value: "write", label: "写入", description: "对存储桶数据的完全写入权限。" }
 ] as const;
 
 const couchbaseConnectionFields = [
@@ -56,28 +56,28 @@ const couchbaseConnectionFields = [
   {
     name: "inputs.orgId",
     type: "text",
-    label: "Organization ID",
+    label: "组织 ID",
     placeholder: "00000000-0000-0000-0000-000000000000",
     layout: "half"
   },
   {
     name: "inputs.projectId",
     type: "text",
-    label: "Project ID",
+    label: "项目 ID",
     placeholder: "00000000-0000-0000-0000-000000000000",
     layout: "half"
   },
   {
     name: "inputs.clusterId",
     type: "text",
-    label: "Cluster ID",
+    label: "集群 ID",
     placeholder: "00000000-0000-0000-0000-000000000000"
   },
   {
     name: "inputs.auth.apiKey",
     type: "secret",
-    label: "API Key",
-    placeholder: "Enter API key",
+    label: "API 密钥",
+    placeholder: "输入 API 密钥",
     autoComplete: "new-password"
   }
 ] satisfies readonly TDynamicSecretProviderField<TCouchbaseValues>[];
@@ -86,7 +86,7 @@ const usernameTemplateField = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
   }
 ] satisfies readonly TDynamicSecretProviderField<TCouchbaseValues>[];
@@ -95,47 +95,47 @@ const passwordRequirementFields = [
   {
     name: "inputs.passwordRequirements.length",
     type: "number",
-    label: "Password Length",
+    label: "密码长度",
     min: 8,
     max: 128
   },
   {
     name: "inputs.passwordRequirements.required.lowercase",
     type: "number",
-    label: "Lowercase Count",
-    description: "Minimum lowercase letters (required: at least 1).",
+    label: "小写字母数量",
+    description: "最少小写字母数（要求：至少 1 个）。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.uppercase",
     type: "number",
-    label: "Uppercase Count",
-    description: "Minimum uppercase letters (required: at least 1).",
+    label: "大写字母数量",
+    description: "最少大写字母数（要求：至少 1 个）。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.digits",
     type: "number",
-    label: "Digit Count",
-    description: "Minimum digits (required: at least 1).",
+    label: "数字位数",
+    description: "最少数字数（要求：至少 1 个）。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.symbols",
     type: "number",
-    label: "Symbol Count",
-    description: "Minimum special characters (required: at least 1).",
+    label: "符号数量",
+    description: "最少特殊字符数（要求：至少 1 个）。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.allowedSymbols",
     type: "text",
-    label: "Allowed Symbols",
-    description: "Cannot contain: < > ; . * & | £.",
+    label: "允许的符号",
+    description: "不能包含：< > ; . * & | £。",
     isOptional: true
   }
 ] satisfies readonly TDynamicSecretProviderField<TCouchbaseValues>[];
@@ -152,8 +152,8 @@ const CouchbaseRolesField = () => {
 
         return (
           <FieldSet>
-            <FieldLegend>Roles</FieldLegend>
-            <FieldDescription>Select one or more roles to assign to the user.</FieldDescription>
+            <FieldLegend>角色</FieldLegend>
+            <FieldDescription>选择一个或多个角色以分配给该用户。</FieldDescription>
             <FieldGroup>
               {COUCHBASE_ROLES.map((role) => {
                 const id = `couchbase-role-${role.value}`;
@@ -199,7 +199,7 @@ const CouchbaseBucketFields = () => {
   const advancedBuckets = Array.isArray(buckets) ? buckets : [];
 
   return (
-    <DynamicSecretProviderGroup id="couchbase-buckets" presentation="panel" surface title="Buckets">
+    <DynamicSecretProviderGroup id="couchbase-buckets" presentation="panel" surface title="存储桶">
       <Controller
         control={control}
         name="inputs.useAdvancedBuckets"
@@ -208,11 +208,11 @@ const CouchbaseBucketFields = () => {
             <FieldContent>
               <FieldTitle>
                 <FieldLabel htmlFor="couchbase-advanced-buckets">
-                  Advanced Bucket Configuration
+                  高级存储桶配置
                 </FieldLabel>
               </FieldTitle>
               <FieldDescription>
-                Limit access by bucket, scope, and collection instead of using a bucket pattern.
+                按存储桶、作用域和集合而非使用存储桶模式来限制访问权限。
               </FieldDescription>
             </FieldContent>
             <Toggle
@@ -238,7 +238,7 @@ const CouchbaseBucketFields = () => {
           name="inputs.buckets"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="couchbase-bucket-access">Bucket Access</FieldLabel>
+              <FieldLabel htmlFor="couchbase-bucket-access">存储桶访问权限</FieldLabel>
               <Input
                 id="couchbase-bucket-access"
                 value={typeof field.value === "string" ? field.value : "*"}
@@ -247,8 +247,7 @@ const CouchbaseBucketFields = () => {
                 isError={Boolean(error)}
               />
               <FieldDescription>
-                Specify comma-separated bucket names, or use * for all buckets, scopes, and
-                collections.
+                指定以逗号分隔的存储桶名称，或使用 * 表示所有存储桶、作用域和集合。
               </FieldDescription>
               {error?.message && <FieldError>{error.message}</FieldError>}
             </Field>
@@ -268,12 +267,12 @@ const CouchbaseBucketFields = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`couchbase-bucket-${bucketIndex}-name`}>
-                        Bucket Name
+                        存储桶名称
                       </FieldLabel>
                       <Input
                         {...field}
                         id={`couchbase-bucket-${bucketIndex}-name`}
-                        placeholder="Bucket name"
+                        placeholder="存储桶名称"
                         isError={Boolean(error)}
                       />
                       {error?.message && <FieldError>{error.message}</FieldError>}
@@ -287,7 +286,7 @@ const CouchbaseBucketFields = () => {
                   <IconButton
                     type="button"
                     variant="outline"
-                    aria-label={`Remove bucket ${bucketIndex + 1}`}
+                    aria-label={`移除存储桶 ${bucketIndex + 1}`}
                     onClick={() =>
                       setValue(
                         "inputs.buckets",
@@ -302,9 +301,9 @@ const CouchbaseBucketFields = () => {
               </div>
 
               <FieldSet className="mt-3">
-                <FieldLegend variant="label">Scopes</FieldLegend>
+                <FieldLegend variant="label">范围</FieldLegend>
                 <FieldDescription>
-                  No scopes grants access to every scope in this bucket.
+                  未指定作用域将授予对此存储桶中所有作用域的访问权限。
                 </FieldDescription>
                 <div className="flex flex-col gap-3">
                   {(bucket.scopes ?? []).map((scope, scopeIndex) => (
@@ -320,12 +319,12 @@ const CouchbaseBucketFields = () => {
                             <FieldLabel
                               htmlFor={`couchbase-bucket-${bucketIndex}-scope-${scopeIndex}-name`}
                             >
-                              Scope Name
+                              作用域名称
                             </FieldLabel>
                             <Input
                               {...field}
                               id={`couchbase-bucket-${bucketIndex}-scope-${scopeIndex}-name`}
-                              placeholder="Scope name"
+                              placeholder="作用域名称"
                               isError={Boolean(error)}
                             />
                             {error?.message && <FieldError>{error.message}</FieldError>}
@@ -342,7 +341,7 @@ const CouchbaseBucketFields = () => {
                         <IconButton
                           type="button"
                           variant="outline"
-                          aria-label={`Remove scope ${scopeIndex + 1} from bucket ${bucketIndex + 1}`}
+                          aria-label={`从存储桶 ${bucketIndex + 1} 移除作用域 ${scopeIndex + 1}`}
                           onClick={() => {
                             const nextBuckets = structuredClone(advancedBuckets);
                             nextBuckets[bucketIndex].scopes = (
@@ -356,10 +355,10 @@ const CouchbaseBucketFields = () => {
                       </div>
                       <FieldSet className="col-span-full">
                         <FieldLegend variant="label">
-                          Collections <span className="font-normal text-muted">(optional)</span>
+                          集合 <span className="font-normal text-muted">（可选）</span>
                         </FieldLegend>
                         <FieldDescription>
-                          No collections grants access to every collection in this scope.
+                          不指定集合表示授予此范围内所有集合的访问权限。
                         </FieldDescription>
                         <div className="flex flex-col gap-3">
                           {(scope.collections ?? []).map((_collection, collectionIndex) => (
@@ -375,12 +374,12 @@ const CouchbaseBucketFields = () => {
                                     <FieldLabel
                                       htmlFor={`couchbase-bucket-${bucketIndex}-scope-${scopeIndex}-collection-${collectionIndex}`}
                                     >
-                                      Collection Name
+                                      集合名称
                                     </FieldLabel>
                                     <Input
                                       {...field}
                                       id={`couchbase-bucket-${bucketIndex}-scope-${scopeIndex}-collection-${collectionIndex}`}
-                                      placeholder="Collection name"
+                                      placeholder="集合名称"
                                       isError={Boolean(error)}
                                     />
                                     {error?.message && <FieldError>{error.message}</FieldError>}
@@ -397,7 +396,7 @@ const CouchbaseBucketFields = () => {
                                 <IconButton
                                   type="button"
                                   variant="outline"
-                                  aria-label={`Remove collection ${collectionIndex + 1} from scope ${scopeIndex + 1}`}
+                                  aria-label={`从作用域 ${scopeIndex + 1} 移除集合 ${collectionIndex + 1}`}
                                   onClick={() => {
                                     const nextBuckets = structuredClone(advancedBuckets);
                                     const currentScope =
@@ -434,7 +433,7 @@ const CouchbaseBucketFields = () => {
                             }}
                           >
                             <PlusIcon />
-                            Add Collection
+                            添加集合
                           </Button>
                         </div>
                       </FieldSet>
@@ -454,7 +453,7 @@ const CouchbaseBucketFields = () => {
                     }}
                   >
                     <PlusIcon />
-                    Add Scope
+                    添加作用域
                   </Button>
                 </div>
               </FieldSet>
@@ -471,7 +470,7 @@ const CouchbaseBucketFields = () => {
             }
           >
             <PlusIcon />
-            Add Bucket
+            添加存储桶
           </Button>
         </div>
       )}
@@ -493,16 +492,15 @@ const CouchbasePasswordFields = () => {
     <DynamicSecretProviderGroup
       id="couchbase-password-requirements"
       presentation="collapse"
-      title="Password Configuration (optional)"
+      title="密码配置（可选）"
     >
       <FieldDescription>
-        Set constraints on the generated Couchbase user password (8–128 characters). Forbidden
-        characters: &lt; &gt; ; . * &amp; | £.
+        设置生成的 Couchbase 用户密码的限制条件（8–128 个字符）。禁止使用的字符：&amp;lt; &amp;gt; ; . * &amp; | £。
       </FieldDescription>
       <DynamicSecretProviderFields fields={passwordRequirementFields} />
       <FieldDescription className={exceedsLength ? "text-danger" : undefined}>
-        Total required characters: {requiredCount}
-        {exceedsLength ? ` (exceeds length of ${length})` : ""}
+        所需总字符数： {requiredCount}
+        {exceedsLength ? `（超过 ${length} 的长度限制）` : ""}
       </FieldDescription>
     </DynamicSecretProviderGroup>
   );
@@ -517,7 +515,7 @@ const CouchbaseMetadataFields = () => {
       id="couchbase-metadata"
       presentation="panel"
       surface
-      title="Metadata"
+      title="元数据"
     >
       <div className="flex flex-col gap-3">
         {metadata.fields.map(({ id }, index) => (
@@ -530,11 +528,11 @@ const CouchbaseMetadataFields = () => {
               name={`metadata.${index}.key`}
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor={`couchbase-metadata-${index}-key`}>Key</FieldLabel>
+                  <FieldLabel htmlFor={`couchbase-metadata-${index}-key`}>密钥</FieldLabel>
                   <Input
                     {...field}
                     id={`couchbase-metadata-${index}-key`}
-                    placeholder="Key"
+                    placeholder="密钥"
                     isError={Boolean(error)}
                   />
                   {error?.message && <FieldError>{error.message}</FieldError>}
@@ -546,11 +544,11 @@ const CouchbaseMetadataFields = () => {
               name={`metadata.${index}.value`}
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor={`couchbase-metadata-${index}-value`}>Value</FieldLabel>
+                  <FieldLabel htmlFor={`couchbase-metadata-${index}-value`}>值</FieldLabel>
                   <Input
                     {...field}
                     id={`couchbase-metadata-${index}-value`}
-                    placeholder="Value"
+                    placeholder="值"
                     isError={Boolean(error)}
                   />
                   {error?.message && <FieldError>{error.message}</FieldError>}
@@ -564,7 +562,7 @@ const CouchbaseMetadataFields = () => {
               <IconButton
                 type="button"
                 variant="outline"
-                aria-label={`Remove metadata ${index + 1}`}
+                aria-label={`移除元数据 ${index + 1}`}
                 onClick={() => metadata.remove(index)}
               >
                 <Trash2Icon />
@@ -579,7 +577,7 @@ const CouchbaseMetadataFields = () => {
           onClick={() => metadata.append({ key: "", value: "" })}
         >
           <PlusIcon />
-          Add Metadata
+          添加元数据
         </Button>
       </div>
     </DynamicSecretProviderGroup>

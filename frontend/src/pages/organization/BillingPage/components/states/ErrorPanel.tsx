@@ -8,14 +8,14 @@ export const ErrorPanel = ({ onRetry }: { onRetry: () => void }) => (
     <div className="flex flex-col items-center gap-3 px-7 py-10 text-center">
       <CircleAlert className="size-8 text-danger" />
       <div className="text-base font-semibold text-foreground">
-        Couldn&apos;t load your subscription
+        无法加载您的订阅
       </div>
       <div className="max-w-[40ch] text-sm text-accent">
-        There was a problem reaching the billing service. Your products are unaffected.
+        连接账单服务时出现问题。您的产品未受影响。
       </div>
       <Button variant="outline" size="sm" onClick={onRetry}>
         <RefreshCw />
-        Try again
+        重试
       </Button>
     </div>
   </Card>

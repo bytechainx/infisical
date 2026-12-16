@@ -24,7 +24,7 @@ export function AzureKeyVaultFields() {
       <PkiSyncConnectionField onChange={() => setValue("destinationConfig.vaultBaseUrl", "")} />
       <TextField
         name="destinationConfig.vaultBaseUrl"
-        label="Vault base URL"
+        label="Vault 基础 URL"
         help="The base URL of your Azure Key Vault, for example https://example.vault.azure.net."
         placeholder="https://example.vault.azure.net"
       />
@@ -39,7 +39,7 @@ export function ChefFields() {
       <PkiSyncConnectionField onChange={() => setValue("destinationConfig.dataBagName", "")} />
       <TextField
         name="destinationConfig.dataBagName"
-        label="Data bag name"
+        label="数据包名称"
         help="The Chef data bag that stores the certificates, private keys and certificate chains. Use only letters, numbers, underscores and hyphens."
         placeholder="ssl_certificates"
         maxLength={255}
@@ -54,10 +54,10 @@ export function NetScalerFields() {
       <PkiSyncConnectionField />
       <TextField
         name="destinationConfig.vserverName"
-        label="SSL vServer name"
+        label="SSL vServer 名称"
         optional
         help="The SSL virtual server to bind the certificate to. Leave empty to only upload the certificate without binding."
-        placeholder="e.g. vs-ssl-prod"
+        placeholder="例如 vs-ssl-prod"
       />
     </Stack>
   );
@@ -75,7 +75,7 @@ export function DestinationPathFields({
       <PkiSyncConnectionField />
       <TextField
         name="destinationConfig.destinationPath"
-        label="Destination directory"
+        label="目标目录"
         help={help}
         placeholder={placeholder}
         mono
@@ -95,9 +95,9 @@ export function WindowsCertificateStoreFields() {
       <PkiSyncConnectionField />
       <SelectField
         name="destinationConfig.store"
-        label="Certificate store"
+        label="证书存储"
         help="IIS can serve a site's certificate from either store. Web Hosting is the store IIS provides for site certificates, built to hold many of them. Personal is the default because other Windows services also read certificates from it. The sync imports the certificate and its private key into the Local Machine store you select."
-        description="The connection's account must be a local administrator to change IIS bindings and add certificates to the certificate store."
+        description="此连接的账户必须是本地管理员，才能更改 IIS 绑定并将证书添加到证书存储。"
         options={CERTIFICATE_STORE_OPTIONS}
       />
     </Stack>
@@ -105,9 +105,9 @@ export function WindowsCertificateStoreFields() {
 }
 
 const PROFILE_TYPE_OPTIONS = [
-  { value: F5BigIpProfileType.None, label: "None" },
-  { value: F5BigIpProfileType.ClientSsl, label: "Client SSL profile" },
-  { value: F5BigIpProfileType.ServerSsl, label: "Server SSL profile" }
+  { value: F5BigIpProfileType.None, label: "无" },
+  { value: F5BigIpProfileType.ClientSsl, label: "客户端 SSL 配置文件" },
+  { value: F5BigIpProfileType.ServerSsl, label: "服务器 SSL 配置文件" }
 ];
 
 export function F5BigIpFields() {
@@ -138,18 +138,18 @@ export function F5BigIpFields() {
       <PkiSyncConnectionField />
       <TextField
         name="destinationConfig.partition"
-        label="Partition"
+        label="分区"
         optional
         help="The F5 partition where certificates are stored. Defaults to Common."
-        placeholder="Common"
+        placeholder="通用"
       />
       <Field
-        label="Profile binding"
+        label="配置文件绑定"
         help="Attach each synced certificate to a Client SSL or Server SSL profile so the BIG-IP starts using it right away. F5 allows one certificate per algorithm type (RSA, ECDSA, DSA) per profile, so use separate profiles for several certificates of the same type. Choose None to only upload certificates."
         error={profileTypeField.error}
       >
         <Select
-          aria-label="Profile binding"
+          aria-label="配置文件绑定"
           value={profileType ?? F5BigIpProfileType.None}
           onValueChange={(value) => profileTypeField.onChange(value as F5BigIpProfileType)}
           options={PROFILE_TYPE_OPTIONS}
@@ -160,19 +160,19 @@ export function F5BigIpFields() {
         <>
           <TextField
             name="destinationConfig.profileName"
-            label={isServer ? "Server SSL profile name" : "Client SSL profile name"}
+            label={isServer ? "服务器 SSL 配置文件名称" : "客户端 SSL 配置文件名称"}
             help="The SSL profile inside the partition. Infisical adds each synced certificate to it."
-            placeholder={isServer ? "e.g. backend-ssl" : "e.g. clientssl-prod"}
+            placeholder={isServer ? "例如 backend-ssl" : "例如 clientssl-prod"}
           />
           <SwitchField
             name="destinationConfig.createProfileIfMissing"
-            label="Create profile if missing"
-            description="Creates the SSL profile on the BIG-IP when it doesn't exist yet. Off by default, since F5 administrators usually manage production profiles."
+            label="如果不存在则创建配置文件"
+            description="当 BIG-IP 上尚不存在该 SSL 配置文件时自动创建。默认关闭，因为 F5 管理员通常负责管理生产环境配置文件。"
           />
           {createProfileIfMissing && (
             <TextField
               name="destinationConfig.parentProfile"
-              label="Parent profile"
+              label="父级配置文件"
               optional
               help={`The existing F5 profile whose settings the new profile copies. Defaults to /Common/${isServer ? "serverssl" : "clientssl"}. Enter a name (looked up in /Common) or a full path like /MyPartition/my-parent.`}
               placeholder={isServer ? "/Common/serverssl" : "/Common/clientssl"}

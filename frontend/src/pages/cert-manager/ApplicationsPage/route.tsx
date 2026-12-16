@@ -14,6 +14,6 @@ export const Route = createFileRoute(
   component: ApplicationsPage,
   validateSearch: zodValidator(SearchSchema),
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Applications" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "应用" }]
   })
 });

@@ -97,11 +97,11 @@ export const CaCertificatesSection = ({ caId, caName, handlePopUpOpen }: Props) 
                   }}
                 >
                   <RefreshCcwIcon />
-                  Renew CA
+                  续期 CA
                 </Button>
               </TooltipTrigger>
               {isVenafiPending && (
-                <TooltipContent>Certificate installation is in progress</TooltipContent>
+                <TooltipContent>证书正在安装中</TooltipContent>
               )}
             </Tooltip>
           )}
@@ -128,7 +128,7 @@ export const CaCertificatesSection = ({ caId, caName, handlePopUpOpen }: Props) 
                     });
                   }}
                 >
-                  Generate Certificate
+                  生成证书
                 </Button>
               );
             }
@@ -146,11 +146,11 @@ export const CaCertificatesSection = ({ caId, caName, handlePopUpOpen }: Props) 
                     }}
                   >
                     <ArrowDownToLineIcon />
-                    Install CA Certificate
+                    安装 CA 证书
                   </Button>
                 </TooltipTrigger>
                 {isVenafiPending && (
-                  <TooltipContent>Certificate installation is in progress</TooltipContent>
+                  <TooltipContent>证书正在安装中</TooltipContent>
                 )}
               </Tooltip>
             );
@@ -165,8 +165,8 @@ export const CaCertificatesSection = ({ caId, caName, handlePopUpOpen }: Props) 
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>CA Certificates</CardTitle>
-        <CardDescription>Issued and active certificates</CardDescription>
+        <CardTitle>CA 证书</CardTitle>
+        <CardDescription>已颁发且有效的证书</CardDescription>
         <CardAction>{renderActionButton()}</CardAction>
       </CardHeader>
       <CardContent>

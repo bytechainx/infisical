@@ -115,12 +115,12 @@ const PolicySheet = ({
   };
 
   const approversStep: MultiStepStep = {
-    title: "Approvers",
+    title: "审批人",
     summary: steps.length
       ? `${steps.length} ${steps.length === 1 ? "step" : "steps"}`
-      : "No approval",
+      : "无需审批",
     description:
-      "Approvals run in order. Each step needs its required number of approvers to approve before moving on.",
+      "审批按顺序执行。每个步骤均需达到所需数量的审批人批准后，才能进入下一步。",
     disabledReason: stepsProblem,
     content: (
       <PolicyStepsEditor
@@ -132,9 +132,9 @@ const PolicySheet = ({
     )
   };
   const limitsStep: MultiStepStep = {
-    title: "Approval limits",
+    title: "审批限制",
     description:
-      "Limits decide how many signatures one approval allows and how long it stays valid. At least one is required.",
+      "限制条件决定单次审批允许的签名次数以及有效时长。至少需要设置一项。",
     content: (
       <PolicyLimitsFields
         limits={limits}
@@ -156,7 +156,7 @@ const PolicySheet = ({
         variant="sheet"
         completeVariant="accent"
         size="lg"
-        title={policy?.hasSteps ? "Edit approval policy" : "Add approval policy"}
+        title={policy?.hasSteps ? "编辑审批策略" : "添加审批策略"}
         badges={<DocumentationLink href={CODE_SIGNING_DOCS.policy} subject="Signer approvals" />}
         open
         step={Math.min(step, steps.length ? 1 : 0)}
@@ -171,8 +171,8 @@ const PolicySheet = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard changes?"
-        description="Your approval policy changes will be lost."
+        title="放弃更改？"
+        description="您对审批策略的更改将丢失。"
       />
     </>
   );

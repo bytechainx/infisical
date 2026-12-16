@@ -178,10 +178,10 @@ export const pamAccessDemo: PamAccessAdapter = {
   useFolderMembers: (folderId) => useMembers("folder", folderId),
   useResourceRoles: () => ({
     data: [
-      { slug: "admin", name: "Admin", description: "Manage members, policies and accounts" },
-      { slug: "operator", name: "Operator", description: "Connect and rotate credentials" },
-      { slug: "connector", name: "Connector", isDefault: true, description: "Launch sessions" },
-      { slug: "auditor", name: "Auditor", description: "View sessions and audit logs" }
+      { slug: "admin", name: "Admin", description: "管理成员、策略和账户" },
+      { slug: "operator", name: "Operator", description: "连接并轮换凭据" },
+      { slug: "connector", name: "Connector", isDefault: true, description: "启动会话" },
+      { slug: "auditor", name: "Auditor", description: "查看会话和审计日志" }
     ],
     isPending: false,
     error: null

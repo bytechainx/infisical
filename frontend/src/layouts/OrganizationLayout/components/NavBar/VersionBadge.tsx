@@ -39,7 +39,7 @@ export const VersionBadge = () => {
           className="mt-1 mr-2 hidden items-center gap-x-1.5 text-xs text-muted transition-colors hover:text-accent md:inline-flex"
         >
           <span aria-hidden className="size-1.5 rounded-full bg-info" />
-          New version available
+          有可用新版本
         </a>
       </TooltipTrigger>
       <TooltipContent>

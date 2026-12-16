@@ -38,11 +38,11 @@ enum BitbucketScope {
 
 const ScopeOptions = [
   {
-    label: "Repository",
+    label: "仓库",
     value: BitbucketScope.Repo
   },
   {
-    label: "Deployment Environment",
+    label: "部署环境",
     value: BitbucketScope.Env
   }
 ];
@@ -150,7 +150,7 @@ export const BitbucketConfigurePage = () => {
 
     createNotification({
       type: "success",
-      text: "Successfully created integration"
+      text: "集成创建成功"
     });
     navigate({
       to: "/organizations/$orgId/projects/secret-management/$projectId/integrations",
@@ -186,7 +186,7 @@ export const BitbucketConfigurePage = () => {
   if (isBitbucketWorkspacesLoading || isBitbucketReposLoading)
     return (
       <div className="flex h-full w-full items-center justify-center p-24">
-        <PageTitle title="Set Up Bitbucket Integration" />
+        <PageTitle title="配置 Bitbucket 集成" />
         <Spinner />
       </div>
     );
@@ -198,12 +198,12 @@ export const BitbucketConfigurePage = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex h-full w-full items-center justify-center"
     >
-      <PageTitle title="Set Up Bitbucket Integration" />
+      <PageTitle title="配置 Bitbucket 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>
             <SiBitbucket size="1.2rem" className="mr-2 mb-1 inline-block" />
-            Bitbucket Integration
+            Bitbucket 集成
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
@@ -212,7 +212,7 @@ export const BitbucketConfigurePage = () => {
             name="sourceEnvironment"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="bitbucket-sourceenvironment">Project Environment</FieldLabel>
+                <FieldLabel htmlFor="bitbucket-sourceenvironment">项目环境</FieldLabel>
                 <Combobox
                   includeMissingSelectedOptions={false}
                   isClearable={false}
@@ -221,7 +221,7 @@ export const BitbucketConfigurePage = () => {
                   getOptionLabel={(option) => option.name}
                   onValueChange={onChange}
                   options={currentProject?.environments}
-                  placeholder="Select a project environment"
+                  placeholder="选择项目环境"
                   isDisabled={!currentProject?.environments.length}
                   id="bitbucket-sourceenvironment"
                   isError={Boolean(error)}
@@ -238,11 +238,11 @@ export const BitbucketConfigurePage = () => {
             name="secretPath"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="bitbucket-secretpath">Secrets Path</FieldLabel>
+                <FieldLabel htmlFor="bitbucket-secretpath">密钥路径</FieldLabel>
                 <Input
                   value={value}
                   onChange={onChange}
-                  placeholder='Provide a path (defaults to "/")'
+                  placeholder={"提供路径（默认为 \"/\"）"}
                   id="bitbucket-secretpath"
                   isError={Boolean(error)}
                   aria-describedby={error ? "bitbucket-secretpath-error" : undefined}
@@ -255,7 +255,7 @@ export const BitbucketConfigurePage = () => {
             name="targetWorkspace"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="bitbucket-targetworkspace">Bitbucket Workspace</FieldLabel>
+                <FieldLabel htmlFor="bitbucket-targetworkspace">Bitbucket 工作空间</FieldLabel>
                 <Combobox
                   includeMissingSelectedOptions={false}
                   isClearable={false}
@@ -269,7 +269,7 @@ export const BitbucketConfigurePage = () => {
                   }}
                   options={bitbucketWorkspaces}
                   placeholder={
-                    bitbucketWorkspaces?.length ? "Select a workspace..." : "No workspaces found..."
+                    bitbucketWorkspaces?.length ? "选择工作区..." : "未找到工作空间..."
                   }
                   isLoading={isBitbucketWorkspacesLoading}
                   isDisabled={!bitbucketWorkspaces?.length || isBitbucketWorkspacesLoading}
@@ -288,7 +288,7 @@ export const BitbucketConfigurePage = () => {
             name="targetRepo"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="bitbucket-targetrepo">Bitbucket Repo</FieldLabel>
+                <FieldLabel htmlFor="bitbucket-targetrepo">Bitbucket 仓库</FieldLabel>
                 <Combobox
                   includeMissingSelectedOptions={false}
                   isClearable={false}
@@ -301,7 +301,7 @@ export const BitbucketConfigurePage = () => {
                   }}
                   options={bitbucketRepos}
                   placeholder={
-                    bitbucketRepos?.length ? "Select a repository..." : "No repositories found..."
+                    bitbucketRepos?.length ? "选择仓库..." : "未找到任何仓库..."
                   }
                   isLoading={isBitbucketReposLoading}
                   isDisabled={!bitbucketRepos?.length || isBitbucketReposLoading}
@@ -320,7 +320,7 @@ export const BitbucketConfigurePage = () => {
             name="scope"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="bitbucket-scope">Scope</FieldLabel>
+                <FieldLabel htmlFor="bitbucket-scope">范围</FieldLabel>
                 <Combobox
                   includeMissingSelectedOptions={false}
                   isClearable={false}
@@ -346,7 +346,7 @@ export const BitbucketConfigurePage = () => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="bitbucket-targetenvironment">
-                    Bitbucket Deployment Environment
+                    Bitbucket 部署环境
                   </FieldLabel>
                   <Combobox
                     includeMissingSelectedOptions={false}
@@ -358,8 +358,8 @@ export const BitbucketConfigurePage = () => {
                     options={bitbucketEnvironments}
                     placeholder={
                       bitbucketEnvironments?.length
-                        ? "Select an environment..."
-                        : "No environments found..."
+                        ? "选择环境..."
+                        : "未找到环境..."
                     }
                     isLoading={isBitbucketEnvironmentsLoading && Boolean(bitbucketRepo)}
                     isDisabled={!bitbucketEnvironments?.length || isBitbucketEnvironmentsLoading}
@@ -382,7 +382,7 @@ export const BitbucketConfigurePage = () => {
             isDisabled={createIntegration.isPending || !bitbucketRepos?.length}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>

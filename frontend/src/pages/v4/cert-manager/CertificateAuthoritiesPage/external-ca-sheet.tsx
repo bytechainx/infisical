@@ -98,69 +98,69 @@ const PROVIDERS: {
   {
     type: CaType.ACME,
     name: "ACME",
-    description: "Any ACME directory, such as Let's Encrypt or ZeroSSL.",
+    description: "任何 ACME 目录，例如 Let's Encrypt 或 ZeroSSL。",
     keywords: ["acme", "lets encrypt", "zerossl"]
   },
   {
     type: CaType.ADCS,
     name: "Microsoft ADCS",
-    description: "Active Directory Certificate Services over the Gateway.",
+    description: "通过网关访问 Active Directory 证书服务。",
     image: "Windows.png",
     keywords: ["microsoft", "windows", "adcs"]
   },
   {
     type: CaType.AZURE_AD_CS,
     name: "Azure ADCS (Web Enrollment)",
-    description: "ADCS Web Enrollment over HTTPS.",
+    description: "通过 HTTPS 进行的 ADCS Web 注册。",
     image: "Microsoft Azure.png",
     keywords: ["azure", "microsoft", "adcs"]
   },
   {
     type: CaType.AWS_PCA,
     name: "AWS Private CA",
-    description: "AWS Private Certificate Authority.",
+    description: "AWS 私有证书颁发机构。",
     image: "Amazon Web Services.png",
     keywords: ["aws", "pca", "private ca"]
   },
   {
     type: CaType.AWS_ACM_PUBLIC_CA,
     name: "AWS ACM Public CA",
-    description: "Publicly trusted certificates through AWS Certificate Manager.",
+    description: "通过 AWS Certificate Manager 提供的受公共信任证书。",
     image: "Amazon Web Services.png",
     keywords: ["aws", "acm", "public ca"]
   },
   {
     type: CaType.GCP_CAS,
     name: "Google Cloud CA Service",
-    description: "A CA pool in Google Cloud Certificate Authority Service.",
+    description: "Google Cloud Certificate Authority Service 中的 CA 池。",
     image: "Google Cloud Platform.png",
     keywords: ["gcp", "cas", "google"]
   },
   {
     type: CaType.DIGICERT,
     name: "DigiCert CertCentral",
-    description: "Orders placed through the CertCentral API.",
+    description: "通过 CertCentral API 提交的订单。",
     image: "DigiCert.png",
     keywords: ["digicert", "certcentral"]
   },
   {
     type: CaType.VENAFI_TPP,
     name: "Venafi TPP",
-    description: "Venafi Trust Protection Platform.",
+    description: "Venafi Trust Protection Platform。",
     image: "Venafi.png",
     keywords: ["venafi", "tpp"]
   },
   {
     type: CaType.GODADDY,
     name: "GoDaddy",
-    description: "Domain validated SSL orders.",
+    description: "域名验证（DV）SSL 订单。",
     image: "GoDaddy.png",
     keywords: ["godaddy"]
   },
   {
     type: CaType.ZEROSSL,
     name: "ZeroSSL",
-    description: "Domain validated SSL orders through the ZeroSSL API.",
+    description: "通过 ZeroSSL API 下达域名验证（DV）SSL 订单。",
     image: "ZeroSSL.png",
     keywords: ["zerossl"]
   }
@@ -196,11 +196,11 @@ const CONNECTION_LABELS: Partial<Record<ExternalCaType, string>> = {
 };
 
 const CONTACT_FIELDS = [
-  { key: "firstName", label: "First name", placeholder: "John", max: 128 },
-  { key: "lastName", label: "Last name", placeholder: "Doe", max: 128 },
-  { key: "email", label: "Email", placeholder: "john.doe@example.com", max: 255 },
-  { key: "jobTitle", label: "Job title", placeholder: "Security Engineer", max: 64 },
-  { key: "telephone", label: "Telephone", placeholder: "+15551234567", max: 32 }
+  { key: "firstName", label: "名", placeholder: "John", max: 128 },
+  { key: "lastName", label: "姓", placeholder: "Doe", max: 128 },
+  { key: "email", label: "邮箱", placeholder: "john.doe@example.com", max: 255 },
+  { key: "jobTitle", label: "职位", placeholder: "安全工程师", max: 64 },
+  { key: "telephone", label: "电话", placeholder: "+15551234567", max: 32 }
 ] as const;
 
 type ContactKey = (typeof CONTACT_FIELDS)[number]["key"];
@@ -455,7 +455,7 @@ const validate = (draft: Draft, editing: boolean, csRequiresContact: boolean): E
             : required(draft.hostedZoneId, "Enter the hosted zone"),
         directoryUrl:
           required(draft.directoryUrl, "Enter the directory URL") ??
-          issue(z.string().url("Must be a valid URL"), draft.directoryUrl.trim()),
+          issue(z.string().url("必须是有效的 URL"), draft.directoryUrl.trim()),
         accountEmail:
           required(draft.accountEmail, "Enter the account email") ??
           (isValidEmail(draft.accountEmail.trim()) ? undefined : "Must be a valid email address"),
@@ -464,7 +464,7 @@ const validate = (draft: Draft, editing: boolean, csRequiresContact: boolean): E
             ? "This directory requires an EAB key identifier"
             : undefined,
         dnsResolver: draft.dnsResolver
-          ? issue(z.string().ip({ message: "Must be a valid IP address" }), draft.dnsResolver)
+          ? issue(z.string().ip({ message: "必须是有效的 IP 地址" }), draft.dnsResolver)
           : undefined
       };
     case CaType.AWS_PCA:
@@ -631,15 +631,15 @@ const ZoneCombobox = ({
   const options = zones.map((zone) => ({ value: zone.id, label: zone.name.replace(/\.$/, "") }));
   if (value && !zones.some((zone) => zone.id === value)) options.push({ value, label: value });
   return (
-    <Field label="Zone" description={description} error={error} wide>
+    <Field label="区域" description={description} error={error} wide>
       <Combobox
-        label="Zone"
+        label="区域"
         value={value}
         disabled={!connectionId}
         loading={Boolean(connectionId) && result?.isPending}
         invalid={Boolean(error)}
-        placeholder={connectionId ? "Select a zone" : "Pick a DNS connection first"}
-        emptyText="No zones found for this connection."
+        placeholder={connectionId ? "选择区域" : "请先选择一个 DNS 连接"}
+        emptyText="未找到此连接对应的区域。"
         options={options}
         onValueChange={onChange}
       />
@@ -692,8 +692,8 @@ const GcpZoneFields = ({
   return (
     <>
       <Field
-        label="GCP project"
-        description="Only projects the service account can see with the Cloud DNS API enabled are listed."
+        label="GCP 项目"
+        description="仅列出服务账号可见且已启用 Cloud DNS API 的项目。"
         error={
           listFailure(projects.error, "Could not list GCP projects for this connection.") ??
           errors.gcpProjectId
@@ -701,18 +701,18 @@ const GcpZoneFields = ({
         wide
       >
         <Combobox
-          label="GCP project"
+          label="GCP 项目"
           value={projectValue}
           disabled={!connectionId}
           loading={Boolean(connectionId) && projects.isPending}
-          placeholder={connectionId ? "Select a project" : "Pick a DNS connection first"}
-          emptyText="No projects found. Grant the service account the DNS Administrator and Service Usage Viewer roles and enable the Cloud DNS API."
+          placeholder={connectionId ? "选择项目" : "请先选择一个 DNS 连接"}
+          emptyText="未找到任何项目。请向服务账户授予 DNS Administrator 和 Service Usage Viewer 角色，并启用 Cloud DNS API。"
           options={projectOptions}
           onValueChange={onProjectChange}
         />
       </Field>
       <Field
-        label="Zone"
+        label="区域"
         description={zoneDescription}
         error={
           listFailure(zones.error, "Could not list Cloud DNS zones for this project.") ??
@@ -721,12 +721,12 @@ const GcpZoneFields = ({
         wide
       >
         <Combobox
-          label="Zone"
+          label="区域"
           value={zoneValue}
           disabled={!projectValue}
           loading={Boolean(projectValue) && zones.isPending}
-          placeholder={projectValue ? "Select a zone" : "Pick a project first"}
-          emptyText="No public managed zones found in this project."
+          placeholder={projectValue ? "选择区域" : "请先选择一个项目"}
+          emptyText="在此项目中未找到公共托管区域。"
           options={zoneOptions}
           onValueChange={onZoneChange}
         />
@@ -737,9 +737,9 @@ const GcpZoneFields = ({
 
 const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsProps) => (
   <>
-    <Field label="DNS provider" wide>
+    <Field label="DNS 提供商" wide>
       <Combobox
-        label="DNS provider"
+        label="DNS 提供商"
         value={draft.dnsProvider}
         disabledReason={editing ? "The DNS provider can't be changed after creation" : undefined}
         options={Object.values(AcmeDnsProvider).map((provider) => ({
@@ -761,13 +761,13 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
       key={draft.dnsProvider}
       app={ACME_DNS_PROVIDER_APP_CONNECTION_MAP[draft.dnsProvider]}
       projectId={projectId}
-      label="DNS connection"
+      label="DNS 连接"
       value={draft.connectionId}
       error={errors.connectionId}
       onChange={(id) => patch({ connectionId: id, hostedZoneId: "", gcpProjectId: "" })}
     />
     {draft.dnsProvider === AcmeDnsProvider.ROUTE53 && (
-      <Field label="Hosted zone ID" error={errors.hostedZoneId} wide>
+      <Field label="托管区域 ID" error={errors.hostedZoneId} wide>
         <Input
           value={draft.hostedZoneId}
           mono
@@ -789,9 +789,9 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
     )}
     {draft.dnsProvider === AcmeDnsProvider.Rfc2136 && (
       <Field
-        label="Zone"
+        label="区域"
         optional
-        description="Leave empty to detect the zone from the DNS server."
+        description="留空将从 DNS 服务器自动检测区域。"
         error={errors.hostedZoneId}
         wide
       >
@@ -815,8 +815,8 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
         />
       )}
     <Field
-      label="Directory URL"
-      description="The ACME directory of the CA that issues your certificates."
+      label="目录 URL"
+      description="颁发您证书的 CA 的 ACME 目录。"
       error={errors.directoryUrl}
       wide
     >
@@ -830,13 +830,12 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
     </Field>
     {draft.directoryUrl.startsWith("http://") && (
       <Alert tone="warn">
-        This directory is served over plain HTTP, so account credentials and EAB keys are sent
-        unencrypted. Use HTTPS unless this is a local test directory.
+        此目录通过明文 HTTP 提供服务，因此账户凭据和 EAB 密钥将以未加密方式发送。除非这是本地测试目录，否则请使用 HTTPS。
       </Alert>
     )}
     <Field
-      label="Account email"
-      description="Registered with the CA for expiry and account notices."
+      label="账户邮箱"
+      description="已在 CA 处注册，用于接收到期和账户通知。"
       error={errors.accountEmail}
       wide
     >
@@ -849,9 +848,9 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
       />
     </Field>
     <Field
-      label="EAB key identifier (KID)"
+      label="EAB 密钥标识符 (KID)"
       optional={!REQUIRED_EAB_DIRECTORIES.includes(draft.directoryUrl)}
-      description="Ties this ACME account to your existing account with the CA. Required by CAs such as DigiCert, ZeroSSL and Google Trust Services."
+      description="将此 ACME 账户绑定至您在 CA 的现有账户。DigiCert、ZeroSSL 和 Google Trust Services 等 CA 需要此项。"
       error={errors.eabKid}
       wide
     >
@@ -864,9 +863,9 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
       />
     </Field>
     <Field
-      label="EAB HMAC key"
+      label="EAB HMAC 密钥"
       optional
-      description="The base64 HMAC key issued with the key identifier. Provide both or neither."
+      description="随密钥标识符一起颁发的 base64 编码 HMAC 密钥。两者需同时提供或同时留空。"
       wide
     >
       <Input
@@ -888,9 +887,9 @@ const AcmeFields = ({ draft, errors, projectId, editing, set, patch }: FieldsPro
       />
     </Field>
     <Field
-      label="DNS resolver"
+      label="DNS 解析器"
       optional
-      description="A custom resolver IP used to check DNS propagation during challenges. Leave empty to use the system default."
+      description="用于在质询验证期间检查 DNS 解析传播的自定义解析器 IP。留空则使用系统默认值。"
       error={errors.dnsResolver}
       wide
     >
@@ -915,12 +914,12 @@ const RegionField = ({
   error?: string;
   onChange: (value: string) => void;
 }) => (
-  <Field label="Region" error={error} wide>
+  <Field label="区域" error={error} wide>
     <RegionCombobox
-      label="Region"
+      label="区域"
       value={value}
       invalid={Boolean(error)}
-      placeholder="Select a region"
+      placeholder="选择区域"
       onValueChange={onChange}
     />
   </Field>
@@ -941,25 +940,25 @@ const DigiCertFields = ({ draft, errors, projectId, set, patch }: FieldsProps) =
       <ConnectionField
         app={AppConnection.DigiCert}
         projectId={projectId}
-        label="DigiCert connection"
+        label="DigiCert 连接"
         description={CONNECTION_DESCRIPTIONS[CaType.DIGICERT]}
         value={draft.connectionId}
         error={errors.connectionId}
         onChange={(id) => patch({ connectionId: id, organizationId: "", productNameId: "" })}
       />
       <Field
-        label="Organization"
-        description="The validated CertCentral organization shown on issued certificates."
+        label="组织"
+        description="已通过验证并显示在所颁发证书上的 CertCentral 组织。"
         error={errors.organizationId}
         wide
       >
         <Combobox
-          label="Organization"
+          label="组织"
           value={draft.organizationId}
           disabled={!draft.connectionId}
           loading={Boolean(draft.connectionId) && organizations.isPending}
           invalid={Boolean(errors.organizationId)}
-          placeholder={draft.connectionId ? "Select an organization" : "Pick a connection first"}
+          placeholder={draft.connectionId ? "选择组织" : "请先选择连接"}
           options={(organizations.data ?? []).map((organization) => ({
             value: String(organization.id),
             label: organization.displayName || organization.name
@@ -967,30 +966,30 @@ const DigiCertFields = ({ draft, errors, projectId, set, patch }: FieldsProps) =
           onValueChange={(next) => set("organizationId", next)}
         />
       </Field>
-      <Field label="Purpose" wide>
+      <Field label="用途" wide>
         <Select
-          aria-label="Purpose"
+          aria-label="用途"
           value={draft.purpose}
           options={[
             { value: DigiCertCaPurpose.Ssl, label: "SSL / TLS" },
-            { value: DigiCertCaPurpose.CodeSigning, label: "Code signing" }
+            { value: DigiCertCaPurpose.CodeSigning, label: "代码签名" }
           ]}
           onValueChange={(next) => patch({ purpose: next as DigiCertCaPurpose, productNameId: "" })}
         />
       </Field>
       <Field
-        label="Product"
-        description="Your CertCentral entitlements. Each CA issues under exactly one product."
+        label="产品"
+        description="您的 CertCentral 授权。每个 CA 仅在单一产品下签发证书。"
         error={errors.productNameId}
         wide
       >
         <Combobox
-          label="Product"
+          label="产品"
           value={draft.productNameId}
           disabled={!draft.connectionId}
           loading={Boolean(draft.connectionId) && products.isPending}
           invalid={Boolean(errors.productNameId)}
-          placeholder={draft.connectionId ? "Select a product" : "Pick a connection first"}
+          placeholder={draft.connectionId ? "选择产品" : "请先选择连接"}
           options={matching.map((product) => ({
             value: product.nameId,
             label: product.name,
@@ -1005,9 +1004,8 @@ const DigiCertFields = ({ draft, errors, projectId, set, patch }: FieldsProps) =
 
 const DigiCertContactFields = ({ draft, errors, patch }: FieldsProps) => (
   <Stack gap={16}>
-    <Alert tone="info" title="Verified contact required">
-      This organization hasn&apos;t completed DigiCert code signing validation, so DigiCert emails
-      this person an approval link that starts organization validation.
+    <Alert tone="info" title="需要已验证联系人">
+      此组织尚未完成 DigiCert 代码签名验证，因此 DigiCert 将向该联系人发送用于启动组织验证的审批链接邮件。
     </Alert>
     {CONTACT_FIELDS.map(({ key, label, placeholder }) => (
       <Field key={key} label={label} error={errors[`contact.${key}`]} wide>
@@ -1033,7 +1031,7 @@ const AddZeroSslDnsZoneMenu = ({
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
       <Button variant="outline" size="sm" icon="plus" disabledReason={disabledReason}>
-        Add DNS zone
+        添加 DNS 区域
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
@@ -1089,14 +1087,12 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
         <Stack gap={4}>
           <Inline gap={6} align="center">
             <Heading level={4} size="subsection">
-              Domain validation
+              域名验证
             </Heading>
             <DocumentationLink href={CA_DOCS.zerossl} subject="ZeroSSL domain validation" />
           </Inline>
           <SmallText muted>
-            Link DNS zones to automate CNAME domain validation for ZeroSSL orders. The temporary
-            records are removed when the order finishes. If any domain on an order is outside these
-            zones, the whole order waits for manual validation in ZeroSSL.
+            关联 DNS 区域以自动完成 ZeroSSL 订单的 CNAME 域名验证。订单完成后，临时记录将被移除。如果订单中的任何域名不在这些区域内，整个订单将在 ZeroSSL 中等待手动验证。
           </SmallText>
         </Stack>
         {draft.dnsZones.length > 0 && (
@@ -1108,7 +1104,7 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
           <EmptyState
             size="sm"
             ghost={false}
-            title="No DNS zones linked"
+            title="未关联任何 DNS 区域"
             actions={<AddZeroSslDnsZoneMenu onAdd={addZone} />}
           />
         </Card>
@@ -1132,7 +1128,7 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
                 variant="ghost"
                 size="sm"
                 icon="trash"
-                aria-label="Remove DNS zone"
+                aria-label="移除 DNS 区域"
                 onClick={() => removeZone(index)}
               />
             }
@@ -1141,7 +1137,7 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
               <ConnectionField
                 app={ACME_DNS_PROVIDER_APP_CONNECTION_MAP[zone.provider]}
                 projectId={projectId}
-                label="DNS connection"
+                label="DNS 连接"
                 value={zone.appConnectionId}
                 error={errors[`dnsZones.${index}.appConnectionId`]}
                 onChange={(id) =>
@@ -1154,8 +1150,8 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
               />
               {zone.provider === AcmeDnsProvider.ROUTE53 && (
                 <Field
-                  label="Hosted zone ID"
-                  description="The public Route 53 hosted zone where temporary CNAME validation records are written."
+                  label="托管区域 ID"
+                  description="用于写入临时 CNAME 验证记录的公共 Route 53 托管区。"
                   error={errors[`dnsZones.${index}.hostedZoneId`]}
                   wide
                 >
@@ -1170,8 +1166,8 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
               )}
               {zone.provider === AcmeDnsProvider.Rfc2136 && (
                 <Field
-                  label="Zone"
-                  description="The DNS zone on your server where temporary CNAME validation records are written."
+                  label="区域"
+                  description="服务器上用于写入临时 CNAME 验证记录的 DNS 区域。"
                   error={errors[`dnsZones.${index}.hostedZoneId`]}
                   wide
                 >
@@ -1207,7 +1203,7 @@ const ZeroSslDnsZonesSection = ({ draft, errors, projectId, set }: FieldsProps) 
                     provider={zone.provider}
                     connectionId={zone.appConnectionId}
                     value={zone.hostedZoneId}
-                    description="The DNS zone where temporary CNAME validation records are written."
+                    description="用于写入临时 CNAME 验证记录的 DNS 区域。"
                     error={errors[`dnsZones.${index}.hostedZoneId`]}
                     onChange={(value) => updateZone(index, { hostedZoneId: value })}
                   />
@@ -1229,7 +1225,7 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
         projectId={projectId}
         label={
           CONNECTION_LABELS[draft.type] ??
-          `${PROVIDERS.find((entry) => entry.type === draft.type)?.name} connection`
+          `${PROVIDERS.find((entry) => entry.type === draft.type)?.name} 连接`
         }
         description={CONNECTION_DESCRIPTIONS[draft.type]}
         value={draft.connectionId}
@@ -1252,13 +1248,12 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
         <>
           {connection}
           <Field
-            label="CA name"
+            label="CA 名称"
             optional
             description={
               <>
-                The common name of the AD CS CA. Leave blank only if the Gateway can reach the CA
-                host over SMB (TCP 445) to discover it. To find it, run{" "}
-                <code>certutil -getreg CA\CommonName</code> on the AD CS server.
+                AD CS CA 的公用名。仅当网关可通过 SMB（TCP 445）访问 CA 主机以自动发现时方可留空。如需查找，请运行{" "}
+                <code>certutil -getreg CA\CommonName</code> 在 AD CS 服务器上。
               </>
             }
             wide
@@ -1275,7 +1270,7 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
       return (
         <>
           {connection}
-          <Field label="Certificate authority ARN" error={errors.certificateAuthorityArn} wide>
+          <Field label="证书颁发机构 ARN" error={errors.certificateAuthorityArn} wide>
             <Input
               value={draft.certificateAuthorityArn}
               mono
@@ -1296,8 +1291,8 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
         <>
           {connection}
           <Field
-            label="CA pool name"
-            description={`The full resource name of the CA pool: ${GCP_CAS_CA_POOL_NAME_FORMAT}`}
+            label="CA 池名称"
+            description={`CA 池的完整资源名称：${GCP_CAS_CA_POOL_NAME_FORMAT}`}
             error={errors.caPoolName}
             wide
           >
@@ -1311,7 +1306,7 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
             />
           </Field>
           {draft.gcpCasTier && (
-            <Field label="Tier" wide>
+            <Field label="层级" wide>
               <Input
                 value={GCP_CAS_TIER_NAME_MAP[draft.gcpCasTier]}
                 disabledReason="Set from the CA pool when this CA was created. You can only move this CA to a pool of the same tier."
@@ -1327,15 +1322,15 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
           <ConnectionField
             app={AppConnection.AWS}
             projectId={projectId}
-            label="Route 53 connection"
-            description="Writes the ACM CNAME validation records into Route 53."
+            label="Route 53 连接"
+            description="将 ACM CNAME 验证记录写入 Route 53。"
             value={draft.dnsConnectionId}
             error={errors.dnsConnectionId}
             onChange={(id) => set("dnsConnectionId", id)}
           />
           <Field
-            label="Hosted zone ID"
-            description="The Route 53 hosted zone that owns the domains you issue certificates for."
+            label="托管区域 ID"
+            description="拥有您要颁发证书的域名的 Route 53 托管区域。"
             error={errors.hostedZoneId}
             wide
           >
@@ -1359,8 +1354,8 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
         <>
           {connection}
           <Field
-            label="Policy DN"
-            description="The policy folder in Venafi TPP where certificates are managed."
+            label="策略 DN"
+            description="Venafi TPP 中用于管理证书的策略文件夹。"
             error={errors.policyDN}
             wide
           >
@@ -1378,9 +1373,9 @@ const ProviderFields = (props: FieldsProps & { csRequiresContact: boolean }) => 
       return (
         <>
           {connection}
-          <Field label="Product type" wide>
+          <Field label="产品类型" wide>
             <Select
-              aria-label="Product type"
+              aria-label="产品类型"
               value={draft.productType}
               options={[{ value: GoDaddyProductType.DV_SSL, label: "DV SSL" }]}
               onValueChange={(next) => set("productType", next as GoDaddyProductType)}
@@ -1435,14 +1430,14 @@ const ProviderPicker = ({
         : { icon: "lock" as const }),
       badge: locked(entry.type) && (
         <Badge size="sm" tone="info">
-          Enterprise
+          企业版
         </Badge>
       ),
       keywords: [entry.description, ...entry.keywords]
     }))}
     onSelect={(type) => onPick(type as ExternalCaType)}
     searchLabel="Search providers"
-    searchPlaceholder="Search certificate authorities"
+    searchPlaceholder="搜索证书颁发机构"
     noun="certificate authorities"
   />
 );
@@ -1470,7 +1465,7 @@ const ProviderHeading = ({
         disabledReason={pending ? "Wait for the save to finish" : undefined}
         onClick={onChange}
       >
-        Change provider
+        更改提供商
       </Button>
     </Inline>
   );
@@ -1488,8 +1483,8 @@ const NameField = ({
   onChange: (name: string) => void;
 }) => (
   <Field
-    label="Name"
-    description={editing ? undefined : "Lowercase letters, numbers and hyphens."}
+    label="名称"
+    description={editing ? undefined : "小写字母、数字和连字符。"}
     error={error}
     wide
   >
@@ -1628,7 +1623,7 @@ const sheetTitle = (draft: Draft | undefined, editing: boolean) => {
   if (!provider) return "Connect external CA";
   return (
     <ProviderLabel provider={provider}>
-      {editing ? "Edit" : "Create"}{" "}
+      {editing ? "编辑" : "创建"}{" "}
       {/\bCA\b/.test(provider.name) ? provider.name : `${provider.name} CA`}
     </ProviderLabel>
   );
@@ -1662,7 +1657,7 @@ const ExternalCaFooterActions = ({
       loading={pending}
       disabledReason={checking ? "Checking DigiCert validation" : undefined}
     >
-      {editing ? "Update" : "Create"}
+      {editing ? "更新" : "创建"}
     </Button>
     <Button
       variant="outline"
@@ -1671,7 +1666,7 @@ const ExternalCaFooterActions = ({
       }
       onClick={onCancel}
     >
-      Cancel
+      取消
     </Button>
   </>
 );
@@ -1745,7 +1740,7 @@ export const ExternalCaSheet = ({
             <SheetTitle>{sheetTitle(draft, editing)}</SheetTitle>
           </SheetHeader>
           <SheetBody>
-            {!draft && editing && fetching && <Loader label="Loading CA" />}
+            {!draft && editing && fetching && <Loader label="正在加载 CA" />}
             {!draft && !editing && <ProviderPicker locked={locked} onPick={pick} />}
             {draft && (
               <ExternalCaForm
@@ -1787,7 +1782,7 @@ export const ExternalCaSheet = ({
           form.reset();
           setDiscard(undefined);
         }}
-        description="Your certificate authority configuration will be lost."
+        description="您的证书颁发机构配置将会丢失。"
       />
       {upgradeGate}
     </>

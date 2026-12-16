@@ -110,7 +110,7 @@ const commitTitle = (message?: string | null) =>
   message ? (
     (SYSTEM_TITLES.get(message) ?? message)
   ) : (
-    <span className={styles.noMessage}>No message</span>
+    <span className={styles.noMessage}>无消息</span>
   );
 const changeAction = (change: { changeType: string; isUpdate: boolean }) => {
   if (change.changeType === "delete") return "delete";
@@ -159,7 +159,7 @@ function Author({ commit }: { commit: ViewCommit }) {
             <Icon
               name="info"
               size="var(--cipher-size-icon-caption)"
-              label="About platform commits"
+              label="关于平台提交"
             />
           </span>
         </Tooltip>
@@ -214,13 +214,13 @@ function RestoreMenu({
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           disabledReason={latest ? "Already the latest commit" : undefined}
-          description={latest ? undefined : "Discards every change made after this commit."}
+          description={latest ? undefined : "放弃此提交之后的所有更改。"}
           onSelect={onRollBack}
         >
-          Roll back to this commit
+          回滚到此提交
         </DropdownMenuItem>
-        <DropdownMenuItem description="Undoes only the changes in this commit." onSelect={onRevert}>
-          Revert changes
+        <DropdownMenuItem description="仅撤销此提交中的更改。" onSelect={onRevert}>
+          还原更改
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -249,7 +249,7 @@ function CommitMeta({
           <span className={styles.inlineGroup}>
             <code className={styles.mono}>{shortId(commit.id)}</code>
             <ActionButton
-              label="Copy commit ID"
+              label="复制提交 ID"
               name="copy"
               onClick={async () => {
                 if (await copyText(commit.id)) onCopied();
@@ -395,15 +395,15 @@ function HistoryToolbar({
         icon="search"
         className={styles.search}
         value={search}
-        aria-label="Search commits"
-        placeholder="Search commits, keys, or folders..."
+        aria-label="搜索提交"
+        placeholder="搜索提交、密钥或文件夹..."
         onChange={(event) => {
           onSearch(event.target.value);
         }}
         trailing={
           search ? (
             <Button variant="ghost" size="icon-xs" iconOnly icon="x" onClick={() => onSearch("")}>
-              Clear search
+              清除搜索
             </Button>
           ) : undefined
         }
@@ -411,11 +411,11 @@ function HistoryToolbar({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button layout="trigger" variant="outline">
-            <span className={styles.authorLabel}>{`Author: ${author ?? "Anyone"}`}</span>
+            <span className={styles.authorLabel}>{`作者：${author ?? "Anyone"}`}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => onAuthor(undefined)}>Anyone</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => onAuthor(undefined)}>任何人</DropdownMenuItem>
           {authors.map((name) => (
             <DropdownMenuItem key={name} onSelect={() => onAuthor(name)}>
               {name}
@@ -426,17 +426,17 @@ function HistoryToolbar({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button layout="trigger" variant="outline">
-            {sort === "desc" ? "Newest first" : "Oldest first"}
+            {sort === "desc" ? "最新优先" : "最早优先"}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => onSort("desc")}>
             <Icon icon={ArrowDownWideNarrowIcon} />
-            Newest first
+            最新优先
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => onSort("asc")}>
             <Icon icon={ArrowUpWideNarrowIcon} />
-            Oldest first
+            最早优先
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -466,7 +466,7 @@ function HistoryGroups({
     return searching || filtered ? (
       <NoResultsState filters={filtered} onClear={onClear} />
     ) : (
-      <EmptyState icon="git" title="No commits found" />
+      <EmptyState icon="git" title="未找到提交记录" />
     );
   return (
     <div className={styles.groups}>
@@ -524,9 +524,9 @@ function RestoreFolderList({
     </button>
   );
   return (
-    <nav className={styles.folderList} aria-label="Folders to restore">
+    <nav className={styles.folderList} aria-label="要恢复的文件夹">
       {folderButton(folders[0])}
-      <div className={styles.folderListLabel}>Child folders to restore</div>
+      <div className={styles.folderListLabel}>要恢复的子文件夹</div>
       {folders.slice(1).map(folderButton)}
     </nav>
   );
@@ -552,14 +552,14 @@ function DetailHeading({
       <span className={styles.restoreWide}>
         <RestoreMenu {...menu}>
           <Button layout="trigger" variant="outline" size="xs" disabledReason={block}>
-            Restore options
+            恢复选项
           </Button>
         </RestoreMenu>
       </span>
       <span className={styles.restoreNarrow}>
         <RestoreMenu {...menu}>
           <Button variant="ghost" size="icon-sm" iconOnly icon="more" disabledReason={block}>
-            Restore options
+            恢复选项
           </Button>
         </RestoreMenu>
       </span>
@@ -577,7 +577,7 @@ function ExpandAllButton({
   return (
     <Button variant="ghost" size="xs" onClick={() => onToggle(!everyFull)}>
       <Icon icon={everyFull ? MinimizeIcon : MaximizeIcon} />
-      {everyFull ? "Collapse all to summary" : "Expand all to full state"}
+      {everyFull ? "全部折叠为摘要" : "全部展开至完整状态"}
     </Button>
   );
 }
@@ -595,16 +595,16 @@ function RestoreMessage({
 }) {
   return (
     <>
-      <Field label="Restore message" wide>
+      <Field label="恢复消息" wide>
         <Input
           value={message}
-          placeholder="Why are you restoring this commit?"
+          placeholder="您为什么要恢复此提交？"
           maxLength={MAX_RESTORE_MESSAGE_LENGTH}
           onChange={(event) => onMessage(event.target.value)}
         />
       </Field>
       <Button disabledReason={block} onClick={onRestore}>
-        Restore
+        恢复
       </Button>
     </>
   );
@@ -621,17 +621,17 @@ function RevertDialog({
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" icon="history" confirmText="revert">
+      <AlertDialogContent tone="danger" icon="history" confirmText="还原">
         <AlertDialogHeader>
-          <AlertDialogTitle>Revert changes</AlertDialogTitle>
+          <AlertDialogTitle>还原更改</AlertDialogTitle>
           <AlertDialogDescription>
-            Restores the previous version of every resource this commit touched.
+            恢复此提交所涉及的每项资源的上一版本。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onConfirm}>
-            Revert changes
+            还原更改
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -656,18 +656,18 @@ function RestoreDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent tone="danger" icon="history">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Restore commit ${shortId(commitId)}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要恢复提交 ${shortId(commitId)} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {deep
-              ? "Returns this folder and its child folders to this commit."
-              : "Returns this folder to this commit."}{" "}
-            Later changes are permanently removed.
+              ? "将此文件夹及其子文件夹恢复至此提交。"
+              : "将此文件夹恢复至此提交。"}{" "}
+            之后的更改将被永久移除。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onConfirm}>
-            Restore
+            恢复
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -743,11 +743,11 @@ const restoreState = ({
 
 const missingContent = (onBack: () => void) => [
   <SheetHeader key="header">
-    <BackLink label="Commit history" onClick={onBack} />
-    <SheetTitle className="sr-only">Commit details</SheetTitle>
+    <BackLink label="提交历史" onClick={onBack} />
+    <SheetTitle className="sr-only">提交详情</SheetTitle>
   </SheetHeader>,
   <SheetBody key="body">
-    <EmptyState icon="git" title="Commit not found" />
+    <EmptyState icon="git" title="未找到提交" />
   </SheetBody>
 ];
 
@@ -851,7 +851,7 @@ export function CommitHistorySheet({
   const revert = () => {
     setRevertOpen(false);
     revertCommit.mutateAsync().then(() => {
-      onToast("ok", { title: "Changes reverted successfully" });
+      onToast("ok", { title: "更改还原成功" });
       backToHistory();
     }, failed("Failed to revert changes"));
   };
@@ -859,7 +859,7 @@ export function CommitHistorySheet({
   const rollback = () => {
     setConfirmOpen(false);
     rollbackCommit.mutateAsync(message.trim()).then(() => {
-      onToast("ok", { title: "Restore completed successfully" });
+      onToast("ok", { title: "恢复成功" });
       backToHistory();
     }, failed("Failed to restore commit"));
   };
@@ -870,7 +870,7 @@ export function CommitHistorySheet({
       <SheetHeader key="header">
         <SheetTitle className={styles.titleRow}>
           <Icon name="git" size={16} className={styles.titleIcon} />
-          Commit history
+          提交历史
         </SheetTitle>
         <SheetDescription className={styles.meta}>
           <Badge tone="outline">{envName}</Badge>
@@ -910,7 +910,7 @@ export function CommitHistorySheet({
     const expandable = changes.filter(hasHiddenState);
     content = [
       <SheetHeader key="header" className={styles.detailHeader}>
-        <BackLink label="Commit history" onClick={backToHistory} />
+        <BackLink label="提交历史" onClick={backToHistory} />
         <DetailHeading
           title={commitTitle(commit.message)}
           latest={Boolean(details?.isLatest)}
@@ -922,7 +922,7 @@ export function CommitHistorySheet({
           commit={commit}
           envName={envName}
           path={scope.path}
-          onCopied={() => onToast("ok", { title: "Commit ID copied to clipboard" })}
+          onCopied={() => onToast("ok", { title: "Commit ID 已复制到剪贴板" })}
         />
       </SheetHeader>,
       changes.length > 1 && (
@@ -950,7 +950,7 @@ export function CommitHistorySheet({
             onToggleFullState={toggle(setFullState)}
           />
         ) : (
-          <EmptyState icon="git" title="No changes found" />
+          <EmptyState icon="git" title="未发现任何更改" />
         )}
       </SheetBody>
     ];
@@ -967,16 +967,15 @@ export function CommitHistorySheet({
     });
     content = [
       <SheetHeader key="header">
-        <BackLink label="Commit details" onClick={() => openDetails(commit.id)} />
-        <SheetTitle className="sr-only">Restore commit</SheetTitle>
+        <BackLink label="提交详情" onClick={() => openDetails(commit.id)} />
+        <SheetTitle className="sr-only">恢复提交</SheetTitle>
         <SheetDescription className={styles.restoreIntro}>
-          Returns <code>{scope.path}</code> to commit <code>{shortId(commit.id)}</code>. Every later
-          change is undone.
+          返回 <code>{scope.path}</code> 以提交 <code>{shortId(commit.id)}</code>。之后的所有更改都将撤销。
         </SheetDescription>
       </SheetHeader>,
       <SheetSubheader key="subheader" className={styles.deepToggle}>
         <Checkbox
-          label="Restore all child folders"
+          label="恢复所有子文件夹"
           checked={deep}
           onChange={(checked) => {
             setDeep(checked);
@@ -1001,8 +1000,8 @@ export function CommitHistorySheet({
           ) : (
             <EmptyState
               icon="git"
-              title="Nothing to restore"
-              description="This folder already matches its state at this commit."
+              title="没有可恢复的内容"
+              description="此文件夹已与该提交时的状态一致。"
             />
           )}
         </RestoreLayout>

@@ -26,11 +26,11 @@ export const AdcsFields = ({ control, availableConnections, isPending }: Props) 
     <AppConnectionSelectField
       control={control}
       name="configuration.adcsConnection"
-      label="ADCS Connection"
+      label="ADCS 连接"
       required
       options={availableConnections}
       isLoading={isPending}
-      tooltip="ADCS App Connection contains the Windows domain credentials and Gateway used to reach the AD CS server."
+      tooltip="ADCS 应用连接包含用于访问 AD CS 服务器的 Windows 域凭据和网关。"
     />
     <Controller
       control={control}
@@ -39,7 +39,7 @@ export const AdcsFields = ({ control, availableConnections, isPending }: Props) 
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Certificate Authority <span className="text-muted">(optional)</span>
+            证书颁发机构 <span className="text-muted">（可选）</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
@@ -47,15 +47,14 @@ export const AdcsFields = ({ control, availableConnections, isPending }: Props) 
               <TooltipContent className="max-w-sm">
                 <div className="flex flex-col gap-2">
                   <p>
-                    The AD CS certificate authority name (the CA&apos;s common name), for example{" "}
+                    AD CS 证书颁发机构名称（CA 的公用名），例如{" "}
                     <span className="font-mono">corp-ca01-CA</span>.
                   </p>
                   <p>
-                    Leave blank only if the Gateway can reach the CA host over SMB (TCP 445) to
-                    discover the name automatically. Otherwise enter it here.
+                    仅当网关可以通过 SMB (TCP 445) 访问 CA 主机以自动发现名称时留空，否则请在此输入。
                   </p>
                   <p>
-                    To find the name, run this on the AD CS server:
+                    要查找该名称，请在 AD CS 服务器上运行以下命令：
                     <br />
                     <span className="font-mono">certutil -getreg CA\CommonName</span>
                   </p>
@@ -65,7 +64,7 @@ export const AdcsFields = ({ control, availableConnections, isPending }: Props) 
           </FieldLabel>
           <Input
             {...field}
-            placeholder="Enter CA name (auto-discovered if left blank)"
+            placeholder="输入 CA 名称（留空则自动发现）"
             isError={Boolean(error)}
           />
           <FieldError errors={[error]} />

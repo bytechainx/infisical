@@ -122,7 +122,7 @@ export const PkiSyncConnectionField = ({ onChange: callback }: Props) => {
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                App Connections can be created from the Project Settings page.
+                可从“项目设置”页面创建应用连接。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -142,7 +142,7 @@ export const PkiSyncConnectionField = ({ onChange: callback }: Props) => {
               apps.length > 1 ? (option) => APP_CONNECTION_MAP[option.app ?? app].name : undefined
             }
             getOptionKeywords={(option) => [option.id]}
-            placeholder="Select connection..."
+            placeholder="选择连接..."
             getOptionLabel={(option) => option.name}
             getOptionValue={(option) => option.id}
             renderOption={(option) => <AppConnectionOptionContent data={option} />}
@@ -151,7 +151,7 @@ export const PkiSyncConnectionField = ({ onChange: callback }: Props) => {
           />
           {!isPending && !availableConnections.length && !canCreateConnection ? (
             <FieldDescription className="text-warning">
-              You do not have access to any {appNames} Connections. Contact an admin to create one.
+              您无权访问任何 {appNames} 连接。请联系管理员创建。
             </FieldDescription>
           ) : (
             <FieldError errors={[error]} />

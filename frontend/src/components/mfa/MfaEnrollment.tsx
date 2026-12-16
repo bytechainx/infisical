@@ -42,10 +42,10 @@ export const MfaEnrollment = ({ methods, onComplete, onUseRecoveryCode }: Props)
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-5 pt-4 pb-4">
       <div className="text-center">
-        <h2 className="text-xl font-normal text-foreground">Set up two-factor authentication</h2>
+        <h2 className="text-xl font-normal text-foreground">配置双因素认证</h2>
         {methods.length > 1 && !selectedMethod && (
           <p className="mt-2 text-sm text-muted">
-            Set up one of the methods your organization allows to sign in.
+            设置您所在组织允许的登录方式之一。
           </p>
         )}
       </div>
@@ -59,7 +59,7 @@ export const MfaEnrollment = ({ methods, onComplete, onUseRecoveryCode }: Props)
               onClick={() => setSelectedMethod(null)}
               className={`self-center text-sm ${linkClassName}`}
             >
-              Choose a different method
+              选择其他方式
             </button>
           )}
         </>
@@ -85,9 +85,9 @@ export const MfaEnrollment = ({ methods, onComplete, onUseRecoveryCode }: Props)
 
       {onUseRecoveryCode && (
         <p className="text-center text-sm text-muted">
-          Can&apos;t finish setup?{" "}
+          无法完成设置？{" "}
           <button type="button" onClick={onUseRecoveryCode} className={linkClassName}>
-            Use a recovery code
+            使用恢复码
           </button>
         </p>
       )}

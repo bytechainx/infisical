@@ -107,7 +107,7 @@ export const InviteMemberModal = ({ isOpen, onOpenChange }: Props) => {
       {
         onSuccess: () => {
           createNotification({
-            text: `Successfully added ${selectedUsers.length === 1 ? "member" : "members"}`,
+            text: `已成功添加 ${selectedUsers.length === 1 ? "member" : "members"}`,
             type: "success"
           });
           handleClose();
@@ -126,31 +126,31 @@ export const InviteMemberModal = ({ isOpen, onOpenChange }: Props) => {
     >
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Add Member</DialogTitle>
-          <DialogDescription>Add existing organization members.</DialogDescription>
+          <DialogTitle>添加成员</DialogTitle>
+          <DialogDescription>添加现有组织成员。</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-5">
           <Field>
             <FieldLabel htmlFor="pam-invite-members">
-              Users <span className="text-product-pam">*</span>
+              用户 <span className="text-product-pam">*</span>
             </FieldLabel>
             <Combobox
               id="pam-invite-members"
-              placeholder="Select one or more users..."
+              placeholder="选择一个或多个用户..."
               multiple
               options={availableUsers}
               value={selectedUsers}
               onValueChange={setSelectedUsers}
               getOptionValue={(option) => option.value}
               getOptionLabel={(option) => option.label}
-              emptyMessage="All organization members have already been added."
+              emptyMessage="所有组织成员均已添加。"
             />
           </Field>
 
           <Field>
             <FieldLabel>
-              Product role <span className="text-product-pam">*</span>
+              产品角色 <span className="text-product-pam">*</span>
             </FieldLabel>
             <ProductRoleOptionList value={selectedRole} onChange={setSelectedRole} />
           </Field>
@@ -158,7 +158,7 @@ export const InviteMemberModal = ({ isOpen, onOpenChange }: Props) => {
           {requesterEmail && requesterStatus.isProjectUser && (
             <Alert variant="danger">
               <AlertDescription>
-                Requested user is already a member of this product.
+                请求的用户已是此产品的成员。
               </AlertDescription>
             </Alert>
           )}
@@ -166,7 +166,7 @@ export const InviteMemberModal = ({ isOpen, onOpenChange }: Props) => {
             <Alert>
               <AlertDescription>
                 <p>
-                  Assign a role to provide access to requesting user{" "}
+                  分配角色以向请求用户授予访问权限{" "}
                   <b>{requesterStatus.userLabel}</b>.
                 </p>
               </AlertDescription>
@@ -176,7 +176,7 @@ export const InviteMemberModal = ({ isOpen, onOpenChange }: Props) => {
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="pam"
@@ -184,7 +184,7 @@ export const InviteMemberModal = ({ isOpen, onOpenChange }: Props) => {
             isPending={isPending}
             onClick={handleSubmit}
           >
-            Add {selectedUsers.length > 1 ? "Members" : "Member"}
+            添加 {selectedUsers.length > 1 ? "成员" : "成员"}
           </Button>
         </DialogFooter>
       </DialogContent>

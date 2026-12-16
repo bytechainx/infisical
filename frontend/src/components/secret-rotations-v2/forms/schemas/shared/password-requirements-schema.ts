@@ -5,26 +5,26 @@ export type TPasswordRequirements = z.infer<typeof PasswordRequirementsSchema>;
 export const PasswordRequirementsSchema = z
   .object({
     length: z
-      .number({ invalid_type_error: "Password length is required" })
-      .min(1, "Password length must be a positive number")
-      .max(250, "Password length must be less than 250"),
+      .number({ invalid_type_error: "密码长度为必填项" })
+      .min(1, "密码长度必须为正数")
+      .max(250, "密码长度必须小于 250"),
     required: z.object({
       digits: z
-        .number({ invalid_type_error: "Digit count is required" })
-        .min(0, "Digit count must be non-negative"),
+        .number({ invalid_type_error: "必须填写数字位数" })
+        .min(0, "数字位数必须为非负数"),
       lowercase: z
-        .number({ invalid_type_error: "Lowercase count is required" })
-        .min(0, "Lowercase count must be non-negative"),
+        .number({ invalid_type_error: "小写字母数量为必填项" })
+        .min(0, "小写字母数量必须为非负数"),
       uppercase: z
-        .number({ invalid_type_error: "Uppercase count is required" })
-        .min(0, "Uppercase count must be non-negative"),
+        .number({ invalid_type_error: "大写字母数量为必填项" })
+        .min(0, "大写字母数量必须为非负数"),
       symbols: z
-        .number({ invalid_type_error: "Symbol count is required" })
-        .min(0, "Symbol count must be non-negative")
+        .number({ invalid_type_error: "符号数量为必填项" })
+        .min(0, "符号数量不能为负数")
     }),
     allowedSymbols: z
       .string()
-      .regex(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]/, "Invalid symbols")
+      .regex(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]/, "无效符号")
       .optional()
       .transform((value) => value || "-_.~!*")
   })
@@ -33,7 +33,7 @@ export const PasswordRequirementsSchema = z
       return Object.values(data.required).some((count) => count > 0);
     },
     {
-      message: "At least one character type must be required",
+      message: "必须至少要求一种字符类型",
       path: ["required.digits"]
     }
   )
@@ -42,7 +42,7 @@ export const PasswordRequirementsSchema = z
       const total = Object.values(data.required).reduce((sum, count) => sum + count, 0);
       return total <= data.length;
     },
-    { message: "Sum of required characters cannot exceed the total length", path: ["length"] }
+    { message: "所需字符数总和不能超过总长度", path: ["length"] }
   );
 
 export const DEFAULT_PASSWORD_REQUIREMENTS = {

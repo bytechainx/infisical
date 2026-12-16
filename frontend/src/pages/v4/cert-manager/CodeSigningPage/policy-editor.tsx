@@ -31,12 +31,12 @@ const splitKey = (key: string) => {
 const NO_WINDOW_LIMIT = "none";
 
 const WINDOW_OPTIONS = [
-  { value: NO_WINDOW_LIMIT, label: "No limit" },
-  { value: "1h", label: "1 hour" },
-  { value: "8h", label: "8 hours" },
-  { value: "24h", label: "24 hours" },
-  { value: "7d", label: "7 days" },
-  { value: "30d", label: "30 days" }
+  { value: NO_WINDOW_LIMIT, label: "无限制" },
+  { value: "1h", label: "1 小时" },
+  { value: "8h", label: "8 小时" },
+  { value: "24h", label: "24 小时" },
+  { value: "7d", label: "7 天" },
+  { value: "30d", label: "30 天" }
 ];
 
 export const newPolicyStep = (index: number): PolicyStepDraft => ({
@@ -100,11 +100,11 @@ export const PolicyStepsEditor = ({
       <EmptyState
         size="sm"
         icon="shield"
-        title="No approval required"
-        description="Members can sign without anyone else approving. Add an approval step to change this."
+        title="无需审批"
+        description="成员无需他人审批即可进行签名。添加审批步骤以更改此设置。"
         actions={
           <Button variant="outline" icon="plus" onClick={addStep}>
-            Add approval step
+            添加审批步骤
           </Button>
         }
       />
@@ -117,42 +117,42 @@ export const PolicyStepsEditor = ({
           key={step.key}
           variant="framed"
           size="sm"
-          title={`Step ${index + 1}`}
+          title={`步骤 ${index + 1}`}
           action={
             <Button
               variant="ghost"
               size="sm"
               icon="x"
-              aria-label={`Remove step ${index + 1}`}
+              aria-label={`移除步骤 ${index + 1}`}
               onClick={() => onChange(steps.filter((entry) => entry.key !== step.key))}
             />
           }
         >
           <Stack gap={12} className={styles.step}>
-            <Field label="Step name">
+            <Field label="步骤名称">
               <Input
                 value={step.name}
-                placeholder="Engineering lead"
+                placeholder="工程负责人"
                 onChange={(event) => patchStep(step.key, { name: event.target.value })}
               />
             </Field>
             <div className={styles.approvers}>
               <Field
-                label="Approvers"
-                description="Approvers must already be members, and can't be auditors."
+                label="审批人"
+                description="审批人必须已是成员，且不能是审计员。"
                 wide
               >
                 <Combobox
                   multiple
-                  label="Approvers"
-                  placeholder="Select approvers"
+                  label="审批人"
+                  placeholder="选择审批人"
                   emptyText={emptyApproversText}
                   options={options}
                   value={step.approvers}
                   onValueChange={(approvers) => patchStep(step.key, { approvers })}
                 />
               </Field>
-              <Field label="Required">
+              <Field label="必填">
                 <Input
                   type="number"
                   min={1}
@@ -170,7 +170,7 @@ export const PolicyStepsEditor = ({
       ))}
       <div>
         <Button variant="outline" icon="plus" onClick={addStep}>
-          Add step
+          添加步骤
         </Button>
       </div>
     </Stack>
@@ -188,15 +188,15 @@ export const PolicyLimitsFields = ({
 }) => (
   <Grid columns={2} gap={16}>
     <Field
-      label="Signatures per approval"
-      description="How many times one approval can be used to sign. Leave empty for unlimited."
+      label="每次审批的签名数"
+      description="单次审批可用于签名的次数。留空表示不限制。"
       error={showError ? "Set a limit here or pick a signing window." : undefined}
     >
       <Input
         type="number"
         min={1}
         value={limits.maxSignings == null ? "" : String(limits.maxSignings)}
-        placeholder="Unlimited"
+        placeholder="无限"
         invalid={showError}
         onChange={(event) =>
           onChange({
@@ -207,12 +207,12 @@ export const PolicyLimitsFields = ({
       />
     </Field>
     <Field
-      label="Signing window"
-      description="The longest window a request can ask for. It starts when the request is approved."
+      label="签名窗口期"
+      description="请求可申请的最长时段，从请求获批时开始计算。"
       error={showError ? "Pick a window here or set signatures per approval." : undefined}
     >
       <Select
-        aria-label="Signing window"
+        aria-label="签名窗口期"
         invalid={showError}
         value={limits.maxWindowDuration ?? NO_WINDOW_LIMIT}
         options={WINDOW_OPTIONS}

@@ -85,9 +85,9 @@ const credentialNoun = (credentialType?: AgentVaultCredentialType) =>
   credentialType === AgentVaultCredentialType.Basic ? "username and password" : "token";
 
 const SETUP_STATUS = {
-  none: { label: "Not Set Up", variant: "neutral", Icon: CircleDashedIcon },
-  incomplete: { label: "Incomplete", variant: "warning", Icon: CircleAlertIcon },
-  saved: { label: "Saved", variant: "success", Icon: CheckIcon }
+  none: { label: "未设置", variant: "neutral", Icon: CircleDashedIcon },
+  incomplete: { label: "未完成", variant: "warning", Icon: CircleAlertIcon },
+  saved: { label: "已保存", variant: "success", Icon: CheckIcon }
 } as const;
 
 // The API's limits: a username like the admin's, a token or password like theirs.
@@ -268,7 +268,7 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
           }))
           .filter(({ value }) => value.length > 0)
       });
-      createNotification({ text: `Saved your ${noun} for ${service.name}`, type: "success" });
+      createNotification({ text: `已保存您在 ${service.name} 的 ${noun}`, type: "success" });
       onOpenChange(false);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -283,7 +283,7 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
       authorizationId
     });
     createNotification({
-      text: `Connected your ${host} account for ${service.name}`,
+      text: `已为 ${service.name} 连接您的 ${host} 账户`,
       type: "success"
     });
     onOpenChange(false);
@@ -297,8 +297,8 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
       });
       createNotification({
         text: isOAuth
-          ? `Your ${host} account was disconnected from ${service.name}`
-          : `Removed your ${noun} for ${service.name}`,
+          ? `您的 ${host} 账户已与 ${service.name} 断开连接`
+          : `已移除您在 ${service.name} 的 ${noun}`,
         type: "success"
       });
       setIsRemoveOpen(false);
@@ -328,12 +328,12 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
   if (status === "saved")
     detail = (
       <>
-        {lastSetAt && <span>Saved on {format(new Date(lastSetAt), "MMM d, yyyy")}</span>}
+        {lastSetAt && <span>保存于 {format(new Date(lastSetAt), "MMM d, yyyy")}</span>}
         {fields.map((field) => {
           const keys = storedKeysOf(field);
           return keys.length ? (
             <span key={field} className="flex flex-wrap items-center gap-1">
-              Your {fieldLabel(credentialTypeOrDefault, field).toLowerCase()} uses
+              您的 {fieldLabel(credentialTypeOrDefault, field).toLowerCase()} 使用
               <VariableKeyChips keys={keys} />
             </span>
           ) : null;
@@ -363,7 +363,7 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
 
   const removeButton = hasSavedValues ? (
     <Button type="button" variant="danger" onClick={() => setIsRemoveOpen(true)}>
-      Remove
+      移除
     </Button>
   ) : (
     <span />
@@ -421,10 +421,10 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
             {removeButton}
             <div className="flex gap-2">
               <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-                Close
+                关闭
               </Button>
               <Button ref={updateButtonRef} type="button" variant="outline" onClick={startEditing}>
-                Update
+                更新
               </Button>
             </div>
           </DialogFooter>
@@ -457,8 +457,8 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
                               label={label}
                               placeholder={
                                 savedFields.has(field)
-                                  ? "Leave blank to keep your saved value"
-                                  : "Enter a value"
+                                  ? "留空以保留已保存的值"
+                                  : "输入值"
                               }
                               isError={Boolean(fieldState.error)}
                               isUntouched={false}
@@ -482,7 +482,7 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
                       isDisabled={isSubmitting}
                       onClick={isComplete ? stopEditing : () => onOpenChange(false)}
                     >
-                      Cancel
+                      取消
                     </Button>
                     <Button
                       type="submit"
@@ -494,7 +494,7 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
                           savedFields.has(field) && !(formValues[FORM_FIELD_OF[field]] ?? "").trim()
                       )}
                     >
-                      Save
+                      保存
                     </Button>
                   </div>
                 </DialogFooter>
@@ -508,17 +508,17 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
             <AlertDialogHeader>
               <AlertDialogTitle>
                 {isOAuth
-                  ? `Disconnect your ${host} account?`
-                  : `Remove your ${noun} for ${service?.name}?`}
+                  ? `断开与您的 ${host} 账户的连接？`
+                  : `确定要移除您用于 ${service?.name} 的 ${noun} 吗？`}
               </AlertDialogTitle>
               <AlertDialogDescription>
                 {isOAuth
-                  ? `Until you connect again, your sessions can't reach ${service?.name}.`
-                  : `Until you add ${pronoun} again, your sessions can't reach ${service?.name}.${variables?.length ? " Your variables are kept." : ""}`}
+                  ? `在您重新连接之前，您的会话无法访问 ${service?.name}。`
+                  : `在重新添加 ${pronoun} 之前，您的会话无法访问 ${service?.name}。${variables?.length ? " Your variables are kept." : ""}`}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+              <AlertDialogCancel variant="outline">取消</AlertDialogCancel>
               {/* A plain button rather than AlertDialogAction, which closes on click and would drop the
                   pending state before the request settles. */}
               <Button
@@ -527,7 +527,7 @@ export const PersonalValuesDialog = ({ target, onOpenChange }: Props) => {
                 isPending={deleteValues.isPending}
                 onClick={handleRemove}
               >
-                {isOAuth ? "Disconnect Account" : "Remove"}
+                {isOAuth ? "断开账户连接" : "移除"}
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>

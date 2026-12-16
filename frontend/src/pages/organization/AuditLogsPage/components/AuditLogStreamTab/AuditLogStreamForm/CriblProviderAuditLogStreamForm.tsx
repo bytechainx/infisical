@@ -82,12 +82,10 @@ export const CriblProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    To derive your Stream URL: Obtain your Cribl hostname (e.g. cribl.example.com),
-                    Infisical HTTP data source port (e.g. 20000), and HTTP event API path (e.g.
-                    /infisical).
+                    获取流式传输 URL 的方法：获取您的 Cribl 主机名（例如 cribl.example.com）、Infisical HTTP 数据源端口（例如 20000）以及 HTTP 事件 API 路径（例如 /infisical）。
                     <br />
                     <br />
-                    If your Infisical Data Source has TLS enabled, then use the https protocol.
+                    如果您的 Infisical 数据源启用了 TLS，请使用 https 协议。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -107,7 +105,7 @@ export const CriblProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="cribl-token">Cribl Stream Token</FieldLabel>
+              <FieldLabel htmlFor="cribl-token">Cribl Stream 令牌</FieldLabel>
               <SecretInput
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
@@ -145,13 +143,13 @@ export const CriblProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
                 <div className="mb-4">
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="stream-batch-mode" className="text-sm">
-                      Batch delivery
+                      批量投递
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <CircleHelp />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Send events as a newline-delimited JSON (NDJSON) batch.
+                          将事件作为换行分隔的 JSON (NDJSON) 批次发送。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -168,14 +166,11 @@ export const CriblProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
                   {isSingleStream &&
                     (isBatch ? (
                       <p className="mt-2 text-xs text-warning">
-                        Switching from single to batch delivery cannot be undone. Make sure your
-                        Cribl source accepts newline-delimited JSON (NDJSON) batches.
+                        从单条投递切换为批量投递后无法撤销。请确保您的 Cribl 源支持换行分隔的 JSON (NDJSON) 批次。
                       </p>
                     ) : (
                       <p className="mt-2 text-xs text-muted">
-                        This stream uses legacy single-event delivery (one event per request).
-                        Enable batch delivery to send events as a newline-delimited JSON (NDJSON)
-                        batch.
+                        此数据流使用旧版单事件投递模式（每次请求一个事件）。启用批量投递可将事件作为换行分隔的 JSON（NDJSON）批次发送。
                       </p>
                     ))}
                 </div>

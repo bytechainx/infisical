@@ -53,7 +53,7 @@ export const PkiSyncRemoveCertificatesModal = ({ isOpen, onOpenChange, pkiSync }
     });
 
     createNotification({
-      text: `Successfully triggered certificate removal for ${destinationName} Certificate Sync`,
+      text: `已成功触发 ${destinationName} 证书同步的证书移除`,
       type: "success"
     });
 
@@ -67,10 +67,9 @@ export const PkiSyncRemoveCertificatesModal = ({ isOpen, onOpenChange, pkiSync }
           <AlertDialogMedia className="mb-0 sm:row-span-1!">
             <EraserIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Remove synced certificates from {destinationName}?</AlertDialogTitle>
+          <AlertDialogTitle>移除已同步的证书，目标为 {destinationName}?</AlertDialogTitle>
           <AlertDialogDescription className="sm:col-span-2">
-            This deletes the certificates the sync added to {destinationName}. Certificates added
-            there any other way stay.
+            这将删除同步已添加到以下目标的证书： {destinationName}。通过其他方式添加到该处的证书将予以保留。
           </AlertDialogDescription>
           {isOpen && hasPkiSyncRemovalOptions(destination) && (
             <div className="mt-2 w-full text-wrap sm:col-span-2">
@@ -83,13 +82,13 @@ export const PkiSyncRemoveCertificatesModal = ({ isOpen, onOpenChange, pkiSync }
           )}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={handleTriggerRemoveCertificates}
             isPending={triggerRemoveCertificates.isPending}
           >
-            Remove Certificates
+            移除证书
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

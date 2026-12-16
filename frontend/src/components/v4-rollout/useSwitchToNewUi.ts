@@ -20,7 +20,7 @@ export const useSwitchToNewUi = (source: V4SwitchSource) => {
     if (!setV4Preference(true, { source, orgId })) {
       createNotification({
         type: "error",
-        text: "Couldn't switch to the new UI. This browser blocked saving the setting."
+        text: "无法切换到新 UI。当前浏览器阻止了保存此设置。"
       });
       return;
     }
@@ -31,7 +31,7 @@ export const useSwitchToNewUi = (source: V4SwitchSource) => {
     }
     createNotification({
       type: "info",
-      text: "This page isn't in the new UI yet, so you're on the organization overview."
+      text: "此页面尚未迁移至新版 UI，因此当前为您显示组织概览。"
     });
     navigate({ href: orgId ? toV4Href(`/organizations/${orgId}/projects`) : "/v4" });
   };

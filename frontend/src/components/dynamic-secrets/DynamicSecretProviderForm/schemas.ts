@@ -35,7 +35,7 @@ const validateDynamicSecretTtl = (value: string, context: z.RefinementCtx) => {
 
 export const dynamicSecretTtlSchema = z
   .string()
-  .min(1, "TTL is required")
+  .min(1, "TTL 为必填项")
   .superRefine((value, context) => {
     if (!value) return;
     validateDynamicSecretTtl(value, context);

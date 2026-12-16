@@ -17,11 +17,11 @@ export const ConvexAccessKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Name Prefix">{parameters.namePrefix}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="名称前缀">{parameters.namePrefix}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Access Key">{accessKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="访问密钥">{accessKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

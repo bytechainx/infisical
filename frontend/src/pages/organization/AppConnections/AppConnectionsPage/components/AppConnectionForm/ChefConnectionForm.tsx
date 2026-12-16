@@ -65,7 +65,7 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
         >
           {(isAllowed) => (
             <Field className="mb-4">
-              <FieldLabel>Gateway</FieldLabel>
+              <FieldLabel>网关</FieldLabel>
               {isAllowed ? (
                 <GatewayPicker
                   isDisabled={!isAllowed}
@@ -93,8 +93,7 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    Restricted access. You don&apos;t have permission to attach gateways to
-                    resources.
+                    访问受限。你没有权限将网关附加到资源。
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -108,13 +107,13 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="server-url">
-                Chef Server URL (optional)
+                Chef Server URL（可选）
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Will default to Chef Cloud if not specified.
+                    未指定时将默认使用 Chef Cloud。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -135,21 +134,20 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Chef].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Chef].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(ChefConnectionMethod).map((method) => {
@@ -172,7 +170,7 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="org-name">Organization Short Name</FieldLabel>
+              <FieldLabel htmlFor="org-name">组织简称</FieldLabel>
               <Input
                 id="org-name"
                 placeholder="your-org"
@@ -190,7 +188,7 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="user-name">User Name</FieldLabel>
+              <FieldLabel htmlFor="user-name">用户名</FieldLabel>
               <Input
                 id="user-name"
                 placeholder="your-username"
@@ -209,13 +207,13 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="private-key">
-                Private Key
+                私钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Your Chef user&apos;s private key (.pem file)
+                    您的 Chef 用户私钥（.pem 文件）
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -237,15 +235,13 @@ export const ChefConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="data-bag-secret">
-                Data Bag Secret (optional)
+                Data Bag 密钥（可选）
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The contents of your encrypted_data_bag_secret file. Needed for syncs that
-                    encrypt secrets or read an encrypted data bag item. Enter it again whenever you
-                    update these credentials.
+                    您的 encrypted_data_bag_secret 文件内容。用于加密密钥或读取加密数据包项的同步任务。每次更新这些凭据时均需重新输入。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

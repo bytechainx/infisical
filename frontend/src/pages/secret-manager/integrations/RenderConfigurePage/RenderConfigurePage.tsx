@@ -126,17 +126,16 @@ export const RenderConfigurePage = () => {
       onSubmit={handleSubmit(onFormSubmit)}
       className="flex h-full w-full flex-col items-center justify-center gap-6"
     >
-      <PageTitle title="Set Up Render Integration" />
+      <PageTitle title="配置 Render 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Render.png" height={30} width={30} alt="Render logo" />
-            Render Integration
+            <img src="/images/integrations/Render.png" height={30} width={30} alt="Render 徽标" />
+            Render 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/render" />
           </CardTitle>
           <CardDescription>
-            Choose which environment or folder in Infisical you want to sync to Render environment
-            variables.
+            选择要将 Infisical 中的哪个环境或文件夹同步到 Render 环境变量。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -145,7 +144,7 @@ export const RenderConfigurePage = () => {
             name="selectedSourceEnvironment"
             render={({ field: { onChange, ...field }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="RenderConfigurePage-field-1">Project Environment</FieldLabel>
+                <FieldLabel htmlFor="RenderConfigurePage-field-1">项目环境</FieldLabel>
                 <Select
                   defaultValue={field.value}
                   value={field.value}
@@ -187,7 +186,7 @@ export const RenderConfigurePage = () => {
             name="secretPath"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="RenderConfigurePage-field-2">Secrets Path</FieldLabel>
+                <FieldLabel htmlFor="RenderConfigurePage-field-2">密钥路径</FieldLabel>
                 <SecretPathInput
                   id="RenderConfigurePage-field-2"
                   aria-describedby="RenderConfigurePage-field-2-feedback"
@@ -210,7 +209,7 @@ export const RenderConfigurePage = () => {
             render={({ field: { onChange, ...field }, fieldState: { error } }) => {
               return (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="RenderConfigurePage-field-3">Render Service</FieldLabel>
+                  <FieldLabel htmlFor="RenderConfigurePage-field-3">Render 服务</FieldLabel>
                   <Select
                     value={field.value}
                     name={field.name}
@@ -241,7 +240,7 @@ export const RenderConfigurePage = () => {
                         ))
                       ) : (
                         <SelectItem value="none" key="target-app-none">
-                          No services found
+                          未找到服务
                         </SelectItem>
                       )}
                     </SelectContent>
@@ -261,7 +260,7 @@ export const RenderConfigurePage = () => {
             render={({ field: { onChange, value } }) => (
               <Field orientation="horizontal">
                 <FieldLabel htmlFor="redeploy-render">
-                  Auto-redeploy service upon secret change
+                  密钥变更时自动重新部署服务
                 </FieldLabel>
                 <Toggle
                   id="redeploy-render"
@@ -279,22 +278,21 @@ export const RenderConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
       <Alert variant="info" className="w-full max-w-lg">
         <InfoIcon />
-        <AlertTitle>Pro Tip</AlertTitle>
+        <AlertTitle>实用提示</AlertTitle>
         <AlertDescription>
-          After creating an integration, your secrets will start syncing immediately. This might
-          cause an unexpected override of current secrets in Render with secrets from Infisical.
+          创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 Render 中的现有密钥。
         </AlertDescription>
       </Alert>
     </form>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Render Integration" />
+      <PageTitle title="配置 Render 集成" />
       {isIntegrationAuthLoading || isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -306,7 +304,7 @@ export const RenderConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -315,7 +313,7 @@ export const RenderConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

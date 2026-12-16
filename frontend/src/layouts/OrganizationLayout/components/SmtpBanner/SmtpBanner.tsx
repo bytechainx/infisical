@@ -3,7 +3,7 @@ import { OrgAlertBanner } from "../OrgAlertBanner";
 export const SmtpBanner = () => {
   return (
     <OrgAlertBanner
-      text="Attention: SMTP has not been configured for this instance."
+      text="注意：此实例尚未配置 SMTP。"
       link="https://infisical.com/docs/self-hosting/configuration/envars#email-service"
     />
   );

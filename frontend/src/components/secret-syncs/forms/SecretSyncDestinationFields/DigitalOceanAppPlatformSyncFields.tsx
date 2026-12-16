@@ -45,7 +45,7 @@ export const DigitalOceanAppPlatformSyncFields = () => {
               id="secret-sync-digital-ocean-app-platform-app-id-label"
               htmlFor="secret-sync-digital-ocean-app-platform-app-id"
             >
-              Select an app
+              选择应用
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -64,7 +64,7 @@ export const DigitalOceanAppPlatformSyncFields = () => {
                   setValue("destinationConfig.appName", v?.spec.name ?? "");
                 }}
                 options={apps}
-                placeholder="Select an app..."
+                placeholder="选择应用..."
                 getOptionLabel={(option) => option.spec.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

@@ -35,14 +35,13 @@ export const AzureAppConfigurationSyncFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Configuration URL
+              配置 URL
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  Enter your Azure App Configuration URL. This is the base URL for your Azure App
-                  Configuration, e.g. https://resource-name-here.azconfig.io.
+                  输入您的 Azure App Configuration URL。这是您的 Azure App Configuration 基础 URL，例如 https://resource-name-here.azconfig.io。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -64,13 +63,13 @@ export const AzureAppConfigurationSyncFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Label (Optional)
+              标签（可选）
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  Enter the label for the secret in Azure App Configuration.
+                  输入 Azure App Configuration 中密钥的标签。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

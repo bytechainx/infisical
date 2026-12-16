@@ -36,8 +36,8 @@ export const MissingTemplatesCallout = ({ templates, accountTypes }: Props) => {
     createNotification({
       type: failed ? "warning" : "success",
       text: failed
-        ? `Added ${results.length - failed} of ${results.length} default templates`
-        : `Added ${results.length} default template${results.length === 1 ? "" : "s"}`
+        ? `已添加 ${results.length - failed}/${results.length} 个默认模板`
+        : `已添加 ${results.length} 个默认模板${results.length === 1 ? "" : "s"}`
     });
   };
 
@@ -49,12 +49,11 @@ export const MissingTemplatesCallout = ({ templates, accountTypes }: Props) => {
     >
       <InfoIcon />
       <AlertTitle>
-        {missing.length} account type{missing.length === 1 ? "" : "s"} without a template
+        {missing.length} 账户类型{missing.length === 1 ? "" : "s"} 不使用模板
       </AlertTitle>
       <AlertDescription>
         <p>
-          Accounts can&apos;t be created for {missing.map((meta) => meta.name).join(", ")} until a
-          template exists.{" "}
+          无法为以下对象创建账户： {missing.map((meta) => meta.name).join(", ")} 直到存在模板为止。{" "}
           <button
             type="button"
             disabled={createTemplate.isPending}
@@ -63,7 +62,7 @@ export const MissingTemplatesCallout = ({ templates, accountTypes }: Props) => {
           >
             {createTemplate.isPending
               ? "Adding..."
-              : `Add default template${missing.length === 1 ? "" : "s"}`}
+              : `添加默认模板${missing.length === 1 ? "" : "s"}`}
           </button>
         </p>
       </AlertDescription>

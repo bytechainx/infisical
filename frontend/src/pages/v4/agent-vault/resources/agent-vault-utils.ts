@@ -44,12 +44,12 @@ export const nameList = (names: string[]) => {
 export const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 export const MEMBER_KIND: Record<AgentVaultMemberType, { label: string; icon: IconSource }> = {
-  [AgentVaultMemberType.User]: { label: "User", icon: "user" },
+  [AgentVaultMemberType.User]: { label: "用户", icon: "user" },
   [AgentVaultMemberType.MachineIdentity]: {
-    label: "Machine identity",
+    label: "机器身份",
     icon: "machine"
   },
-  [AgentVaultMemberType.Group]: { label: "Group", icon: "users" }
+  [AgentVaultMemberType.Group]: { label: "组", icon: "users" }
 };
 
 export const memberDisplayName = (
@@ -73,21 +73,21 @@ export const NATIVE_SERVICE_META: Record<
 > = {
   [AgentVaultServiceType.Postgres]: {
     label: "PostgreSQL",
-    description: "Run SQL against a PostgreSQL database.",
+    description: "在 PostgreSQL 数据库上运行 SQL。",
     image: "Postgres.png",
     icon: DatabaseIcon,
     aliases: ["database", "db", "sql", "psql"]
   },
   [AgentVaultServiceType.Mysql]: {
     label: "MySQL",
-    description: "Run SQL against a MySQL database.",
+    description: "在 MySQL 数据库上运行 SQL。",
     image: "MySql.png",
     icon: DatabaseIcon,
     aliases: ["database", "db", "sql"]
   },
   [AgentVaultServiceType.Ssh]: {
     label: "SSH",
-    description: "Run commands on a server over SSH.",
+    description: "通过 SSH 在服务器上运行命令。",
     image: "SSH.png",
     icon: SquareTerminalIcon,
     aliases: ["server", "shell", "terminal"]

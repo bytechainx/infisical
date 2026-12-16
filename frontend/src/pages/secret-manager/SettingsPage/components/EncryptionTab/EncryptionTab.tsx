@@ -85,7 +85,7 @@ const BackupConfirmationModal = ({
     } catch (err) {
       console.error(err);
       createNotification({
-        text: "Failed to create KMS backup",
+        text: "创建 KMS 备份失败",
         type: "error"
       });
     }
@@ -97,15 +97,14 @@ const BackupConfirmationModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Create KMS Backup</DialogTitle>
+          <DialogTitle>创建 KMS 备份</DialogTitle>
           <DialogDescription>
-            In case of interruptions with your configured external KMS, you can load a backup to set
-            the project&apos;s KMS back to the default Infisical KMS.
+            如果您配置的外部 KMS 发生中断，您可以加载备份将项目的 KMS 恢复为默认的 Infisical KMS。
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="project"
@@ -113,7 +112,7 @@ const BackupConfirmationModal = ({
             isPending={isGeneratingBackup}
             isDisabled={isGeneratingBackup}
           >
-            Generate
+            生成
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -153,7 +152,7 @@ const LoadBackupModal = ({
 
     await loadKmsBackup(backupContent);
     createNotification({
-      text: "Successfully loaded KMS backup",
+      text: "KMS 备份加载成功",
       type: "success"
     });
 
@@ -163,7 +162,7 @@ const LoadBackupModal = ({
   const parseFile = (file?: File) => {
     if (!file) {
       createNotification({
-        text: "Failed to parse uploaded file.",
+        text: "解析上传的文件失败。",
         type: "error"
       });
       return;
@@ -187,15 +186,14 @@ const LoadBackupModal = ({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Load KMS Backup</DialogTitle>
+          <DialogTitle>加载 KMS 备份</DialogTitle>
           <DialogDescription>
-            By loading a backup, the project&apos;s KMS will be switched to the default Infisical
-            KMS.
+            加载备份后，项目的 KMS 将切换为默认的 Infisical KMS。
           </DialogDescription>
         </DialogHeader>
         <FileDropzone
           accept=".txt"
-          description=".infisical.txt backup file"
+          description=".infisical.txt 备份文件"
           files={backupFiles}
           accentClassName="text-project"
           activeFrameClassName="text-project"
@@ -212,7 +210,7 @@ const LoadBackupModal = ({
         />
         <DialogFooter>
           <Button variant="outline" onClick={() => handleOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="project"
@@ -220,7 +218,7 @@ const LoadBackupModal = ({
             isPending={isPending}
             isDisabled={!backupContent || isPending}
           >
-            Continue
+            继续
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -263,7 +261,7 @@ export const EncryptionTab = () => {
     );
 
     createNotification({
-      text: "Successfully updated project KMS",
+      text: "项目 KMS 更新成功",
       type: "success"
     });
   };
@@ -272,17 +270,17 @@ export const EncryptionTab = () => {
     <>
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Key Management</CardTitle>
+          <CardTitle>密钥管理</CardTitle>
           <CardDescription>
-            Select which Key Management System to use for encrypting your project data
+            选择用于加密项目数据的密钥管理系统
           </CardDescription>
           {kmsKeyId !== INTERNAL_KMS_KEY_ID && (
             <CardAction className="flex gap-2">
               <Button variant="outline" onClick={() => handlePopUpOpen("loadBackup")}>
-                Load Backup
+                加载备份
               </Button>
               <Button variant="outline" onClick={() => handlePopUpOpen("createBackupConfirmation")}>
-                Create Backup
+                创建备份
               </Button>
             </CardAction>
           )}
@@ -296,7 +294,7 @@ export const EncryptionTab = () => {
                   name="kmsKeyId"
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field className="max-w-md">
-                      <FieldLabel htmlFor="kmsKeyId">Key Management System</FieldLabel>
+                      <FieldLabel htmlFor="kmsKeyId">密钥管理系统</FieldLabel>
                       <Select
                         value={value}
                         onValueChange={onChange}
@@ -305,13 +303,13 @@ export const EncryptionTab = () => {
                         <SelectTrigger
                           id="kmsKeyId"
                           className="w-full"
-                          aria-label="Key Management System"
+                          aria-label="密钥管理系统"
                         >
-                          <SelectValue placeholder="Select a KMS" />
+                          <SelectValue placeholder="选择一个 KMS" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value={INTERNAL_KMS_KEY_ID} key="kms-internal">
-                            Default Infisical KMS
+                            默认 Infisical KMS
                           </SelectItem>
                           {externalKmsList?.map((kms) => (
                             <SelectItem value={kms.id} key={`kms-${kms.id}`}>
@@ -338,7 +336,7 @@ export const EncryptionTab = () => {
                   isDisabled={!isAllowed || isSubmitting || !isDirty}
                   isPending={isSubmitting}
                 >
-                  Save
+                  保存
                 </Button>
               )}
             </ProjectPermissionCan>

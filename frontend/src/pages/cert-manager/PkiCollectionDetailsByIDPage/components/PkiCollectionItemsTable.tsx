@@ -56,16 +56,16 @@ export const PkiCollectionItemsTable = ({ collectionId, type, handlePopUpOpen }:
             <EmptyMedia variant="icon">
               <BoxesIcon />
             </EmptyMedia>
-            <EmptyTitle>{`No ${pkiItemTypeToNameMap[type]}s have been added to this collection`}</EmptyTitle>
+            <EmptyTitle>{`尚未向此集合添加任何 ${pkiItemTypeToNameMap[type]}`}</EmptyTitle>
           </EmptyHeader>
         </Empty>
       ) : (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Friendly Name</TableHead>
-              <TableHead>Not Before</TableHead>
-              <TableHead>Not After</TableHead>
+              <TableHead>友好名称</TableHead>
+              <TableHead>有效期自</TableHead>
+              <TableHead>有效期至</TableHead>
               <TableHead className="w-5" />
             </TableRow>
           </TableHeader>
@@ -91,7 +91,7 @@ export const PkiCollectionItemsTable = ({ collectionId, type, handlePopUpOpen }:
                               <TooltipTrigger asChild>
                                 <span className="inline-flex">
                                   <IconButton
-                                    aria-label="Remove"
+                                    aria-label="移除"
                                     variant="ghost"
                                     size="xs"
                                     isDisabled={!isAllowed}
@@ -107,7 +107,7 @@ export const PkiCollectionItemsTable = ({ collectionId, type, handlePopUpOpen }:
                                   </IconButton>
                                 </span>
                               </TooltipTrigger>
-                              <TooltipContent>Remove</TooltipContent>
+                              <TooltipContent>移除</TooltipContent>
                             </Tooltip>
                           )}
                         </ProjectPermissionCan>

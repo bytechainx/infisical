@@ -39,7 +39,7 @@ import { BulkSelectionTable } from "../BulkSelectionTable";
 const formSchema = z.object({
   tags: z
     .array(z.object({ label: z.string(), value: z.string() }))
-    .min(1, "Select at least one tag"),
+    .min(1, "请至少选择一个标签"),
   isReplaceMode: z.boolean().default(false)
 });
 
@@ -167,7 +167,7 @@ const BulkTagDialogContent = ({
       if (envSlugs.length === 0) {
         createNotification({
           type: "info",
-          text: "You don't have access to tag the selected secrets"
+          text: "您无权为所选密钥添加标签"
         });
         return;
       }
@@ -232,23 +232,23 @@ const BulkTagDialogContent = ({
         if (hasDirectUpdate && hasApprovalRequest) {
           createNotification({
             type: "info",
-            text: "Tags updated and an approval request was generated for protected environments"
+            text: "标签已更新，并已为受保护环境生成审批请求"
           });
         } else if (hasApprovalRequest) {
           createNotification({
             type: "info",
-            text: "An approval request has been generated for the tag changes"
+            text: "已为标签更改生成审批请求"
           });
         } else {
           createNotification({
             type: "success",
-            text: "Successfully updated tags on selected secrets"
+            text: "成功更新所选密钥的标签"
           });
         }
       } else if (someSucceeded) {
         createNotification({
           type: "warning",
-          text: `Tag update partially completed. The following environments could not be processed: ${failedEnvs.join(", ")}.`
+          text: `标签更新部分完成。以下环境未能处理：${failedEnvs.join(", ")}。`
         });
       }
     } finally {
@@ -268,12 +268,12 @@ const BulkTagDialogContent = ({
       }}
     >
       <DialogHeader>
-        <DialogTitle>Bulk Tag Secrets</DialogTitle>
+        <DialogTitle>批量标记密钥</DialogTitle>
         <DialogDescription>
-          Apply tags to {selectedSecretCount} selected secret{selectedSecretCount !== 1 ? "s" : ""}{" "}
+          将标签应用于 {selectedSecretCount} 已选密钥{selectedSecretCount !== 1 ? "s" : ""}{" "}
           {visibleEnvs.length === 1
-            ? `in ${visibleEnvs[0].name}.`
-            : "in each environment marked Tag below."}
+            ? `在 ${visibleEnvs[0].name} 中。`
+            : "在下方标记为 Tag 的每个环境中。"}
         </DialogDescription>
       </DialogHeader>
       {selectedResources.length > 0 && (
@@ -282,7 +282,7 @@ const BulkTagDialogContent = ({
 
       <div className="flex shrink-0 flex-col gap-4">
         <Field>
-          <FieldLabel htmlFor="bulk-tag-select">Tags</FieldLabel>
+          <FieldLabel htmlFor="bulk-tag-select">标签</FieldLabel>
           <FieldContent>
             <Controller
               name="tags"
@@ -297,7 +297,7 @@ const BulkTagDialogContent = ({
                       : "No tags match search"
                   }
                   isLoading={isTagsLoading}
-                  placeholder="Select or create tags..."
+                  placeholder="选择或创建标签..."
                   options={tagOptions}
                   value={field.value}
                   onValueChange={field.onChange}
@@ -340,20 +340,20 @@ const BulkTagDialogContent = ({
               )}
             />
             <FieldLabel htmlFor="replace-tags-toggle" className="mb-0 cursor-pointer">
-              Replace existing tags
+              替换现有标签
             </FieldLabel>
           </div>
           <FieldDescription>
             {isReplaceMode
-              ? "All existing tags on selected secrets will be removed and replaced with the tags selected above."
-              : "Selected tags will be added to each secret, keeping any existing tags."}
+              ? "所选密钥上的所有现有标签都将被移除，并替换为上方选中的标签。"
+              : "所选标签将添加到每个密钥中，同时保留任何现有标签。"}
           </FieldDescription>
         </Field>
       </div>
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" size="sm">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -363,7 +363,7 @@ const BulkTagDialogContent = ({
           isPending={isSubmitting}
           isDisabled={!isValid}
         >
-          Apply Tags
+          应用标签
         </Button>
       </DialogFooter>
     </form>

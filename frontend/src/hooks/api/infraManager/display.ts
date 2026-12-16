@@ -52,15 +52,15 @@ export type InfraTone = "success" | "info" | "warning" | "danger" | "neutral";
 
 export const INFRA_RUN_STATUS_DISPLAY: Record<InfraRunStatus, { label: string; tone: InfraTone }> =
   {
-    [InfraRunStatus.Pending]: { label: "Pending", tone: "neutral" },
-    [InfraRunStatus.Planning]: { label: "Planning", tone: "info" },
-    [InfraRunStatus.NeedsConfirmation]: { label: "Needs Confirmation", tone: "warning" },
-    [InfraRunStatus.Applying]: { label: "Applying", tone: "info" },
-    [InfraRunStatus.Applied]: { label: "Applied", tone: "success" },
-    [InfraRunStatus.PlannedAndFinished]: { label: "Planned", tone: "success" },
-    [InfraRunStatus.Errored]: { label: "Errored", tone: "danger" },
-    [InfraRunStatus.Discarded]: { label: "Discarded", tone: "neutral" },
-    [InfraRunStatus.Canceled]: { label: "Canceled", tone: "neutral" }
+    [InfraRunStatus.Pending]: { label: "待处理", tone: "neutral" },
+    [InfraRunStatus.Planning]: { label: "规划中", tone: "info" },
+    [InfraRunStatus.NeedsConfirmation]: { label: "需要确认", tone: "warning" },
+    [InfraRunStatus.Applying]: { label: "正在应用", tone: "info" },
+    [InfraRunStatus.Applied]: { label: "已应用", tone: "success" },
+    [InfraRunStatus.PlannedAndFinished]: { label: "已计划", tone: "success" },
+    [InfraRunStatus.Errored]: { label: "出错", tone: "danger" },
+    [InfraRunStatus.Discarded]: { label: "已放弃", tone: "neutral" },
+    [InfraRunStatus.Canceled]: { label: "已取消", tone: "neutral" }
   };
 
 export const INFRA_RUN_KIND_LABELS: Record<InfraRunKind, string> = {
@@ -86,10 +86,10 @@ export const INFRA_CHANGE_ACTION_DISPLAY: Record<
   InfraChangeAction,
   { label: string; symbol: string; tone: InfraTone }
 > = {
-  [InfraChangeAction.Create]: { label: "Create", symbol: "+", tone: "success" },
-  [InfraChangeAction.Update]: { label: "Update", symbol: "~", tone: "warning" },
-  [InfraChangeAction.Delete]: { label: "Destroy", symbol: "-", tone: "danger" },
-  [InfraChangeAction.Replace]: { label: "Replace", symbol: "-/+", tone: "danger" }
+  [InfraChangeAction.Create]: { label: "创建", symbol: "+", tone: "success" },
+  [InfraChangeAction.Update]: { label: "更新", symbol: "~", tone: "warning" },
+  [InfraChangeAction.Delete]: { label: "销毁", symbol: "-", tone: "danger" },
+  [InfraChangeAction.Replace]: { label: "替换", symbol: "-/+", tone: "danger" }
 };
 
 export const INFRA_VCS_PROVIDER_LABELS: Record<InfraVcsProvider, string> = {
@@ -122,12 +122,12 @@ export const INFRA_TRIGGER_MODE_DISPLAY: Record<
   { label: string; description: string }
 > = {
   [InfraTriggerMode.Always]: {
-    label: "Any change",
-    description: "Every push to the branch starts a run."
+    label: "任何更改",
+    description: "每次推送到该分支都会启动一次运行。"
   },
   [InfraTriggerMode.Paths]: {
-    label: "Changes in watched paths",
-    description: "A push starts a run only when it changes a file matching one of these patterns."
+    label: "受监控路径中的变更",
+    description: "仅当推送更改了匹配这些模式之一的文件时，才会触发运行。"
   }
 };
 
@@ -160,7 +160,7 @@ export const getInfraRunSections = (
 
   const plan: TInfraRunSection = {
     id: "plan",
-    title: "Plan",
+    title: "方案",
     status: "Finished",
     tone: "success",
     isRunning: false,
@@ -186,7 +186,7 @@ export const getInfraRunSections = (
 
   sections.push({
     id: "changes",
-    title: "Changes",
+    title: "更改",
     status: changesStatus,
     tone: status === InfraRunStatus.NeedsConfirmation ? "warning" : "neutral",
     isRunning: false,
@@ -196,7 +196,7 @@ export const getInfraRunSections = (
   if (status === InfraRunStatus.Applying || reachedApply) {
     const apply: TInfraRunSection = {
       id: "apply",
-      title: "Apply",
+      title: "应用",
       status: "Finished",
       tone: "success",
       isRunning: false,
@@ -295,20 +295,20 @@ export const getInfraSetupSteps = ({
   const steps = [
     {
       step: InfraSetupStep.Repository,
-      title: "Connect a repository",
-      description: "Runs plan and apply the configuration in a GitHub repository.",
+      title: "连接仓库",
+      description: "运行任务将对 GitHub 仓库中的配置执行 plan 和 apply。",
       isComplete: Boolean(settings.vcs)
     },
     {
       step: InfraSetupStep.Executor,
-      title: "Choose a gateway",
-      description: "Runs execute on a gateway deployed in your network.",
+      title: "选择网关",
+      description: "运行将在部署于您网络中的网关上执行。",
       isComplete: Boolean(settings.executor)
     },
     {
       step: InfraSetupStep.FirstRun,
-      title: "Start your first run",
-      description: "A run plans your configuration and, once confirmed, applies it.",
+      title: "启动您的首次运行",
+      description: "一次运行会规划您的配置，并在确认后应用该配置。",
       isComplete: runs.length > 0
     }
   ];

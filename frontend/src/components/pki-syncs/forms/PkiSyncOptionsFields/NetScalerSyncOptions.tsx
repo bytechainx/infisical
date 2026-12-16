@@ -2,7 +2,7 @@ import { PreserveItemOnRenewalField } from "./PreserveItemOnRenewalField";
 
 export const NetScalerSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve certificate on renewal"
-    description="Applies to certificate renewals only. When enabled, the renewed certificate updates the existing certkey object, keeping its name and vServer bindings. When disabled, a new certkey object is created and the old certificate remains on NetScaler."
+    label="续订时保留证书"
+    description="仅适用于证书续订。启用后，续订的证书将更新现有的 certkey 对象，保留其名称和 vServer 绑定。禁用后，将创建新的 certkey 对象，旧证书将保留在 NetScaler 上。"
   />
 );

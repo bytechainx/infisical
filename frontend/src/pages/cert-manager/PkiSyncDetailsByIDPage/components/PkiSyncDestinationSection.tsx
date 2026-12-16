@@ -87,10 +87,10 @@ export const PkiSyncDestinationSection = ({ pkiSync }: Props) => {
 
   return (
     <>
-      <DetailGroupHeader>Destination Configuration</DetailGroupHeader>
+      <DetailGroupHeader>目标配置</DetailGroupHeader>
       <Detail>
-        <DetailLabel>{`${destinationDetails.name} Connection`}</DetailLabel>
-        <DetailValue>{pkiSync.appConnectionName || "Default Connection"}</DetailValue>
+        <DetailLabel>{`${destinationDetails.name} 连接`}</DetailLabel>
+        <DetailValue>{pkiSync.appConnectionName || "默认连接"}</DetailValue>
       </Detail>
       {DestinationComponents}
     </>

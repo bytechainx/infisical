@@ -48,7 +48,7 @@ export const DeleteSecretRotationV2Modal = ({
     });
 
     createNotification({
-      text: `Successfully deleted ${rotationType} Rotation`,
+      text: `已成功删除 ${rotationType} 轮换`,
       type: "success"
     });
 
@@ -60,17 +60,16 @@ export const DeleteSecretRotationV2Modal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Are you sure you want to delete ${name}?`}
-      description="This action is irreversible."
+      title={`确定要删除 ${name} 吗？`}
+      description="此操作不可逆。"
       confirmKey={name}
       onConfirm={handleDeleteSecretRotation}
     >
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="revoke-credentials">Revoke Credentials</FieldLabel>
+          <FieldLabel htmlFor="revoke-credentials">撤销凭据</FieldLabel>
           <FieldDescription>
-            Generated credentials will {revokeGeneratedCredentials ? "" : "not"} be revoked on
-            deletion{revokeGeneratedCredentials ? "" : " and remain active"}.
+            已生成的凭据将 {revokeGeneratedCredentials ? "" : "不"} 在删除时被吊销{revokeGeneratedCredentials ? "" : "并保持有效"}.
           </FieldDescription>
         </FieldContent>
         <Toggle
@@ -82,10 +81,9 @@ export const DeleteSecretRotationV2Modal = ({
       </Field>
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldLabel htmlFor="delete-secrets">Delete Secrets</FieldLabel>
+          <FieldLabel htmlFor="delete-secrets">删除密钥</FieldLabel>
           <FieldDescription>
-            Rotation secrets will {deleteSecrets ? "" : "not"} be removed from your project on
-            deletion.
+            轮换密钥将 {deleteSecrets ? "" : "不"} 在删除时从您的项目中移除。
           </FieldDescription>
         </FieldContent>
         <Toggle

@@ -129,7 +129,7 @@ const AzureEntraIdFields = ({
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
               <FieldLabel id="azure-entra-users-label" htmlFor="azure-entra-users">
-                Users
+                用户
               </FieldLabel>
               <Combobox
                 id="azure-entra-users"
@@ -144,8 +144,8 @@ const AzureEntraIdFields = ({
                 getOptionLabel={(user) => `${user.name} (${user.email})`}
                 getOptionValue={(user) => user.id}
                 getOptionKeywords={(user) => [user.id]}
-                placeholder="Select users..."
-                searchPlaceholder="Search users..."
+                placeholder="选择用户..."
+                searchPlaceholder="搜索用户..."
                 searchAriaLabel="Search Azure Entra ID users"
                 isError={Boolean(error)}
                 modal
@@ -153,7 +153,7 @@ const AzureEntraIdFields = ({
               />
               <FieldFeedback
                 id="azure-entra-users-feedback"
-                description="A unique dynamic secret is created for each selected user."
+                description="系统会为每个所选用户创建一个唯一的动态密钥。"
                 error={error?.message}
               />
             </Field>
@@ -175,7 +175,7 @@ export const azureEntraIdDynamicSecretProvider = defineDynamicSecretProvider({
       reasons: AZURE_ENTRA_ID_CREATE_RENDERER_REASONS,
       Component: AzureEntraIdFields
     },
-    commonFields: { name: { label: "Secret Prefix" } },
+    commonFields: { name: { label: "密钥前缀" } },
     submitLabel: "Submit"
   },
   edit: {

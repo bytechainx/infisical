@@ -43,8 +43,8 @@ const GrantForm = ({ onClose }: { onClose: () => void }) => {
   return (
     <DialogContent pending={pending}>
       <DialogHeader>
-        <DialogTitle>Grant server admin</DialogTitle>
-        <DialogDescription>Grant server admin status to a user.</DialogDescription>
+        <DialogTitle>授予服务器管理员权限</DialogTitle>
+        <DialogDescription>向用户授予服务器管理员身份。</DialogDescription>
       </DialogHeader>
       <form
         id="grant-server-admin"
@@ -64,11 +64,11 @@ const GrantForm = ({ onClose }: { onClose: () => void }) => {
           }
         }}
       >
-        <Field label="User" error={error}>
+        <Field label="用户" error={error}>
           <Combobox
-            label="User"
-            placeholder="Search users..."
-            emptyText="No users found"
+            label="用户"
+            placeholder="搜索用户..."
+            emptyText="未找到用户"
             invalid={Boolean(error)}
             loading={search !== debounced || isPending}
             options={users.map((user) => ({ value: user.id, label: userLabel(user) }))}
@@ -86,10 +86,10 @@ const GrantForm = ({ onClose }: { onClose: () => void }) => {
       </form>
       <DialogFooter>
         <Button variant="ghost" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button variant="primary" type="submit" form="grant-server-admin" loading={pending}>
-          Grant
+          授予
         </Button>
       </DialogFooter>
     </DialogContent>

@@ -89,16 +89,16 @@ export const V4RolloutShout = () => {
 
   return (
     <section
-      aria-label="New UI"
+      aria-label="新版 UI"
       className="fixed right-4 bottom-4 left-4 z-40 flex animate-in gap-4 rounded-md border border-org/40 bg-popover p-5 text-foreground shadow-floating duration-300 fade-in-0 slide-in-from-bottom-4 in-data-[theme=light]:shadow-floating-light motion-reduce:animate-none sm:left-auto sm:w-[26rem]"
     >
       <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-org/25 bg-org/10 text-org">
         <ArrowLeftRight className="size-4" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h2 className="font-alliance text-lg leading-tight">Try the New UI</h2>
+        <h2 className="font-alliance text-lg leading-tight">体验新版界面</h2>
         <p className="text-sm text-accent">
-          Applies to this browser. Switch back anytime from the top bar.
+          仅应用于当前浏览器。您可以随时从顶部栏中切换回来。
         </p>
         <Button
           variant="org"
@@ -109,14 +109,14 @@ export const V4RolloutShout = () => {
             switchToNewUi();
           }}
         >
-          Switch to New UI
+          切换至新版界面
         </Button>
       </div>
       <IconButton
         variant="ghost"
         size="xs"
         className="-mt-1 -mr-1"
-        aria-label="Dismiss"
+        aria-label="关闭"
         onClick={dismiss}
       >
         <XIcon />

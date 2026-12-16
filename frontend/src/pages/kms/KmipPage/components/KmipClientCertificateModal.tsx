@@ -47,7 +47,7 @@ const CertificateSection = ({
             <IconButton
               variant="ghost"
               size="sm"
-              aria-label={isRevealed ? `Hide ${title}` : `Reveal ${title}`}
+              aria-label={isRevealed ? `隐藏 ${title}` : `显示 ${title}`}
               onClick={() => setIsRevealed((previous) => !previous)}
             >
               {isRevealed ? <EyeOffIcon /> : <EyeIcon />}
@@ -58,7 +58,7 @@ const CertificateSection = ({
               <IconButton
                 variant="ghost"
                 size="sm"
-                aria-label={`Copy ${title}`}
+                aria-label={`复制 ${title}`}
                 onClick={async () => {
                   if (!(await copyToClipboardOrNotify(value))) return;
                   setCopyLabel("Copied");
@@ -75,7 +75,7 @@ const CertificateSection = ({
                 <IconButton
                   variant="ghost"
                   size="sm"
-                  aria-label={`Download ${title}`}
+                  aria-label={`下载 ${title}`}
                   onClick={() =>
                     FileSaver.saveAs(
                       new Blob([value], { type: "text/plain;charset=utf-8" }),
@@ -86,7 +86,7 @@ const CertificateSection = ({
                   <DownloadIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Download</TooltipContent>
+              <TooltipContent>下载</TooltipContent>
             </Tooltip>
           )}
         </div>
@@ -105,25 +105,25 @@ export const KmipClientCertificateModal = ({ isOpen, onOpenChange, certificate }
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>KMIP Client Certificate</DialogTitle>
+          <DialogTitle>KMIP 客户端证书</DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-5">
-          <CertificateSection title="Serial Number" value={certificate.serialNumber} />
+          <CertificateSection title="序列号" value={certificate.serialNumber} />
           <CertificateSection
-            title="Certificate Body"
+            title="证书正文"
             value={certificate.certificate}
             filename="cert.pem"
           />
           {certificate.certificateChain && (
             <CertificateSection
-              title="Certificate Chain"
+              title="证书链"
               value={certificate.certificateChain}
               filename="chain.pem"
             />
           )}
           {certificate.privateKey && (
             <CertificateSection
-              title="Certificate Private Key"
+              title="证书私钥"
               value={certificate.privateKey}
               filename="private_key.txt"
               isSensitive

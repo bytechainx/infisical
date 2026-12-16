@@ -17,13 +17,13 @@ export const AwsIamUserSecretRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Region">{parameters.region}</ReviewField>
-        <ReviewField label="User Name">{parameters.userName}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="区域">{parameters.region}</ReviewField>
+        <ReviewField label="用户名">{parameters.userName}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Secret Access Key ID">{accessKeyId}</ReviewField>
-        <ReviewField label="Secret Access Key">{secretAccessKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="密钥访问密钥 ID">{accessKeyId}</ReviewField>
+        <ReviewField label="密钥访问密钥">{secretAccessKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

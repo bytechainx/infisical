@@ -60,21 +60,21 @@ const UUID_PLACEHOLDER = "00000000-0000-0000-0000-000000000000";
 
 const tenantIdField: AppConnectionFieldPreset = {
   name: "credentials.tenantId",
-  label: "Tenant ID",
+  label: "租户 ID",
   mono: true,
   placeholder: UUID_PLACEHOLDER
 };
 
 const clientIdField: AppConnectionFieldPreset = {
   name: "credentials.clientId",
-  label: "Client ID",
+  label: "客户端 ID",
   mono: true,
   placeholder: UUID_PLACEHOLDER
 };
 
 const clientSecretField: AppConnectionFieldPreset = {
   name: "credentials.clientSecret",
-  label: "Client secret",
+  label: "客户端密钥",
   kind: "secret"
 };
 
@@ -83,17 +83,17 @@ const azureCertificateFields: readonly AppConnectionFieldPreset[] = [
   clientIdField,
   {
     name: "credentials.certificateBody",
-    label: "Certificate",
+    label: "证书",
     kind: "textarea",
     placeholder: "-----BEGIN CERTIFICATE-----",
-    description: "The PEM-encoded certificate uploaded to your Azure app registration."
+    description: "上传到您的 Azure 应用注册的 PEM 编码证书。"
   },
   {
     name: "credentials.privateKey",
-    label: "Private key",
+    label: "私钥",
     kind: "secret",
-    placeholder: "PEM-encoded private key",
-    description: "Used only to sign the client assertion; it is never sent to Azure."
+    placeholder: "PEM 编码的私钥",
+    description: "仅用于对客户端断言进行签名；绝不会发送至 Azure。"
   }
 ];
 
@@ -116,7 +116,7 @@ const azureOAuthMethod = (
   fields: [
     { ...tenantIdField, name: "tenantId" },
     ...(withOrgName
-      ? [{ name: "orgName", label: "Organization name", mono: true } as AppConnectionFieldPreset]
+      ? [{ name: "orgName", label: "组织名称", mono: true } as AppConnectionFieldPreset]
       : [])
   ],
   redirect: {
@@ -149,7 +149,7 @@ const azureOAuthMethod = (
 const okmsFields: readonly AppConnectionFieldPreset[] = [
   {
     name: "credentials.okmsDomain",
-    label: "REST API endpoint",
+    label: "REST API 端点",
     mono: true,
     placeholder: "https://eu-west-rbx.okms.ovh.net"
   },
@@ -157,7 +157,7 @@ const okmsFields: readonly AppConnectionFieldPreset[] = [
     name: "credentials.okmsId",
     label: "KMS ID",
     mono: true,
-    description: "Find it in the OVHcloud Control Panel."
+    description: "可在 OVHcloud 控制面板中找到。"
   }
 ];
 
@@ -201,22 +201,22 @@ export const s3CompatiblePreset = (allowedStorageHostnames: string[]): AppConnec
         fields: [
           {
             name: "credentials.endpoint",
-            label: "Endpoint",
+            label: "端点",
             mono: true,
             placeholder: "https://s3.us-east-1.amazonaws.com",
-            description: `The S3 API endpoint, without the bucket name. Supports ${supported}.`
+            description: `S3 API 端点（不含存储桶名称）。支持 ${supported}。`
           },
           {
             name: "credentials.region",
-            label: "Region",
+            label: "区域",
             mono: true,
             optional: true,
             placeholder: "us-east-1",
-            description: "Leave blank unless your server expects a region other than us-east-1.",
+            description: "除非您的服务器要求使用 us-east-1 以外的区域，否则请留空。",
             visible: customHost
           },
-          { name: "credentials.accessKeyId", label: "Access key ID", mono: true },
-          { name: "credentials.secretAccessKey", label: "Secret access key", kind: "secret" }
+          { name: "credentials.accessKeyId", label: "访问密钥 ID", mono: true },
+          { name: "credentials.secretAccessKey", label: "密钥访问密钥", kind: "secret" }
         ],
         toPayload: ({ region, ...credentials }) =>
           customHost({ credentials }) ? { ...credentials, region } : credentials
@@ -240,12 +240,12 @@ export const gcpPreset = (orgId?: string): AppConnectionPreset => {
         fields: [
           {
             name: "credentials.serviceAccountEmail",
-            label: "Service account email",
+            label: "服务账户邮箱",
             mono: true,
             placeholder: "name@my-project.iam.gserviceaccount.com",
             description: suffix
-              ? `The service account ID must end with ${suffix}, for example service-account-${suffix}@my-project.iam.gserviceaccount.com.`
-              : "The service account ID must end with the first two segments of your organization ID."
+              ? `服务账户 ID 必须以 ${suffix} 结尾，例如 service-account-${suffix}@my-project.iam.gserviceaccount.com。`
+              : "服务账户 ID 必须以您的组织 ID 的前两段结尾。"
           }
         ]
       },
@@ -253,7 +253,7 @@ export const gcpPreset = (orgId?: string): AppConnectionPreset => {
         value: GcpConnectionMethod.WorkloadIdentityFederation,
         label: methodLabel(GcpConnectionMethod.WorkloadIdentityFederation),
         description:
-          "Infisical shows the values and gcloud commands that set up GCP once it is created.",
+          "创建后，Infisical 会显示用于设置 GCP 的值和 gcloud 命令。",
         // A getter, so each new form suggests its own pool and provider IDs
         get credentials() {
           return {
@@ -266,34 +266,34 @@ export const gcpPreset = (orgId?: string): AppConnectionPreset => {
         fields: [
           {
             name: "credentials.projectNumber",
-            label: "Project number",
+            label: "项目编号",
             mono: true,
             placeholder: "123456789012",
             description:
-              'The number of the GCP project that holds the workload identity pool. Find it with gcloud projects describe <PROJECT_ID> --format="value(projectNumber)".'
+              "包含该工作负载身份池的 GCP 项目编号。可通过 gcloud projects describe <PROJECT_ID> --format=\"value(projectNumber)\" 查找。"
           },
           {
             name: "credentials.poolId",
-            label: "Pool ID",
+            label: "资源池 ID",
             mono: true,
             description:
-              "The workload identity pool that trusts this connection. The setup commands create it if it doesn't exist."
+              "信任此连接的工作负载身份池。如果不存在，设置命令将会创建它。"
           },
           {
             name: "credentials.providerId",
-            label: "Provider ID",
+            label: "提供程序 ID",
             mono: true,
             description:
-              "The pool's OIDC provider. The setup commands create it if it doesn't exist."
+              "该池的 OIDC 提供商。如果不存在，设置命令将会创建它。"
           },
           {
             name: "credentials.serviceAccountEmail",
-            label: "Service account email",
+            label: "服务账户邮箱",
             optional: true,
             mono: true,
             placeholder: "infisical@my-project.iam.gserviceaccount.com",
             description:
-              "The service account Infisical impersonates. Leave it empty to grant GCP roles to the connection's principal directly."
+              "Infisical 所模拟的服务账户。留空则直接向该连接的主体授予 GCP 角色。"
           }
         ],
         toPayload: (credentials) => ({
@@ -349,11 +349,11 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
       {
         value: AzureKeyVaultConnectionMethod.ManagedIdentity,
         label: methodLabel(AzureKeyVaultConnectionMethod.ManagedIdentity),
-        description: "Infisical shows the federated credential to add in Azure once it is created.",
+        description: "创建后，Infisical 将显示需在 Azure 中添加的联合凭据。",
         credentials: { tenantId: "", clientId: "" },
         fields: [
           tenantIdField,
-          { ...clientIdField, description: "The client ID of the user-assigned managed identity." }
+          { ...clientIdField, description: "用户分配的托管身份的客户端 ID。" }
         ]
       }
     ]
@@ -381,11 +381,11 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
       {
         value: AzureAppConfigurationConnectionMethod.ManagedIdentity,
         label: methodLabel(AzureAppConfigurationConnectionMethod.ManagedIdentity),
-        description: "Infisical shows the federated credential to add in Azure once it is created.",
+        description: "创建后，Infisical 将显示需在 Azure 中添加的联合凭据。",
         credentials: { tenantId: "", clientId: "" },
         fields: [
           tenantIdField,
-          { ...clientIdField, description: "The client ID of the user-assigned managed identity." }
+          { ...clientIdField, description: "用户分配的托管身份的客户端 ID。" }
         ]
       }
     ]
@@ -419,11 +419,11 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
       {
         value: AzureClientSecretsConnectionMethod.ManagedIdentity,
         label: methodLabel(AzureClientSecretsConnectionMethod.ManagedIdentity),
-        description: "Infisical shows the federated credential to add in Azure once it is created.",
+        description: "创建后，Infisical 将显示需在 Azure 中添加的联合凭据。",
         credentials: { tenantId: "", clientId: "" },
         fields: [
           tenantIdField,
-          { ...clientIdField, description: "The client ID of the user-assigned managed identity." }
+          { ...clientIdField, description: "用户分配的托管身份的客户端 ID。" }
         ]
       }
     ]
@@ -442,7 +442,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
           {
             ...clientIdField,
             description:
-              "The Entra app registration granted the Intune SCEP challenge validation permission."
+              "已授予 Intune SCEP 质询验证权限的 Entra 应用注册。"
           },
           clientSecretField
         ]
@@ -469,10 +469,10 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         label: methodLabel(AzureDevOpsConnectionMethod.AccessToken),
         credentials: { accessToken: "", orgName: "" },
         fields: [
-          { name: "credentials.accessToken", label: "Personal access token", kind: "secret" },
+          { name: "credentials.accessToken", label: "个人访问令牌", kind: "secret" },
           {
             name: "credentials.orgName",
-            label: "Organization name",
+            label: "组织名称",
             mono: true,
             placeholder: "myorganization"
           }
@@ -486,7 +486,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
           tenantIdField,
           {
             name: "credentials.orgName",
-            label: "Organization name",
+            label: "组织名称",
             mono: true,
             placeholder: "myorganization"
           },
@@ -498,14 +498,14 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
       {
         value: AzureDevOpsConnectionMethod.ManagedIdentity,
         label: methodLabel(AzureDevOpsConnectionMethod.ManagedIdentity),
-        description: "Infisical shows the federated credential to add in Azure once it is created.",
+        description: "创建后，Infisical 将显示需在 Azure 中添加的联合凭据。",
         credentials: { tenantId: "", clientId: "", orgName: "" },
         fields: [
           tenantIdField,
-          { ...clientIdField, description: "The client ID of the user-assigned managed identity." },
+          { ...clientIdField, description: "用户分配的托管身份的客户端 ID。" },
           {
             name: "credentials.orgName",
-            label: "Organization name",
+            label: "组织名称",
             mono: true,
             placeholder: "myorganization"
           }
@@ -537,14 +537,14 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
           },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
-            placeholder: "DOMAIN\\username or user@domain.com"
+            placeholder: "DOMAIN\\username 或 user@domain.com"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           {
             name: "credentials.sslCertificate",
-            label: "SSL certificate",
+            label: "SSL 证书",
             kind: "textarea",
             optional: true,
             placeholder: "-----BEGIN CERTIFICATE-----",
@@ -552,9 +552,9 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
           },
           {
             name: "credentials.sslRejectUnauthorized",
-            label: "Reject unauthorized certificates",
+            label: "拒绝未授权证书",
             kind: "switch",
-            description: "Turn off only in test environments with self-signed certificates.",
+            description: "仅在使用自签名证书的测试环境中关闭。",
             visible: (values) => String(values.credentials?.adcsUrl ?? "").startsWith("https://")
           }
         ]
@@ -574,18 +574,18 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         fields: [
           {
             name: "credentials.host",
-            label: "CA host",
+            label: "CA 主机",
             mono: true,
             placeholder: "ca01.corp.example.com",
-            description: "The FQDN, hostname or IP the gateway uses to reach the CA server."
+            description: "网关用于访问 CA 服务器的 FQDN、主机名或 IP。"
           },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
-            placeholder: "DOMAIN\\username or user@domain.com"
+            placeholder: "DOMAIN\\username 或 user@domain.com"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" }
+          { name: "credentials.password", label: "密码", kind: "secret" }
         ]
       },
       {
@@ -595,36 +595,36 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         fields: [
           {
             name: "credentials.host",
-            label: "CA host",
+            label: "CA 主机",
             mono: true,
             placeholder: "ca01.corp.example.com",
             description:
-              "The CA server's FQDN, such as ca01.corp.example.com. For an IP address or alias, also set SPN."
+              "CA 服务器的 FQDN，例如 ca01.corp.example.com。如果使用 IP 地址或别名，还需设置 SPN。"
           },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
             placeholder: "svc-pki",
-            description: "The account's pre-Windows 2000 logon name, such as svc-pki."
+            description: "账户的 Windows 2000 以前版本登录名，例如 svc-pki。"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           {
             name: "credentials.realm",
-            label: "Realm",
+            label: "域",
             mono: true,
             placeholder: "CORP.EXAMPLE.COM",
             description:
-              "Your Active Directory domain's DNS name, such as CORP.EXAMPLE.COM. Not the short name like CORP."
+              "您的 Active Directory 域的 DNS 名称，例如 CORP.EXAMPLE.COM，而非 CORP 这样的短名称。"
           },
           {
             name: "credentials.kdcAddress",
-            label: "KDC address",
+            label: "KDC 地址",
             mono: true,
             optional: true,
             placeholder: "dc01.corp.example.com",
             description:
-              "A domain controller to sign in through. Leave blank to find one through DNS."
+              "用于登录的域控制器。留空则通过 DNS 自动查找。"
           },
           {
             name: "credentials.spn",
@@ -632,7 +632,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
             mono: true,
             optional: true,
             placeholder: "host/ca01.corp.example.com",
-            description: "Leave blank to use host/ followed by the CA host."
+            description: "留空以使用 host/ 后跟 CA 主机名。"
           }
         ]
       }
@@ -657,7 +657,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
           clientSecretField,
           {
             name: "credentials.subscriptionId",
-            label: "Subscription ID",
+            label: "订阅 ID",
             mono: true,
             placeholder: UUID_PLACEHOLDER
           },
@@ -667,14 +667,14 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
       {
         value: AzureDNSConnectionMethod.ManagedIdentity,
         label: methodLabel(AzureDNSConnectionMethod.ManagedIdentity),
-        description: "Infisical shows the federated credential to add in Azure once it is created.",
+        description: "创建后，Infisical 将显示需在 Azure 中添加的联合凭据。",
         credentials: { tenantId: "", clientId: "", subscriptionId: "" },
         fields: [
           tenantIdField,
-          { ...clientIdField, description: "The client ID of the user-assigned managed identity." },
+          { ...clientIdField, description: "用户分配的托管身份的客户端 ID。" },
           {
             name: "credentials.subscriptionId",
-            label: "Subscription ID",
+            label: "订阅 ID",
             mono: true,
             placeholder: UUID_PLACEHOLDER
           }
@@ -700,11 +700,11 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
       {
         value: AzureEntraIdConnectionMethod.ManagedIdentity,
         label: methodLabel(AzureEntraIdConnectionMethod.ManagedIdentity),
-        description: "Infisical shows the federated credential to add in Azure once it is created.",
+        description: "创建后，Infisical 将显示需在 Azure 中添加的联合凭据。",
         credentials: { tenantId: "", clientId: "" },
         fields: [
           tenantIdField,
-          { ...clientIdField, description: "The client ID of the user-assigned managed identity." }
+          { ...clientIdField, description: "用户分配的托管身份的客户端 ID。" }
         ]
       }
     ]
@@ -718,7 +718,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         value: HerokuConnectionMethod.AuthToken,
         label: methodLabel(HerokuConnectionMethod.AuthToken),
         credentials: { authToken: "" },
-        fields: [{ name: "credentials.authToken", label: "Auth token", kind: "secret" }]
+        fields: [{ name: "credentials.authToken", label: "认证令牌", kind: "secret" }]
       },
       {
         value: HerokuConnectionMethod.OAuth,
@@ -789,32 +789,32 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         fields: [
           {
             name: "credentials.userOcid",
-            label: "User OCID",
+            label: "用户 OCID",
             mono: true,
             placeholder: "ocid1.user.oc1..aaaa",
             description:
-              "Find it in the OCI console under Identity > Domains > your domain > Users."
+              "可在 OCI 控制台的 Identity > Domains > 您的域 > Users 下找到。"
           },
           {
             name: "credentials.tenancyOcid",
-            label: "Tenancy OCID",
+            label: "租户 OCID",
             mono: true,
             placeholder: "ocid1.tenancy.oc1..aaaa",
-            description: "Find it in the OCI console under Administration > Tenancy details."
+            description: "可在 OCI 控制台的 Administration > Tenancy details 下找到。"
           },
-          { name: "credentials.region", label: "Region", mono: true, placeholder: "us-ashburn-1" },
+          { name: "credentials.region", label: "区域", mono: true, placeholder: "us-ashburn-1" },
           {
             name: "credentials.fingerprint",
-            label: "Fingerprint",
+            label: "指纹",
             mono: true,
             placeholder: "00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00",
-            description: "The fingerprint of the public key on your OCI API key."
+            description: "您的 OCI API 密钥上的公钥指纹。"
           },
           {
             name: "credentials.privateKey",
-            label: "Private key",
+            label: "私钥",
             kind: "secret",
-            placeholder: "PEM-encoded private key"
+            placeholder: "PEM 编码的私钥"
           }
         ]
       }
@@ -830,7 +830,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         value: DigitalOceanConnectionMethod.ApiToken,
         label: methodLabel(DigitalOceanConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -846,11 +846,11 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         fields: [
           {
             name: "credentials.accountId",
-            label: "Account ID",
+            label: "账户 ID",
             mono: true,
             placeholder: "802fcff12d4340f8e22feb5dd1d6ecac"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -867,13 +867,13 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         fields: [
           {
             name: "credentials.privateKey",
-            label: "Private key",
+            label: "私钥",
             kind: "secret",
-            placeholder: "PEM-encoded private key"
+            placeholder: "PEM 编码的私钥"
           },
           {
             name: "credentials.certificate",
-            label: "Certificate",
+            label: "证书",
             kind: "textarea",
             placeholder: "-----BEGIN CERTIFICATE-----"
           },
@@ -884,7 +884,7 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         value: OVHConnectionMethod.Token,
         label: methodLabel(OVHConnectionMethod.Token),
         credentials: { token: "", okmsDomain: "", okmsId: "" },
-        fields: [{ name: "credentials.token", label: "Token", kind: "secret" }, ...okmsFields]
+        fields: [{ name: "credentials.token", label: "令牌", kind: "secret" }, ...okmsFields]
       }
     ]
   },
@@ -900,18 +900,18 @@ export const CLOUD_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> 
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "my-org.my.salesforce.com",
-            description: "Your Salesforce My Domain URL."
+            description: "您的 Salesforce My Domain URL。"
           },
           {
             name: "credentials.consumerKey",
-            label: "Consumer key",
+            label: "消费者密钥",
             mono: true,
             placeholder: "3MVG9..."
           },
-          { name: "credentials.consumerSecret", label: "Consumer secret", kind: "secret" }
+          { name: "credentials.consumerSecret", label: "消费者密钥", kind: "secret" }
         ]
       }
     ]

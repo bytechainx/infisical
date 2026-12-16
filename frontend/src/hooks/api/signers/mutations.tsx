@@ -61,7 +61,7 @@ export const useCreateSigner = () => {
     },
     onSuccess: (_, { projectId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.list(projectId) });
-      createNotification({ text: "Signer created successfully", type: "success" });
+      createNotification({ text: "签名者创建成功", type: "success" });
     }
   });
 };
@@ -80,7 +80,7 @@ export const useUpdateSigner = () => {
     onSuccess: (signer) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.list(signer.projectId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signer.id) });
-      createNotification({ text: "Signer updated successfully", type: "success" });
+      createNotification({ text: "签名者更新成功", type: "success" });
     }
   });
 };
@@ -95,7 +95,7 @@ export const useDeleteSigner = () => {
     },
     onSuccess: (_, { projectId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.list(projectId) });
-      createNotification({ text: "Signer deleted successfully", type: "success" });
+      createNotification({ text: "签名者删除成功", type: "success" });
     }
   });
 };
@@ -114,7 +114,7 @@ export const useEnableSigner = () => {
     onSuccess: (signer) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signer.id) });
       queryClient.invalidateQueries({ queryKey: signerKeys.list(signer.projectId) });
-      createNotification({ text: "Signer enabled", type: "success" });
+      createNotification({ text: "签名者已启用", type: "success" });
     }
   });
 };
@@ -133,7 +133,7 @@ export const useDisableSigner = () => {
     onSuccess: (signer) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signer.id) });
       queryClient.invalidateQueries({ queryKey: signerKeys.list(signer.projectId) });
-      createNotification({ text: "Signer disabled", type: "success" });
+      createNotification({ text: "签名者已禁用", type: "success" });
     }
   });
 };
@@ -153,7 +153,7 @@ export const useReissueSignerCertificate = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signer.id) });
       queryClient.invalidateQueries({ queryKey: signerKeys.list(signer.projectId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.certificate(signer.id) });
-      createNotification({ text: "Certificate re-issue scheduled", type: "success" });
+      createNotification({ text: "已安排重新签发证书", type: "success" });
     }
   });
 };
@@ -181,7 +181,7 @@ export const useRenewSignerCertificate = () => {
         text:
           signer.certificateId === previousSigner?.certificateId
             ? renewalRequestedText
-            : "Certificate renewed",
+            : "证书已续期",
         type: "success"
       });
     },
@@ -210,7 +210,7 @@ export const useRevokeSignerCertificate = () => {
       invalidateInventoryCertificates(queryClient, signer.certificateId);
       if (signer.crlWarning) {
         createNotification({
-          title: "Certificate revoked, CRL not regenerated",
+          title: "证书已吊销，但未重新生成 CRL",
           text: signer.crlWarning,
           type: "warning"
         });
@@ -219,13 +219,13 @@ export const useRevokeSignerCertificate = () => {
       const pendingRevocationRequestId = getPendingRevocationRequestId(signer);
       if (pendingRevocationRequestId) {
         createNotification({
-          title: "Revocation waiting for approval",
-          text: `DigiCert request #${pendingRevocationRequestId} needs an administrator to approve it in CertCentral. The signer can't sign while it waits.`,
+          title: "吊销等待审批",
+          text: `DigiCert 请求 #${pendingRevocationRequestId} 需要管理员在 CertCentral 中审批。等待期间签名者无法进行签名。`,
           type: "info"
         });
         return;
       }
-      createNotification({ text: "Certificate revoked", type: "success" });
+      createNotification({ text: "证书已吊销", type: "success" });
     },
     onSettled: (_, __, { signerId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signerId) });
@@ -261,7 +261,7 @@ export const useImportSignerCertificate = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signer.id) });
       queryClient.invalidateQueries({ queryKey: signerKeys.list(signer.projectId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.certificate(signer.id) });
-      createNotification({ text: "Signer switched to the order's certificate", type: "success" });
+      createNotification({ text: "签名者已切换至该订单的证书", type: "success" });
     }
   });
 };
@@ -312,7 +312,7 @@ export const useAddSignerUserMembers = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "user") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Members added", type: "success" });
+      createNotification({ text: "已添加成员", type: "success" });
     }
   });
 };
@@ -332,7 +332,7 @@ export const useUpdateSignerUserRole = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "user") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Role updated", type: "success" });
+      createNotification({ text: "角色已更新", type: "success" });
     }
   });
 };
@@ -351,7 +351,7 @@ export const useRemoveSignerUserMember = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "user") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Member removed", type: "success" });
+      createNotification({ text: "已移除成员", type: "success" });
     }
   });
 };
@@ -390,7 +390,7 @@ export const useUpdateSignerIdentityRole = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "identity") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Role updated", type: "success" });
+      createNotification({ text: "角色已更新", type: "success" });
     }
   });
 };
@@ -409,7 +409,7 @@ export const useRemoveSignerIdentityMember = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "identity") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Member removed", type: "success" });
+      createNotification({ text: "已移除成员", type: "success" });
     }
   });
 };
@@ -448,7 +448,7 @@ export const useUpdateSignerGroupRole = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "group") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Role updated", type: "success" });
+      createNotification({ text: "角色已更新", type: "success" });
     }
   });
 };
@@ -467,7 +467,7 @@ export const useRemoveSignerGroupMember = () => {
       queryClient.invalidateQueries({ queryKey: signerKeys.members(signerId, "group") });
       queryClient.invalidateQueries({ queryKey: signerKeys.effectiveMembersAll(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
-      createNotification({ text: "Member removed", type: "success" });
+      createNotification({ text: "已移除成员", type: "success" });
     }
   });
 };
@@ -486,7 +486,7 @@ export const useUpdateSignerPolicy = () => {
     onSuccess: (_, { signerId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.policy(signerId) });
       queryClient.invalidateQueries({ queryKey: signerKeys.byId(signerId) });
-      createNotification({ text: "Approval policy updated", type: "success" });
+      createNotification({ text: "审批策略已更新", type: "success" });
     }
   });
 };
@@ -505,7 +505,7 @@ export const useRequestToSign = () => {
     onSuccess: (_, { signerId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.requests(signerId) });
       queryClient.invalidateQueries({ queryKey: approvalRequestQuery.allKey() });
-      createNotification({ text: "Signing request submitted", type: "success" });
+      createNotification({ text: "签名请求已提交", type: "success" });
     }
   });
 };
@@ -524,7 +524,7 @@ export const usePreApproveSigning = () => {
     onSuccess: (_, { signerId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.requests(signerId) });
       queryClient.invalidateQueries({ queryKey: approvalRequestQuery.allKey() });
-      createNotification({ text: "Signing pre-approved", type: "success" });
+      createNotification({ text: "签名已预批准", type: "success" });
     }
   });
 };
@@ -542,7 +542,7 @@ export const useRevokeSignerRequest = () => {
     onSuccess: (_, { signerId }) => {
       queryClient.invalidateQueries({ queryKey: signerKeys.requests(signerId) });
       queryClient.invalidateQueries({ queryKey: approvalRequestQuery.allKey() });
-      createNotification({ text: "Request revoked", type: "success" });
+      createNotification({ text: "请求已撤销", type: "success" });
     }
   });
 };

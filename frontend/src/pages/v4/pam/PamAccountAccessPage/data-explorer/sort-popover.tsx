@@ -16,8 +16,8 @@ import type { ColumnInfo } from "./protocol";
 import type { SortCondition } from "./sql";
 
 const DIRECTIONS = [
-  { value: "ASC", label: "Ascending" },
-  { value: "DESC", label: "Descending" }
+  { value: "ASC", label: "升序" },
+  { value: "DESC", label: "降序" }
 ];
 
 type DraftSort = SortCondition & { id: string };
@@ -62,16 +62,16 @@ export const SortPopover = ({
     >
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" icon={ArrowUpDownIcon}>
-          {sorts.length > 0 ? `${sorts.length} ${sorts.length === 1 ? "sort" : "sorts"}` : "Sort"}
+          {sorts.length > 0 ? `${sorts.length} ${sorts.length === 1 ? "sort" : "sorts"}` : "排序"}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" style={{ width: 440 }}>
         <PopoverHeader>
-          <PopoverTitle>Sort</PopoverTitle>
+          <PopoverTitle>排序</PopoverTitle>
         </PopoverHeader>
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--cipher-space-8)" }}>
           {draft.length === 0 ? (
-            <Text muted>Sorted by primary key</Text>
+            <Text muted>按主键排序</Text>
           ) : (
             draft.map((sort, index) => (
               <div
@@ -80,7 +80,7 @@ export const SortPopover = ({
               >
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <Combobox
-                    label={`Sort ${index + 1} column`}
+                    label={`按 ${index + 1} 列排序`}
                     value={sort.column}
                     onChange={(column) => update(index, { column })}
                     options={columns
@@ -93,7 +93,7 @@ export const SortPopover = ({
                 </div>
                 <div style={{ width: 150, flexShrink: 0 }}>
                   <Select
-                    aria-label={`Sort ${index + 1} direction`}
+                    aria-label={`${index + 1} 排序方向`}
                     size="sm"
                     value={sort.direction}
                     onChange={(direction) =>
@@ -107,7 +107,7 @@ export const SortPopover = ({
                   size="icon-sm"
                   iconOnly
                   icon="x"
-                  aria-label={`Remove sort on ${sort.column}`}
+                  aria-label={`移除 ${sort.column} 上的排序`}
                   onClick={() =>
                     setDraft((previous) => previous.filter((_, position) => position !== index))
                   }
@@ -134,16 +134,16 @@ export const SortPopover = ({
                 ])
               }
             >
-              Add sort
+              添加排序
             </Button>
             <div style={{ display: "flex", gap: "var(--cipher-space-8)" }}>
               {sorts.length > 0 && (
                 <Button variant="ghost" size="sm" onClick={() => apply([])}>
-                  Clear all
+                  全部清除
                 </Button>
               )}
               <Button size="sm" loading={isApplying} onClick={() => apply(draft)}>
-                Apply
+                应用
               </Button>
             </div>
           </div>

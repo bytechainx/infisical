@@ -52,14 +52,14 @@ const CsrContent = ({ caId, caName }: Pick<Props, "caId" | "caName">) => {
         {error && (
           <Alert variant="danger">
             <CircleXIcon />
-            <AlertTitle>Couldn&apos;t generate a CSR</AlertTitle>
+            <AlertTitle>无法生成 CSR</AlertTitle>
             <AlertDescription>{getServerErrorMessage(error, "Try again.")}</AlertDescription>
           </Alert>
         )}
         {csr && (
           <DetailGroup>
             <Detail>
-              <DetailLabel>Subject</DetailLabel>
+              <DetailLabel>主题</DetailLabel>
               <DetailValue className="font-mono text-xs break-all">{csrSubject}</DetailValue>
             </Detail>
             <Detail>
@@ -77,7 +77,7 @@ const CsrContent = ({ caId, caName }: Pick<Props, "caId" | "caName">) => {
           onClick={() => downloadTxtFile(`${caName}.csr`, csr!)}
         >
           <DownloadIcon />
-          Download
+          下载
         </Button>
       </DialogFooter>
     </>
@@ -88,8 +88,8 @@ export const CaCrossSignedCertCsrDialog = ({ caId, caName, isOpen, onOpenChange 
   <Dialog open={isOpen} onOpenChange={onOpenChange}>
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Generate CSR</DialogTitle>
-        <DialogDescription>Have your old CA sign this CSR as a CA certificate.</DialogDescription>
+        <DialogTitle>生成 CSR</DialogTitle>
+        <DialogDescription>让您的旧 CA 将此 CSR 签名为 CA 证书。</DialogDescription>
       </DialogHeader>
       <CsrContent caId={caId} caName={caName} />
     </DialogContent>

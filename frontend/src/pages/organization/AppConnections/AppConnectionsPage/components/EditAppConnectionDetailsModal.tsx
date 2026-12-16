@@ -59,7 +59,7 @@ const Content = ({ appConnection, onComplete }: ContentProps) => {
       ...formData
     });
     createNotification({
-      text: `Successfully updated ${appName} Connection`,
+      text: `已成功更新 ${appName} 连接`,
       type: "success"
     });
     onComplete();
@@ -72,7 +72,7 @@ const Content = ({ appConnection, onComplete }: ContentProps) => {
         <DialogFooter className="mt-8">
           <DialogClose asChild>
             <Button type="button" variant="outline">
-              Cancel
+              取消
             </Button>
           </DialogClose>
           <Button
@@ -81,7 +81,7 @@ const Content = ({ appConnection, onComplete }: ContentProps) => {
             isPending={isSubmitting}
             isDisabled={isSubmitting || !isDirty}
           >
-            Update Details
+            更新详情
           </Button>
         </DialogFooter>
       </form>
@@ -96,9 +96,9 @@ export const EditAppConnectionDetailsModal = ({ isOpen, onOpenChange, appConnect
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Connection Name</DialogTitle>
+          <DialogTitle>编辑连接名称</DialogTitle>
           <DialogDescription>
-            Update the name for this {APP_CONNECTION_MAP[appConnection.app].name} Connection.
+            更新此项的名称： {APP_CONNECTION_MAP[appConnection.app].name} 连接。
           </DialogDescription>
         </DialogHeader>
         <Content appConnection={appConnection} onComplete={() => onOpenChange(false)} />

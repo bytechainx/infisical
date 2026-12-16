@@ -75,13 +75,13 @@ export const createNotification = (
           bodyText
         ),
       action: copy && {
-        label: `Copy ${copy.name}`,
+        label: `复制 ${copy.name}`,
         onClick: (event) => {
           event.preventDefault();
           copyToClipboard(copy.value)
-            .then(() => toast.success(`Copied ${copy.name}`, { toasterId: CIPHER_TOASTER_ID }))
+            .then(() => toast.success(`已复制 ${copy.name}`, { toasterId: CIPHER_TOASTER_ID }))
             .catch(() =>
-              toast.error(`Couldn't copy ${copy.name}`, {
+              toast.error(`无法复制 ${copy.name}`, {
                 toasterId: CIPHER_TOASTER_ID,
                 duration: Infinity
               })

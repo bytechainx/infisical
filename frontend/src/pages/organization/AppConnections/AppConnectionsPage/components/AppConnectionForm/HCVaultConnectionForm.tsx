@@ -71,28 +71,26 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.HCVault].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.HCVault].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(HCVaultConnectionMethod).map((method) => {
                     return (
                       <SelectItem value={method} key={method}>
                         {getAppConnectionMethodDetails(method).name}{" "}
-                        {method === HCVaultConnectionMethod.AppRole ? " (Recommended)" : ""}
+                        {method === HCVaultConnectionMethod.AppRole ? "（推荐）" : ""}
                       </SelectItem>
                     );
                   })}
@@ -109,7 +107,7 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
           >
             {(isAllowed) => (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 {isAllowed ? (
                   <GatewayPicker
                     isDisabled={!isAllowed}
@@ -137,8 +135,7 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -153,13 +150,13 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-instance-url">
-                Instance URL
+                实例地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The URL at which your Hashicorp Vault instance is hosted.
+                    托管您的 Hashicorp Vault 实例的 URL。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -180,20 +177,20 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-namespace">
-                Namespace <span className="text-muted">(optional)</span>
+                命名空间 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    On self-hosted and enterprise clusters there may not be namespaces.
+                    在自托管和企业集群中可能没有命名空间。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Input
                 id="credentials-namespace"
                 {...field}
-                placeholder="admin"
+                placeholder="管理员"
                 isError={Boolean(error?.message)}
               />
               <FieldError errors={[error]} />
@@ -207,7 +204,7 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
             shouldUnregister
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="app-connection-hcvault-access-token">Access Token</FieldLabel>
+                <FieldLabel htmlFor="app-connection-hcvault-access-token">访问令牌</FieldLabel>
                 <SecretInput
                   aria-describedby={error ? "app-connection-hcvault-access-token-error" : undefined}
                   id="app-connection-hcvault-access-token"
@@ -226,7 +223,7 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="credentials-role-id">Role ID</FieldLabel>
+                  <FieldLabel htmlFor="credentials-role-id">角色 ID</FieldLabel>
                   <Input
                     id="credentials-role-id"
                     {...field}
@@ -243,7 +240,7 @@ export const HCVaultConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="app-connection-hcvault-secret-id">Secret ID</FieldLabel>
+                  <FieldLabel htmlFor="app-connection-hcvault-secret-id">密钥 ID</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "app-connection-hcvault-secret-id-error" : undefined}
                     id="app-connection-hcvault-secret-id"

@@ -42,7 +42,7 @@ export const GroupMembershipIdentityRow = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label={`Actions for machine identity ${name}`}
+                aria-label={`机器身份 ${name} 的操作`}
               >
                 <EllipsisIcon />
               </IconButton>
@@ -58,7 +58,7 @@ export const GroupMembershipIdentityRow = ({
                       onClick={() => onAssumePrivileges(id)}
                       isDisabled={!isAllowed}
                     >
-                      Assume Privileges
+                      临时提权
                     </DropdownMenuItem>
                   );
                 }}

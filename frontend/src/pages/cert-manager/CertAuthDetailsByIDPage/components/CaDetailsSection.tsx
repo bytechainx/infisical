@@ -237,7 +237,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
       await updateCa({ id: caId, type: CaType.INTERNAL, hasDeleteProtection });
     }
     createNotification({
-      text: "Certificate authority settings updated",
+      text: "证书颁发机构设置已更新",
       type: "success"
     });
     handlePopUpToggle("editSettings", false);
@@ -258,8 +258,8 @@ export const CaDetailsSection = ({ caId }: Props) => {
     <>
       <Card className="w-full">
         <CardHeader className="border-b">
-          <CardTitle>Details</CardTitle>
-          <CardDescription>Certificate authority details</CardDescription>
+          <CardTitle>详情</CardTitle>
+          <CardDescription>证书颁发机构详情</CardDescription>
           <CardAction>
             <ProjectPermissionCan
               I={ProjectPermissionCertificateAuthorityActions.Edit}
@@ -267,7 +267,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
             >
               {(isAllowed) => (
                 <IconButton
-                  aria-label="Edit certificate authority settings"
+                  aria-label="编辑证书颁发机构设置"
                   variant="outline"
                   size="xs"
                   isDisabled={!isAllowed}
@@ -282,7 +282,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
         <CardContent>
           <DetailGroup>
             <Detail>
-              <DetailLabel>CA Type</DetailLabel>
+              <DetailLabel>CA 类型</DetailLabel>
               <DetailValue>{caTypeToNameMap[ca.configuration.type]}</DetailValue>
             </Detail>
 
@@ -303,7 +303,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                       {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                     </IconButton>
                   </TooltipTrigger>
-                  <TooltipContent>{isCopyingId ? "Copied" : "Copy ID to clipboard"}</TooltipContent>
+                  <TooltipContent>{isCopyingId ? "已复制" : "复制 ID 到剪贴板"}</TooltipContent>
                 </Tooltip>
               </DetailValue>
             </Detail>
@@ -311,7 +311,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
             {ca.configuration.type === InternalCaType.INTERMEDIATE &&
               ca.status !== CaStatus.PENDING_CERTIFICATE && (
                 <Detail>
-                  <DetailLabel>Parent CA</DetailLabel>
+                  <DetailLabel>上级 CA</DetailLabel>
                   <DetailValue className="flex items-center gap-x-1">
                     {ca.configuration.parentCaId ? (
                       <Badge variant="neutral" asChild>
@@ -327,31 +327,31 @@ export const CaDetailsSection = ({ caId }: Props) => {
                         </Link>
                       </Badge>
                     ) : (
-                      <span className="break-all">N/A - External Parent CA</span>
+                      <span className="break-all">不适用 - 外部父级 CA</span>
                     )}
                   </DetailValue>
                 </Detail>
               )}
 
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>{ca.name}</DetailValue>
             </Detail>
 
             <Detail>
-              <DetailLabel>Status</DetailLabel>
+              <DetailLabel>状态</DetailLabel>
               <DetailValue>
                 <Badge variant={getStatusVariant(ca.status)}>{caStatusToNameMap[ca.status]}</Badge>
               </DetailValue>
             </Detail>
 
             <Detail>
-              <DetailLabel>Key Algorithm</DetailLabel>
+              <DetailLabel>密钥算法</DetailLabel>
               <DetailValue>{certKeyAlgorithmToNameMap[ca.configuration.keyAlgorithm]}</DetailValue>
             </Detail>
 
             <Detail>
-              <DetailLabel>Key Source</DetailLabel>
+              <DetailLabel>密钥来源</DetailLabel>
               <DetailValue>
                 <Badge variant={isHsmBacked || isAwsKmsBacked ? "info" : "neutral"}>
                   {certKeySourceLabels[ca.configuration.keySource ?? CertKeySource.Infisical]}
@@ -362,14 +362,14 @@ export const CaDetailsSection = ({ caId }: Props) => {
             {isHsmBacked && (
               <>
                 <Detail>
-                  <DetailLabel>HSM Connector</DetailLabel>
+                  <DetailLabel>HSM 连接器</DetailLabel>
                   <DetailValue className="break-all">
                     {ca.configuration.hsmConnectorName ?? ca.configuration.hsmConnectorId ?? "-"}
                   </DetailValue>
                 </Detail>
                 {ca.configuration.postQuantumExternalKeyId && (
                   <Detail>
-                    <DetailLabel>HSM ML-DSA Key Label</DetailLabel>
+                    <DetailLabel>HSM ML-DSA 密钥标签</DetailLabel>
                     <DetailValue className="font-mono break-all">
                       {ca.configuration.postQuantumExternalKeyId}
                     </DetailValue>
@@ -377,7 +377,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                 )}
                 {ca.configuration.externalKeyId && (
                   <Detail>
-                    <DetailLabel>HSM {classicalKeyLabelPrefix}Key Label</DetailLabel>
+                    <DetailLabel>HSM {classicalKeyLabelPrefix}密钥标签</DetailLabel>
                     <DetailValue className="font-mono break-all">
                       {ca.configuration.externalKeyId}
                     </DetailValue>
@@ -389,7 +389,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
             {isAwsKmsBacked && (
               <>
                 <Detail>
-                  <DetailLabel>AWS Connection</DetailLabel>
+                  <DetailLabel>AWS 连接</DetailLabel>
                   <DetailValue className="break-all">
                     {ca.configuration.appConnectionName ?? ca.configuration.appConnectionId ?? "-"}
                   </DetailValue>
@@ -397,12 +397,12 @@ export const CaDetailsSection = ({ caId }: Props) => {
                 {ca.configuration.externalKeyId && (
                   <>
                     <Detail>
-                      <DetailLabel>Region</DetailLabel>
+                      <DetailLabel>区域</DetailLabel>
                       <DetailValue>{ca.configuration.region ?? "-"}</DetailValue>
                     </Detail>
                     {ca.configuration.postQuantumExternalKeyId && (
                       <Detail>
-                        <DetailLabel>ML-DSA Key ARN</DetailLabel>
+                        <DetailLabel>ML-DSA 密钥 ARN</DetailLabel>
                         <DetailValue className="flex items-center gap-x-1">
                           <span className="break-all">
                             {ca.configuration.postQuantumExternalKeyId}
@@ -416,7 +416,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                       </Detail>
                     )}
                     <Detail>
-                      <DetailLabel>{classicalKeyLabelPrefix}Key ARN</DetailLabel>
+                      <DetailLabel>{classicalKeyLabelPrefix}密钥 ARN</DetailLabel>
                       <DetailValue className="flex items-center gap-x-1">
                         <span className="break-all">{ca.configuration.externalKeyId}</span>
                         <Tooltip>
@@ -424,7 +424,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label="Copy key ARN"
+                              aria-label="复制密钥 ARN"
                               onClick={async () => {
                                 const keyArn = ca.configuration.externalKeyId as string;
                                 if (!(await copyToClipboardOrNotify(keyArn))) return;
@@ -439,7 +439,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                             </IconButton>
                           </TooltipTrigger>
                           <TooltipContent>
-                            {isCopyingKeyArn ? "Copied" : "Copy ARN to clipboard"}
+                            {isCopyingKeyArn ? "已复制" : "复制 ARN 到剪贴板"}
                           </TooltipContent>
                         </Tooltip>
                       </DetailValue>
@@ -450,10 +450,10 @@ export const CaDetailsSection = ({ caId }: Props) => {
             )}
 
             <Detail>
-              <DetailLabel>Delete Protection</DetailLabel>
+              <DetailLabel>删除保护</DetailLabel>
               <DetailValue>
                 <Badge variant={ca.hasDeleteProtection ? "success" : "neutral"}>
-                  {ca.hasDeleteProtection ? "Enabled" : "Disabled"}
+                  {ca.hasDeleteProtection ? "已启用" : "已禁用"}
                 </Badge>
               </DetailValue>
             </Detail>
@@ -461,17 +461,17 @@ export const CaDetailsSection = ({ caId }: Props) => {
             {showAutoRenewal && (
               <>
                 <Detail>
-                  <DetailLabel>Auto-Renewal</DetailLabel>
+                  <DetailLabel>自动续期</DetailLabel>
                   <DetailValue>
                     <Badge variant={autoRenewal.autoRenewalEnabled ? "success" : "neutral"}>
-                      {autoRenewal.autoRenewalEnabled ? "Enabled" : "Disabled"}
+                      {autoRenewal.autoRenewalEnabled ? "已启用" : "已禁用"}
                     </Badge>
                   </DetailValue>
                 </Detail>
 
                 {autoRenewal.lastRenewalAt && (
                   <Detail>
-                    <DetailLabel>Last Renewal</DetailLabel>
+                    <DetailLabel>上次续期</DetailLabel>
                     <DetailValue>
                       {format(new Date(autoRenewal.lastRenewalAt), "MMM d, yyyy 'at' h:mm a")}
                     </DetailValue>
@@ -480,13 +480,13 @@ export const CaDetailsSection = ({ caId }: Props) => {
 
                 {autoRenewal.lastRenewalStatus && (
                   <Detail>
-                    <DetailLabel>Last Installation Status</DetailLabel>
+                    <DetailLabel>上次安装状态</DetailLabel>
                     <DetailValue>
                       {autoRenewal.lastRenewalStatus === CaRenewalStatus.FAILED &&
                       autoRenewal.lastRenewalMessage ? (
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Badge variant="danger">Failed</Badge>
+                            <Badge variant="danger">失败</Badge>
                           </TooltipTrigger>
                           <TooltipContent side="right" className="max-w-md break-words">
                             {autoRenewal.lastRenewalMessage}
@@ -518,7 +518,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
           {showAutoRenewal && autoRenewal.lastRenewalStatus === CaRenewalStatus.PENDING && (
             <Alert variant="info" className="mt-2">
               <LoaderIcon className="animate-spin" />
-              <AlertTitle>Certificate installation in progress...</AlertTitle>
+              <AlertTitle>证书正在安装中...</AlertTitle>
             </Alert>
           )}
 
@@ -529,7 +529,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
             autoRenewal.lastRenewalMessage ? (
               <Alert className="mt-2 border-warning/20 bg-warning/5 text-warning">
                 <AlertTriangleIcon />
-                <AlertTitle>Last renewal failed: {autoRenewal.lastRenewalMessage}</AlertTitle>
+                <AlertTitle>上次续期失败： {autoRenewal.lastRenewalMessage}</AlertTitle>
               </Alert>
             ) : (
               (() => {
@@ -539,7 +539,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                   <Alert variant="info" className="mt-2">
                     <InfoIcon />
                     <AlertTitle>
-                      Next auto-renewal: {format(nextRenewalDate, "MMM d, yyyy")}
+                      下次自动续期： {format(nextRenewalDate, "MMM d, yyyy")}
                     </AlertTitle>
                   </Alert>
                 );
@@ -557,7 +557,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
       >
         <DialogContent isPending={isSubmitting}>
           <DialogHeader>
-            <DialogTitle>Edit Settings</DialogTitle>
+            <DialogTitle>编辑设置</DialogTitle>
           </DialogHeader>
           <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSettingsSubmit)}>
             <Controller
@@ -566,9 +566,9 @@ export const CaDetailsSection = ({ caId }: Props) => {
               render={({ field: { value, onChange } }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldLabel htmlFor="delete-protection-enabled">Delete Protection</FieldLabel>
+                    <FieldLabel htmlFor="delete-protection-enabled">删除保护</FieldLabel>
                     <FieldDescription>
-                      Prevents this certificate authority from being deleted until turned off.
+                      在关闭此选项前，防止此证书颁发机构被删除。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -586,7 +586,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                 name="autoRenewalEnabled"
                 render={({ field: { value, onChange } }) => (
                   <Field orientation="horizontal">
-                    <FieldLabel htmlFor="auto-renewal-enabled">Auto-Renewal</FieldLabel>
+                    <FieldLabel htmlFor="auto-renewal-enabled">自动续期</FieldLabel>
                     <Toggle
                       id="auto-renewal-enabled"
                       variant="project"
@@ -604,7 +604,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                 render={({ field, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor="auto-renewal-days-before-expiry">
-                      Days Before Expiry
+                      过期前天数
                     </FieldLabel>
                     <Input
                       {...field}
@@ -615,7 +615,7 @@ export const CaDetailsSection = ({ caId }: Props) => {
                       isError={Boolean(error)}
                     />
                     <FieldDescription>
-                      Number of days before certificate expiry to trigger auto-renewal
+                      触发证书自动续订的到期前天数
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -624,10 +624,10 @@ export const CaDetailsSection = ({ caId }: Props) => {
             )}
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="ghost">Cancel</Button>
+                <Button variant="ghost">取消</Button>
               </DialogClose>
               <Button type="submit" variant="project" isPending={isSubmitting}>
-                Save
+                保存
               </Button>
             </DialogFooter>
           </form>
@@ -637,8 +637,8 @@ export const CaDetailsSection = ({ caId }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your changes to this certificate authority's settings will be lost."
+        title="放弃更改？"
+        description="您对此证书颁发机构设置的更改将会丢失。"
       />
     </>
   );

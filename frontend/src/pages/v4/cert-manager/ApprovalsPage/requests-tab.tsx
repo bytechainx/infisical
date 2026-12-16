@@ -29,14 +29,14 @@ const detailPath = v4Path("/organizations/$orgId/cert-manager/approvals/$approva
 
 const statusField: FilterBarField = {
   key: "status",
-  label: "Status",
+  label: "状态",
   type: "select",
   options: [
-    { value: ApprovalRequestStatus.Pending, label: "Open" },
-    { value: ApprovalRequestStatus.Approved, label: "Approved" },
-    { value: ApprovalRequestStatus.Cancelled, label: "Cancelled" },
-    { value: ApprovalRequestStatus.Rejected, label: "Rejected" },
-    { value: ApprovalRequestStatus.Expired, label: "Expired" }
+    { value: ApprovalRequestStatus.Pending, label: "开启" },
+    { value: ApprovalRequestStatus.Approved, label: "已批准" },
+    { value: ApprovalRequestStatus.Cancelled, label: "已取消" },
+    { value: ApprovalRequestStatus.Rejected, label: "已拒绝" },
+    { value: ApprovalRequestStatus.Expired, label: "已过期" }
   ]
 };
 
@@ -75,7 +75,7 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
   const columns: DataTableColumn<TApprovalRequest>[] = [
     {
       id: "requester",
-      header: "Requester",
+      header: "请求者",
       primary: true,
       grow: true,
       text: (request) => request.requesterName || request.requesterEmail,
@@ -87,36 +87,36 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
             search: { policyType: ApprovalPolicyType.CertRequest }
           }}
         >
-          {request.requesterName || "Unknown"}
+          {request.requesterName || "未知"}
         </RowLink>
       )
     },
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       width: 208,
       render: (request) => request.requesterEmail || "None"
     },
     {
       id: "profile",
-      header: "Profile",
+      header: "配置",
       width: 152,
       render: (request) => certDataOf(request)?.profileName ?? "None"
     },
     {
       id: "commonName",
-      header: "Common name",
+      header: "通用名称",
       width: 224,
       render: (request) => certDataOf(request)?.certificateRequest?.commonName || "None"
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 168,
       render: (request) =>
         needsApprovalFrom(request, me) ? (
           <StatusText tone="warn" icon="alert-c">
-            Approval required
+            需要审批
           </StatusText>
         ) : (
           <RequestStatus status={request.status} />
@@ -124,7 +124,7 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
     },
     {
       id: "requested",
-      header: "Requested",
+      header: "已请求",
       width: 144,
       render: (request) => requestedAgo(request.createdAt)
     }
@@ -133,7 +133,7 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Certificate request filters"
+        label="证书请求筛选器"
         editor="batched"
         fields={[statusField]}
         value={filters}
@@ -144,8 +144,8 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
         search={
           <Input
             icon="search"
-            aria-label="Search certificate requests"
-            placeholder="Search certificate requests"
+            aria-label="搜索证书申请"
+            placeholder="搜索证书申请"
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -156,7 +156,7 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
         }
       />
       <DataTable
-        label="Certificate approval requests"
+        label="证书审批请求"
         rows={rows.slice((page - 1) * pageSize, page * pageSize)}
         loading={isPending}
         columns={columns}
@@ -173,13 +173,13 @@ export const RequestsTab = ({ orgId, projectId }: { orgId: string; projectId: st
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="inbox" title="No certificate approval requests found" />
+            <EmptyState size="sm" icon="inbox" title="未找到证书审批请求" />
           )
         }
         pagination={
           showPagination(rows.length) ? (
             <Pagination
-              label="Certificate approval request pages"
+              label="证书审批请求页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

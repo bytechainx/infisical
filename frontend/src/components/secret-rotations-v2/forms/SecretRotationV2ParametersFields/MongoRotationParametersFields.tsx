@@ -24,7 +24,7 @@ export const MongoRotationParametersFields = () => {
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip htmlFor="mongodb-username-1">
-              Database Username 1
+              数据库用户名 1
             </FieldLabelWithTooltip>
             <Input
               ref={ref}
@@ -37,7 +37,7 @@ export const MongoRotationParametersFields = () => {
               isError={Boolean(error)}
             />
             <FieldFeedback
-              description={isUpdate ? "Cannot be updated." : undefined}
+              description={isUpdate ? "无法更新。" : undefined}
               error={error?.message}
             />
           </Field>
@@ -49,7 +49,7 @@ export const MongoRotationParametersFields = () => {
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip htmlFor="mongodb-username-2">
-              Database Username 2
+              数据库用户名 2
             </FieldLabelWithTooltip>
             <Input
               ref={ref}
@@ -62,7 +62,7 @@ export const MongoRotationParametersFields = () => {
               isError={Boolean(error)}
             />
             <FieldFeedback
-              description={isUpdate ? "Cannot be updated." : undefined}
+              description={isUpdate ? "无法更新。" : undefined}
               error={error?.message}
             />
           </Field>

@@ -131,17 +131,17 @@ const AccessTreeContent = ({ permissions, subject, onClose }: AccessTreeProps) =
         {viewMode === ViewMode.Docked && (
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
             <div>
-              <h3 className="text-lg font-normal text-foreground">Access Tree</h3>
-              <p className="text-sm text-muted">Visual access policies for the configured role.</p>
+              <h3 className="text-lg font-normal text-foreground">访问权限树</h3>
+              <p className="text-sm text-muted">已配置角色的可视化访问策略。</p>
             </div>
-            <ButtonGroup aria-label="Access tree layout">
+            <ButtonGroup aria-label="访问权限树布局">
               <Button variant="outline" type="button" onClick={handleToggleView}>
                 <PanelsTopLeftIcon />
-                Undock
+                取消停靠
               </Button>
               <Button variant="outline" type="button" onClick={handleToggleModalView}>
                 <Maximize2Icon />
-                Expand
+                展开
               </Button>
             </ButtonGroup>
           </div>
@@ -174,14 +174,14 @@ const AccessTreeContent = ({ permissions, subject, onClose }: AccessTreeProps) =
                 <Panel className="flex h-full w-full items-center justify-center">
                   <LoaderCircleIcon
                     className="size-8 animate-spin text-accent"
-                    aria-label="Loading access tree"
+                    aria-label="正在加载访问树"
                   />
                 </Panel>
               )}
               {viewMode !== ViewMode.Undocked && (
                 <Panel position="top-left" className="flex gap-2">
                   <Select value={environment} onValueChange={accessTreeData.setEnvironment}>
-                    <SelectTrigger className="w-60" aria-label="Environment">
+                    <SelectTrigger className="w-60" aria-label="环境">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent position="popper">
@@ -193,7 +193,7 @@ const AccessTreeContent = ({ permissions, subject, onClose }: AccessTreeProps) =
                     </SelectContent>
                   </Select>
                   <AccessTreeSecretPathInput
-                    placeholder="Provide a path, default is /"
+                    placeholder="请提供路径，默认为 /"
                     environment={environment}
                     value={selectedPath}
                     onChange={setSelectedPath}
@@ -229,7 +229,7 @@ const AccessTreeContent = ({ permissions, subject, onClose }: AccessTreeProps) =
               {viewMode === ViewMode.Docked && (
                 <Panel position="top-right" className="flex gap-1.5">
                   <AccessTreeSecretPathInput
-                    placeholder="Provide a path, default is /"
+                    placeholder="请提供路径，默认为 /"
                     environment={environment}
                     value={selectedPath}
                     onChange={setSelectedPath}
@@ -248,11 +248,11 @@ const AccessTreeContent = ({ permissions, subject, onClose }: AccessTreeProps) =
               >
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <ControlButton onClick={goToRootNode} aria-label="Go to root folder">
+                    <ControlButton onClick={goToRootNode} aria-label="前往根文件夹">
                       <ChevronsUpIcon />
                     </ControlButton>
                   </TooltipTrigger>
-                  <TooltipContent side="right">Go to root folder</TooltipContent>
+                  <TooltipContent side="right">前往根文件夹</TooltipContent>
                 </Tooltip>
               </Controls>
             </ReactFlow>

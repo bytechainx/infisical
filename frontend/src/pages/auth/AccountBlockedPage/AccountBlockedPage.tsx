@@ -17,21 +17,21 @@ export const AccountBlockedPage = () => {
     <ErrorPageFrame
       pageTitle="Account Blocked"
       badgeIcon={<BanIcon />}
-      badgeText="403 · Account Blocked"
-      heading="Your account has been blocked."
+      badgeText="403 · 账户已被封禁"
+      heading="您的账户已被封禁。"
       description={message}
       actions={
         <Button variant="project" asChild>
           <Link to="/login">
             <ArrowLeftIcon />
-            Back to Login
+            返回登录
           </Link>
         </Button>
       }
       statusRows={[
         {
           icon: <UserXIcon />,
-          label: "Account",
+          label: "账户",
           state: "Blocked",
           tone: "warning"
         }

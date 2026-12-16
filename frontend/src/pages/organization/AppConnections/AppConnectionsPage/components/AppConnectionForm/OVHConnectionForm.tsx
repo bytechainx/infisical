@@ -78,21 +78,20 @@ export const OVHConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.OVH].name}. This field cannot be changed after
-                    creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.OVH].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(OVHConnectionMethod).map((method) => (
@@ -115,14 +114,13 @@ export const OVHConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="private-key">
-                    Private Key (PEM)
+                    私钥 (PEM)
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Paste the PEM-encoded private key issued by OVHcloud KMS, including the
-                        -----BEGIN/END PRIVATE KEY----- markers.
+                        粘贴由 OVHcloud KMS 签发的 PEM 编码私钥，包含 -----BEGIN/END PRIVATE KEY----- 标记。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -144,14 +142,13 @@ export const OVHConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="certificate">
-                    Certificate (PEM)
+                    证书 (PEM)
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Paste the PEM-encoded public certificate issued by OVHcloud KMS, including
-                        the -----BEGIN/END CERTIFICATE----- markers.
+                        粘贴由 OVHcloud KMS 签发的 PEM 编码公钥证书，包含 -----BEGIN/END CERTIFICATE----- 标记。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -175,13 +172,13 @@ export const OVHConnectionForm = ({ appConnection, onSubmit }: Props) => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel htmlFor="token">
-                  Token
+                  令牌
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-sm">
-                      Paste the OVHcloud access token.
+                      粘贴 OVHcloud 访问令牌。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -204,13 +201,13 @@ export const OVHConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="okms-domain">
-                REST API Endpoint
+                REST API 端点
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The OVHcloud KMS base URL, e.g. &apos;https://eu-west-rbx.okms.ovh.net&apos;.
+                    OVHcloud KMS 基础 URL，例如 'https://eu-west-rbx.okms.ovh.net'。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -239,7 +236,7 @@ export const OVHConnectionForm = ({ appConnection, onSubmit }: Props) => {
               />
               {!error && (
                 <FieldDescription>
-                  Your KMS instance identifier from OVHcloud Control Panel.
+                  来自 OVHcloud 控制面板的 KMS 实例标识符。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />

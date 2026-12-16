@@ -7,7 +7,7 @@ import { ShareSecretSection } from "./ShareSecretSection";
 export const SecretSharingPage = () => {
   return (
     <>
-      <PageTitle title="Secret Sharing" />
+      <PageTitle title="密钥共享" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <meta property="og:title" content="Secret Sharing" />
@@ -19,8 +19,8 @@ export const SecretSharingPage = () => {
         <div className="mx-auto flex w-full max-w-8xl flex-col bg-page text-foreground-inverse">
           <PageHeader
             scope={ProjectType.SecretManager}
-            title="Secret Sharing"
-            description="Send and request sensitive information through secure, expiring links."
+            title="密钥共享"
+            description="通过安全且带有效期的链接发送和请求敏感信息。"
           />
           <ShareSecretSection />
         </div>

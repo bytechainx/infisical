@@ -143,7 +143,7 @@ export const SchemaFields = ({
           value={asText(value)}
           disabled={disabled}
           invalid={invalid}
-          placeholder={`Select ${field.label.toLowerCase()}`}
+          placeholder={`选择 ${field.label.toLowerCase()}`}
           options={(field.options ?? []).map((option) => ({
             value: option.value,
             label: option.label
@@ -171,7 +171,7 @@ export const SchemaFields = ({
         invalid={invalid}
         autoComplete="off"
         placeholder={
-          field.key === pasteKey ? `${field.label}, or paste a connection string` : undefined
+          field.key === pasteKey ? `${field.label}，或粘贴连接字符串` : undefined
         }
         onPaste={field.key === pasteKey ? handlePaste : undefined}
         onChange={(event) => onChange(field.key, event.target.value)}

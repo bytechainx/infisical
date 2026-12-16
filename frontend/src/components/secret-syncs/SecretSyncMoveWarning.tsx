@@ -109,10 +109,10 @@ const SecretSyncMoveWarningItem = ({
 }) => (
   <li>
     <span className="font-medium text-foreground">{sync.name}</span>
-    {` (${SECRET_SYNC_MAP[sync.destination].name}) syncs `}
+    {`（${SECRET_SYNC_MAP[sync.destination].name}）同步`}
     <code>{sync.folder?.path ?? "/"}</code>
-    {sync.includeAllSubFolders ? " and all its subfolders." : "."}
-    {!sync.isAutoSyncEnabled && " Auto-sync is off, so it sends them on its next manual sync."}{" "}
+    {sync.includeAllSubFolders ? "及其所有子文件夹。" : "."}
+    {!sync.isAutoSyncEnabled && "自动同步已关闭，因此将在下次手动同步时发送。"}{" "}
     <Link
       to={ROUTE_PATHS.SecretManager.SecretSyncDetailsByIDPage.path}
       params={{
@@ -125,7 +125,7 @@ const SecretSyncMoveWarningItem = ({
       rel="noopener noreferrer"
       className="inline-flex items-center gap-1 underline underline-offset-2"
     >
-      View Sync
+      查看同步
       <ExternalLinkIcon className="size-3" />
     </Link>
   </li>
@@ -142,7 +142,7 @@ export const SecretSyncMoveWarning = ({ warning, projectId, noun, verb }: Props)
       <TriangleAlertIcon />
       <AlertTitle>{getTitle({ noun, verb, count: secretSyncs.length, hasError })}</AlertTitle>
       <AlertDescription>
-        {hasError && <p>Secret syncs may send these {noun} to external destinations.</p>}
+        {hasError && <p>密钥同步可能会发送这些内容 {noun} 到外部目标。</p>}
         {secretSyncs.length > 0 && (
           <ul className="max-h-40 list-disc overflow-y-auto pl-4">
             {secretSyncs.map((sync) => (
@@ -163,7 +163,7 @@ export const SecretSyncMoveWarning = ({ warning, projectId, noun, verb }: Props)
             onCheckedChange={(checked) => warning.setIsAcknowledged(checked === true)}
           />
           <Label htmlFor="secret-sync-move-warning-acknowledgement">
-            I understand these {noun} {hasError ? "may" : "will"} be synced to external destinations
+            我理解以上 {noun} {hasError ? "可能" : "将"} 被同步到外部目标
           </Label>
         </div>
       </AlertDescription>

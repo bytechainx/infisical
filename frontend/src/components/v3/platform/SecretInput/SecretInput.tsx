@@ -68,7 +68,7 @@ const syntaxHighlight = (
 ) => {
   if (isLoadingValue) return HIDDEN_SECRET_VALUE;
   if (isErrorLoadingValue)
-    return <span className="ph-no-capture text-danger/75">Error loading secret value.</span>;
+    return <span className="ph-no-capture text-danger/75">加载密钥值时出错。</span>;
   if (isImport && !content) return "EMPTY";
   if (placeholder && (content === "" || !content)) return placeholder;
   if (content === "") return "EMPTY";
@@ -349,7 +349,7 @@ export const SecretInput = forwardRef<HTMLTextAreaElement, Props>(
           <textarea
             placeholder={placeholder}
             style={{ whiteSpace: "break-spaces" }}
-            aria-label="secret value"
+            aria-label="密钥值"
             ref={ref}
             className={cn(
               "no-scrollbar absolute inset-0 block h-full resize-none overflow-hidden bg-transparent text-transparent focus:border-0",
@@ -393,7 +393,7 @@ export const SecretInput = forwardRef<HTMLTextAreaElement, Props>(
           <Tooltip>
             <TooltipTrigger asChild>
               <IconButton
-                aria-label="Value contains invisible characters"
+                aria-label="值包含不可见字符"
                 variant="ghost"
                 size="xs"
                 className={cn(
@@ -406,7 +406,7 @@ export const SecretInput = forwardRef<HTMLTextAreaElement, Props>(
               </IconButton>
             </TooltipTrigger>
             <TooltipContent className="max-w-72">
-              <p>This value contains invisible characters that can break it when used:</p>
+              <p>此值包含不可见字符，使用时可能导致故障：</p>
               <ul className="mt-1 list-disc pl-4">
                 {invisibleChars.map(({ codePoint, label, count }) => (
                   <li key={codePoint}>

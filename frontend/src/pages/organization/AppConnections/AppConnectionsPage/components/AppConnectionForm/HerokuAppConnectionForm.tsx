@@ -173,15 +173,14 @@ export const HerokuConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Heroku].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Heroku].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -199,13 +198,13 @@ export const HerokuConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
                   className="w-full"
                   isError={Boolean(error?.message) || isMissingConfig}
                 >
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(HerokuConnectionMethod).map((method) => (
                     <SelectItem value={method} key={method}>
                       {getAppConnectionMethodDetails(method).name}{" "}
-                      {method === HerokuConnectionMethod.AuthToken ? " (Recommended)" : ""}
+                      {method === HerokuConnectionMethod.AuthToken ? "（推荐）" : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -222,12 +221,12 @@ export const HerokuConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel htmlFor="heroku-auth-token">
-                  Auth Token
+                  认证令牌
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
                     </TooltipTrigger>
-                    <TooltipContent className="max-w-sm">Your Heroku Auth Token</TooltipContent>
+                    <TooltipContent className="max-w-sm">您的 Heroku 身份验证令牌</TooltipContent>
                   </Tooltip>
                 </FieldLabel>
                 <SecretInput
@@ -256,10 +255,10 @@ export const HerokuConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
             }
           >
             {isRedirecting && selectedMethod === HerokuConnectionMethod.OAuth
-              ? "Redirecting to Heroku..."
+              ? "正在重定向到 Heroku..."
               : isUpdate
-                ? "Reconnect to Heroku"
-                : "Connect to Heroku"}
+                ? "重新连接到 Heroku"
+                : "连接到 Heroku"}
           </Button>
           <Button
             type="button"
@@ -267,7 +266,7 @@ export const HerokuConnectionForm = ({ appConnection, onSubmit: formSubmit, proj
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

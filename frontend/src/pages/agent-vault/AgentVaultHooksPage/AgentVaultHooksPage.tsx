@@ -20,13 +20,13 @@ export const AgentVaultHooksPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Hooks" />
+      <PageTitle title="钩子" />
 
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={WebhookIcon}
-        title="Hooks"
-        description="Let your own server allow or refuse requests from an agent."
+        title="钩子"
+        description="让您自己的服务器允许或拒绝来自 Agent 的请求。"
       />
       {canRead ? (
         <HooksCard />

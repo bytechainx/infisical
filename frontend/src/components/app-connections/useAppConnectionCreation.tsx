@@ -105,10 +105,10 @@ const useAppConnectionCreationDialog = <TOption,>({
 
   return {
     mode: "dialog",
-    title: app ? `Create ${APP_CONNECTION_MAP[app].name} Connection` : label,
+    title: app ? `创建 ${APP_CONNECTION_MAP[app].name} 连接` : label,
     description: app
-      ? "The new connection is selected once it is created."
-      : "Choose the type of connection to create.",
+      ? "创建后将自动选中新连接。"
+      : "选择要创建的连接类型。",
     emptyLabel: label,
     formatLabel: () => label,
     isPending,
@@ -177,7 +177,7 @@ const useAppConnectionCreationDialog = <TOption,>({
                       <ItemMedia>
                         <ProviderIcon
                           icon={image}
-                          alt={`${name} logo`}
+                          alt={`${name} 徽标`}
                           className="size-6 object-contain"
                         />
                       </ItemMedia>
@@ -195,7 +195,7 @@ const useAppConnectionCreationDialog = <TOption,>({
             </ItemGroup>
             <DialogFooter>
               <Button variant="ghost" onClick={() => requestCancel(cancel)}>
-                Cancel
+                取消
               </Button>
             </DialogFooter>
           </>
@@ -204,8 +204,8 @@ const useAppConnectionCreationDialog = <TOption,>({
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Connection Setup?"
-          description="Your progress configuring this connection will be lost."
+          title="放弃连接设置？"
+          description="配置此连接的进度将会丢失。"
         />
       </CreationLifecycle>
     )

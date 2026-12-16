@@ -57,7 +57,7 @@ const AiTrace = ({ ai }: { ai: TAutoApprovalAiOutcome }) => {
             <li key={call.position} className="flex min-w-0 flex-wrap gap-x-1.5 text-muted">
               <span className="font-mono text-foreground/80">{call.tool}</span>
               <span className="truncate font-mono">{formatToolInput(call.input)}</span>
-              {call.connectionName && <span>via {call.connectionName}</span>}
+              {call.connectionName && <span>通过 {call.connectionName}</span>}
               <span>·</span>
               {call.error ? (
                 <span className="text-danger">{call.error}</span>
@@ -68,7 +68,7 @@ const AiTrace = ({ ai }: { ai: TAutoApprovalAiOutcome }) => {
           ))}
         </ol>
       )}
-      {ai.model && !ai.error && <p className="text-muted">Decided by {ai.model}</p>}
+      {ai.model && !ai.error && <p className="text-muted">审批人 {ai.model}</p>}
     </div>
   );
 };
@@ -99,13 +99,13 @@ type TRuleOutcome = TAutoApprovalOutcome["rules"][number];
 const RuleSummary = ({ rule }: { rule: TRuleOutcome }) => {
   const failed = rule.conditions.filter((condition) => !condition.passed);
   if (!failed.length) {
-    return <span className="text-muted">All {rule.conditions.length} checks passed</span>;
+    return <span className="text-muted">全部 {rule.conditions.length} 项检查已通过</span>;
   }
   const [first] = failed;
   return (
     <span className="min-w-0 flex-1 truncate text-left text-muted">
       {first.reason ?? first.description}
-      {failed.length > 1 && ` (+${failed.length - 1} more)`}
+      {failed.length > 1 && `（另有 ${failed.length - 1} 项）`}
     </span>
   );
 };
@@ -155,7 +155,7 @@ export const AutoApprovalResults = ({ outcome }: Props) => {
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
           {isApproved && <Zap className="size-3.5 shrink-0 text-success" />}
-          {isApproved ? "Approved" : "No rule passed"}
+          {isApproved ? "已批准" : "未通过任何规则"}
         </p>
         <LinkedRecords inputs={outcome.inputs} />
       </div>

@@ -86,7 +86,7 @@ export const IntegrationRow = ({
         >
           <div className="flex items-center gap-2">
             <ProviderIcon
-              alt={`${cloudIntegration?.name} integration`}
+              alt={`${cloudIntegration?.name} 集成`}
               icon={cloudIntegration?.image}
               className="h-5 w-5"
             />
@@ -123,7 +123,7 @@ export const IntegrationRow = ({
       <TableCell>
         {typeof integration.isSynced !== "boolean" ? (
           <Badge variant="info" key={integration.id}>
-            Pending Sync
+            待同步
           </Badge>
         ) : (
           <Tooltip hoverable delayDuration={50}>
@@ -132,7 +132,7 @@ export const IntegrationRow = ({
                 <Badge variant={integration.isSynced ? "success" : "danger"} key={integration.id}>
                   <div className="flex items-center space-x-1">
                     <FontAwesomeIcon icon={integration.isSynced ? faCheck : faWarning} />
-                    <div>{integration.isSynced ? "Synced" : "Not Synced"}</div>
+                    <div>{integration.isSynced ? "已同步" : "未同步"}</div>
                   </div>
                 </Badge>
               </div>
@@ -148,7 +148,7 @@ export const IntegrationRow = ({
                         icon={faCalendarCheck}
                         className="ml-1 pt-0.5 pr-1.5 text-sm"
                       />
-                      <div className="text-xs">Last Synced</div>
+                      <div className="text-xs">上次同步</div>
                     </div>
                     <div className="rounded-sm bg-surface-active p-2 text-xs">
                       {format(new Date(integration.lastUsed!), "yyyy-MM-dd, hh:mm aaa")}
@@ -159,7 +159,7 @@ export const IntegrationRow = ({
                   <div>
                     <div className="mb-2 flex self-start text-danger">
                       <FontAwesomeIcon icon={faXmark} className="ml-1 pt-0.5 pr-1.5 text-sm" />
-                      <div className="text-xs">Failure Reason</div>
+                      <div className="text-xs">失败原因</div>
                     </div>
                     <div className="rounded-sm bg-surface-active p-2 text-xs">{failureMessage}</div>
                   </div>
@@ -178,13 +178,13 @@ export const IntegrationRow = ({
                   e.stopPropagation();
                   onManualSyncIntegration();
                 }}
-                aria-label="sync"
+                aria-label="同步"
                 variant="ghost"
               >
                 <FontAwesomeIcon icon={faRefresh} />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent className="max-w-sm text-center">Manually Sync</TooltipContent>
+            <TooltipContent className="max-w-sm text-center">手动同步</TooltipContent>
           </Tooltip>
           <ProjectPermissionCan
             I={ProjectPermissionActions.Delete}
@@ -199,7 +199,7 @@ export const IntegrationRow = ({
                         e.stopPropagation();
                         onRemoveIntegration();
                       }}
-                      aria-label="delete"
+                      aria-label="删除"
                       isDisabled={!isAllowed}
                       variant="danger"
                     >
@@ -207,7 +207,7 @@ export const IntegrationRow = ({
                     </IconButton>
                   </span>
                 </TooltipTrigger>
-                <TooltipContent>Remove Integration</TooltipContent>
+                <TooltipContent>移除集成</TooltipContent>
               </Tooltip>
             )}
           </ProjectPermissionCan>

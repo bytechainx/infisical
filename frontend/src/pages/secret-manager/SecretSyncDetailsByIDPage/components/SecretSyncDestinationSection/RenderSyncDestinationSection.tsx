@@ -29,7 +29,7 @@ export const RenderSyncDestinationSection = ({ secretSync }: Props) => {
       if (isPending) {
         return (
           <Detail>
-            <DetailLabel>Service</DetailLabel>
+            <DetailLabel>服务</DetailLabel>
             <DetailValue>Loading...</DetailValue>
           </Detail>
         );
@@ -38,7 +38,7 @@ export const RenderSyncDestinationSection = ({ secretSync }: Props) => {
       const serviceName = services.find((service) => service.id === id)?.name;
       return (
         <Detail>
-          <DetailLabel>Service</DetailLabel>
+          <DetailLabel>服务</DetailLabel>
           <DetailValue>{serviceName ?? id}</DetailValue>
         </Detail>
       );
@@ -50,7 +50,7 @@ export const RenderSyncDestinationSection = ({ secretSync }: Props) => {
       if (isGroupsPending) {
         return (
           <Detail>
-            <DetailLabel>Environment Group</DetailLabel>
+            <DetailLabel>环境组</DetailLabel>
             <DetailValue>Loading...</DetailValue>
           </Detail>
         );
@@ -59,7 +59,7 @@ export const RenderSyncDestinationSection = ({ secretSync }: Props) => {
       const envName = groups.find((g) => g.id === id)?.name;
       return (
         <Detail>
-          <DetailLabel>Environment Group</DetailLabel>
+          <DetailLabel>环境组</DetailLabel>
           <DetailValue>{envName ?? id}</DetailValue>
         </Detail>
       );

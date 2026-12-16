@@ -149,10 +149,10 @@ export const GatewayTab = withPermission(
         await triggerGatewayV2Heartbeat.mutateAsync(id);
         createNotification({
           type: "success",
-          text: "Health check successful - gateway is healthy"
+          text: "健康检查成功 - 网关状态正常"
         });
       } catch {
-        createNotification({ type: "error", text: "Health check failed - gateway is unreachable" });
+        createNotification({ type: "error", text: "健康检查失败 - 无法连接网关" });
       }
     };
 
@@ -161,9 +161,9 @@ export const GatewayTab = withPermission(
       try {
         await deleteGatewayV2ById.mutateAsync(data.id);
         handlePopUpToggle("deleteGateway", false);
-        createNotification({ type: "success", text: "Successfully deleted gateway" });
+        createNotification({ type: "success", text: "网关删除成功" });
       } catch {
-        createNotification({ type: "error", text: "Failed to delete gateway" });
+        createNotification({ type: "error", text: "删除网关失败" });
       }
     };
 
@@ -176,7 +176,7 @@ export const GatewayTab = withPermission(
         <Card className="min-w-0 lg:col-span-2">
           <CardHeader>
             <CardTitle>
-              Gateways
+              网关
               <DocumentationLinkBadge
                 href={
                   activeSubTab === "gateway-pools"
@@ -187,8 +187,8 @@ export const GatewayTab = withPermission(
             </CardTitle>
             <CardDescription>
               {activeSubTab === "gateway-pools"
-                ? "Pool gateways for high availability and automatic failover"
-                : "Create and manage gateways that securely proxy Infisical traffic into your infrastructure"}
+                ? "将网关编组为池，以实现高可用性和自动故障转移"
+                : "创建并管理将 Infisical 流量安全代理至您基础设施的网关"}
             </CardDescription>
             <CardAction className="flex items-center gap-2">
               <GatewayAlertAction />
@@ -204,7 +204,7 @@ export const GatewayTab = withPermission(
                       isDisabled={!isAllowed}
                     >
                       <PlusIcon />
-                      Create Gateway
+                      创建网关
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -226,7 +226,7 @@ export const GatewayTab = withPermission(
                       isDisabled={!isAllowed}
                     >
                       <PlusIcon />
-                      Create Pool
+                      创建池
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -242,8 +242,8 @@ export const GatewayTab = withPermission(
                 }
               >
                 <TabsList variant="filled">
-                  <TabsTrigger value="all-gateways">All Gateways</TabsTrigger>
-                  <TabsTrigger value="gateway-pools">Gateway Pools</TabsTrigger>
+                  <TabsTrigger value="all-gateways">所有网关</TabsTrigger>
+                  <TabsTrigger value="gateway-pools">网关池</TabsTrigger>
                 </TabsList>
               </Tabs>
               {activeSubTab === "all-gateways" ? (
@@ -254,7 +254,7 @@ export const GatewayTab = withPermission(
                   <InputGroupInput
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search gateway..."
+                    placeholder="搜索网关..."
                   />
                 </InputGroup>
               ) : (
@@ -265,7 +265,7 @@ export const GatewayTab = withPermission(
                   <InputGroupInput
                     value={poolSearch}
                     onChange={(e) => setPoolSearch(e.target.value)}
-                    placeholder="Search pool..."
+                    placeholder="搜索池..."
                   />
                 </InputGroup>
               )}
@@ -282,8 +282,8 @@ export const GatewayTab = withPermission(
                       </EmptyMedia>
                       <EmptyTitle>
                         {gateways?.length
-                          ? "No gateways match your search"
-                          : "No gateways configured"}
+                          ? "没有匹配搜索条件的网关"
+                          : "未配置网关"}
                       </EmptyTitle>
                     </EmptyHeader>
                   </Empty>
@@ -292,18 +292,18 @@ export const GatewayTab = withPermission(
                     <TableHeader>
                       <TableRow>
                         <TableHead>
-                          <TableHeadLabel>Name</TableHeadLabel>
+                          <TableHeadLabel>名称</TableHeadLabel>
                         </TableHead>
                         {showPoolsTab && (
                           <TableHead>
-                            <TableHeadLabel>Pools</TableHeadLabel>
+                            <TableHeadLabel>资源池</TableHeadLabel>
                           </TableHead>
                         )}
                         <TableHead>
-                          <TableHeadLabel>Connected</TableHeadLabel>
+                          <TableHeadLabel>已连接</TableHeadLabel>
                         </TableHead>
                         <TableHead>
-                          <TableHeadLabel>CLI Version</TableHeadLabel>
+                          <TableHeadLabel>CLI 版本</TableHeadLabel>
                         </TableHead>
                         <TableHead>
                           <TableHeadLabel
@@ -313,12 +313,12 @@ export const GatewayTab = withPermission(
                                   <InfoIcon className="size-3" />
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  The last known health check. Triggers every 3 minutes.
+                                  最近一次已知的健康检查。每 3 分钟触发一次。
                                 </TooltipContent>
                               </Tooltip>
                             }
                           >
-                            Health Check
+                            健康检查
                           </TableHeadLabel>
                         </TableHead>
                         <TableHead variant="action" />
@@ -376,7 +376,7 @@ export const GatewayTab = withPermission(
                             <TableCell className="whitespace-nowrap">
                               {el.connectedResourcesCount > 0 ? (
                                 <span>
-                                  {el.connectedResourcesCount} resource
+                                  {el.connectedResourcesCount} 资源
                                   {el.connectedResourcesCount !== 1 ? "s" : ""}
                                 </span>
                               ) : (
@@ -401,7 +401,7 @@ export const GatewayTab = withPermission(
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                   <IconButton
-                                    aria-label="Gateway options"
+                                    aria-label="网关选项"
                                     variant="ghost"
                                     size="sm"
                                   >
@@ -411,7 +411,7 @@ export const GatewayTab = withPermission(
                                 <DropdownMenuContent align="end">
                                   <DropdownMenuItem onClick={() => copyToClipboardOrNotify(el.id)}>
                                     <CopyIcon />
-                                    Copy ID
+                                    复制 ID
                                   </DropdownMenuItem>
                                   {(!!el.directAddress ||
                                     !!el.relayId ||
@@ -421,7 +421,7 @@ export const GatewayTab = withPermission(
                                       onClick={() => handleTriggerHealthCheck(el.id)}
                                     >
                                       <HeartPulseIcon />
-                                      Trigger Health Check
+                                      触发健康检查
                                     </DropdownMenuItem>
                                   )}
                                   <OrgPermissionCan
@@ -434,7 +434,7 @@ export const GatewayTab = withPermission(
                                         onClick={() => handlePopUpOpen("renameGateway", el)}
                                       >
                                         <PencilIcon />
-                                        Rename Gateway
+                                        重命名网关
                                       </DropdownMenuItem>
                                     )}
                                   </OrgPermissionCan>
@@ -449,7 +449,7 @@ export const GatewayTab = withPermission(
                                         onClick={() => handlePopUpOpen("deleteGateway", el)}
                                       >
                                         <TrashIcon />
-                                        Delete Gateway
+                                        删除网关
                                       </DropdownMenuItem>
                                     )}
                                   </OrgPermissionCan>
@@ -479,9 +479,9 @@ export const GatewayTab = withPermission(
                 >
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Delete Gateway?</AlertDialogTitle>
+                      <AlertDialogTitle>删除网关？</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This permanently removes the gateway from your organization.
+                        这将从您的组织中永久移除该网关。
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogConfirmationField
@@ -491,10 +491,10 @@ export const GatewayTab = withPermission(
                       }}
                     />
                     <Alert variant="danger" appearance="borderless">
-                      <AlertDescription>Deleting this gateway cannot be undone.</AlertDescription>
+                      <AlertDescription>删除此网关后无法撤销。</AlertDescription>
                     </Alert>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogCancel>取消</AlertDialogCancel>
                       <AlertDialogAction
                         variant="danger"
                         onClick={(event) => {
@@ -502,7 +502,7 @@ export const GatewayTab = withPermission(
                           handleDeleteGateway();
                         }}
                       >
-                        Delete Gateway
+                        删除网关
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>

@@ -32,8 +32,8 @@ import type { AddFlowProps } from "./types";
 import styles from "./flows.module.css";
 
 const replicationOptions = [
-  { value: "false", label: "Ignore secret approval policies" },
-  { value: "true", label: "Respect secret approval policies" }
+  { value: "false", label: "忽略密钥审批策略" },
+  { value: "true", label: "遵循密钥审批策略" }
 ];
 
 export function CreateImportFlow({
@@ -83,7 +83,7 @@ export function CreateImportFlow({
   const crossProject = sourceProject !== scope.project;
   const projectGrants = grants.filter((grant) => grant.sourceProjectId === sourceProject);
   const projectOptions = [
-    { value: scope.project, label: "This project" },
+    { value: scope.project, label: "此项目" },
     ...[...new Map(grants.map((grant) => [grant.sourceProjectId, grant])).values()].map(
       (grant) => ({ value: grant.sourceProjectId, label: grant.sourceProjectName })
     )
@@ -125,8 +125,8 @@ export function CreateImportFlow({
       )
     ) {
       onError({
-        title: "Import was not created",
-        description: `This folder already imports ${grant.secretPath} from ${grant.sourceProjectName}.`
+        title: "导入未创建",
+        description: `此文件夹已从 ${grant.sourceProjectName} 导入 ${grant.secretPath}。`
       });
       return;
     }
@@ -153,7 +153,7 @@ export function CreateImportFlow({
           replicated: false
         }
       ],
-      { title: "Successfully linked." }
+      { title: "关联成功。" }
     );
     onOpenChange(false);
   };
@@ -176,9 +176,9 @@ export function CreateImportFlow({
     const source = { project: scope.project, environment, path: sourcePath };
     if (environment === destination && sourcePath === scope.path) {
       onError({
-        title: "Import was not created",
+        title: "导入未创建",
         description:
-          "A folder cannot import secrets from itself. Choose another environment or path."
+          "文件夹无法从自身导入密钥。请选择其他环境或路径。"
       });
       return;
     }
@@ -187,8 +187,8 @@ export function CreateImportFlow({
       !folderExists(resources, scope.project, environment, sourcePath)
     ) {
       onError({
-        title: "Import was not created",
-        description: `No folder exists at ${sourcePath || "an empty path"} in ${environmentLabel(environment)}.`
+        title: "导入未创建",
+        description: `${environmentLabel(environment)} 中的 ${sourcePath || "an empty path"} 处不存在文件夹。`
       });
       return;
     }
@@ -205,8 +205,8 @@ export function CreateImportFlow({
       )
     ) {
       onError({
-        title: "Import was not created",
-        description: `This folder already imports ${sourcePath} from ${environmentLabel(environment)}.`
+        title: "导入未创建",
+        description: `此文件夹已从 ${environmentLabel(environment)} 导入 ${sourcePath}。`
       });
       return;
     }
@@ -225,10 +225,10 @@ export function CreateImportFlow({
       ],
       enforcingPolicy
         ? {
-            title: "Import created",
-            description: `The policy ${enforcingPolicy.name} requires approval for imported secrets, so its values arrive as a change request.`
+            title: "已创建导入",
+            description: `策略 ${enforcingPolicy.name} 要求对导入的密钥进行审批，因此其值将作为变更请求提交。`
           }
-        : { title: "Successfully linked." }
+        : { title: "关联成功。" }
     );
     onOpenChange(false);
   };
@@ -247,9 +247,9 @@ export function CreateImportFlow({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add secret import</DialogTitle>
+          <DialogTitle>添加密钥导入</DialogTitle>
           <DialogDescription className={styles.destination}>
-            Into
+            至
             <Badge tone="outline" collapse>
               {scope.environments.find((entry) => entry.value === destination)?.label ??
                 destination}
@@ -272,9 +272,9 @@ export function CreateImportFlow({
           }}
         >
           {grants.length > 0 && (
-            <Field label="Source project">
+            <Field label="源项目">
               <Combobox
-                label="Source project"
+                label="源项目"
                 options={projectOptions}
                 value={sourceProject}
                 onValueChange={(value) => {
@@ -286,12 +286,12 @@ export function CreateImportFlow({
               />
             </Field>
           )}
-          <Field label="Source environment" error={errors.environment}>
+          <Field label="源环境" error={errors.environment}>
             <Combobox
-              label="Source environment"
+              label="源环境"
               options={environmentOptions}
               value={environment}
-              placeholder="Select environment..."
+              placeholder="选择环境..."
               invalid={Boolean(errors.environment)}
               onValueChange={(value) => {
                 setEnvironment(value);
@@ -300,13 +300,13 @@ export function CreateImportFlow({
               }}
             />
           </Field>
-          <Field label="Source secret path" error={errors.path}>
+          <Field label="源密钥路径" error={errors.path}>
             {crossProject ? (
               <Combobox
-                label="Source secret path"
+                label="源密钥路径"
                 options={pathOptions}
                 value={secretPath}
-                placeholder={environment ? "Select folder..." : "Select an environment first"}
+                placeholder={environment ? "选择文件夹..." : "请先选择环境"}
                 disabled={!environment}
                 invalid={Boolean(errors.path)}
                 onValueChange={(value) => {
@@ -327,7 +327,7 @@ export function CreateImportFlow({
           {!crossProject && replicationChoiceShown && (
             <div className={styles.stackTight}>
               <Select
-                label="Secret approval policies"
+                label="密钥审批策略"
                 value={replication ? "true" : "false"}
                 options={replicationOptions}
                 disabledReason={
@@ -343,7 +343,7 @@ export function CreateImportFlow({
         </form>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -353,7 +353,7 @@ export function CreateImportFlow({
               (destinationPolicy.isPending ? "Checking the folder's approval policy" : undefined)
             }
           >
-            Create import
+            创建导入
           </Button>
         </DialogFooter>
       </DialogContent>

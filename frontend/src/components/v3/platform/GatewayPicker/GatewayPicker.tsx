@@ -137,7 +137,7 @@ export const GatewayPicker = ({
   return (
     <Select value={selectValue} onValueChange={handleChange} disabled={isDisabled || isLoading}>
       <SelectTrigger className={className ?? "w-full"} isError={isError}>
-        <SelectValue placeholder={placeholder ?? "Select gateway..."} />
+        <SelectValue placeholder={placeholder ?? "选择网关..."} />
       </SelectTrigger>
       <SelectContent position="popper">
         {!isRequired && (
@@ -156,7 +156,7 @@ export const GatewayPicker = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Layers3Icon className="size-3" />
-                  Gateway Pools
+                  网关池
                 </div>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -164,7 +164,7 @@ export const GatewayPicker = ({
                       HA
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent>High Availability</TooltipContent>
+                  <TooltipContent>高可用性</TooltipContent>
                 </Tooltip>
               </div>
             </SectionLabel>
@@ -188,12 +188,11 @@ export const GatewayPicker = ({
             <SectionLabel>
               <div className="flex items-center gap-2">
                 <ServerIcon className="size-3" />
-                Individual Gateways
+                独立网关
               </div>
               {isPoolRequired && (
                 <div className="mt-1 text-2xs">
-                  Your organization requires a gateway pool, so individual gateways can&apos;t be
-                  selected.
+                  您的组织需要使用网关池，因此无法选择单个网关。
                 </div>
               )}
             </SectionLabel>
@@ -209,7 +208,7 @@ export const GatewayPicker = ({
                   <span
                     className={`shrink-0 text-xs ${isOnline(gw) ? "text-success" : "text-danger"}`}
                   >
-                    {isOnline(gw) ? "Online" : "Offline"}
+                    {isOnline(gw) ? "在线" : "离线"}
                   </span>
                 </span>
               </SelectItem>
@@ -221,7 +220,7 @@ export const GatewayPicker = ({
           <div className="px-2 py-4 text-center text-sm text-muted">
             {canCreateGatewayPool ? (
               <>
-                Your organization requires a gateway pool, but none exist yet.{" "}
+                您的组织需要使用网关池，但目前尚未创建。{" "}
                 <Link
                   to="/organizations/$orgId/networking"
                   params={{ orgId: currentOrg.id }}
@@ -229,12 +228,12 @@ export const GatewayPicker = ({
                   target="_blank"
                   className="text-foreground underline underline-offset-2 hover:text-info"
                 >
-                  Create one
+                  创建一个
                 </Link>{" "}
-                to continue.
+                以继续。
               </>
             ) : (
-              "Your organization requires a gateway pool, but none exist yet. Ask your organization admin to create one."
+              "您的组织需要使用网关池，但目前尚未创建。请联系组织管理员创建一个。"
             )}
           </div>
         )}
@@ -243,19 +242,19 @@ export const GatewayPicker = ({
           <div className="px-2 py-4 text-center text-sm text-muted">
             {canCreateGateway ? (
               <>
-                No gateways configured.{" "}
+                未配置网关。{" "}
                 <Link
                   to="/organizations/$orgId/networking"
                   params={{ orgId: currentOrg.id }}
                   target="_blank"
                   className="text-foreground underline underline-offset-2 hover:text-info"
                 >
-                  Set one up
+                  立即设置
                 </Link>{" "}
-                to continue.
+                以继续。
               </>
             ) : (
-              "No gateways configured. Ask your organization admin to set one up."
+              "未配置网关。请联系您的组织管理员进行设置。"
             )}
           </div>
         )}

@@ -52,10 +52,10 @@ export const OrgEmailDomainsSection = ({
       return (
         <div className="rounded-md border border-border bg-container p-6 text-center">
           <p className="text-sm text-foreground">
-            Your current plan does not include email domain verification.
+            您当前的套餐不包含邮箱域名验证功能。
           </p>
           <p className="mt-1 text-xs text-accent">
-            Upgrade your plan to verify email domains for SSO and identity provider enforcement.
+            升级您的方案以验证用于 SSO 和身份提供商强制执行的邮箱域名。
           </p>
         </div>
       );
@@ -84,10 +84,10 @@ export const OrgEmailDomainsSection = ({
         <CardHeader>
           <CardTitle>
             <Globe className="size-4 text-accent" />
-            Email Domains
+            邮箱域名
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/email-domain" />
           </CardTitle>
-          <CardDescription>Verified domains for your IDP.</CardDescription>
+          <CardDescription>您的 IDP 的已验证域名。</CardDescription>
           {hasEmailDomainVerification && (
             <CardAction>
               <OrgPermissionCan
@@ -101,7 +101,7 @@ export const OrgEmailDomainsSection = ({
                     onClick={() => handlePopUpOpen("addDomain")}
                   >
                     <Plus />
-                    Add Domain
+                    添加域名
                   </Button>
                 )}
               </OrgPermissionCan>

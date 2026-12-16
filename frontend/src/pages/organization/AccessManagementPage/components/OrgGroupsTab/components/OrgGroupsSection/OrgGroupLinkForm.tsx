@@ -57,7 +57,7 @@ export const OrgGroupLinkForm = ({ onClose }: Props) => {
       organizationId: orgId
     });
     createNotification({
-      text: "Successfully linked group",
+      text: "用户组关联成功",
       type: "success"
     });
     navigate({
@@ -77,13 +77,13 @@ export const OrgGroupLinkForm = ({ onClose }: Props) => {
         name="group"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="group">Group</FieldLabel>
+            <FieldLabel htmlFor="group">组</FieldLabel>
             <Combobox
               id="group"
               value={value}
               isClearable={false}
               onValueChange={onChange}
-              placeholder="Select group..."
+              placeholder="选择用户组..."
               searchAriaLabel="Search groups"
               autoFocus
               isError={Boolean(error)}
@@ -101,14 +101,14 @@ export const OrgGroupLinkForm = ({ onClose }: Props) => {
         name="role"
         render={({ field: { onChange, value }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="role">Role</FieldLabel>
+            <FieldLabel htmlFor="role">角色</FieldLabel>
             <Combobox
               id="role"
               value={value}
               isClearable={false}
               onValueChange={onChange}
               options={roles ?? []}
-              placeholder="Select role..."
+              placeholder="选择角色..."
               searchAriaLabel="Search roles"
               isError={Boolean(error)}
               getOptionValue={(option) => option.slug}
@@ -122,7 +122,7 @@ export const OrgGroupLinkForm = ({ onClose }: Props) => {
       />
       <DialogFooter>
         <Button variant="ghost" type="button" onClick={() => onClose()}>
-          Cancel
+          取消
         </Button>
         <Button
           variant={scopeVariant}
@@ -130,7 +130,7 @@ export const OrgGroupLinkForm = ({ onClose }: Props) => {
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          Link
+          关联
         </Button>
       </DialogFooter>
     </form>

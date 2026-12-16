@@ -46,17 +46,13 @@ export const DatabricksSyncFields = () => {
               id="secret-sync-databricks-scope-label"
               htmlFor="secret-sync-databricks-scope"
             >
-              Secret Scope
+              密钥作用域
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Infisical recommends creating a designated Databricks secret scope for your sync
-                  to prevent removal of secrets not managed by Infisical. Ensure that you&apos;ve
-                  created the secret scope in the selected workspace, the service principal has been
-                  assigned to the respective workspace and that your service principal has write
-                  permissions for the specified secret scope.
+                  Infisical 建议为您的同步创建一个专用的 Databricks 密钥作用域，以防止删除非 Infisical 管理的密钥。请确保您已在所选工作空间中创建该密钥作用域，已将服务主体分配给相应工作空间，并且您的服务主体对指定的密钥作用域拥有写入权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -71,7 +67,7 @@ export const DatabricksSyncFields = () => {
                 value={secretScopes.find((scope) => scope.name === value) ?? null}
                 onValueChange={(option) => onChange(option?.name ?? null)}
                 options={secretScopes}
-                placeholder="Select a secret scope..."
+                placeholder="选择密钥作用域..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal

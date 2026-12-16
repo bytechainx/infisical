@@ -160,7 +160,7 @@ export const AgentVaultMcpGatewaysPage = () => {
     try {
       if (!toDelete) return;
       await deleteMcpGateway.mutateAsync(toDelete.id);
-      createNotification({ text: `MCP gateway "${toDelete.name}" deleted`, type: "success" });
+      createNotification({ text: `MCP 网关“${toDelete.name}”已删除`, type: "success" });
       setToDelete(null);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -172,7 +172,7 @@ export const AgentVaultMcpGatewaysPage = () => {
 
     try {
       await revokeMcpGateway.mutateAsync(toRevoke.id);
-      createNotification({ text: `MCP gateway "${toRevoke.name}" revoked`, type: "success" });
+      createNotification({ text: `MCP 网关“${toRevoke.name}”已吊销`, type: "success" });
       setToRevoke(null);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -193,28 +193,28 @@ export const AgentVaultMcpGatewaysPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="MCP Gateways" />
+      <PageTitle title="MCP 网关" />
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={GlobeIcon}
-        title="MCP Gateways"
-        description="Manage the MCP gateways that let agents access your MCP services via one URL."
+        title="MCP 网关"
+        description="管理让 Agent 通过单个 URL 访问您的 MCP 服务的 MCP 网关。"
       />
 
       <Card>
         <CardHeader>
           <CardTitle>
-            MCP Gateways
+            MCP 网关
             <DocumentationLinkBadge href={AgentVaultDocsUrls.mcpGateways} />
           </CardTitle>
           <CardDescription>
-            Members connect apps to your MCP services through one of these.
+            成员可通过其中任一方式将应用连接到您的 MCP 服务。
           </CardDescription>
           {canCreate && (
             <CardAction>
               <Button variant="av" onClick={() => setIsCreateOpen(true)}>
                 <PlusIcon />
-                Create MCP Gateway
+                创建 MCP 网关
               </Button>
             </CardAction>
           )}
@@ -224,11 +224,11 @@ export const AgentVaultMcpGatewaysPage = () => {
           <CardContent>
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No MCP gateways yet</EmptyTitle>
+                <EmptyTitle>暂无 MCP 网关</EmptyTitle>
                 <EmptyDescription>
                   {canCreate
-                    ? "Create an MCP gateway and start it where apps can reach it."
-                    : "Ask an admin to set one up."}
+                    ? "创建 MCP 网关并在应用可访问的位置启动它。"
+                    : "请联系管理员进行设置。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -243,17 +243,17 @@ export const AgentVaultMcpGatewaysPage = () => {
                   sortDirection={sortColumn === SortColumn.Name ? sortDirection : "none"}
                   onSortChange={(direction) => handleSort(SortColumn.Name, direction)}
                 >
-                  Name
+                  名称
                   <ChevronDownIcon className={sortIconClassName(SortColumn.Name)} />
                 </TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>状态</TableHead>
                 <TableHead className="w-2/5">MCP URL</TableHead>
                 {showsSettings && (
                   <TableHead
                     sortDirection={sortColumn === SortColumn.Created ? sortDirection : "none"}
                     onSortChange={(direction) => handleSort(SortColumn.Created, direction)}
                   >
-                    Created
+                    已创建
                     <ChevronDownIcon className={sortIconClassName(SortColumn.Created)} />
                   </TableHead>
                 )}
@@ -332,7 +332,7 @@ export const AgentVaultMcpGatewaysPage = () => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label="Open MCP gateway actions"
+                              aria-label="打开 MCP 网关操作"
                             >
                               <MoreHorizontalIcon />
                             </IconButton>
@@ -341,13 +341,13 @@ export const AgentVaultMcpGatewaysPage = () => {
                             {showsSettings && (
                               <DropdownMenuItem onClick={() => setToEdit(mcpGateway)}>
                                 <PencilIcon />
-                                Edit Settings
+                                编辑设置
                               </DropdownMenuItem>
                             )}
                             {canIssueTokens && (
                               <DropdownMenuItem onClick={() => setToRotate(mcpGateway)}>
                                 <RefreshCwIcon />
-                                Rotate MCP Gateway Token
+                                轮换 MCP 网关令牌
                               </DropdownMenuItem>
                             )}
                             {canRevoke && (
@@ -356,7 +356,7 @@ export const AgentVaultMcpGatewaysPage = () => {
                                 onClick={() => setToRevoke(mcpGateway)}
                               >
                                 <BanIcon />
-                                Revoke Access
+                                撤销访问
                               </DropdownMenuItem>
                             )}
                             {canDelete && (
@@ -365,7 +365,7 @@ export const AgentVaultMcpGatewaysPage = () => {
                                 onClick={() => setToDelete(mcpGateway)}
                               >
                                 <TrashIcon />
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>
@@ -428,13 +428,13 @@ export const AgentVaultMcpGatewaysPage = () => {
             <AlertDialogMedia>
               <TriangleAlertIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Rotate Token for &quot;{toRotate?.name}&quot;</AlertDialogTitle>
+            <AlertDialogTitle>轮换令牌 "{toRotate?.name}&quot;</AlertDialogTitle>
             <AlertDialogDescription>
-              The current token will stop working. Restart the MCP gateway with the new token.
+              当前令牌将会失效。请使用新令牌重启 MCP 网关。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={rotateMcpGatewayToken.isPending}
@@ -443,7 +443,7 @@ export const AgentVaultMcpGatewaysPage = () => {
                 await handleRotate();
               }}
             >
-              Rotate
+              轮换
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -454,8 +454,8 @@ export const AgentVaultMcpGatewaysPage = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setToRevoke(null);
         }}
-        title={`Revoke "${toRevoke?.name}"`}
-        description="Apps connected through this MCP gateway stop working. To bring it back, rotate its token."
+        title={`吊销“${toRevoke?.name}”`}
+        description="通过此 MCP 网关连接的应用将停止工作。如需恢复，请轮换其令牌。"
         confirmKey={toRevoke?.name ?? ""}
         confirmLabel="Revoke Access"
         isPending={revokeMcpGateway.isPending}
@@ -467,8 +467,8 @@ export const AgentVaultMcpGatewaysPage = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setToDelete(null);
         }}
-        title={`Delete "${toDelete?.name}"`}
-        description="This disconnects the apps connected through this MCP gateway, and members connect them again through another MCP gateway. Running MCP gateways stop serving them at their next poll. This cannot be undone."
+        title={`删除“${toDelete?.name}”`}
+        description="这将断开通过此 MCP 网关连接的应用，成员需通过其他 MCP 网关重新连接。正在运行的 MCP 网关将在下次轮询时停止为其提供服务。此操作无法撤销。"
         confirmKey={toDelete?.name ?? ""}
         isPending={deleteMcpGateway.isPending}
         onConfirm={handleDelete}

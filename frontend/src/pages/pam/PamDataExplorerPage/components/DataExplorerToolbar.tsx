@@ -118,7 +118,7 @@ export const DataExplorerToolbar = ({
             <div className="h-4 w-px bg-border" />
             <Button variant="outline" size="xs" onClick={onAddRecord} className="gap-1">
               <PlusIcon className="size-3" />
-              Add record
+              添加记录
             </Button>
           </>
         )}
@@ -126,7 +126,7 @@ export const DataExplorerToolbar = ({
         {selectedRowCount > 0 && canEditRows && (
           <Button variant="danger" size="xs" onClick={onDeleteSelected} className="gap-1">
             <Trash2Icon className="size-3" />
-            Delete {selectedRowCount} record{selectedRowCount !== 1 ? "s" : ""}
+            删除 {selectedRowCount} 记录{selectedRowCount !== 1 ? "s" : ""}
           </Button>
         )}
 
@@ -141,11 +141,11 @@ export const DataExplorerToolbar = ({
               className="gap-1"
             >
               <SaveIcon className="size-3" />
-              Save {changeCount} change{changeCount !== 1 ? "s" : ""}
+              保存 {changeCount} 更改{changeCount !== 1 ? "s" : ""}
             </Button>
             <Button variant="ghost" size="xs" onClick={onDiscard} className="gap-1 underline">
               <UndoIcon className="size-3" />
-              Discard changes
+              放弃更改
             </Button>
           </>
         )}
@@ -164,7 +164,7 @@ export const DataExplorerToolbar = ({
             <TooltipTrigger asChild>
               <span className="flex items-center gap-1 text-xs text-warning">
                 <TriangleAlertIcon className="size-3" />
-                Row limit
+                行数限制
               </span>
             </TooltipTrigger>
             <TooltipContent>{rowLimitNotice}</TooltipContent>
@@ -283,11 +283,11 @@ const LimitOffsetPopover = ({
       <PopoverTrigger asChild>
         <Button variant="ghost" size="xs" className="text-muted">
           {rangeStart === 0 && offset > 0 ? (
-            "No more rows"
+            "没有更多行"
           ) : (
             <>
               {rangeStart} - {rangeEnd}
-              {totalCount === null ? "" : ` of ${totalCount}`}
+              {totalCount === null ? "" : `${totalCount} 的`}
             </>
           )}
         </Button>
@@ -296,7 +296,7 @@ const LimitOffsetPopover = ({
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <div className="flex flex-col items-center gap-1">
-              <span className="text-[10px] font-medium text-accent">Limit</span>
+              <span className="text-[10px] font-medium text-accent">限制</span>
               <input
                 type="number"
                 value={limitInput}
@@ -311,7 +311,7 @@ const LimitOffsetPopover = ({
               />
             </div>
             <div className="flex flex-col items-center gap-1">
-              <span className="text-[10px] font-medium text-accent">Offset</span>
+              <span className="text-[10px] font-medium text-accent">偏移量</span>
               <input
                 type="number"
                 value={offsetInput}
@@ -336,7 +336,7 @@ const LimitOffsetPopover = ({
             disabled={Boolean(limitError || offsetError)}
             className="w-full"
           >
-            Apply
+            应用
           </Button>
         </div>
       </PopoverContent>

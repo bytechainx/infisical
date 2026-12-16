@@ -12,11 +12,11 @@ export const WindmillSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Workspace</DetailLabel>
+        <DetailLabel>工作区</DetailLabel>
         <DetailValue>{workspace}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{path}</DetailValue>
       </Detail>
     </>

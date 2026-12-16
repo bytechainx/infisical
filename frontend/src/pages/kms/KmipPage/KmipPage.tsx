@@ -19,7 +19,7 @@ export const KmipPage = () => {
           <PageHeader
             scope={ProjectType.KMS}
             title="KMIP"
-            description="Integrate with Infisical KMS via Key Management Interoperability Protocol."
+            description="通过密钥管理互操作协议 (KMIP) 与 Infisical KMS 集成。"
           />
           <ProjectPermissionCan
             renderGuardBanner

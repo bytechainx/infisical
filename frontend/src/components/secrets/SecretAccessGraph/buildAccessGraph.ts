@@ -151,7 +151,7 @@ export const buildAccessGraph = ({
 
   nodes.push(
     bandLabelNode("band-readers", MARGIN, COLUMN_TOP, {
-      label: `Can read · ${orderedReaders.length}`,
+      label: `可读取 · ${orderedReaders.length}`,
       detail: "users and machine identities, directly or through a group"
     })
   );

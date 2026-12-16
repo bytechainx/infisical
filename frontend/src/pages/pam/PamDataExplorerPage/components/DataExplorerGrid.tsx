@@ -323,8 +323,8 @@ export const DataExplorerGrid = ({
         return dataResult.rows.length;
       } catch (err) {
         createNotification({
-          title: "Failed to load data",
-          text: err instanceof Error ? err.message : "Unknown error",
+          title: "加载数据失败",
+          text: err instanceof Error ? err.message : "未知错误",
           type: "error"
         });
         return -1;
@@ -480,7 +480,7 @@ export const DataExplorerGrid = ({
         try {
           await executeStatements(deleteStatements);
           createNotification({
-            text: `Deleted ${deleteStatements.length} row${deleteStatements.length !== 1 ? "s" : ""}`,
+            text: `已删除 ${deleteStatements.length} 行${deleteStatements.length !== 1 ? "s" : ""}`,
             type: "success"
           });
           const rowCount = await fetchData(offset, pageSize, filters, sorts);
@@ -489,8 +489,8 @@ export const DataExplorerGrid = ({
           }
         } catch (err) {
           createNotification({
-            title: "Delete failed",
-            text: err instanceof Error ? err.message : "Unknown error",
+            title: "删除失败",
+            text: err instanceof Error ? err.message : "未知错误",
             type: "error"
           });
         }
@@ -572,7 +572,7 @@ export const DataExplorerGrid = ({
       });
 
       if (statements.length === 0) {
-        createNotification({ text: "No changes to save", type: "info" });
+        createNotification({ text: "没有要保存的更改", type: "info" });
         setIsSaving(false);
         return;
       }
@@ -580,8 +580,8 @@ export const DataExplorerGrid = ({
       // A masked cell opens with the placeholder in it, so saving it as is would overwrite the hidden value.
       if (keepsPlaceholder) {
         createNotification({
-          title: "Save failed",
-          text: `A changed cell still contains ${MASKED_VALUE}, which would overwrite the hidden value. Replace the whole value, or discard the change.`,
+          title: "保存失败",
+          text: `已修改的单元格仍包含 ${MASKED_VALUE}，这会覆盖隐藏的值。请替换整个值，或放弃更改。`,
           type: "error"
         });
         setIsSaving(false);
@@ -592,8 +592,8 @@ export const DataExplorerGrid = ({
       const MAX_QUERY_SIZE = 50 * 1024;
       if (combined.length > MAX_QUERY_SIZE) {
         createNotification({
-          title: "Save failed",
-          text: "Changes are too large to save at once. Try saving fewer or smaller changes.",
+          title: "保存失败",
+          text: "更改内容过大，无法一次性保存。请尝试分批保存或减少单次更改量。",
           type: "error"
         });
         setIsSaving(false);
@@ -602,15 +602,15 @@ export const DataExplorerGrid = ({
 
       await executeStatements(statements);
       createNotification({
-        text: `Saved ${statements.length} change${statements.length !== 1 ? "s" : ""}`,
+        text: `已保存 ${statements.length} 项更改${statements.length !== 1 ? "s" : ""}`,
         type: "success"
       });
 
       await fetchData(offset, pageSize, filters, sorts);
     } catch (err) {
       createNotification({
-        title: "Save failed",
-        text: err instanceof Error ? err.message : "Unknown error",
+        title: "保存失败",
+        text: err instanceof Error ? err.message : "未知错误",
         type: "error"
       });
     } finally {
@@ -745,7 +745,7 @@ export const DataExplorerGrid = ({
       try {
         await executeStatements(deleteStatements);
         createNotification({
-          text: `Deleted ${deleteStatements.length} row${deleteStatements.length !== 1 ? "s" : ""}`,
+          text: `已删除 ${deleteStatements.length} 行${deleteStatements.length !== 1 ? "s" : ""}`,
           type: "success"
         });
         const rowCount = await fetchData(offset, pageSize, filters, sorts);
@@ -754,8 +754,8 @@ export const DataExplorerGrid = ({
         }
       } catch (err) {
         createNotification({
-          title: "Delete failed",
-          text: err instanceof Error ? err.message : "Unknown error",
+          title: "删除失败",
+          text: err instanceof Error ? err.message : "未知错误",
           type: "error"
         });
       }

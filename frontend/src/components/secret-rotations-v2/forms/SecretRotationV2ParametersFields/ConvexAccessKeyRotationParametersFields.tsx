@@ -18,14 +18,14 @@ export const ConvexAccessKeyRotationParametersFields = () => {
       control={control}
       render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
-          <FieldLabelWithTooltip htmlFor="convex-name-prefix">Name Prefix</FieldLabelWithTooltip>
+          <FieldLabelWithTooltip htmlFor="convex-name-prefix">名称前缀</FieldLabelWithTooltip>
           <Input
             ref={ref}
             id="convex-name-prefix"
             value={value}
             onBlur={onBlur}
             onChange={onChange}
-            placeholder="e.g. infisical-rotation"
+            placeholder="例如 infisical-rotation"
             isError={Boolean(error)}
           />
           <FieldError>{error?.message}</FieldError>

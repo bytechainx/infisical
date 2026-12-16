@@ -11,12 +11,12 @@ type Tone = "warn" | "ok" | "bad" | "neutral";
 type Status = { label: string; tone: Tone; icon: IconName };
 
 const STATUS: Record<string, Status> = {
-  [PamAccessRequestStatus.Pending]: { label: "Pending review", tone: "warn", icon: "clock" },
-  [PamAccessRequestStatus.Approved]: { label: "Approved", tone: "ok", icon: "check-c" },
-  [PamAccessRequestStatus.Rejected]: { label: "Rejected", tone: "bad", icon: "x" },
-  [PamAccessRequestStatus.Expired]: { label: "Expired", tone: "neutral", icon: "clock" },
-  [PamAccessRequestStatus.Cancelled]: { label: "Cancelled", tone: "neutral", icon: "minus" },
-  [PamAccessGrantStatus.Revoked]: { label: "Revoked", tone: "bad", icon: "lock" }
+  [PamAccessRequestStatus.Pending]: { label: "待审核", tone: "warn", icon: "clock" },
+  [PamAccessRequestStatus.Approved]: { label: "已批准", tone: "ok", icon: "check-c" },
+  [PamAccessRequestStatus.Rejected]: { label: "已拒绝", tone: "bad", icon: "x" },
+  [PamAccessRequestStatus.Expired]: { label: "已过期", tone: "neutral", icon: "clock" },
+  [PamAccessRequestStatus.Cancelled]: { label: "已取消", tone: "neutral", icon: "minus" },
+  [PamAccessGrantStatus.Revoked]: { label: "已撤销", tone: "bad", icon: "lock" }
 };
 
 const grantExpired = (request: TPamAccessRequest) =>
@@ -28,7 +28,7 @@ export const requestStatus = (request: TPamAccessRequest): Status => {
     if (request.grantStatus === PamAccessGrantStatus.Revoked)
       return STATUS[PamAccessGrantStatus.Revoked];
     if (grantExpired(request)) return STATUS[PamAccessRequestStatus.Expired];
-    if (request.autoApprovedAt) return { label: "Auto-approved", tone: "ok", icon: "check-c" };
+    if (request.autoApprovedAt) return { label: "已自动批准", tone: "ok", icon: "check-c" };
   }
   return STATUS[request.status] ?? STATUS[PamAccessRequestStatus.Pending];
 };

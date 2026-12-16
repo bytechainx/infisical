@@ -18,23 +18,23 @@ const sapHanaConnectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "hana.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "SYSTEM",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
@@ -59,7 +59,7 @@ const SapHanaFields = () => (
         layout="labeled"
       />
     </DynamicSecretProviderGroup>
-    <StatementAccordion title="Modify SQL Statements" fields={sapHanaAdvancedFields} />
+    <StatementAccordion title="修改 SQL 语句" fields={sapHanaAdvancedFields} />
   </>
 );
 

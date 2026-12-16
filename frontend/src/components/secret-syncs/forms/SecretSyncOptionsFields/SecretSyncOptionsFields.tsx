@@ -183,7 +183,7 @@ export const SecretSyncOptionsFields = ({ hideInitialSync, children }: Props) =>
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel htmlFor="initial-sync-behavior" className="flex items-center gap-1.5">
-                  Initial sync behavior
+                  初始同步行为
                   {syncOption?.canImportSecrets && (
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -192,8 +192,8 @@ export const SecretSyncOptionsFields = ({ hideInitialSync, children }: Props) =>
                       <TooltipContent className="max-w-lg">
                         <div className="flex flex-col gap-3">
                           <p>
-                            Specify how Infisical should resolve the initial sync to{" "}
-                            {destinationName}. The following options are available:
+                            指定 Infisical 应如何将初始同步解析为{" "}
+                            {destinationName}。可用选项如下：
                           </p>
                           <ul className="flex list-disc flex-col gap-3 pl-4">
                             {Object.values(SECRET_SYNC_INITIAL_SYNC_BEHAVIOR_MAP).map((details) => {
@@ -218,7 +218,7 @@ export const SecretSyncOptionsFields = ({ hideInitialSync, children }: Props) =>
                     isError={Boolean(error)}
                     className="w-full"
                   >
-                    <SelectValue placeholder="Select an option..." />
+                    <SelectValue placeholder="选择一个选项..." />
                   </SelectTrigger>
                   <SelectContent>
                     {initialSyncBehaviorEntries.map(([key, details]) => {
@@ -246,11 +246,9 @@ export const SecretSyncOptionsFields = ({ hideInitialSync, children }: Props) =>
             <Field className="mb-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="disable-secret-deletion">Prevent secret deletion</Label>
+                  <Label htmlFor="disable-secret-deletion">防止删除密钥</Label>
                   <FieldDescription>
-                    Infisical will add and update secrets in {destinationName} but never delete
-                    them. Turn this off to let syncs remove any secrets in {destinationName} that
-                    are not in Infisical.
+                    Infisical 将在以下位置添加和更新密钥 {destinationName} 但绝不删除它们。关闭此选项以允许同步移除 {destinationName} 不存在于 Infisical 中的。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -276,16 +274,16 @@ export const SecretSyncOptionsFields = ({ hideInitialSync, children }: Props) =>
                     <AlertDialogMedia>
                       <AlertTriangleIcon className="text-warning" />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>Allow Secret Deletion</AlertDialogTitle>
+                    <AlertDialogTitle>允许删除密钥</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Turning off &quot;Prevent secret deletion&quot; lets a sync delete secrets in{" "}
-                      {destinationName} that are not managed by Infisical.
+                      关闭“防止删除密钥”后，同步操作可删除以下位置中的密钥：{" "}
+                      {destinationName} 不由 Infisical 管理的。
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Keep Protection On</AlertDialogCancel>
+                    <AlertDialogCancel>保持保护开启</AlertDialogCancel>
                     <AlertDialogAction variant="project" onClick={() => onChange(false)}>
-                      Allow Deletion
+                      允许删除
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

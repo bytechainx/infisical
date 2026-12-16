@@ -109,13 +109,13 @@ export const SigningOperationsTable = ({ signer, signerId }: Props) => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Signing History</CardTitle>
-          <CardDescription>Trail of signing operations on this signer.</CardDescription>
+          <CardTitle>签名历史</CardTitle>
+          <CardDescription>此签名者的签名操作记录。</CardDescription>
           {signer.status !== SignerStatus.Revoked &&
             signer.status !== SignerStatus.RevocationPending && (
               <CardAction>
                 <Button variant="neutral" size="sm" onClick={() => setIsConnectOpen(true)}>
-                  Set up signing
+                  配置签名
                 </Button>
               </CardAction>
             )}
@@ -125,11 +125,11 @@ export const SigningOperationsTable = ({ signer, signerId }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Timestamp</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Algorithm</TableHead>
-                  <TableHead>Data Hash</TableHead>
-                  <TableHead>Actor</TableHead>
+                  <TableHead>时间戳</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>算法</TableHead>
+                  <TableHead>数据哈希</TableHead>
+                  <TableHead>参与者</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -196,10 +196,10 @@ export const SigningOperationsTable = ({ signer, signerId }: Props) => {
           {!isLoading && operations.length === 0 && (
             <Empty className="border border-solid">
               <EmptyHeader>
-                <EmptyTitle>No signing activity yet</EmptyTitle>
+                <EmptyTitle>暂无签名活动</EmptyTitle>
                 <EmptyDescription>
                   {getSignerRevocationNote(signer, { isDetailed: true }) ??
-                    "Set up a signing tool on your machine to start signing with this Signer."}
+                    "在您的计算机上配置签名工具，即可开始使用此签名者进行签名。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>

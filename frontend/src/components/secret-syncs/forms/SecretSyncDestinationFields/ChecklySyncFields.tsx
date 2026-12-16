@@ -61,7 +61,7 @@ export const ChecklySyncFields = () => {
               id="secret-sync-checkly-account-id-label"
               htmlFor="secret-sync-checkly-account-id"
             >
-              Select an account
+              选择账户
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -80,7 +80,7 @@ export const ChecklySyncFields = () => {
                   setValue("destinationConfig.groupName", undefined);
                 }}
                 options={accounts}
-                placeholder="Select an account..."
+                placeholder="选择账户..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -101,7 +101,7 @@ export const ChecklySyncFields = () => {
               id="secret-sync-checkly-group-id-label"
               htmlFor="secret-sync-checkly-group-id"
             >
-              Select a group (Optional)
+              选择用户组（可选）
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -126,14 +126,14 @@ export const ChecklySyncFields = () => {
                   setValue("destinationConfig.groupName", undefined);
                 }}
                 options={groups}
-                placeholder="Select a group..."
+                placeholder="选择一个用户组..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
                 modal
               />
               <FieldDescription id="secret-sync-checkly-group-id-description">
-                If provided, secrets will be scoped to a check group instead
+                如果提供此项，密钥的作用域将限定为该检查组
               </FieldDescription>
               <FieldError id="secret-sync-checkly-group-id-error" errors={[error]} />
             </FieldContent>

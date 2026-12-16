@@ -38,7 +38,7 @@ export const AuditLogStreamFormFooter = ({
         {submitLabel}
       </Button>
       <Button type="button" variant="outline" onClick={onCancel} isDisabled={isSubmitting}>
-        Cancel
+        取消
       </Button>
     </SheetFooter>
   );

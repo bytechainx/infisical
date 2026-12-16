@@ -104,7 +104,7 @@ export const IdentityTokenModal = ({ popUp, handlePopUpToggle }: Props) => {
     }
 
     createNotification({
-      text: `Successfully ${popUp?.token?.data ? "updated" : "created"} token`,
+      text: `已成功 ${popUp?.token?.data ? "updated" : "created"} 令牌`,
       type: "success"
     });
 
@@ -117,8 +117,8 @@ export const IdentityTokenModal = ({ popUp, handlePopUpToggle }: Props) => {
     <Dialog open={popUp?.token?.isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>{isUpdate ? "Update Access Token" : "Create Access Token"}</DialogTitle>
-          {hasToken && <DialogDescription>We will only show this token once</DialogDescription>}
+          <DialogTitle>{isUpdate ? "更新访问令牌" : "创建访问令牌"}</DialogTitle>
+          {hasToken && <DialogDescription>此令牌仅会显示一次</DialogDescription>}
         </DialogHeader>
         {!hasToken ? (
           <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
@@ -128,11 +128,11 @@ export const IdentityTokenModal = ({ popUp, handlePopUpToggle }: Props) => {
               name="name"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="token-name">Name</FieldLabel>
+                  <FieldLabel htmlFor="token-name">名称</FieldLabel>
                   <Input
                     {...field}
                     id="token-name"
-                    placeholder="My Token"
+                    placeholder="我的令牌"
                     isError={Boolean(error)}
                     autoComplete="off"
                     name="token-name"
@@ -143,7 +143,7 @@ export const IdentityTokenModal = ({ popUp, handlePopUpToggle }: Props) => {
             />
             <DialogFooter>
               <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -151,17 +151,17 @@ export const IdentityTokenModal = ({ popUp, handlePopUpToggle }: Props) => {
                 isPending={isSubmitting}
                 isDisabled={isSubmitting}
               >
-                {isUpdate ? "Update" : "Create"}
+                {isUpdate ? "更新" : "创建"}
               </Button>
             </DialogFooter>
           </form>
         ) : (
           <>
             <ButtonGroup className="w-full">
-              <Input value={token} readOnly aria-label="Access token" className="font-mono" />
+              <Input value={token} readOnly aria-label="访问令牌" className="font-mono" />
               <IconButton
                 variant="outline"
-                aria-label="Copy to clipboard"
+                aria-label="复制到剪贴板"
                 onClick={async () => {
                   if (!(await copyToClipboardOrNotify(token))) return;
                   setCopyTextToken("Copied");
@@ -172,7 +172,7 @@ export const IdentityTokenModal = ({ popUp, handlePopUpToggle }: Props) => {
             </ButtonGroup>
             <DialogFooter>
               <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-                Close
+                关闭
               </Button>
             </DialogFooter>
           </>

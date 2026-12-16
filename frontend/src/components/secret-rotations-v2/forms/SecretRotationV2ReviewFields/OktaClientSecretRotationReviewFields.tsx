@@ -17,12 +17,12 @@ export const OktaClientSecretRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="App ID">{parameters.clientId}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="应用 ID">{parameters.clientId}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Client ID">{clientId}</ReviewField>
-        <ReviewField label="Client Secret">{clientSecret}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="客户端 ID">{clientId}</ReviewField>
+        <ReviewField label="客户端密钥">{clientSecret}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

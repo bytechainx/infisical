@@ -68,7 +68,7 @@ const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(
                 backgroundColor: isValidHex ? localColor : undefined
               }}
               disabled={disabled}
-              aria-label="Pick a color"
+              aria-label="选择颜色"
             />
           </PopoverTrigger>
           <PopoverContent className="w-[220px] p-0" align="end">

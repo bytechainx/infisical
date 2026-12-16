@@ -9,7 +9,7 @@ import {
 export const agentVaultDescriptionSchema = z
   .string()
   .trim()
-  .max(256, "A description can be at most 256 characters")
+  .max(256, "描述最多可包含 256 个字符")
   .regex(AGENT_VAULT_NO_CONTROL_CHARS_RE, AGENT_VAULT_NO_CONTROL_CHARS_MESSAGE);
 
 export const AGENT_VAULT_SERVICE_DESCRIPTION_MESSAGE =

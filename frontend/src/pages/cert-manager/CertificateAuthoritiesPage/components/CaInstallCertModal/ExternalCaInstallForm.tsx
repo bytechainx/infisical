@@ -32,7 +32,7 @@ import { UsePopUpState } from "@app/hooks/usePopUp";
 import { PathLengthDescription, PathLengthSelect, useLockedPathLength } from "./PathLengthSelect";
 
 const schema = z.object({
-  maxPathLength: z.string().min(1, "Select a path length"),
+  maxPathLength: z.string().min(1, "选择路径长度"),
   certificate: z.string().min(1),
   certificateChain: z.string().min(1)
 });
@@ -92,7 +92,7 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
     reset();
 
     createNotification({
-      text: "Successfully installed certificate for CA",
+      text: "CA 证书安装成功",
       type: "success"
     });
     handlePopUpToggle("installCaCert", false);
@@ -112,13 +112,13 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
             name="maxPathLength"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Path Length</FieldLabel>
+                <FieldLabel>路径长度</FieldLabel>
                 <PathLengthSelect
                   value={value}
                   onChange={onChange}
                   lockedPathLength={lockedPathLength}
                   isError={Boolean(error)}
-                  placeholder="Select a path length"
+                  placeholder="选择路径长度"
                 />
                 <PathLengthDescription isLocked={isPathLengthLocked} />
                 <FieldError errors={[error]} />
@@ -128,13 +128,13 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           {maxPathLength !== "" && (
             <Field>
               <div className="flex items-center justify-between">
-                <FieldLabel>Certificate Signing Request</FieldLabel>
+                <FieldLabel>证书签名请求</FieldLabel>
                 <div className="flex items-center gap-1">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <CopyButton value={csr ?? ""} ariaLabel="Copy CSR" disabled={!isCsrReady} />
                     </TooltipTrigger>
-                    <TooltipContent>Copy CSR</TooltipContent>
+                    <TooltipContent>复制 CSR</TooltipContent>
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -142,20 +142,20 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                         type="button"
                         variant="ghost"
                         size="xs"
-                        aria-label="Download CSR"
+                        aria-label="下载 CSR"
                         isDisabled={!isCsrReady}
                         onClick={() => csr && downloadTxtFile("csr.pem", csr)}
                       >
                         <DownloadIcon />
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>Download CSR</TooltipContent>
+                    <TooltipContent>下载 CSR</TooltipContent>
                   </Tooltip>
                 </div>
               </div>
               <div className="relative">
                 <ScrollableContent
-                  aria-label="Certificate signing request"
+                  aria-label="证书签名请求"
                   size="sm"
                   edgeBehavior="fade"
                   outline={false}
@@ -170,7 +170,7 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                         size="xs"
                         onClick={() => refetchCsr()}
                       >
-                        Retry
+                        重试
                       </Button>
                     </div>
                   )}
@@ -186,13 +186,13 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                   )}
                   {!showCsrError && !csr && (
                     <div className="flex h-40 items-center justify-center">
-                      <Spinner size="sm" label="Generating CSR" />
+                      <Spinner size="sm" label="正在生成 CSR" />
                     </div>
                   )}
                 </ScrollableContent>
                 {!showCsrError && csr && !isCsrReady && (
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                    <Spinner size="sm" label="Generating CSR" />
+                    <Spinner size="sm" label="正在生成 CSR" />
                   </div>
                 )}
               </div>
@@ -203,11 +203,11 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
             name="certificate"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="ca-install-certificate">Certificate Body</FieldLabel>
+                <FieldLabel htmlFor="ca-install-certificate">证书正文</FieldLabel>
                 <TextArea
                   {...field}
                   id="ca-install-certificate"
-                  placeholder="PEM-encoded certificate..."
+                  placeholder="PEM 编码的证书..."
                   rows={6}
                   isError={Boolean(error)}
                 />
@@ -220,11 +220,11 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
             name="certificateChain"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="ca-install-certificate-chain">Certificate Chain</FieldLabel>
+                <FieldLabel htmlFor="ca-install-certificate-chain">证书链</FieldLabel>
                 <TextArea
                   {...field}
                   id="ca-install-certificate-chain"
-                  placeholder="PEM-encoded certificate chain..."
+                  placeholder="PEM 编码的证书链..."
                   rows={6}
                   isError={Boolean(error)}
                 />
@@ -237,11 +237,11 @@ export const ExternalCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Install
+          安装
         </Button>
       </DialogFooter>
     </form>

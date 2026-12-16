@@ -9,12 +9,12 @@ export const DigitalOceanAppPlatformSyncDestinationSchema = BaseSecretSyncSchema
     destinationConfig: z.object({
       appId: z
         .string()
-        .min(1, "App ID is required")
-        .max(255, "App ID must be less than 255 characters"),
+        .min(1, "应用 ID 为必填项")
+        .max(255, "应用 ID 必须少于 255 个字符"),
       appName: z
         .string()
-        .min(1, "Account Name is required")
-        .max(255, "App Name must be less than 255 characters")
+        .min(1, "账户名称为必填项")
+        .max(255, "应用名称必须少于 255 个字符")
     })
   })
 );

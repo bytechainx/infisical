@@ -204,7 +204,7 @@ export const IdentityTlsCertAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
     reset();
@@ -214,8 +214,8 @@ export const IdentityTlsCertAuthForm = ({
     <form id={IDENTITY_AUTH_FORM_ID} onSubmit={handleSubmit(onFormSubmit)}>
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -225,14 +225,13 @@ export const IdentityTlsCertAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="caCertificate" className="inline-flex items-center gap-1.5">
-                    CA Certificate
+                    CA 证书
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        A PEM-encoded CA certificate. This will be used to validate client
-                        certificate.
+                        PEM 编码的 CA 证书，将用于验证客户端证书。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -257,14 +256,13 @@ export const IdentityTlsCertAuthForm = ({
                     htmlFor="allowedCommonNames"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Allowed Common Names (optional)
+                    允许的通用名称（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        Comma separated common names allowed to authenticate against the identity.
-                        Leave empty to allow any certificate.
+                        允许用于此身份认证的通用名称（以英文逗号分隔）。留空则允许任何证书。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -284,15 +282,13 @@ export const IdentityTlsCertAuthForm = ({
                     htmlFor="allowedSubjectAltNames"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Allowed Subject Alternative Names (optional)
+                    允许的主体备用名称（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        Subject alternative names allowed to authenticate against the identity, one
-                        per line. Prefix entries by type (URI:, DNS:, IP:, EMAIL:). Bare entries are
-                        treated as DNS names. Leave empty to skip SAN validation.
+                        允许用于验证该身份的主题备用名称 (SAN)，每行一个。请按类型添加前缀（URI:、DNS:、IP:、EMAIL:）。无前缀条目将视为 DNS 名称。留空则跳过 SAN 验证。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -322,17 +318,13 @@ export const IdentityTlsCertAuthForm = ({
                       htmlFor="verifyClientCertificateChain"
                       className="inline-flex items-center gap-1.5"
                     >
-                      Verify Client Certificate Chain
+                      验证客户端证书链
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          When disabled, the CA certificate must be the direct issuer of the
-                          client&apos;s leaf certificate. When enabled, the CA certificate is
-                          treated as a trust anchor and the client-presented chain (leaf plus
-                          intermediates) is validated up to it, supporting issuers that rotate
-                          beneath a stable root such as SPIRE X.509-SVIDs.
+                          禁用时，CA 证书必须是客户端叶证书的直接签发者。启用时，CA 证书将作为信任锚，客户端提供的证书链（叶证书加中间证书）将向上逐级校验至该信任锚，从而支持在稳定根证书下轮换的签发者（如 SPIRE X.509-SVID）。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -355,17 +347,13 @@ export const IdentityTlsCertAuthForm = ({
                       htmlFor="bindAccessTokenToCertificate"
                       className="inline-flex items-center gap-1.5"
                     >
-                      Bind Access Tokens to Client Certificate
+                      将访问令牌绑定到客户端证书
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Access tokens only work on requests that present the same client
-                          certificate used to log in. Your TLS-terminating proxy must forward the
-                          certificate on every API request. On Infisical Cloud, send requests to
-                          port 8443. Turning this on revokes the identity&apos;s existing TLS
-                          Certificate Auth access tokens.
+                          访问令牌仅适用于出示与登录时相同客户端证书的请求。您的 TLS 终止代理必须在每个 API 请求中转发该证书。在 Infisical Cloud 上，请将请求发送至 8443 端口。开启此选项将吊销该身份现有的 TLS 证书认证访问令牌。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -381,12 +369,12 @@ export const IdentityTlsCertAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })
               }
-              tooltip="The IPs or CIDR ranges that access tokens can be used from. By default, each token is given the 0.0.0.0/0, allowing usage from any network address."
+              tooltip="允许使用访问令牌的 IP 或 CIDR 范围。默认情况下，每个令牌都会分配 0.0.0.0/0，允许从任何网络地址使用。"
             />
           </FieldGroup>
         </TabsContent>

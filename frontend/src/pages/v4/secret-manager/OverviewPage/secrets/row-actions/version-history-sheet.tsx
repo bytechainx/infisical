@@ -109,11 +109,11 @@ function VersionItem({
             <span className={styles.versionNumber} data-current={current || undefined}>
               {`v${version.version}`}
             </span>
-            {current && <Badge tone="info">Current</Badge>}
+            {current && <Badge tone="info">当前</Badge>}
             {version.redacted && (
               <Badge tone="outline">
                 <Icon icon={EyeOffIcon} />
-                Redacted
+                已脱敏
               </Badge>
             )}
             <span className={styles.versionTime}>
@@ -126,7 +126,7 @@ function VersionItem({
               {!version.redacted && !hidden && (
                 <>
                   <ActionButton
-                    label="Copy value"
+                    label="复制值"
                     name="copy"
                     onClick={() => {
                       if (loaded !== undefined) {
@@ -138,7 +138,7 @@ function VersionItem({
                     }}
                   />
                   <ActionButton
-                    label={visible ? "Hide value" : "Show value"}
+                    label={visible ? "隐藏值" : "显示值"}
                     name="eye"
                     onClick={() => setVisible(!visible)}
                   />
@@ -146,7 +146,7 @@ function VersionItem({
               )}
               {!managed && !version.redacted && !hidden && !current && (
                 <ActionButton
-                  label="Restore version"
+                  label="恢复版本"
                   icon={RotateCcwIcon}
                   disabledReason={editBlock}
                   onClick={() => {
@@ -157,7 +157,7 @@ function VersionItem({
               )}
               {!managed && !version.redacted && !current && (
                 <ActionButton
-                  label="Redact secret value"
+                  label="脱敏密钥值"
                   name="trash"
                   disabledReason={editBlock}
                   onClick={() => setConfirm("redact")}
@@ -169,12 +169,12 @@ function VersionItem({
         {version.redacted ? (
           <div className={styles.versionValue} data-redacted>
             <span aria-hidden>xxxxxxxxxxxxxxxxxxxx</span>
-            <span className="sr-only">Redacted value</span>
+            <span className="sr-only">已脱敏值</span>
           </div>
         ) : (
-          <Tooltip content={canRead && !hiddenValue ? undefined : "Access denied"}>
+          <Tooltip content={canRead && !hiddenValue ? undefined : "访问被拒绝"}>
             <div className={styles.versionValue}>
-              {visible && !hiddenValue && (value || <span className={styles.muted}>EMPTY</span>)}
+              {visible && !hiddenValue && (value || <span className={styles.muted}>空</span>)}
               {(!visible || hiddenValue) && mask}
             </div>
           </Tooltip>
@@ -185,7 +185,7 @@ function VersionItem({
             icon={actorIcons[version.actorType]}
             size="var(--cipher-size-icon-caption)"
           />
-          {`${version.version === 1 ? "Created" : "Modified"} by ${actorName(version)}`}
+          {`由 ${actorName(version)} ${version.version === 1 ? "Created" : "Modified"}`}
         </span>
       </div>
       <AlertDialog
@@ -200,19 +200,19 @@ function VersionItem({
         >
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {confirm === "redact" ? "Redact secret version" : "Restore secret version"}
+              {confirm === "redact" ? "脱敏密钥版本" : "恢复密钥版本"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {confirm === "redact"
-                ? `Permanently removes the value of version ${version.version}.`
-                : `Overwrites the current value with version ${version.version}.`}
+                ? `永久移除版本 ${version.version} 的值。`
+                : `使用版本 ${version.version} 覆盖当前值。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          {confirm === "restore" && valuePending && <Spinner label="Loading version value" />}
+          {confirm === "restore" && valuePending && <Spinner label="正在加载版本值" />}
           {confirm === "restore" && Boolean(valueError) && (
             <Alert
               tone="bad"
-              title="Could not load this version"
+              title="无法加载此版本"
               actions={
                 <Button
                   variant="outline"
@@ -228,16 +228,16 @@ function VersionItem({
                     }
                   }}
                 >
-                  Retry
+                  重试
                 </Button>
               }
             />
           )}
           {confirm === "restore" && hiddenValue && (
-            <Alert tone="bad" title="You don't have access to this version's value" />
+            <Alert tone="bad" title="您无权访问此版本的值" />
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant={confirm === "redact" ? "destructive" : "default"}
               disabled={confirm === "restore" && !canRestore}
@@ -259,7 +259,7 @@ function VersionItem({
                 onRestore(loaded);
               }}
             >
-              {confirm === "redact" ? "Redact" : "Restore"}
+              {confirm === "redact" ? "脱敏" : "恢复"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -311,7 +311,7 @@ export function VersionHistorySheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent size="md" onOpenAutoFocus={(event) => event.preventDefault()}>
         <SheetHeader>
-          <SheetTitle>Version history</SheetTitle>
+          <SheetTitle>版本历史</SheetTitle>
           <SheetDescription className={styles.subjectLine}>
             <span className={styles.subjectName} data-mono>
               {secret.name}
@@ -321,7 +321,7 @@ export function VersionHistorySheet({
         </SheetHeader>
         <SheetBody>
           {open && isPending && (
-            <Stack gap={24} role="status" aria-label="Loading versions">
+            <Stack gap={24} role="status" aria-label="正在加载版本">
               {[0, 1, 2].map((index) => (
                 <Stack key={index} gap={8}>
                   <Skeleton width={160} height={16} />

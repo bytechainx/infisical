@@ -122,10 +122,10 @@ export function StripePermissionSelector({
   return (
     <Stack gap={8}>
       <Inline justify="between" gap={12} wrap={false}>
-        <FieldLabel id="stripe-permissions-label">Permissions</FieldLabel>
+        <FieldLabel id="stripe-permissions-label">权限</FieldLabel>
         <SmallText muted>{summary}</SmallText>
       </Inline>
-      <FieldDescription>The generated key gets exactly these permissions.</FieldDescription>
+      <FieldDescription>生成的密钥将仅获得这些权限。</FieldDescription>
       <Card size="sm">
         <div role="group" aria-labelledby="stripe-permissions-label">
           <Stack gap={8}>
@@ -135,23 +135,23 @@ export function StripePermissionSelector({
                   icon="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search resources"
-                  aria-label="Search Stripe resources"
+                  placeholder="搜索资源"
+                  aria-label="搜索 Stripe 资源"
                 />
               </div>
               <ToggleGroup
                 type="single"
-                aria-label="Show resources"
+                aria-label="显示资源"
                 value={isGrantedOnly ? "granted" : "all"}
                 onValueChange={(next) => {
                   if (next) setIsGrantedOnly(next === "granted");
                 }}
               >
-                <ToggleGroupItem value="all">All</ToggleGroupItem>
-                <ToggleGroupItem value="granted">Granted</ToggleGroupItem>
+                <ToggleGroupItem value="all">全部</ToggleGroupItem>
+                <ToggleGroupItem value="granted">已授予</ToggleGroupItem>
               </ToggleGroup>
               <Inline gap={4} wrap={false}>
-                <SmallText muted>Set all</SmallText>
+                <SmallText muted>全部设置</SmallText>
                 {[AccessLevel.None, AccessLevel.Read, AccessLevel.Write].map((level) => (
                   <Button
                     key={level}
@@ -186,7 +186,7 @@ export function StripePermissionSelector({
                       <Icon name={isExpanded ? "chev-down" : "chev-right"} />
                       <span className="flex-1 text-start">{groupName}</span>
                       <SmallText muted>
-                        {grantedCount} of {resources.length} granted
+                        {grantedCount} 共 {resources.length} 已授予
                       </SmallText>
                     </Button>
                     {isExpanded &&
@@ -200,7 +200,7 @@ export function StripePermissionSelector({
                               </div>
                               <ToggleGroup
                                 type="single"
-                                aria-label={`${groupName} ${resource.name} access`}
+                                aria-label={`${groupName} ${resource.name} 访问权限`}
                                 value={level}
                                 onValueChange={(next) => {
                                   if (next) setLevels(new Map([[resource, next as AccessLevel]]));
@@ -223,8 +223,8 @@ export function StripePermissionSelector({
                 <div className="p-6 text-center">
                   <Text muted>
                     {normalizedQuery
-                      ? "No resources match this search."
-                      : "No resources granted yet."}
+                      ? "没有资源匹配此搜索。"
+                      : "尚未授予任何资源。"}
                   </Text>
                 </div>
               )}

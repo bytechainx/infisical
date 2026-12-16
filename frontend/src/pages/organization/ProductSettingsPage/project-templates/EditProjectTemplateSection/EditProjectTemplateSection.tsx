@@ -46,7 +46,7 @@ export const EditProjectTemplateSection = ({ templateId, projectType }: Props) =
       ) : (
         <Empty className="border border-dashed">
           <EmptyHeader>
-            <EmptyTitle>Error: Unable to find project template.</EmptyTitle>
+            <EmptyTitle>错误：无法找到项目模板。</EmptyTitle>
           </EmptyHeader>
         </Empty>
       )}

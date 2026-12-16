@@ -66,12 +66,12 @@ const OverridesEditor = ({ overrides }: { overrides: TGetEnvOverrides }) => {
   return (
     <>
       <SettingsCard
-        title="Overrides"
+        title="覆盖项"
         action={
           <ListToolbar
             search={search}
             onSearch={setSearch}
-            placeholder="Search keys and descriptions"
+            placeholder="搜索密钥和描述"
           />
         }
         dirty={dirty}
@@ -90,8 +90,8 @@ const OverridesEditor = ({ overrides }: { overrides: TGetEnvOverrides }) => {
           setSaved(draft);
           toast({
             tone: "ok",
-            title: "Environment overrides saved",
-            description: "Changes can take up to 5 minutes to take effect."
+            title: "环境覆盖已保存",
+            description: "更改可能需要最多 5 分钟才能生效。"
           });
         }}
       >
@@ -99,7 +99,7 @@ const OverridesEditor = ({ overrides }: { overrides: TGetEnvOverrides }) => {
           <NoResultsState onClear={() => setSearch("")} />
         )}
         {groups.length === 0 && (
-          <EmptyState size="sm" icon="search" title="No environment variables to override" />
+          <EmptyState size="sm" icon="search" title="没有可覆盖的环境变量" />
         )}
         {visible.length > 0 && (
           <Accordion
@@ -128,7 +128,7 @@ const OverridesEditor = ({ overrides }: { overrides: TGetEnvOverrides }) => {
                             <Inline gap={8}>
                               <Code>{field.key}</Code>
                               {field.hasEnvEntry && (
-                                <Badge tone="warn">Overrides an existing variable</Badge>
+                                <Badge tone="warn">覆盖现有变量</Badge>
                               )}
                             </Inline>
                           }
@@ -153,7 +153,7 @@ const OverridesEditor = ({ overrides }: { overrides: TGetEnvOverrides }) => {
         open={confirmDiscard}
         onOpenChange={setConfirmDiscard}
         onDiscard={() => setDraft(saved)}
-        description="Your unsaved changes to these environment overrides will be lost."
+        description="您对这些环境覆盖配置未保存的更改将丢失。"
       />
       <DiscardChangesAlertDialog
         open={blocker.status === "blocked"}
@@ -161,7 +161,7 @@ const OverridesEditor = ({ overrides }: { overrides: TGetEnvOverrides }) => {
           if (!next) blocker.reset?.();
         }}
         onDiscard={() => blocker.proceed?.()}
-        description="You have unsaved changes to these environment overrides. Leaving this page will discard them."
+        description="您对这些环境覆盖配置有未保存的更改。离开此页面将丢弃这些更改。"
       />
     </>
   );
@@ -172,16 +172,16 @@ export const EnvironmentPage = () => {
   if (error) throw error;
   return (
     <Stack gap={24}>
-      <PageTitle title="Environment variables" />
+      <PageTitle title="环境变量" />
       <PageHeader
-        title="Environment variables"
+        title="环境变量"
         badges={<DocumentationLink href={DOCS} subject="environment variables" />}
-        description="Saved overrides can take up to five minutes to reach every container."
+        description="已保存的覆盖配置最多可能需要五分钟才能同步到所有容器。"
       />
       {overrides ? (
         <OverridesEditor overrides={overrides} />
       ) : (
-        <SettingsCard title="Overrides" loading onSave={noop} />
+        <SettingsCard title="覆盖项" loading onSave={noop} />
       )}
     </Stack>
   );

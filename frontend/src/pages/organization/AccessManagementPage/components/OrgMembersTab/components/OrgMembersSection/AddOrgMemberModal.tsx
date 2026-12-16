@@ -137,7 +137,7 @@ export const AddOrgMemberModal = ({
 
     if (!data.completeInviteLinks?.length) {
       createNotification({
-        text: `Successfully invited user${emails.length > 1 ? "s" : ""} to the organization.`,
+        text: `已成功邀请用户${emails.length > 1 ? "s" : ""}加入组织。`,
         type: "success"
       });
     }
@@ -164,11 +164,11 @@ export const AddOrgMemberModal = ({
         handlePopUpToggle("addMember", isOpen);
         setCompleteInviteLinks(null);
       }}
-      title={`Invite others to ${currentOrg?.name}`}
+      title={`邀请其他人加入 ${currentOrg?.name}`}
       description={
         completeInviteLinks
-          ? "This Infisical instance does not have a email provider setup. Please share this invite link with the invitee manually"
-          : "An invite is specific to an email address and expires after 1 day."
+          ? "此 Infisical 实例尚未配置邮件提供商。请手动将此邀请链接分享给受邀人"
+          : "邀请仅针对特定邮箱地址有效，并将在 1 天后过期。"
       }
     >
       {!completeInviteLinks && (
@@ -184,7 +184,7 @@ export const AddOrgMemberModal = ({
               name="emails"
               render={({ field: { value, onChange, ref }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="add-org-member-emails">Emails</FieldLabel>
+                  <FieldLabel htmlFor="add-org-member-emails">邮箱</FieldLabel>
                   <EmailInput
                     ref={ref}
                     id="add-org-member-emails"
@@ -228,7 +228,7 @@ export const AddOrgMemberModal = ({
           <MemberFormSheetFooter>
             <SheetClose asChild>
               <Button type="button" variant={scopeVariant}>
-                Done
+                完成
               </Button>
             </SheetClose>
           </MemberFormSheetFooter>

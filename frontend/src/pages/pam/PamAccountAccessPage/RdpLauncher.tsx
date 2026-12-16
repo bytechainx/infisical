@@ -43,12 +43,12 @@ export const RdpLauncher = ({ account, reason, mfaSessionId, preselectedHost }: 
     return (
       <WebAccessStatusCard
         icon={MonitorSmartphone}
-        title="Select a host"
-        description="Choose which host to connect to for this session."
+        title="选择主机"
+        description="选择此会话要连接的主机。"
       >
         <Select value={pendingHost} onValueChange={setPendingHost}>
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Select a host" />
+            <SelectValue placeholder="选择主机" />
           </SelectTrigger>
           <SelectContent position="popper">
             {hosts.map((host) => (
@@ -64,7 +64,7 @@ export const RdpLauncher = ({ account, reason, mfaSessionId, preselectedHost }: 
           isDisabled={!pendingHost}
           onClick={() => setSelectedHost(pendingHost)}
         >
-          Connect
+          连接
         </Button>
       </WebAccessStatusCard>
     );

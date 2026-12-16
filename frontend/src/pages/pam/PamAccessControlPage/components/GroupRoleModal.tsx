@@ -50,7 +50,7 @@ export const GroupRoleModal = ({ group, isOpen, onOpenChange }: Props) => {
       },
       {
         onSuccess: () => {
-          createNotification({ text: "Group role updated", type: "success" });
+          createNotification({ text: "用户组角色已更新", type: "success" });
           onOpenChange(false);
         }
       }
@@ -61,8 +61,8 @@ export const GroupRoleModal = ({ group, isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Role</DialogTitle>
-          <DialogDescription>Update the product role for {group.group.name}.</DialogDescription>
+          <DialogTitle>编辑角色</DialogTitle>
+          <DialogDescription>更新以下对象的产品角色 {group.group.name}.</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-5">
@@ -79,7 +79,7 @@ export const GroupRoleModal = ({ group, isOpen, onOpenChange }: Props) => {
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="pam"
@@ -87,7 +87,7 @@ export const GroupRoleModal = ({ group, isOpen, onOpenChange }: Props) => {
             isPending={updateRole.isPending}
             onClick={handleSave}
           >
-            Save
+            保存
           </Button>
         </DialogFooter>
       </DialogContent>

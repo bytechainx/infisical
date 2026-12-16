@@ -65,7 +65,7 @@ export const SecretSyncImportStatusBadge = ({ secretSync, mini }: Props) => {
               <div className="mb-2 flex self-start text-danger">
                 <XIcon className="mr-1.5 ml-1 size-4" />
                 <div className="text-xs">
-                  {mini ? "Failed to Import Secrets" : "Failure Reason"}
+                  {mini ? "导入密钥失败" : "失败原因"}
                 </div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs">{failureMessage}</div>

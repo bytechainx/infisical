@@ -10,7 +10,7 @@ export const DevinSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Organization ID</DetailLabel>
+      <DetailLabel>组织 ID</DetailLabel>
       <DetailValue>{orgId}</DetailValue>
     </Detail>
   );

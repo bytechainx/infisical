@@ -63,14 +63,13 @@ export const ImpervaPkiSyncFields = () => {
           return (
             <Field className="mb-4">
               <FieldLabel htmlFor="pki-sync-imperva-site">
-                Website
+                网站
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Imperva website that will receive the custom certificate. Imperva holds one
-                    custom certificate per website, so this sync carries a single certificate.
+                    将接收自定义证书的 Imperva 网站。Imperva 每个网站仅保存一个自定义证书，因此此同步仅携带单个证书。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -90,7 +89,7 @@ export const ImpervaPkiSyncFields = () => {
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
-                placeholder={connectionId ? "Select a website" : "Select a connection first"}
+                placeholder={connectionId ? "选择网站" : "请先选择一个连接"}
                 isError={Boolean(combinedError)}
               />
               <FieldError errors={[combinedError]} />

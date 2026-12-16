@@ -16,8 +16,8 @@ export const createIntegrationMissingEnvVarsNotification = (
         rel="noreferrer"
         className="underline"
       >
-        Click here to view docs
+        点击此处查看文档
       </a>
     ),
-    title: "Missing Environment Variables"
+    title: "缺少环境变量"
   });

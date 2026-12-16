@@ -11,15 +11,15 @@ export const ExternalInfisicalSyncDestinationSection = ({ secretSync }: Props) =
   return (
     <>
       <Detail>
-        <DetailLabel>Project ID</DetailLabel>
+        <DetailLabel>项目 ID</DetailLabel>
         <DetailValue>{destinationConfig.projectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{destinationConfig.environment}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Secret Path</DetailLabel>
+        <DetailLabel>密钥路径</DetailLabel>
         <DetailValue>{destinationConfig.secretPath}</DetailValue>
       </Detail>
     </>

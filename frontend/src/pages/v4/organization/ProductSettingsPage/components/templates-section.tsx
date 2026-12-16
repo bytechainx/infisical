@@ -97,7 +97,7 @@ export const ProjectTemplatesSection = ({
   const columns: DataTableColumn<TProjectTemplate>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       sortable: true,
@@ -110,20 +110,20 @@ export const ProjectTemplatesSection = ({
     },
     {
       id: "roles",
-      header: "Roles",
+      header: "角色",
       width: 96,
       sortable: true,
       render: (template) => <Count names={template.roles.map((role) => role.name)} />
     },
     {
       id: "users",
-      header: "Users",
+      header: "用户",
       width: 96,
       render: (template) => <Count names={(template.users ?? []).map((user) => user.username)} />
     },
     {
       id: "groups",
-      header: "Groups",
+      header: "组",
       width: 96,
       render: (template) => (
         <Count names={(template.groups ?? []).map((group) => group.groupSlug)} />
@@ -131,7 +131,7 @@ export const ProjectTemplatesSection = ({
     },
     {
       id: "identities",
-      header: "Machine identities",
+      header: "机器身份",
       width: 160,
       render: (template) => <Count names={identityNames(template)} />
     }
@@ -162,14 +162,14 @@ export const ProjectTemplatesSection = ({
     <>
       <SettingsCard
         flush
-        title="Project templates"
-        description="Projects created from a template start with its roles, members and machine identities."
+        title="项目模板"
+        description="基于模板创建的项目在创建时即包含其角色、成员和机器身份。"
         action={
           <Inline gap={8} wrap={false}>
             <ListToolbar
               search={list.search}
               onSearch={list.setSearch}
-              placeholder="Search templates"
+              placeholder="搜索模板"
             />
             <Button
               variant="accent"
@@ -177,14 +177,14 @@ export const ProjectTemplatesSection = ({
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={add}
             >
-              Add template
+              添加模板
             </Button>
           </Inline>
         }
       >
         {loading || list.filtered.length > 0 ? (
           <DataTable
-            label="Project templates"
+            label="项目模板"
             rows={list.pageRows}
             columns={columns}
             loading={loading}
@@ -204,7 +204,7 @@ export const ProjectTemplatesSection = ({
                   <>
                     <DropdownMenuItem onSelect={() => go(templateHref(template.id))}>
                       <Icon name="pencil" />
-                      Edit template
+                      编辑模板
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -213,7 +213,7 @@ export const ProjectTemplatesSection = ({
                       onSelect={() => setDeleting(template)}
                     >
                       <Icon name="trash" />
-                      Delete template
+                      删除模板
                     </DropdownMenuItem>
                   </>
                 );
@@ -229,8 +229,8 @@ export const ProjectTemplatesSection = ({
               icon="layout-grid"
               title={
                 licensed
-                  ? "No project templates"
-                  : "Project templates are not included in your plan"
+                  ? "暂无项目模板"
+                  : "您的套餐不包含项目模板"
               }
             />
           )
@@ -247,15 +247,15 @@ export const ProjectTemplatesSection = ({
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${deleting?.name ?? "template"}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${deleting?.name ?? "template"}”？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Projects already created from it keep their settings. This cannot be undone.
+              已基于其创建的项目将保留各自设置。此操作不可撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -263,7 +263,7 @@ export const ProjectTemplatesSection = ({
                 setDeleting(undefined);
               }}
             >
-              Delete template
+              删除模板
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

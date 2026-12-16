@@ -23,8 +23,8 @@ import { removeTrailingSlash } from "@app/helpers/string";
 import { useSaveIntegrationAccessToken } from "@app/hooks/api";
 
 const formSchema = z.object({
-  instanceUrl: z.string().min(1, { message: "Instance URL required" }),
-  apiKey: z.string().min(1, { message: "API Key required" })
+  instanceUrl: z.string().min(1, { message: "实例地址为必填项" }),
+  apiKey: z.string().min(1, { message: "API 密钥为必填项" })
 });
 
 type TForm = z.infer<typeof formSchema>;
@@ -63,7 +63,7 @@ export const OctopusDeployAuthorizePage = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex h-full w-full items-center justify-center"
     >
-      <PageTitle title="Authorize Octopus Deploy Integration" />
+      <PageTitle title="授权 Octopus Deploy 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -71,14 +71,13 @@ export const OctopusDeployAuthorizePage = () => {
               src="/images/integrations/Octopus Deploy.png"
               height={30}
               width={30}
-              alt="Octopus Deploy logo"
+              alt="Octopus Deploy 徽标"
             />
-            Octopus Deploy Integration
+            Octopus Deploy 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/octopus-deploy" />
           </CardTitle>
           <CardDescription>
-            After adding your credentials, you will be prompted to set up an integration for a
-            particular environment and secret path.
+            添加凭据后，系统将提示您为特定的环境和密钥路径设置集成。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -86,7 +85,7 @@ export const OctopusDeployAuthorizePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployAuthorizePage-field-1">
-                  Octopus Deploy Instance URL
+                  Octopus Deploy 实例 URL
                 </FieldLabel>
                 <Input
                   id="OctopusDeployAuthorizePage-field-1"
@@ -110,7 +109,7 @@ export const OctopusDeployAuthorizePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployAuthorizePage-field-2">
-                  Octopus Deploy API Key
+                  Octopus Deploy API 密钥
                 </FieldLabel>
                 <Input
                   id="OctopusDeployAuthorizePage-field-2"
@@ -134,7 +133,7 @@ export const OctopusDeployAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button type="submit" isPending={isPending} isDisabled={isPending} variant="project">
-            Connect to Octopus Deploy
+            连接到 Octopus Deploy
           </Button>
         </CardFooter>
       </Card>

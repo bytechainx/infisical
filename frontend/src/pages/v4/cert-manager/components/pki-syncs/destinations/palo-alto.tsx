@@ -99,24 +99,24 @@ export function PaloAltoNetworksFields({
       {deviceError && <Alert tone="bad">{deviceError}</Alert>}
       {connectionId && isDetectingDevice && (
         <StatusText loading size="sm">
-          Detecting device type...
+          正在检测设备类型...
         </StatusText>
       )}
       {connectionId && templatesData && (
         <SmallText muted>
           {templatesData.isPanorama
-            ? "Palo Alto Networks Panorama: Certificates are imported into the selected template."
-            : "Palo Alto Networks Firewall: Certificates are imported into the shared certificate store."}
+            ? "Palo Alto Networks Panorama：证书将导入所选模板中。"
+            : "Palo Alto Networks 防火墙：证书将导入共享证书存储中。"}
         </SmallText>
       )}
       {isPanorama && (
         <Field
-          label="Template"
+          label="模板"
           help="Panorama delivers certificates to firewalls through templates. The sync stores certificates in this template."
           error={templateField.error}
         >
           <Combobox
-            label="Template"
+            label="模板"
             value={template ?? ""}
             options={withCurrent(
               (templatesData?.templates ?? []).map((name) => ({ value: name, label: name })),
@@ -127,20 +127,20 @@ export function PaloAltoNetworksFields({
               templateField.onChange(value);
               clearProfile();
             }}
-            placeholder="Select a template"
-            emptyText="No templates found."
+            placeholder="选择模板"
+            emptyText="未找到模板。"
             invalid={Boolean(templateField.error)}
           />
         </Field>
       )}
       {withSslTlsServiceProfile && (
         <Field
-          label="SSL/TLS service profile"
+          label="SSL/TLS 服务配置文件"
           help="The sync imports the certificate and sets it as this profile's certificate. A profile uses one certificate, and this sync holds one."
           error={profileError}
         >
           <Combobox
-            label="SSL/TLS service profile"
+            label="SSL/TLS 服务配置文件"
             value={selectedProfile ? profileValueOf(selectedProfile) : ""}
             options={profileOptions}
             onValueChange={(value) => {
@@ -152,15 +152,15 @@ export function PaloAltoNetworksFields({
             disabled={!isProfileSelectReady}
             loading={profiles.isPending && profilesEnabled}
             placeholder={profilePlaceholder}
-            emptyText="No SSL/TLS service profiles found."
+            emptyText="未找到 SSL/TLS 服务配置文件。"
             invalid={Boolean(profileError)}
           />
         </Field>
       )}
       {isPanorama && (
         <Switch
-          label="Push to devices"
-          description="Pushes every template stack that contains this template to its firewalls when a sync changes the template."
+          label="推送至设备"
+          description="当同步更改此模板时，将包含该模板的每个模板堆栈推送到其防火墙。"
           checked={pushToDevices.value ?? true}
           onCheckedChange={pushToDevices.onChange}
         />

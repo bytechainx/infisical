@@ -83,36 +83,36 @@ export const getDiscoveryStatusBadge = (
   hasWarnings?: boolean
 ) => {
   if (!isActive) {
-    return <Badge variant="neutral">Paused</Badge>;
+    return <Badge variant="neutral">已暂停</Badge>;
   }
 
   switch (status) {
     case PkiDiscoveryScanStatus.Running:
-      return <Badge variant="info">Running</Badge>;
+      return <Badge variant="info">运行中</Badge>;
     case PkiDiscoveryScanStatus.Pending:
-      return <Badge variant="info">Pending</Badge>;
+      return <Badge variant="info">待处理</Badge>;
     case PkiDiscoveryScanStatus.Completed:
       if (hasWarnings) {
-        return <Badge variant="warning">Warning</Badge>;
+        return <Badge variant="warning">警告</Badge>;
       }
-      return <Badge variant="success">Active</Badge>;
+      return <Badge variant="success">启用</Badge>;
     case PkiDiscoveryScanStatus.Failed:
-      return <Badge variant="danger">Error</Badge>;
+      return <Badge variant="danger">错误</Badge>;
     default:
-      return <Badge variant="neutral">Not Run</Badge>;
+      return <Badge variant="neutral">未运行</Badge>;
   }
 };
 
 export const getScanStatusBadge = (status: string) => {
   switch (status) {
     case PkiDiscoveryScanStatus.Running:
-      return <Badge variant="info">Running</Badge>;
+      return <Badge variant="info">运行中</Badge>;
     case PkiDiscoveryScanStatus.Pending:
-      return <Badge variant="info">Pending</Badge>;
+      return <Badge variant="info">待处理</Badge>;
     case PkiDiscoveryScanStatus.Completed:
-      return <Badge variant="success">Completed</Badge>;
+      return <Badge variant="success">已完成</Badge>;
     case PkiDiscoveryScanStatus.Failed:
-      return <Badge variant="danger">Failed</Badge>;
+      return <Badge variant="danger">失败</Badge>;
     default:
       return <Badge variant="neutral">{status}</Badge>;
   }
@@ -121,9 +121,9 @@ export const getScanStatusBadge = (status: string) => {
 export const getKeystoreStatusBadge = (installation: TPkiInstallation) => {
   switch (installation.metadata?.keystoreStatus) {
     case PkiKeystoreStatus.Locked:
-      return <Badge variant="warning">Locked</Badge>;
+      return <Badge variant="warning">已锁定</Badge>;
     case PkiKeystoreStatus.PasswordFailed:
-      return <Badge variant="danger">Password Failed</Badge>;
+      return <Badge variant="danger">密码验证失败</Badge>;
     default:
       return null;
   }

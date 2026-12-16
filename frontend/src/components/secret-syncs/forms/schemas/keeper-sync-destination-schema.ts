@@ -7,7 +7,7 @@ export const KeeperSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Keeper),
     destinationConfig: z.object({
-      folderUid: z.string().trim().min(1, "Shared folder required").max(64),
+      folderUid: z.string().trim().min(1, "需要共享文件夹").max(64),
       folderName: z.string().trim().max(255).optional()
     })
   })

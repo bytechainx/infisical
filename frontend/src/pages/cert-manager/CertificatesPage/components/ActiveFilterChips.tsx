@@ -55,7 +55,7 @@ export const ActiveFilterChips = ({ rules, onRemove, onClearAll, dynamicFieldOpt
 
   return (
     <div className="mb-3 flex max-h-24 flex-wrap items-center gap-2 overflow-y-auto">
-      <span className="text-xs text-muted">Active filters:</span>
+      <span className="text-xs text-muted">已启用筛选条件：</span>
       {rules.map((rule) => (
         <FilterChip
           key={rule.id}
@@ -66,7 +66,7 @@ export const ActiveFilterChips = ({ rules, onRemove, onClearAll, dynamicFieldOpt
       ))}
       <Badge variant="ghost" asChild>
         <button type="button" onClick={onClearAll}>
-          Clear all
+          全部清除
         </button>
       </Badge>
     </div>

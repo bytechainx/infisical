@@ -54,7 +54,7 @@ type MemberOption = { value: string; label: string; kind: "user" | "identity" };
 
 const schema = z
   .object({
-    granteeKey: z.string().min(1, "Pick a member"),
+    granteeKey: z.string().min(1, "选择成员"),
     requestedSignings: z.preprocess(
       (v) => {
         if (v === "" || v === null || v === undefined) return null;
@@ -62,15 +62,15 @@ const schema = z
         return Number.isNaN(n) ? v : n;
       },
       z
-        .union([z.number().int("Must be a whole number").min(1, "Must be at least 1"), z.null()])
+        .union([z.number().int("必须是整数").min(1, "必须至少为 1"), z.null()])
         .optional()
     ),
     requestedWindowDuration: z.string().optional(),
-    justification: z.string().trim().min(1, "Reason is required").max(2048),
+    justification: z.string().trim().min(1, "原因为必填项").max(2048),
     scope: SigningScopeSchema
   })
   .refine((d) => d.requestedSignings || resolveSigningWindow(d.requestedWindowDuration), {
-    message: "Provide a signature count or an approval duration",
+    message: "请提供签名次数或审批有效期",
     path: ["requestedSignings"]
   });
 
@@ -171,9 +171,9 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
       <Sheet open={isOpen} onOpenChange={handleClose}>
         <SheetContent size="wide" isPending={submitting}>
           <SheetHeader>
-            <SheetTitle>Pre-approve Signing</SheetTitle>
+            <SheetTitle>预审批签名</SheetTitle>
             <SheetDescription>
-              Grant an Operator or machine identity a signed-off window without an approval flow.
+              向操作员或机器身份授予无需审批流程的签批窗口期。
             </SheetDescription>
           </SheetHeader>
 
@@ -189,7 +189,7 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                     control={control}
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel htmlFor={memberId}>Member</FieldLabel>
+                        <FieldLabel htmlFor={memberId}>成员</FieldLabel>
                         <FieldContent>
                           <Combobox
                             ref={field.ref}
@@ -203,7 +203,7 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                             onValueChange={(selected) => field.onChange(selected?.value ?? "")}
                             isLoading={users.isPending || identities.isPending}
                             isDisabled={submitting}
-                            placeholder="Pick a member..."
+                            placeholder="选择成员..."
                             isError={Boolean(error)}
                           />
                           <FieldError errors={[error]} />
@@ -217,7 +217,7 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                     control={control}
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel>How many signatures</FieldLabel>
+                        <FieldLabel>签名次数</FieldLabel>
                         <FieldContent>
                           <Input
                             type="number"
@@ -230,15 +230,15 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                             }}
                             placeholder={
                               maxSignings
-                                ? `Up to ${maxSignings}`
-                                : "Leave empty to rely on the time window"
+                                ? `最多 ${maxSignings}`
+                                : "留空表示仅依赖时间窗口"
                             }
                             isError={Boolean(error)}
                           />
                           <FieldDescription>
                             {maxSignings
-                              ? `Policy caps each approval at ${maxSignings} signature${maxSignings === 1 ? "" : "s"}.`
-                              : "Leave empty to rely on the time window."}
+                              ? `策略限制每次审批最多 ${maxSignings} 个签名${maxSignings === 1 ? "" : "s"}。`
+                              : "留空以使用时间窗口。"}
                           </FieldDescription>
                           <FieldError errors={[error]} />
                         </FieldContent>
@@ -259,11 +259,11 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                     control={control}
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel>Reason</FieldLabel>
+                        <FieldLabel>原因</FieldLabel>
                         <FieldContent>
                           <TextArea
                             {...field}
-                            placeholder="Why is this being pre-approved?"
+                            placeholder="为什么要预先审批此请求？"
                             rows={3}
                             isError={Boolean(error)}
                           />
@@ -279,16 +279,13 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                 <div className="mb-auto">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                      Pre-approving
+                      预批准
                     </p>
                     <DocumentationLinkBadge href={PkiDocsUrls.codeSigning.approvals.preApprove} />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-foreground">What this does</p>
+                  <p className="mt-4 text-sm font-semibold text-foreground">功能说明</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
-                    Pre-approving skips the review step: the moment you save, the member you pick
-                    can sign. It produces the same access record an approved request would, so it
-                    appears on the Approvals tab with its own signature counter and expiry, and you
-                    can revoke it there at any time.
+                    预批准将跳过审核步骤：保存后，您选择的成员即可立即签名。它会生成与已批准请求相同的访问记录，因此会显示在“审批”选项卡中，并附带独立的签名计数器和过期时间，您可随时在此撤销。
                   </p>
                 </div>
               </aside>
@@ -301,10 +298,10 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
                 onClick={() => handleClose(false)}
                 isDisabled={submitting}
               >
-                Cancel
+                取消
               </Button>
               <Button type="submit" variant="project" isPending={submitting}>
-                Pre-approve
+                预批准
               </Button>
             </SheetFooter>
           </form>
@@ -314,8 +311,8 @@ export const PreApproveSigningSheet = ({ isOpen, onOpenChange, signerId }: Props
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your signing pre-approval changes will be lost."
+        title="放弃更改？"
+        description="您对签名预审批的更改将会丢失。"
       />
     </>
   );

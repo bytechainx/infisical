@@ -54,7 +54,7 @@ export const CloudflareIpListField = <T extends FieldValues>({
     render={({ field: { value, onChange }, fieldState: { error } }) => (
       <Field data-invalid={Boolean(error)}>
         <FieldLabelWithTooltip tooltip={tooltipText}>
-          {label} <span className="font-normal text-muted">(optional)</span>
+          {label} <span className="font-normal text-muted">（可选）</span>
         </FieldLabelWithTooltip>
         <CloudflareIpListInput value={value} onChange={onChange} />
         <FieldError>{error?.message}</FieldError>

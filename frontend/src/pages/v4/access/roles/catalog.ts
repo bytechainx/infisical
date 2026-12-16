@@ -17,119 +17,119 @@ export type PolicyTemplate = {
 export const ORG_SUBJECTS: PermissionSubject[] = [
   {
     subject: "member",
-    title: "User management",
+    title: "用户管理",
     actions: [
       {
         value: "read",
-        label: "View all members"
+        label: "查看所有成员"
       },
       {
         value: "create",
-        label: "Invite members"
+        label: "邀请成员"
       },
       {
         value: "edit",
-        label: "Edit members",
-        description: "Includes activating and deactivating members"
+        label: "编辑成员",
+        description: "包含启用和停用成员"
       },
       {
         value: "delete",
-        label: "Remove members"
+        label: "移除成员"
       },
       {
         value: "grant-privileges",
-        label: "Grant privileges",
-        description: "Change the roles members hold"
+        label: "授予权限",
+        description: "更改成员拥有的角色"
       }
     ]
   },
   {
     subject: "role",
-    title: "Role management",
+    title: "角色管理",
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "incident-contact",
-    title: "Incident contacts",
-    description: "Notified during security incidents",
+    title: "事件联系人",
+    description: "在安全事件期间接收通知",
     actions: [
       {
         value: "read",
-        label: "View contacts"
+        label: "查看联系人"
       },
       {
         value: "create",
-        label: "Add new contacts"
+        label: "添加新联系人"
       },
       {
         value: "edit",
-        label: "Edit contacts"
+        label: "编辑联系人"
       },
       {
         value: "delete",
-        label: "Remove contacts"
+        label: "移除联系人"
       }
     ]
   },
   {
     subject: "settings",
-    title: "Organization profile",
-    description: "Organization-wide settings",
+    title: "组织资料",
+    description: "全组织范围设置",
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "secret-scanning",
-    title: "Secret Scanning",
+    title: "密钥扫描",
     actions: [
       {
         value: "read",
-        label: "View risks"
+        label: "查看风险"
       },
       {
         value: "create",
-        label: "Add integrations"
+        label: "添加集成"
       },
       {
         value: "edit",
-        label: "Edit risk status"
+        label: "编辑风险状态"
       },
       {
         value: "delete",
-        label: "Remove integrations"
+        label: "移除集成"
       }
     ]
   },
@@ -139,19 +139,19 @@ export const ORG_SUBJECTS: PermissionSubject[] = [
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
@@ -161,88 +161,88 @@ export const ORG_SUBJECTS: PermissionSubject[] = [
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "github-org-sync",
-    title: "GitHub organization sync",
-    description: "Syncs GitHub teams to Infisical groups",
+    title: "GitHub 组织同步",
+    description: "将 GitHub 团队同步至 Infisical 用户组",
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "kms",
-    title: "External KMS",
-    description: "Your own key management system for encryption",
+    title: "外部 KMS",
+    description: "用于加密的自有密钥管理系统",
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "project-templates",
-    title: "Secrets Management project templates",
-    description: "Applied when creating projects",
+    title: "密钥管理项目模板",
+    description: "创建项目时应用",
     actions: [
       {
         value: "read",
-        label: "View & apply"
+        label: "查看并应用"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
@@ -252,452 +252,452 @@ export const ORG_SUBJECTS: PermissionSubject[] = [
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "bypass-sso-enforcement",
-        label: "Bypass SSO enforcement",
-        description: "Log in without SSO while SSO is enforced"
+        label: "绕过 SSO 强制要求",
+        description: "在强制启用 SSO 时不使用 SSO 登录"
       }
     ]
   },
   {
     subject: "audit-logs",
-    title: "Audit logs",
+    title: "审计日志",
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "edit",
-        label: "Edit",
-        description: "Choose which events are recorded"
+        label: "编辑",
+        description: "选择要记录的事件"
       }
     ]
   },
   {
     subject: "audit-log-streams",
-    title: "Audit log streams",
+    title: "审计日志流",
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "Read audit log streams and their alerts"
+        label: "读取",
+        description: "读取审计日志流及其告警"
       },
       {
         value: "edit",
-        label: "Edit",
-        description: "Create, update and delete audit log streams, and manage their alerts"
+        label: "编辑",
+        description: "创建、更新和删除审计日志流，并管理其告警"
       }
     ]
   },
   {
     subject: "identity",
-    title: "Machine identity management",
+    title: "机器身份管理",
     actions: [
       {
         value: "read",
-        label: "Read identities"
+        label: "读取身份"
       },
       {
         value: "create",
-        label: "Create identities"
+        label: "创建身份"
       },
       {
         value: "edit",
-        label: "Edit identities"
+        label: "编辑身份"
       },
       {
         value: "delete",
-        label: "Delete identities"
+        label: "删除身份"
       },
       {
         value: "grant-privileges",
-        label: "Grant privileges",
-        description: "Assign roles and additional privileges"
+        label: "授予权限",
+        description: "分配角色和附加权限"
       },
       {
         value: "revoke-auth",
-        label: "Revoke auth"
+        label: "吊销认证"
       },
       {
         value: "edit-auth",
-        label: "Configure auth"
+        label: "配置身份验证"
       },
       {
         value: "create-token",
-        label: "Create token"
+        label: "创建令牌"
       },
       {
         value: "get-token",
-        label: "Get token"
+        label: "获取令牌"
       },
       {
         value: "delete-token",
-        label: "Delete token"
+        label: "删除令牌"
       }
     ]
   },
   {
     subject: "groups",
-    title: "Group management",
+    title: "用户组管理",
     actions: [
       {
         value: "read",
-        label: "Read groups"
+        label: "读取用户组"
       },
       {
         value: "create",
-        label: "Create groups"
+        label: "创建用户组"
       },
       {
         value: "edit",
-        label: "Edit groups"
+        label: "编辑用户组"
       },
       {
         value: "delete",
-        label: "Delete groups"
+        label: "删除用户组"
       },
       {
         value: "grant-privileges",
-        label: "Grant privileges",
-        description: "Assign roles and additional privileges"
+        label: "授予权限",
+        description: "分配角色和附加权限"
       },
       {
         value: "add-members",
-        label: "Add members"
+        label: "添加成员"
       },
       {
         value: "remove-members",
-        label: "Remove members"
+        label: "移除成员"
       }
     ]
   },
   {
     subject: "app-connections",
-    title: "App connections",
-    description: "Credentials for external platforms and services",
+    title: "应用连接",
+    description: "外部平台和服务的凭据",
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "connect",
-        label: "Connect",
-        description: "Use connections in syncs and integrations"
+        label: "连接",
+        description: "在同步和集成中使用连接"
       },
       {
         value: "rotate-credentials",
-        label: "Rotate credentials"
+        label: "轮换凭据"
       }
     ]
   },
   {
     subject: "gateway",
-    title: "Gateways",
-    description: "Connect Infisical to private infrastructure",
+    title: "网关",
+    description: "将 Infisical 连接到私有基础设施",
     actions: [
       {
         value: "list-gateways",
-        label: "List gateways"
+        label: "列出网关"
       },
       {
         value: "create-gateways",
-        label: "Create gateways"
+        label: "创建网关"
       },
       {
         value: "edit-gateways",
-        label: "Edit gateways"
+        label: "编辑网关"
       },
       {
         value: "delete-gateways",
-        label: "Delete gateways"
+        label: "删除网关"
       },
       {
         value: "attach-gateways",
-        label: "Attach gateways"
+        label: "附加网关"
       },
       {
         value: "revoke-gateway-access",
-        label: "Revoke gateway access"
+        label: "撤销网关访问权限"
       }
     ]
   },
   {
     subject: "gateway-pool",
-    title: "Gateway pools",
-    description: "Groups of gateways",
+    title: "网关池",
+    description: "网关组",
     actions: [
       {
         value: "list-gateway-pools",
-        label: "List gateway pools"
+        label: "列出网关池"
       },
       {
         value: "create-gateway-pools",
-        label: "Create gateway pools"
+        label: "创建网关池"
       },
       {
         value: "edit-gateway-pools",
-        label: "Edit gateway pools"
+        label: "编辑网关池"
       },
       {
         value: "delete-gateway-pools",
-        label: "Delete gateway pools"
+        label: "删除网关池"
       },
       {
         value: "attach-gateway-pools",
-        label: "Attach gateway pools"
+        label: "附加网关池"
       }
     ]
   },
   {
     subject: "relay",
-    title: "Relays",
-    description: "Servers that tunnel gateway traffic",
+    title: "中继",
+    description: "用于传输网关流量的隧道服务器",
     actions: [
       {
         value: "list-relays",
-        label: "List relays"
+        label: "列出中继"
       },
       {
         value: "create-relays",
-        label: "Create relays"
+        label: "创建中继"
       },
       {
         value: "edit-relays",
-        label: "Edit relays"
+        label: "编辑中继"
       },
       {
         value: "delete-relays",
-        label: "Delete relays"
+        label: "删除中继"
       },
       {
         value: "revoke-relay-access",
-        label: "Revoke relay access"
+        label: "撤销中继访问权限"
       }
     ]
   },
   {
     subject: "kmip-server",
-    title: "KMIP servers",
-    description: "Proxy KMIP requests to Infisical KMS",
+    title: "KMIP 服务器",
+    description: "将 KMIP 请求代理到 Infisical KMS",
     actions: [
       {
         value: "list-kmip-servers",
-        label: "List KMIP servers"
+        label: "列出 KMIP 服务器"
       },
       {
         value: "create-kmip-servers",
-        label: "Create KMIP servers"
+        label: "创建 KMIP 服务器"
       },
       {
         value: "edit-kmip-servers",
-        label: "Edit KMIP servers"
+        label: "编辑 KMIP 服务器"
       },
       {
         value: "delete-kmip-servers",
-        label: "Delete KMIP servers"
+        label: "删除 KMIP 服务器"
       },
       {
         value: "revoke-kmip-server-access",
-        label: "Revoke KMIP server access"
+        label: "撤销 KMIP 服务器访问权限"
       }
     ]
   },
   {
     subject: "billing",
-    title: "Billing",
+    title: "账单",
     actions: [
       {
         value: "read",
-        label: "View bills"
+        label: "查看账单"
       },
       {
         value: "manage-billing",
-        label: "Manage billing"
+        label: "管理账单"
       }
     ]
   },
   {
     subject: "email-domains",
-    title: "Email domains",
+    title: "邮箱域名",
     actions: [
       {
         value: "read",
-        label: "View domains"
+        label: "查看域名"
       },
       {
         value: "create",
-        label: "Add domains"
+        label: "添加域名"
       },
       {
         value: "verify-domain",
-        label: "Verify domains"
+        label: "验证域名"
       },
       {
         value: "delete",
-        label: "Delete domains"
+        label: "删除域名"
       }
     ]
   },
   {
     subject: "secret-share",
-    title: "Secrets Management secret sharing",
-    description: "Settings for sharing secrets externally",
+    title: "密钥管理密钥共享",
+    description: "对外共享密钥的设置",
     actions: [
       {
         value: "manage-settings",
-        label: "Manage settings"
+        label: "管理设置"
       }
     ]
   },
   {
     subject: "secrets-management-insights",
-    title: "Secrets Management insights",
+    title: "密钥管理洞察",
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "generate-report",
-        label: "Generate report"
+        label: "生成报告"
       },
       {
         value: "delete-report",
-        label: "Delete report"
+        label: "删除报告"
       },
       {
         value: "search-all-secret-values",
-        label: "Search all secret values",
-        description: "Includes projects the user isn't a member of"
+        label: "搜索所有密钥值",
+        description: "包含用户不是其成员的项目"
       }
     ]
   },
   {
     subject: "honey-tokens",
-    title: "Secrets Management honey tokens",
-    description: "Decoy credentials that alert when used",
+    title: "密钥管理蜜罐令牌",
+    description: "被使用时触发告警的诱饵凭据",
     actions: [
       {
         value: "setup",
-        label: "Setup"
+        label: "设置"
       }
     ]
   },
   {
     subject: "project",
-    title: "Project",
-    description: "Creating projects and requesting access",
+    title: "项目",
+    description: "创建项目与请求访问权限",
     actions: [
       {
         value: "create",
-        label: "Create projects"
+        label: "创建项目"
       },
       {
         value: "request-access",
-        label: "Request access"
+        label: "请求访问权限"
       }
     ]
   },
   {
     subject: "organization-admin-console",
-    title: "Organization admin console",
-    description: "Access to every project without membership",
+    title: "组织管理控制台",
+    description: "无需成员身份即可访问所有项目",
     actions: [
       {
         value: "access-all-projects",
-        label: "Access all organization projects",
-        description: "Bypasses project membership"
+        label: "访问所有组织项目",
+        description: "绕过项目成员身份"
       }
     ]
   },
   {
     subject: "machine-identity-auth-template",
-    title: "Machine identity auth templates",
-    description: "Reusable auth configurations for identities",
+    title: "机器身份认证模板",
+    description: "适用于身份的可复用认证配置",
     actions: [
       {
         value: "list-templates",
-        label: "List templates"
+        label: "列出模板"
       },
       {
         value: "create-templates",
-        label: "Create templates"
+        label: "创建模板"
       },
       {
         value: "edit-templates",
-        label: "Edit templates"
+        label: "编辑模板"
       },
       {
         value: "delete-templates",
-        label: "Delete templates"
+        label: "删除模板"
       },
       {
         value: "unlink-templates",
-        label: "Unlink templates"
+        label: "取消关联模板"
       },
       {
         value: "attach-templates",
-        label: "Attach templates"
+        label: "附加模板"
       }
     ]
   },
   {
     subject: "sub-organization",
-    title: "Sub-organizations",
-    description: "Namespaces within the organization",
+    title: "子组织",
+    description: "组织内的命名空间",
     actions: [
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Edit"
+        label: "编辑"
       },
       {
         value: "delete",
-        label: "Delete"
+        label: "删除"
       },
       {
         value: "direct-access",
-        label: "Direct access",
-        description: "Without being a member"
+        label: "直接访问",
+        description: "无需成为成员"
       },
       {
         value: "link-group",
-        label: "Link group"
+        label: "关联用户组"
       },
       {
         value: "link-identity",
-        label: "Link machine identity"
+        label: "关联机器身份"
       }
     ]
   }
@@ -706,768 +706,768 @@ export const ORG_SUBJECTS: PermissionSubject[] = [
 export const PROJECT_SUBJECTS: PermissionSubject[] = [
   {
     subject: "secrets",
-    title: "Secrets",
+    title: "密钥",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read (legacy)",
-        description: "Legacy. Use Describe secret and Read value instead."
+        label: "读取（旧版）",
+        description: "旧版功能，请改用“描述密钥”和“读取值”。"
       },
       {
         value: "describeSecret",
-        label: "Describe secret",
-        description: "Name, tags, and metadata only. Does not reveal the value."
+        label: "描述密钥",
+        description: "仅包含名称、标签和元数据。不会显示值。"
       },
       {
         value: "readValue",
-        label: "Read value"
+        label: "读取值"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       }
     ]
   },
   {
     subject: "secret-folders",
-    title: "Secret folders",
+    title: "密钥文件夹",
     conditional: true,
     actions: [
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove",
-        description: "Also deletes everything in the folder"
+        label: "移除",
+        description: "同时删除文件夹中的所有内容"
       }
     ]
   },
   {
     subject: "secret-imports",
-    title: "Secret imports",
-    description: "Reference secrets from other environments or folders",
+    title: "密钥导入",
+    description: "引用来自其他环境或文件夹的密钥",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "dynamic-secrets",
-    title: "Dynamic secrets",
-    description: "On-demand credentials for databases and services",
+    title: "动态密钥",
+    description: "适用于数据库和服务的按需凭据",
     conditional: true,
     actions: [
       {
         value: "read-root-credential",
-        label: "Read root credentials"
+        label: "读取根凭据"
       },
       {
         value: "create-root-credential",
-        label: "Create root credentials"
+        label: "创建根凭据"
       },
       {
         value: "edit-root-credential",
-        label: "Modify root credentials"
+        label: "修改根凭据"
       },
       {
         value: "delete-root-credential",
-        label: "Remove root credentials"
+        label: "移除根凭据"
       },
       {
         value: "lease",
-        label: "Manage leases"
+        label: "管理租约"
       }
     ]
   },
   {
     subject: "kms",
-    title: "Project KMS configuration",
-    description: "Key used to encrypt this project's data",
+    title: "项目 KMS 配置",
+    description: "用于加密此项目数据的密钥",
     conditional: false,
     actions: [
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       }
     ]
   },
   {
     subject: "integrations",
-    title: "Native integrations",
-    description: "Push secrets to third-party services",
+    title: "原生集成",
+    description: "将密钥推送到第三方服务",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "workspace",
-    title: "Project",
+    title: "项目",
     conditional: false,
     actions: [
       {
         value: "edit",
-        label: "Update project details"
+        label: "更新项目详情"
       },
       {
         value: "delete",
-        label: "Delete project",
-        description: "Permanently deletes the project"
+        label: "删除项目",
+        description: "永久删除该项目"
       }
     ]
   },
   {
     subject: "role",
-    title: "Roles",
+    title: "角色",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "member",
-    title: "User management",
+    title: "用户管理",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Add"
+        label: "添加"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "grant-privileges",
-        label: "Grant privileges (legacy)",
-        description: "Legacy. Use Assign roles and Assign additional privileges instead."
+        label: "授予权限（旧版）",
+        description: "旧版。请改用“分配角色”和“分配额外权限”。"
       },
       {
         value: "assign-role",
-        label: "Assign roles"
+        label: "分配角色"
       },
       {
         value: "assign-additional-privileges",
-        label: "Assign additional privileges"
+        label: "分配额外权限"
       },
       {
         value: "assume-privileges",
-        label: "Assume privileges",
-        description: "Temporarily act with another member's privileges"
+        label: "临时提权",
+        description: "临时使用其他成员的权限执行操作"
       }
     ]
   },
   {
     subject: "identity",
-    title: "Machine identity management",
+    title: "机器身份管理",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Add"
+        label: "添加"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "grant-privileges",
-        label: "Grant privileges (legacy)",
-        description: "Legacy. Use Assign roles and Assign additional privileges instead."
+        label: "授予权限（旧版）",
+        description: "旧版。请改用“分配角色”和“分配额外权限”。"
       },
       {
         value: "assign-role",
-        label: "Assign roles"
+        label: "分配角色"
       },
       {
         value: "assign-additional-privileges",
-        label: "Assign additional privileges"
+        label: "分配额外权限"
       },
       {
         value: "assume-privileges",
-        label: "Assume privileges",
-        description: "Temporarily act with a machine identity's privileges"
+        label: "临时提权",
+        description: "临时使用机器身份的权限执行操作"
       },
       {
         value: "revoke-auth",
-        label: "Revoke auth"
+        label: "吊销认证"
       },
       {
         value: "edit-auth",
-        label: "Configure auth methods"
+        label: "配置身份验证方式"
       },
       {
         value: "create-token",
-        label: "Create token"
+        label: "创建令牌"
       },
       {
         value: "get-token",
-        label: "Get token"
+        label: "获取令牌"
       },
       {
         value: "delete-token",
-        label: "Delete token"
+        label: "删除令牌"
       }
     ]
   },
   {
     subject: "groups",
-    title: "Group management",
+    title: "用户组管理",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "grant-privileges",
-        label: "Grant privileges (legacy)",
-        description: "Legacy. Use Assign roles instead."
+        label: "授予权限（旧版）",
+        description: "旧版功能，请改用“分配角色”。"
       },
       {
         value: "assign-role",
-        label: "Assign roles"
+        label: "分配角色"
       }
     ]
   },
   {
     subject: "webhooks",
     title: "Webhooks",
-    description: "Notifications for secret events",
+    description: "密钥事件通知",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "service-tokens",
-    title: "Service tokens",
-    description: "Tokens for programmatic access",
+    title: "服务令牌",
+    description: "用于编程访问的令牌",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "honey-tokens",
-    title: "Honey tokens",
-    description: "Decoy credentials that alert when used",
+    title: "蜜罐令牌",
+    description: "被使用时触发告警的诱饵凭据",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "read-credentials",
-        label: "Read credentials"
+        label: "读取凭据"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "reset",
-        label: "Reset"
+        label: "重置"
       },
       {
         value: "revoke",
-        label: "Revoke"
+        label: "撤销"
       }
     ]
   },
   {
     subject: "proxied-services",
-    title: "Proxied services",
-    description: "Services agent traffic is routed through",
+    title: "代理服务",
+    description: "Agent 流量路由经过的服务",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "proxy",
-        label: "Proxy",
-        description: "For agent identities routing traffic"
+        label: "代理",
+        description: "用于路由流量的代理身份"
       },
       {
         value: "report-usage",
-        label: "Report usage",
-        description: "For the agent proxy recording last use"
+        label: "报告用量",
+        description: "用于记录最近使用的代理"
       }
     ]
   },
   {
     subject: "settings",
-    title: "Settings",
+    title: "设置",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       }
     ]
   },
   {
     subject: "secret-validation-rules",
-    title: "Secret validation rules",
-    description: "Constraints secrets must meet",
+    title: "密钥验证规则",
+    description: "密钥必须满足的约束",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "environments",
-    title: "Environment management",
+    title: "环境管理",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "commits",
-    title: "Commits",
-    description: "Secret version history and rollbacks",
+    title: "提交记录",
+    description: "密钥版本历史记录与回滚",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "View"
+        label: "查看"
       },
       {
         value: "perform-rollback",
-        label: "Perform rollback"
+        label: "执行回滚"
       }
     ]
   },
   {
     subject: "tags",
-    title: "Tags",
+    title: "标签",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "audit-logs",
-    title: "Audit logs",
+    title: "审计日志",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "edit",
-        label: "Edit",
-        description: "Choose which events are recorded and how long logs are kept"
+        label: "编辑",
+        description: "选择要记录的事件以及日志的保留时长"
       }
     ]
   },
   {
     subject: "insights",
-    title: "Insights",
+    title: "洞察",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "generate-report",
-        label: "Generate report"
+        label: "生成报告"
       },
       {
         value: "delete-report",
-        label: "Delete report"
+        label: "删除报告"
       }
     ]
   },
   {
     subject: "ip-allowlist",
-    title: "IP allowlist",
+    title: "IP 允许列表",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "secret-approval",
-    title: "Approval policies",
-    description: "Approvals for secret changes and access requests",
+    title: "审批策略",
+    description: "密钥更改和访问请求的审批",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       }
     ]
   },
   {
     subject: "secret-rotation",
-    title: "Secret rotation",
+    title: "密钥轮换",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read config"
+        label: "读取配置"
       },
       {
         value: "read-generated-credentials",
-        label: "Read generated credentials"
+        label: "读取生成的凭据"
       },
       {
         value: "create",
-        label: "Create config"
+        label: "创建配置"
       },
       {
         value: "edit",
-        label: "Modify config"
+        label: "修改配置"
       },
       {
         value: "delete",
-        label: "Remove config"
+        label: "移除配置"
       },
       {
         value: "rotate-secrets",
-        label: "Rotate secrets"
+        label: "轮换密钥"
       }
     ]
   },
   {
     subject: "secret-syncs",
-    title: "Secret syncs",
-    description: "Push secrets to external destinations",
+    title: "密钥同步",
+    description: "将密钥推送到外部目标",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit",
-        label: "Modify"
+        label: "修改"
       },
       {
         value: "delete",
-        label: "Remove"
+        label: "移除"
       },
       {
         value: "sync-secrets",
-        label: "Trigger syncs"
+        label: "触发同步"
       },
       {
         value: "import-secrets",
-        label: "Import secrets from destination"
+        label: "从目标位置导入密钥"
       },
       {
         value: "remove-secrets",
-        label: "Remove secrets from destination"
+        label: "从目标位置移除密钥"
       }
     ]
   },
   {
     subject: "secret-event-subscriptions",
-    title: "Secret event subscriptions",
-    description: "Receive secret lifecycle events",
+    title: "密钥事件订阅",
+    description: "接收密钥生命周期事件",
     conditional: true,
     actions: [
       {
         value: "subscribe-to-creation-events",
-        label: "Subscribe to creation events"
+        label: "订阅创建事件"
       },
       {
         value: "subscribe-to-deletion-events",
-        label: "Subscribe to deletion events"
+        label: "订阅删除事件"
       },
       {
         value: "subscribe-to-update-events",
-        label: "Subscribe to update events"
+        label: "订阅更新事件"
       },
       {
         value: "subscribe-to-import-mutation-events",
-        label: "Subscribe to import mutation events"
+        label: "订阅导入变更事件"
       }
     ]
   },
   {
     subject: "app-connections",
-    title: "App connections",
-    description: "Credentials for external platforms and services",
+    title: "应用连接",
+    description: "外部平台和服务的凭据",
     conditional: true,
     actions: [
       {
         value: "read-app-connections",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create-app-connections",
-        label: "Create"
+        label: "创建"
       },
       {
         value: "edit-app-connections",
-        label: "Update"
+        label: "更新"
       },
       {
         value: "delete-app-connections",
-        label: "Delete"
+        label: "删除"
       },
       {
         value: "connect-app-connections",
-        label: "Connect",
-        description: "Use connections in syncs and integrations"
+        label: "连接",
+        description: "在同步和集成中使用连接"
       },
       {
         value: "rotate-credentials",
-        label: "Rotate credentials"
+        label: "轮换凭据"
       }
     ]
   },
   {
     subject: "project-folder-grant",
-    title: "Project folder grants",
-    description: "Access to secrets in specific environments and paths",
+    title: "项目文件夹授权",
+    description: "访问特定环境和路径中的密钥",
     conditional: true,
     actions: [
       {
         value: "read-grant",
-        label: "Read"
+        label: "读取"
       },
       {
         value: "create-grant",
-        label: "Create grant"
+        label: "创建授权"
       },
       {
         value: "revoke-grant",
-        label: "Revoke grant"
+        label: "撤销授权"
       }
     ]
   },
   {
     subject: "secret-approval-request",
-    title: "Secret approval requests",
-    description: "Secret changes pending approval",
+    title: "密钥审批请求",
+    description: "待审批的密钥更改",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read"
+        label: "读取"
       }
     ]
   }
@@ -1481,126 +1481,126 @@ export const POLICY_TEMPLATES: PolicyTemplate[] = [
     permissions: [
       {
         subject: "secret-rollback",
-        title: "Secret rollback",
+        title: "密钥回滚",
         actions: [
           {
             value: "read",
-            label: "View"
+            label: "查看"
           }
         ]
       },
       {
         subject: "secret-imports",
-        title: "Secret imports",
+        title: "密钥导入",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "secrets",
-        title: "Secrets",
+        title: "密钥",
         actions: [
           {
             value: "describeSecret",
-            label: "Describe secret",
-            description: "Name, tags, and metadata only. Does not reveal the value."
+            label: "描述密钥",
+            description: "仅包含名称、标签和元数据。不会显示值。"
           },
           {
             value: "readValue",
-            label: "Read value"
+            label: "读取值"
           }
         ]
       },
       {
         subject: "dynamic-secrets",
-        title: "Dynamic secrets",
+        title: "动态密钥",
         actions: [
           {
             value: "read-root-credential",
-            label: "Read root credentials"
+            label: "读取根凭据"
           }
         ]
       },
       {
         subject: "environments",
-        title: "Environment management",
+        title: "环境管理",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "tags",
-        title: "Tags",
+        title: "标签",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "secret-rotation",
-        title: "Secret rotation",
+        title: "密钥轮换",
         actions: [
           {
             value: "read",
-            label: "Read config"
+            label: "读取配置"
           }
         ]
       },
       {
         subject: "integrations",
-        title: "Native integrations",
+        title: "原生集成",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "secret-syncs",
-        title: "Secret syncs",
+        title: "密钥同步",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "commits",
-        title: "Commits",
+        title: "提交记录",
         actions: [
           {
             value: "read",
-            label: "View"
+            label: "查看"
           }
         ]
       },
       {
         subject: "honey-tokens",
-        title: "Honey tokens",
+        title: "蜜罐令牌",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "proxied-services",
-        title: "Proxied services",
+        title: "代理服务",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       }
@@ -1613,315 +1613,315 @@ export const POLICY_TEMPLATES: PolicyTemplate[] = [
     permissions: [
       {
         subject: "environments",
-        title: "Environment management",
+        title: "环境管理",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "dynamic-secrets",
-        title: "Dynamic secrets",
+        title: "动态密钥",
         actions: [
           {
             value: "read-root-credential",
-            label: "Read root credentials"
+            label: "读取根凭据"
           },
           {
             value: "create-root-credential",
-            label: "Create root credentials"
+            label: "创建根凭据"
           },
           {
             value: "edit-root-credential",
-            label: "Modify root credentials"
+            label: "修改根凭据"
           },
           {
             value: "delete-root-credential",
-            label: "Remove root credentials"
+            label: "移除根凭据"
           },
           {
             value: "lease",
-            label: "Manage leases"
+            label: "管理租约"
           }
         ]
       },
       {
         subject: "secrets",
-        title: "Secrets",
+        title: "密钥",
         actions: [
           {
             value: "describeSecret",
-            label: "Describe secret",
-            description: "Name, tags, and metadata only. Does not reveal the value."
+            label: "描述密钥",
+            description: "仅包含名称、标签和元数据。不会显示值。"
           },
           {
             value: "readValue",
-            label: "Read value"
+            label: "读取值"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "secret-rollback",
-        title: "Secret rollback",
+        title: "密钥回滚",
         actions: [
           {
             value: "read",
-            label: "View"
+            label: "查看"
           },
           {
             value: "create",
-            label: "Perform rollback"
+            label: "执行回滚"
           }
         ]
       },
       {
         subject: "tags",
-        title: "Tags",
+        title: "标签",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "secret-imports",
-        title: "Secret imports",
+        title: "密钥导入",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "secret-rotation",
-        title: "Secret rotation",
+        title: "密钥轮换",
         actions: [
           {
             value: "read",
-            label: "Read config"
+            label: "读取配置"
           },
           {
             value: "read-generated-credentials",
-            label: "Read generated credentials"
+            label: "读取生成的凭据"
           },
           {
             value: "create",
-            label: "Create config"
+            label: "创建配置"
           },
           {
             value: "edit",
-            label: "Modify config"
+            label: "修改配置"
           },
           {
             value: "delete",
-            label: "Remove config"
+            label: "移除配置"
           },
           {
             value: "rotate-secrets",
-            label: "Rotate secrets"
+            label: "轮换密钥"
           }
         ]
       },
       {
         subject: "secret-folders",
-        title: "Secret folders",
+        title: "密钥文件夹",
         actions: [
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove",
-            description: "Also deletes everything in the folder"
+            label: "移除",
+            description: "同时删除文件夹中的所有内容"
           }
         ]
       },
       {
         subject: "integrations",
-        title: "Native integrations",
+        title: "原生集成",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "secret-syncs",
-        title: "Secret syncs",
+        title: "密钥同步",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           },
           {
             value: "sync-secrets",
-            label: "Trigger syncs"
+            label: "触发同步"
           },
           {
             value: "import-secrets",
-            label: "Import secrets from destination"
+            label: "从目标位置导入密钥"
           },
           {
             value: "remove-secrets",
-            label: "Remove secrets from destination"
+            label: "从目标位置移除密钥"
           }
         ]
       },
       {
         subject: "commits",
-        title: "Commits",
+        title: "提交记录",
         actions: [
           {
             value: "read",
-            label: "View"
+            label: "查看"
           },
           {
             value: "perform-rollback",
-            label: "Perform rollback"
+            label: "执行回滚"
           }
         ]
       },
       {
         subject: "honey-tokens",
-        title: "Honey tokens",
+        title: "蜜罐令牌",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "read-credentials",
-            label: "Read credentials"
+            label: "读取凭据"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "reset",
-            label: "Reset"
+            label: "重置"
           },
           {
             value: "revoke",
-            label: "Revoke"
+            label: "撤销"
           }
         ]
       },
       {
         subject: "proxied-services",
-        title: "Proxied services",
+        title: "代理服务",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           },
           {
             value: "proxy",
-            label: "Proxy",
-            description: "For agent identities routing traffic"
+            label: "代理",
+            description: "用于路由流量的代理身份"
           },
           {
             value: "report-usage",
-            label: "Report usage",
-            description: "For the agent proxy recording last use"
+            label: "报告用量",
+            description: "用于记录最近使用的代理"
           }
         ]
       }
@@ -1934,316 +1934,316 @@ export const POLICY_TEMPLATES: PolicyTemplate[] = [
     permissions: [
       {
         subject: "audit-logs",
-        title: "Audit logs",
+        title: "审计日志",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           }
         ]
       },
       {
         subject: "groups",
-        title: "Group management",
+        title: "用户组管理",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           },
           {
             value: "assign-role",
-            label: "Assign roles"
+            label: "分配角色"
           }
         ]
       },
       {
         subject: "member",
-        title: "User management",
+        title: "用户管理",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Add"
+            label: "添加"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           },
           {
             value: "assign-role",
-            label: "Assign roles"
+            label: "分配角色"
           },
           {
             value: "assign-additional-privileges",
-            label: "Assign additional privileges"
+            label: "分配额外权限"
           },
           {
             value: "assume-privileges",
-            label: "Assume privileges",
-            description: "Temporarily act with another member's privileges"
+            label: "临时提权",
+            description: "临时使用其他成员的权限执行操作"
           }
         ]
       },
       {
         subject: "identity",
-        title: "Machine identity management",
+        title: "机器身份管理",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Add"
+            label: "添加"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           },
           {
             value: "assign-role",
-            label: "Assign roles"
+            label: "分配角色"
           },
           {
             value: "assign-additional-privileges",
-            label: "Assign additional privileges"
+            label: "分配额外权限"
           },
           {
             value: "assume-privileges",
-            label: "Assume privileges",
-            description: "Temporarily act with a machine identity's privileges"
+            label: "临时提权",
+            description: "临时使用机器身份的权限执行操作"
           },
           {
             value: "revoke-auth",
-            label: "Revoke auth"
+            label: "吊销认证"
           },
           {
             value: "edit-auth",
-            label: "Configure auth methods"
+            label: "配置身份验证方式"
           },
           {
             value: "create-token",
-            label: "Create token"
+            label: "创建令牌"
           },
           {
             value: "get-token",
-            label: "Get token"
+            label: "获取令牌"
           },
           {
             value: "delete-token",
-            label: "Delete token"
+            label: "删除令牌"
           }
         ]
       },
       {
         subject: "workspace",
-        title: "Project",
+        title: "项目",
         actions: [
           {
             value: "edit",
-            label: "Update project details"
+            label: "更新项目详情"
           },
           {
             value: "delete",
-            label: "Delete project",
-            description: "Permanently deletes the project"
+            label: "删除项目",
+            description: "永久删除该项目"
           }
         ]
       },
       {
         subject: "role",
-        title: "Roles",
+        title: "角色",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "settings",
-        title: "Settings",
+        title: "设置",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           }
         ]
       },
       {
         subject: "ip-allowlist",
-        title: "IP allowlist",
+        title: "IP 允许列表",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "kms",
-        title: "Project KMS configuration",
+        title: "项目 KMS 配置",
         actions: [
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           }
         ]
       },
       {
         subject: "secret-approval",
-        title: "Approval policies",
+        title: "审批策略",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "service-tokens",
-        title: "Service tokens",
+        title: "服务令牌",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       },
       {
         subject: "honey-tokens",
-        title: "Honey tokens",
+        title: "蜜罐令牌",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "read-credentials",
-            label: "Read credentials"
+            label: "读取凭据"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "reset",
-            label: "Reset"
+            label: "重置"
           },
           {
             value: "revoke",
-            label: "Revoke"
+            label: "撤销"
           }
         ]
       },
       {
         subject: "proxied-services",
-        title: "Proxied services",
+        title: "代理服务",
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           },
           {
             value: "proxy",
-            label: "Proxy",
-            description: "For agent identities routing traffic"
+            label: "代理",
+            description: "用于路由流量的代理身份"
           },
           {
             value: "report-usage",
-            label: "Report usage",
-            description: "For the agent proxy recording last use"
+            label: "报告用量",
+            description: "用于记录最近使用的代理"
           }
         ]
       },
@@ -2253,19 +2253,19 @@ export const POLICY_TEMPLATES: PolicyTemplate[] = [
         actions: [
           {
             value: "read",
-            label: "Read"
+            label: "读取"
           },
           {
             value: "create",
-            label: "Create"
+            label: "创建"
           },
           {
             value: "edit",
-            label: "Modify"
+            label: "修改"
           },
           {
             value: "delete",
-            label: "Remove"
+            label: "移除"
           }
         ]
       }
@@ -2274,42 +2274,42 @@ export const POLICY_TEMPLATES: PolicyTemplate[] = [
   {
     id: "agent-proxy",
     name: "Agent proxy policies",
-    description: "For the agent proxy: reads secret values, leases dynamic secrets, reports usage",
+    description: "适用于 Agent 代理：读取密钥值、租用动态密钥并报告使用情况",
     icon: "Share2",
     permissions: [
       {
         subject: "secrets",
-        title: "Secrets",
+        title: "密钥",
         actions: [
           {
             value: "describeSecret",
-            label: "Describe secret",
-            description: "Name, tags, and metadata only. Does not reveal the value."
+            label: "描述密钥",
+            description: "仅包含名称、标签和元数据。不会显示值。"
           },
           {
             value: "readValue",
-            label: "Read value"
+            label: "读取值"
           }
         ]
       },
       {
         subject: "dynamic-secrets",
-        title: "Dynamic secrets",
+        title: "动态密钥",
         actions: [
           {
             value: "lease",
-            label: "Manage leases"
+            label: "管理租约"
           }
         ]
       },
       {
         subject: "proxied-services",
-        title: "Proxied services",
+        title: "代理服务",
         actions: [
           {
             value: "report-usage",
-            label: "Report usage",
-            description: "For the agent proxy recording last use"
+            label: "报告用量",
+            description: "用于记录最近使用的代理"
           }
         ]
       }
@@ -2318,17 +2318,17 @@ export const POLICY_TEMPLATES: PolicyTemplate[] = [
   {
     id: "agent",
     name: "Agent policies",
-    description: "For agent identities: routes traffic through proxied services",
+    description: "适用于 Agent 身份：通过代理服务路由流量",
     icon: "Bot",
     permissions: [
       {
         subject: "proxied-services",
-        title: "Proxied services",
+        title: "代理服务",
         actions: [
           {
             value: "proxy",
-            label: "Proxy",
-            description: "For agent identities routing traffic"
+            label: "代理",
+            description: "用于路由流量的代理身份"
           }
         ]
       }
@@ -2375,57 +2375,57 @@ export const ACTION_ALLOWED_CONDITIONS: Record<string, Record<string, string[]>>
 export const KMS_KEY_SUBJECTS: PermissionSubject[] = [
   {
     subject: "cmek",
-    title: "KMS keys",
-    description: "Manage encryption keys and cryptographic operations",
+    title: "KMS 密钥",
+    description: "管理加密密钥和加密操作",
     actions: [
-      { value: "read", label: "Read", description: "View KMS keys and their metadata" },
-      { value: "create", label: "Create", description: "Create new KMS encryption keys" },
-      { value: "edit", label: "Modify", description: "Update KMS key configuration" },
-      { value: "delete", label: "Remove", description: "Delete KMS keys" },
-      { value: "encrypt", label: "Encrypt", description: "Use KMS keys to encrypt data" },
-      { value: "decrypt", label: "Decrypt", description: "Use KMS keys to decrypt data" },
-      { value: "sign", label: "Sign", description: "Create signatures using KMS keys" },
-      { value: "verify", label: "Verify", description: "Verify signatures using KMS keys" },
-      { value: "generate-mac", label: "Generate MAC", description: "Generate MACs using KMS keys" },
-      { value: "verify-mac", label: "Verify MAC", description: "Verify MACs using KMS keys" },
-      { value: "rotate", label: "Rotate", description: "Rotate KMS key material" },
+      { value: "read", label: "读取", description: "查看 KMS 密钥及其元数据" },
+      { value: "create", label: "创建", description: "创建新的 KMS 加密密钥" },
+      { value: "edit", label: "修改", description: "更新 KMS 密钥配置" },
+      { value: "delete", label: "移除", description: "删除 KMS 密钥" },
+      { value: "encrypt", label: "加密", description: "使用 KMS 密钥加密数据" },
+      { value: "decrypt", label: "解密", description: "使用 KMS 密钥解密数据" },
+      { value: "sign", label: "签名", description: "使用 KMS 密钥创建签名" },
+      { value: "verify", label: "验证", description: "使用 KMS 密钥验证签名" },
+      { value: "generate-mac", label: "生成 MAC", description: "使用 KMS 密钥生成 MAC" },
+      { value: "verify-mac", label: "验证 MAC", description: "使用 KMS 密钥验证 MAC" },
+      { value: "rotate", label: "轮换", description: "轮换 KMS 密钥材料" },
       {
         value: "export-private-key",
-        label: "Export private key",
-        description: "Export the private key from KMS (sensitive operation)"
+        label: "导出私钥",
+        description: "从 KMS 导出私钥（敏感操作）"
       },
       {
         value: "publish-public-key",
-        label: "Publish public key",
-        description: "Publish a sign-verify key's public key at an unauthenticated JWKS URL"
+        label: "发布公钥",
+        description: "在无需认证的 JWKS URL 上发布签名验证密钥的公钥"
       }
     ]
   },
   {
     subject: "kmip",
     title: "KMIP",
-    description: "Manage keys via KMIP protocol",
+    description: "通过 KMIP 协议管理密钥",
     actions: [
       {
         value: "read-clients",
-        label: "Read clients",
-        description: "View KMIP clients and their configuration"
+        label: "读取客户端",
+        description: "查看 KMIP 客户端及其配置"
       },
       {
         value: "create-clients",
-        label: "Create clients",
-        description: "Register new KMIP clients"
+        label: "创建客户端",
+        description: "注册新 KMIP 客户端"
       },
       {
         value: "update-clients",
-        label: "Modify clients",
-        description: "Update KMIP client settings"
+        label: "修改客户端",
+        description: "更新 KMIP 客户端设置"
       },
-      { value: "delete-clients", label: "Delete clients", description: "Remove KMIP clients" },
+      { value: "delete-clients", label: "删除客户端", description: "移除 KMIP 客户端" },
       {
         value: "generate-client-certificates",
-        label: "Generate client certificates",
-        description: "Generate authentication certificates for KMIP clients"
+        label: "生成客户端证书",
+        description: "为 KMIP 客户端生成身份验证证书"
       }
     ]
   }
@@ -2434,266 +2434,266 @@ export const KMS_KEY_SUBJECTS: PermissionSubject[] = [
 export const CERT_MANAGER_SUBJECTS: PermissionSubject[] = [
   {
     subject: "certificate-authorities",
-    title: "Certificate authorities",
+    title: "证书颁发机构",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View certificate authorities and their configuration"
+        label: "读取",
+        description: "查看证书颁发机构及其配置"
       },
-      { value: "create", label: "Create", description: "Create new certificate authorities" },
-      { value: "edit", label: "Modify", description: "Update certificate authority settings" },
-      { value: "delete", label: "Remove", description: "Delete certificate authorities" },
+      { value: "create", label: "创建", description: "创建新的证书颁发机构" },
+      { value: "edit", label: "修改", description: "更新证书颁发机构设置" },
+      { value: "delete", label: "移除", description: "删除证书颁发机构" },
       {
         value: "issue-ca-certificate",
-        label: "Issue CA certificate",
-        description: "Issue certificates from a certificate authority"
+        label: "签发 CA 证书",
+        description: "从证书颁发机构签发证书"
       },
       {
         value: "sign-intermediate",
-        label: "Sign intermediate",
-        description: "Sign intermediate CA certificates"
+        label: "签发中间 CA",
+        description: "签发中间 CA 证书"
       }
     ]
   },
   {
     subject: "certificates",
-    title: "Certificates",
+    title: "证书",
     conditional: true,
     actions: [
-      { value: "read", label: "Read", description: "View certificates and their metadata" },
+      { value: "read", label: "读取", description: "查看证书及其元数据" },
       {
         value: "read-private-key",
-        label: "Read private key",
-        description: "Access and view certificate private keys (sensitive operation)"
+        label: "读取私钥",
+        description: "访问并查看证书私钥（敏感操作）"
       },
       {
         value: "import",
-        label: "Import",
-        description: "Import existing certificates into the system"
+        label: "导入",
+        description: "将现有证书导入系统"
       },
-      { value: "edit", label: "Modify", description: "Update certificate properties" },
-      { value: "delete", label: "Remove", description: "Delete certificates" }
+      { value: "edit", label: "修改", description: "更新证书属性" },
+      { value: "delete", label: "移除", description: "删除证书" }
     ]
   },
   {
     subject: "certificate-profiles",
-    title: "Certificate profiles",
+    title: "证书配置文件",
     conditional: true,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View certificate profiles and their configuration"
+        label: "读取",
+        description: "查看证书配置文件及其配置"
       },
-      { value: "create", label: "Create", description: "Create new certificate profiles" },
-      { value: "edit", label: "Modify", description: "Update certificate profile settings" },
-      { value: "delete", label: "Remove", description: "Delete certificate profiles" },
+      { value: "create", label: "创建", description: "创建新的证书配置文件" },
+      { value: "edit", label: "修改", description: "更新证书配置文件设置" },
+      { value: "delete", label: "移除", description: "删除证书配置文件" },
       {
         value: "issue-cert",
-        label: "Request certificates",
-        description: "Request new certificates using a profile"
+        label: "请求证书",
+        description: "使用配置文件请求新证书"
       }
     ]
   },
   {
     subject: "certificate-policies",
-    title: "Certificate policies",
+    title: "证书策略",
     conditional: true,
     actions: [
-      { value: "read", label: "Read", description: "View certificate policies and their rules" },
-      { value: "create", label: "Create", description: "Create new certificate policies" },
-      { value: "edit", label: "Modify", description: "Update certificate policy rules" },
-      { value: "delete", label: "Remove", description: "Delete certificate policies" }
+      { value: "read", label: "读取", description: "查看证书策略及其规则" },
+      { value: "create", label: "创建", description: "创建新的证书策略" },
+      { value: "edit", label: "修改", description: "更新证书策略规则" },
+      { value: "delete", label: "移除", description: "删除证书策略" }
     ]
   },
   {
     subject: "certificate-application",
-    title: "Applications",
-    description: "Services and workloads that issue their own certificates",
+    title: "应用",
+    description: "自行签发证书的服务和工作负载",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
+        label: "读取",
         description:
-          "See all applications in Certificate Management. An application's details stay hidden unless you are a member of it"
+          "查看证书管理中的所有应用。除非您是该应用的成员，否则其详细信息将保持隐藏"
       },
       {
         value: "list",
-        label: "List",
-        description: "List the applications in Certificate Management"
+        label: "列表",
+        description: "列出证书管理中的应用"
       },
-      { value: "create", label: "Create", description: "Create new applications" }
+      { value: "create", label: "创建", description: "创建新应用" }
     ]
   },
   {
     subject: "pki-subscribers",
-    title: "PKI subscribers",
-    description: "Entities that receive certificates",
+    title: "PKI 订阅者",
+    description: "接收证书的实体",
     conditional: true,
     actions: [
-      { value: "read", label: "Read", description: "View PKI subscribers and their details" },
-      { value: "create", label: "Create", description: "Register new PKI subscribers" },
-      { value: "edit", label: "Modify", description: "Update subscriber configuration" },
-      { value: "delete", label: "Remove", description: "Remove PKI subscribers" },
+      { value: "read", label: "读取", description: "查看 PKI 订阅者及其详情" },
+      { value: "create", label: "创建", description: "注册新 PKI 订阅者" },
+      { value: "edit", label: "修改", description: "更新订阅者配置" },
+      { value: "delete", label: "移除", description: "移除 PKI 订阅者" },
       {
         value: "list-certs",
-        label: "List certificates",
-        description: "View certificates associated with a subscriber"
+        label: "列出证书",
+        description: "查看与订阅者关联的证书"
       }
     ]
   },
   {
     subject: "pki-collections",
-    title: "PKI collections",
+    title: "PKI 集合",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View PKI collections" },
-      { value: "create", label: "Create", description: "Create new certificate collections" },
-      { value: "edit", label: "Modify", description: "Update collection properties" },
-      { value: "delete", label: "Remove", description: "Delete PKI collections" }
+      { value: "read", label: "读取", description: "查看 PKI 集合" },
+      { value: "create", label: "创建", description: "创建新的证书集合" },
+      { value: "edit", label: "修改", description: "更新集合属性" },
+      { value: "delete", label: "移除", description: "删除 PKI 集合" }
     ]
   },
   {
     subject: "pki-alerts",
-    title: "PKI alerts",
+    title: "PKI 告警",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View PKI alerts and notifications" },
-      { value: "create", label: "Create", description: "Set up new certificate expiration alerts" },
-      { value: "edit", label: "Modify", description: "Update alert configuration" },
-      { value: "delete", label: "Remove", description: "Delete PKI alerts" }
+      { value: "read", label: "读取", description: "查看 PKI 告警与通知" },
+      { value: "create", label: "创建", description: "配置新的证书过期告警" },
+      { value: "edit", label: "修改", description: "更新告警配置" },
+      { value: "delete", label: "移除", description: "删除 PKI 告警" }
     ]
   },
   {
     subject: "certificate-inventory-views",
-    title: "Inventory views",
+    title: "清单视图",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View saved inventory views" },
-      { value: "create", label: "Create", description: "Create new inventory views" },
-      { value: "edit", label: "Modify", description: "Update inventory views and toggle sharing" },
-      { value: "delete", label: "Remove", description: "Delete inventory views" }
+      { value: "read", label: "读取", description: "查看已保存的清单视图" },
+      { value: "create", label: "创建", description: "创建新的资产清单视图" },
+      { value: "edit", label: "修改", description: "更新清单视图并切换共享状态" },
+      { value: "delete", label: "移除", description: "删除资产清单视图" }
     ]
   },
   {
     subject: "pki-syncs",
-    title: "Certificate syncs",
+    title: "证书同步",
     conditional: true,
     actions: [
-      { value: "read", label: "Read", description: "View certificate sync configurations" },
-      { value: "create", label: "Create", description: "Set up new certificate syncs" },
-      { value: "edit", label: "Modify", description: "Update sync configuration" },
-      { value: "delete", label: "Remove", description: "Delete certificate sync configurations" },
+      { value: "read", label: "读取", description: "查看证书同步配置" },
+      { value: "create", label: "创建", description: "配置新的证书同步" },
+      { value: "edit", label: "修改", description: "更新同步配置" },
+      { value: "delete", label: "移除", description: "删除证书同步配置" },
       {
         value: "sync-certificates",
-        label: "Trigger syncs",
-        description: "Manually trigger certificate synchronization"
+        label: "触发同步",
+        description: "手动触发证书同步"
       },
       {
         value: "import-certificates",
-        label: "Import certificates from destination",
-        description: "Import certificates from the sync destination"
+        label: "从目标位置导入证书",
+        description: "从同步目标导入证书"
       },
       {
         value: "remove-certificates",
-        label: "Remove certificates from destination",
-        description: "Remove synced certificates from the destination"
+        label: "从目标位置移除证书",
+        description: "从目标位置移除已同步的证书"
       },
       {
         value: "set-health-check-command",
-        label: "Set health check",
-        description: "Set the command a sync runs on the destination host before delivering"
+        label: "设置健康检查",
+        description: "设置同步在分发前于目标主机上运行的命令"
       },
       {
         value: "set-post-sync-command",
-        label: "Set post-sync command",
-        description: "Set the command a sync runs on the destination host after delivering"
+        label: "设置同步后命令",
+        description: "设置同步在分发后于目标主机上运行的命令"
       },
       {
         value: "set-target-host",
-        label: "Set target host",
+        label: "设置目标主机",
         description:
-          "Choose which host a sync delivers to when using an LDAP connection. The sync authenticates to that host with the connection's credential"
+          "选择使用 LDAP 连接时同步要下发到的主机。同步将使用该连接的凭据向该主机进行身份验证"
       }
     ]
   },
   {
     subject: "pki-discovery",
-    title: "PKI discovery",
+    title: "PKI 发现",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View PKI discovery configurations and results"
+        label: "读取",
+        description: "查看 PKI 发现配置与结果"
       },
-      { value: "create", label: "Create", description: "Set up new PKI discovery scans" },
-      { value: "edit", label: "Modify", description: "Update discovery configuration" },
-      { value: "delete", label: "Remove", description: "Delete PKI discovery configurations" },
-      { value: "run-scan", label: "Run scan", description: "Trigger a certificate discovery scan" }
+      { value: "create", label: "创建", description: "配置新的 PKI 发现扫描" },
+      { value: "edit", label: "修改", description: "更新发现配置" },
+      { value: "delete", label: "移除", description: "删除 PKI 发现配置" },
+      { value: "run-scan", label: "运行扫描", description: "触发证书发现扫描" }
     ]
   },
   {
     subject: "pki-certificate-installations",
-    title: "Certificate installations",
+    title: "证书安装",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View certificate installation records" },
-      { value: "edit", label: "Modify", description: "Update installation properties" },
-      { value: "delete", label: "Remove", description: "Remove certificate installation records" }
+      { value: "read", label: "读取", description: "查看证书安装记录" },
+      { value: "edit", label: "修改", description: "更新安装属性" },
+      { value: "delete", label: "移除", description: "移除证书安装记录" }
     ]
   },
   {
     subject: "code-signers",
-    title: "PKI code signing",
+    title: "PKI 代码签名",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View code signers and signing operations" },
-      { value: "create", label: "Create", description: "Create new code signers" },
-      { value: "edit", label: "Modify", description: "Update code signer configuration" },
-      { value: "delete", label: "Remove", description: "Delete code signers" },
-      { value: "sign", label: "Sign", description: "Perform code signing operations" }
+      { value: "read", label: "读取", description: "查看代码签名者与签名操作" },
+      { value: "create", label: "创建", description: "创建新的代码签名者" },
+      { value: "edit", label: "修改", description: "更新代码签名者配置" },
+      { value: "delete", label: "移除", description: "删除代码签名者" },
+      { value: "sign", label: "签名", description: "执行代码签名操作" }
     ]
   },
   {
     subject: "hsm-connectors",
-    title: "HSM connectors",
-    description: "Bridge Infisical to your HSM",
+    title: "HSM 连接器",
+    description: "将 Infisical 桥接至您的 HSM",
     conditional: false,
     actions: [
       {
         value: "read-hsm-connectors",
-        label: "Read",
-        description: "View HSM Connectors and their configuration (PIN is never returned)"
+        label: "读取",
+        description: "查看 HSM 连接器及其配置（绝不返回 PIN）"
       },
       {
         value: "create-hsm-connectors",
-        label: "Create",
-        description: "Create a new HSM Connector"
+        label: "创建",
+        description: "创建新的 HSM 连接器"
       },
       {
         value: "edit-hsm-connectors",
-        label: "Update",
-        description: "Edit name, description, key name prefix, routing, or rotate the PIN"
+        label: "更新",
+        description: "编辑名称、描述、密钥名称前缀、路由或轮换 PIN"
       },
       {
         value: "delete-hsm-connectors",
-        label: "Delete",
-        description: "Delete an HSM Connector (blocked if any certificate references it)"
+        label: "删除",
+        description: "删除 HSM 连接器（若有证书引用则将被阻止）"
       },
       {
         value: "test-hsm-connectors",
-        label: "Verify",
-        description: "Verify the connector reaches the HSM through the gateway"
+        label: "验证",
+        description: "验证连接器能否通过网关连接到 HSM"
       },
       {
         value: "attach-hsm-connectors",
-        label: "Attach",
+        label: "附加",
         description:
-          "Attach an HSM Connector when issuing a certificate (mints a fresh keypair on the HSM)"
+          "签发证书时附加 HSM 连接器（将在 HSM 上生成新的密钥对）"
       }
     ]
   }
@@ -2702,77 +2702,77 @@ export const CERT_MANAGER_SUBJECTS: PermissionSubject[] = [
 export const SECRET_SCANNING_SUBJECTS: PermissionSubject[] = [
   {
     subject: "secret-scanning-data-sources",
-    title: "Secret Scanning data sources",
+    title: "密钥扫描数据源",
     conditional: false,
     actions: [
       {
         value: "read-data-sources",
-        label: "Read data sources",
-        description: "View configured data sources for Secret Scanning"
+        label: "读取数据源",
+        description: "查看已配置的密钥扫描数据源"
       },
       {
         value: "create-data-sources",
-        label: "Create data sources",
-        description: "Add new data sources"
+        label: "创建数据源",
+        description: "添加新数据源"
       },
       {
         value: "edit-data-sources",
-        label: "Modify data sources",
-        description: "Update data source configuration"
+        label: "修改数据源",
+        description: "更新数据源配置"
       },
       {
         value: "delete-data-sources",
-        label: "Delete data sources",
-        description: "Remove data sources"
+        label: "删除数据源",
+        description: "移除数据源"
       },
       {
         value: "read-data-source-resources",
-        label: "Read resources",
-        description: "View discovered resources within data sources"
+        label: "读取资源",
+        description: "查看数据源中已发现的资源"
       },
       {
         value: "read-data-source-scans",
-        label: "Read scans",
-        description: "View scan history and results"
+        label: "读取扫描",
+        description: "查看扫描历史与结果"
       },
       {
         value: "trigger-data-source-scans",
-        label: "Trigger scans",
-        description: "Manually initiate secret scanning"
+        label: "触发扫描",
+        description: "手动发起密钥扫描"
       }
     ]
   },
   {
     subject: "secret-scanning-findings",
-    title: "Secret Scanning findings",
+    title: "密钥扫描发现",
     conditional: false,
     actions: [
       {
         value: "read-findings",
-        label: "Read findings",
-        description: "View detected secrets and vulnerabilities"
+        label: "读取发现项",
+        description: "查看检测到的密钥与漏洞"
       },
       {
         value: "update-findings",
-        label: "Update findings",
-        description: "Mark findings as resolved or false positive"
+        label: "更新发现结果",
+        description: "将发现结果标记为已解决或误报"
       }
     ]
   },
   {
     subject: "secret-scanning-configs",
-    title: "Secret Scanning config",
+    title: "密钥扫描配置",
     conditional: false,
     actions: [
       {
         value: "read-configs",
-        label: "Read config",
-        description: "View Secret Scanning configuration"
+        label: "读取配置",
+        description: "查看密钥扫描配置"
       },
       {
         value: "update-configs",
-        label: "Update config",
-        description: "Modify scanning rules and settings"
+        label: "更新配置",
+        description: "修改扫描规则与设置"
       }
     ]
   }
@@ -2781,127 +2781,127 @@ export const SECRET_SCANNING_SUBJECTS: PermissionSubject[] = [
 export const AGENT_VAULT_SUBJECTS: PermissionSubject[] = [
   {
     subject: "agent-vault-access-bundles",
-    title: "Access bundles",
-    description: "What an agent can reach and who can reach it",
+    title: "访问包",
+    description: "智能体可访问的范围及谁可以访问它",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View access bundles and their connections" },
+      { value: "read", label: "读取", description: "查看访问包及其连接" },
       {
         value: "create",
-        label: "Create",
-        description: "Create access bundles and add connections"
+        label: "创建",
+        description: "创建访问包并添加连接"
       },
       {
         value: "edit",
-        label: "Modify",
-        description: "Update access bundles and their credentials"
+        label: "修改",
+        description: "更新访问包及其凭据"
       },
-      { value: "delete", label: "Remove", description: "Delete access bundles" },
+      { value: "delete", label: "移除", description: "删除访问包" },
       {
         value: "manage-members",
-        label: "Manage members",
-        description: "Grant and revoke access to a bundle"
+        label: "管理成员",
+        description: "授予和撤销对捆绑包的访问权限"
       }
     ]
   },
   {
     subject: "agent-vault-sessions",
-    title: "Sessions",
-    description: "The tokens agents run with",
+    title: "会话",
+    description: "Agent 运行时使用的令牌",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View your own sessions" },
+      { value: "read", label: "读取", description: "查看您自己的会话" },
       {
         value: "create",
-        label: "Create",
-        description: "Mint a session over access bundles you can reach"
+        label: "创建",
+        description: "为您可访问的访问包签发会话"
       },
-      { value: "edit", label: "Edit", description: "Change the label of your own sessions" },
-      { value: "revoke", label: "Revoke", description: "Revoke your own sessions" },
+      { value: "edit", label: "编辑", description: "更改您自己会话的标签" },
+      { value: "revoke", label: "撤销", description: "撤销您自己的会话" },
       {
         value: "read-any",
-        label: "Read any",
-        description: "View everyone's sessions and their session logs"
+        label: "读取任意",
+        description: "查看所有人的会话及其会话日志"
       },
-      { value: "edit-any", label: "Edit any", description: "Change the label of anyone's session" },
-      { value: "revoke-any", label: "Revoke any", description: "Revoke anyone's session" },
+      { value: "edit-any", label: "编辑任意", description: "更改任何人的会话标签" },
+      { value: "revoke-any", label: "撤销任意", description: "撤销任意用户的会话" },
       {
         value: "create-with-inline-services",
-        label: "Create with inline services",
-        description: "Send services with a session instead of only naming an access bundle"
+        label: "使用内联服务创建",
+        description: "随会话发送服务，而非仅指定访问包名称"
       },
       {
         value: "create-with-inline-skills",
-        label: "Create with inline skills",
-        description: "Send skills with a session instead of only naming an access bundle"
+        label: "使用内联技能创建",
+        description: "随会话发送技能，而非仅指定访问包名称"
       }
     ]
   },
   {
     subject: "agent-vault-proxies",
-    title: "Proxies",
-    description: "The egress proxies that attach credentials",
+    title: "代理",
+    description: "用于附加凭据的出口代理",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View proxies, their health and certificate authority fingerprints"
+        label: "读取",
+        description: "查看代理、其健康状况及证书颁发机构指纹"
       },
       {
         value: "create",
-        label: "Create",
-        description: "Register a proxy and issue its enrollment token"
+        label: "创建",
+        description: "注册代理并签发其注册令牌"
       },
-      { value: "edit", label: "Modify", description: "Update proxy settings" },
-      { value: "delete", label: "Remove", description: "Delete proxies" },
+      { value: "edit", label: "修改", description: "更新代理设置" },
+      { value: "delete", label: "移除", description: "删除代理" },
       {
         value: "issue-token",
-        label: "Issue token",
-        description: "Issue a replacement enrollment token for a proxy"
+        label: "签发令牌",
+        description: "为代理签发替换注册令牌"
       },
-      { value: "revoke", label: "Revoke", description: "Revoke a proxy's access token" }
+      { value: "revoke", label: "撤销", description: "撤销代理的访问令牌" }
     ]
   },
   {
     subject: "agent-vault-skills",
-    title: "Skills",
-    description: "The skills access bundles deliver to agents",
+    title: "技能",
+    description: "访问包向 Agent 提供的技能",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View skills, their versions and files" },
-      { value: "create", label: "Create", description: "Add skills" },
-      { value: "edit", label: "Modify", description: "Publish and restore skill versions" },
-      { value: "delete", label: "Remove", description: "Delete skills" }
+      { value: "read", label: "读取", description: "查看技能、其版本与文件" },
+      { value: "create", label: "创建", description: "添加技能" },
+      { value: "edit", label: "修改", description: "发布和恢复技能版本" },
+      { value: "delete", label: "移除", description: "删除技能" }
     ]
   },
   {
     subject: "agent-vault-hooks",
-    title: "Hooks",
-    description: "The servers a proxy asks before it attaches credentials",
+    title: "钩子",
+    description: "代理在附加凭据前会询问的服务器",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View hooks and the services that use them" },
-      { value: "create", label: "Create", description: "Add hooks" },
-      { value: "edit", label: "Modify", description: "Change a hook's URL or secret" },
-      { value: "delete", label: "Remove", description: "Delete hooks" }
+      { value: "read", label: "读取", description: "查看 Hook 及使用它们的服务" },
+      { value: "create", label: "创建", description: "添加钩子" },
+      { value: "edit", label: "修改", description: "更改 Hook 的 URL 或密钥" },
+      { value: "delete", label: "移除", description: "删除钩子" }
     ]
   },
   {
     subject: "agent-vault-variables",
-    title: "Variables",
-    description: "The global variables services can use",
+    title: "变量",
+    description: "服务可使用的全局变量",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View global variables and the services that use them"
+        label: "读取",
+        description: "查看全局变量及使用它们的服务"
       },
-      { value: "create", label: "Create", description: "Add global variables" },
-      { value: "edit", label: "Modify", description: "Change a global variable's key or value" },
-      { value: "delete", label: "Remove", description: "Delete global variables" },
-      { value: "read-value", label: "Read value", description: "Reveal a global variable's value" }
+      { value: "create", label: "创建", description: "添加全局变量" },
+      { value: "edit", label: "修改", description: "更改全局变量的键或值" },
+      { value: "delete", label: "移除", description: "删除全局变量" },
+      { value: "read-value", label: "读取值", description: "显示全局变量的值" }
     ]
   }
 ];
@@ -2909,114 +2909,114 @@ export const AGENT_VAULT_SUBJECTS: PermissionSubject[] = [
 export const IAC_SUBJECTS: PermissionSubject[] = [
   {
     subject: "iac-runs",
-    title: "Runs",
-    description: "Plan and apply infrastructure changes",
+    title: "运行",
+    description: "规划并应用基础设施变更",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View runs, their plans and logs"
+        label: "读取",
+        description: "查看运行记录、执行计划与日志"
       },
       {
         value: "plan",
-        label: "Plan",
-        description: "Start runs and speculative plans"
+        label: "方案",
+        description: "启动运行和推测计划"
       },
       {
         value: "apply",
-        label: "Apply",
-        description: "Confirm a plan so it is applied, and discard one"
+        label: "应用",
+        description: "确认应用计划或丢弃计划"
       },
       {
         value: "cancel",
-        label: "Cancel",
-        description: "Cancel a run in progress"
+        label: "取消",
+        description: "取消正在进行的运行"
       }
     ]
   },
   {
     subject: "iac-variables",
-    title: "Variables",
-    description: "Manage the variables passed to runs",
+    title: "变量",
+    description: "管理传递给运行任务的变量",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View variables (sensitive values are never returned)"
+        label: "读取",
+        description: "查看变量（绝不返回敏感值）"
       },
       {
         value: "create",
-        label: "Create",
-        description: "Add Terraform variables"
+        label: "创建",
+        description: "添加 Terraform 变量"
       },
       {
         value: "edit",
-        label: "Modify",
-        description: "Change a Terraform variable's key, value or settings"
+        label: "修改",
+        description: "更改 Terraform 变量的键、值或设置"
       },
       {
         value: "delete",
-        label: "Remove",
-        description: "Delete Terraform variables"
+        label: "移除",
+        description: "删除 Terraform 变量"
       },
       {
         value: "manage-environment",
-        label: "Manage environment variables",
+        label: "管理环境变量",
         description:
-          "Add, change and delete environment variables. These can change what a run executes, so this also lets a member read sensitive variables and the raw state"
+          "添加、修改和删除环境变量。由于这些变量会影响运行的执行内容，此权限还允许成员读取敏感变量和原始状态。"
       }
     ]
   },
   {
     subject: "iac-state",
-    title: "State",
-    description: "View and protect the project's state",
+    title: "状态",
+    description: "查看并保护项目状态",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View resources, outputs and state versions"
+        label: "读取",
+        description: "查看资源、输出及状态版本"
       },
       {
         value: "read-raw",
-        label: "Read raw state",
-        description: "Download the raw state file, which can hold secrets"
+        label: "读取原始状态",
+        description: "下载原始状态文件，其中可能包含密钥"
       },
       {
         value: "lock",
-        label: "Lock",
-        description: "Lock the project and release your own lock"
+        label: "锁定",
+        description: "锁定项目并释放您自己的锁"
       },
       {
         value: "force-unlock",
-        label: "Force unlock",
-        description: "Release a lock held by a run or another member, ending that run"
+        label: "强制解锁",
+        description: "释放由某次运行或其他成员持有的锁，从而终止该次运行"
       },
       {
         value: "import",
-        label: "Import state",
-        description: "Replace the current state with an uploaded state file"
+        label: "导入状态",
+        description: "使用上传的状态文件替换当前状态"
       }
     ]
   },
   {
     subject: "iac-settings",
-    title: "Infrastructure settings",
-    description: "Manage the engine, executor and repository",
+    title: "基础设施设置",
+    description: "管理引擎、执行器和仓库",
     conditional: false,
     actions: [
       {
         value: "read",
-        label: "Read",
-        description: "View the engine, executor and repository settings"
+        label: "读取",
+        description: "查看引擎、执行器与仓库设置"
       },
       {
         value: "edit",
-        label: "Modify",
-        description: "Change the engine, executor, auto-apply and repository settings"
+        label: "修改",
+        description: "更改引擎、执行器、自动应用和仓库设置"
       }
     ]
   }
@@ -3025,21 +3025,21 @@ export const IAC_SUBJECTS: PermissionSubject[] = [
 export const APPROVAL_SUBJECTS: PermissionSubject[] = [
   {
     subject: "approval-requests",
-    title: "Access requests",
+    title: "访问请求",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View all pending access requests" },
-      { value: "create", label: "Create", description: "Submit new access requests" }
+      { value: "read", label: "读取", description: "查看所有待处理的访问请求" },
+      { value: "create", label: "创建", description: "提交新的访问请求" }
     ]
   },
   {
     subject: "approval-request-grants",
-    title: "Access grants",
-    description: "Access granted by approved requests",
+    title: "访问授权",
+    description: "由已批准请求授予的访问权限",
     conditional: false,
     actions: [
-      { value: "read", label: "Read", description: "View active and past access grants" },
-      { value: "revoke", label: "Revoke", description: "Revoke active access grants" }
+      { value: "read", label: "读取", description: "查看当前及历史访问授权" },
+      { value: "revoke", label: "撤销", description: "撤销活动访问授权" }
     ]
   }
 ];

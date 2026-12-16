@@ -26,10 +26,10 @@ export const VenafiTppFields = ({ control, availableConnections, isPending }: Pr
     <AppConnectionSelectField
       control={control}
       name="configuration.venafiTppConnection"
-      label="Venafi TPP Connection"
+      label="Venafi TPP 连接"
       options={availableConnections}
       isLoading={isPending}
-      tooltip="Venafi TPP App Connection contains the credentials to connect to your Venafi Trust Protection Platform instance."
+      tooltip="Venafi TPP 应用连接包含用于连接到您的 Venafi Trust Protection Platform 实例的凭据。"
     />
     <Controller
       control={control}
@@ -38,14 +38,13 @@ export const VenafiTppFields = ({ control, availableConnections, isPending }: Pr
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Policy DN <span className="text-danger">*</span>
+            策略 DN <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                The policy folder path in Venafi TPP where certificates will be managed (e.g.,
-                \VED\Policy\Certificates).
+                Venafi TPP 中将用于管理证书的策略文件夹路径（例如 \VED\Policy\Certificates）。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>

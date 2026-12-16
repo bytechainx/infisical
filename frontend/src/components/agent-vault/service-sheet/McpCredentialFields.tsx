@@ -115,7 +115,7 @@ export const McpCredentialFields = ({
   return (
     <div className="flex flex-col gap-5">
       <Field>
-        <FieldLabel id={authMethodLabelId}>Credential Type</FieldLabel>
+        <FieldLabel id={authMethodLabelId}>凭据类型</FieldLabel>
         <FieldContent>
           <Select
             value={isOAuth ? AgentVaultCredentialType.OAuth : AgentVaultCredentialType.Bearer}
@@ -150,9 +150,9 @@ export const McpCredentialFields = ({
           render={({ field, fieldState }) => (
             <Field>
               <div className="flex items-center justify-between gap-2">
-                <FieldLabel>Token</FieldLabel>
+                <FieldLabel>令牌</FieldLabel>
                 <MemberProvidedToggle
-                  label="Token"
+                  label="令牌"
                   isOn={isMemberProvided}
                   onChange={setMemberProvided}
                   docsUrl={AgentVaultDocsUrls.mcpMemberProvidedCredential}
@@ -160,13 +160,13 @@ export const McpCredentialFields = ({
               </div>
               <FieldContent>
                 {isMemberProvided ? (
-                  <MemberProvidedInput label="Token" />
+                  <MemberProvidedInput label="令牌" />
                 ) : (
                   <SecretInput
                     field={field}
-                    label="Token"
+                    label="令牌"
                     ariaLabel="Token"
-                    placeholder="Enter the token"
+                    placeholder="输入令牌"
                     isError={Boolean(fieldState.error)}
                     isUntouched={secret === UNCHANGED_SECRET}
                     hasStoredSecret={hasStoredSecret}
@@ -195,12 +195,12 @@ export const McpCredentialFields = ({
               name="headerName"
               render={({ field, fieldState }) => (
                 <Field className="flex-1">
-                  <FieldLabel htmlFor={headerNameInputId}>Header Name</FieldLabel>
+                  <FieldLabel htmlFor={headerNameInputId}>请求头名称</FieldLabel>
                   <FieldContent>
                     <Input
                       {...field}
                       id={headerNameInputId}
-                      placeholder="Authorization"
+                      placeholder="授权"
                       isError={Boolean(fieldState.error)}
                     />
                     <FieldError>{fieldState.error?.message}</FieldError>
@@ -213,7 +213,7 @@ export const McpCredentialFields = ({
               name="headerPrefix"
               render={({ field, fieldState }) => (
                 <Field className="w-40">
-                  <FieldLabel htmlFor={headerPrefixInputId}>Prefix</FieldLabel>
+                  <FieldLabel htmlFor={headerPrefixInputId}>前缀</FieldLabel>
                   <FieldContent>
                     <Input
                       {...field}

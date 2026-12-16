@@ -44,33 +44,33 @@ const connectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "http://localhost",
-    description: "Defaults to HTTPS when a CA is provided, HTTP otherwise.",
+    description: "提供 CA 时默认使用 HTTPS，否则使用 HTTP。",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", placeholder: "19530", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", placeholder: "19530", layout: "half" },
   {
     name: "inputs.username",
     type: "text",
-    label: "Username",
+    label: "用户名",
     placeholder: "root",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.database",
     type: "text",
-    label: "Default Database",
+    label: "默认数据库",
     placeholder: "default",
-    description: "Used as dbName for privileges that do not override it."
+    description: "用作未对其覆盖的权限的 dbName。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TMilvusFormValues>[];
 
@@ -78,17 +78,17 @@ const trailingFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
-    description: "Milvus usernames are limited to 32 characters; longer output is truncated."
+    description: "Milvus 用户名限制为 32 个字符；超出部分将被截断。"
   },
   {
     name: "inputs.ca",
     type: "textarea",
-    label: "CA Certificate",
+    label: "CA 证书",
     placeholder: "-----BEGIN CERTIFICATE----- ...",
     isOptional: true,
-    description: "PEM-encoded.",
+    description: "PEM 编码。",
     rows: 3
   }
 ] satisfies readonly TDynamicSecretProviderField<TMilvusFormValues>[];
@@ -101,9 +101,9 @@ function MilvusFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
   return (
     <>
       <ProviderGroup id="milvus-connection">
-        <Field wide label="Gateway">
+        <Field wide label="网关">
           <GatewayPicker
-            label="Gateway"
+            label="网关"
             value={{ gatewayId: gatewayId ?? null, gatewayPoolId: gatewayPoolId ?? null }}
             onChange={({ gatewayId: nextId, gatewayPoolId: nextPoolId }) => {
               setValue("inputs.gatewayId", nextId ?? undefined, { shouldDirty: true });
@@ -114,7 +114,7 @@ function MilvusFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
         <ProviderFields fields={connectionFields} />
       </ProviderGroup>
 
-      <ProviderGroup id="milvus-privileges" surface title="Privileges">
+      <ProviderGroup id="milvus-privileges" surface title="特权">
         <Stack gap={12}>
           {privileges.fields.map(({ id }, index) => (
             <div key={id} className="flex items-end gap-3">
@@ -123,7 +123,7 @@ function MilvusFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                   control={control}
                   name={`inputs.privileges.${index}.objectType`}
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="Object Type" error={fieldError(error)}>
+                    <Field wide label="对象类型" error={fieldError(error)}>
                       <Select
                         value={field.value}
                         invalid={Boolean(error)}
@@ -168,10 +168,10 @@ function MilvusFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                 size="icon"
                 icon="trash"
                 iconOnly
-                aria-label={`Remove privilege ${index + 1}`}
+                aria-label={`移除权限 ${index + 1}`}
                 onClick={() => privileges.remove(index)}
               >
-                {`Remove privilege ${index + 1}`}
+                {`移除权限 ${index + 1}`}
               </Button>
             </div>
           ))}
@@ -190,13 +190,13 @@ function MilvusFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                 })
               }
             >
-              Add Privilege
+              添加权限
             </Button>
           </div>
         </Stack>
       </ProviderGroup>
 
-      <ProviderGroup id="milvus-advanced" presentation="collapse" title="Advanced">
+      <ProviderGroup id="milvus-advanced" presentation="collapse" title="高级">
         <ProviderFields fields={trailingFields} />
         <SslRejectUnauthorizedField />
       </ProviderGroup>

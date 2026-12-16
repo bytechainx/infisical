@@ -33,7 +33,7 @@ interface AuthMethodOption {
 }
 
 const authMethodOpts: AuthMethodOption[] = [
-  { label: "Email", value: AuthMethod.EMAIL, icon: MailIcon, loginMethod: LoginMethod.EMAIL },
+  { label: "邮箱", value: AuthMethod.EMAIL, icon: MailIcon, loginMethod: LoginMethod.EMAIL },
   { label: "Google", value: AuthMethod.GOOGLE, icon: ChromeIcon, loginMethod: LoginMethod.GOOGLE },
   { label: "GitHub", value: AuthMethod.GITHUB, icon: GithubIcon, loginMethod: LoginMethod.GITHUB },
   { label: "GitLab", value: AuthMethod.GITLAB, icon: GitlabIcon, loginMethod: LoginMethod.GITLAB }
@@ -90,7 +90,7 @@ export const AuthMethodSection = () => {
 
       setValue("authMethods", newUser.authMethods);
       createNotification({
-        text: `${authMethodOpt.label} authentication ${value ? "enabled" : "disabled"}.`,
+        text: `${authMethodOpt.label} 身份验证 ${value ? "enabled" : "disabled"}。`,
         type: "success"
       });
     } catch {
@@ -101,9 +101,9 @@ export const AuthMethodSection = () => {
   return (
     <Card className="gap-0 overflow-hidden p-0">
       <CardHeader className="p-6">
-        <CardTitle className="font-alliance">Authentication Methods</CardTitle>
+        <CardTitle className="font-alliance">身份验证方式</CardTitle>
         <CardDescription>
-          Choose which providers can sign in to your Infisical account using the same email address.
+          选择哪些提供商可以使用相同的电子邮箱地址登录您的 Infisical 账户。
         </CardDescription>
       </CardHeader>
       <CardContent className="divide-y divide-border px-6 pb-6">
@@ -139,13 +139,13 @@ export const AuthMethodSection = () => {
                       {authMethodOpt.label}
                     </FieldLabel>
                     {currentAuthMethod === authMethodOpt.value && (
-                      <Badge variant="neutral">Current session</Badge>
+                      <Badge variant="neutral">当前会话</Badge>
                     )}
                   </div>
                   <FieldDescription id={descriptionId} className="col-start-2 row-start-2 text-sm">
                     {isOnlyMethod
-                      ? "Keep at least one authentication method enabled."
-                      : `Allow sign-in with ${authMethodOpt.label}.`}
+                      ? "请至少保留一种身份验证方法处于启用状态。"
+                      : `允许使用 ${authMethodOpt.label} 登录。`}
                   </FieldDescription>
                 </FieldContent>
                 <Toggle

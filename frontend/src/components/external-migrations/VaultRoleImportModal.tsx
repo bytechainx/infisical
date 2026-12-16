@@ -149,11 +149,11 @@ const VaultRoleImportContent = <TRole extends VaultRole>({
       return;
     }
     if (!namespace) {
-      createNotification({ type: "error", text: "Please select a namespace" });
+      createNotification({ type: "error", text: "请选择一个命名空间" });
       return;
     }
     if (hasAppConnections && !connectionId) {
-      createNotification({ type: "error", text: "Please select an app connection" });
+      createNotification({ type: "error", text: "请选择应用连接" });
       return;
     }
     if (!mounts.length) {
@@ -207,11 +207,11 @@ const VaultRoleImportContent = <TRole extends VaultRole>({
             isDisabled={!namespace || mountsQuery.isLoading || !mounts.length}
             isLoading={mountsQuery.isLoading}
             isError={mountsQuery.isError}
-            placeholder={namespace ? config.mountPlaceholder : "Select a namespace first..."}
-            searchPlaceholder={`Search ${config.mountLabel.toLowerCase()}...`}
+            placeholder={namespace ? config.mountPlaceholder : "请先选择命名空间..."}
+            searchPlaceholder={`搜索 ${config.mountLabel.toLowerCase()}...`}
             searchAriaLabel={`Search ${config.mountLabel}`}
             clearAriaLabel={`Clear ${config.mountLabel}`}
-            emptyMessage={`No ${config.mountLabel.toLowerCase()} found.`}
+            emptyMessage={`未找到 ${config.mountLabel.toLowerCase()}。`}
             modal
           />
           <FieldDescription>{config.mountHelpText}</FieldDescription>
@@ -237,10 +237,10 @@ const VaultRoleImportContent = <TRole extends VaultRole>({
             isLoading={rolesQuery.isLoading}
             isError={rolesQuery.isError}
             placeholder={rolePlaceholder}
-            searchPlaceholder={`Search ${config.roleLabel.toLowerCase()}...`}
+            searchPlaceholder={`搜索 ${config.roleLabel.toLowerCase()}...`}
             searchAriaLabel={`Search ${config.roleLabel}`}
             clearAriaLabel={`Clear ${config.roleLabel}`}
-            emptyMessage={`No ${config.roleLabel.toLowerCase()} found.`}
+            emptyMessage={`未找到 ${config.roleLabel.toLowerCase()}。`}
             modal
           />
           <FieldDescription>{config.roleHelpText}</FieldDescription>
@@ -249,7 +249,7 @@ const VaultRoleImportContent = <TRole extends VaultRole>({
 
       <DialogFooter>
         <DialogClose asChild>
-          <Button>Cancel</Button>
+          <Button>取消</Button>
         </DialogClose>
         <Button
           variant={config.scope}

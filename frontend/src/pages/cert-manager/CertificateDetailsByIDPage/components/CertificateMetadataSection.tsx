@@ -50,7 +50,7 @@ type Props = {
 const metadataFormSchema = z.object({
   metadata: z
     .object({
-      key: z.string().trim().min(1, "Key is required"),
+      key: z.string().trim().min(1, "密钥为必填项"),
       value: z.string().trim().default("")
     })
     .array()
@@ -124,13 +124,13 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
           metadata: formData.metadata || []
         });
         createNotification({
-          text: "Certificate metadata updated successfully",
+          text: "证书元数据更新成功",
           type: "success"
         });
         setIsModalOpen(false);
       } catch (error) {
         createNotification({
-          text: `Failed to update metadata: ${(error as Error)?.message || "Unknown error"}`,
+          text: `更新元数据失败：${(error as Error)?.message || "Unknown error"}`,
           type: "error"
         });
       }
@@ -154,8 +154,8 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
     <>
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Metadata</CardTitle>
-          <CardDescription>Custom key-value pairs attached to this certificate</CardDescription>
+          <CardTitle>元数据</CardTitle>
+          <CardDescription>附加到此证书的自定义键值对</CardDescription>
           {!certificate?.deletedAt && (
             <CardAction>
               {editMetadataBlockedReason ? (
@@ -163,7 +163,7 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
                   <TooltipTrigger asChild>
                     {/* Not natively disabled, so keyboard users can focus it and read why. */}
                     <IconButton
-                      aria-label="Edit certificate metadata"
+                      aria-label="编辑证书元数据"
                       aria-disabled
                       variant="outline"
                       size="xs"
@@ -176,7 +176,7 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
                 </Tooltip>
               ) : (
                 <IconButton
-                  aria-label="Edit certificate metadata"
+                  aria-label="编辑证书元数据"
                   variant="outline"
                   size="xs"
                   onClick={() => {
@@ -212,7 +212,7 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
               )}
             </div>
           ) : (
-            <p className="text-sm text-muted">No metadata attached to this certificate.</p>
+            <p className="text-sm text-muted">此证书未附加任何元数据。</p>
           )}
         </CardContent>
       </Card>
@@ -220,15 +220,15 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent isPending={formState.isSubmitting}>
           <DialogHeader>
-            <DialogTitle>Edit Metadata</DialogTitle>
+            <DialogTitle>编辑元数据</DialogTitle>
             <DialogDescription>
-              Update metadata key-value pairs for this certificate.
+              更新此证书的元数据键值对。
             </DialogDescription>
           </DialogHeader>
           <form className="flex flex-col gap-6" onSubmit={handleSubmit(onSubmit)}>
             <div className="flex flex-col gap-3">
               {metadataFields.fields.length === 0 && (
-                <p className="text-sm text-muted">No metadata entries</p>
+                <p className="text-sm text-muted">暂无元数据条目</p>
               )}
               {metadataFields.fields.map(({ id }, index) => (
                 <div key={id} className="flex items-start gap-2">
@@ -237,7 +237,7 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
                     name={`metadata.${index}.key`}
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel htmlFor={`${fieldId}-${id}-key`}>Key</FieldLabel>
+                        <FieldLabel htmlFor={`${fieldId}-${id}-key`}>密钥</FieldLabel>
                         <Input {...field} id={`${fieldId}-${id}-key`} isError={Boolean(error)} />
                         <FieldError>{error?.message}</FieldError>
                       </Field>
@@ -249,7 +249,7 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
                     render={({ field, fieldState: { error } }) => (
                       <Field>
                         <FieldLabel htmlFor={`${fieldId}-${id}-value`}>
-                          Value <span className="font-normal text-muted">- Optional</span>
+                          值 <span className="font-normal text-muted">- 可选</span>
                         </FieldLabel>
                         <Input {...field} id={`${fieldId}-${id}-value`} isError={Boolean(error)} />
                         <FieldError>{error?.message}</FieldError>
@@ -257,7 +257,7 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
                     )}
                   />
                   <IconButton
-                    aria-label="Remove metadata entry"
+                    aria-label="移除元数据条目"
                     variant="ghost"
                     className="mt-6"
                     onClick={() => metadataFields.remove(index)}
@@ -273,17 +273,17 @@ export const CertificateMetadataSection = ({ certificateId }: Props) => {
                 onClick={() => metadataFields.append({ key: "", value: "" })}
               >
                 <PlusIcon />
-                Add Entry
+                添加条目
               </Button>
             </div>
             <DialogFooter>
               <DialogClose asChild>
                 <Button variant="ghost" onClick={handleCancel}>
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
               <Button type="submit" variant="project" isPending={formState.isSubmitting}>
-                Save
+                保存
               </Button>
             </DialogFooter>
           </form>

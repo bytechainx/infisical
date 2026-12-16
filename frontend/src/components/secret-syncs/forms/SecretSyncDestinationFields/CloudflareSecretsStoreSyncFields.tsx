@@ -52,7 +52,7 @@ export const CloudflareSecretsStoreSyncFields = () => {
               id="secret-sync-cloudflare-secrets-store-store-id-label"
               htmlFor="secret-sync-cloudflare-secrets-store-store-id"
             >
-              Secrets Store
+              密钥存储
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -70,10 +70,10 @@ export const CloudflareSecretsStoreSyncFields = () => {
                   setValue("destinationConfig.storeName", option?.name ?? "");
                 }}
                 options={stores ?? []}
-                placeholder="Select a store..."
+                placeholder="选择存储..."
                 emptyMessage={
                   storesError
-                    ? "Unable to load Cloudflare Secrets Stores. Check that the connection's API token has the Secrets Store Edit permission."
+                    ? "无法加载 Cloudflare Secrets Stores。请检查该连接的 API 令牌是否具有 Secrets Store Edit 权限。"
                     : undefined
                 }
                 getOptionLabel={(option) => option.name}
@@ -100,7 +100,7 @@ export const CloudflareSecretsStoreSyncFields = () => {
               id="secret-sync-cloudflare-secrets-store-scopes-label"
               htmlFor="secret-sync-cloudflare-secrets-store-scopes"
             >
-              Scopes
+              范围
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -116,13 +116,13 @@ export const CloudflareSecretsStoreSyncFields = () => {
                 value={SCOPE_OPTIONS.filter((scope) => (value || []).includes(scope))}
                 onValueChange={onChange}
                 options={SCOPE_OPTIONS}
-                placeholder="Select scopes..."
+                placeholder="选择范围..."
                 getOptionLabel={(option) => CLOUDFLARE_SECRETS_STORE_SCOPE_LABELS[option]}
                 getOptionValue={(option) => option}
                 modal
               />
               <FieldDescription id="secret-sync-cloudflare-secrets-store-scopes-description">
-                The Cloudflare services allowed to use the synced secrets.
+                允许使用已同步密钥的 Cloudflare 服务。
               </FieldDescription>
               <FieldError id="secret-sync-cloudflare-secrets-store-scopes-error" errors={[error]} />
             </FieldContent>

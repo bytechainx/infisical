@@ -92,9 +92,9 @@ export const getCrossSignedCertStatus = (summary: TCrossSignedCertSummary) => {
     return {
       variant: "danger" as const,
       Icon: CircleXIcon,
-      label: "Expired",
+      label: "已过期",
       alert: {
-        title: `Expired on ${formatCertificateDate(summary.notAfter)}`,
+        title: `已于 ${formatCertificateDate(summary.notAfter)} 过期`,
         body: `Clients that only trust ${trustedRootName} no longer trust certificates from this CA and the CAs under it, including ones already issued. Import a new cross-signed certificate, then renew the certificates those clients use.`
       }
     };
@@ -105,9 +105,9 @@ export const getCrossSignedCertStatus = (summary: TCrossSignedCertSummary) => {
     return {
       variant: "warning" as const,
       Icon: TriangleAlertIcon,
-      label: `Not valid until ${notBefore}`,
+      label: `${notBefore} 起生效`,
       alert: {
-        title: "Not valid yet",
+        title: "尚未生效",
         body: `New certificates from this CA and the CAs under it carry it from ${notBefore}. Until then, clients that only trust ${trustedRootName} won't trust them.`
       }
     };
@@ -119,11 +119,11 @@ export const getCrossSignedCertStatus = (summary: TCrossSignedCertSummary) => {
       Icon: TriangleAlertIcon,
       label: formatExpiresIn(summary.daysLeft),
       alert: {
-        title: "Replace before it expires",
+        title: "在过期前替换",
         body: `It expires on ${formatCertificateDate(summary.notAfter)}. After that, clients that only trust ${trustedRootName} stop trusting certificates from this CA and the CAs under it, including ones already issued. Replace it, then renew certificates that are valid past that date.`
       }
     };
   }
 
-  return { variant: "success" as const, Icon: CircleCheckIcon, label: "Active", alert: null };
+  return { variant: "success" as const, Icon: CircleCheckIcon, label: "启用", alert: null };
 };

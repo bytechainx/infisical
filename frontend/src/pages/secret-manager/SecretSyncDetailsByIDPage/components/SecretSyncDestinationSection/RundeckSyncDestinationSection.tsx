@@ -11,11 +11,11 @@ export const RundeckSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{destinationConfig.project}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{destinationConfig.path}</DetailValue>
       </Detail>
     </>

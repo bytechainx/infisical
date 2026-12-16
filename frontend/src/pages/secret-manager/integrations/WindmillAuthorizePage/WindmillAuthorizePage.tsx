@@ -105,14 +105,14 @@ export const WindmillAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Windmill Integration" />
+      <PageTitle title="授权 Windmill 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Windmill Integration</CardTitle>
+          <CardTitle>Windmill 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="WindmillAuthorizePage-field-1">Windmill Access Token</FieldLabel>
+            <FieldLabel htmlFor="WindmillAuthorizePage-field-1">Windmill 访问令牌</FieldLabel>
             <Input
               id="WindmillAuthorizePage-field-1"
               aria-describedby="WindmillAuthorizePage-field-1-feedback"
@@ -127,15 +127,15 @@ export const WindmillAuthorizePage = () => {
           </Field>
           <Field data-invalid={apiUrlErrorText !== ""}>
             <FieldLabel htmlFor="WindmillAuthorizePage-field-2">
-              Windmill Instance URL
+              Windmill 实例 URL
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button type="button" aria-label="Windmill Instance URL">
+                  <button type="button" aria-label="Windmill 实例 URL">
                     <CircleHelpIcon className="size-3.5" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  If you are using a custom domain, enter it here. Otherwise, leave it blank.
+                  如果您使用自定义域名，请在此输入；否则请留空。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -156,7 +156,7 @@ export const WindmillAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Windmill
+            连接到 Windmill
           </Button>
         </CardFooter>
       </Card>

@@ -107,12 +107,12 @@ export function ReferencesDialog({
         ) : (
           <span className={styles.nodeMeta}>
             {location(target)}
-            <Tooltip content="No value">
+            <Tooltip content="无值">
               <span className={styles.hint} data-tone="bad">
                 <Icon
                   icon={EyeOffIcon}
                   size="var(--cipher-size-icon-small)"
-                  label="Referenced secret has no value"
+                  label="引用的密钥没有值"
                 />
               </span>
             </Tooltip>
@@ -136,30 +136,29 @@ export function ReferencesDialog({
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>Secret reference details</DialogTitle>
+          <DialogTitle>密钥引用详情</DialogTitle>
           <DialogDescription>
-            Secrets this one references, and secrets that depend on it.
+            此密钥引用的密钥，以及依赖它的密钥。
           </DialogDescription>
         </DialogHeader>
         <div className={styles.referenceBody}>
-          <Field label="Expanded value">
-            <SecretValue value={forbidden ? "" : expanded} label="Expanded value" />
+          <Field label="展开后的值">
+            <SecretValue value={forbidden ? "" : expanded} label="展开后的值" />
           </Field>
           {circular && (
             <SmallText muted>
-              This secret has circular references. The value is resolved once, and circular paths
-              are cut off in the tree below.
+              此密钥存在循环引用。该值仅解析一次，循环路径已在下方的树中被截断。
             </SmallText>
           )}
           <section className={styles.referenceSection}>
             <h3 className={styles.sectionHead}>
-              Reference tree
-              <Tooltip content="Secrets this one references. You only see references you have access to.">
+              引用树
+              <Tooltip content="此密钥引用的密钥。您只能看到自己有权访问的引用。">
                 <span className={styles.hint}>
                   <Icon
                     name="info"
                     size="var(--cipher-size-icon-small)"
-                    label="About the reference tree"
+                    label="关于引用树"
                   />
                 </span>
               </Tooltip>
@@ -168,11 +167,11 @@ export function ReferencesDialog({
               {forbidden ? (
                 <SmallText role="alert" className={styles.treeError}>
                   <Icon name="alert" size="var(--cipher-size-icon-small)" />
-                  Error fetching secret reference tree
+                  获取密钥引用树失败
                 </SmallText>
               ) : (
                 <FileTree
-                  label="Reference tree"
+                  label="引用树"
                   items={tree}
                   defaultExpanded={tree.map((node) => node.id)}
                   selectable="all"
@@ -183,7 +182,7 @@ export function ReferencesDialog({
                   }}
                   empty={
                     <SmallText muted className={styles.center}>
-                      This secret does not contain references
+                      此密钥不包含引用
                     </SmallText>
                   }
                 />
@@ -192,20 +191,20 @@ export function ReferencesDialog({
           </section>
           <section className={styles.referenceSection}>
             <h3 className={styles.sectionHead}>
-              Dependency tree
-              <Tooltip content="Secrets that reference this one. You only see references you have access to.">
+              依赖树
+              <Tooltip content="引用此密钥的其他密钥。您只能看到自己有权访问的引用。">
                 <span className={styles.hint}>
                   <Icon
                     name="info"
                     size="var(--cipher-size-icon-small)"
-                    label="About the dependency tree"
+                    label="关于依赖树"
                   />
                 </span>
               </Tooltip>
             </h3>
             <div className={styles.treeFrame}>
               <FileTree
-                label="Dependency tree"
+                label="依赖树"
                 items={[
                   {
                     id: "root",
@@ -226,7 +225,7 @@ export function ReferencesDialog({
               />
               {!dependents.length && (
                 <SmallText muted className={styles.center}>
-                  No other secrets reference this secret
+                  没有其他密钥引用此密钥
                 </SmallText>
               )}
             </div>

@@ -24,9 +24,9 @@ type TTailscaleField = TDynamicSecretProviderField<TTailscaleFormValues>;
 const methodField: TTailscaleField = {
   name: "inputs.auth.method",
   type: "select",
-  label: "Authentication Method",
+  label: "认证方式",
   options: [
-    { label: "API Key", value: TailscaleAuthMethod.ApiKey },
+    { label: "API 密钥", value: TailscaleAuthMethod.ApiKey },
     { label: "OAuth", value: TailscaleAuthMethod.OAuth }
   ]
 };
@@ -35,34 +35,34 @@ const commonFields = [
   {
     name: "inputs.authType",
     type: "select",
-    label: "Key Type",
+    label: "密钥类型",
     options: [
-      { label: "Auth Keys", value: TailscaleKeyAuthType.AuthKeys },
-      { label: "OAuth Keys", value: TailscaleKeyAuthType.OAuthKeys },
-      { label: "Federated Keys", value: TailscaleKeyAuthType.FederatedKeys }
+      { label: "认证密钥", value: TailscaleKeyAuthType.AuthKeys },
+      { label: "OAuth 密钥", value: TailscaleKeyAuthType.OAuthKeys },
+      { label: "联合密钥", value: TailscaleKeyAuthType.FederatedKeys }
     ]
   },
   {
     name: "inputs.tailnet",
     type: "text",
     label: "Tailnet",
-    placeholder: "example.com or -",
-    description: "Use '-' for the token owner's default tailnet, or provide a tailnet name."
+    placeholder: "example.com 或 -",
+    description: "使用 '-' 表示令牌所有者的默认 tailnet，或提供 tailnet 名称。"
   },
   {
     name: "inputs.description",
     type: "text",
-    label: "Description",
-    placeholder: "Infisical dynamic access",
+    label: "描述",
+    placeholder: "Infisical 动态访问",
     isOptional: true
   },
   {
     name: "inputs.tags",
     type: "text",
-    label: "Tags",
+    label: "标签",
     placeholder: "tag:ci,tag:prod",
     isOptional: true,
-    description: "Comma-separated."
+    description: "以逗号分隔。"
   }
 ] satisfies readonly TTailscaleField[];
 
@@ -70,7 +70,7 @@ const apiKeyFields = [
   {
     name: "inputs.auth.apiKey",
     type: "secret",
-    label: "API Key",
+    label: "API 密钥",
     placeholder: "tskey-api-...",
     autoComplete: "new-password"
   }
@@ -80,15 +80,15 @@ const oauthFields = [
   {
     name: "inputs.auth.clientId",
     type: "text",
-    label: "Client ID",
-    placeholder: "Enter OAuth client ID",
+    label: "客户端 ID",
+    placeholder: "输入 OAuth 客户端 ID",
     layout: "half"
   },
   {
     name: "inputs.auth.clientSecret",
     type: "secret",
-    label: "Client Secret",
-    placeholder: "Enter OAuth client secret",
+    label: "客户端密钥",
+    placeholder: "输入 OAuth 客户端密钥",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -98,9 +98,9 @@ const scopesFields = [
   {
     name: "inputs.scopes",
     type: "text",
-    label: "Scopes",
+    label: "范围",
     placeholder: "devices:core,users:read",
-    description: "Comma-separated."
+    description: "以逗号分隔。"
   }
 ] satisfies readonly TTailscaleField[];
 
@@ -108,20 +108,20 @@ const federatedFields = [
   {
     name: "inputs.issuer",
     type: "text",
-    label: "Issuer",
+    label: "颁发者",
     placeholder: "https://issuer.example.com",
-    description: "Must be an HTTPS URL."
+    description: "必须是 HTTPS URL。"
   },
   {
     name: "inputs.subject",
     type: "text",
-    label: "Subject",
+    label: "主题",
     placeholder: "service-account@example.com"
   },
   {
     name: "inputs.audience",
     type: "text",
-    label: "Audience",
+    label: "受众",
     placeholder: "tailscale",
     isOptional: true
   }
@@ -131,14 +131,14 @@ const authKeyFields = [
   {
     name: "inputs.reusable",
     type: "switch",
-    label: "Reusable",
-    description: "Allow this auth key to be used more than once."
+    label: "可重复使用",
+    description: "允许此认证密钥被多次使用。"
   },
   {
     name: "inputs.preauthorized",
     type: "switch",
-    label: "Preauthorized",
-    description: "Authorize devices without an approval step."
+    label: "预授权",
+    description: "无需审批步骤即可授权设备。"
   }
 ] satisfies readonly TTailscaleField[];
 

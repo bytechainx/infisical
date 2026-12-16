@@ -39,7 +39,7 @@ import {
 const formSchema = z.object({
   mappings: z
     .object({
-      groupName: z.string().trim().min(1, { message: "Group name is required" }),
+      groupName: z.string().trim().min(1, { message: "用户组名称为必填项" }),
       roleSlug: z.string()
     })
     .array()
@@ -83,7 +83,7 @@ export const ExternalGroupOrgRoleMappings = () => {
   const handleUpdateMappings = async (form: TForm) => {
     await updateMappings.mutateAsync(form);
     createNotification({
-      text: "Group organization role mappings updated.",
+      text: "用户组组织角色映射已更新。",
       type: "success"
     });
   };
@@ -93,10 +93,10 @@ export const ExternalGroupOrgRoleMappings = () => {
   return (
     <div>
       <h3 className="text-sm font-normal text-foreground">
-        SCIM Group to Organization Role Mappings
+        SCIM 用户组到组织角色的映射
       </h3>
       <p className="text-xs text-muted">
-        Assign newly provisioned users a default organization role based on their SCIM group.
+        根据新置备用户的 SCIM 用户组为其分配默认组织角色。
       </p>
       <form onSubmit={handleSubmit(handleUpdateMappings)} className="pt-4">
         {isRolesLoading ? (
@@ -120,7 +120,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                           htmlFor={`mappings.${i}.groupName`}
                           className="flex items-center gap-1.5"
                         >
-                          SCIM Group Name
+                          SCIM 用户组名称
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <span>
@@ -128,7 +128,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                               </span>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-md whitespace-pre-line">
-                              The name associated with this group in your SCIM provider
+                              您的 SCIM 提供商中与此用户组关联的名称
                             </TooltipContent>
                           </Tooltip>
                         </FieldLabel>
@@ -137,7 +137,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                         id={`mappings.${i}.groupName`}
                         isError={Boolean(error?.message)}
                         disabled={disableScimEdit}
-                        placeholder="SCIM group identifier..."
+                        placeholder="SCIM 用户组标识符..."
                         {...field}
                       />
                       <FieldError>{error?.message}</FieldError>
@@ -151,7 +151,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                     <Field className="flex-1">
                       {i === 0 && (
                         <FieldLabel htmlFor={`mappings.${i}.roleSlug`}>
-                          Role to Assign Users in this Group
+                          分配给此用户组中用户的角色
                         </FieldLabel>
                       )}
                       <Select value={value} onValueChange={onChange} disabled={disableScimEdit}>
@@ -160,7 +160,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                           isError={Boolean(error?.message)}
                           className="w-full"
                         >
-                          <SelectValue placeholder="Select role" />
+                          <SelectValue placeholder="选择角色" />
                         </SelectTrigger>
                         <SelectContent>
                           {roles?.map((role) => (
@@ -177,7 +177,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                 <IconButton
                   variant="outline"
                   className={i === 0 ? "mt-6" : ""}
-                  aria-label="Delete mapping"
+                  aria-label="删除映射"
                   isDisabled={disableScimEdit}
                   onClick={() => {
                     mappingField.remove(i);
@@ -203,7 +203,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                 }
               >
                 <Plus />
-                Add Mapping
+                添加映射
               </Button>
             </div>
             {isDirty && (
@@ -216,7 +216,7 @@ export const ExternalGroupOrgRoleMappings = () => {
                       type="submit"
                       isPending={updateMappings.isPending}
                     >
-                      Update Mappings
+                      更新映射
                     </Button>
                   )}
                 </OrgPermissionCan>

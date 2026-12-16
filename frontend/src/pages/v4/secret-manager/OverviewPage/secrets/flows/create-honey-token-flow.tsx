@@ -64,22 +64,22 @@ export const HONEY_TOKEN_STEPS = [
   {
     key: "configuration",
     name: "Configuration",
-    title: "Choose where to plant it"
+    title: "选择植入位置"
   },
   {
     key: "mapping",
     name: "Mapping",
-    title: "Map the generated credentials"
+    title: "映射生成的凭据"
   },
   {
     key: "details",
     name: "Details",
-    title: "Add honey token details"
+    title: "添加蜜罐令牌详情"
   },
   {
     key: "alerts",
     name: "Alerts",
-    title: "Set up trigger alerts"
+    title: "配置触发器告警"
   }
 ] as const;
 const MAPPING_ITEMS = [
@@ -89,12 +89,12 @@ const MAPPING_ITEMS = [
 
 export const honeyTokenSchema = z.object({
   name: slugSchema({ field: "Name" }),
-  description: z.string().trim().max(256, "Cannot exceed 256 characters").nullish(),
-  environment: z.string({ required_error: "Required" }).min(1, "Required"),
+  description: z.string().trim().max(256, "不能超过 256 个字符").nullish(),
+  environment: z.string({ required_error: "必填" }).min(1, "必填"),
   managedBy: z.nativeEnum(HoneyTokenManagedBy, { required_error: "Select an AWS account" }),
   secretsMapping: z.object({
-    accessKeyId: z.string().trim().min(1, "Access Key ID secret name required"),
-    secretAccessKey: z.string().trim().min(1, "Secret Access Key secret name required")
+    accessKeyId: z.string().trim().min(1, "Access Key ID 密钥名称为必填项"),
+    secretAccessKey: z.string().trim().min(1, "Secret Access Key 密钥名称为必填项")
   })
 });
 export const HONEY_TOKEN_STEP_FIELDS = [
@@ -116,11 +116,11 @@ export function HoneyTokenMappingFields({
   return (
     <Stack gap={16}>
       <FieldMapping
-        legend="Honey token secret mappings"
+        legend="蜜罐令牌密钥映射"
         sourceHeader="Decoy credential"
         targetHeader="Secret name"
         targetHint={
-          <InfoTip content="The name of the secret that the decoy credential will be mapped to in your project." />
+          <InfoTip content="诱饵凭证将在您的项目中映射到的密钥名称。" />
         }
       >
         {MAPPING_ITEMS.map((item) => (
@@ -134,7 +134,7 @@ export function HoneyTokenMappingFields({
             error={errors[`secretsMapping.${item.field}`]}
             autoComplete="off"
             spellCheck={false}
-            trailing={<Badge tone="warn">Decoy</Badge>}
+            trailing={<Badge tone="warn">诱饵</Badge>}
             onChange={(event) => {
               onChange({ ...mapping, [item.field]: event.target.value });
             }}
@@ -145,8 +145,7 @@ export function HoneyTokenMappingFields({
       <Alert tone="info">
         <Icon name="info" />
         <AlertDescription>
-          These appear as normal secrets but belong to an IAM user with no permissions. Any API call
-          made with them triggers an alert.
+          这些密钥看似普通密钥，实则属于没有任何权限的 IAM 用户。使用它们发起的任何 API 调用都会触发告警。
         </AlertDescription>
       </Alert>
     </Stack>
@@ -168,7 +167,7 @@ export function HoneyTokenDetailsFields({
 }) {
   return (
     <>
-      <Field label="Name" error={errors.name}>
+      <Field label="名称" error={errors.name}>
         <Input
           autoFocus
           value={name}
@@ -187,12 +186,12 @@ export function HoneyTokenDetailsFields({
           }}
         />
       </Field>
-      <Field label="Description" optional error={errors.description}>
+      <Field label="描述" optional error={errors.description}>
         <Textarea
           value={description}
           rows={4}
           className={styles.fixedTextarea}
-          placeholder="Describe where this decoy is planted and who should respond..."
+          placeholder="描述此诱饵的部署位置及应由谁响应..."
           onChange={(event) => onChange({ description: event.target.value })}
         />
       </Field>
@@ -373,17 +372,17 @@ export function CreateHoneyTokenFlow({
       ? [
           {
             value: HoneyTokenManagedBy.Instance,
-            label: "Infisical managed",
+            label: "Infisical 托管",
             description: isAvailable(HoneyTokenManagedBy.Instance)
-              ? "Decoy credentials are created in an Infisical-managed AWS account. No setup needed."
-              : "Temporarily unavailable. Contact support if this persists.",
+              ? "诱饵凭据将在 Infisical 托管的 AWS 账户中创建，无需设置。"
+              : "服务暂不可用。如果问题持续存在，请联系技术支持。",
             disabled: !isAvailable(HoneyTokenManagedBy.Instance)
           }
         ]
       : []),
     {
       value: HoneyTokenManagedBy.Organization,
-      label: "Self hosted",
+      label: "自托管",
       description: organizationDescription,
       disabled: !organizationReady
     }
@@ -489,7 +488,7 @@ export function CreateHoneyTokenFlow({
         }))
       ],
       {
-        title: "Successfully created AWS Honey Token"
+        title: "AWS 蜜罐令牌创建成功"
       }
     );
   };
@@ -529,9 +528,9 @@ export function CreateHoneyTokenFlow({
           setStep(next);
         }}
         media={<ProviderLogo image="Amazon Web Services.png" size={32} />}
-        title="AWS honey token"
+        title="AWS 蜜罐令牌"
         badges={<DocumentationLink href={HONEY_TOKEN_DOCS_URL} subject="honey tokens" />}
-        description="Plant a decoy AWS credential that alerts when anyone uses it."
+        description="放置一个诱饵 AWS 凭据，当有人使用时触发告警。"
         completeLabel="Create honey token"
         onComplete={submit}
         steps={[
@@ -541,12 +540,12 @@ export function CreateHoneyTokenFlow({
             validate: () => validateStep(0),
             content: (
               <>
-                <Field label="Environment" error={errors.environment}>
+                <Field label="环境" error={errors.environment}>
                   <Combobox
-                    label="Environment"
+                    label="环境"
                     options={environmentOptions(scope.environments)}
                     value={draft.environment}
-                    placeholder="Select an environment..."
+                    placeholder="选择环境..."
                     invalid={Boolean(errors.environment)}
                     onValueChange={(environment) => {
                       patch({ environment });
@@ -556,15 +555,15 @@ export function CreateHoneyTokenFlow({
                 </Field>
                 <Stack gap={8}>
                   <Field
-                    label="AWS account"
+                    label="AWS 账户"
                     description={
                       accountChoices.find((choice) => choice.value === draft.managedBy)?.description
                     }
                     error={errors.managedBy}
                   >
                     <Select
-                      label="AWS account"
-                      placeholder="Select an AWS account..."
+                      label="AWS 账户"
+                      placeholder="选择 AWS 账户..."
                       options={accountChoices}
                       value={draft.managedBy}
                       invalid={Boolean(errors.managedBy)}
@@ -597,7 +596,7 @@ export function CreateHoneyTokenFlow({
                         icon="sync"
                         onClick={() => deployment.refetch()}
                       >
-                        Retry
+                        重试
                       </Button>
                     </Inline>
                   )}

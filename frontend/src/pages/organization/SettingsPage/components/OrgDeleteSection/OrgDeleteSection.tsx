@@ -45,7 +45,7 @@ export const OrgDeleteSection = () => {
     });
 
     createNotification({
-      text: "Successfully deleted organization",
+      text: "成功删除组织",
       type: "success"
     });
 
@@ -56,10 +56,10 @@ export const OrgDeleteSection = () => {
   return (
     <Card className="gap-0 overflow-hidden border-danger/25 p-0">
       <CardHeader className="p-6">
-        <CardTitle>Danger Zone</CardTitle>
+        <CardTitle>危险操作区</CardTitle>
         <CardDescription>
-          Permanently delete this organization and all of its data
-          {cancelsSubscription && ", and cancel its subscription"}. This action cannot be undone.
+          永久删除此组织及其所有数据
+          {cancelsSubscription && "，并取消其订阅"}。此操作无法撤销。
         </CardDescription>
       </CardHeader>
       <CardFooter className="min-h-8 justify-end border-t border-danger/15 bg-danger/5 p-4">
@@ -71,18 +71,16 @@ export const OrgDeleteSection = () => {
           onClick={() => handlePopUpOpen("deleteOrg")}
         >
           <Trash2Icon />
-          Delete Organization
+          删除组织
         </Button>
       </CardFooter>
       <ConfirmationAlertDialog
         isOpen={popUp.deleteOrg.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteOrg", isOpen)}
-        title={`Delete "${currentOrg?.name}"`}
-        description={`This permanently deletes the organization and all of its data.${
-          cancelsSubscription
+        title={`删除“${currentOrg?.name}”`}
+        description={`此操作将永久删除该组织及其所有数据。${cancelsSubscription
             ? " Its subscription is canceled immediately, and any remaining prepaid commitment is forfeited without a refund."
-            : ""
-        } This cannot be undone.`}
+            : ""} 此操作无法撤销。`}
         confirmKey={CONFIRM_KEYWORD}
         confirmLabel="Delete Organization"
         isPending={isPending}

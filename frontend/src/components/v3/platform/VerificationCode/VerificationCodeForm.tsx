@@ -129,9 +129,9 @@ export const VerificationCodeForm = ({
         isFullWidth
         isPending={isPending}
         isDisabled={!isComplete || isDisabled || isPending}
-        aria-label={isPending ? "Verifying code" : undefined}
+        aria-label={isPending ? "正在验证验证码" : undefined}
       >
-        {hasFailedVerification ? "Try again" : "Continue"}
+        {hasFailedVerification ? "重试" : "继续"}
       </Button>
       {children}
     </form>

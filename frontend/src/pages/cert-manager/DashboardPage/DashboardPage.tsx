@@ -55,20 +55,20 @@ export const DashboardPage = () => {
   if (!currentProject) {
     return (
       <>
-        <PageTitle title="Certificate Dashboard" />
+        <PageTitle title="证书仪表盘" />
         <PageLoader />
       </>
     );
   }
   return (
     <div className="h-full bg-page">
-      <PageTitle title="Certificate Dashboard" />
+      <PageTitle title="证书仪表盘" />
       <div className="mx-auto flex flex-col text-foreground-inverse">
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope={ProjectType.CertificateManager}
-            title="Certificate Dashboard"
-            description="See the overall state of your certificates at a glance."
+            title="证书仪表盘"
+            description="一目了然地查看您证书的整体状态。"
           />
           <CertManagerAdminOnly>
             <ProjectPermissionCan
@@ -103,7 +103,7 @@ export const DashboardPage = () => {
                   {stats.totals.total > 0 && (
                     <div className="flex flex-col gap-4">
                       <h2 className="text-lg font-normal text-foreground">
-                        Post-Quantum Readiness
+                        后量子就绪度
                       </h2>
                       <div className="flex flex-wrap gap-4">
                         <PqcReadinessChart

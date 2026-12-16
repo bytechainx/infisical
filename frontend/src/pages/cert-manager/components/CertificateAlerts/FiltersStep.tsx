@@ -115,19 +115,19 @@ const MatchedCertificatesPreview = ({
 
   let previewEmptyState = isPreviewFiltered
     ? {
-        title: "No certificates match",
-        description: "No active certificate matches these filters yet."
+        title: "没有匹配的证书",
+        description: "暂无有效证书匹配这些筛选条件。"
       }
-    : { title: "No active certificates", description: "There are no active certificates yet." };
+    : { title: "暂无有效证书", description: "暂无有效证书。" };
   if (isPreviewError) {
     previewEmptyState = {
-      title: "Certificates couldn't be loaded",
-      description: "Select Retry to try again."
+      title: "无法加载证书",
+      description: "选择“重试”以再试一次。"
     };
   } else if (hasUnfinishedFilter) {
     previewEmptyState = {
-      title: "Finish the filter",
-      description: "Select at least one value in each filter, or remove it."
+      title: "完成筛选",
+      description: "请在每个筛选条件中至少选择一个值，或将其移除。"
     };
   }
   const showPreviewRows = !isPreviewError && !hasUnfinishedFilter;
@@ -136,7 +136,7 @@ const MatchedCertificatesPreview = ({
     <>
       <div className="mt-8 flex items-end justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-foreground">Matched Certificates</p>
+          <p className="text-sm font-medium text-foreground">匹配的证书</p>
           <p className="mt-0.5 text-xs text-muted">{previewSummary}</p>
         </div>
         {isPreviewError && (
@@ -148,7 +148,7 @@ const MatchedCertificatesPreview = ({
             isDisabled={isPreviewing}
             onClick={() => retryPreview()}
           >
-            Retry
+            重试
           </Button>
         )}
       </div>
@@ -207,7 +207,7 @@ export const FiltersStep = ({ form, projectId }: Props) => {
   return (
     <div className="flex flex-col">
       <div>
-        <p className="text-sm font-medium text-foreground">Filters</p>
+        <p className="text-sm font-medium text-foreground">筛选条件</p>
         <p className="mt-0.5 text-xs text-muted">
           {ALERT_SUBJECT_DEFINITIONS[subject].filtersHint}
         </p>
@@ -223,7 +223,7 @@ export const FiltersStep = ({ form, projectId }: Props) => {
                 {index > 0 && (
                   <div className="flex items-center gap-3">
                     <span className="h-px flex-1 bg-border" />
-                    <span className="text-xs font-medium text-muted">AND</span>
+                    <span className="text-xs font-medium text-muted">和</span>
                     <span className="h-px flex-1 bg-border" />
                   </div>
                 )}
@@ -255,7 +255,7 @@ export const FiltersStep = ({ form, projectId }: Props) => {
                     size="xs"
                     variant="ghost"
                     className="mt-6.5"
-                    aria-label={`Remove ${label} filter`}
+                    aria-label={`移除 ${label} 筛选条件`}
                     onClick={() => setFilter(kind, undefined)}
                   >
                     <TrashIcon className="size-4" />
@@ -271,7 +271,7 @@ export const FiltersStep = ({ form, projectId }: Props) => {
             <FilterIcon />
           </EmptyMedia>
           <EmptyDescription>
-            {getNoFiltersDescription(eventType)} Add a filter to narrow it.
+            {getNoFiltersDescription(eventType)} 添加筛选条件以缩小范围。
           </EmptyDescription>
         </Empty>
       )}
@@ -282,7 +282,7 @@ export const FiltersStep = ({ form, projectId }: Props) => {
             <DropdownMenuTrigger asChild>
               <Button type="button" variant="outline" size="sm">
                 <PlusIcon className="size-3.5" />
-                Add Filter
+                添加筛选条件
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">

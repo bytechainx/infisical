@@ -22,17 +22,17 @@ export const ShareSecretSection = () => {
   });
 
   const tabs = [
-    { key: SecretSharingPageTabs.ShareSecret, label: "Share Secrets", component: ShareSecretTab },
+    { key: SecretSharingPageTabs.ShareSecret, label: "共享密钥", component: ShareSecretTab },
     {
       key: SecretSharingPageTabs.RequestSecret,
-      label: "Request Secrets",
+      label: "请求密钥",
       component: RequestSecretTab
     },
     ...(!isSubOrganization
       ? [
           {
             key: SecretSharingPageTabs.Settings,
-            label: "Settings",
+            label: "设置",
             component: SecretSharingSettingsTab
           }
         ]
@@ -53,7 +53,7 @@ export const ShareSecretSection = () => {
 
   return (
     <Tabs value={activeTab} onValueChange={updateSelectedTab}>
-      <TabsList variant="project" aria-label="Secret sharing sections">
+      <TabsList variant="project" aria-label="密钥共享部分">
         {tabs.map(({ key, label }) => (
           <TabsTrigger value={key} key={`tab-${key}`}>
             {label}

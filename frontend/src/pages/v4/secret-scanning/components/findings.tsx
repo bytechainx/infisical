@@ -101,23 +101,23 @@ export const statuses: {
 }[] = [
   {
     value: SecretScanningFindingStatus.Unresolved,
-    label: "Unresolved",
+    label: "未解决",
     tone: "warn",
     action: "Reopen"
   },
   {
     value: SecretScanningFindingStatus.Resolved,
-    label: "Resolved",
+    label: "已解决",
     tone: "ok",
     action: "Mark resolved"
   },
   {
     value: SecretScanningFindingStatus.FalsePositive,
-    label: "False positive",
+    label: "误报",
     tone: "soft",
     action: "Mark false positive"
   },
-  { value: SecretScanningFindingStatus.Ignore, label: "Ignored", tone: "soft", action: "Ignore" }
+  { value: SecretScanningFindingStatus.Ignore, label: "已忽略", tone: "soft", action: "Ignore" }
 ];
 const statusOf = (value: SecretScanningFindingStatus) =>
   statuses.find((item) => item.value === value) ?? statuses[0];
@@ -198,7 +198,7 @@ const StatusDialog = ({
     }
     toast({
       tone: "ok",
-      title: bulk ? `${findings.length} findings marked as ${label}` : `Finding marked as ${label}`
+      title: bulk ? `已将 ${findings.length} 条发现标记为 ${label}` : `已将发现项标记为 ${label}`
     });
     onDone();
   };
@@ -208,7 +208,7 @@ const StatusDialog = ({
       <DialogContent pending={pending}>
         <DialogHeader>
           <DialogTitle>
-            {bulk ? `Mark ${findings.length} findings as ${label}` : `Mark as ${label}`}
+            {bulk ? `将 ${findings.length} 个发现项标记为 ${label}` : `标记为 ${label}`}
           </DialogTitle>
           {status && (
             <DialogDescription>
@@ -226,12 +226,12 @@ const StatusDialog = ({
           <Stack gap={16}>
             {sharedNotice && <Alert tone="info">{sharedNotice}</Alert>}
             <Field
-              label="Comment"
+              label="评论"
               optional
               error={tooLong ? "Comment cannot exceed 1024 characters" : undefined}
               description={
                 findings.some((finding) => finding.triageComment)
-                  ? `Leave blank to remove the current ${bulk ? "comments" : "comment"}.`
+                  ? `留空以移除当前的 ${bulk ? "comments" : "comment"}。`
                   : undefined
               }
             >
@@ -239,7 +239,7 @@ const StatusDialog = ({
                 autoFocus
                 rows={3}
                 value={comment}
-                placeholder="Explain why, such as rotated in the provider and redeployed."
+                placeholder="说明原因，例如已在提供商处轮换并重新部署。"
                 onChange={(event) => setComment(event.target.value)}
               />
             </Field>
@@ -247,10 +247,10 @@ const StatusDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button variant="accent" type="submit" form="finding-status" loading={pending}>
-            Confirm
+            确认
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -289,7 +289,7 @@ const LocationDetails = ({
               [
                 "Data source",
                 <Inline key="source" gap={8} align="center" wrap={false}>
-                  <ProviderIcon icon={source.image} alt={`${source.name} data source`} size="sm" />
+                  <ProviderIcon icon={source.image} alt={`${source.name} 数据源`} size="sm" />
                   <span>{resource.dataSourceName}</span>
                 </Inline>
               ]
@@ -309,14 +309,14 @@ const LocationDetails = ({
             ) : (
               <code>{position}</code>
             )}
-            {details.symlinkFile && <Meta mono={false}>Linked from {details.symlinkFile}</Meta>}
+            {details.symlinkFile && <Meta mono={false}>关联自 {details.symlinkFile}</Meta>}
           </Stack>
         ],
         [
           "Lines",
           <Stack key="lines" gap={2}>
             <span>{formatRange(details.startLine, details.endLine)}</span>
-            <Meta mono={false}>Columns {formatRange(details.startColumn, details.endColumn)}</Meta>
+            <Meta mono={false}>列 {formatRange(details.startColumn, details.endColumn)}</Meta>
           </Stack>
         ],
         [
@@ -367,9 +367,9 @@ const FindingLocations = ({
       {isPending && <Skeleton height={64} />}
       {Boolean(error) && !data && (
         <Inline gap={8} align="center" justify="between">
-          <Meta mono={false}>Could not load the locations.</Meta>
+          <Meta mono={false}>无法加载位置。</Meta>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         </Inline>
       )}
@@ -439,7 +439,7 @@ const FindingStepper = ({
       disabledReason={previousBlock}
       onClick={() => onMove(-1)}
     >
-      Previous finding
+      上一条发现
     </Button>
   );
   const next = (
@@ -451,7 +451,7 @@ const FindingStepper = ({
       disabledReason={nextBlock}
       onClick={() => onMove(1)}
     >
-      Next finding
+      下一条发现项
     </Button>
   );
   return (
@@ -459,20 +459,20 @@ const FindingStepper = ({
       {previousBlock ? (
         previous
       ) : (
-        <Tooltip content="Previous finding" shortcut="K">
+        <Tooltip content="上一条发现" shortcut="K">
           {previous}
         </Tooltip>
       )}
       {nextBlock ? (
         next
       ) : (
-        <Tooltip content="Next finding" shortcut="J">
+        <Tooltip content="下一条发现项" shortcut="J">
           {next}
         </Tooltip>
       )}
       {position && (
         <Meta mono={false} className={styles.stepperCount}>
-          {position.index + 1} of {position.total}
+          {position.index + 1} 共 {position.total}
         </Meta>
       )}
     </div>
@@ -529,7 +529,7 @@ const FindingStatusActions = ({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="icon" icon="more" iconOnly>
-              More status actions
+              更多状态操作
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -537,13 +537,13 @@ const FindingStatusActions = ({
               disabledReason={blocked}
               onSelect={() => onChangeStatus(SecretScanningFindingStatus.Ignore)}
             >
-              Ignore
+              忽略
             </DropdownMenuItem>
             <DropdownMenuItem
               disabledReason={blocked}
               onSelect={() => onChangeStatus(SecretScanningFindingStatus.FalsePositive)}
             >
-              Mark false positive
+              标记为误报
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -554,14 +554,14 @@ const FindingStatusActions = ({
             disabledReason={blocked}
             onClick={() => onChangeStatus(SecretScanningFindingStatus.Ignore)}
           >
-            Ignore
+            忽略
           </Button>
           <Button
             variant="outline"
             disabledReason={blocked}
             onClick={() => onChangeStatus(SecretScanningFindingStatus.FalsePositive)}
           >
-            Mark false positive
+            标记为误报
           </Button>
         </>
       )}
@@ -570,7 +570,7 @@ const FindingStatusActions = ({
         disabledReason={blocked}
         onClick={() => onChangeStatus(SecretScanningFindingStatus.Resolved)}
       >
-        Mark resolved
+        标记为已解决
       </Button>
     </Inline>
   ) : (
@@ -580,7 +580,7 @@ const FindingStatusActions = ({
       loading={reopening}
       onClick={() => onChangeStatus(SecretScanningFindingStatus.Unresolved)}
     >
-      Reopen
+      重新打开
     </Button>
   );
 };
@@ -716,7 +716,7 @@ const findingMedia = (finding: TSecretScanningFinding) => {
   return (
     <ProviderIcon
       icon={source.image}
-      alt={`${source.name} data source ${primary.dataSourceName}`}
+      alt={`${source.name} 数据源 ${primary.dataSourceName}`}
       size="sm"
     />
   );
@@ -869,7 +869,7 @@ export const FindingsTable = ({
     setSelected([]);
     toast({
       tone: "ok",
-      title: targets.length === 1 ? "Finding reopened" : `${targets.length} findings reopened`
+      title: targets.length === 1 ? "发现项已重新打开" : `已重新打开 ${targets.length} 条发现`
     });
   };
   const changeStatus = (targets: TSecretScanningFinding[], next: SecretScanningFindingStatus) => {
@@ -903,21 +903,21 @@ export const FindingsTable = ({
     },
     {
       id: "rule",
-      header: "Rule",
+      header: "规则",
       sortable: true,
       width: 184,
       render: (row) => <code>{row.rule}</code>
     },
     {
       id: "detected",
-      header: "Last detected",
+      header: "上次检测到",
       sortable: true,
       width: 140,
       render: (row) => <Meta mono={false}>{relative(row.lastDetectedAt)}</Meta>
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       sortable: true,
       width: 136,
       render: (row) => <StatusBadge status={row.status} />
@@ -931,7 +931,7 @@ export const FindingsTable = ({
   return (
     <>
       <FilterBar
-        label="Finding filters"
+        label="发现项筛选条件"
         editor="batched"
         onDraftChange={setDraft}
         fields={[
@@ -940,7 +940,7 @@ export const FindingsTable = ({
             : [
                 {
                   key: "dataSource",
-                  label: "Data source",
+                  label: "数据源",
                   type: "select" as const,
                   options: dataSources.map((item) => ({
                     value: item.id,
@@ -981,10 +981,10 @@ export const FindingsTable = ({
         actions={
           <div style={{ width: 200 }}>
             <Select
-              label="Status"
+              label="状态"
               options={[
                 ...statuses.map((item) => ({ value: item.value, label: item.label })),
-                { value: "all", label: "All" }
+                { value: "all", label: "全部" }
               ]}
               value={status}
               onChange={(value) => refilter({ status: value as FindingsStatusFilter })}
@@ -993,7 +993,7 @@ export const FindingsTable = ({
         }
       />
       <DataTable
-        label={`${statusLabel}findings`}
+        label={`${statusLabel} 项发现`}
         rows={findings}
         columns={columns}
         loading={isPending}
@@ -1008,7 +1008,7 @@ export const FindingsTable = ({
           menuLabel: "Status actions",
           renderMenu: (row) => (
             <>
-              <DropdownMenuLabel>Set status</DropdownMenuLabel>
+              <DropdownMenuLabel>设置状态</DropdownMenuLabel>
               {statuses
                 .filter((item) => item.value !== row.status)
                 .map((item) => (
@@ -1039,13 +1039,13 @@ export const FindingsTable = ({
             icon="check-c"
             title={
               filtered
-                ? `No ${statusLabel}findings${scopeLabel && !filters.resourceId ? ` in ${scopeLabel}` : ""}`
-                : "No secret leaks found"
+                ? `暂无${statusLabel}发现项${scopeLabel && !filters.resourceId ? ` in ${scopeLabel}` : ""}`
+                : "未发现密钥泄露"
             }
             actions={
               status !== "all" ? (
                 <Button variant="outline" onClick={() => refilter({ status: "all" })}>
-                  Show all statuses
+                  显示所有状态
                 </Button>
               ) : undefined
             }
@@ -1054,7 +1054,7 @@ export const FindingsTable = ({
         pagination={
           totalCount > 0 ? (
             <Pagination
-              label="Findings pages"
+              label="发现项页面"
               variant="compact"
               page={page}
               onPageChange={(next) => {
@@ -1080,13 +1080,13 @@ export const FindingsTable = ({
             noun={plural(selected.length)}
             actions={[
               {
-                label: "Mark resolved",
+                label: "标记为已解决",
                 icon: "check-c",
                 disabledReason: reason,
                 onClick: () => changeStatus(selectedFindings, SecretScanningFindingStatus.Resolved)
               },
               {
-                label: "False positive",
+                label: "误报",
                 icon: "x",
                 disabledReason: reason,
                 onClick: () =>
@@ -1095,12 +1095,12 @@ export const FindingsTable = ({
             ]}
             moreActions={[
               {
-                label: "Ignore",
+                label: "忽略",
                 disabledReason: reason,
                 onClick: () => changeStatus(selectedFindings, SecretScanningFindingStatus.Ignore)
               },
               {
-                label: "Reopen",
+                label: "重新打开",
                 disabledReason: reason,
                 onClick: () =>
                   changeStatus(selectedFindings, SecretScanningFindingStatus.Unresolved)

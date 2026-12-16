@@ -56,7 +56,7 @@ export const TravisCISyncFields = () => {
               id="secret-sync-travis-ci-repository-id-label"
               htmlFor="secret-sync-travis-ci-repository-id"
             >
-              Repository
+              仓库
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -74,7 +74,7 @@ export const TravisCISyncFields = () => {
                   setValue("destinationConfig.branch", "");
                 }}
                 options={repositories}
-                placeholder="Select a repository..."
+                placeholder="选择仓库..."
                 getOptionLabel={(option) => option.slug}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -94,7 +94,7 @@ export const TravisCISyncFields = () => {
               id="secret-sync-travis-ci-branch-label"
               htmlFor="secret-sync-travis-ci-branch"
             >
-              Branch (Optional)
+              分支（可选）
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -113,7 +113,7 @@ export const TravisCISyncFields = () => {
                 }}
                 onClear={() => onChange("")}
                 options={branches}
-                placeholder="Select a branch..."
+                placeholder="选择分支..."
                 getOptionLabel={(option) =>
                   option.isDefault ? `${option.name} (default)` : option.name
                 }

@@ -136,7 +136,7 @@ export const resolveTargetProjects = (
   if (incompatibleProject) {
     createNotification({
       type: "error",
-      text: `Cannot add users to project "${incompatibleProject.name}" because it's incompatible. Please upgrade the project.`
+      text: `无法将用户添加到项目“${incompatibleProject.name}”，因为该项目不兼容。请升级该项目。`
     });
     return null;
   }
@@ -190,8 +190,8 @@ export const ProjectAssignmentFields = () => {
           return (
             <Field>
               <FieldLabel htmlFor="assign-users-product" className="flex items-center gap-1.5">
-                Assign users to a product
-                <span className="text-xs font-normal text-muted">(optional)</span>
+                将用户分配到产品
+                <span className="text-xs font-normal text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <span>
@@ -199,7 +199,7 @@ export const ProjectAssignmentFields = () => {
                     </span>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md">
-                    Select which product to grant the users access to.
+                    选择要向用户授予访问权限的产品。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -213,10 +213,10 @@ export const ProjectAssignmentFields = () => {
                   className="w-full"
                   isError={Boolean(error?.message)}
                 >
-                  <SelectValue placeholder="Select a product..." />
+                  <SelectValue placeholder="选择产品..." />
                 </SelectTrigger>
                 <SelectContent position="popper" align="start">
-                  <SelectItem value={NONE_PRODUCT_VALUE}>None</SelectItem>
+                  <SelectItem value={NONE_PRODUCT_VALUE}>无</SelectItem>
                   {availableProducts.map((product) => {
                     const Icon = getProjectLucideIcon(product.type);
                     return (
@@ -243,8 +243,8 @@ export const ProjectAssignmentFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel htmlFor="assign-users-projects" className="flex items-center gap-1.5">
-                Assign users to projects
-                <span className="text-xs font-normal text-muted">(optional)</span>
+                将用户分配到项目
+                <span className="text-xs font-normal text-muted">（可选）</span>
               </FieldLabel>
               <Combobox
                 id="assign-users-projects"
@@ -255,8 +255,8 @@ export const ProjectAssignmentFields = () => {
                 getOptionLabel={(project) => project.name}
                 getOptionValue={(project) => project.id}
                 options={productProjects}
-                placeholder="Select projects..."
-                searchPlaceholder="Search projects..."
+                placeholder="选择项目..."
+                searchPlaceholder="搜索项目..."
                 searchAriaLabel="Search projects"
                 clearAriaLabel="Clear all projects"
                 isError={Boolean(error?.message)}
@@ -275,7 +275,7 @@ export const ProjectAssignmentFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel htmlFor="assign-users-project-role" className="flex items-center gap-1.5">
-                {isSingletonProduct ? "Product role" : "Project role"}
+                {isSingletonProduct ? "产品角色" : "项目角色"}
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <span>
@@ -284,17 +284,16 @@ export const ProjectAssignmentFields = () => {
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md whitespace-pre-line">
                     {isSingletonProduct ? (
-                      "Select which role to assign to the users for this product."
+                      "选择要为此产品中的用户分配的角色。"
                     ) : (
                       <>
-                        Select which role to assign to the users in the selected projects.
+                        选择要为所选项目中的用户分配的角色。
                         <br />
                         <br />
-                        When multiple projects are selected, only built-in roles are available for
-                        selection.
+                        选择多个项目时，仅可选择内置角色。
                         <br />
                         <br />
-                        You can assign users to additional projects after they&apos;ve been invited.
+                        邀请用户后，您可以将其分配到其他项目。
                       </>
                     )}
                   </TooltipContent>

@@ -27,37 +27,37 @@ type ConditionOption = { value: string; label: string; description?: string };
 
 const ENVIRONMENT: ConditionOption = {
   value: "environment",
-  label: "Environment slug",
-  description: "Such as dev, staging, or prod"
+  label: "环境标识",
+  description: "例如 dev、staging 或 prod"
 };
 const SECRET_PATH: ConditionOption = {
   value: "secretPath",
-  label: "Secret path",
-  description: "Such as /app/config"
+  label: "密钥路径",
+  description: "例如 /app/config"
 };
 const CONNECTION_ID: ConditionOption = {
   value: "connectionId",
-  label: "App connection ID"
+  label: "应用连接 ID"
 };
 const assignable = (target: string): ConditionOption[] => [
   {
     value: "assignableRole",
-    label: "Assignable roles",
-    description: `Roles this role can assign to ${target}, such as admin or viewer`
+    label: "可分配角色",
+    description: `此角色可分配给 ${target} 的角色，例如 admin 或 viewer`
   },
   {
     value: "assignableSubject",
-    label: "Assignable subjects",
-    description: `Policies this role can grant to ${target} as additional privileges, such as secrets`
+    label: "可分配的主体",
+    description: `此角色可作为额外权限授予 ${target} 的策略，例如密钥`
   },
   {
     value: "assignableAction",
-    label: "Assignable actions",
-    description: `Actions this role can grant to ${target} as additional privileges, such as secrets:describeSecret`
+    label: "可分配的操作",
+    description: `此角色可作为额外权限授予 ${target} 的操作，例如 secrets:describeSecret`
   }
 ];
 
-const NAME: ConditionOption = { value: "name", label: "Name" };
+const NAME: ConditionOption = { value: "name", label: "名称" };
 
 const GENERAL = [ENVIRONMENT, SECRET_PATH];
 
@@ -65,21 +65,21 @@ export const CONDITION_OPTIONS: Record<string, ConditionOption[]> = {
   secrets: [
     ENVIRONMENT,
     SECRET_PATH,
-    { value: "secretName", label: "Secret name" },
-    { value: "secretTags", label: "Secret tags" }
+    { value: "secretName", label: "密钥名称" },
+    { value: "secretTags", label: "密钥标签" }
   ],
   "dynamic-secrets": [
     ENVIRONMENT,
     SECRET_PATH,
     {
       value: "metadataKey",
-      label: "Metadata key",
-      description: "Use with $elemMatch for nested matching"
+      label: "元数据键",
+      description: "与 $elemMatch 配合用于嵌套匹配"
     },
     {
       value: "metadataValue",
-      label: "Metadata value",
-      description: "Use with $elemMatch for nested matching"
+      label: "元数据值",
+      description: "与 $elemMatch 配合用于嵌套匹配"
     }
   ],
   "secret-folders": GENERAL,
@@ -91,23 +91,23 @@ export const CONDITION_OPTIONS: Record<string, ConditionOption[]> = {
   identity: [
     {
       value: "identityId",
-      label: "Identity ID"
+      label: "身份 ID"
     },
     ...assignable("machine identities")
   ],
   member: [
     {
       value: "userEmail",
-      label: "User email"
+      label: "用户邮箱"
     },
     ...assignable("users")
   ],
   groups: [
-    { value: "groupName", label: "Group name" },
+    { value: "groupName", label: "用户组名称" },
     {
       value: "assignableRole",
-      label: "Assignable roles",
-      description: "Roles this role can assign to groups, such as admin or viewer"
+      label: "可分配角色",
+      description: "此角色可分配给用户组的角色，例如 admin 或 viewer"
     }
   ],
   "secret-rotation": [ENVIRONMENT, SECRET_PATH, CONNECTION_ID],
@@ -116,43 +116,43 @@ export const CONDITION_OPTIONS: Record<string, ConditionOption[]> = {
   "app-connections": [
     {
       value: "connectionId",
-      label: "Connection ID"
+      label: "连接 ID"
     }
   ],
   "certificate-authorities": [NAME],
   certificates: [
     {
       value: "commonName",
-      label: "Common name",
-      description: "The common name (CN) of the certificate"
+      label: "通用名称",
+      description: "证书的通用名称 (CN)"
     },
     {
       value: "altNames",
-      label: "Subject alternative names",
-      description: "The subject alternative names (SANs) of the certificate"
+      label: "使用者备用名称",
+      description: "证书的主题备用名称（SANs）"
     },
-    { value: "serialNumber", label: "Serial number" },
-    { value: "metadataKey", label: "Metadata key" },
-    { value: "metadataValue", label: "Metadata value" }
+    { value: "serialNumber", label: "序列号" },
+    { value: "metadataKey", label: "元数据键" },
+    { value: "metadataValue", label: "元数据值" }
   ],
-  "certificate-profiles": [{ value: "slug", label: "Name" }],
+  "certificate-profiles": [{ value: "slug", label: "名称" }],
   "certificate-policies": [NAME],
   "pki-subscribers": [NAME],
-  "pki-syncs": [{ value: "name", label: "Sync name" }]
+  "pki-syncs": [{ value: "name", label: "同步名称" }]
 };
 
-const EQ = { value: "$eq", label: "Equal" };
-const NEQ = { value: "$ne", label: "Not equal" };
-const IN = { value: "$in", label: "In" };
-const GLOB = { value: "$glob", label: "Glob match" };
+const EQ = { value: "$eq", label: "等于" };
+const NEQ = { value: "$ne", label: "不等于" };
+const IN = { value: "$in", label: "在" };
+const GLOB = { value: "$glob", label: "Glob 匹配" };
 
 const operatorsFor = (lhs: string, subject: string) => {
   if (subject === "certificates" && (lhs === "metadataKey" || lhs === "metadataValue"))
     return [EQ, IN];
   if (lhs === "secretTags")
     return [
-      { value: "$in", label: "Contains" },
-      { value: "$all", label: "Contains all" }
+      { value: "$in", label: "包含" },
+      { value: "$all", label: "包含全部" }
     ];
   if (
     ["metadataKey", "metadataValue", "identityId", "connectionId", "role", "eventType"].includes(
@@ -178,29 +178,28 @@ const GlobInfo = () => {
   const isMatch = hasInput && picomatch.isMatch(text, pattern, { strictSlashes: false });
   return (
     <div className={styles.globInfo}>
-      <p>A glob pattern uses special wildcard characters to match resources or paths:</p>
+      <p>Glob 模式使用特殊通配符来匹配资源或路径：</p>
       <ul className={styles.globList}>
         <li>
-          <code>*</code> matches any characters except <code>/</code> (e.g., <code>dev-*</code>{" "}
-          matches <code>dev-api</code>)
+          <code>*</code> 匹配除以下字符外的任意字符 <code>/</code> (e.g., <code>dev-*</code>{" "}
+          匹配 <code>dev-api</code>)
         </li>
         <li>
-          <code>**</code> matches across multiple levels, including <code>/</code> (e.g.,{" "}
+          <code>**</code> 跨多个层级匹配，包括 <code>/</code> (e.g.,{" "}
           <code>/services/**</code>)
         </li>
         <li>
-          <code>?</code> matches exactly one character (e.g., <code>db-?</code>)
+          <code>?</code> 精确匹配一个字符（例如， <code>db-?</code>)
         </li>
         <li>
-          <code>{"{a,b}"}</code> matches either alternative
+          <code>{"{a,b}"}</code> 匹配任一备选项
         </li>
       </ul>
       <p className={styles.muted}>
-        A trailing <code>{"/*"}</code> matches a folder&apos;s direct children only, not the folder
-        itself: <code>/app/*</code> does not match secrets directly in <code>/app</code>. Use{" "}
-        <code>/app/**</code> to match a folder and everything under it.
+        末尾的 <code>{"/*"}</code> 仅匹配文件夹的直接子项，而不匹配文件夹本身： <code>/app/*</code> 不直接匹配以下路径中的密钥： <code>/app</code>。请使用{" "}
+        <code>/app/**</code> 以匹配文件夹及其下的所有内容。
       </p>
-      <Field label="Glob pattern">
+      <Field label="Glob 模式">
         <Input
           id={`${id}-pattern`}
           mono
@@ -209,7 +208,7 @@ const GlobInfo = () => {
           onChange={(event) => setPattern(event.target.value)}
         />
       </Field>
-      <Field label="Test string">
+      <Field label="测试字符串">
         <Input
           id={`${id}-test`}
           mono
@@ -220,7 +219,7 @@ const GlobInfo = () => {
       </Field>
       {hasInput && (
         <p className={styles.globResult} data-match={isMatch || undefined} role="status">
-          {isMatch ? "Matches the pattern" : "Does not match the pattern"}
+          {isMatch ? "匹配模式" : "不匹配该模式"}
         </p>
       )}
     </div>
@@ -295,10 +294,10 @@ export const ConditionsFields = ({
     <div className={styles.conditions}>
       <div className={styles.conditionsHead}>
         <span className={styles.conditionsTitle}>
-          Conditions
+          条件
           <HintIcon
-            label="About conditions"
-            content="Conditions determine when a policy will be applied (always if no conditions are present). All conditions must evaluate to true for the policy to take effect."
+            label="关于条件"
+            content="条件用于决定何时应用策略（若无条件则始终应用）。所有条件都必须满足，策略才会生效。"
           />
         </span>
         <span className={styles.policyActions}>
@@ -313,19 +312,19 @@ export const ConditionsFields = ({
               onChange([...conditions, { lhs, operator: defaultOperator(lhs), rhs: "" }]);
             }}
           >
-            Add condition
+            添加条件
           </Button>
         </span>
       </div>
       {incompatible.length > 0 && (
         <Alert
           tone="bad"
-          title={`${incompatible.length} condition${incompatible.length > 1 ? "s" : ""} incompatible with selected actions`}
+          title={`${incompatible.length} 个条件${incompatible.length > 1 ? "s" : ""}与所选操作不兼容`}
         >
           <ul className={styles.plainList}>
             {incompatible.map((item) => (
               <li key={item.key}>
-                <strong>{item.label} not available for the actions:</strong> {item.actions}
+                <strong>{item.label} 不适用于以下操作：</strong> {item.actions}
               </li>
             ))}
           </ul>
@@ -353,14 +352,14 @@ export const ConditionsFields = ({
                 <div className={styles.conditionRow}>
                   <div className={styles.conditionCell}>
                     {index > 0 && (
-                      <Tooltip content="All conditions must be true for this policy to apply">
-                        <Badge tone="outline">and</Badge>
+                      <Tooltip content="必须满足所有条件，此策略才会生效">
+                        <Badge tone="outline">和</Badge>
                       </Tooltip>
                     )}
                     <div className={styles.grow}>
                       <Select
                         size="sm"
-                        label={`Condition ${index + 1} property for ${scopeLabel}`}
+                        label={`${scopeLabel} 的条件 ${index + 1} 属性`}
                         value={condition.lhs}
                         disabled={disabled}
                         invalid={Boolean(error?.lhs)}
@@ -376,7 +375,7 @@ export const ConditionsFields = ({
                                 label: item.label,
                                 disabled: !allowed.includes(item.value),
                                 description: blocked.length
-                                  ? `Not available for: ${blocked.map(label).join(", ")}`
+                                  ? `不适用于：${blocked.map(label).join(", ")}`
                                   : undefined
                               };
                             })
@@ -385,14 +384,14 @@ export const ConditionsFields = ({
                       />
                     </div>
                     {option?.description && (
-                      <HintIcon label={`About ${option.label}`} content={option.description} />
+                      <HintIcon label={`关于 ${option.label}`} content={option.description} />
                     )}
                   </div>
                   <div className={styles.operatorCell}>
                     <div className={styles.grow}>
                       <Select
                         size="sm"
-                        label={`Condition ${index + 1} operator for ${scopeLabel}`}
+                        label={`${scopeLabel} 的条件 ${index + 1} 运算符`}
                         value={condition.operator}
                         disabled={disabled}
                         options={operatorsFor(condition.lhs, subject)}
@@ -401,7 +400,7 @@ export const ConditionsFields = ({
                     </div>
                     {condition.operator === "$glob" ? (
                       <Popover>
-                        <Tooltip content="Glob pattern reference">
+                        <Tooltip content="Glob 模式参考">
                           <PopoverTrigger asChild>
                             <Button
                               type="button"
@@ -410,7 +409,7 @@ export const ConditionsFields = ({
                               icon="info"
                               iconOnly
                             >
-                              Glob pattern reference
+                              Glob 模式参考
                             </Button>
                           </PopoverTrigger>
                         </Tooltip>
@@ -421,7 +420,7 @@ export const ConditionsFields = ({
                     ) : (
                       OPERATOR_HELP[condition.operator] && (
                         <HintIcon
-                          label="About this operator"
+                          label="关于此运算符"
                           content={OPERATOR_HELP[condition.operator]}
                         />
                       )
@@ -429,7 +428,7 @@ export const ConditionsFields = ({
                   </div>
                   <div className={styles.grow}>
                     <Input
-                      aria-label={`Condition ${index + 1} value for ${scopeLabel}`}
+                      aria-label={`${scopeLabel} 的条件 ${index + 1} 值`}
                       value={condition.rhs}
                       disabled={disabled}
                       invalid={Boolean(error?.rhs)}
@@ -445,10 +444,10 @@ export const ConditionsFields = ({
                       iconOnly
                       disabledReason={reason ?? RESTRICTED}
                     >
-                      Remove condition
+                      移除条件
                     </Button>
                   ) : (
-                    <Tooltip content="Remove condition">
+                    <Tooltip content="移除条件">
                       <Button
                         type="button"
                         variant="ghost"
@@ -457,7 +456,7 @@ export const ConditionsFields = ({
                         iconOnly
                         onClick={() => onChange(conditions.filter((_, i) => i !== index))}
                       >
-                        Remove condition
+                        移除条件
                       </Button>
                     </Tooltip>
                   )}
@@ -474,7 +473,7 @@ export const ConditionsFields = ({
                       .map((slug) => JSON.stringify(slug))
                       .join(
                         ", "
-                      )} ${unknown.length === 1 ? "doesn't" : "don't"} exist in your project. You can still save.`}
+                      )} ${unknown.length === 1 ? "doesn't" : "don't"} 存在于您的项目中。您仍可保存。`}
                   </p>
                 )}
               </div>

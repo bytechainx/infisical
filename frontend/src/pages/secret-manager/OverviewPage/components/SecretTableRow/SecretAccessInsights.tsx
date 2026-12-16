@@ -146,30 +146,30 @@ type AccessRow = {
 const PERMISSION_COLUMNS = [
   {
     action: ProjectPermissionSecretActions.DescribeAndReadValue,
-    label: "Read",
+    label: "读取",
     isLegacy: true
   },
-  { action: ProjectPermissionSecretActions.DescribeSecret, label: "Describe", isLegacy: false },
-  { action: ProjectPermissionSecretActions.ReadValue, label: "Read Value", isLegacy: false },
-  { action: ProjectPermissionSecretActions.Create, label: "Create", isLegacy: false },
-  { action: ProjectPermissionSecretActions.Edit, label: "Edit", isLegacy: false },
-  { action: ProjectPermissionSecretActions.Delete, label: "Delete", isLegacy: false }
+  { action: ProjectPermissionSecretActions.DescribeSecret, label: "描述", isLegacy: false },
+  { action: ProjectPermissionSecretActions.ReadValue, label: "读取值", isLegacy: false },
+  { action: ProjectPermissionSecretActions.Create, label: "创建", isLegacy: false },
+  { action: ProjectPermissionSecretActions.Edit, label: "编辑", isLegacy: false },
+  { action: ProjectPermissionSecretActions.Delete, label: "删除", isLegacy: false }
 ] as const;
 
 const TYPE_CONFIG: Record<AccessRowType, { icon: typeof UserIcon; label: string }> = {
-  user: { icon: UserIcon, label: "User" },
-  identity: { icon: HardDriveIcon, label: "Machine Identity" },
-  group: { icon: UsersIcon, label: "Group" }
+  user: { icon: UserIcon, label: "用户" },
+  identity: { icon: HardDriveIcon, label: "机器身份" },
+  group: { icon: UsersIcon, label: "组" }
 };
 
 const ALL_TYPE_FILTERS: AccessRowType[] = ["user", "identity", "group"];
 
 const SECRET_ACTION_OPTIONS = [
-  { action: ProjectPermissionSecretActions.DescribeSecret, label: "Describe" },
-  { action: ProjectPermissionSecretActions.ReadValue, label: "Read Value" },
-  { action: ProjectPermissionSecretActions.Create, label: "Create" },
-  { action: ProjectPermissionSecretActions.Edit, label: "Edit" },
-  { action: ProjectPermissionSecretActions.Delete, label: "Delete" }
+  { action: ProjectPermissionSecretActions.DescribeSecret, label: "描述" },
+  { action: ProjectPermissionSecretActions.ReadValue, label: "读取值" },
+  { action: ProjectPermissionSecretActions.Create, label: "创建" },
+  { action: ProjectPermissionSecretActions.Edit, label: "编辑" },
+  { action: ProjectPermissionSecretActions.Delete, label: "删除" }
 ].map((opt) => ({
   value: opt.action,
   label: opt.label
@@ -194,8 +194,8 @@ function AddMemberPopover({
     () => new Set()
   );
   const [selectedActions, setSelectedActions] = useState<{ value: string; label: string }[]>([
-    { value: ProjectPermissionSecretActions.DescribeSecret, label: "Describe" },
-    { value: ProjectPermissionSecretActions.ReadValue, label: "Read Value" }
+    { value: ProjectPermissionSecretActions.DescribeSecret, label: "描述" },
+    { value: ProjectPermissionSecretActions.ReadValue, label: "读取值" }
   ]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -315,7 +315,7 @@ function AddMemberPopover({
       );
 
       createNotification({
-        text: `Added ${selectedUsers.size} user${selectedUsers.size > 1 ? "s" : ""} with access to this secret`,
+        text: `已添加 ${selectedUsers.size} 名有权访问此密钥的用户${selectedUsers.size > 1 ? "s" : ""}`,
         type: "success"
       });
       setSelectedUsers(new Set());
@@ -330,12 +330,12 @@ function AddMemberPopover({
     return (
       <Tooltip>
         <TooltipTrigger>
-          <Button variant="project" isDisabled aria-label="Add user to project">
-            <UserPlusIcon /> Grant Organization User Access
+          <Button variant="project" isDisabled aria-label="将用户添加到项目">
+            <UserPlusIcon /> 授予组织用户访问权限
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          You do not have permission to add members to this project and manage their permissions
+          您没有权限向此项目添加成员及管理其权限
         </TooltipContent>
       </Tooltip>
     );
@@ -344,18 +344,18 @@ function AddMemberPopover({
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <Button variant="project" aria-label="Add user to project">
-          <UserPlusIcon /> Grant Organization User Access
+        <Button variant="project" aria-label="将用户添加到项目">
+          <UserPlusIcon /> 授予组织用户访问权限
         </Button>
       </PopoverTrigger>
       <PopoverContent onWheel={(e) => e.stopPropagation()} align="end" className="w-lg p-0">
         <Command>
-          <CommandInput aria-label="Search users" placeholder="Search users..." />
+          <CommandInput aria-label="搜索用户" placeholder="搜索用户..." />
           <CommandList>
-            <CommandEmpty>No users available to add.</CommandEmpty>
+            <CommandEmpty>没有可添加的用户。</CommandEmpty>
             {availableOrgUsers.length > 0 && (
               <CommandGroup
-                heading={isSubOrganization ? "Sub-Organization Users" : "Organization Users"}
+                heading={isSubOrganization ? "子组织用户" : "组织用户"}
               >
                 {availableOrgUsers.map((user) => (
                   <CommandItem
@@ -374,7 +374,7 @@ function AddMemberPopover({
               </CommandGroup>
             )}
             {canAddParentOrgUsers && availableParentUsers.length > 0 && (
-              <CommandGroup heading="Organization Users">
+              <CommandGroup heading="组织用户">
                 {availableParentUsers.map((user) => (
                   <CommandItem
                     key={`parent-${user.username}`}
@@ -394,7 +394,7 @@ function AddMemberPopover({
           </CommandList>
         </Command>
         <div className="border-t border-border px-3 py-2">
-          <span className="mb-1 block text-xs text-muted">Grant access:</span>
+          <span className="mb-1 block text-xs text-muted">授予访问权限：</span>
           <Combobox
             multiple
             value={selectedActions}
@@ -403,15 +403,14 @@ function AddMemberPopover({
             getOptionValue={(option) => option.value}
             getOptionLabel={(option) => option.label}
             getOptionKeywords={(option) => [option.value]}
-            placeholder="Select permissions..."
+            placeholder="选择权限..."
           />
         </div>
         <div className="border-t border-border px-3 py-2">
           {selectedParentOrgUsers.size > 0 && (
             <p className="mb-1 text-xs text-muted">
-              {selectedParentOrgUsers.size} user
-              {selectedParentOrgUsers.size !== 1 ? "s" : ""} will be added to this sub-organization
-              first.
+              {selectedParentOrgUsers.size} 用户
+              {selectedParentOrgUsers.size !== 1 ? "s" : ""} 将首先被添加到此子组织。
             </p>
           )}
           <Button
@@ -423,8 +422,8 @@ function AddMemberPopover({
             onClick={handleSubmit}
           >
             <UserPlusIcon />
-            Grant {selectedUsers.size > 0 ? selectedUsers.size : ""} User
-            {selectedUsers.size !== 1 ? "s" : ""} Access
+            授予 {selectedUsers.size > 0 ? selectedUsers.size : ""} 用户
+            {selectedUsers.size !== 1 ? "s" : ""} 访问
           </Button>
         </div>
       </PopoverContent>
@@ -771,7 +770,7 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
               onClick={() => setView("graph")}
             >
               <NetworkIcon />
-              Graph
+              图表
             </Button>
             <Button
               size="xs"
@@ -780,7 +779,7 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
               onClick={() => setView("table")}
             >
               <TableIcon />
-              Table
+              表格
             </Button>
           </ButtonGroup>
           {view === "table" && (
@@ -792,14 +791,13 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
                   checked={showAllEntities}
                   onCheckedChange={setShowAllEntities}
                 />
-                Show all members
+                显示所有成员
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <InfoIcon className="size-3.5 text-muted" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom" className="max-w-60">
-                    When enabled, all project members are shown including those without any access
-                    to this secret.
+                    启用后，将显示所有项目成员，包括对此密钥没有任何访问权限的成员。
                   </TooltipContent>
                 </Tooltip>
               </Label>
@@ -810,14 +808,14 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
                 <InputGroupInput
                   value={searchFilter}
                   onChange={(e) => setSearchFilter(e.target.value)}
-                  placeholder="Search by name..."
+                  placeholder="按名称搜索..."
                 />
               </InputGroup>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <IconButton
                     variant={isFilterActive ? "project" : "outline"}
-                    aria-label="Filter by type"
+                    aria-label="按类型筛选"
                   >
                     <FilterIcon />
                   </IconButton>
@@ -860,9 +858,9 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Type</TableHead>
-                <TableHead>Name</TableHead>
-                {canReadInsights && <TableHead className="w-40">Last Read</TableHead>}
+                <TableHead>类型</TableHead>
+                <TableHead>名称</TableHead>
+                {canReadInsights && <TableHead className="w-40">上次读取</TableHead>}
                 {PERMISSION_COLUMNS.filter((col) => !col.isLegacy).map((col) => (
                   <TableHead key={col.action} className="w-[100px] text-center">
                     {col.label}
@@ -900,9 +898,9 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
         ) : filteredRows.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No Results Found</EmptyTitle>
+              <EmptyTitle>未找到结果</EmptyTitle>
               <EmptyDescription>
-                No users, groups, or identities match your search.
+                没有符合您搜索条件的用户、用户组或身份。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -910,14 +908,14 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
           <Table containerClassName="overflow-auto">
             <TableHeader sticky>
               <TableRow>
-                <TableHead className="w-48">Type</TableHead>
-                <TableHead>Name</TableHead>
+                <TableHead className="w-48">类型</TableHead>
+                <TableHead>名称</TableHead>
                 {canReadInsights && (
                   <TableHead className="w-40">
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <span className="inline-flex items-center gap-1">
-                          Last Read
+                          上次读取
                           <InfoIcon className="size-3.5 text-muted" />
                         </span>
                       </TooltipTrigger>
@@ -936,8 +934,7 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
                           </span>
                         </TooltipTrigger>
                         <TooltipContent>
-                          This is a legacy permission. Migrate to Describe and Read Value for
-                          finer-grained access control.
+                          这是一个旧版权限。请迁移至“描述”和“读取值”，以实现更细粒度的访问控制。
                         </TooltipContent>
                       </Tooltip>
                     ) : (
@@ -971,10 +968,10 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
                               </span>
                             </TooltipTrigger>
                             <TooltipContent side="bottom">
-                              Access through{" "}
+                              通过以下方式访问：{" "}
                               {row.inheritedFromGroups.length === 1
-                                ? `group: ${row.inheritedFromGroups[0]}`
-                                : `groups: ${row.inheritedFromGroups.join(", ")}`}
+                                ? `用户组：${row.inheritedFromGroups[0]}`
+                                : `用户组：${row.inheritedFromGroups.join(", ")}`}
                             </TooltipContent>
                           </Tooltip>
                         )}
@@ -998,7 +995,7 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
                               <TooltipTrigger asChild>
                                 <UsersIcon className="mx-auto size-4 text-success" />
                               </TooltipTrigger>
-                              <TooltipContent>Inherited from group</TooltipContent>
+                              <TooltipContent>继承自用户组</TooltipContent>
                             </Tooltip>
                           ) : (
                             <BanIcon className="mx-auto size-4 text-muted" />
@@ -1022,20 +1019,20 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
                                   onClick={() => row.onEdit?.()}
                                 >
                                   <PlusIcon />
-                                  Add Additional Privilege
+                                  添加额外权限
                                 </DropdownMenuItem>
                               </TooltipTrigger>
                               <TooltipContent side="left">
                                 {row.isSelf
-                                  ? "You cannot modify your own privileges"
-                                  : "You do not have permission to perform this action"}
+                                  ? "您不能修改自己的权限"
+                                  : "您没有权限执行此操作"}
                               </TooltipContent>
                             </Tooltip>
                           )}
                           <DropdownMenuItem asChild>
                             <Link to={row.linkTo as "."} params={row.linkParams} target="_blank">
                               <ExternalLinkIcon />
-                              {row.isSelf ? "View" : "Manage"} Access
+                              {row.isSelf ? "查看" : "管理"} 访问
                             </Link>
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -1058,9 +1055,9 @@ export function SecretAccessInsights({ secretKey, environment, secretPath }: Pro
       >
         <SheetContent ref={sheetContainerRef} className="flex h-full flex-col gap-y-0 sm:max-w-6xl">
           <SheetHeader className="border-b">
-            <SheetTitle>Add Additional Privilege for {editingPrivilege?.name}</SheetTitle>
+            <SheetTitle>为以下对象添加额外权限： {editingPrivilege?.name}</SheetTitle>
             <SheetDescription>
-              Grant {editingPrivilege?.name} access to the secret {secretKey}
+              授予 {editingPrivilege?.name} 对该密钥的访问权限 {secretKey}
             </SheetDescription>
           </SheetHeader>
           {editingPrivilege?.type === "user" && (

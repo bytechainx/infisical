@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 import { DetailGroup, DetailGroupHeader } from "@app/components/v3";
 
 type Props = {
-  label: "Parameters" | "Secrets Mapping" | "Password Requirements";
+  label: "参数" | "密钥映射" | "密码要求";
   children: ReactNode;
 };
 

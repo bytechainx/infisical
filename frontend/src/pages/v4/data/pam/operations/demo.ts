@@ -53,49 +53,49 @@ const SQL_TYPES = [
 export const demoApplicablePolicies = (type: PamAccountType): TPamPolicyDescriptor[] => [
   {
     key: PamPolicyType.RequiresApproval,
-    label: "Require Approval",
+    label: "需要审批",
     description:
-      "Users must request and receive approval before launching sessions and viewing credentials."
+      "用户在启动会话和查看凭据前必须提出请求并获得批准。"
   },
   {
     key: PamPolicyType.AllowAutoApproval,
-    label: "Allow Auto-Approval",
+    label: "允许自动审批",
     description:
-      "Requests are approved instantly when they pass one of the folder's auto-approval rules. Set the rules under the folder's Approvals tab."
+      "当请求通过文件夹的任一自动审批规则时，将立即获得批准。请在文件夹的“审批”选项卡下设置规则。"
   },
   {
     key: PamPolicyType.AllowBreakGlass,
-    label: "Allow Break-Glass",
+    label: "允许应急绕过",
     description:
-      "Designated break-glass users can grant themselves access in an emergency, without an approver. Has no effect until a folder admin names them under the folder's Approvals tab."
+      "指定的应急（break-glass）用户可在紧急情况下自行授予访问权限，无需审批人批准。在文件夹管理员于文件夹的“审批”选项卡中指定这些用户之前，此设置不会生效。"
   },
   {
     key: PamPolicyType.RequireMfa,
-    label: "Require MFA",
-    description: "Users must re-authenticate with MFA before accessing."
+    label: "需要 MFA",
+    description: "用户在访问前必须使用 MFA 重新进行身份验证。"
   },
   {
     key: PamPolicyType.RequireReason,
-    label: "Require Reason",
-    description: "Users must provide a reason before accessing."
+    label: "需要填写原因",
+    description: "用户在访问前必须提供理由。"
   },
   {
     key: PamPolicyType.MaxSessionDuration,
-    label: "Max Session Duration",
+    label: "最大会话时长",
     description:
       type === PamAccountType.AwsIam
-        ? "Maximum session length in seconds (900 to 3600)."
-        : "Maximum session length in seconds (60 to 86400)."
+        ? "最大会话时长，单位为秒（900 至 3600）。"
+        : "最大会话时长，单位为秒（60 至 86400）。"
   },
   ...([PamAccountType.SSH, PamAccountType.Snowflake, PamAccountType.ClickHouse].includes(type)
     ? [
         {
           key: PamPolicyType.CommandBlocking,
-          label: "Command Blocking",
+          label: "命令拦截",
           description:
             type === PamAccountType.SSH
-              ? "Matching commands will be rejected (one regex per line)."
-              : "Matching SQL statements will be rejected (one regex per line)."
+              ? "匹配的命令将被拒绝（每行一个正则表达式）。"
+              : "匹配的 SQL 语句将被拒绝（每行一个正则表达式）。"
         }
       ]
     : []),
@@ -103,8 +103,8 @@ export const demoApplicablePolicies = (type: PamAccountType): TPamPolicyDescript
     ? [
         {
           key: PamPolicyType.OutputMasking,
-          label: "Output Masking",
-          description: "Matching values are masked in query results and terminal output."
+          label: "输出脱敏",
+          description: "匹配的值将在查询结果和终端输出中被掩码。"
         }
       ]
     : []),
@@ -112,11 +112,11 @@ export const demoApplicablePolicies = (type: PamAccountType): TPamPolicyDescript
     ? [
         {
           key: PamPolicyType.MaxRowsReturned,
-          label: "Max Rows Returned",
+          label: "最大返回行数",
           description:
             type === PamAccountType.MongoDB
-              ? "Most documents a cursor sends back to the user (1 to 1000000). Once it is reached, the rest are discarded and the cursor is closed."
-              : "Most rows a query sends back to the user (1 to 1000000). The query still runs in full, and the user is told how many rows were held back."
+              ? "游标返回给用户的最多文档数（1 至 1000000）。达到上限后，其余文档将被丢弃且游标将关闭。"
+              : "查询返回给用户的最多行数（1 至 1000000）。查询仍会完整执行，并会告知用户被截留的行数。"
         }
       ]
     : [])
@@ -153,7 +153,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.Postgres,
     name: "production-postgres",
-    description: "Customer-facing PostgreSQL clusters",
+    description: "面向客户的 PostgreSQL 集群",
     accounts: 3,
     policies: {
       [PamPolicyType.RequiresApproval]: true,
@@ -189,7 +189,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.MsSQL,
     name: "sql-server",
-    description: "Ledger and AP databases",
+    description: "总账与应付账款 (AP) 数据库",
     accounts: 2,
     policies: { [PamPolicyType.RequireMfa]: true },
     settings: { ...rotation(true), ...heartbeat(false) },
@@ -225,7 +225,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.Snowflake,
     name: "warehouse-snowflake",
-    description: "Analytics warehouse loaders",
+    description: "分析数据仓库加载器",
     accounts: 1,
     policies: {
       [PamPolicyType.CommandBlocking]: "^\\s*drop\\b\n\\btruncate\\b",
@@ -243,7 +243,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.SSH,
     name: "linux-bastions",
-    description: "Jump hosts and build runners",
+    description: "跳板机和构建运行器",
     accounts: 4,
     policies: {
       [PamPolicyType.RequireMfa]: true,
@@ -278,7 +278,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.WindowsAd,
     name: "corp-domain",
-    description: "Domain administrators for corp.acme.internal",
+    description: "corp.acme.internal 的域管理员",
     accounts: 1,
     policies: { [PamPolicyType.RequiresApproval]: true, [PamPolicyType.RequireMfa]: true },
     settings: { ...rotation(true, 2592000), ...heartbeat(true) },
@@ -287,7 +287,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.AwsIam,
     name: "aws-break-glass",
-    description: "Organization admin roles, approval required",
+    description: "组织管理员角色，需要审批",
     accounts: 1,
     policies: {
       [PamPolicyType.RequiresApproval]: true,
@@ -299,7 +299,7 @@ const templateSeeds: TemplateSeed[] = [
   {
     type: PamAccountType.Postgres,
     name: "contractor-postgres",
-    description: "Time-boxed access for external engineers on staging",
+    description: "外部工程师对 staging 环境的限时访问",
     accounts: 0,
     policies: {
       [PamPolicyType.RequireReason]: true,
@@ -311,7 +311,7 @@ const templateSeeds: TemplateSeed[] = [
     type: PamAccountType.SSH,
     name: "ssh-ephemeral-build-runners-us-east-1-and-eu-west-1-shared-pool",
     description:
-      "Short-lived runners recycled every few hours by the platform team, scanned weekly by discovery",
+      "由平台团队每隔数小时回收一次的短期 Runner，每周由发现功能扫描一次",
     accounts: 0
   }
 ];
@@ -507,7 +507,7 @@ const runs: TPamDiscoveryRun[] = [
   run(2, 1, DAY * 2 * 1, {
     status: "failed",
     errorMessage:
-      "Gateway linux-gw-2 could not reach 10.20.0.0/24: connection timed out\nNo hosts were scanned.",
+      "网关 linux-gw-2 无法连接 10.20.0.0/24：连接超时，未扫描任何主机。",
     completedAt: ago(DAY * 2 - 1)
   }),
   run(2, 2, DAY * 9, { discoveredCount: 12, newCount: 12 }),

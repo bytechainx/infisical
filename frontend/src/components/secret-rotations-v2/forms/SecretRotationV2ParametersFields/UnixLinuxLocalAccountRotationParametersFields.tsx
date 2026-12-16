@@ -52,23 +52,20 @@ export const UnixLinuxLocalAccountRotationParametersFields = () => {
             <FieldLabelWithTooltip
               tooltip={
                 <>
-                  <span>Determines how the rotation will be performed:</span>
+                  <span>决定轮换的执行方式：</span>
                   <ul className="mt-2 ml-4 flex list-disc flex-col gap-2">
                     <li>
-                      <span className="font-medium">Login as Root</span> - The SSH connection
-                      credentials of the app connection linked will be used to change the target
-                      user&#39;s password.
+                      <span className="font-medium">以 Root 登录</span> - 将使用所关联应用连接的 SSH 连接凭据来更改目标用户的密码。
                     </li>
                     <li>
-                      <span className="font-medium">Login as Target</span> - The target user will
-                      authenticate with their own credentials and change their own password.
+                      <span className="font-medium">以目标身份登录</span> - 目标用户将使用其自己的凭据进行身份验证并更改自己的密码。
                     </li>
                   </ul>
                 </>
               }
               tooltipClassName="max-w-sm"
             >
-              Rotation Method
+              轮换方式
             </FieldLabelWithTooltip>
             <Select
               disabled={isUpdate}
@@ -95,13 +92,13 @@ export const UnixLinuxLocalAccountRotationParametersFields = () => {
               id="unix-linux-rotation-method-feedback"
               description={
                 <>
-                  {isUpdate && "Cannot be updated."}
+                  {isUpdate && "无法更新。"}
                   {!isUpdate &&
                     value === UnixLinuxLocalAccountRotationMethod.LoginAsRoot &&
-                    "The SSH connection credentials will change the target user's password"}
+                    "该 SSH 连接凭据将更改目标用户的密码"}
                   {!isUpdate &&
                     value !== UnixLinuxLocalAccountRotationMethod.LoginAsRoot &&
-                    "The target user will change their own password"}
+                    "目标用户将修改自己的密码"}
                 </>
               }
               error={error?.message}
@@ -124,10 +121,10 @@ export const UnixLinuxLocalAccountRotationParametersFields = () => {
               <FieldContent>
                 <FieldLabelWithTooltip
                   htmlFor="useSudo"
-                  tooltip="When enabled, uses 'sudo passwd' to change the password. When disabled, uses 'passwd' directly. Enable this if the SSH connection user requires sudo privileges to change other users' passwords. If sudo prompts for a password, the app connection password will be provided automatically."
+                  tooltip="启用时，使用 'sudo passwd' 更改密码；禁用时，直接使用 'passwd'。如果 SSH 连接用户需要 sudo 权限才能更改其他用户的密码，请启用此项。若 sudo 提示输入密码，系统将自动提供应用连接密码。"
                   tooltipClassName="max-w-sm"
                 >
-                  Use sudo to change password
+                  使用 sudo 更改密码
                 </FieldLabelWithTooltip>
               </FieldContent>
               <FieldError>{error?.message}</FieldError>
@@ -143,10 +140,10 @@ export const UnixLinuxLocalAccountRotationParametersFields = () => {
             <Field className="flex-1" data-invalid={Boolean(error)}>
               <FieldLabelWithTooltip
                 htmlFor="unix-linux-target-username"
-                tooltip="The Unix/Linux username of the account to rotate the password for."
+                tooltip="要轮换密码的账户的 Unix/Linux 用户名。"
                 tooltipClassName="max-w-sm"
               >
-                Target Username
+                目标用户名
               </FieldLabelWithTooltip>
               <Input
                 ref={ref}
@@ -164,7 +161,7 @@ export const UnixLinuxLocalAccountRotationParametersFields = () => {
               {(isUpdate || error?.message) && (
                 <FieldFeedback
                   id="unix-linux-target-username-feedback"
-                  description={isUpdate ? "Cannot be updated." : undefined}
+                  description={isUpdate ? "无法更新。" : undefined}
                   error={error?.message}
                 />
               )}
@@ -179,9 +176,9 @@ export const UnixLinuxLocalAccountRotationParametersFields = () => {
               <Field className="flex-1" data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip
                   htmlFor="unix-linux-current-password"
-                  tooltip="The current password of the target user. Required for initial rotation setup."
+                  tooltip="目标用户的当前密码。初始轮换设置时必填。"
                 >
-                  Current Password
+                  当前密码
                 </FieldLabelWithTooltip>
                 <Input
                   ref={ref}

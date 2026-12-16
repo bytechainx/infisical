@@ -8,12 +8,12 @@ import { ProjectAuditLogsTabs } from "@app/pages/project/AuditLogsPage/component
 export const AgentVaultAuditLogsPage = () => {
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Audit Logs" />
+      <PageTitle title="审计日志" />
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={FileText}
-        title="Audit Logs"
-        description="Review activity in this project for security and compliance."
+        title="审计日志"
+        description="查看此项目中的活动，以确保安全与合规。"
       />
       <ProjectAuditLogsTabs variant="av" />
     </div>

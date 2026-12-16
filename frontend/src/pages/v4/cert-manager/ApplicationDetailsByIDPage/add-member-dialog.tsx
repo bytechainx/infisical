@@ -33,19 +33,19 @@ const kinds: {
 }[] = [
   {
     value: "user",
-    label: "Users",
+    label: "用户",
     empty: "No users left to add. Grant users access from Access Control first.",
     noMatch: "No matching users"
   },
   {
     value: "identity",
-    label: "Machine identities",
+    label: "机器身份",
     empty: "No machine identities left to add. Grant them access from Access Control first.",
     noMatch: "No matching machine identities"
   },
   {
     value: "group",
-    label: "Groups",
+    label: "组",
     empty: "No groups left to add. Grant groups access from Access Control first.",
     noMatch: "No matching groups"
   }
@@ -108,8 +108,8 @@ export const AddMemberDialog = ({
           );
           toast({
             tone: "bad",
-            title: `Couldn't add ${names.join(", ")}`,
-            description: "Grant them access from Access Control, then try again.",
+            title: `无法添加 ${names.join(", ")}`,
+            description: "请先在访问控制中为其授予访问权限，然后重试。",
             duration: Infinity
           });
         }
@@ -134,10 +134,9 @@ export const AddMemberDialog = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Add members</DialogTitle>
+            <DialogTitle>添加成员</DialogTitle>
             <DialogDescription>
-              Only users, machine identities and groups that already have access to Certificate
-              Manager can be added.
+              仅可添加已拥有证书管理访问权限的用户、机器身份和用户组。
             </DialogDescription>
           </DialogHeader>
           <form
@@ -151,7 +150,7 @@ export const AddMemberDialog = ({
               <Tabs
                 variant="segmented"
                 width="full"
-                label="Member type"
+                label="成员类型"
                 value={kind}
                 tabs={kinds.map(({ value, label }) => ({ value, label }))}
                 onValueChange={(next) => {
@@ -163,16 +162,16 @@ export const AddMemberDialog = ({
                 <Combobox
                   multiple
                   label={current.label}
-                  placeholder={`Select ${current.label.toLowerCase()}`}
-                  emptyText={pool.isPending ? "Loading" : current.empty}
+                  placeholder={`选择 ${current.label.toLowerCase()}`}
+                  emptyText={pool.isPending ? "加载中" : current.empty}
                   noMatchText={current.noMatch}
                   options={options}
                   value={selected}
                   onValueChange={setSelected}
                 />
               </Field>
-              <Field label="Role">
-                <RoleSelect label="Role" options={APP_ROLES} value={role} onChange={setRole} />
+              <Field label="角色">
+                <RoleSelect label="角色" options={APP_ROLES} value={role} onChange={setRole} />
               </Field>
             </Stack>
           </form>
@@ -182,7 +181,7 @@ export const AddMemberDialog = ({
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the members to be added" : undefined}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -193,14 +192,14 @@ export const AddMemberDialog = ({
                 selected.length ? undefined : `Select ${current.label.toLowerCase()} to add`
               }
             >
-              {selected.length > 1 ? `Add ${selected.length} members` : "Add member"}
+              {selected.length > 1 ? `添加 ${selected.length} 名成员` : "添加成员"}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your pending member selection will be lost."
+        description="您待处理的成员选择将丢失。"
       />
     </>
   );

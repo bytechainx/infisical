@@ -45,8 +45,8 @@ const aliasSchema = slugSchema({ min: 1, field: "Alias" });
 const tenantSchema = z
   .string()
   .trim()
-  .min(1, { message: "Tenant ID is required" })
-  .uuid("Tenant ID must be a valid UUID");
+  .min(1, { message: "租户 ID 为必填项" })
+  .uuid("租户 ID 必须是有效的 UUID");
 
 const draftSchema = (needsTenant: boolean) =>
   z.object({
@@ -211,12 +211,12 @@ const WorkflowForm = ({
               }
             >
               <ProviderLabel provider={{ name, image: PLATFORM_ICONS[state.platform] }}>
-                {isAdd ? `Connect ${name}` : `Edit ${name} integration`}
+                {isAdd ? `连接 ${name}` : `编辑 ${name} 集成`}
               </ProviderLabel>
             </SheetTitle>
             {isTeams && isAdd && (
               <SheetDescription>
-                Install the Infisical bot in your Microsoft Teams tenant before you connect it.
+                在连接之前，请先在您的 Microsoft Teams 租户中安装 Infisical 机器人。
               </SheetDescription>
             )}
           </SheetHeader>
@@ -224,16 +224,15 @@ const WorkflowForm = ({
             <form id={formId} noValidate autoComplete="off" onSubmit={submit}>
               <Stack gap={16}>
                 {teamsUnconfigured && (
-                  <Alert tone="warn" title="Microsoft Teams isn't configured">
-                    The Microsoft Teams client ID isn&apos;t set on this instance. Ask your instance
-                    admin to configure it.
+                  <Alert tone="warn" title="未配置 Microsoft Teams">
+                    此实例未设置 Microsoft Teams 客户端 ID。请联系您的实例管理员进行配置。
                   </Alert>
                 )}
                 <Controller
                   control={control}
                   name="slug"
                   render={({ field, fieldState: { error } }) => (
-                    <Field label="Alias" error={error?.message}>
+                    <Field label="别名" error={error?.message}>
                       <Input {...field} invalid={Boolean(error)} autoComplete="off" />
                     </Field>
                   )}
@@ -243,7 +242,7 @@ const WorkflowForm = ({
                     control={control}
                     name="tenantId"
                     render={({ field, fieldState: { error } }) => (
-                      <Field label="Tenant ID" error={error?.message}>
+                      <Field label="租户 ID" error={error?.message}>
                         <Input {...field} mono invalid={Boolean(error)} autoComplete="off" />
                       </Field>
                     )}
@@ -253,7 +252,7 @@ const WorkflowForm = ({
                   control={control}
                   name="description"
                   render={({ field }) => (
-                    <Field label="Description" optional>
+                    <Field label="描述" optional>
                       <Textarea {...field} rows={2} />
                     </Field>
                   )}
@@ -270,7 +269,7 @@ const WorkflowForm = ({
               loading={isSubmitting}
               disabledReason={blocked}
             >
-              {isAdd ? `Connect ${name}` : "Save changes"}
+              {isAdd ? `连接 ${name}` : "保存更改"}
             </Button>
             <Button
               variant="outline"
@@ -279,7 +278,7 @@ const WorkflowForm = ({
                 isSubmitting ? `Wait for the ${isAdd ? "connection" : "save"} to finish` : undefined
               }
             >
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         </SheetContent>
@@ -288,8 +287,8 @@ const WorkflowForm = ({
         {...discardDialogProps}
         description={
           isAdd
-            ? `This ${name} integration won't be connected.`
-            : `Your changes to this ${name} integration will be lost.`
+            ? `此 ${name} 集成将不会被连接。`
+            : `您对此 ${name} 集成的更改将会丢失。`
         }
       />
     </>
@@ -322,15 +321,15 @@ const EditLoader = ({
                   image: PLATFORM_ICONS[state.platform]
                 }}
               >
-                Edit {PLATFORM_NAMES[state.platform]} integration
+                编辑 {PLATFORM_NAMES[state.platform]} 集成
               </ProviderLabel>
             </SheetTitle>
           </SheetHeader>
           <SheetBody>
             {query.error ? (
-              <Alert tone="bad" title="Couldn't load this integration" />
+              <Alert tone="bad" title="无法加载此集成" />
             ) : (
-              <FormSkeleton label="Loading integration" fields={3} />
+              <FormSkeleton label="正在加载集成" fields={3} />
             )}
           </SheetBody>
         </SheetContent>

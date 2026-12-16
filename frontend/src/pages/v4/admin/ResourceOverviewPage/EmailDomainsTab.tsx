@@ -70,7 +70,7 @@ const AddEmailDomainForm = ({ onClose }: { onClose: () => void }) => {
   return (
     <DialogContent pending={pending}>
       <DialogHeader>
-        <DialogTitle>Add verified email domain</DialogTitle>
+        <DialogTitle>添加已验证的邮箱域名</DialogTitle>
       </DialogHeader>
       <form
         id="add-email-domain"
@@ -80,11 +80,11 @@ const AddEmailDomainForm = ({ onClose }: { onClose: () => void }) => {
         }}
       >
         <Stack gap={16}>
-          <Field label="Organization" error={errors.organization}>
+          <Field label="组织" error={errors.organization}>
             <Combobox
-              label="Organization"
-              placeholder="Select organization..."
-              emptyText="No organizations found"
+              label="组织"
+              placeholder="选择组织..."
+              emptyText="未找到组织"
               options={options.map((entry) => ({ value: entry.id, label: entry.name }))}
               value={organization?.id ?? ""}
               invalid={Boolean(errors.organization)}
@@ -99,7 +99,7 @@ const AddEmailDomainForm = ({ onClose }: { onClose: () => void }) => {
               }}
             />
           </Field>
-          <Field label="Domain" error={errors.domain}>
+          <Field label="域名" error={errors.domain}>
             <Input
               mono
               autoComplete="off"
@@ -113,10 +113,10 @@ const AddEmailDomainForm = ({ onClose }: { onClose: () => void }) => {
       </form>
       <DialogFooter>
         <Button variant="ghost" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button variant="primary" type="submit" form="add-email-domain" loading={pending}>
-          Add domain
+          添加域名
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -145,7 +145,7 @@ export const EmailDomainsTab = () => {
   const columns: DataTableColumn<AdminEmailDomain>[] = [
     {
       id: "domain",
-      header: "Domain",
+      header: "域名",
       primary: true,
       mono: true,
       grow: true,
@@ -154,18 +154,18 @@ export const EmailDomainsTab = () => {
     },
     {
       id: "organization",
-      header: "Organization",
+      header: "组织",
       grow: true,
       render: (entry) => entry.orgName ?? entry.orgId
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 136,
       render: (entry) =>
         entry.status === "verified" ? (
           <StatusText tone="ok" icon="check-c">
-            Verified
+            已验证
           </StatusText>
         ) : (
           <StatusText tone="warn" icon="clock">
@@ -178,7 +178,7 @@ export const EmailDomainsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Email domain filters"
+        label="邮箱域名过滤器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -186,8 +186,8 @@ export const EmailDomainsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search email domains"
-            placeholder="Search by domain or organization name..."
+            aria-label="搜索邮箱域名"
+            placeholder="按域名或组织名称搜索..."
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -198,12 +198,12 @@ export const EmailDomainsTab = () => {
         }
         actions={
           <Button variant="accent" icon="plus" onClick={() => setAdding(true)}>
-            Add domain
+            添加域名
           </Button>
         }
       />
       <DataTable
-        label="Email domains"
+        label="邮箱域名"
         rows={emailDomains}
         columns={columns}
         loading={isPending}
@@ -215,7 +215,7 @@ export const EmailDomainsTab = () => {
           renderMenu: (entry) => (
             <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(entry)}>
               <Icon name="trash" />
-              Delete domain
+              删除域名
             </DropdownMenuItem>
           )
         }}
@@ -228,7 +228,7 @@ export const EmailDomainsTab = () => {
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="globe" title="No email domains found" />
+            <EmptyState size="sm" icon="globe" title="未找到邮箱域名" />
           )
         }
         pagination={pagination(paging, totalCount, "Email domain pages")}
@@ -239,8 +239,8 @@ export const EmailDomainsTab = () => {
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete domain ${deleting?.domain ?? ""}?`}
-        confirmText="delete"
+        title={`删除域名 ${deleting?.domain ?? ""}？`}
+        confirmText="删除"
         onConfirm={async () => {
           if (!deleting) return;
           await deleteEmailDomain.mutateAsync(deleting.id);

@@ -13,8 +13,8 @@ export const ChefPkiSyncDestinationSection = ({ pkiSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Chef Data Bag Name</DetailLabel>
-      <DetailValue>{dataBagName || "Not specified"}</DetailValue>
+      <DetailLabel>Chef Data Bag 名称</DetailLabel>
+      <DetailValue>{dataBagName || "未指定"}</DetailValue>
     </Detail>
   );
 };

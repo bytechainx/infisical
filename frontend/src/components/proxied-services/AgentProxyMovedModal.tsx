@@ -11,19 +11,19 @@ import { AgentVaultDocsUrls } from "@app/pages/agent-vault/agent-vault-docs-urls
 
 const CHANGES = [
   {
-    title: "Access Bundles Replace Proxied Services",
+    title: "访问包已替代代理服务",
     description:
-      "Describe the services an agent may reach in an access bundle, then grant it to the people who run agents."
+      "在访问包中描述 Agent 可访问的服务，然后将其授予运行 Agent 的人员。"
   },
   {
-    title: "Credentials Stay Out of Agents",
+    title: "凭据不进入 Agent",
     description:
-      "A proxy in your network attaches the real credential on the way out, only for the services you allowed."
+      "您网络中的代理会在请求发出时附加真实凭据，且仅针对您允许的服务。"
   },
   {
-    title: "Existing Proxied Services Keep Working",
+    title: "现有代理服务将继续正常运行",
     description:
-      "You can still edit and delete the proxied services in this project, but you cannot create new ones. Proxied Services will be removed in the future, and we recommend you migrate to Agent Vault for securing agentic access to your secrets"
+      "您仍可编辑和删除此项目中的代理服务，但无法创建新的代理服务。代理服务将在未来版本中移除，建议您迁移至 Agent Vault 以保护智能体对密钥的访问"
   }
 ];
 
@@ -47,8 +47,8 @@ export const AgentProxyMovedModal = ({ isOpen, onOpenChange }: Props) => {
           <VaultIcon className="size-8 text-product-av" />
         </div>
       }
-      title="Agent Proxy Is Moving to Agent Vault"
-      description="Set up agent access to external services in Agent Vault."
+      title="Agent Proxy 正在迁移至 Agent Vault"
+      description="在 Agent Vault 中设置 Agent 对外部服务的访问。"
       onOpenChange={onOpenChange}
       footer={
         <Button
@@ -75,14 +75,14 @@ export const AgentProxyMovedModal = ({ isOpen, onOpenChange }: Props) => {
             });
           }}
         >
-          Go to Agent Vault
+          前往 Agent Vault
           <ArrowRightIcon />
         </Button>
       }
     >
-      <section aria-label="What is changing" className="flex flex-col gap-4">
+      <section aria-label="变更内容" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-normal">What Is Changing</h3>
+          <h3 className="text-sm font-normal">变更内容</h3>
           <DocumentationLinkBadge href={AgentVaultDocsUrls.overview} />
         </div>
         <ul className="flex flex-col gap-4">

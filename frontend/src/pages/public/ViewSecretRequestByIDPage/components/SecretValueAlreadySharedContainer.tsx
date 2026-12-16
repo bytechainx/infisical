@@ -21,10 +21,10 @@ export const SecretValueAlreadySharedContainer = ({ brandingTheme }: Props) => {
     <Alert variant={brandingTheme ? "default" : "info"} style={panelStyle}>
       <KeyRoundIcon style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined} />
       <AlertTitle style={brandingTheme ? { color: brandingTheme.textColor } : undefined}>
-        Secret Already Shared
+        密钥已共享
       </AlertTitle>
       <AlertDescription style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined}>
-        A secret value has already been shared for this secret request.
+        已为此密钥请求共享了密钥值。
       </AlertDescription>
     </Alert>
   );

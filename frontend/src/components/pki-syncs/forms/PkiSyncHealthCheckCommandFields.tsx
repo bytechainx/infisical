@@ -55,9 +55,9 @@ export const PkiSyncHealthCheckCommandFields = ({
       });
       const passed = result.status === PkiSyncStatus.Succeeded;
       createNotification({
-        title: passed ? "Health check passed" : "Health check failed",
+        title: passed ? "健康检查通过" : "健康检查失败",
         text:
-          result.output || result.failureDetail || result.message || "The host reported no output.",
+          result.output || result.failureDetail || result.message || "主机未返回输出。",
         type: passed ? "success" : "error"
       });
     } catch (error) {
@@ -69,20 +69,20 @@ export const PkiSyncHealthCheckCommandFields = ({
     <HostCommandField
       name="syncOptions.healthCheckCommand"
       id="health-check-command"
-      label="Health check"
+      label="健康检查"
       descriptions={HEALTH_CHECK_COMMAND_VARIABLE_DESCRIPTIONS}
       placeholder={COMMAND_PLACEHOLDERS[effectiveDestination]}
       canEditCommand={canEditCommand}
       allowedVariables={getHostCommandVariables(effectiveDestination)}
       tooltipFooter={
         <>
-          Type <span className="font-mono">{"{{"}</span> in the command to pick one.
+          类型 <span className="font-mono">{"{{"}</span> 在命令中选择一个。
           {effectiveDestination !== PkiSync.WindowsCertificateStore &&
-            " The paths describe the files this run is about to write, so a check can look at where a certificate is going before it goes there."}{" "}
-          Each variable is inserted already quoted, so do not wrap one in quotes yourself.
+            "这些路径描述了此次运行即将写入的文件，以便检查机制在证书写入前预览其目标位置。"}{" "}
+          每个变量在插入时已自带引号，请勿自行再加引号。
         </>
       }
-      description="Checks the host before Infisical writes any certificate. If the command fails, or does not finish within 15 seconds, the sync stops and nothing is delivered. Infisical also runs this check once a day, so a broken host surfaces before a renewal reaches it."
+      description="在 Infisical 写入任何证书前检查主机。如果命令失败或未在 15 秒内完成，同步将停止且不会下发任何内容。Infisical 还会每天运行一次此检查，以便在续期前及时发现异常主机。"
       noPermissionDescription="You do not have permission to set a health check on this sync. Ask an administrator to change it."
       action={
         canEditCommand !== false && (
@@ -94,7 +94,7 @@ export const PkiSyncHealthCheckCommandFields = ({
               isPending={testHealthCheck.isPending}
               onClick={handleTest}
             >
-              Test check
+              测试检查
             </Button>
           </div>
         )

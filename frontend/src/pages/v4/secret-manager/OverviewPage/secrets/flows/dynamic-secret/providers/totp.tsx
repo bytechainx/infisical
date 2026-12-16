@@ -29,13 +29,13 @@ function TotpFields() {
         control={control}
         name="inputs.configType"
         render={({ field, fieldState: { error } }) => (
-          <Field wide label="Configuration Type" error={fieldError(error)}>
+          <Field wide label="配置类型" error={fieldError(error)}>
             <Select
               value={field.value}
               invalid={Boolean(error)}
               options={[
                 { value: TotpConfigType.URL, label: "URL" },
-                { value: TotpConfigType.MANUAL, label: "Manual" }
+                { value: TotpConfigType.MANUAL, label: "手动" }
               ]}
               onValueChange={(value) => {
                 if (!value || value === field.value) return;
@@ -70,12 +70,12 @@ function TotpFields() {
             control={control}
             name="inputs.secret"
             render={({ field, fieldState: { error } }) => (
-              <Field wide label="Secret Key" error={fieldError(error)}>
+              <Field wide label="密钥" error={fieldError(error)}>
                 <Input
                   {...field}
                   type="password"
                   autoComplete="new-password"
-                  placeholder="Enter Base32 secret key"
+                  placeholder="输入 Base32 密钥"
                   invalid={Boolean(error)}
                 />
               </Field>
@@ -90,7 +90,7 @@ function TotpFields() {
                 render={({ field, fieldState: { error } }) => (
                   <Field
                     wide
-                    label={key === "period" ? "Period" : "Digits"}
+                    label={key === "period" ? "周期" : "数字"}
                     error={fieldError(error)}
                   >
                     <Input
@@ -108,7 +108,7 @@ function TotpFields() {
               control={control}
               name="inputs.algorithm"
               render={({ field, fieldState: { error } }) => (
-                <Field wide label="Algorithm" error={fieldError(error)}>
+                <Field wide label="算法" error={fieldError(error)}>
                   <Select
                     value={field.value}
                     invalid={Boolean(error)}
@@ -127,7 +127,7 @@ function TotpFields() {
             />
           </div>
           <FieldDescription>
-            Keep the defaults unless your TOTP provider says otherwise.
+            除非您的 TOTP 提供商另有说明，否则请保留默认值。
           </FieldDescription>
         </>
       )}

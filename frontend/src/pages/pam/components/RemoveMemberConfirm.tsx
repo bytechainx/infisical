@@ -26,22 +26,21 @@ export const RemoveMemberConfirm = ({ isOpen, onOpenChange, memberName, onConfir
         <AlertDialogMedia>
           <AlertTriangle />
         </AlertDialogMedia>
-        <AlertDialogTitle>Remove access?</AlertDialogTitle>
+        <AlertDialogTitle>确定要移除访问权限吗？</AlertDialogTitle>
         <AlertDialogDescription>
           {memberName ? (
             <>
-              <span className="font-medium text-foreground">{memberName}</span> will lose this
-              access.
+              <span className="font-medium text-foreground">{memberName}</span> 将失去此访问权限。
             </>
           ) : (
-            "This member will lose this access."
+            "此成员将失去此访问权限。"
           )}
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction variant="danger" onClick={onConfirm}>
-          Remove
+          移除
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

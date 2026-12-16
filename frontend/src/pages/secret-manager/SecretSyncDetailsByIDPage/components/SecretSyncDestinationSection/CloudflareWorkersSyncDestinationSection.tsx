@@ -13,12 +13,12 @@ export const CloudflareWorkersSyncDestinationSection = ({ secretSync }: Props) =
   return (
     <>
       <Detail>
-        <DetailLabel>Script ID</DetailLabel>
+        <DetailLabel>脚本 ID</DetailLabel>
         <DetailValue>{scriptId}</DetailValue>
       </Detail>
       {previewName && (
         <Detail>
-          <DetailLabel>Preview</DetailLabel>
+          <DetailLabel>预览</DetailLabel>
           <DetailValue>{previewName}</DetailValue>
         </Detail>
       )}

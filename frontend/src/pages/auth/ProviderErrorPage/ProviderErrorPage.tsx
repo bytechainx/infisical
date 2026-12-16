@@ -11,21 +11,21 @@ export const LoginProviderErrorPage = () => {
     <ErrorPageFrame
       pageTitle="Login Failed"
       badgeIcon={<UserXIcon />}
-      badgeText="Login Failed"
-      heading="We couldn't sign you in."
-      description="Your sign-in provider didn't complete the login. Go back to the login page and try again."
+      badgeText="登录失败"
+      heading="无法为您登录。"
+      description="您的登录提供商未完成登录流程。请返回登录页面重试。"
       actions={
         <Button variant="project" asChild>
           <Link to="/login">
             <ArrowLeftIcon />
-            Back to Login
+            返回登录
           </Link>
         </Button>
       }
       statusRows={[
         {
           icon: <LogInIcon />,
-          label: "Sign-in provider",
+          label: "登录提供商",
           state: "Not completed",
           tone: "warning"
         }

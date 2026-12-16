@@ -155,20 +155,20 @@ export const ConnectedResourcesPreview = ({
   const hidden = Math.max((loading ? count : rows.length) - PREVIEW_LIMIT, 0);
   return (
     <List
-      label="Connected resources"
-      title="Connected resources"
+      label="已连接的资源"
+      title="已连接的资源"
       action={more}
       variant="bare"
       size="sm"
       loading={loading}
       loadingRows={Math.min(count, PREVIEW_LIMIT)}
-      footer={hidden > 0 ? <SmallText muted>{`and ${hidden} more`}</SmallText> : undefined}
+      footer={hidden > 0 ? <SmallText muted>{`以及另外 ${hidden} 项`}</SmallText> : undefined}
       empty={
         error ? (
           <Inline gap={8} align="baseline">
-            <SmallText muted>Couldn&apos;t load connected resources.</SmallText>
+            <SmallText muted>无法加载已连接的资源。</SmallText>
             <Button variant="link" onClick={onRetry}>
-              Try again
+              重试
             </Button>
           </Inline>
         ) : undefined
@@ -209,7 +209,7 @@ const GatewayResourcesPreview = ({
       error={error}
       onRetry={onRetry}
       more={
-        <Link link={go.link(orgHref(orgId, `/networking/gateways/${gatewayId}`))}>View all</Link>
+        <Link link={go.link(orgHref(orgId, `/networking/gateways/${gatewayId}`))}>查看全部</Link>
       }
     />
   );

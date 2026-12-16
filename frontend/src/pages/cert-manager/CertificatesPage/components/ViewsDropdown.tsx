@@ -63,7 +63,7 @@ export const ViewsDropdown = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Confirm delete"
+                aria-label="确认删除"
                 onClick={(e) => {
                   e.stopPropagation();
                   onDeleteView(viewId);
@@ -74,14 +74,14 @@ export const ViewsDropdown = ({
                 <CheckIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent side="top">Confirm delete</TooltipContent>
+            <TooltipContent side="top">确认删除</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Cancel delete"
+                aria-label="取消删除"
                 onClick={(e) => {
                   e.stopPropagation();
                   setPendingDeleteId(null);
@@ -91,7 +91,7 @@ export const ViewsDropdown = ({
                 <XIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent side="top">Cancel</TooltipContent>
+            <TooltipContent side="top">取消</TooltipContent>
           </Tooltip>
         </div>
       );
@@ -105,7 +105,7 @@ export const ViewsDropdown = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label={isShared ? "Make personal" : "Share with team"}
+                aria-label={isShared ? "设为个人" : "与团队共享"}
                 onClick={(e) => {
                   e.stopPropagation();
                   onToggleShare(viewId, !isShared);
@@ -116,7 +116,7 @@ export const ViewsDropdown = ({
               </IconButton>
             </TooltipTrigger>
             <TooltipContent side="top">
-              {isShared ? "Make personal" : "Share with team"}
+              {isShared ? "设为个人" : "与团队共享"}
             </TooltipContent>
           </Tooltip>
         )}
@@ -126,7 +126,7 @@ export const ViewsDropdown = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Delete view"
+                aria-label="删除视图"
                 onClick={(e) => {
                   e.stopPropagation();
                   setPendingDeleteId(viewId);
@@ -136,7 +136,7 @@ export const ViewsDropdown = ({
                 <Trash2Icon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent side="top">Delete view</TooltipContent>
+            <TooltipContent side="top">删除视图</TooltipContent>
           </Tooltip>
         )}
       </div>
@@ -148,7 +148,7 @@ export const ViewsDropdown = ({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label="Select certificate view"
+          aria-label="选择证书视图"
           className="flex h-9 w-[190px] items-center justify-between rounded-md border border-border px-3 text-sm text-foreground transition-all hover:border-foreground/50 hover:bg-foreground/20"
         >
           <span className="truncate">{label}</span>
@@ -156,7 +156,7 @@ export const ViewsDropdown = ({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent sideOffset={2} className="w-64" align="end">
-        <DropdownMenuLabel>System Views</DropdownMenuLabel>
+        <DropdownMenuLabel>系统视图</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={activeViewId || "system-default"}>
           {systemViews.map((view) => (
             <DropdownMenuRadioItem
@@ -172,7 +172,7 @@ export const ViewsDropdown = ({
         {sharedViews.length > 0 && (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel>Shared Views</DropdownMenuLabel>
+            <DropdownMenuLabel>共享视图</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={activeViewId || ""}>
               {sharedViews.map((view) => {
                 const isOwner = currentUserId && view.createdByUserId === currentUserId;
@@ -201,12 +201,12 @@ export const ViewsDropdown = ({
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuLabel>My Views</DropdownMenuLabel>
+        <DropdownMenuLabel>我的视图</DropdownMenuLabel>
         {customViews.length === 0 ? (
           <div className="px-2 py-2 text-center text-xs text-muted">
-            No custom views saved yet.
+            尚未保存自定义视图。
             <br />
-            Apply filters and click &quot;Save as View&quot;
+            应用筛选条件并点击“另存为视图”
           </div>
         ) : (
           <DropdownMenuRadioGroup value={activeViewId || ""}>

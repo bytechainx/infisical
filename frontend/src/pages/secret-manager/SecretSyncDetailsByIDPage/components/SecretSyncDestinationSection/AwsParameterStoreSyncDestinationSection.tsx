@@ -18,7 +18,7 @@ export const AwsParameterStoreSyncDestinationSection = ({ secretSync }: Props) =
   return (
     <>
       <Detail>
-        <DetailLabel>Region</DetailLabel>
+        <DetailLabel>区域</DetailLabel>
         <DetailValue>
           {awsRegion?.name}
           <Badge className="ml-1" variant="neutral">
@@ -27,15 +27,15 @@ export const AwsParameterStoreSyncDestinationSection = ({ secretSync }: Props) =
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{path}</DetailValue>
       </Detail>
       {includeAllSubFolders && (
         <Detail>
-          <DetailLabel>Preserve Folder Structure</DetailLabel>
+          <DetailLabel>保留文件夹结构</DetailLabel>
           <DetailValue>
             <Badge variant={preserveFolderStructure ? "success" : "neutral"}>
-              {preserveFolderStructure ? "Enabled" : "Disabled"}
+              {preserveFolderStructure ? "已启用" : "已禁用"}
             </Badge>
           </DetailValue>
         </Detail>

@@ -112,11 +112,11 @@ export const DiscoveryConfigFields = ({
 
   return (
     <>
-      <ToggleField control={control} name="scanLocalAccounts" label="Discover local accounts" />
+      <ToggleField control={control} name="scanLocalAccounts" label="发现本地账户" />
       <ToggleField
         control={control}
         name="discoverDependencies"
-        label="Discover account dependencies"
+        label="发现账户依赖项"
       />
 
       {(scanLocalAccounts || discoverDependencies) && (
@@ -126,7 +126,7 @@ export const DiscoveryConfigFields = ({
             name="winrmPort"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>WinRM Port</FieldLabel>
+                <FieldLabel>WinRM 端口</FieldLabel>
                 <FieldContent>
                   <Input type="number" {...field} isError={!!fieldState.error} />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -135,14 +135,14 @@ export const DiscoveryConfigFields = ({
             )}
           />
 
-          <ToggleField control={control} name="useWinrmHttps" label="Use HTTPS" />
+          <ToggleField control={control} name="useWinrmHttps" label="使用 HTTPS" />
 
           {useWinrmHttps && (
             <>
               <ToggleField
                 control={control}
                 name="winrmRejectUnauthorized"
-                label="Reject Unauthorized"
+                label="拒绝未授权"
               />
 
               <Controller
@@ -150,10 +150,10 @@ export const DiscoveryConfigFields = ({
                 name="winrmCaCert"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>CA Certificate</FieldLabel>
+                    <FieldLabel>CA 证书</FieldLabel>
                     <FieldContent>
-                      <TextArea {...field} rows={4} placeholder="Optional PEM certificate" />
-                      <FieldDescription>Only needed with a private CA.</FieldDescription>
+                      <TextArea {...field} rows={4} placeholder="可选 PEM 证书" />
+                      <FieldDescription>仅在使用私有 CA 时需要。</FieldDescription>
                     </FieldContent>
                   </Field>
                 )}
@@ -169,9 +169,9 @@ export const DiscoveryConfigFields = ({
 export const HOST_RANGE_SOURCES = {
   [PamDiscoveryType.Unix]: {
     accountType: PamAccountType.SSH,
-    placeholder: "Select SSH accounts",
+    placeholder: "选择 SSH 账户",
     description:
-      "A target is matched to an account by host, otherwise each account is tried until one connects.",
+      "目标会按主机匹配账户，否则将逐一尝试各账户直至连接成功。",
     warning:
       "Password accounts send their password to every host scanned in the range, including hosts you don't control. We recommend a key or certificate account for scanning.",
     configKey: "cidrRanges",
@@ -182,9 +182,9 @@ export const HOST_RANGE_SOURCES = {
   },
   [PamDiscoveryType.Postgres]: {
     accountType: PamAccountType.Postgres,
-    placeholder: "Select PostgreSQL accounts",
+    placeholder: "选择 PostgreSQL 账户",
     description:
-      "The username and password authenticate to each instance scanned. The account's database and TLS settings are reused for the connection.",
+      "用户名和密码用于对每个扫描的实例进行身份验证。连接时将复用该账户的数据库和 TLS 设置。",
     warning:
       "The account password is sent to every instance scanned, including any you don't control. Only list hosts you trust.",
     configKey: "hosts",
@@ -195,9 +195,9 @@ export const HOST_RANGE_SOURCES = {
   },
   [PamDiscoveryType.MsSQL]: {
     accountType: PamAccountType.MsSQL,
-    placeholder: "Select SQL Server accounts",
+    placeholder: "选择 SQL Server 账户",
     description:
-      "Accounts must use SQL Server authentication and hold VIEW ANY DEFINITION or ALTER ANY LOGIN to see every login. The account's database and TLS settings are reused for the connection.",
+      "账户必须使用 SQL Server 身份验证并拥有 VIEW ANY DEFINITION 或 ALTER ANY LOGIN 权限，才能查看所有登录名。该账户的数据库与 TLS 设置将复用于此连接。",
     warning:
       "The account password is sent to every instance scanned, including any you don't control. Only list hosts you trust.",
     configKey: "hosts",
@@ -215,8 +215,8 @@ export const isHostRangeDiscoveryType = (
 ): type is THostRangeDiscoveryType => Boolean(type && type in HOST_RANGE_SOURCES);
 
 export const hostRangeDiscoveryConfigFormShape = {
-  targets: z.string().min(1, "At least one target is required"),
-  credentialAccountIds: z.array(z.string()).min(1, "Select at least one account")
+  targets: z.string().min(1, "至少需要一个目标"),
+  credentialAccountIds: z.array(z.string()).min(1, "请至少选择一个账户")
 };
 
 export type THostRangeDiscoveryConfigFields = z.infer<
@@ -277,7 +277,7 @@ export const CredentialAccountsField = ({
       name="credentialAccountIds"
       render={({ field, fieldState }) => (
         <Field>
-          <FieldLabel htmlFor="discovery-credential-accounts">Credential Accounts</FieldLabel>
+          <FieldLabel htmlFor="discovery-credential-accounts">凭据账户</FieldLabel>
           <FieldContent>
             <Combobox
               id="discovery-credential-accounts"
@@ -323,7 +323,7 @@ export const HostRangeDiscoveryConfigFields = ({
       }}
       render={({ field, fieldState }) => (
         <Field>
-          <FieldLabel>Targets</FieldLabel>
+          <FieldLabel>目标</FieldLabel>
           <FieldContent>
             <TextArea {...field} rows={3} placeholder={targetsPlaceholder} />
             <FieldDescription>{targetsDescription}</FieldDescription>
@@ -350,7 +350,7 @@ export const CredentialAccountField = ({
       name="credentialAccountId"
       render={({ field, fieldState }) => (
         <Field>
-          <FieldLabel htmlFor="discovery-credential-account">Credential Account</FieldLabel>
+          <FieldLabel htmlFor="discovery-credential-account">凭据账户</FieldLabel>
           <FieldContent>
             <Combobox
               id="discovery-credential-account"
@@ -360,7 +360,7 @@ export const CredentialAccountField = ({
               options={credentialAccounts}
               getOptionValue={(a) => a.id}
               getOptionLabel={(a) => (a.folderName ? `${a.folderName} / ${a.name}` : a.name)}
-              placeholder="Select a Windows AD account"
+              placeholder="选择 Windows AD 账户"
             />
             <FieldError>{fieldState.error?.message}</FieldError>
           </FieldContent>
@@ -380,16 +380,16 @@ export const ScheduleField = ({
     name="schedule"
     render={({ field }) => (
       <Field>
-        <FieldLabel>Scan Schedule</FieldLabel>
+        <FieldLabel>扫描计划</FieldLabel>
         <FieldContent>
           <Select value={field.value} onValueChange={field.onChange}>
             <SelectTrigger className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">
-              <SelectItem value={PamDiscoverySchedule.Manual}>Manual</SelectItem>
-              <SelectItem value={PamDiscoverySchedule.Daily}>Daily</SelectItem>
-              <SelectItem value={PamDiscoverySchedule.Weekly}>Weekly</SelectItem>
+              <SelectItem value={PamDiscoverySchedule.Manual}>手动</SelectItem>
+              <SelectItem value={PamDiscoverySchedule.Daily}>每日</SelectItem>
+              <SelectItem value={PamDiscoverySchedule.Weekly}>每周</SelectItem>
             </SelectContent>
           </Select>
         </FieldContent>

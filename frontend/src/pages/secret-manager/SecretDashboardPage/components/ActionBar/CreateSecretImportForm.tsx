@@ -201,20 +201,20 @@ export const CreateSecretImportForm = ({
       if (enforcingPolicy) {
         createNotification({
           type: "success",
-          text: `Import created. The policy ${enforcingPolicy.name} requires approval for imported secrets, so its values arrive as a change request.`
+          text: `导入已创建。策略 ${enforcingPolicy.name} 要求对导入的密钥进行审批，因此其值将作为变更请求提交。`
         });
         return;
       }
       createNotification({
         type: "success",
-        text: `Successfully linked. ${isReplication ? "Please refresh the dashboard to view changes" : ""}`
+        text: `已成功关联。${isReplication ? "Please refresh the dashboard to view changes" : ""}`
       });
     } catch (err) {
       console.error(err);
       const axiosError = err as AxiosError;
       if (axiosError?.response?.status === 401) {
         createNotification({
-          text: "You do not have access to the selected environment/path",
+          text: "您没有所选环境/路径的访问权限",
           type: "error"
         });
       }
@@ -230,7 +230,7 @@ export const CreateSecretImportForm = ({
           const selectedItem = environments.find((e) => e.slug === field.value?.slug);
           return (
             <Field>
-              <FieldLabel htmlFor="secret-import-environment">Source Environment</FieldLabel>
+              <FieldLabel htmlFor="secret-import-environment">源环境</FieldLabel>
               <FieldContent>
                 <Combobox
                   id="secret-import-environment"
@@ -239,7 +239,7 @@ export const CreateSecretImportForm = ({
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.slug}
                   getOptionKeywords={(option) => [option.slug]}
-                  placeholder="Select environment..."
+                  placeholder="选择环境..."
                   value={selectedItem || null}
                   onValueChange={field.onChange}
                 />
@@ -254,7 +254,7 @@ export const CreateSecretImportForm = ({
         name="secretPath"
         render={({ field }) => (
           <Field>
-            <FieldLabel>Source Secret Path</FieldLabel>
+            <FieldLabel>源密钥路径</FieldLabel>
             <FieldContent>
               <SecretPathInput {...field} environment={selectedEnvironment?.slug} />
             </FieldContent>
@@ -278,8 +278,8 @@ export const CreateSecretImportForm = ({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="false">Ignore secret approval policies</SelectItem>
-                  <SelectItem value="true">Respect secret approval policies</SelectItem>
+                  <SelectItem value="false">忽略密钥审批策略</SelectItem>
+                  <SelectItem value="true">遵循密钥审批策略</SelectItem>
                 </SelectContent>
               </Select>
             );
@@ -305,8 +305,7 @@ export const CreateSecretImportForm = ({
                         <span className="block w-full">{replicationSelect}</span>
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The policy {enforcingPolicy.name} requires approval for imported secrets in
-                        this folder.
+                        该策略 {enforcingPolicy.name} 要求对此文件夹中的导入密钥进行审批。
                       </TooltipContent>
                     </Tooltip>
                   ) : (
@@ -321,7 +320,7 @@ export const CreateSecretImportForm = ({
       )}
       <DialogFooter>
         <Button type="button" variant="ghost" onClick={handleClose}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -329,7 +328,7 @@ export const CreateSecretImportForm = ({
           isPending={isSubmitting}
           isDisabled={isSubmitting || isLoadingPolicy}
         >
-          Create Import
+          创建导入
         </Button>
       </DialogFooter>
     </form>
@@ -354,7 +353,7 @@ export const CreateSecretImportForm = ({
     return (
       <div className="space-y-4">
         <Field>
-          <FieldLabel htmlFor="secret-import-source-project">Source Project</FieldLabel>
+          <FieldLabel htmlFor="secret-import-source-project">源项目</FieldLabel>
           <FieldContent>
             <Combobox
               id="secret-import-source-project"
@@ -362,7 +361,7 @@ export const CreateSecretImportForm = ({
               options={sourceProjectOptions}
               getOptionLabel={(o) => o.label}
               getOptionValue={(o) => o.value}
-              placeholder="Select project..."
+              placeholder="选择项目..."
               value={
                 selectedSourceProjectId
                   ? (sourceProjectOptions.find((o) => o.value === selectedSourceProjectId) ?? null)
@@ -378,7 +377,7 @@ export const CreateSecretImportForm = ({
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="secret-import-source-environment">Source Environment</FieldLabel>
+          <FieldLabel htmlFor="secret-import-source-environment">源环境</FieldLabel>
           <FieldContent>
             <Combobox
               id="secret-import-source-environment"
@@ -387,7 +386,7 @@ export const CreateSecretImportForm = ({
               getOptionLabel={(o) => o.label}
               getOptionValue={(o) => o.value}
               getOptionKeywords={(o) => [o.value]}
-              placeholder="Select environment..."
+              placeholder="选择环境..."
               isDisabled={!selectedSourceProjectId}
               value={
                 selectedEnvironmentSlug
@@ -403,7 +402,7 @@ export const CreateSecretImportForm = ({
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="secret-import-source-folder">Source Folder Path</FieldLabel>
+          <FieldLabel htmlFor="secret-import-source-folder">源文件夹路径</FieldLabel>
           <FieldContent>
             <Combobox
               id="secret-import-source-folder"
@@ -411,7 +410,7 @@ export const CreateSecretImportForm = ({
               options={folderOptions}
               getOptionLabel={(o) => o.label}
               getOptionValue={(o) => o.value}
-              placeholder="Select folder..."
+              placeholder="选择文件夹..."
               isDisabled={!selectedEnvironmentSlug}
               value={
                 selectedSecretPath
@@ -430,8 +429,7 @@ export const CreateSecretImportForm = ({
             </ItemMedia>
             <ItemContent>
               <ItemTitle>
-                <span className="text-warning">{selectedGrant.secretCount} secrets</span> will be
-                imported
+                <span className="text-warning">{selectedGrant.secretCount} 密钥</span> 将被导入
               </ItemTitle>
               <ItemDescription>
                 {selectedGrant.sourceProjectName} &middot; {selectedGrant.environmentName} &middot;{" "}
@@ -443,7 +441,7 @@ export const CreateSecretImportForm = ({
 
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={handleClose}>
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -464,20 +462,20 @@ export const CreateSecretImportForm = ({
                   }
                 });
                 handleClose();
-                createNotification({ type: "success", text: "Successfully linked secrets." });
+                createNotification({ type: "success", text: "密钥关联成功。" });
               } catch (err) {
                 console.error(err);
                 const axiosError = err as AxiosError;
                 if (axiosError?.response?.status === 401) {
                   createNotification({
-                    text: "You do not have access to the selected environment/path",
+                    text: "您没有所选环境/路径的访问权限",
                     type: "error"
                   });
                 }
               }
             }}
           >
-            Create Import
+            创建导入
           </Button>
         </DialogFooter>
       </div>
@@ -488,9 +486,9 @@ export const CreateSecretImportForm = ({
     <Dialog open={isOpen} onOpenChange={handleToggle}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add Secret Import</DialogTitle>
+          <DialogTitle>添加密钥导入</DialogTitle>
           <DialogDescription className="flex min-w-0 items-center gap-2">
-            <span className="shrink-0">Into</span>
+            <span className="shrink-0">至</span>
             <Badge variant="neutral" isTruncatable>
               <span className="truncate">
                 {environments.find((env) => env.slug === environment)?.name ?? environment}
@@ -513,8 +511,8 @@ export const CreateSecretImportForm = ({
           >
             <div className="mx-auto flex items-center gap-2">
               <TabsList className="w-fit">
-                <TabsTrigger value="this-project">This Project</TabsTrigger>
-                <TabsTrigger value="another-project">Another Project</TabsTrigger>
+                <TabsTrigger value="this-project">此项目</TabsTrigger>
+                <TabsTrigger value="another-project">其他项目</TabsTrigger>
               </TabsList>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -524,28 +522,23 @@ export const CreateSecretImportForm = ({
                 </TooltipTrigger>
                 <TooltipContent side="right" align="start" className="max-w-sm">
                   <p className="mb-2 text-label">
-                    You can import secrets into your project in one of two ways:
+                    您可以通过以下两种方式之一将密钥导入您的项目：
                   </p>
                   <ul className="ml-3.5 flex list-disc flex-col gap-y-4">
                     <li className="text-foreground-secondary">
-                      <strong className="font-medium text-foreground">This Project</strong> —
-                      Inherit secrets from another environment or folder within{" "}
+                      <strong className="font-medium text-foreground">此项目</strong> — 继承以下范围内其他环境或文件夹中的密钥：{" "}
                       <strong className="font-medium text-foreground">
-                        {currentProject?.name ?? "this project"}
+                        {currentProject?.name ?? "此项目"}
                       </strong>
                       .
                       <p className="mt-2">
-                        Recommended when you want to reuse secrets across environments or folders in
-                        the same project.
+                        建议在需要在同一项目的不同环境或文件夹间复用密钥时使用。
                       </p>
                     </li>
                     <li className="text-foreground-secondary">
-                      <strong className="font-medium text-foreground">Another Project</strong> —
-                      Import a folder or environment from a different project that has granted
-                      access to this one.
+                      <strong className="font-medium text-foreground">其他项目</strong> — 从已向当前项目授予访问权限的其他项目中导入文件夹或环境。
                       <p className="mt-2">
-                        Recommended when secrets are managed centrally and shared across multiple
-                        projects.
+                        建议在集中管理密钥并在多个项目间共享时使用。
                       </p>
                     </li>
                   </ul>

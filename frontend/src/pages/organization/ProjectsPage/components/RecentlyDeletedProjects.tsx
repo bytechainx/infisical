@@ -78,16 +78,16 @@ const PendingDeletionBadge = ({
         <div className="flex flex-col gap-1">
           <span className="text-sm font-semibold text-foreground">
             {remaining
-              ? `${remaining} until permanent deletion`
-              : "Will be permanently deleted soon"}
+              ? `距离永久删除还有 ${remaining}`
+              : "即将被永久删除"}
           </span>
           <span className="text-xs text-accent">
             {remaining
-              ? `Scheduled for ${format(deleteAfterDate, "MMM d, yyyy, h:mm a")}`
-              : "Awaiting the next cleanup sweep"}
+              ? `已计划于 ${format(deleteAfterDate, "MMM d, yyyy, h:mm a")}`
+              : "等待下次清理扫描"}
           </span>
           <span className="text-xs text-accent">
-            Soft-deleted by {getActorLabel(project.deletedBy)} ·{" "}
+            软删除操作人 {getActorLabel(project.deletedBy)} ·{" "}
             {format(new Date(project.softDeletedAt), "MMM d, yyyy")}
           </span>
         </div>
@@ -117,11 +117,11 @@ const DeletedProjectRow = ({
         {project.name}
       </TableCell>
       <TableCell isTruncatable className="text-xs text-muted">
-        Deleted {format(new Date(project.softDeletedAt), "MMM d, yyyy")}
+        已删除 {format(new Date(project.softDeletedAt), "MMM d, yyyy")}
       </TableCell>
       <TableCell className="w-0">
         <PendingDeletionBadge project={project}>
-          {remaining ? `Deletes in ${remaining}` : "Deleting Soon"}
+          {remaining ? `将于 ${remaining} 后删除` : "即将删除"}
         </PendingDeletionBadge>
       </TableCell>
       <TableCell className="w-0 text-right">{actions}</TableCell>
@@ -158,18 +158,18 @@ const DeletedProjectCard = ({
       <CardContent className="flex flex-col gap-3">
         <div className="flex">
           <PendingDeletionBadge project={project}>
-            {remaining ? `Pending Deletion · ${remaining} left` : "Pending Deletion"}
+            {remaining ? `待删除 · 剩余 ${remaining}` : "待删除"}
           </PendingDeletionBadge>
         </div>
         <div className="flex items-center justify-between gap-3 border-t border-dashed border-border pt-3 text-xs text-muted">
           <span>
-            Deleted{" "}
+            已删除{" "}
             <span className="font-medium text-accent">
               {format(new Date(project.softDeletedAt), "MMM d, yyyy")}
             </span>
           </span>
           <span className="truncate">
-            By <span className="font-medium text-accent">{getActorLabel(project.deletedBy)}</span>
+            由 <span className="font-medium text-accent">{getActorLabel(project.deletedBy)}</span>
           </span>
         </div>
       </CardContent>
@@ -232,7 +232,7 @@ export const RecentlyDeletedProjects = ({
     await restoreProject.mutateAsync({ projectId: restoreProjectData.id });
 
     createNotification({
-      text: "Successfully restored project",
+      text: "项目恢复成功",
       type: "success"
     });
 
@@ -245,7 +245,7 @@ export const RecentlyDeletedProjects = ({
     await permanentlyDeleteProject.mutateAsync({ projectId: permanentlyDeleteProjectData.id });
 
     createNotification({
-      text: "Successfully deleted project",
+      text: "成功删除项目",
       type: "success"
     });
 
@@ -262,7 +262,7 @@ export const RecentlyDeletedProjects = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild disabled={isMutationPending}>
         <IconButton
-          aria-label={`Options for ${name}`}
+          aria-label={`${name} 的选项`}
           variant="ghost-muted"
           size="xs"
           isDisabled={isMutationPending}
@@ -273,14 +273,14 @@ export const RecentlyDeletedProjects = ({
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => handlePopUpOpen("restoreProject", { id, name })}>
           <RotateCcwIcon />
-          Restore Project
+          恢复项目
         </DropdownMenuItem>
         <DropdownMenuItem
           variant="danger"
           onClick={() => handlePopUpOpen("permanentlyDeleteProject", { id, name })}
         >
           <Trash2Icon />
-          Delete Now
+          立即删除
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -295,17 +295,17 @@ export const RecentlyDeletedProjects = ({
           isExpanded && "rotate-90"
         )}
       />
-      <span className="font-medium text-label">Recently Deleted</span>
+      <span className="font-medium text-label">最近删除</span>
       {!isError && <Badge variant="neutral">{projects.length}</Badge>}
-      <span className="truncate text-muted">Restorable for 14 days after deletion</span>
+      <span className="truncate text-muted">删除后 14 天内可恢复</span>
     </>
   );
 
   const loadError = (
     <div className="flex items-center gap-3 text-xs text-muted">
-      Deleted projects could not be loaded.
+      无法加载已删除的项目。
       <Button variant="outline" size="xs" onClick={() => refetch()}>
-        Retry
+        重试
       </Button>
     </div>
   );
@@ -319,21 +319,20 @@ export const RecentlyDeletedProjects = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Restore {restoreProjectData?.name ?? "project"}?</AlertDialogTitle>
+            <AlertDialogTitle>恢复 {restoreProjectData?.name ?? "项目"}?</AlertDialogTitle>
             <AlertDialogDescription>
-              The project will become accessible again with its secrets, environments, and history
-              preserved.
+              该项目将恢复可访问状态，其密钥、环境和历史记录均会保留。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button
               variant="project"
               size="sm"
               onClick={() => onProjectRestoreSubmit().catch(() => undefined)}
               isPending={restoreProject.isPending}
             >
-              Restore Project
+              恢复项目
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -347,24 +346,23 @@ export const RecentlyDeletedProjects = ({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Permanently Delete {permanentlyDeleteProjectData?.name ?? "project"}?
+              永久删除 {permanentlyDeleteProjectData?.name ?? "项目"}?
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
               <Alert variant="danger" appearance="borderless">
                 <AlertDescription>
-                  Skip the rest of the grace period and permanently delete{" "}
-                  {permanentlyDeleteProjectData?.name} and all of its data. This action is not
-                  reversible.
+                  跳过剩余宽限期并永久删除{" "}
+                  {permanentlyDeleteProjectData?.name} 及其所有数据。此操作不可撤销。
                 </AlertDescription>
               </Alert>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
-            inputProps={{ placeholder: `Type ${CONFIRM_KEYWORD} here` }}
+            inputProps={{ placeholder: `在此输入 ${CONFIRM_KEYWORD}` }}
             onConfirm={() => onProjectPermanentlyDeleteSubmit().catch(() => undefined)}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -372,7 +370,7 @@ export const RecentlyDeletedProjects = ({
                 onProjectPermanentlyDeleteSubmit().catch(() => undefined);
               }}
             >
-              Delete Now
+              立即删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

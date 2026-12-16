@@ -62,13 +62,13 @@ export const DeleteHsmConnectorDialog = ({
     <AlertDialog open={Boolean(connector)} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent tone="danger" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete HSM connector</AlertDialogTitle>
+          <AlertDialogTitle>删除 HSM 连接器</AlertDialogTitle>
           <AlertDialogDescription>
-            {`Delete ${connector?.name ?? ""}? Certificates that still use this connector block the deletion. Keys on your HSM are not touched.`}
+            {`删除 ${connector?.name ?? ""}？仍在使用此连接器的证书将阻止删除。您 HSM 上的密钥不会被更改。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={pending}
@@ -87,7 +87,7 @@ export const DeleteHsmConnectorDialog = ({
               onDeleted?.();
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -152,26 +152,26 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
     if (result.ok) {
       toast({
         tone: "ok",
-        title: `HSM connector ${connector.name} verified`,
-        description: "The gateway reached the HSM and the slot is online."
+        title: `HSM 连接器 ${connector.name} 已验证`,
+        description: "网关已连接至 HSM，且插槽处于在线状态。"
       });
       return;
     }
     const firstFailed = result.members.find((member) => !member.ok);
     toast({
       tone: "bad",
-      title: `Couldn't verify ${connector.name}`,
+      title: `无法验证 ${connector.name}`,
       description:
         firstFailed && !firstFailed.ok
           ? `${firstFailed.errorCode}: ${firstFailed.errorMessage}`
-          : "The verify against the HSM failed."
+          : "针对 HSM 的验证失败。"
     });
   };
 
   const columns: DataTableColumn<THsmConnector>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -181,17 +181,17 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
         </RowLink>
       )
     },
-    { id: "reached-from", header: "Reached from", width: 220, render: reachedFrom },
+    { id: "reached-from", header: "可达自", width: 220, render: reachedFrom },
     {
       id: "slot",
-      header: "Slot",
+      header: "插槽",
       mono: true,
       width: 200,
       render: (connector) => connector.slotLabel
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       sortable: true,
       width: 140,
       render: (connector) => formatDate(connector.createdAt)
@@ -206,7 +206,7 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
   const rowActions: DataTableRowActions<THsmConnector> = {
     inline: [
       {
-        label: "Edit details",
+        label: "编辑详情",
         icon: "pencil",
         disabledReason: () => blocked(ProjectPermissionHsmConnectorActions.Edit),
         onSelect: setEditing
@@ -220,14 +220,14 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
           }}
         >
           <Icon name="copy" />
-          Copy connector ID
+          复制连接器 ID
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={testBlocked(connector)}
           onSelect={() => verify(connector)}
         >
           <Icon name="check-c" />
-          {testingId === connector.id ? "Verifying..." : "Verify"}
+          {testingId === connector.id ? "Verifying..." : "验证"}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -236,7 +236,7 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
           onSelect={() => setDeleting(connector)}
         >
           <Icon name="trash" />
-          Delete connector
+          删除连接器
         </DropdownMenuItem>
       </>
     )
@@ -247,24 +247,24 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
       <Card
         variant="framed"
         flush
-        title="HSM connectors"
+        title="HSM 连接器"
         badges={docs}
         action={
           <Inline gap={8} align="center">
-            <ListToolbar search={search} onSearch={setSearch} placeholder="Search HSM connectors" />
+            <ListToolbar search={search} onSearch={setSearch} placeholder="搜索 HSM 连接器" />
             <Button
               variant="outline"
               icon="plus"
               disabledReason={blocked(ProjectPermissionHsmConnectorActions.Create)}
               onClick={() => setAdding(true)}
             >
-              Add HSM connector
+              添加 HSM 连接器
             </Button>
           </Inline>
         }
       >
         <DataTable
-          label="HSM connectors"
+          label="HSM 连接器"
           rows={visible}
           columns={columns}
           rowActions={rowActions}
@@ -281,8 +281,8 @@ const ConnectorsCard = ({ orgId, plan }: { orgId: string; plan: HsmPlan }) => {
               <EmptyState
                 size="sm"
                 icon="key"
-                title="No HSM connectors yet"
-                description="Add one to register a slot on your hardware security module."
+                title="暂无 HSM 连接器"
+                description="添加一个以在您的硬件安全模块上注册插槽。"
               />
             )
           }
@@ -305,19 +305,19 @@ export const HsmConnectorsTab = () => {
   const { data: plan, isPending } = useV4Adapter("certManagerSettings").useHsmPlan(orgId);
   if (isPending || !plan)
     return (
-      <Card variant="framed" title="HSM connectors" badges={docs}>
+      <Card variant="framed" title="HSM 连接器" badges={docs}>
         <Skeleton height={120} />
       </Card>
     );
   if (!plan.hsm)
     return (
-      <Card variant="framed" title="HSM connectors" badges={docs}>
+      <Card variant="framed" title="HSM 连接器" badges={docs}>
         <EmptyState
           size="sm"
           icon="lock"
-          title="HSM connectors are on the Enterprise plan"
-          description="Upgrade to use keys from your hardware security module for every cryptographic operation."
-          actions={<Button onClick={() => go(orgHref(orgId, "/billing"))}>Upgrade plan</Button>}
+          title="HSM 连接器仅限 Enterprise 套餐使用"
+          description="升级以在每次加密操作中使用硬件安全模块中的密钥。"
+          actions={<Button onClick={() => go(orgHref(orgId, "/billing"))}>升级套餐</Button>}
         />
       </Card>
     );

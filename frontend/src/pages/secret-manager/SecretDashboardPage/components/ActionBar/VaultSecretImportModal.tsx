@@ -181,34 +181,34 @@ const Content = ({
     if (isOverPathLimit) {
       createNotification({
         type: "error",
-        text: `Select at most ${MAX_IMPORT_PATHS} Vault paths per import`
+        text: `每次导入最多选择 ${MAX_IMPORT_PATHS} 个 Vault 路径`
       });
       return;
     }
     if (!selectedPaths.length) {
       createNotification({
         type: "error",
-        text: "Please select at least one Vault secret path to import"
+        text: "请至少选择一个要导入的 Vault 密钥路径"
       });
       return;
     }
     if (!connectionId) {
-      createNotification({ type: "error", text: "Please select an app connection" });
+      createNotification({ type: "error", text: "请选择应用连接" });
       return;
     }
     if (!namespace) {
-      createNotification({ type: "error", text: "Please select a namespace" });
+      createNotification({ type: "error", text: "请选择一个命名空间" });
       return;
     }
     if (!kvMounts.length) {
       createNotification({
         type: "error",
-        text: "No Vault mounts found. Please ensure you have KV secret engines configured."
+        text: "未找到 Vault 挂载点。请确保已配置 KV 密钥引擎。"
       });
       return;
     }
     if (!mountPath) {
-      createNotification({ type: "error", text: "Please select a secrets engine" });
+      createNotification({ type: "error", text: "请选择一个密钥引擎" });
       return;
     }
 
@@ -246,10 +246,10 @@ const Content = ({
         <Field>
           <VaultFieldLabel
             htmlFor="vault-secret-import-mount"
-            tooltip="Select the KV secrets engine to narrow down secret paths."
+            tooltip="选择 KV 密钥引擎以缩小密钥路径范围。"
             tooltipLabel="Secrets Engine"
           >
-            Secrets Engine
+            密钥引擎
           </VaultFieldLabel>
           <Combobox
             id="vault-secret-import-mount"
@@ -264,25 +264,25 @@ const Content = ({
             isDisabled={!namespace || mountsQuery.isLoading || !kvMounts.length}
             isLoading={mountsQuery.isLoading}
             isError={mountsQuery.isError}
-            placeholder={namespace ? "Select secrets engine..." : "Select a namespace first..."}
-            searchPlaceholder="Search secrets engines..."
+            placeholder={namespace ? "选择密钥引擎..." : "请先选择命名空间..."}
+            searchPlaceholder="搜索密钥引擎..."
             searchAriaLabel="Search Secrets Engine"
             clearAriaLabel="Clear Secrets Engine"
-            emptyMessage="No KV secrets engines found."
+            emptyMessage="未找到 KV 密钥引擎。"
             modal
           />
           <FieldDescription>
-            Choose a KV secrets engine to filter available secret paths
+            选择 KV 密钥引擎以筛选可用的密钥路径
           </FieldDescription>
         </Field>
 
         <Field>
           <VaultFieldLabel
             htmlFor="vault-secret-import-paths"
-            tooltip="Choose one or more secret paths from the selected mount to import into Infisical."
+            tooltip="从所选挂载点中选择一个或多个密钥路径导入到 Infisical。"
             tooltipLabel="Vault Secret Path"
           >
-            Vault Secret Path
+            Vault 密钥路径
           </VaultFieldLabel>
           <Combobox
             id="vault-secret-import-paths"
@@ -300,17 +300,16 @@ const Content = ({
             isLoading={vaultSecretPathsQuery.isLoading}
             isError={vaultSecretPathsQuery.isError}
             placeholder={
-              mountPath ? "Select Vault path(s) to import..." : "Select a mount path first..."
+              mountPath ? "选择要导入的 Vault 路径..." : "请先选择挂载路径..."
             }
-            searchPlaceholder="Search Vault secret paths..."
+            searchPlaceholder="搜索 Vault 密钥路径..."
             searchAriaLabel="Search Vault secret paths"
             clearAriaLabel="Clear Vault secret paths"
-            emptyMessage="No Vault secret paths found."
+            emptyMessage="未找到 Vault 密钥路径。"
             modal
           />
           <FieldDescription>
-            Choose up to {MAX_IMPORT_PATHS} secret paths from the selected mount to import into
-            Infisical
+            最多选择 {MAX_IMPORT_PATHS} 来自所选挂载点的密钥路径，以导入到 Infisical
           </FieldDescription>
         </Field>
 
@@ -326,10 +325,10 @@ const Content = ({
           />
           <FieldContent>
             <FieldLabel htmlFor="vault-secret-import-keep-structure" className="cursor-pointer">
-              Preserve folder structure
+              保留文件夹结构
             </FieldLabel>
             <FieldDescription>
-              Create folders inside Infisical, matching the selected Vault secret&apos;s path.
+              在 Infisical 中创建与所选 Vault 密钥路径相匹配的文件夹。
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -338,13 +337,12 @@ const Content = ({
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertTitle>
-              {selectedPaths.length} secret paths selected, {MAX_IMPORT_PATHS} is the maximum
+              {selectedPaths.length} 个已选密钥路径， {MAX_IMPORT_PATHS} 为最大值
             </AlertTitle>
             <AlertDescription>
-              An import handles at most {MAX_IMPORT_PATHS} Vault paths at a time. Deselect{" "}
-              {selectedPaths.length - MAX_IMPORT_PATHS} path
-              {selectedPaths.length - MAX_IMPORT_PATHS > 1 ? "s" : ""} and import the rest in
-              another run.
+              单次导入最多可处理 {MAX_IMPORT_PATHS} 个 Vault 路径。取消选择{" "}
+              {selectedPaths.length - MAX_IMPORT_PATHS} 路径
+              {selectedPaths.length - MAX_IMPORT_PATHS > 1 ? "s" : ""} 并在另一次运行中导入其余部分。
             </AlertDescription>
           </Alert>
         )}
@@ -353,14 +351,12 @@ const Content = ({
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertTitle>
-              {invalidPaths.length} secret path
-              {invalidPaths.length > 1 ? "s cannot become folders" : " cannot become a folder"}
+              {invalidPaths.length} 密钥路径
+              {invalidPaths.length > 1 ? "无法转为文件夹" : "不能成为文件夹"}
             </AlertTitle>
             <AlertDescription>
               <p>
-                Infisical folder names allow only letters, numbers, dashes and underscores. Rename
-                the following {invalidPaths.length > 1 ? "paths" : "path"} in Vault, or import
-                without preserving the folder structure.
+                Infisical 文件夹名称仅允许使用字母、数字、连字符和下划线。请重命名以下内容 {invalidPaths.length > 1 ? "路径" : "路径"} 在 Vault 中，或在导入时不保留文件夹结构。
               </p>
               <div className="mt-2 flex flex-wrap items-start gap-1">
                 {invalidPaths.map((path) => (
@@ -384,17 +380,14 @@ const Content = ({
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertTitle>
-              {skippedWildcardPaths.length} secret path
-              {skippedWildcardPaths.length > 1 ? "s are" : " is"} unavailable
+              {skippedWildcardPaths.length} 密钥路径
+              {skippedWildcardPaths.length > 1 ? "为" : "是"} 不可用
             </AlertTitle>
             <AlertDescription>
               <p>
-                {skippedWildcardPaths.length} secret path
-                {skippedWildcardPaths.length > 1 ? "s are" : " is"} not available for selection.
-                Vault imports don&apos;t support wildcard (
-                <code className="text-warning/80">+</code>) paths. In Vault, update the policy on
-                the App role or token behind this App Connection to grant access to absolute paths
-                instead.
+                {skippedWildcardPaths.length} 密钥路径
+                {skippedWildcardPaths.length > 1 ? "为" : "是"} 不可选择。Vault 导入不支持通配符（
+                <code className="text-warning/80">+</code>）路径。请在 Vault 中更新此应用连接所关联的 AppRole 或令牌的策略，改为授予绝对路径的访问权限。
               </p>
               <div ref={badgeContainerRef} className="mt-2 flex flex-wrap items-start gap-1">
                 {visibleSkippedPaths.map((path) => (
@@ -407,11 +400,11 @@ const Content = ({
                     <TooltipTrigger asChild>
                       <button
                         type="button"
-                        aria-label={`Show ${hiddenCount} more unavailable secret paths`}
+                        aria-label={`再显示 ${hiddenCount} 个不可用的密钥路径`}
                         className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Badge variant="warning" className="cursor-default font-mono">
-                          +{hiddenCount} more
+                          +{hiddenCount} 更多
                         </Badge>
                       </button>
                     </TooltipTrigger>
@@ -439,7 +432,7 @@ const Content = ({
 
       <SheetFooter className="justify-end border-t">
         <SheetClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </SheetClose>
         <Button
           variant="project"
@@ -453,7 +446,7 @@ const Content = ({
             vaultSecretPathsQuery.isLoading
           }
         >
-          Import Secrets
+          导入密钥
         </Button>
       </SheetFooter>
     </>
@@ -500,11 +493,10 @@ export const VaultSecretImportModal = ({
                 <div className="flex size-5 items-center justify-center rounded-full bg-foreground/75">
                   <img src="/images/integrations/Vault.png" alt="" className="mt-0.5 size-4" />
                 </div>
-                Import from HashiCorp Vault
+                从 HashiCorp Vault 导入
               </SheetTitle>
               <SheetDescription>
-                Select a Vault namespace and one or more secret paths to import secrets into the
-                current environment and folder.
+                选择一个 Vault 命名空间以及一个或多个密钥路径，以将密钥导入当前环境和文件夹。
               </SheetDescription>
             </SheetHeader>
             <Content
@@ -524,8 +516,8 @@ export const VaultSecretImportModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Vault Import?"
-        description="Your selected Vault namespace and secret paths will be lost."
+        title="放弃 Vault 导入？"
+        description="您所选的 Vault 命名空间和密钥路径将丢失。"
       />
     </>
   );

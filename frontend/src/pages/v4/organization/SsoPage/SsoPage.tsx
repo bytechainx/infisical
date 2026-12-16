@@ -15,7 +15,7 @@ import { SsoTab } from "./sso/SsoTab";
 
 const tabs = [
   { value: "sso", label: "SSO" },
-  { value: "provisioning", label: "Provisioning" }
+  { value: "provisioning", label: "置备" }
 ];
 
 const SsoPageContent = () => {
@@ -33,8 +33,8 @@ const SsoPageContent = () => {
       <Stack gap={24}>
         <PageHeader
           scope={scope}
-          title="SSO & provisioning"
-          description="Configure how members sign in and how their accounts are provisioned."
+          title="SSO 与预配"
+          description="配置成员的登录方式及其账户的预置方式。"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/integrations/user-authentication"
@@ -43,7 +43,7 @@ const SsoPageContent = () => {
           }
           tabs={
             <Tabs
-              label="SSO and provisioning sections"
+              label="SSO 与预配部分"
               value={activeTab}
               onValueChange={(next) =>
                 navigate({
@@ -64,7 +64,7 @@ const SsoPageContent = () => {
 
 export const SsoPage = () => (
   <>
-    <PageTitle title="SSO & provisioning" />
+    <PageTitle title="SSO 与预配" />
     <SsoPageContent />
   </>
 );

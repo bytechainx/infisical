@@ -7,8 +7,8 @@ export const SnowflakeSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Snowflake),
     destinationConfig: z.object({
-      database: z.string().trim().min(1, "Database required"),
-      schema: z.string().trim().min(1, "Schema required")
+      database: z.string().trim().min(1, "数据库为必填项"),
+      schema: z.string().trim().min(1, "Schema 为必填项")
     })
   })
 );

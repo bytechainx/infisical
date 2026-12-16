@@ -103,8 +103,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Basics",
     shortDescription: "Name and description",
-    title: "Basics",
-    subtitle: "Name this signer and note what it's for.",
+    title: "基础",
+    subtitle: "为此签名者命名，并备注其用途。",
     rightLabel: "BASICS",
     rightDescription:
       "A clear name and description help your team identify what this signer is used for.",
@@ -113,8 +113,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Certificate",
     shortDescription: "CA and identity",
-    title: "Certificate",
-    subtitle: "Select the issuing CA and the certificate's name and validity.",
+    title: "证书",
+    subtitle: "选择签发 CA 以及证书的名称和有效期。",
     rightLabel: "CERTIFICATE",
     rightDescription:
       "Select the CA that issues the certificate and the name shown on it. You can change the name or validity later; doing so reissues the certificate.",
@@ -123,8 +123,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Signing Key",
     shortDescription: "Key storage and algorithm",
-    title: "Signing Key",
-    subtitle: "Select the key source and algorithm.",
+    title: "签名密钥",
+    subtitle: "选择密钥来源与算法。",
     rightLabel: "SIGNING KEY",
     rightDescription:
       "Choose the key source and algorithm. Some CAs require an HSM-backed key and lock this selection.",
@@ -133,8 +133,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Members",
     shortDescription: "Who can sign",
-    title: "Members",
-    subtitle: "Add users, machine identities, or groups that can work with this signer.",
+    title: "成员",
+    subtitle: "添加可使用此签名者的用户、机器身份或用户组。",
     rightLabel: "MEMBERS",
     rightDescription:
       "Choose who gets access. Each member has a role: Administrators manage the signer, Operators sign artifacts, Auditors read activity but cannot sign.",
@@ -143,8 +143,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Approval Policy",
     shortDescription: "How approval works",
-    title: "Approval Policy",
-    subtitle: "Decide if signing needs approval, who approves it, and what each approval allows.",
+    title: "审批策略",
+    subtitle: "决定签名是否需要审批、由谁审批以及每次审批允许的操作。",
     rightLabel: "APPROVAL POLICY",
     rightDescription:
       "When approval is on, members ask before signing. Steps run in order with approvers per step. Limits cap how many signatures and how long each approval is valid.",
@@ -155,12 +155,12 @@ export const STEPS: WizardStep[] = [
 export const NO_WINDOW_LIMIT = "__no_limit__";
 
 export const WINDOW_DURATION_OPTIONS = [
-  { label: "No limit", value: NO_WINDOW_LIMIT },
-  { label: "1 hour", value: "1h" },
-  { label: "8 hours", value: "8h" },
-  { label: "24 hours", value: "24h" },
-  { label: "7 days", value: "7d" },
-  { label: "30 days", value: "30d" }
+  { label: "无限制", value: NO_WINDOW_LIMIT },
+  { label: "1 小时", value: "1h" },
+  { label: "8 小时", value: "8h" },
+  { label: "24 小时", value: "24h" },
+  { label: "7 天", value: "7d" },
+  { label: "30 天", value: "30d" }
 ];
 
 let stepCounter = 0;

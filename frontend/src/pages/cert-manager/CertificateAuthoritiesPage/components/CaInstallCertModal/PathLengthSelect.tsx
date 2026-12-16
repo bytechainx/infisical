@@ -60,7 +60,7 @@ export const PathLengthSelect = ({
 export const PathLengthDescription = ({ isLocked }: { isLocked: boolean }) => (
   <FieldDescription>
     {isLocked
-      ? "Matches this CA's current certificate and can't be changed."
-      : "How many intermediate CAs may follow this CA in the chain. -1 means no limit."}
+      ? "与此 CA 当前的证书匹配，且无法更改。"
+      : "证书链中此 CA 之后可跟随的中间 CA 数量。-1 表示不限制。"}
   </FieldDescription>
 );

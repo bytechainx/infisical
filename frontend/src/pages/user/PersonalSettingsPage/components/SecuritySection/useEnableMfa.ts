@@ -41,7 +41,7 @@ export const useEnableMfa = () => {
             queryClient.invalidateQueries({ queryKey: userKeys.mfaRecoveryCodes });
             onEnabled(recoveryCodes);
           },
-          errorText: "Failed to enable two-factor authentication"
+          errorText: "启用双因素认证失败"
         }
       ),
     [runWithMfa, queryClient]

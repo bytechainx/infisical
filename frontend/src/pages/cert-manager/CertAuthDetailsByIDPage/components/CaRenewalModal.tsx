@@ -32,7 +32,7 @@ import {
 } from "@app/hooks/api/ca";
 import { UsePopUpState } from "@app/hooks/usePopUp";
 
-const caRenewalTypes = [{ label: "Renew with same key pair", value: CaRenewalType.EXISTING }];
+const caRenewalTypes = [{ label: "使用相同密钥对续订", value: CaRenewalType.EXISTING }];
 
 const isValidDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -42,7 +42,7 @@ const isValidDate = (dateString: string) => {
 const schema = z
   .object({
     type: z.enum([CaRenewalType.EXISTING]),
-    notAfter: z.string().trim().refine(isValidDate, { message: "Invalid date format" })
+    notAfter: z.string().trim().refine(isValidDate, { message: "日期格式无效" })
   })
   .required();
 
@@ -98,7 +98,7 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
       handlePopUpToggle("renewCa", false);
 
       createNotification({
-        text: "Successfully renewed CA",
+        text: "CA 续期成功",
         type: "success"
       });
 
@@ -107,7 +107,7 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
       createNotification({
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          "Failed to renew CA",
+          "续期 CA 失败",
         type: "error"
       });
     }
@@ -124,14 +124,14 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
       handlePopUpToggle("renewCa", false);
 
       createNotification({
-        text: "Certificate renewal has been queued",
+        text: "证书续期已加入队列",
         type: "success"
       });
     } catch (err) {
       createNotification({
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          "Failed to renew CA certificate via Venafi",
+          "通过 Venafi 续期 CA 证书失败",
         type: "error"
       });
     }
@@ -148,14 +148,14 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
       handlePopUpToggle("renewCa", false);
 
       createNotification({
-        text: "Certificate renewal has been queued",
+        text: "证书续期已加入队列",
         type: "success"
       });
     } catch (err) {
       createNotification({
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          "Failed to renew CA certificate via ADCS",
+          "通过 ADCS 续期 CA 证书失败",
         type: "error"
       });
     }
@@ -171,26 +171,26 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
     >
       <DialogContent isPending={isSubmitting || isVenafiRenewing || isAdcsRenewing}>
         <DialogHeader>
-          <DialogTitle>Renew CA</DialogTitle>
+          <DialogTitle>续期 CA</DialogTitle>
           {(isVenafi || isAdcs) && (
             <DialogDescription>
               {isVenafi
-                ? "This CA is configured to use Venafi TLS Protect Cloud for signing. Clicking renew will submit a new CSR to Venafi and install the renewed certificate."
-                : "This CA is configured to use Azure ADCS for signing. Clicking renew will submit a new CSR to ADCS and install the renewed certificate."}
+                ? "此 CA 已配置为使用 Venafi TLS Protect Cloud 进行签名。点击续期将向 Venafi 提交新的 CSR 并安装续期后的证书。"
+                : "此 CA 已配置为使用 Azure ADCS 进行签名。点击续期将向 ADCS 提交新的 CSR 并安装续期后的证书。"}
             </DialogDescription>
           )}
         </DialogHeader>
         {isVenafi || isAdcs ? (
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost">取消</Button>
             </DialogClose>
             <Button
               variant="project"
               onClick={isVenafi ? onVenafiRenew : onAdcsRenew}
               isPending={isVenafi ? isVenafiRenewing : isAdcsRenewing}
             >
-              {isVenafi ? "Renew via Venafi" : "Renew via ADCS"}
+              {isVenafi ? "通过 Venafi 续订" : "通过 ADCS 续订"}
             </Button>
           </DialogFooter>
         ) : (
@@ -201,7 +201,7 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
               defaultValue={CaRenewalType.EXISTING}
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="ca-renewal-type">CA Renewal Method</FieldLabel>
+                  <FieldLabel htmlFor="ca-renewal-type">CA 续期方式</FieldLabel>
                   <Select value={value} onValueChange={onChange}>
                     <SelectTrigger id="ca-renewal-type" className="w-full">
                       <SelectValue />
@@ -225,7 +225,7 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="ca-renewal-not-after">
-                    Valid Until <span className="text-danger">*</span>
+                    有效期至 <span className="text-danger">*</span>
                   </FieldLabel>
                   <Input
                     {...field}
@@ -239,10 +239,10 @@ export const CaRenewalModal = ({ popUp, handlePopUpToggle }: Props) => {
             />
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="ghost">Cancel</Button>
+                <Button variant="ghost">取消</Button>
               </DialogClose>
               <Button type="submit" variant="project" isPending={isSubmitting}>
-                Renew
+                续期
               </Button>
             </DialogFooter>
           </form>

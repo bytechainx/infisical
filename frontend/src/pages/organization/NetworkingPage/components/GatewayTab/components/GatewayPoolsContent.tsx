@@ -79,7 +79,7 @@ export const GatewayPoolsContent = ({ search }: Props) => {
 
     try {
       await deletePool.mutateAsync(pool.id);
-      createNotification({ type: "success", text: `Pool "${pool.name}" deleted` });
+      createNotification({ type: "success", text: `已删除池“${pool.name}”` });
       handlePopUpToggle("deletePool", false);
       if (selectedPoolId === pool.id) setSelectedPoolId(null);
     } catch (err: unknown) {
@@ -97,7 +97,7 @@ export const GatewayPoolsContent = ({ search }: Props) => {
               {pools?.length ? <SearchIcon /> : <DoorClosedIcon />}
             </EmptyMedia>
             <EmptyTitle>
-              {pools?.length ? "No gateway pools match your search" : "No gateway pools configured"}
+              {pools?.length ? "没有匹配搜索条件的网关池" : "未配置网关池"}
             </EmptyTitle>
           </EmptyHeader>
         </Empty>
@@ -106,13 +106,13 @@ export const GatewayPoolsContent = ({ search }: Props) => {
           <TableHeader>
             <TableRow>
               <TableHead>
-                <TableHeadLabel>Name</TableHeadLabel>
+                <TableHeadLabel>名称</TableHeadLabel>
               </TableHead>
               <TableHead>
-                <TableHeadLabel>Connected</TableHeadLabel>
+                <TableHeadLabel>已连接</TableHeadLabel>
               </TableHead>
               <TableHead>
-                <TableHeadLabel>Health</TableHeadLabel>
+                <TableHeadLabel>健康</TableHeadLabel>
               </TableHead>
               <TableHead variant="action" />
             </TableRow>
@@ -143,7 +143,7 @@ export const GatewayPoolsContent = ({ search }: Props) => {
                       }}
                       className="cursor-pointer text-foreground underline decoration-muted underline-offset-2 hover:decoration-foreground"
                     >
-                      {pool.connectedResourcesCount} resource
+                      {pool.connectedResourcesCount} 资源
                       {pool.connectedResourcesCount !== 1 ? "s" : ""}
                     </button>
                   ) : (
@@ -161,14 +161,14 @@ export const GatewayPoolsContent = ({ search }: Props) => {
                   >
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <IconButton aria-label="Gateway pool options" variant="ghost" size="sm">
+                        <IconButton aria-label="网关池选项" variant="ghost" size="sm">
                           <MoreHorizontalIcon />
                         </IconButton>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem onClick={() => setSelectedPoolId(pool.id)}>
                           <Settings2Icon />
-                          Manage Gateways
+                          管理网关
                         </DropdownMenuItem>
                         {pool.connectedResourcesCount > 0 && (
                           <DropdownMenuItem
@@ -180,19 +180,19 @@ export const GatewayPoolsContent = ({ search }: Props) => {
                             }
                           >
                             <ExternalLinkIcon />
-                            View Resources
+                            查看资源
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuItem onClick={() => handlePopUpOpen("editPool", pool)}>
                           <PencilIcon />
-                          Edit
+                          编辑
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => handlePopUpOpen("deletePool", pool)}
                           variant="danger"
                         >
                           <TrashIcon />
-                          Delete
+                          删除
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -234,19 +234,19 @@ export const GatewayPoolsContent = ({ search }: Props) => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Gateway Pool?</AlertDialogTitle>
+            <AlertDialogTitle>确定要删除网关池吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently removes the gateway pool from your organization.
+              此操作将从您的组织中永久移除该网关池。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
             inputProps={{ placeholder: (popUp.deletePool.data as TGatewayPool)?.name }}
           />
           <Alert variant="danger" appearance="borderless">
-            <AlertDescription>Deleting this gateway pool cannot be undone.</AlertDescription>
+            <AlertDescription>删除此网关池的操作无法撤销。</AlertDescription>
           </Alert>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -254,7 +254,7 @@ export const GatewayPoolsContent = ({ search }: Props) => {
                 handleDeletePool();
               }}
             >
-              Delete Pool
+              删除池
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

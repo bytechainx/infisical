@@ -34,8 +34,8 @@ import {
 const editSchema = z.object({
   name: slugSchema({ min: 1, max: 32, field: "Name" }),
   description: z.string().trim().max(256).optional(),
-  reachedFrom: z.string().min(1, "Pick a Gateway that can reach your HSM"),
-  slotLabel: z.string().min(1, "Slot label is required").max(128),
+  reachedFrom: z.string().min(1, "选择一个可访问您 HSM 的网关"),
+  slotLabel: z.string().min(1, "插槽标签为必填项").max(128),
   keyNamePrefix: z.string().trim().max(64).optional(),
   pin: z.string().max(512).optional()
 });
@@ -116,12 +116,12 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
         gatewayPoolId: kind === "pool" ? id : undefined,
         credentials: Object.keys(credentialsPatch).length > 0 ? credentialsPatch : undefined
       });
-      createNotification({ type: "success", text: `HSM Connector "${values.name}" updated.` });
+      createNotification({ type: "success", text: `HSM 连接器“${values.name}”已更新。` });
       onClose();
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to update HSM Connector"
+        text: err instanceof Error ? err.message : "更新 HSM 连接器失败"
       });
     }
   };
@@ -136,10 +136,9 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                 <ShieldCheckIcon className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex items-center gap-x-2 text-label">Edit HSM Connector</div>
+                <div className="flex items-center gap-x-2 text-label">编辑 HSM 连接器</div>
                 <p className="text-sm leading-4 text-muted">
-                  Update name, description, Gateway, slot label, key label prefix, or rotate the
-                  PIN. Changes to the PIN, slot, or Gateway re-run a Verify before saving.
+                  更新名称、描述、网关、插槽标签、密钥标签前缀或轮换 PIN 码。更改 PIN 码、插槽或网关后，将在保存前重新执行验证。
                 </p>
               </div>
             </div>
@@ -156,7 +155,7 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel>
-                        Connector name <span className="text-danger">*</span>
+                        连接器名称 <span className="text-danger">*</span>
                       </FieldLabel>
                       <FieldContent>
                         <Input
@@ -165,7 +164,7 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                           autoComplete="off"
                           name="hsm-connector-name"
                         />
-                        <FieldDescription>Lowercase letters, numbers, and dashes.</FieldDescription>
+                        <FieldDescription>小写字母、数字和短横线。</FieldDescription>
                         <FieldError errors={[error]} />
                       </FieldContent>
                     </Field>
@@ -177,7 +176,7 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                   control={form.control}
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel>Description</FieldLabel>
+                      <FieldLabel>描述</FieldLabel>
                       <FieldContent>
                         <TextArea
                           {...field}
@@ -197,7 +196,7 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel>
-                        Reached from <span className="text-danger">*</span>
+                        可达自 <span className="text-danger">*</span>
                       </FieldLabel>
                       <FieldContent>
                         <GatewayPicker
@@ -205,11 +204,11 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                           value={toGatewayPickerValue(field.value)}
                           onChange={(next) => field.onChange(fromGatewayPickerValue(next))}
                           filterGateway={isHsmCapableGateway}
-                          placeholder="Select a Gateway..."
+                          placeholder="选择网关..."
                           isError={Boolean(error)}
                         />
                         <FieldDescription>
-                          The Infisical Gateway (or pool) that will reach the HSM over PKCS#11.
+                          将通过 PKCS#11 访问 HSM 的 Infisical 网关（或网关池）。
                         </FieldDescription>
                         <FieldError errors={[error]} />
                       </FieldContent>
@@ -223,7 +222,7 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel>
-                        Slot label <span className="text-danger">*</span>
+                        插槽标签 <span className="text-danger">*</span>
                       </FieldLabel>
                       <FieldContent>
                         <Input {...field} isError={Boolean(error)} />
@@ -238,11 +237,11 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                   control={form.control}
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel>Key label prefix</FieldLabel>
+                      <FieldLabel>密钥标签前缀</FieldLabel>
                       <FieldContent>
                         <Input {...field} value={field.value ?? ""} isError={Boolean(error)} />
                         <FieldDescription>
-                          Prepended to the label of every key Infisical creates on this HSM.
+                          前置添加到 Infisical 在此 HSM 上创建的每个密钥的标签中。
                         </FieldDescription>
                         <FieldError errors={[error]} />
                       </FieldContent>
@@ -269,8 +268,8 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
                         />
                         <FieldDescription>
                           {routingChanged
-                            ? "Required because you are changing the Gateway. Re-enter the PIN so Infisical can verify it against the new route."
-                            : "Leave blank to keep the current PIN. Type a new value to rotate it."}
+                            ? "由于您正在更改网关，此项为必填。请重新输入 PIN，以便 Infisical 针对新路由进行验证。"
+                            : "留空以保留当前 PIN，输入新值即可轮换。"}
                         </FieldDescription>
                         <FieldError errors={[error]} />
                       </FieldContent>
@@ -283,26 +282,23 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
             <aside className="hidden w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-border px-6 py-6 lg:flex">
               <div className="mb-auto">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Editing
+                  正在编辑
                 </p>
-                <p className="mt-4 text-sm font-semibold text-foreground">What you can change</p>
+                <p className="mt-4 text-sm font-semibold text-foreground">您可以更改的内容</p>
                 <ul className="mt-2 space-y-2 text-sm leading-relaxed text-muted">
                   <li>
-                    <span className="font-medium text-foreground">Name and description.</span>{" "}
-                    Display only. No effect on the HSM.
+                    <span className="font-medium text-foreground">名称和描述。</span>{" "}
+                    仅用于显示，对 HSM 无影响。
                   </li>
                   <li>
-                    <span className="font-medium text-foreground">Gateway.</span> Switch to a
-                    different Gateway or Gateway Pool if you moved the HSM or added a new one.
+                    <span className="font-medium text-foreground">网关。</span> 如果您移动了 HSM 或添加了新的 HSM，请切换到其他网关或网关池。
                   </li>
                   <li>
-                    <span className="font-medium text-foreground">Slot and PIN.</span> Rotate the
-                    PIN or point to a different slot on the same HSM.
+                    <span className="font-medium text-foreground">槽位和 PIN 码。</span> 轮换 PIN 或指向同一 HSM 上的不同插槽。
                   </li>
                 </ul>
                 <div className="mt-6 rounded-md border border-border bg-surface-raised p-3 text-xs text-muted">
-                  If you change the PIN, slot, or Gateway, Infisical re-runs a Verify against the
-                  HSM before saving. A bad PIN or unreachable Gateway will surface here.
+                  如果您更改了 PIN、插槽或网关，Infisical 会在保存前重新向 HSM 执行验证。错误的 PIN 或不可达的网关将在此处显示。
                 </div>
               </div>
             </aside>
@@ -310,10 +306,10 @@ export const EditHsmConnectorSheet = ({ connector, onClose }: Props) => {
 
           <SheetFooter className="shrink-0 items-center justify-end border-t">
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="project" isPending={updateMutation.isPending}>
-              Save changes
+              保存更改
             </Button>
           </SheetFooter>
         </form>

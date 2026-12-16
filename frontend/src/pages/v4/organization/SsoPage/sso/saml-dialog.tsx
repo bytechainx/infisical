@@ -142,14 +142,14 @@ const providerMfaSignalAttribute = (authProvider: string) =>
 
 const schema = z
   .object({
-    authProvider: z.string().min(1, "SSO Type is required"),
-    entryPoint: z.string().trim().min(1, "URL required"),
-    issuer: z.string().trim().min(1, "Issuer required"),
-    cert: z.string().trim().min(1, "Certificate required"),
-    mfaSignalAttribute: z.string().trim().max(512, "Attribute name is too long").default(""),
+    authProvider: z.string().min(1, "SSO 类型为必填项"),
+    entryPoint: z.string().trim().min(1, "URL 为必填项"),
+    issuer: z.string().trim().min(1, "签发者为必填项"),
+    cert: z.string().trim().min(1, "证书为必填项"),
+    mfaSignalAttribute: z.string().trim().max(512, "属性名称过长").default(""),
     mfaAuthnContexts: z
-      .array(z.string().trim().min(1).max(512, "Context value is too long"))
-      .max(20, "At most 20 contexts")
+      .array(z.string().trim().min(1).max(512, "上下文值过长"))
+      .max(20, "最多 20 个上下文")
       .default([])
   })
   .required();
@@ -298,24 +298,24 @@ export const SamlConfigDialog = ({
                   />
                 }
               >
-                Manage SAML configuration
+                管理 SAML 配置
               </SheetTitle>
             </SheetHeader>
             <SheetBody>
               <Stack gap={32}>
                 <FormSection
-                  title="Identity provider"
-                  description="Field names below match what your provider calls them."
+                  title="身份提供商"
+                  description="以下字段名称与您的提供商所使用的名称保持一致。"
                 >
                   <Controller
                     control={control}
                     name="authProvider"
                     defaultValue="okta-saml"
                     render={({ field: { onChange, value }, fieldState: { error } }) => (
-                      <Field label="Provider" error={error?.message}>
+                      <Field label="提供商" error={error?.message}>
                         <Select
-                          label="Provider"
-                          placeholder="Select a provider"
+                          label="提供商"
+                          placeholder="选择提供商"
                           options={ssoAuthProviders.map(({ name, value: providerValue }) => ({
                             value: providerValue,
                             label: name
@@ -331,8 +331,8 @@ export const SamlConfigDialog = ({
 
                 {data && (
                   <FormSection
-                    title={`Add Infisical to ${providerName}`}
-                    description={`Copy these values into the SAML app you create in ${providerName}.`}
+                    title={`将 Infisical 添加到 ${providerName}`}
+                    description={`将这些值复制到您在 ${providerName} 中创建的 SAML 应用中。`}
                   >
                     <CodeBlock
                       label={withHint(labels.acsUrl, labels.acsHint)}
@@ -348,8 +348,8 @@ export const SamlConfigDialog = ({
                 )}
 
                 <FormSection
-                  title={`Connect ${providerName} to Infisical`}
-                  description={`Paste the values ${providerName} shows for the SAML app.`}
+                  title={`将 ${providerName} 连接到 Infisical`}
+                  description={`粘贴 ${providerName} 为 SAML 应用显示的值。`}
                 >
                   <Controller
                     control={control}
@@ -395,8 +395,8 @@ export const SamlConfigDialog = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="X.509 certificate"
-                        description={`Used to verify the signature on SAML responses from ${providerName}.`}
+                        label="X.509 证书"
+                        description={`用于验证来自 ${providerName} 的 SAML 响应签名。`}
                         error={error?.message}
                       >
                         <Textarea
@@ -411,9 +411,9 @@ export const SamlConfigDialog = ({
                 </FormSection>
 
                 <FormSection
-                  title="MFA signal"
-                  description="Read when Trust IdP MFA is on, to decide whether to skip the Infisical MFA prompt."
-                  badge={isMfaSignalInUse ? <Badge tone="ok">In use</Badge> : undefined}
+                  title="MFA 信号"
+                  description="当开启信任 IdP MFA 时读取，用于决定是否跳过 Infisical MFA 提示。"
+                  badge={isMfaSignalInUse ? <Badge tone="ok">使用中</Badge> : undefined}
                 >
                   <Controller
                     control={control}
@@ -421,9 +421,9 @@ export const SamlConfigDialog = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="MFA attribute name"
+                        label="MFA 属性名称"
                         optional
-                        description={`Attribute in the ${providerName} SAML assertion that lists the authentication methods the user completed. Leave empty to use the ${providerName} default.`}
+                        description={`${providerName} SAML 断言中列出用户已完成身份验证方法的属性。留空以使用 ${providerName} 默认值。`}
                         error={error?.message}
                       >
                         <Input
@@ -442,17 +442,17 @@ export const SamlConfigDialog = ({
                     render={({ field: { value, onChange }, fieldState: { error } }) => (
                       <Field
                         wide
-                        label="Additional MFA authentication contexts"
+                        label="额外 MFA 身份验证上下文"
                         optional
-                        description="AuthnContextClassRef values counted as MFA, in addition to the standard two-factor classes. Press Enter to add."
+                        description="除标准双因素类别外，被视为 MFA 的 AuthnContextClassRef 值。按 Enter 键添加。"
                         error={authnContextTagError ?? error?.message}
                       >
                         <Combobox
                           multiple
                           mono
-                          label="Additional MFA authentication contexts"
+                          label="额外 MFA 身份验证上下文"
                           placeholder="urn:oasis:names:tc:SAML:2.0:ac:classes:..."
-                          emptyText="Type a context and press Enter"
+                          emptyText="输入上下文并按 Enter"
                           options={value.map((context) => ({ value: context, label: context }))}
                           value={value}
                           invalid={Boolean(authnContextTagError || error)}
@@ -482,17 +482,17 @@ export const SamlConfigDialog = ({
               <Inline justify="between">
                 <Inline gap={8}>
                   <Button type="submit" loading={pending}>
-                    {!data?.isActive ? "Configure SAML" : "Update configuration"}
+                    {!data?.isActive ? "配置 SAML" : "更新配置"}
                   </Button>
                   <SheetClose asChild>
                     <Button type="button" variant="outline">
-                      Cancel
+                      取消
                     </Button>
                   </SheetClose>
                 </Inline>
                 {!hideDelete && (
                   <Button type="button" variant="destructive" onClick={() => setIsDeleteOpen(true)}>
-                    Delete
+                    删除
                   </Button>
                 )}
               </Inline>
@@ -504,16 +504,15 @@ export const SamlConfigDialog = ({
       <AlertDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
         <AlertDialogContent tone="danger" pending={deleting}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete SAML configuration?</AlertDialogTitle>
+            <AlertDialogTitle>删除 SAML 配置？</AlertDialogTitle>
             <AlertDialogDescription>
-              This clears the SAML connection. Members will no longer be able to sign in via SAML
-              until it&apos;s reconfigured.
+              这将清除 SAML 连接。在重新配置之前，成员将无法通过 SAML 登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button variant="destructive" loading={deleting} onClick={handleSamlDelete}>
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

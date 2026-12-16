@@ -303,7 +303,7 @@ export const collapseCertManagerProjects = (
       name: "Certificate Manager",
       description:
         otherCount > 0
-          ? `Active: ${display.name} · ${otherCount} other instance${otherCount === 1 ? "" : "s"}`
+          ? `当前活跃：${display.name} · 其他 ${otherCount} 个实例${otherCount === 1 ? "" : "s"}`
           : display.name
     }
   ];

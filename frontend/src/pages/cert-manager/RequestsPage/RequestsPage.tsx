@@ -67,11 +67,11 @@ const STATUS_FILTERS: {
   label: string;
   matches: (s: ApprovalRequestStatus) => boolean;
 }[] = [
-  { key: "pending", label: "Pending", matches: (s) => s === ApprovalRequestStatus.Pending },
-  { key: "approved", label: "Approved", matches: (s) => s === ApprovalRequestStatus.Approved },
+  { key: "pending", label: "待处理", matches: (s) => s === ApprovalRequestStatus.Pending },
+  { key: "approved", label: "已批准", matches: (s) => s === ApprovalRequestStatus.Approved },
   {
     key: "rejected",
-    label: "Rejected",
+    label: "已拒绝",
     matches: (s) =>
       s === ApprovalRequestStatus.Rejected ||
       s === ApprovalRequestStatus.Cancelled ||
@@ -83,11 +83,11 @@ const STATUS_BADGE: Record<
   ApprovalRequestStatus,
   { label: string; variant: "warning" | "success" | "danger" | "neutral" | "info" }
 > = {
-  [ApprovalRequestStatus.Pending]: { label: "Pending review", variant: "warning" },
-  [ApprovalRequestStatus.Approved]: { label: "Approved", variant: "success" },
-  [ApprovalRequestStatus.Rejected]: { label: "Rejected", variant: "danger" },
-  [ApprovalRequestStatus.Cancelled]: { label: "Cancelled", variant: "neutral" },
-  [ApprovalRequestStatus.Expired]: { label: "Expired", variant: "neutral" }
+  [ApprovalRequestStatus.Pending]: { label: "待审核", variant: "warning" },
+  [ApprovalRequestStatus.Approved]: { label: "已批准", variant: "success" },
+  [ApprovalRequestStatus.Rejected]: { label: "已拒绝", variant: "danger" },
+  [ApprovalRequestStatus.Cancelled]: { label: "已取消", variant: "neutral" },
+  [ApprovalRequestStatus.Expired]: { label: "已过期", variant: "neutral" }
 };
 
 const formatRelative = (iso: string): string => {
@@ -231,14 +231,14 @@ export const RequestsPage = () => {
 
   return (
     <>
-      <PageTitle title="Requests" />
+      <PageTitle title="请求" />
       <div className="h-full bg-page">
         <div className="mx-auto flex flex-col text-foreground-inverse">
           <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
             <PageHeader
               scope={ProjectType.CertificateManager}
-              title="Approval Requests"
-              description="Review pending approval requests across your applications and signers"
+              title="审批请求"
+              description="审核您所有应用和签名者中的待审批请求"
             />
 
             <Tabs
@@ -251,9 +251,9 @@ export const RequestsPage = () => {
                 })
               }
             >
-              <TabsList variant="project" aria-label="Approval request sections">
+              <TabsList variant="project" aria-label="审批请求区块">
                 <TabsTrigger value="application-requests" className="gap-2">
-                  Application Requests
+                  应用请求
                   {Boolean(pendingApplicationCount) && (
                     <Badge variant="warning" isSquare>
                       {pendingApplicationCount}
@@ -261,7 +261,7 @@ export const RequestsPage = () => {
                   )}
                 </TabsTrigger>
                 <TabsTrigger value="signing-requests" className="gap-2">
-                  Signing Requests
+                  签名请求
                   {Boolean(pendingSigningCount) && (
                     <Badge variant="warning" isSquare>
                       {pendingSigningCount}
@@ -273,10 +273,9 @@ export const RequestsPage = () => {
               <TabsContent value="application-requests">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Application Requests</CardTitle>
+                    <CardTitle>应用请求</CardTitle>
                     <CardDescription>
-                      Pending certificate issuance, renewal, revocation and deletion requests from
-                      your applications.
+                      来自您应用的待处理证书签发、续期、吊销和删除请求。
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -286,7 +285,7 @@ export const RequestsPage = () => {
                           <SearchIcon />
                         </InputGroupAddon>
                         <InputGroupInput
-                          placeholder="Search by common name, type, profile, or requester…"
+                          placeholder="按公用名、类型、配置文件或请求者搜索..."
                           value={searchInput}
                           onChange={(e) => setSearchInput(e.target.value)}
                         />
@@ -294,14 +293,14 @@ export const RequestsPage = () => {
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <IconButton
-                            aria-label="Filter by status"
+                            aria-label="按状态筛选"
                             variant={isFiltered ? "project" : "outline"}
                           >
                             <FilterIcon className="size-4" />
                           </IconButton>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Filter by status</DropdownMenuLabel>
+                          <DropdownMenuLabel>按状态筛选</DropdownMenuLabel>
                           {STATUS_FILTERS.map((f) => (
                             <DropdownMenuCheckboxItem
                               key={f.key}
@@ -321,7 +320,7 @@ export const RequestsPage = () => {
                     {isRequestsLoading && (
                       <Empty>
                         <EmptyHeader>
-                          <EmptyTitle>Loading…</EmptyTitle>
+                          <EmptyTitle>正在加载…</EmptyTitle>
                         </EmptyHeader>
                       </Empty>
                     )}
@@ -330,12 +329,11 @@ export const RequestsPage = () => {
                         <EmptyHeader>
                           <EmptyTitle>
                             {statusFilters.size === 1 && statusFilters.has("pending")
-                              ? "No requests pending review"
-                              : "No requests"}
+                              ? "无待审核的请求"
+                              : "暂无请求"}
                           </EmptyTitle>
                           <EmptyDescription>
-                            Certificate requests, revocations and deletions from any application
-                            will appear here.
+                            来自任何应用的证书请求、吊销和删除操作都会显示在此处。
                           </EmptyDescription>
                         </EmptyHeader>
                       </Empty>
@@ -344,13 +342,13 @@ export const RequestsPage = () => {
                       <Table>
                         <TableHeader>
                           <TableRow>
-                            <TableHead>Common Name</TableHead>
-                            <TableHead>Type</TableHead>
-                            <TableHead>Profile</TableHead>
-                            <TableHead>Application</TableHead>
-                            <TableHead>Requester</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead>Requested</TableHead>
+                            <TableHead>通用名称</TableHead>
+                            <TableHead>类型</TableHead>
+                            <TableHead>配置</TableHead>
+                            <TableHead>应用</TableHead>
+                            <TableHead>请求者</TableHead>
+                            <TableHead>状态</TableHead>
+                            <TableHead>已请求</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -428,9 +426,9 @@ export const RequestsPage = () => {
               <TabsContent value="signing-requests">
                 <Card>
                   <CardHeader>
-                    <CardTitle>Signing Requests</CardTitle>
+                    <CardTitle>签名请求</CardTitle>
                     <CardDescription>
-                      Pending code-signing requests from your signers.
+                      来自您签名者的待处理代码签名请求。
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -440,7 +438,7 @@ export const RequestsPage = () => {
                           <SearchIcon />
                         </InputGroupAddon>
                         <InputGroupInput
-                          placeholder="Search by signer or requester…"
+                          placeholder="按签名者或请求者搜索..."
                           value={signingSearchInput}
                           onChange={(e) => setSigningSearchInput(e.target.value)}
                         />
@@ -448,14 +446,14 @@ export const RequestsPage = () => {
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <IconButton
-                            aria-label="Filter by status"
+                            aria-label="按状态筛选"
                             variant={isSigningFiltered ? "project" : "outline"}
                           >
                             <FilterIcon className="size-4" />
                           </IconButton>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Filter by status</DropdownMenuLabel>
+                          <DropdownMenuLabel>按状态筛选</DropdownMenuLabel>
                           {STATUS_FILTERS.map((f) => (
                             <DropdownMenuCheckboxItem
                               key={f.key}
@@ -475,7 +473,7 @@ export const RequestsPage = () => {
                     {isSigningRequestsLoading && (
                       <Empty>
                         <EmptyHeader>
-                          <EmptyTitle>Loading…</EmptyTitle>
+                          <EmptyTitle>正在加载…</EmptyTitle>
                         </EmptyHeader>
                       </Empty>
                     )}
@@ -484,11 +482,11 @@ export const RequestsPage = () => {
                         <EmptyHeader>
                           <EmptyTitle>
                             {signingStatusFilters.size === 1 && signingStatusFilters.has("pending")
-                              ? "No requests pending review"
-                              : "No requests"}
+                              ? "无待审核的请求"
+                              : "暂无请求"}
                           </EmptyTitle>
                           <EmptyDescription>
-                            Code-signing requests from any signer will appear here.
+                            来自任意签名者的代码签名请求将显示在此处。
                           </EmptyDescription>
                         </EmptyHeader>
                       </Empty>
@@ -497,10 +495,10 @@ export const RequestsPage = () => {
                       <Table>
                         <TableHeader>
                           <TableRow>
-                            <TableHead>Signer</TableHead>
-                            <TableHead>Requester</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead>Requested</TableHead>
+                            <TableHead>签名者</TableHead>
+                            <TableHead>请求者</TableHead>
+                            <TableHead>状态</TableHead>
+                            <TableHead>已请求</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>

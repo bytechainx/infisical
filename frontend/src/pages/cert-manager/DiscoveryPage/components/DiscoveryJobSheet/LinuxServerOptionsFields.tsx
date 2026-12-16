@@ -24,7 +24,7 @@ export const LinuxServerOptionsFields = () => {
         name="maxFolderDepth"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Folder Depth</FieldLabel>
+            <FieldLabel>文件夹深度</FieldLabel>
             <Input
               type="number"
               min={1}
@@ -35,8 +35,7 @@ export const LinuxServerOptionsFields = () => {
             />
             {!error?.message && (
               <FieldDescription>
-                How many subfolders deep to search. 1 checks only the files directly inside each
-                search folder.
+                要搜索的子文件夹深度。1 表示仅检查每个搜索文件夹内直接包含的文件。
               </FieldDescription>
             )}
             <FieldError errors={[error]} />
@@ -49,10 +48,9 @@ export const LinuxServerOptionsFields = () => {
         render={({ field: { value, onChange } }) => (
           <Field orientation="horizontal" className="mb-4">
             <FieldContent>
-              <Label htmlFor="import-standalone-ca">Include trust stores and CA bundles</Label>
+              <Label htmlFor="import-standalone-ca">包含信任库和 CA 证书包</Label>
               <FieldDescription>
-                A leaf certificate always comes in with its chain. Turn this on to also import CA
-                certificates from files that hold no leaf, such as trust bundles.
+                叶子证书始终随其证书链一起导入。开启此选项后，也可从不含叶子证书的文件（如信任包）中导入 CA 证书。
               </FieldDescription>
             </FieldContent>
             <Toggle

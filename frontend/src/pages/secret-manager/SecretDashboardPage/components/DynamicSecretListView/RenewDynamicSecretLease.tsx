@@ -74,7 +74,7 @@ export const RenewDynamicSecretLease = ({
     onClose();
     createNotification({
       type: "success",
-      text: "Successfully renewed lease"
+      text: "成功续订租约"
     });
   };
 
@@ -95,7 +95,7 @@ export const RenewDynamicSecretLease = ({
             />
             <FieldFeedback
               id="renew-lease-ttl-feedback"
-              description="The existing expiration time will be extended by this TTL."
+              description="现有过期时间将按此 TTL 延长。"
               error={error?.message}
             />
           </Field>
@@ -103,10 +103,10 @@ export const RenewDynamicSecretLease = ({
       />
       <DialogFooter>
         <Button variant="ghost" size="sm" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button type="submit" variant="project" size="sm" isPending={isSubmitting}>
-          Renew Lease
+          续订租约
         </Button>
       </DialogFooter>
     </form>

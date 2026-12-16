@@ -44,7 +44,7 @@ export function ImportActions({
     if (!resync) return;
     const block = importBlock(resync, ProjectPermissionActions.Edit, "resync this secret import");
     if (block) {
-      onToast("bad", { title: "Failed to resync replicated secrets", description: block });
+      onToast("bad", { title: "重新同步已复制密钥失败", description: block });
       onClose();
       return;
     }
@@ -55,7 +55,7 @@ export function ImportActions({
             ? { ...resource, replicationRunning: true, resyncRequestedAt: Date.now() }
             : resource
         ),
-      { title: "Resync of replicated secrets started" }
+      { title: "已开始重新同步复制的密钥" }
     );
     onClose();
   }, [resync]);
@@ -76,13 +76,13 @@ export function ImportActions({
       >
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove secret import</AlertDialogTitle>
+            <AlertDialogTitle>移除密钥导入</AlertDialogTitle>
             <AlertDialogDescription>
-              {`Unlinks secrets imported from ${removing ? environmentLabel(removing.source.environment) : ""}. The source secrets are not affected.`}
+              {`取消关联从 ${removing ? environmentLabel(removing.source.environment) : ""} 导入的密钥。源密钥不受影响。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Gate reason={deleteBlock}>
               <AlertDialogAction
                 variant="destructive"
@@ -90,12 +90,12 @@ export function ImportActions({
                 onClick={() => {
                   if (!removing) return;
                   onApply((current) => current.filter((resource) => resource.id !== removing.id), {
-                    title: "Successfully removed secret link"
+                    title: "成功移除密钥链接"
                   });
                   onClose();
                 }}
               >
-                Remove
+                移除
               </AlertDialogAction>
             </Gate>
           </AlertDialogFooter>

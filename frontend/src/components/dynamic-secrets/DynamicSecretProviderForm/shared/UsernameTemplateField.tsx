@@ -7,7 +7,7 @@ import { TDynamicSecretProviderField } from "../types";
 export const usernameTemplateFieldDefinition = {
   name: "usernameTemplate",
   type: "text",
-  label: "Username Template",
+  label: "用户名模板",
   placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
 } as const;
 

@@ -13,14 +13,14 @@ export const AuditLogsPage = () => {
   const projectsHidden = hidesProjects(currentProject.type);
   return (
     <div className="mx-auto flex flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title={projectsHidden ? "Audit Logs" : "Project Audit Logs"} />
+      <PageTitle title={projectsHidden ? "审计日志" : "项目审计日志"} />
       <link rel="icon" href="/infisical.ico" />
       <div className="flex h-full w-full justify-center bg-page text-foreground-inverse">
         <div className="w-full max-w-8xl">
           <PageHeader
             scope={currentProject.type}
-            title={projectsHidden ? "Audit logs" : "Project Audit logs"}
-            description="Audit logs for security and compliance teams to monitor information access."
+            title={projectsHidden ? "审计日志" : "项目审计日志"}
+            description="供安全与合规团队监控信息访问的审计日志。"
           >
             <LookingForOrgPageLink page="auditLogs" />
           </PageHeader>

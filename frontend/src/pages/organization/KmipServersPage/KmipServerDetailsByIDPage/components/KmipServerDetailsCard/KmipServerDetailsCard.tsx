@@ -42,9 +42,9 @@ import { KmipServerAuthMethodModal } from "../KmipServerAuthMethod/KmipServerAut
 import { KmipServerCertConfigModal } from "../KmipServerCertConfig/KmipServerCertConfigModal";
 
 const AuthMethodBadge = ({ method }: { method: TKmipServerAuthMethodView["method"] }) => {
-  if (method === "aws") return <Badge variant="info">AWS Auth</Badge>;
-  if (method === "token") return <Badge variant="info">Token Auth</Badge>;
-  return <Badge variant="warning">Machine Identity</Badge>;
+  if (method === "aws") return <Badge variant="info">AWS 认证</Badge>;
+  if (method === "token") return <Badge variant="info">令牌认证</Badge>;
+  return <Badge variant="warning">机器身份</Badge>;
 };
 
 export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
@@ -63,11 +63,11 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
     <>
       <Card className="w-full">
         <CardHeader className="border-b">
-          <CardTitle>Details</CardTitle>
+          <CardTitle>详情</CardTitle>
         </CardHeader>
         <CardContent>
           <DetailGroup>
-            <DetailGroupHeader>General</DetailGroupHeader>
+            <DetailGroupHeader>常规</DetailGroupHeader>
             <Detail>
               <DetailLabel>ID</DetailLabel>
               <DetailValue className="flex items-center gap-x-1">
@@ -75,7 +75,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      aria-label="copy kmip server id"
+                      aria-label="复制 KMIP 服务器 ID"
                       onClick={async () => {
                         if (!(await copyToClipboardOrNotify(kmipServer.id))) return;
                         setCopyTextId("Copied");
@@ -86,16 +86,16 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
                       {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                     </IconButton>
                   </TooltipTrigger>
-                  <TooltipContent>Copy KMIP server ID to clipboard</TooltipContent>
+                  <TooltipContent>复制 KMIP 服务器 ID 到剪贴板</TooltipContent>
                 </Tooltip>
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Name</DetailLabel>
+              <DetailLabel>名称</DetailLabel>
               <DetailValue>{kmipServer.name}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Created</DetailLabel>
+              <DetailLabel>已创建</DetailLabel>
               <DetailValue>{format(new Date(kmipServer.createdAt), "PPpp")}</DetailValue>
             </Detail>
           </DetailGroup>
@@ -104,7 +104,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
               <Separator className="my-4" />
               <DetailGroup>
                 <DetailGroupHeader className="flex items-center justify-between">
-                  Certificate Configuration
+                  证书配置
                   <OrgPermissionCan
                     I={OrgKmipServerPermissionActions.EditKmipServers}
                     a={OrgPermissionSubjects.KmipServer}
@@ -113,7 +113,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
                       <IconButton
                         size="xs"
                         variant="ghost-muted"
-                        aria-label="edit certificate configuration"
+                        aria-label="编辑证书配置"
                         isDisabled={!isAllowed}
                         onClick={() => setCertConfigModalOpen(true)}
                       >
@@ -123,17 +123,17 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
                   </OrgPermissionCan>
                 </DetailGroupHeader>
                 <Detail>
-                  <DetailLabel>Hostnames / IPs</DetailLabel>
+                  <DetailLabel>主机名 / IP</DetailLabel>
                   <DetailValue>
                     {kmipServer.hostnamesOrIps || <span className="text-muted">&mdash;</span>}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Certificate TTL</DetailLabel>
+                  <DetailLabel>证书 TTL</DetailLabel>
                   <DetailValue>{kmipServer.ttl || "1y"}</DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Key Algorithm</DetailLabel>
+                  <DetailLabel>密钥算法</DetailLabel>
                   <DetailValue>
                     {certKeyAlgorithmToNameMap[
                       (kmipServer.keyAlgorithm as CertKeyAlgorithm) || CertKeyAlgorithm.RSA_2048
@@ -146,7 +146,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
           <Separator className="my-4" />
           <DetailGroup>
             <DetailGroupHeader className="flex items-center justify-between">
-              Authentication
+              认证
               {!isIdentityServer && (
                 <OrgPermissionCan
                   I={OrgKmipServerPermissionActions.EditKmipServers}
@@ -156,7 +156,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
                     <IconButton
                       size="xs"
                       variant="ghost-muted"
-                      aria-label="edit auth method"
+                      aria-label="编辑身份验证方式"
                       isDisabled={!isAllowed}
                       onClick={() => setAuthModalOpen(true)}
                     >
@@ -169,25 +169,24 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
             {isIdentityServer && (
               <Alert variant="warning">
                 <TriangleAlertIcon />
-                <AlertTitle>Authenticated via Machine Identity (Legacy)</AlertTitle>
+                <AlertTitle>已通过机器身份认证（旧版）</AlertTitle>
                 <AlertDescription>
                   <p>
-                    This KMIP server is still using machine identity. We recommend creating a new
-                    KMIP server.
+                    此 KMIP 服务器仍在使用机器身份。建议创建一个新的 KMIP 服务器。
                   </p>
                   <Link
                     to="/organizations/$orgId/projects/kms/kmip-servers"
                     params={{ orgId }}
                     className="underline underline-offset-4"
                   >
-                    Create a new KMIP server
+                    创建新的 KMIP 服务器
                   </Link>
                 </AlertDescription>
               </Alert>
             )}
             {!isIdentityServer && (
               <Detail>
-                <DetailLabel>Method</DetailLabel>
+                <DetailLabel>方式</DetailLabel>
                 <DetailValue>
                   <AuthMethodBadge method={authMethod.method} />
                 </DetailValue>
@@ -196,7 +195,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
             {authMethod.method === "aws" && (
               <>
                 <Detail>
-                  <DetailLabel>Allowed Principal ARNs</DetailLabel>
+                  <DetailLabel>允许的主体 ARN</DetailLabel>
                   <DetailValue>
                     {authMethod.config.allowedPrincipalArns || (
                       <span className="text-muted">&mdash;</span>
@@ -204,7 +203,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Allowed Account IDs</DetailLabel>
+                  <DetailLabel>允许的账户 ID</DetailLabel>
                   <DetailValue>
                     {authMethod.config.allowedAccountIds || (
                       <span className="text-muted">&mdash;</span>
@@ -215,7 +214,7 @@ export const KmipServerDetailsCard = ({ kmipServer }: Props) => {
             )}
             {authMethod.method === "identity" && authMethod.config.identityName && (
               <Detail>
-                <DetailLabel>Machine Identity</DetailLabel>
+                <DetailLabel>机器身份</DetailLabel>
                 <DetailValue>{authMethod.config.identityName}</DetailValue>
               </Detail>
             )}

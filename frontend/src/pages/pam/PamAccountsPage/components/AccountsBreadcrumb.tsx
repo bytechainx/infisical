@@ -21,7 +21,7 @@ export const AccountsBreadcrumb = ({ orgId, folderName }: Props) => (
     <BreadcrumbList className="flex-nowrap">
       <BreadcrumbItem>
         <BreadcrumbLink asChild className="text-muted hover:text-foreground hover:no-underline">
-          <Link to="/organizations/$orgId/pam/accounts" params={{ orgId }} aria-label="All folders">
+          <Link to="/organizations/$orgId/pam/accounts" params={{ orgId }} aria-label="所有文件夹">
             <FolderIcon />
           </Link>
         </BreadcrumbLink>

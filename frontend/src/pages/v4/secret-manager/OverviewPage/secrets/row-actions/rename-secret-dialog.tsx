@@ -47,21 +47,21 @@ export function RenameSecretDialog({
           if (completed.current) onClose();
           else requestDiscard();
         }}
-        title="Edit secret name"
+        title="编辑密钥名称"
         completeLabel="Rename"
         onComplete={submit}
         steps={[
           {
-            title: "Name",
+            title: "名称",
             disabledReason: next === name ? "No changes to save" : undefined,
             validate: () => (next ? true : { fields: { name: "Enter a secret name" } }),
             content: (
               <Field
-                label="Name"
+                label="名称"
                 name="name"
                 description={
                   environmentCount > 1
-                    ? `Renames the secret in ${environmentCount} environments.`
+                    ? `在 ${environmentCount} 个环境中重命名该密钥。`
                     : undefined
                 }
               >

@@ -36,20 +36,20 @@ export const AccessRequestScope = ({
 
   let content: ReactNode = (
     <StatusText tone="neutral" loading>
-      Loading folders
+      正在加载文件夹
     </StatusText>
   );
   if (error)
     content = (
       <StatusText tone="bad" icon="alert-c">
-        Couldn&apos;t load the folders this path matches.
+        无法加载此路径匹配的文件夹。
       </StatusText>
     );
   else if (folderPaths) {
     const tree = buildFolderTree(getMatchingFolders(secretPath, folderPaths));
     content = (
       <FileTree
-        label="Folders granted"
+        label="已授权的文件夹"
         items={toTreeItems(tree)}
         defaultExpanded={tree.length === 1 && tree[0].children.length ? [tree[0].path] : []}
         selectable="none"

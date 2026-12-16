@@ -18,8 +18,8 @@ const ORG_OVERVIEW = "organization-overview" as const;
 
 const COMMUNITY_LINKS: { label: string; href: string; resource: OnboardingResource }[] = [
   { label: "GitHub", href: "https://github.com/Infisical/infisical", resource: "github" },
-  { label: "Discussions", href: "https://community.infisical.com/latest", resource: "discussions" },
-  { label: "Videos", href: "https://www.youtube.com/@infisical_os", resource: "youtube" }
+  { label: "讨论", href: "https://community.infisical.com/latest", resource: "discussions" },
+  { label: "视频", href: "https://www.youtube.com/@infisical_os", resource: "youtube" }
 ];
 
 type Props = {
@@ -61,12 +61,12 @@ export const CompleteStep = ({ orgId, products, projects, progress }: Props) => 
   return (
     <AuthPage
       pageTitle="Sign Up"
-      title="Your organization is ready"
+      title="您的组织已就绪"
       progress={progress}
       variant="focused"
       wide
     >
-      <List label="Open your workspace">
+      <List label="打开您的工作空间">
         {destinations.map((destination) => (
           <ListRow
             key={destination.value}
@@ -83,7 +83,7 @@ export const CompleteStep = ({ orgId, products, projects, progress }: Props) => 
         ))}
       </List>
       <Stack gap={8}>
-        <Text muted>Additional resources</Text>
+        <Text muted>其他资源</Text>
         <Inline gap={8}>
           {COMMUNITY_LINKS.map((link) => (
             <Button key={link.label} asChild variant="outline" size="sm" iconRight="external">

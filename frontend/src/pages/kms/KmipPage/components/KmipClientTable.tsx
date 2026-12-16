@@ -139,11 +139,11 @@ export const KmipClientTable = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          KMIP Clients
+          KMIP 客户端
           <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/kms/kmip-clients" />
         </CardTitle>
         <CardDescription>
-          Manage clients that connect to this project&apos;s KMIP server.
+          管理连接到此项目 KMIP 服务器的客户端。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -166,7 +166,7 @@ export const KmipClientTable = () => {
                 isDisabled={!isAllowed}
               >
                 <PlusIcon />
-                Add KMIP Client
+                添加 KMIP 客户端
               </Button>
             )}
           </ProjectPermissionCan>
@@ -180,8 +180,8 @@ export const KmipClientTable = () => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search clients by name..."
-            aria-label="Search KMIP clients by name"
+            placeholder="按名称搜索客户端..."
+            aria-label="按名称搜索 KMIP 客户端"
           />
         </InputGroup>
         {!isPending && kmipClients.length === 0 ? (
@@ -189,13 +189,13 @@ export const KmipClientTable = () => {
             <EmptyHeader>
               <EmptyTitle>
                 {debouncedSearch.trim()
-                  ? "No KMIP clients match your search"
-                  : "No KMIP clients yet"}
+                  ? "没有匹配搜索条件的 KMIP 客户端"
+                  : "暂无 KMIP 客户端"}
               </EmptyTitle>
               <EmptyDescription>
                 {debouncedSearch.trim()
-                  ? "Try a different search term."
-                  : "Add a KMIP client to grant access to your KMS project."}
+                  ? "试试其他搜索词。"
+                  : "添加 KMIP 客户端以授予对您 KMS 项目的访问权限。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -213,20 +213,20 @@ export const KmipClientTable = () => {
                     )
                   }
                 >
-                  Name
+                  名称
                   <ChevronDownIcon
                     className={orderDirection === OrderByDirection.DESC ? "rotate-180" : undefined}
                   />
                 </TableHead>
                 <TableHead>
-                  <TableHeadLabel>Description</TableHeadLabel>
+                  <TableHeadLabel>描述</TableHeadLabel>
                 </TableHead>
                 <TableHead>
-                  <TableHeadLabel>Permissions</TableHeadLabel>
+                  <TableHeadLabel>权限</TableHeadLabel>
                 </TableHead>
                 <TableHead variant="action">
                   {isFetching && !isPending ? (
-                    <span className="sr-only">Refreshing clients</span>
+                    <span className="sr-only">正在刷新客户端</span>
                   ) : null}
                 </TableHead>
               </TableRow>
@@ -251,7 +251,7 @@ export const KmipClientTable = () => {
                     <TableRow key={id}>
                       <TableCell>{name}</TableCell>
                       <TableCell className="max-w-80 break-all">
-                        {description?.trim() || <span className="text-muted italic">none</span>}
+                        {description?.trim() || <span className="text-muted italic">无</span>}
                       </TableCell>
                       <TableCell className="max-w-40">
                         {permissions.length ? permissions.join(", ") : "—"}
@@ -262,7 +262,7 @@ export const KmipClientTable = () => {
                             <IconButton
                               variant="ghost"
                               size="sm"
-                              aria-label={`Options for ${name}`}
+                              aria-label={`${name} 的选项`}
                             >
                               <MoreHorizontalIcon />
                             </IconButton>
@@ -278,10 +278,10 @@ export const KmipClientTable = () => {
                                   isDisabledFocusable={cannotGenerateKmipClientCertificate}
                                 >
                                   <FileBadgeIcon />
-                                  Generate Certificate
+                                  生成证书
                                 </DropdownMenuItem>
                               </TooltipTrigger>
-                              <TooltipContent side="left">Access Restricted</TooltipContent>
+                              <TooltipContent side="left">访问受限</TooltipContent>
                             </Tooltip>
                             <Tooltip open={cannotEditKmipClient ? undefined : false}>
                               <TooltipTrigger asChild>
@@ -291,10 +291,10 @@ export const KmipClientTable = () => {
                                   isDisabledFocusable={cannotEditKmipClient}
                                 >
                                   <PencilIcon />
-                                  Edit KMIP Client
+                                  编辑 KMIP 客户端
                                 </DropdownMenuItem>
                               </TooltipTrigger>
-                              <TooltipContent side="left">Access Restricted</TooltipContent>
+                              <TooltipContent side="left">访问受限</TooltipContent>
                             </Tooltip>
                             <Tooltip open={cannotDeleteKmipClient ? undefined : false}>
                               <TooltipTrigger asChild>
@@ -305,10 +305,10 @@ export const KmipClientTable = () => {
                                   variant="danger"
                                 >
                                   <TrashIcon />
-                                  Delete KMIP Client
+                                  删除 KMIP 客户端
                                 </DropdownMenuItem>
                               </TooltipTrigger>
-                              <TooltipContent side="left">Access Restricted</TooltipContent>
+                              <TooltipContent side="left">访问受限</TooltipContent>
                             </Tooltip>
                           </DropdownMenuContent>
                         </DropdownMenu>

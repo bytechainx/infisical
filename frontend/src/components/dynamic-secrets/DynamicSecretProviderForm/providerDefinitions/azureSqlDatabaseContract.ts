@@ -38,13 +38,13 @@ export const azureSqlPasswordRequirementsSchema = z
       })
       .refine(
         (value) => Object.values(value).reduce((sum, count) => sum + count, 0) <= 250,
-        "Sum of required characters cannot exceed 250"
+        "所需字符总数不能超过 250"
       ),
     allowedSymbols: z.string().optional()
   })
   .refine(
     (value) => Object.values(value.required).reduce((sum, count) => sum + count, 0) <= value.length,
-    "Sum of required characters cannot exceed the total length"
+    "所需字符数总和不能超过总长度"
   );
 
 const createInputsSchema = z.object({

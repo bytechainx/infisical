@@ -43,7 +43,7 @@ export const HasuraCloudSyncFields = () => {
               id="secret-sync-hasura-cloud-project-id-label"
               htmlFor="secret-sync-hasura-cloud-project-id"
             >
-              Select a project
+              选择项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -60,7 +60,7 @@ export const HasuraCloudSyncFields = () => {
                   setValue("destinationConfig.projectName", v?.name ?? "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

@@ -48,7 +48,7 @@ const CertificateChangeValue = ({
   change: Parameters<typeof getCertificateChangeSummary>[0];
 }) => {
   const summary = getCertificateChangeSummary(change);
-  if (!summary) return <span className="text-muted">Not recorded</span>;
+  if (!summary) return <span className="text-muted">未记录</span>;
 
   const ActorIcon = summary.actorKind === "machine-identity" ? HardDriveIcon : UserIcon;
   return (
@@ -60,7 +60,7 @@ const CertificateChangeValue = ({
               <button
                 type="button"
                 className="inline-flex shrink-0 rounded-sm text-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                aria-label={summary.actorKind === "machine-identity" ? "Machine identity" : "User"}
+                aria-label={summary.actorKind === "machine-identity" ? "机器身份" : "用户"}
               >
                 <ActorIcon className="size-3.5" />
               </button>
@@ -68,7 +68,7 @@ const CertificateChangeValue = ({
             <TooltipContent>
               <div className="flex flex-col">
                 <span>
-                  {summary.actorKind === "machine-identity" ? "Machine identity" : "User"}
+                  {summary.actorKind === "machine-identity" ? "机器身份" : "用户"}
                 </span>
                 {summary.actorId && <span className="font-mono text-xs">{summary.actorId}</span>}
               </div>
@@ -122,26 +122,26 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
     <div className="flex w-full flex-col gap-5 lg:max-w-[24rem]">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Overview</CardTitle>
-          <CardDescription>Certificate overview</CardDescription>
+          <CardTitle>概览</CardTitle>
+          <CardDescription>证书概览</CardDescription>
         </CardHeader>
         <CardContent>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Common Name</DetailLabel>
+              <DetailLabel>通用名称</DetailLabel>
               <DetailValue>
                 {certificate.commonName || <span className="text-muted">—</span>}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Certificate ID</DetailLabel>
+              <DetailLabel>证书 ID</DetailLabel>
               <DetailValue className="flex items-center gap-2 font-mono text-xs">
                 {certificate.id}
                 <CopyButton value={certificate.id} ariaLabel="Copy certificate ID" />
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Order ID</DetailLabel>
+              <DetailLabel>订单 ID</DetailLabel>
               <DetailValue className="flex items-center gap-2 font-mono text-xs">
                 {certificate.orderId ? (
                   <>
@@ -154,7 +154,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Status</DetailLabel>
+              <DetailLabel>状态</DetailLabel>
               <DetailValue>
                 <div className="flex items-center gap-1">
                   {displayStatus.status === CertStatus.ACTIVE ? (
@@ -163,7 +163,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
                     <Badge variant={displayStatus.variant}>{displayStatus.label}</Badge>
                   )}
                   {certificate.deletedAt && certificate.status === CertStatus.REVOKED && (
-                    <Badge variant="danger">Revoked</Badge>
+                    <Badge variant="danger">已撤销</Badge>
                   )}
                   {pendingActionBadges}
                 </div>
@@ -172,7 +172,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             {certificate.status === CertStatus.REVOKED && (
               <>
                 <Detail>
-                  <DetailLabel>Revoked By</DetailLabel>
+                  <DetailLabel>吊销人</DetailLabel>
                   <DetailValue>
                     <CertificateChangeValue
                       change={{
@@ -186,7 +186,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
                 </Detail>
                 {certificate.revokedAt && (
                   <Detail>
-                    <DetailLabel>Revoked At</DetailLabel>
+                    <DetailLabel>吊销时间</DetailLabel>
                     <DetailValue>
                       <div className="flex items-center gap-1.5">
                         <UtcDateWithLocalTooltip date={certificate.revokedAt} />
@@ -210,7 +210,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
                 )}
                 {revocationReasonName && (
                   <Detail>
-                    <DetailLabel>Revocation Reason</DetailLabel>
+                    <DetailLabel>吊销原因</DetailLabel>
                     <DetailValue>{revocationReasonName}</DetailValue>
                   </Detail>
                 )}
@@ -219,7 +219,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             {certificate.renewedByCertificateId && (
               <>
                 <Detail>
-                  <DetailLabel>Renewal Requested By</DetailLabel>
+                  <DetailLabel>续订请求人</DetailLabel>
                   <DetailValue>
                     <CertificateChangeValue
                       change={{
@@ -233,7 +233,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
                 </Detail>
                 {certificate.renewedAt && (
                   <Detail>
-                    <DetailLabel>Renewed At</DetailLabel>
+                    <DetailLabel>续订时间</DetailLabel>
                     <DetailValue>
                       <UtcDateWithLocalTooltip date={certificate.renewedAt} />
                     </DetailValue>
@@ -244,7 +244,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             {certificate.deletedAt && (
               <>
                 <Detail>
-                  <DetailLabel>Deleted By</DetailLabel>
+                  <DetailLabel>删除者</DetailLabel>
                   <DetailValue>
                     <CertificateChangeValue
                       change={{
@@ -257,13 +257,13 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Deleted At</DetailLabel>
+                  <DetailLabel>删除时间</DetailLabel>
                   <DetailValue>{formatDateUTC(certificate.deletedAt)}</DetailValue>
                 </Detail>
               </>
             )}
             <Detail>
-              <DetailLabel>Serial Number</DetailLabel>
+              <DetailLabel>序列号</DetailLabel>
               <DetailValue className="flex items-center gap-2 font-mono text-xs">
                 {certificate.serialNumber.toUpperCase()}
                 <CopyButton
@@ -273,7 +273,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Not Before</DetailLabel>
+              <DetailLabel>有效期自</DetailLabel>
               <DetailValue>
                 {certificate.notBefore ? (
                   <UtcDateWithLocalTooltip date={certificate.notBefore} />
@@ -283,7 +283,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Not After</DetailLabel>
+              <DetailLabel>有效期至</DetailLabel>
               <DetailValue>
                 {certificate.notAfter ? (
                   <UtcDateWithLocalTooltip date={certificate.notAfter} />
@@ -298,13 +298,13 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
 
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Issuance</CardTitle>
-          <CardDescription>Certificate authority and profile information</CardDescription>
+          <CardTitle>签发</CardTitle>
+          <CardDescription>证书颁发机构与证书配置文件信息</CardDescription>
         </CardHeader>
         <CardContent>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Certificate Authority</DetailLabel>
+              <DetailLabel>证书颁发机构</DetailLabel>
               <DetailValue>
                 {showCaLink && (
                   <Link
@@ -324,13 +324,13 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             </Detail>
             {!certificate.caId && certificate.discoveryMetadata?.issuerOrganization && (
               <Detail>
-                <DetailLabel>Issuer Organization</DetailLabel>
+                <DetailLabel>颁发者组织</DetailLabel>
                 <DetailValue>{certificate.discoveryMetadata.issuerOrganization}</DetailValue>
               </Detail>
             )}
             {certificate.applicationId && certificate.applicationName && (
               <Detail>
-                <DetailLabel>Application</DetailLabel>
+                <DetailLabel>应用</DetailLabel>
                 <DetailValue>
                   <Link
                     to="/organizations/$orgId/cert-manager/applications/$applicationName"
@@ -347,7 +347,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
               </Detail>
             )}
             <Detail>
-              <DetailLabel>Profile</DetailLabel>
+              <DetailLabel>配置</DetailLabel>
               <DetailValue>
                 {certificate.profileName || <span className="text-muted">—</span>}
               </DetailValue>
@@ -355,7 +355,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             {providerReference && (
               <>
                 <Detail>
-                  <DetailLabel>Provider</DetailLabel>
+                  <DetailLabel>提供商</DetailLabel>
                   <DetailValue>{providerReference.provider}</DetailValue>
                 </Detail>
                 {providerReference.references.map((reference) => (
@@ -374,7 +374,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
               </>
             )}
             <Detail>
-              <DetailLabel>Source</DetailLabel>
+              <DetailLabel>来源</DetailLabel>
               <DetailValue>
                 <Badge
                   variant={
@@ -391,7 +391,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             </Detail>
             {certificate.renewedFromCertificateId && (
               <Detail>
-                <DetailLabel>Renewed From</DetailLabel>
+                <DetailLabel>续订自</DetailLabel>
                 <DetailValue>
                   <Link
                     to="/organizations/$orgId/cert-manager/certificates/$certificateId"
@@ -415,7 +415,7 @@ export const CertificateOverviewSection = ({ certificateId, pendingActionBadges 
             )}
             {certificate.renewedByCertificateId && (
               <Detail>
-                <DetailLabel>Replaced By</DetailLabel>
+                <DetailLabel>替换为</DetailLabel>
                 <DetailValue>
                   <Link
                     to="/organizations/$orgId/cert-manager/certificates/$certificateId"

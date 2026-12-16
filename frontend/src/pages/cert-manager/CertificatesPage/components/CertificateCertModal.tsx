@@ -77,9 +77,9 @@ export const CertificateCertModal = ({ popUp, handlePopUpToggle, applicationId }
     >
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Export Certificate</DialogTitle>
+          <DialogTitle>导出证书</DialogTitle>
           <DialogDescription>
-            Copy or download the certificate and its key material.
+            复制或下载证书及其密钥材料。
           </DialogDescription>
         </DialogHeader>
         {data && (
@@ -91,7 +91,7 @@ export const CertificateCertModal = ({ popUp, handlePopUpToggle, applicationId }
           />
         )}
         {!data && isError && (
-          <p className="py-8 text-center text-sm text-danger">Failed to load certificate.</p>
+          <p className="py-8 text-center text-sm text-danger">加载证书失败。</p>
         )}
         {!data && !isError && (
           <div className="py-8">

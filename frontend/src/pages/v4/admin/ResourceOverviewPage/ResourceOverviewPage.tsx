@@ -21,8 +21,8 @@ export const ResourceOverviewPage = () => {
   const Tab = (selectedTab && tabs[selectedTab]) || OrganizationsTab;
   return (
     <Stack gap={24}>
-      <PageTitle title="Resource overview" />
-      <PageHeader title="Resource overview" />
+      <PageTitle title="资源概览" />
+      <PageHeader title="资源概览" />
       <Tab key={selectedTab} />
     </Stack>
   );

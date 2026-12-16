@@ -16,8 +16,8 @@ export const SelectRecoveryMethodStep = ({ email, onSelect, hasEmailAuthEnabled 
   const recoveryMethods = [
     {
       method: RecoveryMethod.ChangePassword,
-      label: "Change your password",
-      description: "Reset your password if you've forgotten it or want to update it for security.",
+      label: "更改您的密码",
+      description: "如果您忘记了密码或出于安全考虑希望更新密码，请重置密码。",
       info: "Use this if you normally sign in with email and password",
       onSelect: () => onSelect(RecoveryMethod.ChangePassword),
       isDisabled: !hasEmailAuthEnabled,
@@ -25,9 +25,9 @@ export const SelectRecoveryMethodStep = ({ email, onSelect, hasEmailAuthEnabled 
     },
     {
       method: RecoveryMethod.DomainOrSSOChange,
-      label: "Domain or SSO change",
+      label: "域名或 SSO 更改",
       description:
-        "Lost access to your Google/SSO account due to a company domain change? Enable email sign-in to regain access.",
+        "因公司域名变更而无法访问 Google/SSO 账户？启用邮箱登录以恢复访问。",
       info: "Use this if you only signed in with Google and can no longer access that Google account",
       onSelect: () => onSelect(RecoveryMethod.DomainOrSSOChange),
       isDisabled: hasEmailAuthEnabled,
@@ -38,14 +38,14 @@ export const SelectRecoveryMethodStep = ({ email, onSelect, hasEmailAuthEnabled 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-center">
       <h1 className="mb-2 bg-gradient-to-b from-foreground-inverse to-foreground-soft bg-clip-text text-center text-2xl font-normal text-transparent">
-        Account Recovery
+        账户恢复
       </h1>
       <p className="mb-4 text-center text-sm text-label-cool">
-        Email verified successfully for{" "}
+        已成功验证邮箱：{" "}
         <span className="font-medium text-foreground-inverse">{email}</span>
       </p>
       <p className="mb-8 text-center text-sm text-muted-cool-secondary">
-        Select how you&apos;d like to recover access to your account
+        选择您希望如何恢复账户访问权限
       </p>
       <div className="flex w-full flex-col gap-4">
         {recoveryMethods.map((recoveryMethod) => (
@@ -87,12 +87,10 @@ export const SelectRecoveryMethodStep = ({ email, onSelect, hasEmailAuthEnabled 
         ))}
       </div>
       <div className="mt-6 w-full rounded-lg border border-border-control bg-surface-raised/50 p-4">
-        <p className="font-medium text-label-cool">Not sure which to choose?</p>
+        <p className="font-medium text-label-cool">不确定该选哪一个？</p>
         <p className="mt-2 text-sm text-muted-cool-secondary">
-          If your company changed email domains (e.g., from @oldcompany.com to @newcompany.com) and
-          you used Google sign-in, select{" "}
-          <span className="font-medium text-label-cool">&quot;Domain or SSO change&quot;</span>.
-          This will let you set up a password so you can sign in with your new email.
+          如果贵公司更改了邮箱域名（例如，从 @oldcompany.com 改为 @newcompany.com）且您使用了 Google 登录，请选择{" "}
+          <span className="font-medium text-label-cool">“域名或 SSO 变更”</span>。这将允许您设置密码，以便使用新邮箱登录。
         </p>
       </div>
     </div>

@@ -34,7 +34,7 @@ export const RevokeSessionDialog = ({ session, onOpenChange }: Props) => {
     try {
       await revokeSession.mutateAsync(session.id);
       createNotification({
-        text: `Session ${describeSession(session)} revoked`,
+        text: `已吊销会话 ${describeSession(session)}`,
         type: "success"
       });
       onOpenChange(false);
@@ -47,11 +47,11 @@ export const RevokeSessionDialog = ({ session, onOpenChange }: Props) => {
     <ConfirmationAlertDialog
       isOpen={Boolean(session)}
       onOpenChange={onOpenChange}
-      title={session ? `Revoke Session ${describeSession(session)}` : "Revoke Session"}
+      title={session ? `吊销会话 ${describeSession(session)}` : "吊销会话"}
       description={
         app
-          ? `This also disconnects ${mcpAppLabel(app)}. It stops working at the MCP gateway's next poll. This cannot be undone.`
-          : "Proxies stop attaching credentials for this session at their next poll. This cannot be undone."
+          ? `这还将断开 ${mcpAppLabel(app)} 的连接。它将在 MCP 网关下一次轮询时停止工作。此操作无法撤销。`
+          : "代理将在下次轮询时停止为此会话附加凭据。此操作不可撤销。"
       }
       confirmKey="revoke"
       confirmLabel="Revoke Session"

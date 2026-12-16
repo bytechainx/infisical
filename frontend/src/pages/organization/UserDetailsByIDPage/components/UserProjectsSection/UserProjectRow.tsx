@@ -71,7 +71,7 @@ export const UserProjectRow = ({
       onClick={
         isAccessible
           ? undefined
-          : () => createNotification({ text: `Unable to access ${removeLabel}`, type: "error" })
+          : () => createNotification({ text: `无法访问 ${removeLabel}`, type: "error" })
       }
     >
       <TableCell className="max-w-0 truncate">
@@ -98,7 +98,7 @@ export const UserProjectRow = ({
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild isDisabled={!isAccessible}>
               <Link {...projectLink} search={projectSearch}>
-                {isNamedByProduct ? `Open ${productName}` : "Open Project"}
+                {isNamedByProduct ? `打开 ${productName}` : "打开项目"}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -114,7 +114,7 @@ export const UserProjectRow = ({
                 });
               }}
             >
-              {isNamedByProduct ? `Remove From ${productName}` : "Remove From Project"}
+              {isNamedByProduct ? `从 ${productName} 中移除` : "从项目中移除"}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

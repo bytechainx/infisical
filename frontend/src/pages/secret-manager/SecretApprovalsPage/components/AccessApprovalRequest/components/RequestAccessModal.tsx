@@ -56,10 +56,9 @@ export const RequestAccessModal = ({
       <Sheet open={isOpen} onOpenChange={handleSheetOpenChange}>
         <SheetContent className="flex h-full flex-col gap-y-0 overflow-y-auto sm:max-w-2xl">
           <SheetHeader className="border-b">
-            <SheetTitle>Request Access</SheetTitle>
+            <SheetTitle>请求访问权限</SheetTitle>
             <SheetDescription>
-              Request access to secrets, folders and other resources based on the predefined
-              policies.
+              基于预定义策略请求访问密钥、文件夹及其他资源。
             </SheetDescription>
           </SheetHeader>
           <RequestAccessForm
@@ -78,15 +77,15 @@ export const RequestAccessModal = ({
             <AlertDialogMedia>
               <AlertTriangleIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Discard access request?</AlertDialogTitle>
+            <AlertDialogTitle>放弃访问请求？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your unsaved changes to this access request will be lost.
+              您对此访问请求未保存的更改将丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={closeSheet}>
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

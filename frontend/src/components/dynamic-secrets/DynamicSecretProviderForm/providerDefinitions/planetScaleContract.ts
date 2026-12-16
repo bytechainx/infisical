@@ -27,16 +27,16 @@ type TPlanetScaleInputs = Extract<
 >["inputs"];
 
 const planetScaleInputFields = {
-  serviceTokenId: z.string().trim().min(1, "Service token ID is required").max(255),
-  organization: z.string().trim().min(1, "Organization is required").max(255),
-  database: z.string().trim().min(1, "Database is required").max(255),
-  branch: z.string().trim().min(1, "Branch is required").max(255),
+  serviceTokenId: z.string().trim().min(1, "服务令牌 ID 为必填项").max(255),
+  organization: z.string().trim().min(1, "组织为必填项").max(255),
+  database: z.string().trim().min(1, "必须填写数据库").max(255),
+  branch: z.string().trim().min(1, "分支为必填项").max(255),
   role: z.nativeEnum(PlanetScalePasswordRole)
 };
 
 const planetScaleCreateInputsSchema = z.object({
   ...planetScaleInputFields,
-  serviceToken: z.string().trim().min(1, "Service token is required").max(1024)
+  serviceToken: z.string().trim().min(1, "服务令牌为必填项").max(1024)
 });
 // the stored service token is never sent back to the browser, so a blank token on edit keeps it
 const planetScaleEditInputsSchema = z.object({

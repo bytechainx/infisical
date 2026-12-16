@@ -72,7 +72,7 @@ export const SpaceliftSyncFields = () => {
               id="secret-sync-spacelift-context-id-label"
               htmlFor="secret-sync-spacelift-context-id"
             >
-              Context
+              上下文
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -89,7 +89,7 @@ export const SpaceliftSyncFields = () => {
                   setValue("destinationConfig.contextName", selected?.name ?? "");
                 }}
                 options={contexts}
-                placeholder="Select a context..."
+                placeholder="选择上下文..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -107,7 +107,7 @@ export const SpaceliftSyncFields = () => {
         defaultValue={SpaceliftConfigType.EnvironmentVariable}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Config Type</FieldLabel>
+            <FieldLabel>配置类型</FieldLabel>
             <FieldContent>
               <Select
                 value={value}
@@ -122,7 +122,7 @@ export const SpaceliftSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select config type..." />
+                  <SelectValue placeholder="选择配置类型..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(SpaceliftConfigType).map((type) => (
@@ -146,11 +146,11 @@ export const SpaceliftSyncFields = () => {
             defaultValue={SpaceliftFileMountFormat.DotEnv}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>File Format</FieldLabel>
+                <FieldLabel>文件格式</FieldLabel>
                 <FieldContent>
                   <Select value={value ?? SpaceliftFileMountFormat.DotEnv} onValueChange={onChange}>
                     <SelectTrigger className="w-full" isError={Boolean(error)}>
-                      <SelectValue placeholder="Select file format..." />
+                      <SelectValue placeholder="选择文件格式..." />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {Object.values(SpaceliftFileMountFormat).map((fmt) => (
@@ -173,14 +173,14 @@ export const SpaceliftSyncFields = () => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel>
-                    Directory Path (optional)
+                    目录路径（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
                         {
-                          "Files will be mounted at /mnt/workspace/<directory>/<secret-key>. Leave empty to mount directly in /mnt/workspace/."
+                          "文件将挂载至 /mnt/workspace/<directory>/<secret-key>。留空则直接挂载至 /mnt/workspace/。"
                         }
                       </TooltipContent>
                     </Tooltip>
@@ -204,7 +204,7 @@ export const SpaceliftSyncFields = () => {
               rules={{ required: "File path is required" }}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel>File Path</FieldLabel>
+                  <FieldLabel>文件路径</FieldLabel>
                   <FieldContent>
                     <Input
                       value={value}

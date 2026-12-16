@@ -143,40 +143,40 @@ export const MATRIX_ROWS: {
   icon: ReactNode;
   hint?: (innerSeparator: "," | ";") => ReactNode;
 }[] = [
-  { mapKey: "key", label: "Secret key", icon: <Icon name="key" size={12} /> },
-  { mapKey: "value", label: "Secret value", icon: <Icon icon={AsteriskIcon} size={12} /> },
-  { mapKey: "comment", label: "Comment", icon: <Icon icon={MessageSquareIcon} size={12} /> },
+  { mapKey: "key", label: "密钥", icon: <Icon name="key" size={12} /> },
+  { mapKey: "value", label: "密钥值", icon: <Icon icon={AsteriskIcon} size={12} /> },
+  { mapKey: "comment", label: "评论", icon: <Icon icon={MessageSquareIcon} size={12} /> },
   {
     mapKey: "tags",
-    label: "Tags",
+    label: "标签",
     icon: <Icon name="tag" size={12} />,
     hint: (sep) => (
       <span className={styles.hintLines}>
         <span>
-          Separate tag slugs with {code(sep)}, e.g. {code(`prod${sep}api`)}.
+          分隔标签 Slug 请使用 {code(sep)}, e.g. {code(`prod${sep}api`)}.
         </span>
-        <span>Missing tags are created if you have permission.</span>
+        <span>如果您有权限，将创建缺失的标签。</span>
       </span>
     )
   },
   {
     mapKey: "metadata",
-    label: "Metadata",
+    label: "元数据",
     icon: <Icon icon={CodeXmlIcon} size={12} />,
     hint: (sep) => (
       <span>
-        Use {code("key=value")} pairs separated by {code(sep)}, e.g.{" "}
+        使用 {code("key=value")} 键值对，使用以下分隔符： {code(sep)}, e.g.{" "}
         {code(`owner=team-a${sep}tier=p0`)}.
       </span>
     )
   },
   {
     mapKey: "skipMultilineEncoding",
-    label: "Multi-line encoding",
+    label: "多行编码",
     icon: <Icon icon={WrapTextIcon} size={12} />,
     hint: () => (
       <span>
-        {code("true")}, {code("1")}, or {code("yes")} turns it on.
+        {code("true")}, {code("1")}，或 {code("yes")} 会将其开启。
       </span>
     )
   }

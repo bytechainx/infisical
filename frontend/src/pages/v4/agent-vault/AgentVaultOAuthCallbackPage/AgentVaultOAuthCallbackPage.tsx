@@ -73,9 +73,9 @@ const Callback = () => {
 
   if (outcome.status === "working")
     return (
-      <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="Finishing authorization">
+      <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="正在完成授权">
         <StatusText size="md" loading>
-          Confirming the authorization with Infisical
+          正在与 Infisical 确认授权
         </StatusText>
       </AuthPage>
     );
@@ -85,17 +85,17 @@ const Callback = () => {
     <AuthPage
       variant="focused"
       pageTitle={PAGE_TITLE}
-      title={authorized ? "Authorization complete" : "Authorization failed"}
+      title={authorized ? "授权完成" : "授权失败"}
       description={
         authorized
-          ? "This window closes on its own. Return to Infisical to finish."
-          : "Return to Infisical and try again."
+          ? "此窗口将自动关闭。请返回 Infisical 完成操作。"
+          : "返回 Infisical 并重试。"
       }
     >
       <Stack gap={16}>
         {outcome.status === "failed" && <Alert tone="bad" title={outcome.message} />}
         <Button variant="outline" size="lg" className="w-full" onClick={() => window.close()}>
-          Close window
+          关闭窗口
         </Button>
       </Stack>
     </AuthPage>

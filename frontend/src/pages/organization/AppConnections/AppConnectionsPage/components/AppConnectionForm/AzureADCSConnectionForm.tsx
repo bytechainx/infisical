@@ -86,21 +86,19 @@ export const AzureADCSConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.AzureADCS].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.AzureADCS].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AzureADCSConnectionMethod).map((method) => {
@@ -118,8 +116,8 @@ export const AzureADCSConnectionForm = ({ appConnection, onSubmit }: Props) => {
         />
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-4">
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value="configuration">Configuration</TabsTrigger>
-            <TabsTrigger value="ssl">SSL ({sslEnabled ? "Enabled" : "Disabled"})</TabsTrigger>
+            <TabsTrigger value="configuration">配置</TabsTrigger>
+            <TabsTrigger value="ssl">SSL ({sslEnabled ? "已启用" : "已禁用"})</TabsTrigger>
           </TabsList>
           <TabsContent value="configuration">
             <Controller
@@ -144,11 +142,11 @@ export const AzureADCSConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="username">Username</FieldLabel>
+                    <FieldLabel htmlFor="username">用户名</FieldLabel>
                     <Input
                       id="username"
                       {...field}
-                      placeholder="DOMAIN\\username or user@domain.com"
+                      placeholder="DOMAIN\\username 或 user@domain.com"
                       isError={Boolean(error?.message)}
                     />
                     <FieldError errors={[error]} />
@@ -160,7 +158,7 @@ export const AzureADCSConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="password">Password</FieldLabel>
+                    <FieldLabel htmlFor="password">密码</FieldLabel>
                     <SecretInput
                       aria-describedby={error ? "password-error" : undefined}
                       id="password"
@@ -175,14 +173,14 @@ export const AzureADCSConnectionForm = ({ appConnection, onSubmit }: Props) => {
             </div>
           </TabsContent>
           <TabsContent value="ssl">
-            <p className="mb-3 text-xs text-muted">SSL configuration for HTTPS connections</p>
+            <p className="mb-3 text-xs text-muted">HTTPS 连接的 SSL 配置</p>
             <Controller
               name="credentials.sslCertificate"
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className={sslEnabled ? "mb-4" : "mb-4 opacity-50"}>
                   <FieldLabel htmlFor="ssl-certificate">
-                    SSL Certificate <span className="text-muted">(optional)</span>
+                    SSL 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -205,11 +203,9 @@ export const AzureADCSConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field className={sslEnabled ? undefined : "opacity-50"}>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        If enabled, Infisical will only connect to the ADCS server if it has a
-                        valid, trusted SSL certificate. Disable only in test environments with
-                        self-signed certificates.
+                        启用后，仅当 ADCS 服务器具有有效且受信任的 SSL 证书时，Infisical 才会建立连接。仅在使用自签名证书的测试环境中禁用此选项。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

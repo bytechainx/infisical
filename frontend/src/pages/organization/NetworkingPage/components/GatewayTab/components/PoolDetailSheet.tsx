@@ -98,7 +98,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
       );
       createNotification({
         type: "success",
-        text: `${selectedGateways.length} gateway${selectedGateways.length === 1 ? "" : "s"} added to pool`
+        text: `已将 ${selectedGateways.length} 个网关${selectedGateways.length === 1 ? "" : "s"}添加到池中`
       });
       setSelectedGateways([]);
     } catch (err: unknown) {
@@ -114,7 +114,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
     try {
       await removeGateway.mutateAsync({ poolId: pool.id, gatewayId: gwData.id });
       handlePopUpToggle("removeGateway", false);
-      createNotification({ type: "success", text: `Removed "${gwData.name}" from pool` });
+      createNotification({ type: "success", text: `已从池中移除“${gwData.name}”` });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Failed to remove gateway";
       createNotification({ type: "error", text: message });
@@ -124,9 +124,9 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
   const handleHealthCheck = async (gatewayId: string) => {
     try {
       await triggerHealthCheck.mutateAsync(gatewayId);
-      createNotification({ type: "success", text: "Health check successful" });
+      createNotification({ type: "success", text: "健康检查成功" });
     } catch {
-      createNotification({ type: "error", text: "Health check failed - gateway is unreachable" });
+      createNotification({ type: "error", text: "健康检查失败 - 无法连接网关" });
     }
   };
 
@@ -148,26 +148,26 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
         <div className="flex flex-col gap-4 p-4">
           <div className="flex items-center gap-7 rounded-md border border-border bg-container px-5 py-3">
             <div>
-              <div className="text-xs text-accent">Health</div>
+              <div className="text-xs text-accent">健康</div>
               <div className="mt-0.5 text-sm font-medium">
                 <PoolHealthBadge pool={pool} />
               </div>
             </div>
             <div className="h-8 w-px bg-border" />
             <div>
-              <div className="text-xs text-accent">Total Gateways</div>
+              <div className="text-xs text-accent">网关总数</div>
               <div className="mt-0.5 text-sm font-medium text-foreground">{pool.memberCount}</div>
             </div>
             <div className="h-8 w-px bg-border" />
             <div>
-              <div className="text-xs text-accent">Created</div>
+              <div className="text-xs text-accent">已创建</div>
               <div className="mt-0.5 text-sm font-medium text-foreground">{createdDate}</div>
             </div>
           </div>
 
           <div>
             <div className="mb-3 flex items-start justify-between gap-3">
-              <h4 className="pt-2 text-sm font-normal text-foreground">Member Gateways</h4>
+              <h4 className="pt-2 text-sm font-normal text-foreground">成员网关</h4>
               <OrgPermissionCan
                 I={OrgGatewayPoolPermissionActions.EditGatewayPools}
                 a={OrgPermissionSubjects.GatewayPool}
@@ -182,7 +182,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                           value={selectedGateways}
                           onValueChange={setSelectedGateways}
                           options={gatewayOptions}
-                          placeholder="Select gateways..."
+                          placeholder="选择网关..."
                           searchAriaLabel="Select gateways"
                           isDisabled={isDisabled || addGateway.isPending}
                           getOptionLabel={(option) => option.label}
@@ -198,7 +198,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                         isPending={addGateway.isPending}
                         onClick={handleAdd}
                       >
-                        Add
+                        添加
                       </Button>
                     </div>
                   );
@@ -210,10 +210,10 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
               <TableHeader>
                 <TableRow>
                   <TableHead>
-                    <TableHeadLabel>Name</TableHeadLabel>
+                    <TableHeadLabel>名称</TableHeadLabel>
                   </TableHead>
                   <TableHead>
-                    <TableHeadLabel>Status</TableHeadLabel>
+                    <TableHeadLabel>状态</TableHeadLabel>
                   </TableHead>
                   <TableHead variant="action" />
                 </TableRow>
@@ -222,7 +222,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                 {memberGateways.length === 0 && (
                   <TableRow>
                     <TableCell colSpan={3} className="text-center text-sm text-accent">
-                      No gateways in this pool
+                      此池中暂无网关
                     </TableCell>
                   </TableRow>
                 )}
@@ -238,14 +238,14 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                       </TableCell>
                       <TableCell>
                         <Badge variant={isOnline ? "success" : "danger"}>
-                          {isOnline ? "Healthy" : "Unreachable"}
+                          {isOnline ? "健康" : "不可达"}
                         </Badge>
                       </TableCell>
                       <TableCell variant="action">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <IconButton
-                              aria-label="Gateway options"
+                              aria-label="网关选项"
                               variant="ghost"
                               size="sm"
                               className="p-1.5"
@@ -256,7 +256,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                           <DropdownMenuContent align="end" className="min-w-[180px]">
                             <DropdownMenuItem onSelect={() => handleHealthCheck(gw.id)}>
                               <FontAwesomeIcon icon={faHeartPulse} />
-                              Trigger health check
+                              触发健康检查
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               variant="danger"
@@ -265,7 +265,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                               }
                             >
                               <FontAwesomeIcon icon={faTrash} />
-                              Remove from pool
+                              从池中移除
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -286,7 +286,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
         >
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Remove Gateway from Gateway Pool?</AlertDialogTitle>
+              <AlertDialogTitle>确定要从网关池中移除该网关吗？</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogConfirmationField
               inputProps={{
@@ -296,13 +296,12 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
             <AlertDialogDescription asChild>
               <Alert variant="warning" appearance="borderless">
                 <AlertDescription>
-                  Removing this gateway from the pool may interrupt traffic. The gateway will not be
-                  deleted and can be added back.
+                  从网关池中移除此网关可能会中断流量。该网关不会被删除，之后可重新添加。
                 </AlertDescription>
               </Alert>
             </AlertDialogDescription>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="danger"
                 onClick={(event) => {
@@ -310,7 +309,7 @@ export const PoolDetailSheet = ({ isOpen, onOpenChange, pool }: Props) => {
                   handleRemove();
                 }}
               >
-                Remove Gateway
+                移除网关
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

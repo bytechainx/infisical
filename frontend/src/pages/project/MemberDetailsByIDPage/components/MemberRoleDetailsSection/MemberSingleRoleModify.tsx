@@ -79,7 +79,7 @@ export const MemberSingleRoleModify = ({
       membershipId: isCertManager ? projectMember.user.id : projectMember.id,
       roles
     });
-    createNotification({ text: "Successfully updated role", type: "success" });
+    createNotification({ text: "角色更新成功", type: "success" });
     onSuccess?.();
   };
 
@@ -88,14 +88,14 @@ export const MemberSingleRoleModify = ({
       <Alert variant="danger">
         <CircleAlertIcon />
         <AlertTitle>
-          Could not load{" "}
-          {currentProject?.type === ProjectType.CertificateManager ? "roles" : "project roles"}
+          无法加载{" "}
+          {currentProject?.type === ProjectType.CertificateManager ? "角色" : "项目角色"}
         </AlertTitle>
         <AlertDescription>
-          <span>Retry to edit this role.</span>
+          <span>重试以编辑此角色。</span>
           <Button size="xs" variant="danger" onClick={() => refetchRoles().catch(() => undefined)}>
             <RefreshCwIcon />
-            Retry
+            重试
           </Button>
         </AlertDescription>
       </Alert>
@@ -126,7 +126,7 @@ export const MemberSingleRoleModify = ({
           isDisabled={!roleForm.formState.isDirty || isEditDisabled}
           isPending={roleForm.formState.isSubmitting}
         >
-          Save Role
+          保存角色
         </Button>
       </div>
     </form>

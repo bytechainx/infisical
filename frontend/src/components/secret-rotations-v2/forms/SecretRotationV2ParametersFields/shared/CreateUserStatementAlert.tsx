@@ -27,16 +27,14 @@ export const CreateUserStatementAlert = ({ statement }: Props) => {
   return (
     <Alert variant="info">
       <InfoIcon />
-      <AlertTitle>Example Create User Statement</AlertTitle>
+      <AlertTitle>创建用户语句示例</AlertTitle>
       <AlertDescription className="gap-3">
-        <p>Infisical requires two database users to be created for rotation.</p>
+        <p>Infisical 需要创建两个数据库用户才能进行轮换。</p>
         <p>
-          These users are intended to be solely managed by Infisical. Altering their login after
-          rotation may cause unexpected failure.
+          这些用户应完全由 Infisical 管理。在轮换后修改其登录名可能会导致意外故障。
         </p>
         <p>
-          Below is an example statement for creating the required users. You may need to modify it
-          to suit your needs.
+          以下是创建所需用户的示例语句。您可能需要根据实际需求进行修改。
         </p>
         <div className="relative w-full">
           <pre className="max-h-48 overflow-auto rounded-md border border-border bg-background p-3 pr-10 font-mono text-sm break-words whitespace-pre-wrap text-foreground">
@@ -49,13 +47,13 @@ export const CreateUserStatementAlert = ({ statement }: Props) => {
                 variant="ghost"
                 size="xs"
                 className="absolute top-2 right-2 text-muted hover:text-foreground"
-                aria-label={isCopied ? "Copied" : "Copy statement"}
+                aria-label={isCopied ? "已复制" : "复制语句"}
                 onClick={handleCopy}
               >
                 {isCopied ? <ClipboardCheckIcon /> : <CopyIcon />}
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent>{isCopied ? "Copied" : "Copy statement"}</TooltipContent>
+            <TooltipContent>{isCopied ? "已复制" : "复制语句"}</TooltipContent>
           </Tooltip>
         </div>
       </AlertDescription>

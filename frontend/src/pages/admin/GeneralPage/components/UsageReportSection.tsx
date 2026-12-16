@@ -23,7 +23,7 @@ export const UsageReportSection = () => {
     downloadFile(csvContent, filename, "text/csv");
 
     createNotification({
-      text: `Usage report downloaded: "${filename}"`,
+      text: `已下载使用情况报告：“${filename}”`,
       type: "success"
     });
   };
@@ -33,10 +33,10 @@ export const UsageReportSection = () => {
       <CardHeader>
         <CardTitle>
           <FontAwesomeIcon icon={faFileAlt} />
-          Offline Usage Reports
+          离线用量报告
         </CardTitle>
         <CardDescription>
-          Generate secure usage reports for offline license compliance and billing verification.
+          生成安全的使用报告，用于离线许可证合规与账单核验。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -46,7 +46,7 @@ export const UsageReportSection = () => {
           isPending={generateUsageReport.isPending}
         >
           <FontAwesomeIcon icon={faDownload} />
-          Generate report
+          生成报告
         </Button>
       </CardContent>
     </Card>

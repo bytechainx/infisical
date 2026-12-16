@@ -29,31 +29,31 @@ const getConnectionFields = (mode: TDynamicSecretProviderRendererProps["mode"]) 
     {
       name: "inputs.tokenUrl",
       type: "text",
-      label: "Token URL",
+      label: "令牌 URL",
       placeholder: "https://auth.example.com/oauth2/token",
-      description: "The authorization server's OAuth 2.0 token endpoint."
+      description: "授权服务器的 OAuth 2.0 令牌端点。"
     },
     {
       name: "inputs.revocationUrl",
       type: "text",
-      label: "Revocation URL",
+      label: "吊销 URL",
       placeholder: "https://auth.example.com/oauth2/revoke",
       description:
-        "The RFC 7009 endpoint Infisical calls to revoke each lease's access token when the lease ends."
+        "租约结束时，Infisical 调用以吊销每个租约访问令牌的 RFC 7009 端点。"
     },
     {
       name: "inputs.clientAuth.method",
       type: "select",
-      label: "Client Authentication",
+      label: "客户端身份验证",
       description:
-        "How Infisical sends the client credentials to the token and revocation endpoints.",
+        "Infisical 向令牌端点和撤销端点发送客户端凭据的方式。",
       options: [
         {
-          label: "HTTP Basic Header",
+          label: "HTTP Basic 请求头",
           value: OAuth2ClientAuthMethod.ClientSecretBasic
         },
         {
-          label: "Request Body",
+          label: "请求正文",
           value: OAuth2ClientAuthMethod.ClientSecretPost
         }
       ]
@@ -61,28 +61,28 @@ const getConnectionFields = (mode: TDynamicSecretProviderRendererProps["mode"]) 
     {
       name: "inputs.clientId",
       type: "text",
-      label: "Client ID",
-      placeholder: "Enter OAuth 2.0 client ID",
+      label: "客户端 ID",
+      placeholder: "输入 OAuth 2.0 客户端 ID",
       layout: "half"
     },
     {
       name: "inputs.clientAuth.clientSecret",
       type: "secret",
-      label: "Client Secret",
-      placeholder: mode === "edit" ? "••••••••" : "Enter OAuth 2.0 client secret",
+      label: "客户端密钥",
+      placeholder: mode === "edit" ? "••••••••" : "输入 OAuth 2.0 客户端密钥",
       autoComplete: "new-password",
       layout: "half",
       ...(mode === "edit"
-        ? { isOptional: true, description: "Leave blank to keep the current client secret." }
+        ? { isOptional: true, description: "留空以保留当前客户端密钥。" }
         : {})
     },
     {
       name: "inputs.scope",
       type: "text",
-      label: "Scope",
+      label: "范围",
       placeholder: "read:orders write:orders",
       isOptional: true,
-      description: "Space-separated scopes. Leave blank to use the client's default scopes."
+      description: "以空格分隔的作用域。留空则使用客户端的默认作用域。"
     }
   ] satisfies readonly TDynamicSecretProviderField<TOAuth2EditFormValues>[];
 
@@ -100,8 +100,8 @@ const OAuth2Fields = ({ mode }: TDynamicSecretProviderRendererProps) => {
         id="oauth2-extra-params"
         presentation="panel"
         surface
-        title="Extra Parameters"
-        description="Additional form parameters sent with the token request, such as audience or resource."
+        title="额外参数"
+        description="随令牌请求一同发送的附加表单参数，例如 audience 或 resource。"
       >
         <div className="flex flex-col gap-3">
           {extraParams.fields.map(({ id }, index) => (
@@ -121,12 +121,12 @@ const OAuth2Fields = ({ mode }: TDynamicSecretProviderRendererProps) => {
                     return (
                       <Field data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor={inputId}>
-                          {part === "key" ? "Name" : "Value"}
+                          {part === "key" ? "名称" : "值"}
                         </FieldLabel>
                         <Input
                           {...field}
                           id={inputId}
-                          placeholder={part === "key" ? "audience" : "https://api.example.com"}
+                          placeholder={part === "key" ? "受众" : "https://api.example.com"}
                           isError={Boolean(error)}
                           aria-describedby={error ? errorId : undefined}
                         />
@@ -143,7 +143,7 @@ const OAuth2Fields = ({ mode }: TDynamicSecretProviderRendererProps) => {
                 <IconButton
                   type="button"
                   variant="outline"
-                  aria-label={`Remove parameter ${index + 1}`}
+                  aria-label={`移除参数 ${index + 1}`}
                   onClick={() => extraParams.remove(index)}
                 >
                   <Trash2Icon />
@@ -159,7 +159,7 @@ const OAuth2Fields = ({ mode }: TDynamicSecretProviderRendererProps) => {
             onClick={() => extraParams.append({ key: "", value: "" })}
           >
             <PlusIcon />
-            Add Parameter
+            添加参数
           </Button>
         </div>
       </DynamicSecretProviderGroup>

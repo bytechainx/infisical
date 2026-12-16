@@ -40,12 +40,12 @@ export const MissingAccessBundlesHint = ({ bundles, machineIdentityName, onBehal
       <HoverCardContent align="end">
         <div className="flex flex-col gap-2.5">
           <p className="text-xs text-muted">
-            {`Sessions on behalf of ${onBehalfOf} can't use these access bundles, because "${machineIdentityName}" isn't granted them.`}
+            {`代表 ${onBehalfOf} 发起的会话无法使用这些访问包，因为尚未向“${machineIdentityName}”授予这些访问包。`}
           </p>
           {/* An all-members delegation can miss every bundle in a large org; scrolling keeps each one a link. The card
               portals outside the sheet, whose scroll lock would otherwise swallow the wheel. */}
           <ScrollableContent
-            aria-label="Excluded access bundles"
+            aria-label="已排除的访问包"
             edgeBehavior="fade"
             outline={false}
             maxHeight="12rem"
@@ -66,7 +66,7 @@ export const MissingAccessBundlesHint = ({ bundles, machineIdentityName, onBehal
             ))}
           </ScrollableContent>
           <p className="text-xs text-muted">
-            {`To include one, grant it to "${machineIdentityName}" from the bundle's Manage Access.`}
+            {`如需包含，请在访问包的“管理访问权限”中将其授予“${machineIdentityName}”。`}
           </p>
         </div>
       </HoverCardContent>

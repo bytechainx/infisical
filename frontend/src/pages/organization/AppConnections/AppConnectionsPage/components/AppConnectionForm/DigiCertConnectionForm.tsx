@@ -61,21 +61,19 @@ export const DigiCertConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.DigiCert].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.DigiCert].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(DigiCertConnectionMethod).map((method) => {
@@ -98,24 +96,23 @@ export const DigiCertConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="region">
-                CertCentral Region
+                CertCentral 区域
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Select the CertCentral tenant your API key was issued in. US and EU are
-                    independent. A US key cannot be used against EU and vice-versa.
+                    选择签发您 API 密钥的 CertCentral 租户。US 与 EU 区域相互独立，US 密钥无法用于 EU，反之亦然。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="region" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a region..." />
+                  <SelectValue placeholder="选择区域..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
-                  <SelectItem value={DigiCertRegion.US}>US</SelectItem>
-                  <SelectItem value={DigiCertRegion.EU}>EU</SelectItem>
+                  <SelectItem value={DigiCertRegion.US}>美国</SelectItem>
+                  <SelectItem value={DigiCertRegion.EU}>欧盟</SelectItem>
                 </SelectContent>
               </Select>
               <FieldError errors={[error]} />
@@ -128,7 +125,7 @@ export const DigiCertConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key">CertCentral API Key</FieldLabel>
+              <FieldLabel htmlFor="api-key">CertCentral API 密钥</FieldLabel>
               <SecretInput
                 aria-describedby={
                   error ? "api-key-description api-key-error" : "api-key-description"
@@ -140,7 +137,7 @@ export const DigiCertConnectionForm = ({ appConnection, onSubmit }: Props) => {
               />
               {!error && (
                 <FieldDescription id="api-key-description">
-                  Generate an API key in CertCentral under Automation &gt; API Keys.
+                  在 CertCentral 的 Automation &amp;gt; API Keys 下生成 API 密钥。
                 </FieldDescription>
               )}
               <FieldError id="api-key-error" errors={[error]} />

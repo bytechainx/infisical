@@ -60,11 +60,11 @@ const ActorSecrets = ({ data }: SecretsProps) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Nothing to show</EmptyTitle>
+          <EmptyTitle>暂无可显示的内容</EmptyTitle>
           <EmptyDescription>
             {unlistedCount > 0
-              ? "Its unread secrets are in places you cannot see, or were deleted since the last update."
-              : "It has no unread secrets anymore."}
+              ? "其未读密钥位于您无法查看的位置，或自上次更新以来已被删除。"
+              : "已没有未读密钥。"}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -92,7 +92,7 @@ const ActorSecrets = ({ data }: SecretsProps) => {
                       <span className="text-sm text-foreground">
                         {environmentNames.get(environment) ?? environment}
                       </span>
-                      <span className="text-xs text-muted">{total} unused</span>
+                      <span className="text-xs text-muted">{total} 未使用</span>
                     </div>
                   </TableHead>
                 </TableRow>
@@ -144,7 +144,7 @@ const ActorSecrets = ({ data }: SecretsProps) => {
                 className="self-start"
                 onClick={() => setExpanded((previous) => new Set(previous).add(environment))}
               >
-                {hidden} more
+                {hidden} 更多
               </Button>
             )}
           </div>
@@ -152,8 +152,7 @@ const ActorSecrets = ({ data }: SecretsProps) => {
       })}
       {unlistedCount > 0 && (
         <p className="text-xs text-muted">
-          {unlistedCount} more unread {unlistedCount === 1 ? "secret is" : "secrets are"} not
-          listed: past the first 200, in places you cannot see, or deleted since the last update.
+          {unlistedCount} 条更多未读 {unlistedCount === 1 ? "个密钥" : "个密钥"} 未列出：超出前 200 项、位于您无权查看的位置，或自上次更新后已被删除。
         </p>
       )}
     </div>
@@ -186,11 +185,11 @@ export const UnusedAccessActorSheet = ({ actor, onClose }: Props) => {
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>Could not load unused secrets</EmptyTitle>
+            <EmptyTitle>无法加载未使用的密钥</EmptyTitle>
             <EmptyDescription>
               {(axios.isAxiosError(error) &&
                 (error.response?.data as { message?: string })?.message) ||
-                "Try again in a moment."}
+                "请稍后再试。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -214,9 +213,8 @@ export const UnusedAccessActorSheet = ({ actor, onClose }: Props) => {
               <Badge variant="neutral">{ACTOR_TYPE_CONFIG[header.actorType].label}</Badge>
             </SheetTitle>
             <SheetDescription>
-              Has not read {header.unusedSecretCount} of the {header.accessibleSecretCount}{" "}
-              {header.accessibleSecretCount === 1 ? "secret" : "secrets"} it can access in the last
-              30 days.
+              未读 {header.unusedSecretCount} 的 {header.accessibleSecretCount}{" "}
+              {header.accessibleSecretCount === 1 ? "密钥" : "密钥"} 其在过去 30 天内可访问的内容。
             </SheetDescription>
           </SheetHeader>
         )}

@@ -39,11 +39,11 @@ import {
 import { defineFlowProvider, type DynamicSecretRendererProps } from "../types";
 
 const sqlConnectionFields = [
-  { name: "inputs.host", type: "text", label: "Host", placeholder: "db.example.com" },
+  { name: "inputs.host", type: "text", label: "主机", placeholder: "db.example.com" },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "postgres",
     autoComplete: "off",
     layout: "half"
@@ -51,15 +51,15 @@ const sqlConnectionFields = [
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.database",
     type: "text",
-    label: "Database Name",
+    label: "数据库名称",
     placeholder: "app_db",
     layout: "half"
   }
@@ -69,22 +69,22 @@ const sqlStatementFields = [
   {
     name: "inputs.creationStatement",
     type: "textarea",
-    label: "Creation Statement",
-    description: "Username, password, and expiration are dynamically provisioned.",
+    label: "创建语句",
+    description: "用户名、密码和过期时间均动态预配。",
     rows: 3
   },
   {
     name: "inputs.revocationStatement",
     type: "textarea",
-    label: "Revocation Statement",
-    description: "Username is dynamically provisioned.",
+    label: "撤销语句",
+    description: "用户名由系统动态预配。",
     rows: 3
   },
   {
     name: "inputs.renewStatement",
     type: "textarea",
-    label: "Renew Statement",
-    description: "Username and expiration are dynamically provisioned.",
+    label: "续订声明",
+    description: "用户名和过期时间均为动态预配。",
     rows: 3
   }
 ] satisfies readonly TDynamicSecretProviderField<TSqlDatabaseFormValues>[];
@@ -143,11 +143,11 @@ const SqlPasswordConfiguration = () => {
     <ProviderGroup
       id="sql-password-config"
       presentation="collapse"
-      title="Password Configuration (optional)"
+      title="密码配置（可选）"
     >
       <SqlPasswordNumberField fieldName="length" />
       <FieldSet>
-        <FieldLegend>Minimum Required Character Counts</FieldLegend>
+        <FieldLegend>所需最少字符数</FieldLegend>
         {total > length ? (
           <FieldError>{totalCopy}</FieldError>
         ) : (
@@ -167,8 +167,8 @@ const SqlPasswordConfiguration = () => {
         render={({ field, fieldState: { error } }) => (
           <Field
             wide
-            label="Symbols to use in password"
-            description="Default: -_.~!*"
+            label="密码中使用的符号"
+            description="默认：-_.~!*"
             error={fieldError(error)}
           >
             <Input
@@ -196,9 +196,9 @@ const SqlDatabaseFields = ({ mode }: Pick<DynamicSecretRendererProps, "mode">) =
           control={control}
           name="inputs.gatewayId"
           render={({ field, fieldState: { error } }) => (
-            <Field wide label="Gateway" error={fieldError(error)}>
+            <Field wide label="网关" error={fieldError(error)}>
               <GatewayPicker
-                label="Gateway"
+                label="网关"
                 invalid={Boolean(error)}
                 value={{ gatewayId: field.value ?? null, gatewayPoolId: gatewayPoolId ?? null }}
                 onChange={({ gatewayId, gatewayPoolId: nextGatewayPoolId }) => {
@@ -218,7 +218,7 @@ const SqlDatabaseFields = ({ mode }: Pick<DynamicSecretRendererProps, "mode">) =
           control={control}
           name="inputs.client"
           render={({ field, fieldState: { error } }) => (
-            <Field wide label="Service" error={fieldError(error)}>
+            <Field wide label="服务" error={fieldError(error)}>
               <Select
                 value={field.value ?? SqlProviders.Postgres}
                 disabled={mode === "edit"}
@@ -253,7 +253,7 @@ const SqlDatabaseFields = ({ mode }: Pick<DynamicSecretRendererProps, "mode">) =
             control={control}
             name="inputs.port"
             render={({ field, fieldState: { error } }) => (
-              <Field wide label="Port" error={fieldError(error)}>
+              <Field wide label="端口" error={fieldError(error)}>
                 <Input
                   ref={field.ref}
                   name={field.name}
@@ -278,7 +278,7 @@ const SqlDatabaseFields = ({ mode }: Pick<DynamicSecretRendererProps, "mode">) =
                 <Switch
                   ref={field.ref}
                   layout="row"
-                  label="Encrypt Connection (SSL)"
+                  label="加密连接 (SSL)"
                   checked={field.value ?? false}
                   onBlur={field.onBlur}
                   onCheckedChange={field.onChange}
@@ -300,14 +300,14 @@ const SqlDatabaseFields = ({ mode }: Pick<DynamicSecretRendererProps, "mode">) =
           )}
         />
 
-        <SslRejectUnauthorizedField<TSqlDatabaseFormValues> description="Reject server certificates not signed by the supplied CA. Turn off for self-signed certificates." />
+        <SslRejectUnauthorizedField<TSqlDatabaseFormValues> description="拒绝非由所提供 CA 签名的服务器证书。若使用自签名证书，请关闭此项。" />
       </ProviderGroup>
 
       <MetadataFields id="sql-metadata" />
       <ProviderGroup
         id="sql-statements"
         presentation="collapse"
-        title="Creation, Revocation & Renew Statements (optional)"
+        title="创建、吊销与续期语句（可选）"
       >
         <ProviderFields<TSqlDatabaseFormValues> fields={[usernameTemplateFieldDefinition]} />
         <ProviderFields fields={sqlStatementFields} />
@@ -319,7 +319,7 @@ const SqlDatabaseFields = ({ mode }: Pick<DynamicSecretRendererProps, "mode">) =
 
 export const sqlDatabaseFlowProvider = defineFlowProvider({
   provider: DynamicSecretProviders.SqlDatabase,
-  label: "SQL Database",
+  label: "SQL 数据库",
   schema: sqlDatabaseCreateFormSchema,
   getDefaultValues: getSqlDatabaseCreateDefaultValues,
   toPayload: getSqlDatabaseCreatePayload,

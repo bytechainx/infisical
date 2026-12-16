@@ -33,39 +33,39 @@ const ALL_PHASES = [
   {
     date: new Date("2026-03-15"),
     maxDays: 200,
-    description: "Max validity reduced to 200 days"
+    description: "最长有效期已缩短至 200 天"
   },
   {
     date: new Date("2027-03-15"),
     maxDays: 100,
-    description: "Max validity reduced to 100 days"
+    description: "最长有效期已缩短至 100 天"
   },
   {
     date: new Date("2029-03-15"),
     maxDays: 47,
-    description: "Max validity reduced to 47 days"
+    description: "最长有效期已缩短至 47 天"
   }
 ];
 
 const VALIDITY_BUCKET_CONFIG: Record<string, { label: string; compliance: string; color: string }> =
   {
     ">=200d": {
-      label: "> 200 days",
+      label: "> 200 天",
       compliance: "Non-compliant (exceeds current limit)",
       color: CHART_COLORS_HEX[7]
     },
     "100-199d": {
-      label: "100\u2013199 days",
+      label: "100–199 天",
       compliance: "Compliant until Mar 2027",
       color: CHART_COLORS_HEX[1]
     },
     "48-99d": {
-      label: "48\u201399 days",
+      label: "48–99 天",
       compliance: "Compliant until Mar 2029",
       color: CHART_COLORS_HEX[0]
     },
     "<=47d": {
-      label: "\u2264 47 days",
+      label: "≤ 47 天",
       compliance: "Fully compliant",
       color: CHART_COLORS_HEX[5]
     }
@@ -82,9 +82,9 @@ const MandateCountdown = () => {
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-normal">CA/B Forum Mandate Deadlines</CardTitle>
+        <CardTitle className="text-base font-normal">CA/B Forum 强制合规截止日期</CardTitle>
         <p className="mt-0.5 text-xs text-muted">
-          Upcoming reductions in maximum TLS certificate validity
+          即将实施的 TLS 证书最长有效期缩减
         </p>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-center pt-2">
@@ -108,7 +108,7 @@ const MandateCountdown = () => {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-bold text-foreground">{daysUntil}</span>
-                    <span className="text-sm text-accent">days</span>
+                    <span className="text-sm text-accent">天</span>
                   </div>
                   <p className="mt-0.5 text-xs text-muted">{phase.description}</p>
                 </div>
@@ -132,7 +132,7 @@ const ProjectedRenewals = ({ activeCerts }: { activeCerts: number }) => {
   const data = useMemo(() => {
     if (activeCerts === 0) return [];
     return [
-      { label: "Current", renewals: activeCerts, color: CHART_COLORS_HEX[0] },
+      { label: "当前", renewals: activeCerts, color: CHART_COLORS_HEX[0] },
       {
         label: "200-day",
         renewals: Math.ceil((365 / 200) * activeCerts),
@@ -156,9 +156,9 @@ const ProjectedRenewals = ({ activeCerts }: { activeCerts: number }) => {
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="pb-0">
-        <CardTitle className="text-base font-normal">Projected Annual Renewals</CardTitle>
+        <CardTitle className="text-base font-normal">预计年度续费</CardTitle>
         <p className="mt-0.5 text-xs text-muted">
-          Estimated yearly renewal volume under each validity regime
+          各有效期策略下的预计年续期量
         </p>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-end pt-4">
@@ -212,7 +212,7 @@ const ProjectedRenewals = ({ activeCerts }: { activeCerts: number }) => {
           </BarChart>
         </ResponsiveContainer>
         <p className="mt-2 text-center text-xs text-muted">
-          Based on {activeCerts.toLocaleString()} active certificate{activeCerts !== 1 ? "s" : ""}
+          基于 {activeCerts.toLocaleString()} 有效证书{activeCerts !== 1 ? "s" : ""}
         </p>
       </CardContent>
     </Card>
@@ -238,9 +238,9 @@ const ValidityDistribution = ({ buckets }: { buckets: TDashboardStats["validityB
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="pb-0">
-        <CardTitle className="text-base font-normal">Certificates by Validity Period</CardTitle>
+        <CardTitle className="text-base font-normal">按有效期分布的证书</CardTitle>
         <p className="mt-0.5 text-xs text-muted">
-          Active certificates grouped by issuance-to-expiry duration
+          按签发至过期时长分组的有效证书
         </p>
       </CardHeader>
       <CardContent className="flex flex-1 items-center pt-2">
@@ -319,7 +319,7 @@ const ValidityDistribution = ({ buckets }: { buckets: TDashboardStats["validityB
               })}
             </div>
             <div className="mt-2 flex items-center border-t border-border px-1 pt-2 text-xs">
-              <span className="flex-1 font-medium text-foreground">Total</span>
+              <span className="flex-1 font-medium text-foreground">总计</span>
               <span className="shrink-0 text-right font-semibold text-foreground">{total}</span>
             </div>
           </div>
@@ -339,7 +339,7 @@ export const ValidityReadinessSection = ({ stats }: Props) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-lg font-normal text-foreground">47-Day Validity Readiness</h2>
+      <h2 className="text-lg font-normal text-foreground">47 天有效期就绪状态</h2>
       <div className="grid auto-rows-[1fr] grid-cols-1 gap-4 xl:grid-cols-3">
         <MandateCountdown />
         <ProjectedRenewals activeCerts={tlsActiveCerts} />

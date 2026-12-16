@@ -85,9 +85,9 @@ export const IdentityDelegationSection = ({ machineIdentityId, machineIdentityNa
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>Couldn&apos;t load the delegation</EmptyTitle>
+            <EmptyTitle>无法加载委托</EmptyTitle>
             <EmptyDescription>
-              Reload to see its users and groups before you add or remove any.
+              在添加或移除任何用户和用户组之前，请先重新加载以查看列表。
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
@@ -97,7 +97,7 @@ export const IdentityDelegationSection = ({ machineIdentityId, machineIdentityNa
               isPending={isFetching}
               onClick={() => refetch().catch(() => {})}
             >
-              Reload
+              重新加载
             </Button>
           </EmptyContent>
         </Empty>
@@ -107,10 +107,9 @@ export const IdentityDelegationSection = ({ machineIdentityId, machineIdentityNa
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No users or groups yet</EmptyTitle>
+            <EmptyTitle>暂无用户或用户组</EmptyTitle>
             <EmptyDescription>
-              Manage the delegation to let this machine identity start sessions on behalf of users
-              and groups.
+              管理委托设置，允许此机器身份代表用户和用户组启动会话。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -120,8 +119,8 @@ export const IdentityDelegationSection = ({ machineIdentityId, machineIdentityNa
       <Table className="overflow-hidden rounded-md border border-border">
         <TableHeader>
           <TableRow>
-            <TableHead>User or Group</TableHead>
-            <TableHead>Added</TableHead>
+            <TableHead>用户或用户组</TableHead>
+            <TableHead>已添加</TableHead>
             <TableHead variant="action" />
           </TableRow>
         </TableHeader>
@@ -132,9 +131,9 @@ export const IdentityDelegationSection = ({ machineIdentityId, machineIdentityNa
                 <div className="flex min-w-0 items-center gap-2.5">
                   <UsersRoundIcon className="size-4 shrink-0 text-muted" />
                   <div className="min-w-0">
-                    <div className="truncate">All Project Members</div>
+                    <div className="truncate">所有项目成员</div>
                     <div className="truncate text-xs leading-4 text-muted">
-                      Every user in this project, including users added later
+                      此项目中的所有用户，包括之后添加的用户
                     </div>
                   </div>
                 </div>
@@ -182,18 +181,17 @@ export const IdentityDelegationSection = ({ machineIdentityId, machineIdentityNa
     <Card>
       <CardHeader>
         <CardTitle>
-          Delegation
+          委派
           <DocumentationLinkBadge href={AgentVaultDocsUrls.sessionsOnBehalfOfUsers} />
         </CardTitle>
         <CardDescription>
-          Lets this machine identity start sessions on behalf of these users and groups, using each
-          user&apos;s personal values. It can still start its own sessions.
+          允许此机器身份使用每位用户的个人值，代表这些用户和用户组启动会话。它仍可启动自己的会话。
         </CardDescription>
         {canEditDelegation && !isPending && !isLoadError && (
           <CardAction>
             <Button variant="av" onClick={() => setIsManageOpen(true)}>
               <UserCogIcon />
-              Manage Delegation
+              管理委托
             </Button>
           </CardAction>
         )}

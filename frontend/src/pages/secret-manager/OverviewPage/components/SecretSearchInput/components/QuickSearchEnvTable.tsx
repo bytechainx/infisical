@@ -14,9 +14,9 @@ export const QuickSearchEnvTable = ({ envName, children }: Props) => (
       <TableHeader>
         <TableRow>
           <TableHead className="w-8" />
-          <TableHead className="min-w-60">Name</TableHead>
-          <TableHead className="min-w-36">Location</TableHead>
-          <TableHead className="min-w-56">Metadata</TableHead>
+          <TableHead className="min-w-60">名称</TableHead>
+          <TableHead className="min-w-36">位置</TableHead>
+          <TableHead className="min-w-56">元数据</TableHead>
           <TableHead className="w-24" />
         </TableRow>
       </TableHeader>

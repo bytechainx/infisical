@@ -47,11 +47,11 @@ import { IDENTITY_AUTH_FORM_ID, IdentityFormTab } from "./types";
 const trustBundleDistributionSchema = z.discriminatedUnion("profile", [
   z.object({
     profile: z.literal(SpiffeTrustBundleProfile.STATIC),
-    bundle: z.string().trim().min(1, "CA Bundle JWKS is required for static configuration")
+    bundle: z.string().trim().min(1, "静态配置要求填写 CA 捆绑包 JWKS")
   }),
   z.object({
     profile: z.literal(SpiffeTrustBundleProfile.HTTPS_WEB_BUNDLE),
-    endpointUrl: z.string().trim().url("Must be a valid URL"),
+    endpointUrl: z.string().trim().url("必须是有效的 URL"),
     caCert: z.string().trim().optional().default(""),
     refreshHintSeconds: z.string().default("3600")
   })
@@ -59,9 +59,9 @@ const trustBundleDistributionSchema = z.discriminatedUnion("profile", [
 
 const buildSchema = (maxAccessTokenTTL: number) => {
   const common = z.object({
-    trustDomain: z.string().trim().min(1, "Trust domain is required"),
-    allowedSpiffeIds: z.string().trim().min(1, "Allowed SPIFFE IDs are required"),
-    allowedAudiences: z.string().trim().min(1, "Allowed audiences are required"),
+    trustDomain: z.string().trim().min(1, "必须填写信任域"),
+    allowedSpiffeIds: z.string().trim().min(1, "必须填写允许的 SPIFFE ID"),
+    allowedAudiences: z.string().trim().min(1, "必须填写允许的受众"),
     accessTokenTrustedIps: trustedIpsSchema,
     accessTokenTTL: accessTokenTtlSchema(maxAccessTokenTTL, "Access Token TTL"),
     accessTokenMaxTTL: accessTokenTtlSchema(maxAccessTokenTTL, "Access Token Max TTL"),
@@ -248,7 +248,7 @@ export const IdentitySpiffeAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
     reset();
@@ -267,8 +267,8 @@ export const IdentitySpiffeAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -277,19 +277,19 @@ export const IdentitySpiffeAuthForm = ({
               name="trustBundleDistribution.profile"
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="trustBundleProfile">Trust Bundle Profile</FieldLabel>
+                  <FieldLabel htmlFor="trustBundleProfile">信任包配置文件</FieldLabel>
                   <Select value={value} onValueChange={onChange}>
                     <SelectTrigger
                       id="trustBundleProfile"
                       className="w-full"
                       isError={Boolean(error)}
                     >
-                      <SelectValue placeholder="Select trust bundle profile" />
+                      <SelectValue placeholder="选择信任包配置文件" />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value={SpiffeTrustBundleProfile.STATIC}>Static</SelectItem>
+                      <SelectItem value={SpiffeTrustBundleProfile.STATIC}>静态</SelectItem>
                       <SelectItem value={SpiffeTrustBundleProfile.HTTPS_WEB_BUNDLE}>
-                        HTTPS Web Bundle
+                        HTTPS Web 捆绑包
                       </SelectItem>
                     </SelectContent>
                   </Select>
@@ -302,7 +302,7 @@ export const IdentitySpiffeAuthForm = ({
               name="trustDomain"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="trustDomain">Trust Domain</FieldLabel>
+                  <FieldLabel htmlFor="trustDomain">信任域</FieldLabel>
                   <Input
                     {...field}
                     id="trustDomain"
@@ -323,27 +323,27 @@ export const IdentitySpiffeAuthForm = ({
                     htmlFor="allowedSpiffeIds"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Allowed SPIFFE IDs
+                    允许的 SPIFFE ID
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
                         <div className="flex flex-col gap-2">
-                          <p>Comma-separated list of SPIFFE IDs allowed to authenticate.</p>
+                          <p>允许进行身份验证的 SPIFFE ID 列表（以英文逗号分隔）。</p>
                           <div className="flex flex-col gap-2 border-t border-foreground/10 pt-2">
-                            <p className="text-accent">Glob patterns supported:</p>
+                            <p className="text-accent">支持的 Glob 模式：</p>
                             <div className="flex items-center gap-1.5">
                               <code className="rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-xs">
                                 *
                               </code>
-                              <span>matches a single path segment</span>
+                              <span>匹配单个路径段</span>
                             </div>
                             <div className="flex items-center gap-1.5">
                               <code className="rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-xs">
                                 **
                               </code>
-                              <span>matches across multiple segments</span>
+                              <span>跨多个分段匹配</span>
                             </div>
                           </div>
                         </div>
@@ -365,12 +365,12 @@ export const IdentitySpiffeAuthForm = ({
               name="allowedAudiences"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="allowedAudiences">Allowed Audiences</FieldLabel>
+                  <FieldLabel htmlFor="allowedAudiences">允许的受众</FieldLabel>
                   <Input
                     {...field}
                     id="allowedAudiences"
                     type="text"
-                    placeholder="Comma-separated (e.g. aud1, aud2)"
+                    placeholder="以英文逗号分隔（例如 aud1, aud2）"
                     isError={Boolean(error)}
                   />
                   <FieldError>{error?.message}</FieldError>
@@ -387,7 +387,7 @@ export const IdentitySpiffeAuthForm = ({
                     <TextArea
                       {...field}
                       id="trustBundleBundle"
-                      placeholder="Paste the output of spire-server bundle show -format spiffe"
+                      placeholder="粘贴 spire-server bundle show -format spiffe 的输出"
                       isError={Boolean(error)}
                     />
                     <FieldError>{error?.message}</FieldError>
@@ -402,7 +402,7 @@ export const IdentitySpiffeAuthForm = ({
                   name="trustBundleDistribution.endpointUrl"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="trustBundleEndpointUrl">Bundle Endpoint URL</FieldLabel>
+                      <FieldLabel htmlFor="trustBundleEndpointUrl">Bundle 端点 URL</FieldLabel>
                       <Input
                         {...field}
                         id="trustBundleEndpointUrl"
@@ -420,7 +420,7 @@ export const IdentitySpiffeAuthForm = ({
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="trustBundleCaCert">
-                        Root CA Certificate (optional)
+                        根 CA 证书（可选）
                       </FieldLabel>
                       <TextArea
                         {...field}
@@ -438,7 +438,7 @@ export const IdentitySpiffeAuthForm = ({
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="trustBundleRefreshHint">
-                        Bundle Refresh Hint (seconds)
+                        Bundle 刷新提示（秒）
                       </FieldLabel>
                       <Input
                         {...field}
@@ -464,7 +464,7 @@ export const IdentitySpiffeAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

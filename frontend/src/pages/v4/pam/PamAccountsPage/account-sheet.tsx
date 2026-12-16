@@ -93,7 +93,7 @@ const sameDraft = (a: Draft, b: Draft) => JSON.stringify(a) === JSON.stringify(b
 
 const fieldValue = (field: TPamFieldDescriptor, value: unknown) => {
   if (typeof value === "boolean") return value ? "Enabled" : "Disabled";
-  if (field.widget === PamFieldWidget.Textarea) return <Badge tone="ok">Configured</Badge>;
+  if (field.widget === PamFieldWidget.Textarea) return <Badge tone="ok">已配置</Badge>;
   return <MiddleTruncate text={String(value)} mono />;
 };
 
@@ -232,9 +232,9 @@ const AccountForm = ({
           }}
         >
           <Stack gap={24}>
-            <FieldSet legend="General">
+            <FieldSet legend="常规">
               <Stack gap={16}>
-                <Field label="Name" error={errors.name}>
+                <Field label="名称" error={errors.name}>
                   <Input
                     autoComplete="off"
                     value={draft.name}
@@ -245,7 +245,7 @@ const AccountForm = ({
                     }}
                   />
                 </Field>
-                <Field label="Description" optional>
+                <Field label="描述" optional>
                   <Textarea
                     rows={2}
                     value={draft.description}
@@ -254,17 +254,17 @@ const AccountForm = ({
                     }
                   />
                 </Field>
-                <Field label="Folder" error={errors.folderId}>
+                <Field label="文件夹" error={errors.folderId}>
                   <Combobox
-                    label="Folder"
+                    label="文件夹"
                     value={draft.folderId}
                     options={folders.map(({ id, name }) => ({ value: id, label: name }))}
                     onChange={(folderId) => setDirtyDraft({ ...draft, folderId })}
                   />
                 </Field>
-                <Field label="Template" error={errors.templateId}>
+                <Field label="模板" error={errors.templateId}>
                   <Combobox
-                    label="Template"
+                    label="模板"
                     value={draft.templateId}
                     options={templateOptions}
                     onChange={(templateId) => setDirtyDraft({ ...draft, templateId })}
@@ -272,7 +272,7 @@ const AccountForm = ({
                 </Field>
               </Stack>
             </FieldSet>
-            <FieldSet legend="Connection details">
+            <FieldSet legend="连接详情">
               <SchemaFields
                 group="connectionDetails"
                 metadata={metadata}
@@ -285,7 +285,7 @@ const AccountForm = ({
               />
             </FieldSet>
             {metadata.credentialFields.length > 0 && (
-              <FieldSet legend="Credentials">
+              <FieldSet legend="凭据">
                 <Stack gap={16}>
                   <SchemaFields
                     group="credentials"
@@ -346,8 +346,8 @@ const AccountTabBody = ({
           <EmptyState
             size="sm"
             icon="alert"
-            title="Could not load this account"
-            description={errorMessage(error) || "Please try again."}
+            title="无法加载此账户"
+            description={errorMessage(error) || "请重试。"}
           />
         ) : (
           <Stack gap={12}>
@@ -452,7 +452,7 @@ export const AccountSheet = ({
           <Inline gap={8} align="center" wrap={false}>
             {definition.label}
             <Badge tone="warn" dot size="sm">
-              Needs setup
+              需要配置
             </Badge>
           </Inline>
         ) : (
@@ -486,13 +486,13 @@ export const AccountSheet = ({
           <SheetAside
             mainLabel="Account"
             media={metadata && <ProviderLogo icon={metadata.icon} alt={metadata.name} />}
-            title={account?.name ?? "Account"}
+            title={account?.name ?? "账户"}
             description={account?.folderName}
             badges={
               metadata && (
                 <>
                   <Badge tone="outline">{metadata.name}</Badge>
-                  {account?.isStale && <Badge tone="soft">Stale</Badge>}
+                  {account?.isStale && <Badge tone="soft">已失效</Badge>}
                 </>
               )
             }
@@ -516,7 +516,7 @@ export const AccountSheet = ({
             tabs={
               activeTab && (
                 <Tabs value={activeTab} onChange={guard.requestTab}>
-                  <TabsList aria-label="Account sections">
+                  <TabsList aria-label="账户分区">
                     {tabs.map(({ value, label }) => (
                       <TabsTrigger
                         key={value}
@@ -549,7 +549,7 @@ export const AccountSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved account changes will be lost."
+        description="您未保存的账户更改将会丢失。"
       />
     </>
   );

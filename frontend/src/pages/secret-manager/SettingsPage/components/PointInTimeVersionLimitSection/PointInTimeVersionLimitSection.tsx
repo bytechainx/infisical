@@ -51,7 +51,7 @@ export const PointInTimeVersionLimitSection = () => {
     });
 
     createNotification({
-      text: "Successfully updated version limit",
+      text: "版本限制更新成功",
       type: "success"
     });
   };
@@ -60,10 +60,9 @@ export const PointInTimeVersionLimitSection = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Version Retention</CardTitle>
+        <CardTitle>版本保留</CardTitle>
         <CardDescription>
-          This defines the maximum number of recent secret versions to keep per folder. Excess
-          versions will be removed at midnight (UTC) each day.
+          此处定义每个文件夹保留的最近密钥版本的最大数量。超出部分将在每天午夜（UTC）移除。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -74,7 +73,7 @@ export const PointInTimeVersionLimitSection = () => {
             name="pitVersionLimit"
             render={({ field, fieldState: { error } }) => (
               <Field className="max-w-xs">
-                <FieldLabel htmlFor="pitVersionLimit">Recent versions to keep</FieldLabel>
+                <FieldLabel htmlFor="pitVersionLimit">保留的最近版本数</FieldLabel>
                 <Input
                   id="pitVersionLimit"
                   type="number"
@@ -95,7 +94,7 @@ export const PointInTimeVersionLimitSection = () => {
             isPending={isSubmitting}
             isDisabled={!isAdmin || !isDirty}
           >
-            Save
+            保存
           </Button>
         </form>
       </CardContent>

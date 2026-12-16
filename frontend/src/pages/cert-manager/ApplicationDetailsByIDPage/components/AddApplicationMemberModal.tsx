@@ -47,17 +47,17 @@ const APP_ROLES: AppRoleOption[] = [
   {
     slug: "admin",
     name: "Admin",
-    description: "Manage members, profiles, and approval policies for this application."
+    description: "管理此应用程序的成员、配置文件和审批策略。"
   },
   {
     slug: "operator",
     name: "Operator",
-    description: "Issue certificates and submit approval requests for this application."
+    description: "为此应用颁发证书并提交审批请求。"
   },
   {
     slug: "auditor",
     name: "Auditor",
-    description: "View certificates, members, and activity on this application."
+    description: "查看此应用的证书、成员和活动。"
   }
 ];
 
@@ -70,22 +70,19 @@ const runSequential = async <T,>(items: T[], fn: (item: T) => Promise<void>): Pr
 
 const NoUserOptions = () => (
   <p>
-    No matching members. Grant users access from the Access Control page, then return here to attach
-    them to this Application.
+    无匹配的成员。请先在“访问控制”页面为用户授予访问权限，然后返回此处将其关联到此应用。
   </p>
 );
 
 const NoIdentityOptions = () => (
   <p>
-    No matching identities. Grant machine identities access from the Access Control page, then
-    return here to attach them to this Application.
+    无匹配的身份。请先在“访问控制”页面为机器身份授予访问权限，然后返回此处将其关联到此应用。
   </p>
 );
 
 const NoGroupOptions = () => (
   <p>
-    No matching groups. Grant groups access from the Access Control page, then return here to attach
-    them to this Application.
+    无匹配的用户组。请先在“访问控制”页面为用户组授予访问权限，然后返回此处将其关联到此应用。
   </p>
 );
 
@@ -219,7 +216,7 @@ export const AddApplicationMemberModal = ({
       const names = result.unresolved.map((id) => labelById.get(id) ?? id);
       createNotification({
         type: "warning",
-        text: `Couldn't add ${names.length === 1 ? "this user" : "these users"}: ${names.join(", ")}. Grant them access from the Access Control page and try again.`
+        text: `无法添加 ${names.length === 1 ? "this user" : "these users"}：${names.join(", ")}。请在访问控制页面为其授予权限后重试。`
       });
     }
   };
@@ -244,12 +241,12 @@ export const AddApplicationMemberModal = ({
       if (type === "user") await submitUsers();
       if (type === "identity") await submitIdentities();
       if (type === "group") await submitGroups();
-      createNotification({ type: "success", text: "Members added" });
+      createNotification({ type: "success", text: "已添加成员" });
       handleClose(false);
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to add members"
+        text: err instanceof Error ? err.message : "添加成员失败"
       });
     } finally {
       setSubmitting(false);
@@ -257,9 +254,9 @@ export const AddApplicationMemberModal = ({
   };
 
   const TYPE_OPTIONS: { value: ActorType; label: string; icon: typeof UserIcon }[] = [
-    { value: "user", label: "Users", icon: UserIcon },
-    { value: "identity", label: "Machine Identities", icon: HardDriveIcon },
-    { value: "group", label: "Groups", icon: UsersIcon }
+    { value: "user", label: "用户", icon: UserIcon },
+    { value: "identity", label: "机器身份", icon: HardDriveIcon },
+    { value: "group", label: "组", icon: UsersIcon }
   ];
 
   const selectedByType: Record<ActorType, number> = {
@@ -285,10 +282,9 @@ export const AddApplicationMemberModal = ({
       >
         <DialogContent isPending={submitting}>
           <DialogHeader>
-            <DialogTitle>Add Member</DialogTitle>
+            <DialogTitle>添加成员</DialogTitle>
             <DialogDescription>
-              Grant access to this Application. Select existing members, identities, or groups to
-              attach. New members must first be granted access from the Access Control page.
+              授予对此应用的访问权限。选择现有成员、身份或用户组进行关联。新成员必须先从“访问控制”页面获得访问权限。
             </DialogDescription>
           </DialogHeader>
 
@@ -324,7 +320,7 @@ export const AddApplicationMemberModal = ({
 
                 {type === "user" && (
                   <Field>
-                    <FieldLabel htmlFor={memberSelectId}>Users</FieldLabel>
+                    <FieldLabel htmlFor={memberSelectId}>用户</FieldLabel>
                     <Combobox
                       id={memberSelectId}
                       multiple
@@ -334,7 +330,7 @@ export const AddApplicationMemberModal = ({
                       onValueChange={setSelectedUsers}
                       getOptionValue={(option) => option.value}
                       getOptionLabel={(option) => option.label}
-                      placeholder="Select existing members…"
+                      placeholder="选择现有成员..."
                       emptyMessage={<NoUserOptions />}
                     />
                   </Field>
@@ -342,7 +338,7 @@ export const AddApplicationMemberModal = ({
 
                 {type === "identity" && (
                   <Field>
-                    <FieldLabel htmlFor={memberSelectId}>Machine Identities</FieldLabel>
+                    <FieldLabel htmlFor={memberSelectId}>机器身份</FieldLabel>
                     <Combobox
                       id={memberSelectId}
                       multiple
@@ -352,7 +348,7 @@ export const AddApplicationMemberModal = ({
                       onValueChange={setSelectedIdentities}
                       getOptionValue={(option) => option.value}
                       getOptionLabel={(option) => option.label}
-                      placeholder="Select existing identities…"
+                      placeholder="选择现有身份..."
                       emptyMessage={<NoIdentityOptions />}
                     />
                   </Field>
@@ -360,7 +356,7 @@ export const AddApplicationMemberModal = ({
 
                 {type === "group" && (
                   <Field>
-                    <FieldLabel htmlFor={memberSelectId}>Groups</FieldLabel>
+                    <FieldLabel htmlFor={memberSelectId}>组</FieldLabel>
                     <Combobox
                       id={memberSelectId}
                       multiple
@@ -370,14 +366,14 @@ export const AddApplicationMemberModal = ({
                       onValueChange={setSelectedGroups}
                       getOptionValue={(option) => option.value}
                       getOptionLabel={(option) => option.label}
-                      placeholder="Select groups…"
+                      placeholder="选择用户组..."
                       emptyMessage={<NoGroupOptions />}
                     />
                   </Field>
                 )}
 
                 <Field>
-                  <FieldLabel htmlFor={roleSelectId}>Role</FieldLabel>
+                  <FieldLabel htmlFor={roleSelectId}>角色</FieldLabel>
                   <Combobox
                     id={roleSelectId}
                     options={APP_ROLES}
@@ -399,7 +395,7 @@ export const AddApplicationMemberModal = ({
 
             <DialogFooter>
               <Button variant="ghost" isDisabled={submitting} onClick={requestDiscard}>
-                Cancel
+                取消
               </Button>
               <Button
                 variant="project"
@@ -407,7 +403,7 @@ export const AddApplicationMemberModal = ({
                 isPending={submitting}
                 type="submit"
               >
-                Add Member{selectedCount > 1 ? "s" : ""}
+                添加成员{selectedCount > 1 ? "s" : ""}
               </Button>
             </DialogFooter>
           </form>
@@ -417,8 +413,8 @@ export const AddApplicationMemberModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Member Changes?"
-        description="Your pending member selection will be lost."
+        title="确定要放弃成员更改吗？"
+        description="您待处理的成员选择将丢失。"
       />
     </>
   );

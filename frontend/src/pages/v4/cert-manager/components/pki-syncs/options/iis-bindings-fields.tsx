@@ -52,7 +52,7 @@ export function PkiSyncIisBindingsFields() {
             key={bindings.keys[index]}
             variant="framed"
             size="sm"
-            title={`Binding ${index + 1}`}
+            title={`绑定 ${index + 1}`}
             action={
               <Button
                 type="button"
@@ -60,18 +60,18 @@ export function PkiSyncIisBindingsFields() {
                 size="icon"
                 icon="trash"
                 iconOnly
-                aria-label={`Remove binding ${index + 1}`}
+                aria-label={`移除绑定 ${index + 1}`}
                 onClick={() => bindings.remove(index)}
               />
             }
           >
             <Stack gap={16}>
               <Grid columns={2} gap={16}>
-                <TextField name={`${path}.siteName`} label="Site" placeholder="Default Web Site" />
+                <TextField name={`${path}.siteName`} label="站点" placeholder="Default Web Site" />
                 <Field
-                  label="Hostname"
+                  label="主机名"
                   optional={!isSniOn}
-                  description="Leave empty to answer requests for any hostname on this IP address and port. SNI needs a hostname."
+                  description="留空以响应此 IP 地址和端口上任何主机名的请求。SNI 需要指定主机名。"
                   error={hostnameError}
                 >
                   <Input
@@ -84,8 +84,8 @@ export function PkiSyncIisBindingsFields() {
                     autoComplete="off"
                   />
                 </Field>
-                <TextField name={`${path}.ipAddress`} label="IP address" placeholder="*" mono />
-                <TextField name={`${path}.port`} label="Port" placeholder="443" numeric />
+                <TextField name={`${path}.ipAddress`} label="IP 地址" placeholder="*" mono />
+                <TextField name={`${path}.port`} label="端口" placeholder="443" numeric />
               </Grid>
               <Switch
                 label="SNI"
@@ -105,10 +105,10 @@ export function PkiSyncIisBindingsFields() {
           disabledReason={atLimit ? `A sync holds up to ${MAX_IIS_BINDINGS} bindings` : undefined}
           onClick={() => bindings.append({ ...EMPTY_IIS_BINDING_ROW })}
         >
-          Add binding
+          添加绑定
         </Button>
       </div>
-      <SmallText muted>Up to {MAX_IIS_BINDINGS} bindings.</SmallText>
+      <SmallText muted>最多 {MAX_IIS_BINDINGS} 绑定。</SmallText>
       {isSavedBindingRemoved && <Alert tone="info">{REMOVED_IIS_BINDING_NOTICE}</Alert>}
     </Stack>
   );

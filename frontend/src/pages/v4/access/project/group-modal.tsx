@@ -88,20 +88,20 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
 
   const cancel = (
     <Button variant="ghost" onClick={onClose}>
-      Cancel
+      取消
     </Button>
   );
   let body: ReactNode;
   let footer: ReactNode;
   if (loading) {
     body = (
-      <Stack gap={16} role="status" aria-label="Loading groups and roles">
+      <Stack gap={16} role="status" aria-label="正在加载用户组和角色">
         <Stack gap={8}>
-          <span>Group</span>
+          <span>组</span>
           <Skeleton width="100%" height={32} />
         </Stack>
         <Stack gap={8}>
-          <span>Role</span>
+          <span>角色</span>
           <Skeleton width="100%" height={32} />
         </Stack>
       </Stack>
@@ -110,7 +110,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
       <>
         {cancel}
         <Button variant="accent" loading>
-          Add
+          添加
         </Button>
       </>
     );
@@ -118,8 +118,8 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
     body = (
       <p className={styles.notice}>
         {totalOrgGroups === 0
-          ? "Your organization has no groups yet. Create one at the organization level first."
-          : "Every organization group is already added. Create another at the organization level first."}
+          ? "您的组织尚未创建任何用户组。请先在组织级别创建一个用户组。"
+          : "所有组织用户组均已添加。请先在组织级别创建其他用户组。"}
       </p>
     );
     footer = (
@@ -130,7 +130,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
           go(accessLinks.org(orgId, OrgAccessControlTabSections.Groups));
         }}
       >
-        Go to organization groups
+        前往组织用户组
         <Icon icon={ArrowRightIcon} />
       </Button>
     );
@@ -150,17 +150,17 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
       >
         <Stack gap={16}>
           <Field
-            label="Group"
+            label="组"
             error={groupError}
             description={
               totalOrgGroups > GROUP_PAGE_SIZE
-                ? "Search by name to find groups that are not listed."
+                ? "按名称搜索未列出的用户组。"
                 : undefined
             }
           >
             <Combobox
-              label="Group"
-              placeholder="Select group..."
+              label="组"
+              placeholder="选择用户组..."
               emptyText={groupsEmptyText}
               loading={searching}
               options={
@@ -172,11 +172,11 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
               onChange={setGroupId}
             />
           </Field>
-          <Field label="Role" error={roleError}>
+          <Field label="角色" error={roleError}>
             <Combobox
-              label="Role"
-              placeholder="Select role..."
-              emptyText="No roles found"
+              label="角色"
+              placeholder="选择角色..."
+              emptyText="未找到角色"
               options={roleOptions(roles.data ?? [])}
               value={role ?? ""}
               invalid={Boolean(roleError)}
@@ -190,7 +190,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
       <>
         {cancel}
         <Button variant="accent" type="submit" form={FORM_ID} loading={pending}>
-          Add
+          添加
         </Button>
       </>
     );
@@ -199,7 +199,7 @@ const Content = ({ projectId, onClose }: { projectId: string; onClose: () => voi
   return (
     <DialogContent pending={pending}>
       <DialogHeader>
-        <DialogTitle>{`Add group to ${accessNoun(scope.projectType)}`}</DialogTitle>
+        <DialogTitle>{`将用户组添加到 ${accessNoun(scope.projectType)}`}</DialogTitle>
       </DialogHeader>
       {body}
       <DialogFooter>{footer}</DialogFooter>
@@ -236,15 +236,15 @@ export const RemoveGroupDialog = ({
   const removeGroup = useV4Adapter("access").useRemoveProjectGroup();
   return (
     <AlertDialog open={Boolean(group)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="remove">
+      <AlertDialogContent tone="danger" confirmText="移除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Remove "${group?.name ?? ""}" from ${accessNoun(scope.projectType)}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`从 ${accessNoun(scope.projectType)} 中移除“${group?.name ?? ""}”？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Members lose access granted through this group. You can add it again later.
+            成员将失去通过此用户组授予的访问权限。您稍后可以重新添加。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -263,7 +263,7 @@ export const RemoveGroupDialog = ({
               }
             }}
           >
-            Remove group
+            移除用户组
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

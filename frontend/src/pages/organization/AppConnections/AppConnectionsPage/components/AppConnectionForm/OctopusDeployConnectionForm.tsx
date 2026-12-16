@@ -59,21 +59,20 @@ export const OctopusDeployConnectionForm = ({ appConnection, onSubmit }: Props) 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.OctopusDeploy].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.OctopusDeploy].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)} id="method">
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(OctopusDeployConnectionMethod).map((method) => {
@@ -96,13 +95,13 @@ export const OctopusDeployConnectionForm = ({ appConnection, onSubmit }: Props) 
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Octopus Deploy Instance URL
+                Octopus Deploy 实例 URL
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The URL of the Octopus Deploy Connect Server instance to authenticate with.
+                    用于进行身份验证的 Octopus Deploy Connect Server 实例 URL。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -122,7 +121,7 @@ export const OctopusDeployConnectionForm = ({ appConnection, onSubmit }: Props) 
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key">Octopus Deploy API Key</FieldLabel>
+              <FieldLabel htmlFor="api-key">Octopus Deploy API 密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-key-error" : undefined}
                 id="api-key"

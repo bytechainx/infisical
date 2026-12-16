@@ -65,7 +65,7 @@ export const GroupContainer = ({
         {unsavedCount > 0 && (
           <Badge variant="warning" className="ml-auto">
             <PencilIcon />
-            {unsavedCount} Unsaved Change{unsavedCount !== 1 ? "s" : ""}
+            {unsavedCount} 未保存的更改{unsavedCount !== 1 ? "s" : ""}
           </Badge>
         )}
       </AccordionTrigger>
@@ -88,11 +88,11 @@ export const GroupContainer = ({
               <div className="flex grow items-center justify-end gap-3">
                 {field.hasEnvEntry && (
                   <Tooltip>
-                    <TooltipTrigger aria-label="Environment variable override warning">
+                    <TooltipTrigger aria-label="环境变量覆盖警告">
                       <TriangleAlert className="size-4 text-warning" />
                     </TooltipTrigger>
                     <TooltipContent>
-                      Setting this value overrides an existing environment variable.
+                      设置此值将覆盖现有的环境变量。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -189,7 +189,7 @@ export const EnvironmentPageForm = () => {
 
       createNotification({
         type: "success",
-        text: "Environment overrides updated successfully. It can take up to a minute to take effect."
+        text: "环境覆盖已成功更新。可能需要最多 1 分钟才能生效。"
       });
 
       reset(formData);
@@ -212,12 +212,11 @@ export const EnvironmentPageForm = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Overrides
+          覆盖项
           <DocumentationLinkBadge href="https://infisical.com/docs/self-hosting/configuration/envars#environment-variable-overrides" />
         </CardTitle>
         <CardDescription>
-          Override specific environment variables. Saved values may take up to a minute to propagate
-          to every container.
+          覆盖特定环境变量。保存的值可能需要最多一分钟才能同步到每个容器。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -230,7 +229,7 @@ export const EnvironmentPageForm = () => {
             selectionLabel={`${dirtyCount} unsaved change${dirtyCount !== 1 ? "s" : ""}`}
             clearLabel="Discard"
             iconOnlyClear={false}
-            aria-label="Unsaved change actions"
+            aria-label="未保存的更改操作"
           >
             <Button
               variant="neutral"
@@ -241,15 +240,15 @@ export const EnvironmentPageForm = () => {
               isDisabled={isSubmitting || !isDirty}
             >
               <SaveIcon />
-              Save
+              保存
             </Button>
           </SelectedActionBar>
           <DiscardChangesAlertDialog
             open={isDiscardDialogOpen}
             onOpenChange={setIsDiscardDialogOpen}
             onDiscard={confirmDiscard}
-            title="Discard Changes?"
-            description="Your unsaved changes to these environment overrides will be lost."
+            title="放弃更改？"
+            description="您对这些环境覆盖配置未保存的更改将丢失。"
           />
           <DiscardChangesAlertDialog
             open={navigationBlocker.status === "blocked"}
@@ -257,18 +256,18 @@ export const EnvironmentPageForm = () => {
               if (!open) navigationBlocker.reset?.();
             }}
             onDiscard={() => navigationBlocker.proceed?.()}
-            title="Discard Changes?"
-            description="You have unsaved changes to these environment overrides. Leaving this page will discard them."
+            title="放弃更改？"
+            description="您对这些环境覆盖配置有未保存的更改。离开此页面将丢弃这些更改。"
           />
           <InputGroup>
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
             <InputGroupInput
-              aria-label="Search environment variables"
+              aria-label="搜索环境变量"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search keys and descriptions"
+              placeholder="搜索密钥和描述"
             />
           </InputGroup>
           <Accordion

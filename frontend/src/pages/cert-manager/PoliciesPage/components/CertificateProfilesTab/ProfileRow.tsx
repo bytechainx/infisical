@@ -56,7 +56,7 @@ export const ProfileRow = ({ profile, onEditProfile, onCloneProfile, onDeletePro
     if (!(await copyToClipboardOrNotify(profile.id))) return;
     setIsIdCopied.on();
     createNotification({
-      text: "Profile ID copied to clipboard",
+      text: "配置文件 ID 已复制到剪贴板",
       type: "info"
     });
 
@@ -94,7 +94,7 @@ export const ProfileRow = ({ profile, onEditProfile, onCloneProfile, onDeletePro
       <TableCell className="text-start">
         <span className="text-sm">
           {profile.issuerType === IssuerType.SELF_SIGNED
-            ? "Self-signed"
+            ? "自签名"
             : profile.certificateAuthority?.isExternal
               ? profile.certificateAuthority.name
               : caData?.configuration.friendlyName ||
@@ -117,14 +117,14 @@ export const ProfileRow = ({ profile, onEditProfile, onCloneProfile, onDeletePro
       <TableCell className="text-right" data-row-interactive>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label="Profile actions">
+            <IconButton variant="ghost" size="xs" aria-label="配置文件操作">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-40" align="end" sideOffset={2}>
             <DropdownMenuItem onClick={() => handleCopyId()}>
               {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-              Copy Profile ID
+              复制配置文件 ID
             </DropdownMenuItem>
             <ProjectPermissionCan
               I={ProjectPermissionCertificateProfileActions.Edit}
@@ -139,7 +139,7 @@ export const ProfileRow = ({ profile, onEditProfile, onCloneProfile, onDeletePro
                     }}
                   >
                     <PencilIcon />
-                    Edit Profile
+                    编辑配置文件
                   </DropdownMenuItem>
                 )
               }
@@ -157,7 +157,7 @@ export const ProfileRow = ({ profile, onEditProfile, onCloneProfile, onDeletePro
                     }}
                   >
                     <CopyPlusIcon />
-                    Clone Profile
+                    克隆配置文件
                   </DropdownMenuItem>
                 )
               }
@@ -176,7 +176,7 @@ export const ProfileRow = ({ profile, onEditProfile, onCloneProfile, onDeletePro
                     }}
                   >
                     <Trash2Icon />
-                    Delete Profile
+                    删除配置文件
                   </DropdownMenuItem>
                 )
               }

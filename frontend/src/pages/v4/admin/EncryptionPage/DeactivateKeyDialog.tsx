@@ -68,44 +68,43 @@ export const DeactivateKeyDialog = ({
     <AlertDialog open={open} onOpenChange={close}>
       <AlertDialogContent tone="danger" icon="lock" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Deactivate the previous key</AlertDialogTitle>
+          <AlertDialogTitle>停用之前的密钥</AlertDialogTitle>
           <AlertDialogDescription>
-            {`The key ${expiring.label ?? "from your last rotation"} stops opening this database. It stays in the key history so you can tell which archived key a restored backup needs.`}
+            {`密钥 ${expiring.label ?? "from your last rotation"} 将不再用于打开此数据库。它会保留在密钥历史记录中，以便您确认恢复备份时需要使用哪个归档密钥。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <Stack gap={16}>
           {straggler ? (
-            <Alert tone="warn" title="An instance may still be running on this key">
-              {`One last started on it ${new Date(expiring.lastResolvedAt!).toLocaleString()}. That is the last time the key was used. Check your fleet before continuing: any instance that hasn't restarted onto the new key will fail to start.`}
+            <Alert tone="warn" title="可能仍有实例正在使用此密钥运行">
+              {`最近一次使用它启动是在 ${new Date(expiring.lastResolvedAt!).toLocaleString()}。那是该密钥最后一次被使用的时间。继续前请检查您的集群：任何尚未重启并切换至新密钥的实例都将启动失败。`}
             </Alert>
           ) : (
-            <Alert tone="ok" title="No instance is running on this key">
-              Nothing has started on it since the rotation. Instances that have not restarted yet
-              will not have reported.
+            <Alert tone="ok" title="此密钥上没有正在运行的实例">
+              自轮换以来尚无实例使用它启动。尚未重启的实例不会上报状态。
             </Alert>
           )}
           {straggler && (
             <Checkbox
               checked={overrideStraggler}
               onChange={setOverrideStraggler}
-              label="I have verified that no Infisical instance is still running with the old key, and I understand that any instance that has not been given the new key will fail its next restart."
+              label="我已确认没有 Infisical 实例仍在使用旧密钥运行，并且我理解任何未配置新密钥的实例在下次重启时都将失败。"
             />
           )}
           <Checkbox
             checked={acknowledged}
             onChange={setAcknowledged}
-            label="I have archived the old key somewhere I can recover it. Database backups taken before this rotation can only be opened with it, and it cannot be recovered from here."
+            label="我已将旧密钥归档到可恢复的位置。此轮换之前进行的数据库备份只能使用该旧密钥打开，且无法从此页面恢复。"
           />
         </Stack>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Button
             variant="destructive"
             disabledReason={blocked}
             loading={pending}
             onClick={deactivate}
           >
-            Deactivate key
+            停用密钥
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

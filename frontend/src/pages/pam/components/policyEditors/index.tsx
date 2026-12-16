@@ -28,11 +28,11 @@ const CommandBlockingEditor = ({ accountType, ...props }: PolicyEditorProps) => 
 );
 
 const MaxAccessDurationEditor = (props: PolicyEditorProps) => (
-  <DurationPolicyEditor {...props} placeholder="e.g. 3600 (defaults to 7 days if empty)" />
+  <DurationPolicyEditor {...props} placeholder="例如 3600（留空则默认为 7 天）" />
 );
 
 const MaxRowsReturnedEditor = (props: PolicyEditorProps) => (
-  <DurationPolicyEditor {...props} placeholder="e.g. 1000 (no limit if empty)" />
+  <DurationPolicyEditor {...props} placeholder="例如 1000（留空表示无限制）" />
 );
 
 export const POLICY_EDITORS: Partial<Record<PamPolicyType, ComponentType<PolicyEditorProps>>> = {

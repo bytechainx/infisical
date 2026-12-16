@@ -162,11 +162,11 @@ export const BillingPage = () => {
     if (checkout === "success") {
       createNotification({
         type: "success",
-        text: "Subscription started. It may take a moment to appear here."
+        text: "订阅已开启，可能需要片刻才会在此处显示。"
       });
       refreshEntitlements.mutate({ orgId: selectedOrgId });
     } else if (checkout === "canceled") {
-      createNotification({ type: "info", text: "Checkout was canceled." });
+      createNotification({ type: "info", text: "结账已取消。" });
     }
     window.history.replaceState({}, "", window.location.pathname);
   }, []);
@@ -263,7 +263,7 @@ export const BillingPage = () => {
           if (result.outcome === "upgraded") {
             createNotification({
               type: "success",
-              text: "Payment confirmed. It may take a moment for your plan to update here."
+              text: "付款已确认。此处套餐状态的更新可能需要片刻时间。"
             });
             return;
           }

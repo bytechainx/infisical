@@ -88,7 +88,7 @@ export const AuditLogsRetentionSection = () => {
     });
 
     createNotification({
-      text: "Successfully updated audit logs retention period",
+      text: "审计日志保留期更新成功",
       type: "success"
     });
   };
@@ -105,11 +105,11 @@ export const AuditLogsRetentionSection = () => {
       <form onSubmit={handleSubmit(handleAuditLogsRetentionSubmit)} autoComplete="off">
         <Card>
           <CardHeader>
-            <CardTitle>Audit Logs Retention</CardTitle>
+            <CardTitle>审计日志保留</CardTitle>
             <CardDescription>
               {isOrgScopedProduct(currentProject.type)
-                ? `Set the number of days to keep your ${getProjectTitle(currentProject.type)} audit logs.`
-                : "Set the number of days to keep your project audit logs."}
+                ? `设置保留您的 ${getProjectTitle(currentProject.type)} 审计日志的天数。`
+                : "设置保留项目审计日志的天数。"}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -119,12 +119,12 @@ export const AuditLogsRetentionSection = () => {
               name="auditLogsRetentionDays"
               render={({ field, fieldState: { error } }) => (
                 <Field className="max-w-xs" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="audit-logs-retention-days">Number of days</FieldLabel>
+                  <FieldLabel htmlFor="audit-logs-retention-days">天数</FieldLabel>
                   <Input
                     id="audit-logs-retention-days"
                     {...field}
                     value={isPlanRetentionUnlimited && !field.value ? "" : field.value}
-                    placeholder={isPlanRetentionUnlimited ? "Unlimited" : undefined}
+                    placeholder={isPlanRetentionUnlimited ? "无限" : undefined}
                     type="number"
                     min={1}
                     step={1}
@@ -133,7 +133,7 @@ export const AuditLogsRetentionSection = () => {
                   />
                   {isPlanRetentionUnlimited && (
                     <FieldDescription>
-                      Leave empty to use your plan&apos;s retention, which has no limit.
+                      留空将使用您方案的保留策略（无保留期限限制）。
                     </FieldDescription>
                   )}
                   <FieldError>{error?.message}</FieldError>
@@ -149,7 +149,7 @@ export const AuditLogsRetentionSection = () => {
               isPending={isSubmitting}
               isDisabled={!canEdit || !isDirty}
             >
-              Save Changes
+              保存更改
             </Button>
           </CardFooter>
         </Card>

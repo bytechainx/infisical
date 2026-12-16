@@ -21,10 +21,10 @@ const createSchema = (passwordPolicy: TPasswordPolicy) =>
   z
     .object({
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password")
+      confirmPassword: z.string().min(1, "请确认你的密码")
     })
     .refine(({ confirmPassword, password }) => confirmPassword === password, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -56,7 +56,7 @@ export const PasswordSetupPage = () => {
     try {
       await setupPassword.mutateAsync({ email, token: search.token, password: nextPassword });
       setIsRedirecting(true);
-      toast.success("Password successfully set", { description: "Redirecting to login..." });
+      toast.success("密码设置成功", { description: "正在重定向至登录..." });
       setTimeout(() => {
         window.location.href = v4Path("/login");
       }, 3000);
@@ -75,8 +75,8 @@ export const PasswordSetupPage = () => {
       <AuthPage
         variant="focused"
         pageTitle="Set Password"
-        title="Set a password"
-        description="Store it somewhere safe."
+        title="设置密码"
+        description="请将其妥善保存在安全的地方。"
       >
         <form onSubmit={handleSubmit(handleSetPassword)} noValidate>
           <Stack gap={16}>
@@ -95,7 +95,7 @@ export const PasswordSetupPage = () => {
               className="w-full"
               loading={isSubmitting || setupPassword.isPending || isRedirecting}
             >
-              Set password
+              设置密码
             </Button>
           </Stack>
         </form>

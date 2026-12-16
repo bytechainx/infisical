@@ -76,9 +76,9 @@ const CreateRelayDialog = ({
     >
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Create relay</DialogTitle>
+          <DialogTitle>创建中继</DialogTitle>
           <DialogDescription>
-            Generate an enrollment token for the relay on its detail page.
+            在该中继的详情页为其生成注册令牌。
           </DialogDescription>
         </DialogHeader>
         <form
@@ -112,7 +112,7 @@ const CreateRelayDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={errors.name}>
+            <Field label="名称" error={errors.name}>
               <Input
                 autoFocus
                 autoComplete="off"
@@ -122,11 +122,11 @@ const CreateRelayDialog = ({
                 onChange={(event) => setName(event.target.value)}
               />
             </Field>
-            <Field label="Host" error={errors.host}>
+            <Field label="主机" error={errors.host}>
               <Input
                 mono
                 autoComplete="off"
-                placeholder="10.0.0.5 or relay.example.com"
+                placeholder="10.0.0.5 或 relay.example.com"
                 value={host}
                 invalid={Boolean(errors.host)}
                 onChange={(event) => setHost(event.target.value)}
@@ -136,7 +136,7 @@ const CreateRelayDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="primary"
@@ -149,7 +149,7 @@ const CreateRelayDialog = ({
               undefined
             }
           >
-            Create relay
+            创建中继
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -187,14 +187,14 @@ export const RelaysPanel = ({
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete ${deleting?.name ?? "relay"}?`}
-        description="This permanently removes the relay from your organization and cannot be undone."
-        confirmText="delete"
+        title={`删除 ${deleting?.name ?? "relay"}？`}
+        description="此操作将从您的组织中永久移除该中继，且无法撤销。"
+        confirmText="删除"
         action="Delete relay"
         onConfirm={async () => {
           if (!deleting) return;
           await deleteRelay.mutateAsync(deleting.id);
-          toast({ tone: "ok", title: "Successfully deleted relay" });
+          toast({ tone: "ok", title: "中继删除成功" });
         }}
       />
     </>
@@ -216,7 +216,7 @@ export const RelaysPanel = ({
   const columns: DataTableColumn<TRelay>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       text: (relay) => relay.name,
@@ -229,14 +229,14 @@ export const RelaysPanel = ({
           <Inline gap={8} align="center" wrap={false}>
             {relay.name}
             <Badge reason="This relay is managed by Infisical." tone="soft">
-              Managed
+              已管理
             </Badge>
           </Inline>
         )
     },
     {
       id: "host",
-      header: "Host",
+      header: "主机",
       mono: true,
       sortable: true,
       width: 240,
@@ -244,14 +244,14 @@ export const RelaysPanel = ({
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       sortable: true,
       width: 200,
       render: (relay) => formatRelative(new Date(relay.createdAt), new Date())
     },
     {
       id: "health",
-      header: "Health check",
+      header: "健康检查",
       width: 160,
       render: (relay) => <RelayHealthCell relay={relay} />
     }
@@ -260,7 +260,7 @@ export const RelaysPanel = ({
   return (
     <Stack gap={24}>
       <FilterBar
-        label="Relay filters"
+        label="中继筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -268,8 +268,8 @@ export const RelaysPanel = ({
         search={
           <Input
             icon="search"
-            aria-label="Search relays"
-            placeholder="Search relays"
+            aria-label="搜索中继"
+            placeholder="搜索中继"
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -277,7 +277,7 @@ export const RelaysPanel = ({
         }
       />
       <DataTable
-        label="Relays"
+        label="中继"
         rows={list.pageRows}
         loading={isPending}
         columns={columns}
@@ -289,11 +289,11 @@ export const RelaysPanel = ({
         rowActions={{
           inline: [
             {
-              label: "Copy relay ID",
+              label: "复制中继 ID",
               icon: "copy",
               onSelect: async (relay) => {
                 if (await copyText(relay.id))
-                  toast({ tone: "neutral", title: "Relay ID copied to clipboard" });
+                  toast({ tone: "neutral", title: "中继 ID 已复制到剪贴板" });
               }
             }
           ],
@@ -308,7 +308,7 @@ export const RelaysPanel = ({
                 onSelect={() => setDeleting(relay)}
               >
                 <Icon name="trash" />
-                Delete relay
+                删除中继
               </DropdownMenuItem>
             );
           }
@@ -317,7 +317,7 @@ export const RelaysPanel = ({
           relays.length ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="server" title="No relays yet" />
+            <EmptyState size="sm" icon="server" title="暂无中继" />
           )
         }
       />

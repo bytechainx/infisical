@@ -7,12 +7,12 @@ export const SalesforceOauthCredentialsRotationSchema = z
   .object({
     type: z.literal(SecretRotation.SalesforceOauthCredentials),
     parameters: z.object({
-      appId: z.string().trim().min(1, "App required"),
-      appName: z.string().trim().min(1, "App required")
+      appId: z.string().trim().min(1, "应用为必填项"),
+      appName: z.string().trim().min(1, "应用为必填项")
     }),
     secretsMapping: z.object({
-      consumerKey: z.string().trim().min(1, "Consumer Key required"),
-      consumerSecret: z.string().trim().min(1, "Consumer Secret required")
+      consumerKey: z.string().trim().min(1, "Consumer Key 为必填项"),
+      consumerSecret: z.string().trim().min(1, "Consumer Secret 为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

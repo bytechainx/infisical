@@ -25,7 +25,7 @@ const formSchema = z.object({
     dcrId: z
       .string()
       .trim()
-      .regex(/^dcr-[0-9a-f]{32}$/, "DCR ID must be in dcr-*** format"),
+      .regex(/^dcr-[0-9a-f]{32}$/, "DCR ID 必须采用 dcr-*** 格式"),
     cltName: z.string().trim().min(1).max(255)
   }),
   ...auditLogStreamFiltersSchema.shape
@@ -54,7 +54,7 @@ export const AzureProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="tenantId">Tenant ID</FieldLabel>
+              <FieldLabel htmlFor="tenantId">租户 ID</FieldLabel>
               <Input
                 id="tenantId"
                 {...field}
@@ -71,7 +71,7 @@ export const AzureProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="clientId">Client ID</FieldLabel>
+              <FieldLabel htmlFor="clientId">客户端 ID</FieldLabel>
               <Input
                 id="clientId"
                 {...field}
@@ -88,7 +88,7 @@ export const AzureProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="clientSecret">Client Secret</FieldLabel>
+              <FieldLabel htmlFor="clientSecret">客户端密钥</FieldLabel>
               <SecretInput
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
@@ -122,7 +122,7 @@ export const AzureProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="dceUrl">Data Collection Endpoint URL</FieldLabel>
+              <FieldLabel htmlFor="dceUrl">数据收集端点 URL</FieldLabel>
               <Input
                 id="dceUrl"
                 {...field}
@@ -139,7 +139,7 @@ export const AzureProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="dcrId">Data Collection Rule Immutable ID</FieldLabel>
+              <FieldLabel htmlFor="dcrId">数据收集规则不可变 ID</FieldLabel>
               <Input
                 id="dcrId"
                 {...field}
@@ -156,7 +156,7 @@ export const AzureProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: Pr
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="cltName">Custom Log Table Name</FieldLabel>
+              <FieldLabel htmlFor="cltName">自定义日志表名称</FieldLabel>
               <Input
                 id="cltName"
                 {...field}

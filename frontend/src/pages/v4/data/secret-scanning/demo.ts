@@ -52,7 +52,7 @@ const seeded: TSecretScanningDataSourceWithDetails[] = [
   {
     id: uuid("d5", 1),
     name: "acme-corp",
-    description: "Production and platform repositories",
+    description: "生产与平台仓库",
     type: SecretScanningDataSource.GitHub,
     config: {},
     lastScannedAt: ago(12),
@@ -74,7 +74,7 @@ const seeded: TSecretScanningDataSourceWithDetails[] = [
   {
     id: uuid("d5", 3),
     name: "acme-oss",
-    description: "Public open source projects",
+    description: "公开开源项目",
     type: SecretScanningDataSource.GitHub,
     config: {},
     lastScannedAt: ago(60 * 6),
@@ -85,7 +85,7 @@ const seeded: TSecretScanningDataSourceWithDetails[] = [
   {
     id: uuid("d5", 4),
     name: "acme-platform",
-    description: "Self-managed GitLab group",
+    description: "自管理 GitLab 群组",
     type: SecretScanningDataSource.GitLab,
     config: { scope: GitLabDataSourceScope.Group, groupId: 4821, groupName: "acme-platform" },
     lastScannedAt: ago(60 * 24 * 3),

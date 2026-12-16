@@ -73,7 +73,7 @@ export const RolePermissionsSection = ({ roleId }: Props) => {
       permissions: formRolePermission2API(el.permissions)
     });
     reset(el);
-    createNotification({ type: "success", text: "Successfully updated role" });
+    createNotification({ type: "success", text: "角色更新成功" });
   };
 
   const handleFormSubmit = handleSubmit(onSubmit, (formErrors) => {
@@ -112,8 +112,8 @@ export const RolePermissionsSection = ({ roleId }: Props) => {
       >
         <div className="mx-4 flex items-center justify-between border-b border-border pb-4">
           <div>
-            <h3 className="text-lg font-normal text-foreground">Policies</h3>
-            <p className="text-sm leading-3 text-muted">Configure granular access policies</p>
+            <h3 className="text-lg font-normal text-foreground">策略</h3>
+            <p className="text-sm leading-3 text-muted">配置精细访问策略</p>
           </div>
           {isCustomRole && (
             <div className="flex items-center gap-2">
@@ -125,12 +125,12 @@ export const RolePermissionsSection = ({ roleId }: Props) => {
                   disabled={isSubmitting || !isDirty}
                   onClick={() => reset()}
                 >
-                  Discard
+                  放弃
                 </Button>
               )}
               <Button variant={scopeVariant} type="submit" disabled={isSubmitting || !isDirty}>
                 <SaveIcon className="size-4" />
-                Save
+                保存
               </Button>
               <div className="ml-2 border-l border-border pl-4">
                 <OrgAddPoliciesButton
@@ -145,9 +145,9 @@ export const RolePermissionsSection = ({ roleId }: Props) => {
           {!hasPermissions && (
             <Empty className="border py-8">
               <EmptyHeader>
-                <EmptyTitle>No policies applied</EmptyTitle>
+                <EmptyTitle>未应用任何策略</EmptyTitle>
                 <EmptyDescription>
-                  Add policies to configure permissions for this role.
+                  添加策略以配置此角色的权限。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>

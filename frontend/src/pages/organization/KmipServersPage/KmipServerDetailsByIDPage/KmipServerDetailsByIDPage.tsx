@@ -45,15 +45,15 @@ const Page = () => {
           <EmptyMedia variant="icon">
             <ServerIcon />
           </EmptyMedia>
-          <EmptyTitle>KMIP server not found</EmptyTitle>
+          <EmptyTitle>未找到 KMIP 服务器</EmptyTitle>
           <EmptyDescription>
-            It may have been deleted. Return to the list to pick another KMIP server.
+            它可能已被删除。请返回列表选择其他 KMIP 服务器。
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
           <Button asChild variant="outline" size="sm">
             <Link to="/organizations/$orgId/projects/kms/kmip-servers" params={{ orgId }}>
-              Back to KMIP Servers
+              返回 KMIP 服务器
             </Link>
           </Button>
         </EmptyContent>
@@ -69,7 +69,7 @@ const Page = () => {
         backLink={
           <Link to="/organizations/$orgId/projects/kms/kmip-servers" params={{ orgId }}>
             <ChevronLeftIcon aria-hidden className="size-4" />
-            KMIP Servers
+            KMIP 服务器
           </Link>
         }
       />

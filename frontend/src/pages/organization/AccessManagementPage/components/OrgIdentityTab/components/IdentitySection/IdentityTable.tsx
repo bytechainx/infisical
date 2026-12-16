@@ -150,7 +150,7 @@ const ManagedByCell = ({
         <ProjectIcon />
         {project
           ? getProjectDisplayName(project, Boolean(certManagerInstance?.isMultiInstance))
-          : "Project"}
+          : "项目"}
       </Badge>
     );
   }
@@ -159,7 +159,7 @@ const ManagedByCell = ({
     return (
       <Badge variant="sub-org">
         <SubOrgIcon />
-        Sub-Organization
+        子组织
       </Badge>
     );
   }
@@ -168,7 +168,7 @@ const ManagedByCell = ({
     return (
       <Badge variant="org">
         <OrgIcon />
-        Root Organization
+        根组织
       </Badge>
     );
   }
@@ -176,7 +176,7 @@ const ManagedByCell = ({
   return (
     <Badge variant="org">
       <OrgIcon />
-      Organization
+      组织
     </Badge>
   );
 };
@@ -280,7 +280,7 @@ const IdentityActionsMenu = (props: IdentityActionsMenuProps) => {
         )}
         {isSubOrgIdentity && !isProjectScoped && (
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger chevronOnLeft>Manage Auth Methods</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger chevronOnLeft>管理身份验证方式</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               {authMethods.map((method) => (
                 <DropdownMenuItem
@@ -311,7 +311,7 @@ const IdentityActionsMenu = (props: IdentityActionsMenuProps) => {
                     }}
                   >
                     <PlusIcon />
-                    Add Auth Method
+                    添加认证方式
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>
@@ -438,7 +438,7 @@ const IdentityRow = ({ membership, onDelete, onManageAuth, onAddAuthMethod }: Id
                 </Badge>
               </TooltipTrigger>
               <TooltipContent>
-                {`Locked out: ${activeLockoutAuthMethods
+                {`已锁定：${activeLockoutAuthMethods
                   .map((m) => identityAuthToNameMap[m])
                   .join(", ")}`}
               </TooltipContent>
@@ -595,15 +595,15 @@ export const IdentityTable = ({ handlePopUpOpen }: Props) => {
                 )}
                 aria-hidden
               />
-              {isSubOrganization ? "Sub-Org" : "Org"}
+              {isSubOrganization ? "子组织" : "组织"}
               {renderTabCount(orgScopeCount)}
             </TabsTrigger>
             <TabsTrigger value="project">
               <span className="size-1.5 rounded-full bg-project" aria-hidden />
-              Project
+              项目
               {renderTabCount(projectScopeCount)}
             </TabsTrigger>
-            <TabsTrigger value="all">All{renderTabCount(allScopeCount)}</TabsTrigger>
+            <TabsTrigger value="all">全部{renderTabCount(allScopeCount)}</TabsTrigger>
           </TabsList>
         </Tabs>
         <InputGroup className="w-full max-w-[480px] dashboard:w-auto dashboard:max-w-[640px] dashboard:flex-1">
@@ -613,7 +613,7 @@ export const IdentityTable = ({ handlePopUpOpen }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search ${isSubOrganization ? "sub-organization " : ""}machine identities by name or role...`}
+            placeholder={`按名称或角色搜索${isSubOrganization ? "sub-organization " : ""}机器身份...`}
           />
         </InputGroup>
       </div>
@@ -631,22 +631,22 @@ export const IdentityTable = ({ handlePopUpOpen }: Props) => {
               <TableRow>
                 <SortableHead
                   column={OrgIdentityOrderBy.Name}
-                  label="Name"
+                  label="名称"
                   activeColumn={orderBy}
                   direction={orderDirection}
                   onSort={handleSort}
                 />
                 <SortableHead
                   column={OrgIdentityOrderBy.Role}
-                  label="Role"
+                  label="角色"
                   activeColumn={orderBy}
                   direction={orderDirection}
                   onSort={handleSort}
                 />
-                <TableHead className="w-1/4">Managed by</TableHead>
+                <TableHead className="w-1/4">管理者</TableHead>
                 <SortableHead
                   column={OrgIdentityOrderBy.LastLogin}
-                  label="Last Used"
+                  label="上次使用"
                   activeColumn={orderBy}
                   direction={orderDirection}
                   onSort={handleSort}

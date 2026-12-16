@@ -29,7 +29,7 @@ export const CaCrossSignedCertEmptyState = ({
       popUp: "generateCrossSignCsr",
       variant: "outline",
       Icon: FileSignatureIcon,
-      label: "Generate CSR",
+      label: "生成 CSR",
       isAllowed: canGenerateCsr,
       deniedText: GENERATE_CSR_DENIED_TEXT
     },
@@ -37,7 +37,7 @@ export const CaCrossSignedCertEmptyState = ({
       popUp: "importCrossSignedCert",
       variant: "project",
       Icon: UploadIcon,
-      label: "Import Certificate",
+      label: "导入证书",
       isAllowed: canManageCrossSignedCert,
       deniedText: "You don't have permission to import certificates for this CA"
     }
@@ -47,8 +47,7 @@ export const CaCrossSignedCertEmptyState = ({
     <Empty className="border">
       <EmptyHeader>
         <EmptyDescription>
-          Have your old CA sign a copy of this CA&apos;s certificate so clients that only trust the
-          old CA accept its certificates.
+          让您的旧 CA 签名此 CA 证书的副本，以便仅信任旧 CA 的客户端接受其证书。
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>

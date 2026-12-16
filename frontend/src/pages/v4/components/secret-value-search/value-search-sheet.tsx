@@ -54,7 +54,7 @@ const Results = ({
   const columns: DataTableColumn<Match>[] = [
     {
       id: "key",
-      header: "Secret",
+      header: "密钥",
       primary: true,
       mono: true,
       grow: true,
@@ -65,7 +65,7 @@ const Results = ({
     },
     {
       id: "project",
-      header: "Project",
+      header: "项目",
       grow: true,
       minWidth: 140,
       text: (match) => match.projectName,
@@ -73,14 +73,14 @@ const Results = ({
     },
     {
       id: "environment",
-      header: "Environment",
+      header: "环境",
       width: 150,
       text: (match) => match.environment.name,
       render: (match) => <Badge tone="soft">{match.environment.name}</Badge>
     },
     {
       id: "path",
-      header: "Path",
+      header: "路径",
       grow: true,
       minWidth: 140,
       maxWidth: 280,
@@ -89,14 +89,14 @@ const Results = ({
     },
     {
       id: "open",
-      header: "Open",
+      header: "开启",
       hideHeader: true,
       width: 104,
       align: "end",
       stack: "meta",
       render: (match) => {
         if (!memberProjectIds) return null;
-        if (!memberProjectIds.has(match.projectId)) return <SmallText muted>No access</SmallText>;
+        if (!memberProjectIds.has(match.projectId)) return <SmallText muted>无访问权限</SmallText>;
         return (
           <RowLink
             link={{
@@ -108,7 +108,7 @@ const Results = ({
                 search: match.key
               }
             }}
-            aria-label={`Open ${match.key} in ${match.projectName}, ${match.environment.name}`}
+            aria-label={`在 ${match.projectName} 中打开 ${match.key}，${match.environment.name}`}
             onClick={(event) => {
               if (isPlainClick(event)) onNavigate();
             }}
@@ -123,13 +123,13 @@ const Results = ({
     <Stack gap={8}>
       <SmallText muted>
         {isCapped
-          ? `Showing the first ${SEARCH_RESULT_LIMIT} matches`
-          : `${matches.length} ${matches.length === 1 ? "secret holds" : "secrets hold"} this value`}
+          ? `当前显示前 ${SEARCH_RESULT_LIMIT} 个匹配项`
+          : `${matches.length} ${matches.length === 1 ? "secret holds" : "secrets hold"} 此值`}
       </SmallText>
       <DataTable
         ghost={false}
         stackBelow={560}
-        label="Secrets holding this value"
+        label="包含此值的密钥"
         rows={matches.slice((page - 1) * pageSize, page * pageSize)}
         columns={columns}
         getRowId={(match) => match.id}
@@ -137,7 +137,7 @@ const Results = ({
         pagination={
           matches.length > 20 ? (
             <Pagination
-              label="Result pages"
+              label="结果页面"
               variant="compact"
               page={page}
               total={matches.length}
@@ -182,10 +182,10 @@ const SearchContent = ({
       <EmptyState
         size="sm"
         icon="alert"
-        title="Couldn't check whether value search is on"
+        title="无法检查是否已开启值搜索"
         actions={
           <Button variant="outline" onClick={onRetry}>
-            Retry
+            重试
           </Button>
         }
       />
@@ -196,7 +196,7 @@ const SearchContent = ({
         orgId={orgId}
         status={status}
         feature="secret value search"
-        title="Value search is off"
+        title="值搜索已关闭"
       />
     );
 
@@ -226,8 +226,8 @@ const SearchContent = ({
         <EmptyState
           size="sm"
           icon="search"
-          title="No secret holds this value"
-          description="Personal overrides aren't searched."
+          title="没有密钥包含此值"
+          description="不会搜索个人覆盖值。"
         />
       );
     return <Results key={searchCount} orgId={orgId} matches={matches} onNavigate={onClose} />;
@@ -239,8 +239,8 @@ const SearchContent = ({
         <Inline gap={8} align="start" wrap={false}>
           <InlineGrow>
             <SecretInput
-              aria-label="Secret value"
-              placeholder="Paste the full secret value"
+              aria-label="密钥值"
+              placeholder="粘贴完整密钥值"
               value={value}
               onChange={setValue}
               onKeyDown={(event) => {
@@ -257,7 +257,7 @@ const SearchContent = ({
             disabledReason={value ? undefined : "Enter a value to search for first"}
             loading={search.isPending}
           >
-            Search
+            搜索
           </Button>
         </Inline>
       </form>
@@ -280,10 +280,9 @@ export const ValueSearchSheet = ({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent size="xl">
         <SheetHeader>
-          <SheetTitle>Search by value</SheetTitle>
+          <SheetTitle>按值搜索</SheetTitle>
           <SheetDescription>
-            Finds every secret that holds this exact value, including in projects you aren&apos;t a
-            member of.
+            查找持有此精确值的每个密钥，包括您非成员的项目中的密钥。
           </SheetDescription>
         </SheetHeader>
         <SheetBody>

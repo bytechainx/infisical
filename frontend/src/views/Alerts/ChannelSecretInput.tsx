@@ -36,7 +36,7 @@ export const ChannelSecretInput = ({
       />
       <InputGroupAddon align="inline-end">
         <InputGroupButton
-          aria-label={isRevealed ? "Hide value" : "Reveal value"}
+          aria-label={isRevealed ? "隐藏值" : "显示值"}
           onClick={() => setIsRevealed((current) => !current)}
         >
           {isRevealed ? <EyeOffIcon /> : <EyeIcon />}

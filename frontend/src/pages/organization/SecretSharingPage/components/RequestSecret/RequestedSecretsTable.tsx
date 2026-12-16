@@ -42,12 +42,12 @@ export const RequestedSecretsTable = ({ handlePopUpOpen }: Props) => {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-1/4">Name</TableHead>
-              <TableHead>Access Type</TableHead>
-              <TableHead>Created At</TableHead>
-              <TableHead>Expires At</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead aria-label="button" className="w-5" />
+              <TableHead className="w-1/4">名称</TableHead>
+              <TableHead>访问类型</TableHead>
+              <TableHead>创建时间</TableHead>
+              <TableHead>到期时间</TableHead>
+              <TableHead>状态</TableHead>
+              <TableHead aria-label="按钮" className="w-5" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -85,17 +85,17 @@ export const RequestedSecretsTable = ({ handlePopUpOpen }: Props) => {
       {!isPending && isError && (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>Could Not Load Secret Requests</EmptyTitle>
-            <EmptyDescription>Refresh the page to try again.</EmptyDescription>
+            <EmptyTitle>无法加载密钥请求</EmptyTitle>
+            <EmptyDescription>刷新页面后重试。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}
       {!isPending && !isError && !data?.secrets?.length && (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No Secret Requests</EmptyTitle>
+            <EmptyTitle>暂无密钥请求</EmptyTitle>
             <EmptyDescription>
-              Create a link that lets someone send you a secret securely.
+              创建一个链接，让他人可以安全地向您发送密钥。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

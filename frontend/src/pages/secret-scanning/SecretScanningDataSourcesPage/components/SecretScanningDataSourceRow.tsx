@@ -67,7 +67,7 @@ export const SecretScanningDataSourceRow = ({ dataSource, onDelete, onEdit }: Pr
 
   const handleCopyId = async () => {
     if (!(await copyToClipboardOrNotify(id))) return;
-    createNotification({ text: "Data source ID copied to clipboard", type: "info" });
+    createNotification({ text: "数据源 ID 已复制到剪贴板", type: "info" });
   };
 
   const renderLastScan = () => {
@@ -81,7 +81,7 @@ export const SecretScanningDataSourceRow = ({ dataSource, onDelete, onEdit }: Pr
       );
     }
 
-    if (!lastScannedAt) return <span className="text-muted">Never</span>;
+    if (!lastScannedAt) return <span className="text-muted">从不</span>;
 
     return formatDistanceToNowStrict(new Date(lastScannedAt), { addSuffix: true });
   };
@@ -91,7 +91,7 @@ export const SecretScanningDataSourceRow = ({ dataSource, onDelete, onEdit }: Pr
       <TableCell>
         <div className="flex items-center gap-1.5">
           <ProviderIcon
-            alt={`${sourceDetails.name} data source`}
+            alt={`${sourceDetails.name} 数据源`}
             icon={sourceDetails.image}
             className="size-4"
           />
@@ -122,14 +122,14 @@ export const SecretScanningDataSourceRow = ({ dataSource, onDelete, onEdit }: Pr
       <TableCell variant="action">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton aria-label="Data source options" variant="ghost" size="sm">
+            <IconButton aria-label="数据源选项" variant="ghost" size="sm">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={handleCopyId}>
               <CopyIcon />
-              Copy Data Source ID
+              复制数据源 ID
             </DropdownMenuItem>
             <ProjectPermissionCan
               I={ProjectPermissionSecretScanningDataSourceActions.Edit}
@@ -138,7 +138,7 @@ export const SecretScanningDataSourceRow = ({ dataSource, onDelete, onEdit }: Pr
               {(isAllowed: boolean) => (
                 <DropdownMenuItem isDisabled={!isAllowed} onClick={() => onEdit(dataSource)}>
                   <PencilIcon />
-                  Edit Data Source
+                  编辑数据源
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>
@@ -154,7 +154,7 @@ export const SecretScanningDataSourceRow = ({ dataSource, onDelete, onEdit }: Pr
                   onClick={() => onDelete(dataSource)}
                 >
                   <TrashIcon />
-                  Delete Data Source
+                  删除数据源
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>

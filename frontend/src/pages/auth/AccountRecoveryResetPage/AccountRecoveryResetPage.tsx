@@ -57,13 +57,13 @@ export const AccountRecoveryResetPage = () => {
     handlePopUpToggle("confirmEnableEmailAuth", false);
     createNotification({
       type: "success",
-      text: "Email authentication has been enabled for your account."
+      text: "已为您的账户启用邮箱认证。"
     });
   };
 
   return (
     <AuthPageLayout variant="focused" contentClassName="max-w-2xl">
-      <PageTitle title="Account Recovery" />
+      <PageTitle title="账户恢复" />
       {step === Steps.ConfirmEmail && (
         <ConfirmEmailStep
           onComplete={(verifyToken, userEncryptionVersion, hasEmailAuth) => {
@@ -96,8 +96,8 @@ export const AccountRecoveryResetPage = () => {
       <ConfirmationAlertDialog
         isOpen={popUp.confirmEnableEmailAuth.isOpen}
         confirmKey="enable"
-        title="Enable Email Authentication"
-        description={`Do you want to enable email authentication for your account (${email})? This will allow you to log in using your email and password in the future.`}
+        title="启用邮箱认证"
+        description={`确定要为您的账户（${email}）启用邮箱身份验证吗？启用后，您以后可以使用邮箱和密码登录。`}
         onOpenChange={(isOpen) => handlePopUpToggle("confirmEnableEmailAuth", isOpen)}
         onConfirm={handleEnableEmailAuth}
         confirmLabel="Enable"

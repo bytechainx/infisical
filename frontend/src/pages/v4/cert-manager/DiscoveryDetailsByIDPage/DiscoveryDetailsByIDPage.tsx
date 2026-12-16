@@ -60,7 +60,7 @@ const routeId = v4Path("/organizations/$orgId/cert-manager/discovery/$discoveryI
 
 const enabled = (value?: boolean) => (
   <Badge tone={value ? "ok" : "outline"} dot>
-    {value ? "Enabled" : "Disabled"}
+    {value ? "已启用" : "已禁用"}
   </Badge>
 );
 
@@ -174,34 +174,34 @@ const ScanRuns = ({
   const columns: DataTableColumn<TPkiDiscoveryScan>[] = [
     {
       id: "started",
-      header: "Started",
+      header: "已开始",
       primary: true,
       width: 152,
       render: (scan) => timestamp(scan.startedAt)
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 116,
       render: (scan) => <ScanStatusBadge status={scan.status} />
     },
     {
       id: "targets",
-      header: "Targets",
+      header: "目标",
       width: 88,
       align: "end",
       render: (scan) => scan.targetsScannedCount
     },
     {
       id: "certs",
-      header: "Certs found",
+      header: "已找到的证书",
       width: 128,
       align: "end",
       render: (scan) => scan.certificatesFoundCount
     },
     {
       id: "installations",
-      header: "Installations",
+      header: "安装",
       width: 124,
       align: "end",
       render: (scan) => scan.installationsFoundCount
@@ -210,7 +210,7 @@ const ScanRuns = ({
       ? [
           {
             id: "removed",
-            header: "Removed",
+            header: "已移除",
             width: 88,
             align: "end",
             render: (scan) => scan.installationsRemovedCount
@@ -219,7 +219,7 @@ const ScanRuns = ({
       : []),
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 92,
       align: "end",
       render: (scan) =>
@@ -229,7 +229,7 @@ const ScanRuns = ({
     },
     {
       id: "message",
-      header: "Message",
+      header: "消息",
       grow: true,
       minWidth: 96,
       render: (scan) =>
@@ -247,7 +247,7 @@ const ScanRuns = ({
     <Card
       variant="framed"
       flush
-      title="Scan runs"
+      title="扫描运行记录"
       action={
         <Button
           variant="outline"
@@ -256,23 +256,23 @@ const ScanRuns = ({
           disabledReason={blocked}
           onClick={runScan}
         >
-          Run scan
+          运行扫描
         </Button>
       }
     >
       <DataTable
-        label="Scan runs"
+        label="扫描运行记录"
         rows={scans}
         columns={columns}
         loading={isPending}
         loadingRows={3}
         getRowId={(scan) => scan.id}
         rowLabel={(scan) => timestamp(scan.startedAt)}
-        empty={<EmptyState size="sm" icon="history" title="No scans yet" />}
+        empty={<EmptyState size="sm" icon="history" title="暂无扫描记录" />}
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Scan run pages"
+              label="扫描运行页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -317,7 +317,7 @@ const FoundInstallations = ({
   const columns: DataTableColumn<TPkiInstallation>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 200,
@@ -332,39 +332,39 @@ const FoundInstallations = ({
     },
     {
       id: "certificate",
-      header: "Certificate",
+      header: "证书",
       width: 200,
       text: (installation) => installation.primaryCertName ?? "",
       render: (installation) => installation.primaryCertName
     },
     {
       id: "gateway",
-      header: "Gateway",
+      header: "网关",
       width: 140,
       render: (installation) => installation.locationDetails.gatewayName
     },
     {
       id: "seen",
-      header: "Last seen",
+      header: "上次在线",
       width: 160,
       render: (installation) => timestamp(installation.lastSeenAt)
     }
   ];
   return (
-    <Card variant="framed" flush title="Installations">
+    <Card variant="framed" flush title="安装">
       <DataTable
-        label="Installations found by this job"
+        label="此任务发现的安装"
         rows={rows}
         columns={columns}
         loading={isPending}
         loadingRows={3}
         getRowId={(installation) => installation.id}
         rowLabel={(installation) => installationName(installation)}
-        empty={<EmptyState size="sm" icon="server" title="No installations found" />}
+        empty={<EmptyState size="sm" icon="server" title="未找到安装记录" />}
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Installation pages"
+              label="安装页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -405,12 +405,12 @@ const DiscoveryDetail = ({
   return (
     <Stack gap={24}>
       <PageHeader
-        breadcrumb={[{ label: "Discovery jobs", link: go.link(listHref) }]}
+        breadcrumb={[{ label: "发现任务", link: go.link(listHref) }]}
         title={discovery.name}
         badges={
           discovery.isAutoScanEnabled ? (
             <Badge tone="info" dot size="control-sm" collapse>
-              Auto-scan
+              自动扫描
             </Badge>
           ) : undefined
         }
@@ -418,7 +418,7 @@ const DiscoveryDetail = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button layout="trigger" variant="outline" icon="more">
-                More
+                更多
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -428,14 +428,14 @@ const DiscoveryDetail = ({
                 }}
               >
                 <Icon name="copy" />
-                Copy job ID
+                复制任务 ID
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabledReason={blocked(ProjectPermissionPkiDiscoveryActions.Edit)}
                 onSelect={() => setEditing(true)}
               >
                 <Icon name="pencil" />
-                Edit job
+                编辑任务
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -444,7 +444,7 @@ const DiscoveryDetail = ({
                 onSelect={() => setDeleting(true)}
               >
                 <Icon name="trash" />
-                Delete job
+                删除任务
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -453,7 +453,7 @@ const DiscoveryDetail = ({
       <DetailLayout
         asideLabel="Discovery job details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -521,7 +521,7 @@ const Page = () => {
   const access = useDiscoveryAccess(projectId ?? "");
   const { data: discovery, isPending } = useV4Adapter("pkiDiscovery").useDiscovery(discoveryId);
   if (isResolving || access.isPending || isPending)
-    return <Loader size="page" label="Loading discovery job" />;
+    return <Loader size="page" label="正在加载发现任务" />;
   if (!access.discovery(ProjectPermissionPkiDiscoveryActions.Read))
     return (
       <AccessRestricted
@@ -537,11 +537,11 @@ const Page = () => {
     return (
       <EmptyState
         icon="radar"
-        title="Discovery job not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到发现任务"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
-            <a href={orgHref(orgId, "/cert-manager/discovery")}>Back to discovery jobs</a>
+            <a href={orgHref(orgId, "/cert-manager/discovery")}>返回发现任务</a>
           </Button>
         }
       />
@@ -551,7 +551,7 @@ const Page = () => {
 
 export const DiscoveryDetailsByIDPage = () => (
   <TooltipProvider>
-    <PageTitle title="Discovery job" />
+    <PageTitle title="发现任务" />
     <Page />
   </TooltipProvider>
 );

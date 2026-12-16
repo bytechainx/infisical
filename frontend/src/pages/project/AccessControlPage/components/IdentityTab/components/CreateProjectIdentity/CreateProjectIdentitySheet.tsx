@@ -40,9 +40,9 @@ export const CreateProjectIdentitySheet = ({ isOpen, onOpenChange }: Props) => {
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="flex flex-col gap-0 sm:max-w-lg">
         <SheetHeader className="border-b">
-          <SheetTitle>{`Add Machine Identity to ${productLabel}`}</SheetTitle>
+          <SheetTitle>{`将机器身份添加到 ${productLabel}`}</SheetTitle>
           <SheetDescription>
-            Create a new machine identity or assign an existing one
+            创建新的机器身份或分配现有机器身份
           </SheetDescription>
         </SheetHeader>
         {isOpen && (

@@ -261,23 +261,23 @@ export function getColumnVariant(variant?: CellOpts["variant"]): {
 } | null {
   switch (variant) {
     case "short-text":
-      return { label: "Short text", icon: BaselineIcon };
+      return { label: "简短文本", icon: BaselineIcon };
     case "long-text":
-      return { label: "Long text", icon: TextInitialIcon };
+      return { label: "长文本", icon: TextInitialIcon };
     case "number":
-      return { label: "Number", icon: HashIcon };
+      return { label: "数字", icon: HashIcon };
     case "url":
       return { label: "URL", icon: LinkIcon };
     case "checkbox":
-      return { label: "Checkbox", icon: CheckSquareIcon };
+      return { label: "复选框", icon: CheckSquareIcon };
     case "select":
-      return { label: "Select", icon: ListIcon };
+      return { label: "选择", icon: ListIcon };
     case "multi-select":
-      return { label: "Multi-select", icon: ListChecksIcon };
+      return { label: "多选", icon: ListChecksIcon };
     case "date":
-      return { label: "Date", icon: CalendarIcon };
+      return { label: "日期", icon: CalendarIcon };
     case "file":
-      return { label: "File", icon: FileIcon };
+      return { label: "文件", icon: FileIcon };
     default:
       return null;
   }

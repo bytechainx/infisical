@@ -263,18 +263,17 @@ export const ConditionsFields = ({
     <div className="mt-6 border-t border-t-border bg-card pt-2">
       <div className="flex w-full flex-wrap items-center justify-between gap-x-2">
         <div className="mt-2.5 flex items-center text-foreground">
-          <span>Conditions</span>
+          <span>条件</span>
           <Tooltip>
             <TooltipTrigger asChild>
               <InfoIcon className="ml-1 size-4 text-muted" />
             </TooltipTrigger>
             <TooltipContent className="max-w-sm text-wrap">
               <p>
-                Conditions determine when a policy will be applied (always if no conditions are
-                present).
+                条件用于决定何时应用策略（若无条件则始终应用）。
               </p>
               <p className="mt-3">
-                All conditions must evaluate to true for the policy to take effect.
+                所有条件必须同时满足，策略才会生效。
               </p>
             </TooltipContent>
           </Tooltip>
@@ -293,7 +292,7 @@ export const ConditionsFields = ({
               }}
             >
               <RefreshCwIcon />
-              Refresh References
+              刷新引用
             </Button>
           )}
           <Tooltip>
@@ -315,15 +314,15 @@ export const ConditionsFields = ({
                   }}
                 >
                   <PlusIcon className="size-4" />
-                  Add Condition
+                  添加条件
                 </Button>
               </span>
             </TooltipTrigger>
             {!canAddCondition && !isDisabled && (
               <TooltipContent side="top">
                 {allowedConditions.length === 0
-                  ? "No conditions available for the selected group of actions."
-                  : "All available conditions have been added"}
+                  ? "所选操作组没有可用的条件。"
+                  : "已添加所有可用条件"}
               </TooltipContent>
             )}
           </Tooltip>
@@ -336,8 +335,8 @@ export const ConditionsFields = ({
               <div className="flex items-center gap-2">
                 <AlertTriangleIcon className="size-4 text-danger" />
                 <span>
-                  {incompatibleConditions.length} condition
-                  {incompatibleConditions.length > 1 ? "s" : ""} incompatible with selected actions
+                  {incompatibleConditions.length} 条件
+                  {incompatibleConditions.length > 1 ? "s" : ""} 与所选操作不兼容
                 </span>
               </div>
             </AccordionTrigger>
@@ -345,15 +344,14 @@ export const ConditionsFields = ({
               {incompatibleConditions.map((item) => (
                 <div key={item.conditionValue} className="text-sm">
                   <span className="font-medium text-danger">
-                    {item.conditionLabel} not available for the actions:
+                    {item.conditionLabel} 不适用于以下操作：
                   </span>{" "}
                   <span className="">{item.disallowingActionLabels}</span>
                 </div>
               ))}
 
               <span className="text-sm text-accent">
-                Remove the incompatible conditions or update the selected actions to make them
-                compatible.
+                移除不兼容的条件，或更新所选操作以使其兼容。
               </span>
             </AccordionContent>
           </AccordionItem>
@@ -417,12 +415,12 @@ export const ConditionsFields = ({
                                 <TooltipTrigger asChild>
                                   <div className="shrink-0">
                                     <Badge variant="neutral" className="text-xs">
-                                      and
+                                      和
                                     </Badge>
                                   </div>
                                 </TooltipTrigger>
                                 <TooltipContent side="top" className="max-w-xs text-wrap">
-                                  All conditions must be true for this policy to apply
+                                  必须满足所有条件，此策略才会生效
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -465,7 +463,7 @@ export const ConditionsFields = ({
                                           </div>
                                         </TooltipTrigger>
                                         <TooltipContent side="right" className="max-w-xs">
-                                          This condition is not available for the actions:{" "}
+                                          此条件不适用于以下操作：{" "}
                                           {disallowingActions
                                             .map((action) => actionLabelsMap?.[action] || action)
                                             .join(", ")}
@@ -527,7 +525,7 @@ export const ConditionsFields = ({
                                     <TooltipTrigger asChild>
                                       <PopoverTrigger asChild>
                                         <IconButton
-                                          aria-label="Glob pattern reference"
+                                          aria-label="Glob 模式参考"
                                           variant="ghost-muted"
                                           size="xs"
                                         >
@@ -535,7 +533,7 @@ export const ConditionsFields = ({
                                         </IconButton>
                                       </PopoverTrigger>
                                     </TooltipTrigger>
-                                    <TooltipContent>Glob pattern reference</TooltipContent>
+                                    <TooltipContent>Glob 模式参考</TooltipContent>
                                   </Tooltip>
                                   <PopoverContent className="w-96">
                                     {getConditionOperatorHelperInfo(
@@ -566,7 +564,7 @@ export const ConditionsFields = ({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <IconButton
-                                aria-label="remove"
+                                aria-label="移除"
                                 variant="outline"
                                 className="hover:border-danger/30 hover:bg-danger/15"
                                 isDisabled={isDisabled}
@@ -575,7 +573,7 @@ export const ConditionsFields = ({
                                 <TrashIcon className="size-4" />
                               </IconButton>
                             </TooltipTrigger>
-                            <TooltipContent side="right">Remove Condition</TooltipContent>
+                            <TooltipContent side="right">移除条件</TooltipContent>
                           </Tooltip>
                         </div>
                         {rhsError?.message && (
@@ -607,17 +605,16 @@ export const ConditionsFields = ({
                                 {unknownSlugs.length > 0 ? (
                                   <p className="break-words text-warning" role="status">
                                     <AlertTriangleIcon className="mr-1 inline size-3.5 align-[-0.125em]" />
-                                    {condition.lhs === "environment" ? "Environment" : "Tag"}
+                                    {condition.lhs === "environment" ? "环境" : "标签"}
                                     {unknownSlugs.length > 1 ? "s" : ""}{" "}
                                     {unknownSlugs.map((slug) => JSON.stringify(slug)).join(", ")}{" "}
-                                    {unknownSlugs.length === 1 ? "doesn't" : "don't"} exist in your
-                                    project. You can still save.
+                                    {unknownSlugs.length === 1 ? "不" : "不要"} 存在于您的项目中。您仍可保存。
                                   </p>
                                 ) : (
                                   <p className="text-muted" role="status">
                                     {isTagsPending || isTagsFetching || isReferenceRefreshing
-                                      ? "Checking project references…"
-                                      : "Could not check project secret tags. You can still save this policy."}
+                                      ? "正在检查项目引用…"
+                                      : "无法检查项目密钥标签。您仍可保存此策略。"}
                                   </p>
                                 )}
                               </div>

@@ -61,18 +61,18 @@ const LISTED_ENVIRONMENT_COUNT = 2;
 const DuplicateEnvironmentsMessage = ({ environments }: { environments: string[] }) => {
   const listedEnvironments = environments.slice(0, LISTED_ENVIRONMENT_COUNT).join(", ");
   const hiddenEnvironments = environments.slice(LISTED_ENVIRONMENT_COUNT);
-  if (!hiddenEnvironments.length) return <>Already exists in {listedEnvironments}</>;
+  if (!hiddenEnvironments.length) return <>已存在于 {listedEnvironments}</>;
 
   return (
     <>
-      Already exists in {listedEnvironments} and{" "}
+      已存在于 {listedEnvironments} 和{" "}
       <Tooltip>
         <TooltipTrigger asChild>
           <button
             type="button"
             className="cursor-default rounded-sm underline decoration-dotted underline-offset-2 outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            {hiddenEnvironments.length} more
+            {hiddenEnvironments.length} 更多
           </button>
         </TooltipTrigger>
         <TooltipContent>{hiddenEnvironments.join(", ")}</TooltipContent>
@@ -287,7 +287,7 @@ export const QuickAddSecretRow = ({
             );
             createNotification({
               type: "error",
-              text: `${duplicateKeyError}, so '${queuedDraft.key}' was removed from your pending changes`
+              text: `${duplicateKeyError}，因此“${queuedDraft.key}”已从您的待处理更改中移除`
             });
             const latestDraft = latestDraftRef.current;
             if (latestDraft.key || latestDraft.value || latestDraft.comment) return;
@@ -476,12 +476,12 @@ export const QuickAddSecretRow = ({
             <Input
               ref={keyInputRef}
               aria-describedby={displayedError ? "quick-add-secret-error" : undefined}
-              aria-label="New secret name"
+              aria-label="新密钥名称"
               autoComplete="off"
               className="h-auto w-full rounded-none border-0 bg-transparent px-0 py-0 shadow-none focus-visible:border-transparent focus-visible:ring-0"
               disabled={isSubmitting || isCommittingEdits}
               isError={Boolean(displayedError)}
-              placeholder="Add a secret name or paste a .env"
+              placeholder="输入密钥名称或粘贴 .env 内容"
               spellCheck={false}
               value={key}
               onPaste={handlePaste}
@@ -518,7 +518,7 @@ export const QuickAddSecretRow = ({
                   <TooltipTrigger asChild>
                     <DropdownMenuTrigger asChild>
                       <IconButton
-                        aria-label="Annotate secret"
+                        aria-label="批注密钥"
                         tabIndex={-1}
                         className="-mr-1"
                         variant="ghost-muted"
@@ -529,7 +529,7 @@ export const QuickAddSecretRow = ({
                       </IconButton>
                     </DropdownMenuTrigger>
                   </TooltipTrigger>
-                  <TooltipContent>Annotate</TooltipContent>
+                  <TooltipContent>批注</TooltipContent>
                 </Tooltip>
                 <DropdownMenuContent
                   align="start"
@@ -549,14 +549,14 @@ export const QuickAddSecretRow = ({
                     }
                   }}
                 >
-                  <DropdownMenuLabel>Annotate</DropdownMenuLabel>
+                  <DropdownMenuLabel>批注</DropdownMenuLabel>
                   <DropdownMenuItem
                     onClick={() => {
                       pendingAnnotationRef.current = "comment";
                     }}
                   >
                     <MessageSquareIcon />
-                    {comment ? "Edit Comment" : "Add Comment"}
+                    {comment ? "编辑评论" : "添加评论"}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     isDisabled={
@@ -567,16 +567,16 @@ export const QuickAddSecretRow = ({
                     }}
                   >
                     <TagsIcon />
-                    Add Tags
+                    添加标签
                   </DropdownMenuItem>
                   <Tooltip>
                     <TooltipTrigger className="block w-full">
                       <DropdownMenuItem isDisabled>
                         <BellIcon />
-                        Add Reminder
+                        添加提醒
                       </DropdownMenuItem>
                     </TooltipTrigger>
-                    <TooltipContent side="right">Create Secret to Add Reminder</TooltipContent>
+                    <TooltipContent side="right">创建密钥以添加提醒</TooltipContent>
                   </Tooltip>
                   <DropdownMenuItem
                     onClick={() => {
@@ -584,7 +584,7 @@ export const QuickAddSecretRow = ({
                     }}
                   >
                     <CodeXmlIcon />
-                    Add Metadata
+                    添加元数据
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -620,14 +620,14 @@ export const QuickAddSecretRow = ({
           <div className={isDraftActive ? "grow py-1 pr-16" : "grow py-1"}>
             <InfisicalSecretInput
               ref={valueInputRef}
-              aria-label="New secret value"
+              aria-label="新密钥值"
               environment={environments[0]}
               form="quick-add-secret-form"
               isDisabled={isSubmitting || isCommittingEdits}
               placeholder={
                 isMultiEnvironmentView
-                  ? "Add a secret value (applies to all)"
-                  : "Add a secret value"
+                  ? "添加密钥值（应用于所有项）"
+                  : "添加密钥值"
               }
               secretPath={secretPath}
               value={value}

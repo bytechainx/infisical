@@ -204,13 +204,13 @@ const useGrantableSubjects = (
 const sheetCopy = (editing: boolean, slug?: string) =>
   editing
     ? {
-        title: `Edit ${slug ?? "privilege"}`,
+        title: `编辑 ${slug ?? "privilege"}`,
         submit: "Save privilege",
         saved: "Successfully updated privilege",
         failed: "Couldn't update the privilege."
       }
     : {
-        title: "Add privilege",
+        title: "添加权限",
         submit: "Add privilege",
         saved: "Successfully created privilege",
         failed: "Couldn't create the privilege."
@@ -266,9 +266,9 @@ const PrivilegeFields = ({
     <Stack gap={16}>
       <Inline gap={16} align="start">
         <Field
-          label="Name"
+          label="名称"
           name="slug"
-          description="Leave blank to generate one."
+          description="留空以自动生成。"
           error={slugTaken ? SLUG_TAKEN : undefined}
         >
           <Input
@@ -279,10 +279,10 @@ const PrivilegeFields = ({
             onChange={(event) => onSlugChange(event.target.value)}
           />
         </Field>
-        <Field label="Duration">
+        <Field label="时长">
           <DurationPicker
             grant={duration}
-            label="Duration"
+            label="时长"
             disabledReason={disabledReason}
             onChange={onDurationChange}
           />
@@ -392,7 +392,7 @@ const PrivilegeSheet = ({
         }}
         steps={[
           {
-            title: "Privilege",
+            title: "特权",
             disabledReason: blocked,
             validate: () => {
               const found = validatePermissions("project", current);
@@ -402,10 +402,10 @@ const PrivilegeSheet = ({
             content: loadFailed ? (
               <Alert
                 tone="bad"
-                title="Could not load this privilege"
+                title="无法加载此权限"
                 actions={
                   <Button variant="outline" size="sm" onClick={onRetry}>
-                    Try again
+                    重试
                   </Button>
                 }
               >
@@ -434,7 +434,7 @@ const PrivilegeSheet = ({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved changes to this privilege will be lost."
+        description="您对此特权未保存的更改将会丢失。"
       />
     </>
   );
@@ -500,17 +500,17 @@ const RemovePrivilegeDialog = ({
         <AlertDialogHeader>
           <AlertDialogTitle>
             {removing?.revoke
-              ? `Revoke access for ${removing.privilege.slug}?`
-              : `Delete ${removing?.privilege.slug ?? "privilege"}?`}
+              ? `撤销 ${removing.privilege.slug} 的访问权限？`
+              : `删除 ${removing?.privilege.slug ?? "privilege"}？`}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {removing?.revoke
-              ? "The access request is revoked and its privilege removed."
-              : `${target.name} loses the permissions this privilege grants.`}
+              ? "该访问请求已被吊销，其特权已移除。"
+              : `${target.name} 将失去此特权授予的权限。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={(event) => {
@@ -518,7 +518,7 @@ const RemovePrivilegeDialog = ({
               confirm().catch(() => undefined);
             }}
           >
-            {removing?.revoke ? "Revoke access" : "Delete privilege"}
+            {removing?.revoke ? "撤销访问" : "删除权限"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -554,7 +554,7 @@ export const AdditionalPrivilegesSection = ({
   const columns: DataTableColumn<Privilege>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       mono: true,
       primary: true,
@@ -572,7 +572,7 @@ export const AdditionalPrivilegesSection = ({
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 200,
       render: (row) => <DurationBadge grant={draftOf(row)} />
     }
@@ -602,7 +602,7 @@ export const AdditionalPrivilegesSection = ({
           onSelect={() => setRemoving({ privilege: row, revoke: true })}
         >
           <Icon icon={BanIcon} />
-          Revoke access
+          撤销访问
         </DropdownMenuItem>
       ) : (
         <DropdownMenuItem
@@ -611,7 +611,7 @@ export const AdditionalPrivilegesSection = ({
           onSelect={() => setRemoving({ privilege: row, revoke: false })}
         >
           <Icon name="trash" />
-          Delete privilege
+          删除权限
         </DropdownMenuItem>
       )
   };
@@ -621,7 +621,7 @@ export const AdditionalPrivilegesSection = ({
     <>
       <Card
         variant="framed"
-        title="Additional privileges"
+        title="额外权限"
         action={
           readOnly ? undefined : (
             <Button
@@ -632,18 +632,18 @@ export const AdditionalPrivilegesSection = ({
               }
               onClick={() => setEditing({ key: Date.now() })}
             >
-              Add privilege
+              添加权限
             </Button>
           )
         }
       >
         {query.error ? (
-          <Alert tone="bad" title="Could not load additional privileges">
+          <Alert tone="bad" title="无法加载额外权限">
             {errorMessage(query.error)}
           </Alert>
         ) : (
           <DataTable
-            label="Additional privileges"
+            label="额外权限"
             rows={rows}
             columns={columns}
             rowActions={readOnly ? undefined : rowActions}
@@ -655,7 +655,7 @@ export const AdditionalPrivilegesSection = ({
               <EmptyState
                 size="sm"
                 icon="lock"
-                title={`${target.name} has no additional privileges`}
+                title={`${target.name} 没有额外的特权`}
               />
             }
           />

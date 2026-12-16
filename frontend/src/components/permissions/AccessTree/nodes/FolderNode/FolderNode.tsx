@@ -46,7 +46,7 @@ export const FolderNode = ({
                   <button
                     type="button"
                     className="flex items-center gap-1 rounded-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    aria-label={`${formatActionName(action)} access details`}
+                    aria-label={`${formatActionName(action)} 访问详情`}
                     onClick={(event) => event.stopPropagation()}
                   >
                     <Icon className={`size-3 ${className}`} />

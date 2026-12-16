@@ -57,7 +57,7 @@ export const LegacyProjectsSection = () => {
         <CardHeader>
           <CardTitle>
             <RadarIcon className="size-4 text-accent" />
-            Projects
+            项目
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -92,7 +92,7 @@ export const LegacyProjectsSection = () => {
       <CardHeader>
         <CardTitle>
           <RadarIcon className="size-4 text-accent" />
-          Projects
+          项目
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -101,9 +101,7 @@ export const LegacyProjectsSection = () => {
             <TriangleAlertIcon />
             <AlertDescription>
               <p>
-                Secret Scanning no longer uses projects. Opening Secret Scanning takes everyone to
-                the most recently created project below. The earlier ones stay available from their
-                links.
+                密钥扫描不再使用项目。打开密钥扫描会将所有人引导至下方最近创建的项目。之前的项目仍可通过其链接访问。
               </p>
             </AlertDescription>
           </Alert>
@@ -111,15 +109,15 @@ export const LegacyProjectsSection = () => {
         {projects.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No Secret Scanning projects</EmptyTitle>
+              <EmptyTitle>暂无密钥扫描项目</EmptyTitle>
             </EmptyHeader>
           </Empty>
         ) : (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-full">Project</TableHead>
-                <TableHead className="whitespace-nowrap">Status</TableHead>
+                <TableHead className="w-full">项目</TableHead>
+                <TableHead className="whitespace-nowrap">状态</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -138,7 +136,7 @@ export const LegacyProjectsSection = () => {
                       </div>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
-                      {isActive ? <Badge variant="success">Active</Badge> : null}
+                      {isActive ? <Badge variant="success">启用</Badge> : null}
                     </TableCell>
                     <TableCell>
                       {canOpen ? (
@@ -148,7 +146,7 @@ export const LegacyProjectsSection = () => {
                               <IconButton variant="ghost" size="xs" asChild>
                                 <Link
                                   {...getProjectDataSourcesLink(project.id)}
-                                  aria-label={`Open ${project.name}`}
+                                  aria-label={`打开 ${project.name}`}
                                 >
                                   <ExternalLinkIcon />
                                 </Link>
@@ -157,7 +155,7 @@ export const LegacyProjectsSection = () => {
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label={`Open ${project.name}`}
+                                aria-label={`打开 ${project.name}`}
                                 isPending={
                                   orgAdminAccessProject.isPending &&
                                   orgAdminAccessProject.variables?.projectId === project.id
@@ -168,7 +166,7 @@ export const LegacyProjectsSection = () => {
                               </IconButton>
                             )}
                           </TooltipTrigger>
-                          <TooltipContent>Open project</TooltipContent>
+                          <TooltipContent>打开项目</TooltipContent>
                         </Tooltip>
                       ) : null}
                     </TableCell>

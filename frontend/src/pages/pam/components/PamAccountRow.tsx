@@ -117,7 +117,7 @@ export const PamAccountRow = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Launch session"
+                aria-label="启动会话"
                 className="text-muted hover:text-foreground"
                 isDisabled
               >
@@ -138,7 +138,7 @@ export const PamAccountRow = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Request pending"
+                aria-label="请求待处理"
                 className="text-warning hover:text-warning"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -150,7 +150,7 @@ export const PamAccountRow = ({
             </div>
           </TooltipTrigger>
           <TooltipContent>
-            Your access request is awaiting approval. Click for details.
+            您的访问请求正在等待审批。点击查看详情。
           </TooltipContent>
         </Tooltip>
       );
@@ -164,7 +164,7 @@ export const PamAccountRow = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Request access"
+                aria-label="请求访问权限"
                 className="text-muted hover:text-foreground"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -175,7 +175,7 @@ export const PamAccountRow = ({
               </IconButton>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Request access to launch sessions for this account</TooltipContent>
+          <TooltipContent>请求启动此账户会话的访问权限</TooltipContent>
         </Tooltip>
       );
     }
@@ -187,7 +187,7 @@ export const PamAccountRow = ({
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label="Launch session"
+              aria-label="启动会话"
               className="text-muted hover:text-foreground"
               isDisabled={!canLaunchNow}
               onClick={(e) => {
@@ -199,7 +199,7 @@ export const PamAccountRow = ({
             </IconButton>
           </div>
         </TooltipTrigger>
-        <TooltipContent>{canLaunchNow ? "Launch session" : launchDisabledReason}</TooltipContent>
+        <TooltipContent>{canLaunchNow ? "启动会话" : launchDisabledReason}</TooltipContent>
       </Tooltip>
     );
   };
@@ -227,7 +227,7 @@ export const PamAccountRow = ({
           {isGranted && grantExpiresAt && (
             <Badge variant={isGrantExpired ? "neutral" : "success"}>
               <Clock className="mr-1 size-3" />
-              {isGrantExpired ? "Expired" : `Expires in ${formatRemaining(grantExpiresAt, now)}`}
+              {isGrantExpired ? "已过期" : `将在 ${formatRemaining(grantExpiresAt, now)} 后过期`}
             </Badge>
           )}
           <div className="flex items-center gap-0.5">

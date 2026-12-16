@@ -24,7 +24,7 @@ export const SecretSharingAllowShareToAnyone = () => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} secret sharing to members outside of this organization`,
+      text: `已成功 ${value ? "enabled" : "disabled"} 向此组织外部成员共享密钥`,
       type: "success"
     });
   };
@@ -33,11 +33,10 @@ export const SecretSharingAllowShareToAnyone = () => {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
-          Allow sharing secrets to members outside of this organization
+          允许将密钥共享给此组织外部的成员
         </CardTitle>
         <CardDescription>
-          If enabled, team members will be able to share secrets to members outside of this
-          organization
+          启用后，团队成员将能够向此组织外部的成员共享密钥
         </CardDescription>
         <CardAction>
           <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Settings}>

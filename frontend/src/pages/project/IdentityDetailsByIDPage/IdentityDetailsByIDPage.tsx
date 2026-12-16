@@ -175,7 +175,7 @@ const Page = () => {
       });
     }
     createNotification({
-      text: `Successfully removed machine identity from ${namesProduct ? accessControlLabel : "project"}`,
+      text: `已成功从 ${namesProduct ? accessControlLabel : "project"} 移除机器身份`,
       type: "success"
     });
     handlePopUpClose("removeIdentity");
@@ -210,8 +210,8 @@ const Page = () => {
       createNotification({
         type: "error",
         text: isCertManager
-          ? "Failed to delete Certificate Manager machine identity"
-          : "Failed to delete project machine identity"
+          ? "删除证书管理机器身份失败"
+          : "删除项目机器身份失败"
       });
     }
   };
@@ -246,7 +246,7 @@ const Page = () => {
                 }}
               >
                 <ChevronLeftIcon aria-hidden className="size-4" />
-                {namesProduct ? "Machine Identities" : "Project Machine Identities"}
+                {namesProduct ? "机器身份" : "项目机器身份"}
               </Link>
             }
           >
@@ -265,13 +265,13 @@ const Page = () => {
               {!isStandaloneProduct && (
                 <Button variant="outline" onClick={() => setIsPermissionAuditOpen(true)}>
                   <ShieldIcon />
-                  Permission Audit
+                  权限审计
                 </Button>
               )}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
-                    Options
+                    选项
                     <EllipsisIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -281,13 +281,13 @@ const Page = () => {
                       if (!(await copyToClipboardOrNotify(identityMembershipDetails.identity.id)))
                         return;
                       createNotification({
-                        text: "Machine identity ID copied to clipboard",
+                        text: "机器身份 ID 已复制到剪贴板",
                         type: "info"
                       });
                     }}
                   >
                     <CopyIcon />
-                    Copy Machine Identity ID
+                    复制机器身份 ID
                   </DropdownMenuItem>
                   {canAssumePrivileges && (
                     <ProjectPermissionCan
@@ -304,14 +304,13 @@ const Page = () => {
                               onClick={() => handlePopUpOpen("assumePrivileges")}
                             >
                               <VenetianMaskIcon />
-                              Assume Privileges
+                              临时提权
                               {isAllowed && <InfoIcon className="text-muted" />}
                             </DropdownMenuItem>
                           </TooltipTrigger>
                           {isAllowed && (
                             <TooltipContent className="max-w-80" side="left">
-                              Assume the privileges of this machine identity, allowing you to
-                              replicate their access behavior.
+                              代入此机器身份的权限，使您能够复现其访问行为。
                             </TooltipContent>
                           )}
                         </Tooltip>
@@ -360,19 +359,19 @@ const Page = () => {
               ) : (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Authentication</CardTitle>
-                    <CardDescription>Configure authentication methods</CardDescription>
+                    <CardTitle>认证</CardTitle>
+                    <CardDescription>配置认证方式</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Alert variant={isSubOrgIdentity ? "sub-org" : "org"}>
                       {isSubOrgIdentity ? <SubOrgIcon /> : <OrgIcon />}
                       <AlertTitle>
-                        Machine identity managed by {isSubOrgIdentity ? "sub-" : ""}organization
+                        机器身份管理方 {isSubOrgIdentity ? "sub-" : ""}组织
                       </AlertTitle>
                       <AlertDescription>
                         <p>
-                          This machine identity&apos;s authentication methods are managed by your{" "}
-                          {isSubOrgIdentity ? "sub-" : ""}organization
+                          此机器身份的身份验证方式由您的{" "}
+                          {isSubOrgIdentity ? "sub-" : ""}组织
                           <OrgPermissionCan
                             I={OrgPermissionIdentityActions.Read}
                             an={OrgPermissionSubjects.Identity}
@@ -381,7 +380,7 @@ const Page = () => {
                               isAllowed ? (
                                 <>
                                   <span>
-                                    <br /> To make changes,{" "}
+                                    <br /> 如需更改，{" "}
                                   </span>
                                   <Link
                                     to="/organizations/$orgId/identities/$identityId"
@@ -391,8 +390,7 @@ const Page = () => {
                                       orgId: identityMembershipDetails.identity.orgId
                                     }}
                                   >
-                                    go to {isSubOrgIdentity ? "sub-" : ""}organization access
-                                    control
+                                    前往 {isSubOrgIdentity ? "sub-" : ""}组织访问控制
                                   </Link>
                                 </>
                               ) : null
@@ -441,15 +439,11 @@ const Page = () => {
           </div>
           <IdentityActionConfirmationDialog
             open={popUp.removeIdentity.isOpen}
-            title={`Remove ${identityMembershipDetails.identity.name} from ${
-              namesProduct ? accessControlLabel : "the project"
-            }?`}
-            description={`The machine identity will lose access to ${
-              namesProduct ? accessControlLabel : "this project"
-            } but remain available in its organization.`}
+            title={`从 ${namesProduct ? accessControlLabel : "the project"} 中移除 ${identityMembershipDetails.identity.name}？`}
+            description={`该机器身份将失去对 ${namesProduct ? accessControlLabel : "this project"} 的访问权限，但仍会保留在其所属组织中。`}
             descriptionAsAlert
             confirmationText="remove"
-            actionLabel="Remove"
+            actionLabel="移除"
             onOpenChange={(isOpen) => handlePopUpToggle("removeIdentity", isOpen)}
             onConfirm={onRemoveIdentitySubmit}
           />
@@ -461,14 +455,12 @@ const Page = () => {
           />
           <IdentityActionConfirmationDialog
             open={popUp.deleteIdentity.isOpen}
-            title={`Delete ${identity?.name || "machine identity"}?`}
-            description={`This permanently deletes the ${
-              isCertManager ? "Certificate Manager" : "project"
-            } machine identity and revokes its access. This cannot be undone.`}
+            title={`删除 ${identity?.name || "machine identity"}？`}
+            description={`此操作将永久删除机器身份 ${isCertManager ? "Certificate Manager" : "project"} 并吊销其访问权限，且无法撤销。`}
             descriptionAsAlert
             descriptionAlertVariant="danger"
             confirmationText="confirm"
-            actionLabel="Delete"
+            actionLabel="删除"
             onOpenChange={(isOpen) => handlePopUpToggle("deleteIdentity", isOpen)}
             onConfirm={handleDeleteIdentity}
           />
@@ -484,9 +476,9 @@ const Page = () => {
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyTitle>Machine identity not found</EmptyTitle>
+            <EmptyTitle>未找到机器身份</EmptyTitle>
             <EmptyDescription>
-              The machine identity may have been removed or you may not have access to it.
+              该机器身份可能已被移除，或者您没有访问权限。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

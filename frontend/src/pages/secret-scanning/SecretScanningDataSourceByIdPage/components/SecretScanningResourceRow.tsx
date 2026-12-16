@@ -95,7 +95,7 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
     });
 
     createNotification({
-      text: `Scan triggered for "${name}"`,
+      text: `已触发对“${name}”的扫描`,
       type: "success"
     });
   };
@@ -110,14 +110,14 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
 
     setIsRemoveOpen(false);
     createNotification({
-      text: `Removed "${name}"`,
+      text: `已移除“${name}”`,
       type: "success"
     });
   };
 
   const handleCopyId = async () => {
     if (!(await copyToClipboardOrNotify(id))) return;
-    createNotification({ text: "Resource ID copied to clipboard", type: "info" });
+    createNotification({ text: "资源 ID 已复制到剪贴板", type: "info" });
   };
 
   const renderStatus = () => {
@@ -131,13 +131,13 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
       );
     }
 
-    if (!lastScannedAt) return <span className="text-muted">Not scanned</span>;
+    if (!lastScannedAt) return <span className="text-muted">未扫描</span>;
 
     if (unresolvedFindings) {
       return (
         <Badge variant="warning">
           <AlertTriangleIcon />
-          {unresolvedFindings} {unresolvedFindings === 1 ? "Finding" : "Findings"}
+          {unresolvedFindings} {unresolvedFindings === 1 ? "项发现" : "发现项"}
         </Badge>
       );
     }
@@ -145,7 +145,7 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
     return (
       <Badge variant="success">
         <CheckIcon />
-        No Secrets Detected
+        未检测到密钥
       </Badge>
     );
   };
@@ -160,14 +160,14 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
         {lastScannedAt ? (
           formatDistanceToNowStrict(new Date(lastScannedAt), { addSuffix: true })
         ) : (
-          <span className="text-muted">Never</span>
+          <span className="text-muted">从不</span>
         )}
       </TableCell>
       <TableCell variant="action">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label={`${resourceDetails.singularTitle} options`}
+              aria-label={`${resourceDetails.singularTitle} 个选项`}
               variant="ghost"
               size="sm"
             >
@@ -177,7 +177,7 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={handleCopyId}>
               <CopyIcon />
-              Copy {resourceDetails.singularTitle} ID
+              复制 {resourceDetails.singularTitle} ID
             </DropdownMenuItem>
             <ProjectPermissionCan
               I={ProjectPermissionSecretScanningDataSourceActions.TriggerScans}
@@ -189,7 +189,7 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
                   onClick={handleTriggerScan}
                 >
                   <ScanSearchIcon />
-                  Trigger Scan
+                  触发扫描
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>
@@ -205,7 +205,7 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
                     onClick={() => setIsRemoveOpen(true)}
                   >
                     <TrashIcon />
-                    Remove {resourceDetails.singularTitle}
+                    移除 {resourceDetails.singularTitle}
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -215,17 +215,15 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
         <AlertDialog open={isRemoveOpen} onOpenChange={setIsRemoveOpen}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Remove {name}?</AlertDialogTitle>
+              <AlertDialogTitle>移除 {name}?</AlertDialogTitle>
               <AlertDialogDescription>
-                This {resourceDetails.singularNoun} won&apos;t be scanned anymore, and its scans and
-                the secrets found in it are permanently deleted. A secret also found elsewhere keeps
-                its other locations.
+                此 {resourceDetails.singularNoun} 将不再被扫描，其扫描记录及其中发现的密钥将被永久删除。在其他位置也发现的密钥将保留其其他位置记录。
                 {dataSource.isDiscoveryEnabled &&
-                  " Discovery is on, so it's added back the next time someone pushes to it."}
+                  "发现功能已开启，因此下次有人向其推送时，它将被重新添加。"}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel isDisabled={removeResource.isPending}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel isDisabled={removeResource.isPending}>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="danger"
                 isPending={removeResource.isPending}
@@ -234,7 +232,7 @@ export const SecretScanningResourceRow = ({ resource, dataSource }: Props) => {
                   handleRemove();
                 }}
               >
-                Remove {resourceDetails.singularTitle}
+                移除 {resourceDetails.singularTitle}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

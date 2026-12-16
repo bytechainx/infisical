@@ -134,7 +134,7 @@ export const AutoApprovalValuePicker = ({
         isError={isError}
         size="sm"
         emptyMessage={emptyMessage}
-        placeholder="Choose values..."
+        placeholder="选择值..."
         creation={creation}
       />
     );
@@ -155,7 +155,7 @@ export const AutoApprovalValuePicker = ({
       isError={isError}
       size="sm"
       emptyMessage={emptyMessage}
-      placeholder="Choose a value..."
+      placeholder="选择一个值..."
       creation={creation}
     />
   );

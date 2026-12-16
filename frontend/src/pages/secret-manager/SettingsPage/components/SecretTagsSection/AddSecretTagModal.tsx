@@ -63,7 +63,7 @@ export const AddSecretTagModal = ({ popUp, handlePopUpClose, handlePopUpToggle }
     handlePopUpClose("CreateSecretTag");
 
     createNotification({
-      text: "Successfully created a tag",
+      text: "标签创建成功",
       type: "success"
     });
     reset();
@@ -79,9 +79,9 @@ export const AddSecretTagModal = ({ popUp, handlePopUpClose, handlePopUpToggle }
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add a Tag for {currentProject?.name ?? ""}</DialogTitle>
+          <DialogTitle>为以下对象添加标签： {currentProject?.name ?? ""}</DialogTitle>
           <DialogDescription>
-            Tag slugs can only contain lowercase letters, numbers, and hyphens.
+            标签标识只能包含小写字母、数字和连字符。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
@@ -91,10 +91,10 @@ export const AddSecretTagModal = ({ popUp, handlePopUpClose, handlePopUpToggle }
             defaultValue=""
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="tagSlug">Tag Slug</FieldLabel>
+                <FieldLabel htmlFor="tagSlug">标签 Slug</FieldLabel>
                 <Input
                   id="tagSlug"
-                  placeholder="Type your tag slug"
+                  placeholder="输入您的标签 Slug"
                   isError={Boolean(error)}
                   {...field}
                 />
@@ -105,7 +105,7 @@ export const AddSecretTagModal = ({ popUp, handlePopUpClose, handlePopUpToggle }
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -114,7 +114,7 @@ export const AddSecretTagModal = ({ popUp, handlePopUpClose, handlePopUpToggle }
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Create
+              创建
             </Button>
           </DialogFooter>
         </form>

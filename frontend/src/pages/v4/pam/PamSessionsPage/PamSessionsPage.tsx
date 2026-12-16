@@ -123,12 +123,12 @@ const SessionMenu = ({
     <>
       <DropdownMenuItem onSelect={onOpen}>
         <Icon name="file-text" />
-        View details
+        查看详情
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem variant="destructive" disabledReason={reason} onSelect={onTerminate}>
         <Icon name="x" />
-        Terminate session
+        终止会话
       </DropdownMenuItem>
     </>
   );
@@ -151,17 +151,17 @@ const TerminateDialog = ({
         size="sm"
         tone="danger"
         icon="x"
-        confirmText="terminate"
+        confirmText="终止"
         pending={pending}
       >
         <AlertDialogHeader>
-          <AlertDialogTitle>Terminate session</AlertDialogTitle>
+          <AlertDialogTitle>终止会话</AlertDialogTitle>
           <AlertDialogDescription>
-            {`${session?.actorName}'s connection to ${session?.accountName} is dropped immediately.`}
+            {`${session?.actorName} 与 ${session?.accountName} 的连接将立即断开。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -179,7 +179,7 @@ const TerminateDialog = ({
               }
             }}
           >
-            Terminate
+            终止
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -223,7 +223,7 @@ export const PamSessionsPage = () => {
   const columns: DataTableColumn<TPamSession>[] = [
     {
       id: "user",
-      header: "User",
+      header: "用户",
       primary: true,
       width: 240,
       text: (row) => row.actorName,
@@ -236,21 +236,21 @@ export const PamSessionsPage = () => {
     },
     {
       id: "account",
-      header: "Account",
+      header: "账户",
       grow: true,
       minWidth: 200,
       render: (row) => <AccountCell session={row} orgId={orgId} query={query} />
     },
     {
       id: "folder",
-      header: "Folder",
+      header: "文件夹",
       width: 192,
       render: (row) =>
         row.folderName ? <FolderCell session={row} orgId={orgId} query={query} /> : null
     },
     {
       id: "started",
-      header: "Started",
+      header: "已开始",
       width: 184,
       render: (row) =>
         row.startedAt ? (
@@ -259,7 +259,7 @@ export const PamSessionsPage = () => {
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 112,
       render: (row) => {
         const duration = formatDuration(row, now);
@@ -268,7 +268,7 @@ export const PamSessionsPage = () => {
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 128,
       render: (row) => <SessionStatus status={row.status} />
     }
@@ -276,10 +276,10 @@ export const PamSessionsPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Sessions" />
+      <PageTitle title="会话" />
       <Stack gap={24}>
         <PageHeader
-          title="Sessions"
+          title="会话"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/documentation/platform/pam/sessions/overview"
@@ -288,16 +288,16 @@ export const PamSessionsPage = () => {
           }
         />
         <FilterBar
-          label="Session filters"
+          label="会话筛选条件"
           editor="batched"
           fields={[
             {
               key: "status",
-              label: "Status",
+              label: "状态",
               type: "select",
               options: [
-                { value: PamSessionStatus.Active, label: "Active" },
-                { value: PamSessionStatus.Ended, label: "Ended" }
+                { value: PamSessionStatus.Active, label: "启用" },
+                { value: PamSessionStatus.Ended, label: "已结束" }
               ]
             }
           ]}
@@ -309,8 +309,8 @@ export const PamSessionsPage = () => {
           search={
             <Input
               icon="search"
-              aria-label="Search sessions"
-              placeholder="Search by account, user, or folder..."
+              aria-label="搜索会话"
+              placeholder="按账户、用户或文件夹搜索..."
               slashShortcut
               value={search}
               onChange={(event) => {
@@ -321,7 +321,7 @@ export const PamSessionsPage = () => {
           }
         />
         <DataTable
-          label="Sessions"
+          label="会话"
           rows={sessions}
           columns={columns}
           loading={isPending}
@@ -352,15 +352,15 @@ export const PamSessionsPage = () => {
                 size="sm"
                 media="bare"
                 icon="terminal"
-                title="No sessions yet"
-                description="Sessions appear here when users connect to accounts."
+                title="暂无会话"
+                description="当用户连接到账户时，会话将显示在此处。"
               />
             )
           }
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Session pages"
+                label="会话页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}

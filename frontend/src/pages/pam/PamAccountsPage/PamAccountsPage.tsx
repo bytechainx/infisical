@@ -190,7 +190,7 @@ export const PamAccountsPage = () => {
       { accountId, accountType },
       {
         onSuccess: () => {
-          createNotification({ text: "Account deleted", type: "success" });
+          createNotification({ text: "账户已删除", type: "success" });
           handlePopUpClose("deleteAccount");
         }
       }
@@ -207,7 +207,7 @@ export const PamAccountsPage = () => {
       { folderId },
       {
         onSuccess: () => {
-          createNotification({ text: `You're now an admin of ${folderName}`, type: "success" });
+          createNotification({ text: `您现在已成为 ${folderName} 的管理员`, type: "success" });
           handlePopUpClose("joinFolderAsAdmin");
         }
       }
@@ -221,7 +221,7 @@ export const PamAccountsPage = () => {
       { folderId },
       {
         onSuccess: () => {
-          createNotification({ text: "Folder deleted", type: "success" });
+          createNotification({ text: "文件夹已删除", type: "success" });
           handlePopUpClose("deleteFolder");
         }
       }
@@ -230,10 +230,10 @@ export const PamAccountsPage = () => {
 
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title="Accounts" />
+      <PageTitle title="账户" />
       <PageHeader
-        title="Accounts"
-        description="Access and manage privileged accounts."
+        title="账户"
+        description="访问并管理特权账户。"
         scope={ProjectType.PAM}
         icon={FolderOpen}
       />
@@ -241,12 +241,12 @@ export const PamAccountsPage = () => {
       <Card className="mt-4">
         <CardHeader>
           <CardTitle>
-            Accounts
+            账户
             <DocumentationLinkBadge href={PamDocsUrls.accounts.overview} />
             <AccountsBreadcrumb orgId={currentOrg.id} />
           </CardTitle>
           <CardDescription>
-            Launch sessions for accounts you have access to, or manage account settings.
+            为您有权限访问的账户启动会话，或管理账户设置。
           </CardDescription>
           <CardAction>
             <div className="flex items-center gap-3">
@@ -256,7 +256,7 @@ export const PamAccountsPage = () => {
                 </InputGroupAddon>
                 <InputGroupInput
                   ref={searchInputRef}
-                  placeholder="Search accounts..."
+                  placeholder="搜索账户..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                 />
@@ -275,13 +275,13 @@ export const PamAccountsPage = () => {
                         onClick={() => handlePopUpOpen("createAccount")}
                       >
                         <Plus />
-                        Add Account
+                        添加账户
                       </Button>
                     </span>
                   </TooltipTrigger>
                   {!canManage && (
                     <TooltipContent>
-                      You don&apos;t have permission to create accounts in any folder
+                      您无权在任何文件夹中创建账户
                     </TooltipContent>
                   )}
                 </Tooltip>
@@ -289,7 +289,7 @@ export const PamAccountsPage = () => {
                   <DropdownMenuTrigger asChild>
                     <IconButton
                       variant="pam"
-                      aria-label="More create options"
+                      aria-label="更多创建选项"
                       className="border-l-transparent"
                     >
                       <ChevronDown />
@@ -301,7 +301,7 @@ export const PamAccountsPage = () => {
                     className="min-w-48"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <DropdownMenuLabel>New</DropdownMenuLabel>
+                    <DropdownMenuLabel>新建</DropdownMenuLabel>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div>
@@ -310,13 +310,13 @@ export const PamAccountsPage = () => {
                             onClick={() => handlePopUpOpen("createFolder")}
                           >
                             <FolderPlus />
-                            Add Folder
+                            添加文件夹
                           </DropdownMenuItem>
                         </div>
                       </TooltipTrigger>
                       {!capabilities?.isProductAdmin && (
                         <TooltipContent side="left">
-                          Only product admins can create folders
+                          仅产品管理员可创建文件夹
                         </TooltipContent>
                       )}
                     </Tooltip>
@@ -352,7 +352,7 @@ export const PamAccountsPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
+                <TableHead>名称</TableHead>
                 <TableHead className="w-20" />
               </TableRow>
             </TableHeader>

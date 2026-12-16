@@ -10,7 +10,7 @@ export const ImpervaPkiSyncDestinationSection = ({ pkiSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Website</DetailLabel>
+      <DetailLabel>网站</DetailLabel>
       <DetailValue>{siteName ? `${siteName} (${siteId})` : siteId}</DetailValue>
     </Detail>
   );

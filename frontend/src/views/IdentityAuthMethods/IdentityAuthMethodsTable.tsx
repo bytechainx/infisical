@@ -77,7 +77,7 @@ export const IdentityAuthMethodsTable = ({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Auth Method</TableHead>
+            <TableHead>认证方式</TableHead>
             <TableHead className="w-5" />
           </TableRow>
         </TableHeader>
@@ -105,7 +105,7 @@ export const IdentityAuthMethodsTable = ({
                             <LockIcon />
                           </Badge>
                         </TooltipTrigger>
-                        <TooltipContent>Auth method has active lockouts</TooltipContent>
+                        <TooltipContent>认证方式存在生效中的锁定</TooltipContent>
                       </Tooltip>
                     )}
                   </div>
@@ -113,14 +113,14 @@ export const IdentityAuthMethodsTable = ({
                 <TableCell onClick={(e) => e.stopPropagation()}>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <IconButton variant="ghost" size="xs" aria-label="Auth method actions">
+                      <IconButton variant="ghost" size="xs" aria-label="身份验证方式操作">
                         <EllipsisIcon />
                       </IconButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => setSelectedAuthMethod(authMethod)}>
                         <EyeIcon />
-                        View Auth Method
+                        查看认证方式
                       </DropdownMenuItem>
                       <VariablePermissionCan
                         type={projectId ? "project" : "org"}
@@ -141,7 +141,7 @@ export const IdentityAuthMethodsTable = ({
                             onClick={() => handleEdit(authMethod)}
                           >
                             <PencilIcon />
-                            Edit Auth Method
+                            编辑身份验证方式
                           </DropdownMenuItem>
                         )}
                       </VariablePermissionCan>
@@ -165,7 +165,7 @@ export const IdentityAuthMethodsTable = ({
                             onClick={() => handleRevoke(authMethod)}
                           >
                             <Trash2Icon />
-                            Remove Auth Method
+                            移除认证方式
                           </DropdownMenuItem>
                         )}
                       </VariablePermissionCan>

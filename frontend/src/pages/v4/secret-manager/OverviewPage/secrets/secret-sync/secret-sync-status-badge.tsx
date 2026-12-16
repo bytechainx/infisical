@@ -46,10 +46,10 @@ function StatusMark({ status }: { status: SyncStatus }) {
 }
 
 const STATUS_BADGE: Record<SyncStatus, { tone: "ok" | "bad" | "info"; label: string }> = {
-  failed: { tone: "bad", label: "Failed to sync" },
-  succeeded: { tone: "ok", label: "Synced" },
-  pending: { tone: "info", label: "Queued" },
-  running: { tone: "info", label: "Syncing" }
+  failed: { tone: "bad", label: "同步失败" },
+  succeeded: { tone: "ok", label: "已同步" },
+  pending: { tone: "info", label: "排队中" },
+  running: { tone: "info", label: "同步中" }
 };
 
 export function SecretSyncRowStatusBadge({ sync }: { sync: LocalSecretSync }) {
@@ -82,7 +82,7 @@ export function SecretSyncRowStatusBadge({ sync }: { sync: LocalSecretSync }) {
               data-tone={sync.status === "failed" ? "warn" : "ok"}
             >
               <Icon name="calendar" size="var(--cipher-size-icon-xs)" />
-              Last synced
+              上次同步
             </span>
             <span className={styles.statusValue}>
               {format(new Date(sync.lastSyncedAt), "yyyy-MM-dd, hh:mm aaa")}
@@ -93,7 +93,7 @@ export function SecretSyncRowStatusBadge({ sync }: { sync: LocalSecretSync }) {
           <div className={styles.statusBlock}>
             <span className={styles.statusLabel} data-tone="bad">
               <Icon name="x" size="var(--cipher-size-icon-xs)" />
-              Failure reason
+              失败原因
             </span>
             <span className={styles.statusValue} data-message>
               {failureMessage}
@@ -132,19 +132,19 @@ export function SecretSyncStatusBadge({
   if (running.length)
     state = {
       tone: "info",
-      label: running.length === 1 ? "Syncing" : `Syncing (${running.length})`,
+      label: running.length === 1 ? "同步中" : `正在同步（${running.length}）`,
       mark: "running",
-      title: "Currently syncing"
+      title: "正在同步"
     };
   else if (failed.length)
     state = {
       tone: "bad",
-      label: failed.length === 1 ? "Sync failed" : `Sync failed (${failed.length})`,
+      label: failed.length === 1 ? "同步失败" : `同步失败（${failed.length}）`,
       mark: "failed",
-      title: "Failed syncs"
+      title: "失败的同步"
     };
   else if (succeeded.length)
-    state = { tone: "ok", label: "Synced", mark: "succeeded", title: "All syncs succeeded" };
+    state = { tone: "ok", label: "已同步", mark: "succeeded", title: "所有同步均已成功" };
   if (!state) return null;
 
   return (
@@ -164,8 +164,8 @@ export function SecretSyncStatusBadge({
             <TableHeader>
               <TableRow>
                 <TableHead className={styles.logoCell} />
-                <TableHead>Name</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>名称</TableHead>
+                <TableHead>状态</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

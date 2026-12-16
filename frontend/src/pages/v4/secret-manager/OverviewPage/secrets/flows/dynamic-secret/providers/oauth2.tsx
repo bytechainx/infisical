@@ -24,47 +24,47 @@ const connectionFields = [
   {
     name: "inputs.tokenUrl",
     type: "text",
-    label: "Token URL",
+    label: "令牌 URL",
     placeholder: "https://auth.example.com/oauth2/token"
   },
   {
     name: "inputs.revocationUrl",
     type: "text",
-    label: "Revocation URL",
+    label: "吊销 URL",
     placeholder: "https://auth.example.com/oauth2/revoke",
-    description: "RFC 7009 endpoint called to revoke each lease's token when the lease ends."
+    description: "租约结束时调用以吊销每个租约令牌的 RFC 7009 端点。"
   },
   {
     name: "inputs.clientAuth.method",
     type: "select",
-    label: "Client Authentication",
+    label: "客户端身份验证",
     options: [
-      { label: "HTTP Basic Header", value: OAuth2ClientAuthMethod.ClientSecretBasic },
-      { label: "Request Body", value: OAuth2ClientAuthMethod.ClientSecretPost }
+      { label: "HTTP Basic 请求头", value: OAuth2ClientAuthMethod.ClientSecretBasic },
+      { label: "请求正文", value: OAuth2ClientAuthMethod.ClientSecretPost }
     ]
   },
   {
     name: "inputs.clientId",
     type: "text",
-    label: "Client ID",
-    placeholder: "Enter OAuth 2.0 client ID",
+    label: "客户端 ID",
+    placeholder: "输入 OAuth 2.0 客户端 ID",
     layout: "half"
   },
   {
     name: "inputs.clientAuth.clientSecret",
     type: "secret",
-    label: "Client Secret",
-    placeholder: "Enter OAuth 2.0 client secret",
+    label: "客户端密钥",
+    placeholder: "输入 OAuth 2.0 客户端密钥",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.scope",
     type: "text",
-    label: "Scope",
+    label: "范围",
     placeholder: "read:orders write:orders",
     isOptional: true,
-    description: "Space-separated. Leave blank for the client's default scopes."
+    description: "以空格分隔。留空则使用客户端的默认作用域。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TOAuth2CreateFormValues>[];
 
@@ -74,7 +74,7 @@ const editConnectionFields = connectionFields.map((field) =>
         ...field,
         placeholder: "••••••••",
         isOptional: true,
-        description: "Leave blank to keep the current client secret."
+        description: "留空以保留当前客户端密钥。"
       }
     : field
 );
@@ -92,8 +92,8 @@ function OAuth2Fields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
       <ProviderGroup
         id="oauth2-extra-params"
         surface
-        title="Extra Parameters"
-        description="Sent with the token request, such as audience or resource."
+        title="额外参数"
+        description="随令牌请求一同发送，例如受众或资源。"
       >
         <Stack gap={12} align="start">
           {extraParams.fields.map(({ id }, index) => (
@@ -107,12 +107,12 @@ function OAuth2Fields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label={part === "key" ? "Name" : "Value"}
+                        label={part === "key" ? "名称" : "值"}
                         error={fieldError(error)}
                       >
                         <Input
                           {...field}
-                          placeholder={part === "key" ? "audience" : "https://api.example.com"}
+                          placeholder={part === "key" ? "受众" : "https://api.example.com"}
                           invalid={Boolean(error)}
                         />
                       </Field>
@@ -125,10 +125,10 @@ function OAuth2Fields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                 variant="outline"
                 icon="trash"
                 iconOnly
-                aria-label={`Remove parameter ${index + 1}`}
+                aria-label={`移除参数 ${index + 1}`}
                 onClick={() => extraParams.remove(index)}
               >
-                Remove parameter {index + 1}
+                移除参数 {index + 1}
               </Button>
             </div>
           ))}
@@ -144,7 +144,7 @@ function OAuth2Fields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
             }
             onClick={() => extraParams.append({ key: "", value: "" })}
           >
-            Add Parameter
+            添加参数
           </Button>
         </Stack>
       </ProviderGroup>

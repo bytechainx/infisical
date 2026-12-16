@@ -14,7 +14,7 @@ const F5BigIpSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         const allowedOptionalPlaceholders = [
@@ -43,7 +43,7 @@ const F5BigIpSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder. It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), dashes (-), underscores (_), and periods (.) are allowed besides the placeholders."
+          "证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，还可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。除占位符外，仅允许使用字母和数字 (a-z、A-Z、0-9)、短横线 (-)、下划线 (_) 和点号 (.)。"
       }
     )
 });
@@ -56,11 +56,11 @@ const F5BigIpDestinationConfigSchema = z
     partition: z
       .string()
       .trim()
-      .min(1, "Partition cannot be empty")
-      .max(255, "Partition cannot exceed 255 characters")
+      .min(1, "分区不能为空")
+      .max(255, "分区不能超过 255 个字符")
       .regex(
         F5_BIG_IP_OBJECT_NAME_REGEX,
-        "Partition must contain only alphanumeric characters, hyphens, underscores, and periods"
+        "分区只能包含字母、数字、连字符、下划线和句点"
       )
       .optional(),
     profileType: z.nativeEnum(F5BigIpProfileType).optional(),
@@ -69,10 +69,10 @@ const F5BigIpDestinationConfigSchema = z
         z
           .string()
           .trim()
-          .max(255, "Profile name cannot exceed 255 characters")
+          .max(255, "配置文件名称不能超过 255 个字符")
           .regex(
             F5_BIG_IP_OBJECT_NAME_REGEX,
-            "Profile name must contain only alphanumeric characters, hyphens, underscores, and periods"
+            "配置文件名称只能包含字母、数字、连字符、下划线和英文句点"
           ),
         z.literal("")
       ])
@@ -81,7 +81,7 @@ const F5BigIpDestinationConfigSchema = z
     createProfileIfMissing: z.boolean().optional(),
     parentProfile: z
       .union([
-        z.string().trim().max(511, "Parent profile cannot exceed 511 characters"),
+        z.string().trim().max(511, "父配置文件不能超过 511 个字符"),
         z.literal("")
       ])
       .optional()
@@ -101,7 +101,7 @@ const F5BigIpDestinationConfigSchema = z
     value.createProfileIfMissing ? value : { ...value, parentProfile: undefined }
   )
   .refine((value) => !hasProfileBinding(value.profileType) || Boolean(value.profileName), {
-    message: "Profile name is required when a profile type is selected",
+    message: "选择配置文件类型时，配置文件名称为必填项",
     path: ["profileName"]
   });
 
@@ -118,15 +118,15 @@ export const UpdateF5BigIpPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.F5BigIp),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

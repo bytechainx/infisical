@@ -5,15 +5,15 @@ import { PkiSync } from "@app/hooks/api/pkiSyncs";
 import { BasePkiSyncSchema } from "./base-pki-sync-schema";
 
 const ChefFieldMappingsSchema = z.object({
-  certificate: z.string().min(1, "Certificate field name is required").default("certificate"),
-  privateKey: z.string().min(1, "Private key field name is required").default("private_key"),
+  certificate: z.string().min(1, "必须填写证书字段名称").default("certificate"),
+  privateKey: z.string().min(1, "私钥字段名称为必填项").default("private_key"),
   certificateChain: z
     .string()
-    .min(1, "Certificate chain field name is required")
+    .min(1, "必须填写证书链字段名称")
     .default("certificate_chain"),
   caCertificate: z
     .string()
-    .min(1, "CA certificate field name is required")
+    .min(1, "必须填写 CA 证书字段名称")
     .default("ca_certificate")
 });
 
@@ -26,7 +26,7 @@ const ChefSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate item name schema is required")
+    .min(1, "证书项名称模式为必填项")
     .refine(
       (val) => {
         const allowedOptionalPlaceholders = [
@@ -55,7 +55,7 @@ const ChefSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate item name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder. It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), hyphens (-), and underscores (_) are allowed besides the placeholders."
+          "证书项名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，还可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。除占位符外，仅允许使用字母和数字 (a-z、A-Z、0-9)、连字符 (-) 和下划线 (_)。"
       }
     ),
   fieldMappings: ChefFieldMappingsSchema.optional().default({
@@ -72,11 +72,11 @@ export const ChefPkiSyncDestinationSchema = BasePkiSyncSchema(ChefSyncOptionsSch
     destinationConfig: z.object({
       dataBagName: z
         .string()
-        .min(1, "Data bag name is required")
-        .max(255, "Data bag name must be less than 255 characters")
+        .min(1, "必须填写 Data Bag 名称")
+        .max(255, "Data Bag 名称不能超过 255 个字符")
         .regex(
           /^[a-zA-Z0-9_-]+$/,
-          "Data bag name can only contain alphanumeric characters, underscores, and hyphens"
+          "Data Bag 名称只能包含字母、数字、下划线和连字符"
         )
     })
   })
@@ -87,15 +87,15 @@ export const UpdateChefPkiSyncDestinationSchema = ChefPkiSyncDestinationSchema.p
     name: z
       .string()
       .trim()
-      .min(1, "Name is required")
-      .max(255, "Name must be less than 255 characters"),
+      .min(1, "名称为必填项")
+      .max(255, "名称不能超过 255 个字符"),
     destination: z.literal(PkiSync.Chef),
     connection: z.object({
-      id: z.string().uuid("Invalid connection ID format"),
+      id: z.string().uuid("连接 ID 格式无效"),
       name: z
         .string()
-        .min(1, "Connection name is required")
-        .max(255, "Connection name must be less than 255 characters")
+        .min(1, "连接名称为必填项")
+        .max(255, "连接名称不能超过 255 个字符")
     })
   })
 );

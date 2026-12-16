@@ -154,16 +154,16 @@ const ZoomControls = () => {
   const { zoomIn, zoomOut, setViewport } = useReactFlow();
   return (
     <div className="absolute top-3 right-3 z-10 flex flex-col overflow-hidden rounded-md border border-border bg-card">
-      <IconButton variant="ghost" size="xs" aria-label="Zoom in" onClick={() => zoomIn()}>
+      <IconButton variant="ghost" size="xs" aria-label="放大" onClick={() => zoomIn()}>
         <PlusIcon />
       </IconButton>
-      <IconButton variant="ghost" size="xs" aria-label="Zoom out" onClick={() => zoomOut()}>
+      <IconButton variant="ghost" size="xs" aria-label="缩小" onClick={() => zoomOut()}>
         <MinusIcon />
       </IconButton>
       <IconButton
         variant="ghost"
         size="xs"
-        aria-label="Reset zoom"
+        aria-label="重置缩放"
         onClick={() => setViewport({ x: 0, y: 0, zoom: 1 })}
       >
         <MaximizeIcon />
@@ -182,8 +182,8 @@ export const SecretAccessGraph = ({ input }: Props) => (
     </div>
     <p className="text-xs text-muted">
       {input.hasReadActivity
-        ? `Solid lines are reads since ${input.trackedSince ? format(new Date(input.trackedSince), "PP") : "tracking began"}, dashed lines are access with no reads yet. Select a reader to highlight their line.`
-        : "Read activity is not visible for your role, so the lines only show who can read the value. Select a reader to highlight their line."}
+        ? `实线表示自 ${input.trackedSince ? format(new Date(input.trackedSince), "PP") : "tracking began"} 以来的读取操作，虚线表示尚无读取记录的访问权限。选择一个读取者以高亮显示其连线。`
+        : "您的角色无法查看读取活动，因此连线仅显示谁有权读取该值。选择一个读取者以高亮显示其连线。"}
     </p>
   </ReactFlowProvider>
 );

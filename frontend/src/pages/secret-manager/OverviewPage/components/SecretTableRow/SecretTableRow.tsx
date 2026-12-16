@@ -329,27 +329,27 @@ export const SecretTableRow = ({
     const annotations = [
       comment && {
         action: "comment" as const,
-        label: "View secret comment",
+        label: "查看密钥评论",
         icon: <MessageSquareIcon />,
         tooltip: <p className="line-clamp-2 break-words whitespace-pre-wrap">{comment}</p>
       },
       tagSlugs.length > 0 && {
         action: "tags" as const,
-        label: "View secret tags",
+        label: "查看密钥标签",
         icon: <TagsIcon />,
         tooltip: tagSlugs.join(", ")
       },
       secret.reminder && {
         action: "reminder" as const,
-        label: "View secret reminder",
+        label: "查看密钥提醒",
         icon: <BellIcon />,
-        tooltip: "Rotation reminder"
+        tooltip: "轮换提醒"
       },
       metadataCount > 0 && {
         action: "metadata" as const,
-        label: "View secret metadata",
+        label: "查看密钥元数据",
         icon: <CodeXmlIcon />,
-        tooltip: `${metadataCount} metadata ${metadataCount === 1 ? "entry" : "entries"}`
+        tooltip: `${metadataCount} 元数据 ${metadataCount === 1 ? "entry" : "entries"}`
       }
     ].filter((annotation) => Boolean(annotation)) as {
       action: EnvironmentSecretAction;
@@ -627,7 +627,7 @@ export const SecretTableRow = ({
                     ) && (
                       <Badge variant="danger">
                         <BanIcon className="size-3.5" />
-                        Secret share revoked
+                        已撤销密钥共享
                       </Badge>
                     )}
                 </div>
@@ -642,7 +642,7 @@ export const SecretTableRow = ({
                   <Tooltip>
                     <TooltipTrigger>
                       <IconButton
-                        aria-label="Copy secret name"
+                        aria-label="复制密钥名称"
                         variant="ghost"
                         size="xs"
                         onClick={(e) => {
@@ -655,12 +655,12 @@ export const SecretTableRow = ({
                         {isSecNameCopied ? <ClipboardCheckIcon /> : <CopyIcon />}
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>Copy Secret Name</TooltipContent>
+                    <TooltipContent>复制密钥名称</TooltipContent>
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger>
                       <IconButton
-                        aria-label="Edit secret name"
+                        aria-label="编辑密钥名称"
                         variant="ghost"
                         size="xs"
                         onClick={(e) => {
@@ -672,7 +672,7 @@ export const SecretTableRow = ({
                         <EditIcon />
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>Edit Secret Name</TooltipContent>
+                    <TooltipContent>编辑密钥名称</TooltipContent>
                   </Tooltip>
                 </div>
               </div>
@@ -782,7 +782,7 @@ export const SecretTableRow = ({
         <Dialog open={isEditSecretNameOpen} onOpenChange={setIsEditSecretNameOpen}>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Edit Secret Name</DialogTitle>
+              <DialogTitle>编辑密钥名称</DialogTitle>
             </DialogHeader>
             <SecretRenameForm
               secretKey={secretKey}
@@ -820,12 +820,12 @@ export const SecretTableRow = ({
                         handleExpandedTableSortChange("environment", direction)
                       }
                     >
-                      Environment
+                      环境
                       <ChevronDownIcon
                         className={getExpandedTableSortIconClassName("environment")}
                       />
                     </TableHead>
-                    <TableHead>Value</TableHead>
+                    <TableHead>值</TableHead>
                     <TableHead variant="action" className="w-px font-normal">
                       <Button
                         variant="ghost"
@@ -842,12 +842,12 @@ export const SecretTableRow = ({
                         {isSecretVisible ? (
                           <>
                             <EyeOffIcon />
-                            Hide Values
+                            隐藏值
                           </>
                         ) : (
                           <>
                             <EyeIcon />
-                            Show Values
+                            显示值
                           </>
                         )}
                       </Button>
@@ -902,8 +902,8 @@ export const SecretTableRow = ({
                                       <ImportIcon className="size-4 text-import" />
                                     </TooltipTrigger>
                                     <TooltipContent>
-                                      Imported from {importedSecret?.environmentInfo?.name}{" "}
-                                      environment
+                                      导入自 {importedSecret?.environmentInfo?.name}{" "}
+                                      环境
                                     </TooltipContent>
                                   </Tooltip>
                                 )}
@@ -912,7 +912,7 @@ export const SecretTableRow = ({
                                     <TooltipTrigger asChild>
                                       <RefreshCcwIcon className="size-4 text-secret-rotation" />
                                     </TooltipTrigger>
-                                    <TooltipContent>Rotated secret</TooltipContent>
+                                    <TooltipContent>已轮换密钥</TooltipContent>
                                   </Tooltip>
                                 )}
                                 {secret?.isHoneyTokenSecret && (
@@ -920,7 +920,7 @@ export const SecretTableRow = ({
                                     <TooltipTrigger asChild>
                                       <HexagonIcon className="size-4 text-warning" />
                                     </TooltipTrigger>
-                                    <TooltipContent>Honey Token secret</TooltipContent>
+                                    <TooltipContent>蜜罐令牌密钥</TooltipContent>
                                   </Tooltip>
                                 )}
                               </>

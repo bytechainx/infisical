@@ -28,7 +28,7 @@ export const AwsRegionSelect = ({ id, value, onChange, isError, ...props }: Prop
       onValueChange={(option) => onChange(option?.slug ?? "")}
       options={AWS_REGIONS}
       isError={isError}
-      placeholder="Select region..."
+      placeholder="选择区域..."
       getOptionLabel={(option) => option.name}
       getOptionValue={(option) => option.slug}
       getOptionKeywords={(option) => [option.slug]}

@@ -109,7 +109,7 @@ export const SecretTagsTable = ({ handlePopUpOpen }: Props) => {
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search tags..."
+          placeholder="搜索标签..."
         />
       </InputGroup>
       {isPending && (
@@ -123,11 +123,11 @@ export const SecretTagsTable = ({ handlePopUpOpen }: Props) => {
       {!isPending && !filteredTags.length && (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>{tags.length ? "No tags match search" : "No tags found"}</EmptyTitle>
+            <EmptyTitle>{tags.length ? "没有符合搜索条件的标签" : "未找到标签"}</EmptyTitle>
             <EmptyDescription>
               {tags.length
-                ? "Try a different search term."
-                : "Create a tag to organize secrets in this project."}
+                ? "试试其他搜索词。"
+                : "创建标签以整理此项目中的密钥。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -139,9 +139,9 @@ export const SecretTagsTable = ({ handlePopUpOpen }: Props) => {
               <TableRow>
                 <TableHead className="w-full">
                   <div className="flex items-center gap-2">
-                    Slug
+                    标识
                     <IconButton
-                      aria-label="Sort by slug"
+                      aria-label="按 Slug 排序"
                       variant="ghost-muted"
                       size="xs"
                       onClick={toggleOrderDirection}
@@ -173,7 +173,7 @@ export const SecretTagsTable = ({ handlePopUpOpen }: Props) => {
                         ) ? (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Tag options" variant="ghost" size="xs">
+                              <IconButton aria-label="标签选项" variant="ghost" size="xs">
                                 <MoreHorizontalIcon className="size-4" />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -186,7 +186,7 @@ export const SecretTagsTable = ({ handlePopUpOpen }: Props) => {
                                   onClick={() => handlePopUpOpen("editSecretTag", tag)}
                                 >
                                   <PencilIcon />
-                                  Edit Tag
+                                  编辑标签
                                 </DropdownMenuItem>
                               )}
                               {permission.can(
@@ -203,7 +203,7 @@ export const SecretTagsTable = ({ handlePopUpOpen }: Props) => {
                                   }
                                 >
                                   <TrashIcon />
-                                  Delete Tag
+                                  删除标签
                                 </DropdownMenuItem>
                               )}
                             </DropdownMenuContent>

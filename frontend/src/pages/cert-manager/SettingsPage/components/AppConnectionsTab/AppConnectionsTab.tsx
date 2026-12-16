@@ -179,13 +179,13 @@ export const AppConnectionsTab = () => {
       {
         onSuccess: () => {
           createNotification({
-            text: "Credential rotation has been triggered",
+            text: "已触发凭据轮换",
             type: "success"
           });
         },
         onError: (error) => {
           createNotification({
-            text: `Failed to trigger credential rotation: ${error.message}`,
+            text: `触发凭据轮换失败：${error.message}`,
             type: "error"
           });
         }
@@ -204,7 +204,7 @@ export const AppConnectionsTab = () => {
       {
         onSuccess: () => {
           createNotification({
-            text: `Auto-rotation ${enabling ? "enabled" : "disabled"}`,
+            text: `自动轮换 ${enabling ? "enabled" : "disabled"}`,
             type: "success"
           });
         }
@@ -218,11 +218,11 @@ export const AppConnectionsTab = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          App Connections
+          应用连接
           <DocumentationLinkBadge href="https://infisical.com/docs/integrations/app-connections/overview" />
         </CardTitle>
         <CardDescription>
-          Connect third-party services to issue or distribute certificates
+          连接第三方服务以颁发或分发证书
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -236,7 +236,7 @@ export const AppConnectionsTab = () => {
                 onClick={() => handlePopUpOpen("addConnection")}
               >
                 <PlusIcon />
-                Add Connection
+                添加连接
               </Button>
             )}
           </ProjectPermissionCan>
@@ -251,13 +251,13 @@ export const AppConnectionsTab = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search connections..."
+              placeholder="搜索连接..."
             />
           </InputGroup>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <IconButton
-                aria-label="Filter Connections"
+                aria-label="筛选连接"
                 variant={isTableFiltered ? "project" : "outline"}
                 size="md"
                 className={twMerge(isTableFiltered && "text-project")}
@@ -269,7 +269,7 @@ export const AppConnectionsTab = () => {
               align="end"
               className="max-h-[70vh] thin-scrollbar overflow-y-auto"
             >
-              <DropdownMenuLabel>Filter by App</DropdownMenuLabel>
+              <DropdownMenuLabel>按应用筛选</DropdownMenuLabel>
               {appConnections.length ? (
                 [...new Set(appConnections.map(({ app }) => app))]
                   .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
@@ -290,7 +290,7 @@ export const AppConnectionsTab = () => {
                       >
                         <div className="flex w-full items-center gap-2">
                           <ProviderIcon
-                            alt={`${APP_CONNECTION_MAP[app].name} integration`}
+                            alt={`${APP_CONNECTION_MAP[app].name} 集成`}
                             icon={APP_CONNECTION_MAP[app].image}
                             className="h-4 w-4"
                           />
@@ -301,7 +301,7 @@ export const AppConnectionsTab = () => {
                     );
                   })
               ) : (
-                <DropdownMenuItem isDisabled>No Connections Configured</DropdownMenuItem>
+                <DropdownMenuItem isDisabled>未配置任何连接</DropdownMenuItem>
               )}
             </DropdownMenuContent>
           </DropdownMenu>
@@ -319,11 +319,11 @@ export const AppConnectionsTab = () => {
             <EmptyHeader>
               <EmptyTitle>
                 {appConnections.length
-                  ? "No connections match your filters"
-                  : "No App Connections have been configured"}
+                  ? "没有匹配筛选条件的连接"
+                  : "尚未配置任何应用连接"}
               </EmptyTitle>
               <EmptyDescription>
-                Create a connection to a third-party service to issue or distribute certificates
+                创建与第三方服务的连接，以签发或分发证书
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -336,18 +336,18 @@ export const AppConnectionsTab = () => {
                     className="w-1/4"
                     onClick={() => handleSort(AppConnectionsOrderBy.App)}
                   >
-                    App
+                    应用
                     {sortIcon(AppConnectionsOrderBy.App)}
                   </TableHead>
                   <TableHead
                     className="w-1/3"
                     onClick={() => handleSort(AppConnectionsOrderBy.Name)}
                   >
-                    Name
+                    名称
                     {sortIcon(AppConnectionsOrderBy.Name)}
                   </TableHead>
                   <TableHead onClick={() => handleSort(AppConnectionsOrderBy.Method)}>
-                    Method
+                    方式
                     {sortIcon(AppConnectionsOrderBy.Method)}
                   </TableHead>
                   <TableHead className="w-5" />

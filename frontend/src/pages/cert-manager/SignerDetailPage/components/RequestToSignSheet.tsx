@@ -50,15 +50,15 @@ const schema = z
         return Number.isNaN(n) ? v : n;
       },
       z
-        .union([z.number().int("Must be a whole number").min(1, "Must be at least 1"), z.null()])
+        .union([z.number().int("必须是整数").min(1, "必须至少为 1"), z.null()])
         .optional()
     ),
     requestedWindowDuration: z.string().optional(),
-    justification: z.string().trim().min(1, "Reason is required").max(2048),
+    justification: z.string().trim().min(1, "原因为必填项").max(2048),
     scope: SigningScopeSchema
   })
   .refine((d) => d.requestedSignings || resolveSigningWindow(d.requestedWindowDuration), {
-    message: "Provide a signature count or an approval duration",
+    message: "请提供签名次数或审批有效期",
     path: ["requestedSignings"]
   });
 
@@ -122,9 +122,9 @@ export const RequestToSignSheet = ({ isOpen, onOpenChange, signerId }: Props) =>
                 <PenToolIcon className="h-5 w-5" />
               </div>
               <div>
-                <div className="flex items-center gap-x-2 text-label">Request to sign</div>
+                <div className="flex items-center gap-x-2 text-label">请求签名</div>
                 <p className="text-sm leading-4 text-muted">
-                  Ask the approvers to let you sign. Pick how many signatures you need and when.
+                  请求审批人允许您签名。选择所需的签名数量和时间。
                 </p>
               </div>
             </div>
@@ -140,7 +140,7 @@ export const RequestToSignSheet = ({ isOpen, onOpenChange, signerId }: Props) =>
                   control={control}
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel>How many signatures</FieldLabel>
+                      <FieldLabel>签名次数</FieldLabel>
                       <FieldContent>
                         <Input
                           type="number"
@@ -153,15 +153,15 @@ export const RequestToSignSheet = ({ isOpen, onOpenChange, signerId }: Props) =>
                           }}
                           placeholder={
                             maxSignings
-                              ? `Up to ${maxSignings}`
-                              : "Leave empty to rely on the time window"
+                              ? `最多 ${maxSignings}`
+                              : "留空表示仅依赖时间窗口"
                           }
                           isError={Boolean(error)}
                         />
                         <FieldDescription>
                           {maxSignings
-                            ? `Policy caps each approval at ${maxSignings} signature${maxSignings === 1 ? "" : "s"}.`
-                            : "Leave empty to rely on the time window instead."}
+                            ? `策略限制每次审批最多 ${maxSignings} 个签名${maxSignings === 1 ? "" : "s"}。`
+                            : "留空以改用时间窗口。"}
                         </FieldDescription>
                         <FieldError errors={[error]} />
                       </FieldContent>
@@ -182,11 +182,11 @@ export const RequestToSignSheet = ({ isOpen, onOpenChange, signerId }: Props) =>
                   control={control}
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel>Reason</FieldLabel>
+                      <FieldLabel>原因</FieldLabel>
                       <FieldContent>
                         <TextArea
                           {...field}
-                          placeholder="What are you signing?"
+                          placeholder="您要签名什么内容？"
                           rows={3}
                           isError={Boolean(error)}
                         />
@@ -202,16 +202,13 @@ export const RequestToSignSheet = ({ isOpen, onOpenChange, signerId }: Props) =>
               <div className="mb-auto">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                    Requesting access
+                    正在请求访问权限
                   </p>
                   <DocumentationLinkBadge href={PkiDocsUrls.codeSigning.approvals.requestToSign} />
                 </div>
-                <p className="mt-4 text-sm font-semibold text-foreground">What happens next</p>
+                <p className="mt-4 text-sm font-semibold text-foreground">后续流程</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Your request goes to this signer&apos;s approvers, and you cannot sign until one
-                  of them approves it. On approval it becomes an access record with the signatures
-                  and window you asked for. The window starts on approval, so waiting for a review
-                  does not eat into it.
+                  您的请求将发送给此签名者的审批人，在其中一位审批人批准前您无法进行签名。批准后，它将生成包含您所请求的签名和有效期窗口的访问记录。该窗口从批准时开始计时，因此等待审核不会占用窗口时间。
                 </p>
               </div>
             </aside>
@@ -219,10 +216,10 @@ export const RequestToSignSheet = ({ isOpen, onOpenChange, signerId }: Props) =>
 
           <SheetFooter className="flex-row items-center justify-end border-t">
             <Button type="button" variant="outline" onClick={() => handleClose(false)}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="project" isPending={submitting}>
-              Send request
+              发送请求
             </Button>
           </SheetFooter>
         </form>

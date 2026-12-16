@@ -22,12 +22,12 @@ export const KEY_SOURCE_DESCRIPTIONS: Record<CertKeySource, string> = {
 };
 
 export const SUBJECT_FIELDS = [
-  { key: "commonName", label: "Common name (CN)", placeholder: "Example CA" },
-  { key: "organization", label: "Organization (O)", placeholder: "Acme Corp" },
-  { key: "ou", label: "Organizational unit (OU)", placeholder: "Engineering" },
-  { key: "country", label: "Country (C)", placeholder: "US" },
-  { key: "province", label: "State or province (ST)", placeholder: "California" },
-  { key: "locality", label: "Locality (L)", placeholder: "San Francisco" }
+  { key: "commonName", label: "通用名称 (CN)", placeholder: "示例 CA" },
+  { key: "organization", label: "组织 (O)", placeholder: "Acme Corp" },
+  { key: "ou", label: "组织单位 (OU)", placeholder: "工程" },
+  { key: "country", label: "国家/地区 (C)", placeholder: "美国" },
+  { key: "province", label: "州/省 (ST)", placeholder: "加利福尼亚" },
+  { key: "locality", label: "城市/地区 (L)", placeholder: "旧金山" }
 ] as const;
 
 export const PATH_LENGTHS = [-1, 0, 1, 2, 3, 4].map((value) => ({

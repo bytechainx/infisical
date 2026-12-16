@@ -65,7 +65,7 @@ const Page = () => {
     isMember: listView === ApplicationListView.MyApplications || undefined
   });
 
-  if (isResolving) return <Loader size="page" label="Loading applications" />;
+  if (isResolving) return <Loader size="page" label="正在加载应用" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
 
   const isAdmin = Boolean(
@@ -93,7 +93,7 @@ const Page = () => {
   const columns: DataTableColumn<TPkiApplicationListItem>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (application) => application.name,
@@ -112,28 +112,28 @@ const Page = () => {
     },
     {
       id: "profiles",
-      header: "Profiles",
+      header: "配置文件",
       width: 112,
       align: "end",
       render: (application) => application.profileCount
     },
     {
       id: "members",
-      header: "Members",
+      header: "成员",
       width: 112,
       align: "end",
       render: (application) => application.memberCount
     },
     {
       id: "certificates",
-      header: "Certificates",
+      header: "证书",
       width: 128,
       align: "end",
       render: (application) => application.certificateCount
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       width: 140,
       render: (application) => formatDate(application.createdAt)
     },
@@ -141,13 +141,13 @@ const Page = () => {
       ? [
           {
             id: "status",
-            header: "Status",
+            header: "状态",
             width: 160,
             align: "end",
             render: (application) =>
               application.isMember ? (
                 <Badge tone="info" icon="check">
-                  Joined
+                  已加入
                 </Badge>
               ) : (
                 <Button
@@ -159,7 +159,7 @@ const Page = () => {
                     join(application);
                   }}
                 >
-                  Join as admin
+                  以管理员身份加入
                 </Button>
               )
           } satisfies DataTableColumn<TPkiApplicationListItem>
@@ -171,12 +171,12 @@ const Page = () => {
     <EmptyState
       size="sm"
       icon="app-window"
-      title="No applications yet"
-      description="Create an application to issue certificates for a workload."
+      title="暂无应用"
+      description="创建应用以向工作负载签发证书。"
       actions={
         isAdmin ? (
           <Button variant="outline" icon="plus" onClick={() => setCreating(true)}>
-            Create application
+            创建应用
           </Button>
         ) : undefined
       }
@@ -188,7 +188,7 @@ const Page = () => {
         ghost={false}
         size="sm"
         icon="alert-c"
-        title="Couldn't load applications"
+        title="无法加载应用程序"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -198,8 +198,8 @@ const Page = () => {
       <EmptyState
         size="sm"
         icon="app-window"
-        title="You are not a member of any application"
-        description="Join one from All applications or create a new one."
+        title="您不是任何应用的成员"
+        description="从“所有应用”中加入一个应用，或创建一个新应用。"
       />
     );
 
@@ -207,8 +207,8 @@ const Page = () => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Applications"
-          description="Each application is a service or workload with its own certificates, enrollment methods, and members."
+          title="应用"
+          description="每个应用都是一个拥有自身证书、注册方式和成员的服务或工作负载。"
           badges={<DocumentationLink href={APPLICATION_DOCS.overview} subject="Applications" />}
           actions={
             <Button
@@ -217,7 +217,7 @@ const Page = () => {
               disabledReason={isAdmin ? undefined : RESTRICTED}
               onClick={() => setCreating(true)}
             >
-              Create application
+              创建应用
             </Button>
           }
         />
@@ -225,8 +225,8 @@ const Page = () => {
           <InlineGrow>
             <Input
               icon="search"
-              aria-label="Search applications"
-              placeholder="Search applications by name"
+              aria-label="搜索应用"
+              placeholder="按名称搜索应用"
               slashShortcut
               value={search}
               onChange={(event) => {
@@ -239,7 +239,7 @@ const Page = () => {
             <InlineItem shrink={false}>
               <Tabs
                 variant="segmented"
-                label="Application list views"
+                label="应用列表视图"
                 value={listView}
                 onChange={(value) => {
                   setListView(value as ApplicationListView);
@@ -248,11 +248,11 @@ const Page = () => {
                 tabs={[
                   {
                     value: ApplicationListView.MyApplications,
-                    label: "My applications"
+                    label: "我的应用"
                   },
                   {
                     value: ApplicationListView.AllApplications,
-                    label: "All applications"
+                    label: "所有应用"
                   }
                 ]}
               />
@@ -260,7 +260,7 @@ const Page = () => {
           )}
         </Inline>
         <DataTable
-          label="Applications"
+          label="应用"
           rows={rows}
           columns={columns}
           loading={isPending && !error}
@@ -277,14 +277,14 @@ const Page = () => {
                   }}
                 >
                   <Icon name="copy" />
-                  Copy application ID
+                  复制应用 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={isAdmin ? undefined : RESTRICTED}
                   onSelect={() => setConfiguring(application)}
                 >
                   <Icon name="settings" />
-                  Configure profiles
+                  设置配置文件
                 </DropdownMenuItem>
               </>
             )
@@ -292,7 +292,7 @@ const Page = () => {
           pagination={
             showPagination(total) ? (
               <Pagination
-                label="Application pages"
+                label="应用页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -329,7 +329,7 @@ const Page = () => {
 
 export const ApplicationsPage = () => (
   <>
-    <PageTitle title="Applications" />
+    <PageTitle title="应用" />
     <Page />
   </>
 );

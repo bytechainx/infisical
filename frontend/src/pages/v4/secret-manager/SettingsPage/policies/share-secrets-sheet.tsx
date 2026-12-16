@@ -114,7 +114,7 @@ const PathAdder = ({
     <div className={styles.pathAdder}>
       <Input
         mono
-        aria-label="Folder path to share"
+        aria-label="要共享的文件夹路径"
         placeholder="/folder"
         value={value}
         onChange={(event) => setValue(event.target.value)}
@@ -133,7 +133,7 @@ const PathAdder = ({
         disabledReason={blocked}
         onClick={add}
       >
-        Add
+        添加
       </Button>
     </div>
   );
@@ -166,7 +166,7 @@ const EnvironmentGroupCard = ({
   return (
     <Card
       size="sm"
-      title={group.environment ? (envName ?? group.environment) : "Environment"}
+      title={group.environment ? (envName ?? group.environment) : "环境"}
       description={group.environment ? pathCount : undefined}
       action={
         <Button
@@ -178,15 +178,15 @@ const EnvironmentGroupCard = ({
           disabledReason={removeBlocked ? RESTRICTED : undefined}
           onClick={onRemove}
         >
-          Remove environment
+          移除环境
         </Button>
       }
     >
       <Stack gap={8}>
         {!group.environment && (
           <Combobox
-            label="Environment"
-            placeholder="Select environment"
+            label="环境"
+            placeholder="选择环境"
             options={environments
               .filter((env) => !usedEnvironments.has(env.slug))
               .map((env) => ({ value: env.slug, label: env.name }))}
@@ -211,7 +211,7 @@ const EnvironmentGroupCard = ({
                 })
               }
             >
-              {`Remove ${path}`}
+              {`移除 ${path}`}
             </Button>
           </div>
         ))}
@@ -397,18 +397,18 @@ export const ShareSecretsSheet = ({
       <SheetContent size="md" pending={pending}>
         <SheetHeader>
           <SheetTitle>
-            {editData ? `Edit folders shared with ${editData.targetProjectName}` : "Share secrets"}
+            {editData ? `编辑与 ${editData.targetProjectName} 共享的文件夹` : "共享密钥"}
           </SheetTitle>
           {!editData && (
             <SheetDescription>
-              Choose folders in this project, then the projects that get read access to them.
+              选择此项目中的文件夹，然后选择对其拥有读取权限的项目。
             </SheetDescription>
           )}
         </SheetHeader>
         <SheetBody>
           <Stack gap={24}>
             <Stack gap={12}>
-              <span className={styles.groupLabel}>Environments and folders</span>
+              <span className={styles.groupLabel}>环境和文件夹</span>
               {groups.map((group) => (
                 <EnvironmentGroupCard
                   key={group.key}
@@ -440,24 +440,24 @@ export const ShareSecretsSheet = ({
                     icon="plus"
                     onClick={() => setGroups((current) => [...current, newGroup()])}
                   >
-                    Add another environment
+                    添加其他环境
                   </Button>
                 </div>
               )}
             </Stack>
             {editData ? (
-              <Field label="Shared with" wide>
+              <Field label="共享对象" wide>
                 <Input readOnly value={editData.targetProjectName} />
               </Field>
             ) : (
               <Field
-                label="Share with"
-                description="These projects get read access to the folders above."
+                label="共享给"
+                description="这些项目将获得上述文件夹的读取权限。"
                 wide
               >
                 <MultiSelect
-                  label="Share with"
-                  placeholder={projectsPending ? "Loading projects" : "Select projects"}
+                  label="共享给"
+                  placeholder={projectsPending ? "正在加载项目" : "选择项目"}
                   disabled={projectsPending}
                   options={projects
                     .filter((entry) => entry.id !== project.id)
@@ -471,7 +471,7 @@ export const ShareSecretsSheet = ({
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </SheetClose>
           <Button
             loading={pending}
@@ -484,17 +484,17 @@ export const ShareSecretsSheet = ({
               submit();
             }}
           >
-            {isEditMode ? "Save" : "Share"}
+            {isEditMode ? "保存" : "共享"}
           </Button>
         </SheetFooter>
       </SheetContent>
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent tone="danger" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove access to shared folders?</AlertDialogTitle>
+            <AlertDialogTitle>移除共享文件夹的访问权限？</AlertDialogTitle>
             <AlertDialogDescription>
-              {editData?.targetProjectName} loses access to {revokedGrants.length} shared{" "}
-              {revokedGrants.length === 1 ? "folder" : "folders"}.
+              {editData?.targetProjectName} 失去以下访问权限： {revokedGrants.length} 已共享{" "}
+              {revokedGrants.length === 1 ? "文件夹" : "文件夹"}.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <GrantRevocationImpact
@@ -503,7 +503,7 @@ export const ShareSecretsSheet = ({
             folderCount={revokedGrants.length}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               disabled={revokedUsage.isChecking}
@@ -512,15 +512,15 @@ export const ShareSecretsSheet = ({
                 submit();
               }}
             >
-              Remove and save
+              移除并保存
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard changes?"
-        description="Your sharing changes will be lost."
+        title="放弃更改？"
+        description="您的共享更改将会丢失。"
       />
     </Sheet>
   );

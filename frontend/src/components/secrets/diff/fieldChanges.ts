@@ -23,7 +23,7 @@ export const SECRET_FIELD_LABELS: Record<SecretFieldKey, string> = {
 
 export const FOLDER_FIELD_LABELS: Record<FolderFieldKey, string> = {
   name: "Name",
-  description: "Description"
+  description: "描述"
 };
 
 /** Display order for every view that renders properties one after another. */

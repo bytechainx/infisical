@@ -166,7 +166,7 @@ export const SessionMachineIdentityField = ({
         machineIdentityIds: [identity.id]
       });
       createNotification({
-        text: `Granted ${accessBundle.name} to ${identity.name}`,
+        text: `已向 ${identity.name} 授予 ${accessBundle.name}`,
         type: "success"
       });
     } catch {
@@ -184,7 +184,7 @@ export const SessionMachineIdentityField = ({
         rel="noopener noreferrer"
         className="underline underline-offset-2 hover:text-foreground"
       >
-        {text ?? `${target.name}'s page`}
+        {text ?? `${target.name} 的页面`}
       </Link>
     );
 
@@ -195,7 +195,7 @@ export const SessionMachineIdentityField = ({
   return (
     <>
       <Field>
-        <FieldLabel htmlFor="agent-vault-session-snippet-identity">Machine Identity</FieldLabel>
+        <FieldLabel htmlFor="agent-vault-session-snippet-identity">机器身份</FieldLabel>
         <FieldContent>
           <Combobox
             id="agent-vault-session-snippet-identity"
@@ -207,9 +207,9 @@ export const SessionMachineIdentityField = ({
             onInputValueChange={setSearch}
             getOptionValue={(option) => option.id}
             getOptionLabel={(option) => option.name}
-            placeholder="Pick a machine identity"
-            searchPlaceholder="Search machine identities..."
-            emptyMessage="No machine identity matches."
+            placeholder="选择一个机器身份"
+            searchPlaceholder="搜索机器身份..."
+            emptyMessage="没有匹配的机器身份。"
             modal
             renderOption={(option) => (
               <span className="flex min-w-0 items-center gap-2">
@@ -233,8 +233,8 @@ export const SessionMachineIdentityField = ({
               canCreateIdentity
                 ? {
                     mode: "sheet",
-                    title: "Add Machine Identity to Agent Vault",
-                    description: "Create a new machine identity or assign an existing one",
+                    title: "将机器身份添加到 Agent Vault",
+                    description: "创建新的机器身份或分配现有机器身份",
                     emptyLabel: "Create New Machine Identity",
                     formatLabel: () => "Create New Machine Identity",
                     isPending: isCreatingIdentity,
@@ -262,29 +262,28 @@ export const SessionMachineIdentityField = ({
               <>
                 {hasEnvCredentials && snippet.identity && (
                   <>
-                    The files below read credentials from environment variables. Set them to{" "}
-                    {snippet.identity.name}&apos;s client ID and one of its{" "}
+                    以下文件从环境变量中读取凭证。请将其设置为{" "}
+                    {snippet.identity.name}的客户端 ID 及其一个{" "}
                     {renderIdentityPageLink(snippet.identity, "client secrets")}.
                   </>
                 )}
                 {!hasEnvCredentials && snippet.identity && snippet.hasLoadError && (
                   <>
-                    Couldn&apos;t load {snippet.identity.name}&apos;s client ID, so the snippets
-                    below show <span className="font-mono">&lt;client-id&gt;</span>. Find it on{" "}
+                    无法加载 {snippet.identity.name}的客户端 ID，因此下方代码片段显示 <span className="font-mono">&lt;client-id&gt;</span>。您可以在以下位置找到它：{" "}
                     {renderIdentityPageLink(snippet.identity)}.
                   </>
                 )}
                 {!hasEnvCredentials && snippet.identity && !snippet.hasLoadError && (
                   <>
-                    The snippets below have {snippet.identity.name}&apos;s client ID. Replace{" "}
-                    <span className="font-mono">&lt;client-secret&gt;</span> with one of its{" "}
+                    以下代码片段包含 {snippet.identity.name}的客户端 ID。请替换{" "}
+                    <span className="font-mono">&lt;client-secret&gt;</span> 使用其任一{" "}
                     {renderIdentityPageLink(snippet.identity, "client secrets")}.
                   </>
                 )}
                 {!snippet.identity &&
                   (hasEnvCredentials
-                    ? "Your code creates sessions as a machine identity. Pick one to see the credentials the files below need."
-                    : "Your code creates sessions as a machine identity. Pick one to fill in its client ID below.")}
+                    ? "您的代码以机器身份创建会话。请选择一个以查看下方文件所需的凭据。"
+                    : "您的代码以机器身份创建会话。请选择一个以在下方填入其客户端 ID。")}
               </>
             )}
           </FieldDescription>
@@ -298,8 +297,7 @@ export const SessionMachineIdentityField = ({
               <TriangleAlertIcon />
               <AlertDescription>
                 <p>
-                  {snippet.identity?.name} doesn&apos;t use Universal Auth, so it has no client ID.
-                  Add Universal Auth on {renderIdentityPageLink(snippet.identity)}.
+                  {snippet.identity?.name} 未使用 Universal Auth，因此没有客户端 ID。请在以下位置添加 Universal Auth： {renderIdentityPageLink(snippet.identity)}.
                 </p>
               </AlertDescription>
             </Alert>
@@ -309,10 +307,10 @@ export const SessionMachineIdentityField = ({
             <Alert variant="warning">
               <TriangleAlertIcon />
               <AlertTitle>
-                {grant.identity?.name} can&apos;t use {grant.accessBundle?.name}
+                {grant.identity?.name} 无法使用 {grant.accessBundle?.name}
               </AlertTitle>
               <AlertDescription>
-                <p>Creating a session fails until the access bundle is granted to it.</p>
+                <p>在将访问包授予会话之前，创建会话将会失败。</p>
                 <Button
                   variant="warning"
                   size="xs"
@@ -322,7 +320,7 @@ export const SessionMachineIdentityField = ({
                   isDisabled={!isGrantForCurrentPick}
                   onClick={onGrant}
                 >
-                  Grant Access
+                  授予访问权限
                 </Button>
               </AlertDescription>
             </Alert>

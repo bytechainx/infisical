@@ -17,15 +17,15 @@ export const DatabricksServicePrincipalSecretRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Service Principal">
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="服务主体">
           {parameters.servicePrincipalName || parameters.servicePrincipalId}
         </ReviewField>
-        {parameters.clientId && <ReviewField label="Client ID">{parameters.clientId}</ReviewField>}
+        {parameters.clientId && <ReviewField label="客户端 ID">{parameters.clientId}</ReviewField>}
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Client ID">{clientId}</ReviewField>
-        <ReviewField label="Client Secret">{clientSecret}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="客户端 ID">{clientId}</ReviewField>
+        <ReviewField label="客户端密钥">{clientSecret}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

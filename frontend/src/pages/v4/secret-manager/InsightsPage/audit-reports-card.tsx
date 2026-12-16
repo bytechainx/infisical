@@ -72,7 +72,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
   const columns: DataTableColumn<TAuditReport>[] = [
     {
       id: "reports",
-      header: "Reports",
+      header: "报告",
       grow: true,
       primary: true,
       text: (report) => report.reportConfigs.map(({ type }) => auditReportLabel(type)).join(", "),
@@ -88,7 +88,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
     },
     {
       id: "recipients",
-      header: "Recipients",
+      header: "接收人",
       width: 280,
       text: (report) => report.emailRecipients.join(", "),
       render: (report) => {
@@ -99,7 +99,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
             <Inline gap={6} align="center" wrap={false}>
               <InlineItem truncate>{first}</InlineItem>
               <InlineItem shrink={false}>
-                <Badge tone="soft">+{rest.length} more</Badge>
+                <Badge tone="soft">+{rest.length} 更多</Badge>
               </InlineItem>
             </Inline>
           </Tooltip>
@@ -108,7 +108,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 128,
       text: (report) => AUDIT_REPORT_STATUS[report.status].label,
       render: (report) => {
@@ -120,7 +120,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
     },
     {
       id: "requested",
-      header: "Requested",
+      header: "已请求",
       width: 200,
       text: (report) => formatRelative(new Date(report.createdAt), new Date()),
       render: (report) => formatRelative(new Date(report.createdAt), new Date())
@@ -133,7 +133,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
   return (
     <Card
       variant="framed"
-      title="Reports"
+      title="报告"
       hint="Compliance reports emailed to your team as CSV attachments."
       flush
       action={
@@ -143,12 +143,12 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
           disabledReason={canGenerate ? undefined : "You don't have permission to generate reports"}
           onClick={() => setRequesting(true)}
         >
-          Generate Report
+          生成报告
         </Button>
       }
     >
       <DataTable
-        label="Reports"
+        label="报告"
         rows={reports}
         columns={columns}
         loading={isPending}
@@ -162,7 +162,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
           renderMenu: (report) => (
             <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(report)}>
               <Icon name="trash" />
-              Delete report
+              删除报告
             </DropdownMenuItem>
           )
         }}
@@ -170,14 +170,14 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
           <EmptyState
             size="sm"
             icon="file-text"
-            title="No reports yet"
-            description="Generate a report to have it emailed to your team as a CSV attachment."
+            title="暂无报告"
+            description="生成报告并将其作为 CSV 附件通过电子邮件发送给您的团队。"
           />
         }
         pagination={
           totalCount > PAGE_SIZES[0] ? (
             <Pagination
-              label="Report pages"
+              label="报告页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -211,13 +211,13 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
       >
         <AlertDialogContent tone="danger" pending={deleteReport.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete this report?</AlertDialogTitle>
+            <AlertDialogTitle>删除此报告？</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the report from the history. You can&apos;t undo this.
+              此操作将从历史记录中移除该报告。您无法撤销此操作。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={deleteReport.isPending}
@@ -234,7 +234,7 @@ export const AuditReportsCard = ({ projectId }: { projectId: string }) => {
                 }
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

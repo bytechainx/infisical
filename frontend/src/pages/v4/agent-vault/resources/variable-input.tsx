@@ -16,7 +16,7 @@ export const StoredVariableKeys = ({ intro, keys }: { intro: string; keys: strin
         <>
           {" "}
           <TooltipText content={rest.map(toVariableReference).join(", ")}>
-            {`+${rest.length} more`}
+            {`+${rest.length} 更多`}
           </TooltipText>
         </>
       )}
@@ -47,7 +47,7 @@ export const StoredSecretInput = ({
   <SecretInput
     aria-label={label}
     multiline={multiline}
-    placeholder={hasStored ? "Leave blank to keep the current value" : placeholder}
+    placeholder={hasStored ? "留空以保留当前值" : placeholder}
     value={value === UNCHANGED_SECRET ? "" : (value ?? "")}
     invalid={invalid}
     trailing={trailing}

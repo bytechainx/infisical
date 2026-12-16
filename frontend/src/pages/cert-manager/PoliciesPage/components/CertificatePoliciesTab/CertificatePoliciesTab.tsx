@@ -52,7 +52,7 @@ export const CertificatePoliciesTab = () => {
     setIsDeleteModalOpen(false);
     setSelectedPolicy(null);
     createNotification({
-      text: `Certificate policy "${selectedPolicy.name}" deleted successfully`,
+      text: `证书策略“${selectedPolicy.name}”已成功删除`,
       type: "success"
     });
   };
@@ -61,12 +61,11 @@ export const CertificatePoliciesTab = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Certificate Policies
+          证书策略
           <DocumentationLinkBadge href={PkiDocsUrls.settings.policies} />
         </CardTitle>
         <CardDescription>
-          Rules that define what certificates can look like, how they can be used, and how long they
-          stay valid.
+          定义证书格式、用途及有效期的规则。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -80,7 +79,7 @@ export const CertificatePoliciesTab = () => {
                 onClick={() => setIsCreateModalOpen(true)}
               >
                 <PlusIcon />
-                Create Policy
+                创建策略
               </Button>
             )}
           </ProjectPermissionCan>
@@ -111,8 +110,8 @@ export const CertificatePoliciesTab = () => {
 
           <ConfirmationAlertDialog
             isOpen={isDeleteModalOpen}
-            description="This action is irreversible."
-            title={`Delete Certificate Policy ${selectedPolicy.name}?`}
+            description="此操作不可逆。"
+            title={`删除证书策略 ${selectedPolicy.name}？`}
             onOpenChange={(isOpen) => {
               setIsDeleteModalOpen(isOpen);
               if (!isOpen) setSelectedPolicy(null);

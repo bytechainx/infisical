@@ -71,18 +71,18 @@ export const AccessTreeSecretPathInput = ({
             size="sm"
             className="rounded-r-none"
             onClick={toggleSearch}
-            aria-label="Close path search"
+            aria-label="关闭路径搜索"
           >
             <SearchIcon />
           </IconButton>
         ) : (
           <Tooltip>
             <TooltipTrigger asChild>
-              <IconButton variant="outline" onClick={toggleSearch} aria-label="Search paths">
+              <IconButton variant="outline" onClick={toggleSearch} aria-label="搜索路径">
                 <SearchIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent side="bottom">Search paths</TooltipContent>
+            <TooltipContent side="bottom">搜索路径</TooltipContent>
           </Tooltip>
         )}
 

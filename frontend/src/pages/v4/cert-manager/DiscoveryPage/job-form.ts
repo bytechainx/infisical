@@ -27,10 +27,10 @@ export const MAX_SEARCH_FOLDERS = 20;
 export const MAX_SKIP_FOLDERS = 50;
 
 export const SCAN_INTERVAL_OPTIONS = [
-  { value: "1", label: "Daily" },
-  { value: "7", label: "Weekly" },
-  { value: "14", label: "Every 2 weeks" },
-  { value: "30", label: "Monthly" }
+  { value: "1", label: "每日" },
+  { value: "7", label: "每周" },
+  { value: "14", label: "每 2 周" },
+  { value: "30", label: "每月" }
 ];
 
 export const CA_CERTIFICATE_STORES = [
@@ -123,12 +123,12 @@ const boundedInt = (max: number, requiredMessage: string, rangeMessage: string) 
 
 const BaseSchema = z.object({
   name: slugSchema({ field: "Name", max: 100 }),
-  description: z.string().trim().max(255, "Description can be at most 255 characters").optional(),
+  description: z.string().trim().max(255, "描述最多包含 255 个字符").optional(),
   isAutoScanEnabled: z.boolean(),
   scanIntervalDays: z
     .number()
-    .min(1, "Enter an interval between 1 and 365 days")
-    .max(365, "Enter an interval between 1 and 365 days")
+    .min(1, "请输入 1 到 365 天之间的间隔")
+    .max(365, "请输入 1 到 365 天之间的间隔")
 });
 
 const issueSchema = (validate: (value: string) => string | null) =>
@@ -148,10 +148,10 @@ const NetworkSchema = BaseSchema.extend({
 const hostConnectionsSchema = (connectionLabel: string) =>
   z
     .array(z.object({ id: z.string(), name: z.string() }))
-    .min(1, `Select at least one ${connectionLabel} connection`)
+    .min(1, `请至少选择一个 ${connectionLabel} 连接`)
     .max(
       MAX_HOST_CONNECTIONS,
-      `Select up to ${MAX_HOST_CONNECTIONS} ${connectionLabel} connections`
+      `最多可选择 ${MAX_HOST_CONNECTIONS} 个 ${connectionLabel} 连接`
     );
 
 const LinuxServerSchema = BaseSchema.extend({
@@ -159,11 +159,11 @@ const LinuxServerSchema = BaseSchema.extend({
   connections: hostConnectionsSchema("SSH"),
   searchFolderPaths: z
     .array(z.string())
-    .min(1, "Add at least one folder to search")
-    .max(MAX_SEARCH_FOLDERS, `Add up to ${MAX_SEARCH_FOLDERS} search folders`),
+    .min(1, "至少添加一个要搜索的文件夹")
+    .max(MAX_SEARCH_FOLDERS, `最多添加 ${MAX_SEARCH_FOLDERS} 个搜索文件夹`),
   skipFolderPaths: z
     .array(z.string())
-    .max(MAX_SKIP_FOLDERS, `Add up to ${MAX_SKIP_FOLDERS} skip folders`),
+    .max(MAX_SKIP_FOLDERS, `最多添加 ${MAX_SKIP_FOLDERS} 个跳过文件夹`),
   maxFolderDepth: boundedInt(
     MAX_FOLDER_DEPTH,
     "Enter how many folder levels to search",
@@ -182,7 +182,7 @@ const WindowsServerSchema = BaseSchema.extend({
   connections: hostConnectionsSchema("Windows (WinRM)"),
   certificateStores: z
     .array(z.nativeEnum(WindowsCertificateStore))
-    .min(1, "Select at least one certificate store"),
+    .min(1, "至少选择一个证书存储"),
   importStandaloneCaCertificates: z.boolean()
 });
 
@@ -191,12 +191,12 @@ const KubernetesSchema = BaseSchema.extend({
   connections: hostConnectionsSchema("Kubernetes"),
   namespaces: z
     .array(z.string())
-    .max(MAX_KUBERNETES_NAMESPACES, `Add up to ${MAX_KUBERNETES_NAMESPACES} namespaces`),
+    .max(MAX_KUBERNETES_NAMESPACES, `最多添加 ${MAX_KUBERNETES_NAMESPACES} 个命名空间`),
   // Text left in the namespaces field that was not added. Continuing would drop it, and with no namespaces listed
   // the job would scan every namespace instead of the one the user typed.
   namespaceDraft: z
     .string()
-    .refine((draft) => !draft.trim(), "Press Enter to add this namespace, or clear the field")
+    .refine((draft) => !draft.trim(), "按 Enter 添加此命名空间，或清空该字段")
 });
 
 const JobSchema = z.discriminatedUnion("discoveryType", [

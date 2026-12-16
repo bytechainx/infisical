@@ -66,31 +66,26 @@ export const RevokeSignerCertificateDialog = ({ signer, isOpen, onOpenChange }: 
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent isPending={revokeCertificate.isPending}>
         <DialogHeader>
-          <DialogTitle>Revoke Certificate for {signer.name}</DialogTitle>
+          <DialogTitle>吊销证书： {signer.name}</DialogTitle>
           <DialogDescription>
-            The signer stops signing right away. To sign again, use Reissue Certificate, which
-            issues the certificate with a new key. Signatures made before the revocation may stop
-            validating.
+            签名者将立即停止签名。如需再次签名，请使用“重新签发证书”，该操作将使用新密钥签发证书。吊销前生成的签名可能会停止通过验证。
             {getOpenCertificateRequest(signer) && (
               <span className="mt-2 block">
                 {openDigicertOrderId
-                  ? `This also cancels the pending certificate request, including DigiCert order #${openDigicertOrderId}.`
-                  : "This also cancels the pending certificate request."}
+                  ? `这还将取消待处理的证书请求，包括 DigiCert 订单 #${openDigicertOrderId}。`
+                  : "这也会同时取消待处理的证书请求。"}
               </span>
             )}
             {signer.caType === CaType.DIGICERT && (
               <span className="mt-2 block font-medium text-warning">
-                If your CertCentral account requires approval for revocations, the certificate stays
-                valid until an administrator approves the request in CertCentral. The signer
-                can&apos;t sign in the meantime, and goes back to its earlier status if the request
-                is rejected.
+                如果您的 CertCentral 账户要求吊销需经审批，则证书在管理员于 CertCentral 中批准该请求之前仍保持有效。在此期间，签名者无法进行签名；如果请求被拒绝，签名者将恢复到之前的状态。
               </span>
             )}
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
           <Field>
-            <FieldLabel htmlFor={reasonId}>Revocation Reason</FieldLabel>
+            <FieldLabel htmlFor={reasonId}>吊销原因</FieldLabel>
             <Select
               value={revocationReason}
               onValueChange={(value) => setRevocationReason(value as CrlReason)}
@@ -112,11 +107,11 @@ export const RevokeSignerCertificateDialog = ({ signer, isOpen, onOpenChange }: 
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="ghost" isDisabled={revokeCertificate.isPending}>
-              Cancel
+              取消
             </Button>
           </DialogClose>
           <Button variant="danger" onClick={onRevoke} isPending={revokeCertificate.isPending}>
-            Revoke
+            撤销
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -32,9 +32,9 @@ import { useV4Adapter } from "../../data/adapters";
 import { actionLabel } from "./permissions-model";
 
 const ACCESS_BADGE: Record<PermissionAccess, { tone: "ok" | "warn" | "outline"; label: string }> = {
-  [PermissionAccess.Full]: { tone: "ok", label: "Allowed" },
-  [PermissionAccess.Partial]: { tone: "warn", label: "Conditional" },
-  [PermissionAccess.None]: { tone: "outline", label: "No access" }
+  [PermissionAccess.Full]: { tone: "ok", label: "允许" },
+  [PermissionAccess.Partial]: { tone: "warn", label: "按条件" },
+  [PermissionAccess.None]: { tone: "outline", label: "无访问权限" }
 };
 
 const summary = (actions: Record<string, PermissionAccess>) => {
@@ -126,12 +126,12 @@ export const AccessTreeSheet = ({
     <Sheet open onOpenChange={onOpenChange}>
       <SheetContent size="lg">
         <SheetHeader>
-          <SheetTitle>{`Access to ${title}`}</SheetTitle>
+          <SheetTitle>{`对 ${title} 的访问权限`}</SheetTitle>
         </SheetHeader>
         <SheetSubheader>
           <Inline gap={8}>
             <Combobox
-              label="Environment"
+              label="环境"
               width="md"
               value={env}
               onChange={(value) => {
@@ -142,8 +142,8 @@ export const AccessTreeSheet = ({
             />
             {subject === "secrets" && (
               <Input
-                aria-label="Secret name"
-                placeholder="Secret name"
+                aria-label="密钥名称"
+                placeholder="密钥名称"
                 size="sm"
                 value={secretName}
                 onChange={(event) => setSecretName(event.target.value)}
@@ -154,7 +154,7 @@ export const AccessTreeSheet = ({
         <SheetBody>
           <Stack gap={16}>
             <FileTree
-              label={`Folders in ${env}`}
+              label={`${env} 中的文件夹`}
               items={items}
               foldersOnly
               selectable="folders"
@@ -166,7 +166,7 @@ export const AccessTreeSheet = ({
                 <EmptyState
                   size="sm"
                   icon="folder"
-                  title={isPending ? "Loading folders" : "No folders in this environment"}
+                  title={isPending ? "正在加载文件夹" : "此环境中没有文件夹"}
                 />
               }
             />

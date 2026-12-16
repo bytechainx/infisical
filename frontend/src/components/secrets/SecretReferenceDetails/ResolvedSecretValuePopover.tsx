@@ -60,8 +60,8 @@ const ResolvedValueContent = ({ environment, secretPath, secretKey }: Props) => 
     return (
       <p className="p-3 text-sm text-danger">
         {isForbidden
-          ? "You do not have permission to view one of the referenced secrets."
-          : "Failed to resolve secret value."}
+          ? "您没有查看所引用密钥之一的权限。"
+          : "解析密钥值失败。"}
       </p>
     );
   }
@@ -78,7 +78,7 @@ const ResolvedValueContent = ({ environment, secretPath, secretKey }: Props) => 
   return (
     <div className="relative">
       <SecretInput
-        aria-label="Resolved secret value"
+        aria-label="已解析的密钥值"
         containerClassName="min-h-9 py-2 pr-10 pl-3 font-mono"
         isReadOnly
         isVisible
@@ -92,12 +92,12 @@ const ResolvedValueContent = ({ environment, secretPath, secretKey }: Props) => 
             size="xs"
             className="absolute top-1/2 right-2 -translate-y-1/2"
             onClick={handleCopy}
-            aria-label="Copy resolved value"
+            aria-label="复制解析后的值"
           >
             {isCopied ? <ClipboardCheckIcon /> : <CopyIcon />}
           </IconButton>
         </TooltipTrigger>
-        <TooltipContent>{isCopied ? "Copied" : "Copy"}</TooltipContent>
+        <TooltipContent>{isCopied ? "已复制" : "复制"}</TooltipContent>
       </Tooltip>
     </div>
   );
@@ -124,7 +124,7 @@ export const ResolvedSecretValuePopover = ({
               variant="ghost"
               size="xs"
               className={twMerge("size-7 border-0", isDisabled && "cursor-not-allowed opacity-50")}
-              aria-label="View resolved secret value"
+              aria-label="查看解析后的密钥值"
               aria-disabled={isDisabled}
               onClick={(e) => {
                 e.stopPropagation();
@@ -137,7 +137,7 @@ export const ResolvedSecretValuePopover = ({
           </PopoverTrigger>
         </TooltipTrigger>
         <TooltipContent>
-          {isDisabled ? "Save pending changes to view resolved value" : "View resolved value"}
+          {isDisabled ? "保存待定更改以查看解析后的值" : "查看解析后的值"}
         </TooltipContent>
       </Tooltip>
       <PopoverContent

@@ -36,13 +36,13 @@ import { UsePopUpState } from "@app/hooks/usePopUp";
 import { PathLengthDescription, PathLengthSelect, useLockedPathLength } from "./PathLengthSelect";
 
 const schema = z.object({
-  appConnectionId: z.string().min(1, "App connection is required"),
-  applicationId: z.string().min(1, "Application is required"),
-  issuingTemplateId: z.string().min(1, "Issuing Template is required"),
+  appConnectionId: z.string().min(1, "应用连接为必填项"),
+  applicationId: z.string().min(1, "应用为必填项"),
+  issuingTemplateId: z.string().min(1, "签发模板为必填项"),
   validityPeriod: z.coerce
     .number()
     .int()
-    .min(1, "Must be at least 1 day")
+    .min(1, "必须至少为 1 天")
     .optional()
     .or(z.literal("")),
   maxPathLength: z.string()
@@ -147,14 +147,14 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       reset();
       handlePopUpToggle("installCaCert", false);
       createNotification({
-        text: "Certificate installation has been queued",
+        text: "证书安装已加入队列",
         type: "success"
       });
     } catch (err) {
       createNotification({
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          "Failed to install certificate via Venafi",
+          "通过 Venafi 安装证书失败",
         type: "error"
       });
     }
@@ -169,7 +169,7 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Venafi Connection <span className="text-danger">*</span>
+                Venafi 连接 <span className="text-danger">*</span>
               </FieldLabel>
               <Combobox
                 isError={Boolean(error)}
@@ -183,7 +183,7 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                   setValue("issuingTemplateId", "");
                 }}
                 options={availableVenafiConnections || []}
-                placeholder="Select a Venafi connection..."
+                placeholder="选择 Venafi 连接..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 creation={connectionCreation}
@@ -198,7 +198,7 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Application <span className="text-danger">*</span>
+                应用 <span className="text-danger">*</span>
               </FieldLabel>
               <Combobox
                 isError={Boolean(error)}
@@ -213,7 +213,7 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                 }}
                 options={applications}
                 placeholder={
-                  selectedConnectionId ? "Select an application..." : "Select a connection first"
+                  selectedConnectionId ? "选择一个应用..." : "请先选择一个连接"
                 }
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
@@ -228,7 +228,7 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Issuing Template <span className="text-danger">*</span>
+                签发模板 <span className="text-danger">*</span>
               </FieldLabel>
               <Combobox
                 isError={Boolean(error)}
@@ -241,8 +241,8 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                 options={issuingTemplates}
                 placeholder={
                   selectedApplicationId
-                    ? "Select an issuing template..."
-                    : "Select an application first"
+                    ? "选择签发模板..."
+                    : "请先选择一个应用"
                 }
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
@@ -256,9 +256,9 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           name="validityPeriod"
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel>Validity Period (Days)</FieldLabel>
+              <FieldLabel>有效期（天）</FieldLabel>
               <Input {...field} isError={Boolean(error)} type="number" placeholder="365" />
-              <FieldDescription>Number of days the certificate should be valid</FieldDescription>
+              <FieldDescription>证书有效天数</FieldDescription>
               <FieldError errors={[error]} />
             </Field>
           )}
@@ -268,7 +268,7 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           name="maxPathLength"
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel>Path Length</FieldLabel>
+              <FieldLabel>路径长度</FieldLabel>
               <PathLengthSelect
                 value={field.value}
                 onChange={onChange}
@@ -284,11 +284,11 @@ export const VenafiCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Install
+          安装
         </Button>
       </DialogFooter>
     </form>

@@ -23,11 +23,9 @@ export const AzureKeyVaultSyncOptionsFields = () => {
         <Field className="mb-4">
           <Field orientation="horizontal">
             <FieldContent>
-              <Label htmlFor="disable-certificate-import">Disable certificate import</Label>
+              <Label htmlFor="disable-certificate-import">禁用证书导入</Label>
               <FieldDescription>
-                When enabled, Infisical will not import certificate objects from Azure Key Vault
-                when syncing secrets. Use this to keep your secrets project free of certificate
-                objects that Azure Key Vault exposes through the secrets API.
+                启用后，Infisical 在同步密钥时不会从 Azure Key Vault 导入证书对象。使用此选项可避免 Azure Key Vault 通过密钥 API 暴露的证书对象进入您的密钥项目。
               </FieldDescription>
             </FieldContent>
             <Toggle

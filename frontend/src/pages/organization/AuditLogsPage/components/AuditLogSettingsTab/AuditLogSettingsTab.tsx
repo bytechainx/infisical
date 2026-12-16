@@ -26,8 +26,8 @@ export const AuditLogSettingsTab = withPermission(
 
     return (
       <AuditLogEventClassesForm
-        title="Event Classes"
-        description="Choose which classes of organization-level events are recorded. Each project has its own setting for its events."
+        title="事件类别"
+        description="选择要记录的组织级事件类别。每个项目对其自身事件均有独立设置。"
         settings={settings}
         isPending={isPending}
         isError={isError}

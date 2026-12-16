@@ -55,7 +55,7 @@ const dateTime = (value: string) => format(new Date(value), "PPpp");
 
 const Connection = ({ gateway }: { gateway: TGatewayV2WithAuthMethod }) => {
   const transports = getGatewayTransportHealth(gateway);
-  if (!transports.length) return <Muted>Not configured</Muted>;
+  if (!transports.length) return <Muted>未配置</Muted>;
   return (
     <Stack gap={4}>
       {transports.map((transport) => (
@@ -89,11 +89,11 @@ const AuthenticationCard = ({
   const updateGateway = useV4Adapter("networking").useUpdateGateway();
   const { authMethod } = gateway;
   return (
-    <Card variant="framed" title="Authentication">
+    <Card variant="framed" title="认证">
       {authMethod.method === "identity" ? (
-        <Alert tone="warn" title="Authenticated via machine identity (legacy)">
-          <p>This gateway is still using machine identity. We recommend creating a new gateway.</p>
-          <a href={backHref(orgId)}>Create a new gateway</a>
+        <Alert tone="warn" title="已通过机器身份认证（旧版）">
+          <p>此网关仍在使用机器身份。建议创建新网关。</p>
+          <a href={backHref(orgId)}>创建新网关</a>
         </Alert>
       ) : (
         <NetworkingAuthMethodForm
@@ -141,7 +141,7 @@ const GatewayDetailsByIDPageContent = () => {
   const [dialog, setDialog] = useState<"rename" | "revoke" | "delete">();
 
   if (permissionPending || (canList && isPending))
-    return <Loader size="page" label="Loading gateway" />;
+    return <Loader size="page" label="正在加载网关" />;
   if (!canList)
     return (
       <AccessRestricted
@@ -154,10 +154,10 @@ const GatewayDetailsByIDPageContent = () => {
     return (
       <EmptyState
         icon="server"
-        title="Gateway not found"
+        title="未找到网关"
         actions={
           <Button variant="outline" asChild>
-            <a href={backHref(orgId)}>Back to gateways</a>
+            <a href={backHref(orgId)}>返回网关</a>
           </Button>
         }
       />
@@ -173,9 +173,9 @@ const GatewayDetailsByIDPageContent = () => {
   const onHeartbeat = async () => {
     try {
       await heartbeat.mutateAsync(gateway.id);
-      toast({ tone: "ok", title: "Health check successful, gateway is healthy" });
+      toast({ tone: "ok", title: "健康检查成功，网关状态正常" });
     } catch {
-      toast({ tone: "bad", title: "Health check failed, gateway is unreachable" });
+      toast({ tone: "bad", title: "健康检查失败，网关不可达" });
     }
   };
 
@@ -183,31 +183,31 @@ const GatewayDetailsByIDPageContent = () => {
     <Stack gap={24}>
       <PageHeader
         scope={scope}
-        breadcrumb={[{ label: "Gateways", link: go.link(backHref(orgId)) }]}
+        breadcrumb={[{ label: "网关", link: go.link(backHref(orgId)) }]}
         title={gateway.name}
         actions={
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" iconRight="more">
-                Options
+                选项
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem
                 onSelect={async () => {
                   if (await copyText(gateway.id))
-                    toast({ tone: "neutral", title: "Gateway ID copied to clipboard" });
+                    toast({ tone: "neutral", title: "网关 ID 已复制到剪贴板" });
                 }}
               >
                 <Icon name="copy" />
-                Copy gateway ID
+                复制网关 ID
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabledReason={canEdit ? undefined : RESTRICTED}
                 onSelect={() => setDialog("rename")}
               >
                 <Icon name="pencil" />
-                Rename gateway
+                重命名网关
               </DropdownMenuItem>
               {isGatewayRegistered(gateway) && (
                 <DropdownMenuItem
@@ -217,7 +217,7 @@ const GatewayDetailsByIDPageContent = () => {
                   onSelect={onHeartbeat}
                 >
                   <Icon icon={HeartPulseIcon} />
-                  Trigger health check
+                  触发健康检查
                 </DropdownMenuItem>
               )}
               <DropdownMenuSeparator />
@@ -228,7 +228,7 @@ const GatewayDetailsByIDPageContent = () => {
                   onSelect={() => setDialog("revoke")}
                 >
                   <Icon icon={BanIcon} />
-                  Revoke access
+                  撤销访问
                 </DropdownMenuItem>
               )}
               <DropdownMenuItem
@@ -237,7 +237,7 @@ const GatewayDetailsByIDPageContent = () => {
                 onSelect={() => setDialog("delete")}
               >
                 <Icon name="trash" />
-                Delete gateway
+                删除网关
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -246,7 +246,7 @@ const GatewayDetailsByIDPageContent = () => {
       <DetailLayout
         asideLabel="Details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -288,7 +288,7 @@ const GatewayDetailsByIDPageContent = () => {
       <NameDialog
         open={dialog === "rename"}
         onOpenChange={(open) => setDialog(open ? "rename" : undefined)}
-        title="Rename gateway"
+        title="重命名网关"
         initialName={gateway.name}
         submitLabel="Rename"
         onSubmit={async (name) => {
@@ -299,9 +299,9 @@ const GatewayDetailsByIDPageContent = () => {
       <ConfirmDialog
         open={dialog === "revoke"}
         onOpenChange={(open) => setDialog(open ? "revoke" : undefined)}
-        title={`Revoke access for ${gateway.name}?`}
-        description="The gateway will be disconnected and active tokens invalidated. It must re-authenticate to reconnect."
-        confirmText="revoke"
+        title={`撤销 ${gateway.name} 的访问权限？`}
+        description="网关将断开连接，且当前活跃令牌将失效。必须重新进行身份验证才能重新连接。"
+        confirmText="撤销"
         action="Revoke access"
         onConfirm={async () => {
           await revokeGateway.mutateAsync({ gatewayId: gateway.id });
@@ -311,9 +311,9 @@ const GatewayDetailsByIDPageContent = () => {
       <ConfirmDialog
         open={dialog === "delete"}
         onOpenChange={(open) => setDialog(open ? "delete" : undefined)}
-        title={`Delete ${gateway.name}?`}
-        description="This permanently removes the gateway from your organization. Deleting it cannot be undone."
-        confirmText="delete"
+        title={`删除 ${gateway.name}？`}
+        description="此操作将从您的组织中永久移除该网关。删除后无法撤销。"
+        confirmText="删除"
         action="Delete gateway"
         onConfirm={async () => {
           await deleteGateway.mutateAsync(gateway.id);
@@ -327,7 +327,7 @@ const GatewayDetailsByIDPageContent = () => {
 
 export const GatewayDetailsByIDPage = () => (
   <>
-    <PageTitle title="Gateway" />
+    <PageTitle title="网关" />
     <GatewayDetailsByIDPageContent />
   </>
 );

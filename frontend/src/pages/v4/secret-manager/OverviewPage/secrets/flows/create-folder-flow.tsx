@@ -19,8 +19,8 @@ import styles from "./flows.module.css";
 export const nameSchema = z
   .string()
   .trim()
-  .max(255, "Name cannot exceed 255 characters")
-  .regex(/^[a-zA-Z0-9-_]+$/, "Name can only contain letters, numbers, dashes, and underscores");
+  .max(255, "名称不能超过 255 个字符")
+  .regex(/^[a-zA-Z0-9-_]+$/, "名称只能包含字母、数字、短横线和下划线");
 export const MAX_DESCRIPTION_LINES = 10;
 
 export function CreateFolderFlow({
@@ -55,7 +55,7 @@ export function CreateFolderFlow({
     );
     onOpenChange(false);
     if (!missing.length) {
-      onNotice({ title: "Folder already exists in all environments" });
+      onNotice({ title: "所有环境中已存在该文件夹" });
       return;
     }
     onCreate(
@@ -67,7 +67,7 @@ export function CreateFolderFlow({
         name: folderName,
         description: description.trim() ? description : ""
       })),
-      { title: "Successfully created folder" }
+      { title: "成功创建文件夹" }
     );
   };
 
@@ -75,7 +75,7 @@ export function CreateFolderFlow({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add folder</DialogTitle>
+          <DialogTitle>添加文件夹</DialogTitle>
         </DialogHeader>
         <form
           id="create-folder-flow"
@@ -86,11 +86,11 @@ export function CreateFolderFlow({
             submit();
           }}
         >
-          <Field label="Name" error={error}>
+          <Field label="名称" error={error}>
             <Input
               autoFocus
               value={name}
-              placeholder="Type your folder name"
+              placeholder="输入文件夹名称"
               autoComplete="off"
               invalid={Boolean(error)}
               onChange={(event) => {
@@ -99,10 +99,10 @@ export function CreateFolderFlow({
               }}
             />
           </Field>
-          <Field label="Description">
+          <Field label="描述">
             <Textarea
               value={description}
-              placeholder="Folder description"
+              placeholder="文件夹描述"
               rows={3}
               maxLength={255}
               className={styles.fixedTextarea}
@@ -116,10 +116,10 @@ export function CreateFolderFlow({
         </form>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button type="submit" form="create-folder-flow">
-            Add folder
+            添加文件夹
           </Button>
         </DialogFooter>
       </DialogContent>

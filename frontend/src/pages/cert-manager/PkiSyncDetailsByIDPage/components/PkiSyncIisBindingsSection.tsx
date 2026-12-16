@@ -25,17 +25,17 @@ export const PkiSyncIisBindingsSection = ({ pkiSync }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>IIS Bindings</CardTitle>
-        <CardDescription>The HTTPS bindings this sync serves its certificate on.</CardDescription>
+        <CardTitle>IIS 绑定</CardTitle>
+        <CardDescription>此同步用于提供其证书的 HTTPS 绑定。</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Site</TableHead>
-              <TableHead>IP Address</TableHead>
-              <TableHead>Port</TableHead>
-              <TableHead className="w-full">Hostname</TableHead>
+              <TableHead>站点</TableHead>
+              <TableHead>IP 地址</TableHead>
+              <TableHead>端口</TableHead>
+              <TableHead className="w-full">主机名</TableHead>
               <TableHead>SNI</TableHead>
             </TableRow>
           </TableHeader>
@@ -53,10 +53,10 @@ export const PkiSyncIisBindingsSection = ({ pkiSync }: Props) => {
                 <TableCell className="font-mono">{binding.port}</TableCell>
                 <TableCell>
                   <div className="w-max max-w-md wrap-anywhere whitespace-normal">
-                    {binding.hostname || <span className="text-muted">Any hostname</span>}
+                    {binding.hostname || <span className="text-muted">任意主机名</span>}
                   </div>
                 </TableCell>
-                <TableCell>{binding.sni ? "On" : "Off"}</TableCell>
+                <TableCell>{binding.sni ? "于" : "关闭"}</TableCell>
               </TableRow>
             ))}
           </TableBody>

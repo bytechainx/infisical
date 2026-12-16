@@ -73,7 +73,7 @@ export function PasswordGenerator({
       </PopoverTrigger>
       <PopoverContent align="end" className={styles.panel}>
         <PopoverHeader>
-          <PopoverTitle>Generate random value</PopoverTitle>
+          <PopoverTitle>生成随机值</PopoverTitle>
         </PopoverHeader>
         <div className={styles.output}>
           <p className={styles.value}>{password}</p>
@@ -89,7 +89,7 @@ export function PasswordGenerator({
                 setCopied(undefined);
               }}
             >
-              Generate another value
+              重新生成一个值
             </Button>
             <Button
               type="button"
@@ -99,13 +99,13 @@ export function PasswordGenerator({
               icon={copied === "Copied" ? "check" : "copy"}
               onClick={async () => setCopied((await copyText(password)) ? "Copied" : "Copy failed")}
             >
-              {copied ?? "Copy"}
+              {copied ?? "复制"}
             </Button>
           </span>
         </div>
         <div className={styles.length}>
           <span className={styles.lengthLabel} id="password-generator-length">
-            {`Length: ${length}`}
+            {`长度：${length}`}
           </span>
           <Slider
             min={minLength}
@@ -134,7 +134,7 @@ export function PasswordGenerator({
             setOpen(false);
           }}
         >
-          Use value
+          使用该值
         </Button>
       </PopoverContent>
     </Popover>

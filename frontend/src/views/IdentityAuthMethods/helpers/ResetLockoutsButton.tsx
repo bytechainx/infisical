@@ -39,7 +39,7 @@ export const ResetLockoutsButton = ({ identityId, authMethod, onSuccess }: Props
   const handleClear = async () => {
     const deleted = await mutateAsync({ identityId });
     createNotification({
-      text: `Successfully cleared ${deleted} lockout${deleted === 1 ? "" : "s"}`,
+      text: `已成功清除 ${deleted} 次锁定${deleted === 1 ? "" : "s"}`,
       type: "success"
     });
     onSuccess();
@@ -63,7 +63,7 @@ export const ResetLockoutsButton = ({ identityId, authMethod, onSuccess }: Props
           onClick={handleClear}
           isPending={isPending}
         >
-          Reset All Lockouts
+          重置所有锁定
         </Button>
       )}
     </VariablePermissionCan>

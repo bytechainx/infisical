@@ -7,10 +7,10 @@ export const ConvexAccessKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.ConvexAccessKey),
     parameters: z.object({
-      namePrefix: z.string().trim().min(1, "Name Prefix required")
+      namePrefix: z.string().trim().min(1, "需要名称前缀")
     }),
     secretsMapping: z.object({
-      accessKey: z.string().trim().min(1, "Access Key secret name required")
+      accessKey: z.string().trim().min(1, "Access Key 密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

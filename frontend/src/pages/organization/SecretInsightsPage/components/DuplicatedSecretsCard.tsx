@@ -48,10 +48,9 @@ export const DuplicatedSecretsCard = () => {
             <EmptyMedia variant="icon">
               <LockIcon />
             </EmptyMedia>
-            <EmptyTitle>You don&apos;t have access to organization-wide duplicates</EmptyTitle>
+            <EmptyTitle>您无权访问组织范围内的重复项</EmptyTitle>
             <EmptyDescription>
-              Ask an organization admin for the Search All Secret Values permission under Secrets
-              Management Insights.
+              请向组织管理员申请“密钥管理洞察”下的“搜索所有密钥值”权限。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -63,7 +62,7 @@ export const DuplicatedSecretsCard = () => {
         <SecretValueTrackingPrompt
           tracking={tracking}
           featureName="duplicate secret detection"
-          description="Enable duplicate secret detection to locate secrets that share a value across the organization."
+          description="启用重复密钥检测，以查找整个组织中共享相同值的密钥。"
         />
       );
     }
@@ -74,7 +73,7 @@ export const DuplicatedSecretsCard = () => {
       return (
         <div className="flex h-[200px] flex-col items-center justify-center gap-3">
           <AlertTriangleIcon className="size-6 text-danger" />
-          <p className="text-sm text-danger">Could not load duplicated secrets.</p>
+          <p className="text-sm text-danger">无法加载重复的密钥。</p>
         </div>
       );
     }
@@ -85,9 +84,9 @@ export const DuplicatedSecretsCard = () => {
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No duplicated secrets found</EmptyTitle>
+            <EmptyTitle>未找到重复密钥</EmptyTitle>
             <EmptyDescription>
-              No secret shares its value with another anywhere in the organization.
+              组织内没有任何密钥与其他密钥共享同一值。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -108,15 +107,15 @@ export const DuplicatedSecretsCard = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Duplicated Secrets
+          重复的密钥
           {remainingMinutes != null && (
             <Badge variant="neutral" className="ml-2 font-normal">
-              Updates in {remainingMinutes} {remainingMinutes === 1 ? "minute" : "minutes"}
+              更新于 {remainingMinutes} {remainingMinutes === 1 ? "分钟" : "分钟"}
             </Badge>
           )}
         </CardTitle>
         <CardDescription>
-          Secrets that share the same value, across every project in the organization
+          在组织的所有项目中共享相同值的密钥
         </CardDescription>
       </CardHeader>
       {body ? (

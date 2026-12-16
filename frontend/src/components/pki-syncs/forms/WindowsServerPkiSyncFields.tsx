@@ -2,8 +2,8 @@ import { DestinationPathField } from "./DestinationPathField";
 
 export const WindowsServerPkiSyncFields = () => (
   <DestinationPathField
-    label="Destination Directory"
-    tooltip="The absolute Windows path to the directory where certificate files are written (for example C:\certs). It is created if it does not exist."
+    label="目标目录"
+    tooltip="写入证书文件的目录的 Windows 绝对路径（例如 C:\certs）。如果该目录不存在，将会自动创建。"
     placeholder="C:\certs"
   />
 );

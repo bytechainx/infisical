@@ -26,7 +26,7 @@ export const DeletePkiSyncModal = ({ isOpen, onOpenChange, pkiSync, onComplete }
     });
 
     createNotification({
-      text: `Successfully deleted ${destinationName} Certificate Sync`,
+      text: `已成功删除 ${destinationName} 证书同步`,
       type: "success"
     });
 
@@ -38,8 +38,8 @@ export const DeletePkiSyncModal = ({ isOpen, onOpenChange, pkiSync, onComplete }
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete "${name}"`}
-      description={`This permanently deletes the ${destinationName} certificate sync. This cannot be undone.`}
+      title={`删除“${name}”`}
+      description={`此操作将永久删除 ${destinationName} 证书同步。此操作无法撤销。`}
       confirmKey={name}
       isPending={deleteSync.isPending}
       onConfirm={handleDeletePkiSync}

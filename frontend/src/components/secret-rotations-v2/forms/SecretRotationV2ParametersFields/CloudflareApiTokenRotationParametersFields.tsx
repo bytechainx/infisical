@@ -105,8 +105,8 @@ export const CloudflareApiTokenRotationParametersFields = () => {
   return (
     <Tabs defaultValue={ParameterTab.General}>
       <TabsList variant="project" className="w-full justify-start">
-        <TabsTrigger value={ParameterTab.General}>General</TabsTrigger>
-        <TabsTrigger value={ParameterTab.Restrictions}>Restrictions</TabsTrigger>
+        <TabsTrigger value={ParameterTab.General}>常规</TabsTrigger>
+        <TabsTrigger value={ParameterTab.Restrictions}>限制</TabsTrigger>
       </TabsList>
       <TabsContent value={ParameterTab.General} className="space-y-4">
         <Controller
@@ -114,8 +114,8 @@ export const CloudflareApiTokenRotationParametersFields = () => {
           name="parameters.name"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabelWithTooltip tooltip="The name for the generated Cloudflare API token. A timestamp is appended so each rotated token is distinct.">
-                Token Name
+              <FieldLabelWithTooltip tooltip="生成的 Cloudflare API 令牌名称。系统会附加时间戳，使每次轮换的令牌各不相同。">
+                令牌名称
               </FieldLabelWithTooltip>
               <Input
                 {...field}
@@ -128,8 +128,8 @@ export const CloudflareApiTokenRotationParametersFields = () => {
           )}
         />
         <div className="space-y-3">
-          <FieldLabelWithTooltip tooltip="Each row grants one permission group over the entire account, all zones in the account, or a specific set of zones. Rows targeting the same resources are combined into a single Cloudflare policy.">
-            Access Policies
+          <FieldLabelWithTooltip tooltip="每一行可为整个账户、账户中的所有区域或指定的一组区域授予一个权限组。指向相同资源的多个行将合并为单条 Cloudflare 策略。">
+            访问策略
           </FieldLabelWithTooltip>
           <div className="flex w-full flex-col gap-3">
             {policyFields.fields.map(({ id: policyFieldId }, i) => {
@@ -142,10 +142,10 @@ export const CloudflareApiTokenRotationParametersFields = () => {
                 // modal width, and cramming them wraps the placeholders and misaligns the labels.
                 <div key={policyFieldId} className="rounded-md border border-border bg-card p-3">
                   <div className="mb-1 flex items-center justify-between">
-                    <span className="text-xs text-muted">Policy {i + 1}</span>
+                    <span className="text-xs text-muted">策略 {i + 1}</span>
                     <IconButton
                       type="button"
-                      aria-label="Delete policy"
+                      aria-label="删除策略"
                       variant="ghost"
                       onClick={() => {
                         const currentPolicies = getValues("parameters.policies");
@@ -165,7 +165,7 @@ export const CloudflareApiTokenRotationParametersFields = () => {
                       name={`parameters.policies.${i}.effect`}
                       render={({ field, fieldState: { error } }) => (
                         <Field data-invalid={Boolean(error)}>
-                          <FieldLabelWithTooltip>Effect</FieldLabelWithTooltip>
+                          <FieldLabelWithTooltip>效果</FieldLabelWithTooltip>
                           <Select
                             value={field.value}
                             onValueChange={(nextValue) => {
@@ -196,7 +196,7 @@ export const CloudflareApiTokenRotationParametersFields = () => {
                       name={`parameters.policies.${i}.scope`}
                       render={({ field, fieldState: { error } }) => (
                         <Field data-invalid={Boolean(error)}>
-                          <FieldLabelWithTooltip>Scope</FieldLabelWithTooltip>
+                          <FieldLabelWithTooltip>范围</FieldLabelWithTooltip>
                           <Select
                             value={field.value}
                             onValueChange={(scope) => {
@@ -229,13 +229,13 @@ export const CloudflareApiTokenRotationParametersFields = () => {
                         name={`parameters.policies.${i}.zoneIds`}
                         render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
                           <Field className="mt-3" data-invalid={Boolean(error)}>
-                            <FieldLabelWithTooltip>Zones</FieldLabelWithTooltip>
+                            <FieldLabelWithTooltip>区域</FieldLabelWithTooltip>
                             <Combobox
                               multiple
                               isLoading={isZonesPending && Boolean(connectionId)}
                               isDisabled={!connectionId}
                               options={zones}
-                              placeholder="Select zones..."
+                              placeholder="选择区域..."
                               getOptionLabel={(option) => option.name}
                               getOptionValue={(option) => option.id}
                               getOptionKeywords={(option) => [option.id]}
@@ -257,12 +257,12 @@ export const CloudflareApiTokenRotationParametersFields = () => {
                           className={twMerge("mt-3", showZones ? "" : "col-span-2")}
                           data-invalid={Boolean(error)}
                         >
-                          <FieldLabelWithTooltip>Permission group</FieldLabelWithTooltip>
+                          <FieldLabelWithTooltip>权限组</FieldLabelWithTooltip>
                           <Combobox
                             isLoading={isPermissionGroupsPending && Boolean(connectionId)}
                             isDisabled={!connectionId}
                             options={permissionGroupOptions}
-                            placeholder="Select a permission group..."
+                            placeholder="选择权限组..."
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option.id}
                             getOptionKeywords={(option) => [option.id]}
@@ -290,7 +290,7 @@ export const CloudflareApiTokenRotationParametersFields = () => {
                 onClick={() => policyFields.append(DEFAULT_POLICY)}
               >
                 <PlusIcon />
-                Add policy
+                添加策略
               </Button>
             </div>
           </div>
@@ -300,14 +300,14 @@ export const CloudflareApiTokenRotationParametersFields = () => {
         <CloudflareIpListField
           control={control}
           name="parameters.allowedIps"
-          label="Allowed IPs"
-          tooltipText="The generated token can only be used from these IP addresses or CIDR blocks. One entry per line. Leave empty to allow any IP."
+          label="允许的 IP"
+          tooltipText="生成的令牌仅限从以下 IP 地址或 CIDR 网段使用。每行一个条目，留空则允许任何 IP。"
         />
         <CloudflareIpListField
           control={control}
           name="parameters.disallowedIps"
-          label="Disallowed IPs"
-          tooltipText="The generated token cannot be used from these IP addresses or CIDR blocks. One entry per line."
+          label="禁止的 IP"
+          tooltipText="生成的令牌不能从这些 IP 地址或 CIDR 网段使用。每行一个条目。"
         />
       </TabsContent>
     </Tabs>

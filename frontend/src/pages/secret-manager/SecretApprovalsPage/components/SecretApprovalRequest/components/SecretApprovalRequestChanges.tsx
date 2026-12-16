@@ -96,7 +96,7 @@ export const generateCommitText = (
       <span className="flex items-center">
         <Badge variant="info" iconPosition={showChangeRequestIcon ? "left" : undefined}>
           {showChangeRequestIcon && <GitPullRequestIcon />}
-          {commits.length} Secret{commits.length > 1 ? "s" : ""} Pending Import
+          {commits.length} 密钥{commits.length > 1 ? "s" : ""} 待导入
         </Badge>
       </span>
     );
@@ -109,9 +109,9 @@ export const generateCommitText = (
 
   const changeBadges = (
     [
-      { count: score[CommitType.CREATE] ?? 0, label: "Add", variant: "success" },
-      { count: score[CommitType.UPDATE] ?? 0, label: "Update", variant: "warning" },
-      { count: score[CommitType.DELETE] ?? 0, label: "Delete", variant: "danger" }
+      { count: score[CommitType.CREATE] ?? 0, label: "添加", variant: "success" },
+      { count: score[CommitType.UPDATE] ?? 0, label: "更新", variant: "warning" },
+      { count: score[CommitType.DELETE] ?? 0, label: "删除", variant: "danger" }
     ] as const
   ).filter(({ count }) => count > 0);
 
@@ -136,20 +136,20 @@ const getReviewStatusBadge = (status?: ApprovalStatus) => {
     return (
       <Badge variant="success">
         <CheckIcon />
-        Approved
+        已批准
       </Badge>
     );
   if (status === ApprovalStatus.REJECTED)
     return (
       <Badge variant="danger">
         <BanIcon />
-        Rejected
+        已拒绝
       </Badge>
     );
   return (
     <Badge variant="warning">
       <HourglassIcon />
-      Pending
+      待处理
     </Badge>
   );
 };
@@ -254,12 +254,12 @@ export const SecretApprovalRequestChanges = ({
         onSuccess: ({ autoApprovedAt }) => {
           setAutoApprovalValues({});
           if (autoApprovedAt) {
-            createNotification({ type: "success", text: "Change request auto-approved." });
+            createNotification({ type: "success", text: "变更请求已自动审批。" });
             return;
           }
           createNotification({
             type: "info",
-            text: "No auto-approval rule approved the change request. It needs a review from its approvers."
+            text: "没有自动审批规则批准该变更请求。需要由其审批人进行审核。"
           });
         }
       }
@@ -288,7 +288,7 @@ export const SecretApprovalRequestChanges = ({
     if (notify) {
       createNotification({
         type: "success",
-        text: `Successfully ${status} the request`
+        text: `已成功 ${status} 请求`
       });
     }
     setComment("");
@@ -308,7 +308,7 @@ export const SecretApprovalRequestChanges = ({
       });
       createNotification({
         type: "success",
-        text: "Successfully merged the request"
+        text: "成功合并请求"
       });
     } catch {
       // Approval or merge failed, error already shown via mutation
@@ -433,8 +433,8 @@ export const SecretApprovalRequestChanges = ({
         variant: "success" as const,
         icon: <CheckIcon />,
         title: isReplicated
-          ? `These changes were approved and added to the secret import from ${importSource}.`
-          : "These secret changes were approved and applied to the target environment and path."
+          ? `这些变更已获批准，并已添加到来自 ${importSource} 的密钥导入中。`
+          : "这些密钥更改已获批准，并已应用到目标环境和路径。"
       };
     }
 
@@ -443,8 +443,8 @@ export const SecretApprovalRequestChanges = ({
         variant: "danger" as const,
         icon: <GitPullRequestClosedIcon />,
         title: isReplicated
-          ? "This change request was closed. These changes were not added to the secret import."
-          : "This change request was closed. These secret changes were not applied to the target environment and path."
+          ? "此变更请求已关闭。这些变更未添加到密钥导入中。"
+          : "此变更请求已关闭。这些密钥变更未应用到目标环境和路径。"
       };
     }
 
@@ -494,15 +494,15 @@ export const SecretApprovalRequestChanges = ({
   const reviewForm = (
     <div className="flex flex-col gap-3">
       <span className="text-sm font-medium text-foreground">
-        {myReview ? "Update your review" : "Finish your review"}
+        {myReview ? "更新您的审核" : "完成您的审核"}
       </span>
       <Field>
-        <FieldLabel htmlFor="review-comment">Comment (optional)</FieldLabel>
+        <FieldLabel htmlFor="review-comment">备注（可选）</FieldLabel>
         <TextArea
           id="review-comment"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
-          placeholder="Leave a comment..."
+          placeholder="添加评论..."
           rows={3}
         />
       </Field>
@@ -518,14 +518,14 @@ export const SecretApprovalRequestChanges = ({
                 onClick={handleApproveAndMerge}
               >
                 <GitMergeIcon />
-                Approve & Merge
+                批准并合并
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <IconButton
                     variant="project"
                     size="sm"
-                    aria-label="More approval options"
+                    aria-label="更多审批选项"
                     isDisabled={actionInFlight}
                   >
                     <ChevronDownIcon />
@@ -534,7 +534,7 @@ export const SecretApprovalRequestChanges = ({
                 <DropdownMenuContent align="end" className="z-[80]">
                   <DropdownMenuItem onClick={() => handleReview(ApprovalStatus.APPROVED)}>
                     <CheckIcon />
-                    Approve
+                    批准
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -548,7 +548,7 @@ export const SecretApprovalRequestChanges = ({
               onClick={() => handleReview(ApprovalStatus.APPROVED)}
             >
               <CheckIcon />
-              Approve
+              批准
             </Button>
           )}
         </ButtonGroup>
@@ -560,7 +560,7 @@ export const SecretApprovalRequestChanges = ({
           onClick={() => handleReview(ApprovalStatus.REJECTED)}
         >
           <BanIcon />
-          Reject
+          拒绝
         </Button>
       </div>
     </div>
@@ -574,7 +574,7 @@ export const SecretApprovalRequestChanges = ({
       <PopoverTrigger asChild>
         <Button variant={myReview ? "outline" : "project"} size="sm" className="shrink-0">
           <GitPullRequestIcon />
-          {myReview ? "Update Review" : "Review Changes"}
+          {myReview ? "更新审核" : "审核更改"}
         </Button>
       </PopoverTrigger>
       <PopoverContent align={myReview ? "end" : "start"} className="w-96">
@@ -586,7 +586,7 @@ export const SecretApprovalRequestChanges = ({
   const reviewControls = canReview ? (
     <div className="-mx-4 mt-auto flex shrink-0 flex-col gap-3 border-t border-border px-4 pt-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-medium text-foreground">Your review</span>
+        <span className="text-sm font-medium text-foreground">您的审核</span>
         {myReview && reviewPopover}
       </div>
       {myReview ? (
@@ -605,7 +605,7 @@ export const SecretApprovalRequestChanges = ({
         </div>
       ) : (
         <>
-          <p className="text-sm text-muted">You haven&apos;t reviewed these changes yet.</p>
+          <p className="text-sm text-muted">您尚未审核这些更改。</p>
           <div className="flex">{reviewPopover}</div>
         </>
       )}
@@ -617,7 +617,7 @@ export const SecretApprovalRequestChanges = ({
       <SheetContent className="@container flex h-full w-full flex-col gap-0 overflow-hidden sm:max-w-8xl">
         <SheetHeader className="border-b">
           <SheetTitle className="flex items-center gap-2 pr-8">
-            Change Request
+            变更请求
             {secretApprovalRequestDetails && (
               <span className="text-sm font-normal text-muted">
                 #{secretApprovalRequestDetails.slug}
@@ -631,15 +631,15 @@ export const SecretApprovalRequestChanges = ({
                 secretApprovalRequestDetails.isReplicated
               )}
               <SheetDescription>
-                Opened by{" "}
+                发起人{" "}
                 {committerUser ? (
                   <>
                     {committerUser.firstName} ({committerUser.email})
                   </>
                 ) : committerIdentity ? (
-                  <>{committerIdentity.name} (Machine Identity)</>
+                  <>{committerIdentity.name} （机器身份）</>
                 ) : (
-                  "Deleted User"
+                  "已删除用户"
                 )}
               </SheetDescription>
             </div>
@@ -656,8 +656,8 @@ export const SecretApprovalRequestChanges = ({
           <div className="flex flex-1 items-center justify-center p-4">
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>Failed to load change request</EmptyTitle>
-                <EmptyDescription>Please close this panel and try again.</EmptyDescription>
+                <EmptyTitle>加载变更请求失败</EmptyTitle>
+                <EmptyDescription>请关闭此面板并重试。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           </div>
@@ -666,14 +666,14 @@ export const SecretApprovalRequestChanges = ({
             <div className="flex thin-scrollbar w-full shrink-0 flex-col gap-6 border-b border-border p-4 @4xl:w-96 @4xl:overflow-y-auto @4xl:border-r @4xl:border-b-0">
               <DetailGroup className="shrink-0">
                 <Detail>
-                  <DetailLabel>Status</DetailLabel>
+                  <DetailLabel>状态</DetailLabel>
                   <DetailValue>
                     {" "}
                     {hasMerged ? (
                       <span className="flex flex-wrap items-center gap-1.5">
                         <Badge variant="success">
                           <GitMergeIcon />
-                          Merged
+                          已合并
                         </Badge>
                         {secretApprovalRequestDetails.bypassReason && (
                           <Tooltip>
@@ -681,33 +681,33 @@ export const SecretApprovalRequestChanges = ({
                               <span>
                                 <Badge variant="warning">
                                   <ShieldAlertIcon />
-                                  Bypassed
+                                  已绕过
                                 </Badge>
                               </span>
                             </TooltipTrigger>
-                            <TooltipContent>Merged without the required approvals.</TooltipContent>
+                            <TooltipContent>未经所需审批即已合并。</TooltipContent>
                           </Tooltip>
                         )}
                       </span>
                     ) : secretApprovalRequestDetails.status === "close" ? (
                       <Badge variant="danger">
                         <GitPullRequestClosedIcon />
-                        Closed
+                        已关闭
                       </Badge>
                     ) : (
                       <Badge variant="info">
                         <GitPullRequestIcon />
-                        Open
+                        开启
                       </Badge>
                     )}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Environment</DetailLabel>
+                  <DetailLabel>环境</DetailLabel>
                   <DetailValue>{environmentName}</DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Secret Path</DetailLabel>
+                  <DetailLabel>密钥路径</DetailLabel>
                   <TruncatedSecretPath
                     value={
                       secretApprovalRequestDetails.isReplicated
@@ -718,7 +718,7 @@ export const SecretApprovalRequestChanges = ({
                 </Detail>
                 {secretApprovalRequestDetails.commitMessage && (
                   <Detail>
-                    <DetailLabel>Message</DetailLabel>
+                    <DetailLabel>消息</DetailLabel>
                     <DetailValue className="break-words whitespace-pre-wrap">
                       {secretApprovalRequestDetails.commitMessage}
                     </DetailValue>
@@ -726,7 +726,7 @@ export const SecretApprovalRequestChanges = ({
                 )}
                 {(isAutoApproved || hasFailedAutoApproval) && (
                   <Detail>
-                    <DetailLabel>Auto-approval</DetailLabel>
+                    <DetailLabel>自动审批</DetailLabel>
                     <DetailValue>
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -734,20 +734,20 @@ export const SecretApprovalRequestChanges = ({
                             {isAutoApproved ? (
                               <Badge variant="success">
                                 <ZapIcon />
-                                Approved
+                                已批准
                               </Badge>
                             ) : (
                               <Badge variant="danger">
                                 <BanIcon />
-                                Not approved
+                                未批准
                               </Badge>
                             )}
                           </span>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-xs break-words">
                           {isAutoApproved
-                            ? "An auto-approval rule approved this request."
-                            : "No auto-approval rule approved this request. It needs a review from its approvers."}
+                            ? "自动审批规则已批准此请求。"
+                            : "没有自动审批规则批准此请求。需要由其审批人进行审核。"}
                         </TooltipContent>
                       </Tooltip>
                     </DetailValue>
@@ -760,27 +760,25 @@ export const SecretApprovalRequestChanges = ({
                   <CardHeader>
                     <CardTitle>
                       <ZapIcon className="size-4 text-warning" />
-                      Auto-approve
+                      自动审批
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-xs">
-                          The request is checked once. It has to meet every requirement of one of
-                          the policy&apos;s auto-approval rules, or it needs a review from its
-                          approvers.
+                          请求仅检查一次。它必须满足策略中某条自动审批规则的所有要求，否则需要由审批人进行审核。
                         </TooltipContent>
                       </Tooltip>
                     </CardTitle>
                     <CardDescription>
                       {isAutoApprovalInputRequired &&
-                        `This request can be approved automatically. Provide ${autoApprovalInputLabels} to skip the review.`}
+                        `此请求可自动审批。提供 ${autoApprovalInputLabels} 即可跳过审核。`}
                       {!isAutoApprovalInputRequired &&
                         autoApprovalInputs.length > 0 &&
-                        `This request can be approved automatically. Provide ${autoApprovalInputLabels} if you have ${autoApprovalInputsRequiredTogether ? "them" : "one"}, then check the policy's rules.`}
+                        `此请求可自动审批。如果您有 ${autoApprovalInputsRequiredTogether ? "them" : "one"}，请提供 ${autoApprovalInputLabels}，然后检查策略规则。`}
                       {!isAutoApprovalInputRequired &&
                         autoApprovalInputs.length === 0 &&
-                        "This request can be approved automatically. Check the policy's rules to skip the review."}
+                        "此请求可自动批准。请检查策略规则以跳过审批。"}
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-3">
@@ -802,7 +800,7 @@ export const SecretApprovalRequestChanges = ({
                       isDisabled={!canSubmitAutoApprovalInputs}
                       onClick={handleSubmitAutoApproval}
                     >
-                      Auto-approve
+                      自动审批
                     </Button>
                   </CardContent>
                 </Card>
@@ -810,14 +808,14 @@ export const SecretApprovalRequestChanges = ({
 
               {autoApproval && (
                 <div className="flex shrink-0 flex-col gap-2">
-                  <span className="text-sm font-medium text-foreground">Auto-approval status</span>
+                  <span className="text-sm font-medium text-foreground">自动审批状态</span>
                   <AutoApprovalResults outcome={autoApproval} />
                 </div>
               )}
 
               {reviewerRows.length > 0 && (
                 <div className="flex shrink-0 flex-col gap-2">
-                  <span className="text-sm font-medium text-foreground">Reviewers</span>
+                  <span className="text-sm font-medium text-foreground">审核人</span>
                   <ItemGroup className="gap-0 rounded-lg border border-border bg-container">
                     {reviewerRows.map((row, index) => {
                       const reviewer = reviewedUsers?.[row.userId];
@@ -842,8 +840,7 @@ export const SecretApprovalRequestChanges = ({
                                       <UserXIcon className="size-3.5 shrink-0 text-muted" />
                                     </TooltipTrigger>
                                     <TooltipContent>
-                                      This user has been deactivated and no longer has an active
-                                      organization membership.
+                                      该用户已被停用，不再拥有有效的组织成员身份。
                                     </TooltipContent>
                                   </Tooltip>
                                 )}
@@ -866,12 +863,12 @@ export const SecretApprovalRequestChanges = ({
                                     <span>{getReviewStatusBadge(reviewer.status)}</span>
                                   </TooltipTrigger>
                                   <TooltipContent>
-                                    Reviewed{" "}
+                                    已审核{" "}
                                     {format(new Date(reviewer.createdAt), "MMM d, yyyy h:mm aa")}
                                   </TooltipContent>
                                 </Tooltip>
                               ) : isAutoApproved ? (
-                                <Badge variant="neutral">Not needed</Badge>
+                                <Badge variant="neutral">不需要</Badge>
                               ) : (
                                 getReviewStatusBadge(undefined)
                               )}
@@ -898,7 +895,7 @@ export const SecretApprovalRequestChanges = ({
                 <div className="mb-3 flex items-center gap-2 border-b border-border pb-2">
                   <KeyRoundIcon className="size-4 text-accent" />
                   <span className="flex-1 text-xs font-semibold tracking-wider text-accent uppercase">
-                    Secrets
+                    密钥
                   </span>
                   <Badge variant="neutral">{secretApprovalRequestDetails.commits.length}</Badge>
                 </div>

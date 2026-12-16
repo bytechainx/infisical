@@ -138,37 +138,37 @@ export const VerifyCodeStep = ({
   return (
     <AuthPage
       pageTitle="Sign Up"
-      title="Check your email"
+      title="请查收邮件"
       description={
         <>
-          Enter the code we sent to <span className={styles.recipient}>{email}</span>
+          请输入我们发送至以下地址的验证码： <span className={styles.recipient}>{email}</span>
         </>
       }
       titleAction={
         <Button
           type="button"
           variant="link"
-          aria-label={`Change email address from ${email}`}
+          aria-label={`更改邮箱地址（当前：${email}）`}
           onClick={onChangeEmail}
         >
-          Change
+          更改
         </Button>
       }
       bottom={
         <span>
-          Already have an account?{" "}
+          已有账户？{" "}
           <Link
             to={v4Path("/login")}
             search={{ callback_port: callbackPort }}
             className={styles.link}
           >
-            Log in
+            登录
           </Link>
         </span>
       }
     >
       <CodeForm
-        label="Verification code"
+        label="验证码"
         value={code}
         onChange={setCode}
         onSubmit={handleVerify}
@@ -177,7 +177,7 @@ export const VerifyCodeStep = ({
       >
         {isCaptchaVisible && envConfig.CAPTCHA_SITE_KEY && (
           <Stack gap={8}>
-            <Text muted>Complete the captcha to resend your code.</Text>
+            <Text muted>完成人机验证以重新发送验证码。</Text>
             <div className={styles.captcha}>
               <HCaptcha
                 theme={scheme === "dark" ? "dark" : "light"}

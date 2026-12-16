@@ -105,20 +105,20 @@ const getFormTabs = (
       name: "Source",
       key: "source",
       shortDescription: "Pick env and path",
-      title: "Source Secrets",
-      subtitle: "Pick the Infisical environment and path to sync from.",
+      title: "源密钥",
+      subtitle: "选择要同步的 Infisical 环境和路径。",
       rightLabel: "SOURCE",
       rightDescription:
         "Choose what gets synced. The environment + path together define the set of secrets this sync will push out.",
       fields: sourceFields,
       ...(supportsFolderStructure && {
-        subtitle: "Pick the Infisical environment, path, and how deep this sync reaches.",
+        subtitle: "选择 Infisical 环境、路径以及此同步的覆盖深度。",
         rightDescription:
           "Choose what gets synced. The environment and path define the set of secrets this sync pushes out. Including nested folders sweeps every folder under the path into the same sync.",
         rightExtra: {
-          title: "About duplicate keys",
+          title: "关于重复键",
           description:
-            "The same key can exist in several folders. What happens to duplicates is decided by the folder mapping in the Destination step: preserving the folder structure keeps every value at its own path, while flattening needs each name to be unique."
+            "同一个密钥名可以存在于多个文件夹中。重复项的处理方式由“目标”步骤中的文件夹映射决定：保留文件夹结构会将每个值保留在各自的路径中，而扁平化处理则要求每个名称唯一。"
         }
       })
     },
@@ -126,18 +126,18 @@ const getFormTabs = (
       name: "Destination",
       key: "destination",
       shortDescription: "Connect provider",
-      title: `Connect to ${destinationName}`,
-      subtitle: "Choose a connection and configure the target location.",
+      title: `连接到 ${destinationName}`,
+      subtitle: "选择连接并配置目标位置。",
       rightLabel: "DESTINATION",
       rightDescription: `Tell Infisical where to write. Pick a ${destinationName} connection and the exact destination, like a workspace, project, namespace, or whatever this provider expects.`,
       fields: ["connection", "destinationConfig"],
       ...(supportsFolderStructure && {
         rightExtra: {
-          title: "Folder mapping",
+          title: "文件夹映射",
           description:
             destination === SecretSync.AWSParameterStore
-              ? "Preserving the folder structure recreates your Infisical folder tree under the base path, one-to-one. Every key keeps its own path, so duplicate keys never collide."
-              : "Preserving the folder structure prefixes each secret's name with its folder, one-to-one. Every key keeps its own name, so duplicate keys never collide."
+              ? "保留文件夹结构会在基础路径下一对一地重建您的 Infisical 文件夹树。每个密钥都保留自身路径，因此重名密钥永不冲突。"
+              : "保留文件夹结构会一对一地为每个密钥名称添加其文件夹前缀。每个密钥都保留自身名称，因此重名密钥永不冲突。"
         }
       })
     },
@@ -145,8 +145,8 @@ const getFormTabs = (
       name: "Initial Sync",
       key: "initialSync",
       shortDescription: "How to resolve the first run",
-      title: "Initial Sync Behavior",
-      subtitle: `Choose how Infisical should reconcile existing secrets in ${destinationName} the first time this sync runs.`,
+      title: "初始同步行为",
+      subtitle: `选择首次运行此同步时，Infisical 应如何协调 ${destinationName} 中的现有密钥。`,
       rightLabel: "INITIAL SYNC",
       rightDescription:
         "The first run is special. Infisical can either overwrite everything in the destination or import existing secrets back into Infisical. Subsequent runs follow your sync options.",
@@ -158,8 +158,8 @@ const getFormTabs = (
       name: "Sync Options",
       key: "options",
       shortDescription: "Behavior + advanced",
-      title: "Sync Options",
-      subtitle: "Control how secrets are written and whether they sync automatically.",
+      title: "同步选项",
+      subtitle: "控制密钥的写入方式及是否自动同步。",
       rightLabel: "SYNC OPTIONS",
       rightDescription:
         "Decide how Infisical reconciles changes on every run, including auto-sync, key schema, and how conflicts are handled.",
@@ -169,8 +169,8 @@ const getFormTabs = (
       name: "Details",
       key: "details",
       shortDescription: "Name + description",
-      title: "Sync Details",
-      subtitle: "Give this sync a name and an optional description.",
+      title: "同步详情",
+      subtitle: "为此同步指定名称和可选描述。",
       rightLabel: "DETAILS",
       rightDescription:
         "A clear name helps when you have multiple syncs. The description shows up in the sync list as a tooltip.",
@@ -180,9 +180,9 @@ const getFormTabs = (
       name: "Alerts",
       key: "alerts",
       shortDescription: "Failure notifications",
-      title: "Set up failure alerts",
+      title: "设置失败告警",
       subtitle:
-        "Choose where Infisical sends a notice when this sync fails. You can skip this step.",
+        "选择当此同步失败时，Infisical 发送通知的目标位置。您可以跳过此步骤。",
       rightLabel: "ALERTS",
       rightDescription:
         "Infisical sends a notice to every enabled channel when a sync, import or remove fails after all of its retries. You can change these channels later from the sync's edit form.",
@@ -192,8 +192,8 @@ const getFormTabs = (
       name: "Review",
       key: "review",
       shortDescription: "Confirm",
-      title: "Review and Create",
-      subtitle: "Double-check everything before creating the sync.",
+      title: "检查并创建",
+      subtitle: "创建同步前请仔细核对所有配置。",
       rightLabel: "REVIEW",
       rightDescription:
         "Verify your configuration before creating the sync. You can edit these settings later if needed.",
@@ -311,7 +311,7 @@ export const CreateSecretSyncForm = ({
       }
 
       createNotification({
-        text: `Successfully added ${destinationName} Sync`,
+        text: `已成功添加 ${destinationName} 同步`,
         type: "success"
       });
       onComplete(secretSync);
@@ -440,7 +440,7 @@ export const CreateSecretSyncForm = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Setup steps
+              设置步骤
             </p>
             <Stepper
               activeStep={stepperActiveStep}
@@ -450,7 +450,7 @@ export const CreateSecretSyncForm = ({
               <StepperList>
                 <StepperStep
                   index={0}
-                  title="Provider"
+                  title="提供商"
                   description={SECRET_SYNC_MAP[destination].name}
                 />
                 {formTabs.map((tab, i) => (
@@ -483,10 +483,10 @@ export const CreateSecretSyncForm = ({
                     <Field className="mb-4">
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <Label htmlFor="auto-sync-enabled">Auto-sync on changes</Label>
+                          <Label htmlFor="auto-sync-enabled">变更时自动同步</Label>
                           <FieldDescription>
-                            When secrets in the source change, sync to {destinationName}{" "}
-                            automatically. Turn off to only sync manually.
+                            当源中的密钥发生变更时，同步至 {destinationName}{" "}
+                            自动同步。关闭后将仅支持手动同步。
                           </FieldDescription>
                         </FieldContent>
                         <Toggle
@@ -513,13 +513,13 @@ export const CreateSecretSyncForm = ({
             <div className="mb-auto">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Step {displayedStepNumber} · {currentTab.rightLabel}
+                  步骤 {displayedStepNumber} · {currentTab.rightLabel}
                 </p>
                 <DocumentationLinkBadge
                   href={`https://infisical.com/docs/integrations/secret-syncs/${destination}`}
                 />
               </div>
-              <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+              <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {currentTab.rightDescription}
               </p>
@@ -548,16 +548,16 @@ export const CreateSecretSyncForm = ({
         </div>
 
         <SheetFooter className="shrink-0 items-center justify-between border-t">
-          <span className="text-xs text-muted">{hasUnsavedChanges ? "Unsaved changes" : ""}</span>
+          <span className="text-xs text-muted">{hasUnsavedChanges ? "未保存的更改" : ""}</span>
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted">
-              Step {displayedStepNumber} of {totalSteps}
+              步骤 {displayedStepNumber} 共 {totalSteps}
             </span>
             <Button variant="outline" onClick={handlePrev}>
-              Back
+              返回
             </Button>
             <Button variant="project" onClick={handleNext} isDisabled={isNextButtonDisabled}>
-              {isFinalStep ? "Create Sync" : "Continue"}
+              {isFinalStep ? "创建同步" : "继续"}
             </Button>
           </div>
         </SheetFooter>
@@ -573,30 +573,29 @@ export const CreateSecretSyncForm = ({
             <AlertDialogMedia>
               <AlertTriangleIcon className="text-warning" />
             </AlertDialogMedia>
-            <AlertDialogTitle>Secret Sync Behavior</AlertDialogTitle>
+            <AlertDialogTitle>密钥同步行为</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="flex flex-col gap-2">
-                <p>Infisical is the source of truth for synced destinations.</p>
+                <p>Infisical 是同步目标的唯一可信来源。</p>
                 <p>
-                  Secrets in the destination will be overwritten, and any direct edits there may be
-                  overwritten by future syncs.
+                  目标位置中的密钥将被覆盖，且在该处进行的任何直接编辑都可能在后续同步中被覆盖。
                 </p>
                 {willDeleteUnmatchedSecrets && (
                   <p>
-                    Secrets in {destinationName} that don&apos;t exist in Infisical will be deleted.
+                    密钥位于 {destinationName} 在 Infisical 中不存在的将被删除。
                   </p>
                 )}
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={createSecretSync.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={createSecretSync.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="project"
               isDisabled={createSecretSync.isPending}
               onClick={handleSubmit(onSubmit, goToFirstErrorStep)}
             >
-              I Understand
+              我已了解
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -605,8 +604,8 @@ export const CreateSecretSyncForm = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Sync Setup?"
-        description="Your progress configuring this sync will be lost."
+        title="放弃同步设置？"
+        description="配置此同步的进度将会丢失。"
       />
     </FormProvider>
   );

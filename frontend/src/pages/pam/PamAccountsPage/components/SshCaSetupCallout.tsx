@@ -25,7 +25,7 @@ export const SshCaSetupCallout = ({ accountType, authMethod, accountId }: Props)
   const handleCopy = async () => {
     if (!accountId) return;
     if (!(await copyToClipboardOrNotify(buildInstallCommand(accountId)))) return;
-    createNotification({ type: "success", text: "Install command copied to clipboard" });
+    createNotification({ type: "success", text: "安装命令已复制到剪贴板" });
   };
 
   return (
@@ -34,25 +34,22 @@ export const SshCaSetupCallout = ({ accountType, authMethod, accountId }: Props)
         <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
         <div className="min-w-0 flex-1 text-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-medium text-warning">SSH CA setup required</p>
+            <p className="font-medium text-warning">需要先设置 SSH CA</p>
             <DocumentationLinkBadge href={PamDocsUrls.guides.sshCertificateAuth} />
           </div>
           <p className="mt-1 text-muted">
-            Certificate authentication requires the target host to trust Infisical&apos;s SSH
-            certificate authority. Copy the install command and run it on the host as root,
-            otherwise certificate-based sessions will fail.
+            证书认证要求目标主机信任 Infisical 的 SSH 证书颁发机构。请复制安装命令并以 root 身份在主机上运行，否则基于证书的会话将会失败。
           </p>
 
           {accountId ? (
             <Button type="button" variant="warning" size="xs" className="mt-3" onClick={handleCopy}>
               <Copy />
-              Copy install command
+              复制安装命令
             </Button>
           ) : (
             <p className="mt-2 text-muted">
-              After creating this account, open it and use{" "}
-              <span className="font-medium text-foreground">Copy install command</span> to get the
-              command for the target host.
+              创建此账户后，将其打开并使用{" "}
+              <span className="font-medium text-foreground">复制安装命令</span> 以获取目标主机的命令。
             </p>
           )}
         </div>

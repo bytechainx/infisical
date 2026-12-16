@@ -11,6 +11,6 @@ export const Route = createFileRoute(
   component: AgentVaultMcpGatewaysPage,
   validateSearch: zodValidator(agentVaultCreateIntentSearchParams),
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "MCP Gateways" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "MCP 网关" }] };
   }
 });

@@ -80,8 +80,8 @@ export const SignerAddMemberDialog = ({
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title="Add members"
-        description="Pick users, machine identities or groups, and the role they get on this signer."
+        title="添加成员"
+        description="选择用户、机器身份或用户组，以及其在该签名者上获得的角色。"
         open
         onOpenChange={(next) => {
           if (next || submitting.current) return;
@@ -91,7 +91,7 @@ export const SignerAddMemberDialog = ({
         onComplete={submit}
         steps={[
           {
-            title: "Members",
+            title: "成员",
             disabledReason: selected.length
               ? undefined
               : `Select ${current.label.toLowerCase()} to add`,
@@ -100,7 +100,7 @@ export const SignerAddMemberDialog = ({
                 <Tabs
                   variant="segmented"
                   width="full"
-                  label="Member type"
+                  label="成员类型"
                   value={kind}
                   tabs={SIGNER_MEMBER_KINDS.map(({ value, label }) => ({ value, label }))}
                   onValueChange={(next) => {
@@ -112,20 +112,20 @@ export const SignerAddMemberDialog = ({
                   <Combobox
                     multiple
                     label={current.label}
-                    placeholder={`Select ${current.label.toLowerCase()}`}
+                    placeholder={`选择 ${current.label.toLowerCase()}`}
                     emptyText={
                       pool.isPending
-                        ? "Loading"
-                        : `No ${current.label.toLowerCase()} left to add. They may already be members.`
+                        ? "加载中"
+                        : `没有可添加的 ${current.label.toLowerCase()}。它们可能已是成员。`
                     }
                     options={options}
                     value={selected}
                     onValueChange={setSelected}
                   />
                 </Field>
-                <Field label="Role">
+                <Field label="角色">
                   <RoleSelect
-                    label="Role"
+                    label="角色"
                     options={SIGNER_ROLE_OPTIONS}
                     value={role}
                     onChange={(next) => setRole(next as SignerMemberRole)}
@@ -138,7 +138,7 @@ export const SignerAddMemberDialog = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your member selection and role will be lost."
+        description="您选择的成员和角色将丢失。"
       />
     </>
   );

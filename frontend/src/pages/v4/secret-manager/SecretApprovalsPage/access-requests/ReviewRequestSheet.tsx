@@ -178,27 +178,27 @@ const groupPermissions = (request: TAccessApprovalRequest): PermissionGroup[] =>
 const permissionColumns: DataTableColumn<PermissionGroup>[] = [
   {
     id: "resource",
-    header: "Resource",
+    header: "资源",
     primary: true,
     width: 180,
     text: (group) => group.label,
     render: (group) => (
       <Inline gap={8} align="center" wrap={false}>
         <span>{group.label}</span>
-        {group.inverted && <Badge tone="bad">Deny</Badge>}
+        {group.inverted && <Badge tone="bad">拒绝</Badge>}
       </Inline>
     )
   },
   {
     id: "permissions",
-    header: "Permissions",
+    header: "权限",
     grow: true,
     text: (group) => group.actions.map((action) => action.label).join(", "),
     render: (group) => group.actions.map((action) => action.label).join(", ")
   },
   {
     id: "conditions",
-    header: "Conditions",
+    header: "条件",
     width: 140,
     render: (group) =>
       group.conditions.length ? (
@@ -220,7 +220,7 @@ const permissionColumns: DataTableColumn<PermissionGroup>[] = [
           </HoverCardContent>
         </HoverCard>
       ) : (
-        <Meta mono={false}>None</Meta>
+        <Meta mono={false}>无</Meta>
       )
   }
 ];
@@ -239,13 +239,13 @@ const REVIEW_STATUS: Record<
   string,
   { label: string; tone: "ok" | "bad" | "warn"; icon: "check-c" | "x" | "clock" }
 > = {
-  [ApprovalStatus.APPROVED]: { label: "Approved", tone: "ok", icon: "check-c" },
-  [ApprovalStatus.REJECTED]: { label: "Rejected", tone: "bad", icon: "x" }
+  [ApprovalStatus.APPROVED]: { label: "已批准", tone: "ok", icon: "check-c" },
+  [ApprovalStatus.REJECTED]: { label: "已拒绝", tone: "bad", icon: "x" }
 };
 // Past this length a value wraps badly beside another, so the details stack in one column.
 const DETAILS_COLLAPSE_THRESHOLD = 30;
 
-const PENDING_REVIEW = { label: "Pending", tone: "warn" as const, icon: "clock" as const };
+const PENDING_REVIEW = { label: "待处理", tone: "warn" as const, icon: "clock" as const };
 
 export const ReviewRequestSheet = ({
   project,
@@ -388,14 +388,14 @@ export const ReviewRequestSheet = ({
     if (hasExpired)
       return {
         tone: "bad" as const,
-        title: "This request has expired.",
-        description: request.expiresAt ? `Expired on ${stamp(request.expiresAt)}` : undefined
+        title: "此请求已过期。",
+        description: request.expiresAt ? `已于 ${stamp(request.expiresAt)} 过期` : undefined
       };
     if (hasRejected)
       return {
         tone: "bad" as const,
-        title: "This request has been rejected.",
-        description: `Rejected on ${stamp(request.updatedAt)}`
+        title: "此请求已被拒绝。",
+        description: `拒绝于 ${stamp(request.updatedAt)}`
       };
     if (hasRevoked) {
       const parts = [
@@ -405,7 +405,7 @@ export const ReviewRequestSheet = ({
       const by = request.revokedByUser?.email;
       return {
         tone: "bad" as const,
-        title: `This access has been revoked${by ? ` by ${by}` : ""}.`,
+        title: `此访问权限已被吊销${by ? ` by ${by}` : ""}。`,
         description: parts.length ? parts.join(". ") : undefined
       };
     }
@@ -413,26 +413,26 @@ export const ReviewRequestSheet = ({
     if (accessExpired)
       return {
         tone: "bad" as const,
-        title: "This request's access has expired.",
+        title: "此请求的访问权限已过期。",
         description: request.privilege?.temporaryAccessEndTime
-          ? `${approvedAt}. Expired on ${stamp(request.privilege.temporaryAccessEndTime)}`
+          ? `${approvedAt}。已于 ${stamp(request.privilege.temporaryAccessEndTime)} 过期`
           : approvedAt
       };
     if (hasApproved && request.bypassReason)
       return {
         tone: "warn" as const,
-        title: "This request was approved via bypass.",
+        title: "此请求已通过绕过审批获批。",
         description: approvedAt,
         reason: request.bypassReason
       };
     if (hasApproved)
       return {
         tone: "ok" as const,
-        title: "This request has been approved.",
+        title: "此请求已获批准。",
         description: approvedAt
       };
-    if (reviewedByMe) return { tone: "info" as const, title: "You have reviewed this request." };
-    return { tone: "info" as const, title: "You are not the reviewer in this step." };
+    if (reviewedByMe) return { tone: "info" as const, title: "您已审核此请求。" };
+    return { tone: "info" as const, title: "您不是此步骤的审核人。" };
   })();
 
   const run = async (
@@ -456,8 +456,8 @@ export const ReviewRequestSheet = ({
     if (bypass && bypassReason.length < 10) {
       toast({
         tone: "bad",
-        title: "Failed to bypass approval",
-        description: "Reason must be 10 characters or longer"
+        title: "绕过审批失败",
+        description: "原因长度必须不少于 10 个字符"
       });
       return;
     }
@@ -518,7 +518,7 @@ export const ReviewRequestSheet = ({
     return (
       <Inline gap={12} align="center">
         {users.map((id) => {
-          if (id === user.id) return <strong key={id}>You</strong>;
+          if (id === user.id) return <strong key={id}>您</strong>;
           const member = members.find((entry) => entry.id === id);
           const policyApprover = request.policy.approvers.find(
             (approver) => approver.userId === id
@@ -527,15 +527,15 @@ export const ReviewRequestSheet = ({
           let mark: { label: string; reason: string } | undefined;
           if (member && !member.isOrgMembershipActive)
             mark = {
-              label: "Inactive",
+              label: "未启用",
               reason:
                 "This user has been deactivated and no longer has an active organization membership."
             };
           else if (!member && canReadMembers)
-            mark = { label: "Removed", reason: "This user has been removed from the project." };
+            mark = { label: "已移除", reason: "This user has been removed from the project." };
           else if (!member && policyApprover && !policyApprover.isOrgMembershipActive)
             mark = {
-              label: "Inactive",
+              label: "未启用",
               reason:
                 "This user has been deactivated and no longer has an active organization membership."
             };
@@ -573,7 +573,7 @@ export const ReviewRequestSheet = ({
         <code>{requestedPath}</code>
         {isEntireScope && (
           <Badge tone="warn" icon="alert">
-            Entire scope
+            整个范围
           </Badge>
         )}
       </Inline>
@@ -597,18 +597,18 @@ export const ReviewRequestSheet = ({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <SheetHeader>
-            <SheetTitle>Review request</SheetTitle>
+            <SheetTitle>审核请求</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <Stack gap={24}>
               {banner && (
                 <Alert tone={banner.tone} title={banner.title}>
                   {banner.description}
-                  {banner.reason && <p>{`Reason: ${banner.reason}`}</p>}
+                  {banner.reason && <p>{`原因：${banner.reason}`}</p>}
                 </Alert>
               )}
               <Stack gap={8}>
-                <span>{`${requesterDisplay || "A user"} requested access to the following resource:`}</span>
+                <span>{`${requesterDisplay || "A user"} 请求访问以下资源：`}</span>
                 <DataList
                   variant="props"
                   density="compact"
@@ -622,10 +622,10 @@ export const ReviewRequestSheet = ({
               </Stack>
               {isGlobPath(requestedPath) && (
                 <Stack gap={8}>
-                  <Heading level={3}>Requested scope</Heading>
+                  <Heading level={3}>请求的范围</Heading>
                   {isEntireScope && (
                     <Alert tone="warn">
-                      {`${ENTIRE_SCOPE_PATH} grants every folder in ${environment}, including folders created later.`}
+                      {`${ENTIRE_SCOPE_PATH} 授予 ${environment} 中的所有文件夹权限，包括后续创建的文件夹。`}
                     </Alert>
                   )}
                   <AccessRequestScope
@@ -636,30 +636,30 @@ export const ReviewRequestSheet = ({
                 </Stack>
               )}
               <Stack gap={8}>
-                <Heading level={3}>Requested permissions</Heading>
+                <Heading level={3}>请求的权限</Heading>
                 <DataTable
-                  label="Requested permissions"
+                  label="请求的权限"
                   rows={permissionGroups}
                   columns={permissionColumns}
                   getRowId={(group) => group.key}
                   rowLabel={(group) => group.label}
-                  empty={<Meta mono={false}>No permissions specified</Meta>}
+                  empty={<Meta mono={false}>未指定权限</Meta>}
                 />
               </Stack>
               {isDelegated ? (
                 <>
                   {isDelegatedPending && (
-                    <Alert tone="info" title={`This request is reviewed in ${delegatedName}.`}>
-                      {`It cannot be approved here. Infisical grants access once ${delegatedName} approves it.`}
+                    <Alert tone="info" title={`此请求将在 ${delegatedName} 中进行审核。`}>
+                      {`无法在此处审批。${delegatedName} 批准后，Infisical 将授予访问权限。`}
                     </Alert>
                   )}
                   {(isRetrying || request.delegatedApproval) && (
                     <Stack gap={8}>
-                      <Heading level={3}>Status</Heading>
-                      <List label="Delegated approval status">
+                      <Heading level={3}>状态</Heading>
+                      <List label="委托审批状态">
                         <ListRow
                           value="status"
-                          label="Delegated approval status"
+                          label="委托审批状态"
                           title={
                             <StatusText
                               tone="neutral"
@@ -671,7 +671,7 @@ export const ReviewRequestSheet = ({
                               }
                             >
                               {isRetrying
-                                ? `Retrying the submission to ${delegatedName}.`
+                                ? `正在重试向 ${delegatedName} 提交。`
                                 : DELEGATED_STATUS[request.delegatedApproval!.status](
                                     delegatedName
                                   )}
@@ -681,14 +681,14 @@ export const ReviewRequestSheet = ({
                             <Stack gap={4}>
                               {request.delegatedApproval?.provider?.recordNumber && (
                                 <span>
-                                  {`${delegatedName} request `}
+                                  {`${delegatedName} 请求`}
                                   <code>{request.delegatedApproval.provider.recordNumber}</code>
                                 </span>
                               )}
                               {!isRetrying && request.delegatedApproval?.statusReason && (
                                 <span>{request.delegatedApproval.statusReason}</span>
                               )}
-                              <Meta mono={false}>{`Requested ${stamp(request.createdAt)}`}</Meta>
+                              <Meta mono={false}>{`已请求 ${stamp(request.createdAt)}`}</Meta>
                             </Stack>
                           }
                           actions={
@@ -711,7 +711,7 @@ export const ReviewRequestSheet = ({
                                   )
                                 }
                               >
-                                Retry
+                                重试
                               </Button>
                             ) : undefined
                           }
@@ -722,17 +722,17 @@ export const ReviewRequestSheet = ({
                 </>
               ) : (
                 <Stack gap={8}>
-                  <Heading level={3}>Approvers</Heading>
-                  <List label="Approval steps">
+                  <Heading level={3}>审批人</Heading>
+                  <List label="审批步骤">
                     {steps.map((step, index) => {
                       const status = stepStatus(step);
                       return (
                         <ListRow
                           key={step.sequence}
                           value={String(step.sequence)}
-                          label={`Approval step ${index + 1}`}
+                          label={`审批步骤 ${index + 1}`}
                           title={approverNames(step)}
-                          description={`${steps.length > 1 ? `Step ${index + 1}. ` : ""}${step.approvals} approval${step.approvals === 1 ? "" : "s"} required`}
+                          description={`${steps.length > 1 ? `Step ${index + 1}. ` : ""}需要 ${step.approvals} 项审批${step.approvals === 1 ? "" : "s"}`}
                           actions={
                             status ? (
                               <Popover>
@@ -740,7 +740,7 @@ export const ReviewRequestSheet = ({
                                   <Button
                                     variant="ghost"
                                     size="sm"
-                                    aria-label={`Reviewer progress for approval step ${index + 1}`}
+                                    aria-label={`审批步骤 ${index + 1} 的审核进度`}
                                   >
                                     <StatusText tone={status.tone} icon={status.icon}>
                                       {status.label}
@@ -749,7 +749,7 @@ export const ReviewRequestSheet = ({
                                 </PopoverTrigger>
                                 <PopoverContent align="end" style={{ width: 288 }}>
                                   <Stack gap={8}>
-                                    <strong>Reviewer progress</strong>
+                                    <strong>审核人进度</strong>
                                     {step.reviewers.map((reviewer) => {
                                       const reviewStatus =
                                         REVIEW_STATUS[reviewer.status ?? ""] ?? PENDING_REVIEW;
@@ -763,11 +763,11 @@ export const ReviewRequestSheet = ({
                                         >
                                           <span>
                                             {reviewer.userId === user.id
-                                              ? "You"
+                                              ? "您"
                                               : reviewer.username ||
                                                 reviewer.email ||
                                                 reviewer.userId}
-                                            {!reviewer.isOrgMembershipActive && " (inactive)"}
+                                            {!reviewer.isOrgMembershipActive && "（未激活）"}
                                           </span>
                                           <StatusText
                                             tone={reviewStatus.tone}
@@ -796,16 +796,16 @@ export const ReviewRequestSheet = ({
               {!isClosed && softEnforced && isRequestedByMe && canBypass && !stepBlock && (
                 <Stack gap={8}>
                   <Checkbox
-                    label="Approve without waiting for requirements to be met (bypass policy protection)"
+                    label="无需等待条件满足即批准（绕过策略保护）"
                     checked={bypass}
                     onChange={setBypass}
                   />
                   {bypass && (
-                    <Field label="Reason for bypass">
+                    <Field label="绕过原因">
                       <Textarea
                         rows={3}
                         value={bypassReason}
-                        placeholder="Enter reason for bypass (min 10 chars)"
+                        placeholder="请输入绕过原因（至少 10 个字符）"
                         onChange={(event) => setBypassReason(event.target.value)}
                       />
                     </Field>
@@ -821,7 +821,7 @@ export const ReviewRequestSheet = ({
                     disabledReason={stepBlock ?? rejectBlock}
                     onClick={() => reviewAs("rejected")}
                   >
-                    Reject request
+                    拒绝请求
                   </Button>
                   <Button
                     variant={!isApprover && softEnforced ? "destructive" : "primary"}
@@ -830,7 +830,7 @@ export const ReviewRequestSheet = ({
                     disabledReason={stepBlock ?? approveBlock}
                     onClick={() => reviewAs("approved")}
                   >
-                    Approve request
+                    批准请求
                   </Button>
                 </Inline>
               )}
@@ -853,7 +853,7 @@ export const ReviewRequestSheet = ({
                       )
                     }
                   >
-                    Cancel request
+                    取消请求
                   </Button>
                 </Inline>
               )}
@@ -866,7 +866,7 @@ export const ReviewRequestSheet = ({
                     }
                     onClick={() => setConfirmingRevoke(true)}
                   >
-                    Revoke access
+                    撤销访问
                   </Button>
                 </Inline>
               )}
@@ -875,15 +875,15 @@ export const ReviewRequestSheet = ({
         </SheetContent>
       </Sheet>
       <AlertDialog open={confirmingRevoke} onOpenChange={setConfirmingRevoke}>
-        <AlertDialogContent tone="danger" confirmText="revoke">
+        <AlertDialogContent tone="danger" confirmText="撤销">
           <AlertDialogHeader>
-            <AlertDialogTitle>Revoke access?</AlertDialogTitle>
+            <AlertDialogTitle>吊销访问权限？</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the privilege granted by this request right away and cannot be undone.
+              此操作将立即移除此请求授予的权限，且无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() =>
@@ -895,7 +895,7 @@ export const ReviewRequestSheet = ({
                 )
               }
             >
-              Revoke access
+              撤销访问
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

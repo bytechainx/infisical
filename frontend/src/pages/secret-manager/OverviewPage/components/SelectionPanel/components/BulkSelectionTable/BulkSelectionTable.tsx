@@ -34,7 +34,7 @@ export const BulkSelectionTable = ({ action, items, environments, containerClass
       <TableHeader className="sticky -top-px z-20 bg-container [&_tr]:border-b-0">
         <TableRow>
           <TableHead className="sticky left-0 z-20 w-10 max-w-10 min-w-10 border-b-0 bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
-            Type
+            类型
           </TableHead>
           <TableHead
             className={cn(
@@ -44,7 +44,7 @@ export const BulkSelectionTable = ({ action, items, environments, containerClass
                 : "shadow-[inset_0_-1px_0_var(--color-border)]"
             )}
           >
-            Name
+            名称
           </TableHead>
           {environmentColumns.map((environment) => (
             <TableHead

@@ -28,29 +28,29 @@ const rabbitMqConnectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "https://your-rabbitmq-host.com",
     layout: "half"
   },
   {
     name: "inputs.port",
     type: "number",
-    label: "Management Port",
-    description: "The port on which the RabbitMQ management plugin is running. Default is 15672.",
+    label: "管理端口",
+    description: "RabbitMQ 管理插件运行的端口。默认为 15672。",
     layout: "half"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "Username",
+    label: "用户名",
     placeholder: "admin",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter management password",
+    label: "密码",
+    placeholder: "输入管理密码",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -68,7 +68,7 @@ const advancedFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
   }
 ] satisfies readonly TDynamicSecretProviderField<TRabbitMqFormValues>[];
@@ -77,29 +77,29 @@ const virtualHostFields = [
   {
     name: "inputs.virtualHost.name",
     type: "text",
-    label: "Name",
+    label: "名称",
     placeholder: "/virtual-host",
-    description: "The virtual host to which the user will be assigned. Default is /.",
+    description: "将分配给用户的虚拟主机。默认为 /。",
     layout: "half"
   },
   {
     name: "inputs.virtualHost.permissions.read",
     type: "text",
-    label: "Read Permissions",
+    label: "读取权限",
     placeholder: ".*",
     layout: "half"
   },
   {
     name: "inputs.virtualHost.permissions.write",
     type: "text",
-    label: "Write Permissions",
+    label: "写入权限",
     placeholder: ".*",
     layout: "half"
   },
   {
     name: "inputs.virtualHost.permissions.configure",
     type: "text",
-    label: "Configure Permissions",
+    label: "配置权限",
     placeholder: ".*",
     layout: "half"
   }
@@ -124,7 +124,7 @@ const RabbitMqFields = () => {
         id="rabbitmq-virtual-host"
         presentation="panel"
         surface
-        title="Virtual Host"
+        title="虚拟主机"
       >
         <DynamicSecretProviderFields fields={virtualHostFields} />
       </DynamicSecretProviderGroup>
@@ -133,8 +133,8 @@ const RabbitMqFields = () => {
         id="rabbitmq-tags"
         presentation="panel"
         surface
-        title="Tags"
-        description="Assign built-in tags such as management, policymaker, monitoring, or administrator, or enter a custom tag."
+        title="标签"
+        description="分配内置标签（如 management、policymaker、monitoring 或 administrator），或输入自定义标签。"
       >
         <div className="flex flex-col gap-3">
           {tags.map((_, index) => (
@@ -147,11 +147,11 @@ const RabbitMqFields = () => {
               render={({ field, fieldState: { error } }) => (
                 <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={`rabbitmq-tag-${index}`}>Tag</FieldLabel>
+                    <FieldLabel htmlFor={`rabbitmq-tag-${index}`}>标签</FieldLabel>
                     <Input
                       {...field}
                       id={`rabbitmq-tag-${index}`}
-                      placeholder="management"
+                      placeholder="管理"
                       isError={Boolean(error)}
                       aria-describedby={error ? `rabbitmq-tag-${index}-error` : undefined}
                     />
@@ -164,7 +164,7 @@ const RabbitMqFields = () => {
                     <IconButton
                       type="button"
                       variant="outline"
-                      aria-label={`Remove tag ${index + 1}`}
+                      aria-label={`移除标签 ${index + 1}`}
                       onClick={() =>
                         setValue(
                           "inputs.tags",
@@ -187,12 +187,12 @@ const RabbitMqFields = () => {
             onClick={() => setValue("inputs.tags", [...tags, ""], { shouldDirty: true })}
           >
             <PlusIcon />
-            Add Tag
+            添加标签
           </Button>
         </div>
       </DynamicSecretProviderGroup>
 
-      <DynamicSecretProviderGroup id="rabbitmq-advanced" presentation="collapse" title="Advanced">
+      <DynamicSecretProviderGroup id="rabbitmq-advanced" presentation="collapse" title="高级">
         <DynamicSecretProviderFields fields={advancedFields} />
         <SslRejectUnauthorizedField />
       </DynamicSecretProviderGroup>

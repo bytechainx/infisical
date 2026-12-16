@@ -28,7 +28,7 @@ export const DeleteHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
     await deleteHoneyToken.mutateAsync({ honeyTokenId: honeyToken.id });
 
     createNotification({
-      text: `Successfully deleted honey token "${honeyToken.name}"`,
+      text: `已成功删除蜜罐令牌“${honeyToken.name}”`,
       type: "success"
     });
 
@@ -44,10 +44,9 @@ export const DeleteHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
     >
       <AlertDialogContent className="sm:max-w-xl!">
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you sure you want to delete {honeyToken.name}?</AlertDialogTitle>
+          <AlertDialogTitle>确定要删除 {honeyToken.name}?</AlertDialogTitle>
           <AlertDialogDescription>
-            This removes the revoked honey token from the dashboard and permanently deletes its
-            event history.
+            此操作将从仪表盘中移除已吊销的蜜罐令牌，并永久删除其事件历史记录。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogConfirmationField
@@ -56,7 +55,7 @@ export const DeleteHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
           }}
         />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={(event) => {
@@ -64,7 +63,7 @@ export const DeleteHoneyTokenModal = ({ isOpen, onOpenChange, honeyToken }: Prop
               handleDelete().catch(() => undefined);
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

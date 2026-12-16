@@ -251,9 +251,9 @@ export const SecretSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <>
-      <DetailGroupHeader>Destination Configuration</DetailGroupHeader>
+      <DetailGroupHeader>目标配置</DetailGroupHeader>
       <Detail>
-        <DetailLabel>{`${app} Connection`}</DetailLabel>
+        <DetailLabel>{`${app} 连接`}</DetailLabel>
         <DetailValue>{connection.name}</DetailValue>
       </Detail>
       {DestinationComponents}

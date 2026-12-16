@@ -189,7 +189,7 @@ function ContextMenuImpl<TData>({
 
     onDataUpdate?.(updates);
 
-    toast.success(`${updates.length} cell${updates.length !== 1 ? "s" : ""} cleared`);
+    toast.success(`已清除 ${updates.length} 个单元格${updates.length !== 1 ? "s" : ""}`);
   }, [propsRef]);
 
   const onSetNull = React.useCallback(() => {
@@ -207,7 +207,7 @@ function ContextMenuImpl<TData>({
 
     onDataUpdate?.(updates);
 
-    toast.success(`${updates.length} cell${updates.length !== 1 ? "s" : ""} set to NULL`);
+    toast.success(`已将 ${updates.length} 个单元格${updates.length !== 1 ? "s" : ""}设为 NULL`);
   }, [propsRef]);
 
   return (
@@ -221,27 +221,27 @@ function ContextMenuImpl<TData>({
       >
         <DropdownMenuItem onSelect={onCopy}>
           <CopyIcon />
-          Copy
+          复制
         </DropdownMenuItem>
         {!tableMeta?.readOnly && (
           <>
             <DropdownMenuItem onSelect={onCut}>
               <ScissorsIcon />
-              Cut
+              剪切
             </DropdownMenuItem>
             {tableMeta?.enablePaste && (
               <DropdownMenuItem onSelect={onPaste}>
                 <ClipboardPasteIcon />
-                Paste
+                粘贴
               </DropdownMenuItem>
             )}
             <DropdownMenuItem onSelect={onClear}>
               <EraserIcon />
-              Clear
+              清除
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={onSetNull}>
               <CircleOffIcon />
-              Set NULL
+              设为 NULL
             </DropdownMenuItem>
           </>
         )}

@@ -29,7 +29,7 @@ import {
 } from "./auditReportMeta";
 
 const formSchema = z.object({
-  reportTypes: z.nativeEnum(AuditReportType).array().min(1, "Select at least one report type"),
+  reportTypes: z.nativeEnum(AuditReportType).array().min(1, "至少选择一种报告类型"),
   emailRecipients: emailListSchema()
 });
 
@@ -69,7 +69,7 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
       });
       createNotification({
         type: "success",
-        text: "Report requested. Recipients will receive an email once it's ready."
+        text: "已请求生成报告。报告就绪后，收件人将收到电子邮件通知。"
       });
       reset();
       onOpenChange(false);
@@ -84,9 +84,9 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Generate Report</DialogTitle>
+          <DialogTitle>生成报告</DialogTitle>
           <DialogDescription>
-            Select the reports to generate. They will be emailed as CSV attachments once ready.
+            选择要生成的报告。报告就绪后将以 CSV 附件形式发送到您的邮箱。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -98,7 +98,7 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
               return (
                 <Field>
                   <div className="flex items-center justify-between">
-                    <FieldLabel>Reports</FieldLabel>
+                    <FieldLabel>报告</FieldLabel>
                     <button
                       type="button"
                       className="cursor-pointer text-xs font-medium text-muted transition-colors hover:text-label"
@@ -106,7 +106,7 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
                         field.onChange(allSelected ? [] : [...AUDIT_REPORT_TYPES_ORDERED])
                       }
                     >
-                      {allSelected ? "Deselect All" : "Select All"}
+                      {allSelected ? "取消全选" : "全选"}
                     </button>
                   </div>
                   <FieldContent>
@@ -148,17 +148,17 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
             name="emailRecipients"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Email recipients</FieldLabel>
+                <FieldLabel>邮件收件人</FieldLabel>
                 <FieldContent>
                   <EmailInput
                     ref={field.ref}
                     value={field.value}
                     onValueChange={field.onChange}
-                    aria-label="Email recipients"
+                    aria-label="邮件收件人"
                     isError={Boolean(error)}
                     placeholder="auditor@example.com, compliance@example.com"
                   />
-                  <FieldDescription>Defaults to your own email when left blank.</FieldDescription>
+                  <FieldDescription>留空时默认使用您自己的邮箱。</FieldDescription>
                   <FieldError errors={[error]} />
                 </FieldContent>
               </Field>
@@ -166,7 +166,7 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
           />
           <DialogFooter className="gap-2 sm:gap-2">
             <Button type="button" variant="ghost" onClick={() => handleClose(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -174,7 +174,7 @@ export const RequestAuditReportModal = ({ isOpen, onOpenChange, projectId }: Pro
               isPending={isSubmitting}
               isDisabled={isSubmitting}
             >
-              Generate Report
+              生成报告
             </Button>
           </DialogFooter>
         </form>

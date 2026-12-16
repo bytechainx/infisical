@@ -108,7 +108,7 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
       });
       createNotification({
         type: "success",
-        text: `HSM Connector "${finalState.name}" created and verified.`
+        text: `HSM 连接器“${finalState.name}”已创建并验证。`
       });
       reset();
       onOpenChange(false);
@@ -170,9 +170,9 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
       <Sheet open={isOpen} onOpenChange={handleClose}>
         <SheetContent size="workspace" isPending={submitting}>
           <SheetHeader>
-            <SheetTitle>Add HSM Connector</SheetTitle>
+            <SheetTitle>添加 HSM 连接器</SheetTitle>
             <SheetDescription>
-              Register a hardware security module so Infisical can route key operations through it.
+              注册硬件安全模块，以便 Infisical 通过其路由密钥操作。
             </SheetDescription>
           </SheetHeader>
 
@@ -180,7 +180,7 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
             <div className="flex min-h-0 flex-1 overflow-hidden">
               <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
                 <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Setup steps
+                  设置步骤
                 </p>
                 <Stepper
                   activeStep={step}
@@ -219,9 +219,9 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
               <aside className="hidden w-80 shrink-0 flex-col gap-4 overflow-y-auto border-l border-border px-6 py-6 lg:flex">
                 <div>
                   <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                    Step {step + 1} · {currentStep.rightLabel}
+                    步骤 {step + 1} · {currentStep.rightLabel}
                   </p>
-                  <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+                  <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {currentStep.rightDescription}
                   </p>
@@ -230,8 +230,7 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
                 <div className="mt-auto space-y-3">
                   {isLast && (
                     <p className="text-xs leading-relaxed text-muted">
-                      Infisical runs a Verify against your HSM before saving. A wrong PIN, slot, or
-                      unreachable Gateway will surface here.
+                      Infisical 会在保存前对您的 HSM 运行验证。错误的 PIN、插槽或无法访问的网关都会在此处显示。
                     </p>
                   )}
                 </div>
@@ -246,14 +245,14 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
                   onClick={goBack}
                   isDisabled={submitting}
                 >
-                  Back
+                  返回
                 </Button>
               )}
               <span className="text-xs text-muted">
-                Step {step + 1} of {STEPS.length}
+                步骤 {step + 1} 共 {STEPS.length}
               </span>
               <Button variant="ghost" onClick={() => handleClose(false)} isDisabled={submitting}>
-                Cancel
+                取消
               </Button>
               <Button variant="project" onClick={goNext} isPending={submitting}>
                 {ctaLabel}
@@ -266,8 +265,8 @@ export const CreateHsmConnectorWizard = ({ isOpen, onOpenChange, onCreated }: Pr
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your HSM connector setup changes will be lost."
+        title="放弃更改？"
+        description="您对 HSM 连接器设置的更改将会丢失。"
       />
     </>
   );

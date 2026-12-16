@@ -36,10 +36,9 @@ export const ValidationRuleOverrideNotice = ({
   return (
     <Alert variant="warning" className="mb-3">
       <TriangleAlertIcon />
-      <AlertTitle>Password configuration overridden by validation rule</AlertTitle>
+      <AlertTitle>密码配置已被校验规则覆盖</AlertTitle>
       <AlertDescription>
-        A secret validation {ruleLabel} applies to this scope. The password configuration below will
-        be ignored. Generated passwords are produced from the rule&apos;s constraints instead.
+        密钥校验 {ruleLabel} 适用于此范围。下方的密码配置将被忽略，系统将改为根据该规则的约束条件生成密码。
       </AlertDescription>
     </Alert>
   );

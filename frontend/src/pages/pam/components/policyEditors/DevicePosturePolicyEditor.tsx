@@ -119,8 +119,8 @@ const SentinelOneChecks = ({
     <>
       <CheckRow
         id={`${idPrefix}-sentinelone-disk-encrypted`}
-        title="Disk Encrypted"
-        description="SentinelOne reports the disk as encrypted (FileVault on macOS, BitLocker on Windows)."
+        title="磁盘已加密"
+        description="SentinelOne 报告磁盘已加密（macOS 为 FileVault，Windows 为 BitLocker）。"
         isChecked={config.checks[PamDevicePostureCheck.DiskEncrypted]}
         onCheckedChange={(checked) =>
           updateChecks({ [PamDevicePostureCheck.DiskEncrypted]: checked })
@@ -128,8 +128,8 @@ const SentinelOneChecks = ({
       />
       <CheckRow
         id={`${idPrefix}-sentinelone-min-os`}
-        title="Minimum OS Version"
-        description="Devices below these versions are denied. Leave a platform empty to allow any version."
+        title="最低操作系统版本"
+        description="低于这些版本的设备将被拒绝访问。将某个平台留空则表示允许任何版本。"
         isChecked={minOs !== null}
         onCheckedChange={(checked) =>
           updateChecks({
@@ -197,7 +197,7 @@ const ProviderCard = ({
           <IconButton
             variant="ghost"
             size="xs"
-            aria-label={`Remove ${name}`}
+            aria-label={`移除 ${name}`}
             className="ml-auto text-muted hover:text-danger"
             onClick={onRemove}
           >
@@ -208,28 +208,28 @@ const ProviderCard = ({
       </div>
 
       <Field>
-        <FieldLabel>Connection</FieldLabel>
+        <FieldLabel>连接</FieldLabel>
         <Combobox
           modal
           isClearable={false}
-          aria-label={`${name} connection`}
+          aria-label={`${name} 连接`}
           isLoading={isPending}
           value={connections.find((connection) => connection.id === config.connectionId) ?? null}
           onValueChange={(connection) => onChange({ ...config, connectionId: connection.id })}
           options={connections}
-          placeholder="Select a connection..."
+          placeholder="选择一个连接..."
           getOptionLabel={(connection) => connection.name}
           getOptionValue={(connection) => connection.id}
           creation={connectionCreation}
         />
         <FieldDescription>
-          Infisical uses this connection to look up the device in {name}.
+          Infisical 使用此连接查找以下位置中的设备 {name}.
         </FieldDescription>
       </Field>
 
       {config.connectionId && (
         <Field>
-          <FieldLabel>Checks</FieldLabel>
+          <FieldLabel>检查</FieldLabel>
           <div className="flex flex-col gap-4">
             <SentinelOneChecks idPrefix={idPrefix} config={config} onChange={onChange} />
           </div>
@@ -258,7 +258,7 @@ const AddProviderMenu = ({
         <DropdownMenuTrigger asChild disabled={available.length === 0}>
           <Button type="button" variant="outline" size="sm">
             <PlusIcon />
-            Add Provider
+            添加提供商
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -306,7 +306,7 @@ export const DevicePosturePolicyEditor = ({
       {isEnabled && (
         <Field>
           <div className="flex items-center justify-between gap-4">
-            <FieldLabel>Providers</FieldLabel>
+            <FieldLabel>提供商</FieldLabel>
             <AddProviderMenu
               providers={providers}
               onAdd={(config) => setProviders([...providers, config])}
@@ -314,7 +314,7 @@ export const DevicePosturePolicyEditor = ({
           </div>
           {providers.length === 0 ? (
             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-              No device posture providers added.
+              未添加设备态势提供商。
             </div>
           ) : (
             <div className="flex flex-col gap-3">
@@ -330,7 +330,7 @@ export const DevicePosturePolicyEditor = ({
               ))}
             </div>
           )}
-          <FieldDescription>The device must pass the checks of every provider.</FieldDescription>
+          <FieldDescription>设备必须通过所有提供商的检查。</FieldDescription>
         </Field>
       )}
     </div>

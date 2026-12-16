@@ -58,21 +58,21 @@ const SIGNING_METHOD_OPTIONS: TSigningMethodOption[] = [
     value: SigningMethod.Internal,
     name: "Infisical CA",
     description:
-      "Sign with an internal Infisical root or intermediate CA. Fully managed, no external setup needed.",
+      "使用内部 Infisical 根 CA 或中间 CA 进行签名。完全托管，无需外部设置。",
     icon: ShieldCheckIcon
   },
   {
     value: SigningMethod.Manual,
     name: "Manual",
     description:
-      "Download the CSR, sign it with your own root CA, then upload the signed certificate chain.",
+      "下载 CSR，使用您自己的根 CA 对其签名，然后上传已签名的证书链。",
     icon: FileTextIcon
   },
   {
     value: SigningMethod.Automated,
     name: "External CA (Automated)",
     description:
-      "Connect to a third-party CA provider. Infisical automatically handles certificate signing and renewal through the provider's API.",
+      "连接到第三方 CA 提供商。Infisical 会通过提供商的 API 自动处理证书签名和续期。",
     icon: LinkIcon
   }
 ];
@@ -88,7 +88,7 @@ const INTEGRATIONS: TIntegration[] = [
   {
     id: "venafi",
     name: "Venafi TLS Protect Cloud",
-    description: "Automated certificate lifecycle management",
+    description: "自动化证书生命周期管理",
     image: "/images/integrations/Venafi.png"
   },
   {
@@ -100,7 +100,7 @@ const INTEGRATIONS: TIntegration[] = [
   {
     id: "azure-adcs",
     name: "Azure ADCS (Web Enrollment)",
-    description: "Active Directory Certificate Services over HTTPS web enrollment",
+    description: "通过 HTTPS Web 注册的 Active Directory Certificate Services",
     image: "/images/integrations/Microsoft Azure.png"
   }
 ];
@@ -137,7 +137,7 @@ const RadioCard = ({
         <FieldContent>
           <FieldTitle>
             {name}
-            {isLocked && <Badge variant="info">Enterprise</Badge>}
+            {isLocked && <Badge variant="info">企业版</Badge>}
           </FieldTitle>
           <FieldDescription>{unavailableReason ?? description}</FieldDescription>
         </FieldContent>
@@ -237,7 +237,7 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
     <>
       <DialogBody>
         <RadioGroup
-          aria-label="Signing method"
+          aria-label="签名方式"
           value={selectedMethod ?? ""}
           onValueChange={(value) => handleSelectMethod(value as SigningMethod)}
         >
@@ -260,10 +260,10 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
       </DialogBody>
       <DialogFooter>
         <DialogClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </DialogClose>
         <Button variant="neutral" isDisabled={!selectedMethod} onClick={handleContinue}>
-          {selectedMethod === SigningMethod.Automated ? "Choose Integration" : "Continue"}
+          {selectedMethod === SigningMethod.Automated ? "选择集成" : "继续"}
           {selectedMethod === SigningMethod.Automated && <ArrowRightIcon />}
         </Button>
       </DialogFooter>
@@ -274,7 +274,7 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
     <>
       <DialogBody>
         <RadioGroup
-          aria-label="CA integration"
+          aria-label="CA 集成"
           value={selectedIntegration ?? ""}
           onValueChange={setSelectedIntegration}
         >
@@ -286,7 +286,7 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
                 integration.image ? (
                   <img
                     src={integration.image}
-                    alt={`${integration.name} logo`}
+                    alt={`${integration.name} 徽标`}
                     className="h-8 w-8 rounded-md bg-surface-recessed object-contain p-1"
                   />
                 ) : undefined
@@ -299,14 +299,14 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
       </DialogBody>
       <DialogFooter>
         <Button variant="ghost" onClick={goBackToMethodSelection}>
-          Back
+          返回
         </Button>
         <Button
           variant="neutral"
           isDisabled={!selectedIntegration}
           onClick={handleIntegrationContinue}
         >
-          Continue
+          继续
         </Button>
       </DialogFooter>
     </>
@@ -329,7 +329,7 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
           {displayImage ? (
             <img
               src={displayImage}
-              alt={`${displayName} logo`}
+              alt={`${displayName} 徽标`}
               className="mt-0.5 h-8 w-8 shrink-0 rounded-md bg-surface-recessed object-contain p-1"
             />
           ) : (
@@ -347,7 +347,7 @@ export const CaInstallCertModal = ({ popUp, handlePopUpToggle }: Props) => {
                 className="shrink-0 text-xs text-muted underline underline-offset-2 hover:text-label"
                 onClick={resetState}
               >
-                Change method
+                更改方式
               </button>
             </div>
             <p className="mt-0.5 text-xs text-muted">{displayDesc}</p>

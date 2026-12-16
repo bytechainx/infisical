@@ -47,7 +47,7 @@ export const ConnectionField = ({
       <Field label={label} description={description} error={error}>
         <ConnectionCombobox
           label={label}
-          placeholder="Select a connection"
+          placeholder="选择连接"
           connections={options}
           app={app}
           value={value.id}

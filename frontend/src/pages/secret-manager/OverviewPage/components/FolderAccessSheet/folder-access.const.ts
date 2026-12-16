@@ -10,29 +10,29 @@ export type TFolderRoleTier = {
 export const FOLDER_ROLE_TIERS: TFolderRoleTier[] = [
   {
     value: SecretFolderRole.List,
-    label: "List",
-    description: "Can see secret and import names, not values."
+    label: "列表",
+    description: "可以查看密钥和导入名称，但无法查看值。"
   },
   {
     value: SecretFolderRole.Read,
-    label: "Read",
-    description: "Can read secret values and generate dynamic credentials."
+    label: "读取",
+    description: "可以读取密钥值并生成动态凭据。"
   },
   {
     value: SecretFolderRole.Edit,
-    label: "Edit",
-    description: "Can add, edit, and delete secrets."
+    label: "编辑",
+    description: "可以添加、编辑和删除密钥。"
   },
   {
     value: SecretFolderRole.Manage,
-    label: "Manage",
-    description: "Can manage rotations, dynamic secrets, and honey tokens."
+    label: "管理",
+    description: "可以管理密钥轮换、动态密钥和蜜罐令牌。"
   },
   {
     value: SecretFolderRole.FullAccess,
-    label: "Full Access",
+    label: "完全访问",
     description:
-      "Everything in Manage, plus deleting the folder and granting or revoking access to it."
+      "包含“管理”的所有权限，外加删除该文件夹以及授予或撤销对其访问权限的能力。"
   }
 ];
 

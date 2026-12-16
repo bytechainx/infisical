@@ -64,9 +64,9 @@ export const useDraftList = <T,>(name: string) => {
 };
 
 const WINDOWS_FILE_ACCESS_OPTIONS = [
-  { value: WindowsFileAccess.Read, label: "Read" },
-  { value: WindowsFileAccess.Modify, label: "Modify" },
-  { value: WindowsFileAccess.FullControl, label: "Full Control" }
+  { value: WindowsFileAccess.Read, label: "读取" },
+  { value: WindowsFileAccess.Modify, label: "修改" },
+  { value: WindowsFileAccess.FullControl, label: "完全控制" }
 ];
 
 export const AwsCertificateManagerSyncOptions = PreserveArnField;
@@ -76,8 +76,8 @@ export const AwsElasticLoadBalancerSyncOptions = PreserveArnField;
 export const AwsSecretsManagerSyncOptions = () => (
   <SyncSwitchField
     name="syncOptions.preserveSecretOnRenewal"
-    label="Preserve secret on renewal"
-    description="Applies to certificate renewals only. When enabled, the renewed certificate updates the existing secret, keeping the same name and ARN so consumers need no updates. When disabled, a new secret is created and the old one is removed."
+    label="续期时保留密钥"
+    description="仅适用于证书续订。启用后，续订的证书将更新现有密钥，保留相同名称和 ARN，因此消费端无需更新。禁用后，将创建新密钥并移除旧密钥。"
     defaultChecked
   />
 );
@@ -85,37 +85,37 @@ export const AwsSecretsManagerSyncOptions = () => (
 export const AzureKeyVaultSyncOptions = () => (
   <SyncSwitchField
     name="syncOptions.enableVersioning"
-    label="Enable versioning on renewal"
-    description="When enabled, renewals add a new version of the existing certificate in Azure Key Vault under the same name, so consumers automatically use the latest version. When disabled, a new certificate is created and the old one is removed."
+    label="续期时启用版本控制"
+    description="启用时，续期会在 Azure Key Vault 中同一名称下为现有证书添加新版本，使使用方自动使用最新版本。禁用时，将创建新证书并移除旧证书。"
     defaultChecked
   />
 );
 
 export const ChefSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve data bag item on renewal"
-    description="Applies to certificate renewals only. When enabled, the renewed certificate updates the existing data bag item, keeping the same name so Chef cookbooks and recipes need no updates. When disabled, a new item is created and the old one is removed."
+    label="续期时保留 Data Bag 项"
+    description="仅适用于证书续订。启用后，续订的证书将更新现有的数据袋条目并保留相同名称，因此 Chef cookbook 和 recipe 无需更新。禁用后，将创建新条目并移除旧条目。"
   />
 );
 
 export const F5BigIpSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve certificate on renewal"
-    description="Applies to certificate renewals only. When enabled, the renewed certificate replaces the existing one under the same name, so any profile that uses it keeps working. When disabled, it is uploaded with a new name and the original stays on the BIG-IP."
+    label="续订时保留证书"
+    description="仅适用于证书续订。启用后，续订的证书将以相同名称替换现有证书，所有使用该证书的配置文件均可继续正常使用。禁用后，将以新名称上传，原证书将保留在 BIG-IP 上。"
   />
 );
 
 export const NetScalerSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve certificate on renewal"
-    description="Applies to certificate renewals only. When enabled, the renewed certificate updates the existing certkey object, keeping its name and vServer bindings. When disabled, a new certkey object is created and the old certificate remains on NetScaler."
+    label="续订时保留证书"
+    description="仅适用于证书续订。启用后，续订的证书将更新现有的 certkey 对象，保留其名称和 vServer 绑定。禁用后，将创建新的 certkey 对象，旧证书将保留在 NetScaler 上。"
   />
 );
 
 export const PaloAltoNetworksSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve certificate on renewal"
-    description="Applies to renewals only. When on, the renewed certificate replaces the existing certificate object under the same name, so anything that references it uses the renewed certificate. When off, the sync creates a new certificate object and moves the SSL/TLS service profile to it if the sync has one. The old object is deleted when removing certificates is allowed."
+    label="续订时保留证书"
+    description="仅适用于续订。开启后，续订的证书将以相同名称替换现有证书对象，所有引用它的配置都将使用新证书。关闭后，同步将创建一个新的证书对象，并在同步配置了 SSL/TLS 服务配置文件时将其切换至新对象。如果允许删除证书，旧对象将被删除。"
   />
 );
 
@@ -125,7 +125,7 @@ export function CloudflareCustomCertificateSyncOptions() {
   );
   return (
     <Field
-      label="Bundle method"
+      label="Bundle 方式"
       help="How Cloudflare builds the chain it serves. Compatible and Modern may replace or drop the intermediates you upload. User-defined serves the uploaded chain exactly, which is required for certificates from a CA that is not publicly trusted. Automatic uses User-defined for certificates from an Infisical CA and Compatible for all others."
       error={field.error}
     >
@@ -165,8 +165,8 @@ function GcpLabelsEditor() {
                       name={name}
                       value={(valueAt(values, name) as string | undefined) ?? ""}
                       onChange={(event) => setValue(name, event.target.value)}
-                      placeholder={part === "key" ? "Key" : "Value (optional)"}
-                      aria-label={`Label ${index + 1} ${part === "key" ? "key" : "value"}`}
+                      placeholder={part === "key" ? "密钥" : "值（可选）"}
+                      aria-label={`标签 ${index + 1} ${part === "key" ? "key" : "value"}`}
                       invalid={Boolean(error)}
                     />
                     <FieldError errors={toFieldError(error)} />
@@ -181,7 +181,7 @@ function GcpLabelsEditor() {
             size="icon"
             icon="trash"
             iconOnly
-            aria-label={`Remove label ${index + 1}`}
+            aria-label={`移除标签 ${index + 1}`}
             onClick={() => labels.remove(index)}
           />
         </Inline>
@@ -194,7 +194,7 @@ function GcpLabelsEditor() {
           icon="plus"
           onClick={() => labels.append({ key: "", value: "" })}
         >
-          Add label
+          添加标签
         </Button>
       </div>
     </Stack>
@@ -208,16 +208,16 @@ export function GcpCertificateManagerSyncOptions() {
   return (
     <>
       <PreserveItemOnRenewalField
-        label="Preserve certificate on renewal"
-        description="When enabled, an existing GCP certificate is updated in place and keeps its resource name, so certificate map entries and target proxies keep working with no change in GCP. This also pins the name against later edits to the certificate name schema. When disabled, a renewal or a name change creates a new GCP certificate under a new name, and the old one is only deleted if you also enable removal below. With removal off, replaced certificates stay in your GCP project and count against its limit."
+        label="续订时保留证书"
+        description="启用时，现有 GCP 证书将原地更新并保留其资源名称，从而使证书映射条目和目标代理在 GCP 中无需更改即可继续正常工作。这也会锁定名称，防止受后续证书名称模式编辑的影响。禁用时，续期或名称变更将使用新名称创建新的 GCP 证书，仅当您在下方同时启用移除选项时才会删除旧证书。若未开启移除，被替换的证书将保留在您的 GCP 项目中并计入配额限制。"
       />
       <Switch
         layout="row"
-        label="Configure labels"
+        label="配置标签"
         description={
           <>
-            Applied to every certificate this sync manages, alongside the <Code>managed-by</Code>{" "}
-            and <Code>infisical-certificate-id</Code> labels Infisical sets.
+            应用于此同步管理的每张证书，连同 <Code>managed-by</Code>{" "}
+            和 <Code>infisical-certificate-id</Code> Infisical 设置的标签。
           </>
         }
         checked={isConfiguringLabels}
@@ -234,33 +234,29 @@ export function KempLoadMasterSyncOptions() {
   return (
     <>
       <PreserveItemOnRenewalField
-        label="Preserve certificate on renewal"
-        description="Applies to certificate renewals only. When enabled, the renewed certificate keeps the original certificate's identifier and replaces that entry in place, so any Virtual Service binding keeps working. When disabled, the renewed certificate is imported under a newly generated identifier and the original stays on the LoadMaster."
+        label="续订时保留证书"
+        description="仅适用于证书续订。启用后，续订的证书将保留原证书的标识符并就地替换该条目，所有 Virtual Service 绑定均可继续正常使用。禁用后，续订的证书将以新生成的标识符导入，原证书将保留在 LoadMaster 上。"
       />
       <TextField
         name="syncOptions.caCertificateNameSchema"
-        label="CA certificate name schema"
+        label="CA 证书命名模式"
         placeholder={KEMP_DEFAULT_CA_NAME_SCHEMA}
         help={
           <NameSchemaHelp>
             <span>
-              Names each CA (intermediate) certificate that Infisical pushes into the
-              LoadMaster&apos;s Intermediate Certs store.
+              命名 Infisical 推送到 LoadMaster 中间证书存储区中的每个 CA（中间）证书。
             </span>
-            <span>Available placeholders:</span>
+            <span>可用占位符：</span>
             <ul>
               <li>
-                <Code>{"{{fingerprint}}"}</Code>: a hash of the CA certificate. Include it so each
-                distinct CA gets a unique name and is never duplicated.
+                <Code>{"{{fingerprint}}"}</Code>：CA 证书的哈希值。包含该值可确保每个不同的 CA 拥有唯一名称且绝不重复。
               </li>
               <li>
-                <Code>{"{{commonName}}"}</Code>: the CA certificate&apos;s common name
+                <Code>{"{{commonName}}"}</Code>：CA 证书的通用名称（Common Name）
               </li>
             </ul>
             <span>
-              A placeholder is optional. A schema with no placeholder resolves to a fixed name and
-              can hold only one CA certificate. When placeholders resolve, any characters the
-              destination doesn&apos;t support are replaced with hyphens.
+              占位符为可选项。不含占位符的模式将解析为固定名称，且仅可保存一个 CA 证书。解析占位符时，目标不支持的任何字符都将被替换为连字符。
             </span>
           </NameSchemaHelp>
         }
@@ -276,31 +272,31 @@ export function LinuxServerSyncOptions({ isUpdate }: { isUpdate?: boolean }) {
       <Grid columns={2} gap={8}>
         <TextField
           name="syncOptions.fileMode"
-          label="File permissions"
+          label="文件权限"
           optional
           help="Octal mode for the delivered certificate and chain files (default 644)."
           placeholder="644"
         />
         <TextField
           name="syncOptions.privateKeyFileMode"
-          label="Private key permissions"
+          label="私钥权限"
           optional
           help="Octal mode for the delivered private key file (default 600)."
           placeholder="600"
         />
         <TextField
           name="syncOptions.owner"
-          label="Owner"
+          label="所有者"
           optional
           help="Owner applied to the delivered files (chown). Requires the connection user to be root or have passwordless sudo."
-          placeholder="e.g. root"
+          placeholder="例如 root"
         />
         <TextField
           name="syncOptions.group"
-          label="Group"
+          label="组"
           optional
           help="Group applied to the delivered files (chown). Requires the connection user to be root or have passwordless sudo."
-          placeholder="e.g. ssl-cert"
+          placeholder="例如 ssl-cert"
         />
       </Grid>
     </>
@@ -317,7 +313,7 @@ export function WindowsServerSyncOptions({ isUpdate }: { isUpdate?: boolean }) {
       <ServerExportFormatFields isUpdate={isUpdate} />
       <Field
         group
-        label="File permissions"
+        label="文件权限"
         optional
         help="Grant Windows users or groups access to the delivered files (for example, restrict who can read the private key). Rules are added on top of the destination folder's inherited permissions."
       >
@@ -334,7 +330,7 @@ export function WindowsServerSyncOptions({ isUpdate }: { isUpdate?: boolean }) {
                       value={(valueAt(values, identity) as string | undefined) ?? ""}
                       onChange={(event) => setValue(identity, event.target.value)}
                       placeholder="DOMAIN\svc-account"
-                      aria-label={`Rule ${index + 1} identity`}
+                      aria-label={`规则 ${index + 1} 身份`}
                       invalid={Boolean(errors[identity])}
                     />
                     <FieldError errors={toFieldError(errors[identity])} />
@@ -342,7 +338,7 @@ export function WindowsServerSyncOptions({ isUpdate }: { isUpdate?: boolean }) {
                 </InlineGrow>
                 <Stack gap={4}>
                   <Select
-                    aria-label={`Rule ${index + 1} access`}
+                    aria-label={`规则 ${index + 1} 访问权限`}
                     width="md"
                     value={
                       (valueAt(values, access) as WindowsFileAccess | undefined) ??
@@ -360,7 +356,7 @@ export function WindowsServerSyncOptions({ isUpdate }: { isUpdate?: boolean }) {
                   size="icon"
                   icon="trash"
                   iconOnly
-                  aria-label={`Remove permission rule ${index + 1}`}
+                  aria-label={`移除权限规则 ${index + 1}`}
                   onClick={() => accessRules.remove(index)}
                 />
               </Inline>
@@ -374,7 +370,7 @@ export function WindowsServerSyncOptions({ isUpdate }: { isUpdate?: boolean }) {
               icon="plus"
               onClick={() => accessRules.append({ identity: "", access: WindowsFileAccess.Read })}
             >
-              Add permission
+              添加权限
             </Button>
           </div>
         </Stack>
@@ -396,15 +392,15 @@ export function WindowsCertificateStoreSyncOptions() {
     <>
       <SyncSwitchField
         name="syncOptions.allowPrivateKeyExport"
-        label="Allow private key export"
-        description="When disabled, the private key is imported as non-exportable, so it cannot be copied off the server from the certificate store. A change applies from the next certificate the sync installs."
+        label="允许导出私钥"
+        description="禁用时，私钥将以不可导出方式导入，因此无法从证书存储区复制到服务器外部。更改将从同步安装的下一张证书开始生效。"
       />
       <Field
         group
-        label="Private key access"
+        label="私钥访问权限"
         optional
         help="Windows users or groups given Read access to the private key, such as the account a service or IIS application pool runs as. A renewal has a new key, so access is granted again on every sync."
-        description={`Up to ${MAX_PRIVATE_KEY_ACCESS_ACCOUNTS} accounts.`}
+        description={`最多 ${MAX_PRIVATE_KEY_ACCESS_ACCOUNTS} 个账户。`}
       >
         <Stack gap={8}>
           {accounts.items.map((_, index) => {
@@ -418,7 +414,7 @@ export function WindowsCertificateStoreSyncOptions() {
                       value={(valueAt(values, identity) as string | undefined) ?? ""}
                       onChange={(event) => setValue(identity, event.target.value)}
                       placeholder="DOMAIN\svc-account"
-                      aria-label={`Account ${index + 1}`}
+                      aria-label={`账户 ${index + 1}`}
                       invalid={Boolean(errors[identity])}
                     />
                     <FieldError errors={toFieldError(errors[identity])} />
@@ -430,7 +426,7 @@ export function WindowsCertificateStoreSyncOptions() {
                   size="icon"
                   icon="trash"
                   iconOnly
-                  aria-label={`Remove account ${index + 1}`}
+                  aria-label={`移除账户 ${index + 1}`}
                   onClick={() => accounts.remove(index)}
                 />
               </Inline>
@@ -449,7 +445,7 @@ export function WindowsCertificateStoreSyncOptions() {
               }
               onClick={() => accounts.append({ ...EMPTY_PRIVATE_KEY_ACCESS_ROW })}
             >
-              Add account
+              添加账户
             </Button>
           </div>
           {isSavedAccountRemoved && <Alert tone="info">{REMOVED_KEY_ACCOUNT_NOTICE}</Alert>}

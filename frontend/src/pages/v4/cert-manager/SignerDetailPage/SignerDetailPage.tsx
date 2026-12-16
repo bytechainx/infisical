@@ -122,7 +122,7 @@ const SignerBadges = ({ signer }: { signer: TSigner }) => {
       <SignerStatusBadge signer={signer} note={statusNote(signer)} size="control-sm" />
       {renewal && (
         <Badge reason={renewal} tone="info" icon="clock" size="control-sm" collapse>
-          Renewal in progress
+          正在续期
         </Badge>
       )}
       {hasFailedRenewal(signer) && (
@@ -133,7 +133,7 @@ const SignerBadges = ({ signer }: { signer: TSigner }) => {
           size="control-sm"
           collapse
         >
-          Request failed
+          请求失败
         </Badge>
       )}
       <DocumentationLink href={CODE_SIGNING_DOCS.signers} subject="Signers" />
@@ -177,7 +177,7 @@ const SignerActionsMenu = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button layout="trigger" variant="outline" icon="more">
-          More
+          更多
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -187,18 +187,18 @@ const SignerActionsMenu = ({
           }}
         >
           <Icon name="copy" />
-          Copy signer ID
+          复制签名者 ID
         </DropdownMenuItem>
         <DropdownMenuItem disabledReason={exportBlocked} onSelect={() => onOpen("export")}>
           <Icon name="download" />
-          Export certificate
+          导出证书
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={blocked(SignerPermissionActions.Edit)}
           onSelect={() => onOpen("edit")}
         >
           <Icon name="pencil" />
-          Edit settings
+          编辑设置
         </DropdownMenuItem>
         {signer.status === SignerStatus.Active && (
           <DropdownMenuItem
@@ -211,7 +211,7 @@ const SignerActionsMenu = ({
             }
           >
             <Icon name="pause" />
-            Disable signer
+            禁用签名者
           </DropdownMenuItem>
         )}
         {signer.status === SignerStatus.Disabled && (
@@ -225,7 +225,7 @@ const SignerActionsMenu = ({
             }
           >
             <Icon name="check" />
-            Enable signer
+            启用签名者
           </DropdownMenuItem>
         )}
         {actions.hasPendingCertificateRequest && (
@@ -242,7 +242,7 @@ const SignerActionsMenu = ({
             }
           >
             <Icon name="sync" />
-            Check issuance now
+            立即检查签发状态
           </DropdownMenuItem>
         )}
         {actions.canRetry && (
@@ -258,7 +258,7 @@ const SignerActionsMenu = ({
             }
           >
             <Icon name="sync" />
-            Retry issuance
+            重试签发
           </DropdownMenuItem>
         )}
         {actions.canReissueRevoked && (
@@ -269,13 +269,13 @@ const SignerActionsMenu = ({
             onSelect={() => onOpen("reissue")}
           >
             <Icon name="sync" />
-            Reissue certificate
+            重新签发证书
           </DropdownMenuItem>
         )}
         {actions.canRenew && (
           <DropdownMenuItem disabledReason={reissueBlocked} onSelect={() => onOpen("renew")}>
             <Icon name="sync" />
-            Renew certificate
+            续订证书
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
@@ -286,7 +286,7 @@ const SignerActionsMenu = ({
             onSelect={() => onOpen("revoke")}
           >
             <Icon name="shield" />
-            Revoke certificate
+            吊销证书
           </DropdownMenuItem>
         )}
         <DropdownMenuItem
@@ -295,7 +295,7 @@ const SignerActionsMenu = ({
           onSelect={() => onOpen("delete")}
         >
           <Icon name="trash" />
-          Delete signer
+          删除签名者
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -322,13 +322,13 @@ const SignerDetail = ({
   return (
     <Stack gap={24}>
       <PageHeader
-        breadcrumb={[{ label: "Signers", link: go.link(listHref) }]}
+        breadcrumb={[{ label: "签名者", link: go.link(listHref) }]}
         title={signer.name}
         badges={<SignerBadges signer={signer} />}
         actions={<SignerActionsMenu signer={signer} can={can} onOpen={setDialog} />}
         tabs={
           <Tabs
-            label="Signer sections"
+            label="签名者部分"
             value={tab}
             onValueChange={(next) =>
               navigate({
@@ -338,17 +338,16 @@ const SignerDetail = ({
               })
             }
             tabs={[
-              { value: "overview", label: "Overview" },
-              { value: "approvals", label: "Approvals" },
-              { value: "members", label: "Members" }
+              { value: "overview", label: "概览" },
+              { value: "approvals", label: "审批" },
+              { value: "members", label: "成员" }
             ]}
           />
         }
       />
       {!signer.caId && (
         <Alert tone="warn">
-          This signer has no certificate authority, so its certificate can&apos;t renew
-          automatically. Once it expires, signing stops until you create a new signer.
+          此签名者没有证书颁发机构，因此其证书无法自动续期。一旦过期，签名将停止，直至您创建新的签名者。
         </Alert>
       )}
       {tab === "overview" && (
@@ -401,16 +400,16 @@ const Page = () => {
   const { data: signer, isPending } = adapter.useSigner(signerId);
   const { data: access, isPending: isLoadingAccess } = adapter.useSignerPermission(signerId);
   if (isPending || (signer && isLoadingAccess))
-    return <Loader size="page" label="Loading signer" />;
+    return <Loader size="page" label="正在加载签名者" />;
   if (!signer)
     return (
       <EmptyState
         icon="cert"
-        title="Signer not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到签名者"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
-            <a href={orgHref(orgId, "/cert-manager/code-signing")}>Back to signers</a>
+            <a href={orgHref(orgId, "/cert-manager/code-signing")}>返回签名者</a>
           </Button>
         }
       />
@@ -427,7 +426,7 @@ export const SignerDetailPage = () => {
   const { data: signer } = useV4Adapter("codeSigning").useSigner(signerId);
   return (
     <TooltipProvider>
-      <PageTitle title={signer?.name ? `Signer: ${signer.name}` : "Signer"} />
+      <PageTitle title={signer?.name ? `签名者：${signer.name}` : "签名者"} />
       <Page />
     </TooltipProvider>
   );

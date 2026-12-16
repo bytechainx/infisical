@@ -129,7 +129,7 @@ const RecipientSelect = ({
     <Combobox
       multiple
       placeholder={
-        allowEmailAddresses ? "Add users, groups, or emails..." : "Add users or groups..."
+        allowEmailAddresses ? "添加用户、用户组或邮箱..." : "添加用户或用户组..."
       }
       searchAriaLabel="Search recipients"
       options={canAddEmail ? [...options, emailOption] : options}

@@ -149,8 +149,8 @@ export function AdditionalPrivilegeSheet({
         variant="sheet"
         completeVariant="accent"
         size="lg"
-        title={`Add additional privilege for ${target.name}`}
-        description={`Grant ${target.name} access to the secret ${secret.name}`}
+        title={`为 ${target.name} 添加额外权限`}
+        description={`向 ${target.name} 授予密钥 ${secret.name} 的访问权限`}
         open
         onOpenChange={(next) => {
           if (next || submitting.current) return;
@@ -160,12 +160,12 @@ export function AdditionalPrivilegeSheet({
         onComplete={submit}
         steps={[
           {
-            title: "Privilege",
+            title: "特权",
             validate,
             content: (
               <Stack gap={16}>
                 <Inline gap={16} align="end">
-                  <Field label="Privilege name" optional name="slug">
+                  <Field label="特权名称" optional name="slug">
                     <Input
                       value={slug}
                       onChange={(event) => {
@@ -174,10 +174,10 @@ export function AdditionalPrivilegeSheet({
                       }}
                     />
                   </Field>
-                  <Field label="Duration">
+                  <Field label="时长">
                     <DurationPicker
                       grant={duration}
-                      label="Duration"
+                      label="时长"
                       onChange={(next) => {
                         setDuration(next);
                         setDirty(true);
@@ -204,7 +204,7 @@ export function AdditionalPrivilegeSheet({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your privilege and its rules will be lost."
+        description="您的特权及其规则将会丢失。"
       />
     </>
   );

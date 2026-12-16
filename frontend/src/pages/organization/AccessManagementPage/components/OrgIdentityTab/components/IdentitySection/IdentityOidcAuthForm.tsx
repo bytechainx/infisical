@@ -220,7 +220,7 @@ export const IdentityOidcAuthForm = ({
     () => [
       {
         group: "Configuration",
-        label: "Custom Configuration",
+        label: "自定义配置",
         value: "custom"
       },
       ...(templates ?? []).map((template) => ({
@@ -370,7 +370,7 @@ export const IdentityOidcAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
     reset();
@@ -395,8 +395,8 @@ export const IdentityOidcAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -406,7 +406,7 @@ export const IdentityOidcAuthForm = ({
                 name="scope"
                 render={({ field: { onChange }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="oidc-configuration">Configuration</FieldLabel>
+                    <FieldLabel htmlFor="oidc-configuration">配置</FieldLabel>
                     <Combobox<ConfigurationOption>
                       id="oidc-configuration"
                       value={selectedConfiguration}
@@ -414,7 +414,7 @@ export const IdentityOidcAuthForm = ({
                       getOptionGroup={(option) => option.group}
                       getOptionLabel={(option) => option.label}
                       getOptionValue={(option) => option.value}
-                      placeholder="Select or search configurations..."
+                      placeholder="选择或搜索配置..."
                       searchAriaLabel="Search configurations"
                       isLoading={isTemplatesLoading}
                       isError={Boolean(error || errors.templateId)}
@@ -459,7 +459,7 @@ export const IdentityOidcAuthForm = ({
                     htmlFor="oidcDiscoveryUrl"
                     className="inline-flex items-center gap-1.5"
                   >
-                    OIDC Discovery URL
+                    OIDC 发现 URL
                     {templateTooltipText && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -487,7 +487,7 @@ export const IdentityOidcAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className={templateDisabledClass}>
                   <FieldLabel htmlFor="boundIssuer" className="inline-flex items-center gap-1.5">
-                    Issuer
+                    颁发者
                     {templateTooltipText && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -515,7 +515,7 @@ export const IdentityOidcAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="boundSubject" className="inline-flex items-center gap-1.5">
-                    Subject (optional)
+                    主题（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <HelpCircleIcon className="size-3.5 text-muted" />
@@ -536,7 +536,7 @@ export const IdentityOidcAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className={templateDisabledClass}>
                   <FieldLabel htmlFor="boundAudiences" className="inline-flex items-center gap-1.5">
-                    Audiences (optional)
+                    受众（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <HelpCircleIcon className="size-3.5 text-muted" />
@@ -571,7 +571,7 @@ export const IdentityOidcAuthForm = ({
                             htmlFor={`boundClaim-key-${index}`}
                             className="inline-flex items-center gap-1.5"
                           >
-                            Claims
+                            声明
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <HelpCircleIcon className="size-3.5 text-muted" />
@@ -586,7 +586,7 @@ export const IdentityOidcAuthForm = ({
                           id={`boundClaim-key-${index}`}
                           value={field.value}
                           onChange={(e) => field.onChange(e)}
-                          placeholder="property"
+                          placeholder="属性"
                           isError={Boolean(error)}
                         />
                         <FieldError>{error?.message}</FieldError>
@@ -600,7 +600,7 @@ export const IdentityOidcAuthForm = ({
                       <Field className="flex-1">
                         {index === 0 && (
                           <FieldLabel htmlFor={`boundClaim-value-${index}`} className="invisible">
-                            Value
+                            值
                           </FieldLabel>
                         )}
                         <Input
@@ -618,7 +618,7 @@ export const IdentityOidcAuthForm = ({
                     type="button"
                     variant="ghost"
                     size="sm"
-                    aria-label="Remove claim"
+                    aria-label="移除声明"
                     className={index === 0 ? "mt-[1.625rem]" : "mt-0.5"}
                     onClick={() => removeBoundClaimField(index)}
                   >
@@ -639,7 +639,7 @@ export const IdentityOidcAuthForm = ({
                 }
               >
                 <PlusIcon />
-                Add Claims
+                添加声明
               </Button>
             </div>
 
@@ -655,7 +655,7 @@ export const IdentityOidcAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field className={templateDisabledClass}>
                   <FieldLabel htmlFor="caCert" className="inline-flex items-center gap-1.5">
-                    CA Certificate (optional)
+                    CA 证书（可选）
                     {templateTooltipText && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -690,17 +690,17 @@ export const IdentityOidcAuthForm = ({
                             htmlFor={`claimMetadata-key-${index}`}
                             className="inline-flex items-center gap-1.5"
                           >
-                            Token Claim Mapping
+                            令牌声明映射
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <HelpCircleIcon className="size-3.5 text-muted" />
                               </TooltipTrigger>
                               <TooltipContent className="max-w-md">
                                 <div className="flex flex-col gap-2">
-                                  <p>Map OIDC token claims to identity metadata fields.</p>
+                                  <p>将 OIDC 令牌声明映射到身份元数据字段。</p>
                                   <div className="flex flex-col gap-2 border-t border-muted/50 pt-2">
                                     <div className="flex flex-wrap items-center gap-1.5">
-                                      <span className="text-accent">Example:</span>
+                                      <span className="text-accent">示例：</span>
                                       <code className="rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-xs">
                                         role
                                       </code>
@@ -710,7 +710,7 @@ export const IdentityOidcAuthForm = ({
                                       </code>
                                     </div>
                                     <div className="flex flex-wrap items-center gap-1.5">
-                                      <span className="text-accent">Becomes:</span>
+                                      <span className="text-accent">变更为：</span>
                                       <code className="rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-xs">
                                         identity.metadata.oidc.claims.role
                                       </code>
@@ -725,7 +725,7 @@ export const IdentityOidcAuthForm = ({
                           id={`claimMetadata-key-${index}`}
                           value={field.value}
                           onChange={(e) => field.onChange(e)}
-                          placeholder="Field name"
+                          placeholder="字段名称"
                           isError={Boolean(error)}
                         />
                         <FieldError>{error?.message}</FieldError>
@@ -742,14 +742,14 @@ export const IdentityOidcAuthForm = ({
                             htmlFor={`claimMetadata-value-${index}`}
                             className="invisible"
                           >
-                            Value
+                            值
                           </FieldLabel>
                         )}
                         <Input
                           id={`claimMetadata-value-${index}`}
                           value={field.value}
                           onChange={(e) => field.onChange(e)}
-                          placeholder="Token claim"
+                          placeholder="令牌声明"
                           isError={Boolean(error)}
                         />
                         <FieldError>{error?.message}</FieldError>
@@ -760,7 +760,7 @@ export const IdentityOidcAuthForm = ({
                     type="button"
                     variant="ghost"
                     size="sm"
-                    aria-label="Remove claim mapping"
+                    aria-label="移除声明映射"
                     className={index === 0 ? "mt-[1.625rem]" : "mt-0.5"}
                     onClick={() => removeClaimMetadataMappingField(index)}
                   >
@@ -781,14 +781,14 @@ export const IdentityOidcAuthForm = ({
                 }
               >
                 <PlusIcon />
-                Add Token Mapping
+                添加令牌映射
               </Button>
             </div>
 
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

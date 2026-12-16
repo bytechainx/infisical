@@ -38,18 +38,18 @@ const ClientContext = ({ metadata }: { metadata: ClientMetadata }) => {
   ];
   if (!items.length && !metadata.command && !metadata.signingApplicationHash) return null;
   return (
-    <Card variant="framed" title="Client context">
+    <Card variant="framed" title="客户端上下文">
       <Stack gap={16}>
         {metadata.command && (
-          <Field label="Command" wide>
-            <Snippet label="Command" copyLabel="Copy command" value={metadata.command} />
+          <Field label="命令" wide>
+            <Snippet label="命令" copyLabel="Copy command" value={metadata.command} />
           </Field>
         )}
         {items.length > 0 && <DataList variant="props" items={items} />}
         {metadata.signingApplicationHash && (
-          <Field label="Signing application checksum" wide>
+          <Field label="签名应用校验和" wide>
             <Snippet
-              label="Signing application checksum"
+              label="签名应用校验和"
               copyLabel="Copy checksum"
               value={metadata.signingApplicationHash}
             />
@@ -68,16 +68,16 @@ const Page = () => {
     operationId
   );
   const signerHref = orgHref(orgId, `/cert-manager/code-signing/${signerId}?selectedTab=overview`);
-  if (isPending) return <Loader size="page" label="Loading signing operation" />;
+  if (isPending) return <Loader size="page" label="正在加载签名操作" />;
   if (!data)
     return (
       <EmptyState
         icon="file-key"
-        title="Signing operation not found"
-        description="It may belong to a different signer, or you may not have access to it."
+        title="未找到签名操作"
+        description="它可能属于其他签名者，或您可能没有权限访问它。"
         actions={
           <Button variant="outline" asChild>
-            <a href={signerHref}>Back to signer</a>
+            <a href={signerHref}>返回签名者</a>
           </Button>
         }
       />
@@ -87,13 +87,13 @@ const Page = () => {
     <Stack gap={24}>
       <PageHeader
         breadcrumb={[
-          { label: "Signers", link: go.link(orgHref(orgId, "/cert-manager/code-signing")) },
+          { label: "签名者", link: go.link(orgHref(orgId, "/cert-manager/code-signing")) },
           { label: signerName, link: go.link(signerHref) }
         ]}
-        title="Signing operation"
+        title="签名操作"
         badges={<OperationStatusBadge status={operation.status} size="control-sm" />}
       />
-      <Card variant="framed" title="Details">
+      <Card variant="framed" title="详情">
         <Stack gap={16}>
           <DataList
             variant="props"
@@ -107,7 +107,7 @@ const Page = () => {
                 "Actor",
                 <Inline key="actor" gap={6}>
                   <Badge tone="outline">
-                    {operation.actorType === SigningActorType.User ? "User" : "Machine identity"}
+                    {operation.actorType === SigningActorType.User ? "用户" : "机器身份"}
                   </Badge>
                   {actorName(operation)}
                 </Inline>
@@ -115,8 +115,8 @@ const Page = () => {
               ...(operation.errorMessage ? ([["Error", operation.errorMessage]] as const) : [])
             ]}
           />
-          <Field label="Data hash" wide>
-            <Snippet label="Data hash" copyLabel="Copy data hash" value={operation.dataHash} />
+          <Field label="数据哈希" wide>
+            <Snippet label="数据哈希" copyLabel="Copy data hash" value={operation.dataHash} />
           </Field>
         </Stack>
       </Card>
@@ -131,7 +131,7 @@ export const SigningOperationDetailPage = () => {
   return (
     <TooltipProvider>
       <PageTitle
-        title={data?.signerName ? `Signing operation: ${data.signerName}` : "Signing operation"}
+        title={data?.signerName ? `签名操作：${data.signerName}` : "签名操作"}
       />
       <Page />
     </TooltipProvider>

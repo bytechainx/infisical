@@ -65,10 +65,10 @@ enum TabSections {
 
 const initialSyncBehaviors = [
   {
-    label: "No Import - Overwrite all values in GitLab",
+    label: "不导入 - 覆盖 GitLab 中的所有值",
     value: IntegrationSyncBehavior.OVERWRITE_TARGET
   },
-  { label: "Import - Prefer values from Infisical", value: IntegrationSyncBehavior.PREFER_SOURCE }
+  { label: "导入 - 优先使用 Infisical 中的值", value: IntegrationSyncBehavior.PREFER_SOURCE }
 ];
 
 const schema = z.object({
@@ -223,16 +223,15 @@ export const GitlabConfigurePage = () => {
       })}
       className="flex h-full w-full flex-col items-center justify-center"
     >
-      <PageTitle title="Set Up GitLab Integration" />
+      <PageTitle title="配置 GitLab 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/GitLab.png" height={28} width={28} alt="Gitlab logo" />
-            <span>GitLab Integration</span>
+            <img src="/images/integrations/GitLab.png" height={28} width={28} alt="GitLab 徽标" />
+            <span>GitLab 集成</span>
           </CardTitle>
           <CardDescription>
-            Select which environment or folder in Infisical you want to sync to GitLab&apos;s
-            environment variables.
+            选择您希望同步到 GitLab 环境变量的 Infisical 环境或文件夹。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -242,7 +241,7 @@ export const GitlabConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -251,8 +250,8 @@ export const GitlabConfigurePage = () => {
         <CardContent className="flex flex-col gap-5">
           <Tabs defaultValue={TabSections.Connection}>
             <TabsList variant="project">
-              <TabsTrigger value={TabSections.Connection}>Connection</TabsTrigger>
-              <TabsTrigger value={TabSections.Options}>Options</TabsTrigger>
+              <TabsTrigger value={TabSections.Connection}>连接</TabsTrigger>
+              <TabsTrigger value={TabSections.Options}>选项</TabsTrigger>
             </TabsList>
             <TabsContent value={TabSections.Connection}>
               <motion.div
@@ -268,7 +267,7 @@ export const GitlabConfigurePage = () => {
                   render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="gitlab-selectedsourceenvironment">
-                        Project Environment
+                        项目环境
                       </FieldLabel>
                       <Select
                         defaultValue={field.value}
@@ -314,7 +313,7 @@ export const GitlabConfigurePage = () => {
                   name="secretPath"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="gitlab-secretpath">Secrets Path</FieldLabel>
+                      <FieldLabel htmlFor="gitlab-secretpath">密钥路径</FieldLabel>
                       <SecretPathInput
                         {...field}
                         placeholder="/"
@@ -334,7 +333,7 @@ export const GitlabConfigurePage = () => {
                   name="targetEntity"
                   render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="gitlab-targetentity">GitLab Integration Type</FieldLabel>
+                      <FieldLabel htmlFor="gitlab-targetentity">GitLab 集成类型</FieldLabel>
                       <Select
                         onValueChange={(e) => onChange(e)}
                         name={field.name}
@@ -376,7 +375,7 @@ export const GitlabConfigurePage = () => {
                     name="targetTeamId"
                     render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="gitlab-targetteamid">GitLab Group</FieldLabel>
+                        <FieldLabel htmlFor="gitlab-targetteamid">GitLab 群组</FieldLabel>
                         <Select
                           onValueChange={(e) => onChange(e)}
                           name={field.name}
@@ -405,7 +404,7 @@ export const GitlabConfigurePage = () => {
                               ))
                             ) : (
                               <SelectItem value="none" key="target-team-none">
-                                No groups found
+                                未找到用户组
                               </SelectItem>
                             )}
                           </SelectContent>
@@ -423,7 +422,7 @@ export const GitlabConfigurePage = () => {
                   render={({ field: { onChange, ...field }, fieldState: { error } }) => {
                     return (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="gitlab-targetappid">GitLab Project</FieldLabel>
+                        <FieldLabel htmlFor="gitlab-targetappid">GitLab 项目</FieldLabel>
                         <Select
                           onValueChange={(e) => {
                             if (e === "") return;
@@ -455,7 +454,7 @@ export const GitlabConfigurePage = () => {
                               ))
                             ) : (
                               <SelectItem value="none" key="target-app-none">
-                                No projects found
+                                未找到项目
                               </SelectItem>
                             )}
                           </SelectContent>
@@ -474,7 +473,7 @@ export const GitlabConfigurePage = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="gitlab-targetenvironment">
-                        GitLab Environment Scope (Optional)
+                        GitLab 环境范围（可选）
                       </FieldLabel>
                       <Input
                         {...field}
@@ -497,7 +496,7 @@ export const GitlabConfigurePage = () => {
                   render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="gitlab-initialsyncbehavior">
-                        Initial Sync Behavior
+                        初始同步行为
                       </FieldLabel>
                       <Select defaultValue={field.value} onValueChange={(e) => onChange(e)}>
                         <SelectTrigger
@@ -545,7 +544,7 @@ export const GitlabConfigurePage = () => {
                       <Field orientation="horizontal">
                         <FieldLabel htmlFor="should-mask-secrets">
                           <div className="max-w-md">
-                            Mark Infisical secrets in Gitlab as &apos;Masked&apos; secrets
+                            将 GitLab 中的 Infisical 密钥标记为 'Masked' 密钥
                           </div>
                         </FieldLabel>
                         <Toggle
@@ -565,7 +564,7 @@ export const GitlabConfigurePage = () => {
                     render={({ field: { onChange, value } }) => (
                       <Field orientation="horizontal">
                         <FieldLabel htmlFor="should-protect-secrets">
-                          Mark Infisical secrets in Gitlab as &apos;Protected&apos; secrets
+                          将 GitLab 中的 Infisical 密钥标记为 'Protected' 密钥
                         </FieldLabel>
                         <Toggle
                           id="should-protect-secrets"
@@ -582,7 +581,7 @@ export const GitlabConfigurePage = () => {
                   name="secretPrefix"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="gitlab-secretprefix">Secret Prefix</FieldLabel>
+                      <FieldLabel htmlFor="gitlab-secretprefix">密钥前缀</FieldLabel>
                       <Input
                         {...field}
                         placeholder="INFISICAL_"
@@ -601,7 +600,7 @@ export const GitlabConfigurePage = () => {
                   name="secretSuffix"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="gitlab-secretsuffix">Secret Suffix</FieldLabel>
+                      <FieldLabel htmlFor="gitlab-secretsuffix">密钥后缀</FieldLabel>
                       <Input
                         {...field}
                         placeholder="_INFISICAL"
@@ -627,7 +626,7 @@ export const GitlabConfigurePage = () => {
             isDisabled={targetAppIdValue === "none"}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
@@ -637,27 +636,26 @@ export const GitlabConfigurePage = () => {
       >
         <DialogContent isPending={isLoading}>
           <DialogHeader>
-            <DialogTitle>Heads Up</DialogTitle>
+            <DialogTitle>温馨提示</DialogTitle>
             <DialogDescription asChild>
               <div>
-                <p>You&apos;re about to overwrite any existing secrets in GitLab.</p>
+                <p>您即将覆盖 GitLab 中的任何现有密钥。</p>
                 <p className="mt-4">
-                  To avoid this behavior, you may consider adding a secret prefix/suffix in the
-                  options tab.
+                  为避免此行为，建议在“选项”选项卡中添加密钥前缀或后缀。
                 </p>
               </div>
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost">取消</Button>
             </DialogClose>
             <Button
               onClick={() => onFormSubmit(popUp.confirmIntegration?.data as FormData)}
               variant="project"
               isPending={isLoading}
             >
-              Continue Anyway
+              仍然继续
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -665,7 +663,7 @@ export const GitlabConfigurePage = () => {
     </form>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up GitLab Integration" />
+      <PageTitle title="配置 GitLab 集成" />
       {isIntegrationAuthAppsLoading || isintegrationAuthTeamsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -677,7 +675,7 @@ export const GitlabConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -686,7 +684,7 @@ export const GitlabConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

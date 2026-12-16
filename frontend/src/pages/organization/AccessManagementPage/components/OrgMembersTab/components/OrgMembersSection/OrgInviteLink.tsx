@@ -33,12 +33,12 @@ export const OrgInviteLink = ({ invite }: Props) => {
 
       createNotification({
         type: "info",
-        text: "Copied invitation link to clipboard"
+        text: "已将邀请链接复制到剪贴板"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Couldn't access the clipboard. Select the link in the field and copy it."
+        text: "无法访问剪贴板。请选中字段中的链接并复制。"
       });
     } finally {
       isCopying.current = false;
@@ -48,27 +48,27 @@ export const OrgInviteLink = ({ invite }: Props) => {
   return (
     <Field>
       <FieldLabel htmlFor={`invite-link-${invite.email}`}>
-        Invite for <span className="font-medium text-foreground">{invite.email}</span>
+        邀请对象 <span className="font-medium text-foreground">{invite.email}</span>
       </FieldLabel>
       <ButtonGroup className="w-full">
         <Input
           id={`invite-link-${invite.email}`}
           value={invite.link}
           readOnly
-          aria-label={`Invitation link for ${invite.email}`}
+          aria-label={`${invite.email} 的邀请链接`}
           className="font-mono"
         />
         <Tooltip>
           <TooltipTrigger asChild>
             <IconButton
               variant="outline"
-              aria-label={`Copy invitation link for ${invite.email}`}
+              aria-label={`复制 ${invite.email} 的邀请链接`}
               onClick={copyLinkToClipboard}
             >
               {isInviteLinkCopied ? <Check /> : <Copy />}
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>{isInviteLinkCopied ? "Copied" : "Copy"}</TooltipContent>
+          <TooltipContent>{isInviteLinkCopied ? "已复制" : "复制"}</TooltipContent>
         </Tooltip>
       </ButtonGroup>
     </Field>

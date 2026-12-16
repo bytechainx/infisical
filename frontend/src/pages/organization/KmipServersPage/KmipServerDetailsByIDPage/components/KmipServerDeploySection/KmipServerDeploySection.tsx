@@ -90,15 +90,15 @@ export const KmipServerDeploySection = ({ kmipServerId, kmipServerName, authMeth
       <Card className="min-w-0" aria-labelledby="kmip-server-deployment-title">
         <CardHeader>
           <CardTitle>
-            <h2 id="kmip-server-deployment-title">Deployment</h2>
+            <h2 id="kmip-server-deployment-title">部署</h2>
             <DocumentationLinkBadge href="https://infisical.com/docs/cli/overview" />
           </CardTitle>
-          <CardDescription>Run this KMIP server on a target host.</CardDescription>
+          <CardDescription>在目标主机上运行此 KMIP 服务器。</CardDescription>
           {canEditKmipServer && showDeploymentControls && (
             <CardAction>
-              <TabsList variant="filled" aria-label="Deployment method">
+              <TabsList variant="filled" aria-label="部署方式">
                 <TabsTrigger value="cli">CLI</TabsTrigger>
-                <TabsTrigger value="systemd">System Service</TabsTrigger>
+                <TabsTrigger value="systemd">系统服务</TabsTrigger>
               </TabsList>
             </CardAction>
           )}
@@ -107,9 +107,9 @@ export const KmipServerDeploySection = ({ kmipServerId, kmipServerName, authMeth
           {!canEditKmipServer ? (
             <Alert variant="warning" appearance="borderless">
               <LockKeyholeIcon />
-              <AlertTitle>Access restricted</AlertTitle>
+              <AlertTitle>访问受限</AlertTitle>
               <AlertDescription>
-                You don&apos;t have permission to generate KMIP server deployment commands.
+                您无权生成 KMIP 服务器部署命令。
               </AlertDescription>
             </Alert>
           ) : (
@@ -130,7 +130,7 @@ export const KmipServerDeploySection = ({ kmipServerId, kmipServerName, authMeth
                   onClick={handleGenerate}
                 >
                   <RocketIcon />
-                  Generate Deploy Command
+                  生成部署命令
                 </Button>
               )}
 
@@ -149,7 +149,7 @@ export const KmipServerDeploySection = ({ kmipServerId, kmipServerName, authMeth
                     onClick={handleGenerate}
                   >
                     <RefreshCwIcon />
-                    Regenerate Command
+                    重新生成命令
                   </Button>
                 </>
               )}

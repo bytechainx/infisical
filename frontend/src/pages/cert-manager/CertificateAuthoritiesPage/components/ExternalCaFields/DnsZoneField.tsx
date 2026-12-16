@@ -81,7 +81,7 @@ export const DnsZoneField = ({
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Hosted Zone ID <span className="text-danger">*</span>
+              托管区域 ID <span className="text-danger">*</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -105,7 +105,7 @@ export const DnsZoneField = ({
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Zone <span className="text-danger">*</span>
+              区域 <span className="text-danger">*</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -162,7 +162,7 @@ export const DnsZoneField = ({
       render={({ field: { value, onChange, ref }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Zone <span className="text-danger">*</span>
+            区域 <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
@@ -183,7 +183,7 @@ export const DnsZoneField = ({
               onChange(option.id);
             }}
             options={zones}
-            placeholder="Select a zone..."
+            placeholder="选择区域..."
             getOptionLabel={(option) => option.name.replace(/\.$/, "")}
             getOptionValue={(option) => option.id}
             isError={Boolean(zonesQueryError ?? error)}

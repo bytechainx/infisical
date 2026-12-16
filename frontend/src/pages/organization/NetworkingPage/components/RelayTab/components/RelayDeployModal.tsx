@@ -24,7 +24,7 @@ import { slugSchema } from "@app/lib/schemas";
 
 const formSchema = z.object({
   name: slugSchema({ min: 1, max: 32, field: "Name" }),
-  host: z.string().trim().min(1, "Host is required")
+  host: z.string().trim().min(1, "主机为必填项")
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -83,9 +83,9 @@ export const RelayDeployModal = ({ isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Create Relay</DialogTitle>
+          <DialogTitle>创建中继</DialogTitle>
           <DialogDescription>
-            Generate an enrollment token for a relay on its detail page.
+            在中继的详情页为其生成注册令牌。
           </DialogDescription>
         </DialogHeader>
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
@@ -94,7 +94,7 @@ export const RelayDeployModal = ({ isOpen, onOpenChange }: Props) => {
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="relay-name">Name</FieldLabel>
+                <FieldLabel htmlFor="relay-name">名称</FieldLabel>
                 <Input
                   id="relay-name"
                   {...field}
@@ -113,11 +113,11 @@ export const RelayDeployModal = ({ isOpen, onOpenChange }: Props) => {
             name="host"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="relay-host">Host</FieldLabel>
+                <FieldLabel htmlFor="relay-host">主机</FieldLabel>
                 <Input
                   id="relay-host"
                   {...field}
-                  placeholder="10.0.0.5 or relay.example.com"
+                  placeholder="10.0.0.5 或 relay.example.com"
                   isError={Boolean(error)}
                 />
                 <FieldError>{error?.message}</FieldError>
@@ -127,7 +127,7 @@ export const RelayDeployModal = ({ isOpen, onOpenChange }: Props) => {
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -136,7 +136,7 @@ export const RelayDeployModal = ({ isOpen, onOpenChange }: Props) => {
               isPending={isCreating || isSubmitting}
               isDisabled={isCreating || isSubmitting || !areRequiredFieldsProvided}
             >
-              Create Relay
+              创建中继
             </Button>
           </DialogFooter>
         </form>

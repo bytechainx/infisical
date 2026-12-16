@@ -7,11 +7,11 @@ export const OktaClientSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.OktaClientSecret),
     parameters: z.object({
-      clientId: z.string().trim().min(1, "App ID required")
+      clientId: z.string().trim().min(1, "应用 ID 为必填项")
     }),
     secretsMapping: z.object({
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

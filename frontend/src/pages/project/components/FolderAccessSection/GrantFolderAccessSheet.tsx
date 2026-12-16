@@ -145,7 +145,7 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
       } else {
         await updateIdentityAccess.mutateAsync({ ...payload, identityId: actor.id });
       }
-      createNotification({ type: "success", text: "Folder access updated" });
+      createNotification({ type: "success", text: "文件夹访问权限已更新" });
       analytics.captureForOrganization(AnalyticsEvent.FolderAccessChanged, currentOrg.id, {
         source: folderAccessChangeSourceOf(actor),
         action: "updated",
@@ -162,7 +162,7 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
     } else {
       await createIdentityAccess.mutateAsync({ ...payload, identityId: actor.id });
     }
-    createNotification({ type: "success", text: "Folder access granted" });
+    createNotification({ type: "success", text: "已授予文件夹访问权限" });
     analytics.captureForOrganization(AnalyticsEvent.FolderAccessChanged, currentOrg.id, {
       source: folderAccessChangeSourceOf(actor),
       action: "added",
@@ -176,7 +176,7 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
     <>
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
-          Manage Folder Access
+          管理文件夹访问权限
           <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/folder-rbac" />
         </SheetTitle>
         <ActorSummary actor={actor} />
@@ -184,7 +184,7 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
 
       <div className="thin-scrollbar flex-1 space-y-5 overflow-y-auto p-4">
         <div className="space-y-2">
-          <Label>Folder Path</Label>
+          <Label>文件夹路径</Label>
           <div className="grid grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] gap-2">
             <Select
               value={environmentSlug}
@@ -195,8 +195,8 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
                 setSecretPath("/");
               }}
             >
-              <SelectTrigger className="w-full" aria-label="Environment">
-                <SelectValue placeholder="Select environment" />
+              <SelectTrigger className="w-full" aria-label="环境">
+                <SelectValue placeholder="选择环境" />
               </SelectTrigger>
               <SelectContent position="popper">
                 {environments.map((env) => (
@@ -207,7 +207,7 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
               </SelectContent>
             </Select>
             <SecretPathInput
-              aria-label="Folder path"
+              aria-label="文件夹路径"
               projectId={projectId}
               environment={environmentSlug}
               value={secretPath}
@@ -246,7 +246,7 @@ const GrantFolderAccessForm = ({ actor, existingAccess, onClose }: FormProps) =>
           }
           onClick={() => handleSubmit().catch(() => undefined)}
         >
-          {existingGrant ? "Save Changes" : "Save Access"}
+          {existingGrant ? "保存更改" : "保存访问权限"}
         </Button>
       </SheetFooter>
     </>

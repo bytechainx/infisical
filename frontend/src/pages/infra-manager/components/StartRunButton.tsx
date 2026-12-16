@@ -31,7 +31,7 @@ export const StartRunButton = ({ variant = "project" }: { variant?: "project" | 
               onClick={() => setIsOpen(true)}
             >
               <PlayIcon />
-              Start Run
+              开始运行
             </Button>
           </span>
         </TooltipTrigger>

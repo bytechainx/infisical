@@ -28,7 +28,7 @@ export const InfraConnectionPicker = ({ app, value, onChange, isError }: Props) 
 
   const renderOption = (option: ConnectionOption) => (
     <span className="flex min-w-0 items-center gap-2">
-      <ProviderIcon alt={`${appName} connection`} icon={image} className="w-4 shrink-0" />
+      <ProviderIcon alt={`${appName} 连接`} icon={image} className="w-4 shrink-0" />
       <span className="truncate">{option.name}</span>
     </span>
   );
@@ -41,7 +41,7 @@ export const InfraConnectionPicker = ({ app, value, onChange, isError }: Props) 
       options={options}
       isLoading={isPending}
       isError={isError}
-      placeholder={`Select a ${appName} connection...`}
+      placeholder={`选择 ${appName} 连接...`}
       getOptionLabel={(option) => option.name}
       getOptionValue={(option) => option.id}
       renderOption={renderOption}

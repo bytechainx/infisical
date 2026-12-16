@@ -54,7 +54,7 @@ const variableValue = (variable: TInfraVariable) =>
 const variableBadges = (variable: TInfraVariable) => (
   <>
     {variable.hcl && <Badge tone="outline">HCL</Badge>}
-    {variable.sensitive && <Badge tone="warn">Sensitive</Badge>}
+    {variable.sensitive && <Badge tone="warn">敏感</Badge>}
   </>
 );
 
@@ -77,7 +77,7 @@ export const InfraVariablesPage = () => {
   const variableColumns: DataTableColumn<TInfraVariable>[] = [
     {
       id: "key",
-      header: "Key",
+      header: "密钥",
       primary: true,
       mono: true,
       width: 320,
@@ -87,17 +87,17 @@ export const InfraVariablesPage = () => {
     },
     {
       id: "category",
-      header: "Category",
+      header: "分类",
       width: 144,
       render: (variable) => (
         <Badge tone="soft">
-          {variable.category === InfraVariableCategory.Terraform ? "Terraform" : "Environment"}
+          {variable.category === InfraVariableCategory.Terraform ? "Terraform" : "环境"}
         </Badge>
       )
     },
     {
       id: "value",
-      header: "Value",
+      header: "值",
       grow: true,
       minWidth: 280,
       render: (variable) => (
@@ -108,7 +108,7 @@ export const InfraVariablesPage = () => {
     },
     {
       id: "updated",
-      header: "Updated",
+      header: "已更新",
       width: 120,
       text: (variable) => formatInfraRelativeTime(variable.updatedAt)
     }
@@ -117,7 +117,7 @@ export const InfraVariablesPage = () => {
     menuLabel: "Variable options",
     inline: [
       {
-        label: "Edit variable",
+        label: "编辑变量",
         icon: "pencil",
         disabledReason: lockedReason,
         onSelect: (variable) => setVariableSheet({ variable })
@@ -130,27 +130,27 @@ export const InfraVariablesPage = () => {
         onSelect={() => setDeleting(variable)}
       >
         <Icon name="trash" />
-        Delete variable
+        删除变量
       </DropdownMenuItem>
     )
   };
 
   return (
     <TooltipProvider>
-      <PageTitle title="Variables" />
+      <PageTitle title="变量" />
       <Stack gap={24}>
         <PageHeader
-          title="Variables"
-          description="Inputs and secrets every run in this project receives."
+          title="变量"
+          description="此项目中每次运行接收的输入和密钥。"
           actions={
             <Button variant="accent" icon="plus" onClick={() => setVariableSheet({})}>
-              Add variable
+              添加变量
             </Button>
           }
         />
         <InfraLoadError message={loadError} />
         <DataTable
-          label="Variables"
+          label="变量"
           rows={variables}
           columns={variableColumns}
           getRowId={(variable) => variable.id}
@@ -160,11 +160,11 @@ export const InfraVariablesPage = () => {
           empty={
             <EmptyState
               icon="braces"
-              title="No variables yet"
-              description="Add the Terraform and environment variables your runs need."
+              title="暂无变量"
+              description="添加运行所需的 Terraform 变量和环境变量。"
               actions={
                 <Button variant="accent" icon="plus" onClick={() => setVariableSheet({})}>
-                  Add variable
+                  添加变量
                 </Button>
               }
             />
@@ -188,13 +188,13 @@ export const InfraVariablesPage = () => {
       >
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${deleting?.key ?? ""}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${deleting?.key ?? ""}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Runs started after this no longer receive the variable.
+              此后启动的运行将不再接收此变量。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -207,7 +207,7 @@ export const InfraVariablesPage = () => {
                 setDeleting(undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -45,12 +45,12 @@ const AgentVaultAccessControlTabs = () => {
 
   return (
     <Tabs value={selectedTab} onValueChange={updateTab}>
-      <TabsList variant="av" aria-label="Agent Vault access control sections">
-        <TabsTrigger value={AgentVaultAccessControlTab.Users}>Users</TabsTrigger>
+      <TabsList variant="av" aria-label="Agent Vault 访问控制部分">
+        <TabsTrigger value={AgentVaultAccessControlTab.Users}>用户</TabsTrigger>
         <TabsTrigger value={AgentVaultAccessControlTab.MachineIdentities}>
-          Machine Identities
+          机器身份
         </TabsTrigger>
-        <TabsTrigger value={AgentVaultAccessControlTab.Groups}>Groups</TabsTrigger>
+        <TabsTrigger value={AgentVaultAccessControlTab.Groups}>组</TabsTrigger>
       </TabsList>
       <TabsContent value={AgentVaultAccessControlTab.Users}>
         <MembersTab />
@@ -79,12 +79,12 @@ const AgentVaultAccessControlTabsWithPermission = withProjectPermission(
 export const AgentVaultAccessControlPage = () => {
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Access Control" />
+      <PageTitle title="访问控制" />
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={ShieldIcon}
-        title="Access Control"
-        description="Manage access for users, machine identities, and groups."
+        title="访问控制"
+        description="管理用户、机器身份和用户组的访问权限。"
       />
       <AgentVaultAccessControlTabsWithPermission />
     </div>

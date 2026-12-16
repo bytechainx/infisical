@@ -288,7 +288,7 @@ export const CredentialSourceFields = ({
         </span>
       );
     }
-    return <span className="text-muted">Select a secret</span>;
+    return <span className="text-muted">选择密钥</span>;
   };
 
   return (
@@ -320,7 +320,7 @@ export const CredentialSourceFields = ({
             <input
               ref={searchRef}
               className="w-full bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
-              placeholder="Search secrets..."
+              placeholder="搜索密钥..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.stopPropagation()}
@@ -333,7 +333,7 @@ export const CredentialSourceFields = ({
                 {isProtectedBranch ? (
                   <GreyedRow
                     icon={<PlusIcon className="size-4 shrink-0 text-muted" />}
-                    label="Create new secret"
+                    label="创建新密钥"
                     reason="This path requires approval, so a new secret would go to review before you could use it here."
                   />
                 ) : (
@@ -344,7 +344,7 @@ export const CredentialSourceFields = ({
                     }}
                   >
                     <PlusIcon className="size-4 shrink-0 text-muted" />
-                    <span className="truncate">Create new secret</span>
+                    <span className="truncate">创建新密钥</span>
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
@@ -354,23 +354,23 @@ export const CredentialSourceFields = ({
             {hasSelection && !query && (
               <>
                 <DropdownMenuItem className="text-muted" onSelect={() => commit({})}>
-                  Clear selection
+                  清除选择
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
             )}
 
-            {isLoading && <DropdownMenuItem isDisabled>Loading…</DropdownMenuItem>}
+            {isLoading && <DropdownMenuItem isDisabled>正在加载…</DropdownMenuItem>}
 
             {!isLoading && !hasResults && (
               <DropdownMenuItem isDisabled>
                 {secretOptions.length || dynamicOptions.length
-                  ? "No matches"
-                  : "No secrets available"}
+                  ? "无匹配项"
+                  : "暂无可用密钥"}
               </DropdownMenuItem>
             )}
 
-            {filteredSecrets.length > 0 && <DropdownMenuLabel>Secrets</DropdownMenuLabel>}
+            {filteredSecrets.length > 0 && <DropdownMenuLabel>密钥</DropdownMenuLabel>}
             {filteredSecrets.map((s) =>
               s.isSelectable ? (
                 <DropdownMenuItem key={s.name} onSelect={() => commit({ secretKey: s.name })}>
@@ -387,7 +387,7 @@ export const CredentialSourceFields = ({
               )
             )}
 
-            {filteredDynamic.length > 0 && <DropdownMenuLabel>Dynamic Secrets</DropdownMenuLabel>}
+            {filteredDynamic.length > 0 && <DropdownMenuLabel>动态密钥</DropdownMenuLabel>}
             {filteredDynamic.map((ds) => {
               if (!ds.isSelectable) {
                 return (

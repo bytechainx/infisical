@@ -73,7 +73,7 @@ export const SaveActions = ({
         }
         onClick={onDiscard}
       >
-        Discard
+        放弃
       </Button>
       <Button
         variant="accent"
@@ -83,7 +83,7 @@ export const SaveActions = ({
         disabledReason={dirty ? disabledReason : "No changes to save"}
         onClick={onSave}
       >
-        Save
+        保存
       </Button>
     </Inline>
   </Stack>

@@ -190,8 +190,8 @@ export const DataExplorer = ({
         const activeSchema = resolved.name ?? defaultSchema;
         if (!resolved.matched && result.length > 0)
           toast({
-            title: `Schema "${selectedSchema}" was not found`,
-            description: `Browsing "${activeSchema}" instead.`
+            title: `未找到 Schema“${selectedSchema}”`,
+            description: `改为浏览“${activeSchema}”。`
           });
         if (activeSchema !== selectedSchema && result.length > 0 && !keepSelected)
           setSelectedSchema(activeSchema);
@@ -231,18 +231,18 @@ export const DataExplorer = ({
   };
 
   if (isConnecting && !isConnected)
-    return <AccessPending title="Connecting" label="Connecting to database" />;
+    return <AccessPending title="正在连接" label="正在连接数据库" />;
 
   if (session.mfa)
     return session.mfa.verifying ? (
       <AccessPending
-        title="MFA verification"
-        label="Waiting for verification in the pop-up window"
+        title="MFA 验证"
+        label="正在等待弹窗中的验证"
       />
     ) : (
       <AccessCard
-        title="MFA verification required"
-        footer={<Button onClick={session.verifyMfa}>Verify MFA</Button>}
+        title="需要 MFA 验证"
+        footer={<Button onClick={session.verifyMfa}>验证 MFA</Button>}
       />
     );
 
@@ -252,14 +252,14 @@ export const DataExplorer = ({
   if (ended && !isConnected)
     return (
       <AccessCard
-        title="Disconnected"
+        title="已断开连接"
         footer={
           <Button variant="outline" icon="sync" onClick={handleReconnect}>
-            Reconnect
+            重新连接
           </Button>
         }
       >
-        {ended.reason ?? "The database connection was closed."}
+        {ended.reason ?? "数据库连接已关闭。"}
       </AccessCard>
     );
 
@@ -297,7 +297,7 @@ export const DataExplorer = ({
         <Sheet open={isTableDrawerOpen} onOpenChange={setIsTableDrawerOpen}>
           <SheetContent side="left" size="sm">
             <SheetHeader>
-              <SheetTitle>Tables</SheetTitle>
+              <SheetTitle>数据表</SheetTitle>
             </SheetHeader>
             <div className={styles.drawer}>
               <ExplorerSidebar
@@ -321,13 +321,13 @@ export const DataExplorer = ({
                 aria-expanded={isTableDrawerOpen}
                 onClick={() => setIsTableDrawerOpen(true)}
               >
-                Tables
+                数据表
               </Button>
             </span>
             <div style={{ flex: "0 1 auto", minWidth: 0, overflowX: "auto" }}>
               {tabs.tabs.length > 0 && (
                 <Tabs value={tabs.activeTabId ?? undefined} onChange={tabs.setActiveTab}>
-                  <TabsList aria-label="Open tabs">
+                  <TabsList aria-label="打开标签页">
                     {tabs.tabs.map((tab) => (
                       <TabsTrigger
                         key={tab.id}
@@ -344,7 +344,7 @@ export const DataExplorer = ({
                 </Tabs>
               )}
               <span id={closeHintId} className="sr-only">
-                Press Delete or Backspace to close the tab
+                按 Delete 或 Backspace 键关闭选项卡
               </span>
             </div>
             <Button
@@ -357,7 +357,7 @@ export const DataExplorer = ({
                 openQueryTab().catch(() => {});
               }}
             >
-              New query
+              新建查询
             </Button>
           </div>
           {tabs.tabs.map((tab) => {
@@ -366,10 +366,10 @@ export const DataExplorer = ({
               content = (
                 <EmptyState
                   icon="alert"
-                  title="This connection was closed and can't be reused"
+                  title="此连接已关闭，无法重复使用"
                   actions={
                     <Button variant="outline" onClick={() => tabs.closeTab(tab.id)}>
-                      Close tab
+                      关闭标签页
                     </Button>
                   }
                 />
@@ -419,7 +419,7 @@ export const DataExplorer = ({
           {tabs.tabs.length === 0 && (
             <EmptyState
               icon={TerminalSquareIcon}
-              title="No tabs open"
+              title="未打开任何标签页"
               actions={
                 <Button
                   variant="outline"
@@ -429,7 +429,7 @@ export const DataExplorer = ({
                     openQueryTab().catch(() => {});
                   }}
                 >
-                  New query
+                  新建查询
                 </Button>
               }
             />
@@ -437,16 +437,16 @@ export const DataExplorer = ({
         </div>
       </div>
       <div className={styles.statusBar}>
-        <span>{`${tables.length} ${tables.length === 1 ? "table" : "tables"} in ${selectedSchema}`}</span>
-        <span>{`Account ${account.name}`}</span>
+        <span>{`${selectedSchema} 中的 ${tables.length} ${tables.length === 1 ? "table" : "tables"}`}</span>
+        <span>{`账户 ${account.name}`}</span>
       </div>
       <DiscardChangesAlertDialog
         {...closeGuard.discardDialogProps}
-        title="Close this tab?"
+        title="确定要关闭此标签页吗？"
         description={
           tabs.tabs.find(({ id }) => id === closingTabId)?.kind === "query"
-            ? "The query in this tab will be lost."
-            : "Your staged edits to this table will be lost."
+            ? "此标签页中的查询将会丢失。"
+            : "您对此表格的暂存编辑将丢失。"
         }
       />
     </div>

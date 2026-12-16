@@ -27,9 +27,9 @@ export const ProductSettingsPage = () => {
   const projectType = urlSlugToProjectType(type) as ProjectType;
   return (
     <TooltipProvider>
-      <PageTitle title="Product Settings" />
+      <PageTitle title="产品设置" />
       <Stack gap={24}>
-        <PageHeader title="Product settings" />
+        <PageHeader title="产品设置" />
         {permission.can(OrgPermissionActions.Read, OrgPermissionSubjects.ProjectTemplates) ? (
           <ProjectTemplatesSection
             projectType={projectType}

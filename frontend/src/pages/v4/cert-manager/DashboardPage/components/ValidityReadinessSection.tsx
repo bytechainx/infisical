@@ -29,19 +29,19 @@ const phases = [
   {
     date: new Date("2026-03-15"),
     maxDays: 200,
-    description: "Max validity reduced to 200 days",
+    description: "最长有效期已缩短至 200 天",
     within: ["100-199d", "48-99d", "<=47d"]
   },
   {
     date: new Date("2027-03-15"),
     maxDays: 100,
-    description: "Max validity reduced to 100 days",
+    description: "最长有效期已缩短至 100 天",
     within: ["48-99d", "<=47d"]
   },
   {
     date: new Date("2029-03-15"),
     maxDays: 47,
-    description: "Max validity reduced to 47 days",
+    description: "最长有效期已缩短至 47 天",
     within: ["<=47d"]
   }
 ];
@@ -52,33 +52,33 @@ const shortMonth = (date: Date) =>
 const validityBuckets = [
   {
     bucket: ">=200d",
-    label: "200 days or more",
+    label: "200 天或更久",
     color: "var(--cipher-bad)"
   },
   {
     bucket: "100-199d",
-    label: "100 to 199 days",
+    label: "100 至 199 天",
     color: "var(--cipher-warn)"
   },
   {
     bucket: "48-99d",
-    label: "48 to 99 days",
+    label: "48 至 99 天",
     color: "var(--cipher-info)"
   },
-  { bucket: "<=47d", label: "47 days or less", color: "var(--cipher-ok)" }
+  { bucket: "<=47d", label: "47 天或更短", color: "var(--cipher-ok)" }
 ];
 
 const renewalConfig = {
-  renewals: { label: "Renewals per year", color: "var(--chart-2)" }
+  renewals: { label: "每年续订次数", color: "var(--chart-2)" }
 } satisfies ChartConfig;
 
 const complianceConfig = {
-  within: { label: "Within the limit", color: "var(--cipher-ok)" },
-  over: { label: "Over the limit", color: "var(--cipher-bad)" }
+  within: { label: "在限额内", color: "var(--cipher-ok)" },
+  over: { label: "超出限制", color: "var(--cipher-bad)" }
 } satisfies ChartConfig;
 
 const renewedConfig = {
-  renewed: { label: "Renewed", color: "var(--cipher-ok)" }
+  renewed: { label: "已续订", color: "var(--cipher-ok)" }
 } satisfies ChartConfig;
 
 const monthLabel = (period: string) => {
@@ -105,21 +105,21 @@ const MandateDeadlines = ({
   const readiness = [...(current ? [current] : []), ...upcoming].map((phase) => {
     const within = phase.within.reduce((sum, bucket) => sum + (buckets.get(bucket) ?? 0), 0);
     return {
-      label: phase === current ? "Today" : shortMonth(phase.date),
+      label: phase === current ? "今天" : shortMonth(phase.date),
       within,
       over: activeCerts - within
     };
   });
   return (
-    <Card variant="framed" title="CA/B Forum mandate deadlines">
+    <Card variant="framed" title="CA/B Forum 强制合规截止日期">
       <Stack gap={24}>
         <Stack gap={16}>
           {upcoming.map((phase) => (
             <Inline key={phase.maxDays} gap={12} justify="between" wrap={false}>
               <Stack gap={4}>
                 <Inline gap={8} align="end">
-                  <Heading level={3} size="subsection">{`${phase.daysUntil} days`}</Heading>
-                  {phase.daysUntil <= 90 && <Badge tone="warn">Soon</Badge>}
+                  <Heading level={3} size="subsection">{`${phase.daysUntil} 天`}</Heading>
+                  {phase.daysUntil <= 90 && <Badge tone="warn">即将推出</Badge>}
                 </Inline>
                 <Meta>{phase.description}</Meta>
               </Stack>
@@ -136,7 +136,7 @@ const MandateDeadlines = ({
         <Stack gap={8}>
           <Meta
             mono={false}
-          >{`Of ${activeCerts.toLocaleString()} TLS certificates, how many fit each limit`}</Meta>
+          >{`在 ${activeCerts.toLocaleString()} 个 TLS 证书中，符合各限制条件的数量`}</Meta>
           <ChartContainer
             config={complianceConfig}
             className="aspect-auto h-28 w-full"
@@ -200,7 +200,7 @@ const RenewalHistory = ({
   return (
     <Stack gap={8}>
       <Meta mono={false}>
-        {`Renewed per month, all certificates. The dashed line is the 47-day pace for ${allActiveCerts.toLocaleString()} active certificates, ${neededPerMonth.toLocaleString()} a month.`}
+        {`每月续期数（所有证书）。虚线表示 ${allActiveCerts.toLocaleString()} 张有效证书的 47 天周期速率，即每月 ${neededPerMonth.toLocaleString()} 张。`}
       </Meta>
       <ChartContainer
         config={renewedConfig}
@@ -261,13 +261,13 @@ const ProjectedRenewals = ({
   allActiveCerts: number;
 }) => {
   const data = [
-    { label: "Current", renewals: activeCerts },
+    { label: "当前", renewals: activeCerts },
     { label: "200-day", renewals: Math.ceil((365 / 200) * activeCerts) },
     { label: "100-day", renewals: Math.ceil((365 / 100) * activeCerts) },
     { label: "47-day", renewals: Math.ceil((365 / 47) * activeCerts) }
   ];
   return (
-    <Card variant="framed" title="Projected annual renewals">
+    <Card variant="framed" title="预计年度续费">
       <Stack gap={24}>
         <Stack gap={8}>
           <ChartContainer
@@ -313,7 +313,7 @@ const ProjectedRenewals = ({
             </BarChart>
           </ChartContainer>
           <SmallText>
-            {`Based on ${activeCerts.toLocaleString()} active certificate${activeCerts === 1 ? "" : "s"}`}
+            {`基于 ${activeCerts.toLocaleString()} 个有效证书${activeCerts === 1 ? "" : "s"}`}
           </SmallText>
         </Stack>
         <RenewalHistory projectId={projectId} allActiveCerts={allActiveCerts} />
@@ -337,7 +337,7 @@ export const ValidityReadinessSection = ({
   return (
     <Stack gap={16}>
       <Heading level={3} size="subsection">
-        47-day validity readiness
+        47 天有效期就绪状态
       </Heading>
       <Grid gap={16} columns={3}>
         <MandateDeadlines buckets={buckets} activeCerts={tlsActiveCerts} />
@@ -347,8 +347,8 @@ export const ValidityReadinessSection = ({
           allActiveCerts={stats.totals.active}
         />
         <DonutCard
-          title="TLS certificates by validity period"
-          label="Validity period"
+          title="按有效期划分的 TLS 证书"
+          label="有效期"
           slices={validityBuckets.map((entry) => ({
             label: entry.label,
             color: entry.color,

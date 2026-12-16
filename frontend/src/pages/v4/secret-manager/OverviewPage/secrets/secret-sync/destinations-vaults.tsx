@@ -31,15 +31,15 @@ function HCVaultDestination() {
       />
       <ComboField
         name="destinationConfig.mount"
-        label="Secrets engine mount"
-        tooltip="Supports KV engines version 1 and 2. On HCP Vault, set the namespace on the connection."
+        label="密钥引擎挂载点"
+        tooltip="支持 KV 引擎版本 1 和 2。在 HCP Vault 上，请在连接中设置命名空间。"
         options={mounts.map((mount) => ({ value: mount, label: mount }))}
-        placeholder="Select a secrets engine mount..."
+        placeholder="选择密钥引擎挂载点..."
       />
       <TextField
         name="destinationConfig.path"
-        label="Path"
-        tooltip="Created if it doesn't exist."
+        label="路径"
+        tooltip="若不存在则创建。"
         placeholder="dev/example"
       />
     </Stack>
@@ -60,16 +60,16 @@ function OnePassDestination() {
       <ComboField
         name="destinationConfig.vaultId"
         label="Vault"
-        tooltip="The vault must exist at the connection's 1Password instance URL."
+        tooltip="保管库必须存在于该连接的 1Password 实例 URL 中。"
         options={vaults.map((vault) => ({ value: vault.id, label: vault.name, meta: vault.id }))}
-        placeholder="Select a vault..."
+        placeholder="选择保管库..."
       />
       <TextField
         name="destinationConfig.valueLabel"
-        label="Value label"
+        label="值标签"
         optional
-        tooltip="The label of the item field that holds the secret value. Defaults to value."
-        placeholder="value"
+        tooltip="用于存储密钥值的条目字段标签。默认为 value。"
+        placeholder="值"
       />
     </Stack>
   );
@@ -88,14 +88,14 @@ function KeeperDestination() {
       />
       <ComboField
         name="destinationConfig.folderUid"
-        label="Shared folder"
-        tooltip="Secrets sync as login records: the record title is the secret key and the password field is the value."
+        label="共享文件夹"
+        tooltip="密钥将作为登录记录同步：记录标题为密钥，密码字段为密钥值。"
         options={folders.map((folder) => ({
           value: folder.uid,
           label: folder.name,
           meta: folder.uid
         }))}
-        placeholder="Select a shared folder..."
+        placeholder="选择共享文件夹..."
         onSelect={(uid) =>
           setValue(
             "destinationConfig.folderName",
@@ -147,14 +147,14 @@ function ExternalInfisicalDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
-        tooltip="The connection's machine identity must have access to the project."
+        label="项目"
+        tooltip="该连接的机器身份必须拥有该项目的访问权限。"
         options={projects.map((project) => ({
           value: project.id,
           label: project.name,
           meta: project.slug
         }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={() => {
           setValue("destinationConfig.environment", "");
           resetPath();
@@ -162,13 +162,13 @@ function ExternalInfisicalDestination() {
       />
       <ComboField
         name="destinationConfig.environment"
-        label="Environment"
+        label="环境"
         options={environments.map((entry) => ({
           value: entry.slug,
           label: entry.name,
           meta: entry.slug
         }))}
-        placeholder="Select an environment..."
+        placeholder="选择环境..."
         disabled={!projectId}
         onSelect={resetPath}
       />
@@ -176,7 +176,7 @@ function ExternalInfisicalDestination() {
         control={control}
         name="destinationConfig.secretPath"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Secret path" error={error?.message}>
+          <SyncField label="密钥路径" error={error?.message}>
             <SecretPathInput
               ref={field.ref}
               value={field.value ?? "/"}
@@ -202,8 +202,8 @@ function OvhDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.path", "")} />
       <TextField
         name="destinationConfig.path"
-        label="Path"
-        tooltip="Secrets are stored as key/value pairs at this path in OVHcloud KMS. Created if it doesn't exist."
+        label="路径"
+        tooltip="密钥将以键值对形式存储在 OVHcloud KMS 的此路径下。如果路径不存在，将自动创建。"
         placeholder="app/production"
       />
     </Stack>
@@ -233,22 +233,22 @@ function ChefDestination() {
       />
       <ComboField
         name="destinationConfig.dataBagName"
-        label="Data bag"
+        label="Data Bag"
         options={dataBags.map((bag) => ({ value: bag.name, label: bag.name }))}
-        placeholder="Select a data bag..."
+        placeholder="选择数据包..."
         onSelect={() => setValue("destinationConfig.dataBagItemName", "")}
       />
       <ComboField
         name="destinationConfig.dataBagItemName"
-        label="Data bag item"
+        label="Data Bag Item"
         options={dataBagItems.map((item) => ({ value: item.name, label: item.name }))}
-        placeholder="Select a data bag item..."
+        placeholder="选择数据包项..."
         disabled={!dataBagName}
       />
       <SwitchField
         name="destinationConfig.shouldEncryptSecrets"
-        label="Encrypt secrets"
-        description="Writes an encrypted data bag item. Add your data bag secret to the connection first, and copy it to every node that reads the item."
+        label="加密密钥"
+        description="写入加密的数据包条目。请先将数据包密钥添加到连接中，并将同一密钥复制到读取该条目的每个节点。"
       />
     </Stack>
   );

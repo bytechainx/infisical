@@ -58,26 +58,26 @@ const FOLDER_ACCESS_DOCS_URL =
 const FULL_ACCESS_TEMPORARY = "Full access cannot be temporary";
 
 const TIERS = [
-  { value: SecretFolderRole.List, label: "List", description: "Secret and import names only." },
+  { value: SecretFolderRole.List, label: "列表", description: "仅包含密钥和导入名称。" },
   {
     value: SecretFolderRole.Read,
-    label: "Read",
-    description: "Also reads values and generates dynamic credentials."
+    label: "读取",
+    description: "同时读取值并生成动态凭据。"
   },
   {
     value: SecretFolderRole.Edit,
-    label: "Edit",
-    description: "Also adds, edits and deletes secrets."
+    label: "编辑",
+    description: "同时添加、编辑和删除密钥。"
   },
   {
     value: SecretFolderRole.Manage,
-    label: "Manage",
-    description: "Also manages rotations, dynamic secrets and honey tokens."
+    label: "管理",
+    description: "同时管理轮换、动态密钥和蜜罐令牌。"
   },
   {
     value: SecretFolderRole.FullAccess,
-    label: "Full access",
-    description: "Also deletes the folder and grants access to it."
+    label: "完全访问",
+    description: "同时删除该文件夹并授予对它的访问权限。"
   }
 ];
 
@@ -226,7 +226,7 @@ const GrantFolderAccessDialog = ({
           }
           guard.requestDiscard();
         }}
-        title={`Grant folder access to ${actor.name}`}
+        title={`向 ${actor.name} 授予文件夹访问权限`}
         completeLabel="Grant access"
         onComplete={async () => {
           await mutations
@@ -237,14 +237,14 @@ const GrantFolderAccessDialog = ({
         }}
         steps={[
           {
-            title: "Folder access",
+            title: "文件夹访问权限",
             disabledReason: targetError ?? temporaryError,
             content: (
               <Stack gap={16}>
-                <Field label="Folder" error={targetError}>
+                <Field label="文件夹" error={targetError}>
                   <Inline gap={8} wrap={false}>
                     <Combobox
-                      label="Environment"
+                      label="环境"
                       width="sm"
                       value={env}
                       onChange={(value) => {
@@ -254,7 +254,7 @@ const GrantFolderAccessDialog = ({
                       options={environments.map((item) => ({ value: item.slug, label: item.name }))}
                     />
                     <SecretPathInput
-                      aria-label="Folder path"
+                      aria-label="文件夹路径"
                       value={path}
                       invalid={Boolean(targetError)}
                       onChange={setPath}
@@ -265,7 +265,7 @@ const GrantFolderAccessDialog = ({
                     />
                   </Inline>
                 </Field>
-                <Field label="Access">
+                <Field label="访问">
                   <RadioGroup
                     value={tier}
                     onValueChange={(value) => setTier(value as SecretFolderRole)}
@@ -280,8 +280,8 @@ const GrantFolderAccessDialog = ({
                     ))}
                   </RadioGroup>
                 </Field>
-                <Field label="Duration" error={temporaryError}>
-                  <DurationPicker grant={draft} label="Duration" onChange={setDraft} />
+                <Field label="时长" error={temporaryError}>
+                  <DurationPicker grant={draft} label="时长" onChange={setDraft} />
                 </Field>
               </Stack>
             )
@@ -290,7 +290,7 @@ const GrantFolderAccessDialog = ({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="The folder access you started granting will be lost."
+        description="您正在授予的文件夹访问权限将会丢失。"
       />
     </>
   );
@@ -326,7 +326,7 @@ const TierCell = ({
   if (!editable) return tierLabel(row.permission);
   return (
     <Select
-      aria-label={`Access to ${row.secretPath}`}
+      aria-label={`对 ${row.secretPath} 的访问权限`}
       size="sm"
       value={row.permission}
       onChange={(value) => onChange(row, { permission: value as SecretFolderRole })}
@@ -353,7 +353,7 @@ const DurationCell = ({
   return (
     <DurationPicker
       grant={draftOf(row)}
-      label={`Duration of access to ${row.secretPath}`}
+      label={`对 ${row.secretPath} 的访问持续时间`}
       disabledReason={
         row.permission === SecretFolderRole.FullAccess ? FULL_ACCESS_TEMPORARY : undefined
       }
@@ -380,13 +380,13 @@ const RemoveFolderAccessDialog = ({
     <AlertDialog open={Boolean(row)} onOpenChange={onOpenChange}>
       <AlertDialogContent tone="danger" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Remove access to ${row?.secretPath ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要移除对 ${row?.secretPath ?? ""} 的访问权限吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {`${actorName} falls back to their project roles in ${environmentName}.`}
+            {`${actorName} 将回退至其在 ${environmentName} 中的项目角色。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -400,7 +400,7 @@ const RemoveFolderAccessDialog = ({
               }
             }}
           >
-            Remove access
+            移除访问权限
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -466,7 +466,7 @@ export const FolderAccessSection = ({
   const columns: DataTableColumn<TFolderAccess>[] = [
     {
       id: "folder",
-      header: "Folder",
+      header: "文件夹",
       grow: true,
       mono: true,
       primary: true,
@@ -482,13 +482,13 @@ export const FolderAccessSection = ({
     },
     {
       id: "environment",
-      header: "Environment",
+      header: "环境",
       width: 120,
       render: (row) => environmentName(row.environment)
     },
     {
       id: "access",
-      header: "Access",
+      header: "访问",
       width: 148,
       render: (row) => (
         <TierCell row={row} editable={!readOnly && canManage(row)} onChange={change} />
@@ -496,7 +496,7 @@ export const FolderAccessSection = ({
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       width: 168,
       render: (row) => (
         <DurationCell row={row} editable={!readOnly && canManage(row)} onChange={change} />
@@ -511,7 +511,7 @@ export const FolderAccessSection = ({
         onSelect={() => setRemoving(row)}
       >
         <Icon name="trash" />
-        Remove folder access
+        移除文件夹访问权限
       </DropdownMenuItem>
     )
   };
@@ -521,7 +521,7 @@ export const FolderAccessSection = ({
     : "Folder access controls aren't on your plan";
   const grantButton = (variant: "outline" | "accent") => (
     <Button variant={variant} icon="plus" onClick={openGrant}>
-      Grant access
+      授予访问权限
     </Button>
   );
 
@@ -529,17 +529,17 @@ export const FolderAccessSection = ({
     <>
       <Card
         variant="framed"
-        title="Folder access"
+        title="文件夹访问权限"
         badges={<DocumentationLink href={FOLDER_ACCESS_DOCS_URL} subject="folder access" />}
         action={readOnly ? undefined : grantButton("accent")}
       >
         {hasPlan && query.error ? (
-          <Alert tone="bad" title="Could not load folder access">
+          <Alert tone="bad" title="无法加载文件夹访问权限">
             {errorMessage(query.error)}
           </Alert>
         ) : (
           <DataTable
-            label="Folder access"
+            label="文件夹访问权限"
             rows={rows}
             columns={columns}
             rowActions={readOnly ? undefined : rowActions}
@@ -582,9 +582,9 @@ export const FolderAccessSection = ({
 };
 
 export const PrivilegesMovedNotice = () => (
-  <Alert tone="info" title="Additional privileges moved to folder-level access">
+  <Alert tone="info" title="附加特权已迁移至文件夹级访问权限">
     <Inline gap={6}>
-      Folder-level grants override roles and keep working when folders are renamed or moved.
+      文件夹级授权会覆盖角色权限，且在重命名或移动文件夹后依然有效。
       <DocumentationLink href={FOLDER_ACCESS_DOCS_URL} subject="folder access" />
     </Inline>
   </Alert>

@@ -176,7 +176,7 @@ export const SignerApprovalPolicyTab = ({ signerId, isStandalone = false }: Prop
       isDisabled={!canManagePolicy}
     >
       <PlusIcon />
-      Add Policy
+      添加策略
     </Button>
   );
 
@@ -187,15 +187,15 @@ export const SignerApprovalPolicyTab = ({ signerId, isStandalone = false }: Prop
       <TooltipTrigger asChild>
         <span className={isStandalone ? undefined : "block w-full"}>{addPolicyButton}</span>
       </TooltipTrigger>
-      <TooltipContent>Requires the Manage Policy permission on this signer.</TooltipContent>
+      <TooltipContent>需要对此签名者拥有“管理策略”权限。</TooltipContent>
     </Tooltip>
   );
 
   const unconfiguredBody = isStandalone ? (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>No approval policy</EmptyTitle>
-        <EmptyDescription>Any member can sign directly until you add approvers.</EmptyDescription>
+        <EmptyTitle>无审批策略</EmptyTitle>
+        <EmptyDescription>在添加审批人之前，任意成员均可直接签名。</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>{addPolicyAction}</EmptyContent>
     </Empty>
@@ -208,12 +208,12 @@ export const SignerApprovalPolicyTab = ({ signerId, isStandalone = false }: Prop
       <Card>
         <CardHeader className={isStandalone ? "border-b" : undefined}>
           <CardTitle className="justify-between">
-            {isStandalone ? "Approvals" : "Approval Policy"}
+            {isStandalone ? "审批" : "审批策略"}
             {hasSteps && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="Edit policy"
+                    aria-label="编辑策略"
                     variant="ghost"
                     onClick={() => setIsEditOpen(true)}
                     isDisabled={!canManagePolicy}
@@ -221,11 +221,11 @@ export const SignerApprovalPolicyTab = ({ signerId, isStandalone = false }: Prop
                     <PencilIcon />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Edit policy</TooltipContent>
+                <TooltipContent>编辑策略</TooltipContent>
               </Tooltip>
             )}
           </CardTitle>
-          <CardDescription>Control when approval is required before signing.</CardDescription>
+          <CardDescription>控制签名前何时需要审批。</CardDescription>
         </CardHeader>
         <CardContent>
           {hasSteps ? (
@@ -234,34 +234,33 @@ export const SignerApprovalPolicyTab = ({ signerId, isStandalone = false }: Prop
                 <div>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <p className="w-fit cursor-help text-[11px] text-muted">Max signings</p>
+                      <p className="w-fit cursor-help text-[11px] text-muted">最大签名次数</p>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
-                      How many times one approval can be used to sign. Leave empty for unlimited.
+                      单次审批可用于签名的次数。留空表示不限制。
                     </TooltipContent>
                   </Tooltip>
                   <p className="mt-0.5 text-xs text-foreground">
-                    {constraints?.maxSignings ?? <span className="text-muted">Unlimited</span>}
+                    {constraints?.maxSignings ?? <span className="text-muted">无限</span>}
                   </p>
                 </div>
                 <div>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <p className="w-fit cursor-help text-[11px] text-muted">Max window</p>
+                      <p className="w-fit cursor-help text-[11px] text-muted">最大窗口</p>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
-                      The longest signing window a request can ask for. The window runs from the
-                      moment the request is approved.
+                      请求可申请的最长签名时间窗口。该时间窗口从请求获批之时起计算。
                     </TooltipContent>
                   </Tooltip>
                   <p className="mt-0.5 text-xs text-foreground">
-                    {constraints?.maxWindowDuration ?? <span className="text-muted">No limit</span>}
+                    {constraints?.maxWindowDuration ?? <span className="text-muted">无限制</span>}
                   </p>
                 </div>
               </div>
 
               <div className="mb-1.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-                Approval steps
+                审批步骤
               </div>
               <div>
                 {policy?.steps.map((step, idx) => {
@@ -285,7 +284,7 @@ export const SignerApprovalPolicyTab = ({ signerId, isStandalone = false }: Prop
                           <span className="font-semibold text-foreground">
                             {step.requiredApprovals}
                           </span>{" "}
-                          required
+                          必填
                         </span>
                       </div>
                     </div>

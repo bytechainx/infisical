@@ -57,15 +57,13 @@ export const AddWorkflowIntegrationForm = ({ isOpen, onToggle }: Props) => {
         <DialogHeader>
           <DialogTitle>
             {selectedPlatform
-              ? `Connect ${PLATFORM_TITLES[selectedPlatform]}`
-              : "Add Workflow Integration"}
+              ? `连接 ${PLATFORM_TITLES[selectedPlatform]}`
+              : "添加工作流集成"}
           </DialogTitle>
           <DialogDescription>
             {selectedPlatform
-              ? `Connect a ${PLATFORM_TITLES[selectedPlatform]} ${
-                  selectedPlatform === WorkflowIntegrationPlatform.SLACK ? "workspace" : "tenant"
-                } for your organization's notification and approval workflows.`
-              : "Select a platform to connect for notification and approval workflows."}
+              ? `为您的组织通知和审批工作流连接 ${PLATFORM_TITLES[selectedPlatform]} ${selectedPlatform === WorkflowIntegrationPlatform.SLACK ? "workspace" : "tenant"}。`
+              : "选择要连接的平台，用于通知和审批工作流。"}
           </DialogDescription>
         </DialogHeader>
         {!selectedPlatform && (
@@ -86,7 +84,7 @@ export const AddWorkflowIntegrationForm = ({ isOpen, onToggle }: Props) => {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="ghost">
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
             </DialogFooter>

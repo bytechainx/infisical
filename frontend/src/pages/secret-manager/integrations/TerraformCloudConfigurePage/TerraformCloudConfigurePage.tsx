@@ -33,15 +33,15 @@ import { IntegrationsListPageTabs } from "@app/types/integrations";
 
 const initialSyncBehaviors = [
   {
-    label: "No Import - Overwrite all values in Terraform Cloud",
+    label: "不导入 - 覆盖 Terraform Cloud 中的所有值",
     value: IntegrationSyncBehavior.OVERWRITE_TARGET
   },
   {
-    label: "Import non-sensitive - Prefer values from Terraform Cloud",
+    label: "导入非敏感项 - 优先使用 Terraform Cloud 中的值",
     value: IntegrationSyncBehavior.PREFER_TARGET
   },
   {
-    label: "Import non-sensitive - Prefer values from Infisical",
+    label: "导入非敏感项 - 优先使用 Infisical 中的值",
     value: IntegrationSyncBehavior.PREFER_SOURCE
   }
 ];
@@ -126,7 +126,7 @@ export const TerraformCloudConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthApps && targetApp ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Create Terraform Cloud Integration" />
+      <PageTitle title="创建 Terraform Cloud 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -134,20 +134,19 @@ export const TerraformCloudConfigurePage = () => {
               src="/images/integrations/Terraform.png"
               height={35}
               width={35}
-              alt="Terraform logo"
+              alt="Terraform 徽标"
             />
-            Terraform Cloud Integration
+            Terraform Cloud 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/terraform-cloud" />
           </CardTitle>
           <CardDescription>
-            Specify the encironment and path within Infisical that you want to push to which project
-            in Terraform.
+            指定要推送到哪个 Terraform 项目的 Infisical 环境和路径。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
             <FieldLabel htmlFor="TerraformCloudConfigurePage-field-1">
-              Project Environment
+              项目环境
             </FieldLabel>
             <Select
               value={selectedSourceEnvironment}
@@ -173,17 +172,17 @@ export const TerraformCloudConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="TerraformCloudConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="TerraformCloudConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="TerraformCloudConfigurePage-field-2"
               aria-describedby="TerraformCloudConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field data-invalid={variableTypeErrorText !== ""}>
-            <FieldLabel htmlFor="TerraformCloudConfigurePage-field-3">Category</FieldLabel>
+            <FieldLabel htmlFor="TerraformCloudConfigurePage-field-3">分类</FieldLabel>
             <Select value={variableType} onValueChange={(val) => setVariableType(val)}>
               <SelectTrigger
                 id="TerraformCloudConfigurePage-field-3"
@@ -209,7 +208,7 @@ export const TerraformCloudConfigurePage = () => {
           </Field>
           <Field>
             <FieldLabel htmlFor="TerraformCloudConfigurePage-field-4">
-              Terraform Cloud Project
+              Terraform Cloud 项目
             </FieldLabel>
             <Select
               value={targetApp}
@@ -235,7 +234,7 @@ export const TerraformCloudConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No project found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -243,7 +242,7 @@ export const TerraformCloudConfigurePage = () => {
           </Field>
           <Field>
             <FieldLabel htmlFor="TerraformCloudConfigurePage-field-5">
-              Initial Sync Behavior
+              初始同步行为
             </FieldLabel>
             <Select value={initialSyncBehavior} onValueChange={(e) => setInitialSyncBehavior(e)}>
               <SelectTrigger
@@ -272,14 +271,14 @@ export const TerraformCloudConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Create Terraform Cloud Integration" />
+      <PageTitle title="创建 Terraform Cloud 集成" />
       <div />
     </>
   );

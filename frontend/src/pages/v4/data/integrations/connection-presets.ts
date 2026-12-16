@@ -48,7 +48,7 @@ export const CONNECTION_GATEWAYS: Partial<Record<AppConnection, ConnectionGatewa
   [AppConnection.Redfish]: {},
   [AppConnection.Imperva]: {
     description:
-      "Route Imperva API calls through a gateway when outbound traffic must leave from a fixed network."
+      "当出站流量必须从固定网络发出时，通过网关路由 Imperva API 调用。"
   },
   [AppConnection.Jenkins]: { description: unreachable("Jenkins instance") },
   [AppConnection.Jira]: { description: unreachable("Jira instance") },
@@ -56,7 +56,7 @@ export const CONNECTION_GATEWAYS: Partial<Record<AppConnection, ConnectionGatewa
   [AppConnection.Kubernetes]: {
     required: true,
     description:
-      "A gateway inside the cluster, or for a service account token, a gateway that can reach the cluster's API server."
+      "集群内部的网关；若使用服务账户令牌，则为可访问集群 API 服务器的网关。"
   },
   [AppConnection.LDAP]: { planGated: true },
   [AppConnection.MsSql]: { planGated: true },
@@ -70,7 +70,7 @@ export const CONNECTION_GATEWAYS: Partial<Record<AppConnection, ConnectionGatewa
   [AppConnection.PowerDns]: { description: unreachable("PowerDNS server") },
   [AppConnection.Rfc2136]: {
     description:
-      "Route updates through a gateway when your DNS server isn't reachable from the internet."
+      "当您的 DNS 服务器无法从互联网访问时，通过网关路由更新。"
   },
   [AppConnection.SMB]: { planGated: true },
   [AppConnection.SSH]: { planGated: true },

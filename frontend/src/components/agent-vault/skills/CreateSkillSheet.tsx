@@ -51,8 +51,8 @@ import { SkillUploadDialog, TSkillUpload } from "./SkillUploadDialog";
 const schema = z.object({
   name: z
     .string()
-    .min(1, "Required")
-    .max(SKILL_NAME_MAX_LENGTH, `A name can be at most ${SKILL_NAME_MAX_LENGTH} characters.`)
+    .min(1, "必填")
+    .max(SKILL_NAME_MAX_LENGTH, `名称最多只能包含 ${SKILL_NAME_MAX_LENGTH} 个字符。`)
     .regex(SKILL_NAME_RE, SKILL_NAME_MESSAGE)
     .refine(
       (name) => !isReservedSkillName(name),
@@ -61,10 +61,10 @@ const schema = z.object({
   description: z
     .string()
     .trim()
-    .min(1, "Required")
+    .min(1, "必填")
     .max(
       SKILL_DESCRIPTION_MAX_LENGTH,
-      `A description can be at most ${SKILL_DESCRIPTION_MAX_LENGTH} characters.`
+      `描述最多只能包含 ${SKILL_DESCRIPTION_MAX_LENGTH} 个字符。`
     )
 });
 
@@ -254,7 +254,7 @@ export const CreateSkillSheet = ({
       return;
     }
     if (shouldNotify)
-      createNotification({ text: `Skill "${skill.name}" created`, type: "success" });
+      createNotification({ text: `已创建技能“${skill.name}”`, type: "success" });
     await onCreated?.(skill);
     close();
   };
@@ -283,7 +283,7 @@ export const CreateSkillSheet = ({
             <SheetHeader className="pr-12">
               <div className="flex flex-wrap items-start gap-3">
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <SheetTitle>Create Skill</SheetTitle>
+                  <SheetTitle>创建技能</SheetTitle>
                   <SheetDescription>{description}</SheetDescription>
                 </div>
                 <Button
@@ -293,7 +293,7 @@ export const CreateSkillSheet = ({
                   onClick={() => setIsUploadOpen(true)}
                 >
                   <UploadIcon />
-                  Upload
+                  上传
                 </Button>
               </div>
             </SheetHeader>
@@ -305,7 +305,7 @@ export const CreateSkillSheet = ({
                   name="name"
                   render={({ field, fieldState }) => (
                     <Field>
-                      <FieldLabel>Name</FieldLabel>
+                      <FieldLabel>名称</FieldLabel>
                       <FieldContent>
                         <Input
                           {...field}
@@ -328,7 +328,7 @@ export const CreateSkillSheet = ({
                   name="description"
                   render={({ field, fieldState }) => (
                     <Field>
-                      <FieldLabel>Description</FieldLabel>
+                      <FieldLabel>描述</FieldLabel>
                       <FieldContent>
                         <Input
                           {...field}
@@ -336,11 +336,11 @@ export const CreateSkillSheet = ({
                             field.onChange(event);
                             handleFieldChange("description", event.target.value);
                           }}
-                          placeholder="Reviews a pull request against the team's checklist. Use when asked to review code."
+                          placeholder="对照团队检查清单审核 Pull Request。在需要审查代码时使用。"
                           isError={Boolean(fieldState.error)}
                         />
                         <FieldDescription>
-                          Agents read this to decide when to use the skill.
+                          Agent 会读取此说明以决定何时使用该技能。
                         </FieldDescription>
                         <FieldError>{fieldState.error?.message}</FieldError>
                       </FieldContent>
@@ -350,7 +350,7 @@ export const CreateSkillSheet = ({
               </div>
 
               <Field>
-                <FieldLabel>Files</FieldLabel>
+                <FieldLabel>文件</FieldLabel>
                 <FieldContent>
                   <FieldError>{headerError ?? bodyError}</FieldError>
                   <SkillFilesEditor
@@ -376,10 +376,10 @@ export const CreateSkillSheet = ({
                 onClick={requestDiscard}
                 isDisabled={isSubmitting}
               >
-                Cancel
+                取消
               </Button>
               <Button type="submit" variant="av" isPending={isSubmitting}>
-                Create Skill
+                创建技能
               </Button>
             </SheetFooter>
           </form>
@@ -396,8 +396,8 @@ export const CreateSkillSheet = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Skill?"
-        description="The skill you are writing will be lost."
+        title="确定要放弃技能吗？"
+        description="您正在编写的技能将会丢失。"
       />
     </>
   );

@@ -208,13 +208,13 @@ const CapabilityUpgradeDialog = ({
         </Button>
       }
     >
-      <section aria-label="Feature details">
+      <section aria-label="功能详情">
         <PlanFeatureList
           features={[
             {
               label: intent.title.replace(/^Unlock /, ""),
               description: intent.description,
-              badge: intent.isEnterpriseFeature && <Badge tone="soft">Enterprise feature</Badge>
+              badge: intent.isEnterpriseFeature && <Badge tone="soft">企业版功能</Badge>
             }
           ]}
         />
@@ -222,7 +222,7 @@ const CapabilityUpgradeDialog = ({
       {alternative && (
         <>
           <Separator />
-          <section aria-label="Alternative option" className="flex flex-col items-start gap-3">
+          <section aria-label="备选方案" className="flex flex-col items-start gap-3">
             <Heading level={3} size="subsection">
               {alternative.title}
             </Heading>
@@ -236,9 +236,9 @@ const CapabilityUpgradeDialog = ({
       {!isInstance && !isAgentVaultSalesLed && visiblePlans.length > 0 && (
         <>
           <Separator />
-          <section aria-label="Current product plans" className="flex flex-col gap-3">
+          <section aria-label="当前产品套餐" className="flex flex-col gap-3">
             <Heading level={3} size="subsection">
-              Current product plans
+              当前产品套餐
             </Heading>
             <ProductPlanSummaryList plans={visiblePlans} />
           </section>

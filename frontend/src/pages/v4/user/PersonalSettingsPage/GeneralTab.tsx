@@ -40,7 +40,7 @@ import { useSwitchToClassic } from "../../shell/switch-to-classic";
 
 const SESSION_PAGE_SIZES = [10, 20, 50];
 
-const nameSchema = z.string().trim().min(1, "Enter your name.");
+const nameSchema = z.string().trim().min(1, "输入您的姓名。");
 
 const fullDate = (date: Date) =>
   date.toLocaleString(undefined, {
@@ -66,10 +66,10 @@ const Profile = () => {
   const [error, setError] = useState<string>();
   const { value, edit, save, reset, status, pending } = useAutosave({
     value: savedName,
-    errorMessage: "Couldn't update your name. Try again.",
+    errorMessage: "无法更新您的名称。请重试。",
     onSave: async (newName) => {
       await rename.mutateAsync({ newName });
-      toast.success("Name updated");
+      toast.success("名称已更新");
     }
   });
 
@@ -87,8 +87,8 @@ const Profile = () => {
   };
 
   return (
-    <SettingsCard title="Profile" loading={!user} saveStatus={status}>
-      <Field label="Name" error={error}>
+    <SettingsCard title="配置" loading={!user} saveStatus={status}>
+      <Field label="名称" error={error}>
         <Input
           value={value}
           invalid={Boolean(error)}
@@ -117,7 +117,7 @@ const Profile = () => {
 
 const sessionCreated = (session: TokenVersion) => (
   <Tooltip content={fullDate(new Date(session.createdAt))}>
-    <span className="cursor-help">Created {timeAgo(new Date(session.createdAt), new Date())}</span>
+    <span className="cursor-help">已创建 {timeAgo(new Date(session.createdAt), new Date())}</span>
   </Tooltip>
 );
 
@@ -144,21 +144,21 @@ const Sessions = () => {
   const columns: DataTableColumn<TokenVersion>[] = [
     {
       id: "ip",
-      header: "IP address",
+      header: "IP 地址",
       primary: true,
       grow: true,
       text: (row) => row.ip || "Unknown IP"
     },
     {
       id: "device",
-      header: "Device",
+      header: "设备",
       width: 220,
       render: (row) => formatSessionUserAgent(row.userAgent).os || "Unknown operating system",
       secondary: (row) => formatSessionUserAgent(row.userAgent).browser || "Unknown browser"
     },
     {
       id: "lastUsed",
-      header: "Last accessed",
+      header: "上次访问",
       width: 200,
       render: (row) => (
         <Tooltip content={fullDate(new Date(row.lastUsed))}>
@@ -176,7 +176,7 @@ const Sessions = () => {
     setPending(true);
     try {
       await revokeSession.mutateAsync(revoking.id);
-      toast.success("Session signed out");
+      toast.success("会话已注销");
       setRevoking(null);
     } catch (cause) {
       failed("Failed to sign out session", cause);
@@ -203,7 +203,7 @@ const Sessions = () => {
 
   let body = (
     <DataTable
-      label="Sessions"
+      label="会话"
       rows={sessions}
       columns={columns}
       loading={isPending}
@@ -211,15 +211,15 @@ const Sessions = () => {
       getRowId={(row) => row.id}
       rowLabel={(row) => row.ip || row.id}
       rowActions={{
-        inline: [{ label: "Sign out", icon: LogOut, onSelect: (row) => setRevoking(row) }],
+        inline: [{ label: "退出登录", icon: LogOut, onSelect: (row) => setRevoking(row) }],
         renderMenu: (row) => (
           <DropdownMenuItem
             onSelect={async () => {
-              if (await copyText(row.id)) toast.success("Copied session ID");
+              if (await copyText(row.id)) toast.success("已复制会话 ID");
             }}
           >
             <Icon name="copy" />
-            Copy session ID
+            复制会话 ID
           </DropdownMenuItem>
         )
       }}
@@ -246,28 +246,28 @@ const Sessions = () => {
     body = (
       <Alert
         tone="bad"
-        title="Sessions could not be loaded"
+        title="无法加载会话"
         actions={
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         }
       >
-        Check your connection and try again.
+        请检查您的连接并重试。
       </Alert>
     );
   else if (!isPending && total === 0)
-    body = <EmptyState size="sm" media="bare" icon="monitor" title="No active sessions" />;
+    body = <EmptyState size="sm" media="bare" icon="monitor" title="暂无活动会话" />;
 
   return (
     <>
       <SettingsCard
         flush
-        title="Sessions"
-        description="Browser and CLI sessions with access to your account."
+        title="会话"
+        description="有权访问您账户的浏览器和 CLI 会话。"
         action={
           <Button variant="outline" size="xs" onClick={() => setRevokingAll(true)}>
-            Sign out everywhere
+            在所有设备上退出登录
           </Button>
         }
       >
@@ -276,21 +276,21 @@ const Sessions = () => {
       <AlertDialog open={Boolean(revoking)} onOpenChange={(open) => !open && setRevoking(null)}>
         <AlertDialogContent pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Sign out this session?</AlertDialogTitle>
+            <AlertDialogTitle>确定要退出当前会话吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              The {revokingBrowser || "unknown browser"} session from{" "}
-              {revoking?.ip || "an unknown IP"} will lose access to your account.
+              该 {revokingBrowser || "未知浏览器"} 会话来自{" "}
+              {revoking?.ip || "未知 IP"} 将失去对您账户的访问权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
                 signOutSession();
               }}
             >
-              Sign out
+              退出登录
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -298,20 +298,20 @@ const Sessions = () => {
       <AlertDialog open={revokingAll} onOpenChange={setRevokingAll}>
         <AlertDialogContent pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Sign out everywhere?</AlertDialogTitle>
+            <AlertDialogTitle>确定要在所有设备退出登录吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This signs your account out of every browser and CLI, including this session.
+              这将使您的账户从所有浏览器和 CLI（包括当前会话）中退出登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
                 signOutEverywhere();
               }}
             >
-              Sign out everywhere
+              在所有设备上退出登录
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -350,7 +350,7 @@ const DeleteAccount = () => {
       setOpen(true);
       return;
     }
-    toast.error("Couldn't check whether your account can be deleted. Try again.");
+    toast.error("无法检查您的账户是否可删除。请重试。");
   };
 
   const deleteAccount = async () => {
@@ -359,7 +359,7 @@ const DeleteAccount = () => {
       await deleteMe.mutateAsync({
         lastMemberOrganizationIds: lastMemberOrgs.map((org) => org.id)
       });
-      toast.success("Account deleted");
+      toast.success("账户已删除");
       setOpen(false);
       navigate({ href: signedOutHref });
     } catch (cause) {
@@ -374,8 +374,8 @@ const DeleteAccount = () => {
     <>
       <SettingsCard
         tone="danger"
-        title="Delete account"
-        description="Permanently delete your account and revoke its access to Infisical. Organizations where you are the last member are deleted with it."
+        title="删除账户"
+        description="永久删除您的账户并吊销其对 Infisical 的访问权限。您作为最后一名成员所在的组织也将随之删除。"
         hint="This cannot be undone."
         actions={
           <Button
@@ -385,27 +385,25 @@ const DeleteAccount = () => {
             loading={eligibility.isFetching && !open}
             onClick={openDialog}
           >
-            Delete account
+            删除账户
           </Button>
         }
       />
       <AlertDialog open={open && isBlocked} onOpenChange={setOpen}>
         <AlertDialogContent icon="alert">
           <AlertDialogHeader>
-            <AlertDialogTitle>You can&apos;t delete your account yet</AlertDialogTitle>
+            <AlertDialogTitle>您暂时无法删除账户</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="flex flex-col gap-2">
                 {eligibility.data?.isOnlyServerAdmin && (
                   <p>
-                    You are the only server admin on this instance. Promote another user to server
-                    admin first.
+                    您是此实例上的唯一服务器管理员。请先将另一名用户提升为服务器管理员。
                   </p>
                 )}
                 {lastAdminOrgs.length > 0 && (
                   <>
                     <p>
-                      You are the only admin of these organizations. Promote another member to admin
-                      in each one first, so the organization keeps someone who can manage it.
+                      您是这些组织的唯一管理员。请先在每个组织中将另一名成员提升为管理员，以确保组织保留可管理人员。
                     </p>
                     <OrgList orgs={lastAdminOrgs} />
                   </>
@@ -414,7 +412,7 @@ const DeleteAccount = () => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>关闭</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -428,32 +426,29 @@ const DeleteAccount = () => {
       >
         <AlertDialogContent
           tone="danger"
-          confirmText="delete"
+          confirmText="删除"
           pending={pending || eligibility.isFetching}
         >
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+            <AlertDialogTitle>删除您的账户？</AlertDialogTitle>
             {deletesOrgs ? (
               <AlertDialogDescription asChild>
                 <div className="flex flex-col gap-2">
                   <p>
-                    You are the last member of these organizations, so deleting your account also
-                    permanently deletes them and all of their data. Any subscriptions they have are
-                    canceled immediately, and any remaining prepaid commitment is forfeited without
-                    a refund.
+                    您是这些组织的最后一名成员，因此删除账户也会永久删除这些组织及其所有数据。其名下所有订阅将立即取消，任何剩余预付额度均将作废且不予退款。
                   </p>
                   <OrgList orgs={lastMemberOrgs} />
-                  <p>This cannot be undone.</p>
+                  <p>此操作不可撤销。</p>
                 </div>
               </AlertDialogDescription>
             ) : (
               <AlertDialogDescription>
-                Your account will permanently lose access to Infisical. This cannot be undone.
+                您的账户将永久失去对 Infisical 的访问权限。此操作无法撤销。
               </AlertDialogDescription>
             )}
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -461,7 +456,7 @@ const DeleteAccount = () => {
                 deleteAccount();
               }}
             >
-              {deletesOrgs ? "Delete account and organizations" : "Delete account"}
+              {deletesOrgs ? "删除账户和组织" : "删除账户"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -474,15 +469,15 @@ const ClassicUi = () => {
   const switchToClassic = useSwitchToClassic();
   return (
     <SettingsCard
-      title="Classic UI"
-      description="Applies to this browser. Switch back anytime from Personal settings."
+      title="经典界面"
+      description="仅应用于当前浏览器。您可以随时从“个人设置”中切换回来。"
       action={
         <Button
           variant="outline"
           size="xs"
           onClick={() => switchToClassic("/personal-settings", "settings-card")}
         >
-          Switch to classic UI
+          切换到经典 UI
         </Button>
       }
     />

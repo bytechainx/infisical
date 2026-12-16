@@ -39,9 +39,9 @@ export const SessionsSection = () => {
     <>
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Sessions</CardTitle>
+          <CardTitle className="font-alliance">会话</CardTitle>
           <CardDescription>
-            Review browser and CLI sessions with access to your account.
+            查看有权访问您账户的浏览器和 CLI 会话。
           </CardDescription>
         </CardHeader>
         <CardContent className="px-6 pb-6">
@@ -49,7 +49,7 @@ export const SessionsSection = () => {
         </CardContent>
         <CardFooter className="min-h-8 justify-end border-t border-neutral/15 bg-neutral/5 p-4">
           <Button variant="neutral" size="sm" onClick={() => setIsRevokeAllOpen(true)}>
-            Sign out everywhere
+            在所有设备上退出登录
           </Button>
         </CardFooter>
       </Card>
@@ -60,14 +60,13 @@ export const SessionsSection = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Sign out everywhere?</AlertDialogTitle>
+            <AlertDialogTitle>确定要在所有设备退出登录吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This signs your account out of every browser and CLI, including this session. You will
-              need to sign in again.
+              这将使您的账户从所有浏览器和 CLI（包括当前会话）中退出登录。您将需要重新登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               isPending={isPending}
               onClick={(event) => {
@@ -75,7 +74,7 @@ export const SessionsSection = () => {
                 onRevokeAllSessionsClick();
               }}
             >
-              Sign out everywhere
+              在所有设备上退出登录
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

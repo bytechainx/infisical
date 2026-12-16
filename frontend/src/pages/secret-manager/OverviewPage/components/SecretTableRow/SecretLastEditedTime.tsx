@@ -33,11 +33,11 @@ export const SecretLastEditedTime = ({ secret, field = "updatedAt" }: Props) => 
       </TooltipTrigger>
       <TooltipContent side="left">
         <div className="grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5">
-          <span className="text-muted">Last edited</span>
+          <span className="text-muted">上次编辑</span>
           <span>{format(updatedAt, "MMM d, yyyy, h:mm a")}</span>
-          <span className="text-muted">Created</span>
+          <span className="text-muted">已创建</span>
           <span>{format(new Date(secret.createdAt), "MMM d, yyyy, h:mm a")}</span>
-          <span className="text-muted">Version</span>
+          <span className="text-muted">版本</span>
           <span>v{secret.version}</span>
         </div>
       </TooltipContent>

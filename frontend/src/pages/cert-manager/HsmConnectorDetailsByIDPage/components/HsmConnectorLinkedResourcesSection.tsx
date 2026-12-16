@@ -55,11 +55,9 @@ export const HsmConnectorLinkedResourcesSection = ({ connectorId }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Linked resources</CardTitle>
+        <CardTitle>已关联资源</CardTitle>
         <CardDescription>
-          Certificates and certificate authorities that use this HSM Connector as their key source.
-          Delete is blocked while any of these exist. Re-issue or retire the certificates, and
-          delete or migrate the certificate authorities first.
+          将此 HSM 连接器用作密钥源的证书和证书颁发机构。只要存在上述任意项，便无法删除。请先重新签发或停用相关证书，并删除或迁移证书颁发机构。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -67,10 +65,9 @@ export const HsmConnectorLinkedResourcesSection = ({ connectorId }: Props) => {
         {!isPending && linked.length === 0 && linkedCas.length === 0 && (
           <Empty className="border border-solid">
             <EmptyHeader>
-              <EmptyTitle>No linked resources</EmptyTitle>
+              <EmptyTitle>暂无关联资源</EmptyTitle>
               <EmptyDescription>
-                No certificate or certificate authority currently uses this connector. It is safe to
-                delete.
+                当前没有证书或证书颁发机构使用此连接器。可以安全删除。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -78,15 +75,15 @@ export const HsmConnectorLinkedResourcesSection = ({ connectorId }: Props) => {
         {!isPending && linkedCas.length > 0 && (
           <div className="mb-6">
             <p className="mb-2 text-sm font-medium text-foreground-secondary">
-              Certificate authorities
+              证书颁发机构
             </p>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>HSM key label</TableHead>
+                  <TableHead>名称</TableHead>
+                  <TableHead>类型</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>HSM 密钥标签</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -120,15 +117,15 @@ export const HsmConnectorLinkedResourcesSection = ({ connectorId }: Props) => {
         {!isPending && linked.length > 0 && (
           <>
             {linkedCas.length > 0 && (
-              <p className="mb-2 text-sm font-medium text-foreground-secondary">Certificates</p>
+              <p className="mb-2 text-sm font-medium text-foreground-secondary">证书</p>
             )}
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Common name</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>HSM key label</TableHead>
-                  <TableHead>Expires</TableHead>
+                  <TableHead>通用名称</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead>HSM 密钥标签</TableHead>
+                  <TableHead>到期</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

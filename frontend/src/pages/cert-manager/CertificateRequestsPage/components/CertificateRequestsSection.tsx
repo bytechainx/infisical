@@ -228,11 +228,11 @@ export const CertificateRequestsSection = ({
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Certificate Requests</CardTitle>
+        <CardTitle>证书请求</CardTitle>
         <CardDescription>
           {applicationId
-            ? "Filter, view, and manage certificate requests against this application"
-            : "Track certificate issuance requests across Certificate Manager."}
+            ? "筛选、查看并管理针对此应用的证书请求"
+            : "跨证书管理器跟踪证书签发请求。"}
         </CardDescription>
         <CardAction>
           <Tooltip>
@@ -244,13 +244,13 @@ export const CertificateRequestsSection = ({
                   disabled={!canRequestCertificate}
                 >
                   <FontAwesomeIcon icon={faPlus} className="mr-1.5 size-3.5" />
-                  Request Certificate
+                  申请证书
                 </Button>
               </span>
             </TooltipTrigger>
             {!canRequestCertificate && (
               <TooltipContent side="left">
-                You don&apos;t have permission to request certificates here.
+                您无权在此请求证书。
               </TooltipContent>
             )}
           </Tooltip>
@@ -265,14 +265,14 @@ export const CertificateRequestsSection = ({
             <InputGroupInput
               value={pendingSearch}
               onChange={(e) => setPendingSearch(e.target.value)}
-              placeholder="Search by SAN, CN, or Serial Number"
+              placeholder="按 SAN、CN 或序列号搜索"
             />
           </InputGroup>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <IconButton
-                aria-label="Filter Certificate Requests"
+                aria-label="筛选证书请求"
                 variant={isTableFiltered ? "project" : "outline"}
                 size="md"
                 className={twMerge(isTableFiltered && "text-project")}
@@ -287,7 +287,7 @@ export const CertificateRequestsSection = ({
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-normal text-foreground">Filters</h3>
+                  <h3 className="text-sm font-normal text-foreground">筛选条件</h3>
                   <span className="text-xs text-label-secondary">
                     {isTableFiltered && (
                       <button
@@ -295,7 +295,7 @@ export const CertificateRequestsSection = ({
                         onClick={handleClearFilters}
                         className="cursor-pointer text-project hover:text-project"
                       >
-                        Clear filters
+                        清除筛选
                       </button>
                     )}
                   </span>
@@ -304,7 +304,7 @@ export const CertificateRequestsSection = ({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-label-secondary uppercase">
-                      Certificate Profiles
+                      证书配置文件
                     </span>
                     {pendingProfileIds.length > 0 && (
                       <button
@@ -312,12 +312,12 @@ export const CertificateRequestsSection = ({
                         onClick={handleClearProfiles}
                         className="cursor-pointer text-xs text-project hover:text-project"
                       >
-                        Clear
+                        清除
                       </button>
                     )}
                   </div>
                   <Combobox
-                    aria-label="Certificate Profiles"
+                    aria-label="证书配置文件"
                     value={pendingProfileIds.map((id) => ({
                       value: id,
                       label: profilesData?.certificateProfiles?.find((p) => p.id === id)?.slug || id
@@ -333,7 +333,7 @@ export const CertificateRequestsSection = ({
                         label: profile.slug
                       })) || []
                     }
-                    placeholder="Select certificate profiles..."
+                    placeholder="选择证书配置文件..."
                     multiple
                     isLoading={!profilesData}
                   />
@@ -342,7 +342,7 @@ export const CertificateRequestsSection = ({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-medium text-label-secondary uppercase">
-                      Events
+                      事件
                     </label>
                     {pendingFilters.status && (
                       <button
@@ -350,7 +350,7 @@ export const CertificateRequestsSection = ({
                         onClick={handleClearStatus}
                         className="cursor-pointer text-xs text-project hover:text-project"
                       >
-                        Clear
+                        清除
                       </button>
                     )}
                   </div>
@@ -364,13 +364,13 @@ export const CertificateRequestsSection = ({
                     }}
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="All events" />
+                      <SelectValue placeholder="所有事件" />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value="all">All events</SelectItem>
-                      <SelectItem value="pending">Pending</SelectItem>
-                      <SelectItem value="issued">Issued</SelectItem>
-                      <SelectItem value="failed">Failed</SelectItem>
+                      <SelectItem value="all">所有事件</SelectItem>
+                      <SelectItem value="pending">待处理</SelectItem>
+                      <SelectItem value="issued">已签发</SelectItem>
+                      <SelectItem value="failed">失败</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -388,7 +388,7 @@ export const CertificateRequestsSection = ({
                     size="sm"
                     isDisabled={!hasPendingChanges}
                   >
-                    Apply
+                    应用
                   </Button>
                 </div>
               </div>
@@ -403,10 +403,10 @@ export const CertificateRequestsSection = ({
             <TableHeader>
               <TableRow>
                 <TableHead className="max-w-[200px] min-w-[120px]">SAN / CN</TableHead>
-                <TableHead className="max-w-[120px] min-w-[90px]">Serial #</TableHead>
-                <TableHead className="w-[120px]">Status</TableHead>
-                <TableHead className="max-w-[140px] min-w-[80px]">Profile</TableHead>
-                <TableHead className="w-[110px]">Created</TableHead>
+                <TableHead className="max-w-[120px] min-w-[90px]">序列号</TableHead>
+                <TableHead className="w-[120px]">状态</TableHead>
+                <TableHead className="max-w-[140px] min-w-[80px]">配置</TableHead>
+                <TableHead className="w-[110px]">已创建</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -424,7 +424,7 @@ export const CertificateRequestsSection = ({
               {!isLoading && isError && (
                 <TableRow>
                   <TableCell colSpan={6} className="py-8 text-center text-danger">
-                    Failed to load certificate requests. Please try again.
+                    加载证书请求失败，请重试。
                   </TableCell>
                 </TableRow>
               )}
@@ -445,11 +445,11 @@ export const CertificateRequestsSection = ({
         {!isLoading && !isError && certificateRequestsData?.certificateRequests?.length === 0 && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>{isTableFiltered ? "No matches" : "No certificate requests"}</EmptyTitle>
+              <EmptyTitle>{isTableFiltered ? "无匹配项" : "暂无证书请求"}</EmptyTitle>
               <EmptyDescription>
                 {isTableFiltered
-                  ? "No certificate requests match your filters."
-                  : "Request a certificate to see it listed here."}
+                  ? "没有匹配筛选条件的证书请求。"
+                  : "请求证书后，它将在此处列出。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

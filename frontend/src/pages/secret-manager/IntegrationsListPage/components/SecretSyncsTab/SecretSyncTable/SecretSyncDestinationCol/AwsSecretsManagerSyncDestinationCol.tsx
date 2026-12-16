@@ -25,7 +25,7 @@ export const AwsSecretsManagerSyncDestinationCol = ({ secretSync }: Props) => {
       infoBadge: "secondary",
       additionalTooltipContent: (
         <div className="mt-4">
-          <span className="text-xs text-label-secondary">Secret Name:</span>
+          <span className="text-xs text-label-secondary">密钥名称：</span>
           <p className="text-sm">{destinationConfig.secretName}</p>
         </div>
       )

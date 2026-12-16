@@ -12,13 +12,13 @@ export const AwsHoneyTokenReviewFields = () => {
   const { accessKeyId, secretAccessKey } = watch("secretsMapping");
 
   return (
-    <HoneyTokenReviewSection label="Secret Mapping">
+    <HoneyTokenReviewSection label="密钥映射">
       <Detail>
-        <DetailLabel>Access Key ID</DetailLabel>
+        <DetailLabel>访问密钥 ID</DetailLabel>
         <DetailValue>{accessKeyId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Secret Access Key</DetailLabel>
+        <DetailLabel>密钥访问密钥</DetailLabel>
         <DetailValue>{secretAccessKey}</DetailValue>
       </Detail>
     </HoneyTokenReviewSection>

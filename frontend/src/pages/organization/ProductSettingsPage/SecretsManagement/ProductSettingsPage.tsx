@@ -60,7 +60,7 @@ export const ProductSettingsPage = () => {
     });
 
     createNotification({
-      text: `Successfully ${state ? "enabled" : "disabled"} blocking duplicate secret sync destinations for this organization`,
+      text: `已成功 ${state ? "enabled" : "disabled"} 此组织的重复密钥同步目标拦截`,
       type: "success"
     });
   };
@@ -82,41 +82,40 @@ export const ProductSettingsPage = () => {
     });
 
     createNotification({
-      text: `Successfully ${state ? "enabled" : "disabled"} cross-project secret sharing for this organization`,
+      text: `已成功 ${state ? "enabled" : "disabled"} 此组织的跨项目密钥共享`,
       type: "success"
     });
   };
 
   return (
     <>
-      <PageTitle title="Product Settings" />
+      <PageTitle title="产品设置" />
       <link rel="icon" href="/infisical.ico" />
       <div>
         <div className="mx-auto w-full max-w-8xl bg-page text-foreground-inverse">
           <PageHeader
             scope={ProjectType.SecretManager}
-            title="Product Settings"
-            description="Configure organization-wide settings for secrets management projects."
+            title="产品设置"
+            description="为密钥管理项目配置组织级设置。"
           />
           <div className="flex flex-col gap-4 pb-8">
             <Card>
               <CardHeader>
                 <CardTitle>
                   <KeyRound className="size-4 text-accent" />
-                  Policies
+                  策略
                 </CardTitle>
                 <CardDescription>
-                  Configure organization-wide policies for secrets management.
+                  为密钥管理配置组织级策略。
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <FieldGroup>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldTitle>Unique Secret Sync Destination Policy</FieldTitle>
+                      <FieldTitle>唯一密钥同步目标策略</FieldTitle>
                       <FieldDescription>
-                        When enabled, ensures each destination can only be used by one secret sync
-                        configuration, preventing potential conflicts or overwrites.
+                        启用后，确保每个目标位置仅能被一个密钥同步配置使用，从而防止潜在的冲突或覆盖。
                       </FieldDescription>
                     </FieldContent>
                     <OrgPermissionCan
@@ -136,10 +135,9 @@ export const ProductSettingsPage = () => {
                   </Field>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldTitle>Cross-project secret sharing</FieldTitle>
+                      <FieldTitle>跨项目密钥共享</FieldTitle>
                       <FieldDescription>
-                        When enabled, allows secret imports and secret references to target folders
-                        and secrets from other projects within the same organization.
+                        启用后，允许密钥导入和密钥引用指向同一组织内其他项目的文件夹和密钥。
                       </FieldDescription>
                     </FieldContent>
                     <OrgPermissionCan
@@ -179,25 +177,24 @@ export const ProductSettingsPage = () => {
       <AlertDialog open={isDisableSharingConfirmOpen} onOpenChange={setIsDisableSharingConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Disable Cross-Project Secret Sharing?</AlertDialogTitle>
+            <AlertDialogTitle>禁用跨项目密钥共享？</AlertDialogTitle>
             <AlertDialogDescription>
-              Projects in this organization will no longer be able to share secrets with each other.
+              此组织中的项目将无法再相互共享密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              Existing secret imports and secret references that point to other projects will stop
-              resolving, which can break secret syncs and other integrations that depend on them.
+              指向其他项目的现有密钥导入和密钥引用将停止解析，这可能会破坏依赖它们的密钥同步和其他集成。
             </AlertDescription>
           </Alert>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => handleCrossProjectSharingToggle(false)}
             >
-              Disable
+              禁用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

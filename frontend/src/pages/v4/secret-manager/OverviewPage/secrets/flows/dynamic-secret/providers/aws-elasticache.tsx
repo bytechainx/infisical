@@ -17,29 +17,29 @@ const connectionFields = [
   {
     name: "inputs.clusterName",
     type: "text",
-    label: "Cluster Name",
+    label: "集群名称",
     placeholder: "my-elasticache-cluster",
     layout: "half"
   },
   {
     name: "inputs.region",
     type: "text",
-    label: "Region",
+    label: "区域",
     placeholder: "us-east-1",
     layout: "half"
   },
   {
     name: "inputs.accessKeyId",
     type: "text",
-    label: "Access Key ID",
+    label: "访问密钥 ID",
     placeholder: "AKIA...",
     layout: "half"
   },
   {
     name: "inputs.secretAccessKey",
     type: "secret",
-    label: "Secret Access Key",
-    placeholder: "Enter secret access key",
+    label: "密钥访问密钥",
+    placeholder: "输入私有访问密钥",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -56,7 +56,7 @@ function AwsElastiCacheFields() {
       <ProviderGroup id="aws-managed-store-connection" presentation="panel">
         <ProviderFields fields={connectionFields} />
       </ProviderGroup>
-      <StatementAccordion title="Modify ElastiCache Statements" fields={statementFields} />
+      <StatementAccordion title="修改 ElastiCache 语句" fields={statementFields} />
     </>
   );
 }

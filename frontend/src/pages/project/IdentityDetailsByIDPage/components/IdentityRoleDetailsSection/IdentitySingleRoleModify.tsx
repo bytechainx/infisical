@@ -67,7 +67,7 @@ export const IdentitySingleRoleModify = ({ identityProjectMembership, role, onSu
       identityId: identityProjectMembership.identity.id,
       roles
     });
-    createNotification({ text: "Successfully updated role", type: "success" });
+    createNotification({ text: "角色更新成功", type: "success" });
     onSuccess();
   };
 
@@ -98,7 +98,7 @@ export const IdentitySingleRoleModify = ({ identityProjectMembership, role, onSu
           isDisabled={!roleForm.formState.isDirty || isEditDisabled}
           isPending={roleForm.formState.isSubmitting}
         >
-          Save Role
+          保存角色
         </Button>
       </div>
       <UpgradeGate

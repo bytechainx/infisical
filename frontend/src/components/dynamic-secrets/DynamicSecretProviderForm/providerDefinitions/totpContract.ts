@@ -37,7 +37,7 @@ const totpUrlInputsSchema = z.object({
     .trim()
     .min(1)
     .refine((value) => Boolean(new URL(value).searchParams.get("secret")), {
-      message: "OTP URL must contain secret field"
+      message: "OTP URL 必须包含 secret 字段"
     })
 });
 

@@ -49,7 +49,7 @@ export const IdentityAuthMethodsCell = ({
           return isLockedOut ? (
             <Tooltip key={authMethod}>
               <TooltipTrigger asChild>{badge}</TooltipTrigger>
-              <TooltipContent>Auth method has active lockouts</TooltipContent>
+              <TooltipContent>认证方式存在生效中的锁定</TooltipContent>
             </Tooltip>
           ) : (
             <span key={authMethod}>{badge}</span>

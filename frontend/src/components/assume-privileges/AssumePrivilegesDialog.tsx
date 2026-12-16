@@ -48,7 +48,7 @@ export const AssumePrivilegesDialog = ({ isOpen, onOpenChange, actorType, actorI
         onSuccess: () => {
           createNotification({
             type: "success",
-            text: `${isUser ? "User" : "Machine identity"} privilege assumption has started`
+            text: `${isUser ? "User" : "Machine identity"} 特权接管已开始`
           });
 
           const url = getProjectHomePage(currentProject.type, currentProject.environments);
@@ -69,21 +69,21 @@ export const AssumePrivilegesDialog = ({ isOpen, onOpenChange, actorType, actorI
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Assume privileges of this {noun}</AlertDialogTitle>
+          <AlertDialogTitle>代入以下对象的特权： {noun}</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <Alert variant="warning" appearance="borderless">
               <AlertDescription>
-                This will set your privileges to those of the {noun} for the next hour.
+                这将把您的权限设置为以下对象的权限： {noun} 持续 1 小时。
               </AlertDescription>
             </Alert>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogConfirmationField
-          inputProps={{ placeholder: `Type ${CONFIRM_KEY} here` }}
+          inputProps={{ placeholder: `在此输入 ${CONFIRM_KEY}` }}
           onConfirm={handleConfirm}
         />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="project"
             isDisabled={isActionDisabled}
@@ -92,7 +92,7 @@ export const AssumePrivilegesDialog = ({ isOpen, onOpenChange, actorType, actorI
               handleConfirm();
             }}
           >
-            Assume Privileges
+            临时提权
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

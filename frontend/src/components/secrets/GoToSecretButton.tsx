@@ -45,7 +45,7 @@ export const GoToSecretButton = ({
                   to={overviewRoute}
                   params={{ orgId, projectId }}
                   search={{ secretPath, environments: [environmentSlug], search: secretKey }}
-                  aria-label="Go to secret"
+                  aria-label="前往密钥"
                   onClick={(event) => {
                     if (
                       event.metaKey ||
@@ -63,14 +63,14 @@ export const GoToSecretButton = ({
                 </Link>
               </IconButton>
             ) : (
-              <IconButton variant="ghost" size="sm" aria-label="Go to secret" isDisabled>
+              <IconButton variant="ghost" size="sm" aria-label="前往密钥" isDisabled>
                 <ArrowRightIcon className="size-3.5" />
               </IconButton>
             )}
           </span>
         </TooltipTrigger>
         <TooltipContent>
-          {isProjectMember ? "Go to secret" : "You don't have access to this project"}
+          {isProjectMember ? "前往密钥" : "您无权访问此项目"}
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

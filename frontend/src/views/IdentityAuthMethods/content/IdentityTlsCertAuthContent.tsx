@@ -32,7 +32,7 @@ export const IdentityTlsCertAuthContent = ({ identityId }: ViewAuthMethodProps) 
             <BanIcon />
           </EmptyMedia>
           <EmptyTitle>
-            Could not find TLS Certificate Auth associated with this Identity.
+            未找到与此身份关联的 TLS 证书 Auth。
           </EmptyTitle>
         </EmptyHeader>
       </Empty>
@@ -47,12 +47,12 @@ export const IdentityTlsCertAuthContent = ({ identityId }: ViewAuthMethodProps) 
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay className="col-span-2" label="CA Certificate">
+      <IdentityAuthFieldDisplay className="col-span-2" label="CA 证书">
         <Tooltip>
           <TooltipTrigger asChild>
             <Badge variant="neutral">
               <EyeIcon />
-              Reveal
+              显示
             </Badge>
           </TooltipTrigger>
           <TooltipContent side="right" className="max-w-xl p-2">
@@ -60,23 +60,23 @@ export const IdentityTlsCertAuthContent = ({ identityId }: ViewAuthMethodProps) 
           </TooltipContent>
         </Tooltip>
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Common Names">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的公用名">
         {data.allowedCommonNames
           ?.split(",")
           .map((cn) => cn.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Subject Alternative Names">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的主题备用名称">
         {data.allowedSubjectAltNames?.join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Verify Client Certificate Chain">
-        {data.verifyClientCertificateChain ? "Enabled" : "Disabled"}
+      <IdentityAuthFieldDisplay className="col-span-2" label="验证客户端证书链">
+        {data.verifyClientCertificateChain ? "已启用" : "已禁用"}
       </IdentityAuthFieldDisplay>
       <IdentityAuthFieldDisplay
         className="col-span-2"
-        label="Bind Access Tokens to Client Certificate"
+        label="将访问令牌绑定到客户端证书"
       >
-        {data.bindAccessTokenToCertificate ? "Enabled" : "Disabled"}
+        {data.bindAccessTokenToCertificate ? "已启用" : "已禁用"}
       </IdentityAuthFieldDisplay>
     </DetailGroup>
   );

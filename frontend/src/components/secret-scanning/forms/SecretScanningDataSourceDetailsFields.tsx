@@ -21,7 +21,7 @@ export const SecretScanningDataSourceDetailsFields = () => {
       <Controller
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="secret-scanning-data-source-name">Name</FieldLabel>
+            <FieldLabel htmlFor="secret-scanning-data-source-name">名称</FieldLabel>
             <FieldContent>
               <Input
                 {...field}
@@ -33,7 +33,7 @@ export const SecretScanningDataSourceDetailsFields = () => {
                 aria-describedby="secret-scanning-data-source-name-help"
               />
               <FieldDescription id="secret-scanning-data-source-name-help">
-                Shown in the data source list, findings, and audit logs. Must be slug-friendly.
+                显示在数据源列表、发现项和审计日志中。必须符合 Slug 格式要求。
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
@@ -46,14 +46,14 @@ export const SecretScanningDataSourceDetailsFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabel htmlFor="secret-scanning-data-source-description">
-              Description (Optional)
+              描述（可选）
             </FieldLabel>
             <FieldContent>
               <TextArea
                 {...field}
                 id="secret-scanning-data-source-description"
                 value={field.value ?? ""}
-                placeholder="Describe what this data source scans..."
+                placeholder="描述此数据源扫描的内容..."
                 rows={4}
                 aria-invalid={Boolean(error)}
               />

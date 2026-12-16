@@ -49,7 +49,7 @@ export const ApproverPicker = <TUser extends string, TGroup extends string>({
   const memberOptions: MultiSelectOption[] = members.map((member) => ({
     value: valueOf(userType, member.user.id),
     label: getMemberLabel(member),
-    description: member.user.isOrgMembershipActive === false ? "Inactive" : member.user.username,
+    description: member.user.isOrgMembershipActive === false ? "未启用" : member.user.username,
     disabled: member.user.isOrgMembershipActive === false,
     group: "Members"
   }));
@@ -64,8 +64,8 @@ export const ApproverPicker = <TUser extends string, TGroup extends string>({
       .filter((entry) => !known.has(valueOf(userType, entry.id ?? entry.username)))
       .map((entry) => ({
         value: valueOf(userType, entry.id ?? entry.username),
-        label: entry.name ?? entry.username ?? entry.id ?? "Unknown approver",
-        description: entry.id ? "Not in this project" : "Member email",
+        label: entry.name ?? entry.username ?? entry.id ?? "未知审批人",
+        description: entry.id ? "不在此项目中" : "成员邮箱",
         group: "Members"
       })),
     ...selectedGroups
@@ -73,7 +73,7 @@ export const ApproverPicker = <TUser extends string, TGroup extends string>({
       .map((entry) => ({
         value: valueOf(groupType, entry.id),
         label: entry.name ?? entry.id,
-        description: "Not in this project",
+        description: "不在此项目中",
         group: "Groups"
       }))
   ];

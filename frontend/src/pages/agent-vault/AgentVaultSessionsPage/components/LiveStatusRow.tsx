@@ -21,21 +21,21 @@ const LIVE_STATE_PRESENTATION: Record<
     rowClassName: string;
   }
 > = {
-  live: { label: "Live", variant: "success", rowClassName: "bg-success/5 text-success/80" },
+  live: { label: "实时", variant: "success", rowClassName: "bg-success/5 text-success/80" },
   reconnecting: {
-    label: "Reconnecting",
+    label: "正在重新连接",
     variant: "warning",
     icon: TriangleAlertIcon,
     rowClassName: "bg-warning/5 text-warning/80"
   },
   paused: {
-    label: "Paused",
+    label: "已暂停",
     variant: "neutral",
     icon: PauseIcon,
     rowClassName: "bg-neutral/5 text-neutral/80"
   },
   ended: {
-    label: "Session Ended",
+    label: "会话已结束",
     variant: "neutral",
     icon: HourglassIcon,
     rowClassName: "bg-neutral/5 text-neutral/80"
@@ -108,7 +108,7 @@ export const LiveStatusRow = ({
             isPending={isRetrying}
             onClick={onRetry}
           >
-            Check Now
+            立即检查
           </Button>
         )}
       </div>
@@ -122,7 +122,7 @@ export const LiveStatusRow = ({
             onClick={onShowNewRequests}
           >
             <ArrowUpIcon />
-            {newRequestCount.toLocaleString()} New {newRequestCount === 1 ? "Request" : "Requests"}
+            {newRequestCount.toLocaleString()} 新建 {newRequestCount === 1 ? "请求" : "请求"}
           </Button>
         </div>
       )}

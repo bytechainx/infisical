@@ -180,15 +180,15 @@ export const crlReasons = [
 ];
 
 export const KEY_USAGES_OPTIONS = [
-  { value: CertKeyUsage.DIGITAL_SIGNATURE, label: "Digital Signature" },
-  { value: CertKeyUsage.KEY_ENCIPHERMENT, label: "Key Encipherment" },
-  { value: CertKeyUsage.NON_REPUDIATION, label: "Non Repudiation" },
-  { value: CertKeyUsage.DATA_ENCIPHERMENT, label: "Data Encipherment" },
-  { value: CertKeyUsage.KEY_AGREEMENT, label: "Key Agreement" },
-  { value: CertKeyUsage.KEY_CERT_SIGN, label: "Certificate Sign" },
-  { value: CertKeyUsage.CRL_SIGN, label: "CRL Sign" },
-  { value: CertKeyUsage.ENCIPHER_ONLY, label: "Encipher Only" },
-  { value: CertKeyUsage.DECIPHER_ONLY, label: "Decipher Only" }
+  { value: CertKeyUsage.DIGITAL_SIGNATURE, label: "数字签名" },
+  { value: CertKeyUsage.KEY_ENCIPHERMENT, label: "密钥加密" },
+  { value: CertKeyUsage.NON_REPUDIATION, label: "不可否认性" },
+  { value: CertKeyUsage.DATA_ENCIPHERMENT, label: "数据加密" },
+  { value: CertKeyUsage.KEY_AGREEMENT, label: "密钥协商" },
+  { value: CertKeyUsage.KEY_CERT_SIGN, label: "证书签名" },
+  { value: CertKeyUsage.CRL_SIGN, label: "CRL 签名" },
+  { value: CertKeyUsage.ENCIPHER_ONLY, label: "仅加密" },
+  { value: CertKeyUsage.DECIPHER_ONLY, label: "仅用于解密" }
 ] as const;
 
 export const NON_SIGNING_KEY_USAGES: readonly string[] = [

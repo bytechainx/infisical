@@ -30,7 +30,7 @@ export const useRegisterPasskey = ({ onStepUpRequired }: Options) => {
 
   const registerPasskey = async (name?: string, verify?: VerifyAttestation): Promise<boolean> => {
     if (!window.PublicKeyCredential) {
-      createNotification({ text: "WebAuthn is not supported on this browser", type: "error" });
+      createNotification({ text: "此浏览器不支持 WebAuthn", type: "error" });
       return false;
     }
 
@@ -48,7 +48,7 @@ export const useRegisterPasskey = ({ onStepUpRequired }: Options) => {
       } else {
         await verifyRegistration({ registrationResponse, name: resolvedName });
       }
-      createNotification({ text: "Passkey registered", type: "success" });
+      createNotification({ text: "通行密钥已注册", type: "success" });
       return true;
     } catch (error) {
       const stepUpChallenge = getMfaStepUpChallenge(error);

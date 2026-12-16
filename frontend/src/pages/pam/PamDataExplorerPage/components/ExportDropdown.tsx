@@ -21,28 +21,28 @@ export function ExportDropdown({ onExport, onCopy, disabled }: Props) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="xs" disabled={disabled} title="Export">
+        <Button variant="ghost" size="xs" disabled={disabled} title="导出">
           <DownloadIcon />
-          Export
+          导出
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
         <DropdownMenuItem onClick={() => onExport("csv")}>
           <DownloadIcon className="size-3.5" />
-          Download as CSV
+          下载为 CSV
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => onExport("json")}>
           <DownloadIcon className="size-3.5" />
-          Download as JSON
+          下载为 JSON
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => onCopy("csv")}>
           <ClipboardCopyIcon className="size-3.5" />
-          Copy as CSV
+          复制为 CSV
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => onCopy("json")}>
           <ClipboardCopyIcon className="size-3.5" />
-          Copy as JSON
+          复制为 JSON
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

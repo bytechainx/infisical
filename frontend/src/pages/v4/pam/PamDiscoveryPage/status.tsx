@@ -5,9 +5,9 @@ const STATUS: Record<
   string,
   { label: string; tone: "ok" | "bad" | "neutral"; icon: "check-c" | "alert-c" | "sync" }
 > = {
-  running: { label: "Running", tone: "neutral", icon: "sync" },
-  completed: { label: "Healthy", tone: "ok", icon: "check-c" },
-  failed: { label: "Failed", tone: "bad", icon: "alert-c" }
+  running: { label: "运行中", tone: "neutral", icon: "sync" },
+  completed: { label: "健康", tone: "ok", icon: "check-c" },
+  failed: { label: "失败", tone: "bad", icon: "alert-c" }
 };
 
 const RUN_LABELS: Record<string, string> = {
@@ -29,7 +29,7 @@ export const DiscoveryStatus = ({
   if (!meta)
     return (
       <StatusText icon="minus" size="sm">
-        {run ? (status ?? "Unknown") : "Never scanned"}
+        {run ? (status ?? "未知") : "从未扫描"}
       </StatusText>
     );
   const label = run ? (RUN_LABELS[status!] ?? meta.label) : meta.label;

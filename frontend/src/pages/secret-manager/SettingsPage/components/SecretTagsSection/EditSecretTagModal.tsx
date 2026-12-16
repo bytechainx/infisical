@@ -30,7 +30,7 @@ const schema = z.object({
     .string()
     .trim()
     .refine((value) => value === "" || /^#[0-9A-Fa-f]{6}$/.test(value), {
-      message: "Tag Color must be empty or a six-digit hex color"
+      message: "标签颜色必须为空或为 6 位十六进制颜色值"
     })
 });
 
@@ -67,7 +67,7 @@ export const EditSecretTagModal = ({ tag, isOpen, onOpenChange }: Props) => {
     });
 
     onOpenChange(false);
-    createNotification({ text: "Successfully updated tag", type: "success" });
+    createNotification({ text: "标签更新成功", type: "success" });
   };
 
   return (
@@ -80,8 +80,8 @@ export const EditSecretTagModal = ({ tag, isOpen, onOpenChange }: Props) => {
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Edit Tag</DialogTitle>
-          <DialogDescription>Update the tag slug or color for this project.</DialogDescription>
+          <DialogTitle>编辑标签</DialogTitle>
+          <DialogDescription>更新此项目的标签 Slug 或颜色。</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
           <Controller
@@ -89,10 +89,10 @@ export const EditSecretTagModal = ({ tag, isOpen, onOpenChange }: Props) => {
             name="slug"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="edit-tag-slug">Tag Slug</FieldLabel>
+                <FieldLabel htmlFor="edit-tag-slug">标签 Slug</FieldLabel>
                 <Input
                   id="edit-tag-slug"
-                  placeholder="Type your tag slug"
+                  placeholder="输入您的标签 Slug"
                   isError={Boolean(error)}
                   {...field}
                 />
@@ -105,7 +105,7 @@ export const EditSecretTagModal = ({ tag, isOpen, onOpenChange }: Props) => {
             name="color"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Tag Color</FieldLabel>
+                <FieldLabel>标签颜色</FieldLabel>
                 <ColorPicker {...field} isError={Boolean(error)} />
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -114,7 +114,7 @@ export const EditSecretTagModal = ({ tag, isOpen, onOpenChange }: Props) => {
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -123,7 +123,7 @@ export const EditSecretTagModal = ({ tag, isOpen, onOpenChange }: Props) => {
               isPending={isSubmitting}
               isDisabled={isSubmitting || !tag}
             >
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>

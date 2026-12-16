@@ -50,25 +50,25 @@ export const PamAccessControlPage = () => {
 
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title="Access Control" />
+      <PageTitle title="访问控制" />
       <PageHeader
         scope={ProjectType.PAM}
         icon={Shield}
-        title="Access Control"
-        description="Manage members, groups, and identities."
+        title="访问控制"
+        description="管理成员、用户组和身份。"
       />
       <Tabs value={selectedTab} onValueChange={updateTab}>
-        <TabsList variant="pam" aria-label="PAM access control sections">
+        <TabsList variant="pam" aria-label="PAM 访问控制分区">
           <TabsTrigger value={PamAccessControlTab.Members}>
-            Members
+            成员
             <Badge variant="pam">{members.length}</Badge>
           </TabsTrigger>
           <TabsTrigger value={PamAccessControlTab.Groups}>
-            Groups
+            组
             <Badge variant="pam">{groups.length}</Badge>
           </TabsTrigger>
           <TabsTrigger value={PamAccessControlTab.Identities}>
-            Identities
+            身份
             <Badge variant="pam">{identitiesData?.totalCount ?? 0}</Badge>
           </TabsTrigger>
         </TabsList>

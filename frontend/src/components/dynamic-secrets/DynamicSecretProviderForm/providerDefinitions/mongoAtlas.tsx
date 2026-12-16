@@ -40,9 +40,9 @@ import {
 } from "./mongoAtlasContract";
 
 const MONGO_ATLAS_SCOPE_TYPES = [
-  { label: "Cluster", value: "CLUSTER" },
-  { label: "Data Lake", value: "DATA_LAKE" },
-  { label: "Stream", value: "STREAM" }
+  { label: "集群", value: "CLUSTER" },
+  { label: "数据湖", value: "DATA_LAKE" },
+  { label: "流", value: "STREAM" }
 ] as const;
 
 type TMongoAtlasValues = TMongoAtlasCreateValues | TMongoAtlasEditValues;
@@ -51,24 +51,24 @@ const mongoAtlasCredentialFields = [
   {
     name: "inputs.adminPublicKey",
     type: "text",
-    label: "Admin Public Key",
-    placeholder: "Enter Atlas public key",
+    label: "管理员公钥",
+    placeholder: "输入 Atlas 公钥",
     layout: "half"
   },
   {
     name: "inputs.adminPrivateKey",
     type: "secret",
-    label: "Admin Private Key",
-    placeholder: "Enter Atlas private key",
+    label: "管理员私钥",
+    placeholder: "输入 Atlas 私钥",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.groupId",
     type: "text",
-    label: "Group/Project ID",
+    label: "用户组 / 项目 ID",
     placeholder: "507f1f77bcf86cd799439011",
-    description: "Unique 24-hexadecimal digit string that identifies your project."
+    description: "用于标识您项目的唯一 24 位十六进制字符串。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TMongoAtlasValues>[];
 
@@ -85,7 +85,7 @@ const usernameTemplateField = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
   }
 ] satisfies readonly TDynamicSecretProviderField<TMongoAtlasValues>[];
@@ -101,8 +101,8 @@ const MongoAtlasFields = () => {
         id="mongo-atlas-roles"
         presentation="panel"
         surface
-        title="Roles"
-        description="A role may be custom or built in: atlasAdmin, backup, clusterMonitor, dbAdmin, dbAdminAnyDatabase, enableSharding, read, readAnyDatabase, readWrite, or readWriteAnyDatabase."
+        title="角色"
+        description="角色可以是自定义或内置角色：atlasAdmin、backup、clusterMonitor、dbAdmin、dbAdminAnyDatabase、enableSharding、read、readAnyDatabase、readWrite 或 readWriteAnyDatabase。"
       >
         <div className="flex flex-col gap-3">
           {roleFields.fields.map(({ id }, index) => (
@@ -119,7 +119,7 @@ const MongoAtlasFields = () => {
                   return (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`mongo-atlas-role-${index}-database`}>
-                        Database Name
+                        数据库名称
                       </FieldLabel>
                       <Input
                         {...field}
@@ -141,7 +141,7 @@ const MongoAtlasFields = () => {
                   return (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`mongo-atlas-role-${index}-collection`}>
-                        Collection <span className="font-normal text-muted">(optional)</span>
+                        集合 <span className="font-normal text-muted">（可选）</span>
                       </FieldLabel>
                       <Input
                         {...field}
@@ -163,7 +163,7 @@ const MongoAtlasFields = () => {
 
                   return (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor={`mongo-atlas-role-${index}-role`}>Role</FieldLabel>
+                      <FieldLabel htmlFor={`mongo-atlas-role-${index}-role`}>角色</FieldLabel>
                       <Input
                         {...field}
                         id={`mongo-atlas-role-${index}-role`}
@@ -187,7 +187,7 @@ const MongoAtlasFields = () => {
                 <IconButton
                   type="button"
                   variant="outline"
-                  aria-label={`Remove role ${index + 1}`}
+                  aria-label={`移除角色 ${index + 1}`}
                   onClick={() => {
                     const roles = getValues("inputs.roles");
                     if (roles && roles.length > 1) {
@@ -211,7 +211,7 @@ const MongoAtlasFields = () => {
             onClick={() => roleFields.append({ databaseName: "", roleName: "" })}
           >
             <PlusIcon />
-            Add Role
+            添加角色
           </Button>
         </div>
       </DynamicSecretProviderGroup>
@@ -219,17 +219,15 @@ const MongoAtlasFields = () => {
       <DynamicSecretProviderGroup
         id="mongo-atlas-advanced"
         presentation="collapse"
-        title="Advanced"
+        title="高级"
       >
         <DynamicSecretProviderFields fields={usernameTemplateField} />
         <FieldSet>
           <FieldLegend variant="label">
-            Scopes <span className="font-normal text-muted">(optional)</span>
+            范围 <span className="font-normal text-muted">（可选）</span>
           </FieldLegend>
           <FieldDescription id="mongo-atlas-scopes-description">
-            Limit this database user to selected clusters, MongoDB Atlas Data Lakes, or MongoDB
-            Atlas Streams instances. If omitted, MongoDB Cloud grants access to all of them in the
-            project.
+            将此数据库用户限制为所选集群、MongoDB Atlas Data Lake 或 MongoDB Atlas Streams 实例。如果省略，MongoDB Cloud 将授予对项目中所有此类资源的访问权限。
           </FieldDescription>
           <div className="flex flex-col gap-3">
             {scopeFields.fields.map(({ id }, index) => (
@@ -242,17 +240,17 @@ const MongoAtlasFields = () => {
                   name={`inputs.scopes.${index}.name`}
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor={`mongo-atlas-scope-${index}-name`}>Label</FieldLabel>
+                      <FieldLabel htmlFor={`mongo-atlas-scope-${index}-name`}>标签</FieldLabel>
                       <Input
                         {...field}
                         id={`mongo-atlas-scope-${index}-name`}
-                        placeholder="Cluster or data lake ID"
+                        placeholder="集群或数据湖 ID"
                         isError={Boolean(error)}
                         aria-describedby={`mongo-atlas-scope-${index}-name-feedback`}
                       />
                       <FieldFeedback
                         id={`mongo-atlas-scope-${index}-name-feedback`}
-                        description="Human-readable label for the cluster or MongoDB Atlas Data Lake this user can access."
+                        description="此用户可访问的集群或 MongoDB Atlas Data Lake 的可读标签。"
                         error={error?.message}
                       />
                     </Field>
@@ -266,7 +264,7 @@ const MongoAtlasFields = () => {
 
                     return (
                       <Field data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor={`mongo-atlas-scope-${index}-type`}>Type</FieldLabel>
+                        <FieldLabel htmlFor={`mongo-atlas-scope-${index}-type`}>类型</FieldLabel>
                         <Select
                           value={field.value}
                           onValueChange={(value) => {
@@ -304,7 +302,7 @@ const MongoAtlasFields = () => {
                   <IconButton
                     type="button"
                     variant="outline"
-                    aria-label={`Remove scope ${index + 1}`}
+                    aria-label={`移除作用域 ${index + 1}`}
                     onClick={() => scopeFields.remove(index)}
                   >
                     <Trash2Icon />
@@ -321,7 +319,7 @@ const MongoAtlasFields = () => {
               }
             >
               <PlusIcon />
-              Add Scope
+              添加作用域
             </Button>
           </div>
         </FieldSet>

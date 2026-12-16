@@ -115,7 +115,7 @@ export const PkiCollectionModal = ({ popUp, handlePopUpToggle, onComplete }: Pro
     reset();
 
     createNotification({
-      text: `Successfully ${pkiCollection ? "updated" : "created"} PKI collection`,
+      text: `已成功 ${pkiCollection ? "updated" : "created"} PKI 集合`,
       type: "success"
     });
   };
@@ -139,8 +139,8 @@ export const PkiCollectionModal = ({ popUp, handlePopUpToggle, onComplete }: Pro
       >
         <DialogContent isPending={isSubmitting}>
           <DialogHeader>
-            <DialogTitle>{`${pkiCollection ? "Edit" : "Create"} Certificate Collection`}</DialogTitle>
-            <DialogDescription>Configure the certificate collection.</DialogDescription>
+            <DialogTitle>{`${pkiCollection ? "Edit" : "Create"} 证书集合`}</DialogTitle>
+            <DialogDescription>配置证书集合。</DialogDescription>
           </DialogHeader>
           <form
             onSubmit={handleSubmit(onFormSubmit)}
@@ -155,13 +155,13 @@ export const PkiCollectionModal = ({ popUp, handlePopUpToggle, onComplete }: Pro
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`${formId}-name`}>
-                        Name <span className="text-danger">*</span>
+                        名称 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Input
                         isError={Boolean(error)}
                         id={`${formId}-name`}
                         {...field}
-                        placeholder="My Certificate Collection"
+                        placeholder="我的证书集合"
                         autoComplete="off"
                         name="pki-collection-name"
                       />
@@ -175,12 +175,12 @@ export const PkiCollectionModal = ({ popUp, handlePopUpToggle, onComplete }: Pro
                   name="description"
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor={`${formId}-description`}>Description</FieldLabel>
+                      <FieldLabel htmlFor={`${formId}-description`}>描述</FieldLabel>
                       <Input
                         isError={Boolean(error)}
                         id={`${formId}-description`}
                         {...field}
-                        placeholder="A collection to house certificates for ACME device"
+                        placeholder="用于存放 ACME 设备证书的集合"
                       />
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -190,10 +190,10 @@ export const PkiCollectionModal = ({ popUp, handlePopUpToggle, onComplete }: Pro
             </DialogBody>
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="ghost">Cancel</Button>
+                <Button variant="ghost">取消</Button>
               </DialogClose>
               <Button variant="project" type="submit" isPending={isSubmitting}>
-                {pkiCollection ? "Update" : "Create"}
+                {pkiCollection ? "更新" : "创建"}
               </Button>
             </DialogFooter>
           </form>
@@ -203,8 +203,8 @@ export const PkiCollectionModal = ({ popUp, handlePopUpToggle, onComplete }: Pro
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes will be lost."
+        title="放弃更改？"
+        description="您的未保存更改将会丢失。"
       />
     </>
   );

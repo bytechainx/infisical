@@ -110,8 +110,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         <button
           type="button"
           tabIndex={-1}
-          aria-label={`Use suggested value ${suggestedValue}`}
-          title="Use suggested value"
+          aria-label={`使用建议值 ${suggestedValue}`}
+          title="使用建议值"
           className="absolute top-1/2 right-2 hidden -translate-y-1/2 cursor-pointer peer-placeholder-shown:flex peer-read-only:hidden peer-disabled:hidden"
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => {
@@ -119,10 +119,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             inputRef.current?.focus();
           }}
         >
-          <Kbd>Tab</Kbd>
+          <Kbd>标签页</Kbd>
         </button>
         <span id={suggestionHintId} className="sr-only">
-          When the field is empty, press Tab to use the suggested value.
+          字段为空时，按 Tab 键可使用建议值。
         </span>
       </div>
     );

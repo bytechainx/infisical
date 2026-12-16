@@ -23,9 +23,9 @@ import { useOrganization, useProject } from "@app/context";
 import { useSaveIntegrationAccessToken } from "@app/hooks/api";
 
 const schema = z.object({
-  authToken: z.string().trim().min(1, { message: "Rundeck Auth Token is required" }),
+  authToken: z.string().trim().min(1, { message: "Rundeck 身份验证令牌为必填项" }),
   rundeckURL: z.string().trim().min(1, {
-    message: "Rundeck URL is required"
+    message: "Rundeck URL 为必填项"
   })
 });
 
@@ -76,7 +76,7 @@ export const RundeckAuthorizePage = () => {
   };
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Rundeck Integration" />
+      <PageTitle title="授权 Rundeck 集成" />
       <form onSubmit={handleSubmit(onFormSubmit)} className="w-full max-w-lg">
         <Card>
           <CardHeader>
@@ -85,14 +85,13 @@ export const RundeckAuthorizePage = () => {
                 src="/images/integrations/Rundeck.svg"
                 height={30}
                 width={30}
-                alt="Rundeck logo"
+                alt="Rundeck 徽标"
               />
-              Rundeck Integration
+              Rundeck 集成
               <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cicd/rundeck" />
             </CardTitle>
             <CardDescription>
-              After adding your URL and auth token, you will be prompted to set up an integration
-              for a particular Infisical project and environment.
+              添加 URL 和认证令牌后，系统将提示您为特定的 Infisical 项目和环境设置集成。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -122,7 +121,7 @@ export const RundeckAuthorizePage = () => {
               name="authToken"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="RundeckAuthorizePage-field-2">Rundeck Auth Token</FieldLabel>
+                  <FieldLabel htmlFor="RundeckAuthorizePage-field-2">Rundeck 身份验证令牌</FieldLabel>
                   <Input
                     id="RundeckAuthorizePage-field-2"
                     aria-describedby="RundeckAuthorizePage-field-2-feedback"
@@ -141,7 +140,7 @@ export const RundeckAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end border-t pt-4">
             <Button type="submit" isPending={isLoading} variant="project">
-              Connect to Rundeck
+              连接到 Rundeck
             </Button>
           </CardFooter>
         </Card>

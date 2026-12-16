@@ -73,10 +73,9 @@ export const SetKeystorePasswordDialog = ({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isChange ? "Change Password" : "Set Password"}</DialogTitle>
+          <DialogTitle>{isChange ? "更改密码" : "设置密码"}</DialogTitle>
           <DialogDescription>
-            The password for <span className="font-mono text-foreground">{filePath}</span>. The file
-            is scanned again as soon as you save.
+            密码适用于 <span className="font-mono text-foreground">{filePath}</span>。保存后将立即重新扫描该文件。
           </DialogDescription>
         </DialogHeader>
         <form
@@ -86,7 +85,7 @@ export const SetKeystorePasswordDialog = ({
           }}
         >
           <Field>
-            <FieldLabel>Keystore Password</FieldLabel>
+            <FieldLabel>密钥库密码</FieldLabel>
             <InputGroup>
               <InputGroupInput
                 type={isRevealed ? "text" : "password"}
@@ -99,7 +98,7 @@ export const SetKeystorePasswordDialog = ({
               <InputGroupAddon align="inline-end">
                 <InputGroupButton
                   size="xs"
-                  aria-label={isRevealed ? "Hide password" : "Show password"}
+                  aria-label={isRevealed ? "隐藏密码" : "显示密码"}
                   onClick={() => setIsRevealed((prev) => !prev)}
                 >
                   {isRevealed ? <EyeOffIcon /> : <EyeIcon />}
@@ -107,7 +106,7 @@ export const SetKeystorePasswordDialog = ({
               </InputGroupAddon>
             </InputGroup>
             <FieldDescription>
-              Stored encrypted and only used to open this file. Private keys aren&apos;t imported.
+              将加密存储且仅用于打开此文件。不会导入私钥。
             </FieldDescription>
           </Field>
           <DialogFooter className="mt-6">
@@ -117,7 +116,7 @@ export const SetKeystorePasswordDialog = ({
               onClick={() => onOpenChange(false)}
               isDisabled={updateInstallation.isPending}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -125,7 +124,7 @@ export const SetKeystorePasswordDialog = ({
               isDisabled={!password || updateInstallation.isPending}
               isPending={updateInstallation.isPending}
             >
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>

@@ -90,7 +90,7 @@ export const ConnectSignerSheet = ({
     <MultiStep
       variant="sheet"
       size="lg"
-      title={`Set up signing for ${signer.name}`}
+      title={`为 ${signer.name} 设置签名`}
       badges={
         <>
           <SignerStatusBadge signer={signer} />
@@ -105,61 +105,61 @@ export const ConnectSignerSheet = ({
       onComplete={onClose}
       steps={[
         {
-          title: "Choose a tool",
-          heading: "Choose your signing tool",
-          summary: method === "ksp" ? "Windows signtool" : "Standard signing tools",
+          title: "选择工具",
+          heading: "选择您的签名工具",
+          summary: method === "ksp" ? "Windows signtool" : "标准签名工具",
           description:
-            "Infisical plugs into the tool you already sign with, and the private key stays in Infisical.",
+            "Infisical 可无缝集成到您现有的签名工具中，同时私钥始终保留在 Infisical 内。",
           content: (
             <RadioGroup
               columns={2}
-              aria-label="Signing tool"
+              aria-label="签名工具"
               value={method}
               onValueChange={(next) => setMethod(next as Method)}
             >
               <RadioGroupCard
                 value="pkcs11"
                 media={<Icon name="terminal" />}
-                title="Standard signing tools"
-                description="jarsigner, osslsigncode, cosign and other common tools on Linux, macOS and Windows, through the Infisical PKCS#11 module."
+                title="标准签名工具"
+                description="通过 Infisical PKCS#11 模块在 Linux、macOS 和 Windows 上使用 jarsigner、osslsigncode、cosign 及其他常用工具。"
               />
               <RadioGroupCard
                 value="ksp"
                 media={<Icon name="monitor" />}
                 title="Windows signtool"
-                description="Native Windows Authenticode signing with Microsoft signtool, through the Infisical Key Storage Provider."
+                description="通过 Infisical Key Storage Provider 使用 Microsoft signtool 进行原生 Windows Authenticode 签名。"
               />
             </RadioGroup>
           )
         },
         {
-          title: "Authentication",
-          heading: "Choose how you authenticate",
-          summary: authMethod === "token" ? "Your credentials" : "Machine identity",
+          title: "认证",
+          heading: "选择身份验证方式",
+          summary: authMethod === "token" ? "您的凭据" : "机器身份",
           content: (
             <RadioGroup
               columns={2}
-              aria-label="Authentication"
+              aria-label="认证"
               value={authMethod}
               onValueChange={(next) => setAuthMethod(next as AuthMethod)}
             >
               <RadioGroupCard
                 value="token"
                 media={<Icon name="key" />}
-                title="Use my credentials"
-                description="Sign as yourself with your own access token. Quickest to set up, but temporary because the token expires."
+                title="使用我的凭据"
+                description="使用您自己的访问令牌以您的身份进行签名。设置最快捷，但属于临时方式，因为令牌会过期。"
               />
               <RadioGroupCard
                 value="machine-identity"
                 media={<Icon name="machine" />}
-                title="Use a machine identity"
-                description="Authenticate with a machine identity's Universal Auth credentials. Best for CI/CD and unattended signing."
+                title="使用机器身份"
+                description="使用机器身份的 Universal Auth 凭据进行认证。最适合 CI/CD 和无人值守签名。"
               />
             </RadioGroup>
           )
         },
         {
-          title: "Install and sign",
+          title: "安装并签名",
           description: (
             <DocumentationLink
               href={method === "ksp" ? CODE_SIGNING_DOCS.ksp : CODE_SIGNING_DOCS.pkcs11}
@@ -171,40 +171,39 @@ export const ConnectSignerSheet = ({
               <Stack gap={24}>
                 <SubStep
                   index={1}
-                  title="Download the provider"
-                  description="Download the Key Storage Provider DLL for 64-bit Windows."
+                  title="下载提供程序"
+                  description="下载适用于 64 位 Windows 的密钥存储提供程序 DLL。"
                 >
                   <Command snippet={kspDownloadSnippet()} />
                 </SubStep>
                 <SubStep
                   index={2}
-                  title="Register with Windows"
-                  description="Copies the DLL into System32 and adds the registry entries. Run as Administrator once per machine, then reboot so Windows loads it. Signing also needs signtool, from the Windows SDK."
+                  title="向 Windows 注册"
+                  description="将 DLL 复制到 System32 并添加注册表项。请在每台机器上以管理员身份运行一次，然后重启以便 Windows 加载。签名还需要 Windows SDK 中的 signtool。"
                 >
                   <Command snippet={kspRegisterSnippet()} />
                 </SubStep>
-                <SubStep index={3} title="Configure" description={configureDescription}>
+                <SubStep index={3} title="配置" description={configureDescription}>
                   <Command snippet={kspConfigureSnippet(serverUrl, auth)} />
                   <Muted>{authNote}</Muted>
                 </SubStep>
                 <SubStep
                   index={4}
-                  title="Add the signer's certificate"
-                  description="Run this to save the certificate. signtool reads it with /f."
+                  title="添加签名者证书"
+                  description="运行此命令以保存证书。signtool 将通过 /f 参数读取该证书。"
                 >
                   {canExport ? (
                     <Command snippet={kspCertSnippet(signer.name, certificate?.certificatePem)} />
                   ) : (
                     <Muted>
-                      You need the Export certificate permission to see this certificate. Ask a
-                      signer administrator to export it for you.
+                      您需要拥有“导出证书”权限才能查看此证书。请联系签名者管理员为您导出。
                     </Muted>
                   )}
                 </SubStep>
                 <SubStep
                   index={5}
-                  title="Sign"
-                  description="The signer is selected by name with /kc."
+                  title="签名"
+                  description="通过 /kc 按名称选择签名者。"
                 >
                   <Command snippet={kspSignSnippet(signer.name)} />
                 </SubStep>
@@ -213,12 +212,12 @@ export const ConnectSignerSheet = ({
               <Stack gap={24}>
                 <SubStep
                   index={1}
-                  title="Install the module"
-                  description="Download and extract the module for your platform. It unpacks to libinfisical-pkcs11-<os>-<arch>, which is the module path used below."
+                  title="安装模块"
+                  description="下载并解压适用于您平台的模块。解压后为 libinfisical-pkcs11-<os>-<arch>，即为下方使用的模块路径。"
                 >
                   <Tabs
                     variant="segmented"
-                    label="Platform"
+                    label="平台"
                     value={os}
                     onValueChange={(next) => setOs(next as OS)}
                     tabs={[
@@ -229,18 +228,18 @@ export const ConnectSignerSheet = ({
                   />
                   <Command snippet={pkcs11InstallSnippet(os)} />
                 </SubStep>
-                <SubStep index={2} title="Configure" description={configureDescription}>
+                <SubStep index={2} title="配置" description={configureDescription}>
                   <Command snippet={pkcs11ConfigureSnippet(os, serverUrl, auth)} />
                   <Muted>{authNote}</Muted>
                 </SubStep>
                 <SubStep
                   index={3}
-                  title="Sign"
-                  description="Sign with your tool. The signer is selected by its name."
+                  title="签名"
+                  description="使用您的工具进行签名。系统将按名称选择签名者。"
                 >
                   <Tabs
                     variant="segmented"
-                    label="Signing tool"
+                    label="签名工具"
                     value={tool}
                     onValueChange={(next) => setTool(next as Pkcs11Tool)}
                     tabs={[
@@ -251,7 +250,7 @@ export const ConnectSignerSheet = ({
                   />
                   {tool === "jarsigner" && (
                     <>
-                      <Muted>First, point a SunPKCS11 config at the module.</Muted>
+                      <Muted>首先，将 SunPKCS11 配置指向该模块。</Muted>
                       <Command snippet={jarsignerConfigSnippet(os)} />
                     </>
                   )}

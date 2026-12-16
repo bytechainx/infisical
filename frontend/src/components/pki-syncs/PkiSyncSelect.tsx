@@ -32,7 +32,7 @@ const SyncCard = ({ destination, onClick }: { destination: PkiSync; onClick: () 
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex h-9 w-9 items-center justify-center rounded-md bg-surface-hover">
-          <ProviderIcon icon={image} alt={`${name} logo`} className="h-6 w-6 object-contain" />
+          <ProviderIcon icon={image} alt={`${name} 徽标`} className="h-6 w-6 object-contain" />
         </div>
         <span className="text-[10px] font-medium tracking-wider text-muted uppercase">
           {category}
@@ -81,7 +81,7 @@ export const PkiSyncSelect = ({ onSelect }: Props) => {
     return (
       <div className="flex h-full flex-col items-center justify-center py-10">
         <Loader2Icon className="size-8 animate-spin text-accent" />
-        <p className="mt-4 text-sm text-muted">Loading options...</p>
+        <p className="mt-4 text-sm text-muted">正在加载选项...</p>
       </div>
     );
   }
@@ -95,7 +95,7 @@ export const PkiSyncSelect = ({ onSelect }: Props) => {
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search options..."
+          placeholder="搜索选项..."
         />
       </InputGroup>
 
@@ -115,30 +115,30 @@ export const PkiSyncSelect = ({ onSelect }: Props) => {
             <EmptyMedia variant="icon">
               <Search />
             </EmptyMedia>
-            <EmptyTitle>No matching services</EmptyTitle>
-            <EmptyDescription>Try a different search term.</EmptyDescription>
+            <EmptyTitle>无匹配的服务</EmptyTitle>
+            <EmptyDescription>试试其他搜索词。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}
 
       <p className="text-xs text-muted">
-        Don&apos;t see the third-party service you&apos;re looking for?{" "}
+        找不到您要找的第三方服务？{" "}
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://community.infisical.com"
           className="underline underline-offset-2 hover:text-foreground"
         >
-          Let us know in the community forum
+          在社区论坛告诉我们
         </a>{" "}
-        or{" "}
+        或{" "}
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://github.com/Infisical/infisical/discussions"
           className="underline underline-offset-2 hover:text-foreground"
         >
-          request it on GitHub
+          在 GitHub 上申请
         </a>
         .
       </p>

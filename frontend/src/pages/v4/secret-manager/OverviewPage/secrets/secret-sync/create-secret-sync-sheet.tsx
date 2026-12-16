@@ -106,7 +106,7 @@ const formTabs = (destination: SecretSync, destinationName: string) => [
   {
     name: "Source",
     key: "source",
-    title: "Source secrets",
+    title: "源密钥",
     rightDescription: "The environment and path set which secrets this sync pushes.",
     fields:
       destination === SecretSync.AzureEntraIdScim
@@ -116,42 +116,42 @@ const formTabs = (destination: SecretSync, destinationName: string) => [
   {
     name: "Destination",
     key: "destination",
-    title: `Connect to ${destinationName}`,
+    title: `连接到 ${destinationName}`,
     rightDescription: `Where in ${destinationName} Infisical writes secrets.`,
     fields: ["connection", "destinationConfig"]
   },
   {
     name: "Initial sync",
     key: "initialSync",
-    title: "Initial sync behavior",
+    title: "初始同步行为",
     rightDescription: "Applies to the first run only. Later runs follow your sync options.",
     fields: ["syncOptions"]
   },
   {
     name: "Sync options",
     key: "options",
-    title: "Sync options",
+    title: "同步选项",
     rightDescription: "These apply on every run.",
     fields: ["syncOptions"]
   },
   {
     name: "Details",
     key: "details",
-    title: "Sync details",
+    title: "同步详情",
     rightDescription: "The description shows as a tooltip in the sync list.",
     fields: ["name", "description"]
   },
   {
     name: "Alerts",
     key: "alerts",
-    title: "Failure alert",
+    title: "失败告警",
     rightDescription: "You can change this alert later from the sync's page.",
     fields: FAILURE_ALERT_FIELDS
   },
   {
     name: "Review",
     key: "review",
-    title: "Review and create",
+    title: "检查并创建",
     rightDescription: "You can edit these settings later.",
     fields: [] as string[]
   }
@@ -182,7 +182,7 @@ function ProviderPicker({ onSelect }: { onSelect: (destination: SecretSync) => v
     }
     onSelect(destination);
   };
-  if (isPending) return <Loader label="Loading providers" />;
+  if (isPending) return <Loader label="正在加载提供程序" />;
   if (error)
     return (
       <EmptyState
@@ -190,10 +190,10 @@ function ProviderPicker({ onSelect }: { onSelect: (destination: SecretSync) => v
         size="sm"
         media="bare"
         icon="alert"
-        title="Couldn't load providers"
+        title="无法加载提供商"
         actions={
           <Button variant="outline" onClick={() => refetch()}>
-            Try again
+            重试
           </Button>
         }
       />
@@ -222,7 +222,7 @@ function ProviderPicker({ onSelect }: { onSelect: (destination: SecretSync) => v
         mediaStyle="logo"
         onSelect={(destination) => choose(destination as SecretSync)}
         searchLabel="Search secret sync providers"
-        searchPlaceholder="Search providers like AWS, Vercel, GitHub Actions, Vault..."
+        searchPlaceholder="搜索提供方，例如 AWS、Vercel、GitHub Actions、Vault..."
         allLabel="All providers"
         noun="providers"
       />
@@ -247,11 +247,11 @@ function IncludeSubfoldersSwitch({
   return (
     <Switch
       layout="row"
-      label="Include secrets from all subfolders"
+      label="包含所有子文件夹中的密钥"
       description={
         supportsFolderStructure
-          ? "Includes every nested folder. You choose how folders map to the destination in the next step."
-          : "Includes every nested folder. Secret names must be unique across them."
+          ? "包含所有嵌套文件夹。您可以在下一步选择如何将文件夹映射到目标位置。"
+          : "包含所有嵌套文件夹。密钥名称在所有文件夹中必须唯一。"
       }
       checked={checked}
       onCheckedChange={(next) => {
@@ -285,9 +285,9 @@ export function SourceFields({
       <Controller
         name="environment"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Environment" error={error?.message}>
+          <SyncField label="环境" error={error?.message}>
             <Combobox
-              label="Environment"
+              label="环境"
               value={field.value?.slug ?? ""}
               onValueChange={(slug) =>
                 field.onChange(environments.find((environment) => environment.slug === slug))
@@ -296,13 +296,13 @@ export function SourceFields({
                 value: environment.slug,
                 label: environment.name
               }))}
-              placeholder="Select environment..."
+              placeholder="选择环境..."
               invalid={Boolean(error)}
             />
           </SyncField>
         )}
       />
-      <TextField name="secretPath" label="Secret path" placeholder="/" />
+      <TextField name="secretPath" label="密钥路径" placeholder="/" />
       {Source ? (
         <Source />
       ) : (
@@ -316,9 +316,8 @@ export function SourceFields({
                 supportsFolderStructure={supportsFolderStructure}
               />
               {Boolean(field.value) && canImport(destination) && (
-                <Alert tone="warn" title="Initial sync is set to overwrite the destination">
-                  A sync that includes subfolders cannot import secrets from the destination into
-                  Infisical, because there is no single folder to import them into.
+                <Alert tone="warn" title="初始同步已设置为覆盖目标">
+                  包含子文件夹的同步无法将密钥从目标导入 Infisical，因为没有单一的目标文件夹可供导入。
                 </Alert>
               )}
               {Boolean(includeAllSubFolders) &&
@@ -327,12 +326,12 @@ export function SourceFields({
                   <RecursiveConflictsAlert
                     conflicts={conflicts}
                     tone="warn"
-                    description="Turn on Preserve folder structure in the destination settings to keep each secret at its own path, or rename or move one secret in each pair."
+                    description="在目标设置中开启“保留文件夹结构”以使每个密钥保持在各自路径下，或重命名、移动每对冲突密钥中的一个。"
                   />
                 ) : (
                   <RecursiveConflictsAlert
                     conflicts={conflicts}
-                    description="This destination stores secrets in a single flat list, so each name can be used only once. Rename or move one secret in each pair, or point the sync at a narrower secret path."
+                    description="此目标以单一扁平列表存储密钥，因此每个名称只能使用一次。请重命名或移动每对重复项中的一个密钥，或将同步指向更具体的密钥路径。"
                   />
                 ))}
             </Stack>
@@ -424,7 +423,7 @@ function InitialSyncExample({
   return (
     <Card variant="framed" size="sm" flush title={<span title={title}>{title}</span>}>
       <DataTable
-        label="What the first sync does to each secret"
+        label="首次同步对每个密钥执行的操作"
         rows={[...rows].sort((a, b) => Number(isUnchanged(a)) - Number(isUnchanged(b)))}
         getRowId={(row) => row.key}
         empty="Neither side has secrets yet"
@@ -432,7 +431,7 @@ function InitialSyncExample({
         columns={[
           {
             id: "key",
-            header: "Key",
+            header: "密钥",
             primary: true,
             mono: true,
             grow: true,
@@ -490,10 +489,10 @@ function InitialSyncAlerts({
       text
     );
   return (
-    <Alert tone="warn" title="External secrets will be deleted">
-      Anything in {nameOf(values.destination)} not in Infisical will be removed. To keep them,{" "}
+    <Alert tone="warn" title="外部密钥将被删除">
+      位于以下位置的任意内容 {nameOf(values.destination)} 不在 Infisical 中的内容将被移除。如需保留，{" "}
       {remedy("import from provider", onGoToInitialSync)},{" "}
-      {remedy("customize key names", onGoToOptions)}, or{" "}
+      {remedy("customize key names", onGoToOptions)}，或{" "}
       {remedy("prevent secret deletion", onGoToOptions)}.
     </Alert>
   );
@@ -514,32 +513,28 @@ export function InitialSyncFields() {
   return (
     <Stack gap={16}>
       {includeAllSubFolders && importable && (
-        <Alert tone="info" title="Importing secrets is not supported with subfolders">
-          With subfolders included, there is no single folder to import into. Turn off subfolders on
-          the Source step to import.
+        <Alert tone="info" title="包含子文件夹时不支持导入密钥">
+          包含子文件夹时，无法确定单一的导入目标文件夹。请在“源”步骤中关闭子文件夹选项后再执行导入。
         </Alert>
       )}
       {!vercelSensitive && !includeAllSubFolders && !importable && (
-        <Alert tone="warn" title="Importing secrets is not supported">
-          {destinationName} only supports overwrite.
+        <Alert tone="warn" title="不支持导入密钥">
+          {destinationName} 仅支持覆盖。
           {!values.syncOptions?.disableSecretDeletion &&
             !values.syncOptions?.keySchema &&
-            " Secrets not in Infisical will be removed. Add a key schema or prevent secret deletion to keep them."}
+            "不在 Infisical 中的密钥将被移除。请添加密钥架构或禁止删除密钥以保留它们。"}
         </Alert>
       )}
       {vercelSensitive && (
-        <Alert tone="warn" title="Overwrite only">
-          Vercel can&apos;t read sensitive secrets back, so Infisical must overwrite the
-          destination.
+        <Alert tone="warn" title="仅覆盖">
+          Vercel 无法回读敏感密钥，因此 Infisical 必须覆盖目标位置。
         </Alert>
       )}
       {destination === SecretSync.Vercel &&
         !vercelSensitive &&
         current !== SecretSyncInitialSyncBehavior.OverwriteDestination && (
-          <Alert tone="warn" title="Limited import for team-scoped syncs">
-            Only shared environment variables whose scope exactly matches this sync&apos;s targets
-            (environments, projects, and Apply to all Custom Environments) are imported. Broader or
-            per-environment variables are not.
+          <Alert tone="warn" title="团队级同步的受限导入">
+            仅导入作用域与本次同步目标（环境、项目以及“应用到所有自定义环境”）完全匹配的共享环境变量。作用域更广或按环境分开的变量不会被导入。
           </Alert>
         )}
       <Controller
@@ -550,7 +545,7 @@ export function InitialSyncFields() {
               value={field.value}
               onValueChange={field.onChange}
               className={styles.choiceGroup}
-              aria-label="Initial sync behavior"
+              aria-label="初始同步行为"
             >
               {keys.map((key) => {
                 const { title, description } = initialSyncCopy(key, destinationName);
@@ -577,7 +572,7 @@ export function InitialSyncFields() {
             </RadioGroup>
             {field.value && (
               <Stack gap={8}>
-                <span className={flowStyles.eyebrow}>Example</span>
+                <span className={flowStyles.eyebrow}>示例</span>
                 <InitialSyncExample
                   rows={EXAMPLE[variantOf(field.value)]}
                   title={initialSyncCopy(field.value, destinationName).title}
@@ -609,8 +604,8 @@ function KeySchemaField({ destinationName }: { destinationName: string }) {
     <Stack gap={16}>
       <Switch
         layout="row"
-        label="Customize key names"
-        description={`A prefix or suffix marks the keys Infisical manages in ${destinationName}. Other keys are left alone.`}
+        label="自定义密钥名称"
+        description={`前缀或后缀用于标记 Infisical 在 ${destinationName} 中管理的键。其他键将保持不变。`}
         checked={enabled || hasError}
         onCheckedChange={(checked) => {
           setEnabled(checked);
@@ -627,14 +622,14 @@ function KeySchemaField({ destinationName }: { destinationName: string }) {
           render={({ field, fieldState: { error } }) => (
             <Stack gap={12}>
               <SyncField
-                label="Key schema"
+                label="键模式"
                 help={
                   <DocumentationLink href={`${DOCS}/overview#key-schemas`} subject="key schemas" />
                 }
                 error={error?.message}
                 description={
                   <>
-                    Use <code>{"{{secretKey}}"}</code> as a placeholder, and optionally{" "}
+                    使用 <code>{"{{secretKey}}"}</code> 作为占位符，并可选择{" "}
                     <code>{"{{environment}}"}</code>.
                   </>
                 }
@@ -679,8 +674,8 @@ export function OptionsFields() {
             <Switch
               ref={field.ref}
               layout="row"
-              label="Prevent secret deletion"
-              description={`Infisical adds and updates secrets in ${destinationName} but never deletes them.`}
+              label="防止删除密钥"
+              description={`Infisical 会在 ${destinationName} 中新增和更新密钥，但绝不会删除它们。`}
               checked={Boolean(field.value)}
               onCheckedChange={(checked) => {
                 if (checked) field.onChange(true);
@@ -696,7 +691,7 @@ export function OptionsFields() {
           <Switch
             ref={field.ref}
             layout="row"
-            label="Auto-sync on changes"
+            label="变更时自动同步"
             checked={Boolean(field.value)}
             onCheckedChange={field.onChange}
           />
@@ -710,20 +705,20 @@ export function OptionsFields() {
       >
         <AlertDialogContent icon="alert">
           <AlertDialogHeader>
-            <AlertDialogTitle>Allow secret deletion</AlertDialogTitle>
+            <AlertDialogTitle>允许删除密钥</AlertDialogTitle>
             <AlertDialogDescription>
-              The sync can then delete secrets in {destinationName} that Infisical does not manage.
+              随后，该同步即可删除以下目标中的密钥： {destinationName} 不受 Infisical 管理的。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep protection on</AlertDialogCancel>
+            <AlertDialogCancel>保持保护开启</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 confirmAllowDeletion?.(false);
                 setConfirmAllowDeletion(undefined);
               }}
             >
-              Allow deletion
+              允许删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -765,11 +760,11 @@ export function DetailsFields() {
         name="name"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Name"
+            label="名称"
             error={error?.message}
             description={
               <>
-                Must be slug-friendly.{" "}
+                必须符合 slug 格式要求。{" "}
                 {suggested && !field.value && (
                   <Button
                     type="button"
@@ -779,7 +774,7 @@ export function DetailsFields() {
                       setValue("name", suggested, { shouldValidate: true, shouldDirty: true })
                     }
                   >
-                    Use {suggested}
+                    使用 {suggested}
                   </Button>
                 )}
               </>
@@ -799,9 +794,9 @@ export function DetailsFields() {
       />
       <TextField
         name="description"
-        label="Description"
+        label="描述"
         optional
-        placeholder="Describe the purpose of this sync..."
+        placeholder="描述此同步的用途..."
         multiline
         rows={4}
       />
@@ -826,7 +821,7 @@ function ReviewFields({
   return (
     <Stack gap={24}>
       <ReviewSection
-        label="Source"
+        label="来源"
         items={[
           ["Environment", values.environment?.name],
           ["Secret path", values.secretPath]
@@ -834,20 +829,19 @@ function ReviewFields({
       />
       <Stack gap={12}>
         {duplicateProject !== undefined && (
-          <Alert tone="warn" title="Duplicate destination detected">
+          <Alert tone="warn" title="检测到重复的目标位置">
             <Stack gap={8}>
               <span>
-                Another secret sync in your organization is already configured with the same
-                destination. This may lead to conflicts or unexpected behavior.
+                您组织中的另一个密钥同步已配置了相同的目标位置。这可能会导致冲突或意外行为。
               </span>
               <span>
-                Duplicate found in project <code>{duplicateProject}</code>.
+                在项目中发现重复项 <code>{duplicateProject}</code>.
               </span>
             </Stack>
           </Alert>
         )}
         <ReviewSection
-          label="Destination"
+          label="目标"
           items={[
             ["Service", <ProviderLabel key="service" kind="secret-sync" value={destination} />],
             ["Connection", values.connection?.name],
@@ -856,7 +850,7 @@ function ReviewFields({
         />
       </Stack>
       <ReviewSection
-        label="Sync options"
+        label="同步选项"
         items={[
           ["Auto-sync", enabledBadge(values.isAutoSyncEnabled)],
           [
@@ -873,14 +867,14 @@ function ReviewFields({
         ]}
       />
       <ReviewSection
-        label="Details"
+        label="详情"
         items={[
           ["Name", values.name],
           ["Description", values.description]
         ]}
       />
       <ReviewSection
-        label="Failure alert"
+        label="失败告警"
         items={failureAlertReviewItems({
           enabled: Boolean(values.isFailureAlertEnabled),
           channels: values.channels ?? [],
@@ -1082,8 +1076,8 @@ export function CreateSecretSyncSheet({
     if (!destination) return;
     if (syncs.some((sync) => sync.project === scope.project && sync.name === data.name)) {
       onToast("bad", {
-        title: "Failed to create secret sync",
-        description: `A secret sync with the name "${data.name}" already exists in this project.`
+        title: "创建密钥同步失败",
+        description: `此项目中已存在名为“${data.name}”的密钥同步。`
       });
       return;
     }
@@ -1106,7 +1100,7 @@ export function CreateSecretSyncSheet({
         syncOptions: data.syncOptions
       },
       {
-        title: `Successfully added ${destinationName} sync`
+        title: `已成功添加 ${destinationName} 同步`
       },
       canManageAlert && data.isFailureAlertEnabled ? data.channels : undefined
     );
@@ -1154,7 +1148,7 @@ export function CreateSecretSyncSheet({
   };
   const steps: MultiStepStep[] = [
     {
-      title: "Provider",
+      title: "提供商",
       summary: destinationName || undefined,
       footer: false,
       content: <ProviderPicker onSelect={select} />
@@ -1225,7 +1219,7 @@ export function CreateSecretSyncSheet({
               <ProviderLogo image={SECRET_SYNC_MAP[destination].image} size={28} />
             ) : undefined
           }
-          title={destination ? `${destinationName} sync` : "Choose a destination"}
+          title={destination ? `${destinationName} 同步` : "选择目标"}
           badges={
             destination ? (
               <DocumentationLink
@@ -1235,9 +1229,9 @@ export function CreateSecretSyncSheet({
             ) : undefined
           }
           description={
-            destination ? undefined : "You can't change the destination later without a new sync."
+            destination ? undefined : "若不创建新同步，后续将无法更改目标位置。"
           }
-          footerStart={isDirty ? <SmallText muted>Unsaved changes</SmallText> : undefined}
+          footerStart={isDirty ? <SmallText muted>未保存的更改</SmallText> : undefined}
           completeLabel="Create sync"
           onComplete={() => {
             setConfirming(true);
@@ -1248,17 +1242,16 @@ export function CreateSecretSyncSheet({
         <AlertDialog open={confirming} onOpenChange={setConfirming}>
           <AlertDialogContent icon="alert">
             <AlertDialogHeader>
-              <AlertDialogTitle>Secret sync behavior</AlertDialogTitle>
+              <AlertDialogTitle>密钥同步行为</AlertDialogTitle>
               <AlertDialogDescription asChild>
                 <div>
                   <Stack gap={8}>
                     <span>
-                      Infisical is the source of truth. Secrets in the destination are overwritten,
-                      including direct edits made there later.
+                      Infisical 是真实数据源。目标位置中的密钥将被覆盖，包括之后在目标位置直接所做的编辑。
                     </span>
                     {willDeleteUnmatched && (
                       <span>
-                        Secrets in {destinationName} that don&apos;t exist in Infisical are deleted.
+                        密钥位于 {destinationName} 在 Infisical 中不存在的将被删除。
                       </span>
                     )}
                   </Stack>
@@ -1266,14 +1259,14 @@ export function CreateSecretSyncSheet({
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction onClick={form.handleSubmit(submit, goToFirstError)}>
-                I understand
+                我已了解
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <DiscardChangesAlertDialog {...discardDialogProps} title="Discard sync setup?" />
+        <DiscardChangesAlertDialog {...discardDialogProps} title="放弃同步设置？" />
       </FormProvider>
     </SyncConnections>
   );

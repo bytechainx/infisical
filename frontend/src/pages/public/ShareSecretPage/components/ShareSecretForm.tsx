@@ -58,22 +58,22 @@ import { SecretSharingAccessType } from "@app/hooks/api/secretSharing";
 import { ms } from "@app/lib/fn/time";
 
 const expiresInOptions = [
-  { label: "5 minutes", value: "5m" },
-  { label: "30 minutes", value: "30m" },
-  { label: "1 hour", value: "1h" },
-  { label: "1 day", value: "1d" },
-  { label: "7 days", value: "7d" },
-  { label: "14 days", value: "14d" },
-  { label: "30 days", value: "30d" }
+  { label: "5 分钟", value: "5m" },
+  { label: "30 分钟", value: "30m" },
+  { label: "1 小时", value: "1h" },
+  { label: "1 天", value: "1d" },
+  { label: "7 天", value: "7d" },
+  { label: "14 天", value: "14d" },
+  { label: "30 天", value: "30d" }
 ];
 
 const MAX_RECIPIENTS = 100;
 const ABSOLUTE_VIEW_CEILING = 1000;
 
 const baseSchema = z.object({
-  name: z.string().max(50, "Name must be 50 characters or fewer.").optional(),
+  name: z.string().max(50, "名称不能超过 50 个字符。").optional(),
   password: z.string().optional(),
-  secret: z.string().min(1, "Enter the value you want to share."),
+  secret: z.string().min(1, "输入您想要共享的值。"),
   expiresIn: z.string(),
   viewLimit: z.string(),
   shouldLimitView: z.boolean(),
@@ -259,8 +259,8 @@ export const ShareSecretForm = ({
 
       createNotification({
         text: requiresAccount
-          ? `If the provided ${recipients.length > 1 ? "emails are" : "email is"} associated with an Infisical account they will receive a link`
-          : `Secret link has been sent to the provided ${recipients.length > 1 ? "emails" : "email"}`,
+          ? `如果提供的 ${recipients.length > 1 ? "emails are" : "email is"} 关联了 Infisical 账户，他们将收到一个链接`
+          : `密钥链接已发送至提供的 ${recipients.length > 1 ? "emails" : "email"}`,
         type: "success"
       });
     } else {
@@ -279,12 +279,12 @@ export const ShareSecretForm = ({
       try {
         await copyToClipboard(link.toString());
         createNotification({
-          text: "Shared secret link copied to clipboard.",
+          text: "共享密钥链接已复制到剪贴板。",
           type: "success"
         });
       } catch {
         createNotification({
-          text: "Secret link created. Copy it below, your browser blocked clipboard access.",
+          text: "已创建密钥链接。您的浏览器阻止了剪贴板访问，请在下方复制。",
           type: "info"
         });
       }
@@ -324,7 +324,7 @@ export const ShareSecretForm = ({
               </div>
               <div className="max-w-sm">
                 <p className="text-lg font-semibold text-foreground">
-                  {result.kind === "link" ? "Secret Link Created" : "Secret Link Sent"}
+                  {result.kind === "link" ? "密钥链接已创建" : "密钥链接已发送"}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-accent">
                   {describeResult(result)}
@@ -344,13 +344,13 @@ export const ShareSecretForm = ({
                   <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border px-3 py-2 text-2xs text-muted">
                     {result.expiresAt && (
                       <span className="inline-flex items-center gap-1.5">
-                        <CalendarClock className="size-3" /> Expires {result.expiresAt}
+                        <CalendarClock className="size-3" /> 到期 {result.expiresAt}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1.5">
                       {result.views === "Unlimited"
-                        ? "Unlimited views"
-                        : `${result.views} view${result.views === "1" ? "" : "s"}`}
+                        ? "无限次查看"
+                        : `${result.views} 个视图${result.views === "1" ? "" : "s"}`}
                     </span>
                   </div>
                 )}
@@ -358,7 +358,7 @@ export const ShareSecretForm = ({
             )}
           </div>,
           <Button variant="project" isFullWidth={isPublic} onClick={() => setResult(null)}>
-            Share Another Secret
+            共享另一个密钥
             <ForwardIcon />
           </Button>
         )}
@@ -378,12 +378,12 @@ export const ShareSecretForm = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor="share-secret-name">
-                      Name <span className="text-xs text-muted italic">- Optional</span>
+                      名称 <span className="text-xs text-muted italic">- 可选</span>
                     </FieldLabel>
                     <Input
                       {...field}
                       id="share-secret-name"
-                      placeholder="API Key"
+                      placeholder="API 密钥"
                       type="text"
                       autoComplete="off"
                       autoCorrect="off"
@@ -391,7 +391,7 @@ export const ShareSecretForm = ({
                       isError={Boolean(error)}
                     />
                     <FieldDescription>
-                      Only visible to your organization, never to the recipient.
+                      仅对您的组织可见，对接收方不可见。
                     </FieldDescription>
                     {error && <FieldError>{error.message}</FieldError>}
                   </Field>
@@ -403,9 +403,9 @@ export const ShareSecretForm = ({
               name="secret"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="share-secret-value">Secret Value</FieldLabel>
+                  <FieldLabel htmlFor="share-secret-value">密钥值</FieldLabel>
                   <SecretInput
-                    placeholder="Enter sensitive data to share via an encrypted link"
+                    placeholder="输入要通过加密链接共享的敏感数据"
                     {...field}
                     id="share-secret-value"
                     isMultiline
@@ -416,8 +416,8 @@ export const ShareSecretForm = ({
                     <div className="flex items-center justify-between gap-4">
                       <FieldDescription>
                         {secretKey
-                          ? "Locked to the stored value. Turn off Include Key to share the value alone."
-                          : "Locked so the link shares the saved contents without edits."}
+                          ? "已锁定为已存储的值。关闭“包含键名”即可仅共享值。"
+                          : "已锁定，链接将直接共享已保存的内容，不可编辑。"}
                       </FieldDescription>
                       {secretKey && (
                         <div className="flex shrink-0 items-center gap-2">
@@ -431,7 +431,7 @@ export const ShareSecretForm = ({
                               setValue("secret", formatSharedValue(isChecked));
                             }}
                           />
-                          <FieldLabel htmlFor="share-secret-include-key">Include Key</FieldLabel>
+                          <FieldLabel htmlFor="share-secret-include-key">包含密钥</FieldLabel>
                         </div>
                       )}
                     </div>
@@ -443,13 +443,13 @@ export const ShareSecretForm = ({
           </FieldSet>
 
           <FieldSet>
-            <FieldLegend variant="label">Expiration</FieldLegend>
+            <FieldLegend variant="label">过期时间</FieldLegend>
             <Controller
               control={control}
               name="expiresIn"
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="share-secret-expires-in">Expires In</FieldLabel>
+                  <FieldLabel htmlFor="share-secret-expires-in">有效期</FieldLabel>
                   <Select value={field.value} onValueChange={(e) => onChange(e)}>
                     <SelectTrigger className="w-full" id="share-secret-expires-in">
                       <SelectValue />
@@ -471,10 +471,10 @@ export const ShareSecretForm = ({
                     </SelectContent>
                   </Select>
                   <FieldDescription>
-                    {resolvedExpiry ? `The link stops working on ${resolvedExpiry}.` : null}
+                    {resolvedExpiry ? `该链接将于 ${resolvedExpiry} 失效。` : null}
                     {isLifetimeCapped && (
                       <span className="mt-0.5 block text-info">
-                        Your organization caps links at{" "}
+                        您的组织将链接数量上限设为{" "}
                         {filteredExpiresInOptions[filteredExpiresInOptions.length - 1].label}.
                       </span>
                     )}
@@ -489,18 +489,18 @@ export const ShareSecretForm = ({
             <AccordionItem value="options" className="border-b-0">
               <AccordionTrigger>
                 <span className="flex w-0 flex-1 items-center gap-3">
-                  <span className="shrink-0">More Options</span>
+                  <span className="shrink-0">更多选项</span>
                   <Separator className="flex-1" />
                   <span className="shrink-0 text-xs font-normal text-muted">
                     {constraintCount === 0
-                      ? "No constraints"
-                      : `${constraintCount} constraint${constraintCount === 1 ? "" : "s"}`}
+                      ? "无约束"
+                      : `${constraintCount} 项约束${constraintCount === 1 ? "" : "s"}`}
                   </span>
                 </span>
               </AccordionTrigger>
               <AccordionContent className="flex flex-col gap-6">
                 <FieldSet className="gap-4">
-                  <FieldLegend className="sr-only">Access</FieldLegend>
+                  <FieldLegend className="sr-only">访问</FieldLegend>
                   {!isViewLimitEnforced && (
                     <Controller
                       control={control}
@@ -515,7 +515,7 @@ export const ShareSecretForm = ({
                             onCheckedChange={onChange}
                           />
                           <FieldLabel htmlFor="share-secret-limit-views" className="flex-auto">
-                            Limit how many times it can be viewed
+                            限制可查看次数
                           </FieldLabel>
                         </Field>
                       )}
@@ -529,13 +529,13 @@ export const ShareSecretForm = ({
                       render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel htmlFor="share-secret-view-limit">
-                            Maximum Views
+                            最大查看次数
                             {isViewLimitEnforced && (
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Lock className="size-3 text-muted" />
                                 </TooltipTrigger>
-                                <TooltipContent>Enforced by your organization</TooltipContent>
+                                <TooltipContent>由您的组织强制执行</TooltipContent>
                               </Tooltip>
                             )}
                           </FieldLabel>
@@ -550,7 +550,7 @@ export const ShareSecretForm = ({
                           />
                           {isViewLimitEnforced && (
                             <FieldDescription className="text-info">
-                              Your organization caps links at {maxSharedSecretViewLimit} view
+                              您的组织将链接数量上限设为 {maxSharedSecretViewLimit} 查看
                               {maxSharedSecretViewLimit === 1 ? "" : "s"}.
                             </FieldDescription>
                           )}
@@ -566,14 +566,14 @@ export const ShareSecretForm = ({
                     render={({ field, fieldState: { error } }) => (
                       <Field>
                         <FieldLabel htmlFor="share-secret-password">
-                          Password <span className="text-xs text-muted italic">- Optional</span>
+                          密码 <span className="text-xs text-muted italic">- 可选</span>
                         </FieldLabel>
                         <InputGroup>
                           <InputGroupInput
                             {...field}
                             id="share-secret-password"
                             name="shared-secret-passphrase"
-                            placeholder="Password"
+                            placeholder="密码"
                             type={isPasswordVisible ? "text" : "password"}
                             autoComplete="off"
                             autoCorrect="off"
@@ -587,7 +587,7 @@ export const ShareSecretForm = ({
                           <InputGroupAddon align="inline-end">
                             <InputGroupButton
                               onClick={setIsPasswordVisible.toggle}
-                              aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+                              aria-label={isPasswordVisible ? "隐藏密码" : "显示密码"}
                             >
                               {isPasswordVisible ? <EyeOff /> : <Eye />}
                             </InputGroupButton>
@@ -605,7 +605,7 @@ export const ShareSecretForm = ({
                       id="share-secret-delivery-heading"
                       className="w-full gap-3 text-sm font-medium text-foreground"
                     >
-                      Delivery
+                      投递
                       <span className="h-px flex-1 bg-border" aria-hidden="true" />
                     </FieldLabel>
                     <Controller
@@ -633,13 +633,13 @@ export const ShareSecretForm = ({
                             }}
                           />
                           <FieldLabel htmlFor="share-secret-org-only" className="flex-auto">
-                            Limit access to people within organization
+                            仅限组织内人员访问
                             {!allowSecretSharingOutsideOrganization && (
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Lock className="size-3 text-muted" />
                                 </TooltipTrigger>
-                                <TooltipContent>Enforced by your organization</TooltipContent>
+                                <TooltipContent>由您的组织强制执行</TooltipContent>
                               </Tooltip>
                             )}
                           </FieldLabel>
@@ -665,14 +665,14 @@ export const ShareSecretForm = ({
                             disabled={isOrgAccess}
                           />
                           <FieldLabel htmlFor="share-secret-allow-external" className="flex-auto">
-                            Allow recipients without an Infisical account
+                            允许没有 Infisical 账户的接收者
                             {!allowSecretSharingOutsideOrganization && (
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <Lock className="size-3 text-muted" />
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  External sharing is disabled by your organization
+                                  您的组织已禁用外部共享
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -688,15 +688,14 @@ export const ShareSecretForm = ({
                       render={({ field, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel htmlFor="share-secret-emails">
-                            Email Recipients{" "}
-                            <span className="text-xs text-muted italic">- Optional</span>
+                            邮件收件人{" "}
+                            <span className="text-xs text-muted italic">- 可选</span>
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <Info className="size-3 cursor-help text-muted" />
                               </TooltipTrigger>
                               <TooltipContent className="max-w-sm">
-                                Each recipient gets their own link. Leave this empty to get one link
-                                you can share yourself.
+                                每位接收者都会获得独立链接。留空则生成一个由您自行分享的链接。
                               </TooltipContent>
                             </Tooltip>
                           </FieldLabel>
@@ -710,8 +709,8 @@ export const ShareSecretForm = ({
                           />
                           <FieldDescription>
                             {isAllowingExternalEmails
-                              ? "Recipients do not need an Infisical account, but they do need the password above."
-                              : "Recipients must sign in to Infisical so their identity can be verified."}
+                              ? "接收方无需 Infisical 账户，但需要上方的密码。"
+                              : "接收方必须登录 Infisical 以便验证其身份。"}
                           </FieldDescription>
                           {error && <FieldError>{error.message}</FieldError>}
                         </Field>
@@ -731,11 +730,11 @@ export const ShareSecretForm = ({
                 alt="Infisical"
                 className="mr-0.5 h-[8px]"
               />
-              Powered by Infisical
+              由 Infisical 提供支持
             </Badge>
           ) : (
             <Button variant="ghost" isDisabled={isSubmitting} onClick={onCancel}>
-              Cancel
+              取消
             </Button>
           )}
           <Button
@@ -744,7 +743,7 @@ export const ShareSecretForm = ({
             isPending={isSubmitting}
             isDisabled={isSubmitting}
           >
-            Create Secret Link
+            创建密钥链接
           </Button>
         </>
       )}

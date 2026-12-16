@@ -7,8 +7,8 @@ export const ACTOR_TYPE_CONFIG: Record<
   UnusedAccessActorType,
   { icon: typeof UserIcon; label: string }
 > = {
-  [UnusedAccessActorType.User]: { icon: UserIcon, label: "User" },
-  [UnusedAccessActorType.Identity]: { icon: HardDriveIcon, label: "Machine Identity" }
+  [UnusedAccessActorType.User]: { icon: UserIcon, label: "用户" },
+  [UnusedAccessActorType.Identity]: { icon: HardDriveIcon, label: "机器身份" }
 };
 
 export const accessPathBadges = (
@@ -17,21 +17,21 @@ export const accessPathBadges = (
 ) => [
   ...roles.map((role) => ({
     key: `role:${role.slug}:${role.id ?? ""}`,
-    label: `Role: ${role.name}`
+    label: `角色：${role.name}`
   })),
   ...additionalPrivileges.map((privilege) => ({
     key: `privilege:${privilege.id}`,
-    label: `Privilege: ${privilege.name}`
+    label: `权限：${privilege.name}`
   })),
   ...groups.map((group) => ({
     key: `group:${group.id}`,
     label: group.roles.length
-      ? `Group: ${group.name} (${group.roles.map((role) => role.name).join(", ")})`
-      : `Group: ${group.name}`
+      ? `用户组：${group.name} (${group.roles.map((role) => role.name).join(", ")})`
+      : `用户组：${group.name}`
   })),
   ...folderAccess.map((access) => ({
     key: `folder:${access.id}`,
-    label: `Folder: ${environmentName(access.environment)} ${access.secretPath}${access.isPermissionRecursive ? " and subfolders" : ""} (${FOLDER_ROLE_TIER_LABELS[access.role] ?? access.role})`
+    label: `文件夹：${environmentName(access.environment)} ${access.secretPath}${access.isPermissionRecursive ? " and subfolders" : ""} (${FOLDER_ROLE_TIER_LABELS[access.role] ?? access.role})`
   }))
 ];
 

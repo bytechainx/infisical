@@ -181,7 +181,7 @@ export const CommitmentView = ({
       }
       createNotification({
         type: "success",
-        text: `${prod.name} commitment updated. It may take a moment to update here.`
+        text: `${prod.name} 承诺用量已更新。此处的显示可能需要一点时间才会更新。`
       });
       onDone();
     } catch (error) {
@@ -223,11 +223,10 @@ export const CommitmentView = ({
         <ProductIcon product={prod} size={40} />
         <div className="min-w-0 flex-1">
           <SheetTitle className="text-base">
-            {hasExistingCommitment ? "Change" : "Set up"} {prod.name} commitment
+            {hasExistingCommitment ? "更改" : "设置"} {prod.name} 承诺
           </SheetTitle>
           <p className="text-xs text-muted">
-            {hasExistingCommitment ? "Adjust the" : "Pre-buy"} units you commit for the year. Usage
-            above your commitment is billed monthly on-demand.
+            {hasExistingCommitment ? "调整" : "预购"} 个年度承诺配额单位。超出承诺配额的用量将按月按需计费。
           </p>
         </div>
       </SheetHeader>
@@ -247,11 +246,11 @@ export const CommitmentView = ({
             >
               <div className="min-w-0">
                 <div className="text-sm font-medium text-foreground">
-                  {dim.label} · committed for the year
+                  {dim.label} · 年度承诺配额
                 </div>
                 <div className="mt-0.5 text-xs text-muted">
-                  {fmtMoney(dim.committedRate ?? 0)} / {dim.noun} / yr committed · using{" "}
-                  {dim.used.toLocaleString()} now
+                  {fmtMoney(dim.committedRate ?? 0)} / {dim.noun} / 年承诺用量 · 正在使用{" "}
+                  {dim.used.toLocaleString()} 立即
                   {onDemandQty > 0 && (
                     <>
                       <span className="text-warning/90">
@@ -264,7 +263,7 @@ export const CommitmentView = ({
                         className="cursor-pointer font-medium text-foreground hover:underline"
                         onClick={() => setQuantities((prev) => ({ ...prev, [dim.key]: dim.used }))}
                       >
-                        Raise to cover
+                        提高以覆盖
                       </button>
                     </>
                   )}
@@ -283,10 +282,7 @@ export const CommitmentView = ({
           <Alert variant="info">
             <InfoIcon />
             <AlertDescription className="text-foreground">
-              Committed units are pre-bought for the year at the annual rate. Usage above your
-              commitment is billed monthly at the on-demand rate until your renewal. You can raise a
-              commitment any time (charged now); lowering it is only allowed in the final window
-              before renewal{decreaseLockNote}.
+              承诺用量按年费率预购全年额度。超出承诺部分的用量将按月以按需费率计费，直至续期。您可随时提高承诺用量（立即扣费）；仅在续期前的最终窗口期内允许降低承诺用量{decreaseLockNote}.
             </AlertDescription>
           </Alert>
         )}
@@ -294,19 +290,19 @@ export const CommitmentView = ({
         <div className="flex-1">
           <CostSummary>
             <CostSummaryRow
-              label="Charged today"
+              label="今日扣费"
               note={chargedNote}
               value={fmtMoney(chargedToday, chargedToday ? 2 : 0)}
               isCalculating={isCalculating}
               valueClassName="text-base"
             />
             <CostSummaryRow
-              label="New annual commitment"
+              label="新的年度承诺"
               note={annualDelta ?? annualNote}
               value={`${fmtMoney(newAnnual)} / year`}
             />
             <CostSummaryRow
-              label="On-demand after change"
+              label="变更后按需触发"
               note={onDemandDelta ?? "Billed monthly for usage above your commitment"}
               value={`${fmtMoney(newOnDemand)} / mo`}
               valueClassName={newOnDemand > 0 ? "text-warning/90" : "text-muted"}
@@ -333,7 +329,7 @@ export const CommitmentView = ({
       <SheetFooter className="m-2 mt-auto flex-row justify-between rounded-md border border-border bg-card">
         <Button variant="ghost" onClick={onBack} isDisabled={applyCommitment.isPending}>
           <ChevronLeftIcon />
-          Back to plans
+          返回套餐列表
         </Button>
         <Button
           variant="org"
@@ -341,7 +337,7 @@ export const CommitmentView = ({
           isDisabled={!canConfirm || applyCommitment.isPending}
           isPending={applyCommitment.isPending}
         >
-          Confirm &amp; pay
+          确认并付款
         </Button>
       </SheetFooter>
     </>

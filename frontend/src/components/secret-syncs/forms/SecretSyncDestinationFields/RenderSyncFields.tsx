@@ -65,7 +65,7 @@ export const RenderSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Scope
+              范围
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -73,8 +73,7 @@ export const RenderSyncFields = () => {
                 <TooltipContent className="max-w-lg">
                   <div className="flex flex-col gap-3">
                     <p>
-                      Specify how Infisical should manage secrets from Render. The following options
-                      are available:
+                      指定 Infisical 应如何管理来自 Render 的密钥。可用选项如下：
                     </p>
                     <ul className="flex list-disc flex-col gap-3 pl-4">
                       {Object.values(RENDER_SYNC_SCOPES).map(({ name, description }) => (
@@ -93,7 +92,7 @@ export const RenderSyncFields = () => {
             <FieldContent>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(RenderSyncScope).map((scope) => (
@@ -118,7 +117,7 @@ export const RenderSyncFields = () => {
                 id="secret-sync-render-service-id-label"
                 htmlFor="secret-sync-render-service-id"
               >
-                Service
+                服务
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -134,7 +133,7 @@ export const RenderSyncFields = () => {
                     setValue("destinationConfig.serviceName", option?.name ?? "");
                   }}
                   options={services}
-                  placeholder="Select a service..."
+                  placeholder="选择服务..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}
@@ -157,7 +156,7 @@ export const RenderSyncFields = () => {
                 id="secret-sync-render-environment-group-id-label"
                 htmlFor="secret-sync-render-environment-group-id"
               >
-                Environment Group
+                环境组
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -175,7 +174,7 @@ export const RenderSyncFields = () => {
                     setValue("destinationConfig.environmentGroupName", option?.name ?? "");
                   }}
                   options={groups}
-                  placeholder="Select an environment group..."
+                  placeholder="选择环境组..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}

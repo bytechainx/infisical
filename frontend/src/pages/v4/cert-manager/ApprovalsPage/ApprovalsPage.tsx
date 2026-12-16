@@ -19,18 +19,18 @@ const Approvals = () => {
   const { selectedTab } = useSearch({ from: routeId });
   const navigate = useNavigate();
   const { projectId, isPending } = useCertManagerProjectId(orgId);
-  if (isPending) return <Loader size="page" label="Loading certificate approvals" />;
+  if (isPending) return <Loader size="page" label="正在加载证书审批" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   const tab = selectedTab === "policies" ? "policies" : "requests";
   return (
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Certificate approvals"
-          description="Approval policies hold certificate issuance and revocation until approvers sign off, like the registration authority review in a traditional PKI."
+          title="证书审批"
+          description="审批策略会暂缓证书签发和吊销，直到审批人批准为止，类似于传统 PKI 中的注册机构审核。"
           tabs={
             <Tabs
-              label="Certificate approval sections"
+              label="证书审批分区"
               value={tab}
               onValueChange={(next) =>
                 navigate({
@@ -40,8 +40,8 @@ const Approvals = () => {
                 })
               }
               tabs={[
-                { value: "requests", label: "Requests" },
-                { value: "policies", label: "Policies" }
+                { value: "requests", label: "请求" },
+                { value: "policies", label: "策略" }
               ]}
             />
           }
@@ -58,7 +58,7 @@ const Approvals = () => {
 
 export const ApprovalsPage = () => (
   <>
-    <PageTitle title="Certificate approvals" />
+    <PageTitle title="证书审批" />
     <Approvals />
   </>
 );

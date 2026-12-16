@@ -70,13 +70,13 @@ export const toRolesDto = (drafts: readonly GrantDraft[]) =>
 
 export const durationOf = (grant: GrantDraft) => {
   if (!grant.isTemporary)
-    return { text: "Permanent", tooltip: "Non-expiring access", expired: false };
+    return { text: "Permanent", tooltip: "永久访问", expired: false };
   if (isGrantExpired(grant))
-    return { text: "Access expired", tooltip: "Timed access expired", expired: true };
+    return { text: "Access expired", tooltip: "定时访问已过期", expired: true };
   const end = new Date(grant.temporaryAccessEndTime ?? "");
   return {
     text: formatDistance(end, Date.now()),
-    tooltip: `Until ${format(end, "yyyy-MM-dd hh:mm:ss aaa")}`,
+    tooltip: `截至 ${format(end, "yyyy-MM-dd hh:mm:ss aaa")}`,
     expired: false
   };
 };
@@ -115,12 +115,12 @@ export const TimedAccessPanel = ({
       <div className={styles.panelTitle}>{title}</div>
       {isGrantExpired(grant) && (
         <span>
-          <Badge tone="bad">Expired</Badge>
+          <Badge tone="bad">已过期</Badge>
         </span>
       )}
       <Field
-        label="Validity"
-        description="Use a duration such as 30m, 1h, or 3d."
+        label="有效期"
+        description="请使用诸如 30m、1h 或 3d 的时长格式。"
         error={draft && !valid ? RANGE_ERROR : undefined}
       >
         <Input
@@ -139,7 +139,7 @@ export const TimedAccessPanel = ({
           }
           onClick={() => onApply(draft)}
         >
-          {applyLabel ?? (grant.isTemporary ? "Restart" : "Configure")}
+          {applyLabel ?? (grant.isTemporary ? "重启" : "配置")}
         </Button>
         {grant.isTemporary && (
           <Button size="xs" variant="danger-ghost" onClick={onRemove}>

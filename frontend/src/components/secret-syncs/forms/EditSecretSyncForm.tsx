@@ -82,9 +82,9 @@ const getFormSteps = (secretSync: TSecretSync, destinationName: string): FormSte
     {
       key: "source",
       name: "Source",
-      description: "Pick env and path",
-      title: "Source Secrets",
-      subtitle: "Pick the Infisical environment and path to sync from.",
+      description: "选择环境和路径",
+      title: "源密钥",
+      subtitle: "选择要同步的 Infisical 环境和路径。",
       rightLabel: "SOURCE",
       rightDescription:
         "Choose what gets synced. The environment + path together define the set of secrets this sync will push out."
@@ -92,9 +92,9 @@ const getFormSteps = (secretSync: TSecretSync, destinationName: string): FormSte
     {
       key: "destination",
       name: "Destination",
-      description: "Connect provider",
-      title: `Connect to ${destinationName}`,
-      subtitle: "Choose a connection and configure the target location.",
+      description: "连接提供商",
+      title: `连接到 ${destinationName}`,
+      subtitle: "选择连接并配置目标位置。",
       rightLabel: "DESTINATION",
       rightDescription: `Tell Infisical where to write. Pick a ${destinationName} connection and the exact destination, like a workspace, project, namespace, or whatever this provider expects.`
     }
@@ -104,9 +104,9 @@ const getFormSteps = (secretSync: TSecretSync, destinationName: string): FormSte
     steps.push({
       key: "initialSync",
       name: "Initial Sync",
-      description: "First-run behavior",
-      title: "Initial Sync Behavior",
-      subtitle: `Choose how Infisical should reconcile existing secrets in ${destinationName} the first time this sync runs.`,
+      description: "首次运行行为",
+      title: "初始同步行为",
+      subtitle: `选择首次运行此同步时，Infisical 应如何协调 ${destinationName} 中的现有密钥。`,
       rightLabel: "INITIAL SYNC",
       rightDescription:
         "The first run is special. Infisical can either overwrite everything in the destination or import existing secrets back into Infisical. Subsequent runs follow your sync options."
@@ -116,9 +116,9 @@ const getFormSteps = (secretSync: TSecretSync, destinationName: string): FormSte
   steps.push({
     key: "options",
     name: "Sync Options",
-    description: "Behavior + advanced",
-    title: "Sync Options",
-    subtitle: "Control how secrets are written and whether they sync automatically.",
+    description: "行为与高级设置",
+    title: "同步选项",
+    subtitle: "控制密钥的写入方式及是否自动同步。",
     rightLabel: "SYNC OPTIONS",
     rightDescription:
       "Decide how Infisical reconciles changes on every run, including auto-sync, key schema, and how conflicts are handled."
@@ -127,9 +127,9 @@ const getFormSteps = (secretSync: TSecretSync, destinationName: string): FormSte
   steps.push({
     key: "details",
     name: "Details",
-    description: "Name + description",
-    title: "Sync Details",
-    subtitle: "Give this sync a name and an optional description.",
+    description: "名称 + 描述",
+    title: "同步详情",
+    subtitle: "为此同步指定名称和可选描述。",
     rightLabel: "DETAILS",
     rightDescription:
       "A clear name helps when you have multiple syncs. The description shows up in the sync list as a tooltip."
@@ -138,9 +138,9 @@ const getFormSteps = (secretSync: TSecretSync, destinationName: string): FormSte
   steps.push({
     key: "alerts",
     name: "Alerts",
-    description: "Failure notifications",
-    title: "Set up failure alerts",
-    subtitle: "Choose where Infisical sends a notice when this sync fails.",
+    description: "失败通知",
+    title: "设置失败告警",
+    subtitle: "选择当此同步失败时，Infisical 发送通知的目标位置。",
     rightLabel: "ALERTS",
     rightDescription:
       "Infisical sends a notice to every enabled channel when a sync, import or remove fails after all of its retries."
@@ -289,7 +289,7 @@ const EditSecretSyncFormContent = ({
       }
 
       createNotification({
-        text: `Successfully updated ${destinationName} Sync`,
+        text: `已成功更新 ${destinationName} 同步`,
         type: "success"
       });
       onComplete(updatedSecretSync);
@@ -400,10 +400,9 @@ const EditSecretSyncFormContent = ({
                 <Field className="mb-4">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="auto-sync-enabled">Auto-sync on changes</Label>
+                      <Label htmlFor="auto-sync-enabled">变更时自动同步</Label>
                       <FieldDescription>
-                        When secrets in the source change, sync to {destinationName} automatically.
-                        Turn off to only sync manually.
+                        当源中的密钥发生变更时，同步至 {destinationName} 自动同步。关闭后将仅支持手动同步。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
@@ -433,7 +432,7 @@ const EditSecretSyncFormContent = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Sections
+              部分
             </p>
             <Stepper
               activeStep={selectedStepIndex}
@@ -466,13 +465,13 @@ const EditSecretSyncFormContent = ({
             <div className="mb-auto">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Step {selectedStepIndex + 1} · {currentStep.rightLabel}
+                  步骤 {selectedStepIndex + 1} · {currentStep.rightLabel}
                 </p>
                 <DocumentationLinkBadge
                   href={`https://infisical.com/docs/integrations/secret-syncs/${secretSync.destination}`}
                 />
               </div>
-              <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+              <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 {currentStep.rightDescription}
               </p>
@@ -487,13 +486,13 @@ const EditSecretSyncFormContent = ({
               type="button"
               onClick={onCancel ?? (() => onComplete(secretSync))}
             >
-              Cancel
+              取消
             </Button>
-            <span className="text-xs text-muted">{isDirty ? "Unsaved changes" : ""}</span>
+            <span className="text-xs text-muted">{isDirty ? "未保存的更改" : ""}</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted">
-              Step {selectedStepIndex + 1} of {steps.length}
+              步骤 {selectedStepIndex + 1} 共 {steps.length}
             </span>
             <Button
               variant="outline"
@@ -501,7 +500,7 @@ const EditSecretSyncFormContent = ({
               onClick={() => setSelectedStepIndex((i) => Math.max(0, i - 1))}
               isDisabled={selectedStepIndex === 0}
             >
-              Back
+              返回
             </Button>
             <Button
               variant="outline"
@@ -509,7 +508,7 @@ const EditSecretSyncFormContent = ({
               onClick={() => setSelectedStepIndex((i) => Math.min(steps.length - 1, i + 1))}
               isDisabled={selectedStepIndex === steps.length - 1}
             >
-              Next
+              下一步
             </Button>
             <Button
               variant="project"
@@ -517,7 +516,7 @@ const EditSecretSyncFormContent = ({
               isPending={isLoading}
               isDisabled={!isDirty || isLoading}
             >
-              {isCheckingDuplicate ? "Checking..." : "Save"}
+              {isCheckingDuplicate ? "Checking..." : "保存"}
             </Button>
           </div>
         </SheetFooter>
@@ -562,7 +561,7 @@ export const EditSecretSyncForm = (props: Props) => {
   if (!isFetchedAfterMount) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Spinner size="lg" label="Loading secret sync" />
+        <Spinner size="lg" label="正在加载密钥同步" />
       </div>
     );
   }

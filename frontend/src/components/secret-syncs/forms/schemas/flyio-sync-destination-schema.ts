@@ -11,7 +11,7 @@ export const FlyioSyncDestinationSchema = BaseSecretSyncSchema(
   z.object({
     destination: z.literal(SecretSync.Flyio),
     destinationConfig: z.object({
-      appId: z.string().trim().min(1, "App ID required")
+      appId: z.string().trim().min(1, "应用 ID 为必填项")
     })
   })
 );

@@ -57,14 +57,13 @@ export const AzureEntraIdScimSyncFields = () => {
               id="secret-sync-azure-entra-id-scim-service-principal-id-label"
               htmlFor="secret-sync-azure-entra-id-scim-service-principal-id"
             >
-              SCIM Service Principal
+              SCIM 服务主体
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent>
-                  Select the Enterprise Application with SCIM provisioning configured. Type to
-                  search by name.
+                  选择已配置 SCIM 预配的企业应用。输入名称即可搜索。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -92,7 +91,7 @@ export const AzureEntraIdScimSyncFields = () => {
                 includeMissingSelectedOptions={!searchInput}
                 isLoading={isLoadingServicePrincipals}
                 options={(servicePrincipals ?? []).map((sp) => sp.id)}
-                placeholder="Search for a SCIM service principal..."
+                placeholder="搜索 SCIM 服务主体..."
                 getOptionLabel={(option) =>
                   servicePrincipals?.find((sp) => sp.id === option)?.displayName ??
                   (servicePrincipalDisplayName || option)

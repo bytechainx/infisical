@@ -79,7 +79,7 @@ export const SettingsPage = () => {
   const { orgId } = useParams({ from: "/v4/organizations/$orgId/cert-manager/settings" });
   const { selectedTab } = useSearch({ from: "/v4/organizations/$orgId/cert-manager/settings" });
   const { projectId, isPending } = useCertManagerProjectId(orgId);
-  if (isPending) return <Loader size="page" label="Loading settings" />;
+  if (isPending) return <Loader size="page" label="正在加载设置" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   return (
     <ProjectSettingsLayout

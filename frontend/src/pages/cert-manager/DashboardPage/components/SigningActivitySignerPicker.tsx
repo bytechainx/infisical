@@ -164,7 +164,7 @@ export const SigningActivitySignerPicker = ({
       </Tooltip>
       <button
         type="button"
-        aria-label={`Remove ${signer.name}`}
+        aria-label={`移除 ${signer.name}`}
         className={CHIP_REMOVE_CLASS}
         onClick={(event) => {
           event.stopPropagation();
@@ -223,7 +223,7 @@ export const SigningActivitySignerPicker = ({
                 <PopoverTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`${hiddenSigners.length} more selected signers`}
+                    aria-label={`还有 ${hiddenSigners.length} 个已选签名者`}
                     className={twMerge(CHIP_CLASS, "hover:bg-foreground/15")}
                     onPointerEnter={openOverflowOnHover}
                     onPointerLeave={closeOverflowSoon}
@@ -263,7 +263,7 @@ export const SigningActivitySignerPicker = ({
                       </Tooltip>
                       <button
                         type="button"
-                        aria-label={`Remove ${signer.name}`}
+                        aria-label={`移除 ${signer.name}`}
                         className={CHIP_REMOVE_CLASS}
                         onClick={() => remove(signer.id)}
                       >
@@ -274,12 +274,12 @@ export const SigningActivitySignerPicker = ({
                 </PopoverContent>
               </Popover>
             )}
-            {!value.length && <span className="truncate pl-1 text-muted">All signers</span>}
+            {!value.length && <span className="truncate pl-1 text-muted">所有签名者</span>}
           </div>
           {value.length > 0 && (
             <button
               type="button"
-              aria-label="Show all signers"
+              aria-label="显示所有签名者"
               className={CHIP_REMOVE_CLASS}
               onClick={() => onChange([])}
             >
@@ -289,7 +289,7 @@ export const SigningActivitySignerPicker = ({
           <PopoverTrigger asChild>
             <button
               type="button"
-              aria-label="Select signers"
+              aria-label="选择签名者"
               className="flex shrink-0 items-center rounded-xs text-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               <ChevronDownIcon className="size-4" />
@@ -309,13 +309,13 @@ export const SigningActivitySignerPicker = ({
       >
         <Command shouldFilter={false} className="min-w-0">
           <CommandInput
-            aria-label="Search signers"
-            placeholder="Search signers"
+            aria-label="搜索签名者"
+            placeholder="搜索签名者"
             value={search}
             onValueChange={setSearch}
           />
           <CommandList>
-            {!isFetching && <CommandEmpty>No signers match the search</CommandEmpty>}
+            {!isFetching && <CommandEmpty>没有符合搜索条件的签名者</CommandEmpty>}
             <CommandGroup>
               {options.map((option) => {
                 const isSelected = selectedIds.has(option.id);

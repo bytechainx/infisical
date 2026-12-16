@@ -97,11 +97,11 @@ const EditForm = ({
               ghost={false}
               size="sm"
               icon="alert-c"
-              title="Couldn't load this KMS"
+              title="无法加载此 KMS"
               description={error instanceof Error ? error.message : undefined}
             />
           ) : (
-            <Loader label="Loading KMS" />
+            <Loader label="正在加载 KMS" />
           )}
         </SheetBody>
       </SheetSections>
@@ -143,12 +143,12 @@ const KmsSheet = ({ state, onClose }: { state?: SheetState; onClose: () => void 
       <SheetSections
         header={
           <SheetHeader>
-            <SheetTitle>Add external KMS</SheetTitle>
+            <SheetTitle>添加外部 KMS</SheetTitle>
           </SheetHeader>
         }
       >
         <SheetBody>
-          <List label="KMS providers" size="sm">
+          <List label="KMS 提供商" size="sm">
             {Object.values(ExternalKmsProvider).map((provider) => (
               <ListRow
                 key={provider}
@@ -175,7 +175,7 @@ const KmsSheet = ({ state, onClose }: { state?: SheetState; onClose: () => void 
         open={Boolean(discard)}
         onOpenChange={(open) => !open && setDiscard(undefined)}
         onDiscard={() => discard && leave(discard)}
-        description="Your changes to this KMS will be lost."
+        description="您对此 KMS 的更改将会丢失。"
       />
     </>
   );
@@ -213,7 +213,7 @@ export const EncryptionTab = () => {
   const columns: DataTableColumn<KmsListEntry>[] = [
     {
       id: "provider",
-      header: "Provider",
+      header: "提供商",
       width: 160,
       render: (row) => (
         <Inline gap={8} align="center" wrap={false}>
@@ -224,14 +224,14 @@ export const EncryptionTab = () => {
     },
     {
       id: "alias",
-      header: "Alias",
+      header: "别名",
       primary: true,
       grow: true,
       text: (row) => row.name,
       render: (row) => (
         <Inline gap={4} align="center" wrap={false}>
           <MiddleTruncate text={row.name} />
-          <CopyButton value={row.name} label={`Copy KMS alias ${row.name}`} size="sm" iconOnly />
+          <CopyButton value={row.name} label={`复制 KMS 别名 ${row.name}`} size="sm" iconOnly />
         </Inline>
       )
     },
@@ -244,7 +244,7 @@ export const EncryptionTab = () => {
       render: (row) => (
         <Inline gap={4} align="center" wrap={false}>
           <MiddleTruncate text={row.id} />
-          <CopyButton value={row.id} label={`Copy KMS ID ${row.id}`} size="sm" iconOnly />
+          <CopyButton value={row.id} label={`复制 KMS ID ${row.id}`} size="sm" iconOnly />
         </Inline>
       )
     }
@@ -254,7 +254,7 @@ export const EncryptionTab = () => {
 
   return (
     <Stack gap={24}>
-      <PageHeader scope={scope} title="Encryption" />
+      <PageHeader scope={scope} title="加密" />
       {!permissionPending && !canRead && (
         <AccessRestricted
           missing={[orgPermission(OrgPermissionActions.Read, OrgPermissionSubjects.Kms)]}
@@ -263,7 +263,7 @@ export const EncryptionTab = () => {
       {canRead && (
         <Card
           variant="framed"
-          title="Key management systems"
+          title="密钥管理系统"
           action={
             <Button
               variant="accent"
@@ -271,13 +271,13 @@ export const EncryptionTab = () => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => entitled(() => setSheet({ mode: "create" }))}
             >
-              Add KMS
+              添加 KMS
             </Button>
           }
         >
           {hasRows ? (
             <DataTable
-              label="External KMS"
+              label="外部 KMS"
               rows={list}
               columns={columns}
               loading={isPending}
@@ -291,14 +291,14 @@ export const EncryptionTab = () => {
                       onSelect={() => entitled(() => setSheet({ mode: "details", entry: row }))}
                     >
                       <Icon name="pencil" />
-                      Edit details
+                      编辑详情
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       disabledReason={canEdit ? undefined : RESTRICTED}
                       onSelect={() => entitled(() => setSheet({ mode: "credentials", entry: row }))}
                     >
                       <Icon name="key" />
-                      Edit credentials
+                      编辑凭据
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       variant="destructive"
@@ -306,14 +306,14 @@ export const EncryptionTab = () => {
                       onSelect={() => setRemoving(row)}
                     >
                       <Icon name="trash" />
-                      Delete
+                      删除
                     </DropdownMenuItem>
                   </>
                 )
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="key" title="No external KMS configured" />
+            <EmptyState size="sm" icon="key" title="未配置外部 KMS" />
           )}
         </Card>
       )}
@@ -322,16 +322,15 @@ export const EncryptionTab = () => {
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete" pending={removePending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={removePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {removing?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {removing?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the external KMS configuration from your organization. This cannot be
-              undone.
+              这将从您的组织中移除外部 KMS 配置。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -349,7 +348,7 @@ export const EncryptionTab = () => {
                 }
               }}
             >
-              Delete KMS
+              删除 KMS
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

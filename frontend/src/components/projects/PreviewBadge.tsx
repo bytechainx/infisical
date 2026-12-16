@@ -18,11 +18,11 @@ export const PreviewBadge = ({ type }: { type: ProjectType }) => {
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
         >
-          Preview
+          预览
         </Badge>
       </TooltipTrigger>
       <TooltipContent>
-        {product} is in preview and subject to change. Not recommended for production use.
+        {product} 处于预览阶段，可能会发生变更。不建议用于生产环境。
       </TooltipContent>
     </Tooltip>
   );

@@ -38,13 +38,13 @@ const SHA256_HEX = /^[a-fA-F0-9]{64}$/;
 const SCOPE_FIELDS = Object.values(CodeSigningScopeField);
 
 const WINDOW_PRESETS = [
-  { value: "15m", label: "15 minutes" },
-  { value: "1h", label: "1 hour" },
-  { value: "4h", label: "4 hours" },
-  { value: "8h", label: "8 hours" },
-  { value: "1d", label: "1 day" },
-  { value: "3d", label: "3 days" },
-  { value: "7d", label: "1 week" }
+  { value: "15m", label: "15 分钟" },
+  { value: "1h", label: "1 小时" },
+  { value: "4h", label: "4 小时" },
+  { value: "8h", label: "8 小时" },
+  { value: "1d", label: "1 天" },
+  { value: "3d", label: "3 天" },
+  { value: "7d", label: "1 周" }
 ];
 
 const PLACEHOLDERS: Record<CodeSigningScopeField, string> = {
@@ -60,7 +60,7 @@ const PLACEHOLDERS: Record<CodeSigningScopeField, string> = {
 const windowOptions = (maxWindowDuration?: string | null) => {
   const maxMs = parseDurationMs(maxWindowDuration);
   if (maxMs === null || !maxWindowDuration)
-    return [{ value: NO_WINDOW, label: "No limit" }, ...WINDOW_PRESETS];
+    return [{ value: NO_WINDOW, label: "无限制" }, ...WINDOW_PRESETS];
   const within = WINDOW_PRESETS.filter((option) => {
     const optionMs = parseDurationMs(option.value);
     return optionMs !== null && optionMs <= maxMs;
@@ -122,19 +122,19 @@ const ScopeFields = ({
   return (
     <Field
       group
-      label="Scope this request"
+      label="限定此请求范围"
       optional
-      description="Leave empty to cover any signing. Anything you add must match at signing time, or the call is denied."
+      description="留空表示允许任意签名。您添加的任何内容必须在签名时匹配，否则调用将被拒绝。"
     >
       <Stack gap={8}>
         {!entries.length && (
           <EmptyState
             size="sm"
             icon="scan-search"
-            title="No parameters added"
+            title="未添加参数"
             actions={
               <Button variant="outline" icon="plus" onClick={add}>
-                Add parameter
+                添加参数
               </Button>
             }
           />
@@ -145,7 +145,7 @@ const ScopeFields = ({
               description={`${codeSigningScopeFieldDescriptions[entry.field]} ${codeSigningScopeFieldMatchRules[entry.field]}`}
             >
               <Select
-                aria-label="Scope parameter"
+                aria-label="作用域参数"
                 width="md"
                 value={entry.field}
                 options={availableFirst(
@@ -173,7 +173,7 @@ const ScopeFields = ({
             <Button
               variant="ghost"
               icon="trash"
-              aria-label={`Remove ${codeSigningScopeFieldLabels[entry.field]}`}
+              aria-label={`移除 ${codeSigningScopeFieldLabels[entry.field]}`}
               onClick={() => onChange(entries.filter((item) => item.key !== entry.key))}
             />
           </Inline>
@@ -181,7 +181,7 @@ const ScopeFields = ({
         {nextUnused && entries.length > 0 && (
           <div>
             <Button variant="outline" icon="plus" onClick={add}>
-              Add parameter
+              添加参数
             </Button>
           </div>
         )}
@@ -316,7 +316,7 @@ const RequestSheet = ({
         variant="sheet"
         completeVariant="accent"
         size="md"
-        title={isPreApprove ? "Pre-approve signing" : "Request to sign"}
+        title={isPreApprove ? "预审批签名" : "请求签名"}
         badges={
           <DocumentationLink
             href={isPreApprove ? CODE_SIGNING_DOCS.preApprove : CODE_SIGNING_DOCS.requestToSign}
@@ -325,8 +325,8 @@ const RequestSheet = ({
         }
         description={
           isPreApprove
-            ? "Grant an operator or machine identity signing access without a review. It appears with the other approvals, and you can revoke it any time."
-            : "Your request goes to this signer's approvers. The approval window starts when it's approved, so waiting for a review doesn't use it up."
+            ? "向操作员或机器身份授予无需审核的签名访问权限。它会与其他审批记录一同显示，您可随时吊销。"
+            : "您的请求将发送给此签名者的审批人。审批窗口从批准时开始计时，因此等待审核不会消耗窗口时间。"
         }
         open
         onOpenChange={(next) => {
@@ -337,18 +337,18 @@ const RequestSheet = ({
         onComplete={submit}
         steps={[
           {
-            title: isPreApprove ? "Pre-approval" : "Request",
+            title: isPreApprove ? "预审批" : "请求",
             validate,
             content: (
               <Stack gap={16}>
                 {isPreApprove && (
-                  <Field label="Member" error={errors.grantee} wide>
+                  <Field label="成员" error={errors.grantee} wide>
                     <Combobox
-                      label="Member"
-                      placeholder="Select a member"
+                      label="成员"
+                      placeholder="选择成员"
                       loading={users.isPending || identities.isPending}
                       invalid={Boolean(errors.grantee)}
-                      emptyText="No operators or administrators to pre-approve."
+                      emptyText="没有可预审批的操作员或管理员。"
                       options={memberOptions}
                       value={grantee}
                       onValueChange={(next) => {
@@ -359,7 +359,7 @@ const RequestSheet = ({
                   </Field>
                 )}
                 <Field
-                  label="How many signatures"
+                  label="签名次数"
                   description={signingsHint}
                   error={errors.signings}
                 >
@@ -369,7 +369,7 @@ const RequestSheet = ({
                     max={maxSignings ?? undefined}
                     width="sm"
                     value={signings}
-                    placeholder={maxSignings ? `Up to ${maxSignings}` : "Unlimited"}
+                    placeholder={maxSignings ? `最多 ${maxSignings}` : "无限"}
                     invalid={Boolean(errors.signings)}
                     onChange={(event) => {
                       setSignings(event.target.value);
@@ -377,9 +377,9 @@ const RequestSheet = ({
                     }}
                   />
                 </Field>
-                <Field label="How long the approval lasts" description={windowHint}>
+                <Field label="审批的有效时长" description={windowHint}>
                   <Combobox
-                    label="How long the approval lasts"
+                    label="审批的有效时长"
                     width="md"
                     value={windowDuration}
                     options={windowOptions(maxWindowDuration)}
@@ -390,12 +390,12 @@ const RequestSheet = ({
                   />
                 </Field>
                 <ScopeFields entries={scope} errors={errors.scope} onChange={setScope} />
-                <Field label="Reason" error={errors.reason} wide>
+                <Field label="原因" error={errors.reason} wide>
                   <Textarea
                     rows={3}
                     value={reason}
                     placeholder={
-                      isPreApprove ? "Why is this being pre-approved?" : "What are you signing?"
+                      isPreApprove ? "为什么要预先审批此请求？" : "您要签名什么内容？"
                     }
                     aria-invalid={Boolean(errors.reason)}
                     onChange={(event) => {
@@ -412,7 +412,7 @@ const RequestSheet = ({
       <DiscardChangesAlertDialog
         {...discardDialogProps}
         description={
-          isPreApprove ? "Your pre-approval will be lost." : "Your signing request will be lost."
+          isPreApprove ? "您的预审批将会丢失。" : "您的签名请求将会丢失。"
         }
       />
     </>

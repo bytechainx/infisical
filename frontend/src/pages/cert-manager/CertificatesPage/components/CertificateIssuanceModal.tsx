@@ -79,7 +79,7 @@ const subjectAttributesField = z
   .array(
     z.object({
       type: z.nativeEnum(CertSubjectAttributeType),
-      value: z.string().min(1, "Value is required")
+      value: z.string().min(1, "值为必填项")
     })
   )
   .optional();
@@ -88,7 +88,7 @@ const subjectAltNamesField = z
   .array(
     z.object({
       type: z.nativeEnum(CertSubjectAlternativeNameType),
-      value: z.string().min(1, "Value is required"),
+      value: z.string().min(1, "值为必填项"),
       isFromCommonName: z.boolean().optional()
     })
   )
@@ -129,12 +129,12 @@ const AWS_PCA_MAX_CA_PATH_LENGTH = 3;
 const buildFormSchema = (variant: CaFormVariant) => {
   const isAdcs = variant === "adcs";
   const baseSchema = z.object({
-    profileId: z.string().min(1, "Profile is required"),
-    ttl: isAdcs ? z.string().trim().optional() : z.string().trim().min(1, "TTL is required"),
+    profileId: z.string().min(1, "配置文件为必填项"),
+    ttl: isAdcs ? z.string().trim().optional() : z.string().trim().min(1, "TTL 为必填项"),
     metadata: z
       .array(
         z.object({
-          key: z.string().trim().min(1, "Key is required"),
+          key: z.string().trim().min(1, "密钥为必填项"),
           value: z.string().trim().default("")
         })
       )
@@ -143,7 +143,7 @@ const buildFormSchema = (variant: CaFormVariant) => {
 
   const csrSchema = baseSchema.extend({
     requestMethod: z.literal(RequestMethod.CSR),
-    csr: z.string().min(1, "CSR is required")
+    csr: z.string().min(1, "必须填写 CSR")
   });
 
   const managedSchema = baseSchema.extend({
@@ -153,8 +153,8 @@ const buildFormSchema = (variant: CaFormVariant) => {
     basicConstraints: basicConstraintsField,
     signatureAlgorithm: isAdcs
       ? z.string().optional()
-      : z.string().min(1, "Signature algorithm is required"),
-    keyAlgorithm: z.string().min(1, "Key algorithm is required"),
+      : z.string().min(1, "签名算法为必填项"),
+    keyAlgorithm: z.string().min(1, "密钥算法为必填项"),
     keyUsages: keyUsagesField,
     extendedKeyUsages: extendedKeyUsagesField,
     customExtensions: z
@@ -210,8 +210,8 @@ const STEP_META: Record<IssuanceStepKey, WizardStep> = {
   profile: {
     name: "Profile",
     shortDescription: "Method and profile",
-    title: "Profile",
-    subtitle: "Choose how to request the certificate and which profile to use.",
+    title: "配置",
+    subtitle: "选择证书请求方式及要使用的配置文件。",
     rightLabel: "Profile",
     rightDescription:
       "The certificate profile determines the issuing CA and the policy that constrains what this certificate may contain. Choose Managed to have Infisical generate the key pair for you, or CSR to supply your own certificate signing request."
@@ -219,8 +219,8 @@ const STEP_META: Record<IssuanceStepKey, WizardStep> = {
   csr: {
     name: "Signing Request",
     shortDescription: "Provide your CSR",
-    title: "Certificate Signing Request",
-    subtitle: "Paste the certificate signing request to submit for signing.",
+    title: "证书签名请求",
+    subtitle: "粘贴要提交签名的证书签名请求。",
     rightLabel: "Signing Request",
     rightDescription:
       "The subject, key, and extensions are taken from your CSR. The profile's policy still validates the request at issuance."
@@ -228,8 +228,8 @@ const STEP_META: Record<IssuanceStepKey, WizardStep> = {
   subject: {
     name: "Subject",
     shortDescription: "Names and SANs",
-    title: "Subject",
-    subtitle: "Set the subject attributes and alternative names for this certificate.",
+    title: "主题",
+    subtitle: "设置此证书的使用者属性和备选名称。",
     rightLabel: "Subject",
     rightDescription:
       "Subject attributes and alternative names identify the certificate. The available fields are constrained by the profile's policy."
@@ -237,8 +237,8 @@ const STEP_META: Record<IssuanceStepKey, WizardStep> = {
   options: {
     name: "Options",
     shortDescription: "Validity and key usage",
-    title: "Certificate Options",
-    subtitle: "Set validity, algorithms, and key usages within the profile's policy.",
+    title: "证书选项",
+    subtitle: "在配置文件策略范围内设置有效期、算法和密钥用途。",
     rightLabel: "Options",
     rightDescription:
       "These values are validated against the profile's policy at issuance. Fields that the profile or an external CA fully controls are hidden or read-only."
@@ -246,8 +246,8 @@ const STEP_META: Record<IssuanceStepKey, WizardStep> = {
   extensions: {
     name: "Custom Extensions",
     shortDescription: "Extension values",
-    title: "Custom Extensions",
-    subtitle: "Set the custom extensions this certificate carries.",
+    title: "自定义扩展",
+    subtitle: "设置此证书携带的自定义扩展。",
     rightLabel: "Custom Extensions",
     rightDescription:
       "Custom extensions carry object identifiers beyond the standard ones. The profile's policy constrains which are permitted and what values they may take."
@@ -255,8 +255,8 @@ const STEP_META: Record<IssuanceStepKey, WizardStep> = {
   metadata: {
     name: "Metadata",
     shortDescription: "Optional key-values",
-    title: "Metadata",
-    subtitle: "Attach optional metadata key-value pairs to this certificate.",
+    title: "元数据",
+    subtitle: "为此证书附加可选的元数据键值对。",
     rightLabel: "Metadata",
     rightDescription:
       "Metadata is stored alongside the certificate for your own tracking and automation. It does not affect the issued certificate."
@@ -547,7 +547,7 @@ export const CertificateIssuanceModal = ({
     async (formData: FormData) => {
       if (!currentProject?.slug || !currentProject?.id) {
         createNotification({
-          text: "Certificate Manager could not be loaded. Please refresh and try again.",
+          text: "无法加载证书管理。请刷新后重试。",
           type: "error"
         });
         return;
@@ -557,7 +557,7 @@ export const CertificateIssuanceModal = ({
 
       if (!formProfileId) {
         createNotification({
-          text: "Please select a certificate profile.",
+          text: "请选择一个证书配置文件。",
           type: "error"
         });
         return;
@@ -571,7 +571,7 @@ export const CertificateIssuanceModal = ({
         policy.reveal(blockedStep >= 0 ? STEP_FIELDS[stepKeys[blockedStep]] : [blockedField]);
         if (blockedStep >= 0) setStep(blockedStep);
         createNotification({
-          text: "Resolve the policy violations before requesting this certificate.",
+          text: "请先解决策略违规项，再请求此证书。",
           type: "error"
         });
         return;
@@ -579,7 +579,7 @@ export const CertificateIssuanceModal = ({
 
       const handleIssuanceResponse = (response: Awaited<ReturnType<typeof issueCertificate>>) => {
         if ("certificate" in response && response.certificate) {
-          createNotification({ text: "Successfully created certificate", type: "success" });
+          createNotification({ text: "证书创建成功", type: "success" });
           resetAllState();
           handlePopUpToggle("issueCertificate", false);
           if (currentOrg?.id && currentProject?.id && response.certificate.certificateId) {
@@ -597,14 +597,14 @@ export const CertificateIssuanceModal = ({
           response.status === CertificateRequestStatus.PENDING_APPROVAL
         ) {
           createNotification({
-            text: "Certificate request submitted successfully. Approval is required before the certificate can be issued.",
+            text: "证书请求提交成功。需经审批后方可签发证书。",
             type: "success"
           });
           resetAllState();
           handlePopUpToggle("issueCertificate", false);
         } else {
           createNotification({
-            text: `Certificate request submitted successfully. This may take a few minutes to process. Certificate Request ID: ${response.certificateRequestId}`,
+            text: `证书请求已成功提交。处理可能需要几分钟。证书请求 ID：${response.certificateRequestId}`,
             type: "success"
           });
           resetAllState();
@@ -640,7 +640,7 @@ export const CertificateIssuanceModal = ({
       } catch (error) {
         if (wasErrorReported(error)) return;
         createNotification({
-          text: `Failed to request certificate: ${(error as Error)?.message || "Unknown error"}`,
+          text: `申请证书失败：${(error as Error)?.message || "Unknown error"}`,
           type: "error"
         });
       }
@@ -675,11 +675,11 @@ export const CertificateIssuanceModal = ({
         }
       }}
       icon={<FileBadge className="h-5 w-5" />}
-      title={cert ? "Certificate Details" : "Request New Certificate"}
+      title={cert ? "证书详情" : "请求新证书"}
       description={
         cert
-          ? "View certificate information"
-          : "Request a new certificate using a certificate profile"
+          ? "查看证书信息"
+          : "使用证书配置文件请求新证书"
       }
       steps={steps}
       activeStep={step}
@@ -695,11 +695,11 @@ export const CertificateIssuanceModal = ({
       overrideContent={
         cert ? (
           <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6">
-            <h4 className="text-sm font-normal text-foreground">Certificate Details</h4>
-            <p className="mt-1 text-sm text-muted">Serial Number: {cert.serialNumber}</p>
-            <p className="text-sm text-muted">Certificate Id: {cert.id}</p>
-            <p className="text-sm text-muted">Common Name: {cert.commonName}</p>
-            <p className="text-sm text-muted">Status: {cert.status}</p>
+            <h4 className="text-sm font-normal text-foreground">证书详情</h4>
+            <p className="mt-1 text-sm text-muted">序列号： {cert.serialNumber}</p>
+            <p className="text-sm text-muted">证书 ID： {cert.id}</p>
+            <p className="text-sm text-muted">通用名称： {cert.commonName}</p>
+            <p className="text-sm text-muted">状态： {cert.status}</p>
           </div>
         ) : undefined
       }
@@ -711,22 +711,21 @@ export const CertificateIssuanceModal = ({
             name="requestMethod"
             render={({ field: { onChange, value } }) => (
               <Field>
-                <FieldLabel>Request Method</FieldLabel>
+                <FieldLabel>请求方法</FieldLabel>
                 <FieldContent>
                   <Select value={value} onValueChange={(val) => onChange(val as RequestMethod)}>
                     <SelectTrigger className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value={RequestMethod.MANAGED}>Managed</SelectItem>
+                      <SelectItem value={RequestMethod.MANAGED}>已管理</SelectItem>
                       <SelectItem value={RequestMethod.CSR}>
-                        Certificate Signing Request (CSR)
+                        证书签名请求 (CSR)
                       </SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldDescription>
-                    Managed generates and manages the private key for you. CSR lets you provide your
-                    own certificate signing request when you need to manage your own private key.
+                    “托管”模式将为您生成并管理私钥。当您需要自行管理私钥时，“CSR”模式允许您提供自己的证书签名请求。
                   </FieldDescription>
                 </FieldContent>
               </Field>
@@ -740,18 +739,17 @@ export const CertificateIssuanceModal = ({
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel>
-                    Certificate Profile <span className="text-danger">*</span>
+                    证书配置文件 <span className="text-danger">*</span>
                   </FieldLabel>
                   <FieldContent>
                     <Select value={value || ""} onValueChange={(val) => onChange(val)}>
                       <SelectTrigger className="w-full" isError={Boolean(error)}>
-                        <SelectValue placeholder="Select a certificate profile" />
+                        <SelectValue placeholder="选择证书配置文件" />
                       </SelectTrigger>
                       <SelectContent position="popper">
                         {profileOptions.length === 0 && applicationId ? (
                           <div className="px-3 py-3 text-xs leading-snug whitespace-normal text-muted">
-                            No certificate profiles are attached to this Application. Add one under
-                            this Application&apos;s Settings tab.
+                            尚未为此应用程序附加任何证书配置文件。请在此应用程序的“设置”选项卡下添加一个。
                           </div>
                         ) : (
                           profileOptions.map(({ profile, isApiEnabled }) => (
@@ -760,7 +758,7 @@ export const CertificateIssuanceModal = ({
                               value={profile.id}
                               disabled={!isApiEnabled}
                               description={
-                                isApiEnabled ? undefined : "API enrollment not configured"
+                                isApiEnabled ? undefined : "API 注册未配置"
                               }
                             >
                               {profile.slug}
@@ -771,8 +769,7 @@ export const CertificateIssuanceModal = ({
                     </Select>
                     {hasDisabledProfiles && (
                       <FieldDescription>
-                        Profiles without API enrollment configured can&apos;t be used here.
-                        Configure API enrollment under this Application&apos;s Settings tab.
+                        此处无法使用未配置 API 注册的配置文件。请在此应用的“设置”选项卡下配置 API 注册。
                       </FieldDescription>
                     )}
                     {isAdcsProfile && (
@@ -798,9 +795,8 @@ export const CertificateIssuanceModal = ({
               <InfoIcon />
               <AlertDescription>
                 <p>
-                  This profile orders through the DigiCert{" "}
-                  <span className="font-mono">{digicertProductNameId}</span> product, which rejects
-                  unsupported subject values when the order is placed.
+                  此配置文件通过 DigiCert 下单{" "}
+                  <span className="font-mono">{digicertProductNameId}</span> 产品，该产品会在下单时拒绝不受支持的主题值。
                 </p>
               </AlertDescription>
             </Alert>
@@ -813,7 +809,7 @@ export const CertificateIssuanceModal = ({
               render={({ field: { value, ...field }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel>
-                    Certificate Signing Request (CSR) <span className="text-danger">*</span>
+                    证书签名请求 (CSR) <span className="text-danger">*</span>
                   </FieldLabel>
                   <TextArea
                     {...field}
@@ -883,7 +879,7 @@ export const CertificateIssuanceModal = ({
             <ValidityField
               control={control}
               className="mb-4"
-              label="Time to Live (TTL)"
+              label="生存时间（TTL）"
               description={isZeroSslProfile ? ZEROSSL_TTL_HINT : undefined}
               hint={policy.ttlHint}
               policyError={policy.ttlError}
@@ -915,7 +911,7 @@ export const CertificateIssuanceModal = ({
                 <div className="mt-4 space-y-6">
                   <KeyUsageSection
                     control={control}
-                    title="Key Usages"
+                    title="密钥用途"
                     namePrefix="keyUsages"
                     options={filteredKeyUsages}
                     requiredUsages={constraints.requiredKeyUsages}
@@ -923,7 +919,7 @@ export const CertificateIssuanceModal = ({
                   />
                   <KeyUsageSection
                     control={control}
-                    title="Extended Key Usages"
+                    title="扩展密钥用途"
                     namePrefix="extendedKeyUsages"
                     options={filteredExtendedKeyUsages}
                     requiredUsages={constraints.requiredExtendedKeyUsages}
@@ -960,13 +956,13 @@ export const CertificateIssuanceModal = ({
 
           {currentStepKey === "metadata" && (
             <div>
-              <p className="text-sm font-medium text-foreground">Metadata</p>
+              <p className="text-sm font-medium text-foreground">元数据</p>
               {metadataFields.length === 0 ? (
                 <Empty className="mt-3 border py-8">
                   <EmptyMedia variant="icon">
                     <Tags />
                   </EmptyMedia>
-                  <EmptyTitle>No metadata added</EmptyTitle>
+                  <EmptyTitle>未添加元数据</EmptyTitle>
                   <EmptyContent>
                     <Button
                       type="button"
@@ -974,7 +970,7 @@ export const CertificateIssuanceModal = ({
                       size="sm"
                       onClick={() => appendMetadata({ key: "", value: "" })}
                     >
-                      <Plus className="size-4" /> Add entry
+                      <Plus className="size-4" /> 添加条目
                     </Button>
                   </EmptyContent>
                 </Empty>
@@ -988,7 +984,7 @@ export const CertificateIssuanceModal = ({
                         render={({ field, fieldState: { error } }) => (
                           <Input
                             {...field}
-                            placeholder="Key"
+                            placeholder="密钥"
                             className="flex-1"
                             isError={Boolean(error)}
                           />
@@ -1001,7 +997,7 @@ export const CertificateIssuanceModal = ({
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder="Value (optional)"
+                            placeholder="值（可选）"
                             className="flex-1"
                           />
                         )}
@@ -1009,7 +1005,7 @@ export const CertificateIssuanceModal = ({
                       <IconButton
                         type="button"
                         variant="ghost"
-                        aria-label="Remove metadata entry"
+                        aria-label="移除元数据条目"
                         onClick={() => removeMetadata(index)}
                       >
                         <Trash2 />
@@ -1022,7 +1018,7 @@ export const CertificateIssuanceModal = ({
                     size="sm"
                     onClick={() => appendMetadata({ key: "", value: "" })}
                   >
-                    <Plus className="size-4" /> Add entry
+                    <Plus className="size-4" /> 添加条目
                   </Button>
                 </div>
               )}

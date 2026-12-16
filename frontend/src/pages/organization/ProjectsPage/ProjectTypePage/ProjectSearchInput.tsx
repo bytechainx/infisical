@@ -55,7 +55,7 @@ export const ProjectSearchInput = ({ orgId, value, onChange, canSearchByValue }:
       </InputGroupAddon>
       <InputGroupInput
         ref={inputRef}
-        placeholder="Search by project name..."
+        placeholder="按项目名称搜索..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
         {...(canSearchByValue && {
@@ -123,7 +123,7 @@ export const ProjectSearchInput = ({ orgId, value, onChange, canSearchByValue }:
             onClick={openValueSearch}
           >
             <KeyIcon className="size-4 shrink-0 text-muted" />
-            <span className="truncate">Locate secrets by value</span>
+            <span className="truncate">按值查找密钥</span>
           </button>
         </PopoverContent>
       </Popover>

@@ -16,7 +16,7 @@ export const RoleSelect = ({ roles, options, ...props }: RoleSelectProps) => {
   if (roles || choices.length > SELECT_OPTION_LIMIT)
     return (
       <Combobox
-        label={props.label ?? props["aria-label"] ?? "Role"}
+        label={props.label ?? props["aria-label"] ?? "角色"}
         options={choices}
         value={props.value}
         onChange={props.onChange ?? props.onValueChange}

@@ -86,12 +86,12 @@ const RevokeProjectDialog = ({
   const [pending, setPending] = useState(false);
   return (
     <AlertDialog open={Boolean(group)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="remove" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="移除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove {group?.targetProjectName}&apos;s access?</AlertDialogTitle>
+          <AlertDialogTitle>移除 {group?.targetProjectName}的访问权限吗？</AlertDialogTitle>
           <AlertDialogDescription>
-            It loses access to all {grants.length} shared{" "}
-            {grants.length === 1 ? "folder" : "folders"}. This can&apos;t be undone.
+            它将失去对所有 {grants.length} 已共享{" "}
+            {grants.length === 1 ? "文件夹" : "文件夹"}。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <GrantRevocationImpact
@@ -100,7 +100,7 @@ const RevokeProjectDialog = ({
           folderCount={grants.length}
         />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={usage.isChecking}
@@ -119,7 +119,7 @@ const RevokeProjectDialog = ({
               }
             }}
           >
-            Remove access
+            移除访问权限
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -132,7 +132,7 @@ const folderLabel = (grant: TProjectFolderGrant) => `${grant.environmentName} ${
 const columns: DataTableColumn<ProjectGroup>[] = [
   {
     id: "project",
-    header: "Project",
+    header: "项目",
     width: 220,
     primary: true,
     text: (group) => group.targetProjectName,
@@ -140,14 +140,14 @@ const columns: DataTableColumn<ProjectGroup>[] = [
   },
   {
     id: "folders",
-    header: "Shared folders",
+    header: "共享文件夹",
     grow: true,
     text: (group) => group.grants.map(folderLabel).join(", "),
     render: (group) => <FolderChips grants={group.grants} />
   },
   {
     id: "secrets",
-    header: "Secrets shared",
+    header: "已共享密钥",
     width: 130,
     align: "end",
     render: (group) => group.totalSecrets
@@ -213,7 +213,7 @@ export const CrossProjectSharingSection = ({
       <Card
         variant="framed"
         flush
-        title="Cross-project secret sharing"
+        title="跨项目密钥共享"
         badges={<DocumentationLink href={DOCS_URL} subject="cross-project secret sharing" />}
         hint="Gives other projects read access to folders here, to import or reference inline."
         action={
@@ -233,13 +233,13 @@ export const CrossProjectSharingSection = ({
               setSheetOpen(true);
             }}
           >
-            Share secrets
+            共享密钥
           </Button>
         }
       >
         {canReadGrants ? (
           <DataTable
-            label="Projects with access"
+            label="有访问权限的项目"
             rows={projectGroups}
             columns={columns}
             loading={isPending}
@@ -264,7 +264,7 @@ export const CrossProjectSharingSection = ({
                       }}
                     >
                       <Icon name="pencil" />
-                      Edit shared folders
+                      编辑共享文件夹
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       variant="destructive"
@@ -273,7 +273,7 @@ export const CrossProjectSharingSection = ({
                       onSelect={() => setRevoking(group)}
                     >
                       <Icon name="trash" />
-                      Remove access
+                      移除访问权限
                     </DropdownMenuItem>
                   </>
                 );
@@ -282,8 +282,8 @@ export const CrossProjectSharingSection = ({
             empty={
               <EmptyState
                 size="sm"
-                title="No projects have access yet"
-                description="Share secrets to give another project read access."
+                title="尚无项目拥有访问权限"
+                description="共享密钥以授予其他项目读取权限。"
               />
             }
           />

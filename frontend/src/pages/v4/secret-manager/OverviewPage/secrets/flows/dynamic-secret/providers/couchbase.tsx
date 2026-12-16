@@ -39,8 +39,8 @@ type TCouchbaseValues = TCouchbaseCreateValues;
 type TCouchbaseBuckets = Exclude<TCouchbaseValues["inputs"]["buckets"], string>;
 
 const COUCHBASE_ROLES = [
-  { value: "read", label: "Read" },
-  { value: "write", label: "Write" }
+  { value: "read", label: "读取" },
+  { value: "write", label: "写入" }
 ] as const;
 
 const couchbaseConnectionFields = [
@@ -53,28 +53,28 @@ const couchbaseConnectionFields = [
   {
     name: "inputs.orgId",
     type: "text",
-    label: "Organization ID",
+    label: "组织 ID",
     placeholder: "00000000-0000-0000-0000-000000000000",
     layout: "half"
   },
   {
     name: "inputs.projectId",
     type: "text",
-    label: "Project ID",
+    label: "项目 ID",
     placeholder: "00000000-0000-0000-0000-000000000000",
     layout: "half"
   },
   {
     name: "inputs.clusterId",
     type: "text",
-    label: "Cluster ID",
+    label: "集群 ID",
     placeholder: "00000000-0000-0000-0000-000000000000"
   },
   {
     name: "inputs.auth.apiKey",
     type: "secret",
-    label: "API Key",
-    placeholder: "Enter API key",
+    label: "API 密钥",
+    placeholder: "输入 API 密钥",
     autoComplete: "new-password"
   }
 ] satisfies readonly TDynamicSecretProviderField<TCouchbaseValues>[];
@@ -87,47 +87,47 @@ const passwordRequirementFields = [
   {
     name: "inputs.passwordRequirements.length",
     type: "number",
-    label: "Password Length",
+    label: "密码长度",
     min: 8,
     max: 128
   },
   {
     name: "inputs.passwordRequirements.required.lowercase",
     type: "number",
-    label: "Lowercase Count",
-    description: "At least 1.",
+    label: "小写字母数量",
+    description: "至少为 1。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.uppercase",
     type: "number",
-    label: "Uppercase Count",
-    description: "At least 1.",
+    label: "大写字母数量",
+    description: "至少为 1。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.digits",
     type: "number",
-    label: "Digit Count",
-    description: "At least 1.",
+    label: "数字位数",
+    description: "至少为 1。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.symbols",
     type: "number",
-    label: "Symbol Count",
-    description: "At least 1.",
+    label: "符号数量",
+    description: "至少为 1。",
     min: 1,
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.allowedSymbols",
     type: "text",
-    label: "Allowed Symbols",
-    description: "Cannot contain: < > ; . * & | £.",
+    label: "允许的符号",
+    description: "不能包含：< > ; . * & | £。",
     isOptional: true
   }
 ] satisfies readonly TDynamicSecretProviderField<TCouchbaseValues>[];
@@ -169,7 +169,7 @@ function CouchbaseRolesField() {
 
         return (
           <FieldSet>
-            <FieldLegend>Roles</FieldLegend>
+            <FieldLegend>角色</FieldLegend>
             <Stack gap={12}>
               {COUCHBASE_ROLES.map((role) => (
                 <Checkbox
@@ -207,7 +207,7 @@ function CouchbaseBucketFields() {
   };
 
   return (
-    <ProviderGroup id="couchbase-buckets" presentation="panel" surface title="Buckets">
+    <ProviderGroup id="couchbase-buckets" presentation="panel" surface title="存储桶">
       <Controller
         control={control}
         name="inputs.useAdvancedBuckets"
@@ -215,8 +215,8 @@ function CouchbaseBucketFields() {
           <Switch
             ref={field.ref}
             layout="row"
-            label="Advanced Bucket Configuration"
-            description="Limit access by bucket, scope, and collection instead of a pattern."
+            label="高级存储桶配置"
+            description="按存储桶、作用域和集合而非匹配模式限制访问权限。"
             checked={Boolean(field.value)}
             onBlur={field.onBlur}
             onCheckedChange={(checked) => {
@@ -234,8 +234,8 @@ function CouchbaseBucketFields() {
           render={({ field, fieldState: { error } }) => (
             <Field
               wide
-              label="Bucket Access"
-              description="Comma-separated bucket names, or * for all."
+              label="存储桶访问权限"
+              description="以英文逗号分隔的存储桶名称，或填写 * 表示全部。"
               error={fieldError(error)}
             >
               <Input
@@ -259,9 +259,9 @@ function CouchbaseBucketFields() {
                   control={control}
                   name={`inputs.buckets.${bucketIndex}.name`}
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="Bucket Name" error={fieldError(error)}>
+                    <Field wide label="存储桶名称" error={fieldError(error)}>
                       <RemovableRow
-                        label={`Remove bucket ${bucketIndex + 1}`}
+                        label={`移除存储桶 ${bucketIndex + 1}`}
                         onRemove={() =>
                           setValue(
                             "inputs.buckets",
@@ -270,16 +270,16 @@ function CouchbaseBucketFields() {
                           )
                         }
                       >
-                        <Input {...field} placeholder="Bucket name" invalid={Boolean(error)} />
+                        <Input {...field} placeholder="存储桶名称" invalid={Boolean(error)} />
                       </RemovableRow>
                     </Field>
                   )}
                 />
 
                 <FieldSet>
-                  <FieldLegend variant="label">Scopes</FieldLegend>
+                  <FieldLegend variant="label">范围</FieldLegend>
                   <FieldDescription>
-                    Leave empty to grant access to every scope in this bucket.
+                    留空以授予对此存储桶中所有作用域的访问权限。
                   </FieldDescription>
                   <Stack gap={12} align="start">
                     {(bucket.scopes ?? []).map((scope, scopeIndex) => (
@@ -288,9 +288,9 @@ function CouchbaseBucketFields() {
                           control={control}
                           name={`inputs.buckets.${bucketIndex}.scopes.${scopeIndex}.name`}
                           render={({ field, fieldState: { error } }) => (
-                            <Field wide label="Scope Name" error={fieldError(error)}>
+                            <Field wide label="作用域名称" error={fieldError(error)}>
                               <RemovableRow
-                                label={`Remove scope ${scopeIndex + 1} from bucket ${bucketIndex + 1}`}
+                                label={`从存储桶 ${bucketIndex + 1} 移除作用域 ${scopeIndex + 1}`}
                                 onRemove={() =>
                                   updateBuckets((nextBuckets) => {
                                     const currentBucket = nextBuckets[bucketIndex];
@@ -302,7 +302,7 @@ function CouchbaseBucketFields() {
                               >
                                 <Input
                                   {...field}
-                                  placeholder="Scope name"
+                                  placeholder="作用域名称"
                                   invalid={Boolean(error)}
                                 />
                               </RemovableRow>
@@ -310,9 +310,9 @@ function CouchbaseBucketFields() {
                           )}
                         />
                         <FieldSet>
-                          <FieldLegend variant="label">Collections (optional)</FieldLegend>
+                          <FieldLegend variant="label">集合（可选）</FieldLegend>
                           <FieldDescription>
-                            Leave empty to grant access to every collection in this scope.
+                            留空以授予对此作用域中所有集合的访问权限。
                           </FieldDescription>
                           <Stack gap={12} align="start">
                             {(scope.collections ?? []).map((_collection, collectionIndex) => (
@@ -321,9 +321,9 @@ function CouchbaseBucketFields() {
                                 control={control}
                                 name={`inputs.buckets.${bucketIndex}.scopes.${scopeIndex}.collections.${collectionIndex}`}
                                 render={({ field, fieldState: { error } }) => (
-                                  <Field wide label="Collection Name" error={fieldError(error)}>
+                                  <Field wide label="集合名称" error={fieldError(error)}>
                                     <RemovableRow
-                                      label={`Remove collection ${collectionIndex + 1} from scope ${scopeIndex + 1}`}
+                                      label={`从作用域 ${scopeIndex + 1} 移除集合 ${collectionIndex + 1}`}
                                       onRemove={() =>
                                         updateBuckets((nextBuckets) => {
                                           const currentScope =
@@ -338,7 +338,7 @@ function CouchbaseBucketFields() {
                                     >
                                       <Input
                                         {...field}
-                                        placeholder="Collection name"
+                                        placeholder="集合名称"
                                         invalid={Boolean(error)}
                                       />
                                     </RemovableRow>
@@ -364,7 +364,7 @@ function CouchbaseBucketFields() {
                                 })
                               }
                             >
-                              Add Collection
+                              添加集合
                             </Button>
                           </Stack>
                         </FieldSet>
@@ -385,7 +385,7 @@ function CouchbaseBucketFields() {
                         })
                       }
                     >
-                      Add Scope
+                      添加作用域
                     </Button>
                   </Stack>
                 </FieldSet>
@@ -403,7 +403,7 @@ function CouchbaseBucketFields() {
               })
             }
           >
-            Add Bucket
+            添加存储桶
           </Button>
         </Stack>
       )}
@@ -428,9 +428,9 @@ function CouchbasePasswordFields() {
     <ProviderGroup
       id="couchbase-password-requirements"
       presentation="collapse"
-      title="Password Configuration (optional)"
+      title="密码配置（可选）"
     >
-      <FieldDescription>Passwords must be 8 to 128 characters.</FieldDescription>
+      <FieldDescription>密码长度必须为 8 到 128 个字符。</FieldDescription>
       <ProviderFields fields={passwordRequirementFields} />
       {exceedsLength ? (
         <FieldError>{total}</FieldError>

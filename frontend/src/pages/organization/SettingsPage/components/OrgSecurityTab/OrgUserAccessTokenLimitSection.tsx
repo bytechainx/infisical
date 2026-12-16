@@ -31,7 +31,7 @@ import {
 import { useUpdateOrg } from "@app/hooks/api";
 
 const formSchema = z.object({
-  expirationValue: z.number().min(1, "Value must be at least 1"),
+  expirationValue: z.number().min(1, "值不能小于 1"),
   expirationUnit: z.enum(["m", "h", "d", "w"], {
     invalid_type_error: "Please select a valid time unit"
   })
@@ -90,7 +90,7 @@ export const OrgUserAccessTokenLimitSection = () => {
     });
 
     createNotification({
-      text: "Successfully updated user token expiration",
+      text: "用户令牌过期时间更新成功",
       type: "success"
     });
     reset(formData, { keepDirtyValues: true });
@@ -98,19 +98,19 @@ export const OrgUserAccessTokenLimitSection = () => {
 
   // Units for the dropdown with readable labels
   const timeUnits = [
-    { value: "m", label: "Minutes" },
-    { value: "h", label: "Hours" },
-    { value: "d", label: "Days" },
-    { value: "w", label: "Weeks" }
+    { value: "m", label: "分钟" },
+    { value: "h", label: "小时" },
+    { value: "d", label: "天" },
+    { value: "w", label: "周" }
   ];
 
   return (
     <form onSubmit={handleSubmit(handleUserTokenExpirationSubmit)} autoComplete="off">
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle>Session Length</CardTitle>
+          <CardTitle>会话时长</CardTitle>
           <CardDescription>
-            Specify the duration of each login session for users in this organization.
+            指定此组织中用户每次登录会话的持续时间。
           </CardDescription>
         </CardHeader>
         <CardContent className="max-w-md px-6 pb-6">
@@ -120,7 +120,7 @@ export const OrgUserAccessTokenLimitSection = () => {
               name="expirationValue"
               render={({ field, fieldState: { error } }) => (
                 <Field className="flex-1">
-                  <FieldLabel htmlFor="expiration-value">Expiration Value</FieldLabel>
+                  <FieldLabel htmlFor="expiration-value">过期时间值</FieldLabel>
                   <Input
                     {...field}
                     id="expiration-value"
@@ -142,10 +142,10 @@ export const OrgUserAccessTokenLimitSection = () => {
               name="expirationUnit"
               render={({ field, fieldState: { error } }) => (
                 <Field className="flex-1">
-                  <FieldLabel htmlFor="expiration-unit">Time Unit</FieldLabel>
+                  <FieldLabel htmlFor="expiration-unit">时间单位</FieldLabel>
                   <Select value={field.value} onValueChange={field.onChange} disabled={!isAllowed}>
                     <SelectTrigger id="expiration-unit" className="w-full" isError={Boolean(error)}>
-                      <SelectValue placeholder="Select time unit" />
+                      <SelectValue placeholder="选择时间单位" />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {timeUnits.map(({ value, label }) => (
@@ -171,7 +171,7 @@ export const OrgUserAccessTokenLimitSection = () => {
                 isPending={isSubmitting}
                 isDisabled={!canEdit || !isDirty}
               >
-                Save Changes
+                保存更改
               </Button>
             )}
           </OrgPermissionCan>

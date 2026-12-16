@@ -224,7 +224,7 @@ export const createBatchModeStore: StateCreator<CombinedState, [], [], BatchMode
 
           if (change.type === PendingAction.Create && existingFolder) {
             createNotification({
-              text: "A folder with this name already exists",
+              text: "已存在同名文件夹",
               type: "error"
             });
             return state;
@@ -235,7 +235,7 @@ export const createBatchModeStore: StateCreator<CombinedState, [], [], BatchMode
             existingFolder
           ) {
             createNotification({
-              text: "A folder with this name already exists",
+              text: "已存在同名文件夹",
               type: "error"
             });
             return state;
@@ -266,7 +266,7 @@ export const createBatchModeStore: StateCreator<CombinedState, [], [], BatchMode
 
           if (change.type === PendingAction.Create && existingSecret) {
             createNotification({
-              text: "A secret with this name already exists",
+              text: "已存在同名密钥",
               type: "error"
             });
             return state;
@@ -284,7 +284,7 @@ export const createBatchModeStore: StateCreator<CombinedState, [], [], BatchMode
 
           if (existingNewSecretName) {
             createNotification({
-              text: "A secret with this name already exists",
+              text: "已存在同名密钥",
               type: "error"
             });
             return state;

@@ -170,7 +170,7 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
           ...policyFields
         });
         createNotification({
-          text: "Successfully updated policy",
+          text: "成功更新策略",
           type: "success"
         });
       } else {
@@ -181,7 +181,7 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
           ...policyFields
         });
         createNotification({
-          text: "Successfully created policy",
+          text: "成功创建策略",
           type: "success"
         });
       }
@@ -189,7 +189,7 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
     } catch (error) {
       console.error(error);
       createNotification({
-        text: `Failed to ${policyData?.policyId ? "update" : "create"} policy`,
+        text: `${policyData?.policyId ? "update" : "create"}策略失败`,
         type: "error"
       });
     }
@@ -243,14 +243,12 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
         <SheetHeader>
           <SheetTitle>
             {policyData?.policyId
-              ? "Edit Certificate Approval Policy"
-              : "Create Certificate Approval Policy"}
+              ? "编辑证书审批策略"
+              : "创建证书审批策略"}
           </SheetTitle>
           <SheetDescription>
             {POLICY_DESCRIPTIONS[selectedPolicyType] ??
-              `Configure a certificate approval policy requiring approval for certificate ${
-                POLICY_OPERATION_NOUN[selectedOperation ?? CertRequestPolicyOperation.Issuance]
-              }.`}
+              `配置需要针对证书 ${POLICY_OPERATION_NOUN[selectedOperation ?? CertRequestPolicyOperation.Issuance]} 进行审批的证书审批策略。`}
           </SheetDescription>
         </SheetHeader>
         <FormProvider {...formMethods}>
@@ -273,7 +271,7 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
                   if (await isTabEnabled(index)) setSelectedStepIndex(index);
                 }}
               >
-                <TabsList variant="project" aria-label="Policy configuration steps">
+                <TabsList variant="project" aria-label="策略配置步骤">
                   {FORM_STEPS.map((step, index) => (
                     <TabsTrigger
                       value={step.key}
@@ -311,11 +309,11 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
                   onClick={handlePrev}
                   isDisabled={isPending || isValidating}
                 >
-                  Back
+                  返回
                 </Button>
               )}
               <Button type="button" variant="ghost" onClick={requestDiscard} isDisabled={isPending}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -323,8 +321,8 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
                 isPending={isPending}
                 isDisabled={isPending || isValidating}
               >
-                {isFinalStep && (policyData?.policyId ? "Update" : "Create")}
-                {!isFinalStep && "Next"}
+                {isFinalStep && (policyData?.policyId ? "更新" : "创建")}
+                {!isFinalStep && "下一步"}
               </Button>
             </SheetFooter>
           </form>
@@ -333,8 +331,8 @@ export const PolicyModal = ({ popUp, handlePopUpToggle, applicationId }: Props) 
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Changes?"
-          description="Your unsaved policy changes will be lost."
+          title="放弃更改？"
+          description="您未保存的策略更改将会丢失。"
         />
       </SheetContent>
     </Sheet>

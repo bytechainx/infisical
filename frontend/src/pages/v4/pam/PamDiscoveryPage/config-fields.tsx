@@ -40,7 +40,7 @@ export const SourceFields = ({
 
   return (
     <Stack gap={16}>
-      <Field label="Name" error={errors.name}>
+      <Field label="名称" error={errors.name}>
         <Input
           placeholder="corp-servers"
           autoComplete="off"
@@ -51,14 +51,14 @@ export const SourceFields = ({
       </Field>
       {hostRange ? (
         <Field
-          label="Credential accounts"
+          label="凭据账户"
           description={hostRange.description}
           error={errors.credentialAccountIds}
         >
           <Stack gap={8}>
             <Combobox
               multiple
-              label="Credential accounts"
+              label="凭据账户"
               placeholder={hostRange.placeholder}
               options={candidates}
               value={form.credentialAccountIds}
@@ -69,10 +69,10 @@ export const SourceFields = ({
           </Stack>
         </Field>
       ) : (
-        <Field label="Credential account" error={errors.credentialAccountId}>
+        <Field label="凭据账户" error={errors.credentialAccountId}>
           <Combobox
-            label="Credential account"
-            placeholder="Select a Windows AD account"
+            label="凭据账户"
+            placeholder="选择 Windows AD 账户"
             options={candidates}
             value={form.credentialAccountId}
             invalid={Boolean(errors.credentialAccountId)}
@@ -80,18 +80,18 @@ export const SourceFields = ({
           />
         </Field>
       )}
-      <Field label="Gateway" error={errors.gateway}>
+      <Field label="网关" error={errors.gateway}>
         <GatewayPicker
-          label="Gateway"
+          label="网关"
           required
           value={form.gateway}
           invalid={Boolean(errors.gateway)}
           onChange={(gateway) => onChange({ gateway })}
         />
       </Field>
-      <Field label="Scan schedule">
+      <Field label="扫描计划">
         <Select
-          label="Scan schedule"
+          label="扫描计划"
           width="md"
           value={form.schedule}
           options={Object.values(PamDiscoverySchedule).map((schedule) => ({
@@ -102,7 +102,7 @@ export const SourceFields = ({
         />
       </Field>
       {hostRange ? (
-        <Field label="Targets" description={hostRange.targetsDescription} error={errors.targets}>
+        <Field label="目标" description={hostRange.targetsDescription} error={errors.targets}>
           <Textarea
             mono
             rows={3}
@@ -116,19 +116,19 @@ export const SourceFields = ({
         <>
           <Switch
             layout="row"
-            label="Discover local accounts"
+            label="发现本地账户"
             checked={form.scanLocalAccounts}
             onCheckedChange={(scanLocalAccounts) => onChange({ scanLocalAccounts })}
           />
           <Switch
             layout="row"
-            label="Discover account dependencies"
+            label="发现账户依赖项"
             checked={form.discoverDependencies}
             onCheckedChange={(discoverDependencies) => onChange({ discoverDependencies })}
           />
           {showWinrm && (
             <>
-              <Field label="WinRM port" error={errors.winrmPort}>
+              <Field label="WinRM 端口" error={errors.winrmPort}>
                 <Input
                   type="number"
                   width="xs"
@@ -139,7 +139,7 @@ export const SourceFields = ({
               </Field>
               <Switch
                 layout="row"
-                label="Use HTTPS"
+                label="使用 HTTPS"
                 checked={form.useWinrmHttps}
                 onCheckedChange={(useWinrmHttps) => onChange({ useWinrmHttps })}
               />
@@ -147,21 +147,21 @@ export const SourceFields = ({
                 <>
                   <Switch
                     layout="row"
-                    label="Reject unauthorized certificates"
+                    label="拒绝未授权证书"
                     checked={form.winrmRejectUnauthorized}
                     onCheckedChange={(winrmRejectUnauthorized) =>
                       onChange({ winrmRejectUnauthorized })
                     }
                   />
                   <Field
-                    label="CA certificate"
+                    label="CA 证书"
                     optional
-                    description="Only needed with a private CA."
+                    description="仅在使用私有 CA 时需要。"
                   >
                     <Textarea
                       mono
                       rows={4}
-                      placeholder="PEM-encoded certificate"
+                      placeholder="PEM 编码的证书"
                       value={form.winrmCaCert}
                       onChange={(event) => onChange({ winrmCaCert: event.target.value })}
                     />

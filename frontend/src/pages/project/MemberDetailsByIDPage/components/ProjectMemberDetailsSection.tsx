@@ -49,13 +49,13 @@ export const ProjectMemberDetailsSection = ({ membership }: Props) => {
   return (
     <Card className="w-full @4xl:max-w-[24rem] @4xl:shrink-0">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>User membership details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>用户成员关系详情</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{name || <span className="text-muted">—</span>}</DetailValue>
           </Detail>
           <Detail>
@@ -65,7 +65,7 @@ export const ProjectMemberDetailsSection = ({ membership }: Props) => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label={isCopyingId ? "User ID copied" : "Copy user ID to clipboard"}
+                    aria-label={isCopyingId ? "已复制用户 ID" : "复制用户 ID 到剪贴板"}
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(userId))) return;
                       setCopyTextId("Copied");
@@ -77,20 +77,20 @@ export const ProjectMemberDetailsSection = ({ membership }: Props) => {
                   </IconButton>
                 </TooltipTrigger>
                 <TooltipContent>
-                  {isCopyingId ? "User ID copied" : "Copy user ID to clipboard"}
+                  {isCopyingId ? "已复制用户 ID" : "复制用户 ID 到剪贴板"}
                 </TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Email</DetailLabel>
+            <DetailLabel>邮箱</DetailLabel>
             <DetailValue className="flex items-center gap-x-1">
               {email}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <IconButton
                     aria-label={
-                      isCopyingEmail ? "User email copied" : "Copy user email to clipboard"
+                      isCopyingEmail ? "已复制用户邮箱" : "复制用户邮箱到剪贴板"
                     }
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(email))) return;
@@ -103,19 +103,19 @@ export const ProjectMemberDetailsSection = ({ membership }: Props) => {
                   </IconButton>
                 </TooltipTrigger>
                 <TooltipContent>
-                  {isCopyingEmail ? "User email copied" : "Copy user email to clipboard"}
+                  {isCopyingEmail ? "已复制用户邮箱" : "复制用户邮箱到剪贴板"}
                 </TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           {username !== email && (
             <Detail>
-              <DetailLabel>Username</DetailLabel>
+              <DetailLabel>用户名</DetailLabel>
               <DetailValue>{username || <span className="text-muted">—</span>}</DetailValue>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>{`Joined ${projectLabel.toLowerCase()}`}</DetailLabel>
+            <DetailLabel>{`加入于 ${projectLabel.toLowerCase()}`}</DetailLabel>
             <DetailValue>{format(membership.createdAt, "PPpp")}</DetailValue>
           </Detail>
         </DetailGroup>

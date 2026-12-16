@@ -41,7 +41,7 @@ const formSchema = z.discriminatedUnion("method", [
   rootSchema.extend({
     method: z.literal(BuildkiteConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Access Token required").max(255)
+      apiToken: z.string().trim().min(1, "API 访问令牌为必填项").max(255)
     })
   })
 ]);
@@ -71,21 +71,20 @@ export const BuildkiteConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Buildkite].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Buildkite].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)} id="method">
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(BuildkiteConnectionMethod).map((method) => {
@@ -107,7 +106,7 @@ export const BuildkiteConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-token">Buildkite API Access Token</FieldLabel>
+              <FieldLabel htmlFor="api-token">Buildkite API 访问令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-token-error" : "api-token-description"}
                 isError={Boolean(error)}
@@ -116,9 +115,7 @@ export const BuildkiteConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 onChange={(e) => onChange(e.target.value)}
               />
               <FieldDescription id="api-token-description">
-                Create one in Buildkite under Personal settings &gt; API Access Tokens, with READ
-                access to Organizations, Clusters, and Pipelines, and READ and WRITE access to
-                Secrets.
+                在 Buildkite 的 Personal settings &amp;gt; API Access Tokens 下创建一个令牌，授予 Organizations、Clusters 和 Pipelines 的 READ 权限，以及 Secrets 的 READ 和 WRITE 权限。
               </FieldDescription>
               <FieldError id="api-token-error" errors={[error]} />
             </Field>

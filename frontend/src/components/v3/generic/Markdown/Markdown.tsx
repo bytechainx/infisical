@@ -191,7 +191,7 @@ const components: Components = {
   ),
   img: ({ alt, src }) => (
     <span className="text-muted" title={typeof src === "string" ? src : undefined}>
-      [{alt || "image"}]
+      [{alt || "镜像"}]
     </span>
   )
 };

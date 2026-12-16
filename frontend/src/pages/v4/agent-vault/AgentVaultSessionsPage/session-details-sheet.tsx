@@ -70,7 +70,7 @@ const ActorValue = ({ actor }: { actor: TAgentVaultSessionActor }) => {
     <Inline gap={8} align="center" wrap={false} style={{ minWidth: 0 }}>
       <Icon name={actor.type === AgentVaultMemberType.MachineIdentity ? "machine" : "user"} />
       <Stack gap={0} style={{ minWidth: 0 }}>
-        <span>{isDeleted ? `${actorName(actor)} (deleted)` : actorName(actor)}</span>
+        <span>{isDeleted ? `${actorName(actor)}（已删除）` : actorName(actor)}</span>
         {subtitle && !isDeleted && subtitle !== actorName(actor) && (
           <Meta mono={false}>{subtitle}</Meta>
         )}
@@ -131,7 +131,7 @@ const EditSessionDialog = ({
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title="Edit session"
+        title="编辑会话"
         open
         onOpenChange={(next) => {
           if (next || update.isPending) return;
@@ -141,7 +141,7 @@ const EditSessionDialog = ({
         onComplete={submit}
         steps={[
           {
-            title: "Session",
+            title: "会话",
             validate: () => {
               const parsed = sessionLabelSchema.safeParse(label);
               const next = sessionMetadataErrors(entries);
@@ -155,10 +155,10 @@ const EditSessionDialog = ({
             },
             content: (
               <Stack gap={16}>
-                <Field label="Label" optional error={labelError}>
+                <Field label="标签" optional error={labelError}>
                   <Input
                     value={label}
-                    placeholder="Nightly deploy"
+                    placeholder="夜间部署"
                     invalid={Boolean(labelError)}
                     onChange={(event) => {
                       setLabel(event.target.value);
@@ -183,7 +183,7 @@ const EditSessionDialog = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to this session will be lost."
+        description="您对此会话的更改将会丢失。"
       />
     </>
   );
@@ -197,7 +197,7 @@ const MetadataDetail = ({ session }: { session: TAgentVaultSession }) => {
   const more = entries.slice(SHOWN_METADATA);
   return (
     <Detail>
-      <DetailLabel>Metadata</DetailLabel>
+      <DetailLabel>元数据</DetailLabel>
       <DetailValue>
         <Stack gap={0}>
           {entries.slice(0, SHOWN_METADATA).map(([key, value]) => (
@@ -209,7 +209,7 @@ const MetadataDetail = ({ session }: { session: TAgentVaultSession }) => {
             <Inline>
               <HoverCard openDelay={150} closeDelay={100}>
                 <HoverCardTrigger asChild>
-                  <Button variant="link" underline="hover">{`+${more.length} more`}</Button>
+                  <Button variant="link" underline="hover">{`+${more.length} 更多`}</Button>
                 </HoverCardTrigger>
                 <HoverCardContent align="start">
                   <DataList variant="props" density="compact" items={more} />
@@ -230,17 +230,17 @@ const SkillDetails = ({ session }: { session: TAgentVaultSession }) => {
     <>
       {namedSkills.length > 0 && (
         <Detail>
-          <DetailLabel>Skills</DetailLabel>
+          <DetailLabel>技能</DetailLabel>
           <DetailValue>
             <NameList
-              label="Skills"
-              caption="The project's skills, named when the session was created."
+              label="技能"
+              caption="创建会话时指定的项目技能。"
               shown={SHOWN_SKILLS}
               items={namedSkills.map((skill) => ({
                 id: skill.id,
                 name: skill.name,
                 media: <Icon name="book" />,
-                tooltip: `A project skill this session names. ${skill.description}`,
+                tooltip: `此会话指定的项目技能。${skill.description}`,
                 detail: skill.description
               }))}
             />
@@ -249,17 +249,17 @@ const SkillDetails = ({ session }: { session: TAgentVaultSession }) => {
       )}
       {inlineSkills.length > 0 && (
         <Detail>
-          <DetailLabel>Inline skills</DetailLabel>
+          <DetailLabel>内联技能</DetailLabel>
           <DetailValue>
             <NameList
-              label="Inline skills"
-              caption="Sent with the session when it was created."
+              label="内联技能"
+              caption="在创建会话时随会话一起发送。"
               shown={SHOWN_SKILLS}
               items={inlineSkills.map((skill) => ({
                 id: skill.id,
                 name: skill.name,
                 media: <Icon name="book" />,
-                tooltip: `Sent with this session when it was created. ${skill.description}`,
+                tooltip: `创建此会话时随附发送。${skill.description}`,
                 detail: skill.description
               }))}
             />
@@ -286,10 +286,10 @@ const SessionStrip = ({
   const namedServices = sessionNamedServices(session);
   const app = appOf(session);
   return (
-    <Grid gap={16} role="group" aria-label="Session details">
+    <Grid gap={16} role="group" aria-label="会话详情">
       {app && (
         <Detail>
-          <DetailLabel>App</DetailLabel>
+          <DetailLabel>应用</DetailLabel>
           <DetailValue>
             <McpAppLine app={app} />
           </DetailValue>
@@ -298,8 +298,8 @@ const SessionStrip = ({
       <Detail>
         <DetailLabel>
           {session.actor.type === AgentVaultMemberType.MachineIdentity
-            ? "Machine identity"
-            : "User"}
+            ? "机器身份"
+            : "用户"}
         </DetailLabel>
         <DetailValue>
           <ActorValue actor={session.actor} />
@@ -307,7 +307,7 @@ const SessionStrip = ({
       </Detail>
       {session.onBehalfOf && (
         <Detail>
-          <DetailLabel>On behalf of</DetailLabel>
+          <DetailLabel>代表</DetailLabel>
           <DetailValue>
             <ActorValue actor={{ ...session.onBehalfOf, type: AgentVaultMemberType.User }} />
           </DetailValue>
@@ -315,7 +315,7 @@ const SessionStrip = ({
       )}
       {app && (
         <Detail>
-          <DetailLabel>Services</DetailLabel>
+          <DetailLabel>服务</DetailLabel>
           <DetailValue>
             <AppSessionAccess session={session} />
           </DetailValue>
@@ -323,7 +323,7 @@ const SessionStrip = ({
       )}
       {session.accessBundle && (
         <Detail>
-          <DetailLabel>Access bundle</DetailLabel>
+          <DetailLabel>访问权限包</DetailLabel>
           <DetailValue>
             {session.accessBundle.id ? (
               <Button
@@ -345,26 +345,26 @@ const SessionStrip = ({
                 </Link>
               </Button>
             ) : (
-              <Meta mono={false}>{`${session.accessBundle.name} (deleted)`}</Meta>
+              <Meta mono={false}>{`${session.accessBundle.name}（已删除）`}</Meta>
             )}
           </DetailValue>
         </Detail>
       )}
       {namedServices.length > 0 && (
         <Detail>
-          <DetailLabel>Services</DetailLabel>
+          <DetailLabel>服务</DetailLabel>
           <DetailValue>
             <NameList
-              label="Services"
-              caption="The project's services, named when the session was created."
+              label="服务"
+              caption="创建会话时指定的项目服务。"
               shown={SHOWN_NAMED_SERVICES}
               items={namedServices.map((service) => ({
                 id: service.id,
                 name: service.name,
                 media: <ServiceIcon hostPattern={service.hostPattern} serviceType={service.type} />,
                 tooltip: service.description
-                  ? `A project service this session names. ${service.description}`
-                  : "A project service this session names",
+                  ? `此会话指定的项目服务。${service.description}`
+                  : "此会话所指定的项目服务",
                 detail: service.description
               }))}
             />
@@ -373,11 +373,11 @@ const SessionStrip = ({
       )}
       {inlineServices.length > 0 && (
         <Detail>
-          <DetailLabel>Inline services</DetailLabel>
+          <DetailLabel>内联服务</DetailLabel>
           <DetailValue>
             <NameList
-              label="Inline services"
-              caption="Sent with the session when it was created."
+              label="内联服务"
+              caption="在创建会话时随会话一起发送。"
               shown={SHOWN_INLINE_SERVICES}
               items={inlineServices.map((service) => {
                 const target = inlineServiceTarget(service);
@@ -388,9 +388,7 @@ const SessionStrip = ({
                   media: (
                     <ServiceIcon hostPattern={hostPatternOf(service)} serviceType={service.type} />
                   ),
-                  tooltip: `Sent with this session when it was created, for ${target}.${
-                    hookText ? ` ${hookText}` : ""
-                  }`,
+                  tooltip: `创建此会话时随附发送，用于 ${target}。${hookText ? ` ${hookText}` : ""}`,
                   detail:
                     [target === service.name ? null : target, hookText]
                       .filter(Boolean)
@@ -403,18 +401,18 @@ const SessionStrip = ({
       )}
       <SkillDetails session={session} />
       <Detail>
-        <DetailLabel>Created</DetailLabel>
+        <DetailLabel>已创建</DetailLabel>
         <DetailValue>{formatTimestamp(session.createdAt)}</DetailValue>
       </Detail>
       {session.revokedAt && (
         <Detail>
-          <DetailLabel>Revoked</DetailLabel>
+          <DetailLabel>已撤销</DetailLabel>
           <DetailValue>{formatTimestamp(session.revokedAt)}</DetailValue>
         </Detail>
       )}
       {session.status !== AgentVaultSessionStatus.Revoked && (
         <Detail>
-          <DetailLabel>{hasExpired && !app ? "Expired" : "Expires"}</DetailLabel>
+          <DetailLabel>{hasExpired && !app ? "已过期" : "到期"}</DetailLabel>
           <DetailValue>
             {app && <AppSessionExpiry app={app} />}
             {!app && session.expiresAt && (
@@ -428,17 +426,17 @@ const SessionStrip = ({
       )}
       {session.stats && (
         <Detail>
-          <DetailLabel>Requests</DetailLabel>
+          <DetailLabel>请求</DetailLabel>
           <DetailValue>
             {session.stats.requests.toLocaleString()}
             {session.stats.brokered !== null &&
-              ` (${session.stats.brokered.toLocaleString()} brokered)`}
+              `（已代理 ${session.stats.brokered.toLocaleString()} 个）`}
           </DetailValue>
         </Detail>
       )}
       {session.llmUsage && (
         <Detail>
-          <DetailLabel>Estimated cost</DetailLabel>
+          <DetailLabel>预估费用</DetailLabel>
           <DetailValue>
             <SessionLlmCostDetail usage={session.llmUsage} />
           </DetailValue>
@@ -465,12 +463,12 @@ const useHeaderActions = (
     <>
       {canEdit && (
         <Button variant="outline" icon="pencil" onClick={onEdit}>
-          Edit
+          编辑
         </Button>
       )}
       {canRevoke && (
         <Button variant="outline" icon="x" onClick={() => onRevoke(session)}>
-          Revoke session
+          吊销会话
         </Button>
       )}
     </>
@@ -514,7 +512,7 @@ export const SessionDetailsSheet = ({
     <Sheet open={Boolean(sessionId)} onOpenChange={(open) => !open && onClose()}>
       <SheetContent size="workspace" onOpenAutoFocus={(event) => event.preventDefault()}>
         <SheetHeader actions={actions}>
-          <SheetTitle>{session?.label ?? (app ? mcpAppLabel(app) : "Session")}</SheetTitle>
+          <SheetTitle>{session?.label ?? (app ? mcpAppLabel(app) : "会话")}</SheetTitle>
           {status && (
             <SheetDescription asChild>
               <StatusText tone={status.tone} icon={status.icon} size="sm">
@@ -535,14 +533,14 @@ export const SessionDetailsSheet = ({
               />
             </Stack>
           )}
-          {!session && isPending && <Loader label="Loading session" />}
+          {!session && isPending && <Loader label="正在加载会话" />}
           {!session && !isPending && (
             <EmptyState
               size="sm"
               media="bare"
               icon="search"
-              title="Session not found"
-              description="This session doesn't exist, or you don't have access to it."
+              title="未找到会话"
+              description="此会话不存在，或您没有访问权限。"
             />
           )}
         </SheetBody>

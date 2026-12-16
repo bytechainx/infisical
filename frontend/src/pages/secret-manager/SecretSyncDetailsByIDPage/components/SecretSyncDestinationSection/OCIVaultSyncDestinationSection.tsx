@@ -23,7 +23,7 @@ export const OCIVaultSyncDestinationSection = ({ secretSync }: Props) => {
         <TooltipTrigger asChild>
           <div>
             <Detail>
-              <DetailLabel>Compartment OCID</DetailLabel>
+              <DetailLabel>区间 OCID</DetailLabel>
               <DetailValue>
                 {compartmentOcid.substring(0, 21)}...
                 {compartmentOcid.substring(compartmentOcid.length - 6)}
@@ -55,7 +55,7 @@ export const OCIVaultSyncDestinationSection = ({ secretSync }: Props) => {
         <TooltipTrigger asChild>
           <div>
             <Detail>
-              <DetailLabel>Key OCID</DetailLabel>
+              <DetailLabel>密钥 OCID</DetailLabel>
               <DetailValue>
                 {keyOcid.substring(0, 13)}...
                 {keyOcid.substring(keyOcid.length - 6)}

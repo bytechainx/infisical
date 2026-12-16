@@ -88,15 +88,15 @@ export const OAuthVariableField = ({
 
   return (
     <>
-      <Field label="OAuth variable" description={description} error={err("oauthVariableKey")} wide>
+      <Field label="OAuth 变量" description={description} error={err("oauthVariableKey")} wide>
         <Combobox
-          label="OAuth variable"
+          label="OAuth 变量"
           mono
-          placeholder="Select an OAuth variable"
+          placeholder="选择 OAuth 变量"
           emptyText={
             error
-              ? "Couldn't load OAuth variables. Close this sheet and open it again to retry."
-              : "No OAuth variables found."
+              ? "无法加载 OAuth 变量。请关闭此抽屉并重新打开以重试。"
+              : "未找到 OAuth 变量。"
           }
           options={options}
           value={selectedKey}
@@ -109,7 +109,7 @@ export const OAuthVariableField = ({
             canCreate && !error
               ? {
                   mode: "action",
-                  label: "Create OAuth variable",
+                  label: "创建 OAuth 变量",
                   onSelect: () => setIsCreating(true)
                 }
               : undefined

@@ -99,7 +99,7 @@ export const MfaSessionChallenge = ({ mfaSessionId, mfaMethod, onVerified, onLoc
           loading={isLoading}
           onClick={handleVerifyPasskey}
         >
-          Authenticate with passkey
+          使用通行密钥认证
         </Button>
         {error && <FieldError>{error}</FieldError>}
       </Stack>
@@ -109,7 +109,7 @@ export const MfaSessionChallenge = ({ mfaSessionId, mfaMethod, onVerified, onLoc
   return (
     <CodeForm
       key={codeFormKey}
-      label="Verification code"
+      label="验证码"
       value={mfaCode}
       onChange={setMfaCode}
       onSubmit={handleVerifyCode}

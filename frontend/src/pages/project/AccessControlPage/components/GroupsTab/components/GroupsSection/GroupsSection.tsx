@@ -66,7 +66,7 @@ export const GroupsSection = () => {
     }
 
     createNotification({
-      text: `Successfully removed group from ${productLabel.toLowerCase()}`,
+      text: `已成功从 ${productLabel.toLowerCase()} 移除用户组`,
       type: "success"
     });
 
@@ -80,10 +80,10 @@ export const GroupsSection = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            {projectsHidden ? "Groups" : `${productLabel} Groups`}
+            {projectsHidden ? "组" : `${productLabel} 用户组`}
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/groups#user-groups" />
           </CardTitle>
-          <CardDescription>{`Add and manage ${productLabel.toLowerCase()} groups`}</CardDescription>
+          <CardDescription>{`添加并管理 ${productLabel.toLowerCase()} 用户组`}</CardDescription>
           <CardAction>
             <ProjectPermissionCan
               I={ProjectPermissionActions.Create}
@@ -96,7 +96,7 @@ export const GroupsSection = () => {
                   isDisabled={!isAllowed}
                 >
                   <PlusIcon />
-                  {projectsHidden ? "Add Group" : `Add Group to ${productLabel}`}
+                  {projectsHidden ? "添加组" : `将用户组添加到 ${productLabel}`}
                 </Button>
               )}
             </ProjectPermissionCan>
@@ -112,8 +112,8 @@ export const GroupsSection = () => {
         onOpenChange={(isOpen) => {
           if (!isRemovingGroup) handlePopUpToggle("deleteGroup", isOpen);
         }}
-        title={`Remove "${groupToRemove?.name}" from ${productLabel}?`}
-        description={`This removes the group's access to this ${productLabel.toLowerCase()}. You can add the group again later.`}
+        title={`从 ${productLabel} 中移除“${groupToRemove?.name}”？`}
+        description={`这将移除该用户组对此 ${productLabel.toLowerCase()} 的访问权限。您稍后可重新添加该用户组。`}
         confirmKey={groupToRemove?.name ?? ""}
         confirmLabel="Remove Group"
         isPending={isRemovingGroup}

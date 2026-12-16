@@ -28,15 +28,15 @@ export function CreateDynamicSecretFlow({
         {
           title:
             created.length === 1
-              ? `Created ${created[0].name}`
-              : `Created ${created.length} dynamic secrets`
+              ? `创建于 ${created[0].name}`
+              : `已创建 ${created.length} 个动态密钥`
         }
       );
     if (!duplicates.length) return true;
     onError({
       title: created.length
-        ? `Created ${created.length} of ${batch.length} dynamic secrets. Review the created secrets before retrying failed items.`
-        : "Dynamic secret was not created",
+        ? `已创建 ${created.length}/${batch.length} 个动态密钥。请先检查已创建的密钥，再重试失败项。`
+        : "未能创建动态密钥",
       description: duplicates
         .map(
           (entry) =>

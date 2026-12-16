@@ -73,13 +73,13 @@ const TerminalContent = ({
               onClick={disconnect}
               className="ml-2 text-muted hover:text-danger"
             >
-              Disconnect
+              断开连接
             </button>
           )}
         </span>
         <div className="flex items-center gap-4">
           <span>
-            <span className="text-muted">Account:</span>{" "}
+            <span className="text-muted">账户：</span>{" "}
             <span className="text-muted">{account.name}</span>
           </span>
         </div>
@@ -113,8 +113,8 @@ const PageContent = () => {
       <WebAccessStatusCard
         tone="danger"
         icon={TriangleAlert}
-        title="Account not found"
-        description={`Could not find an account with ID ${accountId}.`}
+        title="未找到账户"
+        description={`找不到 ID 为 ${accountId} 的账户。`}
       />
     );
   }
@@ -170,7 +170,7 @@ const PageContent = () => {
 export const PamAccountAccessPage = () => {
   return (
     <>
-      <PageTitle title="Web Access" />
+      <PageTitle title="Web 访问" />
       <link rel="icon" href="/infisical.ico" />
       <PageContent />
     </>

@@ -75,7 +75,7 @@ export const ConfirmationAlertDialog = ({
         <AlertDialogConfirmationField onConfirm={handleConfirm} />
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant={confirmVariant}
             onClick={(event) => {

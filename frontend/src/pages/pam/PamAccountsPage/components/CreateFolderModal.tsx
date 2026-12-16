@@ -21,7 +21,7 @@ import {
 import { useCreatePamFolder } from "@app/hooks/api/pam";
 
 const formSchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
+  name: z.string().min(1, "名称为必填项").max(64),
   description: z.string().max(256).optional()
 });
 
@@ -51,7 +51,7 @@ export const CreateFolderModal = ({ isOpen, onOpenChange, onCreated }: Props) =>
       { name: data.name, description: data.description || undefined },
       {
         onSuccess: (folder) => {
-          createNotification({ type: "success", text: "Folder created" });
+          createNotification({ type: "success", text: "文件夹已创建" });
           reset();
           onCreated?.(folder.id);
           onOpenChange(false);
@@ -70,19 +70,18 @@ export const CreateFolderModal = ({ isOpen, onOpenChange, onCreated }: Props) =>
     >
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Add Folder</DialogTitle>
+          <DialogTitle>添加文件夹</DialogTitle>
           <DialogDescription>
-            Group accounts by who needs access to them. Organize by team, department, application,
-            or environment.
+            按需要访问账户的对象对其进行分组。可按团队、部门、应用程序或环境组织。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="folder-name">Name</FieldLabel>
+            <FieldLabel htmlFor="folder-name">名称</FieldLabel>
             <FieldContent>
               <Input
                 id="folder-name"
-                placeholder="e.g. backend-team, checkout-service"
+                placeholder="例如 backend-team, checkout-service"
                 isError={!!errors.name}
                 {...register("name")}
                 autoComplete="off"
@@ -92,11 +91,11 @@ export const CreateFolderModal = ({ isOpen, onOpenChange, onCreated }: Props) =>
           </Field>
 
           <Field>
-            <FieldLabel htmlFor="folder-description">Description</FieldLabel>
+            <FieldLabel htmlFor="folder-description">描述</FieldLabel>
             <FieldContent>
               <TextArea
                 id="folder-description"
-                placeholder="Who needs access and what accounts will this contain?"
+                placeholder="谁需要访问权限，以及这将包含哪些账户？"
                 rows={3}
                 isError={!!errors.description}
                 {...register("description")}
@@ -107,10 +106,10 @@ export const CreateFolderModal = ({ isOpen, onOpenChange, onCreated }: Props) =>
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="pam" isPending={createFolder.isPending}>
-              Add Folder
+              添加文件夹
             </Button>
           </DialogFooter>
         </form>

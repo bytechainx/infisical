@@ -55,7 +55,7 @@ const EditFolderAccessForm = ({ access, actor, environmentName, onClose }: FormP
     } else {
       await updateIdentityAccess.mutateAsync({ ...payload, identityId: actor.id });
     }
-    createNotification({ type: "success", text: "Folder access updated" });
+    createNotification({ type: "success", text: "文件夹访问权限已更新" });
     analytics.captureForOrganization(AnalyticsEvent.FolderAccessChanged, currentOrg.id, {
       source: folderAccessChangeSourceOf(actor),
       action: "updated",
@@ -69,7 +69,7 @@ const EditFolderAccessForm = ({ access, actor, environmentName, onClose }: FormP
     <>
       <SheetHeader>
         <SheetTitle className="flex items-center gap-2">
-          Edit Folder Access
+          编辑文件夹访问权限
           <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/folder-rbac" />
         </SheetTitle>
         <ActorSummary actor={actor} />
@@ -82,7 +82,7 @@ const EditFolderAccessForm = ({ access, actor, environmentName, onClose }: FormP
 
       <SheetFooter className="justify-end border-t">
         <Button variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           variant="project"
@@ -90,7 +90,7 @@ const EditFolderAccessForm = ({ access, actor, environmentName, onClose }: FormP
           isPending={updateUserAccess.isPending || updateIdentityAccess.isPending}
           onClick={handleSave}
         >
-          Save Changes
+          保存更改
         </Button>
       </SheetFooter>
     </>

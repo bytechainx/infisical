@@ -20,10 +20,10 @@ import {
 import { TDiscoveryJobForm } from "./discovery-job-form-schema";
 
 export const SCAN_INTERVAL_OPTIONS = [
-  { value: 1, label: "Daily" },
-  { value: 7, label: "Weekly" },
-  { value: 14, label: "Every 2 weeks" },
-  { value: 30, label: "Monthly" }
+  { value: 1, label: "每日" },
+  { value: 7, label: "每周" },
+  { value: 14, label: "每 2 周" },
+  { value: 30, label: "每月" }
 ];
 
 export const DiscoveryDetailsFields = () => {
@@ -37,7 +37,7 @@ export const DiscoveryDetailsFields = () => {
         name="name"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <Input
               value={value ?? ""}
               onChange={onChange}
@@ -47,7 +47,7 @@ export const DiscoveryDetailsFields = () => {
               name="discovery-job-name"
             />
             {!error?.message && (
-              <FieldDescription>Lowercase letters, numbers and hyphens</FieldDescription>
+              <FieldDescription>小写字母、数字和连字符</FieldDescription>
             )}
             <FieldError errors={[error]} />
           </Field>
@@ -59,12 +59,12 @@ export const DiscoveryDetailsFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Description <span className="text-muted">(optional)</span>
+              描述 <span className="text-muted">（可选）</span>
             </FieldLabel>
             <TextArea
               value={value ?? ""}
               onChange={onChange}
-              placeholder="Describe what this job looks for..."
+              placeholder="描述此任务查找的内容..."
               className="resize-none"
               rows={3}
               isError={Boolean(error)}
@@ -79,8 +79,8 @@ export const DiscoveryDetailsFields = () => {
         render={({ field: { value, onChange } }) => (
           <Field orientation="horizontal" className="mb-4">
             <FieldContent>
-              <Label htmlFor="auto-scan-enabled">Scan on a Schedule</Label>
-              <FieldDescription>Turn off to only scan when you start it.</FieldDescription>
+              <Label htmlFor="auto-scan-enabled">按计划扫描</Label>
+              <FieldDescription>关闭后仅在您手动启动时进行扫描。</FieldDescription>
             </FieldContent>
             <Toggle
               id="auto-scan-enabled"
@@ -97,7 +97,7 @@ export const DiscoveryDetailsFields = () => {
           name="scanIntervalDays"
           render={({ field: { value, onChange } }) => (
             <Field className="mb-4">
-              <FieldLabel>Scan Interval</FieldLabel>
+              <FieldLabel>扫描间隔</FieldLabel>
               <Select value={String(value)} onValueChange={(next) => onChange(Number(next))}>
                 <SelectTrigger className="w-full">
                   <SelectValue />

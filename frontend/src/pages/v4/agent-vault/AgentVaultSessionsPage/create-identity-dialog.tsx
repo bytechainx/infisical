@@ -87,8 +87,8 @@ export const CreateIdentityDialog = ({
       if (created.authAttachFailed)
         toast({
           tone: "bad",
-          title: "Machine identity created, but attaching Universal Auth failed",
-          description: "Add an auth method from the identity page.",
+          title: "机器身份已创建，但附加 Universal Auth 失败",
+          description: "请从身份页面添加认证方式。",
           duration: Infinity
         });
       else saved("Machine identity created");
@@ -119,12 +119,12 @@ export const CreateIdentityDialog = ({
           if (completed.current) onClose();
           else requestDiscard();
         }}
-        title="Add machine identity to Agent Vault"
+        title="将机器身份添加到 Agent Vault"
         completeLabel={mode === "assign" ? "Add" : "Create"}
         onComplete={submit}
         steps={[
           {
-            title: "Machine identity",
+            title: "机器身份",
             disabledReason: mode ? undefined : "Loading machine identities",
             validate: () => {
               if (mode === "create" && !draft.name.trim())
@@ -137,19 +137,19 @@ export const CreateIdentityDialog = ({
               <Stack gap={16}>
                 <Tabs
                   variant="segmented"
-                  label="Identity assignment mode"
+                  label="身份分配模式"
                   value={mode}
                   onValueChange={(next) => edit({ mode: next as TMode })}
                   tabs={[
-                    { value: "create", label: "Create new" },
-                    { value: "assign", label: "Assign existing" }
+                    { value: "create", label: "新建" },
+                    { value: "assign", label: "分配已有" }
                   ]}
                 />
                 {mode === "create" ? (
                   <Field
-                    label="Name"
+                    label="名称"
                     name="name"
-                    description="A machine identity managed by Agent Vault, with Universal Auth attached."
+                    description="由 Agent Vault 管理并关联了 Universal Auth 的机器身份。"
                   >
                     <Input
                       placeholder="ci-release-agent"
@@ -159,14 +159,14 @@ export const CreateIdentityDialog = ({
                   </Field>
                 ) : (
                   <Field
-                    label="Machine identity"
+                    label="机器身份"
                     name="identityId"
-                    description="An organization machine identity, which can be added to several projects."
+                    description="组织级别的机器身份，可添加到多个项目中。"
                   >
                     <Combobox
-                      label="Machine identity"
-                      placeholder="Pick a machine identity"
-                      emptyText="No machine identity can be added."
+                      label="机器身份"
+                      placeholder="选择一个机器身份"
+                      emptyText="没有可添加的机器身份。"
                       options={(assignable ?? []).map((identity) => ({
                         value: identity.id,
                         label: identity.name
@@ -176,9 +176,9 @@ export const CreateIdentityDialog = ({
                     />
                   </Field>
                 )}
-                <Field label="Role">
+                <Field label="角色">
                   <RoleSelect
-                    label="Role"
+                    label="角色"
                     value={draft.role}
                     options={ROLE_OPTIONS}
                     onChange={(role) => edit({ role })}
@@ -195,7 +195,7 @@ export const CreateIdentityDialog = ({
           }
         ]}
       />
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard this machine identity?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="放弃此机器身份？" />
     </>
   );
 };
@@ -214,7 +214,7 @@ export const useIdentityCreation = (
     creation: canCreate
       ? ({
           mode: "action",
-          label: "Create machine identity",
+          label: "创建机器身份",
           onSelect: setCreation
         } satisfies ComboboxCreation)
       : undefined,

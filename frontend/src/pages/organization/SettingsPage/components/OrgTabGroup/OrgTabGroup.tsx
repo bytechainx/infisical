@@ -30,30 +30,28 @@ export const OrgTabGroup = () => {
       key: "tab-org-general",
       component: OrgGeneralTab,
       description: isSubOrganization
-        ? "Update your sub-organization's name and other general settings."
-        : "Update your organization's name, incident contacts, and other general settings."
+        ? "更新您子组织的名称及其他常规设置。"
+        : "更新您组织的名称、事件联系人及其他常规设置。"
     },
     {
       name: "Security",
       key: "tab-org-security",
       component: OrgSecurityTab,
       description:
-        "Configure authentication requirements and access token limits for your organization.",
+        "为您的组织配置身份验证要求和访问令牌限制。",
       isHidden: isSubOrganization
     },
     {
       name: "Encryption",
       key: "tab-org-encryption",
       component: OrgEncryptionTab,
-      description: `Configure the key management systems (KMS) used to encrypt your ${
-        isSubOrganization ? "sub-" : ""
-      }organization's data.`
+      description: `配置用于加密您${isSubOrganization ? "sub-" : ""}组织数据的密钥管理系统 (KMS)。`
     },
     {
       name: "Sub Organizations",
       key: "tab-sub-organizations",
       component: OrgSubOrgsTab,
-      description: "Create and manage sub-organizations to isolate teams, environments, and data.",
+      description: "创建并管理子组织以隔离团队、环境和数据。",
       isHidden: isSubOrganization,
       requiresFeature: !subscription?.subOrganization
     }
@@ -78,7 +76,7 @@ export const OrgTabGroup = () => {
         scope={isSubOrganization ? "namespace" : "org"}
         description={
           activeTab?.description ??
-          `Configure ${isSubOrganization ? "sub-" : ""}organization-wide settings`
+          `配置${isSubOrganization ? "sub-" : ""}组织范围的设置`
         }
         title={selectedTabName ?? settingsTitle}
       >
@@ -88,26 +86,25 @@ export const OrgTabGroup = () => {
         {selectedTab === "tab-org-general" && (
           <DismissableAlert variant="info" actionKey="org_general_settings_moved_banner_dismissed">
             <InfoIcon />
-            <AlertTitle>Some Settings Have Moved</AlertTitle>
+            <AlertTitle>部分设置已移动</AlertTitle>
             <AlertDescription>
               <p>
-                Audit log streams now live under{" "}
+                审计日志流现已移至{" "}
                 <Link
                   to="/organizations/$orgId/audit-logs"
                   params={{ orgId: currentOrg.id }}
                   search={{ selectedTab: "streams" }}
                   className="underline hover:opacity-80"
                 >
-                  Audit Logs
+                  审计日志
                 </Link>
-                , and workflow integrations, OAuth applications, and external migrations have moved
-                to{" "}
+                ，而工作流集成、OAuth 应用和外部迁移已移至{" "}
                 <Link
                   to="/organizations/$orgId/integrations"
                   params={{ orgId: currentOrg.id }}
                   className="underline hover:opacity-80"
                 >
-                  Integrations
+                  集成
                 </Link>
                 .
               </p>

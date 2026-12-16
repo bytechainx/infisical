@@ -32,7 +32,7 @@ export const InfrastructureIntegrationTab = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted">Click on an integration to read the documentation.</p>
+      <p className="text-sm text-muted">点击某个集成以阅读文档。</p>
       <InputGroup>
         <InputGroupAddon align="inline-start">
           <Search />
@@ -40,7 +40,7 @@ export const InfrastructureIntegrationTab = () => {
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search integrations (e.g. Kubernetes, Terraform, Jenkins)"
+          placeholder="搜索集成（例如 Kubernetes、Terraform、Jenkins）"
         />
       </InputGroup>
       {filteredIntegrations.length ? (
@@ -62,8 +62,8 @@ export const InfrastructureIntegrationTab = () => {
             <EmptyMedia variant="icon">
               <Search />
             </EmptyMedia>
-            <EmptyTitle>No matching integrations</EmptyTitle>
-            <EmptyDescription>Try a different search term.</EmptyDescription>
+            <EmptyTitle>无匹配的集成</EmptyTitle>
+            <EmptyDescription>试试其他搜索词。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}

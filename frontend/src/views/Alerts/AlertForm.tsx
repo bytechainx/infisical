@@ -188,7 +188,7 @@ export const AlertForm = ({
           condition,
           channels
         });
-        createNotification({ text: "Successfully updated alert", type: "success" });
+        createNotification({ text: "告警更新成功", type: "success" });
       } else {
         await createAlert.mutateAsync({
           name: data.name,
@@ -201,7 +201,7 @@ export const AlertForm = ({
           projectId: projectId ?? null,
           channels
         });
-        createNotification({ text: "Successfully created alert", type: "success" });
+        createNotification({ text: "告警创建成功", type: "success" });
       }
       onComplete();
     } catch {
@@ -218,7 +218,7 @@ export const AlertForm = ({
       >
         <div className="flex flex-col gap-5 p-4">
           <Field>
-            <FieldLabel htmlFor="alert-name">Name</FieldLabel>
+            <FieldLabel htmlFor="alert-name">名称</FieldLabel>
             <FieldContent>
               <Input
                 id="alert-name"
@@ -234,13 +234,13 @@ export const AlertForm = ({
 
           <Field>
             <FieldLabel htmlFor="alert-description">
-              Description <span className="text-muted">(optional)</span>
+              描述 <span className="text-muted">（可选）</span>
             </FieldLabel>
             <FieldContent>
               <TextArea
                 id="alert-description"
                 rows={3}
-                placeholder="What is this alert for?"
+                placeholder="此告警的用途是什么？"
                 isError={Boolean(errors.description)}
                 {...register("description")}
               />
@@ -253,7 +253,7 @@ export const AlertForm = ({
             name="eventType"
             render={({ field: { value } }) => (
               <Field>
-                <FieldLabel>Event</FieldLabel>
+                <FieldLabel>事件</FieldLabel>
                 <FieldContent>
                   <Select
                     value={value}
@@ -289,7 +289,7 @@ export const AlertForm = ({
                 htmlFor="alert-enabled"
                 className="cursor-pointer justify-between rounded-md border border-border px-3 py-2.5 font-normal"
               >
-                Enabled
+                已启用
                 <Toggle
                   id="alert-enabled"
                   variant={scopeVariant}
@@ -302,9 +302,9 @@ export const AlertForm = ({
 
           {isExpiryEvent && (
             <div className="mb-1 flex flex-col gap-1.5">
-              <Label htmlFor="alert-alert-before">Condition</Label>
+              <Label htmlFor="alert-alert-before">条件</Label>
               <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-foreground">
-                <span>Alert</span>
+                <span>告警</span>
                 <Input
                   id="alert-alert-before"
                   type="number"
@@ -314,7 +314,7 @@ export const AlertForm = ({
                   isError={Boolean(errors.alertBeforeDays)}
                   {...register("alertBeforeDays", { valueAsNumber: true })}
                 />
-                <span>days before a credential expires</span>
+                <span>天（凭据过期前）</span>
               </div>
               <FieldError errors={[errors.alertBeforeDays]} />
               <Controller
@@ -328,7 +328,7 @@ export const AlertForm = ({
                       isChecked={field.value}
                       onCheckedChange={(checked) => field.onChange(checked === true)}
                     />
-                    Repeat daily until the secret is rotated
+                    每天重复，直到密钥完成轮换
                   </Label>
                 )}
               />
@@ -347,7 +347,7 @@ export const AlertForm = ({
 
         <SheetFooter className="sticky bottom-0 justify-end border-t bg-popover">
           <Button type="button" variant="outline" onClick={onCancel} isDisabled={isSubmitting}>
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -355,7 +355,7 @@ export const AlertForm = ({
             isPending={isSubmitting}
             isDisabled={isSubmitting}
           >
-            {isEditing ? "Update Alert" : "Create Alert"}
+            {isEditing ? "更新告警" : "创建告警"}
           </Button>
         </SheetFooter>
       </form>

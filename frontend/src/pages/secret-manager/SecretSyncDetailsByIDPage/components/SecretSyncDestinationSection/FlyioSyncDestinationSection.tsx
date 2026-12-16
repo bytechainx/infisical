@@ -12,7 +12,7 @@ export const FlyioSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>App</DetailLabel>
+      <DetailLabel>应用</DetailLabel>
       <DetailValue>{appId}</DetailValue>
     </Detail>
   );

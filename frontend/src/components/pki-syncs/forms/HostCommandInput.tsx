@@ -140,7 +140,7 @@ export const HostCommandInput = ({
           style={{ width: "var(--radix-popover-trigger-width)", minWidth: "320px" }}
         >
           <div className="px-2 py-1.5 text-[10px] font-semibold tracking-wider text-muted uppercase">
-            Available variables
+            可用变量
           </div>
           {matches.map((variable, index) => (
             <button
@@ -160,7 +160,7 @@ export const HostCommandInput = ({
                 <span className="truncate text-xs text-muted">{descriptions[variable]}</span>
               </div>
               <span className="shrink-0 text-xs text-muted opacity-0 transition-opacity group-hover:opacity-100">
-                insert
+                插入
               </span>
             </button>
           ))}

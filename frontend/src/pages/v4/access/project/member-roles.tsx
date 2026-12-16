@@ -68,7 +68,7 @@ const EditRoleDialog = ({
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit role</DialogTitle>
+          <DialogTitle>编辑角色</DialogTitle>
         </DialogHeader>
         <RoleGrantRow
           grant={draft}
@@ -82,7 +82,7 @@ const EditRoleDialog = ({
             disabledReason={(!canEdit && NO_EDIT) || (dirty ? undefined : "No changes to save")}
             onClick={() => onSave(draft)}
           >
-            Save role
+            保存角色
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -144,14 +144,14 @@ export const MemberRolesSection = ({
       disabledReason={addReason}
       onClick={() => setAdding(Date.now())}
     >
-      Add role
+      添加角色
     </Button>
   );
 
   const columns: DataTableColumn<Grant>[] = [
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       grow: true,
       render: (grant) => (
         <RowLink
@@ -167,7 +167,7 @@ export const MemberRolesSection = ({
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       render: (grant) => <DurationBadge grant={draftOf(grant)} />
     }
   ];
@@ -175,7 +175,7 @@ export const MemberRolesSection = ({
   const rowActions: DataTableRowActions<Grant> = {
     inline: [
       {
-        label: "Modify role",
+        label: "修改角色",
         icon: "settings",
         disabledReason: () => (canEdit ? undefined : RESTRICTED),
         onSelect: setEditing
@@ -188,7 +188,7 @@ export const MemberRolesSection = ({
         onSelect={() => setRemoving(grant)}
       >
         <Icon name="trash" />
-        Remove role
+        移除角色
       </DropdownMenuItem>
     )
   };
@@ -211,7 +211,7 @@ export const MemberRolesSection = ({
             rowLabel={(grant) => grantLabel(grant)}
           />
         ) : (
-          <EmptyState size="sm" title="This user doesn't have any roles" />
+          <EmptyState size="sm" title="此用户没有任何角色" />
         )}
       </Card>
       <AddRoleSheet
@@ -241,15 +241,15 @@ export const MemberRolesSection = ({
         open={Boolean(removing)}
         onOpenChange={(next) => !next && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove">
+        <AlertDialogContent tone="danger" confirmText="移除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove role "${removing ? grantLabel(removing) : ""}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要移除角色“${removing ? grantLabel(removing) : ""}”吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This role will no longer grant access to this user.
+              此角色将不再授予该用户访问权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -261,7 +261,7 @@ export const MemberRolesSection = ({
                 );
               }}
             >
-              Remove role
+              移除角色
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

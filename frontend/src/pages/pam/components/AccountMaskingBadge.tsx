@@ -11,14 +11,12 @@ export const AccountMaskingBadge = ({ warnings }: { warnings: PamAccountWarning[
       <TooltipTrigger asChild>
         <Badge variant="warning">
           <AlertTriangle className="size-3" />
-          Partial masking
+          部分脱敏
         </Badge>
       </TooltipTrigger>
       <TooltipContent className="max-w-xs">
         <p>
-          This account&apos;s template enables built-in detection, but the gateway serving it runs a
-          version that doesn&apos;t support it. Recordings are masked by the template&apos;s custom
-          patterns only until the gateway is upgraded.
+          此账户的模板已启用内置检测，但为其提供服务的网关运行的版本不支持该功能。在网关升级之前，录制内容仅使用模板的自定义模式进行脱敏。
         </p>
       </TooltipContent>
     </Tooltip>

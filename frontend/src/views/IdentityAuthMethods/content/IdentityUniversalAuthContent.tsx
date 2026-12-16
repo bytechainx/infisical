@@ -52,7 +52,7 @@ export const IdentityUniversalAuthContent = ({
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find Universal Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 Universal Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -67,11 +67,11 @@ export const IdentityUniversalAuthContent = ({
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay label="Client Secret Trusted IPs">
+      <IdentityAuthFieldDisplay label="客户端密钥受信任 IP">
         {data.clientSecretTrustedIps.map((ip) => ip.ipAddress).join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Lockout">
-        {data.lockoutEnabled ? "Enabled" : "Disabled"}
+      <IdentityAuthFieldDisplay label="锁定">
+        {data.lockoutEnabled ? "已启用" : "已禁用"}
       </IdentityAuthFieldDisplay>
       {data.lockoutEnabled && (
         <IdentityAuthLockoutFields
@@ -83,7 +83,7 @@ export const IdentityUniversalAuthContent = ({
         />
       )}
       <div className="col-span-2 my-3 flex flex-col gap-2">
-        <div className="border-b border-border pb-2 text-foreground">Client ID</div>
+        <div className="border-b border-border pb-2 text-foreground">客户端 ID</div>
         <div className="flex items-center gap-2">
           <span className="text-sm">{data.clientId}</span>
           <Tooltip>
@@ -91,7 +91,7 @@ export const IdentityUniversalAuthContent = ({
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label="Copy Client ID"
+                aria-label="复制客户端 ID"
                 onClick={async () => {
                   if (!(await copyToClipboardOrNotify(data.clientId))) return;
                   setCopyTextClientId("Copied");

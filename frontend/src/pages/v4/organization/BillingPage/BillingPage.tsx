@@ -144,10 +144,10 @@ export const BillingPage = () => {
       return;
     }
     if (checkout === "success") {
-      toast({ tone: "ok", title: "Subscription started. It may take a moment to appear here." });
+      toast({ tone: "ok", title: "订阅已开启，可能需要片刻才会在此处显示。" });
       refreshEntitlements.mutate({ orgId: selectedOrgId });
     } else if (checkout === "canceled") {
-      toast({ title: "Checkout was canceled." });
+      toast({ title: "结账已取消。" });
     }
     window.history.replaceState({}, "", window.location.pathname);
   }, []);
@@ -222,7 +222,7 @@ export const BillingPage = () => {
           if (result.outcome === "upgraded") {
             toast({
               tone: "ok",
-              title: "Payment confirmed. It may take a moment for your plan to update here."
+              title: "付款已确认。此处套餐状态的更新可能需要片刻时间。"
             });
             return;
           }
@@ -296,7 +296,7 @@ export const BillingPage = () => {
       canManageBilling={canManageBilling}
     />
   );
-  if (isPermissionPending) body = <Loader size="page" label="Loading usage and billing" />;
+  if (isPermissionPending) body = <Loader size="page" label="正在加载用量与账单" />;
   else if (!canReadBilling)
     body = (
       <AccessRestricted
@@ -306,9 +306,9 @@ export const BillingPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Usage & Billing" />
+      <PageTitle title="用量与账单" />
       <Stack gap={24}>
-        <PageHeader title="Usage & billing" description={pageDescription} />
+        <PageHeader title="用量与账单" description={pageDescription} />
         {body}
       </Stack>
 

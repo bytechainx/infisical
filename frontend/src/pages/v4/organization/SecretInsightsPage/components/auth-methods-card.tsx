@@ -27,15 +27,15 @@ export const AuthMethodsCard = ({ data }: { data: TOrgAuthMethodUsage }) => {
   return (
     <Card
       variant="framed"
-      title="Auth Methods"
+      title="认证方式"
       hint="Share of authenticated fetches by machine identity auth method, past 7 days."
     >
       {data.totalFetches === 0 ? (
-        <EmptyState size="sm" icon={FingerprintIcon} title="No secret fetches in the past 7 days" />
+        <EmptyState size="sm" icon={FingerprintIcon} title="过去 7 天内无密钥获取记录" />
       ) : (
         <Stack gap={16}>
           <ShareBar
-            label="Auth methods"
+            label="认证方式"
             total={data.totalFetches}
             format={formatFetches}
             items={[...data.methods]
@@ -48,7 +48,7 @@ export const AuthMethodsCard = ({ data }: { data: TOrgAuthMethodUsage }) => {
           />
           {staticTokenShare > 0 && (
             <Alert tone="warn">
-              {`${Math.round(staticTokenShare)}% of fetches use static tokens. Move those identities to a workload auth method.`}
+              {`${Math.round(staticTokenShare)}% 的获取使用了静态令牌。请将这些身份迁移至工作负载认证方式。`}
             </Alert>
           )}
         </Stack>

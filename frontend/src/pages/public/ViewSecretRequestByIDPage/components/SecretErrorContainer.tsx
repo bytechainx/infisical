@@ -24,7 +24,7 @@ export const SecretRequestErrorContainer = ({ error, brandingTheme }: Props) => 
         style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined}
       />
       <AlertTitle style={brandingTheme ? { color: brandingTheme.textColor } : undefined}>
-        {error || "The secret request you are looking for is missing or has expired."}
+        {error || "您查找的密钥请求不存在或已过期。"}
       </AlertTitle>
     </Alert>
   );

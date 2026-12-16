@@ -113,12 +113,12 @@ const RequestTable = ({
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>
-              {search ? "No requests match your search" : "No requests found"}
+              {search ? "没有符合您搜索条件的请求" : "未找到请求"}
             </EmptyTitle>
             <EmptyDescription>
               {search
-                ? "Try adjusting your search."
-                : "Requests awaiting your approval will appear here."}
+                ? "请尝试调整搜索条件。"
+                : "等待您审批的请求将显示在此处。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -130,13 +130,13 @@ const RequestTable = ({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Requester</TableHead>
-          <TableHead>Account</TableHead>
-          <TableHead>Requesting</TableHead>
-          <TableHead>Folder</TableHead>
-          <TableHead>Duration</TableHead>
-          <TableHead>Requested</TableHead>
-          <TableHead>Status</TableHead>
+          <TableHead>请求者</TableHead>
+          <TableHead>账户</TableHead>
+          <TableHead>正在请求</TableHead>
+          <TableHead>文件夹</TableHead>
+          <TableHead>时长</TableHead>
+          <TableHead>已请求</TableHead>
+          <TableHead>状态</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -211,12 +211,12 @@ export const PamApprovalRequestsPage = () => {
 
   return (
     <div className="mx-auto mb-6 w-full max-w-8xl">
-      <PageTitle title="Approval Requests" />
+      <PageTitle title="审批请求" />
       <PageHeader
         scope={ProjectType.PAM}
         icon={ShieldCheck}
-        title="Approval Requests"
-        description="Review access requests that are awaiting your approval."
+        title="审批请求"
+        description="审核等待您批准的访问请求。"
       />
 
       <Card className="mt-4">
@@ -229,7 +229,7 @@ export const PamApprovalRequestsPage = () => {
               <InputGroupInput
                 value={search}
                 onChange={handleSearchChange}
-                placeholder="Search by requester, account, or folder..."
+                placeholder="按请求者、账户或文件夹搜索..."
               />
             </InputGroup>
           </div>
@@ -242,10 +242,10 @@ export const PamApprovalRequestsPage = () => {
           >
             <SelectTrigger>
               <FolderOpen className="mr-1.5 size-4 text-muted" />
-              <SelectValue placeholder="All folders" />
+              <SelectValue placeholder="所有文件夹" />
             </SelectTrigger>
             <SelectContent position="popper" align="end" sideOffset={4}>
-              <SelectItem value="all">All folders</SelectItem>
+              <SelectItem value="all">所有文件夹</SelectItem>
               {folderOptions.map((folder) => (
                 <SelectItem key={folder.id} value={folder.id}>
                   {folder.name}

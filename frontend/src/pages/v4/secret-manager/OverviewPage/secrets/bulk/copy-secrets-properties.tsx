@@ -20,11 +20,11 @@ const properties: {
   label: string;
   description?: string;
 }[] = [
-  { key: "value", label: "Secret value", description: "Only values you can read are copied." },
-  { key: "comment", label: "Comment" },
-  { key: "tags", label: "Tags" },
-  { key: "metadata", label: "Metadata" },
-  { key: "skipMultilineEncoding", label: "Multi-line encoding" }
+  { key: "value", label: "密钥值", description: "仅复制您有权读取的值。" },
+  { key: "comment", label: "评论" },
+  { key: "tags", label: "标签" },
+  { key: "metadata", label: "元数据" },
+  { key: "skipMultilineEncoding", label: "多行编码" }
 ];
 
 export function CopySecretsProperties({
@@ -43,7 +43,7 @@ export function CopySecretsProperties({
       <PopoverTrigger asChild>
         <Button type="button" variant="outline" disabledReason={disabledReason}>
           <Icon icon={SlidersHorizontalIcon} />
-          Properties ({includedPropertyCount}/{properties.length})
+          属性 ({includedPropertyCount}/{properties.length})
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -53,10 +53,9 @@ export function CopySecretsProperties({
         aria-labelledby="copy-properties-heading"
       >
         <PopoverHeader>
-          <PopoverTitle id="copy-properties-heading">Include properties</PopoverTitle>
+          <PopoverTitle id="copy-properties-heading">包含属性</PopoverTitle>
           <PopoverDescription>
-            Keys are always copied. Unselected properties keep the destination values, or defaults
-            for new secrets.
+            密钥名始终会被复制。未选择的属性将保留目标值，新密钥则使用默认值。
           </PopoverDescription>
         </PopoverHeader>
         {properties.map(({ key, label, description }) => (

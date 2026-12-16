@@ -36,11 +36,11 @@ const hostPortFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "elasticsearch.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" }
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" }
 ] satisfies readonly TDynamicSecretProviderField<TElasticSearchFormValues>[];
 
 const advancedFields = [
@@ -55,7 +55,7 @@ const advancedFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
   }
 ] satisfies readonly TDynamicSecretProviderField<TElasticSearchFormValues>[];
@@ -85,7 +85,7 @@ const ElasticSearchFields = () => {
             name="inputs.auth.type"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="elasticsearch-auth-type">Authentication Method</FieldLabel>
+                <FieldLabel htmlFor="elasticsearch-auth-type">认证方式</FieldLabel>
                 <Select value={field.value} onValueChange={setAuthType}>
                   <SelectTrigger
                     ref={field.ref}
@@ -97,7 +97,7 @@ const ElasticSearchFields = () => {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="user">Username/Password</SelectItem>
-                    <SelectItem value="api-key">API Key</SelectItem>
+                    <SelectItem value="api-key">API 密钥</SelectItem>
                   </SelectContent>
                 </Select>
                 <FieldError>{error?.message}</FieldError>
@@ -110,12 +110,12 @@ const ElasticSearchFields = () => {
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="elasticsearch-auth-identity">
-                  {authType === "user" ? "Username" : "API Key ID"}
+                  {authType === "user" ? "用户名" : "API 密钥 ID"}
                 </FieldLabel>
                 <Input
                   {...field}
                   id="elasticsearch-auth-identity"
-                  placeholder={authType === "user" ? "elastic" : "Enter API key ID"}
+                  placeholder={authType === "user" ? "elastic" : "输入 API 密钥 ID"}
                   autoComplete="off"
                   isError={Boolean(error)}
                 />
@@ -129,13 +129,13 @@ const ElasticSearchFields = () => {
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="elasticsearch-auth-secret">
-                  {authType === "user" ? "Password" : "API Key"}
+                  {authType === "user" ? "密码" : "API 密钥"}
                 </FieldLabel>
                 <Input
                   {...field}
                   id="elasticsearch-auth-secret"
                   type="password"
-                  placeholder={authType === "user" ? "Enter password" : "Enter API key"}
+                  placeholder={authType === "user" ? "输入密码" : "输入 API 密钥"}
                   autoComplete="new-password"
                   isError={Boolean(error)}
                 />
@@ -150,8 +150,8 @@ const ElasticSearchFields = () => {
         id="elasticsearch-roles"
         presentation="panel"
         surface
-        title="Roles"
-        description="Assign built-in roles such as superuser, apm_user, kibana_admin, or monitoring_user, or enter a custom role."
+        title="角色"
+        description="分配内置角色（如 superuser、apm_user、kibana_admin 或 monitoring_user），或输入自定义角色。"
       >
         <div className="flex flex-col gap-3">
           {roles.map((_, index) => (
@@ -164,11 +164,11 @@ const ElasticSearchFields = () => {
               render={({ field, fieldState: { error } }) => (
                 <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={`elasticsearch-role-${index}`}>Role</FieldLabel>
+                    <FieldLabel htmlFor={`elasticsearch-role-${index}`}>角色</FieldLabel>
                     <Input
                       {...field}
                       id={`elasticsearch-role-${index}`}
-                      placeholder="superuser"
+                      placeholder="超级用户"
                       isError={Boolean(error)}
                       aria-describedby={error ? `elasticsearch-role-${index}-error` : undefined}
                     />
@@ -183,7 +183,7 @@ const ElasticSearchFields = () => {
                     <IconButton
                       type="button"
                       variant="outline"
-                      aria-label={`Remove role ${index + 1}`}
+                      aria-label={`移除角色 ${index + 1}`}
                       disabled={roles.length === 1}
                       onClick={() =>
                         setValue(
@@ -207,7 +207,7 @@ const ElasticSearchFields = () => {
             onClick={() => setValue("inputs.roles", [...roles, ""], { shouldDirty: true })}
           >
             <PlusIcon />
-            Add Role
+            添加角色
           </Button>
         </div>
       </DynamicSecretProviderGroup>
@@ -215,7 +215,7 @@ const ElasticSearchFields = () => {
       <DynamicSecretProviderGroup
         id="elasticsearch-advanced"
         presentation="collapse"
-        title="Advanced"
+        title="高级"
       >
         <DynamicSecretProviderFields fields={advancedFields} />
         <SslRejectUnauthorizedField />

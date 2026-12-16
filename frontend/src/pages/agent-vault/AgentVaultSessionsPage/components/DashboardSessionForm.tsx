@@ -51,12 +51,12 @@ const NEVER_TTL = "never";
 const CUSTOM_TTL = "custom";
 
 const TTL_PRESETS = [
-  { value: "1h", label: "1 hour" },
-  { value: "8h", label: "8 hours" },
-  { value: "24h", label: "24 hours" },
-  { value: "7d", label: "7 days" },
-  { value: NEVER_TTL, label: "Never" },
-  { value: CUSTOM_TTL, label: "Custom" }
+  { value: "1h", label: "1 小时" },
+  { value: "8h", label: "8 小时" },
+  { value: "24h", label: "24 小时" },
+  { value: "7d", label: "7 天" },
+  { value: NEVER_TTL, label: "从不" },
+  { value: CUSTOM_TTL, label: "自定义" }
 ];
 const DEFAULT_TTL_PRESET = "7d";
 
@@ -254,7 +254,7 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
         name="services"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor="agent-vault-session-services">Services</FieldLabel>
+            <FieldLabel htmlFor="agent-vault-session-services">服务</FieldLabel>
             <FieldContent>
               <Combobox<TAgentVaultProjectService>
                 id="agent-vault-session-services"
@@ -277,18 +277,17 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
                     </div>
                   </div>
                 )}
-                placeholder="Pick services"
+                placeholder="选择服务"
                 searchAriaLabel="Search services"
                 emptyMessage={
-                  serviceSearch ? "No services match your search" : "No services you can use yet"
+                  serviceSearch ? "没有与您的搜索匹配的服务" : "暂无可供您使用的服务"
                 }
                 modal
                 isError={Boolean(fieldState.error)}
                 onValueChange={field.onChange}
               />
               <FieldDescription>
-                The project&apos;s services this session reaches, beside or instead of an access
-                bundle.
+                此会话可访问的项目服务，可作为访问包的补充或替代。
               </FieldDescription>
               <FieldError>{fieldState.error?.message}</FieldError>
             </FieldContent>
@@ -300,7 +299,7 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
         name="skills"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor="agent-vault-session-skills">Skills</FieldLabel>
+            <FieldLabel htmlFor="agent-vault-session-skills">技能</FieldLabel>
             <FieldContent>
               <Combobox<TAgentVaultSkill>
                 id="agent-vault-session-skills"
@@ -321,18 +320,17 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
                     </div>
                   </div>
                 )}
-                placeholder="Pick skills"
+                placeholder="选择技能"
                 searchAriaLabel="Search skills"
                 emptyMessage={
-                  skillSearch ? "No skills match your search" : "No skills you can use yet"
+                  skillSearch ? "没有与您的搜索匹配的技能" : "暂无可供您使用的技能"
                 }
                 modal
                 isError={Boolean(fieldState.error)}
                 onValueChange={field.onChange}
               />
               <FieldDescription>
-                The project&apos;s skills an agent gets with this session, beside or instead of an
-                access bundle&apos;s.
+                Agent 通过此会话获取的项目技能，可作为访问包技能的补充或替代。
               </FieldDescription>
               <FieldError>{fieldState.error?.message}</FieldError>
             </FieldContent>
@@ -346,16 +344,16 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
           render={({ field, fieldState }) => (
             <Field>
               <FieldLabel htmlFor="agent-vault-session-label">
-                Label <span className="text-muted">(optional)</span>
+                标签 <span className="text-muted">（可选）</span>
               </FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
                   id="agent-vault-session-label"
-                  placeholder="Nightly deploy"
+                  placeholder="夜间部署"
                   isError={Boolean(fieldState.error)}
                 />
-                <FieldDescription>Describes what this session is for.</FieldDescription>
+                <FieldDescription>描述此会话的用途。</FieldDescription>
                 <FieldError>{fieldState.error?.message}</FieldError>
               </FieldContent>
             </Field>
@@ -363,7 +361,7 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
         />
 
         <Field>
-          <FieldLabel>Expires</FieldLabel>
+          <FieldLabel>到期</FieldLabel>
           <FieldContent>
             <Controller
               control={control}
@@ -413,14 +411,14 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
                       placeholder="90m"
                       isError={Boolean(fieldState.error)}
                     />
-                    <FieldDescription>A duration such as 30m, 8h, or 7d.</FieldDescription>
+                    <FieldDescription>时长，例如 30m、8h 或 7d。</FieldDescription>
                     <FieldError>{fieldState.error?.message}</FieldError>
                   </>
                 )}
               />
             )}
             {ttlPreset === NEVER_TTL && (
-              <FieldDescription>This session runs until someone revokes it.</FieldDescription>
+              <FieldDescription>此会话将持续运行，直到被撤销。</FieldDescription>
             )}
           </FieldContent>
         </Field>
@@ -437,14 +435,14 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
           <TriangleAlertIcon />
           <AlertTitle>
             {needsSetup.length === 1
-              ? "1 service requires your personal values"
-              : `${needsSetup.length} services require your personal values`}
+              ? "有 1 个服务需要您的个人值"
+              : `${needsSetup.length} 个服务需要您的个人值`}
           </AlertTitle>
           <AlertDescription>
             <p>
               {needsSetup.length === 1
-                ? "Until you set it up, this session can't reach it."
-                : "Until you set them up, this session can't reach them."}
+                ? "在完成设置之前，此会话无法访问它。"
+                : "在完成设置之前，此会话无法访问它们。"}
             </p>
             <ul className="mt-2 w-full divide-y divide-warning/15 rounded-md border border-warning/20">
               {shownNeedsSetup.map((service) => (
@@ -454,7 +452,7 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
                     {service.name}
                   </span>
                   <Button variant="warning" size="xs" onClick={() => setServiceToSetUp(service)}>
-                    Set Up
+                    设置
                   </Button>
                 </li>
               ))}
@@ -470,7 +468,7 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
                       }}
                       className="underline underline-offset-2 hover:text-foreground"
                     >
-                      {hiddenNeedsSetupCount} more in {accessBundle.name}
+                      {hiddenNeedsSetupCount} 更多位于 {accessBundle.name}
                     </Link>
                   ) : (
                     <Link
@@ -479,7 +477,7 @@ export const DashboardSessionForm = ({ formId, accessBundle, onSubmit }: Props) 
                       search={{ requiresSetup: true }}
                       className="underline underline-offset-2 hover:text-foreground"
                     >
-                      {hiddenNeedsSetupCount} more on the Services page
+                      {hiddenNeedsSetupCount} 在“服务”页面查看更多
                     </Link>
                   )}
                 </li>

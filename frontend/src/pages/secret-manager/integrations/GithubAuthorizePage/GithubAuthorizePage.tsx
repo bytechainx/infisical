@@ -44,16 +44,15 @@ export const GithubAuthorizePage = () => {
   const { currentOrg } = useOrganization();
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Select GitHub Integration Auth" />
+      <PageTitle title="选择 GitHub 集成认证" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <ProviderIcon icon="GitHub.png" height={30} width={30} alt="GitHub logo" />
-            <span>GitHub Integration</span>
+            <ProviderIcon icon="GitHub.png" height={30} width={30} alt="GitHub 徽标" />
+            <span>GitHub 集成</span>
           </CardTitle>
           <CardDescription>
-            Select how you&apos;d like to integrate with GitHub. We recommend using the GitHub App
-            method for fine-grained access.
+            选择您希望如何与 GitHub 集成。我们推荐使用 GitHub App 方式以获得细粒度访问权限。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -63,7 +62,7 @@ export const GithubAuthorizePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -72,7 +71,7 @@ export const GithubAuthorizePage = () => {
         <CardContent>
           <Field className="mb-4" data-invalid={false}>
             <FieldLabel htmlFor="github-select-authentication-method">
-              Select authentication method
+              选择认证方式
             </FieldLabel>
             <Select
               value={selectedAuthMethod}
@@ -84,7 +83,7 @@ export const GithubAuthorizePage = () => {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={AuthMethod.APP}>GitHub App (Recommended)</SelectItem>
+                <SelectItem value={AuthMethod.APP}>GitHub App（推荐）</SelectItem>
                 <SelectItem value={AuthMethod.OAUTH}>OAuth</SelectItem>
               </SelectContent>
             </Select>
@@ -124,7 +123,7 @@ export const GithubAuthorizePage = () => {
             }}
             variant="project"
           >
-            Connect to GitHub
+            连接到 GitHub
           </Button>
         </CardFooter>
       </Card>

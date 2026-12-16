@@ -94,10 +94,10 @@ const IdentityPanelTable = ({
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupInput
-            aria-label="Search machine identities"
+            aria-label="搜索机器身份"
             value={searchIdentityFilter}
             onChange={(e) => setSearchIdentityFilter(e.target.value)}
-            placeholder="Search machine identities by name..."
+            placeholder="按名称搜索机器身份..."
           />
         </InputGroup>
       </div>
@@ -106,7 +106,7 @@ const IdentityPanelTable = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
+                <TableHead>名称</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -120,7 +120,7 @@ const IdentityPanelTable = ({
                       {isInstanceAdmin && (
                         <Badge variant="info" className="ml-2">
                           <ServerCogIcon />
-                          Server Admin
+                          服务器管理员
                         </Badge>
                       )}
                     </TableCell>
@@ -129,7 +129,7 @@ const IdentityPanelTable = ({
                         <div className="flex justify-end">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Options" size="xs" variant="ghost">
+                              <IconButton aria-label="选项" size="xs" variant="ghost">
                                 <EllipsisVerticalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -144,7 +144,7 @@ const IdentityPanelTable = ({
                                 }}
                               >
                                 <ShieldXIcon />
-                                Remove Server Admin
+                                移除服务器管理员
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -157,7 +157,7 @@ const IdentityPanelTable = ({
           </Table>
         )}
         {!isPending && isEmpty && (
-          <V3TableEmptyState title="No identities found" icon={WrenchIcon} />
+          <V3TableEmptyState title="未找到身份" icon={WrenchIcon} />
         )}
         {!isPending && totalCount > 0 && (
           <Pagination
@@ -189,7 +189,7 @@ export const MachineIdentitiesTable = () => {
     await deleteIdentitySuperAdminAccess(id);
     createNotification({
       type: "success",
-      text: "Successfully removed server admin permissions"
+      text: "服务器管理员权限移除成功"
     });
 
     handlePopUpClose("removeServerAdmin");
@@ -198,20 +198,18 @@ export const MachineIdentitiesTable = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Machine Identities</CardTitle>
-        <CardDescription>Manage machine identities across your instance.</CardDescription>
+        <CardTitle>机器身份</CardTitle>
+        <CardDescription>管理整个实例中的机器身份。</CardDescription>
       </CardHeader>
       <CardContent>
         <IdentityPanelTable handlePopUpOpen={handlePopUpOpen} />
       </CardContent>
       <ConfirmActionDialog
         isOpen={popUp.removeServerAdmin.isOpen}
-        title={`Are you sure you want to remove Server Admin permissions from ${
-          (popUp?.removeServerAdmin?.data as { name: string })?.name || ""
-        }?`}
+        title={`确定要移除 ${(popUp?.removeServerAdmin?.data as { name: string })?.name || ""} 的服务器管理员权限吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("removeServerAdmin", isOpen)}
         confirmationKey="confirm"
-        description="You can grant Server Admin access again later."
+        description="您稍后可以重新授予服务器管理员访问权限。"
         onConfirm={handleRemoveServerAdmin}
         confirmLabel="Remove Access"
       />

@@ -18,18 +18,18 @@ export const ZabbixSyncDestinationSection = ({ secretSync }: Props) => {
       {secretSync.destinationConfig.scope === ZabbixSyncScope.Host && (
         <>
           <Detail>
-            <DetailLabel>Host Name</DetailLabel>
+            <DetailLabel>主机名</DetailLabel>
             <DetailValue>{secretSync.destinationConfig.hostName}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Host ID</DetailLabel>
+            <DetailLabel>主机 ID</DetailLabel>
             <DetailValue>{secretSync.destinationConfig.hostId}</DetailValue>
           </Detail>
         </>
       )}
       <Detail>
-        <DetailLabel>Macro Type</DetailLabel>
-        <DetailValue>{isTextMacro(macroType) ? "Text" : "Secret"}</DetailValue>
+        <DetailLabel>宏类型</DetailLabel>
+        <DetailValue>{isTextMacro(macroType) ? "文本" : "密钥"}</DetailValue>
       </Detail>
     </>
   );

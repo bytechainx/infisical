@@ -148,29 +148,29 @@ const Defaults = ({ defaults }: { defaults?: TCertificateProfileDefaults | null 
           {extension.value ? (
             <code>{extension.value}</code>
           ) : (
-            <SmallText muted>Supplied by the request</SmallText>
+            <SmallText muted>由请求提供</SmallText>
           )}
-          {extension.critical && <Badge tone="soft">Critical</Badge>}
+          {extension.critical && <Badge tone="soft">严重</Badge>}
         </Inline>
       ] as const
   );
   const sections = [
-    { title: "Cryptography", items: crypto },
-    { title: "Key usages", items: usages },
-    { title: "Basic constraints", items: constraints },
-    { title: "Subject", items: subjectItems },
-    { title: "Subject alternative names", items: sans },
-    { title: "Custom extensions", items: extensions }
+    { title: "密码学", items: crypto },
+    { title: "密钥用途", items: usages },
+    { title: "基本约束", items: constraints },
+    { title: "主题", items: subjectItems },
+    { title: "使用者备用名称", items: sans },
+    { title: "自定义扩展", items: extensions }
   ].filter((section) => section.items.length);
 
   if (!sections.length)
     return (
-      <Card variant="framed" title="Defaults">
+      <Card variant="framed" title="默认值">
         <EmptyState
           size="sm"
           icon="file-key"
-          title="No defaults"
-          description="Requests from this profile get no pre-filled values."
+          title="无默认值"
+          description="来自此证书配置文件的请求不会获得预填值。"
         />
       </Card>
     );
@@ -178,9 +178,9 @@ const Defaults = ({ defaults }: { defaults?: TCertificateProfileDefaults | null 
     <Stack gap={16}>
       <Stack gap={4}>
         <Heading level={2} size="subsection">
-          Defaults
+          默认值
         </Heading>
-        <SmallText muted>Used when a certificate request leaves a field unset.</SmallText>
+        <SmallText muted>在证书请求未设置某字段时使用。</SmallText>
       </Stack>
       {sections.map((section) => (
         <Card key={section.title} variant="framed" title={section.title}>
@@ -273,7 +273,7 @@ const ProfileDetail = ({
       <PageHeader
         breadcrumb={[
           {
-            label: fromApplication ?? "Certificate profiles",
+            label: fromApplication ?? "证书配置文件",
             link: go.link(backHref)
           }
         ]}
@@ -284,7 +284,7 @@ const ProfileDetail = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="outline" icon="more">
-                  More
+                  更多
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -294,7 +294,7 @@ const ProfileDetail = ({
                   }}
                 >
                   <Icon name="copy" />
-                  Copy profile ID
+                  复制配置文件 ID
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -303,7 +303,7 @@ const ProfileDetail = ({
                   onSelect={() => setDeleting(true)}
                 >
                   <Icon name="trash" />
-                  Delete profile
+                  删除配置文件
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -313,7 +313,7 @@ const ProfileDetail = ({
               disabledReason={editBlocked}
               onClick={() => setEditing(true)}
             >
-              Edit profile
+              编辑配置文件
             </Button>
           </>
         }
@@ -321,7 +321,7 @@ const ProfileDetail = ({
       <DetailLayout
         asideLabel="Certificate profile details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -388,18 +388,18 @@ const Page = () => {
   const { permission, isPending: isCheckingAccess } = useProjectPermission(projectId ?? "");
   const { data: profile, isPending } = useV4Adapter("pkiPolicies").useProfile({ profileId });
   if (isResolving || (projectId && (isCheckingAccess || isPending)))
-    return <Loader size="page" label="Loading certificate profile" />;
+    return <Loader size="page" label="正在加载证书配置文件" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   if (!profile)
     return (
       <EmptyState
         icon="file-key"
-        title="Certificate profile not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到证书配置文件"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
             <a href={orgHref(orgId, "/cert-manager/certificate-profiles")}>
-              Back to certificate profiles
+              返回证书配置文件
             </a>
           </Button>
         }
@@ -426,7 +426,7 @@ const Page = () => {
 
 export const CertificateProfileDetailsByIDPage = () => (
   <>
-    <PageTitle title="Certificate profile" />
+    <PageTitle title="证书配置文件" />
     <Page />
   </>
 );

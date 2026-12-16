@@ -15,18 +15,18 @@ const BADGE: Partial<
   >
 > = {
   [PamHeartbeatStatus.InvalidCredentials]: {
-    label: "Out of Sync",
+    label: "不同步",
     variant: "danger",
     icon: AlertTriangle,
     tooltip:
-      "The stored credential no longer matches the target, so sessions and rotation will fail. Checks are paused until it is updated, since repeated failed logins can lock the account out."
+      "已存储的凭证与目标不再匹配，因此会话和轮换将会失败。为防止反复登录失败导致账户锁定，检查已暂停，直至凭证更新。"
   },
   [PamHeartbeatStatus.CannotCheck]: {
-    label: "Unreachable",
+    label: "不可达",
     variant: "warning",
     icon: AlertTriangle,
     tooltip:
-      "The target could not be reached on the last check, so the credential's state is unknown."
+      "上次检查时无法访问目标，因此凭证状态未知。"
   }
 };
 

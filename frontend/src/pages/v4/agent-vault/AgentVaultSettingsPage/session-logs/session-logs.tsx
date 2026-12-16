@@ -86,17 +86,17 @@ const READ_ACCESS_ALERTS: Record<
   { title: string; message: (host: string) => ReactNode; action?: string }
 > = {
   "cors-missing": {
-    title: "Session logs can't be read back",
+    title: "无法回读会话日志",
     message: () => "The bucket they're stored in isn't allowing requests from this origin.",
     action: "View CORS rule"
   },
   "access-denied": {
-    title: "Session logs can't be read back",
+    title: "无法回读会话日志",
     message: () => "The AWS connection isn't allowed to read from the bucket they're stored in.",
     action: "View IAM policy"
   },
   "host-blocked": {
-    title: "Session log storage is blocked",
+    title: "会话日志存储已被阻止",
     message: (host) => <HostBlockedMessage host={host} />
   }
 };
@@ -117,7 +117,7 @@ const TurnOffButton = ({ onTurnOff }: { onTurnOff: () => Promise<void> }) => {
         }
       }}
     >
-      Turn off
+      关闭
     </Button>
   );
 };
@@ -154,14 +154,14 @@ const SessionLogAlerts = ({
   // Default storage can be on without anyone choosing it, so its message can't say the plan "no longer" includes it.
   if (isBlockedByPlan && storageType === AgentVaultSessionLogStorageType.Default) {
     planAlert = {
-      title: "Session logs aren't being recorded",
+      title: "未记录会话日志",
       message: `Your plan doesn't include default storage. Upgrade to record and view them${
         isOnPlan(AgentVaultSessionLogStorageType.External) ? ", or switch to external storage" : ""
       }.`
     };
   } else if (isBlockedByPlan) {
     planAlert = {
-      title: "Your plan no longer includes external storage",
+      title: "您当前的方案不再包含外部存储",
       message: `Upgrade to see recorded logs and keep recording. Recorded logs stay in your bucket.${
         isDefaultUsable ? " You can also switch to default storage." : ""
       }`
@@ -171,7 +171,7 @@ const SessionLogAlerts = ({
   return (
     <>
       {health?.connectionError && (
-        <Alert tone="bad" title="Session log storage isn't working">
+        <Alert tone="bad" title="会话日志存储无法正常工作">
           {health.connectionError}
         </Alert>
       )}
@@ -182,7 +182,7 @@ const SessionLogAlerts = ({
           actions={
             <>
               <Button variant="outline" size="sm" onClick={() => onUpgrade(storageType)}>
-                Upgrade
+                升级
               </Button>
               {onTurnOff && <TurnOffButton onTurnOff={onTurnOff} />}
             </>
@@ -350,16 +350,16 @@ const SessionLogSettingsCard = ({
   const storageOptions = [
     {
       value: AgentVaultSessionLogStorageType.Default,
-      label: "Default storage",
+      label: "默认存储",
       disabled: !isDefaultStorageConfigured,
       description: isDefaultStorageConfigured
-        ? `${isOnPlan(AgentVaultSessionLogStorageType.Default) ? "" : "Needs an upgrade. "}Kept ${retentionDays} days. Nothing to set up.`
-        : "Not set up on this instance. Contact your server administrator."
+        ? `${isOnPlan(AgentVaultSessionLogStorageType.Default) ? "" : "Needs an upgrade. "}保留 ${retentionDays} 天，无需任何设置。`
+        : "此实例尚未配置。请联系您的服务器管理员。"
     },
     {
       value: AgentVaultSessionLogStorageType.External,
-      label: "External storage",
-      description: `${isOnPlan(AgentVaultSessionLogStorageType.External) ? "" : "Needs an upgrade. "}Your own S3 bucket. You keep logs as long as you like.`
+      label: "外部存储",
+      description: `${isOnPlan(AgentVaultSessionLogStorageType.External) ? "" : "Needs an upgrade. "}使用您自己的 S3 存储桶。您可以按需长期保留日志。`
     }
   ];
   const storageValue =
@@ -439,7 +439,7 @@ const SessionLogSettingsCard = ({
       <SettingsCard
         title={
           <>
-            Session logs <DocumentationLink href={SESSION_LOGS_DOCS} subject="session logs" />
+            会话日志 <DocumentationLink href={SESSION_LOGS_DOCS} subject="session logs" />
           </>
         }
         action={
@@ -447,7 +447,7 @@ const SessionLogSettingsCard = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" icon="more" iconOnly>
-                  Session log options
+                  会话日志选项
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -461,13 +461,13 @@ const SessionLogSettingsCard = ({
                     onSelect={() => setEditingCredentials(true)}
                   >
                     <Icon name="key" />
-                    Edit AWS credentials
+                    编辑 AWS 凭据
                   </DropdownMenuItem>
                 )}
                 {canReadAppConnections && (
                   <DropdownMenuItem onSelect={() => setManagingConnections(true)}>
                     <Icon name="link" />
-                    Manage connections
+                    管理连接
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
@@ -487,8 +487,8 @@ const SessionLogSettingsCard = ({
         <FieldGroup>
           <Switch
             layout="row"
-            label="Record session logs"
-            description="Records every request your agents make through a proxy, encrypted."
+            label="记录会话日志"
+            description="加密记录您的 Agent 通过代理发出的每一条请求。"
             checked={draft.enabled}
             onCheckedChange={(checked) => {
               if (checked && !canTurnOn) {
@@ -504,10 +504,10 @@ const SessionLogSettingsCard = ({
           />
           {draft.enabled && (
             <>
-              <Field label="Storage">
+              <Field label="存储">
                 <Select
-                  aria-label="Storage"
-                  placeholder="Choose where to store session logs"
+                  aria-label="存储"
+                  placeholder="选择会话日志存储位置"
                   options={storageOptions}
                   value={storageValue}
                   onChange={(value) => {
@@ -523,13 +523,13 @@ const SessionLogSettingsCard = ({
               {isExternal && isExternalUsable && (
                 <>
                   <Field
-                    label="AWS connection"
-                    description="Its credentials write the records, and read them back when you open a session's logs."
+                    label="AWS 连接"
+                    description="其凭据用于写入记录，并在您打开会话日志时读回这些记录。"
                     error={shown?.appConnectionId?.[0]}
                   >
                     <ConnectionCombobox
-                      label="AWS connection"
-                      placeholder="Select a connection"
+                      label="AWS 连接"
+                      placeholder="选择连接"
                       connections={pickable}
                       app={AppConnection.AWS}
                       value={
@@ -545,17 +545,17 @@ const SessionLogSettingsCard = ({
                     />
                   </Field>
                   {create.sheet}
-                  <Field label="Region" error={shown?.region?.[0]}>
+                  <Field label="区域" error={shown?.region?.[0]}>
                     <RegionCombobox
-                      label="Region"
-                      placeholder="Select a region"
+                      label="区域"
+                      placeholder="选择区域"
                       value={draft.region}
                       invalid={Boolean(shown?.region)}
                       disabled={isExternalReadOnly}
                       onChange={(value) => set({ region: value })}
                     />
                   </Field>
-                  <Field label="Bucket" error={shown?.bucket?.[0]}>
+                  <Field label="存储桶" error={shown?.bucket?.[0]}>
                     <Input
                       mono
                       value={draft.bucket}
@@ -567,9 +567,9 @@ const SessionLogSettingsCard = ({
                     />
                   </Field>
                   <Field
-                    label="Key prefix"
+                    label="密钥前缀"
                     optional
-                    description="Session logs are written under this prefix."
+                    description="会话日志将写入此前缀下。"
                     error={shown?.keyPrefix?.[0]}
                   >
                     <Input
@@ -593,22 +593,22 @@ const SessionLogSettingsCard = ({
                         })
                       }
                     >
-                      View AWS setup
+                      查看 AWS 设置
                     </Button>
                   </Inline>
                 </>
               )}
               {isSwitchingStorage && (
-                <Alert tone="warn" title="Older logs won't show after switching">
+                <Alert tone="warn" title="切换后将不会显示旧日志">
                   {settings?.storage.type === AgentVaultSessionLogStorageType.Default
-                    ? `Logs in default storage keep their ${retentionDays}-day retention.`
-                    : "Logs in your bucket stay in the bucket."}
+                    ? `默认存储中的日志保留 ${retentionDays} 天。`
+                    : "存储桶中的日志会保留在存储桶中。"}
                 </Alert>
               )}
               {!isSwitchingStorage && isBucketChange && (
                 <Alert
                   tone="warn"
-                  title="Older logs stay in the current bucket"
+                  title="旧日志保留在当前存储桶中"
                   actions={
                     canEditConnection && (
                       <Button
@@ -617,19 +617,18 @@ const SessionLogSettingsCard = ({
                         size="sm"
                         onClick={() => setEditingCredentials(true)}
                       >
-                        Edit AWS credentials
+                        编辑 AWS 凭据
                       </Button>
                     )
                   }
                 >
-                  Everything already recorded stays in <Code>{savedExternal?.bucket ?? ""}</Code>{" "}
-                  and won&apos;t show in Infisical until you switch back to it. To rotate
-                  credentials, update the AWS connection instead of moving the bucket.
+                  所有已录制的内容都将保留在 <Code>{savedExternal?.bucket ?? ""}</Code>{" "}
+                  且在您切换回该存储桶之前不会在 Infisical 中显示。如需轮换凭据，请更新 AWS 连接，而非移动存储桶。
                 </Alert>
               )}
               {!isSwitchingStorage && isPrefixOnlyChange && (
-                <Alert tone="info" title="Older logs won't show">
-                  Logs written under the current prefix show again if you change it back.
+                <Alert tone="info" title="旧日志将不会显示">
+                  如果改回当前前缀，其下写入的日志会重新显示。
                 </Alert>
               )}
             </>
@@ -643,21 +642,20 @@ const SessionLogSettingsCard = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn off session logs?</AlertDialogTitle>
+            <AlertDialogTitle>关闭会话日志？</AlertDialogTitle>
             <AlertDialogDescription>
-              Turning off forgets <Code>{savedExternal?.bucket ?? ""}</Code>. To see its logs again,
-              set up the same bucket and prefix.
+              关闭后将清除 <Code>{savedExternal?.bucket ?? ""}</Code>。如需再次查看其日志，请设置相同的存储桶和前缀。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={(event) => {
                 event.preventDefault();
                 answerConfirmOff(true);
               }}
             >
-              Turn off
+              关闭
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -687,7 +685,7 @@ export const SessionLogsTab = () => {
   const { data: plan } = adapter.useSessionLogPlan(orgId);
   const [upgradeFor, setUpgradeFor] = useState<AgentVaultSessionLogStorageType | null>(null);
   const [awsSetup, setAwsSetup] = useState<AwsSetupTarget | null>(null);
-  if (!state || !plan) return <SettingsCard title="Session logs" loading onSave={noop} />;
+  if (!state || !plan) return <SettingsCard title="会话日志" loading onSave={noop} />;
   return (
     <Stack gap={24}>
       <SessionLogSettingsCard

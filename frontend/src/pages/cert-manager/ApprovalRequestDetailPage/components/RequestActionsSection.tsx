@@ -72,7 +72,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
       <Card>
         <CardContent>
           <p className="text-sm text-muted">
-            You have already provided your approval for this request.
+            您已批准此请求。
           </p>
         </CardContent>
       </Card>
@@ -87,7 +87,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
         comment: comment || undefined
       });
       createNotification({
-        text: "Request approved successfully",
+        text: "请求已批准",
         type: "success"
       });
       handlePopUpToggle("approveModal", false);
@@ -104,7 +104,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
         comment: comment || undefined
       });
       createNotification({
-        text: "Request rejected successfully",
+        text: "请求已拒绝",
         type: "success"
       });
       handlePopUpToggle("rejectModal", false);
@@ -119,11 +119,10 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
         <CardContent className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
             <TriangleAlertIcon className="size-4 text-warning" />
-            <h3 className="font-normal text-foreground">Action Required</h3>
+            <h3 className="font-normal text-foreground">需要操作</h3>
           </div>
           <p className="text-sm text-muted">
-            You are an approver for this request. Please review the details carefully before making
-            your decision.
+            您是此请求的审批人。请在做出决定前仔细审查详细信息。
           </p>
           <div className="flex flex-col gap-2">
             <Button
@@ -133,7 +132,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
               className="w-full"
             >
               <CheckIcon className="mr-1.5 size-4" />
-              Approve Request
+              批准请求
             </Button>
             <Button
               variant="danger"
@@ -142,7 +141,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
               className="w-full"
             >
               <XIcon className="mr-1.5 size-4" />
-              Reject Request
+              拒绝请求
             </Button>
           </div>
         </CardContent>
@@ -154,16 +153,16 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
       >
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Approve request</DialogTitle>
+            <DialogTitle>批准请求</DialogTitle>
             <DialogDescription>{decisionText.approve}</DialogDescription>
           </DialogHeader>
           <Field>
-            <FieldLabel>Comment (optional)</FieldLabel>
+            <FieldLabel>备注（可选）</FieldLabel>
             <FieldContent>
               <TextArea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="Add a comment about your approval..."
+                placeholder="添加关于您审批的备注..."
                 rows={3}
                 className="resize-y"
               />
@@ -175,7 +174,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
               onClick={() => handlePopUpToggle("approveModal", false)}
               className="flex-1"
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="project"
@@ -183,7 +182,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
               isPending={isApproving}
               className="flex-1"
             >
-              Confirm approval
+              确认批准
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -195,16 +194,16 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
       >
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Reject request</DialogTitle>
+            <DialogTitle>拒绝请求</DialogTitle>
             <DialogDescription>{decisionText.reject}</DialogDescription>
           </DialogHeader>
           <Field>
-            <FieldLabel>Reason for rejection (optional)</FieldLabel>
+            <FieldLabel>拒绝原因（可选）</FieldLabel>
             <FieldContent>
               <TextArea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="Explain why you're rejecting this request..."
+                placeholder="说明拒绝此请求的原因..."
                 rows={3}
                 className="resize-y"
               />
@@ -216,7 +215,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
               onClick={() => handlePopUpToggle("rejectModal", false)}
               className="flex-1"
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="danger"
@@ -224,7 +223,7 @@ export const RequestActionsSection = ({ request, canReview }: Props) => {
               isPending={isRejecting}
               className="flex-1"
             >
-              Confirm rejection
+              确认拒绝
             </Button>
           </DialogFooter>
         </DialogContent>

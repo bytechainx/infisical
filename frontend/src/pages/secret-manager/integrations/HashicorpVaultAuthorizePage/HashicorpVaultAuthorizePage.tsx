@@ -22,10 +22,10 @@ import { useOrganization, useProject } from "@app/context";
 import { useSaveIntegrationAccessToken } from "@app/hooks/api";
 
 const formSchema = z.object({
-  vaultURL: z.string().url({ message: "Invalid Hashicorp Vault URL" }),
+  vaultURL: z.string().url({ message: "无效的 Hashicorp Vault URL" }),
   vaultNamespace: z.string().optional(),
-  vaultRoleID: z.string().uuid({ message: "Role ID has be a valid UUID" }),
-  vaultSecretID: z.string().uuid({ message: "Role ID has be a valid UUID" })
+  vaultRoleID: z.string().uuid({ message: "角色 ID 必须是有效的 UUID" }),
+  vaultSecretID: z.string().uuid({ message: "角色 ID 必须是有效的 UUID" })
 });
 
 type TForm = z.infer<typeof formSchema>;
@@ -72,7 +72,7 @@ export const HashicorpVaultAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Vault Integration" />
+      <PageTitle title="授权 Vault 集成" />
       <form onSubmit={handleSubmit(handleFormSubmit)} noValidate className="w-full max-w-lg">
         <Card>
           <CardHeader>
@@ -81,14 +81,13 @@ export const HashicorpVaultAuthorizePage = () => {
                 src="/images/integrations/Vault.png"
                 height={30}
                 width={30}
-                alt="HCP Vault logo"
+                alt="HCP Vault 徽标"
               />
-              HashiCorp Vault Integration
+              HashiCorp Vault 集成
               <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/hashicorp-vault" />
             </CardTitle>
             <CardDescription>
-              After connecting to Vault, you will be prompted to set up an integration for a
-              particular Infisical project and environment.
+              连接到 Vault 后，系统将提示您为特定的 Infisical 项目和环境设置集成。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -98,7 +97,7 @@ export const HashicorpVaultAuthorizePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HashicorpVaultAuthorizePage-field-1">
-                    Vault Cluster URL
+                    Vault 集群 URL
                     <span className="text-danger">*</span>
                   </FieldLabel>
                   <Input
@@ -125,7 +124,7 @@ export const HashicorpVaultAuthorizePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="HashicorpVaultAuthorizePage-field-2">
-                    Vault Namespace
+                    Vault 命名空间
                   </FieldLabel>
                   <Input
                     id="HashicorpVaultAuthorizePage-field-2"
@@ -201,7 +200,7 @@ export const HashicorpVaultAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end border-t pt-4">
             <Button type="submit" isPending={isSubmitting} variant="project">
-              Connect to Vault
+              连接到 Vault
             </Button>
           </CardFooter>
         </Card>

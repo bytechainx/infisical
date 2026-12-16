@@ -166,28 +166,28 @@ const getSteps = (type: SecretScanningDataSource, isEdit: boolean) => {
       key: FormStep.Provider,
       name: "Provider",
       description: platform,
-      title: "Choose a Provider",
-      subtitle: "Pick the platform this data source will scan.",
+      title: "选择提供商",
+      subtitle: "选择此数据源将扫描的平台。",
       info: "",
       fields: [] as TFormField[]
     },
     {
       key: FormStep.Connection,
       name: "Connection",
-      description: "Connection and scope",
-      title: `Connect to ${platform}`,
+      description: "连接与范围",
+      title: `连接到 ${platform}`,
       subtitle: isEdit
-        ? "The App Connection and scope are fixed once the data source is created."
-        : "Choose the App Connection and, if needed, narrow its scope.",
+        ? "数据源创建后，应用连接和作用域即不可更改。"
+        : "选择应用连接，如有需要可缩小其作用域。",
       info: CONNECTION_STEP_INFO[type],
       fields: CONNECTION_STEP_FIELDS[type]
     },
     {
       key: FormStep.Scan,
       name: "Scan Options",
-      description: "Scan behavior",
-      title: "Configure Scanning",
-      subtitle: "Decide when this data source gets scanned.",
+      description: "扫描行为",
+      title: "配置扫描",
+      subtitle: "决定何时扫描此数据源。",
       info: `Historical scan checks existing history once ${pluralNoun} are enabled. Scan New Commits keeps watching each ${verb}. Discovery adds every ${singularNoun} the connection can access, including ones created later.`,
       fields: [
         "isHistoricalScanEnabled",
@@ -199,18 +199,18 @@ const getSteps = (type: SecretScanningDataSource, isEdit: boolean) => {
     {
       key: FormStep.Details,
       name: "Details",
-      description: "Name and description",
-      title: "Name This Data Source",
-      subtitle: "Give the data source a name your team will recognize.",
+      description: "名称和描述",
+      title: "命名此数据源",
+      subtitle: "为数据源指定一个团队易于识别的名称。",
       info: "This name appears in the data source list, in findings, and in audit logs.",
       fields: ["name", "description"] as TFormField[]
     },
     {
       key: FormStep.Alerts,
       name: "Alerts",
-      description: "Notifications",
-      title: "Set Up Alerts",
-      subtitle: "Choose where Infisical sends a notice when a scan finds secrets or fails.",
+      description: "通知",
+      title: "设置告警",
+      subtitle: "选择当扫描发现密钥或扫描失败时，Infisical 发送通知的目标位置。",
       info: isEdit
         ? "Each alert has its own channels. Saving changes only what you changed here, and keeps the kinds of scans each alert skips."
         : "Infisical sends a notice to every channel when a scan finds secrets or fails. You can change these alerts later from the data source's settings.",
@@ -219,11 +219,11 @@ const getSteps = (type: SecretScanningDataSource, isEdit: boolean) => {
     {
       key: FormStep.Review,
       name: "Review",
-      description: "Confirm configuration",
-      title: isEdit ? "Review and Save" : "Review and Create",
+      description: "确认配置",
+      title: isEdit ? "审核并保存" : "检查并创建",
       subtitle: isEdit
-        ? "Confirm the details below, then save your changes."
-        : "Confirm the details below, then create the data source.",
+        ? "请确认以下详细信息，然后保存更改。"
+        : "请确认以下详细信息，然后创建数据源。",
       info: isEdit
         ? "Saving updates the data source right away. Changes to scan options apply to the next scan or commit."
         : "You can change scan options, name, description, and alerts later from the data source's settings.",
@@ -252,16 +252,16 @@ const ProviderCard = ({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex h-9 w-9 items-center justify-center rounded-md bg-surface-hover">
-          <ProviderIcon icon={image} alt={`${name} logo`} className="h-6 w-6 object-contain" />
+          <ProviderIcon icon={image} alt={`${name} 徽标`} className="h-6 w-6 object-contain" />
         </div>
         <span className="text-[10px] font-medium tracking-wider text-muted uppercase">
-          Version Control
+          版本控制
         </span>
       </div>
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-foreground">{name}</p>
         <p className="text-xs leading-relaxed text-muted">
-          Scan {pluralNoun} hosted on {name} for leaked secrets.
+          扫描 {pluralNoun} 托管于 {name} 以查找泄露的密钥。
         </p>
       </div>
     </button>
@@ -271,7 +271,7 @@ const ProviderCard = ({
 const ProviderFields = ({ onSelect }: { onSelect: (type: SecretScanningDataSource) => void }) => {
   const { isPending, data: options } = useSecretScanningDataSourceOptions();
 
-  if (isPending) return <Loader size="md" label="Loading data source options" />;
+  if (isPending) return <Loader size="md" label="正在加载数据源选项" />;
 
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -450,7 +450,7 @@ const SecretScanningDataSourceFormContent = ({
       }
 
       createNotification({
-        text: `${platform} data source "${updated.name}" updated`,
+        text: `已更新 ${platform} 数据源“${updated.name}”`,
         type: "success"
       });
       onComplete(updated);
@@ -474,7 +474,7 @@ const SecretScanningDataSourceFormContent = ({
     });
 
     createNotification({
-      text: `${platform} data source "${created.name}" created`,
+      text: `已创建 ${platform} 数据源“${created.name}”`,
       type: "success"
     });
     onComplete(created);
@@ -507,15 +507,15 @@ const SecretScanningDataSourceFormContent = ({
           <ProviderIcon icon={image} alt="" className="size-9 object-contain" />
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <SheetTitle>{platform} Data Source</SheetTitle>
+              <SheetTitle>{platform} 数据源</SheetTitle>
               <DocumentationLinkBadge
                 href={`https://infisical.com/docs/documentation/platform/secret-scanning/${type}`}
               />
             </div>
             <SheetDescription>
               {dataSource
-                ? `Edit the scan options, details, and alerts of "${dataSource.name}".`
-                : `Connect a ${platform} data source to scan its ${pluralNoun}.`}
+                ? `编辑“${dataSource.name}”的扫描选项、详细信息和告警。`
+                : `连接 ${platform} 数据源以扫描其 ${pluralNoun}。`}
             </SheetDescription>
           </div>
         </div>
@@ -532,7 +532,7 @@ const SecretScanningDataSourceFormContent = ({
         {step !== FormStep.Provider && (
           <aside className="hidden w-56 shrink-0 flex-col gap-4 overflow-y-auto border-r border-border p-5 md:flex">
             <p className="text-xs font-medium tracking-wider text-muted uppercase">
-              {isEdit ? "Steps" : "Setup Steps"}
+              {isEdit ? "步骤" : "设置步骤"}
             </p>
             <Stepper activeStep={stepIndex} onStepChange={(index) => setStep(steps[index].key)}>
               <StepperList>
@@ -585,9 +585,9 @@ const SecretScanningDataSourceFormContent = ({
         {step !== FormStep.Provider && (
           <aside className="hidden w-64 shrink-0 flex-col gap-3 overflow-y-auto border-l border-border p-5 lg:flex">
             <p className="text-xs font-medium tracking-wider text-muted uppercase">
-              Step {stepIndex + 1} · {currentStep.name}
+              步骤 {stepIndex + 1} · {currentStep.name}
             </p>
-            <p className="text-sm font-medium text-foreground">What this step does</p>
+            <p className="text-sm font-medium text-foreground">此步骤的作用</p>
             <p className="text-sm leading-relaxed text-accent">{currentStep.info}</p>
           </aside>
         )}
@@ -595,11 +595,11 @@ const SecretScanningDataSourceFormContent = ({
 
       <SheetFooter className="items-center justify-between border-t">
         <span className="text-xs text-muted">
-          Step {stepIndex + 1} of {steps.length}
+          步骤 {stepIndex + 1} 共 {steps.length}
         </span>
         <div className="flex gap-2">
           <Button variant="outline" onClick={handleBack} isDisabled={isSubmitting}>
-            {step === firstStep ? "Cancel" : "Back"}
+            {step === firstStep ? "取消" : "返回"}
           </Button>
           {step !== FormStep.Provider && (
             <Button
@@ -641,7 +641,7 @@ export const SecretScanningDataSourceForm = (props: Props) => {
   if (isEdit && !isFetchedAfterMount) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Spinner size="lg" label="Loading data source" />
+        <Spinner size="lg" label="正在加载数据源" />
       </div>
     );
   }

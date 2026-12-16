@@ -65,10 +65,10 @@ const RoleFields = ({
   onChange: (draft: RoleDraft, slugTouched?: boolean) => void;
 }) => (
   <Stack gap={16}>
-    <Field label="Name" error={errors.name}>
+    <Field label="名称" error={errors.name}>
       <Input
         id={`${formId}-name`}
-        placeholder="Billing Team"
+        placeholder="账单团队"
         autoComplete="off"
         data-1p-ignore
         invalid={Boolean(errors.name)}
@@ -82,10 +82,10 @@ const RoleFields = ({
         }
       />
     </Field>
-    <Field label="Slug" error={errors.slug}>
+    <Field label="标识" error={errors.slug}>
       <Input
         id={`${formId}-slug`}
-        placeholder="billing"
+        placeholder="账单"
         mono
         autoComplete="off"
         data-1p-ignore
@@ -95,7 +95,7 @@ const RoleFields = ({
       />
     </Field>
     {withDescription && (
-      <Field label="Description" optional={descriptionOptional}>
+      <Field label="描述" optional={descriptionOptional}>
         <Input
           id={`${formId}-description`}
           placeholder={descriptionPlaceholder}
@@ -186,9 +186,9 @@ export const OrgRoleDialog = ({
     >
       <DialogContent className={styles.formDialog} pending={form.pending}>
         <DialogHeader>
-          <DialogTitle>{mode === "update" ? "Update role" : "Duplicate role"}</DialogTitle>
+          <DialogTitle>{mode === "update" ? "更新角色" : "复制角色"}</DialogTitle>
           {mode === "duplicate" && (
-            <DialogDescription>Creates a new role with the same permissions.</DialogDescription>
+            <DialogDescription>创建一个具有相同权限的新角色。</DialogDescription>
           )}
         </DialogHeader>
         <form
@@ -211,10 +211,10 @@ export const OrgRoleDialog = ({
         </form>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button type="submit" form={formId} variant="primary" loading={form.pending}>
-            {mode === "update" ? "Update" : "Duplicate role"}
+            {mode === "update" ? "更新" : "复制角色"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -259,9 +259,9 @@ export const ProjectRoleSheet = ({
     >
       <SheetContent pending={form.pending}>
         <SheetHeader>
-          <SheetTitle>{mode === "update" ? "Edit role" : "Duplicate role"}</SheetTitle>
+          <SheetTitle>{mode === "update" ? "编辑角色" : "复制角色"}</SheetTitle>
           {mode === "duplicate" && (
-            <SheetDescription>{`Creates a new role with the same permissions as ${role.name}.`}</SheetDescription>
+            <SheetDescription>{`创建一个具有与 ${role.name} 相同权限的新角色。`}</SheetDescription>
           )}
         </SheetHeader>
         <SheetBody>
@@ -289,10 +289,10 @@ export const ProjectRoleSheet = ({
         <SheetFooter>
           <Inline gap={8} justify="end">
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={form.pending}>
-              {mode === "update" ? "Save changes" : "Duplicate role"}
+              {mode === "update" ? "保存更改" : "复制角色"}
             </Button>
           </Inline>
         </SheetFooter>

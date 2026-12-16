@@ -171,7 +171,7 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
   const confirmRevoke = async () => {
     if (!requestToRevoke) return;
     await revokeMutation.mutateAsync({ grantId: requestToRevoke.grantId! });
-    createNotification({ text: "Access revoked", type: "success" });
+    createNotification({ text: "访问权限已撤销", type: "success" });
     setRequestToRevoke(null);
   };
 
@@ -340,7 +340,7 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
   const approverOptions = useMemo<ApproverOption[]>(() => {
     const groups: ApproverOption[] = (orgGroups ?? [])
       .filter((g) => memberGroupIds.has(g.id) && !selectedIds.has(`group:${g.id}`))
-      .map((g) => ({ value: g.id, label: g.name, kind: PamApproverType.Group, subtitle: "Group" }));
+      .map((g) => ({ value: g.id, label: g.name, kind: PamApproverType.Group, subtitle: "组" }));
 
     const users: ApproverOption[] = productUsers
       .filter((u) => memberUserIds.has(u.id) && !selectedIds.has(`user:${u.id}`))
@@ -352,7 +352,7 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
   const breakGlassOptions = useMemo<ApproverOption[]>(() => {
     const groups: ApproverOption[] = (orgGroups ?? [])
       .filter((g) => memberGroupIds.has(g.id) && !selectedBreakGlassIds.has(`group:${g.id}`))
-      .map((g) => ({ value: g.id, label: g.name, kind: PamApproverType.Group, subtitle: "Group" }));
+      .map((g) => ({ value: g.id, label: g.name, kind: PamApproverType.Group, subtitle: "组" }));
 
     const users: ApproverOption[] = productUsers
       .filter((u) => memberUserIds.has(u.id) && !selectedBreakGlassIds.has(`user:${u.id}`))
@@ -368,7 +368,7 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
       ...(productGroups ?? []).map(({ group }) => ({
         value: toRequesterCheckValue(ApproverType.Group, group.id),
         label: group.name,
-        subtitle: "Group",
+        subtitle: "组",
         kind: ApproverType.Group
       })),
       ...productUsers.map((u) => ({
@@ -409,19 +409,19 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
     ) {
       createNotification({
         type: "error",
-        text: "Break-glass users need approvers or auto-approval rules to skip"
+        text: "紧急破窗用户需要审批人或自动审批规则才可跳过"
       });
       return;
     }
 
     if (slackApprovers.enabled && !slackApprovers.workflowIntegrationId) {
-      createNotification({ type: "error", text: "Select a Slack integration for Slack Approvers" });
+      createNotification({ type: "error", text: "为 Slack 审批人选择一个 Slack 集成" });
       return;
     }
 
     if (autoApprovalDraft.rules.some((rule) => !isRuleComplete(rule, autoApprovalCatalog))) {
       setShowAutoApprovalErrors(true);
-      createNotification({ type: "error", text: "Finish the auto-approval rules before saving" });
+      createNotification({ type: "error", text: "保存前请先完成自动审批规则配置" });
       return;
     }
 
@@ -445,7 +445,7 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
       },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Approval configuration saved" });
+          createNotification({ type: "success", text: "审批配置已保存" });
           setIsDirty(false);
         }
       }
@@ -486,21 +486,19 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-base">
-            Approvers
+            审批人
             <Badge variant="pam">{approvers.length}</Badge>
           </CardTitle>
           <CardDescription>
-            Users and groups who can approve access requests for accounts in this folder. Only
-            folder members are eligible. Add someone under the Permissions tab first.
+            可审批此文件夹中账户访问请求的用户和用户组。仅文件夹成员符合条件。请先在“权限”选项卡下添加成员。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel htmlFor="email-approvers-on-request">Email Approvers</FieldLabel>
+              <FieldLabel htmlFor="email-approvers-on-request">邮件通知审批人</FieldLabel>
               <FieldDescription id="email-approvers-on-request-description">
-                Approvers get an email for each new access request, in addition to the in-app
-                notification.
+                除了应用内通知外，审批人还会针对每个新的访问请求收到一封电子邮件。
               </FieldDescription>
             </FieldContent>
             <Toggle
@@ -536,20 +534,20 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
             getOptionValue={(opt) => `${opt.kind}:${opt.value}`}
             getOptionLabel={(opt) => opt.label}
             renderOption={renderApproverOption}
-            placeholder="Add a user or group..."
-            emptyMessage="No eligible folder members left. Add users or groups to this folder under the Permissions tab first."
+            placeholder="添加用户或用户组..."
+            emptyMessage="没有剩余符合条件的文件夹成员。请先在“权限”选项卡下将用户或用户组添加到此文件夹。"
           />
 
           {approvers.length === 0 ? (
             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-              No approvers configured.
+              尚未配置审批人。
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Approver</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>审批人</TableHead>
+                  <TableHead>类型</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -578,14 +576,14 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
                       </TableCell>
                       <TableCell>
                         <Badge variant="neutral">
-                          {approver.type === PamApproverType.User ? "User" : "Group"}
+                          {approver.type === PamApproverType.User ? "用户" : "组"}
                         </Badge>
                       </TableCell>
                       <TableCell variant="action">
                         <IconButton
                           variant="ghost"
                           size="xs"
-                          aria-label="Remove approver"
+                          aria-label="移除审批人"
                           className="text-muted hover:text-danger"
                           onClick={() => removeApprover(idx)}
                         >
@@ -604,14 +602,11 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-base">
-            Break-Glass Users
+            应急访问用户
             <Badge variant="pam">{breakGlassUsers.length}</Badge>
           </CardTitle>
           <CardDescription>
-            Users and groups who can grant themselves access to accounts in this folder in an
-            emergency, without an approver. Only applies to accounts whose template has the Allow
-            Break-Glass policy on. Every use is recorded in the audit log and emailed to the
-            approvers who were skipped.
+            紧急情况下无需审批人即可自行授予此文件夹中账户访问权限的用户和用户组。仅适用于模板开启了“Allow Break-Glass”策略的账户。每次使用都会记录在审计日志中，并通过电子邮件通知被跳过的审批人。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -623,20 +618,20 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
             getOptionValue={(opt) => `${opt.kind}:${opt.value}`}
             getOptionLabel={(opt) => opt.label}
             renderOption={renderApproverOption}
-            placeholder="Add a user or group..."
-            emptyMessage="No eligible folder members left. Add users or groups to this folder under the Permissions tab first."
+            placeholder="添加用户或用户组..."
+            emptyMessage="没有剩余符合条件的文件夹成员。请先在“权限”选项卡下将用户或用户组添加到此文件夹。"
           />
 
           {breakGlassUsers.length === 0 ? (
             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-              No break-glass users configured. Nobody can bypass approval in this folder.
+              未配置紧急访问用户。此文件夹中无人可绕过审批。
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Approver</TableHead>
-                  <TableHead>Type</TableHead>
+                  <TableHead>审批人</TableHead>
+                  <TableHead>类型</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -665,14 +660,14 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
                       </TableCell>
                       <TableCell>
                         <Badge variant="neutral">
-                          {approver.type === PamApproverType.User ? "User" : "Group"}
+                          {approver.type === PamApproverType.User ? "用户" : "组"}
                         </Badge>
                       </TableCell>
                       <TableCell variant="action">
                         <IconButton
                           variant="ghost"
                           size="xs"
-                          aria-label="Remove break-glass user"
+                          aria-label="移除应急用户"
                           className="text-muted hover:text-danger"
                           onClick={() => removeBreakGlassUser(idx)}
                         >
@@ -690,10 +685,9 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Alerts</CardTitle>
+          <CardTitle>告警</CardTitle>
           <CardDescription>
-            Notify email, Slack, Microsoft Teams, webhook, PagerDuty, or incident.io channels about
-            access request activity for accounts in this folder.
+            通过电子邮件、Slack、Microsoft Teams、Webhook、PagerDuty 或 incident.io 渠道通知此文件夹中账户的访问请求动态。
           </CardDescription>
           <CardAction>
             <AlertAction
@@ -732,17 +726,17 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-base">
-            Access Requests
+            访问请求
             <Badge variant="pam">{requestsTotalCount}</Badge>
           </CardTitle>
           <CardDescription>
-            All access requests submitted for accounts in this folder.
+            为此文件夹中的账户提交的所有访问请求。
           </CardDescription>
           <CardAction>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <IconButton
-                  aria-label="Filter requests"
+                  aria-label="筛选请求"
                   variant={requestsStatusFilter !== "all" ? "project" : "outline"}
                   className={twMerge(requestsStatusFilter !== "all" && "text-project")}
                 >
@@ -750,12 +744,12 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
                 </IconButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sideOffset={2}>
-                <DropdownMenuLabel>Status</DropdownMenuLabel>
+                <DropdownMenuLabel>状态</DropdownMenuLabel>
                 {[
-                  { value: "all", label: "All" },
-                  { value: PamAccessRequestStatus.Pending, label: "Pending Review" },
-                  { value: PamAccessRequestStatus.Approved, label: "Approved" },
-                  { value: PamAccessRequestStatus.Rejected, label: "Rejected" }
+                  { value: "all", label: "全部" },
+                  { value: PamAccessRequestStatus.Pending, label: "待审核" },
+                  { value: PamAccessRequestStatus.Approved, label: "已批准" },
+                  { value: PamAccessRequestStatus.Rejected, label: "已拒绝" }
                 ].map((opt) => (
                   <DropdownMenuCheckboxItem
                     key={opt.value}
@@ -776,17 +770,17 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
         <CardContent>
           {requestsTotalCount === 0 ? (
             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-              No access requests have been submitted for this folder.
+              尚未为此文件夹提交任何访问请求。
             </div>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Requester</TableHead>
-                    <TableHead>Account</TableHead>
-                    <TableHead>Requesting</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>请求者</TableHead>
+                    <TableHead>账户</TableHead>
+                    <TableHead>正在请求</TableHead>
+                    <TableHead>状态</TableHead>
                     {canRevoke && <TableHead variant="action" />}
                   </TableRow>
                 </TableHeader>
@@ -830,11 +824,9 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
                                   </Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  {`Approved by the rule "${
-                                    request.autoApproval?.rules.find(
+                                  {`已由规则“${request.autoApproval?.rules.find(
                                       (rule) => rule.id === request.autoApproval?.approvedByRuleId
-                                    )?.name ?? "auto-approval"
-                                  }"`}
+                                    )?.name ?? "auto-approval"}”审批通过`}
                                 </TooltipContent>
                               </Tooltip>
                             ) : (
@@ -845,11 +837,11 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
                                 <TooltipTrigger asChild>
                                   <Badge variant="danger">
                                     <ShieldAlert className="mr-1 size-3" />
-                                    Break-glass
+                                    应急访问
                                   </Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  {request.bypassReason ? ` Reason: "${request.bypassReason}"` : ""}
+                                  {request.bypassReason ? `原因：“${request.bypassReason}”` : ""}
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -863,14 +855,14 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
                                   <IconButton
                                     variant="ghost"
                                     size="xs"
-                                    aria-label="Revoke access"
+                                    aria-label="撤销访问"
                                     className="text-muted hover:text-danger"
                                     onClick={() => setRequestToRevoke(request)}
                                   >
                                     <Ban className="size-4" />
                                   </IconButton>
                                 </TooltipTrigger>
-                                <TooltipContent>Revoke access</TooltipContent>
+                                <TooltipContent>撤销访问</TooltipContent>
                               </Tooltip>
                             )}
                           </TableCell>
@@ -913,8 +905,8 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
         onOpenChange={(open) => {
           if (!open) setRequestToRevoke(null);
         }}
-        title="Revoke Access"
-        description="Are you sure you want to revoke this user's approved access?"
+        title="撤销访问"
+        description="确定要撤销此用户已获批的访问权限吗？"
         confirmKey="revoke"
         confirmLabel="Revoke"
         onConfirm={confirmRevoke}
@@ -924,10 +916,10 @@ export const FolderApprovalsTab = ({ folderId, onDirtyChange }: Props) => {
       {isAnyDirty && (
         <div className="sticky bottom-0 -mx-4 mt-auto -mb-4 flex items-center justify-end gap-2 border-t border-border bg-popover px-4 py-3">
           <Button type="button" variant="ghost" onClick={handleDiscard}>
-            Discard
+            放弃
           </Button>
           <Button variant="pam" isPending={setConfig.isPending} onClick={handleSave}>
-            Save Changes
+            保存更改
           </Button>
         </div>
       )}

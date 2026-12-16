@@ -37,18 +37,18 @@ import { EnrollmentBody, EnrollmentFooter } from "./enrollment-shared";
 const CHALLENGE_OPTIONS = [
   {
     value: ScepChallengeType.STATIC,
-    label: "Static password",
-    description: "All clients present the same shared challenge password."
+    label: "静态密码",
+    description: "所有客户端均提供相同的共享质询密码。"
   },
   {
     value: ScepChallengeType.DYNAMIC,
-    label: "Dynamic (per client)",
-    description: "Each client requests a fresh, one-time challenge before enrolling."
+    label: "动态（按客户端）",
+    description: "每个客户端在注册前都会请求一个全新的一次性挑战码。"
   },
   {
     value: ScepChallengeType.MICROSOFT_INTUNE,
     label: "Microsoft Intune",
-    description: "Intune seals its own challenge into each device request and validates it."
+    description: "Intune 会将其自身的质询封装到每个设备请求中并进行验证。"
   }
 ];
 
@@ -68,24 +68,24 @@ const formatDate = (value: string) =>
 
 const ScepEndpoints = ({ scep, profileSlug }: { scep: ScepConfig; profileSlug: string }) => (
   <>
-    <FieldSet legend="Endpoint">
+    <FieldSet legend="端点">
       <Field
-        label="SCEP endpoint URL"
-        description="Point your MDM or SCEP client at this URL. For Windows devices, remove /pkiclient.exe from the end."
+        label="SCEP 端点 URL"
+        description="将您的 MDM 或 SCEP 客户端指向此 URL。对于 Windows 设备，请移除末尾的 /pkiclient.exe。"
       >
         <Snippet
-          label="SCEP endpoint URL"
+          label="SCEP 端点 URL"
           copyLabel="Copy SCEP endpoint URL"
           value={scep.scepEndpointUrl}
         />
       </Field>
       {scep.challengeType === ScepChallengeType.DYNAMIC && scep.challengeEndpointUrl && (
         <Field
-          label="Challenge endpoint URL"
-          description="Authenticated POST endpoint that mints a one-time challenge, such as the Jamf SCEPChallenge webhook."
+          label="质询端点 URL"
+          description="用于签发一次性挑战码的已认证 POST 端点，例如 Jamf SCEPChallenge Webhook。"
         >
           <Snippet
-            label="Challenge endpoint URL"
+            label="质询端点 URL"
             copyLabel="Copy challenge endpoint URL"
             value={scep.challengeEndpointUrl}
           />
@@ -94,7 +94,7 @@ const ScepEndpoints = ({ scep, profileSlug }: { scep: ScepConfig; profileSlug: s
     </FieldSet>
     {scep.raCertificatePem && (
       <FieldSet
-        legend="RA certificate"
+        legend="RA 证书"
         actions={
           <Button
             variant="outline"
@@ -108,7 +108,7 @@ const ScepEndpoints = ({ scep, profileSlug }: { scep: ScepConfig; profileSlug: s
               )
             }
           >
-            Download PEM
+            下载 PEM
           </Button>
         }
       >
@@ -116,8 +116,8 @@ const ScepEndpoints = ({ scep, profileSlug }: { scep: ScepConfig; profileSlug: s
           <Meta mono>{profileSlug}-ra-cert.pem</Meta>
           <SmallText muted>
             {scep.raCertExpiresAt
-              ? `Expires ${formatDate(scep.raCertExpiresAt)}`
-              : "Expiry unknown"}
+              ? `过期时间：${formatDate(scep.raCertExpiresAt)}`
+              : "过期时间未知"}
           </SmallText>
         </Stack>
       </FieldSet>
@@ -149,11 +149,11 @@ const IntuneConnectionField = ({
   return (
     <>
       <Field
-        label="Microsoft Intune connection"
+        label="Microsoft Intune 连接"
         description={
           noAccess
-            ? "You don't have access to any Microsoft Intune connections. Ask an admin to create one."
-            : "Intune validates the subject and SANs of every device request."
+            ? "您无权访问任何 Microsoft Intune 连接。请联系管理员创建一个连接。"
+            : "Intune 会验证每个设备请求的主题和 SAN。"
         }
         help={
           <DocumentationLink href={ENROLLMENT_DOCS.intune} subject="Microsoft Intune connections" />
@@ -161,8 +161,8 @@ const IntuneConnectionField = ({
         error={error}
       >
         <ConnectionCombobox
-          label="Microsoft Intune connection"
-          placeholder="Select a connection"
+          label="Microsoft Intune 连接"
+          placeholder="选择连接"
           connections={[
             ...listed,
             ...create.created.filter((entry) => !listed.some(({ id }) => id === entry.id))
@@ -197,15 +197,15 @@ const ChallengeFields = ({
   onChallengeTypeChange: (challengeType: string) => void;
   edit: Edit;
 }) => (
-  <FieldSet legend="Challenge">
+  <FieldSet legend="质询">
     <Field
-      label="Challenge type"
+      label="质询类型"
       description={
         CHALLENGE_OPTIONS.find((option) => option.value === value.challengeType)?.description
       }
     >
       <Select
-        label="Challenge type"
+        label="质询类型"
         value={value.challengeType}
         options={CHALLENGE_OPTIONS.map(({ value: option, label }) => ({
           value: option,
@@ -229,11 +229,11 @@ const ChallengeFields = ({
     )}
     {value.challengeType === ScepChallengeType.STATIC && (
       <Field
-        label="Challenge password"
+        label="质询密码"
         description={
           configured
-            ? "Enter the current password or a new one to save changes."
-            : "Every SCEP client presents this shared password during enrollment."
+            ? "输入当前密码或设置新密码以保存更改。"
+            : "每个 SCEP 客户端在注册时都会出示此共享密码。"
         }
         error={errors.challengePassword}
       >
@@ -247,7 +247,7 @@ const ChallengeFields = ({
     )}
     {value.challengeType === ScepChallengeType.DYNAMIC && (
       <Grid columns={2} gap={16}>
-        <Field label="Challenge expiry (minutes)" error={errors.dynamicChallengeExpiryMinutes}>
+        <Field label="质询有效期（分钟）" error={errors.dynamicChallengeExpiryMinutes}>
           <Input
             inputMode="numeric"
             value={value.dynamicChallengeExpiryMinutes}
@@ -255,7 +255,7 @@ const ChallengeFields = ({
             onChange={(event) => edit({ dynamicChallengeExpiryMinutes: event.target.value })}
           />
         </Field>
-        <Field label="Max pending challenges" error={errors.dynamicChallengeMaxPending}>
+        <Field label="最大待处理质询数" error={errors.dynamicChallengeMaxPending}>
           <Input
             inputMode="numeric"
             value={value.dynamicChallengeMaxPending}
@@ -285,27 +285,27 @@ const AdvancedOptions = ({
   state: TPkiApplicationEnrollmentState;
   edit: Edit;
 }) => (
-  <FieldSet legend="Advanced options">
+  <FieldSet legend="高级选项">
     <Switch
       layout="row"
-      label="Sign RA certificate with the CA"
-      description="Issue the RA certificate from this profile's CA so strict clients such as Apple devices and Microsoft Intune can chain it to a CA they trust."
+      label="使用 CA 签发 RA 证书"
+      description="从此配置文件的 CA 颁发 RA 证书，以便 Apple 设备和 Microsoft Intune 等严格客户端能够将其链接到其信任的 CA。"
       checked={isScepRaCaSigningSupported(state.caType) && value.signRaWithCa}
       disabledReason={signRaReasonOf(state)}
       onCheckedChange={(signRaWithCa) => edit({ signRaWithCa })}
     />
     <Switch
       layout="row"
-      label="Include CA certificate in response"
-      description="Return the issuing CA certificate alongside the issued certificate."
+      label="在响应中包含 CA 证书"
+      description="随签发的证书一并返回签发 CA 证书。"
       checked={value.includeCaCertInResponse}
       onCheckedChange={(includeCaCertInResponse) => edit({ includeCaCertInResponse })}
     />
     {value.challengeType !== ScepChallengeType.MICROSOFT_INTUNE && (
       <Switch
         layout="row"
-        label="Allow certificate-based renewal"
-        description="Let clients renew with their existing certificate as authentication."
+        label="允许基于证书的续期"
+        description="允许客户端使用其现有证书作为身份验证进行续期。"
         checked={value.allowCertBasedRenewal}
         onCheckedChange={(allowCertBasedRenewal) => edit({ allowCertBasedRenewal })}
       />

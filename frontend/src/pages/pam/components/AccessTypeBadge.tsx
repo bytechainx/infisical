@@ -8,11 +8,11 @@ export const AccessTypeBadge = ({ accessType }: { accessType?: PamAccessType }) 
   accessType === PamAccessType.Credential ? (
     <Badge variant="warning">
       <KeyRound className="mr-1 size-3" />
-      Credentials
+      凭据
     </Badge>
   ) : (
     <Badge variant="neutral">
       <Rocket className="mr-1 size-3" />
-      Session
+      会话
     </Badge>
   );

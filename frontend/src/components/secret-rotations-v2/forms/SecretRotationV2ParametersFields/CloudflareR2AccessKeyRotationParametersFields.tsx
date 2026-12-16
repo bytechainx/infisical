@@ -84,8 +84,8 @@ export const CloudflareR2AccessKeyRotationParametersFields = () => {
   return (
     <Tabs defaultValue={ParameterTab.General}>
       <TabsList variant="project" className="w-full justify-start">
-        <TabsTrigger value={ParameterTab.General}>General</TabsTrigger>
-        <TabsTrigger value={ParameterTab.Restrictions}>Restrictions</TabsTrigger>
+        <TabsTrigger value={ParameterTab.General}>常规</TabsTrigger>
+        <TabsTrigger value={ParameterTab.Restrictions}>限制</TabsTrigger>
       </TabsList>
       <TabsContent value={ParameterTab.General} className="space-y-4">
         <Controller
@@ -93,8 +93,8 @@ export const CloudflareR2AccessKeyRotationParametersFields = () => {
           name="parameters.name"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabelWithTooltip tooltip="The name for the generated Cloudflare API token that backs the access key. A timestamp is appended so each rotated key is distinct.">
-                Token Name
+              <FieldLabelWithTooltip tooltip="所生成的用于支持访问密钥的 Cloudflare API 令牌名称。系统会附加时间戳，确保每次轮换的密钥各不相同。">
+                令牌名称
               </FieldLabelWithTooltip>
               <Input
                 {...field}
@@ -111,15 +111,15 @@ export const CloudflareR2AccessKeyRotationParametersFields = () => {
           name="parameters.buckets"
           render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabelWithTooltip tooltip="The R2 buckets the generated access key can act on. Buckets are granted by name, so renaming one in Cloudflare requires updating this rotation.">
-                Buckets
+              <FieldLabelWithTooltip tooltip="生成的访问密钥可操作的 R2 存储桶。存储桶按名称授权，因此在 Cloudflare 中重命名存储桶后需要更新此轮换。">
+                存储桶
               </FieldLabelWithTooltip>
               <Combobox
                 multiple
                 isLoading={isBucketsPending && Boolean(connectionId)}
                 isDisabled={!connectionId}
                 options={bucketOptions}
-                placeholder="Select buckets..."
+                placeholder="选择存储桶..."
                 renderOption={formatBucketOptionLabel}
                 renderValue={formatBucketOptionLabel}
                 getOptionLabel={getBucketSearchLabel}
@@ -141,8 +141,8 @@ export const CloudflareR2AccessKeyRotationParametersFields = () => {
           name="parameters.accessLevel"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabelWithTooltip tooltip="What the generated key can do on the selected buckets. Read only allows get and list; Read & Write also allows put and delete.">
-                Access Level
+              <FieldLabelWithTooltip tooltip="生成的密钥在所选存储桶上可执行的操作。只读允许 get 和 list；读写还允许 put 和 delete。">
+                访问级别
               </FieldLabelWithTooltip>
               <Select
                 value={field.value}
@@ -172,14 +172,14 @@ export const CloudflareR2AccessKeyRotationParametersFields = () => {
         <CloudflareIpListField
           control={control}
           name="parameters.allowedIps"
-          label="Allowed IPs"
-          tooltipText="The generated access key can only be used from these IP addresses or CIDR blocks. One entry per line. Leave empty to allow any IP."
+          label="允许的 IP"
+          tooltipText="生成的访问密钥仅限从以下 IP 地址或 CIDR 网段使用。每行一个条目，留空则允许任何 IP。"
         />
         <CloudflareIpListField
           control={control}
           name="parameters.disallowedIps"
-          label="Disallowed IPs"
-          tooltipText="The generated access key cannot be used from these IP addresses or CIDR blocks. One entry per line."
+          label="禁止的 IP"
+          tooltipText="生成的访问密钥禁止从以下 IP 地址或 CIDR 网段使用。每行一个条目。"
         />
       </TabsContent>
     </Tabs>

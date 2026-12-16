@@ -29,7 +29,7 @@ export const CloudflarePagesSyncOptionsFields = () => {
       control={control}
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
-          <FieldLabel htmlFor="cloudflare-pages-variable-type">Variable type</FieldLabel>
+          <FieldLabel htmlFor="cloudflare-pages-variable-type">变量类型</FieldLabel>
           <FieldContent>
             {/* A sync without a type predates the option and skips same-name text variables, so a type is
                 only saved once someone picks one. The backend gives new syncs Secret. */}
@@ -50,7 +50,7 @@ export const CloudflarePagesSyncOptionsFields = () => {
               </SelectContent>
             </Select>
             <FieldDescription>
-              Secrets are encrypted in Cloudflare, while text variables stay readable.
+              密钥在 Cloudflare 中加密，而文本变量保持可读。
             </FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>

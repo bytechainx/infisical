@@ -86,15 +86,15 @@ export const AccessManagementPage = () => {
   const columns: DataTableColumn<User>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (user) => displayName(user) ?? "",
-      render: (user) => displayName(user) ?? <Muted>Not set</Muted>
+      render: (user) => displayName(user) ?? <Muted>未设置</Muted>
     },
     {
       id: "username",
-      header: "Username",
+      header: "用户名",
       grow: true,
       text: usernameOf,
       render: usernameOf
@@ -103,11 +103,11 @@ export const AccessManagementPage = () => {
 
   return (
     <Stack gap={24}>
-      <PageTitle title="Access control" />
-      <PageHeader title="Access control" description="Manage server admins on this instance." />
+      <PageTitle title="访问控制" />
+      <PageHeader title="访问控制" description="管理此实例上的服务器管理员。" />
       <Stack gap="toolbar">
         <FilterBar
-          label="Server admin filters"
+          label="服务器管理员筛选器"
           editor="batched"
           fields={[]}
           value={[]}
@@ -115,8 +115,8 @@ export const AccessManagementPage = () => {
           search={
             <Input
               icon="search"
-              aria-label="Search server admins"
-              placeholder="Search admins..."
+              aria-label="搜索服务器管理员"
+              placeholder="搜索管理员..."
               slashShortcut
               value={search}
               onChange={(event) => {
@@ -127,12 +127,12 @@ export const AccessManagementPage = () => {
           }
           actions={
             <Button variant="accent" icon="user-plus" onClick={() => setGranting(true)}>
-              Add admin
+              添加管理员
             </Button>
           }
         />
         <DataTable
-          label="Server admins"
+          label="服务器管理员"
           rows={users}
           columns={columns}
           getRowId={(user) => user.id}
@@ -163,25 +163,25 @@ export const AccessManagementPage = () => {
                   }
                 >
                   <Icon name="lock" />
-                  Remove server admin
+                  移除服务器管理员
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onSelect={() => setRemovingUser(user)}>
                   <Icon name="trash" />
-                  Remove user
+                  移除用户
                 </DropdownMenuItem>
               </>
             )
           }}
           actionBar={
             <FloatingActionBar
-              label="Selected server admin actions"
+              label="所选服务器管理员操作"
               count={selected.length}
               onClear={() => setSelected([])}
               noun={selected.length === 1 ? "user" : "users"}
               actions={[
                 {
-                  label: "Delete",
+                  label: "删除",
                   icon: "trash",
                   danger: true,
                   onClick: () => selected.length && setBulkRemoving(true)
@@ -198,13 +198,13 @@ export const AccessManagementPage = () => {
                 }}
               />
             ) : (
-              <EmptyState size="sm" icon="user" title="No users found" />
+              <EmptyState size="sm" icon="user" title="未找到用户" />
             )
           }
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Server admin pages"
+                label="服务器管理员页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -227,15 +227,15 @@ export const AccessManagementPage = () => {
         open={Boolean(removingUser)}
         onOpenChange={(open) => !open && setRemovingUser(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to delete user with username ${removingUser ? usernameOf(removingUser) : ""}?`}
+              {`确定要删除用户名为 ${removingUser ? usernameOf(removingUser) : ""} 的用户吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+            <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -252,7 +252,7 @@ export const AccessManagementPage = () => {
                 );
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -262,17 +262,17 @@ export const AccessManagementPage = () => {
         open={Boolean(removingAdmin)}
         onOpenChange={(open) => !open && setRemovingAdmin(undefined)}
       >
-        <AlertDialogContent tone="danger" icon="lock" confirmText="remove" pending={pending}>
+        <AlertDialogContent tone="danger" icon="lock" confirmText="移除" pending={pending}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to remove server admin permissions from ${removingAdmin ? usernameOf(removingAdmin) : ""}?`}
+              {`确定要移除 ${removingAdmin ? usernameOf(removingAdmin) : ""} 的服务器管理员权限吗？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              You can grant server admin access again later.
+              您稍后可以重新授予服务器管理员访问权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -289,19 +289,19 @@ export const AccessManagementPage = () => {
                 );
               }}
             >
-              Remove access
+              移除访问权限
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
       <AlertDialog open={bulkRemoving} onOpenChange={setBulkRemoving}>
-        <AlertDialogContent tone="danger" confirmText="remove" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="移除" pending={pending}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Are you sure you want to delete the following users?
+              确定要删除以下用户吗？
             </AlertDialogTitle>
-            <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+            <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
           </AlertDialogHeader>
           <ul className={styles.removeList}>
             {selected.map((user) => {
@@ -315,7 +315,7 @@ export const AccessManagementPage = () => {
                       reason="Are you sure you want to remove yourself from this instance?"
                       tone="bad"
                     >
-                      Deleting yourself
+                      正在删除您自己
                     </Badge>
                   )}
                 </li>
@@ -323,7 +323,7 @@ export const AccessManagementPage = () => {
             })}
           </ul>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -338,7 +338,7 @@ export const AccessManagementPage = () => {
                 );
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

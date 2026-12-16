@@ -10,7 +10,7 @@ export const DevinSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Organization ID</DetailLabel>
+      <DetailLabel>组织 ID</DetailLabel>
       <DetailValue>{destinationConfig.orgId}</DetailValue>
     </Detail>
   );

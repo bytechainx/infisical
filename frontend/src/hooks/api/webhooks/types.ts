@@ -25,25 +25,25 @@ export const DEFAULT_ENABLED_EVENTS = Object.fromEntries(
 
 export const WEBHOOK_EVENT_METADATA: Record<WebhookEvent, TWebhookEventMetadata> = {
   [WebhookEvent.SecretRotationFailed]: {
-    label: "Secret Rotation Failed",
-    description: "Triggered when a secret rotation fails"
+    label: "密钥轮换失败",
+    description: "在密钥轮换失败时触发"
   },
   [WebhookEvent.SecretModified]: {
-    label: "Secret Modified",
-    description: "Triggered when secrets are modified"
+    label: "密钥已修改",
+    description: "在密钥被修改时触发"
   },
   [WebhookEvent.HoneyTokenTriggered]: {
-    label: "Honey Token Triggered",
-    description: "Triggered when a honey token is activated"
+    label: "蜜罐令牌已触发",
+    description: "在诱饵令牌被激活时触发"
   },
   [WebhookEvent.ChangeRequestModified]: {
-    label: "Change Request Modified",
+    label: "变更请求已修改",
     description:
-      "Triggered when a secret change request is created, reviewed, closed, reopened, or merged"
+      "在密钥变更请求创建、审批、关闭、重新打开或合并时触发"
   },
   [WebhookEvent.AccessRequestModified]: {
-    label: "Access Request Modified",
-    description: "Triggered when an access request is created, edited, reviewed, or revoked"
+    label: "访问请求已修改",
+    description: "在访问请求创建、编辑、审批或撤销时触发"
   }
 };
 

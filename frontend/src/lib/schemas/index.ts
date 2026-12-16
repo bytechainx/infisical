@@ -5,11 +5,11 @@ export * from "./slugSchema";
 export const GenericResourceNameSchema = z
   .string()
   .trim()
-  .min(1, { message: "Name must be at least 1 character" })
-  .max(64, { message: "Name must be 64 or fewer characters" })
+  .min(1, { message: "名称至少需要 1 个字符" })
+  .max(64, { message: "名称不能超过 64 个字符" })
   .regex(
     /^[a-zA-Z0-9\-_\s]+$/,
-    "Name can only contain alphanumeric characters, dashes, underscores, and spaces"
+    "名称只能包含字母、数字、连字符、下划线和空格"
   );
 
 export const BaseSecretNameSchema = z.string().trim().min(1);
@@ -22,8 +22,8 @@ export const SecretNameSchema = BaseSecretNameSchema.refine(
 export const safeJWTSchema = z
   .string()
   .trim()
-  .min(1, { message: "Token is required" })
+  .min(1, { message: "必须填写令牌" })
   .regex(
     /^[a-zA-Z0-9._-]+$/,
-    "Token contains invalid characters. Only letters, numbers, dots, hyphens, and underscores are allowed."
+    "令牌包含无效字符，仅允许字母、数字、点号、连字符和下划线。"
   );

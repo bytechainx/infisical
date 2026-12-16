@@ -42,7 +42,7 @@ export const GitLabGroupAccessTokenRotationParametersFields = () => {
               id="gitlab-token-access-level-label"
               htmlFor="gitlab-token-access-level"
             >
-              Role
+              角色
             </FieldLabelWithTooltip>
             <Select
               value={String(value)}

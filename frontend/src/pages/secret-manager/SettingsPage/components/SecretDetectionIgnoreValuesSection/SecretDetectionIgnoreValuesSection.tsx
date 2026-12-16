@@ -24,7 +24,7 @@ import { ProjectMembershipRole } from "@app/hooks/api/roles/types";
 const formSchema = z.object({
   ignoreValues: z
     .object({
-      value: z.string().trim().min(1, "Secret value is required")
+      value: z.string().trim().min(1, "密钥值为必填项")
     })
     .array()
     .default([])
@@ -71,7 +71,7 @@ export const SecretDetectionIgnoreValuesSection = () => {
     });
 
     createNotification({
-      text: "Successfully updated secret detection ignore values",
+      text: "密钥检测忽略值更新成功",
       type: "success"
     });
   };
@@ -83,11 +83,9 @@ export const SecretDetectionIgnoreValuesSection = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Secret Detection</CardTitle>
+        <CardTitle>密钥检测</CardTitle>
         <CardDescription>
-          Define secret values to ignore when scanning designated parameter folders. Add values here
-          to prevent false positives or allow approved sensitive data. These ignored values will not
-          trigger policy violation alerts.
+          定义在扫描指定参数文件夹时要忽略的密钥值。在此添加值可避免误报或允许已批准的敏感数据，这些被忽略的值不会触发策略违规告警。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -100,7 +98,7 @@ export const SecretDetectionIgnoreValuesSection = () => {
                   name={`ignoreValues.${i}.value`}
                   render={({ field, fieldState: { error } }) => (
                     <Field className="grow">
-                      {i === 0 && <span className="text-xs text-accent">Secret Value</span>}
+                      {i === 0 && <span className="text-xs text-accent">密钥值</span>}
                       <Input
                         {...field}
                         placeholder="sk-1234567890abcdef"
@@ -112,7 +110,7 @@ export const SecretDetectionIgnoreValuesSection = () => {
                   )}
                 />
                 <IconButton
-                  aria-label="Delete ignore value"
+                  aria-label="删除忽略值"
                   variant="ghost"
                   size="sm"
                   className={i === 0 ? "mt-[1.4rem]" : ""}
@@ -132,7 +130,7 @@ export const SecretDetectionIgnoreValuesSection = () => {
                 isDisabled={!isAdmin}
               >
                 <PlusIcon className="size-4" />
-                Add value to ignore
+                添加要忽略的值
               </Button>
             </div>
           </div>
@@ -143,7 +141,7 @@ export const SecretDetectionIgnoreValuesSection = () => {
             isPending={isSubmitting}
             isDisabled={!isAdmin || !isDirty}
           >
-            Save
+            保存
           </Button>
         </form>
       </CardContent>

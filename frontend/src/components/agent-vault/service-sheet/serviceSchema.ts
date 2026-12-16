@@ -875,7 +875,7 @@ export const buildServiceSchema = (
       methods: z.array(z.nativeEnum(AgentVaultHttpMethod)),
       pathPrefixes: z
         .array(z.string())
-        .max(MAX_PATH_PREFIXES, `You can add at most ${MAX_PATH_PREFIXES} path prefixes.`),
+        .max(MAX_PATH_PREFIXES, `最多可添加 ${MAX_PATH_PREFIXES} 个路径前缀。`),
       customHeaders: z
         .array(
           z.object({
@@ -885,7 +885,7 @@ export const buildServiceSchema = (
             value: z.string().max(8192)
           })
         )
-        .max(MAX_CUSTOM_HEADERS, `You can add at most ${MAX_CUSTOM_HEADERS} custom headers.`),
+        .max(MAX_CUSTOM_HEADERS, `最多可添加 ${MAX_CUSTOM_HEADERS} 个自定义请求头。`),
       substitutions: z
         .array(
           z.object({
@@ -895,7 +895,7 @@ export const buildServiceSchema = (
             surfaces: z.array(z.nativeEnum(AgentVaultSubstitutionSurface))
           })
         )
-        .max(MAX_SUBSTITUTIONS, `You can add at most ${MAX_SUBSTITUTIONS} substitutions.`),
+        .max(MAX_SUBSTITUTIONS, `最多可添加 ${MAX_SUBSTITUTIONS} 个替换项。`),
       hook: z.custom<TServiceHookDraft>()
     })
     .superRefine((data, ctx) => {

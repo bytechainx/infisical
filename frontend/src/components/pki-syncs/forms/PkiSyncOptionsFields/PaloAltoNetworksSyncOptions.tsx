@@ -2,7 +2,7 @@ import { PreserveItemOnRenewalField } from "./PreserveItemOnRenewalField";
 
 export const PaloAltoNetworksSyncOptions = () => (
   <PreserveItemOnRenewalField
-    label="Preserve certificate on renewal"
-    description="Applies to renewals only. When on, the renewed certificate replaces the existing certificate object under the same name, so anything that references it uses the renewed certificate. When off, the sync creates a new certificate object and moves the SSL/TLS service profile to it if the sync has one. The old object is deleted when removing certificates is allowed."
+    label="续订时保留证书"
+    description="仅适用于续订。开启后，续订的证书将以相同名称替换现有证书对象，所有引用它的配置都将使用新证书。关闭后，同步将创建一个新的证书对象，并在同步配置了 SSL/TLS 服务配置文件时将其切换至新对象。如果允许删除证书，旧对象将被删除。"
   />
 );

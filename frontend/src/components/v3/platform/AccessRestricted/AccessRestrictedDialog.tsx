@@ -136,7 +136,7 @@ export const AccessRestrictedDialog = ({
               className="flex w-fit items-center gap-1.5 text-xs text-info transition-colors hover:text-info/75"
             >
               <InfoIcon className="size-3.5" />
-              Access control documentation
+              访问控制文档
               <ExternalLinkIcon className="size-3" />
             </a>
           )}
@@ -145,13 +145,13 @@ export const AccessRestrictedDialog = ({
               {showGoBack && (
                 <Button variant="outline" onClick={() => window.history.back()}>
                   <ArrowLeftIcon />
-                  Go Back
+                  返回
                 </Button>
               )}
               <Button variant="neutral" asChild>
                 <Link to="/">
                   <HouseIcon />
-                  Back to Home
+                  返回首页
                 </Link>
               </Button>
             </div>

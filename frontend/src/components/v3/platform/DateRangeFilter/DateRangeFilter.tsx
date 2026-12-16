@@ -22,20 +22,20 @@ import { Toggle } from "../../generic/Toggle";
 const MAX_RANGE_MONTHS = 3;
 
 const SECONDARY_PRESETS = [
-  { value: "1d", label: "1 day" },
-  { value: "2d", label: "2 days" },
-  { value: "1w", label: "1 week" },
-  { value: "2w", label: "2 weeks" },
-  { value: "1M", label: "1 month" },
-  { value: "3M", label: "3 months" }
+  { value: "1d", label: "1 天" },
+  { value: "2d", label: "2 天" },
+  { value: "1w", label: "1 周" },
+  { value: "2w", label: "2 周" },
+  { value: "1M", label: "1 个月" },
+  { value: "3M", label: "3 个月" }
 ] as const;
 
 const RELATIVE_OPTIONS = [
-  { label: "Minutes", unit: "m", values: [5, 10, 15, 30, 45] },
-  { label: "Hours", unit: "h", values: [1, 2, 3, 6, 8, 12] },
-  { label: "Days", unit: "d", values: [1, 2, 3, 4, 5, 6] },
-  { label: "Weeks", unit: "w", values: [1, 2, 3, 4] },
-  { label: "Months", unit: "M", values: [1, 2, 3] }
+  { label: "分钟", unit: "m", values: [5, 10, 15, 30, 45] },
+  { label: "小时", unit: "h", values: [1, 2, 3, 6, 8, 12] },
+  { label: "天", unit: "d", values: [1, 2, 3, 4, 5, 6] },
+  { label: "周", unit: "w", values: [1, 2, 3, 4] },
+  { label: "月", unit: "M", values: [1, 2, 3] }
 ] as const;
 
 export enum DateRangeFilterType {
@@ -395,7 +395,7 @@ export function DateRangeFilter({
                       : "text-muted-foreground border-transparent hover:bg-foreground/5 hover:text-foreground"
                   )}
                 >
-                  {m === DateRangeFilterType.Last ? "Last" : "Fixed"}
+                  {m === DateRangeFilterType.Last ? "最近" : "已修复"}
                 </button>
               ))}
             </div>
@@ -405,7 +405,7 @@ export function DateRangeFilter({
               {mode === DateRangeFilterType.Last && (
                 <div className="flex flex-col gap-3">
                   <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                    Quick ranges
+                    快捷范围
                   </span>
                   <div className="grid grid-cols-2 gap-2">
                     {SECONDARY_PRESETS.map(({ value: val, label }) => {
@@ -433,13 +433,13 @@ export function DateRangeFilter({
                   </div>
 
                   <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                    Custom
+                    自定义
                   </span>
                   <div className="flex items-center gap-2">
                     <Input
                       type="text"
                       inputMode="numeric"
-                      placeholder="Amount"
+                      placeholder="金额"
                       className="h-8 flex-1 text-xs"
                       value={customDuration}
                       onChange={(e) => {
@@ -523,7 +523,7 @@ export function DateRangeFilter({
                   <div className="flex flex-col gap-2 border-t border-border pt-2">
                     <div className="flex items-end gap-2">
                       <div className="flex flex-1 flex-col gap-1">
-                        <span className="text-muted-foreground text-xs">Start Time</span>
+                        <span className="text-muted-foreground text-xs">开始时间</span>
                         <Input
                           type="time"
                           value={startTime}
@@ -533,7 +533,7 @@ export function DateRangeFilter({
                       </div>
                       <span className="text-muted-foreground mb-2">→</span>
                       <div className="flex flex-1 flex-col gap-1">
-                        <span className="text-muted-foreground text-xs">End Time</span>
+                        <span className="text-muted-foreground text-xs">结束时间</span>
                         <Input
                           type="time"
                           value={endTime}
@@ -543,7 +543,7 @@ export function DateRangeFilter({
                       </div>
                     </div>
                     {isInvalidFixedRange && (
-                      <p className="text-xs text-danger">Start date must be before end date.</p>
+                      <p className="text-xs text-danger">开始日期必须早于结束日期。</p>
                     )}
                   </div>
                 </div>
@@ -556,7 +556,7 @@ export function DateRangeFilter({
             <div className="flex items-center gap-4">
               {onClear && isActive && (
                 <Button variant="ghost" size="sm" onClick={handleClear}>
-                  Clear
+                  清除
                 </Button>
               )}
               {mode === DateRangeFilterType.Fixed && showTimezoneToggle && (
@@ -567,7 +567,7 @@ export function DateRangeFilter({
                       !pendingIsUtc ? "text-foreground" : "text-muted-foreground"
                     )}
                   >
-                    Local
+                    本地
                   </span>
                   <Toggle
                     id="date-range-utc-toggle"
@@ -591,7 +591,7 @@ export function DateRangeFilter({
             </div>
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
-                Cancel
+                取消
               </Button>
               <Button
                 variant="outline"
@@ -600,7 +600,7 @@ export function DateRangeFilter({
                 onClick={handleApply}
                 className={!isApplyDisabled ? accentStyles.applyButton : undefined}
               >
-                Apply
+                应用
               </Button>
             </div>
           </div>

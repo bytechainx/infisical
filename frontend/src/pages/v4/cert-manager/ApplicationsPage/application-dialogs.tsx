@@ -29,10 +29,10 @@ import { useUpdateApplication } from "./use-update-application";
 const nameSchema = z
   .string()
   .trim()
-  .min(1, "Name is required")
-  .max(64, "Use 64 characters or fewer")
-  .regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and hyphens only");
-const descriptionSchema = z.string().trim().max(256, "Use 256 characters or fewer");
+  .min(1, "名称为必填项")
+  .max(64, "请使用不超过 64 个字符")
+  .regex(/^[a-z0-9-]+$/, "仅使用小写字母、数字和连字符");
+const descriptionSchema = z.string().trim().max(256, "请使用不超过 256 个字符");
 
 const issue = (schema: z.ZodType, value: string) => {
   const result = schema.safeParse(value);
@@ -62,7 +62,7 @@ export const useProfileCreation = (onCreated: (profileId: string) => void) => {
       ? {
           creation: {
             mode: "action" as const,
-            label: "Create profile",
+            label: "创建配置文件",
             onSelect: ({ query: next }: { query: string }) => setQuery(next)
           }
         }
@@ -149,7 +149,7 @@ const ApplicationForm = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>{application ? "Edit application" : "Create application"}</DialogTitle>
+            <DialogTitle>{application ? "编辑应用" : "创建应用"}</DialogTitle>
           </DialogHeader>
           <form
             id={formId}
@@ -162,8 +162,8 @@ const ApplicationForm = ({
           >
             <Stack gap={16}>
               <Field
-                label="Name"
-                description="Lowercase letters, numbers and hyphens."
+                label="名称"
+                description="小写字母、数字和连字符。"
                 error={errors.name}
               >
                 <Input
@@ -177,10 +177,10 @@ const ApplicationForm = ({
                   }}
                 />
               </Field>
-              <Field label="Description" optional error={errors.description}>
+              <Field label="描述" optional error={errors.description}>
                 <Textarea
                   rows={3}
-                  placeholder="Issues and rotates certificates for my application stack."
+                  placeholder="为我的应用技术栈签发并轮换证书。"
                   value={description}
                   aria-invalid={Boolean(errors.description) || undefined}
                   onChange={(event) => {
@@ -191,16 +191,16 @@ const ApplicationForm = ({
               </Field>
               {!application && (
                 <Field
-                  label="Certificate profiles"
+                  label="证书配置文件"
                   optional
-                  description="You can also attach profiles later from the application's settings."
+                  description="您也可以稍后从应用设置中关联配置文件。"
                 >
                   <Combobox
                     multiple
                     mono
-                    label="Certificate profiles"
-                    placeholder="Select profiles to attach"
-                    emptyText="No certificate profiles yet"
+                    label="证书配置文件"
+                    placeholder="选择要关联的配置文件"
+                    emptyText="暂无证书配置文件"
                     options={profileOptions}
                     value={profileIds}
                     onValueChange={setProfileIds}
@@ -220,17 +220,17 @@ const ApplicationForm = ({
                   : undefined
               }
             >
-              Cancel
+              取消
             </Button>
             <Button variant="accent" type="submit" form={formId} loading={pending}>
-              {application ? "Save changes" : "Create application"}
+              {application ? "保存更改" : "创建应用"}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your unsaved application settings will be lost."
+        description="您未保存的应用设置将丢失。"
       />
       {profileCreation.sheet}
     </>
@@ -312,7 +312,7 @@ const ProfilesForm = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>{`Configure profiles for ${application.name}`}</DialogTitle>
+            <DialogTitle>{`为 ${application.name} 配置配置文件`}</DialogTitle>
           </DialogHeader>
           <form
             id="configure-application-profiles"
@@ -322,19 +322,19 @@ const ProfilesForm = ({
             }}
           >
             <Field
-              label="Certificate profiles"
+              label="证书配置文件"
               description={
                 !optionsPending && !options.length && !profileCreation.canCreate
-                  ? "No certificate profiles exist yet. Create one in Certificate profiles first."
+                  ? "尚不存在证书配置文件。请先在“证书配置文件”中创建一个。"
                   : undefined
               }
             >
               <Combobox
                 multiple
                 mono
-                label="Certificate profiles"
-                placeholder="Select profiles"
-                emptyText="No certificate profiles yet"
+                label="证书配置文件"
+                placeholder="选择配置文件"
+                emptyText="暂无证书配置文件"
                 options={options}
                 value={selected}
                 onValueChange={setSelected}
@@ -348,7 +348,7 @@ const ProfilesForm = ({
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the save to finish" : undefined}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -356,14 +356,14 @@ const ProfilesForm = ({
               form="configure-application-profiles"
               loading={pending}
             >
-              Save changes
+              保存更改
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your pending profile changes will be lost."
+        description="您待处理的配置文件更改将丢失。"
       />
       {profileCreation.sheet}
     </>

@@ -60,7 +60,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
   const onSubmit = async ({ name: gatewayName }: FormData) => {
     const existingNames = gateways?.map((g) => g.name) ?? [];
     if (existingNames.includes(gatewayName.trim())) {
-      createNotification({ type: "error", text: "A gateway with this name already exists." });
+      createNotification({ type: "error", text: "已存在同名的网关。" });
       return;
     }
 
@@ -86,11 +86,11 @@ const Content = ({ onClose }: { onClose: () => void }) => {
         name="name"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="gateway-name">Name</FieldLabel>
+            <FieldLabel htmlFor="gateway-name">名称</FieldLabel>
             <Input
               id="gateway-name"
               {...field}
-              placeholder="Enter gateway name"
+              placeholder="输入网关名称"
               isError={Boolean(error)}
               autoFocus
               autoComplete="off"
@@ -103,7 +103,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -112,7 +112,7 @@ const Content = ({ onClose }: { onClose: () => void }) => {
           isPending={isPending || isSubmitting}
           isDisabled={!isNameProvided}
         >
-          Create Gateway
+          创建网关
         </Button>
       </DialogFooter>
     </form>
@@ -124,9 +124,9 @@ export const GatewayDeployModal = ({ isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Gateway</DialogTitle>
+          <DialogTitle>创建网关</DialogTitle>
           <DialogDescription>
-            Create a gateway to securely proxy Infisical traffic into your infrastructure.
+            创建网关，将 Infisical 流量安全代理至您的基础设施。
           </DialogDescription>
         </DialogHeader>
         <Content onClose={() => onOpenChange(false)} />

@@ -24,16 +24,15 @@ export const UpgradeDialog = ({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Unlock gateway pools</AlertDialogTitle>
+          <AlertDialogTitle>解锁网关池</AlertDialogTitle>
           <AlertDialogDescription>
-            Gateway pools give resources high availability and automatic failover. They are part of
-            the Enterprise plan.
+            网关池为资源提供高可用性与自动故障转移，属于企业版套餐功能。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Button variant="primary" asChild>
-            <a href={orgHref(orgId, "/billing")}>View plans</a>
+            <a href={orgHref(orgId, "/billing")}>查看方案</a>
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

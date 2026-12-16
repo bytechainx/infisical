@@ -18,14 +18,14 @@ export const SecretScanningAppConnectionsPage = () => {
   const { data: projectId, isPending } = useV4Adapter("secretScanning").useProjectId(orgId);
   return (
     <>
-      <PageTitle title="App connections" />
-      {isPending && <Loader size="page" label="Loading app connections" />}
+      <PageTitle title="应用连接" />
+      {isPending && <Loader size="page" label="正在加载应用连接" />}
       {!isPending && !projectId && (
-        <EmptyState icon="scan-key" title="Secret Scanning is not set up" />
+        <EmptyState icon="scan-key" title="尚未设置密钥扫描" />
       )}
       {projectId && (
         <Stack gap={24}>
-          <PageHeader title="App connections" />
+          <PageHeader title="应用连接" />
           <AppConnectionsTable
             scope={{ kind: "project", projectId, projectType: ProjectType.SecretScanning }}
             returnTo={orgHref(orgId, "/secret-scanning/app-connections")}

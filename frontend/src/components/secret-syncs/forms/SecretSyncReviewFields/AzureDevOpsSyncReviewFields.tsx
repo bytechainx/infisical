@@ -13,12 +13,12 @@ export const AzureDevOpsSyncReviewFields = () => {
     <>
       {devopsProjectName && (
         <Detail>
-          <DetailLabel>Project</DetailLabel>
+          <DetailLabel>项目</DetailLabel>
           <DetailValue>{devopsProjectName}</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Project ID</DetailLabel>
+        <DetailLabel>项目 ID</DetailLabel>
         <DetailValue>{devopsProjectId}</DetailValue>
       </Detail>
     </>

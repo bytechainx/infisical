@@ -24,7 +24,7 @@ const DefaultSecretSyncSourceSection = ({ secretSync }: Props) => {
   return (
     <>
       <DetailGroupHeader>
-        Source
+        来源
         {(!folder || !environment) && (
           <div className="ml-auto">
             <Tooltip>
@@ -32,31 +32,30 @@ const DefaultSecretSyncSourceSection = ({ secretSync }: Props) => {
                 <span className="inline-block">
                   <Badge variant="danger">
                     <AlertTriangleIcon />
-                    Folder Deleted
+                    文件夹已删除
                   </Badge>
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                The source location for this sync has been deleted. Configure a new source or remove
-                this sync.
+                此同步的源位置已被删除。请配置新的源或移除此同步。
               </TooltipContent>
             </Tooltip>
           </div>
         )}
       </DetailGroupHeader>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environment?.name}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{folder?.path}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Include All Subfolders</DetailLabel>
+        <DetailLabel>包含所有子文件夹</DetailLabel>
         <DetailValue>
           <Badge variant={includeAllSubFolders ? "success" : "neutral"}>
-            {includeAllSubFolders ? "Enabled" : "Disabled"}
+            {includeAllSubFolders ? "已启用" : "已禁用"}
           </Badge>
         </DetailValue>
       </Detail>

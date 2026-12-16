@@ -43,43 +43,43 @@ export const CONSTRAINT_OPTIONS: {
 }[] = [
   {
     type: ConstraintType.MinLength,
-    label: "Min length",
-    description: "Minimum character count",
+    label: "最小长度",
+    description: "最少字符数",
     placeholder: "8",
     valueLabel: "Characters"
   },
   {
     type: ConstraintType.MaxLength,
-    label: "Max length",
-    description: "Maximum character count",
+    label: "最大长度",
+    description: "最大字符数",
     placeholder: "256",
     valueLabel: "Characters"
   },
   {
     type: ConstraintType.RegexPattern,
-    label: "Regex pattern",
-    description: "Must match a regular expression",
+    label: "正则表达式模式",
+    description: "必须匹配正则表达式",
     placeholder: "^[A-Z_]+$",
     valueLabel: "Pattern"
   },
   {
     type: ConstraintType.RequiredPrefix,
-    label: "Required prefix",
-    description: "Must start with specific text",
+    label: "必需前缀",
+    description: "必须以指定文本开头",
     placeholder: "PREFIX-",
     valueLabel: "Text"
   },
   {
     type: ConstraintType.RequiredSuffix,
-    label: "Required suffix",
-    description: "Must end with specific text",
+    label: "必需后缀",
+    description: "必须以指定文本结尾",
     placeholder: "-SUFFIX",
     valueLabel: "Text"
   },
   {
     type: ConstraintType.PreventValueReuse,
-    label: "Prevent value reuse",
-    description: "Reject values already in use",
+    label: "禁止复用值",
+    description: "拒绝已使用的值",
     cardDescription: "Rejects an update when the new value matches a value already in use.",
     placeholder: "10",
     valueLabel: "Versions to check",
@@ -94,17 +94,17 @@ export const RULE_TYPE_LABELS: Record<RuleType, string> = {
 };
 
 export const DYNAMIC_SECRET_PROVIDER_OPTIONS = [
-  { value: DynamicSecretRuleProvider.SqlDatabase, label: "SQL database" },
+  { value: DynamicSecretRuleProvider.SqlDatabase, label: "SQL 数据库" },
   { value: DynamicSecretRuleProvider.Milvus, label: "Milvus" }
 ];
 
 export const SECRET_ROTATION_PROVIDER_OPTIONS = [
-  { value: SecretRotationRuleProvider.PostgresCredentials, label: "PostgreSQL credentials" },
-  { value: SecretRotationRuleProvider.MySqlCredentials, label: "MySQL credentials" },
-  { value: SecretRotationRuleProvider.MsSqlCredentials, label: "MsSQL credentials" },
-  { value: SecretRotationRuleProvider.OracleDBCredentials, label: "OracleDB credentials" },
-  { value: SecretRotationRuleProvider.UnixLinuxLocalAccount, label: "Unix/Linux local account" },
-  { value: SecretRotationRuleProvider.LdapPassword, label: "LDAP password" }
+  { value: SecretRotationRuleProvider.PostgresCredentials, label: "PostgreSQL 凭据" },
+  { value: SecretRotationRuleProvider.MySqlCredentials, label: "MySQL 凭据" },
+  { value: SecretRotationRuleProvider.MsSqlCredentials, label: "MsSQL 凭据" },
+  { value: SecretRotationRuleProvider.OracleDBCredentials, label: "OracleDB 凭据" },
+  { value: SecretRotationRuleProvider.UnixLinuxLocalAccount, label: "Unix/Linux 本地账户" },
+  { value: SecretRotationRuleProvider.LdapPassword, label: "LDAP 密码" }
 ];
 
 // Reuse prevention is static-secret-only: each dynamic lease is independent, and rotations get
@@ -126,7 +126,7 @@ export const constraintSchema = z
     checkOtherSecretsInScope: z.boolean().optional()
   })
   .refine((c) => c.type === ConstraintType.PreventValueReuse || c.value.length > 0, {
-    message: "Value is required",
+    message: "值为必填项",
     path: ["value"]
   })
   .superRefine((c, ctx) => {
@@ -171,34 +171,34 @@ export const constraintSchema = z
 
 const constraintsSchema = z
   .array(constraintSchema)
-  .min(1, "At least one constraint is required")
+  .min(1, "至少需要一个约束条件")
   .refine(
     (constraints) => {
       const pairs = constraints.map((c) => `${c.type}:${c.appliesTo}`);
       return new Set(pairs).size === pairs.length;
     },
-    { message: "Duplicate constraint for the same target" }
+    { message: "同一目标存在重复约束" }
   );
 
 export const ruleFormSchema = z.object({
-  name: z.string().min(1, "Name is required").max(100),
+  name: z.string().min(1, "名称为必填项").max(100),
   description: z.string().max(500).optional(),
   environment: z.string().nullable().default(null),
-  folderPath: z.string().min(1, "Folder path is required").default("/**"),
+  folderPath: z.string().min(1, "文件夹路径为必填项").default("/**"),
   enforcement: z.discriminatedUnion("type", [
     z.object({ type: z.literal(RuleType.StaticSecrets), constraints: constraintsSchema }),
     z.object({
       type: z.literal(RuleType.DynamicSecrets),
       providers: z
         .array(z.nativeEnum(DynamicSecretRuleProvider))
-        .min(1, "Select at least one provider"),
+        .min(1, "请至少选择一个提供商"),
       constraints: constraintsSchema
     }),
     z.object({
       type: z.literal(RuleType.SecretRotations),
       providers: z
         .array(z.nativeEnum(SecretRotationRuleProvider))
-        .min(1, "Select at least one provider"),
+        .min(1, "请至少选择一个提供商"),
       constraints: constraintsSchema
     })
   ])

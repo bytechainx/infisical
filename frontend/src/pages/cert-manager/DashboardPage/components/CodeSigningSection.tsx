@@ -115,7 +115,7 @@ export const CodeSigningSection = ({ projectId }: Props) => {
   if (foldedRows.length) {
     signerSeries.push({
       key: OTHER_SERIES_KEY,
-      label: "Other",
+      label: "其他",
       color: CHART_OTHER_COLOR,
       failed: sumBy(foldedRows, (row) => row.failed),
       total: sumBy(foldedRows, (row) => row.total),
@@ -170,13 +170,13 @@ export const CodeSigningSection = ({ projectId }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Code Signing Activity</CardTitle>
+        <CardTitle>代码签名活动</CardTitle>
         <CardDescription>
-          {selectedSigners.length === 1 && `Signing operations for ${selectedSigners[0].name}`}
+          {selectedSigners.length === 1 && `${selectedSigners[0].name} 的签名操作`}
           {selectedSigners.length > 1 &&
-            `Signing operations for ${selectedSigners.length} selected signers`}
+            `所选 ${selectedSigners.length} 个签名者的签名操作`}
           {!selectedSigners.length &&
-            `Signing operations across ${signerCount} ${signerCount === 1 ? "signer" : "signers"}`}
+            `跨 ${signerCount} ${signerCount === 1 ? "signer" : "signers"} 的签名操作`}
         </CardDescription>
         <CardAction>
           <div className="flex flex-wrap items-center justify-end gap-2">
@@ -186,14 +186,14 @@ export const CodeSigningSection = ({ projectId }: Props) => {
                 variant={isSignerView ? "outline" : "neutral"}
                 onClick={() => changeView(SigningActivityView.Status)}
               >
-                By Status
+                按状态
               </Button>
               <Button
                 size="xs"
                 variant={isSignerView ? "neutral" : "outline"}
                 onClick={() => changeView(SigningActivityView.Signer)}
               >
-                By Signer
+                按签名者
               </Button>
             </ButtonGroup>
             <div className="flex gap-0.5">
@@ -226,7 +226,7 @@ export const CodeSigningSection = ({ projectId }: Props) => {
       <CardContent>
         {(isSignerView ? isBySignerError : isTrendError) ? (
           <Empty className="h-[260px]">
-            <EmptyTitle>Could not load signing activity</EmptyTitle>
+            <EmptyTitle>无法加载签名活动</EmptyTitle>
           </Empty>
         ) : (
           <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch">

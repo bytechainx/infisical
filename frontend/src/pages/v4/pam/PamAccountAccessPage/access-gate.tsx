@@ -37,10 +37,10 @@ export const AccessCard = ({
 
 export const AccessFailed = ({ message, onRetry }: { message: string; onRetry: () => void }) => (
   <AccessCard
-    title="Access failed"
+    title="访问失败"
     footer={
       <Button variant="outline" icon="sync" onClick={onRetry}>
-        Try again
+        重试
       </Button>
     }
   >
@@ -68,26 +68,26 @@ export const ReasonCard = ({
   const canContinue = !required || reason.trim().length > 0;
   return (
     <AccessCard
-      title="Before you continue"
+      title="在继续之前"
       footer={
         <Button
           disabledReason={canContinue ? undefined : "Enter a reason first"}
           onClick={onContinue}
         >
-          {!required && !reason.trim() ? "Skip and continue" : "Continue"}
+          {!required && !reason.trim() ? "跳过并继续" : "继续"}
         </Button>
       }
     >
       <Field
-        label="Reason"
+        label="原因"
         wide
         optional={!required}
-        description="Stored with this session for audit."
+        description="随此会话一同存储以供审计。"
       >
         <Textarea
           rows={3}
           maxLength={1000}
-          placeholder="Running migration for release 2.4"
+          placeholder="正在运行 2.4 版本的迁移"
           value={reason}
           onChange={(event) => onReasonChange(event.target.value)}
           onKeyDown={(event) => {
@@ -154,12 +154,12 @@ export const SessionAccessGate = ({
 
   if (step === "done") return children({ reason: trimmed, mfaSessionId });
   if (step === "checking")
-    return <AccessPending title="Before you continue" label="Checking access" />;
+    return <AccessPending title="在继续之前" label="正在检查访问权限" />;
   if (step === "verifying")
     return (
       <AccessPending
-        title="MFA verification"
-        label="Waiting for verification in the pop-up window"
+        title="MFA 验证"
+        label="正在等待弹窗中的验证"
       />
     );
   if (step === "error")
@@ -175,8 +175,8 @@ export const SessionAccessGate = ({
   if (step === "mfa")
     return (
       <AccessCard
-        title="MFA verification required"
-        footer={<Button onClick={verifyMfa}>Verify MFA</Button>}
+        title="需要 MFA 验证"
+        footer={<Button onClick={verifyMfa}>验证 MFA</Button>}
       />
     );
   return (

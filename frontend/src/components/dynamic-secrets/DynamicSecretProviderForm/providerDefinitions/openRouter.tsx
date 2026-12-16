@@ -21,36 +21,36 @@ const keySettingsFields = [
   {
     name: "inputs.workspaceId",
     type: "text",
-    label: "Workspace ID",
+    label: "工作空间 ID",
     placeholder: "0df9e665-d932-5740-b2c7-b52af166bc11",
-    description: "The OpenRouter workspace to create keys in. Defaults to the default workspace.",
+    description: "要在其中创建密钥的 OpenRouter 工作空间，默认为默认工作空间。",
     isOptional: true
   },
   {
     name: "inputs.limit",
     type: "text",
-    label: "Credit Limit (USD)",
-    placeholder: "No limit",
+    label: "信用额度 (USD)",
+    placeholder: "无限制",
     isOptional: true,
     layout: "half"
   },
   {
     name: "inputs.limitReset",
     type: "select",
-    label: "Limit Reset",
+    label: "限制重置",
     layout: "half",
     options: [
-      { label: "Never", value: OPEN_ROUTER_NO_LIMIT_RESET },
-      { label: "Daily", value: OpenRouterLimitReset.Daily },
-      { label: "Weekly", value: OpenRouterLimitReset.Weekly },
-      { label: "Monthly", value: OpenRouterLimitReset.Monthly }
+      { label: "从不", value: OPEN_ROUTER_NO_LIMIT_RESET },
+      { label: "每日", value: OpenRouterLimitReset.Daily },
+      { label: "每周", value: OpenRouterLimitReset.Weekly },
+      { label: "每月", value: OpenRouterLimitReset.Monthly }
     ]
   },
   {
     name: "inputs.includeByokInLimit",
     type: "switch",
-    label: "Include BYOK Usage in Limit",
-    description: "Count usage through your own provider keys toward the credit limit."
+    label: "将 BYOK 用量计入限额",
+    description: "将通过您自有提供程序密钥产生的用量计入额度上限。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TOpenRouterFormValues>[];
 
@@ -58,9 +58,9 @@ const advancedFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Key Name Template",
+    label: "密钥名称模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
-    description: "Name given to each API key in OpenRouter."
+    description: "分配给 OpenRouter 中每个 API 密钥的名称。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TOpenRouterFormValues>[];
 
@@ -74,14 +74,14 @@ const getFields = (mode: "create" | "edit") =>
         {
           name: "inputs.managementKey",
           type: "secret",
-          label: "Management Key",
+          label: "管理密钥",
           placeholder: mode === "edit" ? "••••••••" : "sk-or-v1-...",
           autoComplete: "new-password",
           ...(mode === "edit"
-            ? { isOptional: true, description: "Leave blank to keep the current management key." }
+            ? { isOptional: true, description: "留空以保留当前管理密钥。" }
             : {
                 description:
-                  "An OpenRouter management API key. Infisical uses it to create and delete the API key for each lease."
+                  "OpenRouter 管理 API 密钥。Infisical 使用它为每个租约创建和删除 API 密钥。"
               })
         },
         ...keySettingsFields
@@ -91,7 +91,7 @@ const getFields = (mode: "create" | "edit") =>
       kind: "group",
       id: "openrouter-advanced",
       presentation: "collapse",
-      title: "Advanced",
+      title: "高级",
       fields: advancedFields
     }
   ] satisfies readonly TDynamicSecretProviderFormItem<TOpenRouterFormValues>[];

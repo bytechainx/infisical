@@ -25,49 +25,49 @@ const getFields = (mode: "create" | "edit") =>
         {
           name: "inputs.serviceTokenId",
           type: "text",
-          label: "Service Token ID",
+          label: "服务令牌 ID",
           description:
-            "A PlanetScale service token with connect_branch and delete_branch_password on the database, or connect_production_branch and delete_production_branch_password for a production branch."
+            "在数据库上具有 connect_branch 和 delete_branch_password 权限的 PlanetScale 服务令牌（若用于生产分支，则需 connect_production_branch 和 delete_production_branch_password 权限）。"
         },
         {
           name: "inputs.serviceToken",
           type: "secret",
-          label: "Service Token",
+          label: "服务令牌",
           placeholder: mode === "edit" ? "••••••••" : undefined,
           autoComplete: "new-password",
           ...(mode === "edit"
-            ? { isOptional: true, description: "Leave blank to keep the current service token." }
+            ? { isOptional: true, description: "留空以保留当前服务令牌。" }
             : {})
         },
         {
           name: "inputs.organization",
           type: "text",
-          label: "Organization",
+          label: "组织",
           layout: "half"
         },
         {
           name: "inputs.database",
           type: "text",
-          label: "Database",
+          label: "数据库",
           layout: "half"
         },
         {
           name: "inputs.branch",
           type: "text",
-          label: "Branch",
+          label: "分支",
           placeholder: "main",
           layout: "half"
         },
         {
           name: "inputs.role",
           type: "select",
-          label: "Role",
+          label: "角色",
           layout: "half",
           options: [
-            { label: "Read-only", value: PlanetScalePasswordRole.Reader },
-            { label: "Write-only", value: PlanetScalePasswordRole.Writer },
+            { label: "只读", value: PlanetScalePasswordRole.Reader },
+            { label: "仅写入", value: PlanetScalePasswordRole.Writer },
             { label: "Read/write", value: PlanetScalePasswordRole.ReadWriter },
-            { label: "Admin", value: PlanetScalePasswordRole.Admin }
+            { label: "管理员", value: PlanetScalePasswordRole.Admin }
           ]
         }
       ]
@@ -76,14 +76,14 @@ const getFields = (mode: "create" | "edit") =>
       kind: "group",
       id: "planetscale-advanced",
       presentation: "collapse",
-      title: "Advanced",
+      title: "高级",
       fields: [
         {
           name: "usernameTemplate",
           type: "text",
-          label: "Password Name Template",
+          label: "密码名称模板",
           placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
-          description: "Name given to each password in PlanetScale."
+          description: "在 PlanetScale 中为每个密码指定的名称。"
         }
       ]
     }

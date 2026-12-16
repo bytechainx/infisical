@@ -107,17 +107,16 @@ export const ApplicationSyncsTab = ({ applicationId, applicationName, projectId 
     <Card>
       <CardHeader>
         <CardTitle>
-          Certificate Syncs
+          证书同步
           <DocumentationLinkBadge href={PkiDocsUrls.applications.syncs.overview} />
         </CardTitle>
         <CardDescription>
-          Push certificates from this application out to AWS ACM, Cloudflare, Azure Key Vault, and
-          other destinations.
+          将此应用程序中的证书推送到 AWS ACM、Cloudflare、Azure Key Vault 及其他目标。
         </CardDescription>
         <CardAction>
           <Button variant="outline" onClick={handleAddSync} isDisabled={!canCreateSync}>
             <PlusIcon />
-            Add Sync
+            添加同步
           </Button>
         </CardAction>
       </CardHeader>

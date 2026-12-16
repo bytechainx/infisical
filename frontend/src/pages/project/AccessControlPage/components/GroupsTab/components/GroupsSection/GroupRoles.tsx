@@ -51,7 +51,7 @@ import {
 } from "@app/lib/fn/permission";
 
 const temporaryRoleFormSchema = z.object({
-  temporaryRange: z.string().min(1, "Required")
+  temporaryRange: z.string().min(1, "必填")
 });
 
 type TTemporaryRoleFormSchema = z.infer<typeof temporaryRoleFormSchema>;
@@ -98,14 +98,14 @@ const IdentityTemporaryRoleForm = ({
               // eslint-disable-next-line no-nested-ternary
               variant={isExpired ? "danger" : isTemporaryFieldValue ? "warning" : "ghost"}
               size="xs"
-              aria-label={isExpired ? "Configure expired access" : "Configure temporary access"}
+              aria-label={isExpired ? "配置过期访问" : "配置临时访问"}
               onClick={(e) => e.stopPropagation()}
             >
               <ClockIcon />
             </IconButton>
           </PopoverTrigger>
         </TooltipTrigger>
-        <TooltipContent>{isExpired ? "Access Expired" : "Grant Temporary Access"}</TooltipContent>
+        <TooltipContent>{isExpired ? "访问已过期" : "授予临时访问权限"}</TooltipContent>
       </Tooltip>
       <PopoverContent
         side="right"
@@ -114,14 +114,14 @@ const IdentityTemporaryRoleForm = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-col space-y-4">
-          <div className="border-b border-border pb-2 text-sm text-muted">Set Role Temporarily</div>
-          {isExpired && <Badge variant="danger">Expired</Badge>}
+          <div className="border-b border-border pb-2 text-sm text-muted">临时设置角色</div>
+          {isExpired && <Badge variant="danger">已过期</Badge>}
           <Controller
             control={control}
             name="temporaryRange"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error?.message)}>
-                <FieldLabel htmlFor={validityInputId}>Validity</FieldLabel>
+                <FieldLabel htmlFor={validityInputId}>有效期</FieldLabel>
                 <Input
                   {...field}
                   id={validityInputId}
@@ -129,13 +129,13 @@ const IdentityTemporaryRoleForm = ({
                   aria-invalid={Boolean(error?.message)}
                 />
                 <FieldDescription>
-                  Use a duration such as 1m, 2h, or 3d.{" "}
+                  请使用如 1m、2h 或 3d 的时长格式。{" "}
                   <a
                     href="https://github.com/vercel/ms?tab=readme-ov-file#examples"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Examples
+                    示例
                   </a>
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
@@ -157,7 +157,7 @@ const IdentityTemporaryRoleForm = ({
                   })();
                 }}
               >
-                Restart
+                重启
               </Button>
             )}
             {!isTemporaryFieldValue ? (
@@ -175,7 +175,7 @@ const IdentityTemporaryRoleForm = ({
                   })()
                 }
               >
-                Configure Duration
+                配置时长
               </Button>
             ) : (
               <Button
@@ -187,7 +187,7 @@ const IdentityTemporaryRoleForm = ({
                   handlePopUpToggle("setTempRole");
                 }}
               >
-                Revoke Access
+                撤销访问
               </Button>
             )}
           </div>
@@ -291,16 +291,16 @@ const GroupRolesForm = ({ projectRoles, roles, groupId, onClose }: FormProps) =>
       groupId,
       roles: selectedRoles
     });
-    createNotification({ text: "Successfully updated group role", type: "success" });
+    createNotification({ text: "成功更新用户组角色", type: "success" });
     onClose();
   };
 
   return (
     <form onSubmit={handleSubmit(handleRoleUpdate)} id="role-update-form">
       <Command>
-        <CommandInput aria-label="Search roles" placeholder="Search roles..." />
+        <CommandInput aria-label="搜索角色" placeholder="搜索角色..." />
         <CommandList>
-          <CommandEmpty>No roles found</CommandEmpty>
+          <CommandEmpty>未找到角色</CommandEmpty>
           <CommandGroup>
             {(projectRoles ?? []).map(({ id, name, slug }) => {
               const userProjectRoleDetails = userRolesGroupBySlug?.[slug]?.[0];
@@ -382,7 +382,7 @@ const GroupRolesForm = ({ projectRoles, roles, groupId, onClose }: FormProps) =>
           isPending={isSubmitting}
         >
           <CheckIcon />
-          Save
+          保存
         </Button>
       </div>
       <UpgradeGate
@@ -467,7 +467,7 @@ export const GroupRoles = ({
                 <Tooltip>
                   <TooltipTrigger>{isExpired ? <ClockAlertIcon /> : <ClockIcon />}</TooltipTrigger>
                   <TooltipContent>
-                    {isExpired ? "Expired access" : "Temporary access"}
+                    {isExpired ? "已过期的访问权限" : "临时访问"}
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -486,7 +486,7 @@ export const GroupRoles = ({
                 </Badge>
               </PopoverTrigger>
             </TooltipTrigger>
-            <TooltipContent>Click to view additional roles</TooltipContent>
+            <TooltipContent>点击查看其他角色</TooltipContent>
           </Tooltip>
           <PopoverContent
             side="right"
@@ -508,7 +508,7 @@ export const GroupRoles = ({
                           {isExpired ? <ClockAlertIcon /> : <ClockIcon />}
                         </TooltipTrigger>
                         <TooltipContent>
-                          {isExpired ? "Access expired" : "Temporary access"}
+                          {isExpired ? "访问已过期" : "临时访问"}
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -524,7 +524,7 @@ export const GroupRoles = ({
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`Edit roles for ${groupName}`}
+              aria-label={`编辑 ${groupName} 的角色`}
               onClick={(e) => e.stopPropagation()}
             >
               <EditIcon />
@@ -535,7 +535,7 @@ export const GroupRoles = ({
               <div
                 className="flex flex-col gap-2 p-3"
                 role="status"
-                aria-label="Loading project roles"
+                aria-label="正在加载项目角色"
               >
                 {Array.from({ length: 4 }).map((_, index) => (
                   <Skeleton key={`role-skeleton-${index + 1}`} className="h-8 w-full" />

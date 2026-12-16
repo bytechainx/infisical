@@ -12,14 +12,14 @@ export const Route = createFileRoute(
     productType: ProjectType.KMS,
     breadcrumbs: [
       {
-        label: "KMIP Servers",
+        label: "KMIP 服务器",
         link: linkOptions({
           to: "/organizations/$orgId/projects/kms/kmip-servers" as const,
           params
         })
       },
       {
-        label: "KMIP Server"
+        label: "KMIP 服务器"
       }
     ]
   })

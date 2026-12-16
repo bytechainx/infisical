@@ -76,8 +76,7 @@ const Steps = ({ items }: { items: string[] }) => (
 
 export const HostBlockedMessage = ({ host }: { host: string }) => (
   <>
-    Your browser can&apos;t reach <span className="font-mono">{host}</span>, because this Infisical
-    instance doesn&apos;t allow it. Ask whoever runs Infisical to allow that host.
+    您的浏览器无法访问 <span className="font-mono">{host}</span>，因为此 Infisical 实例不允许该主机。请联系 Infisical 管理员允许该主机。
   </>
 );
 
@@ -143,11 +142,11 @@ export const AwsSetupDialog = ({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <DialogTitle>AWS Setup</DialogTitle>
+          <DialogTitle>AWS 设置</DialogTitle>
           <DialogDescription>
             {isUnsaved
-              ? "Saving with session logs on checks that Infisical can write to the bucket, so attach the IAM policy first. The CORS rule lets your browser read records back."
-              : "Two things to set up in AWS so Infisical can write records, and so your browser can read them back."}
+              ? "开启会话日志并保存时，系统会检查 Infisical 是否可写入该存储桶，因此请先附加 IAM 策略。CORS 规则允许浏览器读回记录。"
+              : "需要在 AWS 中完成两项配置，以便 Infisical 写入记录且您的浏览器可以读取它们。"}
           </DialogDescription>
         </DialogHeader>
 
@@ -162,18 +161,17 @@ export const AwsSetupDialog = ({
           )}
           <Tabs value={tab} onValueChange={(next) => pickTab(next as TabValue)}>
             <TabsList variant="av">
-              <TabsTrigger value="policy">1. IAM Policy</TabsTrigger>
-              <TabsTrigger value="cors">2. CORS Rule</TabsTrigger>
+              <TabsTrigger value="policy">1. IAM 策略</TabsTrigger>
+              <TabsTrigger value="cors">2. CORS 规则</TabsTrigger>
             </TabsList>
 
             <TabsContent value="policy" className="space-y-4">
               {readAccess === "access-denied" && (
                 <Alert variant="warning">
                   <TriangleAlertIcon />
-                  <AlertTitle>This connection is not allowed to read from this bucket.</AlertTitle>
+                  <AlertTitle>此连接无权从此存储桶读取。</AlertTitle>
                   <AlertDescription>
-                    Nobody can read session logs back until this policy is attached, and new logs
-                    may not be stored.
+                    在附加此策略之前，任何人都无法回读会话日志，且新日志可能不会被存储。
                   </AlertDescription>
                 </Alert>
               )}
@@ -185,7 +183,7 @@ export const AwsSetupDialog = ({
                 ]}
               />
               <CodeBlock
-                label="Lets the connection's credentials write and read objects"
+                label="允许连接的凭据读写对象"
                 value={iamPolicyFor(bucket ?? "", keyPrefix ?? "")}
               />
             </TabsContent>
@@ -194,10 +192,9 @@ export const AwsSetupDialog = ({
               {isCorsMissing && (
                 <Alert variant="warning">
                   <TriangleAlertIcon />
-                  <AlertTitle>This bucket is not allowing requests from this origin.</AlertTitle>
+                  <AlertTitle>此存储桶不允许来自此来源的请求。</AlertTitle>
                   <AlertDescription>
-                    Session logs are still stored, but nobody can read them back until this rule is
-                    attached.
+                    会话日志仍会被存储，但在关联此规则之前任何人都无法回读。
                   </AlertDescription>
                 </Alert>
               )}
@@ -209,7 +206,7 @@ export const AwsSetupDialog = ({
                 ]}
               />
               <CodeBlock
-                label="Lets your browser read the records back"
+                label="允许您的浏览器读回记录"
                 value={corsPolicyFor(window.location.origin)}
               />
             </TabsContent>
@@ -219,11 +216,11 @@ export const AwsSetupDialog = ({
         <DialogFooter>
           {tab === "policy" && !hasCorsRule ? (
             <Button variant="av" type="button" onClick={() => pickTab("cors")}>
-              Next
+              下一步
             </Button>
           ) : (
             <Button variant="av" type="button" onClick={() => handleOpenChange(false)}>
-              Done
+              完成
             </Button>
           )}
         </DialogFooter>

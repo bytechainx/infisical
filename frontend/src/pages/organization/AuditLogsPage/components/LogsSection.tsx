@@ -151,24 +151,23 @@ const LogsSectionComponent = ({
           <Alert variant="warning">
             <AlertDescription>
               <p>
-                Your audit log volume is growing. To keep searches fast and reduce database load, we
-                recommend streaming logs to an{" "}
+                您的审计日志量正在增长。为保持检索快速并降低数据库负载，建议将日志流式传输到{" "}
                 <a
                   href="https://infisical.com/docs/documentation/platform/audit-log-streams/audit-log-streams"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-2 hover:opacity-80"
                 >
-                  external destination
+                  外部目标
                 </a>{" "}
-                like Splunk or using the built-in{" "}
+                （如 Splunk）或使用内置的{" "}
                 <a
                   href="https://infisical.com/docs/documentation/platform/audit-logs-clickhouse-setup"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-2 hover:opacity-80"
                 >
-                  ClickHouse integration
+                  ClickHouse 集成
                 </a>
                 .
               </p>
@@ -177,13 +176,13 @@ const LogsSectionComponent = ({
         )}
         <CardHeader>
           <CardTitle>
-            Audit History
+            审计历史
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/audit-logs" />
           </CardTitle>
           <CardDescription>
-            Search and review a detailed history of events
-            {!project && " across your organization"}
-            {project && !isOrgScopedProduct(project.type) && " in this project"}.
+            搜索并查看详细事件历史记录
+            {!project && "在整个组织范围内"}
+            {project && !isOrgScopedProduct(project.type) && "在此项目中"}.
           </CardDescription>
           {showFilters && (
             <CardAction>
@@ -242,12 +241,12 @@ const LogsSectionComponent = ({
                   <Sparkles
                     className={twMerge("size-3 shrink-0", project ? "text-project" : "text-org")}
                   />
-                  <span className="truncate">Generated from &quot;{aiQuestion}&quot;</span>
+                  <span className="truncate">生成自 "{aiQuestion}&quot;</span>
                 </p>
               )}
               {!aiQuestion && searchFilters.length > 0 && (
                 <p className="mt-2 text-xs text-muted">
-                  {searchFilters.length} active filter{searchFilters.length !== 1 ? "s" : ""}
+                  {searchFilters.length} 已启用的筛选条件{searchFilters.length !== 1 ? "s" : ""}
                 </p>
               )}
             </div>
@@ -297,24 +296,23 @@ const LogsSectionComponent = ({
         <Alert variant="warning">
           <AlertDescription>
             <p>
-              Your audit log volume is growing. To keep searches fast and reduce database load, we
-              recommend streaming logs to an{" "}
+              您的审计日志量正在增长。为保持检索快速并降低数据库负载，建议将日志流式传输到{" "}
               <a
                 href="https://infisical.com/docs/documentation/platform/audit-log-streams/audit-log-streams"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline underline-offset-2 hover:opacity-80"
               >
-                external destination
+                外部目标
               </a>{" "}
-              like Splunk or using the built-in{" "}
+              （如 Splunk）或使用内置的{" "}
               <a
                 href="https://infisical.com/docs/documentation/platform/audit-logs-clickhouse-setup"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline underline-offset-2 hover:opacity-80"
               >
-                ClickHouse integration
+                ClickHouse 集成
               </a>
               .
             </p>

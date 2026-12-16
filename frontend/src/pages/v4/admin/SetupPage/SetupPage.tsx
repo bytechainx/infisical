@@ -51,13 +51,13 @@ const steps = [
 const stepLabels = ["Account", "Organization", "Access", "Review"];
 
 const formSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required"),
+  firstName: z.string().trim().min(1, "名为必填项"),
   lastName: z.string().trim().optional(),
   organizationName: GenericResourceNameSchema,
   organizationSlug: slugSchema({ field: "Organization slug" }),
   signUpMode: z.nativeEnum(SignUpMode),
   allowedSignUpDomain: allowedEmailDomainsSchema,
-  enabledLoginMethods: z.nativeEnum(LoginMethod).array().min(1, "Select at least one login method.")
+  enabledLoginMethods: z.nativeEnum(LoginMethod).array().min(1, "请至少选择一种登录方式。")
 });
 
 type TSetupForm = z.infer<typeof formSchema>;
@@ -76,7 +76,7 @@ const stepSchemas = {
 const logo = (src: string) => <img src={src} alt="" />;
 
 const loginMethods = [
-  { value: LoginMethod.EMAIL, label: "Email", media: <Icon icon={Mail} /> },
+  { value: LoginMethod.EMAIL, label: "邮箱", media: <Icon icon={Mail} /> },
   { value: LoginMethod.GOOGLE, label: "Google", media: logo("/images/sso/Google.png") },
   { value: LoginMethod.GITHUB, label: "GitHub", media: logo("/images/integrations/GitHub.png") },
   { value: LoginMethod.GITLAB, label: "GitLab", media: logo("/images/integrations/GitLab.png") }
@@ -84,18 +84,18 @@ const loginMethods = [
 
 const stepContent: Record<SetupStep, { title: string; description?: string }> = {
   [SetupStep.Account]: {
-    title: "Create a Super Admin account",
-    description: "This account administers the instance."
+    title: "创建超级管理员账户",
+    description: "此账户负责管理该实例。"
   },
   [SetupStep.Organization]: {
-    title: "Set up your first organization",
-    description: "An instance can hold many organizations. This one is yours."
+    title: "设置您的首个组织",
+    description: "一个实例可包含多个组织。这是您的组织。"
   },
   [SetupStep.Access]: {
-    title: "Control who can join",
-    description: "Choose whether new users can create accounts on this instance."
+    title: "控制加入权限",
+    description: "选择是否允许新用户在此实例上创建账户。"
   },
-  [SetupStep.Review]: { title: "Review your settings" }
+  [SetupStep.Review]: { title: "检查您的设置" }
 };
 
 const formatAllowedDomains = (domains: string) =>
@@ -215,16 +215,16 @@ const SetupFlow = ({
       return (
         <Stack gap={16}>
           <div className={styles.split}>
-            <Field label="First name" error={errors.firstName?.message}>
+            <Field label="名" error={errors.firstName?.message}>
               <Input {...register("firstName")} size="lg" autoComplete="given-name" autoFocus />
             </Field>
-            <Field label="Last name" optional error={errors.lastName?.message}>
+            <Field label="姓" optional error={errors.lastName?.message}>
               <Input {...register("lastName")} size="lg" autoComplete="family-name" />
             </Field>
           </div>
           <Field
-            label="Email"
-            description="Email changes need verification, so make them later in Personal settings."
+            label="邮箱"
+            description="更改邮箱需要验证，请稍后在个人设置中修改。"
           >
             <Input size="lg" type="email" value={email} autoComplete="email" readOnly />
           </Field>
@@ -234,7 +234,7 @@ const SetupFlow = ({
     if (activeStep === SetupStep.Organization)
       return (
         <Stack gap={16}>
-          <Field label="Organization name" error={errors.organizationName?.message}>
+          <Field label="组织名称" error={errors.organizationName?.message}>
             <Input
               {...register("organizationName")}
               size="lg"
@@ -247,8 +247,8 @@ const SetupFlow = ({
             name="organizationSlug"
             render={({ field: { onChange, ...field }, fieldState: { error } }) => (
               <Field
-                label="Organization slug"
-                description="Lowercase letters, numbers, and hyphens only. Spaces become hyphens."
+                label="组织标识"
+                description="仅限小写字母、数字和连字符。空格将自动转换为连字符。"
                 error={error?.message}
               >
                 <Input
@@ -272,22 +272,22 @@ const SetupFlow = ({
             control={control}
             name="signUpMode"
             render={({ field }) => (
-              <Field label="Who can create accounts?" group>
+              <Field label="谁可以创建账户？" group>
                 <RadioGroup
-                  aria-label="Who can create accounts?"
+                  aria-label="谁可以创建账户？"
                   value={field.value}
                   onValueChange={field.onChange}
                 >
                   {[
                     {
                       value: SignUpMode.Disabled,
-                      label: "Invite only",
-                      description: "Recommended for most instances."
+                      label: "仅限邀请",
+                      description: "推荐大多数实例使用。"
                     },
                     {
                       value: SignUpMode.Anyone,
-                      label: "Anyone",
-                      description: "Optionally limited to email domains you allow."
+                      label: "任何人",
+                      description: "可选限制为您允许的邮箱域名。"
                     }
                   ].map((option) => (
                     <RadioGroupItem
@@ -308,9 +308,9 @@ const SetupFlow = ({
               name="allowedSignUpDomain"
               render={({ field, fieldState: { error } }) => (
                 <Field
-                  label="Allowed email domains"
+                  label="允许的邮箱域名"
                   optional
-                  description="Recommended. Applies to every sign-up method. Leave blank to allow any domain."
+                  description="推荐启用。适用于所有注册方式。留空则允许任何域名。"
                   error={error?.message}
                 >
                   <Input {...field} size="lg" placeholder="acme.com, example.com" />
@@ -323,9 +323,9 @@ const SetupFlow = ({
             name="enabledLoginMethods"
             render={({ field }) => (
               <Field
-                label="Allowed authentication methods"
+                label="允许的身份验证方式"
                 group
-                description="Configure SAML, LDAP, and OIDC in the Server console after setup."
+                description="设置完成后，请在服务端控制台中配置 SAML、LDAP 和 OIDC。"
                 error={errors.enabledLoginMethods?.message}
               >
                 <Grid columns={4} gap={12}>
@@ -359,20 +359,20 @@ const SetupFlow = ({
     const reviewItems = [
       {
         step: SetupStep.Account,
-        title: "Super Admin account",
+        title: "超级管理员账户",
         description: [[values.firstName, values.lastName].filter(Boolean).join(" "), email]
           .filter(Boolean)
           .join(", ")
       },
       {
         step: SetupStep.Organization,
-        title: "Initial organization",
+        title: "初始组织",
         description: `${values.organizationName} (${values.organizationSlug})`
       },
-      { step: SetupStep.Access, title: "User access", description: signUpSummary },
+      { step: SetupStep.Access, title: "用户访问权限", description: signUpSummary },
       {
         step: SetupStep.Access,
-        title: "Login methods",
+        title: "登录方式",
         description: loginMethods
           .filter(({ value }) => values.enabledLoginMethods.includes(value))
           .map(({ label }) => label)
@@ -401,7 +401,7 @@ const SetupFlow = ({
       title={stepContent[activeStep].title}
       description={stepContent[activeStep].description}
       progress={
-        <ProgressSteps label="Set up your instance" steps={stepLabels} current={activeStepIndex} />
+        <ProgressSteps label="设置您的实例" steps={stepLabels} current={activeStepIndex} />
       }
     >
       <form onSubmit={onSubmit} noValidate>
@@ -410,11 +410,11 @@ const SetupFlow = ({
           <Inline justify={activeStepIndex > 0 ? "between" : "end"}>
             {activeStepIndex > 0 && (
               <Button type="button" variant="outline" icon="chev-left" onClick={back}>
-                Back
+                返回
               </Button>
             )}
             <Button type="submit" variant="accent" loading={isSubmitting || isCompleting}>
-              {activeStep === SetupStep.Review ? "Finish setup" : "Continue"}
+              {activeStep === SetupStep.Review ? "完成设置" : "继续"}
             </Button>
           </Inline>
         </Stack>
@@ -433,6 +433,6 @@ export const SetupPage = () => {
   if (error) throw error;
   const organization = organizations.data?.find((entry) => entry.id === organizationId);
   if (!user.data || !organization || !config.data)
-    return <Loader size="page" label="Loading your instance" className="flex-1" />;
+    return <Loader size="page" label="正在加载您的实例" className="flex-1" />;
   return <SetupFlow user={user.data} organization={organization} config={config.data} />;
 };

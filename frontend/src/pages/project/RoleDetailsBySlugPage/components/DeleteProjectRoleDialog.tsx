@@ -25,8 +25,8 @@ export const DeleteProjectRoleDialog = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete "${roleName}"?`}
-      description={`This ${currentProject.type === ProjectType.CertificateManager ? "role" : "project role"} and its policies will be deleted. This action cannot be undone.`}
+      title={`删除“${roleName}”？`}
+      description={`此 ${currentProject.type === ProjectType.CertificateManager ? "role" : "project role"} 及其策略将被删除。此操作无法撤销。`}
       confirmKey={confirmationKey}
       confirmLabel="Delete Role"
       isPending={isPending}

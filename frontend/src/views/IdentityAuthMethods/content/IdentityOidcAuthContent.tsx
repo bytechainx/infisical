@@ -53,7 +53,7 @@ export const IdentityOidcAuthContent = ({ identityId }: ViewAuthMethodProps) => 
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find OIDC Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 OIDC Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -66,7 +66,7 @@ export const IdentityOidcAuthContent = ({ identityId }: ViewAuthMethodProps) => 
 
   return (
     <DetailGroup className="grid grid-cols-2 gap-x-6 gap-y-5">
-      <IdentityAuthFieldDisplay className="col-span-2" label="Configuration">
+      <IdentityAuthFieldDisplay className="col-span-2" label="配置">
         {configurationLabel}
       </IdentityAuthFieldDisplay>
       <IdentityAuthAccessTokenFields
@@ -75,19 +75,19 @@ export const IdentityOidcAuthContent = ({ identityId }: ViewAuthMethodProps) => 
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay className="col-span-2" label="OIDC Discovery URL">
+      <IdentityAuthFieldDisplay className="col-span-2" label="OIDC 发现 URL">
         {data.oidcDiscoveryUrl}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Issuer">
+      <IdentityAuthFieldDisplay className="col-span-2" label="颁发者">
         {data.boundIssuer}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="CA Certificate">
+      <IdentityAuthFieldDisplay className="col-span-2" label="CA 证书">
         {data.caCert && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="neutral">
                 <EyeIcon />
-                Reveal
+                显示
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xl p-2">
@@ -96,22 +96,22 @@ export const IdentityOidcAuthContent = ({ identityId }: ViewAuthMethodProps) => 
           </Tooltip>
         )}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Subject">
+      <IdentityAuthFieldDisplay className="col-span-2" label="主题">
         {data.boundSubject}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Audiences">
+      <IdentityAuthFieldDisplay label="受众">
         {data.boundAudiences
           ?.split(",")
           .map((name) => name.trim())
           .join(", ")}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Claims">
+      <IdentityAuthFieldDisplay className="col-span-2" label="声明">
         {Object.keys(data.boundClaims).length && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="neutral">
                 <EyeIcon />
-                Reveal
+                显示
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xl p-2">
@@ -122,13 +122,13 @@ export const IdentityOidcAuthContent = ({ identityId }: ViewAuthMethodProps) => 
           </Tooltip>
         )}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Claim Metadata Mapping">
+      <IdentityAuthFieldDisplay className="col-span-2" label="声明元数据映射">
         {data.claimMetadataMapping && Object.keys(data.claimMetadataMapping).length && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="neutral">
                 <EyeIcon />
-                Reveal
+                显示
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xl p-2">

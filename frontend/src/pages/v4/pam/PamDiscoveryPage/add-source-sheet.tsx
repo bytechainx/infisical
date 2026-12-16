@@ -82,12 +82,12 @@ export const AddSourceSheet = ({
       >
         <SheetContent size="md" pending={submitting}>
           <SheetHeader>
-            <SheetTitle>Add discovery source</SheetTitle>
+            <SheetTitle>添加发现源</SheetTitle>
           </SheetHeader>
           <SheetBody>
             {step === 1 || !type ? (
               <RadioGroup
-                aria-label="Source type"
+                aria-label="源类型"
                 value={type ?? ""}
                 onValueChange={(value) => setType(value as PamDiscoveryType)}
               >
@@ -113,23 +113,23 @@ export const AddSourceSheet = ({
             {step === 1 ? (
               <>
                 <Button variant="outline" onClick={guard.requestDiscard}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="accent"
                   disabledReason={type ? undefined : "Pick a source type first"}
                   onClick={() => setStep(2)}
                 >
-                  Next
+                  下一步
                 </Button>
               </>
             ) : (
               <>
                 <Button variant="outline" onClick={() => setStep(1)}>
-                  Back
+                  返回
                 </Button>
                 <Button variant="accent" loading={submitting} onClick={submit}>
-                  Add source
+                  添加源
                 </Button>
               </>
             )}
@@ -138,8 +138,8 @@ export const AddSourceSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        title="Discard source setup?"
-        description="Your progress creating this discovery source will be lost."
+        title="放弃源设置？"
+        description="您创建此发现源的进度将丢失。"
       />
     </>
   );

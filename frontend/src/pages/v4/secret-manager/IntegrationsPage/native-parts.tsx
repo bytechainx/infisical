@@ -79,7 +79,7 @@ export const SyncStatus = ({
       side="left"
       content={
         <Stack gap={8}>
-          {integration.lastUsed && <span>Last synced {formatDateTime(integration.lastUsed)}</span>}
+          {integration.lastUsed && <span>上次同步 {formatDateTime(integration.lastUsed)}</span>}
           {failure && <span style={{ whiteSpace: "pre-wrap" }}>{failure}</span>}
         </Stack>
       }
@@ -138,16 +138,15 @@ export const DeleteNativeIntegrationDialog = ({
   if (step === "secrets")
     return (
       <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Also delete the synced secrets in ${name}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`是否同时删除 ${name} 中已同步的密钥？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Every secret this integration manages is removed from the destination. You can&apos;t
-              undo this.
+              此集成管理的所有密钥都将从目标位置移除。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={pending}
@@ -156,7 +155,7 @@ export const DeleteNativeIntegrationDialog = ({
                 run(true);
               }}
             >
-              Delete integration and secrets
+              删除集成及密钥
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -165,22 +164,22 @@ export const DeleteNativeIntegrationDialog = ({
 
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete the ${name} integration for ${target}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${target} 的 ${name} 集成？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Secrets stop syncing to this destination. You can&apos;t undo this.
+            密钥将停止同步到此目标位置。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         {integration.integration === "github" && (
           <Checkbox
-            label="Delete previously synced secrets from the destination"
+            label="从目标位置删除先前同步的密钥"
             checked={deleteSecrets}
             onChange={setDeleteSecrets}
           />
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -193,7 +192,7 @@ export const DeleteNativeIntegrationDialog = ({
               run(false);
             }}
           >
-            Delete integration
+            删除集成
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -232,16 +231,15 @@ export const CreationBlockedDialog = ({
               />
             }
           >
-            Use secret syncs instead
+            请改用密钥同步
           </DialogTitle>
           <DialogDescription>
-            Native integrations are being retired on {NATIVE_INTEGRATION_DEPRECATION_DATE}, and new
-            ones can no longer be created. Your existing integrations keep syncing until then.
+            原生集成将于以下日期停用 {NATIVE_INTEGRATION_DEPRECATION_DATE}，且无法再创建新的集成。您现有的集成在此之前将继续同步。
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             onClick={() => {
@@ -249,7 +247,7 @@ export const CreationBlockedDialog = ({
               go(integrationsHref(orgId, projectId, SECRET_SYNCS_TAB));
             }}
           >
-            Go to secret syncs
+            前往密钥同步
           </Button>
         </DialogFooter>
       </DialogContent>

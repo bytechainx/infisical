@@ -41,14 +41,13 @@ export const KempLoadMasterPkiSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel htmlFor="pki-sync-kemp-virtual-service">
-              Virtual Service <span className="text-muted">(optional)</span>
+              虚拟服务 <span className="text-muted">（可选）</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The Virtual Service to bind the certificate to. Leave unset to only import the
-                  certificate without binding it to a Virtual Service.
+                  要将证书绑定到的虚拟服务（Virtual Service）。留空则仅导入证书而不绑定到虚拟服务。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -64,8 +63,8 @@ export const KempLoadMasterPkiSyncFields = () => {
               getOptionKeywords={(option) => [option.id]}
               placeholder={
                 connectionId
-                  ? "Leave unset to import certificate only"
-                  : "Select a connection first"
+                  ? "不设置以仅导入证书"
+                  : "请先选择一个连接"
               }
               isError={Boolean(error)}
             />

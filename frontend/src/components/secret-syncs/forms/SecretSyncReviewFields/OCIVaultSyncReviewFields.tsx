@@ -13,7 +13,7 @@ export const OCIVaultSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Compartment OCID</DetailLabel>
+        <DetailLabel>区间 OCID</DetailLabel>
         <DetailValue className="truncate">{compartmentOcid}</DetailValue>
       </Detail>
       <Detail>
@@ -21,7 +21,7 @@ export const OCIVaultSyncReviewFields = () => {
         <DetailValue className="truncate">{vaultOcid}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Key OCID</DetailLabel>
+        <DetailLabel>密钥 OCID</DetailLabel>
         <DetailValue className="truncate">{keyOcid}</DetailValue>
       </Detail>
     </>

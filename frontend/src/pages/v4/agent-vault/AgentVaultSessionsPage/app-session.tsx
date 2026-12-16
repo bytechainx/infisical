@@ -8,7 +8,7 @@ import { APP_SESSION_ACCESS, appSessionAccessHint, appSessionIdleHint } from "./
 // The NoExpiry dash, with the reason an app session has no date: its sign-in slides with use.
 export const AppSessionExpiry = ({ app }: { app: NonNullable<TAgentVaultSession["client"]> }) => (
   <TooltipText asChild content={appSessionIdleHint(app)}>
-    <Meta mono={false} role="img" aria-label="Doesn't expire while in use">
+    <Meta mono={false} role="img" aria-label="使用期间不会过期">
       {"\u2014"}
     </Meta>
   </TooltipText>

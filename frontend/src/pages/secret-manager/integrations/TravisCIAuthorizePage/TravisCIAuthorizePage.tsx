@@ -57,14 +57,14 @@ export const TravisCIAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Travis CI Integration" />
+      <PageTitle title="授权 Travis CI 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Travis CI Integration</CardTitle>
+          <CardTitle>Travis CI 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="TravisCIAuthorizePage-field-1">Travis CI API Token</FieldLabel>
+            <FieldLabel htmlFor="TravisCIAuthorizePage-field-1">Travis CI API 令牌</FieldLabel>
             <Input
               id="TravisCIAuthorizePage-field-1"
               aria-describedby="TravisCIAuthorizePage-field-1-feedback"
@@ -80,7 +80,7 @@ export const TravisCIAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Travis CI
+            连接到 Travis CI
           </Button>
         </CardFooter>
       </Card>

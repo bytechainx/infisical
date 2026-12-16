@@ -97,12 +97,12 @@ const CopySecretsAccessError = ({ kind }: { kind: Exclude<CopySecretsErrorKind, 
   <div className="flex h-full items-center">
     <Alert variant="danger">
       <AlertTitle>
-        {kind === "unauthorized" ? "Organization access required" : "Access denied"}
+        {kind === "unauthorized" ? "需要组织访问权限" : "访问被拒绝"}
       </AlertTitle>
       <AlertDescription>
         {kind === "unauthorized"
-          ? "Your session doesn't include access to this organization. Sign in again or switch organizations."
-          : "You don't have permission to view secrets at this location."}
+          ? "您的会话不包含对此组织的访问权限。请重新登录或切换组织。"
+          : "您无权查看此位置的密钥。"}
       </AlertDescription>
     </Alert>
   </div>
@@ -548,8 +548,8 @@ const CopySecretsSession = ({
     sourceContent = (
       <Empty className="h-full border">
         <EmptyHeader>
-          <EmptyTitle>Choose a source environment</EmptyTitle>
-          <EmptyDescription>Select an environment to browse its secrets.</EmptyDescription>
+          <EmptyTitle>选择源环境</EmptyTitle>
+          <EmptyDescription>选择一个环境以浏览其密钥。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -557,7 +557,7 @@ const CopySecretsSession = ({
     sourceContent = (
       <div
         className="flex h-full flex-col gap-3 rounded-md border border-border bg-container p-4"
-        aria-label="Loading source secrets"
+        aria-label="正在加载源密钥"
       >
         {Array.from({ length: 5 }, (_, index) => (
           <Skeleton key={`copy-secrets-skeleton-${index + 1}`} className="h-9 w-full" />
@@ -570,9 +570,9 @@ const CopySecretsSession = ({
     sourceContent = (
       <div className="flex h-full items-center">
         <Alert variant="danger">
-          <AlertTitle>Couldn&apos;t load secrets</AlertTitle>
+          <AlertTitle>无法加载密钥</AlertTitle>
           <AlertDescription>
-            Check your source location and access, then try again.
+            请检查源位置和访问权限后重试。
             <Button
               type="button"
               size="xs"
@@ -582,7 +582,7 @@ const CopySecretsSession = ({
                 sourceQuery.refetch();
               }}
             >
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -608,8 +608,8 @@ const CopySecretsSession = ({
     destinationContent = (
       <Empty className="h-full border">
         <EmptyHeader>
-          <EmptyTitle>Choose a destination environment</EmptyTitle>
-          <EmptyDescription>Select an environment to preview the copy.</EmptyDescription>
+          <EmptyTitle>选择目标环境</EmptyTitle>
+          <EmptyDescription>选择一个环境以预览副本。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -617,7 +617,7 @@ const CopySecretsSession = ({
     destinationContent = (
       <div
         className="flex h-full flex-col gap-3 rounded-md border border-border bg-container p-4"
-        aria-label="Loading destination secrets"
+        aria-label="正在加载目标密钥"
       >
         {Array.from({ length: 5 }, (_, index) => (
           <Skeleton key={`copy-destination-skeleton-${index + 1}`} className="h-9 w-full" />
@@ -630,9 +630,9 @@ const CopySecretsSession = ({
     destinationContent = (
       <div className="flex h-full items-center">
         <Alert variant="warning">
-          <AlertTitle>Couldn&apos;t preview destination</AlertTitle>
+          <AlertTitle>无法预览目标位置</AlertTitle>
           <AlertDescription>
-            Existing secrets couldn&apos;t be loaded. You can still copy here, or try again.
+            无法加载现有密钥。您仍可在此处复制，或重试。
             <Button
               type="button"
               size="xs"
@@ -642,7 +642,7 @@ const CopySecretsSession = ({
                 destinationQuery.refetch();
               }}
             >
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -660,11 +660,11 @@ const CopySecretsSession = ({
           >
             <SheetHeader>
               <SheetTitle className="flex items-center gap-2">
-                Copy Secrets
+                复制密钥
                 <DocumentationLinkBadge href={DOCUMENTATION_URL} />
               </SheetTitle>
               <SheetDescription>
-                Perform a one-time copy of secrets between project locations.
+                在项目位置之间执行一次性密钥复制。
               </SheetDescription>
             </SheetHeader>
 
@@ -679,12 +679,12 @@ const CopySecretsSession = ({
                       id="copy-source-contents-heading"
                       className="text-sm font-normal text-foreground"
                     >
-                      Source
+                      来源
                     </h3>
                     <div className="grid grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] gap-2">
                       <Field>
                         <FieldLabel htmlFor="copy-secrets-source-environment" className="sr-only">
-                          Source environment
+                          源环境
                         </FieldLabel>
                         <Combobox
                           id="copy-secrets-source-environment"
@@ -693,7 +693,7 @@ const CopySecretsSession = ({
                           options={environments}
                           isDisabled={isSubmitting}
                           placeholder="Environment..."
-                          searchPlaceholder="Search environments..."
+                          searchPlaceholder="搜索环境..."
                           searchAriaLabel="Search source environments"
                           getOptionLabel={({ name }) => name}
                           getOptionValue={({ slug }) => slug}
@@ -720,7 +720,7 @@ const CopySecretsSession = ({
                       </Field>
                       <Field>
                         <FieldLabel htmlFor="copy-secrets-source-path" className="sr-only">
-                          Source path
+                          源路径
                         </FieldLabel>
                         <SecretPathInput
                           id="copy-secrets-source-path"
@@ -742,7 +742,7 @@ const CopySecretsSession = ({
                     )}
                     {unavailableValueCount > 0 && (
                       <p className="text-xs text-muted" aria-live="polite">
-                        {`${unavailableValueCount} selected ${unavailableValueCount === 1 ? "key has" : "keys have"} no value access and will be copied without values. Existing destination values are preserved.`}
+                        {`所选的 ${unavailableValueCount} ${unavailableValueCount === 1 ? "key has" : "keys have"} 无值访问权限，复制时将不包含值。目标中的现有值将保留。`}
                       </p>
                     )}
                   </div>
@@ -764,7 +764,7 @@ const CopySecretsSession = ({
                       id="copy-destination-contents-heading"
                       className="text-sm font-normal text-foreground"
                     >
-                      Destination
+                      目标
                     </h3>
                     <div className="grid grid-cols-[minmax(8rem,0.8fr)_minmax(0,1.2fr)] gap-2">
                       <Field>
@@ -772,7 +772,7 @@ const CopySecretsSession = ({
                           htmlFor="copy-secrets-destination-environment"
                           className="sr-only"
                         >
-                          Destination environment
+                          目标环境
                         </FieldLabel>
                         <Combobox
                           id="copy-secrets-destination-environment"
@@ -781,7 +781,7 @@ const CopySecretsSession = ({
                           options={environments}
                           isDisabled={isSubmitting}
                           placeholder="Environment..."
-                          searchPlaceholder="Search environments..."
+                          searchPlaceholder="搜索环境..."
                           searchAriaLabel="Search destination environments"
                           getOptionLabel={({ name }) => name}
                           getOptionValue={({ slug }) => slug}
@@ -792,7 +792,7 @@ const CopySecretsSession = ({
                       </Field>
                       <Field>
                         <FieldLabel htmlFor="copy-secrets-destination-path" className="sr-only">
-                          Destination path
+                          目标路径
                         </FieldLabel>
                         <SecretPathInput
                           id="copy-secrets-destination-path"
@@ -807,8 +807,8 @@ const CopySecretsSession = ({
                     {hasDestinationConflicts && (
                       <p className="text-xs text-muted" aria-live="polite">
                         {shouldOverwrite
-                          ? "Existing destination keys will be overwritten."
-                          : "Choose whether to overwrite or skip conflicting keys when you copy."}
+                          ? "目标位置中现有的键将被覆盖。"
+                          : "选择复制时覆盖还是跳过冲突的密钥。"}
                       </p>
                     )}
                   </div>
@@ -817,9 +817,8 @@ const CopySecretsSession = ({
               </div>
 
               <p className="text-xs text-muted">
-                Selected shared secrets and folders are copied directly into{" "}
-                <span className="font-mono text-foreground">{normalizedDestinationPath}</span>,
-                including empty folders. Managed secrets, dynamic secrets, and imports are excluded.
+                所选共享密钥和文件夹将直接复制到{" "}
+                <span className="font-mono text-foreground">{normalizedDestinationPath}</span>，包括空文件夹。托管密钥、动态密钥和导入的密钥不包含在内。
               </p>
 
               <SecretSyncMoveWarning
@@ -845,19 +844,19 @@ const CopySecretsSession = ({
                     disabled={isSubmitting}
                     onCheckedChange={setShouldOverwrite}
                   />
-                  <Label htmlFor="copy-secrets-overwrite">Overwrite existing secrets</Label>
+                  <Label htmlFor="copy-secrets-overwrite">覆盖现有密钥</Label>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
                         type="button"
                         className="rounded-sm text-muted focus-visible:ring-2 focus-visible:ring-ring"
-                        aria-label="About overwriting existing secrets"
+                        aria-label="关于覆盖现有密钥"
                       >
                         <InfoIcon className="size-3.5" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Overwrite matching destination keys, including keys hidden by your access.
+                      覆盖匹配的目标键，包括受您的访问权限隐藏的键。
                     </TooltipContent>
                   </Tooltip>
                 </div>
@@ -868,7 +867,7 @@ const CopySecretsSession = ({
                 isDisabled={isSubmitting}
                 onClick={() => closeSheet(false)}
               >
-                Cancel
+                取消
               </Button>
               <Tooltip open={disabledReason ? undefined : false}>
                 <TooltipTrigger asChild>
@@ -880,8 +879,8 @@ const CopySecretsSession = ({
                       isDisabled={Boolean(disabledReason)}
                       isPending={isSubmitting}
                     >
-                      <ClipboardCopyIcon /> Copy{" "}
-                      {selectedFolderPaths.length ? `${selectedItemCount} items` : selectionLabel}
+                      <ClipboardCopyIcon /> 复制{" "}
+                      {selectedFolderPaths.length ? `${selectedItemCount} 项` : selectionLabel}
                     </Button>
                   </span>
                 </TooltipTrigger>
@@ -902,7 +901,7 @@ const CopySecretsSession = ({
             location
           })
         )}
-        description="These secrets already exist at the destination. Overwrite them or copy only secrets without conflicts."
+        description="目标位置已存在这些密钥。请选择覆盖它们，或仅复制无冲突的密钥。"
         onResolve={handleConflictResolution}
       />
     </>

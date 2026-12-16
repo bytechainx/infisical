@@ -31,13 +31,13 @@ export const LinuxServerSyncOptions = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                File permissions <span className="text-muted">(optional)</span>
+                文件权限 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Octal mode for the delivered certificate and chain files (default 644).
+                    下发证书和证书链文件的八进制权限模式（默认 644）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -57,13 +57,13 @@ export const LinuxServerSyncOptions = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Private key permissions <span className="text-muted">(optional)</span>
+                私钥权限 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Octal mode for the delivered private key file (default 600).
+                    下发私钥文件的八进制权限模式（默认 600）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -85,21 +85,20 @@ export const LinuxServerSyncOptions = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Owner <span className="text-muted">(optional)</span>
+                所有者 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Owner applied to the delivered files (chown). Requires the connection user to be
-                    root or have passwordless sudo.
+                    应用于下发文件的所有者 (chown)。要求连接用户为 root 或拥有免密 sudo 权限。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Input
                 value={value ?? ""}
                 onChange={onChange}
-                placeholder="e.g. root"
+                placeholder="例如 root"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />
@@ -112,21 +111,20 @@ export const LinuxServerSyncOptions = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Group <span className="text-muted">(optional)</span>
+                组 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Group applied to the delivered files (chown). Requires the connection user to be
-                    root or have passwordless sudo.
+                    应用于所交付文件的用户组 (chown)。要求连接用户为 root 或拥有免密 sudo 权限。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Input
                 value={value ?? ""}
                 onChange={onChange}
-                placeholder="e.g. ssl-cert"
+                placeholder="例如 ssl-cert"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />

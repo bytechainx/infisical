@@ -108,8 +108,7 @@ export const SecretSyncAlertsFields = ({ projectId, syncId, isAlertUnavailable }
   if (isAlertUnavailable) {
     return (
       <p className="text-sm text-danger">
-        Couldn&apos;t load this sync&apos;s failure alert. Saving leaves it unchanged. Close and
-        reopen the sync to try again.
+        无法加载此同步的失败告警。保存将使其保持不变。请关闭并重新打开同步以重试。
       </p>
     );
   }
@@ -125,9 +124,9 @@ export const SecretSyncAlertsFields = ({ projectId, syncId, isAlertUnavailable }
               <BellIcon />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle id="secret-sync-failure-alert-title">Alert on Sync Failure</ItemTitle>
+              <ItemTitle id="secret-sync-failure-alert-title">同步失败时告警</ItemTitle>
               <ItemDescription id="secret-sync-failure-alert-description">
-                Sends a notice when a sync, import or remove fails after all of its retries.
+                同步、导入或移除在所有重试均失败后发送通知。
               </ItemDescription>
             </ItemContent>
             <ItemActions>
@@ -150,8 +149,7 @@ export const SecretSyncAlertsFields = ({ projectId, syncId, isAlertUnavailable }
       />
       {!canManage && (
         <p className="text-sm text-muted">
-          You can&apos;t set up a failure alert for this sync. That needs permission to edit secret
-          syncs in this environment and path. Ask a project admin to add one.
+          您无法为此同步设置失败告警。这需要在此环境和路径下编辑密钥同步的权限。请联系项目管理员添加。
         </p>
       )}
       {canManage && isFailureAlertEnabled && (
@@ -166,7 +164,7 @@ export const SecretSyncAlertsFields = ({ projectId, syncId, isAlertUnavailable }
       )}
       {canManage && !isFailureAlertEnabled && (
         <p className="text-sm text-muted">
-          No alert for this sync. Admins still get an in-app notification when the sync fails.
+          此同步未配置告警。同步失败时，管理员仍会收到应用内通知。
         </p>
       )}
     </div>

@@ -82,16 +82,15 @@ export const ApprovalPolicyStep = ({
             <EmptyMedia variant="icon">
               <ShieldIcon />
             </EmptyMedia>
-            <EmptyTitle>No approval required</EmptyTitle>
+            <EmptyTitle>无需审批</EmptyTitle>
             <EmptyDescription>
-              Members can sign without approval from anyone else. Add an approval step to change
-              this.
+              成员无需其他人的审批即可进行签名。添加审批步骤以更改此设置。
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <Button variant="outline" size="sm" onClick={addStep}>
               <PlusIcon className="h-3.5 w-3.5" />
-              <span>Add approval step</span>
+              <span>添加审批步骤</span>
             </Button>
           </EmptyContent>
         </Empty>
@@ -103,14 +102,14 @@ export const ApprovalPolicyStep = ({
     <div>
       <div className="mb-4 flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-foreground">Approves</div>
+          <div className="text-sm font-semibold text-foreground">批准</div>
           <p className="text-xs text-muted">
-            Approvals run in order. Each step needs the listed number of approvers to approve.
+            审批按顺序执行。每个步骤都需要达到所列数量的审批人批准。
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={addStep} className="shrink-0">
           <PlusIcon className="h-3.5 w-3.5" />
-          <span>Add step</span>
+          <span>添加步骤</span>
         </Button>
       </div>
 
@@ -134,14 +133,14 @@ export const ApprovalPolicyStep = ({
                 <Input
                   value={s.name}
                   onChange={(e) => patchStep(s.key, { name: e.target.value })}
-                  placeholder={`Step ${idx + 1}`}
+                  placeholder={`步骤 ${idx + 1}`}
                   className="h-9 flex-1"
                 />
                 <Button
                   variant="ghost"
                   size="xs"
                   onClick={() => removeStep(s.key)}
-                  aria-label="Remove step"
+                  aria-label="移除步骤"
                 >
                   <XIcon className="h-3.5 w-3.5 text-label" />
                 </Button>
@@ -149,7 +148,7 @@ export const ApprovalPolicyStep = ({
 
               <div className="grid grid-cols-[1fr_140px] gap-3">
                 <Field>
-                  <FieldLabel htmlFor={`create-signer-approvers-${s.key}`}>Approvers</FieldLabel>
+                  <FieldLabel htmlFor={`create-signer-approvers-${s.key}`}>审批人</FieldLabel>
                   <FieldContent>
                     <Combobox
                       id={`create-signer-approvers-${s.key}`}
@@ -169,14 +168,14 @@ export const ApprovalPolicyStep = ({
                             .map((p) => p.value)
                         });
                       }}
-                      placeholder="Pick approvers from members..."
-                      emptyMessage="Add member users in the previous step first."
+                      placeholder="从成员中选择审批人..."
+                      emptyMessage="请先在上一步中添加成员用户。"
                     />
-                    <FieldDescription>Approvers must already be members.</FieldDescription>
+                    <FieldDescription>审批人必须已是成员。</FieldDescription>
                   </FieldContent>
                 </Field>
                 <Field>
-                  <FieldLabel>Required</FieldLabel>
+                  <FieldLabel>必填</FieldLabel>
                   <FieldContent>
                     <Input
                       type="number"
@@ -196,9 +195,9 @@ export const ApprovalPolicyStep = ({
         })}
       </div>
 
-      <div className="mt-6 text-sm font-semibold text-foreground">What an approval allows</div>
+      <div className="mt-6 text-sm font-semibold text-foreground">审批允许的操作</div>
       <p className="mb-3 text-xs text-label">
-        Once approval is granted, define how it can be used. At least one limit is required.
+        批准后，定义其使用方式。至少需要设置一项限制。
       </p>
 
       <div className="overflow-hidden rounded-md border border-border-subtle bg-surface-base/40">
@@ -206,9 +205,9 @@ export const ApprovalPolicyStep = ({
           <div className="flex min-w-0 items-start gap-3">
             <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-label" />
             <div className="min-w-0">
-              <div className="text-sm font-medium text-foreground">Signatures per approval</div>
+              <div className="text-sm font-medium text-foreground">每次审批的签名数</div>
               <p className="text-xs text-muted">
-                How many signatures one approval is good for. Leave empty for unlimited.
+                单次审批可授权的签名次数。留空表示不限制。
               </p>
             </div>
           </div>
@@ -222,7 +221,7 @@ export const ApprovalPolicyStep = ({
                 maxSignings: e.target.value ? Number(e.target.value) : null
               }))
             }
-            placeholder="Unlimited"
+            placeholder="无限"
             className="w-36"
           />
         </div>
@@ -230,10 +229,9 @@ export const ApprovalPolicyStep = ({
           <div className="flex min-w-0 items-start gap-3">
             <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-label" />
             <div className="min-w-0">
-              <div className="text-sm font-medium text-foreground">Signing window</div>
+              <div className="text-sm font-medium text-foreground">签名窗口期</div>
               <p className="text-xs text-muted">
-                The longest signing window a request can ask for. The window runs from the moment
-                the request is approved.
+                请求可申请的最长签名时间窗口。该时间窗口从请求获批之时起计算。
               </p>
             </div>
           </div>

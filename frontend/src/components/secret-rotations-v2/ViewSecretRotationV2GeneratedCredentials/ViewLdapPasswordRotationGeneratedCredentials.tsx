@@ -19,7 +19,7 @@ export const ViewLdapPasswordRotationGeneratedCredentials = ({
       activeCredentials={
         <>
           <CredentialDisplay label="DN/UPN">{activeCredentials?.dn}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Password">
+          <CredentialDisplay isSensitive label="密码">
             {activeCredentials?.password}
           </CredentialDisplay>
         </>
@@ -27,7 +27,7 @@ export const ViewLdapPasswordRotationGeneratedCredentials = ({
       inactiveCredentials={
         <>
           <CredentialDisplay label="DN/UPN">{inactiveCredentials?.dn}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Password">
+          <CredentialDisplay isSensitive label="密码">
             {inactiveCredentials?.password}
           </CredentialDisplay>
         </>

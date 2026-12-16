@@ -53,7 +53,7 @@ export const EditDynamicSecretForm = ({
   if (!dynamicSecret) {
     content = (
       <Alert variant="danger">
-        <AlertDescription>Unable to load this dynamic secret.</AlertDescription>
+        <AlertDescription>无法加载此动态密钥。</AlertDescription>
       </Alert>
     );
   } else {
@@ -73,7 +73,7 @@ export const EditDynamicSecretForm = ({
     ) : (
       <Alert variant="danger">
         <AlertDescription>
-          The {dynamicSecret.type} provider is not available in the shared provider registry.
+          该 {dynamicSecret.type} 提供程序在共享提供程序注册表中不可用。
         </AlertDescription>
       </Alert>
     );
@@ -84,8 +84,8 @@ export const EditDynamicSecretForm = ({
       <Sheet open={isOpen} onOpenChange={(open) => !open && requestDiscard()}>
         <SheetContent size="form">
           <SheetHeader>
-            <SheetTitle>Edit Dynamic Secret</SheetTitle>
-            <SheetDescription>Update dynamic secret parameters.</SheetDescription>
+            <SheetTitle>编辑动态密钥</SheetTitle>
+            <SheetDescription>更新动态密钥参数。</SheetDescription>
           </SheetHeader>
           {!isPending && content}
           {isPending && <PageLoader />}
@@ -95,8 +95,8 @@ export const EditDynamicSecretForm = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Dynamic Secret Changes?"
-        description="Your unsaved changes to this dynamic secret will be lost."
+        title="放弃动态密钥更改？"
+        description="您对此动态密钥未保存的更改将丢失。"
       />
     </>
   );

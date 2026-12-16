@@ -179,7 +179,7 @@ const MoveLocationLayout = ({
     <div
       className="grid min-w-0 grid-cols-[minmax(7.5rem,0.8fr)_minmax(0,1.2fr)] gap-2"
       role="group"
-      aria-label="Source location"
+      aria-label="源位置"
     >
       {sourceEnvironment}
       <StaticLocationValue accessibleLabel="Source folder">
@@ -191,13 +191,13 @@ const MoveLocationLayout = ({
       aria-hidden="true"
     >
       <span className="h-px bg-border" />
-      <span className="text-xs font-medium text-muted">Move to</span>
+      <span className="text-xs font-medium text-muted">移动到</span>
       <span className="h-px bg-border" />
     </div>
     <div
       className="grid min-w-0 grid-cols-[minmax(7.5rem,0.8fr)_minmax(0,1.2fr)] gap-2"
       role="group"
-      aria-label="Destination location"
+      aria-label="目标位置"
     >
       {destinationEnvironment}
       {destinationPath}
@@ -438,7 +438,7 @@ const DestinationPathField = ({
   return (
     <Field>
       <FieldLabel htmlFor={inputId} className={hideLabel ? "sr-only" : undefined}>
-        Destination folder
+        目标文件夹
       </FieldLabel>
       <FieldContent>
         <InputGroup data-disabled={isCreating || undefined}>
@@ -455,10 +455,10 @@ const DestinationPathField = ({
             isLoading={isCreating || isFolderTreePending}
             shouldFilter={false}
             includeMissingSelectedOptions={!inputPath}
-            placeholder="Select a destination folder..."
-            searchPlaceholder="Search or create a folder..."
+            placeholder="选择目标文件夹..."
+            searchPlaceholder="搜索或创建文件夹..."
             searchAriaLabel="Search destination folders"
-            emptyMessage="No folders found. Type a path to create one."
+            emptyMessage="未找到文件夹。输入路径以创建一个。"
             loadingMessage={isCreating ? "Creating folder..." : "Loading folders..."}
             getOptionValue={(option) =>
               option.kind === "create" ? `create:${option.secretPath}` : option.secretPath
@@ -480,7 +480,7 @@ const DestinationPathField = ({
                   className="max-w-56 truncate text-xs text-muted"
                   title={option.createDisabledReason}
                 >
-                  {option.createDisabledReason ?? "New Folder"}
+                  {option.createDisabledReason ?? "新建文件夹"}
                 </span>
               );
             }}
@@ -637,12 +637,12 @@ const getMoveSelectionCopy = ({
     Object.keys(secrets).length > 0 || Object.keys(rotations).length > 0;
 
   if (hasFolders && !hasSecretsOrRotations) {
-    return { title: "Move Folders", action: "Move Folders", noun: "folders" };
+    return { title: "移动文件夹", action: "Move Folders", noun: "folders" };
   }
   if (hasFolders && hasSecretsOrRotations) {
-    return { title: "Move Items", action: "Move Items", noun: "items" };
+    return { title: "移动条目", action: "Move Items", noun: "items" };
   }
-  return { title: "Move Secrets", action: "Move Secrets", noun: "secrets" };
+  return { title: "移动密钥", action: "Move Secrets", noun: "secrets" };
 };
 
 const singleEnvFormSchema = z.object({
@@ -695,7 +695,7 @@ const MoveResultsView = ({
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="outline" onClick={() => onComplete()}>
-            Close
+            关闭
           </Button>
         </DialogClose>
       </DialogFooter>
@@ -738,9 +738,9 @@ const MoveBlockAlerts = ({
     return (
       <Alert variant="danger">
         <CircleAlertIcon />
-        <AlertTitle>This move is not allowed</AlertTitle>
+        <AlertTitle>不允许此移动操作</AlertTitle>
         <AlertDescription>
-          You cannot move a folder into itself or one of its own subfolders.
+          无法将文件夹移动到其自身或其子文件夹中。
         </AlertDescription>
       </Alert>
     );
@@ -750,9 +750,9 @@ const MoveBlockAlerts = ({
     return (
       <Alert variant="danger">
         <CircleAlertIcon />
-        <AlertTitle>Could not verify the destination</AlertTitle>
+        <AlertTitle>无法验证目标位置</AlertTitle>
         <AlertDescription>
-          We could not verify whether the destination allows this move. Please try again.
+          无法验证目标位置是否允许此移动操作。请重试。
         </AlertDescription>
       </Alert>
     );
@@ -796,13 +796,12 @@ const FolderRbacPoliciesWarning = ({ folderNames }: { folderNames: string[] }) =
     <Alert variant="warning">
       <TriangleAlertIcon />
       <AlertTitle>
-        Folder permissions will move with {isSingle ? "this folder" : "these folders"}
+        文件夹权限将随以下对象迁移 {isSingle ? "此文件夹" : "这些文件夹"}
       </AlertTitle>
       <AlertDescription>
-        Folder-specific permissions are granted on{" "}
-        {folderNames.map((name) => `"${name}"`).join(", ")} or{" "}
-        {isSingle ? "one of its subfolders" : "their subfolders"}. Users and identities with this
-        access will keep it at the new location.
+        文件夹特定权限授予对象为{" "}
+        {folderNames.map((name) => `"${name}"`).join(", ")} 或{" "}
+        {isSingle ? "其子文件夹之一" : "其子文件夹"}。拥有此访问权限的用户和身份在新位置仍将保留该权限。
       </AlertDescription>
     </Alert>
   );
@@ -827,19 +826,19 @@ const OverwriteControl = ({
       disabled={isDisabled}
       onCheckedChange={onCheckedChange}
     />
-    <Label htmlFor={id}>Overwrite existing secrets</Label>
+    <Label htmlFor={id}>覆盖现有密钥</Label>
     <Tooltip>
       <TooltipTrigger asChild>
         <button
           type="button"
           className="rounded-sm text-muted focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label="About overwriting existing secrets"
+          aria-label="关于覆盖现有密钥"
         >
           <InfoIcon className="size-3.5" />
         </button>
       </TooltipTrigger>
       <TooltipContent>
-        Overwrite matching destination keys, including keys hidden by your access.
+        覆盖匹配的目标键，包括受您的访问权限隐藏的键。
       </TooltipContent>
     </Tooltip>
   </div>
@@ -950,7 +949,7 @@ const SingleEnvContent = ({
     if (!selectedPath) {
       createNotification({
         type: "error",
-        text: "You must specify a secret path to move the selected secrets to"
+        text: "必须指定要将所选密钥移动到的密钥路径"
       });
       return;
     }
@@ -973,7 +972,7 @@ const SingleEnvContent = ({
     if (!secretsToMove.length && !rotationsToMove.length && !foldersToMove.length) {
       createNotification({
         type: "info",
-        text: "Nothing selected to move in this environment"
+        text: "此环境中未选择要移动的内容"
       });
       return;
     }
@@ -1049,22 +1048,22 @@ const SingleEnvContent = ({
       if (isDestinationUpdated && isSourceUpdated) {
         createNotification({
           type: "success",
-          text: "Successfully moved selected secrets"
+          text: "成功移动所选密钥"
         });
       } else if (isDestinationUpdated) {
         createNotification({
           type: "info",
-          text: "Successfully created secrets in destination. A secret approval request has been generated for the source."
+          text: "已在目标位置成功创建密钥，并已为源位置生成密钥审批请求。"
         });
       } else if (isSourceUpdated) {
         createNotification({
           type: "info",
-          text: "A secret approval request has been generated in the destination"
+          text: "已在目标中生成密钥审批请求"
         });
       } else {
         createNotification({
           type: "info",
-          text: "A secret approval request has been generated in both the source and the destination."
+          text: "已在源和目标中分别生成密钥审批请求。"
         });
       }
     }
@@ -1072,9 +1071,7 @@ const SingleEnvContent = ({
     if (rotationSuccessCount > 0) {
       createNotification({
         type: "success",
-        text: `Successfully moved ${rotationSuccessCount} secret rotation${
-          rotationSuccessCount === 1 ? "" : "s"
-        }`
+        text: `已成功移动 ${rotationSuccessCount} 个密钥轮换${rotationSuccessCount === 1 ? "" : "s"}`
       });
     }
 
@@ -1083,10 +1080,8 @@ const SingleEnvContent = ({
         type: folderApprovalCount > 0 ? "info" : "success",
         text:
           folderApprovalCount > 0
-            ? `Moved ${folderSuccessCount} folder${
-                folderSuccessCount === 1 ? "" : "s"
-              }. Approval requests were generated for change-policy protected paths.`
-            : `Successfully moved ${folderSuccessCount} folder${folderSuccessCount === 1 ? "" : "s"}`
+            ? `已移动 ${folderSuccessCount} 个文件夹${folderSuccessCount === 1 ? "" : "s"}。已为受变更策略保护的路径生成审批请求。`
+            : `已成功移动 ${folderSuccessCount} 个文件夹${folderSuccessCount === 1 ? "" : "s"}`
       });
     }
 
@@ -1110,7 +1105,7 @@ const SingleEnvContent = ({
             render={({ field: { onChange, value } }) => (
               <Field>
                 <FieldLabel htmlFor="move-destination-environment" className="sr-only">
-                  Destination environment
+                  目标环境
                 </FieldLabel>
                 <FieldContent>
                   <Select value={value} onValueChange={onChange} disabled={isCreatingFolder}>
@@ -1183,7 +1178,7 @@ const SingleEnvContent = ({
         )}
         <DialogClose asChild>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -1385,7 +1380,7 @@ const MultiEnvContent = ({
     if (!selectedPath) {
       createNotification({
         type: "error",
-        text: "You must specify a secret path to move the selected secrets to"
+        text: "必须指定要将所选密钥移动到的密钥路径"
       });
       return;
     }
@@ -1601,7 +1596,7 @@ const MultiEnvContent = ({
     return (
       <div className="flex h-full flex-col items-center justify-center py-2.5">
         <LoaderCircleIcon className="size-8 animate-spin text-accent" />
-        <p className="mt-4 text-sm text-accent">Moving {moveCopy.noun}...</p>
+        <p className="mt-4 text-sm text-accent">正在移动 {moveCopy.noun}...</p>
       </div>
     );
   }
@@ -1612,13 +1607,13 @@ const MultiEnvContent = ({
         <MoveLocationLayout
           sourceEnvironment={
             <StaticLocationValue accessibleLabel="Source environments">
-              <span className="truncate">{environments.length} environments</span>
+              <span className="truncate">{environments.length} 环境</span>
             </StaticLocationValue>
           }
           sourceSecretPath={sourceSecretPath}
           destinationEnvironment={
             <StaticLocationValue accessibleLabel="Destination environments">
-              <span className="truncate">Same environments</span>
+              <span className="truncate">相同环境</span>
             </StaticLocationValue>
           }
           destinationPath={
@@ -1640,13 +1635,13 @@ const MultiEnvContent = ({
           }
         />
         <FieldDescription isOpen>
-          This will create one commit per selected environment.
+          这将为每个所选环境创建一个提交。
         </FieldDescription>
       </div>
       {Boolean(environmentsToBeSkipped.length) && (
         <Alert variant="danger">
           <CircleAlertIcon />
-          <AlertTitle>The following environments will not be affected</AlertTitle>
+          <AlertTitle>以下环境将不受影响</AlertTitle>
           <AlertDescription>
             <ul className="list-disc pl-4">
               {environmentsToBeSkipped.map((env) => (
@@ -1686,7 +1681,7 @@ const MultiEnvContent = ({
         )}
         <DialogClose asChild>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -1755,7 +1750,7 @@ const FolderMoveBlockedView = ({
     <div className="w-full">
       <Alert variant="danger">
         <CircleAlertIcon />
-        <AlertTitle>This folder can&apos;t be moved</AlertTitle>
+        <AlertTitle>无法移动此文件夹</AlertTitle>
         <AlertDescription>
           <ul className="list-disc pl-4">
             {blockedFolders.map((folder) => (
@@ -1767,7 +1762,7 @@ const FolderMoveBlockedView = ({
       <DialogFooter className="mt-6">
         <DialogClose asChild>
           <Button variant="outline" onClick={onClose}>
-            Close
+            关闭
           </Button>
         </DialogClose>
       </DialogFooter>
@@ -1820,7 +1815,7 @@ export const MoveSecretsModal = ({ isOpen, onOpenChange, visibleEnvs, ...props }
       return (
         <div className="flex h-full flex-col items-center justify-center py-2.5">
           <LoaderCircleIcon className="size-8 animate-spin text-accent" />
-          <p className="mt-4 text-sm text-accent">Checking whether this folder can be moved...</p>
+          <p className="mt-4 text-sm text-accent">正在检查是否可以移动此文件夹...</p>
         </div>
       );
     }
@@ -1866,7 +1861,7 @@ export const MoveSecretsModal = ({ isOpen, onOpenChange, visibleEnvs, ...props }
     >
       <DialogContent className="max-w-xl [&>*]:min-w-0">
         <DialogHeader>
-          <DialogTitle>{hasMoveResults ? "Move summary" : moveCopy.title}</DialogTitle>
+          <DialogTitle>{hasMoveResults ? "移动摘要" : moveCopy.title}</DialogTitle>
           <DialogDescription>{dialogDescription}</DialogDescription>
         </DialogHeader>
         {renderContent()}

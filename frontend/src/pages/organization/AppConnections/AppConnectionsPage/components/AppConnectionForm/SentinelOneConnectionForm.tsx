@@ -44,9 +44,9 @@ const formSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Enter the console URL, like https://usea1-acme.sentinelone.net")
-        .refine((value) => value.startsWith("https://"), "The console URL must use https"),
-      apiToken: z.string().trim().min(1, "API Token required")
+        .url("输入控制台 URL，例如 https://usea1-acme.sentinelone.net")
+        .refine((value) => value.startsWith("https://"), "控制台 URL 必须使用 https"),
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -76,21 +76,19 @@ export const SentinelOneConnectionForm = ({ appConnection, onSubmit }: Props) =>
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.SentinelOne].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.SentinelOne].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(SentinelOneConnectionMethod).map((method) => (
@@ -111,13 +109,13 @@ export const SentinelOneConnectionForm = ({ appConnection, onSubmit }: Props) =>
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Console URL
+                控制台 URL
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The address you open the SentinelOne management console at.
+                    您打开 SentinelOne 管理控制台的地址。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -138,14 +136,13 @@ export const SentinelOneConnectionForm = ({ appConnection, onSubmit }: Props) =>
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="api-token">
-                API Token
+                API 令牌
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The API token of a SentinelOne service user whose role can view endpoints, such
-                    as a custom role with only Endpoints &gt; View at Account scope.
+                    SentinelOne 服务用户的 API 令牌，该用户的角色需具备查看端点的权限（例如仅在账户作用域下拥有 Endpoints &gt; View 权限的自定义角色）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

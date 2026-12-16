@@ -62,7 +62,7 @@ export const DbtConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="instance-url">Instance URL</FieldLabel>
+              <FieldLabel htmlFor="instance-url">实例地址</FieldLabel>
               <Input
                 id="instance-url"
                 value={value}
@@ -81,7 +81,7 @@ export const DbtConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="account-id">Account ID</FieldLabel>
+              <FieldLabel htmlFor="account-id">账户 ID</FieldLabel>
               <Input
                 id="account-id"
                 value={value}
@@ -100,21 +100,20 @@ export const DbtConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Token Type
+                令牌类型
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The type of token you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Dbt].name}. This field cannot be changed after
-                    creation.
+                    您希望用于连接的令牌类型{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Dbt].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(DbtConnectionMethod).map((method) => {
@@ -136,7 +135,7 @@ export const DbtConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-token">API Token</FieldLabel>
+              <FieldLabel htmlFor="api-token">API 令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-token-error" : undefined}
                 id="api-token"

@@ -36,7 +36,7 @@ const openRouterInputFields = {
     .max(32)
     .refine(
       (value) => !value || /^\d+(\.\d+)?$/.test(value),
-      "Credit limit must be a non-negative number, such as 10 or 2.5"
+      "信用额度必须为非负数，例如 10 或 2.5"
     )
     .optional(),
   limitReset: z.union([z.nativeEnum(OpenRouterLimitReset), z.literal(OPEN_ROUTER_NO_LIMIT_RESET)]),
@@ -45,7 +45,7 @@ const openRouterInputFields = {
 
 const openRouterCreateInputsSchema = z.object({
   ...openRouterInputFields,
-  managementKey: z.string().trim().min(1, "Management key is required")
+  managementKey: z.string().trim().min(1, "管理密钥为必填项")
 });
 const openRouterEditInputsSchema = z.object({
   ...openRouterInputFields,

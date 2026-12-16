@@ -19,16 +19,16 @@ export const ViewGcpServiceAccountKeyRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Key ID">{activeCredentials?.keyId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Service Account Key">
+          <CredentialDisplay label="密钥 ID">{activeCredentials?.keyId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="服务账户密钥">
             {activeCredentials?.serviceAccountKey}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Key ID">{inactiveCredentials?.keyId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Service Account Key">
+          <CredentialDisplay label="密钥 ID">{inactiveCredentials?.keyId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="服务账户密钥">
             {inactiveCredentials?.serviceAccountKey}
           </CredentialDisplay>
         </>

@@ -45,7 +45,7 @@ export const RoleNode = ({
       <div className="flex h-14 w-full flex-col items-center justify-center rounded-md border border-border bg-card px-2 py-3 transition-opacity duration-300 motion-reduce:transition-none">
         <div className="flex items-center gap-2 text-foreground">
           {getSubjectIcon(subject)}
-          <span className="text-sm">{formatLabel(subject)} Access</span>
+          <span className="text-sm">{formatLabel(subject)} 访问</span>
         </div>
       </div>
       <Handle

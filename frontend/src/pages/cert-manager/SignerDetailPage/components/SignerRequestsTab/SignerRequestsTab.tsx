@@ -154,7 +154,7 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
         }
       );
     }
-    return { label: req.requesterName || "Unknown", kind: "user" };
+    return { label: req.requesterName || "未知", kind: "user" };
   };
 
   useEffect(() => {
@@ -167,28 +167,28 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
     <TooltipProvider>
       <Card>
         <CardHeader>
-          <CardTitle>Requests</CardTitle>
+          <CardTitle>请求</CardTitle>
           <CardDescription>
-            See who can sign right now, and any past requests ever made.
+            查看当前谁可以签名，以及过去发出的所有请求。
           </CardDescription>
           <CardAction>
             <div className="flex items-center gap-2">
               {hasPolicy &&
                 (canPreApprove ? (
                   <Button variant="outline" onClick={() => setIsPreApproveOpen(true)}>
-                    Pre-approve signing
+                    预审批签名
                   </Button>
                 ) : (
                   canRequestSign && (
                     <Button variant="outline" onClick={() => setIsRequestOpen(true)}>
-                      Request to sign
+                      请求签名
                     </Button>
                   )
                 ))}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <IconButton
-                    aria-label="Filter requests"
+                    aria-label="筛选请求"
                     variant={isTableFiltered ? "project" : "outline"}
                     className={twMerge(isTableFiltered && "text-project")}
                   >
@@ -196,7 +196,7 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
                   </IconButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" sideOffset={2}>
-                  <DropdownMenuLabel>Status</DropdownMenuLabel>
+                  <DropdownMenuLabel>状态</DropdownMenuLabel>
                   {FILTER_OPTIONS.map((opt) => (
                     <DropdownMenuCheckboxItem
                       key={opt.value}
@@ -218,14 +218,14 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
           {totalCount === 0 ? (
             <Empty className="border border-solid">
               <EmptyHeader>
-                <EmptyTitle>{hasPolicy ? "No requests" : "No approval policy"}</EmptyTitle>
+                <EmptyTitle>{hasPolicy ? "暂无请求" : "无审批策略"}</EmptyTitle>
                 <EmptyDescription>
                   {/* eslint-disable-next-line no-nested-ternary */}
                   {!hasPolicy
-                    ? "No approval policy is in place — any member can sign directly without requesting approval."
+                    ? "未配置审批策略 —— 任何成员均可直接签名，无需请求审批。"
                     : canRequestSign
-                      ? "Open a request to sign to get started."
-                      : "Once requests are opened, they will appear here."}
+                      ? "发起签名请求即可开始使用。"
+                      : "请求创建后将显示在此处。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -233,10 +233,10 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Member</TableHead>
-                  <TableHead className="w-28">Status</TableHead>
-                  <TableHead className="w-32">When</TableHead>
-                  <TableHead className="w-44">Expires</TableHead>
+                  <TableHead>成员</TableHead>
+                  <TableHead className="w-28">状态</TableHead>
+                  <TableHead className="w-32">时间</TableHead>
+                  <TableHead className="w-44">到期</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -282,7 +282,7 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
                                   <TooltipTrigger asChild>
                                     <span
                                       className="inline-flex max-w-full items-center gap-1 align-middle"
-                                      aria-label={`Reason: ${req.justification}`}
+                                      aria-label={`原因：${req.justification}`}
                                     >
                                       <MessageSquareTextIcon
                                         className="size-3 shrink-0"
@@ -293,7 +293,7 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-md break-words whitespace-pre-wrap">
                                     <span className="block text-[10px] tracking-wide text-muted uppercase">
-                                      Reason
+                                      原因
                                     </span>
                                     {req.justification}
                                   </TooltipContent>
@@ -331,8 +331,8 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
                                 onClick={() => setRevokeTarget(req)}
                                 aria-label={
                                   req.status === SignerRequestStatus.Pending
-                                    ? "Cancel the pending request"
-                                    : "Cancel the active approval"
+                                    ? "取消待处理的请求"
+                                    : "取消当前审批"
                                 }
                                 className="opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100"
                               >
@@ -341,8 +341,8 @@ export const SignerRequestsTab = ({ signerId, canPreApprove, canRequestSign }: P
                             </TooltipTrigger>
                             <TooltipContent>
                               {req.status === SignerRequestStatus.Pending
-                                ? "Cancel the pending request"
-                                : "Cancel the active approval"}
+                                ? "取消待处理的请求"
+                                : "取消当前审批"}
                             </TooltipContent>
                           </Tooltip>
                         )}

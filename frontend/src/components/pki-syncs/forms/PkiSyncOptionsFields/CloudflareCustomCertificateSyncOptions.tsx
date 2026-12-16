@@ -34,16 +34,13 @@ export const CloudflareCustomCertificateSyncOptions = () => {
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Bundle method
+            Bundle 方式
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                How Cloudflare builds the chain it serves. Compatible and Modern may replace or drop
-                the intermediates you upload. User-defined serves the uploaded chain exactly, which
-                is required for certificates from a CA that is not publicly trusted. Automatic uses
-                User-defined for certificates from an Infisical CA and Compatible for all others.
+                Cloudflare 构建所提供证书链的方式。Compatible 和 Modern 可能会替换或丢弃您上传的中间证书。User-defined 会原样提供您上传的证书链，这对于非公开受信任 CA 签发的证书是必需的。Automatic 会对 Infisical CA 签发的证书使用 User-defined，对其他所有证书使用 Compatible。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>

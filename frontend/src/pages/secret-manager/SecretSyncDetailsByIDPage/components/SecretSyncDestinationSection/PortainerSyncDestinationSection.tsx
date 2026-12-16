@@ -27,11 +27,11 @@ export const PortainerSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environmentName ?? destinationConfig.environmentId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Stack</DetailLabel>
+        <DetailLabel>堆栈</DetailLabel>
         <DetailValue>{stackName ?? destinationConfig.stackId}</DetailValue>
       </Detail>
     </>

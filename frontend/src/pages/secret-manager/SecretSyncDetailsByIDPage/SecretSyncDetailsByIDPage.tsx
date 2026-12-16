@@ -67,7 +67,7 @@ const PageContent = () => {
               <BanIcon />
             </EmptyMedia>
             <EmptyTitle>
-              Could not find {SECRET_SYNC_MAP[destination].name ?? "Secret"} Sync with ID {syncId}
+              未找到 {SECRET_SYNC_MAP[destination].name ?? "密钥"} 同步 ID {syncId}
             </EmptyTitle>
           </EmptyHeader>
         </Empty>
@@ -90,11 +90,11 @@ const PageContent = () => {
             className="mb-4 flex w-fit items-center gap-x-1 text-sm text-muted transition duration-100 hover:text-muted/80"
           >
             <ChevronLeftIcon className="size-4" />
-            Secret Syncs
+            密钥同步
           </Link>
           <div className="mb-6 flex w-full items-center gap-3">
             <ProviderIcon
-              alt={`${destinationDetails.name} sync`}
+              alt={`${destinationDetails.name} 同步`}
               icon={destinationDetails.image}
               className="mt-1.5 ml-1 w-12"
             />
@@ -103,7 +103,7 @@ const PageContent = () => {
                 {secretSync.name}
               </p>
               <p className="mt-1 leading-3 text-accent">
-                {secretSync.description || `${destinationDetails.name} Sync`}
+                {secretSync.description || `${destinationDetails.name} 同步`}
               </p>
             </div>
             <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">
@@ -115,7 +115,7 @@ const PageContent = () => {
             <div className="mr-4 w-96">
               <Card>
                 <CardHeader className="border-b">
-                  <CardTitle>Details</CardTitle>
+                  <CardTitle>详情</CardTitle>
                   <CardAction>
                     <SecretSyncActionTriggers secretSync={secretSync} onEdit={handleEdit} />
                   </CardAction>
@@ -148,7 +148,7 @@ const PageContent = () => {
 export const SecretSyncDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Secret Sync" />
+      <PageTitle title="密钥同步" />
       <link rel="icon" href="/infisical.ico" />
       <ProjectPermissionCan
         renderGuardBanner

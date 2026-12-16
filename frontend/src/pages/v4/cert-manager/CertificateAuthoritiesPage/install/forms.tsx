@@ -59,16 +59,16 @@ const PathLengthField = ({
   placeholder?: string;
 }) => (
   <Field
-    label="Path length"
+    label="路径长度"
     description={
       locked !== undefined
-        ? "Matches this CA's current certificate and can't be changed."
-        : "How many intermediate CAs may follow this CA in the chain. -1 means no limit."
+        ? "与此 CA 当前的证书匹配，且无法更改。"
+        : "证书链中此 CA 之后可跟随的中间 CA 数量。-1 表示不限制。"
     }
     error={error}
   >
     <Select
-      aria-label="Path length"
+      aria-label="路径长度"
       value={value}
       placeholder={placeholder}
       invalid={Boolean(error)}
@@ -165,7 +165,7 @@ export const InternalInstallForm = ({
     >
       <Stack gap={16}>
         <Field
-          label="Parent CA"
+          label="上级 CA"
           error={
             errors.parent ??
             (loadError ? "Couldn't load the CAs that can sign this one" : undefined)
@@ -178,8 +178,8 @@ export const InternalInstallForm = ({
             <Skeleton height={32} />
           ) : (
             <Combobox
-              label="Parent CA"
-              placeholder="Select a parent CA"
+              label="上级 CA"
+              placeholder="选择父级 CA"
               value={parent?.id ?? ""}
               invalid={Boolean(errors.parent)}
               options={parents.map((entry) => ({
@@ -195,7 +195,7 @@ export const InternalInstallForm = ({
             />
           )}
         </Field>
-        <Field label="Valid until" error={errors.notAfter}>
+        <Field label="有效期至" error={errors.notAfter}>
           <DatePicker
             value={validUntil ? parseISO(validUntil) : undefined}
             disabled={[
@@ -205,9 +205,9 @@ export const InternalInstallForm = ({
             onValueChange={(date) => setNotAfter(date ? format(date, "yyyy-MM-dd") : "")}
           />
         </Field>
-        <Field label="Path length">
+        <Field label="路径长度">
           <Combobox
-            label="Path length"
+            label="路径长度"
             value={pathLength}
             options={pathOptions(pathChoices)}
             onValueChange={setMaxPathLength}
@@ -264,12 +264,12 @@ export const ManualInstallForm = ({ caId, formId, onPendingChange, onDone }: Ins
           onChange={setChosenPathLength}
           locked={locked}
           error={errors.maxPathLength}
-          placeholder="Select a path length"
+          placeholder="选择路径长度"
         />
         {maxPathLength !== "" && (
           <Field
-            label="Certificate signing request"
-            description="Sign it with your own CA, then paste the result below."
+            label="证书签名请求"
+            description="使用您自己的 CA 对其签名，然后将结果粘贴到下方。"
             wide
             help={
               <Button
@@ -280,13 +280,13 @@ export const ManualInstallForm = ({ caId, formId, onPendingChange, onDone }: Ins
                 disabledReason={csr ? undefined : "The CSR is still being generated"}
                 onClick={() => csr && downloadTxtFile("csr.pem", csr)}
               >
-                Download CSR
+                下载 CSR
               </Button>
             }
           >
             {csr && (
               <Snippet
-                label="Certificate signing request"
+                label="证书签名请求"
                 copyLabel="Copy CSR"
                 value={csr}
                 maxLines={6}
@@ -296,27 +296,27 @@ export const ManualInstallForm = ({ caId, formId, onPendingChange, onDone }: Ins
             {!csr && csrPending && <Skeleton height={96} />}
             {!csr && !csrPending && csrError ? (
               <Alert tone="bad">
-                {errorMessage(csrError) ?? "The CSR could not be generated."}
+                {errorMessage(csrError) ?? "无法生成 CSR。"}
               </Alert>
             ) : null}
           </Field>
         )}
-        <Field label="Certificate body" error={errors.certificate} wide>
+        <Field label="证书正文" error={errors.certificate} wide>
           <Textarea
             mono
             rows={6}
             value={certificate}
-            placeholder="PEM-encoded certificate"
+            placeholder="PEM 编码的证书"
             aria-invalid={Boolean(errors.certificate) || undefined}
             onChange={(event) => setCertificate(event.target.value)}
           />
         </Field>
-        <Field label="Certificate chain" error={errors.certificateChain} wide>
+        <Field label="证书链" error={errors.certificateChain} wide>
           <Textarea
             mono
             rows={6}
             value={certificateChain}
-            placeholder="PEM-encoded certificate chain"
+            placeholder="PEM 编码的证书链"
             aria-invalid={Boolean(errors.certificateChain) || undefined}
             onChange={(event) => setCertificateChain(event.target.value)}
           />
@@ -361,8 +361,8 @@ export const ConnectionField = ({
           disabled={disabled}
           loading={isPending}
           invalid={Boolean(error)}
-          placeholder="Select a connection"
-          emptyText="No connections yet."
+          placeholder="选择连接"
+          emptyText="暂无连接。"
           options={[
             ...connections,
             ...create.created.filter((entry) => !connections.some(({ id }) => id === entry.id))
@@ -476,7 +476,7 @@ export const VenafiInstallForm = ({
         <ConnectionField
           app={AppConnection.Venafi}
           projectId={projectId}
-          label="Venafi connection"
+          label="Venafi 连接"
           value={appConnectionId}
           error={errors.appConnectionId}
           onChange={(id) => {
@@ -485,14 +485,14 @@ export const VenafiInstallForm = ({
             setIssuingTemplateId("");
           }}
         />
-        <Field label="Application" error={errors.applicationId}>
+        <Field label="应用" error={errors.applicationId}>
           <Combobox
-            label="Application"
+            label="应用"
             value={applicationId}
             disabled={!appConnectionId}
             loading={Boolean(appConnectionId) && applicationsPending}
             invalid={Boolean(errors.applicationId)}
-            placeholder={appConnectionId ? "Select an application" : "Select a connection first"}
+            placeholder={appConnectionId ? "选择应用" : "请先选择一个连接"}
             options={applications.map((entry) => ({ value: entry.id, label: entry.name }))}
             onValueChange={(next) => {
               setApplicationId(next);
@@ -500,24 +500,24 @@ export const VenafiInstallForm = ({
             }}
           />
         </Field>
-        <Field label="Issuing template" error={errors.issuingTemplateId}>
+        <Field label="签发模板" error={errors.issuingTemplateId}>
           <Combobox
-            label="Issuing template"
+            label="签发模板"
             value={issuingTemplateId}
             disabled={!applicationId}
             loading={Boolean(applicationId) && templatesPending}
             invalid={Boolean(errors.issuingTemplateId)}
             placeholder={
-              applicationId ? "Select an issuing template" : "Select an application first"
+              applicationId ? "选择签发模板" : "请先选择一个应用"
             }
             options={templates.map((entry) => ({ value: entry.id, label: entry.name }))}
             onValueChange={setIssuingTemplateId}
           />
         </Field>
         <Field
-          label="Validity period (days)"
+          label="有效期（天）"
           optional
-          description="How many days the certificate is valid."
+          description="证书的有效天数。"
           error={errors.validityPeriod}
         >
           <Input
@@ -585,7 +585,7 @@ export const AzureAdcsInstallForm = ({
         <ConnectionField
           app={AppConnection.AzureADCS}
           projectId={projectId}
-          label="Azure AD CS connection"
+          label="Azure AD CS 连接"
           value={appConnectionId}
           error={errors.appConnectionId}
           onChange={(id) => {
@@ -593,22 +593,22 @@ export const AzureAdcsInstallForm = ({
             setTemplate("");
           }}
         />
-        <Field label="Certificate template" error={errors.template}>
+        <Field label="证书模板" error={errors.template}>
           <Combobox
-            label="Certificate template"
+            label="证书模板"
             value={template}
             disabled={!appConnectionId}
             loading={Boolean(appConnectionId) && templatesPending}
             invalid={Boolean(errors.template)}
-            placeholder={appConnectionId ? "Select a template" : "Select a connection first"}
+            placeholder={appConnectionId ? "选择模板" : "请先选择一个连接"}
             options={templates.map((entry) => ({ value: entry, label: entry }))}
             onValueChange={setTemplate}
           />
         </Field>
         <Field
-          label="Validity period (days)"
+          label="有效期（天）"
           optional
-          description="How many days the certificate is valid."
+          description="证书的有效天数。"
           error={errors.validityPeriod}
         >
           <Input
@@ -666,7 +666,7 @@ export const AdcsNativeInstallForm = ({
         <ConnectionField
           app={AppConnection.ADCS}
           projectId={projectId}
-          label="Microsoft ADCS connection"
+          label="Microsoft ADCS 连接"
           value={appConnectionId}
           error={errors.appConnectionId}
           onChange={(id) => {
@@ -675,27 +675,27 @@ export const AdcsNativeInstallForm = ({
           }}
         />
         {templates.length > 0 || loadingTemplates ? (
-          <Field label="Certificate template" error={errors.template}>
+          <Field label="证书模板" error={errors.template}>
             <Combobox
-              label="Certificate template"
+              label="证书模板"
               value={template}
               disabled={loadingTemplates}
               loading={loadingTemplates}
               invalid={Boolean(errors.template)}
-              placeholder={loadingTemplates ? "Loading templates" : "Select a template"}
+              placeholder={loadingTemplates ? "正在加载模板" : "选择模板"}
               options={templates.map((entry) => ({ value: entry.name, label: entry.name }))}
               onValueChange={setTemplate}
             />
           </Field>
         ) : (
           <Field
-            label="Certificate template"
-            description="The subordinate CA template name, for example SubCA."
+            label="证书模板"
+            description="下级 CA 模板名称，例如 SubCA。"
             error={errors.template}
           >
             <Input
               value={template}
-              placeholder="SubCA"
+              placeholder="子 CA"
               invalid={Boolean(errors.template)}
               onChange={(event) => setTemplate(event.target.value)}
             />

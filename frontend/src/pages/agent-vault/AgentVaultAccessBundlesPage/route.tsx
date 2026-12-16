@@ -11,6 +11,6 @@ export const Route = createFileRoute(
   component: AgentVaultAccessBundlesPage,
   validateSearch: zodValidator(agentVaultCreateIntentSearchParams),
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Access Bundles" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "访问包" }] };
   }
 });

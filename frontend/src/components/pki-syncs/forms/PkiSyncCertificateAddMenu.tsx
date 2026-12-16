@@ -67,7 +67,7 @@ export const PkiSyncCertificateAddMenu = ({ applicationId, onOpenPicker }: Props
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" size="sm">
           <PlusIcon className="size-3.5" />
-          Add Filter
+          添加筛选条件
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">

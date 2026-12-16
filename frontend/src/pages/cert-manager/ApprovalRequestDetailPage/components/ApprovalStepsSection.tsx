@@ -66,7 +66,7 @@ export const ApprovalStepsSection = ({ request }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Approval Workflow</CardTitle>
+        <CardTitle>审批工作流</CardTitle>
       </CardHeader>
       <CardContent>
         <TooltipProvider>
@@ -76,9 +76,9 @@ export const ApprovalStepsSection = ({ request }: Props) => {
                 <CheckCircle2 className="h-4 w-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-medium text-foreground">Pre-approved</p>
+                <p className="text-sm font-medium text-foreground">已预审批</p>
                 <p className="mt-0.5 text-xs text-muted">
-                  An Administrator pre-approved this request.
+                  管理员已预先批准此请求。
                 </p>
               </div>
             </div>
@@ -110,17 +110,17 @@ export const ApprovalStepsSection = ({ request }: Props) => {
                         <span
                           className={`text-sm font-medium ${isCurrentStep || isCompleted ? "text-foreground" : "text-muted"}`}
                         >
-                          {step.name || `Step ${index + 1}`}
+                          {step.name || `步骤 ${index + 1}`}
                         </span>
                         {isCurrentStep && (
                           <Badge variant="project" className="text-xs">
-                            Current
+                            当前
                           </Badge>
                         )}
                       </div>
                       <p className="mt-0.5 text-xs text-muted">
-                        {step.requiredApprovals} approval{step.requiredApprovals > 1 ? "s" : ""}{" "}
-                        required
+                        {step.requiredApprovals} 审批{step.requiredApprovals > 1 ? "s" : ""}{" "}
+                        必填
                       </p>
 
                       <div className="mt-2 space-y-1">
@@ -142,8 +142,8 @@ export const ApprovalStepsSection = ({ request }: Props) => {
                               <span className="flex-1">
                                 {getApproverLabel(approver.id, approver.type)}
                               </span>
-                              {isApproved && <Badge variant="success">Approved</Badge>}
-                              {isRejected && <Badge variant="danger">Rejected</Badge>}
+                              {isApproved && <Badge variant="success">已批准</Badge>}
+                              {isRejected && <Badge variant="danger">已拒绝</Badge>}
                               {hasComment && (
                                 <Tooltip>
                                   <TooltipTrigger>

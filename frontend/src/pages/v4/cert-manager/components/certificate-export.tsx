@@ -178,7 +178,7 @@ const ExportCertificateForm = ({
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title={`Export ${name}`}
+        title={`导出 ${name}`}
         open
         onOpenChange={(next) => {
           if (next || exporter.isPending) return;
@@ -188,18 +188,18 @@ const ExportCertificateForm = ({
         onComplete={submit}
         steps={[
           {
-            title: "Export",
+            title: "导出",
             completeIcon: "download",
             disabledReason: stepDisabledReason,
             validate,
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Format"
+                  label="格式"
                   description={hasCompositeInChain ? COMPOSITE_PKCS12_BLOCK : undefined}
                 >
                   <Select
-                    label="Format"
+                    label="格式"
                     value={format}
                     onChange={(next) => setFormat(next as TCertificateExportFormat)}
                     options={[
@@ -214,7 +214,7 @@ const ExportCertificateForm = ({
                       {
                         value: "pkcs12",
                         label: exportFormatLabel.pkcs12,
-                        description: pkcs12SelectBlock ?? "Includes the private key",
+                        description: pkcs12SelectBlock ?? "包含私钥",
                         disabled: Boolean(pkcs12SelectBlock)
                       }
                     ]}
@@ -226,14 +226,14 @@ const ExportCertificateForm = ({
                 {format === "pkcs12" && !hasCompositeInChain && !chainCheckError && (
                   <>
                     <PasswordField
-                      label="Keystore password"
+                      label="密钥库密码"
                       value={password}
                       policy={policy ?? { requirements: [] }}
                       registration={passwordRegistration}
                       error={errors.password}
                       submitCount={attempts}
                     />
-                    <Field label="Alias" error={errors.alias}>
+                    <Field label="别名" error={errors.alias}>
                       <Input
                         value={alias}
                         autoComplete="off"
@@ -253,7 +253,7 @@ const ExportCertificateForm = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The keystore password and alias will be lost."
+        description="密钥库密码和别名将会丢失。"
       />
     </>
   );

@@ -227,17 +227,17 @@ export const ProjectAccessError = ({ projectId: projectIdProp }: ProjectAccessEr
     <ErrorPageFrame
       pageTitle="Access Restricted"
       badgeIcon={<UserXIcon />}
-      badgeText="403 · Access Restricted"
+      badgeText="403 · 访问受限"
       heading={
         <>
-          Members only.
+          仅限成员。
           <br />
-          <span className="text-2xl">You&rsquo;re not on the list yet.</span>
+          <span className="text-2xl">您暂未在列表中。</span>
         </>
       }
       description={
         <>
-          You&rsquo;re not currently a member of {accessTargetName}.{" "}
+          您当前尚未加入 {accessTargetName}.{" "}
           {(() => {
             if (canJoinAsAdmin) {
               if (isJoinUnavailable) return lookupFailedCopy("joining");
@@ -279,14 +279,14 @@ export const ProjectAccessError = ({ projectId: projectIdProp }: ProjectAccessEr
             <Button variant="outline" asChild>
               <Link {...productSettingsLink}>
                 <SlidersHorizontalIcon />
-                Manage Projects
+                管理项目
               </Link>
             </Button>
           )}
           <Button variant={canJoinAsAdmin || canRequestAccess ? "outline" : "project"} asChild>
             <Link to="/">
               <HouseIcon />
-              Back to Home
+              返回首页
             </Link>
           </Button>
         </>
@@ -294,7 +294,7 @@ export const ProjectAccessError = ({ projectId: projectIdProp }: ProjectAccessEr
       statusRows={[
         {
           icon: <UserXIcon />,
-          label: "Membership",
+          label: "成员身份",
           state: "Not found (403)",
           tone: "warning"
         }

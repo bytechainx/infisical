@@ -21,7 +21,7 @@ export function CloudflareCustomCertificateFields() {
       <PkiSyncConnectionField onChange={() => setValue("destinationConfig.zoneId", "")} />
       <ListField
         name="destinationConfig.zoneId"
-        label="Zone"
+        label="区域"
         help="The Cloudflare zone (domain) the custom SSL certificate is uploaded to."
         options={(zones.data ?? []).map((zone) => ({
           value: zone.id,
@@ -31,7 +31,7 @@ export function CloudflareCustomCertificateFields() {
         loading={zones.isPending && enabled}
         disabled={!connectionId}
         placeholder={connectionPlaceholder(connectionId, "Select a zone")}
-        emptyText="No zones found."
+        emptyText="未找到任何区域。"
       />
     </Stack>
   );
@@ -58,7 +58,7 @@ export function KempLoadMasterFields() {
       />
       <ListField
         name="destinationConfig.virtualServiceId"
-        label="Virtual service"
+        label="虚拟服务"
         optional
         clearable
         help="The Virtual Service to bind the certificate to. Leave unset to only import the certificate."
@@ -70,7 +70,7 @@ export function KempLoadMasterFields() {
         loading={virtualServices.isPending && enabled}
         disabled={!connectionId}
         placeholder={connectionPlaceholder(connectionId, "Leave unset to import certificate only")}
-        emptyText="No virtual services found."
+        emptyText="未找到虚拟服务。"
         onSelect={(value) => {
           if (!value) setValue("destinationConfig.virtualServiceId", undefined);
         }}
@@ -99,7 +99,7 @@ export function ImpervaFields() {
       />
       <ListField
         name="destinationConfig.siteId"
-        label="Website"
+        label="网站"
         help="The Imperva website that receives the custom certificate. Imperva holds one custom certificate per website, so this sync carries a single certificate."
         options={(sites.data ?? []).map((site) => ({
           value: site.id,
@@ -115,7 +115,7 @@ export function ImpervaFields() {
         )}
         disabled={!connectionId}
         placeholder={connectionPlaceholder(connectionId, "Select a website")}
-        emptyText="No websites found."
+        emptyText="未找到网站。"
         onSelect={(siteId) =>
           setValue(
             "destinationConfig.siteName",
@@ -145,7 +145,7 @@ export function NutanixPrismCentralFields() {
       />
       <ListField
         name="destinationConfig.clusterId"
-        label="Target cluster"
+        label="目标集群"
         help="The Nutanix cluster that receives the certificate."
         options={(clusters.data ?? []).map((cluster) => ({
           value: cluster.id,
@@ -161,7 +161,7 @@ export function NutanixPrismCentralFields() {
         )}
         disabled={!connectionId || loading}
         placeholder={connectionPlaceholder(connectionId, "Select a cluster")}
-        emptyText="No clusters found."
+        emptyText="未找到集群。"
         onSelect={(clusterId) =>
           setValue(
             "destinationConfig.clusterName",

@@ -23,9 +23,9 @@ export const CloudflareR2AccessKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Token Name">{parameters.name}</ReviewField>
-        <ReviewField label="Buckets">
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="令牌名称">{parameters.name}</ReviewField>
+        <ReviewField label="存储桶">
           <div className="flex flex-wrap items-center gap-2">
             {parameters.buckets.map((bucket) => (
               <Badge key={r2BucketKey(bucket)} variant="neutral">
@@ -34,19 +34,19 @@ export const CloudflareR2AccessKeyRotationReviewFields = () => {
             ))}
           </div>
         </ReviewField>
-        <ReviewField label="Access Level">
+        <ReviewField label="访问级别">
           {CLOUDFLARE_R2_ACCESS_LEVEL_MAP[parameters.accessLevel]}
         </ReviewField>
         {Boolean(parameters.allowedIps?.length) && (
-          <ReviewField label="Allowed IPs">{parameters.allowedIps?.join(", ")}</ReviewField>
+          <ReviewField label="允许的 IP">{parameters.allowedIps?.join(", ")}</ReviewField>
         )}
         {Boolean(parameters.disallowedIps?.length) && (
-          <ReviewField label="Disallowed IPs">{parameters.disallowedIps?.join(", ")}</ReviewField>
+          <ReviewField label="禁止的 IP">{parameters.disallowedIps?.join(", ")}</ReviewField>
         )}
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Access Key ID">{accessKeyId}</ReviewField>
-        <ReviewField label="Secret Access Key">{secretAccessKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="访问密钥 ID">{accessKeyId}</ReviewField>
+        <ReviewField label="密钥访问密钥">{secretAccessKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

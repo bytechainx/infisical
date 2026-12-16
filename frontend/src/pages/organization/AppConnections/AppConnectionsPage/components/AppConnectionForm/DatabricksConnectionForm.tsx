@@ -93,10 +93,9 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
 
             return (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <FieldDescription>
-                  Route requests through a Gateway when your Databricks workspace is not reachable
-                  from the internet.
+                  当您的 Databricks 工作空间无法从互联网访问时，通过网关路由请求。
                 </FieldDescription>
                 {isAllowed ? (
                   picker
@@ -106,8 +105,7 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
                       <span className="block w-full cursor-not-allowed">{picker}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -121,21 +119,20 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Databricks].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Databricks].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(DatabricksConnectionMethod).map((method) => {
@@ -157,7 +154,7 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="workspace-url">Workspace URL</FieldLabel>
+              <FieldLabel htmlFor="workspace-url">工作空间 URL</FieldLabel>
               <Input
                 id="workspace-url"
                 {...field}
@@ -174,7 +171,7 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="client-id">Client ID</FieldLabel>
+              <FieldLabel htmlFor="client-id">客户端 ID</FieldLabel>
               <Input
                 id="client-id"
                 {...field}
@@ -191,7 +188,7 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="client-secret">Client Secret</FieldLabel>
+              <FieldLabel htmlFor="client-secret">客户端密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "client-secret-error" : undefined}
                 id="client-secret"
@@ -210,15 +207,13 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="scopes">
-                Scopes <span className="text-muted">(optional)</span>
+                范围 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The OAuth scopes assigned to the client secret. Secret syncs require
-                    &apos;secrets&apos;, and secret rotations require &apos;authentication&apos; and
-                    &apos;scim&apos;.
+                    分配给客户端密钥的 OAuth 作用域。密钥同步需要 'secrets'，密钥轮换需要 'authentication' 和 'scim'。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -240,7 +235,7 @@ export const DatabricksConnectionForm = ({ appConnection, onSubmit }: Props) => 
                         {scope}: {SCOPE_DESCRIPTIONS[scope]}
                       </span>
                     ))
-                  : "Infisical will request all-apis, which allows every API the service principal can access."}
+                  : "Infisical 将请求 all-apis，这将允许访问该服务主体可访问的所有 API。"}
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>

@@ -55,7 +55,7 @@ export const delegationSubjects = (
     type: AgentVaultMemberType.Group as const,
     id: group.id,
     name: group.name,
-    subtitle: "Group",
+    subtitle: "组",
     addedAt: group.addedAt,
     ...missingAccessOf(group)
   })),
@@ -117,12 +117,12 @@ export const MissingAccessHint = ({
       <HoverCardTrigger asChild>
         <button type="button" className={styles.hint}>
           <Icon name={kinds[0].icon} size="var(--cipher-size-icon-caption)" />
-          {`${kinds.map((kind) => countOf(kind.count, kind.noun)).join(", ")} excluded`}
+          {`已排除 ${kinds.map((kind) => countOf(kind.count, kind.noun)).join(", ")}`}
         </button>
       </HoverCardTrigger>
       <HoverCardContent align="end">
         <div className={styles.hintBody}>
-          <Muted>{`Sessions on behalf of ${onBehalfOf} can't use these, because "${machineIdentityName}" isn't granted them.`}</Muted>
+          <Muted>{`代表 ${onBehalfOf} 发起的会话无法使用这些权限，因为尚未授予“${machineIdentityName}”。`}</Muted>
           <ul className={styles.bundleList}>
             {bundles.map((bundle) => (
               <li key={bundle.id}>
@@ -137,18 +137,16 @@ export const MissingAccessHint = ({
               </li>
             ))}
             {services.map((service) => (
-              <li key={service.id}>{`${service.name} (service)`}</li>
+              <li key={service.id}>{`${service.name}（服务）`}</li>
             ))}
             {skills.map((skill) => (
-              <li key={skill.id}>{`${skill.name} (skill)`}</li>
+              <li key={skill.id}>{`${skill.name}（技能）`}</li>
             ))}
           </ul>
           <Muted>
-            {`To include one, grant it to "${machineIdentityName}" from its access settings.${
-              services.length || skills.length
+            {`如需包含，请在其访问设置中将其授予“${machineIdentityName}”。${services.length || skills.length
                 ? " Grant a service or skill on its own, not through an access bundle."
-                : ""
-            }`}
+                : ""}`}
           </Muted>
         </div>
       </HoverCardContent>

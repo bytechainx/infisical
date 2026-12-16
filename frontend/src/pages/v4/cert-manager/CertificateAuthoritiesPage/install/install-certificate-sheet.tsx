@@ -46,19 +46,19 @@ const METHODS: {
   {
     value: "internal",
     name: "Infisical CA",
-    description: "Sign with an internal root or intermediate CA. No external setup needed.",
+    description: "使用内部根 CA 或中间 CA 进行签名。无需外部设置。",
     icon: "shield"
   },
   {
     value: "manual",
     name: "Manual",
-    description: "Download the CSR, sign it with your own CA, then upload the signed chain.",
+    description: "下载 CSR，使用您自己的 CA 对其签名，然后上传已签名的证书链。",
     icon: "file"
   },
   {
     value: "automated",
     name: "External CA (automated)",
-    description: "Connect a third-party CA. Infisical handles signing and renewal through its API.",
+    description: "连接第三方 CA。Infisical 通过其 API 处理签名和续期。",
     icon: "link"
   }
 ];
@@ -67,19 +67,19 @@ const INTEGRATIONS: { value: Integration; name: string; description: string; ico
   {
     value: "venafi",
     name: "Venafi TLS Protect Cloud",
-    description: "Automated certificate lifecycle management",
+    description: "自动化证书生命周期管理",
     icon: "Venafi.png"
   },
   {
     value: "adcs",
     name: "Microsoft ADCS",
-    description: "Active Directory Certificate Services",
+    description: "Active Directory 证书服务",
     icon: "Windows.png"
   },
   {
     value: "azure-adcs",
     name: "Azure ADCS (Web Enrollment)",
-    description: "Active Directory Certificate Services over HTTPS web enrollment",
+    description: "通过 HTTPS Web 注册的 Active Directory Certificate Services",
     icon: "Microsoft Azure.png"
   }
 ];
@@ -111,7 +111,7 @@ const MethodPicker = ({
   onPick: (method: Method) => void;
 }) => (
   <RadioGroup
-    aria-label="Signing method"
+    aria-label="签名方式"
     value={method ?? ""}
     onValueChange={(next) => onPick(next as Method)}
   >
@@ -128,7 +128,7 @@ const MethodPicker = ({
               {entry.name}
               {locked[entry.value] && (
                 <Badge size="sm" tone="info">
-                  Enterprise
+                  企业版
                 </Badge>
               )}
             </Inline>
@@ -148,7 +148,7 @@ const IntegrationPicker = ({
   onPick: (integration: Integration) => void;
 }) => (
   <RadioGroup
-    aria-label="CA integration"
+    aria-label="CA 集成"
     value={integration ?? ""}
     onValueChange={(next) => onPick(next as Integration)}
   >
@@ -195,7 +195,7 @@ const ChosenMethod = ({
         disabledReason={pending ? "Wait for the install to finish" : undefined}
         onClick={onRestart}
       >
-        Change method
+        更改方式
       </Button>
     </Inline>
   );
@@ -219,7 +219,7 @@ const PrimaryStepButton = ({
   if (step === "form")
     return (
       <Button key="install" variant="accent" type="submit" form={formId} loading={pending}>
-        Install
+        安装
       </Button>
     );
   if (step === "integration")
@@ -229,7 +229,7 @@ const PrimaryStepButton = ({
         disabledReason={integration ? undefined : "Choose an integration"}
         onClick={() => onStep("form")}
       >
-        Continue
+        继续
       </Button>
     );
   const automated = method === "automated";
@@ -240,7 +240,7 @@ const PrimaryStepButton = ({
       iconRight={automated ? "chev-right" : undefined}
       onClick={() => onStep(automated ? "integration" : "form")}
     >
-      {automated ? "Choose integration" : "Continue"}
+      {automated ? "选择集成" : "继续"}
     </Button>
   );
 };
@@ -318,12 +318,12 @@ const InstallFlow = ({
           <SheetHeader>
             <SheetTitle>
               {step === "integration"
-                ? "Choose a CA integration"
-                : "Install intermediate CA certificate"}
+                ? "选择 CA 集成"
+                : "安装中间 CA 证书"}
             </SheetTitle>
             {step === "method" && (
               <SheetDescription>
-                Choose how this CA&apos;s signing certificate is issued.
+                选择此 CA 签名证书的签发方式。
               </SheetDescription>
             )}
           </SheetHeader>
@@ -374,7 +374,7 @@ const InstallFlow = ({
                   setIntegration(undefined);
                 }}
               >
-                Back
+                返回
               </Button>
             ) : (
               <Button
@@ -382,7 +382,7 @@ const InstallFlow = ({
                 disabledReason={pending ? "Wait for the install to finish" : undefined}
                 onClick={requestDiscard}
               >
-                Cancel
+                取消
               </Button>
             )}
           </SheetFooter>
@@ -390,7 +390,7 @@ const InstallFlow = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The signing method you chose will be lost."
+        description="您选择的签名方式将会丢失。"
       />
       {upgradeGate}
     </>

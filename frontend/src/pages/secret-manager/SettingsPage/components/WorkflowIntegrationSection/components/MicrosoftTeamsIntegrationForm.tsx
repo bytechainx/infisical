@@ -43,7 +43,7 @@ const channelsSchema = z.object({
 
 const formSchema = z
   .object({
-    microsoftTeamsIntegrationId: z.string().min(1, "Select a Microsoft Teams integration"),
+    microsoftTeamsIntegrationId: z.string().min(1, "选择一个 Microsoft Teams 集成"),
     isSecretRequestNotificationEnabled: z.boolean(),
     isAccessRequestNotificationEnabled: z.boolean(),
     secretRequestChannels: channelsSchema.optional(),
@@ -157,7 +157,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
 
     createNotification({
       type: "success",
-      text: "Saved Microsoft Teams integration settings"
+      text: "已保存 Microsoft Teams 集成设置"
     });
 
     onClose();
@@ -229,7 +229,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
           name={`${fieldPrefix}.teamId`}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel htmlFor={`${fieldPrefix}-team`}>Microsoft Teams team</FieldLabel>
+              <FieldLabel htmlFor={`${fieldPrefix}-team`}>Microsoft Teams 团队</FieldLabel>
               <Combobox
                 id={`${fieldPrefix}-team`}
                 isClearable={false}
@@ -243,7 +243,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
                 getOptionValue={(option) => option.teamId}
                 getOptionLabel={(option) => option.teamName}
                 placeholder={
-                  isLoadingMicrosoftTeamsIntegrationTeams ? "Loading..." : "Select a team..."
+                  isLoadingMicrosoftTeamsIntegrationTeams ? "Loading..." : "选择一个团队..."
                 }
                 isLoading={isLoadingMicrosoftTeamsIntegrationTeams}
                 isError={Boolean(error)}
@@ -257,7 +257,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
           name={`${fieldPrefix}.channelIds`}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel htmlFor={`${fieldPrefix}-channels`}>Microsoft Teams channels</FieldLabel>
+              <FieldLabel htmlFor={`${fieldPrefix}-channels`}>Microsoft Teams 频道</FieldLabel>
               <Combobox
                 multiple
                 id={`${fieldPrefix}-channels`}
@@ -266,7 +266,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
                 onValueChange={(selected) => onChange(selected.map((channel) => channel.channelId))}
                 getOptionValue={(option) => option.channelId}
                 getOptionLabel={(option) => option.channelName}
-                placeholder={selectedTeamId ? "Select channels..." : "Select a team first"}
+                placeholder={selectedTeamId ? "选择频道..." : "请先选择团队"}
                 isDisabled={!selectedTeamId}
                 isLoading={isLoadingMicrosoftTeamsIntegrationTeams}
                 isError={Boolean(error)}
@@ -289,11 +289,10 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
         {!isMicrosoftTeamsIntegrationsLoading && !hasMicrosoftTeamsIntegrations ? (
           <Alert>
             <Info />
-            <AlertTitle>No Microsoft Teams integrations connected</AlertTitle>
+            <AlertTitle>未连接 Microsoft Teams 集成</AlertTitle>
             <AlertDescription>
               <p>
-                Connect a Microsoft Teams tenant to your organization before configuring project
-                notifications.
+                配置项目通知前，请先将 Microsoft Teams 租户连接到您的组织。
               </p>
               <Button asChild variant="outline" size="sm" className="mt-2">
                 <Link
@@ -301,7 +300,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
                   params={{ orgId: currentProject.orgId }}
                   search={{ selectedTab: "workflow-integrations" }}
                 >
-                  Go to organization integrations
+                  前往组织集成
                 </Link>
               </Button>
             </AlertDescription>
@@ -313,7 +312,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="microsoft-teams-integration">
-                  Microsoft Teams integration
+                  Microsoft Teams 集成
                 </FieldLabel>
                 <Select
                   value={value}
@@ -339,7 +338,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
                   >
                     <SelectValue
                       placeholder={
-                        isMicrosoftTeamsIntegrationsLoading ? "Loading..." : "Select an integration"
+                        isMicrosoftTeamsIntegrationsLoading ? "Loading..." : "选择集成"
                       }
                     />
                   </SelectTrigger>
@@ -367,16 +366,16 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
               render={({ field }) => (
                 <Field orientation="horizontal" className="items-center!">
                   <FieldContent>
-                    <FieldTitle>Secret approval requests</FieldTitle>
+                    <FieldTitle>密钥审批请求</FieldTitle>
                     <FieldDescription>
-                      Send a notification when a secret approval request is opened.
+                      当密钥审批请求发起时发送通知。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     variant="project"
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    aria-label="Secret approval request notifications"
+                    aria-label="密钥审批请求通知"
                   />
                 </Field>
               )}
@@ -388,16 +387,16 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
               render={({ field }) => (
                 <Field orientation="horizontal" className="items-center!">
                   <FieldContent>
-                    <FieldTitle>Access requests</FieldTitle>
+                    <FieldTitle>访问请求</FieldTitle>
                     <FieldDescription>
-                      Send a notification when an access request is opened.
+                      当访问请求发起时发送通知。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     variant="project"
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    aria-label="Access request notifications"
+                    aria-label="访问请求通知"
                   />
                 </Field>
               )}
@@ -410,12 +409,12 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
         {onBack && (
           <Button type="button" variant="ghost" className="mr-auto" onClick={onBack}>
             <ChevronLeft />
-            Back
+            返回
           </Button>
         )}
         <SheetClose asChild>
           <Button type="button" variant="ghost">
-            Cancel
+            取消
           </Button>
         </SheetClose>
         <Button
@@ -424,7 +423,7 @@ export const MicrosoftTeamsIntegrationForm = ({ onClose, onBack }: Props) => {
           isPending={isSubmitting}
           isDisabled={!isDirty || isSubmitting || !hasMicrosoftTeamsIntegrations}
         >
-          Save
+          保存
         </Button>
       </SheetFooter>
     </form>

@@ -69,22 +69,22 @@ const gatewayValues = { gatewayId: null, gatewayPoolId: null };
 const sslFields: AppConnectionFieldPreset[] = [
   {
     name: "credentials.sslCertificate",
-    label: "CA certificate",
+    label: "CA 证书",
     kind: "textarea",
     optional: true,
     placeholder: "-----BEGIN CERTIFICATE-----"
   },
   {
     name: "credentials.sslRejectUnauthorized",
-    label: "Reject unauthorized certificates",
+    label: "拒绝未授权证书",
     kind: "switch",
-    description: "Turn off for self-signed certificates, or provide a CA certificate."
+    description: "对于自签名证书请关闭此项，或提供 CA 证书。"
   }
 ];
 
 const portField: AppConnectionFieldPreset = {
   name: "credentials.port",
-  label: "Port",
+  label: "端口",
   kind: "number",
   optional: true
 };
@@ -100,7 +100,7 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         value: KubernetesConnectionMethod.GatewayServiceAccount,
         label: methodLabel(KubernetesConnectionMethod.GatewayServiceAccount),
         description:
-          "Infisical authenticates as the service account of a gateway that runs inside the cluster. No credentials are stored.",
+          "Infisical 作为运行在集群内部的网关服务账户进行身份验证。不会存储任何凭据。",
         credentials: {},
         fields: []
       },
@@ -108,32 +108,32 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         value: KubernetesConnectionMethod.ServiceAccountToken,
         label: methodLabel(KubernetesConnectionMethod.ServiceAccountToken),
         description:
-          "Infisical authenticates with the cluster URL and the token of a service account.",
+          "Infisical 使用集群 URL 和服务账户的令牌进行身份验证。",
         credentials: { url: "", token: "", sslRejectUnauthorized: true, sslCertificate: "" },
         fields: [
           {
             name: "credentials.url",
-            label: "Cluster URL",
+            label: "集群 URL",
             mono: true,
             placeholder: KUBERNETES_CLUSTER_URL_EXAMPLE,
-            description: "The address of the cluster's API server."
+            description: "集群 API 服务器的地址。"
           },
-          { name: "credentials.token", label: "Service account token", kind: "secret" },
+          { name: "credentials.token", label: "服务账户令牌", kind: "secret" },
           {
             name: "credentials.sslRejectUnauthorized",
-            label: "Verify TLS certificate",
+            label: "验证 TLS 证书",
             kind: "switch",
             description:
-              "Infisical only connects when the API server presents a valid, trusted certificate."
+              "仅当 API 服务器提供有效且受信任的证书时，Infisical 才会连接。"
           },
           {
             name: "credentials.sslCertificate",
-            label: "CA certificate",
+            label: "CA 证书",
             kind: "textarea",
             optional: true,
             placeholder: "-----BEGIN CERTIFICATE-----",
             description:
-              "The cluster's CA certificate, if a private CA issued the API server's certificate. Leave empty to use the system trust store."
+              "如果 API 服务器的证书由私有 CA 颁发，请填写集群的 CA 证书。留空则使用系统信任库。"
           }
         ]
       }
@@ -159,13 +159,13 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "bigip.example.com"
           },
           { ...portField, placeholder: "443" },
-          { name: "credentials.username", label: "Username", mono: true, placeholder: "admin" },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.username", label: "用户名", mono: true, placeholder: "admin" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           ...sslFields
         ]
       }
@@ -191,13 +191,13 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "ns.example.com"
           },
           { ...portField, placeholder: "443" },
-          { name: "credentials.username", label: "Username", mono: true, placeholder: "nsroot" },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.username", label: "用户名", mono: true, placeholder: "nsroot" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           ...sslFields
         ]
       }
@@ -222,34 +222,34 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "firewall.example.com",
-            description: "The management interface of the firewall or Panorama."
+            description: "防火墙或 Panorama 的管理界面。"
           },
           {
             ...portField,
             placeholder: "443",
-            description: "The HTTPS port of the management interface. Defaults to 443."
+            description: "管理接口的 HTTPS 端口，默认为 443。"
           },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
             placeholder: "admin",
             description:
-              "A PAN-OS administrator with XML API access to configuration, operational requests, commit, and import. Use an account dedicated to Infisical."
+              "具有配置、操作请求、提交和导入 XML API 访问权限的 PAN-OS 管理员。请使用专用于 Infisical 的账户。"
           },
           {
             name: "credentials.password",
-            label: "Password",
+            label: "密码",
             kind: "secret"
           },
           sslFields[0],
           {
             ...sslFields[1],
             description:
-              "When on, Infisical connects only if the management interface presents a trusted certificate. PAN-OS uses a self-signed certificate by default, so add its CA certificate above or turn this off."
+              "开启时，仅当管理接口提供受信任证书时，Infisical 才会连接。PAN-OS 默认使用自签名证书，因此请在上方添加其 CA 证书或关闭此选项。"
           }
         ]
       }
@@ -275,13 +275,13 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "lm.example.com"
           },
           { ...portField, placeholder: "8443" },
-          { name: "credentials.username", label: "Username", mono: true, placeholder: "bal" },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.username", label: "用户名", mono: true, placeholder: "bal" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           ...sslFields
         ]
       }
@@ -304,23 +304,23 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
             mono: true,
             placeholder: "12345",
             description:
-              "Found in the Imperva Cloud Security Console under Account Management > User Management > My Profile."
+              "可在 Imperva Cloud Security 控制台的 Account Management > User Management > My Profile 下找到。"
           },
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
             description:
-              "Imperva creates keys disabled, so switch the key on after creating it. Its role also needs the Manage SSL Certificates permission."
+              "Imperva 创建密钥时默认处于禁用状态，因此创建后请开启该密钥。其角色还需要 Manage SSL Certificates 权限。"
           },
           {
             name: "credentials.accountId",
-            label: "Account ID",
+            label: "账户 ID",
             mono: true,
             optional: true,
             placeholder: "678901",
             description:
-              "Set this to manage websites that belong to a sub-account. Defaults to the account the API key belongs to."
+              "设置此项以管理属于子账户的网站。默认为 API 密钥所属的账户。"
           }
         ]
       }
@@ -346,18 +346,18 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "bmc.example.com"
           },
           { ...portField, placeholder: "443" },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
-            placeholder: "Administrator"
+            placeholder: "管理员"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           ...sslFields
         ]
       }
@@ -383,13 +383,13 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "prism.example.com"
           },
           { ...portField, placeholder: "9440" },
-          { name: "credentials.username", label: "Username", mono: true, placeholder: "admin" },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.username", label: "用户名", mono: true, placeholder: "admin" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           ...sslFields
         ]
       },
@@ -406,17 +406,17 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.hostname",
-            label: "Hostname",
+            label: "主机名",
             mono: true,
             placeholder: "prism.example.com"
           },
           { ...portField, placeholder: "9440" },
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
             description:
-              "A Nutanix API key with permission to manage SSL certificates, as a 32-character lowercase hexadecimal string."
+              "具备 SSL 证书管理权限的 Nutanix API 密钥，格式为 32 位小写十六进制字符串。"
           },
           ...sslFields
         ]
@@ -436,11 +436,11 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://portainer.example.com"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -464,18 +464,18 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
           },
           {
             name: "credentials.clientId",
-            label: "Client ID",
+            label: "客户端 ID",
             mono: true,
             placeholder: "my-infisical-integration",
-            description: "The OAuth client ID registered in the Venafi TPP API integration."
+            description: "在 Venafi TPP API 集成中注册的 OAuth 客户端 ID。"
           },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
             placeholder: "admin@domain.com"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" }
+          { name: "credentials.password", label: "密码", kind: "secret" }
         ]
       }
     ]
@@ -492,14 +492,14 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.region",
-            label: "Region",
+            label: "区域",
             kind: "select",
             options: Object.values(VenafiRegion).map((region) => ({
               value: region,
               label: VENAFI_REGION_LABELS[region]
             }))
           },
-          { name: "credentials.apiKey", label: "API key", kind: "secret" }
+          { name: "credentials.apiKey", label: "API 密钥", kind: "secret" }
         ]
       }
     ]
@@ -516,20 +516,20 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.region",
-            label: "CertCentral region",
+            label: "CertCentral 区域",
             kind: "select",
             description:
-              "The CertCentral tenant your API key was issued in. US and EU keys do not work across regions.",
+              "颁发您 API 密钥的 CertCentral 租户。美国（US）和欧盟（EU）密钥不可跨区域使用。",
             options: [
-              { value: DigiCertRegion.US, label: "US" },
-              { value: DigiCertRegion.EU, label: "EU" }
+              { value: DigiCertRegion.US, label: "美国" },
+              { value: DigiCertRegion.EU, label: "欧盟" }
             ]
           },
           {
             name: "credentials.apiKey",
-            label: "CertCentral API key",
+            label: "CertCentral API 密钥",
             kind: "secret",
-            description: "Generate one in CertCentral under Automation > API Keys."
+            description: "在 CertCentral 的 Automation > API Keys 下生成一个。"
           }
         ]
       }
@@ -547,11 +547,11 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             mono: true,
             placeholder: "af1b628f-3272-46aa-9cde-837d0c59155d"
           },
-          { name: "credentials.secretKey", label: "Secret key", kind: "secret" }
+          { name: "credentials.secretKey", label: "密钥", kind: "secret" }
         ]
       }
     ]
@@ -572,22 +572,22 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
             placeholder: "infisical-api",
             description:
-              "UltraDNS blocks API access for users with Two Factor Mobile Authentication turned on, so use a user that has it off."
+              "UltraDNS 会阻止开启了移动双因素认证的用户进行 API 访问，因此请使用未开启该功能的用户。"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           {
             name: "credentials.environment",
-            label: "Environment",
+            label: "环境",
             kind: "select",
             description:
-              "Which UltraDNS API to connect to. Use Test for the UltraDNS customer test environment, which has its own accounts and zones.",
+              "要连接的 UltraDNS API。选择“测试”以连接 UltraDNS 客户测试环境，该环境拥有独立的账户与区域。",
             options: [
-              { value: UltraDNSEnvironment.Production, label: "Production" },
-              { value: UltraDNSEnvironment.Test, label: "Test" }
+              { value: UltraDNSEnvironment.Production, label: "生产" },
+              { value: UltraDNSEnvironment.Test, label: "测试" }
             ]
           }
         ]
@@ -606,11 +606,11 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             mono: true,
-            description: "Generate a key and secret at developer.godaddy.com under Keys."
+            description: "在 developer.godaddy.com 的 Keys 下生成 Key 和密钥。"
           },
-          { name: "credentials.apiSecret", label: "API secret", kind: "secret" }
+          { name: "credentials.apiSecret", label: "API 密钥", kind: "secret" }
         ]
       }
     ]
@@ -627,9 +627,9 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API access key",
+            label: "API 访问密钥",
             kind: "secret",
-            description: "Find your API access key under Developer in your ZeroSSL dashboard."
+            description: "在您的 ZeroSSL 控制台的 Developer 下找到您的 API 访问密钥。"
           }
         ]
       }
@@ -645,10 +645,10 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         label: methodLabel(ZabbixConnectionMethod.ApiToken),
         credentials: { apiToken: "", instanceUrl: "" },
         fields: [
-          { name: "credentials.apiToken", label: "API token", kind: "secret" },
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" },
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://zabbix.example.com"
           }
@@ -668,11 +668,11 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://example.okta.com"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -689,17 +689,17 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.domain",
-            label: "Domain",
+            label: "域名",
             mono: true,
             placeholder: "tenant.us.auth0.com"
           },
-          { name: "credentials.clientId", label: "Client ID", mono: true },
-          { name: "credentials.clientSecret", label: "Client secret", kind: "secret" },
+          { name: "credentials.clientId", label: "客户端 ID", mono: true },
+          { name: "credentials.clientSecret", label: "客户端密钥", kind: "secret" },
           {
             name: "credentials.audience",
-            label: "Audience",
+            label: "受众",
             mono: true,
-            description: "The identifier of your Auth0 API, as a URL."
+            description: "您的 Auth0 API 的标识符（URL 格式）。"
           }
         ]
       }
@@ -721,20 +721,20 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://app.infisical.com"
           },
           {
             name: "credentials.machineIdentityClientId",
-            label: "Machine identity client ID",
+            label: "机器身份客户端 ID",
             mono: true,
             description:
-              "The client ID of a machine identity with Universal Auth configured on the external Infisical instance."
+              "在外部 Infisical 实例上配置了通用认证（Universal Auth）的机器身份的客户端 ID。"
           },
           {
             name: "credentials.machineIdentityClientSecret",
-            label: "Machine identity client secret",
+            label: "机器身份客户端密钥",
             kind: "secret"
           }
         ]
@@ -750,7 +750,7 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         value: DopplerConnectionMethod.ApiToken,
         label: methodLabel(DopplerConnectionMethod.ApiToken),
         credentials: { apiToken: "" },
-        fields: [{ name: "credentials.apiToken", label: "API token", kind: "secret" }]
+        fields: [{ name: "credentials.apiToken", label: "API 令牌", kind: "secret" }]
       }
     ]
   },
@@ -766,11 +766,11 @@ export const INFRASTRUCTURE_PRESETS: Partial<Record<AppConnection, AppConnection
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Connect server URL",
+            label: "连接服务器 URL",
             mono: true,
             placeholder: "https://1pass.example.com"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]

@@ -31,11 +31,11 @@ export const BadgeWithTooltip = ({
 
 export const SignerRequestFailedBadge = ({ reason }: { reason: string | null | undefined }) => (
   <BadgeWithTooltip
-    tooltip={`${(reason ?? "").replace(/\.$/, "")}. The signer still has its current certificate.`}
+    tooltip={`${(reason ?? "").replace(/\.$/, "")}。该签名者仍保留其当前证书。`}
   >
     <Badge variant="warning">
       <AlertTriangleIcon />
-      Request Failed
+      请求失败
     </Badge>
   </BadgeWithTooltip>
 );

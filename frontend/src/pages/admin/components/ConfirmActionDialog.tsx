@@ -72,7 +72,7 @@ export const ConfirmActionDialog = ({
         />
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={(event) => {

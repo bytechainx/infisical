@@ -12,7 +12,7 @@ export const DigitalOceanAppPlatformSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>App</DetailLabel>
+      <DetailLabel>应用</DetailLabel>
       <DetailValue>{appName}</DetailValue>
     </Detail>
   );

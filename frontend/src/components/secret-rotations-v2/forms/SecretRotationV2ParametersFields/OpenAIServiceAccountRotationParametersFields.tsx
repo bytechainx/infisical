@@ -32,9 +32,9 @@ export const OpenAIServiceAccountRotationParametersFields = () => {
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="openai-project"
-              tooltip="The OpenAI project to create service accounts in. This cannot be changed after the rotation is created."
+              tooltip="要在其中创建服务账户的 OpenAI 项目。创建轮换后不可更改。"
             >
-              Project
+              项目
             </FieldLabelWithTooltip>
             <Combobox
               id="openai-project"
@@ -45,7 +45,7 @@ export const OpenAIServiceAccountRotationParametersFields = () => {
               onValueChange={(option) => onChange(option.id)}
               isClearable={false}
               options={projects}
-              placeholder="Select a project..."
+              placeholder="选择项目..."
               getOptionLabel={(option) => option.name}
               getOptionValue={(option) => option.id}
               getOptionKeywords={(option) => [option.id]}
@@ -62,9 +62,9 @@ export const OpenAIServiceAccountRotationParametersFields = () => {
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="openai-service-account-name"
-              tooltip="A descriptive name for the generated service account. This will be saved in the OpenAI dashboard for reference with a suffix of the timestamp of the service account creation."
+              tooltip="生成的服务账户的描述性名称。此名称将连同服务账户创建时间戳后缀一并保存在 OpenAI 控制台以供参考。"
             >
-              Service Account Name
+              服务账户名称
             </FieldLabelWithTooltip>
             <Input
               ref={ref}
@@ -72,7 +72,7 @@ export const OpenAIServiceAccountRotationParametersFields = () => {
               value={value}
               onBlur={onBlur}
               onChange={onChange}
-              placeholder="OpenAI Service Account Name"
+              placeholder="OpenAI 服务账户名称"
               maxLength={OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH}
               isError={Boolean(error)}
             />

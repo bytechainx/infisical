@@ -16,8 +16,8 @@ export const AppConnectionPermissionConditions = ({ position = 0, isDisabled }: 
       selectOptions={[
         {
           value: "connectionId",
-          label: "Connection ID",
-          description: "Connection identifier for app connections"
+          label: "连接 ID",
+          description: "应用连接的连接标识符"
         }
       ]}
     />

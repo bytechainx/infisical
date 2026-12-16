@@ -75,14 +75,14 @@ const GroupAccessPopover = ({
 }) => (
   <Popover>
     <PopoverTrigger asChild>
-      <Button variant="ghost" size="sm" aria-label="Show groups granting access">
+      <Button variant="ghost" size="sm" aria-label="显示授予访问权限的用户组">
         <Icon icon={UsersIcon} />
         {member.groups.length}
       </Button>
     </PopoverTrigger>
     <PopoverContent align="start" style={{ width: 320 }}>
       <Stack gap={12}>
-        <strong>Access details</strong>
+        <strong>访问详情</strong>
         <Stack gap={8}>
           {member.groups.map((group) => (
             <div key={group.id} className={styles.groupRow}>
@@ -112,7 +112,7 @@ const GroupAccessPopover = ({
         {!member.membership && (
           <>
             <Separator />
-            <Muted>Remove this user from the groups to revoke access.</Muted>
+            <Muted>将此用户从用户组中移除以撤销访问权限。</Muted>
           </>
         )}
       </Stack>
@@ -265,7 +265,7 @@ export const OrgMembersTab = () => {
   const columns: DataTableColumn<TOrgUserAccess>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (member) => (
@@ -277,11 +277,11 @@ export const OrgMembersTab = () => {
           {displayName(member.user) ?? <Muted>-</Muted>}
           {(member.membership?.isActive === false || member.user.superAdmin) && (
             <span className={styles.linkBadges}>
-              {member.membership?.isActive === false && <Badge>Deactivated</Badge>}
+              {member.membership?.isActive === false && <Badge>已停用</Badge>}
               {member.user.superAdmin && (
                 <Badge tone="info">
                   <Icon icon={UserCogIcon} />
-                  Server admin
+                  服务器管理员
                 </Badge>
               )}
             </span>
@@ -291,7 +291,7 @@ export const OrgMembersTab = () => {
     },
     {
       id: "username",
-      header: "Username",
+      header: "用户名",
       sortable: true,
       grow: true,
       render: (member) => (
@@ -299,9 +299,9 @@ export const OrgMembersTab = () => {
           <span>{usernameOf(member)}</span>
           {member.membership?.lastLoginAuthMethod && member.membership.lastLoginTime && (
             <Tooltip
-              content={`Last login with ${member.membership.lastLoginAuthMethod} on ${formatDateTime(member.membership.lastLoginTime)}`}
+              content={`上次使用 ${member.membership.lastLoginAuthMethod} 登录于 ${formatDateTime(member.membership.lastLoginTime)}`}
             >
-              <button type="button" className={styles.rowHint} aria-label="Last login">
+              <button type="button" className={styles.rowHint} aria-label="上次登录">
                 <Icon icon={InfoIcon} size="var(--cipher-size-icon-small)" />
               </button>
             </Tooltip>
@@ -311,7 +311,7 @@ export const OrgMembersTab = () => {
     },
     {
       id: "groups",
-      header: "Groups",
+      header: "组",
       width: 96,
       render: (member) =>
         member.groups.length ? (
@@ -326,11 +326,11 @@ export const OrgMembersTab = () => {
     },
     {
       id: "role",
-      header: "Organization role",
+      header: "组织角色",
       sortable: true,
       render: (member) => {
         const { membership } = member;
-        if (!membership) return <Muted>No direct access</Muted>;
+        if (!membership) return <Muted>无直接访问权限</Muted>;
         const self = isSelf(member.user);
         const canEdit = can(OrgPermissionMemberActions.Edit);
         let roleBlock: string | undefined;
@@ -343,7 +343,7 @@ export const OrgMembersTab = () => {
             role="presentation"
           >
             <Combobox
-              label={`Organization role for ${usernameOf(member)}`}
+              label={`${usernameOf(member)} 的组织角色`}
               value={orgRoleSlug(roles, membership)}
               disabledReason={roleBlock}
               options={roles.map((role) => ({ value: role.slug, label: role.name }))}
@@ -373,7 +373,7 @@ export const OrgMembersTab = () => {
             onSelect={() => setRemoving(member)}
           >
             <Icon name="trash" />
-            {isSubOrg ? "Remove from sub-organization" : "Remove user"}
+            {isSubOrg ? "从子组织中移除" : "移除用户"}
           </DropdownMenuItem>
         </>
       );
@@ -385,7 +385,7 @@ export const OrgMembersTab = () => {
               onSelect={() => inviteAsDirectMember(member)}
             >
               <Icon name="user-plus" />
-              Invite as direct member
+              邀请为直接成员
             </DropdownMenuItem>
             {remove}
           </>
@@ -400,7 +400,7 @@ export const OrgMembersTab = () => {
             onSelect={() => openMember(member)}
           >
             <Icon name="settings" />
-            Edit user
+            编辑用户
           </DropdownMenuItem>
           {pending && !isSubOrg && (
             <DropdownMenuItem
@@ -408,7 +408,7 @@ export const OrgMembersTab = () => {
               onSelect={() => resend(membership.id)}
             >
               <Icon icon={MailIcon} />
-              Resend invite
+              重新发送邀请
             </DropdownMenuItem>
           )}
           <DropdownMenuItem
@@ -426,7 +426,7 @@ export const OrgMembersTab = () => {
             }}
           >
             <Icon name="user" />
-            {membership.isActive ? "Deactivate user" : "Activate user"}
+            {membership.isActive ? "停用用户" : "激活用户"}
           </DropdownMenuItem>
           {remove}
         </>
@@ -444,12 +444,12 @@ export const OrgMembersTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Organization user filters"
+        label="组织用户筛选器"
         editor="batched"
         fields={[
           {
             key: "role",
-            label: "Organization role",
+            label: "组织角色",
             type: "multi-select",
             options: roles.map((role) => ({ value: role.slug, label: role.name }))
           }
@@ -462,8 +462,8 @@ export const OrgMembersTab = () => {
         search={
           <Input
             icon="search"
-            aria-label={`Search ${orgWord} users...`}
-            placeholder={`Search ${orgWord} users...`}
+            aria-label={`搜索 ${orgWord} 用户...`}
+            placeholder={`搜索 ${orgWord} 用户...`}
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -476,12 +476,12 @@ export const OrgMembersTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setInviting({})}
           >
-            {isSubOrg ? "Add" : "Invite"}
+            {isSubOrg ? "添加" : "邀请"}
           </Button>
         }
       />
       <DataTable
-        label="Organization users"
+        label="组织用户"
         rows={list.pageRows}
         columns={columns}
         rowActions={rowActions}
@@ -496,7 +496,7 @@ export const OrgMembersTab = () => {
         onSelectionChange={setSelected}
         actionBar={
           <FloatingActionBar
-            label="Selected user actions"
+            label="所选用户操作"
             count={selected.length}
             total={direct.length}
             onSelectAll={() => setSelected(direct)}
@@ -504,7 +504,7 @@ export const OrgMembersTab = () => {
             noun={selected.length === 1 ? "user" : "users"}
             actions={[
               {
-                label: "Remove",
+                label: "移除",
                 icon: "trash",
                 danger: true,
                 disabled: !can(OrgPermissionMemberActions.Delete),
@@ -524,7 +524,7 @@ export const OrgMembersTab = () => {
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="user" title={`No ${orgWord} users found`} />
+            <EmptyState size="sm" icon="user" title={`未找到 ${orgWord} 用户`} />
           )
         }
         pagination={loading ? undefined : list.pagination}
@@ -542,15 +542,15 @@ export const OrgMembersTab = () => {
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to remove member with username ${removing ? usernameOf(removing) : ""}?`}
+              {`确定要移除用户名为 ${removing ? usernameOf(removing) : ""} 的成员吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>They lose access to the organization.</AlertDialogDescription>
+            <AlertDialogDescription>他们将失去对该组织的访问权限。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -562,7 +562,7 @@ export const OrgMembersTab = () => {
                 setRemoving(undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -571,15 +571,15 @@ export const OrgMembersTab = () => {
         open={Boolean(deactivating)}
         onOpenChange={(open) => !open && setDeactivating(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="deactivate">
+        <AlertDialogContent tone="danger" confirmText="停用">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to deactivate member with username ${deactivating ? usernameOf(deactivating) : ""}?`}
+              {`确定要停用用户名为 ${deactivating ? usernameOf(deactivating) : ""} 的成员吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>They lose access until reactivated.</AlertDialogDescription>
+            <AlertDialogDescription>在重新激活前，他们将失去访问权限。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -592,7 +592,7 @@ export const OrgMembersTab = () => {
                 setDeactivating(undefined);
               }}
             >
-              Deactivate
+              停用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -601,12 +601,12 @@ export const OrgMembersTab = () => {
         open={Boolean(bulkRemoving)}
         onOpenChange={(open) => !open && setBulkRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove">
+        <AlertDialogContent tone="danger" confirmText="移除">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Are you sure you want to remove the following members?
+              确定要移除以下成员吗？
             </AlertDialogTitle>
-            <AlertDialogDescription>They lose access to the organization.</AlertDialogDescription>
+            <AlertDialogDescription>他们将失去对该组织的访问权限。</AlertDialogDescription>
           </AlertDialogHeader>
           <Stack gap={8}>
             <ul className={styles.removeList}>
@@ -619,7 +619,7 @@ export const OrgMembersTab = () => {
                     <span>{name ? `${name} (${email})` : email}</span>
                     {self && (
                       <Badge reason="You cannot remove yourself from this organization" tone="bad">
-                        Ignored
+                        已忽略
                       </Badge>
                     )}
                   </li>
@@ -628,7 +628,7 @@ export const OrgMembersTab = () => {
             </ul>
           </Stack>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -642,7 +642,7 @@ export const OrgMembersTab = () => {
                 if (ok) setSelected([]);
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

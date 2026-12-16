@@ -25,31 +25,31 @@ import { ResourceFilterMenuContent, type ResourceTypeOption } from "./ResourceFi
 
 // Use string literals to avoid circular dependency with OverviewPage at module init time
 const OVERVIEW_RESOURCE_TYPES: ResourceTypeOption[] = [
-  { type: "secret", label: "Secrets", icon: <KeyIcon className="text-accent" /> },
-  { type: "folder", label: "Folders", icon: <FolderIcon className="text-folder" /> },
+  { type: "secret", label: "密钥", icon: <KeyIcon className="text-accent" /> },
+  { type: "folder", label: "文件夹", icon: <FolderIcon className="text-folder" /> },
   {
     type: "dynamic",
-    label: "Dynamic Secrets",
+    label: "动态密钥",
     icon: <FingerprintIcon className="text-dynamic-secret" />
   },
   {
     type: "rotation",
-    label: "Secret Rotations",
+    label: "密钥轮换",
     icon: <RefreshCwIcon className="text-secret-rotation" />
   },
   {
     type: "import",
-    label: "Secret Imports",
+    label: "密钥导入",
     icon: <ImportIcon className="text-import" />
   },
   {
     type: "honeyToken",
-    label: "Honey Tokens",
+    label: "蜜罐令牌",
     icon: <HexagonIcon className="text-warning" />
   },
   {
     type: "proxiedService",
-    label: "Proxied Services",
+    label: "代理服务",
     icon: <ChevronsLeftRightEllipsisIcon className="text-proxied-service" />
   }
 ];
@@ -81,7 +81,7 @@ export function ResourceFilter({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Filter resources"
+              aria-label="筛选资源"
               className="relative"
               size="md"
               variant={isActive ? "project" : "outline"}
@@ -90,7 +90,7 @@ export function ResourceFilter({
             </IconButton>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>Filter resources</TooltipContent>
+        <TooltipContent>筛选资源</TooltipContent>
       </Tooltip>
       <DropdownMenuContent align="end">
         <ResourceFilterMenuContent

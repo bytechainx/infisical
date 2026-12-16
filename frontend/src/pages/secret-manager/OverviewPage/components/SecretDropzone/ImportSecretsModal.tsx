@@ -428,7 +428,7 @@ const ImportSecretsContent = ({
     if (!Object.keys(env).length) {
       createNotification({
         type: "error",
-        text: "No secrets found in the provided data."
+        text: "在提供的数据中未找到密钥。"
       });
       return;
     }
@@ -440,7 +440,7 @@ const ImportSecretsContent = ({
     (file?: File) => {
       if (!file) {
         createNotification({
-          text: "You can't inject files from VS Code. Click 'Reveal in finder', and drag your file directly from the directory where it's located.",
+          text: "无法直接从 VS Code 注入文件。请点击“在 Finder 中显示”，然后直接从文件所在目录拖入文件。",
           type: "error"
         });
         return;
@@ -450,7 +450,7 @@ const ImportSecretsContent = ({
       if (!isCsv && file.size > MAX_BATCH_REQUEST_BYTES) {
         createNotification({
           type: "error",
-          text: "This file exceeds the 1 MB upload limit. Split it into smaller files."
+          text: "此文件超出了 1 MB 的上传限制。请将其拆分为更小的文件。"
         });
         return;
       }
@@ -521,8 +521,8 @@ const ImportSecretsContent = ({
         createNotification({
           type: "warning",
           text: canCreateTags
-            ? `Failed to create ${skippedTagsCount} tag${skippedTagsCount > 1 ? "s" : ""}; those tags were skipped.`
-            : `${skippedTagsCount} tag${skippedTagsCount > 1 ? "s were" : " was"} skipped because ${skippedTagsCount > 1 ? "they don't" : "it doesn't"} exist and you don't have permission to create tags.`
+            ? `创建 ${skippedTagsCount} 个标签${skippedTagsCount > 1 ? "s" : ""}失败；已跳过这些标签。`
+            : `已跳过 ${skippedTagsCount} 个标签${skippedTagsCount > 1 ? "s were" : " was"}，因为 ${skippedTagsCount > 1 ? "they don't" : "it doesn't"} 存在，且您没有创建标签的权限。`
         });
       }
 
@@ -957,7 +957,7 @@ const ImportSecretsContent = ({
       if (partialEnvs.length) {
         createNotification({
           type: "warning",
-          text: `Some folders failed to upload: ${partialEnvs.join("; ")}`
+          text: `部分文件夹上传失败：${partialEnvs.join("; ")}`
         });
       }
 
@@ -970,7 +970,7 @@ const ImportSecretsContent = ({
       else if (failedEnvs.length) {
         createNotification({
           type: "error",
-          text: `Failed to upload secrets into ${failedEnvs.join(", ")}`
+          text: `将密钥上传到 ${failedEnvs.join(", ")} 失败`
         });
       }
 
@@ -1069,20 +1069,20 @@ const ImportSecretsContent = ({
           className="min-h-0 flex-1 gap-0"
         >
           <SheetHeader className="border-0 p-0">
-            <SheetTitle className="sr-only">Upload Secrets</SheetTitle>
+            <SheetTitle className="sr-only">上传密钥</SheetTitle>
             <SheetDescription className="sr-only">
-              Upload a file or paste secret values, then review them before uploading.
+              上传文件或粘贴密钥值，然后在上传前进行检查。
             </SheetDescription>
             <TabsList
               variant="project"
-              aria-label="Secret import method"
+              aria-label="密钥导入方式"
               className="h-auto min-h-12 px-4 data-[style=underline]:items-end"
             >
               <TabsTrigger value="upload" className="h-9">
-                Upload File
+                上传文件
               </TabsTrigger>
               <TabsTrigger value="paste" className="h-9">
-                Paste Secrets
+                粘贴密钥
               </TabsTrigger>
             </TabsList>
           </SheetHeader>
@@ -1105,7 +1105,7 @@ const ImportSecretsContent = ({
                     <FileDropzone
                       isDisabled={!isAllowed}
                       accept=".txt,.env,.yml,.yaml,.json,.csv,.pfx,.pem,.crt"
-                      description=".env, .json, .yml, .csv, .pfx, .pem, or .crt (1 MB request limit)"
+                      description=".env、.json、.yml、.csv、.pfx、.pem 或 .crt（请求大小上限 1 MB）"
                       onFilesSelect={(files) => parseFile(files[0])}
                     />
                   </div>
@@ -1122,7 +1122,7 @@ const ImportSecretsContent = ({
         </Tabs>
         <SheetFooter className="justify-end border-t">
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           {importMethod === "paste" && (
             <Button
@@ -1131,7 +1131,7 @@ const ImportSecretsContent = ({
               form={PASTE_SECRETS_FORM_ID}
               isDisabled={!isPasteDirty}
             >
-              Parse Secrets
+              解析密钥
             </Button>
           )}
         </SheetFooter>
@@ -1142,14 +1142,14 @@ const ImportSecretsContent = ({
   return (
     <>
       <SheetHeader>
-        <SheetTitle>Review & Upload Secrets</SheetTitle>
+        <SheetTitle>审核并上传密钥</SheetTitle>
         <SheetDescription>
-          {secretCount} secret{secretCount !== 1 ? "s" : ""} found
-          {folderSummary}. Select environments to upload to.
+          {secretCount} 密钥{secretCount !== 1 ? "s" : ""} 已找到
+          {folderSummary}。选择要上传到的环境。
         </SheetDescription>
         {isOverRequestLimit && (
           <p className="text-sm text-danger">
-            These secrets exceed the 1 MB upload limit. Split them into smaller uploads.
+            这些密钥超过了 1 MB 的上传限制。请将其拆分为较小的批次上传。
           </p>
         )}
       </SheetHeader>
@@ -1159,7 +1159,7 @@ const ImportSecretsContent = ({
           {hasNestedErrors && (
             <Alert variant="danger">
               <CircleXIcon />
-              <AlertTitle>Some keys cannot be imported</AlertTitle>
+              <AlertTitle>部分密钥无法导入</AlertTitle>
               <AlertDescription>
                 <ul className="list-disc pl-4">
                   {nestedImport!.errors.map((error) => (
@@ -1183,29 +1183,29 @@ const ImportSecretsContent = ({
                         className="flex cursor-pointer items-center gap-1 rounded-xs outline-none focus-visible:ring-2 focus-visible:ring-ring [&>svg]:size-4"
                         aria-label={
                           areAllFoldersCollapsed
-                            ? "Key: expand all folders"
-                            : "Key: collapse all folders"
+                            ? "快捷键：展开所有文件夹"
+                            : "快捷键：折叠所有文件夹"
                         }
                         aria-expanded={!areAllFoldersCollapsed}
                         title={
-                          areAllFoldersCollapsed ? "Expand all folders" : "Collapse all folders"
+                          areAllFoldersCollapsed ? "展开所有文件夹" : "折叠所有文件夹"
                         }
                         onClick={toggleAllFolders}
                       >
-                        Key
+                        密钥
                         {areAllFoldersCollapsed ? <ChevronsUpDownIcon /> : <ChevronsDownUpIcon />}
                       </button>
                     ) : (
-                      "Key"
+                      "密钥"
                     )}
                   </TableHead>
                   <TableHead className="bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
-                    Value
+                    值
                   </TableHead>
                   <TableHead className="w-24 bg-container text-right shadow-[inset_0_-1px_0_var(--color-border)]">
                     <IconButton
                       aria-label={
-                        areAllVisible ? "Hide all secret values" : "Reveal all secret values"
+                        areAllVisible ? "隐藏所有密钥值" : "显示所有密钥值"
                       }
                       variant="ghost"
                       size="xs"
@@ -1261,12 +1261,11 @@ const ImportSecretsContent = ({
                                 type="button"
                                 className="rounded-xs text-xs whitespace-nowrap text-muted focus-visible:ring-2 focus-visible:ring-ring"
                               >
-                                {node.secretCount} secret{node.secretCount !== 1 ? "s" : ""}
+                                {node.secretCount} 密钥{node.secretCount !== 1 ? "s" : ""}
                               </button>
                             </TooltipTrigger>
                             <TooltipContent>
-                              {node.secretCount} secret{node.secretCount !== 1 ? "s" : ""},
-                              including subfolders
+                              {node.secretCount} 密钥{node.secretCount !== 1 ? "s" : ""}，包括子文件夹
                             </TooltipContent>
                           </Tooltip>
                         </TableCell>
@@ -1295,7 +1294,7 @@ const ImportSecretsContent = ({
                                 setKeyOverrides((prev) => ({ ...prev, [key]: e.target.value }))
                               }
                               isError={!editedKey.trim()}
-                              placeholder="Secret key"
+                              placeholder="密钥"
                               className="h-7 font-mono text-xs"
                             />
                           ) : (
@@ -1356,7 +1355,7 @@ const ImportSecretsContent = ({
                                   <WrapTextIcon className="size-3.5" />
                                 </span>
                               </TooltipTrigger>
-                              <TooltipContent>Multi-line encoding enabled</TooltipContent>
+                              <TooltipContent>已启用多行编码</TooltipContent>
                             </Tooltip>
                           )}
                           {conflictEnvironments && (
@@ -1372,8 +1371,8 @@ const ImportSecretsContent = ({
                               </TooltipTrigger>
                               <TooltipContent className="max-w-72">
                                 {shouldOverwrite
-                                  ? `This key already exists in ${conflictEnvironments.join(", ")} and will be overwritten.`
-                                  : `This key already exists in ${conflictEnvironments.join(", ")}. Choose whether to overwrite or skip it when you upload.`}
+                                  ? `此密钥已存在于 ${conflictEnvironments.join(", ")} 中，将被覆盖。`
+                                  : `此密钥已存在于 ${conflictEnvironments.join(", ")} 中。请选择在上传时覆盖还是跳过。`}
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -1381,7 +1380,7 @@ const ImportSecretsContent = ({
                       </TableCell>
                       <TableCell isTruncatable className="w-1/2 font-mono text-xs whitespace-pre">
                         {isVisible ? (
-                          secretData.value || <span className="text-muted">EMPTY</span>
+                          secretData.value || <span className="text-muted">空</span>
                         ) : (
                           <span className="tracking-widest">••••••••••••••••••••••</span>
                         )}
@@ -1404,12 +1403,12 @@ const ImportSecretsContent = ({
           </div>
           <Field>
             <FieldLabel htmlFor="target-environments">
-              Target Environments
+              目标环境
               <Tooltip>
                 <TooltipTrigger>
                   <InfoIcon className="mb-0.5 inline-block size-3 text-accent" />
                 </TooltipTrigger>
-                <TooltipContent>The environments the secrets should be added to</TooltipContent>
+                <TooltipContent>要向其添加密钥的环境</TooltipContent>
               </Tooltip>
             </FieldLabel>
             <FieldContent>
@@ -1421,8 +1420,8 @@ const ImportSecretsContent = ({
                 value={selectedEnvs}
                 onValueChange={setSelectedEnvs}
                 onClear={() => setSelectedEnvs([])}
-                placeholder="Select environments to upload to..."
-                searchPlaceholder="Search environments..."
+                placeholder="选择要上传到的环境..."
+                searchPlaceholder="搜索环境..."
                 searchAriaLabel="Search target environments"
                 clearAriaLabel="Clear target environments"
                 getOptionLabel={(option) => option.name}
@@ -1432,15 +1431,13 @@ const ImportSecretsContent = ({
           </Field>
           <Field orientation="horizontal" className="w-fit">
             <FieldLabel>
-              Overwrite Existing Secrets
+              覆盖现有密钥
               <Tooltip>
                 <TooltipTrigger>
                   <InfoIcon className="mb-0.5 inline-block size-3 text-accent" />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md text-center">
-                  When enabled, secrets that already exist in the target environment will be updated
-                  with the imported values. When disabled, you choose whether to overwrite or skip
-                  them when you upload.
+                  启用时，目标环境中已存在的密钥将使用导入的值进行更新。禁用时，您可在上传时选择覆盖或跳过。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -1452,30 +1449,27 @@ const ImportSecretsContent = ({
           </Field>
           {secretConflicts.length > 0 && (
             <p className="-mt-2 text-xs text-muted" aria-live="polite">
-              {`${secretConflicts.length} ${secretConflicts.length === 1 ? "key already exists" : "keys already exist"} in the target environments. `}
+              {`在目标环境中 ${secretConflicts.length} ${secretConflicts.length === 1 ? "key already exists" : "keys already exist"}。`}
               {shouldOverwrite
-                ? "They will be overwritten."
-                : "Choose whether to overwrite or skip them when you upload."}
+                ? "它们将被覆盖。"
+                : "选择上传时是覆盖还是跳过这些项。"}
             </p>
           )}
           {hasExistingSecretsError && (
             <p className="-mt-2 text-xs text-muted" aria-live="polite">
-              Existing secrets couldn&apos;t be checked. Keys that already exist are skipped unless
-              you turn on overwrite.
+              无法检查现有密钥。除非开启覆盖，否则已存在的密钥将被跳过。
             </p>
           )}
           {nestedJson && (
             <Field orientation="horizontal" className="w-fit">
               <FieldLabel htmlFor="import-nested-as-folders">
-                Import Nested Objects as Folders
+                将嵌套对象导入为文件夹
                 <Tooltip>
                   <TooltipTrigger>
                     <InfoIcon className="mb-0.5 inline-block size-3 text-accent" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md text-center">
-                    Each nested object becomes a folder relative to {secretPath}, and its values
-                    become secrets in that folder. Arrays are stored as JSON strings, null as an
-                    empty value, and numbers and booleans as text.
+                    每个嵌套对象都会转换为文件夹，相对于 {secretPath}，其值将成为该文件夹中的密钥。数组以 JSON 字符串形式存储，null 存储为空值，数字和布尔值以文本形式存储。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -1497,18 +1491,18 @@ const ImportSecretsContent = ({
             className="mr-auto"
             isDisabled={isImporting}
           >
-            Back
+            返回
           </Button>
         )}
         {isImporting && nestedProgress && (
           <p className="self-center text-xs text-muted" aria-live="polite">
             {nestedProgress.waitMs
-              ? "Rate limit reached, resuming shortly…"
-              : `Sent ${nestedProgress.completed} of ${nestedProgress.queued} requests…`}
+              ? "已达到速率限制，即将恢复..."
+              : `已发送 ${nestedProgress.completed}/${nestedProgress.queued} 个请求...`}
           </p>
         )}
         <Button variant="ghost" onClick={onClose} isDisabled={isImporting}>
-          Cancel
+          取消
         </Button>
         <Button
           variant="project"
@@ -1524,14 +1518,14 @@ const ImportSecretsContent = ({
           }
           isPending={isImporting || isWaitingForTags || isCheckingExistingSecrets}
         >
-          Upload {secretCount} Secret{secretCount !== 1 ? "s" : ""}
+          上传 {secretCount} 密钥{secretCount !== 1 ? "s" : ""}
         </Button>
       </SheetFooter>
       <SecretConflictsDialog
         isOpen={isConflictDialogOpen}
         onOpenChange={setIsConflictDialogOpen}
         conflicts={secretConflicts}
-        description="These secrets already exist in the target environments. Overwrite them or upload only secrets without conflicts."
+        description="目标环境中已存在这些密钥。请选择覆盖它们，或仅上传无冲突的密钥。"
         onResolve={handleConflictResolution}
       />
     </>

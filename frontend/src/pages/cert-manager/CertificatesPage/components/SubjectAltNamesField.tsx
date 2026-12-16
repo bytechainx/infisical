@@ -78,7 +78,7 @@ export const SubjectAltNamesField = ({
             currentValues.length >= maxSansPerCertificate;
           return (
             <Field className="mb-4">
-              <FieldLabel>Subject Alternative Names (SANs)</FieldLabel>
+              <FieldLabel>主题备用名称 (SANs)</FieldLabel>
               <div className="space-y-3">
                 {currentValues.map((san, index) => {
                   const policy = policyRows?.[index];
@@ -162,7 +162,7 @@ export const SubjectAltNamesField = ({
                         <IconButton
                           type="button"
                           variant="ghost"
-                          aria-label="Remove entry"
+                          aria-label="移除条目"
                           onClick={() => {
                             if (san.isFromCommonName) {
                               onDismissCommonNameSan?.(san.type);
@@ -207,7 +207,7 @@ export const SubjectAltNamesField = ({
                     ]);
                   }}
                 >
-                  <Plus className="size-4" /> Add SAN
+                  <Plus className="size-4" /> 添加 SAN
                 </Button>
               </div>
               {isAtSanLimit && (

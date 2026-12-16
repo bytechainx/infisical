@@ -12,11 +12,11 @@ export const Cloud66SyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Stack</DetailLabel>
+        <DetailLabel>堆栈</DetailLabel>
         <DetailValue>{stackName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Stack ID</DetailLabel>
+        <DetailLabel>堆栈 ID</DetailLabel>
         <DetailValue>{stackId}</DetailValue>
       </Detail>
     </>

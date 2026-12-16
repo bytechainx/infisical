@@ -29,8 +29,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Basics",
     shortDescription: "Name and description",
-    title: "Basics",
-    subtitle: "A descriptive name and what this HSM is for.",
+    title: "基础",
+    subtitle: "描述性名称以及此 HSM 的用途。",
     rightLabel: "BASICS",
     rightDescription:
       "Give the connector a descriptive name so your team can identify it later (for example, fortanix-prod). The description is optional but useful when you manage more than one HSM."
@@ -38,8 +38,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Connection",
     shortDescription: "Gateway that reaches the HSM",
-    title: "Connection",
-    subtitle: "Choose the Gateway that connects Infisical to your HSM.",
+    title: "连接",
+    subtitle: "选择将 Infisical 连接到您 HSM 的网关。",
     rightLabel: "CONNECTION",
     rightDescription:
       "Select which Gateway will route key operations to your HSM. Only Gateways with PKCS#11 support enabled appear in the list."
@@ -47,8 +47,8 @@ export const STEPS: WizardStep[] = [
   {
     name: "Credentials",
     shortDescription: "Slot and PIN",
-    title: "Credentials",
-    subtitle: "How Infisical signs in to your HSM.",
+    title: "凭据",
+    subtitle: "Infisical 登录您的 HSM 的方式。",
     rightLabel: "CREDENTIALS",
     rightDescription:
       "The slot label is the PKCS#11 token label of the slot Infisical will use on the HSM. The PIN authenticates Infisical to that slot. The key label prefix is prepended to every key Infisical creates so you can identify them in your HSM tooling."

@@ -75,10 +75,10 @@ function VaultGatewaySelect({
       disabled={!isAllowed || isGatewayLoading}
     >
       <SelectTrigger size="default" className="w-full max-w-none min-w-0" aria-invalid={hasError}>
-        <SelectValue placeholder={isGatewayLoading ? "Loading gateways…" : "Internet Gateway"} />
+        <SelectValue placeholder={isGatewayLoading ? "正在加载网关…" : "互联网网关"} />
       </SelectTrigger>
       <SelectContent position="popper" className="min-w-(--radix-select-trigger-width)">
-        <SelectItem value={GATEWAY_NONE}>Internet Gateway</SelectItem>
+        <SelectItem value={GATEWAY_NONE}>互联网网关</SelectItem>
         {gateways?.map((el) => (
           <SelectItem value={el.id} key={el.id}>
             {el.name}
@@ -98,7 +98,7 @@ function VaultGatewaySelect({
         <span className="block w-full cursor-not-allowed">{select}</span>
       </TooltipTrigger>
       <TooltipContent>
-        Restricted access. You don&apos;t have permission to attach gateways to resources.
+        访问受限。你没有权限将网关附加到资源。
       </TooltipContent>
     </Tooltip>
   );
@@ -108,19 +108,15 @@ const MAPPING_TYPE_MENU_ITEMS = [
   {
     isCustom: false,
     value: VaultMappingType.KeyVault,
-    label: "Key Vaults",
+    label: "密钥保管库",
     tooltip: (
       <div>
-        When using key vaults for mapping, each key vault within Vault will be created in Infisical
-        as a project. Each secret path inside the key vault, will be created as an environment
-        inside the corresponding project. When using Key Vaults as the project mapping type, a
-        default environment called &quot;Production&quot; will be created for each project, which
-        will contain the secrets from the key vault.
+        使用密钥库进行映射时，Vault 中的每个密钥库都将在 Infisical 中创建为一个项目。密钥库内的每个密钥路径都将在对应项目中创建为一个环境。当使用密钥库作为项目映射类型时，系统会为每个项目创建一个名为 "Production" 的默认环境，用于存放来自该密钥库的密钥。
         <div className="mt-4 flex flex-col gap-1 text-sm">
-          <div>Key Vault → Project</div>
-          <div>Default Environment (Production)</div>
-          <div>Secret Path → Secret Folder</div>
-          <div>Secret data → Secrets</div>
+          <div>Key Vault → 项目</div>
+          <div>默认环境（生产环境）</div>
+          <div>密钥路径 → 密钥文件夹</div>
+          <div>密钥数据 → 密钥</div>
         </div>
       </div>
     )
@@ -128,17 +124,15 @@ const MAPPING_TYPE_MENU_ITEMS = [
   {
     isCustom: false,
     value: VaultMappingType.Namespace,
-    label: "Namespaces",
+    label: "命名空间",
     tooltip: (
       <div>
-        When using namespaces for mapping, each namespace within Vault will be created in Infisical
-        as a project. Each key vault (KV) inside the namespace, will be created as an environment
-        inside the corresponding project.
+        使用命名空间进行映射时，Vault 中的每个命名空间都将在 Infisical 中创建为一个项目。命名空间内的每个键值存储（KV）都将在对应项目中创建为一个环境。
         <div className="mt-4 flex flex-col gap-1 text-sm">
-          <div>Namespace → Project</div>
-          <div>Key Vault → Project Environment</div>
-          <div>Secret Path → Secret Folder</div>
-          <div>Secret data → Secrets</div>
+          <div>命名空间 → 项目</div>
+          <div>Key Vault → 项目环境</div>
+          <div>密钥路径 → 密钥文件夹</div>
+          <div>密钥数据 → 密钥</div>
         </div>
       </div>
     )
@@ -146,11 +140,10 @@ const MAPPING_TYPE_MENU_ITEMS = [
   {
     isCustom: true,
     value: VaultMappingType.Custom,
-    label: "Custom Migration",
+    label: "自定义迁移",
     tooltip: (
       <div>
-        Custom migrations allow you to shape your Vault migration to your specific needs. Please
-        contact our sales team to get started with custom migrations.
+        自定义迁移允许您根据特定需求定制 Vault 迁移方案。请联系我们的销售团队以开始自定义迁移。
       </div>
     )
   }
@@ -192,8 +185,8 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
       ...(data.gatewayId && { gatewayId: data.gatewayId })
     });
     createNotification({
-      title: "Import started",
-      text: "Your data is being imported. You will receive an email when the import is complete or if the import fails. This may take up to 10 minutes.",
+      title: "已开始导入",
+      text: "正在导入您的数据。导入完成或失败时您将收到邮件通知。最多可能需要 10 分钟。",
       type: "info"
     });
 
@@ -204,14 +197,13 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
   return (
     <div>
       <Alert variant="info" className="mb-4">
-        <AlertTitle>Vault KV Secret Engine Import</AlertTitle>
+        <AlertTitle>Vault KV 密钥引擎导入</AlertTitle>
         <AlertDescription>
           <p>
-            The Vault migration currently supports importing static secrets from Vault
-            Dedicated/Self-Hosted.
+            Vault 迁移目前支持从 Vault Dedicated/Self-Hosted 导入静态密钥。
           </p>
           <p className="mt-2 text-xs opacity-80">
-            Currently only KV Secret Engine is supported for Vault migrations.
+            目前 Vault 迁移仅支持 KV 密钥引擎。
           </p>
         </AlertDescription>
       </Alert>
@@ -229,8 +221,8 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel className="inline-flex flex-wrap items-baseline gap-1.5">
-                      Gateway
-                      <span className="text-xs font-normal text-muted">(optional)</span>
+                      网关
+                      <span className="text-xs font-normal text-muted">（可选）</span>
                     </FieldLabel>
                     <FieldContent>
                       <VaultGatewaySelect
@@ -255,7 +247,7 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
           name="vaultUrl"
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Vault URL</FieldLabel>
+              <FieldLabel>Vault 地址</FieldLabel>
               <FieldContent>
                 <Input placeholder="" {...field} isError={Boolean(error)} />
               </FieldContent>
@@ -268,11 +260,11 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
           name="vaultNamespace"
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Vault Namespace</FieldLabel>
+              <FieldLabel>Vault 命名空间</FieldLabel>
               <FieldContent>
                 <Input
                   type="text"
-                  placeholder="admin"
+                  placeholder="管理员"
                   autoComplete="off"
                   {...field}
                   isError={Boolean(error)}
@@ -287,7 +279,7 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
           name="vaultAccessToken"
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Vault Access Token</FieldLabel>
+              <FieldLabel>Vault 访问令牌</FieldLabel>
               <FieldContent>
                 <Input
                   type="password"
@@ -307,7 +299,7 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
           defaultValue={VaultMappingType.KeyVault}
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Project Mapping</FieldLabel>
+              <FieldLabel>项目映射</FieldLabel>
               <FieldContent>
                 <div className="mt-2 grid grid-cols-2 gap-4">
                   {MAPPING_TYPE_MENU_ITEMS.map((el) => (
@@ -347,7 +339,7 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
                                 className="inline-flex text-muted hover:text-foreground"
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <CircleHelpIcon className="size-4" aria-label="More info" />
+                                <CircleHelpIcon className="size-4" aria-label="更多信息" />
                               </button>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-96">{el.tooltip}</TooltipContent>
@@ -370,10 +362,10 @@ export const VaultPlatformModal = ({ onClose }: Props) => {
             isPending={isLoading || isSubmitting}
             isDisabled={!isDirty || isSubmitting || isLoading || !isValid}
           >
-            Import Data
+            导入数据
           </Button>
           <Button type="button" variant="outline" onClick={onClose}>
-            Cancel
+            取消
           </Button>
         </div>
       </form>

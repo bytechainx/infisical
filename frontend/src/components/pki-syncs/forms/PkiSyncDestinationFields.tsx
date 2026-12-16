@@ -67,7 +67,7 @@ export const PkiSyncDestinationFields = ({ isUpdate }: Props) => {
     default:
       return (
         <div className="flex items-center justify-center rounded-md border border-danger bg-danger/10 p-4 text-danger">
-          <p>Unsupported destination: {destination}</p>
+          <p>不支持的目标： {destination}</p>
         </div>
       );
   }

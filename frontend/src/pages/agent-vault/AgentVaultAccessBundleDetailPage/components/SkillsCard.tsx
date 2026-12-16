@@ -79,12 +79,12 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
     try {
       await addSkill.mutateAsync({ accessBundleId, skillIds: [skill.id] });
       createNotification({
-        text: `Skill "${skill.name}" created and added to this access bundle`,
+        text: `已创建技能“${skill.name}”并添加到此访问包`,
         type: "success"
       });
     } catch {
       // The add error is already a toast; this one says the skill itself exists now
-      createNotification({ text: `Skill "${skill.name}" created`, type: "info" });
+      createNotification({ text: `已创建技能“${skill.name}”`, type: "info" });
     }
   };
 
@@ -95,7 +95,7 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
     } catch {
       return;
     }
-    createNotification({ text: `Skill "${skillToRemove.name}" removed`, type: "success" });
+    createNotification({ text: `已移除技能“${skillToRemove.name}”`, type: "success" });
     setSkillToRemove(null);
   };
 
@@ -103,18 +103,17 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
     <Card>
       <CardHeader>
         <CardTitle>
-          Skills
+          技能
           <DocumentationLinkBadge href={AgentVaultDocsUrls.skills} />
         </CardTitle>
         <CardDescription>
-          Agents running with this bundle get these skills, at their latest version, when they
-          start.
+          使用此访问包运行的 Agent 在启动时会获取这些技能的最新版本。
         </CardDescription>
         {canManage && (
           <CardAction>
             <Button variant="av" isDisabled={isPending} onClick={() => setIsAddOpen(true)}>
               <PlusIcon />
-              Add Skills
+              添加技能
             </Button>
           </CardAction>
         )}
@@ -124,9 +123,9 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No skills yet</EmptyTitle>
+              <EmptyTitle>暂无技能</EmptyTitle>
               <EmptyDescription>
-                Add skills to give agents running with this bundle instructions for their tasks.
+                添加技能，为使用此访问包运行的 Agent 提供任务指令。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -136,9 +135,9 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
           <TableHeader>
             <TableRow>
               <TableHead isTruncatable className="w-1/3">
-                Name
+                名称
               </TableHead>
-              <TableHead isTruncatable>Description</TableHead>
+              <TableHead isTruncatable>描述</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -176,7 +175,7 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
                         <IconButton
                           variant="ghost"
                           size="xs"
-                          aria-label="Open skill actions"
+                          aria-label="打开技能操作"
                           onClick={(event) => event.stopPropagation()}
                         >
                           <MoreHorizontalIcon />
@@ -189,7 +188,7 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
                       >
                         <DropdownMenuItem onClick={() => openSheet(skill.id)}>
                           <EyeIcon />
-                          View Skill
+                          查看技能
                         </DropdownMenuItem>
                         {canManage && (
                           <DropdownMenuItem
@@ -197,7 +196,7 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
                             onClick={() => setSkillToRemove(skill)}
                           >
                             <TrashIcon />
-                            Remove From Bundle
+                            从捆绑包中移除
                           </DropdownMenuItem>
                         )}
                       </DropdownMenuContent>
@@ -224,7 +223,7 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
           if (!isOpen) setCreateName(null);
         }}
         initialName={createName ?? ""}
-        description="The new skill is added to this access bundle once it is created."
+        description="新技能创建后将添加到此访问包中。"
         onCreated={addCreated}
         shouldNotify={false}
       />
@@ -234,8 +233,8 @@ export const SkillsCard = ({ accessBundleId, accessBundleName, canManage }: Prop
         onOpenChange={(isOpen) => {
           if (!isOpen) setSkillToRemove(null);
         }}
-        title={`Remove "${skillToRemove?.name}" From "${accessBundleName}"`}
-        description="The skill itself is not deleted."
+        title={`从“${accessBundleName}”中移除“${skillToRemove?.name}”`}
+        description="技能本身不会被删除。"
         confirmKey={skillToRemove?.name ?? ""}
         confirmLabel="Remove"
         isPending={removeSkill.isPending}

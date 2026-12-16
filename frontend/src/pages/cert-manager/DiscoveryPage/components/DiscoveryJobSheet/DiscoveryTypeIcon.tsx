@@ -14,6 +14,6 @@ export const DiscoveryTypeIcon = ({
   const { name, image } = PKI_DISCOVERY_TYPE_MAP[type];
   if (!image) return <GlobeIcon className={`${className} text-muted`} />;
   return (
-    <ProviderIcon icon={image} alt={`${name} logo`} className={`${className} object-contain`} />
+    <ProviderIcon icon={image} alt={`${name} 徽标`} className={`${className} object-contain`} />
   );
 };

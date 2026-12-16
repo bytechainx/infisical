@@ -65,7 +65,7 @@ export const useMfaStepUp = () => {
             if (popupRef.current && !popupRef.current.closed) popupRef.current.close();
             createNotification({
               type: "error",
-              text: "MFA verification timed out. If a popup did not appear, check that popups are not blocked for this site."
+              text: "MFA 验证超时。如果未弹出窗口，请检查此站点是否拦截了弹窗。"
             });
             setIsBusy(false);
             return;
@@ -85,7 +85,7 @@ export const useMfaStepUp = () => {
             } catch {
               createNotification({
                 type: "error",
-                text: opts.errorText ?? "Action failed after verification."
+                text: opts.errorText ?? "验证后操作失败。"
               });
             } finally {
               setIsBusy(false);
@@ -100,13 +100,13 @@ export const useMfaStepUp = () => {
               type: "error",
               text:
                 lockoutMessage ??
-                "MFA verification was not completed. Please verify again to continue."
+                "MFA 验证未完成。请重新验证以继续。"
             });
             setIsBusy(false);
           }
         } catch {
           clearInterval(pollIntervalRef.current);
-          createNotification({ type: "error", text: "MFA verification failed." });
+          createNotification({ type: "error", text: "MFA 验证失败。" });
           setIsBusy(false);
         } finally {
           isPollingRef.current = false;
@@ -128,7 +128,7 @@ export const useMfaStepUp = () => {
           const mfaSessionId = err.response.data.details?.mfaSessionId as string | undefined;
 
           if (!mfaSessionId) {
-            createNotification({ type: "error", text: "MFA session could not be created." });
+            createNotification({ type: "error", text: "无法创建 MFA 会话。" });
             setIsBusy(false);
             return;
           }
@@ -141,7 +141,7 @@ export const useMfaStepUp = () => {
           if (!popupRef.current) {
             createNotification({
               type: "error",
-              text: "Could not open MFA popup. Please allow popups for this site."
+              text: "无法打开 MFA 弹窗。请允许此站点使用弹出窗口。"
             });
             setIsBusy(false);
             return;
@@ -154,7 +154,7 @@ export const useMfaStepUp = () => {
             text:
               (axios.isAxiosError(err) && err.response?.data?.message) ||
               opts.errorText ||
-              "Action failed."
+              "操作失败。"
           });
           setIsBusy(false);
         }

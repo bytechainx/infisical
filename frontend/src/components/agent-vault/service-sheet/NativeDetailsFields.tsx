@@ -44,7 +44,7 @@ export const NativeDetailsFields = () => {
         name="name"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor={`${baseId}-name`}>Name</FieldLabel>
+            <FieldLabel htmlFor={`${baseId}-name`}>名称</FieldLabel>
             <FieldContent>
               <Input
                 {...field}
@@ -53,7 +53,7 @@ export const NativeDetailsFields = () => {
                 maxLength={MAX_NATIVE_SERVICE_NAME_LENGTH}
                 isError={Boolean(fieldState.error)}
               />
-              <FieldDescription>The agent connects by this name.</FieldDescription>
+              <FieldDescription>Agent 通过此名称进行连接。</FieldDescription>
               <FieldError>{fieldState.error?.message}</FieldError>
             </FieldContent>
           </Field>
@@ -68,7 +68,7 @@ export const NativeDetailsFields = () => {
           name="host"
           render={({ field, fieldState }) => (
             <Field className="flex-1">
-              <FieldLabel htmlFor={`${baseId}-host`}>Host</FieldLabel>
+              <FieldLabel htmlFor={`${baseId}-host`}>主机</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
@@ -92,7 +92,7 @@ export const NativeDetailsFields = () => {
           name="port"
           render={({ field, fieldState }) => (
             <Field className="w-32">
-              <FieldLabel htmlFor={`${baseId}-port`}>Port</FieldLabel>
+              <FieldLabel htmlFor={`${baseId}-port`}>端口</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
@@ -114,20 +114,20 @@ export const NativeDetailsFields = () => {
           name="database"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor={`${baseId}-database`}>Database</FieldLabel>
+              <FieldLabel htmlFor={`${baseId}-database`}>数据库</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
                   id={`${baseId}-database`}
-                  placeholder="orders"
+                  placeholder="订单"
                   autoComplete="off"
                   spellCheck={false}
                   isError={Boolean(fieldState.error)}
                 />
                 <FieldDescription>
                   {serviceType === AgentVaultServiceType.Mysql
-                    ? "The database the agent starts in."
-                    : "The only database the agent can connect to through this service."}
+                    ? "Agent 启动时所在的数据库。"
+                    : "Agent 通过此服务唯一可连接的数据库。"}
                 </FieldDescription>
                 <FieldError>{fieldState.error?.message}</FieldError>
               </FieldContent>
@@ -144,14 +144,14 @@ export const NativeDetailsFields = () => {
             render={({ field }) => (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Use TLS</FieldTitle>
+                  <FieldTitle>使用 TLS</FieldTitle>
                   <FieldDescription>
-                    Encrypt the connection from the proxy to the database.
+                    加密从代理到数据库的连接。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
                   id={`${baseId}-tls-enabled`}
-                  aria-label="Use TLS"
+                  aria-label="使用 TLS"
                   variant="av"
                   checked={field.value}
                   onCheckedChange={field.onChange}
@@ -166,14 +166,14 @@ export const NativeDetailsFields = () => {
               render={({ field }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Verify Certificate</FieldTitle>
+                    <FieldTitle>验证证书</FieldTitle>
                     <FieldDescription>
-                      Check that the database&apos;s certificate is trusted and matches the host.
+                      检查数据库证书是否受信任且与主机匹配。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     id={`${baseId}-tls-verify`}
-                    aria-label="Verify Certificate"
+                    aria-label="验证证书"
                     variant="av"
                     checked={field.value}
                     onCheckedChange={field.onChange}
@@ -189,7 +189,7 @@ export const NativeDetailsFields = () => {
               name="tlsCa"
               render={({ field, fieldState }) => (
                 <Field>
-                  <FieldLabel htmlFor={`${baseId}-tls-ca`}>CA Certificate (optional)</FieldLabel>
+                  <FieldLabel htmlFor={`${baseId}-tls-ca`}>CA 证书（可选）</FieldLabel>
                   <FieldContent>
                     <TextArea
                       {...field}
@@ -201,8 +201,7 @@ export const NativeDetailsFields = () => {
                       isError={Boolean(fieldState.error)}
                     />
                     <FieldDescription>
-                      Needed only if your database&apos;s certificate isn&apos;t publicly trusted,
-                      as with AWS RDS or Cloud SQL.
+                      仅当您的数据库证书不受公共信任时（例如 AWS RDS 或 Cloud SQL）才需要此项。
                     </FieldDescription>
                     <FieldError>{fieldState.error?.message}</FieldError>
                   </FieldContent>

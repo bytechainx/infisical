@@ -27,13 +27,13 @@ export const V4AdminShell = () => {
   });
   const resources: V4ShellLevel = {
     id: "resources",
-    label: "Resource overview",
+    label: "资源概览",
     landing: linkOf(resourceTabs[0]),
     sections: [{ items: resourceTabs.map((item) => toItem("resources", item)) }]
   };
   const admin: V4ShellLevel = {
     id: "admin",
-    label: "Server console",
+    label: "服务器控制台",
     landing: linkOf(adminNav[0]),
     sections: [
       {
@@ -54,9 +54,9 @@ export const V4AdminShell = () => {
         levels,
         current: at.item ? `${at.level}:${at.item.id}` : undefined,
         crumbs: [
-          { label: "Server console", href: resolve(v4Path("/admin")) },
+          { label: "服务器控制台", href: resolve(v4Path("/admin")) },
           ...(at.level === "resources"
-            ? [{ label: "Resource overview", href: resolve(v4Path("/admin/resources/overview")) }]
+            ? [{ label: "资源概览", href: resolve(v4Path("/admin/resources/overview")) }]
             : []),
           ...(at.item ? [{ label: at.item.label }] : [])
         ]

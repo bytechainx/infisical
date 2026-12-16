@@ -10,8 +10,8 @@ const ServiceBundles = ({ service }: { service: TAgentVaultVariableUsedByService
   return (
     <p className="break-all text-muted">
       {bundles.length
-        ? `In ${bundles.map((bundle) => bundle.name).join(", ")}`
-        : "Not in an access bundle yet"}
+        ? `在 ${bundles.map((bundle) => bundle.name).join(", ")} 中`
+        : "尚未加入任何访问包"}
     </p>
   );
 };
@@ -32,7 +32,7 @@ export const UsedByServiceBadges = ({
   const { projectId } = useProject();
   const { currentOrg } = useOrganization();
 
-  if (usedByServices.length === 0) return <span className="text-sm text-muted">Unused</span>;
+  if (usedByServices.length === 0) return <span className="text-sm text-muted">未使用</span>;
 
   return (
     <OverflowBadgeList

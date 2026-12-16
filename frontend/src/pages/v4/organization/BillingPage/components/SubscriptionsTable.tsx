@@ -183,15 +183,15 @@ const secondLine = ({ secondary, tone }: TwoLine) =>
 
 const productMedia = ({ prod }: Row) => <ProductIcon product={prod} />;
 
-const addonBadge = ({ prod }: Row) => (prod.addon ? <Badge size="sm">Add-on</Badge> : null);
+const addonBadge = ({ prod }: Row) => (prod.addon ? <Badge size="sm">附加组件</Badge> : null);
 
 const statusBadge = (ent: BillingEntitlement) => {
-  if (ent.status === "grace") return <Badge tone="warn">Grace</Badge>;
+  if (ent.status === "grace") return <Badge tone="warn">宽限期</Badge>;
   if (ent.trialPaymentDueAt || ent.trialPlanPaymentDueAt) {
-    return <Badge tone="warn">Payment needed</Badge>;
+    return <Badge tone="warn">需要付款</Badge>;
   }
-  if (ent.isTrialing || ent.trialPlan) return <Badge tone="info">Trial</Badge>;
-  return <Badge tone="ok">Active</Badge>;
+  if (ent.isTrialing || ent.trialPlan) return <Badge tone="info">试用</Badge>;
+  return <Badge tone="ok">启用</Badge>;
 };
 
 type Row = { prod: BillingCatalogProduct; ent: BillingEntitlement };
@@ -230,7 +230,7 @@ export const SubscriptionsTable = ({
   const columns: DataTableColumn<Row>[] = [
     {
       id: "product",
-      header: "Product",
+      header: "产品",
       primary: true,
       width: 240,
       text: (row) => row.prod.name,
@@ -247,13 +247,13 @@ export const SubscriptionsTable = ({
     },
     {
       id: "usage",
-      header: "Usage",
+      header: "用量",
       grow: true,
       minWidth: 200,
       render: ({ ent }) => {
         const dims = visibleDims(ent);
         if (dims.length === 0) {
-          return <span className={styles.secondary}>No usage-based limits</span>;
+          return <span className={styles.secondary}>无基于用量的限制</span>;
         }
         const ordered = collapsedOrder(dims);
         const shown = ordered.slice(0, USAGE_SLOTS);
@@ -273,7 +273,7 @@ export const SubscriptionsTable = ({
     },
     {
       id: "price",
-      header: "Price",
+      header: "价格",
       width: 160,
       render: ({ ent }) => (
         <span className={styles.numeric}>
@@ -284,20 +284,20 @@ export const SubscriptionsTable = ({
     },
     {
       id: "next",
-      header: "Next billing date",
+      header: "下次账单日期",
       width: 200,
       render: ({ prod, ent }) => (
         <span className={styles.numeric}>{dateCell(prod, ent, isManaged).primary}</span>
       ),
       secondary: ({ prod, ent }) => secondLine(dateCell(prod, ent, isManaged))
     },
-    { id: "status", header: "Status", width: 120, render: ({ ent }) => statusBadge(ent) }
+    { id: "status", header: "状态", width: 120, render: ({ ent }) => statusBadge(ent) }
   ];
 
   return (
     <>
       <DataTable
-        label="Subscriptions"
+        label="订阅"
         columns={columns}
         rows={rows}
         getRowId={(row) => row.prod.id}

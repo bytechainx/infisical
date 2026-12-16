@@ -8,8 +8,8 @@ export const CloudflarePagesSyncDestinationSchema = BaseSecretSyncSchema().merge
   z.object({
     destination: z.literal(SecretSync.CloudflarePages),
     destinationConfig: z.object({
-      projectName: z.string().trim().min(1, "Project name is required"),
-      environment: z.string().trim().min(1, "Environment is required"),
+      projectName: z.string().trim().min(1, "项目名称为必填项"),
+      environment: z.string().trim().min(1, "环境为必填项"),
       variableType: z.nativeEnum(CloudflarePagesVariableType).optional()
     })
   })

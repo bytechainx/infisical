@@ -41,10 +41,10 @@ import { SigningAlgorithm, TCmek, useCmekVerify } from "@app/hooks/api/cmeks";
 import { isBase64 } from "@app/lib/fn/base64";
 
 const formSchema = z.object({
-  data: z.string().min(1, { message: "Data cannot be empty" }),
+  data: z.string().min(1, { message: "数据不能为空" }),
   signature: z
     .string()
-    .min(1, { message: "Signature cannot be empty" })
+    .min(1, { message: "签名不能为空" })
     .superRefine((val, ctx) => {
       if (!isBase64(val)) {
         ctx.addIssue({
@@ -96,13 +96,13 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
 
     if (result.signatureValid) {
       createNotification({
-        text: "Successfully verified signature",
+        text: "签名验证成功",
         type: "success"
       });
     } else {
       createNotification({
-        title: "Signature Verification Failed",
-        text: "The signature is invalid. The signature was not created using the same signing algorithm and key as the one used to sign the data. The data and signature may have been tampered with.",
+        title: "签名验证失败",
+        text: "签名无效。此签名未使用与签署数据时相同的签名算法和密钥生成。数据和签名可能已被篡改。",
         type: "error"
       });
     }
@@ -130,34 +130,34 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
           {signatureValid !== undefined ? (
             <div className="mb-6 flex flex-col gap-2">
               <div className="flex items-center justify-between space-x-2">
-                <span className="text-sm opacity-60">Signature Status:</span>
+                <span className="text-sm opacity-60">签名状态：</span>
                 <Tooltip hoverable selectable={false} delayDuration={50}>
                   <TooltipTrigger asChild>
                     <Badge variant={signatureValid ? "success" : "danger"} tabIndex={0}>
                       {signatureValid ? <CircleCheckIcon /> : <CircleXIcon />}
-                      {signatureValid ? "Valid" : "Invalid"}
+                      {signatureValid ? "有效" : "无效"}
                     </Badge>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs" sideOffset={5}>
                     {signatureValid
-                      ? "The signature is valid. signature was created using the same signing algorithm and key as the one used to sign the data."
-                      : "The signature is invalid. The signature was not created using the same signing algorithm and key as the one used to sign the data. The data and signature may have been tampered with."}
+                      ? "签名有效。该签名使用了与签署数据时相同的签名算法和密钥生成。"
+                      : "签名无效。此签名未使用与签署数据时相同的签名算法和密钥生成。数据和签名可能已被篡改。"}
                   </TooltipContent>
                 </Tooltip>
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm opacity-60">Signing Algorithm:</span>
+                <span className="text-sm opacity-60">签名算法：</span>
                 <Badge variant="info">{signingAlgorithm}</Badge>
               </div>
               <div className="mt-3">
-                <span className="text-sm opacity-60">Signature:</span>{" "}
+                <span className="text-sm opacity-60">签名：</span>{" "}
                 <div className="rounded-md border border-border bg-container p-2 font-mono text-sm break-words whitespace-pre-wrap">
                   {signature}
                 </div>
               </div>
               <div>
-                <span className="text-sm opacity-60">Data:</span>{" "}
+                <span className="text-sm opacity-60">数据：</span>{" "}
                 <div className="rounded-md border border-border bg-container p-2 text-sm">
                   {isBase64Encoded ? decodeBase64(data).toString() : data}
                 </div>
@@ -166,7 +166,7 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
           ) : (
             <>
               <Field className="mb-4" data-invalid={Boolean(errors.data)}>
-                <FieldLabel htmlFor={`${fieldId}-data`}>Data to Verify</FieldLabel>
+                <FieldLabel htmlFor={`${fieldId}-data`}>待验证数据</FieldLabel>
                 <TextArea
                   {...register("data")}
                   rows={7}
@@ -179,16 +179,15 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
 
               <Field className="mb-4" data-invalid={Boolean(errors.signature)}>
                 <div className="flex items-center gap-1">
-                  <FieldLabel htmlFor={`${fieldId}-signature`}>Signature of Data</FieldLabel>
+                  <FieldLabel htmlFor={`${fieldId}-signature`}>数据签名</FieldLabel>
                   <Tooltip hoverable selectable={false} delayDuration={50}>
                     <TooltipTrigger asChild>
-                      <IconButton variant="ghost" size="2xs" aria-label="About signature encoding">
+                      <IconButton variant="ghost" size="2xs" aria-label="关于签名编码">
                         <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                       </IconButton>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs" sideOffset={5}>
-                      Must be base64-encoded, like the signature you received when you signed the
-                      data.
+                      必须经过 base64 编码，与您签名数据时收到的签名一致。
                     </TooltipContent>
                   </Tooltip>
                 </div>
@@ -209,7 +208,7 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
                   render={({ field: { onChange, value } }) => (
                     <Field className="mb-4" data-invalid={Boolean(errors.signingAlgorithm)}>
                       <FieldLabel htmlFor={`${fieldId}-signing-algorithm`}>
-                        Signing Algorithm
+                        签名算法
                       </FieldLabel>
                       <Select onValueChange={onChange} value={value}>
                         <SelectTrigger
@@ -251,17 +250,16 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
                         onCheckedChange={onChange}
                       />
                       <FieldLabel htmlFor={`${fieldId}-encode-base-64`}>
-                        Data is Base64 encoded
+                        数据采用 Base64 编码
                       </FieldLabel>
                       <Tooltip hoverable selectable={false} delayDuration={50}>
                         <TooltipTrigger asChild>
-                          <IconButton variant="ghost" size="xs" aria-label="About Base64 encoding">
+                          <IconButton variant="ghost" size="xs" aria-label="关于 Base64 编码">
                             <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                           </IconButton>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-xs" sideOffset={5}>
-                          Toggle this switch on if your data is already Base64 encoded to avoid
-                          redundant encoding.
+                          如果您的数据已采用 Base64 编码，请开启此开关以避免重复编码。
                         </TooltipContent>
                       </Tooltip>
                     </Field>
@@ -278,7 +276,7 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
             variant={signatureValid === undefined ? "ghost" : "project"}
             isDisabled={isSubmitting}
           >
-            {signatureValid !== undefined ? "Close" : "Cancel"}
+            {signatureValid !== undefined ? "关闭" : "取消"}
           </Button>
         </DialogClose>
         {signatureValid === undefined && (
@@ -292,7 +290,7 @@ const VerifyForm = ({ cmek, cmekVerify, onDirtyChange }: FormProps) => {
             isDisabled={isSubmitting}
           >
             <FontAwesomeIcon icon={faFileSignature} />
-            Verify
+            验证
           </Button>
         )}
       </DialogFooter>
@@ -311,9 +309,9 @@ export const CmekVerifyModal = ({ isOpen, onOpenChange, cmek }: Props) => {
       <Dialog open={isOpen} onOpenChange={(open) => (open ? onOpenChange(true) : requestDiscard())}>
         <DialogContent isPending={cmekVerify.isPending}>
           <DialogHeader>
-            <DialogTitle>Verify Signature</DialogTitle>
+            <DialogTitle>验证签名</DialogTitle>
             <DialogDescription>
-              Verify a signature using <span className="font-bold">{cmek?.name}</span>.
+              验证签名，使用 <span className="font-bold">{cmek?.name}</span>.
             </DialogDescription>
           </DialogHeader>
           <VerifyForm cmek={cmek} cmekVerify={cmekVerify} onDirtyChange={setIsDirty} />
@@ -323,8 +321,8 @@ export const CmekVerifyModal = ({ isOpen, onOpenChange, cmek }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Verification Data?"
-        description="Your unsent verification data and signature will be lost."
+        title="确定要放弃验证数据吗？"
+        description="您尚未发送的验证数据和签名将会丢失。"
       />
     </>
   );

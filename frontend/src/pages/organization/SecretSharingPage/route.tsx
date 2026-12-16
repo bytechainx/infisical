@@ -23,7 +23,7 @@ export const Route = createFileRoute(
     productType: ProjectType.SecretManager,
     breadcrumbs: [
       {
-        label: "Secret Sharing"
+        label: "密钥共享"
       }
     ]
   })

@@ -54,7 +54,7 @@ export const PkiSyncImportStatusBadge = ({ pkiSync, mini }: Props) => {
             <div className="mb-2 flex self-start text-danger">
               <FontAwesomeIcon icon={faXmark} className="ml-1 pt-0.5 pr-1.5 text-sm" />
               <div className="text-xs">
-                {mini ? "Failed to Import Certificates" : "Failure Reason"}
+                {mini ? "导入证书失败" : "失败原因"}
               </div>
             </div>
             <div className="rounded-sm bg-surface-active p-2 text-xs">{failureMessage}</div>

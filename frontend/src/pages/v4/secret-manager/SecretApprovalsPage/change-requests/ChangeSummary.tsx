@@ -6,9 +6,9 @@ import { CommitType } from "@app/hooks/api/secretApprovalRequest/types";
 import { plural } from "./parts";
 
 const changeKinds = [
-  { ops: [CommitType.CREATE, CommitType.ADD], label: "Add", tone: "ok" },
-  { ops: [CommitType.UPDATE], label: "Update", tone: "warn" },
-  { ops: [CommitType.DELETE], label: "Delete", tone: "bad" }
+  { ops: [CommitType.CREATE, CommitType.ADD], label: "添加", tone: "ok" },
+  { ops: [CommitType.UPDATE], label: "更新", tone: "warn" },
+  { ops: [CommitType.DELETE], label: "删除", tone: "bad" }
 ] as const;
 
 export const ChangeSummary = ({
@@ -19,7 +19,7 @@ export const ChangeSummary = ({
   isReplicated?: boolean;
 }) => {
   if (isReplicated)
-    return <Badge tone="info">{`${plural(commits.length, "secret")} pending import`}</Badge>;
+    return <Badge tone="info">{`${plural(commits.length, "secret")} 项待导入`}</Badge>;
   return (
     <Inline gap={4}>
       {changeKinds.map(({ ops, label, tone }) => {

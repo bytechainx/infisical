@@ -17,12 +17,12 @@ export const ViewFireworksApiKeyRotationGeneratedCredentials = ({
   return (
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
-        <CredentialDisplay isSensitive label="API Key">
+        <CredentialDisplay isSensitive label="API 密钥">
           {activeCredentials?.apiKey}
         </CredentialDisplay>
       }
       inactiveCredentials={
-        <CredentialDisplay isSensitive label="API Key">
+        <CredentialDisplay isSensitive label="API 密钥">
           {inactiveCredentials?.apiKey}
         </CredentialDisplay>
       }

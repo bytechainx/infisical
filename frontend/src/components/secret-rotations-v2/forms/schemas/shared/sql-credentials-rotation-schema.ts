@@ -6,8 +6,8 @@ import { PasswordRequirementsSchema } from "./password-requirements-schema";
 
 export const SqlCredentialsRotationSchema = z.object({
   parameters: z.object({
-    username1: z.string().trim().min(1, "Database Username 1 Required"),
-    username2: z.string().trim().min(1, "Database Username 2 Required"),
+    username1: z.string().trim().min(1, "必须填写数据库用户名 1"),
+    username2: z.string().trim().min(1, "必须填写数据库用户名 2"),
     rotationStatement: z.string().trim().min(1).optional(),
     passwordRequirements: PasswordRequirementsSchema.optional()
   }),

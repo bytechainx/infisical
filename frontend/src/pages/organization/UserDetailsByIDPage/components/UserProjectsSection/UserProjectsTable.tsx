@@ -107,8 +107,8 @@ export const UserProjectsTable = ({ membershipId, handlePopUpOpen, canAddToProdu
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Could not load products</EmptyTitle>
-          <EmptyDescription>Refresh the page to try again.</EmptyDescription>
+          <EmptyTitle>无法加载产品</EmptyTitle>
+          <EmptyDescription>刷新页面后重试。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -124,15 +124,15 @@ export const UserProjectsTable = ({ membershipId, handlePopUpOpen, canAddToProdu
           setSearch(e.target.value);
           setPage(1);
         }}
-        placeholder="Search by project name..."
+        placeholder="按项目名称搜索..."
       />
       {projectMemberships.length ? (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-1/3">Product</TableHead>
+              <TableHead className="w-1/3">产品</TableHead>
               <TableHead onClick={toggleOrderDirection} className="w-1/3">
-                Project
+                项目
                 <ChevronDownIcon
                   className={twMerge(
                     orderDirection === OrderByDirection.DESC && "rotate-180",
@@ -140,7 +140,7 @@ export const UserProjectsTable = ({ membershipId, handlePopUpOpen, canAddToProdu
                   )}
                 />
               </TableHead>
-              <TableHead>Role</TableHead>
+              <TableHead>角色</TableHead>
               <TableHead className="w-5" />
             </TableRow>
           </TableHeader>
@@ -161,13 +161,13 @@ export const UserProjectsTable = ({ membershipId, handlePopUpOpen, canAddToProdu
           <EmptyHeader>
             <EmptyTitle>
               {projectSearch
-                ? "No memberships match this search"
-                : "This user does not have access to any products"}
+                ? "没有与此搜索匹配的成员关系"
+                : "此用户没有任何产品的访问权限"}
             </EmptyTitle>
             <EmptyDescription>
               {projectSearch
-                ? "Adjust search filters to view memberships."
-                : "Add this user to a product to give them access."}
+                ? "调整搜索筛选条件以查看成员身份。"
+                : "将此用户添加到产品，以授予其访问权限。"}
             </EmptyDescription>
             {!projectSearch && canAddToProduct && (
               <EmptyContent>
@@ -177,7 +177,7 @@ export const UserProjectsTable = ({ membershipId, handlePopUpOpen, canAddToProdu
                   onClick={() => handlePopUpOpen("addUserToProduct")}
                 >
                   <PlusIcon />
-                  Add to Product
+                  添加到产品
                 </Button>
               </EmptyContent>
             )}

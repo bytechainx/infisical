@@ -32,7 +32,7 @@ export const CustomExtensionList = ({ extensions }: Props) => {
             </Badge>
             {extension.critical && (
               <Badge variant="warning" className="shrink-0">
-                <span>Critical</span>
+                <span>严重</span>
               </Badge>
             )}
           </ButtonGroup>
@@ -43,7 +43,7 @@ export const CustomExtensionList = ({ extensions }: Props) => {
             </Badge>
             {extension.critical && (
               <Badge variant="warning" className="shrink-0">
-                <span>Critical</span>
+                <span>严重</span>
               </Badge>
             )}
           </ButtonGroup>

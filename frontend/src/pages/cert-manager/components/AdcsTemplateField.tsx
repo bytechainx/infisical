@@ -56,7 +56,7 @@ export const AdcsTemplateField = <T extends FieldValues>({
               onValueChange={() => {}}
               getOptionLabel={(option) => option.label}
               getOptionValue={(option) => option.value}
-              placeholder="Loading templates..."
+              placeholder="正在加载模板..."
             />
           );
         } else if (options.length > 0) {
@@ -72,7 +72,7 @@ export const AdcsTemplateField = <T extends FieldValues>({
               ref={field.ref}
               getOptionLabel={(o) => o.label}
               getOptionValue={(o) => o.value}
-              placeholder="Select a template..."
+              placeholder="选择模板..."
               isError={Boolean(error)}
             />
           );
@@ -85,7 +85,7 @@ export const AdcsTemplateField = <T extends FieldValues>({
               onBlur={field.onBlur}
               value={typeof field.value === "string" ? field.value : ""}
               onChange={field.onChange}
-              placeholder="e.g. CodeSigning"
+              placeholder="例如 CodeSigning"
               isError={Boolean(error)}
             />
           );
@@ -95,14 +95,13 @@ export const AdcsTemplateField = <T extends FieldValues>({
           <Field>
             <FieldLabel htmlFor={inputId}>
               <span className="inline-flex items-center gap-1.5">
-                Certificate Template <span className="text-danger">*</span>
+                证书模板 <span className="text-danger">*</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <InfoIcon className="h-3.5 w-3.5 text-muted" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">
-                    The AD CS template this signer requests. Use a code-signing template published
-                    on your CA.
+                    此签名者请求的 AD CS 模板。请使用您的 CA 上发布的代码签名模板。
                   </TooltipContent>
                 </Tooltip>
               </span>

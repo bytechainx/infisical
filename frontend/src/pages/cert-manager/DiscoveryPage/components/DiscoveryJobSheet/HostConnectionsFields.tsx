@@ -103,7 +103,7 @@ export const HostConnectionsFields = ({
         name="connections"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>{connectionLabel} Connections</FieldLabel>
+            <FieldLabel>{connectionLabel} 连接</FieldLabel>
             <FieldContent>
               <Combobox
                 multiple
@@ -112,7 +112,7 @@ export const HostConnectionsFields = ({
                 isLoading={isPending}
                 isError={Boolean(error)}
                 options={connectionOptions}
-                placeholder="Select connections..."
+                placeholder="选择连接..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 isOptionDisabled={isUnusable}
@@ -151,8 +151,7 @@ export const HostConnectionsFields = ({
               />
               {!error?.message && (
                 <FieldDescription>
-                  One connection per {targetNoun}. Only connections that use a gateway can be
-                  selected
+                  一个连接对应一个 {targetNoun}。仅可选择使用网关的连接
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -163,8 +162,7 @@ export const HostConnectionsFields = ({
       {!isPending && !connections.length && !creation && (
         <p className="mt-2 flex items-center gap-1.5 text-xs text-warning">
           <Info className="size-3.5" />
-          You do not have access to any {connectionLabel} Connections. Contact an admin to create
-          one.
+          您无权访问任何 {connectionLabel} 连接。请联系管理员创建。
         </p>
       )}
     </>

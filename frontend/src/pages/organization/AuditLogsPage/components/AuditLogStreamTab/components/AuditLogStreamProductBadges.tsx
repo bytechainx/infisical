@@ -47,7 +47,7 @@ export const AuditLogStreamProductBadges = ({
 }: Props) => {
   // No products configured means the stream receives every product.
   if (products.length === 0) {
-    return <span className="text-sm text-muted">All products</span>;
+    return <span className="text-sm text-muted">所有产品</span>;
   }
 
   // Sort by displayed label so order is stable regardless of how the list was stored.
@@ -80,7 +80,7 @@ export const AuditLogStreamProductBadges = ({
                 </Badge>
               </PopoverTrigger>
             </TooltipTrigger>
-            <TooltipContent>Click to view additional products</TooltipContent>
+            <TooltipContent>点击查看更多产品</TooltipContent>
           </Tooltip>
           <PopoverContent
             side="right"

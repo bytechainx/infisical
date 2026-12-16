@@ -49,8 +49,8 @@ export const ProjectsPage = () => {
       <PageHeader
         className="mb-6 md:mb-10"
         scope={isSubOrganization ? "namespace" : "org"}
-        title={`${isSubOrganization ? "Sub-Organization" : "Organization"} Overview`}
-        description="View and manage your projects across Infisical products."
+        title={`${isSubOrganization ? "Sub-Organization" : "Organization"} 概览`}
+        description="查看和管理你在 Infisical 各产品中的项目。"
       />
       <ProjectCategoryOverview />
       {announcements && announcements.length > 0 && (

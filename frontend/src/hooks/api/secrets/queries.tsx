@@ -276,14 +276,14 @@ export const useGetProjectSecretsAllEnv = ({
           };
           if (message !== ERROR_NOT_ALLOWED_READ_SECRETS) {
             createNotification({
-              title: "Error fetching secrets",
+              title: "获取密钥时出错",
               type: "error",
               text: message,
               copyActions: [
                 {
                   value: requestId,
                   name: "Request ID",
-                  label: `Request ID: ${requestId}`
+                  label: `请求 ID：${requestId}`
                 }
               ]
             });

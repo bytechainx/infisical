@@ -36,11 +36,11 @@ const ClientDetails = ({ info }: { info: TOauthAuthorizeInfo }) => {
         </Stack>
         <Text muted>
           {scopes.length
-            ? "It will get this access on your behalf, limited to your Infisical permissions, until you revoke its session."
-            : "It will be able to act on your behalf with your Infisical permissions until you revoke its session."}
+            ? "在您吊销其会话之前，它将代表您获得此访问权限（受限于您的 Infisical 权限）。"
+            : "在您吊销其会话之前，它将能够使用您的 Infisical 权限代表您执行操作。"}
         </Text>
         {scopes.length > 0 && (
-          <ul aria-label="Requested access">
+          <ul aria-label="请求的访问权限">
             <Stack gap={12}>
               {scopes.map(({ scope, description }) => (
                 <li key={scope}>
@@ -112,16 +112,16 @@ const OauthConsent = () => {
 
   if (isRedirecting) {
     return (
-      <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="Authorization successful">
+      <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="授权成功">
         <StatusText size="md" loading>
-          Redirecting back to the application
+          正在重定向回应用
         </StatusText>
       </AuthPage>
     );
   }
 
   return (
-    <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="Authorize application">
+    <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="授权应用">
       <Stack gap={24}>
         {info.isPending && (
           <Inset>
@@ -132,13 +132,12 @@ const OauthConsent = () => {
         {!info.isPending && Boolean(info.error) && (
           <Alert
             tone="bad"
-            title={errorMessage(info.error) ?? "This authorization request is invalid."}
+            title={errorMessage(info.error) ?? "此授权请求无效。"}
           />
         )}
         {isRequestValidated && isPkceMissing && (
-          <Alert tone="bad" title="This application requires PKCE">
-            The authorization request has no code challenge. The application must start the request
-            with PKCE enabled.
+          <Alert tone="bad" title="此应用需要 PKCE">
+            该授权请求缺少 code challenge。应用程序必须在启用 PKCE 的情况下发起请求。
           </Alert>
         )}
         <Inline gap={8} wrap={false}>
@@ -153,7 +152,7 @@ const OauthConsent = () => {
               undefined
             }
           >
-            Deny
+            拒绝
           </Button>
           <Button
             variant="accent"
@@ -167,7 +166,7 @@ const OauthConsent = () => {
               undefined
             }
           >
-            Authorize
+            授权
           </Button>
         </Inline>
       </Stack>

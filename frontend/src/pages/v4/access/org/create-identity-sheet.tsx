@@ -95,7 +95,7 @@ const RootCreateIdentitySheet = ({
       <Sheet open={open} onOpenChange={close}>
         <SheetContent pending={pending}>
           <SheetHeader>
-            <SheetTitle>Create organization machine identity</SheetTitle>
+            <SheetTitle>创建组织机器身份</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <form
@@ -106,11 +106,11 @@ const RootCreateIdentitySheet = ({
               }}
             >
               <Stack gap={16}>
-                <Field label="Name" error={error}>
+                <Field label="名称" error={error}>
                   <Input
                     autoFocus
                     autoComplete="off"
-                    placeholder="Machine 1"
+                    placeholder="机器 1"
                     value={name}
                     invalid={Boolean(error)}
                     onChange={(event) => {
@@ -119,10 +119,10 @@ const RootCreateIdentitySheet = ({
                     }}
                   />
                 </Field>
-                <Field label="Role">
+                <Field label="角色">
                   <RoleSelect
-                    label="Role"
-                    placeholder="Select role..."
+                    label="角色"
+                    placeholder="选择角色..."
                     value={selectedRole}
                     roles={roles}
                     onChange={setRole}
@@ -134,10 +134,10 @@ const RootCreateIdentitySheet = ({
           <SheetFooter>
             <Inline gap={8} justify="end">
               <Button variant="outline" onClick={() => close(false)}>
-                Cancel
+                取消
               </Button>
               <Button variant="primary" type="submit" form="create-org-identity" loading={pending}>
-                Create
+                创建
               </Button>
             </Inline>
           </SheetFooter>
@@ -227,7 +227,7 @@ const SubOrgAddIdentitySheet = ({
         variant="sheet"
         size="lg"
         open={open}
-        title="Add machine identity to sub-organization"
+        title="将机器身份添加到子组织"
         completeLabel={draft.mode === "assign" ? "Assign" : "Create"}
         onOpenChange={(next) => !next && requestDiscard()}
         onComplete={async () => {
@@ -238,29 +238,29 @@ const SubOrgAddIdentitySheet = ({
         }}
         steps={[
           {
-            title: "Machine identity",
+            title: "机器身份",
             validate: () => validateSubOrgIdentity(draft),
             content: (
               <Stack gap={16}>
                 <Tabs
                   variant="segmented"
-                  label="Machine identity assignment mode"
+                  label="机器身份分配模式"
                   value={draft.mode}
                   onChange={(next) => update({ mode: next as SubOrgIdentityDraft["mode"] })}
                   tabs={[
-                    { value: "create", label: "Create new" },
-                    { value: "assign", label: "Assign existing" }
+                    { value: "create", label: "新建" },
+                    { value: "assign", label: "分配已有" }
                   ]}
                 />
                 {draft.mode === "assign" ? (
-                  <Field label="Machine identity" name="identity">
+                  <Field label="机器身份" name="identity">
                     <Combobox
-                      label="Machine identity"
-                      placeholder="Select machine identity..."
+                      label="机器身份"
+                      placeholder="选择机器身份..."
                       emptyText={
                         availablePending
-                          ? "Loading machine identities..."
-                          : "Every parent organization machine identity is already here"
+                          ? "正在加载机器身份..."
+                          : "所有父组织机器身份均已在此"
                       }
                       options={available.map((entry) => ({ value: entry.id, label: entry.name }))}
                       value={draft.identityId}
@@ -268,19 +268,19 @@ const SubOrgAddIdentitySheet = ({
                     />
                   </Field>
                 ) : (
-                  <Field label="Name" name="name">
+                  <Field label="名称" name="name">
                     <Input
                       autoComplete="off"
-                      placeholder="Machine 1"
+                      placeholder="机器 1"
                       value={draft.name}
                       onChange={(event) => update({ name: event.target.value })}
                     />
                   </Field>
                 )}
-                <Field label="Role">
+                <Field label="角色">
                   <RoleSelect
-                    label="Role"
-                    placeholder="Select role..."
+                    label="角色"
+                    placeholder="选择角色..."
                     value={role}
                     roles={roles}
                     onChange={(next) => update({ role: next })}
@@ -292,7 +292,7 @@ const SubOrgAddIdentitySheet = ({
         ]}
       />
       {rbacGate.upgradeGate}
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard this machine identity?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="放弃此机器身份？" />
     </>
   );
 };

@@ -53,17 +53,17 @@ const validAwsRegionSlugs = new Set(AWS_REGIONS.map((r) => r.slug));
 const isValidAwsRegion = (region: string) => validAwsRegionSlugs.has(region);
 
 const schema = z.object({
-  connectionId: z.string().min(1, "AWS Connection is required"),
+  connectionId: z.string().min(1, "AWS 连接为必填项"),
   webhookSigningKey: z
     .string()
-    .min(1, "Webhook Signing Key is required")
-    .regex(/^[a-fA-F0-9]+$/, "Signing key must be a hex string"),
+    .min(1, "Webhook 签名密钥为必填项")
+    .regex(/^[a-fA-F0-9]+$/, "签名密钥必须为十六进制字符串"),
   stackName: slugSchema({ max: 128, field: "stackName" }),
   awsRegion: z
     .string()
     .trim()
-    .min(1, "AWS region is required")
-    .refine(isValidAwsRegion, "Invalid AWS region")
+    .min(1, "AWS 区域为必填项")
+    .refine(isValidAwsRegion, "无效的 AWS 区域")
 });
 
 type FormData = z.infer<typeof schema>;
@@ -172,7 +172,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
   const onNext = async (data: FormData) => {
     await saveConfig(data);
     createNotification({
-      text: "Settings saved. Deploy the CloudFormation stack, then click Save.",
+      text: "设置已保存。请部署 CloudFormation 堆栈，然后点击“保存”。",
       type: "success"
     });
   };
@@ -184,20 +184,20 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
       if (!result.isConnected) {
         createNotification({
           text: result.status
-            ? `Stack "${result.stackName}" is not ready (status: ${result.status}).`
-            : `Stack "${result.stackName}" was not found. Deploy the stack first.`,
+            ? `堆栈“${result.stackName}”尚未就绪（状态：${result.status}）。`
+            : `未找到堆栈“${result.stackName}”。请先部署该堆栈。`,
           type: "error"
         });
         return;
       }
       createNotification({
-        text: "Honey token settings saved successfully",
+        text: "蜜罐令牌设置已成功保存",
         type: "success"
       });
       onOpenChange(false);
     } catch {
       createNotification({
-        text: "Failed to save honey token settings",
+        text: "保存蜜罐令牌设置失败",
         type: "error"
       });
     }
@@ -211,10 +211,9 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
           className="flex h-full min-h-0 flex-col"
         >
           <SheetHeader>
-            <SheetTitle>Configure AWS Honey Tokens</SheetTitle>
+            <SheetTitle>配置 AWS 蜜罐令牌</SheetTitle>
             <SheetDescription>
-              Plant a decoy IAM credential in your AWS account. Infisical alerts on every access
-              attempt.
+              在您的 AWS 账户中植入诱饵 IAM 凭据。每次发生访问尝试时，Infisical 都会发出告警。
             </SheetDescription>
           </SheetHeader>
 
@@ -228,7 +227,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
 
                   return (
                     <Field>
-                      <FieldLabel htmlFor="honey-token-app-connection">App Connection</FieldLabel>
+                      <FieldLabel htmlFor="honey-token-app-connection">应用连接</FieldLabel>
                       <Combobox
                         id="honey-token-app-connection"
                         value={selectedConnection || null}
@@ -237,7 +236,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                         isError={Boolean(error)}
                         isLoading={isLoadingConnections}
                         options={awsConnections}
-                        placeholder="Select an AWS App Connection..."
+                        placeholder="选择 AWS 应用连接..."
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
                         getOptionKeywords={(option) => [option.id]}
@@ -253,25 +252,25 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                 name="webhookSigningKey"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel>Webhook Signing Key</FieldLabel>
+                    <FieldLabel>Webhook 签名密钥</FieldLabel>
                     <ButtonGroup className="w-full">
                       <Input
                         {...field}
                         type={isTokenVisible ? "text" : "password"}
-                        placeholder="Enter webhook signing key..."
+                        placeholder="输入 Webhook 签名密钥..."
                         isError={Boolean(error)}
                         readOnly={hasSavedConfig}
                         className="font-mono"
                       />
                       <IconButton
-                        aria-label="toggle signing key visibility"
+                        aria-label="切换签名密钥可见性"
                         variant="outline"
                         onClick={() => setIsTokenVisible.toggle()}
                       >
                         {isTokenVisible ? <EyeOff /> : <Eye />}
                       </IconButton>
                       <IconButton
-                        aria-label="copy signing key"
+                        aria-label="复制签名密钥"
                         variant="outline"
                         onClick={async () => {
                           if (!(await copyToClipboardOrNotify(webhookSigningKey))) return;
@@ -288,7 +287,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
 
               <Accordion type="single" collapsible variant="ghost">
                 <AccordionItem value="advanced">
-                  <AccordionTrigger>Advanced Options</AccordionTrigger>
+                  <AccordionTrigger>高级选项</AccordionTrigger>
                   <AccordionContent>
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                       <Controller
@@ -296,7 +295,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                         name="stackName"
                         render={({ field, fieldState: { error } }) => (
                           <Field>
-                            <FieldLabel>CloudFormation Stack Name</FieldLabel>
+                            <FieldLabel>CloudFormation 堆栈名称</FieldLabel>
                             <Input
                               {...field}
                               placeholder={DEFAULT_STACK_NAME}
@@ -311,7 +310,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                         name="awsRegion"
                         render={({ field, fieldState: { error } }) => (
                           <Field>
-                            <FieldLabel>AWS Region</FieldLabel>
+                            <FieldLabel>AWS 区域</FieldLabel>
                             <Input
                               {...field}
                               placeholder={DEFAULT_AWS_REGION}
@@ -332,12 +331,11 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                 <div className="mb-3 flex items-center gap-2 text-sm text-foreground">
                   <Terminal className="size-4 text-muted" />
                   <span className="font-medium tracking-wide uppercase">
-                    Deploy CloudFormation Stack
+                    部署 CloudFormation 堆栈
                   </span>
                 </div>
                 <p className="mb-3 text-sm text-muted">
-                  Run this command to create the CloudFormation stack that provisions the decoy IAM
-                  user and wires CloudTrail alerts back to Infisical.
+                  运行此命令以创建 CloudFormation 堆栈，用于预配诱饵 IAM 用户并将 CloudTrail 告警回传至 Infisical。
                 </p>
                 <div className="relative">
                   <pre className="rounded-md border border-border bg-card p-4 pr-12 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap text-foreground">
@@ -345,7 +343,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                     {cfCommand}
                   </pre>
                   <IconButton
-                    aria-label="copy CloudFormation command"
+                    aria-label="复制 CloudFormation 命令"
                     variant="outline"
                     size="xs"
                     className="absolute top-2 right-2"
@@ -363,7 +361,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
 
           <SheetFooter className="justify-end border-t">
             <Button variant="ghost" onClick={() => onOpenChange(false)} type="button">
-              Cancel
+              取消
             </Button>
             <OrgPermissionCan
               I={OrgPermissionHoneyTokenActions.Setup}
@@ -376,7 +374,7 @@ export const HoneyTokenModal = ({ isOpen, onOpenChange }: Props) => {
                   isPending={isSaving || isTestingConnection}
                   isDisabled={!isAllowed || isSaving || isTestingConnection}
                 >
-                  {hasSavedConfig ? "Save" : "Next"}
+                  {hasSavedConfig ? "保存" : "下一步"}
                 </Button>
               )}
             </OrgPermissionCan>

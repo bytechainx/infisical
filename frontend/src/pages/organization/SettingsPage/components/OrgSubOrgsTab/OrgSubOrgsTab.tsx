@@ -86,7 +86,7 @@ import { usePopUp } from "@app/hooks/usePopUp";
 import { navigateUserToOrg } from "@app/pages/auth/LoginPage/Login.utils";
 
 const editSubOrgSchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "名称为必填项"),
   slug: z.string().trim().optional()
 });
 
@@ -220,14 +220,14 @@ export const OrgSubOrgsTab = () => {
       slug: data.slug || undefined
     });
     handlePopUpClose("editSubOrg");
-    createNotification({ type: "success", text: "Sub-organization updated successfully" });
+    createNotification({ type: "success", text: "子组织更新成功" });
   };
 
   const handleDeleteApproved = async () => {
     if (!selectedSubOrg) return;
     await deleteSubOrg({ subOrgId: selectedSubOrg.id });
     handlePopUpClose("deleteSubOrg");
-    createNotification({ type: "success", text: "Sub-organization deleted successfully" });
+    createNotification({ type: "success", text: "子组织删除成功" });
   };
 
   if (shouldShowMfa) {
@@ -245,8 +245,8 @@ export const OrgSubOrgsTab = () => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Sub-Organizations</CardTitle>
-          <CardDescription>Manage sub-organizations under this organization.</CardDescription>
+          <CardTitle>子组织</CardTitle>
+          <CardDescription>管理此组织下的子组织。</CardDescription>
           <CardAction>
             <OrgPermissionCan
               I={OrgPermissionSubOrgActions.Create}
@@ -259,7 +259,7 @@ export const OrgSubOrgsTab = () => {
                   isDisabled={!isAllowed}
                 >
                   <PlusIcon />
-                  Add Sub Org
+                  添加子组织
                 </Button>
               )}
             </OrgPermissionCan>
@@ -274,7 +274,7 @@ export const OrgSubOrgsTab = () => {
               <InputGroupInput
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                placeholder="Search sub-organizations..."
+                placeholder="搜索子组织..."
               />
             </InputGroup>
           </div>
@@ -283,13 +283,13 @@ export const OrgSubOrgsTab = () => {
               <EmptyHeader>
                 <EmptyTitle>
                   {searchFilter
-                    ? "No sub-organizations match search"
-                    : "No sub-organizations found"}
+                    ? "没有符合搜索条件的子组织"
+                    : "未找到子组织"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {searchFilter
-                    ? "Adjust your search criteria."
-                    : "Create a sub-organization to get started."}
+                    ? "请调整搜索条件。"
+                    : "创建子组织即可开始。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -299,7 +299,7 @@ export const OrgSubOrgsTab = () => {
                 <TableHeader>
                   <TableRow>
                     <TableHead onClick={toggleOrderDirection} className="w-1/3">
-                      Name
+                      名称
                       <ChevronDownIcon
                         className={twMerge(
                           orderDirection === OrderByDirection.DESC && "rotate-180",
@@ -307,9 +307,9 @@ export const OrgSubOrgsTab = () => {
                         )}
                       />
                     </TableHead>
-                    <TableHead className="w-1/4">Slug</TableHead>
-                    <TableHead className="w-1/4">Created</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead className="w-1/4">标识</TableHead>
+                    <TableHead className="w-1/4">已创建</TableHead>
+                    <TableHead>状态</TableHead>
                     <TableHead className="w-5" />
                   </TableRow>
                 </TableHeader>
@@ -356,7 +356,7 @@ export const OrgSubOrgsTab = () => {
                           {subOrg.isMember ? (
                             <Badge variant="info">
                               <CheckIcon />
-                              Joined
+                              已加入
                             </Badge>
                           ) : (
                             <OrgPermissionCan
@@ -371,7 +371,7 @@ export const OrgSubOrgsTab = () => {
                                     isDisabled={isJoining}
                                     onClick={() => joinSubOrg({ subOrgId: subOrg.id })}
                                   >
-                                    Join
+                                    加入
                                   </Button>
                                 ) : null
                               }
@@ -402,7 +402,7 @@ export const OrgSubOrgsTab = () => {
                                           onClick={() => handleOpenEditModal(subOrg)}
                                         >
                                           <PencilIcon />
-                                          Edit
+                                          编辑
                                         </DropdownMenuItem>
                                       ) : null
                                     }
@@ -418,7 +418,7 @@ export const OrgSubOrgsTab = () => {
                                           onClick={() => handleOpenDeleteModal(subOrg)}
                                         >
                                           <TrashIcon />
-                                          Delete
+                                          删除
                                         </DropdownMenuItem>
                                       ) : null
                                     }
@@ -457,25 +457,25 @@ export const OrgSubOrgsTab = () => {
       >
         <DialogContent isPending={isUpdating}>
           <DialogHeader>
-            <DialogTitle>Edit Sub-Org</DialogTitle>
+            <DialogTitle>编辑子组织</DialogTitle>
             <DialogDescription>
-              Update the name and slug of this sub-organization.
+              更新此子组织的名称和 Slug。
             </DialogDescription>
           </DialogHeader>
           <form className="flex flex-col gap-4" onSubmit={handleSubmit(handleEditSubmit)}>
             <Field>
-              <FieldLabel htmlFor="edit-sub-org-name">Name</FieldLabel>
+              <FieldLabel htmlFor="edit-sub-org-name">名称</FieldLabel>
               <Input
                 id="edit-sub-org-name"
                 {...register("name")}
-                placeholder="My Sub-Organization"
+                placeholder="我的子组织"
                 autoComplete="off"
                 isError={Boolean(errors.name)}
               />
               <FieldError>{errors.name?.message}</FieldError>
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-sub-org-slug">Slug (optional)</FieldLabel>
+              <FieldLabel htmlFor="edit-sub-org-slug">Slug（可选）</FieldLabel>
               <Input
                 id="edit-sub-org-slug"
                 {...register("slug")}
@@ -486,10 +486,10 @@ export const OrgSubOrgsTab = () => {
             </Field>
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="ghost">Cancel</Button>
+                <Button variant="ghost">取消</Button>
               </DialogClose>
               <Button variant="org" type="submit" isPending={isUpdating}>
-                Save Changes
+                保存更改
               </Button>
             </DialogFooter>
           </form>
@@ -499,8 +499,8 @@ export const OrgSubOrgsTab = () => {
       <ConfirmationAlertDialog
         isOpen={popUp.deleteSubOrg.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteSubOrg", isOpen)}
-        title="Are you sure you want to delete this sub-organization?"
-        description={`Permanently remove ${selectedSubOrg?.name} and all of its data. This action is not reversible, so please be careful.`}
+        title="确定要删除此子组织吗？"
+        description={`永久移除 ${selectedSubOrg?.name} 及其所有数据。此操作不可撤销，请谨慎操作。`}
         confirmKey="confirm"
         onConfirm={handleDeleteApproved}
       />

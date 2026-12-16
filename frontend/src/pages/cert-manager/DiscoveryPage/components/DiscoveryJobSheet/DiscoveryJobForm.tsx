@@ -64,69 +64,69 @@ const STEP_META: Record<
   [DiscoveryJobStep.Targets]: {
     name: "Targets",
     short: "What to scan",
-    subtitle: "Choose the domains, IP ranges and ports to check.",
+    subtitle: "选择要检查的域名、IP 范围和端口。",
     rightDescription:
       "Each target is checked on every port listed. Any certificate served over TLS is imported with its chain.\n\nUse a gateway when the targets are on a private network."
   },
   [DiscoveryJobStep.Hosts]: {
     name: "Hosts",
     short: "Servers to scan",
-    subtitle: "Pick the SSH connections for the servers to scan.",
+    subtitle: "选择用于扫描服务器的 SSH 连接。",
     rightDescription:
       "Each SSH connection is one server. The scan runs from the gateway on that connection.\n\nOnly SSH connections that use a gateway can be selected."
   },
   [DiscoveryJobStep.WindowsHosts]: {
     name: "Hosts",
     short: "Servers to scan",
-    subtitle: "Pick the Windows (WinRM) connections for the servers to scan.",
+    subtitle: "选择用于扫描服务器的 Windows (WinRM) 连接。",
     rightDescription:
       "Each Windows (WinRM) connection is one server. The scan runs from the gateway on that connection.\n\nOnly connections that use a gateway can be selected."
   },
   [DiscoveryJobStep.Clusters]: {
     name: "Clusters",
     short: "Clusters to scan",
-    subtitle: "Pick the Kubernetes connections for the clusters to scan.",
+    subtitle: "选择用于扫描集群的 Kubernetes 连接。",
     rightDescription:
       "Each Kubernetes connection is one cluster. The scan runs from the gateway on that connection, which reads the cluster's TLS secrets and sends back only the certificates.\n\nOnly connections that use a gateway can be selected."
   },
   [DiscoveryJobStep.Namespaces]: {
     name: "Namespaces",
     short: "Namespaces to scan",
-    subtitle: "Scan every namespace, or only the ones you list.",
+    subtitle: "扫描所有命名空间，或仅扫描您列出的命名空间。",
     rightDescription:
       "The scan reads secrets of type kubernetes.io/tls. The gateway sends Infisical only their certificates, so private keys never reach Infisical.\n\nThe service account needs list on secrets in the namespaces it scans, and get on the kube-system namespace, which identifies the cluster.\n\nAfter each scan, the installation of a renewed secret shows only its current certificate, and the installation of a deleted secret is removed. Namespaces the service account can't list are reported in the scan, and their installations stay as they are."
   },
   [DiscoveryJobStep.Stores]: {
     name: "Stores",
     short: "Stores and CA certificates",
-    subtitle: "Choose the certificate stores to read and what to import.",
+    subtitle: "选择要读取的证书存储区及要导入的内容。",
     rightDescription:
       "The scan reads the Local Machine certificate stores. Private keys aren't read or imported; the installation only records whether a certificate has one.\n\nStores the connection's account can't open are listed in the scan."
   },
   [DiscoveryJobStep.Folders]: {
     name: "Where to Look",
     short: "Folders to search",
-    subtitle: "Choose the folders to search and the ones to leave out.",
+    subtitle: "选择要搜索的文件夹和要排除的文件夹。",
     rightDescription:
       "Only files with certificate extensions are opened, such as .pem, .crt, .cer, .der, .p7b, .pfx, .p12, .jks and .keystore.\n\nThe SSH user needs read access to these folders. Give it access through a group or ACL, or allow it to run find, readlink, head and timeout with sudo without a password. Folders it still cannot read are listed in the scan."
   },
   [DiscoveryJobStep.Options]: {
     name: "Options",
     short: "Limits and CA certificates",
-    subtitle: "Set how deep to search and what to import.",
+    subtitle: "设置搜索深度和要导入的内容。",
     rightDescription:
       "Private keys aren't imported.\n\nKeystores protected by a password are listed as locked. Set the password on the installation and that file is scanned again."
   },
   [DiscoveryJobStep.Details]: {
     name: "Details",
     short: "Name and schedule",
-    subtitle: "Name this job and choose when it runs.",
+    subtitle: "为此任务命名，并选择其运行时间。",
     rightDescription: "A scheduled job runs again at the chosen interval."
   },
   [DiscoveryJobStep.Review]: {
     name: "Review",
     short: "Confirm and save",
-    subtitle: "Check the settings and save the job.",
+    subtitle: "请检查设置并保存任务。",
     rightDescription: "Every setting can be edited later from the job."
   }
 };
@@ -315,7 +315,7 @@ export const DiscoveryJobForm = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="hidden w-60 shrink-0 flex-col border-r border-border px-5 py-6 sm:flex">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              {isEditing ? "Sections" : "Setup steps"}
+              {isEditing ? "部分" : "设置步骤"}
             </p>
             <Stepper
               activeStep={stepIndex}
@@ -378,11 +378,11 @@ export const DiscoveryJobForm = ({
             <div className="mb-auto">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Step {stepIndex + 1} · {currentStep.name}
+                  步骤 {stepIndex + 1} · {currentStep.name}
                 </p>
                 <DocumentationLinkBadge href={getDiscoveryDocsUrl(discoveryType)} />
               </div>
-              <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+              <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
               {currentStep.rightDescription.split("\n\n").map((paragraph) => (
                 <p key={paragraph} className="mt-2 text-sm leading-relaxed text-muted">
                   {paragraph}
@@ -398,13 +398,13 @@ export const DiscoveryJobForm = ({
           <>
             <div className="flex items-center gap-3">
               <Button type="button" variant="outline" onClick={onCancel} isDisabled={isPending}>
-                Cancel
+                取消
               </Button>
               <span className="text-xs text-muted">{footerStatus}</span>
             </div>
             <div className="flex flex-wrap items-center justify-end gap-3">
               <span className="hidden text-xs text-muted sm:inline">
-                Step {stepIndex + 1} of {steps.length}
+                步骤 {stepIndex + 1} 共 {steps.length}
               </span>
               <Button
                 type="button"
@@ -412,7 +412,7 @@ export const DiscoveryJobForm = ({
                 onClick={() => setStepIndex((prev) => prev - 1)}
                 isDisabled={stepIndex === 0}
               >
-                Back
+                返回
               </Button>
               <Button
                 type="button"
@@ -420,7 +420,7 @@ export const DiscoveryJobForm = ({
                 onClick={() => setStepIndex((prev) => prev + 1)}
                 isDisabled={isFinalStep}
               >
-                Next
+                下一步
               </Button>
               <Button
                 type="button"
@@ -429,7 +429,7 @@ export const DiscoveryJobForm = ({
                 isPending={isPending}
                 isDisabled={!formState.isDirty || isPending}
               >
-                Save Changes
+                保存更改
               </Button>
             </div>
           </>
@@ -438,7 +438,7 @@ export const DiscoveryJobForm = ({
             <span className="text-xs text-muted">{footerStatus}</span>
             <div className="flex items-center gap-3">
               <Button type="button" variant="outline" onClick={handleBack} isDisabled={isPending}>
-                {stepIndex === 0 ? "Cancel" : "Back"}
+                {stepIndex === 0 ? "取消" : "返回"}
               </Button>
               <Button
                 type="button"
@@ -447,8 +447,8 @@ export const DiscoveryJobForm = ({
                 isPending={isFinalStep && isPending}
                 isDisabled={isFinalStep && isPending}
               >
-                {!isFinalStep && "Continue"}
-                {isFinalStep && "Create Job"}
+                {!isFinalStep && "继续"}
+                {isFinalStep && "创建任务"}
               </Button>
             </div>
           </>

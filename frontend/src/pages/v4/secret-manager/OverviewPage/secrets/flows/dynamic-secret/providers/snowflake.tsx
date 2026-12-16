@@ -17,31 +17,31 @@ const connectionFields = [
   {
     name: "inputs.accountId",
     type: "text",
-    label: "Account Identifier",
+    label: "账户标识符",
     placeholder: "my-account",
     layout: "half"
   },
   {
     name: "inputs.orgId",
     type: "text",
-    label: "Organization Identifier",
+    label: "组织标识符",
     placeholder: "my-organization",
     layout: "half"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "INFISICAL_USER",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Programmatic Access Token",
-    placeholder: "Enter programmatic access token",
+    label: "编程访问令牌",
+    placeholder: "输入编程访问令牌",
     description:
-      "A user password also works, but Snowflake is phasing out password authentication.",
+      "用户密码同样可用，但 Snowflake 正在逐步淘汰密码身份验证。",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -55,7 +55,7 @@ function SnowflakeFields() {
       <ProviderGroup id="snowflake-connection" presentation="panel">
         <ProviderFields fields={connectionFields} />
       </ProviderGroup>
-      <StatementAccordion title="Modify SQL Statements" fields={advancedFields} />
+      <StatementAccordion title="修改 SQL 语句" fields={advancedFields} />
     </>
   );
 }

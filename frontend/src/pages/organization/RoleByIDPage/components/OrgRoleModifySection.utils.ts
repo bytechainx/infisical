@@ -251,7 +251,7 @@ export const formSchema = z.object({
   slug: z
     .string()
     .trim()
-    .refine((val) => val !== "custom", { message: "Cannot use custom as its a keyword" }),
+    .refine((val) => val !== "custom", { message: "不能使用 custom，因为它是关键字" }),
   permissions: z
     .object({
       project: projectPermissionSchema,
@@ -342,731 +342,731 @@ export type TOrgPermissionConfig = {
 
 export const ORG_PERMISSION_OBJECT: Record<string, TOrgPermissionConfig> = {
   [OrgPermissionSubjects.Member]: {
-    title: "User Management",
-    description: "Manage organization member access and role assignments",
+    title: "用户管理",
+    description: "管理组织成员的访问权限和角色分配",
     actions: [
       {
         value: OrgPermissionMemberActions.Read,
-        label: "View all members",
-        description: "View organization members and their roles"
+        label: "查看所有成员",
+        description: "查看组织成员及其角色"
       },
       {
         value: OrgPermissionMemberActions.Create,
-        label: "Invite members",
-        description: "Invite new users to join the organization"
+        label: "邀请成员",
+        description: "邀请新用户加入组织"
       },
       {
         value: OrgPermissionMemberActions.Edit,
-        label: "Edit members",
-        description: "Update member attributes and activation status"
+        label: "编辑成员",
+        description: "更新成员属性和激活状态"
       },
       {
         value: OrgPermissionMemberActions.Delete,
-        label: "Remove members",
-        description: "Remove members from the organization"
+        label: "移除成员",
+        description: "从组织中移除成员"
       },
       {
         value: OrgPermissionMemberActions.GrantPrivileges,
-        label: "Grant privileges",
-        description: "Assign and change the roles held by organization members"
+        label: "授予权限",
+        description: "分配并更改组织成员所持有的角色"
       }
     ]
   },
   [OrgPermissionSubjects.Role]: {
-    title: "Role Management",
-    description: "Define and configure custom organization-level permission roles",
+    title: "角色管理",
+    description: "定义并配置自定义组织级权限角色",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View",
-        description: "View organization roles and their permissions"
+        label: "查看",
+        description: "查看组织角色及其权限"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Create new custom organization roles"
+        label: "创建",
+        description: "创建新的自定义组织角色"
       },
       {
         value: OrgPermissionActions.Edit,
-        label: "Modify",
-        description: "Update role permissions and settings"
+        label: "修改",
+        description: "更新角色权限和设置"
       },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Delete organization roles"
+        label: "移除",
+        description: "删除组织角色"
       }
     ]
   },
   [OrgPermissionSubjects.IncidentAccount]: {
-    title: "Incident Contacts",
-    description: "Manage contacts notified during security incidents",
+    title: "事件联系人",
+    description: "管理安全事件发生时接收通知的联系人",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View contacts",
-        description: "View contacts notified during security incidents"
+        label: "查看联系人",
+        description: "查看安全事件期间接收通知的联系人"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Add new contacts",
-        description: "Add new contacts for incident notifications"
+        label: "添加新联系人",
+        description: "添加用于事件通知的新联系人"
       },
       {
         value: OrgPermissionActions.Edit,
-        label: "Edit contacts",
-        description: "Update existing contact information"
+        label: "编辑联系人",
+        description: "更新现有联系信息"
       },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove contacts",
-        description: "Remove contacts from incident notifications"
+        label: "移除联系人",
+        description: "从事件通知中移除联系人"
       }
     ]
   },
   [OrgPermissionSubjects.Settings]: {
-    title: "Organization Profile",
-    description: "Configure organization-wide settings and preferences",
+    title: "组织资料",
+    description: "配置组织级设置和偏好",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View",
-        description: "View organization settings and configuration"
+        label: "查看",
+        description: "查看组织设置和配置"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Configure new organization settings"
+        label: "创建",
+        description: "配置新组织设置"
       },
       {
         value: OrgPermissionActions.Edit,
-        label: "Modify",
-        description: "Update organization profile and settings"
+        label: "修改",
+        description: "更新组织资料和设置"
       },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Remove organization configuration entries"
+        label: "移除",
+        description: "移除组织配置条目"
       }
     ]
   },
   [OrgPermissionSubjects.SecretScanning]: {
-    title: "Secret Scanning",
-    description: "Configure automated scanning for leaked secrets",
+    title: "密钥扫描",
+    description: "配置泄露密钥的自动扫描",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View risks",
-        description: "View detected leaked secret risks"
+        label: "查看风险",
+        description: "查看检测到的密钥泄露风险"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Add integrations",
-        description: "Connect new secret scanning integrations"
+        label: "添加集成",
+        description: "连接新的密钥扫描集成"
       },
       {
         value: OrgPermissionActions.Edit,
-        label: "Edit risk status",
-        description: "Update the status of detected risks"
+        label: "编辑风险状态",
+        description: "更新已发现风险的状态"
       },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove integrations",
-        description: "Disconnect secret scanning integrations"
+        label: "移除集成",
+        description: "断开密钥扫描集成"
       }
     ]
   },
   [OrgPermissionSubjects.Ldap]: {
     title: "LDAP",
-    description: "Configure LDAP directory integration for authentication",
+    description: "配置用于身份验证的 LDAP 目录集成",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View",
-        description: "View LDAP directory configuration"
+        label: "查看",
+        description: "查看 LDAP 目录配置"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Configure LDAP integration"
+        label: "创建",
+        description: "配置 LDAP 集成"
       },
-      { value: OrgPermissionActions.Edit, label: "Modify", description: "Update LDAP settings" },
+      { value: OrgPermissionActions.Edit, label: "修改", description: "更新 LDAP 设置" },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Remove LDAP configuration"
+        label: "移除",
+        description: "移除 LDAP 配置"
       }
     ]
   },
   [OrgPermissionSubjects.Scim]: {
     title: "SCIM",
-    description: "Manage SCIM provisioning for automated user lifecycle management",
+    description: "管理用于自动化用户生命周期管理的 SCIM 预配",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View",
-        description: "View SCIM provisioning configuration"
+        label: "查看",
+        description: "查看 SCIM 预配配置"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Set up SCIM provisioning"
+        label: "创建",
+        description: "设置 SCIM 预配"
       },
-      { value: OrgPermissionActions.Edit, label: "Modify", description: "Update SCIM settings" },
+      { value: OrgPermissionActions.Edit, label: "修改", description: "更新 SCIM 设置" },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Remove SCIM configuration"
+        label: "移除",
+        description: "移除 SCIM 配置"
       }
     ]
   },
   [OrgPermissionSubjects.GithubOrgSync]: {
-    title: "GitHub Organization Sync",
-    description: "Sync GitHub organization teams with Infisical groups",
+    title: "GitHub 组织同步",
+    description: "将 GitHub 组织团队与 Infisical 用户组同步",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View",
-        description: "View GitHub organization sync configuration"
+        label: "查看",
+        description: "查看 GitHub 组织同步配置"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Set up GitHub organization team sync"
+        label: "创建",
+        description: "设置 GitHub 组织团队同步"
       },
       {
         value: OrgPermissionActions.Edit,
-        label: "Modify",
-        description: "Update sync configuration"
+        label: "修改",
+        description: "更新同步配置"
       },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Remove GitHub organization sync"
+        label: "移除",
+        description: "移除 GitHub 组织同步"
       }
     ]
   },
   [OrgPermissionSubjects.Kms]: {
-    title: "External KMS",
-    description: "Configure external key management systems for encryption",
+    title: "外部 KMS",
+    description: "配置用于加密的外部密钥管理系统",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View",
-        description: "View external KMS configuration"
+        label: "查看",
+        description: "查看外部 KMS 配置"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Configure external key management systems"
+        label: "创建",
+        description: "配置外部密钥管理系统"
       },
-      { value: OrgPermissionActions.Edit, label: "Modify", description: "Update KMS settings" },
+      { value: OrgPermissionActions.Edit, label: "修改", description: "更新 KMS 设置" },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Remove external KMS configuration"
+        label: "移除",
+        description: "移除外部 KMS 配置"
       }
     ]
   },
   [OrgPermissionSubjects.ProjectTemplates]: {
-    title: "Secrets Management Project Templates",
-    description: "Manage reusable templates applied when creating new projects",
+    title: "密钥管理项目模板",
+    description: "管理创建新项目时应用的可复用模板",
     actions: [
       {
         value: OrgPermissionActions.Read,
-        label: "View & Apply",
-        description: "View and apply templates when creating projects"
+        label: "查看并应用",
+        description: "在创建项目时查看并应用模板"
       },
       {
         value: OrgPermissionActions.Create,
-        label: "Create",
-        description: "Create new project templates"
+        label: "创建",
+        description: "创建新的项目模板"
       },
       {
         value: OrgPermissionActions.Edit,
-        label: "Modify",
-        description: "Update existing project templates"
+        label: "修改",
+        description: "更新现有项目模板"
       },
       {
         value: OrgPermissionActions.Delete,
-        label: "Remove",
-        description: "Delete project templates"
+        label: "移除",
+        description: "删除项目模板"
       }
     ]
   },
   [OrgPermissionSubjects.Sso]: {
     title: "SSO",
-    description: "Configure and enforce single sign-on authentication for the organization",
+    description: "为组织配置并强制启用单点登录 (SSO) 身份验证",
     actions: [
-      { value: OrgPermissionSsoActions.Read, label: "View", description: "View SSO configuration" },
+      { value: OrgPermissionSsoActions.Read, label: "查看", description: "查看 SSO 配置" },
       {
         value: OrgPermissionSsoActions.Create,
-        label: "Create",
-        description: "Set up new SSO providers"
+        label: "创建",
+        description: "设置新的 SSO 提供商"
       },
       {
         value: OrgPermissionSsoActions.Edit,
-        label: "Modify",
-        description: "Update SSO configuration"
+        label: "修改",
+        description: "更新 SSO 配置"
       },
       {
         value: OrgPermissionSsoActions.Delete,
-        label: "Remove",
-        description: "Remove SSO providers"
+        label: "移除",
+        description: "移除 SSO 提供商"
       },
       {
         value: OrgPermissionSsoActions.BypassSsoEnforcement,
-        label: "Bypass SSO Enforcement",
-        description: "Allow login without SSO when enforcement is enabled"
+        label: "绕过 SSO 强制要求",
+        description: "启用强制执行时允许不使用 SSO 登录"
       }
     ]
   },
   [OrgPermissionSubjects.AuditLogs]: {
-    title: "Audit Logs",
-    description: "View organization activity and audit trail, and choose which events are recorded",
+    title: "审计日志",
+    description: "查看组织活动和审计追踪，并选择要记录的事件",
     actions: [
       {
         value: OrgPermissionAuditLogsActions.Read,
-        label: "Read",
-        description: "View organization activity and audit events"
+        label: "读取",
+        description: "查看组织活动和审计事件"
       },
       {
         value: OrgPermissionAuditLogsActions.Edit,
-        label: "Edit",
-        description: "Choose which audit log event classes the organization records"
+        label: "编辑",
+        description: "选择组织要记录的审计日志事件类别"
       }
     ]
   },
   [OrgPermissionSubjects.AuditLogStreams]: {
-    title: "Audit Log Streams",
-    description: "Manage external destinations that receive the organization's audit logs",
+    title: "审计日志流",
+    description: "管理接收组织审计日志的外部目标",
     actions: [
       {
         value: OrgPermissionAuditLogsActions.Read,
-        label: "Read",
-        description: "Read audit log streams and their alerts"
+        label: "读取",
+        description: "读取审计日志流及其告警"
       },
       {
         value: OrgPermissionAuditLogsActions.Edit,
-        label: "Edit",
-        description: "Create, update and delete audit log streams, and manage their alerts"
+        label: "编辑",
+        description: "创建、更新和删除审计日志流，并管理其告警"
       }
     ]
   },
   [OrgPermissionSubjects.Identity]: {
-    title: "Machine Identity Management",
-    description: "Manage machine identities and their access within the organization",
+    title: "机器身份管理",
+    description: "管理组织内的机器身份及其访问权限",
     actions: [
       {
         value: OrgPermissionIdentityActions.Read,
-        label: "Read Identities",
-        description: "View machine identities and their configuration"
+        label: "读取身份",
+        description: "查看机器身份及其配置"
       },
       {
         value: OrgPermissionIdentityActions.Create,
-        label: "Create Identities",
-        description: "Create new machine identities"
+        label: "创建身份",
+        description: "创建新的机器身份"
       },
       {
         value: OrgPermissionIdentityActions.Edit,
-        label: "Edit Identities",
-        description: "Update machine identity settings"
+        label: "编辑身份",
+        description: "更新机器身份设置"
       },
       {
         value: OrgPermissionIdentityActions.Delete,
-        label: "Delete Identities",
-        description: "Delete machine identities"
+        label: "删除身份",
+        description: "删除机器身份"
       },
       {
         value: OrgPermissionIdentityActions.GrantPrivileges,
-        label: "Grant Privileges",
-        description: "Assign roles and additional privileges to machine identities"
+        label: "授予权限",
+        description: "为机器身份分配角色和附加特权"
       },
       {
         value: OrgPermissionIdentityActions.RevokeAuth,
-        label: "Revoke Auth",
-        description: "Revoke authentication for a machine identity"
+        label: "吊销认证",
+        description: "撤销机器身份的认证"
       },
       {
         value: OrgPermissionIdentityActions.EditAuth,
-        label: "Configure Auth",
-        description: "Add or update authentication methods for a machine identity"
+        label: "配置身份验证",
+        description: "为机器身份添加或更新身份验证方式"
       },
       {
         value: OrgPermissionIdentityActions.CreateToken,
-        label: "Create Token",
-        description: "Generate access tokens for machine identities"
+        label: "创建令牌",
+        description: "为机器身份生成访问令牌"
       },
       {
         value: OrgPermissionIdentityActions.GetToken,
-        label: "Get Token",
-        description: "View existing access tokens"
+        label: "获取令牌",
+        description: "查看现有访问令牌"
       },
       {
         value: OrgPermissionIdentityActions.DeleteToken,
-        label: "Delete Token",
-        description: "Revoke access tokens"
+        label: "删除令牌",
+        description: "撤销访问令牌"
       }
     ]
   },
   [OrgPermissionSubjects.Groups]: {
-    title: "Group Management",
-    description: "Organize users into groups for bulk permission management",
+    title: "用户组管理",
+    description: "将用户组织到用户组中以便批量管理权限",
     actions: [
       {
         value: OrgPermissionGroupActions.Read,
-        label: "Read Groups",
-        description: "View groups and their members"
+        label: "读取用户组",
+        description: "查看用户组及其成员"
       },
       {
         value: OrgPermissionGroupActions.Create,
-        label: "Create Groups",
-        description: "Create new user groups"
+        label: "创建用户组",
+        description: "创建新用户组"
       },
       {
         value: OrgPermissionGroupActions.Edit,
-        label: "Edit Groups",
-        description: "Update group membership and settings"
+        label: "编辑用户组",
+        description: "更新用户组成员关系与设置"
       },
       {
         value: OrgPermissionGroupActions.Delete,
-        label: "Delete Groups",
-        description: "Delete groups"
+        label: "删除用户组",
+        description: "删除用户组"
       },
       {
         value: OrgPermissionGroupActions.GrantPrivileges,
-        label: "Grant Privileges",
-        description: "Assign roles and additional privileges to groups"
+        label: "授予权限",
+        description: "为用户组分配角色和附加特权"
       },
       {
         value: OrgPermissionGroupActions.AddMembers,
-        label: "Add Members",
-        description: "Add users to a group"
+        label: "添加成员",
+        description: "向用户组添加用户"
       },
       {
         value: OrgPermissionGroupActions.RemoveMembers,
-        label: "Remove Members",
-        description: "Remove users from a group"
+        label: "移除成员",
+        description: "从用户组中移除用户"
       }
     ]
   },
   [OrgPermissionSubjects.AppConnections]: {
-    title: "App Connections",
-    description: "Manage connections to external platforms and services",
+    title: "应用连接",
+    description: "管理与外部平台和服务的连接",
     actions: [
       {
         value: OrgPermissionAppConnectionActions.Read,
-        label: "Read",
-        description: "View configured app connections"
+        label: "读取",
+        description: "查看已配置的应用连接"
       },
       {
         value: OrgPermissionAppConnectionActions.Create,
-        label: "Create",
-        description: "Create new connections to external platforms and services"
+        label: "创建",
+        description: "创建到外部平台和服务的新连接"
       },
       {
         value: OrgPermissionAppConnectionActions.Edit,
-        label: "Modify",
-        description: "Modify app connection settings"
+        label: "修改",
+        description: "修改应用连接设置"
       },
       {
         value: OrgPermissionAppConnectionActions.Delete,
-        label: "Remove",
-        description: "Remove app connections"
+        label: "移除",
+        description: "移除应用连接"
       },
       {
         value: OrgPermissionAppConnectionActions.Connect,
-        label: "Connect",
-        description: "Use this connection when configuring syncs and integrations"
+        label: "连接",
+        description: "在配置同步和集成时使用此连接"
       },
       {
         value: OrgPermissionAppConnectionActions.RotateCredentials,
-        label: "Rotate Credentials",
-        description: "Rotate credentials for app connections"
+        label: "轮换凭据",
+        description: "轮换应用连接的凭据"
       }
     ]
   },
   [OrgPermissionSubjects.Gateway]: {
-    title: "Gateways",
-    description: "Manage gateways that securely connect Infisical to your infrastructure",
+    title: "网关",
+    description: "管理用于将 Infisical 安全连接到您的基础设施的网关",
     actions: [
       {
         value: OrgGatewayPermissionActions.ListGateways,
-        label: "List Gateways",
-        description: "View available gateways"
+        label: "列出网关",
+        description: "查看可用的网关"
       },
       {
         value: OrgGatewayPermissionActions.CreateGateways,
-        label: "Create Gateways",
+        label: "创建网关",
         description:
-          "Register new gateways that securely proxy Infisical traffic into your infrastructure"
+          "注册新网关，以将 Infisical 流量安全地代理到您的基础设施中"
       },
       {
         value: OrgGatewayPermissionActions.EditGateways,
-        label: "Edit Gateways",
-        description: "Update gateway configuration"
+        label: "编辑网关",
+        description: "更新网关配置"
       },
       {
         value: OrgGatewayPermissionActions.DeleteGateways,
-        label: "Delete Gateways",
-        description: "Remove gateways"
+        label: "删除网关",
+        description: "移除网关"
       },
       {
         value: OrgGatewayPermissionActions.AttachGateways,
-        label: "Attach Gateways",
-        description: "Attach gateways to organization resources"
+        label: "附加网关",
+        description: "将网关附加到组织资源"
       },
       {
         value: OrgGatewayPermissionActions.RevokeGatewayAccess,
-        label: "Revoke Gateway Access",
-        description: "Revoke access to gateways"
+        label: "撤销网关访问权限",
+        description: "吊销对网关的访问权限"
       }
     ]
   },
   [OrgPermissionSubjects.GatewayPool]: {
-    title: "Gateway Pools",
-    description: "Manage gateway pools for grouping gateways",
+    title: "网关池",
+    description: "管理用于对网关分组的网关池",
     actions: [
       {
         value: OrgGatewayPoolPermissionActions.ListGatewayPools,
-        label: "List Gateway Pools",
-        description: "View available gateway pools"
+        label: "列出网关池",
+        description: "查看可用的网关池"
       },
       {
         value: OrgGatewayPoolPermissionActions.CreateGatewayPools,
-        label: "Create Gateway Pools",
-        description: "Create new gateway pools"
+        label: "创建网关池",
+        description: "创建新的网关池"
       },
       {
         value: OrgGatewayPoolPermissionActions.EditGatewayPools,
-        label: "Edit Gateway Pools",
-        description: "Update gateway pool configuration"
+        label: "编辑网关池",
+        description: "更新网关池配置"
       },
       {
         value: OrgGatewayPoolPermissionActions.DeleteGatewayPools,
-        label: "Delete Gateway Pools",
-        description: "Remove gateway pools"
+        label: "删除网关池",
+        description: "移除网关池"
       },
       {
         value: OrgGatewayPoolPermissionActions.AttachGatewayPools,
-        label: "Attach Gateway Pools",
-        description: "Attach gateway pools to organization resources"
+        label: "附加网关池",
+        description: "将网关池附加到组织资源"
       }
     ]
   },
   [OrgPermissionSubjects.Relay]: {
-    title: "Relays",
-    description: "Manage relay servers used for secure network tunneling",
+    title: "中继",
+    description: "管理用于安全网络隧道的中继服务器",
     actions: [
       {
         value: OrgRelayPermissionActions.ListRelays,
-        label: "List Relays",
-        description: "View available relay servers"
+        label: "列出中继",
+        description: "查看可用的中继服务器"
       },
       {
         value: OrgRelayPermissionActions.CreateRelays,
-        label: "Create Relays",
-        description: "Add new relay servers for network tunneling"
+        label: "创建中继",
+        description: "添加用于网络隧道的新中继服务器"
       },
       {
         value: OrgRelayPermissionActions.EditRelays,
-        label: "Edit Relays",
-        description: "Update relay server configuration"
+        label: "编辑中继",
+        description: "更新中继服务器配置"
       },
       {
         value: OrgRelayPermissionActions.DeleteRelays,
-        label: "Delete Relays",
-        description: "Remove relay servers"
+        label: "删除中继",
+        description: "移除中继服务器"
       },
       {
         value: OrgRelayPermissionActions.RevokeRelayAccess,
-        label: "Revoke Relay Access",
-        description: "Revoke access to relay servers"
+        label: "撤销中继访问权限",
+        description: "吊销对中继服务器的访问权限"
       }
     ]
   },
   [OrgPermissionSubjects.KmipServer]: {
-    title: "KMIP Servers",
-    description: "Manage KMIP servers that proxy KMIP requests to Infisical KMS",
+    title: "KMIP 服务器",
+    description: "管理将 KMIP 请求代理至 Infisical KMS 的 KMIP 服务器",
     actions: [
       {
         value: OrgKmipServerPermissionActions.ListKmipServers,
-        label: "List KMIP Servers",
-        description: "View available KMIP servers"
+        label: "列出 KMIP 服务器",
+        description: "查看可用的 KMIP 服务器"
       },
       {
         value: OrgKmipServerPermissionActions.CreateKmipServers,
-        label: "Create KMIP Servers",
-        description: "Add new KMIP servers"
+        label: "创建 KMIP 服务器",
+        description: "添加新的 KMIP 服务器"
       },
       {
         value: OrgKmipServerPermissionActions.EditKmipServers,
-        label: "Edit KMIP Servers",
-        description: "Update KMIP server configuration and auth method"
+        label: "编辑 KMIP 服务器",
+        description: "更新 KMIP 服务器配置和认证方式"
       },
       {
         value: OrgKmipServerPermissionActions.DeleteKmipServers,
-        label: "Delete KMIP Servers",
-        description: "Remove KMIP servers"
+        label: "删除 KMIP 服务器",
+        description: "移除 KMIP 服务器"
       },
       {
         value: OrgKmipServerPermissionActions.RevokeKmipServerAccess,
-        label: "Revoke KMIP Server Access",
-        description: "Revoke access to KMIP servers"
+        label: "撤销 KMIP 服务器访问权限",
+        description: "吊销对 KMIP 服务器的访问权限"
       }
     ]
   },
   [OrgPermissionSubjects.Billing]: {
-    title: "Billing",
-    description: "View and manage billing details, invoices, and payment methods",
+    title: "账单",
+    description: "查看和管理账单详情、发票及付款方式",
     actions: [
       {
         value: OrgPermissionBillingActions.Read,
-        label: "View bills",
-        description: "View invoices and billing history"
+        label: "查看账单",
+        description: "查看发票和账单历史"
       },
       {
         value: OrgPermissionBillingActions.ManageBilling,
-        label: "Manage billing",
-        description: "Update payment methods and billing settings"
+        label: "管理账单",
+        description: "更新付款方式和账单设置"
       }
     ]
   },
   [OrgPermissionSubjects.EmailDomains]: {
-    title: "Email Domains",
-    description: "Manage organization email domain verification and configuration",
+    title: "邮箱域名",
+    description: "管理组织电子邮件域名的验证和配置",
     actions: [
       {
         value: OrgPermissionEmailDomainActions.Read,
-        label: "View domains",
-        description: "View organization email domains"
+        label: "查看域名",
+        description: "查看组织邮箱域名"
       },
       {
         value: OrgPermissionEmailDomainActions.Create,
-        label: "Add domains",
-        description: "Add new email domains to the organization"
+        label: "添加域名",
+        description: "向组织添加新的电子邮件域名"
       },
       {
         value: OrgPermissionEmailDomainActions.VerifyDomain,
-        label: "Verify domains",
-        description: "Verify ownership of email domains"
+        label: "验证域名",
+        description: "验证邮箱域名所有权"
       },
       {
         value: OrgPermissionEmailDomainActions.Delete,
-        label: "Delete domains",
-        description: "Remove email domains from the organization"
+        label: "删除域名",
+        description: "从组织中移除邮箱域名"
       }
     ]
   },
   [OrgPermissionSubjects.SecretShare]: {
-    title: "Secrets Management Secret Sharing",
-    description: "Configure settings for sharing secrets externally",
+    title: "密钥管理密钥共享",
+    description: "配置对外密钥共享设置",
     actions: [
       {
         value: OrgPermissionSecretShareAction.ManageSettings,
-        label: "Manage settings",
-        description: "Configure settings for sharing secrets externally"
+        label: "管理设置",
+        description: "配置对外密钥共享设置"
       }
     ]
   },
   [OrgPermissionSubjects.SecretsManagementInsights]: {
-    title: "Secrets Management Insights",
-    description: "View organization-wide secrets management insights and reports",
+    title: "密钥管理洞察",
+    description: "查看全组织密钥管理洞察与报告",
     actions: [
       {
         value: OrgPermissionSecretsManagementInsightsActions.Read,
-        label: "Read",
-        description: "View secrets management insights"
+        label: "读取",
+        description: "查看密钥管理洞察"
       },
       {
         value: OrgPermissionSecretsManagementInsightsActions.GenerateReport,
-        label: "Generate Report",
-        description: "Generate new secrets management insight reports"
+        label: "生成报告",
+        description: "生成新的密钥管理洞察报告"
       },
       {
         value: OrgPermissionSecretsManagementInsightsActions.DeleteReport,
-        label: "Delete Report",
-        description: "Delete secrets management insight reports"
+        label: "删除报告",
+        description: "删除密钥管理洞察报告"
       },
       {
         value: OrgPermissionSecretsManagementInsightsActions.SearchAllSecretValues,
-        label: "Search All Secret Values",
+        label: "搜索所有密钥值",
         description:
-          "Locate secrets that share a value in any project, including projects the user isn't a member of"
+          "定位在任意项目中共享同一值的密钥，包括用户未加入的项目"
       }
     ]
   },
   [OrgPermissionSubjects.HoneyTokens]: {
-    title: "Secrets Management Honey Tokens",
-    description: "Configure honey token setup for the organization",
+    title: "密钥管理蜜罐令牌",
+    description: "为组织配置蜜罐令牌设置",
     actions: [
       {
         value: OrgPermissionHoneyTokenActions.Setup,
-        label: "Setup",
-        description: "Set up honey tokens for the organization"
+        label: "设置",
+        description: "为组织设置蜜罐令牌"
       }
     ]
   },
   [OrgPermissionSubjects.Project]: {
-    title: "Project",
-    description: "Create new projects within the organization",
+    title: "项目",
+    description: "在组织内创建新项目",
     actions: [
       {
         value: OrgPermissionProjectActions.Create,
-        label: "Create projects",
-        description: "Create new projects within the organization"
+        label: "创建项目",
+        description: "在组织内创建新项目"
       },
       {
         value: OrgPermissionProjectActions.RequestAccess,
-        label: "Request access",
-        description: "Request access to projects in the organization"
+        label: "请求访问权限",
+        description: "请求访问组织中的项目"
       }
     ]
   },
   [OrgPermissionSubjects.AdminConsole]: {
-    title: "Organization Admin Console",
-    description: "Bypass project membership to access all projects in the organization",
+    title: "组织管理控制台",
+    description: "绕过项目成员身份限制，访问组织中的所有项目",
     actions: [
       {
         value: OrgPermissionAdminConsoleAction.AccessAllProjects,
-        label: "Access all organization projects",
-        description: "Bypass project membership to access all projects in the organization"
+        label: "访问所有组织项目",
+        description: "绕过项目成员身份限制，访问组织中的所有项目"
       }
     ]
   },
   [OrgPermissionSubjects.MachineIdentityAuthTemplate]: {
-    title: "Machine Identity Auth Templates",
-    description: "Manage reusable authentication configuration templates for machine identities",
+    title: "机器身份认证模板",
+    description: "管理适用于机器身份的可复用身份验证配置模板",
     actions: [
       {
         value: OrgPermissionMachineIdentityAuthTemplateActions.ListTemplates,
-        label: "List Templates",
-        description: "View available authentication templates"
+        label: "列出模板",
+        description: "查看可用的身份验证模板"
       },
       {
         value: OrgPermissionMachineIdentityAuthTemplateActions.CreateTemplates,
-        label: "Create Templates",
-        description: "Create reusable authentication configuration templates"
+        label: "创建模板",
+        description: "创建可复用的身份验证配置模板"
       },
       {
         value: OrgPermissionMachineIdentityAuthTemplateActions.EditTemplates,
-        label: "Edit Templates",
-        description: "Update authentication template settings"
+        label: "编辑模板",
+        description: "更新认证模板设置"
       },
       {
         value: OrgPermissionMachineIdentityAuthTemplateActions.DeleteTemplates,
-        label: "Delete Templates",
-        description: "Remove authentication templates"
+        label: "删除模板",
+        description: "移除身份验证模板"
       },
       {
         value: OrgPermissionMachineIdentityAuthTemplateActions.UnlinkTemplates,
-        label: "Unlink Templates",
-        description: "Detach authentication templates from machine identities"
+        label: "取消关联模板",
+        description: "从机器身份分离身份验证模板"
       },
       {
         value: OrgPermissionMachineIdentityAuthTemplateActions.AttachTemplates,
-        label: "Attach Templates",
-        description: "Apply authentication templates to machine identities"
+        label: "附加模板",
+        description: "将身份验证模板应用于机器身份"
       }
     ]
   },
@@ -1074,38 +1074,38 @@ export const ORG_PERMISSION_OBJECT: Record<string, TOrgPermissionConfig> = {
   // enrollment-based access tokens, so the permission is no longer needed and is intentionally
   // not surfaced here. The schema still accepts it so existing roles that carry it keep working.
   [OrgPermissionSubjects.SubOrganization]: {
-    title: "Sub-Organizations",
-    description: "Create and manage namespaces within the organization",
+    title: "子组织",
+    description: "在组织内创建并管理命名空间",
     actions: [
       {
         value: OrgPermissionSubOrgActions.Create,
-        label: "Create",
-        description: "Create new sub-organizations"
+        label: "创建",
+        description: "创建新的子组织"
       },
       {
         value: OrgPermissionSubOrgActions.Edit,
-        label: "Edit",
-        description: "Update sub-organization settings"
+        label: "编辑",
+        description: "更新子组织设置"
       },
       {
         value: OrgPermissionSubOrgActions.Delete,
-        label: "Delete",
-        description: "Remove sub-organizations"
+        label: "删除",
+        description: "移除子组织"
       },
       {
         value: OrgPermissionSubOrgActions.DirectAccess,
-        label: "Direct Access",
-        description: "Access sub-organizations directly without membership"
+        label: "直接访问",
+        description: "无需成员身份即可直接访问子组织"
       },
       {
         value: OrgPermissionSubOrgActions.LinkGroup,
-        label: "Link Group",
-        description: "Link organization groups to sub-organizations"
+        label: "关联用户组",
+        description: "将组织用户组关联至子组织"
       },
       {
         value: OrgPermissionSubOrgActions.LinkIdentity,
-        label: "Link Identity",
-        description: "Link organization machine identities to sub-organizations"
+        label: "关联身份",
+        description: "将组织机器身份关联至子组织"
       }
     ]
   }

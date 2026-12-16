@@ -82,13 +82,13 @@ const getSigningTypeBadgeVariant = (type: CaSigningConfigType) => {
 };
 
 const editSchema = z.object({
-  appConnectionId: z.string().min(1, "App connection is required"),
-  applicationId: z.string().min(1, "Application is required"),
-  issuingTemplateId: z.string().min(1, "Issuing Template is required"),
+  appConnectionId: z.string().min(1, "应用连接为必填项"),
+  applicationId: z.string().min(1, "应用为必填项"),
+  issuingTemplateId: z.string().min(1, "签发模板为必填项"),
   validityPeriod: z.coerce
     .number()
     .int()
-    .min(1, "Must be at least 1 day")
+    .min(1, "必须至少为 1 天")
     .optional()
     .or(z.literal(""))
 });
@@ -96,12 +96,12 @@ const editSchema = z.object({
 type EditFormData = z.infer<typeof editSchema>;
 
 const azureAdcsEditSchema = z.object({
-  appConnectionId: z.string().min(1, "App connection is required"),
-  template: z.string().min(1, "Certificate template is required"),
+  appConnectionId: z.string().min(1, "应用连接为必填项"),
+  template: z.string().min(1, "证书模板为必填项"),
   validityPeriod: z.coerce
     .number()
     .int()
-    .min(1, "Must be at least 1 day")
+    .min(1, "必须至少为 1 天")
     .optional()
     .or(z.literal(""))
 });
@@ -110,8 +110,8 @@ type AzureAdcsEditFormData = z.infer<typeof azureAdcsEditSchema>;
 
 // Native ADCS derives validity from the CA template, so there is no validity period field.
 const nativeAdcsEditSchema = z.object({
-  appConnectionId: z.string().min(1, "App connection is required"),
-  template: z.string().min(1, "Certificate template is required")
+  appConnectionId: z.string().min(1, "应用连接为必填项"),
+  template: z.string().min(1, "证书模板为必填项")
 });
 
 type NativeAdcsEditFormData = z.infer<typeof nativeAdcsEditSchema>;
@@ -269,13 +269,13 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
         }
       });
       createNotification({
-        text: "Signing configuration updated",
+        text: "签名配置已更新",
         type: "success"
       });
       handlePopUpToggle("editSigningConfig", false);
     } catch {
       createNotification({
-        text: "Failed to update signing configuration",
+        text: "更新签名配置失败",
         type: "error"
       });
     }
@@ -285,8 +285,8 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
     <>
       <Card className="mt-5 w-full">
         <CardHeader className="border-b">
-          <CardTitle>Signing Configuration</CardTitle>
-          <CardDescription>How this CA&apos;s certificate is signed</CardDescription>
+          <CardTitle>签名配置</CardTitle>
+          <CardDescription>此 CA 证书的签名方式</CardDescription>
           {(isVenafi || isAzureAdcs || isNativeAdcs) && ca?.name && (
             <CardAction>
               <ProjectPermissionCan
@@ -310,7 +310,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
         <CardContent>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Signing Method</DetailLabel>
+              <DetailLabel>签名方式</DetailLabel>
               <DetailValue>
                 <Badge variant={getSigningTypeBadgeVariant(signingConfig.type)}>
                   {signingTypeLabels[signingConfig.type] || signingConfig.type}
@@ -321,22 +321,22 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
             {isVenafi && signingConfig.destinationConfig && (
               <>
                 <Detail>
-                  <DetailLabel>Application ID</DetailLabel>
+                  <DetailLabel>应用 ID</DetailLabel>
                   <DetailValue>
                     {signingConfig.destinationConfig.applicationId as string}
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>Issuing Template ID</DetailLabel>
+                  <DetailLabel>颁发模板 ID</DetailLabel>
                   <DetailValue>
                     {signingConfig.destinationConfig.issuingTemplateId as string}
                   </DetailValue>
                 </Detail>
                 {signingConfig.destinationConfig.validityPeriod && (
                   <Detail>
-                    <DetailLabel>Validity Period</DetailLabel>
+                    <DetailLabel>有效期</DetailLabel>
                     <DetailValue>
-                      {signingConfig.destinationConfig.validityPeriod as number} days
+                      {signingConfig.destinationConfig.validityPeriod as number} 天
                     </DetailValue>
                   </Detail>
                 )}
@@ -346,14 +346,14 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
             {isAzureAdcs && signingConfig.destinationConfig && (
               <>
                 <Detail>
-                  <DetailLabel>Certificate Template</DetailLabel>
+                  <DetailLabel>证书模板</DetailLabel>
                   <DetailValue>{signingConfig.destinationConfig.template as string}</DetailValue>
                 </Detail>
                 {signingConfig.destinationConfig.validityPeriod && (
                   <Detail>
-                    <DetailLabel>Validity Period</DetailLabel>
+                    <DetailLabel>有效期</DetailLabel>
                     <DetailValue>
-                      {signingConfig.destinationConfig.validityPeriod as number} days
+                      {signingConfig.destinationConfig.validityPeriod as number} 天
                     </DetailValue>
                   </Detail>
                 )}
@@ -362,7 +362,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
 
             {isNativeAdcs && signingConfig.destinationConfig && (
               <Detail>
-                <DetailLabel>Certificate Template</DetailLabel>
+                <DetailLabel>证书模板</DetailLabel>
                 <DetailValue>{signingConfig.destinationConfig.template as string}</DetailValue>
               </Detail>
             )}
@@ -380,7 +380,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
         >
           <SheetContent size="form" isPending={isAzureAdcsSubmitting}>
             <SheetHeader>
-              <SheetTitle>Edit Signing Configuration</SheetTitle>
+              <SheetTitle>编辑签名配置</SheetTitle>
             </SheetHeader>
             <form
               className="flex min-h-0 flex-1 flex-col"
@@ -396,13 +396,13 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                       }
                     });
                     createNotification({
-                      text: "Signing configuration updated",
+                      text: "签名配置已更新",
                       type: "success"
                     });
                     handlePopUpToggle("editSigningConfig", false);
                   } catch {
                     createNotification({
-                      text: "Failed to update signing configuration",
+                      text: "更新签名配置失败",
                       type: "error"
                     });
                   }
@@ -416,7 +416,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-azure-ad-cs-connection">
-                        Azure AD CS Connection <span className="text-danger">*</span>
+                        Azure AD CS 连接 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Combobox
                         isError={Boolean(error)}
@@ -432,7 +432,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                           azureAdcsSetValue("template", "", { shouldDirty: true });
                         }}
                         options={availableAzureAdcsConnections || []}
-                        placeholder="Select an Azure AD CS connection..."
+                        placeholder="选择 Azure AD CS 连接..."
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
                       />
@@ -446,7 +446,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-certificate-template">
-                        Certificate Template <span className="text-danger">*</span>
+                        证书模板 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Combobox
                         isError={Boolean(error)}
@@ -465,8 +465,8 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                         options={azureAdcsTemplates.map((t) => ({ label: t, value: t }))}
                         placeholder={
                           selectedAzureAdcsConnectionId
-                            ? "Select a template..."
-                            : "Select a connection first"
+                            ? "选择模板..."
+                            : "请先选择一个连接"
                         }
                         getOptionLabel={(option) => option.label}
                         getOptionValue={(option) => option.value}
@@ -481,7 +481,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-validity-period-days">
-                        Validity Period (Days)
+                        有效期（天）
                       </FieldLabel>
                       <Input
                         id="signing-config-validity-period-days"
@@ -491,7 +491,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                         placeholder="365"
                       />
                       <FieldDescription>
-                        Number of days the certificate should be valid
+                        证书有效天数
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -500,10 +500,10 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
               </div>
               <SheetFooter>
                 <SheetClose asChild>
-                  <Button variant="ghost">Cancel</Button>
+                  <Button variant="ghost">取消</Button>
                 </SheetClose>
                 <Button type="submit" variant="project" isPending={isAzureAdcsSubmitting}>
-                  Save
+                  保存
                 </Button>
               </SheetFooter>
             </form>
@@ -521,7 +521,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
         >
           <DialogContent isPending={isNativeAdcsSubmitting}>
             <DialogHeader>
-              <DialogTitle>Edit Signing Configuration</DialogTitle>
+              <DialogTitle>编辑签名配置</DialogTitle>
             </DialogHeader>
             <form
               className="flex flex-col gap-6"
@@ -536,13 +536,13 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                       }
                     });
                     createNotification({
-                      text: "Signing configuration updated",
+                      text: "签名配置已更新",
                       type: "success"
                     });
                     handlePopUpToggle("editSigningConfig", false);
                   } catch {
                     createNotification({
-                      text: "Failed to update signing configuration",
+                      text: "更新签名配置失败",
                       type: "error"
                     });
                   }
@@ -555,7 +555,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor="signing-config-adcs-connection">
-                      ADCS Connection <span className="text-danger">*</span>
+                      ADCS 连接 <span className="text-danger">*</span>
                     </FieldLabel>
                     <Combobox
                       isError={Boolean(error)}
@@ -571,7 +571,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                         nativeAdcsSetValue("template", "", { shouldDirty: true });
                       }}
                       options={availableNativeAdcsConnections || []}
-                      placeholder="Select an ADCS connection..."
+                      placeholder="选择 ADCS 连接..."
                       getOptionLabel={(option) => option.name}
                       getOptionValue={(option) => option.id}
                     />
@@ -585,7 +585,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor="signing-config-certificate-template-2">
-                      Certificate Template <span className="text-danger">*</span>
+                      证书模板 <span className="text-danger">*</span>
                     </FieldLabel>
                     <Combobox
                       isError={Boolean(error)}
@@ -604,8 +604,8 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                       options={nativeAdcsTemplates.map((t) => ({ label: t.name, value: t.name }))}
                       placeholder={
                         selectedNativeAdcsConnectionId
-                          ? "Select a template..."
-                          : "Select a connection first"
+                          ? "选择模板..."
+                          : "请先选择一个连接"
                       }
                       getOptionLabel={(option) => option.label}
                       getOptionValue={(option) => option.value}
@@ -616,10 +616,10 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
               />
               <DialogFooter>
                 <DialogClose asChild>
-                  <Button variant="ghost">Cancel</Button>
+                  <Button variant="ghost">取消</Button>
                 </DialogClose>
                 <Button type="submit" variant="project" isPending={isNativeAdcsSubmitting}>
-                  Save
+                  保存
                 </Button>
               </DialogFooter>
             </form>
@@ -637,7 +637,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
         >
           <SheetContent size="form" isPending={isSubmitting}>
             <SheetHeader>
-              <SheetTitle>Edit Signing Configuration</SheetTitle>
+              <SheetTitle>编辑签名配置</SheetTitle>
             </SheetHeader>
             <form className="flex min-h-0 flex-1 flex-col" onSubmit={handleSubmit(onEditSubmit)}>
               <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4">
@@ -647,7 +647,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-venafi-connection">
-                        Venafi Connection <span className="text-danger">*</span>
+                        Venafi 连接 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Combobox
                         isError={Boolean(error)}
@@ -665,7 +665,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                           setValue("issuingTemplateId", "");
                         }}
                         options={availableVenafiConnections || []}
-                        placeholder="Select a Venafi connection..."
+                        placeholder="选择 Venafi 连接..."
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
                       />
@@ -679,7 +679,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-application">
-                        Application <span className="text-danger">*</span>
+                        应用 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Combobox
                         isError={Boolean(error)}
@@ -695,8 +695,8 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                         options={applications}
                         placeholder={
                           selectedConnectionId
-                            ? "Select an application..."
-                            : "Select a connection first"
+                            ? "选择一个应用..."
+                            : "请先选择一个连接"
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -711,7 +711,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-issuing-template">
-                        Issuing Template <span className="text-danger">*</span>
+                        签发模板 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Combobox
                         isError={Boolean(error)}
@@ -726,8 +726,8 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                         options={issuingTemplates}
                         placeholder={
                           selectedApplicationId
-                            ? "Select an issuing template..."
-                            : "Select an application first"
+                            ? "选择签发模板..."
+                            : "请先选择一个应用"
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -742,7 +742,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="signing-config-validity-period-days-2">
-                        Validity Period (Days)
+                        有效期（天）
                       </FieldLabel>
                       <Input
                         id="signing-config-validity-period-days-2"
@@ -752,7 +752,7 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
                         placeholder="365"
                       />
                       <FieldDescription>
-                        Number of days the certificate should be valid
+                        证书有效天数
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -761,10 +761,10 @@ export const CaSigningConfigSection = ({ caId }: Props) => {
               </div>
               <SheetFooter>
                 <SheetClose asChild>
-                  <Button variant="ghost">Cancel</Button>
+                  <Button variant="ghost">取消</Button>
                 </SheetClose>
                 <Button type="submit" variant="project" isPending={isSubmitting}>
-                  Save
+                  保存
                 </Button>
               </SheetFooter>
             </form>

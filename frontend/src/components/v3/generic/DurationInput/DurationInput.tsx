@@ -5,11 +5,11 @@ import { Input } from "../Input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../Select";
 
 const DURATION_UNITS = [
-  { value: "s", label: "Seconds", milliseconds: 1_000 },
-  { value: "m", label: "Minutes", milliseconds: 60_000 },
-  { value: "h", label: "Hours", milliseconds: 3_600_000 },
-  { value: "d", label: "Days", milliseconds: 86_400_000 },
-  { value: "w", label: "Weeks", milliseconds: 604_800_000 }
+  { value: "s", label: "秒", milliseconds: 1_000 },
+  { value: "m", label: "分钟", milliseconds: 60_000 },
+  { value: "h", label: "小时", milliseconds: 3_600_000 },
+  { value: "d", label: "天", milliseconds: 86_400_000 },
+  { value: "w", label: "周", milliseconds: 604_800_000 }
 ] as const;
 
 const DEFAULT_DURATION_UNITS = DURATION_UNITS.map(({ value }) => value);

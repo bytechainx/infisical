@@ -103,7 +103,7 @@ export const QuickSearchSecretItem = ({
                   {tagMatch.slug}
                 </Badge>
               </TooltipTrigger>
-              <TooltipContent>Search matched tag</TooltipContent>
+              <TooltipContent>搜索匹配的标签</TooltipContent>
             </Tooltip>
           )}
           {metadataMatch && !tagMatch && (
@@ -111,10 +111,10 @@ export const QuickSearchSecretItem = ({
               <TooltipTrigger asChild>
                 <Badge variant="info">
                   <SearchIcon />
-                  Metadata
+                  元数据
                 </Badge>
               </TooltipTrigger>
-              <TooltipContent>Search matched metadata</TooltipContent>
+              <TooltipContent>搜索匹配的元数据</TooltipContent>
             </Tooltip>
           )}
           <QuickSearchSecretCopyButton

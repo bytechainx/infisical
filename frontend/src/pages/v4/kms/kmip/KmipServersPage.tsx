@@ -49,7 +49,7 @@ const KmipServersPageContent = () => {
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<TKmipServer>();
 
-  if (permissionPending) return <Loader size="page" label="Loading KMIP servers" />;
+  if (permissionPending) return <Loader size="page" label="正在加载 KMIP 服务器" />;
   if (!canList)
     return (
       <AccessRestricted
@@ -85,7 +85,7 @@ const KmipServersPageContent = () => {
   const columns: DataTableColumn<TKmipServer>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -95,7 +95,7 @@ const KmipServersPageContent = () => {
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       sortable: true,
       width: 140,
       render: (server) => formatDate(server.createdAt)
@@ -106,8 +106,8 @@ const KmipServersPageContent = () => {
     <EmptyState
       size="sm"
       icon="server"
-      title="No KMIP servers yet"
-      description="Create a KMIP server to proxy KMIP requests to Infisical KMS."
+      title="暂无 KMIP 服务器"
+      description="创建 KMIP 服务器，以将 KMIP 请求代理至 Infisical KMS。"
     />
   );
   if (error)
@@ -116,7 +116,7 @@ const KmipServersPageContent = () => {
         ghost={false}
         size="sm"
         icon="alert-c"
-        title="Couldn't load KMIP servers"
+        title="无法加载 KMIP 服务器"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -126,8 +126,8 @@ const KmipServersPageContent = () => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="KMIP servers"
-          description="Proxy KMIP requests from your devices and applications to Infisical KMS."
+          title="KMIP 服务器"
+          description="将来自设备和应用程序的 KMIP 请求代理到 Infisical KMS。"
           badges={<DocumentationLink href={KMIP_SERVER_DOCS} subject="KMIP servers" />}
           actions={
             <Button
@@ -136,20 +136,20 @@ const KmipServersPageContent = () => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => setCreating(true)}
             >
-              Create KMIP server
+              创建 KMIP 服务器
             </Button>
           }
         />
         <Input
           icon="search"
-          aria-label="Search KMIP servers"
-          placeholder="Search KMIP servers by name"
+          aria-label="搜索 KMIP 服务器"
+          placeholder="按名称搜索 KMIP 服务器"
           slashShortcut
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
         <DataTable
-          label="KMIP servers"
+          label="KMIP 服务器"
           rows={rows}
           columns={columns}
           loading={isPending && !error}
@@ -161,11 +161,11 @@ const KmipServersPageContent = () => {
           rowActions={{
             inline: [
               {
-                label: "Copy KMIP server ID",
+                label: "复制 KMIP 服务器 ID",
                 icon: "copy",
                 onSelect: async (server) => {
                   if (await copyText(server.id))
-                    toast({ tone: "neutral", title: "KMIP server ID copied to clipboard" });
+                    toast({ tone: "neutral", title: "KMIP 服务器 ID 已复制到剪贴板" });
                 }
               }
             ],
@@ -176,7 +176,7 @@ const KmipServersPageContent = () => {
                 onSelect={() => setDeleting(server)}
               >
                 <Icon name="trash" />
-                Delete KMIP server
+                删除 KMIP 服务器
               </DropdownMenuItem>
             )
           }}
@@ -192,7 +192,7 @@ const KmipServersPageContent = () => {
 
 export const KmipServersPage = () => (
   <>
-    <PageTitle title="KMIP servers" />
+    <PageTitle title="KMIP 服务器" />
     <KmipServersPageContent />
   </>
 );

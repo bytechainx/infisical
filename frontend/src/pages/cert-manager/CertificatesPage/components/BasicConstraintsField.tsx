@@ -29,7 +29,7 @@ export const BasicConstraintsField = ({
   idPrefix = "basic-constraints"
 }: Props) => (
   <div>
-    <p className="text-sm font-medium text-foreground">Basic Constraints</p>
+    <p className="text-sm font-medium text-foreground">基本约束</p>
     <div className="mt-4 space-y-4">
       <Controller
         control={control}
@@ -48,9 +48,9 @@ export const BasicConstraintsField = ({
               }}
             />
             <span className="text-sm text-foreground">
-              Issue as Certificate Authority
+              作为证书颁发机构签发
               <span className="mt-1 block text-xs text-muted">
-                This certificate will be issued with the CA:TRUE extension.
+                此证书将携带 CA:TRUE 扩展签发。
               </span>
             </span>
           </div>
@@ -64,7 +64,7 @@ export const BasicConstraintsField = ({
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Path Length {isPathLengthRequired && <span className="text-danger">*</span>}
+                路径长度 {isPathLengthRequired && <span className="text-danger">*</span>}
               </FieldLabel>
               <Input
                 {...field}
@@ -74,8 +74,8 @@ export const BasicConstraintsField = ({
                 isError={Boolean(error)}
                 placeholder={
                   isPathLengthRequired
-                    ? "Enter path length (required)"
-                    : "Leave empty for no constraint"
+                    ? "输入路径长度（必填）"
+                    : "留空表示无限制"
                 }
                 value={field.value ?? ""}
                 onChange={(e) => {
@@ -90,8 +90,8 @@ export const BasicConstraintsField = ({
               />
               <FieldDescription>
                 {maxPathLength !== undefined
-                  ? `Sets the pathLen for this CA certificate. Controls how many levels of sub-CAs can exist below. This CA supports 0 to ${maxPathLength}; 0 means it can only sign end-entity certificates.`
-                  : "Sets the pathLen for this CA certificate. Controls how many levels of sub-CAs can exist below. Empty means unlimited; 0 means it can only sign end-entity certificates."}
+                  ? `设置此 CA 证书的 pathLen。用于控制其下可存在多少级子 CA。此 CA 支持 0 到 ${maxPathLength}；0 表示仅可签发终端实体证书。`
+                  : "设置此 CA 证书的 pathLen，控制其下最多可存在的子 CA 层级数。留空表示无限制；0 表示仅可签发终端实体证书。"}
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>

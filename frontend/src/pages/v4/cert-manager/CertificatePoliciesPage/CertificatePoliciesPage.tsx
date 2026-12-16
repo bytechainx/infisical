@@ -66,7 +66,7 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
   const columns: DataTableColumn<TCertificatePolicy>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (policy) => policy.name,
@@ -75,7 +75,7 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       width: 140,
       render: (policy) => formatDate(policy.createdAt)
     }
@@ -86,19 +86,19 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
       ghost={false}
       size="sm"
       icon="alert-c"
-      title="Couldn't load certificate policies"
+      title="无法加载证书策略"
       description={error instanceof Error ? error.message : undefined}
     />
   ) : (
     <EmptyState
       size="sm"
       icon="shield-check"
-      title="No certificate policies yet"
-      description="Create a policy to set the rules your certificates must follow when issued."
+      title="暂无证书策略"
+      description="创建策略以设置颁发证书时必须遵循的规则。"
       actions={
         canCreate ? (
           <Button variant="outline" icon="plus" onClick={() => setCreating(true)}>
-            Create policy
+            创建策略
           </Button>
         ) : undefined
       }
@@ -108,8 +108,8 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
   return (
     <Stack gap={24}>
       <PageHeader
-        title="Certificate policies"
-        description="Rules every issued certificate must meet, such as allowed names, key algorithms, and validity periods."
+        title="证书策略"
+        description="每张签发证书必须满足的规则，例如允许的名称、密钥算法和有效期。"
         badges={<DocumentationLink href={POLICY_DOCS} subject="Certificate policies" />}
         actions={
           <Button
@@ -118,12 +118,12 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setCreating(true)}
           >
-            Create policy
+            创建策略
           </Button>
         }
       />
       <DataTable
-        label="Certificate policies"
+        label="证书策略"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -143,11 +143,11 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
                   }}
                 >
                   <Icon name="copy" />
-                  Copy policy ID
+                  复制策略 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem disabledReason={editBlocked} onSelect={() => setEditing(policy)}>
                   <Icon name="pencil" />
-                  Edit policy
+                  编辑策略
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -156,7 +156,7 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
                   onSelect={() => setDeleting(policy)}
                 >
                   <Icon name="trash" />
-                  Delete policy
+                  删除策略
                 </DropdownMenuItem>
               </>
             );
@@ -165,7 +165,7 @@ const PolicyList = ({ orgId, projectId }: { orgId: string; projectId: string }) 
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Certificate policy pages"
+              label="证书策略页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -206,7 +206,7 @@ const Page = () => {
   const { projectId, isPending: isResolving } = useCertManagerProjectId(orgId);
   const { permission, isPending: isCheckingAccess } = useProjectPermission(projectId ?? "");
   if (isResolving || (projectId && isCheckingAccess))
-    return <Loader size="page" label="Loading certificate policies" />;
+    return <Loader size="page" label="正在加载证书策略" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   if (
     !permission.can(
@@ -229,7 +229,7 @@ const Page = () => {
 
 export const CertificatePoliciesPage = () => (
   <>
-    <PageTitle title="Certificate policies" />
+    <PageTitle title="证书策略" />
     <Page />
   </>
 );

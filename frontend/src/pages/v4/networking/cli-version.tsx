@@ -36,7 +36,7 @@ const ReportedCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
     );
   if (gateway.cliVersionReportedAt)
     return (
-      <Tooltip content="This gateway runs an Infisical CLI release that doesn't report its version. Upgrade it to v0.43.131 or later to see the exact version here.">
+      <Tooltip content="此网关运行的 Infisical CLI 版本不会上报其版本号。请升级至 v0.43.131 或更高版本以在此处查看确切版本。">
         <span>
           <Muted>{OLDEST_REPORTING_VERSION}</Muted>
         </span>
@@ -44,7 +44,7 @@ const ReportedCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
     );
   if (!isGatewayRegistered(gateway)) return <Dash />;
   return (
-    <Tooltip content="The gateway hasn't reported its Infisical CLI version yet.">
+    <Tooltip content="网关尚未上报其 Infisical CLI 版本。">
       <span>
         <Dash />
       </span>
@@ -66,12 +66,12 @@ export const GatewayCliVersion = ({ gateway }: { gateway: TGatewayV2 }) => {
       <Stack gap={4}>
         <Inline gap={4} align="center" wrap={false}>
           <StatusText tone="warn" icon="alert" size="md">
-            Update recommended
+            建议更新
           </StatusText>
           <DocumentationLink href={GATEWAY_UPDATE_DOCS} subject="updating a gateway" />
         </Inline>
         <SmallText muted>
-          {`Update this gateway to Infisical CLI ${formatGatewayCliVersion(gateway.recommendedCliVersion)}.`}
+          {`将此网关更新至 Infisical CLI ${formatGatewayCliVersion(gateway.recommendedCliVersion)}。`}
         </SmallText>
       </Stack>
     </HintCard>

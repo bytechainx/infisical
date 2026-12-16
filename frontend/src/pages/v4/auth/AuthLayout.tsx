@@ -52,7 +52,7 @@ export const AuthLayout = () => {
           onPointerDownOutside={(event) => event.preventDefault()}
         >
           <DialogHeader>
-            <DialogTitle>Before you continue</DialogTitle>
+            <DialogTitle>在继续之前</DialogTitle>
           </DialogHeader>
           <ReactMarkdown rehypePlugins={[rehypeRaw]}>
             {DOMPurify.sanitize(config.authConsentContent ?? "")}

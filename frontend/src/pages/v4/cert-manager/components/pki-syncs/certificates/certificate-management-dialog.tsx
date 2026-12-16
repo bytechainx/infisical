@@ -47,20 +47,20 @@ const columns: DataTableColumn<TCertificate>[] = [
   },
   {
     id: "serial",
-    header: "Serial number",
+    header: "序列号",
     width: 140,
     render: (cert) => <MiddleTruncate mono keepEnd={4} text={cert.serialNumber} />
   },
   {
     id: "issued",
-    header: "Issued",
+    header: "已签发",
     width: 120,
     text: (cert) => formatDate(cert.notBefore),
     render: (cert) => formatDate(cert.notBefore)
   },
   {
     id: "expires",
-    header: "Expires",
+    header: "到期",
     width: 130,
     render: (cert) =>
       isExpired(cert) ? (
@@ -181,13 +181,13 @@ export const CertificateManagementDialog = ({
     if (added.length === 1) {
       toast({
         tone: "bad",
-        title: `This sync holds at most ${selectionLimit} certificates. Deselect one first.`
+        title: `此同步最多支持 ${selectionLimit} 个证书。请先取消选择一个。`
       });
       return;
     }
     toast({
       tone: "bad",
-      title: `This sync holds at most ${selectionLimit} certificates. Only the first ${selectionLimit} were selected.`
+      title: `此同步最多支持 ${selectionLimit} 个证书。已仅选择前 ${selectionLimit} 个。`
     });
     setSelected(next.slice(0, selectionLimit));
   };
@@ -213,8 +213,8 @@ export const CertificateManagementDialog = ({
           <Stack gap={12}>
             <Input
               icon="search"
-              aria-label="Search certificates"
-              placeholder="Search by common name, serial number, or SAN"
+              aria-label="搜索证书"
+              placeholder="按公用名、序列号或 SAN 搜索"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               trailing={
@@ -226,14 +226,14 @@ export const CertificateManagementDialog = ({
                     iconOnly
                     onClick={() => setSearch("")}
                   >
-                    Clear search
+                    清除搜索
                   </Button>
                 ) : undefined
               }
             />
             <DataTable
               ghost={false}
-              label="Certificates"
+              label="证书"
               rows={certificates}
               columns={columns}
               loading={isPending}
@@ -254,14 +254,14 @@ export const CertificateManagementDialog = ({
                     size="sm"
                     media="bare"
                     icon="cert"
-                    title="No certificates available for sync"
+                    title="没有可用于同步的证书"
                   />
                 )
               }
               pagination={
                 totalCount > PAGE_SIZE ? (
                   <Pagination
-                    label="Certificate pages"
+                    label="证书页面"
                     variant="compact"
                     page={page}
                     onPageChange={setPage}
@@ -274,7 +274,7 @@ export const CertificateManagementDialog = ({
           </Stack>
           <DialogFooter>
             <Button variant="outline" onClick={requestDiscard}>
-              Cancel
+              取消
             </Button>
             <Button variant="accent" onClick={save}>
               {saveLabel}
@@ -284,7 +284,7 @@ export const CertificateManagementDialog = ({
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your certificate selection will be lost."
+        description="您的证书选择将会丢失。"
       />
     </>
   );

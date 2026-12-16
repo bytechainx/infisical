@@ -16,7 +16,7 @@ export const Route = createFileRoute(
   context: () => ({
     breadcrumbs: [
       {
-        label: "Audit Logs"
+        label: "审计日志"
       }
     ]
   })

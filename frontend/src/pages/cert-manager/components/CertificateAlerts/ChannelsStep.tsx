@@ -63,7 +63,7 @@ export const CertificateAlertAddChannelMenu = ({
             paywallKey: "cert-manager.application-alert-channels"
           })
         }
-        label="Add Channel"
+        label="添加渠道"
         contentClassName="min-w-56"
       />
       {upgradeGate}
@@ -109,8 +109,8 @@ const EmailRecipientsField = ({
         onValueChange={setEmails}
         getOptionValue={(email) => email}
         getOptionLabel={(email) => email}
-        placeholder="Select members or type an email..."
-        emptyMessage="No matching members. Type a full email to add it."
+        placeholder="选择成员或输入邮箱..."
+        emptyMessage="无匹配的成员。请输入完整邮箱地址以添加。"
         isError={isError}
         creation={{
           isValid: (inputValue) => isValidEmail(normalizeEmail(inputValue)),
@@ -124,9 +124,9 @@ const EmailRecipientsField = ({
         }}
       />
       <FieldDescription>
-        Pick organization members or type an email address on a verified email domain.
-        {unlistedUsers.length > 0 && ` Also sent to ${unlistedUsers.length} member(s).`}
-        {groups.length > 0 && ` Also sent to ${groups.length} group(s).`}
+        选择组织成员，或输入已验证邮箱域名下的邮箱地址。
+        {unlistedUsers.length > 0 && `同时已发送至 ${unlistedUsers.length} 名成员。`}
+        {groups.length > 0 && `同时已发送至 ${groups.length} 个用户组。`}
       </FieldDescription>
     </>
   );
@@ -160,7 +160,7 @@ export const ChannelsStep = ({
             <BellIcon />
           </EmptyMedia>
           <EmptyDescription>
-            Select &quot;Add Channel&quot; to choose where this alert is sent.
+            选择“添加渠道”以指定此告警的发送位置。
           </EmptyDescription>
         </Empty>
         <FieldError errors={[channelsError as { message?: string } | undefined]} />

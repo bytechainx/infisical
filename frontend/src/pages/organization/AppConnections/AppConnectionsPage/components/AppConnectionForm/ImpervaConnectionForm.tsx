@@ -66,7 +66,7 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
         >
           {(isAllowed) => (
             <Field className="mb-4">
-              <FieldLabel>Gateway</FieldLabel>
+              <FieldLabel>网关</FieldLabel>
               {isAllowed ? (
                 <GatewayPicker
                   isDisabled={!isAllowed}
@@ -94,14 +94,12 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    Restricted access. You don&apos;t have permission to attach gateways to
-                    resources.
+                    访问受限。你没有权限将网关附加到资源。
                   </TooltipContent>
                 </Tooltip>
               )}
               <FieldDescription>
-                Optional. Route Imperva API calls through a gateway when outbound traffic must leave
-                from a fixed network.
+                可选。当出站流量必须从固定网络发出时，可通过网关路由 Imperva API 调用。
               </FieldDescription>
             </Field>
           )}
@@ -112,21 +110,19 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Imperva].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Imperva].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(ImpervaConnectionMethod).map((method) => {
@@ -156,8 +152,7 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 isError={Boolean(error?.message)}
               />
               <FieldDescription>
-                Found in the Imperva Cloud Security Console under Account Management &gt; User
-                Management &gt; My Profile.
+                可在 Imperva Cloud Security 控制台的 Account Management &amp;gt; User Management &amp;gt; My Profile 下找到。
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>
@@ -168,7 +163,7 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="credentials-api-key">API Key</FieldLabel>
+              <FieldLabel htmlFor="credentials-api-key">API 密钥</FieldLabel>
               <SecretInput
                 id="credentials-api-key"
                 value={value}
@@ -176,8 +171,7 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 isError={Boolean(error?.message)}
               />
               <FieldDescription>
-                Imperva creates keys disabled, so switch the key on after creating it. Its role also
-                needs the Manage SSL Certificates permission.
+                Imperva 创建密钥时默认处于禁用状态，因此创建后请开启该密钥。其角色还需要 Manage SSL Certificates 权限。
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>
@@ -189,7 +183,7 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials-account-id">
-                Account ID <span className="text-muted">(optional)</span>
+                账户 ID <span className="text-muted">（可选）</span>
               </FieldLabel>
               <Input
                 id="credentials-account-id"
@@ -199,8 +193,7 @@ export const ImpervaConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 isError={Boolean(error?.message)}
               />
               <FieldDescription>
-                Set this to manage websites that belong to a sub-account. Defaults to the account
-                the API key belongs to.
+                设置此项以管理属于子账户的网站。默认为 API 密钥所属的账户。
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>

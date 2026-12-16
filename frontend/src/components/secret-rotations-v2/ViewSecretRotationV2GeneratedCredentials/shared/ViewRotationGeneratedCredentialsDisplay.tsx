@@ -17,11 +17,11 @@ export const ViewRotationGeneratedCredentialsDisplay = ({
         <div className="w-full border-b border-border-control">
           <span className="text-sm text-foreground">
             <FontAwesomeIcon icon={faCheck} className="mr-1.5 text-success" />
-            Current Credentials
+            当前凭据
           </span>
         </div>
         <p className="text-sm text-label">
-          The active credential set currently mapped to the rotation secrets.
+          当前映射到轮换密钥的活动凭据集。
         </p>
         <div className="flex flex-col gap-x-8 gap-y-2 rounded-sm border border-border-control bg-surface-hover p-2">
           {activeCredentials}
@@ -32,11 +32,11 @@ export const ViewRotationGeneratedCredentialsDisplay = ({
           <div className="w-full border-b border-border-control">
             <span className="text-sm text-foreground">
               <FontAwesomeIcon icon={faClockRotateLeft} className="mr-1.5 text-warning" />
-              Retired Credentials
+              已停用凭据
             </span>
           </div>
           <p className="text-sm text-label">
-            The retired credential set that will be revoked during the next rotation cycle.
+            将在下一个轮换周期中吊销的已停用凭据集。
           </p>
           <div className="flex flex-col gap-x-8 gap-y-2 rounded-sm border border-border-control bg-surface-hover p-2">
             {inactiveCredentials}

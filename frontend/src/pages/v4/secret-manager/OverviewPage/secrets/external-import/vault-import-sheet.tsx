@@ -42,8 +42,8 @@ const announce = (
     toast({
       title:
         pending > 1
-          ? `Secret change request created for ${pending} Vault paths. Awaiting approval.`
-          : "Secret change request created successfully. Awaiting approval."
+          ? `已为 ${pending} 个 Vault 路径创建密钥变更请求，正在等待审批。`
+          : "密钥变更请求已成功创建，正在等待审批。"
     });
     return;
   }
@@ -53,8 +53,8 @@ const announce = (
     tone: "ok",
     title:
       folders > 1
-        ? `Imported secrets from ${source} into ${folders} folders`
-        : `Imported secrets from ${source}`
+        ? `已将密钥从 ${source} 导入到 ${folders} 个文件夹`
+        : `已从 ${source} 导入密钥`
   });
 };
 
@@ -126,10 +126,10 @@ export function VaultImportSheet({
         open
         title={
           <ProviderLabel kind="app-connection" value={AppConnection.HCVault}>
-            Import from HashiCorp Vault
+            从 HashiCorp Vault 导入
           </ProviderLabel>
         }
-        description={`Secrets go to ${environment.label} at ${path}.`}
+        description={`密钥将写入 ${environment.label} 的 ${path}。`}
         onOpenChange={(next) => {
           if (next || completed.current) return;
           requestDiscard();
@@ -138,12 +138,12 @@ export function VaultImportSheet({
         onComplete={submit}
         steps={[
           {
-            title: "Source",
+            title: "来源",
             disabledReason: sourceBlockOf(state, selected.length),
             content: <VaultSourceStep connections={connections} state={state} dispatch={dispatch} />
           },
           {
-            title: "Review",
+            title: "审核",
             disabledReason: preview.invalidPaths.length
               ? "Rename these paths in Vault or turn off folder structure"
               : undefined,
@@ -159,8 +159,8 @@ export function VaultImportSheet({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard Vault import?"
-        description="Your selected Vault namespace and secret paths will be lost."
+        title="放弃 Vault 导入？"
+        description="您所选的 Vault 命名空间和密钥路径将丢失。"
       />
     </>
   );

@@ -78,13 +78,13 @@ export const SecretImportSecretValueCell = ({
       setIsCopied(true);
       createNotification({
         type: "success",
-        text: "Copied secret to clipboard"
+        text: "已将密钥复制到剪贴板"
       });
     } catch (e) {
       console.error(e);
       createNotification({
         type: "error",
-        text: "Failed to fetch secret value."
+        text: "获取密钥值失败。"
       });
     }
   };
@@ -111,7 +111,7 @@ export const SecretImportSecretValueCell = ({
         <Tooltip>
           <TooltipTrigger>
             <IconButton
-              aria-label={`Copy value for ${secretKey}`}
+              aria-label={`复制 ${secretKey} 的值`}
               variant="ghost"
               size="xs"
               className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -120,7 +120,7 @@ export const SecretImportSecretValueCell = ({
               {isCopied ? <ClipboardCheckIcon /> : <CopyIcon />}
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>{isCopied ? "Copied" : "Copy value"}</TooltipContent>
+          <TooltipContent>{isCopied ? "已复制" : "复制值"}</TooltipContent>
         </Tooltip>
       </div>
     </div>

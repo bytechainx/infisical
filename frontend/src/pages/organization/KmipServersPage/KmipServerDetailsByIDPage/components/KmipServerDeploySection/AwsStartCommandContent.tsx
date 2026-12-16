@@ -11,15 +11,14 @@ export const AwsStartCommandContent = ({ kmipServerId, kmipServerName }: Props) 
   return (
     <div className="min-w-0 space-y-4">
       <TabsContent value="cli" className="min-w-0">
-        <CodeBlock value={cliCommand} label="Command" />
+        <CodeBlock value={cliCommand} label="命令" />
       </TabsContent>
       <TabsContent value="systemd" className="min-w-0 space-y-4">
-        <CodeBlock value={systemdInstallCommand} label="Install service" />
-        <CodeBlock value={KMIP_START_SERVICE_COMMAND} label="Start service" />
+        <CodeBlock value={systemdInstallCommand} label="安装服务" />
+        <CodeBlock value={KMIP_START_SERVICE_COMMAND} label="启动服务" />
       </TabsContent>
       <p className="text-xs text-muted">
-        The host needs AWS credentials whose principal matches the allowlist. The certificate config
-        (hostnames or IPs, TTL, key algorithm) is read from this server&apos;s settings.
+        主机需要拥有与允许列表匹配的主体的 AWS 凭据。证书配置（主机名或 IP、TTL、密钥算法）将从此服务器的设置中读取。
       </p>
     </div>
   );

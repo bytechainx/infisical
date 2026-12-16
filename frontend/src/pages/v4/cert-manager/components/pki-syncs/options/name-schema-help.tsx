@@ -11,12 +11,12 @@ export function NameSchemaHelp({ children }: { children: ReactNode }) {
   const destination = useDraftValue<PkiSync>("destination");
   const { syncOption } = usePkiSyncOption(destination);
   return (
-    <FieldHelp label="Name schema placeholders">
+    <FieldHelp label="名称模式占位符">
       <Stack gap={8}>
         {children}
         {syncOption?.forbiddenCharacters && syncOption.forbiddenCharacters.length > 0 && (
           <span>
-            Characters not allowed in {syncOption.name}:{" "}
+            以下项中不允许使用的字符： {syncOption.name}:{" "}
             {syncOption.forbiddenCharacters.split("").join(" ")}
           </span>
         )}

@@ -357,7 +357,7 @@ const hsmConnectors: THsmConnector[] = [
   {
     id: "7c1e4a2b-9d3f-4e6a-8b5c-2f7d9e1a3c45",
     name: "luna-prod-root",
-    description: "Signs the offline root and issuing CAs",
+    description: "为离线根 CA 和签发 CA 签名",
     projectId,
     gatewayId: null,
     gatewayPoolId: "hsm-pool-north-america",
@@ -369,7 +369,7 @@ const hsmConnectors: THsmConnector[] = [
   {
     id: "2a9f6c3d-5e1b-4c8a-9f2e-6d4b8a0c1e73",
     name: "fortanix-eu",
-    description: "EU data residency keys",
+    description: "欧盟数据驻留密钥",
     projectId,
     gatewayId: "hsm-gateway-frankfurt",
     gatewayPoolId: null,

@@ -24,11 +24,9 @@ export const QoverySyncOptionsFields = () => {
         <Field className="mb-4">
           <Field orientation="horizontal">
             <FieldContent>
-              <Label htmlFor="qovery-variable-type">Sync as environment variables</Label>
+              <Label htmlFor="qovery-variable-type">同步为环境变量</Label>
               <FieldDescription>
-                When enabled, values are written as Qovery environment variables (their value is
-                readable in Qovery). When disabled, they are written as environment secrets (their
-                value is hidden).
+                启用后，值将写入为 Qovery 环境变量（在 Qovery 中可读）。禁用时，值将写入为环境密钥（其值将被隐藏）。
               </FieldDescription>
             </FieldContent>
             <Toggle

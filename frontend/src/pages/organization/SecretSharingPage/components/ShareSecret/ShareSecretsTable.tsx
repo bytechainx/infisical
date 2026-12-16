@@ -48,12 +48,12 @@ export const ShareSecretsTable = ({ handlePopUpOpen }: Props) => {
           <TableHeader>
             <TableRow>
               <TableHead className="w-5" />
-              <TableHead className="w-1/4">Name</TableHead>
-              <TableHead>Created At</TableHead>
-              <TableHead>Expires At</TableHead>
-              <TableHead>Views Remaining</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead aria-label="button" className="w-5" />
+              <TableHead className="w-1/4">名称</TableHead>
+              <TableHead>创建时间</TableHead>
+              <TableHead>到期时间</TableHead>
+              <TableHead>剩余查看次数</TableHead>
+              <TableHead>状态</TableHead>
+              <TableHead aria-label="按钮" className="w-5" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -91,17 +91,17 @@ export const ShareSecretsTable = ({ handlePopUpOpen }: Props) => {
       {!isPending && isError && (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>Could Not Load Shared Secrets</EmptyTitle>
-            <EmptyDescription>Refresh the page to try again.</EmptyDescription>
+            <EmptyTitle>无法加载共享密钥</EmptyTitle>
+            <EmptyDescription>刷新页面后重试。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}
       {!isPending && !isError && !data?.secrets?.length && (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No Shared Secrets</EmptyTitle>
+            <EmptyTitle>暂无共享密钥</EmptyTitle>
             <EmptyDescription>
-              Create a secure link to share sensitive information.
+              创建安全链接以共享敏感信息。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

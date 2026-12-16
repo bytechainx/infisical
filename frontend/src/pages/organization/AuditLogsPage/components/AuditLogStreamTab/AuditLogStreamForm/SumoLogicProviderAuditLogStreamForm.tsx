@@ -58,13 +58,13 @@ export const SumoLogicProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="sumo-logic-url">
-                HTTP Source Address
+                HTTP 源地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The HTTP Source Address from your Sumo Logic HTTP Logs and Metrics Source.
+                    来自您的 Sumo Logic HTTP 日志与指标源（HTTP Logs and Metrics Source）的 HTTP 源地址。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -85,15 +85,15 @@ export const SumoLogicProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="sumo-logic-token">
-                Auth Token
+                认证令牌
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The collector token from your HTTP Source&apos;s <code>x-sumo-token</code>{" "}
-                    header (the value after <code>x-sumo-token: </code>
-                    ). Infisical sends it as the <code>x-sumo-token</code> header on each request.
+                    收集器令牌，获取自您 HTTP Source 的 <code>x-sumo-token</code>{" "}
+                    请求头（以下内容之后的值： <code>x-sumo-token: </code>
+                    ）。Infisical 会将其作为 <code>x-sumo-token</code> 请求头（每次请求中携带）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

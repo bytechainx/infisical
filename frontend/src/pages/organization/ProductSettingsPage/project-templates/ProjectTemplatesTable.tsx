@@ -78,14 +78,14 @@ export const ProjectTemplatesTable = ({ projectType, getTemplateLink }: Props) =
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search templates..."
+          placeholder="搜索模板..."
         />
       </InputGroup>
       {shouldShowEmptyState ? (
         <Empty className="border border-dashed">
           <EmptyHeader>
             <EmptyTitle>
-              {search.trim() ? "No project templates match search" : "No project templates found"}
+              {search.trim() ? "没有符合搜索条件的项目模板" : "未找到项目模板"}
             </EmptyTitle>
           </EmptyHeader>
         </Empty>
@@ -93,11 +93,11 @@ export const ProjectTemplatesTable = ({ projectType, getTemplateLink }: Props) =
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Roles</TableHead>
-              <TableHead>Users</TableHead>
-              <TableHead>Groups</TableHead>
-              <TableHead>Machine Identities</TableHead>
+              <TableHead>名称</TableHead>
+              <TableHead>角色</TableHead>
+              <TableHead>用户</TableHead>
+              <TableHead>组</TableHead>
+              <TableHead>机器身份</TableHead>
               <TableHead />
             </TableRow>
           </TableHeader>
@@ -208,7 +208,7 @@ export const ProjectTemplatesTable = ({ projectType, getTemplateLink }: Props) =
                             ))}
                             {identities && Boolean(identities?.length) && (
                               <li key="org">
-                                {identities.length} Organization Identit
+                                {identities.length} 组织身份
                                 {identities.length === 1 ? "y" : "ies"}
                               </li>
                             )}
@@ -230,7 +230,7 @@ export const ProjectTemplatesTable = ({ projectType, getTemplateLink }: Props) =
                               handlePopUpOpen("deleteTemplate", template);
                             }}
                             variant="ghost-muted"
-                            aria-label="Delete template"
+                            aria-label="删除模板"
                             isDisabled={!isAllowed}
                           >
                             <Trash2 className="size-4" />

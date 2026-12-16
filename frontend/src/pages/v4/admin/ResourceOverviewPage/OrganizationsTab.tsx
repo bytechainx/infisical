@@ -74,7 +74,7 @@ export const OrganizationsTab = () => {
   const columns: DataTableColumn<OrganizationWithProjects>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (organization) => organization.name,
@@ -83,20 +83,20 @@ export const OrganizationsTab = () => {
           title={organization.name || undefined}
           onClick={() => setViewingId(organization.id)}
         >
-          {organization.name || <Muted>Not set</Muted>}
+          {organization.name || <Muted>未设置</Muted>}
         </RowButton>
       )
     },
     {
       id: "members",
-      header: "Members",
+      header: "成员",
       width: 200,
       render: (organization) => (
         <Inline gap={8} align="center" wrap={false}>
           <span>{plural(organization.members.length, "member")}</span>
           {!hasAcceptedAdmin(organization) && (
-            <Tooltip content="No admins have accepted their invitations.">
-              <span role="img" aria-label="No admins have accepted their invitations">
+            <Tooltip content="尚无管理员接受邀请。">
+              <span role="img" aria-label="尚无管理员接受邀请">
                 <Icon name="alert" size="var(--cipher-size-icon-small)" />
               </span>
             </Tooltip>
@@ -106,7 +106,7 @@ export const OrganizationsTab = () => {
     },
     {
       id: "projects",
-      header: "Projects",
+      header: "项目",
       width: 200,
       render: (organization) => plural(organization.projects.length, "project")
     }
@@ -116,7 +116,7 @@ export const OrganizationsTab = () => {
     menuLabel: "Organization options",
     inline: [
       {
-        label: "Join organization",
+        label: "加入组织",
         icon: "user-plus",
         disabledReason: (organization) =>
           isMember(organization) ? "You are a member of this organization" : undefined,
@@ -127,12 +127,12 @@ export const OrganizationsTab = () => {
       <>
         <DropdownMenuItem onSelect={() => setViewingId(organization.id)}>
           <Icon name="user" />
-          View members
+          查看成员
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(organization)}>
           <Icon name="trash" />
-          Delete organization
+          删除组织
         </DropdownMenuItem>
       </>
     )
@@ -141,7 +141,7 @@ export const OrganizationsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Organization filters"
+        label="组织筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -149,8 +149,8 @@ export const OrganizationsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search organizations"
-            placeholder="Search organizations..."
+            aria-label="搜索组织"
+            placeholder="搜索组织..."
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -161,12 +161,12 @@ export const OrganizationsTab = () => {
         }
         actions={
           <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
-            Add organization
+            添加组织
           </Button>
         }
       />
       <DataTable
-        label="Organizations"
+        label="组织"
         rows={organizations}
         columns={columns}
         loading={isPending}
@@ -183,7 +183,7 @@ export const OrganizationsTab = () => {
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="building" title="No organizations found" />
+            <EmptyState size="sm" icon="building" title="未找到组织" />
           )
         }
         pagination={pagination(paging, totalCount, "Organization pages")}
@@ -196,8 +196,8 @@ export const OrganizationsTab = () => {
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete organization ${deleting?.name ?? ""}?`}
-        confirmText="delete"
+        title={`删除组织 ${deleting?.name ?? ""}？`}
+        confirmText="删除"
         onConfirm={async () => {
           if (!deleting) return;
           await deleteOrganization.mutateAsync(deleting.id);

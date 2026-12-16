@@ -15,9 +15,9 @@ export const AzureAdCsFields = ({ control, availableConnections, isPending }: Pr
   <AppConnectionSelectField
     control={control}
     name="configuration.azureAdcsConnection"
-    label="Azure ADCS Connection"
+    label="Azure ADCS 连接"
     options={availableConnections}
     isLoading={isPending}
-    tooltip="Azure ADCS App Connection contains the Windows domain credentials and ADCS server URL for certificate requests."
+    tooltip="Azure ADCS 应用连接包含用于证书请求的 Windows 域凭据和 ADCS 服务器 URL。"
   />
 );

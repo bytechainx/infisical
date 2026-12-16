@@ -10,10 +10,10 @@ export const PendingInvitationBadge = ({ isPending }: { isPending: boolean }) =>
       <TooltipTrigger asChild>
         <Badge variant="info">
           <MailIcon />
-          Pending Invitation
+          待接受邀请
         </Badge>
       </TooltipTrigger>
-      <TooltipContent>Access begins once they accept their organization invitation.</TooltipContent>
+      <TooltipContent>接受组织邀请后即可开始访问。</TooltipContent>
     </Tooltip>
   );
 };

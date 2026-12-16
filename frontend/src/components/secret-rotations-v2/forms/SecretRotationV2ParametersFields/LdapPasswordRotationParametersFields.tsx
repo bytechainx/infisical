@@ -46,22 +46,20 @@ export const LdapPasswordRotationParametersFields = () => {
             <FieldLabelWithTooltip
               tooltip={
                 <>
-                  <span>Determines how the rotation will be performed:</span>
+                  <span>决定轮换的执行方式：</span>
                   <ul className="mt-2 ml-4 flex list-disc flex-col gap-2">
                     <li>
-                      <span className="font-medium">Connection Principal</span> - The Connection
-                      principal will rotate the target principal&#39;s password.
+                      <span className="font-medium">连接主体</span> - 连接主体将轮换目标主体的密码。
                     </li>
                     <li>
-                      <span className="font-medium">Target Principal</span> - The target principal
-                      will rotate their own password.
+                      <span className="font-medium">目标主体</span> - 目标主体将自行轮换其密码。
                     </li>
                   </ul>
                 </>
               }
               tooltipClassName="max-w-sm"
             >
-              Rotation Method
+              轮换方式
             </FieldLabelWithTooltip>
             <Select
               disabled={isUpdate}
@@ -93,13 +91,13 @@ export const LdapPasswordRotationParametersFields = () => {
               id="ldap-rotation-method-feedback"
               description={
                 <>
-                  {isUpdate && "Cannot be updated."}
+                  {isUpdate && "无法更新。"}
                   {!isUpdate &&
                     value === LdapPasswordRotationMethod.ConnectionPrincipal &&
-                    "The connection principal will rotate the target principal's password"}
+                    "连接主体将轮换目标主体的密码"}
                   {!isUpdate &&
                     value !== LdapPasswordRotationMethod.ConnectionPrincipal &&
-                    "The target principal will rotate their own password"}
+                    "目标主体将轮换其自身密码"}
                 </>
               }
               error={error?.message}
@@ -115,10 +113,10 @@ export const LdapPasswordRotationParametersFields = () => {
             <Field className="flex-1" data-invalid={Boolean(error)}>
               <FieldLabelWithTooltip
                 htmlFor="ldap-target-dn"
-                tooltip="The DN/UPN of the principal that you want to perform password rotation on."
+                tooltip="您要执行密码轮换的主体的 DN/UPN。"
                 tooltipClassName="max-w-sm"
               >
-                Target Principal&apos;s DN/UPN
+                目标主体的 DN/UPN
               </FieldLabelWithTooltip>
               <Input
                 ref={ref}
@@ -136,7 +134,7 @@ export const LdapPasswordRotationParametersFields = () => {
               {(isUpdate || error?.message) && (
                 <FieldFeedback
                   id="ldap-target-dn-feedback"
-                  description={isUpdate ? "Cannot be updated." : undefined}
+                  description={isUpdate ? "无法更新。" : undefined}
                   error={error?.message}
                 />
               )}
@@ -150,7 +148,7 @@ export const LdapPasswordRotationParametersFields = () => {
             render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
               <Field className="flex-1" data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip htmlFor="ldap-target-password">
-                  Target Principal&apos;s Password
+                  目标主体的密码
                 </FieldLabelWithTooltip>
                 <Input
                   ref={ref}

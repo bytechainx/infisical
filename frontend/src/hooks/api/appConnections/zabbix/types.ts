@@ -16,10 +16,10 @@ export enum ZabbixMacroType {
 export const ZABBIX_SYNC_SCOPES = {
   [ZabbixSyncScope.Host]: {
     name: "Host",
-    description: "Sync secrets to a specific host in Zabbix."
+    description: "将密钥同步至 Zabbix 中的指定主机。"
   },
   [ZabbixSyncScope.Global]: {
     name: "Global",
-    description: "Sync secrets to a global scope in Zabbix."
+    description: "将密钥同步至 Zabbix 的全局作用域。"
   }
 };

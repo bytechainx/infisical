@@ -34,9 +34,9 @@ const FilterBadgeOverflow = ({ badges }: { badges: ReactNode[] }) => {
   );
 };
 
-const PkiSyncAnyFilterLabel = <span className="text-sm text-muted/50 italic">Any</span>;
+const PkiSyncAnyFilterLabel = <span className="text-sm text-muted/50 italic">任意</span>;
 
-const PkiSyncNoFilterLabel = <span className="text-sm text-muted/50 italic">None</span>;
+const PkiSyncNoFilterLabel = <span className="text-sm text-muted/50 italic">无</span>;
 
 export const PkiSyncFilterCountLabel = ({ count, names }: TFilterCountLabelProps) => {
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
@@ -109,7 +109,7 @@ export const buildPkiSyncFilterSummary = ({
   const summary: { kind: TFilterKind; label: string; value: ReactNode }[] = [
     {
       kind: "profileIds",
-      label: "Profiles",
+      label: "配置文件",
       value: filters?.profileIds?.length ? (
         <PkiSyncFilterValueBadges
           values={filters.profileIds.map((id) => profileNameById.get(id) ?? id)}
@@ -120,7 +120,7 @@ export const buildPkiSyncFilterSummary = ({
     },
     {
       kind: "certificateOrderIds",
-      label: "Certificate Orders",
+      label: "证书订单",
       value: filters?.certificateOrderIds?.length ? (
         <PkiSyncFilterCountLabel
           count={filters.certificateOrderIds.length}
@@ -132,7 +132,7 @@ export const buildPkiSyncFilterSummary = ({
     },
     {
       kind: "metadata",
-      label: "Metadata",
+      label: "元数据",
       value: metadataPairs.length ? (
         <PkiSyncFilterCountLabel count={metadataPairs.length} names={metadataPairs} />
       ) : (

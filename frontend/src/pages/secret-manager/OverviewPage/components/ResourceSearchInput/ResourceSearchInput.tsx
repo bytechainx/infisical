@@ -101,8 +101,8 @@ export const ResourceSearchInput = ({
                 autoComplete="off"
                 placeholder={
                   isSingleEnv
-                    ? "Search by secret, folder, tag or metadata..."
-                    : "Search by secret or folder name..."
+                    ? "按密钥、文件夹、标签或元数据搜索..."
+                    : "按密钥或文件夹名称搜索..."
                 }
                 value={inputValue}
                 onChange={(e) => {
@@ -140,7 +140,7 @@ export const ResourceSearchInput = ({
               />
               {hasSearch && (
                 <InputGroupAddon align="inline-end">
-                  <InputGroupButton aria-label="Clear search" onClick={handleClear}>
+                  <InputGroupButton aria-label="清除搜索" onClick={handleClear}>
                     <XIcon />
                   </InputGroupButton>
                 </InputGroupAddon>
@@ -183,7 +183,7 @@ export const ResourceSearchInput = ({
           >
             <GlobeIcon className="size-4 shrink-0 text-muted" />
             <span className="truncate">
-              {hasSearch ? `Search all folders for "${inputValue.trim()}"` : "Search all folders"}
+              {hasSearch ? `在所有文件夹中搜索“${inputValue.trim()}”` : "搜索所有文件夹"}
             </span>
           </button>
         </PopoverContent>

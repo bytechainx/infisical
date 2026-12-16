@@ -71,8 +71,8 @@ export const SettingsOauthCallbackPage = () => {
 
   return (
     <>
-      <PageTitle title="Connecting Microsoft Teams" />
-      <Loader size="page" label="Connecting Microsoft Teams" />
+      <PageTitle title="正在连接 Microsoft Teams" />
+      <Loader size="page" label="正在连接 Microsoft Teams" />
     </>
   );
 };

@@ -17,8 +17,8 @@ const PARAGRAPHS = [
 ];
 
 const LINKS = [
-  { label: "Documentation", href: AgentVaultDocsUrls.overview },
-  { label: "Quickstart", href: AgentVaultDocsUrls.quickstart }
+  { label: "文档", href: AgentVaultDocsUrls.overview },
+  { label: "快速入门", href: AgentVaultDocsUrls.quickstart }
 ];
 
 type Props = {
@@ -31,12 +31,12 @@ export const AgentVaultIntroModal = ({ isOpen, onOpenChange }: Props) => (
     <DialogContent className="max-w-xl gap-0 p-0" showCloseButton={false}>
       <img
         src="/images/agent-vault-intro.png"
-        alt="An agent picks up a request from Slack and calls out through the Agent Proxy, which checks policy, brokers the credential from Agent Vault, and forwards the call to Anthropic, Sentry and GitHub."
+        alt="智能体从 Slack 接收请求，并通过 Agent Proxy 发起外部调用；Agent Proxy 会检查策略、从 Agent Vault 代理获取凭据，并将调用转发至 Anthropic、Sentry 和 GitHub。"
         className="aspect-video w-full border-b border-border bg-black object-contain"
       />
       <div className="flex flex-col gap-4 p-6">
         <DialogHeader>
-          <DialogTitle>Introducing Agent Vault</DialogTitle>
+          <DialogTitle>隆重推出 Agent Vault</DialogTitle>
         </DialogHeader>
         <DialogDescription className="whitespace-pre-line">
           {PARAGRAPHS.join("\n\n")}
@@ -58,7 +58,7 @@ export const AgentVaultIntroModal = ({ isOpen, onOpenChange }: Props) => (
       </div>
       <DialogClose asChild>
         <IconButton
-          aria-label="Close"
+          aria-label="关闭"
           variant="ghost"
           size="xs"
           className="absolute top-3 right-3 bg-popover/80 backdrop-blur-sm hover:bg-container-hover"

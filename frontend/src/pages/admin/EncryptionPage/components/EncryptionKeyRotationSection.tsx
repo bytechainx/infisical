@@ -97,7 +97,7 @@ const renameKeySchema = z.object({
   name: z
     .string()
     .trim()
-    .max(MAX_KEY_NAME_LENGTH, `Label must be ${MAX_KEY_NAME_LENGTH} characters or fewer`)
+    .max(MAX_KEY_NAME_LENGTH, `标签不能超过 ${MAX_KEY_NAME_LENGTH} 个字符`)
 });
 
 type TRenameKeyForm = z.infer<typeof renameKeySchema>;
@@ -118,12 +118,12 @@ const renderKeyIdentity = (label: string | null, name: string | null) => {
         <TooltipTrigger asChild>
           <span className="font-mono text-muted">{formatShortKeyId(label)}</span>
         </TooltipTrigger>
-        <TooltipContent className="font-mono text-xs">ID: {label}</TooltipContent>
+        <TooltipContent className="font-mono text-xs">ID： {label}</TooltipContent>
       </Tooltip>
     );
   }
 
-  return <span className="text-muted">Unlabeled</span>;
+  return <span className="text-muted">未加标签</span>;
 };
 
 const renderKeyReference = (
@@ -139,7 +139,7 @@ const renderKeyReference = (
     if (options?.prefixId) {
       return (
         <>
-          with ID <span className="font-mono text-foreground">{key.label}</span>
+          ID 为 <span className="font-mono text-foreground">{key.label}</span>
         </>
       );
     }
@@ -185,17 +185,16 @@ export const EncryptionKeyRotationSection = () => {
       <Card className="mt-6">
         <CardHeader>
           <CardTitle>
-            Root Encryption Keys
+            根加密密钥
             <DocumentationLinkBadge href={ROTATION_DOCS_URL} />
           </CardTitle>
         </CardHeader>
         <CardContent>
           <Alert variant="warning">
             <AlertTriangleIcon />
-            <AlertTitle>Encryption status could not be loaded</AlertTitle>
+            <AlertTitle>无法加载加密状态</AlertTitle>
             <AlertDescription>
-              Reload the page to try again. While this is unavailable you cannot generate, discard,
-              or remove an encryption key from here.
+              请重新加载页面后重试。在此不可用期间，您无法在此处生成、丢弃或移除加密密钥。
             </AlertDescription>
           </Alert>
         </CardContent>
@@ -253,7 +252,7 @@ export const EncryptionKeyRotationSection = () => {
     }
     createNotification({
       type: "success",
-      text: normalized ? "Encryption key label updated." : "Encryption key label removed."
+      text: normalized ? "加密密钥标签已更新。" : "加密密钥标签已移除。"
     });
     closeRenameDialog();
   };
@@ -261,16 +260,16 @@ export const EncryptionKeyRotationSection = () => {
   const handleCopyKeyId = async (label: string) => {
     try {
       await copyToClipboard(label);
-      createNotification({ type: "info", text: "Key ID copied to clipboard." });
+      createNotification({ type: "info", text: "密钥 ID 已复制到剪贴板。" });
     } catch {
-      createNotification({ type: "error", text: "Failed to copy key ID to clipboard." });
+      createNotification({ type: "error", text: "复制密钥 ID 到剪贴板失败。" });
     }
   };
 
   const handleDiscard = async () => {
     if (!rootKey.staged?.label) return;
     await deleteStagedKey({ label: rootKey.staged.label });
-    createNotification({ type: "success", text: "Generated encryption key discarded." });
+    createNotification({ type: "success", text: "已生成的加密密钥已被丢弃。" });
   };
 
   const closeDeactivateDialog = () => {
@@ -290,7 +289,7 @@ export const EncryptionKeyRotationSection = () => {
       return;
     }
     closeDeactivateDialog();
-    createNotification({ type: "success", text: "Previous encryption key deactivated." });
+    createNotification({ type: "success", text: "先前的加密密钥已停用。" });
   };
 
   return (
@@ -298,18 +297,17 @@ export const EncryptionKeyRotationSection = () => {
       <Card className="mt-6">
         <CardHeader>
           <CardTitle>
-            Root Encryption Keys
+            根加密密钥
             <DocumentationLinkBadge href={ROTATION_DOCS_URL} />
           </CardTitle>
           <CardDescription>
-            Rotate the key that protects every secret in this instance. Every key is kept here after
-            it is removed, so you can tell which archived key a restored backup needs.
+            轮换保护此实例中所有密钥的密钥。每个密钥在移除后仍会保留在此处，以便您确定恢复的备份需要哪个归档密钥。
           </CardDescription>
           {!isHsmManaged && (
             <CardAction>
               <Button size="lg" onClick={handleGenerate} isPending={isCreating}>
                 <PlusIcon />
-                Generate New Key
+                生成新密钥
               </Button>
             </CardAction>
           )}
@@ -319,9 +317,7 @@ export const EncryptionKeyRotationSection = () => {
             <Alert variant="warning">
               <AlertTriangleIcon />
               <AlertDescription>
-                This instance wraps its root key with an HSM, so there is no environment variable to
-                rotate. Rotate the key on the HSM itself, or switch the encryption strategy to
-                software first.
+                此实例使用 HSM 封装其根密钥，因此没有可轮换的环境变量。请在 HSM 本身上轮换密钥，或先将加密策略切换为软件加密。
               </AlertDescription>
             </Alert>
           )}
@@ -329,17 +325,16 @@ export const EncryptionKeyRotationSection = () => {
           {rootKey.expiring && (
             <Alert variant="warning">
               <ShieldAlertIcon />
-              <AlertTitle>Root encryption key rotation in progress</AlertTitle>
+              <AlertTitle>根加密密钥轮换进行中</AlertTitle>
               <AlertDescription>
                 <p>
-                  The previous key is still active. Once all instances have been migrated to the new
-                  encryption key it is safe to remove this key.{" "}
+                  先前的密钥仍处于活动状态。将所有实例迁移至新加密密钥后，即可安全移除此密钥。{" "}
                   <button
                     type="button"
                     className="cursor-pointer underline underline-offset-4 hover:text-foreground"
                     onClick={() => setIsDeactivateOpen(true)}
                   >
-                    Deactivate Now
+                    立即停用
                   </button>
                 </p>
               </AlertDescription>
@@ -351,9 +346,9 @@ export const EncryptionKeyRotationSection = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Label</TableHead>
-                    <TableHead>Active From</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>标签</TableHead>
+                    <TableHead>生效时间</TableHead>
+                    <TableHead>状态</TableHead>
                     <TableHead variant="action" />
                   </TableRow>
                 </TableHeader>
@@ -366,19 +361,19 @@ export const EncryptionKeyRotationSection = () => {
                         {renderKeyIdentity(rootKey.staged.label, rootKey.staged.name)}
                       </TableCell>
                       <TableCell className="text-foreground/50">
-                        generated {new Date(rootKey.staged.createdAt).toLocaleString()}
+                        已生成 {new Date(rootKey.staged.createdAt).toLocaleString()}
                       </TableCell>
                       <TableCell>
                         <Badge variant="info">
                           <CircleDashedIcon />
-                          Staged, Not Applied
+                          已暂存，尚未应用
                         </Badge>
                       </TableCell>
                       <TableCell variant="action">
                         <div className="flex justify-end">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Options" size="xs" variant="ghost">
+                              <IconButton aria-label="选项" size="xs" variant="ghost">
                                 <EllipsisVerticalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -394,13 +389,13 @@ export const EncryptionKeyRotationSection = () => {
                                     }
                                   >
                                     <PencilIcon />
-                                    {rootKey.staged.name ? "Edit Label" : "Add Label"}
+                                    {rootKey.staged.name ? "编辑标签" : "添加标签"}
                                   </DropdownMenuItem>
                                   <DropdownMenuItem
                                     onClick={() => handleCopyKeyId(rootKey.staged!.label!)}
                                   >
                                     <CopyIcon />
-                                    Copy Key ID
+                                    复制密钥 ID
                                   </DropdownMenuItem>
                                   <DropdownMenuSeparator />
                                 </>
@@ -411,7 +406,7 @@ export const EncryptionKeyRotationSection = () => {
                                 onClick={handleDiscard}
                               >
                                 <Trash2Icon />
-                                Discard Key
+                                放弃密钥
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -429,7 +424,7 @@ export const EncryptionKeyRotationSection = () => {
                           {!entry.supersededAt && (
                             <Badge variant="success">
                               <CircleCheckIcon />
-                              Active
+                              启用
                             </Badge>
                           )}
                           {entry.supersededAt &&
@@ -439,25 +434,25 @@ export const EncryptionKeyRotationSection = () => {
                                 <TooltipTrigger asChild>
                                   <Badge variant="warning">
                                     <ClockIcon />
-                                    Expires{" "}
+                                    到期{" "}
                                     {new Date(rootKey.expiring.expiresAt).toLocaleDateString()}
                                   </Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  Removed automatically on{" "}
+                                  自动移除时间：{" "}
                                   {new Date(rootKey.expiring.expiresAt).toLocaleString()}
                                 </TooltipContent>
                               </Tooltip>
                             ) : (
                               <Badge variant="neutral">
                                 <ClockIcon />
-                                Expiring
+                                即将过期
                               </Badge>
                             ))}
                           {entry.retiredAt && (
                             <Badge variant="neutral">
                               <CircleSlashIcon />
-                              Removed
+                              已移除
                             </Badge>
                           )}
                         </TableCell>
@@ -465,7 +460,7 @@ export const EncryptionKeyRotationSection = () => {
                           <div className="flex justify-end">
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <IconButton aria-label="Options" size="xs" variant="ghost">
+                                <IconButton aria-label="选项" size="xs" variant="ghost">
                                   <EllipsisVerticalIcon />
                                 </IconButton>
                               </DropdownMenuTrigger>
@@ -476,11 +471,11 @@ export const EncryptionKeyRotationSection = () => {
                                   }
                                 >
                                   <PencilIcon />
-                                  {entry.name ? "Edit Label" : "Add Label"}
+                                  {entry.name ? "编辑标签" : "添加标签"}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => handleCopyKeyId(entry.label)}>
                                   <CopyIcon />
-                                  Copy Key ID
+                                  复制密钥 ID
                                 </DropdownMenuItem>
                                 {isExpiringRow && (
                                   <>
@@ -490,7 +485,7 @@ export const EncryptionKeyRotationSection = () => {
                                       onClick={() => setIsDeactivateOpen(true)}
                                     >
                                       <ShieldOffIcon />
-                                      Deactivate Key
+                                      停用密钥
                                     </DropdownMenuItem>
                                   </>
                                 )}
@@ -531,32 +526,27 @@ export const EncryptionKeyRotationSection = () => {
         >
           <AlertDialogContent className="sm:max-w-xl!">
             <AlertDialogHeader>
-              <AlertDialogTitle>Deactivate the Previous Key</AlertDialogTitle>
+              <AlertDialogTitle>停用之前的密钥</AlertDialogTitle>
               <AlertDialogDescription>
-                The key {renderKeyReference(rootKey.expiring, "from your last rotation")} stops
-                opening this database. It stays in the key history so you can tell which archived
-                key a restored backup needs.
+                该密钥 {renderKeyReference(rootKey.expiring, "from your last rotation")} 将无法再打开此数据库。它会保留在密钥历史记录中，以便您辨别恢复的备份需要哪个已归档的密钥。
               </AlertDialogDescription>
             </AlertDialogHeader>
 
             {rootKey.expiring.lastResolvedAt ? (
               <Alert variant="warning">
                 <AlertTriangleIcon />
-                <AlertTitle>An instance may still be running on this key</AlertTitle>
+                <AlertTitle>可能仍有实例正在使用此密钥运行</AlertTitle>
                 <AlertDescription>
-                  One last started on it{" "}
-                  {new Date(rootKey.expiring.lastResolvedAt).toLocaleString()}. That is the last
-                  time the key was used. Check your fleet before continuing: any instance that
-                  hasn&apos;t restarted onto the new key will fail to start.
+                  上次在其上启动了一个{" "}
+                  {new Date(rootKey.expiring.lastResolvedAt).toLocaleString()}。那是该密钥最后一次被使用的时间。继续前请检查您的集群实例：任何尚未重启并切换到新密钥的实例都将启动失败。
                 </AlertDescription>
               </Alert>
             ) : (
               <Alert variant="success">
                 <CircleCheckIcon />
-                <AlertTitle>No instance is running on this key</AlertTitle>
+                <AlertTitle>此密钥上没有正在运行的实例</AlertTitle>
                 <AlertDescription>
-                  Nothing has started on it since the rotation. Instances that have not restarted
-                  yet will not have reported.
+                  自轮换以来尚无实例使用它启动。尚未重启的实例不会上报状态。
                 </AlertDescription>
               </Alert>
             )}
@@ -571,9 +561,7 @@ export const EncryptionKeyRotationSection = () => {
                     onCheckedChange={(value) => setOverrideStraggler(value === true)}
                   />
                   <Label htmlFor="override-straggler" className="text-xs font-normal text-label">
-                    I have verified that no Infisical instance is still running with the old key,
-                    and I understand that any instance that has not been given the new key will fail
-                    its next restart.
+                    我已确认没有 Infisical 实例仍在使用旧密钥运行，并且我理解任何未配置新密钥的实例在下次重启时都将失败。
                   </Label>
                 </div>
               )}
@@ -585,15 +573,13 @@ export const EncryptionKeyRotationSection = () => {
                   onCheckedChange={(value) => setAcknowledged(value === true)}
                 />
                 <Label htmlFor="ack-remove-old-key" className="text-xs font-normal text-label">
-                  I have archived the old key somewhere I can recover it. Database backups taken
-                  before this rotation can only be opened with it, and it cannot be recovered from
-                  here.
+                  我已将旧密钥归档到可恢复的位置。此轮换之前进行的数据库备份只能使用该旧密钥打开，且无法从此页面恢复。
                 </Label>
               </div>
             </div>
 
             <AlertDialogFooter>
-              <AlertDialogCancel isDisabled={isRemoving}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel isDisabled={isRemoving}>取消</AlertDialogCancel>
               <Button
                 variant="danger"
                 size="sm"
@@ -605,7 +591,7 @@ export const EncryptionKeyRotationSection = () => {
                 isPending={isRemoving}
                 onClick={handleRemoveExpiring}
               >
-                Deactivate Key
+                停用密钥
               </Button>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -621,10 +607,10 @@ export const EncryptionKeyRotationSection = () => {
         <DialogContent isPending={isUpdatingName}>
           <DialogHeader>
             <DialogTitle>
-              {editingKey?.name ? "Edit Encryption Key Label" : "Add Encryption Key Label"}
+              {editingKey?.name ? "编辑加密密钥标签" : "添加加密密钥标签"}
             </DialogTitle>
             <DialogDescription>
-              Give this key a recognizable label to tell it apart in your rotation history.
+              为此密钥指定易于识别的标签，以便在轮换历史中加以区分。
             </DialogDescription>
           </DialogHeader>
           <form
@@ -637,15 +623,15 @@ export const EncryptionKeyRotationSection = () => {
                 name="name"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="encryption-key-name">Label</FieldLabel>
+                    <FieldLabel htmlFor="encryption-key-name">标签</FieldLabel>
                     <Input
                       id="encryption-key-name"
-                      placeholder="e.g. Production Q4 2026"
+                      placeholder="例如 Production Q4 2026"
                       maxLength={MAX_KEY_NAME_LENGTH}
                       isError={Boolean(error)}
                       {...field}
                     />
-                    <FieldDescription>Leave blank to clear the label.</FieldDescription>
+                    <FieldDescription>留空以清除标签。</FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
                 )}
@@ -654,11 +640,11 @@ export const EncryptionKeyRotationSection = () => {
             <DialogFooter>
               <DialogClose asChild>
                 <Button variant="ghost" type="button">
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
               <Button variant="neutral" type="submit" isPending={isUpdatingName}>
-                Save
+                保存
               </Button>
             </DialogFooter>
           </form>
@@ -673,10 +659,9 @@ export const EncryptionKeyRotationSection = () => {
       >
         <DialogContent className="max-w-3xl" isPending={isUpdatingName}>
           <DialogHeader>
-            <DialogTitle>Copy Your New Encryption Key</DialogTitle>
+            <DialogTitle>复制您的新加密密钥</DialogTitle>
             <DialogDescription>
-              This is the only time it will be shown. If you lose it before applying it, discard it
-              and generate another.
+              这仅会显示一次。如果在应用前丢失，请将其废弃并重新生成。
             </DialogDescription>
           </DialogHeader>
           <form
@@ -685,7 +670,7 @@ export const EncryptionKeyRotationSection = () => {
           >
             <DialogBody className="flex flex-col gap-4">
               <div className="flex flex-col gap-1">
-                <span className="text-xs text-accent">Set this environment variable</span>
+                <span className="text-xs text-accent">设置此环境变量</span>
                 <div className="flex items-center gap-2 rounded-md border border-border bg-container p-2">
                   <p className="grow font-mono text-sm break-all text-foreground">
                     ENCRYPTION_KEY={generatedKey?.key}
@@ -702,16 +687,16 @@ export const EncryptionKeyRotationSection = () => {
                 name="name"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="new-encryption-key-name">Label (optional)</FieldLabel>
+                    <FieldLabel htmlFor="new-encryption-key-name">标签（可选）</FieldLabel>
                     <Input
                       id="new-encryption-key-name"
-                      placeholder="e.g. Production Q4 2026"
+                      placeholder="例如 Production Q4 2026"
                       maxLength={MAX_KEY_NAME_LENGTH}
                       isError={Boolean(error)}
                       {...field}
                     />
                     <FieldDescription>
-                      Give this key a recognizable label to identify it in your rotation history.
+                      为此密钥指定易于识别的标签，以便在轮换历史中区分。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -719,7 +704,7 @@ export const EncryptionKeyRotationSection = () => {
               />
 
               <div className="flex flex-col gap-1">
-                <span className="text-xs text-accent">Key ID</span>
+                <span className="text-xs text-accent">密钥 ID</span>
                 <div className="flex items-center gap-2 rounded-md border border-border bg-container p-2">
                   <p className="grow font-mono text-sm break-all text-foreground">
                     {generatedKey?.label}
@@ -727,8 +712,7 @@ export const EncryptionKeyRotationSection = () => {
                   <CopyButton value={generatedKey?.label ?? ""} ariaLabel="Copy key ID" />
                 </div>
                 <p className="mt-1 text-xs text-accent">
-                  Store this alongside the key. It is how you identify which key a database backup
-                  needs.
+                  请将此内容与密钥一同保存，用于识别数据库备份所需的密钥。
                 </p>
               </div>
 
@@ -745,14 +729,13 @@ export const EncryptionKeyRotationSection = () => {
                     className="text-xs font-normal text-label"
                   >
                     <span>
-                      Applying this key removes the key{" "}
+                      应用此密钥将移除密钥{" "}
                       {renderKeyReference(
                         generatedKey.removesExpiringKey,
                         "still expiring from an earlier rotation",
                         { prefixId: true }
                       )}
-                      . Any instance that started on this removed key will fail. The current active
-                      key will not be removed, it will become the new expiring key.
+                      。任何基于此已移除密钥启动的实例都将失败。当前活动密钥不会被移除，它将成为新的即将过期密钥。
                     </span>
                   </Label>
                 </div>
@@ -761,8 +744,7 @@ export const EncryptionKeyRotationSection = () => {
               <Alert variant="info">
                 <InfoIcon />
                 <AlertDescription>
-                  Nothing has changed yet. Deploy this value, and the rotation takes effect when the
-                  first instance starts with it.
+                  尚未发生更改。部署此值后，轮换将在首个实例使用该值启动时生效。
                 </AlertDescription>
               </Alert>
             </DialogBody>
@@ -772,7 +754,7 @@ export const EncryptionKeyRotationSection = () => {
                 isPending={isUpdatingName}
                 isDisabled={Boolean(generatedKey?.removesExpiringKey) && !acceptsKeyReplacement}
               >
-                I Have Stored the Key
+                我已保存密钥
               </Button>
             </DialogFooter>
           </form>

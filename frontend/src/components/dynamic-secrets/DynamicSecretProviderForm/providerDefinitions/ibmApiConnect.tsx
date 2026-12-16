@@ -37,28 +37,28 @@ const credentialFields = [
   {
     name: "inputs.instanceUrl",
     type: "text",
-    label: "Instance URL",
+    label: "实例地址",
     placeholder: "https://api-manager.example.com"
   },
   {
     name: "inputs.apiKey",
     type: "secret",
-    label: "API Key",
-    placeholder: "Enter API key",
+    label: "API 密钥",
+    placeholder: "输入 API 密钥",
     autoComplete: "new-password"
   },
   {
     name: "inputs.clientId",
     type: "text",
-    label: "Client ID",
-    placeholder: "Enter client ID",
+    label: "客户端 ID",
+    placeholder: "输入客户端 ID",
     layout: "half"
   },
   {
     name: "inputs.clientSecret",
     type: "secret",
-    label: "Client Secret",
-    placeholder: "Enter client secret",
+    label: "客户端密钥",
+    placeholder: "输入客户端密钥",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -122,7 +122,7 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
               aria-describedby={isAllowed ? undefined : "ibm-api-connect-gateway-description"}
               data-disabled={!isAllowed}
             >
-              <FieldLabel id="ibm-api-connect-gateway-label">Gateway</FieldLabel>
+              <FieldLabel id="ibm-api-connect-gateway-label">网关</FieldLabel>
               <GatewayPicker
                 isDisabled={!isAllowed}
                 value={{ gatewayId: gatewayId ?? null, gatewayPoolId: gatewayPoolId ?? null }}
@@ -141,7 +141,7 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
               />
               {!isAllowed && (
                 <FieldDescription id="ibm-api-connect-gateway-description">
-                  You don&apos;t have permission to attach gateways to resources.
+                  你没有权限将网关附加到资源。
                 </FieldDescription>
               )}
             </Field>
@@ -154,7 +154,7 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
         id="ibm-api-connect-remote"
         presentation="panel"
         surface
-        title="Organization, Catalog & Application"
+        title="组织、目录与应用"
       >
         <Controller
           control={control}
@@ -175,7 +175,7 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
                   id="ibm-api-connect-organization-label"
                   htmlFor="ibm-api-connect-organization"
                 >
-                  Organization
+                  组织
                 </FieldLabel>
                 <Combobox
                   id="ibm-api-connect-organization"
@@ -191,8 +191,8 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
                     setValue("inputs.consumerOrgId", "");
                     setValue("inputs.appId", "");
                   }}
-                  placeholder="Select an organization..."
-                  searchPlaceholder="Search organizations..."
+                  placeholder="选择组织..."
+                  searchPlaceholder="搜索组织..."
                   searchAriaLabel="Search IBM API Connect organizations"
                   getOptionLabel={(option) => option.title || option.name}
                   getOptionValue={(option) => option.id}
@@ -230,7 +230,7 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
                 data-disabled={!orgSelected || catalogsQuery.isError}
               >
                 <FieldLabel id="ibm-api-connect-catalog-label" htmlFor="ibm-api-connect-catalog">
-                  Catalog
+                  目录
                 </FieldLabel>
                 <Combobox
                   id="ibm-api-connect-catalog"
@@ -245,8 +245,8 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
                     setValue("inputs.consumerOrgId", "");
                     setValue("inputs.appId", "");
                   }}
-                  placeholder="Select a catalog..."
-                  searchPlaceholder="Search catalogs..."
+                  placeholder="选择目录..."
+                  searchPlaceholder="搜索目录..."
                   searchAriaLabel="Search IBM API Connect catalogs"
                   getOptionLabel={(option) => option.title || option.name}
                   getOptionValue={(option) => option.id}
@@ -285,7 +285,7 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
                   id="ibm-api-connect-application-label"
                   htmlFor="ibm-api-connect-application"
                 >
-                  Application
+                  应用
                 </FieldLabel>
                 <Combobox
                   id="ibm-api-connect-application"
@@ -299,8 +299,8 @@ const IbmApiConnectFields = ({ context, mode }: TDynamicSecretProviderRendererPr
                     field.onChange(option?.id ?? "");
                     setValue("inputs.consumerOrgId", option?.consumerOrgId ?? "");
                   }}
-                  placeholder="Select an application..."
-                  searchPlaceholder="Search applications..."
+                  placeholder="选择一个应用..."
+                  searchPlaceholder="搜索应用..."
                   searchAriaLabel="Search IBM API Connect applications"
                   getOptionLabel={(option) => option.title || option.name}
                   getOptionValue={(option) => option.id}

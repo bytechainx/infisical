@@ -26,12 +26,12 @@ import { useCreateGroup, useGetOrgRoles, useUpdateGroup } from "@app/hooks/api";
 import { UsePopUpState } from "@app/hooks/usePopUp";
 
 const GroupFormSchema = z.object({
-  name: z.string().min(1, "Name cannot be empty").max(255, "Name must be 255 characters or fewer"),
+  name: z.string().min(1, "名称不能为空").max(255, "名称不能超过 255 个字符"),
   slug: z
     .string()
-    .min(5, "Slug must be at least 5 characters long")
-    .max(255, "Slug must be 255 characters or fewer")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
+    .min(5, "Slug 至少需要 5 个字符")
+    .max(255, "Slug 不能超过 255 个字符")
+    .regex(/^[a-z0-9-]+$/, "标识只能包含小写字母、数字和连字符"),
   role: z.object({ name: z.string(), slug: z.string() })
 });
 
@@ -114,7 +114,7 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
     reset();
 
     createNotification({
-      text: `Successfully ${popUp?.groupCreateUpdate?.data ? "updated" : "created"} group`,
+      text: `已成功${popUp?.groupCreateUpdate?.data ? "updated" : "created"}用户组`,
       type: "success"
     });
   };
@@ -131,7 +131,7 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
     >
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{isCreateMode ? "Create Group" : "Update Group"}</DialogTitle>
+          <DialogTitle>{isCreateMode ? "创建用户组" : "更新用户组"}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onGroupModalSubmit)} className="flex flex-col gap-4">
           <Controller
@@ -139,10 +139,10 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <FieldLabel htmlFor="name">名称</FieldLabel>
                 <Input
                   id="name"
-                  placeholder="Engineering"
+                  placeholder="工程"
                   isError={Boolean(error)}
                   {...field}
                   onChange={(e) => {
@@ -165,8 +165,8 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
             name="slug"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="slug">Slug</FieldLabel>
-                <Input id="slug" placeholder="engineering" isError={Boolean(error)} {...field} />
+                <FieldLabel htmlFor="slug">标识</FieldLabel>
+                <Input id="slug" placeholder="工程" isError={Boolean(error)} {...field} />
                 <FieldError>{error?.message}</FieldError>
               </Field>
             )}
@@ -176,11 +176,11 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
             name="role"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="role">Role</FieldLabel>
+                <FieldLabel htmlFor="role">角色</FieldLabel>
                 <Combobox
                   id="role"
                   options={roles}
-                  placeholder="Select role..."
+                  placeholder="选择角色..."
                   searchAriaLabel="Search roles"
                   isClearable={false}
                   onValueChange={onChange}
@@ -201,7 +201,7 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
               type="button"
               onClick={() => handlePopUpClose("groupCreateUpdate")}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant={scopeVariant}
@@ -209,7 +209,7 @@ export const GroupCreateUpdateModal = ({ popUp, handlePopUpClose, handlePopUpTog
               isPending={createIsLoading || updateIsLoading}
               isDisabled={createIsLoading || updateIsLoading}
             >
-              {isCreateMode ? "Create" : "Update"}
+              {isCreateMode ? "创建" : "更新"}
             </Button>
           </DialogFooter>
         </form>

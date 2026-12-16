@@ -64,8 +64,8 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
         <SheetContent size="form">
           <SheetHeader>
-            <SheetTitle>Certificate Alert Details</SheetTitle>
-            <SheetDescription>View certificate details.</SheetDescription>
+            <SheetTitle>证书告警详情</SheetTitle>
+            <SheetDescription>查看证书详情。</SheetDescription>
           </SheetHeader>
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
             <Skeleton className="h-6 w-1/3" />
@@ -74,7 +74,7 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
           </div>
           <SheetFooter className="justify-end border-t">
             <SheetClose asChild>
-              <Button variant="ghost">Close</Button>
+              <Button variant="ghost">关闭</Button>
             </SheetClose>
           </SheetFooter>
         </SheetContent>
@@ -87,13 +87,13 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
         <SheetContent size="form">
           <SheetHeader>
-            <SheetTitle>Certificate Alert Details</SheetTitle>
-            <SheetDescription>View certificate details.</SheetDescription>
+            <SheetTitle>证书告警详情</SheetTitle>
+            <SheetDescription>查看证书详情。</SheetDescription>
           </SheetHeader>
-          <p className="py-8 text-center text-sm text-muted">Alert not found.</p>
+          <p className="py-8 text-center text-sm text-muted">未找到告警。</p>
           <SheetFooter className="justify-end border-t">
             <SheetClose asChild>
-              <Button variant="ghost">Close</Button>
+              <Button variant="ghost">关闭</Button>
             </SheetClose>
           </SheetFooter>
         </SheetContent>
@@ -105,55 +105,55 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent size="form">
         <SheetHeader>
-          <SheetTitle>Certificate Alert Details</SheetTitle>
-          <SheetDescription>View certificate details.</SheetDescription>
+          <SheetTitle>证书告警详情</SheetTitle>
+          <SheetDescription>查看证书详情。</SheetDescription>
         </SheetHeader>
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs text-muted">Alert Name</p>
+              <p className="text-xs text-muted">告警名称</p>
               <p className="mt-1 truncate text-base font-semibold text-foreground">{alert.name}</p>
               {alert.description && <p className="mt-1 text-sm text-muted">{alert.description}</p>}
             </div>
             <Badge variant={alert.enabled ? "success" : "neutral"}>
-              {alert.enabled ? "Enabled" : "Disabled"}
+              {alert.enabled ? "已启用" : "已禁用"}
             </Badge>
           </div>
 
           <div className="space-y-3">
-            <SectionHeader title="Basic Information" />
+            <SectionHeader title="基本信息" />
             <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2 lg:grid-cols-3">
               <div>
-                <p className="text-xs text-accent">Event Type</p>
+                <p className="text-xs text-accent">事件类型</p>
                 <div className="text-sm text-foreground">{formatEventType(alert.eventType)}</div>
               </div>
               {alert.eventType === PkiAlertEventTypeV2.EXPIRATION && (
                 <>
                   <div>
-                    <p className="text-xs text-accent">Alert Before</p>
+                    <p className="text-xs text-accent">提前告警</p>
                     <div className="text-sm text-foreground">
                       {formatAlertBefore(alert.alertBefore, undefined)}
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs text-accent">Repeat daily until expiry</p>
+                    <p className="text-xs text-accent">每日重复直至过期</p>
                     <div className="text-sm text-foreground">
-                      {alert.notificationConfig?.enableDailyNotification ? "Enabled" : "Disabled"}
+                      {alert.notificationConfig?.enableDailyNotification ? "已启用" : "已禁用"}
                     </div>
                   </div>
                 </>
               )}
               <div>
-                <p className="text-xs text-accent">Created</p>
+                <p className="text-xs text-accent">已创建</p>
                 <div className="text-sm text-foreground">{formatDate(alert.createdAt)}</div>
               </div>
             </div>
           </div>
 
           <div className="space-y-3">
-            <SectionHeader title="Notification Channels" />
+            <SectionHeader title="通知渠道" />
             {(alert.channels || []).length === 0 ? (
-              <p className="text-sm text-muted/70 italic">No notification channels configured.</p>
+              <p className="text-sm text-muted/70 italic">尚未配置任何通知渠道。</p>
             ) : (
               <div className="space-y-2">
                 {(alert.channels || []).map((channel) => (
@@ -179,10 +179,10 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
                                   <FontAwesomeIcon icon={faKey} className="text-xs text-muted" />
                                 </span>
                               </TooltipTrigger>
-                              <TooltipContent>Signed webhook</TooltipContent>
+                              <TooltipContent>已签名 Webhook</TooltipContent>
                             </Tooltip>
                           )}
-                        {!channel.enabled && <Badge variant="neutral">Disabled</Badge>}
+                        {!channel.enabled && <Badge variant="neutral">已禁用</Badge>}
                       </div>
                       {channel.channelType === PkiAlertChannelTypeV2.EMAIL &&
                         (() => {
@@ -190,7 +190,7 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
                           const recipients = config?.recipients || [];
                           const count = recipients.length;
                           if (count === 0) {
-                            return <p className="mt-1 text-xs text-muted">No recipients</p>;
+                            return <p className="mt-1 text-xs text-muted">无接收人</p>;
                           }
                           const displayed = recipients.slice(0, 3).join(", ");
                           const text = count <= 3 ? displayed : `${displayed} +${count - 3} more`;
@@ -215,10 +215,10 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
                         </p>
                       )}
                       {channel.channelType === PkiAlertChannelTypeV2.SLACK && (
-                        <p className="mt-1 text-xs text-muted">Slack webhook configured</p>
+                        <p className="mt-1 text-xs text-muted">Slack Webhook 已配置</p>
                       )}
                       {channel.channelType === PkiAlertChannelTypeV2.PAGERDUTY && (
-                        <p className="mt-1 text-xs text-muted">PagerDuty integration configured</p>
+                        <p className="mt-1 text-xs text-muted">PagerDuty 集成已配置</p>
                       )}
                     </div>
                   </div>
@@ -229,7 +229,7 @@ export const ViewPkiAlertV2Modal = ({ isOpen, onOpenChange, alertId }: Props) =>
         </div>
         <SheetFooter className="justify-end border-t">
           <SheetClose asChild>
-            <Button variant="ghost">Close</Button>
+            <Button variant="ghost">关闭</Button>
           </SheetClose>
         </SheetFooter>
       </SheetContent>

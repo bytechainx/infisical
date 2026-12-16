@@ -84,8 +84,8 @@ export const AddBundleServiceDialog = ({
         createNotification({
           text:
             added.length === 1
-              ? `Service "${added[0].name}" added`
-              : `${added.length} services added`,
+              ? `已添加服务“${added[0].name}”`
+              : `已添加 ${added.length} 个服务`,
           type: "success"
         });
       }
@@ -108,15 +108,14 @@ export const AddBundleServiceDialog = ({
     >
       <DialogContent isPending={addService.isPending}>
         <DialogHeader>
-          <DialogTitle>Add Services</DialogTitle>
+          <DialogTitle>添加服务</DialogTitle>
           <DialogDescription>
-            Pick services from this project, or create a new one. Sessions on this bundle reach them
-            at the next proxy poll.
+            从此项目中选择服务，或创建一个新服务。此套件上的会话将在下次代理轮询时访问它们。
           </DialogDescription>
         </DialogHeader>
 
         <Field>
-          <FieldLabel htmlFor="agent-vault-add-bundle-services">Services</FieldLabel>
+          <FieldLabel htmlFor="agent-vault-add-bundle-services">服务</FieldLabel>
           <FieldContent>
             <Combobox<TAgentVaultProjectService>
               id="agent-vault-add-bundle-services"
@@ -142,10 +141,10 @@ export const AddBundleServiceDialog = ({
                   </div>
                 </div>
               )}
-              placeholder="Pick services"
-              searchPlaceholder="Search services..."
+              placeholder="选择服务"
+              searchPlaceholder="搜索服务..."
               searchAriaLabel="Search services"
-              emptyMessage={search ? "No services match your search" : "No services to add"}
+              emptyMessage={search ? "没有与您的搜索匹配的服务" : "没有可添加的服务"}
               modal
               isError={isOverLimit}
               onValueChange={setServices}
@@ -161,13 +160,13 @@ export const AddBundleServiceDialog = ({
             />
             {isOverLimit ? (
               <FieldError>
-                You can add up to {MAX_SERVICES_PER_ADD} services at a time. Remove{" "}
-                {services.length - MAX_SERVICES_PER_ADD} to continue.
+                您最多可添加 {MAX_SERVICES_PER_ADD} 个服务。请移除{" "}
+                {services.length - MAX_SERVICES_PER_ADD} 以继续。
               </FieldError>
             ) : (
               isListTruncated && (
                 <FieldDescription>
-                  Search by name to find services that are not listed.
+                  按名称搜索未列出的服务。
                 </FieldDescription>
               )
             )}
@@ -176,7 +175,7 @@ export const AddBundleServiceDialog = ({
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose} isDisabled={addService.isPending}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="av"
@@ -184,7 +183,7 @@ export const AddBundleServiceDialog = ({
             isDisabled={services.length === 0 || isOverLimit}
             onClick={handleAdd}
           >
-            {services.length > 1 ? `Add ${services.length} Services` : "Add Service"}
+            {services.length > 1 ? `添加 ${services.length} 服务` : "添加服务"}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -276,7 +276,7 @@ export const autoSelectOrganization = async ({
       await context.queryClient.refetchQueries({ queryKey: authKeys.getAuthToken });
       await context.queryClient.refetchQueries({ queryKey: adminQueryKeys.serverConfig() });
 
-      createNotification({ text: "Successfully logged in", type: "success" });
+      createNotification({ text: "登录成功", type: "success" });
 
       if (search.redirect_to?.startsWith(`/organizations/${targetOrgId}/`)) {
         throw redirect({ href: search.redirect_to });
@@ -360,7 +360,7 @@ export const acceptSignupInvite = async ({
 
     if (!result.token) {
       createNotification({
-        text: "Invitation accepted. Please login into your account",
+        text: "已接受邀请。请登录您的账户",
         type: "success"
       });
     }

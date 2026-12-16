@@ -14,8 +14,8 @@ type Props = {
 const cards = [
   {
     key: "total" as const,
-    label: "Total Certificates",
-    subtitle: "All certificates",
+    label: "证书总数",
+    subtitle: "所有证书",
     icon: FileKey,
     iconClass: "text-org",
     iconBg: "bg-org/10 border-org/20",
@@ -23,8 +23,8 @@ const cards = [
   },
   {
     key: "active" as const,
-    label: "Active",
-    subtitle: "Currently valid",
+    label: "启用",
+    subtitle: "当前有效",
     icon: FileCheck,
     iconClass: "text-success",
     iconBg: "bg-success/10 border-success/20",
@@ -32,8 +32,8 @@ const cards = [
   },
   {
     key: "expiringSoon" as const,
-    label: "Expiring Soon",
-    subtitle: "In the next 30 days",
+    label: "即将过期",
+    subtitle: "未来 30 天内",
     icon: FileClock,
     iconClass: "text-warning",
     iconBg: "bg-warning/10 border-warning/20",
@@ -41,8 +41,8 @@ const cards = [
   },
   {
     key: "expired" as const,
-    label: "Expired",
-    subtitle: "Past validity",
+    label: "已过期",
+    subtitle: "已过有效期",
     icon: FileX,
     iconClass: "text-danger",
     iconBg: "bg-danger/10 border-danger/20",
@@ -50,8 +50,8 @@ const cards = [
   },
   {
     key: "revoked" as const,
-    label: "Revoked",
-    subtitle: "Manually revoked",
+    label: "已撤销",
+    subtitle: "已手动吊销",
     icon: AlertTriangle,
     iconClass: "text-neutral",
     iconBg: "bg-neutral/10 border-neutral/20",
@@ -65,31 +65,31 @@ const getBadge = (key: string, stats: TDashboardStats) => {
   if (key === "total" && total > 0) {
     return {
       variant: "org" as const,
-      label: `${formatShare(active, total)} active`
+      label: `${formatShare(active, total)} 活跃`
     };
   }
   if (key === "active" && total > 0) {
     return {
       variant: "success" as const,
-      label: "valid & trusted"
+      label: "有效且受信任"
     };
   }
   if (key === "expiringSoon" && stats.expiringSoonNoAutoRenewal > 0) {
     return {
       variant: "warning" as const,
-      label: `${stats.expiringSoonNoAutoRenewal} without auto-renewal`
+      label: `${stats.expiringSoonNoAutoRenewal}（未开启自动续订）`
     };
   }
   if (key === "expired" && stats.expiredNotRenewed > 0) {
     return {
       variant: "danger" as const,
-      label: `${stats.expiredNotRenewed} not renewed`
+      label: `${stats.expiredNotRenewed} 未续期`
     };
   }
   if (key === "revoked" && stats.totals.revoked > 0) {
     return {
       variant: "neutral" as const,
-      label: "action required"
+      label: "需要操作"
     };
   }
   return null;

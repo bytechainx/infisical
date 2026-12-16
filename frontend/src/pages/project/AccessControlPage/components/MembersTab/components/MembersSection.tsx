@@ -60,7 +60,7 @@ export const MembersSection = () => {
       orgId: currentOrg.id
     });
     createNotification({
-      text: `Successfully removed user from ${projectsHidden ? productLabel : "project"}`,
+      text: `已成功从 ${projectsHidden ? productLabel : "project"} 移除用户`,
       type: "success"
     });
     handlePopUpClose("removeMember");
@@ -73,11 +73,11 @@ export const MembersSection = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            {projectsHidden ? "Users" : `${productLabel} Users`}
+            {projectsHidden ? "用户" : `${productLabel} 用户`}
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/identities/user-identities" />
           </CardTitle>
           <CardDescription>
-            {`Invite and manage ${productLabel.toLowerCase()} users`}
+            {`邀请并管理 ${productLabel.toLowerCase()} 用户`}
           </CardDescription>
           <CardAction>
             <ProjectPermissionCan
@@ -92,7 +92,7 @@ export const MembersSection = () => {
                     isDisabled={!isAllowed}
                   >
                     <UserPlusIcon />
-                    {projectsHidden ? "Add Users" : `Add Users to ${productLabel}`}
+                    {projectsHidden ? "添加用户" : `向 ${productLabel} 添加用户`}
                   </Button>
                 );
 
@@ -105,7 +105,7 @@ export const MembersSection = () => {
                       <span tabIndex={0}>{button}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      You don&apos;t have permission to add users to this{" "}
+                      您没有权限将用户添加到此{" "}
                       {productLabel.toLowerCase()}
                     </TooltipContent>
                   </Tooltip>
@@ -124,11 +124,11 @@ export const MembersSection = () => {
         onOpenChange={(isOpen) => {
           handlePopUpToggle("removeMember", isOpen);
         }}
-        title={`Remove ${removeMemberUsername || "this user"} from the ${productLabel.toLowerCase()}?`}
+        title={`确定要从 ${productLabel.toLowerCase()} 移除 ${removeMemberUsername || "this user"} 吗？`}
         description={
           <Alert variant="danger" appearance="borderless">
             <AlertDescription>
-              This user will lose access granted by this membership. This cannot be undone.
+              此用户将失去该成员身份所授予的访问权限。此操作无法撤销。
             </AlertDescription>
           </Alert>
         }

@@ -61,15 +61,15 @@ export const DigitalOceanAppPlatformAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize DigitalOcean App Platform Integration" />
+      <PageTitle title="授权 DigitalOcean App Platform 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Digital Ocean App Platform Integration</CardTitle>
+          <CardTitle>Digital Ocean App Platform 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={apiKeyErrorText !== ""}>
             <FieldLabel htmlFor="digitaloceanappplatform-digital-ocean-api-key">
-              Digital Ocean API Key
+              Digital Ocean API 密钥
             </FieldLabel>
             <Input
               placeholder=""
@@ -92,7 +92,7 @@ export const DigitalOceanAppPlatformAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="outline">
-            Connect to Digital Ocean App Platform
+            连接到 Digital Ocean App Platform
           </Button>
         </CardFooter>
       </Card>

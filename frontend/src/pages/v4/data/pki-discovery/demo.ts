@@ -112,7 +112,7 @@ const discoveries = createFixtureStore<TPkiDiscovery[]>([
       ports: "443,8443"
     },
     {
-      description: "Public endpoints and the production load balancers",
+      description: "公共端点与生产负载均衡器",
       gatewayPoolId: US_POOL,
       gatewayPoolName: "us-primary",
       certificatesFound: 6,
@@ -161,7 +161,7 @@ const discoveries = createFixtureStore<TPkiDiscovery[]>([
     PkiDiscoveryType.Kubernetes,
     { connectionIds: [hostConnections[3].id], namespaces: ["ingress-nginx", "payments"] },
     {
-      description: "TLS secrets in the production cluster",
+      description: "生产集群中的 TLS 密钥",
       certificatesFound: 1,
       installationsFound: 1,
       lastScannedAt: hoursAgo(3)

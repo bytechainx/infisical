@@ -122,7 +122,7 @@ export const CertificateSections = ({
   return (
     <>
       <Grid min="card" gap={24} style={{ alignItems: "start" }}>
-        <Card variant="framed" title="Certificate">
+        <Card variant="framed" title="证书">
           <DataList
             variant="props"
             density="compact"
@@ -153,7 +153,7 @@ export const CertificateSections = ({
             ])}
           />
         </Card>
-        <Card variant="framed" title="Subject">
+        <Card variant="framed" title="主题">
           {subject.length ? (
             <DataList variant="props" density="compact" items={subject} />
           ) : (
@@ -161,13 +161,13 @@ export const CertificateSections = ({
               size="sm"
               media="bare"
               icon="user"
-              title="No subject information specified"
+              title="未指定主题信息"
             />
           )}
         </Card>
       </Grid>
       {altNames.length > 0 && (
-        <List label="Subject alternative names" title="Subject alternative names" size="sm">
+        <List label="使用者备用名称" title="使用者备用名称" size="sm">
           {altNames.map((san) => (
             <ListRow
               key={`${san.type}-${san.value}`}
@@ -179,7 +179,7 @@ export const CertificateSections = ({
         </List>
       )}
       {(keyUsages.length > 0 || extendedKeyUsages.length > 0) && (
-        <Card variant="framed" title="Key usage">
+        <Card variant="framed" title="密钥用途">
           <DataList
             variant="props"
             density="compact"
@@ -199,7 +199,7 @@ export const CertificateSections = ({
         </Card>
       )}
       {extensions.length > 0 && (
-        <List label="Custom extensions" title="Custom extensions">
+        <List label="自定义扩展" title="自定义扩展">
           {extensions.map((extension) => (
             <ListRow
               key={extension.oid}
@@ -207,21 +207,21 @@ export const CertificateSections = ({
               label={extension.oid}
               title={<code>{extension.oid}</code>}
               description={extension.displayValue ?? extension.value}
-              badge={extension.critical ? <Badge tone="warn">Critical</Badge> : undefined}
+              badge={extension.critical ? <Badge tone="warn">严重</Badge> : undefined}
             />
           ))}
         </List>
       )}
       <List
-        label="Metadata"
-        title="Metadata"
+        label="元数据"
+        title="元数据"
         size="sm"
         empty={
           <EmptyState
             size="sm"
             media="bare"
             icon="file"
-            title="No metadata attached to this request"
+            title="此请求未附加任何元数据"
           />
         }
       >
@@ -246,7 +246,7 @@ export const SigningScopeCard = ({ request }: { request: TApprovalRequest }) => 
   return (
     <Card
       variant="framed"
-      title="Request scope"
+      title="请求范围"
       hint="Signing is only allowed when every parameter below matches exactly."
     >
       <DataList

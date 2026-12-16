@@ -17,13 +17,13 @@ export const AgentVaultSkillsPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Skills" />
+      <PageTitle title="技能" />
 
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={BookOpenTextIcon}
-        title="Skills"
-        description="Keep the instructions agents follow and deliver them through access bundles."
+        title="技能"
+        description="保存代理遵循的指令，并通过访问包进行分发。"
       />
       {canManageAgentVaultSkills(permission) ? (
         <SkillsCard />

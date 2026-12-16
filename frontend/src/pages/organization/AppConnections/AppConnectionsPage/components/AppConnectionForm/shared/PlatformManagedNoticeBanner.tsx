@@ -2,9 +2,9 @@ import { Alert, AlertDescription, AlertTitle } from "@app/components/v3";
 
 export const PlatformManagedNoticeBanner = () => (
   <Alert variant="warning" className="mb-4">
-    <AlertTitle>Platform Managed Credentials</AlertTitle>
+    <AlertTitle>平台托管凭据</AlertTitle>
     <AlertDescription>
-      This App Connection&#39;s credentials are managed by Infisical and cannot be updated.
+      此应用连接的凭据由 Infisical 托管，无法更新。
     </AlertDescription>
   </Alert>
 );

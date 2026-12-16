@@ -231,16 +231,16 @@ export const nativeSessionLogSections = (
 ): TNativeSessionLogSection[] =>
   (
     [
-      { label: "Statement", value: native.statement },
-      { label: "Command", value: native.command },
-      { label: "File", value: native.file },
-      { label: "Input", value: native.stdin },
+      { label: "语句", value: native.statement },
+      { label: "命令", value: native.command },
+      { label: "文件", value: native.file },
+      { label: "输入", value: native.stdin },
       {
-        label: "Result",
+        label: "结果",
         value: native.result,
         isError: native.result ? isFailedResult(native.result) : false
       },
-      { label: "Output", value: native.output }
+      { label: "输出", value: native.output }
     ] as { label: string; value?: string; isError?: boolean }[]
   ).filter((section): section is TNativeSessionLogSection => Boolean(section.value));
 

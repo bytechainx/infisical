@@ -10,8 +10,8 @@ const AwsParameterStoreSyncBaseSchema = BaseSecretSyncSchema(
   z.object({
     keyId: z
       .string()
-      .max(256, "KMS key must be 256 characters or fewer")
-      .regex(/^[a-zA-Z0-9:/_-]+$/, "KMS key can only contain letters, numbers, and : / _ -")
+      .max(256, "KMS 密钥不能超过 256 个字符")
+      .regex(/^[a-zA-Z0-9:/_-]+$/, "KMS 密钥只能包含字母、数字以及 : / _ -")
       .optional(),
     tags: z
       .object({
@@ -19,17 +19,17 @@ const AwsParameterStoreSyncBaseSchema = BaseSecretSyncSchema(
           .string()
           .regex(
             /^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$/u,
-            "Keys can only contain Unicode letters, digits, white space and any of the following: _.:/=+@-"
+            "键只能包含 Unicode 字母、数字、空格以及以下任意字符：_.:/=+@-"
           )
-          .min(1, "Key required")
-          .max(128, "Tag key cannot exceed 128 characters"),
+          .min(1, "密钥为必填项")
+          .max(128, "标签键不能超过 128 个字符"),
         value: z
           .string()
           .regex(
             /^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$/u,
-            "Values can only contain Unicode letters, digits, white space and any of the following: _.:/=+@-"
+            "值只能包含 Unicode 字母、数字、空格及以下任意字符：_.:/=+@-"
           )
-          .max(256, "Tag value cannot exceed 256 characters")
+          .max(256, "标签值不能超过 256 个字符")
       })
       .array()
       .max(50)
@@ -49,10 +49,10 @@ export const AwsParameterStoreSyncDestinationSchema = AwsParameterStoreSyncBaseS
       path: z
         .string()
         .trim()
-        .min(1, "Parameter Store Path required")
-        .max(2048, "Cannot exceed 2048 characters")
-        .regex(/^\/([/]|(([\w-]+\/)+))?$/, 'Invalid path - must follow "/example/path/" format'),
-      region: z.string().min(1, "Region required")
+        .min(1, "Parameter Store 路径为必填项")
+        .max(2048, "不能超过 2048 个字符")
+        .regex(/^\/([/]|(([\w-]+\/)+))?$/, "无效的路径 - 必须遵循 \"/example/path/\" 格式"),
+      region: z.string().min(1, "区域为必填项")
     })
   })
 );

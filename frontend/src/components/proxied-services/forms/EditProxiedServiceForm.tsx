@@ -80,7 +80,7 @@ export const EditProxiedServiceForm = ({
         isEnabled: form.isEnabled,
         credentials: toCredentials(form)
       });
-      createNotification({ text: "Successfully updated proxied service", type: "success" });
+      createNotification({ text: "成功更新代理服务", type: "success" });
       onComplete();
     } catch (err) {
       const raw = (err as AxiosError<{ message?: string | { message?: string }[] }>)?.response?.data
@@ -92,7 +92,7 @@ export const EditProxiedServiceForm = ({
             .join(", ")
         : raw;
       createNotification({
-        text: `Failed to update proxied service${detail ? `: ${detail}` : ""}`,
+        text: `更新代理服务失败${detail ? `: ${detail}` : ""}`,
         type: "error"
       });
     }
@@ -115,7 +115,7 @@ export const EditProxiedServiceForm = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Configuration
+              配置
             </p>
             <Stepper
               activeStep={stepIndex}
@@ -174,7 +174,7 @@ export const EditProxiedServiceForm = ({
               </p>
               <DocumentationLinkBadge href={PROXIED_SERVICE_QUICKSTART_URL} />
             </div>
-            <p className="text-sm font-semibold text-foreground">What this step does</p>
+            <p className="text-sm font-semibold text-foreground">此步骤的作用</p>
             <p className="text-sm leading-relaxed text-muted">{current.rightDescription}</p>
             {current.step === ProxiedServiceStep.Substitution && (
               <ProxiedServiceSubstitutionDiagram />
@@ -183,21 +183,21 @@ export const EditProxiedServiceForm = ({
         </div>
 
         <SheetFooter className="shrink-0 items-center justify-between border-t">
-          <span className="text-xs text-muted">{formState.isDirty ? "Unsaved changes" : ""}</span>
+          <span className="text-xs text-muted">{formState.isDirty ? "未保存的更改" : ""}</span>
           <div className="flex items-center gap-3">
             <Button
               variant="outline"
               isDisabled={stepIndex === 0}
               onClick={() => setStepIndex((s) => Math.max(0, s - 1))}
             >
-              Back
+              返回
             </Button>
             {stepIndex < REVIEW && (
               <Button
                 variant="outline"
                 onClick={() => setStepIndex((s) => Math.min(REVIEW, s + 1))}
               >
-                Next
+                下一步
               </Button>
             )}
             <Button
@@ -206,7 +206,7 @@ export const EditProxiedServiceForm = ({
               isPending={updateProxiedService.isPending}
               isDisabled={updateProxiedService.isPending}
             >
-              Update
+              更新
             </Button>
           </div>
         </SheetFooter>

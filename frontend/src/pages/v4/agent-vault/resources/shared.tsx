@@ -76,7 +76,7 @@ const iconOf = ({
     };
   }
   if (hostPattern) return iconFromHostPattern(hostPattern);
-  return { key: "service", label: "Service", icon: "server" };
+  return { key: "service", label: "服务", icon: "server" };
 };
 
 const Glyph = ({ icon }: { icon: TServiceIcon }) => (
@@ -296,7 +296,7 @@ export const NameList = ({
         <HoverCard openDelay={150} closeDelay={100}>
           <HoverCardTrigger asChild>
             <Button variant="link" underline="hover" data-row-interactive>
-              {`+${more.length} more`}
+              {`+${more.length} 更多`}
             </Button>
           </HoverCardTrigger>
           <HoverCardContent align="start">
@@ -324,7 +324,7 @@ export const NameList = ({
             <NameLine key={item.id} item={item} truncate={false} />
           ))}
           <Button variant="link" underline="hover" tabIndex={-1}>
-            {`+${items.length} more`}
+            {`+${items.length} 更多`}
           </Button>
         </div>
       )}

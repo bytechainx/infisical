@@ -77,7 +77,7 @@ export const KeySheet = ({
     const next = {
       name: parsedName.success ? undefined : parsedName.error.issues[0]?.message,
       description:
-        description.trim().length > 255 ? "Description must be at most 255 characters" : undefined
+        description.trim().length > 255 ? "描述最多包含 255 个字符" : undefined
     };
     setErrors(next);
     if (next.name || next.description) return;
@@ -123,13 +123,13 @@ export const KeySheet = ({
           }}
         >
           <SheetHeader>
-            <SheetTitle>{cmek ? `Edit ${cmek.name}` : "Create key"}</SheetTitle>
+            <SheetTitle>{cmek ? `编辑 ${cmek.name}` : "创建密钥"}</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <Stack gap={16}>
               <Field
-                label="Name"
-                description="Lowercase letters, numbers and hyphens."
+                label="名称"
+                description="小写字母、数字和连字符。"
                 error={errors.name}
                 wide
               >
@@ -143,9 +143,9 @@ export const KeySheet = ({
               </Field>
               {!cmek && (
                 <>
-                  <Field label="Key usage" description={kmsKeyUsageOptions[keyUsage].tooltip} wide>
+                  <Field label="密钥用途" description={kmsKeyUsageOptions[keyUsage].tooltip} wide>
                     <Select
-                      label="Key usage"
+                      label="密钥用途"
                       value={keyUsage}
                       options={usageOptions}
                       onChange={(value) => {
@@ -155,17 +155,17 @@ export const KeySheet = ({
                       }}
                     />
                   </Field>
-                  <Field label="Algorithm" wide>
+                  <Field label="算法" wide>
                     <Select
-                      label="Algorithm"
+                      label="算法"
                       value={algorithm}
                       onValueChange={(value) => setAlgorithm(value as Algorithm)}
                       options={algorithmsByUsage[keyUsage].map((value) => {
                         const locked = value.startsWith("ML_DSA") && !subscription?.kmsPqc;
                         let badge: ReactNode;
-                        if (locked) badge = <Badge tone="soft">Enterprise</Badge>;
+                        if (locked) badge = <Badge tone="soft">企业版</Badge>;
                         else if (legacyHmac.includes(value))
-                          badge = <Badge tone="warn">Legacy</Badge>;
+                          badge = <Badge tone="warn">旧版</Badge>;
                         return {
                           value,
                           label: algorithmLabel(value),
@@ -179,7 +179,7 @@ export const KeySheet = ({
                   </Field>
                 </>
               )}
-              <Field label="Description" optional error={errors.description} wide>
+              <Field label="描述" optional error={errors.description} wide>
                 <Textarea
                   value={description}
                   aria-invalid={Boolean(errors.description) || undefined}
@@ -190,16 +190,16 @@ export const KeySheet = ({
                 {!cmek && (
                   <Switch
                     layout="row"
-                    label="Allow export"
-                    description="People with the export permission can export this key's material. This can't be changed after the key is created."
+                    label="允许导出"
+                    description="拥有导出权限的用户可以导出此密钥的材料。密钥创建后无法更改此设置。"
                     checked={isExportable}
                     onChange={setIsExportable}
                   />
                 )}
                 <Switch
                   layout="row"
-                  label="Delete protection"
-                  description="Blocks deleting this key while it's on."
+                  label="删除保护"
+                  description="启用时阻止删除此密钥。"
                   checked={hasDeleteProtection}
                   onChange={setHasDeleteProtection}
                 />
@@ -216,10 +216,10 @@ export const KeySheet = ({
                 }
                 onClick={onClose}
               >
-                Cancel
+                取消
               </Button>
               <Button variant="accent" type="submit" loading={pending}>
-                {cmek ? "Save changes" : "Create key"}
+                {cmek ? "保存更改" : "创建密钥"}
               </Button>
             </Inline>
           </SheetFooter>

@@ -25,18 +25,18 @@ export const InfraSettingsPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Settings" />
+      <PageTitle title="设置" />
       <PageHeader
         scope={ProjectType.InfraManager}
         icon={SettingsIcon}
-        title="Settings"
-        description="How this project runs and where its configuration comes from."
+        title="设置"
+        description="此项目的运行方式及其配置来源。"
       />
       <Tabs defaultValue={selectedTab ?? (createdConnection ? "version-control" : "execution")}>
         <TabsList>
-          <TabsTrigger value="execution">Execution</TabsTrigger>
-          <TabsTrigger value="version-control">Version Control</TabsTrigger>
-          <TabsTrigger value="general">General</TabsTrigger>
+          <TabsTrigger value="execution">执行</TabsTrigger>
+          <TabsTrigger value="version-control">版本控制</TabsTrigger>
+          <TabsTrigger value="general">常规</TabsTrigger>
         </TabsList>
         {/* A form built from settings that failed to load would save defaults over the real ones. */}
         <TabsContent value="execution">

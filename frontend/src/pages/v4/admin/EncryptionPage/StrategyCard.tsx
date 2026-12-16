@@ -36,15 +36,15 @@ export const StrategyCard = () => {
 
   return (
     <SettingsCard
-      title="KMS encryption strategy"
-      description="How the KMS root key is protected. HSM is supported on Enterprise plans."
+      title="KMS 加密策略"
+      description="KMS 根密钥的保护方式。Enterprise 套餐支持 HSM。"
       action={
         config?.fipsEnabled && (
           <Badge
             reason="Cryptographic operations within the FIPS boundaries are validated as FIPS compliant."
             tone="info"
           >
-            FIPS mode enabled
+            已启用 FIPS 模式
           </Badge>
         )
       }
@@ -69,14 +69,14 @@ export const StrategyCard = () => {
       }
     >
       {error || !details ? (
-        <Alert tone="warn" title="Encryption strategies could not be loaded">
-          Reload the page to try again.
+        <Alert tone="warn" title="无法加载加密策略">
+          请重新加载页面并重试。
         </Alert>
       ) : (
-        <Field label="Encryption strategy">
+        <Field label="加密策略">
           {/* v4-check-ignore select-option-count -- the server lists one entry per RootKeyEncryptionStrategy, which has two */}
           <Select
-            label="Encryption strategy"
+            label="加密策略"
             value={value}
             options={details.strategies.map((entry) => ({
               value: entry.strategy,

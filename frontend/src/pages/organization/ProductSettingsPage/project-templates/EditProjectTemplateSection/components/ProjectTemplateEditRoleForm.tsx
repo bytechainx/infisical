@@ -98,7 +98,7 @@ export const ProjectTemplateEditRoleForm = ({
     });
     onGoBack();
     createNotification({
-      text: "Template roles successfully updated",
+      text: "模板角色已成功更新",
       type: "success"
     });
   };
@@ -121,7 +121,7 @@ export const ProjectTemplateEditRoleForm = ({
           <div className="flex items-center justify-between border-b border-border pb-2">
             <Button variant="ghost" disabled={isSubmitting} onClick={onGoBack}>
               <ChevronLeftIcon />
-              {isDisabled ? "Back" : "Cancel"}
+              {isDisabled ? "返回" : "取消"}
             </Button>
             {!isDisabled && (
               <div className="flex items-center gap-2">
@@ -139,12 +139,12 @@ export const ProjectTemplateEditRoleForm = ({
                       }
                     }}
                   >
-                    Discard
+                    放弃
                   </Button>
                 )}
                 <Button variant="project" type="submit" disabled={isSubmitting || !isDirty}>
                   <SaveIcon />
-                  Save
+                  保存
                 </Button>
                 <div className="ml-2 border-l border-border pl-4">
                   <AddPoliciesButton isDisabled={isDisabled} projectType={projectTemplate.type} />
@@ -165,7 +165,7 @@ export const ProjectTemplateEditRoleForm = ({
                   name="name"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-0 flex-1">
-                      <FieldLabel>Name</FieldLabel>
+                      <FieldLabel>名称</FieldLabel>
                       <Input
                         {...field}
                         onChange={(e) => {
@@ -177,7 +177,7 @@ export const ProjectTemplateEditRoleForm = ({
                           });
                         }}
                         autoFocus
-                        placeholder="Role name..."
+                        placeholder="角色名称..."
                         autoComplete="off"
                         name="project-template-role-name"
                       />
@@ -190,8 +190,8 @@ export const ProjectTemplateEditRoleForm = ({
                   name="slug"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-0 flex-1">
-                      <FieldLabel>Slug</FieldLabel>
-                      <Input {...field} placeholder="Role slug..." />
+                      <FieldLabel>标识</FieldLabel>
+                      <Input {...field} placeholder="角色 Slug..." />
                       {error?.message && <FieldError>{error.message}</FieldError>}
                     </Field>
                   )}
@@ -200,7 +200,7 @@ export const ProjectTemplateEditRoleForm = ({
             )}
           </div>
           <div className="p-4">
-            <div className="mb-2 text-lg">Policies</div>
+            <div className="mb-2 text-lg">策略</div>
             <PermissionEmptyState />
             {hasPermissions && (
               <Accordion

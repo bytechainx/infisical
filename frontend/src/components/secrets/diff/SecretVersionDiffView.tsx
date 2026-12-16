@@ -76,7 +76,7 @@ export const SecretVersionDiffView = ({
   );
 
   if (!item.versions || item.versions.length === 0) {
-    return <div className="px-6 py-3 text-accent">No details available</div>;
+    return <div className="px-6 py-3 text-accent">暂无可用详情</div>;
   }
 
   const sortedVersions = [...item.versions].sort((a, b) => b.version - a.version);
@@ -251,7 +251,7 @@ export const SecretVersionDiffView = ({
                     }}
                   >
                     <Checkbox isChecked={viewed} onCheckedChange={handleViewedToggle} />
-                    Viewed
+                    已查看
                   </Label>
                 )}
                 {onDiscard && (
@@ -269,7 +269,7 @@ export const SecretVersionDiffView = ({
                         <TrashIcon />
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent side="left">Discard change</TooltipContent>
+                    <TooltipContent side="left">放弃更改</TooltipContent>
                   </Tooltip>
                 )}
               </>

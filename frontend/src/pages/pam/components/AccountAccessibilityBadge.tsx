@@ -29,15 +29,15 @@ export const AccountAccessibilityBadge = ({ issues }: Props) => {
       <TooltipTrigger asChild>
         <Badge variant="warning">
           <AlertTriangle className="size-3" />
-          Unavailable
+          不可用
         </Badge>
       </TooltipTrigger>
       <TooltipContent className="max-w-xs">
         {issues.length === 1 ? (
-          <p>This account can&apos;t be used yet: {formatSingleIssue(ISSUE_LABELS[issues[0]])}</p>
+          <p>此账户暂不可用： {formatSingleIssue(ISSUE_LABELS[issues[0]])}</p>
         ) : (
           <>
-            <p className="mb-1 font-medium">This account can&apos;t be used yet</p>
+            <p className="mb-1 font-medium">此账户暂不可用</p>
             <ul className="list-inside list-disc">
               {issues.map((issue) => (
                 <li key={issue}>{ISSUE_LABELS[issue]}</li>

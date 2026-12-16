@@ -32,12 +32,12 @@ export const useDisableMfa = () => {
             queryClient.invalidateQueries({ queryKey: userKeys.getUser });
             queryClient.invalidateQueries({ queryKey: userKeys.mfaRecoveryCodes });
             createNotification({
-              text: "Two-factor authentication disabled",
+              text: "双因素认证已禁用",
               type: "success"
             });
             onDisabled?.();
           },
-          errorText: "Failed to disable two-factor authentication"
+          errorText: "禁用双因素认证失败"
         }
       ),
     [runWithMfa, queryClient]

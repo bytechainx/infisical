@@ -17,11 +17,11 @@ export const FireworksApiKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Service Account">{parameters.serviceAccountUserId}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="服务账户">{parameters.serviceAccountUserId}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="API Key">{apiKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="API 密钥">{apiKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

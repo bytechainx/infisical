@@ -81,7 +81,7 @@ const SecretSyncDestinationSourceCell = ({
           <p className="text-xs leading-3 text-accent">{environmentName}</p>
           {includeAllSubFolders && (
             <p className="mt-1 max-w-xs text-xs">
-              Secrets from every folder beneath this path are synced as well.
+              此路径下每个文件夹中的密钥也会一并同步。
             </p>
           )}
         </TooltipContent>
@@ -124,7 +124,7 @@ export const SecretSyncRow = ({
     if (!(await copyToClipboardOrNotify(id))) return;
     setIsIdCopied.on();
     createNotification({
-      text: "Secret Sync ID copied to clipboard",
+      text: "密钥同步 ID 已复制到剪贴板",
       type: "info"
     });
 
@@ -145,7 +145,7 @@ export const SecretSyncRow = ({
     >
       <TableCell>
         <ProviderIcon
-          alt={`${destinationDetails.name} sync`}
+          alt={`${destinationDetails.name} 同步`}
           icon={destinationDetails.image}
           className="min-w-[26px] object-contain"
         />
@@ -188,12 +188,11 @@ export const SecretSyncRow = ({
             <TooltipTrigger asChild>
               <Badge variant="danger">
                 <AlertTriangleIcon />
-                <span>Source Folder Deleted</span>
+                <span>源文件夹已删除</span>
               </Badge>
             </TooltipTrigger>
             <TooltipContent>
-              The source location for this sync has been deleted. Configure a new source or remove
-              this sync.
+              此同步的源位置已被删除。请配置新的源或移除此同步。
             </TooltipContent>
           </Tooltip>
         </TableCell>
@@ -215,12 +214,11 @@ export const SecretSyncRow = ({
               <TooltipTrigger asChild>
                 <Badge variant="neutral">
                   <BanIcon />
-                  {!syncStatus && "Auto-Sync Disabled"}
+                  {!syncStatus && "自动同步已禁用"}
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="text-xs">
-                Auto-Sync is disabled. Changes to the source location will not be automatically
-                synced to the destination.
+                自动同步已禁用。源位置的变更将不会自动同步至目标位置。
               </TooltipContent>
             </Tooltip>
           )}
@@ -236,14 +234,14 @@ export const SecretSyncRow = ({
                 <IconButton
                   variant="ghost"
                   size="xs"
-                  aria-label="Options"
+                  aria-label="选项"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <MoreHorizontalIcon />
                 </IconButton>
               </DropdownMenuTrigger>
             </TooltipTrigger>
-            <TooltipContent>Options</TooltipContent>
+            <TooltipContent>选项</TooltipContent>
           </Tooltip>
           <DropdownMenuContent sideOffset={2} align="end">
             <DropdownMenuItem
@@ -254,7 +252,7 @@ export const SecretSyncRow = ({
               }}
             >
               {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-              Copy Sync ID
+              复制同步 ID
             </DropdownMenuItem>
             <ProjectPermissionCan
               I={ProjectPermissionSecretSyncActions.SyncSecrets}
@@ -274,13 +272,13 @@ export const SecretSyncRow = ({
                       <div className="flex w-full items-center justify-between gap-2">
                         <span className="flex items-center gap-2">
                           <RefreshCwIcon />
-                          Trigger Sync
+                          触发同步
                         </span>
                         <InfoIcon className="size-3.5 text-label-secondary" />
                       </div>
                     </TooltipTrigger>
                     <TooltipContent side="left" sideOffset={20}>
-                      Manually trigger a sync for this {destinationName} destination.
+                      手动触发此 {destinationName} 目标位置。
                     </TooltipContent>
                   </Tooltip>
                 </DropdownMenuItem>
@@ -305,13 +303,13 @@ export const SecretSyncRow = ({
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="flex items-center gap-2">
                             <DownloadIcon />
-                            Import Secrets
+                            导入密钥
                           </span>
                           <InfoIcon className="size-3.5 text-label-secondary" />
                         </div>
                       </TooltipTrigger>
                       <TooltipContent side="left" sideOffset={20}>
-                        Import secrets from this {destinationName} destination into Infisical.
+                        从此来源导入密钥 {destinationName} 目标位置导入 Infisical。
                       </TooltipContent>
                     </Tooltip>
                   </DropdownMenuItem>
@@ -337,13 +335,13 @@ export const SecretSyncRow = ({
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="flex items-center gap-2">
                             <EraserIcon />
-                            Remove Secrets
+                            移除密钥
                           </span>
                           <InfoIcon className="size-3.5 text-label-secondary" />
                         </div>
                       </TooltipTrigger>
                       <TooltipContent side="left" sideOffset={20}>
-                        Remove secrets synced by Infisical from this {destinationName} destination.
+                        移除由 Infisical 同步的密钥，目标为 {destinationName} 目标位置。
                       </TooltipContent>
                     </Tooltip>
                   </DropdownMenuItem>
@@ -361,7 +359,7 @@ export const SecretSyncRow = ({
                   }}
                 >
                   {isAutoSyncEnabled ? <ToggleLeftIcon /> : <ToggleRightIcon />}
-                  {isAutoSyncEnabled ? "Disable" : "Enable"} Auto-Sync
+                  {isAutoSyncEnabled ? "禁用" : "启用"} 自动同步
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>
@@ -380,7 +378,7 @@ export const SecretSyncRow = ({
                   }}
                 >
                   <Trash2Icon />
-                  Delete Sync
+                  删除同步
                 </DropdownMenuItem>
               )}
             </ProjectPermissionCan>

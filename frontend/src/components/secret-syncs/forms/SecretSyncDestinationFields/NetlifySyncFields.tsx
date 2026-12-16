@@ -66,7 +66,7 @@ export const NetlifySyncFields = () => {
               id="secret-sync-netlify-account-id-label"
               htmlFor="secret-sync-netlify-account-id"
             >
-              Account
+              账户
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -85,7 +85,7 @@ export const NetlifySyncFields = () => {
                   setValue("destinationConfig.siteName", undefined);
                 }}
                 options={accounts}
-                placeholder="Select an account..."
+                placeholder="选择账户..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -105,7 +105,7 @@ export const NetlifySyncFields = () => {
               id="secret-sync-netlify-site-id-label"
               htmlFor="secret-sync-netlify-site-id"
             >
-              Site (Optional)
+              站点（可选）
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -129,14 +129,14 @@ export const NetlifySyncFields = () => {
                   setValue("destinationConfig.siteName", undefined);
                 }}
                 options={sites}
-                placeholder="Select a site..."
+                placeholder="选择站点..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
                 modal
               />
               <FieldDescription id="secret-sync-netlify-site-id-description">
-                If you do not select a site, the secrets will be synced to all sites in the account.
+                如果您未选择站点，密钥将同步到该账户中的所有站点。
               </FieldDescription>
               <FieldError id="secret-sync-netlify-site-id-error" errors={[error]} />
             </FieldContent>
@@ -152,7 +152,7 @@ export const NetlifySyncFields = () => {
               id="secret-sync-netlify-context-label"
               htmlFor="secret-sync-netlify-context"
             >
-              Context (Optional)
+              上下文（可选）
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -169,16 +169,14 @@ export const NetlifySyncFields = () => {
                 onValueChange={(option) => onChange(option.value)}
                 onClear={() => onChange(null)}
                 options={contexts}
-                placeholder="Select a context..."
+                placeholder="选择上下文..."
                 getOptionLabel={(option) => option.label}
                 getOptionValue={(option) => option.value}
                 getOptionKeywords={(option) => [option.value]}
                 modal
               />
               <FieldDescription id="secret-sync-netlify-context-description">
-                Avoid configuring multiple syncs with overlapping contexts for the same site.
-                &quot;All Contexts&quot; overlaps with every context. Overlapping syncs may delete
-                each other&apos;s secrets.
+                请避免为同一站点配置多个上下文重叠的密钥同步。“All Contexts”会与所有上下文重叠。重叠的同步可能会互相删除对方的密钥。
               </FieldDescription>
               <FieldError id="secret-sync-netlify-context-error" errors={[error]} />
             </FieldContent>

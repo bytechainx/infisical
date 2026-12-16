@@ -11,12 +11,12 @@ export const TravisCISyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Repository</DetailLabel>
+        <DetailLabel>仓库</DetailLabel>
         <DetailValue>{destinationConfig.repositorySlug}</DetailValue>
       </Detail>
       {destinationConfig.branch && (
         <Detail>
-          <DetailLabel>Branch</DetailLabel>
+          <DetailLabel>分支</DetailLabel>
           <DetailValue>{destinationConfig.branch}</DetailValue>
         </Detail>
       )}

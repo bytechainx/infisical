@@ -13,8 +13,8 @@ export const AppConnectionsPage = () => {
   const search = useSearch({ from: route });
   return (
     <>
-      <PageTitle title="App connections" />
-      <Loader size="page" label="Opening integrations" />
+      <PageTitle title="应用连接" />
+      <Loader size="page" label="正在打开集成" />
       <Navigate
         to={v4Path("/organizations/$orgId/integrations")}
         params={{ orgId }}

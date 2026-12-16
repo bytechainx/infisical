@@ -152,14 +152,14 @@ function EditProxiedServiceSheet({
           </SheetHeader>
           <SheetBody className={flowStyles.wizardBody}>
             <div className={flowStyles.wizardGrid}>
-              <nav className={flowStyles.rail} aria-label="Configuration">
-                <p className={flowStyles.eyebrow}>Configuration</p>
+              <nav className={flowStyles.rail} aria-label="配置">
+                <p className={flowStyles.eyebrow}>配置</p>
                 <Steps
                   steps={PROXIED_SERVICE_STEPS.map((entry) => ({ title: entry.name }))}
                   current={stepIndex}
                   orientation="vertical"
                   onStepClick={setStepIndex}
-                  label="Configuration"
+                  label="配置"
                 />
               </nav>
               <div className={flowStyles.wizardMain}>
@@ -210,7 +210,7 @@ function EditProxiedServiceSheet({
                 <div className={flowStyles.asideHead}>
                   <span className={flowStyles.eyebrow}>{current.name}</span>
                 </div>
-                <p className={flowStyles.label}>What this step does</p>
+                <p className={flowStyles.label}>此步骤的作用</p>
                 <SmallText muted>{current.rightDescription}</SmallText>
                 {current.step === ProxiedServiceStep.Substitution && (
                   <SubstitutionDiagram form={form} />
@@ -220,7 +220,7 @@ function EditProxiedServiceSheet({
           </SheetBody>
           <SheetFooter>
             <Inline justify="between">
-              <SmallText muted>{dirty ? "Unsaved changes" : ""}</SmallText>
+              <SmallText muted>{dirty ? "未保存的更改" : ""}</SmallText>
               <Inline gap={12}>
                 <Button
                   type="button"
@@ -228,7 +228,7 @@ function EditProxiedServiceSheet({
                   disabledReason={stepIndex === 0 ? "Already on the first step" : undefined}
                   onClick={() => setStepIndex(Math.max(0, stepIndex - 1))}
                 >
-                  Back
+                  返回
                 </Button>
                 {stepIndex < REVIEW && (
                   <Button
@@ -236,11 +236,11 @@ function EditProxiedServiceSheet({
                     variant="outline"
                     onClick={() => setStepIndex(Math.min(REVIEW, stepIndex + 1))}
                   >
-                    Next
+                    下一步
                   </Button>
                 )}
                 <Button type="button" disabledReason={block} onClick={update}>
-                  Update
+                  更新
                 </Button>
               </Inline>
             </Inline>
@@ -281,18 +281,18 @@ function DeleteProxiedServiceDialog({
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" className={styles.wideDialog} confirmText="delete">
+      <AlertDialogContent tone="danger" className={styles.wideDialog} confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Are you sure you want to delete ${service.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要删除 ${service.name} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            The agent proxy stops brokering credentials for this service. This cannot be undone.
+            Agent 代理将停止为此服务中转凭据。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Gate reason={block}>
             <AlertDialogAction variant="destructive" disabled={Boolean(block)} onClick={onDelete}>
-              Delete
+              删除
             </AlertDialogAction>
           </Gate>
         </AlertDialogFooter>
@@ -346,7 +346,7 @@ export function ProxiedServiceActions({
         )}
         onDelete={() => {
           onApply((current) => current.filter((resource) => resource.id !== service.id), {
-            title: `Successfully deleted proxied service "${service.name}"`
+            title: `已成功删除代理服务“${service.name}”`
           });
           onClose();
         }}
@@ -395,7 +395,7 @@ export function ProxiedServiceActions({
               version: 1
             }
           ],
-          { title: "Successfully created secret" }
+          { title: "成功创建密钥" }
         )
       }
       onSave={(form) => {
@@ -414,7 +414,7 @@ export function ProxiedServiceActions({
                 : resource
             ),
           {
-            title: "Successfully updated proxied service"
+            title: "成功更新代理服务"
           }
         );
         onClose();

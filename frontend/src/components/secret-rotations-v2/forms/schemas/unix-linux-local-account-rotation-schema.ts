@@ -9,14 +9,14 @@ export const UnixLinuxLocalAccountRotationSchema = z
   .object({
     type: z.literal(SecretRotation.UnixLinuxLocalAccount),
     parameters: z.object({
-      username: z.string().trim().min(1, "Username required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
       passwordRequirements: PasswordRequirementsSchema.optional(),
       rotationMethod: z.nativeEnum(UnixLinuxLocalAccountRotationMethod).optional(),
       useSudo: z.boolean().default(false).optional()
     }),
     secretsMapping: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     }),
     temporaryParameters: z
       .object({

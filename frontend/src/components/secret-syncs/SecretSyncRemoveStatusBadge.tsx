@@ -65,7 +65,7 @@ export const SecretSyncRemoveStatusBadge = ({ secretSync, mini }: Props) => {
               <div className="mb-2 flex self-start text-danger">
                 <XIcon className="mr-1.5 ml-1 size-4" />
                 <div className="text-xs">
-                  {mini ? "Failed to Remove Secrets" : "Failure Reason"}
+                  {mini ? "移除密钥失败" : "失败原因"}
                 </div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs">{failureMessage}</div>

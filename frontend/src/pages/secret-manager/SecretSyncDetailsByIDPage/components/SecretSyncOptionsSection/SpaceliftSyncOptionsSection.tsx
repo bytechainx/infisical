@@ -12,10 +12,10 @@ export const SpaceliftSyncOptionsSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Mark as Secret</DetailLabel>
+      <DetailLabel>标记为密钥</DetailLabel>
       <DetailValue>
         <Badge variant={writeOnly ? "success" : "neutral"}>
-          {writeOnly ? "Enabled" : "Disabled"}
+          {writeOnly ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>

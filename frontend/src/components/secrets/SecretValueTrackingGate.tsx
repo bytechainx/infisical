@@ -78,10 +78,10 @@ export const SecretValueTrackingPrompt = ({
       <div className="flex h-[200px] flex-col items-center justify-center gap-3">
         <AlertTriangleIcon className="size-6 text-danger" />
         <p className="text-sm text-danger">
-          Could not enable {featureName}: {status.message ?? "Unknown error"}
+          无法启用 {featureName}: {status.message ?? "未知错误"}
         </p>
         <Button variant="outline" onClick={enable}>
-          Retry
+          重试
         </Button>
       </div>
     );
@@ -93,11 +93,11 @@ export const SecretValueTrackingPrompt = ({
         <Loader2Icon className="size-6 animate-spin text-org" />
         <p className="text-sm text-foreground">
           {status?.projectsTotal
-            ? `Enabling ${featureName}: ${status.projectsDone} of ${status.projectsTotal} projects ready`
-            : `Enabling ${featureName}`}
+            ? `正在启用 ${featureName}：已完成 ${status.projectsDone}/${status.projectsTotal} 个项目`
+            : `正在启用 ${featureName}`}
         </p>
         <p className="max-w-md text-sm text-muted">
-          You can leave this page. This finishes in the background.
+          您可以离开此页面。该操作将在后台完成。
         </p>
       </div>
     );
@@ -108,12 +108,12 @@ export const SecretValueTrackingPrompt = ({
       <EmptyHeader>
         <EmptyTitle>
           {featureName.charAt(0).toUpperCase()}
-          {featureName.slice(1)} is not enabled
+          {featureName.slice(1)} 未启用
         </EmptyTitle>
         <EmptyDescription>{description}</EmptyDescription>
         <EmptyContent>
           <Button variant="org" size="xs" onClick={enable}>
-            Enable
+            启用
           </Button>
         </EmptyContent>
       </EmptyHeader>

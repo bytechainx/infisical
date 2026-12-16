@@ -179,7 +179,7 @@ export const IdentityAzureAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
 
@@ -199,8 +199,8 @@ export const IdentityAzureAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -210,7 +210,7 @@ export const IdentityAzureAuthForm = ({
               name="tenantId"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="tenantId">Tenant ID</FieldLabel>
+                  <FieldLabel htmlFor="tenantId">租户 ID</FieldLabel>
                   <Input
                     {...field}
                     id="tenantId"
@@ -227,7 +227,7 @@ export const IdentityAzureAuthForm = ({
               name="resource"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="resource">Resource / Audience</FieldLabel>
+                  <FieldLabel htmlFor="resource">资源 / 受众</FieldLabel>
                   <Input
                     {...field}
                     id="resource"
@@ -244,7 +244,7 @@ export const IdentityAzureAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="allowedServicePrincipalIds">
-                    Allowed Service Principal IDs (optional)
+                    允许的服务主体 ID（可选）
                   </FieldLabel>
                   <Input
                     {...field}
@@ -265,7 +265,7 @@ export const IdentityAzureAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

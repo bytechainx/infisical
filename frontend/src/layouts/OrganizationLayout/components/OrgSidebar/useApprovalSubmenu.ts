@@ -28,23 +28,23 @@ export const useApprovalSubmenu = (): {
 
   return {
     submenu: {
-      title: "Approvals",
+      title: "审批",
       pathSuffix: "approval",
       defaultTab: "approval-requests",
       items: [
         {
-          label: "Change Requests",
+          label: "变更请求",
           icon: FileKey,
           tab: "approval-requests",
           badgeCount: secretApprovalReqCount?.open || undefined
         },
         {
-          label: "Access Requests",
+          label: "访问请求",
           icon: DoorOpen,
           tab: "resource-requests",
           badgeCount: accessApprovalRequestCount?.pendingCount || undefined
         },
-        { label: "Policies", icon: Shield, tab: "policies" }
+        { label: "策略", icon: Shield, tab: "policies" }
       ]
     },
     pendingRequestsCount

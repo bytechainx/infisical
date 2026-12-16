@@ -72,7 +72,7 @@ const STORAGE_SWITCH_WARNING =
   "Recordings made before switching storage backends can't be viewed in Infisical, even if you copy them.";
 
 const configSchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
+  name: z.string().min(1, "名称为必填项").max(64),
   description: z.string().max(256).optional()
 });
 
@@ -92,7 +92,7 @@ const buildSettingsSchema = (maxPwLength: number) =>
       azureKeyPrefix: z.string().optional(),
       policies: z
         .record(z.unknown())
-        .refine((policies) => !hasPolicyNumberError(policies), "Use a whole number"),
+        .refine((policies) => !hasPolicyNumberError(policies), "请使用整数"),
       settings: z.object({
         sessionLogMaskingPatterns: z.string().optional(),
         sessionLogMaskingBuiltInDetection: z.boolean().optional(),
@@ -229,7 +229,7 @@ const ConfigurationTab = ({
         description: data.description || null
       },
       {
-        onSuccess: () => createNotification({ type: "success", text: "Template updated" })
+        onSuccess: () => createNotification({ type: "success", text: "模板已更新" })
       }
     );
   };
@@ -247,8 +247,8 @@ const ConfigurationTab = ({
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Configuration</CardTitle>
-          <CardDescription>Edit the template name and description.</CardDescription>
+          <CardTitle className="text-base">配置</CardTitle>
+          <CardDescription>编辑模板名称和描述。</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Controller
@@ -257,7 +257,7 @@ const ConfigurationTab = ({
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel>
-                  Name<span className="text-product-pam">*</span>
+                  名称<span className="text-product-pam">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Input
@@ -277,7 +277,7 @@ const ConfigurationTab = ({
             name="description"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Description</FieldLabel>
+                <FieldLabel>描述</FieldLabel>
                 <FieldContent>
                   <TextArea {...field} rows={3} isError={!!fieldState.error} />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -565,22 +565,22 @@ const SettingsTab = ({
               // Surface the specific validation issue rather than the opaque generic toast.
               createNotification({
                 type: "error",
-                text: responseData.message[0]?.message ?? "Failed to update template"
+                text: responseData.message[0]?.message ?? "更新模板失败"
               });
               return;
             }
             const msg = (error.response?.data as { message?: string })?.message;
             createNotification({
               type: "error",
-              text: typeof msg === "string" ? msg : "Failed to update template"
+              text: typeof msg === "string" ? msg : "更新模板失败"
             });
             return;
           }
-          createNotification({ type: "error", text: "Failed to update template" });
+          createNotification({ type: "error", text: "更新模板失败" });
         },
         // oxlint-disable-next-line react/no-unstable-nested-components -- a callback that builds a toast, not a component
         onSuccess: async (result) => {
-          createNotification({ type: "success", text: "Template updated" });
+          createNotification({ type: "success", text: "模板已更新" });
           const { corsProbeUrl } = result as { corsProbeUrl?: string | null };
           if (corsProbeUrl) {
             try {
@@ -588,9 +588,9 @@ const SettingsTab = ({
             } catch {
               createNotification(
                 {
-                  title: "Storage CORS not configured",
+                  title: "未配置存储 CORS",
                   type: "warning",
-                  text: "Session playback requires the bucket or storage account to allow GET requests from this origin.",
+                  text: "会话回放需要存储桶或存储账户允许来自此源的 GET 请求。",
                   callToAction: (
                     <a
                       href={PamDocsUrls.sessions.externalStorage}
@@ -598,7 +598,7 @@ const SettingsTab = ({
                       rel="noopener noreferrer"
                       className="text-xs underline"
                     >
-                      CORS setup docs
+                      CORS 配置文档
                     </a>
                   )
                 },
@@ -615,9 +615,9 @@ const SettingsTab = ({
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Policies</CardTitle>
+          <CardTitle className="text-base">策略</CardTitle>
           <CardDescription>
-            Policies available for {typeName} accounts using this template.
+            适用于以下对象的策略： {typeName} 个使用此模板的账户。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
@@ -648,30 +648,28 @@ const SettingsTab = ({
       {isRotatableTemplateType && (
         <Card>
           <CardHeader className="border-b">
-            <CardTitle className="text-base">Credential settings</CardTitle>
+            <CardTitle className="text-base">凭据设置</CardTitle>
             <CardDescription>
-              How credentials for accounts using this template are rotated, and the format of the
-              generated passwords.
+              使用此模板的账户凭据的轮换方式，以及生成密码的格式。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {/* Requirements are a policy independent of rotation: they apply to onboarded credentials and to the
                 passwords generated during rotation, so they show whether or not automatic rotation is on. */}
             <div>
-              <p className="text-sm font-medium text-foreground">Requirements</p>
+              <p className="text-sm font-medium text-foreground">要求</p>
               <p className="text-xs text-muted">
-                Every credential must meet these rules, both when an account is onboarded and when a
-                password is generated during rotation.
+                无论是账户纳管时还是轮换期间生成密码时，所有凭据都必须符合这些规则。
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {(
                 [
-                  { name: "settings.pwLength", label: "Min length" },
-                  { name: "settings.pwUppercase", label: "Min uppercase" },
-                  { name: "settings.pwLowercase", label: "Min lowercase" },
-                  { name: "settings.pwDigits", label: "Min numbers" },
-                  { name: "settings.pwSymbols", label: "Min symbols" }
+                  { name: "settings.pwLength", label: "最小长度" },
+                  { name: "settings.pwUppercase", label: "最少大写字母数" },
+                  { name: "settings.pwLowercase", label: "最少小写字母数" },
+                  { name: "settings.pwDigits", label: "最少数字数" },
+                  { name: "settings.pwSymbols", label: "最少符号数" }
                 ] as const
               ).map(({ name, label }) => (
                 <Controller
@@ -689,7 +687,7 @@ const SettingsTab = ({
                         onWheel={(e) => e.currentTarget.blur()}
                       />
                       {name === "settings.pwLength" && !fieldState.error && (
-                        <FieldDescription>1 to {maxPwLength} characters</FieldDescription>
+                        <FieldDescription>1 至 {maxPwLength} 个字符</FieldDescription>
                       )}
                       {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
                     </Field>
@@ -702,11 +700,10 @@ const SettingsTab = ({
               name="settings.pwAllowedSymbols"
               render={({ field }) => (
                 <Field>
-                  <FieldLabel>Allowed symbols</FieldLabel>
+                  <FieldLabel>允许的符号</FieldLabel>
                   <Input value={field.value ?? ""} onChange={field.onChange} placeholder="-_.~!*" />
                   <FieldDescription>
-                    Symbols a credential may use. Quotes, backticks, backslashes, semicolons, and
-                    question marks are not allowed.
+                    凭据中可使用的符号。不允许使用引号、反引号、反斜杠、分号和问号。
                   </FieldDescription>
                 </Field>
               )}
@@ -719,11 +716,10 @@ const SettingsTab = ({
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-medium text-foreground">
-                        Automatically rotate credentials
+                        自动轮换凭据
                       </p>
                       <p className="text-xs text-muted">
-                        Infisical rotates credentials on a fixed schedule. When off, credentials
-                        rotate only when triggered manually.
+                        Infisical 按固定计划轮换凭据。关闭时，仅在手动触发时轮换凭据。
                       </p>
                     </div>
                     <Toggle
@@ -741,17 +737,14 @@ const SettingsTab = ({
                     <AlertTriangleIcon />
                     <AlertTitle>
                       {template.rotationImpact.needsRotationAccount}{" "}
-                      {template.rotationImpact.needsRotationAccount === 1 ? "account" : "accounts"}{" "}
-                      won&apos;t rotate yet
+                      {template.rotationImpact.needsRotationAccount === 1 ? "账户" : "账户"}{" "}
+                      暂不轮换
                     </AlertTitle>
                     <AlertDescription>
-                      Set a rotation account on{" "}
-                      {template.rotationImpact.needsRotationAccount === 1 ? "it" : "them"} to enable
-                      rotation.
+                      在以下对象上设置轮换账户{" "}
+                      {template.rotationImpact.needsRotationAccount === 1 ? "它" : "它们"} 以启用轮换。
                       {template.rotationImpact.willRotate > 0 &&
-                        ` ${template.rotationImpact.willRotate} ${
-                          template.rotationImpact.willRotate === 1 ? "account is" : "accounts are"
-                        } ready to rotate.`}
+                        `${template.rotationImpact.willRotate} ${template.rotationImpact.willRotate === 1 ? "account is" : "accounts are"} 已准备好轮换。`}
                     </AlertDescription>
                   </Alert>
                 ) : (
@@ -761,15 +754,13 @@ const SettingsTab = ({
                       <InfoIcon />
                       <AlertTitle>
                         {template.rotationImpact.willRotate === 0
-                          ? "No accounts to rotate yet"
-                          : `${template.rotationImpact.willRotate} ${
-                              template.rotationImpact.willRotate === 1 ? "account" : "accounts"
-                            } will rotate`}
+                          ? "暂无需要轮换的账户"
+                          : `${template.rotationImpact.willRotate} ${template.rotationImpact.willRotate === 1 ? "account" : "accounts"} 将执行轮换`}
                       </AlertTitle>
                       <AlertDescription>
                         {template.rotationImpact.willRotate === 0
-                          ? "Accounts using this template will rotate once they have a rotation account."
-                          : "Every account using this template has a rotation account."}
+                          ? "使用此模板的账户将在配置轮换账户后执行轮换。"
+                          : "使用此模板的每个账户都有一个轮换账户。"}
                       </AlertDescription>
                     </Alert>
                   )
@@ -780,7 +771,7 @@ const SettingsTab = ({
                   name="settings.rotationIntervalSeconds"
                   render={({ field }) => (
                     <Field>
-                      <FieldLabel>Rotate every</FieldLabel>
+                      <FieldLabel>每隔</FieldLabel>
                       <Select
                         value={String(field.value ?? 86400)}
                         onValueChange={(value) => field.onChange(Number(value))}
@@ -799,8 +790,7 @@ const SettingsTab = ({
                         </SelectContent>
                       </Select>
                       <FieldDescription>
-                        How often credentials are rotated automatically for accounts using this
-                        template.
+                        使用此模板的账户自动轮换凭据的频率。
                       </FieldDescription>
                     </Field>
                   )}
@@ -813,10 +803,9 @@ const SettingsTab = ({
 
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Credential Health</CardTitle>
+          <CardTitle className="text-base">凭据健康状态</CardTitle>
           <CardDescription>
-            Infisical checks that stored credentials still work, and shows the result on each
-            account.
+            Infisical 会检查已存储的凭据是否仍然有效，并在每个账户上显示结果。
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -826,7 +815,7 @@ const SettingsTab = ({
               name="settings.heartbeatEnabled"
               render={({ field }) => (
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-foreground">Check credentials</p>
+                  <p className="text-sm font-medium text-foreground">检查凭据</p>
                   <Toggle
                     variant="pam"
                     checked={field.value ?? false}
@@ -841,7 +830,7 @@ const SettingsTab = ({
                 name="settings.heartbeatIntervalSeconds"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>Check every</FieldLabel>
+                    <FieldLabel>检查周期：每</FieldLabel>
                     <Select
                       value={String(field.value ?? 86400)}
                       onValueChange={(value) => field.onChange(Number(value))}
@@ -860,7 +849,7 @@ const SettingsTab = ({
                       </SelectContent>
                     </Select>
                     <FieldDescription>
-                      How often accounts using this template are checked.
+                      检查使用此模板的账户的频率。
                     </FieldDescription>
                   </Field>
                 )}
@@ -872,12 +861,12 @@ const SettingsTab = ({
 
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">System Settings</CardTitle>
-          <CardDescription>System-level defaults for accounts using this template.</CardDescription>
+          <CardTitle className="text-base">系统设置</CardTitle>
+          <CardDescription>使用此模板的账户的系统级默认设置。</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
           <Field>
-            <FieldLabel>Gateway</FieldLabel>
+            <FieldLabel>网关</FieldLabel>
             <FieldContent>
               <GatewayPicker
                 value={{ gatewayId, gatewayPoolId }}
@@ -889,7 +878,7 @@ const SettingsTab = ({
                 noGatewayIcon={Ban}
               />
               <FieldDescription>
-                Used to reach accounts unless overridden on the account.
+                用于访问账户，除非在账户上进行了覆盖。
               </FieldDescription>
             </FieldContent>
           </Field>
@@ -898,9 +887,9 @@ const SettingsTab = ({
 
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Session Recording</CardTitle>
+          <CardTitle className="text-base">会话录制</CardTitle>
           <CardDescription>
-            Where session recordings for accounts using this template are stored.
+            使用此模板的账户的会话录像存储位置。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
@@ -909,7 +898,7 @@ const SettingsTab = ({
             control={control}
             render={({ field }) => (
               <Field>
-                <FieldLabel>Storage backend</FieldLabel>
+                <FieldLabel>存储后端</FieldLabel>
                 <FieldContent>
                   <Select
                     value={field.value}
@@ -933,8 +922,8 @@ const SettingsTab = ({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value="postgres">Internal Database</SelectItem>
-                      <SelectItem value="aws-s3">S3 Bucket</SelectItem>
+                      <SelectItem value="postgres">内部数据库</SelectItem>
+                      <SelectItem value="aws-s3">S3 存储桶</SelectItem>
                       <SelectItem value="azure-blob">Azure Blob Storage</SelectItem>
                     </SelectContent>
                   </Select>
@@ -946,11 +935,9 @@ const SettingsTab = ({
           {requiresRecording && storageBackend === "postgres" && (
             <Alert variant="warning">
               <AlertTriangleIcon />
-              <AlertTitle>Accounts cannot be launched</AlertTitle>
+              <AlertTitle>无法启动账户</AlertTitle>
               <AlertDescription>
-                {typeName} accounts require an external recording storage backend. Accounts using
-                this template can still be created, but sessions can&apos;t be launched until
-                external storage is configured.
+                {typeName} 账户需要外部录制存储后端。仍可使用此模板创建账户，但在配置外部存储之前无法启动会话。
               </AlertDescription>
             </Alert>
           )}
@@ -958,7 +945,7 @@ const SettingsTab = ({
           {storageBackend === "postgres" && isSwitchingStorageBackend && (
             <Alert variant="warning">
               <AlertTriangleIcon />
-              <AlertTitle>Changing storage backend affects existing recordings</AlertTitle>
+              <AlertTitle>更改存储后端会影响现有录制内容</AlertTitle>
               <AlertDescription>{STORAGE_SWITCH_WARNING}</AlertDescription>
             </Alert>
           )}
@@ -968,13 +955,11 @@ const SettingsTab = ({
               <Alert variant="warning">
                 <AlertTriangleIcon />
                 <AlertTitle>
-                  Changing {storageBackend === "azure-blob" ? "container" : "bucket"} affects
-                  existing recordings
+                  正在更改 {storageBackend === "azure-blob" ? "容器" : "存储桶"} 影响现有录制
                 </AlertTitle>
                 <AlertDescription>
-                  Existing recordings stay in the old{" "}
-                  {storageBackend === "azure-blob" ? "container" : "bucket"}. Copy them over under
-                  the same names to keep playing them back. {STORAGE_SWITCH_WARNING}
+                  现有录制内容将保留在旧的{" "}
+                  {storageBackend === "azure-blob" ? "容器" : "存储桶"}。请按相同名称将其复制过去，以便继续回放。 {STORAGE_SWITCH_WARNING}
                 </AlertDescription>
               </Alert>
 
@@ -983,7 +968,7 @@ const SettingsTab = ({
                 control={control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel htmlFor="template-recording-connection">Connection</FieldLabel>
+                    <FieldLabel htmlFor="template-recording-connection">连接</FieldLabel>
                     <FieldContent>
                       <RecordingConnectionPicker
                         id="template-recording-connection"
@@ -996,8 +981,8 @@ const SettingsTab = ({
                         <FieldError>{fieldState.error.message}</FieldError>
                       ) : (
                         <FieldDescription>
-                          The {backendConnectionNames} connection used to access the{" "}
-                          {storageBackend === "azure-blob" ? "container" : "bucket"}.
+                          该 {backendConnectionNames} 用于访问{" "}
+                          {storageBackend === "azure-blob" ? "容器" : "存储桶"}.
                         </FieldDescription>
                       )}
                     </FieldContent>
@@ -1012,7 +997,7 @@ const SettingsTab = ({
                     control={control}
                     render={({ field, fieldState }) => (
                       <Field>
-                        <FieldLabel>Container</FieldLabel>
+                        <FieldLabel>容器</FieldLabel>
                         <FieldContent>
                           <Input
                             {...field}
@@ -1029,11 +1014,11 @@ const SettingsTab = ({
                     control={control}
                     render={({ field }) => (
                       <Field>
-                        <FieldLabel>Blob name prefix (optional)</FieldLabel>
+                        <FieldLabel>Blob 名称前缀（可选）</FieldLabel>
                         <FieldContent>
                           <Input {...field} placeholder="pam-recordings/" />
                           <FieldDescription>
-                            Optional prefix for blob names in the container.
+                            容器中 Blob 名称的可选前缀。
                           </FieldDescription>
                         </FieldContent>
                       </Field>
@@ -1049,7 +1034,7 @@ const SettingsTab = ({
                     control={control}
                     render={({ field, fieldState }) => (
                       <Field>
-                        <FieldLabel>S3 Bucket</FieldLabel>
+                        <FieldLabel>S3 存储桶</FieldLabel>
                         <FieldContent>
                           <Input
                             {...field}
@@ -1068,7 +1053,7 @@ const SettingsTab = ({
                       control={control}
                       render={({ field }) => (
                         <Field>
-                          <FieldLabel>Region</FieldLabel>
+                          <FieldLabel>区域</FieldLabel>
                           <FieldContent>
                             <Input {...field} placeholder="us-east-1" />
                           </FieldContent>
@@ -1082,10 +1067,10 @@ const SettingsTab = ({
                     control={control}
                     render={({ field }) => (
                       <Field>
-                        <FieldLabel>Key prefix (optional)</FieldLabel>
+                        <FieldLabel>密钥前缀（可选）</FieldLabel>
                         <FieldContent>
                           <Input {...field} placeholder="pam-recordings/" />
-                          <FieldDescription>Optional prefix for S3 object keys.</FieldDescription>
+                          <FieldDescription>S3 对象键的可选前缀。</FieldDescription>
                         </FieldContent>
                       </Field>
                     )}
@@ -1098,9 +1083,9 @@ const SettingsTab = ({
           {supportsSessionLogMasking && (
             <div className="flex flex-col gap-4 border-t border-border pt-6">
               <div>
-                <p className="text-sm font-medium text-foreground">Session Log Masking</p>
+                <p className="text-sm font-medium text-foreground">会话日志脱敏</p>
                 <p className="text-xs text-muted">
-                  What gets masked in recordings for accounts using this template.
+                  使用此模板的账户在录像中需要脱敏的内容。
                 </p>
               </div>
 
@@ -1111,12 +1096,11 @@ const SettingsTab = ({
                   <Field orientation="horizontal">
                     <FieldContent>
                       <FieldTitle>
-                        Built-in Detection
-                        <Badge variant="success">Recommended</Badge>
+                        内置检测
+                        <Badge variant="success">推荐</Badge>
                       </FieldTitle>
                       <FieldDescription>
-                        API keys and tokens from known providers, and the account&apos;s own
-                        credentials, are masked automatically.
+                        来自已知提供商的 API 密钥和令牌，以及账户自身的凭据，都会自动脱敏。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
@@ -1133,7 +1117,7 @@ const SettingsTab = ({
                 name="settings.sessionLogMaskingPatterns"
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Custom patterns</FieldLabel>
+                    <FieldLabel>自定义模式</FieldLabel>
                     <FieldContent>
                       <TextArea
                         rows={5}
@@ -1145,7 +1129,7 @@ const SettingsTab = ({
                           field.onChange(val.trim() ? val : "");
                         }}
                       />
-                      <FieldDescription>One regex per line.</FieldDescription>
+                      <FieldDescription>每行一个正则表达式。</FieldDescription>
                       <FieldError>{fieldState.error?.message}</FieldError>
                     </FieldContent>
                   </Field>
@@ -1181,12 +1165,12 @@ export const TemplateDetailSheet = ({ isOpen, templateId, onOpenChange }: Props)
 
   const metadata = template
     ? [
-        ...(template.description ? [{ label: "Description", value: template.description }] : []),
+        ...(template.description ? [{ label: "描述", value: template.description }] : []),
         {
-          label: "Accounts",
+          label: "账户",
           value: `${template.accountCount ?? 0} using this template`
         },
-        { label: "Created", value: formatDetailDate(template.createdAt) }
+        { label: "已创建", value: formatDetailDate(template.createdAt) }
       ]
     : [];
 

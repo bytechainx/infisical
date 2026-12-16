@@ -13,7 +13,7 @@ type Props = {
 };
 
 export const MeteredBandTable = ({ bands, noun, highlight }: Props) => (
-  <List variant="divided" size="sm" label="Usage bands">
+  <List variant="divided" size="sm" label="用量区间">
     {bands.tiers.map((band, index) => {
       const range = `${bandRangeLabel(bands, index)} ${pluralizeUnit(noun)}`;
       return (
@@ -22,7 +22,7 @@ export const MeteredBandTable = ({ bands, noun, highlight }: Props) => (
           value={range}
           label={range}
           title={range}
-          badge={highlight === index ? <Badge tone="info">You&apos;re here</Badge> : undefined}
+          badge={highlight === index ? <Badge tone="info">您在这里</Badge> : undefined}
           meta={<span className="text-foreground tabular-nums">{bandTableRate(band)}</span>}
         />
       );

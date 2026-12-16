@@ -117,10 +117,10 @@ function FileDropzone({
           </EmptyMedia>
           <EmptyTitle>
             {isDragActive
-              ? (dropTitle ?? `Drop your file${multiple ? "s" : ""} here`)
+              ? (dropTitle ?? `将文件${multiple ? "s" : ""}拖放到此处`)
               : (title ?? (
                   <>
-                    Drag & drop or <span className={accentClassName}>Choose file</span> to upload
+                    拖放或 <span className={accentClassName}>选择文件</span> 以上传
                   </>
                 ))}
           </EmptyTitle>
@@ -157,7 +157,7 @@ function FileDropzone({
                     <IconButton
                       variant="ghost"
                       size="xs"
-                      aria-label={`Remove ${file.name}`}
+                      aria-label={`移除 ${file.name}`}
                       onClick={() => onFileRemove(file, index)}
                     >
                       <XIcon />

@@ -173,20 +173,20 @@ export const McpToolsLoadButton = ({
     signInAction = (
       <Button type="button" variant="outline" size="sm" isDisabled>
         <Spinner size="xs" variant="av" />
-        Loading tools...
+        正在加载工具...
       </Button>
     );
   } else if (isWaiting) {
     signInAction = (
       <Button type="button" variant="outline" size="sm" className="shrink-0" isDisabled>
         <Spinner size="xs" variant="av" />
-        Waiting for sign-in...
+        等待登录...
       </Button>
     );
   } else {
     signInAction = (
       <Button type="button" variant="av" size="sm" className="shrink-0" onClick={signIn}>
-        {state.status === "failed" || loadError ? "Try Again" : "Sign In"}
+        {state.status === "failed" || loadError ? "重试" : "登录"}
       </Button>
     );
   }
@@ -219,13 +219,13 @@ export const McpToolsLoadButton = ({
       <Dialog open={isOpen} onOpenChange={changeOpen}>
         <DialogContent isPending={isLoading}>
           <DialogHeader>
-            <DialogTitle className="truncate" title={`Load Tools From ${host}`}>
-              Load Tools From {host}
+            <DialogTitle className="truncate" title={`从 ${host} 加载工具`}>
+              加载工具来源 {host}
             </DialogTitle>
             <DialogDescription>
               {isOAuth
-                ? `Sign in with your ${host} account to load the tools you can pick from.`
-                : `Enter a token for ${host} to load the tools you can pick from.`}
+                ? `使用您的 ${host} 账户登录以加载可供选择的工具。`
+                : `输入 ${host} 的令牌以加载可供选择的工具。`}
             </DialogDescription>
           </DialogHeader>
 
@@ -246,9 +246,7 @@ export const McpToolsLoadButton = ({
               </Item>
               {isSecretNeededAgain && !setupNeeded && !isWaiting && (
                 <div className="flex flex-col items-start gap-2 text-xs text-muted">
-                  The server URL changed, so the saved client secret won&apos;t be sent to it. If
-                  your OAuth app has a client secret, enter it again on the Credential step, then
-                  load the tools again.
+                  服务器 URL 已更改，因此不会向其发送已保存的客户端密钥。如果您的 OAuth 应用有客户端密钥，请在“凭证”步骤中重新输入，然后重新加载工具。
                   <Button
                     type="button"
                     variant="outline"
@@ -260,7 +258,7 @@ export const McpToolsLoadButton = ({
                       );
                     }}
                   >
-                    Go to Credential Step
+                    前往凭据步骤
                   </Button>
                 </div>
               )}
@@ -268,24 +266,17 @@ export const McpToolsLoadButton = ({
                 <div className="flex flex-col items-start gap-2 text-xs text-muted">
                   {isOAuthAdvertised && setupNeeded === "endpoints" && (
                     <>
-                      Infisical couldn&apos;t confirm {host}&apos;s sign-in endpoints, so they are
-                      filled in under Advanced OAuth Options on the Credential step for you to
-                      check.{hasClientId ? "" : " Enter your OAuth app's client ID there too."} Then
-                      load the tools again.
+                      Infisical 无法确认 {host}的登录端点，因此已为您自动填入凭证步骤中的“高级 OAuth 选项”下，供您核对。{hasClientId ? "" : "请同时在那里输入您的 OAuth 应用客户端 ID。"} 然后重新加载工具。
                     </>
                   )}
                   {isOAuthAdvertised && setupNeeded === "client" && (
                     <>
-                      {host} doesn&apos;t let Infisical register a client for the sign-in. Enter
-                      your OAuth app&apos;s client ID on the Credential step, then load the tools
-                      again.
+                      {host} 不允许 Infisical 为登录注册客户端。请在“凭据”步骤中输入您的 OAuth 应用的客户端 ID，然后重新加载工具。
                     </>
                   )}
                   {!isOAuthAdvertised && (
                     <>
-                      {host} doesn&apos;t look like it uses OAuth. Check the server URL on the
-                      Details step. If the server does use OAuth, enter your OAuth app&apos;s client
-                      ID on the Credential step, then load the tools again.
+                      {host} 似乎未使用 OAuth。请检查“详情”步骤中的服务器 URL。如果服务器确实使用 OAuth，请在“凭据”步骤中输入您的 OAuth 应用的客户端 ID，然后重新加载工具。
                     </>
                   )}
                   <div className="flex gap-2">
@@ -299,7 +290,7 @@ export const McpToolsLoadButton = ({
                           onGoToDetails();
                         }}
                       >
-                        Go to Details Step
+                        前往详情步骤
                       </Button>
                     )}
                     <Button
@@ -311,7 +302,7 @@ export const McpToolsLoadButton = ({
                         onGoToOwnApp(credentialStepMessage);
                       }}
                     >
-                      Go to Credential Step
+                      前往凭据步骤
                     </Button>
                   </div>
                 </div>
@@ -319,7 +310,7 @@ export const McpToolsLoadButton = ({
               <DialogFooter>
                 {isWaiting ? (
                   <Button type="button" variant="outline" onClick={cancel}>
-                    Cancel Sign-In
+                    取消登录
                   </Button>
                 ) : (
                   <Button
@@ -328,7 +319,7 @@ export const McpToolsLoadButton = ({
                     isDisabled={isLoading}
                     onClick={() => changeOpen(false)}
                   >
-                    Close
+                    关闭
                   </Button>
                 )}
               </DialogFooter>
@@ -336,7 +327,7 @@ export const McpToolsLoadButton = ({
           ) : (
             <>
               <Field data-invalid={Boolean(loadError)}>
-                <FieldLabel htmlFor={tokenInputId}>Your Token</FieldLabel>
+                <FieldLabel htmlFor={tokenInputId}>您的令牌</FieldLabel>
                 <FieldContent>
                   <Input
                     id={tokenInputId}
@@ -368,7 +359,7 @@ export const McpToolsLoadButton = ({
                   isDisabled={isBusy}
                   onClick={() => changeOpen(false)}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   type="button"
@@ -377,7 +368,7 @@ export const McpToolsLoadButton = ({
                   isPending={isLoading}
                   onClick={loadWithToken}
                 >
-                  Load Tools
+                  加载工具
                 </Button>
               </DialogFooter>
             </>

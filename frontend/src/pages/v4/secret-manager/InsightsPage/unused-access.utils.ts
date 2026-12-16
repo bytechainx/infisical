@@ -8,10 +8,10 @@ export const ACTOR_TYPE: Record<
   UnusedAccessActorType,
   { icon: "user" | "machine"; label: string }
 > = {
-  [UnusedAccessActorType.User]: { icon: "user", label: "User" },
+  [UnusedAccessActorType.User]: { icon: "user", label: "用户" },
   [UnusedAccessActorType.Identity]: {
     icon: "machine",
-    label: "Machine Identity"
+    label: "机器身份"
   }
 };
 
@@ -29,21 +29,21 @@ export const accessPathLabels = (
 ) => [
   ...roles.map((role) => ({
     key: `role:${role.slug}:${role.id ?? ""}`,
-    label: `Role: ${role.name}`
+    label: `角色：${role.name}`
   })),
   ...additionalPrivileges.map((privilege) => ({
     key: `privilege:${privilege.id}`,
-    label: `Privilege: ${privilege.name}`
+    label: `权限：${privilege.name}`
   })),
   ...groups.map((group) => ({
     key: `group:${group.id}`,
     label: group.roles.length
-      ? `Group: ${group.name} (${group.roles.map((role) => role.name).join(", ")})`
-      : `Group: ${group.name}`
+      ? `用户组：${group.name} (${group.roles.map((role) => role.name).join(", ")})`
+      : `用户组：${group.name}`
   })),
   ...folderAccess.map((access) => ({
     key: `folder:${access.id}`,
-    label: `Folder: ${environmentName(access.environment)} ${access.secretPath} (${FOLDER_ROLE_LABELS[access.role] ?? access.role})`
+    label: `文件夹：${environmentName(access.environment)} ${access.secretPath} (${FOLDER_ROLE_LABELS[access.role] ?? access.role})`
   }))
 ];
 

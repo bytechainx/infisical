@@ -120,7 +120,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
     if (currentProject.version === ProjectVersion.V1) {
       createNotification({
         type: "error",
-        text: "Please upgrade your project to invite new members to the project."
+        text: "请升级您的项目以邀请新成员加入该项目。"
       });
       return;
     }
@@ -142,7 +142,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
 
     createNotification({
       type: "success",
-      text: "Invites sent. Your teammates will get an email to join."
+      text: "邀请已发送。您的团队成员将收到加入邮件。"
     });
     handlePopUpToggle("inviteMembers", false);
     reset();
@@ -163,10 +163,9 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>Invite your team</DialogTitle>
+          <DialogTitle>邀请您的团队</DialogTitle>
           <DialogDescription>
-            Infisical is better with your team. Bring your team in to review, rotate, and manage
-            secrets together.
+            与团队协作，Infisical 更强大。邀请您的团队一起审核、轮换和管理密钥。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onInvite)} className="flex flex-col gap-4">
@@ -175,7 +174,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
             name="emails"
             render={({ field: { value, onChange, ref }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="invite-members-emails">Emails</FieldLabel>
+                <FieldLabel htmlFor="invite-members-emails">邮箱</FieldLabel>
                 <EmailInput
                   ref={ref}
                   id="invite-members-emails"
@@ -197,7 +196,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
                   htmlFor="invite-members-project-role"
                   className="flex items-center gap-1.5"
                 >
-                  Project role
+                  项目角色
                   <Tooltip>
                     <TooltipTrigger tabIndex={-1} asChild>
                       <span>
@@ -205,7 +204,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
                       </span>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      Select which role to assign to the invited members in this project.
+                      选择要分配给此项目中受邀成员的角色。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -220,7 +219,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
                   getOptionValue={(option) => option.slug}
                   getOptionKeywords={(option) => [option.slug]}
                   getOptionLabel={(option) => option.name}
-                  placeholder="Select role..."
+                  placeholder="选择角色..."
                   searchAriaLabel="Search roles"
                   isError={Boolean(error)}
                   renderOption={(option) => <RoleOptionContent role={option} />}
@@ -243,7 +242,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
                 reset();
               }}
             >
-              Maybe later
+              以后再说
             </Button>
             <Button
               type="submit"
@@ -252,7 +251,7 @@ export const InviteMembersModal = ({ popUp, handlePopUpToggle, experimentVariant
               isDisabled={isSubmitting}
             >
               <SendHorizontalIcon />
-              Send invites
+              发送邀请
             </Button>
           </DialogFooter>
         </form>

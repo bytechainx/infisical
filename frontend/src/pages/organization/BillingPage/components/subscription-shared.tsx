@@ -169,7 +169,7 @@ export const IdentitySplitTooltip = ({
           <>
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-3 shrink-0 rounded-xs" style={{ background: productTint }} />
-              <span className="flex-1">Users</span>
+              <span className="flex-1">用户</span>
               <span className="tabular-nums">{split.users.toLocaleString()}</span>
             </span>
             <span className="flex items-center gap-2">
@@ -177,7 +177,7 @@ export const IdentitySplitTooltip = ({
                 className="h-1.5 w-3 shrink-0 rounded-xs"
                 style={{ background: productStripes }}
               />
-              <span className="flex-1">Machines</span>
+              <span className="flex-1">机器</span>
               <span className="tabular-nums">{split.machines.toLocaleString()}</span>
             </span>
           </>

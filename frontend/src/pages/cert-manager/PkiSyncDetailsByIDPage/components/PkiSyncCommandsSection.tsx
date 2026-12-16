@@ -45,20 +45,20 @@ export const PkiSyncCommandsSection = ({ pkiSync }: Props) => {
       <Separator className="mt-4" />
       <Accordion type="multiple" variant="ghost">
         <AccordionItem value="commands">
-          <AccordionTrigger className="py-4">Commands</AccordionTrigger>
+          <AccordionTrigger className="py-4">命令</AccordionTrigger>
           <AccordionContent>
             <DetailGroup>
               {canRunHealthCheck && (
                 <>
                   <HostCommandDetail
-                    label="Health Check"
+                    label="健康检查"
                     command={healthCheckCommand}
                     showCommandLabel="Show check"
                     dialogDescription="Runs on the destination host before this sync delivers anything. A non-zero exit stops the sync."
                   />
                   {healthCheckCommand && (
                     <Detail>
-                      <DetailLabel>Last Checked</DetailLabel>
+                      <DetailLabel>上次检查</DetailLabel>
                       <DetailValue>
                         {lastHealthCheckRanAt ? (
                           <div className="flex items-center gap-2">
@@ -69,26 +69,26 @@ export const PkiSyncCommandsSection = ({ pkiSync }: Props) => {
                                   : "success"
                               }
                             >
-                              {lastHealthCheckStatus === PkiSyncStatus.Failed ? "Failed" : "Passed"}
+                              {lastHealthCheckStatus === PkiSyncStatus.Failed ? "失败" : "已通过"}
                             </Badge>
                             <span>
                               {format(new Date(lastHealthCheckRanAt), "yyyy-MM-dd, hh:mm aaa")}
                             </span>
                           </div>
                         ) : (
-                          <span className="text-muted/50 italic">Never</span>
+                          <span className="text-muted/50 italic">从不</span>
                         )}
                       </DetailValue>
                     </Detail>
                   )}
                   {checkErrorMessage && (
-                    <SyncErrorDetail label="Last Check Error" message={checkErrorMessage} />
+                    <SyncErrorDetail label="上次检查错误" message={checkErrorMessage} />
                   )}
                 </>
               )}
               {canRunPostSync && (
                 <HostCommandDetail
-                  label="Post-Sync Command"
+                  label="同步后命令"
                   command={postSyncCommand}
                   showCommandLabel="Show command"
                   dialogDescription="Runs on the destination host after this sync delivers a certificate."

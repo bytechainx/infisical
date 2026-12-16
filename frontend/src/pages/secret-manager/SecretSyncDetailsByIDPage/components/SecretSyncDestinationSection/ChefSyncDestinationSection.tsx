@@ -19,8 +19,8 @@ export const ChefSyncDestinationSection = ({ secretSync }: Props) => {
         <DetailValue>{destinationConfig.dataBagItemName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Encrypt Secrets</DetailLabel>
-        <DetailValue>{destinationConfig.shouldEncryptSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>加密密钥</DetailLabel>
+        <DetailValue>{destinationConfig.shouldEncryptSecrets ? "是" : "否"}</DetailValue>
       </Detail>
     </>
   );

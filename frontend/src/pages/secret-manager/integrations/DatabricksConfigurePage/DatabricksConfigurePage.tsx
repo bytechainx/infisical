@@ -70,7 +70,7 @@ export const DatabricksConfigurePage = () => {
     if (!targetScope) {
       createNotification({
         type: "error",
-        text: "Please select a scope"
+        text: "请选择一个作用域"
       });
       return;
     }
@@ -82,7 +82,7 @@ export const DatabricksConfigurePage = () => {
     if (!selectedScope) {
       createNotification({
         type: "error",
-        text: "Invalid scope selected"
+        text: "所选作用域无效"
       });
       return;
     }
@@ -109,7 +109,7 @@ export const DatabricksConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment && integrationAuthScopes ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up Databricks Integration" />
+      <PageTitle title="配置 Databricks 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -117,13 +117,12 @@ export const DatabricksConfigurePage = () => {
               src="/images/integrations/Databricks.png"
               height={30}
               width={30}
-              alt="Databricks logo"
+              alt="Databricks 徽标"
             />
-            <span>Databricks Integration</span>
+            <span>Databricks 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment or folder in Infisical you want to sync to which Databricks
-            secrets scope.
+            选择要将 Infisical 中的哪个环境或文件夹同步到哪个 Databricks 密钥作用域。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -133,7 +132,7 @@ export const DatabricksConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -141,7 +140,7 @@ export const DatabricksConfigurePage = () => {
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="databricks-project-environment">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="databricks-project-environment">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -162,11 +161,11 @@ export const DatabricksConfigurePage = () => {
             </Select>
           </Field>
           <Field data-invalid={false}>
-            <FieldLabel htmlFor="databricks-secrets-path">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="databricks-secrets-path">密钥路径</FieldLabel>
             <Input
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="databricks-secrets-path"
             />
           </Field>
@@ -183,7 +182,7 @@ export const DatabricksConfigurePage = () => {
                 <SelectTrigger className="w-full" id="databricks-databricks-scope">
                   <SelectValue
                     placeholder={
-                      integrationAuthScopes.length === 0 ? "No scopes found." : "Select scope..."
+                      integrationAuthScopes.length === 0 ? "未找到作用域。" : "选择作用域..."
                     }
                   />
                 </SelectTrigger>
@@ -196,7 +195,7 @@ export const DatabricksConfigurePage = () => {
                     ))
                   ) : (
                     <SelectItem value="none" key="target-app-none">
-                      No scopes found
+                      未找到作用域
                     </SelectItem>
                   )}
                 </SelectContent>
@@ -211,7 +210,7 @@ export const DatabricksConfigurePage = () => {
             isDisabled={integrationAuthScopes.length === 0 || isPending}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
@@ -219,22 +218,19 @@ export const DatabricksConfigurePage = () => {
       <div className="mt-6 flex w-full max-w-lg flex-col rounded-md border border-border-control bg-surface-raised p-4">
         <div className="flex flex-row items-center">
           <FontAwesomeIcon icon={faCircleInfo} className="text-xl text-foreground-secondary" />{" "}
-          <span className="text-md ml-3 text-foreground">Pro Tip</span>
+          <span className="text-md ml-3 text-foreground">实用提示</span>
         </div>
         <span className="mt-4 text-sm text-label">
-          When integrating with Databricks, Infisical is intended to be the source of truth for the
-          secrets in the configured Databricks scope.
+          与 Databricks 集成时，Infisical 将作为所配置 Databricks 作用域内密钥的唯一可信数据源。
         </span>
         <span className="mt-4 text-sm text-label">
-          Any secrets not present in Infisical will be removed from the specified scope. To prevent
-          removal of secrets not managed by Infisical, Infisical recommends creating a designated
-          secret scope for your integration.
+          任何未在 Infisical 中存在的密钥都将从指定作用域中移除。为防止非 Infisical 管理的密钥被移除，Infisical 建议为您的集成创建专用的密钥作用域。
         </span>
       </div>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Databricks Integration" />
+      <PageTitle title="配置 Databricks 集成" />
       {isIntegrationAuthScopesLoading || isintegrationAuthLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -246,7 +242,7 @@ export const DatabricksConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -255,7 +251,7 @@ export const DatabricksConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

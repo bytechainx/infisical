@@ -175,14 +175,14 @@ export enum AppConnection {
 }
 export const BaseSecretRotationSchema = z.object({
   name: slugSchema({ field: "Name" }),
-  description: z.string().trim().max(256, "Cannot exceed 256 characters").nullish(),
+  description: z.string().trim().max(256, "不能超过 256 个字符").nullish(),
   connection: z.object({
     name: z.string(),
     id: z.string().uuid(),
     app: z.nativeEnum(AppConnection).optional()
   }),
   environment: z.object({ slug: z.string(), id: z.string(), name: z.string() }),
-  secretPath: z.string().min(1, "Secret path required"),
+  secretPath: z.string().min(1, "密钥路径为必填项"),
   isAutoRotationEnabled: z.boolean(),
   rotationInterval: z.coerce.number(),
   rotateAtUtc: z.object({
@@ -194,11 +194,11 @@ export const Auth0ClientSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.Auth0ClientSecret),
     parameters: z.object({
-      clientId: z.string().trim().min(1, "Client ID required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项")
     }),
     secretsMapping: z.object({
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -206,12 +206,12 @@ export const AwsIamUserSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.AwsIamUserSecret),
     parameters: z.object({
-      userName: z.string().trim().min(1, "User Name required"),
+      userName: z.string().trim().min(1, "用户名为必填项"),
       region: z.string().trim().optional()
     }),
     secretsMapping: z.object({
-      accessKeyId: z.string().trim().min(1, "Access Key ID required"),
-      secretAccessKey: z.string().trim().min(1, "Secret Access Key required")
+      accessKeyId: z.string().trim().min(1, "Access Key ID 为必填项"),
+      secretAccessKey: z.string().trim().min(1, "Secret Access Key 为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -219,13 +219,13 @@ export const AzureClientSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.AzureClientSecret),
     parameters: z.object({
-      objectId: z.string().trim().min(1, "Object ID required"),
-      appName: z.string().trim().min(1, "App Name required"),
-      clientId: z.string().trim().min(1, "Client ID required")
+      objectId: z.string().trim().min(1, "对象 ID 为必填项"),
+      appName: z.string().trim().min(1, "应用名称为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项")
     }),
     secretsMapping: z.object({
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -233,13 +233,13 @@ export const DatabricksServicePrincipalSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.DatabricksServicePrincipalSecret),
     parameters: z.object({
-      servicePrincipalId: z.string().trim().min(1, "Service Principal ID required"),
+      servicePrincipalId: z.string().trim().min(1, "服务主体 ID 为必填项"),
       servicePrincipalName: z.string().trim().optional(),
-      clientId: z.string().trim().min(1, "Client ID required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项")
     }),
     secretsMapping: z.object({
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -251,37 +251,37 @@ export const CloudflareTokenIpRestrictionsSchema = z
   .optional()
   .refine(
     (ips) => !ips || ips.every(isValidIpOrCidr),
-    "Each entry must be a valid IP address or CIDR block"
+    "每一项都必须是有效的 IP 地址或 CIDR 网段"
   );
 export const CloudflareTokenNameSchema = z
   .string()
   .trim()
-  .min(1, "Token name required")
-  .max(CLOUDFLARE_TOKEN_NAME_MAX_LENGTH, "Token name too long");
+  .min(1, "令牌名称为必填项")
+  .max(CLOUDFLARE_TOKEN_NAME_MAX_LENGTH, "令牌名称过长");
 export type TPasswordRequirements = z.infer<typeof PasswordRequirementsSchema>;
 export const PasswordRequirementsSchema = z
   .object({
     length: z
-      .number({ invalid_type_error: "Password length is required" })
-      .min(1, "Password length must be a positive number")
-      .max(250, "Password length must be less than 250"),
+      .number({ invalid_type_error: "密码长度为必填项" })
+      .min(1, "密码长度必须为正数")
+      .max(250, "密码长度必须小于 250"),
     required: z.object({
       digits: z
-        .number({ invalid_type_error: "Digit count is required" })
-        .min(0, "Digit count must be non-negative"),
+        .number({ invalid_type_error: "必须填写数字位数" })
+        .min(0, "数字位数必须为非负数"),
       lowercase: z
-        .number({ invalid_type_error: "Lowercase count is required" })
-        .min(0, "Lowercase count must be non-negative"),
+        .number({ invalid_type_error: "小写字母数量为必填项" })
+        .min(0, "小写字母数量必须为非负数"),
       uppercase: z
-        .number({ invalid_type_error: "Uppercase count is required" })
-        .min(0, "Uppercase count must be non-negative"),
+        .number({ invalid_type_error: "大写字母数量为必填项" })
+        .min(0, "大写字母数量必须为非负数"),
       symbols: z
-        .number({ invalid_type_error: "Symbol count is required" })
-        .min(0, "Symbol count must be non-negative")
+        .number({ invalid_type_error: "符号数量为必填项" })
+        .min(0, "符号数量不能为负数")
     }),
     allowedSymbols: z
       .string()
-      .regex(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]/, "Invalid symbols")
+      .regex(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]/, "无效符号")
       .optional()
       .transform((value) => value || "-_.~!*")
   })
@@ -290,7 +290,7 @@ export const PasswordRequirementsSchema = z
       return Object.values(data.required).some((count) => count > 0);
     },
     {
-      message: "At least one character type must be required",
+      message: "必须至少要求一种字符类型",
       path: ["required.digits"]
     }
   )
@@ -299,7 +299,7 @@ export const PasswordRequirementsSchema = z
       const total = Object.values(data.required).reduce((sum, count) => sum + count, 0);
       return total <= data.length;
     },
-    { message: "Sum of required characters cannot exceed the total length", path: ["length"] }
+    { message: "所需字符数总和不能超过总长度", path: ["length"] }
   );
 export const DEFAULT_PASSWORD_REQUIREMENTS = {
   length: 48,
@@ -313,14 +313,14 @@ export const DEFAULT_PASSWORD_REQUIREMENTS = {
 };
 export const SqlCredentialsRotationSchema = z.object({
   parameters: z.object({
-    username1: z.string().trim().min(1, "Database Username 1 Required"),
-    username2: z.string().trim().min(1, "Database Username 2 Required"),
+    username1: z.string().trim().min(1, "必须填写数据库用户名 1"),
+    username2: z.string().trim().min(1, "必须填写数据库用户名 2"),
     rotationStatement: z.string().trim().min(1).optional(),
     passwordRequirements: PasswordRequirementsSchema.optional()
   }),
   secretsMapping: z.object({
-    username: z.string().trim().min(1, "Username secret name required").pipe(SecretNameSchema),
-    password: z.string().trim().min(1, "Password secret name required").pipe(SecretNameSchema)
+    username: z.string().trim().min(1, "需要用户名密钥名称").pipe(SecretNameSchema),
+    password: z.string().trim().min(1, "密码密钥名称为必填项").pipe(SecretNameSchema)
   })
 });
 export const LdapPasswordRotationSchema = z
@@ -330,23 +330,23 @@ export const LdapPasswordRotationSchema = z
       dn: z
         .string()
         .trim()
-        .min(1, "DN/UPN required")
+        .min(1, "DN/UPN 为必填项")
         .refine(
           (value) => DistinguishedNameRegex.test(value) || UserPrincipalNameRegex.test(value),
           {
-            message: "Invalid DN/UPN format"
+            message: "DN/UPN 格式无效"
           }
         ),
       passwordRequirements: PasswordRequirementsSchema.optional(),
       rotationMethod: z.nativeEnum(LdapPasswordRotationMethod).optional()
     }),
     secretsMapping: z.object({
-      dn: z.string().trim().min(1, "DN/UPN required"),
-      password: z.string().trim().min(1, "Password required")
+      dn: z.string().trim().min(1, "DN/UPN 为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     }),
     temporaryParameters: z
       .object({
-        password: z.string().min(1, "Password required")
+        password: z.string().min(1, "密码为必填项")
       })
       .optional()
   })
@@ -409,7 +409,7 @@ export const CloudflareApiTokenPolicyRowSchema = z
     effect: z.nativeEnum(CloudflareApiTokenPolicyEffect),
     scope: z.nativeEnum(CloudflareApiTokenPolicyScope),
     zoneIds: z.string().trim().array().optional(),
-    permissionGroupId: z.string().trim().min(1, "Permission group required")
+    permissionGroupId: z.string().trim().min(1, "权限组为必填项")
   })
   .superRefine((policy, ctx) => {
     if (policy.scope === CloudflareApiTokenPolicyScope.Zones && !policy.zoneIds?.length) {
@@ -458,8 +458,8 @@ export const CloudflareApiTokenRotationSchema = z
       disallowedIps: CloudflareTokenIpRestrictionsSchema
     }),
     secretsMapping: z.object({
-      tokenId: z.string().trim().min(1, "Token ID secret name required"),
-      apiToken: z.string().trim().min(1, "API Token secret name required")
+      tokenId: z.string().trim().min(1, "Token ID 密钥名称为必填项"),
+      apiToken: z.string().trim().min(1, "API 令牌的密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -477,7 +477,7 @@ export const CLOUDFLARE_R2_JURISDICTION_MAP: Record<CloudflareR2Jurisdiction, st
   [CloudflareR2Jurisdiction.FedRamp]: "FedRAMP"
 };
 export const CloudflareR2BucketSchema = z.object({
-  name: z.string().trim().min(1, "Bucket name required"),
+  name: z.string().trim().min(1, "必须填写存储桶名称"),
   jurisdiction: z.nativeEnum(CloudflareR2Jurisdiction)
 });
 export type TCloudflareR2BucketSelection = z.infer<typeof CloudflareR2BucketSchema>;
@@ -503,8 +503,8 @@ export const CloudflareR2AccessKeyRotationSchema = z
       disallowedIps: CloudflareTokenIpRestrictionsSchema
     }),
     secretsMapping: z.object({
-      accessKeyId: z.string().trim().min(1, "Access Key ID secret name required"),
-      secretAccessKey: z.string().trim().min(1, "Secret Access Key secret name required")
+      accessKeyId: z.string().trim().min(1, "Access Key ID 密钥名称为必填项"),
+      secretAccessKey: z.string().trim().min(1, "Secret Access Key 密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -512,10 +512,10 @@ export const ConvexAccessKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.ConvexAccessKey),
     parameters: z.object({
-      namePrefix: z.string().trim().min(1, "Name Prefix required")
+      namePrefix: z.string().trim().min(1, "需要名称前缀")
     }),
     secretsMapping: z.object({
-      accessKey: z.string().trim().min(1, "Access Key secret name required")
+      accessKey: z.string().trim().min(1, "Access Key 密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -523,11 +523,11 @@ export const DatadogApiKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.DatadogApiKey),
     parameters: z.object({
-      name: z.string().trim().min(1, "Key name required")
+      name: z.string().trim().min(1, "必须填写密钥名称")
     }),
     secretsMapping: z.object({
-      apiKeyId: z.string().trim().min(1, "API Key ID secret name required"),
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKeyId: z.string().trim().min(1, "API 密钥 ID 的密钥名称为必填项"),
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -535,11 +535,11 @@ export const DatadogApplicationKeySecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.DatadogApplicationKeySecret),
     parameters: z.object({
-      serviceAccountId: z.string().trim().min(1, "Service Account required")
+      serviceAccountId: z.string().trim().min(1, "服务账户为必填项")
     }),
     secretsMapping: z.object({
-      applicationKeyId: z.string().trim().min(1, "Application Key ID secret name required"),
-      applicationKey: z.string().trim().min(1, "Application Key secret name required")
+      applicationKeyId: z.string().trim().min(1, "必须填写 Application Key ID 密钥名称"),
+      applicationKey: z.string().trim().min(1, "必须填写 Application Key 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -581,115 +581,115 @@ export const DBT_PERMISSION_SET_MAP: Record<
   }
 > = {
   [DbtPermissionsSet.AccountAdmin]: {
-    label: "Account Admin",
+    label: "账户管理员",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.JobAdmin]: {
-    label: "Job Admin",
+    label: "任务管理员",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.Member]: {
-    label: "Member",
+    label: "成员",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.MetadataOnly]: {
-    label: "Metadata Only",
+    label: "仅元数据",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.Readonly]: {
-    label: "Readonly",
+    label: "只读",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.SemanticLayerOnly]: {
-    label: "Semantic Layer Only",
+    label: "仅语义层",
     isEnterpriseOnly: false
   },
   [DbtPermissionsSet.Owner]: {
-    label: "Owner",
+    label: "所有者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.AccountViewer]: {
-    label: "Account Viewer",
+    label: "账户查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Admin]: {
-    label: "Admin",
+    label: "管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Analyst]: {
-    label: "Analyst",
+    label: "分析师",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.BillingAdmin]: {
-    label: "Billing Admin",
+    label: "账单管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.CostInsightsAdmin]: {
-    label: "Cost Insights Admin",
+    label: "成本洞察管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.ConstInsightViewer]: {
-    label: "Cost Insights Viewer",
+    label: "成本洞察查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.CostManagementAdmin]: {
-    label: "Cost Management Admin",
+    label: "成本管理管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.CostManagementViewer]: {
-    label: "Cost Management Viewer",
+    label: "成本管理查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.DatabaseAdmin]: {
-    label: "Database Admin",
+    label: "数据库管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Developer]: {
-    label: "Developer",
+    label: "开发者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.FusionAdmin]: {
-    label: "Fusion Admin",
+    label: "Fusion 管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.GitAdmin]: {
-    label: "Git Admin",
+    label: "Git 管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.JobRunner]: {
-    label: "Job Runner",
+    label: "任务执行者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.JobViewer]: {
-    label: "Job Viewer",
+    label: "任务查看者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.ManageMarketplaceApps]: {
-    label: "Manage Marketplace Apps",
+    label: "管理 Marketplace 应用",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.ProjectCreator]: {
-    label: "Project Creator",
+    label: "项目创建者",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.ScimOnly]: {
-    label: "SCIM Only",
+    label: "仅 SCIM",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.SecurityAdmin]: {
-    label: "Security Admin",
+    label: "安全管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.Stakeholder]: {
-    label: "Stakeholder",
+    label: "相关方",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.TeamAdmin]: {
-    label: "Team Admin",
+    label: "团队管理员",
     isEnterpriseOnly: true
   },
   [DbtPermissionsSet.WebhooksOnly]: {
-    label: "Webhooks Only",
+    label: "仅 Webhook",
     isEnterpriseOnly: true
   }
 };
@@ -702,10 +702,10 @@ export const DbtServiceTokenRotationSchema = z
     type: z.literal(SecretRotation.DbtServiceToken),
     parameters: z.object({
       permissionGrants: DbtTokenPermissionsSchema.array(),
-      tokenName: z.string().trim().min(1, "Token name required")
+      tokenName: z.string().trim().min(1, "令牌名称为必填项")
     }),
     secretsMapping: z.object({
-      serviceToken: z.string().trim().min(1, "Service Token required")
+      serviceToken: z.string().trim().min(1, "必须提供服务令牌")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -713,10 +713,10 @@ export const FireworksApiKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.FireworksApiKey),
     parameters: z.object({
-      serviceAccountUserId: z.string().trim().min(1, "Service account required")
+      serviceAccountUserId: z.string().trim().min(1, "服务账户为必填项")
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API key name required")
+      apiKey: z.string().trim().min(1, "API 密钥名称为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -728,12 +728,12 @@ export const GcpServiceAccountKeyRotationSchema = z
       serviceAccountEmail: z
         .string()
         .trim()
-        .min(1, "Service Account Email required")
+        .min(1, "服务账户邮箱为必填项")
         .max(GCP_SERVICE_ACCOUNT_EMAIL_MAX_LENGTH)
-        .email("Service Account Email must be a valid email address")
+        .email("服务账户邮箱必须是有效的电子邮箱地址")
     }),
     secretsMapping: z.object({
-      serviceAccountKey: z.string().trim().min(1, "Service Account Key secret name required")
+      serviceAccountKey: z.string().trim().min(1, "必须填写服务账户密钥的名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -741,13 +741,13 @@ export const HpIloRotationSchema = z
   .object({
     type: z.literal(SecretRotation.HpIloLocalAccount),
     parameters: z.object({
-      username: z.string().trim().min(1, "Username is required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
       rotationMethod: z.nativeEnum(HpIloRotationMethod).optional(),
       passwordRequirements: PasswordRequirementsSchema.optional()
     }),
     secretsMapping: z.object({
-      username: z.string().min(1, "Username mapping is required"),
-      password: z.string().min(1, "Password mapping is required")
+      username: z.string().min(1, "用户名映射为必填项"),
+      password: z.string().min(1, "密码映射为必填项")
     }),
     temporaryParameters: z
       .object({
@@ -778,10 +778,10 @@ export const LiteLLMApiKeyRotationSchema = z
       name: z
         .string()
         .trim()
-        .min(1, "Key name required")
+        .min(1, "必须填写密钥名称")
         .max(
           LITELLM_API_KEY_NAME_MAX_LENGTH,
-          `Key name must be ${LITELLM_API_KEY_NAME_MAX_LENGTH} characters or fewer`
+          `键名长度不得超过 ${LITELLM_API_KEY_NAME_MAX_LENGTH} 个字符`
         ),
       additionalOptions: z
         .string()
@@ -835,7 +835,7 @@ export const LiteLLMApiKeyRotationSchema = z
       models: z.array(z.string().trim()).optional()
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -843,11 +843,11 @@ export const OktaClientSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.OktaClientSecret),
     parameters: z.object({
-      clientId: z.string().trim().min(1, "App ID required")
+      clientId: z.string().trim().min(1, "应用 ID 为必填项")
     }),
     secretsMapping: z.object({
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -859,10 +859,10 @@ export const OpenRouterApiKeyRotationSchema = z
       name: z
         .string()
         .trim()
-        .min(1, "Key name required")
+        .min(1, "必须填写密钥名称")
         .max(
           OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH,
-          `Key name must be ${OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH} characters or fewer`
+          `键名长度不得超过 ${OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH} 个字符`
         ),
       workspaceId: z.string().trim().optional(),
       limit: z.number().positive().optional().nullable(),
@@ -870,7 +870,7 @@ export const OpenRouterApiKeyRotationSchema = z
       includeByokInLimit: z.boolean().optional().nullable()
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -879,18 +879,18 @@ export const OpenAIServiceAccountRotationSchema = z
   .object({
     type: z.literal(SecretRotation.OpenAIServiceAccount),
     parameters: z.object({
-      projectId: z.string().trim().min(1, "Project required"),
+      projectId: z.string().trim().min(1, "项目为必填项"),
       name: z
         .string()
         .trim()
-        .min(1, "Service account name required")
+        .min(1, "必须填写服务账户名称")
         .max(
           OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH,
-          `Service account name must be ${OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH} characters or fewer`
+          `服务账户名称不得超过 ${OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH} 个字符`
         )
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -905,11 +905,11 @@ export const RedisCredentialsRotationSchema = z
     type: z.literal(SecretRotation.RedisCredentials),
     parameters: z.object({
       passwordRequirements: PasswordRequirementsSchema.optional(),
-      permissionScope: z.string().trim().min(1, "Permission scope is required")
+      permissionScope: z.string().trim().min(1, "权限范围为必填项")
     }),
     secretsMapping: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -917,12 +917,12 @@ export const SalesforceOauthCredentialsRotationSchema = z
   .object({
     type: z.literal(SecretRotation.SalesforceOauthCredentials),
     parameters: z.object({
-      appId: z.string().trim().min(1, "App required"),
-      appName: z.string().trim().min(1, "App required")
+      appId: z.string().trim().min(1, "应用为必填项"),
+      appName: z.string().trim().min(1, "应用为必填项")
     }),
     secretsMapping: z.object({
-      consumerKey: z.string().trim().min(1, "Consumer Key required"),
-      consumerSecret: z.string().trim().min(1, "Consumer Secret required")
+      consumerKey: z.string().trim().min(1, "Consumer Key 为必填项"),
+      consumerSecret: z.string().trim().min(1, "Consumer Secret 为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -930,12 +930,12 @@ export const SnowflakeUserKeyPairRotationSchema = z
   .object({
     type: z.literal(SecretRotation.SnowflakeUserKeyPair),
     parameters: z.object({
-      username: z.string().trim().min(1, "User required"),
+      username: z.string().trim().min(1, "用户为必填项"),
       modulusLength: z.union([z.literal(2048), z.literal(4096)])
     }),
     secretsMapping: z.object({
-      privateKey: z.string().trim().min(1, "Private Key required"),
-      publicKey: z.string().trim().min(1, "Public Key required")
+      privateKey: z.string().trim().min(1, "需要私钥"),
+      publicKey: z.string().trim().min(1, "公钥为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -943,16 +943,16 @@ export const StripeApiKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.StripeApiKey),
     parameters: z.object({
-      permissions: z.string().trim().array().min(1, "Grant at least one permission"),
+      permissions: z.string().trim().array().min(1, "请至少授予一项权限"),
       keyName: z
         .string()
         .trim()
-        .max(80, "Key name must be 80 characters or fewer")
+        .max(80, "密钥名称不能超过 80 个字符")
         .optional()
         .transform((keyName) => keyName || undefined)
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -960,11 +960,11 @@ export const SupabaseApiKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.SupabaseApiKey),
     parameters: z.object({
-      projectRef: z.string().trim().min(1, "Project reference required"),
+      projectRef: z.string().trim().min(1, "项目引用为必填项"),
       keyType: z.nativeEnum(SupabaseApiKeyType)
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);
@@ -972,14 +972,14 @@ export const UnixLinuxLocalAccountRotationSchema = z
   .object({
     type: z.literal(SecretRotation.UnixLinuxLocalAccount),
     parameters: z.object({
-      username: z.string().trim().min(1, "Username required"),
+      username: z.string().trim().min(1, "用户名为必填项"),
       passwordRequirements: PasswordRequirementsSchema.optional(),
       rotationMethod: z.nativeEnum(UnixLinuxLocalAccountRotationMethod).optional(),
       useSudo: z.boolean().default(false).optional()
     }),
     secretsMapping: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     }),
     temporaryParameters: z
       .object({
@@ -1006,35 +1006,35 @@ export const WindowsLocalAccountRotationSchema = z
       username: z
         .string()
         .trim()
-        .min(1, "Username required")
+        .min(1, "用户名为必填项")
         .max(
           SMB_VALIDATION_LIMITS.MAX_WINDOWS_USERNAME_LENGTH,
-          "Username too long - Windows local accounts are limited to 20 characters"
+          "用户名过长 - Windows 本地账户最多支持 20 个字符"
         )
         .refine((val) => SMB_USERNAME_REGEX.test(val), {
           message:
-            "Username can only contain alphanumeric characters, underscores, hyphens, and periods"
+            "用户名只能包含字母、数字、下划线、连字符和英文句点"
         })
         .refine((val) => !val.startsWith("-") && !val.startsWith(".") && !val.endsWith("."), {
-          message: "Username cannot start with a hyphen or period, and cannot end with a period"
+          message: "用户名不能以连字符或英文句点开头，也不能以英文句点结尾"
         })
         .refine((val) => !WINDOWS_PRIVILEGED_ACCOUNTS.includes(val.toLowerCase()), {
           message:
-            "Cannot rotate passwords for privileged system accounts (Administrator, SYSTEM, Guest, DefaultAccount)"
+            "无法轮换特权系统账户（Administrator、SYSTEM、Guest、DefaultAccount）的密码"
         }),
       passwordRequirements: WindowsPasswordRequirementsSchema.optional(),
       rotationMethod: z.nativeEnum(WindowsLocalAccountRotationMethod).optional()
     }),
     secretsMapping: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     }),
     temporaryParameters: z
       .object({
         password: z
           .string()
           .refine((val) => !val || validateSmbPassword(val), {
-            message: "Password cannot contain: semicolons, spaces, quotes, or pipes"
+            message: "密码不能包含：分号、空格、引号或竖线"
           })
           .optional()
       })

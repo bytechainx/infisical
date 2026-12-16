@@ -36,7 +36,7 @@ export function ResourceCount({
               <span>{importCount}</span>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Total import count matching filters</TooltipContent>
+          <TooltipContent>符合筛选条件的导入总数</TooltipContent>
         </Tooltip>
       )}
       {folderCount > 0 && (
@@ -47,7 +47,7 @@ export function ResourceCount({
               <span>{folderCount}</span>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Total folder count matching filters</TooltipContent>
+          <TooltipContent>符合筛选条件的文件夹总数</TooltipContent>
         </Tooltip>
       )}
       {dynamicSecretCount > 0 && (
@@ -58,7 +58,7 @@ export function ResourceCount({
               <span>{dynamicSecretCount}</span>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Total dynamic secret count matching filters</TooltipContent>
+          <TooltipContent>符合筛选条件的动态密钥总数</TooltipContent>
         </Tooltip>
       )}
       {secretRotationCount > 0 && (
@@ -69,7 +69,7 @@ export function ResourceCount({
               <span>{secretRotationCount}</span>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Total secret rotation count matching filters</TooltipContent>
+          <TooltipContent>符合筛选条件的密钥轮换总数</TooltipContent>
         </Tooltip>
       )}
       {proxiedServiceCount > 0 && (
@@ -80,7 +80,7 @@ export function ResourceCount({
               <span>{proxiedServiceCount}</span>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Total proxied service count matching filters</TooltipContent>
+          <TooltipContent>符合筛选条件的代理服务总数</TooltipContent>
         </Tooltip>
       )}
       {secretCount > 0 && (
@@ -91,7 +91,7 @@ export function ResourceCount({
               <span>{secretCount}</span>
             </div>
           </TooltipTrigger>
-          <TooltipContent>Total secret count matching filters</TooltipContent>
+          <TooltipContent>符合筛选条件的密钥总数</TooltipContent>
         </Tooltip>
       )}
     </div>

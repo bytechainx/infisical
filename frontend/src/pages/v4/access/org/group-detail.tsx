@@ -173,22 +173,21 @@ const AddMembersDialog = ({
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Add group members</DialogTitle>
+          <DialogTitle>添加用户组成员</DialogTitle>
         </DialogHeader>
         {oidcManaged && (
           <Alert tone="info">
-            Users in this group come from your OIDC provider. Only machine identities can be added
-            here.
+            此用户组中的用户来自您的 OIDC 提供商。此处仅可添加机器身份。
           </Alert>
         )}
-        <Field label={oidcManaged ? "Machine identities" : "Members"}>
+        <Field label={oidcManaged ? "机器身份" : "成员"}>
           <MultiSelect
-            label={oidcManaged ? "Machine identities" : "Members"}
+            label={oidcManaged ? "机器身份" : "成员"}
             searchable
             placeholder={
               options.length
-                ? `Search and select ${oidcManaged ? "machine identities" : "users or machine identities"}...`
-                : `All ${noun} are already in the group`
+                ? `搜索并选择 ${oidcManaged ? "machine identities" : "users or machine identities"}...`
+                : `所有 ${noun} 均已在该用户组中`
             }
             disabled={!options.length}
             options={options}
@@ -198,7 +197,7 @@ const AddMembersDialog = ({
         </Field>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="primary"
@@ -206,7 +205,7 @@ const AddMembersDialog = ({
             loading={pending}
             onClick={assign}
           >
-            {count ? `Assign ${plural(count)}` : "Assign members"}
+            {count ? `分配 ${plural(count)}` : "分配成员"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -256,17 +255,17 @@ const RemoveMemberDialog = ({
   };
   return (
     <AlertDialog open={Boolean(member)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {`Are you sure you want to remove ${member ? (memberEmail(member) ?? memberName(member)) : ""} from the group?`}
+            {`确定要将 ${member ? (memberEmail(member) ?? memberName(member)) : ""} 从用户组中移除吗？`}
           </AlertDialogTitle>
           <AlertDialogDescription>
-            They lose any access granted through this group.
+            他们将失去通过此用户组获得的所有访问权限。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -274,7 +273,7 @@ const RemoveMemberDialog = ({
               onClose();
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -322,13 +321,13 @@ const GroupMembersSection = ({
       disabledReason={canEdit ? undefined : RESTRICTED}
       onClick={() => setAdding(true)}
     >
-      Add member
+      添加成员
     </Button>
   );
   const columns: DataTableColumn<TGroupMember>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (member) => {
@@ -339,7 +338,7 @@ const GroupMembersSection = ({
             <span
               className={css.typeIcon}
               role="img"
-              aria-label={isUser ? "User" : "Machine identity"}
+              aria-label={isUser ? "用户" : "机器身份"}
             >
               <Icon name={isUser ? "user" : "machine"} size="var(--cipher-size-icon-small)" />
             </span>
@@ -349,7 +348,7 @@ const GroupMembersSection = ({
         );
       }
     },
-    { id: "added", header: "Added on", render: (member) => formatDate(member.joinedGroupAt) }
+    { id: "added", header: "添加于", render: (member) => formatDate(member.joinedGroupAt) }
   ];
 
   const rowActions: DataTableRowActions<TGroupMember> = {
@@ -361,8 +360,8 @@ const GroupMembersSection = ({
       >
         <Icon name="trash" />
         {member.type === GroupMemberType.USER
-          ? "Remove user from group"
-          : "Remove identity from group"}
+          ? "从用户组中移除用户"
+          : "从用户组中移除身份"}
       </DropdownMenuItem>
     )
   };
@@ -371,7 +370,7 @@ const GroupMembersSection = ({
     <>
       <Card
         variant="framed"
-        title="Group members"
+        title="用户组成员"
         action={
           <Inline gap={8} wrap={false}>
             <ListToolbar
@@ -380,12 +379,12 @@ const GroupMembersSection = ({
                 setSearch(value);
                 setPage(1);
               }}
-              placeholder="Search members"
+              placeholder="搜索成员"
               filter={{
-                label: "Filter by member type",
+                label: "按成员类型筛选",
                 options: [
-                  { value: FilterMemberType.USERS, label: "Users" },
-                  { value: FilterMemberType.MACHINE_IDENTITIES, label: "Machine identities" }
+                  { value: FilterMemberType.USERS, label: "用户" },
+                  { value: FilterMemberType.MACHINE_IDENTITIES, label: "机器身份" }
                 ],
                 selected: kinds,
                 onToggle: (kind) => {
@@ -403,7 +402,7 @@ const GroupMembersSection = ({
         }
       >
         <DataTable
-          label={`Members of ${group.name}`}
+          label={`${group.name} 的成员`}
           rows={members}
           columns={columns}
           rowActions={isLinked ? undefined : rowActions}
@@ -442,7 +441,7 @@ const GroupMembersSection = ({
                 }}
               />
             ) : (
-              <EmptyState size="sm" icon="user" title="This group does not have any members" />
+              <EmptyState size="sm" icon="user" title="此用户组没有任何成员" />
             )
           }
         />
@@ -468,7 +467,7 @@ export const OrgGroupDetail = () => {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const back = () => go(accessLinks.org(orgId, OrgAccessControlTabSections.Groups));
-  if (permissionPending || isPending) return <Loader size="page" label="Loading group" />;
+  if (permissionPending || isPending) return <Loader size="page" label="正在加载用户组" />;
   if (!permission.can(OrgPermissionGroupActions.Read, OrgPermissionSubjects.Groups))
     return (
       <AccessRestricted
@@ -480,10 +479,10 @@ export const OrgGroupDetail = () => {
     return (
       <EmptyState
         icon="user"
-        title="Group not found"
+        title="未找到用户组"
         actions={
           <Button variant="outline" onClick={back}>
-            Back to groups
+            返回用户组
           </Button>
         }
       />
@@ -497,7 +496,7 @@ export const OrgGroupDetail = () => {
           scope={scope}
           breadcrumb={[
             {
-              label: "Organization groups",
+              label: "组织用户组",
               link: go.link(accessLinks.org(orgId, OrgAccessControlTabSections.Groups))
             }
           ]}
@@ -506,18 +505,18 @@ export const OrgGroupDetail = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" iconRight="more">
-                  Options
+                  选项
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem
                   onSelect={async () => {
                     if (await copyText(group.id))
-                      toast({ tone: "neutral", title: "Group ID copied to clipboard" });
+                      toast({ tone: "neutral", title: "用户组 ID 已复制到剪贴板" });
                   }}
                 >
                   <Icon name="copy" />
-                  Copy group ID
+                  复制组 ID
                 </DropdownMenuItem>
                 {!isLinked && (
                   <DropdownMenuItem
@@ -525,7 +524,7 @@ export const OrgGroupDetail = () => {
                     onSelect={() => setEditing(true)}
                   >
                     <Icon name="pencil" />
-                    Edit group
+                    编辑用户组
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
@@ -539,7 +538,7 @@ export const OrgGroupDetail = () => {
                   onSelect={() => setDeleting(true)}
                 >
                   <Icon name="trash" />
-                  {isLinked ? "Unlink group" : "Delete group"}
+                  {isLinked ? "取消关联用户组" : "删除用户组"}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -550,11 +549,11 @@ export const OrgGroupDetail = () => {
           aside={
             <Card
               variant="framed"
-              title="Details"
+              title="详情"
               action={
                 !isLinked && (
                   <EditDetailsButton
-                    label="Edit group"
+                    label="编辑用户组"
                     allowed={canEdit}
                     onClick={() => setEditing(true)}
                   />
@@ -574,7 +573,7 @@ export const OrgGroupDetail = () => {
                       copyLabel="Copy group ID to clipboard"
                     />
                   ],
-                  ["Slug", <CopyValue key="slug" value={group.slug} label="Copy slug" />],
+                  ["Slug", <CopyValue key="slug" value={group.slug} label="复制 Slug" />],
                   ["Organization role", orgRoleName(roles, group)],
                   ["Created", formatDate(group.createdAt)]
                 ]}
@@ -608,17 +607,17 @@ export const OrgGroupDetail = () => {
         />
       )}
       <AlertDialog open={deleting} onOpenChange={setDeleting}>
-        <AlertDialogContent tone="danger" confirmText={isLinked ? "unlink" : "delete"}>
+        <AlertDialogContent tone="danger" confirmText={isLinked ? "取消关联" : "删除"}>
           <AlertDialogHeader>
             <AlertDialogTitle>
               {isLinked
-                ? `Are you sure you want to unlink the group "${group.name}" from this sub-organization?`
-                : `Are you sure you want to delete the group named ${group.name}?`}
+                ? `确定要取消用户组“${group.name}”与此子组织的关联吗？`
+                : `确定要删除名为 ${group.name} 的用户组吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+            <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -636,7 +635,7 @@ export const OrgGroupDetail = () => {
                 }
               }}
             >
-              {isLinked ? "Unlink" : "Delete"}
+              {isLinked ? "取消关联" : "删除"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

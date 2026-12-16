@@ -40,7 +40,7 @@ type Props = {
 
 const schema = z
   .object({
-    name: z.string().min(1, "Name required"),
+    name: z.string().min(1, "名称为必填项"),
     description: z.string(),
     slug: slugSchema({ min: 1 })
   })
@@ -98,7 +98,7 @@ const Content = ({ role, onClose }: ContentProps) => {
 
     createNotification({
       type: "success",
-      text: `Project role "${form.name}" duplicated`
+      text: `已复制项目角色“${form.name}”`
     });
 
     navigate({
@@ -121,9 +121,9 @@ const Content = ({ role, onClose }: ContentProps) => {
         className="flex min-h-0 flex-1 flex-col"
       >
         <SheetHeader>
-          <SheetTitle>Duplicate Role</SheetTitle>
+          <SheetTitle>复制角色</SheetTitle>
           <SheetDescription>
-            Create a new role with the same permissions as {role.name}.
+            创建一个新角色，其权限与以下角色相同： {role.name}.
           </SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 thin-scrollbar flex-1 flex-col overflow-y-auto p-4">
@@ -133,11 +133,11 @@ const Content = ({ role, onClose }: ContentProps) => {
               name="name"
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="duplicate-project-role-name">Name</FieldLabel>
+                  <FieldLabel htmlFor="duplicate-project-role-name">名称</FieldLabel>
                   <Input
                     {...field}
                     id="duplicate-project-role-name"
-                    placeholder="Billing Team"
+                    placeholder="账单团队"
                     autoComplete="off"
                     data-1p-ignore
                     isError={Boolean(error)}
@@ -159,11 +159,11 @@ const Content = ({ role, onClose }: ContentProps) => {
               name="slug"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="duplicate-project-role-slug">Slug</FieldLabel>
+                  <FieldLabel htmlFor="duplicate-project-role-slug">标识</FieldLabel>
                   <Input
                     {...field}
                     id="duplicate-project-role-slug"
-                    placeholder="billing"
+                    placeholder="账单"
                     autoComplete="off"
                     data-1p-ignore
                     isError={Boolean(error)}
@@ -177,11 +177,11 @@ const Content = ({ role, onClose }: ContentProps) => {
               name="description"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="duplicate-project-role-description">Description</FieldLabel>
+                  <FieldLabel htmlFor="duplicate-project-role-description">描述</FieldLabel>
                   <Input
                     {...field}
                     id="duplicate-project-role-description"
-                    placeholder="Manage billing settings"
+                    placeholder="管理账单设置"
                     autoComplete="off"
                     data-1p-ignore
                     isError={Boolean(error)}
@@ -195,11 +195,11 @@ const Content = ({ role, onClose }: ContentProps) => {
         <SheetFooter className="justify-end border-t">
           <SheetClose asChild>
             <Button variant="ghost" isDisabled={isSubmitting}>
-              Cancel
+              取消
             </Button>
           </SheetClose>
           <Button type="submit" variant={scopeVariant} isPending={isSubmitting}>
-            Duplicate Role
+            复制角色
           </Button>
         </SheetFooter>
       </form>
@@ -229,12 +229,12 @@ export const DuplicateProjectRoleModal = ({ isOpen, onOpenChange, roleSlug }: Pr
         {isPending ? (
           <div className="flex min-h-0 flex-1 flex-col">
             <SheetHeader>
-              <SheetTitle>Duplicate Role</SheetTitle>
+              <SheetTitle>复制角色</SheetTitle>
               <SheetDescription>
-                Create a new role with the same permissions as the selected role.
+                创建一个与所选角色权限相同的新角色。
               </SheetDescription>
             </SheetHeader>
-            <div className="flex flex-col gap-4 p-4" aria-label="Loading role" aria-busy="true">
+            <div className="flex flex-col gap-4 p-4" aria-label="正在加载角色" aria-busy="true">
               <Skeleton className="h-14 w-full" />
               <Skeleton className="h-14 w-full" />
               <Skeleton className="h-14 w-full" />
@@ -245,15 +245,15 @@ export const DuplicateProjectRoleModal = ({ isOpen, onOpenChange, roleSlug }: Pr
         ) : (
           <div className="flex min-h-0 flex-1 flex-col">
             <SheetHeader>
-              <SheetTitle>Duplicate Role</SheetTitle>
-              <SheetDescription>We could not load the selected role.</SheetDescription>
+              <SheetTitle>复制角色</SheetTitle>
+              <SheetDescription>无法加载所选角色。</SheetDescription>
             </SheetHeader>
             <p className="p-4 text-sm text-danger">
-              Could not find a role with the slug &quot;{roleSlug}&quot;.
+              未找到 Slug 为 "{roleSlug}&quot;.
             </p>
             <SheetFooter className="justify-end border-t">
               <SheetClose asChild>
-                <Button variant="ghost">Close</Button>
+                <Button variant="ghost">关闭</Button>
               </SheetClose>
             </SheetFooter>
           </div>

@@ -19,16 +19,16 @@ export const ViewDatadogApiKeyRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="API Key ID">{activeCredentials?.apiKeyId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="API Key">
+          <CredentialDisplay label="API 密钥 ID">{activeCredentials?.apiKeyId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="API 密钥">
             {activeCredentials?.apiKey}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="API Key ID">{inactiveCredentials?.apiKeyId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="API Key">
+          <CredentialDisplay label="API 密钥 ID">{inactiveCredentials?.apiKeyId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="API 密钥">
             {inactiveCredentials?.apiKey}
           </CredentialDisplay>
         </>

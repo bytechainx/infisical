@@ -17,24 +17,24 @@ export const ZabbixSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{scope}</DetailValue>
       </Detail>
       {scope === ZabbixSyncScope.Host && (
         <>
           <Detail>
-            <DetailLabel>Host ID</DetailLabel>
+            <DetailLabel>主机 ID</DetailLabel>
             <DetailValue>{hostId}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Host Name</DetailLabel>
+            <DetailLabel>主机名</DetailLabel>
             <DetailValue>{hostName}</DetailValue>
           </Detail>
         </>
       )}
       <Detail>
-        <DetailLabel>Macro Type</DetailLabel>
-        <DetailValue>{isTextMacro(macroType) ? "Text" : "Secret"}</DetailValue>
+        <DetailLabel>宏类型</DetailLabel>
+        <DetailValue>{isTextMacro(macroType) ? "文本" : "密钥"}</DetailValue>
       </Detail>
     </>
   );

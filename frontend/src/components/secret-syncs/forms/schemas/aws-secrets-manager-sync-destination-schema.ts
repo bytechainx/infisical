@@ -11,8 +11,8 @@ const AwsSecretsManagerSyncBaseSchema = BaseSecretSyncSchema(
   z.object({
     keyId: z
       .string()
-      .max(256, "KMS key must be 256 characters or fewer")
-      .regex(/^[a-zA-Z0-9:/_-]+$/, "KMS key can only contain letters, numbers, and : / _ -")
+      .max(256, "KMS 密钥不能超过 256 个字符")
+      .regex(/^[a-zA-Z0-9:/_-]+$/, "KMS 密钥只能包含字母、数字以及 : / _ -")
       .optional(),
     tags: z
       .object({
@@ -20,17 +20,17 @@ const AwsSecretsManagerSyncBaseSchema = BaseSecretSyncSchema(
           .string()
           .regex(
             /^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$/u,
-            "Keys can only contain Unicode letters, digits, white space and any of the following: _.:/=+@-"
+            "键只能包含 Unicode 字母、数字、空格以及以下任意字符：_.:/=+@-"
           )
-          .min(1, "Key required")
-          .max(128, "Tag key cannot exceed 128 characters"),
+          .min(1, "密钥为必填项")
+          .max(128, "标签键不能超过 128 个字符"),
         value: z
           .string()
           .regex(
             /^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$/u,
-            "Values can only contain Unicode letters, digits, white space and any of the following: _.:/=+@-"
+            "值只能包含 Unicode 字母、数字、空格及以下任意字符：_.:/=+@-"
           )
-          .max(256, "Tag value cannot exceed 256 characters")
+          .max(256, "标签值不能超过 256 个字符")
       })
       .array()
       .max(50)
@@ -57,15 +57,15 @@ export const AwsSecretsManagerSyncDestinationSchema = AwsSecretsManagerSyncBaseS
             .string()
             .regex(
               /^[a-zA-Z0-9/_+=.@-]+$/,
-              "Secret name must contain only alphanumeric characters and the characters /_+=.@-"
+              "密钥名称只能包含字母数字字符以及 /_+=.@-"
             )
-            .min(1, "Secret name is required")
-            .max(256, "Secret name cannot exceed 256 characters")
+            .min(1, "密钥名称为必填项")
+            .max(256, "密钥名称不能超过 256 个字符")
         })
       ])
       .and(
         z.object({
-          region: z.string().min(1, "Region required")
+          region: z.string().min(1, "区域为必填项")
         })
       )
   })

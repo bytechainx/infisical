@@ -69,7 +69,7 @@ const DatePickerInput = ({
           className="w-full justify-start text-left font-normal data-[empty=true]:text-muted"
         >
           <CalendarIcon className="mr-1.5 size-3.5" />
-          {selectedDate ? format(selectedDate, "MM/dd/yyyy") : <span>Pick a date</span>}
+          {selectedDate ? format(selectedDate, "MM/dd/yyyy") : <span>选择日期</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">
@@ -140,13 +140,13 @@ const FilterRow = ({
             <Input
               value={kvPair[0] || ""}
               onChange={(e) => onUpdate({ ...rule, value: [e.target.value, kvPair[1] || ""] })}
-              placeholder="Key"
+              placeholder="密钥"
               className="flex-1"
             />
             <Input
               value={kvPair[1] || ""}
               onChange={(e) => onUpdate({ ...rule, value: [kvPair[0] || "", e.target.value] })}
-              placeholder="Value (optional)"
+              placeholder="值（可选）"
               className="flex-1"
             />
           </div>
@@ -162,7 +162,7 @@ const FilterRow = ({
 
         return (
           <Combobox
-            aria-label={`${fieldDef.label} values`}
+            aria-label={`${fieldDef.label} 个值`}
             multiple
             value={selectedOptions}
             onValueChange={(opts) => {
@@ -217,7 +217,7 @@ const FilterRow = ({
             onChange={(e) =>
               onUpdate({ ...rule, value: e.target.value ? Number(e.target.value) : null })
             }
-            placeholder="Value"
+            placeholder="值"
             className="w-full"
           />
         );
@@ -226,7 +226,7 @@ const FilterRow = ({
           <Input
             value={(rule.value as string) || ""}
             onChange={(e) => onUpdate({ ...rule, value: e.target.value })}
-            placeholder="Value"
+            placeholder="值"
             className="w-full"
           />
         );
@@ -272,7 +272,7 @@ const FilterRow = ({
         variant="ghost"
         size="xs"
         onClick={onRemove}
-        aria-label="Remove filter"
+        aria-label="移除筛选器"
         className="mt-1.5 shrink-0 hover:text-danger"
       >
         <Trash2Icon />
@@ -334,24 +334,24 @@ export const FilterBuilder = ({
   return (
     <div className="space-y-3 p-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-foreground">Filters</span>
+        <span className="text-sm font-medium text-foreground">筛选条件</span>
         {rules.length > 0 && (
           <Button variant="ghost" size="xs" onClick={onClearAll} className="h-auto p-0 text-xs">
-            Clear all
+            全部清除
           </Button>
         )}
       </div>
 
       {rules.length === 0 ? (
         <p className="py-3 text-center text-xs text-muted">
-          No filters applied. Click &quot;Add filter&quot; to get started.
+          未应用任何筛选条件。点击“添加筛选条件”开始。
         </p>
       ) : (
         <div className="max-h-[40vh] space-y-1.5 overflow-y-auto">
           {rules.map((rule, index) => (
             <div key={rule.id}>
               {index > 0 && (
-                <div className="py-0.5 pl-1 text-[10px] font-medium text-muted uppercase">AND</div>
+                <div className="py-0.5 pl-1 text-[10px] font-medium text-muted uppercase">和</div>
               )}
               <FilterRow
                 rule={rule}
@@ -369,24 +369,24 @@ export const FilterBuilder = ({
 
       <Button variant="ghost" size="xs" onClick={handleAddRule} className="gap-1">
         <PlusIcon />
-        Add filter
+        添加筛选条件
       </Button>
 
       <div className="flex items-center justify-between border-t border-border pt-3">
         {onSaveView && (
           <Button variant="outline" size="xs" onClick={handleSaveWithValidation}>
-            Save as View...
+            另存为视图...
           </Button>
         )}
         <div className="ml-auto flex items-center gap-2">
           {hasEmptyRules && (
-            <span className="text-xs text-muted">Empty filters will be ignored</span>
+            <span className="text-xs text-muted">空过滤条件将被忽略</span>
           )}
           <Button variant="ghost" size="sm" onClick={onCancel}>
-            Cancel
+            取消
           </Button>
           <Button variant="project" size="sm" onClick={handleApplyWithValidation}>
-            Apply Filters
+            应用筛选条件
           </Button>
         </div>
       </div>

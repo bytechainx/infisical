@@ -221,7 +221,7 @@ const PermissionsTab = ({
       member: m,
       displayName:
         (m.groupId ? groupMap.get(m.groupId) : undefined) ?? m.groupId ?? "Unknown group",
-      subtitle: "Group",
+      subtitle: "组",
       source: PamMemberSource.Direct,
       kind: PamMemberKind.Group
     }));
@@ -231,7 +231,7 @@ const PermissionsTab = ({
         (m.identityId ? identityNameMap.get(m.identityId) : undefined) ??
         m.identityId ??
         "Unknown identity",
-      subtitle: "Machine Identity",
+      subtitle: "机器身份",
       source: PamMemberSource.Direct,
       kind: PamMemberKind.Identity
     }));
@@ -254,7 +254,7 @@ const PermissionsTab = ({
       member: m,
       displayName:
         (m.groupId ? groupMap.get(m.groupId) : undefined) ?? m.groupId ?? "Unknown group",
-      subtitle: "Group",
+      subtitle: "组",
       source: PamMemberSource.Inherited,
       kind: PamMemberKind.Group
     }));
@@ -264,7 +264,7 @@ const PermissionsTab = ({
         (m.identityId ? identityNameMap.get(m.identityId) : undefined) ??
         m.identityId ??
         "Unknown identity",
-      subtitle: "Machine Identity",
+      subtitle: "机器身份",
       source: PamMemberSource.Inherited,
       kind: PamMemberKind.Identity
     }));
@@ -278,7 +278,7 @@ const PermissionsTab = ({
 
   const handleRemove = (rm: ResolvedMember) => {
     const opts = {
-      onSuccess: () => createNotification({ type: "success", text: "Member removed" })
+      onSuccess: () => createNotification({ type: "success", text: "已移除成员" })
     };
     if (rm.kind === PamMemberKind.User && rm.member.userId) {
       removeUser.mutate({ accountId, userId: rm.member.userId }, opts);
@@ -329,31 +329,31 @@ const PermissionsTab = ({
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-base">
-            Direct Permissions
+            直接权限
             <Badge variant="pam">{directMembers.length}</Badge>
           </CardTitle>
           <CardDescription>
-            Users, groups, and identities granted access directly on this account.
+            直接被授予此账户访问权限的用户、用户组和身份。
           </CardDescription>
           <CardAction>
             <Button size="sm" variant="pam" onClick={() => setIsAssignOpen(true)}>
               <UserPlus className="mr-1.5 size-4" />
-              Assign Access
+              分配访问权限
             </Button>
           </CardAction>
         </CardHeader>
         <CardContent>
           {directMembers.length === 0 ? (
             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-              No members assigned to this account yet.
+              尚未向此账户分配任何成员。
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Assignee</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Expiry</TableHead>
+                  <TableHead>指派人</TableHead>
+                  <TableHead>角色</TableHead>
+                  <TableHead>过期时间</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -386,7 +386,7 @@ const PermissionsTab = ({
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label="Member actions"
+                                aria-label="成员操作"
                                 className="text-muted"
                               >
                                 <MoreHorizontal className="size-4" />
@@ -409,7 +409,7 @@ const PermissionsTab = ({
                                 }}
                               >
                                 <Pencil />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
@@ -417,7 +417,7 @@ const PermissionsTab = ({
                                 onClick={() => setRemoveTarget(rm)}
                               >
                                 <Trash2 />
-                                Remove
+                                移除
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -436,28 +436,28 @@ const PermissionsTab = ({
         <Card>
           <CardHeader className="border-b">
             <CardTitle className="text-base">
-              Inherited Permissions
+              继承的权限
               <Badge variant="pam">{inheritedMembers.length}</Badge>
             </CardTitle>
             <CardDescription>
-              Access inherited from the{" "}
+              访问权限继承自{" "}
               <button
                 type="button"
                 className="font-medium text-foreground hover:underline"
                 onClick={goToFolderPermissions}
               >
-                {folderName ?? "parent"}
+                {folderName ?? "父级"}
               </button>{" "}
-              folder. Manage these on the folder.
+              文件夹。请在文件夹上管理这些设置。
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Assignee</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Expiry</TableHead>
+                  <TableHead>指派人</TableHead>
+                  <TableHead>角色</TableHead>
+                  <TableHead>过期时间</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -661,7 +661,7 @@ const SettingsTab = ({
       {
         // oxlint-disable-next-line react/no-unstable-nested-components -- a callback that builds a toast, not a component
         onSuccess: async (result) => {
-          createNotification({ type: "success", text: "Overrides updated" });
+          createNotification({ type: "success", text: "覆盖项已更新" });
           const { corsProbeUrl } = result as { corsProbeUrl?: string | null };
           if (corsProbeUrl) {
             try {
@@ -669,9 +669,9 @@ const SettingsTab = ({
             } catch {
               createNotification(
                 {
-                  title: "Storage CORS not configured",
+                  title: "未配置存储 CORS",
                   type: "warning",
-                  text: "Session playback requires the bucket or storage account to allow GET requests from this origin.",
+                  text: "会话回放需要存储桶或存储账户允许来自此源的 GET 请求。",
                   callToAction: (
                     <a
                       href={PamDocsUrls.sessions.externalStorage}
@@ -679,7 +679,7 @@ const SettingsTab = ({
                       rel="noopener noreferrer"
                       className="text-xs underline"
                     >
-                      CORS setup docs
+                      CORS 配置文档
                     </a>
                   )
                 },
@@ -696,8 +696,8 @@ const SettingsTab = ({
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Settings</CardTitle>
-          <CardDescription>System configuration overrides.</CardDescription>
+          <CardTitle className="text-base">设置</CardTitle>
+          <CardDescription>系统配置覆盖项。</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div
@@ -710,21 +710,21 @@ const SettingsTab = ({
                 </div>
                 <div>
                   <p className="font-medium text-foreground">
-                    Gateway
+                    网关
                     {isGatewayOverriding && (
-                      <span className="ml-2 text-xs font-normal text-product-pam">(override)</span>
+                      <span className="ml-2 text-xs font-normal text-product-pam">（覆盖）</span>
                     )}
                   </p>
                   <p className="text-sm text-muted">
                     {isGatewayOverriding
-                      ? `Overriding the template default (${inheritedGatewayLabel}) for this account.`
-                      : `Inherited from ${account.templateName}: ${inheritedGatewayLabel}`}
+                      ? `正在为此账户覆盖模板默认值 (${inheritedGatewayLabel})。`
+                      : `继承自 ${account.templateName}：${inheritedGatewayLabel}`}
                   </p>
                 </div>
               </div>
               {isGatewayOverriding ? (
                 <Button type="button" size="sm" variant="ghost" onClick={removeGatewayOverride}>
-                  Remove Override
+                  移除覆盖
                 </Button>
               ) : (
                 <Button
@@ -734,7 +734,7 @@ const SettingsTab = ({
                   onClick={() => setShowGatewayPicker(true)}
                 >
                   <SquarePen className="mr-1.5 size-3.5" />
-                  Override
+                  覆盖
                 </Button>
               )}
             </div>
@@ -761,23 +761,23 @@ const SettingsTab = ({
                   </div>
                   <div>
                     <p className="font-medium text-foreground">
-                      Recording Settings
+                      记录设置
                       {isRecordingOverriding && (
                         <span className="ml-2 text-xs font-normal text-product-pam">
-                          (override)
+                          （覆盖）
                         </span>
                       )}
                     </p>
                     <p className="text-sm text-muted">
                       {isRecordingOverriding
-                        ? "Overriding the template recording config for this account."
-                        : `Inherited from ${account.templateName}: ${inheritedRecordingLabel}`}
+                        ? "正在为此账户覆盖模板的录制配置。"
+                        : `继承自 ${account.templateName}：${inheritedRecordingLabel}`}
                     </p>
                   </div>
                 </div>
                 {isRecordingOverriding ? (
                   <Button type="button" size="sm" variant="ghost" onClick={removeRecordingOverride}>
-                    Remove Override
+                    移除覆盖
                   </Button>
                 ) : (
                   <Button
@@ -787,7 +787,7 @@ const SettingsTab = ({
                     onClick={() => setShowRecordingPicker(true)}
                   >
                     <SquarePen className="mr-1.5 size-3.5" />
-                    Override
+                    覆盖
                   </Button>
                 )}
               </div>
@@ -797,17 +797,15 @@ const SettingsTab = ({
                   <Alert variant="warning">
                     <AlertTriangleIcon />
                     <AlertTitle>
-                      Changing {isAzureRecording ? "container" : "bucket"} affects existing
-                      recordings
+                      正在更改 {isAzureRecording ? "容器" : "存储桶"} 影响现有录制
                     </AlertTitle>
                     <AlertDescription>
-                      Existing recordings stay in the old{" "}
-                      {isAzureRecording ? "container" : "bucket"}. Copy them over under the same
-                      names to keep playing them back.
+                      现有录制内容将保留在旧的{" "}
+                      {isAzureRecording ? "容器" : "存储桶"}。请按相同名称将其复制过去，以便继续回放。
                     </AlertDescription>
                   </Alert>
                   <div>
-                    <p className="mb-1 text-sm text-muted">Connection</p>
+                    <p className="mb-1 text-sm text-muted">连接</p>
                     <RecordingConnectionPicker
                       value={recordingConnId}
                       onChange={(v) => setValue("recordingConnectionId", v, { shouldDirty: true })}
@@ -822,7 +820,7 @@ const SettingsTab = ({
                   <div className="grid grid-cols-2 gap-3">
                     <div className={hidesRegion ? "col-span-2" : undefined}>
                       <p className="mb-1 text-sm text-muted">
-                        {isAzureRecording ? "Container" : "S3 Bucket"}
+                        {isAzureRecording ? "容器" : "S3 存储桶"}
                       </p>
                       <Input
                         placeholder={isAzureRecording ? "pam-recordings" : "my-recordings-bucket"}
@@ -831,15 +829,15 @@ const SettingsTab = ({
                     </div>
                     {!hidesRegion && (
                       <div>
-                        <p className="mb-1 text-sm text-muted">Region</p>
+                        <p className="mb-1 text-sm text-muted">区域</p>
                         <Input placeholder="us-east-1" {...register("recordingRegion")} />
                       </div>
                     )}
                   </div>
                   <div>
                     <p className="mb-1 text-sm text-muted">
-                      {isAzureRecording ? "Blob name prefix" : "Key Prefix"}{" "}
-                      <span className="text-xs text-muted">(optional)</span>
+                      {isAzureRecording ? "Blob 名称前缀" : "密钥前缀"}{" "}
+                      <span className="text-xs text-muted">（可选）</span>
                     </p>
                     <Input placeholder="recordings/" {...register("recordingKeyPrefix")} />
                   </div>
@@ -859,7 +857,7 @@ const SettingsTab = ({
 const formatFieldValue = (field: TPamFieldDescriptor, value: unknown): ReactNode => {
   if (typeof value === "boolean") return value ? "Enabled" : "Disabled";
   if (field.widget === PamFieldWidget.Textarea) {
-    return <Badge variant="success">Configured</Badge>;
+    return <Badge variant="success">已配置</Badge>;
   }
   const str = String(value);
   if (str.length > 48) {
@@ -909,9 +907,9 @@ export const AccountDetailSheet = ({ isOpen, accountId, onOpenChange }: Props) =
 
   const metadata = account
     ? [
-        ...(account.description ? [{ label: "Description", value: account.description }] : []),
+        ...(account.description ? [{ label: "描述", value: account.description }] : []),
         {
-          label: "Template",
+          label: "模板",
           value: account.templateId ? (
             <Link
               to="/organizations/$orgId/pam/templates"
@@ -919,23 +917,23 @@ export const AccountDetailSheet = ({ isOpen, accountId, onOpenChange }: Props) =
               search={{ templateId: account.templateId }}
             >
               <Badge variant="neutral" className="cursor-pointer hover:bg-container-hover">
-                {account.templateName ?? "Template"}
+                {account.templateName ?? "模板"}
               </Badge>
             </Link>
           ) : (
-            <Badge variant="neutral">None</Badge>
+            <Badge variant="neutral">无</Badge>
           )
         },
         ...fieldRows(typeInfo?.connectionFields, conn),
         ...(account.credentials?.username
           ? [
               {
-                label: "Username",
+                label: "用户名",
                 value: <span className="font-mono">{String(account.credentials.username)}</span>
               }
             ]
           : []),
-        { label: "Created", value: formatDetailDate(account.createdAt) }
+        { label: "已创建", value: formatDetailDate(account.createdAt) }
       ]
     : [];
 

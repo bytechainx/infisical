@@ -54,16 +54,16 @@ const HEALTH: Partial<
   Record<PamHeartbeatStatus, { label: string; tone: "bad" | "warn"; tooltip: string }>
 > = {
   [PamHeartbeatStatus.InvalidCredentials]: {
-    label: "Out of sync",
+    label: "不同步",
     tone: "bad",
     tooltip:
-      "The stored credential no longer matches the target, so sessions and rotation will fail. Checks are paused until it is updated, since repeated failed logins can lock the account out."
+      "已存储的凭证与目标不再匹配，因此会话和轮换将会失败。为防止反复登录失败导致账户锁定，检查已暂停，直至凭证更新。"
   },
   [PamHeartbeatStatus.CannotCheck]: {
-    label: "Unreachable",
+    label: "不可达",
     tone: "warn",
     tooltip:
-      "The target could not be reached on the last check, so the credential's state is unknown."
+      "上次检查时无法访问目标，因此凭证状态未知。"
   }
 };
 
@@ -101,17 +101,17 @@ export const AccessState = ({ account }: { account: TPamAccountListItem }) => {
   if (account.accessStatus === PamAccessStatus.Pending)
     return (
       <StatusText reason="Your access request is awaiting approval." tone="warn" icon="clock">
-        Request pending
+        请求待处理
       </StatusText>
     );
   if (launchState(account).needsApproval)
-    return <StatusText icon="key">Approval required</StatusText>;
+    return <StatusText icon="key">需要审批</StatusText>;
   if (account.accessStatus !== PamAccessStatus.Granted || !account.grantExpiresAt) return null;
   if (new Date(account.grantExpiresAt).getTime() <= now)
-    return <StatusText icon="clock">Expired</StatusText>;
+    return <StatusText icon="clock">已过期</StatusText>;
   return (
     <StatusText tone="ok" icon="clock">
-      {`Expires in ${formatRemaining(account.grantExpiresAt, now)}`}
+      {`将在 ${formatRemaining(account.grantExpiresAt, now)} 后过期`}
     </StatusText>
   );
 };
@@ -134,7 +134,7 @@ const AccountBadges = ({
         <Tooltip
           content={
             <Stack gap={4}>
-              <span>This account can&apos;t be used yet.</span>
+              <span>此账户暂不可用。</span>
               {issues.map((issue) => (
                 <span key={issue}>{`${ISSUE_LABELS[issue]}.`}</span>
               ))}
@@ -142,7 +142,7 @@ const AccountBadges = ({
           }
         >
           <Badge tone="warn" tabIndex={0}>
-            Unavailable
+            不可用
           </Badge>
         </Tooltip>
       )}
@@ -151,7 +151,7 @@ const AccountBadges = ({
           reason="The latest discovery scan didn't find this account in the environment. It still works normally, including rotation and access, so delete it if it's really gone."
           tone="soft"
         >
-          Stale
+          已失效
         </Badge>
       )}
       {account.warnings.includes(PamAccountWarning.SessionLogMaskingDegraded) && (
@@ -159,7 +159,7 @@ const AccountBadges = ({
           reason="This account's template enables built-in detection, but the gateway serving it runs a version that doesn't support it. Recordings are masked by the template's custom patterns only until the gateway is upgraded."
           tone="warn"
         >
-          Partial masking
+          部分脱敏
         </Badge>
       )}
       {health && (
@@ -186,13 +186,13 @@ const SessionMenuItem = ({
     return (
       <DropdownMenuItem onSelect={onRequestAccess}>
         <Icon name={isPending ? "clock" : "key"} />
-        {isPending ? "Access request pending" : "Request access"}
+        {isPending ? "访问请求待处理" : "请求访问权限"}
       </DropdownMenuItem>
     );
   return (
     <DropdownMenuItem disabledReason={launchReason} onSelect={onLaunch}>
       <Icon name="terminal" />
-      Launch session
+      启动会话
     </DropdownMenuItem>
   );
 };
@@ -266,7 +266,7 @@ export const AccountName = ({
 };
 
 const copyId = async (kind: "Folder" | "Account", id: string) => {
-  if (await copyText(id)) toast({ tone: "ok", title: `${kind} ID copied to clipboard` });
+  if (await copyText(id)) toast({ tone: "ok", title: `已将 ${kind} ID 复制到剪贴板` });
 };
 
 export const AccountMenu = ({
@@ -300,7 +300,7 @@ export const AccountMenu = ({
     <>
       <DropdownMenuItem onSelect={() => copyId("Account", account.id)}>
         <Icon name="copy" />
-        Copy account ID
+        复制账户 ID
       </DropdownMenuItem>
       <SessionMenuItem
         account={account}
@@ -316,12 +316,12 @@ export const AccountMenu = ({
             onSelect={() => onRequestAccess(PamAccessType.Credential)}
           >
             <Icon name={isCredentialPending ? "clock" : "key"} />
-            {isCredentialPending ? "Credential request pending" : "Request credentials"}
+            {isCredentialPending ? "凭据请求待处理" : "请求凭据"}
           </DropdownMenuItem>
         ) : (
           <DropdownMenuItem onSelect={onViewCredentials}>
             <Icon name="eye" />
-            View credentials
+            查看凭据
           </DropdownMenuItem>
         ))}
       <DropdownMenuSeparator />
@@ -332,7 +332,7 @@ export const AccountMenu = ({
         onSelect={() => configureTab && onConfigure(configureTab.value)}
       >
         <Icon name="settings" />
-        Configure
+        配置
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem
@@ -345,7 +345,7 @@ export const AccountMenu = ({
         onSelect={onDelete}
       >
         <Icon name="trash" />
-        Delete account
+        删除账户
       </DropdownMenuItem>
     </>
   );
@@ -387,14 +387,14 @@ export const FolderMenu = ({
     <>
       <DropdownMenuItem onSelect={() => copyId("Folder", folder.id)}>
         <Icon name="copy" />
-        Copy folder ID
+        复制文件夹 ID
       </DropdownMenuItem>
       <DropdownMenuItem
         disabledReason={configureReason}
         onSelect={() => configureTab && onConfigure(configureTab.value)}
       >
         <Icon name="settings" />
-        Configure
+        配置
       </DropdownMenuItem>
       {onAddAccount && (
         <DropdownMenuItem
@@ -405,13 +405,13 @@ export const FolderMenu = ({
           onSelect={onAddAccount}
         >
           <Icon name="plus" />
-          Add account
+          添加账户
         </DropdownMenuItem>
       )}
       {onJoin && (
         <DropdownMenuItem disabledReason={joinReason} onSelect={onJoin}>
           <Icon name="user-plus" />
-          Join as admin
+          以管理员身份加入
         </DropdownMenuItem>
       )}
       <DropdownMenuSeparator />
@@ -424,7 +424,7 @@ export const FolderMenu = ({
         onSelect={onDelete}
       >
         <Icon name="trash" />
-        Delete folder
+        删除文件夹
       </DropdownMenuItem>
     </>
   );

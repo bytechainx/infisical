@@ -97,15 +97,15 @@ function getFilterPlaceholder(columnType: string, operator: FilterOperator): str
 
 const OPERATORS: { value: FilterOperator; label: string; needsValue: boolean }[] = [
   { value: "=", label: "equals", needsValue: true },
-  { value: "<>", label: "not equals", needsValue: true },
-  { value: ">", label: "greater than", needsValue: true },
-  { value: "<", label: "less than", needsValue: true },
-  { value: ">=", label: "greater or equal", needsValue: true },
-  { value: "<=", label: "less or equal", needsValue: true },
+  { value: "<>", label: "不等于", needsValue: true },
+  { value: ">", label: "大于", needsValue: true },
+  { value: "<", label: "小于", needsValue: true },
+  { value: ">=", label: "大于或等于", needsValue: true },
+  { value: "<=", label: "小于或等于", needsValue: true },
   { value: "LIKE", label: "like", needsValue: true },
   { value: "ILIKE", label: "ilike", needsValue: true },
-  { value: "IS NULL", label: "is null", needsValue: false },
-  { value: "IS NOT NULL", label: "is not null", needsValue: false },
+  { value: "IS NULL", label: "为空", needsValue: false },
+  { value: "IS NOT NULL", label: "不为空", needsValue: false },
   { value: "IN", label: "in", needsValue: true }
 ];
 
@@ -174,7 +174,7 @@ export const FilterPopover = ({
       <PopoverTrigger asChild>
         <Button variant="outline" size="xs" className="gap-1.5">
           <FilterIcon className="size-3" />
-          Filter
+          筛选
           {filters.length > 0 && (
             <span className="rounded-full bg-project/20 px-1.5 text-[10px] font-medium text-project">
               {filters.length}
@@ -184,16 +184,16 @@ export const FilterPopover = ({
       </PopoverTrigger>
       <PopoverContent className="w-[580px] p-3" align="start">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-sm font-medium text-foreground">Filters</span>
+          <span className="text-sm font-medium text-foreground">筛选条件</span>
           {draft.length > 0 && (
             <Button variant="ghost" size="xs" onClick={clearAll} className="h-auto p-0 text-xs">
-              Clear all
+              全部清除
             </Button>
           )}
         </div>
 
         {draft.length === 0 ? (
-          <p className="py-3 text-center text-xs text-muted">No filters applied</p>
+          <p className="py-3 text-center text-xs text-muted">未应用任何筛选条件</p>
         ) : (
           <div className="space-y-2">
             {draft.map((filter, index) => {
@@ -267,7 +267,7 @@ export const FilterPopover = ({
         <div className="mt-3 flex items-center justify-between">
           <Button variant="outline" size="xs" onClick={addFilter} className="gap-1">
             <PlusIcon className="size-3" />
-            Add filter
+            添加筛选条件
           </Button>
           <Button
             variant="info"
@@ -277,7 +277,7 @@ export const FilterPopover = ({
             className="gap-1"
           >
             <CheckIcon className="size-3" />
-            Apply
+            应用
           </Button>
         </div>
       </PopoverContent>

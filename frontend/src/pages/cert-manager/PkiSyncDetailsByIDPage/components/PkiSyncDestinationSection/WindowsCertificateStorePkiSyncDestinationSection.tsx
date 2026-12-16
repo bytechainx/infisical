@@ -13,26 +13,26 @@ export const WindowsCertificateStorePkiSyncDestinationSection = ({ pkiSync }: Pr
     <>
       {pkiSync.destinationConfig.host && (
         <Detail>
-          <DetailLabel>Target Host</DetailLabel>
+          <DetailLabel>目标主机</DetailLabel>
           <DetailValue className="wrap-anywhere">{pkiSync.destinationConfig.host}</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Certificate Store</DetailLabel>
+        <DetailLabel>证书存储</DetailLabel>
         <DetailValue>
           {WINDOWS_CERTIFICATE_STORE_LABELS[pkiSync.destinationConfig.store]}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Private Key Export</DetailLabel>
+        <DetailLabel>私钥导出</DetailLabel>
         <DetailValue>
-          {pkiSync.syncOptions.allowPrivateKeyExport ? "Allowed" : "Not allowed"}
+          {pkiSync.syncOptions.allowPrivateKeyExport ? "允许" : "不允许"}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Private Key Access</DetailLabel>
+        <DetailLabel>私钥访问权限</DetailLabel>
         <DetailValue className="wrap-anywhere">
-          {accounts.length ? accounts.map((a) => a.identity).join(", ") : "No accounts added"}
+          {accounts.length ? accounts.map((a) => a.identity).join(", ") : "未添加任何账户"}
         </DetailValue>
       </Detail>
     </>

@@ -27,21 +27,20 @@ export const NetScalerPkiSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              SSL vServer Name <span className="text-muted">(optional)</span>
+              SSL vServer 名称 <span className="text-muted">（可选）</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The name of the SSL virtual server to bind the certificate to. Leave empty to only
-                  upload the certificate without binding.
+                  要绑定证书的 SSL 虚拟服务器名称。留空则仅上传证书而不进行绑定。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
             <Input
               value={value ?? ""}
               onChange={onChange}
-              placeholder="e.g. vs-ssl-prod"
+              placeholder="例如 vs-ssl-prod"
               isError={Boolean(error)}
             />
             <FieldError errors={[error]} />

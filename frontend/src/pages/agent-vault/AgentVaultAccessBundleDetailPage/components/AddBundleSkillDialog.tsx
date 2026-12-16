@@ -83,7 +83,7 @@ export const AddBundleSkillDialog = ({
       if (added.length > 0) {
         createNotification({
           text:
-            added.length === 1 ? `Skill "${added[0].name}" added` : `${added.length} skills added`,
+            added.length === 1 ? `已添加技能“${added[0].name}”` : `已添加 ${added.length} 项技能`,
           type: "success"
         });
       }
@@ -106,14 +106,14 @@ export const AddBundleSkillDialog = ({
     >
       <DialogContent isPending={addSkill.isPending}>
         <DialogHeader>
-          <DialogTitle>Add Skills</DialogTitle>
+          <DialogTitle>添加技能</DialogTitle>
           <DialogDescription>
-            Agents running with this bundle get the skills the next time they start.
+            使用此访问包运行的 Agent 将在下次启动时获取这些技能。
           </DialogDescription>
         </DialogHeader>
 
         <Field>
-          <FieldLabel htmlFor="agent-vault-add-bundle-skills">Skills</FieldLabel>
+          <FieldLabel htmlFor="agent-vault-add-bundle-skills">技能</FieldLabel>
           <FieldContent>
             <Combobox<TAgentVaultSkill>
               id="agent-vault-add-bundle-skills"
@@ -131,10 +131,10 @@ export const AddBundleSkillDialog = ({
                   <span className="truncate text-xs text-muted">{option.description}</span>
                 </div>
               )}
-              placeholder="Pick skills"
-              searchPlaceholder="Search skills..."
+              placeholder="选择技能"
+              searchPlaceholder="搜索技能..."
               searchAriaLabel="Search skills"
-              emptyMessage={search ? "No skills match your search" : "No skills to add"}
+              emptyMessage={search ? "没有与您的搜索匹配的技能" : "没有可添加的技能"}
               modal
               isError={isOverLimit}
               onValueChange={setSkills}
@@ -154,13 +154,12 @@ export const AddBundleSkillDialog = ({
             />
             {isOverLimit ? (
               <FieldError>
-                An access bundle can have at most {AGENT_VAULT_MAX_SKILLS_PER_BUNDLE} skills. This
-                one has room for {roomLeft} more.
+                一个访问包最多可包含 {AGENT_VAULT_MAX_SKILLS_PER_BUNDLE} 项技能。当前还可添加 {roomLeft} 更多。
               </FieldError>
             ) : (
               isListTruncated && (
                 <FieldDescription>
-                  Search by name to find skills that are not listed.
+                  按名称搜索未列出的技能。
                 </FieldDescription>
               )
             )}
@@ -169,7 +168,7 @@ export const AddBundleSkillDialog = ({
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose} isDisabled={addSkill.isPending}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="av"
@@ -177,7 +176,7 @@ export const AddBundleSkillDialog = ({
             isDisabled={skills.length === 0 || isOverLimit}
             onClick={handleAdd}
           >
-            {skills.length > 1 ? `Add ${skills.length} Skills` : "Add Skill"}
+            {skills.length > 1 ? `添加 ${skills.length} 项技能` : "添加技能"}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -144,13 +144,13 @@ const settingsSchema = z
     allowedHosts: z.string().trim().max(1024),
     pollInterval: z
       .string()
-      .refine((value) => value.trim() !== "", "Poll interval is required")
+      .refine((value) => value.trim() !== "", "必须填写轮询间隔")
       .pipe(
         z.coerce
-          .number({ invalid_type_error: "Poll interval is required" })
-          .int("Poll interval must be a whole number of seconds")
-          .min(10, "Poll interval must be at least 10 seconds")
-          .max(300, "Poll interval must be at most 300 seconds")
+          .number({ invalid_type_error: "必须填写轮询间隔" })
+          .int("轮询间隔必须为整数秒")
+          .min(10, "轮询间隔不能少于 10 秒")
+          .max(300, "轮询间隔不能超过 300 秒")
       )
   })
   .superRefine((data, ctx) => {
@@ -161,13 +161,13 @@ const settingsSchema = z
 const TRAFFIC_CHOICES = [
   {
     value: AgentVaultTrafficPolicy.AnyHost,
-    title: "Any host",
-    description: "Allow requests to reach any host."
+    title: "任意主机",
+    description: "允许请求访问任意主机。"
   },
   {
     value: AgentVaultTrafficPolicy.ServiceHosts,
-    title: "Service hosts only",
-    description: "Only allow requests to reach hosts that the session's services cover."
+    title: "仅限服务主机",
+    description: "仅允许请求访问会话所涵盖服务对应的主机。"
   }
 ];
 
@@ -303,7 +303,7 @@ const ProxySettingsDialog = ({
     <Dialog open onOpenChange={(open) => !open && !pending && requestDiscard()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{proxy ? "Edit settings" : "Create proxy"}</DialogTitle>
+          <DialogTitle>{proxy ? "编辑设置" : "创建代理"}</DialogTitle>
         </DialogHeader>
         <form
           id="agent-vault-proxy"
@@ -324,7 +324,7 @@ const ProxySettingsDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={errors.name}>
+            <Field label="名称" error={errors.name}>
               <Input
                 value={draft.name}
                 maxLength={64}
@@ -333,16 +333,16 @@ const ProxySettingsDialog = ({
                 onChange={(event) => set("name")(event.target.value)}
               />
             </Field>
-            <Field label="Description" optional error={errors.description}>
+            <Field label="描述" optional error={errors.description}>
               <Input
                 value={draft.description}
                 maxLength={256}
-                placeholder="Egress for the staging cluster"
+                placeholder="Staging 集群的出站流量"
                 invalid={Boolean(errors.description)}
                 onChange={(event) => set("description")(event.target.value)}
               />
             </Field>
-            <Field label="Traffic policy" group>
+            <Field label="流量策略" group>
               <RadioGroup value={draft.trafficPolicy} onValueChange={set("trafficPolicy")}>
                 {TRAFFIC_CHOICES.map((choice) => (
                   <RadioGroupItem
@@ -356,9 +356,9 @@ const ProxySettingsDialog = ({
             </Field>
             {draft.trafficPolicy === AgentVaultTrafficPolicy.ServiceHosts && (
               <Field
-                label="Exceptions"
+                label="例外情况"
                 optional
-                description="Other hosts agents may reach, separated by commas."
+                description="代理可访问的其他主机，以逗号分隔。"
                 error={errors.allowedHosts}
               >
                 <Input
@@ -371,8 +371,8 @@ const ProxySettingsDialog = ({
               </Field>
             )}
             <Field
-              label="Poll interval"
-              description="How often the proxy refreshes its configuration, in seconds."
+              label="轮询间隔"
+              description="代理刷新配置的频率（单位：秒）。"
               error={errors.pollInterval}
             >
               <Input
@@ -394,10 +394,10 @@ const ProxySettingsDialog = ({
             }
             onClick={requestDiscard}
           >
-            Cancel
+            取消
           </Button>
           <Button variant="accent" type="submit" form="agent-vault-proxy" loading={pending}>
-            {proxy ? "Save" : "Create proxy"}
+            {proxy ? "保存" : "创建代理"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -420,26 +420,25 @@ const ProxyTokenDialog = ({
     <Dialog open={Boolean(proxyToken)} onOpenChange={onOpenChange}>
       <DialogContent onInteractOutside={(event) => event.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Proxy token</DialogTitle>
+          <DialogTitle>代理令牌</DialogTitle>
           <DialogDescription>
-            Start the proxy with this token. You can run it on as many machines as you need.
+            使用此令牌启动代理。您可以根据需要在任意多台机器上运行。
           </DialogDescription>
         </DialogHeader>
         <Stack gap={16}>
           <Alert tone="warn">
-            This token is shown only once. It works until you rotate it or revoke the proxy&apos;s
-            access.
+            此令牌仅显示一次。在您轮换令牌或撤销代理的访问权限之前，它一直有效。
           </Alert>
-          <CodeBlock code={token} label="Proxy token" />
+          <CodeBlock code={token} label="代理令牌" />
           <Tabs defaultValue="cli">
-            <TabsList aria-label="Deployment target">
+            <TabsList aria-label="部署目标">
               <TabsTrigger value="cli">CLI</TabsTrigger>
               <TabsTrigger value="systemd">systemd</TabsTrigger>
               <TabsTrigger value="docker">Docker</TabsTrigger>
               <TabsTrigger value="kubernetes">Kubernetes</TabsTrigger>
             </TabsList>
             <TabsContent value="cli">
-              <CodeBlock code={cliCommand(token, siteUrl)} label="Command" />
+              <CodeBlock code={cliCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="systemd">
               <Stack gap={8}>
@@ -454,16 +453,16 @@ const ProxyTokenDialog = ({
               </Stack>
             </TabsContent>
             <TabsContent value="docker">
-              <CodeBlock code={dockerCommand(token, siteUrl)} label="Command" />
+              <CodeBlock code={dockerCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="kubernetes">
-              <CodeBlock code={kubernetesManifest(token, siteUrl)} label="Manifest" />
+              <CodeBlock code={kubernetesManifest(token, siteUrl)} label="清单" />
             </TabsContent>
           </Tabs>
         </Stack>
         <DialogFooter>
           <Button variant="primary" onClick={() => onOpenChange(false)}>
-            Done
+            完成
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -480,18 +479,18 @@ const CONFIRM_COPY = {
   rotate: {
     title: (name: string) => `Rotate the token for ${name}?`,
     description:
-      "The current token stops working, and the proxy gets a new certificate authority. Restart the proxy with the new token. Agents that pin the proxy's fingerprint need the new one.",
+      "当前令牌将停止工作，且代理将获取新的证书颁发机构。请使用新令牌重启代理。固定了代理指纹的 Agent 需要更新为新指纹。",
     action: "Rotate"
   },
   revoke: {
     title: (name: string) => `Revoke ${name}?`,
     description:
-      "The proxy stops adding credentials to requests. To bring it back, rotate its token.",
+      "代理将停止向请求添加凭据。如需恢复，请轮换其令牌。",
     action: "Revoke access"
   },
   delete: {
     title: (name: string) => `Delete ${name}?`,
-    description: "The proxy stops adding credentials to requests. This cannot be undone.",
+    description: "代理将停止向请求添加凭据。此操作无法撤销。",
     action: "Delete"
   }
 };
@@ -511,20 +510,20 @@ const ProxyMenu = ({
     {canIssueTokens && (
       <DropdownMenuItem onSelect={() => onConfirm("rotate")}>
         <Icon icon={RefreshCwIcon} />
-        Rotate proxy token
+        轮换代理令牌
       </DropdownMenuItem>
     )}
     {canIssueTokens && (canRevoke || canDelete) && <DropdownMenuSeparator />}
     {canRevoke && (
       <DropdownMenuItem variant="destructive" onSelect={() => onConfirm("revoke")}>
         <Icon icon={BanIcon} />
-        Revoke access
+        撤销访问
       </DropdownMenuItem>
     )}
     {canDelete && (
       <DropdownMenuItem variant="destructive" onSelect={() => onConfirm("delete")}>
         <Icon name="trash" />
-        Delete proxy
+        删除代理
       </DropdownMenuItem>
     )}
   </>
@@ -583,7 +582,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
   const columns: DataTableColumn<TAgentVaultProxy>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -598,7 +597,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 136,
       render: (proxy) => <ProxyStatus proxy={proxy} />
     },
@@ -606,7 +605,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
       ? [
           {
             id: "trafficPolicy",
-            header: "Traffic policy",
+            header: "流量策略",
             width: 200,
             render: (proxy: TAgentVaultProxy) => <TrafficPolicy proxy={proxy} />
           } satisfies DataTableColumn<TAgentVaultProxy>
@@ -614,7 +613,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
       : []),
     {
       id: "ca",
-      header: "Certificate authority",
+      header: "证书颁发机构",
       width: 248,
       render: (proxy) =>
         proxy.rootCaFingerprint ? (
@@ -626,9 +625,9 @@ const Proxies = ({ projectId }: { projectId: string }) => {
             </Tooltip>
             <CopyButton
               value={proxy.rootCaFingerprint}
-              label="Copy certificate authority fingerprint"
+              label="复制证书颁发机构指纹"
             />
-            <Tooltip content="Download certificate authority">
+            <Tooltip content="下载证书颁发机构">
               <Button
                 variant="ghost"
                 size="icon-xs"
@@ -639,7 +638,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
                   downloadCa(proxy);
                 }}
               >
-                Download certificate authority
+                下载证书颁发机构
               </Button>
             </Tooltip>
           </Inline>
@@ -649,7 +648,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
       ? [
           {
             id: "createdAt",
-            header: "Created",
+            header: "已创建",
             sortable: true,
             width: 128,
             render: (proxy: TAgentVaultProxy) =>
@@ -666,7 +665,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
           inline: showsSettings
             ? [
                 {
-                  label: "Edit settings",
+                  label: "编辑设置",
                   icon: "pencil",
                   onSelect: (proxy) => setDialog({ proxy })
                 }
@@ -707,19 +706,19 @@ const Proxies = ({ projectId }: { projectId: string }) => {
     <>
       <Stack gap={24}>
         <PageHeader
-          title="Proxies"
-          description="Manage the proxies that your agents' requests go through."
+          title="代理"
+          description="管理您的 Agent 请求所经过的代理。"
           badges={<DocumentationLink href={AgentVaultDocs.proxies} subject="proxies" />}
           actions={
             canCreateProxies ? (
               <Button variant="accent" icon="plus" onClick={() => setDialog({})}>
-                Create proxy
+                创建代理
               </Button>
             ) : undefined
           }
         />
         <DataTable
-          label="Proxies"
+          label="代理"
           rows={proxies}
           columns={columns}
           loading={isPending || isPermissionPending}
@@ -736,12 +735,12 @@ const Proxies = ({ projectId }: { projectId: string }) => {
               size="sm"
               media="bare"
               icon="server"
-              title="No proxies yet"
-              description="Create a proxy and start it where agent traffic leaves your network."
+              title="暂无代理"
+              description="创建代理并在 Agent 流量离开您网络的位置启动它。"
               actions={
                 canCreateProxies ? (
                   <Button variant="outline" icon="plus" onClick={() => setDialog({})}>
-                    Create proxy
+                    创建代理
                   </Button>
                 ) : undefined
               }
@@ -750,7 +749,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Proxy pages"
+                label="代理页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -797,7 +796,7 @@ const Proxies = ({ projectId }: { projectId: string }) => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={isConfirmPending}
@@ -819,7 +818,7 @@ export const AgentVaultProxiesPage = () => {
   const { projectId } = useParams({ from: route });
   return (
     <TooltipProvider>
-      <PageTitle title="Proxies" />
+      <PageTitle title="代理" />
       <Proxies key={projectId} projectId={projectId} />
     </TooltipProvider>
   );

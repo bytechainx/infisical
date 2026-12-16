@@ -108,9 +108,9 @@ const PageContent = () => {
             <EmptyMedia variant="icon">
               <DatabaseIcon />
             </EmptyMedia>
-            <EmptyTitle>Data source not found</EmptyTitle>
+            <EmptyTitle>未找到数据源</EmptyTitle>
             <EmptyDescription>
-              Could not find a {details.name ?? "Secret Scanning"} data source with ID{" "}
+              未找到 {details.name ?? "密钥扫描"} ID 为{" "}
               {dataSourceId}.
             </EmptyDescription>
           </EmptyHeader>
@@ -139,7 +139,7 @@ const PageContent = () => {
 
   const handleCopyId = async () => {
     if (!(await copyToClipboardOrNotify(dataSource.id))) return;
-    createNotification({ text: "Data source ID copied to clipboard", type: "info" });
+    createNotification({ text: "数据源 ID 已复制到剪贴板", type: "info" });
   };
 
   const handleTriggerScan = async () => {
@@ -150,7 +150,7 @@ const PageContent = () => {
     });
 
     createNotification({
-      text: `Scan triggered for "${dataSource.name}"`,
+      text: `已触发对“${dataSource.name}”的扫描`,
       type: "success"
     });
   };
@@ -164,7 +164,7 @@ const PageContent = () => {
             backLink={
               <Link to="/organizations/$orgId/secret-scanning/data-sources" params={{ orgId }}>
                 <ChevronLeftIcon size={16} />
-                Data Sources
+                数据源
               </Link>
             }
             title={
@@ -174,7 +174,7 @@ const PageContent = () => {
                 </span>
                 <Badge variant="neutral">
                   <ProviderIcon
-                    alt={`${details.name} data source`}
+                    alt={`${details.name} 数据源`}
                     icon={details.image}
                     className="size-3"
                   />
@@ -185,21 +185,21 @@ const PageContent = () => {
             }
             description={
               dataSource.connection
-                ? `Connected via App Connection ${dataSource.connection.name}`
-                : `${details.name} Data Source`
+                ? `已通过应用连接 ${dataSource.connection.name} 连接`
+                : `${details.name} 数据源`
             }
           >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  Options
+                  选项
                   <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={handleCopyId}>
                   <CopyIcon />
-                  Copy Data Source ID
+                  复制数据源 ID
                 </DropdownMenuItem>
                 <ProjectPermissionCan
                   I={ProjectPermissionSecretScanningDataSourceActions.TriggerScans}
@@ -213,7 +213,7 @@ const PageContent = () => {
                       onClick={handleTriggerScan}
                     >
                       <ScanSearchIcon />
-                      Scan All {resourceDetails.pluralTitle}
+                      全部扫描 {resourceDetails.pluralTitle}
                     </DropdownMenuItem>
                   )}
                 </ProjectPermissionCan>
@@ -221,16 +221,16 @@ const PageContent = () => {
             </DropdownMenu>
           </PageHeader>
           <Tabs value={selectedTab} onValueChange={(tab) => handleTabChange(tab as DataSourceTab)}>
-            <TabsList variant="ss" aria-label="Data source sections">
+            <TabsList variant="ss" aria-label="数据源分段">
               <TabsTrigger value={DataSourceTab.Findings}>
-                Findings
+                发现项
                 {unresolvedCount > 0 && <Badge variant="danger">{unresolvedCount}</Badge>}
               </TabsTrigger>
               <TabsTrigger value={DataSourceTab.Resources}>
                 {resourceDetails.pluralTitle}
               </TabsTrigger>
-              <TabsTrigger value={DataSourceTab.ScanHistory}>Scan History</TabsTrigger>
-              <TabsTrigger value={DataSourceTab.Settings}>Settings</TabsTrigger>
+              <TabsTrigger value={DataSourceTab.ScanHistory}>扫描历史</TabsTrigger>
+              <TabsTrigger value={DataSourceTab.Settings}>设置</TabsTrigger>
             </TabsList>
             <TabsContent value={DataSourceTab.Findings}>
               <ProjectPermissionCan
@@ -244,7 +244,7 @@ const PageContent = () => {
                   dataSource={dataSource}
                   resourceId={resourceId ?? null}
                   onResourceIdChange={handleFindingsResourceChange}
-                  description="Secrets detected in this data source."
+                  description="此数据源中检测到的密钥。"
                 />
               </ProjectPermissionCan>
             </TabsContent>
@@ -275,7 +275,7 @@ const PageContent = () => {
 export const SecretScanningDataSourceByIdPage = () => {
   return (
     <>
-      <PageTitle title="Secret Scanning Data Source" />
+      <PageTitle title="密钥扫描数据源" />
       <link rel="icon" href="/infisical.ico" />
       <ProjectPermissionCan
         renderGuardBanner

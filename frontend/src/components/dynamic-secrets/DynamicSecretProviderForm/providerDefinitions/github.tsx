@@ -31,7 +31,7 @@ const GithubFields = () => {
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor={`github-${key}`}>
-                  {key === "appId" ? "App ID" : "Installation ID"}
+                  {key === "appId" ? "应用 ID" : "安装 ID"}
                 </FieldLabel>
                 <Input
                   ref={field.ref}
@@ -55,7 +55,7 @@ const GithubFields = () => {
           name="inputs.privateKey"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)} className="sm:col-span-2">
-              <FieldLabel htmlFor="github-private-key">App Private Key PEM</FieldLabel>
+              <FieldLabel htmlFor="github-private-key">应用私钥 PEM</FieldLabel>
               <SecretInput
                 {...field}
                 id="github-private-key"
@@ -75,7 +75,7 @@ const GithubFields = () => {
 const fixedTtlFields = {
   defaultTTL: {
     isDisabled: true,
-    description: "GitHub token TTL is fixed to 1 hour"
+    description: "GitHub 令牌 TTL 固定为 1 小时"
   },
   maxTTL: { isVisible: false }
 } as const;

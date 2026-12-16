@@ -100,7 +100,7 @@ export const SecretRotationV2ConnectionField = ({ onChange: callback, isUpdate }
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="secret-rotation-connection"
-              tooltip="App Connections can be created from the Organization Settings page."
+              tooltip="可在组织设置页面创建应用连接。"
             >
               {connectionLabel}
             </FieldLabelWithTooltip>
@@ -121,7 +121,7 @@ export const SecretRotationV2ConnectionField = ({ onChange: callback, isUpdate }
               }
               getOptionKeywords={(option) => [option.id]}
               isDisabled={isUpdate}
-              placeholder="Select connection..."
+              placeholder="选择连接..."
               getOptionLabel={(option) => option.name}
               getOptionValue={(option) => option.id}
               renderOption={(option) => <AppConnectionOptionContent data={option} />}
@@ -133,19 +133,19 @@ export const SecretRotationV2ConnectionField = ({ onChange: callback, isUpdate }
               id="secret-rotation-connection-feedback"
               description={
                 isUpdate ? (
-                  "Cannot be updated"
+                  "无法更新"
                 ) : (
                   <>
-                    Check out{" "}
+                    去结账{" "}
                     <a
                       href={`https://infisical.com/docs/integrations/app-connections/${value?.app ?? app}`}
                       target="_blank"
                       className="underline"
                       rel="noopener noreferrer"
                     >
-                      our docs
+                      我们的文档
                     </a>{" "}
-                    to ensure your connection has the required permissions for secret rotation.
+                    以确保您的连接具备密钥轮换所需的权限。
                   </>
                 )
               }
@@ -160,7 +160,7 @@ export const SecretRotationV2ConnectionField = ({ onChange: callback, isUpdate }
         <Alert variant="warning">
           <InfoIcon />
           <AlertDescription>
-            You do not have access to any {appNames} Connections. Contact an admin to create one.
+            您无权访问任何 {appNames} 连接。请联系管理员创建。
           </AlertDescription>
         </Alert>
       )}

@@ -35,7 +35,7 @@ export const Route = createFileRoute(
     return {
       breadcrumbs: [
         {
-          label: "SSO & Provisioning"
+          label: "SSO 与预配"
         }
       ]
     };

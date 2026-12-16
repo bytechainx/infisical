@@ -13,11 +13,11 @@ export const getPoolHealthBadgeVariant = ({
 
 export const PoolHealthBadge = ({ pool }: { pool: TGatewayPool }) => {
   if (pool.memberCount === 0) {
-    return <Badge variant="neutral">No members</Badge>;
+    return <Badge variant="neutral">无成员</Badge>;
   }
   return (
     <Badge variant={getPoolHealthBadgeVariant(pool)}>
-      {pool.healthyMemberCount}/{pool.memberCount} healthy
+      {pool.healthyMemberCount}/{pool.memberCount} 健康
     </Badge>
   );
 };

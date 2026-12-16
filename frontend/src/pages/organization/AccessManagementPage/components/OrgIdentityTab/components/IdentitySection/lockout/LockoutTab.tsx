@@ -76,9 +76,9 @@ export const LockoutTab = ({
             return (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Lockout</FieldTitle>
+                  <FieldTitle>锁定</FieldTitle>
                   <FieldDescription>
-                    {`The lockout feature will prevent login attempts for ${durationLabel}${lockoutDurationUnit} after ${thresholdLabel} consecutive login failures. If ${counterResetLabel}${lockoutCounterResetUnit} pass after the most recent failure, the lockout counter resets.`}
+                    {`连续 ${thresholdLabel} 次登录失败后，锁定功能将在 ${durationLabel}${lockoutDurationUnit} 内阻止登录尝试。如果距最近一次失败已过去 ${counterResetLabel}${lockoutCounterResetUnit}，锁定计数器将重置。`}
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </FieldContent>
@@ -111,13 +111,13 @@ export const LockoutTab = ({
             return (
               <Field className={lockoutEnabled ? "" : "opacity-70"}>
                 <FieldLabel htmlFor="lockoutThreshold" className="inline-flex items-center gap-1.5">
-                  Lockout Threshold
+                  锁定阈值
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      The amount of times login must fail before locking the identity auth method
+                      在锁定身份认证方式前允许的登录失败次数
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -146,13 +146,13 @@ export const LockoutTab = ({
                     htmlFor="lockoutDurationValue"
                     className="inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
-                    Lockout Duration
+                    锁定时长
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        How long an identity auth method lockout lasts
+                        身份认证方式锁定的持续时间
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -176,7 +176,7 @@ export const LockoutTab = ({
             render={({ field, fieldState: { error } }) => (
               <Field className={lockoutEnabled ? "" : "opacity-70"}>
                 <FieldLabel htmlFor="lockoutDurationUnit" className="invisible">
-                  Unit
+                  单位
                 </FieldLabel>
                 <Select
                   disabled={!lockoutEnabled}
@@ -184,13 +184,13 @@ export const LockoutTab = ({
                   onValueChange={field.onChange}
                 >
                   <SelectTrigger id="lockoutDurationUnit" isError={Boolean(error)}>
-                    <SelectValue placeholder="Select unit" />
+                    <SelectValue placeholder="选择单位" />
                   </SelectTrigger>
                   <SelectContent position="popper">
-                    <SelectItem value="s">Seconds</SelectItem>
-                    <SelectItem value="m">Minutes</SelectItem>
-                    <SelectItem value="h">Hours</SelectItem>
-                    <SelectItem value="d">Days</SelectItem>
+                    <SelectItem value="s">秒</SelectItem>
+                    <SelectItem value="m">分钟</SelectItem>
+                    <SelectItem value="h">小时</SelectItem>
+                    <SelectItem value="d">天</SelectItem>
                   </SelectContent>
                 </Select>
                 <FieldError>{error?.message}</FieldError>
@@ -209,21 +209,20 @@ export const LockoutTab = ({
                     htmlFor="lockoutCounterResetValue"
                     className="inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
-                    Lockout Counter Reset
+                    锁定计数器重置
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        How long to wait from the most recent failed login until resetting the
-                        lockout counter
+                        自最近一次登录失败起等待重置锁定计数器的时间
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
                   <Input
                     {...field}
                     id="lockoutCounterResetValue"
-                    placeholder="Counter reset..."
+                    placeholder="正在重置计数器..."
                     type="number"
                     disabled={!lockoutEnabled}
                     isError={Boolean(error)}
@@ -243,7 +242,7 @@ export const LockoutTab = ({
             render={({ field, fieldState: { error } }) => (
               <Field className={lockoutEnabled ? "" : "opacity-70"}>
                 <FieldLabel htmlFor="lockoutCounterResetUnit" className="invisible">
-                  Unit
+                  单位
                 </FieldLabel>
                 <Select
                   disabled={!lockoutEnabled}
@@ -255,12 +254,12 @@ export const LockoutTab = ({
                     className="min-w-32"
                     isError={Boolean(error)}
                   >
-                    <SelectValue placeholder="Select unit" />
+                    <SelectValue placeholder="选择单位" />
                   </SelectTrigger>
                   <SelectContent position="popper">
-                    <SelectItem value="s">Seconds</SelectItem>
-                    <SelectItem value="m">Minutes</SelectItem>
-                    <SelectItem value="h">Hours</SelectItem>
+                    <SelectItem value="s">秒</SelectItem>
+                    <SelectItem value="m">分钟</SelectItem>
+                    <SelectItem value="h">小时</SelectItem>
                   </SelectContent>
                 </Select>
                 <FieldError>{error?.message}</FieldError>

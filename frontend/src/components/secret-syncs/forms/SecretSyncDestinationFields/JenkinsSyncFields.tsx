@@ -59,7 +59,7 @@ export const JenkinsSyncFields = () => {
         defaultValue={JenkinsSyncScope.Global}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Scope</FieldLabel>
+            <FieldLabel>范围</FieldLabel>
             <FieldContent>
               <Select
                 value={value}
@@ -69,7 +69,7 @@ export const JenkinsSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(JenkinsSyncScope).map((jenkinsScope) => (
@@ -95,7 +95,7 @@ export const JenkinsSyncFields = () => {
                 id="secret-sync-jenkins-folder-label"
                 htmlFor="secret-sync-jenkins-folder"
               >
-                Folder
+                文件夹
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -113,10 +113,10 @@ export const JenkinsSyncFields = () => {
                     onChange(option?.fullName ?? "");
                   }}
                   options={folders}
-                  placeholder="Select a folder..."
+                  placeholder="选择文件夹..."
                   emptyMessage={
                     foldersError
-                      ? "Unable to load Jenkins folders. Check the connection's credentials and that its user has Job/Read on the folders."
+                      ? "无法加载 Jenkins 文件夹。请检查该连接的凭证，并确保其用户对这些文件夹拥有 Job/Read 权限。"
                       : undefined
                   }
                   getOptionLabel={(option) => option.fullName}

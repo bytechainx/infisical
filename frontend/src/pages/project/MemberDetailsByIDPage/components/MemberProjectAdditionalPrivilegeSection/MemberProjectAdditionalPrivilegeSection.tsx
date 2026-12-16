@@ -130,7 +130,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
       privilegeId: id,
       projectMembershipId: membershipDetails.id
     });
-    createNotification({ type: "success", text: "Successfully removed the privilege" });
+    createNotification({ type: "success", text: "成功移除权限" });
     handlePopUpClose("deletePrivilege");
   };
 
@@ -145,7 +145,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
     await queryClient.invalidateQueries({
       queryKey: projectUserPrivilegeKeys.list(membershipDetails.id)
     });
-    createNotification({ type: "success", text: "Successfully revoked access" });
+    createNotification({ type: "success", text: "访问权限吊销成功" });
     handlePopUpClose("revokeAccess");
   };
 
@@ -157,10 +157,10 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
       <Card>
         <CardHeader>
           <CardTitle>
-            {`${projectLabel} Additional Privileges`}
+            {`${projectLabel} 额外权限`}
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/access-controls/additional-privileges#api" />
           </CardTitle>
-          <CardDescription>Assign one-off policies to this user</CardDescription>
+          <CardDescription>为此用户分配独立策略</CardDescription>
           {!isOwnProjectMembershipDetails && hasAdditionalPrivileges && (
             <CardAction>
               <ProjectPermissionCan
@@ -179,7 +179,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                       isDisabled={isEditDisabled}
                     >
                       <PlusIcon />
-                      Add Additional Privileges
+                      添加额外权限
                     </Button>
                   );
                   return isEditDisabled ? (
@@ -188,7 +188,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                         <span className="inline-block">{button}</span>
                       </TooltipTrigger>
                       <TooltipContent>
-                        You don&apos;t have permission to edit this user&apos;s privileges
+                        您无权编辑此用户的权限
                       </TooltipContent>
                     </Tooltip>
                   ) : (
@@ -203,16 +203,16 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
           {isError && (
             <Alert variant="danger">
               <CircleAlertIcon />
-              <AlertTitle>Could not load additional privileges</AlertTitle>
+              <AlertTitle>无法加载额外权限</AlertTitle>
               <AlertDescription>
-                <span>Retry to load this user&apos;s additional privileges.</span>
+                <span>重试以加载此用户的附加权限。</span>
                 <Button
                   size="xs"
                   variant="danger"
                   onClick={() => refetchPrivileges().catch(() => undefined)}
                 >
                   <RefreshCwIcon />
-                  Retry
+                  重试
                 </Button>
               </AlertDescription>
             </Alert>
@@ -228,8 +228,8 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-1/2">Name</TableHead>
-                    <TableHead className="w-1/2">Duration</TableHead>
+                    <TableHead className="w-1/2">名称</TableHead>
+                    <TableHead className="w-1/2">时长</TableHead>
                     {!isOwnProjectMembershipDetails && <TableHead variant="action" />}
                   </TableRow>
                 </TableHeader>
@@ -269,11 +269,11 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                                 <TooltipTrigger asChild>
                                   <Badge className="capitalize" variant="info">
                                     <ShieldIcon />
-                                    Managed
+                                    已管理
                                   </Badge>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  This privilege is managed by an access approval request.
+                                  此权限由访问审批请求管理。
                                 </TooltipContent>
                               </Tooltip>
                             )}
@@ -303,7 +303,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                                   <IconButton
                                     size="xs"
                                     variant="ghost"
-                                    aria-label="Open additional privilege actions"
+                                    aria-label="打开附加权限操作"
                                   >
                                     <EllipsisIcon />
                                   </IconButton>
@@ -336,7 +336,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                                               });
                                             }}
                                           >
-                                            Revoke Access
+                                            撤销访问
                                           </DropdownMenuItem>
                                         );
                                       }}
@@ -355,7 +355,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                                               handlePopUpOpen("modifyPrivilege", privilegeDetails);
                                             }}
                                           >
-                                            Edit Additional Privilege
+                                            编辑额外权限
                                           </DropdownMenuItem>
                                         )}
                                       </ProjectPermissionCan>
@@ -375,7 +375,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                                               });
                                             }}
                                           >
-                                            Remove Additional Privilege
+                                            移除额外特权
                                           </DropdownMenuItem>
                                         )}
                                       </ProjectPermissionCan>
@@ -393,9 +393,9 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
             ) : (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>This user has no additional privileges</EmptyTitle>
+                  <EmptyTitle>此用户没有额外权限</EmptyTitle>
                   <EmptyDescription>
-                    Add an additional privilege to grant one-off access policies
+                    添加额外权限以授予一次性访问策略
                   </EmptyDescription>
                 </EmptyHeader>
                 {!isOwnProjectMembershipDetails && (
@@ -416,7 +416,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                             isDisabled={isEditDisabled}
                           >
                             <PlusIcon />
-                            Add Additional Privileges
+                            添加额外权限
                           </Button>
                         );
                         return isEditDisabled ? (
@@ -425,7 +425,7 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
                               <span className="inline-block">{button}</span>
                             </TooltipTrigger>
                             <TooltipContent>
-                              You don&apos;t have permission to edit this user&apos;s privileges
+                              您无权编辑此用户的权限
                             </TooltipContent>
                           </Tooltip>
                         ) : (
@@ -445,9 +445,9 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
       >
         <SheetContent ref={sheetContainerRef} className="flex h-full flex-col gap-y-0 sm:max-w-6xl">
           <SheetHeader className="border-b">
-            <SheetTitle>Additional Privileges</SheetTitle>
+            <SheetTitle>额外权限</SheetTitle>
             <SheetDescription>
-              Additional privileges take precedence over roles when permissions conflict
+              当权限发生冲突时，额外权限优先于角色权限
             </SheetDescription>
           </SheetHeader>
           <MembershipProjectAdditionalPrivilegeModifySection
@@ -467,13 +467,11 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
         onOpenChange={(isOpen) => {
           handlePopUpToggle("deletePrivilege", isOpen);
         }}
-        title={`Remove additional privilege "${
-          (popUp?.deletePrivilege?.data as { slug: string; id: string })?.slug
-        }"?`}
+        title={`确定要移除额外权限“${(popUp?.deletePrivilege?.data as { slug: string; id: string })?.slug}”吗？`}
         description={
           <Alert variant="danger" appearance="borderless">
             <AlertDescription>
-              This policy will no longer grant additional access to this user.
+              此策略将不再向此用户授予额外访问权限。
             </AlertDescription>
           </Alert>
         }
@@ -487,11 +485,11 @@ export const MemberProjectAdditionalPrivilegeSection = ({ membershipDetails }: P
         onOpenChange={(isOpen) => {
           handlePopUpToggle("revokeAccess", isOpen);
         }}
-        title={`Revoke access for "${(popUp?.revokeAccess?.data as { slug: string })?.slug}"?`}
+        title={`确定要吊销“${(popUp?.revokeAccess?.data as { slug: string })?.slug}”的访问权限吗？`}
         description={
           <Alert variant="danger" appearance="borderless">
             <AlertDescription>
-              This will revoke the access approval request and remove its associated privilege.
+              这将吊销该访问审批请求并移除其关联权限。
             </AlertDescription>
           </Alert>
         }

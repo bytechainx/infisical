@@ -3,10 +3,10 @@ import { SignerRequestStatus, TSignerMember } from "@app/hooks/api/signers";
 export type FilterStatus = "pending" | "approved" | "expired" | "revoked";
 
 export const FILTER_OPTIONS: { value: FilterStatus; label: string }[] = [
-  { value: "pending", label: "Pending" },
-  { value: "approved", label: "Active" },
-  { value: "expired", label: "Expired" },
-  { value: "revoked", label: "Revoked" }
+  { value: "pending", label: "待处理" },
+  { value: "approved", label: "启用" },
+  { value: "expired", label: "已过期" },
+  { value: "revoked", label: "已撤销" }
 ];
 
 export type MemberDescriptor = { label: string; kind: "user" | "identity" | "group" };

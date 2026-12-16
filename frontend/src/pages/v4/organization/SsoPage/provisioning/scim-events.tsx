@@ -30,13 +30,13 @@ const getEntityDetails = (event: ScimEventData) => {
 const columns: DataTableColumn<ScimEventData>[] = [
   {
     id: "timestamp",
-    header: "Timestamp",
+    header: "时间戳",
     width: 220,
     render: (row) => formatDateTime({ timestamp: row.createdAt })
   },
   {
     id: "event",
-    header: "Event",
+    header: "事件",
     width: 180,
     mono: true,
     text: (row) => row.eventType,
@@ -44,7 +44,7 @@ const columns: DataTableColumn<ScimEventData>[] = [
   },
   {
     id: "entity",
-    header: "Entity",
+    header: "实体",
     primary: true,
     grow: true,
     text: (row) => String(getEntityDetails(row) ?? ""),
@@ -52,18 +52,18 @@ const columns: DataTableColumn<ScimEventData>[] = [
   },
   {
     id: "actions",
-    header: "Actions",
+    header: "操作",
     actions: true,
     render: (row) => (
       <HoverCard openDelay={150}>
         <HoverCardTrigger asChild>
           <Button variant="ghost" size="icon-row" icon="info" iconOnly>
-            {`Show raw event for ${row.eventType}`}
+            {`显示 ${row.eventType} 的原始事件`}
           </Button>
         </HoverCardTrigger>
         <HoverCardContent align="end" className={styles.rawEvent}>
           <Json
-            label={`Raw ${row.eventType} event`}
+            label={`原始 ${row.eventType} 事件`}
             value={JSON.parse(JSON.stringify(row)) as JsonValue}
             maxHeight={384}
             wrap
@@ -91,9 +91,9 @@ export const ScimEvents = () => {
   const rows = scimEvents?.pages.flat() ?? [];
 
   return (
-    <Card variant="framed" title="SCIM events" footerPlacement="frame">
+    <Card variant="framed" title="SCIM 事件" footerPlacement="frame">
       <DataTable
-        label="SCIM events"
+        label="SCIM 事件"
         persistentStatus={
           rows.length > 0
             ? `${rows.length.toLocaleString("en-US")}${hasNextPage ? "+" : ""} events in the last 30 days`
@@ -113,8 +113,8 @@ export const ScimEvents = () => {
             size="sm"
             media="bare"
             icon="history"
-            title="No SCIM events"
-            description="SCIM events provisioned from your SCIM server will appear here."
+            title="暂无 SCIM 事件"
+            description="从您的 SCIM 服务器预配的 SCIM 事件将显示在此处。"
           />
         }
       />

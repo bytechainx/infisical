@@ -10,11 +10,11 @@ export const OvhSyncDestinationSchema = BaseSecretSyncSchema().merge(
       path: z
         .string()
         .trim()
-        .min(1, "Path required")
+        .min(1, "路径为必填项")
         .transform((val) => val.trim().replace(/^\/+|\/+$/g, ""))
         .refine((val) => /^([a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]+$/.test(val), {
           message:
-            "Invalid OVHcloud KMS path format. Use alphanumerics, dots, dashes, underscores, and single slashes between segments."
+            "无效的 OVHcloud KMS 路径格式。请使用字母数字、点、连字符、下划线，并在分段之间使用单个斜杠。"
         })
     })
   })

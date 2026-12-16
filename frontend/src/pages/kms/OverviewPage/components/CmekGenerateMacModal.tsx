@@ -29,7 +29,7 @@ import { useTimedReset } from "@app/hooks";
 import { TCmek, useCmekGenerateMac } from "@app/hooks/api/cmeks";
 
 const formSchema = z.object({
-  data: z.string().min(1, { message: "Data cannot be empty" }),
+  data: z.string().min(1, { message: "数据不能为空" }),
   isBase64Encoded: z.boolean()
 });
 
@@ -70,7 +70,7 @@ const GenerateMacForm = ({ cmek, cmekGenerateMac }: FormProps) => {
   const handleGenerateMac = async (formData: FormData) => {
     await cmekGenerateMac.mutateAsync({ ...formData, keyId: cmek.id });
     createNotification({
-      text: "Successfully generated MAC",
+      text: "MAC 生成成功",
       type: "success"
     });
   };
@@ -86,13 +86,13 @@ const GenerateMacForm = ({ cmek, cmekGenerateMac }: FormProps) => {
     <form onSubmit={handleSubmit(handleGenerateMac)}>
       {mac ? (
         <Field className="mb-4">
-          <FieldLabel htmlFor={`${fieldId}-mac`}>Message Authentication Code</FieldLabel>
+          <FieldLabel htmlFor={`${fieldId}-mac`}>消息认证码</FieldLabel>
           <TextArea id={`${fieldId}-mac`} rows={4} readOnly value={mac} />
         </Field>
       ) : (
         <>
           <Field className="mb-4" data-invalid={Boolean(errors.data)}>
-            <FieldLabel htmlFor={`${fieldId}-data`}>Data to Authenticate</FieldLabel>
+            <FieldLabel htmlFor={`${fieldId}-data`}>待认证数据</FieldLabel>
             <TextArea
               {...register("data")}
               id={`${fieldId}-data`}
@@ -113,17 +113,16 @@ const GenerateMacForm = ({ cmek, cmekGenerateMac }: FormProps) => {
                   onCheckedChange={onChange}
                 />
                 <FieldLabel htmlFor={`${fieldId}-encode-base-64`}>
-                  Data is Base64 encoded
+                  数据采用 Base64 编码
                 </FieldLabel>
                 <Tooltip hoverable selectable={false} delayDuration={50}>
                   <TooltipTrigger asChild>
-                    <IconButton variant="ghost" size="xs" aria-label="About Base64 encoding">
+                    <IconButton variant="ghost" size="xs" aria-label="关于 Base64 编码">
                       <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                     </IconButton>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs" sideOffset={5}>
-                    Toggle this switch on if your data is already Base64 encoded to avoid redundant
-                    encoding.
+                    如果您的数据已采用 Base64 编码，请开启此开关以避免重复编码。
                   </TooltipContent>
                 </Tooltip>
               </Field>
@@ -133,7 +132,7 @@ const GenerateMacForm = ({ cmek, cmekGenerateMac }: FormProps) => {
       )}
       <DialogFooter>
         <DialogClose asChild>
-          <Button variant="ghost">{mac ? "Close" : "Cancel"}</Button>
+          <Button variant="ghost">{mac ? "关闭" : "取消"}</Button>
         </DialogClose>
         <Button
           className={mac ? "w-44" : undefined}
@@ -155,7 +154,7 @@ const GenerateMacForm = ({ cmek, cmekGenerateMac }: FormProps) => {
               <FontAwesomeIcon icon={faFileSignature} />
             )
           }
-          {mac ? copyMac : "Generate MAC"}
+          {mac ? copyMac : "生成 MAC"}
         </Button>
       </DialogFooter>
     </form>
@@ -169,10 +168,10 @@ export const CmekGenerateMacModal = ({ isOpen, onOpenChange, cmek }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent isPending={cmekGenerateMac.isPending}>
         <DialogHeader>
-          <DialogTitle>Generate MAC</DialogTitle>
+          <DialogTitle>生成 MAC</DialogTitle>
           <DialogDescription>
-            Generate a message authentication code using{" "}
-            <span className="font-bold">{cmek?.name}</span>. Returns a Base64 encoded MAC.
+            使用以下内容生成消息认证码：{" "}
+            <span className="font-bold">{cmek?.name}</span>。返回 Base64 编码的 MAC。
           </DialogDescription>
         </DialogHeader>
         <GenerateMacForm cmek={cmek} cmekGenerateMac={cmekGenerateMac} />

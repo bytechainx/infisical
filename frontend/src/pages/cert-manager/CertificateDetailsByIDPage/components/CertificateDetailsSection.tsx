@@ -78,8 +78,8 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
       {/* Subject Attributes Card */}
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Subject Attributes</CardTitle>
-          <CardDescription>Distinguished name attributes</CardDescription>
+          <CardTitle>主题属性</CardTitle>
+          <CardDescription>可分辨名称属性</CardDescription>
         </CardHeader>
         <CardContent>
           <DetailGroup>
@@ -87,19 +87,19 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
               <div className="grid grid-cols-2 gap-4">
                 <DetailGroup>
                   <Detail>
-                    <DetailLabel>Organization</DetailLabel>
+                    <DetailLabel>组织</DetailLabel>
                     <DetailValue>
                       {certificate.subject.organization || <span className="text-muted">—</span>}
                     </DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>Country</DetailLabel>
+                    <DetailLabel>国家/地区</DetailLabel>
                     <DetailValue>
                       {certificate.subject.country || <span className="text-muted">—</span>}
                     </DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>Locality</DetailLabel>
+                    <DetailLabel>地区</DetailLabel>
                     <DetailValue>
                       {certificate.subject.locality || <span className="text-muted">—</span>}
                     </DetailValue>
@@ -107,7 +107,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
                 </DetailGroup>
                 <DetailGroup>
                   <Detail>
-                    <DetailLabel>Organizational Unit</DetailLabel>
+                    <DetailLabel>组织单位</DetailLabel>
                     <DetailValue>
                       {certificate.subject.organizationalUnit || (
                         <span className="text-muted">—</span>
@@ -115,7 +115,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
                     </DetailValue>
                   </Detail>
                   <Detail>
-                    <DetailLabel>State</DetailLabel>
+                    <DetailLabel>状态</DetailLabel>
                     <DetailValue>
                       {certificate.subject.state || <span className="text-muted">—</span>}
                     </DetailValue>
@@ -124,7 +124,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
               </div>
             )}
             <Detail>
-              <DetailLabel>Domain Components</DetailLabel>
+              <DetailLabel>域组件</DetailLabel>
               <DetailValue>
                 {certificate.subject?.domainComponents?.length ? (
                   <div className="flex flex-wrap gap-1">
@@ -140,7 +140,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Subject Alternative Names</DetailLabel>
+              <DetailLabel>使用者备用名称</DetailLabel>
               <DetailValue>
                 {sanList.length > 0 ? (
                   <div className="flex flex-wrap gap-1">
@@ -162,14 +162,14 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
       {/* Extensions Card */}
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Extensions</CardTitle>
-          <CardDescription>Certificate extensions and key usage</CardDescription>
+          <CardTitle>扩展</CardTitle>
+          <CardDescription>证书扩展与密钥用法</CardDescription>
         </CardHeader>
         <CardContent>
           <DetailGroup>
             <div className="grid grid-cols-2 gap-4">
               <Detail>
-                <DetailLabel>Basic Constraints</DetailLabel>
+                <DetailLabel>基本约束</DetailLabel>
                 <DetailValue>
                   {certificate.basicConstraints ? (
                     `CA:${certificate.basicConstraints.isCA ? "TRUE" : "FALSE"}`
@@ -179,7 +179,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
                 </DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Path Length</DetailLabel>
+                <DetailLabel>路径长度</DetailLabel>
                 <DetailValue>
                   {certificate.basicConstraints?.pathLength !== undefined ? (
                     certificate.basicConstraints.pathLength
@@ -190,7 +190,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
               </Detail>
             </div>
             <Detail>
-              <DetailLabel>Key Usage</DetailLabel>
+              <DetailLabel>密钥用途</DetailLabel>
               <DetailValue>
                 {certificate.keyUsages && certificate.keyUsages.length > 0 ? (
                   <div className="flex flex-wrap gap-1">
@@ -206,7 +206,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Extended Key Usage</DetailLabel>
+              <DetailLabel>扩展密钥用法</DetailLabel>
               <DetailValue>
                 {certificate.extendedKeyUsages && certificate.extendedKeyUsages.length > 0 ? (
                   <div className="flex flex-wrap gap-1">
@@ -223,7 +223,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
             </Detail>
             {Boolean(certificate.customExtensions?.length) && (
               <Detail>
-                <DetailLabel>Custom Extensions</DetailLabel>
+                <DetailLabel>自定义扩展</DetailLabel>
                 <DetailValue>
                   <CustomExtensionList extensions={certificate.customExtensions ?? []} />
                 </DetailValue>
@@ -236,14 +236,14 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
       {/* Cryptographic Info Card */}
       <Card>
         <CardHeader className="border-b">
-          <CardTitle>Cryptographic Info</CardTitle>
-          <CardDescription>Algorithms and fingerprints</CardDescription>
+          <CardTitle>加密信息</CardTitle>
+          <CardDescription>算法与指纹</CardDescription>
         </CardHeader>
         <CardContent>
           <DetailGroup>
             <div className="grid grid-cols-2 gap-4">
               <Detail>
-                <DetailLabel>Key Algorithm</DetailLabel>
+                <DetailLabel>密钥算法</DetailLabel>
                 <DetailValue>
                   {certificate.keyAlgorithm ? (
                     certKeyAlgorithmToNameMap[certificate.keyAlgorithm as CertKeyAlgorithm] ||
@@ -254,7 +254,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
                 </DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Signature Algorithm</DetailLabel>
+                <DetailLabel>签名算法</DetailLabel>
                 <DetailValue>
                   {certificate.signatureAlgorithm ? (
                     certSignatureAlgorithmToNameMap[certificate.signatureAlgorithm] ||
@@ -268,7 +268,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
             {certificate.fingerprints && (
               <>
                 <Detail>
-                  <DetailLabel>SHA-256 Fingerprint</DetailLabel>
+                  <DetailLabel>SHA-256 指纹</DetailLabel>
                   <DetailValue className="flex items-center gap-2 font-mono">
                     {certificate.fingerprints.sha256 || <span className="text-muted">—</span>}
                     {certificate.fingerprints.sha256 && (
@@ -280,7 +280,7 @@ export const CertificateDetailsSection = ({ certificateId }: Props) => {
                   </DetailValue>
                 </Detail>
                 <Detail>
-                  <DetailLabel>SHA-1 Fingerprint</DetailLabel>
+                  <DetailLabel>SHA-1 指纹</DetailLabel>
                   <DetailValue className="flex items-center gap-2 font-mono">
                     {certificate.fingerprints.sha1 || <span className="text-muted">—</span>}
                     {certificate.fingerprints.sha1 && (

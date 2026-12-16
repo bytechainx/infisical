@@ -102,10 +102,10 @@ const LastScan = ({ dataSource }: { dataSource: TSecretScanningDataSourceWithDet
       <Tooltip
         content={
           <Stack gap={4}>
-            <span>{lastScanStatusMessage ?? "The scan failed."}</span>
+            <span>{lastScanStatusMessage ?? "扫描失败。"}</span>
             {lastScannedAt && (
               <span>
-                Attempted {formatDistanceToNowStrict(new Date(lastScannedAt), { addSuffix: true })}
+                已尝试 {formatDistanceToNowStrict(new Date(lastScannedAt), { addSuffix: true })}
               </span>
             )}
           </Stack>
@@ -113,15 +113,15 @@ const LastScan = ({ dataSource }: { dataSource: TSecretScanningDataSourceWithDet
         side="left"
       >
         <StatusText tone="bad" icon="x" tabIndex={0}>
-          Scan error
+          扫描错误
         </StatusText>
       </Tooltip>
     );
   if (lastScanStatus === SecretScanningScanStatus.Queued)
-    return <StatusText icon="clock">Queued</StatusText>;
+    return <StatusText icon="clock">排队中</StatusText>;
   if (lastScanStatus === SecretScanningScanStatus.Scanning)
-    return <StatusText icon="sync">Scanning</StatusText>;
-  if (!lastScannedAt) return <Meta mono={false}>Never</Meta>;
+    return <StatusText icon="sync">扫描中</StatusText>;
+  if (!lastScannedAt) return <Meta mono={false}>从不</Meta>;
   return (
     <Meta mono={false}>
       {formatDistanceToNowStrict(new Date(lastScannedAt), { addSuffix: true })}
@@ -190,11 +190,11 @@ const EditDataSourceContent = ({
   return (
     <SheetContent pending={pending}>
       <SheetHeader>
-        <SheetTitle>Edit data source</SheetTitle>
+        <SheetTitle>编辑数据源</SheetTitle>
         <SheetDescription asChild>
           <ProviderLabel kind="secret-scanning" value={dataSource.type} size="sm">
             {/* v4-check-ignore bare-provider-name -- ProviderLabel already leads this name with its logo */}
-            {SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} data source
+            {SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} 数据源
           </ProviderLabel>
         </SheetDescription>
       </SheetHeader>
@@ -207,7 +207,7 @@ const EditDataSourceContent = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={error}>
+            <Field label="名称" error={error}>
               <Input
                 autoComplete="off"
                 value={name}
@@ -218,7 +218,7 @@ const EditDataSourceContent = ({
                 }}
               />
             </Field>
-            <Field label="Description" optional>
+            <Field label="描述" optional>
               <Textarea
                 value={description}
                 onChange={(event) => change({ description: event.target.value })}
@@ -226,8 +226,8 @@ const EditDataSourceContent = ({
             </Field>
             <Switch
               layout="row"
-              label="Auto-scan"
-              description={`Scan ${resource.pluralNoun} when a ${resource.verb} occurs.`}
+              label="自动扫描"
+              description={`当发生 ${resource.verb} 时扫描 ${resource.pluralNoun}。`}
               checked={scanNewCommits}
               onCheckedChange={(next) => change({ scanNewCommits: next })}
             />
@@ -237,7 +237,7 @@ const EditDataSourceContent = ({
       <SheetFooter>
         <Inline gap={8} justify="end">
           <Button variant="outline" onClick={onRequestClose}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -245,7 +245,7 @@ const EditDataSourceContent = ({
             form="edit-secret-scanning-data-source"
             loading={pending}
           >
-            Save
+            保存
           </Button>
         </Inline>
       </SheetFooter>
@@ -285,7 +285,7 @@ const EditDataSourceSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your changes to this data source will be lost."
+        description="您对此数据源的更改将丢失。"
       />
     </>
   );
@@ -296,14 +296,14 @@ const dataSourceColumns = (
 ): DataTableColumn<TSecretScanningDataSourceWithDetails>[] => [
   {
     id: "type",
-    header: "Type",
+    header: "类型",
     width: 152,
     text: (row) => SECRET_SCANNING_DATA_SOURCE_MAP[row.type].name,
     render: (row) => {
       const { name, image } = SECRET_SCANNING_DATA_SOURCE_MAP[row.type];
       return (
         <Inline gap={8} align="center" wrap={false}>
-          <ProviderIcon icon={image} alt={`${name} data source`} size="sm" />
+          <ProviderIcon icon={image} alt={`${name} 数据源`} size="sm" />
           {name}
         </Inline>
       );
@@ -311,7 +311,7 @@ const dataSourceColumns = (
   },
   {
     id: "name",
-    header: "Name",
+    header: "名称",
     primary: true,
     sortable: true,
     grow: true,
@@ -330,7 +330,7 @@ const dataSourceColumns = (
   },
   {
     id: "resources",
-    header: "Resources",
+    header: "资源",
     width: 152,
     render: (row) => {
       const resource = RESOURCE_DESCRIPTION_HELPER[row.type];
@@ -339,7 +339,7 @@ const dataSourceColumns = (
   },
   {
     id: "findings",
-    header: "Unresolved findings",
+    header: "未解决的发现",
     sortable: true,
     width: 184,
     render: (row) => {
@@ -354,14 +354,14 @@ const dataSourceColumns = (
   },
   {
     id: "lastScan",
-    header: "Last scan",
+    header: "上次扫描",
     sortable: true,
     width: 152,
     render: (row) => <LastScan dataSource={row} />
   },
   {
     id: "status",
-    header: "Status",
+    header: "状态",
     width: 144,
     render: (row) => <DataSourceStatus dataSource={row} />
   }
@@ -377,15 +377,15 @@ const DeleteDataSourceDialog = ({
   const deleteDataSource = useV4Adapter("secretScanning").useDeleteDataSource();
   return (
     <AlertDialog open={Boolean(dataSource)} onOpenChange={(next) => !next && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={deleteDataSource.isPending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={deleteDataSource.isPending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${dataSource?.name ?? "data source"}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${dataSource?.name ?? "data source"}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Its findings and scan history are deleted too. You can&apos;t undo this.
+            其发现结果和扫描历史记录也将一并删除。您无法撤销此操作。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -403,12 +403,12 @@ const DeleteDataSourceDialog = ({
               }
               toast({
                 tone: "ok",
-                title: `Deleted ${SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} data source ${dataSource.name}`
+                title: `已删除 ${SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} 数据源 ${dataSource.name}`
               });
               onClose();
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -496,7 +496,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
   if (!canRead)
     return (
       <Stack gap={24}>
-        <PageHeader title="Data sources" />
+        <PageHeader title="数据源" />
         <AccessRestricted
           missing={[
             projectPermission(
@@ -512,8 +512,8 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Data sources"
-          description="Connected platforms that Secret Scanning checks for leaked secrets."
+          title="数据源"
+          description="密钥扫描检查泄露密钥的已连接平台。"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/documentation/platform/secret-scanning/overview"
@@ -527,17 +527,17 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
               disabledReason={createDisabledReason}
               onClick={startAdding}
             >
-              Add data source
+              添加数据源
             </Button>
           }
         />
         <FilterBar
-          label="Data source filters"
+          label="数据源筛选条件"
           editor="batched"
           fields={[
             {
               key: "type",
-              label: "Platform",
+              label: "平台",
               type: "multi-select",
               options: availableTypes.map((type) => ({
                 value: type,
@@ -554,8 +554,8 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
           search={
             <Input
               icon="search"
-              aria-label="Search data sources"
-              placeholder="Search data sources..."
+              aria-label="搜索数据源"
+              placeholder="搜索数据源..."
               slashShortcut
               value={query}
               onChange={(event) => {
@@ -566,7 +566,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
           }
         />
         <DataTable
-          label="Data sources"
+          label="数据源"
           rows={filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize)}
           columns={columns}
           loading={isPending}
@@ -581,7 +581,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
           rowActions={{
             inline: [
               {
-                label: "Edit data source",
+                label: "编辑数据源",
                 icon: "settings",
                 disabledReason: () => editReason,
                 onSelect: setEditing
@@ -593,10 +593,10 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
                 <DropdownMenuItem
                   onSelect={async () => {
                     if (await copyText(row.id))
-                      toast({ tone: "ok", title: "Data source ID copied to clipboard" });
+                      toast({ tone: "ok", title: "数据源 ID 已复制到剪贴板" });
                   }}
                 >
-                  Copy data source ID
+                  复制数据源 ID
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -604,7 +604,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
                   disabledReason={deleteReason}
                   onSelect={() => setDeleting(row)}
                 >
-                  Delete data source
+                  删除数据源
                 </DropdownMenuItem>
               </>
             )
@@ -624,7 +624,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
                 size="sm"
                 media="bare"
                 icon="git"
-                title="No data sources yet"
+                title="暂无数据源"
                 actions={
                   <Button
                     variant="outline"
@@ -632,7 +632,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
                     disabledReason={createDisabledReason}
                     onClick={startAdding}
                   >
-                    Add data source
+                    添加数据源
                   </Button>
                 }
               />
@@ -641,7 +641,7 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
           pagination={
             filtered.length > 0 ? (
               <Pagination
-                label="Data source pages"
+                label="数据源页面"
                 variant="compact"
                 page={currentPage}
                 onPageChange={setPage}
@@ -682,13 +682,13 @@ const DataSources = ({ orgId, projectId }: { orgId: string; projectId: string })
 const SecretScanningDataSourcesPageContent = () => {
   const { orgId } = useParams({ from: route });
   const { data: projectId } = useV4Adapter("secretScanning").useProjectId(orgId);
-  if (!projectId) return <Loader size="page" label="Loading data sources" />;
+  if (!projectId) return <Loader size="page" label="正在加载数据源" />;
   return <DataSources orgId={orgId} projectId={projectId} />;
 };
 
 export const SecretScanningDataSourcesPage = () => (
   <>
-    <PageTitle title="Secret Scanning Data Sources" />
+    <PageTitle title="密钥扫描数据源" />
     <SecretScanningDataSourcesPageContent />
   </>
 );

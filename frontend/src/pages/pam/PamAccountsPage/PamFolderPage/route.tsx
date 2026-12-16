@@ -16,13 +16,13 @@ export const Route = createFileRoute(
     breadcrumbs: [
       ...context.breadcrumbs,
       {
-        label: "Accounts",
+        label: "账户",
         link: linkOptions({
           to: "/organizations/$orgId/pam/accounts",
           params: { orgId: params.orgId }
         })
       },
-      { label: "Folder" }
+      { label: "文件夹" }
     ]
   }),
   component: PamFolderPage

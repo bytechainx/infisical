@@ -40,7 +40,7 @@ enum IdentityWizardSteps {
 }
 
 const schema = z.object({
-  name: z.string().min(1, "Required"),
+  name: z.string().min(1, "必填"),
   role: z.object({ slug: z.string(), name: z.string() })
 });
 
@@ -115,7 +115,7 @@ const CreateOrgIdentityForm = ({ onClose }: { onClose: () => void }) => {
     });
 
     createNotification({
-      text: "Successfully created machine identity",
+      text: "机器身份创建成功",
       type: "success"
     });
 
@@ -136,12 +136,12 @@ const CreateOrgIdentityForm = ({ onClose }: { onClose: () => void }) => {
           name="name"
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Name</FieldLabel>
+              <FieldLabel>名称</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
                   autoFocus
-                  placeholder="Machine 1"
+                  placeholder="机器 1"
                   isError={Boolean(error)}
                   autoComplete="off"
                   name="machine-identity-name"
@@ -156,10 +156,10 @@ const CreateOrgIdentityForm = ({ onClose }: { onClose: () => void }) => {
           name="role"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Role</FieldLabel>
+              <FieldLabel>角色</FieldLabel>
               <FieldContent>
                 <Combobox
-                  placeholder="Select role..."
+                  placeholder="选择角色..."
                   searchAriaLabel="Search roles"
                   options={roles}
                   isClearable={false}
@@ -179,7 +179,7 @@ const CreateOrgIdentityForm = ({ onClose }: { onClose: () => void }) => {
       </div>
       <SheetFooter className="justify-end border-t">
         <Button type="button" variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -187,7 +187,7 @@ const CreateOrgIdentityForm = ({ onClose }: { onClose: () => void }) => {
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          Create
+          创建
         </Button>
       </SheetFooter>
       <UpgradeGate
@@ -218,13 +218,13 @@ export const CreateOrgIdentitySheet = ({ isOpen, onOpenChange }: Props) => {
         <SheetHeader className="border-b">
           <SheetTitle>
             {isSubOrganization
-              ? "Add Machine Identity to Sub-Organization"
-              : "Create Organization Machine Identity"}
+              ? "将机器身份添加到子组织"
+              : "创建组织机器身份"}
           </SheetTitle>
           <SheetDescription>
             {isSubOrganization
-              ? "Create a new machine identity or assign an existing one"
-              : "Create a new machine identity in the organization"}
+              ? "创建新的机器身份或分配现有机器身份"
+              : "在组织中创建新的机器身份"}
           </SheetDescription>
         </SheetHeader>
         {isSubOrganization && (
@@ -235,14 +235,14 @@ export const CreateOrgIdentitySheet = ({ isOpen, onOpenChange }: Props) => {
               onValueChange={(value) => setWizardStep(value as IdentityWizardSteps)}
             >
               <TabsList className="w-full">
-                <TabsTrigger value={IdentityWizardSteps.CreateIdentity}>Create New</TabsTrigger>
-                <TabsTrigger value={IdentityWizardSteps.LinkIdentity}>Assign Existing</TabsTrigger>
+                <TabsTrigger value={IdentityWizardSteps.CreateIdentity}>新建</TabsTrigger>
+                <TabsTrigger value={IdentityWizardSteps.LinkIdentity}>分配已有</TabsTrigger>
               </TabsList>
             </Tabs>
             <p className="text-sm text-muted">
               {wizardStep === IdentityWizardSteps.LinkIdentity
-                ? "Reuse an existing machine identity from your parent organization."
-                : "Create a dedicated machine identity managed at the sub-organization level."}
+                ? "复用上级组织中的现有机器身份。"
+                : "创建在子组织级别管理的专用机器身份。"}
             </p>
           </div>
         )}

@@ -11,15 +11,15 @@ export const LaravelForgeSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Account</DetailLabel>
+        <DetailLabel>账户</DetailLabel>
         <DetailValue>{destinationConfig.orgName || destinationConfig.orgSlug}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Server</DetailLabel>
+        <DetailLabel>服务器</DetailLabel>
         <DetailValue>{destinationConfig.serverName || destinationConfig.serverId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Site</DetailLabel>
+        <DetailLabel>站点</DetailLabel>
         <DetailValue>{destinationConfig.siteName || destinationConfig.siteId}</DetailValue>
       </Detail>
     </>

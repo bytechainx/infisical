@@ -104,9 +104,9 @@ const statusOf = (summary: Summary) => {
   if (summary.isExpired)
     return {
       tone: "bad" as const,
-      label: "Expired",
+      label: "已过期",
       alert: {
-        title: `Expired on ${utcDate(summary.notAfter)}`,
+        title: `已于 ${utcDate(summary.notAfter)} 过期`,
         body: `Clients that only trust ${root} no longer trust certificates from this CA and the CAs under it, including ones already issued. Import a new cross-signed certificate, then renew the certificates those clients use.`
       }
     };
@@ -114,9 +114,9 @@ const statusOf = (summary: Summary) => {
     const from = utcDate(summary.notBefore);
     return {
       tone: "warn" as const,
-      label: `Not valid until ${from}`,
+      label: `${from} 起生效`,
       alert: {
-        title: "Not valid yet",
+        title: "尚未生效",
         body: `New certificates from this CA and the CAs under it carry it from ${from}. Until then, clients that only trust ${root} won't trust them.`
       }
     };
@@ -126,11 +126,11 @@ const statusOf = (summary: Summary) => {
       tone: "warn" as const,
       label: expiresIn(summary.daysLeft),
       alert: {
-        title: "Replace before it expires",
+        title: "在过期前替换",
         body: `It expires on ${utcDate(summary.notAfter)}. After that, clients that only trust ${root} stop trusting certificates from this CA and the CAs under it, including ones already issued. Replace it, then renew certificates that are valid past that date.`
       }
     };
-  return { tone: "ok" as const, label: "Active", alert: null };
+  return { tone: "ok" as const, label: "启用", alert: null };
 };
 
 const check = (certificatePem: string, chainPem: string, caPem: string, caName: string) => {
@@ -220,13 +220,13 @@ const CsrDialog = ({
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Generate CSR</DialogTitle>
-          <DialogDescription>Have your old CA sign this CSR as a CA certificate.</DialogDescription>
+          <DialogTitle>生成 CSR</DialogTitle>
+          <DialogDescription>让您的旧 CA 将此 CSR 签名为 CA 证书。</DialogDescription>
         </DialogHeader>
-        {isPending && !error && <Loader label="Generating CSR" />}
+        {isPending && !error && <Loader label="正在生成 CSR" />}
         {Boolean(error) && (
-          <Alert tone="bad" title="Couldn't generate a CSR">
-            {errorMessage(error) ?? "Try again."}
+          <Alert tone="bad" title="无法生成 CSR">
+            {errorMessage(error) ?? "请重试。"}
           </Alert>
         )}
         {csr && (
@@ -248,7 +248,7 @@ const CsrDialog = ({
             disabledReason={csr ? undefined : "The CSR isn't ready yet"}
             onClick={() => csr && downloadTxtFile(`${ca.name}.csr`, csr)}
           >
-            Download
+            下载
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -282,7 +282,7 @@ const CheckAlert = ({
 }) => (
   <Alert tone={result.passed ? "ok" : "bad"} title={checkTitle(result, caName, hasChain)}>
     <Stack gap={4}>
-      {result.fixedByCsr && <span>Have the old CA sign the CSR from this CA.</span>}
+      {result.fixedByCsr && <span>让旧 CA 签名来自此 CA 的 CSR。</span>}
       {result.items.map((item) => (
         <Inline key={item.text} gap={8} align="center">
           <Icon name={item.passed ? "check" : "x"} />
@@ -310,14 +310,14 @@ const ImportFeedback = ({
 }) => {
   if (serverError)
     return (
-      <Alert tone="bad" title="Couldn't import this certificate">
+      <Alert tone="bad" title="无法导入此证书">
         {serverError}
       </Alert>
     );
   if (unreadable)
     return (
-      <Alert tone="bad" title="Couldn't read this certificate">
-        Paste a PEM certificate that starts with -----BEGIN CERTIFICATE-----.
+      <Alert tone="bad" title="无法读取此证书">
+        请粘贴以 -----BEGIN CERTIFICATE----- 开头的 PEM 证书。
       </Alert>
     );
   if (!result) return null;
@@ -326,8 +326,8 @@ const ImportFeedback = ({
     <>
       <CheckAlert result={result} caName={caName} hasChain={hasChain} />
       {from && (
-        <Alert tone="warn" title={`Not valid until ${from}`}>
-          {`Replacing removes the current cross-signed certificate now. Until ${from}, new certificates from this CA and the CAs under it won't carry one, so clients that only trust the old root won't trust them.`}
+        <Alert tone="warn" title={`${from} 起生效`}>
+          {`替换将立即移除当前的交叉签名证书。在 ${from} 之前，由此 CA 及其下级 CA 签发的新证书将不再携带该证书，因此仅信任旧根证书的客户端将不再信任这些新证书。`}
         </Alert>
       )}
     </>
@@ -348,7 +348,7 @@ const ImportFields = ({
   onChainChange: (value: string) => void;
 }) => (
   <>
-    <Field label="Cross-signed certificate" wide>
+    <Field label="交叉签名证书" wide>
       <Textarea
         value={certificate}
         mono
@@ -359,11 +359,11 @@ const ImportFields = ({
       />
     </Field>
     <Field
-      label="Certificate chain"
+      label="证书链"
       description={
         prefilled
-          ? "Prefilled with the current chain. Replace it if a different CA signed the new certificate."
-          : "The old CA's certificates, from the CA that signed the cross-signed certificate up to its root."
+          ? "已预填当前证书链。如果新证书由其他 CA 签发，请将其替换。"
+          : "旧 CA 的证书，从签署交叉签名证书的 CA 一直到其根 CA。"
       }
       wide
     >
@@ -472,9 +472,9 @@ const ImportDialog = ({
       <Dialog open={open} onOpenChange={(next) => !next && !importCert.isPending && requestClose()}>
         <DialogContent pending={importCert.isPending}>
           <DialogHeader>
-            <DialogTitle>{`${action} cross-signed certificate`}</DialogTitle>
+            <DialogTitle>{`${action} 交叉签名证书`}</DialogTitle>
             <DialogDescription>
-              Paste the certificate your old CA signed from this CA&apos;s CSR.
+              粘贴您的旧 CA 根据此 CA 的 CSR 签发的证书。
             </DialogDescription>
           </DialogHeader>
           <form
@@ -523,7 +523,7 @@ const ImportDialog = ({
               }
               onClick={requestClose}
             >
-              Cancel
+              取消
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -535,7 +535,7 @@ const ImportDialog = ({
           setDiscarding(false);
           close();
         }}
-        description="The certificate you pasted will be lost."
+        description="您粘贴的证书将会丢失。"
       />
     </>
   );
@@ -557,13 +557,13 @@ const RemoveDialog = ({
     <AlertDialog open={open} onOpenChange={(next) => !next && onClose()}>
       <AlertDialogContent tone="danger" pending={remove.isPending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove cross-signed certificate?</AlertDialogTitle>
+          <AlertDialogTitle>确定要移除交叉签名证书吗？</AlertDialogTitle>
           <AlertDialogDescription>
-            {`Clients that only trust ${trustedRootName} won't trust new certificates from ${ca.name} or the CAs under it. Certificates already issued don't change.`}
+            {`仅信任 ${trustedRootName} 的客户端将不再信任来自 ${ca.name} 或其下级 CA 的新证书。已签发的证书不会受影响。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={remove.isPending}
@@ -578,7 +578,7 @@ const RemoveDialog = ({
               }
             }}
           >
-            Remove
+            移除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -618,7 +618,7 @@ const CrossSignedMenu = ({
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
       <Button variant="ghost" size="icon-row" icon="more" iconOnly>
-        Cross-signed certificate options
+        交叉签名证书选项
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
@@ -626,7 +626,7 @@ const CrossSignedMenu = ({
         onSelect={() => downloadTxtFile(`${ca.name}-cross-signed.pem`, crossSigned.certificate)}
       >
         <Icon name="download" />
-        Download certificate
+        下载证书
       </DropdownMenuItem>
       <DropdownMenuItem
         onSelect={() =>
@@ -634,16 +634,16 @@ const CrossSignedMenu = ({
         }
       >
         <Icon name="download" />
-        Download certificate chain
+        下载证书链
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem disabledReason={blocks.csrBlock} onSelect={() => onOpen("csr")}>
         <Icon name="file" />
-        Generate CSR
+        生成 CSR
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={blocks.replaceBlock} onSelect={() => onOpen("import")}>
         <Icon name="upload" />
-        Replace
+        替换
       </DropdownMenuItem>
       <DropdownMenuItem
         variant="destructive"
@@ -651,7 +651,7 @@ const CrossSignedMenu = ({
         onSelect={() => onOpen("remove")}
       >
         <Icon name="trash" />
-        Remove
+        移除
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
@@ -668,8 +668,8 @@ const CrossSignedEmpty = ({
     size="sm"
     media="bare"
     icon="cert"
-    title="No cross-signed certificate"
-    description="Have your old CA sign a copy of this CA's certificate so clients that only trust the old CA accept its certificates."
+    title="无交叉签名证书"
+    description="让您的旧 CA 签名此 CA 证书的副本，以便仅信任旧 CA 的客户端接受其证书。"
     actions={
       <>
         <Button
@@ -678,7 +678,7 @@ const CrossSignedEmpty = ({
           disabledReason={blocks.csrBlock}
           onClick={() => onOpen("csr")}
         >
-          Generate CSR
+          生成 CSR
         </Button>
         <Button
           variant="primary"
@@ -686,7 +686,7 @@ const CrossSignedEmpty = ({
           disabledReason={blocks.manageBlock}
           onClick={() => onOpen("import")}
         >
-          Import certificate
+          导入证书
         </Button>
       </>
     }
@@ -744,11 +744,11 @@ const CrossSignedBody = ({
   blocks: Blocks;
   onOpen: (popup: Popup) => void;
 }) => {
-  if (isPending) return <Loader label="Loading cross-signed certificate" />;
+  if (isPending) return <Loader label="正在加载交叉签名证书" />;
   if (error)
     return (
-      <Alert tone="bad" title="Couldn't load the cross-signed certificate">
-        {errorMessage(error) ?? "Try again."}
+      <Alert tone="bad" title="无法加载交叉签名证书">
+        {errorMessage(error) ?? "请重试。"}
       </Alert>
     );
   if (!crossSigned || !summary) return <CrossSignedEmpty blocks={blocks} onOpen={onOpen} />;
@@ -790,13 +790,13 @@ export const CrossSignedCertificateCard = ({
     <>
       <Card
         variant="framed"
-        title="Cross-signed certificate"
+        title="交叉签名证书"
         badges={
           <>
             <DocumentationLink href={docs} subject="Cross-signed certificates" />
             {!entitled && (
               <Badge size="sm" tone="info">
-                Enterprise
+                企业版
               </Badge>
             )}
           </>

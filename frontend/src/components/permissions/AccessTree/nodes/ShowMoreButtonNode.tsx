@@ -22,7 +22,7 @@ export const ShowMoreButtonNode = ({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="ghost" size="xs" onClick={onClick}>
-              Show More
+              显示更多
               <ChevronRightIcon />
             </Button>
           </TooltipTrigger>

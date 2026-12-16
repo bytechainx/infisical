@@ -143,611 +143,611 @@ export const APP_CONNECTION_MAP: Record<
     name: "AWS",
     image: "Amazon Web Services.png",
     category: "AWS",
-    description: "Connect using IAM access keys or role assumption."
+    description: "使用 IAM 访问密钥或角色代入进行连接。"
   },
   [AppConnection.GitHub]: {
     name: "GitHub",
     image: "GitHub.png",
     category: "VERSION CONTROL",
-    description: "Authenticate via GitHub App, OAuth, or a personal access token."
+    description: "通过 GitHub App、OAuth 或个人访问令牌进行身份验证。"
   },
   [AppConnection.GitHubRadar]: {
     name: "GitHub Radar",
     image: "GitHub.png",
     icon: RadarIcon,
     category: "SECURITY",
-    description: "GitHub App connection used for secret scanning."
+    description: "用于密钥扫描的 GitHub App 连接。"
   },
   [AppConnection.GitHubIac]: {
     name: "GitHub IaC",
     image: "GitHub.png",
     icon: BlocksIcon,
     category: "DEVELOPER_TOOLS",
-    description: "GitHub App connection used for Infrastructure Management."
+    description: "用于基础设施管理的 GitHub App 连接。"
   },
   [AppConnection.GCP]: {
     name: "GCP",
     image: "Google Cloud Platform.png",
     category: "GOOGLE CLOUD",
-    description: "Authenticate via workload identity federation or service account impersonation."
+    description: "通过工作负载身份联合或服务账户模拟进行身份验证。"
   },
   [AppConnection.AzureKeyVault]: {
     name: "Azure Key Vault",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Cloud-managed keys, secrets, and certificates."
+    description: "云托管的加密密钥、密钥与证书。"
   },
   [AppConnection.AzureAppConfiguration]: {
     name: "Azure App Configuration",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Centralized application settings on Azure."
+    description: "Azure 上的集中式应用程序设置。"
   },
   [AppConnection.AzureClientSecrets]: {
     name: "Azure Client Secrets",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Manage Entra ID application client secrets."
+    description: "管理 Entra ID 应用程序客户端密钥。"
   },
   [AppConnection.AzureDevOps]: {
     name: "Azure DevOps",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Pipeline and project access for Azure DevOps."
+    description: "Azure DevOps 的流水线和项目访问权限。"
   },
   [AppConnection.AzureADCS]: {
     name: "Azure ADCS (Web Enrollment)",
     image: "Microsoft Azure.png",
     category: "CERTIFICATES",
-    description: "Issue certificates via ADCS Web Enrollment over HTTPS."
+    description: "通过 HTTPS 上的 ADCS Web 注册签发证书。"
   },
   [AppConnection.ADCS]: {
     name: "Microsoft ADCS",
     image: "Windows.png",
     category: "CERTIFICATES",
-    description: "Issue certificates via Active Directory Certificate Services over the Gateway."
+    description: "通过网关经由 Active Directory 证书服务签发证书。"
   },
   [AppConnection.AzureDNS]: {
     name: "Azure DNS",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Manage DNS zones and records on Azure."
+    description: "管理 Azure 上的 DNS 区域和记录。"
   },
   [AppConnection.Databricks]: {
     name: "Databricks",
     image: "Databricks.png",
     category: "DATA",
-    description: "Workspace access for jobs, notebooks, and secrets."
+    description: "作业、Notebook 和密钥的工作空间访问权限。"
   },
   [AppConnection.Humanitec]: {
     name: "Humanitec",
     image: "Humanitec.png",
     category: "PLATFORM",
-    description: "Platform orchestrator for application configuration."
+    description: "用于应用配置的平台编排器。"
   },
   [AppConnection.TerraformCloud]: {
     name: "Terraform Cloud",
     image: "Terraform Cloud.png",
     category: "INFRASTRUCTURE",
-    description: "Manage variables across Terraform Cloud workspaces."
+    description: "管理 Terraform Cloud 工作空间中的变量。"
   },
   [AppConnection.Vercel]: {
     name: "Vercel",
     image: "Vercel.png",
     category: "HOSTING",
-    description: "Project and environment access for Vercel."
+    description: "Vercel 的项目和环境访问权限。"
   },
   [AppConnection.Postgres]: {
     name: "PostgreSQL",
     image: "Postgres.png",
     category: "DATABASE",
-    description: "Connect to a PostgreSQL database."
+    description: "连接到 PostgreSQL 数据库。"
   },
   [AppConnection.MsSql]: {
     name: "Microsoft SQL Server",
     image: "MsSql.png",
     category: "DATABASE",
-    description: "Connect to a Microsoft SQL Server database."
+    description: "连接到 Microsoft SQL Server 数据库。"
   },
   [AppConnection.MySql]: {
     name: "MySQL",
     image: "MySql.png",
     category: "DATABASE",
-    description: "Connect to a MySQL database."
+    description: "连接到 MySQL 数据库。"
   },
   [AppConnection.OracleDB]: {
     name: "OracleDB",
     image: "Oracle.png",
     enterprise: true,
     category: "DATABASE",
-    description: "Connect to an Oracle database."
+    description: "连接到 Oracle 数据库。"
   },
   [AppConnection.Camunda]: {
     name: "Camunda",
     image: "Camunda.png",
     category: "PLATFORM",
-    description: "Cluster and client access for Camunda 8."
+    description: "Camunda 8 的集群和客户端访问权限。"
   },
   [AppConnection.Windmill]: {
     name: "Windmill",
     image: "Windmill.png",
     category: "PLATFORM",
-    description: "Workspace access for Windmill scripts and flows."
+    description: "Windmill 脚本和工作流的工作空间访问权限。"
   },
   [AppConnection.Auth0]: {
     name: "Auth0",
     image: "Auth0.png",
     size: 40,
     category: "IDENTITY",
-    description: "Manage an Auth0 tenant via client credentials."
+    description: "通过客户端凭据管理 Auth0 租户。"
   },
   [AppConnection.HCVault]: {
     name: "Hashicorp Vault",
     image: "Vault.png",
     size: 65,
     category: "SECRET MANAGER",
-    description: "Connect to a self-managed HashiCorp Vault."
+    description: "连接到自托管的 HashiCorp Vault。"
   },
   [AppConnection.LDAP]: {
     name: "LDAP",
     image: "LDAP.png",
     size: 65,
     category: "IDENTITY",
-    description: "Bind to an LDAP directory server."
+    description: "绑定到 LDAP 目录服务器。"
   },
   [AppConnection.TeamCity]: {
     name: "TeamCity",
     image: "TeamCity.png",
     category: "CI/CD",
-    description: "Project and build access for JetBrains TeamCity."
+    description: "JetBrains TeamCity 的项目和构建访问权限。"
   },
   [AppConnection.OCI]: {
     name: "OCI",
     image: "Oracle.png",
     enterprise: true,
     category: "ORACLE CLOUD",
-    description: "Authenticate to Oracle Cloud Infrastructure."
+    description: "向 Oracle Cloud Infrastructure 进行身份验证。"
   },
   [AppConnection.OnePass]: {
     name: "1Password",
     image: "1Password.png",
     category: "PASSWORD MANAGER",
-    description: "Read and manage items in 1Password vaults."
+    description: "读取并管理 1Password 保管库中的条目。"
   },
   [AppConnection.Keeper]: {
     name: "Keeper",
     image: "Keeper.png",
     category: "PASSWORD MANAGER",
-    description: "Connect to Keeper Commander Service Mode."
+    description: "连接到 Keeper Commander 服务模式。"
   },
   [AppConnection.Heroku]: {
     name: "Heroku",
     image: "Heroku.png",
     category: "HOSTING",
-    description: "App and config var access for Heroku."
+    description: "用于 Heroku 的应用与配置变量访问。"
   },
   [AppConnection.Stripe]: {
     name: "Stripe",
     image: "Stripe.svg",
     category: "PLATFORM",
-    description: "API key management for Stripe."
+    description: "Stripe 的 API 密钥管理。"
   },
   [AppConnection.Render]: {
     name: "Render",
     image: "Render.png",
     category: "HOSTING",
-    description: "Service and environment access for Render."
+    description: "Render 的服务与环境访问权限。"
   },
   [AppConnection.Flyio]: {
     name: "Fly.io",
     image: "Flyio.svg",
     category: "HOSTING",
-    description: "App and secret access for Fly.io."
+    description: "用于 Fly.io 的应用与密钥访问。"
   },
   [AppConnection.GitLab]: {
     name: "GitLab",
     image: "GitLab.png",
     category: "VERSION CONTROL",
-    description: "Authenticate via OAuth or an access token."
+    description: "通过 OAuth 或访问令牌进行身份验证。"
   },
   [AppConnection.Cloudflare]: {
     name: "Cloudflare",
     image: "Cloudflare.png",
     category: "NETWORKING",
-    description: "Manage Cloudflare account resources via API token."
+    description: "通过 API 令牌管理 Cloudflare 账户资源。"
   },
   [AppConnection.DNSMadeEasy]: {
     name: "DNS Made Easy",
     image: "DNSMadeEasy.svg",
     size: 120,
     category: "DNS",
-    description: "Manage DNS records on DNS Made Easy."
+    description: "管理 DNS Made Easy 上的 DNS 记录。"
   },
   [AppConnection.PowerDns]: {
     name: "PowerDNS",
     image: "PowerDNS.png",
     category: "DNS",
-    description: "Manage DNS records on a self-hosted PowerDNS server."
+    description: "管理自托管 PowerDNS 服务器上的 DNS 记录。"
   },
   [AppConnection.Rfc2136]: {
     name: "DNS Server (RFC 2136)",
     image: "DNS Server.svg",
     aliases: ["bind", "knot", "tsig", "nsupdate", "dynamic dns"],
     category: "DNS",
-    description: "Manage DNS records on your own DNS server, such as BIND or Knot, with a TSIG key."
+    description: "使用 TSIG 密钥管理您自己的 DNS 服务器（如 BIND 或 Knot）上的 DNS 记录。"
   },
   [AppConnection.UltraDNS]: {
     name: "UltraDNS",
     image: "UltraDNS.png",
     category: "DNS",
-    description: "Manage DNS records on UltraDNS."
+    description: "管理 UltraDNS 上的 DNS 记录。"
   },
   [AppConnection.Zabbix]: {
     name: "Zabbix",
     image: "Zabbix.png",
     category: "MONITORING",
-    description: "Monitoring and host access for Zabbix."
+    description: "Zabbix 的监控与主机访问。"
   },
   [AppConnection.Railway]: {
     name: "Railway",
     image: "Railway.png",
     category: "HOSTING",
-    description: "Project and environment access for Railway."
+    description: "Railway 的项目和环境访问权限。"
   },
   [AppConnection.Bitbucket]: {
     name: "Bitbucket",
     image: "Bitbucket.png",
     category: "VERSION CONTROL",
-    description: "Repository and workspace access for Bitbucket."
+    description: "Bitbucket 的仓库与工作空间访问权限。"
   },
   [AppConnection.Checkly]: {
     name: "Checkly",
     image: "Checkly.png",
     category: "MONITORING",
-    description: "Synthetic monitoring access for Checkly."
+    description: "Checkly 的合成监控访问权限。"
   },
   [AppConnection.Supabase]: {
     name: "Supabase",
     image: "Supabase.png",
     category: "PLATFORM",
-    description: "Project access for the Supabase platform."
+    description: "Supabase 平台的项目访问权限。"
   },
   [AppConnection.DigitalOcean]: {
     name: "Digital Ocean",
     image: "Digital Ocean.png",
     category: "CLOUD",
-    description: "Account and resource access for DigitalOcean."
+    description: "DigitalOcean 的账户和资源访问权限。"
   },
   [AppConnection.Netlify]: {
     name: "Netlify",
     image: "Netlify.png",
     category: "HOSTING",
-    description: "Site and environment access for Netlify."
+    description: "Netlify 的站点和环境访问权限。"
   },
   [AppConnection.Northflank]: {
     name: "Northflank",
     image: "Northflank.png",
     category: "HOSTING",
-    description: "Project and service access for Northflank."
+    description: "Northflank 的项目和服务访问权限。"
   },
   [AppConnection.Okta]: {
     name: "Okta",
     image: "Okta.png",
     category: "IDENTITY",
-    description: "Manage an Okta org via API token."
+    description: "通过 API 令牌管理 Okta 组织。"
   },
   [AppConnection.Redis]: {
     name: "Redis",
     image: "Redis.png",
     category: "DATABASE",
-    description: "Connect to a Redis instance."
+    description: "连接到 Redis 实例。"
   },
   [AppConnection.MongoDB]: {
     name: "MongoDB",
     image: "MongoDB.png",
     category: "DATABASE",
-    description: "Connect to a MongoDB database."
+    description: "连接到 MongoDB 数据库。"
   },
   [AppConnection.ClickHouse]: {
     name: "ClickHouse",
     image: "ClickHouse.png",
     category: "DATABASE",
-    description: "Connect to a ClickHouse database."
+    description: "连接到 ClickHouse 数据库。"
   },
   [AppConnection.LaravelForge]: {
     name: "Laravel Forge",
     image: "Laravel Forge.png",
     size: 65,
     category: "HOSTING",
-    description: "Server and site access for Laravel Forge."
+    description: "Laravel Forge 的服务器与站点访问权限。"
   },
   [AppConnection.Chef]: {
     name: "Chef",
     image: "Chef.png",
     enterprise: true,
     category: "INFRASTRUCTURE",
-    description: "Node and data bag access for Chef Infra."
+    description: "用于 Chef Infra 的节点与数据包访问。"
   },
   [AppConnection.OctopusDeploy]: {
     name: "Octopus Deploy",
     image: "Octopus Deploy.png",
     category: "CI/CD",
-    description: "Project and deployment access for Octopus Deploy."
+    description: "Octopus Deploy 的项目和部署访问权限。"
   },
   [AppConnection.SSH]: {
     name: "SSH",
     image: "SSH.png",
     category: "INFRASTRUCTURE",
-    description: "Connect to a host over SSH."
+    description: "通过 SSH 连接到主机。"
   },
   [AppConnection.Dbt]: {
     name: "DBT",
     image: "DBT.png",
     category: "DATA",
-    description: "Account and job access for dbt."
+    description: "dbt 的账户和作业访问权限。"
   },
   [AppConnection.SMB]: {
     name: "Windows (SMB)",
     image: "SMB.png",
     size: 50,
     category: "STORAGE",
-    description: "Connect to an SMB/CIFS file share."
+    description: "连接到 SMB/CIFS 文件共享。"
   },
   [AppConnection.WinRM]: {
     name: "Windows (WinRM)",
     image: "Windows.png",
     category: "INFRASTRUCTURE",
-    description: "Connect to a Windows host over WinRM via the Gateway."
+    description: "通过网关经由 WinRM 连接到 Windows 主机。"
   },
   [AppConnection.Kubernetes]: {
     name: "Kubernetes",
     image: "Kubernetes.png",
     aliases: ["k8s", "cluster", "eks", "gke", "aks", "openshift"],
     category: "INFRASTRUCTURE",
-    description: "Connect to a Kubernetes cluster as a service account."
+    description: "以服务账户身份连接到 Kubernetes 集群。"
   },
   [AppConnection.OpenRouter]: {
     name: "OpenRouter",
     image: "OpenRouter.png",
     category: "AI",
-    description: "Route requests across LLM providers."
+    description: "跨 LLM 提供程序路由请求。"
   },
   [AppConnection.OpenAI]: {
     name: "OpenAI",
     image: "OpenAI.png",
     category: "AI",
-    description: "Manage OpenAI API access."
+    description: "管理 OpenAI API 访问权限。"
   },
   [AppConnection.CircleCI]: {
     name: "CircleCI",
     image: "CircleCI.png",
     category: "CI/CD",
-    description: "Project and pipeline access for CircleCI."
+    description: "CircleCI 的项目和流水线访问权限。"
   },
   [AppConnection.Cloud66]: {
     name: "Cloud 66",
     image: "Cloud 66.png",
     category: "HOSTING",
-    description: "App and deployment access for Cloud 66."
+    description: "用于 Cloud 66 的应用与部署访问。"
   },
   [AppConnection.AzureEntraId]: {
     name: "Azure Entra ID",
     image: "Microsoft Azure.png",
     category: "IDENTITY",
-    description: "Manage users and groups in Entra ID."
+    description: "管理 Entra ID 中的用户和用户组。"
   },
   [AppConnection.MicrosoftIntune]: {
     name: "Microsoft Intune",
     image: "Microsoft Intune.svg",
     category: "CERTIFICATES",
     enterprise: true,
-    description: "Validate SCEP certificate requests with Microsoft Intune."
+    description: "使用 Microsoft Intune 验证 SCEP 证书请求。"
   },
   [AppConnection.Venafi]: {
     name: "Venafi TLS Protect Cloud",
     image: "Venafi.png",
     category: "CERTIFICATES",
-    description: "Issue and manage certificates via Venafi Cloud."
+    description: "通过 Venafi Cloud 颁发和管理证书。"
   },
   [AppConnection.VenafiTpp]: {
     name: "Venafi TPP",
     image: "Venafi.png",
     category: "CERTIFICATES",
-    description: "Issue certificates via Venafi Trust Protection Platform."
+    description: "通过 Venafi Trust Protection Platform 颁发证书。"
   },
   [AppConnection.ExternalInfisical]: {
     name: "Infisical",
     image: "Infisical.png",
     category: "SECRET MANAGER",
-    description: "Connect to another Infisical instance."
+    description: "连接到另一个 Infisical 实例。"
   },
   [AppConnection.Doppler]: {
     name: "Doppler",
     image: "Doppler.png",
     category: "SECRET MANAGER",
-    description: "Project and config access for Doppler."
+    description: "Doppler 的项目和配置访问权限。"
   },
   [AppConnection.NetScaler]: {
     name: "NetScaler",
     image: "NetScaler.png",
     category: "NETWORKING",
-    description: "Manage a Citrix NetScaler appliance."
+    description: "管理 Citrix NetScaler 设备。"
   },
   [AppConnection.PaloAltoNetworks]: {
     name: "Palo Alto Networks",
     image: "Palo Alto Networks.png",
     category: "NETWORKING",
-    description: "Connect to a Palo Alto Networks firewall or Panorama."
+    description: "连接到 Palo Alto Networks 防火墙或 Panorama。"
   },
   [AppConnection.Imperva]: {
     name: "Imperva",
     image: "Imperva.png",
     category: "NETWORKING",
-    description: "Manage websites protected by Imperva Cloud WAF."
+    description: "管理受 Imperva Cloud WAF 保护的网站。"
   },
   [AppConnection.KempLoadMaster]: {
     name: "Kemp LoadMaster",
     image: "Kemp LoadMaster.png",
     category: "NETWORKING",
-    description: "Manage a Progress Kemp LoadMaster load balancer."
+    description: "管理 Progress Kemp LoadMaster 负载均衡器。"
   },
   [AppConnection.Anthropic]: {
     name: "Anthropic",
     image: "Anthropic.png",
     category: "AI",
-    description: "Manage Anthropic API access."
+    description: "管理 Anthropic API 访问权限。"
   },
   [AppConnection.LiteLLM]: {
     name: "LiteLLM",
     image: "LiteLLM.png",
     category: "AI",
-    description: "Manage LiteLLM API access."
+    description: "管理 LiteLLM API 访问权限。"
   },
   [AppConnection.Fireworks]: {
     name: "Fireworks",
     image: "Fireworks.png",
     category: "AI",
-    description: "Manage Fireworks API access."
+    description: "管理 Fireworks API 访问权限。"
   },
   [AppConnection.HasuraCloud]: {
     name: "Hasura Cloud",
     image: "Hasura.svg",
     category: "PLATFORM",
-    description: "GraphQL API and data access for Hasura Cloud."
+    description: "适用于 Hasura Cloud 的 GraphQL API 与数据访问。"
   },
   [AppConnection.OVH]: {
     name: "OVHcloud",
     image: "OVH.png",
     category: "CLOUD",
-    description: "Account and service access for OVHcloud."
+    description: "OVHcloud 的账户和服务访问权限。"
   },
   [AppConnection.Devin]: {
     name: "Devin",
     image: "Devin.png",
     size: 55,
     category: "AI",
-    description: "Manage Devin API access."
+    description: "管理 Devin API 访问权限。"
   },
   [AppConnection.SentinelOne]: {
     name: "SentinelOne",
     image: "SentinelOne.png",
     category: "SECURITY",
-    description: "Check device posture with SentinelOne before PAM access."
+    description: "在 PAM 访问前通过 SentinelOne 检查设备状态。"
   },
   [AppConnection.Ona]: {
     name: "Ona",
     image: "Ona.png",
     aliases: ["gitpod"],
     category: "PLATFORM",
-    description: "Workspace access for Ona (formerly Gitpod)."
+    description: "Ona（原 Gitpod）的工作空间访问权限。"
   },
   [AppConnection.DigiCert]: {
     name: "DigiCert",
     image: "DigiCert.png",
     category: "CERTIFICATES",
-    description: "Issue and manage certificates via DigiCert."
+    description: "通过 DigiCert 颁发和管理证书。"
   },
   [AppConnection.GoDaddy]: {
     name: "GoDaddy",
     image: "GoDaddy.png",
     category: "DNS",
-    description: "Manage DNS records on GoDaddy."
+    description: "管理 GoDaddy 上的 DNS 记录。"
   },
   [AppConnection.ZeroSSL]: {
     name: "ZeroSSL",
     image: "ZeroSSL.png",
     category: "CERTIFICATES",
-    description: "Issue and manage SSL certificates via ZeroSSL."
+    description: "通过 ZeroSSL 颁发和管理 SSL 证书。"
   },
   [AppConnection.TravisCI]: {
     name: "Travis CI",
     image: "Travis CI.png",
     category: "CI/CD",
-    description: "Repository and build access for Travis CI."
+    description: "Travis CI 的仓库与构建访问权限。"
   },
   [AppConnection.Salesforce]: {
     name: "Salesforce",
     image: "Salesforce.png",
     category: "CRM",
-    description: "Org access via connected app client credentials."
+    description: "通过已连接应用的客户端凭据进行组织访问。"
   },
   [AppConnection.Snowflake]: {
     name: "Snowflake",
     image: "Snowflake.png",
     category: "DATA",
-    description: "Connect to a Snowflake data warehouse."
+    description: "连接到 Snowflake 数据仓库。"
   },
   [AppConnection.Datadog]: {
     name: "Datadog",
     image: "DatadogWhite.png",
     category: "MONITORING",
-    description: "Metrics and monitoring access for Datadog."
+    description: "Datadog 的指标与监控访问。"
   },
   [AppConnection.F5BigIp]: {
     name: "F5 BIG-IP",
     image: "F5 BIG-IP.png",
     category: "NETWORKING",
-    description: "Manage an F5 BIG-IP appliance."
+    description: "管理 F5 BIG-IP 设备。"
   },
   [AppConnection.Redfish]: {
     name: "Redfish",
     image: "Redfish.png",
     category: "INFRASTRUCTURE",
-    description: "Manage a server through its Redfish API, such as HPE iLO."
+    description: "通过服务器的 Redfish API（如 HPE iLO）管理服务器。"
   },
   [AppConnection.Convex]: {
     name: "Convex",
     image: "Convex.png",
     category: "PLATFORM",
-    description: "Project and deployment access for Convex."
+    description: "Convex 的项目和部署访问权限。"
   },
   [AppConnection.Qovery]: {
     name: "Qovery",
     image: "Qovery.png",
     category: "HOSTING",
-    description: "Deploy and manage applications on Qovery."
+    description: "在 Qovery 上部署和管理应用程序。"
   },
   [AppConnection.TriggerDev]: {
     name: "Trigger.dev",
     image: "TriggerDev.png",
     category: "INFRASTRUCTURE",
-    description: "Trigger.dev access."
+    description: "Trigger.dev 访问权限。"
   },
   [AppConnection.Rundeck]: {
     name: "Rundeck",
     image: "Rundeck.svg",
     category: "INFRASTRUCTURE",
-    description: "Job and project access for Rundeck."
+    description: "Rundeck 的作业和项目访问权限。"
   },
   [AppConnection.Portainer]: {
     name: "Portainer",
     image: "Portainer.png",
     category: "INFRASTRUCTURE",
-    description: "Stack and environment access for Portainer."
+    description: "Portainer 的 Stack 和环境访问权限。"
   },
   [AppConnection.NutanixPrismCentral]: {
     name: "Nutanix Prism Central",
     image: "Nutanix.png",
     category: "INFRASTRUCTURE",
-    description: "Manage a Nutanix Prism Central instance."
+    description: "管理 Nutanix Prism Central 实例。"
   },
   [AppConnection.Spacelift]: {
     name: "Spacelift",
     image: "Spacelift.png",
     category: "INFRASTRUCTURE",
-    description: "Sync and manage resources with Spacelift."
+    description: "与 Spacelift 同步并管理资源。"
   },
   [AppConnection.Daytona]: {
     name: "Daytona",
     image: "Daytona.png",
     category: "PLATFORM",
-    description: "Organization secret access for Daytona sandboxes."
+    description: "Daytona 沙箱的组织密钥访问。"
   },
   [AppConnection.ServiceNow]: {
     name: "ServiceNow",
     image: "ServiceNow.png",
     category: "PLATFORM",
-    description: "Route access requests through ServiceNow approvals.",
+    description: "通过 ServiceNow 审批路由访问请求。",
     enterprise: true
   },
   [AppConnection.S3Compatible]: {
@@ -755,50 +755,50 @@ export const APP_CONNECTION_MAP: Record<
     image: "S3 Compatible.svg",
     aliases: ["aws s3", "cloudflare r2", "google cloud storage", "gcs", "oracle", "oci"],
     category: "STORAGE",
-    description: "Connect to AWS S3, Cloudflare R2, Google Cloud Storage or OCI Object Storage."
+    description: "连接到 AWS S3、Cloudflare R2、Google Cloud Storage 或 OCI Object Storage。"
   },
   [AppConnection.AzureBlobStorage]: {
     name: "Azure Blob Storage",
     image: "Microsoft Azure.png",
     aliases: ["azure storage", "blob"],
     category: "STORAGE",
-    description: "Store PAM session recordings in an Azure storage account."
+    description: "将 PAM 会话录制文件存储在 Azure 存储账户中。"
   },
   [AppConnection.Jira]: {
     name: "Jira",
     image: "Jira.svg",
     category: "PRODUCTIVITY",
-    description: "Atlassian Jira Cloud and Data Center."
+    description: "Atlassian Jira Cloud 和 Data Center。"
   },
   [AppConnection.IncidentIo]: {
     name: "incident.io",
     image: "incident.io.png",
     category: "MONITORING",
-    description: "On-call schedules for PAM auto-approval."
+    description: "用于 PAM 自动审批的值班排班表。"
   },
   [AppConnection.Linear]: {
     name: "Linear",
     image: "Linear.svg",
     category: "PRODUCTIVITY",
-    description: "Linear issues for PAM auto-approval."
+    description: "用于 PAM 自动审批的 Linear 议题。"
   },
   [AppConnection.Jenkins]: {
     name: "Jenkins",
     image: "Jenkins.png",
     category: "CI/CD",
-    description: "Credentials and folder access for Jenkins."
+    description: "用于 Jenkins 的凭据和文件夹访问权限。"
   },
   [AppConnection.Coolify]: {
     name: "Coolify",
     image: "Coolify.png",
     category: "HOSTING",
-    description: "Application, service and database access for Coolify."
+    description: "用于 Coolify 的应用、服务和数据库访问。"
   },
   [AppConnection.Buildkite]: {
     name: "Buildkite",
     image: "Buildkite.png",
     category: "CI/CD",
-    description: "Cluster secret access for Buildkite."
+    description: "Buildkite 的集群密钥访问权限。"
   }
 };
 

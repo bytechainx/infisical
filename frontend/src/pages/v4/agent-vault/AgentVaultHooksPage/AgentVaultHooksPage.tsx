@@ -88,7 +88,7 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
   const columns: DataTableColumn<TAgentVaultHook>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 240,
@@ -109,7 +109,7 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
     },
     {
       id: "usedBy",
-      header: "Used by",
+      header: "使用方",
       width: 304,
       render: (hook) => <HookUsedBy usedBy={hook.usedBy} />
     }
@@ -119,14 +119,14 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
     menuLabel: "Hook options",
     inline: [
       canEdit
-        ? { label: "Edit hook", icon: "pencil", onSelect: (hook) => openSheet(hook.id) }
-        : { label: "View hook", icon: "eye", onSelect: (hook) => openSheet(hook.id) }
+        ? { label: "编辑 Hook", icon: "pencil", onSelect: (hook) => openSheet(hook.id) }
+        : { label: "查看 Hook", icon: "eye", onSelect: (hook) => openSheet(hook.id) }
     ],
     renderMenu: canDelete
       ? (hook) => (
           <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(hook)}>
             <Icon name="trash" />
-            Delete hook
+            删除钩子
           </DropdownMenuItem>
         )
       : undefined
@@ -158,12 +158,12 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
       size="sm"
       media="bare"
       icon="webhook"
-      title="No hooks yet"
-      description="A hook lets your server allow or refuse each request before the proxy sends it. Pick one on a service."
+      title="暂无 Hook"
+      description="Hook 可让您的服务器在代理发送每条请求前允许或拒绝该请求。请为服务选择一个 Hook。"
       actions={
         canCreate ? (
           <Button variant="outline" icon="plus" onClick={startCreate}>
-            Create hook
+            创建 Hook
           </Button>
         ) : undefined
       }
@@ -176,11 +176,11 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
         size="sm"
         media="bare"
         icon="alert"
-        title="Couldn't load hooks"
+        title="无法加载 Hook"
         actions={
           refetch ? (
             <Button variant="outline" onClick={() => refetch()}>
-              Try again
+              重试
             </Button>
           ) : undefined
         }
@@ -192,25 +192,25 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
     <>
       <Stack gap={24}>
         <PageHeader
-          title="Hooks"
-          description="Let your own server allow or refuse requests from an agent."
+          title="钩子"
+          description="让您自己的服务器允许或拒绝来自 Agent 的请求。"
           badges={<DocumentationLink href={AgentVaultDocs.hooks} subject="hooks" />}
           actions={
             canCreate ? (
               <Button variant="accent" icon="plus" onClick={startCreate}>
-                Create hook
+                创建 Hook
               </Button>
             ) : undefined
           }
         />
         <FilterBar
-          label="Hook filters"
+          label="Hook 过滤器"
           searchValue={search}
           search={
             <Input
               icon="search"
-              aria-label="Search hooks"
-              placeholder="Search hooks..."
+              aria-label="搜索 Hook"
+              placeholder="搜索 Hook..."
               slashShortcut
               maxLength={255}
               value={search}
@@ -222,7 +222,7 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
           }
         />
         <DataTable
-          label="Hooks"
+          label="钩子"
           rows={hooks}
           columns={columns}
           loading={isPending}
@@ -235,7 +235,7 @@ const Hooks = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Hook pages"
+                label="Hook 页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -275,7 +275,7 @@ export const AgentVaultHooksPage = () => {
   );
   return (
     <TooltipProvider>
-      <PageTitle title="Hooks" />
+      <PageTitle title="钩子" />
       {isPending || canRead ? (
         <Hooks key={projectId} orgId={orgId} projectId={projectId} />
       ) : (

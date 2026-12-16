@@ -75,7 +75,7 @@ export const PasswordContainer = ({
                     : undefined
                 }
               >
-                Password
+                密码
               </FieldLabel>
               <div className="flex items-center gap-2">
                 <Input
@@ -83,7 +83,7 @@ export const PasswordContainer = ({
                   id="shared-secret-passphrase"
                   name="shared-secret-passphrase"
                   autoFocus
-                  placeholder="Enter password to view secret"
+                  placeholder="输入密码以查看密钥"
                   type="password"
                   autoComplete="off"
                   autoCorrect="off"
@@ -103,14 +103,14 @@ export const PasswordContainer = ({
               </div>
               {(error || isInvalidCredential) && (
                 <FieldError>
-                  {isInvalidCredential ? "Invalid credential" : error?.message}
+                  {isInvalidCredential ? "无效的凭据" : error?.message}
                 </FieldError>
               )}
             </Field>
           )}
         />
         <Button
-          aria-label="submit password"
+          aria-label="提交密码"
           variant="project"
           size="lg"
           isFullWidth
@@ -120,7 +120,7 @@ export const PasswordContainer = ({
           isPending={isSubmitting}
           isDisabled={!isDirty}
         >
-          View Secret
+          查看密钥
         </Button>
       </form>
     </div>

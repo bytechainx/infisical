@@ -26,7 +26,7 @@ const Scoped = ({
   children: ReactNode;
 }) => {
   const orgId = useOrgId();
-  if (isPending) return <PageLoader label="Loading access control" />;
+  if (isPending) return <PageLoader label="正在加载访问控制" />;
   if (!projectId) return notSetUp;
   return (
     <ProductProjectScope value={{ orgId, projectId, projectType }}>
@@ -58,7 +58,7 @@ const SecretScanningScope = ({ children }: { children: ReactNode }) => {
       projectType={ProjectType.SecretScanning}
       projectId={data}
       isPending={isPending}
-      notSetUp={<EmptyState icon="scan-key" title="Secret Scanning is not set up" />}
+      notSetUp={<EmptyState icon="scan-key" title="尚未设置密钥扫描" />}
     >
       {children}
     </Scoped>
@@ -74,7 +74,7 @@ const PamScope = ({ children }: { children: ReactNode }) => {
       projectId={data}
       isPending={isPending}
       notSetUp={
-        <EmptyState icon="terminal-key" title="Privileged Access Management is not set up" />
+        <EmptyState icon="terminal-key" title="特权访问管理 (PAM) 尚未配置" />
       }
     >
       {children}

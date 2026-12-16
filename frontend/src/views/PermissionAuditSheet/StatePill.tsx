@@ -42,21 +42,21 @@ export const StatePill = ({ state, conditions, isForbidden }: Props) => {
     return (
       <HoverCard openDelay={150}>
         <HoverCardTrigger asChild>
-          <button type="button" aria-label="View conditions" className="cursor-pointer">
+          <button type="button" aria-label="查看条件" className="cursor-pointer">
             <SplitIcon className="size-4 text-warning" />
           </button>
         </HoverCardTrigger>
         <HoverCardContent align="end" className="w-auto max-w-2xl min-w-72">
           <div className="mb-2 border-b border-border py-2 text-xs font-semibold text-foreground">
-            Conditions
+            条件
           </div>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-20">Effect</TableHead>
-                <TableHead className="w-32">Field</TableHead>
-                <TableHead className="w-20">Operator</TableHead>
-                <TableHead>Value</TableHead>
+                <TableHead className="w-20">效果</TableHead>
+                <TableHead className="w-32">字段</TableHead>
+                <TableHead className="w-20">运算符</TableHead>
+                <TableHead>值</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -65,7 +65,7 @@ export const StatePill = ({ state, conditions, isForbidden }: Props) => {
                   <TableCell>
                     <Badge variant={entry.kind === "allow" ? "success" : "danger"}>
                       {entry.kind === "allow" ? <CheckIcon /> : <BanIcon />}
-                      <span>{entry.kind === "allow" ? "Allow" : "Forbid"}</span>
+                      <span>{entry.kind === "allow" ? "允许" : "禁止"}</span>
                     </Badge>
                   </TableCell>
                   <TableCell className="font-mono text-xs">{entry.field}</TableCell>
@@ -83,7 +83,7 @@ export const StatePill = ({ state, conditions, isForbidden }: Props) => {
     return <BanIcon className="size-4 text-danger" aria-label={STATE_LABEL[state]} />;
   }
   return (
-    <span className="text-xs text-muted" aria-label="No access">
+    <span className="text-xs text-muted" aria-label="无访问权限">
       —
     </span>
   );

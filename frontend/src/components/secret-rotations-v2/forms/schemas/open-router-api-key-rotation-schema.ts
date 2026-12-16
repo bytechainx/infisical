@@ -14,10 +14,10 @@ export const OpenRouterApiKeyRotationSchema = z
       name: z
         .string()
         .trim()
-        .min(1, "Key name required")
+        .min(1, "必须填写密钥名称")
         .max(
           OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH,
-          `Key name must be ${OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH} characters or fewer`
+          `键名长度不得超过 ${OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH} 个字符`
         ),
       workspaceId: z.string().trim().optional(),
       limit: z.number().positive().optional().nullable(),
@@ -25,7 +25,7 @@ export const OpenRouterApiKeyRotationSchema = z
       includeByokInLimit: z.boolean().optional().nullable()
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);

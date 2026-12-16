@@ -448,7 +448,7 @@ export const CertificatesTable = ({
   const handleDisableAutoRenewal = async (certificateId: string, commonName: string) => {
     if (!currentProject?.slug) {
       createNotification({
-        text: "Unable to disable auto-renewal: Certificate Manager could not be loaded. Please refresh and try again.",
+        text: "无法禁用自动续期：未能加载证书管理器。请刷新后重试。",
         type: "error"
       });
       return;
@@ -459,12 +459,12 @@ export const CertificatesTable = ({
         enableAutoRenewal: false
       });
       createNotification({
-        text: `Auto-renewal disabled for ${commonName}`,
+        text: `已禁用 ${commonName} 的自动续期`,
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Failed to disable auto-renewal",
+        text: "禁用自动续期失败",
         type: "error"
       });
     }
@@ -708,12 +708,12 @@ export const CertificatesTable = ({
     if (!currentProject?.id) return;
     try {
       await deleteView({ viewId });
-      createNotification({ text: "View deleted", type: "success" });
+      createNotification({ text: "查看已删除", type: "success" });
       if (activeViewId === viewId) {
         handleClearAllFilters();
       }
     } catch {
-      createNotification({ text: "Failed to delete view", type: "error" });
+      createNotification({ text: "删除视图失败", type: "error" });
     }
   };
 
@@ -722,11 +722,11 @@ export const CertificatesTable = ({
     try {
       await updateView({ viewId, isShared });
       createNotification({
-        text: isShared ? "View shared with team" : "View made personal",
+        text: isShared ? "查看与团队共享的内容" : "查看已转为个人",
         type: "success"
       });
     } catch {
-      createNotification({ text: "Failed to update view sharing", type: "error" });
+      createNotification({ text: "更新视图共享失败", type: "error" });
     }
   };
 
@@ -777,7 +777,7 @@ export const CertificatesTable = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             ref={searchInputRef}
-            placeholder="Search by SAN, CN, ID or Serial Number"
+            placeholder="按 SAN、CN、ID 或序列号搜索"
           />
         </InputGroup>
 
@@ -793,7 +793,7 @@ export const CertificatesTable = ({
               <IconButton
                 variant={isTableFiltered ? "project" : "outline"}
                 size="md"
-                aria-label="Filter Certificates"
+                aria-label="筛选证书"
               >
                 <FilterIcon />
               </IconButton>
@@ -836,7 +836,7 @@ export const CertificatesTable = ({
         <IconButton
           variant="outline"
           size="md"
-          aria-label="Export CSV"
+          aria-label="导出 CSV"
           onClick={handleExportCSV}
           disabled={!certificates.length}
         >
@@ -879,21 +879,21 @@ export const CertificatesTable = ({
                   <TableHead className="max-w-[200px] min-w-[120px]">SAN / CN</TableHead>
                 )}
                 {visibleColumns.has("serialNumber") && (
-                  <TableHead className="max-w-[120px] min-w-[90px]">Serial #</TableHead>
+                  <TableHead className="max-w-[120px] min-w-[90px]">序列号</TableHead>
                 )}
                 {visibleColumns.has("enrollmentMethod") && (
-                  <TableHead className="w-[110px]">Enrollment Method</TableHead>
+                  <TableHead className="w-[110px]">注册方式</TableHead>
                 )}
-                {visibleColumns.has("status") && <TableHead className="w-[80px]">Status</TableHead>}
+                {visibleColumns.has("status") && <TableHead className="w-[80px]">状态</TableHead>}
                 {visibleColumns.has("health") && (
-                  <TableHead className="w-[110px]">Health</TableHead>
+                  <TableHead className="w-[110px]">健康</TableHead>
                 )}
                 {visibleColumns.has("issuedAt") && (
                   <TableHead
                     className="w-[100px] cursor-pointer"
                     onClick={() => handleSort("notBefore")}
                   >
-                    Issued
+                    已签发
                     <SortIcon column="notBefore" sortBy={sortBy} sortOrder={sortOrder} />
                   </TableHead>
                 )}
@@ -902,7 +902,7 @@ export const CertificatesTable = ({
                     className="w-[100px] cursor-pointer"
                     onClick={() => handleSort("notAfter")}
                   >
-                    Expires
+                    到期
                     <SortIcon column="notAfter" sortBy={sortBy} sortOrder={sortOrder} />
                   </TableHead>
                 )}
@@ -910,15 +910,15 @@ export const CertificatesTable = ({
                   <TableHead className="max-w-[130px] min-w-[80px]">CA</TableHead>
                 )}
                 {visibleColumns.has("profile") && (
-                  <TableHead className="max-w-[120px] min-w-[80px]">Profile</TableHead>
+                  <TableHead className="max-w-[120px] min-w-[80px]">配置</TableHead>
                 )}
                 {visibleColumns.has("application") && (
-                  <TableHead className="max-w-[140px] min-w-[80px]">Application</TableHead>
+                  <TableHead className="max-w-[140px] min-w-[80px]">应用</TableHead>
                 )}
                 {visibleColumns.has("algorithm") && (
-                  <TableHead className="w-[90px]">Algorithm</TableHead>
+                  <TableHead className="w-[90px]">算法</TableHead>
                 )}
-                {visibleColumns.has("source") && <TableHead className="w-[80px]">Source</TableHead>}
+                {visibleColumns.has("source") && <TableHead className="w-[80px]">来源</TableHead>}
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -1084,9 +1084,9 @@ export const CertificatesTable = ({
                       )}
                       {visibleColumns.has("health") && (
                         <TableCell>
-                          {isDeleted && isRevoked && <Badge variant="danger">Revoked</Badge>}
+                          {isDeleted && isRevoked && <Badge variant="danger">已撤销</Badge>}
                           {isDeleted && !isRevoked && <EmptyCell />}
-                          {!isDeleted && isRevoked && <Badge variant="danger">Critical</Badge>}
+                          {!isDeleted && isRevoked && <Badge variant="danger">严重</Badge>}
                           {!isDeleted && !isRevoked && <Badge variant={variant}>{label}</Badge>}
                         </TableCell>
                       )}
@@ -1142,7 +1142,7 @@ export const CertificatesTable = ({
                       )}
                       <TableCell>
                         {!visibleColumns.has("sanCn") && (
-                          <RowLink {...detailLink} aria-label={`View ${originalDisplayName}`} />
+                          <RowLink {...detailLink} aria-label={`查看 ${originalDisplayName}`} />
                         )}
                         <div className="flex items-center justify-end gap-2">
                           <div
@@ -1188,7 +1188,7 @@ export const CertificatesTable = ({
                                             : "cursor-not-allowed"
                                         }
                                         aria-disabled={!canEditCertificate || undefined}
-                                        aria-label="Certificate auto-renewal"
+                                        aria-label="证书自动续期"
                                         onClick={(e) => {
                                           e.stopPropagation();
                                           if (!canEditCertificate) return;
@@ -1258,7 +1258,7 @@ export const CertificatesTable = ({
                                   }}
                                 >
                                   <FileOutputIcon />
-                                  Export Certificate
+                                  导出证书
                                 </DropdownMenuItem>
                               )}
                               {!isDeleted && (
@@ -1272,7 +1272,7 @@ export const CertificatesTable = ({
                                   }}
                                 >
                                   <EyeIcon />
-                                  View Details
+                                  查看详情
                                 </DropdownMenuItem>
                               )}
                               {(() => {
@@ -1327,8 +1327,8 @@ export const CertificatesTable = ({
                                     >
                                       <RefreshCwIcon />
                                       {isAutoRenewalEnabled
-                                        ? "Manage auto renewal"
-                                        : "Enable auto renewal"}
+                                        ? "管理自动续期"
+                                        : "启用自动续期"}
                                     </DropdownMenuItem>
                                   </BlockedActionTooltip>
                                 );
@@ -1365,7 +1365,7 @@ export const CertificatesTable = ({
                                       }}
                                     >
                                       <BanIcon />
-                                      Disable auto renewal
+                                      禁用自动续期
                                     </DropdownMenuItem>
                                   </BlockedActionTooltip>
                                 );
@@ -1404,7 +1404,7 @@ export const CertificatesTable = ({
                                       }}
                                     >
                                       <RefreshCwIcon />
-                                      Renew Now
+                                      立即续期
                                     </DropdownMenuItem>
                                   </BlockedActionTooltip>
                                 );
@@ -1432,7 +1432,7 @@ export const CertificatesTable = ({
                                       }}
                                     >
                                       <LinkIcon />
-                                      Manage PKI Syncs
+                                      管理 PKI 同步
                                     </DropdownMenuItem>
                                   </BlockedActionTooltip>
                                 )}
@@ -1446,7 +1446,7 @@ export const CertificatesTable = ({
                                     }}
                                   >
                                     <BoxIcon />
-                                    Assign to Application
+                                    分配到应用
                                   </DropdownMenuItem>
                                 )}
                               {(() => {
@@ -1474,7 +1474,7 @@ export const CertificatesTable = ({
                                       }}
                                     >
                                       <BanIcon />
-                                      Revoke Certificate
+                                      吊销证书
                                     </DropdownMenuItem>
                                   </BlockedActionTooltip>
                                 );
@@ -1504,7 +1504,7 @@ export const CertificatesTable = ({
                                     }}
                                   >
                                     <Trash2Icon />
-                                    Delete Certificate
+                                    删除证书
                                   </DropdownMenuItem>
                                 </BlockedActionTooltip>
                               )}
@@ -1532,12 +1532,12 @@ export const CertificatesTable = ({
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>
-              {isTableFiltered || appliedSearch ? "No matches" : "No certificates"}
+              {isTableFiltered || appliedSearch ? "无匹配项" : "暂无证书"}
             </EmptyTitle>
             <EmptyDescription>
               {isTableFiltered || appliedSearch
-                ? "No certificates match your search or filters."
-                : "Issue or import a certificate to see it listed here."}
+                ? "没有匹配搜索或筛选条件的证书。"
+                : "颁发或导入证书后，它将显示在此处。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

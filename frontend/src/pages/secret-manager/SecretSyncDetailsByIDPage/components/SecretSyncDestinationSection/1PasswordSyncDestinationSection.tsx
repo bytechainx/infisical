@@ -17,8 +17,8 @@ export const OnePassSyncDestinationSection = ({ secretSync }: Props) => {
         <DetailValue>{vaultId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Value Key</DetailLabel>
-        <DetailValue>{valueLabel || "value"}</DetailValue>
+        <DetailLabel>值键</DetailLabel>
+        <DetailValue>{valueLabel || "值"}</DetailValue>
       </Detail>
     </>
   );

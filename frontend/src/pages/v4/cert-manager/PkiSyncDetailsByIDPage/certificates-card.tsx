@@ -38,14 +38,14 @@ type SyncStatusView = {
 
 const syncStatusView = (status?: CertificateSyncStatus | null): SyncStatusView => {
   if (status === CertificateSyncStatus.Succeeded)
-    return { tone: "ok", icon: "check-c", label: "Synced" };
+    return { tone: "ok", icon: "check-c", label: "已同步" };
   if (status === CertificateSyncStatus.Failed)
-    return { tone: "bad", icon: "alert", label: "Failed" };
+    return { tone: "bad", icon: "alert", label: "失败" };
   if (status === CertificateSyncStatus.Running)
-    return { tone: "neutral", icon: "sync", label: "Syncing" };
+    return { tone: "neutral", icon: "sync", label: "同步中" };
   if (status === CertificateSyncStatus.Pending)
-    return { tone: "neutral", icon: "clock", label: "Not synced" };
-  return { tone: "neutral", icon: "info", label: "Unknown" };
+    return { tone: "neutral", icon: "clock", label: "未同步" };
+  return { tone: "neutral", icon: "info", label: "未知" };
 };
 
 const isExpired = (cert: TPkiSyncCertificate) =>
@@ -91,43 +91,43 @@ const columns = (supportsDefault: boolean): DataTableColumn<TPkiSyncCertificate>
     render: (cert) => (
       <Inline gap={8} align="center" wrap={false}>
         <MiddleTruncate text={displayNameOf(cert)} />
-        {supportsDefault && isDefault(cert) && <Badge tone="soft">Default</Badge>}
+        {supportsDefault && isDefault(cert) && <Badge tone="soft">默认</Badge>}
       </Inline>
     )
   },
   {
     id: "certificateStatus",
-    header: "Certificate status",
+    header: "证书状态",
     width: 120,
     render: (cert) => {
       if (isRevoked(cert))
         return (
           <Badge tone="bad" dot>
-            Revoked
+            已撤销
           </Badge>
         );
       if (isExpired(cert))
         return (
           <Badge tone="bad" dot>
-            Expired
+            已过期
           </Badge>
         );
       return (
         <Badge tone="ok" dot>
-          Active
+          启用
         </Badge>
       );
     }
   },
   {
     id: "externalId",
-    header: "External ID",
+    header: "外部 ID",
     width: 168,
     render: (cert) =>
       cert.externalIdentifier ? (
         <Inline gap={4} align="center" wrap={false}>
           <MiddleTruncate mono text={cert.externalIdentifier} />
-          <CopyButton value={cert.externalIdentifier} label="Copy external ID" />
+          <CopyButton value={cert.externalIdentifier} label="复制外部 ID" />
         </Inline>
       ) : (
         <Dash />
@@ -135,7 +135,7 @@ const columns = (supportsDefault: boolean): DataTableColumn<TPkiSyncCertificate>
   },
   {
     id: "syncStatus",
-    header: "Sync status",
+    header: "同步状态",
     width: 128,
     render: (cert) => {
       const view = syncStatusView(cert.syncStatus);
@@ -160,10 +160,10 @@ const columns = (supportsDefault: boolean): DataTableColumn<TPkiSyncCertificate>
   },
   {
     id: "expires",
-    header: "Expires",
+    header: "到期",
     width: 136,
     render: (cert) => {
-      if (!cert.certificateNotAfter) return <Meta>Unknown</Meta>;
+      if (!cert.certificateNotAfter) return <Meta>未知</Meta>;
       const date = formatDate(cert.certificateNotAfter);
       const renewal = daysUntilRenewal(cert);
       if (isExpired(cert))
@@ -174,7 +174,7 @@ const columns = (supportsDefault: boolean): DataTableColumn<TPkiSyncCertificate>
         );
       if (renewal === null) return date;
       return (
-        <TooltipText asChild content={`Auto-renews in ${renewal}d`}>
+        <TooltipText asChild content={`${renewal} 天后自动续期`}>
           <StatusText size="sm" icon="history">
             {date}
           </StatusText>
@@ -268,10 +268,10 @@ export const PkiSyncCertificatesCard = ({
   return (
     <Card
       variant="framed"
-      title="Certificates"
+      title="证书"
       action={
         <Button variant="ghost" size="sm" disabledReason={editBlock} onClick={onEditCertificates}>
-          Edit
+          编辑
         </Button>
       }
     >
@@ -279,7 +279,7 @@ export const PkiSyncCertificatesCard = ({
         <DataList variant="props" density="compact" items={filterSummaryItems(filterFields)} />
       )}
       <DataTable
-        label="Synced certificates"
+        label="已同步证书"
         rows={certificates}
         columns={columns(supportsDefaultCertificate)}
         loading={isPending && !error}
@@ -295,11 +295,11 @@ export const PkiSyncCertificatesCard = ({
                 renderMenu: (cert) =>
                   isDefault(cert) ? (
                     <DropdownMenuItem onSelect={() => unsetDefault()}>
-                      Unset default
+                      取消默认设置
                     </DropdownMenuItem>
                   ) : (
                     <DropdownMenuItem onSelect={() => makeDefault(cert)}>
-                      Set as default
+                      设为默认
                     </DropdownMenuItem>
                   )
               }
@@ -310,13 +310,13 @@ export const PkiSyncCertificatesCard = ({
             size="sm"
             media="bare"
             icon="cert"
-            title={error ? "Couldn't load certificates" : "No certificates in this sync"}
+            title={error ? "无法加载证书" : "此同步中没有证书"}
           />
         }
         pagination={
           totalCount > PAGE_SIZE ? (
             <Pagination
-              label="Certificate pages"
+              label="证书页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

@@ -35,9 +35,9 @@ const microsoftTeamsFormSchema = z.object({
   slug: slugSchema({ min: 1, field: "Alias" }),
   tenantId: z
     .string()
-    .min(1, { message: "Tenant ID is required" })
+    .min(1, { message: "租户 ID 为必填项" })
     .trim()
-    .uuid("Tenant ID must be a valid UUID"),
+    .uuid("租户 ID 必须是有效的 UUID"),
   description: z.string().optional()
 });
 
@@ -74,7 +74,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
   }: TMicrosoftTeamsFormData) => {
     if (!microsoftTeamsClientId) {
       createNotification({
-        text: "Microsoft Teams client ID is not set. Please contact your instance administrator.",
+        text: "未设置 Microsoft Teams 客户端 ID。请联系您的实例管理员。",
         type: "error"
       });
       return;
@@ -87,7 +87,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
 
       if (tenantId !== microsoftTeamsIntegration.tenantId) {
         createNotification({
-          text: "Tenant ID cannot be changed",
+          text: "租户 ID 不可更改",
           type: "error"
         });
         return;
@@ -101,7 +101,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
       });
 
       createNotification({
-        text: "Updated Microsoft Teams integration",
+        text: "已更新 Microsoft Teams 集成",
         type: "success"
       });
 
@@ -140,17 +140,16 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
       autoComplete="off"
     >
       <p className="text-xs text-muted">
-        For seamless installations, ensure that the Infisical bot is already installed in your
-        Microsoft Teams tenant. See the{" "}
+        为确保顺利安装，请确保您的 Microsoft Teams 租户中已安装 Infisical 机器人。请参阅{" "}
         <a
           className="text-org underline underline-offset-2"
           href="https://infisical.com/docs/documentation/platform/workflow-integrations/microsoft-teams-integration"
           target="_blank"
           rel="noopener noreferrer"
         >
-          documentation
+          文档
         </a>{" "}
-        for the download and installation process.
+        以了解下载和安装过程。
       </p>
       <Controller
         control={control}
@@ -158,7 +157,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel htmlFor="microsoft-teams-integration-alias">
-              Alias <span className="text-danger">*</span>
+              别名 <span className="text-danger">*</span>
             </FieldLabel>
             <Input id="microsoft-teams-integration-alias" isError={Boolean(error)} {...field} />
             <FieldError>{error?.message}</FieldError>
@@ -172,7 +171,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel htmlFor="microsoft-teams-integration-tenant-id">
-                Tenant ID <span className="text-danger">*</span>
+                租户 ID <span className="text-danger">*</span>
               </FieldLabel>
               <Input
                 id="microsoft-teams-integration-tenant-id"
@@ -180,7 +179,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
                 {...field}
               />
               <FieldError>{error?.message}</FieldError>
-              <FieldDescription>The ID of the Microsoft Teams tenant to connect.</FieldDescription>
+              <FieldDescription>要连接的 Microsoft Teams 租户 ID。</FieldDescription>
             </Field>
           )}
         />
@@ -190,7 +189,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
         name="description"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="microsoft-teams-integration-description">Description</FieldLabel>
+            <FieldLabel htmlFor="microsoft-teams-integration-description">描述</FieldLabel>
             <Input
               id="microsoft-teams-integration-description"
               isError={Boolean(error)}
@@ -203,7 +202,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
       {microsoftTeamsIntegration && (
         <Field>
           <FieldLabel htmlFor="microsoft-teams-integration-tenant">
-            Connected Microsoft Teams tenant
+            已连接的 Microsoft Teams 租户
           </FieldLabel>
           <Input
             id="microsoft-teams-integration-tenant"
@@ -216,12 +215,12 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
         {onBack && (
           <Button type="button" variant="ghost" className="mr-auto" onClick={onBack}>
             <ChevronLeft />
-            Back
+            返回
           </Button>
         )}
         <DialogClose asChild>
           <Button type="button" variant="ghost">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button
@@ -230,7 +229,7 @@ export const MicrosoftTeamsIntegrationForm = ({ id, onClose, onBack }: Props) =>
           isPending={isSubmitting}
           isDisabled={!isDirty || isSubmitting}
         >
-          {id && microsoftTeamsIntegration ? "Save" : "Connect Microsoft Teams"}
+          {id && microsoftTeamsIntegration ? "保存" : "连接 Microsoft Teams"}
         </Button>
       </DialogFooter>
     </form>

@@ -39,15 +39,15 @@ const KIND_GROUP: Record<MemberKind, string> = {
 };
 
 const EXPIRY_OPTIONS = [
-  { value: "none", label: "No expiry" },
-  { value: "15m", label: "15 minutes" },
-  { value: "1h", label: "1 hour" },
-  { value: "4h", label: "4 hours" },
-  { value: "1d", label: "1 day" },
-  { value: "3d", label: "3 days" },
-  { value: "7d", label: "1 week" },
-  { value: "14d", label: "2 weeks" },
-  { value: "30d", label: "1 month" }
+  { value: "none", label: "永不过期" },
+  { value: "15m", label: "15 分钟" },
+  { value: "1h", label: "1 小时" },
+  { value: "4h", label: "4 小时" },
+  { value: "1d", label: "1 天" },
+  { value: "3d", label: "3 天" },
+  { value: "7d", label: "1 周" },
+  { value: "14d", label: "2 周" },
+  { value: "30d", label: "1 个月" }
 ];
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -120,7 +120,7 @@ const resolveMembers = (
     id: member.groupId ?? "",
     member,
     name: (member.groupId && directory.groupMap.get(member.groupId)) || "Unknown group",
-    subtitle: "Group",
+    subtitle: "组",
     pendingInvite: false
   })),
   ...(data?.identities ?? []).map((member) => ({
@@ -129,7 +129,7 @@ const resolveMembers = (
     id: member.identityId ?? "",
     member,
     name: (member.identityId && directory.identityMap.get(member.identityId)) || "Unknown identity",
-    subtitle: "Machine identity",
+    subtitle: "机器身份",
     pendingInvite: false
   }))
 ];
@@ -284,38 +284,38 @@ const AssignAccessDialog = ({
           if (completed.current) onClose();
           else guard.requestDiscard();
         }}
-        title={editing ? "Edit access" : "Assign access"}
+        title={editing ? "编辑访问权限" : "分配访问权限"}
         completeLabel={editing ? "Save" : "Assign"}
         onComplete={submit}
         steps={[
           {
-            title: editing ? "Edit access" : "Assign access",
+            title: editing ? "编辑访问权限" : "分配访问权限",
             disabledReason: editing || assignee ? undefined : "Pick an assignee",
             content: (
               <Stack gap={16}>
-                <Field label="Assignee">
+                <Field label="指派人">
                   <Combobox
-                    label="Assignee"
-                    placeholder="Pick a user, group, or identity"
-                    emptyText="No users, groups, or identities left to assign"
+                    label="指派人"
+                    placeholder="选择用户、用户组或身份"
+                    emptyText="没有剩余可分配的用户、用户组或身份"
                     options={options}
                     disabled={Boolean(editing)}
                     value={editing ? `${editing.kind}:${editing.id}` : assignee}
                     onValueChange={setAssignee}
                   />
                 </Field>
-                <Field label="Role">
+                <Field label="角色">
                   <RoleSelect
-                    label="Role"
+                    label="角色"
                     value={effectiveRole}
                     roles={roles}
                     onValueChange={setRole}
                   />
                 </Field>
                 {!editing && (
-                  <Field label="Expiry">
+                  <Field label="过期时间">
                     <Combobox
-                      label="Expiry"
+                      label="过期时间"
                       value={expiry}
                       options={EXPIRY_OPTIONS}
                       onValueChange={setExpiry}
@@ -329,7 +329,7 @@ const AssignAccessDialog = ({
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="The access you started to assign will be lost."
+        description="您开始分配的访问权限将会丢失。"
       />
     </>
   );
@@ -347,7 +347,7 @@ const Expiry = ({ expiresAt }: { expiresAt?: string | null }) => {
       tone={tone}
       icon="clock"
     >
-      {remaining <= 0 ? "Expired" : formatDistanceToNow(new Date(expiresAt), { addSuffix: true })}
+      {remaining <= 0 ? "已过期" : formatDistanceToNow(new Date(expiresAt), { addSuffix: true })}
     </StatusText>
   );
 };
@@ -374,7 +374,7 @@ const MemberCard = ({
   const columns: DataTableColumn<ResolvedMember>[] = [
     {
       id: "assignee",
-      header: "Assignee",
+      header: "指派人",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -384,7 +384,7 @@ const MemberCard = ({
           <InlineItem truncate>{row.name}</InlineItem>
           {row.pendingInvite && (
             <InlineItem shrink={false}>
-              <Badge tone="soft">Pending invite</Badge>
+              <Badge tone="soft">待处理邀请</Badge>
             </InlineItem>
           )}
         </Inline>
@@ -392,7 +392,7 @@ const MemberCard = ({
     },
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       width: 160,
       render: (row) => (
         <Badge tone="outline">
@@ -402,7 +402,7 @@ const MemberCard = ({
     },
     {
       id: "expiry",
-      header: "Expiry",
+      header: "过期时间",
       width: 168,
       render: (row) => <Expiry expiresAt={row.member.expiresAt} />
     }
@@ -481,12 +481,12 @@ export const MembersPanel = ({
   return (
     <Stack gap={16}>
       <MemberCard
-        title={scope === "account" ? "Direct permissions" : "Members"}
-        label={scope === "account" ? "Direct permissions" : "Folder members"}
+        title={scope === "account" ? "直接权限" : "成员"}
+        label={scope === "account" ? "直接权限" : "文件夹成员"}
         rows={direct}
         action={
           <Button variant="outline" icon="user-plus" onClick={() => setAssigning(true)}>
-            Assign access
+            分配访问权限
           </Button>
         }
         empty={
@@ -494,7 +494,7 @@ export const MembersPanel = ({
             size="sm"
             media="bare"
             icon="users"
-            title={`No members assigned to this ${scope} yet`}
+            title={`尚未为此 ${scope} 分配成员`}
           />
         }
         menu={{
@@ -506,12 +506,12 @@ export const MembersPanel = ({
             <>
               <DropdownMenuItem onSelect={() => setEditing(row)}>
                 <Icon name="pencil" />
-                Edit role
+                编辑角色
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(row)}>
                 <Icon name="trash" />
-                Remove
+                移除
               </DropdownMenuItem>
             </>
           )
@@ -519,8 +519,8 @@ export const MembersPanel = ({
       />
       {inheritFrom && inherited.length > 0 && (
         <MemberCard
-          title="Inherited permissions"
-          label="Inherited permissions"
+          title="继承的权限"
+          label="继承的权限"
           rows={inherited}
           action={
             <Link
@@ -540,7 +540,7 @@ export const MembersPanel = ({
                     })
                   })}
             >
-              Manage in folder
+              在文件夹中管理
             </Link>
           }
           empty={null}
@@ -561,8 +561,8 @@ export const MembersPanel = ({
       <ConfirmAction
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(null)}
-        title={`Remove ${removing?.name ?? ""}`}
-        description={`They lose the access this membership grants on this ${scope}.`}
+        title={`移除 ${removing?.name ?? ""}`}
+        description={`他们将失去此成员身份在此 ${scope} 上授予的访问权限。`}
         action="Remove"
         onConfirm={async () => {
           if (!removing) return false;

@@ -140,12 +140,12 @@ export const SecretOverrideRow = ({
     try {
       const { data } = await refetchOverrideValue();
       await copyToClipboard(data?.valueOverride ?? "");
-      createNotification({ type: "success", text: "Copied override to clipboard" });
+      createNotification({ type: "success", text: "已将覆盖值复制到剪贴板" });
     } catch (e) {
       console.error(e);
       createNotification({
         type: "error",
-        text: "Failed to fetch override value."
+        text: "获取覆盖值失败。"
       });
     }
   };
@@ -240,7 +240,7 @@ export const SecretOverrideRow = ({
               secretPath={secretPath}
               environment={environment}
               containerClassName="[&_[aria-hidden]]:!text-override-foreground"
-              placeholder="Enter personal override..."
+              placeholder="输入个人覆盖值..."
               onFocus={() => {
                 if (canFetchOverrideValue && !overrideValueData) refetchOverrideValue();
               }}
@@ -267,7 +267,7 @@ export const SecretOverrideRow = ({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="Copy Override"
+                    aria-label="复制覆盖值"
                     isDisabled={!canFetchOverrideValue}
                     onClick={handleCopyOverrideToClipboard}
                     variant="ghost-muted"
@@ -276,7 +276,7 @@ export const SecretOverrideRow = ({
                     <CopyIcon />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy Override</TooltipContent>
+                <TooltipContent>复制覆盖值</TooltipContent>
               </Tooltip>
             )}
             <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
@@ -285,16 +285,15 @@ export const SecretOverrideRow = ({
                   <AlertDialogMedia>
                     <TrashIcon />
                   </AlertDialogMedia>
-                  <AlertDialogTitle>Remove Override</AlertDialogTitle>
+                  <AlertDialogTitle>移除覆盖</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Are you sure you want to remove this personal override? The shared secret value
-                    will be used instead.
+                    确定要移除此个人覆盖吗？移除后将改用共享密钥值。
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>取消</AlertDialogCancel>
                   <AlertDialogAction variant="danger" onClick={handleDeleteOverride}>
-                    Remove
+                    移除
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -302,7 +301,7 @@ export const SecretOverrideRow = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label={isCreatingOverride ? "Cancel Override" : "Remove Override"}
+                  aria-label={isCreatingOverride ? "取消覆盖" : "移除覆盖"}
                   onClick={
                     isCreatingOverride
                       ? () => {
@@ -319,7 +318,7 @@ export const SecretOverrideRow = ({
                 </IconButton>
               </TooltipTrigger>
               <TooltipContent>
-                {isCreatingOverride ? "Cancel Override" : "Remove Override"}
+                {isCreatingOverride ? "取消覆盖" : "移除覆盖"}
               </TooltipContent>
             </Tooltip>
           </>

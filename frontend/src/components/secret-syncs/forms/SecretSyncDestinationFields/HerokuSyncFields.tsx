@@ -44,13 +44,13 @@ export const HerokuSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel id="secret-sync-heroku-app-label" htmlFor="secret-sync-heroku-app">
-              App
+              应用
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the app exists in the connection&apos;s Heroku instance URL.
+                  请确保该应用存在于连接的 Heroku 实例 URL 中。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -68,7 +68,7 @@ export const HerokuSyncFields = () => {
                   setValue("destinationConfig.appName", option?.name ?? "");
                 }}
                 options={apps}
-                placeholder="Select an app..."
+                placeholder="选择应用..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

@@ -29,9 +29,9 @@ export const IntegrationFormDetails = ({ isOpen, id, onOpenChange, workflowPlatf
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{platformTitle} Integration</DialogTitle>
+          <DialogTitle>{platformTitle} 集成</DialogTitle>
           <DialogDescription>
-            View and update this {platformTitle} integration&apos;s details.
+            查看并更新此 {platformTitle} 集成的详情。
           </DialogDescription>
         </DialogHeader>
         {workflowPlatform === WorkflowIntegrationPlatform.SLACK && (

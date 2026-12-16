@@ -19,7 +19,7 @@ export const Route = createFileRoute(
 )({
   component: () => (
     <>
-      <PageTitle title="Project Template" />
+      <PageTitle title="项目模板" />
       <RouteComponent />
     </>
   ),
@@ -27,14 +27,14 @@ export const Route = createFileRoute(
     productType: urlSlugToProjectType(params.type) ?? undefined,
     breadcrumbs: [
       {
-        label: "Product Settings",
+        label: "产品设置",
         link: linkOptions({
           to: "/organizations/$orgId/projects/product-settings/$type" as const,
           params: { orgId: params.orgId, type: params.type }
         })
       },
       {
-        label: "Project Template"
+        label: "项目模板"
       }
     ]
   }),

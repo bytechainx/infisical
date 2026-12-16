@@ -21,7 +21,7 @@ export const AwsSecretsManagerSyncDestinationSection = ({ secretSync }: Props) =
   return (
     <>
       <Detail>
-        <DetailLabel>Region</DetailLabel>
+        <DetailLabel>区域</DetailLabel>
         <DetailValue>
           {awsRegion?.name}
           <Badge className="ml-1" variant="neutral">
@@ -30,22 +30,22 @@ export const AwsSecretsManagerSyncDestinationSection = ({ secretSync }: Props) =
         </DetailValue>
       </Detail>
       <Detail className="capitalize">
-        <DetailLabel>Mapping Behavior</DetailLabel>
+        <DetailLabel>映射行为</DetailLabel>
         <DetailValue>{destinationConfig.mappingBehavior}</DetailValue>
       </Detail>
       {destinationConfig.mappingBehavior === AwsSecretsManagerSyncMappingBehavior.ManyToOne && (
         <Detail>
-          <DetailLabel>Secret Name</DetailLabel>
+          <DetailLabel>密钥名称</DetailLabel>
           <DetailValue>{destinationConfig.secretName}</DetailValue>
         </Detail>
       )}
       {includeAllSubFolders &&
         destinationConfig.mappingBehavior === AwsSecretsManagerSyncMappingBehavior.OneToOne && (
           <Detail>
-            <DetailLabel>Preserve Folder Structure</DetailLabel>
+            <DetailLabel>保留文件夹结构</DetailLabel>
             <DetailValue>
               <Badge variant={preserveFolderStructure ? "success" : "neutral"}>
-                {preserveFolderStructure ? "Enabled" : "Disabled"}
+                {preserveFolderStructure ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>

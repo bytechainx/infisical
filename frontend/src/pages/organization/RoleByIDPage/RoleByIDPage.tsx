@@ -50,7 +50,7 @@ export const Page = () => {
     });
 
     createNotification({
-      text: "Successfully deleted organization role",
+      text: "组织角色删除成功",
       type: "success"
     });
 
@@ -79,7 +79,7 @@ export const Page = () => {
             className="mb-4 flex items-center gap-x-2 text-sm text-muted"
           >
             <ChevronLeftIcon className="size-4" />
-            Roles
+            角色
           </Link>
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
@@ -94,7 +94,7 @@ export const Page = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
-                    Options
+                    选项
                     <EllipsisIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -103,25 +103,25 @@ export const Page = () => {
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(data.id))) return;
                       createNotification({
-                        text: "Copied ID to clipboard",
+                        text: "已将 ID 复制到剪贴板",
                         type: "info"
                       });
                     }}
                   >
                     <CopyIcon />
-                    Copy ID
+                    复制 ID
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(data.slug))) return;
                       createNotification({
-                        text: "Copied slug to clipboard",
+                        text: "已将 Slug 复制到剪贴板",
                         type: "info"
                       });
                     }}
                   >
                     <CopyIcon />
-                    Copy Slug
+                    复制 Slug
                   </DropdownMenuItem>
                   <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Role}>
                     {(isAllowed) => (
@@ -137,7 +137,7 @@ export const Page = () => {
                         isDisabled={!isAllowed}
                       >
                         <PencilIcon />
-                        Edit Role
+                        编辑角色
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -153,7 +153,7 @@ export const Page = () => {
                         isDisabled={!isAllowed}
                       >
                         <CopyIcon />
-                        Duplicate Role
+                        复制角色
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -167,7 +167,7 @@ export const Page = () => {
                         isDisabled={!isAllowed}
                       >
                         <TrashIcon />
-                        Delete Role
+                        删除角色
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -181,8 +181,8 @@ export const Page = () => {
       <RoleModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteOrgRole.isOpen}
-        title={`Are you sure you want to delete the organization role ${data?.name ?? ""}?`}
-        description="This action is irreversible."
+        title={`确定要删除组织角色 ${data?.name ?? ""} 吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteOrgRole", isOpen)}
         confirmKey="confirm"
         onConfirm={() => onDeleteOrgRoleSubmit()}

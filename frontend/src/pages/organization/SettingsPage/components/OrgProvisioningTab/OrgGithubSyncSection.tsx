@@ -74,14 +74,14 @@ export const OrgGithubSyncSection = () => {
 
     if (result.errors && result.errors.length > 0) {
       createNotification({
-        text: `GitHub team sync completed with warnings.${details.length > 0 ? ` ${details.join(", ")}.` : ""} ${result.errors.join(" ")}`,
+        text: `GitHub 团队同步已完成，但存在警告。${details.length > 0 ? ` ${details.join(", ")}.` : ""} ${result.errors.join(" ")}`,
         type: "warning"
       });
       return;
     }
 
     createNotification({
-      text: `GitHub teams synced.${details.length > 0 ? ` ${details.join(", ")}.` : ""}`,
+      text: `GitHub 团队已同步。${details.length > 0 ? ` ${details.join(", ")}.` : ""}`,
       type: "success"
     });
   };
@@ -92,9 +92,9 @@ export const OrgGithubSyncSection = () => {
         <CardHeader>
           <CardTitle>
             <GitBranch className="size-4 text-accent" />
-            GitHub Organization Sync
+            GitHub 组织同步
           </CardTitle>
-          <CardDescription>Sync user groups from your GitHub organization teams.</CardDescription>
+          <CardDescription>从您的 GitHub 组织团队同步用户组。</CardDescription>
           <CardAction>
             <OrgPermissionCan I={OrgPermissionActions.Read} a={OrgPermissionSubjects.GithubOrgSync}>
               {(isAllowed) => (
@@ -110,7 +110,7 @@ export const OrgGithubSyncSection = () => {
                         })
                   }
                 >
-                  Configure
+                  配置
                 </Button>
               )}
             </OrgPermissionCan>
@@ -120,7 +120,7 @@ export const OrgGithubSyncSection = () => {
           <CardContent>
             <FieldGroup>
               <Detail>
-                <DetailLabel>GitHub Organization</DetailLabel>
+                <DetailLabel>GitHub 组织</DetailLabel>
                 <DetailValue>
                   {isPending ? <Skeleton className="h-5 w-40" /> : data?.githubOrgName}
                 </DetailValue>
@@ -128,9 +128,9 @@ export const OrgGithubSyncSection = () => {
               {data && (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Enable GitHub Sync</FieldTitle>
+                    <FieldTitle>启用 GitHub 同步</FieldTitle>
                     <FieldDescription>
-                      Allow group provisioning/deprovisioning with GitHub.
+                      允许通过 GitHub 进行用户组置备/取消置备。
                     </FieldDescription>
                   </FieldContent>
                   <OrgPermissionCan
@@ -156,10 +156,9 @@ export const OrgGithubSyncSection = () => {
               {data && data.isActive && (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Sync Now</FieldTitle>
+                    <FieldTitle>立即同步</FieldTitle>
                     <FieldDescription>
-                      Manually sync GitHub teams for all organization members. This will update team
-                      memberships for users who have previously logged in with GitHub.
+                      为所有组织成员手动同步 GitHub 团队。这将为之前通过 GitHub 登录的用户更新团队成员身份。
                     </FieldDescription>
                   </FieldContent>
                   <OrgPermissionCan
@@ -173,7 +172,7 @@ export const OrgGithubSyncSection = () => {
                         isPending={syncAllTeamsMutation.isPending}
                         onClick={() => handleBulkSync()}
                       >
-                        Sync Now
+                        立即同步
                       </Button>
                     )}
                   </OrgPermissionCan>

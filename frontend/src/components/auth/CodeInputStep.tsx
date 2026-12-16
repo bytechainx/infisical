@@ -139,12 +139,12 @@ export default function CodeInputStep({
           recipient={email}
           action={
             <button
-              aria-label={`Change email address from ${email}`}
+              aria-label={`更改邮箱地址（当前：${email}）`}
               className="shrink-0 cursor-pointer text-sm text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
               onClick={onChangeEmail}
               type="button"
             >
-              Change
+              更改
             </button>
           }
         />
@@ -159,7 +159,7 @@ export default function CodeInputStep({
           >
             {isCaptchaVisible && envConfig.CAPTCHA_SITE_KEY && (
               <div className="flex flex-col gap-2">
-                <p className="text-sm text-label">Complete the captcha to resend your code.</p>
+                <p className="text-sm text-label">完成人机验证以重新发送验证码。</p>
                 <div className="flex justify-center [&>div]:!w-full">
                   <HCaptcha
                     theme="dark"

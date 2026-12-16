@@ -16,7 +16,7 @@ export const IdentityAuthFieldDisplay = ({ label, children, className }: Props) 
         {children ? (
           <p className="break-words">{children}</p>
         ) : (
-          <p className="text-muted">Not set</p>
+          <p className="text-muted">未设置</p>
         )}
       </DetailValue>
     </Detail>

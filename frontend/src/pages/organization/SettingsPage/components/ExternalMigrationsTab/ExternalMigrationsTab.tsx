@@ -20,20 +20,20 @@ export const ExternalMigrationsTab = () => {
     <div className="flex flex-col gap-6">
       <div className="rounded-lg border border-border bg-card p-4">
         <div className="mb-4">
-          <h2 className="text-xl font-normal text-foreground">Bulk Data Import</h2>
+          <h2 className="text-xl font-normal text-foreground">批量数据导入</h2>
           <p className="mt-1 mb-6 text-sm text-muted">
-            Perform one-time bulk imports of data from external platforms.
+            从外部平台执行一次性批量数据导入。
           </p>
         </div>
 
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <p className="text-base font-medium text-foreground">Import from external source</p>
+              <p className="text-base font-medium text-foreground">从外部源导入</p>
               <DocumentationLinkBadge href={EXTERNAL_MIGRATIONS_DOCS_HREF} />
             </div>
             <p className="mt-1 text-sm text-muted">
-              Import data from another platform to Infisical.
+              从其他平台向 Infisical 导入数据。
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export const ExternalMigrationsTab = () => {
             isDisabled={!hasOrgRole(OrgMembershipRole.Admin)}
           >
             <Plus className="size-4 shrink-0" />
-            Import
+            导入
           </Button>
         </div>
 

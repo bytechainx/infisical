@@ -43,23 +43,20 @@ export const WindowsLocalAccountRotationParametersFields = () => {
             <FieldLabelWithTooltip
               tooltip={
                 <>
-                  <span>Determines how the rotation will be performed:</span>
+                  <span>决定轮换的执行方式：</span>
                   <ul className="mt-2 ml-4 flex list-disc flex-col gap-2">
                     <li>
-                      <span className="font-medium">Login as Root</span> - The SMB connection
-                      credentials of the app connection linked will be used to change the target
-                      user&#39;s password.
+                      <span className="font-medium">以 Root 登录</span> - 将使用所关联应用连接的 SMB 连接凭证来更改目标用户的密码。
                     </li>
                     <li>
-                      <span className="font-medium">Login as Target</span> - The target user will
-                      authenticate with their own credentials and change their own password.
+                      <span className="font-medium">以目标身份登录</span> - 目标用户将使用其自己的凭据进行身份验证并更改自己的密码。
                     </li>
                   </ul>
                 </>
               }
               tooltipClassName="max-w-sm"
             >
-              Rotation Method
+              轮换方式
             </FieldLabelWithTooltip>
             <Select
               disabled={isUpdate}
@@ -86,13 +83,13 @@ export const WindowsLocalAccountRotationParametersFields = () => {
               id="windows-rotation-method-feedback"
               description={
                 <>
-                  {isUpdate && "Cannot be updated."}
+                  {isUpdate && "无法更新。"}
                   {!isUpdate &&
                     value === WindowsLocalAccountRotationMethod.LoginAsRoot &&
-                    "The SMB connection credentials will change the target user's password"}
+                    "该 SMB 连接凭据将更改目标用户的密码"}
                   {!isUpdate &&
                     value !== WindowsLocalAccountRotationMethod.LoginAsRoot &&
-                    "The target user will change their own password"}
+                    "目标用户将修改自己的密码"}
                 </>
               }
               error={error?.message}
@@ -108,10 +105,10 @@ export const WindowsLocalAccountRotationParametersFields = () => {
             <Field className="flex-1" data-invalid={Boolean(error)}>
               <FieldLabelWithTooltip
                 htmlFor="windows-target-username"
-                tooltip="The Windows username of the account to rotate the password for."
+                tooltip="要轮换密码的账户的 Windows 用户名。"
                 tooltipClassName="max-w-sm"
               >
-                Target Username
+                目标用户名
               </FieldLabelWithTooltip>
               <Input
                 ref={ref}
@@ -129,7 +126,7 @@ export const WindowsLocalAccountRotationParametersFields = () => {
               {(isUpdate || error?.message) && (
                 <FieldFeedback
                   id="windows-target-username-feedback"
-                  description={isUpdate ? "Cannot be updated." : undefined}
+                  description={isUpdate ? "无法更新。" : undefined}
                   error={error?.message}
                 />
               )}
@@ -144,9 +141,9 @@ export const WindowsLocalAccountRotationParametersFields = () => {
               <Field className="flex-1" data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip
                   htmlFor="windows-current-password"
-                  tooltip="The current password of the target user. Required for initial rotation setup."
+                  tooltip="目标用户的当前密码。初始轮换设置时必填。"
                 >
-                  Current Password
+                  当前密码
                 </FieldLabelWithTooltip>
                 <Input
                   ref={ref}

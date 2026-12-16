@@ -204,7 +204,7 @@ export const RolePermissionsSection = ({ roleSlug, isDisabled }: Props) => {
     reset({ ...updatedRole, permissions: rolePermission2Form(updatedRole.permissions) });
     createNotification({
       type: "success",
-      text: `${currentProject.type === ProjectType.CertificateManager ? "Role" : "Project role"} "${updatedRole.name}" updated`
+      text: `已更新 ${currentProject.type === ProjectType.CertificateManager ? "Role" : "Project role"}“${updatedRole.name}”`
     });
   };
 
@@ -247,8 +247,8 @@ export const RolePermissionsSection = ({ roleSlug, isDisabled }: Props) => {
         <form onSubmit={handleFormSubmit}>
           <Card>
             <CardHeader>
-              <CardTitle>Policies</CardTitle>
-              <CardDescription>Configure granular access policies</CardDescription>
+              <CardTitle>策略</CardTitle>
+              <CardDescription>配置精细访问策略</CardDescription>
               {isCustomRole && (
                 <CardAction className="flex flex-wrap items-center gap-2">
                   {isDirty && (
@@ -258,7 +258,7 @@ export const RolePermissionsSection = ({ roleSlug, isDisabled }: Props) => {
                       isDisabled={isSubmitting}
                       onClick={requestDiscard}
                     >
-                      Discard
+                      放弃
                     </Button>
                   )}
                   <Button
@@ -268,7 +268,7 @@ export const RolePermissionsSection = ({ roleSlug, isDisabled }: Props) => {
                     isPending={isSubmitting}
                   >
                     <SaveIcon />
-                    Save
+                    保存
                   </Button>
                   <AddPoliciesButton
                     isDisabled={isDisabled}
@@ -340,8 +340,8 @@ export const RolePermissionsSection = ({ roleSlug, isDisabled }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes to this role's policies will be lost."
+        title="放弃更改？"
+        description="您对此角色策略未保存的更改将丢失。"
       />
       {isSecretManagerProject && showAccessTree && (
         <AccessTree

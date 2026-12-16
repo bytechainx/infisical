@@ -91,9 +91,9 @@ export const StartRunDialog = ({ isOpen, onOpenChange }: Props) => {
       <DialogContent className="max-w-lg">
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
           <DialogHeader>
-            <DialogTitle>Start Run</DialogTitle>
+            <DialogTitle>开始运行</DialogTitle>
             <DialogDescription>
-              Runs the latest commit on the tracked branch with this project&apos;s variables.
+              使用此项目的变量运行所跟踪分支上的最新提交。
             </DialogDescription>
           </DialogHeader>
           <Controller
@@ -101,7 +101,7 @@ export const StartRunDialog = ({ isOpen, onOpenChange }: Props) => {
             name="kind"
             render={({ field }) => (
               <Field>
-                <FieldLabel htmlFor="infra-run-kind">Run Type</FieldLabel>
+                <FieldLabel htmlFor="infra-run-kind">运行类型</FieldLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger id="infra-run-kind" className="w-full">
                     <SelectValue />
@@ -126,12 +126,12 @@ export const StartRunDialog = ({ isOpen, onOpenChange }: Props) => {
             name="message"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel htmlFor="infra-run-message">Message (optional)</FieldLabel>
+                <FieldLabel htmlFor="infra-run-message">消息（可选）</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
                     id="infra-run-message"
-                    placeholder="Why this run is needed"
+                    placeholder="需要执行此运行的原因"
                     autoComplete="off"
                     isError={Boolean(fieldState.error)}
                   />
@@ -142,10 +142,10 @@ export const StartRunDialog = ({ isOpen, onOpenChange }: Props) => {
           />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={close} isDisabled={isSubmitting}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="project" isPending={isSubmitting}>
-              Start Run
+              开始运行
             </Button>
           </DialogFooter>
         </form>

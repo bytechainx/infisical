@@ -87,10 +87,10 @@ export const PersonalOAuthConnection = ({
     detail = (
       <>
         {connection.authorizedAt && (
-          <span>Connected on {format(new Date(connection.authorizedAt), "MMM d, yyyy")}</span>
+          <span>连接于 {format(new Date(connection.authorizedAt), "MMM d, yyyy")}</span>
         )}
         <span className="break-words">
-          Scopes: {connection.grantedScopes.length ? connection.grantedScopes.join(", ") : "None"}
+          作用域： {connection.grantedScopes.length ? connection.grantedScopes.join(", ") : "无"}
         </span>
       </>
     );
@@ -121,7 +121,7 @@ export const PersonalOAuthConnection = ({
             isDisabled={isWaiting || isSaving}
             onClick={onDisconnect}
           >
-            Disconnect
+            断开连接
           </Button>
         ) : (
           <span />
@@ -129,11 +129,11 @@ export const PersonalOAuthConnection = ({
         <div className="flex gap-2">
           {isWaiting ? (
             <Button type="button" variant="ghost" onClick={cancel}>
-              Cancel Sign-In
+              取消登录
             </Button>
           ) : (
             <Button type="button" variant="ghost" isDisabled={isSaving} onClick={onClose}>
-              Close
+              关闭
             </Button>
           )}
           <Button

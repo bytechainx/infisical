@@ -78,10 +78,9 @@ export const JenkinsConnectionForm = ({ appConnection, onSubmit }: Props) => {
 
             return (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <FieldDescription>
-                  Route requests through a Gateway when your Jenkins instance is not reachable from
-                  the internet.
+                  当您的 Jenkins 实例无法从互联网访问时，通过网关路由请求。
                 </FieldDescription>
                 {isAllowed ? (
                   picker
@@ -91,8 +90,7 @@ export const JenkinsConnectionForm = ({ appConnection, onSubmit }: Props) => {
                       <span className="block w-full cursor-not-allowed">{picker}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -106,21 +104,20 @@ export const JenkinsConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Jenkins].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Jenkins].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)} id="method">
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(JenkinsConnectionMethod).map((method) => {
@@ -143,14 +140,13 @@ export const JenkinsConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Jenkins Instance URL
+                Jenkins 实例 URL
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The URL of the Jenkins instance to authenticate with. Include the context path
-                    if Jenkins is served under one, such as https://example.com/jenkins.
+                    用于进行身份验证的 Jenkins 实例 URL。如果 Jenkins 部署在上下文路径下，请一并包含该路径，例如 https://example.com/jenkins。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -171,13 +167,13 @@ export const JenkinsConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="username">
-                Jenkins Username
+                Jenkins 用户名
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Jenkins user that owns the API token.
+                    拥有该 API 令牌的 Jenkins 用户。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -192,7 +188,7 @@ export const JenkinsConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-token">Jenkins API Token</FieldLabel>
+              <FieldLabel htmlFor="api-token">Jenkins API 令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-token-error" : undefined}
                 isError={Boolean(error)}

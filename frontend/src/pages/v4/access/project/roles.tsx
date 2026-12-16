@@ -157,7 +157,7 @@ export const ProjectRolesTab = () => {
   const columns: DataTableColumn<ProjectRoleRow>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (role) => (
@@ -169,7 +169,7 @@ export const ProjectRolesTab = () => {
                 reason={`Users added to this project will be assigned the ${role.name} role unless otherwise specified.`}
                 tone="info"
               >
-                Default
+                默认
               </Badge>
             </span>
           )}
@@ -178,25 +178,25 @@ export const ProjectRolesTab = () => {
     },
     {
       id: "slug",
-      header: "Slug",
+      header: "标识",
       sortable: true,
       grow: true,
       render: (role) => <span>{role.slug}</span>
     },
     {
       id: "source",
-      header: "Source",
+      header: "来源",
       sortable: true,
       render: (role) =>
         isCustomProjectRole(role.slug) ? (
           <span className={styles.source}>
             <Icon icon={WrenchIcon} size="var(--cipher-size-icon-caption)" />
-            Custom
+            自定义
           </span>
         ) : (
           <span className={styles.source}>
             <Icon name="server" size="var(--cipher-size-icon-caption)" />
-            Platform
+            平台
           </span>
         )
     }
@@ -207,7 +207,7 @@ export const ProjectRolesTab = () => {
       ? []
       : [
           {
-            label: "Duplicate role",
+            label: "复制角色",
             icon: "copy",
             disabledReason: () => (canCreate ? undefined : RESTRICTED),
             onSelect: (role) => openSheet({ kind: "duplicate", source: role })
@@ -223,7 +223,7 @@ export const ProjectRolesTab = () => {
             onSelect={() => openRole(role)}
           >
             {custom ? <Icon name="pencil" /> : <Icon name="eye" />}
-            {custom ? "Edit role" : "View role"}
+            {custom ? "编辑角色" : "查看角色"}
           </DropdownMenuItem>
           {supportsDefaultRole && !roleIsDefault && (
             <DropdownMenuItem
@@ -233,7 +233,7 @@ export const ProjectRolesTab = () => {
               onSelect={() => setDefault(role)}
             >
               <Icon name="id-card" />
-              Set as default role
+              设为默认角色
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
@@ -247,7 +247,7 @@ export const ProjectRolesTab = () => {
             onSelect={() => setDeleting(role)}
           >
             <Icon name="trash" />
-            Delete role
+            删除角色
           </DropdownMenuItem>
         </>
       );
@@ -258,15 +258,15 @@ export const ProjectRolesTab = () => {
     <Stack gap="toolbar">
       <FilterBar
         editor="batched"
-        label={`${accessLabel(scope.projectType, "role")} filters`}
+        label={`${accessLabel(scope.projectType, "role")} 筛选条件`}
         fields={[]}
         value={[]}
         onChange={() => undefined}
         search={
           <Input
             icon="search"
-            aria-label={`Search ${accessLabel(scope.projectType, "roles").toLowerCase()}...`}
-            placeholder={`Search ${accessLabel(scope.projectType, "roles").toLowerCase()}...`}
+            aria-label={`搜索 ${accessLabel(scope.projectType, "roles").toLowerCase()}...`}
+            placeholder={`搜索 ${accessLabel(scope.projectType, "roles").toLowerCase()}...`}
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -280,7 +280,7 @@ export const ProjectRolesTab = () => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => openSheet({ kind: "create" })}
             >
-              {`Add ${accessLabel(scope.projectType, "role").toLowerCase()}`}
+              {`添加 ${accessLabel(scope.projectType, "role").toLowerCase()}`}
             </Button>
           )
         }
@@ -300,7 +300,7 @@ export const ProjectRolesTab = () => {
           roles.length ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="id-badge" title="This project does not have any roles" />
+            <EmptyState size="sm" icon="id-badge" title="此项目没有任何角色" />
           )
         }
         pagination={isPending ? undefined : list.pagination}
@@ -323,10 +323,10 @@ export const ProjectRolesTab = () => {
         alternative={
           canOfferFolderAccess
             ? {
-                title: "Only need folder-level access?",
+                title: "仅需文件夹级访问权限？",
                 description:
-                  "Folder access controls grant users and machine identities access to specific environments and folders without a custom role. They're included with Secrets Management Pro.",
-                actionLabel: "View Pro plan",
+                  "文件夹访问控制无需自定义角色即可向用户和机器身份授予特定环境和文件夹的访问权限。该功能包含在密钥管理 Pro 版中。",
+                actionLabel: "查看 Pro 方案",
                 onSelect: () => setUpgrade("folder-access")
               }
             : undefined
@@ -342,15 +342,15 @@ export const ProjectRolesTab = () => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${deleting?.name ?? `${accessLabel(scope.projectType, "role").toLowerCase()}`}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${deleting?.name ?? `${accessLabel(scope.projectType, "role").toLowerCase()}`}”？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Deletes the role and its policies. This cannot be undone.
+              将删除该角色及其策略。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -358,7 +358,7 @@ export const ProjectRolesTab = () => {
                 setDeleting(undefined);
               }}
             >
-              Delete role
+              删除角色
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

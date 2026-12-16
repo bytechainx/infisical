@@ -38,7 +38,7 @@ export const IdentitiesTab = () => {
   const columns: DataTableColumn<Identity>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (identity) => identity.name,
@@ -48,7 +48,7 @@ export const IdentitiesTab = () => {
           {identity.isInstanceAdmin && (
             <Badge tone="info">
               <Icon icon={UserCogIcon} />
-              Server admin
+              服务器管理员
             </Badge>
           )}
         </Inline>
@@ -59,7 +59,7 @@ export const IdentitiesTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Machine identity filters"
+        label="机器身份筛选条件"
         editor="batched"
         fields={[]}
         value={[]}
@@ -67,8 +67,8 @@ export const IdentitiesTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search machine identities"
-            placeholder="Search machine identities by name..."
+            aria-label="搜索机器身份"
+            placeholder="按名称搜索机器身份..."
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -79,7 +79,7 @@ export const IdentitiesTab = () => {
         }
       />
       <DataTable
-        label="Machine identities"
+        label="机器身份"
         rows={identities}
         columns={columns}
         loading={isPending}
@@ -93,7 +93,7 @@ export const IdentitiesTab = () => {
           renderMenu: (identity) => (
             <DropdownMenuItem variant="destructive" onSelect={() => setRevoking(identity)}>
               <Icon name="x" />
-              Remove server admin
+              移除服务器管理员
             </DropdownMenuItem>
           )
         }}
@@ -106,7 +106,7 @@ export const IdentitiesTab = () => {
               }}
             />
           ) : (
-            <EmptyState size="sm" icon="machine" title="No identities found" />
+            <EmptyState size="sm" icon="machine" title="未找到身份" />
           )
         }
         pagination={pagination(paging, totalCount, "Machine identity pages")}
@@ -114,10 +114,10 @@ export const IdentitiesTab = () => {
       <ConfirmDialog
         open={Boolean(revoking)}
         onOpenChange={(open) => !open && setRevoking(undefined)}
-        title={`Remove server admin access from ${revoking?.name ?? ""}?`}
-        description="You can grant server admin access again later."
-        confirmText="remove"
-        actionLabel="Remove access"
+        title={`确定要移除 ${revoking?.name ?? ""} 的服务器管理员访问权限吗？`}
+        description="您稍后可以重新授予服务器管理员访问权限。"
+        confirmText="移除"
+        actionLabel="移除访问权限"
         onConfirm={async () => {
           if (!revoking) return;
           await removeAdmin.mutateAsync(revoking.id);

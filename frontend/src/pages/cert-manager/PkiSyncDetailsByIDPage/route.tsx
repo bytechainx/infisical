@@ -20,7 +20,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Certificate Syncs",
+          label: "证书同步",
           link: linkOptions({
             to: "/organizations/$orgId/cert-manager/integrations",
             params,
@@ -30,7 +30,7 @@ export const Route = createFileRoute(
           })
         },
         {
-          label: "Certificate Sync"
+          label: "证书同步"
         }
       ]
     };

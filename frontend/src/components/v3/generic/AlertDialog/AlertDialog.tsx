@@ -258,7 +258,7 @@ function AlertDialogConfirmationLabel({
           {...props}
         >
           <span>
-            Type the following to confirm:<span className="sr-only"> {confirmationValue}</span>
+            输入以下内容以确认：<span className="sr-only"> {confirmationValue}</span>
           </span>
         </FieldLabel>
         {typeof confirmationValue === "string" ? (
@@ -267,7 +267,7 @@ function AlertDialogConfirmationLabel({
               <Button
                 variant="text"
                 className="max-w-full min-w-0 shrink justify-start text-left"
-                aria-label={`Copy confirmation value: ${confirmationValue}`}
+                aria-label={`复制确认值：${confirmationValue}`}
                 onClick={async () => {
                   if (copyPending.current) return;
                   copyPending.current = true;
@@ -294,8 +294,8 @@ function AlertDialogConfirmationLabel({
             </TooltipTrigger>
             <TooltipContent>
               {copyStatus.startsWith("Unable to copy")
-                ? "Unable to copy"
-                : copyStatus || "Click to copy"}
+                ? "无法复制"
+                : copyStatus || "点击复制"}
             </TooltipContent>
           </Tooltip>
         ) : (

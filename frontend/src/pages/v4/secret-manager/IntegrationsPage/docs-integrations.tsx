@@ -48,12 +48,12 @@ const toItem = (entry: DocsEntry): TilePickerItem => ({
 const SOURCES = {
   frameworks: {
     label: "frameworks",
-    placeholder: "Search frameworks, such as Next.js, Django or Rails",
+    placeholder: "搜索框架，例如 Next.js、Django 或 Rails",
     items: [...[...frameworks].sort(byName), ...TOOLING].map(toItem)
   },
   infrastructure: {
     label: "integrations",
-    placeholder: "Search integrations, such as Kubernetes, Terraform or Jenkins",
+    placeholder: "搜索集成，例如 Kubernetes、Terraform 或 Jenkins",
     items: [...infrastructure].sort(byName).map(toItem)
   }
 };

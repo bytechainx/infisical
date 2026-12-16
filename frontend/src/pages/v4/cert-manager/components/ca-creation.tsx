@@ -32,12 +32,12 @@ const KindForm = ({
         onContinue(kind);
       }}
     >
-      <Field label="Certificate authority type">
+      <Field label="证书颁发机构类型">
         <Select
-          aria-label="Certificate authority type"
+          aria-label="证书颁发机构类型"
           options={[
-            { value: "internal", label: "Internal" },
-            { value: "external", label: "External" }
+            { value: "internal", label: "内部" },
+            { value: "external", label: "外部" }
           ]}
           value={kind}
           onChange={(next) => setKind(next as CaKind)}
@@ -64,8 +64,8 @@ export const useCaCreation = (
   const creation: ComboboxCreation | undefined = canCreate
     ? {
         mode: "dialog",
-        label: "Create certificate authority",
-        title: "Create certificate authority",
+        label: "创建证书颁发机构",
+        title: "创建证书颁发机构",
         submitLabel: "Continue",
         renderForm: ({ formId, dismiss }) => (
           <KindForm

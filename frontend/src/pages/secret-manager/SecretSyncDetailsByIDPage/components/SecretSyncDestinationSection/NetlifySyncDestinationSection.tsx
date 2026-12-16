@@ -11,18 +11,18 @@ export const NetlifySyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Account</DetailLabel>
+        <DetailLabel>账户</DetailLabel>
         <DetailValue>{destinationConfig.accountName || destinationConfig.accountId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Site</DetailLabel>
+        <DetailLabel>站点</DetailLabel>
         <DetailValue>
-          {destinationConfig.siteName || destinationConfig.siteId || "None"}
+          {destinationConfig.siteName || destinationConfig.siteId || "无"}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Context</DetailLabel>
-        <DetailValue>{destinationConfig.context || "None"}</DetailValue>
+        <DetailLabel>上下文</DetailLabel>
+        <DetailValue>{destinationConfig.context || "无"}</DetailValue>
       </Detail>
     </>
   );

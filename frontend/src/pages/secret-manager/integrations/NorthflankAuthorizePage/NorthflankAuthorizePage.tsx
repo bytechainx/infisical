@@ -56,14 +56,14 @@ export const NorthflankAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Northflank Integration" />
+      <PageTitle title="授权 Northflank 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Northflank Integration</CardTitle>
+          <CardTitle>Northflank 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="NorthflankAuthorizePage-field-1">Northflank API Token</FieldLabel>
+            <FieldLabel htmlFor="NorthflankAuthorizePage-field-1">Northflank API 令牌</FieldLabel>
             <Input
               id="NorthflankAuthorizePage-field-1"
               aria-describedby="NorthflankAuthorizePage-field-1-feedback"
@@ -81,7 +81,7 @@ export const NorthflankAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Northflank
+            连接到 Northflank
           </Button>
         </CardFooter>
       </Card>

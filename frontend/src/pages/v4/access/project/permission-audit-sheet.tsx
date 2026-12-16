@@ -39,9 +39,9 @@ const STATE_BADGE: Record<
   AuditState,
   { tone: "ok" | "warn" | "bad"; label: string; icon: typeof CheckIcon }
 > = {
-  allow: { tone: "ok", label: "Allow", icon: CheckIcon },
-  conditional: { tone: "warn", label: "Conditional", icon: SplitIcon },
-  forbid: { tone: "bad", label: "Forbid", icon: BanIcon }
+  allow: { tone: "ok", label: "允许", icon: CheckIcon },
+  conditional: { tone: "warn", label: "按条件", icon: SplitIcon },
+  forbid: { tone: "bad", label: "禁止", icon: BanIcon }
 };
 
 const fileSlug = (value: string) =>
@@ -96,7 +96,7 @@ const SourceBadges = ({ sources }: { sources: readonly SourceRef[] }) => {
 };
 
 const AccessBadge = ({ audit }: { audit: ActionAudit }) => {
-  if (audit.state === "forbid" && !audit.forbiddenBy.length) return <Muted>No grant</Muted>;
+  if (audit.state === "forbid" && !audit.forbiddenBy.length) return <Muted>无授权</Muted>;
   const { tone, label, icon } = STATE_BADGE[audit.state];
   const badge = (
     <Badge tone={tone} icon={icon} data-row-interactive>
@@ -125,7 +125,7 @@ const matches = (values: (string | undefined)[], needle: string) =>
 const columns: DataTableColumn<Row>[] = [
   {
     id: "action",
-    header: "Action",
+    header: "操作",
     primary: true,
     grow: true,
     wrap: true,
@@ -133,10 +133,10 @@ const columns: DataTableColumn<Row>[] = [
     render: (row) => row.label,
     secondary: (row) => row.description
   },
-  { id: "access", header: "Access", width: 140, render: (row) => <AccessBadge audit={row} /> },
+  { id: "access", header: "访问", width: 140, render: (row) => <AccessBadge audit={row} /> },
   {
     id: "source",
-    header: "Granted by",
+    header: "授予者",
     width: 220,
     render: (row) => {
       const sources = row.grantedBy.length ? row.grantedBy : row.forbiddenBy;
@@ -207,13 +207,13 @@ export const PermissionAuditSheet = ({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent size="lg">
         <SheetHeader>
-          <SheetTitle>{`Permission audit: ${targetName}`}</SheetTitle>
+          <SheetTitle>{`权限审计：${targetName}`}</SheetTitle>
         </SheetHeader>
         <SheetSubheader>
           <Inline gap={8} justify="between">
             <Inline gap={8}>
               <Select
-                label="Access"
+                label="访问"
                 size="sm"
                 width="md"
                 value={state}
@@ -228,8 +228,8 @@ export const PermissionAuditSheet = ({
                 ).map(([value, label]) => ({ value, label: `${label} (${count(value)})` }))}
               />
               <HeaderSearch
-                label="Search resources, actions or sources"
-                placeholder="Search resources, actions or sources"
+                label="搜索资源、操作或来源"
+                placeholder="搜索资源、操作或来源"
                 value={search}
                 onValueChange={setSearch}
               />
@@ -251,19 +251,19 @@ export const PermissionAuditSheet = ({
                 )
               }
             >
-              Export CSV
+              导出 CSV
             </Button>
           </Inline>
         </SheetSubheader>
         <SheetBody>
           {isError ? (
-            <Alert tone="bad" title="Could not load permission audit">
-              {`Close and reopen the audit to load the effective permissions of ${targetName}.`}
+            <Alert tone="bad" title="无法加载权限审计">
+              {`关闭并重新打开审计以加载 ${targetName} 的有效权限。`}
             </Alert>
           ) : (
             <Stack gap={12}>
               <DataTable
-                label="Effective permissions"
+                label="生效的权限"
                 columns={columns}
                 groups={groups}
                 loading={isPending}
@@ -319,7 +319,7 @@ export const PermissionAuditAction = ({
   return (
     <>
       <Button variant="outline" icon={ShieldIcon} onClick={() => setOpen(true)}>
-        Permission audit
+        权限审计
       </Button>
       {open && (
         <PermissionAuditSheet

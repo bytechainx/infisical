@@ -11,12 +11,12 @@ import { ProjectsSection } from "./ProjectsSection";
 
 export const ProductSettingsPage = () => (
   <>
-    <PageTitle title="Product Settings" />
+    <PageTitle title="产品设置" />
     <div className="mx-auto w-full max-w-8xl bg-page text-foreground-inverse">
       <PageHeader
         scope={ProjectType.CertificateManager}
-        title="Product Settings"
-        description="Manage the Certificate Manager projects in your organization."
+        title="产品设置"
+        description="管理您组织中的证书管理项目。"
       />
       <div className="flex flex-col gap-4 pb-8">
         <OrgPermissionCan

@@ -46,14 +46,14 @@ export const MfaEnrollment = ({ methods, onComplete, onUseRecoveryCode }: Props)
     <AuthPage
       variant="focused"
       pageTitle="Two-Factor Authentication"
-      title="Set up two-factor authentication"
+      title="配置双因素认证"
       description={description}
       footer={
         onUseRecoveryCode ? (
           <span>
-            Can&apos;t finish setup?{" "}
+            无法完成设置？{" "}
             <button type="button" className={styles.link} onClick={onUseRecoveryCode}>
-              Use a recovery code
+              使用恢复码
             </button>
           </span>
         ) : undefined
@@ -73,7 +73,7 @@ export const MfaEnrollment = ({ methods, onComplete, onUseRecoveryCode }: Props)
               className="self-center"
               onClick={() => setSelectedMethod(null)}
             >
-              Choose a different method
+              选择其他方式
             </Button>
           )}
         </Stack>

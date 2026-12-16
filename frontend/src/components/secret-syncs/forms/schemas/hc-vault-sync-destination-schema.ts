@@ -7,15 +7,15 @@ export const HCVaultSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.HCVault),
     destinationConfig: z.object({
-      mount: z.string().trim().min(1, "Secrets Engine Mount required"),
+      mount: z.string().trim().min(1, "需要提供密钥引擎挂载路径"),
       path: z
         .string()
         .trim()
-        .min(1, "Path required")
+        .min(1, "路径为必填项")
         .transform((val) => val.trim().replace(/^\/+|\/+$/g, "")) // removes leading/trailing slashes
         .refine((val) => /^([a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]+$/.test(val), {
           message:
-            "Invalid Vault path format. Use alphanumerics, dots, dashes, underscores, and single slashes between segments."
+            "无效的 Vault 路径格式。请使用字母数字、点、连字符、下划线，并在分段之间使用单个斜杠。"
         })
     })
   })

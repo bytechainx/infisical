@@ -129,8 +129,8 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
   return (
     <Tabs defaultValue={ParameterTab.General}>
       <TabsList variant="project" className="w-full justify-start">
-        <TabsTrigger value={ParameterTab.General}>General</TabsTrigger>
-        <TabsTrigger value={ParameterTab.Advanced}>Advanced</TabsTrigger>
+        <TabsTrigger value={ParameterTab.General}>常规</TabsTrigger>
+        <TabsTrigger value={ParameterTab.Advanced}>高级</TabsTrigger>
       </TabsList>
       <TabsContent value={ParameterTab.General} className="space-y-4">
         <Controller
@@ -140,9 +140,9 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
             <Field data-invalid={Boolean(error)}>
               <FieldLabelWithTooltip
                 htmlFor="litellm-key-name"
-                tooltip="A descriptive name for the generated key. Infisical appends a timestamp so each rotated key stays unique and records its creation time."
+                tooltip="生成的密钥的描述性名称。Infisical 会附加时间戳，以确保每次轮换的密钥保持唯一并记录其创建时间。"
               >
-                Key Name
+                密钥名称
               </FieldLabelWithTooltip>
               <Input
                 ref={ref}
@@ -167,9 +167,9 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
               <Field data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip
                   htmlFor="litellm-user"
-                  tooltip="Associate the generated key with a LiteLLM user. Search by email."
+                  tooltip="将生成的密钥关联到 LiteLLM 用户。按邮箱搜索。"
                 >
-                  User <span className="font-normal text-muted">(optional)</span>
+                  用户 <span className="font-normal text-muted">（可选）</span>
                 </FieldLabelWithTooltip>
                 <Combobox
                   id="litellm-user"
@@ -185,7 +185,7 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
                   }}
                   options={withSelectedOption(users, selectedValue)}
                   onSearchChange={setUserSearch}
-                  placeholder="Search for a user..."
+                  placeholder="搜索用户..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id}
                   isError={Boolean(error)}
@@ -204,9 +204,9 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
               <Field data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip
                   htmlFor="litellm-team"
-                  tooltip="Associate the generated key with a LiteLLM team. Search by team alias."
+                  tooltip="将生成的密钥关联到 LiteLLM 团队。按团队别名搜索。"
                 >
-                  Team <span className="font-normal text-muted">(optional)</span>
+                  团队 <span className="font-normal text-muted">（可选）</span>
                 </FieldLabelWithTooltip>
                 <Combobox
                   id="litellm-team"
@@ -222,7 +222,7 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
                   }}
                   options={withSelectedOption(teams, selectedValue)}
                   onSearchChange={setTeamSearch}
-                  placeholder="Search for a team..."
+                  placeholder="搜索团队..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id}
                   isError={Boolean(error)}
@@ -239,9 +239,9 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
             <Field data-invalid={Boolean(error)}>
               <FieldLabelWithTooltip
                 htmlFor="litellm-models"
-                tooltip="Restrict the generated key to specific models. Leave empty to allow all models."
+                tooltip="将生成的密钥限制为特定模型。留空则允许所有模型。"
               >
-                Models <span className="font-normal text-muted">(optional)</span>
+                模型 <span className="font-normal text-muted">（可选）</span>
               </FieldLabelWithTooltip>
               <Combobox
                 id="litellm-models"
@@ -252,7 +252,7 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
                 onBlur={onBlur}
                 onValueChange={(option) => onChange(option.map((model) => model.id))}
                 options={models}
-                placeholder="Select models..."
+                placeholder="选择模型..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -270,9 +270,9 @@ export const LiteLLMApiKeyRotationParametersFields = () => {
           defaultValue={DEFAULT_LITELLM_OPTIONS}
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabelWithTooltip tooltip="Common fields: max_budget (number), tpm_limit / rpm_limit (numbers), metadata (object). user_id, team_id and models are set on the general tab; key_alias, auto_rotate, rotation_interval, duration, send_invite_email and key_type are managed by Infisical and cannot be set here.">
-                Additional Key Options (JSON){" "}
-                <span className="font-normal text-muted">(optional)</span>
+              <FieldLabelWithTooltip tooltip="常用字段：max_budget（数字）、tpm_limit / rpm_limit（数字）、metadata（对象）。user_id、team_id 和 models 在常规选项卡中设置；key_alias、auto_rotate、rotation_interval、duration、send_invite_email 和 key_type 由 Infisical 管理，无法在此处设置。">
+                额外密钥选项（JSON）{" "}
+                <span className="font-normal text-muted">（可选）</span>
               </FieldLabelWithTooltip>
               <TextArea
                 {...field}

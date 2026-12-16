@@ -84,7 +84,7 @@ export const IdentityAuthMethodModal = ({ popUp, handlePopUpOpen, handlePopUpTog
             isDisabled={isSubmitting}
             onClick={() => handlePopUpToggle("identityAuthMethod", false)}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -93,7 +93,7 @@ export const IdentityAuthMethodModal = ({ popUp, handlePopUpOpen, handlePopUpTog
             isPending={isSubmitting}
             isDisabled={isSubmitting || !selectedAuthMethod}
           >
-            {isSelectedAuthAlreadyConfigured ? "Update" : "Add"}
+            {isSelectedAuthAlreadyConfigured ? "更新" : "添加"}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -118,8 +118,8 @@ export const IdentityAuthMethodModal = ({ popUp, handlePopUpOpen, handlePopUpTog
           ...IdentityAuthUpgradeIntent,
           description:
             popUp.upgradePlan.data?.featureName === "LDAP authentication"
-              ? "Authenticate machine identities with LDAP."
-              : "Restrict machine identity access to trusted IP addresses.",
+              ? "使用 LDAP 对机器身份进行身份验证。"
+              : "将机器身份的访问限制为受信任的 IP 地址。",
           isEnterpriseFeature: Boolean(popUp.upgradePlan.data?.isEnterpriseFeature)
         }}
       />

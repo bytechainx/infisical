@@ -89,8 +89,8 @@ const DefaultPendingPage = () => {
   if (isV4) return null;
   return (
     <div className="flex h-full w-full items-center justify-center bg-page [#root>&]:h-dvh">
-      <PageTitle title="Loading" />
-      <Loader variant="brand" className="h-32 w-32" label="Loading page" />
+      <PageTitle title="加载中" />
+      <Loader variant="brand" className="h-32 w-32" label="正在加载页面" />
     </div>
   );
 };

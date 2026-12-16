@@ -15,7 +15,7 @@ export const rotationSchema = z.object({
 
 export const genericAppConnectionFieldsSchema = z.object({
   name: slugSchema({ min: 1, max: 64, field: "Name" }),
-  description: z.string().trim().max(256, "Description cannot exceed 256 characters").nullish(),
+  description: z.string().trim().max(256, "描述不能超过 256 个字符").nullish(),
   gatewayId: z
     .string()
     .nullish()
@@ -29,11 +29,11 @@ export const genericAppConnectionFieldsSchema = z.object({
 });
 
 export const BaseSqlUsernameAndPasswordConnectionSchema = z.object({
-  host: z.string().trim().min(1, "Host required"),
+  host: z.string().trim().min(1, "主机为必填项"),
   port: z.coerce.number().default(5432),
-  database: z.string().trim().min(1, "Database required").default("default"),
-  username: z.string().trim().min(1, "Username required"),
-  password: z.string().trim().min(1, "Password required"),
+  database: z.string().trim().min(1, "数据库为必填项").default("default"),
+  username: z.string().trim().min(1, "用户名为必填项"),
+  password: z.string().trim().min(1, "密码为必填项"),
   sslEnabled: z.boolean().default(true),
   sslRejectUnauthorized: z.boolean().default(true),
   sslCertificate: z

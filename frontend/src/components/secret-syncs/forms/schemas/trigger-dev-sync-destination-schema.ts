@@ -11,8 +11,8 @@ export const TriggerDevSyncDestinationSchema = BaseSecretSyncSchema(
   z.object({
     destination: z.literal(SecretSync.TriggerDev),
     destinationConfig: z.object({
-      projectRef: z.string().trim().min(1, "Project required"),
-      environment: z.string().trim().min(1, "Environment required")
+      projectRef: z.string().trim().min(1, "项目为必填项"),
+      environment: z.string().trim().min(1, "必须选择环境")
     })
   })
 );

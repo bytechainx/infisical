@@ -93,7 +93,7 @@ const AutoRenewalForm = ({ cert, onClose }: { cert: TCertificate; onClose: () =>
         onComplete={save}
         steps={[
           {
-            title: "Auto renewal",
+            title: "自动续期",
             validate: () => {
               const problem = validate(days, cert);
               setError(problem);
@@ -102,14 +102,14 @@ const AutoRenewalForm = ({ cert, onClose }: { cert: TCertificate; onClose: () =>
             content: (
               <Stack gap={16}>
                 {cert.renewalError && (
-                  <Alert tone="bad" title="Automatic renewal failed">
-                    {`The last automatic renewal attempt failed: ${cert.renewalError}`}
+                  <Alert tone="bad" title="自动续期失败">
+                    {`上次自动续期尝试失败：${cert.renewalError}`}
                   </Alert>
                 )}
                 <Field
-                  label="Renew this many days before expiry"
+                  label="在到期前提前此天数续订"
                   error={error}
-                  description={`From ${MIN_DAYS} to ${MAX_DAYS} days.`}
+                  description={`${MIN_DAYS} 至 ${MAX_DAYS} 天。`}
                 >
                   <Input
                     type="number"
@@ -131,8 +131,8 @@ const AutoRenewalForm = ({ cert, onClose }: { cert: TCertificate; onClose: () =>
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard changes?"
-        description="Your auto renewal changes will be lost."
+        title="放弃更改？"
+        description="您对自动续期的更改将会丢失。"
       />
     </>
   );

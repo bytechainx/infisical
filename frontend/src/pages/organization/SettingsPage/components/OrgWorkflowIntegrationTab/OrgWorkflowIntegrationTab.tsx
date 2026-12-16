@@ -55,14 +55,14 @@ import { IntegrationFormDetails } from "./IntegrationFormDetails";
 
 const renderStatus = (status: WorkflowIntegrationStatus) => {
   if (status === WorkflowIntegrationStatus.Installed) {
-    return <Badge variant="success">Installed</Badge>;
+    return <Badge variant="success">已安装</Badge>;
   }
 
   if (status === WorkflowIntegrationStatus.Pending) {
-    return <Badge variant="warning">Pending</Badge>;
+    return <Badge variant="warning">待处理</Badge>;
   }
 
-  return <Badge variant="danger">Failed</Badge>;
+  return <Badge variant="danger">失败</Badge>;
 };
 
 export const OrgWorkflowIntegrationTab = withPermission(
@@ -134,7 +134,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
 
       handlePopUpClose("removeIntegration");
       createNotification({
-        text: `Deleted integration "${slug}"`,
+        text: `已删除集成“${slug}”`,
         type: "success"
       });
     };
@@ -165,7 +165,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
       });
 
       createNotification({
-        text: "The Microsoft Teams bot is successfully installed in your Microsoft Teams tenant",
+        text: "Microsoft Teams 机器人已成功安装到您的 Microsoft Teams 租户中",
         type: "success"
       });
     };
@@ -173,9 +173,9 @@ export const OrgWorkflowIntegrationTab = withPermission(
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Workflow Integrations</CardTitle>
+          <CardTitle>工作流集成</CardTitle>
           <CardDescription>
-            Connect Infisical to other platforms for notification and workflow integrations.
+            将 Infisical 连接到其他平台以实现通知和工作流集成。
           </CardDescription>
           <CardAction>
             <OrgPermissionCan I={OrgPermissionActions.Create} an={OrgPermissionSubjects.Settings}>
@@ -189,7 +189,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
                   isDisabled={!isAllowed}
                 >
                   <Plus />
-                  Add integration
+                  添加集成
                 </Button>
               )}
             </OrgPermissionCan>
@@ -199,9 +199,9 @@ export const OrgWorkflowIntegrationTab = withPermission(
           {!isWorkflowIntegrationsLoading && workflowIntegrations?.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No workflow integrations connected</EmptyTitle>
+                <EmptyTitle>未连接任何工作流集成</EmptyTitle>
                 <EmptyDescription>
-                  Connect Slack or Microsoft Teams to enable notification and approval workflows.
+                  连接 Slack 或 Microsoft Teams 以启用通知和审批工作流。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -209,10 +209,10 @@ export const OrgWorkflowIntegrationTab = withPermission(
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/3">Provider</TableHead>
-                  <TableHead>Alias</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="w-px text-right" aria-label="Actions" />
+                  <TableHead className="w-1/3">提供商</TableHead>
+                  <TableHead>别名</TableHead>
+                  <TableHead>状态</TableHead>
+                  <TableHead className="w-px text-right" aria-label="操作" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -261,7 +261,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label={`Actions for integration ${workflowIntegration.slug}`}
+                                aria-label={`集成 ${workflowIntegration.slug} 的操作`}
                               >
                                 <MoreHorizontal />
                               </IconButton>
@@ -276,7 +276,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
                                 }
                               >
                                 <Info />
-                                View details
+                                查看详情
                               </DropdownMenuItem>
                               {workflowIntegration.integration ===
                                 WorkflowIntegrationPlatform.SLACK && (
@@ -290,7 +290,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
                                       onClick={() => triggerSlackReinstall(workflowIntegration.id)}
                                     >
                                       <RotateCcw />
-                                      Reinstall
+                                      重新安装
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>
@@ -311,7 +311,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
                                       }
                                     >
                                       <ShieldCheck />
-                                      Check installation status
+                                      检查安装状态
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>
@@ -333,7 +333,7 @@ export const OrgWorkflowIntegrationTab = withPermission(
                                     }
                                   >
                                     <Trash2 />
-                                    Delete
+                                    删除
                                   </DropdownMenuItem>
                                 )}
                               </OrgPermissionCan>
@@ -360,8 +360,8 @@ export const OrgWorkflowIntegrationTab = withPermission(
         <ConfirmationAlertDialog
           isOpen={popUp.removeIntegration.isOpen}
           onOpenChange={(isOpen) => handlePopUpToggle("removeIntegration", isOpen)}
-          title={`Delete integration "${removeIntegrationData?.slug ?? ""}"?`}
-          description={`Projects using this integration will stop sending notifications to it.${slackAlertWarning} This cannot be undone.`}
+          title={`删除集成“${removeIntegrationData?.slug ?? ""}”？`}
+          description={`使用此集成的项目将停止向其发送通知。${slackAlertWarning} 此操作无法撤销。`}
           confirmKey={removeIntegrationData?.slug ?? ""}
           isPending={isDeletingIntegration || isLoadingSlackAlertCount}
           onConfirm={handleRemoveIntegration}

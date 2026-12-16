@@ -34,7 +34,7 @@ export const writeLink = async (
   } catch {
     toast({
       tone: copy.blocked ? "neutral" : "bad",
-      title: copy.blocked ?? "Could not copy the link. Your browser blocked clipboard access."
+      title: copy.blocked ?? "无法复制链接。您的浏览器阻止了剪贴板访问。"
     });
   }
 };
@@ -62,7 +62,7 @@ export const LinkResult = ({
       <Input
         readOnly
         mono
-        aria-label="Link"
+        aria-label="关联"
         value={url}
         onFocus={(event) => event.currentTarget.select()}
         trailing={
@@ -74,7 +74,7 @@ export const LinkResult = ({
             icon="copy"
             onClick={() => writeLink(url)}
           >
-            Copy link
+            复制链接
           </Button>
         }
       />

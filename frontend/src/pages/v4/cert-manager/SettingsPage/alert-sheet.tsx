@@ -151,7 +151,7 @@ export const AlertReview = ({
     <Stack gap={24}>
       <Stack gap={8}>
         <Heading level={4} size="subsection">
-          Details
+          详情
         </Heading>
         <DataList
           variant="props"
@@ -209,7 +209,7 @@ export const AlertReview = ({
       )}
       <Stack gap={8}>
         <Heading level={4} size="subsection">
-          Notification channels
+          通知渠道
         </Heading>
         <DataList
           variant="props"
@@ -253,9 +253,9 @@ const DetailsStep = ({
   const { eventType, dailyReminder } = draft;
   return (
     <Stack gap={16}>
-      <Field wide label="Alert type" description={getAlertEventDescription(scope, eventType)}>
+      <Field wide label="告警类型" description={getAlertEventDescription(scope, eventType)}>
         <Combobox
-          label="Alert type"
+          label="告警类型"
           value={eventType}
           disabledReason={isEditing ? "The alert type can't be changed after creation" : undefined}
           options={getScopeEventGroups(scope).flatMap((group) =>
@@ -279,7 +279,7 @@ const DetailsStep = ({
           }}
         />
       </Field>
-      <Field wide label="Name" error={errors.name}>
+      <Field wide label="名称" error={errors.name}>
         <Input
           value={draft.name}
           onChange={(event) => onChange({ name: event.target.value })}
@@ -290,9 +290,9 @@ const DetailsStep = ({
       </Field>
       <Field
         wide
-        label="Description"
+        label="描述"
         optional
-        description="Included in every notification this alert sends."
+        description="包含在此告警发送的每条通知中。"
         error={errors.description}
       >
         <Textarea
@@ -306,8 +306,8 @@ const DetailsStep = ({
         <>
           <Field
             wide
-            label="Alert before"
-            description="A number and a unit: d for days, w for weeks, m for months or y for years."
+            label="提前告警"
+            description="由数字和单位组成：d 表示天，w 表示周，m 表示月，y 表示年。"
             error={errors.alertBefore}
           >
             <Input
@@ -321,8 +321,8 @@ const DetailsStep = ({
           </Field>
           <Switch
             layout="row"
-            label="Repeat daily until expiry"
-            description="Sends a reminder every day from the alert threshold until the certificate expires."
+            label="每日重复直至过期"
+            description="自告警阈值起每天发送一次提醒，直至证书过期。"
             checked={dailyReminder}
             onCheckedChange={(checked) => onChange({ dailyReminder: checked })}
           />
@@ -439,12 +439,12 @@ export const AlertWizard = ({
           }
           guard.requestDiscard();
         }}
-        title={alert ? "Edit alert" : "Create alert"}
+        title={alert ? "编辑告警" : "创建告警"}
         completeLabel={alert ? "Save alert" : "Create alert"}
         onComplete={onComplete}
         steps={[
           {
-            title: "Details",
+            title: "详情",
             summary: ALERT_EVENT_LABELS[eventType],
             validate: () => validateFields(DETAILS_FIELDS),
             content: (
@@ -460,7 +460,7 @@ export const AlertWizard = ({
           ...(scope.kind === CertificateAlertScopeKind.CertificateManager
             ? [
                 {
-                  title: "Filters",
+                  title: "筛选条件",
                   heading: subject.filtersHeading,
                   description: subject.filtersDescription,
                   validate: () => validateFields(Object.values(CertificateFilterKind)),
@@ -476,9 +476,9 @@ export const AlertWizard = ({
               ]
             : []),
           {
-            title: "Channels",
-            heading: "Notification channels",
-            description: "Add at least one destination for this alert.",
+            title: "频道",
+            heading: "通知渠道",
+            description: "请至少为此告警添加一个目标位置。",
             validate: () => {
               if (!draft.channels.length) return { message: "Add at least one channel." };
               const next = validateChannels(draft.channels);
@@ -501,14 +501,14 @@ export const AlertWizard = ({
             )
           },
           {
-            title: "Review",
+            title: "审核",
             content: <AlertReview values={draft} members={members} scope={scope} />
           }
         ]}
       />
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved changes to this alert will be lost."
+        description="您对此告警的未保存更改将会丢失。"
       />
     </>
   );
@@ -528,7 +528,7 @@ export const AlertDetailsSheet = ({
   <Sheet open={Boolean(alert)} onOpenChange={(next) => !next && onClose()}>
     <SheetContent size="lg">
       <SheetHeader>
-        <SheetTitle>{alert?.name ?? "Alert details"}</SheetTitle>
+        <SheetTitle>{alert?.name ?? "告警详情"}</SheetTitle>
       </SheetHeader>
       <SheetBody>
         {alert && (
@@ -542,7 +542,7 @@ export const AlertDetailsSheet = ({
       </SheetBody>
       <SheetFooter>
         <Button variant="outline" size="sm" onClick={onClose}>
-          Close
+          关闭
         </Button>
       </SheetFooter>
     </SheetContent>

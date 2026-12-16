@@ -10,14 +10,14 @@ export const HumanitecSyncDestinationSchema = BaseSecretSyncSchema().merge(
     destinationConfig: z.discriminatedUnion("scope", [
       z.object({
         scope: z.literal(HumanitecSyncScope.Application),
-        org: z.string().trim().min(1, "Organization required"),
-        app: z.string().trim().min(1, "Application required")
+        org: z.string().trim().min(1, "组织为必填项"),
+        app: z.string().trim().min(1, "必须选择应用")
       }),
       z.object({
         scope: z.literal(HumanitecSyncScope.Environment),
-        org: z.string().trim().min(1, "Organization required"),
-        app: z.string().trim().min(1, "Application required"),
-        env: z.string().trim().min(1, "Environment required")
+        org: z.string().trim().min(1, "组织为必填项"),
+        app: z.string().trim().min(1, "必须选择应用"),
+        env: z.string().trim().min(1, "必须选择环境")
       })
     ])
   })

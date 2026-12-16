@@ -54,13 +54,13 @@ export const KeeperConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL
+                实例地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The URL of your Keeper Commander instance (e.g., https://keeper.company.com).
+                    您的 Keeper Commander 实例 URL（例如 https://keeper.company.com）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -81,13 +81,13 @@ export const KeeperConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="api-key">
-                API Key
+                API 密钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The API key generated for Keeper Commander Service Mode.
+                    为 Keeper Commander 服务模式生成的 API 密钥。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

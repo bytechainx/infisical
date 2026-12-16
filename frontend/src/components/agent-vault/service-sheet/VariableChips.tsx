@@ -30,7 +30,7 @@ export const VariableKeyChips = ({ keys }: { keys: string[] }) => {
           <HoverCardTrigger asChild>
             <button
               type="button"
-              aria-label={`${otherKeys.length} more: ${otherKeys.join(", ")}`}
+              aria-label={`还有 ${otherKeys.length} 项：${otherKeys.join(", ")}`}
               className={cn(
                 "rounded-[3px] px-1 font-mono outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50",
                 chipTone(true)

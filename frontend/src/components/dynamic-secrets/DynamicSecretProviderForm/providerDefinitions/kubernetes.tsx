@@ -62,12 +62,12 @@ const authMethodField = [
   {
     name: "inputs.authMethod",
     type: "select",
-    label: "Auth Method",
+    label: "认证方式",
     description:
-      "Token (API) uses a direct API token. Gateway uses the service account of a Gateway deployed in the Kubernetes cluster.",
+      "令牌 (API) 模式直接使用 API 令牌；网关模式使用部署在 Kubernetes 集群中的网关服务账户。",
     options: [
-      { label: "Token (API)", value: KubernetesAuthMethod.Api },
-      { label: "Gateway", value: KubernetesAuthMethod.Gateway }
+      { label: "令牌（API）", value: KubernetesAuthMethod.Api },
+      { label: "网关", value: KubernetesAuthMethod.Gateway }
     ]
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -76,7 +76,7 @@ const clusterUrlField = [
   {
     name: "inputs.url",
     type: "text",
-    label: "Cluster URL",
+    label: "集群 URL",
     placeholder: "https://kubernetes.example.com:6443"
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -85,8 +85,8 @@ const clusterTokenField = [
   {
     name: "inputs.clusterToken",
     type: "secret",
-    label: "Cluster Token",
-    placeholder: "Enter service account token",
+    label: "集群令牌",
+    placeholder: "输入服务账户令牌",
     autoComplete: "new-password"
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -95,12 +95,12 @@ const credentialTypeField = [
   {
     name: "inputs.credentialType",
     type: "select",
-    label: "Credential Type",
+    label: "凭据类型",
     description:
-      "Static generates tokens for a predefined service account. Dynamic creates a temporary service account and assigns a role.",
+      "静态模式为预定义服务账户生成令牌；动态模式创建临时服务账户并分配角色。",
     options: [
-      { label: "Static", value: KubernetesDynamicSecretCredentialType.Static },
-      { label: "Dynamic", value: KubernetesDynamicSecretCredentialType.Dynamic }
+      { label: "静态", value: KubernetesDynamicSecretCredentialType.Static },
+      { label: "动态", value: KubernetesDynamicSecretCredentialType.Dynamic }
     ]
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -109,7 +109,7 @@ const serviceAccountField = [
   {
     name: "inputs.serviceAccountName",
     type: "text",
-    label: "Service Account Name",
+    label: "服务账户名称",
     placeholder: "infisical-dynamic-secrets",
     autoComplete: "new-password",
     layout: "half"
@@ -120,7 +120,7 @@ const usernameTemplateField = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
     layout: "half"
   }
@@ -131,7 +131,7 @@ const namespaceField = (isStatic: boolean) =>
     {
       name: "inputs.namespace",
       type: "text",
-      label: isStatic ? "Namespace" : "Allowed Namespace(s)",
+      label: isStatic ? "命名空间" : "允许的命名空间",
       placeholder: isStatic ? "default" : "default,production",
       layout: "half"
     }
@@ -141,17 +141,17 @@ const roleFields = [
   {
     name: "inputs.roleType",
     type: "select",
-    label: "Role Type",
+    label: "角色类型",
     layout: "half",
     options: [
-      { label: "Cluster Role", value: KubernetesRoleType.ClusterRole },
-      { label: "Role", value: KubernetesRoleType.Role }
+      { label: "集群角色", value: KubernetesRoleType.ClusterRole },
+      { label: "角色", value: KubernetesRoleType.Role }
     ]
   },
   {
     name: "inputs.role",
     type: "text",
-    label: "Role",
+    label: "角色",
     placeholder: "view",
     layout: "half"
   }
@@ -176,11 +176,11 @@ const KubernetesVaultImport = ({ onImport }: { onImport: (role: VaultKubernetesR
       <Alert variant="info">
         <InfoIcon />
         <AlertDescription>
-          <span>Load values from HashiCorp Vault.</span>
+          <span>从 HashiCorp Vault 加载值。</span>
           <AlertAction>
             <Button type="button" size="sm" variant="info" onClick={() => setIsOpen(true)}>
               <img src="/images/integrations/Vault.png" alt="" className="size-4" />
-              Load from Vault
+              从 Vault 加载
             </Button>
           </AlertAction>
         </AlertDescription>
@@ -249,12 +249,12 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
 
       createNotification({
         type: "info",
-        text: "Configuration loaded successfully from HashiCorp Vault"
+        text: "已成功从 HashiCorp Vault 加载配置"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to load configuration from HashiCorp Vault"
+        text: "从 HashiCorp Vault 加载配置失败"
       });
     }
   };
@@ -286,7 +286,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
                     data-invalid={Boolean(error)}
                     data-disabled={!isAllowed}
                   >
-                    <FieldLabel id="kubernetes-gateway-label">Gateway</FieldLabel>
+                    <FieldLabel id="kubernetes-gateway-label">网关</FieldLabel>
                     <GatewayPicker
                       isDisabled={!isAllowed}
                       isError={Boolean(error)}
@@ -331,10 +331,9 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
               render={({ field }) => (
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Enable SSL</FieldTitle>
+                    <FieldTitle>启用 SSL</FieldTitle>
                     <FieldDescription>
-                      Optionally provide a custom CA certificate. Leave it blank to use the system
-                      CA.
+                      可选择提供自定义 CA 证书。留空则使用系统 CA。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -342,7 +341,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
                     checked={field.value}
                     onBlur={field.onBlur}
                     onCheckedChange={field.onChange}
-                    aria-label="Enable SSL"
+                    aria-label="启用 SSL"
                   />
                 </Field>
               )}
@@ -353,7 +352,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)} data-disabled={!sslEnabled}>
                   <FieldLabel htmlFor="kubernetes-ca">
-                    CA <span className="font-normal text-muted">(optional)</span>
+                    CA <span className="font-normal text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     {...field}
@@ -378,10 +377,10 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
                   data-disabled={!sslEnabled}
                 >
                   <FieldContent>
-                    <FieldTitle>SSL Reject Unauthorized</FieldTitle>
+                    <FieldTitle>SSL 拒绝未授权</FieldTitle>
                     <FieldFeedback
                       id="kubernetes-ssl-reject-feedback"
-                      description="Verify the server certificate against the supplied certificate authorities."
+                      description="根据提供的证书颁发机构验证服务器证书。"
                       error={error?.message}
                     />
                   </FieldContent>
@@ -391,7 +390,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
                     onBlur={field.onBlur}
                     onCheckedChange={field.onChange}
                     disabled={!sslEnabled}
-                    aria-label="SSL Reject Unauthorized"
+                    aria-label="SSL 拒绝未授权"
                     aria-describedby="kubernetes-ssl-reject-feedback"
                   />
                 </Field>
@@ -416,7 +415,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
         id="kubernetes-audiences"
         presentation="panel"
         surface
-        title="Audiences"
+        title="受众"
       >
         <div className="flex flex-col gap-3">
           {audienceFields.fields.map((field, index) => (
@@ -429,11 +428,11 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
                 name={`inputs.audiences.${index}`}
                 render={({ field: audienceField, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={`kubernetes-audience-${index}`}>Audience</FieldLabel>
+                    <FieldLabel htmlFor={`kubernetes-audience-${index}`}>受众</FieldLabel>
                     <Input
                       {...audienceField}
                       id={`kubernetes-audience-${index}`}
-                      placeholder="Enter audience"
+                      placeholder="输入受众 (Audience)"
                       isError={Boolean(error)}
                       aria-describedby={error ? `kubernetes-audience-${index}-error` : undefined}
                     />
@@ -450,7 +449,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
                 <IconButton
                   type="button"
                   variant="outline"
-                  aria-label={`Remove audience ${index + 1}`}
+                  aria-label={`移除受众 ${index + 1}`}
                   onClick={() => audienceFields.remove(index)}
                 >
                   <Trash2Icon />
@@ -465,7 +464,7 @@ const KubernetesFields = ({ mode }: { mode: TDynamicSecretProviderFormMode }) =>
             onClick={() => audienceFields.append("")}
           >
             <PlusIcon />
-            Add Audience
+            添加受众
           </Button>
         </div>
       </DynamicSecretProviderGroup>

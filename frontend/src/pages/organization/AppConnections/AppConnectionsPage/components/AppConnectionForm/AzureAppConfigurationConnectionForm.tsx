@@ -253,15 +253,14 @@ export const AzureAppConfigurationConnectionForm = ({
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.AzureAppConfiguration].name}. This field
-                    cannot be changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.AzureAppConfiguration].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -280,7 +279,7 @@ export const AzureAppConfigurationConnectionForm = ({
                   className="w-full"
                   isError={Boolean(error) || isMissingConfig}
                 >
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AzureAppConfigurationConnectionMethod).map((method) => {
@@ -294,16 +293,14 @@ export const AzureAppConfigurationConnectionForm = ({
               </Select>
               {isUpdate && isManagedIdentity && (
                 <FieldDescription>
-                  Name and method are fixed once the connection is created.
+                  连接创建后，名称和方式将无法更改。
                 </FieldDescription>
               )}
               <FieldError>
                 {!isLoading && isMissingConfig
-                  ? `Environment variables have not been configured. ${
-                      isInfisicalCloud()
+                  ? `尚未配置环境变量。${isInfisicalCloud()
                         ? "Please contact Infisical."
-                        : `See documentation to configure Azure ${methodDetails.name} Connections.`
-                    }`
+                        : `See documentation to configure Azure ${methodDetails.name} Connections.`}`
                   : error?.message}
               </FieldError>
             </Field>
@@ -317,16 +314,16 @@ export const AzureAppConfigurationConnectionForm = ({
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel htmlFor="tenantId">
-                  Tenant ID
+                  租户 ID
                   {selectedMethod === AzureAppConfigurationConnectionMethod.OAuth && (
-                    <span className="text-muted"> (optional)</span>
+                    <span className="text-muted"> （可选）</span>
                   )}
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-sm">
-                      The Azure Active Directory (Entra ID) Tenant ID.
+                      Azure Active Directory (Entra ID) 租户 ID。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -354,7 +351,7 @@ export const AzureAppConfigurationConnectionForm = ({
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="credentials.clientId">Client ID</FieldLabel>
+                  <FieldLabel htmlFor="credentials.clientId">客户端 ID</FieldLabel>
                   <Input
                     {...field}
                     id="credentials.clientId"
@@ -370,7 +367,7 @@ export const AzureAppConfigurationConnectionForm = ({
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="credentials.clientSecret">Client Secret</FieldLabel>
+                  <FieldLabel htmlFor="credentials.clientSecret">客户端密钥</FieldLabel>
                   <Input
                     {...field}
                     id="credentials.clientSecret"
@@ -389,15 +386,13 @@ export const AzureAppConfigurationConnectionForm = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="credentials.clientSecretKeyId">
-                      Client Secret Key ID
+                      客户端密钥 ID
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          The Key ID of the client secret provided above. Found in Azure Portal
-                          under App Registrations &gt; Certificates &amp; Secrets. Required so
-                          Infisical can revoke the original secret after rotation.
+                          上述客户端密钥的密钥 ID。可在 Azure Portal 的“应用注册 &gt; 证书和密码”下找到。Infisical 需要此 ID 才能在轮换后吊销原密钥。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -426,7 +421,7 @@ export const AzureAppConfigurationConnectionForm = ({
         <SheetFooter className="sticky bottom-0 -mx-4 items-center border-t bg-popover">
           {isConfiguringManagedIdentity ? (
             <Button variant={scopeVariant} isDisabled>
-              Create Connection
+              创建连接
             </Button>
           ) : (
             <Button
@@ -446,10 +441,10 @@ export const AzureAppConfigurationConnectionForm = ({
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
           {isConfiguringManagedIdentity && (
-            <span className="text-xs text-muted">Configure the federated credential first.</span>
+            <span className="text-xs text-muted">请先配置联合凭据。</span>
           )}
         </SheetFooter>
       </form>

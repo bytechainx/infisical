@@ -30,7 +30,7 @@ import {
 } from "@app/hooks/api/secretScanningV2";
 
 const formSchema = z.object({
-  comment: z.string().trim().max(1024, "Comment cannot exceed 1024 characters")
+  comment: z.string().trim().max(1024, "评论不能超过 1024 个字符")
 });
 
 type TFormData = z.infer<typeof formSchema>;
@@ -79,15 +79,15 @@ export const FindingStatusDialog = ({ findings, status, onOpenChange, onComplete
     // one paragraph, so the names stay inline instead of becoming rows of the description's grid
     return (
       <p>
-        This secret was found in {renderName(names[0])}
+        此密钥发现于 {renderName(names[0])}
         {names.length > 2 ? (
           <>
-            , {renderName(names[1])} and {renderName(`${names.length - 2} more`)}
+            , {renderName(names[1])} 和 {renderName(`${names.length - 2} more`)}
           </>
         ) : (
-          <> and {renderName(names[1])}</>
+          <> 和 {renderName(names[1])}</>
         )}
-        . The status applies to all of them.
+        。该状态适用于它们全部。
       </p>
     );
   };
@@ -107,8 +107,8 @@ export const FindingStatusDialog = ({ findings, status, onOpenChange, onComplete
           createNotification({
             type: "success",
             text: isBulk
-              ? `${findings.length} findings marked as ${name}`
-              : `Finding marked as ${name}`
+              ? `已将 ${findings.length} 条发现标记为 ${name}`
+              : `已将发现项标记为 ${name}`
           });
           onOpenChange(false);
           onComplete?.({ status, triageComment });
@@ -122,7 +122,7 @@ export const FindingStatusDialog = ({ findings, status, onOpenChange, onComplete
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {isBulk ? `Mark ${findings.length} Findings as ${name}` : `Mark as ${name}`}
+            {isBulk ? `将 ${findings.length} 个发现项标记为 ${name}` : `标记为 ${name}`}
           </DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
@@ -138,16 +138,16 @@ export const FindingStatusDialog = ({ findings, status, onOpenChange, onComplete
             name="comment"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="finding-status-comment">Comment (Optional)</FieldLabel>
+                <FieldLabel htmlFor="finding-status-comment">备注（可选）</FieldLabel>
                 <TextArea
                   {...field}
                   id="finding-status-comment"
                   rows={3}
-                  placeholder="Explain why, e.g. rotated in the provider and redeployed."
+                  placeholder="说明原因，例如已在提供商处轮换并重新部署。"
                   isError={Boolean(error)}
                 />
                 <FieldDescription isOpen={hasExistingComment}>
-                  Leave blank to remove the current {isBulk ? "comments" : "comment"}.
+                  留空以移除当前的 {isBulk ? "评论" : "评论"}.
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -156,7 +156,7 @@ export const FindingStatusDialog = ({ findings, status, onOpenChange, onComplete
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -165,7 +165,7 @@ export const FindingStatusDialog = ({ findings, status, onOpenChange, onComplete
               isPending={updateFindings.isPending}
               isDisabled={updateFindings.isPending}
             >
-              Confirm
+              确认
             </Button>
           </DialogFooter>
         </form>

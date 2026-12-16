@@ -103,7 +103,7 @@ export const AccessRequestScope = ({
       )}
       {isGlob && isError && (
         <p className="border-t border-border px-3 py-2 text-xs text-muted">
-          Couldn&apos;t load the folders this path matches.
+          无法加载此路径匹配的文件夹。
         </p>
       )}
     </div>

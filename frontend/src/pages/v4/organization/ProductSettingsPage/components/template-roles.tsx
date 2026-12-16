@@ -99,7 +99,7 @@ const AddRoleDialog = ({
       <Dialog open onOpenChange={(open) => (open ? undefined : guard.requestDiscard())}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Add role</DialogTitle>
+            <DialogTitle>添加角色</DialogTitle>
           </DialogHeader>
           <form
             id={formId}
@@ -111,9 +111,9 @@ const AddRoleDialog = ({
             }}
           >
             <Stack gap={16}>
-              <Field label="Name" error={nameError}>
+              <Field label="名称" error={nameError}>
                 <Input
-                  placeholder="Deployer"
+                  placeholder="deployer"
                   data-1p-ignore
                   invalid={Boolean(nameError)}
                   value={name}
@@ -124,7 +124,7 @@ const AddRoleDialog = ({
                   }}
                 />
               </Field>
-              <Field label="Slug" error={slugError}>
+              <Field label="标识" error={slugError}>
                 <Input
                   mono
                   placeholder="deployer"
@@ -145,10 +145,10 @@ const AddRoleDialog = ({
               disabledReason={pending ? "Wait for the role to be added" : undefined}
               onClick={guard.requestDiscard}
             >
-              Cancel
+              取消
             </Button>
             <Button type="submit" form={formId} variant="primary" loading={pending}>
-              Add role
+              添加角色
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -194,16 +194,16 @@ export const TemplateRolesCard = ({
   const columns: DataTableColumn<TemplateRole>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (role) => role.name,
       render: (role) => <RowLink link={go.link(roleHref(role.slug))}>{role.name}</RowLink>
     },
-    { id: "slug", header: "Slug", mono: true, grow: true, render: (role) => role.slug },
+    { id: "slug", header: "标识", mono: true, grow: true, render: (role) => role.slug },
     {
       id: "source",
-      header: "Source",
+      header: "来源",
       width: 120,
       render: (role) => (
         <span className={styles.source}>
@@ -211,7 +211,7 @@ export const TemplateRolesCard = ({
             icon={isCustomProjectRole(role.slug) ? WrenchIcon : "server"}
             size="var(--cipher-size-icon-caption)"
           />
-          {isCustomProjectRole(role.slug) ? "Custom" : "Platform"}
+          {isCustomProjectRole(role.slug) ? "自定义" : "平台"}
         </span>
       )
     }
@@ -221,7 +221,7 @@ export const TemplateRolesCard = ({
     <>
       <SettingsCard
         flush
-        title="Roles"
+        title="角色"
         action={
           !readOnly && (
             <Button
@@ -230,14 +230,14 @@ export const TemplateRolesCard = ({
               disabledReason={canEdit ? undefined : RESTRICTED}
               onClick={() => setAdding(true)}
             >
-              Add role
+              添加角色
             </Button>
           )
         }
       >
         {template.roles.length ? (
           <DataTable
-            label="Template roles"
+            label="模板角色"
             rows={template.roles}
             columns={columns}
             getRowId={(role) => role.slug}
@@ -254,7 +254,7 @@ export const TemplateRolesCard = ({
                         <>
                           <DropdownMenuItem onSelect={() => go(roleHref(role.slug))}>
                             <Icon name={isCustomProjectRole(role.slug) ? "pencil" : "eye"} />
-                            {isCustomProjectRole(role.slug) ? "Edit role" : "View role"}
+                            {isCustomProjectRole(role.slug) ? "编辑角色" : "查看角色"}
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -263,7 +263,7 @@ export const TemplateRolesCard = ({
                             onSelect={() => setRemoving(role)}
                           >
                             <Icon name="trash" />
-                            Remove role
+                            移除角色
                           </DropdownMenuItem>
                         </>
                       );
@@ -272,7 +272,7 @@ export const TemplateRolesCard = ({
             }
           />
         ) : (
-          <EmptyState size="sm" icon="id-badge" title="No roles in this template" />
+          <EmptyState size="sm" icon="id-badge" title="此模板中暂无角色" />
         )}
       </SettingsCard>
       {adding && (
@@ -286,15 +286,15 @@ export const TemplateRolesCard = ({
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove">
+        <AlertDialogContent tone="danger" confirmText="移除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove "${removing?.name ?? "role"}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要移除“${removing?.name ?? "role"}”吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Removes the role and its policies from this template. This cannot be undone.
+              从此模板中移除该角色及其策略。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -302,7 +302,7 @@ export const TemplateRolesCard = ({
                 setRemoving(undefined);
               }}
             >
-              Remove role
+              移除角色
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

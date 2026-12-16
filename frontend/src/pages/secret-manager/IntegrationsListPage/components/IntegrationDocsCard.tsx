@@ -24,7 +24,7 @@ export const IntegrationDocsCard = ({ name, category, description, href, image, 
         {image ? (
           <ProviderIcon
             icon={`${image}.png`}
-            alt={`${name} logo`}
+            alt={`${name} 徽标`}
             className="h-6 w-6 object-contain"
           />
         ) : (

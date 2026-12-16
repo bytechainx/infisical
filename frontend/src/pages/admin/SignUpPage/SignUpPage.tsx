@@ -43,12 +43,12 @@ type TOrganizationForm = z.infer<typeof organizationSchema>;
 
 const stepContent = {
   [BootstrapStep.Account]: {
-    title: "Create your Super Admin account",
-    description: "Use this account to manage your Infisical instance."
+    title: "创建您的超级管理员账户",
+    description: "使用此账户管理您的 Infisical 实例。"
   },
   [BootstrapStep.Organization]: {
-    title: "Create your organization",
-    description: "Set up the first workspace for your projects, secrets, and team."
+    title: "创建您的组织",
+    description: "为您的项目、密钥和团队设置首个工作空间。"
   }
 } satisfies Record<BootstrapStep, { title: string; description: string }>;
 
@@ -127,7 +127,7 @@ export const SignUpPage = () => {
 
   return (
     <OnboardingPageLayout currentStep={activeStep + 1} totalSteps={4}>
-      <PageTitle title="Set Up Your Instance" />
+      <PageTitle title="设置您的实例" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <AuthPagePanel>
@@ -159,8 +159,8 @@ export const SignUpPage = () => {
                   variant="outlined"
                   {...register("organizationName")}
                   id="admin-signup-organization"
-                  aria-label="Organization name"
-                  placeholder="Organization name"
+                  aria-label="组织名称"
+                  placeholder="组织名称"
                   autoComplete="organization"
                   autoFocus
                   isError={Boolean(errors.organizationName)}
@@ -176,10 +176,10 @@ export const SignUpPage = () => {
                   onClick={() => setActiveStep(BootstrapStep.Account)}
                 >
                   <ChevronLeft />
-                  Back
+                  返回
                 </Button>
                 <Button type="submit" variant="project" isPending={isPending}>
-                  Create organization
+                  创建组织
                 </Button>
               </div>
             </form>

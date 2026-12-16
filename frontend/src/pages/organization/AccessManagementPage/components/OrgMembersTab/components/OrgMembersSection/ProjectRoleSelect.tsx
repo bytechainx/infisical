@@ -14,16 +14,16 @@ export const DEFAULT_PROJECT_ROLE: TProjectRoleOption = { slug: "member", name: 
 // Mirrors the backend's getPredefinedRoles: type-tagged roles are only valid for
 // projects of that type.
 const PREDEFINED_PROJECT_ROLES: (TProjectRoleOption & { type?: ProjectType })[] = [
-  { slug: "admin", name: "Admin", description: "Full administrative access over a project" },
-  { slug: "member", name: "Member", description: "Limited read/write role in a project" },
+  { slug: "admin", name: "Admin", description: "项目的完整管理访问权限" },
+  { slug: "member", name: "Member", description: "项目中的受限读写角色" },
   {
     slug: "cryptographic-operator",
     name: "Cryptographic Operator",
-    description: "Perform cryptographic operations, such as encryption and signing, in a project",
+    description: "在项目中执行加密和签名等密码学操作",
     type: ProjectType.KMS
   },
-  { slug: "viewer", name: "Viewer", description: "Only read role in a project" },
-  { slug: "no-access", name: "No Access", description: "No access to any resources in the project" }
+  { slug: "viewer", name: "Viewer", description: "项目中的只读角色" },
+  { slug: "no-access", name: "No Access", description: "无权访问项目中的任何资源" }
 ];
 
 const getBuiltInProjectRoles = (productType?: ProjectType) =>
@@ -33,12 +33,12 @@ export const CERT_MANAGER_ROLES = [
   {
     slug: "admin",
     name: "Admin",
-    description: "Full administrative access over Certificate Manager"
+    description: "对证书管理器的完全管理权限"
   },
   {
     slug: "member",
     name: "Member",
-    description: "Access scoped to the Applications and Code Signers they've been added to"
+    description: "访问范围限定为其已被添加到的应用程序和代码签名者"
   }
 ];
 
@@ -50,12 +50,12 @@ export const PAM_ROLES = [
   {
     slug: "admin",
     name: "Admin",
-    description: "Full administrative access over Privileged Access Manager"
+    description: "对特权访问管理器的完全管理权限"
   },
   {
     slug: "member",
     name: "Member",
-    description: "Access scoped to the folders and accounts they've been added to"
+    description: "访问范围限定为其已被添加到的文件夹和账户"
   }
 ];
 
@@ -111,10 +111,10 @@ export const ProjectRoleSelect = ({
       getOptionValue={(option) => option.slug}
       getOptionLabel={(option) => option.name}
       getOptionKeywords={(option) => (option.description ? [option.description] : [])}
-      placeholder="Select role..."
-      searchPlaceholder="Search roles..."
+      placeholder="选择角色..."
+      searchPlaceholder="搜索角色..."
       searchAriaLabel="Search project roles"
-      emptyMessage="No project roles found."
+      emptyMessage="未找到项目角色。"
       isError={isError}
       modal
       renderOption={(option) => (
@@ -125,7 +125,7 @@ export const ProjectRoleSelect = ({
               {option.description}
             </p>
           ) : (
-            <p className="text-xs leading-4 text-muted/65">No Description</p>
+            <p className="text-xs leading-4 text-muted/65">暂无描述</p>
           )}
         </div>
       )}

@@ -7,7 +7,7 @@ export const AzureDevOpsSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.AzureDevOps),
     destinationConfig: z.object({
-      devopsProjectId: z.string().trim().min(1, { message: "Azure DevOps Project ID is required" }),
+      devopsProjectId: z.string().trim().min(1, { message: "Azure DevOps 项目 ID 为必填项" }),
       devopsProjectName: z.string().trim().optional()
     })
   })

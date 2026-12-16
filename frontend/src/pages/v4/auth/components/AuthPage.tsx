@@ -73,20 +73,20 @@ export const AuthPage = ({
             <Button asChild variant="outline" size="sm" icon="file">
               {/* v4-check-ignore hand-built-docs-link -- the auth aside links the docs home as site navigation */}
               <a href="https://infisical.com/docs" target="_blank" rel="noopener noreferrer">
-                Documentation
+                文档
               </a>
             </Button>
           </div>
           <div className={styles.pitch}>
             <div ref={copyRef} className={styles.pitchCopy}>
-              <span className={styles.eyebrow}>Trusted by 400,000+ developers</span>
+              <span className={styles.eyebrow}>40 万+ 开发者的信赖之选</span>
               <h2 className={styles.headline}>
                 <span>
-                  Security <mark className={styles.highlight}>infrastructure</mark>
+                  安全 <mark className={styles.highlight}>基础设施</mark>
                 </span>
-                <span>for developers and agents</span>
+                <span>面向开发者和 Agent</span>
               </h2>
-              <Text muted>One place to audit every credential your apps and agents use.</Text>
+              <Text muted>集中审计应用与智能体使用的所有凭据。</Text>
             </div>
           </div>
         </aside>

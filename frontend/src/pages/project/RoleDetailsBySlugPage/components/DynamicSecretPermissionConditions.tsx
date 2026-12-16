@@ -16,23 +16,23 @@ export const DynamicSecretPermissionConditions = ({ position = 0, isDisabled }: 
       selectOptions={[
         {
           value: "environment",
-          label: "Environment Slug",
-          description: "The environment slug (e.g., dev, staging, prod)"
+          label: "环境标识",
+          description: "环境标识符（例如 dev、staging、prod）"
         },
         {
           value: "secretPath",
-          label: "Secret Path",
-          description: "The path within an environment (e.g., /app/config)"
+          label: "密钥路径",
+          description: "环境中的路径（例如 /app/config）"
         },
         {
           value: "metadataKey",
-          label: "Metadata Key",
-          description: "The key of a metadata pair (use with $elemMatch for nested matching)"
+          label: "元数据键",
+          description: "元数据键值对的键（与 $elemMatch 配合用于嵌套匹配）"
         },
         {
           value: "metadataValue",
-          label: "Metadata Value",
-          description: "The value of a metadata pair (use with $elemMatch for nested matching)"
+          label: "元数据值",
+          description: "元数据键值对的值（与 $elemMatch 配合用于嵌套匹配）"
         }
       ]}
     />

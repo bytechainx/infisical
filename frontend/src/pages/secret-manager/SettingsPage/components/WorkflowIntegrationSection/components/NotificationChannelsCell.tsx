@@ -22,7 +22,7 @@ export const NotificationChannelsCell = ({ isLoading, isEnabled, channelNames }:
       <TableCell>
         <Badge variant="neutral">
           <Ban />
-          Disabled
+          已禁用
         </Badge>
       </TableCell>
     );
@@ -31,7 +31,7 @@ export const NotificationChannelsCell = ({ isLoading, isEnabled, channelNames }:
   if (!channelNames.length) {
     return (
       <TableCell>
-        <span className="text-muted">No channels selected</span>
+        <span className="text-muted">未选择任何频道</span>
       </TableCell>
     );
   }

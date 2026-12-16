@@ -325,7 +325,7 @@ const auditReport = (index: number, stressed: boolean): TAuditReport => {
       ? repeat(6, (recipient) => `compliance-team-${recipient}@acme-holdings-international.example`)
       : ["auditor@acme.example", ...(index % 2 ? ["security@acme.example"] : [])],
     resultSummary: null,
-    errorMessage: index % 5 === 3 ? "The email provider rejected the attachment size." : null,
+    errorMessage: index % 5 === 3 ? "邮件提供商拒绝了该附件大小。" : null,
     createdAt: iso(-index * 2 - 0.1),
     updatedAt: iso(-index * 2)
   };

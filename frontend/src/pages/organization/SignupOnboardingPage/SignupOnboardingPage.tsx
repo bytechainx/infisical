@@ -168,7 +168,7 @@ export const SignupOnboardingPage = () => {
           />
         );
       default:
-        return <PageLoader text="Loading your account..." />;
+        return <PageLoader text="正在加载您的账户..." />;
     }
   };
 

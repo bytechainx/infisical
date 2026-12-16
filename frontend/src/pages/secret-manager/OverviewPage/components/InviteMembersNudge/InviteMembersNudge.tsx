@@ -136,7 +136,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
     if (currentProject.version === ProjectVersion.V1) {
       createNotification({
         type: "error",
-        text: "Please upgrade your project to invite new members to the project."
+        text: "请升级您的项目以邀请新成员加入该项目。"
       });
       return;
     }
@@ -158,7 +158,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
 
     createNotification({
       type: "success",
-      text: "Invites sent. Your teammates will get an email to join."
+      text: "邀请已发送。您的团队成员将收到加入邮件。"
     });
 
     if (!isMountedRef.current) return;
@@ -192,7 +192,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
         <motion.div
           key="invite-members-nudge"
           role="region"
-          aria-label="Invite your team"
+          aria-label="邀请您的团队"
           data-slot="invite-members-nudge"
           data-state={isSuccess ? "success" : "idle"}
           className="fixed right-4 left-4 z-40 md:left-auto md:w-[24rem]"
@@ -210,18 +210,18 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
           <Card>
             <div data-slot="invite-members-nudge-header" className="flex items-start gap-2">
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <CardTitle>{isSuccess ? "Invites Sent" : "Invite Your Team"}</CardTitle>
+                <CardTitle>{isSuccess ? "邀请已发送" : "邀请您的团队"}</CardTitle>
                 <CardDescription>
                   {isSuccess
-                    ? "Your teammates will get an email to join this project."
-                    : "Bring teammates in to review, rotate, and manage secrets together."}
+                    ? "您的团队成员将收到加入此项目的邀请邮件。"
+                    : "邀请团队成员共同审阅、轮换和管理密钥。"}
                 </CardDescription>
               </div>
               <IconButton
                 type="button"
                 variant="ghost-muted"
                 size="xs"
-                aria-label="Dismiss"
+                aria-label="关闭"
                 isDisabled={isSubmitting}
                 onClick={isSuccess ? close : onDismiss}
               >
@@ -234,7 +234,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
                 className="flex items-center gap-2 text-sm text-success"
               >
                 <CircleCheckIcon className="size-4 shrink-0" />
-                Invites are on their way.
+                邀请已发送。
               </div>
             ) : (
               <form
@@ -247,7 +247,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
                   name="emails"
                   render={({ field: { value, onChange, ref }, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="invite-members-nudge-emails">Emails</FieldLabel>
+                      <FieldLabel htmlFor="invite-members-nudge-emails">邮箱</FieldLabel>
                       <EmailInput
                         ref={ref}
                         id="invite-members-nudge-emails"
@@ -273,7 +273,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
                     isDisabled={isSubmitting}
                     onClick={onDismiss}
                   >
-                    Not Now
+                    暂不
                   </Button>
                   <Button
                     type="submit"
@@ -283,7 +283,7 @@ export const InviteMembersNudge = ({ popUp, handlePopUpToggle, isLifted = false 
                     isDisabled={isSubmitting || !canSubmit}
                   >
                     <SendHorizontalIcon />
-                    Send Invites
+                    发送邀请
                   </Button>
                 </div>
               </form>

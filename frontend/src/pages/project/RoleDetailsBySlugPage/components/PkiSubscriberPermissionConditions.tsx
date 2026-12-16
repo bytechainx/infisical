@@ -16,8 +16,8 @@ export const PkiSubscriberPermissionConditions = ({ position = 0, isDisabled }: 
       selectOptions={[
         {
           value: "name",
-          label: "Name",
-          description: "The name of the PKI subscriber"
+          label: "名称",
+          description: "PKI 订阅者的名称"
         }
       ]}
     />

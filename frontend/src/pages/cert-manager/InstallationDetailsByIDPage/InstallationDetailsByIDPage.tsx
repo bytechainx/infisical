@@ -124,17 +124,17 @@ const Page = () => {
               search={{ selectedTab: "installations" }}
             >
               <ChevronLeftIcon size={16} />
-              Installations
+              安装
             </Link>
           }
           scope={ProjectType.CertificateManager}
-          description="Certificate Installation Details"
+          description="证书安装详情"
           title={displayName}
         >
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
-                Options
+                选项
                 <EllipsisIcon />
               </Button>
             </DropdownMenuTrigger>
@@ -154,7 +154,7 @@ const Page = () => {
                     isDisabled={!isAllowed}
                     onClick={() => handlePopUpOpen("deleteInstallation")}
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -165,10 +165,10 @@ const Page = () => {
         {keystoreStatus === PkiKeystoreStatus.PasswordFailed && (
           <Alert variant="danger" className="mb-5">
             <CircleAlertIcon />
-            <AlertTitle>The saved password did not open this keystore</AlertTitle>
+            <AlertTitle>已保存的密码无法打开此密钥库</AlertTitle>
             <AlertDescription>
               {installation.metadata?.lastError ||
-                "Change the password and the file is scanned again."}
+                "更改密码后，系统将重新扫描该文件。"}
             </AlertDescription>
           </Alert>
         )}
@@ -176,7 +176,7 @@ const Page = () => {
           installation.metadata?.lastError && (
             <Alert variant="warning" className="mb-5">
               <TriangleAlertIcon />
-              <AlertTitle>The last read of this file failed</AlertTitle>
+              <AlertTitle>上次读取此文件失败</AlertTitle>
               <AlertDescription>{installation.metadata.lastError}</AlertDescription>
             </Alert>
           )}
@@ -196,8 +196,8 @@ const Page = () => {
                     </EmptyMedia>
                     <EmptyDescription>
                       {keystoreStatus === PkiKeystoreStatus.Locked
-                        ? "This keystore needs a password before its certificates can be read."
-                        : "The certificates in this keystore can be read once the right password is saved."}
+                        ? "需要密码才能读取此密钥库中的证书。"
+                        : "保存正确的密码后，即可读取此密钥库中的证书。"}
                     </EmptyDescription>
                     <EmptyContent>
                       <Button
@@ -231,8 +231,8 @@ const Page = () => {
 
       <ConfirmationAlertDialog
         isOpen={popUp.deleteInstallation.isOpen}
-        title="Are you sure you want to delete this installation?"
-        description="This action cannot be undone. The installation record will be permanently deleted."
+        title="确定要删除此安装吗？"
+        description="此操作无法撤销。安装记录将被永久删除。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteInstallation", isOpen)}
         confirmKey="confirm"
         onConfirm={handleDelete}
@@ -244,7 +244,7 @@ const Page = () => {
 export const InstallationDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Installation Details" />
+      <PageTitle title="安装详情" />
       <link rel="icon" href="/infisical.ico" />
       <Page />
     </>

@@ -51,7 +51,7 @@ const ProjectEventClassesCard = ({
   return (
     <>
       <EventClassesCard
-        description={`Choose which classes of events ${scopeOf(projectType)} records.`}
+        description={`选择 ${scopeOf(projectType)} 记录哪些类型的事件。`}
         settings={settings}
         isPending={isPending}
         error={error}
@@ -61,7 +61,7 @@ const ProjectEventClassesCard = ({
           openUpgradeGate({
             intent: {
               ...AuditLogsUpgradeIntent,
-              description: "Choose which audit events are recorded."
+              description: "选择要记录的审计事件。"
             },
             paywallKey: "project.audit-log-settings"
           });
@@ -96,8 +96,8 @@ const RetentionCard = ({ projectId, projectType, canEdit }: Scope & { canEdit: b
   return (
     <>
       <SettingsCard
-        title="Retention"
-        description={`Set how many days to keep audit logs for ${scopeOf(projectType)}.`}
+        title="保留期"
+        description={`设置 ${scopeOf(projectType)} 的审计日志保留天数。`}
         loading={isPending}
         dirty={draft !== undefined && days !== stored}
         locked={locked}
@@ -126,9 +126,9 @@ const RetentionCard = ({ projectId, projectType, canEdit }: Scope & { canEdit: b
         }}
       >
         <Field
-          label="Number of days"
+          label="天数"
           description={
-            unlimited ? "Leave empty to use your plan's retention, which has no limit." : undefined
+            unlimited ? "留空将使用您方案的保留策略（无保留期限限制）。" : undefined
           }
           error={invalid ? `Enter a whole number of days up to ${MAX_RETENTION_DAYS}.` : undefined}
         >
@@ -138,7 +138,7 @@ const RetentionCard = ({ projectId, projectType, canEdit }: Scope & { canEdit: b
             step={1}
             inputMode="numeric"
             value={text}
-            placeholder={unlimited ? "Unlimited" : undefined}
+            placeholder={unlimited ? "无限" : undefined}
             invalid={invalid}
             disabled={Boolean(locked)}
             onChange={(event) => setDraft(event.target.value)}
@@ -152,7 +152,7 @@ const RetentionCard = ({ projectId, projectType, canEdit }: Scope & { canEdit: b
 
 export const AuditLogSettings = (scope: Scope) => {
   const { permission, isPending } = useProjectPermission(scope.projectId);
-  if (isPending) return <PageLoader label="Loading audit log settings" />;
+  if (isPending) return <PageLoader label="正在加载审计日志设置" />;
   if (!permission.can(ProjectPermissionAuditLogsActions.Read, ProjectPermissionSub.AuditLogs))
     return (
       <AccessRestricted

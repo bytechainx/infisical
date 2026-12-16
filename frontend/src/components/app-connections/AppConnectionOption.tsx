@@ -37,7 +37,7 @@ export const AppConnectionOptionContent = ({
           className={`flex items-center gap-x-1 ${isOnlyOption ? "text-foreground" : "text-accent"}`}
         >
           <PlusIcon className="size-4" />
-          <span className="mr-auto">{createLabel ?? "Create New Connection"}</span>
+          <span className="mr-auto">{createLabel ?? "创建新连接"}</span>
         </div>
       ) : (
         <>
@@ -50,18 +50,18 @@ export const AppConnectionOptionContent = ({
                   {isSubOrganization ? (
                     <Badge variant="sub-org">
                       <SubOrgIcon />
-                      Sub-Organization
+                      子组织
                     </Badge>
                   ) : (
                     <Badge variant="org">
                       <OrgIcon />
-                      Organization
+                      组织
                     </Badge>
                   )}
                 </div>
               </TooltipTrigger>
               <TooltipContent>
-                This connection belongs to your {isSubOrganization ? "sub-" : ""}organization.
+                此连接属于您的 {isSubOrganization ? "sub-" : ""}组织。
               </TooltipContent>
             </Tooltip>
           )}

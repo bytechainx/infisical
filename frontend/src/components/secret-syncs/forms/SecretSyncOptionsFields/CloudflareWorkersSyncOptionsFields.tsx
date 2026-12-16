@@ -43,7 +43,7 @@ export const CloudflareWorkersSyncOptionsFields = () => {
         control={control}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel htmlFor="cloudflare-workers-variable-type">Variable type</FieldLabel>
+            <FieldLabel htmlFor="cloudflare-workers-variable-type">变量类型</FieldLabel>
             <FieldContent>
               {/* A sync without a type predates the option and skips same-name plaintext and JSON
                   variables, so a type is only saved once someone picks one. The backend gives new syncs
@@ -68,7 +68,7 @@ export const CloudflareWorkersSyncOptionsFields = () => {
                 </SelectContent>
               </Select>
               <FieldDescription>
-                Secrets are encrypted in Cloudflare, while text and JSON variables stay readable.
+                密钥在 Cloudflare 中加密，而文本和 JSON 变量保持可读。
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
@@ -85,11 +85,10 @@ export const CloudflareWorkersSyncOptionsFields = () => {
                 <Field orientation="horizontal">
                   <FieldContent>
                     <Label htmlFor="sync-non-secret-bindings">
-                      Sync plaintext and JSON variables
+                      同步纯文本和 JSON 变量
                     </Label>
                     <FieldDescription>
-                      Update existing plaintext and JSON variables as they are, instead of failing
-                      the sync on them.
+                      按原样更新现有的纯文本和 JSON 变量，而非因此导致同步失败。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
@@ -106,12 +105,9 @@ export const CloudflareWorkersSyncOptionsFields = () => {
           {syncNonSecretBindings && !disableSecretDeletion && (
             <Alert variant="warning" className="mb-4">
               <TriangleAlert />
-              <AlertTitle>Plaintext and JSON variables may be deleted</AlertTitle>
+              <AlertTitle>明文和 JSON 变量可能会被删除</AlertTitle>
               <AlertDescription>
-                With &quot;Prevent secret deletion&quot; turned off and non-secret binding sync
-                turned on, any plaintext or JSON variables in Cloudflare Workers that are not
-                present in Infisical will be removed during a sync. Turn on &quot;Prevent secret
-                deletion&quot; above to keep them.
+                关闭“防止删除密钥”并开启非密钥绑定同步后，Cloudflare Workers 中不存在于 Infisical 的任何纯文本或 JSON 变量都会在同步期间被移除。开启上方的“防止删除密钥”可保留这些变量。
               </AlertDescription>
             </Alert>
           )}

@@ -92,7 +92,7 @@ const KmipServerDetailsByIDPageContent = () => {
   const back = () => go(kmipLinks.servers(orgId));
 
   if (permissionPending || (isPending && !error))
-    return <Loader size="page" label="Loading KMIP server" />;
+    return <Loader size="page" label="正在加载 KMIP 服务器" />;
   if (!can(OrgKmipServerPermissionActions.ListKmipServers))
     return (
       <AccessRestricted
@@ -109,15 +109,15 @@ const KmipServerDetailsByIDPageContent = () => {
     return (
       <EmptyState
         icon={missing ? "machine" : "alert-c"}
-        title={missing ? "KMIP server not found" : "Couldn't load KMIP server"}
+        title={missing ? "未找到 KMIP 服务器" : "无法加载 KMIP 服务器"}
         description={
           missing
-            ? "It may have been deleted. Return to the list to pick another KMIP server."
+            ? "它可能已被删除。请返回列表选择其他 KMIP 服务器。"
             : (error as Error | undefined)?.message
         }
         actions={
           <Button variant="outline" onClick={back}>
-            Back to KMIP servers
+            返回 KMIP 服务器
           </Button>
         }
       />
@@ -158,25 +158,25 @@ const KmipServerDetailsByIDPageContent = () => {
       <div className={css.detailPage}>
         <Stack gap={24}>
           <PageHeader
-            breadcrumb={[{ label: "KMIP servers", link: go.link(kmipLinks.servers(orgId)) }]}
+            breadcrumb={[{ label: "KMIP 服务器", link: go.link(kmipLinks.servers(orgId)) }]}
             title={server.name}
             badges={<DocumentationLink href={KMIP_SERVER_DOCS} subject="KMIP servers" />}
             actions={
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" iconRight="more">
-                    Options
+                    选项
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
                     onSelect={async () => {
                       if (await copyText(server.id))
-                        toast({ tone: "neutral", title: "KMIP server ID copied to clipboard" });
+                        toast({ tone: "neutral", title: "KMIP 服务器 ID 已复制到剪贴板" });
                     }}
                   >
                     <Icon name="copy" />
-                    Copy KMIP server ID
+                    复制 KMIP 服务器 ID
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   {server.canRevoke && (
@@ -186,7 +186,7 @@ const KmipServerDetailsByIDPageContent = () => {
                       onSelect={() => setDialog("revoke")}
                     >
                       <Icon name="lock" />
-                      Revoke access
+                      撤销访问
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem
@@ -195,7 +195,7 @@ const KmipServerDetailsByIDPageContent = () => {
                     onSelect={() => setDialog("delete")}
                   >
                     <Icon name="trash" />
-                    Delete KMIP server
+                    删除 KMIP 服务器
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -204,7 +204,7 @@ const KmipServerDetailsByIDPageContent = () => {
           <DetailLayout
             asideLabel="Details"
             aside={
-              <Card variant="framed" title="Details">
+              <Card variant="framed" title="详情">
                 <DataList
                   variant="props"
                   density="compact"
@@ -228,10 +228,10 @@ const KmipServerDetailsByIDPageContent = () => {
                 {!isIdentity && (
                   <Card
                     variant="framed"
-                    title="Certificate configuration"
+                    title="证书配置"
                     action={
                       <EditDetailsButton
-                        label="Edit certificate configuration"
+                        label="编辑证书配置"
                         allowed={canEdit}
                         onClick={() => setDialog("cert")}
                       />
@@ -250,11 +250,11 @@ const KmipServerDetailsByIDPageContent = () => {
                 )}
                 <Card
                   variant="framed"
-                  title="Authentication"
+                  title="认证"
                   action={
                     isIdentity ? undefined : (
                       <EditDetailsButton
-                        label="Edit auth method"
+                        label="编辑身份验证方式"
                         allowed={canEdit}
                         onClick={() => setDialog("auth")}
                       />
@@ -265,15 +265,14 @@ const KmipServerDetailsByIDPageContent = () => {
                     {isIdentity && (
                       <Alert
                         tone="warn"
-                        title="Authenticated through a machine identity (legacy)"
+                        title="已通过机器身份进行身份验证（旧版）"
                         actions={
                           <Button variant="link" onClick={back}>
-                            Create a new KMIP server
+                            创建新的 KMIP 服务器
                           </Button>
                         }
                       >
-                        This server still uses a machine identity. Create a new KMIP server to
-                        replace it.
+                        此服务器仍在使用机器身份。请创建一个新的 KMIP 服务器以替换它。
                       </Alert>
                     )}
                     {authItems.length > 0 && (
@@ -324,7 +323,7 @@ const KmipServerDetailsByIDPageContent = () => {
 
 export const KmipServerDetailsByIDPage = () => (
   <>
-    <PageTitle title="KMIP server" />
+    <PageTitle title="KMIP 服务器" />
     <KmipServerDetailsByIDPageContent />
   </>
 );

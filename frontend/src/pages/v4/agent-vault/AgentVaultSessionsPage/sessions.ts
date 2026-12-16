@@ -37,9 +37,9 @@ export const SESSION_STATUS: Record<
   AgentVaultSessionStatus,
   { label: string; tone: "ok" | "bad" | "neutral"; icon: "check-c" | "x" | "clock" }
 > = {
-  [AgentVaultSessionStatus.Active]: { label: "Active", tone: "ok", icon: "check-c" },
-  [AgentVaultSessionStatus.Revoked]: { label: "Revoked", tone: "bad", icon: "x" },
-  [AgentVaultSessionStatus.Expired]: { label: "Expired", tone: "neutral", icon: "clock" }
+  [AgentVaultSessionStatus.Active]: { label: "启用", tone: "ok", icon: "check-c" },
+  [AgentVaultSessionStatus.Revoked]: { label: "已撤销", tone: "bad", icon: "x" },
+  [AgentVaultSessionStatus.Expired]: { label: "已过期", tone: "neutral", icon: "clock" }
 };
 
 export const actorName = (actor: TAgentVaultSessionActor) => {
@@ -159,23 +159,23 @@ export const sessionMetadataRowsSchema = z
       .trim()
       .max(
         SESSION_METADATA_KEY_MAX_LENGTH,
-        `A key can be at most ${SESSION_METADATA_KEY_MAX_LENGTH} characters`
+        `键名最多可包含 ${SESSION_METADATA_KEY_MAX_LENGTH} 个字符`
       )
       .refine(
         (key) => !DISALLOWED_LABEL_CHARS_RE.test(key),
-        "A key can't contain line breaks, tabs, or invisible characters."
+        "键名不能包含换行符、制表符或不可见字符。"
       )
-      .refine((key) => !key.includes("="), "A key can't contain ="),
+      .refine((key) => !key.includes("="), "键名不能包含 ="),
     value: z
       .string()
       .trim()
       .max(
         SESSION_METADATA_VALUE_MAX_LENGTH,
-        `A value can be at most ${SESSION_METADATA_VALUE_MAX_LENGTH} characters`
+        `值最多可包含 ${SESSION_METADATA_VALUE_MAX_LENGTH} 个字符`
       )
       .refine(
         (value) => !DISALLOWED_LABEL_CHARS_RE.test(value),
-        "A value can't contain line breaks, tabs, or invisible characters."
+        "值不能包含换行符、制表符或不可见字符。"
       )
   })
   .array()
@@ -242,10 +242,10 @@ export const isSameSessionMetadata = (a: Record<string, string>, b: Record<strin
 export const sessionLabelSchema = z
   .string()
   .trim()
-  .max(SESSION_LABEL_MAX_LENGTH, `A label can be at most ${SESSION_LABEL_MAX_LENGTH} characters`)
+  .max(SESSION_LABEL_MAX_LENGTH, `标签最多可包含 ${SESSION_LABEL_MAX_LENGTH} 个字符`)
   .refine(
     (label) => !DISALLOWED_LABEL_CHARS_RE.test(label),
-    "A label can't contain line breaks, tabs, or invisible characters such as zero-width spaces or text direction marks."
+    "标签不能包含换行符、制表符或零宽空格、文本方向标记等不可见字符。"
   );
 
 export const currentSiteUrl = () => {

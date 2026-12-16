@@ -41,7 +41,7 @@ export const OnaSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel id="secret-sync-ona-project-id-label" htmlFor="secret-sync-ona-project-id">
-              Ona Project
+              Ona 项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -58,7 +58,7 @@ export const OnaSyncFields = () => {
                   setValue("destinationConfig.projectName", selected?.name ?? "");
                 }}
                 options={projects ?? []}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

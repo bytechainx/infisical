@@ -63,7 +63,7 @@ export const UserProjectsSection = ({ membershipId }: Props) => {
   const handleRemoveUser = async (projectId: string, projectType: string, username: string) => {
     await removeUserFromWorkspace({ projectId, projectType, usernames: [username], orgId });
     createNotification({
-      text: "Successfully removed user",
+      text: "用户移除成功",
       type: "success"
     });
     handlePopUpClose("removeUserFromProject");
@@ -79,8 +79,8 @@ export const UserProjectsSection = ({ membershipId }: Props) => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Products</CardTitle>
-          <CardDescription>Manage the products and projects this user can access</CardDescription>
+          <CardTitle>产品</CardTitle>
+          <CardDescription>管理此用户可以访问的产品和项目</CardDescription>
           {canAddToProduct && Boolean(projectMemberships?.totalCount) && (
             <CardAction>
               <Button
@@ -91,7 +91,7 @@ export const UserProjectsSection = ({ membershipId }: Props) => {
                 variant="outline"
               >
                 <PlusIcon />
-                Add to Product
+                添加到产品
               </Button>
             </CardAction>
           )}
@@ -107,7 +107,7 @@ export const UserProjectsSection = ({ membershipId }: Props) => {
       <AddToProductDialog
         isOpen={popUp.addUserToProduct.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("addUserToProduct", isOpen)}
-        title="Add User to Product"
+        title="将用户添加到产品"
         actorLabel="user"
         memberProjectIds={allProjectMemberships?.memberships.map(({ project }) => project.id)}
         isMembershipsLoading={isAllMembershipsLoading}
@@ -126,10 +126,8 @@ export const UserProjectsSection = ({ membershipId }: Props) => {
       <ConfirmationAlertDialog
         isOpen={popUp.removeUserFromProject.isOpen}
         confirmKey="remove"
-        title={`Do you want to remove this user from ${
-          (popUp?.removeUserFromProject?.data as { projectName: string })?.projectName || ""
-        }?`}
-        description="This action is irreversible."
+        title={`确定要将此用户从 ${(popUp?.removeUserFromProject?.data as { projectName: string })?.projectName || ""} 中移除吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("removeUserFromProject", isOpen)}
         onConfirm={() => {
           const popupData = popUp?.removeUserFromProject?.data as {

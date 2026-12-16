@@ -54,7 +54,7 @@ import {
 
 const AutoApprovalResults = ({ outcome }: { outcome: TAutoApprovalOutcome }) => (
   <DetailGroup>
-    <DetailGroupHeader>Auto-approval</DetailGroupHeader>
+    <DetailGroupHeader>自动审批</DetailGroupHeader>
     <AutoApprovalOutcome outcome={outcome} />
   </DetailGroup>
 );
@@ -108,7 +108,7 @@ const RequestBody = ({
       });
       toast({
         tone: "ok",
-        title: next === PamAccessRequestDecision.Approved ? "Request approved" : "Request denied"
+        title: next === PamAccessRequestDecision.Approved ? "请求已批准" : "请求已被拒绝"
       });
       onClose();
     } catch (error) {
@@ -128,7 +128,7 @@ const RequestBody = ({
     setRevoking(true);
     try {
       await revoke.mutateAsync({ grantId: request.grantId });
-      toast({ tone: "ok", title: "Access revoked" });
+      toast({ tone: "ok", title: "访问权限已撤销" });
       setConfirmRevoke(false);
       onClose();
     } catch (error) {
@@ -143,8 +143,8 @@ const RequestBody = ({
       <SheetAside
         mainLabel="Request"
         media={meta && <ProviderLogo icon={meta.icon} alt={meta.name} />}
-        title={request.accountName ?? "Access request"}
-        description={`Request from ${request.requesterName}`}
+        title={request.accountName ?? "访问请求"}
+        description={`来自 ${request.requesterName} 的请求`}
         badges={
           <StatusText tone={status.tone} icon={status.icon}>
             {status.label}
@@ -156,29 +156,28 @@ const RequestBody = ({
       <SheetBody>
         <Stack gap={24}>
           {request.isBreakGlass && (
-            <Alert tone="bad" title="Approval bypassed with break-glass">
+            <Alert tone="bad" title="已通过紧急通道（break-glass）绕过审批">
               <Stack gap={4}>
                 <span>
-                  {`${request.requesterName} granted themselves this access without waiting for an approver.`}
+                  {`${request.requesterName} 未等待审批人批准即自行授予了此访问权限。`}
                 </span>
-                {request.bypassReason && <span>{`Reason: ${request.bypassReason}`}</span>}
+                {request.bypassReason && <span>{`原因：${request.bypassReason}`}</span>}
               </Stack>
             </Alert>
           )}
           {isCredential && (
-            <Alert tone="warn" title="Approving reveals the stored credential">
-              The requester can read this account&apos;s password or key directly for the requested
-              duration, outside a recorded session.
+            <Alert tone="warn" title="批准后将显示存储的凭据">
+              请求者可在所请求的时长内直接读取此账户的密码或密钥，无需通过录制会话。
             </Alert>
           )}
           <DetailGroup>
             <Detail>
-              <DetailLabel>Access duration</DetailLabel>
+              <DetailLabel>访问时长</DetailLabel>
               <DetailValue>{formatDuration(requestData?.duration)}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Reason</DetailLabel>
-              <DetailValue>{requestData?.reason || "No reason provided"}</DetailValue>
+              <DetailLabel>原因</DetailLabel>
+              <DetailValue>{requestData?.reason || "未提供原因"}</DetailValue>
             </Detail>
             {(request.autoApproval?.inputs ?? []).map((input) => (
               <Detail key={`${input.label}:${input.value}`}>
@@ -192,16 +191,16 @@ const RequestBody = ({
           {request.autoApproval && <AutoApprovalResults outcome={request.autoApproval} />}
           {isPending && (
             <Field
-              label="Approval comment"
+              label="审批备注"
               optional
-              description="Visible to the requester and recorded in audit logs."
+              description="对请求人可见，并记录在审计日志中。"
             >
               <Textarea
                 rows={4}
                 value={comment}
                 disabled={Boolean(decision)}
                 onChange={(event) => setComment(event.target.value)}
-                placeholder="Context for the requester"
+                placeholder="供请求者参考的上下文"
               />
             </Field>
           )}
@@ -223,7 +222,7 @@ const RequestBody = ({
                 }
                 onClick={() => handleReview(PamAccessRequestDecision.Approved)}
               >
-                Approve
+                批准
               </Button>
               <Button
                 variant="outline"
@@ -236,29 +235,29 @@ const RequestBody = ({
                 }
                 onClick={() => handleReview(PamAccessRequestDecision.Rejected)}
               >
-                Deny
+                拒绝
               </Button>
             </>
           )}
           {canRevoke && (
             <Button variant="destructive" onClick={() => setConfirmRevoke(true)}>
-              Revoke access
+              撤销访问
             </Button>
           )}
         </SheetFooter>
       )}
       <AlertDialog open={confirmRevoke} onOpenChange={(open) => !open && setConfirmRevoke(false)}>
-        <AlertDialogContent tone="danger" icon="lock" confirmText="revoke">
+        <AlertDialogContent tone="danger" icon="lock" confirmText="撤销">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Revoke ${request.requesterName}'s access?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要吊销 ${request.requesterName} 的访问权限吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`They lose access to ${request.accountName ?? "this account"} right away.`}
+              {`他们将立即失去对 ${request.accountName ?? "this account"} 的访问权限。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" loading={revoking} onClick={handleRevoke}>
-              Revoke
+              撤销
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

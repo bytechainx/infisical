@@ -103,28 +103,28 @@ export const SecretScanningDataSourceScanFields = () => {
     <FieldGroup>
       <ScanToggleField
         name="isHistoricalScanEnabled"
-        label="Trigger Historical Scan"
-        description={`Scan recently added ${pluralNoun} for existing secrets as soon as they're enabled.`}
+        label="触发历史扫描"
+        description={`启用后立即扫描最近添加的 ${pluralNoun} 以查找现有密钥。`}
       />
       <ScanToggleField
         name="isScanNewCommitsEnabled"
-        label="Scan New Commits"
-        description={`Trigger a diff scan on every new commit, across new and existing ${pluralNoun}.`}
+        label="扫描新提交"
+        description={`在每次新提交时，对新增和现有的 ${pluralNoun} 触发差异扫描。`}
       />
       <ScanToggleField
         name="config.isScanMergeCommitsEnabled"
-        label="Scan Merge Commits"
+        label="扫描合并提交"
         isDisabled={!isScanNewCommitsEnabled}
-        description="Scan the changes merge commits bring in. If this is off, changes made while resolving a merge conflict aren't scanned."
+        description="扫描合并提交引入的变更。若关闭此选项，解决合并冲突时所做的变更将不会被扫描。"
       />
       <ScanToggleField
         name="isDiscoveryEnabled"
-        label={`Discover New ${pluralTitle}`}
+        label={`发现新 ${pluralTitle}`}
         isDisabled={!supportsDiscovery}
         description={
           supportsDiscovery
-            ? `Add every ${singularNoun} the connection can access to this data source, and any created in ${platform} later.`
-            : "Select a group in the previous step to enable this. GitLab only reports new projects through group webhooks."
+            ? `将该连接可访问的所有 ${singularNoun} 以及后续在 ${platform} 中创建的同类项添加到此数据源。`
+            : "在上一步中选择一个用户组以启用此功能。GitLab 仅通过组 Webhook 报告新项目。"
         }
       />
     </FieldGroup>

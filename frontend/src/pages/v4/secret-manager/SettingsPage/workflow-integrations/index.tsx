@@ -74,16 +74,16 @@ const IntegrationSheet = ({
   };
   const title = fixedPlatform ? (
     <ProviderLabel provider={platformOf(fixedPlatform)}>
-      Edit {PLATFORM_LABELS[fixedPlatform]} integration
+      编辑 {PLATFORM_LABELS[fixedPlatform]} 集成
     </ProviderLabel>
   ) : (
     "Add workflow integration"
   );
   const lead = fixedPlatform ? undefined : (
-    <Field wide label="Platform">
+    <Field wide label="平台">
       <Select
-        label="Platform"
-        placeholder="Select a platform"
+        label="平台"
+        placeholder="选择平台"
         value={chosen ?? ""}
         options={Object.values(WorkflowIntegrationPlatform).map((value) => ({
           value,
@@ -111,15 +111,15 @@ const IntegrationSheet = ({
 };
 
 const NotificationCell = ({ value, loading }: { value: Notification; loading: boolean }) => {
-  if (value === "unsupported") return <Muted>Not supported</Muted>;
+  if (value === "unsupported") return <Muted>不支持</Muted>;
   if (loading) return <Skeleton width={96} height={16} />;
   if (!value.enabled)
     return (
       <StatusText tone="neutral" icon="minus">
-        Disabled
+        已禁用
       </StatusText>
     );
-  if (!value.channelNames.length) return <Muted>No channels selected</Muted>;
+  if (!value.channelNames.length) return <Muted>未选择任何频道</Muted>;
   return <span>{value.channelNames.join(", ")}</span>;
 };
 
@@ -151,7 +151,7 @@ export const WorkflowIntegrationsSettings = () => {
   const [removing, setRemoving] = useState<Row>();
   const [removePending, setRemovePending] = useState(false);
 
-  if (permissionPending) return <Card title="Workflow integrations" />;
+  if (permissionPending) return <Card title="工作流集成" />;
   if (!permission.can(ProjectPermissionActions.Read, ProjectPermissionSub.Settings))
     return (
       <AccessRestricted
@@ -213,7 +213,7 @@ export const WorkflowIntegrationsSettings = () => {
   const columns: DataTableColumn<Row>[] = [
     {
       id: "provider",
-      header: "Provider",
+      header: "提供商",
       width: 200,
       render: (row) => (
         <ProviderLabel provider={platformOf(row.platform)}>
@@ -225,19 +225,19 @@ export const WorkflowIntegrationsSettings = () => {
     },
     {
       id: "accessRequest",
-      header: "Access requests",
+      header: "访问请求",
       grow: true,
       render: (row) => <NotificationCell value={row.accessRequest} loading={row.loading} />
     },
     {
       id: "secretRequest",
-      header: "Secret approval requests",
+      header: "密钥审批请求",
       grow: true,
       render: (row) => <NotificationCell value={row.secretRequest} loading={row.loading} />
     },
     {
       id: "secretSyncError",
-      header: "Secret sync errors",
+      header: "密钥同步错误",
       grow: true,
       render: (row) => <NotificationCell value={row.secretSyncError} loading={row.loading} />
     }
@@ -260,7 +260,7 @@ export const WorkflowIntegrationsSettings = () => {
         onSelect={() => setRemoving(row)}
       >
         <Icon name="trash" />
-        Remove
+        移除
       </DropdownMenuItem>
     )
   };
@@ -271,7 +271,7 @@ export const WorkflowIntegrationsSettings = () => {
     <>
       <Card
         variant="framed"
-        title="Workflow integrations"
+        title="工作流集成"
         action={
           <Button
             variant="outline"
@@ -279,13 +279,13 @@ export const WorkflowIntegrationsSettings = () => {
             disabledReason={canEdit ? undefined : RESTRICTED}
             onClick={() => setSheet({})}
           >
-            Add integration
+            添加集成
           </Button>
         }
       >
         {hasRows ? (
           <DataTable
-            label="Workflow integrations"
+            label="工作流集成"
             rows={rows}
             columns={columns}
             rowActions={rowActions}
@@ -298,8 +298,8 @@ export const WorkflowIntegrationsSettings = () => {
           <EmptyState
             size="sm"
             icon="bell"
-            title="No workflow integrations yet"
-            description="Add one to send this project's notifications to Slack or Microsoft Teams."
+            title="暂无工作流集成"
+            description="添加一个以将此项目的通知发送至 Slack 或 Microsoft Teams。"
           />
         )}
       </Card>
@@ -318,14 +318,13 @@ export const WorkflowIntegrationsSettings = () => {
       >
         <AlertDialogContent tone="danger" pending={removePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove {removingLabel} from this project?</AlertDialogTitle>
+            <AlertDialogTitle>移除 {removingLabel} 从该项目中移除吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This project stops sending notifications to {removingLabel}. You can add the
-              integration again later.
+              此项目将停止向以下目标发送通知： {removingLabel}。您稍后可以重新添加该集成。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -345,7 +344,7 @@ export const WorkflowIntegrationsSettings = () => {
                 }
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -29,14 +29,14 @@ const mongoDbConnectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "mongodb.example.com",
     layout: "half"
   },
   {
     name: "inputs.port",
     type: "number",
-    label: "Port",
+    label: "端口",
     placeholder: "27017",
     isOptional: true,
     layout: "half"
@@ -44,19 +44,19 @@ const mongoDbConnectionFields = [
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "admin",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
-  { name: "inputs.database", type: "text", label: "Database", placeholder: "admin" },
+  { name: "inputs.database", type: "text", label: "数据库", placeholder: "admin" },
   {
     name: "inputs.ca",
     type: "secret",
@@ -85,8 +85,8 @@ function MongoDbFields() {
         id="mongodb-roles"
         presentation="panel"
         surface
-        title="Roles"
-        description="Built-in roles, such as read or readWrite, or custom ones."
+        title="角色"
+        description="内置角色（如 read 或 readWrite）或自定义角色。"
       >
         <Stack gap={12} align="start">
           {roles.fields.map(({ id }, index) => (
@@ -95,7 +95,7 @@ function MongoDbFields() {
               control={control}
               name={`inputs.roles.${index}.roleName`}
               render={({ field, fieldState: { error } }) => (
-                <Field wide label="Role" error={fieldError(error)}>
+                <Field wide label="角色" error={fieldError(error)}>
                   <Inline gap={8} align="start" wrap={false}>
                     <div className="min-w-0 flex-1">
                       <Input {...field} invalid={Boolean(error)} />
@@ -106,7 +106,7 @@ function MongoDbFields() {
                       size="icon"
                       icon="trash"
                       iconOnly
-                      aria-label={`Remove role ${index + 1}`}
+                      aria-label={`移除角色 ${index + 1}`}
                       onClick={() => {
                         const currentRoles = getValues("inputs.roles");
                         if (currentRoles && currentRoles.length > 1) {
@@ -128,12 +128,12 @@ function MongoDbFields() {
             icon="plus"
             onClick={() => roles.append({ roleName: "" })}
           >
-            Add Role
+            添加角色
           </Button>
         </Stack>
       </ProviderGroup>
 
-      <ProviderGroup id="mongodb-advanced" presentation="collapse" title="Advanced">
+      <ProviderGroup id="mongodb-advanced" presentation="collapse" title="高级">
         <ProviderFields fields={usernameTemplateField} />
       </ProviderGroup>
     </>

@@ -85,10 +85,9 @@ export const SkillVersionHistoryDialog = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl" isPending={rollingBack !== null}>
         <DialogHeader>
-          <DialogTitle>Version History</DialogTitle>
+          <DialogTitle>版本历史</DialogTitle>
           <DialogDescription>
-            Agents get the latest version when they start. Select a version to see its files.
-            Rolling back publishes a copy of an older version as the latest.
+            Agent 在启动时会获取最新版本。选择版本即可查看其文件。回滚操作会将旧版本的副本发布为最新版本。
           </DialogDescription>
         </DialogHeader>
 
@@ -96,10 +95,10 @@ export const SkillVersionHistoryDialog = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Version</TableHead>
-                <TableHead>Published</TableHead>
-                <TableHead>Files</TableHead>
-                <TableHead>Size</TableHead>
+                <TableHead>版本</TableHead>
+                <TableHead>已发布</TableHead>
+                <TableHead>文件</TableHead>
+                <TableHead>大小</TableHead>
                 <TableHead variant="action" className="w-28" />
               </TableRow>
             </TableHeader>
@@ -141,7 +140,7 @@ export const SkillVersionHistoryDialog = ({
                       <TableCell>
                         <div className="flex items-center gap-2">
                           <span>v{version.version}</span>
-                          {isLatest && <Badge variant="success">Latest</Badge>}
+                          {isLatest && <Badge variant="success">最新</Badge>}
                         </div>
                       </TableCell>
                       <TableCell>
@@ -162,7 +161,7 @@ export const SkillVersionHistoryDialog = ({
                             }}
                           >
                             <HistoryIcon />
-                            Roll Back
+                            回滚
                           </Button>
                         )}
                       </TableCell>

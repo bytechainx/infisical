@@ -69,7 +69,7 @@ const orgDetailsSchema = z.object({
   name: GenericResourceNameSchema,
   slug: z
     .string()
-    .regex(/^[a-zA-Z0-9-]+$/, "Slug must only contain alphanumeric characters or hyphens")
+    .regex(/^[a-zA-Z0-9-]+$/, "Slug 只能包含字母、数字或连字符")
 });
 
 const subOrgDetailsSchema = z.object({ name: GenericResourceNameSchema, slug: slugSchema() });
@@ -105,7 +105,7 @@ const OrganizationDetails = ({
     .error?.flatten().fieldErrors;
   return (
     <SettingsCard
-      title="Organization details"
+      title="组织详情"
       hint={`Changes apply to everyone in ${saved.name}.`}
       dirty={dirty}
       locked={canEdit ? undefined : RESTRICTED}
@@ -140,7 +140,7 @@ const OrganizationDetails = ({
       }}
     >
       <Stack gap={16}>
-        <Field label="Organization name" error={issues?.name?.[0]}>
+        <Field label="组织名称" error={issues?.name?.[0]}>
           <Input
             value={draft.name}
             invalid={Boolean(issues?.name)}
@@ -149,13 +149,13 @@ const OrganizationDetails = ({
             onChange={(event) => setDraft({ ...draft, name: event.target.value })}
           />
         </Field>
-        <Field label="Organization ID">
+        <Field label="组织 ID">
           <Input
             mono
             readOnly
             value={organization.id}
             trailing={
-              <Tooltip content={copied ? "Copied" : "Copy organization ID"} side="top">
+              <Tooltip content={copied ? "已复制" : "复制组织 ID"} side="top">
                 <Button
                   type="button"
                   variant="ghost"
@@ -168,13 +168,13 @@ const OrganizationDetails = ({
                     window.setTimeout(() => setCopied(false), 1200);
                   }}
                 >
-                  Copy organization ID
+                  复制组织 ID
                 </Button>
               </Tooltip>
             }
           />
         </Field>
-        <Field label="Organization slug" error={issues?.slug?.[0]}>
+        <Field label="组织标识" error={issues?.slug?.[0]}>
           <Input
             mono
             value={draft.slug}
@@ -185,12 +185,12 @@ const OrganizationDetails = ({
         </Field>
         {roles && !isSubOrganization && (
           <Field
-            label="Default organization member role"
-            description="New members get this role unless their invite sets another."
+            label="默认组织成员角色"
+            description="除非邀请中另行指定，否则新成员将获得此角色。"
           >
             <Combobox
-              label="Default organization member role"
-              placeholder="Select role"
+              label="默认组织成员角色"
+              placeholder="选择角色"
               options={roles.map((role) => ({ value: role.slug, label: role.name }))}
               value={draft.role}
               disabledReason={canEdit ? undefined : "Your role doesn't allow editing settings"}
@@ -230,7 +230,7 @@ const AddContactDialog = ({
     >
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Add incident contact</DialogTitle>
+          <DialogTitle>添加事件联系人</DialogTitle>
         </DialogHeader>
         <form
           id={formId}
@@ -254,7 +254,7 @@ const AddContactDialog = ({
             }
           }}
         >
-          <Field label="Email" error={error}>
+          <Field label="邮箱" error={error}>
             <Input
               type="email"
               autoComplete="off"
@@ -267,10 +267,10 @@ const AddContactDialog = ({
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </DialogClose>
           <Button type="submit" form={formId} loading={pending}>
-            Add contact
+            添加联系人
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -295,7 +295,7 @@ const IncidentContactsTable = ({
   const columns: DataTableColumn<IncidentContact>[] = [
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       primary: true,
       grow: true,
       text: (row) => row.email,
@@ -303,7 +303,7 @@ const IncidentContactsTable = ({
     },
     {
       id: "added",
-      header: "Added",
+      header: "已添加",
       width: 120,
       render: (row) => new Date(row.createdAt).toISOString().slice(0, 10)
     }
@@ -312,11 +312,11 @@ const IncidentContactsTable = ({
     return contacts.length ? (
       <NoResultsState />
     ) : (
-      <EmptyState size="sm" icon="search" title="No incident contacts" />
+      <EmptyState size="sm" icon="search" title="无事件联系人" />
     );
   return (
     <DataTable
-      label="Incident contacts"
+      label="事件联系人"
       rows={rows}
       columns={columns}
       loading={isPending}
@@ -330,7 +330,7 @@ const IncidentContactsTable = ({
             onSelect={() => onRemove(row)}
           >
             <Icon name="trash" />
-            Remove contact
+            移除联系人
           </DropdownMenuItem>
         )
       }}
@@ -357,14 +357,14 @@ const IncidentContacts = ({ orgId }: { orgId: string }) => {
     <>
       <SettingsCard
         flush
-        title="Incident contacts"
-        description="Emailed if a severe incident affects your organization."
+        title="事件联系人"
+        description="当严重事件影响您的组织时发送邮件通知。"
         action={
           <Inline gap={8} wrap={false}>
             <ListToolbar
               search={search}
               onSearch={setSearch}
-              placeholder="Search incident contacts by email"
+              placeholder="按邮箱搜索事件联系人"
             />
             <Button
               variant="accent"
@@ -372,7 +372,7 @@ const IncidentContacts = ({ orgId }: { orgId: string }) => {
               disabledReason={canCreate ? undefined : RESTRICTED}
               onClick={() => setAdding(true)}
             >
-              Add contact
+              添加联系人
             </Button>
           </Inline>
         }
@@ -396,13 +396,13 @@ const IncidentContacts = ({ orgId }: { orgId: string }) => {
       <AlertDialog open={Boolean(removing)} onOpenChange={(open) => !open && setRemoving(null)}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove {removing?.email}?</AlertDialogTitle>
+            <AlertDialogTitle>移除 {removing?.email}?</AlertDialogTitle>
             <AlertDialogDescription>
-              This address stops receiving incident notifications for your organization.
+              此地址将停止接收您组织的事件通知。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -413,7 +413,7 @@ const IncidentContacts = ({ orgId }: { orgId: string }) => {
                 setRemoving(null);
               }}
             >
-              Remove contact
+              移除联系人
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -441,29 +441,29 @@ const DeleteOrganization = ({
     <>
       <SettingsCard
         tone="danger"
-        title="Delete organization"
+        title="删除组织"
         actions={
           <Button variant="destructive" size="sm" icon="trash" onClick={() => setOpen(true)}>
-            Delete organization
+            删除组织
           </Button>
         }
       />
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent
           tone="danger"
-          confirmText="delete"
+          confirmText="删除"
           pending={deleteOrganization.isPending}
         >
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {orgName}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {orgName}?</AlertDialogTitle>
             <AlertDialogDescription>
-              All of its data is deleted and can&apos;t be recovered.
+              其所有数据将被删除且无法恢复。
               {cancelsSubscription &&
-                " Its subscription is canceled immediately, and any remaining prepaid commitment is forfeited without a refund."}
+                "其订阅将立即取消，且任何剩余的预付额度将被作废，不予退款。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -478,7 +478,7 @@ const DeleteOrganization = ({
                 savedToast("Organization deleted");
               }}
             >
-              Delete organization
+              删除组织
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -502,18 +502,17 @@ const GeneralTab = () => {
     <Stack gap={24}>
       <PageHeader
         scope={scope}
-        title="General"
+        title="常规"
         description={
           current.isSubOrganization
-            ? "Manage this sub-organization's name, slug, and default role."
-            : "Manage this organization's name, slug, default role, incident contacts, and MCP access."
+            ? "管理此子组织的名称、Slug 和默认角色。"
+            : "管理此组织的名称、Slug、默认角色、事件联系人及 MCP 访问权限。"
         }
       />
       <Alert tone="info">
-        <AlertTitle>Some settings have moved</AlertTitle>
+        <AlertTitle>部分设置已移动</AlertTitle>
         <AlertDescription>
-          Audit log streams now live under Audit logs, and workflow integrations, OAuth
-          applications, and external migrations have moved to Integrations.
+          审计日志流现已移至“审计日志”，工作流集成、OAuth 应用和外部迁移已移至“集成”。
         </AlertDescription>
       </Alert>
       {organization && !isPermissionPending && (roles || !needsRoles) ? (
@@ -525,7 +524,7 @@ const GeneralTab = () => {
           canEdit={canEdit}
         />
       ) : (
-        <SettingsCard title="Organization details" loading onSave={noop} />
+        <SettingsCard title="组织详情" loading onSave={noop} />
       )}
       {!current.isSubOrganization && <IncidentContacts orgId={current.id} />}
       {!current.isSubOrganization && organization && (
@@ -547,13 +546,13 @@ const SubOrgsUpgrade = () => {
   const { orgId } = useParams({ from: "/v4/organizations/$orgId/settings" });
   return (
     <Stack gap={24}>
-      <PageHeader title="Sub-organizations" />
+      <PageHeader title="子组织" />
       <EmptyState
         icon="lock"
-        title="Upgrade your plan to use sub-organizations"
+        title="升级您的套餐以使用子组织"
         actions={
           <Button variant="outline" asChild>
-            <a href={orgHref(orgId, "/billing")}>View plans</a>
+            <a href={orgHref(orgId, "/billing")}>查看方案</a>
           </Button>
         }
       />
@@ -600,7 +599,7 @@ export const SettingsPage = () => {
   return (
     <TooltipProvider>
       <PageTitle
-        title={`${active.name} - ${isSubOrg ? "Sub-organization" : "Organization"} settings`}
+        title={`${active.name} - ${isSubOrg ? "Sub-organization" : "Organization"} 设置`}
       />
       <Active />
     </TooltipProvider>

@@ -75,7 +75,7 @@ export function AddEnvironmentDialog({
     <Dialog open={open} onOpenChange={close}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create a new environment</DialogTitle>
+          <DialogTitle>创建新环境</DialogTitle>
         </DialogHeader>
         <form
           id="create-environment"
@@ -105,10 +105,10 @@ export function AddEnvironmentDialog({
           }}
         >
           <Stack gap={16}>
-            <Field label="Environment name" error={errors.name}>
+            <Field label="环境名称" error={errors.name}>
               <Input
                 autoComplete="off"
-                placeholder="Staging"
+                placeholder="预发布"
                 value={name}
                 invalid={Boolean(errors.name)}
                 onChange={(event) => {
@@ -118,14 +118,14 @@ export function AddEnvironmentDialog({
               />
             </Field>
             <Field
-              label="Environment slug"
+              label="环境标识"
               error={errors.slug}
-              description="Used to reference this environment in the CLI and API."
+              description="用于在 CLI 和 API 中引用此环境。"
             >
               <Input
                 mono
                 autoComplete="off"
-                placeholder="staging"
+                placeholder="预发布"
                 value={slug}
                 invalid={Boolean(errors.slug)}
                 onChange={(event) => {
@@ -143,7 +143,7 @@ export function AddEnvironmentDialog({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => close(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -151,7 +151,7 @@ export function AddEnvironmentDialog({
             form="create-environment"
             loading={create.isPending}
           >
-            Create
+            创建
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -220,7 +220,7 @@ export function EnvironmentPicker({
             variant="outline"
 
             className={styles.envTrigger}
-            aria-label={`Environments: ${label}`}
+            aria-label={`环境：${label}`}
             disabledReason={disabledReason}
           >
             <span className={`${styles.truncate} ${styles.envTriggerLabel}`}>{label}</span>
@@ -230,8 +230,8 @@ export function EnvironmentPicker({
         <PopoverContent surface="menu" align="start" className={styles.envMenu}>
           <Command>
             <CommandInput
-              aria-label="Filter environments"
-              placeholder="Filter environments"
+              aria-label="筛选环境"
+              placeholder="筛选环境"
               value={query}
               onValueChange={setQuery}
             />
@@ -242,7 +242,7 @@ export function EnvironmentPicker({
                   : "calc(8 * var(--cipher-size-control-sm) + 3 * var(--cipher-space-3) + var(--cipher-size-control-border))"
               }}
             >
-              <CommandEmpty>No environment found</CommandEmpty>
+              <CommandEmpty>未找到环境</CommandEmpty>
               {environments.length > 0 && !query && (
                 <>
                   <CommandGroup>
@@ -255,7 +255,7 @@ export function EnvironmentPicker({
                         changeOpen(false);
                       }}
                     >
-                      All environments
+                      所有环境
                     </CommandItem>
                   </CommandGroup>
                   <CommandSeparator />
@@ -270,10 +270,10 @@ export function EnvironmentPicker({
                     onSelect={switchTo}
                   >
                     <span className={styles.truncate}>{environment.label}</span>
-                    <Tooltip content="Add or remove from view">
+                    <Tooltip content="从视图中添加或移除">
                       <span className={styles.envCheck}>
                         <Checkbox
-                          aria-label={`Show ${environment.label} alongside others`}
+                          aria-label={`与其他项一起显示 ${environment.label}`}
                           checked={selected.includes(environment.value)}
                           onClick={(event) => event.stopPropagation()}
                           onCheckedChange={() => toggle(environment.value)}
@@ -293,14 +293,14 @@ export function EnvironmentPicker({
                   guard("environment", () => setAdding(true));
                 }}
               >
-                Add environment
+                添加环境
               </MultiSelectFooterAction>
             </CommandFooter>
             <CommandFooter>
               <p className={styles.envHint}>
                 {canCreate
-                  ? "Use the checkboxes to select multiple environments."
-                  : "Use the checkboxes to select multiple environments. You don't have permission to add environments."}
+                  ? "使用复选框选择多个环境。"
+                  : "使用复选框选择多个环境。您没有添加环境的权限。"}
               </p>
             </CommandFooter>
           </Command>

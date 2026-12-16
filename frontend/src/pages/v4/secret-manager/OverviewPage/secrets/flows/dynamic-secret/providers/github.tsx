@@ -31,7 +31,7 @@ function GithubFields() {
             render={({ field, fieldState: { error } }) => (
               <Field
                 wide
-                label={key === "appId" ? "App ID" : "Installation ID"}
+                label={key === "appId" ? "应用 ID" : "安装 ID"}
                 error={fieldError(error)}
               >
                 <Input
@@ -55,7 +55,7 @@ function GithubFields() {
             <Field
               wide
               className="col-span-2"
-              label="App Private Key PEM"
+              label="应用私钥 PEM"
               error={fieldError(error)}
             >
               <Textarea
@@ -74,7 +74,7 @@ function GithubFields() {
 const commonFields = {
   defaultTTL: {
     isDisabled: true,
-    description: "GitHub token TTL is fixed to 1 hour"
+    description: "GitHub 令牌 TTL 固定为 1 小时"
   },
   maxTTL: { isVisible: false }
 };

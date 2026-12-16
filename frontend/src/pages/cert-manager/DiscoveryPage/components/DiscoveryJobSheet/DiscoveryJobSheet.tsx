@@ -102,20 +102,20 @@ export const DiscoveryJobSheet = ({ isOpen, onClose, projectId, discovery }: Pro
                     onClick={() => requestDiscardAction(returnToTypeSelect)}
                   >
                     <ArrowLeftIcon />
-                    Select Another Type
+                    选择其他类型
                   </Button>
                 )}
                 <SheetTitle className="flex items-center gap-2">
                   <DiscoveryTypeIcon type={selectedType} className="size-5" />
                   {discovery
-                    ? `Edit ${discovery.name}`
-                    : `New ${PKI_DISCOVERY_TYPE_MAP[selectedType].name} Discovery Job`}
+                    ? `编辑 ${discovery.name}`
+                    : `新建 ${PKI_DISCOVERY_TYPE_MAP[selectedType].name} 发现任务`}
                 </SheetTitle>
               </>
             ) : (
               <>
-                <SheetTitle>New Discovery Job</SheetTitle>
-                <SheetDescription>Choose where to look for certificates.</SheetDescription>
+                <SheetTitle>新建发现任务</SheetTitle>
+                <SheetDescription>选择证书查找位置。</SheetDescription>
               </>
             )}
           </SheetHeader>
@@ -127,8 +127,8 @@ export const DiscoveryJobSheet = ({ isOpen, onClose, projectId, discovery }: Pro
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Discovery Job?"
-        description="Your changes to this discovery job will be lost."
+        title="放弃发现任务？"
+        description="您对此发现任务的更改将丢失。"
       />
     </>
   );

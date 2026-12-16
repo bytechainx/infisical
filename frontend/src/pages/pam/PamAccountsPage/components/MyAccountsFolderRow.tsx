@@ -20,12 +20,12 @@ export const MyAccountsFolderRow = ({ accountCount }: Props) => {
             params={{ orgId: currentOrg.id }}
             className="shrink-0 font-medium text-foreground"
           >
-            My Accounts
+            我的账户
           </RowLink>
           {accountCount !== undefined && (
             <span className="shrink-0 text-xs text-muted">({accountCount})</span>
           )}
-          <span className="max-w-md truncate text-muted">Accounts you can launch sessions on</span>
+          <span className="max-w-md truncate text-muted">您可对其发起会话的账户</span>
         </div>
       </TableCell>
       <TableCell className="w-20" />

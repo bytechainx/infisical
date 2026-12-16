@@ -6,7 +6,7 @@ import type { TOrgSecretsSummary } from "@app/hooks/api/secretInsights/types";
 export const SummaryCards = ({ summary }: { summary?: TOrgSecretsSummary }) => (
   <Grid gap={16} columns={3}>
     <StatCard
-      label="Dynamic Secrets in Use"
+      label="正在使用的动态密钥"
       icon="clock"
       tone="warn"
       loading={!summary}
@@ -14,7 +14,7 @@ export const SummaryCards = ({ summary }: { summary?: TOrgSecretsSummary }) => (
       note="Active leases currently issued across all projects"
     />
     <StatCard
-      label="Users"
+      label="用户"
       icon="users"
       tone="info"
       loading={!summary}
@@ -22,7 +22,7 @@ export const SummaryCards = ({ summary }: { summary?: TOrgSecretsSummary }) => (
       note="Members with access to Secrets Management projects"
     />
     <StatCard
-      label="Machine Identities"
+      label="机器身份"
       icon="machine"
       tone="info"
       loading={!summary}

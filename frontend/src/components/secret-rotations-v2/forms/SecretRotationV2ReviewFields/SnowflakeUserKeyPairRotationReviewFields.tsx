@@ -20,13 +20,13 @@ export const SnowflakeUserKeyPairRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="User">{username}</ReviewField>
-        <ReviewField label="RSA Modulus Length">{`${modulusLength}-bit`}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="用户">{username}</ReviewField>
+        <ReviewField label="RSA 模数长度">{`${modulusLength} 位`}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Private Key">{privateKey}</ReviewField>
-        <ReviewField label="Public Key">{publicKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="私钥">{privateKey}</ReviewField>
+        <ReviewField label="公钥">{publicKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

@@ -78,15 +78,15 @@ export const EditPkiSyncModal = ({ isOpen, pkiSync, onOpenChange, initialStepKey
             <AlertDialogMedia>
               <AlertTriangleIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Discard changes?</AlertDialogTitle>
+            <AlertDialogTitle>放弃更改？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your unsaved changes to this sync will be lost.
+              您对此同步未保存的更改将会丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={closeSheet}>
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -15,10 +15,10 @@ export const ZeroSslFields = ({ control, availableConnections, isPending }: Prop
   <AppConnectionSelectField
     control={control}
     name="configuration.zerosslConnection"
-    label="ZeroSSL Connection"
+    label="ZeroSSL 连接"
     options={availableConnections}
     isLoading={isPending}
     required
-    tooltip="ZeroSSL App Connection provides the API access key used to place certificate orders."
+    tooltip="ZeroSSL 应用连接提供用于提交证书订单的 API 访问密钥。"
   />
 );

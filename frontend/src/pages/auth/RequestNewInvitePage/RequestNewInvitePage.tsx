@@ -16,22 +16,22 @@ export const RequestNewInvitePage = () => {
 
   return (
     <AuthPageLayout variant="focused">
-      <PageTitle title={isAlreadyMember ? "Already a Member" : "Request a New Invite"} />
+      <PageTitle title={isAlreadyMember ? "已是成员" : "请求新邀请"} />
       <link rel="icon" href="/infisical.ico" />
       <AuthPagePanel>
         <CardHeader className="mb-6 gap-2 text-center">
           <CardTitle>
-            {isAlreadyMember ? "Invite already accepted" : "Your invite has expired"}
+            {isAlreadyMember ? "邀请已被接受" : "您的邀请已过期"}
           </CardTitle>
           <CardDescription>
             {isAlreadyMember
-              ? "You're already a member of this organization."
-              : "Ask your administrator to send you a new invitation."}
+              ? "您已是此组织的成员。"
+              : "请联系您的管理员向您发送新的邀请。"}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button asChild variant="project" size="lg" isFullWidth>
-            <Link to="/login">Go to Login</Link>
+            <Link to="/login">前往登录</Link>
           </Button>
         </CardContent>
       </AuthPagePanel>

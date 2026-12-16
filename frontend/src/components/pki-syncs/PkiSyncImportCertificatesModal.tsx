@@ -37,7 +37,7 @@ export const PkiSyncImportCertificatesModal = ({ isOpen, onOpenChange, pkiSync }
     });
 
     createNotification({
-      text: `Successfully triggered certificate import for ${destinationName} Certificate Sync`,
+      text: `已成功触发 ${destinationName} 证书同步的证书导入`,
       type: "success"
     });
 
@@ -51,19 +51,18 @@ export const PkiSyncImportCertificatesModal = ({ isOpen, onOpenChange, pkiSync }
           <AlertDialogMedia>
             <DownloadIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Import certificates from {destinationName}?</AlertDialogTitle>
+          <AlertDialogTitle>从以下来源导入证书 {destinationName}?</AlertDialogTitle>
           <AlertDialogDescription>
-            This retrieves certificates from {destinationName} and makes them available in
-            Infisical. Only certificates that are not already imported will be processed.
+            这将从以下位置获取证书： {destinationName} 并使其在 Infisical 中可用。仅处理尚未导入的证书。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleTriggerImportCertificates}
             isPending={triggerImportCertificates.isPending}
           >
-            Import Certificates
+            导入证书
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

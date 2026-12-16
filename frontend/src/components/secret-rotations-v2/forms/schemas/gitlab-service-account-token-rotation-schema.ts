@@ -12,7 +12,7 @@ export const GitLabServiceAccountTokenRotationSchema = z
   .object({
     type: z.literal(SecretRotation.GitLabServiceAccountToken),
     parameters: GitLabTokenRotationParametersSchema.extend({
-      serviceAccountId: z.string().trim().min(1, "Service account required")
+      serviceAccountId: z.string().trim().min(1, "服务账户为必填项")
     }),
     secretsMapping: GitLabTokenRotationSecretsMappingSchema
   })

@@ -30,13 +30,13 @@ import {
 } from "./NetworkingAuthMethodLabel";
 
 const GCP_AUTH_TYPE_OPTIONS = [
-  { value: "gce" as const, label: "GCP ID Token Auth (Recommended)" },
-  { value: "iam" as const, label: "GCP IAM Auth" }
+  { value: "gce" as const, label: "GCP ID Token 认证（推荐）" },
+  { value: "iam" as const, label: "GCP IAM 认证" }
 ];
 
 const REVIEW_MODE_OPTIONS = [
-  { value: "gateway" as const, label: "Gateway as Reviewer" },
-  { value: "api" as const, label: "Manual Token Reviewer JWT (API)" }
+  { value: "gateway" as const, label: "网关作为审核者" },
+  { value: "api" as const, label: "手动令牌审核者 JWT (API)" }
 ];
 
 const schema = z
@@ -356,7 +356,7 @@ export const NetworkingAuthMethodForm = ({
 
           return (
             <Combobox
-              aria-label="Authentication method"
+              aria-label="认证方式"
               value={selected}
               onValueChange={(option) => field.onChange(option.value)}
               options={methodOptions}
@@ -382,7 +382,7 @@ export const NetworkingAuthMethodForm = ({
             name="allowedPrincipalArns"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Allowed Principal ARNs</FieldLabel>
+                <FieldLabel>允许的主体 ARN</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
@@ -400,7 +400,7 @@ export const NetworkingAuthMethodForm = ({
             name="allowedAccountIds"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Allowed Account IDs</FieldLabel>
+                <FieldLabel>允许的账户 ID</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
@@ -427,15 +427,13 @@ export const NetworkingAuthMethodForm = ({
                   htmlFor="networking-gcp-auth-type"
                   className="inline-flex items-center gap-1.5"
                 >
-                  Type
+                  类型
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      GCP ID Token Auth reads an identity token from the instance metadata server,
-                      which covers Compute Engine VMs and GKE workload identity. GCP IAM Auth signs
-                      a token through the IAM Credentials API, for hosts outside Compute Engine.
+                      GCP ID 令牌认证从实例元数据服务器读取身份令牌，适用于 Compute Engine 虚拟机和 GKE 工作负载身份。GCP IAM 认证通过 IAM Credentials API 为 Compute Engine 以外的主机签发令牌。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -462,14 +460,13 @@ export const NetworkingAuthMethodForm = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel className="inline-flex items-center gap-1.5">
-                  Allowed Service Account Emails (optional)
+                  允许的服务账户电子邮件（可选）
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      A comma-separated list of service account emails. A login is accepted when the
-                      service account in the token matches one of them.
+                      以逗号分隔的服务账户邮箱列表。当令牌中的服务账户与其中之一匹配时，登录请求即被接受。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -493,15 +490,13 @@ export const NetworkingAuthMethodForm = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel className="inline-flex items-center gap-1.5">
-                      Allowed Projects (optional)
+                      允许的项目（可选）
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          A comma-separated list of GCP project IDs whose Compute Engine instances
-                          may authenticate as this gateway. Every instance in the project is
-                          trusted, so prefer a service account where you can.
+                          以逗号分隔的 GCP 项目 ID 列表，这些项目中的 Compute Engine 实例可以此网关身份进行认证。项目内的所有实例都会被信任，因此建议尽可能优先使用服务账户。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -523,14 +518,13 @@ export const NetworkingAuthMethodForm = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel className="inline-flex items-center gap-1.5">
-                      Allowed Zones (optional)
+                      允许的区域（可选）
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          A comma-separated list of GCP zones whose Compute Engine instances may
-                          authenticate as this gateway.
+                          以逗号分隔的 GCP 可用区列表，这些可用区中的 Compute Engine 实例可以此网关身份进行认证。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -550,8 +544,8 @@ export const NetworkingAuthMethodForm = ({
           )}
           <p className="text-xs text-muted">
             {gcpAuthType === "gce"
-              ? "At least one of allowed service account emails or allowed projects must be set."
-              : "Allowed service account emails must be set."}
+              ? "必须至少设置允许的服务账户邮箱或允许的项目之一。"
+              : "必须设置允许的服务账户邮箱。"}
           </p>
         </>
       )}
@@ -564,15 +558,13 @@ export const NetworkingAuthMethodForm = ({
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel className="inline-flex items-center gap-1.5">
-                  Gateway (optional)
+                  网关（可选）
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      Routes the TokenReview through an existing gateway, for clusters whose API
-                      server Infisical cannot reach. It must be a different gateway that is already
-                      enrolled and connected, since a gateway cannot vouch for itself.
+                      对于 Infisical 无法访问其 API 服务器的集群，通过现有网关路由 TokenReview。由于网关无法为自身担保，该网关必须是另一个已注册并已连接的网关。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -607,9 +599,7 @@ export const NetworkingAuthMethodForm = ({
                   />
                   {isPoolRequired && (
                     <FieldDescription>
-                      Your organization requires gateway pools. You can still select an individual
-                      gateway here, but only with Gateway as Reviewer, because a pool can&apos;t
-                      perform the review.
+                      您的组织要求使用网关池。您仍可在此选择单个网关，但仅限将网关作为审核者，因为网关池无法执行审核。
                     </FieldDescription>
                   )}
                   <FieldError errors={[error]} />
@@ -627,16 +617,13 @@ export const NetworkingAuthMethodForm = ({
                     htmlFor="networking-token-review-mode"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Review Mode
+                    审核模式
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        Who performs the TokenReview. Gateway as Reviewer has the gateway do it with
-                        its own service account, which needs no host or reviewer token but requires
-                        that gateway to run as a pod in the cluster. Manual Token Reviewer JWT has
-                        Infisical do it, tunnelling through the gateway to the host below.
+                        执行 TokenReview 的主体。“以网关作为审核者”将由网关使用其自身的服务账户执行，无需主机或审核者令牌，但要求网关作为 Pod 在集群中运行。“手动 Token Reviewer JWT”则由 Infisical 通过网关隧道连接至下方主机执行。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -667,7 +654,7 @@ export const NetworkingAuthMethodForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="k8s-host" className="inline-flex items-center gap-1.5">
-                    Kubernetes Host / Base Kubernetes API URL
+                    Kubernetes 主机 / 基础 Kubernetes API URL
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
@@ -675,12 +662,10 @@ export const NetworkingAuthMethodForm = ({
                       <TooltipContent className="max-w-md">
                         <div className="flex flex-col gap-1">
                           <p>
-                            The host string, host:port pair, or URL to the base of the Kubernetes
-                            API server. This can usually be obtained by running &apos;kubectl
-                            cluster-info&apos;
+                            Kubernetes API 服务器的主机字符串、host:port 对或根 URL。通常可通过运行 'kubectl cluster-info' 获取
                           </p>
                           <p>
-                            Must be reachable from Infisical, which reviews the token on each login.
+                            必须可从 Infisical 访问，Infisical 会在每次登录时检查该令牌。
                           </p>
                         </div>
                       </TooltipContent>
@@ -710,7 +695,7 @@ export const NetworkingAuthMethodForm = ({
                   htmlFor="k8s-allowed-namespaces"
                   className="inline-flex items-center gap-1.5"
                 >
-                  Allowed Namespaces
+                  允许的命名空间
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
@@ -718,19 +703,18 @@ export const NetworkingAuthMethodForm = ({
                     <TooltipContent className="max-w-md">
                       <div className="flex flex-col gap-1">
                         <p>
-                          A comma-separated list of trusted namespaces that service accounts must
-                          belong to authenticate as this gateway.
+                          以逗号分隔的可信命名空间列表，服务账户必须属于这些命名空间才能以此网关身份进行认证。
                         </p>
                         <p>
-                          Wildcard patterns are supported. Use <span className="font-mono">*</span>{" "}
-                          to explicitly allow all.
+                          支持通配符模式。请使用 <span className="font-mono">*</span>{" "}
+                          以显式允许全部。
                         </p>
                         <p className="text-sm">
-                          Examples: <span className="font-mono">dev-*</span>,{" "}
+                          示例： <span className="font-mono">dev-*</span>,{" "}
                           <span className="font-mono">staging-*</span>
                         </p>
                         <p>
-                          At least one of allowed namespaces or service account names is required.
+                          允许的命名空间或服务账户名称至少需要填写一项。
                         </p>
                       </div>
                     </TooltipContent>
@@ -759,7 +743,7 @@ export const NetworkingAuthMethodForm = ({
                   htmlFor="k8s-allowed-names"
                   className="inline-flex items-center gap-1.5"
                 >
-                  Allowed Service Account Names
+                  允许的服务账户名称
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
@@ -767,19 +751,18 @@ export const NetworkingAuthMethodForm = ({
                     <TooltipContent className="max-w-md">
                       <div className="flex flex-col gap-1">
                         <p>
-                          A comma-separated list of trusted service account names that are allowed
-                          to authenticate as this gateway.
+                          以逗号分隔的可信服务账户名称列表，允许这些服务账户以此网关身份进行认证。
                         </p>
                         <p>
-                          Wildcard patterns are supported. Use <span className="font-mono">*</span>{" "}
-                          to explicitly allow all.
+                          支持通配符模式。请使用 <span className="font-mono">*</span>{" "}
+                          以显式允许全部。
                         </p>
                         <p className="text-sm">
-                          Examples: <span className="font-mono">dev-*</span>,{" "}
+                          示例： <span className="font-mono">dev-*</span>,{" "}
                           <span className="font-mono">app-*-prod</span>
                         </p>
                         <p>
-                          At least one of allowed namespaces or service account names is required.
+                          允许的命名空间或服务账户名称至少需要填写一项。
                         </p>
                       </div>
                     </TooltipContent>
@@ -808,14 +791,13 @@ export const NetworkingAuthMethodForm = ({
                   htmlFor="k8s-allowed-audience"
                   className="inline-flex items-center gap-1.5"
                 >
-                  Allowed Audience (optional)
+                  允许的受众（可选）
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="size-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      An optional audience claim that the service account JWT token must have to
-                      authenticate with Infisical. Leave empty to allow any audience claim.
+                      服务账户 JWT 令牌向 Infisical 进行身份验证时必须包含的可选受众声明。留空则允许任何受众声明。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -851,7 +833,7 @@ export const NetworkingAuthMethodForm = ({
                         htmlFor="gateway-k8s-verify-tls"
                         className="mb-0 inline-flex items-center gap-1.5"
                       >
-                        Verify TLS Certificate
+                        验证 TLS 证书
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <HelpCircleIcon className="size-3.5 text-muted" />
@@ -859,13 +841,10 @@ export const NetworkingAuthMethodForm = ({
                           <TooltipContent className="max-w-md">
                             <div className="flex flex-col gap-2">
                               <p>
-                                When enabled, Infisical validates the Kubernetes API server&apos;s
-                                TLS certificate against the CA certificate below.
+                                启用后，Infisical 将使用下方的 CA 证书校验 Kubernetes API 服务器的 TLS 证书。
                               </p>
                               <p>
-                                With a CA certificate below, the server is verified against it.
-                                Without one the system trust store is used, which a cluster CA will
-                                not be in, so verification fails. Turn this off only for testing.
+                                提供下方的 CA 证书时，将使用该证书校验服务器；未提供时将使用系统信任库，由于集群 CA 不在其中，校验将会失败。仅在测试时关闭此选项。
                               </p>
                             </div>
                           </TooltipContent>
@@ -886,16 +865,13 @@ export const NetworkingAuthMethodForm = ({
                         htmlFor="k8s-ca-cert"
                         className="inline-flex items-center gap-1.5"
                       >
-                        CA Certificate (optional)
+                        CA 证书（可选）
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <InfoIcon className="size-3.5 text-muted" />
                           </TooltipTrigger>
                           <TooltipContent className="max-w-md">
-                            The PEM-encoded CA certificate that issued the Kubernetes API
-                            server&apos;s TLS certificate. Needed whenever the server uses a
-                            certificate the system trust store does not recognise, which is the
-                            usual case for a cluster CA.
+                            用于颁发 Kubernetes API 服务器 TLS 证书的 PEM 编码 CA 证书。当服务器使用的证书不被系统信任库识别时（集群 CA 通常如此），需要提供此证书。
                           </TooltipContent>
                         </Tooltip>
                       </FieldLabel>
@@ -924,20 +900,13 @@ export const NetworkingAuthMethodForm = ({
                       htmlFor="k8s-token-reviewer"
                       className="inline-flex items-center gap-1.5"
                     >
-                      Token Reviewer JWT (optional)
+                      令牌审核者 JWT（可选）
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Optional JWT token for accessing Kubernetes TokenReview API. If provided,
-                          this long-lived token will be used to validate service account tokens
-                          during authentication. If omitted, the gateway&apos;s own JWT will be used
-                          instead, which requires the gateway to have the system:auth-delegator
-                          ClusterRole binding. A stored token is never shown again, so Reset is the
-                          only way to replace or remove one. Resetting is also required to change
-                          the Kubernetes host, since a stored token is never sent to a different
-                          host.
+                          用于访问 Kubernetes TokenReview API 的可选 JWT 令牌。如果提供，身份验证期间将使用此长期令牌验证服务账号令牌；如果省略，则改用网关自身的 JWT，这要求网关拥有 system:auth-delegator ClusterRole 绑定。已存储的令牌不会再次显示，因此只能通过“重置”来替换或移除。更改 Kubernetes 主机时也必须先重置，因为已存储的令牌绝不会发送至其他主机。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -954,7 +923,7 @@ export const NetworkingAuthMethodForm = ({
                               setValue("resetTokenReviewerJwt", true, { shouldDirty: true })
                             }
                           >
-                            Reset
+                            重置
                           </Button>
                         </div>
                       ) : (
@@ -987,7 +956,7 @@ export const NetworkingAuthMethodForm = ({
             isDisabled={isSaving}
             onClick={() => reset()}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -996,7 +965,7 @@ export const NetworkingAuthMethodForm = ({
             isPending={isSaving}
             isDisabled={isDisabled || isSaving}
           >
-            Update
+            更新
           </Button>
         </div>
       )}

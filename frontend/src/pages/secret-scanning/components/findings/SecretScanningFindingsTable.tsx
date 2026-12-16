@@ -109,7 +109,7 @@ const ResourceFilter = ({ dataSource, value, onChange }: ResourceFilterProps) =>
     <DropdownMenu onOpenChange={(open) => open && refetch()}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">
-          {singularTitle}: {value ? (selectedName ?? unmatchedLabel) : "All"}
+          {singularTitle}: {value ? (selectedName ?? unmatchedLabel) : "全部"}
           <ChevronDownIcon />
         </Button>
       </DropdownMenuTrigger>
@@ -118,7 +118,7 @@ const ResourceFilter = ({ dataSource, value, onChange }: ResourceFilterProps) =>
           value={value ?? ALL_OPTION}
           onValueChange={(next) => onChange(next === ALL_OPTION ? null : next)}
         >
-          <DropdownMenuRadioItem value={ALL_OPTION}>All {pluralTitle}</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value={ALL_OPTION}>全部 {pluralTitle}</DropdownMenuRadioItem>
           <DropdownMenuSeparator />
           {resources.map((resource) => (
             <DropdownMenuRadioItem key={resource.id} value={resource.id}>
@@ -329,8 +329,8 @@ export const SecretScanningFindingsTable = ({
             type: "success",
             text:
               targetFindings.length === 1
-                ? "Finding reopened"
-                : `${targetFindings.length} findings reopened`
+                ? "发现项已重新打开"
+                : `已重新打开 ${targetFindings.length} 条发现`
           });
         }
       }
@@ -357,11 +357,11 @@ export const SecretScanningFindingsTable = ({
             <EmptyMedia variant="icon">
               <ShieldCheckIcon />
             </EmptyMedia>
-            <EmptyTitle>No secret leaks found</EmptyTitle>
+            <EmptyTitle>未发现密钥泄露</EmptyTitle>
             <EmptyDescription>
               {isScoped
-                ? "Findings appear here when a scan of this data source detects a secret."
-                : "Findings appear here when a scan detects a secret."}
+                ? "当扫描此数据源检测到密钥时，发现项将显示在此处。"
+                : "当扫描检测到密钥时，发现项将显示在此处。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -381,7 +381,7 @@ export const SecretScanningFindingsTable = ({
             <ShieldCheckIcon />
           </EmptyMedia>
           <EmptyTitle>
-            No {statusName}findings{scopeName ? ` in ${scopeName}` : ""}
+            否 {statusName}发现项{scopeName ? `在 ${scopeName} 中` : ""}
           </EmptyTitle>
         </EmptyHeader>
         {statusFilter !== "all" && (
@@ -391,7 +391,7 @@ export const SecretScanningFindingsTable = ({
               size="xs"
               onClick={() => applyFilterChange(() => setStatusFilter("all"))}
             >
-              Show All Statuses
+              显示所有状态
             </Button>
           </EmptyContent>
         )}
@@ -406,7 +406,7 @@ export const SecretScanningFindingsTable = ({
       <Card>
         <CardHeader>
           <CardTitle>
-            Findings
+            发现项
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/secret-scanning/findings" />
           </CardTitle>
           <CardDescription>{description}</CardDescription>
@@ -416,7 +416,7 @@ export const SecretScanningFindingsTable = ({
                 variant="outline"
                 onClick={() => applyFilterChange(() => setScanFilter(null))}
               >
-                From Scan {scanFilter.slice(0, 8)}
+                来自扫描 {scanFilter.slice(0, 8)}
                 <XIcon />
               </Button>
             )}
@@ -424,9 +424,9 @@ export const SecretScanningFindingsTable = ({
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
                   <FilterIcon />
-                  Status:{" "}
+                  状态：{" "}
                   {statusFilter === "all"
-                    ? "All"
+                    ? "全部"
                     : SECRET_SCANNING_FINDING_STATUS_MAP[statusFilter].name}
                   <ChevronDownIcon />
                 </Button>
@@ -448,7 +448,7 @@ export const SecretScanningFindingsTable = ({
                     );
                   })}
                   <DropdownMenuSeparator />
-                  <DropdownMenuRadioItem value={ALL_OPTION}>All</DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value={ALL_OPTION}>全部</DropdownMenuRadioItem>
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -456,7 +456,7 @@ export const SecretScanningFindingsTable = ({
               <DropdownMenu onOpenChange={(open) => open && refetchDataSources()}>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
-                    Data Source: {selectedDataSource?.name ?? "All"}
+                    数据源： {selectedDataSource?.name ?? "全部"}
                     <ChevronDownIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -471,7 +471,7 @@ export const SecretScanningFindingsTable = ({
                     }
                   >
                     <DropdownMenuRadioItem value={ALL_OPTION}>
-                      All Data Sources
+                      所有数据源
                     </DropdownMenuRadioItem>
                     <DropdownMenuSeparator />
                     {dataSources.map((option) => (
@@ -502,7 +502,7 @@ export const SecretScanningFindingsTable = ({
                 <TableRow>
                   <TableHead className="w-0">
                     <Checkbox
-                      aria-label="Select all findings on this page"
+                      aria-label="全选此页上的发现项"
                       isChecked={isPageSelected}
                       isDisabled={isPending || isPlaceholderData || !pageIds.length}
                       onCheckedChange={() => setSelectedIds(isPageSelected ? [] : pageIds)}
@@ -550,7 +550,7 @@ export const SecretScanningFindingsTable = ({
                       >
                         <TableCell onClick={(e) => e.stopPropagation()}>
                           <Checkbox
-                            aria-label={`Select finding ${formatSecretScanningRule(finding.rule)}`}
+                            aria-label={`选择发现项 ${formatSecretScanningRule(finding.rule)}`}
                             isChecked={isSelected}
                             isDisabled={isPlaceholderData}
                             onCheckedChange={() =>
@@ -616,7 +616,7 @@ export const SecretScanningFindingsTable = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ss" size="xs" isDisabled={!isAllowed || isPlaceholderData}>
-                  Set Status
+                  设置状态
                   <ChevronDownIcon />
                 </Button>
               </DropdownMenuTrigger>

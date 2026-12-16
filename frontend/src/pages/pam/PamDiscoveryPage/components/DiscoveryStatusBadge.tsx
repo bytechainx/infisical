@@ -1,9 +1,9 @@
 import { Badge, Tooltip, TooltipContent, TooltipTrigger } from "@app/components/v3";
 
 const STATUS_MAP: Record<string, { label: string; variant: "info" | "success" | "danger" }> = {
-  running: { label: "Running", variant: "info" },
-  completed: { label: "Healthy", variant: "success" },
-  failed: { label: "Failed", variant: "danger" }
+  running: { label: "运行中", variant: "info" },
+  completed: { label: "健康", variant: "success" },
+  failed: { label: "失败", variant: "danger" }
 };
 
 export const DiscoveryStatusBadge = ({
@@ -14,7 +14,7 @@ export const DiscoveryStatusBadge = ({
   error?: string | null;
 }) => {
   const meta = status ? STATUS_MAP[status] : undefined;
-  if (!meta) return <Badge variant="neutral">Never scanned</Badge>;
+  if (!meta) return <Badge variant="neutral">从未扫描</Badge>;
 
   const badge = (
     <Badge variant={meta.variant} className={status === "running" ? "animate-pulse" : undefined}>

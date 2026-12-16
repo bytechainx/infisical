@@ -56,11 +56,11 @@ const Pagination = ({
       {startAdornment}
       <div className={twMerge("mr-4 flex items-center space-x-2", startAdornment && "ml-auto")}>
         <div className="text-xs">
-          {(page - 1) * perPage + 1} - {Math.min((page - 1) * perPage + perPage, count)} of {count}
+          {(page - 1) * perPage + 1} - {Math.min((page - 1) * perPage + perPage, count)} 共 {count}
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label="Select rows per page">
+            <IconButton variant="ghost" size="xs" aria-label="选择每页行数">
               <ChevronDownIcon />
             </IconButton>
           </DropdownMenuTrigger>
@@ -79,7 +79,7 @@ const Pagination = ({
                   onChangePerPage(perPageOption);
                 }}
               >
-                {perPageOption} rows per page
+                {perPageOption} 每页行数
               </DropdownMenuCheckboxItem>
             ))}
           </DropdownMenuContent>
@@ -89,7 +89,7 @@ const Pagination = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Go to first page"
+          aria-label="转到第一页"
           onClick={() => onChangePage(1)}
           isDisabled={!canGoFirst}
         >
@@ -98,7 +98,7 @@ const Pagination = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Go to previous page"
+          aria-label="转到上一页"
           onClick={() => onChangePage(prevPageNumber)}
           isDisabled={!canGoPrev}
         >
@@ -107,7 +107,7 @@ const Pagination = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Go to next page"
+          aria-label="转到下一页"
           onClick={() => onChangePage(nextPageNumber)}
           isDisabled={!canGoNext}
         >
@@ -116,7 +116,7 @@ const Pagination = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Go to last page"
+          aria-label="转到最后一页"
           onClick={() => onChangePage(upperLimit)}
           isDisabled={!canGoLast}
         >

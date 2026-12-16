@@ -40,8 +40,7 @@ export const SignupDisabledBanner = () => {
       onDismiss={setIsDismissed.on}
       text={
         <>
-          <span className="font-medium">Public user signups are disabled</span>. New users can only
-          join through an organization invitation until you enable signups.
+          <span className="font-medium">已禁用公开用户注册</span>。在您启用注册之前，新用户只能通过组织邀请加入。
         </>
       }
     />

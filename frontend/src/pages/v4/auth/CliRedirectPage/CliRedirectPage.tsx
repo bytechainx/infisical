@@ -27,7 +27,7 @@ export const CliRedirectPage = () => {
     if (!(await copyText(cliToken, "Failed to copy the token. Select it and copy it manually."))) {
       return;
     }
-    toast.success("Token copied");
+    toast.success("已复制令牌");
     if (!isPreview) clearCliToken();
     setCliToken(undefined);
   };
@@ -38,18 +38,18 @@ export const CliRedirectPage = () => {
         <AuthPage
           variant="focused"
           pageTitle="CLI Login Successful"
-          title="Unable to reach the CLI"
-          description="You're logged in, but Infisical couldn't send your login token to the CLI. Copy the token and paste it into your terminal."
+          title="无法连接至 CLI"
+          description="您已登录，但 Infisical 无法将登录令牌发送至 CLI。请复制该令牌并粘贴到终端中。"
         >
           <Stack gap={16}>
             <SecretInput
-              aria-label="CLI login token"
+              aria-label="CLI 登录令牌"
               readOnly
               value={cliToken}
               onChange={() => undefined}
             />
             <Button variant="accent" size="lg" icon="copy" className="w-full" onClick={handleCopy}>
-              Copy token
+              复制令牌
             </Button>
           </Stack>
         </AuthPage>
@@ -63,13 +63,13 @@ export const CliRedirectPage = () => {
       <AuthPage
         variant="focused"
         pageTitle="CLI Login Successful"
-        title="Head back to your terminal"
-        description="You're logged in to the Infisical CLI."
+        title="返回您的终端"
+        description="您已登录 Infisical CLI。"
       >
         {orgId && (
           <Button asChild variant="outline" size="lg" className="w-full">
             <Link to={resolveV4Href(orgHref(orgId, "/projects"), "live") as never}>
-              Open Infisical dashboard
+              打开 Infisical 控制台
             </Link>
           </Button>
         )}

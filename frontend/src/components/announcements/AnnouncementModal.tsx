@@ -60,7 +60,7 @@ const AnnouncementImage = ({ src }: { src: string }) => {
           role="status"
           className="absolute inset-0 flex items-center justify-center text-sm text-muted"
         >
-          {status === "error" ? "Image unavailable" : "Loading image…"}
+          {status === "error" ? "图片不可用" : "正在加载图片…"}
         </div>
       )}
       <img
@@ -170,7 +170,7 @@ const AnnouncementCard = ({
         <Button
           data-announcement-preview
           variant="ghost"
-          aria-label={`Show ${offset < 0 ? "previous" : "next"} announcement: ${announcement.title}`}
+          aria-label={`显示 ${offset < 0 ? "previous" : "next"} 公告：${announcement.title}`}
           className="pointer-events-auto absolute inset-0 z-10 h-full w-full rounded-lg border-0 bg-transparent p-0 transition-none hover:bg-transparent active:scale-100"
           style={{ transform: previewTransform(40) }}
           onPointerEnter={(event) => {
@@ -268,7 +268,7 @@ export const AnnouncementModal = ({ announcements, isOpen, onOpenChange }: Props
               ))}
             <DialogClose asChild>
               <IconButton
-                aria-label="Close"
+                aria-label="关闭"
                 variant="ghost"
                 size="xs"
                 className="pointer-events-auto absolute top-3 right-3 z-30 bg-popover/80 backdrop-blur-sm hover:bg-container-hover"
@@ -279,7 +279,7 @@ export const AnnouncementModal = ({ announcements, isOpen, onOpenChange }: Props
           </div>
           {showPager && (
             <nav
-              aria-label="Announcements"
+              aria-label="公告"
               className="pointer-events-auto relative z-30 flex shrink-0 items-center justify-between gap-3 rounded-lg border border-border bg-popover p-2 shadow-lg"
             >
               <Button
@@ -290,7 +290,7 @@ export const AnnouncementModal = ({ announcements, isOpen, onOpenChange }: Props
                 className="aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-transparent"
               >
                 <ChevronLeft />
-                Previous
+                上一步
               </Button>
               <div className="flex items-center gap-3">
                 <div className="flex items-center">
@@ -298,7 +298,7 @@ export const AnnouncementModal = ({ announcements, isOpen, onOpenChange }: Props
                     <button
                       key={item.id}
                       type="button"
-                      aria-label={`Go to announcement ${itemIndex + 1}: ${item.title}`}
+                      aria-label={`前往公告 ${itemIndex + 1}：${item.title}`}
                       aria-current={itemIndex === safeIndex ? "step" : undefined}
                       onClick={() => setIndex(itemIndex)}
                       className="group flex size-5 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -315,7 +315,7 @@ export const AnnouncementModal = ({ announcements, isOpen, onOpenChange }: Props
                   ))}
                 </div>
                 <span aria-hidden="true" className="text-xs text-accent tabular-nums">
-                  {safeIndex + 1} of {total}
+                  {safeIndex + 1} 共 {total}
                 </span>
               </div>
               <Button
@@ -323,14 +323,14 @@ export const AnnouncementModal = ({ announcements, isOpen, onOpenChange }: Props
                 size="sm"
                 onClick={() => (hasNext ? navigate(1) : onOpenChange(false))}
               >
-                {hasNext ? "Next" : "Done"}
+                {hasNext ? "下一步" : "完成"}
                 {hasNext && <ChevronRight />}
               </Button>
             </nav>
           )}
         </div>
         <span role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-          Announcement {safeIndex + 1} of {total}: {announcement.title}
+          公告 {safeIndex + 1} 共 {total}: {announcement.title}
         </span>
       </DialogContent>
     </Dialog>

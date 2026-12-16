@@ -39,7 +39,7 @@ const KeyUsageCheckbox = ({ field, id, label, isRequired, isBlocked }: KeyUsageC
     />
     <label htmlFor={id} className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
       {label}
-      {isRequired && <span className="text-xs text-muted">(Required)</span>}
+      {isRequired && <span className="text-xs text-muted">（必填）</span>}
     </label>
   </div>
 );
@@ -83,8 +83,7 @@ export const KeyUsageSection = ({
       </div>
       {blockedUsages.length > 0 && (
         <FieldDescription>
-          Post-quantum and composite keys can only sign, so encryption and key agreement usages
-          aren&apos;t available.
+          后量子和复合密钥仅支持签名，因此加密和密钥协商用途不可用。
         </FieldDescription>
       )}
     </Field>

@@ -32,19 +32,19 @@ export const RevokeSessionDialog = ({
 
   return (
     <AlertDialog open={Boolean(session)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" icon="x" confirmText="revoke" pending={revoke.isPending}>
+      <AlertDialogContent tone="danger" icon="x" confirmText="撤销" pending={revoke.isPending}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {session ? `Revoke session ${describeSession(session)}` : "Revoke session"}
+            {session ? `吊销会话 ${describeSession(session)}` : "吊销会话"}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {app
-              ? `This also disconnects ${mcpAppLabel(app)}. It stops working at the MCP gateway's next poll. This cannot be undone.`
-              : "Proxies stop attaching credentials for this session at their next poll. This cannot be undone."}
+              ? `这还将断开 ${mcpAppLabel(app)} 的连接。它将在 MCP 网关下一次轮询时停止工作。此操作无法撤销。`
+              : "代理将在下次轮询时停止为此会话附加凭据。此操作不可撤销。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={revoke.isPending}
@@ -59,7 +59,7 @@ export const RevokeSessionDialog = ({
               }
             }}
           >
-            Revoke session
+            吊销会话
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

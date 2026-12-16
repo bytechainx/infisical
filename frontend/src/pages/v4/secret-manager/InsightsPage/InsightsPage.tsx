@@ -59,7 +59,7 @@ const Insights = () => {
   );
 
   if (isPermissionPending || isSubscriptionPending)
-    return <Loader size="page" label="Loading insights" />;
+    return <Loader size="page" label="正在加载数据洞察" />;
   if (!permission.can(ProjectPermissionInsightsActions.Read, ProjectPermissionSub.Insights))
     return (
       <AccessRestricted
@@ -93,7 +93,7 @@ const Insights = () => {
 
   return (
     <Stack gap={24}>
-      <PageHeader title="Secret Insights" description={stats} />
+      <PageHeader title="密钥洞察" description={stats} />
       {hasInsightsPlan ? (
         <>
           <InsightsSummaryCards orgId={orgId} projectId={projectId} />
@@ -112,7 +112,7 @@ const Insights = () => {
 
 export const InsightsPage = () => (
   <>
-    <PageTitle title="Insights" />
+    <PageTitle title="洞察" />
     <Insights />
   </>
 );

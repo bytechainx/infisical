@@ -103,7 +103,7 @@ const TrafficPolicyCell = ({ proxy }: { proxy: TAgentVaultProxy }) => {
 
   const cell = (
     <span>
-      {isServiceHostsOnly ? "Service hosts only" : "Any host"}
+      {isServiceHostsOnly ? "仅限服务主机" : "任意主机"}
       {allowedHosts.length > 0 &&
         ` · ${allowedHosts.length} ${allowedHosts.length === 1 ? "exception" : "exceptions"}`}
     </span>
@@ -168,7 +168,7 @@ export const AgentVaultProxiesPage = () => {
         : undefined;
       createNotification({
         type: "error",
-        text: message ?? "Failed to download the certificate authority"
+        text: message ?? "下载证书颁发机构失败"
       });
     }
   };
@@ -224,7 +224,7 @@ export const AgentVaultProxiesPage = () => {
     try {
       if (!proxyToDelete) return;
       await deleteProxy.mutateAsync(proxyToDelete.id);
-      createNotification({ text: `Proxy "${proxyToDelete.name}" deleted`, type: "success" });
+      createNotification({ text: `已删除代理“${proxyToDelete.name}”`, type: "success" });
       setProxyToDelete(null);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -236,7 +236,7 @@ export const AgentVaultProxiesPage = () => {
 
     try {
       await revokeProxy.mutateAsync(proxyToRevoke.id);
-      createNotification({ text: `Proxy "${proxyToRevoke.name}" revoked`, type: "success" });
+      createNotification({ text: `已吊销代理“${proxyToRevoke.name}”`, type: "success" });
       setProxyToRevoke(null);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -257,26 +257,26 @@ export const AgentVaultProxiesPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Proxies" />
+      <PageTitle title="代理" />
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={ServerIcon}
-        title="Proxies"
-        description="Manage the proxies that your agents' requests go through."
+        title="代理"
+        description="管理您的 Agent 请求所经过的代理。"
       />
 
       <Card>
         <CardHeader>
           <CardTitle>
-            Proxies
+            代理
             <DocumentationLinkBadge href={AgentVaultDocsUrls.proxies} />
           </CardTitle>
-          <CardDescription>An agent points its HTTP traffic at one of these.</CardDescription>
+          <CardDescription>智能体会将其 HTTP 流量指向其中之一。</CardDescription>
           {canCreateProxies && (
             <CardAction>
               <Button variant="av" onClick={() => setIsCreateOpen(true)}>
                 <PlusIcon />
-                Create Proxy
+                创建代理
               </Button>
             </CardAction>
           )}
@@ -286,9 +286,9 @@ export const AgentVaultProxiesPage = () => {
           <CardContent>
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No proxies yet</EmptyTitle>
+                <EmptyTitle>暂无代理</EmptyTitle>
                 <EmptyDescription>
-                  Create a proxy and start it where agent traffic leaves your network.
+                  创建代理并在 Agent 流量离开您网络的位置启动它。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -303,20 +303,20 @@ export const AgentVaultProxiesPage = () => {
                   sortDirection={sortColumn === SortColumn.Name ? sortDirection : "none"}
                   onSortChange={(direction) => handleSort(SortColumn.Name, direction)}
                 >
-                  Name
+                  名称
                   <ChevronDownIcon className={sortIconClassName(SortColumn.Name)} />
                 </TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>状态</TableHead>
                 {showsSettings && (
                   <TableHead>
                     <HeadWithHint hint="Which hosts an agent may reach through this proxy.">
-                      Traffic Policy
+                      流量策略
                     </HeadWithHint>
                   </TableHead>
                 )}
                 <TableHead>
                   <HeadWithHint hint="Pass it to infisical agent-vault run --ca-fingerprint so the agent refuses any proxy but this one.">
-                    Certificate Authority
+                    证书颁发机构
                   </HeadWithHint>
                 </TableHead>
                 {showsSettings && (
@@ -324,7 +324,7 @@ export const AgentVaultProxiesPage = () => {
                     sortDirection={sortColumn === SortColumn.Created ? sortDirection : "none"}
                     onSortChange={(direction) => handleSort(SortColumn.Created, direction)}
                   >
-                    Created
+                    已创建
                     <ChevronDownIcon className={sortIconClassName(SortColumn.Created)} />
                   </TableHead>
                 )}
@@ -390,7 +390,7 @@ export const AgentVaultProxiesPage = () => {
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <IconButton
-                                aria-label="Download certificate authority"
+                                aria-label="下载证书颁发机构"
                                 variant="ghost"
                                 size="xs"
                                 onClick={() => downloadProxyCa(proxy)}
@@ -398,7 +398,7 @@ export const AgentVaultProxiesPage = () => {
                                 <DownloadIcon />
                               </IconButton>
                             </TooltipTrigger>
-                            <TooltipContent>Download certificate authority</TooltipContent>
+                            <TooltipContent>下载证书颁发机构</TooltipContent>
                           </Tooltip>
                         </div>
                       ) : (
@@ -427,7 +427,7 @@ export const AgentVaultProxiesPage = () => {
                       {hasProxyActions && (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <IconButton variant="ghost" size="xs" aria-label="Open proxy actions">
+                            <IconButton variant="ghost" size="xs" aria-label="打开代理操作">
                               <MoreHorizontalIcon />
                             </IconButton>
                           </DropdownMenuTrigger>
@@ -435,13 +435,13 @@ export const AgentVaultProxiesPage = () => {
                             {showsSettings && (
                               <DropdownMenuItem onClick={() => setProxyToEdit(proxy)}>
                                 <PencilIcon />
-                                Edit Settings
+                                编辑设置
                               </DropdownMenuItem>
                             )}
                             {canIssueTokens && (
                               <DropdownMenuItem onClick={() => setProxyToRotate(proxy)}>
                                 <RefreshCwIcon />
-                                Rotate Proxy Token
+                                轮换代理令牌
                               </DropdownMenuItem>
                             )}
                             {canRevokeProxies && (
@@ -450,7 +450,7 @@ export const AgentVaultProxiesPage = () => {
                                 onClick={() => setProxyToRevoke(proxy)}
                               >
                                 <BanIcon />
-                                Revoke Access
+                                撤销访问
                               </DropdownMenuItem>
                             )}
                             {canDeleteProxies && (
@@ -459,7 +459,7 @@ export const AgentVaultProxiesPage = () => {
                                 onClick={() => setProxyToDelete(proxy)}
                               >
                                 <TrashIcon />
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>
@@ -521,15 +521,13 @@ export const AgentVaultProxiesPage = () => {
             <AlertDialogMedia>
               <TriangleAlertIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Rotate Token for &quot;{proxyToRotate?.name}&quot;</AlertDialogTitle>
+            <AlertDialogTitle>轮换令牌 "{proxyToRotate?.name}&quot;</AlertDialogTitle>
             <AlertDialogDescription>
-              The current token will stop working, and the proxy gets a new certificate authority.
-              Restart the proxy with the new token. Agents that pin the proxy&apos;s fingerprint
-              need the new one.
+              当前令牌将会失效，且代理将获取新的证书颁发机构。请使用新令牌重启代理。固定了代理指纹的 Agent 需要更新为新指纹。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={rotateProxyToken.isPending}
@@ -538,7 +536,7 @@ export const AgentVaultProxiesPage = () => {
                 await handleRotate();
               }}
             >
-              Rotate
+              轮换
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -549,8 +547,8 @@ export const AgentVaultProxiesPage = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setProxyToRevoke(null);
         }}
-        title={`Revoke "${proxyToRevoke?.name}"`}
-        description="The proxy will stop adding credentials to requests. To bring it back, rotate its token."
+        title={`吊销“${proxyToRevoke?.name}”`}
+        description="代理将停止向请求添加凭据。如需恢复，请轮换其令牌。"
         confirmKey={proxyToRevoke?.name ?? ""}
         confirmLabel="Revoke Access"
         isPending={revokeProxy.isPending}
@@ -562,8 +560,8 @@ export const AgentVaultProxiesPage = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setProxyToDelete(null);
         }}
-        title={`Delete "${proxyToDelete?.name}"`}
-        description="The proxy will stop adding credentials to requests. This cannot be undone."
+        title={`删除“${proxyToDelete?.name}”`}
+        description="代理将停止向请求添加凭据。此操作无法撤销。"
         confirmKey={proxyToDelete?.name ?? ""}
         isPending={deleteProxy.isPending}
         onConfirm={handleDelete}

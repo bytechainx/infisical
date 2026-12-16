@@ -170,7 +170,7 @@ const AttributeListEditor = <T extends string>({
             </Select>
             {allowsRequestReferences ? (
               <RequestReferenceCombobox
-                aria-label="Default value"
+                aria-label="默认值"
                 placeholder={getPlaceholder(entry.type)}
                 referenceHint={`Uses the request's common name, if it's a valid ${COMMON_NAME_SAN_TYPE_NOUNS[entry.type as CertSubjectAlternativeNameType]}.`}
                 value={entry.value}
@@ -195,7 +195,7 @@ const AttributeListEditor = <T extends string>({
             <IconButton
               type="button"
               variant="ghost"
-              aria-label="Remove entry"
+              aria-label="移除条目"
               onClick={() => onItemsChange(items.filter((_, i) => i !== index))}
             >
               <Trash2 />
@@ -261,7 +261,7 @@ const KeyUsageGrid = ({
               className="flex cursor-pointer items-center gap-2 text-sm text-foreground"
             >
               {option.label}
-              {isRequired && <span className="text-xs text-muted">(Required)</span>}
+              {isRequired && <span className="text-xs text-muted">（必填）</span>}
             </label>
           </div>
         );
@@ -269,8 +269,7 @@ const KeyUsageGrid = ({
     </div>
     {blockedUsages.length > 0 && (
       <FieldDescription className="mt-3">
-        Post-quantum and composite keys can only sign, so encryption and key agreement usages
-        aren&apos;t available.
+        后量子和复合密钥仅支持签名，因此加密和密钥协商用途不可用。
       </FieldDescription>
     )}
     {hint && <FieldDescription className="mt-3">{hint}</FieldDescription>}
@@ -401,7 +400,7 @@ export const ProfileDefaultsStep = ({
             <FileBadge />
           </EmptyMedia>
           <EmptyTitle>
-            Select a certificate policy on the Issuer step to configure defaults.
+            在“颁发者”步骤中选择证书策略以配置默认值。
           </EmptyTitle>
         </EmptyHeader>
       </Empty>
@@ -418,7 +417,7 @@ export const ProfileDefaultsStep = ({
           control={control}
           render={({ field, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Time to Live (TTL) in Days</FieldLabel>
+              <FieldLabel>生存时间 (TTL)（天）</FieldLabel>
               <FieldContent>
                 <Input
                   type="number"
@@ -433,8 +432,8 @@ export const ProfileDefaultsStep = ({
                 />
                 <FieldDescription>
                   {isAwsAcmPublicCa
-                    ? "AWS ACM Public CA issues certificates with a fixed 198-day validity. This field cannot be changed."
-                    : "Fallback validity period used when not explicitly specified in a certificate request. Leave empty for no TTL default."}
+                    ? "AWS ACM Public CA 签发的证书具有固定的 198 天有效期。此字段不可更改。"
+                    : "当证书请求中未显式指定时使用的回退有效期。留空则不设置默认 TTL。"}
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>
@@ -445,9 +444,9 @@ export const ProfileDefaultsStep = ({
 
       {policyConstraints.shouldShowSubjectSection && (
         <AttributeListEditor<CertSubjectAttributeType>
-          title="Subject Attributes"
-          description="Default subject attribute values applied when a request omits them."
-          emptyMessage="No subject attribute defaults configured."
+          title="主题属性"
+          description="当请求未指定时应用的默认主题属性值。"
+          emptyMessage="未配置主题属性默认值。"
           keyPrefix="def-attr-"
           selectTriggerClassName="w-52"
           items={watchedDefaultSubjectAttrs}
@@ -475,9 +474,9 @@ export const ProfileDefaultsStep = ({
 
       {policyConstraints.shouldShowSanSection && (
         <AttributeListEditor<CertSubjectAlternativeNameType>
-          title="Subject Alternative Names"
-          description="Default subject alternative names applied when a request omits them."
-          emptyMessage="No SAN defaults configured."
+          title="使用者备用名称"
+          description="当请求未指定时应用的默认主题备用名称。"
+          emptyMessage="未配置 SAN 默认值。"
           keyPrefix="def-san-"
           selectTriggerClassName="w-40"
           items={watchedDefaultSans}
@@ -507,13 +506,13 @@ export const ProfileDefaultsStep = ({
         policyConstraints.allowedKeyAlgorithms.length > 0) && (
         <div>
           <SectionHeading
-            title="Algorithms"
-            description="Default signature and key algorithms applied when a request omits them."
+            title="算法"
+            description="当请求未指定时应用的默认签名算法和密钥算法。"
           />
           <div className="mt-4 flex gap-3">
             {!isExternalAdcsCa && policyConstraints.allowedSignatureAlgorithms.length > 0 && (
               <Field className="flex-1">
-                <FieldLabel>Signature Algorithm</FieldLabel>
+                <FieldLabel>签名算法</FieldLabel>
                 <FieldContent>
                   <Select
                     value={watchedDefaultSigAlg ?? NO_DEFAULT}
@@ -525,7 +524,7 @@ export const ProfileDefaultsStep = ({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value={NO_DEFAULT}>No default</SelectItem>
+                      <SelectItem value={NO_DEFAULT}>无默认值</SelectItem>
                       {policyConstraints.allowedSignatureAlgorithms.map((option) => {
                         const incompatibilityReason =
                           getFipsReason(option.value) ??
@@ -569,7 +568,7 @@ export const ProfileDefaultsStep = ({
             )}
             {policyConstraints.allowedKeyAlgorithms.length > 0 && (
               <Field className="flex-1">
-                <FieldLabel>Key Algorithm</FieldLabel>
+                <FieldLabel>密钥算法</FieldLabel>
                 <FieldContent>
                   <Select
                     value={watchedDefaultKeyAlg ?? NO_DEFAULT}
@@ -581,7 +580,7 @@ export const ProfileDefaultsStep = ({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value={NO_DEFAULT}>No default</SelectItem>
+                      <SelectItem value={NO_DEFAULT}>无默认值</SelectItem>
                       {policyConstraints.allowedKeyAlgorithms.map((option) => {
                         const incompatibilityReason =
                           getFipsReason(option.value) ??
@@ -628,8 +627,8 @@ export const ProfileDefaultsStep = ({
 
       {!isExternalAdcsCa && filteredKeyUsages.length > 0 && (
         <KeyUsageGrid
-          title="Key Usages"
-          description="Key usages applied by default to issued certificates."
+          title="密钥用途"
+          description="默认应用于已签发证书的密钥用法。"
           idPrefix="def-ku-"
           options={filteredKeyUsages}
           requiredUsages={policyConstraints.requiredKeyUsages}
@@ -646,8 +645,8 @@ export const ProfileDefaultsStep = ({
 
       {!isExternalAdcsCa && filteredExtendedKeyUsages.length > 0 && (
         <KeyUsageGrid
-          title="Extended Key Usages"
-          description="Extended key usages applied by default to issued certificates."
+          title="扩展密钥用途"
+          description="默认应用于已签发证书的扩展密钥用法。"
           idPrefix="def-eku-"
           options={filteredExtendedKeyUsages}
           requiredUsages={policyConstraints.requiredExtendedKeyUsages}
@@ -659,8 +658,8 @@ export const ProfileDefaultsStep = ({
       {!isExternalAdcsCa && policyConstraints.policyAllowsCA && (
         <div>
           <SectionHeading
-            title="Basic Constraints"
-            description="Control whether issued certificates act as a CA by default."
+            title="基本约束"
+            description="控制所签发的证书默认是否作为 CA。"
           />
           <div className="mt-4 space-y-4">
             <Controller
@@ -680,9 +679,9 @@ export const ProfileDefaultsStep = ({
                     }}
                   />
                   <span className="text-sm text-foreground">
-                    Issue as Certificate Authority
+                    作为证书颁发机构签发
                     <span className="mt-1 block text-xs text-muted">
-                      Certificates will default to the CA:TRUE extension.
+                      证书将默认包含 CA:TRUE 扩展。
                     </span>
                   </span>
                 </div>
@@ -695,13 +694,13 @@ export const ProfileDefaultsStep = ({
                 name="defaults.basicConstraints.pathLength"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel>Path Length</FieldLabel>
+                    <FieldLabel>路径长度</FieldLabel>
                     <FieldContent>
                       <Input
                         {...field}
                         type="number"
                         min={0}
-                        placeholder="Leave empty for no constraint"
+                        placeholder="留空表示无限制"
                         isError={Boolean(error)}
                         value={field.value ?? ""}
                         onChange={(e) => {
@@ -715,7 +714,7 @@ export const ProfileDefaultsStep = ({
                         }}
                       />
                       <FieldDescription>
-                        How many sub-CA levels can exist below this certificate.
+                        此证书下允许存在多少级子 CA。
                       </FieldDescription>
                       <FieldError errors={[error]} />
                     </FieldContent>

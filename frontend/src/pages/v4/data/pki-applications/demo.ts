@@ -221,7 +221,7 @@ const legacyAlerts = createFixtureStore<TPkiAlertV2[]>([
     projectId: DEMO_PROJECT_ID,
     applicationId: PAYMENTS,
     name: "payments-expiry-email",
-    description: "Created before application alerting moved to the shared alert channels.",
+    description: "创建于应用告警迁移到共享告警通道之前。",
     eventType: PkiAlertEventTypeV2.EXPIRATION,
     alertBefore: "14d",
     filters: [],
@@ -499,11 +499,11 @@ export const pkiApplicationsDemo: PkiApplicationsAdapter = {
     demoCertificateRequests.update((current) =>
       current.map((entry) =>
         entry.id === requestId
-          ? { ...entry, status: "failed", errorMessage: "Cancelled by a member" }
+          ? { ...entry, status: "failed", errorMessage: "已被成员取消" }
           : entry
       )
     );
-    return { status: "failed", cancelled: true, errorMessage: "Cancelled by a member" };
+    return { status: "failed", cancelled: true, errorMessage: "已被成员取消" };
   }),
   useTriggerRequestValidation: fixtureMutation(() => ({
     status: CertificateRequestStatus.PENDING_VALIDATION,

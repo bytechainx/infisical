@@ -12,10 +12,10 @@ export const RenderSyncOptionsSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Auto Redeploy Services</DetailLabel>
+      <DetailLabel>自动重新部署服务</DetailLabel>
       <DetailValue>
         <Badge variant={autoRedeployServices ? "success" : "danger"}>
-          {autoRedeployServices ? "Enabled" : "Disabled"}
+          {autoRedeployServices ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>

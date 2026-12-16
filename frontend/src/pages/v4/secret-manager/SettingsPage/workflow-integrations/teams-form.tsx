@@ -25,13 +25,13 @@ type TeamsDraft = {
 const NOTIFICATIONS = [
   {
     key: "secretRequest",
-    title: "Secret approval requests",
-    description: "Send a notification when a secret approval request is opened."
+    title: "密钥审批请求",
+    description: "当密钥审批请求发起时发送通知。"
   },
   {
     key: "accessRequest",
-    title: "Access requests",
-    description: "Send a notification when an access request is opened."
+    title: "访问请求",
+    description: "当访问请求发起时发送通知。"
   }
 ] as const;
 
@@ -117,10 +117,10 @@ const TeamsEditor = ({
       onSubmit={submit}
     >
       {hasIntegrations ? (
-        <Field wide label="Microsoft Teams integration" error={integrationError}>
+        <Field wide label="Microsoft Teams 集成" error={integrationError}>
           <Combobox
-            label="Microsoft Teams integration"
-            placeholder="Select an integration"
+            label="Microsoft Teams 集成"
+            placeholder="选择集成"
             value={draft.integrationId}
             invalid={Boolean(integrationError)}
             options={integrations.map((entry) => ({ value: entry.id, label: entry.slug }))}
@@ -150,10 +150,10 @@ const TeamsEditor = ({
               />
               {notification.enabled && (
                 <>
-                  <Field wide label="Team" error={errors.team}>
+                  <Field wide label="团队" error={errors.team}>
                     <Combobox
-                      label="Team"
-                      placeholder={teams.isPending ? "Loading teams" : "Select a team"}
+                      label="团队"
+                      placeholder={teams.isPending ? "正在加载团队" : "选择团队"}
                       value={notification.teamId}
                       invalid={Boolean(errors.team)}
                       options={sortedTeams.map((team) => ({
@@ -163,10 +163,10 @@ const TeamsEditor = ({
                       onChange={(teamId) => set(key, { teamId, channelIds: [] })}
                     />
                   </Field>
-                  <Field wide label="Channels" error={errors.channels}>
+                  <Field wide label="频道" error={errors.channels}>
                     <MultiSelect
-                      label="Channels"
-                      placeholder={notification.teamId ? "Select channels" : "Select a team first"}
+                      label="频道"
+                      placeholder={notification.teamId ? "选择频道" : "请先选择团队"}
                       disabled={!notification.teamId}
                       invalid={Boolean(errors.channels)}
                       options={channelOptions}

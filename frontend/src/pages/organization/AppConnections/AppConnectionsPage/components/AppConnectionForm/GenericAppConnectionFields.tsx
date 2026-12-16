@@ -51,7 +51,7 @@ export const GenericAppConnectionsFields = () => {
   return (
     <>
       <Field className="mb-4">
-        <FieldLabel htmlFor="app-connection-name">Name</FieldLabel>
+        <FieldLabel htmlFor="app-connection-name">名称</FieldLabel>
         <Input
           id="app-connection-name"
           autoFocus
@@ -61,18 +61,18 @@ export const GenericAppConnectionsFields = () => {
           {...register("name")}
           autoComplete="off"
         />
-        {!errors.name?.message && <FieldDescription>Must be slug-friendly.</FieldDescription>}
+        {!errors.name?.message && <FieldDescription>必须符合 slug 格式要求。</FieldDescription>}
         <FieldError errors={[errors.name]} />
       </Field>
       <Field className="mb-4">
         <FieldLabel htmlFor="app-connection-description">
-          Description <span className="text-muted">(optional)</span>
+          描述 <span className="text-muted">（可选）</span>
         </FieldLabel>
         <TextArea
           id="app-connection-description"
           className="resize-none"
           rows={2}
-          placeholder="Connection description..."
+          placeholder="连接描述..."
           isError={Boolean(errors.description?.message)}
           {...register("description")}
         />

@@ -33,15 +33,15 @@ export const DeleteTemplateModal = ({
       <AlertDialog open={isOpen} onOpenChange={onOpenChange}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${templateName}"`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${templateName}”`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This template is used by {accountCount} account{accountCount === 1 ? "" : "s"}. Update{" "}
-              {accountCount === 1 ? "it" : "them"} to use a different template or delete{" "}
-              {accountCount === 1 ? "it" : "them"} before this template can be deleted.
+              此模板正被以下对象使用： {accountCount} 账户{accountCount === 1 ? "" : "s"}。更新{" "}
+              {accountCount === 1 ? "它" : "它们"} 以使用其他模板或删除{" "}
+              {accountCount === 1 ? "它" : "它们"} 然后才能删除此模板。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>关闭</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -52,8 +52,8 @@ export const DeleteTemplateModal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete "${templateName}"`}
-      description="This permanently deletes the template. This cannot be undone."
+      title={`删除“${templateName}”`}
+      description="这将永久删除该模板。此操作无法撤销。"
       confirmKey={templateName}
       isPending={isDeleting}
       onConfirm={() => {

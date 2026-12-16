@@ -64,7 +64,7 @@ export const RailwaySyncFields = () => {
               id="secret-sync-railway-project-id-label"
               htmlFor="secret-sync-railway-project-id"
             >
-              Select a project
+              选择项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -81,7 +81,7 @@ export const RailwaySyncFields = () => {
                   setValue("destinationConfig.projectName", v?.name ?? "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -102,7 +102,7 @@ export const RailwaySyncFields = () => {
               id="secret-sync-railway-environment-id-label"
               htmlFor="secret-sync-railway-environment-id"
             >
-              Select an environment
+              选择环境
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -119,7 +119,7 @@ export const RailwaySyncFields = () => {
                   setValue("destinationConfig.environmentName", v?.name ?? "");
                 }}
                 options={environments}
-                placeholder="Select an environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -141,13 +141,13 @@ export const RailwaySyncFields = () => {
               id="secret-sync-railway-service-id-label"
               htmlFor="secret-sync-railway-service-id"
             >
-              Select a service
+              选择服务
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  By default secrets are created as shared variables in Railway.
+                  默认情况下，密钥会在 Railway 中作为共享变量创建。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -170,14 +170,14 @@ export const RailwaySyncFields = () => {
                   setValue("destinationConfig.serviceName", v?.name ?? "");
                 }}
                 options={services}
-                placeholder="Select a service..."
+                placeholder="选择服务..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
                 modal
               />
               <FieldDescription id="secret-sync-railway-service-id-description">
-                Scope your secrets to a specific service within the environment.
+                将您的密钥作用域限定为环境中的特定服务。
               </FieldDescription>
               <FieldError id="secret-sync-railway-service-id-error" errors={[error]} />
             </FieldContent>

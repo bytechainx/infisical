@@ -42,7 +42,7 @@ const useNow = (active: boolean) => {
 
 const methods = [
   { value: "cli", label: "CLI" },
-  { value: "systemd", label: "System service" }
+  { value: "systemd", label: "系统服务" }
 ];
 
 export const DeployCard = ({
@@ -71,21 +71,21 @@ export const DeployCard = ({
     ? `--enroll-method=aws --kmip-server-id=${server.id} --domain=${siteUrl()}`
     : `--enroll-method=token --token=${enrollment?.token ?? ""} --domain=${siteUrl()}`;
   const expiryBadge = enrollment ? (
-    <Badge tone={expired ? "bad" : "outline"}>{expiry ?? "Expired"}</Badge>
+    <Badge tone={expired ? "bad" : "outline"}>{expiry ?? "已过期"}</Badge>
   ) : undefined;
 
   let body;
   if (!canEdit)
     body = (
-      <Alert tone="warn" title="Access restricted">
-        You don&apos;t have permission to generate KMIP server deployment commands.
+      <Alert tone="warn" title="访问受限">
+        您无权生成 KMIP 服务器部署命令。
       </Alert>
     );
   else if (!showCommands)
     body = (
       <span className={css.start}>
         <Button variant="outline" icon="terminal" loading={minting} onClick={onGenerate}>
-          Generate deploy command
+          生成部署命令
         </Button>
       </span>
     );
@@ -94,7 +94,7 @@ export const DeployCard = ({
       <Stack gap={16}>
         {method === "cli" ? (
           <CodeBlock
-            label="Command"
+            label="命令"
             code={`infisical kmip start ${server.name} ${args}`}
             copyable={!expired}
             copyLabel="Copy command"
@@ -103,24 +103,24 @@ export const DeployCard = ({
         ) : (
           <>
             <CodeBlock
-              label="Install service"
+              label="安装服务"
               code={`sudo infisical kmip systemd install ${server.name} ${args}`}
               copyable={!expired}
               copyLabel="Copy install command"
               actions={expiryBadge}
             />
-            <CodeBlock label="Start service" code={START_SERVICE} copyLabel="Copy start command" />
+            <CodeBlock label="启动服务" code={START_SERVICE} copyLabel="Copy start command" />
           </>
         )}
         <span className={css.note}>
           {isAws
-            ? "The host needs AWS credentials whose principal matches the allowlist. The certificate configuration is read from this server's settings."
-            : "The enrollment token can be used once. The certificate configuration is read from this server's settings."}
+            ? "主机需要拥有与允许列表匹配的主体的 AWS 凭据。证书配置将从此服务器的设置中读取。"
+            : "注册令牌仅可使用一次。证书配置将从此服务器的设置中读取。"}
         </span>
         {!isAws && (
           <span className={css.start}>
             <Button variant="outline" icon="sync" loading={minting} onClick={onGenerate}>
-              Regenerate command
+              重新生成命令
             </Button>
           </span>
         )}
@@ -130,13 +130,13 @@ export const DeployCard = ({
   return (
     <Card
       variant="framed"
-      title="Deployment"
+      title="部署"
       badges={<DocumentationLink href={KMIP_CLI_DOCS} subject="Infisical CLI" />}
       action={
         showCommands ? (
           <Tabs
             variant="segmented"
-            label="Deployment method"
+            label="部署方式"
             tabs={methods}
             value={method}
             onChange={setMethod}
@@ -152,16 +152,16 @@ export const DeployCard = ({
 export const ConnectClientsCard = () => (
   <Card
     variant="framed"
-    title="Connecting KMIP clients"
+    title="连接 KMIP 客户端"
     badges={<DocumentationLink href={KMIP_CLIENT_DOCS} subject="KMIP clients" />}
     hint="Clients connect with a client certificate and are managed per KMS project."
   >
     <ol className={css.steps}>
-      <li className={css.step}>Deploy this KMIP server on a target host.</li>
-      <li className={css.step}>Create a KMIP client in a KMS project&apos;s KMIP page.</li>
-      <li className={css.step}>Generate a client certificate for that client.</li>
+      <li className={css.step}>在目标主机上部署此 KMIP 服务器。</li>
+      <li className={css.step}>在 KMS 项目的 KMIP 页面中创建 KMIP 客户端。</li>
+      <li className={css.step}>为该客户端生成客户端证书。</li>
       <li className={css.step}>
-        Point your KMIP application at the server address using the client certificate.
+        使用客户端证书将您的 KMIP 应用指向服务器地址。
       </li>
     </ol>
   </Card>

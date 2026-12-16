@@ -142,18 +142,17 @@ export const SessionLogSection = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Session Logs
+            会话日志
             <DocumentationLinkBadge href={AgentVaultDocsUrls.sessionLogs} />
           </CardTitle>
           <CardDescription>
-            Requests your agents make through a proxy, encrypted and kept in default storage or in a
-            bucket you own.
+            您的 Agent 通过代理发起的请求，经加密后存储在默认存储或您自己的存储桶中。
           </CardDescription>
           <CardAction>
             <ButtonGroup>
               {canEditSettings && (
                 <Button variant="av" isDisabled={isPending} onClick={() => setIsModalOpen(true)}>
-                  {settings ? "Configure" : "Set Up Session Logs"}
+                  {settings ? "配置" : "设置会话日志"}
                 </Button>
               )}
               {hasConnectionMenu && (
@@ -161,7 +160,7 @@ export const SessionLogSection = () => {
                   <DropdownMenuTrigger asChild>
                     <IconButton
                       variant="av"
-                      aria-label="Connection options"
+                      aria-label="连接选项"
                       className="border-l-transparent"
                     >
                       <ChevronDownIcon />
@@ -177,14 +176,13 @@ export const SessionLogSection = () => {
                               onClick={() => setIsEditCredentialsOpen(true)}
                             >
                               <AsteriskIcon />
-                              Edit AWS Credentials
+                              编辑 AWS 凭据
                             </DropdownMenuItem>
                           </div>
                         </TooltipTrigger>
                         {isOrgConnection && (
                           <TooltipContent side="left">
-                            Session logs use an organization connection. Edit its credentials under
-                            Integrations.
+                            会话日志使用组织连接。请在“集成”下编辑其凭据。
                           </TooltipContent>
                         )}
                       </Tooltip>
@@ -192,7 +190,7 @@ export const SessionLogSection = () => {
                     {canReadAppConnections && (
                       <DropdownMenuItem onClick={() => setIsConnectionsSheetOpen(true)}>
                         <PlugIcon />
-                        Manage Connections
+                        管理连接
                       </DropdownMenuItem>
                     )}
                   </DropdownMenuContent>
@@ -209,45 +207,45 @@ export const SessionLogSection = () => {
             {!isPending && settings && (
               <DetailGroup className="flex-row flex-wrap gap-x-8">
                 <Detail>
-                  <DetailLabel>Status</DetailLabel>
+                  <DetailLabel>状态</DetailLabel>
                   <DetailValue>
                     <Badge variant={isEnabled ? "success" : "neutral"}>
-                      {isEnabled ? "Enabled" : "Disabled"}
+                      {isEnabled ? "已启用" : "已禁用"}
                     </Badge>
                   </DetailValue>
                 </Detail>
                 {settings.enabled && (
                   <Detail>
-                    <DetailLabel>Storage</DetailLabel>
-                    <DetailValue>{external ? "External storage" : "Default storage"}</DetailValue>
+                    <DetailLabel>存储</DetailLabel>
+                    <DetailValue>{external ? "外部存储" : "默认存储"}</DetailValue>
                   </Detail>
                 )}
                 {external && (
                   <>
                     <Detail>
-                      <DetailLabel>Connection</DetailLabel>
+                      <DetailLabel>连接</DetailLabel>
                       <DetailValue className="flex items-center gap-2">
                         {connectionName && (
                           <ProviderIcon
-                            alt={`${AWS_CONNECTION.name} connection`}
+                            alt={`${AWS_CONNECTION.name} 连接`}
                             icon={AWS_CONNECTION.image}
                             className="w-4 shrink-0"
                           />
                         )}
-                        {connectionName ?? "None"}
+                        {connectionName ?? "无"}
                       </DetailValue>
                     </Detail>
                     <Detail>
-                      <DetailLabel>Region</DetailLabel>
+                      <DetailLabel>区域</DetailLabel>
                       <DetailValue>{external.region}</DetailValue>
                     </Detail>
                     <Detail>
-                      <DetailLabel>Bucket</DetailLabel>
+                      <DetailLabel>存储桶</DetailLabel>
                       <DetailValue>{external.bucket}</DetailValue>
                     </Detail>
                     <Detail>
-                      <DetailLabel>Key Prefix</DetailLabel>
-                      <DetailValue>{external.keyPrefix || "None"}</DetailValue>
+                      <DetailLabel>密钥前缀</DetailLabel>
+                      <DetailValue>{external.keyPrefix || "无"}</DetailValue>
                     </Detail>
                   </>
                 )}

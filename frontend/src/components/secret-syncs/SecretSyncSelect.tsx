@@ -47,7 +47,7 @@ const ProviderCard = ({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex h-9 w-9 items-center justify-center rounded-md bg-surface-hover">
-          <ProviderIcon icon={image} alt={`${name} logo`} className="h-6 w-6 object-contain" />
+          <ProviderIcon icon={image} alt={`${name} 徽标`} className="h-6 w-6 object-contain" />
         </div>
         <span className="text-[10px] font-medium tracking-wider text-muted uppercase">
           {category}
@@ -125,7 +125,7 @@ export const SecretSyncSelect = ({ onSelect, onEnterpriseUpgrade }: Props) => {
     return (
       <div className="flex h-full flex-col items-center justify-center py-10">
         <Loader2Icon className="size-8 animate-spin text-accent" />
-        <p className="mt-4 text-sm text-muted">Loading options...</p>
+        <p className="mt-4 text-sm text-muted">正在加载选项...</p>
       </div>
     );
   }
@@ -139,7 +139,7 @@ export const SecretSyncSelect = ({ onSelect, onEnterpriseUpgrade }: Props) => {
         <InputGroupInput
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search providers — AWS, Vercel, GitHub Actions, Vault..."
+          placeholder="搜索提供方 — AWS、Vercel、GitHub Actions、Vault..."
         />
       </InputGroup>
 
@@ -161,8 +161,8 @@ export const SecretSyncSelect = ({ onSelect, onEnterpriseUpgrade }: Props) => {
                 <EmptyMedia variant="icon">
                   <Search />
                 </EmptyMedia>
-                <EmptyTitle>No matching providers</EmptyTitle>
-                <EmptyDescription>Try a different search term.</EmptyDescription>
+                <EmptyTitle>无匹配的提供商</EmptyTitle>
+                <EmptyDescription>试试其他搜索词。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}
@@ -171,7 +171,7 @@ export const SecretSyncSelect = ({ onSelect, onEnterpriseUpgrade }: Props) => {
         <>
           {popularOptions.length > 0 && (
             <section>
-              <SectionLabel>Popular</SectionLabel>
+              <SectionLabel>热门</SectionLabel>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {popularOptions.map((option) => (
                   <ProviderCard
@@ -184,7 +184,7 @@ export const SecretSyncSelect = ({ onSelect, onEnterpriseUpgrade }: Props) => {
             </section>
           )}
           <section>
-            <SectionLabel>All providers</SectionLabel>
+            <SectionLabel>所有提供商</SectionLabel>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {(secretSyncOptions ?? []).map((option) => (
                 <ProviderCard

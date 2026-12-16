@@ -35,7 +35,7 @@ export const IntegrationsListPage = () => {
 
   return (
     <>
-      <PageTitle title="Integrations" />
+      <PageTitle title="集成" />
       <meta property="og:image" content="/images/message.png" />
       <meta property="og:title" content="Manage your certificates in seconds" />
       <meta name="og:description" content="Sync and manage PKI certificates across services" />
@@ -43,8 +43,8 @@ export const IntegrationsListPage = () => {
         <div className="mb-8 flex flex-col">
           <PageHeader
             scope={ProjectType.CertificateManager}
-            title="Integrations"
-            description="Manage integrations with third-party certificate services."
+            title="集成"
+            description="管理与第三方证书服务的集成。"
           />
           <Tabs orientation="vertical" value={currentTab} onValueChange={updateSelectedTab}>
             <TabsContent value={IntegrationsListPageTabs.AppConnections}>

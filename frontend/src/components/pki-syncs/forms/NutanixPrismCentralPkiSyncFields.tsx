@@ -64,20 +64,20 @@ export const NutanixPrismCentralPkiSyncFields = () => {
           return (
             <Field className="mb-4">
               <FieldLabel>
-                Target Cluster
+                目标集群
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Nutanix cluster that will receive the certificate.
+                    将接收该证书的 Nutanix 集群。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               {connectionId && isLoadingClusters ? (
                 <div className="flex items-center gap-2 py-2 text-sm text-muted">
                   <Loader2Icon className="size-4 animate-spin" />
-                  Loading clusters...
+                  正在加载集群...
                 </div>
               ) : (
                 <Select
@@ -91,7 +91,7 @@ export const NutanixPrismCentralPkiSyncFields = () => {
                 >
                   <SelectTrigger className="w-full" isError={Boolean(combinedError)}>
                     <SelectValue
-                      placeholder={connectionId ? "Select a cluster" : "Select a connection first"}
+                      placeholder={connectionId ? "选择集群" : "请先选择一个连接"}
                     />
                   </SelectTrigger>
                   <SelectContent position="popper">

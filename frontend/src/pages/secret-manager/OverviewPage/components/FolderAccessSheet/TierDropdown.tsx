@@ -77,7 +77,7 @@ const TierOptions = ({
           {tier.description}
         </p>
       </div>
-      {activeTier === tier.value && <CheckIcon aria-label="Current tier" />}
+      {activeTier === tier.value && <CheckIcon aria-label="当前套餐层级" />}
     </DropdownMenuItem>
   ));
 
@@ -131,14 +131,14 @@ export const TierDropdown = ({
     const isFromRoot = isRootFolderPath(inherited.sourcePath);
     return (
       <DropdownMenuContent align="end" className="w-80">
-        <DropdownMenuLabel>Inherited</DropdownMenuLabel>
+        <DropdownMenuLabel>已继承</DropdownMenuLabel>
         <div className="flex items-center gap-1.5 px-2 py-1 text-sm">
           <span className="font-medium">{FOLDER_ROLE_TIER_LABELS[inherited.tier]}</span>
           {isFromRoot ? (
-            <span className="text-muted">from environment permissions</span>
+            <span className="text-muted">来自环境权限</span>
           ) : (
             <span className="min-w-0 truncate text-muted">
-              from <span className="font-mono">{inherited.sourcePath}</span>
+              来自 <span className="font-mono">{inherited.sourcePath}</span>
             </span>
           )}
 
@@ -150,21 +150,21 @@ export const TierDropdown = ({
         </div>
         <p className="px-2 pb-1.5 text-xs leading-4 break-words text-muted">
           {isFromRoot
-            ? "This role was applied to the full environment and all of its subfolders. To change or remove it, edit it on the environment layer permissions."
-            : `This role was applied to ${inherited.sourcePath} and all of its subfolders. To change or remove it, edit it on ${inherited.sourcePath}.`}
+            ? "此角色已应用于整个环境及其所有子文件夹。如需更改或移除，请在环境层级权限中进行编辑。"
+            : `此角色已应用到 ${inherited.sourcePath} 及其所有子文件夹。如需更改或移除，请在 ${inherited.sourcePath} 上编辑。`}
         </p>
         {inherited.onManage && (
           <DropdownMenuItem onClick={inherited.onManage}>
             <CornerLeftUpIcon />
             {isFromRoot ? (
-              "Manage Environment Permissions"
+              "管理环境权限"
             ) : (
-              <span className="min-w-0 truncate">Manage Access on {inherited.sourcePath}</span>
+              <span className="min-w-0 truncate">管理以下对象的访问权限： {inherited.sourcePath}</span>
             )}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>Add a Role on This Folder</DropdownMenuLabel>
+        <DropdownMenuLabel>在此文件夹上添加角色</DropdownMenuLabel>
         <TierOptions
           onSelectTier={onSelectTier}
           isPending={isPending}

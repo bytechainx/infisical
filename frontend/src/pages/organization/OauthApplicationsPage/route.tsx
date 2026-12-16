@@ -36,7 +36,7 @@ export const Route = createFileRoute(
     return {
       breadcrumbs: [
         {
-          label: "OAuth Applications"
+          label: "OAuth 应用"
         }
       ]
     };

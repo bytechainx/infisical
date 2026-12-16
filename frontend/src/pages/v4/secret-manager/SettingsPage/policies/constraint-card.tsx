@@ -64,7 +64,7 @@ export const ConstraintCard = ({
           iconOnly
           onClick={onRemove}
         >
-          Remove constraint
+          移除约束
         </Button>
       }
     >
@@ -76,8 +76,8 @@ export const ConstraintCard = ({
             render={({ field: { value, onChange } }) => (
               <Switch
                 layout="row"
-                label="Other secrets in scope"
-                description="Reject values currently used by other secrets in this rule's scope."
+                label="作用域内的其他密钥"
+                description="拒绝此规则作用域内其他密钥当前正在使用的值。"
                 checked={Boolean(value)}
                 onCheckedChange={onChange}
               />
@@ -91,8 +91,8 @@ export const ConstraintCard = ({
                 <Field error={error?.message} wide>
                   <Switch
                     layout="row"
-                    label="This secret's previous versions"
-                    description="Reject values this secret held before."
+                    label="此密钥的历史版本"
+                    description="拒绝此密钥之前曾使用过的值。"
                     checked={Boolean(value)}
                     onCheckedChange={onChange}
                   />
@@ -104,7 +104,7 @@ export const ConstraintCard = ({
                     render={({ field, fieldState: { error: valueError } }) => (
                       <Field
                         label={option?.valueLabel}
-                        description={`How many previous versions the new value must differ from, up to ${MAX_PREVENT_VALUE_REUSE_VERSIONS}.`}
+                        description={`新值必须与多少个历史版本不同，最多 ${MAX_PREVENT_VALUE_REUSE_VERSIONS} 个。`}
                         error={valueError?.message}
                       >
                         <Input
@@ -133,7 +133,7 @@ export const ConstraintCard = ({
       ) : (
         <div className={styles.constraintFields}>
           {isGeneratedCredentialRule ? (
-            <Field label="Applies to" wide>
+            <Field label="应用于" wide>
               <Input value={TARGET_LABELS[ConstraintTarget.GeneratedPassword]} readOnly />
             </Field>
           ) : (
@@ -141,9 +141,9 @@ export const ConstraintCard = ({
               control={control}
               name={`enforcement.constraints.${index}.appliesTo`}
               render={({ field: { value, onChange } }) => (
-                <Field label="Applies to" wide>
+                <Field label="应用于" wide>
                   <Select
-                    label="Applies to"
+                    label="应用于"
                     value={value}
                     onChange={onChange}
                     options={availableFirst(

@@ -49,7 +49,7 @@ export const products = [
     type: ProjectType.SecretManager,
     slug: "secret-management",
     keywords: ["sm", "secrets", "secret manager"],
-    label: "Secrets Management",
+    label: "密钥管理",
     sidebarLabel: "Secrets Management",
     icon: "key",
     folder: "folder-secrets",
@@ -60,7 +60,7 @@ export const products = [
     type: ProjectType.CertificateManager,
     slug: "cert-manager",
     keywords: ["cert", "certs", "certificates", "certificate manager", "pki", "tls"],
-    label: "Certificate Management",
+    label: "证书管理",
     sidebarLabel: "Certificates (PKI)",
     icon: "cert",
     folder: "folder-cert",
@@ -71,7 +71,7 @@ export const products = [
     type: ProjectType.KMS,
     slug: "kms",
     keywords: ["kms", "keys", "encryption"],
-    label: "Key Management (KMS)",
+    label: "密钥管理 (KMS)",
     sidebarLabel: "Keys (KMS)",
     icon: "keyhole",
     folder: "folder-kms",
@@ -82,7 +82,7 @@ export const products = [
     type: ProjectType.SecretScanning,
     slug: "secret-scanning",
     keywords: ["scanning", "leaks", "findings"],
-    label: "Secret Scanning",
+    label: "密钥扫描",
     sidebarLabel: "Secret Scanning",
     icon: "scan-key",
     folder: "folder-scanning",
@@ -93,7 +93,7 @@ export const products = [
     type: ProjectType.PAM,
     slug: "pam",
     keywords: ["pam", "privileged access"],
-    label: "Privileged Access Management",
+    label: "特权访问管理 (PAM)",
     sidebarLabel: "Privileged Access (PAM)",
     icon: "terminal-key",
     folder: "folder-pam",
@@ -104,7 +104,7 @@ export const products = [
     type: ProjectType.AgentVault,
     slug: "agent-vault",
     keywords: ["ai", "agents"],
-    label: "Agent Vault",
+    label: "代理保险库",
     sidebarLabel: "Agent Vault",
     icon: "agent-lock",
     folder: "folder-agent",
@@ -115,7 +115,7 @@ export const products = [
     type: ProjectType.InfraManager,
     slug: "infra-management",
     keywords: ["iac", "terraform", "opentofu", "tofu", "infrastructure", "state"],
-    label: "Infrastructure Management",
+    label: "基础设施管理",
     sidebarLabel: "Infrastructure (IaC)",
     icon: "layers",
     folder: "folder",
@@ -162,13 +162,13 @@ export const projectHome = (type: ProjectType, projectId: string) =>
 
 const access = (path: string): ShellNavItem => ({
   id: "access",
-  label: "Access control",
+  label: "访问控制",
   icon: "shield-user",
   path: `${path}/access-management`
 });
 const audit = (path: string): ShellNavItem => ({
   id: "audit",
-  label: "Audit logs",
+  label: "审计日志",
   icon: "history",
   path: `${path}/audit-logs`
 });
@@ -186,7 +186,7 @@ const settings = (base: string, pages?: (tab: SettingsTab) => ShellNavItem[]): S
   }));
   return {
     id: "settings",
-    label: "Settings",
+    label: "设置",
     icon: "settings",
     path,
     children: children && children.length > 1 ? children : undefined
@@ -196,17 +196,17 @@ const settings = (base: string, pages?: (tab: SettingsTab) => ShellNavItem[]): S
 export const orgSections = (isSubOrganization: boolean): readonly ShellNavSection[] => [
   {
     items: [
-      { id: "home", label: "Home", icon: "home", path: "/projects" },
+      { id: "home", label: "首页", icon: "home", path: "/projects" },
       {
         id: "integrations",
-        label: "Integrations",
+        label: "集成",
         icon: "apps",
         path: "/integrations"
       }
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       access(""),
       ...(isSubOrganization
@@ -214,7 +214,7 @@ export const orgSections = (isSubOrganization: boolean): readonly ShellNavSectio
         : [
             {
               id: "billing",
-              label: "Usage & billing",
+              label: "用量与账单",
               icon: "credit-card" as const,
               path: "/billing"
             }
@@ -227,20 +227,20 @@ export const orgSections = (isSubOrganization: boolean): readonly ShellNavSectio
           : [
               {
                 id: "sso",
-                label: "SSO & provisioning",
+                label: "SSO 与预配",
                 icon: "sign-in" as const,
                 path: "/sso"
               },
               {
                 id: "oauth",
-                label: "OAuth applications",
+                label: "OAuth 应用",
                 icon: "app-window" as const,
                 path: "/oauth-applications"
               }
             ]),
         {
           id: "networking",
-          label: "Networking",
+          label: "网络",
           icon: "network",
           path: "/networking"
         },
@@ -262,7 +262,7 @@ export const productSections = (product: ShellProduct): readonly ShellNavSection
   const items: ShellNavItem[] = [
     {
       id: "projects",
-      label: "Projects",
+      label: "项目",
       icon: product.folder,
       path: base,
       drillIn: true
@@ -272,19 +272,19 @@ export const productSections = (product: ShellProduct): readonly ShellNavSection
     items.push(
       {
         id: "product-insights",
-        label: "Insights",
+        label: "洞察",
         icon: "chart-column",
         path: `${base}/insights`
       },
       {
         id: "secret-sharing",
-        label: "Secret sharing",
+        label: "密钥共享",
         icon: "send",
         path: `${base}/secret-sharing`
       },
       {
         id: "product-settings",
-        label: "Product settings",
+        label: "产品设置",
         icon: "settings",
         path: `${base}/product-settings`
       }
@@ -293,13 +293,13 @@ export const productSections = (product: ShellProduct): readonly ShellNavSection
     items.push(
       {
         id: "kmip-servers",
-        label: "KMIP servers",
+        label: "KMIP 服务器",
         icon: "server",
         path: `${base}/kmip-servers`
       },
       {
         id: "product-settings",
-        label: "Product settings",
+        label: "产品设置",
         icon: "settings",
         path: `/projects/product-settings/${product.slug}`
       }
@@ -330,33 +330,33 @@ export const projectSections = (base: string): readonly ShellNavSection[] => [
     items: [
       {
         id: "secrets",
-        label: "Secrets",
+        label: "密钥",
         icon: "key",
         path: `${base}/overview`
       },
       access(base),
       {
         id: "integrations",
-        label: "Integrations",
+        label: "集成",
         icon: "apps",
         path: `${base}/integrations`
       },
       {
         id: "insights",
-        label: "Insights",
+        label: "洞察",
         icon: "chart-column",
         path: `${base}/insights`
       },
       {
         id: "approvals",
-        label: "Approvals",
+        label: "审批",
         icon: "inbox",
         path: `${base}/approval`
       }
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       audit(base),
       settings(base, (tab) => [
@@ -376,14 +376,14 @@ export const projectSections = (base: string): readonly ShellNavSection[] => [
 export const infraSections = (base: string): readonly ShellNavSection[] => [
   {
     items: [
-      { id: "overview", label: "Overview", icon: "layout-grid", path: `${base}/overview` },
-      { id: "runs", label: "Runs", icon: "list-checks", path: `${base}/runs` },
-      { id: "state", label: "State", icon: "layers", path: `${base}/state` },
-      { id: "variables", label: "Variables", icon: "braces", path: `${base}/variables` }
+      { id: "overview", label: "概览", icon: "layout-grid", path: `${base}/overview` },
+      { id: "runs", label: "运行", icon: "list-checks", path: `${base}/runs` },
+      { id: "state", label: "状态", icon: "layers", path: `${base}/state` },
+      { id: "variables", label: "变量", icon: "braces", path: `${base}/variables` }
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       access(base),
       settings(base, (tab) => [
@@ -398,12 +398,12 @@ export const infraSections = (base: string): readonly ShellNavSection[] => [
 export const kmsSections = (base: string): readonly ShellNavSection[] => [
   {
     items: [
-      { id: "keys", label: "Keys", icon: "key", path: `${base}/overview` },
+      { id: "keys", label: "密钥", icon: "key", path: `${base}/overview` },
       { id: "kmip", label: "KMIP", icon: "server", path: `${base}/kmip` }
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       access(base),
       audit(base),
@@ -421,78 +421,78 @@ export const pkiSections: readonly ShellNavSection[] = [
     items: [
       {
         id: "dashboard",
-        label: "Dashboard",
+        label: "仪表盘",
         icon: "chart-column",
         path: `${pki}/overview`
       },
       {
         id: "inventory",
-        label: "Inventory",
+        label: "资产清单",
         icon: "cert",
         path: `${pki}/inventory`
       },
       {
         id: "discovery",
-        label: "Discovery",
+        label: "发现",
         icon: "radar",
         path: `${pki}/discovery`
       },
       {
         id: "requests",
-        label: "Requests",
+        label: "请求",
         icon: "inbox",
         path: `${pki}/requests`
       }
     ]
   },
   {
-    label: "Resources",
+    label: "资源",
     items: [
       {
         id: "applications",
-        label: "Applications",
+        label: "应用",
         icon: "app-window",
         path: `${pki}/applications`
       },
       {
         id: "syncs",
-        label: "Certificate syncs",
+        label: "证书同步",
         icon: "sync",
         path: `${pki}/integrations`
       },
       {
         id: "signers",
-        label: "Signers",
+        label: "签名者",
         icon: "pen-nib",
         path: `${pki}/code-signing`
       }
     ]
   },
   {
-    label: "Configuration",
+    label: "配置",
     items: [
       {
         id: "authorities",
-        label: "Certificate authorities",
+        label: "证书颁发机构",
         icon: "landmark",
         path: `${pki}/certificate-authorities`
       },
       {
         id: "policies",
-        label: "Certificate policies",
+        label: "证书策略",
         icon: "shield-check",
         path: `${pki}/certificate-policies`
       },
       {
         id: "profiles",
-        label: "Certificate profiles",
+        label: "证书配置文件",
         icon: "file-badge",
         path: `${pki}/certificate-profiles`
       }
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       access(pki),
       audit(pki),
@@ -513,26 +513,26 @@ export const scanningSections: readonly ShellNavSection[] = [
     items: [
       {
         id: "data-sources",
-        label: "Data sources",
+        label: "数据源",
         icon: "git",
         path: `${scanning}/data-sources`
       },
       {
         id: "findings",
-        label: "Findings",
+        label: "发现项",
         icon: "alert",
         path: `${scanning}/findings`
       },
       {
         id: "app-connections",
-        label: "App connections",
+        label: "应用连接",
         icon: "cable",
         path: `${scanning}/app-connections`
       }
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       access(scanning),
       audit(scanning),
@@ -550,65 +550,65 @@ export const pamSections: readonly ShellNavSection[] = [
     items: [
       {
         id: "accounts",
-        label: "Accounts",
+        label: "账户",
         icon: "user-key",
         path: `${pam}/accounts`
       }
     ]
   },
   {
-    label: "Manage",
+    label: "管理",
     items: [
       {
         id: "templates",
-        label: "Account templates",
+        label: "账户模板",
         icon: "clipboard-list",
         path: `${pam}/templates`
       },
       {
         id: "discovery",
-        label: "Discovery",
+        label: "发现",
         icon: "radar",
         path: `${pam}/discovery`
       }
     ]
   },
   {
-    label: "Monitor",
+    label: "监控",
     items: [
       {
         id: "sessions",
-        label: "Sessions",
+        label: "会话",
         icon: "monitor",
         path: `${pam}/sessions`
       },
       {
         id: "approval-requests",
-        label: "Approval requests",
+        label: "审批请求",
         icon: "inbox",
         path: `${pam}/approval-requests`
       },
       audit(pam)
     ]
   },
-  { label: "Configure", items: [access(pam)] }
+  { label: "配置", items: [access(pam)] }
 ];
 
 export const agentVaultSections = (base: string): readonly ShellNavSection[] => [
   {
-    label: "My resources",
+    label: "我的资源",
     items: [
-      { id: "services", label: "Services", icon: "proxy", path: `${base}/services` },
-      { id: "skills", label: "Skills", icon: "book", path: `${base}/skills` },
+      { id: "services", label: "服务", icon: "proxy", path: `${base}/services` },
+      { id: "skills", label: "技能", icon: "book", path: `${base}/skills` },
       {
         id: "access-bundles",
-        label: "Access bundles",
+        label: "访问包",
         icon: "package",
         path: `${base}/access-bundles`
       },
       {
         id: "personal-variables",
-        label: "Personal variables",
+        label: "个人变量",
         icon: "braces",
         path: `${base}/variables`,
         search: { selectedTab: AgentVaultVariableScope.Personal }
@@ -616,38 +616,38 @@ export const agentVaultSections = (base: string): readonly ShellNavSection[] => 
     ]
   },
   {
-    label: "Administration",
+    label: "管理",
     items: [
       {
         id: "sessions",
-        label: "Sessions",
+        label: "会话",
         icon: "id-card",
         path: `${base}/sessions`
       },
       {
         id: "all-resources",
-        label: "All resources",
+        label: "所有资源",
         icon: "layers",
         path: `${base}/access-bundles`,
         search: allResourcesSearch,
         children: [
           {
             id: "all-access-bundles",
-            label: "Access bundles",
+            label: "访问包",
             icon: "package",
             path: `${base}/access-bundles`,
             search: allResourcesSearch
           },
           {
             id: "all-services",
-            label: "Services",
+            label: "服务",
             icon: "proxy",
             path: `${base}/services`,
             search: allResourcesSearch
           },
           {
             id: "all-skills",
-            label: "Skills",
+            label: "技能",
             icon: "book",
             path: `${base}/skills`,
             search: allResourcesSearch
@@ -656,19 +656,19 @@ export const agentVaultSections = (base: string): readonly ShellNavSection[] => 
       },
       {
         id: "infrastructure",
-        label: "Infrastructure",
+        label: "基础设施",
         icon: "network",
         path: `${base}/proxies`,
         children: [
           {
             id: "proxies",
-            label: "Proxies",
+            label: "代理",
             icon: "server",
             path: `${base}/proxies`
           },
           {
             id: "mcp-gateways",
-            label: "MCP gateways",
+            label: "MCP 网关",
             icon: "globe",
             path: `${base}/mcp-gateways`
           }
@@ -676,12 +676,12 @@ export const agentVaultSections = (base: string): readonly ShellNavSection[] => 
       },
       {
         id: "global-variables",
-        label: "Global variables",
+        label: "全局变量",
         icon: "braces",
         path: `${base}/variables`,
         search: { selectedTab: AgentVaultVariableScope.Global }
       },
-      { id: "hooks", label: "Hooks", icon: "webhook", path: `${base}/hooks` },
+      { id: "hooks", label: "钩子", icon: "webhook", path: `${base}/hooks` },
       access(base),
       audit(base),
       settings(base, (tab) => [

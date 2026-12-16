@@ -43,8 +43,8 @@ export const AutoApprovalRequestInputs = ({
         <Field key={key}>
           <FieldLabel htmlFor={`auto-approval-${key}`}>
             {input.label}
-            {isAmbiguous && ` from ${input.connectionName}`}
-            {isOptional && <span className="font-normal text-muted"> (optional)</span>}
+            {isAmbiguous && `来自 ${input.connectionName}`}
+            {isOptional && <span className="font-normal text-muted"> （可选）</span>}
           </FieldLabel>
           <FieldContent>
             <Input

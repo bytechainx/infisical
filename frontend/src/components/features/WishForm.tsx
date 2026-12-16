@@ -18,7 +18,7 @@ import { useToggle } from "@app/hooks";
 import { useCreateUserWish } from "@app/hooks/api/userEngagement";
 
 const formSchema = z.object({
-  text: z.string().trim().min(1, "Enter a feature request.")
+  text: z.string().trim().min(1, "输入功能请求。")
 });
 
 type TFormData = z.infer<typeof formSchema>;
@@ -41,7 +41,7 @@ export const WishForm = () => {
     });
 
     createNotification({
-      text: "Feature request sent.",
+      text: "功能请求已发送。",
       type: "success"
     });
 
@@ -54,16 +54,16 @@ export const WishForm = () => {
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm">
           <MessageCircleIcon />
-          Request a feature
+          提交功能请求
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-72 sm:w-96">
         <form onSubmit={handleSubmit(createWish)}>
           <Field data-invalid={Boolean(errors.text)}>
-            <FieldLabel htmlFor="feature-request">Feature request</FieldLabel>
+            <FieldLabel htmlFor="feature-request">功能请求</FieldLabel>
             <TextArea
               id="feature-request"
-              placeholder="Describe what would improve your workflow."
+              placeholder="请描述哪些改进能优化您的工作流。"
               className="resize-none"
               rows={6}
               aria-invalid={Boolean(errors.text)}
@@ -73,7 +73,7 @@ export const WishForm = () => {
           </Field>
           <div className="flex justify-end pt-2">
             <Button variant="neutral" type="submit" isPending={isSubmitting}>
-              Send
+              发送
             </Button>
           </div>
         </form>

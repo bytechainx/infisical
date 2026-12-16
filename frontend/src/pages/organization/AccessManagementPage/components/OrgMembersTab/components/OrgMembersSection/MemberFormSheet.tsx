@@ -66,7 +66,7 @@ export const MemberFormSheetForm = ({
     <MemberFormSheetBody>{children}</MemberFormSheetBody>
     <MemberFormSheetFooter>
       <Button variant="ghost" type="button" onClick={onCancel}>
-        Cancel
+        取消
       </Button>
       <Button
         variant={submitVariant}

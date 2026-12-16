@@ -49,8 +49,8 @@ export const SqlCredentialsRotationParametersFields = () => {
   return (
     <Tabs defaultValue={ParameterTab.Statement}>
       <TabsList variant="project" className="w-full justify-start">
-        <TabsTrigger value={ParameterTab.Statement}>General</TabsTrigger>
-        <TabsTrigger value={ParameterTab.Advanced}>Advanced</TabsTrigger>
+        <TabsTrigger value={ParameterTab.Statement}>常规</TabsTrigger>
+        <TabsTrigger value={ParameterTab.Advanced}>高级</TabsTrigger>
       </TabsList>
       <TabsContent value={ParameterTab.Statement} className="space-y-4">
         <div className="flex items-start gap-x-2">
@@ -58,7 +58,7 @@ export const SqlCredentialsRotationParametersFields = () => {
             render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
               <Field className="flex-1" data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip htmlFor="sql-username-1">
-                  Database Username 1
+                  数据库用户名 1
                 </FieldLabelWithTooltip>
                 <Input
                   ref={ref}
@@ -83,7 +83,7 @@ export const SqlCredentialsRotationParametersFields = () => {
             render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
               <Field className="flex-1" data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip htmlFor="sql-username-2">
-                  Database Username 2
+                  数据库用户名 2
                 </FieldLabelWithTooltip>
                 <Input
                   ref={ref}
@@ -115,7 +115,7 @@ export const SqlCredentialsRotationParametersFields = () => {
           defaultValue={rotationOption?.template?.rotationStatement}
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabelWithTooltip>Rotation Statement</FieldLabelWithTooltip>
+              <FieldLabelWithTooltip>轮换语句</FieldLabelWithTooltip>
               <TextArea
                 {...field}
                 className="resize-none text-sm"
@@ -125,7 +125,7 @@ export const SqlCredentialsRotationParametersFields = () => {
               />
               <FieldFeedback
                 id="sql-rotation-statement-feedback"
-                description="username, password and database are dynamically provisioned"
+                description="用户名、密码和数据库将动态预配"
                 error={error?.message}
               />
             </Field>

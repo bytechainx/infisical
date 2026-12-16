@@ -90,7 +90,7 @@ const AddMethodMenu = ({
           layout={layout}
           disabledReason={disabledReason}
         >
-          Add method
+          添加方式
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -106,7 +106,7 @@ const AddMethodMenu = ({
             >
               <Inline gap={6} align="center" wrap={false}>
                 {METHOD_LABELS[method]}
-                {locked[method] && <Badge tone="soft">Enterprise</Badge>}
+                {locked[method] && <Badge tone="soft">企业版</Badge>}
               </Inline>
             </DropdownMenuItem>
           );
@@ -140,7 +140,7 @@ const EnrollmentHeader = ({
     tabs={
       visible.length > 0 && (
         <Tabs value={active} onChange={(next) => onSelect(next as EnrollmentMethod)}>
-          <TabsList aria-label="Enrollment methods">
+          <TabsList aria-label="注册方式">
             {visible.map((method) => (
               <TabsTrigger
                 key={method}
@@ -153,7 +153,7 @@ const EnrollmentHeader = ({
                   {METHOD_LABELS[method]}
                   {unsaved.has(method) && (
                     <Badge tone="warn" size="sm">
-                      Unsaved
+                      未保存
                     </Badge>
                   )}
                 </Inline>
@@ -167,7 +167,7 @@ const EnrollmentHeader = ({
     <SheetTitle
       badges={<DocumentationLink href={ENROLLMENT_DOCS.overview} subject="enrollment methods" />}
     >
-      Enrollment for {profileSlug}
+      注册： {profileSlug}
     </SheetTitle>
   </SheetHeader>
 );
@@ -332,14 +332,14 @@ const EnrollmentView = ({
   );
 
   const ready = Boolean(state && active);
-  let placeholder = <Spinner label="Loading enrollment" />;
+  let placeholder = <Spinner label="正在加载注册信息" />;
   if (!isPending && (error || !state))
     placeholder = (
       <EmptyState
         size="sm"
         icon="alert"
-        title="Couldn't load enrollment"
-        description="Close the sheet and try again."
+        title="无法加载注册"
+        description="关闭面板并重试。"
       />
     );
   else if (!isPending)
@@ -347,8 +347,8 @@ const EnrollmentView = ({
       <EmptyState
         size="sm"
         icon="cert"
-        title="No enrollment methods"
-        description="Add a method to let clients request certificates from this profile."
+        title="无注册方法"
+        description="添加方式以允许客户端从此证书配置文件请求证书。"
         actions={<AddMethodMenu {...menu} layout="trigger" />}
       />
     );
@@ -390,7 +390,7 @@ const EnrollmentView = ({
               <SheetBody>{placeholder}</SheetBody>
               <SheetFooter>
                 <Button variant="outline" onClick={closeGuard.requestDiscard}>
-                  Close
+                  关闭
                 </Button>
               </SheetFooter>
             </>
@@ -399,7 +399,7 @@ const EnrollmentView = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...closeGuard.discardDialogProps}
-        description="Unsaved enrollment settings will be lost."
+        description="未保存的注册设置将会丢失。"
       />
       <DiscardChangesAlertDialog
         open={Boolean(discarding)}
@@ -410,7 +410,7 @@ const EnrollmentView = ({
         }}
         description={
           discarding
-            ? `Unsaved ${METHOD_LABELS[discarding]} enrollment settings will be lost.`
+            ? `未保存的 ${METHOD_LABELS[discarding]} 注册设置将会丢失。`
             : undefined
         }
       />

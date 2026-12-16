@@ -44,21 +44,21 @@ export const PamFolderPage = () => {
     lockedFolderId: folderId,
     onFolderDeleted: () => go(accountsHref)
   });
-  const breadcrumb = [{ label: "Accounts", link: go.link(accountsHref) }];
+  const breadcrumb = [{ label: "账户", link: go.link(accountsHref) }];
 
   if (!isLoadingFolders && !folder)
     return (
       <>
-        <PageTitle title="Folder" />
+        <PageTitle title="文件夹" />
         <Stack gap={24}>
-          <PageHeader breadcrumb={breadcrumb} title="Folder" />
+          <PageHeader breadcrumb={breadcrumb} title="文件夹" />
           <EmptyState
             icon="folder"
-            title="Folder not found"
-            description="This folder no longer exists, or you don't have access to it."
+            title="未找到文件夹"
+            description="此文件夹已不存在，或您没有访问权限。"
             actions={
               <Button variant="outline" asChild>
-                <Link {...go.link(accountsHref)}>Back to accounts</Link>
+                <Link {...go.link(accountsHref)}>返回账户</Link>
               </Button>
             }
           />
@@ -72,11 +72,11 @@ export const PamFolderPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title={folder?.name ?? "Folder"} />
+      <PageTitle title={folder?.name ?? "文件夹"} />
       <Stack gap={24}>
         <PageHeader
           breadcrumb={breadcrumb}
-          title={folder?.name ?? "Folder"}
+          title={folder?.name ?? "文件夹"}
           badges={<DocumentationLink href={PAM_ACCOUNTS_DOCS} subject="accounts" />}
           description={folder?.description ?? undefined}
           actions={
@@ -84,7 +84,7 @@ export const PamFolderPage = () => {
               {folder && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline" icon="more" iconOnly aria-label="Folder options" />
+                    <Button variant="outline" icon="more" iconOnly aria-label="文件夹选项" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <FolderMenu
@@ -101,22 +101,22 @@ export const PamFolderPage = () => {
                 disabledReason={createReason}
                 onClick={() => overlays.openCreateAccount(folderId)}
               >
-                Add account
+                添加账户
               </Button>
             </Inline>
           }
         />
         <AccountList
-          label="Folder accounts"
+          label="文件夹账户"
           accounts={accounts}
           loading={isLoadingFolders || isLoadingAccounts}
           filters={filters}
           overlays={overlays}
-          emptyTitle="No accounts in this folder"
+          emptyTitle="此文件夹中没有账户"
           emptyDescription={
             canCreate
               ? undefined
-              : "Ask your Privileged Access Management admin to grant you access to an account in this folder."
+              : "请联系您的特权访问管理 (PAM) 管理员为您授予此文件夹中某个账户的访问权限。"
           }
           emptyAction={
             canCreate ? (
@@ -125,7 +125,7 @@ export const PamFolderPage = () => {
                 icon="plus"
                 onClick={() => overlays.openCreateAccount(folderId)}
               >
-                Add account
+                添加账户
               </Button>
             ) : undefined
           }

@@ -60,13 +60,13 @@ const DEFAULT_AWS_REGION = "us-east-1";
 const REGION_SLUGS = new Set(AWS_REGIONS.map((region) => region.slug));
 
 const schema = z.object({
-  connectionId: z.string().min(1, "Select an AWS app connection"),
+  connectionId: z.string().min(1, "选择 AWS 应用连接"),
   webhookSigningKey: z
     .string()
-    .min(1, "Webhook signing key is required")
-    .regex(/^[a-fA-F0-9]+$/, "Signing key must be a hex string"),
+    .min(1, "Webhook 签名密钥为必填项")
+    .regex(/^[a-fA-F0-9]+$/, "签名密钥必须为十六进制字符串"),
   stackName: slugSchema({ max: 128, field: "Stack name" }),
-  awsRegion: z.string().refine((region) => REGION_SLUGS.has(region), "Select an AWS region")
+  awsRegion: z.string().refine((region) => REGION_SLUGS.has(region), "选择 AWS 区域")
 });
 
 type Draft = z.infer<typeof schema>;
@@ -186,12 +186,11 @@ const HoneyTokenSheet = ({
           <SheetHeader>
             <SheetTitle>
               <ProviderLabel kind="honey-token" value={HoneyTokenType.AWS}>
-                Configure AWS honey tokens
+                配置 AWS 蜜罐令牌
               </ProviderLabel>
             </SheetTitle>
             <SheetDescription>
-              Plant a decoy IAM credential in your AWS account. Infisical alerts on every access
-              attempt.
+              在您的 AWS 账户中植入诱饵 IAM 凭据。每次发生访问尝试时，Infisical 都会发出告警。
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
@@ -205,11 +204,11 @@ const HoneyTokenSheet = ({
               }}
             >
               <Stack gap={16}>
-                <Field label="App connection" error={issues?.connectionId?.[0]}>
+                <Field label="应用连接" error={issues?.connectionId?.[0]}>
                   <Combobox
-                    label="App connection"
-                    placeholder="Select an AWS app connection..."
-                    emptyText="No AWS app connections in this organization."
+                    label="应用连接"
+                    placeholder="选择 AWS 应用连接..."
+                    emptyText="此组织中没有 AWS 应用连接。"
                     loading={connectionsPending}
                     invalid={Boolean(issues?.connectionId)}
                     options={awsConnections.map((connection) => ({
@@ -221,18 +220,18 @@ const HoneyTokenSheet = ({
                     onChange={(connectionId) => setDraft({ ...draft, connectionId })}
                   />
                 </Field>
-                <Field label="Webhook signing key" error={issues?.webhookSigningKey?.[0]}>
+                <Field label="Webhook 签名密钥" error={issues?.webhookSigningKey?.[0]}>
                   <Inline gap={8} wrap={false}>
                     <div className={styles.grow}>
                       <SecretInput
-                        aria-label="Webhook signing key"
+                        aria-label="Webhook 签名密钥"
                         readOnly={hasSavedConfig}
                         invalid={Boolean(issues?.webhookSigningKey)}
                         value={draft.webhookSigningKey}
                         onChange={(webhookSigningKey) => setDraft({ ...draft, webhookSigningKey })}
                       />
                     </div>
-                    <Tooltip content="Copy signing key">
+                    <Tooltip content="复制签名密钥">
                       <Button
                         type="button"
                         variant="outline"
@@ -245,21 +244,21 @@ const HoneyTokenSheet = ({
                               "Failed to copy the signing key"
                             )
                           ) {
-                            toast({ tone: "neutral", title: "Signing key copied" });
+                            toast({ tone: "neutral", title: "已复制签名密钥" });
                           }
                         }}
                       >
-                        Copy signing key
+                        复制签名密钥
                       </Button>
                     </Tooltip>
                   </Inline>
                 </Field>
                 <Accordion type="single" collapsible>
                   <AccordionItem value="advanced">
-                    <AccordionTrigger>Advanced options</AccordionTrigger>
+                    <AccordionTrigger>高级选项</AccordionTrigger>
                     <AccordionContent>
                       <Stack gap={16}>
-                        <Field label="CloudFormation stack name" error={issues?.stackName?.[0]}>
+                        <Field label="CloudFormation 堆栈名称" error={issues?.stackName?.[0]}>
                           <Input
                             mono
                             placeholder={DEFAULT_STACK_NAME}
@@ -270,10 +269,10 @@ const HoneyTokenSheet = ({
                             }
                           />
                         </Field>
-                        <Field label="AWS region" error={issues?.awsRegion?.[0]}>
+                        <Field label="AWS 区域" error={issues?.awsRegion?.[0]}>
                           <RegionCombobox
-                            label="AWS region"
-                            placeholder="Select a region..."
+                            label="AWS 区域"
+                            placeholder="选择区域..."
                             invalid={Boolean(issues?.awsRegion)}
                             value={draft.awsRegion}
                             onChange={(awsRegion) => setDraft({ ...draft, awsRegion })}
@@ -285,7 +284,7 @@ const HoneyTokenSheet = ({
                 </Accordion>
                 {hasSavedConfig && (
                   <CodeBlock
-                    label="Deploy CloudFormation stack"
+                    label="部署 CloudFormation 堆栈"
                     icon="terminal"
                     format="plain"
                     wrap
@@ -300,7 +299,7 @@ const HoneyTokenSheet = ({
           <SheetFooter>
             <Inline gap={8} justify="end">
               <Button variant="ghost" type="button" onClick={guard.requestDiscard}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -309,7 +308,7 @@ const HoneyTokenSheet = ({
                 loading={pending}
                 disabledReason={canSetup ? undefined : RESTRICTED}
               >
-                {hasSavedConfig ? "Save" : "Next"}
+                {hasSavedConfig ? "保存" : "下一步"}
               </Button>
             </Inline>
           </SheetFooter>
@@ -317,7 +316,7 @@ const HoneyTokenSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved honey token settings will be lost."
+        description="您未保存的蜜罐令牌设置将会丢失。"
       />
     </>
   );
@@ -349,17 +348,17 @@ export const HoneyTokensCard = ({ canSetup }: { canSetup: boolean }) => {
         loading={isPending}
         title={
           <ProviderLabel kind="honey-token" value={HoneyTokenType.AWS}>
-            AWS honey tokens
+            AWS 蜜罐令牌
           </ProviderLabel>
         }
         badges={
           config && (
             <Badge tone={verified ? "ok" : "warn"} dot>
-              {verified ? "Verified" : "Pending verification"}
+              {verified ? "已验证" : "等待验证"}
             </Badge>
           )
         }
-        description="Plant decoy IAM credentials in your AWS account. Infisical alerts on every access attempt."
+        description="在您的 AWS 账户中植入诱饵 IAM 凭据。每次发生访问尝试时，Infisical 都会发出告警。"
         action={
           <Inline gap={8} wrap={false}>
             {config && (
@@ -372,12 +371,12 @@ export const HoneyTokensCard = ({ canSetup }: { canSetup: boolean }) => {
                     iconOnly
                     loading={testConnection.isPending}
                   >
-                    More actions for AWS honey tokens
+                    AWS 蜜罐令牌的更多操作
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem disabledReason={reason} onSelect={verify}>
-                    Verify connection
+                    验证连接
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -387,7 +386,7 @@ export const HoneyTokensCard = ({ canSetup }: { canSetup: boolean }) => {
               disabledReason={reason}
               onClick={() => setOpen(true)}
             >
-              {config ? "Manage" : "Connect"}
+              {config ? "管理" : "连接"}
             </Button>
           </Inline>
         }

@@ -21,35 +21,35 @@ export const PkiSyncDetailsSection = ({ pkiSync }: Props) => {
     <>
       {syncStatus && (
         <Detail>
-          <DetailLabel>Status</DetailLabel>
+          <DetailLabel>状态</DetailLabel>
           <DetailValue>
             <PkiSyncStatusBadge status={syncStatus} />
           </DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Auto-Sync</DetailLabel>
+        <DetailLabel>自动同步</DetailLabel>
         <DetailValue>
           {isAutoSyncEnabled ? (
             <Badge variant="info">
               <RefreshCwIcon />
-              Enabled
+              已启用
             </Badge>
           ) : (
             <Badge variant="neutral">
               <BanIcon />
-              Disabled
+              已禁用
             </Badge>
           )}
         </DetailValue>
       </Detail>
       {lastSyncedAt && (
         <Detail>
-          <DetailLabel>Last Synced</DetailLabel>
+          <DetailLabel>上次同步</DetailLabel>
           <DetailValue>{format(new Date(lastSyncedAt), "yyyy-MM-dd, hh:mm aaa")}</DetailValue>
         </Detail>
       )}
-      {failureMessage && <SyncErrorDetail label="Last Sync Error" message={failureMessage} />}
+      {failureMessage && <SyncErrorDetail label="上次同步错误" message={failureMessage} />}
     </>
   );
 };

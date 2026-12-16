@@ -196,7 +196,7 @@ const CreateSheet = ({
         variant="sheet"
         completeVariant="accent"
         layout="aside"
-        title="Create signer"
+        title="创建签名者"
         badges={<DocumentationLink href={CODE_SIGNING_DOCS.createSigner} subject="Signers" />}
         open
         step={step}
@@ -209,7 +209,7 @@ const CreateSheet = ({
         onComplete={submit}
         steps={[
           {
-            title: "Basics",
+            title: "基础",
             summary: name || undefined,
             validate: () => {
               const parsed = nameSchema.safeParse(name);
@@ -219,9 +219,9 @@ const CreateSheet = ({
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Name"
+                  label="名称"
                   name="name"
-                  description="Lowercase, with dashes."
+                  description="小写字母，使用连字符分隔。"
                   error={nameError}
                   wide
                 >
@@ -236,12 +236,12 @@ const CreateSheet = ({
                     }}
                   />
                 </Field>
-                <Field label="Description" optional wide>
+                <Field label="描述" optional wide>
                   <Textarea
                     value={description}
                     rows={3}
                     maxLength={256}
-                    placeholder="What this signer signs, like iOS and Android production bundles"
+                    placeholder="此签名者的签名对象，例如 iOS 和 Android 生产包"
                     onChange={(event) => setDescription(event.target.value)}
                   />
                 </Field>
@@ -249,7 +249,7 @@ const CreateSheet = ({
             )
           },
           {
-            title: "Certificate",
+            title: "证书",
             summary: caOptions.find((option) => option.id === cert.caId)?.name,
             aside: stepAside(
               "You can change the name or validity later, which reissues the certificate."
@@ -273,7 +273,7 @@ const CreateSheet = ({
             )
           },
           {
-            title: "Signing key",
+            title: "签名密钥",
             aside: stepAside("Some CAs require a key held in an HSM and lock this choice."),
             validate: async () => {
               const next = keyErrors(cert, lookup, minRsaKeyBits);
@@ -314,8 +314,8 @@ const CreateSheet = ({
             )
           },
           {
-            title: "Members",
-            summary: members.length ? `${members.length + 1} members` : undefined,
+            title: "成员",
+            summary: members.length ? `${members.length + 1} 名成员` : undefined,
             aside: stepAside(
               "Administrators manage the signer, operators sign artifacts, and auditors read activity but can't sign."
             ),
@@ -323,11 +323,11 @@ const CreateSheet = ({
               <Stack gap={12}>
                 <Inline justify="end">
                   <Button variant="outline" icon="user-plus" onClick={() => setAddingMember(true)}>
-                    Add members
+                    添加成员
                   </Button>
                 </Inline>
                 <DataTable
-                  label="Signer members"
+                  label="签名者成员"
                   rows={[
                     {
                       kind: "user" as const,
@@ -342,7 +342,7 @@ const CreateSheet = ({
                   columns={[
                     {
                       id: "member",
-                      header: "Member",
+                      header: "成员",
                       primary: true,
                       grow: true,
                       render: (member) => member.label,
@@ -351,13 +351,13 @@ const CreateSheet = ({
                     },
                     {
                       id: "type",
-                      header: "Type",
+                      header: "类型",
                       width: 160,
                       render: (member) => <Badge tone="outline">{kindLabel(member.kind)}</Badge>
                     },
                     {
                       id: "role",
-                      header: "Role",
+                      header: "角色",
                       width: 180,
                       render: (member) =>
                         member.id === user.id && member.kind === "user" ? (
@@ -365,7 +365,7 @@ const CreateSheet = ({
                         ) : (
                           <RoleSelect
                             size="sm"
-                            aria-label={`Role for ${member.label}`}
+                            aria-label={`${member.label} 的角色`}
                             options={SIGNER_ROLE_OPTIONS}
                             value={member.role}
                             onValueChange={(role) =>
@@ -397,7 +397,7 @@ const CreateSheet = ({
                           }
                         >
                           <Icon name="trash" />
-                          Remove member
+                          移除成员
                         </DropdownMenuItem>
                       );
                     }
@@ -407,7 +407,7 @@ const CreateSheet = ({
             )
           },
           {
-            title: "Approval policy",
+            title: "审批策略",
             aside: stepAside(
               "When approval is on, members ask before signing. Steps run in order, each with its own approvers.",
               "Limits cap how many signatures an approval allows and how long it stays valid."
@@ -424,8 +424,8 @@ const CreateSheet = ({
                 {policySteps.length > 0 && (
                   <Field
                     group
-                    label="What an approval allows"
-                    description="At least one limit is required."
+                    label="审批允许的操作"
+                    description="至少需要一个限制。"
                   >
                     <PolicyLimitsFields limits={limits} onChange={setLimits} />
                   </Field>
@@ -447,8 +447,8 @@ const CreateSheet = ({
       )}
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        title="Discard signer?"
-        description="Your signer setup will be lost."
+        title="确定要放弃签名者吗？"
+        description="您的签名者设置将会丢失。"
       />
     </>
   );

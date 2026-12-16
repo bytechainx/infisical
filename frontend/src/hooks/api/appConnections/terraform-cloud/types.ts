@@ -47,10 +47,10 @@ export enum TerraformCloudSyncCategory {
 export const TERRAFORM_CLOUD_SYNC_SCOPES = {
   [TerraformCloudSyncScope.VariableSet]: {
     name: "Variable Set",
-    description: "Sync secrets to a specific variable set in Terraform Cloud."
+    description: "将密钥同步至 Terraform Cloud 中的指定变量集。"
   },
   [TerraformCloudSyncScope.Workspace]: {
     name: "Workspace",
-    description: "Sync secrets to a specific workspace in Terraform Cloud."
+    description: "将密钥同步至 Terraform Cloud 中的指定工作空间。"
   }
 };

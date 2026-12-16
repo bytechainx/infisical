@@ -12,7 +12,7 @@ export const OvhSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Path</DetailLabel>
+      <DetailLabel>路径</DetailLabel>
       <DetailValue>{path}</DetailValue>
     </Detail>
   );

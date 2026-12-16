@@ -70,7 +70,7 @@ const OrgCard = forwardRef<HTMLButtonElement, OrgCardProps>(
         ref={ref}
         type="button"
         onClick={onClick}
-        aria-label={`Login to ${name}`}
+        aria-label={`登录到 ${name}`}
         className="group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 text-left transition-colors hover:bg-container-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
       >
         <span className="min-w-0">
@@ -79,7 +79,7 @@ const OrgCard = forwardRef<HTMLButtonElement, OrgCardProps>(
             <span className="block text-sm leading-relaxed text-muted">
               {label}
               {label && joinedAt && " · "}
-              {joinedAt && <>Member since {format(new Date(joinedAt), "MMM d, yyyy")}</>}
+              {joinedAt && <>加入时间 {format(new Date(joinedAt), "MMM d, yyyy")}</>}
             </span>
           )}
         </span>
@@ -233,7 +233,7 @@ export const SelectOrgPage = () => {
 
     if (isBreakglassRoute && !org.bypassOrgAuthEnabled) {
       createNotification({
-        text: "This organization does not have bypass org auth enabled",
+        text: "此组织未启用“绕过组织身份验证”",
         type: "error"
       });
       return;
@@ -312,7 +312,7 @@ export const SelectOrgPage = () => {
       navigate({ to: "/cli-redirect", search: { org_id: targetOrgId } });
     } else {
       setAuthToken(token);
-      createNotification({ text: "Successfully logged in", type: "success" });
+      createNotification({ text: "登录成功", type: "success" });
       if (needsFactorSetup) {
         navigate({ to: "/personal-settings", search: { selectedTab: "authentication" } });
       } else if (redirectTo?.startsWith(`/organizations/${targetOrgId}/`)) {
@@ -359,7 +359,7 @@ export const SelectOrgPage = () => {
     }
 
     if (filteredOrgs.length === 0) {
-      return <p className="py-4 text-center text-sm text-muted">No organizations found</p>;
+      return <p className="py-4 text-center text-sm text-muted">未找到组织</p>;
     }
 
     const isSearching = Boolean(searchTerm.trim());
@@ -387,11 +387,11 @@ export const SelectOrgPage = () => {
                       returnFocusOrgIdRef.current = org.id;
                       setSelectedRootOrg(org);
                     }}
-                    aria-label={`View sub-organizations of ${org.name}`}
+                    aria-label={`查看 ${org.name} 的子组织`}
                     className="flex w-full cursor-pointer items-center gap-1.5 border-t border-border bg-container px-4 py-2 text-left text-xs text-muted transition-colors hover:bg-container-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
                   >
                     <ChevronRight className="size-3.5" />
-                    View {org.subOrganizations.length} sub-organization
+                    查看 {org.subOrganizations.length} sub-organization
                     {org.subOrganizations.length !== 1 ? "s" : ""}
                   </button>
                 ) : undefined
@@ -401,7 +401,7 @@ export const SelectOrgPage = () => {
             {isSearching && org.subOrganizations.length > 0 && (
               <div className="ml-4 flex flex-col gap-3 border-l border-border pl-4">
                 <p className="px-1 pt-1 font-mono text-xs tracking-widest text-muted uppercase">
-                  Sub-organizations
+                  子组织
                 </p>
                 {org.subOrganizations.map((sub) => (
                   <OrgCard
@@ -427,15 +427,15 @@ export const SelectOrgPage = () => {
         <OrgCard
           ref={rootOrgCardRef}
           name={selectedRootOrg.name}
-          label="Root organization"
+          label="根组织"
           joinedAt={selectedRootOrg.userJoinedAt}
           onClick={() => handleSelectOrganization(selectedRootOrg)}
         />
         <p className="px-1 pt-1 font-mono text-xs tracking-widest text-muted uppercase">
-          Sub-organizations
+          子组织
         </p>
         {filteredSubOrgs.length === 0 ? (
-          <p className="py-4 text-center text-sm text-muted">No sub-organizations found</p>
+          <p className="py-4 text-center text-sm text-muted">未找到子组织</p>
         ) : (
           filteredSubOrgs.map((sub) => (
             <OrgCard
@@ -487,7 +487,7 @@ export const SelectOrgPage = () => {
             toggleShowMfa.off();
             if (!mfaOrgInfo.current) return;
             createNotification({
-              text: "Your verification session expired, so we started a new one.",
+              text: "您的验证会话已过期，我们已为您开启新的验证会话。",
               type: "info"
             });
             await handleSelectOrganization(mfaOrgInfo.current.rootOrg, mfaOrgInfo.current.subOrgId);
@@ -506,16 +506,16 @@ export const SelectOrgPage = () => {
       <meta name="og:description" content={t("login.og-description") ?? ""} />
       <AuthPagePanel>
         <VerificationCodeHeader
-          title="Choose your organization as"
+          title="将您的组织选为"
           recipient={user.username}
           action={
             <button
-              aria-label={`Sign out ${user.username}`}
+              aria-label={`退出登录 ${user.username}`}
               className="shrink-0 cursor-pointer text-sm text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
               onClick={handleLogout}
               type="button"
             >
-              Sign out
+              退出登录
             </button>
           }
         />
@@ -529,9 +529,9 @@ export const SelectOrgPage = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={
-                selectedRootOrg ? "Search sub-organizations..." : "Search organizations..."
+                selectedRootOrg ? "搜索子组织..." : "搜索组织..."
               }
-              aria-label={selectedRootOrg ? "Search sub-organizations" : "Search organizations"}
+              aria-label={selectedRootOrg ? "搜索子组织" : "搜索组织"}
             />
           </InputGroup>
 
@@ -564,7 +564,7 @@ export const SelectOrgPage = () => {
                                 setSearchTerm("");
                               }}
                             >
-                              All organizations
+                              所有组织
                             </button>
                           </BreadcrumbLink>
                         </BreadcrumbItem>
@@ -576,7 +576,7 @@ export const SelectOrgPage = () => {
                     </Breadcrumb>
 
                     <ScrollableContent
-                      aria-label={`${selectedRootOrg.name} sub-organizations`}
+                      aria-label={`${selectedRootOrg.name} 个子组织`}
                       edgeBehavior="fade"
                       outline={false}
                       containerClassName="min-h-0 flex-1"
@@ -590,7 +590,7 @@ export const SelectOrgPage = () => {
                   </div>
                 ) : (
                   <ScrollableContent
-                    aria-label="Your organizations"
+                    aria-label="您的组织"
                     edgeBehavior="fade"
                     outline={false}
                     containerClassName={listHeightClass}

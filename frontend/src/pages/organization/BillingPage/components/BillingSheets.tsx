@@ -74,28 +74,28 @@ export const PaymentSheet = ({
   <BillingSheet
     isOpen={isOpen}
     onOpenChange={onOpenChange}
-    title="Payment Method"
-    description="The card charged for your subscription and usage."
+    title="付款方式"
+    description="用于支付订阅和用量费用的银行卡。"
     action={
       canManage && (
         <Button variant="outline" onClick={onUpdate}>
-          {overview.payment ? "Update Payment Method" : "Add Payment Method"}
+          {overview.payment ? "更新付款方式" : "添加付款方式"}
         </Button>
       )
     }
   >
     {overview.payment ? (
       <>
-        <DetailField label="Card">
-          {overview.payment.brand.toUpperCase()} ending in {overview.payment.last4}
+        <DetailField label="银行卡">
+          {overview.payment.brand.toUpperCase()} 结尾为 {overview.payment.last4}
         </DetailField>
-        <DetailField label="Expires">
+        <DetailField label="到期">
           {String(overview.payment.expMonth).padStart(2, "0")} /{" "}
           {String(overview.payment.expYear).slice(-2)}
         </DetailField>
       </>
     ) : (
-      <CardEmpty title="No payment method" description="You haven't added a payment method yet." />
+      <CardEmpty title="暂无付款方式" description="您尚未添加付款方式。" />
     )}
   </BillingSheet>
 );
@@ -115,29 +115,29 @@ export const DetailsSheet = ({
     <BillingSheet
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title="Billing Details"
-      description="The name, email, and address shown on your invoices."
+      title="账单详情"
+      description="发票上显示的名称、电子邮件和地址。"
       action={
         canManage && (
           <Button variant="outline" onClick={onEdit}>
-            Edit Billing Details
+            编辑账单详情
           </Button>
         )
       }
     >
       {details ? (
         <>
-          <DetailField label="Billing Name">{details.name || emptyDash}</DetailField>
-          <DetailField label="Billing Email">{details.email || emptyDash}</DetailField>
+          <DetailField label="账单名称">{details.name || emptyDash}</DetailField>
+          <DetailField label="账单邮箱">{details.email || emptyDash}</DetailField>
           {addressLines.length > 0 && (
-            <DetailField label="Billing Address">
+            <DetailField label="账单地址">
               {addressLines.map((line) => (
                 <div key={line}>{line}</div>
               ))}
             </DetailField>
           )}
           {details.taxIds.length > 0 && (
-            <DetailField label="Tax ID">
+            <DetailField label="税号">
               {details.taxIds.map((taxId) => (
                 <div key={`${taxId.type}-${taxId.value}`}>
                   {taxId.value} <span className="text-muted">({taxTypeLabel(taxId.type)})</span>
@@ -148,8 +148,8 @@ export const DetailsSheet = ({
         </>
       ) : (
         <CardEmpty
-          title="No billing details"
-          description="Your billing name, email, and address will appear here once added."
+          title="暂无账单详情"
+          description="添加后，您的账单名称、邮箱和地址将显示在此处。"
         />
       )}
     </BillingSheet>
@@ -160,21 +160,21 @@ export const InvoicesSheet = ({ overview, isOpen, onOpenChange }: SheetProps) =>
   <BillingSheet
     isOpen={isOpen}
     onOpenChange={onOpenChange}
-    title="Invoices"
-    description="Every invoice issued for this organization."
+    title="发票"
+    description="为此组织开具的所有发票。"
   >
     {overview.invoices.length === 0 ? (
       <CardEmpty
-        title="No invoices yet"
-        description="Your first invoice appears after your next billing date."
+        title="暂无发票"
+        description="您的首张账单将在下个账单日之后生成。"
       />
     ) : (
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Date</TableHead>
-            <TableHead>Amount</TableHead>
-            <TableHead>Status</TableHead>
+            <TableHead>日期</TableHead>
+            <TableHead>金额</TableHead>
+            <TableHead>状态</TableHead>
             <TableHead />
           </TableRow>
         </TableHeader>
@@ -184,12 +184,12 @@ export const InvoicesSheet = ({ overview, isOpen, onOpenChange }: SheetProps) =>
               <TableCell>{inv.date}</TableCell>
               <TableCell className="tabular-nums">{fmtMoneyCents(inv.amount)}</TableCell>
               <TableCell>
-                {inv.amount < 0 && <Badge variant="neutral">Credit</Badge>}
+                {inv.amount < 0 && <Badge variant="neutral">额度</Badge>}
                 {inv.amount >= 0 &&
                   (inv.paid ? (
-                    <Badge variant="success">Paid</Badge>
+                    <Badge variant="success">已支付</Badge>
                   ) : (
-                    <Badge variant="danger">Unpaid</Badge>
+                    <Badge variant="danger">未支付</Badge>
                   ))}
               </TableCell>
               <TableCell className="text-right">

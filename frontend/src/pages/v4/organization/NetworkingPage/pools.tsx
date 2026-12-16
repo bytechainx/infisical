@@ -145,36 +145,36 @@ const PoolResourcesSheet = ({
   const columns: DataTableColumn<ResourceRow>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       render: (row) =>
         row.href ? <RowLink link={go.link(row.href)}>{row.name}</RowLink> : row.name
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 150,
       render: (row) => <ProviderLabel provider={{ name: row.type, image: row.image }} />
     },
-    { id: "location", header: "Location", width: 180, render: (row) => row.location }
+    { id: "location", header: "位置", width: 180, render: (row) => row.location }
   ];
   return (
     <Sheet open={Boolean(pool)} onOpenChange={onOpenChange}>
       <SheetContent size="lg">
         <SheetHeader>
-          <SheetTitle>Connected resources</SheetTitle>
+          <SheetTitle>已连接的资源</SheetTitle>
           <SheetDescription>{pool?.name}</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <DataTable
             ghost={false}
-            label="Connected resources"
+            label="已连接的资源"
             rows={rows}
             loading={isPending}
             columns={columns}
             getRowId={(row) => row.id}
             rowLabel={(row) => row.name}
-            empty={<EmptyState size="sm" icon="link" title="No resources connected to this pool" />}
+            empty={<EmptyState size="sm" icon="link" title="暂无资源连接到此池" />}
           />
         </SheetBody>
       </SheetContent>
@@ -206,7 +206,7 @@ const PoolResourcesPreview = ({
       onRetry={onRetry}
       more={
         <Button variant="link" underline="hover" onClick={onViewAll}>
-          View all
+          查看全部
         </Button>
       }
     />
@@ -235,24 +235,24 @@ export const PoolSheet = ({
   const columns: DataTableColumn<TGatewayV2>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (gateway) => gateway.name
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 140,
       render: (gateway) => {
         if (healthCheck.isChecking(gateway.id)) return <CheckingHealth />;
         return isGatewayHealthy(gateway) ? (
           <StatusText tone="ok" icon="check-c">
-            Healthy
+            健康
           </StatusText>
         ) : (
           <StatusText tone="bad" icon="x">
-            Unreachable
+            不可达
           </StatusText>
         );
       }
@@ -289,12 +289,12 @@ export const PoolSheet = ({
               />
               <Card
                 variant="framed"
-                title="Member gateways"
+                title="成员网关"
                 action={
                   <Inline gap={8} align="center" wrap={false}>
                     <MultiSelect
-                      label="Select gateways"
-                      placeholder="Select gateways"
+                      label="选择网关"
+                      placeholder="选择网关"
                       options={available.map((gateway) => ({
                         value: gateway.id,
                         label: gateway.name
@@ -319,7 +319,7 @@ export const PoolSheet = ({
                           );
                           toast({
                             tone: "ok",
-                            title: `${selected.length} gateway${selected.length === 1 ? "" : "s"} added to pool`
+                            title: `已将 ${selected.length} 个网关${selected.length === 1 ? "" : "s"}添加到池中`
                           });
                           setSelected([]);
                         } catch {
@@ -329,13 +329,13 @@ export const PoolSheet = ({
                         }
                       }}
                     >
-                      Add
+                      添加
                     </Button>
                   </Inline>
                 }
               >
                 <DataTable
-                  label="Member gateways"
+                  label="成员网关"
                   rows={members}
                   columns={columns}
                   getRowId={(gateway) => gateway.id}
@@ -343,7 +343,7 @@ export const PoolSheet = ({
                   rowActions={{
                     inline: [
                       {
-                        label: "Trigger health check",
+                        label: "触发健康检查",
                         icon: HeartPulseIcon,
                         loading: (gateway) => healthCheck.isChecking(gateway.id),
                         onSelect: healthCheck.run
@@ -356,11 +356,11 @@ export const PoolSheet = ({
                         onSelect={() => setRemoving(gateway)}
                       >
                         <Icon name="trash" />
-                        Remove from pool
+                        从池中移除
                       </DropdownMenuItem>
                     )
                   }}
-                  empty={<EmptyState size="sm" icon="server" title="No gateways in this pool" />}
+                  empty={<EmptyState size="sm" icon="server" title="此池中暂无网关" />}
                 />
               </Card>
             </Stack>
@@ -370,14 +370,14 @@ export const PoolSheet = ({
       <ConfirmDialog
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
-        title={`Remove ${removing?.name ?? "gateway"} from ${pool?.name ?? "the pool"}?`}
-        description="Removing this gateway from the pool may interrupt traffic. The gateway is not deleted and can be added back."
-        confirmText="remove"
+        title={`从 ${pool?.name ?? "the pool"} 中移除 ${removing?.name ?? "gateway"}？`}
+        description="从网关池中移除此网关可能会中断流量。该网关不会被删除，之后可重新添加。"
+        confirmText="移除"
         action="Remove gateway"
         onConfirm={async () => {
           if (!removing || !pool) return;
           await removeGateway.mutateAsync({ poolId: pool.id, gatewayId: removing.id });
-          toast({ tone: "ok", title: `Removed "${removing.name}" from pool` });
+          toast({ tone: "ok", title: `已从池中移除“${removing.name}”` });
         }}
       />
     </Sheet>
@@ -419,7 +419,7 @@ export const PoolsTable = ({
     initialSort: { columnId: "name", direction: "asc" }
   });
 
-  let empty = <EmptyState size="sm" icon="server" title="No gateway pools yet" />;
+  let empty = <EmptyState size="sm" icon="server" title="暂无网关池" />;
   if (pools.length) empty = <NoResultsState />;
   if (!isEnterprise)
     empty = (
@@ -427,10 +427,10 @@ export const PoolsTable = ({
         ghost={false}
         size="sm"
         icon="globe"
-        title="Gateway pools need an Enterprise plan"
+        title="网关池需要企业版套餐"
         actions={
           <Button variant="outline" onClick={onUpgrade}>
-            Learn more
+            了解更多
           </Button>
         }
       />
@@ -439,7 +439,7 @@ export const PoolsTable = ({
   const columns: DataTableColumn<TGatewayPool>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       primary: true,
       grow: true,
@@ -448,7 +448,7 @@ export const PoolsTable = ({
     },
     {
       id: "connected",
-      header: "Connected",
+      header: "已连接",
       sortable: true,
       width: 160,
       dropFirst: true,
@@ -481,7 +481,7 @@ export const PoolsTable = ({
     },
     {
       id: "health",
-      header: "Health",
+      header: "健康",
       sortable: true,
       width: 160,
       render: (pool) => <PoolHealth pool={pool} />
@@ -491,7 +491,7 @@ export const PoolsTable = ({
   return (
     <>
       <DataTable
-        label="Gateway pools"
+        label="网关池"
         rows={list.pageRows}
         loading={isEnterprise && isPending}
         columns={columns}
@@ -503,7 +503,7 @@ export const PoolsTable = ({
         rowActions={{
           inline: [
             {
-              label: "Edit pool",
+              label: "编辑池",
               icon: "pencil",
               disabledReason: () => (canEdit ? undefined : RESTRICTED),
               onSelect: setEditing
@@ -513,14 +513,14 @@ export const PoolsTable = ({
             <>
               <DropdownMenuItem onSelect={() => onOpenPool(pool.id)}>
                 <Icon name="settings" />
-                Manage gateways
+                管理网关
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabledReason={pool.connectedResourcesCount ? undefined : "No connected resources"}
                 onSelect={() => setResourcesOf(pool)}
               >
                 <Icon name="link" />
-                View resources
+                查看资源
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -529,7 +529,7 @@ export const PoolsTable = ({
                 onSelect={() => setDeleting(pool)}
               >
                 <Icon name="trash" />
-                Delete pool
+                删除池
               </DropdownMenuItem>
             </>
           )
@@ -539,27 +539,27 @@ export const PoolsTable = ({
       <NameDialog
         open={Boolean(editing)}
         onOpenChange={(open) => !open && setEditing(undefined)}
-        title="Edit gateway pool"
+        title="编辑网关池"
         initialName={editing?.name}
         submitLabel="Save changes"
         taken={pools.filter((pool) => pool.id !== editing?.id).map((pool) => pool.name)}
         onSubmit={async (name) => {
           if (!editing) return;
           await updatePool.mutateAsync({ poolId: editing.id, name });
-          toast({ tone: "ok", title: "Pool updated" });
+          toast({ tone: "ok", title: "资源池已更新" });
         }}
       />
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete ${deleting?.name ?? "gateway pool"}?`}
-        description="This permanently removes the gateway pool from your organization and cannot be undone."
-        confirmText="delete"
+        title={`删除 ${deleting?.name ?? "gateway pool"}？`}
+        description="此操作将从您的组织中永久移除该网关池，且无法撤销。"
+        confirmText="删除"
         action="Delete pool"
         onConfirm={async () => {
           if (!deleting) return;
           await deletePool.mutateAsync(deleting.id);
-          toast({ tone: "ok", title: `Pool "${deleting.name}" deleted` });
+          toast({ tone: "ok", title: `已删除池“${deleting.name}”` });
         }}
       />
       <PoolResourcesSheet

@@ -15,15 +15,15 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     return (
       <div className="flex flex-row">
         <Detail>
-          <DetailLabel>Organization</DetailLabel>
+          <DetailLabel>组织</DetailLabel>
           <div className="text-sm text-label">{integration?.owner || "-"}</div>
         </Detail>
         <Detail>
-          <DetailLabel>Project</DetailLabel>
+          <DetailLabel>项目</DetailLabel>
           <div className="text-sm text-label">{integration?.targetService || "-"}</div>
         </Detail>
         <Detail>
-          <DetailLabel>Target Environment</DetailLabel>
+          <DetailLabel>目标环境</DetailLabel>
           <div className="text-sm text-label">{integration?.targetEnvironment || "-"}</div>
         </Detail>
       </div>
@@ -101,7 +101,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "bitbucket") {
       return (
         <Detail>
-          <DetailLabel>Workspace</DetailLabel>
+          <DetailLabel>工作区</DetailLabel>
           <div className="text-sm text-label">
             {integration.targetEnvironment || integration.targetEnvironmentId}
           </div>
@@ -112,7 +112,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "octopus-deploy") {
       return (
         <Detail>
-          <DetailLabel>Space</DetailLabel>
+          <DetailLabel>空间</DetailLabel>
           <div className="text-sm text-label">{integration.targetEnvironment}</div>
         </Detail>
       );
@@ -124,7 +124,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     ) {
       return (
         <Detail>
-          <DetailLabel>Target Environment</DetailLabel>
+          <DetailLabel>目标环境</DetailLabel>
           <div className="text-sm text-label">
             {integration.targetEnvironment || integration.targetEnvironmentId}
           </div>
@@ -139,7 +139,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "checkly" && integration.targetService) {
       return (
         <Detail>
-          <DetailLabel>Group</DetailLabel>
+          <DetailLabel>组</DetailLabel>
           <div className="text-sm text-label">{integration.targetService}</div>
         </Detail>
       );
@@ -148,7 +148,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "circleci" && integration.owner) {
       return (
         <Detail>
-          <DetailLabel>Organization</DetailLabel>
+          <DetailLabel>组织</DetailLabel>
           <div className="text-sm text-label">{integration.owner}</div>
         </Detail>
       );
@@ -157,7 +157,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "terraform-cloud" && integration.targetService) {
       return (
         <Detail>
-          <DetailLabel>Category</DetailLabel>
+          <DetailLabel>分类</DetailLabel>
           <div className="text-sm text-label">{integration.targetService}</div>
         </Detail>
       );
@@ -166,7 +166,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "checkly" || integration.integration === "github") {
       return (
         <Detail>
-          <DetailLabel>Secret Suffix</DetailLabel>
+          <DetailLabel>密钥后缀</DetailLabel>
           <div className="text-sm text-label">{integration?.metadata?.secretSuffix || "-"}</div>
         </Detail>
       );
@@ -175,7 +175,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "bitbucket" && integration.targetServiceId) {
       return (
         <Detail>
-          <DetailLabel>Deployment Environment</DetailLabel>
+          <DetailLabel>部署环境</DetailLabel>
           <div className="text-sm text-label">{integration.targetService}</div>
         </Detail>
       );
@@ -184,7 +184,7 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
     if (integration.integration === "windmill" && integration.url) {
       return (
         <Detail>
-          <DetailLabel>Instance URL</DetailLabel>
+          <DetailLabel>实例地址</DetailLabel>
           <div className="text-sm text-label">{integration.url}</div>
         </Detail>
       );
@@ -196,27 +196,27 @@ export const IntegrationConnectionSection = ({ integration }: Props) => {
   return (
     <div className="mt-4 rounded-lg border border-border-control bg-surface-base p-4">
       <div className="flex items-center justify-between border-b border-border-emphasis pb-4">
-        <h3 className="text-lg font-normal text-foreground">Connection</h3>
+        <h3 className="text-lg font-normal text-foreground">连接</h3>
       </div>
 
       <div className="mt-4">
-        <DetailLabel className="my-2">Source</DetailLabel>
+        <DetailLabel className="my-2">来源</DetailLabel>
 
         <div className="space-y-2 rounded-lg border border-border-subtle bg-surface-raised p-2">
           <Detail>
-            <DetailLabel>Environment</DetailLabel>
+            <DetailLabel>环境</DetailLabel>
             <div className="text-sm text-label">{integration.environment.name}</div>
           </Detail>
           <Detail>
-            <DetailLabel>Secret Path</DetailLabel>
+            <DetailLabel>密钥路径</DetailLabel>
             <div className="text-sm text-label">{integration.secretPath}</div>
           </Detail>
         </div>
 
-        <DetailLabel className="my-2">Destination</DetailLabel>
+        <DetailLabel className="my-2">目标</DetailLabel>
         <div className="space-y-2 rounded-lg border border-border-subtle bg-surface-raised p-2">
           <Detail>
-            <DetailLabel>Platform</DetailLabel>
+            <DetailLabel>平台</DetailLabel>
             <div className="text-sm text-label">
               {integrationSlugNameMapping?.[integration.integration]}
             </div>

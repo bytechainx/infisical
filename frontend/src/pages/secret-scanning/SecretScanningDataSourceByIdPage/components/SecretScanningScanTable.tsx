@@ -168,9 +168,9 @@ export const SecretScanningScanTable = ({ dataSource }: Props) => {
             <EmptyMedia variant="icon">
               <LockIcon />
             </EmptyMedia>
-            <EmptyTitle>Access restricted</EmptyTitle>
+            <EmptyTitle>访问受限</EmptyTitle>
             <EmptyDescription>
-              You don&apos;t have permission to view this data source&apos;s scans.
+              您无权查看此数据源的扫描记录。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -184,9 +184,9 @@ export const SecretScanningScanTable = ({ dataSource }: Props) => {
             <EmptyMedia variant="icon">
               <SearchIcon />
             </EmptyMedia>
-            <EmptyTitle>No scans match your search</EmptyTitle>
+            <EmptyTitle>没有符合您搜索条件的扫描记录</EmptyTitle>
             <EmptyDescription>
-              Try a different {resourceDetails.singularNoun} name.
+              请尝试其他 {resourceDetails.singularNoun} 名称。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -199,9 +199,9 @@ export const SecretScanningScanTable = ({ dataSource }: Props) => {
           <EmptyMedia variant="icon">
             <HistoryIcon />
           </EmptyMedia>
-          <EmptyTitle>No scans yet</EmptyTitle>
+          <EmptyTitle>暂无扫描记录</EmptyTitle>
           <EmptyDescription>
-            Scans appear here when a {resourceDetails.singularNoun} is scanned.
+            扫描结果将在 {resourceDetails.singularNoun} 已扫描。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -211,9 +211,9 @@ export const SecretScanningScanTable = ({ dataSource }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Scan History</CardTitle>
+        <CardTitle>扫描历史</CardTitle>
         <CardDescription>
-          When each {resourceDetails.singularNoun} was scanned and what the scan found.
+          当每个 {resourceDetails.singularNoun} 已被扫描以及扫描发现的结果。
         </CardDescription>
         <InputGroup>
           <InputGroupAddon align="inline-start">
@@ -222,7 +222,7 @@ export const SecretScanningScanTable = ({ dataSource }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search by ${resourceDetails.singularNoun}...`}
+            placeholder={`按 ${resourceDetails.singularNoun} 搜索...`}
           />
         </InputGroup>
       </CardHeader>
@@ -239,9 +239,9 @@ export const SecretScanningScanTable = ({ dataSource }: Props) => {
                   "w-1/3"
                 )}
                 {renderSortableHead(ScansOrderBy.Started, "Started")}
-                <TableHead>Duration</TableHead>
+                <TableHead>时长</TableHead>
                 {renderSortableHead(ScansOrderBy.Findings, "New Findings")}
-                <TableHead>Status</TableHead>
+                <TableHead>状态</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>

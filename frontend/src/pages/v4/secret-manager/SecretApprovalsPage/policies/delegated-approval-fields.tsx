@@ -55,7 +55,7 @@ const ConnectionField = ({
         name="delegatedApproval.connectionId"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field
-            label="App connection"
+            label="应用连接"
             help={
               <DocumentationLink
                 href={DELEGATED_APPROVAL_DOCS_MAP[option.type].connection}
@@ -64,15 +64,15 @@ const ConnectionField = ({
             }
             description={
               !isPending && !pickable.length && !create.footer
-                ? `You do not have access to any ${APP_CONNECTION_MAP[option.connection].name} connections. Contact an admin to create one.`
-                : value && `Infisical uses this connection to send requests to ${option.name}.`
+                ? `您无权访问任何 ${APP_CONNECTION_MAP[option.connection].name} 连接。请联系管理员创建一个连接。`
+                : value && `Infisical 使用此连接向 ${option.name} 发送请求。`
             }
             error={error?.message}
             wide
           >
             <Combobox
-              label="App connection"
-              placeholder="Select an app connection"
+              label="应用连接"
+              placeholder="选择应用连接"
               loading={isPending}
               invalid={Boolean(error)}
               value={value ?? ""}
@@ -112,10 +112,10 @@ export const DelegatedApprovalFields = ({
         control={control}
         name="delegatedApproval.type"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
-          <Field label="Provider" error={error?.message} wide>
+          <Field label="提供商" error={error?.message} wide>
             <Combobox
-              label="Provider"
-              placeholder="Select a provider"
+              label="提供商"
+              placeholder="选择提供商"
               value={value ?? ""}
               loading={isPending}
               invalid={Boolean(error)}
@@ -141,10 +141,10 @@ export const DelegatedApprovalFields = ({
       {selected ? (
         <ConnectionField key={selected.type} option={selected} projectId={projectId} />
       ) : (
-        <Field label="App connection" description="Select a provider first." wide>
+        <Field label="应用连接" description="请先选择提供程序。" wide>
           <Combobox
-            label="App connection"
-            placeholder="Select an app connection"
+            label="应用连接"
+            placeholder="选择应用连接"
             options={[]}
             disabled
           />
@@ -153,15 +153,14 @@ export const DelegatedApprovalFields = ({
       {selected && (
         <Stack gap={4}>
           <Inline gap={8}>
-            <span className={styles.groupLabel}>{selected.name} setup</span>
+            <span className={styles.groupLabel}>{selected.name} 设置</span>
             <DocumentationLink
               href={DELEGATED_APPROVAL_DOCS_MAP[selected.type].setup}
               subject={`${selected.name} setup`}
             />
           </Inline>
           <span className={styles.secondary}>
-            Install the Infisical {selected.name} app before you continue, so {selected.name} can
-            act as the external approval system.
+            安装 Infisical {selected.name} 应用后再继续，因此 {selected.name} 可用作外部审批系统。
           </span>
         </Stack>
       )}

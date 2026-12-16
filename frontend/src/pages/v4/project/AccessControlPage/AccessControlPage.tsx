@@ -47,13 +47,13 @@ type AccessTab = {
 const tabs: AccessTab[] = [
   {
     value: ProjectAccessControlTabs.Member,
-    label: "Users",
+    label: "用户",
     missing: projectPermission(ProjectPermissionMemberActions.Read, ProjectPermissionSub.Member),
     Body: ProjectMembersTab
   },
   {
     value: ProjectAccessControlTabs.Identities,
-    label: "Machine identities",
+    label: "机器身份",
     missing: projectPermission(
       ProjectPermissionIdentityActions.Read,
       ProjectPermissionSub.Identity
@@ -62,19 +62,19 @@ const tabs: AccessTab[] = [
   },
   {
     value: ProjectAccessControlTabs.Groups,
-    label: "Groups",
+    label: "组",
     missing: projectPermission(ProjectPermissionActions.Read, ProjectPermissionSub.Groups),
     Body: ProjectGroupsTab
   },
   {
     value: ProjectAccessControlTabs.ServiceTokens,
-    label: "Service tokens",
+    label: "服务令牌",
     missing: projectPermission(ProjectPermissionActions.Read, ProjectPermissionSub.ServiceTokens),
     Body: ServiceTokensTab
   },
   {
     value: ProjectAccessControlTabs.Roles,
-    label: "Roles",
+    label: "角色",
     missing: projectPermission(ProjectPermissionActions.Read, ProjectPermissionSub.Role),
     Body: ProjectRolesTab
   }
@@ -96,11 +96,11 @@ const productTabs = (projectType: ProjectType): (AccessTab & { urlOnly?: boolean
         );
     case ProjectType.PAM:
       return [
-        { ...tabFor(ProjectAccessControlTabs.Member), label: "Members", Body: PamMembersTab },
+        { ...tabFor(ProjectAccessControlTabs.Member), label: "成员", Body: PamMembersTab },
         { ...tabFor(ProjectAccessControlTabs.Groups), Body: PamGroupsTab },
         {
           ...tabFor(ProjectAccessControlTabs.Identities),
-          label: "Identities",
+          label: "身份",
           Body: PamIdentitiesTab
         }
       ];
@@ -130,7 +130,7 @@ type SectionTabsProps = {
 
 const SectionTabs = ({ tabs: sections, value, onChange, counts }: SectionTabsProps) => (
   <Tabs
-    label="Project access control sections"
+    label="项目访问控制分区"
     value={value}
     onChange={(next) => onChange(next as ProjectAccessControlTabs)}
     tabs={sections.map((tab) => ({
@@ -187,7 +187,7 @@ const AccessControlPageContent = () => {
       ProjectPermissionSub.Role
     )
   };
-  if (isPending) return <PageLoader label="Loading access control" />;
+  if (isPending) return <PageLoader label="正在加载访问控制" />;
   const available = productTabs(projectType);
   const visible = available.filter((tab) => !tab.urlOnly);
   const active = available.find((tab) => tab.value === selectedTab) ?? visible[0];
@@ -202,13 +202,13 @@ const AccessControlPageContent = () => {
     <AccessFrame>
       <Stack gap={24}>
         <PageHeader
-          title={orgScoped ? "Access control" : "Project access control"}
-          description={`Control who can access ${orgScoped ? productLabel : "this project"} and what they can do.`}
+          title={orgScoped ? "访问控制" : "项目访问控制"}
+          description={`控制谁可以访问 ${orgScoped ? productLabel : "this project"} 及其可执行的操作。`}
           actions={
             PRODUCT_ROLE_MODEL.has(projectType) ? undefined : (
               <Button variant="ghost" iconRight="chev-right" asChild>
                 <a href={accessLinks.org(orgId, OrgAccessControlTabSections.Member)}>
-                  Org access control
+                  组织访问控制
                 </a>
               </Button>
             )
@@ -239,7 +239,7 @@ const AccessControlPageContent = () => {
 
 export const AccessControlPage = () => (
   <>
-    <PageTitle title="Access control" />
+    <PageTitle title="访问控制" />
     <AccessControlPageContent />
   </>
 );

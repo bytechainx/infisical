@@ -41,8 +41,8 @@ import { AppConnection } from "@app/hooks/api/appConnections/enums";
 import { useOrgConnectionCreation } from "@app/pages/organization/AppConnections/AppConnectionsPage/components";
 
 const formSchema = z.object({
-  connectionId: z.string().min(1, "Choose an Anthropic connection"),
-  model: z.string().min(1, "Choose a model")
+  connectionId: z.string().min(1, "选择 Anthropic 连接"),
+  model: z.string().min(1, "选择模型")
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -129,22 +129,22 @@ export const OrgAiModelSection = () => {
 
   const onSubmit = async (data: FormData) => {
     await updateConfig.mutateAsync(data);
-    createNotification({ text: "Model selection saved", type: "success" });
+    createNotification({ text: "已保存模型选择", type: "success" });
   };
 
   const turnOff = async () => {
     await updateConfig.mutateAsync({ connectionId: null, model: null });
     setIsTurnOffOpen(false);
-    createNotification({ text: "AI features turned off", type: "success" });
+    createNotification({ text: "AI 功能已关闭", type: "success" });
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle>Model Selection</CardTitle>
+          <CardTitle>模型选择</CardTitle>
           <CardDescription>
-            The model Infisical uses for AI features, such as AI checks in auto-approval rules.
+            Infisical 用于 AI 功能（例如自动审批规则中的 AI 检查）的模型。
           </CardDescription>
         </CardHeader>
         <CardContent className="max-w-md px-6 pb-6">
@@ -160,7 +160,7 @@ export const OrgAiModelSection = () => {
                 name="connectionId"
                 render={({ fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel>Anthropic Connection</FieldLabel>
+                    <FieldLabel>Anthropic 连接</FieldLabel>
                     <Combobox
                       isClearable={false}
                       isDisabled={!canEdit}
@@ -172,13 +172,13 @@ export const OrgAiModelSection = () => {
                         setValue("model", "", { shouldDirty: true });
                       }}
                       options={options}
-                      placeholder="Select an Anthropic connection..."
+                      placeholder="选择 Anthropic 连接..."
                       getOptionLabel={(option) => option.name}
                       getOptionValue={(option) => option.id}
                       creation={canEdit ? connectionCreation : undefined}
                     />
                     <FieldDescription>
-                      An organization-level connection. AI requests are sent with its API key.
+                      组织级别连接。AI 请求将使用其 API 密钥发送。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -189,7 +189,7 @@ export const OrgAiModelSection = () => {
                 name="model"
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="org-ai-model">Model</FieldLabel>
+                    <FieldLabel htmlFor="org-ai-model">模型</FieldLabel>
                     <Select
                       value={value}
                       onValueChange={onChange}
@@ -201,7 +201,7 @@ export const OrgAiModelSection = () => {
                         isError={isModelsError || Boolean(error)}
                       >
                         <SelectValue
-                          placeholder={isModelsLoading ? "Loading models..." : "Select a model"}
+                          placeholder={isModelsLoading ? "正在加载模型..." : "选择模型"}
                         />
                       </SelectTrigger>
                       <SelectContent position="popper">
@@ -216,7 +216,7 @@ export const OrgAiModelSection = () => {
                       <FieldDescription className="text-danger">
                         {typeof modelsErrorMessage === "string"
                           ? modelsErrorMessage
-                          : "Couldn't list this connection's models. Check its API key."}
+                          : "无法列出此连接的模型。请检查其 API 密钥。"}
                       </FieldDescription>
                     )}
                     <FieldError>{error?.message}</FieldError>
@@ -235,7 +235,7 @@ export const OrgAiModelSection = () => {
               isDisabled={!canEdit || updateConfig.isPending}
               onClick={() => setIsTurnOffOpen(true)}
             >
-              Turn Off
+              关闭
             </Button>
           )}
           <Button
@@ -245,15 +245,15 @@ export const OrgAiModelSection = () => {
             isPending={updateConfig.isPending}
             isDisabled={!canEdit || !isDirty}
           >
-            Save Changes
+            保存更改
           </Button>
         </CardFooter>
       </Card>
       <ConfirmationAlertDialog
         isOpen={isTurnOffOpen}
         onOpenChange={setIsTurnOffOpen}
-        title="Turn Off AI Features"
-        description="Every AI check in your auto-approval rules will stop passing. Requests those rules would have approved will wait for approvers, and on policies without approvers they'll be rejected."
+        title="关闭 AI 功能"
+        description="自动审批规则中的所有 AI 检查都将停止通过。原本会由这些规则批准的请求将等待审批人处理；若策略未配置审批人，请求将被拒绝。"
         confirmKey="turn off"
         confirmLabel="Turn Off"
         isPending={updateConfig.isPending}

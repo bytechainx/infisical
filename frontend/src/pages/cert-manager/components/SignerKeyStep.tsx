@@ -199,10 +199,10 @@ export const SignerKeyStep = ({
             <AlertTriangleIcon className="h-3.5 w-3.5 shrink-0 text-warning" />
           </TooltipTrigger>
           <TooltipContent className="max-w-xs">
-            This CA only issues certificates with an HSM-backed key.
+            此 CA 仅使用由 HSM 托管的密钥签发证书。
           </TooltipContent>
         </Tooltip>
-        HSM required by this CA.
+        此 CA 需要使用 HSM。
       </span>
     );
   } else if (isHsm) {
@@ -217,7 +217,7 @@ export const SignerKeyStep = ({
         render={({ field }) => (
           <Field>
             <FieldLabel>
-              Key source <span className="text-danger">*</span>
+              密钥来源 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Select value={field.value} onValueChange={field.onChange} disabled={requiresHsm}>
@@ -231,9 +231,9 @@ export const SignerKeyStep = ({
                   <SelectItem value={CertKeySource.Hsm} disabled={!isHsmLicensed || !canAttachHsm}>
                     <div className="flex items-center gap-2">
                       HSM
-                      {!isHsmLicensed && <Badge variant="info">Enterprise</Badge>}
+                      {!isHsmLicensed && <Badge variant="info">企业版</Badge>}
                       {isHsmLicensed && !canAttachHsm && (
-                        <Badge variant="warning">Permission required</Badge>
+                        <Badge variant="warning">需要权限</Badge>
                       )}
                     </div>
                   </SelectItem>
@@ -252,7 +252,7 @@ export const SignerKeyStep = ({
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                HSM Connector <span className="text-danger">*</span>
+                HSM 连接器 <span className="text-danger">*</span>
               </FieldLabel>
               <FieldContent>
                 <Combobox<HsmConnectorOption>
@@ -273,15 +273,15 @@ export const SignerKeyStep = ({
                   }
                   getOptionLabel={(opt) => `${opt.name} (slot ${opt.slotLabel})`}
                   getOptionValue={(opt) => opt.id}
-                  placeholder="Select an HSM Connector..."
-                  searchPlaceholder="Search HSM Connectors..."
+                  placeholder="选择 HSM 连接器..."
+                  searchPlaceholder="搜索 HSM 连接器..."
                   searchAriaLabel="Search HSM Connectors"
                   emptyMessage={
-                    hsmConnectorOptions.length === 0 ? "No HSM Connectors configured." : "No match."
+                    hsmConnectorOptions.length === 0 ? "未配置 HSM 连接器。" : "无匹配项。"
                   }
                   isError={Boolean(error)}
                 />
-                <FieldDescription>Which HSM connector to use.</FieldDescription>
+                <FieldDescription>要使用的 HSM 连接器。</FieldDescription>
                 <FieldError errors={[error]} />
                 {canCreateHsmConnector && (
                   <CreateHsmConnectorWizard
@@ -304,23 +304,22 @@ export const SignerKeyStep = ({
             <Field orientation="horizontal">
               <FieldContent>
                 <div className="flex items-center gap-1.5">
-                  <FieldLabel htmlFor="use-existing-key">Use existing key</FieldLabel>
+                  <FieldLabel htmlFor="use-existing-key">使用现有密钥</FieldLabel>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <InfoIcon className="h-3.5 w-3.5 text-muted" />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
-                      When off, DigiCert issues a new certificate into this order.
+                      关闭时，DigiCert 会向此订单签发新证书。
                     </TooltipContent>
                   </Tooltip>
                 </div>
                 <FieldDescription>
-                  Sign with the certificate already issued in this order and its key on the HSM.
+                  使用此订单中已签发的证书及其在 HSM 上的密钥进行签名。
                 </FieldDescription>
                 {field.value !== ExternalOrderMode.UseExisting && (
                   <FieldDescription className="text-warning">
-                    DigiCert revokes the order&apos;s current certificate within 72 hours of the
-                    replacement. After that, it can no longer be used to sign.
+                    DigiCert 将在替换后的 72 小时内吊销该订单的当前证书。此后，该证书将无法再用于签名。
                   </FieldDescription>
                 )}
               </FieldContent>
@@ -341,15 +340,14 @@ export const SignerKeyStep = ({
 
       {isHsm && externalOrderId && !canUseExistingCertificate && (
         <FieldDescription className="text-warning">
-          DigiCert revokes the order&apos;s current certificate within 72 hours of the replacement.
-          After that, it can no longer be used to sign.
+          DigiCert 将在替换后的 72 小时内吊销该订单的当前证书。此后，该证书将无法再用于签名。
         </FieldDescription>
       )}
 
       {isHsm && usingExistingCertificate && (
         <Field>
           <FieldLabel>
-            Key label <span className="text-danger">*</span>
+            密钥标签 <span className="text-danger">*</span>
           </FieldLabel>
           <FieldContent>
             <Input
@@ -372,12 +370,12 @@ export const SignerKeyStep = ({
       {isHsm && usingExistingCertificate && canChooseHsmKey && (
         <Field>
           <FieldLabel>
-            Key ID <span className="text-danger">*</span>
+            密钥 ID <span className="text-danger">*</span>
           </FieldLabel>
           <FieldContent>
             <Select value={hsmKeyIdField.value || undefined} onValueChange={hsmKeyIdField.onChange}>
               <SelectTrigger className="w-full" isError={Boolean(visibleHsmKeyIdError)}>
-                <SelectValue placeholder="Select a key..." />
+                <SelectValue placeholder="选择一个密钥..." />
               </SelectTrigger>
               <SelectContent position="popper">
                 {hsmKeyChoices.map((key) => (
@@ -387,7 +385,7 @@ export const SignerKeyStep = ({
                 ))}
               </SelectContent>
             </Select>
-            <FieldDescription>The key&apos;s CKA_ID on the HSM.</FieldDescription>
+            <FieldDescription>HSM 上密钥的 CKA_ID。</FieldDescription>
             <FieldError errors={[visibleHsmKeyIdError]} />
           </FieldContent>
         </Field>
@@ -396,7 +394,7 @@ export const SignerKeyStep = ({
       {!usingExistingCertificate && (
         <Field>
           <FieldLabel>
-            Key algorithm <span className="text-danger">*</span>
+            密钥算法 <span className="text-danger">*</span>
           </FieldLabel>
           <FieldContent>
             <Select value={keyAlgorithmField.value} onValueChange={keyAlgorithmField.onChange}>
@@ -412,7 +410,7 @@ export const SignerKeyStep = ({
               </SelectContent>
             </Select>
             <FieldDescription>
-              RSA is widely compatible; ECDSA is smaller and faster.
+              RSA 兼容性广泛；ECDSA 体积更小且速度更快。
             </FieldDescription>
           </FieldContent>
         </Field>

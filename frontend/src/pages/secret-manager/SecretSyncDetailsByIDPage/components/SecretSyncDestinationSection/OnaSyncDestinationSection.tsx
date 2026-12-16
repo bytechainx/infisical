@@ -10,7 +10,7 @@ export const OnaSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Ona Project</DetailLabel>
+      <DetailLabel>Ona 项目</DetailLabel>
       <DetailValue>{destinationConfig.projectName || destinationConfig.projectId}</DetailValue>
     </Detail>
   );

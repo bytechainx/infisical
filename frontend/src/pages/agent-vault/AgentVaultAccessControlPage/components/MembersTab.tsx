@@ -107,7 +107,7 @@ export const MembersTab = () => {
       if (!memberToRemove) return;
       await revokeMembers.mutateAsync({ userIds: [memberToRemove.id] });
       createNotification({
-        text: `${memberDisplayName(memberToRemove)} removed`,
+        text: `${memberDisplayName(memberToRemove)} 已移除`,
         type: "success"
       });
       setMemberToRemove(null);
@@ -126,14 +126,14 @@ export const MembersTab = () => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search users..."
+            placeholder="搜索用户..."
           />
         </InputGroup>
         <ProjectPermissionCan I={ProjectPermissionActions.Create} a={ProjectPermissionSub.Member}>
           {(isAllowed) => (
             <Button variant="av" isDisabled={!isAllowed} onClick={() => setIsInviteOpen(true)}>
               <PlusIcon />
-              Add Users
+              添加用户
             </Button>
           )}
         </ProjectPermissionCan>
@@ -143,9 +143,9 @@ export const MembersTab = () => {
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>{isFiltered ? "No users match your search" : "No users yet"}</EmptyTitle>
+              <EmptyTitle>{isFiltered ? "没有符合您搜索条件的用户" : "暂无用户"}</EmptyTitle>
               <EmptyDescription>
-                {isFiltered ? "Try a different search term." : "Add users to give them access."}
+                {isFiltered ? "试试其他搜索词。" : "添加用户以授予其访问权限。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -155,12 +155,12 @@ export const MembersTab = () => {
           <TableHeader>
             <TableRow>
               <TableHead isTruncatable className="w-1/3">
-                Name
+                名称
               </TableHead>
               <TableHead isTruncatable className="w-1/3">
-                Email
+                邮箱
               </TableHead>
-              <TableHead>Product Role</TableHead>
+              <TableHead>产品角色</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -210,21 +210,21 @@ export const MembersTab = () => {
                         {!isSelf && (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton variant="ghost" size="xs" aria-label="Open user actions">
+                              <IconButton variant="ghost" size="xs" aria-label="打开用户操作">
                                 <MoreHorizontalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent sideOffset={2} align="end">
                               <DropdownMenuItem onClick={() => setMemberToEdit(member)}>
                                 <PencilIcon />
-                                Change Role
+                                更改角色
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 variant="danger"
                                 onClick={() => setMemberToRemove(member)}
                               >
                                 <Trash2Icon />
-                                Remove
+                                移除
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -271,8 +271,8 @@ export const MembersTab = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setMemberToRemove(null);
         }}
-        title={`Remove "${memberToRemove ? memberDisplayName(memberToRemove) : ""}"`}
-        description="They lose every access bundle, service, and skill granted to them. Any active session they hold stops reaching its hosts at the next proxy poll."
+        title={`移除“${memberToRemove ? memberDisplayName(memberToRemove) : ""}”`}
+        description="他们将失去获授的所有访问包、服务和技能。其持有的任何活动会话将在下次代理轮询时停止访问对应主机。"
         confirmKey={memberToRemove ? memberDisplayName(memberToRemove) : ""}
         confirmLabel="Remove"
         isPending={revokeMembers.isPending}

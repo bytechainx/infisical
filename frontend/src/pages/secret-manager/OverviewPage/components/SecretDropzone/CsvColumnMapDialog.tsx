@@ -146,46 +146,43 @@ type MatrixRow = {
 };
 
 const MATRIX_ROWS: MatrixRow[] = [
-  { mapKey: "key", label: "Secret Key", icon: <KeyIcon /> },
-  { mapKey: "value", label: "Secret Value", icon: <AsteriskIcon /> },
-  { mapKey: "comment", label: "Comment", icon: <MessageSquareIcon /> },
+  { mapKey: "key", label: "密钥", icon: <KeyIcon /> },
+  { mapKey: "value", label: "密钥值", icon: <AsteriskIcon /> },
+  { mapKey: "comment", label: "评论", icon: <MessageSquareIcon /> },
   {
     mapKey: "tags",
-    label: "Tags",
+    label: "标签",
     icon: <TagsIcon />,
     hint: (sep, outer) => (
       <div className="flex flex-col gap-1.5">
         <p>
-          Separate multiple tag slugs with either{" "}
-          <code className="rounded bg-foreground/10 px-1">,</code> or{" "}
-          <code className="rounded bg-foreground/10 px-1">;</code> — whichever is <em>not</em> your
-          CSV&apos;s column delimiter.
+          分隔多个标签 Slug 请使用{" "}
+          <code className="rounded bg-foreground/10 px-1">,</code> 或{" "}
+          <code className="rounded bg-foreground/10 px-1">;</code> ——以较 <em>不</em> 您的 CSV 列分隔符。
         </p>
         <p>
-          Detected column delimiter:{" "}
-          <code className="rounded bg-foreground/10 px-1">{formatDelimiter(outer)}</code>, so use{" "}
+          检测到的列分隔符：{" "}
+          <code className="rounded bg-foreground/10 px-1">{formatDelimiter(outer)}</code>，因此请使用{" "}
           <code className="rounded bg-foreground/10 px-1">{sep}</code> (e.g.{" "}
           <code className="rounded bg-foreground/10 px-1">prod{sep}api</code>).
         </p>
-        <p>Missing tags are auto-created if you have permission.</p>
+        <p>如果您有权限，将自动创建缺失的标签。</p>
       </div>
     )
   },
   {
     mapKey: "metadata",
-    label: "Metadata",
+    label: "元数据",
     icon: <CodeXmlIcon />,
     hint: (sep, outer) => (
       <div className="flex flex-col gap-1.5">
         <p>
-          Provide <code className="rounded bg-foreground/10 px-1">key=value</code> pairs separated
-          by either <code className="rounded bg-foreground/10 px-1">,</code> or{" "}
-          <code className="rounded bg-foreground/10 px-1">;</code> — whichever is <em>not</em> your
-          CSV&apos;s column delimiter.
+          提供 <code className="rounded bg-foreground/10 px-1">key=value</code> 键值对，使用以下任一分隔符： <code className="rounded bg-foreground/10 px-1">,</code> 或{" "}
+          <code className="rounded bg-foreground/10 px-1">;</code> ——以较 <em>不</em> 您的 CSV 列分隔符。
         </p>
         <p>
-          Detected column delimiter:{" "}
-          <code className="rounded bg-foreground/10 px-1">{formatDelimiter(outer)}</code>, so use{" "}
+          检测到的列分隔符：{" "}
+          <code className="rounded bg-foreground/10 px-1">{formatDelimiter(outer)}</code>，因此请使用{" "}
           <code className="rounded bg-foreground/10 px-1">{sep}</code> (e.g.{" "}
           <code className="rounded bg-foreground/10 px-1">owner=team-a{sep}tier=p0</code>).
         </p>
@@ -194,14 +191,13 @@ const MATRIX_ROWS: MatrixRow[] = [
   },
   {
     mapKey: "skipMultilineEncoding",
-    label: "Multi-line Encoding",
+    label: "多行编码",
     icon: <WrapTextIcon />,
     hint: () => (
       <>
-        Truthy cells (<code className="rounded bg-foreground/10 px-1">true</code>,{" "}
+        真值单元格 (<code className="rounded bg-foreground/10 px-1">true</code>,{" "}
         <code className="rounded bg-foreground/10 px-1">1</code>,{" "}
-        <code className="rounded bg-foreground/10 px-1">yes</code>) enable multi-line encoding;
-        anything else leaves it disabled.
+        <code className="rounded bg-foreground/10 px-1">yes</code>）将启用多行编码；其他任何值均保持禁用状态。
       </>
     )
   }
@@ -237,10 +233,10 @@ const MatrixImportModalTableRow = ({
           }
         >
           <SelectTrigger className="w-full">
-            <SelectValue placeholder="Select an option..." />
+            <SelectValue placeholder="选择一个选项..." />
           </SelectTrigger>
           <SelectContent position="popper" className="max-w-none">
-            {mapKey !== "key" && <SelectItem value={null as unknown as string}>None</SelectItem>}
+            {mapKey !== "key" && <SelectItem value={null as unknown as string}>无</SelectItem>}
             {headers.map((header, col) => (
               <SelectItem value={col.toString()} key={`${mapKey}-${header}`}>
                 {header}
@@ -300,7 +296,7 @@ export const CsvColumnMapContent = ({
   const handleImport = () => {
     if (!matrix.length) {
       createNotification({
-        text: "Invalid secret matrix.",
+        text: "无效的密钥矩阵。",
         type: "error"
       });
       return;
@@ -344,7 +340,7 @@ export const CsvColumnMapContent = ({
     if (malformedMetadataRows > 0) {
       createNotification({
         type: "warning",
-        text: `Skipped malformed metadata in ${malformedMetadataRows} row${malformedMetadataRows > 1 ? "s" : ""}. Expected format: key=value${innerSeparator}key=value`
+        text: `已跳过 ${malformedMetadataRows} 行格式错误的元数据${malformedMetadataRows > 1 ? "s" : ""}。预期格式：key=value${innerSeparator}key=value`
       });
     }
 
@@ -356,19 +352,19 @@ export const CsvColumnMapContent = ({
   return (
     <>
       <SheetHeader>
-        <SheetTitle>Import Column Mapping</SheetTitle>
-        <SheetDescription>Map your data columns to different parts of the secret.</SheetDescription>
+        <SheetTitle>导入列映射</SheetTitle>
+        <SheetDescription>将数据列映射到密钥的不同部分。</SheetDescription>
       </SheetHeader>
       <div className="w-full flex-1 overflow-y-auto p-4">
         <table className="w-full table-auto">
           <thead>
             <tr className="text-left">
               <th>
-                <Label>Import Column</Label>
+                <Label>导入列</Label>
               </th>
               <th />
               <th className="whitespace-nowrap">
-                <Label>Resulting Import</Label>
+                <Label>导入结果</Label>
               </th>
             </tr>
           </thead>
@@ -390,10 +386,10 @@ export const CsvColumnMapContent = ({
       </div>
       <SheetFooter className="justify-end border-t">
         <Button variant="outline" onClick={onClose} className="mr-auto">
-          Back
+          返回
         </Button>
         <Button variant="project" onClick={handleImport}>
-          Confirm Mapping
+          确认映射
         </Button>
       </SheetFooter>
     </>

@@ -15,8 +15,8 @@ export const AuthenticationPage = () => {
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="Authentication"
-            description="Manage authentication settings for your Infisical instance."
+            title="认证"
+            description="管理您的 Infisical 实例的身份验证设置。"
           />
           <AuthenticationPageForm />
         </div>

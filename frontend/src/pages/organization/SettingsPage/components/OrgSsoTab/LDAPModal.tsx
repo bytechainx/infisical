@@ -48,10 +48,10 @@ import { UsePopUpState } from "@app/hooks/usePopUp";
 
 const LDAPFormSchema = z
   .object({
-    url: z.string().trim().min(1, "URL is required"),
-    bindDN: z.string().trim().min(1, "Bind DN is required"),
-    bindPass: z.string().min(1, "Bind Pass is required"),
-    searchBase: z.string().trim().min(1, "User Search Base is required"),
+    url: z.string().trim().min(1, "URL 为必填项"),
+    bindDN: z.string().trim().min(1, "必须填写 Bind DN"),
+    bindPass: z.string().min(1, "必须填写绑定密码"),
+    searchBase: z.string().trim().min(1, "用户搜索基准为必填项"),
     groupSearchBase: z.string().default(""),
     searchFilter: z.string().default(""),
     uniqueUserAttribute: z.string().default(""),
@@ -70,7 +70,7 @@ const LDAPFormSchema = z
       return hasCert && hasKey;
     },
     {
-      message: "Client Certificate and Client Private Key are required when mTLS is enabled.",
+      message: "启用 mTLS 时，必须提供客户端证书和客户端私钥。",
       path: ["clientKeyCertificate"]
     }
   );
@@ -110,7 +110,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
     handlePopUpClose("addLDAP");
 
     createNotification({
-      text: "Successfully deleted LDAP configuration.",
+      text: "LDAP 配置删除成功。",
       type: "success"
     });
   };
@@ -211,7 +211,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
     handlePopUpClose("addLDAP");
 
     createNotification({
-      text: `Successfully ${!data ? "added" : "updated"} LDAP configuration`,
+      text: `已成功 ${!data ? "added" : "updated"} LDAP 配置`,
       type: "success"
     });
   };
@@ -220,14 +220,14 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
     if (watchEnableMtls) {
       if (watchHasStoredClientKey && !watchClientKeyCertificate?.trim()) {
         createNotification({
-          text: "Paste the Client Private Key to test the connection. Stored keys are not sent to the browser.",
+          text: "粘贴客户端私钥以测试连接。已存储的密钥不会发送至浏览器。",
           type: "warning"
         });
         return;
       }
       if (!watchClientCertificate?.trim() || !watchClientKeyCertificate?.trim()) {
         createNotification({
-          text: "Client Certificate and Client Private Key are required when mTLS is enabled.",
+          text: "启用 mTLS 时，必须提供客户端证书和客户端私钥。",
           type: "error"
         });
         return;
@@ -245,12 +245,12 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
 
     if (isConnected) {
       createNotification({
-        text: "Successfully tested the LDAP connection: Bind operation was successful",
+        text: "LDAP 连接测试成功：绑定操作已完成",
         type: "success"
       });
     } else {
       createNotification({
-        text: "Failed to connect to the LDAP server. Verify the URL, bind DN/password, and CA certificate.",
+        text: "连接 LDAP 服务器失败。请验证 URL、绑定 DN/密码以及 CA 证书。",
         type: "error"
       });
     }
@@ -272,7 +272,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
           <form onSubmit={handleSubmit(onSSOModalSubmit)} className="flex h-full min-h-0 flex-col">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-x-2">
-                Manage LDAP Configuration
+                管理 LDAP 配置
                 <DocumentationLinkBadge href="https://infisical.com/docs/integrations/user-authentication" />
               </SheetTitle>
             </SheetHeader>
@@ -300,7 +300,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   name="bindDN"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="ldap-bind-dn">Bind DN</FieldLabel>
+                      <FieldLabel htmlFor="ldap-bind-dn">绑定 DN</FieldLabel>
                       <Input
                         id="ldap-bind-dn"
                         placeholder="cn=infisical,ou=Users,dc=example,dc=com"
@@ -317,7 +317,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   name="bindPass"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="ldap-bind-pass">Bind Pass</FieldLabel>
+                      <FieldLabel htmlFor="ldap-bind-pass">绑定密码</FieldLabel>
                       <Input
                         id="ldap-bind-pass"
                         placeholder="********"
@@ -340,7 +340,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   name="searchBase"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="ldap-search-base">User Search Base / User DN</FieldLabel>
+                      <FieldLabel htmlFor="ldap-search-base">用户搜索基准 / 用户 DN</FieldLabel>
                       <Input
                         id="ldap-search-base"
                         placeholder="ou=people,dc=acme,dc=com"
@@ -358,7 +358,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="ldap-unique-user-attribute">
-                        Unique User Attribute (Optional)
+                        唯一用户属性（可选）
                       </FieldLabel>
                       <Input
                         id="ldap-unique-user-attribute"
@@ -377,7 +377,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="ldap-search-filter">
-                        User Search Filter (Optional)
+                        用户搜索筛选器（可选）
                       </FieldLabel>
                       <Input
                         id="ldap-search-filter"
@@ -396,7 +396,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="ldap-group-search-base">
-                        Group Search Base / Group DN (Optional)
+                        用户组搜索基准 / 用户组 DN（可选）
                       </FieldLabel>
                       <Input
                         id="ldap-group-search-base"
@@ -415,7 +415,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="ldap-group-search-filter">
-                        Group Filter (Optional)
+                        用户组过滤器（可选）
                       </FieldLabel>
                       <Input
                         id="ldap-group-search-filter"
@@ -433,7 +433,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   name="caCert"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="ldap-ca-cert">CA Certificate (Optional)</FieldLabel>
+                      <FieldLabel htmlFor="ldap-ca-cert">CA 证书（可选）</FieldLabel>
                       <TextArea
                         id="ldap-ca-cert"
                         placeholder="-----BEGIN CERTIFICATE----- ..."
@@ -450,9 +450,9 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field }) => (
                     <Field orientation="horizontal">
                       <FieldContent>
-                        <FieldTitle>Mutual TLS (mTLS)</FieldTitle>
+                        <FieldTitle>双向 TLS (mTLS)</FieldTitle>
                         <FieldDescription>
-                          Enable to present a client certificate during the TLS handshake.
+                          启用后可在 TLS 握手期间提供客户端证书。
                         </FieldDescription>
                       </FieldContent>
                       <Toggle
@@ -471,7 +471,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                       name="clientCertificate"
                       render={({ field, fieldState: { error } }) => (
                         <Field>
-                          <FieldLabel htmlFor="ldap-client-cert">Client Certificate</FieldLabel>
+                          <FieldLabel htmlFor="ldap-client-cert">客户端证书</FieldLabel>
                           <TextArea
                             id="ldap-client-cert"
                             placeholder="-----BEGIN CERTIFICATE----- ..."
@@ -480,7 +480,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                           />
                           <FieldError>{error?.message}</FieldError>
                           <p className="mt-1 text-xs text-muted">
-                            PEM-encoded client certificate used for mutual TLS (mTLS).
+                            用于双向 TLS (mTLS) 的 PEM 编码客户端证书。
                           </p>
                         </Field>
                       )}
@@ -490,12 +490,12 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                       name="clientKeyCertificate"
                       render={({ field, fieldState: { error } }) => (
                         <Field>
-                          <FieldLabel htmlFor="ldap-client-key">Client Private Key</FieldLabel>
+                          <FieldLabel htmlFor="ldap-client-key">客户端私钥</FieldLabel>
                           <TextArea
                             id="ldap-client-key"
                             placeholder={
                               watchHasStoredClientKey
-                                ? "Key is configured. Paste a new value to replace it."
+                                ? "密钥已配置。请粘贴新值以替换。"
                                 : "-----BEGIN PRIVATE KEY----- ..."
                             }
                             isError={Boolean(error)}
@@ -504,8 +504,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                           />
                           <FieldError>{error?.message}</FieldError>
                           <p className="mt-1 text-xs text-muted">
-                            PEM-encoded private key matching the Client Certificate. Stored
-                            encrypted server-side and never returned to the browser after save.
+                            与客户端证书匹配的 PEM 编码私钥。将在服务端加密存储，保存后永不返回至浏览器。
                           </p>
                         </Field>
                       )}
@@ -525,7 +524,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                 {testIsLoading ? (
                   <Loader variant="brand" size="xs" className="mr-2 h-6 w-6" />
                 ) : (
-                  "Test Connection"
+                  "测试连接"
                 )}
               </Button>
             </div>
@@ -537,10 +536,10 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   isPending={isPending}
                   isDisabled={isPending || testIsLoading}
                 >
-                  {isExistingConfig ? "Update" : "Configure LDAP"}
+                  {isExistingConfig ? "更新" : "配置 LDAP"}
                 </Button>
                 <Button type="button" variant="ghost" onClick={() => handlePopUpClose("addLDAP")}>
-                  Cancel
+                  取消
                 </Button>
               </div>
               {!hideDelete && (
@@ -552,7 +551,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                       isDisabled={!isAllowed}
                       onClick={() => setIsDeletePopupOpen.on()}
                     >
-                      Delete
+                      删除
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -572,15 +571,13 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete LDAP Configuration?</AlertDialogTitle>
+            <AlertDialogTitle>删除 LDAP 配置？</AlertDialogTitle>
             <AlertDialogDescription>
-              This deletes the LDAP configuration and its group mappings, and turns off SSO
-              enforcement for the organization. Members will no longer be able to sign in via LDAP
-              until it&apos;s configured again.
+              这将删除 LDAP 配置及其用户组映射，并关闭组织的强制 SSO。在重新配置之前，成员将无法通过 LDAP 登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={deleteIsLoading}
@@ -589,7 +586,7 @@ export const LDAPModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                 handleLdapDelete().catch(() => undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

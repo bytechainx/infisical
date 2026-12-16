@@ -57,7 +57,7 @@ const connections = createFixtureStore<TAppConnection[]>([
     "aws-route53-pki",
     AwsConnectionMethod.AssumeRole,
     "2026-07-30T16:50:00Z",
-    { description: "DNS validation for ACME issuance" }
+    { description: "用于 ACME 颁发的 DNS 验证" }
   ),
   connection(
     "6f1b3d5e-7a9c-4e2f-b4d6-8f0a2c4e6b13",
@@ -82,7 +82,7 @@ const connections = createFixtureStore<TAppConnection[]>([
     "adcs-corp-issuing",
     adcsMethod,
     "2025-11-19T14:40:00Z",
-    { description: "Issuing CA for internal services" }
+    { description: "用于内部服务的颁发 CA" }
   ),
   connection(
     "b4d6f8a0-2c3e-4a5b-87d9-1f3b5d7f9a35",

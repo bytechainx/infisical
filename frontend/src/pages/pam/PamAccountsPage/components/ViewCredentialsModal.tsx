@@ -88,7 +88,7 @@ const CredentialField = ({
           )}
           <IconButton
             variant="outline"
-            aria-label={`Copy ${label}`}
+            aria-label={`复制 ${label}`}
             onClick={async () => {
               if (!(await copyToClipboardOrNotify(value))) return;
               setCopied(true);
@@ -182,17 +182,17 @@ export const ViewCredentialsModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl" onOpenAutoFocus={(e) => e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Account Credentials</DialogTitle>
+          <DialogTitle>账户凭据</DialogTitle>
           <DialogDescription>
             {credentials
-              ? `Stored credentials for ${accountName}. Copying one takes it outside Infisical, where no session recording applies.`
-              : `Reveal the stored credentials for ${accountName}. Every reveal is recorded in the audit log.`}
+              ? `已存储 ${accountName} 的凭据。复制凭据会将其带出 Infisical，后续操作将不受会话录制保护。`
+              : `显示 ${accountName} 存储的凭据。每次查看均会记录在审计日志中。`}
           </DialogDescription>
         </DialogHeader>
 
         {errorMessage && (
           <Alert variant="danger">
-            <AlertTitle>MFA verification incomplete</AlertTitle>
+            <AlertTitle>MFA 验证未完成</AlertTitle>
             <AlertDescription>{errorMessage}</AlertDescription>
           </Alert>
         )}
@@ -200,9 +200,9 @@ export const ViewCredentialsModal = ({
         {isVerifyingMfa && (
           <Alert variant="info">
             <ShieldCheck />
-            <AlertTitle>Waiting for MFA verification</AlertTitle>
+            <AlertTitle>等待 MFA 验证</AlertTitle>
             <AlertDescription>
-              Complete the verification in the popup window. Leave this dialog open.
+              在弹出窗口中完成验证。请保持此对话框处于打开状态。
             </AlertDescription>
           </Alert>
         )}
@@ -210,7 +210,7 @@ export const ViewCredentialsModal = ({
         {credentials ? (
           <div className="flex flex-col gap-4">
             {fields.length === 0 && (
-              <p className="text-sm text-muted">This account has no credential configured yet.</p>
+              <p className="text-sm text-muted">此账户尚未配置凭证。</p>
             )}
             {fields.map(([key, value]) => (
               <CredentialField
@@ -225,13 +225,13 @@ export const ViewCredentialsModal = ({
         ) : (
           <Field>
             <FieldLabel>
-              Reason{!requireReason && <span className="ml-1 text-xs text-muted">(optional)</span>}
+              原因{!requireReason && <span className="ml-1 text-xs text-muted">（可选）</span>}
             </FieldLabel>
             <FieldContent>
               <TextArea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="Why do you need this credential?"
+                placeholder="您为什么需要此凭据？"
                 rows={3}
                 maxLength={500}
               />
@@ -255,7 +255,7 @@ export const ViewCredentialsModal = ({
 
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            {credentials ? "Close" : "Cancel"}
+            {credentials ? "关闭" : "取消"}
           </Button>
           {!credentials && (
             <Button
@@ -265,7 +265,7 @@ export const ViewCredentialsModal = ({
               onClick={() => reveal()}
             >
               <Eye />
-              Reveal
+              显示
             </Button>
           )}
         </DialogFooter>

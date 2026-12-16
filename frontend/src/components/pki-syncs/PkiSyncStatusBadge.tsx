@@ -81,7 +81,7 @@ export const PkiSyncStatusBadge = ({ status, lastSyncedAt, lastSyncMessage }: Pr
                 className={`mb-2 flex items-center gap-1.5 self-start ${status === PkiSyncStatus.Failed ? "text-warning" : "text-success"}`}
               >
                 <CalendarCheckIcon className="size-3" />
-                <div className="text-xs">Last Synced</div>
+                <div className="text-xs">上次同步</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs">
                 {format(new Date(lastSyncedAt), "yyyy-MM-dd, hh:mm aaa")}
@@ -92,7 +92,7 @@ export const PkiSyncStatusBadge = ({ status, lastSyncedAt, lastSyncMessage }: Pr
             <div>
               <div className="mb-2 flex items-center gap-1.5 self-start text-danger">
                 <XIcon className="size-3" />
-                <div className="text-xs">Failure Reason</div>
+                <div className="text-xs">失败原因</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs break-words">
                 {failureMessage}

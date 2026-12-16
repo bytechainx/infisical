@@ -1,14 +1,14 @@
 export const AuthPageFooter = () => (
   <footer className="mt-5 flex flex-col-reverse items-center justify-between gap-3 border-t border-border pt-5 text-center sm:flex-row sm:text-left">
     <p className="text-[11px] text-muted">
-      &copy; {new Date().getFullYear()} Infisical Inc. All rights reserved.
+      &copy; {new Date().getFullYear()} Infisical Inc. 保留所有权利。
     </p>
-    <nav aria-label="Infisical social links" className="flex items-center justify-center gap-3">
+    <nav aria-label="Infisical 社交链接" className="flex items-center justify-center gap-3">
       <a
         href="https://x.com/infisical"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Infisical on X"
+        aria-label="X 上的 Infisical"
         className="text-muted transition-colors hover:text-foreground"
       >
         <svg className="size-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -19,7 +19,7 @@ export const AuthPageFooter = () => (
         href="https://www.linkedin.com/company/infisical/"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Infisical on LinkedIn"
+        aria-label="LinkedIn 上的 Infisical"
         className="text-muted transition-colors hover:text-foreground"
       >
         <svg className="size-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -30,7 +30,7 @@ export const AuthPageFooter = () => (
         href="https://www.youtube.com/@infisical_os"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Infisical on YouTube"
+        aria-label="YouTube 上的 Infisical"
         className="text-muted transition-colors hover:text-foreground"
       >
         <svg className="size-3.5" fill="currentColor" viewBox="0 0 24 24">

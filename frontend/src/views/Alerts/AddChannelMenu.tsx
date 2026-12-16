@@ -68,7 +68,7 @@ export const AddChannelMenu = ({
               {ALERT_CHANNEL_TYPE_LABELS[channelType]}
               {isLocked && (
                 <Badge variant="neutral" className="ml-auto">
-                  Enterprise
+                  企业版
                 </Badge>
               )}
             </DropdownMenuItem>

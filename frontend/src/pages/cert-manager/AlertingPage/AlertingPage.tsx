@@ -43,19 +43,19 @@ export const AlertingPage = () => {
 
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Alerting" />
+      <PageTitle title="告警" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
           title={
             <span className="inline-flex items-center gap-x-2">
-              Alerting
+              告警
               <span className="mt-0.5">
                 <DocumentationLinkBadge href={PkiDocsUrls.applications.alerting.overview} />
               </span>
             </span>
           }
-          description="Configure alerts for expiring certificates and CAs to maintain security and compliance."
+          description="配置即将过期证书和 CA 的告警，以保障安全与合规。"
         />
         <ProjectPermissionCan
           renderGuardBanner
@@ -68,9 +68,9 @@ export const AlertingPage = () => {
             </div>
           ) : (
             <Tabs orientation={tabsOrientation} value={selectedTab} onValueChange={setSelectedTab}>
-              <TabsList variant="project" aria-label="Alerting sections">
-                <TabsTrigger value="rule-based">Certificate Alerts</TabsTrigger>
-                <TabsTrigger value="legacy">Collection Alerts (Legacy)</TabsTrigger>
+              <TabsList variant="project" aria-label="告警部分">
+                <TabsTrigger value="rule-based">证书告警</TabsTrigger>
+                <TabsTrigger value="legacy">集合告警（旧版）</TabsTrigger>
               </TabsList>
 
               <TabsContent value="rule-based">

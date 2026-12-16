@@ -97,7 +97,7 @@ const isBadLink = (error: unknown) => {
 const Exchange = ({ request }: { request?: TAgentVaultMcpAuthorizationRequest }) => (
   <Inline gap={12} align="center" wrap={false}>
     {request ? <McpAppMedia app={request.app} size="xl" /> : <Skeleton width={40} height={40} />}
-    <Icon name="arrow-right-left" label="connects to" />
+    <Icon name="arrow-right-left" label="连接到" />
     <ProviderIcon icon="Infisical.png" alt="Infisical" size="xl" />
   </Inline>
 );
@@ -130,7 +130,7 @@ const ServiceRow = ({
           ]
         }
       >
-        Not available to apps
+        对应用不可用
       </Badge>
     );
   } else if (needsMemberSetup(service) && connectState === "waiting") {
@@ -143,10 +143,10 @@ const ServiceRow = ({
           loading
           loadingLabel="Waiting for sign-in"
         >
-          Connect
+          连接
         </Button>
         <Button type="button" variant="ghost" size="xs" onClick={onCancel}>
-          Cancel
+          取消
         </Button>
       </Inline>
     );
@@ -159,13 +159,13 @@ const ServiceRow = ({
         loading={connectState === "loading" || connectState === "saving"}
         onClick={onConnect}
       >
-        Connect
+        连接
       </Button>
     );
   } else if (service.needsPersonalSetup && service.personalValuesSet) {
     meta = (
       <StatusText tone="ok" icon="check-c">
-        Connected
+        已连接
       </StatusText>
     );
   }
@@ -337,10 +337,10 @@ const McpAuthorize = () => {
         variant="focused"
         pageTitle={PAGE_TITLE}
         progress={<Exchange request={data} />}
-        title={redirectingTo === "allow" ? `${data.app.name} connected` : "Request denied"}
+        title={redirectingTo === "allow" ? `${data.app.name} 已连接` : "请求已被拒绝"}
       >
         <StatusText size="md" loading>
-          Returning to {appName}
+          返回至 {appName}
         </StatusText>
       </AuthPage>
     );
@@ -353,9 +353,9 @@ const McpAuthorize = () => {
     linkError = serverMessage(request.error) ?? "This sign-in request is invalid.";
   if (linkError) {
     return (
-      <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="Connect an app">
+      <AuthPage variant="focused" pageTitle={PAGE_TITLE} title="连接应用">
         <Alert tone="bad" title={linkError}>
-          Go back to the app and connect again.
+          返回应用并重新连接。
         </Alert>
       </AuthPage>
     );
@@ -382,10 +382,10 @@ const McpAuthorize = () => {
       return (
         <Alert
           tone="bad"
-          title="Couldn't load this request."
+          title="无法加载此请求。"
           actions={
             <Button variant="outline" size="sm" onClick={() => request.refetch()}>
-              Try again
+              重试
             </Button>
           }
         />
@@ -425,7 +425,7 @@ const McpAuthorize = () => {
           Boolean(data.organizations?.length) && (
             <Stack gap={8}>
               <Text>{refusal.message}</Text>
-              <List label="Organizations" variant="framed">
+              <List label="组织" variant="framed">
                 {data.organizations?.map((organization) => (
                   <ListRow
                     key={organization.id}
@@ -446,18 +446,18 @@ const McpAuthorize = () => {
 
         {!refusal && (
           <Stack gap={8}>
-            <Text>{appName} will be able to use:</Text>
+            <Text>{appName} 将能够使用：</Text>
             {services.length ? (
               <List
-                label="Services"
+                label="服务"
                 variant="framed"
                 size="sm"
                 footer={
                   services.length > visibleServices.length ? (
                     <Inline justify="between" align="center">
-                      <Text muted>+ {services.length - visibleServices.length} more</Text>
+                      <Text muted>+ {services.length - visibleServices.length} 更多</Text>
                       <Button variant="ghost" size="xs" onClick={() => setShowsAllServices(true)}>
-                        Show all
+                        显示全部
                       </Button>
                     </Inline>
                   ) : undefined
@@ -480,20 +480,19 @@ const McpAuthorize = () => {
               </List>
             ) : (
               <Text muted>
-                No MCP services yet. Once your access bundles include one, {appName} can use it
-                without connecting again.
+                暂无 MCP 服务。一旦您的访问包包含该服务， {appName} 无需重新连接即可使用。
               </Text>
             )}
             {servicesNeedingSetup.length > 0 && (
               <Meta mono={false}>
                 {servicesNeedingSetup.length === 1
-                  ? `Connect ${servicesNeedingSetup[0].name} to use it in ${appName}.`
-                  : `Connect these services to use them in ${appName}.`}
+                  ? `连接 ${servicesNeedingSetup[0].name} 以便在 ${appName} 中使用。`
+                  : `连接这些服务以便在 ${appName} 中使用。`}
               </Meta>
             )}
             {services.length > 0 && (
               <Meta mono={false}>
-                Includes MCP services you get access to later. You can disconnect it in Sessions.
+                包括您稍后获得访问权限的 MCP 服务。您可以在会话中断开连接。
               </Meta>
             )}
           </Stack>
@@ -501,8 +500,7 @@ const McpAuthorize = () => {
 
         {!refusal && isPkceMissing && (
           <Alert tone="bad">
-            {appName} didn&apos;t send an S256 PKCE code challenge, which this sign-in needs. Start
-            connecting again from the app.
+            {appName} 未发送此登录所需的 S256 PKCE 代码挑战。请从应用重新开始连接。
           </Alert>
         )}
       </>
@@ -514,15 +512,14 @@ const McpAuthorize = () => {
       variant="focused"
       pageTitle={PAGE_TITLE}
       progress={<Exchange request={data} />}
-      title={data ? data.app.name : "Connect an app"}
-      description={data ? "wants to use your Agent Vault services on your behalf." : undefined}
+      title={data ? data.app.name : "连接应用"}
+      description={data ? "希望代表您使用您的 Agent Vault 服务。" : undefined}
     >
       <Stack gap={24} {...hueScope(productOf(ProjectType.AgentVault).hue, "pop")}>
         {data && isSelfReportedMcpApp(data.app) && <McpAppHost app={data.app} />}
         {data && isSelfReportedMcpApp(data.app) && (
           <Alert tone="warn">
-            Infisical doesn&apos;t recognize this app. Allow it only if you added this MCP URL to it
-            yourself.
+            Infisical 无法识别此应用。仅在您自己向其添加了此 MCP URL 时才允许。
           </Alert>
         )}
         {renderBody()}
@@ -535,7 +532,7 @@ const McpAuthorize = () => {
             loading={denyAuthorization.isPending}
             disabledReason={denyReason}
           >
-            Deny
+            拒绝
           </Button>
           {organizationToSwitchTo ? (
             <Button
@@ -544,7 +541,7 @@ const McpAuthorize = () => {
               className="flex-2"
               onClick={() => handleSwitchOrganization(organizationToSwitchTo)}
             >
-              Switch to {organizationToSwitchTo.name}
+              切换至 {organizationToSwitchTo.name}
             </Button>
           ) : (
             <Button

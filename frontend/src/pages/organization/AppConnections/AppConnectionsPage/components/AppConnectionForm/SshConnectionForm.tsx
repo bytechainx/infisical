@@ -107,7 +107,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
           >
             {(isAllowed) => (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <div>
@@ -126,8 +126,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   </TooltipTrigger>
                   {!isAllowed && (
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   )}
                 </Tooltip>
@@ -141,15 +140,14 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Authentication Method
+                认证方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The authentication method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.SSH].name}. This field cannot be changed after
-                    creation.
+                    您希望用于连接的身份验证方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.SSH].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -159,7 +157,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 onValueChange={(val) => handleMethodChange(val as SshConnectionMethod)}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error?.message)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(SshConnectionMethod).map((method) => (
@@ -179,11 +177,11 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="ssh-host">Host</FieldLabel>
+                <FieldLabel htmlFor="ssh-host">主机</FieldLabel>
                 <Input
                   id="ssh-host"
                   {...field}
-                  placeholder="Hostname or IP address"
+                  placeholder="主机名或 IP 地址"
                   isError={Boolean(error?.message)}
                 />
                 <FieldError errors={[error]} />
@@ -195,7 +193,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="ssh-port">Port</FieldLabel>
+                <FieldLabel htmlFor="ssh-port">端口</FieldLabel>
                 <Input
                   id="ssh-port"
                   {...field}
@@ -213,11 +211,11 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="ssh-username">Username</FieldLabel>
+              <FieldLabel htmlFor="ssh-username">用户名</FieldLabel>
               <Input
                 id="ssh-username"
                 {...field}
-                placeholder="SSH username"
+                placeholder="SSH 用户名"
                 isError={Boolean(error?.message)}
               />
               <FieldError errors={[error]} />
@@ -230,7 +228,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="app-connection-ssh-password">Password</FieldLabel>
+                <FieldLabel htmlFor="app-connection-ssh-password">密码</FieldLabel>
                 <SecretInput
                   aria-describedby={error ? "app-connection-ssh-password-error" : undefined}
                   id="app-connection-ssh-password"
@@ -249,7 +247,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="app-connection-ssh-private-key">Private Key</FieldLabel>
+                  <FieldLabel htmlFor="app-connection-ssh-private-key">私钥</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "app-connection-ssh-private-key-error" : undefined}
                     id="app-connection-ssh-private-key"
@@ -268,7 +266,7 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="app-connection-ssh-passphrase">
-                    Passphrase <span className="text-muted">(optional)</span>
+                    密码短语 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "app-connection-ssh-passphrase-error" : undefined}
@@ -289,14 +287,13 @@ export const SshConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Blocked Users <span className="text-muted">(optional)</span>
+                已阻止的用户 <span className="text-muted">（可选）</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    A comma-separated list of usernames that are blocked from being used in
-                    operations like secret rotation (e.g., root,admin,ubuntu).
+                    以逗号分隔的用户名列表，禁止将这些用户名用于密钥轮换等操作（例如 root,admin,ubuntu）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

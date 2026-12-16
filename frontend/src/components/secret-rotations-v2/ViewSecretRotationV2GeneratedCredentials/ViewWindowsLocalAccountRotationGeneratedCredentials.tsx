@@ -18,16 +18,16 @@ export const ViewWindowsLocalAccountRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Username">{activeCredentials?.username}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Password">
+          <CredentialDisplay label="用户名">{activeCredentials?.username}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="密码">
             {activeCredentials?.password}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Username">{inactiveCredentials?.username}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Password">
+          <CredentialDisplay label="用户名">{inactiveCredentials?.username}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="密码">
             {inactiveCredentials?.password}
           </CredentialDisplay>
         </>

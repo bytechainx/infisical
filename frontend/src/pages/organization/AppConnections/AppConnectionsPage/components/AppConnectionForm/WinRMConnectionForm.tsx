@@ -80,21 +80,19 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.WinRM].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.WinRM].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(WinRMConnectionMethod).map((method) => {
@@ -120,7 +118,7 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel>Gateway</FieldLabel>
+                  <FieldLabel>网关</FieldLabel>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <div>
@@ -141,13 +139,12 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     </TooltipTrigger>
                     {!isAllowed && (
                       <TooltipContent>
-                        Restricted access. You don&apos;t have permission to attach gateways to
-                        resources.
+                        访问受限。你没有权限将网关附加到资源。
                       </TooltipContent>
                     )}
                   </Tooltip>
                   <FieldDescription>
-                    Windows hosts are reached over WinRM through a Gateway inside your network.
+                    Windows 主机通过您网络内部的网关经由 WinRM 进行访问。
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>
@@ -161,7 +158,7 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="col-span-2 mb-4">
-                <FieldLabel htmlFor="host">Host</FieldLabel>
+                <FieldLabel htmlFor="host">主机</FieldLabel>
                 <Input
                   id="host"
                   {...field}
@@ -177,7 +174,7 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="port">Port</FieldLabel>
+                <FieldLabel htmlFor="port">端口</FieldLabel>
                 <Input
                   id="port"
                   type="number"
@@ -196,11 +193,11 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="username">Username</FieldLabel>
+                <FieldLabel htmlFor="username">用户名</FieldLabel>
                 <Input
                   id="username"
                   {...field}
-                  placeholder="DOMAIN\\username or user@domain.com"
+                  placeholder="DOMAIN\\username 或 user@domain.com"
                   isError={Boolean(error?.message)}
                 />
                 <FieldError errors={[error]} />
@@ -212,7 +209,7 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <FieldLabel htmlFor="password">密码</FieldLabel>
                 <SecretInput
                   aria-describedby={error ? "password-error" : undefined}
                   id="password"
@@ -232,10 +229,9 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
             <Field className="mt-2 mb-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="ssl-enabled">Enable SSL</Label>
+                  <Label htmlFor="ssl-enabled">启用 SSL</Label>
                   <FieldDescription>
-                    Connect over HTTPS. When disabled, HTTP with NTLM message encryption is used and
-                    no server certificate is required.
+                    通过 HTTPS 连接。禁用时，将使用带 NTLM 消息加密的 HTTP，且无需服务器证书。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -255,7 +251,7 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className={sslEnabled ? "mb-4" : "mb-4 opacity-50"}>
               <FieldLabel htmlFor="ssl-certificate">
-                SSL Certificate <span className="text-muted">(optional)</span>
+                SSL 证书 <span className="text-muted">（可选）</span>
               </FieldLabel>
               <TextArea
                 id="ssl-certificate"
@@ -266,8 +262,7 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 isError={Boolean(error?.message)}
               />
               <FieldDescription>
-                Leave empty to verify against the system trust store, or paste the listener&apos;s
-                certificate to verify a self-signed WinRM HTTPS listener.
+                留空以使用系统信任库进行验证，或粘贴侦听器证书以验证自签名 WinRM HTTPS 侦听器。
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>
@@ -280,10 +275,9 @@ export const WinRMConnectionForm = ({ appConnection, onSubmit }: Props) => {
             <Field className={sslEnabled ? "mb-4" : "mb-4 opacity-50"}>
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                  <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                   <FieldDescription>
-                    If enabled, Infisical only connects when the listener presents a valid, trusted
-                    certificate.
+                    如果启用，Infisical 仅在监听器提供有效且受信任的证书时才进行连接。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle

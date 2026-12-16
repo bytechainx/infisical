@@ -126,7 +126,7 @@ export const RequestCustomExtensionsField = ({
               variant="project"
               isChecked={isCritical}
               isDisabled={Boolean(lock)}
-              aria-label="Critical"
+              aria-label="严重"
               onCheckedChange={(checked) => onToggle(checked === true)}
             />
           );
@@ -148,14 +148,14 @@ export const RequestCustomExtensionsField = ({
               ) : (
                 box
               )}
-              <span className="text-sm whitespace-nowrap text-muted">Critical</span>
+              <span className="text-sm whitespace-nowrap text-muted">严重</span>
             </div>
           );
         };
 
         return (
           <Field>
-            <FieldLabel>Custom Extensions</FieldLabel>
+            <FieldLabel>自定义扩展</FieldLabel>
             <div className="space-y-3">
               {pinnedDeclarations.map((declaration) => {
                 const placeholder = getCustomExtensionValuePlaceholder(declaration.oid);
@@ -218,8 +218,8 @@ export const RequestCustomExtensionsField = ({
                       />
                     ) : (
                       <Select value={row.oid || undefined} onValueChange={selectOid}>
-                        <SelectTrigger className="w-44 shrink-0" aria-label="Extension">
-                          <SelectValue placeholder="Select an extension" />
+                        <SelectTrigger className="w-44 shrink-0" aria-label="扩展">
+                          <SelectValue placeholder="选择扩展" />
                         </SelectTrigger>
                         <SelectContent position="popper">
                           {selectableOids.map((oid) => (
@@ -246,7 +246,7 @@ export const RequestCustomExtensionsField = ({
                     <IconButton
                       type="button"
                       variant="ghost"
-                      aria-label="Remove entry"
+                      aria-label="移除条目"
                       onClick={() => onChange(rows.filter((_, i) => i !== index))}
                     >
                       <Trash2 />
@@ -261,7 +261,7 @@ export const RequestCustomExtensionsField = ({
                 size="sm"
                 onClick={() => onChange([...rows, { oid: "", value: "" }])}
               >
-                <Plus className="size-4" /> Add extension
+                <Plus className="size-4" /> 添加扩展
               </Button>
             </div>
           </Field>

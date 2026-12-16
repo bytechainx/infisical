@@ -27,38 +27,38 @@ export const updatesIn = (remainingTtl?: number | null) => {
 export const AUDIT_REPORT_OPTIONS = [
   {
     type: AuditReportType.StaleSecrets,
-    label: "Stale Secrets",
-    description: "Secrets not updated within the last 90 days."
+    label: "陈旧密钥",
+    description: "过去 90 天内未更新的密钥。"
   },
   {
     type: AuditReportType.DuplicateSecrets,
-    label: "Duplicate Secrets",
-    description: "Secrets sharing the same value across environments and paths."
+    label: "重复的密钥",
+    description: "跨环境和路径共享相同值的密钥。"
   },
   {
     type: AuditReportType.SecretValidationCompliance,
-    label: "Secret Validation Compliance Violations",
-    description: "Stored secrets that violate a secret validation rule covering them."
+    label: "密钥校验合规违规",
+    description: "违反其适用密钥校验规则的已存储密钥。"
   },
   {
     type: AuditReportType.UpcomingRotations,
-    label: "Upcoming Rotations",
-    description: "Rotations scheduled within the next 7 days."
+    label: "即将进行的轮换",
+    description: "计划在未来 7 天内执行的轮换。"
   },
   {
     type: AuditReportType.FailedRotations,
-    label: "Failed Rotations",
-    description: "Rotations currently in a failed state."
+    label: "失败的轮换",
+    description: "当前处于失败状态的轮换。"
   },
   {
     type: AuditReportType.UpcomingReminders,
-    label: "Upcoming Reminders",
-    description: "Secret reminders due within the next 7 days."
+    label: "即将到来的提醒",
+    description: "未来 7 天内到期的密钥提醒。"
   },
   {
     type: AuditReportType.SecretAccessLog,
-    label: "Secret Access Log",
-    description: "Who accessed secrets over the last 30 days."
+    label: "密钥访问日志",
+    description: "过去 30 天内访问过密钥的人员。"
   }
 ];
 
@@ -69,9 +69,9 @@ export const AUDIT_REPORT_STATUS: Record<
   AuditReportStatus,
   { label: string; tone: "soft" | "info" | "ok" | "warn" | "bad" }
 > = {
-  [AuditReportStatus.Completed]: { label: "Completed", tone: "ok" },
-  [AuditReportStatus.Partial]: { label: "Partial", tone: "warn" },
-  [AuditReportStatus.Failed]: { label: "Failed", tone: "bad" },
-  [AuditReportStatus.Processing]: { label: "Generating", tone: "info" },
-  [AuditReportStatus.Pending]: { label: "Pending", tone: "soft" }
+  [AuditReportStatus.Completed]: { label: "已完成", tone: "ok" },
+  [AuditReportStatus.Partial]: { label: "部分", tone: "warn" },
+  [AuditReportStatus.Failed]: { label: "失败", tone: "bad" },
+  [AuditReportStatus.Processing]: { label: "正在生成", tone: "info" },
+  [AuditReportStatus.Pending]: { label: "待处理", tone: "soft" }
 };

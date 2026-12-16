@@ -36,16 +36,16 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Space</DetailLabel>
+        <DetailLabel>空间</DetailLabel>
         <DetailValue>{spaceName || spaceId}</DetailValue>
       </Detail>
       <Detail className="capitalize">
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{scope}</DetailValue>
       </Detail>
       {scope === OctopusDeploySyncScope.Project && (
         <Detail>
-          <DetailLabel>Project</DetailLabel>
+          <DetailLabel>项目</DetailLabel>
           <DetailValue>{projectName || projectId}</DetailValue>
         </Detail>
       )}
@@ -53,7 +53,7 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
         <>
           {environments.length > 0 && (
             <Detail>
-              <DetailLabel>Environments</DetailLabel>
+              <DetailLabel>环境</DetailLabel>
               <DetailValue>
                 {scopeValuesData?.environments
                   .filter((env) => environments.includes(env.id))
@@ -64,7 +64,7 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
           )}
           {roles.length > 0 && (
             <Detail>
-              <DetailLabel>Target Tags</DetailLabel>
+              <DetailLabel>目标标签</DetailLabel>
               <DetailValue>
                 {scopeValuesData?.roles
                   .filter((role) => roles.includes(role.id))
@@ -75,7 +75,7 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
           )}
           {machines.length > 0 && (
             <Detail>
-              <DetailLabel>Targets</DetailLabel>
+              <DetailLabel>目标</DetailLabel>
               <DetailValue>
                 {scopeValuesData?.machines
                   .filter((machine) => machines.includes(machine.id))
@@ -86,7 +86,7 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
           )}
           {processes.length > 0 && (
             <Detail>
-              <DetailLabel>Processes</DetailLabel>
+              <DetailLabel>进程</DetailLabel>
               <DetailValue>
                 {scopeValuesData?.processes
                   .filter((process) => processes.includes(process.id))
@@ -97,7 +97,7 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
           )}
           {actions.length > 0 && (
             <Detail>
-              <DetailLabel>Deployment Steps</DetailLabel>
+              <DetailLabel>部署步骤</DetailLabel>
               <DetailValue>
                 {scopeValuesData?.actions
                   .filter((action) => actions.includes(action.id))
@@ -108,7 +108,7 @@ export const OctopusDeploySyncDestinationSection = ({ secretSync }: Props) => {
           )}
           {channels.length > 0 && (
             <Detail>
-              <DetailLabel>Channels</DetailLabel>
+              <DetailLabel>频道</DetailLabel>
               <DetailValue>
                 {scopeValuesData?.channels
                   .filter((channel) => channels.includes(channel.id))

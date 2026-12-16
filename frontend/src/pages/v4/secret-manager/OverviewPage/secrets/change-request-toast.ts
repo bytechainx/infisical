@@ -34,9 +34,9 @@ export const useChangeRequestToast = (orgId: string, projectId: string) => {
     });
     toast({
       title,
-      description: "An auto-approval rule may approve it, so you can skip the review.",
+      description: "自动审批规则可能会批准该请求，因此您可以跳过审核。",
       action: {
-        label: requestId ? "View change request" : "View change requests",
+        label: requestId ? "查看变更请求" : "查看变更请求",
         onClick: () =>
           go(orgHref(orgId, `/projects/secret-management/${projectId}/approval?${search}`))
       }

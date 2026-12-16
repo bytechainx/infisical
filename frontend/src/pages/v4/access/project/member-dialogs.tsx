@@ -44,15 +44,15 @@ export const AssumePrivilegesDialog = ({
   };
   return (
     <AlertDialog open={Boolean(target)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="neutral" confirmText="assume">
+      <AlertDialogContent tone="neutral" confirmText="假设">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Assume privileges of this ${noun}`}</AlertDialogTitle>
+          <AlertDialogTitle>{`获取此 ${noun} 的权限`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {`Your privileges become this ${noun}'s for one hour.`}
+            {`您的权限将在一小时内变为此 ${noun} 的权限。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="accent"
             onClick={(event) => {
@@ -60,7 +60,7 @@ export const AssumePrivilegesDialog = ({
               confirm();
             }}
           >
-            Assume privileges
+            临时提权
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -80,17 +80,17 @@ export const RemoveMemberDialog = ({
   const scope = useProjectScope();
   return (
     <AlertDialog open={Boolean(name)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="remove">
+      <AlertDialogContent tone="danger" confirmText="移除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Remove ${name ?? "this user"} from ${accessThe(scope.projectType)}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`从 ${accessThe(scope.projectType)} 中移除 ${name ?? "this user"}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            They lose the access this membership grants.
+            他们将失去此成员身份授予的访问权限。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onConfirm}>
-            Remove user
+            移除用户
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

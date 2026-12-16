@@ -86,7 +86,7 @@ export const SubjectAttributesField = ({
 
         return (
           <Field className="mb-4">
-            <FieldLabel>Subject Attributes</FieldLabel>
+            <FieldLabel>主题属性</FieldLabel>
             <div className="space-y-3">
               {currentValues.map((attr, index) => {
                 const selectableTypes = allowedAttributeTypes.filter(
@@ -142,7 +142,7 @@ export const SubjectAttributesField = ({
                       <IconButton
                         type="button"
                         variant="ghost"
-                        aria-label="Remove entry"
+                        aria-label="移除条目"
                         onClick={() => onChange(currentValues.filter((_, i) => i !== index))}
                       >
                         <Trash2 />
@@ -160,7 +160,7 @@ export const SubjectAttributesField = ({
                     onChange([...currentValues, { type: availableTypes[0], value: "" }])
                   }
                 >
-                  <Plus className="size-4" /> Add Subject Attribute
+                  <Plus className="size-4" /> 添加主题属性
                 </Button>
               )}
             </div>

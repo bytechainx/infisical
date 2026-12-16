@@ -24,12 +24,12 @@ export const awsConnectionFormSchema = z.discriminatedUnion("method", [
   awsRootSchema.extend({
     method: z.literal(AwsConnectionMethod.AssumeRole),
     credentials: z.object({
-      roleArn: z.string().trim().min(1, "Role ARN required"),
+      roleArn: z.string().trim().min(1, "角色 ARN 为必填项"),
       stsEndpoint: z
         .string()
         .trim()
-        .url("Must be a valid URL")
-        .startsWith("https://", "Must use HTTPS")
+        .url("必须是有效的 URL")
+        .startsWith("https://", "必须使用 HTTPS")
         .or(z.literal(""))
         .optional()
         .transform((val) => val || undefined)
@@ -38,8 +38,8 @@ export const awsConnectionFormSchema = z.discriminatedUnion("method", [
   awsRootSchema.extend({
     method: z.literal(AwsConnectionMethod.AccessKey),
     credentials: z.object({
-      accessKeyId: z.string().trim().min(1, "Access Key ID required"),
-      secretAccessKey: z.string().trim().min(1, "Secret Access Key required")
+      accessKeyId: z.string().trim().min(1, "Access Key ID 为必填项"),
+      secretAccessKey: z.string().trim().min(1, "Secret Access Key 为必填项")
     })
   })
 ]);
@@ -52,7 +52,7 @@ const gitHubRootSchema = genericAppConnectionFieldsSchema.extend({
 const gitHubBaseCredentialsSchema = z.union([
   z.object({
     instanceType: z.literal("server"),
-    host: z.string().min(1, "Host is required for server instance type")
+    host: z.string().min(1, "服务器实例类型必须填写主机")
   }),
   z.object({
     instanceType: z.literal("cloud").optional(),
@@ -75,13 +75,13 @@ export const gitHubPatConnectionFormSchema = gitHubRootSchema.extend({
   credentials: z.union([
     z.object({
       instanceType: z.literal("server"),
-      host: z.string().min(1, "Host is required for server instance type"),
-      personalAccessToken: z.string().min(1, "Personal Access Token is required")
+      host: z.string().min(1, "服务器实例类型必须填写主机"),
+      personalAccessToken: z.string().min(1, "个人访问令牌为必填项")
     }),
     z.object({
       instanceType: z.literal("cloud").optional(),
       host: z.string().optional(),
-      personalAccessToken: z.string().min(1, "Personal Access Token is required")
+      personalAccessToken: z.string().min(1, "个人访问令牌为必填项")
     })
   ])
 });
@@ -117,8 +117,8 @@ export const bitbucketApiTokenConnectionFormSchema = genericAppConnectionFieldsS
   app: z.literal(AppConnection.Bitbucket),
   method: z.literal(BitbucketConnectionMethod.ApiToken),
   credentials: z.object({
-    email: z.string().trim().min(1, "Email required").refine(isValidEmail, "Enter a valid email"),
-    apiToken: z.string().trim().min(1, "API token required")
+    email: z.string().trim().min(1, "邮箱为必填项").refine(isValidEmail, "输入有效的邮箱"),
+    apiToken: z.string().trim().min(1, "API 令牌为必填项")
   })
 });
 
@@ -127,7 +127,7 @@ const gitLabInstanceUrlSchema = z
   .trim()
   .transform((value) => value || undefined)
   .refine((value) => !value || z.string().url().safeParse(value).success, {
-    message: "Enter a valid URL"
+    message: "请输入有效的 URL"
   })
   .optional();
 
@@ -143,7 +143,7 @@ const gitLabAccessTokenConnectionFormSchema = genericAppConnectionFieldsSchema.e
   credentials: z.object({
     instanceUrl: gitLabInstanceUrlSchema,
     accessTokenType: z.nativeEnum(GitLabAccessTokenType),
-    accessToken: z.string().min(1, "Access token required")
+    accessToken: z.string().min(1, "必须填写访问令牌")
   })
 });
 

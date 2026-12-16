@@ -58,29 +58,29 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
   const onDelete = async () => {
     try {
       await deleteGateway(gateway.id);
-      createNotification({ type: "success", text: "Successfully deleted gateway" });
+      createNotification({ type: "success", text: "网关删除成功" });
       navigate({ to: "/organizations/$orgId/networking", params: { orgId } });
     } catch {
-      createNotification({ type: "error", text: "Failed to delete gateway" });
+      createNotification({ type: "error", text: "删除网关失败" });
     }
   };
 
   const onRevoke = async () => {
     try {
       await revokeGateway({ gatewayId: gateway.id });
-      createNotification({ type: "success", text: "Gateway access revoked" });
+      createNotification({ type: "success", text: "网关访问权限已吊销" });
       handlePopUpToggle("revokeGateway", false);
     } catch {
-      createNotification({ type: "error", text: "Failed to revoke gateway access" });
+      createNotification({ type: "error", text: "撤销网关访问权限失败" });
     }
   };
 
   const onHeartbeat = async () => {
     try {
       await triggerHeartbeat(gateway.id);
-      createNotification({ type: "success", text: "Health check successful — gateway is healthy" });
+      createNotification({ type: "success", text: "健康检查成功——网关状态正常" });
     } catch {
-      createNotification({ type: "error", text: "Health check failed — gateway is unreachable" });
+      createNotification({ type: "error", text: "健康检查失败——网关不可达" });
     }
   };
 
@@ -94,12 +94,12 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
       <PageHeader
         scope="org"
         title={gateway.name}
-        description="Gateway configuration and authentication"
+        description="网关配置与认证"
       >
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
-              Options
+              选项
               <EllipsisIcon />
             </Button>
           </DropdownMenuTrigger>
@@ -107,11 +107,11 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
             <DropdownMenuItem
               onClick={async () => {
                 if (!(await copyToClipboardOrNotify(gateway.id))) return;
-                createNotification({ type: "info", text: "Gateway ID copied to clipboard" });
+                createNotification({ type: "info", text: "网关 ID 已复制到剪贴板" });
               }}
             >
               <CopyIcon />
-              Copy Gateway ID
+              复制网关 ID
             </DropdownMenuItem>
             <OrgPermissionCan
               I={OrgGatewayPermissionActions.EditGateways}
@@ -123,14 +123,14 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
                   onClick={() => handlePopUpOpen("renameGateway")}
                 >
                   <PencilIcon />
-                  Rename Gateway
+                  重命名网关
                 </DropdownMenuItem>
               )}
             </OrgPermissionCan>
             {isRegistered && (
               <DropdownMenuItem isDisabled={isHeartbeating} onClick={onHeartbeat}>
                 <HeartPulseIcon />
-                Trigger Health Check
+                触发健康检查
               </DropdownMenuItem>
             )}
             {canRevoke && (
@@ -145,7 +145,7 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
                     onClick={() => handlePopUpOpen("revokeGateway")}
                   >
                     <BanIcon />
-                    Revoke Access
+                    撤销访问
                   </DropdownMenuItem>
                 )}
               </OrgPermissionCan>
@@ -161,7 +161,7 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
                   onClick={() => handlePopUpOpen("deleteGateway")}
                 >
                   <TrashIcon />
-                  Delete Gateway
+                  删除网关
                 </DropdownMenuItem>
               )}
             </OrgPermissionCan>
@@ -183,17 +183,17 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Gateway?</AlertDialogTitle>
+            <AlertDialogTitle>删除网关？</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently removes the gateway from your organization.
+              这将从您的组织中永久移除该网关。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField inputProps={{ placeholder: gateway.name }} />
           <Alert variant="danger" appearance="borderless">
-            <AlertDescription>Deleting this gateway cannot be undone.</AlertDescription>
+            <AlertDescription>删除此网关后无法撤销。</AlertDescription>
           </Alert>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -201,7 +201,7 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
                 onDelete();
               }}
             >
-              Delete Gateway
+              删除网关
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -214,15 +214,14 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revoke Gateway Access?</AlertDialogTitle>
+            <AlertDialogTitle>确定要吊销网关访问权限吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              The gateway will be disconnected and active tokens invalidated. It must
-              re-authenticate to reconnect.
+              网关将断开连接，且当前活跃令牌将失效。必须重新进行身份验证才能重新连接。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField inputProps={{ placeholder: gateway.name }} />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -230,7 +229,7 @@ export const GatewayPageHeader = ({ gateway, orgId }: { gateway: TGatewayV2; org
                 onRevoke();
               }}
             >
-              Revoke Access
+              撤销访问
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

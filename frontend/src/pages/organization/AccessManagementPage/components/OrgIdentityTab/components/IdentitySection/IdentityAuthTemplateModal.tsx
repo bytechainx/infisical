@@ -64,17 +64,17 @@ const getMethodIcon = (method: IdentityAuthMethod) =>
 
 export const templateAuthMethods = [
   {
-    label: "LDAP Auth",
+    label: "LDAP 认证",
     value: MachineIdentityAuthMethod.LDAP,
     icon: getMethodIcon(IdentityAuthMethod.LDAP_AUTH)
   },
   {
-    label: "Kubernetes Auth",
+    label: "Kubernetes 认证",
     value: MachineIdentityAuthMethod.KUBERNETES,
     icon: getMethodIcon(IdentityAuthMethod.KUBERNETES_AUTH)
   },
   {
-    label: "OIDC Auth",
+    label: "OIDC 认证",
     value: MachineIdentityAuthMethod.OIDC,
     icon: getMethodIcon(IdentityAuthMethod.OIDC_AUTH)
   }
@@ -82,7 +82,7 @@ export const templateAuthMethods = [
 
 const schema = z
   .object({
-    name: z.string().min(1, "Template name is required"),
+    name: z.string().min(1, "模板名称为必填项"),
     method: z.nativeEnum(MachineIdentityAuthMethod),
     // secrets (bindPass, tokenReviewerJwt) are write-only: reads never return them, so in
     // edit mode an empty field means "keep the stored value"
@@ -367,7 +367,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
         templateFields: patchFields
       });
       createNotification({
-        text: "Successfully updated auth template",
+        text: "认证模板更新成功",
         type: "success"
       });
     } else {
@@ -378,7 +378,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
         templateFields
       });
       createNotification({
-        text: "Successfully created auth template",
+        text: "认证模板创建成功",
         type: "success"
       });
     }
@@ -436,11 +436,11 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
         <SheetHeader>
           <SheetTitle>
             {isEdit
-              ? "Edit Machine Identity Auth Template"
-              : "Create Machine Identity Auth Template"}
+              ? "编辑机器身份认证模板"
+              : "创建机器身份认证模板"}
           </SheetTitle>
           <SheetDescription>
-            {isEdit ? "Update the authentication template" : "Create a new authentication template"}
+            {isEdit ? "更新认证模板" : "创建新的身份验证模板"}
           </SheetDescription>
         </SheetHeader>
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={handleSubmit(onFormSubmit)}>
@@ -450,7 +450,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
               name="name"
               render={({ field, fieldState: { error } }) =>
                 renderField("identity-auth-template-name", "Template Name", field, error, {
-                  placeholder: "My Template"
+                  placeholder: "我的模板"
                 })
               }
             />
@@ -461,7 +461,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="identity-auth-template-method">
-                    Authentication Method
+                    认证方式
                   </FieldLabel>
                   <Select value={field.value} onValueChange={field.onChange} disabled={isEdit}>
                     <SelectTrigger
@@ -469,7 +469,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                       className="w-full"
                       isError={Boolean(error)}
                     >
-                      <SelectValue placeholder="Select auth method..." />
+                      <SelectValue placeholder="选择身份验证方式..." />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {templateAuthMethods.map(({ label, value, icon }) => (
@@ -514,7 +514,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                   name="bindPass"
                   render={({ field, fieldState: { error } }) =>
                     renderField("identity-auth-template-bind-pass", "Bind Pass", field, error, {
-                      placeholder: isEdit ? "Leave blank to keep the current value" : "********",
+                      placeholder: isEdit ? "留空以保留当前值" : "********",
                       type: "password"
                     })
                   }
@@ -540,7 +540,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="identity-auth-template-ca-certificate">
-                        CA Certificate (optional)
+                        CA 证书（可选）
                       </FieldLabel>
                       <TextArea
                         {...field}
@@ -553,8 +553,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                         id="identity-auth-template-ca-certificate-description"
                         className="text-xs text-muted"
                       >
-                        An optional PEM-encoded CA certificate used by the TLS client for secure
-                        communication with the LDAP server.
+                        TLS 客户端用于与 LDAP 服务器进行安全通信的可选 PEM 编码 CA 证书。
                       </p>
                       <FieldError errors={[error]} />
                     </Field>
@@ -580,7 +579,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                         return (
                           <Field data-invalid={Boolean(error)}>
                             <FieldLabel htmlFor="identity-auth-template-gateway">
-                              Gateway (optional)
+                              网关（可选）
                             </FieldLabel>
                             <Tooltip>
                               <TooltipTrigger asChild>
@@ -608,8 +607,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                               </TooltipTrigger>
                               {!isAllowed && (
                                 <TooltipContent className="max-w-md">
-                                  Restricted access. You don&apos;t have permission to attach
-                                  gateways to resources.
+                                  访问受限。你没有权限将网关附加到资源。
                                 </TooltipContent>
                               )}
                             </Tooltip>
@@ -630,16 +628,13 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                         htmlFor="identity-auth-template-token-review-mode"
                         className="inline-flex items-center gap-1.5"
                       >
-                        Review Mode
+                        审核模式
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <InfoIcon className="size-3.5 text-muted" />
                           </TooltipTrigger>
                           <TooltipContent className="max-w-md">
-                            The method of which tokens are reviewed. If you select Gateway as
-                            Reviewer, the selected gateway will be used to review tokens with. If
-                            this option is enabled, the gateway must be deployed in Kubernetes, and
-                            the gateway must have the system:auth-delegator ClusterRole binding.
+                            令牌的审核方式。如果选择网关作为审核者，将使用所选网关来审核令牌。启用此选项时，网关必须部署在 Kubernetes 中，且网关必须具有 system:auth-delegator ClusterRole 绑定。
                           </TooltipContent>
                         </Tooltip>
                       </FieldLabel>
@@ -649,11 +644,11 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                           className="w-full"
                           isError={Boolean(error)}
                         >
-                          <SelectValue placeholder="Select review mode" />
+                          <SelectValue placeholder="选择审查模式" />
                         </SelectTrigger>
                         <SelectContent position="popper">
-                          <SelectItem value="gateway">Gateway as Reviewer</SelectItem>
-                          <SelectItem value="api">Manual Token Reviewer JWT (API)</SelectItem>
+                          <SelectItem value="gateway">网关作为审核者</SelectItem>
+                          <SelectItem value="api">手动令牌审核者 JWT (API)</SelectItem>
                         </SelectContent>
                       </Select>
                       <FieldError errors={[error]} />
@@ -691,7 +686,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                           error,
                           {
                             placeholder: isEdit
-                              ? "Leave blank to keep the current value"
+                              ? "留空以保留当前值"
                               : "eyJhbGciOiJSUzI1NiIs...",
                             type: "password",
                             autoComplete: "new-password"
@@ -717,12 +712,11 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                                 htmlFor="identity-auth-template-clear-token-reviewer-jwt"
                                 className="mb-0"
                               >
-                                Remove stored token on save
+                                保存时移除已存储的令牌
                               </FieldLabel>
                             </div>
                             <p className="text-xs text-muted">
-                              A token reviewer JWT is currently stored. Removing it switches linked
-                              identities to reviewing tokens with the client&apos;s own JWT.
+                              当前已存储令牌审查器 JWT。移除它后，关联的身份将切换为使用客户端自身的 JWT 来审查令牌。
                             </p>
                           </Field>
                         )}
@@ -766,15 +760,15 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                                 htmlFor="identity-auth-template-verify-tls"
                                 className="mb-0 inline-flex items-center gap-1.5"
                               >
-                                Verify TLS Certificate
+                                验证 TLS 证书
                                 <Tooltip>
                                   <TooltipTrigger asChild>
                                     <HelpCircleIcon className="size-3.5 text-muted" />
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-md">
                                     {hasCaCert
-                                      ? "Verification is always on while a CA certificate is provided. To disable verification, clear the CA certificate field below."
-                                      : "When enabled, Infisical validates the Kubernetes API server's TLS certificate against the CA certificate provided below."}
+                                      ? "提供 CA 证书时将始终开启验证。如需禁用验证，请清空下方的 CA 证书字段。"
+                                      : "启用时，Infisical 将使用下方提供的 CA 证书验证 Kubernetes API 服务器的 TLS 证书。"}
                                   </TooltipContent>
                                 </Tooltip>
                               </FieldLabel>
@@ -793,7 +787,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                         return (
                           <Field data-invalid={Boolean(error)}>
                             <FieldLabel htmlFor="identity-auth-template-k8s-ca-certificate">
-                              CA Certificate
+                              CA 证书
                             </FieldLabel>
                             <TextArea
                               {...field}
@@ -852,7 +846,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="identity-auth-template-bound-audiences">
-                        Audiences (optional)
+                        受众（可选）
                       </FieldLabel>
                       <Input
                         {...field}
@@ -865,7 +859,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                         id="identity-auth-template-bound-audiences-description"
                         className="text-xs text-muted"
                       >
-                        A comma-separated list of values the token&apos;s aud claim must match.
+                        以逗号分隔的值列表，令牌的 aud 声明必须与其中之一匹配。
                       </p>
                       <FieldError errors={[error]} />
                     </Field>
@@ -878,7 +872,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="identity-auth-template-oidc-ca-certificate">
-                        CA Certificate (optional)
+                        CA 证书（可选）
                       </FieldLabel>
                       <TextArea
                         {...field}
@@ -891,8 +885,7 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
                         id="identity-auth-template-oidc-ca-certificate-description"
                         className="text-xs text-muted"
                       >
-                        An optional PEM-encoded CA certificate used for secure communication with
-                        the identity provider endpoints.
+                        用于与身份提供商端点进行安全通信的可选 PEM 编码 CA 证书。
                       </p>
                       <FieldError errors={[error]} />
                     </Field>
@@ -903,14 +896,14 @@ export const IdentityAuthTemplateModal = ({ popUp, handlePopUpToggle }: Props) =
           </FieldGroup>
           <SheetFooter className="justify-end border-t">
             <Button variant="ghost" onClick={handleClose}>
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
               variant={isSubOrganization ? "sub-org" : "org"}
               isPending={isSubmitting}
             >
-              {isEdit ? "Update Template" : "Create Template"}
+              {isEdit ? "更新模板" : "创建模板"}
             </Button>
           </SheetFooter>
         </form>

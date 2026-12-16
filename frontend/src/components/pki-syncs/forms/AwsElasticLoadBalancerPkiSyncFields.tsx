@@ -32,13 +32,13 @@ type TAwsElasticLoadBalancerForm = TPkiSyncForm & { destination: PkiSync.AwsElas
 const ListenersLoadingState = () => (
   <div className="flex items-center justify-center py-4">
     <Loader2Icon className="size-4 animate-spin text-muted" />
-    <span className="ml-2 text-sm text-muted">Loading listeners...</span>
+    <span className="ml-2 text-sm text-muted">正在加载监听器...</span>
   </div>
 );
 
 const NoListenersState = () => (
   <div className="rounded-md border border-border bg-background p-4 text-center text-sm text-muted">
-    No HTTPS/TLS listeners found for this load balancer.
+    未找到此负载均衡器的 HTTPS/TLS 监听器。
   </div>
 );
 
@@ -62,10 +62,10 @@ const ListenerItem = ({ listener, isSelected, onToggle }: ListenerItemProps) => 
           htmlFor={`listener-${listener.listenerArn}`}
           className="mb-0 cursor-pointer text-sm font-medium text-foreground"
         >
-          Port {listener.port} ({listener.protocol})
+          端口 {listener.port} ({listener.protocol})
         </FieldLabel>
         {listener.sslPolicy && (
-          <p className="text-xs text-muted">SSL Policy: {listener.sslPolicy}</p>
+          <p className="text-xs text-muted">SSL 策略： {listener.sslPolicy}</p>
         )}
       </div>
     </div>
@@ -212,13 +212,13 @@ export const AwsElasticLoadBalancerPkiSyncFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              AWS Region
+              AWS 区域
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Select the AWS region where your Elastic Load Balancers are located.
+                  选择您的 Elastic Load Balancers 所在的 AWS 区域。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -230,7 +230,7 @@ export const AwsElasticLoadBalancerPkiSyncFields = () => {
               disabled={!connectionId}
             >
               <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                <SelectValue placeholder="Select an AWS region" />
+                <SelectValue placeholder="选择 AWS 区域" />
               </SelectTrigger>
               <SelectContent position="popper">
                 {AWS_REGIONS.map(({ name, slug }) => (
@@ -251,20 +251,20 @@ export const AwsElasticLoadBalancerPkiSyncFields = () => {
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Load Balancer
+              负载均衡器
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Select the Application or Network Load Balancer to deploy certificates to.
+                  选择要部署证书的 Application 或 Network Load Balancer。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
             {isLoadingLoadBalancers ? (
               <div className="flex items-center justify-center py-4">
                 <Loader2Icon className="size-4 animate-spin text-muted" />
-                <span className="ml-2 text-sm text-muted">Loading load balancers...</span>
+                <span className="ml-2 text-sm text-muted">正在加载负载均衡器...</span>
               </div>
             ) : (
               <Select
@@ -276,7 +276,7 @@ export const AwsElasticLoadBalancerPkiSyncFields = () => {
                 disabled={!connectionId || !region}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a load balancer" />
+                  <SelectValue placeholder="选择负载均衡器" />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {loadBalancers?.map((lb) => (
@@ -299,14 +299,13 @@ export const AwsElasticLoadBalancerPkiSyncFields = () => {
           render={({ fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                HTTPS/TLS Listeners
+                HTTPS/TLS 监听器
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Select which listeners should receive the certificate. You can set a default
-                    certificate from the certificates table after creating the sync.
+                    选择应接收证书的监听器。创建同步后，您可以在证书表中设置默认证书。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

@@ -7,12 +7,12 @@ export const AwsIamUserSecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.AwsIamUserSecret),
     parameters: z.object({
-      userName: z.string().trim().min(1, "User Name required"),
+      userName: z.string().trim().min(1, "用户名为必填项"),
       region: z.string().trim().optional()
     }),
     secretsMapping: z.object({
-      accessKeyId: z.string().trim().min(1, "Access Key ID required"),
-      secretAccessKey: z.string().trim().min(1, "Secret Access Key required")
+      accessKeyId: z.string().trim().min(1, "Access Key ID 为必填项"),
+      secretAccessKey: z.string().trim().min(1, "Secret Access Key 为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

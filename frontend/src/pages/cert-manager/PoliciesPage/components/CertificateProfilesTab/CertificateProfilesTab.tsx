@@ -61,7 +61,7 @@ export const CertificateProfilesTab = () => {
     setIsDeleteModalOpen(false);
     setSelectedProfile(null);
     createNotification({
-      text: `Certificate profile "${selectedProfile.slug}" deleted successfully`,
+      text: `证书配置文件“${selectedProfile.slug}”已成功删除`,
       type: "success"
     });
   };
@@ -70,12 +70,11 @@ export const CertificateProfilesTab = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Certificate Profiles
+          证书配置文件
           <DocumentationLinkBadge href={PkiDocsUrls.settings.profiles} />
         </CardTitle>
         <CardDescription>
-          Reusable presets for issuing certificates. Each profile combines a certificate authority
-          (who signs the certificate) with a policy (the rules and settings applied).
+          用于签发证书的可复用预设。每个证书配置文件均将证书颁发机构（证书签发方）与策略（应用的规则与设置）结合在一起。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -89,7 +88,7 @@ export const CertificateProfilesTab = () => {
                 onClick={() => setIsCreateModalOpen(true)}
               >
                 <PlusIcon />
-                Create Profile
+                创建配置文件
               </Button>
             )}
           </ProjectPermissionCan>
@@ -135,8 +134,8 @@ export const CertificateProfilesTab = () => {
                 setSelectedProfile(null);
               }
             }}
-            title={`Delete Certificate Profile ${selectedProfile.slug}?`}
-            description="This permanently removes the profile. Certificates already issued from it are not affected."
+            title={`删除证书配置文件 ${selectedProfile.slug}？`}
+            description="此操作将永久移除该配置文件。已通过其签发的证书不受影响。"
             confirmKey={selectedProfile.slug}
             confirmLabel="Delete Profile"
             onConfirm={handleDeleteConfirm}

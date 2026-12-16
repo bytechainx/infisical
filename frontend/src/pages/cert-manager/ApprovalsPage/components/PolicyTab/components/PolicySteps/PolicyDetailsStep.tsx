@@ -164,13 +164,13 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="flex-1">
               <FieldLabel htmlFor="policy-name">
-                Policy Name <span className="text-danger">*</span>
+                策略名称 <span className="text-danger">*</span>
               </FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
                   id="policy-name"
-                  placeholder="Enter policy name"
+                  placeholder="输入策略名称"
                   autoComplete="off"
                   name="policy-name"
                   isError={Boolean(error)}
@@ -186,7 +186,7 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
           name="maxRequestTtl"
           render={({ field, fieldState: { error } }) => (
             <Field className="w-auto">
-              <TtlFormLabel label="Max. Request TTL" />
+              <TtlFormLabel label="最大请求 TTL" />
               <FieldContent>
                 <Input
                   {...field}
@@ -202,7 +202,7 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
                   }}
                 />
                 <FieldDescription isOpen={!error}>
-                  Maximum time a request can be pending (optional)
+                  请求可处于待处理状态的最长时间（可选）
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>
@@ -221,7 +221,7 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
           if (policyType === ApprovalPolicyType.CertDeletion) pickerValue = DELETION_PICKER_VALUE;
           return (
             <Field>
-              <FieldLabel htmlFor="policy-type">Policy Type</FieldLabel>
+              <FieldLabel htmlFor="policy-type">策略类型</FieldLabel>
               <FieldContent>
                 <Select
                   value={pickerValue}
@@ -271,7 +271,7 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
                 </Select>
                 <FieldDescription>
                   {isEditing
-                    ? "A policy's type can't be changed after it's created."
+                    ? "策略创建后无法更改其类型。"
                     : POLICY_TYPE_DESCRIPTION[pickerValue]}
                 </FieldDescription>
               </FieldContent>
@@ -286,7 +286,7 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
         render={({ field: profileField, fieldState: { error } }) => (
           <Field>
             <FieldLabel htmlFor="policy-profile-names">
-              Certificate Profiles <span className="text-danger">*</span>
+              证书配置文件 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -303,8 +303,8 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
                 onValueChange={(selected) => {
                   profileField.onChange(selected.map((opt) => opt.value));
                 }}
-                placeholder="Select certificate profiles..."
-                emptyMessage="No profiles found"
+                placeholder="选择证书配置文件..."
+                emptyMessage="未找到配置文件"
                 creation={
                   (!applicationId || canManageAppProfiles) && profileCreation
                     ? {
@@ -317,7 +317,7 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
               />
               <FieldDescription isOpen={!error}>
                 {PROFILES_DESCRIPTION[policyType] ??
-                  "Policy applies to certificates issued from these selected profiles"}
+                  "策略适用于从这些所选配置文件签发的证书"}
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
@@ -339,10 +339,10 @@ export const PolicyDetailsStep = ({ applicationId, isEditing }: Props) => {
               />
               <FieldContent>
                 <FieldLabel htmlFor="bypassForMachineIdentities" className="cursor-pointer">
-                  Bypass approval for machine identities
+                  对机器身份跳过审批
                 </FieldLabel>
                 <FieldDescription>
-                  When enabled, this policy doesn&apos;t hold certificates that machine identities{" "}
+                  启用后，此策略不会拦截机器身份{" "}
                   {BYPASS_ACTION[operation ?? CertRequestPolicyOperation.Issuance]}
                 </FieldDescription>
               </FieldContent>

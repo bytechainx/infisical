@@ -33,7 +33,7 @@ import { SecretScanningLegacyProjects } from "../components/legacy-projects";
 const route = v4Path("/organizations/$orgId/secret-scanning/settings");
 
 const configSchema = z.object({
-  content: z.string().max(5000, "Cannot exceed 5000 characters")
+  content: z.string().max(5000, "不能超过 5000 个字符")
 });
 
 const ConfigForm = ({
@@ -52,7 +52,7 @@ const ConfigForm = ({
     <SettingsCard
       title={
         <Inline gap={8} align="center">
-          Scanning configuration
+          扫描配置
           <DocumentationLink
             href="https://infisical.com/docs/documentation/platform/secret-scanning/configuration"
             subject="scanning configuration"
@@ -76,7 +76,7 @@ const ConfigForm = ({
         saved("Scanning configuration saved");
       }}
     >
-      <Field label="Rules and exceptions" description="Gitleaks TOML." error={error} wide>
+      <Field label="规则与例外" description="Gitleaks TOML。" error={error} wide>
         <Textarea
           mono
           rows={18}
@@ -96,13 +96,13 @@ const ScanningConfig = ({ orgId, projectId }: { orgId: string; projectId: string
     useV4Adapter("billing").useSubscription(orgId);
   const { permission, isPending: permissionPending } = useProjectPermission(projectId);
   const { data: config, isPending } = useV4Adapter("secretScanning").useConfig(projectId);
-  if (subscriptionPending || permissionPending) return <Loader label="Loading settings" />;
+  if (subscriptionPending || permissionPending) return <Loader label="正在加载设置" />;
   if (!subscription?.secretScanning)
     return (
       <EmptyState
         icon="lock"
-        title="Secret Scanning isn't on your plan"
-        description="Contact Infisical support to enable it."
+        title="您当前的方案不包含密钥扫描"
+        description="请联系 Infisical 支持团队以启用此功能。"
       />
     );
   if (
@@ -121,8 +121,8 @@ const ScanningConfig = ({ orgId, projectId }: { orgId: string; projectId: string
         ]}
       />
     );
-  if (isPending) return <Loader label="Loading scanning configuration" />;
-  if (!config) return <EmptyState title="Could not load the scanning configuration" />;
+  if (isPending) return <Loader label="正在加载扫描配置" />;
+  if (!config) return <EmptyState title="无法加载扫描配置" />;
   return (
     <ConfigForm
       config={config}
@@ -135,9 +135,9 @@ const ScanningConfig = ({ orgId, projectId }: { orgId: string; projectId: string
 };
 
 const tabs = [
-  { value: "general", label: "General" },
-  { value: "scanning-settings", label: "Scanning settings" },
-  { value: "audit-logs", label: "Audit logs" }
+  { value: "general", label: "常规" },
+  { value: "scanning-settings", label: "扫描设置" },
+  { value: "audit-logs", label: "审计日志" }
 ];
 
 const Settings = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
@@ -152,11 +152,11 @@ const Settings = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
   let body = <ScanningConfig orgId={orgId} projectId={projectId} />;
   if (activeTab === "audit-logs")
     body = <AuditLogSettings projectId={projectId} projectType={ProjectType.SecretScanning} />;
-  else if (isGeneralRequested && isPending) body = <Loader label="Loading settings" />;
+  else if (isGeneralRequested && isPending) body = <Loader label="正在加载设置" />;
   else if (activeTab === "general")
     body = (
       <Stack gap={24}>
-        <SecretScanningLegacyProjects title="Projects" />
+        <SecretScanningLegacyProjects title="项目" />
         <ProductProjectScope value={{ orgId, projectId, projectType: ProjectType.SecretScanning }}>
           <ProjectGeneralSettings />
         </ProductProjectScope>
@@ -166,11 +166,11 @@ const Settings = ({ orgId, projectId }: { orgId: string; projectId: string }) =>
   return (
     <Stack gap={24}>
       <PageHeader
-        title={!hasMultipleProjects && activeTab === "audit-logs" ? "Audit logs" : "Settings"}
+        title={!hasMultipleProjects && activeTab === "audit-logs" ? "审计日志" : "设置"}
         tabs={
           hasMultipleProjects ? (
             <Tabs
-              label="Settings sections"
+              label="设置分区"
               value={activeTab}
               onValueChange={(next) =>
                 navigate({ to: ".", search: (prev) => ({ ...prev, selectedTab: next }) })
@@ -190,10 +190,10 @@ export const SettingsPage = () => {
   const { data: projectId, isPending } = useV4Adapter("secretScanning").useProjectId(orgId);
   return (
     <TooltipProvider>
-      <PageTitle title="Settings" />
-      {isPending && <Loader size="page" label="Loading settings" />}
+      <PageTitle title="设置" />
+      {isPending && <Loader size="page" label="正在加载设置" />}
       {!isPending && !projectId && (
-        <EmptyState icon="scan-key" title="Secret Scanning is not set up" />
+        <EmptyState icon="scan-key" title="尚未设置密钥扫描" />
       )}
       {projectId && <Settings orgId={orgId} projectId={projectId} />}
     </TooltipProvider>

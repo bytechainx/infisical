@@ -67,17 +67,17 @@ const ApproversSummary = ({
         <Button
           variant="link"
           underline="hover"
-          aria-label={`Approvers for ${policy.name || "unnamed policy"}`}
+          aria-label={`${policy.name || "unnamed policy"} 的审批人`}
         >
           {label}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" style={{ width: 288 }}>
         {policy.delegatedApproval && (
-          <span className={styles.secondary}>Requests are approved in {delegatedName}.</span>
+          <span className={styles.secondary}>请求的审批位置为 {delegatedName}.</span>
         )}
         {!policy.delegatedApproval && !steps.length && (
-          <span className={styles.secondary}>No approvers configured.</span>
+          <span className={styles.secondary}>尚未配置审批人。</span>
         )}
         {!policy.delegatedApproval && steps.length > 0 && (
           <Stack gap={12}>
@@ -88,11 +88,11 @@ const ApproversSummary = ({
               return (
                 <Stack key={step.sequence} gap={6}>
                   <span className={styles.groupLabel}>
-                    {steps.length > 1 && `Step ${step.sequence}: `}
-                    {step.approvals} {step.approvals === 1 ? "approval" : "approvals"} required
+                    {steps.length > 1 && `第 ${step.sequence} 步：`}
+                    {step.approvals} {step.approvals === 1 ? "审批" : "审批"} 必填
                   </span>
                   <dl className={styles.approverList}>
-                    <dt>Users</dt>
+                    <dt>用户</dt>
                     <dd>
                       {step.user.length ? (
                         <ul className={styles.names}>
@@ -102,22 +102,22 @@ const ApproversSummary = ({
                             return (
                               <li key={approver.id} data-muted={!member || inactive || undefined}>
                                 {member ? getMemberLabel(member) : approver.name || approver.id}
-                                {!member && <Badge tone="outline">Removed</Badge>}
-                                {inactive && <Badge tone="outline">Inactive</Badge>}
+                                {!member && <Badge tone="outline">已移除</Badge>}
+                                {inactive && <Badge tone="outline">未启用</Badge>}
                               </li>
                             );
                           })}
                         </ul>
                       ) : (
-                        <span className={styles.secondary}>None</span>
+                        <span className={styles.secondary}>无</span>
                       )}
                     </dd>
-                    <dt>Groups</dt>
+                    <dt>组</dt>
                     <dd>
                       {groupNames.length ? (
                         groupNames.join(", ")
                       ) : (
-                        <span className={styles.secondary}>None</span>
+                        <span className={styles.secondary}>无</span>
                       )}
                     </dd>
                   </dl>
@@ -208,7 +208,7 @@ export const ApprovalPolicies = ({
         changePolicies.refetch();
       }}
     >
-      Retry
+      重试
     </Button>
   );
 
@@ -275,23 +275,23 @@ export const ApprovalPolicies = ({
   const columns: DataTableColumn<PolicyRecord>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       sortable: true,
       text: (policy) => policy.name || "Unnamed policy",
       render: (policy) =>
         canEdit ? (
-          <RowButton onClick={() => openEdit(policy)}>{policy.name || "Unnamed policy"}</RowButton>
+          <RowButton onClick={() => openEdit(policy)}>{policy.name || "未命名策略"}</RowButton>
         ) : (
           <Button variant="link" underline="hover" disabledReason={RESTRICTED}>
-            {policy.name || "Unnamed policy"}
+            {policy.name || "未命名策略"}
           </Button>
         )
     },
     {
       id: "environment",
-      header: "Environments",
+      header: "环境",
       width: 200,
       sortable: true,
       text: (policy) => policy.environments.map((env) => env.name).join(", "),
@@ -299,7 +299,7 @@ export const ApprovalPolicies = ({
     },
     {
       id: "path",
-      header: "Secret path",
+      header: "密钥路径",
       width: 160,
       mono: true,
       sortable: true,
@@ -308,7 +308,7 @@ export const ApprovalPolicies = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 140,
       sortable: true,
       render: (policy) => (
@@ -319,7 +319,7 @@ export const ApprovalPolicies = ({
     },
     {
       id: "approvers",
-      header: "Approvers",
+      header: "审批人",
       width: 160,
       render: (policy) => (
         <ApproversSummary
@@ -340,7 +340,7 @@ export const ApprovalPolicies = ({
       disabledReason={canCreate ? undefined : RESTRICTED}
       onClick={() => openCreate()}
     >
-      Add policy
+      添加策略
     </Button>
   );
 
@@ -348,27 +348,27 @@ export const ApprovalPolicies = ({
     return (
       <EmptyState
         icon="lock"
-        title="You don't have access to approval policies"
-        description="Ask a project admin for read access to secret approvals."
+        title="您无权访问审批策略"
+        description="请向项目管理员申请密钥审批的读取权限。"
       />
     );
 
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Policy filters"
+        label="策略筛选器"
         editor="batched"
         fields={[
           {
             key: "environment",
-            label: "Environment",
+            label: "环境",
             type: "multi-select",
             searchable: true,
             options: project.environments.map((env) => ({ value: env.id, label: env.name }))
           },
           {
             key: "type",
-            label: "Policy type",
+            label: "策略类型",
             type: "select",
             options: Object.values(PolicyType).map((type) => ({
               value: type,
@@ -384,8 +384,8 @@ export const ApprovalPolicies = ({
         search={
           <Input
             icon="search"
-            aria-label="Search approval policies"
-            placeholder="Search by name, environment or secret path"
+            aria-label="搜索审批策略"
+            placeholder="按名称、环境或密钥路径搜索"
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -394,12 +394,12 @@ export const ApprovalPolicies = ({
         actions={addPolicy}
       />
       {isError && policies.length > 0 && (
-        <Alert tone="bad" title="Couldn't load all approval policies" actions={retryPolicies} />
+        <Alert tone="bad" title="无法加载所有审批策略" actions={retryPolicies} />
       )}
       {approverOptions.isError && (
         <Alert
           tone="bad"
-          title="Couldn't load all approver suggestions"
+          title="无法加载所有审批人建议"
           actions={
             <Button
               variant="outline"
@@ -408,15 +408,15 @@ export const ApprovalPolicies = ({
               loading={approverOptions.isFetching}
               onClick={approverOptions.refetch}
             >
-              Retry
+              重试
             </Button>
           }
         >
-          You can still enter exact project member emails.
+          您仍可直接输入项目成员的精确邮箱。
         </Alert>
       )}
       <DataTable
-        label="Approval policies"
+        label="审批策略"
         rows={list.pageRows}
         columns={columns}
         loading={isLoading}
@@ -428,7 +428,7 @@ export const ApprovalPolicies = ({
         rowActions={{
           inline: [
             {
-              label: "Edit policy",
+              label: "编辑策略",
               icon: "pencil",
               onSelect: openEdit,
               disabledReason: () => (canEdit ? undefined : RESTRICTED)
@@ -442,7 +442,7 @@ export const ApprovalPolicies = ({
               onSelect={() => setRemoving(policy)}
             >
               <Icon name="trash" />
-              Remove policy
+              移除策略
             </DropdownMenuItem>
           )
         }}
@@ -452,7 +452,7 @@ export const ApprovalPolicies = ({
               ghost={false}
               size="sm"
               icon="alert"
-              title="Couldn't load approval policies"
+              title="无法加载审批策略"
               actions={retryPolicies}
             />
           )) ||
@@ -468,15 +468,15 @@ export const ApprovalPolicies = ({
           ) : (
             <EmptyState
               size="sm"
-              title="No policies yet"
-              description="Require approval for secret changes and access requests."
+              title="暂无策略"
+              description="密钥变更和访问请求均需审批。"
               actions={
                 <Button
                   icon="plus"
                   disabledReason={canCreate ? undefined : RESTRICTED}
                   onClick={() => openCreate()}
                 >
-                  Add policy
+                  添加策略
                 </Button>
               }
             />

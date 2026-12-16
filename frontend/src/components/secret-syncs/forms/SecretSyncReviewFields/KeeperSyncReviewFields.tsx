@@ -15,12 +15,12 @@ export const KeeperSyncReviewFields = () => {
     <>
       {folderName && (
         <Detail>
-          <DetailLabel>Shared Folder</DetailLabel>
+          <DetailLabel>共享文件夹</DetailLabel>
           <DetailValue>{folderName}</DetailValue>
         </Detail>
       )}
       <Detail>
-        <DetailLabel>Shared Folder UID</DetailLabel>
+        <DetailLabel>共享文件夹 UID</DetailLabel>
         <DetailValue>{folderUid}</DetailValue>
       </Detail>
     </>

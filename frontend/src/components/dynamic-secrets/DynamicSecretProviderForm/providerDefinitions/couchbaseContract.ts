@@ -20,17 +20,17 @@ import {
 
 const passwordRequirementsSchema = z
   .object({
-    length: z.number().min(8, "Password must be at least 8 characters").max(128),
+    length: z.number().min(8, "密码至少需要 8 个字符").max(128),
     required: z
       .object({
-        lowercase: z.number().min(1, "At least 1 lowercase character required"),
-        uppercase: z.number().min(1, "At least 1 uppercase character required"),
-        digits: z.number().min(1, "At least 1 digit required"),
-        symbols: z.number().min(1, "At least 1 special character required")
+        lowercase: z.number().min(1, "至少需要 1 个小写字母"),
+        uppercase: z.number().min(1, "至少需要 1 个大写字母"),
+        digits: z.number().min(1, "至少需要 1 个数字"),
+        symbols: z.number().min(1, "至少需要 1 个特殊字符")
       })
       .refine(
         (required) => Object.values(required).reduce((total, count) => total + count, 0) <= 128,
-        "Sum of required characters cannot exceed 128"
+        "所需字符总数不能超过 128"
       ),
     allowedSymbols: z
       .string()
@@ -39,22 +39,22 @@ const passwordRequirementsSchema = z
           !["<", ">", ";", ".", "*", "&", "|", "£"].some((character) =>
             symbols?.includes(character)
           ),
-        "Cannot contain: < > ; . * & | £"
+        "不能包含：< > ; . * & | £"
       )
       .optional()
   })
   .refine(
     ({ length, required }) =>
       Object.values(required).reduce((total, count) => total + count, 0) <= length,
-    "Sum of required characters cannot exceed the total length"
+    "所需字符数总和不能超过总长度"
   );
 
 const bucketSchema = z.object({
-  name: z.string().trim().min(1, "Bucket name is required"),
+  name: z.string().trim().min(1, "存储桶名称为必填项"),
   scopes: z
     .array(
       z.object({
-        name: z.string().trim().min(1, "Scope name is required"),
+        name: z.string().trim().min(1, "作用域名称为必填项"),
         collections: z.array(z.string().trim().min(1)).optional()
       })
     )
@@ -66,7 +66,7 @@ const couchbaseInputFields = {
   orgId: z.string().trim().min(1),
   projectId: z.string().trim().min(1),
   clusterId: z.string().trim().min(1),
-  roles: z.array(z.string()).min(1, "At least one role must be selected"),
+  roles: z.array(z.string()).min(1, "必须至少选择一个角色"),
   buckets: z.union([z.string().trim().min(1), z.array(bucketSchema)]),
   useAdvancedBuckets: z.boolean().default(false),
   passwordRequirements: passwordRequirementsSchema.optional(),

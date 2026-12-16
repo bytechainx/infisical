@@ -75,10 +75,10 @@ type Hit = {
 type Results = { hits: Hit[]; total: number; limitNote?: string };
 
 const KINDS: { kind: SearchKind; label: string; filterBy?: string }[] = [
-  { kind: "folder", label: "Folders" },
-  { kind: "dynamic", label: "Dynamic secrets", filterBy: "dynamic" },
-  { kind: "rotation", label: "Secret rotations", filterBy: "rotation" },
-  { kind: "secret", label: "Secrets", filterBy: "secret" }
+  { kind: "folder", label: "文件夹" },
+  { kind: "dynamic", label: "动态密钥", filterBy: "dynamic" },
+  { kind: "rotation", label: "密钥轮换", filterBy: "rotation" },
+  { kind: "secret", label: "密钥", filterBy: "secret" }
 ];
 const ALL_KINDS = KINDS.map((entry) => entry.kind);
 const blankCondition = (id: number): Condition => ({ id, key: "", value: "" });
@@ -246,7 +246,7 @@ function MetadataBadges({
           className={styles.metaBadge}
         >
           <span className={styles.metaKey}>{entry.key}</span>
-          <span className={styles.metaValue}>{entry.value || "Empty"}</span>
+          <span className={styles.metaValue}>{entry.value || "空"}</span>
         </Badge>
       </HoverCardTrigger>
       <HoverCardContent align="start">
@@ -260,7 +260,7 @@ function MetadataBadges({
             disabledReason={entry.value ? undefined : "This metadata has no value to match"}
             onClick={() => onFilter(entry)}
           >
-            Filter by this
+            按此条件筛选
           </Button>
         </div>
       </HoverCardContent>
@@ -282,38 +282,38 @@ function MetadataConditions({
     });
   return (
     <FieldSet
-      legend="Metadata"
+      legend="元数据"
       legendVariant="label"
       actions={
         <ToggleGroup
           type="single"
           size="sm"
-          aria-label="Match metadata conditions"
+          aria-label="匹配元数据条件"
           value={match}
           onValueChange={(value) => value && onChange({ match: value as Filters["match"] })}
         >
-          <ToggleGroupItem value="all">All</ToggleGroupItem>
-          <ToggleGroupItem value="any">Any</ToggleGroupItem>
+          <ToggleGroupItem value="all">全部</ToggleGroupItem>
+          <ToggleGroupItem value="any">任意</ToggleGroupItem>
         </ToggleGroup>
       }
     >
       <div className={styles.conditions}>
         {conditions.map((condition, index) => (
           <div key={condition.id} className={styles.condition}>
-            {index > 0 && <span className={styles.joiner}>{match === "all" ? "and" : "or"}</span>}
+            {index > 0 && <span className={styles.joiner}>{match === "all" ? "和" : "或"}</span>}
             <div className={styles.conditionFields}>
               <Input
                 mono
-                aria-label={`Metadata key ${index + 1}`}
-                placeholder="Key"
+                aria-label={`元数据键 ${index + 1}`}
+                placeholder="密钥"
                 value={condition.key}
                 onChange={(event) => updateCondition(condition.id, { key: event.target.value })}
               />
-              <span className={styles.operator}>is</span>
+              <span className={styles.operator}>是</span>
               <Input
                 mono
-                aria-label={`Metadata value ${index + 1}`}
-                placeholder="Value"
+                aria-label={`元数据值 ${index + 1}`}
+                placeholder="值"
                 value={condition.value}
                 onChange={(event) => updateCondition(condition.id, { value: event.target.value })}
               />
@@ -323,7 +323,7 @@ function MetadataConditions({
                   size="icon-sm"
                   icon="x"
                   iconOnly
-                  aria-label={`Remove condition ${index + 1}`}
+                  aria-label={`移除条件 ${index + 1}`}
                   onClick={() =>
                     onChange({
                       conditions: conditions.filter((entry) => entry.id !== condition.id)
@@ -345,7 +345,7 @@ function MetadataConditions({
               })
             }
           >
-            Add condition
+            添加条件
           </Button>
         </span>
       </div>
@@ -402,7 +402,7 @@ function SearchFilters({
     <Card
       variant="framed"
       size="sm"
-      title="Filters"
+      title="筛选条件"
       badges={activeCount > 0 ? <Count>{activeCount}</Count> : undefined}
       action={
         <Button
@@ -411,17 +411,17 @@ function SearchFilters({
           onClick={() => onChange({ ...INITIAL_FILTERS, ...metadataReset })}
           disabledReason={activeCount ? undefined : "No filters to reset"}
         >
-          Reset
+          重置
         </Button>
       }
     >
       <div className={styles.filterFields}>
         {environments.length > 1 && (
-          <Field label="Environments">
+          <Field label="环境">
             <Combobox
               multiple
-              label="Environments"
-              placeholder="All environments"
+              label="环境"
+              placeholder="所有环境"
               options={environments.map((environment) => ({
                 value: environment.slug,
                 label: environment.name
@@ -433,23 +433,23 @@ function SearchFilters({
           </Field>
         )}
         <Field
-          label="Folder"
-          description={folderEnvironment ? undefined : "Select one environment to choose a folder."}
+          label="文件夹"
+          description={folderEnvironment ? undefined : "选择一个环境以选取文件夹。"}
         >
           <Combobox
             key={folderEnvironment ?? "all"}
-            label="Folder"
-            placeholder="All folders"
+            label="文件夹"
+            placeholder="所有文件夹"
             options={folderOptions}
             value={filters.folderPath === "/" ? "" : filters.folderPath}
             onChange={(value) => onChange({ folderPath: value || "/" })}
             disabled={!folderEnvironment}
             clearable
             clearLabel="Search all folders"
-            emptyText="No folders found."
+            emptyText="未找到文件夹。"
           />
         </Field>
-        <Field label="Resource types" group>
+        <Field label="资源类型" group>
           <div className={styles.kinds}>
             {KINDS.map((entry) => (
               <Checkbox
@@ -462,11 +462,11 @@ function SearchFilters({
             ))}
           </div>
         </Field>
-        <Field label="Tags">
+        <Field label="标签">
           <Combobox
             multiple
-            label="Tags"
-            placeholder="Any tag"
+            label="标签"
+            placeholder="任意标签"
             options={tagOptions.map((tag) => ({
               value: tag.slug,
               label: tag.slug
@@ -480,7 +480,7 @@ function SearchFilters({
                   : {})
               })
             }
-            emptyText="No tags found."
+            emptyText="未找到标签。"
             clearable
           />
         </Field>
@@ -541,12 +541,12 @@ function ResultsTable({
       if (value === undefined) {
         toast({
           tone: "bad",
-          title: "Secret value is unavailable. Refresh the results and try again"
+          title: "密钥值不可用。请刷新结果并重试"
         });
         return;
       }
       if (await copyText(value, "Couldn't copy the secret value")) {
-        toast({ tone: "ok", title: "Secret value copied" });
+        toast({ tone: "ok", title: "已复制密钥值" });
       }
     } catch (error) {
       failed("Couldn't copy the secret value", error);
@@ -562,7 +562,7 @@ function ResultsTable({
   const columns: DataTableColumn<Hit>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 240,
@@ -591,7 +591,7 @@ function ResultsTable({
     },
     {
       id: "location",
-      header: "Location",
+      header: "位置",
       mono: true,
       width: 220,
       text: (hit) => hit.location,
@@ -599,7 +599,7 @@ function ResultsTable({
     },
     {
       id: "metadata",
-      header: "Metadata",
+      header: "元数据",
       width: 300,
       minWidth: 280,
       text: (hit) => hit.metadata.map((entry) => `${entry.key} ${entry.value ?? ""}`).join(", "),
@@ -609,7 +609,7 @@ function ResultsTable({
           {hit.tags.length > 0 && (
             <Tooltip content={hit.tags.join(", ")}>
               <Badge tone="soft" icon="flag" tabIndex={0} data-row-interactive>
-                {hit.tags.length === 1 ? hit.tags[0] : `${hit.tags.length} tags`}
+                {hit.tags.length === 1 ? hit.tags[0] : `${hit.tags.length} 个标签`}
               </Badge>
             </Tooltip>
           )}
@@ -620,7 +620,7 @@ function ResultsTable({
 
   return (
     <DataTable<Hit>
-      label="Search results"
+      label="搜索结果"
       columns={columns}
       groups={groups}
       getRowId={(hit) => hit.id}
@@ -630,7 +630,7 @@ function ResultsTable({
       rowActions={{
         inline: [
           {
-            label: "Copy secret value",
+            label: "复制密钥值",
             icon: "copy",
             onSelect: copyValue,
             disabledReason: (hit) => {
@@ -780,25 +780,25 @@ function ResultsArea({
     return (
       <EmptyState
         icon="alert"
-        title="Search failed"
-        description={errorMessage(error) ?? "Something went wrong. Try again."}
-        actions={<Button onClick={onRetry}>Retry</Button>}
+        title="搜索失败"
+        description={errorMessage(error) ?? "出错了，请重试。"}
+        actions={<Button onClick={onRetry}>重试</Button>}
       />
     );
   if (!results && !loading)
     return (
       <EmptyState
         icon="search"
-        title="Search across folders"
-        description="Enter a resource name, choose a tag, or add a metadata condition."
+        title="跨文件夹搜索"
+        description="输入资源名称、选择标签或添加元数据条件。"
       />
     );
   if (!loading && !results?.hits.length)
     return metadataMode ? (
       <EmptyState
         icon="search"
-        title="No secrets match these conditions"
-        description={`Try removing a condition or matching any. Search checks up to ${searchLimit ?? 100} candidates per metadata query.`}
+        title="没有符合这些条件的密钥"
+        description={`请尝试移除某个条件或匹配任意条件。每次元数据查询最多检查 ${searchLimit ?? 100} 个候选项。`}
       />
     ) : (
       <NoResultsState size="default" filters={hasFilters} onClear={onClear} />
@@ -868,9 +868,9 @@ function SearchResults({
   return (
     <SheetBody className={styles.body}>
       <Input
-        aria-label="Search resources"
+        aria-label="搜索资源"
         icon="search"
-        placeholder="Search by resource name, secret metadata or tag..."
+        placeholder="按资源名称、密钥元数据或标签搜索..."
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -942,7 +942,7 @@ export function SearchAllFoldersSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent size="lg" className={styles.sheet}>
         <SheetHeader>
-          <SheetTitle>Search all folders</SheetTitle>
+          <SheetTitle>搜索所有文件夹</SheetTitle>
         </SheetHeader>
         <SearchResults
           {...props}
@@ -979,9 +979,9 @@ export function ResourceSearchInput({
         <div>
           <Input
             ref={input}
-            aria-label="Search resources"
+            aria-label="搜索资源"
             icon="search"
-            placeholder="Search by secret or folder name..."
+            placeholder="按密钥或文件夹名称搜索..."
             slashShortcut
             autoComplete="off"
             value={value}
@@ -1036,7 +1036,7 @@ export function ResourceSearchInput({
           }}
         >
           <span className={styles.optionLabel}>
-            {trimmed ? `Search all folders for "${trimmed}"` : "Search all folders"}
+            {trimmed ? `在所有文件夹中搜索“${trimmed}”` : "搜索所有文件夹"}
           </span>
         </Button>
       </PopoverContent>

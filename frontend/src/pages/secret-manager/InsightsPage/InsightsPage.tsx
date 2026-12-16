@@ -83,14 +83,14 @@ const InsightsPageContent = withProjectPermission(
             icon: <RefreshCwIcon className="size-3.5 text-secret-rotation" />
           },
           {
-            label: "dynamic secrets",
+            label: "动态密钥",
             value: counts.dynamicSecretCount,
             icon: <FingerprintIcon className="size-3.5 text-dynamic-secret" />
           },
           ...(counts.honeyTokenCount !== null && canReadHoneyTokens
             ? [
                 {
-                  label: "honey tokens",
+                  label: "蜜罐令牌",
                   value: counts.honeyTokenCount,
                   icon: <HexagonIcon className="size-3.5 text-warning" />
                 }
@@ -121,8 +121,8 @@ const InsightsPageContent = withProjectPermission(
         <PageHeader
           className="mb-4 dashboard:mb-10"
           scope={ProjectType.SecretManager}
-          title="Secret Insights"
-          description="Monitor upcoming secret rotations and reminders across your project."
+          title="密钥洞察"
+          description="监控项目中即将进行的密钥轮换和提醒。"
         >
           {headerStats.length > 0 && renderStatStrip("hidden justify-end dashboard:flex")}
         </PageHeader>
@@ -163,7 +163,7 @@ const InsightsPageContent = withProjectPermission(
 
 export const InsightsPage = () => (
   <>
-    <PageTitle title="Insights" />
+    <PageTitle title="洞察" />
     <InsightsPageContent />
   </>
 );

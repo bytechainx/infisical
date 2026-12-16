@@ -28,16 +28,16 @@ import { useUpgradeGate } from "../../license";
 import { useOrgPageScope } from "../../shell/page-scope";
 
 const MFA_METHODS = [
-  { value: MfaMethod.EMAIL, label: "Email" },
-  { value: MfaMethod.TOTP, label: "Mobile authenticator" },
-  { value: MfaMethod.WEBAUTHN, label: "Passkey (WebAuthn)" }
+  { value: MfaMethod.EMAIL, label: "邮箱" },
+  { value: MfaMethod.TOTP, label: "手机身份验证器" },
+  { value: MfaMethod.WEBAUTHN, label: "通行密钥 (WebAuthn)" }
 ];
 
 const TIME_UNITS = [
-  { value: "m", label: "Minutes" },
-  { value: "h", label: "Hours" },
-  { value: "d", label: "Days" },
-  { value: "w", label: "Weeks" }
+  { value: "m", label: "分钟" },
+  { value: "h", label: "小时" },
+  { value: "d", label: "天" },
+  { value: "w", label: "周" }
 ];
 
 const parseDuration = (duration?: string) => {
@@ -58,7 +58,7 @@ const MfaCard = ({ organization, canEdit }: { organization: Organization; canEdi
   const stored = useMemo(() => ({ enforced, methods }), [enforced, methods]);
   const { value, save, status, pending } = useAutosave({
     value: stored,
-    errorMessage: "Couldn't update multi-factor authentication. Try again.",
+    errorMessage: "无法更新多因素认证。请重试。",
     onSave: async (next) => {
       await updateOrg.mutateAsync({
         orgId: organization.id,
@@ -91,15 +91,15 @@ const MfaCard = ({ organization, canEdit }: { organization: Organization; canEdi
   };
   return (
     <SettingsCard
-      title="Multi-factor authentication"
-      badges={value.enforced && <Badge tone="ok">Enforced</Badge>}
+      title="多因素认证"
+      badges={value.enforced && <Badge tone="ok">已强制执行</Badge>}
       saveStatus={status}
     >
       <Stack gap={16}>
         <Switch
           layout="row"
-          label="Enforce MFA"
-          description="Members must complete a second factor to sign in."
+          label="强制启用 MFA"
+          description="成员必须完成双因素验证才能登录。"
           checked={value.enforced}
           disabled={pending}
           disabledReason={canEdit ? undefined : RESTRICTED}
@@ -107,15 +107,15 @@ const MfaCard = ({ organization, canEdit }: { organization: Organization; canEdi
         />
         {value.enforced && (
           <Field
-            label="Allowed methods"
+            label="允许的方法"
             description={
               isEmailAvailable
-                ? "Members sign in with their preferred method from this list."
-                : "Email isn't available because this instance has no SMTP configured."
+                ? "成员可从此列表中选择其偏好的方式登录。"
+                : "由于此实例未配置 SMTP，邮件功能不可用。"
             }
           >
             <MultiSelect
-              label="Allowed methods"
+              label="允许的方法"
               value={value.methods}
               disabled={!canEdit || pending}
               options={availableFirst(
@@ -153,7 +153,7 @@ const SessionLengthCard = ({
   const dirty = draft.amount !== stored.amount || draft.unit !== stored.unit;
   return (
     <SettingsCard
-      title="Session length"
+      title="会话时长"
       dirty={dirty}
       locked={canEdit ? undefined : RESTRICTED}
       saveDisabledReason={error}
@@ -173,7 +173,7 @@ const SessionLengthCard = ({
       }}
     >
       <>
-        <Field label="Expires after" error={error}>
+        <Field label="在此之后过期" error={error}>
           <Input
             type="number"
             min={1}
@@ -185,9 +185,9 @@ const SessionLengthCard = ({
             onChange={(event) => setDraft({ ...draft, amount: event.target.value })}
           />
         </Field>
-        <Field label="Unit">
+        <Field label="单位">
           <Select
-            label="Unit"
+            label="单位"
             width="sm"
             value={draft.unit}
             disabled={!canEdit}
@@ -208,7 +208,7 @@ export const SecurityTab = () => {
   const canRead = permission.can(OrgPermissionSsoActions.Read, OrgPermissionSubjects.Sso);
   return (
     <Stack gap={24}>
-      <PageHeader scope={scope} title="Security" />
+      <PageHeader scope={scope} title="安全" />
       {!isPending && !canRead && (
         <AccessRestricted
           missing={[orgPermission(OrgPermissionSsoActions.Read, OrgPermissionSubjects.Sso)]}
@@ -227,7 +227,7 @@ export const SecurityTab = () => {
           />
         </>
       )}
-      {canRead && !organization && <SettingsCard title="Multi-factor authentication" loading />}
+      {canRead && !organization && <SettingsCard title="多因素认证" loading />}
     </Stack>
   );
 };

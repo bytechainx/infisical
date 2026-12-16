@@ -56,17 +56,16 @@ export const ProxiedServiceSubstitutionFields = ({
       {showCredentialError && (
         <Alert variant="danger">
           <TriangleAlertIcon />
-          <AlertTitle>Add at least one credential</AlertTitle>
+          <AlertTitle>至少添加一个凭据</AlertTitle>
           <AlertDescription>
-            A proxied service needs at least one header rewrite or substitution. Add a substitution
-            below, or go back to Header Rewrites.
+            代理服务至少需要一个请求头重写或替换规则。请在下方添加替换规则，或返回“请求头重写”。
           </AlertDescription>
         </Alert>
       )}
       <div className="flex flex-col gap-3">
         {substitutionFields.fields.length === 0 && (
           <div className="rounded-md border border-border bg-container/50 p-4 text-center text-sm text-muted">
-            No substitutions added. Click below to add.
+            未添加替换项。点击下方添加。
           </div>
         )}
         {substitutionFields.fields.map((row, i) => (
@@ -75,7 +74,7 @@ export const ProxiedServiceSubstitutionFields = ({
             className="flex flex-col gap-3 rounded-md border border-border bg-container/50 p-4 text-sm"
           >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
-              <span className="shrink-0 text-muted">Set</span>
+              <span className="shrink-0 text-muted">设置</span>
               <Input
                 className="w-44 font-mono"
                 placeholder="ENV_VAR_NAME"
@@ -87,11 +86,10 @@ export const ProxiedServiceSubstitutionFields = ({
                   <InfoIcon className="size-3.5 shrink-0 text-muted" />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">
-                  Infisical sets this environment variable on the agent for you, holding the
-                  placeholder value.
+                  Infisical 会为您在 Agent 上设置此环境变量，用于保存占位符值。
                 </TooltipContent>
               </Tooltip>
-              <span className="shrink-0 text-muted">to the placeholder</span>
+              <span className="shrink-0 text-muted">到占位符</span>
               <Input
                 className="min-w-0 flex-1 font-mono"
                 placeholder="placeholder_value"
@@ -103,16 +101,14 @@ export const ProxiedServiceSubstitutionFields = ({
                   <InfoIcon className="size-3.5 shrink-0 text-muted" />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">
-                  The value the agent sends instead of the real secret; the proxy swaps it on the
-                  wire. Prefilled to look like a real credential so format-checking clients accept
-                  it &mdash; edit it if your client expects a different shape.
+                  Agent 发送的用于替代真实密钥的值，代理会在传输过程中将其替换。已预填为类似真实凭据的格式以便通过客户端格式校验——如果您的客户端需要不同格式，请进行编辑。
                 </TooltipContent>
               </Tooltip>
               <IconButton
                 variant="ghost"
                 size="xs"
                 type="button"
-                aria-label="Remove substitution"
+                aria-label="移除替换规则"
                 className="shrink-0 transition-transform hover:text-danger"
                 onClick={() => substitutionFields.remove(i)}
               >
@@ -127,7 +123,7 @@ export const ProxiedServiceSubstitutionFields = ({
             />
 
             <div className="flex items-center gap-2">
-              <span className="shrink-0 text-muted">and replace it in</span>
+              <span className="shrink-0 text-muted">并将其替换到</span>
               <div className="flex-1">
                 <Controller
                   control={control}
@@ -145,7 +141,7 @@ export const ProxiedServiceSubstitutionFields = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="shrink-0 text-muted">with value of</span>
+              <span className="shrink-0 text-muted">，值为</span>
               <div className="flex-1">
                 <CredentialSourceFields
                   projectId={projectId}
@@ -190,7 +186,7 @@ export const ProxiedServiceSubstitutionFields = ({
           }}
         >
           <PlusIcon className="mr-1 size-4" />
-          Add Substitution
+          添加替换项
         </Button>
       </div>
     </div>

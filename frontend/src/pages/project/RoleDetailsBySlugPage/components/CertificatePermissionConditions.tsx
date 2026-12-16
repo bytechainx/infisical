@@ -16,26 +16,26 @@ export const CertificatePermissionConditions = ({ position = 0, isDisabled }: Pr
       selectOptions={[
         {
           value: "commonName",
-          label: "Common Name",
-          description: "The common name (CN) of the certificate"
+          label: "通用名称",
+          description: "证书的通用名称 (CN)"
         },
         {
           value: "altNames",
-          label: "Subject Alternative Names",
-          description: "The subject alternative names (SANs) of the certificate"
+          label: "使用者备用名称",
+          description: "证书的主题备用名称（SANs）"
         },
         {
           value: "serialNumber",
-          label: "Serial Number",
-          description: "The serial number of the certificate"
+          label: "序列号",
+          description: "证书的序列号"
         },
         {
           value: "metadataKey",
-          label: "Metadata Key"
+          label: "元数据键"
         },
         {
           value: "metadataValue",
-          label: "Metadata Value"
+          label: "元数据值"
         }
       ]}
     />

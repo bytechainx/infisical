@@ -99,8 +99,8 @@ const PlanChangeList = ({ run }: { run: TInfraRun }) =>
   run.resourceChanges.length === 0 ? (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>No changes</EmptyTitle>
-        <EmptyDescription>Your infrastructure matches the configuration.</EmptyDescription>
+        <EmptyTitle>无更改</EmptyTitle>
+        <EmptyDescription>您的基础设施与配置一致。</EmptyDescription>
       </EmptyHeader>
     </Empty>
   ) : (
@@ -131,7 +131,7 @@ const PlanChanges = ({ run }: { run: TInfraRun }) => {
   return (
     <div className="flex flex-col gap-3">
       <Alert variant="warning">
-        <AlertTitle>Not every change is shown</AlertTitle>
+        <AlertTitle>未显示所有更改</AlertTitle>
         <AlertDescription>{notice}</AlertDescription>
       </Alert>
       <PlanChangeList run={run} />
@@ -154,14 +154,14 @@ export const InfraRunDetailPage = () => {
   const backLink = (
     <Link to="/organizations/$orgId/projects/infra-management/$projectId/runs" params={params}>
       <ArrowLeftIcon className="size-4" />
-      Runs
+      运行
     </Link>
   );
 
   if (!run && isPending) {
     return (
       <>
-        <PageTitle title="Run" />
+        <PageTitle title="运行" />
         <Skeleton className="h-80 w-full" />
       </>
     );
@@ -170,15 +170,15 @@ export const InfraRunDetailPage = () => {
   if (!run) {
     return (
       <div className="mx-auto flex w-full max-w-8xl flex-col">
-        <PageTitle title="Run" />
-        <PageHeader scope={ProjectType.InfraManager} title="Run" backLink={backLink} />
+        <PageTitle title="运行" />
+        <PageHeader scope={ProjectType.InfraManager} title="运行" backLink={backLink} />
         {loadError ? (
           <InfraLoadError message={loadError} />
         ) : (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>Run not found</EmptyTitle>
-              <EmptyDescription>It may have been removed, or the link is wrong.</EmptyDescription>
+              <EmptyTitle>未找到运行记录</EmptyTitle>
+              <EmptyDescription>它可能已被移除，或链接有误。</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}
@@ -212,7 +212,7 @@ export const InfraRunDetailPage = () => {
           scope={ProjectType.InfraManager}
           icon={ListChecksIcon}
           title={run.pullRequestNumber ? `${run.message} (#${run.pullRequestNumber})` : run.message}
-          description={`${INFRA_RUN_KIND_LABELS[run.kind]} started by ${run.createdBy} ${formatInfraRelativeTime(run.createdAt).toLowerCase()}`}
+          description={`${INFRA_RUN_KIND_LABELS[run.kind]} 由 ${run.createdBy} 启动（${formatInfraRelativeTime(run.createdAt).toLowerCase()}）`}
         >
           <div className="flex items-center gap-2">
             {needsConfirmation && (
@@ -228,7 +228,7 @@ export const InfraRunDetailPage = () => {
                   }}
                 >
                   <XIcon />
-                  Discard
+                  放弃
                 </Button>
                 <Button
                   variant={isDestroy ? "danger" : "project"}
@@ -246,7 +246,7 @@ export const InfraRunDetailPage = () => {
                   }}
                 >
                   <CheckIcon />
-                  {isDestroy ? "Confirm Destroy" : "Confirm & Apply"}
+                  {isDestroy ? "确认销毁" : "确认并应用"}
                 </Button>
               </>
             )}
@@ -269,7 +269,7 @@ export const InfraRunDetailPage = () => {
                     });
                 }}
               >
-                Retry Run
+                重试运行
               </Button>
             )}
             {isInfraRunActive(run) && (
@@ -283,7 +283,7 @@ export const InfraRunDetailPage = () => {
                   )
                 }
               >
-                Cancel Run
+                取消运行
               </Button>
             )}
           </div>
@@ -294,7 +294,7 @@ export const InfraRunDetailPage = () => {
       {run.errorMessage && (
         <Alert variant={run.status === InfraRunStatus.Canceled ? "info" : "danger"}>
           <AlertTitle>
-            {run.status === InfraRunStatus.Canceled ? "Run canceled" : "Apply failed"}
+            {run.status === InfraRunStatus.Canceled ? "运行已取消" : "应用失败"}
           </AlertTitle>
           <AlertDescription>
             <p className="font-mono text-xs">{run.errorMessage}</p>
@@ -303,17 +303,17 @@ export const InfraRunDetailPage = () => {
       )}
       {isInfraRunWithoutChanges(run) && (
         <Alert variant="success">
-          <AlertTitle>No changes</AlertTitle>
+          <AlertTitle>无更改</AlertTitle>
           <AlertDescription>
-            <p>The plan finished. Your infrastructure already matches the configuration.</p>
+            <p>计划执行完成。您的基础设施已与配置一致。</p>
           </AlertDescription>
         </Alert>
       )}
       {needsConfirmation && (
         <Alert variant="warning">
-          <AlertTitle>This plan is waiting for confirmation</AlertTitle>
+          <AlertTitle>此方案正在等待确认</AlertTitle>
           <AlertDescription>
-            <p>Nothing changes until you confirm. State stays reserved for this run meanwhile.</p>
+            <p>在您确认之前不会发生任何变更。在此期间，状态将为本次运行保持预留。</p>
           </AlertDescription>
         </Alert>
       )}
@@ -322,41 +322,41 @@ export const InfraRunDetailPage = () => {
         <CardContent>
           <DetailGroup className="grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-4">
             <Detail>
-              <DetailLabel>Status</DetailLabel>
+              <DetailLabel>状态</DetailLabel>
               <DetailValue>
                 <RunStatusBadge run={run} />
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Changes</DetailLabel>
+              <DetailLabel>更改</DetailLabel>
               <DetailValue>
                 <ChangeSummary run={run} />
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Source</DetailLabel>
+              <DetailLabel>来源</DetailLabel>
               <DetailValue>
                 <RunSourceLinks run={run} />
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Trigger</DetailLabel>
+              <DetailLabel>触发器</DetailLabel>
               <DetailValue>{INFRA_RUN_TRIGGER_LABELS[run.trigger]}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Ran On</DetailLabel>
+              <DetailLabel>运行于</DetailLabel>
               <DetailValue>{run.executorName || "-"}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Engine</DetailLabel>
+              <DetailLabel>引擎</DetailLabel>
               <DetailValue>{run.engineLabel}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Duration</DetailLabel>
+              <DetailLabel>时长</DetailLabel>
               <DetailValue>{formatInfraDuration(run.durationSeconds)}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Run ID</DetailLabel>
+              <DetailLabel>运行 ID</DetailLabel>
               <DetailValue className="font-mono text-xs">{run.id}</DetailValue>
             </Detail>
           </DetailGroup>
@@ -377,12 +377,12 @@ export const InfraRunDetailPage = () => {
                 </AccordionTrigger>
                 <AccordionContent>
                   {section.id === "plan" && (
-                    <RunLog label="Plan output" log={run.planLog} startAtEnd={opensLogAtEnd} />
+                    <RunLog label="计划输出" log={run.planLog} startAtEnd={opensLogAtEnd} />
                   )}
                   {section.id === "changes" && <PlanChanges run={run} />}
                   {section.id === "apply" && (
                     <RunLog
-                      label="Apply output"
+                      label="应用输出"
                       log={run.applyLog ?? ""}
                       startAtEnd={opensLogAtEnd}
                     />
@@ -397,8 +397,8 @@ export const InfraRunDetailPage = () => {
       <ConfirmationAlertDialog
         isOpen={isConfirmOpen}
         onOpenChange={setIsConfirmOpen}
-        title="Destroy all resources"
-        description={`This destroys ${countRunChanges(run).destroy} resources managed by this project. This cannot be undone.`}
+        title="销毁所有资源"
+        description={`此操作将销毁由此项目管理的 ${countRunChanges(run).destroy} 个资源。此操作无法撤销。`}
         confirmKey="destroy"
         confirmLabel="Destroy"
         onConfirm={() => {

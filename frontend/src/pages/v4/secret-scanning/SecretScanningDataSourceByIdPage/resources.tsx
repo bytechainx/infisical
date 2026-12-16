@@ -80,23 +80,23 @@ const ResourceStatus = ({ resource }: { resource: TSecretScanningResourceWithDet
   if (lastScanStatus === SecretScanningScanStatus.Failed)
     return (
       <StatusText reason={lastScanStatusMessage ?? "The scan failed."} tone="bad" icon="x">
-        Scan error
+        扫描错误
       </StatusText>
     );
   if (lastScanStatus === SecretScanningScanStatus.Queued)
-    return <StatusText icon="clock">Queued</StatusText>;
+    return <StatusText icon="clock">排队中</StatusText>;
   if (lastScanStatus === SecretScanningScanStatus.Scanning)
-    return <StatusText icon="sync">Scanning</StatusText>;
-  if (!lastScannedAt) return <Meta mono={false}>Not scanned</Meta>;
+    return <StatusText icon="sync">扫描中</StatusText>;
+  if (!lastScannedAt) return <Meta mono={false}>未扫描</Meta>;
   if (unresolvedFindings)
     return (
       <StatusText tone="warn" icon="alert">
-        {unresolvedFindings} {unresolvedFindings === 1 ? "finding" : "findings"}
+        {unresolvedFindings} {unresolvedFindings === 1 ? "项发现" : "发现项"}
       </StatusText>
     );
   return (
     <StatusText tone="ok" icon="check-c">
-      No secrets detected
+      未检测到密钥
     </StatusText>
   );
 };
@@ -150,7 +150,7 @@ const AddResourceSheet = ({
     }
     toast({
       tone: "ok",
-      title: `Added ${resourceName}`,
+      title: `已添加 ${resourceName}`,
       description: getAddedResourceScanDescription(dataSource)
     });
   };
@@ -169,14 +169,14 @@ const AddResourceSheet = ({
         <EmptyState
           size="sm"
           icon="alert"
-          title={`Couldn't load ${resource.pluralNoun}`}
+          title={`无法加载 ${resource.pluralNoun}`}
           description={
             errorMessage(error) ??
-            `Check that the app connection still has access to ${platform}, then try again.`
+            `请检查应用连接是否仍具有对 ${platform} 的访问权限，然后重试。`
           }
           actions={
             <Button variant="outline" icon="sync" onClick={() => refetch()}>
-              Try again
+              重试
             </Button>
           }
         />
@@ -188,12 +188,12 @@ const AddResourceSheet = ({
           size="sm"
           media="bare"
           icon="git"
-          title={`No ${resource.pluralNoun} left to add`}
-          description={`Every ${resource.singularNoun} this connection can access is already scanned.`}
+          title={`没有可添加的 ${resource.pluralNoun}`}
+          description={`此连接可访问的所有 ${resource.singularNoun} 均已完成扫描。`}
         />
       );
     return (
-      <List label={`Available ${resource.pluralNoun}`} variant="flush">
+      <List label={`可用 ${resource.pluralNoun}`} variant="flush">
         {available.map(({ externalId, name }) => (
           <ListRow
             key={externalId}
@@ -212,7 +212,7 @@ const AddResourceSheet = ({
                 }
                 onClick={() => add(name)}
               >
-                Enable scanning
+                启用扫描
               </Button>
             }
           />
@@ -232,18 +232,18 @@ const AddResourceSheet = ({
     >
       <SheetContent size="md" onOpenAutoFocus={(event) => event.preventDefault()}>
         <SheetHeader>
-          <SheetTitle>Add {resource.singularNoun}</SheetTitle>
+          <SheetTitle>添加 {resource.singularNoun}</SheetTitle>
           <SheetDescription>
             {dataSource.isHistoricalScanEnabled
-              ? `Its full history is scanned as soon as it's added.`
+              ? "添加后将立即扫描其完整历史记录。"
               : getAddedResourceScanDescription(dataSource)}
           </SheetDescription>
         </SheetHeader>
         <SheetSubheader>
           <Input
             icon="search"
-            aria-label={`Search ${resource.pluralNoun}`}
-            placeholder={`Search ${resource.pluralNoun}...`}
+            aria-label={`搜索 ${resource.pluralNoun}`}
+            placeholder={`搜索 ${resource.pluralNoun}...`}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -252,7 +252,7 @@ const AddResourceSheet = ({
         <SheetFooter>
           <Inline gap={8} justify="end">
             <Button variant="outline" onClick={onClose}>
-              Done
+              完成
             </Button>
           </Inline>
         </SheetFooter>
@@ -351,21 +351,21 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
     },
     {
       id: SecretScanningResourceOrderBy.Status,
-      header: "Status",
+      header: "状态",
       sortable: true,
       width: 200,
       render: (row) => <ResourceStatus resource={row} />
     },
     {
       id: SecretScanningResourceOrderBy.LastScanned,
-      header: "Last scan",
+      header: "上次扫描",
       sortable: true,
       width: 160,
       render: (row) => (
         <Meta mono={false}>
           {row.lastScannedAt
             ? formatDistanceToNowStrict(new Date(row.lastScannedAt), { addSuffix: true })
-            : "Never"}
+            : "从不"}
         </Meta>
       )
     }
@@ -383,22 +383,22 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
       failed("Failed to trigger scan", error);
       return;
     }
-    toast({ tone: "ok", title: `Scan triggered for ${row.name}` });
+    toast({ tone: "ok", title: `已触发对 ${row.name} 的扫描` });
   };
 
   return (
     <Stack gap="toolbar">
       <FilterBar
         editor="batched"
-        label={`${resource.singularTitle} filters`}
+        label={`${resource.singularTitle} 筛选条件`}
         fields={[]}
         value={[]}
         onChange={() => undefined}
         search={
           <Input
             icon="search"
-            aria-label={`Search ${resource.pluralNoun}`}
-            placeholder={`Search ${resource.pluralNoun}...`}
+            aria-label={`搜索 ${resource.pluralNoun}`}
+            placeholder={`搜索 ${resource.pluralNoun}...`}
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -412,13 +412,13 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="accent" icon="plus" disabledReason={addReason}>
-                  Add {resource.singularNoun}
+                  添加 {resource.singularNoun}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onSelect={() => setAdding(true)}>
                   <Icon name="plus" />
-                  Add {resource.singularNoun}
+                  添加 {resource.singularNoun}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={
@@ -429,7 +429,7 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
                   onSelect={() => setAddingAll(true)}
                 >
                   <Icon name="download" />
-                  Add all {resource.pluralNoun}
+                  全部添加 {resource.pluralNoun}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -459,7 +459,7 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
         rowActions={{
           inline: [
             {
-              label: "Trigger scan",
+              label: "触发扫描",
               icon: "sync",
               disabledReason: () => scanReason,
               onSelect: scan
@@ -473,11 +473,11 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
                   if (await copyText(row.id))
                     toast({
                       tone: "ok",
-                      title: `${resource.singularTitle} ID copied to clipboard`
+                      title: `已将 ${resource.singularTitle} ID 复制到剪贴板`
                     });
                 }}
               >
-                Copy {resource.singularNoun} ID
+                复制 {resource.singularNoun} ID
               </DropdownMenuItem>
               {canChangeResources && (
                 <>
@@ -487,7 +487,7 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
                     disabledReason={canEdit ? undefined : RESTRICTED}
                     onSelect={() => setRemoving(row)}
                   >
-                    Remove {resource.singularNoun}
+                    移除 {resource.singularNoun}
                   </DropdownMenuItem>
                 </>
               )}
@@ -502,15 +502,15 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
               size="sm"
               media="bare"
               icon="git"
-              title={`No ${resource.pluralNoun} yet`}
-              description={`Add a ${resource.singularNoun} to start scanning it for secrets.`}
+              title={`暂无 ${resource.pluralNoun}`}
+              description={`添加一个 ${resource.singularNoun} 以开始扫描其中的密钥。`}
             />
           )
         }
         pagination={
           totalCount > 0 ? (
             <Pagination
-              label={`${resource.singularTitle} pages`}
+              label={`${resource.singularTitle} 页`}
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -529,13 +529,13 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
       <AlertDialog open={addingAll} onOpenChange={setAddingAll}>
         <AlertDialogContent pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Add all {resource.pluralNoun}?</AlertDialogTitle>
+            <AlertDialogTitle>全部添加 {resource.pluralNoun}?</AlertDialogTitle>
             <AlertDialogDescription>
-              {`Every ${resource.singularNoun} the ${SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} connection can access is added. ${getAddedResourceScanDescription(dataSource)}${dataSource.isDiscoveryEnabled ? ` ${resource.pluralTitle} created later are added automatically.` : ""}`}
+              {`${SECRET_SCANNING_DATA_SOURCE_MAP[dataSource.type].name} 连接可访问的所有 ${resource.singularNoun} 均已添加。${getAddedResourceScanDescription(dataSource)}${dataSource.isDiscoveryEnabled ? ` ${resource.pluralTitle} created later are added automatically.` : ""}`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               onClick={async (event) => {
                 event.preventDefault();
@@ -557,15 +557,15 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
                 toast({
                   tone: "ok",
                   title: added.length
-                    ? `Added ${added.length} ${added.length === 1 ? resource.singularNoun : resource.pluralNoun}`
-                    : `Every ${resource.singularNoun} the connection can access is already added`,
+                    ? `已添加 ${added.length} ${added.length === 1 ? resource.singularNoun : resource.pluralNoun}`
+                    : `此连接可访问的所有 ${resource.singularNoun} 均已添加`,
                   description: added.length
                     ? getAddedResourceScanDescription(dataSource)
                     : undefined
                 });
               }}
             >
-              Add all {resource.pluralNoun}
+              全部添加 {resource.pluralNoun}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -576,13 +576,13 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
       >
         <AlertDialogContent tone="danger" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove ${removing?.name ?? resource.singularNoun}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`移除 ${removing?.name ?? resource.singularNoun}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`This ${resource.singularNoun} won't be scanned anymore, and its scans and findings are permanently deleted.${dataSource.isDiscoveryEnabled ? " Discovery is on, so it's added back the next time someone pushes to it." : ""}`}
+              {`此 ${resource.singularNoun} 将不再被扫描，其扫描记录与发现结果也将被永久删除。${dataSource.isDiscoveryEnabled ? " Discovery is on, so it's added back the next time someone pushes to it." : ""}`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -602,11 +602,11 @@ export const ResourcesTab = ({ dataSource }: { dataSource: TSecretScanningDataSo
                 } finally {
                   setPending(false);
                 }
-                toast({ tone: "ok", title: `Removed ${removing.name}` });
+                toast({ tone: "ok", title: `已移除 ${removing.name}` });
                 setRemoving(undefined);
               }}
             >
-              Remove {resource.singularNoun}
+              移除 {resource.singularNoun}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

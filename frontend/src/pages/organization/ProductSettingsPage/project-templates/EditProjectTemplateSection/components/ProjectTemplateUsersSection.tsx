@@ -51,7 +51,7 @@ const formSchema = z.object({
   users: z
     .object({
       username: z.string().min(1),
-      roles: z.array(z.string()).min(1, "At least one role is required")
+      roles: z.array(z.string()).min(1, "至少需要一个角色")
     })
     .array()
 });
@@ -66,7 +66,7 @@ const addUserFormSchema = z.object({
         value: z.string()
       })
     )
-    .min(1, "Select at least one user"),
+    .min(1, "至少选择一个用户"),
   roles: z
     .array(
       z.object({
@@ -74,7 +74,7 @@ const addUserFormSchema = z.object({
         name: z.string()
       })
     )
-    .min(1, "Select at least one role")
+    .min(1, "请至少选择一个角色")
 });
 
 type TAddUserForm = z.infer<typeof addUserFormSchema>;
@@ -112,7 +112,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
     reset({ users: form.users });
 
     createNotification({
-      text: "Project template users updated successfully",
+      text: "项目模板用户更新成功",
       type: "success"
     });
   };
@@ -191,9 +191,9 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
       <form onSubmit={handleSubmit(onFormSubmit)}>
         <Card>
           <CardHeader>
-            <CardTitle>Project Members</CardTitle>
+            <CardTitle>项目成员</CardTitle>
             <CardDescription>
-              Add users who will be automatically added to projects created from this template.
+              添加将自动加入到基于此模板创建的项目中的用户。
             </CardDescription>
             <CardAction>
               <OrgPermissionCan
@@ -205,11 +205,11 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                     {isAllowed && isDirty && (
                       <>
                         <Button onClick={handleDiscard} variant="ghost" type="button">
-                          Discard
+                          放弃
                         </Button>
                         <Button type="submit" variant="outline">
                           <Save className="size-4" />
-                          Save Changes
+                          保存更改
                         </Button>
                       </>
                     )}
@@ -220,7 +220,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                       type="button"
                     >
                       <Plus className="size-4" />
-                      Add User
+                      添加用户
                     </Button>
                   </div>
                 )}
@@ -235,8 +235,8 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Username</TableHead>
-                    <TableHead>Roles</TableHead>
+                    <TableHead>用户名</TableHead>
+                    <TableHead>角色</TableHead>
                     <TableHead />
                   </TableRow>
                 </TableHeader>
@@ -291,7 +291,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                                       getOptionValue={(option) => option.slug}
                                       getOptionKeywords={(option) => [option.slug]}
                                       getOptionLabel={(option) => option.name}
-                                      placeholder="Select roles..."
+                                      placeholder="选择角色..."
                                       searchAriaLabel="Search roles"
                                     />
                                     {error?.message && <FieldError>{error.message}</FieldError>}
@@ -313,7 +313,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                                 onClick={() => remove(pos)}
                                 variant="ghost-muted"
                                 size="xs"
-                                aria-label="Remove user"
+                                aria-label="移除用户"
                                 isDisabled={!isAllowed}
                               >
                                 <Trash2 className="size-4" />
@@ -329,7 +329,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
             ) : (
               <Empty className="border border-dashed">
                 <EmptyHeader>
-                  <EmptyTitle>No users assigned to this template</EmptyTitle>
+                  <EmptyTitle>尚未向此模板分配任何用户</EmptyTitle>
                 </EmptyHeader>
               </Empty>
             )}
@@ -340,9 +340,9 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
       <Dialog open={isAddUserModalOpen} onOpenChange={setIsAddUserModalOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>Add Users to Template</DialogTitle>
+            <DialogTitle>将用户添加到模板</DialogTitle>
             <DialogDescription>
-              Select users and roles to add to this project template
+              选择要添加到此项目模板的用户和角色
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleAddUserSubmit(handleAddUsers)}>
@@ -352,7 +352,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                 name="selectedUsers"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>Select users</FieldLabel>
+                    <FieldLabel>选择用户</FieldLabel>
                     <Combobox
                       multiple
                       options={availableOrgUsers}
@@ -361,7 +361,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                       getOptionValue={(option) => option.value}
                       getOptionKeywords={(option) => [option.value]}
                       getOptionLabel={(option) => option.label}
-                      placeholder="Select one or more users..."
+                      placeholder="选择一个或多个用户..."
                       searchAriaLabel="Search users"
                       emptyMessage={() =>
                         availableOrgUsers.length === 0
@@ -380,7 +380,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                 name="roles"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>Select roles</FieldLabel>
+                    <FieldLabel>选择角色</FieldLabel>
                     <Combobox
                       multiple
                       options={availableRoles}
@@ -389,7 +389,7 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
                       getOptionValue={(option) => option.slug}
                       getOptionKeywords={(option) => [option.slug]}
                       getOptionLabel={(option) => option.name}
-                      placeholder="Select roles..."
+                      placeholder="选择角色..."
                       searchAriaLabel="Search roles"
                     />
                     {addUserErrors.roles?.message && (
@@ -401,14 +401,14 @@ export const ProjectTemplateUsersSection = ({ projectTemplate }: Props) => {
             </div>
             <DialogFooter className="mt-8">
               <Button type="button" variant="ghost" onClick={handleCloseAddUserModal}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
                 variant="project"
                 isDisabled={selectedUsersInModal.length === 0 || selectedRolesInModal.length === 0}
               >
-                Add Users
+                添加用户
               </Button>
             </DialogFooter>
           </form>

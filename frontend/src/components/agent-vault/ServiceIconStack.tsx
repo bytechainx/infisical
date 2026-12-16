@@ -53,7 +53,7 @@ const iconOf = ({
     return { key: `type:${serviceType}`, label: meta.label, image: meta.image, icon: meta.icon };
   }
   if (hostPattern) return iconFromHostPattern(hostPattern);
-  return { key: "service", label: "Service", icon: ServerIcon };
+  return { key: "service", label: "服务", icon: ServerIcon };
 };
 
 type TNativeService = { name: string; type: AgentVaultServiceType };

@@ -33,7 +33,7 @@ export const BlindIndexAlert = ({
   if (wasTriggered && !hasFailed) {
     return (
       <Alert tone="info">
-        Indexing secrets so duplicate values can be detected. This may take a moment.
+        正在为密钥建立索引以检测重复值。这可能需要一点时间。
       </Alert>
     );
   }
@@ -41,7 +41,7 @@ export const BlindIndexAlert = ({
   return (
     <Alert
       tone={hasFailed ? "bad" : "warn"}
-      title={hasFailed ? "Could not index secrets" : "Secret indexing required"}
+      title={hasFailed ? "无法为密钥建立索引" : "需要密钥索引"}
       actions={
         <Button
           type="button"
@@ -62,13 +62,13 @@ export const BlindIndexAlert = ({
             }
           }}
         >
-          {hasFailed ? "Retry" : "Enable indexing"}
+          {hasFailed ? "重试" : "启用索引"}
         </Button>
       }
     >
       {hasFailed
-        ? (status?.message ?? "Unknown error")
-        : "This constraint compares values through the project's secret index. Enable it to save the rule."}
+        ? (status?.message ?? "未知错误")
+        : "此约束通过项目的密钥索引比较值。请启用密钥索引以保存此规则。"}
     </Alert>
   );
 };

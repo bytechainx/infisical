@@ -34,7 +34,7 @@ const columns: DataTableColumn<TMatchedCertificateRow>[] = [
   },
   {
     id: "serial",
-    header: "Serial number",
+    header: "序列号",
     width: 160,
     render: (row) =>
       row.serialNumber ? (
@@ -45,14 +45,14 @@ const columns: DataTableColumn<TMatchedCertificateRow>[] = [
   },
   {
     id: "profile",
-    header: "Profile",
+    header: "配置",
     width: 160,
     text: (row) => row.profileName ?? "",
     render: (row) => row.profileName
   },
   {
     id: "expires",
-    header: "Expires",
+    header: "到期",
     width: 140,
     render: (row) => {
       if (!row.notAfter) return <Meta>-</Meta>;
@@ -88,7 +88,7 @@ export const PkiSyncMatchedCertificatesTable = ({
 }) => (
   <DataTable
     ghost={false}
-    label="Matched certificates"
+    label="匹配的证书"
     rows={rows}
     columns={columns}
     loading={loading}
@@ -108,7 +108,7 @@ export const PkiSyncMatchedCertificatesTable = ({
     pagination={
       totalCount > MATCHED_PAGE_SIZE ? (
         <Pagination
-          label="Matched certificate pages"
+          label="匹配的证书分页"
           variant="compact"
           page={page}
           onPageChange={onPageChange}

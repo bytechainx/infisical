@@ -18,7 +18,7 @@ export const HpIloRotationSecretsMappingFields = () => {
         control={control}
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel>Username</FieldLabel>
+            <FieldLabel>用户名</FieldLabel>
             <Input
               ref={ref}
               value={value}
@@ -30,7 +30,7 @@ export const HpIloRotationSecretsMappingFields = () => {
             />
             <FieldFeedback
               id="hp-ilo-secrets-mapping-username-feedback"
-              description="The secret key where the iLO username will be stored"
+              description="用于存储 iLO 用户名的密钥"
               error={error?.message}
             />
           </Field>
@@ -41,7 +41,7 @@ export const HpIloRotationSecretsMappingFields = () => {
         control={control}
         render={({ field: { value, onChange, onBlur, ref }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel>Password</FieldLabel>
+            <FieldLabel>密码</FieldLabel>
             <Input
               ref={ref}
               value={value}
@@ -53,7 +53,7 @@ export const HpIloRotationSecretsMappingFields = () => {
             />
             <FieldFeedback
               id="hp-ilo-secrets-mapping-password-feedback"
-              description="The secret key where the rotated iLO password will be stored"
+              description="用于存储轮换后 iLO 密码的密钥"
               error={error?.message}
             />
           </Field>

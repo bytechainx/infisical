@@ -40,7 +40,7 @@ export const PkiAlertsTable = ({ handlePopUpOpen }: Props) => {
           <EmptyMedia variant="icon">
             <CircleAlertIcon />
           </EmptyMedia>
-          <EmptyTitle>No alerts have been created for any certificate collections</EmptyTitle>
+          <EmptyTitle>尚未为任何证书集合创建告警</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -50,9 +50,9 @@ export const PkiAlertsTable = ({ handlePopUpOpen }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Alert Name</TableHead>
-          <TableHead>Alert Before Days</TableHead>
-          <TableHead>Certificate Collection</TableHead>
+          <TableHead>告警名称</TableHead>
+          <TableHead>提前告警天数</TableHead>
+          <TableHead>证书集合</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>

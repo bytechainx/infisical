@@ -275,7 +275,7 @@ export const IdentityJwtAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
     reset();
@@ -294,8 +294,8 @@ export const IdentityJwtAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -304,7 +304,7 @@ export const IdentityJwtAuthForm = ({
               name="configurationType"
               render={({ field: { onChange, value }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="configurationType">Configuration Type</FieldLabel>
+                  <FieldLabel htmlFor="configurationType">配置类型</FieldLabel>
                   <Select
                     value={value}
                     onValueChange={(e) => {
@@ -327,14 +327,14 @@ export const IdentityJwtAuthForm = ({
                       className="w-full"
                       isError={Boolean(error)}
                     >
-                      <SelectValue placeholder="Select configuration type" />
+                      <SelectValue placeholder="选择配置类型" />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       <SelectItem value={IdentityJwtConfigurationType.JWKS} key="jwks">
                         JWKS
                       </SelectItem>
                       <SelectItem value={IdentityJwtConfigurationType.STATIC} key="static">
-                        Static
+                        静态
                       </SelectItem>
                     </SelectContent>
                   </Select>
@@ -360,7 +360,7 @@ export const IdentityJwtAuthForm = ({
                   name="jwksCaCert"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="jwksCaCert">JWKS CA Certificate (optional)</FieldLabel>
+                      <FieldLabel htmlFor="jwksCaCert">JWKS CA 证书（可选）</FieldLabel>
                       <TextArea
                         {...field}
                         id="jwksCaCert"
@@ -386,13 +386,13 @@ export const IdentityJwtAuthForm = ({
                             htmlFor={`publicKey-${index}`}
                             className="inline-flex items-center gap-1.5"
                           >
-                            Public Key {index + 1}
+                            公钥 {index + 1}
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <HelpCircleIcon className="size-3.5 text-muted" />
                               </TooltipTrigger>
                               <TooltipContent className="max-w-md text-center">
-                                This field only accepts PEM-formatted public keys
+                                此字段仅接受 PEM 格式的公钥
                               </TooltipContent>
                             </Tooltip>
                           </FieldLabel>
@@ -410,13 +410,13 @@ export const IdentityJwtAuthForm = ({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      aria-label="Remove public key"
+                      aria-label="移除公钥"
                       className="mt-[1.625rem]"
                       onClick={() => {
                         if (publicKeyFields.length === 1) {
                           createNotification({
                             type: "error",
-                            text: "A public key is required for static configurations"
+                            text: "静态配置需要提供公钥"
                           });
                           return;
                         }
@@ -439,7 +439,7 @@ export const IdentityJwtAuthForm = ({
                   }
                 >
                   <PlusIcon />
-                  Add Public Key
+                  添加公钥
                 </Button>
               </div>
             )}
@@ -448,7 +448,7 @@ export const IdentityJwtAuthForm = ({
               name="boundIssuer"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="boundIssuer">Issuer</FieldLabel>
+                  <FieldLabel htmlFor="boundIssuer">颁发者</FieldLabel>
                   <Input {...field} id="boundIssuer" type="text" isError={Boolean(error)} />
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -460,7 +460,7 @@ export const IdentityJwtAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="boundSubject" className="inline-flex items-center gap-1.5">
-                    Subject (optional)
+                    主题（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <HelpCircleIcon className="size-3.5 text-muted" />
@@ -481,7 +481,7 @@ export const IdentityJwtAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="boundAudiences" className="inline-flex items-center gap-1.5">
-                    Audiences (optional)
+                    受众（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <HelpCircleIcon className="size-3.5 text-muted" />
@@ -515,7 +515,7 @@ export const IdentityJwtAuthForm = ({
                             htmlFor={`boundClaim-key-${index}`}
                             className="inline-flex items-center gap-1.5"
                           >
-                            Claims
+                            声明
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <HelpCircleIcon className="size-3.5 text-muted" />
@@ -530,7 +530,7 @@ export const IdentityJwtAuthForm = ({
                           id={`boundClaim-key-${index}`}
                           value={field.value}
                           onChange={(e) => field.onChange(e)}
-                          placeholder="property"
+                          placeholder="属性"
                           isError={Boolean(error)}
                         />
                         <FieldError>{error?.message}</FieldError>
@@ -544,7 +544,7 @@ export const IdentityJwtAuthForm = ({
                       <Field className="flex-1">
                         {index === 0 && (
                           <FieldLabel htmlFor={`boundClaim-value-${index}`} className="invisible">
-                            Value
+                            值
                           </FieldLabel>
                         )}
                         <Input
@@ -562,7 +562,7 @@ export const IdentityJwtAuthForm = ({
                     type="button"
                     variant="ghost"
                     size="sm"
-                    aria-label="Remove claim"
+                    aria-label="移除声明"
                     className={index === 0 ? "mt-[1.625rem]" : "mt-0.5"}
                     onClick={() => removeBoundClaimField(index)}
                   >
@@ -583,7 +583,7 @@ export const IdentityJwtAuthForm = ({
                 }
               >
                 <PlusIcon />
-                Add Claims
+                添加声明
               </Button>
             </div>
             <AccessTokenTtlFields control={control} maxAccessTokenTTL={maxAccessTokenTTL} />
@@ -595,7 +595,7 @@ export const IdentityJwtAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

@@ -67,15 +67,15 @@ enum TabSections {
 const secretsVisibility = [
   {
     value: "selected",
-    label: "Select repositories"
+    label: "选择仓库"
   },
   {
     value: "all",
-    label: "All public repositories"
+    label: "所有公开仓库"
   },
   {
     value: "private",
-    label: "All private repositories"
+    label: "所有私有仓库"
   }
 ] as const;
 
@@ -306,16 +306,15 @@ export const GithubConfigurePage = () => {
 
   return integrationAuth && integrationAuthApps ? (
     <div className="flex h-full w-full flex-col items-center justify-center py-4">
-      <PageTitle title="Set Up GitHub Integration" />
+      <PageTitle title="配置 GitHub 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <ProviderIcon icon="GitHub.png" height={30} width={30} alt="GitHub logo" />
-            <span>GitHub Integration</span>
+            <ProviderIcon icon="GitHub.png" height={30} width={30} alt="GitHub 徽标" />
+            <span>GitHub 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync to environment variables in
-            GitHub.
+            选择要将 Infisical 中的哪个环境同步到 GitHub 的环境变量。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -325,7 +324,7 @@ export const GithubConfigurePage = () => {
                 href="https://infisical.com/docs/integrations/cicd/githubactions"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -335,8 +334,8 @@ export const GithubConfigurePage = () => {
           <CardContent className="flex flex-col gap-5">
             <Tabs defaultValue={TabSections.Connection}>
               <TabsList variant="project">
-                <TabsTrigger value={TabSections.Connection}>Connection</TabsTrigger>
-                <TabsTrigger value={TabSections.Options}>Options</TabsTrigger>
+                <TabsTrigger value={TabSections.Connection}>连接</TabsTrigger>
+                <TabsTrigger value={TabSections.Options}>选项</TabsTrigger>
               </TabsList>
               <TabsContent value={TabSections.Connection}>
                 <motion.div
@@ -352,7 +351,7 @@ export const GithubConfigurePage = () => {
                     render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor="github-selectedsourceenvironment">
-                          Project Environment
+                          项目环境
                         </FieldLabel>
                         <Select defaultValue={field.value} onValueChange={onChange}>
                           <SelectTrigger
@@ -389,10 +388,10 @@ export const GithubConfigurePage = () => {
                     name="secretPath"
                     render={({ field, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="github-secretpath">Secrets Path</FieldLabel>
+                        <FieldLabel htmlFor="github-secretpath">密钥路径</FieldLabel>
                         <Input
                           {...field}
-                          placeholder="Provide a path, default is /"
+                          placeholder="请提供路径，默认为 /"
                           id="github-secretpath"
                           isError={Boolean(error)}
                           aria-describedby={error ? "github-secretpath-error" : undefined}
@@ -408,7 +407,7 @@ export const GithubConfigurePage = () => {
                     name="scope"
                     render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
-                        <FieldLabel htmlFor="github-scope">Scope</FieldLabel>
+                        <FieldLabel htmlFor="github-scope">范围</FieldLabel>
                         <Select
                           defaultValue={field.value}
                           onValueChange={(e) => {
@@ -425,9 +424,9 @@ export const GithubConfigurePage = () => {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="github-org">Organization</SelectItem>
-                            <SelectItem value="github-repo">Repository</SelectItem>
-                            <SelectItem value="github-env">Repository Environment</SelectItem>
+                            <SelectItem value="github-org">组织</SelectItem>
+                            <SelectItem value="github-repo">仓库</SelectItem>
+                            <SelectItem value="github-env">仓库环境</SelectItem>
                           </SelectContent>
                         </Select>
                         {Boolean(error) && (
@@ -442,7 +441,7 @@ export const GithubConfigurePage = () => {
                       name="repoIds"
                       render={({ field: { onChange }, fieldState: { error } }) => (
                         <Field className="mb-4" data-invalid={Boolean(error?.message)}>
-                          <FieldLabel htmlFor="github-repoids">Repositories</FieldLabel>
+                          <FieldLabel htmlFor="github-repoids">代码仓库</FieldLabel>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               {integrationAuthApps.length > 0 ? (
@@ -461,7 +460,7 @@ export const GithubConfigurePage = () => {
                                           repoIds?.[0] === appId ? `${owner}/${name}` : acc,
                                         ""
                                       )
-                                    : `${repoIds?.length} repositories selected`}
+                                    : `已选择 ${repoIds?.length} 个仓库`}
                                   <FontAwesomeIcon icon={faAngleDown} className="text-xs" />
                                 </Button>
                               ) : (
@@ -474,7 +473,7 @@ export const GithubConfigurePage = () => {
                                     error?.message ? "github-repoids-error" : undefined
                                   }
                                 >
-                                  No repositories found
+                                  未找到代码仓库
                                 </Button>
                               )}
                             </DropdownMenuTrigger>
@@ -538,7 +537,7 @@ export const GithubConfigurePage = () => {
                         name="orgId"
                         render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                           <Field className="mb-4" data-invalid={Boolean(error?.message)}>
-                            <FieldLabel htmlFor="github-orgid">Organization</FieldLabel>
+                            <FieldLabel htmlFor="github-orgid">组织</FieldLabel>
                             <Select value={field.value} onValueChange={onChange}>
                               <SelectTrigger
                                 className="w-full"
@@ -561,7 +560,7 @@ export const GithubConfigurePage = () => {
                               <FieldError id="github-orgid-error">
                                 {integrationAuthOrgs?.length
                                   ? error?.message
-                                  : "No organizations found"}
+                                  : "未找到组织"}
                               </FieldError>
                             )}
                           </Field>
@@ -574,16 +573,15 @@ export const GithubConfigurePage = () => {
                         render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                           <Field className="mb-4" data-invalid={Boolean(error?.message)}>
                             <FieldLabel htmlFor="github-visibility">
-                              Visibility
+                              可见性
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <button type="button" aria-label="More information">
+                                  <button type="button" aria-label="更多信息">
                                     ?
                                   </button>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  Select which type of repositories that the secrets should be
-                                  synced to.
+                                  选择应将密钥同步到的仓库类型。
                                 </TooltipContent>
                               </Tooltip>
                             </FieldLabel>
@@ -620,7 +618,7 @@ export const GithubConfigurePage = () => {
                           render={({ field: { onChange }, fieldState: { error } }) => (
                             <Field className="mb-4" data-invalid={Boolean(error?.message)}>
                               <FieldLabel htmlFor="github-repoids">
-                                Selected Repositories
+                                已选仓库
                               </FieldLabel>
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
@@ -640,7 +638,7 @@ export const GithubConfigurePage = () => {
                                               repoIds?.[0] === appId ? `${owner}/${name}` : acc,
                                             ""
                                           )
-                                        : `${repoIds?.length} repositories selected`}
+                                        : `已选择 ${repoIds?.length} 个仓库`}
                                       <FontAwesomeIcon icon={faAngleDown} className="text-xs" />
                                     </Button>
                                   ) : (
@@ -653,7 +651,7 @@ export const GithubConfigurePage = () => {
                                         error?.message ? "github-repoids-error" : undefined
                                       }
                                     >
-                                      No repositories found
+                                      未找到代码仓库
                                     </Button>
                                   )}
                                 </DropdownMenuTrigger>
@@ -720,7 +718,7 @@ export const GithubConfigurePage = () => {
                       name="repoId"
                       render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                         <Field className="mb-4" data-invalid={Boolean(error)}>
-                          <FieldLabel htmlFor="github-repoid">Repository</FieldLabel>
+                          <FieldLabel htmlFor="github-repoid">仓库</FieldLabel>
                           <Select
                             value={field.value}
                             onValueChange={(e) => {
@@ -770,7 +768,7 @@ export const GithubConfigurePage = () => {
                       name="envId"
                       render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                         <Field className="mb-4" data-invalid={Boolean(error?.message)}>
-                          <FieldLabel htmlFor="github-envid">Environment</FieldLabel>
+                          <FieldLabel htmlFor="github-envid">环境</FieldLabel>
                           <Select value={field.value} onValueChange={onChange} disabled={!repoId}>
                             <SelectTrigger
                               className="w-full"
@@ -801,7 +799,7 @@ export const GithubConfigurePage = () => {
                             <FieldError id="github-envid-error">
                               {integrationAuthGithubEnvs?.length
                                 ? error?.message
-                                : "No Environment found"}
+                                : "未找到环境"}
                             </FieldError>
                           )}
                         </Field>
@@ -825,7 +823,7 @@ export const GithubConfigurePage = () => {
                       render={({ field: { onChange, value } }) => (
                         <Field orientation="horizontal">
                           <FieldLabel htmlFor="delete-github-option">
-                            Delete secrets in Github that are not in Infisical
+                            删除 GitHub 中不存在于 Infisical 的密钥
                           </FieldLabel>
                           <Toggle
                             id="delete-github-option"
@@ -843,11 +841,11 @@ export const GithubConfigurePage = () => {
                     render={({ field, fieldState: { error } }) => (
                       <Field className="mb-4" data-invalid={Boolean(error)}>
                         <FieldLabel htmlFor="github-secretsuffix">
-                          Append Secret Names with...
+                          在密钥名称后追加...
                         </FieldLabel>
                         <Input
                           {...field}
-                          placeholder="Provide a suffix for secret names, default is no suffix"
+                          placeholder="为密钥名称提供后缀，默认无后缀"
                           id="github-secretsuffix"
                           isError={Boolean(error)}
                           aria-describedby={error ? "github-secretsuffix-error" : undefined}
@@ -864,7 +862,7 @@ export const GithubConfigurePage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button type="submit" isPending={isLoading} variant="project">
-              Create Integration
+              创建集成
             </Button>
           </CardFooter>
         </form>
@@ -873,17 +871,16 @@ export const GithubConfigurePage = () => {
       <div className="mt-6 flex w-full max-w-lg flex-col rounded-md border border-border-control bg-surface-raised p-4">
         <div className="flex flex-row items-center">
           <FontAwesomeIcon icon={faCircleInfo} className="text-xl text-foreground-secondary" />{" "}
-          <span className="text-md ml-3 text-foreground">Pro Tip</span>
+          <span className="text-md ml-3 text-foreground">实用提示</span>
         </div>
         <span className="mt-4 text-sm text-label">
-          After creating an integration, your secrets will start syncing immediately. This might
-          cause an unexpected override of current secrets in GitHub with secrets from Infisical.
+          创建集成后，您的密钥将立即开始同步。这可能会导致 Infisical 中的密钥意外覆盖 GitHub 中的现有密钥。
         </span>
       </div>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up GitHub Integration" />
+      <PageTitle title="配置 GitHub 集成" />
       {isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -895,7 +892,7 @@ export const GithubConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="li my-2 inline text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -904,7 +901,7 @@ export const GithubConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

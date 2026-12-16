@@ -11,7 +11,7 @@ export const HasuraCloudSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Project</DetailLabel>
+      <DetailLabel>项目</DetailLabel>
       <DetailValue>{projectName || projectId}</DetailValue>
     </Detail>
   );

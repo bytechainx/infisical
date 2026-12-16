@@ -72,7 +72,7 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} SAML SSO`,
+      text: `已成功 ${value ? "enabled" : "disabled"} SAML SSO`,
       type: "success"
     });
   };
@@ -94,7 +94,7 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} SAML group membership mapping`,
+      text: `已成功 ${value ? "enabled" : "disabled"} SAML 用户组成员映射`,
       type: "success"
     });
   };
@@ -131,12 +131,12 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
       <Card>
         <CardHeader>
           <CardTitle>SAML</CardTitle>
-          <CardDescription>Manage SAML authentication configuration.</CardDescription>
+          <CardDescription>管理 SAML 身份验证配置。</CardDescription>
           {!isPending && (
             <CardAction>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <IconButton variant="ghost" size="sm" aria-label="SAML configuration options">
+                  <IconButton variant="ghost" size="sm" aria-label="SAML 配置选项">
                     <MoreHorizontal />
                   </IconButton>
                 </DropdownMenuTrigger>
@@ -145,7 +145,7 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
                     {(isAllowed) => (
                       <DropdownMenuItem isDisabled={!isAllowed} onClick={addSSOBtnClick}>
                         <Pencil />
-                        Edit Configuration
+                        编辑配置
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -154,7 +154,7 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
                       {(isAllowed) => (
                         <DropdownMenuItem isDisabled={!isAllowed} onClick={onSwitchProvider}>
                           <ArrowLeftRight />
-                          Switch Method
+                          切换方式
                         </DropdownMenuItem>
                       )}
                     </OrgPermissionCan>
@@ -168,9 +168,9 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
           <FieldGroup>
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Enable SAML</FieldTitle>
+                <FieldTitle>启用 SAML</FieldTitle>
                 <FieldDescription>
-                  Allow members to authenticate into Infisical with SAML.
+                  允许成员使用 SAML 登录 Infisical。
                 </FieldDescription>
               </FieldContent>
               {!isPending && (
@@ -206,43 +206,37 @@ export const OrgSSOSection = ({ onSwitchProvider }: Props): JSX.Element => {
               <Field orientation="horizontal">
                 <FieldContent>
                   <FieldTitle>
-                    SAML Group Membership Mapping
+                    SAML 用户组成员身份映射
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-lg">
                         <p>
-                          When this feature is enabled, Infisical will automatically sync group
-                          memberships between the SAML provider and Infisical. Users will be added
-                          to Infisical groups that match their SAML group names.
+                          启用此功能后，Infisical 将自动在 SAML 提供商与 Infisical 之间同步用户组成员关系。用户将被添加到与其 SAML 组名匹配的 Infisical 用户组中。
                         </p>
                         <p className="mt-3">
-                          To use this feature you must include group claims in the SAML response as
-                          a &quot;groups&quot; attribute.{" "}
+                          要使用此功能，您必须在 SAML 响应中将用户组声明包含为 "groups" 属性。{" "}
                           <a
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline underline-offset-2 hover:text-foreground"
                             href="https://infisical.com/docs/documentation/platform/sso/overview"
                           >
-                            See your SAML provider docs for details.
+                            有关详细信息，请参阅您的 SAML 提供方文档。
                           </a>
                         </p>
                         <p className="mt-3 flex items-start gap-1.5 text-warning">
                           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
                           <span>
-                            Group membership changes in the SAML provider only sync with Infisical
-                            when a user logs in via SAML — removing a user from a group in the SAML
-                            provider will not be reflected in Infisical until their next SAML login.
-                            Enable Enforce SAML SSO to ensure this behavior.
+                            SAML 提供商中的用户组成员变更仅在用户通过 SAML 登录时才会与 Infisical 同步——在 SAML 提供商中将用户移出用户组后，需待其下次通过 SAML 登录才会在 Infisical 中生效。请启用“强制 SAML SSO”以确保此行为生效。
                           </span>
                         </p>
                       </TooltipContent>
                     </Tooltip>
                   </FieldTitle>
                   <FieldDescription>
-                    Infisical will manage user group memberships based on the SAML provider.
+                    Infisical 将根据 SAML 提供商管理用户组成员身份。
                   </FieldDescription>
                 </FieldContent>
                 <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>

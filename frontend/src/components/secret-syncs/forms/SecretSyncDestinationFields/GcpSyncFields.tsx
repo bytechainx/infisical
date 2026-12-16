@@ -165,15 +165,13 @@ export const GcpSyncFields = () => {
                 id="secret-sync-gcp-project-id-label"
                 htmlFor="secret-sync-gcp-project-id"
               >
-                Project
+                项目
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md">
-                    Ensure that you&apos;ve enabled the Secret Manager API, Cloud Resource Manager
-                    API, and Service Usage API on your GCP project. Additionally, make sure that the
-                    service account is assigned the appropriate GCP roles.
+                    请确保已在您的 GCP 项目上启用 Secret Manager API、Cloud Resource Manager API 和 Service Usage API。此外，请确保已为该服务账户分配适当的 GCP 角色。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -192,7 +190,7 @@ export const GcpSyncFields = () => {
                     onChange(option?.id ?? "");
                   }}
                   options={projects ?? []}
-                  placeholder="Select a GCP project..."
+                  placeholder="选择 GCP 项目..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}
@@ -209,7 +207,7 @@ export const GcpSyncFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Scope
+                范围
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
@@ -217,8 +215,7 @@ export const GcpSyncFields = () => {
                   <TooltipContent className="max-w-lg">
                     <div className="flex flex-col gap-3">
                       <p>
-                        Specify how Infisical should sync secrets to GCP. The following options are
-                        available:
+                        指定 Infisical 应如何将密钥同步至 GCP。可用选项如下：
                       </p>
                       <ul className="flex list-disc flex-col gap-3 pl-4">
                         {Object.values(GCP_SYNC_SCOPES).map(({ name, description }) => (
@@ -245,7 +242,7 @@ export const GcpSyncFields = () => {
                   disabled={!projectId}
                 >
                   <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                    <SelectValue placeholder="Select a scope..." />
+                    <SelectValue placeholder="选择范围..." />
                   </SelectTrigger>
                   <SelectContent position="popper">
                     {Object.values(GcpSyncScope).map((scope) => (
@@ -270,7 +267,7 @@ export const GcpSyncFields = () => {
                   id="secret-sync-gcp-location-id-label"
                   htmlFor="secret-sync-gcp-location-id"
                 >
-                  Region
+                  区域
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -283,7 +280,7 @@ export const GcpSyncFields = () => {
                     value={locations?.find((option) => option.locationId === value) ?? null}
                     onValueChange={(option) => onChange(option?.locationId ?? "")}
                     options={locations ?? []}
-                    placeholder="Select a region..."
+                    placeholder="选择区域..."
                     getOptionLabel={(option) => `${option.displayName} (${option.locationId})`}
                     getOptionValue={(option) => option.locationId}
                     renderOption={renderLocationOption}
@@ -309,7 +306,7 @@ export const GcpSyncFields = () => {
               value={ADVANCED_ITEM_VALUE}
               className="flex min-h-0 flex-1 flex-col [&>[data-slot=accordion-content]]:flex [&>[data-slot=accordion-content]]:min-h-0 [&>[data-slot=accordion-content]]:flex-1 [&>[data-slot=accordion-content]]:flex-col"
             >
-              <AccordionTrigger>Advanced</AccordionTrigger>
+              <AccordionTrigger>高级</AccordionTrigger>
               <AccordionContent>
                 <Controller
                   name="destinationConfig.userReplicaLocationIds"
@@ -320,14 +317,13 @@ export const GcpSyncFields = () => {
                         id="secret-sync-gcp-user-replica-location-ids-label"
                         htmlFor="secret-sync-gcp-user-replica-location-ids"
                       >
-                        Replica Regions
+                        副本区域
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Info />
                           </TooltipTrigger>
                           <TooltipContent className="max-w-md">
-                            When set, secrets are replicated only in the selected regions. When
-                            empty, GCP automatically manages replication.
+                            设置后，密钥仅在所选区域中复制。留空时，GCP 将自动管理复制。
                           </TooltipContent>
                         </Tooltip>
                       </FieldLabel>
@@ -351,7 +347,7 @@ export const GcpSyncFields = () => {
                             onChange(options.map((option) => option.locationId))
                           }
                           options={locations ?? []}
-                          placeholder="Automatic replication"
+                          placeholder="自动复制"
                           getOptionLabel={(option) =>
                             `${option.displayName} (${option.locationId})`
                           }
@@ -366,14 +362,12 @@ export const GcpSyncFields = () => {
                           <Alert variant="warning" className="mt-2">
                             <TriangleAlert />
                             <AlertTitle>
-                              Replica regions can&apos;t be changed after creation
+                              创建后无法更改副本区域
                             </AlertTitle>
                             <AlertDescription>
                               <p>
-                                Replica regions are fixed when the sync is created and cannot be
-                                changed later, since GCP does not support it. It is still possible
-                                to change the scope to <span className="font-medium">Region</span>{" "}
-                                and specify a region for the secret.
+                                由于 GCP 不支持后续修改，副本区域在创建密钥同步时即已固定，之后无法更改。您仍可将范围更改为 <span className="font-medium">区域</span>{" "}
+                                并为密钥指定区域。
                               </p>
                             </AlertDescription>
                           </Alert>

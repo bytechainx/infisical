@@ -480,7 +480,7 @@ const ComboboxList = <TOption,>({
             {hasCreationError && (
               <span role="alert" className="block text-xs whitespace-normal text-danger">
                 {inlineCreation?.formatError?.(creationError?.error, item.inputValue) ??
-                  `Could not create "${item.inputValue}". Try again.`}
+                  `无法创建“${item.inputValue}”。请重试。`}
               </span>
             )}
           </span>
@@ -516,7 +516,7 @@ const ComboboxList = <TOption,>({
             <CheckIcon className="size-4" />
           </ComboboxPrimitive.ItemIndicator>
         )}
-        {isSelected && <span className="sr-only">Current selection</span>}
+        {isSelected && <span className="sr-only">当前选择</span>}
       </ComboboxPrimitive.Item>
     );
   };
@@ -584,7 +584,7 @@ const ComboboxList = <TOption,>({
         {creationItem && (
           <div className={cn("shrink-0 p-1", (!isEmpty || isLoading) && "border-t border-border")}>
             {getOptionGroup ? (
-              <ComboboxPrimitive.Group aria-label="Create option" items={[creationItem]}>
+              <ComboboxPrimitive.Group aria-label="创建选项" items={[creationItem]}>
                 <ComboboxPrimitive.Collection>{renderItem}</ComboboxPrimitive.Collection>
               </ComboboxPrimitive.Group>
             ) : (
@@ -621,7 +621,7 @@ const ComboboxSelectAll = ({ areAllSelected, optionCount, onToggle }: ComboboxSe
       )}
     >
       <span className="truncate">
-        {areAllSelected ? "Clear Selection" : `Select All (${optionCount})`}
+        {areAllSelected ? "清除选择" : `全选（${optionCount}）`}
       </span>
       {areAllSelected && <CheckIcon className="size-4 shrink-0" />}
     </button>
@@ -1653,7 +1653,7 @@ const MultipleCombobox = <TOption,>({
                           </span>
                           {!isDisabled && (
                             <ComboboxPrimitive.ChipRemove
-                              aria-label={`Remove ${label}`}
+                              aria-label={`移除 ${label}`}
                               className={cn(
                                 COMBOBOX_CHIP_REMOVE_CLASS,
                                 size === "sm" && "size-3.5"

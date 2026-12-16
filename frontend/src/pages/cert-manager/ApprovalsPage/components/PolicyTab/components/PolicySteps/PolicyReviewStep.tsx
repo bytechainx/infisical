@@ -55,21 +55,21 @@ export const PolicyReviewStep = () => {
     <div className="space-y-6">
       <div>
         <div className="mb-3 border-b border-border-control pb-2">
-          <h3 className="text-sm font-normal text-foreground-secondary">Policy Configuration</h3>
+          <h3 className="text-sm font-normal text-foreground-secondary">策略配置</h3>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <ReviewField label="Policy Name" value={name || "Not set"} />
-          <ReviewField label="Policy Type" value={getCertPolicyTypeLabel(policyType, operation)} />
-          <ReviewField label="Max. Request TTL" value={maxRequestTtl || "Not set"} />
+          <ReviewField label="策略名称" value={name || "Not set"} />
+          <ReviewField label="策略类型" value={getCertPolicyTypeLabel(policyType, operation)} />
+          <ReviewField label="最大请求 TTL" value={maxRequestTtl || "Not set"} />
           <ReviewField
-            label="Certificate Profiles"
+            label="证书配置文件"
             value={
               conditions[0].profileNames.length ? conditions[0].profileNames.join(", ") : "Not set"
             }
           />
           {!isCertificateActionPolicy && (
             <ReviewField
-              label="Machine Identity Bypass"
+              label="机器身份绕过"
               value={bypassForMachineIdentities ? "Enabled" : "Disabled"}
             />
           )}
@@ -78,7 +78,7 @@ export const PolicyReviewStep = () => {
 
       <div>
         <div className="mb-3 border-b border-border-control pb-2">
-          <h3 className="text-sm font-normal text-foreground-secondary">Approval Sequence</h3>
+          <h3 className="text-sm font-normal text-foreground-secondary">审批顺序</h3>
         </div>
         <div className="space-y-3">
           {steps.map((step, index) => {
@@ -97,7 +97,7 @@ export const PolicyReviewStep = () => {
                     </span>
                     <div>
                       <span className="text-sm font-medium text-foreground-secondary">
-                        Step {index + 1}
+                        步骤 {index + 1}
                         {step.name && (
                           <span className="ml-2 text-xs text-muted">({step.name})</span>
                         )}
@@ -105,7 +105,7 @@ export const PolicyReviewStep = () => {
                     </div>
                   </div>
                   <div className="text-xs text-muted">
-                    Requires {step.requiredApprovals} approval
+                    需要 {step.requiredApprovals} 审批
                     {step.requiredApprovals !== 1 ? "s" : ""}
                   </div>
                 </div>
@@ -114,7 +114,7 @@ export const PolicyReviewStep = () => {
                   {userApprovers.length > 0 && (
                     <div>
                       <div className="mb-1 text-xs text-muted">
-                        User Approvers ({userApprovers.length}):
+                        用户审批人 ({userApprovers.length}):
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {userApprovers.map((approver, approverIndex) => (
@@ -135,7 +135,7 @@ export const PolicyReviewStep = () => {
                   {groupApprovers.length > 0 && (
                     <div>
                       <div className="mb-1 text-xs text-muted">
-                        Group Approvers ({groupApprovers.length}):
+                        用户组审批人 ({groupApprovers.length}):
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {groupApprovers.map((approver, approverIndex) => (
@@ -154,7 +154,7 @@ export const PolicyReviewStep = () => {
                   )}
 
                   {step.approvers.length === 0 && (
-                    <span className="text-xs text-surface-selected">No approvers defined</span>
+                    <span className="text-xs text-surface-selected">未定义审批人</span>
                   )}
                 </div>
               </div>
@@ -165,8 +165,7 @@ export const PolicyReviewStep = () => {
 
       <div className="rounded-md border border-project/30 bg-project/5 p-3">
         <p className="text-xs text-label">
-          Please review all the details above. Submit to save this policy or go back to make
-          changes.
+          请核对以上所有详情。提交以保存此策略，或返回进行修改。
         </p>
       </div>
     </div>

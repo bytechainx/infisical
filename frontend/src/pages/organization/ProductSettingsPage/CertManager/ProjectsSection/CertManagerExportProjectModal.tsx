@@ -53,7 +53,7 @@ export const CertManagerExportProjectModal = ({
       setResult(res);
       createNotification({
         type: "success",
-        text: `Exported ${res.exportedCertificateAuthorities} CA(s), ${res.exportedCertificatePolicies} policy(ies), and ${res.exportedCertificateProfiles} profile(s).`
+        text: `已导出 ${res.exportedCertificateAuthorities} 个 CA、${res.exportedCertificatePolicies} 条策略和 ${res.exportedCertificateProfiles} 个配置文件。`
       });
     } catch (err) {
       const detail = err instanceof Error ? err.message : "Failed to export project.";
@@ -78,7 +78,7 @@ export const CertManagerExportProjectModal = ({
             <DialogHeader className="gap-4">
               <DialogTitle className="flex items-center gap-2">
                 <CheckCircle2Icon className="h-5 w-5 text-success" />
-                Export complete
+                导出完成
               </DialogTitle>
               <DialogDescription>
                 {plural(
@@ -86,43 +86,42 @@ export const CertManagerExportProjectModal = ({
                   "certificate authority",
                   "certificate authorities"
                 )}
-                , {plural(result.exportedCertificatePolicies, "policy", "policies")}, and{" "}
-                {plural(result.exportedCertificateProfiles, "profile", "profiles")} from{" "}
-                {source?.name ?? ""} were exported to {activeInstance?.name ?? ""}.
+                , {plural(result.exportedCertificatePolicies, "policy", "policies")}，以及{" "}
+                {plural(result.exportedCertificateProfiles, "profile", "profiles")} 来自{" "}
+                {source?.name ?? ""} 已导出至 {activeInstance?.name ?? ""}.
                 {hasRenames
-                  ? " Some resources had name conflicts and were renamed automatically."
+                  ? "部分资源存在名称冲突，已自动重命名。"
                   : ""}
               </DialogDescription>
             </DialogHeader>
 
             <DialogFooter>
               <Button variant="ghost" onClick={() => onOpenChange(false)}>
-                Close
+                关闭
               </Button>
             </DialogFooter>
           </>
         ) : (
           <>
             <DialogHeader className="gap-4">
-              <DialogTitle>Export Certificate Manager project</DialogTitle>
+              <DialogTitle>导出证书管理项目</DialogTitle>
               <DialogDescription>
                 {activeInstance
-                  ? `All certificate authorities, policies, and profiles from ${source?.name ?? ""} will be copied into ${activeInstance.name}.`
-                  : "No active Certificate Manager project is configured for this organization. An organization administrator must designate an active project before any export can be performed."}
+                  ? `来自 ${source?.name ?? ""} 的所有证书颁发机构、策略和配置文件都将被复制到 ${activeInstance.name}。`
+                  : "此组织尚未配置当前使用的证书管理项目。在执行任何导出操作前，组织管理员必须指定一个当前项目。"}
               </DialogDescription>
             </DialogHeader>
 
             <Alert variant="info">
               <InfoIcon />
               <AlertDescription>
-                External certificate authorities and related profiles are not included in this
-                export and will be skipped.
+                外部证书颁发机构及相关配置文件不包含在此导出中，将被跳过。
               </AlertDescription>
             </Alert>
 
             <DialogFooter>
               <Button variant="ghost" onClick={() => onOpenChange(false)}>
-                Cancel
+                取消
               </Button>
               <Button
                 variant="project"
@@ -130,7 +129,7 @@ export const CertManagerExportProjectModal = ({
                 isDisabled={!canExport}
                 onClick={handleExport}
               >
-                Export to active project
+                导出到当前项目
               </Button>
             </DialogFooter>
           </>

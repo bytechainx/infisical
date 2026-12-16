@@ -42,7 +42,7 @@ const AccessPath = ({ isDirect, groupNames }: { isDirect: boolean; groupNames: s
   if (!groupNames.length) {
     return (
       <span className="truncate text-xs text-muted">
-        {isDirect ? "Direct access" : "Through a group"}
+        {isDirect ? "直接访问" : "通过用户组"}
       </span>
     );
   }
@@ -51,16 +51,16 @@ const AccessPath = ({ isDirect, groupNames }: { isDirect: boolean; groupNames: s
     <Tooltip>
       <TooltipTrigger asChild>
         <span className="flex min-w-0 items-center gap-1 text-xs text-muted">
-          <UsersIcon className="size-3 shrink-0 text-accent" aria-label="group" />
+          <UsersIcon className="size-3 shrink-0 text-accent" aria-label="组" />
           <span className="truncate">
-            {isDirect ? "Direct · via" : "Via"} {first}
+            {isDirect ? "直接 · 通过" : "通过"} {first}
           </span>
-          {rest.length > 0 && <span className="shrink-0">+{rest.length} more</span>}
+          {rest.length > 0 && <span className="shrink-0">+{rest.length} 更多</span>}
         </span>
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
-        {isDirect ? "Direct access, and through " : "Through "}
-        {groupNames.length === 1 ? "the group" : "the groups"} {groupNames.join(", ")}
+        {isDirect ? "直接访问，以及通过" : "通过"}
+        {groupNames.length === 1 ? "该用户组" : "这些用户组"} {groupNames.join(", ")}
       </TooltipContent>
     </Tooltip>
   );
@@ -104,7 +104,7 @@ export const ReaderNode = ({ data }: NodeProps & { data: TReaderNodeData }) => {
         <p className="truncate text-xs font-medium text-foreground">{reader.name}</p>
         {reader.isAdmin && (
           <Badge variant="neutral" className="ml-auto shrink-0">
-            Admin
+            管理员
           </Badge>
         )}
       </div>
@@ -120,7 +120,7 @@ export const SecretNode = ({ data }: NodeProps & { data: TSecretNodeData }) => {
   return (
     <div className="flex h-full w-full flex-col justify-center gap-1 rounded-md border border-secret/50 bg-secret/10 px-3">
       <div className="flex min-w-0 items-center gap-1.5">
-        <KeyIcon className="size-3.5 shrink-0 text-secret" aria-label="secret" />
+        <KeyIcon className="size-3.5 shrink-0 text-secret" aria-label="密钥" />
         <p className="truncate font-mono text-sm text-foreground">{secret.key}</p>
       </div>
       <p className="truncate text-xs text-muted">

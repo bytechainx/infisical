@@ -91,7 +91,7 @@ export const SyncStatus = ({ sync, size }: { sync: TSecretSync; size?: StatusSiz
       content={
         <Stack gap={8}>
           {sync.lastSyncedAt && (
-            <span>Last synced {formatDateTime(String(sync.lastSyncedAt))}</span>
+            <span>上次同步 {formatDateTime(String(sync.lastSyncedAt))}</span>
           )}
           {failure && <span style={{ whiteSpace: "pre-wrap" }}>{failure}</span>}
           {note && <span>{note}</span>}
@@ -179,7 +179,7 @@ export const AutoSyncOff = ({ size }: { size?: StatusSize }) => (
     reason="Changes to the source aren't synced until you turn auto-sync back on."
     data-row-interactive
   >
-    Auto-sync off
+    自动同步已关闭
   </Badge>
 );
 
@@ -243,7 +243,7 @@ export const useSyncActions = (projectId: string) => {
 export type SyncActions = ReturnType<typeof useSyncActions>;
 
 const copySyncId = async (sync: TSecretSync) => {
-  if (await copyText(sync.id)) toast({ tone: "ok", title: "Sync ID copied to clipboard" });
+  if (await copyText(sync.id)) toast({ tone: "ok", title: "同步 ID 已复制到剪贴板" });
 };
 
 export const SyncMenuItems = ({
@@ -258,22 +258,22 @@ export const SyncMenuItems = ({
   <>
     <DropdownMenuItem onSelect={() => copySyncId(sync)}>
       <Icon name="copy" />
-      Copy sync ID
+      复制同步 ID
     </DropdownMenuItem>
     <DropdownMenuItem disabledReason={actions.importBlock(sync)} onSelect={() => onOpen("import")}>
       <Icon name="download" />
-      Import secrets
+      导入密钥
     </DropdownMenuItem>
     <DropdownMenuItem disabledReason={actions.removeBlock(sync)} onSelect={() => onOpen("remove")}>
       <Icon icon={EraserIcon} />
-      Remove synced secrets
+      移除已同步的密钥
     </DropdownMenuItem>
     <DropdownMenuItem
       disabledReason={actions.blockFor(sync, ProjectPermissionSecretSyncActions.Edit)}
       onSelect={() => actions.toggleAutoSync(sync)}
     >
       <Icon name={sync.isAutoSyncEnabled ? "x" : "sync"} />
-      {sync.isAutoSyncEnabled ? "Turn off auto-sync" : "Turn on auto-sync"}
+      {sync.isAutoSyncEnabled ? "关闭自动同步" : "开启自动同步"}
     </DropdownMenuItem>
     <DropdownMenuSeparator />
     <DropdownMenuItem
@@ -282,7 +282,7 @@ export const SyncMenuItems = ({
       onSelect={() => onOpen("delete")}
     >
       <Icon name="trash" />
-      Delete sync
+      删除同步
     </DropdownMenuItem>
   </>
 );
@@ -323,11 +323,11 @@ const ImportDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{`Import secrets from ${name}?`}</DialogTitle>
+          <DialogTitle>{`确定要从 ${name} 导入密钥吗？`}</DialogTitle>
         </DialogHeader>
         <DetailGroup>
           <Detail>
-            <DetailLabel>{`From ${name}`}</DetailLabel>
+            <DetailLabel>{`来自 ${name}`}</DetailLabel>
             <DetailValue>
               <Stack gap={2}>
                 <span>{source.primaryText}</span>
@@ -336,19 +336,19 @@ const ImportDialog = ({
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Into Infisical</DetailLabel>
+            <DetailLabel>至 Infisical</DetailLabel>
             <DetailValue>
               <Stack gap={2}>
-                <span>{sync.folder?.path ?? "Source folder deleted"}</span>
+                <span>{sync.folder?.path ?? "源文件夹已删除"}</span>
                 {sync.environment && <SmallText muted>{sync.environment.name}</SmallText>}
               </Stack>
             </DetailValue>
           </Detail>
         </DetailGroup>
         <Select
-          label="Import behavior"
-          aria-label="Import behavior"
-          placeholder="Select a behavior..."
+          label="导入行为"
+          aria-label="导入行为"
+          placeholder="选择行为..."
           value={behavior ?? ""}
           onValueChange={(value) => setBehavior(value as SecretSyncImportBehavior)}
           options={Object.values(SecretSyncImportBehavior).map((value) => {
@@ -357,22 +357,22 @@ const ImportDialog = ({
               value,
               label:
                 value === SecretSyncImportBehavior.PrioritizeSource
-                  ? "Prioritize Infisical values"
-                  : `Prioritize ${name} values`,
+                  ? "优先使用 Infisical 值"
+                  : `优先使用 ${name} 值`,
               description: details.description
             };
           })}
         />
         <DialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button
             loading={pending}
             disabledReason={behavior ? undefined : "Select an import behavior"}
             onClick={submit}
           >
-            Import secrets
+            导入密钥
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -408,14 +408,13 @@ const RemoveDialog = ({
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent tone="danger" icon="alert" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Remove synced secrets from ${name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要从 ${name} 中移除已同步的密钥吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Every secret this sync wrote to the destination is deleted there. Secrets in Infisical
-            stay as they are.
+            此同步写入目标位置的所有密钥都将在目标处删除。Infisical 中的密钥将保持不变。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -424,7 +423,7 @@ const RemoveDialog = ({
               submit();
             }}
           >
-            Remove secrets
+            移除密钥
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -469,24 +468,24 @@ const DeleteDialog = ({
   };
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${sync.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${sync.name}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Secrets stop syncing to {name}. You can&apos;t undo this.
+            密钥将停止同步到 {name}。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         {canRemoveSecrets && (
           <Switch
             layout="row"
-            label="Remove synced secrets"
-            description={`Also delete the secrets this sync wrote to ${name}.`}
+            label="移除已同步的密钥"
+            description={`同时删除此同步写入 ${name} 的密钥。`}
             checked={removeSecrets}
             onCheckedChange={setRemoveSecrets}
           />
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -495,7 +494,7 @@ const DeleteDialog = ({
               submit();
             }}
           >
-            Delete sync
+            删除同步
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

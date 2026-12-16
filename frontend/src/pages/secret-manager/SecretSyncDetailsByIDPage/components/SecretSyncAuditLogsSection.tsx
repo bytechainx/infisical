@@ -57,7 +57,7 @@ export const SecretSyncAuditLogsSection = ({ secretSync }: Props) => {
     });
 
     createNotification({
-      text: `Successfully triggered ${destinationName} Sync`,
+      text: `已成功触发 ${destinationName} 同步`,
       type: "success"
     });
   };
@@ -65,10 +65,10 @@ export const SecretSyncAuditLogsSection = ({ secretSync }: Props) => {
   return (
     <Card className="max-h-full min-w-0">
       <CardHeader>
-        <CardTitle>Sync Logs</CardTitle>
+        <CardTitle>同步日志</CardTitle>
         {subscription.auditLogs && (
           <CardDescription>
-            Displaying audit logs from the last {Math.min(auditLogsRetentionDays, 60)} days
+            显示审计日志时间范围：最近 {Math.min(auditLogsRetentionDays, 60)} 天
           </CardDescription>
         )}
         <CardAction>
@@ -84,7 +84,7 @@ export const SecretSyncAuditLogsSection = ({ secretSync }: Props) => {
                 isPending={triggerSyncSecrets.isPending}
               >
                 <RefreshCwIcon />
-                Trigger Sync
+                触发同步
               </Button>
             )}
           </ProjectPermissionCan>
@@ -110,7 +110,7 @@ export const SecretSyncAuditLogsSection = ({ secretSync }: Props) => {
               <EmptyMedia variant="icon">
                 <FingerprintIcon />
               </EmptyMedia>
-              <EmptyTitle>Audit logs require an upgrade</EmptyTitle>
+              <EmptyTitle>使用审计日志需要升级</EmptyTitle>
               <EmptyDescription>
                 {subscription && subscription.slug !== null ? (
                   <Link
@@ -119,7 +119,7 @@ export const SecretSyncAuditLogsSection = ({ secretSync }: Props) => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Upgrade your subscription
+                    升级您的订阅
                   </Link>
                 ) : (
                   <a
@@ -127,10 +127,10 @@ export const SecretSyncAuditLogsSection = ({ secretSync }: Props) => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Upgrade your subscription
+                    升级您的订阅
                   </a>
                 )}{" "}
-                to view sync logs.
+                以查看同步日志。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

@@ -37,7 +37,7 @@ export const VaultPolicyPreview = ({ blocks, lines }: Props) => {
                 indicator = (
                   <div className="flex items-center gap-2 text-success">
                     <CircleCheckIcon className="size-3" />
-                    <span className="text-xs">Can translate</span>
+                    <span className="text-xs">可翻译</span>
                   </div>
                 );
               }
@@ -49,7 +49,7 @@ export const VaultPolicyPreview = ({ blocks, lines }: Props) => {
                 indicator = (
                   <div className="flex items-center gap-2 text-danger">
                     <CircleXIcon className="size-3" />
-                    <span className="text-xs">{block.reason || "Cannot translate"}</span>
+                    <span className="text-xs">{block.reason || "无法翻译"}</span>
                   </div>
                 );
               }

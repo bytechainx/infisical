@@ -144,32 +144,32 @@ const ApplicationPolicyActionsMenu = ({
     try {
       await copyToClipboard(policy.id);
       setIsIdCopied.on();
-      createNotification({ type: "info", text: "Approval policy ID copied to clipboard" });
+      createNotification({ type: "info", text: "审批策略 ID 已复制到剪贴板" });
       setTimeout(() => setIsIdCopied.off(), 2000);
     } catch {
-      createNotification({ type: "error", text: "Could not copy to clipboard" });
+      createNotification({ type: "error", text: "无法复制到剪贴板" });
     }
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <IconButton variant="ghost" size="xs" aria-label="Policy actions">
+        <IconButton variant="ghost" size="xs" aria-label="策略操作">
           <MoreHorizontalIcon />
         </IconButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-40" align="end" sideOffset={2}>
         <DropdownMenuItem onClick={handleCopyId}>
           {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-          Copy ID
+          复制 ID
         </DropdownMenuItem>
         <DropdownMenuItem isDisabled={!canEdit} onClick={() => onEdit(policy)}>
           <PencilIcon />
-          Edit Policy
+          编辑策略
         </DropdownMenuItem>
         <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={() => onDelete(policy)}>
           <Trash2Icon />
-          Delete Policy
+          删除策略
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -206,10 +206,9 @@ const ApplicationPoliciesTable = ({
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No approval policies</EmptyTitle>
+          <EmptyTitle>暂无审批策略</EmptyTitle>
           <EmptyDescription>
-            Create one to require approval before certificates are issued, revoked or deleted in
-            this application.
+            创建一个以要求在此应用中签发、吊销或删除证书前必须经过审批。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -220,11 +219,11 @@ const ApplicationPoliciesTable = ({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Policy Name</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Profile Name</TableHead>
-          <TableHead>Approval Steps</TableHead>
-          <TableHead>Created</TableHead>
+          <TableHead>策略名称</TableHead>
+          <TableHead>类型</TableHead>
+          <TableHead>配置文件名称</TableHead>
+          <TableHead>审批步骤</TableHead>
+          <TableHead>已创建</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -249,7 +248,7 @@ const ApplicationPoliciesTable = ({
                     <span className="font-medium text-foreground">{policy.name}</span>
                     {policy.scopeType !== ApprovalPolicyScope.PkiApplication ? (
                       <Badge variant="neutral" className="uppercase">
-                        Legacy
+                        旧版
                       </Badge>
                     ) : null}
                   </div>
@@ -265,12 +264,12 @@ const ApplicationPoliciesTable = ({
                       </Badge>
                     ))}
                     {profileNames.length > 3 ? (
-                      <span className="text-xs text-accent">+{profileNames.length - 3} more</span>
+                      <span className="text-xs text-accent">+{profileNames.length - 3} 更多</span>
                     ) : null}
                   </div>
                 </TableCell>
                 <TableCell className="text-accent">
-                  {policy.steps.length} step{policy.steps.length !== 1 ? "s" : ""}
+                  {policy.steps.length} 步骤{policy.steps.length !== 1 ? "s" : ""}
                 </TableCell>
                 <TableCell className="text-accent">
                   {formatDistance(new Date(policy.createdAt), new Date(), { addSuffix: true })}
@@ -412,12 +411,12 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
         policyType: p.type,
         policyId: p.id
       });
-      createNotification({ type: "success", text: "Policy deleted" });
+      createNotification({ type: "success", text: "策略已删除" });
       handlePopUpClose("deletePolicy");
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to delete policy"
+        text: err instanceof Error ? err.message : "删除策略失败"
       });
     }
   };
@@ -449,13 +448,13 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
         applicationId: application.id,
         profileIds: profilesToAttach.map((p) => p.value)
       });
-      createNotification({ type: "success", text: "Profile(s) attached" });
+      createNotification({ type: "success", text: "已关联配置文件" });
       setProfilesToAttach([]);
       setIsAttachOpen(false);
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to attach profile(s)"
+        text: err instanceof Error ? err.message : "关联配置文件失败"
       });
     }
   };
@@ -467,12 +466,12 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
         applicationId: application.id,
         profileId: profileToDetach.profileId
       });
-      createNotification({ type: "success", text: "Profile detached" });
+      createNotification({ type: "success", text: "配置文件已解绑" });
       setProfileToDetach(null);
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to detach profile"
+        text: err instanceof Error ? err.message : "取消关联配置文件失败"
       });
     }
   };
@@ -482,12 +481,11 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Certificate Profiles
+            证书配置文件
             <DocumentationLinkBadge href={PkiDocsUrls.applications.enrollment.overview} />
           </CardTitle>
           <CardDescription>
-            For each profile, configure how this application will issue certificates via API, EST,
-            ACME, SCEP, or Microsoft Autoenrollment.
+            针对每个配置文件，配置此应用如何通过 API、EST、ACME、SCEP 或 Microsoft Autoenrollment 签发证书。
           </CardDescription>
           {canManageProfileAttachments ? (
             <CardAction>
@@ -498,7 +496,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                     <span tabIndex={0}>
                       <Button variant="outline" isDisabled>
                         <PlusIcon />
-                        Attach Profile
+                        附加配置文件
                       </Button>
                     </span>
                   </TooltipTrigger>
@@ -514,7 +512,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                   }
                 >
                   <PlusIcon />
-                  {hasAttachableProfiles ? "Attach Profile" : "Create Profile"}
+                  {hasAttachableProfiles ? "附加配置文件" : "创建配置文件"}
                 </Button>
               )}
             </CardAction>
@@ -524,11 +522,11 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
           {profiles.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No profiles attached</EmptyTitle>
+                <EmptyTitle>未附加任何配置文件</EmptyTitle>
                 <EmptyDescription>
                   {totalProfileCount === 0
-                    ? "Create a certificate profile, then configure how this application enrolls against it."
-                    : "Attach a certificate profile, then configure how this application enrolls against it."}
+                    ? "创建证书配置文件，然后配置此应用如何向其注册。"
+                    : "附加证书配置文件，然后配置此应用如何向其注册。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -536,8 +534,8 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/2">Profile</TableHead>
-                  <TableHead className="w-1/2">Enrollment Methods</TableHead>
+                  <TableHead className="w-1/2">配置</TableHead>
+                  <TableHead className="w-1/2">注册方式</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -570,7 +568,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                                   <button
                                     type="button"
                                     onClick={() => openEnrollment(p, m)}
-                                    aria-label={`Edit ${enrollmentTypeToNameMap[m]} enrollment for ${p.profileSlug}`}
+                                    aria-label={`编辑 ${p.profileSlug} 的 ${enrollmentTypeToNameMap[m]} 注册`}
                                   >
                                     {enrollmentTypeToNameMap[m]}
                                   </button>
@@ -580,11 +578,11 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                               <button
                                 type="button"
                                 onClick={() => openEnrollment(p)}
-                                aria-label={`Configure enrollment for ${p.profileSlug}`}
+                                aria-label={`配置 ${p.profileSlug} 注册`}
                                 className="flex cursor-pointer items-center gap-1.5 text-sm text-muted transition-colors hover:text-foreground"
                               >
                                 <Settings2Icon className="size-3.5" />
-                                Configure
+                                配置
                               </button>
                             )}
                           </div>
@@ -612,7 +610,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                               {canConfigureEnrollment ? (
                                 <DropdownMenuItem onClick={() => openEnrollment(p)}>
                                   <PencilIcon />
-                                  Configure Enrollment
+                                  配置注册
                                 </DropdownMenuItem>
                               ) : null}
                               {canManageProfileAttachments ? (
@@ -621,7 +619,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                                   onClick={() => setProfileToDetach(p)}
                                 >
                                   <Trash2Icon />
-                                  Detach Profile
+                                  取消关联配置文件
                                 </DropdownMenuItem>
                               ) : null}
                             </DropdownMenuContent>
@@ -640,11 +638,11 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Approval Policies
+            审批策略
             <DocumentationLinkBadge href={PkiDocsUrls.applications.approvals} />
           </CardTitle>
           <CardDescription>
-            Require approval before certificates are issued, revoked or deleted in this application.
+            在此应用中签发、吊销或删除证书前需要审批。
           </CardDescription>
           <CardAction>
             <Tooltip>
@@ -657,13 +655,13 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                     isDisabled={!canManagePolicies}
                   >
                     <FontAwesomeIcon icon={faPlus} />
-                    Create Policy
+                    创建策略
                   </Button>
                 </span>
               </TooltipTrigger>
               {!canManagePolicies && (
                 <TooltipContent side="left">
-                  You don&apos;t have permission to create policies
+                  您无权创建策略
                 </TooltipContent>
               )}
             </Tooltip>
@@ -701,9 +699,9 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
       {upgradeGate}
       <ConfirmationAlertDialog
         isOpen={popUp.deletePolicy.isOpen}
-        description="This action is irreversible."
+        description="此操作不可逆。"
         confirmKey="delete"
-        title={`Delete approval policy ${(popUp.deletePolicy.data as TApprovalPolicy | undefined)?.name ?? ""}?`}
+        title={`删除审批策略 ${(popUp.deletePolicy.data as TApprovalPolicy | undefined)?.name ?? ""}？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deletePolicy", isOpen)}
         onConfirm={handleDeletePolicy}
       />
@@ -717,9 +715,9 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
       >
         <DialogContent isPending={attachMutation.isPending}>
           <DialogHeader>
-            <DialogTitle>Attach Profiles</DialogTitle>
+            <DialogTitle>关联配置文件</DialogTitle>
             <DialogDescription>
-              Select one or more profiles to attach to this application.
+              选择一个或多个配置文件以关联到此应用。
             </DialogDescription>
           </DialogHeader>
           <form
@@ -732,7 +730,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
             <DialogBody>
               <fieldset disabled={attachMutation.isPending} className="min-w-0">
                 <Field>
-                  <FieldLabel htmlFor={profileInputId}>Certificate Profiles</FieldLabel>
+                  <FieldLabel htmlFor={profileInputId}>证书配置文件</FieldLabel>
                   <Combobox
                     id={profileInputId}
                     multiple
@@ -742,7 +740,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                     getOptionLabel={(option) => option.label}
                     options={availableProfiles}
                     creation={profileCreation}
-                    placeholder="Select profiles..."
+                    placeholder="选择配置文件..."
                   />
                 </Field>
               </fieldset>
@@ -753,7 +751,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                 isDisabled={attachMutation.isPending}
                 onClick={requestDiscard}
               >
-                Cancel
+                取消
               </Button>
               <Button
                 variant="project"
@@ -761,7 +759,7 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
                 isDisabled={profilesToAttach.length === 0 || attachMutation.isPending}
                 isPending={attachMutation.isPending}
               >
-                Attach
+                附加
               </Button>
             </DialogFooter>
           </form>
@@ -771,14 +769,14 @@ export const ApplicationSettingsTab = ({ application, profiles }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Profile Selection?"
-        description="Your pending profile attachments will be lost."
+        title="确定要放弃配置文件选择吗？"
+        description="您待处理的配置文件附件将丢失。"
       />
 
       <ConfirmationAlertDialog
         isOpen={Boolean(profileToDetach)}
-        title={`Detach profile ${profileToDetach?.profileSlug ?? ""}?`}
-        description="This application will no longer be able to issue from this Profile. Existing certificates remain."
+        title={`分离配置文件 ${profileToDetach?.profileSlug ?? ""}？`}
+        description="此应用将无法再通过此配置文件签发证书。现有证书将保留。"
         confirmKey="confirm"
         onOpenChange={(open) => {
           if (!open) setProfileToDetach(null);

@@ -29,338 +29,338 @@ export const SECRET_SYNC_MAP: Record<
     name: "AWS Parameter Store",
     image: "Amazon Web Services.png",
     category: "AWS",
-    description: "Hierarchical parameter store on AWS Systems Manager."
+    description: "AWS Systems Manager 上的分层参数存储。"
   },
   [SecretSync.AWSSecretsManager]: {
     name: "AWS Secrets Manager",
     image: "Amazon Web Services.png",
     category: "AWS",
-    description: "Managed secret rotation and audit on AWS."
+    description: "AWS 上的托管密钥轮换与审计。"
   },
   [SecretSync.GitHub]: {
     name: "GitHub",
     image: "GitHub.png",
     category: "CI/CD",
-    description: "Actions, Dependabot, or Codespaces secrets for a repository or organization."
+    description: "仓库或组织的 Actions、Dependabot 或 Codespaces 密钥。"
   },
   [SecretSync.GCPSecretManager]: {
     name: "GCP Secret Manager",
     image: "Google Cloud Platform.png",
     category: "GOOGLE CLOUD",
-    description: "Versioned secret storage on Google Cloud."
+    description: "Google Cloud 上的版本化密钥存储。"
   },
   [SecretSync.AzureKeyVault]: {
     name: "Azure Key Vault",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Cloud-managed keys, secrets, and certificates."
+    description: "云托管的加密密钥、密钥与证书。"
   },
   [SecretSync.AzureAppConfiguration]: {
     name: "Azure App Configuration",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Centralized app settings on Microsoft Azure."
+    description: "Microsoft Azure 上的集中式应用设置。"
   },
   [SecretSync.AzureDevOps]: {
     name: "Azure DevOps",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "Pipeline variables for Azure DevOps projects."
+    description: "Azure DevOps 项目的流水线变量。"
   },
   [SecretSync.Databricks]: {
     name: "Databricks",
     image: "Databricks.png",
     category: "DATA",
-    description: "Workspace secret scopes for jobs and notebooks."
+    description: "用于作业和 Notebook 的工作空间密钥作用域。"
   },
   [SecretSync.Humanitec]: {
     name: "Humanitec",
     image: "Humanitec.png",
     category: "PLATFORM",
-    description: "Application or environment-level shared values."
+    description: "应用级或环境级共享值。"
   },
   [SecretSync.TerraformCloud]: {
     name: "Terraform Cloud",
     image: "Terraform Cloud.png",
     category: "INFRASTRUCTURE",
-    description: "Variables for Terraform Cloud workspaces."
+    description: "Terraform Cloud 工作空间的变量。"
   },
   [SecretSync.Camunda]: {
     name: "Camunda",
     image: "Camunda.png",
     category: "PLATFORM",
-    description: "Cluster secrets for Camunda Platform 8."
+    description: "Camunda Platform 8 的集群密钥。"
   },
   [SecretSync.Vercel]: {
     name: "Vercel",
     image: "Vercel.png",
     category: "HOSTING",
-    description: "Push environment variables to Vercel projects."
+    description: "将环境变量推送到 Vercel 项目。"
   },
   [SecretSync.Windmill]: {
     name: "Windmill",
     image: "Windmill.png",
     category: "PLATFORM",
-    description: "Workspace variables for Windmill scripts and flows."
+    description: "Windmill 脚本和工作流的工作空间变量。"
   },
   [SecretSync.HCVault]: {
     name: "Hashicorp Vault",
     image: "Vault.png",
     category: "SELF-HOSTED",
-    description: "KV v1 or v2 engine on a Vault instance you manage."
+    description: "您管理的 Vault 实例上的 KV v1 或 v2 引擎。"
   },
   [SecretSync.TeamCity]: {
     name: "TeamCity",
     image: "TeamCity.png",
     category: "CI/CD",
-    description: "Project parameters in JetBrains TeamCity."
+    description: "JetBrains TeamCity 中的项目参数。"
   },
   [SecretSync.OCIVault]: {
     name: "OCI Vault",
     image: "Oracle.png",
     category: "ORACLE",
-    description: "Secret vault on Oracle Cloud Infrastructure."
+    description: "Oracle Cloud Infrastructure 上的密钥库。"
   },
   [SecretSync.OnePass]: {
     name: "1Password",
     image: "1Password.png",
     category: "PASSWORD MANAGER",
-    description: "Items in a 1Password vault."
+    description: "1Password 保管库中的条目。"
   },
   [SecretSync.Heroku]: {
     name: "Heroku",
     image: "Heroku.png",
     category: "HOSTING",
-    description: "Config vars for Heroku applications."
+    description: "Heroku 应用的配置变量。"
   },
   [SecretSync.Render]: {
     name: "Render",
     image: "Render.png",
     category: "HOSTING",
-    description: "Environment variables for Render services."
+    description: "Render 服务的环境变量。"
   },
   [SecretSync.Flyio]: {
     name: "Fly.io",
     image: "Flyio.svg",
     category: "HOSTING",
-    description: "Secrets for Fly.io apps."
+    description: "用于 Fly.io 应用的密钥。"
   },
   [SecretSync.GitLab]: {
     name: "GitLab",
     image: "GitLab.png",
     category: "CI/CD",
-    description: "Project or group-level CI/CD variables."
+    description: "项目或用户组级 CI/CD 变量。"
   },
   [SecretSync.CloudflarePages]: {
     name: "Cloudflare Pages",
     image: "Cloudflare.png",
     category: "HOSTING",
-    description: "Environment variables for Cloudflare Pages."
+    description: "Cloudflare Pages 的环境变量。"
   },
   [SecretSync.CloudflareWorkers]: {
     name: "Cloudflare Workers",
     image: "Cloudflare.png",
     category: "HOSTING",
-    description: "Secrets bound to Cloudflare Workers."
+    description: "绑定到 Cloudflare Workers 的密钥。"
   },
   [SecretSync.CloudflareSecretsStore]: {
     name: "Cloudflare Secrets Store",
     image: "Cloudflare.png",
     category: "SECRETS",
-    description: "Account-level secrets for Cloudflare Workers and AI Gateway."
+    description: "Cloudflare Workers 和 AI Gateway 的账户级密钥。"
   },
   [SecretSync.Convex]: {
     name: "Convex",
     image: "Convex.png",
     category: "PLATFORM",
-    description: "Environment variables for Convex deployments."
+    description: "Convex 部署的环境变量。"
   },
   [SecretSync.Zabbix]: {
     name: "Zabbix",
     image: "Zabbix.png",
     category: "MONITORING",
-    description: "Macros for Zabbix monitoring templates."
+    description: "Zabbix 监控模板的宏。"
   },
   [SecretSync.Railway]: {
     name: "Railway",
     image: "Railway.png",
     category: "HOSTING",
-    description: "Service variables on Railway."
+    description: "Railway 上的服务变量。"
   },
   [SecretSync.Checkly]: {
     name: "Checkly",
     image: "Checkly.png",
     category: "MONITORING",
-    description: "Environment variables for Checkly monitors."
+    description: "Checkly 监控器的环境变量。"
   },
   [SecretSync.Supabase]: {
     name: "Supabase",
     image: "Supabase.png",
     category: "DATA",
-    description: "Project secrets for Supabase."
+    description: "Supabase 的项目密钥。"
   },
   [SecretSync.Rundeck]: {
     name: "Rundeck",
     image: "Rundeck.svg",
     category: "CI/CD",
-    description: "Job and project secrets for Rundeck Key Storage."
+    description: "用于 Rundeck Key Storage 的作业和项目密钥。"
   },
   [SecretSync.Portainer]: {
     name: "Portainer",
     image: "Portainer.png",
     category: "INFRASTRUCTURE",
-    description: "Stack environment variables for Portainer."
+    description: "Portainer 的 Stack 环境变量。"
   },
   [SecretSync.DigitalOceanAppPlatform]: {
     name: "Digital Ocean App Platform",
     image: "Digital Ocean.png",
     category: "HOSTING",
-    description: "App-level environment variables on DigitalOcean."
+    description: "DigitalOcean 上的应用级环境变量。"
   },
   [SecretSync.Netlify]: {
     name: "Netlify",
     image: "Netlify.png",
     category: "HOSTING",
-    description: "Site-level environment variables."
+    description: "站点级环境变量。"
   },
   [SecretSync.Bitbucket]: {
     name: "Bitbucket",
     image: "Bitbucket.png",
     category: "CI/CD",
-    description: "Repository and deployment variables on Bitbucket."
+    description: "Bitbucket 上的仓库与部署变量。"
   },
   [SecretSync.Northflank]: {
     name: "Northflank",
     image: "Northflank.png",
     category: "HOSTING",
-    description: "Secret groups for Northflank projects."
+    description: "用于 Northflank 项目的密钥组。"
   },
   [SecretSync.LaravelForge]: {
     name: "Laravel Forge",
     image: "Laravel Forge.png",
     category: "HOSTING",
-    description: "Environment file values on Laravel Forge."
+    description: "Laravel Forge 上的环境文件值。"
   },
   [SecretSync.Chef]: {
     name: "Chef",
     image: "Chef.png",
     category: "INFRASTRUCTURE",
-    description: "Data bags for Chef Infra."
+    description: "用于 Chef Infra 的 Data Bag。"
   },
   [SecretSync.OctopusDeploy]: {
     name: "Octopus Deploy",
     image: "Octopus Deploy.png",
     category: "CI/CD",
-    description: "Project variables in Octopus Deploy."
+    description: "Octopus Deploy 中的项目变量。"
   },
   [SecretSync.CircleCI]: {
     name: "CircleCI",
     image: "CircleCI.png",
     category: "CI/CD",
-    description: "Project or context environment variables."
+    description: "项目或上下文环境变量。"
   },
   [SecretSync.AzureEntraIdScim]: {
     name: "Azure Entra ID SCIM",
     image: "Microsoft Azure.png",
     category: "AZURE",
-    description: "SCIM provisioning tokens for Azure Entra ID Enterprise Applications."
+    description: "用于 Azure Entra ID 企业应用程序的 SCIM 预配令牌。"
   },
   [SecretSync.ExternalInfisical]: {
     name: "Infisical",
     image: "Infisical.png",
     category: "SECRETS",
-    description: "Secrets in another Infisical instance."
+    description: "另一个 Infisical 实例中的密钥。"
   },
   [SecretSync.OVH]: {
     name: "OVHcloud",
     image: "OVH.png",
     category: "CLOUD",
-    description: "Secret vault on OVHcloud."
+    description: "OVHcloud 上的密钥库。"
   },
   [SecretSync.Devin]: {
     name: "Devin",
     image: "Devin.png",
     category: "AI",
-    description: "Organization secrets for Devin agents."
+    description: "用于 Devin 代理的组织密钥。"
   },
   [SecretSync.Ona]: {
     name: "Ona",
     image: "Ona.png",
     category: "AI",
-    description: "Project-level environment variables on Ona.",
+    description: "Ona 上的项目级环境变量。",
     aliases: ["gitpod"]
   },
   [SecretSync.TravisCI]: {
     name: "Travis CI",
     image: "Travis CI.png",
     category: "CI/CD",
-    description: "Repository environment variables on Travis CI."
+    description: "Travis CI 上的仓库环境变量。"
   },
   [SecretSync.Snowflake]: {
     name: "Snowflake",
     image: "Snowflake.png",
     category: "DATA",
-    description: "Secret objects in a Snowflake account."
+    description: "Snowflake 账户中的密钥对象。"
   },
   [SecretSync.TriggerDev]: {
     name: "Trigger.dev",
     image: "TriggerDev.png",
     category: "HOSTING",
-    description: "Environment variables for Trigger.dev projects."
+    description: "Trigger.dev 项目的环境变量。"
   },
   [SecretSync.HasuraCloud]: {
     name: "Hasura Cloud",
     image: "Hasura.svg",
     category: "PLATFORM",
-    description: "Environment variables for Hasura Cloud tenants."
+    description: "Hasura Cloud 租户的环境变量。"
   },
   [SecretSync.Qovery]: {
     name: "Qovery",
     image: "Qovery.png",
     category: "HOSTING",
-    description: "Environment secrets and variables for Qovery projects."
+    description: "Qovery 项目的环境密钥和变量。"
   },
   [SecretSync.Cloud66]: {
     name: "Cloud 66",
     image: "Cloud 66.png",
     category: "HOSTING",
-    description: "Environment variables for Cloud 66 stacks."
+    description: "Cloud 66 技术栈的环境变量。"
   },
   [SecretSync.Spacelift]: {
     name: "Spacelift",
     image: "Spacelift.png",
     category: "INFRASTRUCTURE",
-    description: "Environment variables or file mounts for Spacelift contexts."
+    description: "Spacelift 上下文的环境变量或文件挂载。"
   },
   [SecretSync.Daytona]: {
     name: "Daytona",
     image: "Daytona.png",
     category: "PLATFORM",
-    description: "Organization secrets for Daytona sandboxes."
+    description: "用于 Daytona 沙箱的组织密钥。"
   },
   [SecretSync.Keeper]: {
     name: "Keeper Password Manager",
     image: "Keeper.png",
     category: "PASSWORD MANAGER",
-    description: "Login records in a Keeper Password Manager shared folder."
+    description: "Keeper Password Manager 共享文件夹中的登录记录。"
   },
   [SecretSync.Jenkins]: {
     name: "Jenkins",
     image: "Jenkins.png",
     category: "CI/CD",
-    description: "Secret text credentials in Jenkins global or folder stores."
+    description: "Jenkins 全局或文件夹存储中的密钥文本凭据。"
   },
   [SecretSync.Coolify]: {
     name: "Coolify",
     image: "Coolify.png",
     category: "HOSTING",
-    description: "Environment variables for Coolify applications, services and databases."
+    description: "Coolify 应用、服务和数据库的环境变量。"
   },
   [SecretSync.Buildkite]: {
     name: "Buildkite",
     image: "Buildkite.png",
     category: "CI/CD",
-    description: "Secrets in a Buildkite cluster."
+    description: "Buildkite 集群中的密钥。"
   }
 };
 
@@ -448,21 +448,21 @@ export const SECRET_SYNC_INITIAL_SYNC_BEHAVIOR_MAP: Record<
 > = {
   [SecretSyncInitialSyncBehavior.OverwriteDestination]: (destinationName: string) => ({
     name: "Overwrite Destination Secrets",
-    description: `Infisical will overwrite any secrets located in the ${destinationName} destination, removing any secrets that are not present within Infisical.`
+    description: `Infisical 将覆盖 ${destinationName} 目标中的所有密钥，并移除 Infisical 中不存在的密钥。`
   }),
   [SecretSyncInitialSyncBehavior.ImportPrioritizeSource]: (destinationName: string) => ({
     name:
       destinationName === "Infisical"
         ? "Import Destination Secrets - Prioritize Source (This Instance) Values"
         : "Import Destination Secrets - Prioritize Infisical Values",
-    description: `Infisical will import any secrets present in the ${destinationName} destination prior to syncing, prioritizing values from Infisical over ${destinationName} when keys conflict.`
+    description: `Infisical 将在同步前导入 ${destinationName} 目标中已有的所有密钥；当密钥冲突时，优先使用 Infisical 的值而非 ${destinationName}。`
   }),
   [SecretSyncInitialSyncBehavior.ImportPrioritizeDestination]: (destinationName: string) => ({
     name:
       destinationName === "Infisical"
         ? "Import Destination Secrets - Prioritize Destination (Remote Instance) Values"
         : `Import Destination Secrets - Prioritize ${destinationName} Values`,
-    description: `Infisical will import any secrets present in the ${destinationName} destination prior to syncing, prioritizing values from ${destinationName} over Infisical when keys conflict.`
+    description: `Infisical 将在同步前导入 ${destinationName} 目标中已有的所有密钥；当密钥冲突时，优先使用 ${destinationName} 的值而非 Infisical。`
   })
 };
 
@@ -475,14 +475,14 @@ export const SECRET_SYNC_IMPORT_BEHAVIOR_MAP: Record<
       destinationName === "Infisical"
         ? "Prioritize Source (This Instance) Values"
         : "Prioritize Infisical Values",
-    description: `Infisical will import any secrets present in the ${destinationName} destination, prioritizing values from Infisical over ${destinationName} when keys conflict.`
+    description: `Infisical 将导入 ${destinationName} 目标中已有的所有密钥；当密钥冲突时，优先使用 Infisical 的值而非 ${destinationName}。`
   }),
   [SecretSyncImportBehavior.PrioritizeDestination]: (destinationName: string) => ({
     name:
       destinationName === "Infisical"
         ? "Prioritize Destination (Remote Instance) Values"
         : `Prioritize ${destinationName} Values`,
-    description: `Infisical will import any secrets present in the ${destinationName} destination, prioritizing values from ${destinationName} over Infisical when keys conflict.`
+    description: `Infisical 将导入 ${destinationName} 目标中已有的所有密钥；当密钥冲突时，优先使用 ${destinationName} 的值而非 Infisical。`
   })
 };
 
@@ -493,12 +493,12 @@ export const HUMANITEC_SYNC_SCOPES: Record<
   [HumanitecSyncScope.Application]: {
     name: "Application",
     description:
-      "Infisical will sync secrets as application level shared values to the specified Humanitec application."
+      "Infisical 将把密钥作为应用级共享值同步到指定的 Humanitec 应用。"
   },
   [HumanitecSyncScope.Environment]: {
     name: "Environment",
     description:
-      "Infisical will sync secrets as environment level shared values to the specified Humanitec application environment."
+      "Infisical 将把密钥作为环境级共享值同步到指定的 Humanitec 应用环境。"
   }
 };
 
@@ -509,17 +509,17 @@ export const GITHUB_SYNC_SECRET_TYPES: Record<
   [GitHubSyncSecretType.Actions]: {
     name: "Actions",
     description:
-      "Secrets available to GitHub Actions workflows. Supports organization, repository, and repository environment scopes."
+      "GitHub Actions 工作流可用的密钥。支持组织、仓库和仓库环境范围。"
   },
   [GitHubSyncSecretType.Dependabot]: {
     name: "Dependabot",
     description:
-      "Secrets available to Dependabot, such as private registry credentials. Supports organization and repository scopes."
+      "Dependabot 可用的密钥，例如私有镜像仓库凭据。支持组织和仓库范围。"
   },
   [GitHubSyncSecretType.Codespaces]: {
     name: "Codespaces",
     description:
-      "Secrets available in GitHub Codespaces. Supports organization and repository scopes. Not available on GitHub Enterprise Server."
+      "GitHub Codespaces 中可用的密钥。支持组织和仓库范围。不适用于 GitHub Enterprise Server。"
   }
 };
 
@@ -530,22 +530,22 @@ export const getGitHubSyncSecretTypeName = (secretType?: GitHubSyncSecretType) =
 export const GCP_SYNC_SCOPES: Record<GcpSyncScope, { name: string; description: string }> = {
   [GcpSyncScope.Global]: {
     name: "Global",
-    description: "Secrets will be synced globally; being available in all project regions."
+    description: "密钥将全局同步，在所有项目区域中均可用。"
   },
   [GcpSyncScope.Region]: {
     name: "Region",
-    description: "Secrets will be synced to the specified region."
+    description: "密钥将同步到指定区域。"
   }
 };
 
 export const RENDER_SYNC_SCOPES: Record<RenderSyncScope, { name: string; description: string }> = {
   [RenderSyncScope.Service]: {
     name: "Service",
-    description: "Infisical will sync secrets to the specified Render service."
+    description: "Infisical 将把密钥同步到指定的 Render 服务。"
   },
   [RenderSyncScope.EnvironmentGroup]: {
     name: "EnvironmentGroup",
-    description: "Infisical will sync secrets to the specified Render environment group."
+    description: "Infisical 将把密钥同步到指定的 Render 环境组。"
   }
 };
 

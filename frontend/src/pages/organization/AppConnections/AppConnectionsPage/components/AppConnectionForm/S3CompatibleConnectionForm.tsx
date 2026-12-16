@@ -90,21 +90,20 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.S3Compatible].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.S3Compatible].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(S3CompatibleConnectionMethod).map((method) => {
@@ -126,7 +125,7 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="endpoint">Endpoint</FieldLabel>
+              <FieldLabel htmlFor="endpoint">端点</FieldLabel>
               <Input
                 id="endpoint"
                 value={value}
@@ -135,7 +134,7 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
                 isError={Boolean(error?.message)}
               />
               <FieldDescription>
-                The S3 API endpoint, without the bucket name. Supports {supportedEndpoints}.
+                S3 API 端点（不包含存储桶名称）。支持 {supportedEndpoints}.
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>
@@ -149,7 +148,7 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel htmlFor="region">
-                  Region <span className="text-muted">(optional)</span>
+                  区域 <span className="text-muted">（可选）</span>
                 </FieldLabel>
                 <Input
                   id="region"
@@ -159,7 +158,7 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
                   isError={Boolean(error?.message)}
                 />
                 <FieldDescription>
-                  Leave blank unless your server expects a region other than us-east-1.
+                  除非您的服务器要求使用 us-east-1 以外的区域，否则请留空。
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </Field>
@@ -172,7 +171,7 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="access-key-id">Access Key ID</FieldLabel>
+              <FieldLabel htmlFor="access-key-id">访问密钥 ID</FieldLabel>
               <Input
                 id="access-key-id"
                 value={value}
@@ -189,7 +188,7 @@ export const S3CompatibleConnectionForm = ({ appConnection, onSubmit }: Props) =
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="secret-access-key">Secret Access Key</FieldLabel>
+              <FieldLabel htmlFor="secret-access-key">密钥访问密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "secret-access-key-error" : undefined}
                 id="secret-access-key"

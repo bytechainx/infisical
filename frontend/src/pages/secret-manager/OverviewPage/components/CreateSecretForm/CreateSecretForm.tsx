@@ -88,11 +88,11 @@ const formSchema = (enforceEncryptedMetadata: boolean) =>
       environments: z
         .object({ name: z.string(), slug: z.string() })
         .array()
-        .min(1, { message: "Required" }),
+        .min(1, { message: "必填" }),
       secrets: z
         .array(
           z.object({
-            key: z.string().trim().min(1, "Key is required"),
+            key: z.string().trim().min(1, "密钥为必填项"),
             value: z.string().optional(),
             comment: z.string().optional(),
             skipMultilineEncoding: z.boolean().optional(),
@@ -103,7 +103,7 @@ const formSchema = (enforceEncryptedMetadata: boolean) =>
               .array(
                 z.object({
                   id: z.string(),
-                  key: z.string().min(1, "Key is required"),
+                  key: z.string().min(1, "密钥为必填项"),
                   value: z.string(),
                   isEncrypted: enforceEncryptedMetadata
                     ? z.literal(true)
@@ -371,7 +371,7 @@ export const CreateSecretForm = ({
       attempt.flow({ ...flow, phase: "failed" });
       createNotification({
         type: "error",
-        text: `A pending change already uses ${conflictingKeys.map((key) => `"${key}"`).join(", ")}. Save or discard that change first.`
+        text: `已有待处理更改使用了 ${conflictingKeys.map((key) => `"${key}"`).join(", ")}。请先保存或放弃该更改。`
       });
       return;
     }
@@ -693,7 +693,7 @@ export const CreateSecretForm = ({
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel htmlFor="create-secret-environments">
-                {editSecret ? "Environment" : "Environments"}
+                {editSecret ? "环境" : "环境"}
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -716,10 +716,10 @@ export const CreateSecretForm = ({
                   onValueChange={onChange}
                   isError={Boolean(error)}
                   modal
-                  placeholder="Select environments to create secret in..."
-                  searchPlaceholder="Search environments..."
+                  placeholder="选择要在其中创建密钥的环境..."
+                  searchPlaceholder="搜索环境..."
                   searchAriaLabel="Search environments"
-                  emptyMessage="No environments found."
+                  emptyMessage="未找到环境。"
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.slug}
                 />
@@ -751,7 +751,7 @@ export const CreateSecretForm = ({
                   name={`secrets.${index}.key`}
                   render={({ field, fieldState: { error } }) => (
                     <Field className="flex-1">
-                      <FieldLabel htmlFor={`create-secret-${index}-key`}>Key</FieldLabel>
+                      <FieldLabel htmlFor={`create-secret-${index}-key`}>密钥</FieldLabel>
                       <FieldContent>
                         <div className="relative">
                           <Input
@@ -768,7 +768,7 @@ export const CreateSecretForm = ({
                               field.onChange(val);
                             }}
                             onBlur={field.onBlur}
-                            placeholder="Type a secret name or paste a .env"
+                            placeholder="输入密钥名称或粘贴 .env 内容"
                             onPaste={(event) => handlePaste(event, index)}
                             autoComplete="off"
                             isError={Boolean(error)}
@@ -780,12 +780,11 @@ export const CreateSecretForm = ({
                                 <AlertTriangleIcon className="absolute top-1/2 right-3 size-4 -translate-y-1/2 text-warning" />
                               </TooltipTrigger>
                               <TooltipContent className="max-w-72">
-                                Secret key contains whitespaces. If this is the desired format, you
-                                need to provide it as{" "}
+                                密钥包含空格。如果这是预期格式，您需要将其提供为{" "}
                                 <code className="rounded-md bg-container px-1 py-0.5">
                                   {encodeURIComponent(secretKey.trim())}
                                 </code>{" "}
-                                when making API requests.
+                                发起 API 请求时。
                               </TooltipContent>
                             </Tooltip>
                           )}
@@ -801,7 +800,7 @@ export const CreateSecretForm = ({
                     variant="ghost"
                     size="xs"
                     className="mt-6.5"
-                    aria-label={`Remove secret ${index + 1}`}
+                    aria-label={`移除密钥 ${index + 1}`}
                     isDisabled={isSubmitting}
                     onClick={() => removeSecret(index)}
                   >
@@ -817,13 +816,13 @@ export const CreateSecretForm = ({
                   <Field className="grid grid-cols-[1fr_auto]">
                     <div className="flex items-end">
                       <FieldLabel htmlFor={`create-secret-${index}-value`}>
-                        Value
+                        值
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <InfoIcon />
                           </TooltipTrigger>
                           <TooltipContent>
-                            You can add references to other secrets using the format{" "}
+                            您可以使用以下格式添加对其他密钥的引用{" "}
                             <code className="rounded-sm bg-accent px-1 py-0.5 text-background">
                               &#36;{"{"}secret_name{"}"}
                             </code>
@@ -851,11 +850,11 @@ export const CreateSecretForm = ({
                             generateButtonRefs.current[index]?.focus();
                           }
                         }}
-                        placeholder="Enter secret value..."
+                        placeholder="输入密钥值..."
                       />
                       {editSecret && hasValueChanges && !watchedValue && (
                         <FieldDescription>
-                          Saving removes the value, not the secret.
+                          保存后会移除该值，但不会删除密钥。
                         </FieldDescription>
                       )}
                       <FieldError errors={[errors.secrets?.[index]?.value]} />
@@ -871,7 +870,7 @@ export const CreateSecretForm = ({
                             variant="ghost"
                             size="xs"
                           >
-                            Generate
+                            生成
                           </Button>
                         }
                         selectedEnvironments={selectedEnvironments}
@@ -889,12 +888,12 @@ export const CreateSecretForm = ({
                 name={`secrets.${index}.comment`}
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel htmlFor={`create-secret-${index}-comment`}>Comment</FieldLabel>
+                    <FieldLabel htmlFor={`create-secret-${index}-comment`}>评论</FieldLabel>
                     <FieldContent>
                       <TextArea
                         {...field}
                         id={`create-secret-${index}-comment`}
-                        placeholder="Add a comment for this secret..."
+                        placeholder="为此密钥添加备注..."
                         className="max-h-32 min-h-[60px] resize-y"
                         readOnly={editSecret ? isEditReadOnly : undefined}
                       />
@@ -905,7 +904,7 @@ export const CreateSecretForm = ({
 
               <Accordion type="single" collapsible variant="ghost">
                 <AccordionItem value="advanced" className="border-b-0">
-                  <AccordionTrigger>Advanced Options</AccordionTrigger>
+                  <AccordionTrigger>高级选项</AccordionTrigger>
                   <AccordionContent>
                     <div className="flex flex-col gap-4">
                       <Controller
@@ -913,13 +912,13 @@ export const CreateSecretForm = ({
                         name={`secrets.${index}.tags`}
                         render={({ field }) => (
                           <Field>
-                            <FieldLabel htmlFor={`create-secret-${index}-tags`}>Tags</FieldLabel>
+                            <FieldLabel htmlFor={`create-secret-${index}-tags`}>标签</FieldLabel>
                             <FieldContent>
                               {!canReadTags ? (
                                 <FieldDescription>
                                   <span className="flex items-center gap-1.5 text-warning">
                                     <TriangleAlertIcon className="size-3" />
-                                    You do not have permission to read tags.
+                                    您没有权限读取标签。
                                   </span>
                                 </FieldDescription>
                               ) : (
@@ -940,10 +939,10 @@ export const CreateSecretForm = ({
                                   }
                                   getOptionLabel={(option) => option.label}
                                   getOptionValue={(option) => option.value}
-                                  placeholder="Select tags to assign to secret..."
-                                  searchPlaceholder="Search tags..."
+                                  placeholder="选择要分配给密钥的标签..."
+                                  searchPlaceholder="搜索标签..."
                                   searchAriaLabel="Search tags"
-                                  emptyMessage="No tags found."
+                                  emptyMessage="未找到标签。"
                                   isLoading={isTagsLoading && canReadTags}
                                   isDisabled={Boolean(editSecret && isEditReadOnly)}
                                   listFooter={
@@ -955,7 +954,7 @@ export const CreateSecretForm = ({
                                         onClick={() => createNewTag(tagSlug, index, secretField.id)}
                                       >
                                         <PlusIcon className="size-3" />
-                                        Create Tag &ldquo;{tagSlug}&rdquo;
+                                        创建标签 &amp;ldquo;{tagSlug}&rdquo;
                                       </Button>
                                     )
                                   }
@@ -976,21 +975,20 @@ export const CreateSecretForm = ({
                                 htmlFor={`create-secret-${index}-multiline-encoding`}
                                 className="cursor-pointer"
                               >
-                                Enable Multiline Encoding
+                                启用多行编码
                               </FieldLabel>
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <button
                                     type="button"
-                                    aria-label="About multiline encoding"
+                                    aria-label="关于多行编码"
                                     className="text-muted hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
                                   >
                                     <CircleHelpIcon className="size-3.5" />
                                   </button>
                                 </TooltipTrigger>
                                 <TooltipContent>
-                                  When enabled, newlines in secret values are escaped as \n for
-                                  environment variable output.
+                                  启用时，密钥值中的换行符将转义为 \n 以用于环境变量输出。
                                 </TooltipContent>
                               </Tooltip>
                             </div>
@@ -1007,12 +1005,12 @@ export const CreateSecretForm = ({
 
                       <FieldGroup>
                         <Field>
-                          <FieldLabel>Metadata</FieldLabel>
+                          <FieldLabel>元数据</FieldLabel>
                           <FieldContent>
                             <div className="mb-1.5 flex max-h-64 thin-scrollbar flex-col gap-3 overflow-y-auto rounded-md border border-border bg-container/50 p-4">
                               {metadata.length === 0 && (
                                 <p className="py-2 text-center text-sm text-muted">
-                                  No metadata entries.
+                                  无元数据条目。
                                 </p>
                               )}
                               {metadata.map((metadataEntry, metadataIndex) => (
@@ -1022,7 +1020,7 @@ export const CreateSecretForm = ({
                                       htmlFor={`create-secret-${index}-metadata-${metadataIndex}-key`}
                                       className={metadataIndex === 0 ? "text-xs" : "sr-only"}
                                     >
-                                      Key
+                                      密钥
                                     </FieldLabel>
                                     <FieldContent>
                                       <Controller
@@ -1033,7 +1031,7 @@ export const CreateSecretForm = ({
                                             <Input
                                               {...inputField}
                                               id={`create-secret-${index}-metadata-${metadataIndex}-key`}
-                                              placeholder="Enter key"
+                                              placeholder="输入键"
                                               readOnly={Boolean(editSecret && isEditReadOnly)}
                                               className="h-8"
                                             />
@@ -1049,7 +1047,7 @@ export const CreateSecretForm = ({
                                       htmlFor={`create-secret-${index}-metadata-${metadataIndex}-value`}
                                       className={metadataIndex === 0 ? "text-xs" : "sr-only"}
                                     >
-                                      Value
+                                      值
                                     </FieldLabel>
                                     <FieldContent>
                                       <Controller
@@ -1060,7 +1058,7 @@ export const CreateSecretForm = ({
                                             <Input
                                               {...inputField}
                                               id={`create-secret-${index}-metadata-${metadataIndex}-value`}
-                                              placeholder="Enter value"
+                                              placeholder="输入值"
                                               readOnly={Boolean(editSecret && isEditReadOnly)}
                                               className="h-8"
                                             />
@@ -1076,7 +1074,7 @@ export const CreateSecretForm = ({
                                       htmlFor={`create-secret-${index}-metadata-${metadataIndex}-encrypted`}
                                       className={metadataIndex === 0 ? "text-xs" : "sr-only"}
                                     >
-                                      Encrypt
+                                      加密
                                     </FieldLabel>
                                     <Controller
                                       control={control}
@@ -1110,7 +1108,7 @@ export const CreateSecretForm = ({
                                     variant="ghost"
                                     size="xs"
                                     type="button"
-                                    aria-label={`Remove metadata entry ${metadataIndex + 1}`}
+                                    aria-label={`移除元数据条目 ${metadataIndex + 1}`}
                                     isDisabled={Boolean(editSecret && isEditReadOnly)}
                                     className={twMerge(
                                       metadataIndex === 0 ? "mt-6.5" : "mt-0.5",
@@ -1155,11 +1153,11 @@ export const CreateSecretForm = ({
                                 }
                               >
                                 <PlusIcon className="mr-1 size-4" />
-                                Add Entry
+                                添加条目
                               </Button>
                             </div>
                             <FieldDescription>
-                              Encrypted Metadata will not be searchable via the UI or API.
+                              加密元数据将无法通过 UI 或 API 进行搜索。
                             </FieldDescription>
                           </FieldContent>
                         </Field>
@@ -1188,14 +1186,14 @@ export const CreateSecretForm = ({
           }}
         >
           <PlusIcon className="size-4" />
-          Add More
+          继续添加
         </Button>
       </div>
       <SheetFooter className="justify-between border-t">
         {onUploadSecrets && (
           <Button variant="outline" type="button" onClick={() => onUploadSecrets()}>
             <UploadIcon className="size-4" />
-            Upload or Paste
+            上传或粘贴
           </Button>
         )}
         <div className="ml-auto flex gap-2">
@@ -1214,7 +1212,7 @@ export const CreateSecretForm = ({
             variant="ghost"
             type="button"
           >
-            Cancel
+            取消
           </Button>
           <Button
             isPending={isSubmitting}
@@ -1222,7 +1220,7 @@ export const CreateSecretForm = ({
             variant="project"
             type="submit"
           >
-            {editSecret ? editSubmitLabel : "Create"}
+            {editSecret ? editSubmitLabel : "创建"}
           </Button>
         </div>
       </SheetFooter>

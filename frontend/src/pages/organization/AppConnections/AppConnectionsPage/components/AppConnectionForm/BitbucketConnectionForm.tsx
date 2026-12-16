@@ -41,8 +41,8 @@ const formSchema = z.discriminatedUnion("method", [
   rootSchema.extend({
     method: z.literal(BitbucketConnectionMethod.ApiToken),
     credentials: z.object({
-      email: z.string().email().trim().min(1, "Email required"),
-      apiToken: z.string().trim().min(1, "API Token required")
+      email: z.string().email().trim().min(1, "邮箱为必填项"),
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -72,21 +72,19 @@ export const BitbucketConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Bitbucket].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Bitbucket].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(BitbucketConnectionMethod).map((method) => {
@@ -108,7 +106,7 @@ export const BitbucketConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <FieldLabel htmlFor="email">邮箱</FieldLabel>
               <Input
                 id="email"
                 {...field}
@@ -125,7 +123,7 @@ export const BitbucketConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-token">API Token</FieldLabel>
+              <FieldLabel htmlFor="api-token">API 令牌</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-token-error" : undefined}
                 id="api-token"

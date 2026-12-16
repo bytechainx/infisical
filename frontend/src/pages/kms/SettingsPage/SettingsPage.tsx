@@ -15,8 +15,8 @@ export const SettingsPage = () => {
       <div className="w-full max-w-8xl">
         <PageHeader
           scope={ProjectType.KMS}
-          title="Project Settings"
-          description="Configure general project settings"
+          title="项目设置"
+          description="配置常规项目设置"
         >
           <LookingForOrgPageLink page="settings" />
         </PageHeader>

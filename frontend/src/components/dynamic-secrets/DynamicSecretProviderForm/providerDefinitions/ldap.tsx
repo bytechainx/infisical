@@ -71,15 +71,15 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
     {
       name: "inputs.binddn",
       type: "text",
-      label: "Bind DN",
+      label: "绑定 DN",
       placeholder: "cn=admin,dc=example,dc=com",
       layout: "half"
     },
     {
       name: "inputs.bindpass",
       type: "secret",
-      label: "Bind Password",
-      placeholder: "Enter bind password",
+      label: "绑定密码",
+      placeholder: "输入绑定密码",
       layout: "half",
       autoComplete: "new-password"
     },
@@ -106,12 +106,12 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
       });
       createNotification({
         type: "info",
-        text: "Configuration loaded successfully from HashiCorp Vault"
+        text: "已成功从 HashiCorp Vault 加载配置"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to load configuration from HashiCorp Vault"
+        text: "从 HashiCorp Vault 加载配置失败"
       });
     }
   };
@@ -121,10 +121,10 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
         <Alert variant="info">
           <InfoIcon />
           <AlertDescription>
-            <span>Load values from HashiCorp Vault.</span>
+            <span>从 HashiCorp Vault 加载值。</span>
             <AlertAction>
               <Button type="button" size="sm" variant="info" onClick={() => setIsImportOpen(true)}>
-                Load from Vault
+                从 Vault 加载
               </Button>
             </AlertAction>
           </AlertDescription>
@@ -138,10 +138,10 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
           render={({ field, fieldState: { error } }) => (
             <Field orientation="horizontal" data-invalid={Boolean(error)}>
               <FieldContent>
-                <FieldTitle>SSL Reject Unauthorized</FieldTitle>
+                <FieldTitle>SSL 拒绝未授权</FieldTitle>
                 <FieldFeedback
                   id="ldap-ssl-reject-feedback"
-                  description="Verify the server certificate against the supplied certificate authorities."
+                  description="根据提供的证书颁发机构验证服务器证书。"
                   error={error?.message}
                 />
               </FieldContent>
@@ -150,7 +150,7 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
                 checked={field.value}
                 onBlur={field.onBlur}
                 onCheckedChange={field.onChange}
-                aria-label="SSL Reject Unauthorized"
+                aria-label="SSL 拒绝未授权"
               />
             </Field>
           )}
@@ -162,7 +162,7 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
           name="inputs.credentialType"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="ldap-credential-type">Credential Type</FieldLabel>
+              <FieldLabel htmlFor="ldap-credential-type">凭据类型</FieldLabel>
               <Select
                 value={field.value}
                 onValueChange={(value) => {
@@ -186,8 +186,8 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={LdapCredentialType.Dynamic}>Dynamic</SelectItem>
-                  <SelectItem value={LdapCredentialType.Static}>Static</SelectItem>
+                  <SelectItem value={LdapCredentialType.Dynamic}>动态</SelectItem>
+                  <SelectItem value={LdapCredentialType.Static}>静态</SelectItem>
                 </SelectContent>
               </Select>
               <FieldError>{error?.message}</FieldError>
@@ -197,19 +197,19 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
         {credentialType === LdapCredentialType.Dynamic ? (
           <DynamicSecretProviderFields
             fields={[
-              { name: "inputs.creationLdif", type: "textarea", label: "Creation LDIF" },
-              { name: "inputs.revocationLdif", type: "textarea", label: "Revocation LDIF" },
+              { name: "inputs.creationLdif", type: "textarea", label: "创建 LDIF" },
+              { name: "inputs.revocationLdif", type: "textarea", label: "吊销 LDIF" },
               {
                 name: "inputs.rollbackLdif",
                 type: "textarea",
-                label: "Rollback LDIF",
+                label: "回滚 LDIF",
                 isOptional: true
               }
             ]}
           />
         ) : (
           <DynamicSecretProviderFields
-            fields={[{ name: "inputs.rotationLdif", type: "textarea", label: "Rotation LDIF" }]}
+            fields={[{ name: "inputs.rotationLdif", type: "textarea", label: "轮换 LDIF" }]}
           />
         )}
         <DynamicSecretProviderFields
@@ -217,7 +217,7 @@ const LdapFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
             {
               name: "usernameTemplate",
               type: "text",
-              label: "Username Template",
+              label: "用户名模板",
               placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
             }
           ]}

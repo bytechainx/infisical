@@ -85,41 +85,41 @@ export const PamDiscoveryPage = () => {
   const handleScan = (source: TPamDiscoverySource) => {
     triggerScan.mutate(
       { discoveryType: source.discoveryType, sourceId: source.id },
-      { onSuccess: () => createNotification({ type: "success", text: "Scan started" }) }
+      { onSuccess: () => createNotification({ type: "success", text: "扫描已开始" }) }
     );
   };
 
   const handleDelete = async () => {
     const source = popUp.deleteSource.data as TPamDiscoverySource;
     await deleteSource.mutateAsync({ discoveryType: source.discoveryType, sourceId: source.id });
-    createNotification({ type: "success", text: "Discovery source deleted" });
+    createNotification({ type: "success", text: "发现源已删除" });
     handlePopUpClose("deleteSource");
   };
 
   return (
     <>
-      <PageTitle title="Discovery" />
+      <PageTitle title="发现" />
       <div className="mx-auto mb-6 w-full max-w-8xl">
         <PageHeader
           scope={ProjectType.PAM}
           icon={Radar}
-          title="Discovery"
-          description="Scan external systems for privileged accounts and import them into PAM."
+          title="发现"
+          description="扫描外部系统中的特权账户并将其导入到 PAM。"
         />
 
         <Card className="mt-4">
           <CardHeader>
             <CardTitle>
-              Discovery Sources
+              发现源
               <DocumentationLinkBadge href={PamDocsUrls.discovery.overview} />
             </CardTitle>
             <CardDescription>
-              Scan external systems for privileged accounts and import them into PAM.
+              扫描外部系统中的特权账户并将其导入到 PAM。
             </CardDescription>
             <CardAction>
               <Button variant="pam" onClick={() => handlePopUpOpen("addSource")}>
                 <Plus />
-                Add Source
+                添加源
               </Button>
             </CardAction>
           </CardHeader>
@@ -129,7 +129,7 @@ export const PamDiscoveryPage = () => {
                 <Search />
               </InputGroupAddon>
               <InputGroupInput
-                placeholder="Search by name..."
+                placeholder="按名称搜索..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -149,8 +149,8 @@ export const PamDiscoveryPage = () => {
             <CardContent>
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>No discovery sources yet</EmptyTitle>
-                  <EmptyDescription>Add a source to start discovering accounts.</EmptyDescription>
+                  <EmptyTitle>暂无发现源</EmptyTitle>
+                  <EmptyDescription>添加发现源以开始发现账户。</EmptyDescription>
                 </EmptyHeader>
               </Empty>
             </CardContent>
@@ -160,10 +160,10 @@ export const PamDiscoveryPage = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Source</TableHead>
-                  <TableHead className="w-32">Status</TableHead>
-                  <TableHead className="w-32">Schedule</TableHead>
-                  <TableHead className="w-48">Last Run</TableHead>
+                  <TableHead>来源</TableHead>
+                  <TableHead className="w-32">状态</TableHead>
+                  <TableHead className="w-32">定时计划</TableHead>
+                  <TableHead className="w-48">上次运行</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -203,7 +203,7 @@ export const PamDiscoveryPage = () => {
                       <TableCell className="text-muted">
                         {source.lastRunAt
                           ? format(new Date(source.lastRunAt), "MMM d, yyyy h:mm a")
-                          : "Never"}
+                          : "从不"}
                       </TableCell>
                       <TableCell variant="action">
                         <DropdownMenu>
@@ -211,7 +211,7 @@ export const PamDiscoveryPage = () => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label="Source actions"
+                              aria-label="源操作"
                               className="text-muted"
                               onClick={(e) => e.stopPropagation()}
                             >
@@ -243,7 +243,7 @@ export const PamDiscoveryPage = () => {
                               }}
                             >
                               <Radar />
-                              Scan Now
+                              立即扫描
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
@@ -254,7 +254,7 @@ export const PamDiscoveryPage = () => {
                               }}
                             >
                               <Trash2 />
-                              Delete
+                              删除
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -286,8 +286,8 @@ export const PamDiscoveryPage = () => {
       <ConfirmationAlertDialog
         isOpen={popUp.deleteSource.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteSource", isOpen)}
-        title={`Delete ${(popUp.deleteSource.data as TPamDiscoverySource | undefined)?.name ?? "source"}?`}
-        description="This action is irreversible."
+        title={`删除 ${(popUp.deleteSource.data as TPamDiscoverySource | undefined)?.name ?? "source"}？`}
+        description="此操作不可逆。"
         confirmKey="confirm"
         onConfirm={handleDelete}
       />

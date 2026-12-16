@@ -38,14 +38,13 @@ const BlockedReasons = ({ eligibility }: { eligibility: TUserDeletionEligibility
   <div className="flex flex-col gap-2">
     {eligibility.isOnlyServerAdmin && (
       <p>
-        You are the only server admin on this instance. Promote another user to server admin first.
+        您是此实例上的唯一服务器管理员。请先将另一名用户提升为服务器管理员。
       </p>
     )}
     {eligibility.lastAdminOrganizations.length > 0 && (
       <>
         <p>
-          You are the only admin of these organizations. Promote another member to admin in each one
-          first, so the organization keeps someone who can manage it.
+          您是这些组织的唯一管理员。请先在每个组织中将另一名成员提升为管理员，以确保组织保留可管理人员。
         </p>
         <OrgList orgs={eligibility.lastAdminOrganizations} />
       </>
@@ -75,7 +74,7 @@ export const DeleteAccountSection = () => {
       return;
     }
     createNotification({
-      text: "Couldn't check whether your account can be deleted. Try again.",
+      text: "无法检查您的账户是否可删除。请重试。",
       type: "error"
     });
   };
@@ -87,7 +86,7 @@ export const DeleteAccountSection = () => {
       });
 
       createNotification({
-        text: "Account deleted.",
+        text: "账户已删除。",
         type: "success"
       });
 
@@ -103,16 +102,15 @@ export const DeleteAccountSection = () => {
     <>
       <Card className="gap-0 overflow-hidden border-danger/25 p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Delete Account</CardTitle>
+          <CardTitle className="font-alliance">删除账户</CardTitle>
           <CardDescription>
-            Permanently delete your account and revoke its access to Infisical. Organizations where
-            you are the last member are deleted with it. This cannot be undone.
+            永久删除您的账户并吊销其对 Infisical 的访问权限。您作为最后一名成员所在的组织也将随之删除。此操作不可撤销。
           </CardDescription>
         </CardHeader>
         <CardFooter className="min-h-8 justify-end border-t border-danger/15 bg-danger/5 p-4">
           <Button variant="danger" size="sm" isPending={isLoadingEligibility} onClick={handleOpen}>
             <Trash2Icon />
-            Delete Account
+            删除账户
           </Button>
         </CardFooter>
       </Card>
@@ -120,7 +118,7 @@ export const DeleteAccountSection = () => {
       <AlertDialog open={isOpen && isBlocked} onOpenChange={setIsOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>You Can&apos;t Delete Your Account Yet</AlertDialogTitle>
+            <AlertDialogTitle>您暂时无法删除账户</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="w-full">
                 {eligibility && <BlockedReasons eligibility={eligibility} />}
@@ -128,7 +126,7 @@ export const DeleteAccountSection = () => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>关闭</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -140,21 +138,18 @@ export const DeleteAccountSection = () => {
           .join(",")}
         isOpen={isOpen && !isBlocked}
         onOpenChange={setIsOpen}
-        title="Delete Your Account?"
+        title="删除您的账户？"
         description={
           deletesOrgs ? (
             <div className="flex flex-col gap-2">
               <p>
-                You are the last member of these organizations, so deleting your account also
-                permanently deletes them and all of their data. Any subscriptions they have are
-                canceled immediately, and any remaining prepaid commitment is forfeited without a
-                refund.
+                您是这些组织的最后一名成员，因此删除账户也会永久删除这些组织及其所有数据。其名下所有订阅将立即取消，任何剩余预付额度均将作废且不予退款。
               </p>
               <OrgList orgs={lastMemberOrgs} />
-              <p>This cannot be undone.</p>
+              <p>此操作不可撤销。</p>
             </div>
           ) : (
-            "Your account will permanently lose access to Infisical. This cannot be undone."
+            "您的账户将永久失去对 Infisical 的访问权限。此操作无法撤销。"
           )
         }
         confirmKey={DELETE_CONFIRMATION}

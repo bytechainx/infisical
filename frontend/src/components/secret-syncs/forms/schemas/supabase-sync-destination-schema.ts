@@ -7,8 +7,8 @@ export const SupabaseSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Supabase),
     destinationConfig: z.object({
-      projectId: z.string().max(255).min(1, "Project ID is required"),
-      projectName: z.string().max(255).min(1, "Project Name is required")
+      projectId: z.string().max(255).min(1, "项目 ID 为必填项"),
+      projectName: z.string().max(255).min(1, "项目名称为必填项")
     })
   })
 );

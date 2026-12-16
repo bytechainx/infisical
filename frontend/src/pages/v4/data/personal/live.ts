@@ -123,7 +123,7 @@ const useMfaStepUp = () => {
         if (axios.isAxiosError(error) && error.response?.data?.error === "SESSION_MFA_REQUIRED") {
           const mfaSessionId = error.response.data.details?.mfaSessionId as string | undefined;
           if (!mfaSessionId) {
-            toast.error("MFA session could not be created.");
+            toast.error("无法创建 MFA 会话。");
             setIsBusy(false);
             return;
           }
@@ -132,7 +132,7 @@ const useMfaStepUp = () => {
             "_blank"
           );
           if (!popupRef.current) {
-            toast.error("Could not open the MFA popup. Allow popups for this site.");
+            toast.error("无法打开 MFA 弹窗。请允许此站点使用弹出窗口。");
             setIsBusy(false);
             return;
           }
@@ -188,7 +188,7 @@ const useDisableMfa: PersonalAdapter["useDisableMfa"] = () => {
         () => {
           queryClient.invalidateQueries({ queryKey: userKeys.getUser });
           queryClient.invalidateQueries({ queryKey: userKeys.mfaRecoveryCodes });
-          toast.success("Two-factor authentication disabled");
+          toast.success("双因素认证已禁用");
           onDisabled();
         },
         "Failed to disable two-factor authentication"
@@ -211,7 +211,7 @@ const useChangePreferredMfa: PersonalAdapter["useChangePreferredMfa"] = () => {
         },
         () => {
           queryClient.invalidateQueries({ queryKey: userKeys.getUser });
-          toast.success("Updated preferred 2FA method");
+          toast.success("已更新首选 2FA 方式");
         },
         "Failed to update preferred method"
       )
@@ -232,7 +232,7 @@ const useRemoveTotp: PersonalAdapter["useRemoveTotp"] = () => {
           queryClient.invalidateQueries({ queryKey: userKeys.totpConfiguration });
           queryClient.removeQueries({ queryKey: userKeys.totpRegistration });
           queryClient.invalidateQueries({ queryKey: userKeys.getUser });
-          toast.success("Authenticator app removed");
+          toast.success("验证器应用已移除");
           onRemoved();
         },
         "Failed to remove authenticator app"
@@ -255,7 +255,7 @@ const useRemovePasskey: PersonalAdapter["useRemovePasskey"] = () => {
         () => {
           queryClient.invalidateQueries({ queryKey: webAuthnKeys.credentials });
           queryClient.invalidateQueries({ queryKey: userKeys.getUser });
-          toast.success("Passkey removed");
+          toast.success("已移除通行密钥");
           onRemoved();
         },
         "Failed to remove passkey"
@@ -284,7 +284,7 @@ const useRecoveryCodes: PersonalAdapter["useRecoveryCodes"] = () => {
         },
         (recoveryCodes) => {
           if (mode === "regenerate")
-            toast.success("Generated new recovery codes. Your previous codes no longer work.");
+            toast.success("已生成新的恢复代码。您之前的代码将不再有效。");
           onCodes(recoveryCodes);
         },
         "Failed to load recovery codes."

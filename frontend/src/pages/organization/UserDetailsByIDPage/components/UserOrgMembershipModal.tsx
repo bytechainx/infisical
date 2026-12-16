@@ -111,7 +111,7 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
     handlePopUpToggle("orgMembership", false);
 
     createNotification({
-      text: "Successfully updated user organization role",
+      text: "用户组织角色更新成功",
       type: "success"
     });
 
@@ -128,7 +128,7 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
     >
       <DialogContent isPending={isSubmitting}>
         <DialogHeader>
-          <DialogTitle>Update Membership</DialogTitle>
+          <DialogTitle>更新成员关系</DialogTitle>
         </DialogHeader>
         <form className="flex flex-col gap-6" onSubmit={handleSubmit(onFormSubmit)}>
           <Controller
@@ -136,10 +136,10 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
             name="role"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor={roleInputId}>Update Organization Role</FieldLabel>
+                <FieldLabel htmlFor={roleInputId}>更新组织角色</FieldLabel>
                 <Combobox
                   id={roleInputId}
-                  placeholder="Select role..."
+                  placeholder="选择角色..."
                   options={roles}
                   isClearable={false}
                   isError={Boolean(error)}
@@ -165,11 +165,11 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
             )}
           />
           <div className="flex flex-col gap-2">
-            <FieldLabel>Metadata</FieldLabel>
+            <FieldLabel>元数据</FieldLabel>
             {metadataFormFields.fields.map(({ id: metadataFieldId }, i) => (
               <div key={metadataFieldId} className="flex items-start gap-2">
                 <Field className="flex-1">
-                  {i === 0 && <FieldLabel className="text-xs">Key</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">密钥</FieldLabel>}
                   <Controller
                     control={control}
                     name={`metadata.${i}.key`}
@@ -182,7 +182,7 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
                   />
                 </Field>
                 <Field className="flex-1">
-                  {i === 0 && <FieldLabel className="text-xs">Value</FieldLabel>}
+                  {i === 0 && <FieldLabel className="text-xs">值</FieldLabel>}
                   <Controller
                     control={control}
                     name={`metadata.${i}.value`}
@@ -195,7 +195,7 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
                   />
                 </Field>
                 <IconButton
-                  aria-label="Remove metadata entry"
+                  aria-label="移除元数据条目"
                   variant="ghost"
                   size="sm"
                   className={i === 0 ? "mt-[27px]" : undefined}
@@ -212,19 +212,19 @@ export const UserOrgMembershipModal = ({ popUp, handlePopUpOpen, handlePopUpTogg
               onClick={() => metadataFormFields.append({ key: "", value: "" })}
             >
               <PlusIcon />
-              Add Key
+              添加密钥
             </Button>
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost">取消</Button>
             </DialogClose>
             <Button
               type="submit"
               variant={isSubOrganization ? "sub-org" : "org"}
               isPending={isSubmitting}
             >
-              Update
+              更新
             </Button>
           </DialogFooter>
         </form>

@@ -52,9 +52,9 @@ import { usePopUp } from "@app/hooks";
 import { TEmailDomain, useDeleteEmailDomain, useGetEmailDomains } from "@app/hooks/api";
 
 const STATUS_BADGE = {
-  pending: { label: "Pending", icon: Clock, variant: "info" as const },
-  verified: { label: "Verified", icon: CircleCheck, variant: "success" as const },
-  expired: { label: "Expired", icon: CircleX, variant: "danger" as const }
+  pending: { label: "待处理", icon: Clock, variant: "info" as const },
+  verified: { label: "已验证", icon: CircleCheck, variant: "success" as const },
+  expired: { label: "已过期", icon: CircleX, variant: "danger" as const }
 };
 
 type Props = {
@@ -77,13 +77,13 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
     try {
       await deleteEmailDomain({ emailDomainId });
       createNotification({
-        text: "Successfully removed email domain",
+        text: "邮箱域名移除成功",
         type: "success"
       });
       handlePopUpClose("removeDomain");
     } catch (error) {
       createNotification({
-        text: (error as Error)?.message || "Failed to remove email domain",
+        text: (error as Error)?.message || "移除邮箱域名失败",
         type: "error"
       });
     }
@@ -100,7 +100,7 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
           <Search />
         </InputGroupAddon>
         <InputGroupInput
-          placeholder="Search domains"
+          placeholder="搜索域名"
           value={searchDomain}
           onChange={(e) => setSearchDomain(e.target.value)}
         />
@@ -108,19 +108,19 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
       {!isPending && filteredDomains.length === 0 ? (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No email domains found</EmptyTitle>
-            <EmptyDescription>Add an email domain to setup your IDP.</EmptyDescription>
+            <EmptyTitle>未找到邮箱域名</EmptyTitle>
+            <EmptyDescription>添加电子邮件域名以设置您的 IDP。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Domain</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Verified at</TableHead>
-              <TableHead>Expires at</TableHead>
-              <TableHead className="w-px text-right" aria-label="Actions" />
+              <TableHead>域名</TableHead>
+              <TableHead>状态</TableHead>
+              <TableHead>验证时间</TableHead>
+              <TableHead>到期时间</TableHead>
+              <TableHead className="w-px text-right" aria-label="操作" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -173,7 +173,7 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
                               <Badge asChild variant="warning">
                                 <button type="button" onClick={() => onVerifyDomain(emailDomain)}>
                                   <ShieldCheck />
-                                  Verify Domain
+                                  验证域名
                                 </button>
                               </Badge>
                             )
@@ -185,7 +185,7 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
                           <IconButton
                             variant="ghost"
                             size="xs"
-                            aria-label={`Actions for ${emailDomain.domain}`}
+                            aria-label={`${emailDomain.domain} 的操作`}
                           >
                             <MoreHorizontal />
                           </IconButton>
@@ -202,7 +202,7 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
                                   onClick={() => onVerifyDomain(emailDomain)}
                                 >
                                   <ShieldCheck />
-                                  Verify
+                                  验证
                                 </DropdownMenuItem>
                               )}
                             </OrgPermissionCan>
@@ -223,7 +223,7 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
                                 }
                               >
                                 <Trash2 />
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </OrgPermissionCan>
@@ -247,19 +247,18 @@ export const OrgEmailDomainsTable = ({ onVerifyDomain }: Props) => {
               <Trash2 />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Remove domain &quot;
+              移除域名 "
               {(popUp?.removeDomain?.data as { domain?: string })?.domain}
               &quot;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This will remove the domain from your organization. Any SSO login associated with this
-              domain will no longer work.
+              这将从您的组织中移除该域名。与此域名关联的任何 SSO 登录都将失效。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={onRemoveDomain}>
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

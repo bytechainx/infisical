@@ -53,27 +53,27 @@ const setupSteps = ({
 }: TAgentVaultSetupProgress): Step[] => [
   {
     step: AgentVaultSetupStep.Proxy,
-    title: "Set up a proxy or MCP gateway",
+    title: "配置代理或 MCP 网关",
     description: proxyStepDescription({ hasProxy, hasMcpGateway, hasConnectedProxyOrMcpGateway }),
     isComplete: hasConnectedProxyOrMcpGateway
   },
   {
     step: AgentVaultSetupStep.AccessBundle,
-    title: "Create an access bundle",
-    description: "A bundle groups the services an agent can reach.",
+    title: "创建访问包",
+    description: "服务包用于将代理可访问的服务进行分组。",
     isComplete: Boolean(newestBundle)
   },
   {
     step: AgentVaultSetupStep.Service,
-    title: "Add a service",
-    description: "Name an API the agent can call and the credential to attach.",
+    title: "添加服务",
+    description: "命名代理可调用的 API 及要附加的凭据。",
     isComplete: hasService,
     isBlocked: !newestBundle
   },
   {
     step: AgentVaultSetupStep.Session,
-    title: "Create a session",
-    description: "Get a token an agent runs with.",
+    title: "创建会话",
+    description: "获取 Agent 运行所需的令牌。",
     isComplete: hasSession,
     isBlocked: !newestBundle
   }
@@ -107,13 +107,13 @@ const SetupChecklist = ({
             valueLabel={`${completedCount} of ${steps.length}`}
           />
         </div>
-        <Tooltip content="Hide setup steps" side="right">
+        <Tooltip content="隐藏设置步骤" side="right">
           <Button
             variant="ghost"
             size="icon-xs"
             icon="x"
             iconOnly
-            aria-label="Hide setup steps"
+            aria-label="隐藏设置步骤"
             onClick={progress.dismiss}
           />
         </Tooltip>
@@ -144,7 +144,7 @@ const SetupChecklist = ({
                   <span
                     className={`[overflow-wrap:anywhere] ${isNext ? "font-medium text-foreground" : "text-muted-foreground"}`}
                   >
-                    <span className="sr-only">{step.isComplete ? "Done: " : "To do: "}</span>
+                    <span className="sr-only">{step.isComplete ? "已完成：" : "待办："}</span>
                     {step.title}
                   </span>
                   {isNext && <span className="text-muted-foreground">{step.description}</span>}
@@ -181,7 +181,7 @@ export const useAgentVaultSetupSidebar = (
         footerItems: [
           {
             id: "agent-vault-setup-steps",
-            label: "Setup steps",
+            label: "设置步骤",
             icon: "list-checks",
             onClick: progress.restore
           }

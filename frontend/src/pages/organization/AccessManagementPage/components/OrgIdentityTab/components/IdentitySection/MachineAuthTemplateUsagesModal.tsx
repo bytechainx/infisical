@@ -52,14 +52,14 @@ export const MachineAuthTemplateUsagesModal = ({
     >
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Usages for Identity Auth Template: {templateName}</DialogTitle>
+          <DialogTitle>身份认证模板的用途： {templateName}</DialogTitle>
         </DialogHeader>
         {isPending || usages.length > 0 ? (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Identity Name</TableHead>
-                <TableHead>Identity ID</TableHead>
+                <TableHead>身份名称</TableHead>
+                <TableHead>身份 ID</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -96,7 +96,7 @@ export const MachineAuthTemplateUsagesModal = ({
               <EmptyMedia variant="icon">
                 <FileKeyIcon />
               </EmptyMedia>
-              <EmptyTitle>This template is not currently being used by any identities</EmptyTitle>
+              <EmptyTitle>当前没有任何身份在使用此模板</EmptyTitle>
             </EmptyHeader>
           </Empty>
         )}

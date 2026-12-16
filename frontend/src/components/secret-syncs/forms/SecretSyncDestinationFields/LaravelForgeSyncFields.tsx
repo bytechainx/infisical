@@ -71,7 +71,7 @@ export const LaravelForgeSyncFields = () => {
               id="secret-sync-laravel-forge-org-slug-label"
               htmlFor="secret-sync-laravel-forge-org-slug"
             >
-              Organization
+              组织
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -90,7 +90,7 @@ export const LaravelForgeSyncFields = () => {
                   setValue("destinationConfig.siteId", "");
                 }}
                 options={organizations}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id, option.slug]}
@@ -111,7 +111,7 @@ export const LaravelForgeSyncFields = () => {
               id="secret-sync-laravel-forge-server-id-label"
               htmlFor="secret-sync-laravel-forge-server-id"
             >
-              Server
+              服务器
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -129,7 +129,7 @@ export const LaravelForgeSyncFields = () => {
                   setValue("destinationConfig.siteId", "");
                 }}
                 options={servers}
-                placeholder="Select a server..."
+                placeholder="选择服务器..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -150,7 +150,7 @@ export const LaravelForgeSyncFields = () => {
               id="secret-sync-laravel-forge-site-id-label"
               htmlFor="secret-sync-laravel-forge-site-id"
             >
-              Site
+              站点
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -167,7 +167,7 @@ export const LaravelForgeSyncFields = () => {
                   setValue("destinationConfig.siteName", selectedSite?.name ?? "");
                 }}
                 options={sites}
-                placeholder="Select a site..."
+                placeholder="选择站点..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

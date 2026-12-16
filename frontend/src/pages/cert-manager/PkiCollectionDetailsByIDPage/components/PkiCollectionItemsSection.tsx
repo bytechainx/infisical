@@ -33,7 +33,7 @@ export const PkiCollectionItemsSection = ({ collectionId, type }: Props) => {
       });
 
       createNotification({
-        text: "Successfully removed item from PKI collection",
+        text: "已成功从 PKI 集合中移除条目",
         type: "success"
       });
 
@@ -50,7 +50,7 @@ export const PkiCollectionItemsSection = ({ collectionId, type }: Props) => {
       <div className="flex items-center justify-between border-b border-border-emphasis pb-4">
         <h3 className="text-lg font-normal text-foreground">{sectionName}</h3>
         <IconButton
-          aria-label={`Add to ${sectionName.toLowerCase()}`}
+          aria-label={`添加到 ${sectionName.toLowerCase()}`}
           variant="ghost"
           onClick={() => {
             handlePopUpOpen("addPkiCollectionItem");
@@ -74,8 +74,8 @@ export const PkiCollectionItemsSection = ({ collectionId, type }: Props) => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.deletePkiCollectionItem.isOpen}
-        title={`Are you sure you want to remove the item from the collection ${pkiCollection.name}?`}
-        description="This action is irreversible."
+        title={`确定要从集合 ${pkiCollection.name} 中移除此项吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deletePkiCollectionItem", isOpen)}
         confirmKey="confirm"
         onConfirm={() => {

@@ -31,10 +31,10 @@ import { RESTRICTED } from "../../../access/ui";
 import { useV4Adapter } from "../../../data/adapters";
 
 const PREDEFINED_ROLES = [
-  { value: "admin", label: "Admin" },
-  { value: "member", label: "Member" },
-  { value: "viewer", label: "Viewer" },
-  { value: "no-access", label: "No Access" }
+  { value: "admin", label: "管理员" },
+  { value: "member", label: "成员" },
+  { value: "viewer", label: "查看者" },
+  { value: "no-access", label: "无访问权限" }
 ];
 const RESERVED = new Set([...PREDEFINED_ROLES.map((role) => role.value), "custom"]);
 
@@ -101,7 +101,7 @@ const AssignmentsCard = ({
       ? [
           {
             id: "managed",
-            header: "Managed by",
+            header: "管理者",
             width: 140,
             render: (row: Row) => <Badge tone="soft">{row.managedBy}</Badge>
           }
@@ -109,13 +109,13 @@ const AssignmentsCard = ({
       : []),
     {
       id: "roles",
-      header: "Roles",
+      header: "角色",
       width: 320,
       render: (row) => (
         <MultiSelect
-          label={`Roles for ${row.name}`}
+          label={`${row.name} 的角色`}
           size="sm"
-          placeholder="Select roles..."
+          placeholder="选择角色..."
           disabled={!canEdit || pending}
           options={withOrphans(roleOptions, row.roles)}
           value={row.roles}
@@ -162,13 +162,13 @@ const AssignmentsCard = ({
                 onSelect={() => onRemove(row.key)}
               >
                 <Icon name="trash" />
-                {`Remove ${noun.toLowerCase()}`}
+                {`移除 ${noun.toLowerCase()}`}
               </DropdownMenuItem>
             )
           }}
         />
       ) : (
-        <EmptyState size="sm" icon="users" title={`No ${title.toLowerCase()} in this template`} />
+        <EmptyState size="sm" icon="users" title={`此模板中没有 ${title.toLowerCase()}`} />
       )}
     </SettingsCard>
   );
@@ -211,7 +211,7 @@ const AddDialog = ({
         }}
         steps={[{ title, validate, content: <Stack gap={16}>{children}</Stack> }]}
       />
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard this selection?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="确定要放弃此选择吗？" />
     </>
   );
 };
@@ -225,10 +225,10 @@ const RolesField = ({
   value: string[];
   onChange: (roles: string[]) => void;
 }) => (
-  <Field label="Roles" name="roles">
+  <Field label="角色" name="roles">
     <MultiSelect
-      label="Roles"
-      placeholder="Select roles..."
+      label="角色"
+      placeholder="选择角色..."
       options={options}
       value={value}
       onChange={onChange}
@@ -246,7 +246,7 @@ export const TemplateUsersCard = ({ template, canEdit }: CardProps) => {
   const stored = useMemo(() => template.users ?? [], [template.users]);
   const { value, save, status, pending } = useAutosave<TProjectTemplateUser[]>({
     value: stored,
-    errorMessage: "Couldn't update template users. Try again.",
+    errorMessage: "无法更新模板用户。请重试。",
     onSave: async (users) => {
       await update.mutateAsync({ templateId: template.id, users: users.length ? users : null });
     }
@@ -269,7 +269,7 @@ export const TemplateUsersCard = ({ template, canEdit }: CardProps) => {
   return (
     <>
       <AssignmentsCard
-        title="Users"
+        title="用户"
         noun="User"
         rows={value.map((user) => {
           const known = byUsername.get(user.username);
@@ -302,7 +302,7 @@ export const TemplateUsersCard = ({ template, canEdit }: CardProps) => {
       />
       {adding && (
         <AddDialog
-          title="Add users to template"
+          title="将用户添加到模板"
           submitLabel="Add users"
           dirty={selected.length > 0 || roles.length > 0}
           validate={() => ({
@@ -314,10 +314,10 @@ export const TemplateUsersCard = ({ template, canEdit }: CardProps) => {
           onOpenChange={setAdding}
           onSubmit={() => save([...value, ...selected.map((username) => ({ username, roles }))])}
         >
-          <Field label="Users" name="users">
+          <Field label="用户" name="users">
             <MultiSelect
-              label="Users"
-              placeholder="Select one or more users..."
+              label="用户"
+              placeholder="选择一个或多个用户..."
               options={available}
               value={selected}
               onChange={setSelected}
@@ -343,7 +343,7 @@ export const TemplateGroupsCard = ({ template, canEdit }: CardProps) => {
   const stored = useMemo(() => template.groups ?? [], [template.groups]);
   const { value, save, status, pending } = useAutosave<TProjectTemplateGroup[]>({
     value: stored,
-    errorMessage: "Couldn't update template groups. Try again.",
+    errorMessage: "无法更新模板用户组。请重试。",
     onSave: async (groups) => {
       await update.mutateAsync({ templateId: template.id, groups: groups.length ? groups : null });
     }
@@ -359,7 +359,7 @@ export const TemplateGroupsCard = ({ template, canEdit }: CardProps) => {
   return (
     <>
       <AssignmentsCard
-        title="Groups"
+        title="组"
         noun="Group"
         rows={value.map((group) => ({
           key: group.groupSlug,
@@ -387,7 +387,7 @@ export const TemplateGroupsCard = ({ template, canEdit }: CardProps) => {
       />
       {adding && (
         <AddDialog
-          title="Add groups to template"
+          title="将用户组添加到模板"
           submitLabel="Add groups"
           dirty={selected.length > 0 || roles.length > 0}
           validate={() => ({
@@ -399,10 +399,10 @@ export const TemplateGroupsCard = ({ template, canEdit }: CardProps) => {
           onOpenChange={setAdding}
           onSubmit={() => save([...value, ...selected.map((groupSlug) => ({ groupSlug, roles }))])}
         >
-          <Field label="Groups" name="groups">
+          <Field label="组" name="groups">
             <MultiSelect
-              label="Groups"
-              placeholder="Select one or more groups..."
+              label="组"
+              placeholder="选择一个或多个用户组..."
               options={available}
               value={selected}
               onChange={setSelected}
@@ -457,7 +457,7 @@ const AddIdentityDialog = ({
   const picked = options.find((option) => option.value === identityId);
   return (
     <AddDialog
-      title="Add machine identity to template"
+      title="将机器身份添加到模板"
       submitLabel="Add machine identity"
       dirty={Boolean(name.trim() || identityId || roles.length)}
       validate={() => ({
@@ -478,11 +478,11 @@ const AddIdentityDialog = ({
       }
     >
       <Field
-        label="Source"
+        label="来源"
         description={
           kind === "project"
-            ? "Each project created from this template gets its own new identity, managed in the project."
-            : "Adds an existing organization identity to each project, keeping control central."
+            ? "从该模板创建的每个项目都会获得各自的新身份，并在该项目中进行管理。"
+            : "将现有组织身份添加到每个项目，保持集中控制。"
         }
       >
         <ToggleGroup
@@ -491,12 +491,12 @@ const AddIdentityDialog = ({
           value={kind}
           onValueChange={(next) => next && setKind(next as "project" | "org")}
         >
-          <ToggleGroupItem value="project">Create new</ToggleGroupItem>
-          <ToggleGroupItem value="org">Assign existing</ToggleGroupItem>
+          <ToggleGroupItem value="project">新建</ToggleGroupItem>
+          <ToggleGroupItem value="org">分配已有</ToggleGroupItem>
         </ToggleGroup>
       </Field>
       {kind === "project" ? (
-        <Field label="Name" name="name">
+        <Field label="名称" name="name">
           <Input
             placeholder="service-runtime"
             data-1p-ignore
@@ -505,11 +505,11 @@ const AddIdentityDialog = ({
           />
         </Field>
       ) : (
-        <Field label="Machine identity" name="identity">
+        <Field label="机器身份" name="identity">
           <Combobox
-            label="Machine identity"
-            placeholder="Select a machine identity..."
-            emptyText="No machine identities found."
+            label="机器身份"
+            placeholder="选择机器身份..."
+            emptyText="未找到机器身份。"
             loading={isPending}
             options={options}
             value={identityId}
@@ -540,7 +540,7 @@ export const TemplateIdentitiesCard = ({ template, canEdit }: CardProps) => {
   );
   const { value, save, status, pending } = useAutosave<Identities>({
     value: stored,
-    errorMessage: "Couldn't update template machine identities. Try again.",
+    errorMessage: "无法更新模板机器身份。请重试。",
     onSave: async (next) => {
       await update.mutateAsync({
         templateId: template.id,
@@ -589,7 +589,7 @@ export const TemplateIdentitiesCard = ({ template, canEdit }: CardProps) => {
   return (
     <>
       <AssignmentsCard
-        title="Machine identities"
+        title="机器身份"
         noun="Identity"
         rows={rows}
         roleOptions={roleOptions}

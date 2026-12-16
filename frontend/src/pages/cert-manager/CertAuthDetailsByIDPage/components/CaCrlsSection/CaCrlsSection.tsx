@@ -66,9 +66,9 @@ export const CaCrlsSection = ({ caId }: Props) => {
         intent: {
           ...CertificateRevocationListsUpgradeIntent,
           upgradeLabel: "Unlock CRL Regeneration",
-          title: "Regenerate CRL",
+          title: "重新生成 CRL",
           description:
-            "Regenerating a CRL on demand is included with the Enterprise plan. Review the plan to continue."
+            "按需重新生成 CRL 包含在企业版套餐中。请查看套餐以继续。"
         },
         paywallKey: "cert-manager.ca-crl-regenerate"
       });
@@ -82,7 +82,7 @@ export const CaCrlsSection = ({ caId }: Props) => {
       { caId },
       {
         onSuccess: () => {
-          createNotification({ text: "CRL regenerated", type: "success" });
+          createNotification({ text: "CRL 已重新生成", type: "success" });
           setIsConfirmOpen(false);
         }
       }
@@ -92,8 +92,8 @@ export const CaCrlsSection = ({ caId }: Props) => {
     <>
       <Card className="w-full">
         <CardHeader className="border-b">
-          <CardTitle>CA Certificate Revocation Lists (CRLs)</CardTitle>
-          <CardDescription>Each CRL is regenerated automatically before it expires</CardDescription>
+          <CardTitle>CA 证书吊销列表 (CRL)</CardTitle>
+          <CardDescription>每个 CRL 都会在过期前自动重新生成</CardDescription>
           {Boolean(caCrls?.length) && (
             <CardAction>
               <ProjectPermissionCan
@@ -112,13 +112,13 @@ export const CaCrlsSection = ({ caId }: Props) => {
                           onClick={handleRegenerateClick}
                         >
                           <RefreshCwIcon />
-                          Regenerate CRL
+                          重新生成 CRL
                         </Button>
                       </span>
                     </TooltipTrigger>
                     {!isAllowed && (
                       <TooltipContent side="left">
-                        You don&apos;t have permission to edit this CA
+                        您无权编辑此 CA
                       </TooltipContent>
                     )}
                     {isAllowed && regenerateBlockedReason && (
@@ -142,21 +142,20 @@ export const CaCrlsSection = ({ caId }: Props) => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Regenerate CRL</AlertDialogTitle>
+            <AlertDialogTitle>重新生成 CRL</AlertDialogTitle>
             <AlertDialogDescription>
-              A new CRL with the current list of revoked certificates replaces the one at the same
-              URL.
+              包含当前已吊销证书列表的新 CRL 将替换同一 URL 处的旧列表。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button
               variant="project"
               size="sm"
               isPending={regenerateCaCrl.isPending}
               onClick={handleConfirm}
             >
-              Regenerate CRL
+              重新生成 CRL
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

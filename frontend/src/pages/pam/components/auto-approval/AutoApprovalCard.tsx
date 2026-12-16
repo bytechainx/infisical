@@ -29,10 +29,9 @@ export const AutoApprovalCard = ({
 }: Props) => (
   <Card>
     <CardHeader className="border-b">
-      <CardTitle className="text-base">Auto-Approval</CardTitle>
+      <CardTitle className="text-base">自动审批</CardTitle>
       <CardDescription>
-        Requests that pass a rule are approved automatically if the account&apos;s template allows
-        auto-approval. Other requests wait for the approvers below.
+        如果账户模板允许自动审批，通过规则的请求将自动批准。其余请求将等待下方的审批人处理。
       </CardDescription>
     </CardHeader>
     <CardContent>

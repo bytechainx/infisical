@@ -69,7 +69,7 @@ export const SecretSyncStatusBadgeOverview = ({ environmentSlugs }: Props) => {
     if (runningSyncs.length > 0) {
       return {
         variant: "info",
-        label: runningSyncs.length === 1 ? "Syncing" : `Syncing (${runningSyncs.length})`,
+        label: runningSyncs.length === 1 ? "同步中" : `正在同步（${runningSyncs.length}）`,
         Icon: RefreshCwIcon,
         isAnimated: true,
         popoverTitle: "Currently Syncing"
@@ -79,7 +79,7 @@ export const SecretSyncStatusBadgeOverview = ({ environmentSlugs }: Props) => {
     if (failedSyncs.length > 0) {
       return {
         variant: "danger",
-        label: failedSyncs.length === 1 ? "Sync Failed" : `Sync Failed (${failedSyncs.length})`,
+        label: failedSyncs.length === 1 ? "同步失败" : `同步失败（${failedSyncs.length}）`,
         Icon: AlertTriangleIcon,
         isAnimated: false,
         popoverTitle: "Failed Syncs"
@@ -89,7 +89,7 @@ export const SecretSyncStatusBadgeOverview = ({ environmentSlugs }: Props) => {
     if (succeededSyncs.length > 0) {
       return {
         variant: "success",
-        label: "Synced",
+        label: "已同步",
         Icon: CheckIcon,
         isAnimated: false,
         popoverTitle: "All Syncs Succeeded"
@@ -124,9 +124,9 @@ export const SecretSyncStatusBadgeOverview = ({ environmentSlugs }: Props) => {
             <TableRow>
               <TableHead className="w-[15%] shadow-[inset_0_-1px_0_var(--color-border)]" />
               <TableHead className="w-[85%] shadow-[inset_0_-1px_0_var(--color-border)]">
-                Name
+                名称
               </TableHead>
-              <TableHead className="shadow-[inset_0_-1px_0_var(--color-border)]">Status</TableHead>
+              <TableHead className="shadow-[inset_0_-1px_0_var(--color-border)]">状态</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -134,7 +134,7 @@ export const SecretSyncStatusBadgeOverview = ({ environmentSlugs }: Props) => {
               <TableRow key={sync.id} linked>
                 <TableCell>
                   <ProviderIcon
-                    alt={`${SECRET_SYNC_MAP[sync.destination].name} sync`}
+                    alt={`${SECRET_SYNC_MAP[sync.destination].name} 同步`}
                     icon={SECRET_SYNC_MAP[sync.destination].image}
                     className="h-5 w-5"
                   />

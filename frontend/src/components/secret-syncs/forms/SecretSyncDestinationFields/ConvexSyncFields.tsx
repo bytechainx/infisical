@@ -46,7 +46,7 @@ export const ConvexSyncFields = () => {
               id="secret-sync-convex-deployment-label"
               htmlFor="secret-sync-convex-deployment"
             >
-              Deployment
+              部署
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -64,10 +64,10 @@ export const ConvexSyncFields = () => {
                   onChange(option?.name ?? "");
                 }}
                 options={deployments}
-                placeholder="Select a deployment..."
+                placeholder="选择部署..."
                 emptyMessage={
                   deploymentsError
-                    ? "Unable to load Convex deployments. Check the connection's access token."
+                    ? "无法加载 Convex 部署。请检查该连接的访问令牌。"
                     : undefined
                 }
                 getOptionLabel={(option) =>

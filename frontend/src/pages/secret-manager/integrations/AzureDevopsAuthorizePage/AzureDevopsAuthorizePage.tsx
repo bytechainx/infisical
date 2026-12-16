@@ -72,7 +72,7 @@ export const AzureDevopsAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Azure DevOps Integration" />
+      <PageTitle title="授权 Azure DevOps 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -80,13 +80,12 @@ export const AzureDevopsAuthorizePage = () => {
               src="/images/integrations/Microsoft Azure.png"
               height={35}
               width={35}
-              alt="Azure DevOps logo"
+              alt="Azure DevOps 徽标"
             />
-            <span>Azure DevOps Integration</span>
+            <span>Azure DevOps 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding the details below, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加以下详细信息后，系统将提示您为特定的 Infisical 项目和环境配置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -96,7 +95,7 @@ export const AzureDevopsAuthorizePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -106,7 +105,7 @@ export const AzureDevopsAuthorizePage = () => {
           {" "}
           <Field data-invalid={apiKeyErrorText !== ""}>
             <FieldLabel htmlFor="azuredevops-azure-devops-api-token">
-              Azure DevOps API Token
+              Azure DevOps API 令牌
             </FieldLabel>
             <Input
               placeholder=""
@@ -126,15 +125,15 @@ export const AzureDevopsAuthorizePage = () => {
           </Field>
           <Field data-invalid={apiKeyErrorText !== ""}>
             <FieldLabel htmlFor="azuredevops-azure-devops-organization-name">
-              Azure DevOps Organization Name
+              Azure DevOps 组织名称
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button type="button" aria-label="More information">
+                  <button type="button" aria-label="更多信息">
                     ?
                   </button>
                 </TooltipTrigger>
                 <TooltipContent>
-                  This is the slug of the organization. An example would be &apos;my-acme-org&apos;
+                  这是组织的唯一标识符（Slug），例如 'my-acme-org'
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -159,7 +158,7 @@ export const AzureDevopsAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Azure DevOps
+            连接到 Azure DevOps
           </Button>
         </CardFooter>
       </Card>

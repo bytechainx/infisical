@@ -21,24 +21,24 @@ const PREFERENCES: {
 }[] = [
   {
     key: "autoCapitalization",
-    title: "Enforce capitalization",
-    description: "Secret keys are saved in uppercase.",
-    label: "Auto capitalization",
+    title: "强制大写",
+    description: "密钥将以大写形式保存。",
+    label: "自动大写",
     fallback: false
   },
   {
     key: "enforceEncryptedSecretManagerSecretMetadata",
-    title: "Enforce encrypted metadata",
+    title: "强制加密元数据",
     description:
-      "Secrets can only have encrypted metadata. Unencrypted metadata fields are rejected.",
-    label: "Enforced encrypted metadata",
+      "密钥只能包含已加密的元数据。未加密的元数据字段将被拒绝。",
+    label: "强制加密元数据",
     fallback: false
   },
   {
     key: "secretSharing",
-    title: "Allow secret sharing",
-    description: "Members can securely share secrets with each other.",
-    label: "Secret sharing",
+    title: "允许共享密钥",
+    description: "成员之间可以安全地共享密钥。",
+    label: "密钥共享",
     fallback: true
   }
 ];

@@ -48,11 +48,11 @@ import { WorkflowSheet, type WorkflowSheetState } from "./workflow-sheet";
 const Status = ({ status }: { status: WorkflowIntegrationStatus }) =>
   status === WorkflowIntegrationStatus.Installed ? (
     <Badge tone="ok" dot>
-      Installed
+      已安装
     </Badge>
   ) : (
     <Badge tone="warn" dot>
-      Pending
+      待处理
     </Badge>
   );
 
@@ -66,7 +66,7 @@ const AddMenu = ({
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
       <Button variant="accent" icon="plus" disabledReason={canCreate ? undefined : RESTRICTED}>
-        Add integration
+        添加集成
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
@@ -192,7 +192,7 @@ export const WorkflowIntegrationsTab = () => {
   const columns: DataTableColumn<WorkflowIntegration>[] = [
     {
       id: "slug",
-      header: "Alias",
+      header: "别名",
       primary: true,
       sortable: true,
       grow: true,
@@ -202,7 +202,7 @@ export const WorkflowIntegrationsTab = () => {
           <span className="truncate">{row.slug}</span>
           {row.description && (
             <Tooltip content={row.description}>
-              <Icon name="info" size={14} aria-label="Description" className="shrink-0" />
+              <Icon name="info" size={14} aria-label="描述" className="shrink-0" />
             </Tooltip>
           )}
         </Inline>
@@ -210,7 +210,7 @@ export const WorkflowIntegrationsTab = () => {
     },
     {
       id: "platform",
-      header: "Provider",
+      header: "提供商",
       sortable: true,
       width: 200,
       text: (row) => PLATFORM_NAMES[row.integration],
@@ -223,7 +223,7 @@ export const WorkflowIntegrationsTab = () => {
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       sortable: true,
       width: 140,
       text: (row) => row.status,
@@ -236,12 +236,12 @@ export const WorkflowIntegrationsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Workflow integration filters"
+        label="工作流集成筛选条件"
         editor="batched"
         fields={[
           {
             key: "platform",
-            label: "Provider",
+            label: "提供商",
             type: "multi-select",
             options: PLATFORMS.map((platform) => ({
               value: platform,
@@ -254,8 +254,8 @@ export const WorkflowIntegrationsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search workflow integrations"
-            placeholder="Search by alias, description or provider"
+            aria-label="搜索工作流集成"
+            placeholder="按别名、描述或提供程序搜索"
             slashShortcut
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -264,7 +264,7 @@ export const WorkflowIntegrationsTab = () => {
         actions={<AddMenu canCreate={canCreate} onAdd={add} />}
       />
       <DataTable
-        label="Workflow integrations"
+        label="工作流集成"
         rows={visible}
         loading={isPending || permissionPending}
         columns={columns}
@@ -273,17 +273,17 @@ export const WorkflowIntegrationsTab = () => {
         sort={sort}
         onSortChange={setSort}
         rowActions={{
-          inline: [{ label: "Edit details", icon: "pencil", onSelect: edit }],
+          inline: [{ label: "编辑详情", icon: "pencil", onSelect: edit }],
           menuDisabledReason: (row) => (busyId === row.id ? "Working on it" : undefined),
           renderMenu: (row) => (
             <>
-              <DropdownMenuItem onSelect={() => edit(row)}>Edit details</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => edit(row)}>编辑详情</DropdownMenuItem>
               {row.integration === WorkflowIntegrationPlatform.SLACK && (
                 <DropdownMenuItem
                   disabledReason={canCreate ? undefined : RESTRICTED}
                   onSelect={() => reinstall(row)}
                 >
-                  Reinstall
+                  重新安装
                 </DropdownMenuItem>
               )}
               {row.integration === WorkflowIntegrationPlatform.MICROSOFT_TEAMS && (
@@ -291,7 +291,7 @@ export const WorkflowIntegrationsTab = () => {
                   disabledReason={canEdit ? undefined : RESTRICTED}
                   onSelect={() => checkInstallation(row)}
                 >
-                  Check installation status
+                  检查安装状态
                 </DropdownMenuItem>
               )}
               <DropdownMenuSeparator />
@@ -300,7 +300,7 @@ export const WorkflowIntegrationsTab = () => {
                 disabledReason={canDelete ? undefined : RESTRICTED}
                 onSelect={() => setDeleting(row)}
               >
-                Delete integration
+                删除集成
               </DropdownMenuItem>
             </>
           )
@@ -317,8 +317,8 @@ export const WorkflowIntegrationsTab = () => {
           ) : (
             <EmptyState
               icon="bell"
-              title="No workflow integrations yet"
-              description="Send access requests and approval notifications to Slack or Microsoft Teams."
+              title="暂无工作流集成"
+              description="将访问请求与审批通知发送至 Slack 或 Microsoft Teams。"
               actions={
                 <>
                   {PLATFORMS.map((platform, index) => (
@@ -329,7 +329,7 @@ export const WorkflowIntegrationsTab = () => {
                       disabledReason={canCreate ? undefined : RESTRICTED}
                       onClick={() => add(platform)}
                     >
-                      Add {PLATFORM_NAMES[platform]}
+                      添加 {PLATFORM_NAMES[platform]}
                     </Button>
                   ))}
                 </>
@@ -346,24 +346,24 @@ export const WorkflowIntegrationsTab = () => {
       >
         <AlertDialogContent
           tone="danger"
-          confirmText="delete"
+          confirmText="删除"
           pending={deletePending || (Boolean(slackDeleteId) && slackAlertCountPending)}
         >
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete integration {deleting?.slug}?</AlertDialogTitle>
+            <AlertDialogTitle>删除集成 {deleting?.slug}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Projects using this integration will stop sending notifications to it.
-              {slackAlertWarning} This can&apos;t be undone.
+              使用此集成的项目将停止向其发送通知。
+              {slackAlertWarning} 此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={deletePending}
               onClick={confirmDelete}
             >
-              Delete integration
+              删除集成
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -33,12 +33,12 @@ export const SecretScanningScanStatusBadge = ({
           <Badge asChild variant="danger">
             <button
               type="button"
-              aria-label="Scan error: failure reason"
+              aria-label="扫描错误：失败原因"
               onClick={(event) => event.stopPropagation()}
               className="outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <XIcon />
-              Scan Error
+              扫描错误
             </button>
           </Badge>
         </TooltipTrigger>
@@ -47,14 +47,14 @@ export const SecretScanningScanStatusBadge = ({
             <div>
               <div className="mb-2 flex self-start text-danger">
                 <XIcon aria-hidden className="mr-1.5 ml-1 size-3.5" />
-                <div className="text-xs">Failure Reason</div>
+                <div className="text-xs">失败原因</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs break-words">
                 {errorMessage}
               </div>
               {scannedAt && (
                 <div className="mt-1 text-xs text-muted">
-                  Attempted {formatDistance(new Date(scannedAt), new Date(), { addSuffix: true })}
+                  已尝试 {formatDistance(new Date(scannedAt), new Date(), { addSuffix: true })}
                 </div>
               )}
             </div>
@@ -68,7 +68,7 @@ export const SecretScanningScanStatusBadge = ({
     return (
       <Badge variant="neutral">
         <ClockIcon />
-        Queued
+        排队中
       </Badge>
     );
   }
@@ -77,7 +77,7 @@ export const SecretScanningScanStatusBadge = ({
     return (
       <Badge variant="info">
         <RotateCwIcon className="animate-spin" />
-        Scanning
+        扫描中
       </Badge>
     );
   }
@@ -85,7 +85,7 @@ export const SecretScanningScanStatusBadge = ({
   return (
     <Badge variant="success">
       <CheckIcon />
-      Complete
+      完成
     </Badge>
   );
 };

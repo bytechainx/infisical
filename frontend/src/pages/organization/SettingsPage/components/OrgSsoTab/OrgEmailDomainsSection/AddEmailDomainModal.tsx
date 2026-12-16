@@ -24,9 +24,9 @@ const addDomainFormSchema = z.object({
     .string()
     .trim()
     .toLowerCase()
-    .min(1, "Domain is required")
+    .min(1, "域名为必填项")
     .refine((val) => val.includes(".") && !val.startsWith(".") && !val.endsWith("."), {
-      message: "Please provide a valid domain name (e.g., company.com)"
+      message: "请提供有效的域名（例如 company.com）"
     })
 });
 
@@ -55,7 +55,7 @@ export const AddEmailDomainModal = ({
     try {
       const emailDomain = await createEmailDomain({ domain });
       createNotification({
-        text: "Email domain added. Follow the DNS verification steps to complete setup.",
+        text: "邮箱域名已添加。请按照 DNS 验证步骤完成设置。",
         type: "success"
       });
       handlePopUpClose("addDomain");
@@ -63,7 +63,7 @@ export const AddEmailDomainModal = ({
       onCreated?.(emailDomain);
     } catch (error) {
       createNotification({
-        text: (error as Error)?.message || "Failed to add email domain",
+        text: (error as Error)?.message || "添加邮箱域名失败",
         type: "error"
       });
     }
@@ -79,8 +79,8 @@ export const AddEmailDomainModal = ({
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add email domain</DialogTitle>
-          <DialogDescription>Add a domain to verify ownership via DNS.</DialogDescription>
+          <DialogTitle>添加邮箱域名</DialogTitle>
+          <DialogDescription>添加域名以通过 DNS 验证所有权。</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
           <Controller
@@ -89,7 +89,7 @@ export const AddEmailDomainModal = ({
             name="domain"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="domain">Domain</FieldLabel>
+                <FieldLabel htmlFor="domain">域名</FieldLabel>
                 <Input id="domain" placeholder="company.com" isError={Boolean(error)} {...field} />
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -97,10 +97,10 @@ export const AddEmailDomainModal = ({
           />
           <DialogFooter>
             <Button variant="ghost" type="button" onClick={() => handlePopUpClose("addDomain")}>
-              Cancel
+              取消
             </Button>
             <Button variant="org" type="submit" isPending={isPending} isDisabled={isPending}>
-              Add Domain
+              添加域名
             </Button>
           </DialogFooter>
         </form>

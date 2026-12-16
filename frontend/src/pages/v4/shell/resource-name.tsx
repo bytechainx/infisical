@@ -23,7 +23,7 @@ export const nameLabel = ({ id, name, pending }: ResourceName, noun: string): Re
     return (
       <>
         <Skeleton className={styles.nameSkeleton} />
-        <span className="sr-only">Loading {noun}</span>
+        <span className="sr-only">加载中 {noun}</span>
       </>
     );
   return (

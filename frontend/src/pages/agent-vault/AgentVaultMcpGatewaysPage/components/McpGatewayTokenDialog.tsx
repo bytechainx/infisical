@@ -95,9 +95,9 @@ export const McpGatewayTokenDialog = ({ mcpGatewayToken, onOpenChange }: Props) 
     <Dialog open={Boolean(mcpGatewayToken)} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl" onInteractOutside={(event) => event.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>MCP Gateway Token</DialogTitle>
+          <DialogTitle>MCP 网关令牌</DialogTitle>
           <DialogDescription>
-            Start the MCP gateway with this token. You can run it on as many machines as you need.
+            使用此令牌启动 MCP 网关。您可以根据需要在任意多台机器上运行。
           </DialogDescription>
         </DialogHeader>
 
@@ -105,22 +105,21 @@ export const McpGatewayTokenDialog = ({ mcpGatewayToken, onOpenChange }: Props) 
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              This token is shown only once. It works until you rotate it or revoke the MCP
-              gateway&apos;s access.
+              此令牌仅显示一次。在您轮换令牌或撤销 MCP 网关的访问权限之前，它一直有效。
             </AlertDescription>
           </Alert>
 
-          <CodeBlock value={token} label="MCP gateway token" />
+          <CodeBlock value={token} label="MCP 网关令牌" />
 
           <Tabs defaultValue="cli">
-            <TabsList variant="av" aria-label="Deployment target">
+            <TabsList variant="av" aria-label="部署目标">
               <TabsTrigger value="cli">CLI</TabsTrigger>
               <TabsTrigger value="systemd">systemd</TabsTrigger>
               <TabsTrigger value="docker">Docker</TabsTrigger>
               <TabsTrigger value="kubernetes">Kubernetes</TabsTrigger>
             </TabsList>
             <TabsContent value="cli">
-              <CodeBlock value={cliCommand(token, siteUrl)} label="Command" />
+              <CodeBlock value={cliCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="systemd" className="flex flex-col gap-4">
               <CodeBlock
@@ -133,28 +132,27 @@ export const McpGatewayTokenDialog = ({ mcpGatewayToken, onOpenChange }: Props) 
               />
             </TabsContent>
             <TabsContent value="docker">
-              <CodeBlock value={dockerCommand(token, siteUrl)} label="Command" />
+              <CodeBlock value={dockerCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="kubernetes">
-              <CodeBlock value={kubernetesManifest(token, siteUrl)} label="Manifest" />
+              <CodeBlock value={kubernetesManifest(token, siteUrl)} label="清单" />
             </TabsContent>
           </Tabs>
 
           <p className="text-sm text-label">
-            Point <code className="font-mono">{mcpGatewayToken?.mcpGateway.publicUrl}</code> at port
-            17324 on this machine. It shows Healthy once it connects.
+            点 <code className="font-mono">{mcpGatewayToken?.mcpGateway.publicUrl}</code> 位于本机的 17324 端口。连接成功后将显示为“健康”。
           </p>
 
           <p className="text-xs text-accent">
-            Serve TLS with <code className="font-mono">--tls-cert</code> and{" "}
-            <code className="font-mono">--tls-key</code>, or put a TLS terminator in front and pass{" "}
+            使用以下方式提供 TLS <code className="font-mono">--tls-cert</code> 和{" "}
+            <code className="font-mono">--tls-key</code>，或者在前端部署 TLS 终结器并传递{" "}
             <code className="font-mono">--tls-enabled=false</code>.
           </p>
         </div>
 
         <DialogFooter>
           <Button variant="av" onClick={() => onOpenChange(false)}>
-            Done
+            完成
           </Button>
         </DialogFooter>
       </DialogContent>

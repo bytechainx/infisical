@@ -11,6 +11,6 @@ export const Route = createFileRoute(
   component: AgentVaultProxiesPage,
   validateSearch: zodValidator(agentVaultCreateIntentSearchParams),
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Proxies" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "代理" }] };
   }
 });

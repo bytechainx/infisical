@@ -74,7 +74,7 @@ export function PkiSyncConnectionField({ onChange }: { onChange?: () => void }) 
         help="App connections can also be created from Certificate Management settings."
         description={
           !isPending && !options.length && !create.footer
-            ? `You don't have access to any ${appNames} connections. Ask an admin to create one.`
+            ? `您没有任何 ${appNames} 连接的访问权限。请联系管理员创建。`
             : undefined
         }
         error={field.error}
@@ -84,8 +84,8 @@ export function PkiSyncConnectionField({ onChange }: { onChange?: () => void }) 
           value={field.value?.id ?? ""}
           selectedLabel={field.value?.name}
           loading={isPending}
-          placeholder="Select a connection"
-          emptyText={`No ${appNames} connections yet.`}
+          placeholder="选择连接"
+          emptyText={`暂无 ${appNames} 连接。`}
           invalid={Boolean(field.error)}
           options={options.map((connection) => ({
             value: connection.id,

@@ -64,10 +64,10 @@ type Open =
 
 const operationsByUsage = {
   [KmsKeyUsage.ENCRYPT_DECRYPT]: [
-    { kind: "encrypt", label: "Encrypt data", icon: <Icon name="lock" />, permission: "encrypt" },
+    { kind: "encrypt", label: "加密数据", icon: <Icon name="lock" />, permission: "encrypt" },
     {
       kind: "decrypt",
-      label: "Decrypt data",
+      label: "解密数据",
       icon: <Icon icon={LockOpenIcon} />,
       permission: "decrypt"
     }
@@ -75,22 +75,22 @@ const operationsByUsage = {
   [KmsKeyUsage.SIGN_VERIFY]: [
     {
       kind: "sign",
-      label: "Sign data",
+      label: "签名数据",
       icon: <Icon icon={FileSignatureIcon} />,
       permission: "sign"
     },
-    { kind: "verify", label: "Verify data", icon: <Icon name="check-c" />, permission: "verify" }
+    { kind: "verify", label: "验证数据", icon: <Icon name="check-c" />, permission: "verify" }
   ],
   [KmsKeyUsage.GENERATE_VERIFY_MAC]: [
     {
       kind: "generateMac",
-      label: "Generate MAC",
+      label: "生成 MAC",
       icon: <Icon icon={FileSignatureIcon} />,
       permission: "generateMac"
     },
     {
       kind: "verifyMac",
-      label: "Verify MAC",
+      label: "验证 MAC",
       icon: <Icon name="check-c" />,
       permission: "verifyMac"
     }
@@ -161,18 +161,18 @@ const KeyMenu = ({
             onSelect={onTogglePublish}
           >
             <Icon name="globe" />
-            {item.isPublicKeyPublished ? "Unpublish public key" : "Publish public key"}
+            {item.isPublicKeyPublished ? "取消发布公钥" : "发布公钥"}
           </DropdownMenuItem>
           {isServed(item) && item.jwksUrl && (
             <DropdownMenuItem onSelect={() => item.jwksUrl && copy(item.jwksUrl, "JWKS URL")}>
               <Icon name="link" />
-              Copy JWKS URL
+              复制 JWKS URL
             </DropdownMenuItem>
           )}
           {isServed(item) && (
             <DropdownMenuItem onSelect={() => item.kid && copy(item.kid, "kid")}>
               <Icon name="copy" />
-              Copy kid
+              复制 kid
             </DropdownMenuItem>
           )}
         </>
@@ -183,11 +183,11 @@ const KeyMenu = ({
         onSelect={() => onOpen("export")}
       >
         <Icon name="download" />
-        Export key
+        导出密钥
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={editReason} onSelect={() => onOpen("edit")}>
         <Icon name="pencil" />
-        Edit key
+        编辑密钥
       </DropdownMenuItem>
       {item.keyUsage === KmsKeyUsage.ENCRYPT_DECRYPT && (
         <DropdownMenuItem
@@ -195,12 +195,12 @@ const KeyMenu = ({
           onSelect={() => onOpen("rotate")}
         >
           <Icon name="sync" />
-          Rotate key
+          轮换密钥
         </DropdownMenuItem>
       )}
       <DropdownMenuItem disabledReason={editReason} onSelect={onToggle}>
         <Icon name={item.isDisabled ? "check-c" : "x"} />
-        {item.isDisabled ? "Enable key" : "Disable key"}
+        {item.isDisabled ? "启用密钥" : "禁用密钥"}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem
@@ -209,7 +209,7 @@ const KeyMenu = ({
         onSelect={() => onOpen("delete")}
       >
         <Icon name="trash" />
-        Delete key
+        删除密钥
       </DropdownMenuItem>
     </>
   );
@@ -224,7 +224,7 @@ const KeyId = ({ id }: { id: string }) => {
           <MiddleTruncate mono keepEnd={4} text={id} title={false} tabIndex={0} />
         </Tooltip>
       </div>
-      <Tooltip content={copied ? "Copied" : "Copy key ID"} side="top">
+      <Tooltip content={copied ? "已复制" : "复制密钥 ID"} side="top">
         <Button
           variant="ghost"
           size="icon-xs"
@@ -237,7 +237,7 @@ const KeyId = ({ id }: { id: string }) => {
             window.setTimeout(() => setCopied(false), 1200);
           }}
         >
-          Copy key ID
+          复制密钥 ID
         </Button>
       </Tooltip>
     </Inline>
@@ -299,7 +299,7 @@ const iconStyle = { display: "inline-flex", flexShrink: 0 } as const;
 const columns: DataTableColumn<TCmek>[] = [
   {
     id: "name",
-    header: "Name",
+    header: "名称",
     primary: true,
     sortable: true,
     grow: true,
@@ -316,8 +316,8 @@ const columns: DataTableColumn<TCmek>[] = [
           </Tooltip>
         )}
         {!r.isExportable && (
-          <Tooltip content="Created as non-exportable" side="top">
-            <span aria-label="Not exportable" role="img" style={iconStyle}>
+          <Tooltip content="创建为不可导出" side="top">
+            <span aria-label="不可导出" role="img" style={iconStyle}>
               <Icon name="lock" size="var(--cipher-size-icon-small)" />
             </span>
           </Tooltip>
@@ -327,42 +327,42 @@ const columns: DataTableColumn<TCmek>[] = [
   },
   {
     id: "id",
-    header: "Key ID",
+    header: "密钥 ID",
     width: 196,
     maxWidth: 196,
     text: (r) => r.id,
     render: (r) => <KeyId id={r.id} />
   },
-  { id: "usage", header: "Key usage", width: 172, render: (r) => usageLabel[r.keyUsage] },
+  { id: "usage", header: "密钥用途", width: 172, render: (r) => usageLabel[r.keyUsage] },
   {
     id: "algorithm",
-    header: "Algorithm",
+    header: "算法",
     width: 128,
     render: (r) => algorithmLabel(r.algorithm)
   },
   {
     id: "status",
-    header: "Status",
+    header: "状态",
     width: 160,
     render: (r) => (
       <Inline gap={4} align="center" wrap={false}>
         {r.isDisabled ? (
-          <Badge tone="outline">Disabled</Badge>
+          <Badge tone="outline">已禁用</Badge>
         ) : (
           <Badge tone="ok" dot>
-            Active
+            启用
           </Badge>
         )}
         {isServed(r) && (
           <Badge reason={r.jwksUrl ?? "Public key published"} tone="info">
-            Public
+            公开
           </Badge>
         )}
       </Inline>
     )
   },
-  { id: "version", header: "Version", width: 88, render: (r) => `v${r.version}` },
-  { id: "created", header: "Created", width: 104, render: (r) => r.createdAt.slice(0, 10) }
+  { id: "version", header: "版本", width: 88, render: (r) => `v${r.version}` },
+  { id: "created", header: "已创建", width: 104, render: (r) => r.createdAt.slice(0, 10) }
 ];
 
 const lastPageWithRows = ({
@@ -421,7 +421,7 @@ const OverviewPageContent = () => {
   });
   if (lastFilledPage !== page) setPage(lastFilledPage);
 
-  if (permissions.isPending) return <Loader size="page" label="Loading keys" />;
+  if (permissions.isPending) return <Loader size="page" label="正在加载密钥" />;
   if (!permissions.read)
     return (
       <AccessRestricted
@@ -484,8 +484,8 @@ const OverviewPageContent = () => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Keys"
-          description="Encryption, signing, and MAC keys for this project."
+          title="密钥"
+          description="此项目的加密、签名和 MAC 密钥。"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/documentation/platform/kms/keys"
@@ -500,7 +500,7 @@ const OverviewPageContent = () => {
                 disabledReason={createReason}
                 onClick={() => setOpen({ kind: "import" })}
               >
-                Import keys
+                导入密钥
               </Button>
               <Button
                 variant="accent"
@@ -508,15 +508,15 @@ const OverviewPageContent = () => {
                 disabledReason={createReason}
                 onClick={() => setOpen({ kind: "create" })}
               >
-                Create key
+                创建密钥
               </Button>
             </>
           }
         />
         <FilterBar
-          label="Key filters"
+          label="密钥筛选条件"
           searchLabel="Search keys"
-          searchPlaceholder="Search keys by name or ID"
+          searchPlaceholder="按名称或 ID 搜索密钥"
           searchValue={search}
           onSearchChange={(value) => {
             setSearch(value);
@@ -524,7 +524,7 @@ const OverviewPageContent = () => {
           }}
         />
         <DataTable
-          label={projectName ? `Keys in ${projectName}` : "Keys"}
+          label={projectName ? `${projectName} 中的密钥` : "密钥"}
           rows={keys}
           columns={columns}
           loading={isPending}
@@ -551,7 +551,7 @@ const OverviewPageContent = () => {
           selectedIds={selected}
           onSelectionChange={(ids) => {
             if (ids.length > MAX_SELECTED) {
-              toast({ tone: "bad", title: `Select at most ${MAX_SELECTED} keys to export` });
+              toast({ tone: "bad", title: `最多选择 ${MAX_SELECTED} 个密钥进行导出` });
               setSelected(ids.slice(0, MAX_SELECTED));
               return;
             }
@@ -571,14 +571,14 @@ const OverviewPageContent = () => {
               <EmptyState
                 size="sm"
                 icon="key"
-                title="No keys yet"
+                title="暂无密钥"
                 actions={
                   <Button
                     icon="plus"
                     disabledReason={createReason}
                     onClick={() => setOpen({ kind: "create" })}
                   >
-                    Create key
+                    创建密钥
                   </Button>
                 }
               />
@@ -587,7 +587,7 @@ const OverviewPageContent = () => {
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Key pages"
+                label="关键页面"
                 variant="compact"
                 page={page}
                 onPageChange={changePage}
@@ -610,7 +610,7 @@ const OverviewPageContent = () => {
               noun="keys"
               actions={[
                 {
-                  label: "Export",
+                  label: "导出",
                   icon: "download",
                   loading: bulkExport.isPending,
                   disabledReason: permissions.exportPrivateKey ? undefined : RESTRICTED,

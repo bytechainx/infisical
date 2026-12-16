@@ -33,7 +33,7 @@ export const PkiAlertsSection = () => {
     });
 
     createNotification({
-      text: "Successfully deleted alert",
+      text: "成功删除告警",
       type: "success"
     });
 
@@ -44,9 +44,9 @@ export const PkiAlertsSection = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Alerts <Badge variant="neutral">Legacy</Badge>
+          告警 <Badge variant="neutral">旧版</Badge>
         </CardTitle>
-        <CardDescription>Create new alerts inside an Application.</CardDescription>
+        <CardDescription>在应用内创建新告警。</CardDescription>
       </CardHeader>
       <CardContent>
         <PkiAlertsTable handlePopUpOpen={handlePopUpOpen} />
@@ -54,10 +54,8 @@ export const PkiAlertsSection = () => {
       <PkiAlertModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deletePkiAlert.isOpen}
-        description="This action is irreversible."
-        title={`Are you sure you want to remove the alert ${
-          (popUp?.deletePkiAlert?.data as { name: string })?.name || ""
-        }?`}
+        description="此操作不可逆。"
+        title={`确定要移除告警 ${(popUp?.deletePkiAlert?.data as { name: string })?.name || ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deletePkiAlert", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>

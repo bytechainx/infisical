@@ -16,8 +16,8 @@ export const SpaceliftSyncDestinationSchema = BaseSecretSyncSchema(
     destination: z.literal(SecretSync.Spacelift),
     destinationConfig: z
       .object({
-        contextId: z.string().trim().min(1, "Context ID required"),
-        contextName: z.string().trim().min(1, "Context name required"),
+        contextId: z.string().trim().min(1, "上下文 ID 为必填项"),
+        contextName: z.string().trim().min(1, "上下文名称为必填项"),
         configType: z.nativeEnum(SpaceliftConfigType),
         mountPath: z.string().trim().optional(),
         fileMountFormat: z.nativeEnum(SpaceliftFileMountFormat).optional()

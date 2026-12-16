@@ -109,12 +109,12 @@ const signInOf = (
     return {
       tone: "bad",
       icon: "lock",
-      label: `${locked.map(authMethodName).join(", ")} locked out`
+      label: `${locked.map(authMethodName).join(", ")} 已被锁定`
     };
   if (!row.identity.authMethods.length)
-    return { tone: "warn", icon: "alert", label: "No auth method" };
-  if (!row.lastLoginTime) return { tone: "neutral", icon: "info", label: "Never signed in" };
-  return { tone: "ok", icon: "check-c", label: "Signed in" };
+    return { tone: "warn", icon: "alert", label: "无身份验证方式" };
+  if (!row.lastLoginTime) return { tone: "neutral", icon: "info", label: "从未登录" };
+  return { tone: "ok", icon: "check-c", label: "已登录" };
 };
 
 const authIdentityOf = (row: Row): AuthIdentity => ({
@@ -158,7 +158,7 @@ const AuthMethodsSubmenu = ({
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>
         <Icon name="key" />
-        Manage auth methods
+        管理身份验证方式
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
         {sortedMethods(identity.authMethods).map((method) => (
@@ -169,7 +169,7 @@ const AuthMethodsSubmenu = ({
         ))}
         <DropdownMenuItem disabledReason={canEditAuth ? undefined : RESTRICTED} onSelect={onAdd}>
           <Icon name="plus" />
-          Add auth method
+          添加认证方式
         </DropdownMenuItem>
       </DropdownMenuSubContent>
     </DropdownMenuSub>
@@ -192,15 +192,15 @@ export const RemoveIdentityDialog = ({
   const name = identity?.name ?? "machine identity";
   return (
     <AlertDialog open={Boolean(identity)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText={owned ? "delete" : "remove"}>
+      <AlertDialogContent tone="danger" confirmText={owned ? "删除" : "移除"}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {owned ? `Delete ${name}?` : `Remove ${name} from this sub-organization?`}
+            {owned ? `删除 ${name}？` : `确定要从此子组织中移除 ${name} 吗？`}
           </AlertDialogTitle>
-          <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+          <AlertDialogDescription>此操作无法撤销。</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -219,7 +219,7 @@ export const RemoveIdentityDialog = ({
               }
             }}
           >
-            {owned ? "Delete" : "Remove"}
+            {owned ? "删除" : "移除"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -304,7 +304,7 @@ export const OrgIdentitiesTab = () => {
   const columns: DataTableColumn<Row>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       primary: true,
       grow: true,
@@ -323,7 +323,7 @@ export const OrgIdentitiesTab = () => {
             {row.identity.name}
             {locked.length > 0 && (
               <span className={styles.linkBadges}>
-                <LockBadge label={`Locked out: ${locked.map(authMethodName).join(", ")}`} />
+                <LockBadge label={`已锁定：${locked.map(authMethodName).join(", ")}`} />
               </span>
             )}
           </RowLink>
@@ -332,20 +332,20 @@ export const OrgIdentitiesTab = () => {
     },
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       sortable: true,
       grow: true,
       render: (row) => <RoleBadges roles={row.roles} />
     },
     {
       id: "managedBy",
-      header: "Managed by",
+      header: "管理者",
       grow: true,
       render: (row) =>
         isProjectScoped(row) ? (
           <Badge tone="outline">
             <Icon name="folder" />
-            {row.project?.name ?? "Project"}
+            {row.project?.name ?? "项目"}
           </Badge>
         ) : (
           <Badge tone="outline">
@@ -356,14 +356,14 @@ export const OrgIdentitiesTab = () => {
     },
     {
       id: "authMethods",
-      header: "Auth methods",
+      header: "认证方式",
       grow: true,
       maxWidth: 320,
       text: (row) => sortedMethods(row.identity.authMethods).map(authMethodName).join(", "),
       render: (row) => {
         const methods = sortedMethods(row.identity.authMethods);
         const [first, ...rest] = methods;
-        if (!first) return <Muted>None</Muted>;
+        if (!first) return <Muted>无</Muted>;
         if (!rest.length) return <ProviderLabel kind="identity-auth" value={first} />;
         return (
           <Tooltip content={methods.map(authMethodName).join(", ")}>
@@ -372,7 +372,7 @@ export const OrgIdentitiesTab = () => {
                 <ProviderLabel kind="identity-auth" value={first} />
               </InlineItem>
               <InlineItem shrink={false}>
-                <Badge tone="soft">+{rest.length} more</Badge>
+                <Badge tone="soft">+{rest.length} 更多</Badge>
               </InlineItem>
             </Inline>
           </Tooltip>
@@ -381,7 +381,7 @@ export const OrgIdentitiesTab = () => {
     },
     {
       id: "signIn",
-      header: "Sign-in",
+      header: "登录",
       text: (row) => signInOf(row).label,
       render: (row) => {
         const { tone, icon, label } = signInOf(row);
@@ -394,13 +394,13 @@ export const OrgIdentitiesTab = () => {
     },
     {
       id: "lastUsed",
-      header: "Last used",
+      header: "上次使用",
       sortable: true,
       text: (row) => lastUsedLabel(row.lastLoginTime),
       render: (row) =>
         row.lastLoginTime && row.lastLoginAuthMethod ? (
           <Tooltip
-            content={`Last login with ${authMethodName(row.lastLoginAuthMethod)}, ${formatDateTime(row.lastLoginTime)}`}
+            content={`上次使用 ${authMethodName(row.lastLoginAuthMethod)} 登录，${formatDateTime(row.lastLoginTime)}`}
           >
             <span>{lastUsedLabel(row.lastLoginTime)}</span>
           </Tooltip>
@@ -415,7 +415,7 @@ export const OrgIdentitiesTab = () => {
       isProjectScoped(row) ? (
         <DropdownMenuItem onSelect={() => openDetail(row)}>
           <Icon name="external" />
-          Open in project
+          在项目中打开
         </DropdownMenuItem>
       ) : (
         <>
@@ -424,7 +424,7 @@ export const OrgIdentitiesTab = () => {
             onSelect={() => openDetail(row)}
           >
             <Icon name="pencil" />
-            {isOwned(row) ? "Edit machine identity" : "Edit membership"}
+            {isOwned(row) ? "编辑机器身份" : "编辑成员资格"}
           </DropdownMenuItem>
           {isOwned(row) && (
             <AuthMethodsSubmenu
@@ -450,15 +450,15 @@ export const OrgIdentitiesTab = () => {
       )
   };
 
-  let empty = { title: "No machine identities have been added to this organization" };
-  if (scope === "project") empty = { title: "No project machine identities found" };
+  let empty = { title: "尚未向此组织添加任何机器身份" };
+  if (scope === "project") empty = { title: "未找到项目机器身份" };
   const allCount = (counts?.organization ?? 0) + (counts?.project ?? 0) || undefined;
 
   return (
     <Stack gap={32}>
       <Stack gap="toolbar">
         <FilterBar
-          label="Machine identity filters"
+          label="机器身份筛选条件"
           editor="batched"
           fields={[]}
           value={[]}
@@ -466,8 +466,8 @@ export const OrgIdentitiesTab = () => {
           search={
             <Input
               icon="search"
-              placeholder="Search machine identities by name or role..."
-              aria-label="Search machine identities by name or role"
+              placeholder="按名称或角色搜索机器身份..."
+              aria-label="按名称或角色搜索机器身份"
               slashShortcut
               value={search}
               onChange={(event) => {
@@ -480,16 +480,16 @@ export const OrgIdentitiesTab = () => {
             <>
               <Tabs
                 variant="segmented"
-                label="Machine identity scope"
+                label="机器身份作用域"
                 value={scope}
                 onChange={(value) => {
                   setScope(value as ScopeTab);
                   setPage(1);
                 }}
                 tabs={[
-                  { value: "organization", label: "Org", count: allCount && counts?.organization },
-                  { value: "project", label: "Project", count: allCount && counts?.project },
-                  { value: "all", label: "All", count: allCount }
+                  { value: "organization", label: "组织", count: allCount && counts?.organization },
+                  { value: "project", label: "项目", count: allCount && counts?.project },
+                  { value: "all", label: "全部", count: allCount }
                 ]}
               />
               <Button
@@ -498,13 +498,13 @@ export const OrgIdentitiesTab = () => {
                 disabledReason={canCreate ? undefined : RESTRICTED}
                 onClick={() => setCreating(true)}
               >
-                {isSubOrg ? "Add" : "Create"}
+                {isSubOrg ? "添加" : "创建"}
               </Button>
             </>
           }
         />
         <DataTable
-          label="Organization machine identities"
+          label="组织机器身份"
           rows={rows}
           columns={columns}
           rowActions={rowActions}
@@ -532,7 +532,7 @@ export const OrgIdentitiesTab = () => {
           pagination={
             !isPending && totalCount > 0 ? (
               <Pagination
-                label="Machine identity pages"
+                label="机器身份页面"
                 variant="compact"
                 page={page}
                 total={totalCount}

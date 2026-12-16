@@ -123,14 +123,14 @@ export const PaloAltoNetworksPkiSyncFields = ({
       {connectionId && isDetectingDevice && (
         <FieldDescription className="mb-4 flex items-center gap-2">
           <Spinner size="xs" />
-          Detecting device type...
+          正在检测设备类型...
         </FieldDescription>
       )}
       {connectionId && templatesData && (
         <FieldDescription className="mb-4">
           {templatesData.isPanorama
-            ? "Palo Alto Networks Panorama: Certificates are imported into the selected template."
-            : "Palo Alto Networks Firewall: Certificates are imported into the shared certificate store."}
+            ? "Palo Alto Networks Panorama：证书将导入所选模板中。"
+            : "Palo Alto Networks 防火墙：证书将导入共享证书存储中。"}
         </FieldDescription>
       )}
       {isPanorama && (
@@ -140,14 +140,13 @@ export const PaloAltoNetworksPkiSyncFields = ({
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="palo-alto-networks-template">
-                Template
+                模板
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Panorama delivers certificates to firewalls through templates. The sync stores
-                    certificates in this template.
+                    Panorama 通过模板向防火墙下发证书。此同步会将证书存储在该模板中。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -163,7 +162,7 @@ export const PaloAltoNetworksPkiSyncFields = ({
                 }}
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
-                placeholder="Select a template"
+                placeholder="选择模板"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />
@@ -174,14 +173,13 @@ export const PaloAltoNetworksPkiSyncFields = ({
       {withSslTlsServiceProfile && (
         <Field className="mb-4">
           <FieldLabel htmlFor="palo-alto-networks-ssl-tls-service-profile">
-            SSL/TLS Service Profile
+            SSL/TLS 服务配置文件
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                The sync imports the certificate and sets it as this profile&apos;s certificate. A
-                profile uses one certificate, and this sync holds one.
+                该同步会导入证书并将其设为该配置文件的证书。一个配置文件使用一个证书，且此同步持有一个证书。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>
@@ -218,10 +216,9 @@ export const PaloAltoNetworksPkiSyncFields = ({
             <Field className="mb-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="palo-alto-networks-push-to-devices">Push to Devices</Label>
+                  <Label htmlFor="palo-alto-networks-push-to-devices">推送至设备</Label>
                   <FieldDescription>
-                    Pushes every template stack that contains this template to its firewalls when a
-                    sync changes the template.
+                    当同步更改此模板时，将包含该模板的每个模板堆栈推送到其防火墙。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle

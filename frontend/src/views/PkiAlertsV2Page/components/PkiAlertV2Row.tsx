@@ -46,7 +46,7 @@ export const PkiAlertV2Row = ({ alert, onView, onDelete }: Props) => {
       </TableCell>
       <TableCell>
         <Badge variant={alert.enabled ? "success" : "neutral"}>
-          {alert.enabled ? "Enabled" : "Disabled"}
+          {alert.enabled ? "已启用" : "已禁用"}
         </Badge>
       </TableCell>
       <TableCell className="text-label-cool">
@@ -61,7 +61,7 @@ export const PkiAlertV2Row = ({ alert, onView, onDelete }: Props) => {
           <Tooltip hoverable delayDuration={50}>
             <TooltipTrigger asChild>
               <Badge variant={alert.lastRun.status === "success" ? "success" : "danger"}>
-                {alert.lastRun.status === "success" ? "Success" : "Failed"}
+                {alert.lastRun.status === "success" ? "成功" : "失败"}
               </Badge>
             </TooltipTrigger>
             <TooltipContent>
@@ -87,18 +87,18 @@ export const PkiAlertV2Row = ({ alert, onView, onDelete }: Props) => {
       <TableCell className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton size="xs" variant="ghost" aria-label="Alert actions">
+            <IconButton size="xs" variant="ghost" aria-label="告警操作">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={onView}>
               <EyeIcon />
-              View details
+              查看详情
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onDelete} variant="danger">
               <Trash2Icon />
-              Delete alert
+              删除告警
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

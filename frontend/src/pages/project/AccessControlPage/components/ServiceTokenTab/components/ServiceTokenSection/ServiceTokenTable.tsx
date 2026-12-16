@@ -162,8 +162,8 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search service tokens"
-            placeholder="Search service tokens by name, environment or secret path..."
+            aria-label="搜索服务令牌"
+            placeholder="按名称、环境或密钥路径搜索服务令牌..."
           />
         </InputGroup>
       </div>
@@ -171,10 +171,10 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>
-              {search ? "No service tokens match search" : "No service tokens found"}
+              {search ? "没有符合搜索条件的服务令牌" : "未找到服务令牌"}
             </EmptyTitle>
             <EmptyDescription>
-              {search ? "Adjust your search criteria." : "Create a token to get started."}
+              {search ? "请调整搜索条件。" : "创建令牌即可开始。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -187,7 +187,7 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
                   sortDirection={getAriaSort(TokensOrderBy.Name)}
                   onSortChange={(direction) => handleSort(TokensOrderBy.Name, direction)}
                 >
-                  Name
+                  名称
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -198,12 +198,12 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
                     )}
                   />
                 </TableHead>
-                <TableHead>Environment / Secret Path</TableHead>
+                <TableHead>环境 / 密钥路径</TableHead>
                 <TableHead
                   sortDirection={getAriaSort(TokensOrderBy.Expiration)}
                   onSortChange={(direction) => handleSort(TokensOrderBy.Expiration, direction)}
                 >
-                  Valid Until
+                  有效期至
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -215,7 +215,7 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
                   />
                 </TableHead>
                 <TableHead className="w-5">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">操作</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -265,7 +265,7 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
                           <IconButton
                             variant="ghost"
                             size="xs"
-                            aria-label={`${row.name} actions`}
+                            aria-label={`${row.name} 项操作`}
                             onClick={(e) => e.stopPropagation()}
                           >
                             <MoreHorizontalIcon />
@@ -289,7 +289,7 @@ export const ServiceTokenTable = ({ handlePopUpOpen }: Props) => {
                                 }}
                               >
                                 <TrashIcon />
-                                Delete Token
+                                删除令牌
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>

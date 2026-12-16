@@ -29,20 +29,20 @@ export const RollBackSkillAlertDialog = ({ version, onOpenChange, onConfirm }: P
     <AlertDialog open={version !== null} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Roll Back to v{shown}?</AlertDialogTitle>
+          <AlertDialogTitle>回滚至 v{shown}?</AlertDialogTitle>
           <AlertDialogDescription>
-            This publishes a copy of v{shown} as the new latest version.
+            这将发布副本 v{shown} 作为新的最新版本。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="av"
             onClick={() => {
               if (version !== null) onConfirm(version);
             }}
           >
-            Roll Back
+            回滚
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

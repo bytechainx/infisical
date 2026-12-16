@@ -23,7 +23,7 @@ export const BasicsStep = ({ form }: Props) => (
       render={({ field, fieldState: { error } }) => (
         <Field>
           <FieldLabel>
-            Name <span className="text-danger">*</span>
+            名称 <span className="text-danger">*</span>
           </FieldLabel>
           <FieldContent>
             <Input
@@ -34,8 +34,7 @@ export const BasicsStep = ({ form }: Props) => (
               name="hsm-connector-name"
             />
             <FieldDescription>
-              A descriptive name so you can identify this connector later. Lowercase letters,
-              numbers, and dashes.
+              便于日后识别此连接器的描述性名称。仅支持小写字母、数字和短横线。
             </FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>
@@ -47,16 +46,16 @@ export const BasicsStep = ({ form }: Props) => (
       control={form.control}
       render={({ field, fieldState: { error } }) => (
         <Field>
-          <FieldLabel>Description</FieldLabel>
+          <FieldLabel>描述</FieldLabel>
           <FieldContent>
             <TextArea
               {...field}
               value={field.value ?? ""}
-              placeholder="What this HSM is used for (e.g. production environment)."
+              placeholder="此 HSM 的用途（例如：生产环境）。"
               rows={3}
               isError={Boolean(error)}
             />
-            <FieldDescription>Optional. Context for your team.</FieldDescription>
+            <FieldDescription>可选。供团队参考的说明。</FieldDescription>
             <FieldError errors={[error]} />
           </FieldContent>
         </Field>

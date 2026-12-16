@@ -61,7 +61,7 @@ export const IdentityLdapAuthContent = ({
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find LDAP Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 LDAP Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -74,7 +74,7 @@ export const IdentityLdapAuthContent = ({
 
   return (
     <DetailGroup className="grid grid-cols-2 gap-x-6 gap-y-5">
-      <IdentityAuthFieldDisplay className="col-span-2" label="Configuration">
+      <IdentityAuthFieldDisplay className="col-span-2" label="配置">
         {configurationLabel}
       </IdentityAuthFieldDisplay>
       <IdentityAuthAccessTokenFields
@@ -84,18 +84,18 @@ export const IdentityLdapAuthContent = ({
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
       <IdentityAuthFieldDisplay label="LDAP URL">{data.url}</IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Bind DN">{data.bindDN}</IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Search Base / DN">
+      <IdentityAuthFieldDisplay label="绑定 DN">{data.bindDN}</IdentityAuthFieldDisplay>
+      <IdentityAuthFieldDisplay label="搜索基准 / DN">
         {data.searchBase}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Search Filter">{data.searchFilter}</IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="CA Certificate">
+      <IdentityAuthFieldDisplay label="搜索过滤器">{data.searchFilter}</IdentityAuthFieldDisplay>
+      <IdentityAuthFieldDisplay label="CA 证书">
         {data.ldapCaCertificate && (
           <Tooltip>
             <TooltipTrigger asChild>
               <Badge variant="neutral">
                 <EyeIcon />
-                Reveal
+                显示
               </Badge>
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-xl p-2">
@@ -104,8 +104,8 @@ export const IdentityLdapAuthContent = ({
           </Tooltip>
         )}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Lockout">
-        {data.lockoutEnabled ? "Enabled" : "Disabled"}
+      <IdentityAuthFieldDisplay label="锁定">
+        {data.lockoutEnabled ? "已启用" : "已禁用"}
       </IdentityAuthFieldDisplay>
       {data.lockoutEnabled && (
         <IdentityAuthLockoutFields

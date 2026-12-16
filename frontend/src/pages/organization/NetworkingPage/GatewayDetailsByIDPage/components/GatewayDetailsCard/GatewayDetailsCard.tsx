@@ -52,12 +52,12 @@ import {
 
 const HealthBadge = ({ gateway }: { gateway: TGatewayV2 }) => {
   if (isGatewayUnregistered(gateway)) {
-    return <Badge variant="warning">Unregistered</Badge>;
+    return <Badge variant="warning">未注册</Badge>;
   }
   if (isGatewayHealthy(gateway)) {
-    return <Badge variant="success">Healthy</Badge>;
+    return <Badge variant="success">健康</Badge>;
   }
-  return <Badge variant="danger">Unreachable</Badge>;
+  return <Badge variant="danger">不可达</Badge>;
 };
 
 export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMethod }) => {
@@ -76,11 +76,11 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
+        <CardTitle>详情</CardTitle>
       </CardHeader>
       <CardContent>
         <DetailGroup>
-          <DetailGroupHeader>General</DetailGroupHeader>
+          <DetailGroupHeader>常规</DetailGroupHeader>
           <Detail>
             <DetailLabel>ID</DetailLabel>
             <DetailValue className="flex items-center gap-x-1">
@@ -88,7 +88,7 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
               <Tooltip>
                 <TooltipTrigger asChild>
                   <IconButton
-                    aria-label="copy gateway id"
+                    aria-label="复制网关 ID"
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(gateway.id))) return;
                       setCopyTextId("Copied");
@@ -99,18 +99,18 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy gateway ID to clipboard</TooltipContent>
+                <TooltipContent>复制网关 ID 到剪贴板</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Health</DetailLabel>
+            <DetailLabel>健康</DetailLabel>
             <DetailValue>
               <HealthBadge gateway={gateway} />
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Connection</DetailLabel>
+            <DetailLabel>连接</DetailLabel>
             <DetailValue className="flex flex-col items-start gap-1">
               {transportHealth.length ? (
                 transportHealth.map((transport) => (
@@ -132,8 +132,8 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
                       </TooltipTrigger>
                       <TooltipContent>
                         {transport.probedAt
-                          ? `Last seen ${format(new Date(transport.probedAt), "PPpp")}`
-                          : "Never reached"}
+                          ? `上次活动 ${format(new Date(transport.probedAt), "PPpp")}`
+                          : "从未触达"}
                       </TooltipContent>
                     </Tooltip>
                     {transport.transport === "direct" && gateway.directAddress ? (
@@ -142,12 +142,12 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
                   </span>
                 ))
               ) : (
-                <span className="text-muted">Not configured</span>
+                <span className="text-muted">未配置</span>
               )}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Last Seen</DetailLabel>
+            <DetailLabel>上次在线</DetailLabel>
             <DetailValue>
               {effectiveHeartbeat ? (
                 <Tooltip>
@@ -164,26 +164,26 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>CLI Version</DetailLabel>
+            <DetailLabel>CLI 版本</DetailLabel>
             <DetailValue>
               <GatewayCliVersion gateway={gateway} />
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Created</DetailLabel>
+            <DetailLabel>已创建</DetailLabel>
             <DetailValue>{format(new Date(gateway.createdAt), "PPpp")}</DetailValue>
           </Detail>
         </DetailGroup>
         <Separator className="my-4" />
         <DetailGroup>
-          <DetailGroupHeader>Authentication</DetailGroupHeader>
+          <DetailGroupHeader>认证</DetailGroupHeader>
           {isIdentityGateway && (
             <Alert variant="warning">
               <TriangleAlertIcon />
-              <AlertTitle>Authenticated via Machine Identity (Legacy)</AlertTitle>
+              <AlertTitle>已通过机器身份认证（旧版）</AlertTitle>
               <AlertDescription>
                 <p>
-                  This gateway is still using machine identity. We recommend creating a new gateway.
+                  此网关仍在使用机器身份。建议创建新网关。
                 </p>
                 <Link
                   to="/organizations/$orgId/networking"
@@ -191,7 +191,7 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
                   search={{ selectedTab: "gateways" }}
                   className="underline underline-offset-4"
                 >
-                  Create a new gateway
+                  创建新网关
                 </Link>
               </AlertDescription>
             </Alert>
@@ -214,12 +214,12 @@ export const GatewayDetailsCard = ({ gateway }: { gateway: TGatewayV2WithAuthMet
                         gatewayId: gateway.id,
                         authMethod: toNetworkingAuthMethodInput(form)
                       });
-                      createNotification({ type: "success", text: "Auth method updated" });
+                      createNotification({ type: "success", text: "身份验证方式已更新" });
                       return true;
                     } catch {
                       createNotification({
                         type: "error",
-                        text: "Failed to update auth method"
+                        text: "更新认证方式失败"
                       });
                       return false;
                     }

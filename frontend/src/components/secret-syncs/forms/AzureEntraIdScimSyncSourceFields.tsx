@@ -87,7 +87,7 @@ export const AzureEntraIdScimSyncSourceFields = () => {
   return (
     <>
       <p className="mb-4 text-sm text-label-secondary">
-        Specify the environment and path where you would like to sync secrets from.
+        指定要从中同步密钥的环境和路径。
       </p>
 
       <FieldGroup>
@@ -97,13 +97,13 @@ export const AzureEntraIdScimSyncSourceFields = () => {
           name="environment"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Environment</FieldLabel>
+              <FieldLabel>环境</FieldLabel>
               <FieldContent>
                 <Combobox
                   value={value}
                   onValueChange={onChange}
                   options={currentProject.environments}
-                  placeholder="Select environment..."
+                  placeholder="选择环境..."
                   getOptionLabel={(option) => option?.name}
                   getOptionValue={(option) => option?.id}
                   isError={Boolean(error)}
@@ -120,7 +120,7 @@ export const AzureEntraIdScimSyncSourceFields = () => {
           name="secretPath"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Secret Path</FieldLabel>
+              <FieldLabel>密钥路径</FieldLabel>
               <FieldContent>
                 <SecretPathInput
                   environment={selectedEnvironment?.slug}
@@ -139,13 +139,13 @@ export const AzureEntraIdScimSyncSourceFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Secret
+                密钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The secret whose value will be used as the SCIM provisioning token.
+                    其值将用作 SCIM 预配令牌的密钥。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -158,7 +158,7 @@ export const AzureEntraIdScimSyncSourceFields = () => {
                   }}
                   isLoading={isLoading}
                   options={secrets ?? []}
-                  placeholder="Select a secret..."
+                  placeholder="选择密钥..."
                   getOptionLabel={(option) => option.key}
                   getOptionValue={(option) => option.id}
                   isDisabled={!selectedEnvironment?.slug || !selectedSecretPath}

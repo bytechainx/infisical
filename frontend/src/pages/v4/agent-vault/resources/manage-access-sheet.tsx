@@ -86,7 +86,7 @@ const otherAccessBadge = (member: TActor, noun: string) => {
   ) {
     return (
       <Badge tone="soft" reason={`Admins can use every ${noun} without a grant.`}>
-        Admin
+        管理员
       </Badge>
     );
   }
@@ -106,7 +106,7 @@ const otherAccessBadge = (member: TActor, noun: string) => {
       icon={accessBundles.length > 0 ? "package" : "users"}
       reason={`Can use this ${noun} through ${through.join(" and ")}.`}
     >
-      {`Via ${first.name}${others > 0 ? ` +${others}` : ""}`}
+      {`通过 ${first.name}${others > 0 ? ` +${others}` : ""}`}
     </Badge>
   );
 };
@@ -127,7 +127,7 @@ const TARGET_COPY = {
     candidatesLabel: "Members without access to",
     grantedError: "Couldn't load members with access",
     candidatesError: "Couldn't load members without access",
-    emptyTitle: "No one has access yet",
+    emptyTitle: "尚无人拥有访问权限",
     everyoneHolds: "Everyone in this project already has this bundle.",
     alreadyHolds: "already has this access bundle",
     revokeDescription:
@@ -144,7 +144,7 @@ const TARGET_COPY = {
     candidatesLabel: "Members not granted",
     grantedError: "Couldn't load granted members",
     candidatesError: "Couldn't load members to grant",
-    emptyTitle: "No one is granted yet",
+    emptyTitle: "尚未向任何人授予权限",
     everyoneHolds: "Everyone in this project is already granted this service.",
     alreadyHolds: "is already granted this service",
     revokeDescription:
@@ -161,7 +161,7 @@ const TARGET_COPY = {
     candidatesLabel: "Members not granted",
     grantedError: "Couldn't load granted members",
     candidatesError: "Couldn't load members to grant",
-    emptyTitle: "No one is granted yet",
+    emptyTitle: "尚未向任何人授予权限",
     everyoneHolds: "Everyone in this project is already granted this skill.",
     alreadyHolds: "is already granted this skill",
     revokeDescription:
@@ -251,14 +251,14 @@ const ManageAccessContent = ({
         onSelect={() => setRevoking(member)}
       >
         <Icon name="x" />
-        Revoke access
+        撤销访问
       </DropdownMenuItem>
     )
   };
 
   const otherAccessColumn: DataTableColumn<TActor> = {
     id: "otherAccess",
-    header: "Other access",
+    header: "其他访问权限",
     hideHeader: true,
     align: "end",
     // The table draws a dash in a cell that renders null, which in this headerless column would read as a value.
@@ -268,7 +268,7 @@ const ManageAccessContent = ({
   const memberColumns: DataTableColumn<TAgentVaultGrantMember>[] = [
     {
       id: "member",
-      header: "Member",
+      header: "成员",
       grow: true,
       text: memberDisplayName,
       ...memberCell,
@@ -277,7 +277,7 @@ const ManageAccessContent = ({
     otherAccessColumn,
     {
       id: "granted",
-      header: "Granted",
+      header: "已授予",
       width: 128,
       render: (member) => <DateCell value={member.grantedAt} />
     }
@@ -286,7 +286,7 @@ const ManageAccessContent = ({
   const candidateColumns: DataTableColumn<TAgentVaultGrantCandidate>[] = [
     {
       id: "member",
-      header: "Member",
+      header: "成员",
       grow: true,
       text: memberDisplayName,
       ...memberCell,
@@ -295,7 +295,7 @@ const ManageAccessContent = ({
     otherAccessColumn,
     {
       id: "grant",
-      header: "Grant access",
+      header: "授予访问权限",
       hideHeader: true,
       align: "end",
       render: (member) => (
@@ -307,10 +307,10 @@ const ManageAccessContent = ({
             (isAvailableFetching && "Loading members") ||
             undefined
           }
-          aria-label={`Grant access to ${memberDisplayName(member)}`}
+          aria-label={`授予对 ${memberDisplayName(member)} 的访问权限`}
           onClick={() => grant(member)}
         >
-          Grant access
+          授予访问权限
         </Button>
       )
     }
@@ -332,7 +332,7 @@ const ManageAccessContent = ({
     <>
       <SheetHeader>
         <SheetTitle badges={<DocumentationLink href={copy.docsUrl} subject={copy.docsSubject} />}>
-          Manage access
+          管理访问权限
         </SheetTitle>
         <SheetDescription>{copy.description(target.name)}</SheetDescription>
       </SheetHeader>
@@ -341,8 +341,8 @@ const ManageAccessContent = ({
           <Inline gap={8} wrap={false}>
             <Input
               icon="search"
-              aria-label="Search members"
-              placeholder="Search users, groups, and machine identities..."
+              aria-label="搜索成员"
+              placeholder="搜索用户、用户组和机器身份..."
               value={search}
               maxLength={255}
               onChange={(event) => {
@@ -351,16 +351,16 @@ const ManageAccessContent = ({
               }}
             />
             <Select
-              label="Member type"
+              label="成员类型"
               width="sm"
               value={type}
               options={[
-                { value: ALL, label: "All types" },
-                { value: AgentVaultMemberType.User, label: "Users" },
-                { value: AgentVaultMemberType.Group, label: "Groups" },
+                { value: ALL, label: "所有类型" },
+                { value: AgentVaultMemberType.User, label: "用户" },
+                { value: AgentVaultMemberType.Group, label: "组" },
                 {
                   value: AgentVaultMemberType.MachineIdentity,
-                  label: "Machine identities"
+                  label: "机器身份"
                 }
               ]}
               onChange={(next) => {
@@ -395,7 +395,7 @@ const ManageAccessContent = ({
               pagination={
                 totalCount > PER_PAGE ? (
                   <Pagination
-                    label="Members with access pages"
+                    label="有访问权限的成员分页"
                     variant="compact"
                     page={page}
                     total={totalCount}
@@ -431,7 +431,7 @@ const ManageAccessContent = ({
               end={
                 candidateCount > candidates.length ? (
                   <Meta mono={false}>
-                    {`Showing the first ${AVAILABLE_PREVIEW_LIMIT} of ${candidateCount}. Search to find someone else.`}
+                    {`当前显示前 ${AVAILABLE_PREVIEW_LIMIT} 项（共 ${candidateCount} 项）。请搜索以查找其他人员。`}
                   </Meta>
                 ) : undefined
               }
@@ -440,7 +440,7 @@ const ManageAccessContent = ({
         </Stack>
       </SheetBody>
       <SheetFooter>
-        <Meta mono={false}>Changes save automatically</Meta>
+        <Meta mono={false}>更改会自动保存</Meta>
       </SheetFooter>
       <AlertDialog
         open={Boolean(revoking)}
@@ -449,12 +449,12 @@ const ManageAccessContent = ({
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Revoke access for ${revoking ? memberDisplayName(revoking) : ""}?`}
+              {`撤销 ${revoking ? memberDisplayName(revoking) : ""} 的访问权限？`}
             </AlertDialogTitle>
             <AlertDialogDescription>{copy.revokeDescription}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -473,7 +473,7 @@ const ManageAccessContent = ({
                 setRevoking(undefined);
               }}
             >
-              Revoke access
+              撤销访问
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

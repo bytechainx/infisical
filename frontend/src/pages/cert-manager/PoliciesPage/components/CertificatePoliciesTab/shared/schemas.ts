@@ -17,13 +17,13 @@ import {
 export const uiAttributeSchema = z.object({
   type: z.nativeEnum(CertSubjectAttributeType),
   include: z.nativeEnum(CertSubjectAttributeInclude),
-  value: z.array(z.string().min(1, "Value cannot be empty"))
+  value: z.array(z.string().min(1, "值不能为空"))
 });
 
 export const uiSanSchema = z.object({
   type: z.nativeEnum(CertSubjectAlternativeNameType),
   include: z.nativeEnum(CertSanInclude),
-  value: z.array(z.string().min(1, "Value cannot be empty"))
+  value: z.array(z.string().min(1, "值不能为空"))
 });
 
 export const uiKeyUsagesSchema = z.object({
@@ -38,24 +38,24 @@ export const uiExtendedKeyUsagesSchema = z.object({
 
 export const uiValiditySchema = z.object({
   maxDuration: z.object({
-    value: z.number().min(1, "Duration must be at least 1"),
+    value: z.number().min(1, "时长必须至少为 1"),
     unit: z.nativeEnum(CertDurationUnit)
   })
 });
 
 export const uiSignatureAlgorithmSchema = z.object({
-  allowedAlgorithms: z.array(z.string().min(1, "Algorithm cannot be empty"))
+  allowedAlgorithms: z.array(z.string().min(1, "算法不能为空"))
 });
 
 export const uiKeyAlgorithmSchema = z.object({
-  allowedKeyTypes: z.array(z.string().min(1, "Key type cannot be empty"))
+  allowedKeyTypes: z.array(z.string().min(1, "密钥类型不能为空"))
 });
 
 export const uiBasicConstraintsSchema = z.object({
   isCA: z.nativeEnum(CertPolicyState).default(CertPolicyState.DENIED),
   maxPathLength: z
     .number()
-    .min(-1, "Path length must be -1 (unlimited) or greater")
+    .min(-1, "路径长度必须大于或等于 -1（无限制）")
     .nullable()
     .optional()
 });
@@ -87,16 +87,16 @@ export const policySchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Policy name is required")
-    .max(255, "Policy name must be less than 255 characters")
+    .min(1, "策略名称为必填项")
+    .max(255, "策略名称必须少于 255 个字符")
     .regex(
       /^[a-zA-Z0-9-_]+$/,
-      "Policy name must contain only letters, numbers, hyphens, and underscores"
+      "策略名称只能包含字母、数字、连字符和下划线"
     ),
   description: z
     .string()
     .trim()
-    .max(255, "Description must be less than 255 characters")
+    .max(255, "描述必须少于 255 个字符")
     .optional(),
   basicConstraints: uiBasicConstraintsSchema.optional(),
   allowWildcardCertificates: z.boolean(),

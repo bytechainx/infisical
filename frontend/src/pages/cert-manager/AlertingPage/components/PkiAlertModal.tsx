@@ -171,7 +171,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
     reset();
 
     createNotification({
-      text: `Successfully ${alert ? "updated" : "created"} alert`,
+      text: `已成功 ${alert ? "updated" : "created"} 告警`,
       type: "success"
     });
   };
@@ -195,8 +195,8 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
       >
         <SheetContent size="form" isPending={isSubmitting}>
           <SheetHeader>
-            <SheetTitle>{`${alertId ? "Edit" : "Create"} Alert`}</SheetTitle>
-            <SheetDescription>Configure certificate expiration notifications.</SheetDescription>
+            <SheetTitle>{`${alertId ? "Edit" : "Create"} 告警`}</SheetTitle>
+            <SheetDescription>配置证书过期通知。</SheetDescription>
           </SheetHeader>
           <form onSubmit={handleSubmit(onFormSubmit)} className="flex min-h-0 flex-1 flex-col">
             <fieldset
@@ -210,13 +210,13 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor={`${formId}-name`}>
-                      Name <span className="text-danger">*</span>
+                      名称 <span className="text-danger">*</span>
                     </FieldLabel>
                     <Input
                       isError={Boolean(error)}
                       id={`${formId}-name`}
                       {...field}
-                      placeholder="My Alert"
+                      placeholder="我的告警"
                       autoComplete="off"
                       name="pki-alert-name"
                     />
@@ -231,7 +231,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                 render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor={`${formId}-pkiCollectionId`}>
-                      Certificate Collection <span className="text-danger">*</span>
+                      证书集合 <span className="text-danger">*</span>
                     </FieldLabel>
                     <Combobox
                       id={`${formId}-pkiCollectionId`}
@@ -246,7 +246,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                       onValueChange={(collection) => onChange(collection?.id ?? "")}
                       getOptionValue={(collection) => collection.id}
                       getOptionLabel={(collection) => collection.name}
-                      placeholder="Select a certificate collection"
+                      placeholder="选择证书集合"
                       creation={
                         permission.can(
                           ProjectPermissionActions.Create,
@@ -273,7 +273,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                   render={({ field, fieldState: { error } }) => (
                     <Field className="w-full" data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`${formId}-alertBefore`}>
-                        Alert Before <span className="text-danger">*</span>
+                        提前告警 <span className="text-danger">*</span>
                       </FieldLabel>
                       <Input
                         isError={Boolean(error)}
@@ -293,7 +293,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                   defaultValue={TimeUnit.YEAR}
                   render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                     <Field className="ml-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor={`${formId}-alertUnit`}>Alert Unit</FieldLabel>
+                      <FieldLabel htmlFor={`${formId}-alertUnit`}>告警单位</FieldLabel>
                       <Select value={field.value} onValueChange={onChange} name={field.name}>
                         <SelectTrigger
                           id={`${formId}-alertUnit`}
@@ -302,13 +302,13 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                           className="w-full"
                           isError={Boolean(error)}
                         >
-                          <SelectValue placeholder="Select an option" />
+                          <SelectValue placeholder="选择一个选项" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value={TimeUnit.DAY}>Days</SelectItem>
-                          <SelectItem value={TimeUnit.WEEK}>Weeks</SelectItem>
-                          <SelectItem value={TimeUnit.MONTH}>Months</SelectItem>
-                          <SelectItem value={TimeUnit.YEAR}>Years</SelectItem>
+                          <SelectItem value={TimeUnit.DAY}>天</SelectItem>
+                          <SelectItem value={TimeUnit.WEEK}>周</SelectItem>
+                          <SelectItem value={TimeUnit.MONTH}>月</SelectItem>
+                          <SelectItem value={TimeUnit.YEAR}>年</SelectItem>
                         </SelectContent>
                       </Select>
                       <FieldError>{error?.message}</FieldError>
@@ -323,7 +323,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor={`${formId}-emails`}>
-                      Emails to Alert <span className="text-danger">*</span>
+                      接收告警的邮箱 <span className="text-danger">*</span>
                     </FieldLabel>
                     <Input
                       isError={Boolean(error)}
@@ -338,7 +338,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
             </fieldset>
             <SheetFooter className="justify-end border-t">
               <SheetClose asChild>
-                <Button variant="ghost">Cancel</Button>
+                <Button variant="ghost">取消</Button>
               </SheetClose>
               <Button
                 variant="project"
@@ -346,7 +346,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
                 isPending={isSubmitting}
                 isDisabled={!isAlertReady}
               >
-                {alertId ? "Update" : "Create"}
+                {alertId ? "更新" : "创建"}
               </Button>
             </SheetFooter>
           </form>
@@ -360,7 +360,7 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
           if (!result.data?.collections.some((option) => option.id === collection.id)) {
             createNotification({
               type: "error",
-              text: "The collection was created, but the list could not be refreshed. Refresh the list to select it."
+              text: "集合已创建，但列表无法刷新。请刷新列表以选择它。"
             });
             return;
           }
@@ -371,8 +371,8 @@ export const PkiAlertModal = ({ popUp, handlePopUpToggle }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes will be lost."
+        title="放弃更改？"
+        description="您的未保存更改将会丢失。"
       />
     </>
   );

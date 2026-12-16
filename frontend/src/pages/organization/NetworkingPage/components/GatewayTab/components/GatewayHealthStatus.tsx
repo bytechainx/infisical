@@ -30,7 +30,7 @@ export const GatewayHealthStatus = ({
       <HealthHoverCard
         variant="warning"
         icon={<CircleDashedIcon />}
-        label="Unregistered"
+        label="未注册"
         meaning="This gateway hasn't connected to Infisical yet. Run its deployment command on the host to register it."
         docsHref={GATEWAY_DOCS}
       />
@@ -51,7 +51,7 @@ export const GatewayHealthStatus = ({
     <HealthHoverCard
       variant={isHealthy ? "success" : "danger"}
       icon={isHealthy ? <CircleCheckIcon /> : <CircleXIcon />}
-      label={isHealthy ? "Healthy" : "Unreachable"}
+      label={isHealthy ? "健康" : "不可达"}
       meaning={
         isHealthy
           ? "Heartbeats are arriving on schedule, so resources can connect through this gateway."

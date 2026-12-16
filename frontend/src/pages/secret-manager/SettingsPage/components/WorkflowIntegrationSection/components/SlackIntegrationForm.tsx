@@ -40,7 +40,7 @@ import {
 } from "@app/hooks/api/workflowIntegrations/types";
 
 const formSchema = z.object({
-  slackIntegrationId: z.string().min(1, "Select a Slack integration"),
+  slackIntegrationId: z.string().min(1, "选择 Slack 集成"),
   isSecretRequestNotificationEnabled: z.boolean(),
   secretRequestChannels: z.string().array(),
   isAccessRequestNotificationEnabled: z.boolean(),
@@ -74,7 +74,7 @@ const ChannelsField = ({
   isLoading
 }: TChannelsFieldProps) => (
   <Field>
-    <FieldLabel htmlFor={inputId}>Slack channels</FieldLabel>
+    <FieldLabel htmlFor={inputId}>Slack 频道</FieldLabel>
     <Combobox
       multiple
       id={inputId}
@@ -84,7 +84,7 @@ const ChannelsField = ({
       getOptionValue={(option) => option.id}
       getOptionLabel={(option) => option.name}
       getOptionKeywords={(option) => [option.id]}
-      placeholder="Select channels..."
+      placeholder="选择频道..."
       isLoading={isLoading}
       isError={Boolean(error)}
     />
@@ -143,7 +143,7 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
 
     createNotification({
       type: "success",
-      text: "Saved Slack integration settings"
+      text: "已保存 Slack 集成设置"
     });
 
     onClose();
@@ -213,11 +213,10 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
         {!isWorkflowIntegrationsLoading && !hasSlackIntegrations ? (
           <Alert>
             <Info />
-            <AlertTitle>No Slack integrations connected</AlertTitle>
+            <AlertTitle>未连接 Slack 集成</AlertTitle>
             <AlertDescription>
               <p>
-                Connect a Slack workspace to your organization before configuring project
-                notifications.
+                配置项目通知前，请先将 Slack 工作空间连接到您的组织。
               </p>
               <Button asChild variant="outline" size="sm" className="mt-2">
                 <Link
@@ -225,7 +224,7 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
                   params={{ orgId: currentProject.orgId }}
                   search={{ selectedTab: "workflow-integrations" }}
                 >
-                  Go to organization integrations
+                  前往组织集成
                 </Link>
               </Button>
             </AlertDescription>
@@ -236,7 +235,7 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
             name="slackIntegrationId"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="slack-integration">Slack integration</FieldLabel>
+                <FieldLabel htmlFor="slack-integration">Slack 集成</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger
                     id="slack-integration"
@@ -245,7 +244,7 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
                   >
                     <SelectValue
                       placeholder={
-                        isWorkflowIntegrationsLoading ? "Loading..." : "Select an integration"
+                        isWorkflowIntegrationsLoading ? "Loading..." : "选择集成"
                       }
                     />
                   </SelectTrigger>
@@ -270,16 +269,16 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
               render={({ field }) => (
                 <Field orientation="horizontal" className="items-center!">
                   <FieldContent>
-                    <FieldTitle>Secret approval requests</FieldTitle>
+                    <FieldTitle>密钥审批请求</FieldTitle>
                     <FieldDescription>
-                      Send a notification when a secret approval request is opened.
+                      当密钥审批请求发起时发送通知。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     variant="project"
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    aria-label="Secret approval request notifications"
+                    aria-label="密钥审批请求通知"
                   />
                 </Field>
               )}
@@ -306,16 +305,16 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
               render={({ field }) => (
                 <Field orientation="horizontal" className="items-center!">
                   <FieldContent>
-                    <FieldTitle>Access requests</FieldTitle>
+                    <FieldTitle>访问请求</FieldTitle>
                     <FieldDescription>
-                      Send a notification when an access request is opened.
+                      当访问请求发起时发送通知。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     variant="project"
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    aria-label="Access request notifications"
+                    aria-label="访问请求通知"
                   />
                 </Field>
               )}
@@ -342,16 +341,16 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
               render={({ field }) => (
                 <Field orientation="horizontal" className="items-center!">
                   <FieldContent>
-                    <FieldTitle>Secret sync errors</FieldTitle>
+                    <FieldTitle>密钥同步错误</FieldTitle>
                     <FieldDescription>
-                      Send a notification when a secret sync fails.
+                      密钥同步失败时发送通知。
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
                     variant="project"
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    aria-label="Secret sync error notifications"
+                    aria-label="密钥同步错误通知"
                   />
                 </Field>
               )}
@@ -379,12 +378,12 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
         {onBack && (
           <Button type="button" variant="ghost" className="mr-auto" onClick={onBack}>
             <ChevronLeft />
-            Back
+            返回
           </Button>
         )}
         <SheetClose asChild>
           <Button type="button" variant="ghost">
-            Cancel
+            取消
           </Button>
         </SheetClose>
         <Button
@@ -393,7 +392,7 @@ export const SlackIntegrationForm = ({ onClose, onBack }: Props) => {
           isPending={isSubmitting}
           isDisabled={!isDirty || isSubmitting || !hasSlackIntegrations}
         >
-          Save
+          保存
         </Button>
       </SheetFooter>
     </form>

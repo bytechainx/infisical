@@ -42,7 +42,7 @@ export const GroupMembershipUserRow = ({
         <TableCell>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton size="xs" variant="ghost" aria-label={`Actions for ${email}`}>
+              <IconButton size="xs" variant="ghost" aria-label={`${email} 的操作`}>
                 <EllipsisIcon />
               </IconButton>
             </DropdownMenuTrigger>
@@ -57,7 +57,7 @@ export const GroupMembershipUserRow = ({
                       onClick={() => onAssumePrivileges(id)}
                       isDisabled={!isAllowed}
                     >
-                      Assume Privileges
+                      临时提权
                     </DropdownMenuItem>
                   );
                 }}

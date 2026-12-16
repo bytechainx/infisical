@@ -17,13 +17,13 @@ export const ApprovalsPage = () => {
 
   return (
     <div className="mx-auto flex flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Certificate Approvals" />
+      <PageTitle title="证书审批" />
       <link rel="icon" href="/infisical.ico" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={currentProject.type}
-          title="Certificate Approvals"
-          description="Define who must approve certificate operations and track every request from submission to resolution."
+          title="证书审批"
+          description="定义必须由谁审批证书操作，并跟踪每个请求从提交到处理完成的全过程。"
         />
         <div>
           {activeTab === "requests" && <RequestsTab />}

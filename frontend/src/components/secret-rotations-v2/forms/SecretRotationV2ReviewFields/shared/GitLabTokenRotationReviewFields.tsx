@@ -56,20 +56,20 @@ export const GitLabTokenRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Group">{group?.fullPath ?? parameters.groupId}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="组">{group?.fullPath ?? parameters.groupId}</ReviewField>
         {serviceAccountId && (
-          <ReviewField label="Service Account">
+          <ReviewField label="服务账户">
             {serviceAccount
               ? `${serviceAccount.name} (@${serviceAccount.username})`
               : serviceAccountId}
           </ReviewField>
         )}
-        <ReviewField label="Token Name">{parameters.name}</ReviewField>
+        <ReviewField label="令牌名称">{parameters.name}</ReviewField>
         {parameters.description && (
-          <ReviewField label="Token Description">{parameters.description}</ReviewField>
+          <ReviewField label="令牌描述">{parameters.description}</ReviewField>
         )}
-        <ReviewField label="Scopes">
+        <ReviewField label="范围">
           <div className="flex flex-wrap gap-1">
             {parameters.scopes.map((scope) => (
               <Badge key={scope} variant="neutral">
@@ -79,12 +79,12 @@ export const GitLabTokenRotationReviewFields = () => {
           </div>
         </ReviewField>
         {accessLevel && (
-          <ReviewField label="Role">{GITLAB_TOKEN_ACCESS_LEVEL_LABELS[accessLevel]}</ReviewField>
+          <ReviewField label="角色">{GITLAB_TOKEN_ACCESS_LEVEL_LABELS[accessLevel]}</ReviewField>
         )}
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Token ID">{tokenId}</ReviewField>
-        <ReviewField label="Token">{token}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="令牌 ID">{tokenId}</ReviewField>
+        <ReviewField label="令牌">{token}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

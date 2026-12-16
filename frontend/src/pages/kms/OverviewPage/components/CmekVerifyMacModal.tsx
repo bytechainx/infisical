@@ -30,10 +30,10 @@ import { TCmek, useCmekVerifyMac } from "@app/hooks/api/cmeks";
 import { isBase64 } from "@app/lib/fn/base64";
 
 const formSchema = z.object({
-  data: z.string().min(1, { message: "Data cannot be empty" }),
+  data: z.string().min(1, { message: "数据不能为空" }),
   mac: z
     .string()
-    .min(1, { message: "MAC cannot be empty" })
+    .min(1, { message: "MAC 不能为空" })
     .superRefine((val, ctx) => {
       if (!isBase64(val)) {
         ctx.addIssue({
@@ -80,13 +80,13 @@ const VerifyMacForm = ({ cmek, cmekVerifyMac }: FormProps) => {
 
     if (result.macValid) {
       createNotification({
-        text: "Successfully verified MAC",
+        text: "MAC 验证成功",
         type: "success"
       });
     } else {
       createNotification({
-        title: "MAC Verification Failed",
-        text: "The MAC is invalid. It was not generated using the same key as the one used to verify it, or the data has been tampered with.",
+        title: "MAC 验证失败",
+        text: "MAC 无效。它不是使用与验证相同的密钥生成的，或者数据已被篡改。",
         type: "error"
       });
     }
@@ -100,30 +100,30 @@ const VerifyMacForm = ({ cmek, cmekVerifyMac }: FormProps) => {
       {macValid !== undefined ? (
         <div className="mb-6 flex flex-col gap-2">
           <div className="flex items-center justify-between space-x-2">
-            <span className="text-sm opacity-60">MAC Status:</span>
+            <span className="text-sm opacity-60">MAC 状态：</span>
             <Tooltip hoverable selectable={false} delayDuration={50}>
               <TooltipTrigger asChild>
                 <Badge variant={macValid ? "success" : "danger"} tabIndex={0}>
-                  {macValid ? "Valid" : "Invalid"}
+                  {macValid ? "有效" : "无效"}
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="max-w-xs" sideOffset={5}>
                 {macValid
-                  ? "The MAC is valid. It was generated using the same key as the one used to verify it."
-                  : "The MAC is invalid. It was not generated using the same key as the one used to verify it, or the data has been tampered with."}
+                  ? "MAC 有效。它使用与验证时相同的密钥生成。"
+                  : "MAC 无效。它不是使用与验证相同的密钥生成的，或者数据已被篡改。"}
               </TooltipContent>
             </Tooltip>
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm opacity-60">MAC Algorithm:</span>
+            <span className="text-sm opacity-60">MAC 算法：</span>
             <Badge variant="info">{macAlgorithm}</Badge>
           </div>
         </div>
       ) : (
         <>
           <Field className="mb-4" data-invalid={Boolean(errors.data)}>
-            <FieldLabel htmlFor={`${fieldId}-data`}>Data to Verify</FieldLabel>
+            <FieldLabel htmlFor={`${fieldId}-data`}>待验证数据</FieldLabel>
             <TextArea
               {...register("data")}
               id={`${fieldId}-data`}
@@ -135,15 +135,15 @@ const VerifyMacForm = ({ cmek, cmekVerifyMac }: FormProps) => {
 
           <Field className="mb-4" data-invalid={Boolean(errors.mac)}>
             <div className="flex items-center gap-1">
-              <FieldLabel htmlFor={`${fieldId}-mac`}>Message Authentication Code</FieldLabel>
+              <FieldLabel htmlFor={`${fieldId}-mac`}>消息认证码</FieldLabel>
               <Tooltip hoverable selectable={false} delayDuration={50}>
                 <TooltipTrigger asChild>
-                  <IconButton variant="ghost" size="2xs" aria-label="About MAC encoding">
+                  <IconButton variant="ghost" size="2xs" aria-label="关于 MAC 编码">
                     <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                   </IconButton>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs" sideOffset={5}>
-                  Must be base64-encoded, like the MAC you received when you generated it.
+                  必须经过 base64 编码，与您生成时收到的 MAC 一致。
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -167,17 +167,16 @@ const VerifyMacForm = ({ cmek, cmekVerifyMac }: FormProps) => {
                   onCheckedChange={onChange}
                 />
                 <FieldLabel htmlFor={`${fieldId}-encode-base-64`}>
-                  Data is Base64 encoded
+                  数据采用 Base64 编码
                 </FieldLabel>
                 <Tooltip hoverable selectable={false} delayDuration={50}>
                   <TooltipTrigger asChild>
-                    <IconButton variant="ghost" size="xs" aria-label="About Base64 encoding">
+                    <IconButton variant="ghost" size="xs" aria-label="关于 Base64 编码">
                       <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                     </IconButton>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs" sideOffset={5}>
-                    Toggle this switch on if your data is already Base64 encoded to avoid redundant
-                    encoding.
+                    如果您的数据已采用 Base64 编码，请开启此开关以避免重复编码。
                   </TooltipContent>
                 </Tooltip>
               </Field>
@@ -188,7 +187,7 @@ const VerifyMacForm = ({ cmek, cmekVerifyMac }: FormProps) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant={macValid === undefined ? "ghost" : "project"}>
-            {macValid !== undefined ? "Close" : "Cancel"}
+            {macValid !== undefined ? "关闭" : "取消"}
           </Button>
         </DialogClose>
         {macValid === undefined && (
@@ -200,7 +199,7 @@ const VerifyMacForm = ({ cmek, cmekVerifyMac }: FormProps) => {
             isDisabled={isSubmitting}
           >
             <FontAwesomeIcon icon={faFileSignature} />
-            Verify MAC
+            验证 MAC
           </Button>
         )}
       </DialogFooter>
@@ -215,9 +214,9 @@ export const CmekVerifyMacModal = ({ isOpen, onOpenChange, cmek }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent isPending={cmekVerifyMac.isPending}>
         <DialogHeader>
-          <DialogTitle>Verify MAC</DialogTitle>
+          <DialogTitle>验证 MAC</DialogTitle>
           <DialogDescription>
-            Verify a message authentication code using{" "}
+            验证消息认证码，使用{" "}
             <span className="font-bold">{cmek?.name}</span>.
           </DialogDescription>
         </DialogHeader>

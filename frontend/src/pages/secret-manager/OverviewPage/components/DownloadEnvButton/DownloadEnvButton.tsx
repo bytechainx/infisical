@@ -86,8 +86,8 @@ export const DownloadEnvButton = ({ environments, projectId, secretPath }: Props
       if (!file) {
         attempt.flow({ ...flow, phase: "empty", countBucket: "0" });
         createNotification({
-          title: "No secrets in this folder",
-          text: "There are no secrets to export.",
+          title: "此文件夹中暂无密钥",
+          text: "没有可导出的密钥。",
           type: "info"
         });
         return;
@@ -103,8 +103,8 @@ export const DownloadEnvButton = ({ environments, projectId, secretPath }: Props
           )
         });
         createNotification({
-          title: "Secrets copied to clipboard",
-          text: "The secrets are ready to paste.",
+          title: "密钥已复制到剪贴板",
+          text: "密钥已准备好，可直接粘贴。",
           type: "success"
         });
       } else {
@@ -124,16 +124,16 @@ export const DownloadEnvButton = ({ environments, projectId, secretPath }: Props
 
         if (error?.error === ApiErrorTypes.ForbiddenError && error.message.includes("readValue")) {
           createNotification({
-            title: "You don't have permission to export secrets",
-            text: "You don't have permission to view one or more of the secrets in the current folder. Please contact your administrator.",
+            title: "您无权导出密钥",
+            text: "您无权查看当前文件夹中的一个或多个密钥。请联系您的管理员。",
             type: "error"
           });
           return;
         }
       }
       createNotification({
-        title: "Failed to export secrets",
-        text: "Please try again later.",
+        title: "导出密钥失败",
+        text: "请稍后重试。",
         type: "error"
       });
     } finally {
@@ -148,7 +148,7 @@ export const DownloadEnvButton = ({ environments, projectId, secretPath }: Props
           <span className="inline-flex">
             <DropdownMenuTrigger asChild>
               <IconButton
-                aria-label="Export secrets"
+                aria-label="导出密钥"
                 variant="outline"
                 size="md"
                 isDisabled={isDisabled}
@@ -164,16 +164,16 @@ export const DownloadEnvButton = ({ environments, projectId, secretPath }: Props
       <DropdownMenuContent align="end">
         {preflightData && (
           <DropdownMenuLabel>
-            {secretCount} {secretCount === 1 ? "secret" : "secrets"}
+            {secretCount} {secretCount === 1 ? "密钥" : "密钥"}
           </DropdownMenuLabel>
         )}
         <DropdownMenuItem onClick={() => handleSecretExport("clipboard")}>
           <CopyIcon />
-          Copy to clipboard
+          复制到剪贴板
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => handleSecretExport("download")}>
           <DownloadIcon />
-          Download as .env
+          下载为 .env
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

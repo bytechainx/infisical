@@ -90,10 +90,10 @@ const WALK_AHEAD_ROWS = 30;
 type TLiveState = "live" | "reconnecting" | "paused" | "ended";
 
 const LIVE_STATE: Record<TLiveState, { label: string; tone: "ok" | "warn" | "outline" }> = {
-  live: { label: "Live", tone: "ok" },
-  reconnecting: { label: "Reconnecting", tone: "warn" },
-  paused: { label: "Paused", tone: "outline" },
-  ended: { label: "Session ended", tone: "outline" }
+  live: { label: "实时", tone: "ok" },
+  reconnecting: { label: "正在重新连接", tone: "warn" },
+  paused: { label: "已暂停", tone: "outline" },
+  ended: { label: "会话已结束", tone: "outline" }
 };
 
 const liveStateDescription = (state: TLiveState, recordCount: number) => {
@@ -261,14 +261,14 @@ const logColumns = (
 ): DataTableColumn<TAgentVaultSessionLogRecord>[] => [
   {
     id: "time",
-    header: "Time",
+    header: "时间",
     width: 216,
     mono: true,
     render: (record) => format(new Date(record.ts), "MMM dd, yyyy HH:mm:ss")
   },
   {
     id: "method",
-    header: "Method",
+    header: "方式",
     width: 96,
     mono: true,
     dropFirst: true,
@@ -276,7 +276,7 @@ const logColumns = (
   },
   {
     id: "host",
-    header: "Host",
+    header: "主机",
     primary: true,
     width: 200,
     text: (record) => hostLabelOf(record),
@@ -310,7 +310,7 @@ const logColumns = (
   },
   {
     id: "request",
-    header: "Request",
+    header: "请求",
     grow: true,
     mono: true,
     text: (record) => sessionLogRequestSummary(record) ?? "",
@@ -323,7 +323,7 @@ const logColumns = (
   },
   {
     id: "upstream",
-    header: "Upstream",
+    header: "上游",
     width: 96,
     mono: true,
     dropFirst: true,
@@ -335,7 +335,7 @@ const logColumns = (
   },
   {
     id: "outcome",
-    header: "Outcome",
+    header: "结果",
     width: 140,
     render: (record) => <OutcomeBadge record={record} />
   }
@@ -343,16 +343,16 @@ const logColumns = (
 
 const ALL_OUTCOMES = "all";
 const OUTCOME_OPTIONS = [
-  { value: ALL_OUTCOMES, label: "All outcomes" },
+  { value: ALL_OUTCOMES, label: "所有结果" },
   ...SESSION_LOG_OUTCOMES.map(({ decision, label }) => ({ value: decision, label }))
 ];
 
 const livePresets = (): DateRangePreset[] => {
   const now = new Date();
   return [
-    { label: "Last 15 minutes", range: { from: subMinutes(now, 15), to: now } },
-    { label: "Last hour", range: { from: subHours(now, 1), to: now } },
-    { label: "Last 24 hours", range: { from: subHours(now, 24), to: now } }
+    { label: "最近 15 分钟", range: { from: subMinutes(now, 15), to: now } },
+    { label: "最近 1 小时", range: { from: subHours(now, 1), to: now } },
+    { label: "最近 24 小时", range: { from: subHours(now, 24), to: now } }
   ];
 };
 
@@ -371,7 +371,7 @@ const SettingsLink = ({
       params={{ orgId, projectId }}
       search={{ selectedTab: "tab-session-logs" }}
     >
-      Go to settings
+      前往设置
     </Link>
   </Button>
 );
@@ -422,12 +422,12 @@ export const SessionLogsPanel = ({
       !isCovered(record);
     const addColumn: DataTableColumn<TAgentVaultSessionLogRecord> = {
       id: "add-service",
-      header: "Add service",
+      header: "添加服务",
       hideHeader: true,
       actions: true,
       render: (record) =>
         isAddable(record) ? (
-          <Tooltip content={`Add ${record.host} to ${bundle.name}`}>
+          <Tooltip content={`将 ${record.host} 添加到 ${bundle.name}`}>
             <Button
               variant="ghost"
               size="icon-row"
@@ -435,7 +435,7 @@ export const SessionLogsPanel = ({
               iconOnly
               onClick={() => setServiceRequest({ host: hostPatternFor(record), path: record.path })}
             >
-              Add service
+              添加服务
             </Button>
           </Tooltip>
         ) : null
@@ -634,7 +634,7 @@ export const SessionLogsPanel = ({
       loading={isRefetching}
       onClick={() => refetch().catch(() => {})}
     >
-      Reload
+      重新加载
     </Button>
   );
 
@@ -643,7 +643,7 @@ export const SessionLogsPanel = ({
       <EmptyState
         size="sm"
         icon="alert"
-        title="Session logs can't be read"
+        title="无法读取会话日志"
         description={storageError}
         actions={
           <Inline gap={8}>
@@ -662,16 +662,16 @@ export const SessionLogsPanel = ({
         <EmptyState
           size="sm"
           icon="lock"
-          title="Session logs aren't on your plan"
+          title="您当前的方案不包含会话日志"
           description={
             canEditSessionLogSettings
-              ? "Upgrade to see recorded logs and record what your agents reach."
-              : "Ask a project admin about upgrading."
+              ? "升级以查看已记录的日志并记录代理的访问内容。"
+              : "请联系项目管理员了解升级事宜。"
           }
           actions={
             canEditSessionLogSettings ? (
               <Button variant="accent" onClick={() => setIsUpgradeOpen(true)}>
-                Upgrade
+                升级
               </Button>
             ) : undefined
           }
@@ -692,11 +692,11 @@ export const SessionLogsPanel = ({
       <EmptyState
         size="sm"
         icon="history"
-        title="Session logs are off"
+        title="会话日志已关闭"
         description={
           canEditSessionLogSettings
-            ? "Turn them on in Settings to record what your agents do."
-            : "Ask a project admin to turn them on."
+            ? "请在“设置”中开启以记录您的 Agent 操作。"
+            : "请联系项目管理员将其开启。"
         }
         actions={
           canEditSessionLogSettings && isActive ? (
@@ -719,8 +719,8 @@ export const SessionLogsPanel = ({
       <EmptyState
         size="sm"
         icon="history"
-        title="Session logs aren't available for this session"
-        description="To record requests, create a new session and run it through a proxy on the latest Infisical CLI."
+        title="此会话的会话日志不可用"
+        description="如需记录请求，请创建新会话并通过最新 Infisical CLI 上的代理运行。"
       />
     );
 
@@ -733,7 +733,7 @@ export const SessionLogsPanel = ({
     emptyDescription = "Something went wrong while loading this session's requests.";
     emptyAction = (
       <Button variant="outline" loading={isFetching} onClick={() => refetch().catch(() => {})}>
-        Reload
+        重新加载
       </Button>
     );
   } else if (isFetchNextPageError) {
@@ -749,7 +749,7 @@ export const SessionLogsPanel = ({
         loading={isFetchingNextPage}
         onClick={() => fetchNextPage().catch(() => {})}
       >
-        {isSearchFailed ? "Search again" : "Retry"}
+        {isSearchFailed ? "重新搜索" : "重试"}
       </Button>
     );
   } else if (isStillSearching) emptyTitle = "Searching older requests";
@@ -763,7 +763,7 @@ export const SessionLogsPanel = ({
     emptyDescription = "Older requests have not been searched yet.";
     emptyAction = (
       <Button variant="outline" onClick={searchOlder}>
-        Search older requests
+        搜索较早的请求
       </Button>
     );
   } else if (range && (!hasChunks || !hasBrowserFilter)) {
@@ -780,7 +780,7 @@ export const SessionLogsPanel = ({
     emptyDescription = `Trying again every ${AGENT_VAULT_SESSION_LOG_LIVE_POLL_MS / 1000} seconds.`;
     emptyAction = (
       <Button variant="outline" loading={live.isFetching} onClick={retryLive}>
-        Check now
+        立即检查
       </Button>
     );
   } else if (liveState === "ended") {
@@ -798,18 +798,18 @@ export const SessionLogsPanel = ({
   else if (isFetchNextPageError)
     end = (
       <Inline gap={4} align="center" justify="center">
-        Couldn&apos;t load older requests.
+        无法加载更早的请求。
         <Button variant="link" onClick={() => fetchNextPage().catch(() => {})}>
-          Retry
+          重试
         </Button>
       </Inline>
     );
   else if (isSearchPaused)
     end = (
       <Inline gap={4} align="center" justify="center">
-        {searchedBackTo ? `Searched back to ${format(searchedBackTo, "MMM d, h:mm a")}.` : null}
+        {searchedBackTo ? `已回溯搜索至 ${format(searchedBackTo, "MMM d, h:mm a")}。` : null}
         <Button variant="link" onClick={searchOlder}>
-          Search older requests
+          搜索较早的请求
         </Button>
       </Inline>
     );
@@ -824,24 +824,24 @@ export const SessionLogsPanel = ({
     <Stack gap={12} style={{ flex: 1 }}>
       {canSearch && (
         <FilterBar
-          label="Session log filters"
+          label="会话日志筛选器"
           width="fill"
           searchLabel="Search requests"
-          searchPlaceholder="Search host, path, method, tool, service, statement or output"
+          searchPlaceholder="搜索主机、路径、方法、工具、服务、语句或输出"
           searchValue={search}
           onSearchChange={setSearch}
           actions={
             <>
               <Select
-                label="Outcome"
+                label="结果"
                 width="sm"
                 value={decisionFilter ?? ALL_OUTCOMES}
                 options={OUTCOME_OPTIONS}
                 onChange={(next) => setDecisionFilter(next === ALL_OUTCOMES ? undefined : next)}
               />
               <DateRangePicker
-                aria-label="Time range"
-                placeholder="Entire session"
+                aria-label="时间范围"
+                placeholder="整个会话"
                 align="end"
                 withTime
                 value={range ?? undefined}
@@ -872,14 +872,14 @@ export const SessionLogsPanel = ({
           }
         >
           {isDefaultStorage
-            ? `Your browser couldn't download this session's logs. Your network may be blocking them. Try again, or contact ${isInfisicalCloud() ? "Infisical support" : "your server administrator"} if it keeps happening.`
-            : `None of this session's logs could be downloaded from the bucket. The bucket's CORS rule may not allow this origin, or this network may block the bucket.${canEditSessionLogSettings ? "" : " Ask a project admin to check the bucket's CORS rule."}`}
+            ? `您的浏览器无法下载此会话的日志，可能是您的网络将其拦截。请重试，如果问题持续存在，请联系 ${isInfisicalCloud() ? "Infisical support" : "your server administrator"}。`
+            : `无法从存储桶下载此会话的任何日志。存储桶的 CORS 规则可能不允许此来源，或者当前网络可能阻止访问该存储桶。${canEditSessionLogSettings ? "" : " Ask a project admin to check the bucket's CORS rule."}`}
         </Alert>
       )}
 
       {isLiveGapUnfilled && (
         <Alert tone="warn" actions={retryButton}>
-          Some recent requests may be missing.
+          部分近期请求可能缺失。
         </Alert>
       )}
 
@@ -926,7 +926,7 @@ export const SessionLogsPanel = ({
           </Meta>
           {liveState === "reconnecting" && (
             <Button variant="link" loading={live.isFetching} onClick={retryLive}>
-              Check now
+              立即检查
             </Button>
           )}
           {newRequestCount > 0 && (
@@ -937,7 +937,7 @@ export const SessionLogsPanel = ({
               onClick={showNewRequests}
               style={{ marginInlineStart: "auto" }}
             >
-              {`${newRequestCount.toLocaleString()} new ${newRequestCount === 1 ? "request" : "requests"}`}
+              {`${newRequestCount.toLocaleString()} 个新 ${newRequestCount === 1 ? "request" : "requests"}`}
             </Button>
           )}
         </Inline>
@@ -948,7 +948,7 @@ export const SessionLogsPanel = ({
           <div style={{ position: "absolute", inset: 0 }}>
             <DataTable<TAgentVaultSessionLogRecord>
               ghost={false}
-              label="Session requests"
+              label="会话请求"
               rows={visible}
               columns={columns}
               getRowId={sessionLogRecordKey}

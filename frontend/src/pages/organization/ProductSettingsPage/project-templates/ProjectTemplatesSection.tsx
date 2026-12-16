@@ -40,12 +40,11 @@ export const ProjectTemplatesSection = ({ projectType, getTemplateLink }: Props)
         <CardHeader>
           <CardTitle>
             <LayoutTemplate className="size-4 text-accent" />
-            Project Templates
+            项目模板
           </CardTitle>
           <CardDescription>
-            Create and configure templates with predefined roles
-            {projectType === ProjectType.SecretManager && " and environments"} to streamline project
-            setup.
+            创建并配置包含预定义角色的模板
+            {projectType === ProjectType.SecretManager && "和环境"} 以简化项目配置。
           </CardDescription>
           <CardAction>
             <OrgPermissionCan
@@ -68,7 +67,7 @@ export const ProjectTemplatesSection = ({ projectType, getTemplateLink }: Props)
                   }}
                 >
                   <PlusIcon />
-                  Add Template
+                  添加模板
                 </Button>
               )}
             </OrgPermissionCan>

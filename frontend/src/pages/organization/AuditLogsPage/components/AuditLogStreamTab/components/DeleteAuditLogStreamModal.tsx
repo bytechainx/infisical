@@ -41,7 +41,7 @@ export const DeleteAuditLogStreamModal = ({ isOpen, onOpenChange, auditLogStream
       });
 
       createNotification({
-        text: `Successfully deleted ${providerDetails.name} stream`,
+        text: `已成功删除 ${providerDetails.name} 流`,
         type: "success"
       });
 
@@ -58,21 +58,20 @@ export const DeleteAuditLogStreamModal = ({ isOpen, onOpenChange, auditLogStream
           <AlertDialogMedia>
             <Trash2Icon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Delete {providerDetails.name} log stream?</AlertDialogTitle>
+          <AlertDialogTitle>删除 {providerDetails.name} 日志流吗？</AlertDialogTitle>
           <AlertDialogDescription>
-            This will stop audit logs from being sent to this destination. This action cannot be
-            undone.
+            这将停止向此目标发送审计日志。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Button
             variant="danger"
             isPending={deleteAuditLogStream.isPending}
             isDisabled={deleteAuditLogStream.isPending}
             onClick={handleDelete}
           >
-            Delete
+            删除
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -59,8 +59,8 @@ const ConfirmDeleteDialog = ({
   <ConfirmationAlertDialog
     isOpen={isOpen}
     onOpenChange={onOpenChange}
-    title={`Delete ${name}?`}
-    description="This action cannot be undone."
+    title={`删除 ${name}？`}
+    description="此操作无法撤销。"
     confirmKey="confirm"
     isPending={isPending}
     onConfirm={onConfirm}
@@ -99,7 +99,7 @@ const IdentitySectionContent = ({ view = "identities" }: Props) => {
     });
 
     createNotification({
-      text: "Successfully deleted machine identity",
+      text: "成功删除机器身份",
       type: "success"
     });
 
@@ -113,7 +113,7 @@ const IdentitySectionContent = ({ view = "identities" }: Props) => {
     });
 
     createNotification({
-      text: "Successfully deleted template",
+      text: "模板删除成功",
       type: "success"
     });
 
@@ -126,13 +126,12 @@ const IdentitySectionContent = ({ view = "identities" }: Props) => {
         <Card>
           <CardHeader>
             <CardTitle>
-              {isSubOrganization ? "Sub-Organization " : ""}Machine Identities
+              {isSubOrganization ? "子组织" : ""}机器身份
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/identities/machine-identities" />
             </CardTitle>
             <CardDescription>
-              All machine identities across your{" "}
-              {isSubOrganization ? "sub-organization" : "organization"}, including those scoped to
-              individual projects.
+              所有机器身份，覆盖您的{" "}
+              {isSubOrganization ? "sub-organization" : "组织"}，包括作用域限定在单个项目内的部分。
             </CardDescription>
             <CardAction>
               <OrgPermissionCan
@@ -148,7 +147,7 @@ const IdentitySectionContent = ({ view = "identities" }: Props) => {
                     isDisabled={!isAllowed}
                   >
                     <PlusIcon />
-                    {isSubOrganization ? "Add" : "Create"}
+                    {isSubOrganization ? "添加" : "创建"}
                   </Button>
                 )}
               </OrgPermissionCan>
@@ -163,12 +162,11 @@ const IdentitySectionContent = ({ view = "identities" }: Props) => {
         <Card>
           <CardHeader>
             <CardTitle>
-              Machine Identity Auth Templates
+              机器身份认证模板
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/identities/auth-templates" />
             </CardTitle>
             <CardDescription>
-              Reuse authentication configurations across machine identities to keep settings
-              consistent and easier to manage.
+              在多个机器身份之间复用身份验证配置，以保持设置一致并更易于管理。
             </CardDescription>
             <CardAction>
               <OrgPermissionCan
@@ -191,7 +189,7 @@ const IdentitySectionContent = ({ view = "identities" }: Props) => {
                     isDisabled={!isAllowed}
                   >
                     <PlusIcon />
-                    Create
+                    创建
                   </Button>
                 )}
               </OrgPermissionCan>

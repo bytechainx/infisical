@@ -20,7 +20,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Access Control",
+          label: "访问控制",
           link: linkOptions({
             to: "/organizations/$orgId/projects/secret-management/$projectId/access-management",
             params: {
@@ -33,7 +33,7 @@ export const Route = createFileRoute(
           })
         },
         {
-          label: "Group"
+          label: "组"
         }
       ]
     };

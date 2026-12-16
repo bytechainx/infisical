@@ -25,7 +25,7 @@ const slackAppCreationUrl = () =>
     JSON.stringify({
       display_information: {
         name: "Infisical",
-        description: "Get real-time Infisical updates in Slack",
+        description: "在 Slack 中获取实时 Infisical 更新",
         // v4-check-ignore raw-color -- Slack app manifest value, not a UI color
         background_color: "#c2d62b",
         long_description: `This Slack application is designed specifically for use with your self-hosted Infisical instance, allowing seamless integration between your Infisical projects and your Slack workspace. With this integration, your team can stay up-to-date with the latest events, changes, and notifications directly inside Slack.
@@ -85,11 +85,11 @@ const SlackSettings = ({ config }: { config: AdminIntegrationsConfig["slack"] })
   return (
     <SettingsCard
       title={<ProviderLabel provider={SLACK} />}
-      description="Create the Infisical Slack app, then copy the values from the App Credentials section of its Basic Information page."
+      description="创建 Infisical Slack 应用，然后从其 Basic Information 页面的 App Credentials 部分复制相应的值。"
       action={
         <Button asChild variant="outline" size="xs" icon="external">
           <a href={slackAppCreationUrl()} target="_blank" rel="noopener noreferrer">
-            Create Slack app
+            创建 Slack 应用
           </a>
         </Button>
       }
@@ -107,11 +107,11 @@ const SlackSettings = ({ config }: { config: AdminIntegrationsConfig["slack"] })
             throw error;
           });
         setSaved(draft);
-        toast({ tone: "ok", title: "Slack settings saved" });
+        toast({ tone: "ok", title: "Slack 设置已保存" });
       }}
     >
       <Stack gap={16}>
-        <Field label="Client ID">
+        <Field label="客户端 ID">
           <Input
             mono
             autoComplete="off"
@@ -119,7 +119,7 @@ const SlackSettings = ({ config }: { config: AdminIntegrationsConfig["slack"] })
             onChange={(event) => setDraft({ ...draft, clientId: event.target.value })}
           />
         </Field>
-        <Field label="Client secret">
+        <Field label="客户端密钥">
           <SecretInput
             autoComplete="off"
             value={draft.clientSecret}
@@ -127,8 +127,8 @@ const SlackSettings = ({ config }: { config: AdminIntegrationsConfig["slack"] })
           />
         </Field>
         <Field
-          label="Signing secret"
-          description="Lets PAM DM approvers and lets them approve from Slack. Once set, it can be changed but not cleared."
+          label="签名密钥"
+          description="允许 PAM 私信通知审批人并使其能从 Slack 中直接审批。一旦设置，可以更改但无法清除。"
         >
           <SecretInput
             autoComplete="off"
@@ -153,7 +153,7 @@ const MicrosoftTeamsSettings = ({
     <SettingsCard
       title={<ProviderLabel provider={MICROSOFT_TEAMS} />}
       badges={<DocumentationLink href={TEAMS_DOCS} subject="Microsoft Teams integration" />}
-      description="Create the Teams bot and its Azure resources, then copy the values from the bot's app registration. The client secret is the bot's password."
+      description="创建 Teams 机器人及其 Azure 资源，然后从该机器人的应用注册中复制相应的值。客户端密钥即为机器人的密码。"
       dirty={changed(draft, saved)}
       onDiscard={() => setDraft(saved)}
       onSave={async () => {
@@ -170,13 +170,13 @@ const MicrosoftTeamsSettings = ({
         setSaved(draft);
         toast({
           tone: "ok",
-          title: "Microsoft Teams settings saved",
-          description: "Changes can take up to 5 minutes to take effect."
+          title: "已保存 Microsoft Teams 设置",
+          description: "更改可能需要最多 5 分钟才能生效。"
         });
       }}
     >
       <Stack gap={16}>
-        <Field label="Application (client) ID">
+        <Field label="应用程序（客户端）ID">
           <Input
             mono
             autoComplete="off"
@@ -185,8 +185,8 @@ const MicrosoftTeamsSettings = ({
           />
         </Field>
         <Field
-          label="Client secret"
-          description="Under Certificates & secrets in the bot's app registration."
+          label="客户端密钥"
+          description="位于 Bot 应用注册中的 Certificates & secrets 下。"
         >
           <SecretInput
             autoComplete="off"
@@ -195,8 +195,8 @@ const MicrosoftTeamsSettings = ({
           />
         </Field>
         <Field
-          label="Microsoft Teams app ID"
-          description="In the app overview of the Microsoft Teams Developer Portal."
+          label="Microsoft Teams 应用 ID"
+          description="位于 Microsoft Teams Developer Portal 的应用概览中。"
         >
           <Input
             mono
@@ -215,10 +215,10 @@ export const IntegrationsPage = () => {
   if (error) throw error;
   return (
     <Stack gap={24}>
-      <PageTitle title="Integrations" />
+      <PageTitle title="集成" />
       <PageHeader
-        title="Integrations"
-        description="Instance-wide credentials for workflow integrations."
+        title="集成"
+        description="用于工作流集成的实例级凭据。"
       />
       {config ? (
         <>

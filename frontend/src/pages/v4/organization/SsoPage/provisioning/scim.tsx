@@ -83,7 +83,7 @@ const CopyField = ({
             iconOnly
             onClick={async () => {
               if (await copyText(value))
-                toast({ tone: "neutral", title: `${label} copied to clipboard` });
+                toast({ tone: "neutral", title: `已将 ${label} 复制到剪贴板` });
             }}
           >
             {copyLabel}
@@ -142,15 +142,15 @@ const ScimTokenDialog = ({
   const columns: DataTableColumn<ScimTokenData>[] = [
     {
       id: "description",
-      header: "Description",
+      header: "描述",
       primary: true,
       grow: true,
       text: (row) => row.description,
-      render: (row) => row.description || <span className="text-muted-foreground">None</span>
+      render: (row) => row.description || <span className="text-muted-foreground">无</span>
     },
     {
       id: "expiresAt",
-      header: "Expires at",
+      header: "到期时间",
       width: 190,
       render: (row) => {
         const expiresAt = tokenExpiry(row);
@@ -159,7 +159,7 @@ const ScimTokenDialog = ({
     },
     {
       id: "createdAt",
-      header: "Created at",
+      header: "创建时间",
       width: 190,
       render: (row) => formatDateTime({ timestamp: row.createdAt })
     }
@@ -186,20 +186,20 @@ const ScimTokenDialog = ({
                   />
                 }
               >
-                Manage SCIM credentials
+                管理 SCIM 凭据
               </DialogTitle>
               <DialogDescription>
-                Generate and manage the tokens your SCIM provider uses to authenticate.
+                生成并管理您的 SCIM 提供商用于身份验证的令牌。
               </DialogDescription>
             </DialogHeader>
             <Stack gap={16}>
               <CopyField label="SCIM URL" copyLabel="Copy SCIM URL" value={scimUrl} />
               {token ? (
                 <>
-                  <CopyField label="New SCIM token" copyLabel="Copy SCIM token" value={token} />
+                  <CopyField label="新建 SCIM 令牌" copyLabel="Copy SCIM token" value={token} />
                   <Alert tone="info">
-                    <AlertTitle>Copy this token now</AlertTitle>
-                    <AlertDescription>You won&apos;t be able to see it again.</AlertDescription>
+                    <AlertTitle>立即复制此令牌</AlertTitle>
+                    <AlertDescription>之后您将无法再次查看。</AlertDescription>
                   </Alert>
                 </>
               ) : (
@@ -208,9 +208,9 @@ const ScimTokenDialog = ({
                     control={control}
                     name="description"
                     render={({ field, fieldState: { error } }) => (
-                      <Field label="Description" optional wide error={error?.message}>
+                      <Field label="描述" optional wide error={error?.message}>
                         <Input
-                          placeholder="Description"
+                          placeholder="描述"
                           autoComplete="off"
                           invalid={Boolean(error)}
                           {...field}
@@ -223,9 +223,9 @@ const ScimTokenDialog = ({
                     name="ttlDays"
                     render={({ field, fieldState: { error } }) => (
                       <Field
-                        label="TTL (days)"
+                        label="TTL（天）"
                         wide
-                        description="Use 0 for a token that never expires."
+                        description="设为 0 表示令牌永不过期。"
                         error={error?.message}
                       >
                         <Input
@@ -241,11 +241,11 @@ const ScimTokenDialog = ({
                   />
                   <Stack gap={8}>
                     <Heading level={3} size="subsection">
-                      SCIM tokens
+                      SCIM 令牌
                     </Heading>
                     <DataTable
                       ghost={false}
-                      label="SCIM tokens"
+                      label="SCIM 令牌"
                       rows={tokens}
                       columns={columns}
                       loading={isPending}
@@ -258,15 +258,15 @@ const ScimTokenDialog = ({
                           size="sm"
                           media="bare"
                           icon="key"
-                          title="No SCIM tokens"
-                          description="Create a token above to authenticate your SCIM provider."
+                          title="暂无 SCIM 令牌"
+                          description="在上方创建令牌以对您的 SCIM 提供商进行身份验证。"
                         />
                       }
                       rowActions={{
                         renderMenu: (row) => (
                           <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                             <Icon name="trash" />
-                            Delete token
+                            删除令牌
                           </DropdownMenuItem>
                         )
                       }}
@@ -278,17 +278,17 @@ const ScimTokenDialog = ({
             <DialogFooter>
               {token ? (
                 <DialogClose asChild>
-                  <Button type="button">Got it</Button>
+                  <Button type="button">知道了</Button>
                 </DialogClose>
               ) : (
                 <>
                   <DialogClose asChild>
                     <Button type="button" variant="outline">
-                      Close
+                      关闭
                     </Button>
                   </DialogClose>
                   <Button type="submit" loading={isSubmitting}>
-                    Create token
+                    创建令牌
                   </Button>
                 </>
               )}
@@ -299,14 +299,13 @@ const ScimTokenDialog = ({
       <AlertDialog open={Boolean(deleting)} onOpenChange={(next) => !next && setDeleting(null)}>
         <AlertDialogContent tone="danger" pending={deleteToken.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete SCIM token?</AlertDialogTitle>
+            <AlertDialogTitle>删除 SCIM 令牌？</AlertDialogTitle>
             <AlertDialogDescription>
-              Any SCIM provider using this token will no longer be able to authenticate. This cannot
-              be undone.
+              使用此令牌的任何 SCIM 提供商都将无法再进行身份验证。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction asChild>
               <Button
                 variant="destructive"
@@ -326,7 +325,7 @@ const ScimTokenDialog = ({
                   }
                 }}
               >
-                Delete
+                删除
               </Button>
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -359,7 +358,7 @@ export const ScimProvisioning = () => {
     <>
       <Card
         variant="framed"
-        title="SCIM provisioning"
+        title="SCIM 预配"
         action={
           <Button
             variant="outline"
@@ -367,15 +366,15 @@ export const ScimProvisioning = () => {
             disabledReason={canRead ? undefined : "You need permission to read SCIM."}
             onClick={() => (entitlements?.scim ? setConfiguring(true) : openScimUpgrade())}
           >
-            Configure
+            配置
           </Button>
         }
       >
         <Gate allowed={canEdit} reason="You need permission to edit SCIM.">
           <Switch
             layout="row"
-            label="Enable SCIM"
-            description="Allow member provisioning and deprovisioning with SCIM."
+            label="启用 SCIM"
+            description="允许通过 SCIM 进行成员置备和取消置备。"
             checked={organization?.scimEnabled ?? false}
             disabled={!canEdit || !organization || updateOrganization.isPending}
             onChange={async (scimEnabled) => {

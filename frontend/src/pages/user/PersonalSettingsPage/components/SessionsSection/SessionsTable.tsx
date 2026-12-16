@@ -83,13 +83,13 @@ export const SessionsTable = () => {
     try {
       await revokeMySessionById(sessionId);
       createNotification({
-        text: "Session signed out.",
+        text: "会话已注销。",
         type: "success"
       });
       setSessionToRevoke(null);
     } catch {
       createNotification({
-        text: "Failed to sign out session.",
+        text: "注销会话失败。",
         type: "error"
       });
     }
@@ -99,11 +99,11 @@ export const SessionsTable = () => {
     return (
       <Alert variant="danger">
         <AlertCircleIcon />
-        <AlertTitle>Sessions could not be loaded</AlertTitle>
+        <AlertTitle>无法加载会话</AlertTitle>
         <AlertDescription>
-          <p>Check your connection and try again.</p>
+          <p>请检查您的连接并重试。</p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         </AlertDescription>
       </Alert>
@@ -117,9 +117,9 @@ export const SessionsTable = () => {
           <EmptyMedia variant="icon">
             <ServerIcon />
           </EmptyMedia>
-          <EmptyTitle>No active sessions</EmptyTitle>
+          <EmptyTitle>暂无活动会话</EmptyTitle>
           <EmptyDescription>
-            Browser and CLI sessions will appear here after you sign in.
+            登录后，浏览器和 CLI 会话将显示在此处。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -131,11 +131,11 @@ export const SessionsTable = () => {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>IP and session ID</TableHead>
-            <TableHead>Device</TableHead>
-            <TableHead>Last accessed</TableHead>
+            <TableHead>IP 与会话 ID</TableHead>
+            <TableHead>设备</TableHead>
+            <TableHead>上次访问</TableHead>
             <TableHead className="w-px">
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">操作</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -159,7 +159,7 @@ export const SessionsTable = () => {
               <TableRow key={`session-${id}`}>
                 <TableCell className="h-auto py-2">
                   <div className="flex min-w-44 flex-col">
-                    <span className="text-sm leading-5 font-medium">{ip || "Unknown IP"}</span>
+                    <span className="text-sm leading-5 font-medium">{ip || "未知 IP"}</span>
                     <span
                       className="max-w-64 truncate font-mono text-xs leading-4 text-muted"
                       title={id}
@@ -171,10 +171,10 @@ export const SessionsTable = () => {
                 <TableCell className="h-auto py-2">
                   <div className="flex flex-col">
                     <span className="text-sm leading-5 font-medium">
-                      {os || "Unknown operating system"}
+                      {os || "未知操作系统"}
                     </span>
                     <span className="text-xs leading-4 text-muted">
-                      {browser || "Unknown browser"}
+                      {browser || "未知浏览器"}
                     </span>
                   </div>
                 </TableCell>
@@ -200,7 +200,7 @@ export const SessionsTable = () => {
                           className="w-fit cursor-help rounded-sm bg-transparent p-0 text-left text-xs leading-4 text-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                         >
                           <time dateTime={createdAtDate.toISOString()}>
-                            Created {timeAgo(createdAtDate, new Date())}
+                            已创建 {timeAgo(createdAtDate, new Date())}
                           </time>
                         </button>
                       </TooltipTrigger>
@@ -214,7 +214,7 @@ export const SessionsTable = () => {
                     size="xs"
                     onClick={() => setSessionToRevoke({ id, ip, browser })}
                   >
-                    Sign out
+                    退出登录
                   </Button>
                 </TableCell>
               </TableRow>
@@ -239,17 +239,15 @@ export const SessionsTable = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Sign out this session?</AlertDialogTitle>
+            <AlertDialogTitle>确定要退出当前会话吗？</AlertDialogTitle>
             <AlertDialogDescription>
               {sessionToRevoke
-                ? `The ${sessionToRevoke.browser || "unknown browser"} session from ${
-                    sessionToRevoke.ip || "an unknown IP"
-                  } will lose access to your account.`
-                : "This session will lose access to your account."}
+                ? `来自 ${sessionToRevoke.ip || "an unknown IP"} 的 ${sessionToRevoke.browser || "unknown browser"} 会话将失去对您账户的访问权限。`
+                : "此会话将失去对您账户的访问权限。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isRevoking}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isRevoking}>取消</AlertDialogCancel>
             <AlertDialogAction
               isPending={isRevoking}
               onClick={(event) => {
@@ -257,7 +255,7 @@ export const SessionsTable = () => {
                 if (sessionToRevoke) handleSignOut(sessionToRevoke.id);
               }}
             >
-              Sign out
+              退出登录
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

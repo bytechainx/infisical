@@ -52,8 +52,8 @@ export const CaCertificatesTable = ({ caId, caName }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>This CA does not have any CA certificates installed</EmptyTitle>
-          <EmptyDescription>Install a CA certificate to get started</EmptyDescription>
+          <EmptyTitle>此 CA 未安装任何 CA 证书</EmptyTitle>
+          <EmptyDescription>安装 CA 证书以开始使用</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -63,9 +63,9 @@ export const CaCertificatesTable = ({ caId, caName }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>CA Certificate #</TableHead>
-          <TableHead>Not Before</TableHead>
-          <TableHead>Not After</TableHead>
+          <TableHead>CA 证书 #</TableHead>
+          <TableHead>有效期自</TableHead>
+          <TableHead>有效期至</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -77,8 +77,8 @@ export const CaCertificatesTable = ({ caId, caName }: Props) => {
             <TableRow key={`ca-cert=${caCert.serialNumber}`}>
               <TableCell>
                 <div className="flex items-center gap-x-2">
-                  CA Certificate {caCert.version}
-                  {isLastItem && <Badge variant="info">Current</Badge>}
+                  CA 证书 {caCert.version}
+                  {isLastItem && <Badge variant="info">当前</Badge>}
                 </div>
               </TableCell>
               <TableCell>{format(new Date(caCertObj.notBefore), "yyyy-MM-dd")}</TableCell>
@@ -105,7 +105,7 @@ export const CaCertificatesTable = ({ caId, caName }: Props) => {
                             downloadTxtFile("cert.pem", caCert.certificate);
                           }}
                         >
-                          Download CA Certificate
+                          下载 CA 证书
                         </DropdownMenuItem>
                       )}
                     </ProjectPermissionCan>
@@ -123,7 +123,7 @@ export const CaCertificatesTable = ({ caId, caName }: Props) => {
                             downloadTxtFile("chain.pem", caCert.certificateChain);
                           }}
                         >
-                          Download CA Certificate Chain
+                          下载 CA 证书链
                         </DropdownMenuItem>
                       )}
                     </ProjectPermissionCan>

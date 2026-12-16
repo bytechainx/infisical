@@ -151,7 +151,7 @@ const baseColumns = <Row extends Project>(
 ): DataTableColumn<Row>[] => [
   {
     id: SearchProjectSortBy.Name,
-    header: "Name",
+    header: "名称",
     primary: true,
     sortable: true,
     grow: true,
@@ -167,15 +167,15 @@ const baseColumns = <Row extends Project>(
   },
   {
     id: SearchProjectSortBy.Description,
-    header: "Description",
+    header: "描述",
     sortable: true,
     grow: true,
     text: (row) => row.description ?? "",
-    render: (row) => row.description || <SmallText muted>No description</SmallText>
+    render: (row) => row.description || <SmallText muted>暂无描述</SmallText>
   },
   {
     id: SearchProjectSortBy.CreatedAt,
-    header: "Created",
+    header: "已创建",
     sortable: true,
     width: 128,
     render: created
@@ -200,7 +200,7 @@ const Toolbar = ({
   onViewModeChange?: (mode: ProjectsViewMode) => void;
 }) => (
   <FilterBar
-    label="Project filters"
+    label="项目筛选器"
     editor="batched"
     fields={[]}
     value={[]}
@@ -208,8 +208,8 @@ const Toolbar = ({
     search={
       <Input
         icon="search"
-        aria-label="Search projects"
-        placeholder="Search by project name..."
+        aria-label="搜索项目"
+        placeholder="按项目名称搜索..."
         slashShortcut
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
@@ -220,30 +220,30 @@ const Toolbar = ({
         {showListToggle && (
           <Tabs
             variant="segmented"
-            label="Project list views"
+            label="项目列表视图"
             value={listView}
             onChange={(value) => onListViewChange(value as ProjectListView)}
             tabs={[
-              { value: ProjectListView.MyProjects, label: "My projects" },
-              { value: ProjectListView.AllProjects, label: "All projects" }
+              { value: ProjectListView.MyProjects, label: "我的项目" },
+              { value: ProjectListView.AllProjects, label: "所有项目" }
             ]}
           />
         )}
         <ToggleGroup
           type="single"
           size="sm"
-          aria-label="Project layout"
+          aria-label="项目布局"
           value={viewMode}
           disabled={!onViewModeChange}
           onValueChange={(value) => value && onViewModeChange?.(value as ProjectsViewMode)}
         >
-          <Tooltip content={onViewModeChange ? "Grid" : LIST_ONLY}>
-            <ToggleGroupItem value={ProjectsViewMode.GRID} aria-label="Grid view">
+          <Tooltip content={onViewModeChange ? "网格" : LIST_ONLY}>
+            <ToggleGroupItem value={ProjectsViewMode.GRID} aria-label="网格视图">
               <Icon icon={LayoutGridIcon} />
             </ToggleGroupItem>
           </Tooltip>
-          <Tooltip content="List">
-            <ToggleGroupItem value={ProjectsViewMode.LIST} aria-label="List view">
+          <Tooltip content="列表">
+            <ToggleGroupItem value={ProjectsViewMode.LIST} aria-label="列表视图">
               <Icon icon={ListIcon} />
             </ToggleGroupItem>
           </Tooltip>
@@ -262,12 +262,12 @@ const FavoriteButton = ({
   isFavorite: boolean;
   onToggle: () => void;
 }) => (
-  <Tooltip content={isFavorite ? "Remove from favorites" : "Add to favorites"}>
+  <Tooltip content={isFavorite ? "从收藏中移除" : "添加到收藏"}>
     <Button
       variant="ghost"
       size="icon-row"
       aria-label={
-        isFavorite ? `Remove ${project.name} from favorites` : `Add ${project.name} to favorites`
+        isFavorite ? `从收藏夹中移除 ${project.name}` : `将 ${project.name} 添加到收藏`
       }
       aria-pressed={isFavorite}
       onClick={(event) => {
@@ -316,17 +316,17 @@ const ProjectCard = ({
               <Icon name="layers" size="var(--cipher-size-icon-small)" />
               <span>
                 <strong>{environmentCount}</strong>{" "}
-                {environmentCount === 1 ? "Environment" : "Environments"}
+                {environmentCount === 1 ? "环境" : "环境"}
               </span>
             </Inline>
           )}
           <span>
-            Created <strong>{created(project)}</strong>
+            已创建 <strong>{created(project)}</strong>
           </span>
         </Inline>
       }
     >
-      <SmallText muted={!project.description}>{project.description || "No description"}</SmallText>
+      <SmallText muted={!project.description}>{project.description || "暂无描述"}</SmallText>
     </Card>
   );
 };
@@ -347,7 +347,7 @@ const NoProjects = ({
       size="sm"
       ghost={layout === "rows" ? "rows" : undefined}
       icon={productOf(projectType).folder}
-      title={`No ${productOf(projectType).label} projects yet`}
+      title={`暂无 ${productOf(projectType).label} 项目`}
       actions={
         <Button
           variant="outline"
@@ -355,7 +355,7 @@ const NoProjects = ({
           disabledReason={canCreate ? undefined : "You don't have permission to create projects"}
           onClick={onCreate}
         >
-          Create project
+          创建项目
         </Button>
       }
     />
@@ -433,7 +433,7 @@ const MyProjects = ({
   const pagination =
     filtered.length > 0 ? (
       <Pagination
-        label="Project pages"
+        label="项目页面"
         variant="compact"
         page={currentPage}
         onPageChange={setPage}
@@ -450,7 +450,7 @@ const MyProjects = ({
     ...baseColumns<Project>(orgId, () => true),
     {
       id: "favorite",
-      header: "Favorite",
+      header: "收藏",
       hideHeader: true,
       actions: true,
       render: favorite
@@ -471,7 +471,7 @@ const MyProjects = ({
   } else if (viewMode === ProjectsViewMode.LIST) {
     body = (
       <DataTable
-        label={`${productOf(projectType).label} projects`}
+        label={`${productOf(projectType).label} 个项目`}
         rows={rows}
         columns={columns}
         loading={isPending}
@@ -546,15 +546,15 @@ const LeaveProjectDialog = ({
   const leaveProject = useV4Adapter("projects").useLeaveProject();
   return (
     <AlertDialog open={Boolean(project)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="leave">
+      <AlertDialogContent tone="danger" confirmText="离开">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Leave ${project?.name ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要退出 ${project?.name ?? ""} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Removes your direct membership. Access through a group stays.
+            移除您的直接成员资格。通过用户组获得的访问权限将保留。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -568,7 +568,7 @@ const LeaveProjectDialog = ({
               }
             }}
           >
-            Leave project
+            退出项目
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -635,16 +635,16 @@ const AllProjects = ({
           size="xs"
           icon="check"
 
-          aria-label={`Membership options for ${project.name}`}
+          aria-label={`${project.name} 的成员选项`}
         >
-          Joined
+          已加入
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {project.isDirectMember && project.version !== ProjectVersion.V1 ? (
           <DropdownMenuItem variant="destructive" onSelect={() => setLeaving(project)}>
             <Icon name="x" />
-            Leave project
+            退出项目
           </DropdownMenuItem>
         ) : (
           <DropdownMenuItem
@@ -655,7 +655,7 @@ const AllProjects = ({
             }
           >
             <Icon name="x" />
-            Leave project
+            退出项目
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>
@@ -683,7 +683,7 @@ const AllProjects = ({
       return (
         <Inline gap={8} align="center" wrap={false}>
           {joined(project)}
-          <Tooltip content="You have access through a group. Become a direct admin.">
+          <Tooltip content="您通过用户组拥有访问权限。请成为直接管理员。">
             {adminButton(project, "Become admin")}
           </Tooltip>
         </Inline>
@@ -694,23 +694,23 @@ const AllProjects = ({
     if (requestedAt)
       return (
         <Tooltip
-          content={`Requested on ${format(requestedAt, "MMM d, yyyy 'at' h:mm a")}. Select to resend.`}
+          content={`请求于 ${format(requestedAt, "MMM d, yyyy 'at' h:mm a")}。选择以重新发送。`}
         >
           <Button variant="ghost" size="xs" icon="clock" onClick={() => setRequesting(project)}>
-            Requested
+            已请求
           </Button>
         </Tooltip>
       );
     return (
       <Button variant="outline" size="xs" onClick={() => setRequesting(project)}>
-        Request access
+        请求访问权限
       </Button>
     );
   };
 
   const columns: DataTableColumn<TSearchedProject>[] = [
     ...baseColumns<TSearchedProject>(orgId, (row) => row.isMember),
-    { id: "status", header: "Status", width: 248, align: "end", render: status }
+    { id: "status", header: "状态", width: 248, align: "end", render: status }
   ];
 
   return (
@@ -735,7 +735,7 @@ const AllProjects = ({
         />
       ) : (
         <DataTable
-          label={`All ${productOf(projectType).label} projects`}
+          label={`所有 ${productOf(projectType).label} 项目`}
           rows={data?.projects ?? []}
           columns={columns}
           loading={isPending}
@@ -757,7 +757,7 @@ const AllProjects = ({
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Project pages"
+                label="项目页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -801,22 +801,22 @@ const DeletedProjects = ({ projectType }: { projectType: ProjectType }) => {
   if (!error && !deleted.length) return null;
 
   const columns: DataTableColumn<DeletedProject>[] = [
-    { id: "name", header: "Name", primary: true, grow: true, render: (row) => row.name },
+    { id: "name", header: "名称", primary: true, grow: true, render: (row) => row.name },
     {
       id: "deleted",
-      header: "Deleted",
+      header: "已删除",
       grow: true,
       render: (row) =>
         `${format(new Date(row.softDeletedAt), "MMM d, yyyy")} by ${actorLabel(row.deletedBy)}`
     },
     {
       id: "remaining",
-      header: "Permanent deletion",
+      header: "永久删除",
       width: 176,
       render: (row) => (
         <Badge tone="warn">
           <Icon name="clock" />
-          {`In ${formatDistanceToNowStrict(new Date(row.deleteAfter))}`}
+          {`在 ${formatDistanceToNowStrict(new Date(row.deleteAfter))} 中`}
         </Badge>
       )
     }
@@ -826,42 +826,42 @@ const DeletedProjects = ({ projectType }: { projectType: ProjectType }) => {
     <>
       <Inline gap={8} align="center">
         <Button variant="link" onClick={() => setOpen(true)}>
-          Recently deleted
+          最近删除
         </Button>
         {!error && <Count tone="neutral">{deleted.length}</Count>}
       </Inline>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent size="lg">
           <SheetHeader>
-            <SheetTitle>Recently deleted</SheetTitle>
-            <SheetDescription>Restorable for 14 days after deletion.</SheetDescription>
+            <SheetTitle>最近删除</SheetTitle>
+            <SheetDescription>删除后 14 天内可恢复。</SheetDescription>
           </SheetHeader>
           <SheetBody>
             {error ? (
               <EmptyState
                 size="sm"
                 icon="alert"
-                title="Deleted projects could not be loaded"
+                title="无法加载已删除的项目"
                 actions={
                   <Button variant="outline" onClick={() => refetch()}>
-                    Retry
+                    重试
                   </Button>
                 }
               />
             ) : (
               <DataTable
-                label="Recently deleted projects"
+                label="最近删除的项目"
                 rows={deleted}
                 columns={columns}
                 getRowId={(row) => row.id}
                 rowLabel={(row) => row.name}
                 stackBelow={560}
                 rowActions={{
-                  inline: [{ label: "Restore project", icon: "history", onSelect: setRestoring }],
+                  inline: [{ label: "恢复项目", icon: "history", onSelect: setRestoring }],
                   renderMenu: (row) => (
                     <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                       <Icon name="trash" />
-                      Permanently delete project
+                      永久删除项目
                     </DropdownMenuItem>
                   )
                 }}
@@ -873,13 +873,13 @@ const DeletedProjects = ({ projectType }: { projectType: ProjectType }) => {
       <AlertDialog open={Boolean(restoring)} onOpenChange={() => setRestoring(undefined)}>
         <AlertDialogContent tone="neutral">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Restore ${restoring?.name ?? ""}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要恢复 ${restoring?.name ?? ""} 吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              The project returns to your project list with its data and members.
+              该项目及其数据和成员将恢复到您的项目列表中。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="primary"
               onClick={async () => {
@@ -893,21 +893,21 @@ const DeletedProjects = ({ projectType }: { projectType: ProjectType }) => {
                 }
               }}
             >
-              Restore project
+              恢复项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
       <AlertDialog open={Boolean(deleting)} onOpenChange={() => setDeleting(undefined)}>
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Permanently delete ${deleting?.name ?? ""}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要永久删除 ${deleting?.name ?? ""} 吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This deletes the project and all of its data now. It cannot be restored.
+              此操作将立即删除该项目及其所有数据，且无法恢复。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -921,7 +921,7 @@ const DeletedProjects = ({ projectType }: { projectType: ProjectType }) => {
                 }
               }}
             >
-              Delete project
+              删除项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -955,12 +955,12 @@ const TemplateField = ({
     (subscription && !licensed ? "Project templates are not included in your plan" : undefined);
   return (
     <Field
-      label="Project template"
-      description="Provisions the project with the template's environments and roles."
+      label="项目模板"
+      description="使用模板中的环境和角色预配该项目。"
       wide
     >
       <Combobox
-        label="Project template"
+        label="项目模板"
         disabledReason={disabledReason}
         options={
           ofType.length
@@ -1040,7 +1040,7 @@ const NewProjectDialog = ({
     <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{`Create a new ${title} project`}</DialogTitle>
+          <DialogTitle>{`创建新的 ${title} 项目`}</DialogTitle>
         </DialogHeader>
         <form
           id="new-project-form"
@@ -1050,30 +1050,30 @@ const NewProjectDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Project name" error={submitted ? nameError : undefined} wide>
+            <Field label="项目名称" error={submitted ? nameError : undefined} wide>
               <Input
-                placeholder="Type your project name"
+                placeholder="输入您的项目名称"
                 autoComplete="off"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
               />
             </Field>
             <Field
-              label="Project description"
+              label="项目描述"
               optional
               error={submitted ? descriptionError : undefined}
               wide
             >
               <Textarea
                 rows={3}
-                placeholder="Project description"
+                placeholder="项目描述"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
               />
             </Field>
             <Accordion type="single" collapsible>
               <AccordionItem value="advanced-settings">
-                <AccordionTrigger>Advanced settings</AccordionTrigger>
+                <AccordionTrigger>高级设置</AccordionTrigger>
                 <AccordionContent>
                   <Stack gap={16}>
                     {hasProjectTemplates(projectType) && (
@@ -1100,10 +1100,10 @@ const NewProjectDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={close}>
-            Cancel
+            取消
           </Button>
           <Button variant="primary" type="submit" form="new-project-form" loading={pending}>
-            Create project
+            创建项目
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1156,12 +1156,12 @@ const ProjectTypeContent = ({
       disabledReason={canCreate ? undefined : "You don't have permission to create projects"}
       onClick={startCreate}
     >
-      New project
+      新建项目
     </Button>
   );
   return (
     <AccessFrame>
-      <PageTitle title={`${getProjectTitle(projectType)} Projects`} />
+      <PageTitle title={`${getProjectTitle(projectType)} 个项目`} />
       <Stack gap={24}>
         <PageHeader
           title={productOf(projectType).label}

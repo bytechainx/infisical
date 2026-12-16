@@ -24,7 +24,7 @@ export const PoliciesSettings = () => {
   const { permission, isPending } = useProjectPermission(projectId);
   const { data: facts } = useV4Adapter("projectSettings").useMembershipFacts(projectId);
   const { data: gates, isPending: gatesPending } = useV4Adapter("secretPolicies").useGates(orgId);
-  if (!project || isPending || gatesPending) return <SettingsCard title="Preferences" loading />;
+  if (!project || isPending || gatesPending) return <SettingsCard title="偏好设置" loading />;
   const isAdmin = Boolean(facts?.isAdmin);
   const canRule = (action: ProjectPermissionSecretValidationRuleActions) =>
     permission.can(action, ProjectPermissionSub.SecretValidationRules);

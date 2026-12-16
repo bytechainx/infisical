@@ -17,6 +17,6 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ selectedTab: "" })]
   },
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Settings" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "设置" }] };
   }
 });

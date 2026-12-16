@@ -16,8 +16,8 @@ export const PkiSyncPermissionConditions = ({ position = 0, isDisabled }: Props)
       selectOptions={[
         {
           value: "name",
-          label: "Sync Name",
-          description: "The name of the PKI sync configuration"
+          label: "同步名称",
+          description: "PKI 同步配置的名称"
         }
       ]}
     />

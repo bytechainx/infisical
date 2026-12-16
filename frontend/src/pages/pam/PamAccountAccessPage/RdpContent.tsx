@@ -52,7 +52,7 @@ export const RdpContent = ({ account, reason, mfaSessionId, selectedHost }: RdpC
       <div ref={containerRef} className="relative min-h-0 flex-1 overflow-hidden">
         {isConnecting && (
           <div className="absolute inset-0 z-10">
-            <PageLoader text="Connecting to remote desktop..." />
+            <PageLoader text="正在连接到远程桌面..." />
           </div>
         )}
         {error && (
@@ -60,11 +60,11 @@ export const RdpContent = ({ account, reason, mfaSessionId, selectedHost }: RdpC
             overlay
             tone="danger"
             icon={TriangleAlert}
-            title="Connection failed"
+            title="连接失败"
             description={error}
           >
             <Button variant="pam" isFullWidth onClick={handleReconnect}>
-              Reconnect
+              重新连接
             </Button>
           </WebAccessStatusCard>
         )}
@@ -80,19 +80,19 @@ export const RdpContent = ({ account, reason, mfaSessionId, selectedHost }: RdpC
               onClick={disconnect}
               className="ml-2 text-muted hover:text-danger"
             >
-              Disconnect
+              断开连接
             </button>
           )}
         </span>
         <div className="flex items-center gap-4">
           {selectedHost && (
             <span>
-              <span className="text-muted">Host:</span>{" "}
+              <span className="text-muted">主机：</span>{" "}
               <span className="text-muted">{selectedHost}</span>
             </span>
           )}
           <span>
-            <span className="text-muted">Account:</span>{" "}
+            <span className="text-muted">账户：</span>{" "}
             <span className="text-muted">{account.name}</span>
           </span>
         </div>

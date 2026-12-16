@@ -14,11 +14,11 @@ export const NorthflankSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{projectName || projectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Secret Group</DetailLabel>
+        <DetailLabel>密钥组</DetailLabel>
         <DetailValue>{secretGroupName || secretGroupId}</DetailValue>
       </Detail>
     </>

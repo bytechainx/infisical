@@ -110,8 +110,8 @@ const PathAdder = ({ environment, existingPaths, onAdd, canCreateGrant }: PathAd
           value={value}
           onChange={setValue}
           environment={environment}
-          aria-label="Folder path to share"
-          placeholder="Add a folder path..."
+          aria-label="要共享的文件夹路径"
+          placeholder="添加文件夹路径..."
           onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
             if (e.key === "Enter" && !e.defaultPrevented) {
               e.preventDefault();
@@ -122,7 +122,7 @@ const PathAdder = ({ environment, existingPaths, onAdd, canCreateGrant }: PathAd
       </div>
       <Button variant="project" size="sm" onClick={handleAdd} isDisabled={!canAdd}>
         <Plus />
-        Add
+        添加
       </Button>
     </div>
   );
@@ -164,8 +164,8 @@ const EnvironmentGroupRow = ({
             {envName ?? group.environment}
             <span className="ml-2 text-xs font-normal text-muted">
               {group.secretPaths.length === 0
-                ? "No paths selected"
-                : `${String(group.secretPaths.length)} path${group.secretPaths.length === 1 ? "" : "s"}`}
+                ? "未选择任何路径"
+                : `${String(group.secretPaths.length)} 条路径${group.secretPaths.length === 1 ? "" : "s"}`}
             </span>
           </span>
         ) : (
@@ -175,7 +175,7 @@ const EnvironmentGroupRow = ({
               onValueChange={(val) => onChangeEnvironment(index, val)}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select environment" />
+                <SelectValue placeholder="选择环境" />
               </SelectTrigger>
               <SelectContent position="popper">
                 {environments
@@ -413,13 +413,13 @@ export const ShareSecretsSheet = ({
       await Promise.all(operations);
 
       createNotification({
-        text: isEditMode ? "Grants updated successfully" : "Access granted successfully",
+        text: isEditMode ? "授权已成功更新" : "访问权限授予成功",
         type: "success"
       });
       onOpenChange(false);
     } catch (err) {
       console.error(err);
-      createNotification({ text: "Failed to save grants", type: "error" });
+      createNotification({ text: "保存授权失败", type: "error" });
     } finally {
       setIsSubmitting(false);
     }
@@ -429,11 +429,11 @@ export const ShareSecretsSheet = ({
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent>
         <SheetHeader className="border-b">
-          <SheetTitle>{isEditMode ? "Edit Shared Secrets" : "Share Secrets"}</SheetTitle>
+          <SheetTitle>{isEditMode ? "编辑共享密钥" : "共享密钥"}</SheetTitle>
           <SheetDescription>
             {isEditMode
-              ? "Add or remove environment and folder combinations shared with this project."
-              : "Select which project receives read access and optionally scope what they can see."}
+              ? "添加或移除与此项目共享的环境与文件夹组合。"
+              : "选择接收读取权限的项目，并可选择限定其可见范围。"}
           </SheetDescription>
         </SheetHeader>
 
@@ -441,10 +441,10 @@ export const ShareSecretsSheet = ({
           <FieldGroup>
             <div>
               <p className="text-xs font-semibold tracking-widest text-muted uppercase">
-                Environments &amp; Folders
+                环境与文件夹
               </p>
               <p className="mt-1 text-xs text-muted">
-                Choose an environment, then pick which of its folders to share.
+                选择一个环境，然后挑选要共享的文件夹。
               </p>
             </div>
 
@@ -469,7 +469,7 @@ export const ShareSecretsSheet = ({
             {groups.length < currentProject.environments.length && (
               <Button variant="outline" size="sm" className="w-fit" onClick={handleAddGroup}>
                 <Layers className="size-3.5" />
-                Add another environment
+                添加其他环境
               </Button>
             )}
 
@@ -479,10 +479,10 @@ export const ShareSecretsSheet = ({
 
             <div className="rounded-md border border-border p-4">
               <p className="mb-1 text-xs font-semibold tracking-widest text-muted uppercase">
-                Share With Projects
+                与项目共享
               </p>
               <p className="mb-4 text-xs text-muted">
-                These projects get read access to the folders above.
+                这些项目将获得上述文件夹的读取权限。
               </p>
 
               <Field>
@@ -498,7 +498,7 @@ export const ShareSecretsSheet = ({
                     onValueChange={setTargetProjects}
                     isLoading={isProjectsLoading}
                     options={availableProjects}
-                    placeholder="Search projects..."
+                    placeholder="搜索项目..."
                     getOptionLabel={(option) => option.name}
                     getOptionValue={(option) => option.id}
                   />
@@ -510,7 +510,7 @@ export const ShareSecretsSheet = ({
 
         <SheetFooter>
           <SheetClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">取消</Button>
           </SheetClose>
           <Button
             variant="project"
@@ -524,17 +524,17 @@ export const ShareSecretsSheet = ({
               handleSubmit();
             }}
           >
-            {isEditMode ? "Save" : "Share"}
+            {isEditMode ? "保存" : "共享"}
           </Button>
         </SheetFooter>
       </SheetContent>
       <AlertDialog open={isConfirmUpdateOpen} onOpenChange={setIsConfirmUpdateOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove Access to Shared Folders?</AlertDialogTitle>
+            <AlertDialogTitle>移除共享文件夹的访问权限？</AlertDialogTitle>
             <AlertDialogDescription>
-              <strong>{editData?.targetProjectName}</strong> will lose access to{" "}
-              {revokedGrants.length} shared {revokedGrants.length === 1 ? "folder" : "folders"}.
+              <strong>{editData?.targetProjectName}</strong> 将无法再访问{" "}
+              {revokedGrants.length} 已共享 {revokedGrants.length === 1 ? "文件夹" : "文件夹"}.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <GrantRevocationImpact
@@ -543,13 +543,13 @@ export const ShareSecretsSheet = ({
             folderCount={revokedGrants.length}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={handleSubmit}
               isDisabled={revokedGrantUsage.isChecking}
             >
-              Save
+              保存
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

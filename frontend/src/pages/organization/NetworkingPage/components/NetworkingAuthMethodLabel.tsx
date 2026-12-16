@@ -10,10 +10,10 @@ export type NetworkingAuthMethodOption = {
 };
 
 export const NETWORKING_AUTH_METHOD_OPTIONS: NetworkingAuthMethodOption[] = [
-  { value: "token", label: "Token Auth" },
-  { value: "aws", label: "AWS Auth" },
-  { value: "gcp", label: "GCP Auth" },
-  { value: "kubernetes", label: "Kubernetes Auth" }
+  { value: "token", label: "令牌认证" },
+  { value: "aws", label: "AWS 认证" },
+  { value: "gcp", label: "GCP 认证" },
+  { value: "kubernetes", label: "Kubernetes 认证" }
 ];
 
 const NetworkingAuthMethodIcon = ({ method }: { method: NetworkingAuthMethod }) => {

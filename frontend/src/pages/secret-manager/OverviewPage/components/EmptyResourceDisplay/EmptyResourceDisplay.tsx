@@ -38,10 +38,9 @@ export function EmptyResourceDisplay({
           <EmptyMedia variant="icon">
             <LayersIcon />
           </EmptyMedia>
-          <EmptyTitle>No environments yet</EmptyTitle>
+          <EmptyTitle>暂无环境</EmptyTitle>
           <EmptyDescription>
-            Environments isolate secrets by stage. Add one to start managing secrets for this
-            project.
+            环境按阶段隔离密钥。添加一个环境以开始管理此项目的密钥。
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -52,7 +51,7 @@ export function EmptyResourceDisplay({
             {(isAllowed) => (
               <Button size="xs" isDisabled={!isAllowed} onClick={onAddEnvironment}>
                 <PlusIcon />
-                Add Environment
+                添加环境
               </Button>
             )}
           </ProjectPermissionCan>
@@ -88,13 +87,13 @@ export function EmptyResourceDisplay({
             {onClearSearch && (
               <Button variant="outline" size="xs" onClick={onClearSearch}>
                 <XIcon />
-                Clear Search
+                清除搜索
               </Button>
             )}
             {onSearchAllFolders && (
               <Button variant="outline" size="xs" onClick={onSearchAllFolders}>
                 <GlobeIcon />
-                Search All Folders
+                搜索所有文件夹
               </Button>
             )}
           </div>

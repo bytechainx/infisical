@@ -101,7 +101,7 @@ export const PkiSyncIisBindingsFields = () => {
                   "Hostname"
                 ) : (
                   <>
-                    Hostname <span className="text-muted">(optional)</span>
+                    主机名 <span className="text-muted">（可选）</span>
                   </>
                 ),
                 "www.example.com",
@@ -137,14 +137,14 @@ export const PkiSyncIisBindingsFields = () => {
               />
               <Field className="mb-0 w-auto">
                 <FieldLabel aria-hidden className="invisible">
-                  Remove
+                  移除
                 </FieldLabel>
                 <div className="flex h-9 items-center">
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    aria-label="Remove binding"
+                    aria-label="移除绑定"
                     onClick={() => remove(index)}
                   >
                     <Trash2 className="size-4" />
@@ -162,10 +162,10 @@ export const PkiSyncIisBindingsFields = () => {
             isDisabled={fields.length >= MAX_IIS_BINDINGS}
             onClick={() => append({ ...EMPTY_IIS_BINDING_ROW })}
           >
-            <Plus className="size-4" /> Add Binding
+            <Plus className="size-4" /> 添加绑定
           </Button>
         </div>
-        <FieldDescription>Up to {MAX_IIS_BINDINGS} bindings.</FieldDescription>
+        <FieldDescription>最多 {MAX_IIS_BINDINGS} 绑定。</FieldDescription>
         {isSavedBindingRemoved && (
           <Alert variant="info">
             <Info />

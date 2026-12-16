@@ -48,7 +48,7 @@ export function EditFolderDialog({
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit folder</DialogTitle>
+          <DialogTitle>编辑文件夹</DialogTitle>
         </DialogHeader>
         <form
           id="edit-folder-dialog"
@@ -59,11 +59,11 @@ export function EditFolderDialog({
             submit();
           }}
         >
-          <Field label="Name" error={error}>
+          <Field label="名称" error={error}>
             <Input
               autoFocus
               value={name}
-              placeholder="Type your folder name"
+              placeholder="输入文件夹名称"
               autoComplete="off"
               invalid={Boolean(error)}
               onChange={(event) => {
@@ -73,16 +73,16 @@ export function EditFolderDialog({
             />
           </Field>
           <Field
-            label="Description"
+            label="描述"
             description={
               showDescriptionOverwriteWarning
-                ? "Overwrites custom descriptions in each environment's folder."
+                ? "覆盖每个环境文件夹中的自定义描述。"
                 : undefined
             }
           >
             <Textarea
               value={description}
-              placeholder="Folder description"
+              placeholder="文件夹描述"
               rows={3}
               maxLength={255}
               className={flowStyles.fixedTextarea}
@@ -96,10 +96,10 @@ export function EditFolderDialog({
         </form>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
+            取消
           </Button>
           <Button type="submit" form="edit-folder-dialog">
-            Update folder
+            更新文件夹
           </Button>
         </DialogFooter>
       </DialogContent>

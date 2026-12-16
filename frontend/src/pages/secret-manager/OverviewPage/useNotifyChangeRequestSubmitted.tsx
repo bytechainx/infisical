@@ -59,8 +59,8 @@ export const useNotifyChangeRequestSubmitted = (
         {
           type: "info",
           title: isSeveral
-            ? "Change requests can be auto-approved"
-            : "Change request can be auto-approved",
+            ? "变更请求可自动审批"
+            : "变更请求可自动审批",
           text,
           callToAction: (
             <Button
@@ -79,7 +79,7 @@ export const useNotifyChangeRequestSubmitted = (
                 });
               }}
             >
-              {requestId ? "View Change Request" : "View Change Requests"}
+              {requestId ? "查看变更请求" : "查看变更请求"}
             </Button>
           )
         },

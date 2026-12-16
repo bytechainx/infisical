@@ -62,15 +62,15 @@ export const Cloud66AuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Cloud 66 Integration" />
+      <PageTitle title="授权 Cloud 66 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Cloud 66 Integration</CardTitle>
+          <CardTitle>Cloud 66 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={apiKeyErrorText !== ""}>
             <FieldLabel htmlFor="cloud66-cloud-66-personal-access-token">
-              Cloud 66 Personal Access Token
+              Cloud 66 个人访问令牌
             </FieldLabel>
             <Input
               placeholder=""
@@ -91,7 +91,7 @@ export const Cloud66AuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="outline">
-            Connect to Cloud 66
+            连接到 Cloud 66
           </Button>
         </CardFooter>
       </Card>

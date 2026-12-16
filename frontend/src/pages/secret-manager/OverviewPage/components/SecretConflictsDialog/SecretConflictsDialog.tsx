@@ -33,7 +33,7 @@ export const SecretConflictsDialog = ({
   <AlertDialog open={isOpen} onOpenChange={onOpenChange}>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>Resolve Secret Conflicts</AlertDialogTitle>
+        <AlertDialogTitle>解决密钥冲突</AlertDialogTitle>
         <AlertDialogDescription>{description}</AlertDialogDescription>
       </AlertDialogHeader>
       <ul className="max-h-64 overflow-y-auto rounded-md border border-border bg-container">
@@ -48,12 +48,12 @@ export const SecretConflictsDialog = ({
         ))}
       </ul>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction variant="outline" onClick={() => onResolve("skip")}>
-          Skip conflicts
+          跳过冲突
         </AlertDialogAction>
         <AlertDialogAction variant="danger" onClick={() => onResolve("overwrite")}>
-          Overwrite conflicts
+          覆盖冲突
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

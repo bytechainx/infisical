@@ -55,8 +55,8 @@ import {
 import { UsePopUpState } from "@app/hooks/usePopUp";
 
 const schema = z.object({
-  ldapGroupCN: z.string().min(1, "LDAP Group CN is required"),
-  groupSlug: z.string().min(1, "Group Slug is required")
+  ldapGroupCN: z.string().min(1, "LDAP 用户组 CN 为必填项"),
+  groupSlug: z.string().min(1, "用户组 Slug 为必填项")
 });
 
 export type TFormData = z.infer<typeof schema>;
@@ -107,7 +107,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
     reset();
 
     createNotification({
-      text: `Successfully added LDAP group mapping for ${ldapGroupCN}`,
+      text: `已成功为 ${ldapGroupCN} 添加 LDAP 用户组映射`,
       type: "success"
     });
   };
@@ -129,7 +129,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
     handlePopUpToggle("deleteLdapGroupMap", false);
 
     createNotification({
-      text: `Successfully deleted LDAP group mapping ${ldapGroupCN}`,
+      text: `已成功删除 LDAP 用户组映射 ${ldapGroupCN}`,
       type: "success"
     });
   };
@@ -152,7 +152,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
         <SheetContent className="sm:max-w-2xl">
           <div className="flex h-full min-h-0 flex-col">
             <SheetHeader>
-              <SheetTitle>Manage LDAP Group Mappings</SheetTitle>
+              <SheetTitle>管理 LDAP 用户组映射</SheetTitle>
             </SheetHeader>
             <div className="thin-scrollbar flex-1 overflow-y-auto px-4 py-4">
               {groups && groups.length > 0 && (
@@ -164,10 +164,10 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                         name="ldapGroupCN"
                         render={({ field, fieldState: { error } }) => (
                           <Field className="flex-1">
-                            <FieldLabel htmlFor="ldap-group-cn">LDAP Group CN</FieldLabel>
+                            <FieldLabel htmlFor="ldap-group-cn">LDAP 用户组 CN</FieldLabel>
                             <Input
                               id="ldap-group-cn"
-                              placeholder="Engineering"
+                              placeholder="工程"
                               isError={Boolean(error)}
                               {...field}
                             />
@@ -181,14 +181,14 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                         defaultValue=""
                         render={({ field: { onChange, value }, fieldState: { error } }) => (
                           <Field className="flex-1">
-                            <FieldLabel htmlFor="ldap-group-slug">Infisical Group</FieldLabel>
+                            <FieldLabel htmlFor="ldap-group-slug">Infisical 用户组</FieldLabel>
                             <Select value={value} onValueChange={onChange}>
                               <SelectTrigger
                                 id="ldap-group-slug"
                                 isError={Boolean(error)}
                                 className="w-full"
                               >
-                                <SelectValue placeholder="Select group" />
+                                <SelectValue placeholder="选择用户组" />
                               </SelectTrigger>
                               <SelectContent>
                                 {(groups || []).map(({ name, id, slug }) => (
@@ -203,7 +203,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                         )}
                       />
                       <Button type="submit" variant="org" isPending={createIsLoading}>
-                        Add Mapping
+                        添加映射
                       </Button>
                     </div>
                   </form>
@@ -211,9 +211,9 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>LDAP Group CN</TableHead>
-                          <TableHead>Infisical Group</TableHead>
-                          <TableHead className="w-px text-right" aria-label="Actions" />
+                          <TableHead>LDAP 用户组 CN</TableHead>
+                          <TableHead>Infisical 用户组</TableHead>
+                          <TableHead className="w-px text-right" aria-label="操作" />
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -237,7 +237,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                                 <IconButton
                                   variant="ghost"
                                   size="xs"
-                                  aria-label={`Delete mapping for ${ldapGroupCN}`}
+                                  aria-label={`删除 ${ldapGroupCN} 的映射`}
                                   onClick={() =>
                                     handlePopUpOpen("deleteLdapGroupMap", {
                                       ldapGroupMapId: id,
@@ -256,9 +256,9 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                   {!isPending && groupMaps?.length === 0 && (
                     <Empty className="border">
                       <EmptyHeader>
-                        <EmptyTitle>No LDAP group mappings</EmptyTitle>
+                        <EmptyTitle>暂无 LDAP 用户组映射</EmptyTitle>
                         <EmptyDescription>
-                          Add a mapping above to assign LDAP groups to Infisical groups.
+                          在上方添加映射，将 LDAP 用户组分配至 Infisical 用户组。
                         </EmptyDescription>
                       </EmptyHeader>
                     </Empty>
@@ -268,9 +268,9 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
               {groups && groups.length === 0 && (
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No Infisical groups</EmptyTitle>
+                    <EmptyTitle>暂无 Infisical 用户组</EmptyTitle>
                     <EmptyDescription>
-                      Create an Infisical group in your organization before mapping LDAP groups.
+                      映射 LDAP 用户组前，请先在您的组织中创建 Infisical 用户组。
                     </EmptyDescription>
                     <EmptyContent>
                       <Button
@@ -282,7 +282,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                           })
                         }
                       >
-                        Create group
+                        创建用户组
                       </Button>
                     </EmptyContent>
                   </EmptyHeader>
@@ -303,16 +303,16 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
               <Trash2 />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Delete group mapping for &quot;
+              删除用户组映射 "
               {(popUp?.deleteLdapGroupMap?.data as { ldapGroupCN: string })?.ldapGroupCN || ""}
               &quot;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Members of this LDAP group will no longer be added to the mapped Infisical group.
+              此 LDAP 用户组的成员将不再被添加到映射的 Infisical 用户组。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
@@ -327,7 +327,7 @@ export const LDAPGroupMapModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }:
                 });
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

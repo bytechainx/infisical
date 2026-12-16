@@ -21,13 +21,13 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Access Bundles",
+          label: "访问包",
           link: linkOptions({
             to: "/organizations/$orgId/projects/agent-vault/$projectId/access-bundles",
             params: { orgId: params.orgId, projectId: params.projectId }
           })
         },
-        { label: "Access Bundle" }
+        { label: "访问权限包" }
       ]
     };
   }

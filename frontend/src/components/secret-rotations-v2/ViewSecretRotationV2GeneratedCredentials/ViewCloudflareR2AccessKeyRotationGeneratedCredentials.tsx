@@ -19,20 +19,20 @@ export const ViewCloudflareR2AccessKeyRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Access Key ID">
+          <CredentialDisplay label="访问密钥 ID">
             {activeCredentials?.accessKeyId}
           </CredentialDisplay>
-          <CredentialDisplay isSensitive label="Secret Access Key">
+          <CredentialDisplay isSensitive label="密钥访问密钥">
             {activeCredentials?.secretAccessKey}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Access Key ID">
+          <CredentialDisplay label="访问密钥 ID">
             {inactiveCredentials?.accessKeyId}
           </CredentialDisplay>
-          <CredentialDisplay isSensitive label="Secret Access Key">
+          <CredentialDisplay isSensitive label="密钥访问密钥">
             {inactiveCredentials?.secretAccessKey}
           </CredentialDisplay>
         </>

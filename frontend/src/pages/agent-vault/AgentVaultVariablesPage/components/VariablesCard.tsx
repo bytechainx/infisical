@@ -357,14 +357,14 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
         const fetched = request.then((value) => new Blob([value], { type: "text/plain" }));
         await navigator.clipboard.write([new ClipboardItem({ "text/plain": fetched })]);
       }
-      createNotification({ text: `Copied the value of ${variable.key}`, type: "success" });
+      createNotification({ text: `已复制 ${variable.key} 的值`, type: "success" });
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast, so only a write the
       // browser refused needs one here
       const isRequestError = await request?.then(() => false).catch(() => true);
       if (!isRequestError) {
         createNotification({
-          text: "Could not copy the value. Your browser blocked clipboard access.",
+          text: "无法复制该值。您的浏览器阻止了剪贴板访问。",
           type: "error"
         });
       }
@@ -391,7 +391,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
   } = useOAuthAuthorize({
     onAuthorized: () => {
       if (authorizingVariable) {
-        createNotification({ text: `Authorized ${authorizingVariable.key}`, type: "success" });
+        createNotification({ text: `已授权 ${authorizingVariable.key}`, type: "success" });
       }
       setAuthorizingVariable(null);
       refreshVariables();
@@ -402,7 +402,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
   useEffect(() => {
     if (authorizeState.status !== "failed") return;
     createNotification({
-      title: "Couldn't Authorize",
+      title: "无法授权",
       text: authorizeState.message,
       type: "error"
     });
@@ -430,13 +430,13 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
     <Card>
       <CardHeader>
         <CardTitle>
-          {isPersonal ? "Personal Variables" : "Global Variables"}
+          {isPersonal ? "个人变量" : "全局变量"}
           <DocumentationLinkBadge href={AgentVaultDocsUrls.variables} />
         </CardTitle>
         <CardDescription>
           {isPersonal
-            ? "Your own values, used by your personal values in the services that ask each member for one."
-            : "Values and OAuth sign-ins that services use in their credentials."}
+            ? "您自己的值，用于那些要求每位成员提供个人值的服务。"
+            : "服务在其凭据中使用的值和 OAuth 登录信息。"}
         </CardDescription>
         <CardAction>
           {canAdd && isAtLimit && (
@@ -446,19 +446,19 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                 <span tabIndex={0}>
                   <Button variant="av" isDisabled>
                     <PlusIcon />
-                    Create OAuth Variable
+                    创建 OAuth 变量
                   </Button>
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-xs">
-                {`This project can hold at most ${MAX_VARIABLES} global variables. Delete an unused one first.`}
+                {`此项目最多可包含 ${MAX_VARIABLES} 个全局变量。请先删除一个未使用的变量。`}
               </TooltipContent>
             </Tooltip>
           )}
           {canAdd && !isAtLimit && (
             <Button variant="av" onClick={() => openForm(null)}>
               <PlusIcon />
-              Create OAuth Variable
+              创建 OAuth 变量
             </Button>
           )}
         </CardAction>
@@ -468,7 +468,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
         <Alert variant="warning">
           <TriangleAlertIcon />
           <AlertTitle>
-            {isPersonal ? "Personal variables are being retired" : "Variables are being retired"}
+            {isPersonal ? "个人变量即将停用" : "变量功能即将停用"}
           </AlertTitle>
           <AlertDescription>
             <p>
@@ -479,7 +479,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                 rel="noopener noreferrer"
                 className="underline underline-offset-2 hover:text-foreground"
               >
-                Moving off variables
+                迁移出变量
               </a>
             </p>
           </AlertDescription>
@@ -495,7 +495,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search variables..."
+              placeholder="搜索变量..."
             />
           </InputGroup>
         </CardContent>
@@ -506,14 +506,14 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
           <Empty className="border">
             <EmptyHeader>
               <EmptyTitle>
-                {hasVariables && "No variables match your search"}
-                {!hasVariables && (isPersonal ? "You have no personal variables" : "No variables")}
+                {hasVariables && "没有符合您搜索条件的变量"}
+                {!hasVariables && (isPersonal ? "您没有个人变量" : "暂无变量")}
               </EmptyTitle>
               <EmptyDescription>
-                {hasVariables && "Try a different search term."}
+                {hasVariables && "试试其他搜索词。"}
                 {!hasVariables &&
                   canAdd &&
-                  "Add an OAuth variable to use an OAuth sign-in as a service's credential."}
+                  "添加 OAuth 变量以将 OAuth 登录用作服务的凭据。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -528,16 +528,16 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                 sortDirection={sortColumn === SortColumn.Key ? sortDirection : "none"}
                 onSortChange={(direction) => handleSort(SortColumn.Key, direction)}
               >
-                Key
+                密钥
                 <ChevronDownIcon className={sortIconClassName(SortColumn.Key)} />
               </TableHead>
-              {!isPersonal && <TableHead className="w-24">Type</TableHead>}
-              <TableHead className={isPersonal ? "w-[35%]" : "w-[30%]"}>Value</TableHead>
+              {!isPersonal && <TableHead className="w-24">类型</TableHead>}
+              <TableHead className={isPersonal ? "w-[35%]" : "w-[30%]"}>值</TableHead>
               <TableHead
                 sortDirection={sortColumn === SortColumn.ServiceCount ? sortDirection : "none"}
                 onSortChange={(direction) => handleSort(SortColumn.ServiceCount, direction)}
               >
-                Used By
+                使用方
                 <ChevronDownIcon className={sortIconClassName(SortColumn.ServiceCount)} />
               </TableHead>
               <TableHead variant="action" className="w-12" />
@@ -573,16 +573,16 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                     </TableCell>
                     {!isPersonal && (
                       <TableCell>
-                        <span className="text-sm">{isOAuth ? "OAuth" : "Text"}</span>
+                        <span className="text-sm">{isOAuth ? "OAuth" : "文本"}</span>
                       </TableCell>
                     )}
                     <TableCell>
                       {isOAuth && isRowAuthorizing && (
                         <div className="flex items-center gap-2 text-sm text-muted">
                           <Spinner size="xs" className="m-0 shrink-0" variant="av" />
-                          Waiting for sign-in...
+                          等待登录...
                           <Button variant="ghost" size="xs" onClick={cancelAuthorize}>
-                            Cancel
+                            取消
                           </Button>
                         </div>
                       )}
@@ -615,7 +615,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label="Open variable actions"
+                              aria-label="打开变量操作"
                             >
                               <MoreHorizontalIcon />
                             </IconButton>
@@ -624,7 +624,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                             {canReadValue && !isOAuth && (
                               <DropdownMenuItem onClick={() => copyValue(variable)}>
                                 <CopyIcon />
-                                Copy Value
+                                复制值
                               </DropdownMenuItem>
                             )}
                             {canAuthorize && (
@@ -633,13 +633,13 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                                 onClick={() => authorize(variable)}
                               >
                                 <KeyRoundIcon />
-                                {variable.oauth?.connection ? "Reauthorize" : "Authorize"}
+                                {variable.oauth?.connection ? "重新授权" : "授权"}
                               </DropdownMenuItem>
                             )}
                             {canEdit && (
                               <DropdownMenuItem onClick={() => openForm(variable)}>
                                 <PencilIcon />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                             )}
                             {canDelete && (
@@ -648,7 +648,7 @@ export const VariablesCard = ({ scope = AgentVaultVariableScope.Global }: Props)
                                 onClick={() => setVariableToDelete(variable)}
                               >
                                 <TrashIcon />
-                                Delete
+                                删除
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>

@@ -145,11 +145,11 @@ type Requirements = {
 };
 
 const REQUIREMENT_FIELDS = [
-  { key: "length", label: "Min length" },
-  { key: "uppercase", label: "Min uppercase" },
-  { key: "lowercase", label: "Min lowercase" },
-  { key: "digits", label: "Min numbers" },
-  { key: "symbols", label: "Min symbols" }
+  { key: "length", label: "最小长度" },
+  { key: "uppercase", label: "最少大写字母数" },
+  { key: "lowercase", label: "最少小写字母数" },
+  { key: "digits", label: "最少数字数" },
+  { key: "symbols", label: "最少符号数" }
 ] as const;
 
 const requirementsOf = (
@@ -208,9 +208,9 @@ const RotationImpact = ({ template }: { template: TPamAccountTemplateDetail }) =
   return (
     <Alert
       tone="warn"
-      title={`${impact.needsRotationAccount} ${one ? "account" : "accounts"} won't rotate yet`}
+      title={`${impact.needsRotationAccount} ${one ? "account" : "accounts"} 暂不轮换`}
     >
-      {`Set a rotation account on ${one ? "it" : "them"} to enable rotation.${ready}`}
+      {`在 ${one ? "it" : "them"} 上设置轮换账户以启用轮换。${ready}`}
     </Alert>
   );
 };
@@ -241,10 +241,10 @@ const probeCors = async (url: string) => {
   } catch {
     toast({
       tone: "bad",
-      title: "Bucket CORS not configured",
-      description: "Session playback needs the bucket to allow GET requests from this origin.",
+      title: "存储桶未配置 CORS",
+      description: "会话回放需要存储桶允许来自此源的 GET 请求。",
       action: {
-        label: "CORS setup docs",
+        label: "CORS 配置文档",
         onClick: () =>
           window.open(
             "https://infisical.com/docs/documentation/platform/pam/recording-storage",
@@ -319,7 +319,7 @@ const PoliciesCard = ({
   );
 
   return (
-    <SettingsCard title="Policies">
+    <SettingsCard title="策略">
       {applicable.length ? (
         <Stack gap={20}>
           {applicable.map((policy) => {
@@ -336,7 +336,7 @@ const PoliciesCard = ({
           })}
         </Stack>
       ) : (
-        <SmallText muted>No policies apply to this account type.</SmallText>
+        <SmallText muted>没有适用于此账户类型的策略。</SmallText>
       )}
     </SettingsCard>
   );
@@ -356,8 +356,8 @@ const RequirementsCard = ({
   const edit = (patch: Partial<Requirements>) => onChange({ ...values, ...patch });
   return (
     <SettingsCard
-      title="Credential requirements"
-      description="Applies at onboarding and on rotation."
+      title="凭据要求"
+      description="在初始配置和轮换时生效。"
     >
       <Stack gap={16}>
         <Grid columns={2} gap={12}>
@@ -366,7 +366,7 @@ const RequirementsCard = ({
               key={key}
               label={label}
               error={errors[key]}
-              description={key === "length" ? `1 to ${maxLength} characters` : undefined}
+              description={key === "length" ? `1 到 ${maxLength} 个字符` : undefined}
             >
               <Input
                 type="number"
@@ -381,8 +381,8 @@ const RequirementsCard = ({
           ))}
         </Grid>
         <Field
-          label="Allowed symbols"
-          description="Quotes, backticks, backslashes, semicolons, and question marks are not allowed."
+          label="允许的符号"
+          description="不允许包含引号、反引号、反斜杠、分号和问号。"
         >
           <Input
             mono
@@ -450,10 +450,10 @@ const GatewayCard = ({
   value: GeneralDraft["gateway"];
   onChange: (value: GeneralDraft["gateway"]) => void;
 }) => (
-  <SettingsCard title="Gateway">
-    <Field description="Used to reach accounts unless overridden on the account.">
+  <SettingsCard title="网关">
+    <Field description="用于访问账户，除非在账户上进行了覆盖。">
       <GatewayPicker
-        label="Gateway"
+        label="网关"
         noGatewayLabel="No gateway"
         value={value}
         onChange={onChange}
@@ -496,42 +496,41 @@ const RecordingCard = ({
     : {};
 
   return (
-    <SettingsCard title="Session recording">
+    <SettingsCard title="会话录制">
       <Stack gap={16}>
-        <Field label="Storage backend">
+        <Field label="存储后端">
           <Select
-            label="Storage backend"
+            label="存储后端"
             value={values.backend}
             options={[
-              { value: "postgres", label: "Internal database" },
-              { value: "aws-s3", label: "S3 bucket" }
+              { value: "postgres", label: "内部数据库" },
+              { value: "aws-s3", label: "S3 存储桶" }
             ]}
             onValueChange={(backend) => edit({ backend: backend as Recording["backend"] })}
           />
         </Field>
         {accountTypeRequiresRecording(template.type) && !isS3 && (
-          <Alert tone="warn" title="Accounts cannot be launched">
-            {`${typeName} accounts need external recording storage. Accounts using this template can still be created, but sessions can't launch until it is configured.`}
+          <Alert tone="warn" title="无法启动账户">
+            {`${typeName} 账户需要外部录制存储。仍可使用此模板创建账户，但在配置完成前无法启动会话。`}
           </Alert>
         )}
         {isS3 && (
           <>
-            <Alert tone="warn" title="Changing the bucket affects existing recordings">
-              Recordings stay in the old bucket and become inaccessible unless you migrate each
-              object. Keep the same bucket and key prefix when rotating credentials.
+            <Alert tone="warn" title="更改存储桶会影响现有录制内容">
+              录制文件仍保留在旧存储桶中，除非您逐个迁移对象，否则将无法访问。轮换凭据时请保持相同的存储桶和键前缀。
             </Alert>
             <Field
-              label="Connection"
+              label="连接"
               error={errors.connectionId}
               description={
                 connections.length
                   ? undefined
-                  : "No AWS or S3-Compatible Storage connections found. Create one from the App Connections page."
+                  : "未找到 AWS 或兼容 S3 的存储连接。请在“应用连接”页面中创建一个。"
               }
             >
               <Combobox
-                label="Connection"
-                placeholder="Select a connection"
+                label="连接"
+                placeholder="选择连接"
                 value={values.connectionId ?? ""}
                 invalid={Boolean(errors.connectionId)}
                 options={connections.map((connection) => ({
@@ -543,7 +542,7 @@ const RecordingCard = ({
                 onValueChange={(connectionId) => edit({ connectionId: connectionId || null })}
               />
             </Field>
-            <Field label="Bucket" error={errors.bucket}>
+            <Field label="存储桶" error={errors.bucket}>
               <Input
                 mono
                 placeholder="my-recordings-bucket"
@@ -553,7 +552,7 @@ const RecordingCard = ({
               />
             </Field>
             {connectionApp !== AppConnection.S3Compatible && (
-              <Field label="Region">
+              <Field label="区域">
                 <Input
                   mono
                   width="md"
@@ -563,7 +562,7 @@ const RecordingCard = ({
                 />
               </Field>
             )}
-            <Field label="Key prefix" optional>
+            <Field label="密钥前缀" optional>
               <Input
                 mono
                 placeholder="pam-recordings/"
@@ -585,21 +584,21 @@ const MaskingCard = ({
   values: Masking;
   onChange: (values: Masking) => void;
 }) => (
-  <SettingsCard title="Session log masking">
+  <SettingsCard title="会话日志脱敏">
     <Stack gap={16}>
       <Switch
         layout="row"
         label={
           <Inline gap={8} align="center">
-            Built-in detection
-            <Badge tone="ok">Recommended</Badge>
+            内置检测
+            <Badge tone="ok">推荐</Badge>
           </Inline>
         }
-        description="API keys and tokens from known providers, and the account's own credentials, are masked automatically."
+        description="来自已知提供商的 API 密钥和令牌，以及账户自身的凭据，都会自动脱敏。"
         checked={values.builtIn}
         onCheckedChange={(builtIn) => onChange({ ...values, builtIn })}
       />
-      <Field label="Custom patterns" description="One regex per line.">
+      <Field label="自定义模式" description="每行一个正则表达式。">
         <Textarea
           mono
           rows={5}
@@ -748,8 +747,8 @@ const GeneralTab = ({
               <ScheduleCard
                 value={values.rotation}
                 storedInterval={stored.rotation.intervalSeconds}
-                title="Automatic rotation"
-                description="When off, credentials rotate only when triggered manually."
+                title="自动轮换"
+                description="关闭时，仅在手动触发时才会轮换凭据。"
                 switchLabel="Automatically rotate credentials"
                 intervalLabel="Rotate every"
                 onChange={(rotation) => edit({ rotation })}
@@ -761,8 +760,8 @@ const GeneralTab = ({
           <ScheduleCard
             value={values.heartbeat}
             storedInterval={stored.heartbeat.intervalSeconds}
-            title="Credential health"
-            description="Checks that stored credentials still work and shows the result on each account."
+            title="凭据健康状态"
+            description="检查已存储的凭据是否仍然有效，并在每个账户上显示结果。"
             switchLabel="Check credentials"
             intervalLabel="Check every"
             onChange={(heartbeat) => edit({ heartbeat })}
@@ -816,7 +815,7 @@ const DetailsTab = ({ template, panel, onDirtyChange }: TabProps) => {
   const errors = {
     name: values.name.trim() ? undefined : "Name is required",
     description:
-      values.description.length > 256 ? "Keep the description under 256 characters" : undefined
+      values.description.length > 256 ? "描述请控制在 256 个字符以内" : undefined
   };
   if (!errors.name && values.name.length > 64) errors.name = "Keep the name under 64 characters";
   const hasErrors = Boolean(errors.name || errors.description);
@@ -837,9 +836,9 @@ const DetailsTab = ({ template, panel, onDirtyChange }: TabProps) => {
             if (result && draftRef.current === submitted) setDraft(null);
           }}
         >
-          <SettingsCard title="Details">
+          <SettingsCard title="详情">
             <Stack gap={16}>
-              <Field label="Name" error={errors.name}>
+              <Field label="名称" error={errors.name}>
                 <Input
                   value={values.name}
                   invalid={Boolean(errors.name)}
@@ -847,7 +846,7 @@ const DetailsTab = ({ template, panel, onDirtyChange }: TabProps) => {
                   onChange={(event) => edit({ name: event.target.value })}
                 />
               </Field>
-              <Field label="Description" optional error={errors.description}>
+              <Field label="描述" optional error={errors.description}>
                 <Textarea
                   rows={3}
                   value={values.description}
@@ -921,8 +920,8 @@ const TemplateTabContent = ({
         <EmptyState
           size="sm"
           icon="alert"
-          title="Could not load this template"
-          description={errorMessage(error) || "Please try again."}
+          title="无法加载此模板"
+          description={errorMessage(error) || "请重试。"}
         />
       ) : (
         <Stack gap={16}>
@@ -935,8 +934,8 @@ const TemplateTabContent = ({
 };
 
 const TEMPLATE_TABS = [
-  { value: PamSheetTab.General, label: "General" },
-  { value: PamSheetTab.Configuration, label: "Configuration" }
+  { value: PamSheetTab.General, label: "常规" },
+  { value: PamSheetTab.Configuration, label: "配置" }
 ];
 
 export const TemplateSheet = ({
@@ -981,7 +980,7 @@ export const TemplateSheet = ({
           <SheetAside
             mainLabel="Template"
             media={meta && <ProviderLogo icon={meta.icon} alt={meta.name} />}
-            title={template?.name ?? "Template"}
+            title={template?.name ?? "模板"}
             badges={template && <Badge tone="outline">{meta?.name ?? template.type}</Badge>}
           >
             {template ? <TemplateSummary template={template} /> : <Skeleton lines={4} />}
@@ -990,7 +989,7 @@ export const TemplateSheet = ({
             tabs={
               template && (
                 <Tabs value={tab} onChange={guard.requestTab}>
-                  <TabsList aria-label="Template sections">
+                  <TabsList aria-label="模板分区">
                     {TEMPLATE_TABS.map(({ value, label }) => (
                       <TabsTrigger
                         key={value}
@@ -1021,7 +1020,7 @@ export const TemplateSheet = ({
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved changes to this template will be lost."
+        description="您对此模板未保存的更改将会丢失。"
       />
     </>
   );

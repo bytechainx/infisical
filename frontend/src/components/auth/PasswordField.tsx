@@ -78,7 +78,7 @@ export const PasswordField = ({
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             onClick={() => setShowPassword((current) => !current)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={showPassword ? "隐藏密码" : "显示密码"}
           >
             {showPassword ? <EyeOff /> : <Eye />}
           </InputGroupButton>

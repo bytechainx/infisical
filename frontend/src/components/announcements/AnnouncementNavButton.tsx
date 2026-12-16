@@ -30,7 +30,7 @@ export const AnnouncementNavButton = () => {
           <IconButton
             variant="outline"
             size="sm"
-            aria-label="What's new"
+            aria-label="最新动态"
             className="relative"
             onClick={() => setIsOpen(true)}
           >
@@ -43,7 +43,7 @@ export const AnnouncementNavButton = () => {
             )}
           </IconButton>
         </TooltipTrigger>
-        <TooltipContent side="bottom">What&apos;s New</TooltipContent>
+        <TooltipContent side="bottom">最新动态</TooltipContent>
       </Tooltip>
       <AnnouncementModal
         announcements={announcements}

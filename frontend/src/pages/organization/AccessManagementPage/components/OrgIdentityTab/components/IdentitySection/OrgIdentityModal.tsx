@@ -35,7 +35,7 @@ import { useGetOrgRoles, useUpdateOrgIdentity } from "@app/hooks/api";
 import { usePopUp, UsePopUpState } from "@app/hooks/usePopUp";
 
 const schema = z.object({
-  name: z.string().min(1, "Required"),
+  name: z.string().min(1, "必填"),
   role: z.object({ slug: z.string(), name: z.string() }).optional(),
   hasDeleteProtection: z.boolean(),
   metadata: z
@@ -164,7 +164,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
     handlePopUpToggle("identity", false);
 
     createNotification({
-      text: "Successfully updated machine identity",
+      text: "机器身份更新成功",
       type: "success"
     });
 
@@ -181,11 +181,11 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Name</FieldLabel>
+                <FieldLabel>名称</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
-                    placeholder="Machine 1"
+                    placeholder="机器 1"
                     isError={Boolean(error)}
                     autoComplete="off"
                     name="machine-identity-name"
@@ -201,10 +201,10 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
           name="role"
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>{`${popUp?.identity?.data ? "Update " : ""}Role`}</FieldLabel>
+              <FieldLabel>{`${popUp?.identity?.data ? "Update " : ""}角色`}</FieldLabel>
               <FieldContent>
                 <Combobox
-                  placeholder="Select role..."
+                  placeholder="选择角色..."
                   searchAriaLabel="Search roles"
                   options={roles}
                   isClearable={false}
@@ -219,8 +219,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
                 />
                 {!canReadRoles && (
                   <FieldDescription>
-                    You need the View permission under Role Management to change this role. Ask an
-                    organization admin to grant it.
+                    您需要拥有“角色管理”下的“查看”权限才能更改此角色。请联系组织管理员授予该权限。
                   </FieldDescription>
                 )}
               </FieldContent>
@@ -241,9 +240,9 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
                   onCheckedChange={onChange}
                 />
                 <FieldContent>
-                  <Label htmlFor="delete-protection-enabled">Delete Protection</Label>
+                  <Label htmlFor="delete-protection-enabled">删除保护</Label>
                   <FieldDescription>
-                    Prevents this identity from being deleted while enabled.
+                    启用后，将禁止删除此身份。
                   </FieldDescription>
                 </FieldContent>
               </Field>
@@ -252,7 +251,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
         )}
         {isOrgIdentity && (
           <div className="flex flex-col gap-2">
-            <Label>Metadata</Label>
+            <Label>元数据</Label>
             <div
               className={`flex max-h-[30vh] thin-scrollbar flex-col gap-3 overflow-y-auto rounded-md border border-border bg-container/50 p-4 ${
                 metadataFormFields.fields.length === 0 ? "border-dashed" : ""
@@ -260,13 +259,13 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
             >
               {metadataFormFields.fields.length === 0 ? (
                 <p className="text-center text-sm text-muted">
-                  No metadata entries. Click below to add.
+                  暂无元数据条目。点击下方添加。
                 </p>
               ) : (
                 metadataFormFields.fields.map(({ id: metadataFieldId }, i) => (
                   <div key={metadataFieldId} className="flex items-start gap-2">
                     <Field className="flex-1">
-                      {i === 0 && <FieldLabel className="text-xs">Key</FieldLabel>}
+                      {i === 0 && <FieldLabel className="text-xs">密钥</FieldLabel>}
                       <FieldContent>
                         <Controller
                           control={control}
@@ -281,7 +280,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
                       </FieldContent>
                     </Field>
                     <Field className="flex-1">
-                      {i === 0 && <FieldLabel className="text-xs">Value</FieldLabel>}
+                      {i === 0 && <FieldLabel className="text-xs">值</FieldLabel>}
                       <FieldContent>
                         <Controller
                           control={control}
@@ -296,7 +295,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
                       </FieldContent>
                     </Field>
                     <IconButton
-                      aria-label="Remove metadata entry"
+                      aria-label="移除元数据条目"
                       variant="ghost"
                       size="sm"
                       type="button"
@@ -317,7 +316,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
                 onClick={() => metadataFormFields.append({ key: "", value: "" })}
               >
                 <PlusIcon className="mr-1 size-4" />
-                Add Entry
+                添加条目
               </Button>
             </div>
           </div>
@@ -325,7 +324,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="ghost" onClick={() => handlePopUpToggle("identity", false)}>
-          Cancel
+          取消
         </Button>
         <Button
           type="submit"
@@ -333,7 +332,7 @@ export const OrgIdentityModal = ({ popUp, handlePopUpToggle }: Props) => {
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          Update
+          更新
         </Button>
       </DialogFooter>
       <UpgradeGate

@@ -27,7 +27,7 @@ import { useV4Adapter } from "../data/adapters";
 const attention = (tone: "warn" | "bad") => (
   <>
     <Badge size="sm" tone={tone} icon="alert" />
-    <span className="sr-only">Needs attention</span>
+    <span className="sr-only">需要注意</span>
   </>
 );
 

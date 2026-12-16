@@ -92,11 +92,11 @@ export const Overview = ({
         {orgFilter}
         <EmptyState
           icon="alert"
-          title="Couldn't load your subscription"
-          description="There was a problem reaching the billing service. Your products are unaffected."
+          title="无法加载您的订阅"
+          description="连接账单服务时出现问题。您的产品未受影响。"
           actions={
             <Button variant="outline" icon="sync" onClick={onRetry}>
-              Try again
+              重试
             </Button>
           }
         />
@@ -113,9 +113,8 @@ export const Overview = ({
   return (
     <Stack gap={16}>
       {checkoutFrozen && !isManaged && (
-        <Alert tone="warn" title="Billing changes are temporarily paused">
-          Purchases and plan changes are unavailable right now. Your current subscription is
-          unaffected; please check back shortly.
+        <Alert tone="warn" title="账单变更已暂时暂停">
+          当前暂不支持购买和方案变更。您当前的订阅不受影响，请稍后再试。
         </Alert>
       )}
       <Banner

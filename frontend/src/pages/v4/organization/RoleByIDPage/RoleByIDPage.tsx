@@ -5,7 +5,7 @@ import { RoleDetail } from "../../access/roles/role-detail";
 
 export const RoleByIDPage = () => (
   <AccessFrame>
-    <PageTitle title="Role" />
+    <PageTitle title="角色" />
     <RoleDetail />
   </AccessFrame>
 );

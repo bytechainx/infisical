@@ -32,20 +32,20 @@ function SqlParameters() {
   return (
     <Tabs defaultValue="statement">
       <TabsList>
-        <TabsTrigger value="statement">General</TabsTrigger>
-        <TabsTrigger value="advance">Advanced</TabsTrigger>
+        <TabsTrigger value="statement">常规</TabsTrigger>
+        <TabsTrigger value="advance">高级</TabsTrigger>
       </TabsList>
       <TabsContent value="statement">
         <Stack gap={16}>
           <Grid columns={2} gap={8}>
             <TextField
               name="parameters.username1"
-              label="Database Username 1"
+              label="数据库用户名 1"
               placeholder={isOracle ? "INFISICAL_USER_1" : "infisical_user_1"}
             />
             <TextField
               name="parameters.username2"
-              label="Database Username 2"
+              label="数据库用户名 2"
               placeholder={isOracle ? "INFISICAL_USER_2" : "infisical_user_2"}
             />
           </Grid>
@@ -56,8 +56,8 @@ function SqlParameters() {
         <Stack gap={16}>
           <TextField
             name="parameters.rotationStatement"
-            label="Rotation Statement"
-            description="Username, password, and database are dynamically provisioned."
+            label="轮换语句"
+            description="用户名、密码和数据库均动态预配。"
             defaultValue={template.rotationStatement}
             multiline
             rows={3}
@@ -80,12 +80,12 @@ function MongoParameters() {
     <>
       <TextField
         name="parameters.username1"
-        label="Database Username 1"
+        label="数据库用户名 1"
         placeholder="infisical_user_1"
       />
       <TextField
         name="parameters.username2"
-        label="Database Username 2"
+        label="数据库用户名 2"
         placeholder="infisical_user_2"
       />
       <CreateUserStatementAlert statement={createUserStatement ?? ""} />
@@ -111,14 +111,14 @@ function CredentialsReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Database Username 1", parameters?.username1],
           ["Database Username 2", parameters?.username2]
         ]}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Username", mapping?.username],
           ["Password", mapping?.password]

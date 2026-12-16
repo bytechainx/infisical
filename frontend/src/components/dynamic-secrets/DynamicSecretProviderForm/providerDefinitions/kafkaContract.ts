@@ -32,7 +32,7 @@ const aclSchema = z
   .object({
     resourceType: z.nativeEnum(KafkaAclResourceType),
     patternType: z.nativeEnum(KafkaAclPatternType),
-    resourceName: z.string().trim().min(1, "Resource name is required"),
+    resourceName: z.string().trim().min(1, "资源名称为必填项"),
     operation: z.nativeEnum(KafkaAclOperation),
     permissionType: z.nativeEnum(KafkaAclPermissionType)
   })
@@ -40,7 +40,7 @@ const aclSchema = z
     ({ resourceType, resourceName }) =>
       resourceType !== KafkaAclResourceType.Cluster || resourceName === KAFKA_CLUSTER_RESOURCE_NAME,
     {
-      message: `Cluster ACLs must use the resource name '${KAFKA_CLUSTER_RESOURCE_NAME}'`,
+      message: `集群 ACL 必须使用资源名称 '${KAFKA_CLUSTER_RESOURCE_NAME}'`,
       path: ["resourceName"]
     }
   );
@@ -48,7 +48,7 @@ const aclSchema = z
 const PORT_RANGE_MESSAGE = "Port must be a whole number from 1 to 65535";
 
 const bootstrapServerSchema = z.object({
-  host: z.string().trim().min(1, "Host is required"),
+  host: z.string().trim().min(1, "主机为必填项"),
   port: z.coerce
     .number()
     .int(PORT_RANGE_MESSAGE)
@@ -59,11 +59,11 @@ const bootstrapServerSchema = z.object({
 export const kafkaCreateInputsSchema = z.object({
   bootstrapServers: z
     .array(bootstrapServerSchema)
-    .min(1, "At least one bootstrap server is required"),
+    .min(1, "至少需要一个引导服务器"),
   saslMechanism: z.nativeEnum(KafkaSaslMechanism),
   username: z.string().trim().min(1),
   password: z.string().min(1),
-  acls: z.array(aclSchema).min(1, "At least one ACL is required"),
+  acls: z.array(aclSchema).min(1, "至少需要一个 ACL"),
   sslEnabled: z.boolean().default(false),
   ca: z.string().max(10240).optional(),
   sslRejectUnauthorized: z.boolean().default(true)

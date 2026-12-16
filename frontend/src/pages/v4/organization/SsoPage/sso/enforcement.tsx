@@ -358,8 +358,8 @@ export const EnforcementSection = ({
         variant="framed"
         title={
           <Inline gap={8} wrap={false}>
-            Enforcement
-            {isAnySsoEnforced && <Badge tone="ok">Active</Badge>}
+            强制执行
+            {isAnySsoEnforced && <Badge tone="ok">启用</Badge>}
           </Inline>
         }
       >
@@ -367,8 +367,8 @@ export const EnforcementSection = ({
           {isSamlConfigured && !isGoogleOAuthEnforced && (
             <SettingRow
               id="enforce-saml-auth"
-              title="Enforce SAML SSO"
-              description="Members can only sign in via SAML."
+              title="强制执行 SAML SSO"
+              description="成员仅可通过 SAML 登录。"
               checked={isAuthEnforced}
               pending={pendingKey === EnforceAuthType.SAML}
               disabledReason={restricted}
@@ -378,8 +378,8 @@ export const EnforcementSection = ({
           {isOidcConfigured && !isGoogleOAuthEnforced && (
             <SettingRow
               id="enforce-oidc-auth"
-              title="Enforce OIDC SSO"
-              description="Members can only sign in via OIDC."
+              title="强制执行 OIDC SSO"
+              description="成员仅可通过 OIDC 登录。"
               checked={isAuthEnforced}
               pending={pendingKey === EnforceAuthType.OIDC}
               disabledReason={restricted}
@@ -389,8 +389,8 @@ export const EnforcementSection = ({
           {isLdapConfigured && !isGoogleOAuthEnforced && (
             <SettingRow
               id="enforce-ldap-auth"
-              title="Enforce LDAP"
-              description="Members can only sign in via LDAP."
+              title="强制执行 LDAP"
+              description="成员仅可通过 LDAP 登录。"
               checked={isAuthEnforced}
               pending={pendingKey === EnforceAuthType.LDAP}
               disabledReason={restricted}
@@ -400,8 +400,8 @@ export const EnforcementSection = ({
           {isGoogleConfigured && !isSamlActive && !isOidcActive && !isLdapActive && (
             <SettingRow
               id="enforce-google-sso"
-              title="Enforce Google OAuth"
-              description="Members can only sign in via Google OAuth."
+              title="强制执行 Google OAuth"
+              description="成员仅可通过 Google OAuth 登录。"
               checked={isGoogleOAuthEnforced}
               pending={pendingKey === EnforceAuthType.GOOGLE}
               disabledReason={
@@ -414,10 +414,10 @@ export const EnforcementSection = ({
           <Stack gap={12}>
             <SettingRow
               id="allow-admin-bypass"
-              title="Admin SSO bypass"
+              title="管理员 SSO 绕过"
               description={
                 <>
-                  Admins can sign in with a password at{" "}
+                  管理员可通过密码登录，地址为{" "}
                   <span>
                     <a
                       target="_blank"
@@ -428,7 +428,7 @@ export const EnforcementSection = ({
                       /login/admin
                     </a>
                   </span>{" "}
-                  if your IdP is inaccessible.
+                  如果您的 IdP 无法访问。
                 </>
               }
               checked={isBypassEnabled}
@@ -439,10 +439,10 @@ export const EnforcementSection = ({
             {isAnySsoEnforced && isBypassEnabled && !currentOrg?.enforceMfa && (
               <Alert tone="warn">
                 <AlertDescription>
-                  Org MFA is off, so bypass is password-only.{" "}
+                  组织 MFA 已关闭，因此绕过验证仅需密码。{" "}
                   <Button asChild variant="link" underline="hover">
                     <Link {...go.link(orgHref(orgId, "/settings?selectedTab=tab-org-security"))}>
-                      Enforce MFA
+                      强制启用 MFA
                     </Link>
                   </Button>
                 </AlertDescription>
@@ -451,15 +451,15 @@ export const EnforcementSection = ({
           </Stack>
           <SettingRow
             id="trust-idp-mfa"
-            title="Trust IdP MFA"
+            title="信任 IdP MFA"
             badge={
               !currentOrg?.enforceMfa && (
-                <TooltipText content="Applies once Enforce MFA is on under Security. Until then every login is prompted as usual.">
-                  <Badge tone="soft">No effect</Badge>
+                <TooltipText content="在“安全”设置中开启“强制 MFA”后生效。在此之前，每次登录仍按常规方式提示。">
+                  <Badge tone="soft">无效果</Badge>
                 </TooltipText>
               )
             }
-            description="Skip the Infisical MFA prompt for SAML and OIDC logins that completed MFA at your IdP."
+            description="对于已在 IdP 完成 MFA 的 SAML 和 OIDC 登录，跳过 Infisical MFA 验证提示。"
             checked={currentOrg?.ssoMfaTrust === SsoMfaTrust.Signal}
             pending={pendingKey === "mfaTrust"}
             disabledReason={restricted}
@@ -468,8 +468,8 @@ export const EnforcementSection = ({
           {!isInfisicalCloud() && (
             <SettingRow
               id="trust-sso-emails"
-              title="Skip email verification"
-              description="Members signing in through SAML or OIDC for the first time aren't sent a verification code. Turn this on only if your identity provider verifies every email address it sends."
+              title="跳过邮箱验证"
+              description="首次通过 SAML 或 OIDC 登录的成员不会收到验证码。仅当您的身份提供商验证其发送的每个电子邮件地址时，才开启此选项。"
               checked={currentOrg?.trustSsoEmails ?? false}
               pending={pendingKey === "trustSsoEmails"}
               disabledReason={restricted}
@@ -487,29 +487,24 @@ export const EnforcementSection = ({
       >
         <DialogContent pending={confirmPending}>
           <DialogHeader>
-            <DialogTitle>Enforce {enforcementLabel} SSO</DialogTitle>
+            <DialogTitle>强制执行 {enforcementLabel} SSO</DialogTitle>
           </DialogHeader>
           <Stack gap={16}>
             <Alert tone="warn">
               <AlertTitle>
-                This action will enforce {enforcementLabel} SSO authentication
+                此操作将强制执行 {enforcementLabel} SSO 认证
               </AlertTitle>
               <AlertDescription>
                 <Stack gap={8}>
                   <div>
-                    All users will be required to authenticate via {enforcementLabel} SSO to access
-                    this organization. Other authentication methods will be disabled.
+                    所有用户都必须通过以下方式进行身份验证： {enforcementLabel} 使用 SSO 访问此组织。其他认证方式将被禁用。
                   </div>
                   <div className="font-medium">
-                    Before proceeding, ensure your {enforcementLabel} provider is available and
-                    properly configured to avoid access issues.
+                    在继续之前，请确保您的 {enforcementLabel} 提供商可用且配置正确，以避免访问问题。
                   </div>
                   {enforcementTypeInModal !== EnforceAuthType.GOOGLE && (
                     <div>
-                      This also disables email and password signup for your verified domain(s) and
-                      skips email verification for SSO sign-ins. Make sure a break-glass admin
-                      already has a password and SSO bypass access before continuing. The signup
-                      block prevents creating new password accounts for the domain afterwards.
+                      这还将为您的已验证域名禁用邮箱和密码注册，并跳过 SSO 登录的邮箱验证。继续前，请确保应急管理员已拥有密码及 SSO 绕过访问权限。禁用注册后，将无法再为该域名创建新的密码账户。
                     </div>
                   )}
                 </Stack>
@@ -518,8 +513,8 @@ export const EnforcementSection = ({
             {!isBypassEnabled && (
               <Switch
                 layout="row"
-                label="Enable admin SSO bypass"
-                description={`Allow organization admins to bypass SSO login enforcement if they experience any issues with their ${enforcementLabel} provider.`}
+                label="启用管理员 SSO 绕过"
+                description={`如果组织管理员在使用其 ${enforcementLabel} 提供商时遇到任何问题，允许其绕过 SSO 登录强制执行。`}
                 checked={bypassEnabledInModal}
                 onChange={setBypassEnabledInModal}
               />
@@ -527,10 +522,10 @@ export const EnforcementSection = ({
           </Stack>
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </DialogClose>
             <Button loading={confirmPending} onClick={handleEnforceSsoConfirm}>
-              Enable enforcement
+              启用强制执行
             </Button>
           </DialogFooter>
         </DialogContent>

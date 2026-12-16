@@ -19,11 +19,11 @@ export const HumanitecSyncDestinationSection = ({ secretSync }: Props) => {
       Components = (
         <>
           <Detail>
-            <DetailLabel>Application</DetailLabel>
+            <DetailLabel>应用</DetailLabel>
             <DetailValue>{destinationConfig.app}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Organization</DetailLabel>
+            <DetailLabel>组织</DetailLabel>
             <DetailValue>{destinationConfig.org}</DetailValue>
           </Detail>
         </>
@@ -33,15 +33,15 @@ export const HumanitecSyncDestinationSection = ({ secretSync }: Props) => {
       Components = (
         <>
           <Detail>
-            <DetailLabel>Application</DetailLabel>
+            <DetailLabel>应用</DetailLabel>
             <DetailValue>{destinationConfig.app}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Organization</DetailLabel>
+            <DetailLabel>组织</DetailLabel>
             <DetailValue>{destinationConfig.org}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Environment</DetailLabel>
+            <DetailLabel>环境</DetailLabel>
             <DetailValue>{destinationConfig.env}</DetailValue>
           </Detail>
         </>
@@ -56,7 +56,7 @@ export const HumanitecSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail className="capitalize">
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{destinationConfig.scope.replace("-", " ")}</DetailValue>
       </Detail>
       {Components}

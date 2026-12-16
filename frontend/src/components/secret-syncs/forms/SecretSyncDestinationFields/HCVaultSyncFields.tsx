@@ -48,16 +48,13 @@ export const HCVaultSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel id="secret-sync-hcvault-mount-label" htmlFor="secret-sync-hcvault-mount">
-              Secrets Engine Mount
+              密钥引擎挂载点
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the Secrets Engine mount exists and that your App Role / Access Token has
-                  permission to access it. Infisical currently supports KV Engines version 1 and 2.
-                  If you&apos;re using Hashicorp Cloud Platform, ensure that you correctly defined
-                  your &apos;namespace&apos; when creating the App Connection.
+                  请确保 Secrets Engine 挂载点存在，且您的 App Role / 访问令牌具有访问权限。Infisical 目前支持 KV 引擎 v1 和 v2。如果您使用的是 Hashicorp Cloud Platform，请确保在创建应用连接时正确定义了您的 'namespace'。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -72,7 +69,7 @@ export const HCVaultSyncFields = () => {
                 value={value ? { label: value, value } : null}
                 onValueChange={(option) => onChange(option?.value ?? "")}
                 options={mounts?.map((mount) => ({ label: mount, value: mount })) ?? []}
-                placeholder="Select a Secrets Engine Mount..."
+                placeholder="选择密钥引擎挂载点..."
                 getOptionLabel={(option) => option.label}
                 getOptionValue={(option) => option.value}
                 modal
@@ -88,14 +85,13 @@ export const HCVaultSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Path
+              路径
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The Secrets Engine mount path where secrets should be synced to. If the path does
-                  not exist, it will be created.
+                  要将密钥同步至其中的 Secrets Engine 挂载路径。如果该路径不存在，将会自动创建。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

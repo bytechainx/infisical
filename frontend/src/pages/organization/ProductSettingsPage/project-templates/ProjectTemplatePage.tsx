@@ -44,7 +44,7 @@ export const ProjectTemplatePage = ({ templateId, projectType, onBack }: Props) 
   const handleRemoveTemplate = async () => {
     await deleteProjectTemplate.mutateAsync({ templateId });
     createNotification({
-      text: "Successfully removed project template",
+      text: "成功移除项目模板",
       type: "success"
     });
     onBack();
@@ -63,11 +63,11 @@ export const ProjectTemplatePage = ({ templateId, projectType, onBack }: Props) 
             className="mb-2 px-0 text-label hover:bg-transparent hover:text-foreground"
           >
             <ChevronLeft className="size-4" />
-            Back to Templates
+            返回模板
           </Button>
           <PageHeader
             scope={projectType}
-            title={templateName ?? "Project Template"}
+            title={templateName ?? "项目模板"}
             description={
               <>
                 {getProjectTitle(projectType)}
@@ -93,7 +93,7 @@ export const ProjectTemplatePage = ({ templateId, projectType, onBack }: Props) 
                       onClick={() => handlePopUpOpen("editDetails")}
                     >
                       <Pencil className="size-4" />
-                      Edit Details
+                      编辑详情
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -108,7 +108,7 @@ export const ProjectTemplatePage = ({ templateId, projectType, onBack }: Props) 
                       variant="danger"
                     >
                       <Trash2 className="size-4" />
-                      Delete Template
+                      删除模板
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -130,9 +130,9 @@ export const ProjectTemplatePage = ({ templateId, projectType, onBack }: Props) 
           />
           <ConfirmationAlertDialog
             isOpen={popUp.removeTemplate.isOpen}
-            title={`Are you sure you want to delete ${matchingProjectTemplate.name}?`}
+            title={`确定要删除 ${matchingProjectTemplate.name} 吗？`}
             confirmKey="confirm"
-            description="This action is irreversible."
+            description="此操作不可逆。"
             onOpenChange={(isOpen) => handlePopUpToggle("removeTemplate", isOpen)}
             onConfirm={handleRemoveTemplate}
           />

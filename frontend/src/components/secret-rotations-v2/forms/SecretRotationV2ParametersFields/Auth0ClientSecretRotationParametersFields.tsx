@@ -34,7 +34,7 @@ export const Auth0ClientSecretRotationParametersFields = () => {
       control={control}
       render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
-          <FieldLabelWithTooltip htmlFor="auth0-application">Application</FieldLabelWithTooltip>
+          <FieldLabelWithTooltip htmlFor="auth0-application">应用</FieldLabelWithTooltip>
           <Combobox
             id="auth0-application"
             isLoading={isClientsPending && Boolean(connectionId)}
@@ -44,7 +44,7 @@ export const Auth0ClientSecretRotationParametersFields = () => {
             onValueChange={(option) => onChange(option.id)}
             isClearable={false}
             options={clients}
-            placeholder="Select an application..."
+            placeholder="选择一个应用..."
             getOptionLabel={(option) => option.name}
             getOptionValue={(option) => option.id}
             getOptionKeywords={(option) => [option.id]}
@@ -57,14 +57,13 @@ export const Auth0ClientSecretRotationParametersFields = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button type="button" className="inline-flex items-center gap-1 text-left">
-                    <span>Don&#39;t see the application you&#39;re looking for?</span>
+                    <span>找不到您要找的应用？</span>
                     <InfoIcon className="size-3 shrink-0 text-muted" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure that your connection has the{" "}
-                  <span className="font-medium">read_clients</span> permission and the application
-                  exists in the connection&#39;s audience.
+                  请确保您的连接具备{" "}
+                  <span className="font-medium">read_clients</span> 权限，且该应用存在于连接的受众中。
                 </TooltipContent>
               </Tooltip>
             }

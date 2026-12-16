@@ -14,11 +14,11 @@ export const AzureAppConfigurationSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Configuration URL</DetailLabel>
+        <DetailLabel>配置 URL</DetailLabel>
         <DetailValue>{vaultBaseUrl}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Label</DetailLabel>
+        <DetailLabel>标签</DetailLabel>
         <DetailValue>{label}</DetailValue>
       </Detail>
     </>

@@ -7,11 +7,11 @@ export const DatadogApplicationKeySecretRotationSchema = z
   .object({
     type: z.literal(SecretRotation.DatadogApplicationKeySecret),
     parameters: z.object({
-      serviceAccountId: z.string().trim().min(1, "Service Account required")
+      serviceAccountId: z.string().trim().min(1, "服务账户为必填项")
     }),
     secretsMapping: z.object({
-      applicationKeyId: z.string().trim().min(1, "Application Key ID secret name required"),
-      applicationKey: z.string().trim().min(1, "Application Key secret name required")
+      applicationKeyId: z.string().trim().min(1, "必须填写 Application Key ID 密钥名称"),
+      applicationKey: z.string().trim().min(1, "必须填写 Application Key 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);

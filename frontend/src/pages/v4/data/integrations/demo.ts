@@ -186,7 +186,7 @@ const store = createFixtureStore<TAppConnection[]>([
     "aws-production",
     AwsConnectionMethod.AssumeRole,
     "2025-09-14T10:20:00Z",
-    { description: "Production account 4417, used by secret syncs" }
+    { description: "生产账户 4417，用于密钥同步" }
   ),
   connection(
     "a7e3d901-6b2c-4f8a-8d15-3e9f0c4b7a62",
@@ -220,7 +220,7 @@ const store = createFixtureStore<TAppConnection[]>([
     GcpConnectionMethod.WorkloadIdentityFederation,
     "2026-11-02T09:40:00Z",
     {
-      description: "Keyless access to Secret Manager in the platform project",
+      description: "平台项目中密钥管理的无密钥访问",
       credentials: gcpWorkloadIdentity(
         "7c1e3a5b-9d2f-4a6c-8e0b-2d4f6a8c0e31",
         "projects/482915063127/locations/global/workloadIdentityPools/infisical-3fa29c1d/providers/infisical-8b71e0f4",
@@ -290,7 +290,7 @@ const store = createFixtureStore<TAppConnection[]>([
     AwsConnectionMethod.AssumeRole,
     "2026-07-30T16:50:00Z",
     {
-      description: "DNS validation for ACME issuance",
+      description: "用于 ACME 颁发的 DNS 验证",
       project: project("internal-pki", ProjectType.CertificateManager)
     }
   ),
@@ -301,7 +301,7 @@ const store = createFixtureStore<TAppConnection[]>([
     AwsConnectionMethod.AccessKey,
     "2026-06-11T09:12:00Z",
     {
-      description: "Syncs payment secrets to AWS Secrets Manager in us-east-1",
+      description: "将支付密钥同步至 us-east-1 区域的 AWS Secrets Manager",
       credentials: { accessKeyId: "AKIA4PAYMENTS7EXAMPLE" },
       isAutoRotationEnabled: true,
       rotation: rotation(AppConnectionCredentialRotationStatus.Success, 4),
@@ -436,7 +436,7 @@ const store = createFixtureStore<TAppConnection[]>([
     GitHubRadarConnectionMethod.App,
     "2026-05-14T09:20:00Z",
     {
-      description: "Scans every repository in the acme-corp organization",
+      description: "扫描 acme-corp 组织中的所有仓库",
       project: project("secret-scanning", ProjectType.SecretScanning)
     }
   ),
@@ -471,7 +471,7 @@ const store = createFixtureStore<TAppConnection[]>([
     DigiCertConnectionMethod.ApiKey,
     "2026-01-21T08:30:00Z",
     {
-      description: "Public TLS certificates for customer facing domains",
+      description: "面向客户域名的公共 TLS 证书",
       project: project("internal-pki", ProjectType.CertificateManager)
     }
   ),
@@ -494,7 +494,7 @@ const workflowStore = createFixtureStore<DemoWorkflowIntegration[]>([
   {
     id: "4d7e1a2b-6c3f-4e8a-9b1d-2f5c8e0a3b61",
     slug: "platform-alerts",
-    description: "Access requests and secret sync failures for the platform team",
+    description: "平台团队的访问请求与密钥同步失败",
     status: WorkflowIntegrationStatus.Installed,
     integration: WorkflowIntegrationPlatform.SLACK,
     teamName: "Acme Corp"
@@ -510,7 +510,7 @@ const workflowStore = createFixtureStore<DemoWorkflowIntegration[]>([
   {
     id: "c3e5a7b9-2d4f-4b6c-9e1a-5f7b9d1e3a44",
     slug: "finance-ops-approvals-and-access-requests-eu-central",
-    description: "Pending reinstall after the workspace moved to Enterprise Grid",
+    description: "工作空间迁移至 Enterprise Grid 后待重新安装",
     status: WorkflowIntegrationStatus.Pending,
     integration: WorkflowIntegrationPlatform.SLACK,
     teamName: "Acme Finance (EU)"

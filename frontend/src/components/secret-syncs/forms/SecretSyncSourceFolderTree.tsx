@@ -76,7 +76,7 @@ export const SecretSyncSourceFolderTree = ({
     return (
       <div className="flex items-center gap-2">
         <Spinner size="xs" />
-        <p className="text-xs text-label">Loading folders...</p>
+        <p className="text-xs text-label">正在加载文件夹...</p>
       </div>
     );
   }
@@ -84,10 +84,10 @@ export const SecretSyncSourceFolderTree = ({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm text-label">What will sync</p>
+        <p className="text-sm text-label">将要同步的内容</p>
         <p className="text-xs text-muted">
-          {secretCount} {secretCount === 1 ? "key" : "keys"} · {rows.length}{" "}
-          {rows.length === 1 ? "folder" : "folders"}
+          {secretCount} {secretCount === 1 ? "密钥" : "密钥"} · {rows.length}{" "}
+          {rows.length === 1 ? "文件夹" : "文件夹"}
         </p>
       </div>
       <div className="overflow-hidden rounded-md border border-border">
@@ -97,8 +97,8 @@ export const SecretSyncSourceFolderTree = ({
               <TriangleAlert className="size-4 shrink-0 text-warning" />
               <span>
                 {conflicts.length === 1
-                  ? "1 key exists in more than one folder"
-                  : `${conflicts.length} keys exist in more than one folder`}
+                  ? "1 个键存在于多个文件夹中"
+                  : `有 ${conflicts.length} 个密钥存在于多个文件夹中`}
               </span>
               <Button
                 variant="ghost"
@@ -107,16 +107,14 @@ export const SecretSyncSourceFolderTree = ({
                 onClick={() => setIsReviewOpen((prev) => !prev)}
                 aria-expanded={isReviewOpen}
               >
-                Review
+                审核
                 <ChevronRight className={isReviewOpen ? "rotate-90" : undefined} />
               </Button>
             </div>
             <AnimatedCollapse isOpen={isReviewOpen}>
               <div className="flex flex-col gap-2 px-4 pb-3 text-xs text-label">
                 <p>
-                  Turn on Preserve folder structure in the Destination step to keep each one at its
-                  own path. To continue without preserving the folder structure, please resolve the
-                  conflicts as listed below.
+                  在“目标”步骤中开启“保留文件夹结构”，以使每项保持在各自路径下。若要在不保留文件夹结构的情况下继续，请解决以下列出的冲突。
                 </p>
                 <ul className="flex flex-col gap-1.5">
                   {conflicts.map((conflict) => (
@@ -127,17 +125,17 @@ export const SecretSyncSourceFolderTree = ({
                             type="button"
                             className="cursor-default text-left underline decoration-dotted underline-offset-2"
                           >
-                            Secret key{" "}
-                            <span className="font-mono font-semibold">{conflict.key}</span> is in{" "}
-                            {conflict.paths.length} folders
+                            密钥{" "}
+                            <span className="font-mono font-semibold">{conflict.key}</span> 属于{" "}
+                            {conflict.paths.length} 文件夹
                           </button>
                         </TooltipTrigger>
                         <TooltipContent side="top" align="start">
-                          <p className="mb-1 text-muted">Found in</p>
+                          <p className="mb-1 text-muted">发现位置</p>
                           <ul className="flex flex-col gap-0.5">
                             {conflict.paths.map((path) => (
                               <li key={path} className={path === "/" ? undefined : "font-mono"}>
-                                {path === "/" ? "/ (Root folder)" : path}
+                                {path === "/" ? "/（根文件夹）" : path}
                               </li>
                             ))}
                           </ul>
@@ -159,16 +157,16 @@ export const SecretSyncSourceFolderTree = ({
             {folder.depth > 0 && <span className="text-muted">└</span>}
             <FolderIcon className="size-4 shrink-0 text-warning" />
             <span className="truncate font-mono">{folder.name}</span>
-            {folder.depth === 0 && <Badge variant="warning">Sync Root</Badge>}
+            {folder.depth === 0 && <Badge variant="warning">同步根目录</Badge>}
             <span className="ml-auto shrink-0 text-xs text-muted">
-              {folder.secretCount} {folder.secretCount === 1 ? "secret" : "secrets"}
+              {folder.secretCount} {folder.secretCount === 1 ? "密钥" : "密钥"}
             </span>
           </div>
         ))}
         {rows.length > MAX_COLLAPSED_ROWS && (
           <div className="flex justify-center px-4 py-1.5">
             <Button variant="ghost" size="xs" onClick={() => setIsExpanded((prev) => !prev)}>
-              {isExpanded ? "Show Fewer Folders" : `Show All ${rows.length} Folders`}
+              {isExpanded ? "显示更少文件夹" : `显示全部 ${rows.length} 个文件夹`}
             </Button>
           </div>
         )}

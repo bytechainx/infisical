@@ -82,8 +82,8 @@ const buildSchema = (
       type: z.nativeEnum(AgentVaultVariableType),
       key: z
         .string()
-        .min(1, "Required")
-        .max(VARIABLE_KEY_MAX_LENGTH, `A key can be at most ${VARIABLE_KEY_MAX_LENGTH} characters.`)
+        .min(1, "必填")
+        .max(VARIABLE_KEY_MAX_LENGTH, `键名最多只能包含 ${VARIABLE_KEY_MAX_LENGTH} 个字符。`)
         .regex(VARIABLE_KEY_RE, VARIABLE_KEY_MESSAGE)
         .refine(
           (key) => !getTakenKeys().has(key),
@@ -391,7 +391,7 @@ export const VariableForm = ({
       if (isOAuth) {
         const result = await persistOAuth(data);
         createNotification({
-          text: `Variable "${result.key}" ${isUpdate ? "updated" : "created"}`,
+          text: `变量“${result.key}”${isUpdate ? "updated" : "created"}`,
           type: "success"
         });
       } else if (variable) {
@@ -400,7 +400,7 @@ export const VariableForm = ({
           key: data.key === variable.key ? undefined : data.key,
           value: data.value.length > 0 ? data.value : undefined
         });
-        createNotification({ text: `Variable "${data.key}" updated`, type: "success" });
+        createNotification({ text: `已更新变量“${data.key}”`, type: "success" });
       } else {
         const created = await createVariable.mutateAsync({
           scope,
@@ -408,7 +408,7 @@ export const VariableForm = ({
           value: data.value
         });
         onCreated?.(created);
-        createNotification({ text: `Variable "${data.key}" created`, type: "success" });
+        createNotification({ text: `已创建变量“${data.key}”`, type: "success" });
       }
       onClose();
     } catch (error) {
@@ -448,7 +448,7 @@ export const VariableForm = ({
             name="key"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Key</FieldLabel>
+                <FieldLabel>密钥</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
@@ -463,17 +463,17 @@ export const VariableForm = ({
                     {isRenaming && usedByCount > 0 && (
                       <>
                         {usedByCount === 1
-                          ? "The service that uses it keeps working"
-                          : `The ${usedByCount} services that use it keep working`}{" "}
-                        under the new key.
+                          ? "使用它的服务将继续运行"
+                          : `使用它的 ${usedByCount} 服务将继续运行`}{" "}
+                        在新密钥下。
                       </>
                     )}
                     {!(isRenaming && usedByCount > 0) &&
                       (isOAuth ? (
-                        "Services choose it by this key as their OAuth credential."
+                        "服务通过此键将其选作 OAuth 凭据。"
                       ) : (
                         <>
-                          {isPersonal ? "Your personal values use" : "Services use"} it as{" "}
+                          {isPersonal ? "您的个人值使用" : "服务使用"} 将其作为{" "}
                           <code className="font-mono">{toVariableReference(key || "KEY")}</code>.
                         </>
                       ))}
@@ -489,14 +489,14 @@ export const VariableForm = ({
               name="value"
               render={({ field, fieldState }) => (
                 <Field>
-                  <FieldLabel>Value</FieldLabel>
+                  <FieldLabel>值</FieldLabel>
                   <FieldContent>
                     <InputGroup>
                       <InputGroupInput
                         {...field}
                         type={isValueVisible ? "text" : "password"}
                         placeholder={
-                          variable ? "Leave blank to keep the current value" : "Enter the value"
+                          variable ? "留空以保留当前值" : "输入值"
                         }
                         autoComplete="off"
                         spellCheck={false}
@@ -505,7 +505,7 @@ export const VariableForm = ({
                       <InputGroupAddon align="inline-end">
                         <InputGroupButton
                           isDisabled={!field.value}
-                          aria-label={isValueVisible ? "Hide value" : "Show value"}
+                          aria-label={isValueVisible ? "隐藏值" : "显示值"}
                           onClick={() => setIsValueVisible((prev) => !prev)}
                         >
                           {isValueVisible ? <EyeOffIcon /> : <EyeIcon />}
@@ -535,11 +535,11 @@ export const VariableForm = ({
             <p className="flex items-start gap-1.5 text-xs text-warning">
               <TriangleAlertIcon className="mt-0.5 size-3 shrink-0" />
               <span>
-                Saving signs {saved.key} out.
+                保存将签名 {saved.key} 退出。
                 {usedByCount === 1 &&
-                  " The service that uses it stops working until it is signed in again."}
+                  "使用它的服务将停止运行，直到重新登录为止。"}
                 {usedByCount > 1 &&
-                  ` The ${usedByCount} services that use it stop working until it is signed in again.`}
+                  `在重新登录之前，使用它的 ${usedByCount} 服务将停止运行。`}
               </span>
             </p>
           )}
@@ -547,11 +547,11 @@ export const VariableForm = ({
 
         <SheetFooter className="items-center justify-between border-t">
           <span className="text-xs text-muted">
-            {isSigningIn && "Finish or cancel signing in first."}
+            {isSigningIn && "请先完成或取消登录。"}
             {!isSigningIn &&
               isSecretUnsent &&
               !signInLabel &&
-              "Authorize to save the client secret."}
+              "授权以保存客户端密钥。"}
           </span>
           <div className="flex items-center gap-2">
             {isDone ? (
@@ -561,7 +561,7 @@ export const VariableForm = ({
                 onClick={onClose}
                 isDisabled={isSigningIn || isSecretUnsent}
               >
-                Done
+                完成
               </Button>
             ) : (
               <>
@@ -571,7 +571,7 @@ export const VariableForm = ({
                   onClick={onCancel}
                   isDisabled={isSigningIn || isSubmitting}
                 >
-                  {isCreatedHere || (signInLabel && !isDirty) ? "Close" : "Cancel"}
+                  {isCreatedHere || (signInLabel && !isDirty) ? "关闭" : "取消"}
                 </Button>
                 {signInLabel ? (
                   <Button
@@ -640,8 +640,8 @@ export const VariableFormSheet = ({ isOpen, onOpenChange, ...formProps }: SheetP
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Changes?"
-          description="Your changes will be lost."
+          title="放弃更改？"
+          description="您的更改将会丢失。"
         />
       </SheetContent>
     </Sheet>

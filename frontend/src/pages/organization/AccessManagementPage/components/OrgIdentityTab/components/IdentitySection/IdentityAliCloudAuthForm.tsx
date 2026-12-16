@@ -39,7 +39,7 @@ import { IDENTITY_AUTH_FORM_ID, IdentityFormTab } from "./types";
 const buildSchema = (maxAccessTokenTTL: number) =>
   z
     .object({
-      allowedArns: z.string().min(1, "Required"),
+      allowedArns: z.string().min(1, "必填"),
       accessTokenTTL: accessTokenTtlSchema(maxAccessTokenTTL, "Access Token TTL"),
       accessTokenMaxTTL: accessTokenTtlSchema(maxAccessTokenTTL, "Access Token Max TTL"),
       accessTokenNumUsesLimit: z.string(),
@@ -164,7 +164,7 @@ export const IdentityAliCloudAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
 
@@ -184,8 +184,8 @@ export const IdentityAliCloudAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -194,7 +194,7 @@ export const IdentityAliCloudAuthForm = ({
               name="allowedArns"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="allowedArns">Allowed ARNs</FieldLabel>
+                  <FieldLabel htmlFor="allowedArns">允许的 ARN</FieldLabel>
                   <Input
                     {...field}
                     id="allowedArns"
@@ -214,7 +214,7 @@ export const IdentityAliCloudAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

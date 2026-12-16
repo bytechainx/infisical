@@ -168,7 +168,7 @@ const Page = () => {
 
       if (!options?.pkcs12?.password || !options?.pkcs12?.alias) {
         createNotification({
-          text: "Password and alias are required for PKCS12 export",
+          text: "导出 PKCS12 需要提供密码和别名",
           type: "error"
         });
         return;
@@ -182,12 +182,12 @@ const Page = () => {
         });
 
         createNotification({
-          text: "PKCS12 certificate downloaded successfully",
+          text: "PKCS12 证书下载成功",
           type: "success"
         });
       } catch (error: unknown) {
         createNotification({
-          text: error instanceof Error ? error.message : "Failed to download PKCS12 certificate",
+          text: error instanceof Error ? error.message : "下载 PKCS12 证书失败",
           type: "error"
         });
       }
@@ -230,7 +230,7 @@ const Page = () => {
     });
 
     createNotification({
-      text: `Auto-renewal disabled for ${displayName}`,
+      text: `已禁用 ${displayName} 的自动续期`,
       type: "success"
     });
   };
@@ -334,7 +334,7 @@ const Page = () => {
       }}
     >
       <ChevronLeftIcon size={16} />
-      Certificates
+      证书
     </Link>
   );
 
@@ -349,7 +349,7 @@ const Page = () => {
         search={{ selectedTab: ApplicationTab.Certificates }}
       >
         <ChevronLeftIcon size={16} />
-        Go back to Application
+        返回应用
       </Link>
     );
   } else if (fromHsmConnector) {
@@ -362,7 +362,7 @@ const Page = () => {
         }}
       >
         <ChevronLeftIcon size={16} />
-        HSM Connector
+        HSM 连接器
       </Link>
     );
   }
@@ -372,7 +372,7 @@ const Page = () => {
     pageBody = (
       <Empty className="border border-dashed">
         <EmptyHeader>
-          <EmptyTitle>Error: Unable to find the certificate.</EmptyTitle>
+          <EmptyTitle>错误：无法找到该证书。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -400,19 +400,19 @@ const Page = () => {
                   ({ noun, pastParticiple, requestLink, replacesRequestReason }, index) => (
                     <Fragment key={noun}>
                       {index > 0 && " "}
-                      This certificate isn&apos;t {pastParticiple} until its{" "}
+                      此证书尚未 {pastParticiple} 直到其{" "}
                       <Link
                         {...requestLink}
                         className="text-foreground underline underline-offset-2 hover:text-project"
                       >
-                        {noun} request
+                        {noun} 请求
                       </Link>{" "}
-                      is approved.
+                      已批准。
                       {replacesRequestReason && ` ${replacesRequestReason}`}
                     </Fragment>
                   )
                 )
-              : "View certificate details"
+              : "查看证书详情"
           }
           title={
             pendingActionBadges ? (
@@ -437,7 +437,7 @@ const Page = () => {
               <TooltipTrigger asChild>
                 <span>
                   <Button variant="outline" isDisabled>
-                    Options
+                    选项
                     <EllipsisIcon />
                   </Button>
                 </span>
@@ -448,7 +448,7 @@ const Page = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  Options
+                  选项
                   <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
@@ -465,7 +465,7 @@ const Page = () => {
                       })
                     }
                   >
-                    Export Certificate
+                    导出证书
                   </DropdownMenuItem>
                 )}
                 {!isInventoryView &&
@@ -506,7 +506,7 @@ const Page = () => {
                           });
                         }}
                       >
-                        {isAutoRenewalEnabled ? "Manage Auto-Renewal" : "Enable Auto-Renewal"}
+                        {isAutoRenewalEnabled ? "管理自动续期" : "启用自动续期"}
                       </DropdownMenuItem>
                     </BlockedActionTooltip>
                   )}
@@ -525,7 +525,7 @@ const Page = () => {
                         isDisabledFocusable={Boolean(applicationAccess?.editBlockedReason)}
                         onClick={handleDisableAutoRenewal}
                       >
-                        Disable Auto-Renewal
+                        禁用自动续期
                       </DropdownMenuItem>
                     </BlockedActionTooltip>
                   )}
@@ -560,7 +560,7 @@ const Page = () => {
                           })
                         }
                       >
-                        Renew Now
+                        立即续期
                       </DropdownMenuItem>
                     </BlockedActionTooltip>
                   );
@@ -584,7 +584,7 @@ const Page = () => {
                           })
                         }
                       >
-                        Manage PKI Syncs
+                        管理 PKI 同步
                       </DropdownMenuItem>
                     </BlockedActionTooltip>
                   )}
@@ -600,7 +600,7 @@ const Page = () => {
                         })
                       }
                     >
-                      Revoke Certificate
+                      吊销证书
                     </DropdownMenuItem>
                   </BlockedActionTooltip>
                 )}
@@ -612,7 +612,7 @@ const Page = () => {
                       isDisabledFocusable={deleteMenu.isDisabledFocusable}
                       onClick={() => handlePopUpOpen("deleteCertificate")}
                     >
-                      Delete Certificate
+                      删除证书
                     </DropdownMenuItem>
                   </BlockedActionTooltip>
                 )}
@@ -661,7 +661,7 @@ const Page = () => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteCertificate.isOpen}
-        title={certificate ? getCertificateDeletionTitle(certificate) : "Delete Certificate?"}
+        title={certificate ? getCertificateDeletionTitle(certificate) : "删除证书？"}
         description={
           <>
             {getCertificateDeletionWarning(
@@ -686,7 +686,7 @@ const Page = () => {
 export const CertificateDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Certificate Details" />
+      <PageTitle title="证书详情" />
       <link rel="icon" href="/infisical.ico" />
       <Page />
     </>

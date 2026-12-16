@@ -72,7 +72,7 @@ export const NewSubOrganizationModal = ({ isOpen, onOpenChange, onCreated }: Pro
 
     createNotification({
       type: "success",
-      text: "Successfully created sub organization"
+      text: "子组织创建成功"
     });
     handleOpenChange(false);
 
@@ -83,9 +83,9 @@ export const NewSubOrganizationModal = ({ isOpen, onOpenChange, onCreated }: Pro
     <Dialog open={isOpen && !isSubOrganization} onOpenChange={handleOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Sub-Organization</DialogTitle>
+          <DialogTitle>创建子组织</DialogTitle>
           <DialogDescription>
-            Create a new sub-organization under your organization.
+            在您的组织下创建新的子组织。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
@@ -95,7 +95,7 @@ export const NewSubOrganizationModal = ({ isOpen, onOpenChange, onCreated }: Pro
               name="name"
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="sub-org-name">Display Name</FieldLabel>
+                  <FieldLabel htmlFor="sub-org-name">显示名称</FieldLabel>
                   <Input
                     id="sub-org-name"
                     autoFocus
@@ -121,7 +121,7 @@ export const NewSubOrganizationModal = ({ isOpen, onOpenChange, onCreated }: Pro
               name="slug"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="sub-org-slug">Slug</FieldLabel>
+                  <FieldLabel htmlFor="sub-org-slug">标识</FieldLabel>
                   <Input
                     id="sub-org-slug"
                     placeholder="acme-corp"
@@ -129,7 +129,7 @@ export const NewSubOrganizationModal = ({ isOpen, onOpenChange, onCreated }: Pro
                     {...field}
                   />
                   <FieldDescription>
-                    Auto-generated from name when empty. Must be slug-friendly if set.
+                    留空时将根据名称自动生成。若手动设置，必须符合 slug 格式要求。
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -139,11 +139,11 @@ export const NewSubOrganizationModal = ({ isOpen, onOpenChange, onCreated }: Pro
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="ghost">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button type="submit" variant="org" isPending={isSubmitting} isDisabled={isSubmitting}>
-              Create Sub-Organization
+              创建子组织
             </Button>
           </DialogFooter>
         </form>

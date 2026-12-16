@@ -103,14 +103,14 @@ export const useNotifySecretsCreated = (
                 if (!onShare(share)) {
                   createNotification({
                     type: "info",
-                    text: "Close the open share before sharing another secret."
+                    text: "请先关闭当前打开的共享，再共享其他密钥。"
                   });
                   return;
                 }
                 dismissNotification(notificationId);
               }}
             >
-              {entries.length === 1 ? "Share Secret" : `Share ${entries.length} Secrets`}
+              {entries.length === 1 ? "共享密钥" : `共享 ${entries.length} 个密钥`}
             </Button>
           )
         },

@@ -61,8 +61,7 @@ const TokenExchangeDependentsAlert = () => {
       <Info />
       <AlertDescription className="text-xs">
         <p>
-          OAuth application depends on this configuration. Disabling OIDC will stop the application
-          from exchanging tokens.
+          OAuth 应用依赖此配置。禁用 OIDC 将导致应用无法交换令牌。
         </p>
       </AlertDescription>
     </Alert>
@@ -96,7 +95,7 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} OIDC SSO`,
+      text: `已成功 ${value ? "enabled" : "disabled"} OIDC SSO`,
       type: "success"
     });
   };
@@ -115,7 +114,7 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} OIDC group membership mapping`,
+      text: `已成功 ${value ? "enabled" : "disabled"} OIDC 用户组成员映射`,
       type: "success"
     });
   };
@@ -139,12 +138,12 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle>OIDC</CardTitle>
-          <CardDescription>Manage OIDC authentication configuration.</CardDescription>
+          <CardDescription>管理 OIDC 身份验证配置。</CardDescription>
           {!isPending && (
             <CardAction>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <IconButton variant="ghost" size="sm" aria-label="OIDC configuration options">
+                  <IconButton variant="ghost" size="sm" aria-label="OIDC 配置选项">
                     <MoreHorizontal />
                   </IconButton>
                 </DropdownMenuTrigger>
@@ -153,7 +152,7 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
                     {(isAllowed) => (
                       <DropdownMenuItem isDisabled={!isAllowed} onClick={addOidcButtonClick}>
                         <Pencil />
-                        Edit Configuration
+                        编辑配置
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -162,7 +161,7 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
                       {(isAllowed) => (
                         <DropdownMenuItem isDisabled={!isAllowed} onClick={onSwitchProvider}>
                           <ArrowLeftRight />
-                          Switch Method
+                          切换方式
                         </DropdownMenuItem>
                       )}
                     </OrgPermissionCan>
@@ -178,9 +177,9 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
             {data && (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Enable OIDC</FieldTitle>
+                  <FieldTitle>启用 OIDC</FieldTitle>
                   <FieldDescription>
-                    Allow members to authenticate into Infisical with OIDC.
+                    允许成员使用 OIDC 登录 Infisical。
                   </FieldDescription>
                 </FieldContent>
                 {!isPending && (
@@ -216,42 +215,40 @@ export const OrgOIDCSection = ({ onSwitchProvider }: Props): JSX.Element => {
             <Field orientation="horizontal">
               <FieldContent>
                 <FieldTitle>
-                  OIDC Group Membership Mapping
+                  OIDC 用户组成员关系映射
                   <HoverCard openDelay={150} closeDelay={150}>
                     <HoverCardTrigger asChild>
                       <Info className="text-muted" />
                     </HoverCardTrigger>
                     <HoverCardContent className="w-lg">
                       <p>
-                        Sync group memberships from your OIDC provider on each sign-in. Users join
-                        groups matching their OIDC group names and leave the ones that don&apos;t.
-                        Manual group management is disabled while this is on.
+                        每次登录时从您的 OIDC 提供商同步用户组成员关系。用户将加入与其 OIDC 组名匹配的用户组，并退出不匹配的用户组。开启此项后，手动用户组管理将被禁用。
                       </p>
                       <p className="mt-3">
-                        Requires group claims in the OIDC token.{" "}
+                        需要在 OIDC 令牌中包含用户组声明。{" "}
                         <a
                           target="_blank"
                           rel="noopener noreferrer"
                           className="underline underline-offset-2 hover:text-foreground"
                           href="https://infisical.com/docs/documentation/platform/sso/overview"
                         >
-                          See your OIDC provider docs for details.
+                          有关详细信息，请参阅您的 OIDC 提供方文档。
                         </a>
                       </p>
                       <Alert variant="warning" className="mt-3">
                         <AlertTriangle />
                         <AlertTitle>
-                          Changes only apply on the user&apos;s next OIDC sign-in.
+                          更改仅在用户下次通过 OIDC 登录时生效。
                         </AlertTitle>
                         <AlertDescription>
-                          Enforce OIDC SSO to keep this gap small.
+                          强制执行 OIDC SSO 以缩小此差距。
                         </AlertDescription>
                       </Alert>
                     </HoverCardContent>
                   </HoverCard>
                 </FieldTitle>
                 <FieldDescription>
-                  Infisical will manage user group memberships based on the OIDC provider.
+                  Infisical 将根据 OIDC 提供商管理用户组成员身份。
                 </FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>

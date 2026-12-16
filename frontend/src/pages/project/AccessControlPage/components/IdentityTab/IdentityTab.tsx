@@ -193,7 +193,7 @@ export const IdentityTab = withProjectPermission(
         });
 
         createNotification({
-          text: `Successfully deleted ${projectsHidden ? productLabel : "project"} machine identity`,
+          text: `已成功删除 ${projectsHidden ? productLabel : "project"} 机器身份`,
           type: "success"
         });
       } else {
@@ -204,7 +204,7 @@ export const IdentityTab = withProjectPermission(
         });
 
         createNotification({
-          text: `Successfully removed machine identity from ${projectsHidden ? productLabel : "project"}`,
+          text: `已成功从 ${projectsHidden ? productLabel : "project"} 移除机器身份`,
           type: "success"
         });
       }
@@ -222,11 +222,11 @@ export const IdentityTab = withProjectPermission(
         <Card>
           <CardHeader>
             <CardTitle>
-              {projectsHidden ? "Machine Identities" : `${productLabel} Machine Identities`}
+              {projectsHidden ? "机器身份" : `${productLabel} 机器身份`}
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/identities/machine-identities" />
             </CardTitle>
             <CardDescription>
-              {`Create and manage ${productLabel.toLowerCase()} machine identities`}
+              {`创建并管理 ${productLabel.toLowerCase()} 机器身份`}
             </CardDescription>
             <CardAction>
               <ProjectPermissionCan
@@ -241,8 +241,8 @@ export const IdentityTab = withProjectPermission(
                   >
                     <PlusIcon />
                     {projectsHidden
-                      ? "Add Machine Identity"
-                      : `Add Machine Identity to ${productLabel}`}
+                      ? "添加机器身份"
+                      : `将机器身份添加到 ${productLabel}`}
                   </Button>
                 )}
               </ProjectPermissionCan>
@@ -260,15 +260,15 @@ export const IdentityTab = withProjectPermission(
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder={
                       projectsHidden
-                        ? "Search machine identities by name..."
-                        : "Search project machine identities by name..."
+                        ? "按名称搜索机器身份..."
+                        : "按名称搜索项目机器身份..."
                     }
                   />
                 </InputGroup>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <IconButton
-                      aria-label="Filter machine identities"
+                      aria-label="筛选机器身份"
                       variant={isTableFiltered ? scopeVariant : "outline"}
                     >
                       <FilterIcon />
@@ -276,7 +276,7 @@ export const IdentityTab = withProjectPermission(
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuLabel>
-                      {projectsHidden ? "Filter by Role" : `Filter by ${productLabel} Role`}
+                      {projectsHidden ? "按角色筛选" : `按 ${productLabel} 角色筛选`}
                     </DropdownMenuLabel>
                     {projectRoles?.map(({ id, slug, name }) => (
                       <DropdownMenuCheckboxItem
@@ -299,15 +299,15 @@ export const IdentityTab = withProjectPermission(
                     <EmptyTitle>
                       {/* eslint-disable-next-line no-nested-ternary */}
                       {debouncedSearch.trim().length > 0 || isTableFiltered
-                        ? "No machine identities match search"
+                        ? "没有符合搜索条件的机器身份"
                         : projectsHidden
-                          ? "No machine identities have been added"
-                          : "No machine identities have been added to this project"}
+                          ? "尚未添加任何机器身份"
+                          : "尚未向此项目添加任何机器身份"}
                     </EmptyTitle>
                     <EmptyDescription>
                       {debouncedSearch.trim().length > 0 || isTableFiltered
-                        ? "Adjust your search or filter criteria."
-                        : "Add a machine identity to get started."}
+                        ? "请调整搜索或筛选条件。"
+                        : "添加机器身份以开始使用。"}
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -329,7 +329,7 @@ export const IdentityTab = withProjectPermission(
                             )
                           }
                         >
-                          Name
+                          名称
                           <ChevronDownIcon
                             className={twMerge(
                               "transition-transform",
@@ -338,12 +338,12 @@ export const IdentityTab = withProjectPermission(
                           />
                         </TableHead>
                         <TableHead className="w-1/4">
-                          {projectsHidden ? "Role" : `${productLabel} Role`}
+                          {projectsHidden ? "角色" : `${productLabel} 角色`}
                         </TableHead>
-                        <TableHead>Managed by</TableHead>
+                        <TableHead>管理者</TableHead>
                         <TableHead className="w-5">
                           {isFetching ? (
-                            <Spinner size="xs" label="Refreshing machine identities" />
+                            <Spinner size="xs" label="正在刷新机器身份" />
                           ) : null}
                         </TableHead>
                       </TableRow>
@@ -425,12 +425,12 @@ export const IdentityTab = withProjectPermission(
                                   ) : isSubOrganization && currentOrg.id === identityOrgId ? (
                                     <>
                                       <SubOrgIcon />
-                                      Sub-Organization
+                                      子组织
                                     </>
                                   ) : (
                                     <>
                                       <OrgIcon />
-                                      Organization
+                                      组织
                                     </>
                                   )}
                                 </Badge>
@@ -442,7 +442,7 @@ export const IdentityTab = withProjectPermission(
                                       <TooltipTrigger asChild>
                                         <Badge isSquare variant="danger">
                                           <span className="sr-only">
-                                            {`Locked out: ${(activeLockoutAuthMethods ?? [])
+                                            {`已锁定：${(activeLockoutAuthMethods ?? [])
                                               .map((method) => identityAuthToNameMap[method])
                                               .join(", ")}`}
                                           </span>
@@ -450,7 +450,7 @@ export const IdentityTab = withProjectPermission(
                                         </Badge>
                                       </TooltipTrigger>
                                       <TooltipContent>
-                                        {`Locked out: ${(activeLockoutAuthMethods ?? [])
+                                        {`已锁定：${(activeLockoutAuthMethods ?? [])
                                           .map((m) => identityAuthToNameMap[m])
                                           .join(", ")}`}
                                       </TooltipContent>
@@ -459,7 +459,7 @@ export const IdentityTab = withProjectPermission(
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                       <IconButton
-                                        aria-label={`Open actions for ${name}`}
+                                        aria-label={`打开 ${name} 的操作`}
                                         variant="ghost"
                                         size="xs"
                                         onClick={(e) => e.stopPropagation()}
@@ -471,7 +471,7 @@ export const IdentityTab = withProjectPermission(
                                       {identityProjectId && (
                                         <DropdownMenuSub>
                                           <DropdownMenuSubTrigger chevronOnLeft>
-                                            Manage Auth Methods
+                                            管理身份验证方式
                                           </DropdownMenuSubTrigger>
                                           <DropdownMenuSubContent>
                                             {(authMethods ?? []).map((method) => (
@@ -493,7 +493,7 @@ export const IdentityTab = withProjectPermission(
                                                     variant="danger"
                                                     className="ml-auto"
                                                   >
-                                                    <span className="sr-only">Locked out</span>
+                                                    <span className="sr-only">已锁定</span>
                                                     <LockIcon className="size-3!" />
                                                   </Badge>
                                                 )}
@@ -519,7 +519,7 @@ export const IdentityTab = withProjectPermission(
                                                   }}
                                                 >
                                                   <PlusIcon />
-                                                  Add Auth Method
+                                                  添加认证方式
                                                 </DropdownMenuItem>
                                               )}
                                             </ProjectPermissionCan>
@@ -545,14 +545,13 @@ export const IdentityTab = withProjectPermission(
                                                   });
                                                 }}
                                               >
-                                                Assume Privileges
+                                                临时提权
                                                 {isAllowed && <InfoIcon className="text-muted" />}
                                               </DropdownMenuItem>
                                             </TooltipTrigger>
                                             {isAllowed && (
                                               <TooltipContent className="max-w-80" side="left">
-                                                Assume the privileges of this machine identity,
-                                                allowing you to replicate their access behavior.
+                                                代入此机器身份的权限，使您能够复现其访问行为。
                                               </TooltipContent>
                                             )}
                                           </Tooltip>
@@ -580,8 +579,8 @@ export const IdentityTab = withProjectPermission(
                                           >
                                             {identityProjectId && <TrashIcon />}
                                             {identityProjectId
-                                              ? "Delete Machine Identity"
-                                              : `Remove From ${productLabel}`}
+                                              ? "删除机器身份"
+                                              : `从 ${productLabel} 中移除`}
                                           </DropdownMenuItem>
                                         )}
                                       </ProjectPermissionCan>
@@ -602,8 +601,8 @@ export const IdentityTab = withProjectPermission(
                                 <LockIcon className="size-4 text-muted" aria-hidden="true" />
                                 <Blur
                                   className="w-min p-0"
-                                  aria-label="Restricted machine identity"
-                                  tooltipText="You do not have permission to view this machine identity."
+                                  aria-label="受限机器身份"
+                                  tooltipText="您没有权限查看此机器身份。"
                                 />
                               </div>
                             </TableCell>
@@ -636,20 +635,20 @@ export const IdentityTab = withProjectPermission(
           open={popUp.deleteIdentity.isOpen}
           title={
             popUp.deleteIdentity.data?.isProjectIdentity
-              ? `Delete ${popUp.deleteIdentity.data?.name || "machine identity"}?`
-              : `Remove ${popUp.deleteIdentity.data?.name || "machine identity"} from ${productLabel}?`
+              ? `删除 ${popUp.deleteIdentity.data?.name || "machine identity"}？`
+              : `从 ${productLabel} 中移除 ${popUp.deleteIdentity.data?.name || "machine identity"}？`
           }
           description={
             popUp.deleteIdentity.data?.isProjectIdentity
-              ? `This permanently deletes the ${projectsHidden ? productLabel : "project"} machine identity and revokes its access. This cannot be undone.`
-              : `The machine identity will lose access to this ${productLabel.toLowerCase()} but remain available in its organization.`
+              ? `此操作将永久删除机器身份 ${projectsHidden ? productLabel : "project"} 并吊销其访问权限，且无法撤销。`
+              : `该机器身份将失去对此 ${productLabel.toLowerCase()} 的访问权限，但仍会保留在其所属组织中。`
           }
           descriptionAsAlert
           descriptionAlertVariant={
             popUp.deleteIdentity.data?.isProjectIdentity ? "danger" : "warning"
           }
           confirmationText="confirm"
-          actionLabel={popUp.deleteIdentity.data?.isProjectIdentity ? "Delete" : "Remove"}
+          actionLabel={popUp.deleteIdentity.data?.isProjectIdentity ? "删除" : "移除"}
           onOpenChange={(isOpen) => handlePopUpToggle("deleteIdentity", isOpen)}
           onConfirm={() =>
             onRemoveIdentitySubmit(

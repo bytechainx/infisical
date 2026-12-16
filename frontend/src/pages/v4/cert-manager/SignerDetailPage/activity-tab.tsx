@@ -90,7 +90,7 @@ export const ActivityTab = ({
   const columns: DataTableColumn<TSigningOperation>[] = [
     {
       id: "timestamp",
-      header: "Timestamp",
+      header: "时间戳",
       primary: true,
       width: 200,
       text: (operation) => dateTimeSeconds(operation.createdAt),
@@ -100,13 +100,13 @@ export const ActivityTab = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
       render: (operation) => <OperationStatusBadge status={operation.status} />
     },
     {
       id: "algorithm",
-      header: "Algorithm",
+      header: "算法",
       width: 200,
       render: (operation) =>
         signingAlgorithmLabels[operation.signingAlgorithm] ?? operation.signingAlgorithm,
@@ -115,7 +115,7 @@ export const ActivityTab = ({
     },
     {
       id: "hash",
-      header: "Data hash",
+      header: "数据哈希",
       grow: true,
       minWidth: 160,
       mono: true,
@@ -124,7 +124,7 @@ export const ActivityTab = ({
     },
     {
       id: "actor",
-      header: "Actor",
+      header: "参与者",
       width: 200,
       render: (operation) => {
         const target = actorHref(orgId, operation);
@@ -147,19 +147,19 @@ export const ActivityTab = ({
   return (
     <Card
       variant="framed"
-      title="Signing history"
+      title="签名历史"
       action={
         signer.status !== SignerStatus.Revoked &&
         signer.status !== SignerStatus.RevocationPending && (
           <Button variant="outline" icon="terminal" onClick={() => setConnecting(true)}>
-            Set up signing
+            配置签名
           </Button>
         )
       }
       flush
     >
       <DataTable
-        label="Signing history"
+        label="签名历史"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -170,15 +170,15 @@ export const ActivityTab = ({
             <EmptyState
               size="sm"
               icon="alert-c"
-              title="Couldn't load signing history"
+              title="无法加载签名历史"
               description={error instanceof Error ? error.message : undefined}
             />
           ) : (
             <EmptyState
               size="sm"
               icon="activity"
-              title="No signing activity yet"
-              description="Set up a signing tool on your machine to start signing with this signer."
+              title="暂无签名活动"
+              description="在您的计算机上配置签名工具，即可开始使用此签名者进行签名。"
             />
           )
         }
@@ -188,7 +188,7 @@ export const ActivityTab = ({
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Signing history pages"
+              label="签名历史记录页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

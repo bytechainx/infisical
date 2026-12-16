@@ -11,7 +11,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Discovery",
+          label: "发现",
           link: linkOptions({
             to: "/organizations/$orgId/cert-manager/discovery",
             params: {
@@ -20,7 +20,7 @@ export const Route = createFileRoute(
           })
         },
         {
-          label: "Job Details"
+          label: "任务详情"
         }
       ]
     };

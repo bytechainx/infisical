@@ -89,10 +89,10 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
       control={control}
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
-          <FieldLabel htmlFor="instance-url">Instance URL</FieldLabel>
+          <FieldLabel htmlFor="instance-url">实例地址</FieldLabel>
           {method === JiraConnectionMethod.PersonalAccessToken && (
             <FieldDescription>
-              Include the context path if Jira runs under one, such as /jira.
+              如果 Jira 运行在上下文路径下，请包含该路径，例如 /jira。
             </FieldDescription>
           )}
           <Input
@@ -130,10 +130,9 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
 
             return (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <FieldDescription>
-                  Route requests through a Gateway when your Jira instance is not reachable from the
-                  internet.
+                  当您的 Jira 实例无法从互联网访问时，通过网关路由请求。
                 </FieldDescription>
                 {isAllowed ? (
                   picker
@@ -143,8 +142,7 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
                       <span className="block w-full cursor-not-allowed">{picker}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -158,21 +156,19 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Jira].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Jira].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(JiraConnectionMethod).map((m) => (
@@ -194,7 +190,7 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
+                  <FieldLabel htmlFor="email">邮箱</FieldLabel>
                   <Input
                     id="email"
                     value={value}
@@ -211,9 +207,9 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
               control={control}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="api-token">API Token</FieldLabel>
+                  <FieldLabel htmlFor="api-token">API 令牌</FieldLabel>
                   <FieldDescription>
-                    Create one in your Atlassian account settings under Security &gt; API tokens.
+                    在您的 Atlassian 账户设置的 Security &amp;gt; API tokens 下创建一个。
                   </FieldDescription>
                   <SecretInput
                     aria-describedby={error ? "api-token-error" : undefined}
@@ -230,7 +226,7 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
         ) : (
           <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-4">
             <TabsList variant={scopeVariant}>
-              <TabsTrigger value="configuration">Configuration</TabsTrigger>
+              <TabsTrigger value="configuration">配置</TabsTrigger>
               <TabsTrigger value="ssl">SSL</TabsTrigger>
             </TabsList>
             <TabsContent value="configuration">
@@ -240,9 +236,9 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="personal-access-token">Personal Access Token</FieldLabel>
+                    <FieldLabel htmlFor="personal-access-token">个人访问令牌</FieldLabel>
                     <FieldDescription>
-                      Create one in Jira under Profile &gt; Personal Access Tokens.
+                      在 Jira 的 Profile &amp;gt; Personal Access Tokens 下创建一个。
                     </FieldDescription>
                     <SecretInput
                       aria-describedby={error ? "personal-access-token-error" : undefined}
@@ -263,7 +259,7 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="ssl-certificate">
-                      SSL Certificate <span className="text-muted">(optional)</span>
+                      SSL 证书 <span className="text-muted">（可选）</span>
                     </FieldLabel>
                     <TextArea
                       id="ssl-certificate"
@@ -282,11 +278,9 @@ export const JiraConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   <Field>
                     <Field orientation="horizontal">
                       <FieldContent>
-                        <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                        <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                         <FieldDescription>
-                          If enabled, Infisical will only connect if Jira presents a valid, trusted
-                          SSL certificate. Disable this for self-signed certificates or provide a CA
-                          certificate above.
+                          启用后，仅当 Jira 提供有效且受信任的 SSL 证书时，Infisical 才会建立连接。若使用自签名证书，请禁用此选项或在上方提供 CA 证书。
                         </FieldDescription>
                       </FieldContent>
                       <Toggle

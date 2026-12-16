@@ -28,7 +28,7 @@ export const SELF_HOSTED_LICENSE_COPY: Record<SelfHostedLicenseState, SelfHosted
   unlicensed: {
     method: "Free",
     methodHint: "No active license",
-    title: "No License Active",
+    title: "未激活许可证",
     detail:
       "No license is active, so paid features stay locked until you set LICENSE_KEY on the server and restart it.",
     pageDescription: "View products and usage for this unlicensed instance.",
@@ -37,7 +37,7 @@ export const SELF_HOSTED_LICENSE_COPY: Record<SelfHostedLicenseState, SelfHosted
   online: {
     method: "License",
     methodHint: "Synced from Infisical",
-    title: "Set by Your License",
+    title: "由您的许可证设置",
     detail:
       "Products and limits sync from your Infisical license, so contact sales to change them.",
     pageDescription: "View products and usage set by your Infisical license.",
@@ -46,7 +46,7 @@ export const SELF_HOSTED_LICENSE_COPY: Record<SelfHostedLicenseState, SelfHosted
   offline: {
     method: "Offline License",
     methodHint: "Set by your license key",
-    title: "Offline License",
+    title: "离线许可证",
     detail:
       "To change your plan, get an updated key from sales, replace LICENSE_KEY on the server, and restart it.",
     pageDescription: "Your plan is set by an offline license.",
@@ -55,7 +55,7 @@ export const SELF_HOSTED_LICENSE_COPY: Record<SelfHostedLicenseState, SelfHosted
   unavailable: {
     method: "License",
     methodHint: "Details unavailable",
-    title: "License Details Unavailable",
+    title: "许可证详情不可用",
     detail: "License details couldn't be read, so contact sales to get or update a license key.",
     pageDescription: "View your products and usage.",
     inactiveProductNote: "Not active on this instance, so contact sales for licensing options."

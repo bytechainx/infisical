@@ -147,18 +147,18 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
           return (
             <Field className="mb-4">
               <FieldLabel>
-                GCP Project
+                GCP 项目
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Only projects with the Certificate Manager API enabled are listed.
+                    仅列出已启用 Certificate Manager API 的项目。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               {connectionId && isLoadingProjects ? (
-                <LoadingRow label="Loading projects..." />
+                <LoadingRow label="正在加载项目..." />
               ) : (
                 <Select
                   value={value ?? ""}
@@ -171,7 +171,7 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
                 >
                   <SelectTrigger className="w-full" isError={Boolean(combinedError)}>
                     <SelectValue
-                      placeholder={connectionId ? "Select a project" : "Select a connection first"}
+                      placeholder={connectionId ? "选择项目" : "请先选择一个连接"}
                     />
                   </SelectTrigger>
                   <SelectContent position="popper">
@@ -206,19 +206,18 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
           return (
             <Field className="mb-4">
               <FieldLabel>
-                Location
+                位置
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    A certificate&apos;s location is immutable and cannot be changed after this sync
-                    is created. Use Global for global external Application Load Balancers.
+                    证书的位置不可变，创建此同步后无法更改。对于全局外部 Application Load Balancer，请使用 Global。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               {gcpProjectId && isLoadingLocations ? (
-                <LoadingRow label="Loading locations..." />
+                <LoadingRow label="正在加载位置..." />
               ) : (
                 <Select
                   value={value ?? ""}
@@ -235,14 +234,14 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
                 >
                   <SelectTrigger className="w-full" isError={Boolean(combinedError)}>
                     <SelectValue
-                      placeholder={gcpProjectId ? "Select a location" : "Select a project first"}
+                      placeholder={gcpProjectId ? "选择位置" : "请先选择一个项目"}
                     />
                   </SelectTrigger>
                   <SelectContent position="popper">
                     {(locations ?? []).map((gcpLocation) => (
                       <SelectItem key={gcpLocation.locationId} value={gcpLocation.locationId}>
                         {gcpLocation.locationId === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION
-                          ? "Global"
+                          ? "全局"
                           : gcpLocation.displayName}
                       </SelectItem>
                     ))}
@@ -261,7 +260,7 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
         defaultValue={GcpCertificateManagerScope.Default}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Scope</FieldLabel>
+            <FieldLabel>范围</FieldLabel>
             <Select
               value={value ?? GcpCertificateManagerScope.Default}
               onValueChange={(nextScope) => {
@@ -273,7 +272,7 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
               disabled={isUpdate || !location}
             >
               <SelectTrigger className="w-full" isError={Boolean(error)}>
-                <SelectValue placeholder="Select a scope" />
+                <SelectValue placeholder="选择作用域" />
               </SelectTrigger>
               <SelectContent position="popper">
                 {Object.values(GcpCertificateManagerScope)
@@ -302,7 +301,7 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
         <Field orientation="horizontal">
           <FieldContent>
             <Label htmlFor="gcp-attach-certificate-map" className="flex items-center gap-1.5">
-              Attach to a certificate map
+              附加到证书映射
             </Label>
           </FieldContent>
           <Toggle
@@ -337,7 +336,7 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
 
               return (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="gcp-certificate-map">Certificate Map</FieldLabel>
+                  <FieldLabel htmlFor="gcp-certificate-map">证书映射</FieldLabel>
                   <FieldContent>
                     <Combobox
                       id="gcp-certificate-map"
@@ -347,13 +346,12 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
                       options={certificateMaps ?? []}
                       getOptionLabel={(option) => option.name}
                       getOptionValue={(option) => option.name}
-                      placeholder="Select a certificate map"
+                      placeholder="选择证书映射"
                       isError={Boolean(combinedError)}
                     />
                   </FieldContent>
                   <FieldDescription>
-                    Infisical creates entries inside this map but never creates or deletes the map
-                    itself.
+                    Infisical 会在此映射内创建条目，但绝不会创建或删除该映射本身。
                   </FieldDescription>
                   <FieldError errors={[combinedError]} />
                 </Field>
@@ -367,12 +365,11 @@ export const GcpCertificateManagerPkiSyncFields = ({ isUpdate }: Props) => {
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel>
-                  Hostname <span className="text-muted">(optional)</span>
+                  主机名 <span className="text-muted">（可选）</span>
                 </FieldLabel>
                 <Input {...field} value={field.value ?? ""} placeholder="app.example.com" />
                 <FieldDescription>
-                  Leave empty to serve this certificate as the map&apos;s primary certificate, used
-                  when no hostname matches.
+                  留空表示将此证书作为映射的主证书，在无匹配主机名时使用。
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </Field>

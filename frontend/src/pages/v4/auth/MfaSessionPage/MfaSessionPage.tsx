@@ -10,7 +10,7 @@ import { AuthPage } from "../components/AuthPage";
 import { MFA_CHALLENGE_PROMPTS, MfaSessionChallenge } from "../components/MfaSessionChallenge";
 
 const notifyAndClose = () => {
-  toast.success("MFA verification successful! Closing window...");
+  toast.success("MFA 验证成功！正在关闭窗口...");
   setTimeout(() => window.close(), 1000);
 };
 
@@ -47,21 +47,21 @@ export const MfaSessionPage = () => {
   if (isError) {
     return (
       <Page
-        title="Session expired"
-        description="This MFA session has expired or is invalid. Try your action again."
+        title="会话已过期"
+        description="此 MFA 会话已过期或无效。请重试您的操作。"
       />
     );
   }
 
-  if (!sessionStatus) return <Loader size="page" label="Loading verification" className="flex-1" />;
+  if (!sessionStatus) return <Loader size="page" label="正在加载验证" className="flex-1" />;
 
   if (sessionStatus.status === MfaSessionStatus.ACTIVE) {
-    return <Page title="Verification complete" description="This window closes automatically." />;
+    return <Page title="验证完成" description="此窗口将自动关闭。" />;
   }
 
   return (
     <Page
-      title="Two-factor authentication"
+      title="双因素认证"
       description={MFA_CHALLENGE_PROMPTS[sessionStatus.mfaMethod]}
     >
       <MfaSessionChallenge

@@ -52,8 +52,8 @@ export const IdentityDetailsSection = ({
   return data ? (
     <Card className="w-full @4xl:max-w-[24rem] @4xl:shrink-0">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>Machine identity details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>机器身份详情</CardDescription>
         <CardAction>
           <OrgPermissionCan
             I={OrgPermissionIdentityActions.Edit}
@@ -85,7 +85,7 @@ export const IdentityDetailsSection = ({
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{data.identity.name}</DetailValue>
           </Detail>
           <Detail>
@@ -106,32 +106,32 @@ export const IdentityDetailsSection = ({
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy machine identity ID to clipboard</TooltipContent>
+                <TooltipContent>复制机器身份 ID 到剪贴板</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Managed by</DetailLabel>
+            <DetailLabel>管理者</DetailLabel>
             <DetailValue>
               {isSubOrganization && isCurrentOrgIdentity ? (
                 <Badge variant="sub-org">
                   <SubOrgIcon />
-                  Sub-Organization
+                  子组织
                 </Badge>
               ) : (
                 <Badge variant="org">
                   <OrgIcon />
-                  Organization
+                  组织
                 </Badge>
               )}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Organization Role</DetailLabel>
+            <DetailLabel>组织角色</DetailLabel>
             <DetailValue>{data.role}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Metadata</DetailLabel>
+            <DetailLabel>元数据</DetailLabel>
             <DetailValue className="flex flex-wrap gap-2">
               {data?.metadata?.length ? (
                 data.metadata?.map((el) => (
@@ -151,14 +151,14 @@ export const IdentityDetailsSection = ({
           </Detail>
           <Detail>
             <DetailLabel>
-              {isSubOrganization && !isCurrentOrgIdentity ? "Joined sub-organization" : "Created"}
+              {isSubOrganization && !isCurrentOrgIdentity ? "已加入子组织" : "已创建"}
             </DetailLabel>
             <DetailValue>{format(data.createdAt, "PPpp")}</DetailValue>
           </Detail>
           {isCurrentOrgIdentity && (
             <>
               <Detail>
-                <DetailLabel>Last Login Method</DetailLabel>
+                <DetailLabel>上次登录方式</DetailLabel>
                 <DetailValue>
                   {data.lastLoginAuthMethod ? (
                     identityAuthToNameMap[data.lastLoginAuthMethod]
@@ -168,7 +168,7 @@ export const IdentityDetailsSection = ({
                 </DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Last Logged In</DetailLabel>
+                <DetailLabel>上次登录时间</DetailLabel>
                 <DetailValue>
                   {data.lastLoginTime ? (
                     format(data.lastLoginTime, "PPpp")
@@ -178,17 +178,17 @@ export const IdentityDetailsSection = ({
                 </DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Delete protection</DetailLabel>
+                <DetailLabel>删除保护</DetailLabel>
                 <DetailValue>
                   {data.identity.hasDeleteProtection ? (
                     <Badge variant="success">
                       <CheckIcon />
-                      Enabled
+                      已启用
                     </Badge>
                   ) : (
                     <Badge variant="neutral">
                       <BanIcon />
-                      Disabled
+                      已禁用
                     </Badge>
                   )}
                 </DetailValue>

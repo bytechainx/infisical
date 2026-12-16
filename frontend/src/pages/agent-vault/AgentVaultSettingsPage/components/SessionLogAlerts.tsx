@@ -51,7 +51,7 @@ export const SessionLogAlerts = () => {
             <p>{planMessage}</p>
             <AlertAction>
               <Button variant="outline" size="sm" onClick={() => setIsUpgradeOpen(true)}>
-                Upgrade
+                升级
               </Button>
             </AlertAction>
           </AlertDescription>

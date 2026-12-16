@@ -54,7 +54,7 @@ export const PkiSyncCertificateAddMenu = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" icon="plus">
-          Add filter
+          添加筛选条件
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">

@@ -149,8 +149,8 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
       });
       createNotification({
         text: unchanged
-          ? `No changes. Version ${version.version} of "${saved.name}" already has these files.`
-          : `Saved version ${version.version} of "${saved.name}"`,
+          ? `无变更。“${saved.name}”的版本 ${version.version} 已包含这些文件。`
+          : `已保存“${saved.name}”的版本 ${version.version}`,
         type: unchanged ? "info" : "success"
       });
       onSaved?.();
@@ -181,11 +181,10 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
       >
         <DialogContent className="sm:max-w-xl" isPending={isPending}>
           <DialogHeader>
-            <DialogTitle>{skill ? "Upload New Version" : "Upload Skill"}</DialogTitle>
+            <DialogTitle>{skill ? "上传新版本" : "上传技能"}</DialogTitle>
             {!skill && (
               <DialogDescription>
-                Pick a .zip or .md file. Its files fill the editor, and nothing is saved until you
-                create the skill.
+                选择一个 .zip 或 .md 文件。其中的文件将填充至编辑器，在您创建技能之前不会保存任何内容。
               </DialogDescription>
             )}
           </DialogHeader>
@@ -193,7 +192,7 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
           {hasLatestError && (
             <Alert variant="danger">
               <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                Couldn&apos;t load the current version of this skill.
+                无法加载此技能的当前版本。
                 <Button
                   variant="outline"
                   size="xs"
@@ -201,7 +200,7 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
                   onClick={() => latest.refetch()}
                 >
                   <RotateCwIcon />
-                  Try Again
+                  重试
                 </Button>
               </AlertDescription>
             </Alert>
@@ -215,8 +214,8 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
             isDisabled={isPending}
             description={
               skill
-                ? `A .zip replaces every file. A single .md file replaces only ${SKILL_ENTRY_FILE}.`
-                : `A .zip of the skill's folder replaces every file in the editor. A single .md file replaces only ${SKILL_ENTRY_FILE}.`
+                ? `.zip 压缩包会替换所有文件。单个 .md 文件仅替换 ${SKILL_ENTRY_FILE}。`
+                : `技能文件夹的 .zip 压缩包会替换编辑器中的所有文件。单个 .md 文件仅替换 ${SKILL_ENTRY_FILE}。`
             }
           />
 
@@ -229,8 +228,7 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
           {upload.status === "ready" && conflictVersion !== null && (
             <Alert variant="warning">
               <AlertDescription>
-                A newer version (v{conflictVersion}) was published while you were uploading. Saving
-                will make your version the latest.
+                有新版本 (v{conflictVersion}）在您上传期间已发布。保存将使您的版本成为最新版本。
               </AlertDescription>
             </Alert>
           )}
@@ -238,7 +236,7 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
           {upload.status === "ready" && renamedTo && (
             <Alert variant="info">
               <AlertDescription>
-                This will rename the skill from {skill?.name} to {renamedTo}.
+                这将把技能名称从 {skill?.name} 至 {renamedTo}.
               </AlertDescription>
             </Alert>
           )}
@@ -246,8 +244,8 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
           {upload.status === "ready" && (
             <div className="flex flex-col gap-2">
               <p className="text-xs text-accent">
-                {filesToPublish.length} file{filesToPublish.length === 1 ? "" : "s"}
-                {skill ? " in the new version" : ""}
+                {filesToPublish.length} 文件{filesToPublish.length === 1 ? "" : "s"}
+                {skill ? "在新版本中" : ""}
               </p>
               <ul className="flex max-h-48 thin-scrollbar flex-col gap-1.5 overflow-y-auto rounded-md border border-border bg-container/50 p-3">
                 {filesToPublish.map((file) => (
@@ -255,9 +253,9 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
                     <FileTextIcon className="size-3.5 shrink-0 text-muted" />
                     <span className="min-w-0 flex-1 truncate">{file.path}</span>
                     {skill && !uploadedPaths.has(file.path) && (
-                      <Badge variant="neutral">Kept</Badge>
+                      <Badge variant="neutral">已保留</Badge>
                     )}
-                    {file.mode === "0755" && <Badge variant="neutral">Executable</Badge>}
+                    {file.mode === "0755" && <Badge variant="neutral">可执行文件</Badge>}
                     <span className="shrink-0 text-xs text-muted">
                       {formatSkillBytes(base64ToBytes(file.contentBase64).length)}
                     </span>
@@ -269,7 +267,7 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
 
           <DialogFooter>
             <Button variant="ghost" onClick={requestDiscard} isDisabled={isPending}>
-              Cancel
+              取消
             </Button>
             {skill && (
               <Button
@@ -278,7 +276,7 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
                 isDisabled={upload.status !== "ready" || isWaitingForLatest}
                 onClick={handleSubmit}
               >
-                {conflictVersion === null ? "Save Version" : "Save Anyway"}
+                {conflictVersion === null ? "保存版本" : "仍要保存"}
               </Button>
             )}
           </DialogFooter>
@@ -289,8 +287,8 @@ export const SkillUploadDialog = ({ isOpen, onOpenChange, skill, onSaved, onLoad
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Upload?"
-        description="The file you picked will not be used."
+        title="确定要放弃上传吗？"
+        description="您选择的文件将不会被使用。"
       />
     </>
   );

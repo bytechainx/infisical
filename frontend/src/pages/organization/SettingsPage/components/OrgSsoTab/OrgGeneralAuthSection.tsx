@@ -110,7 +110,7 @@ export const OrgGeneralAuthSection = ({
         await mutateAsync({ authEnforced: true, ...bypassChange });
 
         createNotification({
-          text: "Successfully enabled org-level SAML SSO enforcement",
+          text: "已成功启用组织级 SAML SSO 强制策略",
           type: "success"
         });
 
@@ -125,7 +125,7 @@ export const OrgGeneralAuthSection = ({
         await mutateAsync({ googleSsoAuthEnforced: true, ...bypassChange });
 
         createNotification({
-          text: "Successfully enabled org-level Google SSO enforcement",
+          text: "已成功启用组织级 Google SSO 强制策略",
           type: "success"
         });
 
@@ -140,7 +140,7 @@ export const OrgGeneralAuthSection = ({
         await mutateAsync({ authEnforced: true, ...bypassChange });
 
         createNotification({
-          text: "Successfully enabled org-level LDAP enforcement",
+          text: "已成功启用组织级 LDAP 强制策略",
           type: "success"
         });
 
@@ -155,7 +155,7 @@ export const OrgGeneralAuthSection = ({
         await mutateAsync({ authEnforced: true, ...bypassChange });
 
         createNotification({
-          text: "Successfully enabled org-level OIDC SSO enforcement",
+          text: "已成功启用组织级 OIDC SSO 强制策略",
           type: "success"
         });
 
@@ -191,7 +191,7 @@ export const OrgGeneralAuthSection = ({
       await mutateAsync({ authEnforced: value });
 
       createNotification({
-        text: "Successfully disabled org-level SAML SSO enforcement",
+        text: "已成功禁用组织级 SAML SSO 强制策略",
         type: "success"
       });
       return;
@@ -216,7 +216,7 @@ export const OrgGeneralAuthSection = ({
       await mutateAsync({ googleSsoAuthEnforced: value });
 
       createNotification({
-        text: "Successfully disabled org-level Google SSO enforcement",
+        text: "已成功禁用组织级 Google SSO 强制策略",
         type: "success"
       });
     } else if (type === EnforceAuthType.OIDC) {
@@ -235,7 +235,7 @@ export const OrgGeneralAuthSection = ({
       await mutateAsync({ authEnforced: value });
 
       createNotification({
-        text: "Successfully disabled org-level OIDC SSO enforcement",
+        text: "已成功禁用组织级 OIDC SSO 强制策略",
         type: "success"
       });
     } else if (type === EnforceAuthType.LDAP) {
@@ -254,12 +254,12 @@ export const OrgGeneralAuthSection = ({
       await mutateAsync({ authEnforced: value });
 
       createNotification({
-        text: "Successfully disabled org-level LDAP enforcement",
+        text: "已成功禁用组织级 LDAP 强制策略",
         type: "success"
       });
     } else {
       createNotification({
-        text: `Invalid auth enforcement type ${type}`,
+        text: `无效的身份验证强制类型 ${type}`,
         type: "error"
       });
     }
@@ -276,7 +276,7 @@ export const OrgGeneralAuthSection = ({
       await mutateAsync({ bypassOrgAuthEnabled: value });
 
       createNotification({
-        text: `Successfully ${value ? "enabled" : "disabled"} admin bypassing of org-level auth`,
+        text: `已成功 ${value ? "enabled" : "disabled"} 管理员绕过组织级认证`,
         type: "success"
       });
     } catch (err) {
@@ -294,10 +294,10 @@ export const OrgGeneralAuthSection = ({
         <CardHeader className="border-b">
           <CardTitle>
             <ShieldCheck className="size-4 text-accent" />
-            Enforcement
-            {isAnySsoEnforced && <Badge variant="success">Active</Badge>}
+            强制执行
+            {isAnySsoEnforced && <Badge variant="success">启用</Badge>}
           </CardTitle>
-          <CardDescription>Require all members to sign in via your IdP.</CardDescription>
+          <CardDescription>要求所有成员通过您的 IdP 登录。</CardDescription>
         </CardHeader>
         <CardContent>
           <FieldGroup>
@@ -306,8 +306,8 @@ export const OrgGeneralAuthSection = ({
               className={twMerge((!isSamlConfigured || isGoogleOAuthEnforced) && "hidden")}
             >
               <FieldContent>
-                <FieldTitle>Enforce SAML SSO</FieldTitle>
-                <FieldDescription>Members can only sign in via SAML.</FieldDescription>
+                <FieldTitle>强制执行 SAML SSO</FieldTitle>
+                <FieldDescription>成员仅可通过 SAML 登录。</FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
                 {(isAllowed) => (
@@ -329,8 +329,8 @@ export const OrgGeneralAuthSection = ({
               className={twMerge((!isOidcConfigured || isGoogleOAuthEnforced) && "hidden")}
             >
               <FieldContent>
-                <FieldTitle>Enforce OIDC SSO</FieldTitle>
-                <FieldDescription>Members can only sign in via OIDC.</FieldDescription>
+                <FieldTitle>强制执行 OIDC SSO</FieldTitle>
+                <FieldDescription>成员仅可通过 OIDC 登录。</FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
                 {(isAllowed) => (
@@ -352,8 +352,8 @@ export const OrgGeneralAuthSection = ({
               className={twMerge((!isLdapConfigured || isGoogleOAuthEnforced) && "hidden")}
             >
               <FieldContent>
-                <FieldTitle>Enforce LDAP</FieldTitle>
-                <FieldDescription>Members can only sign in via LDAP.</FieldDescription>
+                <FieldTitle>强制执行 LDAP</FieldTitle>
+                <FieldDescription>成员仅可通过 LDAP 登录。</FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
                 {(isAllowed) => (
@@ -377,8 +377,8 @@ export const OrgGeneralAuthSection = ({
               )}
             >
               <FieldContent>
-                <FieldTitle>Enforce Google OAuth</FieldTitle>
-                <FieldDescription>Members can only sign in via Google OAuth.</FieldDescription>
+                <FieldTitle>强制执行 Google OAuth</FieldTitle>
+                <FieldDescription>成员仅可通过 Google OAuth 登录。</FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
                 {(isAllowed) => (
@@ -398,9 +398,9 @@ export const OrgGeneralAuthSection = ({
             <div className="ml-1 border-l border-border pl-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Admin SSO Bypass</FieldTitle>
+                  <FieldTitle>管理员 SSO 绕过</FieldTitle>
                   <FieldDescription>
-                    Admins can sign in with a password at{" "}
+                    管理员可通过密码登录，地址为{" "}
                     <a
                       target="_blank"
                       rel="noopener noreferrer"
@@ -409,7 +409,7 @@ export const OrgGeneralAuthSection = ({
                     >
                       /login/admin
                     </a>{" "}
-                    if your IdP is inaccessible.
+                    如果您的 IdP 无法访问。
                   </FieldDescription>
                 </FieldContent>
                 <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
@@ -428,14 +428,14 @@ export const OrgGeneralAuthSection = ({
                 <Alert variant="warning" className="mt-3">
                   <AlertTriangle />
                   <AlertDescription>
-                    Org MFA is off, so bypass is password-only.{" "}
+                    组织 MFA 已关闭，因此绕过验证仅需密码。{" "}
                     <Link
                       to="/organizations/$orgId/settings"
                       params={{ orgId: currentOrg.id }}
                       search={{ selectedTab: "tab-org-security" }}
                       className="underline underline-offset-2 hover:text-foreground"
                     >
-                      Enforce MFA
+                      强制启用 MFA
                     </Link>
                   </AlertDescription>
                 </Alert>
@@ -473,27 +473,22 @@ export const OrgGeneralAuthSection = ({
       >
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Enforce {enforcementLabel} SSO</DialogTitle>
+            <DialogTitle>强制执行 {enforcementLabel} SSO</DialogTitle>
           </DialogHeader>
 
           <Alert variant="warning">
             <AlertTriangle />
-            <AlertTitle>This action will enforce {enforcementLabel} SSO authentication</AlertTitle>
+            <AlertTitle>此操作将强制执行 {enforcementLabel} SSO 认证</AlertTitle>
             <AlertDescription>
               <p>
-                All users will be required to authenticate via {enforcementLabel} SSO to access this
-                organization. Other authentication methods will be disabled.
+                所有用户都必须通过以下方式进行身份验证： {enforcementLabel} 使用 SSO 访问此组织。其他认证方式将被禁用。
               </p>
               <p className="font-medium">
-                Before proceeding, ensure your {enforcementLabel} provider is available and properly
-                configured to avoid access issues.
+                在继续之前，请确保您的 {enforcementLabel} 提供商可用且配置正确，以避免访问问题。
               </p>
               {enforcementTypeInModal !== EnforceAuthType.GOOGLE && (
                 <p>
-                  This also disables email & password signup for your verified domain(s) and skips
-                  email verification for SSO sign-ins. Make sure a break-glass admin already has a
-                  password and SSO bypass access before continuing — the signup block prevents
-                  creating new password accounts for the domain afterwards.
+                  这还将为您的已验证域名禁用邮箱和密码注册，并跳过 SSO 登录的邮箱验证。继续前，请确保应急管理员已拥有密码及 SSO 绕过访问权限 —— 禁用注册后，将无法再为该域名创建新的密码账户。
                 </p>
               )}
             </AlertDescription>
@@ -502,10 +497,9 @@ export const OrgGeneralAuthSection = ({
           {!currentOrg?.bypassOrgAuthEnabled && (
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Enable Admin SSO Bypass</FieldTitle>
+                <FieldTitle>启用管理员 SSO 绕过</FieldTitle>
                 <FieldDescription>
-                  Allow organization admins to bypass SSO login enforcement if they experience any
-                  issues with their {enforcementLabel} provider.
+                  允许组织管理员绕过强制 SSO 登录，如果其 {enforcementLabel} 提供程序。
                 </FieldDescription>
               </FieldContent>
               <Toggle
@@ -527,11 +521,11 @@ export const OrgGeneralAuthSection = ({
                   setEnforcementTypeInModal(null);
                 }}
               >
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button variant="org" onClick={handleEnforceSsoConfirm}>
-              Enable Enforcement
+              启用强制执行
             </Button>
           </DialogFooter>
         </DialogContent>

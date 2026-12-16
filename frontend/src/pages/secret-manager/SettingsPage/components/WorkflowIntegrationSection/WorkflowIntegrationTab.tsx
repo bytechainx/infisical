@@ -93,17 +93,16 @@ export const WorkflowIntegrationTab = withProjectPermission(
       handlePopUpClose("removeIntegration");
       createNotification({
         type: "success",
-        text: `Removed ${removeIntegrationLabel} integration from this project`
+        text: `已从此项目中移除 ${removeIntegrationLabel} 集成`
       });
     };
 
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Workflow Integrations</CardTitle>
+          <CardTitle>工作流集成</CardTitle>
           <CardDescription>
-            Send notifications for access requests, secret approval requests, and secret sync errors
-            to Slack or Microsoft Teams.
+            将访问请求、密钥审批请求及密钥同步错误的通知发送至 Slack 或 Microsoft Teams。
           </CardDescription>
           <CardAction>
             <ProjectPermissionCan
@@ -118,7 +117,7 @@ export const WorkflowIntegrationTab = withProjectPermission(
                   isDisabled={!isAllowed}
                 >
                   <Plus />
-                  Add integration
+                  添加集成
                 </Button>
               )}
             </ProjectPermissionCan>
@@ -128,10 +127,9 @@ export const WorkflowIntegrationTab = withProjectPermission(
           {!isConfigLoading && !hasConfiguredIntegration ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No workflow integrations configured</EmptyTitle>
+                <EmptyTitle>尚未配置任何工作流集成</EmptyTitle>
                 <EmptyDescription>
-                  Add a workflow integration to send this project&apos;s notifications to Slack or
-                  Microsoft Teams.
+                  添加工作流集成，将此项目的通知发送至 Slack 或 Microsoft Teams。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -139,11 +137,11 @@ export const WorkflowIntegrationTab = withProjectPermission(
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/5">Provider</TableHead>
-                  <TableHead>Access request notifications</TableHead>
-                  <TableHead>Secret request notifications</TableHead>
-                  <TableHead>Secret sync error notifications</TableHead>
-                  <TableHead className="w-px text-right" aria-label="Actions" />
+                  <TableHead className="w-1/5">提供商</TableHead>
+                  <TableHead>访问请求通知</TableHead>
+                  <TableHead>密钥请求通知</TableHead>
+                  <TableHead>密钥同步错误通知</TableHead>
+                  <TableHead className="w-px text-right" aria-label="操作" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -188,17 +186,16 @@ export const WorkflowIntegrationTab = withProjectPermission(
                 <Trash2 />
               </AlertDialogMedia>
               <AlertDialogTitle>
-                Remove {removeIntegrationLabel} integration from this project?
+                移除 {removeIntegrationLabel} 集成从该项目中移除吗？
               </AlertDialogTitle>
               <AlertDialogDescription>
-                This project will stop sending notifications to {removeIntegrationLabel}. You can
-                add the integration again later.
+                此项目将停止向以下目标发送通知： {removeIntegrationLabel}。您稍后可以重新添加该集成。
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction variant="danger" onClick={handleRemoveIntegration}>
-                Remove
+                移除
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

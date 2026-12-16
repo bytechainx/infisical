@@ -15,15 +15,15 @@ import { type FilterCondition, type FilterOperator, type SqlDialect, supportsIli
 
 const OPERATORS: { value: FilterOperator; label: string; needsValue: boolean }[] = [
   { value: "=", label: "equals", needsValue: true },
-  { value: "<>", label: "not equals", needsValue: true },
-  { value: ">", label: "greater than", needsValue: true },
-  { value: "<", label: "less than", needsValue: true },
-  { value: ">=", label: "greater or equal", needsValue: true },
-  { value: "<=", label: "less or equal", needsValue: true },
+  { value: "<>", label: "不等于", needsValue: true },
+  { value: ">", label: "大于", needsValue: true },
+  { value: "<", label: "小于", needsValue: true },
+  { value: ">=", label: "大于或等于", needsValue: true },
+  { value: "<=", label: "小于或等于", needsValue: true },
   { value: "LIKE", label: "like", needsValue: true },
   { value: "ILIKE", label: "ilike", needsValue: true },
-  { value: "IS NULL", label: "is null", needsValue: false },
-  { value: "IS NOT NULL", label: "is not null", needsValue: false },
+  { value: "IS NULL", label: "为空", needsValue: false },
+  { value: "IS NOT NULL", label: "不为空", needsValue: false },
   { value: "IN", label: "in", needsValue: true }
 ];
 
@@ -97,16 +97,16 @@ export const FilterPopover = ({
         <Button variant="outline" size="sm" icon="funnel">
           {filters.length > 0
             ? `${filters.length} ${filters.length === 1 ? "filter" : "filters"}`
-            : "Filter"}
+            : "筛选"}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" style={{ width: 600 }}>
         <PopoverHeader>
-          <PopoverTitle>Filters</PopoverTitle>
+          <PopoverTitle>筛选条件</PopoverTitle>
         </PopoverHeader>
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--cipher-space-8)" }}>
           {draft.length === 0 ? (
-            <span style={{ color: "var(--cipher-muted)" }}>No filters applied</span>
+            <span style={{ color: "var(--cipher-muted)" }}>未应用任何筛选条件</span>
           ) : (
             draft.map((filter, index) => {
               const needsValue = OPERATORS.find(
@@ -120,7 +120,7 @@ export const FilterPopover = ({
                 >
                   <div style={{ width: 170, flexShrink: 0 }}>
                     <Combobox
-                      label="Column"
+                      label="列"
                       value={filter.column}
                       onChange={(column) => update(index, { column })}
                       options={columns.map(({ name }) => ({ value: name, label: name }))}
@@ -128,7 +128,7 @@ export const FilterPopover = ({
                   </div>
                   <div style={{ width: 150, flexShrink: 0 }}>
                     <Combobox
-                      label="Operator"
+                      label="运算符"
                       value={filter.operator}
                       onChange={(operator) =>
                         update(index, { operator: operator as FilterOperator })
@@ -138,7 +138,7 @@ export const FilterPopover = ({
                   </div>
                   {needsValue && (
                     <Input
-                      aria-label="Value"
+                      aria-label="值"
                       mono
                       value={filter.value}
                       placeholder={placeholderFor(type, filter.operator)}
@@ -153,7 +153,7 @@ export const FilterPopover = ({
                     size="icon-sm"
                     iconOnly
                     icon="x"
-                    aria-label={`Remove filter on ${filter.column}`}
+                    aria-label={`移除 ${filter.column} 上的筛选器`}
                     onClick={() =>
                       setDraft((previous) => previous.filter((_, position) => position !== index))
                     }
@@ -186,16 +186,16 @@ export const FilterPopover = ({
                 ])
               }
             >
-              Add filter
+              添加筛选条件
             </Button>
             <div style={{ display: "flex", gap: "var(--cipher-space-8)" }}>
               {filters.length > 0 && (
                 <Button variant="ghost" size="sm" onClick={() => apply([])}>
-                  Clear all
+                  全部清除
                 </Button>
               )}
               <Button size="sm" loading={isApplying} onClick={() => apply(draft)}>
-                Apply
+                应用
               </Button>
             </div>
           </div>

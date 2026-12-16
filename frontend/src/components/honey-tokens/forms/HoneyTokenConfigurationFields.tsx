@@ -85,17 +85,17 @@ export const HoneyTokenConfigurationFields = ({
       ? [
           {
             value: HoneyTokenManagedBy.Instance,
-            title: "Infisical Managed",
+            title: "Infisical 托管",
             description: isManagedAvailable
-              ? "Infisical creates the decoy credentials in an Infisical-managed AWS account. No setup needed."
-              : "Temporarily unavailable. Contact support if this persists.",
+              ? "Infisical 会在由 Infisical 托管的 AWS 账户中创建诱饵凭据。无需任何设置。"
+              : "服务暂不可用。如果问题持续存在，请联系技术支持。",
             isDisabled: !isManagedAvailable
           }
         ]
       : []),
     {
       value: HoneyTokenManagedBy.Organization,
-      title: "Self hosted",
+      title: "自托管",
       description: organizationAccountDescription,
       isDisabled: !isOrganizationAccountReady
     }
@@ -109,7 +109,7 @@ export const HoneyTokenConfigurationFields = ({
           name="environment"
           render={({ field: { value }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel htmlFor="honey-token-environment">Environment</FieldLabel>
+              <FieldLabel htmlFor="honey-token-environment">环境</FieldLabel>
               <FieldContent>
                 <Combobox
                   id="honey-token-environment"
@@ -123,7 +123,7 @@ export const HoneyTokenConfigurationFields = ({
                     })
                   }
                   options={environments}
-                  placeholder="Select an environment..."
+                  placeholder="选择环境..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id}
                   getOptionKeywords={(option) => [option.id]}
@@ -140,12 +140,12 @@ export const HoneyTokenConfigurationFields = ({
         name="managedBy"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor="honey-token-managed-by">AWS account</FieldLabel>
+            <FieldLabel htmlFor="honey-token-managed-by">AWS 账户</FieldLabel>
             <Combobox
               id="honey-token-managed-by"
               value={managedByChoices.find((choice) => choice.value === value) ?? null}
               isClearable={false}
-              placeholder="Select an AWS account..."
+              placeholder="选择 AWS 账户..."
               onValueChange={(choice) => {
                 clearErrors("managedBy");
                 onChange(choice.value);
@@ -191,7 +191,7 @@ export const HoneyTokenConfigurationFields = ({
         <Alert variant="danger">
           <AlertTriangle />
           <AlertDescription className="text-xs">
-            <span>Couldn&apos;t load where this honey token can be created.</span>
+            <span>无法加载可创建此蜜罐令牌的位置。</span>
             <AlertAction>
               <Button
                 variant="danger"
@@ -199,7 +199,7 @@ export const HoneyTokenConfigurationFields = ({
                 isPending={isRetryingDeploymentOptions}
                 onClick={onRetryDeploymentOptions}
               >
-                Retry
+                重试
               </Button>
             </AlertAction>
           </AlertDescription>

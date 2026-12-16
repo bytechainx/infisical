@@ -278,8 +278,8 @@ export const AppConnectionOauthCallbackPage = () => {
 
   return (
     <>
-      <PageTitle title="Connecting app" />
-      <Loader size="page" label="Connecting" />
+      <PageTitle title="正在连接应用" />
+      <Loader size="page" label="正在连接" />
     </>
   );
 };

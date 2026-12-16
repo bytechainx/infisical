@@ -60,9 +60,9 @@ export const AuthMethodsCard = ({ data }: { data: TOrgAuthMethodUsage }) => {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle>Auth Methods Used to Fetch Secrets</CardTitle>
+        <CardTitle>用于获取密钥的身份验证方式</CardTitle>
         <CardDescription>
-          Share of authenticated fetches by machine identity auth method, past 7 days.
+          过去 7 天内按机器身份认证方式划分的已认证获取占比。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -72,9 +72,9 @@ export const AuthMethodsCard = ({ data }: { data: TOrgAuthMethodUsage }) => {
               <EmptyMedia variant="icon">
                 <FingerprintIcon />
               </EmptyMedia>
-              <EmptyTitle>No secret fetches in the past 7 days</EmptyTitle>
+              <EmptyTitle>过去 7 天内无密钥获取记录</EmptyTitle>
               <EmptyDescription>
-                Once a machine identity reads a secret, its auth method appears here.
+                机器身份读取密钥后，其身份验证方式将显示在此处。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -104,7 +104,7 @@ export const AuthMethodsCard = ({ data }: { data: TOrgAuthMethodUsage }) => {
                   />
                   <span className="flex-1 text-sm">{segment.label}</span>
                   <span className="text-sm text-muted">
-                    {segment.count.toLocaleString()} {segment.count === 1 ? "fetch" : "fetches"}
+                    {segment.count.toLocaleString()} {segment.count === 1 ? "获取" : "获取"}
                   </span>
                   <span className="min-w-[48px] text-right text-sm font-medium">
                     {Math.round(segment.pct)}%
@@ -116,8 +116,7 @@ export const AuthMethodsCard = ({ data }: { data: TOrgAuthMethodUsage }) => {
               <Alert variant="warning">
                 <TriangleAlertIcon />
                 <AlertDescription>
-                  {Math.round(staticTokenPct)}% of fetches still use static tokens. Migrate those
-                  identities to a workload auth method to remove long-lived credentials.
+                  {Math.round(staticTokenPct)}% 的获取请求仍在使用静态令牌。请将这些身份迁移至工作负载身份验证方式，以消除长期凭证。
                 </AlertDescription>
               </Alert>
             )}

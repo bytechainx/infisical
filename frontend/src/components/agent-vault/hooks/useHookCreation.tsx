@@ -101,8 +101,8 @@ export const useHookCreation = (
           open={isDiscardDialogOpen}
           onOpenChange={setIsDiscardDialogOpen}
           onDiscard={confirmDiscard}
-          title="Discard Hook?"
-          description="The hook you are setting up will be lost."
+          title="确定要放弃钩子吗？"
+          description="您正在设置的钩子将会丢失。"
         />
       </>
     )

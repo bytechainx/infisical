@@ -30,18 +30,18 @@ export const StripeApiKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
+      <SecretRotationReviewSection label="参数">
         {Boolean(parameters.keyName) && (
-          <ReviewField label="Key Name">{parameters.keyName}</ReviewField>
+          <ReviewField label="密钥名称">{parameters.keyName}</ReviewField>
         )}
         {Boolean(parameters.permissions?.length) && (
-          <ReviewField label="Permissions">
+          <ReviewField label="权限">
             {summarizePermissions(parameters.permissions ?? [])}
           </ReviewField>
         )}
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="API Key">{apiKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="API 密钥">{apiKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

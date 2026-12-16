@@ -115,7 +115,7 @@ export const AuditReportsCard = () => {
     const report = popUp.deleteReport.data as TAuditReport;
     try {
       await deleteAuditReport.mutateAsync({ projectId, auditReportId: report.id });
-      createNotification({ type: "success", text: "Successfully deleted report" });
+      createNotification({ type: "success", text: "报告删除成功" });
     } catch (error) {
       const message = error instanceof Error ? error.message : "Failed to delete report";
       createNotification({ type: "error", text: message });
@@ -128,10 +128,10 @@ export const AuditReportsCard = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Reports</CardTitle>
+        <CardTitle>报告</CardTitle>
         <CardDescription>
           <span>
-            Generate compliance reports and have them emailed to your team as CSV attachments
+            生成合规报告并以 CSV 附件形式通过邮件发送给您的团队
           </span>
         </CardDescription>
         <CardAction>
@@ -147,7 +147,7 @@ export const AuditReportsCard = () => {
                 onClick={() => handlePopUpOpen("requestReport")}
               >
                 <PlusIcon className="size-3.5" />
-                Generate Report
+                生成报告
               </Button>
             )}
           </ProjectPermissionCan>
@@ -158,9 +158,9 @@ export const AuditReportsCard = () => {
         {!isPending && totalCount === 0 && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No reports yet</EmptyTitle>
+              <EmptyTitle>暂无报告</EmptyTitle>
               <EmptyDescription>
-                Generate a report to have it emailed to your team as a CSV attachment.
+                生成报告并将其作为 CSV 附件通过电子邮件发送给您的团队。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -170,10 +170,10 @@ export const AuditReportsCard = () => {
             <Table containerClassName="overflow-x-hidden">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[30%]">Reports</TableHead>
-                  <TableHead className="w-[28%]">Recipients</TableHead>
-                  <TableHead className="w-[14%]">Status</TableHead>
-                  <TableHead>Requested</TableHead>
+                  <TableHead className="w-[30%]">报告</TableHead>
+                  <TableHead className="w-[28%]">接收人</TableHead>
+                  <TableHead className="w-[14%]">状态</TableHead>
+                  <TableHead>已请求</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -218,7 +218,7 @@ export const AuditReportsCard = () => {
                               <span className="flex items-center gap-1.5 text-muted">
                                 <span className="truncate">{report.emailRecipients[0]}</span>
                                 <Badge variant="neutral" className="shrink-0 font-normal">
-                                  +{report.emailRecipients.length - 1} more
+                                  +{report.emailRecipients.length - 1} 更多
                                 </Badge>
                               </span>
                             </TooltipTrigger>
@@ -249,7 +249,7 @@ export const AuditReportsCard = () => {
                                 <IconButton
                                   variant="ghost"
                                   size="sm"
-                                  aria-label="Delete report"
+                                  aria-label="删除报告"
                                   isDisabled={!isAllowed}
                                   className="opacity-0 transition-opacity group-hover/row:opacity-100"
                                   onClick={() => handlePopUpOpen("deleteReport", report)}
@@ -257,7 +257,7 @@ export const AuditReportsCard = () => {
                                   <Trash2Icon className="size-3.5" />
                                 </IconButton>
                               </TooltipTrigger>
-                              <TooltipContent>Delete report</TooltipContent>
+                              <TooltipContent>删除报告</TooltipContent>
                             </Tooltip>
                           </TooltipProvider>
                         )}
@@ -291,15 +291,15 @@ export const AuditReportsCard = () => {
             <AlertDialogMedia>
               <Trash2Icon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete this report?</AlertDialogTitle>
+            <AlertDialogTitle>删除此报告？</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the report record from the history. This action cannot be undone.
+              此操作将从历史记录中移除该报告记录。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={handleDeleteReport}>
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

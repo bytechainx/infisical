@@ -34,8 +34,8 @@ export const AuditLogStreamHeader = ({ provider, logStreamExists }: Props) => {
         </div>
         <p className="text-sm leading-4 font-normal text-muted">
           {logStreamExists
-            ? `${providerDetails.name} Log Stream`
-            : `Create a ${providerDetails.name} Log Stream`}
+            ? `${providerDetails.name} 日志流`
+            : `创建 ${providerDetails.name} 日志流`}
         </p>
       </div>
     </div>

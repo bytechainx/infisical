@@ -43,14 +43,13 @@ export const AwsParameterStoreSyncFields = () => {
               id="secret-sync-aws-parameter-store-region-label"
               htmlFor="secret-sync-aws-parameter-store-region"
             >
-              Region
+              区域
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  If the app connection being used has a custom STS endpoint configured, the
-                  selected region must match the STS region configured on the app connection.
+                  如果使用的应用连接配置了自定义 STS 端点，所选区域必须与该应用连接上配置的 STS 区域匹配。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -76,22 +75,21 @@ export const AwsParameterStoreSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Path
+              路径
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-lg">
-                  The path is required and will be prepended to the key schema. For example, if you
-                  have a path of{" "}
+                  路径为必填项，并将作为前缀添加到密钥架构中。例如，如果您的路径为{" "}
                   <Code className="bg-surface-active px-0.5 py-px text-sm text-label">
                     /demo/path/
                   </Code>{" "}
-                  and a key schema of{" "}
+                  且密钥模式为{" "}
                   <Code className="bg-surface-active px-0.5 py-px text-sm text-label">
                     INFISICAL_{"{{secretKey}}"}
                   </Code>
-                  , then the result will be{" "}
+                  ，则结果将为{" "}
                   <Code className="bg-surface-active px-0.5 py-px text-sm text-label">
                     /demo/path/INFISICAL_{"{{secretKey}}"}
                   </Code>

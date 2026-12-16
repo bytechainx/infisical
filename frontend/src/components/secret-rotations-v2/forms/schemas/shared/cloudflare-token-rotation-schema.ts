@@ -12,11 +12,11 @@ export const CloudflareTokenIpRestrictionsSchema = z
   .optional()
   .refine(
     (ips) => !ips || ips.every(isValidIpOrCidr),
-    "Each entry must be a valid IP address or CIDR block"
+    "每一项都必须是有效的 IP 地址或 CIDR 网段"
   );
 
 export const CloudflareTokenNameSchema = z
   .string()
   .trim()
-  .min(1, "Token name required")
-  .max(CLOUDFLARE_TOKEN_NAME_MAX_LENGTH, "Token name too long");
+  .min(1, "令牌名称为必填项")
+  .max(CLOUDFLARE_TOKEN_NAME_MAX_LENGTH, "令牌名称过长");

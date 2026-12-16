@@ -34,7 +34,7 @@ export const humanitecConnectionFormSchema = z.discriminatedUnion("method", [
   humanitecRootSchema.extend({
     method: z.literal(HumanitecConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "Service API Token required")
+      apiToken: z.string().trim().min(1, "服务 API 令牌为必填项")
     })
   })
 ]);
@@ -47,7 +47,7 @@ export const terraformCloudConnectionFormSchema = z.discriminatedUnion("method",
   terraformCloudRootSchema.extend({
     method: z.literal(TerraformCloudConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -60,7 +60,7 @@ export const vercelConnectionFormSchema = z.discriminatedUnion("method", [
   vercelRootSchema.extend({
     method: z.literal(VercelConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "Service API Token required")
+      apiToken: z.string().trim().min(1, "服务 API 令牌为必填项")
     })
   })
 ]);
@@ -73,8 +73,8 @@ export const teamCityConnectionFormSchema = z.discriminatedUnion("method", [
   teamCityRootSchema.extend({
     method: z.literal(TeamCityConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Access Token required"),
-      instanceUrl: z.string().trim().url("Invalid Instance URL")
+      accessToken: z.string().trim().min(1, "必须填写访问令牌"),
+      instanceUrl: z.string().trim().url("无效的实例 URL")
     })
   })
 ]);
@@ -105,14 +105,14 @@ export const jenkinsConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .min(1, "Instance URL required")
+        .min(1, "实例地址为必填项")
         .max(255)
         .refine(
           isValidInstanceUrl,
-          "Instance URL must be an http or https URL without credentials, a query, or a fragment"
+          "实例 URL 必须是 http 或 https URL，且不能包含凭据、查询参数或片段"
         ),
-      username: z.string().trim().min(1, "Username required").max(255),
-      apiToken: z.string().trim().min(1, "API Token required").max(255)
+      username: z.string().trim().min(1, "用户名为必填项").max(255),
+      apiToken: z.string().trim().min(1, "API 令牌为必填项").max(255)
     })
   })
 ]);
@@ -128,13 +128,13 @@ export const coolifyConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .min(1, "Instance URL required")
+        .min(1, "实例地址为必填项")
         .max(255)
         .refine(
           isValidInstanceUrl,
-          "Instance URL must be an http or https URL without credentials, a query, or a fragment"
+          "实例 URL 必须是 http 或 https URL，且不能包含凭据、查询参数或片段"
         ),
-      apiToken: z.string().trim().min(1, "API Token required").max(255)
+      apiToken: z.string().trim().min(1, "API 令牌为必填项").max(255)
     })
   })
 ]);
@@ -147,7 +147,7 @@ export const renderConnectionFormSchema = z.discriminatedUnion("method", [
   renderRootSchema.extend({
     method: z.literal(RenderConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -163,8 +163,8 @@ export const flyioConnectionFormSchema = z.discriminatedUnion("method", [
       accessToken: z
         .string()
         .trim()
-        .min(1, "Access Token required")
-        .startsWith("FlyV1", "Token must start with 'FlyV1'")
+        .min(1, "必须填写访问令牌")
+        .startsWith("FlyV1", "令牌必须以 'FlyV1' 开头")
     })
   })
 ]);
@@ -177,7 +177,7 @@ export const railwayConnectionFormSchema = z.discriminatedUnion("method", [
   railwayRootSchema.extend({
     method: z.nativeEnum(RailwayConnectionMethod),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "Service API Token required")
+      apiToken: z.string().trim().min(1, "服务 API 令牌为必填项")
     })
   })
 ]);
@@ -190,7 +190,7 @@ export const supabaseConnectionFormSchema = z.discriminatedUnion("method", [
   supabaseRootSchema.extend({
     method: z.literal(SupabaseConnectionMethod.AccessToken),
     credentials: z.object({
-      accessKey: z.string().trim().min(1, "Access Key required"),
+      accessKey: z.string().trim().min(1, "访问密钥为必填项"),
       instanceUrl: z.string().url().optional()
     })
   })
@@ -204,7 +204,7 @@ export const netlifyConnectionFormSchema = z.discriminatedUnion("method", [
   netlifyRootSchema.extend({
     method: z.literal(NetlifyConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Netlify Access Token required")
+      accessToken: z.string().trim().min(1, "需要 Netlify 访问令牌")
     })
   })
 ]);
@@ -217,7 +217,7 @@ export const northflankConnectionFormSchema = z.discriminatedUnion("method", [
   northflankRootSchema.extend({
     method: z.literal(NorthflankConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -230,7 +230,7 @@ export const laravelForgeConnectionFormSchema = z.discriminatedUnion("method", [
   laravelForgeRootSchema.extend({
     method: z.literal(LaravelForgeConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -246,10 +246,10 @@ export const octopusDeployConnectionFormSchema = z.discriminatedUnion("method", 
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid Instance URL")
-        .min(1, "Instance URL required")
+        .url("无效的实例 URL")
+        .min(1, "实例地址为必填项")
         .max(255),
-      apiKey: z.string().trim().min(1, "API Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -263,7 +263,7 @@ export const circleCIConnectionFormSchema = z.discriminatedUnion("method", [
     method: z.literal(CircleCIConnectionMethod.ApiToken),
     credentials: z.object({
       host: z.string().trim().optional(),
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -276,7 +276,7 @@ export const travisCIConnectionFormSchema = z.discriminatedUnion("method", [
   travisCIRootSchema.extend({
     method: z.literal(TravisCIConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -289,7 +289,7 @@ export const buildkiteConnectionFormSchema = z.discriminatedUnion("method", [
   buildkiteRootSchema.extend({
     method: z.literal(BuildkiteConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API access token required").max(255)
+      apiToken: z.string().trim().min(1, "API 访问令牌为必填项").max(255)
     })
   })
 ]);
@@ -302,13 +302,13 @@ export const convexConnectionFormSchema = z.discriminatedUnion("method", [
   convexRootSchema.extend({
     method: z.literal(ConvexConnectionMethod.PersonalAccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Access Token required"),
+      accessToken: z.string().trim().min(1, "必须填写访问令牌"),
       instanceUrl: z
         .string()
         .trim()
         .transform((value) => value || undefined)
         .refine((value) => (!value ? true : z.string().url().safeParse(value).success), {
-          message: "Invalid instance URL"
+          message: "无效的实例 URL"
         })
         .optional()
     })
@@ -323,7 +323,7 @@ export const hasuraCloudConnectionFormSchema = z.discriminatedUnion("method", [
   hasuraCloudRootSchema.extend({
     method: z.literal(HasuraCloudConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Access Token required")
+      accessToken: z.string().trim().min(1, "必须填写访问令牌")
     })
   })
 ]);
@@ -336,7 +336,7 @@ export const qoveryConnectionFormSchema = z.discriminatedUnion("method", [
   qoveryRootSchema.extend({
     method: z.literal(QoveryConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Project Access Token required")
+      accessToken: z.string().trim().min(1, "需要项目访问令牌")
     })
   })
 ]);
@@ -349,7 +349,7 @@ export const cloud66ConnectionFormSchema = z.discriminatedUnion("method", [
   cloud66RootSchema.extend({
     method: z.literal(Cloud66ConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Personal Access Token required")
+      accessToken: z.string().trim().min(1, "个人访问令牌为必填项")
     })
   })
 ]);
@@ -362,9 +362,9 @@ export const spaceliftConnectionFormSchema = z.discriminatedUnion("method", [
   spaceliftRootSchema.extend({
     method: z.literal(SpaceliftConnectionMethod.ApiKeySecret),
     credentials: z.object({
-      apiUrl: z.string().trim().url("Must be a valid URL").min(1, "API URL required"),
-      apiKeyId: z.string().trim().min(1, "API Key ID required"),
-      apiKeySecret: z.string().trim().min(1, "API Key Secret required")
+      apiUrl: z.string().trim().url("必须是有效的 URL").min(1, "API URL 为必填项"),
+      apiKeyId: z.string().trim().min(1, "API 密钥 ID 为必填项"),
+      apiKeySecret: z.string().trim().min(1, "API Key 密钥为必填项")
     })
   })
 ]);

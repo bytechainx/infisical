@@ -70,7 +70,7 @@ const Page = () => {
       await deleteProfile({ profileId: profile.id });
 
       createNotification({
-        text: `Certificate profile "${profile.slug}" deleted successfully`,
+        text: `证书配置文件“${profile.slug}”已成功删除`,
         type: "success"
       });
 
@@ -78,7 +78,7 @@ const Page = () => {
       navigateBack();
     } catch (error) {
       createNotification({
-        text: `Failed to delete certificate profile: ${(error as Error)?.message || "Unknown error"}`,
+        text: `删除证书配置文件失败：${(error as Error)?.message || "Unknown error"}`,
         type: "error"
       });
     }
@@ -116,12 +116,12 @@ const Page = () => {
                         }}
                       >
                         <FontAwesomeIcon icon={faChevronLeft} />
-                        Certificate Profiles
+                        证书配置文件
                       </Link>
                     )
                   }
                   scope={ProjectType.CertificateManager}
-                  description="Manage certificate profile"
+                  description="管理证书配置文件"
                   title={profile.slug}
                 />
                 <div className="flex flex-col gap-5 lg:flex-row">
@@ -150,8 +150,8 @@ const Page = () => {
 
                 <ConfirmationAlertDialog
                   isOpen={isDeleteModalOpen}
-                  title={`Delete Certificate Profile ${profile.slug}?`}
-                  description="This action is irreversible."
+                  title={`删除证书配置文件 ${profile.slug}？`}
+                  description="此操作不可逆。"
                   onOpenChange={(isOpen) => setIsDeleteModalOpen(isOpen)}
                   confirmKey={profile.slug}
                   onConfirm={handleDeleteConfirm}
@@ -168,7 +168,7 @@ const Page = () => {
 export const CertificateProfileDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Certificate Profile" />
+      <PageTitle title="证书配置文件" />
       <link rel="icon" href="/infisical.ico" />
       <Page />
     </>

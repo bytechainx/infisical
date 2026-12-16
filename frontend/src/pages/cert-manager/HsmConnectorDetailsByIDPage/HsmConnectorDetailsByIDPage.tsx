@@ -47,7 +47,7 @@ const Page = () => {
       if (result.ok) {
         createNotification({
           type: "success",
-          text: "HSM Connector verified. Gateway reached the HSM and the slot is online."
+          text: "HSM 连接器已验证。网关已连接至 HSM，且插槽在线。"
         });
       } else {
         const failed = result.members.find((m) => !m.ok);
@@ -55,14 +55,14 @@ const Page = () => {
           type: "error",
           text:
             failed && !failed.ok
-              ? `Verify failed (${failed.errorCode}): ${failed.errorMessage}`
-              : "Verify against the HSM failed."
+              ? `验证失败（${failed.errorCode}）：${failed.errorMessage}`
+              : "通过 HSM 验证失败。"
         });
       }
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to verify HSM Connector"
+        text: err instanceof Error ? err.message : "验证 HSM 连接器失败"
       });
     }
   };
@@ -86,11 +86,11 @@ const Page = () => {
                       search={{ selectedTab: "hsm-connectors" }}
                     >
                       <ChevronLeftIcon className="size-4" />
-                      HSM Connectors
+                      HSM 连接器
                     </Link>
                   }
                   scope={ProjectType.CertificateManager}
-                  description={connector.description || "Hardware security module connector"}
+                  description={connector.description || "硬件安全模块连接器"}
                   title={connector.name}
                 />
                 <div className="flex flex-col gap-5 lg:flex-row">
@@ -129,7 +129,7 @@ const Page = () => {
 
 export const HsmConnectorDetailsByIDPage = () => (
   <>
-    <PageTitle title="HSM Connector" />
+    <PageTitle title="HSM 连接器" />
     <link rel="icon" href="/infisical.ico" />
     <Page />
   </>

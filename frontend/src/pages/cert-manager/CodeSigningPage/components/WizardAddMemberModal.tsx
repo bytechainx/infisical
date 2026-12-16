@@ -113,9 +113,9 @@ export const WizardAddMemberModal = ({
       <Dialog open={isOpen} onOpenChange={(open) => (open ? onOpenChange(true) : requestDiscard())}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Add member</DialogTitle>
+            <DialogTitle>添加成员</DialogTitle>
             <DialogDescription>
-              Pick a user, machine identity, or group, and the role they should have on this signer.
+              选择用户、机器身份或用户组，以及其在该签名者上应拥有的角色。
             </DialogDescription>
           </DialogHeader>
 
@@ -129,7 +129,7 @@ export const WizardAddMemberModal = ({
             >
               <FieldGroup>
                 <Field>
-                  <FieldLabel>Type</FieldLabel>
+                  <FieldLabel>类型</FieldLabel>
                   <FieldContent>
                     <Select
                       value={kind}
@@ -175,14 +175,14 @@ export const WizardAddMemberModal = ({
                       includeMissingSelectedOptions={false}
                       value={member}
                       onValueChange={setMember}
-                      placeholder={`Pick a ${KIND_LABEL[kind].toLowerCase()}...`}
-                      emptyMessage={`No ${KIND_LABEL[kind].toLowerCase()}s available — they may already be added.`}
+                      placeholder={`选择 ${KIND_LABEL[kind].toLowerCase()}...`}
+                      emptyMessage={`没有可用的 ${KIND_LABEL[kind].toLowerCase()} — 它们可能已被添加。`}
                     />
                   </FieldContent>
                 </Field>
 
                 <Field>
-                  <FieldLabel>Role</FieldLabel>
+                  <FieldLabel>角色</FieldLabel>
                   <FieldContent>
                     <Select value={role} onValueChange={(v) => setRole(v as SignerMemberRole)}>
                       <SelectTrigger className="w-full">
@@ -208,11 +208,11 @@ export const WizardAddMemberModal = ({
 
           <DialogFooter>
             <Button variant="ghost" onClick={requestDiscard}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" form={formId} variant="project" isDisabled={!member}>
               <Icon className="h-3.5 w-3.5" />
-              <span>Add to signer</span>
+              <span>添加到签名者</span>
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -221,8 +221,8 @@ export const WizardAddMemberModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your member selection and role will be lost."
+        title="放弃更改？"
+        description="您选择的成员和角色将丢失。"
       />
     </>
   );

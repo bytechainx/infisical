@@ -27,19 +27,19 @@ export const ExportMenu = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="sm" icon="download" disabledReason={disabledReason}>
-          Export
+          导出
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={() => exportRows(rows, columns, "csv")}>
-          Download as CSV
+          下载为 CSV
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => exportRows(rows, columns, "json")}>
-          Download as JSON
+          下载为 JSON
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => copy("csv")}>Copy as CSV</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => copy("json")}>Copy as JSON</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => copy("csv")}>复制为 CSV</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => copy("json")}>复制为 JSON</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

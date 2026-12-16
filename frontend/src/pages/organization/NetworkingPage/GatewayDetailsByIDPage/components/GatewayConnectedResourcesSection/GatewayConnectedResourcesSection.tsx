@@ -78,13 +78,13 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
     <Card className="min-w-0" aria-labelledby="gateway-connected-resources-title">
       <CardHeader>
         <CardTitle>
-          <h2 id="gateway-connected-resources-title">Connected Resources</h2>
+          <h2 id="gateway-connected-resources-title">已连接的资源</h2>
         </CardTitle>
-        <CardDescription>Resources currently routing through this gateway</CardDescription>
+        <CardDescription>当前通过此网关路由的资源</CardDescription>
       </CardHeader>
       <CardContent>
         {isPending && (
-          <div className="space-y-2" aria-label="Loading connected resources">
+          <div className="space-y-2" aria-label="正在加载已连接的资源">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-full" />
@@ -93,9 +93,9 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
         {!isPending && total === 0 && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No connected resources</EmptyTitle>
+              <EmptyTitle>暂无已连接的资源</EmptyTitle>
               <EmptyDescription>
-                Resources that route through this gateway will show up here.
+                通过此网关路由的资源将显示在此处。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -105,7 +105,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.appConnections.length ?? 0) > 0 && (
               <AccordionItem value="app-connections">
                 <AccordionTrigger>
-                  <span className="flex-1">App Connections</span>
+                  <span className="flex-1">应用连接</span>
                   <Badge variant="neutral">{resources?.appConnections.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -115,7 +115,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
                         key={c.id}
                         name={c.name}
                         subtitle={
-                          c.projectName ? `${c.app} · ${c.projectName}` : `${c.app} · Organization`
+                          c.projectName ? `${c.app} · ${c.projectName}` : `${c.app} · 组织`
                         }
                         to="/organizations/$orgId/app-connections/"
                         params={{ orgId: currentOrg.id }}
@@ -129,7 +129,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.dynamicSecrets.length ?? 0) > 0 && (
               <AccordionItem value="dynamic-secrets">
                 <AccordionTrigger>
-                  <span className="flex-1">Dynamic Secrets</span>
+                  <span className="flex-1">动态密钥</span>
                   <Badge variant="neutral">{resources?.dynamicSecrets.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -155,7 +155,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.kubernetesAuths.length ?? 0) > 0 && (
               <AccordionItem value="kubernetes-auth">
                 <AccordionTrigger>
-                  <span className="flex-1">Kubernetes Auth</span>
+                  <span className="flex-1">Kubernetes 认证</span>
                   <Badge variant="neutral">{resources?.kubernetesAuths.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -164,7 +164,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
                       <ResourceRow
                         key={a.id}
                         name={a.identityName}
-                        subtitle="Kubernetes Auth"
+                        subtitle="Kubernetes 认证"
                         to="/organizations/$orgId/identities/$identityId"
                         params={{ orgId: currentOrg.id, identityId: a.identityId }}
                       />
@@ -177,7 +177,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.pamAccounts?.length ?? 0) > 0 && (
               <AccordionItem value="pam-accounts">
                 <AccordionTrigger>
-                  <span className="flex-1">PAM Accounts</span>
+                  <span className="flex-1">PAM 账户</span>
                   <Badge variant="neutral">{resources?.pamAccounts?.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -202,7 +202,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.pamAccountTemplates?.length ?? 0) > 0 && (
               <AccordionItem value="pam-account-templates">
                 <AccordionTrigger>
-                  <span className="flex-1">PAM Account Templates</span>
+                  <span className="flex-1">PAM 账户模板</span>
                   <Badge variant="neutral">{resources?.pamAccountTemplates?.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -225,7 +225,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.iacProjects.length ?? 0) > 0 && (
               <AccordionItem value="iac-projects">
                 <AccordionTrigger>
-                  <span className="flex-1">Infrastructure Management Projects</span>
+                  <span className="flex-1">基础设施管理项目</span>
                   <Badge variant="neutral">{resources?.iacProjects.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -234,7 +234,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
                       <ResourceRow
                         key={p.id}
                         name={p.name}
-                        subtitle="Runs infrastructure on this gateway"
+                        subtitle="在此网关上运行基础设施"
                         to="/organizations/$orgId/projects/infra-management/$projectId/settings"
                         params={{ orgId: currentOrg.id, projectId: p.id }}
                       />
@@ -247,7 +247,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
             {(resources?.pkiDiscoveryConfigs.length ?? 0) > 0 && (
               <AccordionItem value="pki-discovery">
                 <AccordionTrigger>
-                  <span className="flex-1">PKI Discovery</span>
+                  <span className="flex-1">PKI 发现</span>
                   <Badge variant="neutral">{resources?.pkiDiscoveryConfigs.length}</Badge>
                 </AccordionTrigger>
                 <AccordionContent className="group-data-[variant=default]/accordion:p-3">
@@ -259,7 +259,7 @@ export const GatewayConnectedResourcesSection = ({ gatewayId }: Props) => {
                         subtitle={
                           certManagerInstance?.isMultiInstance
                             ? c.projectName
-                            : "Certificate Manager"
+                            : "证书管理"
                         }
                         to="/organizations/$orgId/projects/cert-manager/$projectId/$"
                         params={{

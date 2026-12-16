@@ -37,9 +37,9 @@ export const DiscardChangesAlertDialog = ({
         <AlertDialogDescription>{description}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+        <AlertDialogCancel>继续编辑</AlertDialogCancel>
         <AlertDialogAction variant="danger" onClick={onDiscard}>
-          Discard
+          放弃
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

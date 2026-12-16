@@ -64,15 +64,15 @@ const Bundles = ({ skill, fromAllView }: { skill: TAgentVaultSkill; fromAllView:
   // The all-resources view describes the skill, not the viewer, so it leaves out the viewer's own grant.
   const isGranted = skill.isGranted && !fromAllView;
   // Not "unused": a skill in no bundle can still be granted to members directly.
-  if (!bundles.length && !isGranted) return <Meta>None</Meta>;
+  if (!bundles.length && !isGranted) return <Meta>无</Meta>;
   // The caller's own grant on the skill comes first and takes one of the shown places.
   const bundlesShown = isGranted ? BUNDLES_SHOWN - 1 : BUNDLES_SHOWN;
   const hidden = bundles.slice(bundlesShown);
   return (
     <Inline gap={4} align="center" wrap={false}>
       {isGranted && (
-        <TooltipText content="Granted on its own, to you or a group you're in, without an access bundle">
-          <Badge tone="soft">Direct grant</Badge>
+        <TooltipText content="独立授予您或您所在用户组，无需通过访问捆绑包">
+          <Badge tone="soft">直接授权</Badge>
         </TooltipText>
       )}
       {bundles.slice(0, bundlesShown).map((bundle) => (
@@ -143,7 +143,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
   const columns: DataTableColumn<TAgentVaultSkill>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 240,
@@ -157,19 +157,19 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
     },
     {
       id: "accessBundles",
-      header: isAll ? "Access bundles" : "Access",
+      header: isAll ? "访问包" : "访问",
       width: 224,
       render: (skill) => <Bundles skill={skill} fromAllView={isAll} />
     },
     {
       id: "version",
-      header: "Version",
+      header: "版本",
       width: 88,
       render: (skill) => <Meta>v{skill.latestVersion}</Meta>
     },
     {
       id: "updated",
-      header: "Updated",
+      header: "已更新",
       width: 128,
       render: (skill) => <DateCell value={skill.updatedAt} />
     }
@@ -179,7 +179,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
     menuLabel: "Skill options",
     inline: [
       {
-        label: "View skill",
+        label: "查看技能",
         icon: "eye",
         onSelect: (skill) => openSheet(skill.id)
       }
@@ -188,7 +188,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
       <>
         <DropdownMenuItem onSelect={() => downloadSkill(skill)}>
           <Icon name="download" />
-          Download
+          下载
         </DropdownMenuItem>
         {canManageGrants && (
           <DropdownMenuItem
@@ -201,7 +201,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
             }
           >
             <Icon name="users" />
-            Manage access
+            管理访问权限
           </DropdownMenuItem>
         )}
         {canDelete && (
@@ -209,7 +209,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(skill)}>
               <Icon name="trash" />
-              Delete skill
+              删除技能
             </DropdownMenuItem>
           </>
         )}
@@ -223,16 +223,16 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
       size="sm"
       media="bare"
       icon="book"
-      title="No skills granted to you"
+      title="尚未向您授予任何技能"
       description={
         canManageSkills
-          ? "Skills granted to you, directly or through an access bundle, show up here."
-          : "Ask an admin to grant you the skills you need, directly or through an access bundle."
+          ? "直接授予您或通过访问捆绑包授予您的技能将显示在此处。"
+          : "请联系管理员直接或通过访问包为您授予所需的技能。"
       }
       actions={
         canManageSkills ? (
           <Button variant="outline" onClick={() => navigate({ search: allResourcesSearch })}>
-            View all skills
+            查看所有技能
           </Button>
         ) : undefined
       }
@@ -245,12 +245,12 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
         size="sm"
         media="bare"
         icon="book"
-        title="No skills yet"
-        description="A skill holds instructions agents follow, delivered through access bundles or direct grants."
+        title="暂无技能"
+        description="技能包含代理遵循的指令，可通过访问包或直接授权进行分发。"
         actions={
           canCreate ? (
             <Button variant="outline" icon="plus" onClick={() => setCreating(true)}>
-              Create skill
+              创建技能
             </Button>
           ) : undefined
         }
@@ -261,29 +261,29 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
     <>
       <Stack gap={24}>
         <PageHeader
-          title={isAll ? "All skills" : "Skills"}
+          title={isAll ? "所有技能" : "技能"}
           description={
             isAll
-              ? "Write the instructions agents follow once, then add each skill to the access bundles that need it or grant it to members directly."
-              : "The instructions your agents get, granted to you directly or through access bundles."
+              ? "只需编写一次供智能体遵循的指令，随后即可将每项技能添加到所需的访问包中，或直接授予成员。"
+              : "您的 Agent 获取的指令（直接授予您或通过访问包授予）。"
           }
           badges={<DocumentationLink href={AgentVaultDocs.skills} subject="skills" />}
           actions={
             isAll && canCreate ? (
               <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
-                Create skill
+                创建技能
               </Button>
             ) : undefined
           }
         />
         <FilterBar
-          label="Skill filters"
+          label="技能筛选器"
           searchValue={search}
           search={
             <Input
               icon="search"
-              aria-label="Search skills"
-              placeholder="Search skills..."
+              aria-label="搜索技能"
+              placeholder="搜索技能..."
               slashShortcut
               maxLength={255}
               value={search}
@@ -295,7 +295,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
           }
         />
         <DataTable
-          label="Skills"
+          label="技能"
           rows={skills}
           columns={columns}
           loading={isPending}
@@ -307,7 +307,7 @@ const Skills = ({ projectId, isAll }: { projectId: string; isAll: boolean }) => 
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Skill pages"
+                label="技能页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -364,8 +364,8 @@ export const AgentVaultSkillsPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Skills" />
-        <PageLoader label="Loading skills" />
+        <PageTitle title="技能" />
+        <PageLoader label="正在加载技能" />
       </>
     );
   const isAll = isAllResourcesView(selectedTab, canManageAgentVaultSkills(permission));
@@ -375,7 +375,7 @@ export const AgentVaultSkillsPage = () => {
   );
   return (
     <TooltipProvider>
-      <PageTitle title={isAll ? "All Skills" : "Skills"} />
+      <PageTitle title={isAll ? "所有技能" : "技能"} />
       {canRead ? (
         <Skills key={`${projectId}:${isAll}`} projectId={projectId} isAll={isAll} />
       ) : (

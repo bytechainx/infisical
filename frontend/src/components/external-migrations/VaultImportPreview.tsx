@@ -10,7 +10,7 @@ const ROW_INDENT_PX = 18;
 
 export const VaultImportPreview = ({ preview }: Props) => (
   <div className="flex flex-col gap-2" aria-hidden="true">
-    <span className="text-[10px] font-medium tracking-wider text-muted uppercase">Preview</span>
+    <span className="text-[10px] font-medium tracking-wider text-muted uppercase">预览</span>
     <div className="rounded-lg border border-border bg-card">
       <div className="border-b border-border px-3.5 py-2.5 text-xs text-label">
         {preview.headline}
@@ -47,6 +47,6 @@ export const VaultImportPreview = ({ preview }: Props) => (
         ))}
       </div>
     </div>
-    <p className="text-[11px] text-muted">Secrets displayed on the preview are placeholders.</p>
+    <p className="text-[11px] text-muted">预览中显示的密钥均为占位符。</p>
   </div>
 );

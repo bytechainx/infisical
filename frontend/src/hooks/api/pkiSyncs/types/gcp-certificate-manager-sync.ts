@@ -19,20 +19,20 @@ export const GCP_CERTIFICATE_MANAGER_SCOPES: Record<
   { label: string; description: string }
 > = {
   [GcpCertificateManagerScope.Default]: {
-    label: "Default",
-    description: "Global external Application Load Balancers and regional services."
+    label: "默认",
+    description: "全局外部 Application Load Balancer 与区域级服务。"
   },
   [GcpCertificateManagerScope.EdgeCache]: {
-    label: "Edge Cache",
-    description: "Media CDN."
+    label: "边缘缓存",
+    description: "媒体 CDN。"
   },
   [GcpCertificateManagerScope.AllRegions]: {
-    label: "All Regions",
-    description: "Cross-region internal Application Load Balancers. Global certificates only."
+    label: "所有区域",
+    description: "跨区域内部 Application Load Balancer。仅支持全局证书。"
   },
   [GcpCertificateManagerScope.ClientAuth]: {
-    label: "Client Authentication",
-    description: "Backend mTLS client certificates."
+    label: "客户端身份验证",
+    description: "后端 mTLS 客户端证书。"
   }
 };
 

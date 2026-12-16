@@ -82,11 +82,11 @@ const UploadNotices = ({
   <>
     {conflict !== undefined && (
       <Alert tone="warn">
-        {`v${conflict} was published while you were uploading. Saving makes your version the latest.`}
+        {`在您上传期间，v${conflict} 已发布。保存后您的版本将成为最新版本。`}
       </Alert>
     )}
     {renamedTo && (
-      <Alert tone="info">{`This renames the skill from ${from} to ${renamedTo}.`}</Alert>
+      <Alert tone="info">{`这将把技能从 ${from} 重命名为 ${renamedTo}。`}</Alert>
     )}
   </>
 );
@@ -101,8 +101,8 @@ const UploadedFiles = ({
   <Stack gap={8}>
     <Meta>
       {files.length === 1
-        ? "1 file in the new version"
-        : `${files.length} files in the new version`}
+        ? "新版本中有 1 个文件"
+        : `新版本中有 ${files.length} 个文件`}
     </Meta>
     <ul className={styles.uploadList}>
       {files.map((file) => (
@@ -111,8 +111,8 @@ const UploadedFiles = ({
           <span className={styles.uploadName} title={file.path}>
             {file.path}
           </span>
-          {!uploadedPaths.has(file.path) && <Badge tone="soft">Kept</Badge>}
-          {file.mode === "0755" && <Badge tone="soft">Executable</Badge>}
+          {!uploadedPaths.has(file.path) && <Badge tone="soft">已保留</Badge>}
+          {file.mode === "0755" && <Badge tone="soft">可执行文件</Badge>}
           <Meta>{formatSkillBytes(base64ToBytes(file.contentBase64).length)}</Meta>
         </li>
       ))}
@@ -196,7 +196,7 @@ export const SkillUploadDialog = ({
       if (result.unchanged)
         toast({
           tone: "neutral",
-          title: `No changes. Version ${result.version.version} of ${result.skill.name} already has these files.`
+          title: `无变更。${result.skill.name} 的版本 ${result.version.version} 已包含这些文件。`
         });
       else saved(`Saved version ${result.version.version} of ${result.skill.name}`);
       onSaved?.();
@@ -214,30 +214,30 @@ export const SkillUploadDialog = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>{skill ? "Upload new version" : "Upload skill"}</DialogTitle>
+            <DialogTitle>{skill ? "上传新版本" : "上传技能"}</DialogTitle>
           </DialogHeader>
           <Stack gap={16}>
             {skill && Boolean(latest.error) && (
               <Alert tone="bad">
                 <Inline gap={12} justify="between" align="center">
-                  Couldn&apos;t load the current version of this skill.
+                  无法加载此技能的当前版本。
                   <Button
                     variant="outline"
                     icon="sync"
                     loading={latest.isFetching}
                     onClick={() => latest.refetch?.()}
                   >
-                    Retry
+                    重试
                   </Button>
                 </Inline>
               </Alert>
             )}
             <Field
-              label="File"
+              label="文件"
               description={
                 skill
-                  ? `A .zip replaces every file. A single .md file replaces only ${SKILL_ENTRY_FILE}.`
-                  : `A .zip of the skill's folder replaces every file in the editor. A single .md file replaces only ${SKILL_ENTRY_FILE}.`
+                  ? `.zip 压缩包会替换所有文件。单个 .md 文件仅替换 ${SKILL_ENTRY_FILE}。`
+                  : `技能文件夹的 .zip 压缩包会替换编辑器中的所有文件。单个 .md 文件仅替换 ${SKILL_ENTRY_FILE}。`
               }
               error={upload.status === "invalid" ? upload.message : undefined}
               wide
@@ -263,7 +263,7 @@ export const SkillUploadDialog = ({
               disabledReason={pending ? "Wait for the save to finish" : undefined}
               onClick={requestDiscard}
             >
-              Cancel
+              取消
             </Button>
             {skill && (
               <Button
@@ -276,7 +276,7 @@ export const SkillUploadDialog = ({
                 }
                 onClick={publish}
               >
-                {conflict === undefined ? "Save version" : "Save anyway"}
+                {conflict === undefined ? "保存版本" : "仍要保存"}
               </Button>
             )}
           </DialogFooter>

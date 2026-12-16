@@ -43,7 +43,7 @@ export const SnowflakeUserKeyPairRotationParametersFields = () => {
         control={control}
         render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabelWithTooltip htmlFor="snowflake-user">User</FieldLabelWithTooltip>
+            <FieldLabelWithTooltip htmlFor="snowflake-user">用户</FieldLabelWithTooltip>
             <Combobox
               id="snowflake-user"
               isLoading={isUsersPending && Boolean(connectionId) && !isUpdate}
@@ -58,7 +58,7 @@ export const SnowflakeUserKeyPairRotationParametersFields = () => {
                 emptyLabel: "Add user"
               }}
               options={users}
-              placeholder="Select or add a new user..."
+              placeholder="选择或添加新用户..."
               getOptionLabel={(option) => option.name}
               getOptionValue={(option) => option.name}
               isError={Boolean(error)}
@@ -68,21 +68,17 @@ export const SnowflakeUserKeyPairRotationParametersFields = () => {
               id="snowflake-user-feedback"
               description={
                 isUpdate ? (
-                  "Cannot be updated."
+                  "无法更新。"
                 ) : (
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button type="button" className="inline-flex items-center gap-1 text-left">
-                        <span>Don&#39;t see the user you&#39;re looking for?</span>
+                        <span>找不到您要找的用户？</span>
                         <InfoIcon className="size-3 shrink-0 text-muted" />
                       </button>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-md">
-                      Select an existing Snowflake user, or type a new username to create it. New
-                      users are created as key-pair-only SERVICE users. Ensure your connection&#39;s
-                      role has the privileges to list users, alter the user&#39;s RSA public key,
-                      and (for new users) create users. If the keys are rotated the user will
-                      continue to exist.
+                      选择一个现有的 Snowflake 用户，或输入新用户名以创建用户。新用户将创建为仅使用密钥对的 SERVICE 用户。请确保您连接的角色拥有列出用户、修改用户 RSA 公钥以及（针对新用户）创建用户的权限。即使轮换密钥，该用户仍会继续存在。
                     </TooltipContent>
                   </Tooltip>
                 )
@@ -99,10 +95,10 @@ export const SnowflakeUserKeyPairRotationParametersFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
-              tooltip="The size in bits of the generated RSA key pairs. 2048-bit keys are faster to generate and use; 4096-bit keys provide a larger security margin."
+              tooltip="生成的 RSA 密钥对的位数大小。2048 位密钥生成和使用更快；4096 位密钥提供更高的安全余量。"
               tooltipClassName="max-w-sm"
             >
-              RSA Modulus Length
+              RSA 模数长度
             </FieldLabelWithTooltip>
             <Select value={String(value)} onValueChange={(val) => onChange(Number(val))}>
               <SelectTrigger className="w-full" isError={Boolean(error)}>

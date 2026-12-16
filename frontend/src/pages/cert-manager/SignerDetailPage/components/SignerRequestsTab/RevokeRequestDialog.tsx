@@ -35,16 +35,16 @@ export const RevokeRequestDialog = ({ signerId, target, onOpenChange }: Props) =
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {isPending ? "Cancel pending request?" : "Cancel active approval?"}
+            {isPending ? "取消待处理的请求？" : "确定要取消当前审批吗？"}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {isPending
-              ? "The request will be cancelled and the member won't be able to sign under it. They can request again at any time."
-              : "The active approval will be revoked immediately. Any remaining signings under it will be blocked. A new approval will be required to sign again."}
+              ? "请求将被取消，该成员将无法再基于此请求进行签名。他们可随时重新发起请求。"
+              : "当前有效的审批将被立即吊销。其下的所有剩余签名操作都将被阻止。再次签名需要重新获得审批。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel isDisabled={revoke.isPending}>Keep it</AlertDialogCancel>
+          <AlertDialogCancel isDisabled={revoke.isPending}>保留</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             isDisabled={revoke.isPending}
@@ -56,12 +56,12 @@ export const RevokeRequestDialog = ({ signerId, target, onOpenChange }: Props) =
               } catch (err) {
                 createNotification({
                   type: "error",
-                  text: err instanceof Error ? err.message : "Failed to revoke request"
+                  text: err instanceof Error ? err.message : "撤销请求失败"
                 });
               }
             }}
           >
-            {isPending ? "Cancel request" : "Revoke approval"}
+            {isPending ? "取消请求" : "撤销批准"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

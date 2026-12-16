@@ -32,10 +32,10 @@ enum TypeFilter {
 }
 
 const TYPE_FILTERS = [
-  { value: TypeFilter.All, label: "All" },
+  { value: TypeFilter.All, label: "全部" },
   { value: TypeFilter.Mcp, label: "MCP" },
   { value: TypeFilter.Http, label: "HTTP" },
-  { value: TypeFilter.Native, label: "Databases" }
+  { value: TypeFilter.Native, label: "数据库" }
 ];
 
 const MCP_CATEGORY = "MCP servers";
@@ -51,8 +51,8 @@ const typeFilterOf = (serviceType: AgentVaultServiceType) => {
 const ITEMS: TTemplateItem[] = [
   {
     value: "custom:mcp",
-    title: "Custom MCP server",
-    description: "Connect any remote MCP server by its URL.",
+    title: "自定义 MCP 服务器",
+    description: "通过 URL 连接任意远程 MCP 服务器。",
     category: MCP_CATEGORY,
     icon: "plus",
     popular: true,
@@ -62,8 +62,8 @@ const ITEMS: TTemplateItem[] = [
   },
   {
     value: "custom:http",
-    title: "Custom HTTP API",
-    description: "Configure the hosts yourself.",
+    title: "自定义 HTTP API",
+    description: "自行配置主机。",
     category: "HTTP API",
     icon: "plus",
     popular: true,
@@ -123,7 +123,7 @@ export const ServiceTemplatePicker = ({
       <ToggleGroup
         type="single"
         width="full"
-        aria-label="Service types"
+        aria-label="服务类型"
         value={typeFilter}
         onValueChange={(next) => next && setTypeFilter(next as TypeFilter)}
       >
@@ -141,7 +141,7 @@ export const ServiceTemplatePicker = ({
           if (item) onSelect(item.template, item.serviceType);
         }}
         searchLabel="Search service templates"
-        searchPlaceholder="Search templates, such as OpenAI, Linear MCP or PostgreSQL"
+        searchPlaceholder="搜索模板，例如 OpenAI、Linear MCP 或 PostgreSQL"
         groupBy="category"
         noun="templates"
       />

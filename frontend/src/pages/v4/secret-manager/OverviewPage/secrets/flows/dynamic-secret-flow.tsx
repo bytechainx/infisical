@@ -114,7 +114,7 @@ function DynamicSecretFormSections({
 
   return (
     <Stack gap={24}>
-      <Stack gap={16} aria-label="Dynamic secret details">
+      <Stack gap={16} aria-label="动态密钥详情">
         <div className="grid grid-cols-5 gap-3">
           {commonFields?.name?.isVisible !== false && (
             <Controller
@@ -124,7 +124,7 @@ function DynamicSecretFormSections({
                 <Field
                   wide
                   className={nameSpan}
-                  label={commonFields?.name?.label ?? "Secret Name"}
+                  label={commonFields?.name?.label ?? "密钥名称"}
                   description={commonFields?.name?.description}
                   error={error?.message}
                 >
@@ -145,7 +145,7 @@ function DynamicSecretFormSections({
               render={({ field, fieldState: { error } }) => (
                 <Field
                   wide
-                  label={commonFields?.defaultTTL?.label ?? "Default TTL"}
+                  label={commonFields?.defaultTTL?.label ?? "默认有效期"}
                   description={commonFields?.defaultTTL?.description}
                   error={error?.message}
                 >
@@ -165,7 +165,7 @@ function DynamicSecretFormSections({
               render={({ field, fieldState: { error } }) => (
                 <Field
                   wide
-                  label={commonFields?.maxTTL?.label ?? "Max TTL"}
+                  label={commonFields?.maxTTL?.label ?? "最大 TTL"}
                   description={commonFields?.maxTTL?.description}
                   error={error?.message}
                 >
@@ -191,18 +191,18 @@ function DynamicSecretFormSections({
               render={({ field, fieldState: { error } }) => (
                 <Field
                   wide
-                  label={commonFields?.environment?.label ?? "Environment"}
+                  label={commonFields?.environment?.label ?? "环境"}
                   description={commonFields?.environment?.description}
                   error={error?.message}
                 >
                   <Combobox
-                    label="Environment"
+                    label="环境"
                     options={context.environments.map((item) => ({
                       value: item.slug,
                       label: item.name
                     }))}
                     value={(field.value as { slug?: string } | undefined)?.slug ?? ""}
-                    placeholder="Select the environment to create the secret in..."
+                    placeholder="选择要在其中创建密钥的环境..."
                     disabled={commonFields?.environment?.isDisabled}
                     invalid={Boolean(error)}
                     onChange={(slug) => {
@@ -218,7 +218,7 @@ function DynamicSecretFormSections({
       <Stack gap={16}>
         {commonFields?.configurationHeading !== false && (
           <Heading level={3} size="subsection">
-            {commonFields?.configurationHeading ?? "Configuration"}
+            {commonFields?.configurationHeading ?? "配置"}
           </Heading>
         )}
         {fields && <ProviderFormItems items={fields} />}
@@ -358,9 +358,9 @@ export function DynamicSecretFlow({
         <SheetContent ref={sheetRef} className="w-full data-[side=right]:sm:max-w-3xl">
           {!definition && (
             <SheetHeader>
-              <SheetTitle>Choose a dynamic secret provider</SheetTitle>
+              <SheetTitle>选择动态密钥提供程序</SheetTitle>
               <SheetDescription>
-                Pick the system Infisical issues short-lived credentials for.
+                选择 Infisical 为其签发短期凭据的系统。
               </SheetDescription>
             </SheetHeader>
           )}
@@ -371,7 +371,7 @@ export function DynamicSecretFlow({
                 mediaStyle="logo"
                 onSelect={(next) => selectProvider(next as DynamicSecretProviders)}
                 searchLabel="Search dynamic secret providers"
-                searchPlaceholder="Search providers, such as SQL, AWS, MongoDB..."
+                searchPlaceholder="搜索提供方，例如 SQL、AWS、MongoDB..."
                 noun="providers"
               />
             </SheetBody>
@@ -393,11 +393,11 @@ export function DynamicSecretFlow({
                       .logoFileName
                   }}
                 >
-                  Add {definition.label} Dynamic Secret
+                  添加 {definition.label} 动态密钥
                 </ProviderLabel>
               </SheetTitle>
               <SheetDescription>
-                Each lease gets its own credentials, revoked when its TTL ends.
+                每个租约都会获得各自的凭据，并在其 TTL 结束时被吊销。
               </SheetDescription>
             </SheetHeader>
           )}
@@ -428,7 +428,7 @@ export function DynamicSecretFlow({
                     isPending ? "Wait for the dynamic secret to be created" : undefined
                   }
                 >
-                  Back
+                  返回
                 </Button>
                 <Button
                   type="button"
@@ -438,7 +438,7 @@ export function DynamicSecretFlow({
                     isPending ? "Wait for the dynamic secret to be created" : undefined
                   }
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   type="submit"
@@ -462,13 +462,13 @@ export function DynamicSecretFlow({
       >
         <AlertDialogContent tone="danger" icon="alert">
           <AlertDialogHeader>
-            <AlertDialogTitle>Discard Dynamic Secret Setup?</AlertDialogTitle>
+            <AlertDialogTitle>放弃动态密钥设置？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your progress configuring this dynamic secret will be lost.
+              您配置此动态密钥的进度将丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -478,7 +478,7 @@ export function DynamicSecretFlow({
                 else close();
               }}
             >
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -486,30 +486,30 @@ export function DynamicSecretFlow({
       <Dialog open={sshSetupOpen} onOpenChange={(next) => !next && close()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Certificate Authentication Setup</DialogTitle>
+            <DialogTitle>证书认证设置</DialogTitle>
             <DialogDescription>
-              Configure the target host to trust certificates from this dynamic secret.
+              配置目标主机以信任来自此动态密钥的证书。
             </DialogDescription>
           </DialogHeader>
           <Stack gap={16}>
             <Field
               wide
-              label="Run this command on the target host:"
-              description="No certificate authority exists in this local preview, so there is no setup command to copy."
+              label="在目标主机上运行此命令："
+              description="此本地预览中不存在证书颁发机构，因此没有可复制的安装命令。"
             >
               <Input value="" readOnly disabled />
             </Field>
             <Field
               wide
-              label="Or install the CA public key manually:"
-              description="No certificate authority exists in this local preview, so there is no public key to copy."
+              label="或手动安装 CA 公钥："
+              description="此本地预览中不存在证书颁发机构，因此没有可复制的公钥。"
             >
               <Input value="" readOnly disabled />
             </Field>
           </Stack>
           <DialogFooter>
             <Button type="button" onClick={close}>
-              Close
+              关闭
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -661,7 +661,7 @@ export function DynamicSecretEditSheet({
       <Sheet open={Boolean(openEntry)} onOpenChange={(next) => !next && requestClose()}>
         <SheetContent className="w-full data-[side=right]:sm:max-w-3xl">
           <SheetHeader>
-            <SheetTitle>Edit dynamic secret</SheetTitle>
+            <SheetTitle>编辑动态密钥</SheetTitle>
           </SheetHeader>
           <SheetBody>
             {definition && context && (
@@ -688,7 +688,7 @@ export function DynamicSecretEditSheet({
                 onClick={requestClose}
                 disabledReason={isPending ? "Wait for the save to finish" : undefined}
               >
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -699,7 +699,7 @@ export function DynamicSecretEditSheet({
                   (submitState.isDisabled ? "Complete the required fields first" : undefined)
                 }
               >
-                {definition?.edit.submitLabel ?? "Save"}
+                {definition?.edit.submitLabel ?? "保存"}
               </Button>
             </Inline>
           </SheetFooter>
@@ -708,13 +708,13 @@ export function DynamicSecretEditSheet({
       <AlertDialog open={discardOpen} onOpenChange={setDiscardOpen}>
         <AlertDialogContent tone="danger" icon="alert">
           <AlertDialogHeader>
-            <AlertDialogTitle>Discard dynamic secret changes?</AlertDialogTitle>
+            <AlertDialogTitle>放弃动态密钥更改？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your unsaved changes to this dynamic secret will be lost.
+              您对此动态密钥未保存的更改将丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -722,7 +722,7 @@ export function DynamicSecretEditSheet({
                 onClose();
               }}
             >
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

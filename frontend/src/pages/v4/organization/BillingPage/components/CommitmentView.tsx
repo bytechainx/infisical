@@ -204,8 +204,8 @@ export const CommitmentView = ({
       header={
         <ProductSheetHeader
           prod={prod}
-          title={`${hasExistingCommitment ? "Change" : "Set up"} ${prod.name} commitment`}
-          description={`${hasExistingCommitment ? "Adjust the" : "Pre-buy"} units you commit for the year. Usage above your commitment is billed monthly on-demand.`}
+          title={`${hasExistingCommitment ? "Change" : "Set up"} ${prod.name} 承诺用量`}
+          description={`您年度承诺的 ${hasExistingCommitment ? "Adjust the" : "Pre-buy"} 个单位。超出承诺用量的部分将按月按需计费。`}
         />
       }
       footer={
@@ -217,7 +217,7 @@ export const CommitmentView = ({
               onClick={onBack}
               disabledReason={pending ? "Wait for the commitment to save" : undefined}
             >
-              Back to plans
+              返回套餐列表
             </Button>
             <Button
               onClick={handleConfirm}
@@ -226,7 +226,7 @@ export const CommitmentView = ({
               }
               loading={pending}
             >
-              Confirm &amp; pay
+              确认并付款
             </Button>
           </Inline>
         </SheetFooter>
@@ -243,15 +243,15 @@ export const CommitmentView = ({
               <Item
                 key={dim.key}
                 variant="outline"
-                title={`${dim.label} committed for the year`}
+                title={`年度承诺用量 ${dim.label}`}
                 truncate={false}
                 description={
                   <>
-                    {fmtMoney(dim.committedRate)} / {dim.noun} / yr committed. Using{" "}
-                    {dim.used.toLocaleString()} now
+                    {fmtMoney(dim.committedRate)} / {dim.noun} / 年承诺用量。正在使用{" "}
+                    {dim.used.toLocaleString()} 立即
                     {onDemandQty > 0 && (
                       <>
-                        , with{" "}
+                        ，带有{" "}
                         <span className="text-[color:var(--cipher-warn)]">
                           {onDemandQty.toLocaleString()} on-demand
                         </span>
@@ -264,7 +264,7 @@ export const CommitmentView = ({
                             setQuantities((prev) => ({ ...prev, [dim.key]: dim.used }))
                           }
                         >
-                          Raise to cover
+                          提高以覆盖
                         </Button>
                       </>
                     )}
@@ -286,10 +286,7 @@ export const CommitmentView = ({
             <Alert tone="info">
               <Icon name="info" />
               <AlertDescription>
-                Committed units are pre-bought for the year at the annual rate. Usage above your
-                commitment is billed monthly at the on-demand rate until your renewal. You can raise
-                a commitment any time (charged now); lowering it is only allowed in the final window
-                before renewal{decreaseLockNote}.
+                承诺用量按年费率预购全年额度。超出承诺部分的用量将按月以按需费率计费，直至续期。您可随时提高承诺用量（立即扣费）；仅在续期前的最终窗口期内允许降低承诺用量{decreaseLockNote}.
               </AlertDescription>
             </Alert>
           )}
@@ -297,18 +294,18 @@ export const CommitmentView = ({
           <CostSummary
             rows={[
               {
-                label: "Charged today",
+                label: "今日扣费",
                 note: chargedNote,
                 value: fmtMoney(chargedToday, chargedToday ? 2 : 0),
                 isCalculating
               },
               {
-                label: "New annual commitment",
+                label: "新的年度承诺",
                 note: annualDelta ?? `For ${prod.name}${renewsOn ? `, billed on ${renewsOn}` : ""}`,
                 value: `${fmtMoney(newAnnual)} / year`
               },
               {
-                label: "On-demand after change",
+                label: "变更后按需触发",
                 note: onDemandDelta ?? "Billed monthly for usage above your commitment",
                 value: `${fmtMoney(newOnDemand)} / mo`,
                 tone: newOnDemand > 0 ? "warn" : "muted"

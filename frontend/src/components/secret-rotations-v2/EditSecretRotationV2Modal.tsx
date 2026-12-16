@@ -48,7 +48,7 @@ export const EditSecretRotationV2Modal = ({ secretRotation, isOpen, onOpenChange
           className="flex h-full max-h-full w-full flex-col gap-y-0 p-0 sm:w-3/4"
         >
           <SheetHeader>
-            <SheetTitle className="sr-only">Edit secret rotation</SheetTitle>
+            <SheetTitle className="sr-only">编辑密钥轮换</SheetTitle>
             <SecretRotationV2ModalHeader isConfigured type={secretRotation.type} />
           </SheetHeader>
           <div className="flex min-h-0 flex-1 flex-col">
@@ -69,8 +69,8 @@ export const EditSecretRotationV2Modal = ({ secretRotation, isOpen, onOpenChange
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes to this secret rotation will be lost."
+        title="放弃更改？"
+        description="您对此密钥轮换的未保存更改将会丢失。"
       />
     </>
   );

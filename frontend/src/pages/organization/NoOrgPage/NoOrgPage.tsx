@@ -62,7 +62,7 @@ export const NoOrgPage = () => {
       } catch {
         // Nothing was created, so reset both guards and let the user create an org manually.
         createNotification({
-          text: "Couldn't create your organization automatically. Please create one below.",
+          text: "无法自动创建您的组织。请在下方手动创建。",
           type: "error"
         });
         setFailed(true);
@@ -85,7 +85,7 @@ export const NoOrgPage = () => {
         // second, orphaned org, so refresh the cached org list and hand off to the org picker,
         // which auto-selects the now-existing single org and finishes login.
         createNotification({
-          text: "Created your organization, but couldn't open it automatically. Redirecting...",
+          text: "已创建您的组织，但无法自动打开。正在重定向...",
           type: "error"
         });
         await queryClient.invalidateQueries({ queryKey: organizationKeys.getUserOrganizations });
@@ -107,7 +107,7 @@ export const NoOrgPage = () => {
           <CreateOrgModal isOpen logoutOnClose />
         ) : (
           <div className="h-dvh">
-            <PageLoader text="Setting up your organization..." />
+            <PageLoader text="正在设置您的组织..." />
           </div>
         )}
       </div>

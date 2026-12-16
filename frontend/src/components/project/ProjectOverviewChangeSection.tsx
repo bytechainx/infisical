@@ -29,19 +29,19 @@ import { useScopeVariant } from "@app/hooks";
 import { useUpdateProject } from "@app/hooks/api";
 
 const baseFormSchema = z.object({
-  name: z.string().min(1, "Required").max(64, "Too long, maximum length is 64 characters"),
+  name: z.string().min(1, "必填").max(64, "过长，最大长度为 64 个字符"),
   slug: z
     .string()
-    .min(1, "Required")
-    .max(64, "Too long, maximum length is 64 characters")
+    .min(1, "必填")
+    .max(64, "过长，最大长度为 64 个字符")
     .regex(
       /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/,
-      "Project slug can only contain lowercase letters and numbers, with optional single hyphens (-) or underscores (_) between words. Cannot start or end with a hyphen or underscore."
+      "项目 Slug 只能包含小写字母和数字，单词之间可使用单个连字符 (-) 或下划线 (_)。不能以连字符或下划线开头或结尾。"
     ),
   description: z
     .string()
     .trim()
-    .max(1024, "Description too long, max length is 1024 characters")
+    .max(1024, "描述过长，最大长度为 1024 个字符")
     .optional()
 });
 
@@ -79,7 +79,7 @@ export const ProjectOverviewChangeSection = () => {
     });
 
     createNotification({
-      text: "Successfully updated project overview",
+      text: "项目概览更新成功",
       type: "success"
     });
     reset(data);
@@ -89,8 +89,8 @@ export const ProjectOverviewChangeSection = () => {
     <form onSubmit={handleSubmit(onFormSubmit)} className="mb-6">
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Project Overview</CardTitle>
-          <CardDescription>Update your project name and description.</CardDescription>
+          <CardTitle className="font-alliance">项目概览</CardTitle>
+          <CardDescription>更新您的项目名称和描述。</CardDescription>
         </CardHeader>
         <CardContent className="max-w-md px-6 pb-6">
           <FieldGroup>
@@ -103,10 +103,10 @@ export const ProjectOverviewChangeSection = () => {
                   defaultValue=""
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="project-name">Project name</FieldLabel>
+                      <FieldLabel htmlFor="project-name">项目名称</FieldLabel>
                       <Input
                         id="project-name"
-                        placeholder="Project name"
+                        placeholder="项目名称"
                         {...field}
                         disabled={!isAllowed || isPending}
                         isError={Boolean(error)}
@@ -131,7 +131,7 @@ export const ProjectOverviewChangeSection = () => {
                   defaultValue=""
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="project-slug">Project slug</FieldLabel>
+                      <FieldLabel htmlFor="project-slug">项目 Slug</FieldLabel>
                       <InputGroup>
                         <InputGroupInput
                           id="project-slug"
@@ -156,7 +156,7 @@ export const ProjectOverviewChangeSection = () => {
             </ProjectPermissionCan>
 
             <Field>
-              <FieldLabel htmlFor="project-id">Project ID</FieldLabel>
+              <FieldLabel htmlFor="project-id">项目 ID</FieldLabel>
               <InputGroup>
                 <InputGroupInput
                   id="project-id"
@@ -179,10 +179,10 @@ export const ProjectOverviewChangeSection = () => {
                   defaultValue=""
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="project-description">Project description</FieldLabel>
+                      <FieldLabel htmlFor="project-description">项目描述</FieldLabel>
                       <TextArea
                         id="project-description"
-                        placeholder="Project description"
+                        placeholder="项目描述"
                         {...field}
                         rows={3}
                         className="resize-none"
@@ -209,7 +209,7 @@ export const ProjectOverviewChangeSection = () => {
                 isPending={isPending}
                 isDisabled={!isAllowed || !isDirty}
               >
-                Save changes
+                保存更改
               </Button>
             )}
           </ProjectPermissionCan>

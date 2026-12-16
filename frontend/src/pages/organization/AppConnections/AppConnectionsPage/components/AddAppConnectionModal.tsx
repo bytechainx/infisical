@@ -125,7 +125,7 @@ export const AddAppConnectionModal = ({
                     className="mb-1 flex w-fit cursor-pointer items-center gap-1 text-xs text-muted transition-colors hover:text-foreground hover:underline"
                   >
                     <ArrowLeftIcon className="size-3" />
-                    Select Another App
+                    选择其他应用
                   </button>
                 )}
                 <SheetTitle>
@@ -134,8 +134,8 @@ export const AddAppConnectionModal = ({
               </>
             ) : (
               <>
-                <SheetTitle>Add Connection</SheetTitle>
-                <SheetDescription>Select a third-party app to connect to.</SheetDescription>
+                <SheetTitle>添加连接</SheetTitle>
+                <SheetDescription>选择要连接的第三方应用。</SheetDescription>
               </>
             )}
           </SheetHeader>
@@ -179,8 +179,8 @@ export const AddAppConnectionModal = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Connection Setup?"
-        description="Your progress configuring this connection will be lost."
+        title="放弃连接设置？"
+        description="配置此连接的进度将会丢失。"
       />
     </>
   );

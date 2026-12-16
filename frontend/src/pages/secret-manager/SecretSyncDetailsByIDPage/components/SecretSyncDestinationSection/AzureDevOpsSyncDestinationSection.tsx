@@ -12,7 +12,7 @@ export const AzureDevOpsSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>{devopsProjectName ? "Project" : "Project ID"}</DetailLabel>
+      <DetailLabel>{devopsProjectName ? "项目" : "项目 ID"}</DetailLabel>
       <DetailValue>{devopsProjectName || devopsProjectId}</DetailValue>
     </Detail>
   );

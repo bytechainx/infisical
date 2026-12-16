@@ -42,7 +42,7 @@ export const PaloAltoNetworksRemovalOptionsFields = ({
 
   return (
     <Field>
-      <FieldLabel htmlFor={id}>Replacement Certificate</FieldLabel>
+      <FieldLabel htmlFor={id}>替换证书</FieldLabel>
       <Combobox
         id={id}
         isLoading={isPending || isSyncCertificatesPending}
@@ -56,11 +56,10 @@ export const PaloAltoNetworksRemovalOptionsFields = ({
         }
         getOptionLabel={(option) => getPaloAltoNetworksProfileLabel(option)}
         getOptionValue={(option) => option.name}
-        placeholder="Select a certificate on the device"
+        placeholder="选择设备上的证书"
       />
       <FieldDescription>
-        The SSL/TLS service profile can&apos;t be left without a certificate. Choose the one it
-        should switch to.
+        SSL/TLS 服务配置文件不能没有证书。请选择要切换到的证书。
       </FieldDescription>
     </Field>
   );

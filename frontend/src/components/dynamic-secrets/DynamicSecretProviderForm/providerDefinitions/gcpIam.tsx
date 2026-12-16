@@ -39,7 +39,7 @@ const GcpIamFields = () => {
         name="inputs.serviceAccountEmail"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="gcp-service-account-email">Service Account Email</FieldLabel>
+            <FieldLabel htmlFor="gcp-service-account-email">服务账户邮箱</FieldLabel>
             <Input
               {...field}
               id="gcp-service-account-email"
@@ -49,14 +49,14 @@ const GcpIamFields = () => {
             />
             <FieldFeedback
               id="gcp-service-account-feedback"
-              description={`The service account ID (the part before "@") must end with the first two sections of your organization ID: "${suffix}". Example: my-service-account-${suffix}@my-project.iam.gserviceaccount.com`}
+              description={`服务账户 ID（“@”前面的部分）必须以组织 ID 的前两段结尾：“${suffix}”。示例：my-service-account-${suffix}@my-project.iam.gserviceaccount.com`}
               error={error?.message}
             />
           </Field>
         )}
       />
       <Field>
-        <FieldLabel>Token Scopes</FieldLabel>
+        <FieldLabel>令牌作用域</FieldLabel>
         <div className="flex flex-col gap-3">
           {scopes.fields.map(({ id }, index) => (
             <Controller
@@ -66,7 +66,7 @@ const GcpIamFields = () => {
               render={({ field, fieldState: { error } }) => (
                 <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={`gcp-scope-${index}`}>Token Scope</FieldLabel>
+                    <FieldLabel htmlFor={`gcp-scope-${index}`}>令牌作用域</FieldLabel>
                     <Input
                       {...field}
                       id={`gcp-scope-${index}`}
@@ -83,7 +83,7 @@ const GcpIamFields = () => {
                     <IconButton
                       type="button"
                       variant="outline"
-                      aria-label={`Remove scope ${index + 1}`}
+                      aria-label={`移除作用域 ${index + 1}`}
                       onClick={() => scopes.remove(index)}
                     >
                       <Trash2Icon />
@@ -100,7 +100,7 @@ const GcpIamFields = () => {
             onClick={() => scopes.append({ value: "" })}
           >
             <PlusIcon />
-            Add Scope
+            添加作用域
           </Button>
         </div>
       </Field>

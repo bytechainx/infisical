@@ -71,34 +71,34 @@ const FORM_TABS: FormTab[] = [
     name: "Configuration",
     key: "configuration",
     shortDescription: "AWS account and environment",
-    title: "Choose where to plant it",
+    title: "选择植入位置",
     subtitle:
-      "Choose the AWS account that holds the decoy credentials and the environment where Infisical stores them.",
+      "选择存放诱饵凭据的 AWS 账户以及 Infisical 存储这些凭据的环境。",
     fields: ["managedBy", "environment"]
   },
   {
     name: "Mapping",
     key: "mapping",
     shortDescription: "Secret keys",
-    title: "Map the generated credentials",
-    subtitle: "Choose the secret keys that will receive each decoy credential field.",
+    title: "映射生成的凭据",
+    subtitle: "选择将接收各个诱饵凭据字段的密钥。",
     fields: ["secretsMapping"]
   },
   {
     name: "Details",
     key: "details",
     shortDescription: "Name and description",
-    title: "Add honey token details",
-    subtitle: "Give this honey token a clear name and an optional description.",
+    title: "添加蜜罐令牌详情",
+    subtitle: "为此蜜罐令牌指定清晰的名称和可选描述。",
     fields: ["name", "description"]
   },
   {
     name: "Alerts",
     key: "alerts",
     shortDescription: "Trigger notifications",
-    title: "Set up trigger alerts",
+    title: "配置触发器告警",
     subtitle:
-      "Choose where Infisical sends a notice when someone uses this honey token. You can skip this step.",
+      "选择当有人使用此蜜罐令牌时，Infisical 发送通知的目标位置。您可以跳过此步骤。",
     fields: ["isTriggerAlertEnabled", "channels"]
   }
 ];
@@ -261,7 +261,7 @@ const HoneyTokenFormContent = ({
       await saveAlertQuietly({ honeyTokenId: honeyToken.id, projectId: honeyToken.projectId });
 
       createNotification({
-        text: `Successfully updated ${tokenTypeName} Honey Token`,
+        text: `已成功更新 ${tokenTypeName} 蜜罐令牌`,
         type: "success"
       });
     } else {
@@ -279,22 +279,22 @@ const HoneyTokenFormContent = ({
         const isDeploying = stackDeployment.status?.endsWith("_IN_PROGRESS");
         createNotification({
           text: isDeploying
-            ? "Token was created, but stack is still deploying."
-            : "Token was created, but stack is not deployed yet.",
+            ? "令牌已创建，但堆栈仍在部署中。"
+            : "令牌已创建，但堆栈尚未部署。",
           callToAction: (
             <Link
               className="inline-flex h-7 items-center rounded border border-border px-2 text-xs text-foreground transition-colors hover:bg-container-hover"
               to="/organizations/$orgId/projects/secret-management/product-settings"
               params={{ orgId: currentOrg.id }}
             >
-              Go to settings
+              前往设置
             </Link>
           ),
           type: "warning"
         });
       } else {
         createNotification({
-          text: `Successfully created ${tokenTypeName} Honey Token`,
+          text: `已成功创建 ${tokenTypeName} 蜜罐令牌`,
           type: "success"
         });
       }
@@ -385,7 +385,7 @@ const HoneyTokenFormContent = ({
       }
     } catch {
       createNotification({
-        text: "Failed to validate secret names. Please try again.",
+        text: "验证密钥名称失败，请重试。",
         type: "error"
       });
       return false;
@@ -466,7 +466,7 @@ const HoneyTokenFormContent = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="hidden w-60 shrink-0 flex-col border-r border-border px-5 py-6 md:flex">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Setup steps
+              设置步骤
             </p>
             <Stepper
               activeStep={selectedTabIndex}
@@ -474,7 +474,7 @@ const HoneyTokenFormContent = ({
               onStepChange={handleStepChange}
               nonLinear
             >
-              <StepperList aria-label="Honey token setup progress">
+              <StepperList aria-label="蜜罐令牌设置进度">
                 {formTabs.map((tab, index) => (
                   <StepperStep
                     key={tab.key}
@@ -491,7 +491,7 @@ const HoneyTokenFormContent = ({
           <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
             <div className="border-b border-border px-4 py-4 md:hidden">
               <p className="text-xs font-medium text-muted">
-                Step {displayedStepNumber} of {totalSteps}: {currentStep.name}
+                步骤 {displayedStepNumber} 共 {totalSteps}: {currentStep.name}
               </p>
             </div>
             <div className="flex w-full max-w-3xl flex-col gap-y-2 px-4 py-6 md:px-8">
@@ -506,11 +506,11 @@ const HoneyTokenFormContent = ({
       </form>
       <SheetFooter className="flex-col items-stretch border-t sm:flex-row sm:items-center sm:justify-between">
         <span className="text-xs text-muted">
-          Step {displayedStepNumber} of {totalSteps}
+          步骤 {displayedStepNumber} 共 {totalSteps}
         </span>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
           <Button className="w-full sm:w-fit" onClick={handlePrev} variant="outline">
-            Back
+            返回
           </Button>
           <Button
             onClick={handleNext}
@@ -519,7 +519,7 @@ const HoneyTokenFormContent = ({
             className="w-full sm:w-fit"
             variant="project"
           >
-            {isFinalStep ? `${honeyToken ? "Update" : "Create"} Honey Token` : "Continue"}
+            {isFinalStep ? `${honeyToken ? "Update" : "Create"} 蜜罐令牌` : "继续"}
           </Button>
         </div>
       </SheetFooter>
@@ -550,7 +550,7 @@ export const HoneyTokenForm = (props: Props) => {
   if (isEditMode && !isFetchedAfterMount) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Spinner size="lg" label="Loading honey token" />
+        <Spinner size="lg" label="正在加载蜜罐令牌" />
       </div>
     );
   }

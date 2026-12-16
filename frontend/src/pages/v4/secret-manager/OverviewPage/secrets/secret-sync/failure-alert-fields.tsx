@@ -74,8 +74,8 @@ export function AlertChannelsFields({
 
   if (unavailable)
     return (
-      <Alert tone="bad" title={`Couldn't load this ${noun}'s ${target.alertNoun}`}>
-        {`Saving leaves it unchanged. Close and reopen the ${noun} to try again.`}
+      <Alert tone="bad" title={`无法加载此 ${noun} 的 ${target.alertNoun}`}>
+        {`保存后内容未发生更改。请关闭并重新打开该 ${noun} 后重试。`}
       </Alert>
     );
 

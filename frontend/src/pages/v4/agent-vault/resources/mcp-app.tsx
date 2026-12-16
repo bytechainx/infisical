@@ -24,7 +24,7 @@ export const SelfReportedBadge = () => (
     className="shrink-0"
     reason="This app named itself. Infisical doesn't recognize it."
   >
-    Self-reported
+    自主上报
   </Badge>
 );
 

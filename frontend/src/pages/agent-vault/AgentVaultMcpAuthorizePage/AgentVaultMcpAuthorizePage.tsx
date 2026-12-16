@@ -136,10 +136,10 @@ const ServiceRow = ({
       <div className="flex shrink-0 items-center gap-1">
         <Button type="button" variant="outline" size="xs" isDisabled>
           <Spinner size="xs" variant="av" />
-          Waiting for sign-in...
+          等待登录...
         </Button>
         <Button type="button" variant="ghost" size="xs" onClick={onCancel}>
-          Cancel
+          取消
         </Button>
       </div>
     );
@@ -154,14 +154,14 @@ const ServiceRow = ({
         isDisabled={!canConnect}
         onClick={onConnect}
       >
-        Connect
+        连接
       </Button>
     );
   } else if (service.needsPersonalSetup && service.personalValuesSet) {
     action = (
       <span className="flex shrink-0 items-center gap-1 text-xs text-success">
         <CheckIcon className="size-3.5" />
-        Connected
+        已连接
       </span>
     );
   }
@@ -229,7 +229,7 @@ export const AgentVaultMcpAuthorizePage = () => {
         authorizationId
       });
       createNotification({
-        text: `Connected your ${hostOf(oauthService.serverUrl ?? "")} account for ${oauthService.name}`,
+        text: `已为 ${oauthService.name} 连接您的 ${hostOf(oauthService.serverUrl ?? "")} 账户`,
         type: "success"
       });
       await refetchRequest();
@@ -280,7 +280,7 @@ export const AgentVaultMcpAuthorizePage = () => {
       setServiceIdToConnect(null);
       createNotification({
         type: "error",
-        text: "Couldn't load this service's setup. Try again, or set it up later under Services."
+        text: "无法加载此服务的设置。请重试，或稍后在“服务”下进行设置。"
       });
     }
   }, [serviceIdToConnect, serviceToConnect, isServiceLoadFailed]);
@@ -372,11 +372,11 @@ export const AgentVaultMcpAuthorizePage = () => {
             )}
           </div>
           <CardTitle className="justify-center">
-            {redirectingTo === "allow" ? `${appName} Connected` : "Request Denied"}
+            {redirectingTo === "allow" ? `${appName} 已连接` : "请求已被拒绝"}
           </CardTitle>
           <CardDescription className="flex items-center justify-center gap-2">
             <Loader2 className="size-3.5 animate-spin" />
-            Returning to {appName}
+            返回至 {appName}
           </CardDescription>
         </Card>
       </div>
@@ -408,7 +408,7 @@ export const AgentVaultMcpAuthorizePage = () => {
           <Alert variant="danger">
             <AlertDescription>{linkError}</AlertDescription>
           </Alert>
-          <p className="text-sm text-label">Go back to the app and connect again.</p>
+          <p className="text-sm text-label">返回应用并重新连接。</p>
         </Card>
       </div>
     );
@@ -437,12 +437,11 @@ export const AgentVaultMcpAuthorizePage = () => {
             <McpAppName app={loadedRequest.app} />
           </h1>
           <p className="max-w-84 text-sm text-label">
-            wants to use your Agent Vault services on your behalf.
+            希望代表您使用您的 Agent Vault 服务。
           </p>
           {loadedRequest.app.key === null && (
             <p className="max-w-84 text-xs text-accent">
-              Infisical doesn&apos;t recognize this app. Allow it only if you added this MCP URL to
-              it yourself.
+              Infisical 无法识别此应用。仅在您自己向其添加了此 MCP URL 时才允许。
             </p>
           )}
         </div>
@@ -461,7 +460,7 @@ export const AgentVaultMcpAuthorizePage = () => {
       return (
         <Alert variant="danger">
           <AlertDescription className="flex flex-col items-start gap-2">
-            Couldn&apos;t load this request.
+            无法加载此请求。
             <Button
               variant="outline"
               size="xs"
@@ -470,7 +469,7 @@ export const AgentVaultMcpAuthorizePage = () => {
                 router.invalidate();
               }}
             >
-              Try again
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -489,13 +488,13 @@ export const AgentVaultMcpAuthorizePage = () => {
       <>
         <dl className="divide-y divide-border rounded-lg border border-border bg-container">
           {request.organization && (
-            <DetailRow label="Organization">
+            <DetailRow label="组织">
               <OrgIcon aria-hidden className="size-3.5 shrink-0 text-org" />
               <span className="min-w-0 truncate">{request.organization.name}</span>
             </DetailRow>
           )}
           {request.project && (
-            <DetailRow label="Project">
+            <DetailRow label="项目">
               <ProjectIcon aria-hidden className="size-3.5 shrink-0 text-product-av" />
               <span className="min-w-0 truncate">{request.project.name}</span>
             </DetailRow>
@@ -510,7 +509,7 @@ export const AgentVaultMcpAuthorizePage = () => {
               </code>
             </DetailRow>
           )}
-          <DetailRow label="Account">
+          <DetailRow label="账户">
             <span className="min-w-0 truncate">{user.email || user.username}</span>
           </DetailRow>
         </dl>
@@ -545,7 +544,7 @@ export const AgentVaultMcpAuthorizePage = () => {
 
         {!refusal && (
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium text-foreground">{appName} will be able to use:</p>
+            <p className="text-sm font-medium text-foreground">{appName} 将能够使用：</p>
             {services.length ? (
               <ul className="divide-y divide-border rounded-lg border border-border bg-container">
                 {visibleServices.map((service) => (
@@ -571,30 +570,29 @@ export const AgentVaultMcpAuthorizePage = () => {
                 {services.length > visibleServices.length && (
                   <li className="flex min-h-10 items-center justify-between gap-3 px-3.5 py-1.5">
                     <span className="text-sm text-label">
-                      + {services.length - visibleServices.length} more
+                      + {services.length - visibleServices.length} 更多
                     </span>
                     <Button variant="ghost" size="xs" onClick={() => setShowsAllServices(true)}>
-                      Show All
+                      显示全部
                     </Button>
                   </li>
                 )}
               </ul>
             ) : (
               <p className="text-sm text-label">
-                No MCP services yet. Once your access bundles include one, {appName} can use it
-                without connecting again.
+                暂无 MCP 服务。一旦您的访问包包含该服务， {appName} 无需重新连接即可使用。
               </p>
             )}
             {servicesNeedingSetup.length > 0 && (
               <p className="text-xs text-accent">
                 {servicesNeedingSetup.length === 1
-                  ? `Connect ${servicesNeedingSetup[0].name} to use it in ${appName}.`
-                  : `Connect these services to use them in ${appName}.`}
+                  ? `连接 ${servicesNeedingSetup[0].name} 以便在 ${appName} 中使用。`
+                  : `连接这些服务以便在 ${appName} 中使用。`}
               </p>
             )}
             {services.length > 0 && (
               <p className="text-xs text-accent">
-                Includes MCP services you get access to later. You can disconnect it in Sessions.
+                包括您稍后获得访问权限的 MCP 服务。您可以在会话中断开连接。
               </p>
             )}
           </div>
@@ -603,8 +601,7 @@ export const AgentVaultMcpAuthorizePage = () => {
         {!refusal && isPkceMissing && (
           <Alert variant="danger">
             <AlertDescription>
-              {appName} didn&apos;t send an S256 PKCE code challenge, which this sign-in needs.
-              Start connecting again from the app.
+              {appName} 未发送此登录所需的 S256 PKCE 代码挑战。请从应用重新开始连接。
             </AlertDescription>
           </Alert>
         )}
@@ -636,7 +633,7 @@ export const AgentVaultMcpAuthorizePage = () => {
             isPending={denyAuthorization.isPending}
             isDisabled={!canDeny || createAuthorization.isPending}
           >
-            Deny
+            拒绝
           </Button>
           {organizationToSwitchTo ? (
             <Button
@@ -645,7 +642,7 @@ export const AgentVaultMcpAuthorizePage = () => {
               className="min-w-0"
               onClick={() => handleSwitchOrganization(organizationToSwitchTo)}
             >
-              <span className="truncate">Switch to {organizationToSwitchTo.name}</span>
+              <span className="truncate">切换至 {organizationToSwitchTo.name}</span>
             </Button>
           ) : (
             <Tooltip>
@@ -668,21 +665,21 @@ export const AgentVaultMcpAuthorizePage = () => {
                   >
                     {request ? (
                       <span className="flex min-w-0 items-center gap-1">
-                        <span className="truncate">Allow {request.app.name}</span>
+                        <span className="truncate">允许 {request.app.name}</span>
                         {/* The host is what tells a lookalike apart, so only the self-chosen name truncates. */}
                         {request.app.key === null && request.app.host && (
                           <span className="flex-none">({request.app.host})</span>
                         )}
                       </span>
                     ) : (
-                      "Allow"
+                      "允许"
                     )}
                   </Button>
                 </span>
               </TooltipTrigger>
               {isConnectInProgress && (
                 <TooltipContent>
-                  Finish or cancel the {oauthService?.name} sign-in first
+                  完成或取消 {oauthService?.name} 先登录
                 </TooltipContent>
               )}
             </Tooltip>

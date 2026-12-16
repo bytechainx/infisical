@@ -66,14 +66,14 @@ export const SsoLoginPage = ({ type }: { type: "SAML" | "OIDC" }) => {
     <AuthPage
       variant="focused"
       pageTitle={`${type} Login`}
-      title={`Log in with ${type}`}
+      title={`使用 ${type} 登录`}
       titleAction={
         <Button
           type="button"
           variant="link"
           onClick={() => navigate({ to: isAdminLogin ? v4Path("/login/admin") : v4Path("/login") })}
         >
-          Back
+          返回
         </Button>
       }
     >
@@ -85,7 +85,7 @@ export const SsoLoginPage = ({ type }: { type: "SAML" | "OIDC" }) => {
       >
         <Stack gap={16}>
           {!organizationSlug && (
-            <Field label="Work email">
+            <Field label="工作邮箱">
               <Input
                 type="email"
                 size="lg"
@@ -104,7 +104,7 @@ export const SsoLoginPage = ({ type }: { type: "SAML" | "OIDC" }) => {
             disabledReason={canSubmit ? undefined : "Enter a valid work email first"}
           >
             <ProviderMark provider={type.toLowerCase()} />
-            Continue with {type}
+            使用以下方式继续 {type}
           </Button>
         </Stack>
       </form>

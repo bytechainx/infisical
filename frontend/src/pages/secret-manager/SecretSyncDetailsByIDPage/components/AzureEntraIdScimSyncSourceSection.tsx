@@ -42,7 +42,7 @@ export const AzureEntraIdScimSyncSourceSection = ({ secretSync }: Props) => {
   return (
     <DetailGroup>
       <DetailGroupHeader>
-        Source
+        来源
         {(!folder || !environment) && (
           <div className="ml-auto">
             <Tooltip>
@@ -50,29 +50,28 @@ export const AzureEntraIdScimSyncSourceSection = ({ secretSync }: Props) => {
                 <span className="inline-block">
                   <Badge variant="danger">
                     <AlertTriangleIcon />
-                    Folder Deleted
+                    文件夹已删除
                   </Badge>
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                The source location for this sync has been deleted. Configure a new source or remove
-                this sync.
+                此同步的源位置已被删除。请配置新的源或移除此同步。
               </TooltipContent>
             </Tooltip>
           </div>
         )}
       </DetailGroupHeader>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environment?.name}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{folder?.path}</DetailValue>
       </Detail>
       {secretName && (
         <Detail>
-          <DetailLabel>Secret</DetailLabel>
+          <DetailLabel>密钥</DetailLabel>
           <DetailValue>{secretName}</DetailValue>
         </Detail>
       )}

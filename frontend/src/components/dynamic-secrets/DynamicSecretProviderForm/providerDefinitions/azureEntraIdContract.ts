@@ -55,7 +55,7 @@ export const azureEntraIdCreateFormSchema = createDynamicSecretProviderFormSchem
   name: z
     .string()
     .min(1)
-    .refine((value) => value.toLowerCase() === value, "Must be lowercase"),
+    .refine((value) => value.toLowerCase() === value, "必须为小写"),
   selectedUsers: selectedUserSchema.array().min(1, "Select at least one user")
 }) as z.ZodType<TAzureEntraIdCreateValues>;
 

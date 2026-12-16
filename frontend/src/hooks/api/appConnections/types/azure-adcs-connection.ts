@@ -8,9 +8,9 @@ export enum AzureADCSConnectionMethod {
 }
 
 export const CreateAzureADCSConnectionSchema = z.object({
-  adcsUrl: z.string().url().min(1, "ADCS URL is required"),
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required")
+  adcsUrl: z.string().url().min(1, "ADCS URL 为必填项"),
+  username: z.string().min(1, "用户名为必填项"),
+  password: z.string().min(1, "密码为必填项")
 });
 
 export type TCreateAzureADCSConnection = z.infer<typeof CreateAzureADCSConnectionSchema>;

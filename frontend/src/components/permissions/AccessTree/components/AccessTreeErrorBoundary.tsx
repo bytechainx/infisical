@@ -42,7 +42,7 @@ const ErrorDisplay = ({
       <div className="flex items-center gap-2 text-foreground">
         <TriangleAlertIcon className="size-4 shrink-0 text-danger" />
         <p>
-          Error displaying access tree. Please contact{" "}
+          显示访问树时出错。请联系{" "}
           <a
             className="inline text-accent underline decoration-accent underline-offset-4 transition-colors hover:text-foreground"
             target="_blank"
@@ -51,7 +51,7 @@ const ErrorDisplay = ({
           >
             support@infisical.com
           </a>{" "}
-          with the following information.
+          并包含以下信息。
         </p>
       </div>
       <div className="relative flex flex-1 flex-col overflow-hidden">
@@ -62,7 +62,7 @@ const ErrorDisplay = ({
           variant="ghost"
           size="sm"
           className="absolute top-2 right-4"
-          aria-label="Copy access tree error details"
+          aria-label="复制访问树错误详情"
           onClick={copyToClipboard}
         >
           {isCopied ? <CheckIcon /> : <CopyIcon />}

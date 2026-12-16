@@ -135,14 +135,14 @@ export const CreateSecretRotationV2Modal = ({ onOpenChange, isOpen, ...props }: 
           <SheetHeader>
             {selectedRotation ? (
               <>
-                <SheetTitle className="sr-only">Configure secret rotation</SheetTitle>
+                <SheetTitle className="sr-only">配置密钥轮换</SheetTitle>
                 <SecretRotationV2ModalHeader isConfigured={false} type={selectedRotation} />
               </>
             ) : (
               <>
-                <SheetTitle>Choose a rotation provider</SheetTitle>
+                <SheetTitle>选择轮换提供程序</SheetTitle>
                 <SheetDescription>
-                  Select the provider whose credentials Infisical should rotate.
+                  选择 Infisical 应为其轮换凭据的提供商。
                 </SheetDescription>
               </>
             )}
@@ -180,8 +180,8 @@ export const CreateSecretRotationV2Modal = ({ onOpenChange, isOpen, ...props }: 
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Secret Rotation Setup?"
-        description="Your progress configuring this secret rotation will be lost."
+        title="放弃密钥轮换设置？"
+        description="您配置此密钥轮换的进度将会丢失。"
       />
     </>
   );

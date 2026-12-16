@@ -41,7 +41,7 @@ export const CopyButton = ({
 }) => {
   const [copied, setCopied] = useState(false);
   return (
-    <Tooltip content={copied ? "Copied" : label}>
+    <Tooltip content={copied ? "已复制" : label}>
       <Button
         variant="ghost"
         size="icon-xs"
@@ -83,11 +83,11 @@ export const Value = ({ children, mono }: { children: ReactNode; mono?: boolean 
 );
 
 export const VerifiedMark = ({ verified }: { verified: boolean }) => (
-  <Tooltip content={verified ? "Email has been verified" : "Email has not been verified"}>
+  <Tooltip content={verified ? "邮箱已验证" : "邮箱尚未验证"}>
     <span
       className={verified ? css.ok : css.bad}
       role="img"
-      aria-label={verified ? "Email has been verified" : "Email has not been verified"}
+      aria-label={verified ? "邮箱已验证" : "邮箱尚未验证"}
     >
       <Icon name={verified ? "check" : "x"} size="var(--cipher-size-icon-small)" />
     </span>

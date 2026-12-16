@@ -96,7 +96,7 @@ export const TriggerDevSyncFields = () => {
           id="secret-sync-trigger-dev-organization-label"
           htmlFor="secret-sync-trigger-dev-organization"
         >
-          Organization
+          组织
         </FieldLabel>
         <FieldContent>
           <Combobox
@@ -112,7 +112,7 @@ export const TriggerDevSyncFields = () => {
               setValue("destinationConfig.environment", "");
             }}
             options={organizationOptions}
-            placeholder="Select an organization..."
+            placeholder="选择组织..."
             getOptionLabel={(option) => `${option.name} (${option.slug})`}
             getOptionValue={(option) => option.id}
             getOptionKeywords={(option) => [option.id]}
@@ -130,7 +130,7 @@ export const TriggerDevSyncFields = () => {
               id="secret-sync-trigger-dev-project-ref-label"
               htmlFor="secret-sync-trigger-dev-project-ref"
             >
-              Project
+              项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -147,7 +147,7 @@ export const TriggerDevSyncFields = () => {
                   setValue("destinationConfig.environment", "");
                 }}
                 options={orgProjects}
-                placeholder={selectedOrgId ? "Select a project..." : "Select an organization first"}
+                placeholder={selectedOrgId ? "选择项目..." : "请先选择组织"}
                 getOptionLabel={(option) => `${option.name} (${option.id})`}
                 getOptionValue={(option) => option.id}
                 modal
@@ -167,7 +167,7 @@ export const TriggerDevSyncFields = () => {
               id="secret-sync-trigger-dev-environment-label"
               htmlFor="secret-sync-trigger-dev-environment"
             >
-              Environment
+              环境
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -183,7 +183,7 @@ export const TriggerDevSyncFields = () => {
                   onChange(selected?.slug ?? "");
                 }}
                 options={environments ?? []}
-                placeholder={projectRef ? "Select an environment..." : "Select a project first"}
+                placeholder={projectRef ? "选择环境..." : "请先选择一个项目"}
                 getOptionLabel={(option) => getEnvironmentLabel(option)}
                 getOptionValue={(option) => option.slug}
                 getOptionKeywords={(option) => [option.slug]}

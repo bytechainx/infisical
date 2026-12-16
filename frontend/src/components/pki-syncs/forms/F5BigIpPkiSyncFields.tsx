@@ -26,9 +26,9 @@ import { PkiSyncConnectionField } from "./PkiSyncConnectionField";
 import { TPkiSyncForm } from "./schemas/pki-sync-schema";
 
 const PROFILE_TYPE_OPTIONS: { value: F5BigIpProfileType; label: string }[] = [
-  { value: F5BigIpProfileType.None, label: "None" },
-  { value: F5BigIpProfileType.ClientSsl, label: "Client SSL Profile" },
-  { value: F5BigIpProfileType.ServerSsl, label: "Server SSL Profile" }
+  { value: F5BigIpProfileType.None, label: "无" },
+  { value: F5BigIpProfileType.ClientSsl, label: "客户端 SSL 配置文件" },
+  { value: F5BigIpProfileType.ServerSsl, label: "服务器 SSL 配置文件" }
 ];
 
 export const F5BigIpPkiSyncFields = () => {
@@ -62,20 +62,20 @@ export const F5BigIpPkiSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Partition <span className="text-muted">(optional)</span>
+              分区 <span className="text-muted">（可选）</span>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The F5 partition where certificates will be stored. Defaults to Common.
+                  用于存储证书的 F5 分区。默认为 Common。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
             <Input
               value={value ?? ""}
               onChange={onChange}
-              placeholder="Common"
+              placeholder="通用"
               isError={Boolean(error)}
             />
             <FieldError errors={[error]} />
@@ -88,17 +88,13 @@ export const F5BigIpPkiSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Profile Binding
+              配置文件绑定
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Attach each synced certificate to a Client SSL or Server SSL profile so the BIG-IP
-                  starts using it right away. F5 only allows one certificate per algorithm type
-                  (RSA, ECDSA, DSA) per profile, so use separate profiles if you have multiple
-                  certificates of the same type. Choose None to just upload certificates without
-                  attaching them.
+                  将每张已同步的证书附加到 Client SSL 或 Server SSL 配置文件，以便 BIG-IP 立即开始使用。F5 每个配置文件仅允许每种算法类型（RSA、ECDSA、DSA）对应一张证书；如果您有多个同类型证书，请使用单独的配置文件。选择“无”可仅上传证书而不附加。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -130,15 +126,14 @@ export const F5BigIpPkiSyncFields = () => {
               <Field className="mb-4">
                 <FieldLabel>
                   {profileType === F5BigIpProfileType.ServerSsl
-                    ? "Server SSL Profile Name"
-                    : "Client SSL Profile Name"}
+                    ? "服务器 SSL 配置文件名称"
+                    : "客户端 SSL 配置文件名称"}
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-sm">
-                      The name of the SSL profile inside the partition. Infisical will add each
-                      synced certificate to it.
+                      分区内 SSL 配置文件的名称。Infisical 会将每个同步的证书添加到其中。
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
@@ -147,8 +142,8 @@ export const F5BigIpPkiSyncFields = () => {
                   onChange={onChange}
                   placeholder={
                     profileType === F5BigIpProfileType.ServerSsl
-                      ? "e.g. backend-ssl"
-                      : "e.g. clientssl-prod"
+                      ? "例如 backend-ssl"
+                      : "例如 clientssl-prod"
                   }
                   isError={Boolean(error)}
                 />
@@ -167,15 +162,13 @@ export const F5BigIpPkiSyncFields = () => {
                       htmlFor="f5-create-profile-if-missing"
                       className="flex items-center gap-1.5"
                     >
-                      Create profile if missing
+                      如果不存在则创建配置文件
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Create the SSL profile on the BIG-IP if it doesn&apos;t exist yet. Off by
-                          default, since production profiles are usually managed by F5
-                          administrators.
+                          如果 BIG-IP 上尚不存在该 SSL 配置文件，则自动创建。默认关闭，因为生产环境配置文件通常由 F5 管理员管理。
                         </TooltipContent>
                       </Tooltip>
                     </Label>
@@ -197,13 +190,13 @@ export const F5BigIpPkiSyncFields = () => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel>
-                    Parent Profile <span className="text-muted">(optional)</span>
+                    父级配置文件 <span className="text-muted">（可选）</span>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        {`The existing F5 profile we'll copy settings from when creating the new one. Defaults to /Common/${profileType === F5BigIpProfileType.ServerSsl ? "serverssl" : "clientssl"}. Enter just a name (looked up in /Common) or a full path like /MyPartition/my-parent.`}
+                        {`创建新 F5 配置文件时将从该现有配置文件复制设置。默认为 /Common/${profileType === F5BigIpProfileType.ServerSsl ? "serverssl" : "clientssl"}。仅输入名称（将在 /Common 中查找）或输入完整路径（如 /MyPartition/my-parent）。`}
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>

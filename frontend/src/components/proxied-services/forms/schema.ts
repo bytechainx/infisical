@@ -11,8 +11,8 @@ const hostLabelsRe =
 const hostPatternField = z
   .string()
   .trim()
-  .min(1, "Host pattern is required")
-  .max(255, "Host pattern is too long (max 255 characters)")
+  .min(1, "主机模式为必填项")
+  .max(255, "主机模式过长（最多 255 个字符）")
   .superRefine((raw, ctx) => {
     raw
       .split(",")
@@ -74,10 +74,10 @@ const substitutionSchema = credentialSourceSchema.extend({
   placeholderKey: z
     .string()
     .trim()
-    .min(1, "Environment variable name is required")
-    .regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "Must be a valid environment variable name"),
+    .min(1, "必须填写环境变量名称")
+    .regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "必须是有效的环境变量名称"),
   placeholderValue: z.string().trim().min(1),
-  surfaces: z.array(z.nativeEnum(ProxiedServiceSubstitutionSurface)).min(1, "Select at least one")
+  surfaces: z.array(z.nativeEnum(ProxiedServiceSubstitutionSurface)).min(1, "至少选择一项")
 });
 
 // A credential source is exactly one of a static secret or a dynamic secret (with an output field).
@@ -115,9 +115,9 @@ export const proxiedServiceFormSchema = z
     name: z
       .string()
       .trim()
-      .min(1, "Name is required")
+      .min(1, "名称为必填项")
       .max(64)
-      .regex(slugRegex, "Lowercase letters, numbers, and hyphens only"),
+      .regex(slugRegex, "仅限小写字母、数字和连字符"),
     hostPattern: hostPatternField,
     isEnabled: z.boolean().default(true),
     headerMode: z.nativeEnum(HeaderRewritingMode).default(HeaderRewritingMode.Headers),

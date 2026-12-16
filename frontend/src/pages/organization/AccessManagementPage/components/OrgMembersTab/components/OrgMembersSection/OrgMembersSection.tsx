@@ -97,7 +97,7 @@ export const OrgMembersSection = () => {
     });
 
     createNotification({
-      text: "Successfully deactivated user in organization",
+      text: "已成功在组织中停用该用户",
       type: "success"
     });
 
@@ -111,7 +111,7 @@ export const OrgMembersSection = () => {
     });
 
     createNotification({
-      text: "Successfully removed user from org",
+      text: "已成功从组织中移除用户",
       type: "success"
     });
 
@@ -131,7 +131,7 @@ export const OrgMembersSection = () => {
     });
 
     createNotification({
-      text: "Successfully removed users from organization",
+      text: "已成功将用户从组织中移除",
       type: "success"
     });
 
@@ -166,7 +166,7 @@ export const OrgMembersSection = () => {
               size="xs"
             >
               <TrashIcon />
-              Delete
+              删除
             </Button>
           )}
         </OrgPermissionCan>
@@ -174,11 +174,11 @@ export const OrgMembersSection = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            {isSubOrganization ? "Sub-" : ""}Organization Users
+            {isSubOrganization ? "子" : ""}组织用户
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/identities/user-identities" />
           </CardTitle>
           <CardDescription>
-            Invite and manage {isSubOrganization ? "sub-" : ""}organization users
+            邀请与管理 {isSubOrganization ? "sub-" : ""}组织用户
           </CardDescription>
           <CardAction>
             <OrgPermissionCan
@@ -197,7 +197,7 @@ export const OrgMembersSection = () => {
                   isDisabled={!isAllowed}
                 >
                   <UserPlusIcon />
-                  {isSubOrganization ? "Add" : "Invite"}
+                  {isSubOrganization ? "添加" : "邀请"}
                 </Button>
               )}
             </OrgPermissionCan>
@@ -221,10 +221,8 @@ export const OrgMembersSection = () => {
       <AddSubOrgMemberModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.removeMember.isOpen}
-        title={`Are you sure you want to remove member with username ${
-          (popUp?.removeMember?.data as { username: string })?.username || ""
-        }?`}
-        description="This action is irreversible."
+        title={`确定要移除用户名为 ${(popUp?.removeMember?.data as { username: string })?.username || ""} 的成员吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("removeMember", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>
@@ -235,10 +233,8 @@ export const OrgMembersSection = () => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.deactivateMember.isOpen}
-        title={`Are you sure you want to deactivate member with username ${
-          (popUp?.deactivateMember?.data as { username: string })?.username || ""
-        }?`}
-        description="This action is irreversible."
+        title={`确定要停用用户名为 ${(popUp?.deactivateMember?.data as { username: string })?.username || ""} 的成员吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deactivateMember", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>
@@ -250,15 +246,15 @@ export const OrgMembersSection = () => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.removeMembers.isOpen}
-        title="Are you sure you want to remove the following members?"
-        description="This action is irreversible."
+        title="确定要移除以下成员吗？"
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("removeMembers", isOpen)}
         confirmKey="confirm"
         onConfirm={() => handleRemoveMembers(membersToRemove)}
         confirmLabel="Remove"
       >
         <div className="text-sm text-muted">
-          The following members will be removed:
+          将移除以下成员：
           <div className="mt-2 max-h-80 overflow-y-auto rounded-sm border border-border-control bg-danger/10 p-4 pl-8 text-sm text-danger">
             <ul className="list-disc">
               {membersToRemove.map((member) => {
@@ -282,11 +278,11 @@ export const OrgMembersSection = () => {
                           <TooltipTrigger asChild>
                             <Badge variant="danger" className="ml-2">
                               <BanIcon />
-                              Ignored
+                              已忽略
                             </Badge>
                           </TooltipTrigger>
                           <TooltipContent>
-                            You cannot remove yourself from this organization
+                            您不能将自己从此组织中移除
                           </TooltipContent>
                         </Tooltip>
                       )}

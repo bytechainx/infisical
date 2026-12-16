@@ -111,7 +111,7 @@ export const CircleCIConfigurePage = () => {
 
     createNotification({
       type: "success",
-      text: "Successfully created integration"
+      text: "集成创建成功"
     });
     navigate({
       to: "/organizations/$orgId/projects/secret-management/$projectId/integrations",
@@ -128,7 +128,7 @@ export const CircleCIConfigurePage = () => {
   if (isCircleCIOrganizationsLoading)
     return (
       <div className="flex h-full w-full items-center justify-center p-24">
-        <PageTitle title="Set Up CircleCI Integration" />
+        <PageTitle title="配置 CircleCI 集成" />
         <Spinner />
       </div>
     );
@@ -138,7 +138,7 @@ export const CircleCIConfigurePage = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex h-full w-full items-center justify-center"
     >
-      <PageTitle title="Set Up CircleCI Integration" />
+      <PageTitle title="配置 CircleCI 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -146,12 +146,12 @@ export const CircleCIConfigurePage = () => {
               src="/images/integrations/CircleCI.png"
               height={30}
               width={30}
-              alt="CircleCI logo"
+              alt="CircleCI 徽标"
             />
-            <span>CircleCI Context Integration</span>
+            <span>CircleCI Context 集成</span>
           </CardTitle>
           <CardDescription>
-            Choose which environment or folder in Infisical you want to sync to CircleCI.
+            选择要将 Infisical 中的哪个环境或文件夹同步到 CircleCI。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -161,7 +161,7 @@ export const CircleCIConfigurePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -173,7 +173,7 @@ export const CircleCIConfigurePage = () => {
             name="sourceEnvironment"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="circleci-sourceenvironment">Project Environment</FieldLabel>
+                <FieldLabel htmlFor="circleci-sourceenvironment">项目环境</FieldLabel>
                 <Combobox
                   includeMissingSelectedOptions={false}
                   isClearable={false}
@@ -182,7 +182,7 @@ export const CircleCIConfigurePage = () => {
                   getOptionLabel={(option) => option.name}
                   onValueChange={onChange}
                   options={currentProject?.environments}
-                  placeholder="Select a project environment"
+                  placeholder="选择项目环境"
                   isDisabled={!currentProject?.environments.length}
                   id="circleci-sourceenvironment"
                   isError={Boolean(error)}
@@ -199,7 +199,7 @@ export const CircleCIConfigurePage = () => {
             name="secretPath"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="circleci-secretpath">Secrets Path</FieldLabel>
+                <FieldLabel htmlFor="circleci-secretpath">密钥路径</FieldLabel>
                 <SecretPathInput
                   {...field}
                   environment={selectedEnvironment.slug}
@@ -218,7 +218,7 @@ export const CircleCIConfigurePage = () => {
             name="targetOrg"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="circleci-targetorg">CircleCI Organization</FieldLabel>
+                <FieldLabel htmlFor="circleci-targetorg">CircleCI 组织</FieldLabel>
                 <Combobox
                   includeMissingSelectedOptions={false}
                   isClearable={false}
@@ -240,8 +240,8 @@ export const CircleCIConfigurePage = () => {
                   options={circleCIOrganizations}
                   placeholder={
                     circleCIOrganizations?.length
-                      ? "Select an organization..."
-                      : "No organizations found..."
+                      ? "选择组织..."
+                      : "未找到任何组织..."
                   }
                   isDisabled={!circleCIOrganizations?.length}
                   id="circleci-targetorg"
@@ -259,7 +259,7 @@ export const CircleCIConfigurePage = () => {
             name="scope"
             render={({ field: { onChange, ...field }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="circleci-scope">Scope</FieldLabel>
+                <FieldLabel htmlFor="circleci-scope">范围</FieldLabel>
                 <Select
                   defaultValue={field.value}
                   onValueChange={(e) => {
@@ -275,8 +275,8 @@ export const CircleCIConfigurePage = () => {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={CircleCiScope.Project}>Project</SelectItem>
-                    <SelectItem value={CircleCiScope.Context}>Context</SelectItem>
+                    <SelectItem value={CircleCiScope.Project}>项目</SelectItem>
+                    <SelectItem value={CircleCiScope.Context}>上下文</SelectItem>
                   </SelectContent>
                 </Select>
                 {Boolean(error) && (
@@ -302,8 +302,8 @@ export const CircleCIConfigurePage = () => {
                     options={selectedOrganizationEntry?.contexts}
                     placeholder={
                       selectedOrganizationEntry.contexts?.length
-                        ? "Select a context..."
-                        : "No contexts found..."
+                        ? "选择上下文..."
+                        : "未找到上下文..."
                     }
                     isDisabled={!selectedOrganizationEntry.contexts?.length}
                     id="circleci-targetcontext"
@@ -323,7 +323,7 @@ export const CircleCIConfigurePage = () => {
               name="targetProject"
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="circleci-targetproject">CircleCI Project</FieldLabel>
+                  <FieldLabel htmlFor="circleci-targetproject">CircleCI 项目</FieldLabel>
                   <Combobox
                     includeMissingSelectedOptions={false}
                     isClearable={false}
@@ -334,8 +334,8 @@ export const CircleCIConfigurePage = () => {
                     options={selectedOrganizationEntry?.projects}
                     placeholder={
                       selectedOrganizationEntry.projects?.length
-                        ? "Select a project..."
-                        : "No projects found..."
+                        ? "选择项目..."
+                        : "未找到项目..."
                     }
                     isDisabled={!selectedOrganizationEntry.projects?.length}
                     id="circleci-targetproject"
@@ -357,7 +357,7 @@ export const CircleCIConfigurePage = () => {
             isDisabled={isCreatingIntegration}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>

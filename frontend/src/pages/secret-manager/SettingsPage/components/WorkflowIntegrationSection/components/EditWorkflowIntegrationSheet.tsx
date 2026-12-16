@@ -26,9 +26,9 @@ export const EditWorkflowIntegrationSheet = ({ isOpen, onClose, integration }: P
       <SheetContent className="sm:max-w-lg">
         <div className="flex h-full min-h-0 flex-col">
           <SheetHeader>
-            <SheetTitle>Edit {platformLabel} Integration</SheetTitle>
+            <SheetTitle>编辑 {platformLabel} 集成</SheetTitle>
             <SheetDescription>
-              Choose which events send notifications to {platformLabel}.
+              选择哪些事件发送通知至 {platformLabel}.
             </SheetDescription>
           </SheetHeader>
           {integration === WorkflowIntegrationPlatform.SLACK && (

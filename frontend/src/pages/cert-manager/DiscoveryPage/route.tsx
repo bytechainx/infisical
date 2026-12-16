@@ -18,7 +18,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Certificate Discovery"
+          label: "证书发现"
         }
       ]
     };

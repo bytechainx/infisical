@@ -23,7 +23,7 @@ export const DeleteKmipClientModal = ({ isOpen, onOpenChange, kmipClient }: Prop
     });
 
     createNotification({
-      text: "KMIP client successfully deleted",
+      text: "已成功删除 KMIP 客户端",
       type: "success"
     });
 
@@ -33,11 +33,11 @@ export const DeleteKmipClientModal = ({ isOpen, onOpenChange, kmipClient }: Prop
   return (
     <ConfirmationAlertDialog
       isOpen={isOpen}
-      title={`Delete KMIP Client ${name}?`}
+      title={`删除 KMIP 客户端 ${name}？`}
       description={
         <Alert variant="danger" appearance="borderless">
           <AlertDescription>
-            This permanently removes the KMIP client {name}. This cannot be undone.
+            此操作将永久移除该 KMIP 客户端 {name}。此操作无法撤销。
           </AlertDescription>
         </Alert>
       }

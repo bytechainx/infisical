@@ -196,14 +196,14 @@ const TokenFields = <D extends TokenDraft>({
 }) => {
   return (
     <>
-      <Group legend="Access tokens">
+      <Group legend="访问令牌">
         {!hideTtl && (
           <>
             <DurationField
               name="accessTokenTTL"
-              label="Access token TTL"
+              label="访问令牌有效期"
               placeholder="30"
-              description={`Max: ${secondsLabel(maxTtl)}.`}
+              description={`最大值：${secondsLabel(maxTtl)}。`}
               amount={draft.accessTokenTTL}
               unit={draft.accessTokenTTLUnit}
               options={SECONDS_DURATION_UNIT_OPTIONS}
@@ -215,9 +215,9 @@ const TokenFields = <D extends TokenDraft>({
             />
             <DurationField
               name="accessTokenMaxTTL"
-              label="Access token max TTL"
+              label="访问令牌最长有效期"
               placeholder="30"
-              description={`Max: ${secondsLabel(maxTtl)}. 0 means no maximum: tokens can be renewed indefinitely.`}
+              description={`最大值：${secondsLabel(maxTtl)}。0 表示无上限：令牌可无限期续订。`}
               amount={draft.accessTokenMaxTTL}
               unit={draft.accessTokenMaxTTLUnit}
               options={SECONDS_DURATION_UNIT_OPTIONS}
@@ -231,20 +231,20 @@ const TokenFields = <D extends TokenDraft>({
         )}
         <TextField
           name="accessTokenNumUsesLimit"
-          label="Access token max number of uses"
+          label="访问令牌最大使用次数"
           type="number"
           optional
-          placeholder="Unlimited uses"
+          placeholder="无限次使用"
           value={draft.accessTokenNumUsesLimit}
           onChange={(accessTokenNumUsesLimit) => set({ accessTokenNumUsesLimit } as Partial<D>)}
         />
         {extraTokenFields}
       </Group>
-      <Group legend="Trusted IPs">
+      <Group legend="受信任 IP">
         {extraIps}
         <TrustedIpsField
           name="accessTokenTrustedIps"
-          label="Access token trusted IPs"
+          label="访问令牌可信 IP"
           placeholder="0.0.0.0/0"
           validate={ipTagError}
           values={draft.accessTokenTrustedIps}
@@ -315,9 +315,9 @@ const lockoutErrors = (draft: LockoutDraft): FieldErrors => {
 };
 
 const UNITS = [
-  { value: "s", label: "Seconds" },
-  { value: "m", label: "Minutes" },
-  { value: "h", label: "Hours" }
+  { value: "s", label: "秒" },
+  { value: "m", label: "分钟" },
+  { value: "h", label: "小时" }
 ];
 
 const LockoutFields = <D extends LockoutDraft>({
@@ -327,11 +327,11 @@ const LockoutFields = <D extends LockoutDraft>({
   draft: D;
   set: (patch: Partial<D>) => void;
 }) => (
-  <Group legend="Lockout">
+  <Group legend="锁定">
     <SwitchField
       name="lockoutEnabled"
-      label="Lockout"
-      description={`Blocks logins for ${draft.lockoutDurationValue}${draft.lockoutDurationUnit} after ${draft.lockoutThreshold} failures in a row.`}
+      label="锁定"
+      description={`连续失败 ${draft.lockoutThreshold} 次后，禁止登录 ${draft.lockoutDurationValue}${draft.lockoutDurationUnit}。`}
       checked={draft.lockoutEnabled}
       onChange={(lockoutEnabled) => set({ lockoutEnabled } as Partial<D>)}
     />
@@ -339,7 +339,7 @@ const LockoutFields = <D extends LockoutDraft>({
       <>
         <TextField
           name="lockoutThreshold"
-          label="Lockout threshold"
+          label="锁定阈值"
           type="number"
           value={draft.lockoutThreshold}
           onChange={(lockoutThreshold) => set({ lockoutThreshold } as Partial<D>)}
@@ -347,30 +347,30 @@ const LockoutFields = <D extends LockoutDraft>({
         <div className={css.split}>
           <TextField
             name="lockoutDurationValue"
-            label="Lockout duration"
+            label="锁定时长"
             type="number"
             value={draft.lockoutDurationValue}
             onChange={(lockoutDurationValue) => set({ lockoutDurationValue } as Partial<D>)}
           />
           <SelectField
             name="lockoutDurationUnit"
-            label="Lockout duration unit"
+            label="锁定时长单位"
             value={draft.lockoutDurationUnit}
-            options={[...UNITS, { value: "d", label: "Days" }]}
+            options={[...UNITS, { value: "d", label: "天" }]}
             onChange={(lockoutDurationUnit) => set({ lockoutDurationUnit } as Partial<D>)}
           />
         </div>
         <div className={css.split}>
           <TextField
             name="lockoutCounterResetValue"
-            label="Lockout counter reset"
+            label="锁定计数器重置"
             type="number"
             value={draft.lockoutCounterResetValue}
             onChange={(lockoutCounterResetValue) => set({ lockoutCounterResetValue } as Partial<D>)}
           />
           <SelectField
             name="lockoutCounterResetUnit"
-            label="Lockout counter reset unit"
+            label="锁定计数器重置单位"
             value={draft.lockoutCounterResetUnit}
             options={UNITS}
             onChange={(lockoutCounterResetUnit) => set({ lockoutCounterResetUnit } as Partial<D>)}
@@ -403,15 +403,15 @@ const TemplateField = ({
   );
   if (!templates.length && !value) return null;
   const options = [
-    { value: CUSTOM, label: "Custom configuration" },
+    { value: CUSTOM, label: "自定义配置" },
     ...templates.map((template) => ({ value: template.id, label: template.name }))
   ];
   if (value && !templates.some((template) => template.id === value))
-    options.push({ value, label: "Linked template" });
+    options.push({ value, label: "已关联模板" });
   return (
     <SelectField
       name="templateId"
-      label="Auth template"
+      label="身份验证模板"
       value={value || CUSTOM}
       options={options}
       onChange={(next) => onChange(next === CUSTOM ? "" : next)}
@@ -447,11 +447,11 @@ const GatewayField = ({
   return (
     <SelectField
       name="gatewayId"
-      label={required ? "Gateway" : "Gateway (optional)"}
-      placeholder="Select a gateway or gateway pool"
+      label={required ? "网关" : "网关（可选）"}
+      placeholder="选择网关或网关池"
       value={required && value === NO_GATEWAY ? "" : value}
       options={[
-        ...(required ? [] : [{ value: NO_GATEWAY, label: "No gateway" }]),
+        ...(required ? [] : [{ value: NO_GATEWAY, label: "无网关" }]),
         ...gateways.map((gateway) => ({ value: `gateway:${gateway.id}`, label: gateway.name })),
         ...pools.map((pool) => ({
           value: `pool:${pool.id}`,
@@ -600,9 +600,9 @@ const universal = define<IdentityUniversalAuth, UniversalDraft>({
         extraTokenFields={
           <DurationField
             name="accessTokenPeriod"
-            label="Access token period"
+            label="访问令牌有效期"
             placeholder="0"
-            description="Tokens renew indefinitely each period and ignore the TTL. Set to 0 to use TTL expiration."
+            description="令牌在每个周期内无限续期并忽略 TTL。设为 0 则按 TTL 过期。"
             amount={draft.accessTokenPeriod}
             unit={draft.accessTokenPeriodUnit}
             options={SECONDS_DURATION_UNIT_OPTIONS}
@@ -614,7 +614,7 @@ const universal = define<IdentityUniversalAuth, UniversalDraft>({
         extraIps={
           <TrustedIpsField
             name="clientSecretTrustedIps"
-            label="Client secret trusted IPs"
+            label="客户端密钥受信任 IP"
             placeholder="0.0.0.0/0"
             validate={ipTagError}
             values={draft.clientSecretTrustedIps}
@@ -658,8 +658,8 @@ type KubernetesDraft = TokenDraft & {
 };
 
 const REVIEW_MODES = [
-  { value: IdentityKubernetesAuthTokenReviewMode.Api, label: "Manual token reviewer JWT (API)" },
-  { value: IdentityKubernetesAuthTokenReviewMode.Gateway, label: "Gateway as reviewer" }
+  { value: IdentityKubernetesAuthTokenReviewMode.Api, label: "手动令牌审核者 JWT (API)" },
+  { value: IdentityKubernetesAuthTokenReviewMode.Gateway, label: "网关作为审核者" }
 ];
 
 const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
@@ -729,7 +729,7 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
       Boolean(ctx.config?.hasTokenReviewerJwt || ctx.config?.isTokenReviewerJwtTemplateSourced);
     return (
       <>
-        <Group legend="Configuration">
+        <Group legend="配置">
           <TemplateField
             authMethod={MachineIdentityAuthMethod.KUBERNETES}
             value={draft.templateId}
@@ -739,7 +739,7 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
             <>
               <SelectField
                 name="tokenReviewMode"
-                label="Token review mode"
+                label="令牌审核模式"
                 value={draft.tokenReviewMode}
                 options={REVIEW_MODES}
                 onChange={(mode) =>
@@ -756,18 +756,18 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
                 <>
                   <TextField
                     name="kubernetesHost"
-                    label="Kubernetes host / base Kubernetes API URL"
+                    label="Kubernetes 主机 / 基础 Kubernetes API URL"
                     placeholder="https://my-example-k8s-api-host.com"
                     value={draft.kubernetesHost}
                     onChange={(kubernetesHost) => set({ kubernetesHost })}
                   />
                   <TextField
                     name="tokenReviewerJwt"
-                    label="Token reviewer JWT"
+                    label="令牌审查 JWT"
                     type="password"
                     optional
-                    placeholder={keepsJwt ? "Leave empty to keep the current JWT" : ""}
-                    description="Without one, each client's own token reviews itself."
+                    placeholder={keepsJwt ? "留空以保留当前 JWT" : ""}
+                    description="若未配置，则由每个客户端自身的令牌进行自我校验。"
                     value={draft.tokenReviewerJwt}
                     onChange={(tokenReviewerJwt) => set({ tokenReviewerJwt })}
                   />
@@ -776,8 +776,8 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
                       name="removeTemplateSourcedJwt"
                       label={
                         ctx.config?.isTokenReviewerJwtTemplateSourced
-                          ? "Remove the token reviewer JWT copied from the template"
-                          : "Remove the stored token reviewer JWT"
+                          ? "移除从模板复制的 Token Reviewer JWT"
+                          : "移除已存储的 Token Reviewer JWT"
                       }
                       checked={draft.removeTemplateSourcedJwt}
                       onChange={(removeTemplateSourcedJwt) =>
@@ -793,10 +793,10 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
             </>
           )}
         </Group>
-        <Group legend="Bindings">
+        <Group legend="绑定">
           <ListField
             name="allowedNamespaces"
-            label="Allowed namespaces"
+            label="允许的命名空间"
             optional
             placeholder="namespaceA, dev-*"
             values={draft.allowedNamespaces}
@@ -804,7 +804,7 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
           />
           <ListField
             name="allowedNames"
-            label="Allowed service account names"
+            label="允许的服务账户名称"
             optional
             placeholder="service-account-1-name, sa-*"
             values={draft.allowedNames}
@@ -813,7 +813,7 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
           {!draft.templateId && (
             <TextField
               name="allowedAudience"
-              label="Allowed audience"
+              label="允许的受众"
               optional
               placeholder="https://kubernetes.default.svc"
               value={draft.allowedAudience}
@@ -825,13 +825,13 @@ const kubernetes = define<IdentityKubernetesAuth, KubernetesDraft>({
           <Group legend="TLS">
             <SwitchField
               name="verifyTlsCertificate"
-              label="Verify TLS certificate"
+              label="验证 TLS 证书"
               checked={draft.verifyTlsCertificate}
               onChange={(verifyTlsCertificate) => set({ verifyTlsCertificate })}
             />
             <TextAreaField
               name="caCert"
-              label="CA certificate"
+              label="CA 证书"
               optional={!draft.verifyTlsCertificate}
               placeholder={CERT_PLACEHOLDER}
               value={draft.caCert}
@@ -902,24 +902,24 @@ const aws = define<IdentityAwsAuth, AwsDraft>({
   }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <ListField
           name="allowedPrincipalArns"
-          label="Allowed principal ARNs"
+          label="允许的主体 ARN"
           placeholder="arn:aws:iam::123456789012:role/MyRoleName"
           values={draft.allowedPrincipalArns}
           onChange={(allowedPrincipalArns) => set({ allowedPrincipalArns })}
         />
         <ListField
           name="allowedAccountIds"
-          label="Allowed account IDs"
+          label="允许的账户 ID"
           placeholder="123456789012"
           values={draft.allowedAccountIds}
           onChange={(allowedAccountIds) => set({ allowedAccountIds })}
         />
         <TextField
           name="stsEndpoint"
-          label="STS endpoint"
+          label="STS 端点"
           placeholder="https://sts.amazonaws.com/"
           value={draft.stsEndpoint}
           onChange={(stsEndpoint) => set({ stsEndpoint })}
@@ -974,20 +974,20 @@ const gcp = define<IdentityGcpAuth, GcpDraft>({
   }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <SelectField
           name="type"
-          label="Type"
+          label="类型"
           value={draft.type}
           options={[
-            { value: "gce", label: "GCP ID Token Auth (recommended)" },
-            { value: "iam", label: "GCP IAM Auth" }
+            { value: "gce", label: "GCP ID Token 认证（推荐）" },
+            { value: "iam", label: "GCP IAM 认证" }
           ]}
           onChange={(type) => set({ type: type as GcpDraft["type"] })}
         />
         <ListField
           name="allowedServiceAccounts"
-          label="Allowed service account emails"
+          label="允许的服务账户邮箱"
           placeholder="test@project.iam.gserviceaccount.com"
           values={draft.allowedServiceAccounts}
           onChange={(allowedServiceAccounts) => set({ allowedServiceAccounts })}
@@ -996,14 +996,14 @@ const gcp = define<IdentityGcpAuth, GcpDraft>({
           <>
             <ListField
               name="allowedProjects"
-              label="Allowed projects"
+              label="允许的项目"
               placeholder="my-gcp-project"
               values={draft.allowedProjects}
               onChange={(allowedProjects) => set({ allowedProjects })}
             />
             <ListField
               name="allowedZones"
-              label="Allowed zones"
+              label="允许的区域"
               optional
               placeholder="us-west2-a"
               values={draft.allowedZones}
@@ -1056,24 +1056,24 @@ const azure = define<IdentityAzureAuth, AzureDraft>({
   }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <TextField
           name="tenantId"
-          label="Tenant ID"
+          label="租户 ID"
           placeholder="00000000-0000-0000-0000-000000000000"
           value={draft.tenantId}
           onChange={(tenantId) => set({ tenantId })}
         />
         <TextField
           name="resource"
-          label="Resource / audience"
+          label="资源 / 受众"
           placeholder="https://management.azure.com/"
           value={draft.resource}
           onChange={(resource) => set({ resource })}
         />
         <ListField
           name="allowedServicePrincipalIds"
-          label="Allowed service principal IDs"
+          label="允许的服务主体 ID"
           optional
           placeholder="00000000-0000-0000-0000-000000000000"
           values={draft.allowedServicePrincipalIds}
@@ -1105,10 +1105,10 @@ const aliCloud = define<IdentityAliCloudAuth, AliCloudDraft>({
   payload: (draft) => ({ ...tokenPayload(draft), allowedArns: joinList(draft.allowedArns) }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <ListField
           name="allowedArns"
-          label="Allowed ARNs"
+          label="允许的 ARN"
           placeholder="acs:ram::0000000000000000:user/user1"
           values={draft.allowedArns}
           onChange={(allowedArns) => set({ allowedArns })}
@@ -1147,17 +1147,17 @@ const oci = define<IdentityOciAuth, OciDraft>({
   }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <TextField
           name="tenancyOcid"
-          label="Tenancy OCID"
+          label="租户 OCID"
           placeholder="ocid1.tenancy.oc1..example"
           value={draft.tenancyOcid}
           onChange={(tenancyOcid) => set({ tenancyOcid })}
         />
         <ListField
           name="allowedUsernames"
-          label="Allowed usernames"
+          label="允许的用户名"
           optional
           placeholder="user1"
           values={draft.allowedUsernames}
@@ -1190,11 +1190,11 @@ const ClaimsFields = <D extends ClaimsDraft>({
   set: (patch: Partial<D>) => void;
   showIssuer: boolean;
 }) => (
-  <Group legend="Bindings">
+  <Group legend="绑定">
     {showIssuer && (
       <TextField
         name="boundIssuer"
-        label="Issuer"
+        label="颁发者"
         placeholder="https://token.actions.githubusercontent.com"
         value={draft.boundIssuer}
         onChange={(boundIssuer) => set({ boundIssuer } as Partial<D>)}
@@ -1202,7 +1202,7 @@ const ClaimsFields = <D extends ClaimsDraft>({
     )}
     <TextField
       name="boundSubject"
-      label="Subject"
+      label="主题"
       optional
       placeholder="repo:octo-org/octo-repo:environment:prod"
       value={draft.boundSubject}
@@ -1211,7 +1211,7 @@ const ClaimsFields = <D extends ClaimsDraft>({
     {showIssuer && (
       <TextField
         name="boundAudiences"
-        label="Audiences"
+        label="受众"
         optional
         placeholder="service1, service2"
         value={draft.boundAudiences}
@@ -1220,7 +1220,7 @@ const ClaimsFields = <D extends ClaimsDraft>({
     )}
     <PairsField
       name="boundClaims"
-      label="Claims"
+      label="声明"
       keyLabel="Claim"
       valueLabel="Claim values"
       keyPlaceholder="property"
@@ -1289,7 +1289,7 @@ const oidc = define<IdentityOidcAuth, OidcDraft>({
   },
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <TemplateField
           authMethod={MachineIdentityAuthMethod.OIDC}
           value={draft.templateId}
@@ -1299,14 +1299,14 @@ const oidc = define<IdentityOidcAuth, OidcDraft>({
           <>
             <TextField
               name="oidcDiscoveryUrl"
-              label="OIDC discovery URL"
+              label="OIDC 发现 URL"
               placeholder="https://token.actions.githubusercontent.com"
               value={draft.oidcDiscoveryUrl}
               onChange={(oidcDiscoveryUrl) => set({ oidcDiscoveryUrl })}
             />
             <TextAreaField
               name="caCert"
-              label="CA certificate"
+              label="CA 证书"
               optional
               placeholder={CERT_PLACEHOLDER}
               value={draft.caCert}
@@ -1316,10 +1316,10 @@ const oidc = define<IdentityOidcAuth, OidcDraft>({
         )}
       </Group>
       <ClaimsFields draft={draft} set={set} showIssuer={!draft.templateId} />
-      <Group legend="Claim metadata">
+      <Group legend="声明元数据">
         <PairsField
           name="claimMetadataMapping"
-          label="Claim metadata mapping"
+          label="声明元数据映射"
           keyLabel="Field name"
           valueLabel="Token claim"
           keyPlaceholder="Field name"
@@ -1389,14 +1389,14 @@ const jwt = define<IdentityJwtAuth, JwtDraft>({
   }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <SelectField
           name="configurationType"
-          label="Configuration type"
+          label="配置类型"
           value={draft.configurationType}
           options={[
             { value: IdentityJwtConfigurationType.JWKS, label: "JWKS" },
-            { value: IdentityJwtConfigurationType.STATIC, label: "Static" }
+            { value: IdentityJwtConfigurationType.STATIC, label: "静态" }
           ]}
           onChange={(type) => set({ configurationType: type as IdentityJwtConfigurationType })}
         />
@@ -1411,7 +1411,7 @@ const jwt = define<IdentityJwtAuth, JwtDraft>({
             />
             <TextAreaField
               name="jwksCaCert"
-              label="JWKS CA certificate"
+              label="JWKS CA 证书"
               optional
               placeholder={CERT_PLACEHOLDER}
               value={draft.jwksCaCert}
@@ -1421,7 +1421,7 @@ const jwt = define<IdentityJwtAuth, JwtDraft>({
         ) : (
           <TextListField
             name="publicKeys"
-            label="Public keys"
+            label="公钥"
             placeholder="-----BEGIN PUBLIC KEY----- ..."
             addLabel="Add public key"
             values={draft.publicKeys}
@@ -1530,7 +1530,7 @@ const ldap = define<IdentityLdapAuth, LdapDraft>({
   },
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Connection">
+      <Group legend="连接">
         <TemplateField
           authMethod={MachineIdentityAuthMethod.LDAP}
           value={draft.templateId}
@@ -1547,22 +1547,22 @@ const ldap = define<IdentityLdapAuth, LdapDraft>({
             />
             <TextField
               name="bindDN"
-              label="Bind DN"
+              label="绑定 DN"
               placeholder="cn=infisical,ou=Users,dc=example,dc=com"
               value={draft.bindDN}
               onChange={(bindDN) => set({ bindDN })}
             />
             <TextField
               name="bindPass"
-              label="Bind password"
+              label="绑定密码"
               type="password"
-              placeholder={ctx.isUpdate ? "Leave empty to keep the current password" : "********"}
+              placeholder={ctx.isUpdate ? "留空以保留当前密码" : "********"}
               value={draft.bindPass}
               onChange={(bindPass) => set({ bindPass })}
             />
             <TextField
               name="searchBase"
-              label="Search base / DN"
+              label="搜索基准 / DN"
               placeholder="ou=machines,dc=acme,dc=com"
               value={draft.searchBase}
               onChange={(searchBase) => set({ searchBase })}
@@ -1571,14 +1571,14 @@ const ldap = define<IdentityLdapAuth, LdapDraft>({
         )}
         <TextField
           name="searchFilter"
-          label="Search filter"
+          label="搜索过滤器"
           placeholder="(uid={{username}})"
           value={draft.searchFilter}
           onChange={(searchFilter) => set({ searchFilter })}
         />
         <TextAreaField
           name="ldapCaCertificate"
-          label="CA certificate"
+          label="CA 证书"
           optional
           readOnly={ctx.isUpdate}
           placeholder={ctx.isUpdate ? undefined : CERT_PLACEHOLDER}
@@ -1586,17 +1586,17 @@ const ldap = define<IdentityLdapAuth, LdapDraft>({
           onChange={(ldapCaCertificate) => set({ ldapCaCertificate })}
         />
       </Group>
-      <Group legend="User access">
+      <Group legend="用户访问权限">
         <SwitchField
           name="allowAnyUser"
-          label="Allow any directory user"
+          label="允许任意目录用户"
           checked={draft.allowAnyUser}
           onChange={(allowAnyUser) => set({ allowAnyUser })}
         />
         {!draft.allowAnyUser && (
           <PairsField
             name="allowedFields"
-            label="Required attributes"
+            label="必需属性"
             keyLabel="Attribute"
             valueLabel="Allowed values"
             keyPlaceholder="uid"
@@ -1672,10 +1672,10 @@ const tlsCert = define<IdentityTlsCertAuth, TlsDraft>({
   },
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <TextAreaField
           name="caCertificate"
-          label="CA certificate"
+          label="CA 证书"
           rows={6}
           placeholder={CERT_PLACEHOLDER}
           value={draft.caCertificate}
@@ -1683,7 +1683,7 @@ const tlsCert = define<IdentityTlsCertAuth, TlsDraft>({
         />
         <ListField
           name="allowedCommonNames"
-          label="Allowed common names"
+          label="允许的公用名"
           optional
           placeholder="service.example.com"
           values={draft.allowedCommonNames}
@@ -1691,7 +1691,7 @@ const tlsCert = define<IdentityTlsCertAuth, TlsDraft>({
         />
         <ListField
           name="allowedSubjectAltNames"
-          label="Allowed subject alternative names"
+          label="允许的主题备用名称"
           optional
           placeholder="URI:spiffe://example.org/svc"
           values={draft.allowedSubjectAltNames}
@@ -1699,13 +1699,13 @@ const tlsCert = define<IdentityTlsCertAuth, TlsDraft>({
         />
         <SwitchField
           name="verifyClientCertificateChain"
-          label="Verify client certificate chain"
+          label="验证客户端证书链"
           checked={draft.verifyClientCertificateChain}
           onChange={(verifyClientCertificateChain) => set({ verifyClientCertificateChain })}
         />
         <SwitchField
           name="bindAccessTokenToCertificate"
-          label="Bind access tokens to the client certificate"
+          label="将访问令牌绑定到客户端证书"
           checked={draft.bindAccessTokenToCertificate}
           onChange={(bindAccessTokenToCertificate) => set({ bindAccessTokenToCertificate })}
         />
@@ -1791,46 +1791,46 @@ const spiffe = define<IdentitySpiffeAuth, SpiffeDraft>({
   }),
   fields: ({ draft, set, ctx }) => (
     <>
-      <Group legend="Configuration">
+      <Group legend="配置">
         <TextField
           name="trustDomain"
-          label="Trust domain"
+          label="信任域"
           placeholder="example.org"
           value={draft.trustDomain}
           onChange={(trustDomain) => set({ trustDomain })}
         />
         <ListField
           name="allowedSpiffeIds"
-          label="Allowed SPIFFE IDs"
+          label="允许的 SPIFFE ID"
           placeholder="spiffe://example.org/ns/*/sa/admin"
           values={draft.allowedSpiffeIds}
           onChange={(allowedSpiffeIds) => set({ allowedSpiffeIds })}
         />
         <ListField
           name="allowedAudiences"
-          label="Allowed audiences"
+          label="允许的受众"
           placeholder="aud1"
           values={draft.allowedAudiences}
           onChange={(allowedAudiences) => set({ allowedAudiences })}
         />
       </Group>
-      <Group legend="Trust bundle">
+      <Group legend="信任捆绑包">
         <SelectField
           name="profile"
-          label="Trust bundle profile"
+          label="信任包配置文件"
           value={draft.profile}
           options={[
-            { value: SpiffeTrustBundleProfile.STATIC, label: "Static" },
-            { value: SpiffeTrustBundleProfile.HTTPS_WEB_BUNDLE, label: "HTTPS web bundle" }
+            { value: SpiffeTrustBundleProfile.STATIC, label: "静态" },
+            { value: SpiffeTrustBundleProfile.HTTPS_WEB_BUNDLE, label: "HTTPS Web 捆绑包" }
           ]}
           onChange={(profile) => set({ profile: profile as SpiffeTrustBundleProfile })}
         />
         {draft.profile === SpiffeTrustBundleProfile.STATIC ? (
           <TextAreaField
             name="bundle"
-            label="CA bundle JWKS"
+            label="CA Bundle JWKS"
             rows={6}
-            placeholder="Paste the output of spire-server bundle show -format spiffe"
+            placeholder="粘贴 spire-server bundle show -format spiffe 的输出"
             value={draft.bundle}
             onChange={(bundle) => set({ bundle })}
           />
@@ -1838,14 +1838,14 @@ const spiffe = define<IdentitySpiffeAuth, SpiffeDraft>({
           <>
             <TextField
               name="endpointUrl"
-              label="Bundle endpoint URL"
+              label="Bundle 端点 URL"
               placeholder="https://spire-server:8443"
               value={draft.endpointUrl}
               onChange={(endpointUrl) => set({ endpointUrl })}
             />
             <TextAreaField
               name="bundleCaCert"
-              label="Root CA certificate"
+              label="根 CA 证书"
               optional
               placeholder={CERT_PLACEHOLDER}
               value={draft.bundleCaCert}
@@ -1853,7 +1853,7 @@ const spiffe = define<IdentitySpiffeAuth, SpiffeDraft>({
             />
             <TextField
               name="refreshHintSeconds"
-              label="Bundle refresh hint (seconds)"
+              label="Bundle 刷新提示（秒）"
               type="number"
               placeholder="3600"
               value={draft.refreshHintSeconds}

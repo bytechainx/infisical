@@ -68,8 +68,8 @@ export const RecordingConnectionPicker = ({
     value: options.find((option) => option.id === value) ?? null,
     isLoading: isPending,
     isError,
-    placeholder: includeNone ? "None" : "Select a connection...",
-    emptyMessage: `No ${appNames} connections found`,
+    placeholder: includeNone ? "无" : "选择一个连接...",
+    emptyMessage: `未找到 ${appNames} 连接`,
     getOptionValue: (option: TOption) => option.id,
     getOptionLabel: (option: TOption) => option.name,
     getOptionGroup:

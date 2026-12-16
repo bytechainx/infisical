@@ -38,17 +38,17 @@ export const CaCrossSignedCertDetails = ({ crossSignedCert, summary }: Props) =>
         <div className="grid grid-cols-2 gap-4">
           <DetailGroup>
             <Detail>
-              <DetailLabel>Signed By</DetailLabel>
+              <DetailLabel>签名者</DetailLabel>
               <DetailValue className="break-words">{summary.issuerName}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Not Before</DetailLabel>
+              <DetailLabel>有效期自</DetailLabel>
               <DetailValue>{formatCertificateDate(summary.notBefore)}</DetailValue>
             </Detail>
           </DetailGroup>
           <DetailGroup>
             <Detail>
-              <DetailLabel>Status</DetailLabel>
+              <DetailLabel>状态</DetailLabel>
               <DetailValue>
                 <Badge variant={status.variant}>
                   <status.Icon />
@@ -57,13 +57,13 @@ export const CaCrossSignedCertDetails = ({ crossSignedCert, summary }: Props) =>
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Not After</DetailLabel>
+              <DetailLabel>有效期至</DetailLabel>
               <DetailValue>{formatCertificateDate(summary.notAfter)}</DetailValue>
             </Detail>
           </DetailGroup>
         </div>
         <Detail>
-          <DetailLabel>Serial Number</DetailLabel>
+          <DetailLabel>序列号</DetailLabel>
           <DetailValue className="flex items-center gap-2 font-mono text-xs break-all">
             {crossSignedCert.serialNumber.toUpperCase()}
             <CopyButton
@@ -74,7 +74,7 @@ export const CaCrossSignedCertDetails = ({ crossSignedCert, summary }: Props) =>
         </Detail>
         {summary.chainRootName && (
           <Detail>
-            <DetailLabel>Chain Root</DetailLabel>
+            <DetailLabel>证书链根</DetailLabel>
             <DetailValue>{summary.chainRootName}</DetailValue>
           </Detail>
         )}

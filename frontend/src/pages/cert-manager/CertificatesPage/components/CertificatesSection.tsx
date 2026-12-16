@@ -117,7 +117,7 @@ export const CertificatesSection = ({
 
       if (!options?.pkcs12?.password || !options?.pkcs12?.alias) {
         createNotification({
-          text: "Password and alias are required for PKCS12 export",
+          text: "导出 PKCS12 需要提供密码和别名",
           type: "error"
         });
         return;
@@ -131,12 +131,12 @@ export const CertificatesSection = ({
         });
 
         createNotification({
-          text: "PKCS12 certificate downloaded successfully",
+          text: "PKCS12 证书下载成功",
           type: "success"
         });
       } catch (error) {
         createNotification({
-          text: error instanceof Error ? error.message : "Failed to download PKCS12 certificate",
+          text: error instanceof Error ? error.message : "下载 PKCS12 证书失败",
           type: "error"
         });
       }
@@ -170,19 +170,19 @@ export const CertificatesSection = ({
     <Card className="mb-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-x-2">
-          Certificates
+          证书
           {applicationId && <DocumentationLinkBadge href={PkiDocsUrls.applications.certificates} />}
         </CardTitle>
         <CardDescription>
           {applicationId
-            ? "Filter, view, and manage certificates across this application."
-            : "View, filter, and manage all certificates."}
+            ? "筛选、查看并管理此应用中的所有证书。"
+            : "查看、筛选和管理所有证书。"}
         </CardDescription>
         {applicationId && canImportIntoApplication && (
           <CardAction>
             <Button variant="outline" onClick={() => handlePopUpOpen("certificateImport")}>
               <ImportIcon />
-              Import
+              导入
             </Button>
           </CardAction>
         )}
@@ -199,7 +199,7 @@ export const CertificatesSection = ({
                   disabled={!isAllowed}
                 >
                   <ImportIcon />
-                  Import
+                  导入
                 </Button>
               )}
             </ProjectPermissionCan>
@@ -247,7 +247,7 @@ export const CertificatesSection = ({
           title={
             deleteCertificateData
               ? getCertificateDeletionTitle(deleteCertificateData)
-              : "Delete Certificate?"
+              : "删除证书？"
           }
           description={
             <>

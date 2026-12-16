@@ -48,7 +48,7 @@ const CrlUrlRow = ({
         />
       </InlineGrow>
       <Button variant="outline" size="icon" icon="trash" iconOnly onClick={onRemove}>
-        Remove URL
+        移除 URL
       </Button>
     </Inline>
   </Field>
@@ -67,12 +67,12 @@ export const CrlUrlsField = ({
 }) => (
   <Field
     group
-    label="CRL distribution points"
+    label="CRL 分发点"
     optional
     description={
       locked
-        ? "Custom CRL distribution points are on the Enterprise plan."
-        : `Backup CRL URLs embedded in issued certificates. Up to ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} URLs.`
+        ? "自定义 CRL 分发点仅限企业版方案使用。"
+        : `嵌入在已签发证书中的备用 CRL URL。最多 ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} 个 URL。`
     }
     wide
   >
@@ -97,7 +97,7 @@ export const CrlUrlsField = ({
           disabledReason={addUrlBlock(locked, urls.length)}
           onClick={() => onChange([...urls, { id: crypto.randomUUID(), value: "" }])}
         >
-          Add URL
+          添加 URL
         </Button>
       </div>
     </Stack>
@@ -112,9 +112,9 @@ const useCrlValidityGate = (locked: boolean) => {
       intent: {
         ...CertificateRevocationListsUpgradeIntent,
         upgradeLabel: "Unlock CRL validity",
-        title: "Set CRL validity",
+        title: "设置 CRL 有效期",
         description:
-          "Custom CRL validity is included with the Enterprise plan. Review the plan to continue."
+          "Enterprise 套餐包含自定义 CRL 有效期功能。请查看套餐以继续。"
       },
       paywallKey: "cert-manager.ca-crl-validity"
     });
@@ -143,17 +143,17 @@ export const CrlValidityField = ({
     <Field
       label={
         <Inline gap={8} align="center">
-          CRL validity (days)
+          CRL 有效期（天）
           {locked && (
             <Badge size="sm" tone="info">
-              Enterprise
+              企业版
             </Badge>
           )}
         </Inline>
       }
       description={
         disabledReason ??
-        `How long each CRL is valid, from ${MIN_CRL_VALIDITY_DAYS} to ${MAX_CRL_VALIDITY_DAYS} days. It is regenerated before it expires.`
+        `每个 CRL 的有效期，范围为 ${MIN_CRL_VALIDITY_DAYS} 至 ${MAX_CRL_VALIDITY_DAYS} 天。过期前会重新生成。`
       }
       error={error}
     >
@@ -173,7 +173,7 @@ export const CrlValidityField = ({
         />
         {canReset && (
           <Button variant="outline" onClick={() => onChange(String(DEFAULT_CRL_VALIDITY_DAYS))}>
-            {`Reset to ${DEFAULT_CRL_VALIDITY_DAYS} days`}
+            {`重置为 ${DEFAULT_CRL_VALIDITY_DAYS} 天`}
           </Button>
         )}
       </Inline>

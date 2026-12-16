@@ -12,8 +12,8 @@ export const DeleteDiscoveryModal = ({ isOpen, onOpenChange, onConfirm, discover
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete discovery job "${discoveryName}"?`}
-      description="This action will also remove all associated scan history."
+      title={`删除发现任务“${discoveryName}”？`}
+      description="此操作还将移除所有关联的扫描历史记录。"
       confirmKey="confirm"
       onConfirm={onConfirm}
     />

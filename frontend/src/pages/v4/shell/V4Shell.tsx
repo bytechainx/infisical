@@ -267,9 +267,9 @@ export const V4Shell = ({
       </Badge>
     ) : undefined,
     switcher: {
-      label: "Switch organization",
+      label: "切换组织",
       searchable: true,
-      placeholder: "Search organizations",
+      placeholder: "搜索组织",
       maxHeight: 400,
       options: session.organizations.flatMap((entry) => [
         {
@@ -289,7 +289,7 @@ export const V4Shell = ({
       actions: [
         ...subOrgSwitcher.actions,
         {
-          label: "Organization settings",
+          label: "组织设置",
           icon: "settings",
           onSelect: () => go(`${base}/settings`)
         }
@@ -305,7 +305,7 @@ export const V4Shell = ({
     media: <Icon name={product.icon} />,
     href: resolve(`${base}${productHome(product)}`),
     switcher: {
-      label: "Switch product",
+      label: "切换产品",
       options: products
         .filter((option) => !hidden.has(option.type))
         .map((option) => ({
@@ -325,7 +325,7 @@ export const V4Shell = ({
           media: <Icon name={product.folder} />,
           href: resolve(`${base}${projectHome(product.type, at.projectId)}`),
           switcher: {
-            label: "Switch project",
+            label: "切换项目",
             options: session.projects
               .filter((entry) => entry.type === product.type)
               .map((entry) => ({
@@ -359,12 +359,12 @@ export const V4Shell = ({
       ];
 
   let content = children;
-  if (switching) content = <Loader size="page" label="Loading organization" />;
+  if (switching) content = <Loader size="page" label="正在加载组织" />;
   else if (adminOnlyPage && certManagerAdmin.isPending)
     content = (
       <>
         <PageTitle title={adminOnlyPage.label} />
-        <Loader size="page" label="Checking access" />
+        <Loader size="page" label="正在检查访问权限" />
       </>
     );
   else if (adminOnlyPage && certManagerAdmin.denied)
@@ -396,7 +396,7 @@ export const V4Shell = ({
                 breadcrumb={breadcrumb}
                 notifications={{ unread: inbox.unread, onClick: inbox.toggle }}
                 actions={chrome.topBarActions}
-                search={{ onClick: () => setPaletteOpen(true), label: "Search" }}
+                search={{ onClick: () => setPaletteOpen(true), label: "搜索" }}
                 account={chrome.account}
               />
             </PopoverAnchor>
@@ -404,7 +404,7 @@ export const V4Shell = ({
           </Popover>
           <Sidebar
             className={styles.sidebar}
-            label="Main"
+            label="主要"
             sections={shown.sections}
             scope={
               parent && {

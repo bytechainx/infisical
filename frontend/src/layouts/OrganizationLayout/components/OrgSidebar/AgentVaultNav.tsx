@@ -86,23 +86,23 @@ export const AgentVaultNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Subm
   const setupProgress = useAgentVaultSetupProgress();
 
   const accessItems: NavItem[] = [
-    { label: "Sessions", icon: IdCard, pathSuffix: "sessions" },
-    { label: "Access Bundles", icon: Package, pathSuffix: "access-bundles" },
+    { label: "会话", icon: IdCard, pathSuffix: "sessions" },
+    { label: "访问包", icon: Package, pathSuffix: "access-bundles" },
     {
-      label: "Services",
+      label: "服务",
       icon: Plug,
       pathSuffix: "services",
       alertVariant: needsSetup ? "warning" : undefined
     },
-    { label: "Variables", icon: Braces, pathSuffix: "variables", hidden: !hasVariables },
+    { label: "变量", icon: Braces, pathSuffix: "variables", hidden: !hasVariables },
     {
-      label: "Skills",
+      label: "技能",
       icon: BookOpenText,
       pathSuffix: "skills",
       hidden: !canManageAgentVaultSkills(permission)
     },
     {
-      label: "Hooks",
+      label: "钩子",
       icon: Webhook,
       pathSuffix: "hooks",
       hidden: !permission.can(
@@ -113,8 +113,8 @@ export const AgentVaultNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Subm
   ];
 
   const infrastructureItems: NavItem[] = [
-    { label: "Proxies", icon: Server, pathSuffix: "proxies" },
-    { label: "MCP Gateways", icon: Globe, pathSuffix: "mcp-gateways" }
+    { label: "代理", icon: Server, pathSuffix: "proxies" },
+    { label: "MCP 网关", icon: Globe, pathSuffix: "mcp-gateways" }
   ];
 
   let settingsAlert: NavItem["alertVariant"];
@@ -127,15 +127,15 @@ export const AgentVaultNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Subm
 
   const administrationItems: NavItem[] = [
     {
-      label: "Access Control",
+      label: "访问控制",
       icon: Shield,
       pathSuffix: "access-management",
       activeMatch: /\/access-management|\/groups\/|\/identities\/|\/members\/|\/roles\//,
       hidden: !canReadMembers
     },
-    { label: "Audit Logs", icon: FileText, pathSuffix: "audit-logs", hidden: !canReadAuditLogs },
+    { label: "审计日志", icon: FileText, pathSuffix: "audit-logs", hidden: !canReadAuditLogs },
     {
-      label: "Settings",
+      label: "设置",
       icon: Settings,
       pathSuffix: "settings",
       alertVariant: canReadSessionLogSettings ? settingsAlert : undefined,
@@ -148,10 +148,10 @@ export const AgentVaultNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Subm
   return (
     <>
       <ProjectNavList items={accessItems} onSubmenuOpen={onSubmenuOpen} />
-      <SidebarCollapsibleGroup label="Infrastructure">
+      <SidebarCollapsibleGroup label="基础设施">
         <ProjectNavList items={infrastructureItems} onSubmenuOpen={onSubmenuOpen} />
       </SidebarCollapsibleGroup>
-      <SidebarCollapsibleGroup label="Administration">
+      <SidebarCollapsibleGroup label="管理">
         <ProjectNavList items={administrationItems} onSubmenuOpen={onSubmenuOpen} />
       </SidebarCollapsibleGroup>
       <div className="mt-auto" />
@@ -162,12 +162,12 @@ export const AgentVaultNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Subm
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              tooltip="Setup Steps"
+              tooltip="设置步骤"
               className="text-xs text-muted [&_svg]:size-3.5"
               onClick={setupProgress.restore}
             >
               <ListChecks className="mb-px" />
-              <span>Setup Steps</span>
+              <span>设置步骤</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         )}
@@ -175,12 +175,12 @@ export const AgentVaultNav = ({ onSubmenuOpen }: { onSubmenuOpen: (submenu: Subm
           <SidebarMenuButton
             size="lg"
             closeOnMobile
-            tooltip="About Agent Vault"
+            tooltip="关于 Agent Vault"
             className="text-xs text-muted [&_svg]:size-3.5"
             onClick={() => setIsIntroOpen(true)}
           >
             <Info className="mb-px" />
-            <span>About Agent Vault</span>
+            <span>关于 Agent Vault</span>
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

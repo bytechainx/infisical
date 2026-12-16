@@ -15,25 +15,25 @@ type TFieldMappings = {
 const MAPPED_FIELDS = [
   {
     key: "certificate",
-    label: "Certificate field",
+    label: "证书字段",
     content: "certificate",
     fallback: "certificate"
   },
   {
     key: "privateKey",
-    label: "Private key field",
+    label: "私钥字段",
     content: "private key",
     fallback: "private_key"
   },
   {
     key: "certificateChain",
-    label: "Certificate chain field",
+    label: "证书链字段",
     content: "certificate chain",
     fallback: "certificate_chain"
   },
   {
     key: "caCertificate",
-    label: "CA certificate field",
+    label: "CA 证书字段",
     content: "CA certificate",
     fallback: "ca_certificate"
   }
@@ -65,7 +65,7 @@ export function PkiSyncFieldMappingsFields({ destination }: { destination?: PkiS
         ))}
       </Grid>
       <CodeBlock
-        label="Preview"
+        label="预览"
         language="json"
         code={`{
   "id": "certificate-item-name",

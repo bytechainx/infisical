@@ -45,27 +45,27 @@ export const SetupChecklist = ({ progress }: Props) => {
   const steps: Step[] = [
     {
       step: AgentVaultSetupStep.Proxy,
-      title: "Set Up a Proxy or MCP Gateway",
+      title: "配置代理或 MCP 网关",
       description: proxyStepDescription,
       isComplete: hasConnectedProxyOrMcpGateway
     },
     {
       step: AgentVaultSetupStep.AccessBundle,
-      title: "Create an Access Bundle",
-      description: "A bundle groups the services an agent can reach.",
+      title: "创建访问包",
+      description: "服务包用于将代理可访问的服务进行分组。",
       isComplete: Boolean(newestBundle)
     },
     {
       step: AgentVaultSetupStep.Service,
-      title: "Add a Service",
-      description: "Name an API the agent can call and the credential to attach.",
+      title: "添加服务",
+      description: "命名代理可调用的 API 及要附加的凭据。",
       isComplete: hasService,
       isBlocked: !newestBundle
     },
     {
       step: AgentVaultSetupStep.Session,
-      title: "Create a Session",
-      description: "Get a token an agent runs with.",
+      title: "创建会话",
+      description: "获取 Agent 运行所需的令牌。",
       isComplete: hasSession,
       isBlocked: !newestBundle
     }
@@ -78,9 +78,9 @@ export const SetupChecklist = ({ progress }: Props) => {
   return (
     <div className="mx-2 mb-1 rounded-md border border-border bg-container p-3 group-data-[collapsible=icon]:hidden">
       <div className="flex items-center gap-2">
-        <span className="flex-1 text-sm font-medium">Get Started</span>
+        <span className="flex-1 text-sm font-medium">开始使用</span>
         <span className="text-xs text-muted">
-          {completedCount} of {steps.length}
+          {completedCount} 共 {steps.length}
         </span>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -88,18 +88,18 @@ export const SetupChecklist = ({ progress }: Props) => {
               variant="ghost"
               size="xs"
               className="-mr-1"
-              aria-label="Hide setup steps"
+              aria-label="隐藏设置步骤"
               onClick={progress.dismiss}
             >
               <XIcon />
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent side="right">Hide Setup Steps</TooltipContent>
+          <TooltipContent side="right">隐藏设置步骤</TooltipContent>
         </Tooltip>
       </div>
       <div
         role="progressbar"
-        aria-label="Setup progress"
+        aria-label="设置进度"
         aria-valuemin={0}
         aria-valuemax={steps.length}
         aria-valuenow={completedCount}
@@ -139,7 +139,7 @@ export const SetupChecklist = ({ progress }: Props) => {
                       isNext ? "font-medium text-foreground" : "text-muted"
                     )}
                   >
-                    <span className="sr-only">{step.isComplete ? "Done: " : "To do: "}</span>
+                    <span className="sr-only">{step.isComplete ? "已完成：" : "待办："}</span>
                     {step.title}
                   </span>
                   {isNext && <span className="text-2xs text-muted">{step.description}</span>}

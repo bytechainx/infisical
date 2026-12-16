@@ -8,7 +8,7 @@ export const V4NotFoundPage = () => {
   const { homeHref } = useErrorContext();
   return (
     <>
-      <PageTitle title="Page not found" />
+      <PageTitle title="页面未找到" />
       <ErrorState preset="not-found" homeHref={homeHref} />
     </>
   );

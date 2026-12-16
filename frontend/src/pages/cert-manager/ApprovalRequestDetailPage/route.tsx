@@ -32,7 +32,7 @@ export const Route = createFileRoute(
     const requestsTab = search.policyType && REQUESTS_TAB_BY_POLICY_TYPE[search.policyType];
     const parent = requestsTab
       ? {
-          label: "Requests",
+          label: "请求",
           link: linkOptions({
             to: "/organizations/$orgId/cert-manager/requests",
             params: { orgId: params.orgId },
@@ -40,7 +40,7 @@ export const Route = createFileRoute(
           })
         }
       : {
-          label: "Approvals",
+          label: "审批",
           link: linkOptions({
             to: "/organizations/$orgId/cert-manager/approvals",
             params: { orgId: params.orgId }
@@ -51,7 +51,7 @@ export const Route = createFileRoute(
         ...context.breadcrumbs,
         parent,
         {
-          label: "Approval Request"
+          label: "审批请求"
         }
       ]
     };

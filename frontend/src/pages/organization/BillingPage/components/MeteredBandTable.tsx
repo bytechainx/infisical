@@ -21,7 +21,7 @@ export const MeteredBandTable = ({ bands, noun, highlight }: Props) => (
       >
         <span className="flex items-center gap-2 text-muted">
           {bandRangeLabel(bands, index)} {pluralizeUnit(noun)}
-          {highlight === index && <Badge variant="info">You&apos;re here</Badge>}
+          {highlight === index && <Badge variant="info">您在这里</Badge>}
         </span>
         <span className="text-foreground">{bandTableRate(band)}</span>
       </div>

@@ -131,7 +131,7 @@ export const GatewayDeploySection = ({
       if (mintSequence.current !== sequence) return;
       setMintedEnrollment({ ...result, gatewayId });
     } catch {
-      createNotification({ type: "error", text: "Failed to generate enrollment token" });
+      createNotification({ type: "error", text: "生成注册令牌失败" });
     }
   };
 
@@ -148,27 +148,27 @@ export const GatewayDeploySection = ({
       <Card className="min-w-0" aria-labelledby="gateway-deployment-title">
         <CardHeader>
           <CardTitle>
-            <h2 id="gateway-deployment-title">Deployment</h2>
+            <h2 id="gateway-deployment-title">部署</h2>
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/gateways/gateway-deployment" />
           </CardTitle>
           <CardDescription>
             {isKubernetes
-              ? "Run this gateway in your Kubernetes cluster."
-              : "Run this gateway on a target host."}
+              ? "在您的 Kubernetes 集群中运行此网关。"
+              : "在目标主机上运行此网关。"}
           </CardDescription>
           {canEditGateway && showDeploymentControls && (
             <CardAction>
-              <TabsList variant="filled" aria-label="Deployment method">
+              <TabsList variant="filled" aria-label="部署方式">
                 {isKubernetes && (
                   <>
                     <TabsTrigger value="helm">Helm</TabsTrigger>
-                    <TabsTrigger value="cli">Container command</TabsTrigger>
+                    <TabsTrigger value="cli">容器命令</TabsTrigger>
                   </>
                 )}
                 {!isKubernetes && (
                   <>
                     <TabsTrigger value="cli">CLI</TabsTrigger>
-                    <TabsTrigger value="systemd">System service</TabsTrigger>
+                    <TabsTrigger value="systemd">系统服务</TabsTrigger>
                     {isGcp && <TabsTrigger value="helm">Helm</TabsTrigger>}
                   </>
                 )}
@@ -180,27 +180,26 @@ export const GatewayDeploySection = ({
           {!canEditGateway ? (
             <Alert variant="warning" appearance="borderless">
               <LockKeyholeIcon />
-              <AlertTitle>Access restricted</AlertTitle>
+              <AlertTitle>访问受限</AlertTitle>
               <AlertDescription>
-                You don&apos;t have permission to generate gateway deployment commands.
+                您无权生成网关部署命令。
               </AlertDescription>
             </Alert>
           ) : (
             <>
               {!isCloud && (
                 <Field>
-                  <FieldLabel>Connection Mode</FieldLabel>
+                  <FieldLabel>连接模式</FieldLabel>
                   <RadioGroup value={connectionMode} onValueChange={handleConnectionModeChange}>
                     <FieldLabel htmlFor="gateway-connection-mode-direct" variant={scopeVariant}>
                       <Field orientation="horizontal">
                         <FieldContent>
                           <FieldTitle>
-                            Direct Listen
-                            <Badge variant={scopeVariant}>Recommended</Badge>
+                            直接监听
+                            <Badge variant={scopeVariant}>推荐</Badge>
                           </FieldTitle>
                           <FieldDescription>
-                            Infisical opens the connection to the gateway. Choose this when your
-                            self-hosted Infisical can reach the gateway&apos;s address.
+                            Infisical 主动向网关建立连接。当您的自托管 Infisical 可以访问网关地址时，请选择此项。
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="direct" id="gateway-connection-mode-direct" />
@@ -209,11 +208,9 @@ export const GatewayDeploySection = ({
                     <FieldLabel htmlFor="gateway-connection-mode-relay" variant={scopeVariant}>
                       <Field orientation="horizontal">
                         <FieldContent>
-                          <FieldTitle>Relay</FieldTitle>
+                          <FieldTitle>中继</FieldTitle>
                           <FieldDescription>
-                            The gateway opens the connection out to a relay. Choose this when
-                            Infisical runs outside the gateway&apos;s network, or when inbound
-                            connections to it are blocked by NAT or a firewall.
+                            网关会主动向中继建立出站连接。当 Infisical 运行在网关所在网络之外，或入站连接被 NAT 或防火墙阻断时，请选择此项。
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="relay" id="gateway-connection-mode-relay" />
@@ -225,7 +222,7 @@ export const GatewayDeploySection = ({
 
               {connectionMode === "direct" && (
                 <Field data-invalid={hasListenAddressError}>
-                  <FieldLabel htmlFor="gateway-listen-address">Listen Address</FieldLabel>
+                  <FieldLabel htmlFor="gateway-listen-address">监听地址</FieldLabel>
                   <Input
                     id="gateway-listen-address"
                     value={listenAddress}
@@ -233,9 +230,9 @@ export const GatewayDeploySection = ({
                     placeholder="gateway.internal:8443"
                     isError={hasListenAddressError}
                   />
-                  <FieldDescription>The host and port Infisical dials.</FieldDescription>
+                  <FieldDescription>Infisical 连接的主机和端口。</FieldDescription>
                   <FieldError isOpen={hasListenAddressError}>
-                    Enter a host and port, such as gateway.internal:8443.
+                    输入主机和端口，例如 gateway.internal:8443。
                   </FieldError>
                 </Field>
               )}
@@ -278,7 +275,7 @@ export const GatewayDeploySection = ({
                   onClick={handleGenerate}
                 >
                   <RocketIcon className="size-4" />
-                  Generate deploy command
+                  生成部署命令
                 </Button>
               )}
 
@@ -300,7 +297,7 @@ export const GatewayDeploySection = ({
                     onClick={handleGenerate}
                   >
                     <RefreshCwIcon className="size-4" />
-                    {isCommandDirty ? "Update command for selected relay" : "Regenerate command"}
+                    {isCommandDirty ? "更新所选中继的命令" : "重新生成命令"}
                   </Button>
                 </>
               )}

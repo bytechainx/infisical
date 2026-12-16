@@ -49,23 +49,23 @@ export const PolicyValiditySection = ({ policy }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Validity & Constraints</CardTitle>
+        <CardTitle>有效期与约束</CardTitle>
         <CardDescription>
-          Lifetime and basic constraints applied to issued certificates
+          应用于已签发证书的有效期和基本约束
         </CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           {maxValidity && (
             <Detail>
-              <DetailLabel>Maximum Validity</DetailLabel>
+              <DetailLabel>最长有效期</DetailLabel>
               <DetailValue>{maxValidity}</DetailValue>
             </Detail>
           )}
 
           {isCAState && (
             <Detail>
-              <DetailLabel>Is CA</DetailLabel>
+              <DetailLabel>是否为 CA</DetailLabel>
               <DetailValue>
                 <Badge variant={policyStateVariant(isCAState)}>{policyStateLabel[isCAState]}</Badge>
               </DetailValue>
@@ -74,7 +74,7 @@ export const PolicyValiditySection = ({ policy }: Props) => {
 
           {basicConstraints?.maxPathLength !== undefined && (
             <Detail>
-              <DetailLabel>Max Path Length</DetailLabel>
+              <DetailLabel>最大路径长度</DetailLabel>
               <DetailValue>{basicConstraints.maxPathLength}</DetailValue>
             </Detail>
           )}

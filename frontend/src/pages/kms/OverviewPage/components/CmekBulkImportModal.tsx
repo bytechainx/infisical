@@ -292,7 +292,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
       });
       if (errors.length === 0) {
         createNotification({
-          text: `Successfully imported ${imported.length} key(s)`,
+          text: `已成功导入 ${imported.length} 个密钥`,
           type: "success"
         });
         reset();
@@ -301,7 +301,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
         setImportResult({ succeeded: imported, failed: errors });
       }
     } catch {
-      createNotification({ text: "Failed to import keys", type: "error" });
+      createNotification({ text: "导入密钥失败", type: "error" });
     }
   };
 
@@ -328,8 +328,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
             <Alert variant="danger">
               <CircleXIcon />
               <AlertTitle>
-                {importResult.failed.length} key{importResult.failed.length !== 1 ? "s" : ""} failed
-                to import
+                {importResult.failed.length} 密钥{importResult.failed.length !== 1 ? "s" : ""} 导入失败
               </AlertTitle>
               <AlertDescription>
                 <ul className="max-h-[50vh] thin-scrollbar w-full space-y-1 overflow-y-auto pr-2">
@@ -349,7 +348,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="project" onClick={reset}>
-                Done
+                完成
               </Button>
             </DialogClose>
           </DialogFooter>
@@ -379,9 +378,9 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
               <EmptyMedia variant="icon">
                 <UploadIcon />
               </EmptyMedia>
-              <EmptyTitle>{isDragging ? "Drop your file here" : "Upload your keys"}</EmptyTitle>
+              <EmptyTitle>{isDragging ? "将您的文件拖放到此处" : "上传您的密钥"}</EmptyTitle>
               <EmptyDescription>
-                Drag and drop your .json file here, or click to browse
+                将 .json 文件拖放到此处，或点击浏览
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -396,10 +395,10 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
           <Accordion variant="ghost" type="single" collapsible>
             <AccordionItem value="format">
               <AccordionTrigger>
-                Expected Format <InfoIcon className="size-3.5 text-accent" />
+                预期格式 <InfoIcon className="size-3.5 text-accent" />
               </AccordionTrigger>
               <AccordionContent className="text-xs text-foreground/75">
-                <p>The file must be a JSON array. Each entry is one of:</p>
+                <p>该文件必须是 JSON 数组。每个条目为以下之一：</p>
                 <pre className="mt-1 thin-scrollbar w-full overflow-x-auto rounded-md border border-border bg-card p-3 font-mono text-[11px] leading-relaxed text-foreground/75">{`// Encrypt/Decrypt key
 {
   "name": "...",
@@ -428,9 +427,8 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
   "isExportable": true  // optional, default: true
 }`}</pre>
                 <p className="mt-2">
-                  Set <code className="rounded bg-card px-1 py-0.5">isExportable</code> to{" "}
-                  <code className="rounded bg-card px-1 py-0.5">false</code> to permanently prevent
-                  the key material from being exported. This cannot be changed after import.
+                  设置 <code className="rounded bg-card px-1 py-0.5">isExportable</code> 至{" "}
+                  <code className="rounded bg-card px-1 py-0.5">false</code> 以永久禁止导出密钥材料。导入后无法更改此设置。
                 </p>
               </AccordionContent>
             </AccordionItem>
@@ -438,7 +436,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </DialogClose>
           </DialogFooter>
         </div>
@@ -454,13 +452,13 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
           <TableHeader className="sticky top-0 z-[1] after:pointer-events-none after:absolute after:inset-x-0 after:-top-px after:h-px after:bg-container">
             <TableRow className="relative h-9">
               <TableHead className="bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
-                Name
+                名称
               </TableHead>
               <TableHead className="bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
-                Key Type
+                密钥类型
               </TableHead>
               <TableHead className="bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
-                Algorithm
+                算法
               </TableHead>
               <TableHead className="w-5 bg-container shadow-[inset_0_-1px_0_var(--color-border)]" />
             </TableRow>
@@ -509,7 +507,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
                         <TooltipTrigger asChild>
                           <LockIcon className="size-4 text-muted" />
                         </TooltipTrigger>
-                        <TooltipContent>Non-exportable</TooltipContent>
+                        <TooltipContent>不可导出</TooltipContent>
                       </Tooltip>
                     )}
                   </TableCell>
@@ -523,18 +521,18 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
           <div className="flex min-h-10 items-center gap-2 rounded-md border border-danger/35 bg-danger/[0.075] px-3 py-2 text-sm">
             <AlertTriangleIcon className="size-4 text-danger" />
             <span>
-              {validationErrors.length} validation error
-              {validationErrors.length > 1 ? "s" : ""} — resolve to proceed
+              {validationErrors.length} 校验错误
+              {validationErrors.length > 1 ? "s" : ""} — 请解决后继续
             </span>
           </div>
         )}
 
         <DialogFooter className="items-center">
           <Button variant="outline" onClick={reset} className="mr-auto">
-            Back
+            返回
           </Button>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">取消</Button>
           </DialogClose>
           <Button
             variant="project"
@@ -542,7 +540,7 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
             isPending={bulkImport.isPending}
             onClick={handleImport}
           >
-            Import {parsedKeys.length} Key{parsedKeys.length !== 1 ? "s" : ""}
+            导入 {parsedKeys.length} 密钥{parsedKeys.length !== 1 ? "s" : ""}
           </Button>
         </DialogFooter>
       </div>
@@ -553,20 +551,20 @@ export const CmekBulkImportModal = ({ isOpen, onOpenChange, projectId }: Props) 
     if (importResult) {
       const total = importResult.succeeded.length + importResult.failed.length;
       return {
-        title: "Import Results",
-        description: `${importResult.succeeded.length} of ${total} keys imported.`
+        title: "导入结果",
+        description: `已导入 ${importResult.succeeded.length} / ${total} 个密钥。`
       };
     }
     if (parsedKeys) {
       return {
-        title: "Review & Import Keys",
-        description: `${parsedKeys.length} key${parsedKeys.length !== 1 ? "s" : ""} found — ${encryptCount} encrypt/decrypt, ${signCount} sign/verify, ${macCount} generate/verify MAC.`
+        title: "审核并导入密钥",
+        description: `找到 ${parsedKeys.length} 个密钥${parsedKeys.length !== 1 ? "s" : ""} — ${encryptCount} 用于加密/解密，${signCount} 用于签名/验证，${macCount} 用于生成/验证 MAC。`
       };
     }
     return {
-      title: "Import Keys",
+      title: "导入密钥",
       description:
-        "Upload a JSON file exported from Infisical KMS to import keys into this project."
+        "上传从 Infisical KMS 导出的 JSON 文件，以将密钥导入此项目。"
     };
   };
 

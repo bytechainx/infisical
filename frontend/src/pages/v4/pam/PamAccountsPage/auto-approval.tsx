@@ -150,7 +150,7 @@ const ValuePicker = ({
         onChange={onChange}
         onCreate={create}
         createLabel={(query) => `Use "${query.trim()}"`}
-        placeholder="Choose values..."
+        placeholder="选择值..."
       />
     );
 
@@ -167,10 +167,10 @@ const ValuePicker = ({
       createLabel={(query) => `Use "${query.trim()}"`}
       emptyText={
         optionsError
-          ? "Couldn't load values. Type one instead."
-          : "No matches. Type a value to use it."
+          ? "无法加载值。请改为手动输入。"
+          : "无匹配项。请输入一个值以使用。"
       }
-      placeholder="Choose a value..."
+      placeholder="选择一个值..."
     />
   );
 };
@@ -220,12 +220,12 @@ const ConditionRow = ({
             <Badge tone="soft">
               {connection && <ConnectionIcon app={connection.app} />}
               {subjectDisplayLabel(inputs, catalog, condition.connectionId, condition.subject) ??
-                "Unavailable record"}
+                "不可用记录"}
             </Badge>
           </BadgeGroup>
           <span>{constraint?.label ?? condition.constraint}</span>
           {constraint?.value === AutoApprovalConstraintValue.Many && (
-            <Meta mono={false}>one of</Meta>
+            <Meta mono={false}>之一</Meta>
           )}
         </Inline>
       }
@@ -236,7 +236,7 @@ const ConditionRow = ({
           size="icon-xs"
           icon="x"
           iconOnly
-          aria-label="Remove condition"
+          aria-label="移除条件"
           onClick={onRemove}
         />
       }
@@ -300,8 +300,8 @@ const AiConditionRow = ({
       .filter((id) => !availableIds.has(id))
       .map((id) => ({
         value: id,
-        label: "Unavailable connection",
-        description: "You may not have access to it."
+        label: "连接不可用",
+        description: "您可能无权访问它。"
       }))
   ];
 
@@ -315,12 +315,12 @@ const AiConditionRow = ({
           <Badge tone="soft" icon="sparkles">
             AI
           </Badge>
-          <span>approves the request</span>
+          <span>批准该请求</span>
           {ai.model ? (
-            <Meta mono={false}>using {ai.model}</Meta>
+            <Meta mono={false}>使用 {ai.model}</Meta>
           ) : (
             <StatusText tone="warn" icon="alert">
-              No AI model. Choose one under Model selection in Settings &gt; General.
+              暂无 AI 模型。请在“设置 &amp;gt; 常规”中的“模型选择”下选择一个。
             </StatusText>
           )}
         </Inline>
@@ -331,29 +331,29 @@ const AiConditionRow = ({
           size="icon-xs"
           icon="x"
           iconOnly
-          aria-label="Remove AI condition"
+          aria-label="移除 AI 条件"
           onClick={onRemove}
         />
       }
     >
       <Stack gap={12}>
-        <Field label="Instructions" wide error={error ?? undefined}>
+        <Field label="说明" wide error={error ?? undefined}>
           <Textarea
             rows={3}
             maxLength={AUTO_APPROVAL_LIMITS.aiPromptLength}
             aria-invalid={Boolean(error)}
-            placeholder="Approve if the linked ticket is an open incident assigned to the requester."
+            placeholder="如果关联工单是分配给请求者的未关闭事件，则自动批准。"
             value={condition.prompt}
             onChange={(event) => onChange({ ...condition, prompt: event.target.value })}
           />
         </Field>
         <Field
           wide
-          label="Additional context"
-          description="The AI can also read the connections your request form fields use."
+          label="附加上下文"
+          description="AI 还可以读取您请求表单字段所使用的连接。"
         >
           <MultiSelect
-            label="Additional context"
+            label="附加上下文"
             size="sm"
             searchable
             quickActions={false}
@@ -365,14 +365,13 @@ const AiConditionRow = ({
                 contextConnectionIds: value.slice(0, AUTO_APPROVAL_LIMITS.aiContextConnections)
               })
             }
-            placeholder="Connections the AI can read from..."
+            placeholder="AI 可读取的连接..."
             footer={create.footer}
           />
           {create.sheet}
         </Field>
         <Alert tone="warn">
-          Requesters write the reason and form fields, and can try to instruct the AI through them.
-          Keep the assignee and reuse checks in this rule.
+          请求人填写原因和表单字段，并可能尝试借此向 AI 发送指令。请在此规则中保留受理人和复用检查。
         </Alert>
       </Stack>
     </Item>
@@ -406,9 +405,9 @@ const RequesterRow = ({
         <Inline gap={8} align="center">
           <Badge tone="soft">
             <Icon name="user" />
-            Requester
+            请求者
           </Badge>
-          <span>is one of</span>
+          <span>是以下之一</span>
         </Inline>
       }
       error={error ?? undefined}
@@ -418,13 +417,13 @@ const RequesterRow = ({
           size="icon-xs"
           icon="x"
           iconOnly
-          aria-label="Remove condition"
+          aria-label="移除条件"
           onClick={onRemove}
         />
       }
     >
       <MultiSelect
-        label="Allowed requesters"
+        label="允许的请求者"
         size="sm"
         searchable
         invalid={Boolean(error)}
@@ -432,11 +431,11 @@ const RequesterRow = ({
           ...options,
           ...condition.values
             .filter((value) => !known.has(value))
-            .map((value) => ({ value, label: value, description: "Not in this project" }))
+            .map((value) => ({ value, label: value, description: "不在此项目中" }))
         ]}
         value={condition.values}
         onChange={(values) => onChange({ ...condition, values })}
-        placeholder="Choose users or groups..."
+        placeholder="选择用户或用户组..."
       />
     </Item>
   );
@@ -564,8 +563,8 @@ const RuleCard = ({
       title={
         <Input
           size="sm"
-          aria-label="Rule name"
-          placeholder="Name this rule"
+          aria-label="规则名称"
+          placeholder="命名此规则"
           maxLength={128}
           invalid={showErrors && !rule.name.trim()}
           value={rule.name}
@@ -578,27 +577,27 @@ const RuleCard = ({
           size="icon-xs"
           icon="trash"
           iconOnly
-          aria-label="Remove rule"
+          aria-label="移除规则"
           onClick={onRemove}
         />
       }
     >
       <dl className={css.clauses}>
         <div className={css.clause}>
-          <dt className={css.label}>When</dt>
+          <dt className={css.label}>时间</dt>
           <dd className={css.value}>
-            <Text>The request is submitted</Text>
+            <Text>请求已提交</Text>
           </dd>
         </div>
         <div className={css.clause}>
-          <dt className={css.label}>Conditions</dt>
+          <dt className={css.label}>条件</dt>
           <dd className={css.value}>
             <Stack gap={12}>
               {conditionCount > 0 && (
                 <Stack gap={4}>
                   {rule.conditions.map((condition, index) => (
                     <Fragment key={condition.key}>
-                      {index > 0 && <Meta mono={false}>and</Meta>}
+                      {index > 0 && <Meta mono={false}>和</Meta>}
                       <ConditionRow
                         condition={condition}
                         rule={rule}
@@ -625,7 +624,7 @@ const RuleCard = ({
                   ))}
                   {aiConditions.map((condition) => (
                     <Fragment key={condition.key}>
-                      {rule.conditions.length > 0 && <Meta mono={false}>and</Meta>}
+                      {rule.conditions.length > 0 && <Meta mono={false}>和</Meta>}
                       <AiConditionRow
                         condition={condition}
                         ai={ai}
@@ -651,7 +650,7 @@ const RuleCard = ({
                   {(rule.builtInConditions ?? []).map((condition, index) => (
                     <Fragment key={condition.key}>
                       {index + rule.conditions.length + aiConditions.length > 0 && (
-                        <Meta mono={false}>and</Meta>
+                        <Meta mono={false}>和</Meta>
                       )}
                       {requesterOptions && isRequesterSubject(condition.subject) ? (
                         <RequesterRow
@@ -719,7 +718,7 @@ const RuleCard = ({
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild disabled={Boolean(addBlocker)}>
                     <Button variant="outline" size="sm" icon="plus" disabledReason={addBlocker}>
-                      Add condition
+                      添加条件
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start">
@@ -728,7 +727,7 @@ const RuleCard = ({
                         {index > 0 && <DropdownMenuSeparator />}
                         {menuGroups.length > 1 && (
                           <DropdownMenuLabel>
-                            {choice.label} from {choice.via}
+                            {choice.label} 来自 {choice.via}
                           </DropdownMenuLabel>
                         )}
                         {constraints.map((constraint) => (
@@ -751,7 +750,7 @@ const RuleCard = ({
                     {canAddRequester && (
                       <>
                         {menuGroups.length > 0 && <DropdownMenuSeparator />}
-                        {menuGroups.length > 0 && <DropdownMenuLabel>Requester</DropdownMenuLabel>}
+                        {menuGroups.length > 0 && <DropdownMenuLabel>请求者</DropdownMenuLabel>}
                         <DropdownMenuItem
                           onSelect={() =>
                             onChange({
@@ -769,7 +768,7 @@ const RuleCard = ({
                           }
                         >
                           <Icon name="user" />
-                          Requester is one of...
+                          请求人是以下之一...
                         </DropdownMenuItem>
                       </>
                     )}
@@ -791,7 +790,7 @@ const RuleCard = ({
                           }
                         >
                           <Icon name="sparkles" />
-                          AI approves the request...
+                          AI 正在批准请求...
                         </DropdownMenuItem>
                       </>
                     )}
@@ -807,9 +806,9 @@ const RuleCard = ({
           </dd>
         </div>
         <div className={css.clause}>
-          <dt className={css.label}>Then</dt>
+          <dt className={css.label}>然后</dt>
           <dd className={css.value}>
-            <Text>Approve automatically</Text>
+            <Text>自动批准</Text>
           </dd>
         </div>
       </dl>
@@ -843,7 +842,7 @@ const RulesSection = ({
     <Stack gap={12}>
       <Inline gap={12} justify="between" align="center" wrap={false}>
         <Heading level={4} size="subsection">
-          Rules
+          规则
         </Heading>
         <Button
           variant="outline"
@@ -866,21 +865,21 @@ const RulesSection = ({
             })
           }
         >
-          Add rule
+          添加规则
         </Button>
       </Inline>
       {!hasApprovers && draft.rules.length > 0 && (
         <Alert
           tone="warn"
-          title="This folder has no approvers. Requests that don't pass a rule are rejected immediately."
+          title="此文件夹没有审批人。未通过规则的请求将被立即拒绝。"
         />
       )}
       {draft.rules.length === 0 ? (
-        <SmallText muted>No rules yet. Every request waits for the approvers.</SmallText>
+        <SmallText muted>暂无规则。所有请求均需等待审批人审批。</SmallText>
       ) : (
         draft.rules.map((rule, index) => (
           <Stack key={rule.key} gap={8}>
-            {index > 0 && <Meta mono={false}>or</Meta>}
+            {index > 0 && <Meta mono={false}>或</Meta>}
             <RuleCard
               rule={rule}
               inputs={draft.inputs}
@@ -925,15 +924,15 @@ const InputRow = ({
       size="sm"
       media={connection && <ConnectionIcon app={connection.app} />}
       title={subject?.input?.label ?? input.subject}
-      description={connection?.name ?? "Connection unavailable. You may not have access to it."}
-      badge={<Badge tone="outline">Optional</Badge>}
+      description={connection?.name ?? "连接不可用。您可能没有访问权限。"}
+      badge={<Badge tone="outline">可选</Badge>}
       actions={
         <Button
           variant="ghost"
           size="icon-xs"
           icon="x"
           iconOnly
-          aria-label="Remove field"
+          aria-label="移除字段"
           disabledReason={removeBlocker}
           onClick={onRemove}
         />
@@ -959,8 +958,8 @@ const InputList = ({
     return (
       <SmallText muted>
         {hasAiModel
-          ? "No fields yet. Rules can only use AI until you add one."
-          : "No fields yet. Rules have nothing to check until you add one."}
+          ? "暂无字段。在添加字段之前，规则只能使用 AI。"
+          : "暂无字段。在添加字段之前，规则没有可检查的内容。"}
       </SmallText>
     );
   return inputs.map((input) => (
@@ -1052,10 +1051,10 @@ export const AutoApprovalEditor = ({
       <EmptyState
         size="sm"
         icon="alert"
-        title="Couldn't load the app connections auto-approval can use"
+        title="无法加载可用于自动审批的应用连接"
         actions={
           <Button variant="outline" onClick={() => refetch()}>
-            Retry
+            重试
           </Button>
         }
       />
@@ -1067,12 +1066,12 @@ export const AutoApprovalEditor = ({
           <Inline gap={12} justify="between" align="center">
             <Stack gap={2}>
               <Heading level={4} size="subsection">
-                Request form fields
+                请求表单字段
               </Heading>
-              <SmallText muted>Optional fields on the request form that rules can check.</SmallText>
+              <SmallText muted>请求表单上可供规则检查的可选字段。</SmallText>
             </Stack>
             <Combobox
-              label="Add request form field"
+              label="添加请求表单字段"
               width="sm"
               align="end"
               options={availableInputs}
@@ -1081,11 +1080,11 @@ export const AutoApprovalEditor = ({
               footer={createField.footer}
               emptyText={
                 catalog.length === 0
-                  ? "No app connections support auto-approval yet"
-                  : "Every available field is already added"
+                  ? "尚无支持自动审批的应用连接"
+                  : "所有可用字段均已添加"
               }
               placeholder={
-                inputLimitReached ? `At most ${AUTO_APPROVAL_LIMITS.inputs} fields` : "Add field"
+                inputLimitReached ? `最多 ${AUTO_APPROVAL_LIMITS.inputs} 个字段` : "添加字段"
               }
               onChange={(value) => {
                 const [connectionId, subject] = value.split(":");
@@ -1126,8 +1125,8 @@ export const AutoApprovalEditor = ({
 
 export const AutoApprovalCard = (props: AutoApprovalEditorProps) => (
   <Card
-    title="Auto-approval"
-    description="Requests that pass a rule are approved automatically when the account's template allows auto-approval. Others wait for the approvers below."
+    title="自动审批"
+    description="当账户模板允许自动审批时，通过规则的请求将自动批准。其余请求将等待下方的审批人处理。"
   >
     <AutoApprovalEditor {...props} />
   </Card>

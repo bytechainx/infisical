@@ -114,7 +114,7 @@ export const MembersTab = ({
   const columns: DataTableColumn<TSignerMember>[] = [
     {
       id: "member",
-      header: "Member",
+      header: "成员",
       primary: true,
       grow: true,
       minWidth: 200,
@@ -124,18 +124,18 @@ export const MembersTab = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 160,
       render: (member) => <Badge tone="outline">{kindLabel(member)}</Badge>
     },
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       width: 180,
       render: (member) => (
         <RoleSelect
           size="sm"
-          aria-label={`Role for ${memberLabel(member)}`}
+          aria-label={`${memberLabel(member)} 的角色`}
           options={SIGNER_ROLE_OPTIONS}
           menuWidth={320}
           align="end"
@@ -147,7 +147,7 @@ export const MembersTab = ({
     },
     {
       id: "added",
-      header: "Added",
+      header: "已添加",
       width: 140,
       render: (member) => dateOnly(member.createdAt),
       text: (member) => dateOnly(member.createdAt)
@@ -157,7 +157,7 @@ export const MembersTab = ({
   return (
     <Card
       variant="framed"
-      title="Members"
+      title="成员"
       flush
       action={
         <Button
@@ -166,12 +166,12 @@ export const MembersTab = ({
           disabledReason={reason}
           onClick={() => setAdding(true)}
         >
-          Add members
+          添加成员
         </Button>
       }
     >
       <DataTable
-        label="Signer members"
+        label="签名者成员"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -182,15 +182,15 @@ export const MembersTab = ({
             <EmptyState
               size="sm"
               icon="alert-c"
-              title="Couldn't load members"
+              title="无法加载成员"
               description={error instanceof Error ? error.message : undefined}
             />
           ) : (
             <EmptyState
               size="sm"
               icon="users"
-              title="No members yet"
-              description="Add a user, machine identity or group to give them access to this signer."
+              title="暂无成员"
+              description="添加用户、机器身份或用户组，以授予其对此签名者的访问权限。"
             />
           )
         }
@@ -202,7 +202,7 @@ export const MembersTab = ({
               onSelect={() => setRemoving(member)}
             >
               <Icon name="trash" />
-              Remove member
+              移除成员
             </DropdownMenuItem>
           )
         }}
@@ -225,11 +225,11 @@ export const MembersTab = ({
       >
         <AlertDialogContent tone="danger" pending={removePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove ${removing ? memberLabel(removing) : "member"}?`}</AlertDialogTitle>
-            <AlertDialogDescription>They lose all access to this signer.</AlertDialogDescription>
+            <AlertDialogTitle>{`移除 ${removing ? memberLabel(removing) : "member"}？`}</AlertDialogTitle>
+            <AlertDialogDescription>他们将失去对此签名者的所有访问权限。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -252,7 +252,7 @@ export const MembersTab = ({
                 setRemoving(undefined);
               }}
             >
-              Remove member
+              移除成员
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

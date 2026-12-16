@@ -59,26 +59,26 @@ const DurationEditor = ({
 
   return (
     <div className="flex flex-col space-y-4">
-      <div className="border-b border-b-border pb-2 text-sm text-muted">Configure Timed Access</div>
-      {isExpired && <Badge variant="danger">Expired</Badge>}
+      <div className="border-b border-b-border pb-2 text-sm text-muted">配置定时访问</div>
+      {isExpired && <Badge variant="danger">已过期</Badge>}
       <Field>
-        <FieldLabel htmlFor={inputId}>Validity</FieldLabel>
+        <FieldLabel htmlFor={inputId}>有效期</FieldLabel>
         <Input
           id={inputId}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           isError={Boolean(errorMessage)}
         />
-        <FieldDescription>Use a duration such as 30m, 1h, or 3d.</FieldDescription>
+        <FieldDescription>请使用诸如 30m、1h 或 3d 的时长格式。</FieldDescription>
         {errorMessage && <FieldError>{errorMessage}</FieldError>}
       </Field>
       <div className="flex items-center space-x-2">
         <Button size="xs" variant="outline" isDisabled={!isValid} onClick={() => onApply(draft)}>
-          {isTemporary ? "Restart" : "Configure"}
+          {isTemporary ? "重启" : "配置"}
         </Button>
         {isTemporary && (
           <Button size="xs" variant="danger" onClick={onRemove}>
-            Remove Duration
+            移除时长
           </Button>
         )}
       </div>
@@ -132,7 +132,7 @@ export const RoleAssignmentRow = ({
           const rolesForSelect = getRolesForSelect(field.value);
           return (
             <Field className="min-w-0 flex-1">
-              {showLabels && <FieldLabel htmlFor={roleSelectId}>Role</FieldLabel>}
+              {showLabels && <FieldLabel htmlFor={roleSelectId}>角色</FieldLabel>}
               <Select
                 value={field.value}
                 onValueChange={(value) => {
@@ -156,7 +156,7 @@ export const RoleAssignmentRow = ({
                         key={id}
                         disabled={!isAssignable}
                         description={
-                          isAssignable ? undefined : "You don't have permission to assign this role"
+                          isAssignable ? undefined : "您没有分配此角色的权限"
                         }
                       >
                         {name}
@@ -169,7 +169,7 @@ export const RoleAssignmentRow = ({
                       <SelectItem value={CREATE_ROLE_OPTION}>
                         <span className="flex items-center gap-2">
                           <PlusIcon className="size-4" />
-                          Create Custom Role
+                          创建自定义角色
                         </span>
                       </SelectItem>
                     </>
@@ -181,7 +181,7 @@ export const RoleAssignmentRow = ({
         }}
       />
       <Field className="w-44 shrink-0">
-        {showLabels && <FieldLabel htmlFor={durationButtonId}>Duration</FieldLabel>}
+        {showLabels && <FieldLabel htmlFor={durationButtonId}>时长</FieldLabel>}
         <Popover>
           <Tooltip>
             <TooltipTrigger asChild>

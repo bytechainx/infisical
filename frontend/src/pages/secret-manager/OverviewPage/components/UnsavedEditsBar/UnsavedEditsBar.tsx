@@ -344,7 +344,7 @@ export const UnsavedEditsBar = ({
         selectionLabel={
           <Tooltip>
             <TooltipTrigger asChild>
-              <span>{`${count} pending change${isSingleChange ? "" : "s"}`}</span>
+              <span>{`${count} 项待处理更改${isSingleChange ? "" : "s"}`}</span>
             </TooltipTrigger>
             <TooltipContent>
               {[...countByEnvironmentName].map(([environmentName, environmentCount]) => (
@@ -358,11 +358,11 @@ export const UnsavedEditsBar = ({
         }
         clearLabel="Discard"
         iconOnlyClear={false}
-        aria-label="Pending change actions"
+        aria-label="待处理的变更操作"
       >
         <Button variant="outline" size="xs" onClick={() => setReviewChanges(getChanges())}>
           <EyeIcon />
-          Review
+          审核
         </Button>
         <Button
           variant="project"
@@ -372,7 +372,7 @@ export const UnsavedEditsBar = ({
           isPending={isCommitting}
         >
           <SaveIcon />
-          Save
+          保存
         </Button>
       </SelectedActionBar>
 
@@ -380,15 +380,14 @@ export const UnsavedEditsBar = ({
         <SheetContent size="wide" isPending={isCommitting} className="gap-y-0">
           <SheetHeader className="border-b">
             <SheetTitle className="flex items-center gap-2">
-              Review Changes
+              审核更改
               <Badge variant="warning">
                 <ClipboardCheckIcon />
-                {count} Change{isSingleChange ? "" : "s"}
+                {count} 更改{isSingleChange ? "" : "s"}
               </Badge>
             </SheetTitle>
             <SheetDescription>
-              Each environment gets its own commit. Environments with a change policy open a change
-              request instead.
+              每个环境都会生成各自的提交。配置了变更策略的环境则会改为发起变更请求。
             </SheetDescription>
           </SheetHeader>
 
@@ -442,10 +441,10 @@ export const UnsavedEditsBar = ({
             <div className="flex w-full flex-col gap-4">
               {!isSingleChange && (
                 <Input
-                  aria-label="Commit message"
+                  aria-label="提交信息"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Describe your changes..."
+                  placeholder="描述您的更改..."
                   maxLength={255}
                 />
               )}
@@ -455,7 +454,7 @@ export const UnsavedEditsBar = ({
                   onClick={() => setReviewChanges(null)}
                   isDisabled={isCommitting}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="project"
@@ -464,7 +463,7 @@ export const UnsavedEditsBar = ({
                   isDisabled={isCommitting}
                 >
                   <SaveIcon />
-                  Save
+                  保存
                 </Button>
               </div>
             </div>
@@ -483,11 +482,10 @@ export const UnsavedEditsBar = ({
             <AlertDialogMedia>
               <SaveIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Update Referenced Secrets?</AlertDialogTitle>
+            <AlertDialogTitle>确定要更新引用的密钥吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              Other secrets in your project reference{" "}
-              {referencedChanges?.length === 1 ? "this secret" : "these secrets"}. Committing
-              updates them everywhere they&apos;re referenced.
+              项目中的其他密钥引用了{" "}
+              {referencedChanges?.length === 1 ? "此密钥" : "这些密钥"}。提交后将在所有引用它们的位置同步更新。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <ul className="space-y-1 text-sm">
@@ -500,7 +498,7 @@ export const UnsavedEditsBar = ({
           </ul>
           <AlertDialogConfirmationField />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="project"
               onClick={(e) => {
@@ -508,7 +506,7 @@ export const UnsavedEditsBar = ({
                 commit();
               }}
             >
-              Save
+              保存
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

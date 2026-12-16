@@ -306,7 +306,7 @@ export const GlobalCommandMenu = ({
           activeDrilldown ? (
             <button
               type="button"
-              aria-label="Back to previous commands"
+              aria-label="返回历史命令"
               className="-ml-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               onClick={goBack}
             >
@@ -355,7 +355,7 @@ export const GlobalCommandMenu = ({
         {isSearching && (
           <div className="flex h-14 items-center justify-center gap-2 py-2.5 text-sm text-muted">
             <LoaderCircleIcon aria-hidden="true" className="size-4 animate-spin" />
-            <span>{searchStatus.message ?? "Searching resources…"}</span>
+            <span>{searchStatus.message ?? "正在搜索资源..."}</span>
           </div>
         )}
         {searchError && (
@@ -375,18 +375,18 @@ export const GlobalCommandMenu = ({
               <Kbd>
                 <ArrowLeftIcon aria-hidden="true" className="size-3" />
               </Kbd>
-              <span>Back</span>
+              <span>返回</span>
             </div>
           )}
           <div className="flex items-center gap-1.5">
             <Kbd>
               <CornerDownLeftIcon aria-hidden="true" className="size-3" />
             </Kbd>
-            <span>Select</span>
+            <span>选择</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Kbd>Esc</Kbd>
-            <span>Close</span>
+            <span>关闭</span>
           </div>
         </div>
       )}

@@ -41,7 +41,7 @@ export const ShareSecretTab = () => {
       sharedSecretId: (popUp?.deleteSharedSecretConfirmation?.data as DeleteModalData)?.id
     });
     createNotification({
-      text: "Successfully deleted shared secret",
+      text: "共享密钥删除成功",
       type: "success"
     });
 
@@ -52,10 +52,10 @@ export const ShareSecretTab = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Shared Secrets
+          已共享的密钥
           <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/secret-sharing" />
         </CardTitle>
-        <CardDescription>Manage active links, access limits, and expiration.</CardDescription>
+        <CardDescription>管理有效链接、访问限制和过期时间。</CardDescription>
         <CardAction>
           <Button
             variant="project"
@@ -64,7 +64,7 @@ export const ShareSecretTab = () => {
             }}
           >
             <ForwardIcon />
-            Share Secret
+            共享密钥
           </Button>
         </CardAction>
       </CardHeader>
@@ -81,21 +81,21 @@ export const ShareSecretTab = () => {
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete shared secret?</AlertDialogTitle>
+            <AlertDialogTitle>确定要删除共享密钥吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. The link for
+              此操作无法撤销。以下对象的链接：
               {` ${(popUp.deleteSharedSecretConfirmation.data as DeleteModalData)?.name || "this secret"} `}
-              will no longer be accessible.
+              将不再可访问。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={onDeleteApproved}
               isPending={deleteSecretShare.isPending}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

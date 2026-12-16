@@ -139,7 +139,7 @@ export const ProjectIdentitiesTab = () => {
   const columns: DataTableColumn<IdentityRow>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (row) => {
@@ -165,7 +165,7 @@ export const ProjectIdentitiesTab = () => {
     },
     {
       id: "managed",
-      header: "Managed by",
+      header: "管理者",
       render: (row) => !isRestricted(row) && <ManagedByBadge identity={row.identity} />
     }
   ];
@@ -184,7 +184,7 @@ export const ProjectIdentitiesTab = () => {
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
                 <Icon name="key" />
-                Manage auth methods
+                管理身份验证方式
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 {(identity.authMethods ?? []).map((method) => (
@@ -211,7 +211,7 @@ export const ProjectIdentitiesTab = () => {
                   }}
                 >
                   <Icon name="plus" />
-                  Add auth method
+                  添加认证方式
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -225,7 +225,7 @@ export const ProjectIdentitiesTab = () => {
             onSelect={() => setAssuming(identity.id)}
           >
             <Icon name="user" />
-            Assume privileges
+            临时提权
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
@@ -235,8 +235,8 @@ export const ProjectIdentitiesTab = () => {
           >
             <Icon name="trash" />
             {isProjectManaged(identity)
-              ? "Delete machine identity"
-              : `Remove from ${accessNoun(scope.projectType)}`}
+              ? "删除机器身份"
+              : `从 ${accessNoun(scope.projectType)} 中移除`}
           </DropdownMenuItem>
         </>
       );
@@ -249,7 +249,7 @@ export const ProjectIdentitiesTab = () => {
     <Stack gap="toolbar">
       <FilterBar
         editor="batched"
-        label={`${accessLabel(scope.projectType, "machine identity")} filters`}
+        label={`${accessLabel(scope.projectType, "machine identity")} 筛选条件`}
         fields={[
           {
             key: "role",
@@ -266,8 +266,8 @@ export const ProjectIdentitiesTab = () => {
         search={
           <Input
             icon="search"
-            aria-label={`Search ${accessLabel(scope.projectType, "machine identities").toLowerCase()} by name...`}
-            placeholder={`Search ${accessLabel(scope.projectType, "machine identities").toLowerCase()} by name...`}
+            aria-label={`按名称搜索 ${accessLabel(scope.projectType, "machine identities").toLowerCase()}...`}
+            placeholder={`按名称搜索 ${accessLabel(scope.projectType, "machine identities").toLowerCase()}...`}
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -283,7 +283,7 @@ export const ProjectIdentitiesTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            {`Add machine identity to ${accessNoun(scope.projectType)}`}
+            {`将机器身份添加到 ${accessNoun(scope.projectType)}`}
           </Button>
         }
       />
@@ -308,7 +308,7 @@ export const ProjectIdentitiesTab = () => {
               ghost={false}
               size="sm"
               icon="alert"
-              title="Couldn't load machine identities"
+              title="无法加载机器身份"
             />
           )) ||
           (searching ? (
@@ -324,14 +324,14 @@ export const ProjectIdentitiesTab = () => {
             <EmptyState
               size="sm"
               icon="machine"
-              title={`No machine identities have been added to ${accessThis(scope.projectType)}`}
+              title={`尚未向 ${accessThis(scope.projectType)} 添加任何机器身份`}
             />
           ))
         }
         pagination={
           !isPending && totalCount > 0 ? (
             <Pagination
-              label="Machine identity pages"
+              label="机器身份页面"
               variant="compact"
               page={page}
               total={totalCount}

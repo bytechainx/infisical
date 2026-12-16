@@ -52,7 +52,7 @@ export const AgentVaultFreeUsageNotice = () => {
         {canAddPaymentMethod && (
           <AlertAction>
             <Button variant="outline" size="sm" onClick={() => openAddPaymentMethod(message)}>
-              Add Payment Method
+              添加付款方式
             </Button>
           </AlertAction>
         )}
@@ -60,7 +60,7 @@ export const AgentVaultFreeUsageNotice = () => {
       <IconButton
         variant="ghost"
         size="xs"
-        aria-label="Dismiss notice"
+        aria-label="关闭通知"
         onClick={() => setIsClosed(true)}
         className="absolute top-1.5 right-1.5 text-current"
       >

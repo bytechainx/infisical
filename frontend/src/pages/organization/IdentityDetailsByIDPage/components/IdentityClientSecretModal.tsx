@@ -28,7 +28,7 @@ const schema = z
   .object({
     description: z.string(),
     ttl: z.string().refine((val) => Number(val) <= 315360000, {
-      message: "TTL cannot be greater than 315360000"
+      message: "TTL 不能大于 315360000"
     }),
     numUsesLimit: z.string()
   })
@@ -87,7 +87,7 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
     setToken(clientSecret);
 
     createNotification({
-      text: "Successfully created client secret",
+      text: "客户端密钥创建成功",
       type: "success"
     });
 
@@ -98,8 +98,8 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
     <Dialog open={popUp?.clientSecret?.isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Create Client Secret</DialogTitle>
-          {hasToken && <DialogDescription>We will only show this secret once</DialogDescription>}
+          <DialogTitle>创建客户端密钥</DialogTitle>
+          {hasToken && <DialogDescription>此密钥仅会显示一次</DialogDescription>}
         </DialogHeader>
         {!hasToken ? (
           <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
@@ -109,11 +109,11 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
               name="description"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="client-secret-description">Description</FieldLabel>
+                  <FieldLabel htmlFor="client-secret-description">描述</FieldLabel>
                   <Input
                     {...field}
                     id="client-secret-description"
-                    placeholder="My Client Secret"
+                    placeholder="我的客户端密钥"
                     isError={Boolean(error)}
                   />
                   <FieldError>{error?.message}</FieldError>
@@ -126,7 +126,7 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
               name="ttl"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="client-secret-ttl">TTL (seconds) - optional</FieldLabel>
+                  <FieldLabel htmlFor="client-secret-ttl">TTL（秒）- 可选</FieldLabel>
                   <Input
                     {...field}
                     id="client-secret-ttl"
@@ -146,7 +146,7 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
               name="numUsesLimit"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="client-secret-num-uses-limit">Max Number of Uses</FieldLabel>
+                  <FieldLabel htmlFor="client-secret-num-uses-limit">最大使用次数</FieldLabel>
                   <Input
                     {...field}
                     id="client-secret-num-uses-limit"
@@ -162,7 +162,7 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
             />
             <DialogFooter>
               <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -170,17 +170,17 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
                 isPending={isSubmitting}
                 isDisabled={isSubmitting}
               >
-                Create
+                创建
               </Button>
             </DialogFooter>
           </form>
         ) : (
           <>
             <ButtonGroup className="w-full">
-              <Input value={token} readOnly aria-label="Client secret" className="font-mono" />
+              <Input value={token} readOnly aria-label="客户端密钥" className="font-mono" />
               <IconButton
                 variant="outline"
-                aria-label="Copy to clipboard"
+                aria-label="复制到剪贴板"
                 onClick={async () => {
                   if (!(await copyToClipboardOrNotify(token))) return;
                   setCopyTextToken("Copied");
@@ -191,7 +191,7 @@ export const IdentityClientSecretModal = ({ popUp, handlePopUpToggle }: Props) =
             </ButtonGroup>
             <DialogFooter>
               <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-                Close
+                关闭
               </Button>
             </DialogFooter>
           </>

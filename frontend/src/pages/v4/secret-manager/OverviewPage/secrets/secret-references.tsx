@@ -157,7 +157,7 @@ function ResolvedReference({ reference, scope }: { reference: string; scope: Sco
     return "Failed to resolve this reference.";
   }
   if (!data || data.secretValueHidden) return DENIED_REFERENCE;
-  if (!data.secretValue) return <span className={styles.previewEmpty}>Empty</span>;
+  if (!data.secretValue) return <span className={styles.previewEmpty}>空</span>;
   return <span className={styles.preview}>{data.secretValue}</span>;
 }
 
@@ -336,7 +336,7 @@ function buildWizard(input: string, base: Scope, source: ReferenceSource): Wizar
       })),
       sections: [
         { label: "", options: folderOptions },
-        { label: "Secrets in this environment", options: secretOptions }
+        { label: "此环境中的密钥", options: secretOptions }
       ].filter((section) => section.options.length),
       empty: "No secrets found"
     };
@@ -384,8 +384,8 @@ function buildWizard(input: string, base: Scope, source: ReferenceSource): Wizar
     step: "environment",
     crumbs: [],
     sections: [
-      { label: "Environments", options: environmentOptions },
-      { label: "Secrets in this project", options: searched }
+      { label: "环境", options: environmentOptions },
+      { label: "此项目中的密钥", options: searched }
     ].filter((section) => section.options.length),
     empty: filter ? "No matching environments or secrets" : "No environments available"
   };
@@ -643,7 +643,7 @@ export function ReferenceEditor({
         {wizard?.step === "browse" && (
           <div className={styles.crumbs}>
             <button type="button" className={styles.crumb} onClick={() => replace("", false)}>
-              Envs
+              环境
             </button>
             {wizard.crumbs.map((crumb, index) => (
               <Fragment key={crumb.reference}>
@@ -660,7 +660,7 @@ export function ReferenceEditor({
             ))}
           </div>
         )}
-        <div id={listId} role="listbox" aria-label="Secret references">
+        <div id={listId} role="listbox" aria-label="密钥引用">
           {wizard?.sections.map((section, sectionIndex) => {
             const offset = wizard.sections
               .slice(0, sectionIndex)
@@ -669,7 +669,7 @@ export function ReferenceEditor({
               <div
                 key={section.label || "folders"}
                 role="group"
-                aria-label={section.label || "Folders"}
+                aria-label={section.label || "文件夹"}
               >
                 {sectionIndex > 0 && <div className={styles.separator} />}
                 {section.label && <div className={styles.label}>{section.label}</div>}
@@ -696,7 +696,7 @@ export function ReferenceEditor({
                         <Icon name="chev-right" size="var(--cipher-size-icon-small)" />
                       </span>
                     )}
-                    {option.insert && !option.meta && <span className={styles.insert}>insert</span>}
+                    {option.insert && !option.meta && <span className={styles.insert}>插入</span>}
                   </div>
                 ))}
               </div>
@@ -727,8 +727,8 @@ export function ResolvedValue({ secret }: { secret: Secret }) {
       <p className={styles.resolvedError}>
         {error instanceof AxiosError &&
         error.response?.data?.error === ApiErrorTypes.CustomForbiddenError
-          ? "You do not have permission to view one of the referenced secrets."
-          : "Failed to resolve secret value."}
+          ? "您没有查看所引用密钥之一的权限。"
+          : "解析密钥值失败。"}
       </p>
     );
   const resolved = data?.value ?? "";
@@ -737,12 +737,12 @@ export function ResolvedValue({ secret }: { secret: Secret }) {
       <span
         role="textbox"
         aria-readonly
-        aria-label="Resolved secret value"
+        aria-label="已解析的密钥值"
         className={styles.resolvedText}
       >
         <ReferenceText value={resolved} />
       </span>
-      <CopyButton value={resolved} label="Copy resolved value" iconOnly />
+      <CopyButton value={resolved} label="复制解析后的值" iconOnly />
     </div>
   );
 }

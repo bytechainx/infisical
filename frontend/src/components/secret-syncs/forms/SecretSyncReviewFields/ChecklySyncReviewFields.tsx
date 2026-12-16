@@ -11,12 +11,12 @@ export const ChecklySyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Account</DetailLabel>
+        <DetailLabel>账户</DetailLabel>
         <DetailValue>{config.accountName ?? config.accountId}</DetailValue>
       </Detail>
       {config.groupId && (
         <Detail>
-          <DetailLabel>Group</DetailLabel>
+          <DetailLabel>组</DetailLabel>
           <DetailValue>{config.groupName ?? config.groupId}</DetailValue>
         </Detail>
       )}

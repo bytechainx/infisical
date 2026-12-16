@@ -45,7 +45,7 @@ export const EditSecretSyncModal = ({ isOpen, secretSync, onOpenChange }: Props)
       <Sheet open={isOpen} onOpenChange={handleSheetOpenChange}>
         <SheetContent size="workspace" className="flex h-full max-h-full flex-col gap-y-0">
           <SheetHeader className="border-b">
-            <SheetTitle className="sr-only">Edit secret sync</SheetTitle>
+            <SheetTitle className="sr-only">编辑密钥同步</SheetTitle>
             <SecretSyncModalHeader
               isConfigured
               destination={secretSync.destination}
@@ -67,8 +67,8 @@ export const EditSecretSyncModal = ({ isOpen, secretSync, onOpenChange }: Props)
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes to this sync will be lost."
+        title="放弃更改？"
+        description="您对此同步未保存的更改将会丢失。"
       />
     </>
   );

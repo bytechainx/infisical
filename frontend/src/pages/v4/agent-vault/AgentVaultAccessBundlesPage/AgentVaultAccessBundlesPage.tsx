@@ -133,7 +133,7 @@ const AccessBundles = ({
   const columns: DataTableColumn<TAgentVaultAccessBundleListItem>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -156,12 +156,12 @@ const AccessBundles = ({
     },
     {
       id: "serviceCount",
-      header: "Services",
+      header: "服务",
       sortable: true,
       width: 128,
       render: (bundle) => (
         <ServiceGlyphList
-          label={`Services in ${bundle.name}`}
+          label={`${bundle.name} 中的服务`}
           services={[
             ...bundle.hostPatterns.map((hostPattern) => ({
               key: `host:${hostPattern}`,
@@ -179,7 +179,7 @@ const AccessBundles = ({
     },
     {
       id: "members",
-      header: "Members",
+      header: "成员",
       width: 128,
       render: (bundle) =>
         canManageBundleMembers ? (
@@ -199,14 +199,14 @@ const AccessBundles = ({
     },
     {
       id: "createdAt",
-      header: "Created",
+      header: "已创建",
       sortable: true,
       width: 128,
       render: (bundle) => <DateCell value={bundle.createdAt} />
     },
     {
       id: "setup",
-      header: "Setup",
+      header: "设置",
       hideHeader: true,
       width: 144,
       render: (bundle) =>
@@ -216,7 +216,7 @@ const AccessBundles = ({
             tone="warn"
             icon="alert"
           >
-            Requires setup
+            需要配置
           </Badge>
         ) : (
           false
@@ -226,12 +226,12 @@ const AccessBundles = ({
 
   const hasMenu = canManageBundleMembers || canDeleteBundles;
   const startSessionAction: DataTableRowAction<TAgentVaultAccessBundleListItem> = {
-    label: "Create session",
+    label: "创建会话",
     icon: "id-card",
     onSelect: (bundle) => setStartingSession({ accessBundle: bundle })
   };
   const editAction: DataTableRowAction<TAgentVaultAccessBundleListItem> = {
-    label: "Edit access bundle",
+    label: "编辑访问包",
     icon: "pencil",
     onSelect: setEditing
   };
@@ -250,14 +250,14 @@ const AccessBundles = ({
                   {canManageBundleMembers && (
                     <DropdownMenuItem onSelect={() => setManaging(bundle)}>
                       <Icon name="users" />
-                      Manage access
+                      管理访问权限
                     </DropdownMenuItem>
                   )}
                   {canManageBundleMembers && canDeleteBundles && <DropdownMenuSeparator />}
                   {canDeleteBundles && (
                     <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(bundle)}>
                       <Icon name="trash" />
-                      Delete access bundle
+                      删除访问包
                     </DropdownMenuItem>
                   )}
                 </>
@@ -271,8 +271,8 @@ const AccessBundles = ({
       size="sm"
       media="bare"
       icon="package"
-      title="No access bundles granted to you"
-      description="Ask an admin to grant you an access bundle."
+      title="尚未向您授予任何访问包"
+      description="请联系管理员为您授予访问包。"
     />
   );
   if (isFiltered) empty = <NoResultsState onClear={() => setSearch("")} />;
@@ -282,8 +282,8 @@ const AccessBundles = ({
         size="sm"
         media="bare"
         icon="package"
-        title="No access bundles granted to you"
-        description="Access bundles granted to you, directly or through a group, show up here."
+        title="尚未向您授予任何访问包"
+        description="直接授予您或通过用户组授予您的访问包将显示在此处。"
         actions={
           <Button
             variant="outline"
@@ -291,7 +291,7 @@ const AccessBundles = ({
               navigate({ to: listRoute, params: { orgId, projectId }, search: allResourcesSearch })
             }
           >
-            View all access bundles
+            查看所有访问包
           </Button>
         }
       />
@@ -302,11 +302,11 @@ const AccessBundles = ({
         size="sm"
         media="bare"
         icon="package"
-        title="No access bundles yet"
-        description="A bundle groups the services an agent can reach in one session."
+        title="暂无访问包"
+        description="服务包（Bundle）用于将代理在单次会话中可访问的服务归为一组。"
         actions={
           <Button variant="outline" icon="plus" onClick={() => setCreating(true)}>
-            Create access bundle
+            创建访问包
           </Button>
         }
       />
@@ -314,14 +314,14 @@ const AccessBundles = ({
 
   return (
     <TooltipProvider>
-      <PageTitle title={isAll ? "All Access Bundles" : "Access Bundles"} />
+      <PageTitle title={isAll ? "所有访问包" : "访问包"} />
       <Stack gap={24}>
         <PageHeader
-          title={isAll ? "All access bundles" : "Access bundles"}
+          title={isAll ? "所有访问包" : "访问包"}
           description={
             isAll
-              ? "Group the services and skills an agent needs, then grant the bundle to the people and identities who use it."
-              : "The access bundles granted to you. Start a session from one to give an agent its services."
+              ? "将 Agent 所需的服务和技能打包分组，然后将其授予使用该 Agent 的人员和身份。"
+              : "已授予您的访问包。从其中一个启动会话，即可为 Agent 提供其服务。"
           }
           badges={
             <DocumentationLink href={AgentVaultDocs.accessBundles} subject="access bundles" />
@@ -330,7 +330,7 @@ const AccessBundles = ({
             isAll ? (
               canCreateBundles && (
                 <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
-                  Create access bundle
+                  创建访问包
                 </Button>
               )
             ) : (
@@ -357,25 +357,23 @@ const AccessBundles = ({
                   })
                 }
               >
-                Set up on services
+                在服务上配置
               </Button>
             }
           >
-            {`${
-              needingSetupCount === 1
+            {`${needingSetupCount === 1
                 ? `${needingSetup[0].name} has services that require your personal values.`
-                : `${needingSetupCount} access bundles have services that require your personal values.`
-            } Sessions can't reach those services until you set them up.`}
+                : `${needingSetupCount} access bundles have services that require your personal values.`} 在您完成设置之前，会话无法访问这些服务。`}
           </Alert>
         )}
         <FilterBar
-          label="Access bundle filters"
+          label="访问包筛选条件"
           searchValue={search}
           search={
             <Input
               icon="search"
-              aria-label="Search access bundles"
-              placeholder="Search access bundles..."
+              aria-label="搜索访问包"
+              placeholder="搜索访问包..."
               slashShortcut
               maxLength={255}
               value={search}
@@ -387,7 +385,7 @@ const AccessBundles = ({
           }
         />
         <DataTable
-          label="Access bundles"
+          label="访问包"
           rows={bundles}
           columns={columns}
           loading={isPending}
@@ -410,7 +408,7 @@ const AccessBundles = ({
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Access bundle pages"
+                label="访问包页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -479,8 +477,8 @@ export const AgentVaultAccessBundlesPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Access Bundles" />
-        <PageLoader label="Loading access bundles" />
+        <PageTitle title="访问包" />
+        <PageLoader label="正在加载访问包" />
       </>
     );
   const isAll = isAllResourcesView(selectedTab, canManageAgentVaultAccessBundles(permission));

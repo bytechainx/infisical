@@ -64,9 +64,9 @@ export const SecretsManagementUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Secrets Management",
-  title: "Open Secrets Management",
+  title: "打开密钥管理",
   description:
-    "Secrets Management is included with the Pro plan. Review the plans or start a free trial to continue."
+    "密钥管理包含在 Pro 方案中。请查看方案或开始免费试用。"
 } satisfies UpgradeIntent;
 
 export const DynamicSecretsUpgradeIntent = {
@@ -74,9 +74,9 @@ export const DynamicSecretsUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Advanced,
   upgradeLabel: "Unlock Dynamic Secrets",
-  title: "Add Dynamic Secrets",
+  title: "添加动态密钥",
   description:
-    "Dynamic secrets are included with Secrets Management Advanced. Review the plan or start a free trial to continue."
+    "动态密钥包含在 Secrets Management Advanced 方案中。请查看方案或开始免费试用后继续。"
 } satisfies UpgradeIntent;
 
 export const EnvironmentLimitUpgradeIntent = {
@@ -84,8 +84,8 @@ export const EnvironmentLimitUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock More Environments",
-  title: "Create Environment",
-  description: "Compare Secrets Management plans to increase your project's environment allowance."
+  title: "创建环境",
+  description: "对比密钥管理套餐以提升项目的环境配额。"
 } satisfies UpgradeIntent;
 
 export const SecretScanningUpgradeIntent = {
@@ -93,8 +93,8 @@ export const SecretScanningUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Secret Scanning",
-  title: "Add Secret Scanning Data Source",
-  description: "Review Secrets Management plans to enable secret scanning data sources."
+  title: "添加密钥扫描数据源",
+  description: "查看密钥管理套餐以启用密钥扫描数据源。"
 } satisfies UpgradeIntent;
 
 export const SecretRotationsUpgradeIntent = {
@@ -102,9 +102,9 @@ export const SecretRotationsUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Secret Rotations",
-  title: "Add Secret Rotation",
+  title: "添加密钥轮换",
   description:
-    "Secret rotations are included with Secrets Management Pro. Review the plan or start a free trial to continue."
+    "密钥轮换包含在密钥管理 Pro 中。请查看方案或开始免费试用。"
 } satisfies UpgradeIntent;
 
 export const HoneyTokensUpgradeIntent = {
@@ -112,9 +112,9 @@ export const HoneyTokensUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Honey Tokens",
-  title: "Add Honey Token",
+  title: "添加蜜罐令牌",
   description:
-    "Honey tokens are included with Secrets Management Pro. Review the plan or start a free trial to continue."
+    "蜜罐令牌包含在密钥管理 Pro 套餐中。请查看套餐或开始免费试用后继续。"
 } satisfies UpgradeIntent;
 
 export const PointInTimeRecoveryUpgradeIntent = {
@@ -122,9 +122,9 @@ export const PointInTimeRecoveryUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Point-in-Time Recovery",
-  title: "View Commit History",
+  title: "查看提交历史",
   description:
-    "Point-in-time recovery is included with Secrets Management Pro. Review the plan or start a free trial to continue."
+    "时间点恢复包含在 Secrets Management Pro 套餐中。请查看套餐或开始免费试用以继续。"
 } satisfies UpgradeIntent;
 
 export const FolderAccessControlsUpgradeIntent = {
@@ -132,9 +132,9 @@ export const FolderAccessControlsUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Folder Access Controls",
-  title: "Manage Folder Access",
+  title: "管理文件夹访问权限",
   description:
-    "Folder-level access controls are included with Secrets Management Pro. Review the plan or start a free trial to continue."
+    "文件夹级访问控制包含在密钥管理 Pro 套餐中。请查看套餐或开始免费试用后继续。"
 } satisfies UpgradeIntent;
 
 export const SecretImportReplicationUpgradeIntent = {
@@ -142,9 +142,9 @@ export const SecretImportReplicationUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Secret Import Replication",
-  title: "Replicate Secret Import",
+  title: "复制密钥导入",
   description:
-    "Secret import replication is included with Secrets Management Pro. Review the plan or start a free trial to continue."
+    "密钥导入复制包含在密钥管理 Pro 中。请查看方案或开始免费试用。"
 } satisfies UpgradeIntent;
 
 export const SecretAccessInsightsUpgradeIntent = {
@@ -152,9 +152,9 @@ export const SecretAccessInsightsUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Secret Access Insights",
-  title: "View Secret Access",
+  title: "查看密钥访问权限",
   description:
-    "Secret access insights are included with Secrets Management Pro. Review the plan or start a free trial to continue."
+    "密钥访问洞察包含在密钥管理 Pro 中。请查看方案或开始免费试用。"
 } satisfies UpgradeIntent;
 
 export const EnterpriseSecretSyncsUpgradeIntent = {
@@ -162,9 +162,9 @@ export const EnterpriseSecretSyncsUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Enterprise Secret Syncs",
-  title: "Choose Enterprise Secret Sync",
+  title: "选择企业版密钥同步",
   description:
-    "Enterprise Secret Sync destinations are included with Secrets Management Enterprise. Review the plan to continue."
+    "企业级密钥同步目标包含在密钥管理企业版中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const SecretApprovalPoliciesUpgradeIntent = {
@@ -172,9 +172,9 @@ export const SecretApprovalPoliciesUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Approval Policies",
-  title: "Add Approval Policy",
+  title: "添加审批策略",
   description:
-    "Approval policies are included with Secrets Management Pro. Review the plans to continue."
+    "审批策略包含在密钥管理 Pro 版中。请查看套餐方案以继续。"
 } satisfies UpgradeIntent;
 
 export const SecretAccessRequestsUpgradeIntent = {
@@ -182,9 +182,9 @@ export const SecretAccessRequestsUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Access Requests",
-  title: "Request Secret Access",
+  title: "请求密钥访问权限",
   description:
-    "Access requests are included with Secrets Management Pro. Review the plans to continue."
+    "访问请求功能包含在 Secrets Management Pro 方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CrossProjectSecretSharingUpgradeIntent = {
@@ -192,9 +192,9 @@ export const CrossProjectSecretSharingUpgradeIntent = {
   productKey: BillingProduct.SecretsManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Cross-Project Secret Sharing",
-  title: "Share Secrets Across Projects",
+  title: "跨项目共享密钥",
   description:
-    "Cross-project secret sharing is included with Secrets Management Pro. Review the plans to continue."
+    "跨项目密钥共享包含在 Secrets Management Pro 方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateManagementUpgradeIntent = {
@@ -202,9 +202,9 @@ export const CertificateManagementUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Certificate Management",
-  title: "Open Certificate Management",
+  title: "打开证书管理",
   description:
-    "Certificate Management is included with the Pro plan. Review the plans or start a free trial to continue."
+    "证书管理功能包含在 Pro 方案中。请查看方案或开启免费试用后继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateSyncsUpgradeIntent = {
@@ -212,9 +212,9 @@ export const CertificateSyncsUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Certificate Syncs",
-  title: "Add Certificate Sync",
+  title: "添加证书同步",
   description:
-    "Certificate Syncs are included with the Enterprise plan. Review the plan to continue."
+    "证书同步功能包含在 Enterprise 方案中。请查看方案后继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateApprovalPoliciesUpgradeIntent = {
@@ -222,9 +222,9 @@ export const CertificateApprovalPoliciesUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Approval Policies",
-  title: "Create Approval Policy",
+  title: "创建审批策略",
   description:
-    "Certificate approval policies are included with the Enterprise plan. Review the plan to continue."
+    "证书审批策略包含在 Enterprise 方案中。请查看方案后继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateRevocationListsUpgradeIntent = {
@@ -232,9 +232,9 @@ export const CertificateRevocationListsUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock CRL Distribution Points",
-  title: "Add CRL Distribution Point",
+  title: "添加 CRL 分发点",
   description:
-    "Custom CRL distribution points are included with the Enterprise plan. Review the plan to continue."
+    "自定义 CRL 分发点包含在企业版方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CodeSigningUpgradeIntent = {
@@ -242,8 +242,8 @@ export const CodeSigningUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Code Signing",
-  title: "Create Code Signer",
-  description: "Code signing is included with the Enterprise plan. Review the plan to continue."
+  title: "创建代码签名者",
+  description: "代码签名包含在 Enterprise 套餐中。请查看套餐以继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateDiscoveryUpgradeIntent = {
@@ -251,9 +251,9 @@ export const CertificateDiscoveryUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Certificate Discovery",
-  title: "Add Discovery Job",
+  title: "添加发现任务",
   description:
-    "Certificate discovery is included with the Enterprise plan. Review the plan to continue."
+    "证书发现功能包含在企业版方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateEnrollmentUpgradeIntent = {
@@ -261,9 +261,9 @@ export const CertificateEnrollmentUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Certificate Enrollment",
-  title: "Manage Certificate Enrollment",
+  title: "管理证书注册",
   description:
-    "Advanced certificate enrollment methods are included with the Enterprise plan. Review the plan to continue."
+    "高级证书注册方式包含在企业版方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateEnterpriseAlertingUpgradeIntent = {
@@ -271,9 +271,9 @@ export const CertificateEnterpriseAlertingUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Enterprise Alert Channels",
-  title: "Add Enterprise Alert Channel",
+  title: "添加企业告警渠道",
   description:
-    "Webhook, Slack, Microsoft Teams, and PagerDuty certificate alert channels are included with the Enterprise plan. Review the plan to continue."
+    "企业版方案包含 Webhook、Slack、Microsoft Teams 和 PagerDuty 的证书告警渠道。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateAuthoritiesUpgradeIntent = {
@@ -281,9 +281,9 @@ export const CertificateAuthoritiesUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock More Certificate Authorities",
-  title: "Create Certificate Authority",
+  title: "创建证书颁发机构",
   description:
-    "Compare Certificate Management plans to increase your certificate authority allowance."
+    "对比证书管理套餐以提升证书颁发机构配额。"
 } satisfies UpgradeIntent;
 
 export const ExternalCertificateAuthoritiesUpgradeIntent = {
@@ -291,9 +291,9 @@ export const ExternalCertificateAuthoritiesUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock External Certificate Authorities",
-  title: "Configure External Certificate Authority",
+  title: "配置外部证书颁发机构",
   description:
-    "External certificate authority integrations are included with the Enterprise plan. Review the plan to continue."
+    "外部证书颁发机构集成包含在企业版方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const CrossSignedCertificatesUpgradeIntent = {
@@ -301,9 +301,9 @@ export const CrossSignedCertificatesUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Cross-Signed Certificates",
-  title: "Import Cross-Signed Certificate",
+  title: "导入交叉签名证书",
   description:
-    "Cross-signed certificates are included with the Enterprise plan. Review the plan to continue."
+    "交叉签名证书包含在企业版方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const PostQuantumCertificatesUpgradeIntent = {
@@ -311,9 +311,9 @@ export const PostQuantumCertificatesUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Post-Quantum Certificates",
-  title: "Select Post-Quantum Algorithm",
+  title: "选择后量子算法",
   description:
-    "Post-quantum certificate algorithms are included with the Enterprise plan. Review the plan to continue."
+    "后量子证书算法包含在 Enterprise 套餐中。请查看套餐以继续。"
 } satisfies UpgradeIntent;
 
 export const CertificateIssuanceLimitsUpgradeIntent = {
@@ -321,9 +321,9 @@ export const CertificateIssuanceLimitsUpgradeIntent = {
   productKey: BillingProduct.CertificateManagement,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Certificate Issuance",
-  title: "Configure Certificate Names",
+  title: "配置证书名称",
   description:
-    "Compare Certificate Management plans to increase certificate and subject alternative name allowances."
+    "对比证书管理套餐以提升证书和使用者可选名称配额。"
 } satisfies UpgradeIntent;
 
 export const PamUpgradeIntent = {
@@ -331,9 +331,9 @@ export const PamUpgradeIntent = {
   productKey: BillingProduct.Pam,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Privileged Access Management",
-  title: "Open Privileged Access Management",
+  title: "打开特权访问管理 (PAM)",
   description:
-    "Privileged Access Management is included with the Pro plan. Review the plans or start a free trial to continue."
+    "特权访问管理 (PAM) 包含在 Pro 套餐中。请查看套餐或开始免费试用以继续。"
 } satisfies UpgradeIntent;
 
 export const AgentVaultUpgradeIntent = {
@@ -341,9 +341,9 @@ export const AgentVaultUpgradeIntent = {
   productKey: BillingProduct.AgentVault,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Agent Vault",
-  title: "Add Agent Vault to Your Plan",
+  title: "将 Agent Vault 添加到您的方案",
   description:
-    "Agent Vault is on the Pro plan. Add a payment method to keep brokering past the free requests."
+    "Agent Vault 属于 Pro 方案功能。请添加付款方式以在免费请求额度用尽后继续代理转发。"
 } satisfies UpgradeIntent;
 
 export const AgentVaultHooksUpgradeIntent = {
@@ -351,9 +351,9 @@ export const AgentVaultHooksUpgradeIntent = {
   productKey: BillingProduct.AgentVault,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock Hooks",
-  title: "Add Hooks to Your Plan",
+  title: "将 Hooks 添加到您的方案",
   description:
-    "Hooks are on the Pro plan. Upgrade to have your own server allow or refuse agent requests."
+    "Hook 功能包含在 Pro 套餐中。升级后即可通过您自己的服务器允许或拒绝 Agent 请求。"
 } satisfies UpgradeIntent;
 
 export const PamAccountLimitUpgradeIntent = {
@@ -361,8 +361,8 @@ export const PamAccountLimitUpgradeIntent = {
   productKey: BillingProduct.Pam,
   planKey: BillingPlan.Pro,
   upgradeLabel: "Unlock More PAM Accounts",
-  title: "Add PAM Account",
-  description: "Compare PAM plans to increase your organization-wide account allowance."
+  title: "添加 PAM 账户",
+  description: "对比 PAM 套餐以提升整个组织的账户配额。"
 } satisfies UpgradeIntent;
 
 export const PamEnterpriseAlertingUpgradeIntent = {
@@ -370,9 +370,9 @@ export const PamEnterpriseAlertingUpgradeIntent = {
   productKey: BillingProduct.Pam,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Enterprise Alert Channels",
-  title: "Add Enterprise Alert Channel",
+  title: "添加企业告警渠道",
   description:
-    "Webhook, Slack, Microsoft Teams, and PagerDuty PAM alert channels are included with the Enterprise plan. Review the plan to continue."
+    "企业版方案包含 Webhook、Slack、Microsoft Teams 和 PagerDuty 的 PAM 告警渠道。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const EnterprisePamAccountsUpgradeIntent = {
@@ -380,9 +380,9 @@ export const EnterprisePamAccountsUpgradeIntent = {
   productKey: BillingProduct.Pam,
   planKey: BillingPlan.Enterprise,
   upgradeLabel: "Unlock Enterprise Accounts",
-  title: "Add Enterprise Account",
+  title: "添加企业账户",
   description:
-    "Enterprise account types are included with the Enterprise plan. Review the plan to continue."
+    "企业账户类型包含在企业版方案中。请查看方案以继续。"
 } satisfies UpgradeIntent;
 
 export const buildUpgradeReturnPath = (location: Location) => {

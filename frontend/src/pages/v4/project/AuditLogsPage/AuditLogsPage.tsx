@@ -28,8 +28,8 @@ import { type Scope, scopeOf } from "./scope";
 import { AuditLogSettings } from "./settings";
 
 const tabs = [
-  { value: "audit-logs", label: "Audit logs" },
-  { value: "settings", label: "Settings" }
+  { value: "audit-logs", label: "审计日志" },
+  { value: "settings", label: "设置" }
 ];
 
 const ProjectAuditLogs = ({
@@ -63,8 +63,8 @@ const ProjectAuditLogs = ({
   return (
     <Stack gap={24}>
       <PageHeader
-        title="Audit logs"
-        description={`Review who did what in ${scopeOf(projectType)}, and when.`}
+        title="审计日志"
+        description={`查看谁在何时对 ${scopeOf(projectType)} 执行了何种操作。`}
         badges={
           <DocumentationLink
             href="https://infisical.com/docs/documentation/platform/audit-logs"
@@ -74,14 +74,14 @@ const ProjectAuditLogs = ({
         actions={
           <Button variant="ghost" iconRight="chev-right" asChild>
             <Link {...go.link(orgHref(organization.id, "/audit-logs"))}>
-              {organization.isSubOrganization ? "Sub-org audit logs" : "Org audit logs"}
+              {organization.isSubOrganization ? "子组织审计日志" : "组织审计日志"}
             </Link>
           </Button>
         }
         tabs={
           settingsTab ? (
             <Tabs
-              label="Audit log sections"
+              label="审计日志部分"
               value={activeTab}
               onValueChange={(next) =>
                 navigate({
@@ -94,7 +94,7 @@ const ProjectAuditLogs = ({
           ) : undefined
         }
       />
-      {isPending ? <PageLoader label="Loading audit logs" /> : body}
+      {isPending ? <PageLoader label="正在加载审计日志" /> : body}
     </Stack>
   );
 };
@@ -107,7 +107,7 @@ const ProjectAuditLogsBody = () => {
 const CertManagerAuditLogsBody = () => {
   const { orgId } = useParams({ from: "/v4/organizations/$orgId" });
   const { projectId, isPending } = useCertManagerProjectId(orgId);
-  if (isPending) return <PageLoader label="Loading audit logs" />;
+  if (isPending) return <PageLoader label="正在加载审计日志" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   return <ProjectAuditLogs projectId={projectId} projectType={ProjectType.CertificateManager} />;
 };
@@ -115,13 +115,13 @@ const CertManagerAuditLogsBody = () => {
 const PamAuditLogsBody = () => {
   const { orgId } = useParams({ from: "/v4/organizations/$orgId" });
   const { data: projectId, isPending } = useV4Adapter("auditLogs").usePamProjectId(orgId);
-  if (isPending || !projectId) return <PageLoader label="Loading audit logs" />;
+  if (isPending || !projectId) return <PageLoader label="正在加载审计日志" />;
   return <ProjectAuditLogs projectId={projectId} projectType={ProjectType.PAM} settingsTab />;
 };
 
 const withAuditLogsTitle = (Body: () => React.JSX.Element) => () => (
   <>
-    <PageTitle title="Audit logs" />
+    <PageTitle title="审计日志" />
     <Body />
   </>
 );

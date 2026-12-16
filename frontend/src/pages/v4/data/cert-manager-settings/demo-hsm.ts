@@ -113,7 +113,7 @@ const memberResult = (target: TGatewayV2): THsmConnectorTestMemberResult =>
         gatewayId: target.id,
         ok: false,
         errorCode: "GATEWAY_UNREACHABLE",
-        errorMessage: `Gateway ${target.name} has not sent a heartbeat since Nov 2, 2026.`
+        errorMessage: `网关 ${target.name} 自 2026 年 11 月 2 日以来未发送心跳。`
       };
 
 export const hsmDemo: CertManagerHsmAdapter = {

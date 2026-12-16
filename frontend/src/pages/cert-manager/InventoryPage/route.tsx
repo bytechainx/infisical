@@ -20,6 +20,6 @@ export const Route = createFileRoute(
   component: InventoryPage,
   validateSearch: zodValidator(inventoryPageSearchSchema),
   beforeLoad: ({ context }) => ({
-    breadcrumbs: [...context.breadcrumbs, { label: "Inventory" }]
+    breadcrumbs: [...context.breadcrumbs, { label: "资产清单" }]
   })
 });

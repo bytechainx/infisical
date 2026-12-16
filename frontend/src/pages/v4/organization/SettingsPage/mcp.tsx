@@ -60,7 +60,7 @@ const RelativeTime = ({ date }: { date: string }) => (
 const connectionColumns: DataTableColumn<TMcpConnection>[] = [
   {
     id: "member",
-    header: "Member",
+    header: "成员",
     primary: true,
     grow: true,
     minWidth: 200,
@@ -68,8 +68,8 @@ const connectionColumns: DataTableColumn<TMcpConnection>[] = [
     render: (row) => memberName(row.user),
     badges: (row) =>
       !row.isOrgMember && (
-        <Tooltip content="Removed from the organization. Their client can't run tools, but works again if they're added back.">
-          <Badge tone="outline">Not a member</Badge>
+        <Tooltip content="已从组织中移除。其客户端将无法运行工具，但若重新将其添回则可恢复使用。">
+          <Badge tone="outline">非成员</Badge>
         </Tooltip>
       ),
     secondary: (row) =>
@@ -77,7 +77,7 @@ const connectionColumns: DataTableColumn<TMcpConnection>[] = [
   },
   {
     id: "client",
-    header: "Client",
+    header: "客户端",
     minWidth: 180,
     maxWidth: 320,
     text: (row) => row.clientName,
@@ -86,7 +86,7 @@ const connectionColumns: DataTableColumn<TMcpConnection>[] = [
   },
   {
     id: "access",
-    header: "Access level",
+    header: "访问级别",
     width: 140,
     render: (row) => {
       const level = getSecretsManagementAccessLevel(row.scopes);
@@ -95,13 +95,13 @@ const connectionColumns: DataTableColumn<TMcpConnection>[] = [
   },
   {
     id: "authorized",
-    header: "Authorized",
+    header: "已授权",
     width: 130,
     render: (row) => <RelativeTime date={row.createdAt} />
   },
   {
     id: "lastUsed",
-    header: "Last used",
+    header: "上次使用",
     width: 130,
     render: (row) => <RelativeTime date={row.lastUsedAt} />
   }
@@ -145,11 +145,11 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
         <EmptyState
           icon="alert"
           ghost={false}
-          title="Connections could not be loaded"
-          description="Check your network and try again."
+          title="无法加载连接"
+          description="请检查您的网络并重试。"
           actions={
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              Retry
+              重试
             </Button>
           }
         />
@@ -158,17 +158,17 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
       return (
         <EmptyState
           icon={searching ? "search" : "cable"}
-          title={searching ? "No connections match this search" : "No MCP connections"}
+          title={searching ? "没有匹配此搜索的连接" : "暂无 MCP 连接"}
           description={
             searching
               ? undefined
-              : "Connections appear here after a member authorizes an MCP client."
+              : "成员授权 MCP 客户端后，连接将显示在此处。"
           }
         />
       );
     return (
       <DataTable
-        label="MCP connections"
+        label="MCP 连接"
         rows={rows}
         columns={connectionColumns}
         loading={isPending}
@@ -185,7 +185,7 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
               }}
             >
               <UnplugIcon />
-              Revoke connection
+              撤销连接
             </DropdownMenuItem>
           )
         }}
@@ -216,12 +216,12 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
     <>
       <SettingsCard
         flush
-        title="MCP connections"
+        title="MCP 连接"
         badges={total > 0 || searching ? <Count tone="hue">{total}</Count> : undefined}
         description={
           organization.mcpEnabled
             ? undefined
-            : "MCP access is off, so these clients can't run tools. They work again when you turn it back on."
+            : "MCP 访问已关闭，因此这些客户端无法运行工具。重新开启后即可恢复使用。"
         }
         action={
           total > 0 || searching ? (
@@ -231,7 +231,7 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
                 setSearch(value);
                 setPage(1);
               }}
-              placeholder="Search by member, email or client"
+              placeholder="按成员、邮箱或客户端搜索"
             />
           ) : undefined
         }
@@ -242,15 +242,14 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
         <AlertDialogContent tone="danger" icon={UnplugIcon} pending={revoke.isPending}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Revoke {revokingClient} for {revokingMember}?
+              撤销 {revokingClient} 用于 {revokingMember}?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {revokingClient} stops working for {revokingMember} right away. They can connect it
-              again while MCP access is on.
+              {revokingClient} 不再适用于 {revokingMember} 立即失效。只要 MCP 访问处于开启状态，他们仍可重新连接。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={revoke.isPending}
@@ -259,7 +258,7 @@ const McpConnections = ({ organization }: { organization: Organization }) => {
                 if (revoking) revokeConnection(revoking);
               }}
             >
-              Revoke
+              撤销
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -298,8 +297,8 @@ export const McpCard = ({
       >
         <Switch
           layout="row"
-          label="Allow MCP clients"
-          description="Members can connect AI tools and use them within their own permissions."
+          label="允许 MCP 客户端"
+          description="成员可以连接 AI 工具，并在其自身权限范围内使用。"
           checked={organization.mcpEnabled}
           disabled={updateOrg.isPending}
           disabledReason={canEdit ? undefined : RESTRICTED}
@@ -308,14 +307,13 @@ export const McpCard = ({
         <AlertDialog open={confirmingOff} onOpenChange={setConfirmingOff}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Turn off MCP access?</AlertDialogTitle>
+              <AlertDialogTitle>关闭 MCP 访问？</AlertDialogTitle>
               <AlertDialogDescription>
-                Members&apos; MCP clients stop working right away, and nobody can connect a new one.
-                Existing connections are kept and work again when you turn MCP access back on.
+                成员的 MCP 客户端将立即停止工作，且任何人都无法连接新客户端。现有连接将被保留，并在您重新开启 MCP 访问时恢复工作。
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
                 loading={updateOrg.isPending}
@@ -325,7 +323,7 @@ export const McpCard = ({
                   setConfirmingOff(false);
                 }}
               >
-                Turn off
+                关闭
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -334,7 +332,7 @@ export const McpCard = ({
       {canEdit ? (
         <McpConnections organization={organization} />
       ) : (
-        <SettingsCard flush title="MCP connections">
+        <SettingsCard flush title="MCP 连接">
           <AccessRestricted
             missing={[orgPermission(OrgPermissionActions.Edit, OrgPermissionSubjects.Settings)]}
           />

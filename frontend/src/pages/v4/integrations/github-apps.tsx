@@ -41,7 +41,7 @@ const NAME_PREFIX = "infisical-";
 const FORM_ID = "create-github-app";
 
 const createSchema = z.object({
-  name: z.string().trim().min(1, { message: "Enter an app name" }),
+  name: z.string().trim().min(1, { message: "输入应用名称" }),
   githubOrg: z.string().trim()
 });
 
@@ -74,7 +74,7 @@ const CreateGitHubApp = ({
         name="name"
         render={({ field, fieldState: { error } }) => (
           <Field
-            label="App name"
+            label="应用名称"
             error={error?.message}
             description={`${hostName}/${instance.instanceType === "server" ? "github-apps" : "apps"}/${slug}`}
           >
@@ -87,18 +87,17 @@ const CreateGitHubApp = ({
         name="githubOrg"
         render={({ field }) => (
           <Field
-            label="GitHub organization"
+            label="GitHub 组织"
             optional
-            description="Needed to install the app on the organization's repositories. Leave blank for your personal account."
+            description="在组织的仓库上安装应用时需要此项。个人账户请留空。"
           >
             <Input {...field} mono />
           </Field>
         )}
       />
       <Alert tone="info">
-        The app is created on {hostName}
-        {throughGateway ? " through the selected gateway" : ""}. GitHub fails the setup if
-        you&apos;re signed out, so sign in to {hostName} first.
+        该应用创建于 {hostName}
+        {throughGateway ? "通过所选网关" : ""}。如果您处于登出状态，GitHub 将导致设置失败，因此请登录 {hostName} 首先。
       </Alert>
     </FieldSet>
   );
@@ -173,7 +172,7 @@ const GitHubAppsDialog = ({
       <Dialog open onOpenChange={(next) => !next && !isSubmitting && request(onClose)}>
         <DialogContent pending={isSubmitting}>
           <DialogHeader>
-            <DialogTitle>{creating ? "Create GitHub App" : "Manage GitHub Apps"}</DialogTitle>
+            <DialogTitle>{creating ? "创建 GitHub App" : "管理 GitHub Apps"}</DialogTitle>
           </DialogHeader>
           {creating ? (
             <form id={FORM_ID} noValidate onSubmit={submit}>
@@ -186,11 +185,11 @@ const GitHubAppsDialog = ({
             </form>
           ) : (
             <List
-              label="Private GitHub Apps"
+              label="私有 GitHub 应用"
               size="sm"
               loading={isPending}
               empty={
-                <EmptyState size="sm" media="bare" icon="apps" title="No private GitHub Apps yet" />
+                <EmptyState size="sm" media="bare" icon="apps" title="暂无私有 GitHub App" />
               }
             >
               {privateApps.map((app) => (
@@ -199,7 +198,7 @@ const GitHubAppsDialog = ({
                   value={app.id as string}
                   label={app.name}
                   title={app.name}
-                  description={`${app.owner ? `${app.owner}, ` : ""}${app.connectionCount} connection${app.connectionCount === 1 ? "" : "s"}`}
+                  description={`${app.owner ? `${app.owner}, ` : ""}${app.connectionCount} 个连接${app.connectionCount === 1 ? "" : "s"}`}
                   actions={
                     <>
                       <Button variant="ghost" size="sm" icon="external" asChild>
@@ -207,14 +206,14 @@ const GitHubAppsDialog = ({
                           href={appUrl(app, instance)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Open ${app.name} on GitHub`}
+                          aria-label={`在 GitHub 上打开 ${app.name}`}
                         />
                       </Button>
                       <Button
                         variant="ghost"
                         size="sm"
                         icon="trash"
-                        aria-label={`Delete ${app.name}`}
+                        aria-label={`删除 ${app.name}`}
                         disabledReason={deleteBlock(app)}
                         onClick={() => setDeleting(app)}
                       />
@@ -228,14 +227,14 @@ const GitHubAppsDialog = ({
             {creating ? (
               <>
                 <Button key="continue" type="submit" form={FORM_ID} loading={isSubmitting}>
-                  Continue to GitHub
+                  继续前往 GitHub
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => request(back)}
                   disabledReason={isSubmitting ? "Wait for the redirect to GitHub" : undefined}
                 >
-                  Back
+                  返回
                 </Button>
               </>
             ) : (
@@ -246,10 +245,10 @@ const GitHubAppsDialog = ({
                   icon="plus"
                   onClick={() => setCreating(true)}
                 >
-                  Create GitHub App
+                  创建 GitHub App
                 </Button>
                 <Button variant="outline" onClick={onClose}>
-                  Close
+                  关闭
                 </Button>
               </>
             )}
@@ -258,7 +257,7 @@ const GitHubAppsDialog = ({
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The GitHub App details you entered will be lost."
+        description="您输入的 GitHub App 详细信息将会丢失。"
       />
       <AlertDialog
         open={Boolean(deleting)}
@@ -266,14 +265,13 @@ const GitHubAppsDialog = ({
       >
         <AlertDialogContent tone="danger" pending={deletePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {deleting?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {deleting?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Removes it from Infisical and uninstalls it from GitHub. The app registration stays on
-              GitHub until you delete it there.
+              将其从 Infisical 中移除并从 GitHub 卸载。应用注册信息会保留在 GitHub 上，直到您在 GitHub 中将其删除。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -292,7 +290,7 @@ const GitHubAppsDialog = ({
                 }
               }}
             >
-              Delete app
+              删除应用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -327,7 +325,7 @@ export const GitHubAppsField = ({
         disabledReason={disabledReason}
         onClick={() => setInstance(readInstance())}
       >
-        Manage GitHub Apps
+        管理 GitHub Apps
       </Button>
       {instance && (
         <GitHubAppsDialog

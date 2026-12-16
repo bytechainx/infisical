@@ -158,7 +158,7 @@ export const ApplicationsPage = () => {
       { applicationId: app.id, userIds: [user.id], role: "admin" },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: `Joined ${app.name} as Admin` });
+          createNotification({ type: "success", text: `已作为管理员加入 ${app.name}` });
           navigate({
             to: "/organizations/$orgId/cert-manager/applications/$applicationName",
             params: { orgId: currentProject.orgId, applicationName: app.name }
@@ -211,7 +211,7 @@ export const ApplicationsPage = () => {
               "whitespace-nowrap"
             )}
             {renderSortableHead(PkiApplicationOrderBy.CreatedAt, "Created", "whitespace-nowrap")}
-            {canCreateApplication ? <TableHead className="w-0">Status</TableHead> : null}
+            {canCreateApplication ? <TableHead className="w-0">状态</TableHead> : null}
             <TableHead className="w-5" />
           </TableRow>
         </TableHeader>
@@ -254,7 +254,7 @@ export const ApplicationsPage = () => {
                   {app.isMember ? (
                     <Badge variant="info">
                       <CheckIcon />
-                      Joined
+                      已加入
                     </Badge>
                   ) : (
                     <Button
@@ -266,7 +266,7 @@ export const ApplicationsPage = () => {
                         joinApplication.variables?.applicationId === app.id
                       }
                     >
-                      Join as Admin
+                      以管理员身份加入
                     </Button>
                   )}
                 </TableCell>
@@ -287,7 +287,7 @@ export const ApplicationsPage = () => {
                         }}
                       >
                         <SlidersHorizontalIcon />
-                        Configure Profiles
+                        设置配置文件
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -302,32 +302,31 @@ export const ApplicationsPage = () => {
 
   return (
     <>
-      <PageTitle title="Applications" />
+      <PageTitle title="应用" />
       <div className="h-full bg-page">
         <div className="mx-auto flex flex-col text-foreground-inverse">
           <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
             <PageHeader
               scope={ProjectType.CertificateManager}
               icon={ResourceIcon}
-              title="Applications"
-              description="Issue certificates and manage lifecycle automation for your services."
+              title="应用"
+              description="为您的服务颁发证书并管理生命周期自动化。"
             />
 
             <Card>
               <CardHeader className="gap-x-6">
                 <CardTitle>
-                  Applications
+                  应用
                   <DocumentationLinkBadge href={PkiDocsUrls.applications.overview} />
                 </CardTitle>
                 <CardDescription>
-                  Each Application represents a service or workload that issues and manages its own
-                  certificates.
+                  每个应用代表一个签发并管理自身证书的服务或工作负载。
                 </CardDescription>
                 {canCreateApplication ? (
                   <CardAction className="@xs:self-center">
                     <Button variant="project" onClick={() => handlePopUpOpen("application")}>
                       <PlusIcon />
-                      Create Application
+                      创建应用
                     </Button>
                   </CardAction>
                 ) : null}
@@ -344,8 +343,8 @@ export const ApplicationsPage = () => {
                         setSearch(e.target.value);
                         setPage(1);
                       }}
-                      placeholder="Search applications..."
-                      aria-label="Search applications"
+                      placeholder="搜索应用..."
+                      aria-label="搜索应用"
                       maxLength={255}
                     />
                   </InputGroup>
@@ -357,12 +356,12 @@ export const ApplicationsPage = () => {
                         setPage(1);
                       }}
                     >
-                      <TabsList variant="filled" aria-label="Application list views">
+                      <TabsList variant="filled" aria-label="应用列表视图">
                         <TabsTrigger value={ApplicationListView.MyApplications}>
-                          My Applications
+                          我的应用
                         </TabsTrigger>
                         <TabsTrigger value={ApplicationListView.AllApplications}>
-                          All Applications
+                          所有应用
                         </TabsTrigger>
                       </TabsList>
                     </Tabs>

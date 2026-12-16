@@ -84,13 +84,13 @@ const SCOPE_CARD_CONFIG: Record<
 > = {
   [CertificateAlertScopeKind.Application]: {
     emptyDescription:
-      "No alerts configured. Create one to get notified about certificate events for this application.",
+      "尚未配置告警。创建一个告警以接收此应用程序的证书事件通知。",
     docsUrl: PkiDocsUrls.applications.alerting.overview,
     hasFiltersColumn: false
   },
   [CertificateAlertScopeKind.CertificateManager]: {
     emptyDescription:
-      "No alerts configured. Create one to get notified about certificate events across Certificate Manager.",
+      "尚未配置告警。创建一个告警以接收整个证书管理中的证书事件通知。",
     docsUrl: PkiDocsUrls.settings.alerts,
     hasFiltersColumn: true
   }
@@ -135,9 +135,9 @@ const LAST_RUN_BADGES: Record<
   AlertRunStatus,
   { label: string; variant: "success" | "warning" | "danger" }
 > = {
-  [AlertRunStatus.Success]: { label: "Success", variant: "success" },
-  [AlertRunStatus.Partial]: { label: "Partial", variant: "warning" },
-  [AlertRunStatus.Failed]: { label: "Failed", variant: "danger" }
+  [AlertRunStatus.Success]: { label: "成功", variant: "success" },
+  [AlertRunStatus.Partial]: { label: "部分", variant: "warning" },
+  [AlertRunStatus.Failed]: { label: "失败", variant: "danger" }
 };
 
 type AlertRowProps = {
@@ -166,10 +166,10 @@ const AlertRow = ({
     try {
       await copyToClipboard(alert.id);
       setIsIdCopied.on();
-      createNotification({ type: "info", text: "Alert ID copied to clipboard" });
+      createNotification({ type: "info", text: "告警 ID 已复制到剪贴板" });
       setTimeout(() => setIsIdCopied.off(), 2000);
     } catch {
-      createNotification({ type: "error", text: "Could not copy to clipboard" });
+      createNotification({ type: "error", text: "无法复制到剪贴板" });
     }
   };
 
@@ -179,7 +179,7 @@ const AlertRow = ({
       {
         onSuccess: () =>
           createNotification({
-            text: `Alert "${alert.name}" ${alert.enabled ? "disabled" : "enabled"}`,
+            text: `告警“${alert.name}”${alert.enabled ? "disabled" : "enabled"}`,
             type: "success"
           })
       }
@@ -210,7 +210,7 @@ const AlertRow = ({
       </TableCell>
       <TableCell className="whitespace-nowrap">
         <Badge variant={alert.enabled ? "success" : "neutral"}>
-          {alert.enabled ? "Enabled" : "Disabled"}
+          {alert.enabled ? "已启用" : "已禁用"}
         </Badge>
       </TableCell>
       {SCOPE_CARD_CONFIG[scope.kind].hasFiltersColumn && (
@@ -249,32 +249,32 @@ const AlertRow = ({
       <TableCell className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label="Alert actions">
+            <IconButton variant="ghost" size="xs" aria-label="告警操作">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-44" align="end" sideOffset={2}>
             <DropdownMenuItem onClick={handleCopyId}>
               {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-              Copy ID
+              复制 ID
             </DropdownMenuItem>
             {!canEdit && (
               <DropdownMenuItem onClick={onView}>
                 <EyeIcon />
-                View details
+                查看详情
               </DropdownMenuItem>
             )}
             <DropdownMenuItem isDisabled={!canEdit} onClick={onEdit}>
               <PencilIcon />
-              Edit alert
+              编辑告警
             </DropdownMenuItem>
             <DropdownMenuItem isDisabled={!canEdit} onClick={handleToggleAlert}>
               {alert.enabled ? <CircleStopIcon /> : <PlayIcon />}
-              {alert.enabled ? "Disable" : "Enable"} alert
+              {alert.enabled ? "禁用" : "启用"} 告警
             </DropdownMenuItem>
             <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={onDelete}>
               <Trash2Icon />
-              Delete alert
+              删除告警
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -300,13 +300,13 @@ export const CertificateAlertsCard = ({
 }: Props) => {
   const config = SCOPE_CARD_CONFIG[scope.kind];
   const columns = [
-    { label: "Name", className: "w-1/3" },
-    { label: "Alert Type", className: "whitespace-nowrap" },
-    { label: "Status", className: "whitespace-nowrap" },
-    ...(config.hasFiltersColumn ? [{ label: "Filters", className: "whitespace-nowrap" }] : []),
-    { label: "Alert Before", className: "whitespace-nowrap" },
-    { label: "Last Run", className: "whitespace-nowrap" },
-    { label: "Actions", className: "w-5 text-right" }
+    { label: "名称", className: "w-1/3" },
+    { label: "告警类型", className: "whitespace-nowrap" },
+    { label: "状态", className: "whitespace-nowrap" },
+    ...(config.hasFiltersColumn ? [{ label: "筛选条件", className: "whitespace-nowrap" }] : []),
+    { label: "提前告警", className: "whitespace-nowrap" },
+    { label: "上次运行", className: "whitespace-nowrap" },
+    { label: "操作", className: "w-5 text-right" }
   ];
   const resourceId = getAlertResourceId(scope);
   const {
@@ -371,7 +371,7 @@ export const CertificateAlertsCard = ({
     if (!deleteAlertModal.alertId) return;
     await deleteAlert({ alertId: deleteAlertModal.alertId });
     setDeleteAlertModal({ isOpen: false });
-    createNotification({ type: "success", text: `Alert "${deleteAlertModal.name}" deleted` });
+    createNotification({ type: "success", text: `已删除告警“${deleteAlertModal.name}”` });
   };
 
   return (
@@ -379,10 +379,10 @@ export const CertificateAlertsCard = ({
       <Card>
         <CardHeader>
           <CardTitle>
-            Alerts
+            告警
             <DocumentationLinkBadge href={config.docsUrl} />
           </CardTitle>
-          <CardDescription>Get notified about certificate events.</CardDescription>
+          <CardDescription>接收证书事件通知。</CardDescription>
           <CardAction>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -394,21 +394,20 @@ export const CertificateAlertsCard = ({
                     isDisabled={!canCreate || isAtAlertLimit}
                   >
                     <PlusIcon />
-                    Create Alert
+                    创建告警
                   </Button>
                 </span>
               </TooltipTrigger>
               {!canCreate && (
                 <TooltipContent side="left">
                   {scope.kind === CertificateAlertScopeKind.CertificateManager
-                    ? "Only Certificate Manager admins can create these alerts"
-                    : "You don't have permission to create alerts"}
+                    ? "仅证书管理管理员可以创建这些告警"
+                    : "您无权创建告警"}
                 </TooltipContent>
               )}
               {canCreate && isAtAlertLimit && (
                 <TooltipContent side="left">
-                  This application has the maximum of {MAX_ALERTS_PER_APPLICATION} alerts. Delete
-                  one to add another.
+                  此应用最多可拥有 {MAX_ALERTS_PER_APPLICATION} 条告警。请删除一条后再添加新告警。
                 </TooltipContent>
               )}
             </Tooltip>
@@ -418,9 +417,9 @@ export const CertificateAlertsCard = ({
           {isAlertsError && (
             <Alert variant="warning" className="mb-4">
               <AlertTriangleIcon />
-              <AlertTitle>Some alerts could not be loaded</AlertTitle>
+              <AlertTitle>部分告警无法加载</AlertTitle>
               <AlertDescription>
-                Reload the page to try again. Alerts that failed to load aren&apos;t listed below.
+                请重新加载页面以重试。加载失败的告警未在下方列出。
               </AlertDescription>
             </Alert>
           )}
@@ -488,8 +487,8 @@ export const CertificateAlertsCard = ({
       <ConfirmationAlertDialog
         isOpen={deleteAlertModal.isOpen}
         confirmKey="delete"
-        title={`Delete Alert "${deleteAlertModal.name ?? ""}"?`}
-        description="The alert and its notification channels are deleted, and it stops sending notifications."
+        title={`删除告警“${deleteAlertModal.name ?? ""}”？`}
+        description="该告警及其通知渠道将被删除，且不再发送通知。"
         onOpenChange={(isOpen) =>
           setDeleteAlertModal({ isOpen, alertId: undefined, name: undefined })
         }

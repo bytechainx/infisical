@@ -12,12 +12,12 @@ export const JenkinsSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{JENKINS_SYNC_SCOPE_LABELS[destinationConfig.scope]}</DetailValue>
       </Detail>
       {destinationConfig.scope === JenkinsSyncScope.Folder && (
         <Detail>
-          <DetailLabel>Folder</DetailLabel>
+          <DetailLabel>文件夹</DetailLabel>
           <DetailValue>{destinationConfig.folderPath}</DetailValue>
         </Detail>
       )}

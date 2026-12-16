@@ -50,7 +50,7 @@ export const IdentityRoleModal = ({ identity, isOpen, onOpenChange }: Props) => 
       },
       {
         onSuccess: () => {
-          createNotification({ text: "Identity role updated", type: "success" });
+          createNotification({ text: "身份角色已更新", type: "success" });
           onOpenChange(false);
         }
       }
@@ -61,9 +61,9 @@ export const IdentityRoleModal = ({ identity, isOpen, onOpenChange }: Props) => 
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Role</DialogTitle>
+          <DialogTitle>编辑角色</DialogTitle>
           <DialogDescription>
-            Update the product role for {identity.name || "this identity"}.
+            更新以下对象的产品角色 {identity.name || "此身份"}.
           </DialogDescription>
         </DialogHeader>
 
@@ -81,7 +81,7 @@ export const IdentityRoleModal = ({ identity, isOpen, onOpenChange }: Props) => 
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="pam"
@@ -89,7 +89,7 @@ export const IdentityRoleModal = ({ identity, isOpen, onOpenChange }: Props) => 
             isPending={updateRole.isPending}
             onClick={handleSave}
           >
-            Save
+            保存
           </Button>
         </DialogFooter>
       </DialogContent>

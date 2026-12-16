@@ -90,21 +90,20 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.VenafiTpp].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.VenafiTpp].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error?.message)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(VenafiTppConnectionMethod).map((method) => (
@@ -125,7 +124,7 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
           >
             {(isAllowed) => (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <div>
@@ -144,8 +143,7 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
                   </TooltipTrigger>
                   {!isAllowed && (
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   )}
                 </Tooltip>
@@ -175,13 +173,13 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="venafi-client-id">
-                Client ID
+                客户端 ID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The OAuth Client ID registered in the Venafi TPP API Integration.
+                    在 Venafi TPP API 集成中注册的 OAuth 客户端 ID。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -201,7 +199,7 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="venafi-username">Username</FieldLabel>
+                <FieldLabel htmlFor="venafi-username">用户名</FieldLabel>
                 <Input
                   id="venafi-username"
                   {...field}
@@ -217,7 +215,7 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="app-connection-venafi-tpp-password">Password</FieldLabel>
+                <FieldLabel htmlFor="app-connection-venafi-tpp-password">密码</FieldLabel>
                 <SecretInput
                   aria-describedby={error ? "app-connection-venafi-tpp-password-error" : undefined}
                   id="app-connection-venafi-tpp-password"
@@ -237,10 +235,10 @@ export const VenafiTppConnectionForm = ({ appConnection, onSubmit }: Props) => {
             isPending={isSubmitting}
             isDisabled={isSubmitting || !isDirty}
           >
-            {isUpdate ? "Update Credentials" : "Connect to Venafi TPP"}
+            {isUpdate ? "更新凭据" : "连接到 Venafi TPP"}
           </Button>
           <Button type="button" variant="outline" onClick={onCancel} isDisabled={isSubmitting}>
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

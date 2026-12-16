@@ -97,9 +97,9 @@ const Content = ({
         return 0;
       }}
     >
-      <CommandInput aria-label="Search policies" placeholder="Search policies..." />
+      <CommandInput aria-label="搜索策略" placeholder="搜索策略..." />
       <CommandList>
-        <CommandEmpty>No policies found.</CommandEmpty>
+        <CommandEmpty>未找到策略。</CommandEmpty>
         <CommandGroup>
           {filteredPolicies.map((subject) => {
             const hasPolicy = Boolean(

@@ -211,7 +211,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
         slug: el.slug || undefined,
         type: accessType
       });
-      createNotification({ type: "success", text: "Successfully created privilege" });
+      createNotification({ type: "success", text: "成功创建权限" });
     } else {
       if (!projectId || !privilegeDetails?.id) return;
       await updateUserProjectAdditionalPrivilege({
@@ -221,7 +221,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
         slug: el.slug || undefined,
         type: accessType
       });
-      createNotification({ type: "success", text: "Successfully updated privilege" });
+      createNotification({ type: "success", text: "成功更新权限" });
     }
     onGoBack();
   };
@@ -243,16 +243,16 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
       <div className="p-4">
         <Alert variant="danger">
           <CircleAlertIcon />
-          <AlertTitle>Could not load additional privilege</AlertTitle>
+          <AlertTitle>无法加载额外权限</AlertTitle>
           <AlertDescription>
-            <span>Retry to load this privilege before editing it.</span>
+            <span>请先重试加载此权限，然后再进行编辑。</span>
             <Button
               size="xs"
               variant="danger"
               onClick={() => refetchPrivilegeDetails().catch(() => undefined)}
             >
               <RefreshCwIcon />
-              Retry
+              重试
             </Button>
           </AlertDescription>
         </Alert>
@@ -309,7 +309,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                     render={({ field }) => (
                       <Field>
                         <FieldLabel htmlFor="member-privilege-name">
-                          Privilege Name <span className="text-muted">(optional)</span>
+                          特权名称 <span className="text-muted">（可选）</span>
                         </FieldLabel>
                         <Input {...field} id="member-privilege-name" disabled={isFormDisabled} />
                       </Field>
@@ -317,7 +317,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                   />
                 </div>
                 <div className="w-full max-w-md grow">
-                  <FieldLabel htmlFor="member-privilege-duration">Duration</FieldLabel>
+                  <FieldLabel htmlFor="member-privilege-duration">时长</FieldLabel>
                   <Popover>
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -340,9 +340,9 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                     <PopoverContent side="right" onWheel={(e) => e.stopPropagation()}>
                       <div className="flex flex-col space-y-4">
                         <div className="border-b border-b-border pb-2 text-sm text-muted">
-                          Configure Timed Access
+                          配置定时访问
                         </div>
-                        {isExpired && <Badge variant="danger">Expired</Badge>}
+                        {isExpired && <Badge variant="danger">已过期</Badge>}
                         <Controller
                           control={form.control}
                           defaultValue="1h"
@@ -351,7 +351,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                             <>
                               <Field>
                                 <FieldLabel htmlFor="member-privilege-validity">
-                                  Validity
+                                  有效期
                                 </FieldLabel>
                                 <Input
                                   {...field}
@@ -360,7 +360,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                                   disabled={isFormDisabled}
                                 />
                                 <FieldDescription>
-                                  Use a duration such as 30m, 1h, or 3d.
+                                  请使用诸如 30m、1h 或 3d 的时长格式。
                                 </FieldDescription>
                                 {error?.message && <FieldError>{error.message}</FieldError>}
                               </Field>
@@ -394,7 +394,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                                     );
                                   }}
                                 >
-                                  {isTemporary ? "Restart" : "Configure"}
+                                  {isTemporary ? "重启" : "配置"}
                                 </Button>
                                 {isTemporary && (
                                   <Button
@@ -411,7 +411,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                                       );
                                     }}
                                   >
-                                    Remove Duration
+                                    移除时长
                                   </Button>
                                 )}
                               </div>
@@ -427,7 +427,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
             <Separator />
             <div>
               <div className="mb-3 flex w-full items-center justify-between">
-                <div className="text-lg">Policies</div>
+                <div className="text-lg">策略</div>
                 <div className="flex items-center gap-2">
                   {isDirty && (
                     <Button
@@ -460,7 +460,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
                         }
                       }}
                     >
-                      Discard
+                      放弃
                     </Button>
                   )}
                   {currentProject && (
@@ -517,7 +517,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
         </div>
         <SheetFooter className="justify-end border-t">
           <Button variant="ghost" onClick={onGoBack}>
-            Cancel
+            取消
           </Button>
           <Button
             variant={scopeVariant}
@@ -526,7 +526,7 @@ export const MembershipProjectAdditionalPrivilegeModifySection = ({
             isDisabled={isSubmitting || !isDirty || isFormDisabled}
           >
             <SaveIcon />
-            Save
+            保存
           </Button>
         </SheetFooter>
       </FormProvider>

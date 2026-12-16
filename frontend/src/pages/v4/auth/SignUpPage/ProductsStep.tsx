@@ -124,8 +124,8 @@ export const ProductsStep = ({
     } catch {
       toast.error(
         failedProduct
-          ? `Could not set up ${failedProduct}. Please try again.`
-          : "Could not finish setting up your organization. Please try again."
+          ? `无法设置 ${failedProduct}。请重试。`
+          : "无法完成组织设置。请重试。"
       );
       setIsSettingUp(false);
     }
@@ -140,13 +140,13 @@ export const ProductsStep = ({
   return (
     <AuthPage
       pageTitle="Sign Up"
-      title="What brings you to Infisical?"
-      description="Pick what to set up first. You can add more later."
+      title="您使用 Infisical 的主要需求是什么？"
+      description="选择要优先配置的项目。您之后可以继续添加。"
       progress={progress}
       variant="focused"
       wide
     >
-      <List label="Products" selection="none">
+      <List label="产品" selection="none">
         {SIGNUP_PRODUCTS.map((product) => (
           <ListRow
             key={product.type}

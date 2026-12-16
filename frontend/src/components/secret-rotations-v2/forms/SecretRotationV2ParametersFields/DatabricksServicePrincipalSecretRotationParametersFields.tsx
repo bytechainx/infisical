@@ -35,7 +35,7 @@ export const DatabricksServicePrincipalSecretRotationParametersFields = () => {
       render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip htmlFor="databricks-service-principal">
-            Service Principal
+            服务主体
           </FieldLabelWithTooltip>
           <Combobox
             id="databricks-service-principal"
@@ -50,7 +50,7 @@ export const DatabricksServicePrincipalSecretRotationParametersFields = () => {
             }}
             isClearable={false}
             options={servicePrincipals}
-            placeholder="Select a service principal..."
+            placeholder="选择一个服务主体..."
             getOptionLabel={(option) => option.name}
             getOptionValue={(option) => option.id}
             getOptionKeywords={(option) => [option.id]}
@@ -63,13 +63,12 @@ export const DatabricksServicePrincipalSecretRotationParametersFields = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button type="button" className="inline-flex items-center gap-1 text-left">
-                    <span>Don&#39;t see the service principal you&#39;re looking for?</span>
+                    <span>找不到您要找的服务主体？</span>
                     <InfoIcon className="size-3 shrink-0 text-muted" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure that your connection has the necessary permissions to list and manage
-                  service principals in your Databricks workspace.
+                  请确保您的连接具备列出和管理 Databricks 工作空间中服务主体的必要权限。
                 </TooltipContent>
               </Tooltip>
             }

@@ -43,7 +43,7 @@ export const AwsRegionField = ({ tooltip }: Props) => {
         render={({ field, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              AWS Region
+              AWS 区域
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -53,7 +53,7 @@ export const AwsRegionField = ({ tooltip }: Props) => {
             </FieldLabel>
             <Select value={field.value ?? ""} onValueChange={field.onChange}>
               <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                <SelectValue placeholder="Select an AWS region" />
+                <SelectValue placeholder="选择 AWS 区域" />
               </SelectTrigger>
               <SelectContent position="popper">
                 {AWS_REGIONS.map(({ name, slug }) => (

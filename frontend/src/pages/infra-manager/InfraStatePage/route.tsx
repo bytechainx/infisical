@@ -7,6 +7,6 @@ export const Route = createFileRoute(
 )({
   component: InfraStatePage,
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "State" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "状态" }] };
   }
 });

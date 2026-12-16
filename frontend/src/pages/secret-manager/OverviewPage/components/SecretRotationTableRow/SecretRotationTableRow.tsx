@@ -167,7 +167,7 @@ export const SecretRotationTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Validate rotation credentials"
+                  aria-label="验证轮换凭据"
                   variant="ghost"
                   size="xs"
                   className={twMerge(
@@ -184,7 +184,7 @@ export const SecretRotationTableRow = ({
                   )}
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Validate Credentials</TooltipContent>
+              <TooltipContent>验证凭据</TooltipContent>
             </Tooltip>
           )}
         </ProjectPermissionCan>
@@ -202,7 +202,7 @@ export const SecretRotationTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="View generated rotation credentials"
+                  aria-label="查看生成的轮换凭据"
                   variant="ghost"
                   size="xs"
                   className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -212,7 +212,7 @@ export const SecretRotationTableRow = ({
                   <EyeIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>View Generated Credentials</TooltipContent>
+              <TooltipContent>查看已生成的凭据</TooltipContent>
             </Tooltip>
           )}
         </ProjectPermissionCan>
@@ -230,7 +230,7 @@ export const SecretRotationTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Rotate secret"
+                  aria-label="轮换密钥"
                   variant="ghost"
                   size="xs"
                   className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -240,7 +240,7 @@ export const SecretRotationTableRow = ({
                   <RefreshCwIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Rotate Secret</TooltipContent>
+              <TooltipContent>轮换密钥</TooltipContent>
             </Tooltip>
           )}
         </ProjectPermissionCan>
@@ -259,7 +259,7 @@ export const SecretRotationTableRow = ({
               <Tooltip>
                 <TooltipTrigger>
                   <IconButton
-                    aria-label="Reconcile secret rotation"
+                    aria-label="校准密钥轮换"
                     variant="ghost"
                     size="xs"
                     className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -269,7 +269,7 @@ export const SecretRotationTableRow = ({
                     <HandshakeIcon />
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Reconcile Secret</TooltipContent>
+                <TooltipContent>协调密钥</TooltipContent>
               </Tooltip>
             )}
           </ProjectPermissionCan>
@@ -290,7 +290,7 @@ export const SecretRotationTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Edit secret rotation"
+                  aria-label="编辑密钥轮换"
                   variant="ghost"
                   size="xs"
                   className={TABLE_ROW_ACTION_BUTTON_CLASS_NAME}
@@ -300,7 +300,7 @@ export const SecretRotationTableRow = ({
                   <EditIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Edit</TooltipContent>
+              <TooltipContent>编辑</TooltipContent>
             </Tooltip>
           )}
         </ProjectPermissionCan>
@@ -318,7 +318,7 @@ export const SecretRotationTableRow = ({
             <Tooltip>
               <TooltipTrigger>
                 <IconButton
-                  aria-label="Delete secret rotation"
+                  aria-label="删除密钥轮换"
                   variant="ghost"
                   size="xs"
                   className={twMerge(TABLE_ROW_ACTION_BUTTON_CLASS_NAME, "hover:text-danger")}
@@ -328,7 +328,7 @@ export const SecretRotationTableRow = ({
                   <TrashIcon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Delete</TooltipContent>
+              <TooltipContent>删除</TooltipContent>
             </Tooltip>
           )}
         </ProjectPermissionCan>
@@ -395,7 +395,7 @@ export const SecretRotationTableRow = ({
                 <ProviderIcon
                   icon={SECRET_ROTATION_MAP[singleEnvRotation.type].image}
                   style={{ width: "11px" }}
-                  alt={`${SECRET_ROTATION_MAP[singleEnvRotation.type].name} logo`}
+                  alt={`${SECRET_ROTATION_MAP[singleEnvRotation.type].name} 徽标`}
                 />
                 {SECRET_ROTATION_MAP[singleEnvRotation.type].name}
               </Badge>
@@ -437,10 +437,10 @@ export const SecretRotationTableRow = ({
                   <TooltipTrigger asChild>
                     <Badge className="absolute top-1/2 right-2 -translate-y-1/2" variant="danger">
                       <XIcon />
-                      Rotation Failed
+                      轮换失败
                     </Badge>
                   </TooltipTrigger>
-                  <TooltipContent>One or more secrets failed to rotate.</TooltipContent>
+                  <TooltipContent>一个或多个密钥轮换失败。</TooltipContent>
                 </Tooltip>
               )}
             </>
@@ -479,7 +479,7 @@ export const SecretRotationTableRow = ({
                   <TableRow>
                     <TableHead aria-hidden="true" className="w-10 max-w-10 min-w-10 p-0" />
                     <TableHead className={TABLE_ROW_NAME_HEADER_COLUMN_CLASS_NAME}>
-                      Environment
+                      环境
                     </TableHead>
                     <TableHead />
                   </TableRow>
@@ -513,7 +513,7 @@ export const SecretRotationTableRow = ({
                                   style={{
                                     width: "11px"
                                   }}
-                                  alt={`${rotationType} logo`}
+                                  alt={`${rotationType} 徽标`}
                                 />
                                 {rotationType}
                               </Badge>

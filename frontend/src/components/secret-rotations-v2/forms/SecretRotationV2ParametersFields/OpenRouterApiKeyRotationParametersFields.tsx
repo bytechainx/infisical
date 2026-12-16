@@ -27,10 +27,10 @@ const NO_RESET_VALUE = "none";
 const OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH = 100;
 
 const LIMIT_RESET_OPTIONS = [
-  { label: "No Reset", value: NO_RESET_VALUE },
-  { label: "Daily", value: OpenRouterLimitReset.Daily },
-  { label: "Weekly", value: OpenRouterLimitReset.Weekly },
-  { label: "Monthly", value: OpenRouterLimitReset.Monthly }
+  { label: "不重置", value: NO_RESET_VALUE },
+  { label: "每日", value: OpenRouterLimitReset.Daily },
+  { label: "每周", value: OpenRouterLimitReset.Weekly },
+  { label: "每月", value: OpenRouterLimitReset.Monthly }
 ];
 
 export const OpenRouterApiKeyRotationParametersFields = () => {
@@ -58,9 +58,9 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="openrouter-workspace"
-              tooltip="The OpenRouter workspace to create API keys in. Leave blank to use your OpenRouter Default workspace. This cannot be changed after the rotation is created."
+              tooltip="要在其中创建 API 密钥的 OpenRouter 工作空间。留空则使用您的 OpenRouter 默认工作空间。创建轮换后不可更改。"
             >
-              Workspace <span className="font-normal text-muted">(optional)</span>
+              工作区 <span className="font-normal text-muted">（可选）</span>
             </FieldLabelWithTooltip>
             <Combobox
               id="openrouter-workspace"
@@ -73,7 +73,7 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
               onBlur={onBlur}
               onValueChange={(option) => onChange(option?.id || undefined)}
               options={workspaces}
-              placeholder="Select a workspace..."
+              placeholder="选择工作区..."
               getOptionLabel={(option) => option.name}
               getOptionValue={(option) => option.id}
               getOptionKeywords={(option) => [option.id]}
@@ -82,7 +82,7 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
             {(isUpdate || error?.message) && (
               <FieldFeedback
                 id="openrouter-workspace-feedback"
-                description={isUpdate ? "Cannot be updated." : undefined}
+                description={isUpdate ? "无法更新。" : undefined}
                 error={error?.message}
               />
             )}
@@ -96,9 +96,9 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="openrouter-key-name"
-              tooltip="A descriptive name for the generated API key"
+              tooltip="生成的 API 密钥的描述性名称"
             >
-              Key Name
+              密钥名称
             </FieldLabelWithTooltip>
             <Input
               ref={ref}
@@ -106,7 +106,7 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
               value={value}
               onBlur={onBlur}
               onChange={onChange}
-              placeholder="My Rotated API Key"
+              placeholder="我的已轮换 API 密钥"
               maxLength={OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH}
               isError={Boolean(error)}
             />
@@ -121,9 +121,9 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="openrouter-credit-limit"
-              tooltip="Optional spending limit in USD for the generated API key"
+              tooltip="所生成 API 密钥的可选支出限额（USD）"
             >
-              Credit Limit (USD) <span className="font-normal text-muted">(optional)</span>
+              信用额度 (USD) <span className="font-normal text-muted">（可选）</span>
             </FieldLabelWithTooltip>
             <Input
               ref={ref}
@@ -135,7 +135,7 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
                 const val = e.target.value;
                 onChange(val === "" ? null : Number(val));
               }}
-              placeholder="Leave blank for unlimited"
+              placeholder="留空表示不限制"
               isError={Boolean(error)}
             />
             <FieldError>{error?.message}</FieldError>
@@ -147,8 +147,8 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
         control={control}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabelWithTooltip tooltip="How often the spending limit resets (daily, weekly, or monthly). Resets happen at midnight UTC.">
-              Reset Limit Every <span className="font-normal text-muted">(optional)</span>
+            <FieldLabelWithTooltip tooltip="消费限额的重置频率（每日、每周或每月）。重置将在 UTC 午夜进行。">
+              限制重置周期 <span className="font-normal text-muted">（可选）</span>
             </FieldLabelWithTooltip>
             <Select
               disabled={!limit}
@@ -182,13 +182,13 @@ export const OpenRouterApiKeyRotationParametersFields = () => {
               variant="project"
             />
             <FieldContent>
-              <Label htmlFor="include-byok-in-limit">Include BYOK</Label>
+              <Label htmlFor="include-byok-in-limit">包含 BYOK</Label>
               <FieldFeedback
                 id="include-byok-in-limit-feedback"
                 description={
                   (value ?? false)
-                    ? "BYOK (Bring Your Own Key) usage will count toward this key's spending limit."
-                    : "Only OpenRouter credits count toward the limit. BYOK usage is tracked separately."
+                    ? "BYOK（自带密钥）用量将计入此密钥的支出限额。"
+                    : "仅 OpenRouter 额度计入该限额。BYOK 用量单独统计。"
                 }
                 error={error?.message}
               />

@@ -164,7 +164,7 @@ export const AutoApprovalBuilder = ({
         {isPending && <Skeleton className="h-24 w-full" />}
         {isError && (
           <div className="flex flex-col items-center gap-3 rounded-md border border-border p-8 text-center text-sm text-muted">
-            Couldn&apos;t load the app connections auto-approval can use.
+            无法加载可用于自动审批的应用连接。
             <Button
               type="button"
               variant="outline"
@@ -172,7 +172,7 @@ export const AutoApprovalBuilder = ({
               isPending={isFetching}
               onClick={() => refetch()}
             >
-              Retry
+              重试
             </Button>
           </div>
         )}
@@ -181,7 +181,7 @@ export const AutoApprovalBuilder = ({
             <section className="flex flex-col gap-3">
               <div className="flex items-start justify-between gap-4">
                 <FieldContent>
-                  <FieldTitle>Request Form Fields</FieldTitle>
+                  <FieldTitle>请求表单字段</FieldTitle>
                   <FieldDescription>{fieldsDescription}</FieldDescription>
                 </FieldContent>
                 <DisabledReason reason={addInputBlocker}>
@@ -189,7 +189,7 @@ export const AutoApprovalBuilder = ({
                     <DropdownMenuTrigger asChild disabled={Boolean(addInputBlocker)}>
                       <Button type="button" variant="outline" size="sm">
                         <Plus />
-                        Add Field
+                        添加字段
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
@@ -216,7 +216,7 @@ export const AutoApprovalBuilder = ({
                           {availableInputs.length > 0 && <DropdownMenuSeparator />}
                           <DropdownMenuItem onClick={() => setCreatingConnectionFor("field")}>
                             <Plus />
-                            Create App Connection
+                            创建应用连接
                           </DropdownMenuItem>
                         </>
                       )}
@@ -227,7 +227,7 @@ export const AutoApprovalBuilder = ({
 
               {draft.inputs.length === 0 ? (
                 <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-                  No request form fields added.
+                  尚未添加请求表单字段。
                 </div>
               ) : (
                 <div className="flex flex-col divide-y divide-border rounded-md border border-border">
@@ -258,17 +258,17 @@ export const AutoApprovalBuilder = ({
                           </Badge>
                         ) : (
                           <span className="text-xs text-muted">
-                            Connection unavailable. You may not have access to it.
+                            连接不可用。您可能没有访问权限。
                           </span>
                         )}
                         <Badge variant="outline" className="ml-auto">
-                          Optional
+                          可选
                         </Badge>
                         <DisabledReason reason={removeBlocker}>
                           <IconButton
                             variant="ghost"
                             size="xs"
-                            aria-label="Remove field"
+                            aria-label="移除字段"
                             className="text-muted hover:text-danger"
                             isDisabled={Boolean(removeBlocker)}
                             onClick={() => removeInput(input.connectionId, input.subject)}
@@ -285,7 +285,7 @@ export const AutoApprovalBuilder = ({
 
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-4">
-                <FieldTitle>Rules</FieldTitle>
+                <FieldTitle>规则</FieldTitle>
                 <DisabledReason reason={addRuleBlocker}>
                   <Button
                     type="button"
@@ -295,7 +295,7 @@ export const AutoApprovalBuilder = ({
                     onClick={addRule}
                   >
                     <Plus />
-                    Add Rule
+                    添加规则
                   </Button>
                 </DisabledReason>
               </div>
@@ -317,7 +317,7 @@ export const AutoApprovalBuilder = ({
                     const conditionApps = getCreatableConditionApps(rule);
                     return (
                       <Fragment key={rule.key}>
-                        {index > 0 && <LogicConnector label="or" />}
+                        {index > 0 && <LogicConnector label="或" />}
                         <AutoApprovalRuleCard
                           rule={rule}
                           inputs={draft.inputs}

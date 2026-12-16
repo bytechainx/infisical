@@ -59,7 +59,7 @@ const DuplicateGroups = ({
 
   return (
     <Card
-      title="Duplicated Secrets"
+      title="重复的密钥"
       badges={badges}
       footer={
         paged ? (
@@ -80,7 +80,7 @@ const DuplicateGroups = ({
             <AccordionItem key={value} value={value}>
               <AccordionTrigger>
                 <Inline gap={8} justify="between" wrap={false}>
-                  <InlineGrow>{group.secrets.length} secrets share an identical value</InlineGrow>
+                  <InlineGrow>{group.secrets.length} 个密钥共享相同的值</InlineGrow>
                   <InlineItem shrink={false}>
                     <Badge tone="soft">{plural(locations, "location")}</Badge>
                   </InlineItem>
@@ -88,7 +88,7 @@ const DuplicateGroups = ({
               </AccordionTrigger>
               <AccordionContent>
                 <DataTable<TDuplicatedSecretEntry>
-                  label={`Secrets in duplicate group ${groupIndex + 1}`}
+                  label={`重复组 ${groupIndex + 1} 中的密钥`}
                   rows={group.secrets}
                   getRowId={(entry) => `${entry.key}:${entry.environment.slug}:${entry.secretPath}`}
                   rowLabel={(entry) => entry.key}
@@ -96,7 +96,7 @@ const DuplicateGroups = ({
                   columns={[
                     {
                       id: "key",
-                      header: "Secret Key",
+                      header: "密钥",
                       primary: true,
                       grow: true,
                       mono: true,
@@ -115,7 +115,7 @@ const DuplicateGroups = ({
                     },
                     {
                       id: "environment",
-                      header: "Environment",
+                      header: "环境",
                       width: 160,
                       stack: "meta",
                       text: (entry) => entry.environment.name,
@@ -123,7 +123,7 @@ const DuplicateGroups = ({
                     },
                     {
                       id: "path",
-                      header: "Path",
+                      header: "路径",
                       grow: true,
                       minWidth: 120,
                       mono: true,
@@ -160,26 +160,26 @@ const DetectionStatus = ({
       <EmptyState
         size="sm"
         icon="alert-c"
-        title="Couldn't index secrets"
-        description={message ?? "Unknown error"}
+        title="无法为密钥建立索引"
+        description={message ?? "未知错误"}
         actions={
           <Button variant="outline" onClick={onEnable}>
-            Retry
+            重试
           </Button>
         }
       />
     );
   if ((triggered || migrationStatus === "pending") && migrationStatus !== "failed")
-    return <Loader label="Indexing secrets for duplicate detection" />;
+    return <Loader label="正在为重复项检测索引密钥" />;
   return (
     <EmptyState
       size="sm"
       icon="copy"
-      title="Duplicate detection is off"
-      description="Finds secrets that share a value across environments and paths."
+      title="重复检测已关闭"
+      description="查找跨环境和路径共享同一值的密钥。"
       actions={
         <Button variant="primary" loading={isEnabling} onClick={onEnable}>
-          Enable Detection
+          启用检测
         </Button>
       }
     />
@@ -226,8 +226,8 @@ export const DuplicatedSecretsCard = ({
       <EmptyState
         size="sm"
         icon="alert-c"
-        title="Couldn't load duplicated secrets"
-        description={errorMessage(error) ?? "Try again in a moment."}
+        title="无法加载重复的密钥"
+        description={errorMessage(error) ?? "请稍后再试。"}
       />
     );
   else if (!blindIndexEnabled)
@@ -241,14 +241,14 @@ export const DuplicatedSecretsCard = ({
       />
     );
   else if (groups.length === 0)
-    body = <EmptyState size="sm" icon="check-c" title="No duplicated secrets found" />;
+    body = <EmptyState size="sm" icon="check-c" title="未找到重复密钥" />;
 
   const refresh = updatesIn(data?.remainingTtl);
   const badges = refresh && blindIndexEnabled ? <Badge tone="soft">{refresh}</Badge> : undefined;
   if (!body)
     return <DuplicateGroups orgId={orgId} projectId={projectId} groups={groups} badges={badges} />;
   return (
-    <Card title="Duplicated Secrets" badges={badges}>
+    <Card title="重复的密钥" badges={badges}>
       {body}
     </Card>
   );

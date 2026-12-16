@@ -29,8 +29,8 @@ export const camundaConnectionFormSchema = z.discriminatedUnion("method", [
   camundaRootSchema.extend({
     method: z.literal(CamundaConnectionMethod.ClientCredentials),
     credentials: z.object({
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client secret required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
     })
   })
 ]);
@@ -43,13 +43,13 @@ export const windmillConnectionFormSchema = z.discriminatedUnion("method", [
   windmillRootSchema.extend({
     method: z.literal(WindmillConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Access Token required"),
+      accessToken: z.string().trim().min(1, "必须填写访问令牌"),
       instanceUrl: z
         .string()
         .trim()
         .transform((value) => value || undefined)
         .refine((value) => (!value ? true : z.string().url().safeParse(value).success), {
-          message: "Invalid instance URL"
+          message: "无效的实例 URL"
         })
         .optional()
     })
@@ -64,7 +64,7 @@ export const checklyConnectionFormSchema = z.discriminatedUnion("method", [
   checklyRootSchema.extend({
     method: z.literal(ChecklyConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "Service API Key required")
+      apiKey: z.string().trim().min(1, "服务 API 密钥为必填项")
     })
   })
 ]);
@@ -77,9 +77,9 @@ export const dbtConnectionFormSchema = z.discriminatedUnion("method", [
   dbtRootSchema.extend({
     method: z.literal(DbtConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required"),
-      instanceUrl: z.string().trim().min(1, "Instance URL required"),
-      accountId: z.string().trim().min(1, "Account ID required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项"),
+      instanceUrl: z.string().trim().min(1, "实例地址为必填项"),
+      accountId: z.string().trim().min(1, "账户 ID 为必填项")
     })
   })
 ]);
@@ -92,7 +92,7 @@ export const openRouterConnectionFormSchema = z.discriminatedUnion("method", [
   openRouterRootSchema.extend({
     method: z.literal(OpenRouterConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -105,7 +105,7 @@ export const openAIConnectionFormSchema = z.discriminatedUnion("method", [
   openAIRootSchema.extend({
     method: z.literal(OpenAIConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -118,7 +118,7 @@ export const anthropicConnectionFormSchema = z.discriminatedUnion("method", [
   anthropicRootSchema.extend({
     method: z.literal(AnthropicConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -131,7 +131,7 @@ export const incidentIoConnectionFormSchema = z.discriminatedUnion("method", [
   incidentIoRootSchema.extend({
     method: z.literal(IncidentIoConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API key required").max(1024)
+      apiKey: z.string().trim().min(1, "API 密钥为必填项").max(1024)
     })
   })
 ]);
@@ -147,8 +147,8 @@ export const linearConnectionFormSchema = z.discriminatedUnion("method", [
       apiKey: z
         .string()
         .trim()
-        .min(1, "API key required")
-        .max(1024, "API key cannot exceed 1024 characters")
+        .min(1, "API 密钥为必填项")
+        .max(1024, "API 密钥不能超过 1024 个字符")
     })
   })
 ]);
@@ -164,8 +164,8 @@ export const devinConnectionFormSchema = z.discriminatedUnion("method", [
       apiKey: z
         .string()
         .trim()
-        .min(1, "API Key required")
-        .startsWith("cog_", "API Key must start with 'cog_'")
+        .min(1, "API 密钥为必填项")
+        .startsWith("cog_", "API 密钥必须以 'cog_' 开头")
     })
   })
 ]);
@@ -178,7 +178,7 @@ export const onaConnectionFormSchema = z.discriminatedUnion("method", [
   onaRootSchema.extend({
     method: z.literal(OnaConnectionMethod.PersonalAccessToken),
     credentials: z.object({
-      personalAccessToken: z.string().trim().min(1, "Personal Access Token required")
+      personalAccessToken: z.string().trim().min(1, "个人访问令牌为必填项")
     })
   })
 ]);
@@ -190,8 +190,8 @@ const datadogRootSchema = genericAppConnectionFieldsSchema.extend({
 const datadogUrlSchema = z
   .string()
   .trim()
-  .url("Invalid Datadog URL")
-  .min(1, "URL required")
+  .url("无效的 Datadog URL")
+  .min(1, "URL 为必填项")
   .max(255);
 
 export const datadogConnectionFormSchema = z.discriminatedUnion("method", [
@@ -199,15 +199,15 @@ export const datadogConnectionFormSchema = z.discriminatedUnion("method", [
     method: z.literal(DatadogConnectionMethod.Token),
     credentials: z.object({
       url: datadogUrlSchema,
-      token: z.string().trim().min(1, "Token required")
+      token: z.string().trim().min(1, "令牌为必填项")
     })
   }),
   datadogRootSchema.extend({
     method: z.literal(DatadogConnectionMethod.ApiKey),
     credentials: z.object({
       url: datadogUrlSchema,
-      apiKey: z.string().trim().min(1, "API Key required"),
-      applicationKey: z.string().trim().min(1, "Application Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项"),
+      applicationKey: z.string().trim().min(1, "应用密钥为必填项")
     })
   })
 ]);
@@ -220,7 +220,7 @@ export const triggerDevConnectionFormSchema = z.discriminatedUnion("method", [
   triggerDevRootSchema.extend({
     method: z.literal(TriggerDevConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required"),
+      apiKey: z.string().trim().min(1, "API 密钥为必填项"),
       instanceUrl: z.string().url().optional()
     })
   })
@@ -237,10 +237,10 @@ export const rundeckConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid Instance URL")
-        .min(1, "Instance URL required")
+        .url("无效的实例 URL")
+        .min(1, "实例地址为必填项")
         .max(255),
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -256,10 +256,10 @@ export const liteLLMConnectionFormSchema = z.discriminatedUnion("method", [
       instanceUrl: z
         .string()
         .trim()
-        .url("Invalid Instance URL")
-        .min(1, "Instance URL required")
+        .url("无效的实例 URL")
+        .min(1, "实例地址为必填项")
         .max(255),
-      apiKey: z.string().trim().min(1, "API Key required")
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -272,8 +272,8 @@ export const fireworksConnectionFormSchema = z.discriminatedUnion("method", [
   fireworksRootSchema.extend({
     method: z.literal(FireworksConnectionMethod.ApiKey),
     credentials: z.object({
-      accountId: z.string().trim().min(1, "Account ID required"),
-      apiKey: z.string().trim().min(1, "API Key required")
+      accountId: z.string().trim().min(1, "账户 ID 为必填项"),
+      apiKey: z.string().trim().min(1, "API 密钥为必填项")
     })
   })
 ]);
@@ -286,7 +286,7 @@ export const daytonaConnectionFormSchema = z.discriminatedUnion("method", [
   daytonaRootSchema.extend({
     method: z.literal(DaytonaConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API Key required").max(500)
+      apiKey: z.string().trim().min(1, "API 密钥为必填项").max(500)
     })
   })
 ]);

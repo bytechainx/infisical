@@ -45,7 +45,7 @@ export const SigningOperationDetailPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Signing Operation" />
+        <PageTitle title="签名操作" />
         <PageLoader />
       </>
     );
@@ -53,12 +53,12 @@ export const SigningOperationDetailPage = () => {
   if (!data) {
     return (
       <>
-        <PageTitle title="Signing Operation" />
+        <PageTitle title="签名操作" />
         <div className="mx-auto flex max-w-4xl flex-col px-6 py-6">
           <Empty className="border border-solid">
-            <EmptyTitle>Signing operation not found</EmptyTitle>
+            <EmptyTitle>未找到签名操作</EmptyTitle>
             <EmptyDescription>
-              The operation may belong to a different signer, or you may not have access to it.
+              此操作可能属于其他签名者，或者您无权访问它。
             </EmptyDescription>
           </Empty>
         </div>
@@ -71,7 +71,7 @@ export const SigningOperationDetailPage = () => {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-y-4 px-6 py-6">
-      <PageTitle title={signerName ? `Signing Operation: ${signerName}` : "Signing Operation"} />
+      <PageTitle title={signerName ? `签名操作：${signerName}` : "签名操作"} />
 
       <Link
         to="/organizations/$orgId/cert-manager/code-signing/$signerId"
@@ -80,7 +80,7 @@ export const SigningOperationDetailPage = () => {
         className="flex w-fit items-center gap-1 text-sm text-muted transition-colors hover:text-foreground"
       >
         <ChevronLeftIcon className="size-4" />
-        Back to {signerName}
+        返回 {signerName}
       </Link>
 
       <div className="flex items-start gap-3">
@@ -89,7 +89,7 @@ export const SigningOperationDetailPage = () => {
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-normal text-foreground">Signing Operation</h1>
+            <h1 className="text-xl font-normal text-foreground">签名操作</h1>
             <Badge variant={getSigningOperationStatusBadgeVariant(operation.status)}>
               {signingOperationStatusLabels[operation.status] ?? operation.status}
             </Badge>
@@ -105,13 +105,13 @@ export const SigningOperationDetailPage = () => {
           <DetailGroup>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Detail>
-                <DetailLabel>Algorithm</DetailLabel>
+                <DetailLabel>算法</DetailLabel>
                 <DetailValue>
                   {signingAlgorithmLabels[operation.signingAlgorithm] ?? operation.signingAlgorithm}
                 </DetailValue>
               </Detail>
               <Detail>
-                <DetailLabel>Actor</DetailLabel>
+                <DetailLabel>参与者</DetailLabel>
                 <DetailValue className="flex items-center gap-1.5">
                   {operation.actorType === SigningActorType.User ? (
                     <UserIcon className="size-3.5 text-muted" />
@@ -123,12 +123,12 @@ export const SigningOperationDetailPage = () => {
               </Detail>
             </div>
             <Detail>
-              <DetailLabel>Data Hash</DetailLabel>
+              <DetailLabel>数据哈希</DetailLabel>
               <MonoValue value={operation.dataHash} />
             </Detail>
             {operation.errorMessage && (
               <Detail>
-                <DetailLabel>Error</DetailLabel>
+                <DetailLabel>错误</DetailLabel>
                 <DetailValue className="text-danger">{operation.errorMessage}</DetailValue>
               </Detail>
             )}
@@ -136,43 +136,43 @@ export const SigningOperationDetailPage = () => {
             {metadata && Object.values(metadata).some(Boolean) && (
               <>
                 <DetailGroupHeader className="mt-2 border-t border-border pt-4">
-                  Client Context
+                  客户端上下文
                 </DetailGroupHeader>
                 {metadata.command && (
                   <Detail>
-                    <DetailLabel>Command</DetailLabel>
+                    <DetailLabel>命令</DetailLabel>
                     <MonoValue value={metadata.command} />
                   </Detail>
                 )}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {metadata.tool && (
                     <Detail>
-                      <DetailLabel>Signing Application</DetailLabel>
+                      <DetailLabel>签名应用</DetailLabel>
                       <DetailValue>{metadata.tool}</DetailValue>
                     </Detail>
                   )}
                   {metadata.hostname && (
                     <Detail>
-                      <DetailLabel>Hostname</DetailLabel>
+                      <DetailLabel>主机名</DetailLabel>
                       <DetailValue>{metadata.hostname}</DetailValue>
                     </Detail>
                   )}
                   {metadata.osUsername && (
                     <Detail>
-                      <DetailLabel>OS Username</DetailLabel>
+                      <DetailLabel>OS 用户名</DetailLabel>
                       <DetailValue>{metadata.osUsername}</DetailValue>
                     </Detail>
                   )}
                   {metadata.sourceIp && (
                     <Detail>
-                      <DetailLabel>IP Address</DetailLabel>
+                      <DetailLabel>IP 地址</DetailLabel>
                       <DetailValue>{metadata.sourceIp}</DetailValue>
                     </Detail>
                   )}
                 </div>
                 {metadata.signingApplicationHash && (
                   <Detail>
-                    <DetailLabel>Signing Application Checksum</DetailLabel>
+                    <DetailLabel>签名应用校验和</DetailLabel>
                     <MonoValue value={metadata.signingApplicationHash} />
                   </Detail>
                 )}

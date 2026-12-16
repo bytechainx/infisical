@@ -82,7 +82,7 @@ const SignForm = ({ cmek, cmekSign, onDirtyChange }: FormProps) => {
   const handleSignData = async (formData: FormData) => {
     await cmekSign.mutateAsync({ ...formData, keyId: cmek.id });
     createNotification({
-      text: "Successfully signed data",
+      text: "数据签名成功",
       type: "success"
     });
   };
@@ -108,13 +108,13 @@ const SignForm = ({ cmek, cmekSign, onDirtyChange }: FormProps) => {
         <form id={formId} onSubmit={handleSubmit(handleSignData)}>
           {signature ? (
             <Field className="mb-4">
-              <FieldLabel htmlFor={`${fieldId}-signature`}>Data Signature</FieldLabel>
+              <FieldLabel htmlFor={`${fieldId}-signature`}>数据签名</FieldLabel>
               <TextArea id={`${fieldId}-signature`} rows={4} readOnly value={signature} />
             </Field>
           ) : (
             <>
               <Field className="mb-4" data-invalid={Boolean(errors.data)}>
-                <FieldLabel htmlFor={`${fieldId}-data`}>Data to Sign</FieldLabel>
+                <FieldLabel htmlFor={`${fieldId}-data`}>待签名数据</FieldLabel>
                 <TextArea
                   {...register("data")}
                   rows={7}
@@ -132,7 +132,7 @@ const SignForm = ({ cmek, cmekSign, onDirtyChange }: FormProps) => {
                   render={({ field: { onChange, value } }) => (
                     <Field className="mb-4" data-invalid={Boolean(errors.signingAlgorithm)}>
                       <FieldLabel htmlFor={`${fieldId}-signing-algorithm`}>
-                        Signing Algorithm
+                        签名算法
                       </FieldLabel>
                       <Select onValueChange={onChange} value={value}>
                         <SelectTrigger
@@ -174,17 +174,16 @@ const SignForm = ({ cmek, cmekSign, onDirtyChange }: FormProps) => {
                         onCheckedChange={onChange}
                       />
                       <FieldLabel htmlFor={`${fieldId}-encode-base-64`}>
-                        Data is Base64 encoded
+                        数据采用 Base64 编码
                       </FieldLabel>
                       <Tooltip hoverable selectable={false} delayDuration={50}>
                         <TooltipTrigger asChild>
-                          <IconButton variant="ghost" size="xs" aria-label="About Base64 encoding">
+                          <IconButton variant="ghost" size="xs" aria-label="关于 Base64 编码">
                             <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                           </IconButton>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-xs" sideOffset={5}>
-                          Toggle this switch on if your data is already Base64 encoded to avoid
-                          redundant encoding.
+                          如果您的数据已采用 Base64 编码，请开启此开关以避免重复编码。
                         </TooltipContent>
                       </Tooltip>
                     </Field>
@@ -198,7 +197,7 @@ const SignForm = ({ cmek, cmekSign, onDirtyChange }: FormProps) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" isDisabled={isSubmitting}>
-            {signature ? "Close" : "Cancel"}
+            {signature ? "关闭" : "取消"}
           </Button>
         </DialogClose>
         <Button
@@ -223,7 +222,7 @@ const SignForm = ({ cmek, cmekSign, onDirtyChange }: FormProps) => {
               <FontAwesomeIcon icon={faFileSignature} />
             )
           }
-          {signature ? copySignature : "Sign"}
+          {signature ? copySignature : "签名"}
         </Button>
       </DialogFooter>
     </>
@@ -241,10 +240,9 @@ export const CmekSignModal = ({ isOpen, onOpenChange, cmek }: Props) => {
       <Dialog open={isOpen} onOpenChange={(open) => (open ? onOpenChange(true) : requestDiscard())}>
         <DialogContent isPending={cmekSign.isPending}>
           <DialogHeader>
-            <DialogTitle>Sign Data</DialogTitle>
+            <DialogTitle>签名数据</DialogTitle>
             <DialogDescription>
-              Sign data using <span className="font-bold">{cmek?.name}</span>. Returns a Base64
-              encoded signature.
+              使用以下方式对数据签名 <span className="font-bold">{cmek?.name}</span>。返回 Base64 编码的签名。
             </DialogDescription>
           </DialogHeader>
           <SignForm cmek={cmek} cmekSign={cmekSign} onDirtyChange={setIsDirty} />
@@ -254,8 +252,8 @@ export const CmekSignModal = ({ isOpen, onOpenChange, cmek }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Signing Data?"
-        description="Your unsent signing data will be lost."
+        title="确定要放弃签名数据吗？"
+        description="您尚未发送的签名数据将会丢失。"
       />
     </>
   );

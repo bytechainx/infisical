@@ -186,7 +186,7 @@ export const OAuthVariableFields = ({
     if (state.status === "failed") {
       return {
         head: (
-          <Status icon={<CircleXIcon />} tone="danger" title="Couldn't Authorize">
+          <Status icon={<CircleXIcon />} tone="danger" title="无法授权">
             {state.message}
           </Status>
         )
@@ -194,7 +194,7 @@ export const OAuthVariableFields = ({
     }
     if (authorizedScopes !== null) {
       return {
-        head: <Status icon={<CheckIcon />} title={connection ? "Reauthorized" : "Authorized"} />,
+        head: <Status icon={<CheckIcon />} title={connection ? "已重新授权" : "已授权"} />,
         details: <Scopes granted={authorizedScopes} requested={[]} />
       };
     }
@@ -210,7 +210,7 @@ export const OAuthVariableFields = ({
           tone="danger"
           title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NeedsReauthorization]}
         >
-          {connection.lastError ?? `${host} no longer accepts this authorization.`}
+          {connection.lastError ?? `${host} 不再接受此授权。`}
         </Status>
       );
     } else if (oauth.status === AgentVaultOauthStatus.NeedsAdditionalScopes) {
@@ -220,7 +220,7 @@ export const OAuthVariableFields = ({
           tone="warning"
           title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NeedsAdditionalScopes]}
         >
-          An agent requested scopes that aren&apos;t granted yet. Reauthorize to add them.
+          代理请求了尚未授予的权限范围。请重新授权以添加这些范围。
         </Status>
       );
     } else {
@@ -240,17 +240,17 @@ export const OAuthVariableFields = ({
       <div className="flex shrink-0 items-center gap-2">
         <Button type="button" variant="outline" size="sm" isDisabled>
           <Spinner size="xs" className="m-0 shrink-0" variant="av" />
-          Waiting for sign-in...
+          等待登录...
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={cancel}>
-          Cancel
+          取消
         </Button>
       </div>
     );
   } else if (isAppRedirect) {
     authorizeAction = (
       <span className="max-w-xs shrink-0 text-right text-xs text-muted">
-        Sign in from your app. Its redirect URI finishes the sign-in there.
+        请从您的应用登录。其重定向 URI 将在那里完成登录。
       </span>
     );
   }
@@ -270,27 +270,24 @@ export const OAuthVariableFields = ({
       />
 
       <Field>
-        <FieldLabel>Authorization</FieldLabel>
+        <FieldLabel>授权</FieldLabel>
         <FieldContent>
           <div className="flex flex-col gap-3">
             {notice === "registration" && !isWaiting && (
               <Alert variant="warning">
                 <TriangleAlertIcon />
-                <AlertTitle>{host} needs your own OAuth app</AlertTitle>
+                <AlertTitle>{host} 需要您自己的 OAuth 应用</AlertTitle>
                 <AlertDescription>
-                  It doesn&apos;t let Infisical register a client. Enter your OAuth app&apos;s
-                  client ID and secret, then authorize again.
+                  它不允许 Infisical 注册客户端。请输入您的 OAuth 应用客户端 ID 和客户端密钥，然后重新授权。
                 </AlertDescription>
               </Alert>
             )}
             {notice === "manual" && !isWaiting && (
               <Alert variant="warning">
                 <TriangleAlertIcon />
-                <AlertTitle>Check {host}&apos;s sign-in endpoints</AlertTitle>
+                <AlertTitle>检查 {host}的登录端点</AlertTitle>
                 <AlertDescription>
-                  Infisical couldn&apos;t confirm them, so they are filled in under Advanced OAuth
-                  Options for you to check. Enter your OAuth app&apos;s client ID, then authorize
-                  again.
+                  Infisical 无法确认这些信息，因此已将其填入高级 OAuth 选项中供您核对。请输入您的 OAuth 应用客户端 ID，然后重新授权。
                 </AlertDescription>
               </Alert>
             )}
@@ -304,8 +301,8 @@ export const OAuthVariableFields = ({
                 ) : (
                   <Status title={OAUTH_STATUS_LABELS[AgentVaultOauthStatus.NotConnected]}>
                     {isWaiting
-                      ? "Continue in the window that opened."
-                      : "Services that use it can't connect until it is authorized."}
+                      ? "请在已打开的窗口中继续。"
+                      : "在获得授权之前，使用它的服务无法连接。"}
                   </Status>
                 )}
                 {connection?.lastError &&

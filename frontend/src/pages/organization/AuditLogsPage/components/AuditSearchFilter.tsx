@@ -639,7 +639,7 @@ export const AuditSearchFilter = ({
       {value}
       <button
         type="button"
-        aria-label={`Remove ${label} filter`}
+        aria-label={`移除 ${label} 筛选条件`}
         onClick={onRemove}
         className="ml-0.5 text-muted transition-colors hover:text-foreground"
       >
@@ -704,7 +704,7 @@ export const AuditSearchFilter = ({
         {filters.length > 0 && (
           <button
             type="button"
-            aria-label="Clear filters"
+            aria-label="清除筛选"
             onClick={(clickEvent) => {
               clickEvent.stopPropagation();
               setAiRequest(null);
@@ -725,9 +725,9 @@ export const AuditSearchFilter = ({
               <>
                 <div className={twMerge(dropdownHeadingClass, "flex items-center gap-2")}>
                   <Sparkles className="size-3 shrink-0" />
-                  Ask AI
+                  询问 AI
                   <p className="text-2xs font-normal text-muted opacity-70">
-                    Or write your own prompt
+                    或自行编写提示词
                   </p>
                 </div>
                 {AI_EXAMPLE_QUESTIONS[ai?.projectId ? "project" : "organization"].map(
@@ -761,13 +761,13 @@ export const AuditSearchFilter = ({
                 <Sparkles
                   className={twMerge("size-3 shrink-0", projectId ? "text-project" : "text-org")}
                 />
-                <span className="shrink-0 font-medium text-foreground">Ask AI</span>
+                <span className="shrink-0 font-medium text-foreground">询问 AI</span>
                 <span className="truncate text-muted">&quot;{query.trim()}&quot;</span>
-                {highlightedIndex === -1 && <Kbd className="ml-auto">enter</Kbd>}
+                {highlightedIndex === -1 && <Kbd className="ml-auto">进入</Kbd>}
               </button>
             )}
             {(filteredProperties.length > 0 || !isQuestion) && (
-              <div className={dropdownHeadingClass}>Add a filter</div>
+              <div className={dropdownHeadingClass}>添加筛选条件</div>
             )}
             {filteredProperties.map((prop, index) => (
               <button
@@ -791,24 +791,24 @@ export const AuditSearchFilter = ({
               <div className="mr-auto flex min-w-0 items-center gap-2 text-xs text-muted">
                 <Sparkles className="size-3 shrink-0" />
                 <span>
-                  To use the AI query builder, enable it in{" "}
+                  如需使用 AI 查询构建器，请在以下位置启用：{" "}
                   <Link
                     to="/organizations/$orgId/settings"
                     params={{ orgId: currentOrg.id }}
                     className="underline underline-offset-2 hover:text-foreground"
                   >
-                    Organization Settings
+                    组织设置
                   </Link>
                   .
                 </span>
               </div>
             )}
             <span className="text-xs text-muted">
-              Press{" "}
+              按{" "}
               <kbd className="rounded border border-border bg-container px-1.5 py-0.5 font-mono text-[10px] text-foreground">
-                enter
+                进入
               </kbd>{" "}
-              {isQuestion && canAskAi && highlightedIndex === -1 ? "to ask AI" : "to select"}
+              {isQuestion && canAskAi && highlightedIndex === -1 ? "向 AI 提问" : "进行选择"}
             </span>
             <span className="text-xs text-muted">
               <kbd className="rounded border border-border bg-container px-1 py-0.5 font-mono text-[10px] text-foreground">
@@ -817,7 +817,7 @@ export const AuditSearchFilter = ({
               <kbd className="rounded border border-border bg-container px-1 py-0.5 font-mono text-[10px] text-foreground">
                 ↓
               </kbd>{" "}
-              to navigate
+              进行导航
             </span>
           </div>
         </div>
@@ -834,7 +834,7 @@ export const AuditSearchFilter = ({
             </div>
             {aiPreview ? (
               <div className="space-y-1.5">
-                <div className="text-xs text-muted">Generated query</div>
+                <div className="text-xs text-muted">已生成的查询</div>
                 <div className="flex flex-wrap gap-2">
                   {aiPreview.chips.map((chip, index) =>
                     renderPreviewChip(
@@ -854,7 +854,7 @@ export const AuditSearchFilter = ({
                     )}
                   {!aiPreview.chips.length && !aiPreview.timeRange && (
                     <span className="text-xs text-muted">
-                      No filters. The search matches every event in the time range.
+                      无筛选条件。搜索将匹配时间范围内的所有事件。
                     </span>
                   )}
                 </div>
@@ -862,7 +862,7 @@ export const AuditSearchFilter = ({
             ) : (
               <div className="flex items-center gap-2 text-xs text-muted">
                 <Loader2Icon className="size-3 animate-spin" />
-                Writing the query...
+                正在编写查询...
               </div>
             )}
           </div>
@@ -875,7 +875,7 @@ export const AuditSearchFilter = ({
                 focusInput();
               }}
             >
-              Cancel
+              取消
             </Button>
             <Button
               size="xs"
@@ -883,8 +883,8 @@ export const AuditSearchFilter = ({
               isDisabled={!aiPreview}
               onClick={applyAiPreview}
             >
-              Apply Query
-              <Kbd>enter</Kbd>
+              应用查询
+              <Kbd>进入</Kbd>
             </Button>
           </div>
         </div>
@@ -902,7 +902,7 @@ export const AuditSearchFilter = ({
                   (s) => s.actorType === ActorType.USER
                 ) && (
                   <>
-                    <div className={dropdownHeadingClass}>Users</div>
+                    <div className={dropdownHeadingClass}>用户</div>
                     {(valueSuggestions as ActorSuggestion[]).map((suggestion, index) =>
                       suggestion.actorType === ActorType.USER ? (
                         <button
@@ -930,7 +930,7 @@ export const AuditSearchFilter = ({
                   (s) => s.actorType === ActorType.IDENTITY
                 ) && (
                   <>
-                    <div className={dropdownHeadingClass}>Identities</div>
+                    <div className={dropdownHeadingClass}>身份</div>
                     {(valueSuggestions as ActorSuggestion[]).map((suggestion, index) =>
                       suggestion.actorType === ActorType.IDENTITY ? (
                         <button
@@ -957,7 +957,7 @@ export const AuditSearchFilter = ({
               </>
             ) : (
               <>
-                <div className={dropdownHeadingClass}>Suggestions</div>
+                <div className={dropdownHeadingClass}>建议</div>
                 {valueSuggestions.map((suggestion, index) => (
                   <button
                     key={suggestion.value}

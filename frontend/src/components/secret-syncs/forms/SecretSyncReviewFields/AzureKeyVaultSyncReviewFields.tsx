@@ -10,7 +10,7 @@ export const AzureKeyVaultSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Vault URL</DetailLabel>
+      <DetailLabel>Vault 地址</DetailLabel>
       <DetailValue>{vaultBaseUrl}</DetailValue>
     </Detail>
   );

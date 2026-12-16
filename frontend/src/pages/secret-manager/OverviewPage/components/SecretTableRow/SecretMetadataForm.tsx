@@ -35,7 +35,7 @@ const formSchema = (enforceEncryption?: boolean) =>
   z.object({
     metadata: z.array(
       z.object({
-        key: z.string().min(1, "Key is required"),
+        key: z.string().min(1, "密钥为必填项"),
         value: z.string(),
         isEncrypted: enforceEncryption ? z.literal(true) : z.boolean().default(false)
       })
@@ -157,7 +157,7 @@ export const SecretMetadataForm = ({
     } else {
       createNotification({
         type: "success",
-        text: "Successfully updated metadata"
+        text: "元数据更新成功"
       });
     }
     onSaved?.(data.metadata.length === 0);
@@ -171,19 +171,19 @@ export const SecretMetadataForm = ({
   const metadataFields = (
     <>
       <div>
-        <AnnotationPopoverHeader title="Metadata" dragHandleProps={dragHandleProps} />
+        <AnnotationPopoverHeader title="元数据" dragHandleProps={dragHandleProps} />
         <p className="mt-1 text-xs text-accent">
-          Encrypted Metadata will not be searchable via the UI or API.
+          加密元数据将无法通过 UI 或 API 进行搜索。
         </p>
       </div>
       <div className="flex max-h-64 thin-scrollbar flex-col gap-3 overflow-y-auto rounded-md border border-border bg-container/50 p-4">
         {fields.length === 0 && (
-          <p className="text-center text-sm text-muted">No metadata entries. Click below to add.</p>
+          <p className="text-center text-sm text-muted">暂无元数据条目。点击下方添加。</p>
         )}
         {fields.map((field, index) => (
           <div key={field.id} className="flex items-start gap-3">
             <Field className="flex-1">
-              {index === 0 && <FieldLabel className="text-xs">Key</FieldLabel>}
+              {index === 0 && <FieldLabel className="text-xs">密钥</FieldLabel>}
               <FieldContent>
                 <Controller
                   control={control}
@@ -192,7 +192,7 @@ export const SecretMetadataForm = ({
                     <>
                       <Input
                         {...inputField}
-                        placeholder="Enter key"
+                        placeholder="输入键"
                         className="h-8"
                         disabled={!canEditSecret}
                       />
@@ -204,7 +204,7 @@ export const SecretMetadataForm = ({
             </Field>
 
             <Field className="flex-1">
-              {index === 0 && <FieldLabel className="text-xs">Value</FieldLabel>}
+              {index === 0 && <FieldLabel className="text-xs">值</FieldLabel>}
               <FieldContent>
                 <Controller
                   control={control}
@@ -213,7 +213,7 @@ export const SecretMetadataForm = ({
                     <>
                       <Input
                         {...inputField}
-                        placeholder="Enter value"
+                        placeholder="输入值"
                         className="h-8"
                         disabled={!canEditSecret}
                       />
@@ -225,7 +225,7 @@ export const SecretMetadataForm = ({
             </Field>
 
             <Field className="w-10">
-              {index === 0 && <FieldLabel className="text-xs">Encrypt</FieldLabel>}
+              {index === 0 && <FieldLabel className="text-xs">加密</FieldLabel>}
               <Controller
                 control={control}
                 name={`metadata.${index}.isEncrypted`}
@@ -280,13 +280,13 @@ export const SecretMetadataForm = ({
           }
         >
           <PlusIcon className="mr-1 size-4" />
-          Add Entry
+          添加条目
         </Button>
       )}
 
       {!canEditSecret && (
         <p className="text-muted-foreground text-xs">
-          You do not have permission to edit metadata on this secret.
+          您没有编辑此密钥元数据的权限。
         </p>
       )}
     </>
@@ -300,7 +300,7 @@ export const SecretMetadataForm = ({
         </fieldset>
         <div className="flex justify-end gap-2">
           <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-            Close
+            关闭
           </Button>
           {onBatchSave && canEditSecret && (
             <Button
@@ -320,7 +320,7 @@ export const SecretMetadataForm = ({
                 onBatchSave();
               }}
             >
-              Save Metadata
+              保存元数据
             </Button>
           )}
         </div>
@@ -333,7 +333,7 @@ export const SecretMetadataForm = ({
       {metadataFields}
       <div className="flex justify-end gap-2">
         <Button variant="ghost" size="xs" type="button" onClick={onClose}>
-          Close
+          关闭
         </Button>
         {canEditSecret && (
           <Button
@@ -343,7 +343,7 @@ export const SecretMetadataForm = ({
             isDisabled={!isDirty || isPending}
             isPending={isPending}
           >
-            Save Metadata
+            保存元数据
           </Button>
         )}
       </div>

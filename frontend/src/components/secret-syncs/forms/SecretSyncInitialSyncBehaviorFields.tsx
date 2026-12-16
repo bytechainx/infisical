@@ -45,19 +45,19 @@ const getBehaviorCopy = (
   switch (key) {
     case SecretSyncInitialSyncBehavior.OverwriteDestination:
       return {
-        title: `Overwrite ${destinationName}`,
-        description: `On the initial sync, Infisical will write its secrets to ${destinationName}. No secrets will be imported from ${shortName}. Depending on your configuration this can lead to removal of secrets from ${shortName}.`
+        title: `覆盖 ${destinationName}`,
+        description: `首次同步时，Infisical 会将其密钥写入 ${destinationName}，不会从 ${shortName} 导入任何密钥。根据您的配置，这可能会导致 ${shortName} 中的密钥被移除。`
       };
     case SecretSyncInitialSyncBehavior.ImportPrioritizeSource:
       return {
-        title: `Import from ${shortName} — prioritize Infisical`,
-        description: `Prior to the initial sync, Infisical will import secrets from ${destinationName}. If an imported secret already exists in Infisical, the imported secret value is ignored, preserving the Infisical value.`
+        title: `从 ${shortName} 导入 — Infisical 优先`,
+        description: `在初始同步之前，Infisical 将从 ${destinationName} 导入密钥。如果导入的密钥在 Infisical 中已存在，则会忽略导入的密钥值，保留 Infisical 中的现有值。`
       };
     case SecretSyncInitialSyncBehavior.ImportPrioritizeDestination:
     default:
       return {
-        title: `Import from ${shortName} — prioritize ${shortName}`,
-        description: `Prior to the initial sync, Infisical will import secrets from ${destinationName}. If an imported secret already exists in Infisical, the imported secret value will overwrite the existing value in Infisical.`
+        title: `从 ${shortName} 导入 — ${shortName} 优先`,
+        description: `在初始同步之前，Infisical 将从 ${destinationName} 导入密钥。如果导入的密钥在 Infisical 中已存在，则导入的密钥值将覆盖 Infisical 中的现有值。`
       };
   }
 };
@@ -122,23 +122,23 @@ const ReconciliationLegend = () => (
   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[9px] tracking-wider text-muted uppercase">
     <span className="flex items-center gap-1">
       <span className="inline-block h-2 w-3 rounded-[2px] border border-border bg-surface-raised/80" />
-      unchanged
+      未更改
     </span>
     <span className="flex items-center gap-1">
       <span className="inline-block h-2 w-3 rounded-[2px] border border-warning/75 bg-warning/10" />
-      value updated
+      值已更新
     </span>
     <span className="flex items-center gap-1">
       <span className="inline-block h-2 w-3 rounded-[2px] border border-success/75 bg-success/10" />
-      added
+      已添加
     </span>
     <span className="flex items-center gap-1">
       <span className="inline-block h-2 w-3 rounded-[2px] border border-info/75 bg-info/10" />
-      imported
+      已导入
     </span>
     <span className="flex items-center gap-1">
       <span className="inline-block h-2 w-3 rounded-[2px] border border-danger/75 bg-danger/10" />
-      removed
+      已移除
     </span>
   </div>
 );
@@ -244,8 +244,8 @@ const ReconciliationDiagram = ({
   return (
     <div className="mt-2 flex flex-col gap-2" aria-hidden="true">
       <ReconciliationSection
-        title="Before"
-        subtitle="The secrets currently on each side, before the first sync runs"
+        title="之前"
+        subtitle="首次同步运行前，双方当前已有的密钥"
         destinationName={destinationName}
         infisicalRows={BEFORE_INFISICAL}
         destinationRows={BEFORE_DESTINATION}
@@ -254,13 +254,13 @@ const ReconciliationDiagram = ({
         <div className="h-px flex-1 bg-border" />
         <div className="flex items-center gap-1.5 text-[10px] font-medium tracking-wider text-muted uppercase">
           <ArrowDown className="size-3" strokeWidth={2.5} />
-          First sync runs
+          首次同步运行
         </div>
         <div className="h-px flex-1 bg-border" />
       </div>
       <ReconciliationSection
-        title="After"
-        subtitle="How each side looks once the first sync completes"
+        title="之后"
+        subtitle="首次同步完成后双方的状态预览"
         destinationName={destinationName}
         infisicalRows={after.infisical}
         destinationRows={after.destination}
@@ -317,12 +317,12 @@ export const InitialSyncAlerts = ({
     !keySchema && (
       <Alert variant="warning">
         <TriangleAlert />
-        <AlertTitle>External secrets will be deleted</AlertTitle>
+        <AlertTitle>外部密钥将被删除</AlertTitle>
         <AlertDescription>
           <p>
-            Anything in {destinationName} not in Infisical will be removed. To keep them,{" "}
+            位于以下位置的任意内容 {destinationName} 不在 Infisical 中的内容将被移除。如需保留，{" "}
             {renderRemedy("import from provider", onGoToInitialSync)},{" "}
-            {renderRemedy("customize key names", onGoToOptions)}, or{" "}
+            {renderRemedy("customize key names", onGoToOptions)}，或{" "}
             {renderRemedy("prevent secret deletion", onGoToOptions)}.
           </p>
         </AlertDescription>
@@ -376,34 +376,32 @@ export const SecretSyncInitialSyncBehaviorFields = () => {
       {includeAllSubFolders && syncOption?.canImportSecrets && (
         <Alert className="mb-3" variant="info">
           <Info />
-          <AlertTitle>Importing secrets is not supported with subfolders</AlertTitle>
+          <AlertTitle>包含子文件夹时不支持导入密钥</AlertTitle>
           <AlertDescription>
-            This sync includes secrets from subfolders, so there is no single folder to import
-            destination secrets into. Turn off subfolders on the source step to import instead.
+            此同步包含来自子文件夹的密钥，因此没有单一文件夹可用于导入目标密钥。请在源步骤中关闭子文件夹选项以进行导入。
           </AlertDescription>
         </Alert>
       )}
       {!vercelSensitive && !includeAllSubFolders && !syncOption?.canImportSecrets && (
         <Alert className="mb-3" variant="warning">
           <TriangleAlert />
-          <AlertTitle>Importing secrets is not supported</AlertTitle>
+          <AlertTitle>不支持导入密钥</AlertTitle>
           <AlertDescription>
-            {destinationName} only supports overwrite.
+            {destinationName} 仅支持覆盖。
             {!disableSecretDeletion &&
               !keySchema &&
               (syncOption?.supportsKeySchema !== false ||
                 syncOption?.supportsDisableSecretDeletion !== false) &&
-              " Secrets not in Infisical will be removed — add a key schema or prevent secret deletion to keep them."}
+              "不在 Infisical 中的密钥将被移除 — 请添加密钥架构或禁止删除密钥以保留它们。"}
           </AlertDescription>
         </Alert>
       )}
       {vercelSensitive && (
         <Alert className="mb-3" variant="warning">
           <TriangleAlert />
-          <AlertTitle>Overwrite only</AlertTitle>
+          <AlertTitle>仅覆盖</AlertTitle>
           <AlertDescription>
-            Vercel can&apos;t read sensitive secrets back, so Infisical must overwrite the
-            destination.
+            Vercel 无法回读敏感密钥，因此 Infisical 必须覆盖目标位置。
           </AlertDescription>
         </Alert>
       )}
@@ -412,12 +410,9 @@ export const SecretSyncInitialSyncBehaviorFields = () => {
         currentInitialBehavior !== SecretSyncInitialSyncBehavior.OverwriteDestination && (
           <Alert className="mb-3" variant="warning">
             <TriangleAlert />
-            <AlertTitle>Limited import for team-scoped syncs</AlertTitle>
+            <AlertTitle>团队级同步的受限导入</AlertTitle>
             <AlertDescription>
-              Only Vercel shared environment variables whose scope exactly matches this sync&apos;s
-              configuration (target environments, target projects, and Apply to all Custom
-              Environments) will be imported. Variables covering a broader scope, or split across
-              separate records per environment, will not be imported on the initial sync.
+              仅当 Vercel 共享环境变量的作用域与本次同步的配置（目标环境、目标项目以及“应用到所有自定义环境”）完全匹配时，才会被导入。覆盖更广作用域或按环境拆分为独立记录的变量，在初始同步时不会被导入。
             </AlertDescription>
           </Alert>
         )}
@@ -446,7 +441,7 @@ export const SecretSyncInitialSyncBehaviorFields = () => {
             {value && (
               <div className="mt-4">
                 <p className="mb-2 text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Example
+                  示例
                 </p>
                 <ReconciliationDiagram
                   variant={getGraphicVariant(value)}

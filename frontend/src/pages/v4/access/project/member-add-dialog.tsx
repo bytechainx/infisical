@@ -138,8 +138,8 @@ const AddMemberFlow = ({
       <MultiStep
         variant="dialog"
         open
-        title={`Add users to ${accessThe(scope.projectType)}`}
-        description="Users get an email with instructions to join."
+        title={`向 ${accessThe(scope.projectType)} 添加用户`}
+        description="用户将收到一封包含加入说明的电子邮件。"
         completeLabel="Add members"
         onOpenChange={(next) => !next && requestDiscard()}
         onComplete={async () => {
@@ -163,7 +163,7 @@ const AddMemberFlow = ({
         }}
         steps={[
           {
-            title: "Add users",
+            title: "添加用户",
             disabledReason:
               (!canAdd &&
                 `You don't have permission to add users to ${accessThis(scope.projectType)}.`) ||
@@ -180,31 +180,31 @@ const AddMemberFlow = ({
                 {!canAdd && (
                   <Alert
                     tone="warn"
-                    title="Permission required"
-                  >{`You don't have permission to add users to ${accessThis(scope.projectType)}.`}</Alert>
+                    title="需要权限"
+                  >{`您没有权限向 ${accessThis(scope.projectType)} 添加用户。`}</Alert>
                 )}
                 {loadFailed && (
-                  <Alert tone="bad" title="Could not load member options">
-                    Refresh the page to try again.
+                  <Alert tone="bad" title="无法加载成员选项">
+                    刷新页面后重试。
                   </Alert>
                 )}
                 {isRequesterMember && (
                   <Alert
                     tone="bad"
-                    title={`The requested user is already part of ${accessThe(scope.projectType)}`}
+                    title={`所请求的用户已是 ${accessThe(scope.projectType)} 的成员`}
                   />
                 )}
                 {requester && !isRequesterMember && (
                   <Alert
                     tone="info"
-                    title={`Assign a role to give ${personName(requester) ?? requester.email ?? requester.username} access`}
+                    title={`分配角色以向 ${personName(requester) ?? requester.email ?? requester.username} 授予访问权限`}
                   />
                 )}
-                <Field label={`Invite users to ${accessNoun(scope.projectType)}`} name="users">
+                <Field label={`邀请用户加入 ${accessNoun(scope.projectType)}`} name="users">
                   <Combobox
                     multiple
-                    label={`Invite users to ${accessNoun(scope.projectType)}`}
-                    placeholder="Add one or more users..."
+                    label={`邀请用户加入 ${accessNoun(scope.projectType)}`}
+                    placeholder="添加一个或多个用户..."
                     disabled={availableUsers.isPending}
                     emptyText={emptyText}
                     noMatchText={noMatchText}
@@ -227,10 +227,10 @@ const AddMemberFlow = ({
                     }
                   />
                 </Field>
-                <Field label="Roles" name="roles">
+                <Field label="角色" name="roles">
                   <MultiSelect
-                    label="Roles"
-                    placeholder="Select roles..."
+                    label="角色"
+                    placeholder="选择角色..."
                     searchable
                     options={roleOptions(assignable)}
                     value={roles}
@@ -241,7 +241,7 @@ const AddMemberFlow = ({
                     createAction={
                       canCreateRole
                         ? {
-                            label: "Create custom role",
+                            label: "创建自定义角色",
                             onSelect: () => {
                               if (subscription && !subscription.rbac) {
                                 setUpgradeOpen(true);

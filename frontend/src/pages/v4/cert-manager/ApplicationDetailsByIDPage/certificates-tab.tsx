@@ -113,20 +113,20 @@ export const CertificatesTab = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 176,
       render: (cert) => <CertificateStatusBadge cert={cert} revocation={revocationOf(cert)} />
     },
     {
       id: "issued",
-      header: "Issued",
+      header: "已签发",
       sortable: true,
       width: 112,
       render: (cert) => shortDate(cert.notBefore)
     },
     {
       id: "expires",
-      header: "Expires",
+      header: "到期",
       sortable: true,
       width: 184,
       render: (cert) => (
@@ -138,7 +138,7 @@ export const CertificatesTab = ({
     },
     {
       id: "profile",
-      header: "Profile",
+      header: "配置",
       width: 144,
       mono: true,
       text: (cert) => cert.profileName ?? "",
@@ -178,7 +178,7 @@ export const CertificatesTab = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Certificate filters"
+        label="证书筛选条件"
         editor="batched"
         fields={inventoryFields(
           authorities,
@@ -193,8 +193,8 @@ export const CertificatesTab = ({
         search={
           <Input
             icon="search"
-            aria-label="Search certificates"
-            placeholder="Search by SAN, CN, ID or serial number"
+            aria-label="搜索证书"
+            placeholder="按 SAN、CN、ID 或序列号搜索"
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -212,7 +212,7 @@ export const CertificatesTab = ({
               disabledReason={canImport ? undefined : RESTRICTED}
               onClick={() => setImporting(true)}
             >
-              Import
+              导入
             </Button>
           </>
         }
@@ -226,7 +226,7 @@ export const CertificatesTab = ({
         />
       )}
       <DataTable
-        label={`Certificates in ${application.name}`}
+        label={`${application.name} 中的证书`}
         rows={rows}
         loading={isPending}
         columns={columns}
@@ -258,8 +258,8 @@ export const CertificatesTab = ({
             <EmptyState
               size="sm"
               icon="cert"
-              title="No certificates yet"
-              description="Certificates issued through this application's profiles show up here."
+              title="暂无证书"
+              description="通过此应用的配置文件签发的证书会显示在此处。"
             />
           )
         }
@@ -269,7 +269,7 @@ export const CertificatesTab = ({
         pagination={
           showPagination(totalCount) ? (
             <Pagination
-              label="Certificate pages"
+              label="证书页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

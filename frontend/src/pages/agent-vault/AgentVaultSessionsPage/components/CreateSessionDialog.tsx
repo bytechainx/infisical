@@ -247,7 +247,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
         label,
         metadata
       });
-      createNotification({ text: "Session created", type: "success" });
+      createNotification({ text: "已创建会话", type: "success" });
       setCreatedSession(session);
       return undefined;
     } catch (error) {
@@ -264,7 +264,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
       const fieldErrors = sessionFieldErrorOf(serverResponse, { services, skills });
       if (fieldErrors) return fieldErrors;
       createNotification({
-        title: "Bad Request",
+        title: "错误请求",
         text: String(serverResponse.message),
         type: "error"
       });
@@ -296,7 +296,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
 
   const bundleField = (
     <Field>
-      <FieldLabel htmlFor="agent-vault-session-bundle">Access Bundle</FieldLabel>
+      <FieldLabel htmlFor="agent-vault-session-bundle">访问权限包</FieldLabel>
       <FieldContent>
         <Combobox
           id="agent-vault-session-bundle"
@@ -308,9 +308,9 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
           onInputValueChange={setBundleSearch}
           getOptionValue={(bundle) => bundle.id}
           getOptionLabel={(bundle) => bundle.name}
-          placeholder="Pick an access bundle"
-          searchPlaceholder="Search access bundles..."
-          emptyMessage="No access bundle matches."
+          placeholder="选择访问包"
+          searchPlaceholder="搜索访问包..."
+          emptyMessage="没有匹配的访问包。"
           modal
           renderOption={(bundle) => (
             <span className="flex min-w-0 items-center gap-2">
@@ -331,8 +331,8 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
         />
         <FieldDescription>
           {isCreateNow
-            ? "Optional when you pick services or skills below."
-            : "The services an agent can reach with this session."}
+            ? "在下方选择服务或技能时为可选项。"
+            : "Agent 可通过此会话访问的服务。"}
         </FieldDescription>
       </FieldContent>
     </Field>
@@ -344,7 +344,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
       {isCreateNow && (
         // Shaped like the identity field it replaces, so the tabs below don't move.
         <Field>
-          <FieldLabel>Created As</FieldLabel>
+          <FieldLabel>创建为</FieldLabel>
           <FieldContent>
             {/* As tall as the picker beside it, so the two columns line up. */}
             <span className="flex h-9 min-w-0 items-center gap-2 text-sm">
@@ -352,7 +352,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
               <span className="truncate">{userName}</span>
             </span>
             <FieldDescription className="min-h-8">
-              Sessions you create here are attributed to you.
+              您在此处创建的会话将归属于您。
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -369,11 +369,10 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
       {!isCreateNow && !canPickIdentity && (
         // Labeled like the picker admins see here, so it lines up with the bundle field beside it.
         <Field>
-          <FieldLabel>Machine Identity</FieldLabel>
+          <FieldLabel>机器身份</FieldLabel>
           <FieldContent>
             <FieldDescription>
-              Your code creates sessions as a machine identity. Ask an Agent Vault admin for the
-              client ID and client secret of one that&apos;s granted this access bundle.
+              您的代码以机器身份创建会话。请向 Agent Vault 管理员索取已授予此访问包的客户端 ID 和客户端密钥。
             </FieldDescription>
           </FieldContent>
         </Field>
@@ -402,7 +401,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
       {values}
 
       <Tabs value={tab} onValueChange={onTabChange}>
-        <TabsList aria-label="How to create the session">
+        <TabsList aria-label="如何创建会话">
           <TabsTrigger value={SnippetLanguage.TypeScript} disabled={isLocked}>
             <SiTypescript />
             TypeScript
@@ -419,7 +418,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
             <TerminalIcon />
             CLI
           </TabsTrigger>
-          <TabsTrigger value={CREATE_NOW_TAB}>Create Now</TabsTrigger>
+          <TabsTrigger value={CREATE_NOW_TAB}>立即创建</TabsTrigger>
         </TabsList>
       </Tabs>
 
@@ -428,22 +427,19 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              This command is shown once. Copy it now, since the session token cannot be retrieved
-              later.
+              此命令仅显示一次。请立即复制，后续无法再找回会话令牌。
             </AlertDescription>
           </Alert>
           <div className="flex flex-col gap-2">
             <CodeBlock
-              label="Run an agent with it"
+              label="使用它运行 Agent"
               value={runCommand(createdSession.token, siteUrl)}
             />
             <p className="text-xs text-accent">
-              Run it where your agent runs. Replace <Mono>&lt;proxy-host&gt;</Mono> with the host
-              your proxy runs on and <Mono>&lt;agent-command&gt;</Mono> with the agent to run, such
-              as <Mono>claude</Mono>.{" "}
+              在您的 Agent 运行环境中执行。请替换 <Mono>&lt;proxy-host&gt;</Mono> 替换为运行代理的主机，并 <Mono>&lt;agent-command&gt;</Mono> 供代理运行，例如 <Mono>claude</Mono>.{" "}
               {createdSession.expiresAt
-                ? `The session expires ${formatSessionExpiry(createdSession.expiresAt)}.`
-                : "The session lasts until someone revokes it."}
+                ? `该会话将于 ${formatSessionExpiry(createdSession.expiresAt)} 过期。`
+                : "会话将持续有效，直到有人将其撤销。"}
             </p>
           </div>
         </div>
@@ -459,22 +455,22 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
 
       {!isCreateNow && (
         <>
-          <CodeBlock label="Install" value={INSTALL_COMMANDS[language]}>
+          <CodeBlock label="安装" value={INSTALL_COMMANDS[language]}>
             {highlightedInstall}
           </CodeBlock>
           <div className="flex flex-col gap-2">
-            <CodeBlock label="Create a session" value={createSnippet}>
+            <CodeBlock label="创建会话" value={createSnippet}>
               {highlightedCreateSnippet}
             </CodeBlock>
             <p className="text-xs text-accent">
               {language === SnippetLanguage.Cli ? (
                 <>
-                  The command stores the session token in{" "}
-                  <Mono>INFISICAL_AGENT_VAULT_SESSION_TOKEN</Mono>, where{" "}
-                  <Mono>infisical agent-vault run</Mono> reads it.
+                  该命令将会话令牌存储在{" "}
+                  <Mono>INFISICAL_AGENT_VAULT_SESSION_TOKEN</Mono>，其中{" "}
+                  <Mono>infisical agent-vault run</Mono> 读取它。
                 </>
               ) : (
-                "Revoking the session when the agent finishes stops its credentials from working, even if the agent fails."
+                "在 Agent 结束时撤销会话可使其凭据失效，即使 Agent 失败也不例外。"
               )}
             </p>
           </div>
@@ -500,9 +496,9 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
       <Dialog open={isOpen && step === DialogStep.Platform} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Create Session</DialogTitle>
+            <DialogTitle>创建会话</DialogTitle>
             <DialogDescription>
-              An agent running with this session can only reach the services it was created with.
+              使用此会话运行的 Agent 仅能访问创建会话时关联的服务。
             </DialogDescription>
           </DialogHeader>
           <DialogBody className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -544,7 +540,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
               ) : (
                 <BoxIcon className="size-5 shrink-0" aria-hidden />
               )}
-              {platformDetails?.name ?? "Your Own Sandbox"}
+              {platformDetails?.name ?? "您自己的沙盒"}
             </DialogTitle>
             <DialogDescription>
               {platformDetails?.description ?? OWN_SANDBOX_DESCRIPTION}
@@ -554,7 +550,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
           <DialogBody className="flex flex-col gap-4">
             {hasNoProxy && (
               <p className="text-xs text-accent">
-                Agents reach their services through a proxy, and this project has none yet.{" "}
+                Agent 需要通过代理访问其服务，而当前项目尚未配置任何代理。{" "}
                 <Link
                   to="/organizations/$orgId/projects/agent-vault/$projectId/proxies"
                   params={{ orgId: currentOrg.id, projectId }}
@@ -563,9 +559,9 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
                   rel="noopener noreferrer"
                   className="underline underline-offset-2 hover:text-foreground"
                 >
-                  Create a proxy
+                  创建代理
                 </Link>{" "}
-                first.
+                首先。
               </p>
             )}
 
@@ -595,7 +591,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
                 isDisabled={createSession.isPending}
                 onClick={() => setStep(DialogStep.Platform)}
               >
-                Back
+                返回
               </Button>
             )}
             {platformDetails && prompt && (
@@ -603,7 +599,7 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
                 <Button variant="outline" asChild>
                   <a href={platformDetails.guideUrl} target="_blank" rel="noopener noreferrer">
                     <ExternalLinkIcon />
-                    View Guide
+                    查看指南
                   </a>
                 </Button>
                 <CopyPromptButton prompt={prompt} />
@@ -616,12 +612,12 @@ export const CreateSessionDialog = ({ isOpen, onOpenChange }: Props) => {
                 variant="av"
                 isPending={createSession.isPending}
               >
-                Create Session
+                创建会话
               </Button>
             )}
             {isOwnSandbox && (!isCreateNow || createdSession) && (
               <Button variant="av" onClick={() => onOpenChange(false)}>
-                Done
+                完成
               </Button>
             )}
           </DialogFooter>

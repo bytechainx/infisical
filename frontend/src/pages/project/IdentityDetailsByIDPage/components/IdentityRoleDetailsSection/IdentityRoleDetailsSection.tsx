@@ -138,7 +138,7 @@ export const IdentityRoleDetailsSection = ({
         })
       )
     });
-    createNotification({ type: "success", text: "Successfully removed role" });
+    createNotification({ type: "success", text: "成功移除角色" });
     handlePopUpClose("deleteRole");
   };
 
@@ -156,8 +156,8 @@ export const IdentityRoleDetailsSection = ({
     <>
       <Card>
         <CardHeader>
-          <CardTitle>{isStandaloneProduct ? "Roles" : "Project Roles"}</CardTitle>
-          <CardDescription>Manage roles assigned to this machine identity</CardDescription>
+          <CardTitle>{isStandaloneProduct ? "角色" : "项目角色"}</CardTitle>
+          <CardDescription>管理分配给此机器身份的角色</CardDescription>
           {hasRoles && isRoleEditable && (
             <CardAction>
               <ProjectPermissionCan
@@ -178,7 +178,7 @@ export const IdentityRoleDetailsSection = ({
                       isDisabled={isEditDisabled}
                     >
                       <PencilIcon />
-                      Edit Roles
+                      编辑角色
                     </Button>
                   );
                   return isEditDisabled ? (
@@ -187,7 +187,7 @@ export const IdentityRoleDetailsSection = ({
                         <span className="inline-block">{button}</span>
                       </TooltipTrigger>
                       <TooltipContent>
-                        You don&apos;t have permission to edit this identity&apos;s roles
+                        您无权编辑此身份的角色
                       </TooltipContent>
                     </Tooltip>
                   ) : (
@@ -209,8 +209,8 @@ export const IdentityRoleDetailsSection = ({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-1/2">Role</TableHead>
-                    <TableHead className="w-1/2">Duration</TableHead>
+                    <TableHead className="w-1/2">角色</TableHead>
+                    <TableHead className="w-1/2">时长</TableHead>
                     <TableHead className="w-5" />
                   </TableRow>
                 </TableHeader>
@@ -288,11 +288,9 @@ export const IdentityRoleDetailsSection = ({
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
                                 <IconButton
-                                  aria-label={`Open actions for ${
-                                    roleDetails.role === "custom"
+                                  aria-label={`打开 ${roleDetails.role === "custom"
                                       ? roleDetails.customRoleName
-                                      : formatProjectRoleName(roleDetails.role)
-                                  } role`}
+                                      : formatProjectRoleName(roleDetails.role)} 角色的操作菜单`}
                                   size="xs"
                                   variant="ghost"
                                   onClick={(e) => e.stopPropagation()}
@@ -316,7 +314,7 @@ export const IdentityRoleDetailsSection = ({
                                         }}
                                         isDisabled={!isAllowed || !canModifyIdentityRoles}
                                       >
-                                        Modify Role
+                                        修改角色
                                       </DropdownMenuItem>
                                       <DropdownMenuItem
                                         onClick={(event) => {
@@ -329,7 +327,7 @@ export const IdentityRoleDetailsSection = ({
                                         isDisabled={!isAllowed || !canModifyIdentityRoles}
                                         variant="danger"
                                       >
-                                        Remove Role
+                                        移除角色
                                       </DropdownMenuItem>
                                     </>
                                   )}
@@ -346,8 +344,8 @@ export const IdentityRoleDetailsSection = ({
             ) : (
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>This machine identity doesn&apos;t have any roles</EmptyTitle>
-                  <EmptyDescription>Give this machine identity one or more roles</EmptyDescription>
+                  <EmptyTitle>此机器身份没有任何角色</EmptyTitle>
+                  <EmptyDescription>为此机器身份分配一个或多个角色</EmptyDescription>
                 </EmptyHeader>
                 {isRoleEditable && (
                   <EmptyContent>
@@ -369,7 +367,7 @@ export const IdentityRoleDetailsSection = ({
                             isDisabled={isEditDisabled}
                           >
                             <PencilIcon />
-                            Edit Roles
+                            编辑角色
                           </Button>
                         );
                         return isEditDisabled ? (
@@ -378,7 +376,7 @@ export const IdentityRoleDetailsSection = ({
                               <span className="inline-block">{button}</span>
                             </TooltipTrigger>
                             <TooltipContent>
-                              You don&apos;t have permission to edit this identity&apos;s roles
+                              您无权编辑此身份的角色
                             </TooltipContent>
                           </Tooltip>
                         ) : (
@@ -396,9 +394,9 @@ export const IdentityRoleDetailsSection = ({
       <IdentityActionConfirmationDialog
         open={popUp.deleteRole.isOpen}
         confirmationText="remove"
-        title={`Remove role ${(popUp?.deleteRole?.data as TProjectRole)?.slug || ""}?`}
-        description="The machine identity will lose the permissions granted by this role."
-        actionLabel="Remove Role"
+        title={`确定要移除角色 ${(popUp?.deleteRole?.data as TProjectRole)?.slug || ""} 吗？`}
+        description="该机器身份将失去此角色授予的权限。"
+        actionLabel="移除角色"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteRole", isOpen)}
         onConfirm={handleRoleDelete}
       />
@@ -408,9 +406,9 @@ export const IdentityRoleDetailsSection = ({
       >
         <DialogContent className="overflow-visible sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Edit Role</DialogTitle>
+            <DialogTitle>编辑角色</DialogTitle>
             <DialogDescription>
-              Update this role assignment and its access duration.
+              更新此角色分配及其访问时长。
             </DialogDescription>
           </DialogHeader>
           {popUp.modifySingleRole.data && (
@@ -428,11 +426,11 @@ export const IdentityRoleDetailsSection = ({
       >
         <SheetContent className="sm:max-w-xl">
           <SheetHeader>
-            <SheetTitle>Roles</SheetTitle>
+            <SheetTitle>角色</SheetTitle>
             <SheetDescription>
               {isStandaloneProduct
-                ? "Select one or more of the pre-defined roles to configure access."
-                : "Select one or more of the pre-defined or custom roles to configure project permissions."}
+                ? "选择一个或多个预定义角色以配置访问权限。"
+                : "选择一个或多个预定义角色或自定义角色以配置项目权限。"}
             </SheetDescription>
           </SheetHeader>
           <IdentityRoleModify

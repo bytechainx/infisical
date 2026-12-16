@@ -20,9 +20,9 @@ import {
 import styles from "./commits.module.css";
 
 const OPERATION_BADGE = {
-  create: { label: "Added", tone: "ok" },
-  update: { label: "Updated", tone: "warn" },
-  delete: { label: "Deleted", tone: "bad" }
+  create: { label: "已添加", tone: "ok" },
+  update: { label: "已更新", tone: "warn" },
+  delete: { label: "已删除", tone: "bad" }
 } as const;
 
 function ChangeDiff({ change, isFullState }: { change: ResourceChange; isFullState: boolean }) {
@@ -120,7 +120,7 @@ export function ResourceChangeCard({
                 onClick={onToggleFullState}
               >
                 <Icon icon={isFullState ? MinimizeIcon : MaximizeIcon} />
-                {isFullState ? compactToggleLabel : "Show full state"}
+                {isFullState ? compactToggleLabel : "显示完整状态"}
               </Button>
             )}
           </div>

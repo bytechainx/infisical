@@ -67,9 +67,9 @@ export const PkiSyncMatchedCertificatesTable = ({
       <TableHeader>
         <TableRow>
           <TableHead className="w-full">SAN / CN</TableHead>
-          <TableHead className="whitespace-nowrap">Serial Number</TableHead>
-          <TableHead className="whitespace-nowrap">Profile</TableHead>
-          <TableHead className="whitespace-nowrap">Expires At</TableHead>
+          <TableHead className="whitespace-nowrap">序列号</TableHead>
+          <TableHead className="whitespace-nowrap">配置</TableHead>
+          <TableHead className="whitespace-nowrap">到期时间</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

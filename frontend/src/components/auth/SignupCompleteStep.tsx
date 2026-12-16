@@ -38,20 +38,20 @@ const COMMUNITY_LINKS: {
   icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 }[] = [
   {
-    label: "34k+ Stars",
+    label: "34k+ 星标",
     href: "https://github.com/Infisical/infisical",
     resource: "github",
     icon: SiGithub
   },
   {
-    label: "Discussions",
+    label: "讨论",
     isNew: true,
     href: "https://community.infisical.com/latest",
     resource: "discussions",
     icon: Users
   },
   {
-    label: "50+ Videos",
+    label: "50+ 个视频",
     href: "https://www.youtube.com/@infisical_os",
     resource: "youtube",
     icon: SiYoutube
@@ -99,13 +99,13 @@ export default function SignupCompleteStep({
     <div className="mx-auto flex w-full max-w-md flex-col items-center justify-center">
       <AuthPagePanel className="gap-6">
         <CardHeader className="gap-2">
-          <CardDescription className="ml-0.5 text-base">Your organization is ready</CardDescription>
+          <CardDescription className="ml-0.5 text-base">您的组织已就绪</CardDescription>
           <CardTitle className="ml-0.5 font-alliance text-2xl font-normal text-foreground">
-            Choose where to go next.
+            选择下一步前往的位置。
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
-          <nav aria-label="Open your workspace">
+          <nav aria-label="打开您的工作空间">
             <ul className="flex flex-col gap-2">
               {destinations.map((destination) => {
                 const Icon = destination.icon;
@@ -145,7 +145,7 @@ export default function SignupCompleteStep({
             </ul>
           </nav>
           <div className="flex flex-col gap-2">
-            <p className="text-sm text-muted">Additional resources</p>
+            <p className="text-sm text-muted">其他资源</p>
             <div className="flex flex-wrap gap-2">
               {COMMUNITY_LINKS.map((link) => (
                 <Button key={link.label} asChild variant="outline" size="sm">
@@ -165,7 +165,7 @@ export default function SignupCompleteStep({
                     {link.label}
                     {link.isNew && (
                       <Badge variant="info" className="-mr-1.5">
-                        NEW
+                        新建
                       </Badge>
                     )}
                   </a>

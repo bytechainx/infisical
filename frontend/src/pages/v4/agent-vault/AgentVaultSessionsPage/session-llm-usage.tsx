@@ -50,13 +50,13 @@ type TTokens = {
 
 const TokenSummary = ({ usage, children }: { usage: TTokens; children?: ReactNode }) => (
   <Inline gap={8} align="center">
-    <Meta mono={false}>{`${formatTokenCount(usage.inputTokens)} in`}</Meta>
-    <Meta mono={false}>{`${formatTokenCount(usage.outputTokens)} out`}</Meta>
+    <Meta mono={false}>{`${formatTokenCount(usage.inputTokens)} 输入`}</Meta>
+    <Meta mono={false}>{`${formatTokenCount(usage.outputTokens)} 输出`}</Meta>
     {usage.cacheReadInputTokens > 0 && (
-      <Meta mono={false}>{`${formatTokenCount(usage.cacheReadInputTokens)} cache read`}</Meta>
+      <Meta mono={false}>{`${formatTokenCount(usage.cacheReadInputTokens)} 缓存读取`}</Meta>
     )}
     {usage.cacheWriteInputTokens > 0 && (
-      <Meta mono={false}>{`${formatTokenCount(usage.cacheWriteInputTokens)} cache write`}</Meta>
+      <Meta mono={false}>{`${formatTokenCount(usage.cacheWriteInputTokens)} 缓存写入`}</Meta>
     )}
     {children}
   </Inline>
@@ -82,21 +82,21 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
   return (
     <Stack gap={12}>
       <Stack gap={4}>
-        <SmallText muted>Tokens</SmallText>
+        <SmallText muted>令牌</SmallText>
         <TokenSummary usage={usage} />
         {exclusions && <Meta mono={false}>{exclusions}</Meta>}
       </Stack>
       {usage.models.length > 0 && (
         <>
           <Separator />
-          <Stack gap={12} role="list" aria-label="Usage per model">
+          <Stack gap={12} role="list" aria-label="各模型用量">
             {usage.models.map((model) => (
               <Stack key={`${model.provider}-${model.model ?? ""}`} gap={4} role="listitem">
                 <Inline gap={12} align="center" justify="between" wrap={false}>
                   <InlineItem>
                     <Inline gap={8} align="center" wrap={false}>
                       <ProviderMark provider={model.provider} />
-                      <InlineItem truncate>{model.model ?? "Other models"}</InlineItem>
+                      <InlineItem truncate>{model.model ?? "其他模型"}</InlineItem>
                     </Inline>
                   </InlineItem>
                   <InlineItem shrink={false}>
@@ -116,8 +116,8 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
                 {model.unpricedCalls > 0 && (
                   <StatusText tone="warn" size="sm">
                     {model.unpricedCalls === model.calls
-                      ? "No list price for this model, or for how it ran (speed, service tier or region), so its cost isn't in the estimate."
-                      : "No list price for how some of these calls ran (speed, service tier or region), so their cost isn't in the estimate."}
+                      ? "此模型或其运行方式（速率、服务层级或区域）没有定价，因此其费用未计入估算中。"
+                      : "部分调用的运行方式（速率、服务层级或区域）没有定价，因此其费用未计入估算中。"}
                   </StatusText>
                 )}
               </Stack>
@@ -129,7 +129,7 @@ const ModelBreakdown = ({ usage }: { usage: TAgentVaultSessionLlmUsage }) => {
         <>
           <Separator />
           <Stack gap={8}>
-            <SmallText muted>Not counted</SmallText>
+            <SmallText muted>不计入</SmallText>
             {usage.unknown.map((entry) => (
               <Stack key={`${entry.provider}-${entry.reason}`} gap={2}>
                 <Meta mono={false}>
@@ -161,7 +161,7 @@ export const SessionLlmCostDetail = ({ usage }: { usage: TAgentVaultSessionLlmUs
     <HoverCard openDelay={150} closeDelay={100}>
       <HoverCardTrigger asChild>
         <Button variant="link" underline="dotted">
-          {excluded > 0 ? `${cost} (${excluded.toLocaleString()} excluded)` : cost}
+          {excluded > 0 ? `${cost}（已排除 ${excluded.toLocaleString()}）` : cost}
         </Button>
       </HoverCardTrigger>
       <HoverCardContent align="start" width="sm">
@@ -196,19 +196,19 @@ const LlmUsageCard = ({ llm }: { llm: TAgentVaultSessionLogLlmDetail }) => {
   if (llm.unknownReason || !llm.calls?.length)
     return (
       <Stack gap={4}>
-        <SmallText muted>Usage unknown</SmallText>
+        <SmallText muted>使用量未知</SmallText>
         <SmallText>
           <CodeText text={llmUnknownUsageMessage(llm.unknownReason ?? "")} />
         </SmallText>
       </Stack>
     );
   return (
-    <Stack gap={12} role="list" aria-label="Usage per model">
+    <Stack gap={12} role="list" aria-label="各模型用量">
       {llm.calls.map((call, index) => (
         <Stack key={`${call.model}-${String(index)}`} gap={4} role="listitem">
           <Inline gap={8} align="center" wrap={false}>
             <ProviderMark provider={llm.provider} />
-            <InlineItem truncate>{call.model || "Unknown model"}</InlineItem>
+            <InlineItem truncate>{call.model || "未知模型"}</InlineItem>
           </Inline>
           <TokenSummary usage={callTokens(call)}>
             {callQualifiers(call).map((detail) => (
@@ -235,7 +235,7 @@ export const SessionLogLlmRequest = ({
       <Inline gap={4} align="center" wrap={false} tabIndex={0}>
         <InlineItem truncate>{path}</InlineItem>
         <InlineItem shrink={false}>
-          <Icon name="sparkles" label="LLM request" />
+          <Icon name="sparkles" label="LLM 请求" />
         </InlineItem>
       </Inline>
     </HoverCardTrigger>

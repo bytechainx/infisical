@@ -123,15 +123,15 @@ const ServerAdminsPanelTable = ({
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupInput
-            aria-label="Search server admins"
+            aria-label="搜索服务器管理员"
             value={searchUserFilter}
             onChange={(e) => setSearchUserFilter(e.target.value)}
-            placeholder="Search admins..."
+            placeholder="搜索管理员..."
           />
         </InputGroup>
         <Button variant="neutral" onClick={() => handlePopUpOpen("addServerAdmin")}>
           <PlusIcon />
-          Add Admin
+          添加管理员
         </Button>
       </div>
       <div className="mt-4">
@@ -141,7 +141,7 @@ const ServerAdminsPanelTable = ({
               <TableRow>
                 <TableHead className="w-5">
                   <Checkbox
-                    aria-label="Select all server admins on this page"
+                    aria-label="全选此页上的服务器管理员"
                     id="member-page-select"
                     isChecked={isPageSelected || isPageIndeterminate}
                     isIndeterminate={isPageIndeterminate}
@@ -159,8 +159,8 @@ const ServerAdminsPanelTable = ({
                     }}
                   />
                 </TableHead>
-                <TableHead className="w-5/12">Name</TableHead>
-                <TableHead className="w-1/2">Username</TableHead>
+                <TableHead className="w-5/12">名称</TableHead>
+                <TableHead className="w-1/2">用户名</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -177,7 +177,7 @@ const ServerAdminsPanelTable = ({
                     <TableRow key={`user-${id}`} className="w-full">
                       <TableCell>
                         <Checkbox
-                          aria-label={`Select user ${username || email}`}
+                          aria-label={`选择用户 ${username || email}`}
                           id={`select-user-${id}`}
                           isChecked={isSelected}
                           onClick={(e) => {
@@ -190,7 +190,7 @@ const ServerAdminsPanelTable = ({
                       </TableCell>
                       <TableCell className="w-5/12 max-w-0">
                         <p className="truncate">
-                          {name ?? <span className="text-muted">Not Set</span>}
+                          {name ?? <span className="text-muted">未设置</span>}
                         </p>
                       </TableCell>
                       <TableCell className="w-5/12 max-w-0">
@@ -200,7 +200,7 @@ const ServerAdminsPanelTable = ({
                         <div className="flex justify-end">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Options" size="xs" variant="ghost">
+                              <IconButton aria-label="选项" size="xs" variant="ghost">
                                 <EllipsisVerticalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -215,7 +215,7 @@ const ServerAdminsPanelTable = ({
                                 }}
                               >
                                 <UserRoundXIcon />
-                                Remove User
+                                移除用户
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={(e) => {
@@ -235,7 +235,7 @@ const ServerAdminsPanelTable = ({
                                 }}
                               >
                                 <ShieldOffIcon />
-                                Remove Server Admin
+                                移除服务器管理员
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -247,7 +247,7 @@ const ServerAdminsPanelTable = ({
             </TableBody>
           </Table>
         )}
-        {!isPending && isEmpty && <V3TableEmptyState title="No users found" icon={UsersIcon} />}
+        {!isPending && isEmpty && <V3TableEmptyState title="未找到用户" icon={UsersIcon} />}
         {!isEmpty && (
           <Pagination
             count={totalCount}
@@ -307,7 +307,7 @@ export const ServerAdminsTable = () => {
     await deleteUser(id);
     createNotification({
       type: "success",
-      text: "Successfully deleted user"
+      text: "用户删除成功"
     });
 
     handlePopUpClose("removeUser");
@@ -322,7 +322,7 @@ export const ServerAdminsTable = () => {
     await removeAdminAccess(id);
     createNotification({
       type: "success",
-      text: "Successfully removed server admin access from user"
+      text: "已成功移除该用户的服务器管理员权限"
     });
 
     handlePopUpClose("removeServerAdmin");
@@ -332,7 +332,7 @@ export const ServerAdminsTable = () => {
     await deleteUsers(selectedUsers.map((user) => user.id));
 
     createNotification({
-      text: "Successfully removed users",
+      text: "成功移除用户",
       type: "success"
     });
 
@@ -356,7 +356,7 @@ export const ServerAdminsTable = () => {
           size="xs"
         >
           <Trash2Icon />
-          Delete
+          删除
         </Button>
       </SelectedActionBar>
       <Card className="mb-6">
@@ -379,20 +379,16 @@ export const ServerAdminsTable = () => {
         <ConfirmActionDialog
           isOpen={popUp.removeUser.isOpen}
           confirmationKey="remove"
-          title={`Are you sure you want to delete User with username ${
-            (popUp?.removeUser?.data as { id: string; username: string })?.username || ""
-          }?`}
+          title={`确定要删除用户名为 ${(popUp?.removeUser?.data as { id: string; username: string })?.username || ""} 的用户吗？`}
           onOpenChange={(isOpen) => handlePopUpToggle("removeUser", isOpen)}
           onConfirm={handleRemoveUser}
         />
         <ConfirmActionDialog
           isOpen={popUp.removeServerAdmin.isOpen}
-          title={`Are you sure you want to remove Server Admin permissions from ${
-            (popUp?.removeServerAdmin?.data as { id: string; username: string })?.username || ""
-          }?`}
+          title={`确定要移除 ${(popUp?.removeServerAdmin?.data as { id: string; username: string })?.username || ""} 的服务器管理员权限吗？`}
           onOpenChange={(isOpen) => handlePopUpToggle("removeServerAdmin", isOpen)}
           confirmationKey="confirm"
-          description="You can grant Server Admin access again later."
+          description="您稍后可以重新授予服务器管理员访问权限。"
           onConfirm={handleRemoveServerAdminAccess}
           confirmLabel="Remove Access"
         />
@@ -410,13 +406,13 @@ export const ServerAdminsTable = () => {
         />
         <ConfirmActionDialog
           isOpen={popUp.removeUsers.isOpen}
-          title="Are you sure you want to delete the following users?"
+          title="确定要删除以下用户吗？"
           onOpenChange={(isOpen) => handlePopUpToggle("removeUsers", isOpen)}
           confirmationKey="confirm"
           onConfirm={handleRemoveUsers}
           confirmLabel="Remove"
         >
-          <div className="mt-4 text-sm text-muted">The following users will be deleted:</div>
+          <div className="mt-4 text-sm text-muted">以下用户将被删除：</div>
           <div className="mt-2 max-h-80 overflow-y-auto rounded-sm border border-border-control bg-danger/10 p-4 pl-8 text-sm text-danger">
             <ul className="list-disc">
               {selectedUsers?.map((user) => {
@@ -439,11 +435,11 @@ export const ServerAdminsTable = () => {
                           <TooltipTrigger asChild>
                             <Badge variant="danger">
                               <AlertTriangleIcon />
-                              Deleting Yourself
+                              正在删除您自己
                             </Badge>
                           </TooltipTrigger>
                           <TooltipContent>
-                            Are you sure you want to remove yourself from this instance?
+                            确定要将自己从此实例中移除吗？
                           </TooltipContent>
                         </Tooltip>
                       )}

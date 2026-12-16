@@ -112,7 +112,7 @@ const CertificateAlertWizard = ({
           condition,
           channels
         });
-        createNotification({ type: "success", text: `Alert "${values.name}" updated` });
+        createNotification({ type: "success", text: `告警“${values.name}”已更新` });
       } else {
         await createAlert.mutateAsync({
           name: values.name,
@@ -125,7 +125,7 @@ const CertificateAlertWizard = ({
           projectId,
           channels
         });
-        createNotification({ type: "success", text: `Alert "${values.name}" created` });
+        createNotification({ type: "success", text: `告警“${values.name}”已创建` });
       }
       onOpenChange(false);
     } catch {
@@ -165,8 +165,8 @@ const CertificateAlertWizard = ({
               <div className="text-label">{title}</div>
               <SheetDescription>
                 {scope.kind === CertificateAlertScopeKind.Application
-                  ? `Get notified about certificate events in ${scope.applicationName}.`
-                  : "Get notified about certificate events across Certificate Manager."}
+                  ? `在 ${scope.applicationName} 中接收证书事件通知。`
+                  : "接收整个证书管理器中的证书事件通知。"}
               </SheetDescription>
             </div>
           </div>
@@ -176,7 +176,7 @@ const CertificateAlertWizard = ({
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {!isReadOnly && (
           <aside className="flex w-64 shrink-0 flex-col border-r border-border px-5 py-6">
-            <p className="mb-5 text-sm text-muted">Setup Steps</p>
+            <p className="mb-5 text-sm text-muted">设置步骤</p>
             <Stepper
               activeStep={step}
               orientation="vertical"
@@ -235,17 +235,17 @@ const CertificateAlertWizard = ({
       <SheetFooter className="shrink-0 items-center justify-between border-t">
         {isReadOnly ? (
           <Button variant="outline" className="ml-auto" onClick={() => onOpenChange(false)}>
-            Close
+            关闭
           </Button>
         ) : (
           <>
             <span className="text-xs text-muted">
-              Step {step + 1} of {steps.length}
+              步骤 {step + 1} 共 {steps.length}
             </span>
             <div className="flex items-center gap-3">
               {step > 0 && (
                 <Button variant="outline" onClick={() => setStep((current) => current - 1)}>
-                  Back
+                  返回
                 </Button>
               )}
               <Button
@@ -254,7 +254,7 @@ const CertificateAlertWizard = ({
                 isPending={isSubmitting}
                 isDisabled={isSubmitting}
               >
-                {isLast ? submitLabel : "Continue"}
+                {isLast ? submitLabel : "继续"}
               </Button>
             </div>
           </>
@@ -332,8 +332,8 @@ export const CertificateAlertSheet = ({ isOpen, onOpenChange, ...props }: Props)
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes to this alert will be lost."
+        title="放弃更改？"
+        description="您对此告警的未保存更改将会丢失。"
       />
     </>
   );

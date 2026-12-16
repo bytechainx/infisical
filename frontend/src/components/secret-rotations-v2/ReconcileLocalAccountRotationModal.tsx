@@ -52,8 +52,8 @@ export const ReconcileLocalAccountRotationModal = ({
 
     createNotification({
       text: result.reconciled
-        ? `Successfully reconciled ${rotationTypeName} rotation`
-        : `${rotationTypeName} rotation is already in sync`,
+        ? `已成功协调 ${rotationTypeName} 轮换`
+        : `${rotationTypeName} 轮换已处于同步状态`,
       type: "success"
     });
 
@@ -64,31 +64,29 @@ export const ReconcileLocalAccountRotationModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent isPending={reconcileLocalAccount.isPending}>
         <DialogHeader>
-          <DialogTitle>Reconcile {rotationTypeName}</DialogTitle>
+          <DialogTitle>调和 {rotationTypeName}</DialogTitle>
           <DialogDescription>
-            Sync the {rotationTypeName} password between Infisical and the server.
+            同步 {rotationTypeName} Infisical 与服务器之间的密码。
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4 text-sm text-foreground-secondary">
           <p>
-            Reconciliation ensures the password stored in Infisical matches the actual password on
-            the server.
+            校准可确保存储在 Infisical 中的密码与服务器上的实际密码一致。
           </p>
           <p>
-            Use this if you suspect the credentials are out of sync, for example after a failed
-            rotation or manual password change on the server.
+            如果您怀疑凭据不同步（例如轮换失败或在服务器上手动更改密码后），请使用此项。
           </p>
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">取消</Button>
           </DialogClose>
           <Button
             variant="project"
             onClick={() => handleReconcile().catch(() => undefined)}
             isPending={reconcileLocalAccount.isPending}
           >
-            Reconcile
+            调和
           </Button>
         </DialogFooter>
       </DialogContent>

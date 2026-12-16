@@ -69,13 +69,13 @@ const McpCalls = ({ record }: { record: TAgentVaultSessionLogRecord }) => {
   return (
     <Stack gap={4}>
       <CodeBlock
-        label="MCP calls"
+        label="MCP 调用"
         code={groupRepeatedMcpCalls(calls)
           .map(({ label, count }) => (count > 1 ? `${label} x${count}` : label))
           .join("\n")}
       />
       {record.mcp?.truncated && (
-        <SmallText muted>More calls in this request weren&apos;t recorded.</SmallText>
+        <SmallText muted>此请求中的更多调用未被记录。</SmallText>
       )}
     </Stack>
   );
@@ -89,7 +89,7 @@ const NativeSections = ({ record }: { record: TAgentVaultSessionLogRecord }) => 
       {nativeSessionLogSections(native).map((section) => (
         <CodeBlock
           key={section.label}
-          label={section.isError ? `${section.label} (failed)` : section.label}
+          label={section.isError ? `${section.label}（失败）` : section.label}
           code={section.value}
           wrap
           maxHeight={240}
@@ -97,7 +97,7 @@ const NativeSections = ({ record }: { record: TAgentVaultSessionLogRecord }) => 
       ))}
       {native.note && <SmallText muted>{native.note}</SmallText>}
       {native.truncated && (
-        <SmallText muted>Longer text was cut short when it was recorded.</SmallText>
+        <SmallText muted>记录时过长的文本已被截断。</SmallText>
       )}
     </Stack>
   );

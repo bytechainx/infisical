@@ -75,14 +75,14 @@ export const OrgEncryptionTab = withPermission(
         });
 
         createNotification({
-          text: `External KMS "${removeExternalKmsData.name}" deleted`,
+          text: `外部 KMS“${removeExternalKmsData.name}”已删除`,
           type: "success"
         });
 
         handlePopUpClose("removeExternalKms");
       } catch {
         createNotification({
-          text: "Failed to delete external KMS",
+          text: "删除外部 KMS 失败",
           type: "error"
         });
       }
@@ -93,11 +93,10 @@ export const OrgEncryptionTab = withPermission(
         <CardHeader>
           <CardTitle>
             <KeyRound className="size-4 text-accent" />
-            Key Management System (KMS)
+            密钥管理系统 (KMS)
           </CardTitle>
           <CardDescription>
-            Encrypt your {isSubOrganization ? "sub-" : ""}organization&apos;s data with an external
-            KMS.
+            加密您的 {isSubOrganization ? "sub-" : ""}组织的数据（使用外部 KMS）。
           </CardDescription>
           <CardAction>
             <OrgPermissionCan I={OrgPermissionActions.Create} an={OrgPermissionSubjects.Kms}>
@@ -117,7 +116,7 @@ export const OrgEncryptionTab = withPermission(
                   isDisabled={!isAllowed}
                 >
                   <Plus />
-                  Add KMS
+                  添加 KMS
                 </Button>
               )}
             </OrgPermissionCan>
@@ -127,9 +126,9 @@ export const OrgEncryptionTab = withPermission(
           {!isExternalKmsListLoading && (externalKmsList?.length ?? 0) === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No external KMS configured</EmptyTitle>
+                <EmptyTitle>未配置外部 KMS</EmptyTitle>
                 <EmptyDescription>
-                  Add an external KMS to encrypt organization data with a key you control.
+                  添加外部 KMS，使用您掌控的密钥加密组织数据。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -137,10 +136,10 @@ export const OrgEncryptionTab = withPermission(
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/4">Provider</TableHead>
-                  <TableHead>Alias</TableHead>
+                  <TableHead className="w-1/4">提供商</TableHead>
+                  <TableHead>别名</TableHead>
                   <TableHead>ID</TableHead>
-                  <TableHead className="w-px text-right" aria-label="Actions" />
+                  <TableHead className="w-px text-right" aria-label="操作" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -198,8 +197,8 @@ export const OrgEncryptionTab = withPermission(
         <ConfirmationAlertDialog
           isOpen={popUp.removeExternalKms.isOpen}
           onOpenChange={(isOpen) => handlePopUpToggle("removeExternalKms", isOpen)}
-          title={`Delete "${removeExternalKmsData?.name ?? "external KMS"}"`}
-          description="This removes the external KMS configuration from your organization. This cannot be undone."
+          title={`删除“${removeExternalKmsData?.name ?? "external KMS"}”`}
+          description="这将从您的组织中移除外部 KMS 配置。此操作无法撤销。"
           confirmKey={removeExternalKmsData?.name ?? ""}
           isPending={isRemovingExternalKms}
           onConfirm={handleRemoveExternalKms}

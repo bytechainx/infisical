@@ -11,14 +11,14 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Code Signing",
+          label: "代码签名",
           link: linkOptions({
             to: "/organizations/$orgId/cert-manager/code-signing",
             params: { orgId: params.orgId }
           })
         },
         {
-          label: "Signing Operation"
+          label: "签名操作"
         }
       ]
     };

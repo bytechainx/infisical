@@ -54,8 +54,8 @@ export const ProjectIdentityAuthenticationSection = ({ identity, refetchIdentity
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Authentication</CardTitle>
-          <CardDescription>Configure authentication methods</CardDescription>
+          <CardTitle>认证</CardTitle>
+          <CardDescription>配置认证方式</CardDescription>
           {hasAuthMethods &&
             !Object.values(IdentityAuthMethod).every((method) =>
               identity.authMethods.includes(method)
@@ -82,7 +82,7 @@ export const ProjectIdentityAuthenticationSection = ({ identity, refetchIdentity
                       }}
                     >
                       <PlusIcon />
-                      Add Auth Method
+                      添加认证方式
                     </Button>
                   )}
                 </ProjectPermissionCan>
@@ -101,8 +101,8 @@ export const ProjectIdentityAuthenticationSection = ({ identity, refetchIdentity
           ) : (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>This machine identity has no auth methods configured</EmptyTitle>
-                <EmptyDescription>Add an auth method to use this machine identity</EmptyDescription>
+                <EmptyTitle>此机器身份未配置任何认证方式</EmptyTitle>
+                <EmptyDescription>添加身份验证方式以使用此机器身份</EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
                 <ProjectPermissionCan
@@ -125,7 +125,7 @@ export const ProjectIdentityAuthenticationSection = ({ identity, refetchIdentity
                       }}
                     >
                       <PlusIcon />
-                      Add Auth Method
+                      添加认证方式
                     </Button>
                   )}
                 </ProjectPermissionCan>

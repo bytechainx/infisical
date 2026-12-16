@@ -56,11 +56,11 @@ const ActorSecrets = ({
       <EmptyState
         size="sm"
         icon="check-c"
-        title="Nothing to show"
+        title="暂无可显示的内容"
         description={
           unlistedCount > 0
-            ? "Its unread secrets are in places you can't see, or were deleted since the last update."
-            : "It has no unread secrets anymore."
+            ? "其未读密钥位于您无权查看的位置，或自上次更新以来已被删除。"
+            : "已没有未读密钥。"
         }
       />
     );
@@ -98,15 +98,15 @@ const ActorSecrets = ({
               <Heading level={3} size="subsection">
                 {environmentName(environment)}
               </Heading>
-              <Meta>{total} unused</Meta>
+              <Meta>{total} 未使用</Meta>
             </Inline>
             <DataTable
-              label={`Unused secrets in ${environmentName(environment)}`}
+              label={`${environmentName(environment)} 中未使用的密钥`}
               groups={groups}
               columns={[
                 {
                   id: "key",
-                  header: "Secret",
+                  header: "密钥",
                   primary: true,
                   grow: true,
                   mono: true,
@@ -134,7 +134,7 @@ const ActorSecrets = ({
                   size="sm"
                   onClick={() => setExpanded((previous) => new Set(previous).add(environment))}
                 >
-                  {hidden} more
+                  {hidden} 更多
                 </Button>
               </Inline>
             )}
@@ -143,9 +143,7 @@ const ActorSecrets = ({
       })}
       {unlistedCount > 0 && (
         <SmallText muted>
-          {unlistedCount} more unread {unlistedCount === 1 ? "secret is" : "secrets are"} not
-          listed: past the first 200, in places you can&apos;t see, or deleted since the last
-          update.
+          {unlistedCount} 条更多未读 {unlistedCount === 1 ? "个密钥" : "个密钥"} 未列出：超出前 200 项、位于您无权查看的位置，或自上次更新后已被删除。
         </SmallText>
       )}
     </Stack>
@@ -183,8 +181,8 @@ export const UnusedAccessSheet = ({
       <EmptyState
         size="sm"
         icon="alert-c"
-        title="Couldn't load unused secrets"
-        description={errorMessage(error) ?? "Try again in a moment."}
+        title="无法加载未使用的密钥"
+        description={errorMessage(error) ?? "请稍后再试。"}
       />
     );
   else if (actor && data)
@@ -212,9 +210,8 @@ export const UnusedAccessSheet = ({
               </Inline>
             </SheetTitle>
             <SheetDescription>
-              Hasn&apos;t read {header.unusedSecretCount} of the {header.accessibleSecretCount}{" "}
-              {header.accessibleSecretCount === 1 ? "secret" : "secrets"} it can access in the last
-              30 days.
+              未读 {header.unusedSecretCount} 的 {header.accessibleSecretCount}{" "}
+              {header.accessibleSecretCount === 1 ? "密钥" : "密钥"} 其在过去 30 天内可访问的内容。
             </SheetDescription>
           </SheetHeader>
         )}

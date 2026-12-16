@@ -11,7 +11,7 @@ export const AuditLogBanner = () => {
   if (status?.auditLogStorageDisabled && !streams.length) {
     return (
       <OrgAlertBanner
-        text="Attention: Audit logs storage is disabled but no audit log streams have been configured."
+        text="注意：审计日志存储已禁用，但尚未配置任何审计日志流。"
         link="https://infisical.com/docs/documentation/platform/audit-log-streams/audit-log-streams"
       />
     );

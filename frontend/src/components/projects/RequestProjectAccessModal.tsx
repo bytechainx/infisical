@@ -39,8 +39,8 @@ const Content = ({ projectId, isNoteRequired, onComplete }: ContentProps) => {
         onSuccess: () => {
           createNotification({
             type: "success",
-            title: "Access Request Sent",
-            text: "Admins will receive an email of your request"
+            title: "访问请求已发送",
+            text: "管理员将收到包含您请求的邮件"
           });
           onComplete();
         }
@@ -51,11 +51,11 @@ const Content = ({ projectId, isNoteRequired, onComplete }: ContentProps) => {
   return (
     <form onSubmit={form.handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
       <Field>
-        <FieldLabel htmlFor="note">Justification</FieldLabel>
+        <FieldLabel htmlFor="note">理由</FieldLabel>
         <TextArea id="note" rows={3} {...form.register("note")} />
       </Field>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <Button
           type="submit"
           size="sm"
@@ -63,7 +63,7 @@ const Content = ({ projectId, isNoteRequired, onComplete }: ContentProps) => {
           isPending={form.formState.isSubmitting}
           isDisabled={isNoteRequired && !noteValue?.trim()}
         >
-          Submit Request
+          提交请求
         </Button>
       </AlertDialogFooter>
     </form>
@@ -99,8 +99,8 @@ export const RequestProjectAccessModal = ({
           <AlertDialogDescription>
             {subTitle ??
               (isNoteRequired
-                ? `Requesting access to project ${project.name}. Include a justification for project admins to review your request.`
-                : `Requesting access to project ${project.name}. You may include an optional justification for project admins to review your request.`)}
+                ? `正在请求访问项目 ${project.name}。请填写申请理由，以便项目管理员审批您的请求。`
+                : `正在请求访问项目 ${project.name}。您可以选择填写申请理由，以便项目管理员审批您的请求。`)}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <Content

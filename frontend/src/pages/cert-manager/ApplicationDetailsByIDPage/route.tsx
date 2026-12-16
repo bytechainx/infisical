@@ -22,13 +22,13 @@ export const Route = createFileRoute(
     breadcrumbs: [
       ...context.breadcrumbs,
       {
-        label: "Applications",
+        label: "应用",
         link: linkOptions({
           to: "/organizations/$orgId/cert-manager/applications",
           params: { orgId: params.orgId }
         })
       },
-      { label: "Application" }
+      { label: "应用" }
     ]
   })
 });

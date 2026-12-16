@@ -57,7 +57,7 @@ export const RenameGatewayModal = ({ isOpen, onToggle, gateway }: Props) => {
       { gatewayId: gateway.id, name },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Gateway renamed" });
+          createNotification({ type: "success", text: "网关已重命名" });
           onToggle(false);
         }
       }
@@ -68,7 +68,7 @@ export const RenameGatewayModal = ({ isOpen, onToggle, gateway }: Props) => {
     <Dialog open={isOpen} onOpenChange={onToggle}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Rename Gateway</DialogTitle>
+          <DialogTitle>重命名网关</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
           <Controller
@@ -76,7 +76,7 @@ export const RenameGatewayModal = ({ isOpen, onToggle, gateway }: Props) => {
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="gateway-name">Name</FieldLabel>
+                <FieldLabel htmlFor="gateway-name">名称</FieldLabel>
                 <Input
                   {...field}
                   id="gateway-name"
@@ -92,7 +92,7 @@ export const RenameGatewayModal = ({ isOpen, onToggle, gateway }: Props) => {
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -101,7 +101,7 @@ export const RenameGatewayModal = ({ isOpen, onToggle, gateway }: Props) => {
               isPending={updateGateway.isPending}
               isDisabled={updateGateway.isPending}
             >
-              Save Changes
+              保存更改
             </Button>
           </DialogFooter>
         </form>

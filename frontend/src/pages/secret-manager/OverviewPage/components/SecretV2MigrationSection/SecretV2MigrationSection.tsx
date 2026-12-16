@@ -75,7 +75,7 @@ export const SecretV2MigrationSection = () => {
 
   useEffect(() => {
     if (isProjectUpgraded && migrateProjectToV3.data) {
-      createNotification({ type: "success", text: "Project upgrade completed successfully" });
+      createNotification({ type: "success", text: "项目升级已成功完成" });
       migrateProjectToV3.reset();
       queryClient.invalidateQueries({
         queryKey: projectKeys.getAllUserProjects()
@@ -93,7 +93,7 @@ export const SecretV2MigrationSection = () => {
     await migrateProjectToV3.mutateAsync({ projectId: currentProject?.id || "" });
     refetch();
     createNotification({
-      text: "Project upgrade started",
+      text: "项目升级已开始",
       type: "success"
     });
   };
@@ -103,25 +103,23 @@ export const SecretV2MigrationSection = () => {
     <div className="flex w-full flex-col gap-3">
       {isUpgrading && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-page/80 backdrop-blur-sm">
-          <Spinner size="lg" label="Upgrading secrets engine" />
+          <Spinner size="lg" label="正在升级密钥引擎" />
           <div className="ml-4 flex flex-col gap-1 text-foreground">
-            <div className="text-3xl font-medium">Please wait</div>
-            <span>Upgrading secrets engine...</span>
+            <div className="text-3xl font-medium">请稍候</div>
+            <span>正在升级密钥引擎...</span>
           </div>
         </div>
       )}
       <AccessRestrictedDialog
-        title="Upgrade your secrets engine to view your project dashboard."
+        title="升级您的密钥引擎以查看项目仪表板。"
         subtitle={null}
         description={
           <>
             <p>
-              Your existing secret-fetching workflows will continue to work. To view secrets in the
-              UI, upgrade your project’s secrets engine.
+              您现有的密钥获取工作流将继续正常运作。要在 UI 中查看密钥，请升级项目的密钥引擎。
             </p>
             <p>
-              The upgrade takes 1–2 minutes with no downtime and delivers up to 10× faster
-              performance plus support for your own KMS provider.
+              升级耗时 1–2 分钟，无需停机，可提供高达 10× 的性能提升，并支持使用您自己的 KMS 提供商。
             </p>
           </>
         }
@@ -137,7 +135,7 @@ export const SecretV2MigrationSection = () => {
             isPending={migrateProjectToV3.isPending}
             isFullWidth
           >
-            {isAdmin ? "Upgrade Secrets Engine" : "Upgrade requires admin privilege"}
+            {isAdmin ? "升级密钥引擎" : "升级需要管理员权限"}
           </Button>
         }
       />
@@ -145,8 +143,7 @@ export const SecretV2MigrationSection = () => {
         <Alert variant="danger">
           <CircleXIcon />
           <AlertDescription>
-            Secrets engine upgrade unsuccessful. For assistance, please contact the Infisical
-            support team.
+            密钥引擎升级失败。如需帮助，请联系 Infisical 支持团队。
           </AlertDescription>
         </Alert>
       )}
@@ -156,15 +153,14 @@ export const SecretV2MigrationSection = () => {
       >
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>Upgrade Checklist</DialogTitle>
+            <DialogTitle>升级清单</DialogTitle>
             <DialogDescription>
-              To ensure smooth transition, please ensure the following requirements are met before
-              upgrading this project.
+              为确保平稳过渡，请在升级此项目前确认满足以下要求。
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit(handleMigrationSecretV2)} className="flex flex-col gap-6">
             <FieldSet>
-              <FieldLegend className="sr-only">Upgrade requirements</FieldLegend>
+              <FieldLegend className="sr-only">升级要求</FieldLegend>
               <FieldGroup>
                 <Controller
                   control={control}
@@ -182,10 +178,10 @@ export const SecretV2MigrationSection = () => {
                       />
                       <FieldContent>
                         <FieldLabel htmlFor="is-cli-checked" className="cursor-pointer" size="sm">
-                          Infisical CLI version is v0.25.0 or above.
+                          Infisical CLI 版本为 v0.25.0 或更高。
                         </FieldLabel>
                         <FieldError>
-                          {error && "Confirm this requirement before upgrading."}
+                          {error && "请在升级前确认此要求。"}
                         </FieldError>
                       </FieldContent>
                     </Field>
@@ -211,10 +207,10 @@ export const SecretV2MigrationSection = () => {
                           className="cursor-pointer"
                           size="sm"
                         >
-                          Infisical Kubernetes Operator version is v0.7.0 or above.
+                          Infisical Kubernetes Operator 版本为 v0.7.0 或更高。
                         </FieldLabel>
                         <FieldError>
-                          {error && "Confirm this requirement before upgrading."}
+                          {error && "请在升级前确认此要求。"}
                         </FieldError>
                       </FieldContent>
                     </Field>
@@ -240,10 +236,10 @@ export const SecretV2MigrationSection = () => {
                           className="cursor-pointer"
                           size="sm"
                         >
-                          Close/merge all open approval/access requests.
+                          关闭/合并所有未处理的审批/访问请求。
                         </FieldLabel>
                         <FieldError>
-                          {error && "Confirm this requirement before upgrading."}
+                          {error && "请在升级前确认此要求。"}
                         </FieldError>
                       </FieldContent>
                     </Field>
@@ -257,7 +253,7 @@ export const SecretV2MigrationSection = () => {
                 variant="ghost"
                 onClick={() => handlePopUpToggle("migrationInfo")}
               >
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -265,7 +261,7 @@ export const SecretV2MigrationSection = () => {
                 isDisabled={!isValid || isSubmitting}
                 isPending={isSubmitting}
               >
-                Confirm Upgrade
+                确认升级
               </Button>
             </DialogFooter>
           </form>

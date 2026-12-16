@@ -18,10 +18,9 @@ export const PamSessionActivityField = () => {
     <div className="mt-8 flex flex-col gap-4">
       <Field orientation="horizontal">
         <FieldContent>
-          <FieldTitle id="pam-session-activity-title">Include PAM Session Activity</FieldTitle>
+          <FieldTitle id="pam-session-activity-title">包含 PAM 会话活动</FieldTitle>
           <FieldDescription>
-            Also send each command, query and request run in a PAM session (Windows sessions
-            aren&apos;t included).
+            同时发送在 PAM 会话中执行的每条命令、查询和请求（不包含 Windows 会话）。
           </FieldDescription>
         </FieldContent>
         <Toggle
@@ -35,10 +34,9 @@ export const PamSessionActivityField = () => {
       {field.value && (
         <Field orientation="horizontal" className="border-l border-border pl-4">
           <FieldContent>
-            <FieldTitle id="pam-session-output-title">Include Output</FieldTitle>
+            <FieldTitle id="pam-session-output-title">包含输出</FieldTitle>
             <FieldDescription>
-              Also send command output, query results and request and response bodies, which can
-              contain sensitive data.
+              同时发送命令输出、查询结果以及可能包含敏感数据的请求和响应正文。
             </FieldDescription>
           </FieldContent>
           <Toggle

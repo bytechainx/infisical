@@ -91,7 +91,7 @@ export const AuthPageLayout = ({
                 onClick={onDocumentationClick}
               >
                 <BookOpen />
-                Documentation
+                文档
               </a>
             </Button>
           </div>
@@ -99,17 +99,17 @@ export const AuthPageLayout = ({
           <div className="relative z-10 flex flex-1 items-center justify-center px-10 pb-16 xl:px-20">
             <div className="max-w-xl">
               <p className="mb-4 font-mono text-xs tracking-[0.02em] text-project uppercase">
-                {aside?.eyebrow ?? "Trusted by 400,000+ developers"}
+                {aside?.eyebrow ?? "40 万+ 开发者的信赖之选"}
               </p>
               <h2 className="font-alliance text-3xl leading-tight font-normal text-foreground xl:text-4xl">
                 <span className="block">
-                  Security <span className="text-highlight">infrastructure</span>
+                  安全 <span className="text-highlight">基础设施</span>
                 </span>
-                <span className="block">for developers and agents</span>
+                <span className="block">面向开发者和 Agent</span>
               </h2>
               <p className="mt-4 max-w-lg font-sans text-sm leading-relaxed text-label xl:text-base">
                 {aside?.description ??
-                  "One place to audit every credential your apps and agents use."}
+                  "集中审计应用与智能体使用的所有凭据。"}
               </p>
             </div>
           </div>

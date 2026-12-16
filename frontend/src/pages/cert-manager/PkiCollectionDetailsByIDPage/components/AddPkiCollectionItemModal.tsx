@@ -30,7 +30,7 @@ import { UsePopUpState } from "@app/hooks/usePopUp";
 const schema = z
   .object({
     // type: z.nativeEnum(PkiItemType),
-    itemId: z.string().min(1, "Select an item to add")
+    itemId: z.string().min(1, "选择要添加的项")
   })
   .required();
 
@@ -91,9 +91,7 @@ export const AddPkiCollectionItemModal = ({
       });
 
       createNotification({
-        text: `Successfully added ${
-          pkiItemTypeToNameMap[item.type as PkiItemType]
-        } to PKI collection`,
+        text: `已成功将 ${pkiItemTypeToNameMap[item.type as PkiItemType]} 添加到 PKI 集合`,
         type: "success"
       });
 
@@ -114,7 +112,7 @@ export const AddPkiCollectionItemModal = ({
     >
       <DialogContent isPending={isSubmitting}>
         <DialogHeader>
-          <DialogTitle>{`Add ${pkiItemTypeToNameMap[type]} to Collection`}</DialogTitle>
+          <DialogTitle>{`将 ${pkiItemTypeToNameMap[type]} 添加到集合`}</DialogTitle>
         </DialogHeader>
         <form className="flex flex-col gap-6" onSubmit={handleSubmit(onFormSubmit)}>
           {type === PkiItemType.CA && (
@@ -133,7 +131,7 @@ export const AddPkiCollectionItemModal = ({
                       className="w-full"
                       isError={Boolean(error)}
                     >
-                      <SelectValue placeholder="Select a certificate authority" />
+                      <SelectValue placeholder="选择证书颁发机构" />
                     </SelectTrigger>
                     <SelectContent>
                       {(cas || []).map(({ id, dn }) => (
@@ -155,7 +153,7 @@ export const AddPkiCollectionItemModal = ({
               defaultValue=""
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor={itemInputId}>Certificate</FieldLabel>
+                  <FieldLabel htmlFor={itemInputId}>证书</FieldLabel>
                   <Select value={field.value} onValueChange={field.onChange} name={field.name}>
                     <SelectTrigger
                       id={itemInputId}
@@ -164,7 +162,7 @@ export const AddPkiCollectionItemModal = ({
                       className="w-full"
                       isError={Boolean(error)}
                     >
-                      <SelectValue placeholder="Select a certificate" />
+                      <SelectValue placeholder="选择证书" />
                     </SelectTrigger>
                     <SelectContent>
                       {(data?.certificates || []).map(({ id, commonName }) => (
@@ -181,10 +179,10 @@ export const AddPkiCollectionItemModal = ({
           )}
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost">取消</Button>
             </DialogClose>
             <Button variant="project" size="sm" type="submit" isPending={isSubmitting}>
-              Add
+              添加
             </Button>
           </DialogFooter>
         </form>

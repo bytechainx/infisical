@@ -44,19 +44,19 @@ const PemBlock = ({
     sensitive={Boolean(sensitiveLabel)}
     sensitiveLabel={sensitiveLabel}
     actions={
-      <Tooltip content={`Download ${fileName}`}>
+      <Tooltip content={`下载 ${fileName}`}>
         <Button
           variant="ghost"
           size="icon-sm"
           icon="download"
           iconOnly
-          aria-label={`Download ${fileName}`}
+          aria-label={`下载 ${fileName}`}
           onClick={() => {
             FileSaver.saveAs(new Blob([value], { type: "text/plain;charset=utf-8" }), fileName);
             saved(`${fileName} downloaded`);
           }}
         >
-          Download {fileName}
+          下载 {fileName}
         </Button>
       </Tooltip>
     }
@@ -69,26 +69,26 @@ const CertificateParts = ({ cert, projectId }: { cert: TCertificate; projectId: 
   const bundle = certificates.useCertificateBundle(canReadPrivateKey ? cert.serialNumber : "");
   const body = certificates.useCertificateBody(cert.serialNumber);
   const data = bundle.data ?? body.data;
-  if (!data && body.error) return <Alert tone="bad">Couldn&apos;t load this certificate.</Alert>;
-  if (!data) return <Loader label="Loading certificate" />;
+  if (!data && body.error) return <Alert tone="bad">无法加载此证书。</Alert>;
+  if (!data) return <Loader label="正在加载证书" />;
   return (
     <Stack gap={16}>
-      <Field label="Serial number" wide>
+      <Field label="序列号" wide>
         <CopyValue
           value={data.serialNumber}
-          label="Copy serial number"
+          label="复制序列号"
           onCopy={() => saved("Serial number copied")}
         >
           <Code>{data.serialNumber}</Code>
         </CopyValue>
       </Field>
-      <PemBlock label="Certificate body" value={data.certificate} fileName="cert.pem" />
+      <PemBlock label="证书正文" value={data.certificate} fileName="cert.pem" />
       {data.certificateChain && (
-        <PemBlock label="Certificate chain" value={data.certificateChain} fileName="chain.pem" />
+        <PemBlock label="证书链" value={data.certificateChain} fileName="chain.pem" />
       )}
       {data.privateKey && (
         <PemBlock
-          label="Private key"
+          label="私钥"
           value={data.privateKey}
           fileName="private_key.pem"
           sensitiveLabel="private key"
@@ -111,7 +111,7 @@ export const CertificatePartsDialog = ({
     {cert && (
       <DialogContent size="md">
         <DialogHeader>
-          <DialogTitle>Export certificate</DialogTitle>
+          <DialogTitle>导出证书</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <CertificateParts cert={cert} projectId={projectId} />

@@ -42,7 +42,7 @@ export const SessionIdentity = ({ session }: { session: TAgentVaultSession }) =>
             <McpAppName app={app} className="w-fit max-w-full" />
             {withTooltip(
               <div className="w-fit max-w-full truncate text-xs leading-4 text-muted">
-                On behalf of {memberDisplayName(actor)}
+                代表 {memberDisplayName(actor)}
               </div>,
               describe(actor)
             )}
@@ -69,7 +69,7 @@ export const SessionIdentity = ({ session }: { session: TAgentVaultSession }) =>
           {onBehalfOf &&
             withTooltip(
               <div className="w-fit max-w-full truncate text-xs leading-4 text-muted">
-                On behalf of {memberDisplayName(onBehalfOf)}
+                代表 {memberDisplayName(onBehalfOf)}
               </div>,
               describe(onBehalfOf)
             )}

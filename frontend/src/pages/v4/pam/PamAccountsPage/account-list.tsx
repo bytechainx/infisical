@@ -61,7 +61,7 @@ export const AccountList = ({
   const columns: DataTableColumn<TPamAccountListItem>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 160,
@@ -77,7 +77,7 @@ export const AccountList = ({
     },
     {
       id: "access",
-      header: "Access",
+      header: "访问",
       hideHeader: true,
       dropFirst: true,
       render: (account) => <AccessState account={account} />
@@ -88,11 +88,11 @@ export const AccountList = ({
     <>
       <FilterBar
         editor="batched"
-        label={`${label} filters`}
+        label={`${label} 筛选条件`}
         fields={[
           {
             key: "type",
-            label: "Account type",
+            label: "账户类型",
             type: "select",
             options: accountTypes.map((meta) => ({ value: meta.type, label: meta.name }))
           }
@@ -102,8 +102,8 @@ export const AccountList = ({
         search={
           <Input
             icon="search"
-            aria-label="Search accounts"
-            placeholder="Search accounts..."
+            aria-label="搜索账户"
+            placeholder="搜索账户..."
             slashShortcut
             value={filters.searchInput}
             onChange={(event) => filters.setSearchInput(event.target.value)}

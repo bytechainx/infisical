@@ -423,11 +423,11 @@ export const CreateSignerWizard = ({ isOpen, onOpenChange, projectId }: Props) =
         <SheetContent size="workspace" isPending={submitting}>
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2">
-              Create Signer
+              创建签名者
               <DocumentationLinkBadge href={PkiDocsUrls.codeSigning.signers.create} />
             </SheetTitle>
             <SheetDescription>
-              A code-signing certificate with the members and approval policy that govern its use.
+              用于代码签名的证书，以及管控其使用的成员和审批策略。
             </SheetDescription>
           </SheetHeader>
 
@@ -435,7 +435,7 @@ export const CreateSignerWizard = ({ isOpen, onOpenChange, projectId }: Props) =
             <div className="flex min-h-0 flex-1 overflow-hidden">
               <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
                 <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Setup steps
+                  设置步骤
                 </p>
                 <Stepper
                   activeStep={step}
@@ -520,11 +520,11 @@ export const CreateSignerWizard = ({ isOpen, onOpenChange, projectId }: Props) =
                 <div className="mb-auto">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                      Step {step + 1} · {currentStep.rightLabel}
+                      步骤 {step + 1} · {currentStep.rightLabel}
                     </p>
                     <DocumentationLinkBadge href={currentStep.docsUrl} />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+                  <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {currentStep.rightDescription}
                   </p>
@@ -540,26 +540,26 @@ export const CreateSignerWizard = ({ isOpen, onOpenChange, projectId }: Props) =
                   isDisabled={submitting}
                   className="mr-auto"
                 >
-                  Back
+                  返回
                 </Button>
               )}
               <span className="text-xs text-muted">
                 {/* eslint-disable-next-line no-nested-ternary */}
                 {hasEmptyPolicyStep
-                  ? `Step ${firstEmptyPolicyStepIndex + 1} needs at least one approver, or remove it.`
+                  ? `步骤 ${firstEmptyPolicyStepIndex + 1} 至少需要一位审批人，否则请将其移除。`
                   : // eslint-disable-next-line no-nested-ternary
                     missingConstraints
-                    ? "Set at least one of 'signatures per approval' or 'signing window'."
+                    ? "请至少设置“每次审批签名数”或“签名窗口”之一。"
                     : dirty
-                      ? "Unsaved changes"
+                      ? "未保存的更改"
                       : ""}
               </span>
               <div className="flex items-center gap-3">
                 <span className="text-xs text-muted">
-                  Step {step + 1} of {STEPS.length}
+                  步骤 {step + 1} 共 {STEPS.length}
                 </span>
                 <Button variant="ghost" onClick={() => handleClose(false)} isDisabled={submitting}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="project"
@@ -578,8 +578,8 @@ export const CreateSignerWizard = ({ isOpen, onOpenChange, projectId }: Props) =
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your signer setup progress will be lost."
+        title="放弃更改？"
+        description="您的签名者设置进度将会丢失。"
       />
     </>
   );

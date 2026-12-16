@@ -25,19 +25,19 @@ export const GcpCertificateManagerPkiSyncDestinationSection = ({ pkiSync }: Prop
   return (
     <>
       <Detail>
-        <DetailLabel>GCP Project</DetailLabel>
+        <DetailLabel>GCP 项目</DetailLabel>
         <DetailValue>{gcpProjectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Location</DetailLabel>
+        <DetailLabel>位置</DetailLabel>
         <DetailValue>
           <Badge variant="neutral">
-            {location === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION ? "Global" : location}
+            {location === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION ? "全局" : location}
           </Badge>
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>
           <Badge variant="neutral">{GCP_CERTIFICATE_MANAGER_SCOPES[scope]?.label ?? scope}</Badge>
         </DetailValue>
@@ -45,12 +45,12 @@ export const GcpCertificateManagerPkiSyncDestinationSection = ({ pkiSync }: Prop
       {certificateMapBinding && (
         <>
           <Detail>
-            <DetailLabel>Certificate Map</DetailLabel>
+            <DetailLabel>证书映射</DetailLabel>
             <DetailValue>{certificateMapBinding.certificateMap}</DetailValue>
           </Detail>
           {certificateMapBinding.hostname && (
             <Detail>
-              <DetailLabel>Hostname</DetailLabel>
+              <DetailLabel>主机名</DetailLabel>
               <DetailValue>{certificateMapBinding.hostname}</DetailValue>
             </Detail>
           )}
@@ -58,7 +58,7 @@ export const GcpCertificateManagerPkiSyncDestinationSection = ({ pkiSync }: Prop
       )}
       {labels?.length ? (
         <Detail>
-          <DetailLabel>Labels</DetailLabel>
+          <DetailLabel>标签</DetailLabel>
           <DetailValue className="flex flex-wrap gap-2">
             {labels.map(({ key, value }) => (
               <ButtonGroup className="min-w-0" key={key}>

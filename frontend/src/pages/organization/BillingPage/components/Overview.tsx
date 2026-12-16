@@ -108,10 +108,9 @@ export const Overview = ({
       {checkoutFrozen && !isManaged && (
         <Alert variant="warning">
           <TriangleAlert />
-          <AlertTitle>Billing changes are temporarily paused</AlertTitle>
+          <AlertTitle>账单变更已暂时暂停</AlertTitle>
           <AlertDescription>
-            Purchases and plan changes are unavailable right now. Your current subscription is
-            unaffected; please check back shortly.
+            当前暂不支持购买和方案变更。您当前的订阅不受影响，请稍后再试。
           </AlertDescription>
         </Alert>
       )}

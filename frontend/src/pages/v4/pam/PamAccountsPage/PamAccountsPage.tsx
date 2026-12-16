@@ -120,7 +120,7 @@ export const PamAccountsPage = () => {
   const columns: DataTableColumn<Row>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 160,
@@ -139,7 +139,7 @@ export const PamAccountsPage = () => {
                   params: { orgId }
                 }}
               >
-                My accounts
+                我的账户
                 <FolderTail count={row.count} />
               </RowLink>
             </Inline>
@@ -151,7 +151,7 @@ export const PamAccountsPage = () => {
               <Inline gap={8} align="center" wrap={false}>
                 <Icon name="folder" style={{ flexShrink: 0 }} />
                 <InlineItem truncate>{folder.name}</InlineItem>
-                <Badge tone="outline">Not a member</Badge>
+                <Badge tone="outline">非成员</Badge>
               </Inline>
             );
           return (
@@ -180,7 +180,7 @@ export const PamAccountsPage = () => {
     },
     {
       id: "access",
-      header: "Access",
+      header: "访问",
       hideHeader: true,
       dropFirst: true,
       render: (row) => (row.kind === "account" ? <AccessState account={row.account} /> : false)
@@ -192,8 +192,8 @@ export const PamAccountsPage = () => {
       size="sm"
       media="bare"
       icon="user-key"
-      title="No accounts available"
-      description="Ask your Privileged Access Management admin to grant you access to a folder or account."
+      title="无可用账户"
+      description="请联系您的特权访问管理 (PAM) 管理员为您授予文件夹或账户的访问权限。"
     />
   );
   if (filterActive) empty = <NoResultsState onClear={() => setSearchInput("")} />;
@@ -203,11 +203,11 @@ export const PamAccountsPage = () => {
         size="sm"
         media="bare"
         icon="user-key"
-        title="No accounts yet"
-        description="You need at least one account template first."
+        title="暂无账户"
+        description="您需要先拥有至少一个账户模板。"
         actions={
           <Button variant="outline" icon="plus" onClick={() => overlays.openCreateAccount()}>
-            Add account
+            添加账户
           </Button>
         }
       />
@@ -215,10 +215,10 @@ export const PamAccountsPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Accounts" />
+      <PageTitle title="账户" />
       <Stack gap={24}>
         <PageHeader
-          title="Accounts"
+          title="账户"
           badges={<DocumentationLink href={PAM_ACCOUNTS_DOCS} subject="accounts" />}
           actions={
             <Inline gap={8}>
@@ -230,7 +230,7 @@ export const PamAccountsPage = () => {
                 }
                 onClick={overlays.openCreateFolder}
               >
-                Add folder
+                添加文件夹
               </Button>
               <Button
                 variant="accent"
@@ -242,13 +242,13 @@ export const PamAccountsPage = () => {
                 }
                 onClick={() => overlays.openCreateAccount()}
               >
-                Add account
+                添加账户
               </Button>
             </Inline>
           }
         />
         <FilterBar
-          label="Account filters"
+          label="账户筛选条件"
           editor="batched"
           fields={[]}
           value={[]}
@@ -256,8 +256,8 @@ export const PamAccountsPage = () => {
           search={
             <Input
               icon="search"
-              aria-label="Search accounts"
-              placeholder="Search accounts..."
+              aria-label="搜索账户"
+              placeholder="搜索账户..."
               slashShortcut
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
@@ -265,7 +265,7 @@ export const PamAccountsPage = () => {
           }
         />
         <DataTable
-          label="Accounts"
+          label="账户"
           rows={folders.length || filterActive ? rows : []}
           columns={columns}
           loading={isLoadingFolders || (filterActive && isLoadingMatches)}

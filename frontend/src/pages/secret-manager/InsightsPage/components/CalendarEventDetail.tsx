@@ -27,7 +27,7 @@ const RotationStatusBadge = ({
     return (
       <Badge variant="danger">
         <XIcon />
-        Rotation Failed
+        轮换失败
       </Badge>
     );
   }
@@ -36,13 +36,13 @@ const RotationStatusBadge = ({
     return (
       <Badge variant="neutral">
         <BanIcon />
-        Auto-Rotation Disabled
+        已禁用自动轮换
       </Badge>
     );
   }
 
   if (!nextRotationAt) {
-    return <Badge variant="info">Active</Badge>;
+    return <Badge variant="info">启用</Badge>;
   }
 
   const daysToRotation = (new Date(nextRotationAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
@@ -51,8 +51,8 @@ const RotationStatusBadge = ({
     <Badge variant={daysToRotation >= 7 ? "info" : "warning"} className="capitalize">
       <RefreshCwIcon />
       {daysToRotation < 0
-        ? "Rotating"
-        : `Rotates ${formatDistanceToNow(new Date(nextRotationAt), { addSuffix: true })}`}
+        ? "轮换中"
+        : `轮换 ${formatDistanceToNow(new Date(nextRotationAt), { addSuffix: true })}`}
     </Badge>
   );
 };
@@ -85,35 +85,35 @@ export const CalendarEventDetail = ({ event }: { event: CalendarEvent }) => {
         <h3 className="truncate text-sm font-normal">{title}</h3>
         <Badge variant={isRotation ? "info" : "warning"}>
           {isRotation ? <RefreshCwIcon /> : <BellIcon />}
-          {isRotation ? "Rotation" : "Reminder"}
+          {isRotation ? "轮换" : "提醒"}
         </Badge>
       </div>
       <Separator />
       <DetailGroup>
         <Detail>
-          <DetailLabel>Date</DetailLabel>
+          <DetailLabel>日期</DetailLabel>
           <DetailValue>{dateStr}</DetailValue>
         </Detail>
         <Detail>
-          <DetailLabel>Environment</DetailLabel>
+          <DetailLabel>环境</DetailLabel>
           <DetailValue>{environment}</DetailValue>
         </Detail>
         <Detail>
-          <DetailLabel>Path</DetailLabel>
+          <DetailLabel>路径</DetailLabel>
           <DetailValue>{secretPath}</DetailValue>
         </Detail>
 
         {isRotation && (
           <>
             <Detail>
-              <DetailLabel>Interval</DetailLabel>
+              <DetailLabel>间隔</DetailLabel>
               <DetailValue>
-                Every {event.data.rotationInterval} day
+                每 {event.data.rotationInterval} 天
                 {event.data.rotationInterval !== 1 ? "s" : ""}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Status</DetailLabel>
+              <DetailLabel>状态</DetailLabel>
               <DetailValue>
                 <RotationStatusBadge
                   status={event.data.rotationStatus}
@@ -123,7 +123,7 @@ export const CalendarEventDetail = ({ event }: { event: CalendarEvent }) => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Secret Keys</DetailLabel>
+              <DetailLabel>密钥</DetailLabel>
               <DetailValue>
                 {event.data.secretKeys.map((key) => <p key={key}>{key}</p>) || "—"}
               </DetailValue>
@@ -135,15 +135,15 @@ export const CalendarEventDetail = ({ event }: { event: CalendarEvent }) => {
           <>
             {event.data.message && (
               <Detail>
-                <DetailLabel>Message</DetailLabel>
+                <DetailLabel>消息</DetailLabel>
                 <DetailValue>{event.data.message}</DetailValue>
               </Detail>
             )}
             {event.data.repeatDays && (
               <Detail>
-                <DetailLabel>Repeat</DetailLabel>
+                <DetailLabel>重复</DetailLabel>
                 <DetailValue>
-                  Every {event.data.repeatDays} day
+                  每 {event.data.repeatDays} 天
                   {event.data.repeatDays !== 1 ? "s" : ""}
                 </DetailValue>
               </Detail>
@@ -164,7 +164,7 @@ export const CalendarEventDetail = ({ event }: { event: CalendarEvent }) => {
           }}
         >
           <ExternalLink />
-          View in Overview
+          在概览中查看
         </Link>
       </Button>
     </div>

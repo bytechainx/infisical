@@ -136,14 +136,14 @@ export const RailwayConfigurePage = () => {
     targetServices &&
     filteredTargetServices ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Railway Integration" />
+      <PageTitle title="配置 Railway 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Railway Integration</CardTitle>
+          <CardTitle>Railway 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="RailwayConfigurePage-field-1">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="RailwayConfigurePage-field-1">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -168,17 +168,17 @@ export const RailwayConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="RailwayConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="RailwayConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="RailwayConfigurePage-field-2"
               aria-describedby="RailwayConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="RailwayConfigurePage-field-3">Railway Project</FieldLabel>
+            <FieldLabel htmlFor="RailwayConfigurePage-field-3">Railway 项目</FieldLabel>
             <Select
               value={targetAppId}
               onValueChange={(val) => setTargetAppId(val)}
@@ -203,7 +203,7 @@ export const RailwayConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -211,7 +211,7 @@ export const RailwayConfigurePage = () => {
           </Field>
           <Field>
             <FieldLabel htmlFor="RailwayConfigurePage-field-4">
-              Railway Project Environment
+              Railway 项目环境
             </FieldLabel>
             <Select
               value={targetEnvironmentId}
@@ -237,7 +237,7 @@ export const RailwayConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-environment-none">
-                    No environments found
+                    未找到环境
                   </SelectItem>
                 )}
               </SelectContent>
@@ -245,7 +245,7 @@ export const RailwayConfigurePage = () => {
           </Field>
           <Field>
             <FieldLabel htmlFor="RailwayConfigurePage-field-5">
-              Railway Service (Optional)
+              Railway 服务（可选）
             </FieldLabel>
             <Select
               value={targetServiceId}
@@ -279,14 +279,14 @@ export const RailwayConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Railway Integration" />
+      <PageTitle title="配置 Railway 集成" />
       <div />
     </>
   );

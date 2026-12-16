@@ -14,7 +14,7 @@ import {
 const formatFieldValue = (field: TPamFieldDescriptor, value: unknown): ReactNode => {
   if (typeof value === "boolean") return value ? "Enabled" : "Disabled";
   if (field.widget === PamFieldWidget.Textarea) {
-    return <Badge variant="success">Configured</Badge>;
+    return <Badge variant="success">已配置</Badge>;
   }
   const str = String(value);
   if (str.length > 48) {
@@ -74,7 +74,7 @@ export const useAccountSheetDetails = (account: TAccessiblePamAccount | null, is
       : [];
 
   const metadata = [
-    ...(account.description ? [{ label: "Description", value: account.description }] : []),
+    ...(account.description ? [{ label: "描述", value: account.description }] : []),
     ...fieldRows(typeMeta?.connectionFields, conn),
     ...fieldRows(typeMeta?.credentialFields, credentials)
   ];

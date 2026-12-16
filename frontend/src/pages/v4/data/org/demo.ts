@@ -59,7 +59,7 @@ const announcements = createFixtureStore<TRecentAnnouncementsResponse>({
   announcements: [
     {
       id: "settings-autosave",
-      title: "Some settings now save as you change them",
+      title: "部分设置现会在更改时自动保存",
       body: "LDAP email verification, audit log event classes, your profile name and brand colors save on their own, with a Saving status beside the card title.",
       imageUrl: null,
       link: null,
@@ -68,7 +68,7 @@ const announcements = createFixtureStore<TRecentAnnouncementsResponse>({
     },
     {
       id: "header-search",
-      title: "Search from the card header",
+      title: "从卡片标题栏搜索",
       body: "Lists like members, tags, email domains and app connections now search from an icon in the card header. A dot on it shows when a search is applied.",
       imageUrl: null,
       link: null,
@@ -77,7 +77,7 @@ const announcements = createFixtureStore<TRecentAnnouncementsResponse>({
     },
     {
       id: "product-hue",
-      title: "Each product keeps its color",
+      title: "每个产品保留其颜色",
       body: "Buttons, menus and dialogs now take the color of the product you're in.",
       imageUrl: null,
       link: null,
@@ -86,7 +86,7 @@ const announcements = createFixtureStore<TRecentAnnouncementsResponse>({
     },
     {
       id: "agent-vault",
-      title: "Agent Vault is in preview",
+      title: "Agent Vault 目前处于预览阶段",
       body: "Give AI agents scoped access to the secrets and services they need, with every session recorded.",
       imageUrl: null,
       link: null,
@@ -95,7 +95,7 @@ const announcements = createFixtureStore<TRecentAnnouncementsResponse>({
     },
     {
       id: "pam-recordings",
-      title: "Session recordings in PAM",
+      title: "PAM 中的会话录制",
       body: "Replay brokered database and SSH sessions from the session detail page.",
       imageUrl: null,
       link: null,

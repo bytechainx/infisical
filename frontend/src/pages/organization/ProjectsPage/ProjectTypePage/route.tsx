@@ -12,7 +12,7 @@ export const Route = createFileRoute(
     productType: urlSlugToProjectType(params.type) ?? undefined,
     breadcrumbs: [
       {
-        label: "Projects"
+        label: "项目"
       }
     ]
   }),

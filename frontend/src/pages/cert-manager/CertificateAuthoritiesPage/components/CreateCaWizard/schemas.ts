@@ -18,16 +18,16 @@ const distributionPointUrlEntrySchema = z.object({
   value: z
     .string()
     .trim()
-    .max(MAX_DISTRIBUTION_POINT_URL_LENGTH, "URL is too long")
-    .url("Must be a valid URL")
-    .refine((url) => /^https?:\/\//i.test(url), { message: "URL must use http:// or https://" })
+    .max(MAX_DISTRIBUTION_POINT_URL_LENGTH, "URL 过长")
+    .url("必须是有效的 URL")
+    .refine((url) => /^https?:\/\//i.test(url), { message: "URL 必须使用 http:// 或 https://" })
 });
 
 const distributionPointUrlsSchema = z
   .array(distributionPointUrlEntrySchema)
   .max(
     MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS,
-    `Up to ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} URLs are allowed`
+    `最多允许 ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} 个 URL`
   )
   .superRefine((entries, ctx) => {
     const seen = new Set<string>();
@@ -78,28 +78,28 @@ export const caWizardSchema = z
         data.locality
       ].some((field) => field !== ""),
     {
-      message: "At least one subject field (Common Name, Organization, ...) must be set.",
+      message: "必须至少设置一个主题字段（通用名称、组织等）。",
       path: ["commonName"]
     }
   )
   .refine((data) => data.type !== InternalCaType.ROOT || isValidDate(data.notAfter), {
-    message: "A valid expiry date is required for a Root CA.",
+    message: "根 CA 需要提供有效的过期日期。",
     path: ["notAfter"]
   })
   .refine((data) => data.keySource !== CertKeySource.Hsm || Boolean(data.hsmConnectorId), {
-    message: "Pick an HSM Connector.",
+    message: "选择一个 HSM 连接器。",
     path: ["hsmConnectorId"]
   })
   .refine((data) => data.keySource !== CertKeySource.AwsKms || Boolean(data.appConnectionId), {
-    message: "Pick an AWS connection.",
+    message: "选择一个 AWS 连接。",
     path: ["appConnectionId"]
   })
   .refine((data) => data.keySource !== CertKeySource.AwsKms || Boolean(data.region), {
-    message: "Pick an AWS region.",
+    message: "选择一个 AWS 区域。",
     path: ["region"]
   })
   .refine((data) => isKeyAlgorithmSupportedByKeySource(data.keySource, data.keyAlgorithm), {
-    message: "This algorithm is not supported by the selected key source.",
+    message: "所选密钥源不支持此算法。",
     path: ["keyAlgorithm"]
   });
 

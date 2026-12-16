@@ -17,23 +17,23 @@ export const sessionMetadataRowsSchema = z
       .trim()
       .max(
         SESSION_METADATA_KEY_MAX_LENGTH,
-        `A key can be at most ${SESSION_METADATA_KEY_MAX_LENGTH} characters`
+        `键名最多可包含 ${SESSION_METADATA_KEY_MAX_LENGTH} 个字符`
       )
       .refine(
         (key) => !DISALLOWED_LABEL_CHARS_RE.test(key),
-        "A key can't contain line breaks, tabs, or invisible characters."
+        "键名不能包含换行符、制表符或不可见字符。"
       )
-      .refine((key) => !key.includes("="), "A key can't contain ="),
+      .refine((key) => !key.includes("="), "键名不能包含 ="),
     value: z
       .string()
       .trim()
       .max(
         SESSION_METADATA_VALUE_MAX_LENGTH,
-        `A value can be at most ${SESSION_METADATA_VALUE_MAX_LENGTH} characters`
+        `值最多可包含 ${SESSION_METADATA_VALUE_MAX_LENGTH} 个字符`
       )
       .refine(
         (value) => !DISALLOWED_LABEL_CHARS_RE.test(value),
-        "A value can't contain line breaks, tabs, or invisible characters."
+        "值不能包含换行符、制表符或不可见字符。"
       )
   })
   .array()

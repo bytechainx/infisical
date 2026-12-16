@@ -104,16 +104,16 @@ function MoveLocationLayout({
 }) {
   return (
     <div className={styles.location}>
-      <div className={styles.locationRow} role="group" aria-label="Source location">
-        <Input readOnly aria-label="Source environment" value={sourceEnvironment} />
-        <Input readOnly mono icon="folder" aria-label="Source folder" value={sourcePath} />
+      <div className={styles.locationRow} role="group" aria-label="源位置">
+        <Input readOnly aria-label="源环境" value={sourceEnvironment} />
+        <Input readOnly mono icon="folder" aria-label="源文件夹" value={sourcePath} />
       </div>
       <div className={styles.moveTo} aria-hidden>
         <span className={styles.rule} />
-        <span className={styles.moveToLabel}>Move to</span>
+        <span className={styles.moveToLabel}>移动到</span>
         <span className={styles.rule} />
       </div>
-      <div className={styles.locationRow} role="group" aria-label="Destination location">
+      <div className={styles.locationRow} role="group" aria-label="目标位置">
         {destinationEnvironment}
         {destinationPath}
       </div>
@@ -323,9 +323,9 @@ function MoveSecretsDialogContent({
       })
     );
     onApply((current) => [...current, ...created], {
-      title: `Created ${candidatePath} in ${missing
+      title: `已在 ${missing
         .map(({ environment }) => environment.label)
-        .join(", ")}`
+        .join(", ")} 中创建 ${candidatePath}`
     });
     setCreateError(undefined);
     setSelectedPath(candidatePath);
@@ -389,11 +389,11 @@ function MoveSecretsDialogContent({
     );
   const waitingForReview = (removed: string[]): FlowFeedback => ({
     tone: "neutral",
-    title: "Move waiting for review",
+    title: "移至待审核",
     description: removed.length
-      ? `Already removed from ${sourcePath} in ${new Intl.ListFormat("en").format(
+      ? `已从 ${new Intl.ListFormat("en").format(
           removed.map((env) => environments.find((entry) => entry.value === env)?.label ?? env)
-        )}`
+        )} 的 ${sourcePath} 中移除`
       : undefined
   });
   const folderMove = (folder: Folder, destination: string): FolderMove => ({
@@ -409,7 +409,7 @@ function MoveSecretsDialogContent({
     const rotationsToMove = inEnvironment(rotations, env);
     const foldersToMove = inEnvironment(folders, env);
     if (!secretsToMove.length && !rotationsToMove.length && !foldersToMove.length) {
-      onToast("neutral", { title: "Nothing selected to move in this environment" });
+      onToast("neutral", { title: "此环境中未选择要移动的内容" });
       return;
     }
     if (secretsToMove.length) {
@@ -424,18 +424,18 @@ function MoveSecretsDialogContent({
           onToast("bad", { title: outcome.error });
           return;
         }
-        onToast("bad", { title: `Failed to move selected secrets: ${outcome.error}` });
+        onToast("bad", { title: `移动所选密钥失败：${outcome.error}` });
       } else {
         apply([step], (held) =>
           held(destinationEnv, selectedPath)
             ? waitingForReview(held(env, sourcePath) ? [] : [env])
-            : { title: "Successfully moved selected secrets" }
+            : { title: "成功移动所选密钥" }
         );
       }
     }
     if (rotationsToMove.length)
       onToast("bad", {
-        title: `Failed to move ${plural(rotationsToMove.length, "secret rotation")}: ${rotationsToMove.map(({ name }) => name).join(", ")}`,
+        title: `移动 ${plural(rotationsToMove.length, "secret rotation")} 失败：${rotationsToMove.map(({ name }) => name).join(", ")}`,
         description: ROTATION_MOVE_UNSUPPORTED
       });
     const folderSteps: Step[] = [];
@@ -453,13 +453,13 @@ function MoveSecretsDialogContent({
     });
     if (folderSteps.length) {
       apply(folderSteps, {
-        title: `Successfully moved ${plural(folderSteps.length, "folder")}`
+        title: `已成功移动 ${plural(folderSteps.length, "folder")}`
       });
       onFoldersMoved?.(moved);
     }
     if (folderFailures.length)
       onToast("bad", {
-        title: `Failed to move ${plural(folderFailures.length, "folder")}: ${folderFailures
+        title: `移动 ${plural(folderFailures.length, "folder")} 失败：${folderFailures
           .map(({ name }) => name)
           .join(", ")}`,
         description: folderFailures.map(({ message }) => message).join(" ")
@@ -554,7 +554,7 @@ function MoveSecretsDialogContent({
         );
         if (!written.length)
           return waitingForReview([...changed].filter((env) => !held(env, sourcePath)));
-        return { title: `Moved selected ${noun} in ${plural(written.length, "environment")}` };
+        return { title: `已移动 ${plural(written.length, "environment")} 中选中的 ${noun}` };
       });
       if (moved.length) onFoldersMoved?.(moved);
     }
@@ -583,7 +583,7 @@ function MoveSecretsDialogContent({
       );
     if (blockedFolders.length)
       return (
-        <Alert tone="bad" title="This folder can't be moved">
+        <Alert tone="bad" title="无法移动此文件夹">
           <ul className={styles.bullets}>
             {blockedFolders.map(({ name, message }) => (
               <li key={name}>{message}</li>
@@ -603,7 +603,7 @@ function MoveSecretsDialogContent({
             destinationEnvironment={
               isSingleEnvMode ? (
                 <Combobox
-                  label="Destination environment"
+                  label="目标环境"
                   placeholder="Environment..."
                   value={destinationEnv}
                   options={environments}
@@ -614,18 +614,18 @@ function MoveSecretsDialogContent({
                   }}
                 />
               ) : (
-                <Input readOnly aria-label="Destination environments" value="Same environments" />
+                <Input readOnly aria-label="目标环境" value="Same environments" />
               )
             }
             destinationPath={
               <div className={styles.stackTight}>
                 <Combobox
-                  label="Destination folder"
+                  label="目标文件夹"
                   mono
                   options={options}
                   value={selectedPath}
-                  placeholder="Select a destination folder..."
-                  emptyText="No folders found. Type a path to create one."
+                  placeholder="选择目标文件夹..."
+                  emptyText="未找到文件夹。输入路径以创建一个。"
                   invalid={Boolean(createError)}
                   onValueChange={(value) => {
                     setSelectedPath(value);
@@ -637,23 +637,21 @@ function MoveSecretsDialogContent({
               </div>
             }
           />
-          {!isSingleEnvMode && <SmallText muted>Creates one commit per environment.</SmallText>}
+          {!isSingleEnvMode && <SmallText muted>每个环境创建一个提交。</SmallText>}
         </div>
         {isSelfMove && (
-          <Alert tone="bad" title="This move is not allowed">
-            You cannot move a folder into itself or one of its own subfolders.
+          <Alert tone="bad" title="不允许此移动操作">
+            无法将文件夹移动到其自身或其子文件夹中。
           </Alert>
         )}
         {foldersWithRbacPolicies.length > 0 && (
           <Alert
             tone="warn"
-            title={`Folder permissions will move with ${isSingleRbacFolder ? "this folder" : "these folders"}`}
+            title={`文件夹权限将随 ${isSingleRbacFolder ? "this folder" : "these folders"} 一同迁移`}
           >
-            {`Users and identities with access granted on ${foldersWithRbacPolicies
+            {`在 ${foldersWithRbacPolicies
               .map((name) => `"${name}"`)
-              .join(", ")} or ${
-              isSingleRbacFolder ? "its subfolders" : "their subfolders"
-            } keep it at the new location.`}
+              .join(", ")} 或 ${isSingleRbacFolder ? "its subfolders" : "their subfolders"} 上已获授访问权限的用户和身份将在新位置保留该权限。`}
           </Alert>
         )}
       </div>
@@ -672,16 +670,16 @@ function MoveSecretsDialogContent({
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>{results ? "Move summary" : title}</DialogTitle>
+          <DialogTitle>{results ? "移动摘要" : title}</DialogTitle>
           {!isSingleEnvMode && !results && (
-            <DialogDescription>Moves to the same folder in each environment.</DialogDescription>
+            <DialogDescription>移动到每个环境中的相同文件夹。</DialogDescription>
           )}
         </DialogHeader>
         {renderBody()}
         <DialogFooter>
           {results || blockedFolders.length ? (
             <Button variant="outline" onClick={close}>
-              Close
+              关闭
             </Button>
           ) : (
             <>
@@ -690,21 +688,21 @@ function MoveSecretsDialogContent({
                   <Switch
                     checked={shouldOverwrite}
                     onCheckedChange={setShouldOverwrite}
-                    label="Overwrite existing secrets"
+                    label="覆盖现有密钥"
                   />
-                  <Tooltip content="Overwrite matching destination keys, including keys hidden by your access.">
+                  <Tooltip content="覆盖匹配的目标键，包括受您的访问权限隐藏的键。">
                     <span className={styles.hint}>
                       <Icon
                         name="info"
                         size="var(--cipher-size-icon-small)"
-                        label="About overwriting existing secrets"
+                        label="关于覆盖现有密钥"
                       />
                     </span>
                   </Tooltip>
                 </span>
               )}
               <Button variant="ghost" onClick={close}>
-                Cancel
+                取消
               </Button>
               <Button
                 disabledReason={

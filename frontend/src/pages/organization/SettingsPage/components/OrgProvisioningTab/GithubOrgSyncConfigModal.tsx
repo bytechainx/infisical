@@ -87,7 +87,7 @@ export const GithubOrgSyncConfigModal = ({
       });
 
       createNotification({
-        text: "Successfully updated GitHub Organization Sync",
+        text: "GitHub 组织同步更新成功",
         type: "success"
       });
     } else {
@@ -98,7 +98,7 @@ export const GithubOrgSyncConfigModal = ({
       });
 
       createNotification({
-        text: "Successfully created GitHub Organization Sync",
+        text: "GitHub 组织同步创建成功",
         type: "success"
       });
     }
@@ -111,7 +111,7 @@ export const GithubOrgSyncConfigModal = ({
     handlePopUpToggle("deleteGithubOrgSyncConfig", false);
     handlePopUpToggle("githubOrgSyncConfig", false);
     createNotification({
-      text: "Successfully deleted GitHub Organization Sync",
+      text: "GitHub 组织同步删除成功",
       type: "success"
     });
   };
@@ -124,9 +124,9 @@ export const GithubOrgSyncConfigModal = ({
       >
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Manage GitHub Organization Sync</DialogTitle>
+            <DialogTitle>管理 GitHub 组织同步</DialogTitle>
             <DialogDescription>
-              Sync your GitHub teams to Infisical organization groups.
+              将您的 GitHub 团队同步至 Infisical 组织用户组。
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit(onFormSubmit)}>
@@ -137,10 +137,10 @@ export const GithubOrgSyncConfigModal = ({
                 name="githubOrgName"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="github-org-name">GitHub Organization Name</FieldLabel>
+                    <FieldLabel htmlFor="github-org-name">GitHub 组织名称</FieldLabel>
                     <Input
                       id="github-org-name"
-                      placeholder="example"
+                      placeholder="示例"
                       isError={Boolean(error)}
                       {...field}
                     />
@@ -155,7 +155,7 @@ export const GithubOrgSyncConfigModal = ({
                 render={({ field, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor="github-org-token">
-                      GitHub Access Token (Optional)
+                      GitHub 访问令牌（可选）
                     </FieldLabel>
                     <Input
                       id="github-org-token"
@@ -165,8 +165,7 @@ export const GithubOrgSyncConfigModal = ({
                       {...field}
                     />
                     <FieldDescription>
-                      Required for manual sync operations. The token must have &apos;read:org&apos;
-                      permissions.
+                      手动同步操作所需。令牌必须具备 'read:org' 权限。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -181,16 +180,16 @@ export const GithubOrgSyncConfigModal = ({
                   className="mr-auto"
                   onClick={() => handlePopUpOpen("deleteGithubOrgSyncConfig")}
                 >
-                  Delete
+                  删除
                 </Button>
               )}
               <DialogClose asChild>
                 <Button type="button" variant="ghost">
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
               <Button type="submit" variant="org" isPending={isSubmitting}>
-                {isUpdate ? "Update" : "Configure"}
+                {isUpdate ? "更新" : "配置"}
               </Button>
             </DialogFooter>
           </form>
@@ -206,15 +205,15 @@ export const GithubOrgSyncConfigModal = ({
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Remove GitHub Organization Sync?</AlertDialogTitle>
+            <AlertDialogTitle>确定要移除 GitHub 组织同步吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              Organization members will no longer have their groups synced from GitHub teams.
+              组织成员将不再从 GitHub 团队同步其用户组。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={onDelete}>
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

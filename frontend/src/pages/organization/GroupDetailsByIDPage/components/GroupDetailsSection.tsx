@@ -48,8 +48,8 @@ export const GroupDetailsSection = ({ groupId, handlePopUpOpen, canEditGroup = t
   return data ? (
     <Card className="w-full @4xl:max-w-[24rem] @4xl:shrink-0">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>Group details</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>用户组详情</CardDescription>
         {canEditGroup && (
           <CardAction>
             <OrgPermissionCan I={OrgPermissionGroupActions.Edit} a={OrgPermissionSubjects.Groups}>
@@ -77,7 +77,7 @@ export const GroupDetailsSection = ({ groupId, handlePopUpOpen, canEditGroup = t
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{data.group.name}</DetailValue>
           </Detail>
           <Detail>
@@ -97,12 +97,12 @@ export const GroupDetailsSection = ({ groupId, handlePopUpOpen, canEditGroup = t
                     {isCopyingId ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy group ID to clipboard</TooltipContent>
+                <TooltipContent>复制用户组 ID 到剪贴板</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Slug</DetailLabel>
+            <DetailLabel>标识</DetailLabel>
             <DetailValue className="flex items-center gap-x-1">
               {data.group.slug}
               <Tooltip hoverable delayDuration={50}>
@@ -118,34 +118,34 @@ export const GroupDetailsSection = ({ groupId, handlePopUpOpen, canEditGroup = t
                     {isCopyingSlug ? <CheckIcon /> : <ClipboardListIcon className="text-label" />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>Copy slug to clipboard</TooltipContent>
+                <TooltipContent>复制 Slug 到剪贴板</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Organization Role</DetailLabel>
+            <DetailLabel>组织角色</DetailLabel>
             <DetailValue>{data.group.role}</DetailValue>
           </Detail>
           {isSubOrganization && currentOrg && (
             <Detail>
-              <DetailLabel>Managed By</DetailLabel>
+              <DetailLabel>管理者</DetailLabel>
               <DetailValue>
                 {data.group.orgId === currentOrg.id ? (
                   <Badge variant="sub-org">
                     <SubOrgIcon />
-                    Sub-Organization
+                    子组织
                   </Badge>
                 ) : (
                   <Badge variant="org">
                     <OrgIcon />
-                    Root Organization
+                    根组织
                   </Badge>
                 )}
               </DetailValue>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Created</DetailLabel>
+            <DetailLabel>已创建</DetailLabel>
             <DetailValue>{format(data.group.createdAt, "PPpp")}</DetailValue>
           </Detail>
         </DetailGroup>

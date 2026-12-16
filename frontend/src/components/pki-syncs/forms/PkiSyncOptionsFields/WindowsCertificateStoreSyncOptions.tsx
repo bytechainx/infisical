@@ -52,20 +52,18 @@ export const WindowsCertificateStoreSyncOptions = () => {
       <SyncSwitchField
         name={"syncOptions.allowPrivateKeyExport" as never}
         id="allow-private-key-export"
-        label="Allow private key export"
-        description="When disabled, the private key is imported as non-exportable, so it cannot be copied off the server from the certificate store. A change applies from the next certificate the sync installs."
+        label="允许导出私钥"
+        description="禁用时，私钥将以不可导出方式导入，因此无法从证书存储区复制到服务器外部。更改将从同步安装的下一张证书开始生效。"
       />
       <Field className="mb-4">
         <FieldLabel>
-          Private key access <span className="text-muted">(optional)</span>
+          私钥访问权限 <span className="text-muted">（可选）</span>
           <Tooltip>
             <TooltipTrigger asChild>
               <Info />
             </TooltipTrigger>
             <TooltipContent className="max-w-sm">
-              Windows users or groups given Read access to the private key, such as the account a
-              service or IIS application pool runs as. A renewal has a new key, so access is granted
-              again on every sync.
+              被授予私钥读取权限的 Windows 用户或用户组，例如服务或 IIS 应用程序池运行所用的账户。续期时会生成新密钥，因此每次同步都会重新授予访问权限。
             </TooltipContent>
           </Tooltip>
         </FieldLabel>
@@ -91,7 +89,7 @@ export const WindowsCertificateStoreSyncOptions = () => {
                 type="button"
                 variant="ghost"
                 size="sm"
-                aria-label="Remove account"
+                aria-label="移除账户"
                 className="mt-1"
                 onClick={() => remove(index)}
               >
@@ -107,10 +105,10 @@ export const WindowsCertificateStoreSyncOptions = () => {
               isDisabled={fields.length >= MAX_PRIVATE_KEY_ACCESS_ACCOUNTS}
               onClick={() => append(EMPTY_PRIVATE_KEY_ACCESS_ROW)}
             >
-              <Plus className="size-4" /> Add Account
+              <Plus className="size-4" /> 添加账户
             </Button>
           </div>
-          <FieldDescription>Up to {MAX_PRIVATE_KEY_ACCESS_ACCOUNTS} accounts.</FieldDescription>
+          <FieldDescription>最多 {MAX_PRIVATE_KEY_ACCESS_ACCOUNTS} 个账户。</FieldDescription>
           {isSavedAccountRemoved && (
             <Alert variant="info">
               <Info />

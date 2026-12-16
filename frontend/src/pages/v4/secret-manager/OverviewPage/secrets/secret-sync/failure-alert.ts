@@ -57,7 +57,7 @@ export const SYNC_FAILURE_ALERT: FailureAlertTarget = {
   alertName: "Sync failure alert",
   alertNoun: "failure alert",
   switchLabel: "Alert on sync failure",
-  description: "Sends a notice when a sync, import or remove fails after all of its retries.",
+  description: "同步、导入或移除在所有重试均失败后发送通知。",
   offText: "No alert for this sync. Admins still get an in-app notification when the sync fails.",
   deniedText:
     "You can't set up a failure alert for this sync. That needs permission to edit secret syncs in this environment and path.",
@@ -74,7 +74,7 @@ export const ROTATION_FAILURE_ALERT: FailureAlertTarget = {
   alertName: "Rotation failure alert",
   alertNoun: "failure alert",
   switchLabel: "Alert on rotation failure",
-  description: "Sends a notice when a scheduled rotation fails after all of its retries.",
+  description: "定时轮换在所有重试均失败后发送通知。",
   offText:
     "No alert for this rotation. Admins still get an in-app notification when the rotation fails.",
   deniedText:
@@ -92,7 +92,7 @@ export const HONEY_TOKEN_TRIGGER_ALERT: FailureAlertTarget = {
   alertName: "Honey token trigger alert",
   alertNoun: "trigger alert",
   switchLabel: "Alert when triggered",
-  description: "Sends a notice when someone uses the decoy credentials.",
+  description: "当有人使用诱饵凭据时发送通知。",
   offText:
     "No alert for this honey token. Infisical still records each trigger and marks the token as triggered.",
   deniedText:
@@ -170,7 +170,7 @@ export const failureAlertSchema = (saved?: Pick<TSavedFailureAlert, "enabled" | 
         return;
       const result = z
         .array(channelFormSchema)
-        .min(1, "Add at least one channel, or turn off the alert.")
+        .min(1, "至少添加一个通知渠道，或关闭该告警。")
         .safeParse(channels);
       if (result.success) return;
       result.error.issues.forEach((issue) =>

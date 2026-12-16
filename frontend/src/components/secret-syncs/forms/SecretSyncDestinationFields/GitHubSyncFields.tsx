@@ -93,14 +93,14 @@ export const GitHubSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Secret Type
+              密钥类型
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-lg">
                   <div className="flex flex-col gap-3">
-                    <p>Choose which type of GitHub secret Infisical should sync to:</p>
+                    <p>选择 Infisical 应同步到哪种类型的 GitHub 密钥：</p>
                     <ul className="flex list-disc flex-col gap-3 pl-4">
                       {Object.values(GITHUB_SYNC_SECRET_TYPES).map(({ name, description }) => (
                         <li key={name}>
@@ -130,7 +130,7 @@ export const GitHubSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a secret type..." />
+                  <SelectValue placeholder="选择密钥类型..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GitHubSyncSecretType).map((secretType) => (
@@ -151,11 +151,11 @@ export const GitHubSyncFields = () => {
         defaultValue={GitHubSyncScope.Repository}
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Scope</FieldLabel>
+            <FieldLabel>范围</FieldLabel>
             <FieldContent>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GitHubSyncScope)
@@ -183,7 +183,7 @@ export const GitHubSyncFields = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel id="secret-sync-git-hub-org-label" htmlFor="secret-sync-git-hub-org">
-                  Organization
+                  组织
                 </FieldLabel>
                 <FieldContent>
                   <Combobox
@@ -201,7 +201,7 @@ export const GitHubSyncFields = () => {
                       setValue("destinationConfig.selectedRepositoryIds", []);
                     }}
                     options={organizations}
-                    placeholder="Select an organization..."
+                    placeholder="选择组织..."
                     getOptionLabel={(option) => option.login}
                     getOptionValue={(option) => option.login}
                     modal
@@ -217,7 +217,7 @@ export const GitHubSyncFields = () => {
             defaultValue={GitHubSyncVisibility.All}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel>Visibility</FieldLabel>
+                <FieldLabel>可见性</FieldLabel>
                 <FieldContent>
                   <Select
                     value={value}
@@ -227,12 +227,12 @@ export const GitHubSyncFields = () => {
                     }}
                   >
                     <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                      <SelectValue placeholder="Select visibility..." />
+                      <SelectValue placeholder="选择可见性..." />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {Object.values(GitHubSyncVisibility).map((scope) => (
                         <SelectItem className="capitalize" value={scope} key={scope}>
-                          {scope.replace("-", " ")} Repositories
+                          {scope.replace("-", " ")} 代码仓库
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -250,7 +250,7 @@ export const GitHubSyncFields = () => {
                     id="secret-sync-git-hub-selected-repository-ids-label"
                     htmlFor="secret-sync-git-hub-selected-repository-ids"
                   >
-                    Selected Repositories
+                    已选仓库
                   </FieldLabel>
                   <FieldContent>
                     <Combobox
@@ -269,7 +269,7 @@ export const GitHubSyncFields = () => {
                         onChange(repos.map((repo) => repo.id));
                       }}
                       options={repositories.filter((repo) => repo.owner.login === currentOrg)}
-                      placeholder="Select one or more repositories..."
+                      placeholder="选择一个或多个代码仓库..."
                       getOptionLabel={(option) => `${option.owner.login}/${option.name}`}
                       getOptionValue={(option) => option.id.toString()}
                       getOptionKeywords={(option) => [option.id.toString()]}
@@ -293,7 +293,7 @@ export const GitHubSyncFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel id="secret-sync-git-hub-repo-label" htmlFor="secret-sync-git-hub-repo">
-                Repository
+                仓库
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -316,7 +316,7 @@ export const GitHubSyncFields = () => {
                     setValue("destinationConfig.env", "");
                   }}
                   options={repositories}
-                  placeholder="Select a repository..."
+                  placeholder="选择仓库..."
                   getOptionLabel={(option) => `${option.owner.login}/${option.name}`}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}
@@ -337,7 +337,7 @@ export const GitHubSyncFields = () => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
               <FieldLabel id="secret-sync-git-hub-env-label" htmlFor="secret-sync-git-hub-env">
-                Environment
+                环境
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -350,7 +350,7 @@ export const GitHubSyncFields = () => {
                   value={environments.find((env) => env.name === value) ?? null}
                   onValueChange={(option) => onChange(option?.name ?? null)}
                   options={environments}
-                  placeholder="Select an environment..."
+                  placeholder="选择环境..."
                   getOptionLabel={(option) => option.name}
                   getOptionValue={(option) => option.id.toString()}
                   getOptionKeywords={(option) => [option.id.toString()]}

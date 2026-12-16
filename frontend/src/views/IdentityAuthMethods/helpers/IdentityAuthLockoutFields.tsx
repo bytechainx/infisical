@@ -27,7 +27,7 @@ export const IdentityAuthLockoutFields = ({
   return (
     <>
       <div className="col-span-2 mt-3 flex items-center justify-between border-b border-border pb-2 text-foreground">
-        Lockout Options
+        锁定选项
         {isLockedOut && (
           <ResetLockoutsButton
             identityId={identityId}
@@ -36,13 +36,13 @@ export const IdentityAuthLockoutFields = ({
           />
         )}
       </div>
-      <IdentityAuthFieldDisplay label="Lockout Threshold">
+      <IdentityAuthFieldDisplay label="锁定阈值">
         {data.lockoutThreshold}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Lockout Duration">
+      <IdentityAuthFieldDisplay label="锁定时长">
         {ms(data.lockoutDurationSeconds * 1000, { long: true })}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay label="Lockout Counter Reset">
+      <IdentityAuthFieldDisplay label="锁定计数器重置">
         {ms(data.lockoutCounterResetSeconds * 1000, { long: true })}
       </IdentityAuthFieldDisplay>
     </>

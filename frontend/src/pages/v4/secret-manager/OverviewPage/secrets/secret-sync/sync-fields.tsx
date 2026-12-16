@@ -108,15 +108,15 @@ export function RecursiveConflictsAlert({
       tone={tone}
       title={
         conflicts.length === 1
-          ? "1 secret name conflicts across folders"
-          : `${conflicts.length} secret names conflict across folders`
+          ? "有 1 个密钥名称跨文件夹冲突"
+          : `跨文件夹存在 ${conflicts.length} 个密钥名称冲突`
       }
     >
       <Stack gap={8}>
         <span>{description}</span>
         {conflicts.slice(0, MAX_DISPLAYED_CONFLICTS).map((conflict) => (
           <span key={conflict.key}>
-            <code>&quot;{conflict.key}&quot;</code> is used in {conflict.paths.length} folders:
+            <code>&quot;{conflict.key}&quot;</code> 用于 {conflict.paths.length} 文件夹：
             <ul className={styles.conflictList}>
               {conflict.paths.map((path) => (
                 <li key={path}>
@@ -127,7 +127,7 @@ export function RecursiveConflictsAlert({
           </span>
         ))}
         {conflicts.length > MAX_DISPLAYED_CONFLICTS && (
-          <span>and {conflicts.length - MAX_DISPLAYED_CONFLICTS} more</span>
+          <span>和 {conflicts.length - MAX_DISPLAYED_CONFLICTS} 更多</span>
         )}
       </Stack>
     </Alert>
@@ -140,7 +140,7 @@ export const appNameOf = (destination: SecretSync) =>
 export const yesNo = (value: unknown) => (value ? "Yes" : "No");
 
 export const enabledBadge = (enabled: unknown) => (
-  <Badge tone={enabled ? "ok" : "outline"}>{enabled ? "Enabled" : "Disabled"}</Badge>
+  <Badge tone={enabled ? "ok" : "outline"}>{enabled ? "已启用" : "已禁用"}</Badge>
 );
 
 export const labelFor = (options: readonly { value: string; label: string }[], value: unknown) =>
@@ -187,8 +187,8 @@ export function ConnectionField({ onChange }: { onChange?: () => void }) {
                 value: connection.id,
                 label: connection.name
               }))}
-              placeholder="Select connection..."
-              emptyText={`No ${appNameOf(destination)} connections yet.`}
+              placeholder="选择连接..."
+              emptyText={`暂无 ${appNameOf(destination)} 连接。`}
               invalid={Boolean(error)}
               footer={create.footer}
             />

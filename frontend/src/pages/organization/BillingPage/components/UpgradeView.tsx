@@ -111,7 +111,7 @@ export const UpgradeView = ({
       if (changed) {
         createNotification({
           type: "info",
-          text: "Pricing changed while you were reviewing. Check the updated total and confirm again."
+          text: "在您查看期间价格已发生变动。请核对更新后的总价并再次确认。"
         });
         return;
       }
@@ -119,7 +119,7 @@ export const UpgradeView = ({
     }
 
     if (!priced?.toPlanVersionId) {
-      createNotification({ type: "error", text: "Couldn't price this change. Please try again." });
+      createNotification({ type: "error", text: "无法计算此变更的价格。请重试。" });
       return;
     }
 
@@ -137,7 +137,7 @@ export const UpgradeView = ({
       }
       createNotification({
         type: "success",
-        text: `You're on ${plan.name}. It may take a moment to update here.`
+        text: `您当前使用的是 ${plan.name}。此处更新可能需要片刻。`
       });
       onDone();
     } catch (error) {
@@ -156,10 +156,9 @@ export const UpgradeView = ({
       <SheetHeader className="flex-row items-center gap-3.5 border-b pr-12">
         <ProductIcon product={prod} size={40} />
         <div className="min-w-0 flex-1">
-          <SheetTitle className="text-base">Upgrade to {plan.name}</SheetTitle>
+          <SheetTitle className="text-base">升级至 {plan.name}</SheetTitle>
           <p className="mt-1 text-sm text-muted">
-            You&apos;ll only pay the difference for the rest of this billing period. Your renewal
-            date doesn&apos;t change.
+            您只需支付本计费周期剩余时间的差价。您的续订日期保持不变。
           </p>
         </div>
       </SheetHeader>
@@ -167,10 +166,9 @@ export const UpgradeView = ({
       <div className="flex flex-col gap-4 overflow-y-auto p-5">
         {isTrialConversion && (
           <Alert variant="info">
-            <AlertTitle>This ends your trial early</AlertTitle>
+            <AlertTitle>这将提前结束您的试用</AlertTitle>
             <AlertDescription>
-              You&apos;re already using {plan.name} on trial. Upgrading now moves you onto it for
-              good and charges the difference from today.
+              您已在使用 {plan.name} 处于试用期。立即升级将永久切换至该套餐，并从今日起收取差价。
             </AlertDescription>
           </Alert>
         )}
@@ -197,14 +195,14 @@ export const UpgradeView = ({
 
         <CostSummary>
           <CostSummaryRow
-            label="Charged today"
+            label="今日扣费"
             note="Prorated for the rest of this billing period"
             value={fmtMoney(dueToday, dueToday ? 2 : 0)}
             isCalculating={isCalculating}
             valueClassName="text-base"
           />
           <CostSummaryRow
-            label="New recurring total"
+            label="新的周期性总额"
             note={renewsOn ? `Billed on ${renewsOn}` : undefined}
             value={fmtMoney(recurring)}
             isCalculating={isCalculating}
@@ -226,7 +224,7 @@ export const UpgradeView = ({
       <SheetFooter className="flex-row justify-between border-t">
         <Button variant="ghost" onClick={onBack} isDisabled={pending}>
           <ChevronLeftIcon />
-          Back to plans
+          返回套餐列表
         </Button>
         <Button
           variant="org"
@@ -235,8 +233,8 @@ export const UpgradeView = ({
           isPending={pending}
         >
           {isCalculating
-            ? `Upgrade to ${plan.name}`
-            : `Upgrade · pay ${fmtMoney(dueToday, dueToday ? 2 : 0)} today`}
+            ? `升级到 ${plan.name}`
+            : `升级 · 立即支付 ${fmtMoney(dueToday, dueToday ? 2 : 0)}`}
         </Button>
       </SheetFooter>
     </>

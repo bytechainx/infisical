@@ -189,10 +189,10 @@ const CapabilityUpgradeDialog = ({
         </Button>
       }
     >
-      <section aria-label="Feature details" className="flex flex-col gap-4">
+      <section aria-label="功能详情" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-medium">Feature Details</h3>
-          {intent.isEnterpriseFeature && <Badge variant="info">Enterprise Feature</Badge>}
+          <h3 className="text-sm font-medium">功能详情</h3>
+          {intent.isEnterpriseFeature && <Badge variant="info">企业版功能</Badge>}
         </div>
         <ul className="flex flex-col gap-4">
           <li className="flex items-start gap-3">
@@ -207,7 +207,7 @@ const CapabilityUpgradeDialog = ({
       {alternative && (
         <>
           <Separator />
-          <section aria-label="Alternative option" className="flex flex-col gap-3">
+          <section aria-label="备选方案" className="flex flex-col gap-3">
             <h3 className="text-sm">{alternative.title}</h3>
             <p className="text-sm text-muted">{alternative.description}</p>
             <Button
@@ -224,8 +224,8 @@ const CapabilityUpgradeDialog = ({
       {!isInstance && !isAgentVaultSalesLed && visiblePlans.length > 0 && (
         <>
           <Separator />
-          <section aria-label="Current product plans" className="flex flex-col gap-4">
-            <h3 className="text-sm font-medium">Current Product Plans</h3>
+          <section aria-label="当前产品套餐" className="flex flex-col gap-4">
+            <h3 className="text-sm font-medium">当前产品套餐</h3>
             <ProductPlanSummaryList plans={visiblePlans} />
           </section>
         </>

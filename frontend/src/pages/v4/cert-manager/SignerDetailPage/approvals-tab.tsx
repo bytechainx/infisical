@@ -51,18 +51,18 @@ import { SignerPolicySheet } from "./policy-sheet";
 import { SignerRequestSheet } from "./request-sheet";
 
 const FILTERS: { value: TSignerRequestStatusFilter; label: string }[] = [
-  { value: "pending", label: "Pending" },
-  { value: "approved", label: "Active" },
-  { value: "expired", label: "Expired" },
-  { value: "revoked", label: "Revoked" }
+  { value: "pending", label: "待处理" },
+  { value: "approved", label: "启用" },
+  { value: "expired", label: "已过期" },
+  { value: "revoked", label: "已撤销" }
 ];
 
 const STATUS: Record<string, { label: string; tone: "warn" | "ok" | "bad" | "outline" }> = {
-  [SignerRequestStatus.Pending]: { label: "Pending", tone: "warn" },
-  [SignerRequestStatus.Approved]: { label: "Active", tone: "ok" },
-  [SignerRequestStatus.Cancelled]: { label: "Revoked", tone: "bad" },
-  [SignerRequestStatus.Rejected]: { label: "Rejected", tone: "bad" },
-  [SignerRequestStatus.Expired]: { label: "Expired", tone: "outline" }
+  [SignerRequestStatus.Pending]: { label: "待处理", tone: "warn" },
+  [SignerRequestStatus.Approved]: { label: "启用", tone: "ok" },
+  [SignerRequestStatus.Cancelled]: { label: "已撤销", tone: "bad" },
+  [SignerRequestStatus.Rejected]: { label: "已拒绝", tone: "bad" },
+  [SignerRequestStatus.Expired]: { label: "已过期", tone: "outline" }
 };
 
 const compactDuration = (ms: number) => {
@@ -76,7 +76,7 @@ const compactDuration = (ms: number) => {
 const fullTime = (value: string) => format(new Date(value), "MMM d, yyyy 'at' h:mm a");
 
 const expiryOf = (request: TSignerRequest) => {
-  if (request.status === SignerRequestStatus.Pending) return { label: "Awaiting approval" };
+  if (request.status === SignerRequestStatus.Pending) return { label: "等待审批" };
   if (!request.grantStatus) return undefined;
   const access = request.accessStatus ?? request.status;
   const windowEnded =
@@ -92,15 +92,15 @@ const expiryOf = (request: TSignerRequest) => {
     (request.grantStatus === "expired" && !windowEnded)
   )
     return {
-      label: access === SignerRequestStatus.Cancelled ? "Grant revoked" : "Grant expired",
+      label: access === SignerRequestStatus.Cancelled ? "授权已撤销" : "授权已过期",
       usage,
-      tooltip: request.expiresAt ? fullTime(request.expiresAt) : "Grant no longer active"
+      tooltip: request.expiresAt ? fullTime(request.expiresAt) : "授权已失效"
     };
   if (!request.expiresAt) return { label: <NoExpiry />, usage };
   const diff = new Date(request.expiresAt).getTime() - Date.now();
   return {
     label:
-      diff < 0 ? `Expired ${compactDuration(-diff)} ago` : `Expires in ${compactDuration(diff)}`,
+      diff < 0 ? `已过期 ${compactDuration(-diff)}` : `将在 ${compactDuration(diff)} 后过期`,
     usage,
     tooltip: fullTime(request.expiresAt)
   };
@@ -123,16 +123,16 @@ const RevokeRequestDialog = ({
       <AlertDialogContent tone="danger" pending={pending}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {isPending ? "Cancel pending request?" : "Revoke active approval?"}
+            {isPending ? "取消待处理的请求？" : "确定要吊销当前有效的审批吗？"}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {isPending
-              ? "The request is cancelled and the member can't sign under it. They can request again any time."
-              : "The approval is revoked immediately and any remaining signings under it are blocked. Signing again needs a new approval."}
+              ? "请求已取消，该成员无法再基于此请求进行签名。他们可随时重新发起请求。"
+              : "该审批将立即吊销，其下的所有剩余签名操作均会被阻止。再次签名需要新的审批。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Keep it</AlertDialogCancel>
+          <AlertDialogCancel>保留</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -153,7 +153,7 @@ const RevokeRequestDialog = ({
               onClose();
             }}
           >
-            {isPending ? "Cancel request" : "Revoke approval"}
+            {isPending ? "取消请求" : "撤销批准"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -195,12 +195,12 @@ const PolicyCard = ({
 
   if (!policy?.hasSteps)
     return (
-      <Card variant="framed" title={standalone ? "Approvals" : "Approval policy"}>
+      <Card variant="framed" title={standalone ? "审批" : "审批策略"}>
         <EmptyState
           size="sm"
           icon="shield"
-          title="No approval policy"
-          description="Any member can sign directly until you add approvers."
+          title="无审批策略"
+          description="在添加审批人之前，任意成员均可直接签名。"
           actions={
             <Button
               variant="outline"
@@ -208,7 +208,7 @@ const PolicyCard = ({
               disabledReason={reason}
               onClick={() => setEditing(true)}
             >
-              Add policy
+              添加策略
             </Button>
           }
         />
@@ -219,16 +219,16 @@ const PolicyCard = ({
   return (
     <Card
       variant="framed"
-      title="Approval policy"
+      title="审批策略"
       action={
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Edit approval policy"
+          aria-label="编辑审批策略"
           disabledReason={reason}
           onClick={() => setEditing(true)}
         >
-          Edit
+          编辑
         </Button>
       }
     >
@@ -239,11 +239,11 @@ const PolicyCard = ({
           items={[
             [
               "Max signings",
-              policy.constraints.maxSignings ?? <Muted key="unlimited">Unlimited</Muted>
+              policy.constraints.maxSignings ?? <Muted key="unlimited">无限</Muted>
             ],
             [
               "Max window",
-              policy.constraints.maxWindowDuration ?? <Muted key="none">No limit</Muted>
+              policy.constraints.maxWindowDuration ?? <Muted key="none">无限制</Muted>
             ]
           ]}
         />
@@ -324,7 +324,7 @@ const RequestsCard = ({
     const id = request.requesterId ?? request.machineIdentityId;
     const known = id ? names.get(id) : undefined;
     return {
-      label: known?.label ?? (request.requesterName || id || "Unknown"),
+      label: known?.label ?? (request.requesterName || id || "未知"),
       kind: known?.kind ?? (request.machineIdentityId ? "identity" : "user")
     };
   };
@@ -339,7 +339,7 @@ const RequestsCard = ({
   const columns: DataTableColumn<TSignerRequest>[] = [
     {
       id: "member",
-      header: "Member",
+      header: "成员",
       primary: true,
       grow: true,
       minWidth: 220,
@@ -352,7 +352,7 @@ const RequestsCard = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
       render: (request) => {
         const status = STATUS[request.accessStatus ?? request.status] ?? {
@@ -368,7 +368,7 @@ const RequestsCard = ({
     },
     {
       id: "when",
-      header: "When",
+      header: "时间",
       width: 140,
       render: (request) => (
         <Tooltip content={format(new Date(request.createdAt), "MMM d, yyyy 'at' h:mm:ss a")}>
@@ -378,7 +378,7 @@ const RequestsCard = ({
     },
     {
       id: "expires",
-      header: "Expires",
+      header: "到期",
       width: 200,
       render: (request) => {
         const expiry = expiryOf(request);
@@ -394,13 +394,13 @@ const RequestsCard = ({
   if (hasPolicy && canPreApprove)
     primaryAction = (
       <Button variant="outline" onClick={() => setSheet("pre-approve")}>
-        Pre-approve signing
+        预审批签名
       </Button>
     );
   else if (hasPolicy && canRequestSign)
     primaryAction = (
       <Button variant="outline" onClick={() => setSheet("request")}>
-        Request to sign
+        请求签名
       </Button>
     );
 
@@ -413,20 +413,20 @@ const RequestsCard = ({
   return (
     <Card
       variant="framed"
-      title="Requests"
+      title="请求"
       flush
       action={
         <Inline gap={8} align="center">
           {primaryAction}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" aria-label="Filter requests by status">
+              <Button variant="outline" aria-label="按状态筛选请求">
                 <Icon name="funnel" />
                 {filters.length > 0 && <Count tone="ink">{filters.length}</Count>}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Status</DropdownMenuLabel>
+              <DropdownMenuLabel>状态</DropdownMenuLabel>
               {FILTERS.map((filter) => (
                 <DropdownMenuCheckboxItem
                   key={filter.value}
@@ -450,7 +450,7 @@ const RequestsCard = ({
       }
     >
       <DataTable
-        label="Signing requests"
+        label="签名请求"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -463,7 +463,7 @@ const RequestsCard = ({
             <EmptyState
               size="sm"
               icon="inbox"
-              title={hasPolicy ? "No requests" : "No approval policy"}
+              title={hasPolicy ? "暂无请求" : "无审批策略"}
               description={emptyDescription}
             />
           )
@@ -484,8 +484,8 @@ const RequestsCard = ({
               >
                 <Icon name="x" />
                 {request.status === SignerRequestStatus.Pending
-                  ? "Cancel request"
-                  : "Revoke approval"}
+                  ? "取消请求"
+                  : "撤销批准"}
               </DropdownMenuItem>
             );
           }
@@ -494,7 +494,7 @@ const RequestsCard = ({
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Request pages"
+              label="请求页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -539,7 +539,7 @@ export const ApprovalsTab = ({
     offset: 0,
     limit: SIGNERS_PAGE_SIZE
   });
-  if (policyPending || requestsPending) return <Loader label="Loading approvals" />;
+  if (policyPending || requestsPending) return <Loader label="正在加载审批" />;
   if (!policy?.hasSteps && requests?.totalCount === 0)
     return <PolicyCard signerId={signerId} canManagePolicy={canManagePolicy} standalone />;
   return (

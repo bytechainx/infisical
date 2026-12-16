@@ -48,16 +48,16 @@ const DELETE_CONSEQUENCES: Partial<Record<ProjectType, string>> = {
 };
 
 const detailsSchema = z.object({
-  name: z.string().min(1, "Enter a project name").max(64, "Use 64 characters or fewer"),
+  name: z.string().min(1, "输入项目名称").max(64, "请使用不超过 64 个字符"),
   slug: z
     .string()
-    .min(1, "Enter a project slug")
-    .max(64, "Use 64 characters or fewer")
+    .min(1, "输入项目 Slug")
+    .max(64, "请使用不超过 64 个字符")
     .regex(
       /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/,
-      "Use lowercase letters and numbers, with single hyphens or underscores between words"
+      "请使用小写字母和数字，单词之间可使用单个连字符或下划线"
     ),
-  description: z.string().trim().max(1024, "Use 1024 characters or fewer")
+  description: z.string().trim().max(1024, "最多使用 1024 个字符")
 });
 
 type Details = z.infer<typeof detailsSchema>;
@@ -102,7 +102,7 @@ const ProjectDetails = ({ project, canEdit }: { project: Project; canEdit: boole
   const issues = dirty ? detailsSchema.safeParse(draft).error?.flatten().fieldErrors : undefined;
   return (
     <SettingsCard
-      title="Project details"
+      title="项目详情"
       dirty={dirty}
       locked={canEdit ? undefined : RESTRICTED}
       onDiscard={() => setDraft(savedDetails)}
@@ -119,7 +119,7 @@ const ProjectDetails = ({ project, canEdit }: { project: Project; canEdit: boole
       }}
     >
       <Stack gap={16}>
-        <Field label="Project name" error={issues?.name?.[0]}>
+        <Field label="项目名称" error={issues?.name?.[0]}>
           <Input
             value={draft.name}
             invalid={Boolean(issues?.name)}
@@ -127,7 +127,7 @@ const ProjectDetails = ({ project, canEdit }: { project: Project; canEdit: boole
             onChange={(event) => setDraft({ ...draft, name: event.target.value })}
           />
         </Field>
-        <Field label="Project slug" error={issues?.slug?.[0]}>
+        <Field label="项目 Slug" error={issues?.slug?.[0]}>
           <Input
             mono
             value={draft.slug}
@@ -135,25 +135,25 @@ const ProjectDetails = ({ project, canEdit }: { project: Project; canEdit: boole
             autoComplete="off"
             onChange={(event) => setDraft({ ...draft, slug: event.target.value })}
             trailing={
-              <CopyTrailing value={draft.slug} label="Copy project slug" done="Slug copied" />
+              <CopyTrailing value={draft.slug} label="复制项目 Slug" done="Slug copied" />
             }
           />
         </Field>
-        <Field label="Project ID">
+        <Field label="项目 ID">
           <Input
             mono
             disabledReason="Project IDs can't be changed"
             value={project.id}
             trailing={
-              <CopyTrailing value={project.id} label="Copy project ID" done="Project ID copied" />
+              <CopyTrailing value={project.id} label="复制项目 ID" done="Project ID copied" />
             }
           />
         </Field>
-        <Field label="Description" error={issues?.description?.[0]}>
+        <Field label="描述" error={issues?.description?.[0]}>
           <Textarea
             rows={3}
             value={draft.description}
-            placeholder="What this project is for"
+            placeholder="此项目的用途"
             aria-invalid={Boolean(issues?.description) || undefined}
             onChange={(event) => setDraft({ ...draft, description: event.target.value })}
           />
@@ -168,15 +168,15 @@ const DeleteProtection = ({ project, canEdit }: { project: Project; canEdit: boo
   const [pending, setPending] = useState(false);
   return (
     <Card
-      title="Delete protection"
+      title="删除保护"
       description={
         project.hasDeleteProtection
-          ? "On. Turn it off before deleting this project."
-          : "Off. Members with permission can delete this project."
+          ? "已开启。删除此项目前请先关闭。"
+          : "已关闭。拥有权限的成员可以删除此项目。"
       }
       action={
         <Switch
-          aria-label="Delete protection"
+          aria-label="删除保护"
           checked={project.hasDeleteProtection}
           disabled={!canEdit || pending}
           onCheckedChange={async (state) => {
@@ -214,8 +214,8 @@ const LeaveProject = ({
   return (
     <>
       <Card
-        title="Leave project"
-        description="Removes your access to this project and its contents."
+        title="退出项目"
+        description="移除您对此项目及其内容的访问权限。"
         action={
           <Button
             variant="outline"
@@ -227,20 +227,20 @@ const LeaveProject = ({
             }
             onClick={() => setOpen(true)}
           >
-            Leave project
+            退出项目
           </Button>
         }
       />
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent confirmText="leave" pending={pending}>
+        <AlertDialogContent confirmText="离开" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Leave {project.name}?</AlertDialogTitle>
+            <AlertDialogTitle>离开 {project.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              You lose access to this project and its contents until someone adds you back.
+              在有人将您重新添加之前，您将失去对此项目及其内容的访问权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -256,7 +256,7 @@ const LeaveProject = ({
                 }
               }}
             >
-              Leave project
+              退出项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -296,11 +296,11 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
     <>
       <SettingsCard
         tone="danger"
-        title="Delete project"
+        title="删除项目"
         description={
           isRestorable
-            ? "Org admins can restore a deleted project for 14 days. After that, its data is gone."
-            : "Permanently deletes this project and all of its data."
+            ? "组织管理员可在 14 天内恢复已删除的项目。超过该期限后，项目数据将被永久清除。"
+            : "永久删除此项目及其所有数据。"
         }
         actions={
           <Button
@@ -310,7 +310,7 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
             disabledReason={blocked}
             onClick={() => setDialog(isRestorable ? "schedule" : "delete")}
           >
-            Delete project
+            删除项目
           </Button>
         }
       />
@@ -320,11 +320,10 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
       >
         <AlertDialogContent tone="danger" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Schedule deletion of {project.name}?</AlertDialogTitle>
+            <AlertDialogTitle>计划删除 {project.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              It becomes inaccessible now and is permanently deleted on{" "}
-              {format(addDays(new Date(), 14), "MMM d, yyyy")}. Org admins can restore it with its
-              secrets, environments, and history until then.
+              它现在将无法访问，并将于以下日期永久删除{" "}
+              {format(addDays(new Date(), 14), "MMM d, yyyy")}。在此之前，组织管理员可以恢复该项目及其密钥、环境和历史记录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -334,9 +333,9 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
               disabledReason={pending ? "Wait for the deletion to be scheduled" : undefined}
               onClick={() => setDialog("delete")}
             >
-              Delete now
+              立即删除
             </Button>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -344,7 +343,7 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
                 run(false);
               }}
             >
-              Schedule deletion
+              计划删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -353,16 +352,16 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
         open={dialog === "delete"}
         onOpenChange={(open) => !open && setDialog(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Permanently delete {project.name}?</AlertDialogTitle>
+            <AlertDialogTitle>永久删除 {project.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              All of its data is deleted and can&apos;t be recovered.
+              其所有数据将被删除且无法恢复。
               {consequence ? ` ${consequence}` : ""}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={(event) => {
@@ -370,7 +369,7 @@ const DeleteProject = ({ project, canDelete }: { project: Project; canDelete: bo
                 run(isRestorable);
               }}
             >
-              Delete project
+              删除项目
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -390,17 +389,17 @@ export const ProjectGeneralSettings = ({
   const { data: facts } = useV4Adapter("projectSettings").useMembershipFacts(projectId);
   if (error && !project)
     return (
-      <SettingsCard title="Project details">
+      <SettingsCard title="项目详情">
         <EmptyState
           size="sm"
           media="bare"
           icon="alert"
-          title="Couldn't load the project settings"
-          description="Refresh the page to try again."
+          title="无法加载项目设置"
+          description="刷新页面后重试。"
         />
       </SettingsCard>
     );
-  if (!project || isPending) return <SettingsCard title="Project details" loading onSave={noop} />;
+  if (!project || isPending) return <SettingsCard title="项目详情" loading onSave={noop} />;
   const canDeleteProject = permission.can(
     ProjectPermissionActions.Delete,
     ProjectPermissionSub.Project

@@ -16,7 +16,7 @@ export const SignupInvitePage = () => {
   if (error) {
     return (
       <AuthPageLayout variant="focused">
-        <PageTitle title="Invalid Invitation" />
+        <PageTitle title="无效的邀请" />
         <link rel="icon" href="/infisical.ico" />
         <AuthPagePanel className="text-center">
           <CardHeader className="mb-6 items-center gap-2 text-center">
@@ -27,18 +27,18 @@ export const SignupInvitePage = () => {
               <MailX className="size-5" strokeWidth={1.75} />
             </div>
             <CardTitle className="justify-center text-center font-alliance text-2xl font-normal">
-              Invitation invalid.
+              邀请无效。
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col items-center gap-4">
             <p className="text-sm text-balance text-label">
-              Ask your organization administrator to send you a new invitation.
+              请联系您的组织管理员向您发送新的邀请。
             </p>
             <Link
               to="/login"
               className="self-center text-sm text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
             >
-              Back to login
+              返回登录
             </Link>
           </CardContent>
         </AuthPagePanel>

@@ -133,9 +133,9 @@ export const PersonalOAuthForm = ({
     detail = (
       <Stack gap={2}>
         {connection.authorizedAt && (
-          <SmallText muted>Connected on {formatDay(connection.authorizedAt)}</SmallText>
+          <SmallText muted>连接于 {formatDay(connection.authorizedAt)}</SmallText>
         )}
-        <SmallText muted>Scopes: {scopeText(connection.grantedScopes)}</SmallText>
+        <SmallText muted>作用域： {scopeText(connection.grantedScopes)}</SmallText>
       </Stack>
     );
 
@@ -159,11 +159,11 @@ export const PersonalOAuthForm = ({
         <DialogHeader>
           <DialogTitle>
             {connection
-              ? `Your account for ${service.name}`
-              : `Connect your account for ${service.name}`}
+              ? `您的 ${service.name} 账户`
+              : `为 ${service.name} 连接您的账户`}
           </DialogTitle>
           <DialogDescription>
-            Your sessions use your own account for this service. Only your sessions can use it.
+            您的会话将使用您自己的该服务账户。仅您的会话可以使用它。
           </DialogDescription>
         </DialogHeader>
         <Item
@@ -185,7 +185,7 @@ export const PersonalOAuthForm = ({
                 disabledReason={busyReason}
                 onClick={() => setDisconnecting(true)}
               >
-                Disconnect
+                断开连接
               </Button>
             ) : (
               <span />
@@ -193,7 +193,7 @@ export const PersonalOAuthForm = ({
             <Inline gap={8}>
               {isWaiting ? (
                 <Button variant="ghost" onClick={cancel}>
-                  Cancel sign-in
+                  取消登录
                 </Button>
               ) : (
                 <Button
@@ -201,7 +201,7 @@ export const PersonalOAuthForm = ({
                   disabledReason={busyReason}
                   onClick={() => onOpenChange(false)}
                 >
-                  Close
+                  关闭
                 </Button>
               )}
               <Button
@@ -220,13 +220,13 @@ export const PersonalOAuthForm = ({
       <AlertDialog open={disconnecting} onOpenChange={setDisconnecting}>
         <AlertDialogContent tone="danger">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Disconnect your ${host} account?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`断开与您的 ${host} 账户的连接？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`Until you connect again, your sessions can't reach ${service.name}.`}
+              {`在您重新连接之前，您的会话无法访问 ${service.name}。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -239,7 +239,7 @@ export const PersonalOAuthForm = ({
                 }
               }}
             >
-              Disconnect
+              断开连接
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

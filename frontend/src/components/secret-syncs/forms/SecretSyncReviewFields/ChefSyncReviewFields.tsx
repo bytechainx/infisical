@@ -21,8 +21,8 @@ export const ChefSyncReviewFields = () => {
         <DetailValue>{dataBagItemName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Encrypt Secrets</DetailLabel>
-        <DetailValue>{shouldEncryptSecrets ? "Yes" : "No"}</DetailValue>
+        <DetailLabel>加密密钥</DetailLabel>
+        <DetailValue>{shouldEncryptSecrets ? "是" : "否"}</DetailValue>
       </Detail>
     </>
   );

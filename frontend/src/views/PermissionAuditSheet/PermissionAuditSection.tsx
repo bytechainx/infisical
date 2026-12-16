@@ -62,20 +62,20 @@ export const PermissionAuditSection = ({ resource, stateFilter, search }: Props)
               {grantedCount}/{resource.totalCount}
             </Badge>
           ) : (
-            <span className="mr-2 shrink-0 text-xs text-muted">No Access</span>
+            <span className="mr-2 shrink-0 text-xs text-muted">无访问权限</span>
           )}
         </div>
       </AccordionTrigger>
       <AccordionContent className="bg-card p-6">
         {visibleActions.length === 0 ? (
-          <div className="px-4 py-3 text-xs text-muted">No actions match the current filter.</div>
+          <div className="px-4 py-3 text-xs text-muted">没有匹配当前筛选条件的操作。</div>
         ) : (
           <Table containerClassName="rounded-none! bg-card border-t! border-border border-0">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-1/3">Action</TableHead>
-                <TableHead className="w-40">Access</TableHead>
-                <TableHead>Granted by</TableHead>
+                <TableHead className="w-1/3">操作</TableHead>
+                <TableHead className="w-40">访问</TableHead>
+                <TableHead>授予者</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

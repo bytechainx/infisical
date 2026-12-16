@@ -51,7 +51,7 @@ export const SortPopover = ({
       <PopoverTrigger asChild>
         <Button variant="outline" size="xs" className="gap-1.5" disabled={disabled}>
           <ArrowUpDownIcon className="size-3" />
-          Sort
+          排序
           {activeSort && (
             <span className="rounded-full bg-project/20 px-1.5 text-[10px] font-medium text-project">
               {activeSort.column}
@@ -61,21 +61,21 @@ export const SortPopover = ({
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0" align="start">
         <div className="flex items-center justify-between border-b border-border px-3 py-2">
-          <span className="text-sm font-medium text-foreground">Sort by</span>
+          <span className="text-sm font-medium text-foreground">排序方式</span>
           <button
             type="button"
             onClick={handleDirectionToggle}
             disabled={!activeSort || disabled}
             className="flex items-center gap-1.5 rounded px-2 py-0.5 text-xs text-muted transition-colors hover:bg-foreground/5 disabled:opacity-40"
           >
-            {isAscending ? "Ascending" : "Descending"}
+            {isAscending ? "升序" : "降序"}
             <ArrowUpDownIcon className="size-3" />
           </button>
         </div>
         <Command>
-          <CommandInput aria-label="Search columns" placeholder="Search columns..." />
+          <CommandInput aria-label="搜索列" placeholder="搜索列..." />
           <CommandList>
-            <CommandEmpty>No matching columns</CommandEmpty>
+            <CommandEmpty>无匹配的列</CommandEmpty>
             <CommandGroup>
               {columns.map((col) => (
                 <CommandItem

@@ -98,7 +98,7 @@ export const AccountActionsMenu = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Account actions"
+          aria-label="账户操作"
           className="text-muted hover:text-foreground"
           onClick={(e) => e.stopPropagation()}
         >
@@ -113,11 +113,11 @@ export const AccountActionsMenu = ({
               <div>
                 <DropdownMenuItem onClick={onRequestAccess}>
                   {isPending ? <Clock className="size-4" /> : <KeyRound className="size-4" />}
-                  {isPending ? "Access Request Pending" : "Request Access"}
+                  {isPending ? "访问请求待处理" : "请求访问权限"}
                 </DropdownMenuItem>
               </div>
             </TooltipTrigger>
-            {isPending && <TooltipContent side="left">View your pending request</TooltipContent>}
+            {isPending && <TooltipContent side="left">查看您的待处理请求</TooltipContent>}
           </Tooltip>
         ) : (
           <Tooltip>
@@ -125,7 +125,7 @@ export const AccountActionsMenu = ({
               <div>
                 <DropdownMenuItem isDisabled={!canLaunchNow} onClick={onLaunch}>
                   <Rocket className="size-4" />
-                  Launch Session
+                  启动会话
                 </DropdownMenuItem>
               </div>
             </TooltipTrigger>
@@ -146,22 +146,22 @@ export const AccountActionsMenu = ({
                     ) : (
                       <KeyRound className="size-4" />
                     )}
-                    {isCredentialPending ? "Credential Request Pending" : "Request Credentials"}
+                    {isCredentialPending ? "凭据请求待处理" : "请求凭据"}
                   </DropdownMenuItem>
                 </div>
               </TooltipTrigger>
               {(isCredentialPending || !hasApprovalConfig) && (
                 <TooltipContent side="left">
                   {!hasApprovalConfig
-                    ? "This folder has no approvers configured"
-                    : "View your pending request"}
+                    ? "此文件夹未配置审批人"
+                    : "查看您的待处理请求"}
                 </TooltipContent>
               )}
             </Tooltip>
           ) : (
             <DropdownMenuItem onClick={onViewCredentials}>
               <Eye className="size-4" />
-              View Credentials
+              查看凭据
             </DropdownMenuItem>
           ))}
         <DropdownMenuSeparator />
@@ -173,13 +173,13 @@ export const AccountActionsMenu = ({
                 onClick={() => configureTab && onOpenTab(configureTab.value)}
               >
                 <Settings className="size-4" />
-                Configure
+                配置
               </DropdownMenuItem>
             </div>
           </TooltipTrigger>
           {!configureTab && (
             <TooltipContent side="left">
-              You don&apos;t have permission to configure this account
+              您无权配置此账户
             </TooltipContent>
           )}
         </Tooltip>
@@ -189,13 +189,13 @@ export const AccountActionsMenu = ({
             <div>
               <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={onDelete}>
                 <Trash2 className="size-4" />
-                Delete Account
+                删除账户
               </DropdownMenuItem>
             </div>
           </TooltipTrigger>
           {!canDelete && (
             <TooltipContent side="left">
-              You don&apos;t have permission to delete this account
+              您无权删除此账户
             </TooltipContent>
           )}
         </Tooltip>

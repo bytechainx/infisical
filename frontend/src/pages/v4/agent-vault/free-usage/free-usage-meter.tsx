@@ -34,19 +34,19 @@ export const FreeUsageMeter = ({ orgId }: { orgId: string }) => {
 
   return (
     <section
-      aria-label="Free Agent Vault requests"
+      aria-label="免费 Agent Vault 请求"
       className="flex flex-col gap-2 border border-[color:var(--cipher-line-soft)] bg-[color:var(--cipher-surface)] p-3"
     >
       <div className="flex min-h-6 items-center gap-2">
-        <span className="flex-1 text-sm font-medium">Free</span>
+        <span className="flex-1 text-sm font-medium">免费</span>
         {canAddPaymentMethod && (
           <Button variant="outline" size="xs" onClick={() => openAddPaymentMethod(summary)}>
-            Add payment method
+            添加付款方式
           </Button>
         )}
       </div>
       <Progress
-        aria-label="Free requests used this month"
+        aria-label="本月已使用的免费请求数"
         value={Math.min(freeUsage.used, freeUsage.limit)}
         max={freeUsage.limit}
         tone={tone}

@@ -15,11 +15,11 @@ export const CloudflareWorkersSyncDestinationSchema = BaseSecretSyncSchema(
       scriptId: z
         .string()
         .trim()
-        .min(1, "Script ID is required")
+        .min(1, "脚本 ID 为必填项")
         .max(64)
-        .regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/, "Invalid script ID format"),
+        .regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/, "无效的脚本 ID 格式"),
       variableType: z.nativeEnum(CloudflareWorkersVariableType).optional(),
-      previewName: z.string().trim().min(1, "Preview name is required").max(255).optional()
+      previewName: z.string().trim().min(1, "预览名称为必填项").max(255).optional()
     })
   })
 );

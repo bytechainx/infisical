@@ -51,13 +51,13 @@ import { slugSchema } from "@app/lib/schemas";
 const TRAFFIC_POLICY_CHOICES = [
   {
     value: AgentVaultTrafficPolicy.AnyHost,
-    title: "Any host",
-    description: "Allow requests to reach any host."
+    title: "任意主机",
+    description: "允许请求访问任意主机。"
   },
   {
     value: AgentVaultTrafficPolicy.ServiceHosts,
-    title: "Service hosts only",
-    description: "Only allow requests to reach hosts that the session's services cover."
+    title: "仅限服务主机",
+    description: "仅允许请求访问会话所涵盖服务对应的主机。"
   }
 ];
 
@@ -71,13 +71,13 @@ const schema = z
     pollInterval: z
       .string()
       .or(z.number())
-      .refine((value) => String(value).trim() !== "", "Poll interval is required")
+      .refine((value) => String(value).trim() !== "", "必须填写轮询间隔")
       .pipe(
         z.coerce
-          .number({ invalid_type_error: "Poll interval is required" })
-          .int("Poll interval must be a whole number of seconds")
-          .min(10, "Poll interval must be at least 10 seconds")
-          .max(300, "Poll interval must be at most 300 seconds")
+          .number({ invalid_type_error: "必须填写轮询间隔" })
+          .int("轮询间隔必须为整数秒")
+          .min(10, "轮询间隔不能少于 10 秒")
+          .max(300, "轮询间隔不能超过 300 秒")
       )
   })
   // Only under the service-hosts policy, where the field is on screen: an any-host proxy ignores the
@@ -115,7 +115,7 @@ const AdvancedOptions = ({
       onValueChange={setOpenItem}
     >
       <AccordionItem value={ADVANCED_ITEM}>
-        <AccordionTrigger>Advanced Options</AccordionTrigger>
+        <AccordionTrigger>高级选项</AccordionTrigger>
         <AccordionContent>
           <div className="flex flex-col gap-4">{children}</div>
         </AccordionContent>
@@ -197,13 +197,13 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
           ...payload,
           description: data.description || null
         });
-        createNotification({ text: `Proxy "${data.name}" updated`, type: "success" });
+        createNotification({ text: `已更新代理“${data.name}”`, type: "success" });
       } else {
         const result = await createProxy.mutateAsync({
           ...payload,
           description: data.description || undefined
         });
-        createNotification({ text: `Proxy "${data.name}" created`, type: "success" });
+        createNotification({ text: `已创建代理“${data.name}”`, type: "success" });
         onCreated?.({ proxyToken: result.proxyToken });
       }
 
@@ -233,7 +233,7 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
         name="trafficPolicy"
         render={({ field }) => (
           <Field>
-            <FieldLabel>Traffic Policy</FieldLabel>
+            <FieldLabel>流量策略</FieldLabel>
             <FieldContent>
               <RadioGroup value={field.value} onValueChange={field.onChange}>
                 {TRAFFIC_POLICY_CHOICES.map((choice) => {
@@ -262,7 +262,7 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
           name="allowedHosts"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel>Exceptions</FieldLabel>
+              <FieldLabel>例外情况</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
@@ -281,14 +281,13 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
         render={({ field, fieldState }) => (
           <Field>
             <FieldLabel>
-              Poll Interval
+              轮询间隔
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InfoIcon />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  How often the proxy refreshes its configuration, in seconds. This determines how
-                  long a change in these settings takes to reach a running agent.
+                  代理刷新配置的频率（单位：秒）。这决定了这些设置的变更需要多长时间才能同步到正在运行的 Agent。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -309,9 +308,9 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
           {/* DialogContent spaces its own children; the form is the only one, so it has to carry the layout. */}
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
             <DialogHeader>
-              <DialogTitle>{isUpdate ? "Edit Settings" : "Create Proxy"}</DialogTitle>
+              <DialogTitle>{isUpdate ? "编辑设置" : "创建代理"}</DialogTitle>
               <DialogDescription>
-                Configure how this proxy handles your agents&apos; requests.
+                配置此代理如何处理您 Agent 的请求。
               </DialogDescription>
             </DialogHeader>
 
@@ -321,7 +320,7 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
                 name="name"
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Name</FieldLabel>
+                    <FieldLabel>名称</FieldLabel>
                     <FieldContent>
                       <Input
                         {...field}
@@ -338,11 +337,11 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
                 name="description"
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Description</FieldLabel>
+                    <FieldLabel>描述</FieldLabel>
                     <FieldContent>
                       <Input
                         {...field}
-                        placeholder="Egress for the staging cluster"
+                        placeholder="Staging 集群的出站流量"
                         isError={Boolean(fieldState.error)}
                       />
                       <FieldError>{fieldState.error?.message}</FieldError>
@@ -376,10 +375,10 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
                 isDisabled={isSubmitting}
                 onClick={requestDiscard}
               >
-                Cancel
+                取消
               </Button>
               <Button type="submit" variant="av" isPending={isSubmitting}>
-                {isUpdate ? "Save" : "Create"}
+                {isUpdate ? "保存" : "创建"}
               </Button>
             </DialogFooter>
           </form>
@@ -389,8 +388,8 @@ export const ProxyFormDialog = ({ isOpen, onOpenChange, proxy, onCreated }: Prop
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your changes to this proxy will be lost."
+        title="放弃更改？"
+        description="您对此代理的更改将会丢失。"
       />
     </>
   );

@@ -30,13 +30,13 @@ import css from "./kmip.module.css";
 const methods = [
   {
     value: "managed",
-    label: "Managed",
-    description: "Infisical generates and manages the private key."
+    label: "已管理",
+    description: "Infisical 会生成并管理私钥。"
   },
   {
     value: "csr",
-    label: "Certificate signing request (CSR)",
-    description: "Sign a CSR from a device that generates its own private key, such as Dell iDRAC."
+    label: "证书签名请求 (CSR)",
+    description: "签发来自自行生成私钥的设备（例如 Dell iDRAC）的 CSR。"
   }
 ];
 
@@ -96,9 +96,9 @@ export const KmipCertificateSheet = ({
     <Sheet open onOpenChange={(open) => !open && onClose()}>
       <SheetContent size="md" pending={pending}>
         <SheetHeader>
-          <SheetTitle>{`Certificate for ${client.name}`}</SheetTitle>
+          <SheetTitle>{`${client.name} 的证书`}</SheetTitle>
           <SheetDescription>
-            Generate a private key or sign a certificate signing request for this client.
+            为此客户端生成私钥或签名证书签名请求。
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
@@ -112,12 +112,12 @@ export const KmipCertificateSheet = ({
           >
             <Stack gap={16}>
               <Field
-                label="Request method"
+                label="请求方法"
                 description={methods.find((entry) => entry.value === method)?.description}
                 wide
               >
                 <Select
-                  label="Request method"
+                  label="请求方法"
                   value={method}
                   options={methods.map(({ value, label }) => ({ value, label }))}
                   onChange={setMethod}
@@ -134,7 +134,7 @@ export const KmipCertificateSheet = ({
               </Field>
               {isCsr ? (
                 <>
-                  <Field label="Certificate signing request" error={errors.csr} wide>
+                  <Field label="证书签名请求" error={errors.csr} wide>
                     <Textarea
                       mono
                       rows={8}
@@ -146,11 +146,9 @@ export const KmipCertificateSheet = ({
                     />
                   </Field>
                   <FieldSet>
-                    <FieldLegend variant="label">Certificate subject values</FieldLegend>
+                    <FieldLegend variant="label">证书主体值</FieldLegend>
                     <FieldDescription>
-                      The signed certificate uses these fixed CN and OU values. Use them if your
-                      device asks for subject values when it generates the CSR. O, L, ST and C
-                      values from the CSR carry over.
+                      签名证书使用这些固定的 CN 和 OU 值。如果您的设备在生成 CSR 时要求输入主题值，请使用这些值。CSR 中的 O、L、ST 和 C 值将会保留。
                     </FieldDescription>
                     <DataList
                       variant="props"
@@ -158,20 +156,20 @@ export const KmipCertificateSheet = ({
                       items={[
                         [
                           "CN, the client ID",
-                          <Literal key="cn" value={client.id} label="Copy client ID" />
+                          <Literal key="cn" value={client.id} label="复制客户端 ID" />
                         ],
                         [
                           "OU, the project ID",
-                          <Literal key="ou" value={client.projectId} label="Copy project ID" />
+                          <Literal key="ou" value={client.projectId} label="复制项目 ID" />
                         ]
                       ]}
                     />
                   </FieldSet>
                 </>
               ) : (
-                <Field label="Key algorithm" description="Signs the client certificate." wide>
+                <Field label="密钥算法" description="对客户端证书进行签名。" wide>
                   <Combobox
-                    label="Key algorithm"
+                    label="密钥算法"
                     value={keyAlgorithm}
                     options={keyAlgorithmOptions}
                     onChange={setKeyAlgorithm}
@@ -192,10 +190,10 @@ export const KmipCertificateSheet = ({
               }
               onClick={onClose}
             >
-              Cancel
+              取消
             </Button>
             <Button variant="accent" type="submit" form="kmip-client-certificate" loading={pending}>
-              {isCsr ? "Sign certificate" : "Generate certificate"}
+              {isCsr ? "签发证书" : "生成证书"}
             </Button>
           </Inline>
         </SheetFooter>

@@ -11,8 +11,8 @@ export const GroupMembersSection = ({ groupMembership }: Props) => {
   return (
     <Card className="min-w-0 flex-1">
       <CardHeader>
-        <CardTitle>Group Members</CardTitle>
-        <CardDescription>View members of this group</CardDescription>
+        <CardTitle>用户组成员</CardTitle>
+        <CardDescription>查看此用户组的成员</CardDescription>
       </CardHeader>
       <CardContent>
         <GroupMembersTable groupMembership={groupMembership} />

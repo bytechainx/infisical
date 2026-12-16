@@ -67,7 +67,7 @@ const UsedByBadges = ({ usedBy }: { usedBy: TAgentVaultHook["usedBy"] }) => {
   const { projectId } = useProject();
   const { currentOrg } = useOrganization();
 
-  if (usedBy.length === 0) return <span className="text-sm text-muted">Unused</span>;
+  if (usedBy.length === 0) return <span className="text-sm text-muted">未使用</span>;
 
   return (
     <OverflowBadgeList
@@ -145,13 +145,11 @@ export const HooksCard = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Hooks
+          钩子
           <DocumentationLinkBadge href={AgentVaultDocsUrls.hooks} />
         </CardTitle>
         <CardDescription>
-          A hook is asked before the proxy sends a request, and the request goes on only if it
-          allows it. Pick a hook on a service to check that service&apos;s requests in every
-          session.
+          代理发送请求前会先向 Hook 发起询问，仅在获准后才继续发送请求。请为服务选择一个 Hook，以在每次会话中检查该服务的请求。
         </CardDescription>
         {canCreate && (
           <CardAction>
@@ -167,7 +165,7 @@ export const HooksCard = () => {
               }
             >
               <PlusIcon />
-              Create Hook
+              创建 Hook
             </Button>
           </CardAction>
         )}
@@ -182,7 +180,7 @@ export const HooksCard = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search hooks..."
+              placeholder="搜索 Hook..."
             />
           </InputGroup>
         </CardContent>
@@ -192,11 +190,11 @@ export const HooksCard = () => {
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>{hasHooks ? "No hooks match your search" : "No hooks yet"}</EmptyTitle>
+              <EmptyTitle>{hasHooks ? "没有钩子匹配您的搜索" : "暂无 Hook"}</EmptyTitle>
               <EmptyDescription>
                 {hasHooks
-                  ? "Try a different search term."
-                  : "Create a hook, then pick it on a service."}
+                  ? "试试其他搜索词。"
+                  : "创建一个 Hook，然后在服务中选择它。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -206,12 +204,12 @@ export const HooksCard = () => {
           <TableHeader>
             <TableRow>
               <TableHead isTruncatable className="w-1/4">
-                Name
+                名称
               </TableHead>
               <TableHead isTruncatable className="w-2/5">
                 URL
               </TableHead>
-              <TableHead isTruncatable>Used By</TableHead>
+              <TableHead isTruncatable>使用方</TableHead>
               <TableHead variant="action" />
             </TableRow>
           </TableHeader>
@@ -272,7 +270,7 @@ export const HooksCard = () => {
                           <IconButton
                             variant="ghost"
                             size="xs"
-                            aria-label="Open hook actions"
+                            aria-label="打开 Hook 操作"
                             onClick={(event) => event.stopPropagation()}
                           >
                             <MoreHorizontalIcon />
@@ -286,7 +284,7 @@ export const HooksCard = () => {
                           {canEdit && (
                             <DropdownMenuItem onClick={() => openSheet(hook.id)}>
                               <PencilIcon />
-                              Edit
+                              编辑
                             </DropdownMenuItem>
                           )}
                           {canEdit && canDelete && <DropdownMenuSeparator />}
@@ -296,7 +294,7 @@ export const HooksCard = () => {
                               onClick={() => setHookToDelete(hook)}
                             >
                               <TrashIcon />
-                              Delete
+                              删除
                             </DropdownMenuItem>
                           )}
                         </DropdownMenuContent>

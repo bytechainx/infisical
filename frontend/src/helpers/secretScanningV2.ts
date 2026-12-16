@@ -197,28 +197,28 @@ export const SECRET_SCANNING_FINDING_STATUS_MAP: Record<
     variant: "success",
     className: "text-success",
     name: "Resolved",
-    description: "The credential was rotated or revoked."
+    description: "该凭据已被轮换或吊销。"
   },
   [SecretScanningFindingStatus.Unresolved]: {
     Icon: AlertTriangleIcon,
     variant: "warning",
     className: "text-warning",
     name: "Unresolved",
-    description: "Needs review. New findings start here."
+    description: "需要审核。新发现的问题将从此处开始。"
   },
   [SecretScanningFindingStatus.Ignore]: {
     Icon: BanIcon,
     variant: "neutral",
     className: "text-neutral",
     name: "Ignored",
-    description: "The risk is accepted. Ignored findings don't count as unresolved."
+    description: "风险已接受。已忽略的发现项不计为未解决项。"
   },
   [SecretScanningFindingStatus.FalsePositive]: {
     Icon: SearchSlashIcon,
     variant: "neutral",
     className: "text-neutral",
     name: "False Positive",
-    description: "Not a secret. The rule matched something harmless."
+    description: "非密钥。该规则匹配到了无害内容。"
   }
 };
 

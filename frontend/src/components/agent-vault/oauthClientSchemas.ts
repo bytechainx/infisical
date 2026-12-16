@@ -11,12 +11,12 @@ const OAUTH_CLIENT_CHARS_MESSAGE = "Use printable ASCII characters without line 
 export const oauthClientIdSchema = z
   .string()
   .trim()
-  .max(2048, "A client ID can be at most 2048 characters.")
+  .max(2048, "客户端 ID 最多可包含 2048 个字符。")
   .regex(OAUTH_CLIENT_CHARS_RE, OAUTH_CLIENT_CHARS_MESSAGE)
   .refine((value) => !value.includes("{{"), OAUTH_CLIENT_VARIABLES_MESSAGE);
 
 export const oauthClientSecretSchema = z
   .string()
-  .max(4096, "A client secret can be at most 4096 characters.")
+  .max(4096, "客户端密钥最多可包含 4096 个字符。")
   .regex(OAUTH_CLIENT_CHARS_RE, OAUTH_CLIENT_CHARS_MESSAGE)
   .refine((value) => !value.includes("{{"), OAUTH_CLIENT_VARIABLES_MESSAGE);

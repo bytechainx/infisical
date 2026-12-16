@@ -10,7 +10,7 @@ export const GcpSyncDestinationSchema = BaseSecretSyncSchema().merge(
     destinationConfig: z.discriminatedUnion("scope", [
       z.object({
         scope: z.literal(GcpSyncScope.Global),
-        projectId: z.string().min(1, "Project ID required"),
+        projectId: z.string().min(1, "项目 ID 为必填项"),
         locationId: z
           .string()
           .optional()
@@ -19,8 +19,8 @@ export const GcpSyncDestinationSchema = BaseSecretSyncSchema().merge(
       }),
       z.object({
         scope: z.literal(GcpSyncScope.Region),
-        projectId: z.string().min(1, "Project ID required"),
-        locationId: z.string().min(1, "Region required")
+        projectId: z.string().min(1, "项目 ID 为必填项"),
+        locationId: z.string().min(1, "区域为必填项")
       })
     ])
   })

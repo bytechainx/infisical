@@ -129,10 +129,10 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
     <Card>
       <CardHeader>
         <CardTitle>
-          Signers
+          签名者
           <DocumentationLinkBadge href={PkiDocsUrls.codeSigning.signers.overview} />
         </CardTitle>
-        <CardDescription>Manage signers and control who can sign artifacts.</CardDescription>
+        <CardDescription>管理签名者并控制谁可以签名制品。</CardDescription>
         <CardAction>
           <ProjectPermissionCan
             I={ProjectPermissionCodeSigningActions.Create}
@@ -141,7 +141,7 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
             {(isAllowed) => (
               <Button variant="project" isDisabled={!isAllowed} onClick={handleCreateSigner}>
                 <PlusIcon />
-                Create Signer
+                创建签名者
               </Button>
             )}
           </ProjectPermissionCan>
@@ -159,7 +159,7 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search signers by name..."
+              placeholder="按名称搜索签名者..."
               maxLength={255}
             />
           </InputGroup>
@@ -169,8 +169,8 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
             <TableHeader>
               <TableRow>
                 {renderSortableHead(SignerOrderBy.Name, "Name", "w-1/4")}
-                <TableHead className="w-44">Status</TableHead>
-                <TableHead isTruncatable>Certificate CN</TableHead>
+                <TableHead className="w-44">状态</TableHead>
+                <TableHead isTruncatable>证书 CN</TableHead>
                 {renderSortableHead(
                   SignerOrderBy.CertificateNotAfter,
                   "Certificate Expiry",
@@ -221,7 +221,7 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
                           >
                             {signer.status === SignerStatus.Pending && (
                               <span className="mb-0.5 block text-[10px] tracking-wide text-muted uppercase">
-                                Last attempt failed, retrying
+                                上次尝试失败，正在重试
                               </span>
                             )}
                             {signer.certificateFailureReason}
@@ -247,7 +247,7 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
                     <TableCell>
                       {signer.lastSignedAt
                         ? format(new Date(signer.lastSignedAt), "MMM d, yyyy HH:mm")
-                        : "Never"}
+                        : "从不"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -257,12 +257,12 @@ export const SignersTable = ({ projectId, onCreateSigner }: Props) => {
           <Empty className="border border-solid">
             <EmptyHeader>
               <EmptyTitle>
-                {debouncedSearch ? "No signers match search" : "No signers yet"}
+                {debouncedSearch ? "没有符合搜索条件的签名者" : "暂无签名者"}
               </EmptyTitle>
               <EmptyDescription>
                 {debouncedSearch
-                  ? "Try adjusting your search"
-                  : "Create a signer to start signing artifacts"}
+                  ? "请尝试调整搜索条件"
+                  : "创建签名者以开始对制品进行签名"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

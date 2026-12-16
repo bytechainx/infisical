@@ -26,9 +26,9 @@ import {
 import { SkillFileDiff } from "./SkillFileDiff";
 
 const STATUS_BADGE = {
-  added: { label: "Added", variant: "success" },
-  modified: { label: "Modified", variant: "warning" },
-  deleted: { label: "Deleted", variant: "danger" }
+  added: { label: "已添加", variant: "success" },
+  modified: { label: "已修改", variant: "warning" },
+  deleted: { label: "已删除", variant: "danger" }
 } as const;
 
 const ChangeBody = ({ change }: { change: TSkillFileChange }) => {
@@ -48,15 +48,15 @@ const ChangeBody = ({ change }: { change: TSkillFileChange }) => {
         >
           <SquareTerminalIcon className="size-3.5 shrink-0 text-muted" />
           {change.newMode === "0755"
-            ? "Marked as executable, so agents can run it as a script."
-            : "No longer marked as executable."}
+            ? "已标记为可执行，因此 Agent 可以将其作为脚本运行。"
+            : "不再标记为可执行。"}
         </div>
       )}
       {change.isBinary && (
-        <p className="px-3 py-2 text-xs text-muted">Binary file. Its contents are not shown.</p>
+        <p className="px-3 py-2 text-xs text-muted">二进制文件。其内容不予显示。</p>
       )}
       {!change.isBinary && isContentChanged && change.isTooLarge && (
-        <p className="px-3 py-2 text-xs text-muted">Too large to show a diff</p>
+        <p className="px-3 py-2 text-xs text-muted">内容过大，无法显示差异</p>
       )}
       {!change.isBinary && isContentChanged && !change.isTooLarge && (
         <SkillFileDiff oldText={change.oldText ?? ""} newText={change.newText ?? ""} />
@@ -100,10 +100,10 @@ export const SaveSkillVersionSheet = ({
       >
         <SheetHeader className="border-b pr-12">
           <SheetTitle>
-            Save v{nextVersion} of {skillName}
+            保存 v{nextVersion} 共 {skillName}
           </SheetTitle>
           <SheetDescription>
-            Review the changes. Agents get the new version the next time they start.
+            请审核更改。Agent 将在下次启动时获取新版本。
           </SheetDescription>
         </SheetHeader>
 
@@ -111,7 +111,7 @@ export const SaveSkillVersionSheet = ({
           {renamedTo && (
             <Alert variant="info">
               <AlertDescription>
-                This will rename the skill from {skillName} to {renamedTo}.
+                这将把技能名称从 {skillName} 至 {renamedTo}.
               </AlertDescription>
             </Alert>
           )}
@@ -119,8 +119,7 @@ export const SaveSkillVersionSheet = ({
           {newerVersion && (
             <Alert variant="warning">
               <AlertDescription>
-                A newer version (v{newerVersion}) was published while you were editing. Saving will
-                make your version the latest.
+                有新版本 (v{newerVersion}）在您编辑期间已发布。保存将使您的版本成为最新版本。
               </AlertDescription>
             </Alert>
           )}
@@ -155,10 +154,10 @@ export const SaveSkillVersionSheet = ({
 
         <SheetFooter className="justify-end border-t">
           <Button variant="ghost" onClick={() => onOpenChange(false)} isDisabled={isPending}>
-            Back to Editing
+            返回编辑
           </Button>
           <Button variant="av" isPending={isPending} onClick={onSave}>
-            {newerVersion ? "Save Anyway" : "Save Version"}
+            {newerVersion ? "仍要保存" : "保存版本"}
           </Button>
         </SheetFooter>
       </SheetContent>

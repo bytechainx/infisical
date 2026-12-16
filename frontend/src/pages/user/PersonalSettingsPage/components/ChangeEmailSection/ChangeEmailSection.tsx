@@ -37,7 +37,7 @@ import { AuthMethod } from "@app/hooks/api/users/types";
 
 const emailSchema = z
   .object({
-    newEmail: z.string().email("Please enter a valid email")
+    newEmail: z.string().email("请输入有效的电子邮件地址")
   })
   .required();
 
@@ -101,7 +101,7 @@ export const ChangeEmailSection = () => {
   const handleEmailSubmit = async ({ newEmail }: EmailFormData) => {
     if (newEmail.toLowerCase() === user?.email?.toLowerCase()) {
       createNotification({
-        text: "New email must be different from current email",
+        text: "新邮箱必须与当前邮箱不同",
         type: "error"
       });
       return;
@@ -114,7 +114,7 @@ export const ChangeEmailSection = () => {
     setOtpStep("currentEmail");
 
     createNotification({
-      text: "Verification code sent to your current email address.",
+      text: "验证码已发送至您当前的电子邮箱。",
       type: "success"
     });
   };
@@ -122,7 +122,7 @@ export const ChangeEmailSection = () => {
   const handleCurrentOtpSubmit = async () => {
     if (typedOTP.length !== 6) {
       createNotification({
-        text: "Please enter the complete 6-digit verification code",
+        text: "请输入完整的 6 位验证码",
         type: "error"
       });
       return;
@@ -141,7 +141,7 @@ export const ChangeEmailSection = () => {
     setOtpStep("newEmail");
 
     createNotification({
-      text: "Confirmed. Check the inbox of your new email address to continue.",
+      text: "已确认。请查看您新邮箱的收件箱以继续。",
       type: "success"
     });
   };
@@ -149,7 +149,7 @@ export const ChangeEmailSection = () => {
   const handleNewOtpSubmit = async () => {
     if (typedOTP.length !== 6) {
       createNotification({
-        text: "Please enter the complete 6-digit verification code",
+        text: "请输入完整的 6 位验证码",
         type: "error"
       });
       return;
@@ -163,7 +163,7 @@ export const ChangeEmailSection = () => {
     }
 
     createNotification({
-      text: "Email updated successfully. You will be redirected to login.",
+      text: "邮箱更新成功。即将为您重定向至登录页面。",
       type: "success"
     });
 
@@ -191,9 +191,9 @@ export const ChangeEmailSection = () => {
       <form onSubmit={emailForm.handleSubmit(handleEmailSubmit)}>
         <Card className="gap-0 overflow-hidden p-0">
           <CardHeader className="p-6">
-            <CardTitle className="font-alliance">Change Email</CardTitle>
+            <CardTitle className="font-alliance">更改邮箱</CardTitle>
             <CardDescription>
-              Verify both your current and new email addresses. A successful change signs you out.
+              验证您当前和新的电子邮箱。更改成功后您将退出登录。
             </CardDescription>
           </CardHeader>
           <CardContent className="max-w-md px-6 pb-6">
@@ -202,19 +202,19 @@ export const ChangeEmailSection = () => {
               name="newEmail"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="new-email-address">New email address</FieldLabel>
+                  <FieldLabel htmlFor="new-email-address">新电子邮件地址</FieldLabel>
                   <Input
                     id="new-email-address"
                     {...field}
-                    placeholder="Enter new email address"
+                    placeholder="输入新电子邮箱地址"
                     type="email"
                     autoComplete="email"
                     aria-invalid={Boolean(error)}
                   />
                   <FieldDescription>
                     {hasEmailAuth
-                      ? "Email authentication remains enabled after the change."
-                      : "Email authentication will be enabled automatically. You can change it after signing in with your new email."}
+                      ? "更改后邮箱认证仍将保持启用状态。"
+                      : "邮箱认证将自动启用。使用新邮箱登录后，您可以随时进行更改。"}
                   </FieldDescription>
                   <FieldError errors={[error]} />
                 </Field>
@@ -229,7 +229,7 @@ export const ChangeEmailSection = () => {
               isPending={isRequestingOTP}
               isDisabled={!isEmailValid(watchedEmail) || isOtpModalOpen}
             >
-              Send verification code
+              发送验证码
             </Button>
           </CardFooter>
         </Card>
@@ -264,9 +264,7 @@ export const ChangeEmailSection = () => {
           >
             {otpStep === "newEmail" && (
               <p className="text-center text-xs text-muted">
-                Didn&apos;t get a code? If the new address already belongs to another Infisical
-                account, we&apos;ve sent it an email explaining why the change can&apos;t be
-                completed.
+                未收到验证码？如果新地址已属于另一个 Infisical 账户，我们已向该地址发送邮件说明无法完成更改的原因。
               </p>
             )}
             <DialogFooter>
@@ -276,7 +274,7 @@ export const ChangeEmailSection = () => {
                 onClick={closeOtpModal}
                 isDisabled={isOtpSubmitLoading}
               >
-                Cancel
+                取消
               </Button>
             </DialogFooter>
           </VerificationCodeForm>

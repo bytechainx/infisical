@@ -86,7 +86,7 @@ export const IssuerModifiedNotice = ({ fields }: Props) => {
   return (
     <Alert variant="warning">
       <InfoIcon />
-      <AlertTitle>Additional values set by the CA on the current certificate</AlertTitle>
+      <AlertTitle>CA 在当前证书上设置的额外值</AlertTitle>
       <AlertDescription>
         {fields.map((field) => (
           <p key={field.field}>{describeIssuerChange(field)}</p>

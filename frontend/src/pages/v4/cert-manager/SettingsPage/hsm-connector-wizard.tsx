@@ -88,7 +88,7 @@ export const AddHsmConnectorSheet = ({
         variant="sheet"
         completeVariant="accent"
         layout="aside"
-        title="Add HSM connector"
+        title="添加 HSM 连接器"
         open={open}
         step={step}
         onStepChange={stepClose.step(setStep)}
@@ -134,7 +134,7 @@ export const AddHsmConnectorSheet = ({
         }}
         steps={[
           {
-            title: "Basics",
+            title: "基础",
             summary: draft.name || undefined,
             validate: () =>
               check({
@@ -144,8 +144,8 @@ export const AddHsmConnectorSheet = ({
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Name"
-                  description="Lowercase letters, numbers and dashes."
+                  label="名称"
+                  description="小写字母、数字和短横线。"
                   error={errors.name}
                   wide
                 >
@@ -157,11 +157,11 @@ export const AddHsmConnectorSheet = ({
                     onChange={(event) => set("name")(event.target.value)}
                   />
                 </Field>
-                <Field label="Description" optional error={errors.description} wide>
+                <Field label="描述" optional error={errors.description} wide>
                   <Textarea
                     rows={3}
                     value={draft.description}
-                    placeholder="What this HSM is used for, such as the production environment"
+                    placeholder="此 HSM 的用途，例如生产环境"
                     aria-invalid={Boolean(errors.description) || undefined}
                     onChange={(event) => set("description")(event.target.value)}
                   />
@@ -170,14 +170,14 @@ export const AddHsmConnectorSheet = ({
             )
           },
           {
-            title: "Connection",
+            title: "连接",
             aside: stepAside("Only gateways with PKCS#11 support are listed."),
             validate: () => check({ route: firstIssue(routeSchema, draft.route) }),
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Gateway"
-                  description="Runs inside your network and handles key operations with your HSM."
+                  label="网关"
+                  description="在您的网络内部运行，并与您的 HSM 协同处理密钥操作。"
                   error={errors.route}
                   wide
                 >
@@ -195,7 +195,7 @@ export const AddHsmConnectorSheet = ({
             )
           },
           {
-            title: "Credentials",
+            title: "凭据",
             aside: stepAside(
               "Infisical verifies the slot and PIN against your HSM before saving the connector."
             ),
@@ -208,8 +208,8 @@ export const AddHsmConnectorSheet = ({
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Slot label"
-                  description="The PKCS#11 token label of the slot to use. Ask your HSM administrator if you're not sure."
+                  label="插槽标签"
+                  description="要使用的槽位的 PKCS#11 令牌标签。如果不确定，请咨询您的 HSM 管理员。"
                   error={errors.slotLabel}
                   wide
                 >
@@ -224,22 +224,22 @@ export const AddHsmConnectorSheet = ({
                 </Field>
                 <Field
                   label="PIN"
-                  description="Used to log in to the slot through the gateway."
+                  description="用于通过网关登录到该槽位。"
                   error={errors.pin}
                   wide
                 >
                   <SecretInput
                     value={draft.pin}
                     invalid={Boolean(errors.pin)}
-                    placeholder="Enter the slot PIN"
+                    placeholder="输入插槽 PIN"
                     autoComplete="new-password"
                     onChange={set("pin")}
                   />
                 </Field>
                 <Field
-                  label="Key label prefix"
+                  label="密钥标签前缀"
                   optional
-                  description="Added to the label of every key Infisical creates on this HSM, so you can find them in your HSM tooling."
+                  description="添加到 Infisical 在此 HSM 上创建的每个密钥标签中，以便您在 HSM 工具中查找。"
                   error={errors.keyNamePrefix}
                   wide
                 >
@@ -264,7 +264,7 @@ export const AddHsmConnectorSheet = ({
           setDiscarding(false);
           close();
         }}
-        description="Your HSM connector setup will be lost."
+        description="您的 HSM 连接器设置将会丢失。"
       />
     </>
   );

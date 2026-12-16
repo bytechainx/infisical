@@ -71,19 +71,18 @@ export const CloudflarePagesAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Cloudflare Pages Integration" />
+      <PageTitle title="授权 Cloudflare Pages 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Cloudflare Pages Integration</CardTitle>
+          <CardTitle>Cloudflare Pages 集成</CardTitle>
           <CardDescription>
-            After adding your API-key, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加 API 密钥后，系统将提示您为特定 Infisical 项目和环境配置集成。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={accessKeyErrorText !== ""}>
             <FieldLabel htmlFor="cloudflarepages-cloudflare-pages-api-token">
-              Cloudflare Pages API token
+              Cloudflare Pages API 令牌
             </FieldLabel>
             <Input
               placeholder=""
@@ -107,7 +106,7 @@ export const CloudflarePagesAuthorizePage = () => {
           </Field>
           <Field data-invalid={accountIdErrorText !== ""}>
             <FieldLabel htmlFor="cloudflarepages-cloudflare-pages-account-id">
-              Cloudflare Pages Account ID
+              Cloudflare Pages 账户 ID
             </FieldLabel>
             <Input
               placeholder=""
@@ -130,7 +129,7 @@ export const CloudflarePagesAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Cloudflare Pages
+            连接到 Cloudflare Pages
           </Button>
         </CardFooter>
       </Card>

@@ -93,10 +93,10 @@ export function CredentialSource({
       label={label}
       mono
       value={selected}
-      placeholder="Select a secret"
-      emptyText="No secrets available"
+      placeholder="选择密钥"
+      emptyText="暂无可用密钥"
       invalid={invalid}
-      options={[...(selected ? [{ value: "clear", label: "Clear selection" }] : []), ...options]}
+      options={[...(selected ? [{ value: "clear", label: "清除选择" }] : []), ...options]}
       onValueChange={(next) => onChange(next === "clear" ? emptySource() : decodeSource(next))}
       onCreate={(query) => onCreateSecret(query)}
     />
@@ -134,9 +134,9 @@ export function CreateSecretDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create secret</DialogTitle>
+          <DialogTitle>创建密钥</DialogTitle>
           <DialogDescription>
-            The secret will be created at the current secret path.
+            密钥将在当前密钥路径下创建。
           </DialogDescription>
         </DialogHeader>
         <form
@@ -149,7 +149,7 @@ export function CreateSecretDialog({
             submit();
           }}
         >
-          <Field label="Key" error={errors.key}>
+          <Field label="密钥" error={errors.key}>
             <Input
               mono
               autoFocus={!suggestedKey}
@@ -160,7 +160,7 @@ export function CreateSecretDialog({
               onChange={(event) => setKey(event.target.value)}
             />
           </Field>
-          <Field label="Value" error={errors.value}>
+          <Field label="值" error={errors.value}>
             <Input
               type="password"
               autoFocus={Boolean(suggestedKey)}
@@ -173,10 +173,10 @@ export function CreateSecretDialog({
         </form>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button type="submit" form="proxy-create-secret">
-            Create and use
+            创建和使用
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -201,8 +201,8 @@ export function DetailsFields({
   return (
     <>
       <Field
-        label="Service name"
-        description="Lowercase letters, numbers, and hyphens only."
+        label="服务名称"
+        description="仅限小写字母、数字和连字符。"
         error={nameError}
       >
         <Input
@@ -215,10 +215,10 @@ export function DetailsFields({
       </Field>
       <div className={styles.valueField}>
         <div className={styles.labelRow}>
-          <FieldLabel htmlFor="proxy-host-pattern">Host pattern</FieldLabel>
-          <Tooltip content="The hosts whose traffic this service brokers. Separate multiple with commas, for example: api.stripe.com, *.github.com/v1/*, internal.corp.com:8443">
+          <FieldLabel htmlFor="proxy-host-pattern">主机模式</FieldLabel>
+          <Tooltip content="此服务代理其流量的主机。多个主机请用逗号分隔，例如：api.stripe.com, *.github.com/v1/*, internal.corp.com:8443">
             <span className={styles.hint}>
-              <Icon name="info" size="var(--cipher-size-icon-small)" label="About host patterns" />
+              <Icon name="info" size="var(--cipher-size-icon-small)" label="关于主机模式" />
             </span>
           </Tooltip>
         </div>
@@ -233,8 +233,8 @@ export function DetailsFields({
       </div>
       <Switch
         layout="row"
-        label="Enabled"
-        description="When off, the proxy stops brokering this service's traffic."
+        label="已启用"
+        description="关闭时，代理将停止中转此服务的流量。"
         checked={form.isEnabled}
         onCheckedChange={(isEnabled) => onChange({ isEnabled })}
       />
@@ -272,12 +272,12 @@ export function HeaderFields({
     >
       <div className={styles.tabsHead}>
         <div>
-          <p className={styles.label}>Header rewrites</p>
-          <SmallText muted>Sets these headers on every request.</SmallText>
+          <p className={styles.label}>请求头重写</p>
+          <SmallText muted>在每次请求中设置这些请求头。</SmallText>
         </div>
-        <TabsList aria-label="Header rewrite modes" variant="segmented">
-          <TabsTrigger value={HeaderRewritingMode.Headers}>Custom headers</TabsTrigger>
-          <TabsTrigger value={HeaderRewritingMode.BasicAuth}>Basic auth</TabsTrigger>
+        <TabsList aria-label="请求头重写模式" variant="segmented">
+          <TabsTrigger value={HeaderRewritingMode.Headers}>自定义请求头</TabsTrigger>
+          <TabsTrigger value={HeaderRewritingMode.BasicAuth}>Basic 认证</TabsTrigger>
         </TabsList>
       </div>
       <TabsContent value={HeaderRewritingMode.Headers}>
@@ -285,7 +285,7 @@ export function HeaderFields({
           <div className={styles.panel}>
             {form.headers.length === 0 && (
               <SmallText muted className={styles.emptyNote}>
-                No headers added. Click below to add.
+                尚未添加请求头。点击下方以添加。
               </SmallText>
             )}
             {form.headers.map((row, index) => {
@@ -297,29 +297,29 @@ export function HeaderFields({
                 // eslint-disable-next-line react/no-array-index-key
                 <div key={index} className={styles.headerRow}>
                   <div className={styles.grow}>
-                    {index === 0 && <span className={styles.miniLabel}>Name</span>}
+                    {index === 0 && <span className={styles.miniLabel}>名称</span>}
                     <Input
-                      aria-label={`Header ${index + 1} name`}
+                      aria-label={`标头 ${index + 1} 名称`}
                       value={row.headerName}
-                      placeholder="Authorization"
+                      placeholder="授权"
                       invalid={Boolean(nameError)}
                       onChange={(event) => setHeader(index, { headerName: event.target.value })}
                     />
                     {nameError && <FieldError>{nameError}</FieldError>}
                   </div>
                   <div className={styles.prefixCell}>
-                    {index === 0 && <span className={styles.miniLabel}>Prefix</span>}
+                    {index === 0 && <span className={styles.miniLabel}>前缀</span>}
                     <Input
-                      aria-label={`Header ${index + 1} prefix`}
+                      aria-label={`标头 ${index + 1} 前缀`}
                       value={row.headerPrefix ?? ""}
                       placeholder="Bearer"
                       onChange={(event) => setHeader(index, { headerPrefix: event.target.value })}
                     />
                   </div>
                   <div className={styles.grow}>
-                    {index === 0 && <span className={styles.miniLabel}>Value</span>}
+                    {index === 0 && <span className={styles.miniLabel}>值</span>}
                     <CredentialSource
-                      label={`Header ${index + 1} value`}
+                      label={`标头 ${index + 1} 值`}
                       value={row}
                       options={sourceOptions}
                       invalid={Boolean(sourceError)}
@@ -343,7 +343,7 @@ export function HeaderFields({
                         onChange({ headers: form.headers.filter((_, i) => i !== index) })
                       }
                     >
-                      Remove header
+                      移除请求头
                     </Button>
                   </span>
                 </div>
@@ -362,7 +362,7 @@ export function HeaderFields({
                 })
               }
             >
-              Add header
+              添加请求头
             </Button>
           </div>
         </Stack>
@@ -427,15 +427,14 @@ export function SubstitutionFields({
   return (
     <Stack gap={12}>
       {showCredentialError && (
-        <Alert tone="bad" title="Add at least one credential">
-          A proxied service needs at least one header rewrite or substitution. Add a substitution
-          below, or go back to Header Rewrites.
+        <Alert tone="bad" title="至少添加一个凭据">
+          代理服务至少需要一个请求头重写或替换规则。请在下方添加替换规则，或返回“请求头重写”。
         </Alert>
       )}
       {form.substitutions.length === 0 && (
         <div className={styles.panel}>
           <SmallText muted className={styles.emptyNote}>
-            No substitutions added. Click below to add.
+            未添加替换项。点击下方添加。
           </SmallText>
         </div>
       )}
@@ -450,43 +449,43 @@ export function SubstitutionFields({
           // eslint-disable-next-line react/no-array-index-key
           <div key={index} className={styles.panel}>
             <div className={styles.sentence}>
-              <span className={styles.muted}>Set</span>
+              <span className={styles.muted}>设置</span>
               <span className={styles.envVar}>
                 <Input
                   mono
-                  aria-label={`Substitution ${index + 1} environment variable`}
+                  aria-label={`替换项 ${index + 1} 环境变量`}
                   value={row.placeholderKey}
                   placeholder="ENV_VAR_NAME"
                   invalid={Boolean(keyError)}
                   onChange={(event) => setRow(index, { placeholderKey: event.target.value })}
                 />
               </span>
-              <Tooltip content="Infisical sets this environment variable on the agent for you, holding the placeholder value.">
+              <Tooltip content="Infisical 会为您在 Agent 上设置此环境变量，用于保存占位符值。">
                 <span className={styles.hint}>
                   <Icon
                     name="info"
                     size="var(--cipher-size-icon-small)"
-                    label="About the environment variable"
+                    label="关于环境变量"
                   />
                 </span>
               </Tooltip>
-              <span className={styles.muted}>to the placeholder</span>
+              <span className={styles.muted}>到占位符</span>
               <span className={styles.grow}>
                 <Input
                   mono
-                  aria-label={`Substitution ${index + 1} placeholder`}
+                  aria-label={`替换 ${index + 1} 占位符`}
                   value={row.placeholderValue}
                   placeholder="placeholder_value"
                   invalid={Boolean(valueError)}
                   onChange={(event) => setRow(index, { placeholderValue: event.target.value })}
                 />
               </span>
-              <Tooltip content="The value the agent sends instead of the real secret; the proxy swaps it on the wire. Prefilled to look like a real credential so format-checking clients accept it. Edit it if your client expects a different shape.">
+              <Tooltip content="Agent 发送的用于替代真实密钥的值，代理会在传输过程中将其替换。已预填为类似真实凭据的格式以便通过客户端格式校验。如果您的客户端需要不同格式，请进行编辑。">
                 <span className={styles.hint}>
                   <Icon
                     name="info"
                     size="var(--cipher-size-icon-small)"
-                    label="About the placeholder"
+                    label="关于占位符"
                   />
                 </span>
               </Tooltip>
@@ -500,20 +499,20 @@ export function SubstitutionFields({
                   onChange({ substitutions: form.substitutions.filter((_, i) => i !== index) })
                 }
               >
-                Remove substitution
+                移除替换规则
               </Button>
             </div>
             {(keyError || valueError) && (
               <FieldError errors={[{ message: keyError }, { message: valueError }]} />
             )}
             <div className={styles.sentence}>
-              <span className={styles.muted}>and replace it in</span>
+              <span className={styles.muted}>并将其替换到</span>
               <div className={styles.grow}>
                 <MultiSelect
-                  label={`Substitution ${index + 1} surfaces`}
+                  label={`替换项 ${index + 1} 适用范围`}
                   options={SURFACE_OPTIONS}
                   value={row.surfaces}
-                  placeholder="Select surfaces"
+                  placeholder="选择作用面"
                   invalid={Boolean(surfaceError)}
                   onChange={(value) =>
                     setRow(index, { surfaces: value as ProxiedServiceSubstitutionSurface[] })
@@ -523,10 +522,10 @@ export function SubstitutionFields({
               </div>
             </div>
             <div className={styles.sentence}>
-              <span className={styles.muted}>with value of</span>
+              <span className={styles.muted}>，值为</span>
               <div className={styles.grow}>
                 <CredentialSource
-                  label={`Substitution ${index + 1} value`}
+                  label={`替换 ${index + 1} 值`}
                   value={row}
                   options={sourceOptions}
                   invalid={Boolean(sourceError)}
@@ -564,7 +563,7 @@ export function SubstitutionFields({
             onClearCredentialError();
           }}
         >
-          Add substitution
+          添加替换项
         </Button>
       </div>
     </Stack>
@@ -594,7 +593,7 @@ function Detail({
     <div className={styles.detail}>
       <span className={styles.detailLabel}>{label}</span>
       <span className={styles.detailValue} data-mono={mono || undefined}>
-        {value ?? <span className={styles.none}>None</span>}
+        {value ?? <span className={styles.none}>无</span>}
       </span>
     </div>
   );
@@ -605,58 +604,58 @@ export function ReviewFields({ form }: { form: TProxiedServiceForm }) {
   return (
     <Stack gap={32}>
       <section className={styles.reviewGroup}>
-        <p className={styles.reviewHead}>Details</p>
+        <p className={styles.reviewHead}>详情</p>
         <div className={styles.details}>
-          <Detail label="Name" value={form.name} />
-          <Detail label="Host pattern" value={form.hostPattern} mono />
+          <Detail label="名称" value={form.name} />
+          <Detail label="主机模式" value={form.hostPattern} mono />
           <Detail
-            label="Status"
+            label="状态"
             value={
               <Badge tone={form.isEnabled ? "ok" : "outline"}>
-                {form.isEnabled ? "Enabled" : "Disabled"}
+                {form.isEnabled ? "已启用" : "已禁用"}
               </Badge>
             }
           />
         </div>
       </section>
       <section className={styles.reviewGroup}>
-        <p className={styles.reviewHead}>Header rewrites</p>
+        <p className={styles.reviewHead}>请求头重写</p>
         {form.headerMode === HeaderRewritingMode.BasicAuth ? (
           <div className={styles.details}>
-            <Detail label="Type" value="Basic Auth" />
-            <Detail label="Username" value={sourceText(form.basicAuth?.username)} mono />
-            <Detail label="Password" value={sourceText(form.basicAuth?.password)} mono />
+            <Detail label="类型" value="Basic Auth" />
+            <Detail label="用户名" value={sourceText(form.basicAuth?.username)} mono />
+            <Detail label="密码" value={sourceText(form.basicAuth?.password)} mono />
           </div>
         ) : (
           <Stack gap={12}>
-            {activeHeaders.length === 0 && <span className={styles.none}>None</span>}
+            {activeHeaders.length === 0 && <span className={styles.none}>无</span>}
             {activeHeaders.map((row) => (
               <div key={`${row.headerName}-${encodeSource(row)}`} className={styles.details}>
                 <Detail
-                  label="Header"
+                  label="请求头"
                   value={
                     row.headerPrefix ? `${row.headerName}: ${row.headerPrefix} …` : row.headerName
                   }
                   mono
                 />
-                <Detail label="Value" value={sourceText(row)} mono />
+                <Detail label="值" value={sourceText(row)} mono />
               </div>
             ))}
           </Stack>
         )}
       </section>
       <section className={styles.reviewGroup}>
-        <p className={styles.reviewHead}>Substitutions</p>
+        <p className={styles.reviewHead}>替换</p>
         <Stack gap={12}>
-          {form.substitutions.length === 0 && <span className={styles.none}>None</span>}
+          {form.substitutions.length === 0 && <span className={styles.none}>无</span>}
           {form.substitutions.map((row) => (
             <div key={`${row.placeholderKey}-${encodeSource(row)}`} className={styles.details}>
-              <Detail label="Env var" value={row.placeholderKey} mono />
+              <Detail label="环境变量" value={row.placeholderKey} mono />
               <Detail
-                label="Replace in"
+                label="替换位置"
                 value={row.surfaces.length ? row.surfaces.map(capitalize).join(", ") : undefined}
               />
-              <Detail label="Value" value={sourceText(row)} mono />
+              <Detail label="值" value={sourceText(row)} mono />
             </div>
           ))}
         </Stack>
@@ -681,13 +680,13 @@ export function SubstitutionDiagram({ form }: { form: TProxiedServiceForm }) {
   return (
     <div className={styles.diagram}>
       <div className={styles.labelRow}>
-        <span className={styles.diagramTitle}>On the wire</span>
-        <Tooltip content="When an agent launches with infisical secrets agent-proxy connect, Infisical sets each placeholder as an environment variable on it. The agent sends the placeholder in its requests, and the proxy swaps it for the real secret on the wire.">
+        <span className={styles.diagramTitle}>传输中</span>
+        <Tooltip content="当智能体通过 infisical secrets agent-proxy connect 启动时，Infisical 会将每个占位符设置为其环境变量。智能体在请求中发送占位符，代理会在传输过程中将其替换为真实密钥。">
           <span className={styles.hint}>
             <Icon
               name="info"
               size="var(--cipher-size-icon-caption)"
-              label="About the agent proxy"
+              label="关于 Agent 代理"
             />
           </span>
         </Tooltip>
@@ -695,11 +694,11 @@ export function SubstitutionDiagram({ form }: { form: TProxiedServiceForm }) {
       <Inset className={styles.node}>
         <span className={styles.nodeTitle}>
           <Icon icon={BotIcon} size="var(--cipher-size-icon-small)" />
-          Your Agent
+          您的 Agent
         </span>
         <code className={styles.nodeCode}>{`${envVar}=${placeholder}`}</code>
         <span className={styles.nodeNote}>
-          Infisical sets this env var to a fake, real-looking value.
+          Infisical 会将此环境变量设置为一个逼真的伪造值。
         </span>
       </Inset>
       {connector("Agent sends the placeholder in its request")}
@@ -711,18 +710,18 @@ export function SubstitutionDiagram({ form }: { form: TProxiedServiceForm }) {
         <span className={styles.nodeCode}>
           <s>{placeholder}</s>
           <Icon icon={ArrowRightIcon} size="var(--cipher-size-icon-caption)" />
-          real secret
+          真实密钥
         </span>
-        <span className={styles.nodeNote}>Swaps the placeholder for the real secret.</span>
+        <span className={styles.nodeNote}>将占位符替换为真实密钥。</span>
       </Inset>
       {connector("Forwards the real request")}
       <Inset className={styles.node}>
         <span className={styles.nodeTitle}>
           <Icon name="globe" size="var(--cipher-size-icon-small)" />
-          External Service
+          外部服务
         </span>
         <span className={styles.nodeNote}>
-          Receives the real credential. Your agent never held it.
+          接收真实凭据。您的 Agent 从未持有过它。
         </span>
       </Inset>
     </div>

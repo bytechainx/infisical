@@ -21,11 +21,11 @@ export const RailwaySyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{project?.name ?? projectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{environment?.name ?? environmentId}</DetailValue>
       </Detail>
     </>

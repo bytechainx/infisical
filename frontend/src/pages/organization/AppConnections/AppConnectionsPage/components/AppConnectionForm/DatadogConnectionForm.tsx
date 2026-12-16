@@ -62,27 +62,26 @@ export const DatadogConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Datadog].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Datadog].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(DatadogConnectionMethod).map((method) => (
                     <SelectItem value={method} key={method}>
                       {getAppConnectionMethodDetails(method).name}
-                      {method === DatadogConnectionMethod.Token ? " (Recommended)" : ""}
+                      {method === DatadogConnectionMethod.Token ? "（推荐）" : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -105,7 +104,7 @@ export const DatadogConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Datadog site URL to connect to (e.g., https://api.datadoghq.com).
+                    要连接的 Datadog 站点 URL（例如 https://api.datadoghq.com）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -127,7 +126,7 @@ export const DatadogConnectionForm = ({ appConnection, onSubmit }: Props) => {
             shouldUnregister
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="token">Service Access Token</FieldLabel>
+                <FieldLabel htmlFor="token">服务访问令牌</FieldLabel>
                 <SecretInput
                   aria-describedby={error ? "token-error" : undefined}
                   id="token"
@@ -147,7 +146,7 @@ export const DatadogConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="api-key">API Key</FieldLabel>
+                  <FieldLabel htmlFor="api-key">API 密钥</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "api-key-error" : undefined}
                     id="api-key"
@@ -165,7 +164,7 @@ export const DatadogConnectionForm = ({ appConnection, onSubmit }: Props) => {
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="application-key">Application Key</FieldLabel>
+                  <FieldLabel htmlFor="application-key">应用密钥</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "application-key-error" : undefined}
                     id="application-key"

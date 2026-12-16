@@ -43,25 +43,25 @@ export const DataSourceStatus = ({
   const resource = RESOURCE_DESCRIPTION_HELPER[dataSource.type];
   if (dataSource.isDisconnected)
     return (
-      <Tooltip content="The external data source has been removed and can no longer be scanned. Delete this data source and reconnect it.">
+      <Tooltip content="外部数据源已被移除，无法再进行扫描。请删除此数据源并重新连接。">
         <StatusLabel tone="bad" icon="alert" size={size} tabIndex={0}>
-          Disconnected
+          已断开连接
         </StatusLabel>
       </Tooltip>
     );
   if (!dataSource.isScanNewCommitsEnabled)
     return (
       <Tooltip
-        content={`Auto-scan is disabled. Scans are not triggered when a ${resource.verb} occurs to ${resource.pluralNoun} in this data source.`}
+        content={`自动扫描已禁用。当此数据源中的 ${resource.pluralNoun} 发生 ${resource.verb} 时，不会触发扫描。`}
       >
         <StatusLabel icon="clock" size={size} tabIndex={0}>
-          Paused
+          已暂停
         </StatusLabel>
       </Tooltip>
     );
   return (
     <StatusLabel tone="ok" icon="check-c" size={size}>
-      Active
+      启用
     </StatusLabel>
   );
 };

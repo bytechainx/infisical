@@ -28,11 +28,11 @@ import {
 const GITLAB_LIST_LIMIT = 20;
 const GITLAB_SEARCH_DEBOUNCE_MS = 500;
 const BITBUCKET_SEARCH_DEBOUNCE_MS = 300;
-const NONE_OPTION: ComboboxOption = { value: "", label: "None" };
+const NONE_OPTION: ComboboxOption = { value: "", label: "无" };
 
 const GITLAB_SCOPES = [
-  { value: GitLabSyncScope.Project, label: "Project" },
-  { value: GitLabSyncScope.Group, label: "Group" }
+  { value: GitLabSyncScope.Project, label: "项目" },
+  { value: GitLabSyncScope.Group, label: "组" }
 ];
 
 const GITLAB_RESULTS_TIP = "Only the first results are shown. Search by name to find more.";
@@ -209,7 +209,7 @@ function GitLabDestination() {
           setValue("destinationConfig.scope", GitLabSyncScope.Project);
         }}
       />
-      <SyncField label="Scope">
+      <SyncField label="范围">
         <Controller
           control={control}
           name="destinationConfig.scope"
@@ -221,7 +221,7 @@ function GitLabDestination() {
                 resetTargets();
               }}
               options={GITLAB_SCOPES}
-              placeholder="Select a scope..."
+              placeholder="选择范围..."
             />
           )}
         />
@@ -229,7 +229,7 @@ function GitLabDestination() {
       {scope === GitLabSyncScope.Group && (
         <SearchComboField
           name="destinationConfig.groupId"
-          label="Group"
+          label="组"
           tooltip={GITLAB_RESULTS_TIP}
           options={(groups.data ?? []).map((group) => ({
             value: group.id,
@@ -240,7 +240,7 @@ function GitLabDestination() {
               ? { value: groupId, label: groupName || groupId }
               : undefined
           }
-          placeholder="Select a group..."
+          placeholder="选择一个用户组..."
           emptyText={searchEmptyText(groups.error, groupSearch, "groups")}
           loading={
             groupsEnabled &&
@@ -259,7 +259,7 @@ function GitLabDestination() {
       {scope === GitLabSyncScope.Project && (
         <SearchComboField
           name="destinationConfig.projectId"
-          label="GitLab project"
+          label="GitLab 项目"
           tooltip={GITLAB_RESULTS_TIP}
           options={(projects.data ?? []).map((project) => ({
             value: project.id,
@@ -270,7 +270,7 @@ function GitLabDestination() {
               ? { value: projectId, label: projectName || projectId }
               : undefined
           }
-          placeholder="Select a project..."
+          placeholder="选择项目..."
           emptyText={searchEmptyText(projects.error, projectSearch, "projects")}
           loading={
             projectsEnabled &&
@@ -288,27 +288,27 @@ function GitLabDestination() {
       )}
       <TextField
         name="destinationConfig.targetEnvironment"
-        label="GitLab environment scope"
+        label="GitLab 环境作用域"
         placeholder="*"
         optional
       />
       <GitLabSwitch
         name="destinationConfig.shouldProtectSecrets"
-        label="Mark secrets as protected"
-        description="Only exposed to pipelines on protected branches and tags."
+        label="将密钥标记为受保护"
+        description="仅向受保护分支和标签上的流水线暴露。"
       />
       <GitLabSwitch
         name="destinationConfig.shouldMaskSecrets"
-        label="Mark secrets as masked"
-        description="Hidden in job logs. Values must be at least 8 characters and meet GitLab's masking requirements."
+        label="将密钥标记为掩码"
+        description="在作业日志中隐藏。值必须至少包含 8 个字符，并符合 GitLab 的掩码要求。"
         onChange={(checked) => {
           if (!checked) setValue("destinationConfig.shouldHideSecrets", false);
         }}
       />
       <GitLabSwitch
         name="destinationConfig.shouldHideSecrets"
-        label="Mark secrets as hidden"
-        description="Hides the value in the GitLab UI. Once enabled, Infisical can't unhide or unmask it."
+        label="将密钥标记为隐藏"
+        description="在 GitLab UI 中隐藏该值。一旦启用，Infisical 将无法取消隐藏或取消掩码。"
         disabledReason={shouldMask ? undefined : "Turn on masking first."}
       />
     </Stack>
@@ -359,13 +359,13 @@ function BitbucketDestination() {
       />
       <SearchComboField
         name="destinationConfig.workspaceSlug"
-        label="Workspace"
+        label="工作区"
         options={(workspaces.data ?? []).map((entry) => ({ value: entry.slug, label: entry.slug }))}
         fallback={
           workspace && !workspaceSearch ? { value: workspace, label: workspace } : undefined
         }
-        placeholder="Select a workspace..."
-        emptyText="No workspaces found."
+        placeholder="选择工作区..."
+        emptyText="未找到工作空间。"
         noMatchText="No workspaces found matching your search."
         loading={
           Boolean(connectionId) &&
@@ -380,7 +380,7 @@ function BitbucketDestination() {
       />
       <SearchComboField
         name="destinationConfig.repositorySlug"
-        label="Repository"
+        label="仓库"
         options={(repositories.data ?? []).map((entry) => ({
           value: entry.slug,
           label: entry.full_name
@@ -390,8 +390,8 @@ function BitbucketDestination() {
             ? { value: repository, label: `${workspace}/${repository}` }
             : undefined
         }
-        placeholder="Select a repository..."
-        emptyText="No repositories found."
+        placeholder="选择仓库..."
+        emptyText="未找到任何仓库。"
         noMatchText="No repositories found matching your search."
         loading={
           Boolean(connectionId && workspace) &&
@@ -403,13 +403,13 @@ function BitbucketDestination() {
       />
       <ComboField
         name="destinationConfig.environmentId"
-        label="Deployment environment"
+        label="部署环境"
         optional
         options={[
           NONE_OPTION,
           ...(environments.data ?? []).map((entry) => ({ value: entry.uuid, label: entry.name }))
         ]}
-        placeholder="Select an environment..."
+        placeholder="选择环境..."
         disabled={!repository}
       />
     </Stack>
@@ -433,9 +433,9 @@ function CircleCIDestination() {
       />
       <ComboField
         name="destinationConfig.orgName"
-        label="Organization"
+        label="组织"
         options={organizations.map((org) => ({ value: org.name, label: org.name }))}
-        placeholder="Select an organization..."
+        placeholder="选择组织..."
         onSelect={() => {
           setValue("destinationConfig.projectId", "");
           setValue("destinationConfig.projectName", "");
@@ -443,14 +443,14 @@ function CircleCIDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
+        label="项目"
         options={projects.map((project) => ({
           value: project.id,
           label: project.name,
           meta: project.id
         }))}
-        placeholder="Select a project..."
-        emptyText="No projects found. Create a project in the selected organization first."
+        placeholder="选择项目..."
+        emptyText="未找到任何项目。请先在所选组织中创建一个项目。"
         disabled={!orgName}
         onSelect={(value) =>
           setValue(
@@ -487,9 +487,9 @@ function TravisCIDestination() {
       />
       <ComboField
         name="destinationConfig.repositoryId"
-        label="Repository"
+        label="仓库"
         options={repositories.map((repo) => ({ value: repo.id, label: repo.slug }))}
-        placeholder="Select a repository..."
+        placeholder="选择仓库..."
         onSelect={(value) => {
           setValue(
             "destinationConfig.repositorySlug",
@@ -500,16 +500,16 @@ function TravisCIDestination() {
       />
       <ComboField
         name="destinationConfig.branch"
-        label="Branch"
+        label="分支"
         optional
         options={[
           NONE_OPTION,
           ...branches.map((branch) => ({
             value: branch.name,
-            label: branch.isDefault ? `${branch.name} (default)` : branch.name
+            label: branch.isDefault ? `${branch.name}（默认）` : branch.name
           }))
         ]}
-        placeholder="Select a branch..."
+        placeholder="选择分支..."
         disabled={!repositoryId}
       />
     </Stack>
@@ -558,31 +558,31 @@ function BuildkiteDestination() {
       />
       <ComboField
         name="destinationConfig.organizationSlug"
-        label="Organization"
+        label="组织"
         options={organizations.map((organization) => ({
           value: organization.slug,
           label: organization.name,
           meta: organization.slug
         }))}
-        placeholder="Select an organization..."
+        placeholder="选择组织..."
         loading={organizationsQuery.isPending && Boolean(connectionId)}
         emptyText={
           organizationsQuery.error
-            ? "Unable to load Buildkite organizations. Check the connection's API access token."
+            ? "无法加载 Buildkite 组织。请检查该连接的 API 访问令牌。"
             : undefined
         }
         onSelect={resetCluster}
       />
       <ComboField
         name="destinationConfig.clusterId"
-        label="Cluster"
+        label="集群"
         options={clusters.map((cluster) => ({ value: cluster.id, label: cluster.name }))}
-        placeholder="Select a cluster..."
+        placeholder="选择集群..."
         disabled={!organizationSlug}
         loading={clustersQuery.isPending && Boolean(connectionId && organizationSlug)}
         emptyText={
           clustersQuery.error
-            ? "Unable to load Buildkite clusters. Check that the connection's API access token can read this organization's clusters."
+            ? "无法加载 Buildkite 集群。请检查该连接的 API 访问令牌是否可以读取此组织的集群。"
             : undefined
         }
         onSelect={(id) => {
@@ -598,13 +598,13 @@ function BuildkiteDestination() {
         name="destinationConfig.pipelines"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Pipelines"
+            label="流水线"
             optional
-            description="Only these pipelines can read the synced secrets. With none selected, new secrets get no access policy and existing secrets keep theirs."
+            description="仅这些流水线可以读取已同步的密钥。若未选择任何项，新密钥将不设置访问策略，现有密钥则保留其原有策略。"
             error={error?.message}
           >
             <Combobox
-              label="Pipelines"
+              label="流水线"
               multiple
               value={((field.value as BuildkitePipeline[] | undefined) ?? []).map(({ id }) => id)}
               onValueChange={(ids) =>
@@ -616,11 +616,11 @@ function BuildkiteDestination() {
                 )
               }
               options={pipelines.map((pipeline) => ({ value: pipeline.id, label: pipeline.name }))}
-              placeholder="Select pipelines..."
+              placeholder="选择流水线..."
               loading={pipelinesQuery.isPending && Boolean(connectionId && clusterId)}
               emptyText={
                 pipelinesQuery.error
-                  ? "Unable to load Buildkite pipelines. Check that the connection's API access token can read pipelines."
+                  ? "无法加载 Buildkite 流水线。请检查该连接的 API 访问令牌是否具有读取流水线的权限。"
                   : undefined
               }
               disabled={!connectionId || !clusterId}
@@ -649,17 +649,17 @@ function TeamCityDestination() {
       />
       <ComboField
         name="destinationConfig.project"
-        label="Project"
+        label="项目"
         options={projects.map((entry) => ({ value: entry.id, label: entry.name, meta: entry.id }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={() => setValue("destinationConfig.buildConfig", "")}
       />
       <ComboField
         name="destinationConfig.buildConfig"
-        label="Build configuration"
+        label="构建配置"
         optional
-        tooltip='The access token needs the "View build configuration settings" permission.'
-        description="Leave empty to sync secrets to the whole project."
+        tooltip="该访问令牌需要“View build configuration settings”权限。"
+        description="留空以将密钥同步至整个项目。"
         options={[
           NONE_OPTION,
           ...buildTypes.map((buildType) => ({
@@ -668,7 +668,7 @@ function TeamCityDestination() {
             meta: buildType.id
           }))
         ]}
-        placeholder="Select a build configuration..."
+        placeholder="选择构建配置..."
         disabled={!project}
       />
     </Stack>

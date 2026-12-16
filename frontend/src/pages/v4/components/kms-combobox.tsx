@@ -36,7 +36,7 @@ export const KmsCombobox = ({
       <Combobox
         label={label}
         options={[
-          { value: INTERNAL_KMS_KEY_ID, label: "Default Infisical KMS" },
+          { value: INTERNAL_KMS_KEY_ID, label: "默认 Infisical KMS" },
           ...(canReadKms ? externalKms : []).map((kms) => ({ value: kms.id, label: kms.name }))
         ]}
         value={value}
@@ -57,7 +57,7 @@ export const KmsCombobox = ({
                 go(orgHref(orgId, "/settings?selectedTab=tab-org-encryption"));
               }}
             >
-              Add external KMS
+              添加外部 KMS
             </ComboboxFooterAction>
           )
         }

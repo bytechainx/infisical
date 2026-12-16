@@ -17,7 +17,7 @@ import { useV4Adapter } from "../../../data/adapters";
 
 const schema = z.object({
   name: slugSchema({ min: 1, max: 64, field: "Name" }),
-  description: z.string().max(500, "Description must be 500 characters or fewer")
+  description: z.string().max(500, "描述不能超过 500 个字符")
 });
 
 export const TemplateDetailsDialog = ({
@@ -83,12 +83,12 @@ export const TemplateDetailsDialog = ({
           if (completed.current) onOpenChange(false);
           else guard.requestDiscard();
         }}
-        title={template ? "Edit template details" : "Create project template"}
+        title={template ? "编辑模板详情" : "创建项目模板"}
         completeLabel={template ? "Save" : "Create template"}
         onComplete={submit}
         steps={[
           {
-            title: "Details",
+            title: "详情",
             validate: () => {
               const issues = schema.safeParse(draft).error?.flatten().fieldErrors;
               if (!issues) return true;
@@ -102,9 +102,9 @@ export const TemplateDetailsDialog = ({
             content: (
               <Stack gap={16}>
                 <Field
-                  label="Name"
+                  label="名称"
                   name="name"
-                  description="Lowercase letters, numbers and hyphens."
+                  description="小写字母、数字和连字符。"
                 >
                   <Input
                     mono
@@ -115,7 +115,7 @@ export const TemplateDetailsDialog = ({
                     onChange={(event) => setDraft({ ...draft, name: event.target.value })}
                   />
                 </Field>
-                <Field label="Description" name="description" optional>
+                <Field label="描述" name="description" optional>
                   <Textarea
                     rows={4}
                     value={draft.description}

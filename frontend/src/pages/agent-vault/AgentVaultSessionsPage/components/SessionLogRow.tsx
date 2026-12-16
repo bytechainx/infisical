@@ -61,7 +61,7 @@ type DecisionPresentation = {
 };
 
 const PASSTHROUGH_PRESENTATION: DecisionPresentation = {
-  label: "Passthrough",
+  label: "透传",
   variant: "neutral",
   icon: ArrowRightIcon,
   iconClassName: "text-neutral"
@@ -71,20 +71,20 @@ const PASSTHROUGH_PRESENTATION: DecisionPresentation = {
 // Passthrough, and the outcome's hover says what the agent asked for.
 const DECISION_PRESENTATION: Record<AgentVaultSessionLogDecision, DecisionPresentation> = {
   [AgentVaultSessionLogDecision.Brokered]: {
-    label: "Brokered",
+    label: "已代理",
     variant: "success",
     icon: KeyIcon,
     iconClassName: "text-success"
   },
   [AgentVaultSessionLogDecision.Passthrough]: PASSTHROUGH_PRESENTATION,
   [AgentVaultSessionLogDecision.Blocked]: {
-    label: "Blocked",
+    label: "已阻止",
     variant: "warning",
     icon: ShieldBanIcon,
     iconClassName: "text-warning"
   },
   [AgentVaultSessionLogDecision.Error]: {
-    label: "Error",
+    label: "错误",
     variant: "danger",
     icon: CircleXIcon,
     iconClassName: "text-danger"
@@ -102,7 +102,7 @@ export const SESSION_LOG_OUTCOMES = [
 
 const decisionPresentation = (decision: AgentVaultSessionLogDecision) =>
   DECISION_PRESENTATION[decision] ?? {
-    label: decision || "Unknown",
+    label: decision || "未知",
     variant: "neutral" as const,
     icon: CircleHelpIcon
   };
@@ -209,7 +209,7 @@ const McpDetail = ({ record }: { record: TAgentVaultSessionLogRecord }) => {
             )}
             {truncated && (
               <p className={twMerge("text-xs text-muted", rest.length > 0 && "mt-1.5")}>
-                More calls in this request weren&apos;t recorded.
+                此请求中的更多调用未被记录。
               </p>
             )}
           </TooltipContent>
@@ -238,7 +238,7 @@ const NativeSummary = ({
         {summary}
       </span>
     ) : (
-      <span className="text-muted">No details recorded</span>
+      <span className="text-muted">未记录详细信息</span>
     );
   }
   return (
@@ -253,7 +253,7 @@ const NativeSummary = ({
       className="flex w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="min-w-0 truncate font-mono text-xs">
-        {summary || <span className="font-sans text-muted">Show details</span>}
+        {summary || <span className="font-sans text-muted">显示详情</span>}
       </span>
     </button>
   );
@@ -281,7 +281,7 @@ const NativeDetailPanel = ({ native }: { native: TAgentVaultSessionLogNativeDeta
           </p>
         )}
         {native.truncated && (
-          <p className="text-muted">Longer text was cut short when it was recorded.</p>
+          <p className="text-muted">记录时过长的文本已被截断。</p>
         )}
       </div>
     )}
@@ -492,7 +492,7 @@ export const SessionLogRow = ({
                 <span className={statusTone(record.status)}>{record.status}</span>
               </TooltipTrigger>
               <TooltipContent>
-                {record.host} returned {httpStatusLabel(record.status)}
+                {record.host} 已返回 {httpStatusLabel(record.status)}
               </TooltipContent>
             </Tooltip>
           ) : (
@@ -515,11 +515,11 @@ export const SessionLogRow = ({
               <TooltipTrigger asChild>
                 <Button variant="ghost" size="xs" onClick={onAddService}>
                   <PlusIcon />
-                  Add Service
+                  添加服务
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                Add {record.host} to {accessBundleName}
+                添加 {record.host} 至 {accessBundleName}
               </TooltipContent>
             </Tooltip>
           )}

@@ -86,7 +86,7 @@ const destinationRows = (pkiSync: TPkiSync): DataListItem[] => {
         [
           "Location",
           <Badge key="location" tone="soft">
-            {location === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION ? "Global" : location}
+            {location === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION ? "全局" : location}
           </Badge>
         ],
         [

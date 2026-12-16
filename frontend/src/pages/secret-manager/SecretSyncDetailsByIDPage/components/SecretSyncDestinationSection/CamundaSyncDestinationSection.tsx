@@ -15,7 +15,7 @@ export const CamundaSyncDestinationSection = ({ secretSync }: Props) => {
   if (isPending) {
     return (
       <Detail>
-        <DetailLabel>Cluster</DetailLabel>
+        <DetailLabel>集群</DetailLabel>
         <DetailValue>Loading...</DetailValue>
       </Detail>
     );
@@ -24,7 +24,7 @@ export const CamundaSyncDestinationSection = ({ secretSync }: Props) => {
   const clusterName = clusters?.find((cluster) => cluster.uuid === clusterUUID)?.name;
   return (
     <Detail>
-      <DetailLabel>Cluster</DetailLabel>
+      <DetailLabel>集群</DetailLabel>
       <DetailValue>{clusterName ?? clusterUUID}</DetailValue>
     </Detail>
   );

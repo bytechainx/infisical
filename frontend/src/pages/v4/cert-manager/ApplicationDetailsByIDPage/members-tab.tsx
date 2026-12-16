@@ -125,7 +125,7 @@ export const MembersTab = ({
   const columns: DataTableColumn<TPkiApplicationMember>[] = [
     {
       id: "member",
-      header: "Member",
+      header: "成员",
       primary: true,
       grow: true,
       text: memberName,
@@ -134,7 +134,7 @@ export const MembersTab = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 160,
       render: (member) => {
         const kind = memberKind(member);
@@ -149,12 +149,12 @@ export const MembersTab = ({
     },
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       width: 176,
       render: (member) => (
         <RoleSelect
           size="sm"
-          aria-label={`Role for ${memberName(member)}`}
+          aria-label={`${memberName(member)} 的角色`}
           options={APP_ROLES}
           menuWidth={ROLE_MENU_WIDTH}
           align="end"
@@ -166,7 +166,7 @@ export const MembersTab = ({
     },
     {
       id: "added",
-      header: "Added",
+      header: "已添加",
       width: 140,
       render: (member) => formatDate(member.createdAt)
     }
@@ -181,11 +181,11 @@ export const MembersTab = ({
           disabledReason={canAdd ? undefined : RESTRICTED}
           onClick={() => setAdding(true)}
         >
-          Add members
+          添加成员
         </Button>
       </Inline>
       <DataTable
-        label={`Members of ${application.name}`}
+        label={`${application.name} 的成员`}
         rows={members}
         loading={isPending}
         columns={columns}
@@ -199,7 +199,7 @@ export const MembersTab = ({
               onSelect={() => setRemoving(member)}
             >
               <Icon name="trash" />
-              Remove member
+              移除成员
             </DropdownMenuItem>
           )
         }}
@@ -207,8 +207,8 @@ export const MembersTab = ({
           <EmptyState
             size="sm"
             icon="users"
-            title="No members yet"
-            description="Add a user, machine identity or group to grant access to this application."
+            title="暂无成员"
+            description="添加用户、机器身份或用户组，以授予对此应用的访问权限。"
           />
         }
         persistentStatus={members.length ? plural(members.length, "member", "members") : undefined}
@@ -225,16 +225,15 @@ export const MembersTab = ({
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove" pending={removePending}>
+        <AlertDialogContent tone="danger" confirmText="移除" pending={removePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove ${removing ? memberName(removing) : "member"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`移除 ${removing ? memberName(removing) : "member"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              They lose access to this application at once. Their access to other applications
-              doesn&apos;t change.
+              他们将立即失去对此应用的访问权限。他们对其他应用的访问权限不会改变。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               disabled={removePending}
@@ -243,7 +242,7 @@ export const MembersTab = ({
                 confirmRemove();
               }}
             >
-              Remove member
+              移除成员
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

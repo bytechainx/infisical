@@ -135,7 +135,7 @@ export const CaDetailsCard = ({
 }) => {
   const keySource = ca.configuration.keySource ?? CertKeySource.Infisical;
   return (
-    <Card variant="framed" title="Details">
+    <Card variant="framed" title="详情">
       <DataList
         variant="props"
         density="compact"

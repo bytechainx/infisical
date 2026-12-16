@@ -61,7 +61,7 @@ const TotpVerify = ({
     setVerificationError(undefined);
     try {
       await enrollMfa({ method: MfaMethod.TOTP, totp: totp.trim() });
-      createNotification({ text: "Authenticator app configured", type: "success" });
+      createNotification({ text: "验证器应用已配置", type: "success" });
       await onVerified();
     } catch (error) {
       const challenge = getMfaStepUpChallenge(error);
@@ -90,7 +90,7 @@ const TotpVerify = ({
 
   if (isPending) {
     return (
-      <div className="space-y-4" aria-label="Loading authenticator setup">
+      <div className="space-y-4" aria-label="正在加载身份验证器设置">
         <Skeleton className="mx-auto h-44 w-44" />
         <Skeleton className="h-9 w-full" />
       </div>
@@ -100,18 +100,18 @@ const TotpVerify = ({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
-        Scan the QR code with an authenticator app, then enter the 6-digit code it generates.
+        使用身份验证器应用扫描 QR 码，然后输入生成的 6 位验证码。
       </p>
       <div className="flex items-center justify-center rounded-lg bg-white p-4">
         {qrCodeUrl ? (
-          <img src={qrCodeUrl} alt="Authenticator QR code" className="h-44 w-44" />
+          <img src={qrCodeUrl} alt="验证器二维码" className="h-44 w-44" />
         ) : (
           <div className="h-44 w-44" />
         )}
       </div>
       {manualSecret && (
         <p className="text-xs text-muted">
-          Can&apos;t scan? Enter this key manually:{" "}
+          无法扫描？请手动输入此密钥：{" "}
           <code className="rounded border border-border bg-container px-2 py-0.5 font-mono text-foreground">
             {manualSecret}
           </code>
@@ -170,7 +170,7 @@ const WebAuthnVerify = ({
         onVerified={() => {
           setStepUpChallenge(null);
           createNotification({
-            text: "Verified. Select Register passkey to continue.",
+            text: "已验证。选择“注册通行密钥”以继续。",
             type: "success"
           });
         }}
@@ -181,22 +181,21 @@ const WebAuthnVerify = ({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
-        Register a passkey using Face ID, Touch ID, a security key, or your device. Optionally give
-        it a name so you can recognize it later.
+        使用 Face ID、Touch ID、安全密钥或您的设备注册通行密钥。您还可以为其命名以便日后识别。
       </p>
       <Field>
-        <FieldLabel htmlFor="mfa-passkey-name">Passkey name</FieldLabel>
+        <FieldLabel htmlFor="mfa-passkey-name">通行密钥名称</FieldLabel>
         <Input
           id="mfa-passkey-name"
           variant="outlined"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Optional"
+          placeholder="可选"
         />
-        <FieldDescription>Use a name that helps you recognize this device.</FieldDescription>
+        <FieldDescription>使用便于您识别此设备的名称。</FieldDescription>
       </Field>
       <Button variant={variant} isPending={isRegistering} onClick={handleRegister}>
-        <FingerprintIcon /> Register passkey
+        <FingerprintIcon /> 注册通行密钥
       </Button>
     </div>
   );

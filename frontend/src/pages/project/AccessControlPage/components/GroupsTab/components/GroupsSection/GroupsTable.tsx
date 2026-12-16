@@ -130,8 +130,8 @@ export const GroupTable = ({ handlePopUpOpen }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={projectsHidden ? "Search groups..." : "Search project groups..."}
-            aria-label={projectsHidden ? "Search groups" : "Search project groups"}
+            placeholder={projectsHidden ? "搜索组..." : "搜索项目用户组..."}
+            aria-label={projectsHidden ? "搜索组" : "搜索项目用户组"}
           />
         </InputGroup>
       </div>
@@ -142,14 +142,14 @@ export const GroupTable = ({ handlePopUpOpen }: Props) => {
               {/* eslint-disable-next-line no-nested-ternary */}
               {search
                 ? projectsHidden
-                  ? "No groups match search"
-                  : "No project groups match search"
+                  ? "没有匹配搜索条件的用户组"
+                  : "没有符合搜索条件的项目用户组"
                 : projectsHidden
-                  ? "No groups found"
-                  : "No project groups found"}
+                  ? "未找到用户组"
+                  : "未找到项目用户组"}
             </EmptyTitle>
             <EmptyDescription>
-              {search ? "Adjust your search criteria." : "Add a group to get started."}
+              {search ? "请调整搜索条件。" : "添加用户组以开始使用。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -163,7 +163,7 @@ export const GroupTable = ({ handlePopUpOpen }: Props) => {
                   aria-sort={orderDirection === OrderByDirection.ASC ? "ascending" : "descending"}
                   onClick={toggleOrderDirection}
                 >
-                  Name
+                  名称
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -171,10 +171,10 @@ export const GroupTable = ({ handlePopUpOpen }: Props) => {
                     )}
                   />
                 </TableHead>
-                <TableHead>{`${productLabel} Role`}</TableHead>
-                <TableHead>Added on</TableHead>
+                <TableHead>{`${productLabel} 角色`}</TableHead>
+                <TableHead>添加于</TableHead>
                 <TableHead className="w-5">
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">操作</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -244,7 +244,7 @@ export const GroupTable = ({ handlePopUpOpen }: Props) => {
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label={`Actions for ${name}`}
+                                aria-label={`${name} 的操作`}
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <MoreHorizontalIcon />
@@ -269,7 +269,7 @@ export const GroupTable = ({ handlePopUpOpen }: Props) => {
                                       }}
                                     >
                                       <UserRoundXIcon />
-                                      {`Remove Group From ${productLabel}`}
+                                      {`从 ${productLabel} 移除用户组`}
                                     </DropdownMenuItem>
                                   )}
                                 </ProjectPermissionCan>

@@ -68,8 +68,8 @@ export const RoleListRoleSheet = ({
         title={submitLabel}
         description={
           mode.kind === "duplicate"
-            ? `Copies the permissions of ${mode.source.name}.`
-            : "You set its permissions after it's created."
+            ? `复制 ${mode.source.name} 的权限。`
+            : "您可以在创建后设置其权限。"
         }
         completeLabel={submitLabel}
         onOpenChange={(next) => !next && requestDiscard()}
@@ -112,9 +112,9 @@ export const RoleListRoleSheet = ({
             },
             content: (
               <Stack gap={16}>
-                <Field label="Name" name="name">
+                <Field label="名称" name="name">
                   <Input
-                    placeholder="Billing team"
+                    placeholder="账单团队"
                     autoComplete="off"
                     data-1p-ignore
                     value={name}
@@ -124,10 +124,10 @@ export const RoleListRoleSheet = ({
                     }}
                   />
                 </Field>
-                <Field label="Slug" name="slug">
+                <Field label="标识" name="slug">
                   <Input
                     mono
-                    placeholder="billing"
+                    placeholder="账单"
                     autoComplete="off"
                     data-1p-ignore
                     value={slug}
@@ -137,9 +137,9 @@ export const RoleListRoleSheet = ({
                     }}
                   />
                 </Field>
-                <Field label="Description" name="description">
+                <Field label="描述" name="description">
                   <Input
-                    placeholder="Manage billing settings"
+                    placeholder="管理账单设置"
                     autoComplete="off"
                     data-1p-ignore
                     value={description}

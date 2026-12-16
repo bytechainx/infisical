@@ -36,37 +36,36 @@ export const DuplicateDestinationConfirmationModal = ({
           <AlertDialogMedia>
             <AlertTriangleIcon className="text-danger" />
           </AlertDialogMedia>
-          <AlertDialogTitle>Duplicate Destination Configuration</AlertDialogTitle>
+          <AlertDialogTitle>重复的目标配置</AlertDialogTitle>
           <AlertDialogDescription>
-            Another secret sync in your organization is already configured with the same
-            destination.{" "}
+            您组织中的另一个密钥同步已配置了相同的目标。{" "}
             <span className={isDisabled ? "text-danger" : ""}>
               {isDisabled
-                ? "Your organization does not allow duplicate destination configurations."
-                : "Proceeding may cause conflicts or overwrite existing data."}
+                ? "您的组织不允许重复的目标配置。"
+                : "继续操作可能会导致冲突或覆盖现有数据。"}
             </span>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <p className="text-xs text-muted">
           {duplicateProjectId ? (
             <>
-              Duplicate found in project ID:{" "}
+              在项目 ID 中发现重复项：{" "}
               <code className="rounded-sm bg-surface-active px-1 py-0.5 text-foreground-secondary">
                 {duplicateProjectId}
               </code>
             </>
           ) : (
-            "Duplicate found in another project in your organization."
+            "在您组织的另一个项目中发现重复项。"
           )}
         </p>
-        {!isDisabled && <p className="text-sm">Are you sure you want to continue?</p>}
+        {!isDisabled && <p className="text-sm">确定要继续吗？</p>}
         <AlertDialogFooter>
           <AlertDialogCancel isDisabled={isLoading}>
-            {isDisabled ? "Close" : "Cancel"}
+            {isDisabled ? "关闭" : "取消"}
           </AlertDialogCancel>
           {!isDisabled && (
             <AlertDialogAction variant="danger" isDisabled={isLoading} onClick={onConfirm}>
-              Continue
+              继续
             </AlertDialogAction>
           )}
         </AlertDialogFooter>

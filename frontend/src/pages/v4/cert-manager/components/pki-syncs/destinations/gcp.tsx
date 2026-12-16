@@ -75,7 +75,7 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
       />
       <ListField
         name="destinationConfig.gcpProjectId"
-        label="GCP project"
+        label="GCP 项目"
         help="Only projects with the Certificate Manager API enabled are listed."
         description={immutableFieldHelpText}
         options={(projects.data ?? []).map((project) => ({
@@ -89,8 +89,8 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
           "Failed to list GCP projects. Check the connection's permissions."
         )}
         disabled={isUpdate || !connectionId || loadingProjects}
-        placeholder={connectionId ? "Select a project" : "Select a connection first"}
-        emptyText="No projects found."
+        placeholder={connectionId ? "选择项目" : "请先选择一个连接"}
+        emptyText="未找到项目。"
         onSelect={() => {
           setValue("destinationConfig.location", "");
           setValue("destinationConfig.certificateMapBinding", undefined);
@@ -98,13 +98,13 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
       />
       <ListField
         name="destinationConfig.location"
-        label="Location"
+        label="位置"
         help="A certificate's location is immutable and cannot be changed after this sync is created. Use Global for global external Application Load Balancers."
         options={(locations.data ?? []).map((gcpLocation) => ({
           value: gcpLocation.locationId,
           label:
             gcpLocation.locationId === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION
-              ? "Global"
+              ? "全局"
               : gcpLocation.displayName,
           meta: gcpLocation.locationId
         }))}
@@ -115,8 +115,8 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
           "Failed to list Certificate Manager locations."
         )}
         disabled={isUpdate || !gcpProjectId || loadingLocations}
-        placeholder={gcpProjectId ? "Select a location" : "Select a project first"}
-        emptyText="No locations found."
+        placeholder={gcpProjectId ? "选择位置" : "请先选择一个项目"}
+        emptyText="未找到位置。"
         onSelect={(nextLocation) => {
           if (nextLocation === GCP_CERTIFICATE_MANAGER_GLOBAL_LOCATION) return;
           setValue("destinationConfig.certificateMapBinding", undefined);
@@ -125,12 +125,12 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
         }}
       />
       <Field
-        label="Scope"
+        label="范围"
         description={`${GCP_CERTIFICATE_MANAGER_SCOPES[scopeValue].description}${immutableFieldHelpText ? ` ${immutableFieldHelpText}` : ""}`}
         error={scopeField.error}
       >
         <Select
-          aria-label="Scope"
+          aria-label="范围"
           value={scopeValue}
           onValueChange={(nextScope) => {
             scopeField.onChange(nextScope);
@@ -143,13 +143,13 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
               value: option,
               label: GCP_CERTIFICATE_MANAGER_SCOPES[option].label
             }))}
-          placeholder="Select a scope"
+          placeholder="选择作用域"
           disabled={isUpdate || !location}
           invalid={Boolean(scopeField.error)}
         />
       </Field>
       <Switch
-        label="Attach to a certificate map"
+        label="附加到证书映射"
         description={certificateMapBindingHelpText}
         checked={Boolean(certificateMapBinding)}
         disabled={!canBindCertificateMap}
@@ -164,7 +164,7 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
         <>
           <ListField
             name="destinationConfig.certificateMapBinding.certificateMap"
-            label="Certificate map"
+            label="证书映射"
             help="Infisical creates entries inside this map but never creates or deletes the map itself."
             options={(certificateMaps.data ?? []).map((map) => ({
               value: map.name,
@@ -173,14 +173,14 @@ export function GcpCertificateManagerFields({ isUpdate }: { isUpdate?: boolean }
             }))}
             loading={certificateMaps.isPending && mapsEnabled}
             fetchError={fetchErrorOf(certificateMaps, true, "Failed to list certificate maps.")}
-            placeholder="Select a certificate map"
-            emptyText="No certificate maps found."
+            placeholder="选择证书映射"
+            emptyText="未找到证书映射。"
           />
           <TextField
             name="destinationConfig.certificateMapBinding.hostname"
-            label="Hostname"
+            label="主机名"
             optional
-            description="Leave empty to serve this certificate as the map's primary certificate, used when no hostname matches."
+            description="留空表示将此证书作为映射的主证书，在无匹配主机名时使用。"
             placeholder="app.example.com"
           />
         </>

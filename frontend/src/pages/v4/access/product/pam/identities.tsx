@@ -122,8 +122,8 @@ const AddIdentityForm = ({
       } catch {
         toast({
           tone: "bad",
-          title: "Machine identity created, but attaching Universal Auth failed",
-          description: "Add an auth method from the identity page.",
+          title: "机器身份已创建，但附加 Universal Auth 失败",
+          description: "请从身份页面添加认证方式。",
           duration: Infinity
         });
       }
@@ -155,7 +155,7 @@ const AddIdentityForm = ({
             <Stack gap={8}>
               <Tabs
                 variant="segmented"
-                label="Identity assignment mode"
+                label="身份分配模式"
                 value={currentMode}
                 onChange={(next) => {
                   setMode(next as AddMode);
@@ -164,20 +164,20 @@ const AddIdentityForm = ({
                   else setName("");
                 }}
                 tabs={[
-                  { value: "create", label: "Create new" },
-                  { value: "assign", label: "Assign existing" }
+                  { value: "create", label: "新建" },
+                  { value: "assign", label: "分配已有" }
                 ]}
               />
               <Muted>
                 {currentMode === "assign"
-                  ? "Reuse an organization machine identity across products."
-                  : "Creates a machine identity that belongs to Privileged Access Management only."}
+                  ? "跨产品复用组织机器身份。"
+                  : "创建一个仅归属于特权访问管理 (PAM) 的机器身份。"}
               </Muted>
             </Stack>
             {currentMode === "create" ? (
-              <Field label="Name" error={errors.name}>
+              <Field label="名称" error={errors.name}>
                 <Input
-                  placeholder="Machine 1"
+                  placeholder="机器 1"
                   autoComplete="off"
                   name="pam-identity-name"
                   value={name}
@@ -189,11 +189,11 @@ const AddIdentityForm = ({
                 />
               </Field>
             ) : (
-              <Field label="Machine identity" error={errors.identity}>
+              <Field label="机器身份" error={errors.identity}>
                 <Combobox
-                  label="Machine identity"
-                  placeholder="Select machine identity..."
-                  emptyText="No machine identities available"
+                  label="机器身份"
+                  placeholder="选择机器身份..."
+                  emptyText="暂无可用机器身份"
                   options={assignable.map((row) => ({
                     value: row.identity.id,
                     label: row.identity.name
@@ -207,7 +207,7 @@ const AddIdentityForm = ({
                 />
               </Field>
             )}
-            <Field label="Product role">
+            <Field label="产品角色">
               <ProductRoleField id="pam-add-identity-role" value={role} onChange={setRole} />
             </Field>
           </Stack>
@@ -223,10 +223,10 @@ const AddIdentityForm = ({
           }
           onClick={onClose}
         >
-          Cancel
+          取消
         </Button>
         <Button variant="accent" type="submit" form="add-pam-identity" loading={pending}>
-          {currentMode === "assign" ? "Add" : "Create"}
+          {currentMode === "assign" ? "添加" : "创建"}
         </Button>
       </DialogFooter>
     </>
@@ -247,7 +247,7 @@ const AddIdentityDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Add machine identity</DialogTitle>
+          <DialogTitle>添加机器身份</DialogTitle>
         </DialogHeader>
         {open && (
           <AddIdentityForm
@@ -306,7 +306,7 @@ export const PamIdentitiesTab = () => {
   const columns: DataTableColumn<TPamIdentityMember>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (member) => (
@@ -321,12 +321,12 @@ export const PamIdentitiesTab = () => {
     },
     {
       id: "role",
-      header: "Product role",
+      header: "产品角色",
       render: (member) => <Badge tone="soft">{builtInProjectRoleName(member.role)}</Badge>
     },
     {
       id: "managed",
-      header: "Managed by",
+      header: "管理者",
       render: (member) =>
         isPamManaged(member, projectId) ? (
           <Badge tone="soft">
@@ -336,13 +336,13 @@ export const PamIdentitiesTab = () => {
         ) : (
           <Badge tone="outline">
             <Icon name="building" />
-            Organization
+            组织
           </Badge>
         )
     },
     {
       id: "added",
-      header: "Added on",
+      header: "添加于",
       sortable: true,
       render: (member) => <span>{formatDate(member.createdAt)}</span>
     }
@@ -356,7 +356,7 @@ export const PamIdentitiesTab = () => {
           onSelect={() => setEditing(member)}
         >
           <Icon name="pencil" />
-          Edit product role
+          编辑产品角色
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -366,8 +366,8 @@ export const PamIdentitiesTab = () => {
         >
           <Icon name="trash" />
           {isPamManaged(member, projectId)
-            ? "Delete machine identity"
-            : "Remove from Privileged Access Management"}
+            ? "删除机器身份"
+            : "从特权访问管理 (PAM) 中移除"}
         </DropdownMenuItem>
       </>
     )
@@ -396,7 +396,7 @@ export const PamIdentitiesTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Machine identity filters"
+        label="机器身份筛选条件"
         editor="batched"
         fields={[]}
         value={[]}
@@ -404,8 +404,8 @@ export const PamIdentitiesTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search machine identities..."
-            placeholder="Search machine identities..."
+            aria-label="搜索机器身份..."
+            placeholder="搜索机器身份..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -418,12 +418,12 @@ export const PamIdentitiesTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setAdding(true)}
           >
-            Add machine identity
+            添加机器身份
           </Button>
         }
       />
       <DataTable
-        label="Machine identities"
+        label="机器身份"
         rows={list.pageRows}
         columns={columns}
         rowActions={rowActions}
@@ -435,12 +435,12 @@ export const PamIdentitiesTab = () => {
         onSortChange={list.setSort}
         empty={
           (Boolean(identities.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load identities" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载身份" />
           )) ||
           (list.search.trim() ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="machine" title="No machine identities found" />
+            <EmptyState size="sm" icon="machine" title="未找到机器身份" />
           ))
         }
         pagination={identities.isPending ? undefined : list.pagination}
@@ -463,17 +463,17 @@ export const PamIdentitiesTab = () => {
         onOpenChange={(next) => !next && setRemoving(undefined)}
         title={
           managedRemoval
-            ? `Delete ${removing?.name ?? "this machine identity"}?`
-            : `Remove ${removing?.name ?? "this machine identity"} from Privileged Access Management?`
+            ? `删除 ${removing?.name ?? "this machine identity"}？`
+            : `确定要从特权访问管理 (PAM) 中移除 ${removing?.name ?? "this machine identity"} 吗？`
         }
         description={
           managedRemoval
-            ? "Privileged Access Management manages this machine identity, so it is deleted permanently and cannot be recovered."
-            : "It loses its Privileged Access Management access but stays available in your organization."
+            ? "特权访问管理 (PAM) 管理此机器身份，因此它将被永久删除且无法恢复。"
+            : "它将失去特权访问管理 (PAM) 权限，但仍保留在您的组织中可用。"
         }
-        confirmText={managedRemoval ? "delete" : "remove"}
+        confirmText={managedRemoval ? "删除" : "移除"}
         actionLabel={
-          managedRemoval ? "Delete machine identity" : "Remove from Privileged Access Management"
+          managedRemoval ? "删除机器身份" : "从特权访问管理 (PAM) 中移除"
         }
         onConfirm={remove}
       />

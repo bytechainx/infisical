@@ -63,7 +63,7 @@ export const OrgGenericAuthSection = () => {
     }
     if (value && !isEmailAvailable && allowedMethods.includes(MfaMethod.EMAIL)) {
       createNotification({
-        text: "Remove Email from the allowed methods before enforcing MFA. SMTP isn't configured for this instance.",
+        text: "在强制启用 MFA 之前，请先从允许的方式中移除电子邮件。此实例尚未配置 SMTP。",
         type: "error"
       });
       return;
@@ -75,7 +75,7 @@ export const OrgGenericAuthSection = () => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enforced" : "un-enforced"} MFA`,
+      text: `已成功 ${value ? "enforced" : "un-enforced"} MFA`,
       type: "success"
     });
   };
@@ -94,7 +94,7 @@ export const OrgGenericAuthSection = () => {
     });
 
     createNotification({
-      text: "Allowed MFA methods updated",
+      text: "已更新允许的 MFA 方式",
       type: "success"
     });
   };
@@ -104,11 +104,11 @@ export const OrgGenericAuthSection = () => {
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
           <CardTitle>
-            Multi-Factor Authentication
-            {currentOrg?.enforceMfa && <Badge variant="success">Enforced</Badge>}
+            多因素认证
+            {currentOrg?.enforceMfa && <Badge variant="success">已强制执行</Badge>}
           </CardTitle>
           <CardDescription>
-            Require members to authenticate with MFA to access the organization.
+            要求成员使用 MFA 进行身份验证以访问组织。
           </CardDescription>
           <CardAction className="@xs:self-center">
             <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
@@ -119,7 +119,7 @@ export const OrgGenericAuthSection = () => {
                   checked={currentOrg?.enforceMfa ?? false}
                   onCheckedChange={handleEnforceMfaToggle}
                   disabled={!isAllowed}
-                  aria-label="Toggle MFA enforcement"
+                  aria-label="切换 MFA 强制执行"
                 />
               )}
             </OrgPermissionCan>
@@ -129,7 +129,7 @@ export const OrgGenericAuthSection = () => {
           <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Sso}>
             {(isAllowed) => (
               <Field>
-                <FieldLabel htmlFor="org-mfa-methods">Allowed MFA Methods</FieldLabel>
+                <FieldLabel htmlFor="org-mfa-methods">允许的 MFA 方式</FieldLabel>
                 <Combobox
                   id="org-mfa-methods"
                   multiple
@@ -143,12 +143,12 @@ export const OrgGenericAuthSection = () => {
                   }
                   getOptionValue={(option) => option.value}
                   getOptionLabel={(option) => option.label}
-                  placeholder="Select methods..."
+                  placeholder="选择方式..."
                 />
                 <FieldDescription>
-                  While MFA is enforced, members sign in with their preferred method from this list.
+                  强制启用 MFA 期间，成员可通过此列表中的首选方式登录。
                   {!isEmailAvailable &&
-                    " Email isn't available because SMTP isn't configured for this instance."}
+                    "由于此实例未配置 SMTP，邮件功能不可用。"}
                 </FieldDescription>
               </Field>
             )}
@@ -157,8 +157,8 @@ export const OrgGenericAuthSection = () => {
         <CardFooter className="min-h-8 border-t border-neutral/15 bg-neutral/5 p-4 pl-6">
           <p className="text-sm text-muted">
             {currentOrg?.enforceMfa
-              ? "MFA is enforced. Members must sign in with one of the allowed methods."
-              : "MFA is not enforced. Members choose whether to set up a second factor."}
+              ? "已强制启用 MFA。成员必须使用允许的方式之一登录。"
+              : "未强制启用 MFA。成员可自行选择是否设置双重验证。"}
           </p>
         </CardFooter>
       </Card>

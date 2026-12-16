@@ -61,21 +61,20 @@ export const DNSMadeEasyConnectionForm = ({ appConnection, onSubmit }: Props) =>
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.DNSMadeEasy].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.DNSMadeEasy].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(DNSMadeEasyConnectionMethod).map((method) => {
@@ -97,7 +96,7 @@ export const DNSMadeEasyConnectionForm = ({ appConnection, onSubmit }: Props) =>
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key">API Key</FieldLabel>
+              <FieldLabel htmlFor="api-key">API 密钥</FieldLabel>
               <Input
                 id="api-key"
                 value={value}
@@ -115,7 +114,7 @@ export const DNSMadeEasyConnectionForm = ({ appConnection, onSubmit }: Props) =>
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="secret-key">Secret Key</FieldLabel>
+              <FieldLabel htmlFor="secret-key">密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "secret-key-error" : undefined}
                 id="secret-key"

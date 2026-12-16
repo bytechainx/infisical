@@ -52,7 +52,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Certificate Authority <span className="text-danger">*</span>
+              证书颁发机构 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Combobox<CaOption>
@@ -66,14 +66,14 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
                 getOptionGroup={(opt) =>
                   opt.groupType === "internal" ? "Internal CAs" : "External CAs"
                 }
-                placeholder="Select a Certificate Authority..."
-                searchPlaceholder="Search Certificate Authorities..."
+                placeholder="选择证书颁发机构..."
+                searchPlaceholder="搜索证书颁发机构..."
                 searchAriaLabel="Search Certificate Authorities"
-                emptyMessage="No active CAs available."
+                emptyMessage="无可用的活跃 CA。"
                 isError={Boolean(error)}
               />
               <FieldDescription>
-                Changing the CA reissues the certificate immediately.
+                更改 CA 将立即重新签发证书。
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
@@ -86,7 +86,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
           control={form.control}
           name="adcsTemplate"
           connectionId={adcsConnectionId}
-          description="Select a code-signing template published on your CA. Changing it reissues the certificate."
+          description="选择在您的 CA 上发布的代码签名模板。更改它将重新颁发证书。"
         />
       )}
 
@@ -101,7 +101,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Common Name <span className="text-danger">*</span>
+                通用名称 <span className="text-danger">*</span>
               </FieldLabel>
               <FieldContent>
                 <Input
@@ -111,7 +111,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
                   isError={Boolean(error)}
                 />
                 <FieldDescription>
-                  The legal name on the certificate. Changing it reissues the certificate.
+                  证书上的法定名称。更改它将重新签发证书。
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>
@@ -127,7 +127,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
           render={({ field, fieldState: { error } }) => (
             <Field>
               <FieldLabel>
-                Validity (days) <span className="text-danger">*</span>
+                有效期（天） <span className="text-danger">*</span>
               </FieldLabel>
               <FieldContent>
                 <Input
@@ -143,7 +143,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
                   isError={Boolean(error)}
                 />
                 <FieldDescription>
-                  How long each certificate stays valid. Changing it reissues the certificate.
+                  每张证书保持有效的时长。更改此项将重新签发证书。
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </FieldContent>
@@ -157,7 +157,7 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
         control={form.control}
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Renew before (days)</FieldLabel>
+            <FieldLabel>提前续期（天）</FieldLabel>
             <FieldContent>
               <Input
                 type="number"
@@ -168,11 +168,11 @@ export const CertificateStep = ({ form, caOptions, isCasLoading }: CertificateSt
                   const raw = e.target.value;
                   field.onChange(raw === "" ? null : Number(raw));
                 }}
-                placeholder="Leave empty to disable auto-renewal"
+                placeholder="留空表示禁用自动续期"
                 isError={Boolean(error)}
               />
               <FieldDescription>
-                Renew this many days before the certificate expires.
+                在证书过期前提前这么多天续期。
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>

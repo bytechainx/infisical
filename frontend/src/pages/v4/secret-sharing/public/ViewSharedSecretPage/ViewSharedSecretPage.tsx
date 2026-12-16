@@ -44,7 +44,7 @@ const PasswordPrompt = ({
       }}
     >
       <Stack gap={16}>
-        <Field label="Password" error={invalid ? "Incorrect password" : undefined}>
+        <Field label="密码" error={invalid ? "Incorrect password" : undefined}>
           <Input
             autoFocus
             type="password"
@@ -65,7 +65,7 @@ const PasswordPrompt = ({
           loading={pending}
           disabledReason={password ? undefined : "Enter the password first"}
         >
-          View secret
+          查看密钥
         </Button>
       </Stack>
     </form>
@@ -89,7 +89,7 @@ const SecretView = ({ secret }: { secret: TAccessSharedSecretResponse }) => {
           className={styles.reveal}
           onClick={() => setVisible(!visible)}
         >
-          {visible ? "Hide value" : "Reveal value"}
+          {visible ? "隐藏值" : "显示值"}
         </Button>
       </div>
       <Button
@@ -104,11 +104,11 @@ const SecretView = ({ secret }: { secret: TAccessSharedSecretResponse }) => {
               "Your browser blocked clipboard access. Reveal the value and copy it manually."
             )
           ) {
-            toast({ tone: "ok", title: "Secret value copied to clipboard" });
+            toast({ tone: "ok", title: "密钥值已复制到剪贴板" });
           }
         }}
       >
-        Copy value
+        复制值
       </Button>
       {(secret.expiresAt || viewsLeft !== null) && (
         <div className={styles.facts}>
@@ -116,7 +116,7 @@ const SecretView = ({ secret }: { secret: TAccessSharedSecretResponse }) => {
             <span>
               <Icon name="calendar" size="var(--cipher-size-icon-small)" />
               <span>
-                <SmallText className={styles.factLabel}>Expires</SmallText>
+                <SmallText className={styles.factLabel}>到期</SmallText>
                 <SmallText muted>
                   {format(new Date(secret.expiresAt), "MMM d, yyyy 'at' h:mm a")}
                 </SmallText>
@@ -127,8 +127,8 @@ const SecretView = ({ secret }: { secret: TAccessSharedSecretResponse }) => {
             <span>
               <Icon name="eye" size="var(--cipher-size-icon-small)" />
               <span>
-                <SmallText className={styles.factLabel}>Views remaining</SmallText>
-                <SmallText muted>{viewsLeft === 0 ? "Last available view" : viewsLeft}</SmallText>
+                <SmallText className={styles.factLabel}>剩余查看次数</SmallText>
+                <SmallText muted>{viewsLeft === 0 ? "上次可用视图" : viewsLeft}</SmallText>
               </span>
             </span>
           )}
@@ -170,12 +170,12 @@ export const ViewSharedSecretPage = () => {
           data: window.location.href
         })
       );
-      toast({ tone: "neutral", title: "Sign in to view this shared secret" });
+      toast({ tone: "neutral", title: "登录以查看此共享密钥" });
       navigate({ href: resolveV4Href(v4Path("/login"), "live") });
       return;
     }
     if (!isInvalidCredential && !isCritical)
-      toast({ tone: "bad", title: message ?? "Could not open the shared secret" });
+      toast({ tone: "bad", title: message ?? "无法打开共享的密钥" });
   }, [activeError]);
 
   const config = branding.data;
@@ -202,7 +202,7 @@ export const ViewSharedSecretPage = () => {
     branding.isPending ||
     (!details.data?.isPasswordProtected && access.isPending);
 
-  if (isLoading) return <Loader size="page" label="Loading shared secret" />;
+  if (isLoading) return <Loader size="page" label="正在加载共享密钥" />;
 
   const content = (
     <>
@@ -216,9 +216,9 @@ export const ViewSharedSecretPage = () => {
       {secret && <SecretView secret={secret} />}
       {!showPassword && activeError && !isUnauthorized && (
         <Alert tone="bad">
-          <AlertTitle>Unable to view shared secret</AlertTitle>
+          <AlertTitle>无法查看共享密钥</AlertTitle>
           <AlertDescription>
-            {message || "The secret you are looking for is missing or has expired"}
+            {message || "您查找的密钥不存在或已过期"}
           </AlertDescription>
         </Alert>
       )}
@@ -232,7 +232,7 @@ export const ViewSharedSecretPage = () => {
         logoUrl={adapter.brandingAssetUrl(secretId, "brand-logo")}
         pageTitle="Securely Share Secrets"
       >
-        <Text className={styles.panelTitle}>View shared secret</Text>
+        <Text className={styles.panelTitle}>查看共享密钥</Text>
         {content}
       </BrandedLayout>
     );
@@ -241,7 +241,7 @@ export const ViewSharedSecretPage = () => {
     <AuthPage
       variant="focused"
       pageTitle="Securely Share Secrets"
-      title="View shared secret"
+      title="查看共享密钥"
       decal={<ShareHalftone />}
       bottom={
         <a
@@ -250,7 +250,7 @@ export const ViewSharedSecretPage = () => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Share your own secret
+          共享您自己的密钥
         </a>
       }
     >

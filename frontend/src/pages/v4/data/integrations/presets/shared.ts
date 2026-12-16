@@ -47,35 +47,35 @@ const rotationOn = (values: FieldValues) => Boolean(values.isAutoRotationEnabled
 export const rotationFields = (clientSecretKeyId = false): AppConnectionFieldPreset[] => [
   {
     name: "isAutoRotationEnabled",
-    label: "Automatic credential rotation",
+    label: "自动凭据轮换",
     kind: "switch",
     description:
-      "Infisical takes over this credential: it rotates it on a schedule and revokes the original."
+      "Infisical 将接管此凭据：按计划轮换它，并吊销原始凭据。"
   },
   ...(clientSecretKeyId
     ? [
         {
           name: "credentials.clientSecretKeyId",
-          label: "Client secret key ID",
+          label: "客户端密钥 ID",
           mono: true,
           optional: true,
           placeholder: "00000000-0000-0000-0000-000000000000",
           description:
-            "Found under Certificates & secrets in the app registration. Infisical needs it to revoke the original secret after rotating it.",
+            "可在应用注册的 Certificates & secrets 下找到。Infisical 需要此项以便在轮换后吊销原密钥。",
           visible: rotationOn
         } satisfies AppConnectionFieldPreset
       ]
     : []),
   {
     name: "rotation.rotationInterval",
-    label: "Rotation interval (days)",
+    label: "轮换间隔（天）",
     kind: "number",
     placeholder: "30",
     visible: rotationOn
   },
   {
     name: "rotateAt",
-    label: "Rotate at (local time)",
+    label: "轮换时间（本地时间）",
     kind: "select",
     options: rotateAtOptions(ROTATION_VALUES.rotateAt),
     visible: rotationOn

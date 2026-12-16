@@ -22,20 +22,20 @@ export const HoneyTokenReviewFields = () => {
 
   return (
     <div className="mb-4 flex flex-col gap-6">
-      <HoneyTokenReviewSection label="Configuration">
+      <HoneyTokenReviewSection label="配置">
         <Detail>
-          <DetailLabel>Type</DetailLabel>
+          <DetailLabel>类型</DetailLabel>
           <DetailValue>{tokenDetails.name}</DetailValue>
         </Detail>
       </HoneyTokenReviewSection>
       <MappingComponent />
-      <HoneyTokenReviewSection label="Details">
+      <HoneyTokenReviewSection label="详情">
         <Detail>
-          <DetailLabel>Name</DetailLabel>
+          <DetailLabel>名称</DetailLabel>
           <DetailValue>{name}</DetailValue>
         </Detail>
         <Detail>
-          <DetailLabel>Description</DetailLabel>
+          <DetailLabel>描述</DetailLabel>
           <DetailValue>{description}</DetailValue>
         </Detail>
       </HoneyTokenReviewSection>

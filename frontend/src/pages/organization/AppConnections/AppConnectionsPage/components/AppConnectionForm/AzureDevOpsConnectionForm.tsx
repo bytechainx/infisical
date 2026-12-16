@@ -261,15 +261,14 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.AzureDevOps].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.AzureDevOps].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -288,7 +287,7 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
                   className="w-full"
                   isError={Boolean(error) || isMissingConfig}
                 >
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AzureDevOpsConnectionMethod).map((method) => {
@@ -302,16 +301,14 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               </Select>
               {isUpdate && isManagedIdentity && (
                 <FieldDescription>
-                  Name and method are fixed once the connection is created.
+                  连接创建后，名称和方式将无法更改。
                 </FieldDescription>
               )}
               <FieldError>
                 {!isLoading && isMissingConfig
-                  ? `Environment variables have not been configured. ${
-                      isInfisicalCloud()
+                  ? `尚未配置环境变量。${isInfisicalCloud()
                         ? "Please contact Infisical."
-                        : `See documentation to configure Azure ${methodDetails.name} Connections.`
-                    }`
+                        : `See documentation to configure Azure ${methodDetails.name} Connections.`}`
                   : error?.message}
               </FieldError>
             </Field>
@@ -327,13 +324,13 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="tenantId">
-                    Tenant ID
+                    租户 ID
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The Directory (tenant) ID.
+                        目录（租户）ID。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -357,13 +354,13 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="orgName">
-                    Organization Name
+                    组织名称
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Your Azure DevOps organization name.
+                        您的 Azure DevOps 组织名称。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -392,7 +389,7 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="credentials.clientId">Client ID</FieldLabel>
+                  <FieldLabel htmlFor="credentials.clientId">客户端 ID</FieldLabel>
                   <Input
                     {...field}
                     id="credentials.clientId"
@@ -408,7 +405,7 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="credentials.clientSecret">Client Secret</FieldLabel>
+                  <FieldLabel htmlFor="credentials.clientSecret">客户端密钥</FieldLabel>
                   <Input
                     {...field}
                     id="credentials.clientSecret"
@@ -427,15 +424,13 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="credentials.clientSecretKeyId">
-                      Client Secret Key ID
+                      客户端密钥 ID
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          The Key ID of the client secret provided above. Found in Azure Portal
-                          under App Registrations &gt; Certificates &amp; Secrets. Required so
-                          Infisical can revoke the original secret after rotation.
+                          上述客户端密钥的密钥 ID。可在 Azure Portal 的“应用注册 &gt; 证书和密码”下找到。Infisical 需要此 ID 才能在轮换后吊销原密钥。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -462,13 +457,13 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials.accessToken">
-                    Access Token
+                    访问令牌
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Personal Access Token from Azure DevOps.
+                        来自 Azure DevOps 的个人访问令牌。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -476,7 +471,7 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
                     {...field}
                     id="credentials.accessToken"
                     type="password"
-                    placeholder="Enter your Personal Access Token"
+                    placeholder="输入您的个人访问令牌"
                     isError={Boolean(error)}
                   />
                   <FieldError errors={[error]} />
@@ -489,13 +484,13 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials.orgName">
-                    Organization Name
+                    组织名称
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Your Azure DevOps organization name.
+                        您的 Azure DevOps 组织名称。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -524,13 +519,13 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials.orgName">
-                    Organization Name
+                    组织名称
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        Your Azure DevOps organization name.
+                        您的 Azure DevOps 组织名称。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -555,7 +550,7 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
         <SheetFooter className="sticky bottom-0 -mx-4 items-center border-t bg-popover">
           {isConfiguringManagedIdentity ? (
             <Button variant={scopeVariant} isDisabled>
-              Create Connection
+              创建连接
             </Button>
           ) : (
             <Button
@@ -575,10 +570,10 @@ export const AzureDevOpsConnectionForm = ({ appConnection, onSubmit, projectId }
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
           {isConfiguringManagedIdentity && (
-            <span className="text-xs text-muted">Configure the federated credential first.</span>
+            <span className="text-xs text-muted">请先配置联合凭据。</span>
           )}
         </SheetFooter>
       </form>

@@ -118,26 +118,26 @@ export const AgentVaultAccessBundleDetailPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Access Bundle" />
+        <PageTitle title="访问权限包" />
         <PageLoader />
       </>
     );
   if (!accessBundle) {
     return (
       <>
-        <PageTitle title="Access Bundle" />
+        <PageTitle title="访问权限包" />
         <div className="mx-auto mb-6 w-full max-w-8xl">
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>Access bundle not found</EmptyTitle>
-              <EmptyDescription>It was deleted or is no longer granted to you.</EmptyDescription>
+              <EmptyTitle>未找到访问包</EmptyTitle>
+              <EmptyDescription>它已被删除，或您不再拥有访问权限。</EmptyDescription>
             </EmptyHeader>
             <Button variant="av" asChild>
               <Link
                 to="/organizations/$orgId/projects/agent-vault/$projectId/access-bundles"
                 params={{ orgId: currentOrg.id, projectId }}
               >
-                Back to Access Bundles
+                返回访问包
               </Link>
             </Button>
           </Empty>
@@ -148,20 +148,20 @@ export const AgentVaultAccessBundleDetailPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title={accessBundle.name || "Access Bundle"} />
+      <PageTitle title={accessBundle.name || "访问权限包"} />
 
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={PackageIcon}
         title={accessBundle.name}
-        description={accessBundle.description || "No description"}
+        description={accessBundle.description || "暂无描述"}
         backLink={
           <Link
             to="/organizations/$orgId/projects/agent-vault/$projectId/access-bundles"
             params={{ orgId: currentOrg.id, projectId }}
           >
             <ChevronLeftIcon aria-hidden className="size-4" />
-            Access Bundles
+            访问包
           </Link>
         }
       >
@@ -169,7 +169,7 @@ export const AgentVaultAccessBundleDetailPage = () => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
-                Options
+                选项
                 <EllipsisIcon />
               </Button>
             </DropdownMenuTrigger>
@@ -177,19 +177,19 @@ export const AgentVaultAccessBundleDetailPage = () => {
               {canManageBundleMembers && (
                 <DropdownMenuItem onClick={() => setIsManageAccessOpen(true)}>
                   <UsersIcon />
-                  Manage Access
+                  管理访问权限
                 </DropdownMenuItem>
               )}
               {canEditBundle && (
                 <DropdownMenuItem onClick={() => setIsEditOpen(true)}>
                   <PencilIcon />
-                  Edit Access Bundle
+                  编辑访问包
                 </DropdownMenuItem>
               )}
               {canDeleteBundle && (
                 <DropdownMenuItem variant="danger" onClick={() => setIsDeleteOpen(true)}>
                   <TrashIcon />
-                  Delete Access Bundle
+                  删除访问包
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>
@@ -203,14 +203,14 @@ export const AgentVaultAccessBundleDetailPage = () => {
           <AlertDescription>
             <p>
               {needsSetup.length === 1
-                ? `${needsSetup[0].name} requires your personal values.`
-                : `${needsSetup.length} services require your personal values.`}{" "}
-              Sessions from this bundle can&apos;t reach {needsSetup.length === 1 ? "it" : "them"}{" "}
-              until you set {needsSetup.length === 1 ? "it" : "them"} up.
+                ? `${needsSetup[0].name} 需要您的个人值。`
+                : `${needsSetup.length} 个服务需要您的个人值。`}{" "}
+              来自此捆绑包的会话无法访问 {needsSetup.length === 1 ? "它" : "它们"}{" "}
+              直到您设置 {needsSetup.length === 1 ? "它" : "它们"} 完成。
             </p>
             <AlertAction>
               <Button variant="outline" size="sm" onClick={() => setServiceToSetUp(needsSetup[0])}>
-                Set Up {needsSetup[0].name}
+                设置 {needsSetup[0].name}
               </Button>
             </AlertAction>
           </AlertDescription>
@@ -221,14 +221,14 @@ export const AgentVaultAccessBundleDetailPage = () => {
         <Alert variant="info" className="mb-6">
           <IdCardIcon />
           <AlertDescription>
-            <p>This bundle is ready. Create a session with it to give an agent access.</p>
+            <p>此访问包已就绪。使用它创建会话以授予 Agent 访问权限。</p>
             <AlertAction>
               <Button variant="outline" size="sm" asChild>
                 <Link
                   to="/organizations/$orgId/projects/agent-vault/$projectId/sessions"
                   params={{ orgId: currentOrg.id, projectId }}
                 >
-                  Go to Sessions
+                  前往会话
                 </Link>
               </Button>
             </AlertAction>

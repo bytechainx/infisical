@@ -38,14 +38,14 @@ const ProviderCard = ({ type, onSelect }: { type: SecretRotation; onSelect: () =
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex size-9 items-center justify-center rounded-md bg-container">
-          <ProviderIcon icon={image} alt={`${name} logo`} className="size-6 object-contain" />
+          <ProviderIcon icon={image} alt={`${name} 徽标`} className="size-6 object-contain" />
         </div>
         <span className="text-xs font-medium text-muted">{connectionName}</span>
       </div>
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-foreground">{name}</p>
         <p className="text-xs leading-relaxed text-muted">
-          Rotate {name} and write the generated values to Infisical secrets.
+          轮换 {name} 并将生成的值写入 Infisical 密钥。
         </p>
       </div>
     </button>
@@ -73,7 +73,7 @@ export const SecretRotationV2Select = ({ onSelect }: Props) => {
     return (
       <div className="flex h-full flex-col items-center justify-center py-10">
         <Loader2Icon className="size-8 animate-spin text-accent" />
-        <p className="mt-4 text-sm text-muted">Loading providers...</p>
+        <p className="mt-4 text-sm text-muted">正在加载提供程序...</p>
       </div>
     );
   }
@@ -85,13 +85,13 @@ export const SecretRotationV2Select = ({ onSelect }: Props) => {
           <EmptyMedia variant="icon">
             <AlertTriangleIcon />
           </EmptyMedia>
-          <EmptyTitle>Unable to load providers</EmptyTitle>
+          <EmptyTitle>无法加载提供程序</EmptyTitle>
           <EmptyDescription>
-            Try loading the available secret rotation providers again.
+            请尝试重新加载可用的密钥轮换提供程序。
           </EmptyDescription>
         </EmptyHeader>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          重试
         </Button>
       </Empty>
     );
@@ -106,13 +106,13 @@ export const SecretRotationV2Select = ({ onSelect }: Props) => {
         <InputGroupInput
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search providers — PostgreSQL, AWS, Cloudflare..."
-          aria-label="Search secret rotation providers"
+          placeholder="搜索提供方 — PostgreSQL、AWS、Cloudflare..."
+          aria-label="搜索密钥轮换提供方"
         />
       </InputGroup>
 
       <section>
-        <p className="mb-3 text-xs font-medium text-muted">All providers</p>
+        <p className="mb-3 text-xs font-medium text-muted">所有提供商</p>
         {filteredOptions.length ? (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {filteredOptions.map(({ type }) => (
@@ -126,12 +126,12 @@ export const SecretRotationV2Select = ({ onSelect }: Props) => {
                 <SearchIcon />
               </EmptyMedia>
               <EmptyTitle>
-                {search.trim() ? "No matching providers" : "No providers available"}
+                {search.trim() ? "无匹配的提供商" : "无可用提供商"}
               </EmptyTitle>
               <EmptyDescription>
                 {search.trim()
-                  ? "Try a different search term."
-                  : "No secret rotation providers are available for this instance."}
+                  ? "试试其他搜索词。"
+                  : "此实例没有可用的密钥轮换提供商。"}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

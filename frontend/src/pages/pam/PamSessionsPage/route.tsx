@@ -18,7 +18,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Sessions"
+          label: "会话"
         }
       ]
     };

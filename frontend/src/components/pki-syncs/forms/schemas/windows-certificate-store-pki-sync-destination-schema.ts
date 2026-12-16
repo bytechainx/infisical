@@ -41,30 +41,30 @@ const HOSTNAME_PATTERN =
 
 const IisBindingSchema = z
   .object({
-    siteName: z.string().trim().min(1, "Site is required").max(256),
+    siteName: z.string().trim().min(1, "站点为必填项").max(256),
     ipAddress: z
       .string()
       .trim()
       .refine((v) => v === "*" || IPV4_PATTERN.test(v), {
-        message: "Use * for all addresses, or an IPv4 address"
+        message: "使用 * 表示所有地址，或输入 IPv4 地址"
       }),
     port: z.coerce
       .number()
-      .int("Port must be a whole number")
-      .min(1, "Port must be between 1 and 65535")
-      .max(65535, "Port must be between 1 and 65535"),
+      .int("端口必须为整数")
+      .min(1, "端口必须在 1 到 65535 之间")
+      .max(65535, "端口必须在 1 到 65535 之间"),
     hostname: z
       .string()
       .trim()
       .max(253)
       .refine((v) => v === "" || HOSTNAME_PATTERN.test(v), {
-        message: "Hostname must be a DNS name, such as shop.example.com"
+        message: "主机名必须是 DNS 名称，例如 shop.example.com"
       })
       .optional(),
     sni: z.boolean().default(false)
   })
   .refine((binding) => !binding.sni || Boolean(binding.hostname), {
-    message: "SNI requires a hostname",
+    message: "SNI 需要主机名",
     path: ["hostname"]
   });
 
@@ -175,8 +175,8 @@ export const UpdateWindowsCertificateStorePkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.WindowsCertificateStore),
       connection: PkiSyncConnectionSchema
     })

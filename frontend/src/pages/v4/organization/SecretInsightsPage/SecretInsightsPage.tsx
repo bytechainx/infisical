@@ -114,7 +114,7 @@ const SecretInsightsContent = ({ orgId }: { orgId: string }) => {
     [openUpgradeGate]
   );
 
-  if (isPlanPending) return <Loader size="page" label="Loading insights" />;
+  if (isPlanPending) return <Loader size="page" label="正在加载数据洞察" />;
 
   const hasInFlightReport = Boolean(
     reports?.reports.some((report) => IN_FLIGHT_REPORT_STATUSES.has(report.status))
@@ -128,12 +128,12 @@ const SecretInsightsContent = ({ orgId }: { orgId: string }) => {
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Insights"
+          title="洞察"
           actions={
             <>
               {valueSearch.canSearch && (
                 <Button variant="outline" icon="search" onClick={valueSearch.open}>
-                  Search by value
+                  按值搜索
                 </Button>
               )}
               <Button
@@ -141,7 +141,7 @@ const SecretInsightsContent = ({ orgId }: { orgId: string }) => {
                 disabledReason={generateDisabledReason(canGenerateReport, hasInFlightReport)}
                 onClick={() => (hasPlan ? setIsReportOpen(true) : handleUpgrade())}
               >
-                Generate Report
+                生成报告
               </Button>
             </>
           }
@@ -174,7 +174,7 @@ const SecretInsightsContent = ({ orgId }: { orgId: string }) => {
 const SecretInsightsGate = () => {
   const orgId = useOrgId();
   const { permission, isPending } = useOrgPermission();
-  if (isPending) return <Loader size="page" label="Loading insights" />;
+  if (isPending) return <Loader size="page" label="正在加载数据洞察" />;
   if (
     !permission.can(
       OrgPermissionSecretsManagementInsightsActions.Read,
@@ -196,7 +196,7 @@ const SecretInsightsGate = () => {
 
 export const SecretInsightsPage = () => (
   <>
-    <PageTitle title="Secret Insights" />
+    <PageTitle title="密钥洞察" />
     <SecretInsightsGate />
   </>
 );

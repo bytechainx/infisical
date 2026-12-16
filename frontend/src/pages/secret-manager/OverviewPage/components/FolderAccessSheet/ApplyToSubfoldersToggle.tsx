@@ -26,7 +26,7 @@ export const ApplyToSubfoldersToggle = ({ checked, onCheckedChange, folderPath }
           {subfolderToggleLabelOf(folderPath)}
         </FieldTitle>
         <FieldDescription>
-          The selected permission also applies to every folder under{" "}
+          所选权限同时适用于以下路径下的所有文件夹：{" "}
           {normalizeFolderPath(folderPath)}.
         </FieldDescription>
       </FieldContent>

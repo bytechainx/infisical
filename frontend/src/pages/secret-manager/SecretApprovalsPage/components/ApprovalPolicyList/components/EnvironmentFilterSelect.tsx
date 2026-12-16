@@ -18,7 +18,7 @@ export const EnvironmentFilterSelect = ({
   return (
     <div className="w-42 shrink-0">
       <Combobox
-        aria-label="Filter environments"
+        aria-label="筛选环境"
         className="w-full"
         options={environments}
         value={selectedEnvironment}
@@ -28,10 +28,10 @@ export const EnvironmentFilterSelect = ({
         getOptionLabel={(environment) => environment.name}
         getOptionKeywords={(environment) => [environment.slug]}
         clearAriaLabel="Clear environment filter"
-        searchPlaceholder="Filter environments"
+        searchPlaceholder="筛选环境"
         searchAriaLabel="Filter environments"
-        emptyMessage="No environments found."
-        placeholder="All Environments"
+        emptyMessage="未找到环境。"
+        placeholder="所有环境"
       />
     </div>
   );

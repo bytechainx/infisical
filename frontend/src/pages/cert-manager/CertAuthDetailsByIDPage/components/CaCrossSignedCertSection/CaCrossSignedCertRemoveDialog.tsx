@@ -39,7 +39,7 @@ export const CaCrossSignedCertRemoveDialog = ({
   const handleConfirm = async () => {
     if (isPending) return;
     await deleteCrossSignedCert({ caId });
-    createNotification({ text: "Cross-signed certificate removed", type: "success" });
+    createNotification({ text: "已移除交叉签名证书", type: "success" });
     onOpenChange(false);
   };
 
@@ -50,14 +50,14 @@ export const CaCrossSignedCertRemoveDialog = ({
           <AlertDialogMedia>
             <TrashIcon className="h-5 w-5 text-danger" />
           </AlertDialogMedia>
-          <AlertDialogTitle>Remove Cross-Signed Certificate</AlertDialogTitle>
+          <AlertDialogTitle>移除交叉签名证书</AlertDialogTitle>
           <AlertDialogDescription>
-            Clients that only trust {shownTrustedRootName} won&apos;t trust new certificates from{" "}
-            {caName} or the CAs under it. Certificates already issued don&apos;t change.
+            仅信任以下项的客户端 {shownTrustedRootName} 将不再信任来自以下来源的新证书：{" "}
+            {caName} 或其下属的 CA。已签发的证书不会改变。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             isPending={isPending}
@@ -67,7 +67,7 @@ export const CaCrossSignedCertRemoveDialog = ({
               handleConfirm().catch(() => undefined);
             }}
           >
-            Remove
+            移除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -23,12 +23,12 @@ export const SettingsPage = () => {
 
   return (
     <div className="flex h-full w-full justify-center bg-page text-foreground-inverse">
-      <PageTitle title="Settings" />
+      <PageTitle title="设置" />
       <div className="flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
-          title="Settings"
-          description="Configure app connections, HSM connectors, cleanup rules, and alerts."
+          title="设置"
+          description="配置应用连接、HSM 连接器、清理规则和告警。"
         />
 
         <Tabs
@@ -41,11 +41,11 @@ export const SettingsPage = () => {
             })
           }
         >
-          <TabsList variant="project" aria-label="Certificate Manager settings sections">
-            <TabsTrigger value="app-connections">App Connections</TabsTrigger>
-            <TabsTrigger value="hsm-connectors">HSM Connectors</TabsTrigger>
-            <TabsTrigger value="cleanup">Cleanup</TabsTrigger>
-            <TabsTrigger value="alerts">Alerts</TabsTrigger>
+          <TabsList variant="project" aria-label="证书管理设置分区">
+            <TabsTrigger value="app-connections">应用连接</TabsTrigger>
+            <TabsTrigger value="hsm-connectors">HSM 连接器</TabsTrigger>
+            <TabsTrigger value="cleanup">清理</TabsTrigger>
+            <TabsTrigger value="alerts">告警</TabsTrigger>
           </TabsList>
 
           <TabsContent value="app-connections">

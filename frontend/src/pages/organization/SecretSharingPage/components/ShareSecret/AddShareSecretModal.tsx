@@ -47,9 +47,9 @@ export const AddShareSecretModal = ({ popUp, handlePopUpToggle }: Props) => {
       >
         <SheetContent className="w-full sm:max-w-xl">
           <SheetHeader>
-            <SheetTitle>Share a Secret</SheetTitle>
+            <SheetTitle>共享密钥</SheetTitle>
             <SheetDescription>
-              Create an encrypted link with controls for access, expiration, and delivery.
+              创建支持访问、过期与传输控制的加密链接。
             </SheetDescription>
           </SheetHeader>
           <ShareSecretForm
@@ -71,8 +71,8 @@ export const AddShareSecretModal = ({ popUp, handlePopUpToggle }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Secret?"
-        description="The secret and options you entered will be lost."
+        title="放弃密钥？"
+        description="您输入的密钥和选项将会丢失。"
       />
     </>
   );

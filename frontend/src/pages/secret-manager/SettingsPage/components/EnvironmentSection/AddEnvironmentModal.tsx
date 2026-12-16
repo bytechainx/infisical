@@ -32,7 +32,7 @@ type Props = {
 const schema = z.object({
   environmentName: z
     .string()
-    .min(1, { message: "Environment Name field must be at least 1 character" }),
+    .min(1, { message: "环境名称字段至少需要 1 个字符" }),
   environmentSlug: slugSchema({ max: 64 })
 });
 
@@ -66,7 +66,7 @@ export const AddEnvironmentModal = ({ isOpen, onOpenChange, onComplete }: Props)
     });
 
     createNotification({
-      text: "Successfully created environment",
+      text: "环境创建成功",
       type: "success"
     });
 
@@ -92,7 +92,7 @@ export const AddEnvironmentModal = ({ isOpen, onOpenChange, onComplete }: Props)
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Create a new environment</DialogTitle>
+          <DialogTitle>创建新环境</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-6">
           <Controller
@@ -100,7 +100,7 @@ export const AddEnvironmentModal = ({ isOpen, onOpenChange, onComplete }: Props)
             name="environmentName"
             render={({ field: { onChange, ...field }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="environmentName">Environment Name</FieldLabel>
+                <FieldLabel htmlFor="environmentName">环境名称</FieldLabel>
                 <Input
                   id="environmentName"
                   isError={Boolean(error)}
@@ -119,11 +119,11 @@ export const AddEnvironmentModal = ({ isOpen, onOpenChange, onComplete }: Props)
             name="environmentSlug"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="environmentSlug">Environment Slug</FieldLabel>
+                <FieldLabel htmlFor="environmentSlug">环境标识</FieldLabel>
                 <Input id="environmentSlug" isError={Boolean(error)} {...field} />
                 <FieldError>{error?.message}</FieldError>
                 <FieldDescription>
-                  Slugs are shorthand identifiers used to reference this environment.
+                  Slug 是用于引用此环境的简短标识符。
                 </FieldDescription>
               </Field>
             )}
@@ -131,11 +131,11 @@ export const AddEnvironmentModal = ({ isOpen, onOpenChange, onComplete }: Props)
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="ghost" type="button">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button type="submit" variant="project" isPending={isPending} isDisabled={isPending}>
-              Create
+              创建
             </Button>
           </DialogFooter>
         </form>

@@ -23,10 +23,10 @@ export const GcpServiceAccountKeyRotationParametersFields = () => {
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip
             htmlFor="gcp-service-account-email"
-            tooltip="The service account whose keys will be rotated. The connection's service account needs the Service Account Key Admin role (roles/iam.serviceAccountKeyAdmin) on it."
+            tooltip="将要轮换密钥的服务账户。连接的服务账户需要对其拥有 Service Account Key Admin 角色（roles/iam.serviceAccountKeyAdmin）。"
             tooltipClassName="max-w-sm"
           >
-            Service Account Email
+            服务账户邮箱
           </FieldLabelWithTooltip>
           <Input
             ref={ref}
@@ -45,7 +45,7 @@ export const GcpServiceAccountKeyRotationParametersFields = () => {
           {(isUpdate || error?.message) && (
             <FieldFeedback
               id="gcp-service-account-email-feedback"
-              description={isUpdate ? "Cannot be updated." : undefined}
+              description={isUpdate ? "无法更新。" : undefined}
               error={error?.message}
             />
           )}

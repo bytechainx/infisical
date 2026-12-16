@@ -240,9 +240,9 @@ const Folder = ({
           )}
           <span className="text-xs text-muted">
             {node.previewStatus ? (
-              <Badge variant="outline">New folder</Badge>
+              <Badge variant="outline">新建文件夹</Badge>
             ) : (
-              `${isReadOnly ? getAllIds(node).length : selectableIds.length} secrets`
+              `${isReadOnly ? getAllIds(node).length : selectableIds.length} 个密钥`
             )}
           </span>
         </div>
@@ -328,13 +328,13 @@ const Folder = ({
                         </TooltipTrigger>
                         <TooltipContent className="max-w-72">
                           {secret.previewStatus === "conflict" &&
-                            "This key already exists. Choose whether to overwrite or skip it when you copy."}
+                            "此密钥已存在。复制时请选择覆盖或跳过。"}
                           {secret.previewStatus === "overwrite" &&
-                            "This key already exists and will be overwritten."}
+                            "此密钥已存在，将被覆盖。"}
                           {secret.previewStatus === "new" &&
-                            "This key will be created at the destination."}
+                            "此密钥将在目标位置创建。"}
                           {secret.isValueHidden &&
-                            " Its source value is unavailable; existing destination values are preserved."}
+                            "其源值不可用；将保留目标位置的现有值。"}
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -443,13 +443,13 @@ export const CopySecretsSecretTree = ({
         aria-hidden
       />
       <Input
-        aria-label="Filter secrets and folders"
+        aria-label="筛选密钥和文件夹"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === "Enter") event.preventDefault();
         }}
-        placeholder="Filter keys or folders..."
+        placeholder="筛选密钥或文件夹..."
         className="pl-9"
       />
     </div>
@@ -457,7 +457,7 @@ export const CopySecretsSecretTree = ({
 
   const renderTree = () =>
     filteredSecrets.length || filteredFolders.length ? (
-      <ul aria-label={`Secrets under ${normalizeCopyPath(sourcePath)}`}>
+      <ul aria-label={`${normalizeCopyPath(sourcePath)} 下的密钥`}>
         <Folder
           node={tree}
           selectionNode={selectionTree}
@@ -493,15 +493,15 @@ export const CopySecretsSecretTree = ({
       >
         <div className="flex items-center gap-2">
           {searchInput}
-          <TabsList aria-label="Destination preview">
+          <TabsList aria-label="目标预览">
             <TabsTrigger value="all">
-              All{" "}
+              全部{" "}
               <span className="text-xs text-muted">
                 {scopedSecrets.length + scopedFolders.length}
               </span>
             </TabsTrigger>
             <TabsTrigger value="changes">
-              Changes{" "}
+              更改{" "}
               <span className="text-xs text-muted">
                 {changedSecrets.length +
                   scopedFolders.filter((folder) => folder.previewStatus).length}

@@ -343,11 +343,11 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
       <Card>
         <CardHeader>
           <CardTitle>
-            Policies
+            策略
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/pr-workflows" />
           </CardTitle>
           <CardDescription>
-            Implement granular policies for access requests and secrets management
+            为访问请求和密钥管理实施精细化策略
           </CardDescription>
           <CardAction>
             <Tooltip open={addPolicyDisabledReason ? undefined : false}>
@@ -369,7 +369,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                     isDisabled={Boolean(addPolicyDisabledReason)}
                   >
                     <PlusIcon />
-                    Add Policy
+                    添加策略
                   </Button>
                 </span>
               </TooltipTrigger>
@@ -398,8 +398,8 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                   <InputGroupInput
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search policies by name, type, environment or secret path..."
-                    aria-label="Search approval policies"
+                    placeholder="按名称、类型、环境或密钥路径搜索策略..."
+                    aria-label="搜索审批策略"
                   />
                 </InputGroup>
                 <EnvironmentFilterSelect
@@ -410,7 +410,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <IconButton
-                      aria-label="Filter policies"
+                      aria-label="筛选策略"
                       variant={filters.type !== null ? "project" : "outline"}
                     >
                       <FilterIcon />
@@ -420,7 +420,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                     className="max-h-[70vh] thin-scrollbar overflow-y-auto"
                     align="end"
                   >
-                    <DropdownMenuLabel>Policy Type</DropdownMenuLabel>
+                    <DropdownMenuLabel>策略类型</DropdownMenuLabel>
                     <DropdownMenuRadioGroup
                       value={filters.type ?? "all"}
                       onValueChange={(value) =>
@@ -430,12 +430,12 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                         }))
                       }
                     >
-                      <DropdownMenuRadioItem value="all">All Policies</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="all">所有策略</DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value={PolicyType.AccessPolicy}>
-                        Access Policy
+                        访问策略
                       </DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value={PolicyType.ChangePolicy}>
-                        Change Policy
+                        变更策略
                       </DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                   </DropdownMenuContent>
@@ -444,9 +444,9 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
               {isPoliciesError && (
                 <Alert variant="danger">
                   <CircleAlertIcon />
-                  <AlertTitle>Could not load all approval policies</AlertTitle>
+                  <AlertTitle>无法加载所有审批策略</AlertTitle>
                   <AlertDescription>
-                    <span>Retry to restore the complete policy list.</span>
+                    <span>重试以恢复完整的策略列表。</span>
                     <Button
                       size="xs"
                       variant="danger"
@@ -458,7 +458,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                       }}
                     >
                       <RefreshCwIcon />
-                      Retry
+                      重试
                     </Button>
                   </AlertDescription>
                 </Alert>
@@ -466,9 +466,9 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
               {isApproverOptionsError && (
                 <Alert variant="danger">
                   <CircleAlertIcon />
-                  <AlertTitle>Could not load all approver suggestions</AlertTitle>
+                  <AlertTitle>无法加载所有审批人建议</AlertTitle>
                   <AlertDescription>
-                    <span>Enter an exact project member email or retry.</span>
+                    <span>输入准确的项目成员邮箱或重试。</span>
                     <Button
                       size="xs"
                       variant="danger"
@@ -480,7 +480,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                       }}
                     >
                       <RefreshCwIcon />
-                      Retry
+                      重试
                     </Button>
                   </AlertDescription>
                 </Alert>
@@ -493,7 +493,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                         sortDirection={getSortDirection(PolicyOrderBy.Name)}
                         onSortChange={(direction) => handleSort(PolicyOrderBy.Name, direction)}
                       >
-                        Name
+                        名称
                         <ChevronDownIcon className={getSortIconClassName(PolicyOrderBy.Name)} />
                       </TableHead>
                       <TableHead
@@ -502,7 +502,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                           handleSort(PolicyOrderBy.Environment, direction)
                         }
                       >
-                        Environment
+                        环境
                         <ChevronDownIcon
                           className={getSortIconClassName(PolicyOrderBy.Environment)}
                         />
@@ -513,7 +513,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                           handleSort(PolicyOrderBy.SecretPath, direction)
                         }
                       >
-                        Secret Path
+                        密钥路径
                         <ChevronDownIcon
                           className={getSortIconClassName(PolicyOrderBy.SecretPath)}
                         />
@@ -522,7 +522,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                         sortDirection={getSortDirection(PolicyOrderBy.Type)}
                         onSortChange={(direction) => handleSort(PolicyOrderBy.Type, direction)}
                       >
-                        Type
+                        类型
                         <ChevronDownIcon className={getSortIconClassName(PolicyOrderBy.Type)} />
                       </TableHead>
                       <TableHead variant="action" />
@@ -572,9 +572,9 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
               {!isPoliciesLoading && !isPoliciesError && !policies?.length && (
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No Policies Found</EmptyTitle>
+                    <EmptyTitle>未找到策略</EmptyTitle>
                     <EmptyDescription>
-                      Create a policy to require approval for secret changes and access requests.
+                      创建策略，要求对密钥变更和访问请求进行审批。
                     </EmptyDescription>
                   </EmptyHeader>
                   {canCreatePolicies && (
@@ -595,7 +595,7 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
                         }}
                       >
                         <PlusIcon />
-                        Configure Policy
+                        配置策略
                       </Button>
                     </EmptyContent>
                   )}
@@ -609,8 +609,8 @@ export const ApprovalPolicyList = ({ projectId, openAddPolicy, onAddPolicyOpened
               ) && (
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No Policies Match Search</EmptyTitle>
-                    <EmptyDescription>Try adjusting your search or filters.</EmptyDescription>
+                    <EmptyTitle>没有匹配搜索条件的策略</EmptyTitle>
+                    <EmptyDescription>请尝试调整搜索条件或筛选器。</EmptyDescription>
                   </EmptyHeader>
                 </Empty>
               )}

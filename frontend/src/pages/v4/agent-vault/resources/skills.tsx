@@ -135,17 +135,17 @@ const VersionPending = ({
       size="sm"
       media="bare"
       icon="alert"
-      title="Couldn't load this version"
+      title="无法加载此版本"
       actions={
         onRetry ? (
           <Button variant="outline" icon="sync" loading={retrying} onClick={() => onRetry()}>
-            Try again
+            重试
           </Button>
         ) : undefined
       }
     />
   ) : (
-    <Loader label="Loading version" />
+    <Loader label="正在加载版本" />
   );
 
 const SaveActions = ({
@@ -163,7 +163,7 @@ const SaveActions = ({
     {hasChanges && (
       <span className={styles.unsaved}>
         <span className={styles.dot} aria-hidden />
-        Unsaved changes
+        未保存的更改
       </span>
     )}
     <Button
@@ -175,14 +175,14 @@ const SaveActions = ({
       }
       onClick={onDiscard}
     >
-      Discard
+      放弃
     </Button>
     <Button
       variant="primary"
       disabledReason={hasChanges ? undefined : "No changes to save"}
       onClick={onSave}
     >
-      Save version
+      保存版本
     </Button>
   </Inline>
 );
@@ -214,16 +214,16 @@ const OlderVersionAlert = ({
             disabledReason={loaded ? undefined : "Loading this version"}
             onClick={onRollBack}
           >
-            Roll back to this version
+            回滚到此版本
           </Button>
         )}
         <Button variant="outline" size="sm" onClick={onViewLatest}>
-          View latest
+          查看最新
         </Button>
       </Inline>
     }
   >
-    {`You are viewing v${viewed}. Agents get v${latest}.`}
+    {`您当前正在查看 v${viewed}。代理将获取 v${latest}。`}
   </Alert>
 );
 
@@ -374,22 +374,22 @@ export const CreateSkillDialog = ({
           }
           requestDiscard();
         }}
-        title="Create skill"
+        title="创建技能"
         footerStart={
           <Button variant="outline" icon="upload" onClick={() => setUploading(true)}>
-            Upload
+            上传
           </Button>
         }
         completeLabel="Create skill"
         onComplete={complete}
         steps={[
           {
-            title: "Skill",
+            title: "技能",
             validate,
             fill: true,
             content: (
               <Stack gap={16} className={styles.createBody}>
-                <Field label="Name" name="name" wide>
+                <Field label="名称" name="name" wide>
                   <Input
                     value={fields.name}
                     maxLength={SKILL_NAME_MAX_LENGTH}
@@ -399,9 +399,9 @@ export const CreateSkillDialog = ({
                   />
                 </Field>
                 <Field
-                  label="Description"
+                  label="描述"
                   name="description"
-                  description="Agents read this to decide when to use the skill."
+                  description="Agent 会读取此说明以决定何时使用该技能。"
                   wide
                 >
                   <Input
@@ -410,7 +410,7 @@ export const CreateSkillDialog = ({
                     onChange={(event) => changeField("description", event.target.value)}
                   />
                 </Field>
-                <Field group label="Files" name="files" error={headerError ?? undefined} wide>
+                <Field group label="文件" name="files" error={headerError ?? undefined} wide>
                   <SkillFilesEditor
                     files={files}
                     selectedPath={selectedPath}
@@ -450,19 +450,19 @@ export const DeleteSkillDialog = ({
   const bundles = skill?.accessBundles ?? [];
   return (
     <AlertDialog open={Boolean(skill)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${skill?.name ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${skill?.name ?? ""}？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {bundles.length
-              ? "Deleting it removes it from every access bundle below, revokes its direct grants and deletes every version. This cannot be undone."
-              : "This skill isn't in any access bundle. Its direct grants are revoked and every version of it is deleted. This cannot be undone."}
+              ? "删除后会将其从下方的所有访问包中移除、吊销其直接授权并删除所有版本。此操作无法撤销。"
+              : "此技能未包含在任何访问包中。其直接授权将被吊销，且所有版本都将被删除。此操作无法撤销。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {bundles.length > 0 && (
           <List
-            label="Access bundles"
-            title={`Used by ${bundles.length} access bundle${bundles.length === 1 ? "" : "s"}`}
+            label="访问包"
+            title={`正被 ${bundles.length} 个访问包${bundles.length === 1 ? "" : "s"}使用`}
             variant="framed"
             size="sm"
           >
@@ -478,7 +478,7 @@ export const DeleteSkillDialog = ({
           </List>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -493,7 +493,7 @@ export const DeleteSkillDialog = ({
               }
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -521,7 +521,7 @@ const SkillVersionsTable = ({
   const columns: DataTableColumn<TAgentVaultSkillVersion>[] = [
     {
       id: "version",
-      header: "Version",
+      header: "版本",
       width: 96,
       render: (version) => (
         <Button
@@ -536,20 +536,20 @@ const SkillVersionsTable = ({
     },
     {
       id: "created",
-      header: "Published",
+      header: "已发布",
       grow: true,
       render: (version) => <DateCell value={version.createdAt} />
     },
     {
       id: "files",
-      header: "Files",
+      header: "文件",
       width: 72,
       align: "end",
       render: (version) => <span>{version.fileCount}</span>
     },
     {
       id: "size",
-      header: "Size",
+      header: "大小",
       width: 96,
       align: "end",
       render: (version) => <Meta>{formatSkillBytes(version.sizeBytes)}</Meta>
@@ -557,7 +557,7 @@ const SkillVersionsTable = ({
   ];
   return (
     <DataTable
-      label={`Versions of ${skill.name}`}
+      label={`${skill.name} 的版本`}
       rows={versions}
       columns={columns}
       getRowId={(version) => version.id}
@@ -582,7 +582,7 @@ const SkillVersionHistorySheet = ({
   <Sheet open={open} onOpenChange={onOpenChange}>
     <SheetContent size="md">
       <SheetHeader>
-        <SheetTitle>Version history</SheetTitle>
+        <SheetTitle>版本历史</SheetTitle>
       </SheetHeader>
       <SheetBody>
         <SkillVersionsTable {...props} />
@@ -609,20 +609,20 @@ const RollBackSkillDialog = ({
     <AlertDialog open={version !== undefined} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Roll back to v${version ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要回滚到 v${version ?? ""} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Its files are published as a new version, and agents get them the next time they start.
+            其文件将发布为新版本，Agent 将在下次启动时获取它们。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             onClick={async () => {
               if (version === undefined) return;
               try {
                 const result = await restore.mutateAsync({ skillId: skill.id, version });
                 if (result.unchanged)
-                  toast({ tone: "neutral", title: "This version already matches the latest." });
+                  toast({ tone: "neutral", title: "此版本已是最新版本。" });
                 else
                   saved(`Rolled ${skill.name} back to v${version} as v${result.version.version}`);
                 onRolledBack();
@@ -632,7 +632,7 @@ const RollBackSkillDialog = ({
               onClose();
             }}
           >
-            Roll back
+            回滚
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -668,14 +668,14 @@ const SkillOptionsMenu = ({
         layout="trigger"
         disabledReason={locked ? "Save or discard your changes first" : undefined}
       >
-        Options
+        选项
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="start">
       {canUpload && (
         <DropdownMenuItem onSelect={onUpload}>
           <Icon name="upload" />
-          Upload new version
+          上传新版本
         </DropdownMenuItem>
       )}
       <DropdownMenuItem
@@ -683,12 +683,12 @@ const SkillOptionsMenu = ({
         onSelect={() => version && downloadSkillVersion(skillName, version)}
       >
         <Icon name="download" />
-        {version && isOlder ? `Download v${version.version}` : "Download"}
+        {version && isOlder ? `下载 v${version.version}` : "下载"}
       </DropdownMenuItem>
       {onVersionHistory && (
         <DropdownMenuItem onSelect={onVersionHistory}>
           <Icon name="history" />
-          Version history
+          版本历史
         </DropdownMenuItem>
       )}
       {canDelete && (
@@ -696,7 +696,7 @@ const SkillOptionsMenu = ({
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={onDelete}>
             <Icon name="trash" />
-            Delete skill
+            删除技能
           </DropdownMenuItem>
         </>
       )}
@@ -820,7 +820,7 @@ const SkillSheetEditor = ({
       if (unchanged)
         toast({
           tone: "neutral",
-          title: `No changes. Version ${version.version} already has these files.`
+          title: `无变更。版本 ${version.version} 已包含这些文件。`
         });
       else saved(`Saved version ${version.version} of ${skill.name}`);
       setConflict(undefined);
@@ -962,17 +962,17 @@ const SkillSheetBody = ({ skillId, ...props }: TSkillSheetProps & { skillId: str
     error,
     refetch
   } = useV4Adapter("agentVaultResources").useSkill(props.projectId, skillId);
-  if (isPending) return <Loader size="page" label="Loading skill" />;
+  if (isPending) return <Loader size="page" label="正在加载技能" />;
   if (!skill && error && !(axios.isAxiosError(error) && error.response?.status === 404))
     return (
       <SheetBody>
         <EmptyState
           icon="alert"
-          title="Couldn't load this skill"
+          title="无法加载此技能"
           actions={
             refetch ? (
               <Button variant="outline" onClick={() => refetch()}>
-                Try again
+                重试
               </Button>
             ) : undefined
           }
@@ -984,8 +984,8 @@ const SkillSheetBody = ({ skillId, ...props }: TSkillSheetProps & { skillId: str
       <SheetBody>
         <EmptyState
           icon="book"
-          title="Skill not found"
-          description="This skill was deleted, or you don't have access to it."
+          title="未找到技能"
+          description="此技能已被删除，或您没有访问权限。"
         />
       </SheetBody>
     );

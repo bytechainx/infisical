@@ -40,25 +40,25 @@ export const AccessVolumeCard = ({ projectId }: { projectId: string }) => {
       <EmptyState
         size="sm"
         icon="alert-c"
-        title="Couldn't load access volume"
-        description={errorMessage(error) ?? "Try again in a moment."}
+        title="无法加载访问量"
+        description={errorMessage(error) ?? "请稍后再试。"}
       />
     );
   else if (totalRequests === 0)
-    body = <EmptyState size="sm" icon="activity" title="No secret reads in the past 7 days" />;
+    body = <EmptyState size="sm" icon="activity" title="过去 7 天内无密钥读取记录" />;
   else
     body = (
       <Stack gap={16}>
         <AccessVolumeChart data={chartData} valueLabel="Reads" />
         <DataTable<Actor>
-          label="Top readers"
+          label="高频读取者"
           rows={topActors}
           getRowId={(actor) => `${actor.type}:${actor.name}`}
           rowLabel={(actor) => actor.name}
           columns={[
             {
               id: "name",
-              header: "Top Readers",
+              header: "高频读取者",
               primary: true,
               grow: true,
               wrap: true,
@@ -75,7 +75,7 @@ export const AccessVolumeCard = ({ projectId }: { projectId: string }) => {
             },
             {
               id: "count",
-              header: "Reads",
+              header: "读取",
               width: 112,
               align: "end",
               text: (actor) => actor.count.toLocaleString(),
@@ -87,7 +87,7 @@ export const AccessVolumeCard = ({ projectId }: { projectId: string }) => {
     );
 
   return (
-    <Card title="Secret Access Volume" description="Past 7 days">
+    <Card title="密钥访问量" description="过去 7 天">
       {body}
     </Card>
   );

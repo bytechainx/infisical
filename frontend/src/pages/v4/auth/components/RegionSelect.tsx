@@ -6,8 +6,8 @@ import { isInfisicalCloud } from "@app/helpers/platform";
 import styles from "../auth.module.css";
 
 const REGIONS = [
-  { value: "us", label: "US", description: "Hosted in Virginia, USA" },
-  { value: "eu", label: "EU", description: "Hosted in Frankfurt, Germany" }
+  { value: "us", label: "美国", description: "托管于美国弗吉尼亚" },
+  { value: "eu", label: "欧盟", description: "托管于德国法兰克福" }
 ];
 
 export const RegionSelect = () => {
@@ -33,7 +33,7 @@ export const RegionSelect = () => {
   return (
     <span className={styles.region}>
       <Select
-        aria-label="Region"
+        aria-label="区域"
         size="sm"
         align="end"
         value={current}

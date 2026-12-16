@@ -33,12 +33,12 @@ const neonInputFields = {
   projectId: z
     .string()
     .trim()
-    .min(1, "Project ID is required")
-    .regex(NEON_RESOURCE_ID_REGEX, "Must be a valid Neon project ID"),
+    .min(1, "项目 ID 为必填项")
+    .regex(NEON_RESOURCE_ID_REGEX, "必须是有效的 Neon 项目 ID"),
   leaseType: z.nativeEnum(NeonLeaseType),
   branchId: z.string().trim().optional(),
   parentBranchId: z.string().trim().optional(),
-  databaseName: z.string().trim().min(1, "Database is required").max(63),
+  databaseName: z.string().trim().min(1, "必须填写数据库").max(63),
   roleName: z.string().trim().optional(),
   pooled: z.boolean(),
   resetRolePassword: z.boolean(),
@@ -71,7 +71,7 @@ const refineNeonInputs = (
 };
 
 const neonCreateInputsSchema = z
-  .object({ ...neonInputFields, apiKey: z.string().trim().min(1, "API key is required") })
+  .object({ ...neonInputFields, apiKey: z.string().trim().min(1, "API 密钥为必填项") })
   .superRefine(refineNeonInputs);
 
 // the stored API key is never sent back to the browser, so a blank key on edit keeps it

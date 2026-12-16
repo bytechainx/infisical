@@ -106,7 +106,7 @@ export const DynamicSecretLease = ({
     handlePopUpClose("deleteSecret");
     createNotification({
       type: "success",
-      text: isForced ? "Lease deleted" : "Lease revoked"
+      text: isForced ? "租约已删除" : "租约已吊销"
     });
   };
 
@@ -134,16 +134,16 @@ export const DynamicSecretLease = ({
         {isLeaseError && (
           <Alert variant="danger">
             <CircleXIcon />
-            <AlertTitle>Could not load leases.</AlertTitle>
+            <AlertTitle>无法加载租约。</AlertTitle>
             <AlertDescription>
-              Try loading the dynamic secret leases again.
+              请尝试重新加载动态密钥租约。
               <AlertAction>
                 <Button
                   variant="outline"
                   size="xs"
                   onClick={() => refetchLeases().catch(() => undefined)}
                 >
-                  Retry
+                  重试
                 </Button>
               </AlertAction>
             </AlertDescription>
@@ -153,9 +153,9 @@ export const DynamicSecretLease = ({
         {!isLeaseError && !isLeaseLoading && leases?.length === 0 && (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>No leases found</EmptyTitle>
+              <EmptyTitle>未找到租约</EmptyTitle>
               <EmptyDescription>
-                Provision a lease to generate temporary credentials from this dynamic secret.
+                预配租约以从此动态密钥生成临时凭据。
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
@@ -170,7 +170,7 @@ export const DynamicSecretLease = ({
                     onClick={onClickNewLease}
                     isDisabled={!isAllowed}
                   >
-                    New Lease
+                    新建租约
                   </Button>
                 )}
               </ProjectPermissionCan>
@@ -182,9 +182,9 @@ export const DynamicSecretLease = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Lease ID</TableHead>
-                <TableHead>Expires At</TableHead>
-                <TableHead variant="action" aria-label="Actions" />
+                <TableHead>租约 ID</TableHead>
+                <TableHead>到期时间</TableHead>
+                <TableHead variant="action" aria-label="操作" />
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -213,13 +213,13 @@ export const DynamicSecretLease = ({
                             <button
                               type="button"
                               className="ml-2 inline-flex shrink-0 rounded-xs text-warning outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                              aria-label="Lease warning"
+                              aria-label="租约警告"
                             >
                               <TriangleAlertIcon className="size-4" />
                             </button>
                           </TooltipTrigger>
                           <TooltipContent>
-                            {statusDetails || status || "Lease warning"}
+                            {statusDetails || status || "租约警告"}
                           </TooltipContent>
                         </Tooltip>
                       )}
@@ -248,7 +248,7 @@ export const DynamicSecretLease = ({
                         >
                           {(isAllowed) => (
                             <IconButton
-                              aria-label="Renew lease"
+                              aria-label="续订租约"
                               variant="ghost-muted"
                               size="xs"
                               isDisabled={!isAllowed}
@@ -267,7 +267,7 @@ export const DynamicSecretLease = ({
                       >
                         {(isAllowed) => (
                           <IconButton
-                            aria-label="Revoke lease"
+                            aria-label="撤销租约"
                             variant="ghost-muted"
                             size="xs"
                             isDisabled={!isAllowed}
@@ -286,7 +286,7 @@ export const DynamicSecretLease = ({
                         >
                           {(isAllowed) => (
                             <IconButton
-                              aria-label="Force delete lease"
+                              aria-label="强制删除租约"
                               variant="danger"
                               size="xs"
                               isDisabled={!isAllowed}
@@ -311,7 +311,7 @@ export const DynamicSecretLease = ({
       {!isLeaseLoading && !isLeaseError && Boolean(leases?.length) && (
         <DialogFooter>
           <Button onClick={onClose} variant="ghost" size="sm">
-            Close
+            关闭
           </Button>
           <ProjectPermissionCan
             I={ProjectPermissionDynamicSecretActions.Lease}
@@ -319,7 +319,7 @@ export const DynamicSecretLease = ({
           >
             {(isAllowed) => (
               <Button onClick={onClickNewLease} variant="project" size="sm" isDisabled={!isAllowed}>
-                New Lease
+                新建租约
               </Button>
             )}
           </ProjectPermissionCan>
@@ -332,8 +332,8 @@ export const DynamicSecretLease = ({
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Renew Lease</DialogTitle>
-            <DialogDescription>Extend this lease by a new TTL.</DialogDescription>
+            <DialogTitle>续订租约</DialogTitle>
+            <DialogDescription>使用新的 TTL 延长此租约。</DialogDescription>
           </DialogHeader>
           <RenewDynamicSecretLease
             onClose={() => handlePopUpClose("renewSecret")}
@@ -361,22 +361,22 @@ export const DynamicSecretLease = ({
               <Trash2Icon />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              {selectedLease?.isForced ? "Force Delete Lease?" : "Revoke Lease?"}
+              {selectedLease?.isForced ? "确定要强制删除租约吗？" : "确定要撤销租约吗？"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {selectedLease?.isForced
-                ? "This removes the lease from Infisical without revoking it in the external provider. This cannot be undone."
-                : "This revokes the temporary credentials and deletes the lease. This cannot be undone."}
+                ? "此操作将从 Infisical 中移除该租约，而不会在外部提供商中吊销它。此操作无法撤销。"
+                : "此操作将吊销临时凭据并删除该租约。此操作无法撤销。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
             inputProps={{
-              placeholder: "Type delete here"
+              placeholder: "在此输入 delete"
             }}
             onConfirm={handleDeleteConfirmation}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -384,7 +384,7 @@ export const DynamicSecretLease = ({
                 handleDeleteConfirmation();
               }}
             >
-              {selectedLease?.isForced ? "Force Delete" : "Revoke"}
+              {selectedLease?.isForced ? "强制删除" : "撤销"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

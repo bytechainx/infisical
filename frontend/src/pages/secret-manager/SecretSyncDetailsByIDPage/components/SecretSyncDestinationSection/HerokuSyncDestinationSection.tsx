@@ -13,11 +13,11 @@ export const HerokuSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>App Name</DetailLabel>
+        <DetailLabel>应用名称</DetailLabel>
         <DetailValue>{appName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>App ID</DetailLabel>
+        <DetailLabel>应用 ID</DetailLabel>
         <DetailValue>{app}</DetailValue>
       </Detail>
     </>

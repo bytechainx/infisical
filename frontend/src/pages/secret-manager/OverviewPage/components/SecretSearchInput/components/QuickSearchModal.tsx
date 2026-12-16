@@ -102,18 +102,18 @@ type ResourceType =
 const QUICK_SEARCH_PER_PAGE_OPTIONS = [25, 50, 100];
 
 const QUICK_SEARCH_RESOURCE_TYPES: ResourceTypeOption[] = [
-  { type: RowType.Folder, label: "Folders", icon: <FolderIcon className="text-folder" /> },
+  { type: RowType.Folder, label: "文件夹", icon: <FolderIcon className="text-folder" /> },
   {
     type: RowType.DynamicSecret,
-    label: "Dynamic Secrets",
+    label: "动态密钥",
     icon: <FingerprintIcon className="text-dynamic-secret" />
   },
   {
     type: RowType.SecretRotation,
-    label: "Secret Rotations",
+    label: "密钥轮换",
     icon: <RefreshCw className="text-secret-rotation" />
   },
-  { type: RowType.Secret, label: "Secrets", icon: <KeyIcon className="text-secret" /> }
+  { type: RowType.Secret, label: "密钥", icon: <KeyIcon className="text-secret" /> }
 ];
 
 const QUICK_SEARCH_SKELETON_ROWS = [
@@ -129,7 +129,7 @@ const QUICK_SEARCH_SKELETON_ROWS = [
 
 // Mirrors QuickSearchEnvTable's heading + column layout so results swap in without shifting
 const QuickSearchResultsSkeleton = () => (
-  <div role="status" aria-label="Loading search results">
+  <div role="status" aria-label="正在加载搜索结果">
     <div className="mb-2 flex h-5 items-center">
       <Skeleton className="h-3.5 w-28" />
     </div>
@@ -137,9 +137,9 @@ const QuickSearchResultsSkeleton = () => (
       <TableHeader>
         <TableRow>
           <TableHead className="w-8" />
-          <TableHead className="min-w-60">Name</TableHead>
-          <TableHead className="min-w-36">Location</TableHead>
-          <TableHead className="min-w-56">Metadata</TableHead>
+          <TableHead className="min-w-60">名称</TableHead>
+          <TableHead className="min-w-36">位置</TableHead>
+          <TableHead className="min-w-56">元数据</TableHead>
           <TableHead className="w-24" />
         </TableRow>
       </TableHeader>
@@ -519,8 +519,8 @@ const Content = ({
   const noResultsEmpty = (
     <Empty className="border">
       <EmptyHeader>
-        <EmptyTitle>No Matching Resources</EmptyTitle>
-        <EmptyDescription>Try a different search or remove a filter.</EmptyDescription>
+        <EmptyTitle>无匹配的资源</EmptyTitle>
+        <EmptyDescription>请尝试其他搜索词或移除筛选条件。</EmptyDescription>
       </EmptyHeader>
     </Empty>
   );
@@ -533,9 +533,9 @@ const Content = ({
       resultsContent = (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No secrets match these conditions.</EmptyTitle>
+            <EmptyTitle>没有符合这些条件的密钥。</EmptyTitle>
             <EmptyDescription>
-              {`Try removing a condition or switching ALL to ANY. Search checks up to ${metadataData?.searchLimit ?? 100} candidates per metadata query, so results may be incomplete.`}
+              {`请尝试移除某个条件或将“全部 (ALL)”切换为“任意 (ANY)”。每次元数据查询最多检查 ${metadataData?.searchLimit ?? 100} 个候选项，因此结果可能不完整。`}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -626,9 +626,9 @@ const Content = ({
     resultsContent = (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Search Across Folders</EmptyTitle>
+          <EmptyTitle>跨文件夹搜索</EmptyTitle>
           <EmptyDescription>
-            Enter a resource name, select a tag, or add a metadata condition.
+            输入资源名称、选择标签或添加元数据条件。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -645,10 +645,10 @@ const Content = ({
       }`}
     >
       <h3 id="quick-search-filters-heading" className="sr-only">
-        Search filters
+        搜索筛选器
       </h3>
       <ScrollableContent
-        aria-label="Filter options"
+        aria-label="筛选选项"
         outline={false}
         maxHeight="100%"
         containerClassName="min-h-0 flex-1"
@@ -656,7 +656,7 @@ const Content = ({
       >
         {environments.length > 1 && (
           <Field>
-            <FieldLabel htmlFor="quick-search-environments">Environments</FieldLabel>
+            <FieldLabel htmlFor="quick-search-environments">环境</FieldLabel>
             <Combobox
               id="quick-search-environments"
               multiple
@@ -668,15 +668,15 @@ const Content = ({
               }}
               getOptionValue={(env) => env.slug}
               getOptionLabel={(env) => env.name}
-              placeholder="All environments"
-              searchPlaceholder="Find environments..."
+              placeholder="所有环境"
+              searchPlaceholder="查找环境..."
               searchAriaLabel="Find environments"
               clearAriaLabel="Clear environment filters"
             />
           </Field>
         )}
         <Field>
-          <FieldLabel htmlFor="quick-search-folder-path">Folder Path</FieldLabel>
+          <FieldLabel htmlFor="quick-search-folder-path">文件夹路径</FieldLabel>
           <QuickSearchFolderPicker
             key={folderEnvironment ?? "all"}
             projectId={projectId}
@@ -692,7 +692,7 @@ const Content = ({
           className="flex flex-col gap-3"
         >
           <FieldLabel asChild>
-            <span id="quick-search-resource-types-label">Resource Types</span>
+            <span id="quick-search-resource-types-label">资源类型</span>
           </FieldLabel>
           <div className="grid grid-cols-2 gap-x-2 gap-y-3">
             {QUICK_SEARCH_RESOURCE_TYPES.map((option) => (
@@ -719,7 +719,7 @@ const Content = ({
           </div>
         </div>
         <Field>
-          <FieldLabel htmlFor="quick-search-tags">Tags</FieldLabel>
+          <FieldLabel htmlFor="quick-search-tags">标签</FieldLabel>
           <Combobox
             id="quick-search-tags"
             multiple
@@ -733,16 +733,16 @@ const Content = ({
             }}
             getOptionValue={(tag) => tag.slug}
             getOptionLabel={(tag) => tag.slug}
-            placeholder="Any tag"
-            searchPlaceholder="Find tags..."
+            placeholder="任意标签"
+            searchPlaceholder="查找标签..."
             searchAriaLabel="Find tags"
             clearAriaLabel="Clear tag filters"
-            emptyMessage="No tags found."
+            emptyMessage="未找到标签。"
           />
         </Field>
         <div className="flex flex-col gap-2">
           <FieldLabel asChild>
-            <span>Metadata</span>
+            <span>元数据</span>
           </FieldLabel>
           <div className="rounded-md border border-border bg-container p-4">
             <SecretMetadataSearchBuilder
@@ -759,10 +759,10 @@ const Content = ({
       </ScrollableContent>
       <div className="flex shrink-0 items-center justify-between gap-2 border-t border-border px-4 py-2">
         <span className="text-xs text-accent">
-          {activeFilterCount} {activeFilterCount === 1 ? "filter" : "filters"}
+          {activeFilterCount} {activeFilterCount === 1 ? "筛选" : "筛选条件"}
         </span>
         <Button variant="ghost" size="sm" onClick={handleResetFilters}>
-          Reset Filters
+          重置筛选条件
         </Button>
       </div>
     </div>
@@ -778,8 +778,8 @@ const Content = ({
           </InputGroupAddon>
           <InputGroupInput
             ref={searchInputRef}
-            aria-label="Search resources"
-            placeholder="Search by resource name, secret metadata or tag..."
+            aria-label="搜索资源"
+            placeholder="按资源名称、密钥元数据或标签搜索..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -789,7 +789,7 @@ const Content = ({
             <SheetTrigger asChild>
               <Button variant="outline" size="sm" className="w-fit">
                 <ListFilterIcon />
-                Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+                筛选条件{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
               </Button>
             </SheetTrigger>
             <SheetContent
@@ -806,14 +806,14 @@ const Content = ({
               }}
             >
               <SheetHeader>
-                <SheetTitle>Filters</SheetTitle>
-                <SheetDescription>Narrow the search results.</SheetDescription>
+                <SheetTitle>筛选条件</SheetTitle>
+                <SheetDescription>缩小搜索结果范围。</SheetDescription>
               </SheetHeader>
               {filtersPanel}
               <SheetFooter className="border-t">
                 <SheetClose asChild>
                   <Button variant="project" className="w-full">
-                    Show Results
+                    显示结果
                   </Button>
                 </SheetClose>
               </SheetFooter>
@@ -822,7 +822,7 @@ const Content = ({
         )}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <ScrollableContent
-            aria-label="Search results"
+            aria-label="搜索结果"
             edgeBehavior="fade"
             outline={false}
             maxHeight="100%"
@@ -838,7 +838,7 @@ const Content = ({
                   <div className="flex items-center gap-3">
                     <ResourceCount secretCount={metadataResultCount} />
                     <span className="text-xs text-accent">
-                      {`Checks up to ${metadataData?.searchLimit ?? 100} candidates per metadata query. Narrow your filters to see the rest.`}
+                      {`每次元数据查询最多检查 ${metadataData?.searchLimit ?? 100} 个候选项。请缩小筛选范围以查看其余项。`}
                     </span>
                   </div>
                 }
@@ -871,7 +871,7 @@ const Content = ({
                     />
                     {(isSearchLimitReached || pageableResultCount < visibleResultCount) && (
                       <span className="text-xs text-accent">
-                        {`Only the first ${searchLimit} matches per resource type can be reached. Narrow your search to see the rest.`}
+                        {`每种资源类型最多仅显示前 ${searchLimit} 个匹配项。请缩小搜索范围以查看其余内容。`}
                       </span>
                     )}
                   </div>
@@ -929,9 +929,9 @@ export const QuickSearchModal = ({
         }}
       >
         <SheetHeader>
-          <SheetTitle>{`Search All Folders${isSingleEnv ? " In Environment" : ""}`}</SheetTitle>
+          <SheetTitle>{`搜索所有文件夹${isSingleEnv ? " In Environment" : ""}`}</SheetTitle>
           <SheetDescription>
-            {`Find resources across folders in ${isSingleEnv ? "this environment" : "your project"}.`}
+            {`在 ${isSingleEnv ? "this environment" : "your project"} 中跨文件夹查找资源。`}
           </SheetDescription>
         </SheetHeader>
         <Content {...props} searchInputRef={searchInputRef} />

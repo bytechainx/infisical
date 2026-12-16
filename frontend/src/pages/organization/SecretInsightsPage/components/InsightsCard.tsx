@@ -143,26 +143,26 @@ export const InsightsCard = ({
     if (isSearching) {
       return {
         icon: <SearchXIcon />,
-        title: "No projects match your search",
-        description: `No project name or slug matches "${search.trim()}".`
+        title: "没有与您的搜索匹配的项目",
+        description: `没有项目名称或 slug 匹配“${search.trim()}”。`
       };
     }
 
     if (data.totalProjects === 0) {
       return {
         icon: <FolderIcon />,
-        title: "No secrets management projects",
-        description: "Create a secrets management project to see its insights here."
+        title: "暂无密钥管理项目",
+        description: "创建密钥管理项目以在此处查看其洞察数据。"
       };
     }
 
     return {
       icon: <CheckIcon />,
-      title: "All projects are healthy",
-      description: `No failed rotations, failed syncs, stale or duplicated secrets across your ${pluralize(
+      title: "所有项目状态正常",
+      description: `您的 ${pluralize(
         data.totalProjects,
         "project"
-      )}. New issues will appear here as they are detected.`,
+      )} 中没有失败的轮换、失败的同步、过期或重复的密钥。检测到新问题时将显示在此处。`,
       mediaClassName: "rounded-full"
     };
   };
@@ -172,13 +172,13 @@ export const InsightsCard = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Insights</CardTitle>
+        <CardTitle>洞察</CardTitle>
         <CardDescription>{getDescription()}</CardDescription>
         <CardAction className="flex items-center gap-2">
           <Tabs value={view} onValueChange={(next) => setView(next as InsightsView)}>
             <TabsList variant="filled">
-              <TabsTrigger value={InsightsView.NeedsAttention}>Needs Attention</TabsTrigger>
-              <TabsTrigger value={InsightsView.AllProjects}>All Projects</TabsTrigger>
+              <TabsTrigger value={InsightsView.NeedsAttention}>需要注意</TabsTrigger>
+              <TabsTrigger value={InsightsView.AllProjects}>所有项目</TabsTrigger>
             </TabsList>
           </Tabs>
           <InputGroup className="w-64">
@@ -186,7 +186,7 @@ export const InsightsCard = ({
               <SearchIcon />
             </InputGroupAddon>
             <InputGroupInput
-              placeholder="Search projects..."
+              placeholder="搜索项目..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -210,10 +210,10 @@ export const InsightsCard = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Project</TableHead>
-                <TableHead>Issues</TableHead>
-                <TableHead className="text-right">Stale Secrets</TableHead>
-                <TableHead className="text-right">Total Secrets</TableHead>
+                <TableHead>项目</TableHead>
+                <TableHead>问题</TableHead>
+                <TableHead className="text-right">陈旧密钥</TableHead>
+                <TableHead className="text-right">密钥总数</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -261,13 +261,13 @@ export const InsightsCard = ({
               onLoadMore();
             }}
           >
-            Show More Projects
+            显示更多项目
             <ChevronDownIcon />
           </Button>
         )}
         {!isSearching && !hasMore && filtered.length > COLLAPSED_ROW_COUNT && (
           <Button variant="ghost" size="xs" onClick={() => setShowAll((prev) => !prev)}>
-            {showAll ? "Show Fewer" : "Show More"}
+            {showAll ? "显示更少" : "显示更多"}
             {showAll ? <ChevronUpIcon /> : <ChevronDownIcon />}
           </Button>
         )}

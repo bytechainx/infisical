@@ -23,9 +23,9 @@ export const DatadogApiKeyRotationParametersFields = () => {
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip
             htmlFor="datadog-api-key-name"
-            tooltip="The name for the generated Datadog API key"
+            tooltip="生成的 Datadog API 密钥的名称"
           >
-            Key Name
+            密钥名称
           </FieldLabelWithTooltip>
           <Input
             ref={ref}
@@ -33,7 +33,7 @@ export const DatadogApiKeyRotationParametersFields = () => {
             value={value}
             onBlur={onBlur}
             onChange={onChange}
-            placeholder="Infisical Rotated API Key"
+            placeholder="Infisical 已轮换的 API 密钥"
             maxLength={DATADOG_API_KEY_NAME_MAX_LENGTH}
             isError={Boolean(error)}
           />

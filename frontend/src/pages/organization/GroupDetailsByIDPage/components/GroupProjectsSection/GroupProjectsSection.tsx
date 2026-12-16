@@ -64,7 +64,7 @@ export const GroupProjectsSection = ({ groupId, hideAddToProject = false }: Prop
     });
 
     createNotification({
-      text: `Successfully removed the group from ${projectName}`,
+      text: `已成功从 ${projectName} 中移除用户组`,
       type: "success"
     });
 
@@ -75,8 +75,8 @@ export const GroupProjectsSection = ({ groupId, hideAddToProject = false }: Prop
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Products</CardTitle>
-          <CardDescription>Manage the products and projects this group can access</CardDescription>
+          <CardTitle>产品</CardTitle>
+          <CardDescription>管理此用户组可以访问的产品和项目</CardDescription>
           <CardAction>
             {!hideAddToProject && (
               <OrgPermissionCan I={OrgPermissionGroupActions.Edit} a={OrgPermissionSubjects.Groups}>
@@ -90,7 +90,7 @@ export const GroupProjectsSection = ({ groupId, hideAddToProject = false }: Prop
                     variant="outline"
                   >
                     <PlusIcon />
-                    Add to Product
+                    添加到产品
                   </Button>
                 )}
               </OrgPermissionCan>
@@ -108,7 +108,7 @@ export const GroupProjectsSection = ({ groupId, hideAddToProject = false }: Prop
       <AddToProductDialog
         isOpen={popUp.addGroupToProduct.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("addGroupToProduct", isOpen)}
-        title="Add Group to Product"
+        title="将用户组添加到产品"
         actorLabel="group"
         memberProjectIds={assignedProjects?.projects.map(({ id }) => id)}
         isMembershipsLoading={isAssignedProjectsLoading}
@@ -124,10 +124,8 @@ export const GroupProjectsSection = ({ groupId, hideAddToProject = false }: Prop
       />
       <ConfirmationAlertDialog
         isOpen={popUp.removeProjectFromGroup.isOpen}
-        title={`Are you sure you want to remove the group from ${
-          (popUp?.removeProjectFromGroup?.data as { projectName: string })?.projectName || ""
-        }?`}
-        description="This action is irreversible."
+        title={`确定要从 ${(popUp?.removeProjectFromGroup?.data as { projectName: string })?.projectName || ""} 中移除该用户组吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("removeProjectFromGroup", isOpen)}
         confirmKey="confirm"
         onConfirm={() => {

@@ -41,7 +41,7 @@ export const SecretMetadataSearchBuilder = ({
     <div className="flex flex-col gap-3">
       <div
         role="group"
-        aria-label="Match metadata conditions"
+        aria-label="匹配元数据条件"
         className="inline-flex w-fit rounded-md border border-border p-0.5"
       >
         {(["all", "any"] as const).map((option) => (
@@ -49,7 +49,7 @@ export const SecretMetadataSearchBuilder = ({
             key={option}
             type="button"
             aria-pressed={match === option}
-            aria-label={`Match ${option} conditions`}
+            aria-label={`匹配 ${option} 个条件`}
             onClick={() => onChangeMatch(option)}
             className={cn(
               "h-6 rounded px-2 text-xs font-medium transition-colors",
@@ -66,12 +66,12 @@ export const SecretMetadataSearchBuilder = ({
             <div className="flex flex-col gap-2">
               <div className="flex items-end gap-1">
                 <Field className="min-w-0 flex-1">
-                  <FieldLabel htmlFor={`metadata-key-${condition.id}`}>Key</FieldLabel>
+                  <FieldLabel htmlFor={`metadata-key-${condition.id}`}>密钥</FieldLabel>
                   <Input
                     id={`metadata-key-${condition.id}`}
-                    aria-label={`Metadata key ${index + 1}`}
+                    aria-label={`元数据键 ${index + 1}`}
                     className="font-mono"
-                    placeholder="e.g. owner"
+                    placeholder="例如 owner"
                     value={condition.key}
                     onChange={(e) => onUpdateCondition(condition.id, { key: e.target.value })}
                   />
@@ -81,7 +81,7 @@ export const SecretMetadataSearchBuilder = ({
                     variant="ghost"
                     size="sm"
                     className="mb-0.5 flex-none text-accent hover:text-danger"
-                    aria-label={`Remove condition ${index + 1}`}
+                    aria-label={`移除条件 ${index + 1}`}
                     onClick={() => onRemoveCondition(condition.id)}
                   >
                     <XIcon />
@@ -90,17 +90,17 @@ export const SecretMetadataSearchBuilder = ({
               </div>
               <div className="flex items-center gap-2">
                 <span className="flex h-9 shrink-0 items-center rounded-md border border-border bg-foreground/5 px-3 text-sm text-foreground">
-                  is
+                  是
                 </span>
                 <Field className="min-w-0 flex-1">
                   <FieldLabel className="sr-only" htmlFor={`metadata-value-${condition.id}`}>
-                    Value
+                    值
                   </FieldLabel>
                   <Input
                     id={`metadata-value-${condition.id}`}
-                    aria-label={`Metadata value ${index + 1}`}
+                    aria-label={`元数据值 ${index + 1}`}
                     className="font-mono"
-                    placeholder="e.g. security"
+                    placeholder="例如 security"
                     value={condition.value}
                     onChange={(e) => onUpdateCondition(condition.id, { value: e.target.value })}
                   />
@@ -110,7 +110,7 @@ export const SecretMetadataSearchBuilder = ({
             {index < conditions.length - 1 && (
               <div className="flex w-full items-center gap-2">
                 <Separator className="min-w-0 flex-1" />
-                <span className="text-xs text-accent">{match === "all" ? "AND" : "OR"}</span>
+                <span className="text-xs text-accent">{match === "all" ? "和" : "或"}</span>
                 <Separator className="min-w-0 flex-1" />
               </div>
             )}
@@ -121,11 +121,11 @@ export const SecretMetadataSearchBuilder = ({
       <div className="flex items-center justify-between gap-1">
         <Button variant="ghost" size="sm" onClick={onAddCondition}>
           <PlusIcon />
-          Add Condition
+          添加条件
         </Button>
         {conditions.length > 0 && (
           <Button variant="ghost" size="xs" onClick={onClear}>
-            Clear
+            清除
           </Button>
         )}
       </div>

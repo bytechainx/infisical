@@ -211,7 +211,7 @@ export const CaCrossSignedCertImportDialog = ({
         certificateChain
       });
       createNotification({
-        text: isReplace ? "Cross-signed certificate replaced" : "Cross-signed certificate imported",
+        text: isReplace ? "已替换交叉签名证书" : "已导入交叉签名证书",
         type: "success"
       });
       close();
@@ -225,7 +225,7 @@ export const CaCrossSignedCertImportDialog = ({
       return (
         <Alert variant="danger">
           <CircleXIcon />
-          <AlertTitle>Couldn&apos;t import this certificate</AlertTitle>
+          <AlertTitle>无法导入此证书</AlertTitle>
           <AlertDescription>{serverError}</AlertDescription>
         </Alert>
       );
@@ -237,9 +237,9 @@ export const CaCrossSignedCertImportDialog = ({
       return (
         <Alert variant="danger">
           <CircleXIcon />
-          <AlertTitle>Couldn&apos;t read this certificate</AlertTitle>
+          <AlertTitle>无法读取此证书</AlertTitle>
           <AlertDescription>
-            Paste a PEM certificate that starts with -----BEGIN CERTIFICATE-----.
+            请粘贴以 -----BEGIN CERTIFICATE----- 开头的 PEM 证书。
           </AlertDescription>
         </Alert>
       );
@@ -259,7 +259,7 @@ export const CaCrossSignedCertImportDialog = ({
           {check.isPassed ? <CircleCheckIcon /> : <CircleXIcon />}
           <AlertTitle>{getTitle()}</AlertTitle>
           <AlertDescription>
-            {check.isFixedByCsr && <p>Have the old CA sign the CSR from this CA.</p>}
+            {check.isFixedByCsr && <p>让旧 CA 签名来自此 CA 的 CSR。</p>}
             <ul className="flex flex-col gap-1">
               {check.items.map((item) => (
                 <li
@@ -280,11 +280,10 @@ export const CaCrossSignedCertImportDialog = ({
         {check.isPassed && isReplace && check.notYetValidFrom && (
           <Alert variant="warning">
             <TriangleAlertIcon />
-            <AlertTitle>Not valid until {check.notYetValidFrom}</AlertTitle>
+            <AlertTitle>在此之前无效 {check.notYetValidFrom}</AlertTitle>
             <AlertDescription>
-              Replacing removes the current cross-signed certificate now. Until{" "}
-              {check.notYetValidFrom}, new certificates from this CA and the CAs under it won&apos;t
-              carry one, so clients that only trust the old root won&apos;t trust them.
+              替换操作将立即移除当前的交叉签名证书。在{" "}
+              {check.notYetValidFrom}，由此 CA 及其下级 CA 签发的新证书将不再携带该信息，因此仅信任旧根证书的客户端将不再信任它们。
             </AlertDescription>
           </Alert>
         )}
@@ -299,9 +298,9 @@ export const CaCrossSignedCertImportDialog = ({
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent isPending={isSubmitting}>
           <DialogHeader>
-            <DialogTitle>{action} Cross-Signed Certificate</DialogTitle>
+            <DialogTitle>{action} 交叉签名证书</DialogTitle>
             <DialogDescription>
-              Paste the certificate your old CA signed from this CA&apos;s CSR.
+              粘贴您的旧 CA 根据此 CA 的 CSR 签发的证书。
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -313,7 +312,7 @@ export const CaCrossSignedCertImportDialog = ({
                   render={({ field }) => (
                     <Field>
                       <FieldLabel htmlFor="cross-signed-certificate">
-                        Certificate <span className="text-danger">*</span>
+                        证书 <span className="text-danger">*</span>
                       </FieldLabel>
                       <TextArea
                         {...field}
@@ -335,7 +334,7 @@ export const CaCrossSignedCertImportDialog = ({
                   render={({ field }) => (
                     <Field>
                       <FieldLabel htmlFor="cross-signed-certificate-chain">
-                        Certificate Chain <span className="text-danger">*</span>
+                        证书链 <span className="text-danger">*</span>
                       </FieldLabel>
                       <TextArea
                         {...field}
@@ -350,8 +349,8 @@ export const CaCrossSignedCertImportDialog = ({
                       />
                       <FieldDescription>
                         {isReplace && currentCertificateChain
-                          ? "Prefilled with the current chain. Replace it if a different CA signed the new certificate."
-                          : "The old CA's certificates, starting with the CA that signed the cross-signed certificate and ending with its root. If the old root signed it directly, paste the old root's certificate."}
+                          ? "已预填当前证书链。如果新证书由其他 CA 签发，请将其替换。"
+                          : "旧 CA 的证书，从签署交叉签名证书的 CA 开始，到其根 CA 结束。如果由旧根 CA 直接签署，请粘贴旧根 CA 的证书。"}
                       </FieldDescription>
                     </Field>
                   )}
@@ -367,7 +366,7 @@ export const CaCrossSignedCertImportDialog = ({
               isDisabled={isSubmitting}
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="project"
@@ -385,8 +384,8 @@ export const CaCrossSignedCertImportDialog = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="The certificate you pasted will be lost."
+        title="放弃更改？"
+        description="您粘贴的证书将会丢失。"
       />
     </>
   );

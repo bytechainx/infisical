@@ -186,7 +186,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
     if (currentProject.version === ProjectVersion.V1) {
       createNotification({
         type: "error",
-        text: "Please upgrade your project to invite new members to the project."
+        text: "请升级您的项目以邀请新成员加入该项目。"
       });
     } else {
       await addUserToProject({
@@ -198,7 +198,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
       });
     }
     createNotification({
-      text: `Successfully added user to ${projectsHidden ? productLabel : "the project"}`,
+      text: `已成功将用户添加到 ${projectsHidden ? productLabel : "the project"}`,
       type: "success"
     });
     handlePopUpToggle("addMember", false);
@@ -260,7 +260,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
         <DialogHeader>
           <DialogTitle>
             {projectsHidden
-              ? `Add Members to ${productLabel}`
+              ? `向 ${productLabel} 添加成员`
               : (t("section.members.add-dialog.add-member-to-project") as string)}
           </DialogTitle>
           <DialogDescription>{t("section.members.add-dialog.user-will-email")}</DialogDescription>
@@ -269,18 +269,18 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
           {!canAddMembers && (
             <Alert variant="warning">
               <CircleAlertIcon />
-              <AlertTitle>Permission required</AlertTitle>
+              <AlertTitle>需要权限</AlertTitle>
               <AlertDescription>
-                You don&apos;t have permission to add users to this {productLabel.toLowerCase()}.
+                您没有权限将用户添加到此 {productLabel.toLowerCase()}.
               </AlertDescription>
             </Alert>
           )}
           {hasReferenceDataError && (
             <Alert variant="danger">
               <CircleAlertIcon />
-              <AlertTitle>Could not load member options</AlertTitle>
+              <AlertTitle>无法加载成员选项</AlertTitle>
               <AlertDescription>
-                <span>Retry to load eligible users and roles.</span>
+                <span>重试以加载符合条件的用户和角色。</span>
                 <Button
                   size="xs"
                   variant="danger"
@@ -291,7 +291,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                   }
                 >
                   <RefreshCwIcon />
-                  Retry
+                  重试
                 </Button>
               </AlertDescription>
             </Alert>
@@ -302,7 +302,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
             render={({ field }) => (
               <Field>
                 <FieldLabel className="sr-only">
-                  {`Invite users to ${productLabel.toLowerCase()}`}
+                  {`邀请用户加入 ${productLabel.toLowerCase()}`}
                 </FieldLabel>
                 <FieldContent>
                   {canInviteNewMembers ? (
@@ -310,8 +310,8 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                       listFooter={
                         projectInviteList.list.length ? undefined : (
                           <>
-                            All organization members are already assigned to{" "}
-                            {projectsHidden ? productLabel : "this project"}.
+                            所有组织成员均已分配给{" "}
+                            {projectsHidden ? productLabel : "此项目"}.
                           </>
                         )
                       }
@@ -326,7 +326,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                           isValidEmail(input) &&
                           !projectInviteList.knownUsernames.has(input)
                       }}
-                      placeholder="Add one or more users..."
+                      placeholder="添加一个或多个用户..."
                       searchAriaLabel="Search users"
                       multiple
                       name="members"
@@ -341,7 +341,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                     />
                   ) : (
                     <Combobox
-                      placeholder="Add one or more users..."
+                      placeholder="添加一个或多个用户..."
                       searchAriaLabel="Search users"
                       multiple
                       name="members"
@@ -365,12 +365,12 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
             name="projectRoleSlugs"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel className="sr-only">Select roles</FieldLabel>
+                <FieldLabel className="sr-only">选择角色</FieldLabel>
                 <FieldContent className="flex-row items-center gap-2">
                   <Combobox
                     options={filteredRoles}
                     renderOption={(option) => <RoleOptionContent role={option} />}
-                    placeholder="Select roles..."
+                    placeholder="选择角色..."
                     searchAriaLabel="Search roles"
                     value={value}
                     onValueChange={onChange}
@@ -387,14 +387,14 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                     <TooltipTrigger asChild>
                       <IconButton
                         variant="outline"
-                        aria-label="Refresh roles"
+                        aria-label="刷新角色"
                         isDisabled={isRolesFetching}
                         onClick={() => refetchRoles()}
                       >
                         <RefreshCwIcon className={isRolesFetching ? "animate-spin" : undefined} />
                       </IconButton>
                     </TooltipTrigger>
-                    <TooltipContent>Refresh Roles</TooltipContent>
+                    <TooltipContent>刷新角色</TooltipContent>
                   </Tooltip>
                 </FieldContent>
                 <FieldError>{error?.message}</FieldError>
@@ -404,7 +404,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
           {requesterEmail && projectInviteList.requesterStatus.isProjectUser && (
             <Alert variant="danger">
               <AlertDescription>
-                Requested user is part of {projectsHidden ? productLabel : "the project"}.
+                所请求的用户属于 {projectsHidden ? productLabel : "该项目"}.
               </AlertDescription>
             </Alert>
           )}
@@ -414,7 +414,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
               <Alert>
                 <AlertDescription>
                   <p>
-                    Assign a role to provide access to requesting user{" "}
+                    分配角色以向请求用户授予访问权限{" "}
                     <b>{projectInviteList.requesterStatus.userLabel}</b>.
                   </p>
                 </AlertDescription>
@@ -426,7 +426,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
               type="button"
               onClick={() => handlePopUpToggle("addMember", false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -441,7 +441,7 @@ export const AddMemberModal = ({ popUp, handlePopUpToggle }: Props) => {
                 selectedRoleSlugs.length === 0
               }
             >
-              Add Members
+              添加成员
             </Button>
           </DialogFooter>
         </form>

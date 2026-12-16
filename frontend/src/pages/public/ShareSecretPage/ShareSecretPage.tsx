@@ -9,7 +9,7 @@ import { ShareSecretForm } from "./components";
 export const ShareSecretPage = () => {
   return (
     <>
-      <PageTitle title="Securely Share Secrets" />
+      <PageTitle title="安全共享密钥" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <meta property="og:title" content="Securely Share Secrets" />
@@ -22,11 +22,10 @@ export const ShareSecretPage = () => {
           <CardHeader>
             <CardTitle>
               <LockKeyhole className="size-4" />
-              Share a Secret
+              共享密钥
             </CardTitle>
             <CardDescription>
-              Create an encrypted link that expires on your terms. The secret stays masked by
-              default.
+              创建按您设定条件过期的加密链接。密钥默认保持掩码隐藏。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-y-4">

@@ -97,7 +97,7 @@ export const PkiSyncRow = ({
     if (!(await copyToClipboardOrNotify(id))) return;
     setIsIdCopied.on();
     createNotification({
-      text: "PKI Sync ID copied to clipboard",
+      text: "PKI 同步 ID 已复制到剪贴板",
       type: "info"
     });
 
@@ -119,7 +119,7 @@ export const PkiSyncRow = ({
     >
       <TableCell>
         <ProviderIcon
-          alt={`${destinationDetails.name} sync`}
+          alt={`${destinationDetails.name} 同步`}
           icon={destinationDetails.image}
           className="w-5 min-w-5"
         />
@@ -148,7 +148,7 @@ export const PkiSyncRow = ({
             )}
             {!applicationId && (
               <span className="ml-2 rounded bg-surface-active px-2 py-0.5 text-[10px] tracking-wide text-foreground-secondary uppercase">
-                Legacy
+                旧版
               </span>
             )}
           </div>
@@ -169,10 +169,10 @@ export const PkiSyncRow = ({
           ) : (
             <Tooltip>
               <TooltipTrigger asChild>
-                <Badge variant="neutral">Not Synced</Badge>
+                <Badge variant="neutral">未同步</Badge>
               </TooltipTrigger>
               <TooltipContent className="text-xs">
-                This sync has not run yet. No certificates have been pushed to the destination.
+                此同步尚未运行。尚未向目标推送任何证书。
               </TooltipContent>
             </Tooltip>
           )}
@@ -181,12 +181,11 @@ export const PkiSyncRow = ({
               <TooltipTrigger asChild>
                 <Badge variant="neutral">
                   <BanIcon />
-                  {!syncStatus && "Auto-Sync Disabled"}
+                  {!syncStatus && "自动同步已禁用"}
                 </Badge>
               </TooltipTrigger>
               <TooltipContent className="text-xs">
-                Auto-Sync is disabled. Certificate changes in this application will not be
-                automatically synced to the destination.
+                自动同步已禁用。此应用中的证书变更将不会自动同步至目标位置。
               </TooltipContent>
             </Tooltip>
           )}
@@ -197,7 +196,7 @@ export const PkiSyncRow = ({
       <TableCell>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label="Options">
+            <IconButton variant="ghost" size="xs" aria-label="选项">
               <MoreHorizontalIcon />
             </IconButton>
           </DropdownMenuTrigger>
@@ -209,7 +208,7 @@ export const PkiSyncRow = ({
               }}
             >
               {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-              Copy Sync ID
+              复制同步 ID
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={(e) => {
@@ -223,13 +222,13 @@ export const PkiSyncRow = ({
                   <div className="flex w-full items-center justify-between gap-2">
                     <span className="flex items-center gap-2">
                       <RotateCwIcon />
-                      Trigger Sync
+                      触发同步
                     </span>
                     <InfoIcon className="size-3.5 text-label-secondary" />
                   </div>
                 </TooltipTrigger>
                 <TooltipContent side="left" sideOffset={20}>
-                  {`Manually trigger a sync for this ${destinationName} destination.`}
+                  {`手动触发此 ${destinationName} 目标的同步。`}
                 </TooltipContent>
               </Tooltip>
             </DropdownMenuItem>
@@ -246,7 +245,7 @@ export const PkiSyncRow = ({
                     <div className="flex w-full items-center justify-between gap-2">
                       <span className="flex items-center gap-2">
                         <DownloadIcon />
-                        Import Certificates
+                        导入证书
                       </span>
                       <InfoIcon className="size-3.5 text-label-secondary" />
                     </div>
@@ -254,7 +253,7 @@ export const PkiSyncRow = ({
                   <TooltipContent
                     side="left"
                     sideOffset={20}
-                  >{`Import certificates from this ${destinationName} destination into Infisical.`}</TooltipContent>
+                  >{`从此 ${destinationName} 目标导入证书到 Infisical。`}</TooltipContent>
                 </Tooltip>
               </DropdownMenuItem>
             )}
@@ -271,7 +270,7 @@ export const PkiSyncRow = ({
                     <div className="flex w-full items-center justify-between gap-2">
                       <span className="flex items-center gap-2">
                         <EraserIcon />
-                        Remove Certificates
+                        移除证书
                       </span>
                       <InfoIcon className="size-3.5 text-label-secondary" />
                     </div>
@@ -279,7 +278,7 @@ export const PkiSyncRow = ({
                   <TooltipContent
                     side="left"
                     sideOffset={20}
-                  >{`Remove certificates synced by Infisical from this ${destinationName} destination.`}</TooltipContent>
+                  >{`从此 ${destinationName} 目标中移除由 Infisical 同步的证书。`}</TooltipContent>
                 </Tooltip>
               </DropdownMenuItem>
             )}
@@ -291,7 +290,7 @@ export const PkiSyncRow = ({
               }}
             >
               {isAutoSyncEnabled ? <ToggleLeftIcon /> : <ToggleRightIcon />}
-              {isAutoSyncEnabled ? "Disable" : "Enable"} Auto-Sync
+              {isAutoSyncEnabled ? "禁用" : "启用"} 自动同步
             </DropdownMenuItem>
             <DropdownMenuItem
               variant="danger"
@@ -302,7 +301,7 @@ export const PkiSyncRow = ({
               }}
             >
               <Trash2Icon />
-              Delete Sync
+              删除同步
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

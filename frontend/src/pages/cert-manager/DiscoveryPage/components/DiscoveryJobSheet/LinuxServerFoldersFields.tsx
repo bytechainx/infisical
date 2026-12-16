@@ -70,16 +70,16 @@ export const LinuxServerFoldersFields = () => (
   <>
     <FolderListField
       name="searchFolderPaths"
-      label="Search Folders"
-      placeholder="Add a folder and press Enter"
-      description="Absolute paths searched on every server. Subfolders are included."
+      label="搜索文件夹"
+      placeholder="输入文件夹并按 Enter"
+      description="在每台服务器上搜索的绝对路径（包含子文件夹）。"
       maxFolders={MAX_SEARCH_FOLDERS}
     />
     <FolderListField
       name="skipFolderPaths"
-      label="Skip Folders"
-      placeholder="Add a folder and press Enter"
-      description="Folders left out of the search. /proc, /sys and /dev are always skipped."
+      label="跳过文件夹"
+      placeholder="输入文件夹并按 Enter"
+      description="搜索中排除的文件夹。/proc、/sys 和 /dev 始终会被跳过。"
       maxFolders={MAX_SKIP_FOLDERS}
     />
   </>

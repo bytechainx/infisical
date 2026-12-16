@@ -23,7 +23,7 @@ import { SCAN_INTERVAL_OPTIONS } from "./DiscoveryDetailsFields";
 const ReviewDetail = ({ label, children }: { label: string; children?: ReactNode }) => (
   <Detail>
     <DetailLabel>{label}</DetailLabel>
-    <DetailValue>{children || <span className="text-muted">None</span>}</DetailValue>
+    <DetailValue>{children || <span className="text-muted">无</span>}</DetailValue>
   </Detail>
 );
 
@@ -34,7 +34,7 @@ const ReviewBadgesDetail = ({ label, items }: { label: string; items: string[] }
       {items.length ? (
         <OverflowBadgeList items={items} getKey={getItemLabel} getLabel={getItemLabel} />
       ) : (
-        <span className="text-muted">None</span>
+        <span className="text-muted">无</span>
       )}
     </DetailValue>
   </Detail>
@@ -82,30 +82,30 @@ export const DiscoveryReviewFields = () => {
   return (
     <div className="mb-4 flex flex-col gap-y-8">
       {values.discoveryType === PkiDiscoveryType.Network && (
-        <ReviewGroup title="Targets">
-          <ReviewBadgesDetail label="Domains" items={networkTargets?.domains ?? []} />
-          <ReviewBadgesDetail label="IP Ranges" items={networkTargets?.ipRanges ?? []} />
-          <ReviewDetail label="Ports">{values.ports}</ReviewDetail>
-          <ReviewDetail label="Gateway">{gatewayLabel}</ReviewDetail>
+        <ReviewGroup title="目标">
+          <ReviewBadgesDetail label="域名" items={networkTargets?.domains ?? []} />
+          <ReviewBadgesDetail label="IP 范围" items={networkTargets?.ipRanges ?? []} />
+          <ReviewDetail label="端口">{values.ports}</ReviewDetail>
+          <ReviewDetail label="网关">{gatewayLabel}</ReviewDetail>
         </ReviewGroup>
       )}
       {values.discoveryType === PkiDiscoveryType.LinuxServer && (
         <>
-          <ReviewGroup title="Hosts">
+          <ReviewGroup title="主机">
             <ReviewBadgesDetail
-              label="SSH Connections"
+              label="SSH 连接"
               items={values.connections.map((connection) => connection.name)}
             />
           </ReviewGroup>
-          <ReviewGroup title="Where to Look">
-            <ReviewBadgesDetail label="Search Folders" items={values.searchFolderPaths} />
-            <ReviewBadgesDetail label="Skip Folders" items={values.skipFolderPaths} />
+          <ReviewGroup title="查找位置">
+            <ReviewBadgesDetail label="搜索文件夹" items={values.searchFolderPaths} />
+            <ReviewBadgesDetail label="跳过文件夹" items={values.skipFolderPaths} />
           </ReviewGroup>
-          <ReviewGroup title="Options">
-            <ReviewDetail label="Folder Depth">{String(values.maxFolderDepth)}</ReviewDetail>
-            <ReviewDetail label="Include trust stores and CA bundles">
+          <ReviewGroup title="选项">
+            <ReviewDetail label="文件夹深度">{String(values.maxFolderDepth)}</ReviewDetail>
+            <ReviewDetail label="包含信任库和 CA 证书包">
               <Badge variant={values.importStandaloneCaCertificates ? "success" : "neutral"}>
-                {values.importStandaloneCaCertificates ? "Enabled" : "Disabled"}
+                {values.importStandaloneCaCertificates ? "已启用" : "已禁用"}
               </Badge>
             </ReviewDetail>
           </ReviewGroup>
@@ -113,20 +113,20 @@ export const DiscoveryReviewFields = () => {
       )}
       {values.discoveryType === PkiDiscoveryType.WindowsServer && (
         <>
-          <ReviewGroup title="Hosts">
+          <ReviewGroup title="主机">
             <ReviewBadgesDetail
-              label="Windows (WinRM) Connections"
+              label="Windows (WinRM) 连接"
               items={values.connections.map((connection) => connection.name)}
             />
           </ReviewGroup>
-          <ReviewGroup title="Stores">
+          <ReviewGroup title="存储">
             <ReviewBadgesDetail
-              label="Certificate Stores"
+              label="证书存储区"
               items={values.certificateStores.map((store) => WindowsCertificateStoreLabels[store])}
             />
-            <ReviewDetail label="Include CA Certificates">
+            <ReviewDetail label="包含 CA 证书">
               <Badge variant={values.importStandaloneCaCertificates ? "success" : "neutral"}>
-                {values.importStandaloneCaCertificates ? "Enabled" : "Disabled"}
+                {values.importStandaloneCaCertificates ? "已启用" : "已禁用"}
               </Badge>
             </ReviewDetail>
           </ReviewGroup>
@@ -134,28 +134,28 @@ export const DiscoveryReviewFields = () => {
       )}
       {values.discoveryType === PkiDiscoveryType.Kubernetes && (
         <>
-          <ReviewGroup title="Clusters">
+          <ReviewGroup title="集群">
             <ReviewBadgesDetail
-              label="Kubernetes Connections"
+              label="Kubernetes 连接"
               items={values.connections.map((connection) => connection.name)}
             />
           </ReviewGroup>
-          <ReviewGroup title="Namespaces">
+          <ReviewGroup title="命名空间">
             {values.namespaces.length ? (
-              <ReviewBadgesDetail label="Namespaces" items={values.namespaces} />
+              <ReviewBadgesDetail label="命名空间" items={values.namespaces} />
             ) : (
-              <ReviewDetail label="Namespaces">All namespaces</ReviewDetail>
+              <ReviewDetail label="命名空间">所有命名空间</ReviewDetail>
             )}
           </ReviewGroup>
         </>
       )}
-      <ReviewGroup title="Details">
-        <ReviewDetail label="Type">
+      <ReviewGroup title="详情">
+        <ReviewDetail label="类型">
           {PKI_DISCOVERY_TYPE_MAP[values.discoveryType].name}
         </ReviewDetail>
-        <ReviewDetail label="Name">{values.name}</ReviewDetail>
-        <ReviewDetail label="Schedule">{scheduleLabel}</ReviewDetail>
-        <ReviewDetail label="Description">{values.description}</ReviewDetail>
+        <ReviewDetail label="名称">{values.name}</ReviewDetail>
+        <ReviewDetail label="定时计划">{scheduleLabel}</ReviewDetail>
+        <ReviewDetail label="描述">{values.description}</ReviewDetail>
       </ReviewGroup>
     </div>
   );

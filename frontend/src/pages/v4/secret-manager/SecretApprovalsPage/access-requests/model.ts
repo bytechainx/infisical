@@ -63,59 +63,59 @@ export const displayOf = ({
   const state = getAccessRequestState(request);
   if (state === "expired")
     return {
-      label: "Expired",
+      label: "已过期",
       tone: "bad",
       icon: "clock",
-      tooltip: request.expiresAt ? `Expired ${stamp(request.expiresAt)}` : undefined
+      tooltip: request.expiresAt ? `已于 ${stamp(request.expiresAt)} 过期` : undefined
     };
   if (state === "revoked")
     return {
-      label: "Revoked",
+      label: "已撤销",
       tone: "bad",
       icon: "lock",
-      tooltip: request.revokedAt ? `Revoked ${stamp(request.revokedAt)}` : undefined
+      tooltip: request.revokedAt ? `已吊销 ${stamp(request.revokedAt)}` : undefined
     };
   if (isAccessExpired(request))
     return {
-      label: "Access expired",
+      label: "访问已过期",
       tone: "bad",
       icon: "clock",
-      tooltip: `Expired ${stamp(request.privilege!.temporaryAccessEndTime!)}`
+      tooltip: `已于 ${stamp(request.privilege!.temporaryAccessEndTime!)} 过期`
     };
   if (state === "approved")
     return {
-      label: "Access granted",
+      label: "已授予访问权限",
       tone: "ok",
       icon: "check-c",
-      tooltip: `Granted ${stamp(request.updatedAt)}`
+      tooltip: `已授予 ${stamp(request.updatedAt)}`
     };
   if (state === "rejected")
     return {
-      label: "Rejected",
+      label: "已拒绝",
       tone: "bad",
       icon: "x",
-      tooltip: `Rejected ${stamp(request.updatedAt)}`
+      tooltip: `已拒绝 ${stamp(request.updatedAt)}`
     };
-  if (state === "policy-deleted") return { label: "Policy deleted", tone: "bad", icon: "alert" };
-  if (isRetrying) return { label: "Retrying", tone: "neutral", icon: "sync", loading: true };
+  if (state === "policy-deleted") return { label: "策略已删除", tone: "bad", icon: "alert" };
+  if (isRetrying) return { label: "正在重试", tone: "neutral", icon: "sync", loading: true };
   if (request.delegatedApproval?.status === DelegatedApprovalRequestStatus.FailedDispatch)
     return {
-      label: "Not submitted",
+      label: "未提交",
       tone: "bad",
       icon: "alert-c",
       tooltip: request.delegatedApproval.statusReason ?? undefined
     };
   if (request.delegatedApproval) {
     if (request.delegatedApproval.status === DelegatedApprovalRequestStatus.PendingDispatch)
-      return { label: "Submitting", tone: "neutral", icon: "sync", loading: true };
+      return { label: "正在提交", tone: "neutral", icon: "sync", loading: true };
     return {
-      label: delegatedName ? `Pending in ${delegatedName}` : "Pending external review",
+      label: delegatedName ? `${delegatedName} 中待处理` : "等待外部审核",
       tone: "warn",
       icon: "clock"
     };
   }
   const myReview = request.reviewers.find((reviewer) => reviewer.userId === userId);
   if (myReview?.status === ApprovalStatus.APPROVED)
-    return { label: "Pending additional reviews", tone: "warn", icon: "clock" };
-  return { label: myReview ? "Pending" : "Review required", tone: "warn", icon: "eye" };
+    return { label: "等待额外审核", tone: "warn", icon: "clock" };
+  return { label: myReview ? "待处理" : "需要审核", tone: "warn", icon: "eye" };
 };

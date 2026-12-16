@@ -113,12 +113,12 @@ const CreateTemplateSheet = ({
       >
         <SheetContent size="sm" pending={isSubmitting}>
           <SheetHeader>
-            <SheetTitle>Create template</SheetTitle>
+            <SheetTitle>创建模板</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <form id="create-pam-template" onSubmit={onSubmit}>
               <Stack gap={16}>
-                <Field label="Name" error={errors.name?.message}>
+                <Field label="名称" error={errors.name?.message}>
                   <Input
                     {...form.register("name")}
                     placeholder="production-postgresql"
@@ -126,10 +126,10 @@ const CreateTemplateSheet = ({
                     autoComplete="off"
                   />
                 </Field>
-                <Field label="Account type" error={errors.type?.message}>
+                <Field label="账户类型" error={errors.type?.message}>
                   <Combobox
-                    label="Account type"
-                    placeholder="Select an account type"
+                    label="账户类型"
+                    placeholder="选择账户类型"
                     value={form.watch("type") ?? ""}
                     invalid={Boolean(errors.type)}
                     options={accountTypes.map((meta) => ({ value: meta.type, label: meta.name }))}
@@ -141,7 +141,7 @@ const CreateTemplateSheet = ({
                     }
                   />
                 </Field>
-                <Field label="Description" optional error={errors.description?.message}>
+                <Field label="描述" optional error={errors.description?.message}>
                   <Textarea
                     {...form.register("description")}
                     rows={3}
@@ -153,7 +153,7 @@ const CreateTemplateSheet = ({
           </SheetBody>
           <SheetFooter>
             <Button variant="outline" onClick={guard.requestDiscard}>
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -161,14 +161,14 @@ const CreateTemplateSheet = ({
               variant="accent"
               loading={isSubmitting}
             >
-              Create template
+              创建模板
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="The template you started will be lost."
+        description="您正在创建的模板将会丢失。"
       />
     </>
   );
@@ -191,25 +191,25 @@ const DeleteTemplateDialog = ({
       {count > 0 ? (
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${template?.name}"`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${template?.name}”`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {`This template is used by ${count} account${count === 1 ? "" : "s"}. Move ${plural} to another template or delete ${plural} first.`}
+              {`此模板正被 ${count} 个账户${count === 1 ? "" : "s"}使用。请先将 ${plural} 移至其他模板或删除 ${plural}。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogCancel>关闭</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       ) : (
-        <AlertDialogContent size="sm" tone="danger" confirmText="delete" pending={deleting}>
+        <AlertDialogContent size="sm" tone="danger" confirmText="删除" pending={deleting}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${template?.name}"`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${template?.name}”`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes the template. This cannot be undone.
+              这将永久删除该模板。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={deleting}
@@ -227,7 +227,7 @@ const DeleteTemplateDialog = ({
                 }
               }}
             >
-              Delete template
+              删除模板
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -277,26 +277,26 @@ const MissingTemplatesAlert = ({
     toast({
       tone: failures.length ? "neutral" : "ok",
       title: failures.length
-        ? `Added ${results.length - failures.length} of ${results.length} default templates`
-        : `Added ${results.length} default template${results.length === 1 ? "" : "s"}`
+        ? `已添加 ${results.length - failures.length}/${results.length} 个默认模板`
+        : `已添加 ${results.length} 个默认模板${results.length === 1 ? "" : "s"}`
     });
   };
 
   return (
     <Alert
       tone="info"
-      title={`${missing.length} account type${missing.length === 1 ? "" : "s"} without a template`}
+      title={`${missing.length} 个无模板的账户类型${missing.length === 1 ? "" : "s"}`}
       onDismiss={() => {
         localStorage.setItem(dismissedKey(actionKey), "true");
         setDismissed((current) => [...current, actionKey]);
       }}
       actions={
         <Button variant="outline" size="sm" loading={adding} onClick={handleAdd}>
-          {`Add default template${missing.length === 1 ? "" : "s"}`}
+          {`添加默认模板${missing.length === 1 ? "" : "s"}`}
         </Button>
       }
     >
-      {`Accounts can't be created for ${missing.map((meta) => meta.name).join(", ")} until a template exists.`}
+      {`在创建模板之前，无法为 ${missing.map((meta) => meta.name).join(", ")} 创建账户。`}
     </Alert>
   );
 };
@@ -338,7 +338,7 @@ export const PamTemplatesPage = () => {
   const columns: DataTableColumn<TPamAccountTemplateWithCount>[] = [
     {
       id: "name",
-      header: "Template",
+      header: "模板",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -352,22 +352,22 @@ export const PamTemplatesPage = () => {
     },
     {
       id: "accounts",
-      header: "Accounts",
+      header: "账户",
       width: 128,
       render: (row) => (
         <Meta
           mono={false}
-        >{`${row.accountCount} account${row.accountCount === 1 ? "" : "s"}`}</Meta>
+        >{`${row.accountCount} 个账户${row.accountCount === 1 ? "" : "s"}`}</Meta>
       )
     }
   ];
 
   return (
     <TooltipProvider>
-      <PageTitle title="Account Templates" />
+      <PageTitle title="账户模板" />
       <Stack gap={24}>
         <PageHeader
-          title="Account templates"
+          title="账户模板"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/documentation/platform/pam/templates/overview"
@@ -376,18 +376,18 @@ export const PamTemplatesPage = () => {
           }
           actions={
             <Button variant="accent" icon="plus" onClick={() => setCreating(true)}>
-              Create template
+              创建模板
             </Button>
           }
         />
         {templates && <MissingTemplatesAlert templates={templates} accountTypes={accountTypes} />}
         <FilterBar
-          label="Template filters"
+          label="模板筛选条件"
           editor="batched"
           fields={[
             {
               key: "type",
-              label: "Type",
+              label: "类型",
               type: "select",
               searchable: true,
               options: accountTypes.map((meta) => ({ value: meta.type, label: meta.name }))
@@ -398,8 +398,8 @@ export const PamTemplatesPage = () => {
           search={
             <Input
               icon="search"
-              aria-label="Search templates"
-              placeholder="Search by name or description..."
+              aria-label="搜索模板"
+              placeholder="按名称或描述搜索..."
               slashShortcut
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -407,7 +407,7 @@ export const PamTemplatesPage = () => {
           }
         />
         <DataTable
-          label="Account templates"
+          label="账户模板"
           rows={rows}
           columns={columns}
           loading={isPending}
@@ -420,26 +420,26 @@ export const PamTemplatesPage = () => {
                 <DropdownMenuItem
                   onSelect={async () => {
                     if (await copyText(row.id))
-                      toast({ tone: "ok", title: "Template ID copied to clipboard" });
+                      toast({ tone: "ok", title: "模板 ID 已复制到剪贴板" });
                   }}
                 >
                   <Icon name="copy" />
-                  Copy template ID
+                  复制模板 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => sheet.openSheet(row.id, PamSheetTab.General)}>
                   <Icon name="settings" />
-                  General
+                  常规
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => sheet.openSheet(row.id, PamSheetTab.Configuration)}
                 >
                   <Icon name="pencil" />
-                  Configuration
+                  配置
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                   <Icon name="trash" />
-                  Delete template
+                  删除模板
                 </DropdownMenuItem>
               </>
             )
@@ -458,10 +458,10 @@ export const PamTemplatesPage = () => {
                 size="sm"
                 media="bare"
                 icon="clipboard-list"
-                title="No templates yet"
+                title="暂无模板"
                 actions={
                   <Button variant="outline" icon="plus" onClick={() => setCreating(true)}>
-                    Create template
+                    创建模板
                   </Button>
                 }
               />

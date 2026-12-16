@@ -39,11 +39,11 @@ export const CredentialRotationForm = ({ children }: Props) => {
             <Field>
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="auto-rotation-enabled">Automatic Credential Rotation</Label>
+                  <Label htmlFor="auto-rotation-enabled">自动凭据轮换</Label>
                   <FieldDescription>
                     {value
-                      ? "App connection credentials will automatically be rotated when the rotation interval specified above as elapsed."
-                      : "App connection credentials will not be rotated automatically."}
+                      ? "当达到上述指定的轮换间隔时，应用连接凭据将自动轮换。"
+                      : "应用连接凭据不会自动轮换。"}
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -68,13 +68,13 @@ export const CredentialRotationForm = ({ children }: Props) => {
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="flex-1">
                   <FieldLabel>
-                    Rotation Interval (In Days)
+                    轮换间隔（天）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        How often Infisical will rotate the credentials of this connection.
+                        Infisical 轮换此连接凭据的频率。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -97,14 +97,13 @@ export const CredentialRotationForm = ({ children }: Props) => {
                 return (
                   <Field className="flex-1">
                     <FieldLabel>
-                      Rotate At (Local Time)
+                      轮换时间（本地时间）
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          The time of day at which Infisical will rotate the credentials of this
-                          connection.
+                          Infisical 每天轮换此连接凭据的时间。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>

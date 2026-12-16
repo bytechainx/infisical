@@ -39,7 +39,7 @@ export const OrgMcpSection = () => {
     await mutateAsync({ orgId: currentOrg.id, mcpEnabled });
     setIsTurnOffOpen(false);
     createNotification({
-      text: `MCP access turned ${mcpEnabled ? "on" : "off"}`,
+      text: `MCP 访问已${mcpEnabled ? "on" : "off"}`,
       type: "success"
     });
   };
@@ -53,17 +53,16 @@ export const OrgMcpSection = () => {
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/mcp-server" />
           </CardTitle>
           <CardDescription>
-            Control how members connect AI tools to this organization through the Infisical MCP
-            server.
+            控制成员如何通过 Infisical MCP 服务器将 AI 工具连接到此组织。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <FieldGroup>
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>Allow MCP Clients</FieldTitle>
+                <FieldTitle>允许 MCP 客户端</FieldTitle>
                 <FieldDescription>
-                  Members can connect AI tools and use them within their own permissions.
+                  成员可以连接 AI 工具，并在其自身权限范围内使用。
                 </FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Edit} a={OrgPermissionSubjects.Settings}>
@@ -76,7 +75,7 @@ export const OrgMcpSection = () => {
                       checked ? updateMcpEnabled(true) : setIsTurnOffOpen(true)
                     }
                     disabled={!isAllowed || isPending}
-                    aria-label="Allow MCP clients"
+                    aria-label="允许 MCP 客户端"
                   />
                 )}
               </OrgPermissionCan>
@@ -89,14 +88,13 @@ export const OrgMcpSection = () => {
       <AlertDialog isPending={isPending} open={isTurnOffOpen} onOpenChange={setIsTurnOffOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn Off MCP Access?</AlertDialogTitle>
+            <AlertDialogTitle>关闭 MCP 访问？</AlertDialogTitle>
             <AlertDialogDescription>
-              Members&apos; MCP clients stop working right away, and nobody can connect a new one.
-              Existing connections are kept and work again when you turn MCP access back on.
+              成员的 MCP 客户端将立即停止工作，且任何人都无法连接新客户端。现有连接将被保留，并在您重新开启 MCP 访问时恢复工作。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -104,7 +102,7 @@ export const OrgMcpSection = () => {
                 updateMcpEnabled(false);
               }}
             >
-              Turn Off
+              关闭
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

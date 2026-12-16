@@ -45,26 +45,26 @@ type FormData = z.infer<typeof formSchema>;
 const ProjectExternalIdHint = ({ projectId }: { projectId: string }) => {
   return (
     <FieldDescription>
-      Infisical sends your{" "}
+      Infisical 会发送您的{" "}
       <HoverCard openDelay={150} closeDelay={150}>
         <HoverCardTrigger asChild>
           <span className="cursor-help text-foreground underline decoration-muted decoration-dotted underline-offset-4">
-            project ID
+            项目 ID
           </span>
         </HoverCardTrigger>
         <HoverCardContent align="start" className="w-auto max-w-sm">
-          <p className="text-xs font-medium text-foreground">External ID</p>
+          <p className="text-xs font-medium text-foreground">外部 ID</p>
           <div className="mt-1 flex items-center gap-1">
             <span className="font-mono text-xs">{projectId}</span>
             <CopyButton value={projectId} ariaLabel="Copy project ID" />
           </div>
           <p className="mt-2 text-xs text-muted">
-            Require it in the role&apos;s trust policy with the <Code>sts:ExternalId</Code>{" "}
-            condition.
+            在角色的信任策略中要求使用 <Code>sts:ExternalId</Code>{" "}
+            条件。
           </p>
         </HoverCardContent>
       </HoverCard>{" "}
-      as the External ID when it assumes this role.
+      作为担任此角色时的 External ID。
     </FieldDescription>
   );
 };
@@ -94,27 +94,26 @@ export const AwsConnectionForm = ({ appConnection, onSubmit, projectType, projec
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.AWS].name}. This field cannot be changed after
-                    creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.AWS].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AwsConnectionMethod).map((method) => (
                     <SelectItem value={method} key={method}>
                       {getAppConnectionMethodDetails(method).name}
-                      {method === AwsConnectionMethod.AssumeRole ? " (Recommended)" : ""}
+                      {method === AwsConnectionMethod.AssumeRole ? "（推荐）" : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -131,7 +130,7 @@ export const AwsConnectionForm = ({ appConnection, onSubmit, projectType, projec
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel htmlFor="app-connection-aws-role-arn">Role ARN</FieldLabel>
+                  <FieldLabel htmlFor="app-connection-aws-role-arn">角色 ARN</FieldLabel>
                   <SecretInput
                     aria-describedby={error ? "app-connection-aws-role-arn-error" : undefined}
                     id="app-connection-aws-role-arn"
@@ -153,15 +152,13 @@ export const AwsConnectionForm = ({ appConnection, onSubmit, projectType, projec
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel>
-                    STS Endpoint URL <span className="text-muted">(optional)</span>
+                    STS 端点 URL <span className="text-muted">（可选）</span>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        Override the default AWS STS endpoint Infisical calls to assume the role.
-                        Useful for VPC (PrivateLink), GovCloud, China, FIPS, or region-pinned
-                        endpoints. Leave blank to use the default AWS STS endpoint.
+                        覆盖 Infisical 在代入角色时调用的默认 AWS STS 端点。适用于 VPC (PrivateLink)、GovCloud、中国区、FIPS 或固定区域端点。留空则使用默认 AWS STS 端点。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -184,7 +181,7 @@ export const AwsConnectionForm = ({ appConnection, onSubmit, projectType, projec
               shouldUnregister
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
-                  <FieldLabel>Access Key ID</FieldLabel>
+                  <FieldLabel>访问密钥 ID</FieldLabel>
                   <Input
                     placeholder={"*".repeat(20)}
                     value={value}
@@ -202,7 +199,7 @@ export const AwsConnectionForm = ({ appConnection, onSubmit, projectType, projec
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="app-connection-aws-secret-access-key">
-                    Secret Access Key
+                    密钥访问密钥
                   </FieldLabel>
                   <SecretInput
                     aria-describedby={

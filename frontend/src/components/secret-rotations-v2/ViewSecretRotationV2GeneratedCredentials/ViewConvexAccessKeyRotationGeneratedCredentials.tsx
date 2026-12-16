@@ -17,12 +17,12 @@ export const ViewConvexAccessKeyRotationGeneratedCredentials = ({
   return (
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
-        <CredentialDisplay isSensitive label="Access Key">
+        <CredentialDisplay isSensitive label="访问密钥">
           {activeCredentials?.accessKey}
         </CredentialDisplay>
       }
       inactiveCredentials={
-        <CredentialDisplay isSensitive label="Access Key">
+        <CredentialDisplay isSensitive label="访问密钥">
           {inactiveCredentials?.accessKey}
         </CredentialDisplay>
       }

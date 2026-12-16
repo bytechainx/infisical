@@ -102,13 +102,13 @@ export const RenewCaDialog = ({
     <Dialog open={open} onOpenChange={(next) => !next && !pending && close()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Renew CA</DialogTitle>
+          <DialogTitle>续期 CA</DialogTitle>
           <DialogDescription>
             {(provider === "Venafi" &&
-              "This CA signs through Venafi TLS Protect Cloud. Renewing submits a new CSR to Venafi and installs the renewed certificate.") ||
+              "此 CA 通过 Venafi TLS Protect Cloud 签名。续期将向 Venafi 提交新的 CSR 并安装续期后的证书。") ||
               (provider === "ADCS" &&
-                "This CA signs through Azure ADCS. Renewing submits a new CSR to ADCS and installs the renewed certificate.") ||
-              "Issues a new CA certificate with the same key pair."}
+                "此 CA 通过 Azure ADCS 签名。续期将向 ADCS 提交新的 CSR 并安装续期后的证书。") ||
+              "使用相同的密钥对颁发新的 CA 证书。"}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -121,7 +121,7 @@ export const RenewCaDialog = ({
         >
           {!provider && (
             <Stack gap={16}>
-              <Field label="Valid until" error={error}>
+              <Field label="有效期至" error={error}>
                 <DatePicker
                   width="sm"
                   value={notAfter ? parseISO(notAfter) : undefined}
@@ -142,14 +142,14 @@ export const RenewCaDialog = ({
         </form>
         <DialogFooter>
           <Button variant="accent" type="submit" form={formId} loading={pending}>
-            {provider ? `Renew via ${provider}` : "Renew"}
+            {provider ? `通过 ${provider} 续期` : "续期"}
           </Button>
           <Button
             variant="outline"
             disabledReason={pending ? "Wait for the renewal to finish" : undefined}
             onClick={close}
           >
-            Cancel
+            取消
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -206,7 +206,7 @@ export const GenerateRootCertificateDialog = ({
     <Dialog open={open} onOpenChange={(next) => !next && !generate.isPending && close()}>
       <DialogContent pending={generate.isPending}>
         <DialogHeader>
-          <DialogTitle>Generate root CA certificate</DialogTitle>
+          <DialogTitle>生成根 CA 证书</DialogTitle>
         </DialogHeader>
         <form
           id={formId}
@@ -217,7 +217,7 @@ export const GenerateRootCertificateDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Valid until" error={error}>
+            <Field label="有效期至" error={error}>
               <DatePicker
                 width="sm"
                 value={notAfter ? parseISO(notAfter) : undefined}
@@ -229,11 +229,11 @@ export const GenerateRootCertificateDialog = ({
               />
             </Field>
             <Field
-              label="Path length"
-              description="How many intermediate CAs may follow this CA in the chain. -1 means no limit."
+              label="路径长度"
+              description="证书链中此 CA 之后可跟随的中间 CA 数量。-1 表示不限制。"
             >
               <Select
-                aria-label="Path length"
+                aria-label="路径长度"
                 width="xs"
                 value={maxPathLength}
                 options={[-1, 0, 1, 2, 3, 4].map((value) => ({
@@ -247,7 +247,7 @@ export const GenerateRootCertificateDialog = ({
         </form>
         <DialogFooter>
           <Button variant="accent" type="submit" form={formId} loading={generate.isPending}>
-            Generate certificate
+            生成证书
           </Button>
           <Button
             variant="outline"
@@ -256,7 +256,7 @@ export const GenerateRootCertificateDialog = ({
             }
             onClick={close}
           >
-            Cancel
+            取消
           </Button>
         </DialogFooter>
       </DialogContent>

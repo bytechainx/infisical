@@ -19,13 +19,13 @@ export const ResourceOverviewPage = () => {
 
   return (
     <div className="h-full text-foreground">
-      <PageTitle title="Resource Overview" />
+      <PageTitle title="资源概览" />
       <div className="mx-auto flex flex-col justify-between">
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="Resource Overview"
-            description="Manage resources within your Infisical instance."
+            title="资源概览"
+            description="管理您的 Infisical 实例中的资源。"
           />
           <div>
             {activeTab === "organizations" && <OrganizationsTable />}

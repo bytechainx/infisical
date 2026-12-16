@@ -55,14 +55,14 @@ export const CreateGatewayPoolModal = ({ isOpen, onToggle }: Props) => {
     if (existingNames.includes(name.trim())) {
       createNotification({
         type: "error",
-        text: "A gateway pool with this name already exists."
+        text: "已存在同名网关池。"
       });
       return;
     }
 
     try {
       await createPool.mutateAsync({ name });
-      createNotification({ type: "success", text: `Pool "${name}" created` });
+      createNotification({ type: "success", text: `已创建池“${name}”` });
       setName("");
       setFormErrors([]);
       onToggle(false);
@@ -85,18 +85,18 @@ export const CreateGatewayPoolModal = ({ isOpen, onToggle }: Props) => {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Gateway Pool</DialogTitle>
+          <DialogTitle>创建网关池</DialogTitle>
           <DialogDescription>
-            Group gateways for high availability and automatic failover.
+            将网关分组以实现高可用性和自动故障转移。
           </DialogDescription>
         </DialogHeader>
         <Field data-invalid={Boolean(errors.name)}>
-          <FieldLabel htmlFor="gateway-pool-name">Name</FieldLabel>
+          <FieldLabel htmlFor="gateway-pool-name">名称</FieldLabel>
           <Input
             id="gateway-pool-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Enter gateway pool name"
+            placeholder="输入网关池名称"
             autoFocus
             isError={Boolean(errors.name)}
           />
@@ -104,10 +104,10 @@ export const CreateGatewayPoolModal = ({ isOpen, onToggle }: Props) => {
         </Field>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onToggle(false)} type="button">
-            Cancel
+            取消
           </Button>
           <Button variant={scopeVariant} onClick={handleSubmit} isPending={createPool.isPending}>
-            Create Pool
+            创建池
           </Button>
         </DialogFooter>
       </DialogContent>

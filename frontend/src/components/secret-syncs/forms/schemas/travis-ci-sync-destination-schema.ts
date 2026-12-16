@@ -7,8 +7,8 @@ export const TravisCISyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.TravisCI),
     destinationConfig: z.object({
-      repositoryId: z.string().min(1, "Repository required"),
-      repositorySlug: z.string().min(1, "Repository required"),
+      repositoryId: z.string().min(1, "仓库为必填项"),
+      repositorySlug: z.string().min(1, "仓库为必填项"),
       branch: z
         .string()
         .nullish()

@@ -107,22 +107,22 @@ export const CommandBlockingEditor = ({
 const PRESETS: { value: PamOutputMaskingPreset; label: string; meta: string }[] = [
   {
     value: PamOutputMaskingPreset.AccountCredentials,
-    label: "Account credentials",
+    label: "账户凭据",
     meta: "password, keys, tokens"
   },
-  { value: PamOutputMaskingPreset.Email, label: "Email addresses", meta: "jane@acme.com" },
-  { value: PamOutputMaskingPreset.PhoneNumber, label: "Phone numbers", meta: "(555) 123-4567" },
-  { value: PamOutputMaskingPreset.Ssn, label: "Social Security numbers", meta: "123-45-6789" },
+  { value: PamOutputMaskingPreset.Email, label: "邮箱地址", meta: "jane@acme.com" },
+  { value: PamOutputMaskingPreset.PhoneNumber, label: "电话号码", meta: "(555) 123-4567" },
+  { value: PamOutputMaskingPreset.Ssn, label: "社会安全号码", meta: "123-45-6789" },
   {
     value: PamOutputMaskingPreset.CreditCard,
-    label: "Credit card numbers",
+    label: "信用卡号",
     meta: "4111 1111 1111 1111"
   },
-  { value: PamOutputMaskingPreset.IpAddress, label: "IPv4 addresses", meta: "192.168.1.10" },
+  { value: PamOutputMaskingPreset.IpAddress, label: "IPv4 地址", meta: "192.168.1.10" },
   { value: PamOutputMaskingPreset.Jwt, label: "JSON Web Tokens", meta: "header.payload.signature" },
   {
     value: PamOutputMaskingPreset.ConnectionString,
-    label: "Connection string passwords",
+    label: "连接字符串密码",
     meta: "passwords in URLs"
   }
 ];
@@ -174,14 +174,14 @@ export const OutputMaskingPolicyEditor = ({
               <Select
                 label={nounTitle}
                 options={[
-                  { value: COLUMNS_OFF, label: "Off" },
+                  { value: COLUMNS_OFF, label: "关闭" },
                   {
                     value: PamColumnMaskingMode.ShowOnlyListed,
-                    label: `Show only listed ${nounPlural} (recommended)`
+                    label: `仅显示列出的 ${nounPlural}（推荐）`
                   },
                   {
                     value: PamColumnMaskingMode.MaskListed,
-                    label: `Mask listed ${nounPlural} (best effort)`
+                    label: `对列出的 ${nounPlural} 进行脱敏（尽力而为）`
                   }
                 ]}
                 value={columns?.mode ?? COLUMNS_OFF}
@@ -197,13 +197,13 @@ export const OutputMaskingPolicyEditor = ({
               />
               {columns && (
                 <Field
-                  label={`${nounTitle} to ${columns.mode === PamColumnMaskingMode.MaskListed ? "mask" : "show"}`}
-                  description={`One ${shape.format} per entry. Use * as a wildcard inside a name, such as ${shape.wildcardExample}. Matching ignores case.`}
+                  label={`${nounTitle} 至 ${columns.mode === PamColumnMaskingMode.MaskListed ? "mask" : "show"}`}
+                  description={`每项一个 ${shape.format}。名称中可使用 * 作为通配符，例如 ${shape.wildcardExample}。匹配不区分大小写。`}
                   error={ruleError}
                 >
                   <TagsInput
                     mono
-                    label={`${nounTitle} to ${columns.mode === PamColumnMaskingMode.MaskListed ? "mask" : "show"}`}
+                    label={`${nounTitle} 至 ${columns.mode === PamColumnMaskingMode.MaskListed ? "mask" : "show"}`}
                     placeholder={shape.placeholder}
                     value={columns.rules}
                     invalid={Boolean(ruleError)}
@@ -220,11 +220,11 @@ export const OutputMaskingPolicyEditor = ({
             </Stack>
           </Field>
         )}
-        <Field label="Presets">
+        <Field label="预设">
           <Combobox
             multiple
-            label="Presets"
-            placeholder="Select presets..."
+            label="预设"
+            placeholder="选择预设..."
             clearable
             clearLabel="Clear all presets"
             options={PRESETS}
@@ -235,8 +235,8 @@ export const OutputMaskingPolicyEditor = ({
           />
         </Field>
         <Field
-          label="Custom patterns"
-          description="One regex per line, masked in addition to the presets."
+          label="自定义模式"
+          description="每行一个正则表达式，除预设外还将对匹配内容进行脱敏。"
         >
           <Textarea
             mono
@@ -249,24 +249,24 @@ export const OutputMaskingPolicyEditor = ({
         <AlertDialog open={isModeSwitchOpen} onOpenChange={setIsModeSwitchOpen}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Clear Listed {nounTitle}?</AlertDialogTitle>
+              <AlertDialogTitle>清除已列出项 {nounTitle}?</AlertDialogTitle>
               <AlertDialogDescription>{modeSwitch?.warning}</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>取消</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
                 onClick={() => modeSwitch && applyMode(modeSwitch.mode)}
               >
-                {modeSwitch?.mode === COLUMNS_OFF ? "Turn Off" : "Switch Mode"}
+                {modeSwitch?.mode === COLUMNS_OFF ? "关闭" : "切换模式"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <Alert tone="warn" title="Output masking is best effort">
+        <Alert tone="warn" title="输出脱敏将尽力执行">
           {shape
-            ? `Masking hides values from accidental exposure, such as an AI agent reading query results. A user who wants to see them can get around patterns and Mask listed ${nounPlural}, for example by encoding the data first, and can work out a masked value by filtering on its ${shape.noun}. Restrict data an account must never see with database grants.`
-            : "Masking hides values from accidental exposure, such as an AI agent reading command output. A user who wants to see them can get around it, for example by encoding the data first."}
+            ? `掩码可防止值意外暴露（例如 AI Agent 读取查询结果时）。但有意查看这些值的用户仍可绕过 ${nounPlural} 列出的模式与掩码（例如先对数据进行编码），也可通过按其 ${shape.noun} 筛选来推断被掩码的值。对于账户绝不可见的数据，请使用数据库授权进行限制。`
+            : "掩码可防止值意外暴露，例如在 AI Agent 读取命令输出时。想要查看值的用户仍可绕过此限制，例如先对数据进行编码。"}
         </Alert>
       </Stack>
     </FieldSet>

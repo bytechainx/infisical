@@ -54,11 +54,11 @@ export const InfraOverviewPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Overview" />
+      <PageTitle title="概览" />
       <Stack gap={24}>
         <PageHeader
-          title="Overview"
-          description="The current state of this project's infrastructure and its most recent runs."
+          title="概览"
+          description="此项目基础设施的当前状态及其最近运行记录。"
           actions={
             hasChecklistStartRun ? undefined : (
               <Button
@@ -67,15 +67,15 @@ export const InfraOverviewPage = () => {
                 disabledReason={startRunBlocker ?? undefined}
                 onClick={() => setStarting(true)}
               >
-                Start run
+                开始运行
               </Button>
             )
           }
         />
         <InfraLoadError message={infraProject.loadError} />
         {manualLock && (
-          <Alert tone="info" title={`State locked by ${manualLock.lockedBy}`}>
-            {manualLock.reason || "Runs that change state are blocked until it is unlocked."}
+          <Alert tone="info" title={`状态已被 ${manualLock.lockedBy} 锁定`}>
+            {manualLock.reason || "在解锁之前，会阻止更改状态的运行。"}
           </Alert>
         )}
         {setupSteps && (
@@ -89,13 +89,13 @@ export const InfraOverviewPage = () => {
         )}
         {awaiting.length > 0 && (
           <Card
-            title="Awaiting confirmation"
-            description="Review the plan, then confirm to apply it or discard it."
+            title="等待确认"
+            description="请审阅该计划，然后确认应用或放弃。"
             flush
             action={
               <Button variant="accent" size="sm" asChild>
                 <Link {...go.link(infraHref(orgId, projectId, `/runs/${awaiting[0].id}`))}>
-                  Review plan
+                  查看方案
                 </Link>
               </Button>
             }
@@ -106,13 +106,13 @@ export const InfraOverviewPage = () => {
         {!isUnused && (
           <StatGroup>
             <StatCard
-              label="Resources"
+              label="资源"
               value={infraProject.resourceCount ?? resources.length}
               icon="layers"
               link={go.link(infraHref(orgId, projectId, "/state"))}
             />
             <StatCard
-              label="Last applied"
+              label="上次应用"
               value={lastApplied ? formatInfraRelativeTime(lastApplied.createdAt) : <EmptyValue />}
               note={lastApplied?.message}
               icon="history"
@@ -123,14 +123,14 @@ export const InfraOverviewPage = () => {
               }
             />
             <StatCard
-              label="Runs"
+              label="运行"
               value={runs.length}
               note={`${applied.length} applied`}
               icon="list-checks"
               link={go.link(infraHref(orgId, projectId, "/runs"))}
             />
             <StatCard
-              label="Variables"
+              label="变量"
               value={variables.length}
               note={`${variables.filter((variable) => variable.sensitive).length} sensitive`}
               icon="braces"
@@ -140,7 +140,7 @@ export const InfraOverviewPage = () => {
         )}
         <Grid columns={2} gap={24}>
           <Card
-            title="Version control"
+            title="版本控制"
             action={
               <Button variant="outline" size="sm" asChild>
                 <Link
@@ -148,7 +148,7 @@ export const InfraOverviewPage = () => {
                     infraHref(orgId, projectId, "/settings?selectedTab=tab-version-control")
                   )}
                 >
-                  Configure
+                  配置
                 </Link>
               </Button>
             }
@@ -177,19 +177,19 @@ export const InfraOverviewPage = () => {
               <EmptyState
                 size="sm"
                 icon="git"
-                title="No repository connected"
-                description="Connect a repository to plan on pull requests and apply on merge."
+                title="未连接任何仓库"
+                description="连接代码仓库，以便在 Pull Request 时生成计划并在合并时应用。"
               />
             )}
           </Card>
           <Card
-            title="Execution"
+            title="执行"
             action={
               <Button variant="outline" size="sm" asChild>
                 <Link
                   {...go.link(infraHref(orgId, projectId, "/settings?selectedTab=tab-execution"))}
                 >
-                  Configure
+                  配置
                 </Link>
               </Button>
             }
@@ -214,11 +214,11 @@ export const InfraOverviewPage = () => {
         </Grid>
         {!isUnused && (
           <Card
-            title="Recent runs"
+            title="最近运行"
             flush
             action={
               <Button variant="outline" size="sm" asChild>
-                <Link {...go.link(infraHref(orgId, projectId, "/runs"))}>View all</Link>
+                <Link {...go.link(infraHref(orgId, projectId, "/runs"))}>查看全部</Link>
               </Button>
             }
           >
@@ -230,8 +230,8 @@ export const InfraOverviewPage = () => {
                 <EmptyState
                   size="sm"
                   icon="list-checks"
-                  title="No runs yet"
-                  description="Start a run to plan this project's infrastructure."
+                  title="暂无运行记录"
+                  description="启动一次运行以规划此项目的基础设施。"
                 />
               }
             />

@@ -61,13 +61,13 @@ export const useGetStarted = (orgId: string, enabled = true) => {
     ? [
         {
           id: "project",
-          label: "Create a project",
+          label: "创建项目",
           done: setup.hasProject,
           href: orgHref(orgId, "/projects/secret-management")
         },
         {
           id: "secrets",
-          label: "Add secrets",
+          label: "添加密钥",
           done: setup.hasSecrets,
           href: orgHref(orgId, "/projects/secret-management")
         },
@@ -76,14 +76,14 @@ export const useGetStarted = (orgId: string, enabled = true) => {
           : [
               {
                 id: "app",
-                label: "Connect your app",
+                label: "连接您的应用",
                 done: setup.hasReads,
                 href: orgHref(orgId, "/integrations")
               }
             ]),
         {
           id: "team",
-          label: "Invite your team",
+          label: "邀请您的团队",
           done: setup.members > 1,
           href: `${accessLinks.org(orgId)}&action=invite-members`
         }
@@ -146,12 +146,12 @@ const GetStartedCard = ({ getStarted }: { getStarted: ReturnType<typeof useGetSt
           type="button"
           className={styles.toggle}
           aria-expanded={open}
-          aria-label={`${open ? "Collapse" : "Expand"} Get started, ${done} of ${steps.length}`}
+          aria-label={`${open ? "Collapse" : "Expand"} 快速开始，${done} / ${steps.length}`}
           onClick={() => setOpen(!open)}
         >
           <span className={styles.title}>
-            Get started
-            <span className={styles.meta}>{`${done} of ${steps.length}`}</span>
+            开始使用
+            <span className={styles.meta}>{`${done} / ${steps.length}`}</span>
           </span>
           <Icon name="chev-down" size="var(--cipher-size-icon-small)" className={styles.chevron} />
         </button>
@@ -176,7 +176,7 @@ const GetStartedCard = ({ getStarted }: { getStarted: ReturnType<typeof useGetSt
             ))}
             <li>
               <Button variant="link" underline="hover" size="sm" onClick={getStarted.dismiss}>
-                Hide checklist
+                隐藏检查清单
               </Button>
             </li>
           </ul>
@@ -184,7 +184,7 @@ const GetStartedCard = ({ getStarted }: { getStarted: ReturnType<typeof useGetSt
         <AnimatedCollapse open={!open && Boolean(next)}>
           {next && (
             <a href={next.href} className={styles.next}>
-              <span>{`Next: ${next.label}`}</span>
+              <span>{`下一步：${next.label}`}</span>
               <Icon name="chev-right" size="var(--cipher-size-icon-small)" />
             </a>
           )}
@@ -218,9 +218,9 @@ export const useCornerCard = (
       footerLabel: "Invite your team",
       footer: (
         <div className={styles.card}>
-          <CardHead title="Invite your team" onDismiss={dismissInvite} dismissLabel="Dismiss" />
+          <CardHead title="邀请您的团队" onDismiss={dismissInvite} dismissLabel="Dismiss" />
           <a href={`${accessLinks.org(orgId)}&action=invite-members`} className={styles.next}>
-            <span>Invite members</span>
+            <span>邀请成员</span>
             <Icon name="chev-right" size="var(--cipher-size-icon-small)" />
           </a>
         </div>
@@ -233,14 +233,14 @@ export const useCornerCard = (
       footer: (
         <div className={styles.card}>
           <CardHead
-            title="What's new"
+            title="最新动态"
             meta={whatsNew.date}
             onDismiss={whatsNew.dismiss}
             dismissLabel="Dismiss announcement"
           />
           <p className={styles.body}>{whatsNew.title}</p>
           <Button variant="link" size="sm" className={styles.read} onClick={whatsNew.open}>
-            Read more
+            了解更多
           </Button>
         </div>
       )

@@ -8,11 +8,11 @@ export const SupabaseApiKeyRotationSchema = z
   .object({
     type: z.literal(SecretRotation.SupabaseApiKey),
     parameters: z.object({
-      projectRef: z.string().trim().min(1, "Project reference required"),
+      projectRef: z.string().trim().min(1, "项目引用为必填项"),
       keyType: z.nativeEnum(SupabaseApiKeyType)
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);

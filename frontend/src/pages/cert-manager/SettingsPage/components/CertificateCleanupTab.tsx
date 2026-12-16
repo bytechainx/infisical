@@ -71,12 +71,12 @@ export const CertificateCleanupTab = () => {
         ...data
       });
       createNotification({
-        text: "Certificate cleanup configuration saved",
+        text: "证书清理配置已保存",
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Failed to save certificate cleanup configuration",
+        text: "保存证书清理配置失败",
         type: "error"
       });
     }
@@ -109,12 +109,11 @@ export const CertificateCleanupTab = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Certificate Cleanup
+            证书清理
             <DocumentationLinkBadge href={PkiDocsUrls.settings.certificateCleanup} />
           </CardTitle>
           <CardDescription>
-            Automatically remove certificates that have been expired beyond a configurable retention
-            window.
+            自动移除已过期且超过可配置保留期窗口的证书。
           </CardDescription>
           <CardAction className="@xs:self-center">
             <Controller
@@ -130,23 +129,23 @@ export const CertificateCleanupTab = () => {
           {config?.lastRunAt && (
             <div className="mb-6 rounded-md border border-border bg-foreground/[0.03] px-4 py-3">
               <p className="mb-2 text-xs font-medium tracking-wide text-accent uppercase">
-                Last Execution
+                上次执行
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-accent">Status:</span>
+                  <span className="text-xs text-accent">状态：</span>
                   <Badge variant={config.lastRunStatus === "success" ? "success" : "danger"}>
-                    {config.lastRunStatus === "success" ? "Success" : "Error"}
+                    {config.lastRunStatus === "success" ? "成功" : "错误"}
                   </Badge>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-accent">Last Run:</span>
+                  <span className="text-xs text-accent">上次运行：</span>
                   <span className="text-xs font-medium text-foreground">
                     {format(new Date(config.lastRunAt), "yyyy-MM-dd, hh:mm a")}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-accent">Certificates Removed:</span>
+                  <span className="text-xs text-accent">已移除证书：</span>
                   <span className="text-xs font-medium text-foreground">
                     {config.lastRunCertsDeleted}
                   </span>
@@ -157,7 +156,7 @@ export const CertificateCleanupTab = () => {
 
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-2">
-              <span className="text-sm text-foreground">Delete certificates</span>
+              <span className="text-sm text-foreground">删除证书</span>
               <Controller
                 control={control}
                 name="postExpiryRetentionDays"
@@ -172,7 +171,7 @@ export const CertificateCleanupTab = () => {
                   />
                 )}
               />
-              <span className="text-sm text-accent">days after expiration</span>
+              <span className="text-sm text-accent">天（过期后）</span>
             </div>
 
             <Controller
@@ -188,10 +187,10 @@ export const CertificateCleanupTab = () => {
                   />
                   <div>
                     <p className="text-sm font-medium text-foreground">
-                      Skip Certificates with Active Syncs
+                      跳过存在活跃同步的证书
                     </p>
                     <p className="mt-0.5 text-xs text-accent">
-                      Do not remove certificates that are synced to external services
+                      请勿移除已同步到外部服务的证书
                     </p>
                   </div>
                 </div>
@@ -201,7 +200,7 @@ export const CertificateCleanupTab = () => {
             {isDirty && (
               <div>
                 <Button type="submit" variant="project" isPending={isSubmitting}>
-                  Save
+                  保存
                 </Button>
               </div>
             )}

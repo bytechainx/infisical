@@ -15,7 +15,7 @@ import { useV4Adapter } from "../../data/adapters";
 const noop = () => {};
 
 const loginMethods: { value: LoginMethod; label: string; image?: string }[] = [
-  { value: LoginMethod.EMAIL, label: "Email" },
+  { value: LoginMethod.EMAIL, label: "邮箱" },
   { value: LoginMethod.GOOGLE, label: "Google SSO", image: "Google Workspace.svg" },
   { value: LoginMethod.GITHUB, label: "GitHub SSO", image: "GitHub.png" },
   { value: LoginMethod.GITLAB, label: "GitLab SSO", image: "GitLab.png" },
@@ -31,8 +31,8 @@ const LoginMethodsCard = ({ enabled }: { enabled: LoginMethod[] }) => {
   const [draft, setDraft] = useState(enabled);
   return (
     <SettingsCard
-      title="Login methods"
-      description="Available to every user of this instance."
+      title="登录方式"
+      description="可供此实例的所有用户使用。"
       saveDisabledReason={draft.length ? undefined : "Enable at least one login method"}
       dirty={loginMethods.some(({ value }) => draft.includes(value) !== enabled.includes(value))}
       onDiscard={() => setDraft(enabled)}
@@ -77,12 +77,12 @@ export const AuthenticationPage = () => {
   const enabled = config?.enabledLoginMethods ?? loginMethods.map(({ value }) => value);
   return (
     <Stack gap={24}>
-      <PageTitle title="Authentication" />
-      <PageHeader title="Authentication" />
+      <PageTitle title="认证" />
+      <PageHeader title="认证" />
       {config ? (
         <LoginMethodsCard key={enabled.join()} enabled={enabled} />
       ) : (
-        <SettingsCard title="Login methods" loading onSave={noop} />
+        <SettingsCard title="登录方式" loading onSave={noop} />
       )}
     </Stack>
   );

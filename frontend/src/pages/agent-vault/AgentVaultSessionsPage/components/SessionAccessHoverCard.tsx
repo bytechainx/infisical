@@ -48,7 +48,7 @@ export const InlineServicesList = ({
 }: {
   services: TAgentVaultSessionInlineService[];
 }) => (
-  <ServiceListFrame caption="Sent with the session when it was created." label="Inline services">
+  <ServiceListFrame caption="在创建会话时随会话一起发送。" label="内联服务">
     {services.map((service) => {
       const target = inlineServiceTarget(service);
       const hookText = inlineServiceHookText(service);
@@ -79,8 +79,8 @@ export const ServicesList = ({
   services: Extract<TAgentVaultSessionService, { isInline: false }>[];
 }) => (
   <ServiceListFrame
-    caption="The project's services, picked when the session was created."
-    label="Services"
+    caption="创建会话时选择的项目服务。"
+    label="服务"
   >
     {services.map((service) => (
       <div key={service.id} className="flex min-w-0 items-center gap-2">
@@ -108,10 +108,10 @@ export const SessionSkillsList = ({
   <ServiceListFrame
     caption={
       isInline
-        ? "Sent with the session when it was created."
-        : "The project's skills, picked when the session was created."
+        ? "在创建会话时随会话一起发送。"
+        : "创建会话时选择的项目技能。"
     }
-    label={isInline ? "Inline skills" : "Skills"}
+    label={isInline ? "内联技能" : "技能"}
   >
     {skills.map((skill) => (
       <div key={skill.id} className="flex min-w-0 items-center gap-2">

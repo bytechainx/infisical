@@ -29,25 +29,19 @@ export const PkiSyncPostSyncCommandFields = ({ destination, canEditCommand }: Pr
     <HostCommandField
       name="syncOptions.postSyncCommand"
       id="post-sync-command"
-      label="Post-sync command"
+      label="同步后命令"
       descriptions={POST_SYNC_COMMAND_VARIABLE_DESCRIPTIONS}
       placeholder={COMMAND_PLACEHOLDERS[effectiveDestination]}
       canEditCommand={canEditCommand}
       allowedVariables={getHostCommandVariables(effectiveDestination)}
       tooltipFooter={
         <>
-          Type <span className="font-mono">{"{{"}</span> in the command to pick one. Each variable
-          is replaced with its value before the command is sent to the host, and is inserted already
-          quoted, so do not wrap one in quotes yourself. Do not paste secrets into the command.
+          类型 <span className="font-mono">{"{{"}</span> 在命令中选择一个。在命令发送到主机之前，每个变量都会被替换为其值，并且插入时已带引号，因此请勿自行添加引号。请勿将密钥直接粘贴到命令中。
         </>
       }
-      description={`Runs on the host after a certificate is delivered, usually to reload the service that uses it. Runs once per sync that ${
-        isStore ? "installs a certificate" : "writes a file"
-      }, using the sync's own account. If it fails, or does not finish within 30 seconds, the sync is marked failed.${
-        isStore
+      description={`证书下发后在主机上运行，通常用于重新加载使用该证书的服务。在每次 ${isStore ? "installs a certificate" : "writes a file"} 的同步中，使用该同步自身的账户运行一次。若运行失败或未在 30 秒内完成，该同步将标记为失败。${isStore
           ? " It runs before any old certificate is deleted, and if it fails, nothing is deleted on that run. Use {{thumbprint}} to point a service such as Remote Desktop or SQL Server at the new certificate."
-          : ""
-      }`}
+          : ""}`}
       noPermissionDescription="You do not have permission to set a post-sync command on this sync. Ask an administrator to change it."
     />
   );

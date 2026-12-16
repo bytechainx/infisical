@@ -75,7 +75,7 @@ const Page = () => {
     });
 
     createNotification({
-      text: "Successfully deleted machine identity",
+      text: "成功删除机器身份",
       type: "success"
     });
 
@@ -104,11 +104,11 @@ const Page = () => {
             className="mb-4 flex w-fit items-center gap-x-1 text-sm text-muted transition duration-100 hover:text-muted/80"
           >
             <ChevronLeftIcon size={16} />
-            {isSubOrganization ? "Sub-" : ""}Organization Machine Identities
+            {isSubOrganization ? "子" : ""}组织机器身份
           </Link>
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            description={`Configure and manage${isScopeIdentity ? " machine identity and " : " "}${isSubOrganization ? "sub-" : ""}organization access control`}
+            description={`配置并管理${isScopeIdentity ? " machine identity and " : " "}${isSubOrganization ? "sub-" : ""}组织访问控制`}
             title={data.identity.name}
           >
             {isScopeIdentity && !data.identity.projectId && (
@@ -117,7 +117,7 @@ const Page = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  Options
+                  选项
                   <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
@@ -126,12 +126,12 @@ const Page = () => {
                   onClick={async () => {
                     if (!(await copyToClipboardOrNotify(data.identity.id))) return;
                     createNotification({
-                      text: "Machine identity ID copied to clipboard",
+                      text: "机器身份 ID 已复制到剪贴板",
                       type: "info"
                     });
                   }}
                 >
-                  Copy Machine Identity ID
+                  复制机器身份 ID
                 </DropdownMenuItem>
                 <OrgPermissionCan
                   I={OrgPermissionActions.Delete}
@@ -148,7 +148,7 @@ const Page = () => {
                         })
                       }
                     >
-                      {isScopeIdentity ? "Delete Machine Identity" : "Remove From Sub-Organization"}
+                      {isScopeIdentity ? "删除机器身份" : "从子组织中移除"}
                     </DropdownMenuItem>
                   )}
                 </OrgPermissionCan>
@@ -165,17 +165,17 @@ const Page = () => {
               {isAuthHidden ? (
                 <Card>
                   <CardHeader>
-                    <CardTitle>Authentication</CardTitle>
-                    <CardDescription>Configure authentication methods</CardDescription>
+                    <CardTitle>认证</CardTitle>
+                    <CardDescription>配置认证方式</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Alert variant="org">
                       <OrgIcon />
-                      <AlertTitle>Machine identity managed by organization</AlertTitle>
+                      <AlertTitle>由组织托管的机器身份</AlertTitle>
                       <AlertDescription>
                         <p>
-                          This machine identity&apos;s authentication methods are managed by your{" "}
-                          organization
+                          此机器身份的身份验证方式由您的{" "}
+                          组织
                           <OrgPermissionCan
                             I={OrgPermissionIdentityActions.Read}
                             an={OrgPermissionSubjects.Identity}
@@ -184,7 +184,7 @@ const Page = () => {
                               isAllowed ? (
                                 <>
                                   <span>
-                                    <br /> To make changes,{" "}
+                                    <br /> 如需更改，{" "}
                                   </span>
                                   <Link
                                     to="/organizations/$orgId/identities/$identityId"
@@ -194,7 +194,7 @@ const Page = () => {
                                       orgId: data.identity.orgId
                                     }}
                                   >
-                                    go to organization access control
+                                    前往组织访问控制
                                   </Link>
                                 </>
                               ) : null
@@ -224,12 +224,12 @@ const Page = () => {
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>
-              {`${popUp?.identity?.data ? "Update" : "Create"} Machine Identity`}
+              {`${popUp?.identity?.data ? "Update" : "Create"} 机器身份`}
             </DialogTitle>
             <DialogDescription>
               {popUp?.identity?.data
-                ? "Update the identity's name, role, and metadata."
-                : "Create a new machine identity in the organization."}
+                ? "更新身份的名称、角色和元数据。"
+                : "在组织中创建新的机器身份。"}
             </DialogDescription>
           </DialogHeader>
           <OrgIdentityModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
@@ -242,10 +242,8 @@ const Page = () => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteIdentity.isOpen}
-        title={`Are you sure you want to delete ${
-          (popUp?.deleteIdentity?.data as { name: string })?.name || ""
-        }?`}
-        description="This action is irreversible."
+        title={`确定要删除 ${(popUp?.deleteIdentity?.data as { name: string })?.name || ""} 吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteIdentity", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>

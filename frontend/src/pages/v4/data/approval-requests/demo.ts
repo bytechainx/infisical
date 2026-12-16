@@ -40,8 +40,8 @@ const directory: ApproverDirectory = {
     { id: "u-devon", label: "Devon Hart" }
   ],
   groups: [
-    { id: "g-security", label: "Security team" },
-    { id: "g-platform", label: "Platform" }
+    { id: "g-security", label: "安全团队" },
+    { id: "g-platform", label: "平台" }
   ]
 };
 const people: Record<string, { name: string; email: string }> = {

@@ -13,15 +13,15 @@ export const ExternalInfisicalSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project ID</DetailLabel>
+        <DetailLabel>项目 ID</DetailLabel>
         <DetailValue>{config.projectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue>{config.environment}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Secret Path</DetailLabel>
+        <DetailLabel>密钥路径</DetailLabel>
         <DetailValue>{config.secretPath}</DetailValue>
       </Detail>
     </>

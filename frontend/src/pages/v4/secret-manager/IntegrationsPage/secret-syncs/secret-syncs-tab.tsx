@@ -60,9 +60,9 @@ const route = v4Path("/organizations/$orgId/projects/secret-management/$projectI
 const listPath = v4Path("/organizations/$orgId/projects/secret-management/$projectId/integrations");
 
 const STATUS_FILTERS = [
-  { value: SecretSyncStatus.Running, label: "Syncing" },
-  { value: SecretSyncStatus.Succeeded, label: "Synced" },
-  { value: SecretSyncStatus.Failed, label: "Failed to sync" }
+  { value: SecretSyncStatus.Running, label: "同步中" },
+  { value: SecretSyncStatus.Succeeded, label: "已同步" },
+  { value: SecretSyncStatus.Failed, label: "同步失败" }
 ];
 
 const statusMatches = (sync: TSecretSync, values: string[]) =>
@@ -208,7 +208,7 @@ export const SecretSyncsTab = ({
   const isFiltered = Boolean(needle) || filters.some((filter) => filter.values.length > 0);
 
   let empty = (
-    <EmptyState size="sm" media="bare" icon="sync" title="This project has no secret syncs" />
+    <EmptyState size="sm" media="bare" icon="sync" title="此项目没有密钥同步" />
   );
   if (error)
     empty = (
@@ -217,7 +217,7 @@ export const SecretSyncsTab = ({
         size="sm"
         media="bare"
         icon="alert-c"
-        title="Couldn't load secret syncs"
+        title="无法加载密钥同步"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -236,7 +236,7 @@ export const SecretSyncsTab = ({
   const columns: DataTableColumn<TSecretSync>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       width: 260,
@@ -249,7 +249,7 @@ export const SecretSyncsTab = ({
             <RowLink link={go.link(syncHref(orgId, projectId, sync))}>{sync.name}</RowLink>
             {sync.description && (
               <Tooltip content={sync.description}>
-                <span data-row-interactive aria-label="Description">
+                <span data-row-interactive aria-label="描述">
                   <Icon name="info" size="var(--cipher-size-icon-xs)" />
                 </span>
               </Tooltip>
@@ -260,7 +260,7 @@ export const SecretSyncsTab = ({
     },
     {
       id: "environment",
-      header: "Source environment",
+      header: "源环境",
       sortable: true,
       width: 170,
       text: (sync) => sync.environment?.name ?? "",
@@ -268,7 +268,7 @@ export const SecretSyncsTab = ({
     },
     {
       id: "source",
-      header: "Source path",
+      header: "源路径",
       sortable: true,
       mono: true,
       width: 200,
@@ -283,7 +283,7 @@ export const SecretSyncsTab = ({
               icon="alert"
               data-row-interactive
             >
-              Source deleted
+              源已删除
             </StatusText>
           );
         return <MiddleTruncate mono text={path} />;
@@ -291,7 +291,7 @@ export const SecretSyncsTab = ({
     },
     {
       id: "destination",
-      header: "Destination",
+      header: "目标",
       sortable: true,
       grow: true,
       text: (sync) => destinationTextOf(sync).primaryText,
@@ -316,7 +316,7 @@ export const SecretSyncsTab = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       sortable: true,
       width: 220,
       text: (sync) => SYNC_STATE[syncStateOf(sync)].label,
@@ -337,13 +337,13 @@ export const SecretSyncsTab = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Secret sync filters"
+        label="密钥同步筛选器"
         editor="batched"
         fields={[
-          { key: "status", label: "Status", type: "multi-select", options: STATUS_FILTERS },
+          { key: "status", label: "状态", type: "multi-select", options: STATUS_FILTERS },
           {
             key: "destination",
-            label: "Destination",
+            label: "目标",
             type: "multi-select",
             options: presentDestinations.map((destination) => ({
               value: destination,
@@ -353,7 +353,7 @@ export const SecretSyncsTab = ({
           },
           {
             key: "environment",
-            label: "Environment",
+            label: "环境",
             type: "multi-select",
             options: environments.map((environment) => ({
               value: environment.id,
@@ -369,8 +369,8 @@ export const SecretSyncsTab = ({
         search={
           <Input
             icon="search"
-            aria-label="Search secret syncs"
-            placeholder="Search secret syncs..."
+            aria-label="搜索密钥同步"
+            placeholder="搜索密钥同步..."
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -385,12 +385,12 @@ export const SecretSyncsTab = ({
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setCreating({})}
           >
-            Add sync
+            添加同步
           </Button>
         }
       />
       <DataTable
-        label="Secret syncs"
+        label="密钥同步"
         rows={filtered.slice((current - 1) * pageSize, current * pageSize)}
         columns={columns}
         loading={isPending && !error}
@@ -405,7 +405,7 @@ export const SecretSyncsTab = ({
         rowActions={{
           inline: [
             {
-              label: "Trigger sync",
+              label: "触发同步",
               icon: "sync",
               onSelect: actions.triggerSync,
               disabledReason: (sync) =>
@@ -425,7 +425,7 @@ export const SecretSyncsTab = ({
         pagination={
           filtered.length > 0 ? (
             <Pagination
-              label="Secret sync pages"
+              label="密钥同步页面"
               variant="compact"
               page={current}
               onPageChange={setPage}

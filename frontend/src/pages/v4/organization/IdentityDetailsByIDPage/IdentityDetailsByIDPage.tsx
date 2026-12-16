@@ -5,7 +5,7 @@ import { OrgIdentityDetail } from "../../access/org/identity-detail";
 
 export const IdentityDetailsByIDPage = () => (
   <AccessFrame>
-    <PageTitle title="Machine identity" />
+    <PageTitle title="机器身份" />
     <OrgIdentityDetail />
   </AccessFrame>
 );

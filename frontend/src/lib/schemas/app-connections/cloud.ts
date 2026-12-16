@@ -32,7 +32,7 @@ export const gcpConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.GCP),
     method: z.literal(GcpConnectionMethod.ServiceAccountImpersonation),
     credentials: z.object({
-      serviceAccountEmail: z.string().email().trim().min(1, "Service account email required")
+      serviceAccountEmail: z.string().email().trim().min(1, "服务账户邮箱为必填项")
     })
   }),
   genericAppConnectionFieldsSchema.extend({
@@ -42,17 +42,17 @@ export const gcpConnectionFormSchema = z.discriminatedUnion("method", [
       projectNumber: z
         .string()
         .trim()
-        .min(1, "Project number is required")
-        .regex(GCP_PROJECT_NUMBER_PATTERN, "Use the project number, which is digits only"),
+        .min(1, "项目编号为必填项")
+        .regex(GCP_PROJECT_NUMBER_PATTERN, "请使用纯数字的项目编号"),
       poolId: z
         .string()
         .trim()
-        .min(1, "Pool ID is required")
+        .min(1, "池 ID 为必填项")
         .regex(GCP_POOL_OR_PROVIDER_ID_PATTERN, GCP_POOL_OR_PROVIDER_ID_RULE),
       providerId: z
         .string()
         .trim()
-        .min(1, "Provider ID is required")
+        .min(1, "提供商 ID 为必填项")
         .regex(GCP_POOL_OR_PROVIDER_ID_PATTERN, GCP_POOL_OR_PROVIDER_ID_RULE),
       serviceAccountEmail: z
         .union([
@@ -60,8 +60,8 @@ export const gcpConnectionFormSchema = z.discriminatedUnion("method", [
           z
             .string()
             .trim()
-            .email("Enter a valid service account email")
-            .max(254, "Service account email cannot exceed 254 characters")
+            .email("输入有效的服务账户邮箱")
+            .max(254, "服务账户邮箱不能超过 254 个字符")
         ])
         .optional()
     })
@@ -75,32 +75,32 @@ const azureKeyVaultBaseSchema = genericAppConnectionFieldsSchema.extend({
 
 export const azureKeyVaultConnectionFormSchema = z.discriminatedUnion("method", [
   azureKeyVaultBaseSchema.extend({
-    tenantId: z.string().trim().min(1, "Tenant ID is required"),
+    tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
     method: z.literal(AzureKeyVaultConnectionMethod.OAuth)
   }),
   azureKeyVaultBaseSchema.extend({
     method: z.literal(AzureKeyVaultConnectionMethod.ClientSecret),
     credentials: z.object({
-      clientSecret: z.string().trim().min(1, "Client Secret is required"),
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
       clientSecretKeyId: z.string().trim().optional()
     })
   }),
   azureKeyVaultBaseSchema.extend({
     method: z.literal(AzureKeyVaultConnectionMethod.Certificate),
     credentials: z.object({
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      certificateBody: z.string().trim().min(1, "Certificate is required"),
-      privateKey: z.string().trim().min(1, "Private Key is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      certificateBody: z.string().trim().min(1, "必须提供证书"),
+      privateKey: z.string().trim().min(1, "私钥为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项")
     })
   }),
   azureKeyVaultBaseSchema.extend({
     method: z.literal(AzureKeyVaultConnectionMethod.ManagedIdentity),
     credentials: z.object({
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项")
     })
   })
 ]);
@@ -112,23 +112,23 @@ const azureAppConfigurationBaseSchema = genericAppConnectionFieldsSchema.extend(
 
 export const azureAppConfigurationConnectionFormSchema = z.discriminatedUnion("method", [
   azureAppConfigurationBaseSchema.extend({
-    tenantId: z.string().trim().min(1, "Tenant ID is required"),
+    tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
     method: z.literal(AzureAppConfigurationConnectionMethod.OAuth)
   }),
   azureAppConfigurationBaseSchema.extend({
     method: z.literal(AzureAppConfigurationConnectionMethod.ClientSecret),
     credentials: z.object({
-      clientSecret: z.string().trim().min(1, "Client Secret is required"),
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
       clientSecretKeyId: z.string().trim().optional()
     })
   }),
   azureAppConfigurationBaseSchema.extend({
     method: z.literal(AzureAppConfigurationConnectionMethod.ManagedIdentity),
     credentials: z.object({
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项")
     })
   })
 ]);
@@ -140,32 +140,32 @@ const azureClientSecretsBaseSchema = genericAppConnectionFieldsSchema.extend({
 
 export const azureClientSecretsConnectionFormSchema = z.discriminatedUnion("method", [
   azureClientSecretsBaseSchema.extend({
-    tenantId: z.string().trim().min(1, "Tenant ID is required"),
+    tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
     method: z.literal(AzureClientSecretsConnectionMethod.OAuth)
   }),
   azureClientSecretsBaseSchema.extend({
     method: z.literal(AzureClientSecretsConnectionMethod.ClientSecret),
     credentials: z.object({
-      clientSecret: z.string().trim().min(1, "Client Secret is required"),
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
       clientSecretKeyId: z.string().trim().optional()
     })
   }),
   azureClientSecretsBaseSchema.extend({
     method: z.literal(AzureClientSecretsConnectionMethod.Certificate),
     credentials: z.object({
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      certificateBody: z.string().trim().min(1, "Certificate is required"),
-      privateKey: z.string().trim().min(1, "Private Key is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      certificateBody: z.string().trim().min(1, "必须提供证书"),
+      privateKey: z.string().trim().min(1, "私钥为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项")
     })
   }),
   azureClientSecretsBaseSchema.extend({
     method: z.literal(AzureClientSecretsConnectionMethod.ManagedIdentity),
     credentials: z.object({
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required")
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项")
     })
   })
 ]);
@@ -174,9 +174,9 @@ export const microsoftIntuneConnectionFormSchema = genericAppConnectionFieldsSch
   app: z.literal(AppConnection.MicrosoftIntune),
   method: z.literal(MicrosoftIntuneConnectionMethod.ClientSecret),
   credentials: z.object({
-    tenantId: z.string().trim().min(1, "Tenant ID is required"),
-    clientId: z.string().trim().min(1, "Client ID is required"),
-    clientSecret: z.string().trim().min(1, "Client Secret is required")
+    tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+    clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+    clientSecret: z.string().trim().min(1, "客户端密钥为必填项")
   })
 });
 
@@ -188,32 +188,32 @@ const azureDevOpsBaseSchema = genericAppConnectionFieldsSchema.extend({
 export const azureDevOpsConnectionFormSchema = z.discriminatedUnion("method", [
   azureDevOpsBaseSchema.extend({
     method: z.literal(AzureDevOpsConnectionMethod.OAuth),
-    tenantId: z.string().trim().min(1, "Tenant ID is required"),
-    orgName: z.string().trim().min(1, "Organization name is required")
+    tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+    orgName: z.string().trim().min(1, "组织名称为必填项")
   }),
   azureDevOpsBaseSchema.extend({
     method: z.literal(AzureDevOpsConnectionMethod.AccessToken),
     credentials: z.object({
-      accessToken: z.string().trim().min(1, "Access Token is required"),
-      orgName: z.string().trim().min(1, "Organization name is required")
+      accessToken: z.string().trim().min(1, "访问令牌为必填项"),
+      orgName: z.string().trim().min(1, "组织名称为必填项")
     })
   }),
   azureDevOpsBaseSchema.extend({
     method: z.literal(AzureDevOpsConnectionMethod.ClientSecret),
     credentials: z.object({
-      clientSecret: z.string().trim().min(1, "Client Secret is required"),
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      orgName: z.string().trim().min(1, "Organization name is required"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      orgName: z.string().trim().min(1, "组织名称为必填项"),
       clientSecretKeyId: z.string().trim().optional()
     })
   }),
   azureDevOpsBaseSchema.extend({
     method: z.literal(AzureDevOpsConnectionMethod.ManagedIdentity),
     credentials: z.object({
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      orgName: z.string().trim().min(1, "Organization name is required")
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      orgName: z.string().trim().min(1, "组织名称为必填项")
     })
   })
 ]);
@@ -226,10 +226,10 @@ export const azureAdcsConnectionFormSchema = z.discriminatedUnion("method", [
       adcsUrl: z
         .string()
         .trim()
-        .min(1, "ADCS URL required")
-        .refine((value) => value.startsWith("https://"), "ADCS URL must use HTTPS"),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required"),
+        .min(1, "需要提供 ADCS URL")
+        .refine((value) => value.startsWith("https://"), "ADCS URL 必须使用 HTTPS"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项"),
       sslRejectUnauthorized: z.boolean().optional(),
       sslCertificate: z
         .string()
@@ -267,30 +267,30 @@ export const adcsConnectionBaseFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.ADCS),
     method: z.literal(AdcsConnectionMethod.UsernamePassword),
     credentials: z.object({
-      host: z.string().trim().min(1, "CA Host required"),
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      host: z.string().trim().min(1, "必须填写 CA 主机"),
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     })
   }),
   genericAppConnectionFieldsSchema.extend({
     app: z.literal(AppConnection.ADCS),
     method: z.literal(AdcsConnectionMethod.Kerberos),
     credentials: z.object({
-      host: z.string().trim().min(1, "CA Host required").max(255),
+      host: z.string().trim().min(1, "必须填写 CA 主机").max(255),
       username: z
         .string()
         .trim()
-        .min(1, "Username required")
+        .min(1, "用户名为必填项")
         .max(255)
         .refine(
           (v) => !v.includes("\\"),
-          "Enter the pre-Windows 2000 logon name without a domain, such as svc-pki."
+          "输入不含域名的 Windows 2000 之前登录名，例如 svc-pki。"
         ),
-      password: z.string().trim().min(1, "Password required").max(255),
+      password: z.string().trim().min(1, "密码为必填项").max(255),
       realm: z
         .string()
         .trim()
-        .min(1, "Realm required")
+        .min(1, "Realm 为必填项")
         .max(255)
         .regex(ADCS_REALM_PATTERN, ADCS_REALM_RULE),
       kdcAddress: z
@@ -320,10 +320,10 @@ export const azureDnsConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.AzureDNS),
     method: z.literal(AzureDNSConnectionMethod.ClientSecret),
     credentials: z.object({
-      tenantId: z.string().trim().min(1, "Tenant ID required"),
-      clientId: z.string().trim().min(1, "Client ID required"),
-      clientSecret: z.string().trim().min(1, "Client Secret required"),
-      subscriptionId: z.string().trim().min(1, "Subscription ID required"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
+      subscriptionId: z.string().trim().min(1, "订阅 ID 为必填项"),
       clientSecretKeyId: z.string().trim().optional()
     })
   }),
@@ -331,9 +331,9 @@ export const azureDnsConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.AzureDNS),
     method: z.literal(AzureDNSConnectionMethod.ManagedIdentity),
     credentials: z.object({
-      tenantId: z.string().trim().min(1, "Tenant ID required"),
-      clientId: z.string().trim().min(1, "Client ID required"),
-      subscriptionId: z.string().trim().min(1, "Subscription ID required")
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      subscriptionId: z.string().trim().min(1, "订阅 ID 为必填项")
     })
   })
 ]);
@@ -346,17 +346,17 @@ export const azureEntraIdConnectionFormSchema = z.discriminatedUnion("method", [
   azureEntraIdBaseSchema.extend({
     method: z.literal(AzureEntraIdConnectionMethod.ClientSecret),
     credentials: z.object({
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
-      clientId: z.string().trim().min(1, "Client ID is required"),
-      clientSecret: z.string().trim().min(1, "Client Secret is required"),
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项"),
+      clientSecret: z.string().trim().min(1, "客户端密钥为必填项"),
       clientSecretKeyId: z.string().trim().optional()
     })
   }),
   azureEntraIdBaseSchema.extend({
     method: z.literal(AzureEntraIdConnectionMethod.ManagedIdentity),
     credentials: z.object({
-      tenantId: z.string().trim().min(1, "Tenant ID is required"),
-      clientId: z.string().trim().min(1, "Client ID is required")
+      tenantId: z.string().trim().min(1, "租户 ID 为必填项"),
+      clientId: z.string().trim().min(1, "客户端 ID 为必填项")
     })
   })
 ]);
@@ -366,14 +366,14 @@ export const herokuConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.Heroku),
     method: z.literal(HerokuConnectionMethod.AuthToken),
     credentials: z.object({
-      authToken: z.string().min(1, "Auth token is required")
+      authToken: z.string().min(1, "身份验证令牌为必填项")
     })
   }),
   genericAppConnectionFieldsSchema.extend({
     app: z.literal(AppConnection.Heroku),
     method: z.literal(HerokuConnectionMethod.OAuth),
     credentials: z.object({
-      code: z.string().min(1, "Code is required")
+      code: z.string().min(1, "验证码为必填项")
     })
   })
 ]);
@@ -382,7 +382,7 @@ export const stripeConnectionFormSchema = genericAppConnectionFieldsSchema.exten
   app: z.literal(AppConnection.Stripe),
   method: z.literal(StripeConnectionMethod.OAuth),
   credentials: z.object({
-    code: z.string().min(1, "Code is required")
+    code: z.string().min(1, "验证码为必填项")
   })
 });
 
@@ -394,16 +394,16 @@ export const ociConnectionFormSchema = z.discriminatedUnion("method", [
       userOcid: z
         .string()
         .trim()
-        .min(1, "User OCID required")
-        .regex(/^ocid1\.user\.oc1\.\..+$/, "Invalid User OCID format"),
+        .min(1, "需要用户 OCID")
+        .regex(/^ocid1\.user\.oc1\.\..+$/, "无效的 User OCID 格式"),
       tenancyOcid: z
         .string()
         .trim()
-        .min(1, "Tenancy OCID required")
-        .regex(/^ocid1\.tenancy\.oc1\.\..+$/, "Invalid Tenancy OCID format"),
-      region: z.string().trim().min(1, "Region required"),
-      fingerprint: z.string().trim().min(1, "Fingerprint required"),
-      privateKey: z.string().trim().min(1, "Private Key required")
+        .min(1, "Tenancy OCID 为必填项")
+        .regex(/^ocid1\.tenancy\.oc1\.\..+$/, "无效的 Tenancy OCID 格式"),
+      region: z.string().trim().min(1, "区域为必填项"),
+      fingerprint: z.string().trim().min(1, "需要提供指纹"),
+      privateKey: z.string().trim().min(1, "需要私钥")
     })
   })
 ]);
@@ -417,20 +417,20 @@ export const buildS3CompatibleConnectionFormSchema = (allowedStorageHostnames: s
         endpoint: z
           .string()
           .trim()
-          .min(1, "Endpoint required")
+          .min(1, "端点为必填项")
           .refine(
             (endpoint) => Boolean(getS3CompatibleProviderName(endpoint, allowedStorageHostnames)),
-            "Enter the S3 API endpoint of a supported provider, without the bucket name"
+            "输入受支持提供商的 S3 API 端点，不包含存储桶名称"
           ),
-        accessKeyId: z.string().trim().min(1, "Access Key ID required"),
-        secretAccessKey: z.string().trim().min(1, "Secret Access Key required"),
+        accessKeyId: z.string().trim().min(1, "Access Key ID 为必填项"),
+        secretAccessKey: z.string().trim().min(1, "Secret Access Key 为必填项"),
         region: z
           .string()
           .trim()
-          .max(64, "Region cannot exceed 64 characters")
+          .max(64, "区域不能超过 64 个字符")
           .regex(
             /^[a-zA-Z0-9_-]*$/,
-            "Region can only contain letters, numbers, hyphens and underscores"
+            "区域只能包含字母、数字、连字符和下划线"
           )
           .optional()
           .transform((region) => region || undefined)
@@ -445,7 +445,7 @@ export const digitalOceanConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.DigitalOcean),
     method: z.literal(DigitalOceanConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项")
     })
   })
 ]);
@@ -455,8 +455,8 @@ export const cloudflareConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.Cloudflare),
     method: z.literal(CloudflareConnectionMethod.ApiToken),
     credentials: z.object({
-      apiToken: z.string().trim().min(1, "API Token required"),
-      accountId: z.string().trim().min(1, "Account ID required")
+      apiToken: z.string().trim().min(1, "API 令牌为必填项"),
+      accountId: z.string().trim().min(1, "账户 ID 为必填项")
     })
   })
 ]);
@@ -464,29 +464,29 @@ export const cloudflareConnectionFormSchema = z.discriminatedUnion("method", [
 const ovhPemPrivateKey = z
   .string()
   .trim()
-  .min(1, "Private key required")
+  .min(1, "需要私钥")
   .refine((val) => val.startsWith("-----BEGIN "), {
-    message: "Private key must be in PEM format (starts with -----BEGIN ...-----)"
+    message: "私钥必须为 PEM 格式（以 -----BEGIN ...----- 开头）"
   });
 
 const ovhPemCertificate = z
   .string()
   .trim()
-  .min(1, "Certificate required")
+  .min(1, "证书为必填项")
   .refine((val) => val.startsWith("-----BEGIN CERTIFICATE-----"), {
-    message: "Certificate must be in PEM format (starts with -----BEGIN CERTIFICATE-----)"
+    message: "证书必须为 PEM 格式（以 -----BEGIN CERTIFICATE----- 开头）"
   });
 
 const ovhOkmsDomain = z
   .string()
   .trim()
-  .min(1, "KMS rest API endpoint required")
-  .url("KMS rest API endpoint must be a valid URL (e.g. https://eu-west-rbx.okms.ovh.net)")
+  .min(1, "KMS REST API 端点为必填项")
+  .url("KMS REST API 端点必须是有效的 URL（例如 https://eu-west-rbx.okms.ovh.net）")
   .refine((val) => val.startsWith("https://"), {
-    message: "KMS rest API endpoint must use https"
+    message: "KMS REST API 端点必须使用 https"
   });
 
-const ovhOkmsId = z.string().trim().min(1, "KMS ID required");
+const ovhOkmsId = z.string().trim().min(1, "必须填写 KMS ID");
 
 export const ovhConnectionFormSchema = z.discriminatedUnion("method", [
   genericAppConnectionFieldsSchema.extend({
@@ -503,7 +503,7 @@ export const ovhConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.OVH),
     method: z.literal(OVHConnectionMethod.Token),
     credentials: z.object({
-      token: z.string().trim().min(1, "Token required"),
+      token: z.string().trim().min(1, "令牌为必填项"),
       okmsDomain: ovhOkmsDomain,
       okmsId: ovhOkmsId
     })
@@ -515,9 +515,9 @@ export const salesforceConnectionFormSchema = z.discriminatedUnion("method", [
     app: z.literal(AppConnection.Salesforce),
     method: z.literal(SalesforceConnectionMethod.ClientCredentials),
     credentials: z.object({
-      instanceUrl: z.string().trim().min(1, "Instance URL required"),
-      consumerKey: z.string().trim().min(1, "Consumer Key required"),
-      consumerSecret: z.string().trim().min(1, "Consumer Secret required")
+      instanceUrl: z.string().trim().min(1, "实例地址为必填项"),
+      consumerKey: z.string().trim().min(1, "Consumer Key 为必填项"),
+      consumerSecret: z.string().trim().min(1, "Consumer Secret 为必填项")
     })
   })
 ]);

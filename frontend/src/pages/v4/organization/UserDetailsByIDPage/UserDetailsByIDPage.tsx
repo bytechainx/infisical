@@ -5,7 +5,7 @@ import { OrgMemberDetail } from "../../access/org/member-detail";
 
 export const UserDetailsByIDPage = () => (
   <AccessFrame>
-    <PageTitle title="User" />
+    <PageTitle title="用户" />
     <OrgMemberDetail />
   </AccessFrame>
 );

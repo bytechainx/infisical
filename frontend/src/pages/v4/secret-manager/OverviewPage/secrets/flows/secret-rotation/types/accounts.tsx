@@ -53,7 +53,7 @@ const methodOptions = (methods: Record<string, string>): SelectOption[] =>
 
 const methodTooltip = (items: [string, string][]) => (
   <>
-    <span>Determines how the rotation will be performed:</span>
+    <span>决定轮换的执行方式：</span>
     <ul className="mt-2 ml-4 flex list-disc flex-col gap-2">
       {items.map(([name, text]) => (
         <li key={name}>
@@ -86,13 +86,13 @@ function RotationMethodField({
       defaultValue={defaultValue}
       render={({ field, fieldState: { error } }) => (
         <RotationField
-          label="Rotation Method"
+          label="轮换方式"
           tooltip={tooltip}
           description={description(field.value)}
           error={error?.message}
         >
           <OptionSelect
-            label="Rotation method"
+            label="轮换方式"
             disabledReason={isUpdate ? "Can't be changed after creation" : undefined}
             value={field.value ?? ""}
             onChange={(value) => {
@@ -170,17 +170,17 @@ function LdapPasswordParameters() {
         target={
           <TextField
             name="parameters.dn"
-            label="Target Principal's DN/UPN"
-            tooltip="The DN/UPN of the principal that you want to perform password rotation on."
+            label="目标主体的 DN/UPN"
+            tooltip="您要执行密码轮换的主体的 DN/UPN。"
             placeholder="CN=John,OU=Users,DC=example,DC=com"
             disabled={isUpdate}
-            description={isUpdate ? "Cannot be updated." : undefined}
+            description={isUpdate ? "无法更新。" : undefined}
           />
         }
         password={
           !isUpdate &&
           rotationMethod === LdapPasswordRotationMethod.TargetPrincipal && (
-            <CurrentPasswordField label="Target Principal's Password" />
+            <CurrentPasswordField label="目标主体的密码" />
           )
         }
       />
@@ -201,11 +201,11 @@ function UseSudoField() {
           <Inline gap={4} wrap={false}>
             <Checkbox
               ref={field.ref}
-              label="Use sudo to change password"
+              label="使用 sudo 更改密码"
               checked={Boolean(field.value)}
               onCheckedChange={(checked) => field.onChange(checked)}
             />
-            <InfoTip content="When enabled, uses 'sudo passwd' to change the password. When disabled, uses 'passwd' directly. Enable this if the SSH connection user requires sudo privileges to change other users' passwords. If sudo prompts for a password, the app connection password will be provided automatically." />
+            <InfoTip content="启用时，使用 'sudo passwd' 更改密码；禁用时，直接使用 'passwd'。如果 SSH 连接用户需要 sudo 权限才能更改其他用户的密码，请启用此项。若 sudo 提示输入密码，系统将自动提供应用连接密码。" />
           </Inline>
           {error?.message && <FieldError>{error.message}</FieldError>}
         </Stack>
@@ -244,17 +244,17 @@ function UnixLinuxLocalAccountParameters() {
         target={
           <TextField
             name="parameters.username"
-            label="Target Username"
-            tooltip="The Unix/Linux username of the account to rotate the password for."
+            label="目标用户名"
+            tooltip="要轮换密码的账户的 Unix/Linux 用户名。"
             placeholder="appuser"
             disabled={isUpdate}
-            description={isUpdate ? "Cannot be updated." : undefined}
+            description={isUpdate ? "无法更新。" : undefined}
           />
         }
         password={
           !isUpdate &&
           rotationMethod === UnixLinuxLocalAccountRotationMethod.LoginAsTarget && (
-            <CurrentPasswordField label="Current Password" tooltip={CURRENT_PASSWORD_TOOLTIP} />
+            <CurrentPasswordField label="当前密码" tooltip={CURRENT_PASSWORD_TOOLTIP} />
           )
         }
       />
@@ -292,17 +292,17 @@ function WindowsLocalAccountParameters() {
         target={
           <TextField
             name="parameters.username"
-            label="Target Username"
-            tooltip="The Windows username of the account to rotate the password for."
+            label="目标用户名"
+            tooltip="要轮换密码的账户的 Windows 用户名。"
             placeholder="appuser"
             disabled={isUpdate}
-            description={isUpdate ? "Cannot be updated." : undefined}
+            description={isUpdate ? "无法更新。" : undefined}
           />
         }
         password={
           !isUpdate &&
           rotationMethod === WindowsLocalAccountRotationMethod.LoginAsTarget && (
-            <CurrentPasswordField label="Current Password" tooltip={CURRENT_PASSWORD_TOOLTIP} />
+            <CurrentPasswordField label="当前密码" tooltip={CURRENT_PASSWORD_TOOLTIP} />
           )
         }
       />
@@ -364,18 +364,18 @@ function HpIloParameters() {
         target={
           <TextField
             name="parameters.username"
-            label="Target Username"
-            tooltip="The HP iLO username of the account to rotate the password for."
+            label="目标用户名"
+            tooltip="要轮换密码的账户的 HP iLO 用户名。"
             placeholder="ilo_user"
             disabled={isUpdate}
-            description={isUpdate ? "Cannot be updated." : undefined}
+            description={isUpdate ? "无法更新。" : undefined}
           />
         }
         password={
           !isUpdate &&
           isSshConnection &&
           rotationMethod === HpIloRotationMethod.LoginAsTarget && (
-            <CurrentPasswordField label="Current Password" tooltip={CURRENT_PASSWORD_TOOLTIP} />
+            <CurrentPasswordField label="当前密码" tooltip={CURRENT_PASSWORD_TOOLTIP} />
           )
         }
       />
@@ -403,7 +403,7 @@ function DbtServiceTokenParameters() {
   const permissionGrantsFields = useFieldArray({ control, name: "parameters.permissionGrants" });
   const projectOptions = connectionId
     ? [
-        { value: ALL_PROJECTS, label: "All projects" },
+        { value: ALL_PROJECTS, label: "所有项目" },
         ...projects.map((project) => ({ value: String(project.id), label: project.name }))
       ]
     : [];
@@ -418,12 +418,12 @@ function DbtServiceTokenParameters() {
     <>
       <TextField
         name="parameters.tokenName"
-        label="Service Token Name"
-        tooltip="Enter a name for the service token to be created."
+        label="服务令牌名称"
+        tooltip="输入要创建的服务令牌名称。"
         placeholder="infisical-service-token"
       />
       <Stack gap={8}>
-        <FieldLabel>Permission Grants</FieldLabel>
+        <FieldLabel>权限授予</FieldLabel>
         <Stack
           gap={8}
           className={
@@ -431,8 +431,8 @@ function DbtServiceTokenParameters() {
           }
         >
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2">
-            <SmallText muted>Permission set</SmallText>
-            <SmallText muted>Projects</SmallText>
+            <SmallText muted>权限集</SmallText>
+            <SmallText muted>项目</SmallText>
             <span className="w-8" aria-hidden />
           </div>
           {permissionGrantsFields.fields.map(({ id }, i) => (
@@ -446,7 +446,7 @@ function DbtServiceTokenParameters() {
                 render={({ field, fieldState: { error } }) => (
                   <Stack gap={4} className="min-w-0">
                     <Combobox
-                      label={`Permission set ${i + 1}`}
+                      label={`权限集 ${i + 1}`}
                       value={field.value}
                       onValueChange={(next) => {
                         if (!next || next === field.value) return;
@@ -469,7 +469,7 @@ function DbtServiceTokenParameters() {
                     <Stack gap={4} className="min-w-0">
                       <Combobox
                         ref={field.ref}
-                        label={`Projects ${i + 1}`}
+                        label={`项目 ${i + 1}`}
                         value={connectionId ? projectValue : ""}
                         onValueChange={(next) =>
                           field.onChange(next && next !== ALL_PROJECTS ? Number(next) : undefined)
@@ -498,7 +498,7 @@ function DbtServiceTokenParameters() {
                   }
                 }}
               >
-                Delete grant
+                删除授权
               </Button>
             </div>
           ))}
@@ -510,7 +510,7 @@ function DbtServiceTokenParameters() {
               icon="plus"
               onClick={() => permissionGrantsFields.append(DEFAULT_DBT_GRANT)}
             >
-              Add grant
+              添加授权
             </Button>
           </div>
         </Stack>
@@ -533,10 +533,10 @@ function SnowflakeUserKeyPairParameters() {
         name="parameters.username"
         render={({ field, fieldState: { error } }) => (
           <RotationField
-            label="User"
+            label="用户"
             description={
               isUpdate
-                ? "Cannot be updated."
+                ? "无法更新。"
                 : notListedHint(
                     "Don't see the user you're looking for?",
                     "Select an existing user, or type a new username to create a key-pair-only SERVICE user. The connection's role needs privileges to list users, alter their RSA public key, and create users. Rotating keys doesn't delete the user."
@@ -546,12 +546,12 @@ function SnowflakeUserKeyPairParameters() {
           >
             <Combobox
               ref={field.ref}
-              label="User"
+              label="用户"
               value={field.value ?? ""}
               onValueChange={field.onChange}
               onCreate={(inputValue) => field.onChange(inputValue)}
               options={users.map(({ name }) => ({ value: name, label: name }))}
-              placeholder="Select or add a new user..."
+              placeholder="选择或添加新用户..."
               disabled={!connectionId || isUpdate}
               invalid={Boolean(error)}
             />
@@ -564,8 +564,8 @@ function SnowflakeUserKeyPairParameters() {
         defaultValue={2048}
         render={({ field, fieldState: { error } }) => (
           <RotationField
-            label="RSA Modulus Length"
-            tooltip="The size in bits of the generated RSA key pairs. 2048-bit keys are faster to generate and use; 4096-bit keys provide a larger security margin."
+            label="RSA 模数长度"
+            tooltip="生成的 RSA 密钥对的位数大小。2048 位密钥生成和使用更快；4096 位密钥提供更高的安全余量。"
             error={error?.message}
           >
             <Select
@@ -573,7 +573,7 @@ function SnowflakeUserKeyPairParameters() {
               onValueChange={(value) => field.onChange(Number(value))}
               options={RSA_MODULUS_LENGTHS.map((length) => ({
                 value: String(length),
-                label: `${length}-bit`
+                label: `${length} 位`
               }))}
               invalid={Boolean(error)}
             />
@@ -585,8 +585,8 @@ function SnowflakeUserKeyPairParameters() {
 }
 
 const SUPABASE_KEY_TYPE_OPTIONS = [
-  { label: "Publishable", value: SupabaseApiKeyType.Publishable },
-  { label: "Secret", value: SupabaseApiKeyType.Secret }
+  { label: "可发布", value: SupabaseApiKeyType.Publishable },
+  { label: "密钥", value: SupabaseApiKeyType.Secret }
 ];
 
 function SupabaseApiKeyParameters() {
@@ -595,19 +595,19 @@ function SupabaseApiKeyParameters() {
     <>
       <ResourceComboboxField
         name="parameters.projectRef"
-        label="Project"
-        tooltip="The Supabase project to rotate the API key for"
-        placeholder="Select a project..."
+        label="项目"
+        tooltip="要为其轮换 API 密钥的 Supabase 项目"
+        placeholder="选择项目..."
         options={projects.map((project) => ({
           value: project.id,
-          label: `${project.name} (id: ${project.id})`
+          label: `${project.name}（ID：${project.id}）`
         }))}
       />
       <ResourceComboboxField
         name="parameters.keyType"
-        label="Key Type"
-        tooltip="Publishable keys are safe to use in browsers and client-side code. Secret keys grant privileged access to the project API and should never be exposed publicly."
-        placeholder="Select a key type..."
+        label="密钥类型"
+        tooltip="可发布密钥可安全用于浏览器和客户端代码。密钥授予对项目 API 的特权访问权限，切勿公开暴露。"
+        placeholder="选择密钥类型..."
         options={SUPABASE_KEY_TYPE_OPTIONS}
         requiresConnection={false}
       />
@@ -656,8 +656,8 @@ function UsernamePasswordMappings({
 function HpIloMappings() {
   return (
     <>
-      <TextField name="secretsMapping.username" label="Username" placeholder="ILO_USERNAME" />
-      <TextField name="secretsMapping.password" label="Password" placeholder="ILO_PASSWORD" />
+      <TextField name="secretsMapping.username" label="用户名" placeholder="ILO_USERNAME" />
+      <TextField name="secretsMapping.password" label="密码" placeholder="ILO_PASSWORD" />
     </>
   );
 }
@@ -724,12 +724,12 @@ function LdapPasswordReview() {
   const mapping = useMapping();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["DN/UPN", parameters.dn as string]]} />
+      <ReviewSection label="参数" items={[["DN/UPN", parameters.dn as string]]} />
       <PasswordRequirementsReview
         requirements={parameters.passwordRequirements as PasswordRequirements}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["DN/UPN", mapping.dn],
           ["Password", mapping.password]
@@ -745,7 +745,7 @@ function UnixLinuxLocalAccountReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Username", parameters.username as string],
           ["Use Sudo", parameters.useSudo ? "Yes" : "No"]
@@ -755,7 +755,7 @@ function UnixLinuxLocalAccountReview() {
         requirements={parameters.passwordRequirements as PasswordRequirements}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Username", mapping.username],
           ["Password", mapping.password]
@@ -770,12 +770,12 @@ function WindowsLocalAccountReview() {
   const mapping = useMapping();
   return (
     <>
-      <ReviewSection label="Parameters" items={[["Username", parameters.username as string]]} />
+      <ReviewSection label="参数" items={[["Username", parameters.username as string]]} />
       <PasswordRequirementsReview
         requirements={parameters.passwordRequirements as PasswordRequirements}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Username", mapping.username],
           ["Password", mapping.password]
@@ -794,7 +794,7 @@ function HpIloReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Username", parameters.username as string],
           ...(isSshConnection
@@ -809,7 +809,7 @@ function HpIloReview() {
         ]}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Username Key", mapping.username],
           ["Password Key", mapping.password]
@@ -829,7 +829,7 @@ function DbtServiceTokenReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={grants.map(
           (grant, i) =>
             [
@@ -837,13 +837,13 @@ function DbtServiceTokenReview() {
               <Inline key={`grant-${i + 1}`} gap={8}>
                 <span>{DBT_PERMISSION_SET_MAP[grant.permissionSet]?.label}</span>
                 <Badge tone={grant.projectId ? "soft" : "info"}>
-                  {grant.projectId ? `Project: ${grant.projectId}` : "All Projects"}
+                  {grant.projectId ? `项目：${grant.projectId}` : "所有项目"}
                 </Badge>
               </Inline>
             ] as const
         )}
       />
-      <ReviewSection label="Secrets Mapping" items={[["Service Token", mapping.serviceToken]]} />
+      <ReviewSection label="密钥映射" items={[["Service Token", mapping.serviceToken]]} />
     </>
   );
 }
@@ -854,14 +854,14 @@ function SnowflakeUserKeyPairReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["User", parameters.username as string],
           ["RSA Modulus Length", `${parameters.modulusLength}-bit`]
         ]}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Private Key", mapping.privateKey],
           ["Public Key", mapping.publicKey]
@@ -878,7 +878,7 @@ function SupabaseApiKeyReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Project Reference", parameters.projectRef as string],
           [
@@ -887,7 +887,7 @@ function SupabaseApiKeyReview() {
           ]
         ]}
       />
-      <ReviewSection label="Secrets Mapping" items={[["API Key", mapping.apiKey]]} />
+      <ReviewSection label="密钥映射" items={[["API Key", mapping.apiKey]]} />
     </>
   );
 }

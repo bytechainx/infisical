@@ -49,7 +49,7 @@ export const BaseSecretSyncSchema = <T extends AnyZodObject | undefined = undefi
         },
         {
           message:
-            "Key schema must include exactly one {{secretKey}} placeholder. It can also include {{environment}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), dashes (-), underscores (_), and slashes (/) are allowed besides the placeholders."
+            "密钥模板必须且只能包含一个 {{secretKey}} 占位符，也可以包含 {{environment}} 占位符。除占位符外，仅允许使用字母和数字 (a-z, A-Z, 0-9)、短横线 (-)、下划线 (_) 和斜杠 (/)。"
         }
       )
   });
@@ -62,13 +62,13 @@ export const BaseSecretSyncSchema = <T extends AnyZodObject | undefined = undefi
 
   return z.object({
     name: slugSchema({ field: "Name", max: 256 }),
-    description: z.string().trim().max(256, "Cannot exceed 256 characters").optional(),
+    description: z.string().trim().max(256, "不能超过 256 个字符").optional(),
     connection: z
       .object({ name: z.string(), id: z.string().uuid() })
       .nullable()
-      .refine((val) => val !== null, { message: "Connection Required" }),
+      .refine((val) => val !== null, { message: "需要连接" }),
     environment: z.object({ slug: z.string(), id: z.string(), name: z.string() }),
-    secretPath: z.string().min(1, "Secret path required"),
+    secretPath: z.string().min(1, "密钥路径为必填项"),
     includeAllSubFolders: z.boolean().optional(),
     syncOptions: syncOptionsSchema,
     isAutoSyncEnabled: z.boolean()

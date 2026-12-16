@@ -35,9 +35,9 @@ import {
 } from "./sync-parts";
 
 const STATUS_FILTERS = [
-  { value: PkiSyncStatus.Running, label: "Syncing" },
-  { value: PkiSyncStatus.Succeeded, label: "Synced" },
-  { value: PkiSyncStatus.Failed, label: "Failed to sync" }
+  { value: PkiSyncStatus.Running, label: "同步中" },
+  { value: PkiSyncStatus.Succeeded, label: "已同步" },
+  { value: PkiSyncStatus.Failed, label: "同步失败" }
 ];
 
 const connectionNameOf = (sync: TPkiSync) => sync.appConnectionName || "Unknown connection";
@@ -64,7 +64,7 @@ const NameCell = ({ sync, href }: { sync: TPkiSync; href: string }) => {
       )}
       {sync.description && (
         <Tooltip content={sync.description}>
-          <span data-row-interactive aria-label="Description">
+          <span data-row-interactive aria-label="描述">
             <Icon name="info" size="var(--cipher-size-icon-xs)" />
           </span>
         </Tooltip>
@@ -72,9 +72,9 @@ const NameCell = ({ sync, href }: { sync: TPkiSync; href: string }) => {
       {!sync.applicationId && (
         <TooltipText
           data-row-interactive
-          content="Created outside an application. It stays editable here."
+          content="在应用外部创建。此处仍可编辑。"
         >
-          <Badge tone="soft">Legacy</Badge>
+          <Badge tone="soft">旧版</Badge>
         </TooltipText>
       )}
     </Inline>
@@ -120,7 +120,7 @@ const RowMenu = ({
         onSelect={() => actions.triggerSync(sync)}
       >
         <Icon name="sync" />
-        Trigger sync
+        触发同步
       </DropdownMenuItem>
       <PkiSyncMenuItems
         sync={sync}
@@ -197,7 +197,7 @@ export const PkiSyncsTable = ({
   const isFiltered = Boolean(needle) || filters.some((filter) => filter.values.length > 0);
 
   let emptyState = empty ?? (
-    <EmptyState size="sm" media="bare" icon="sync" title="No certificate syncs yet" />
+    <EmptyState size="sm" media="bare" icon="sync" title="暂无证书同步" />
   );
   if (error)
     emptyState = (
@@ -206,7 +206,7 @@ export const PkiSyncsTable = ({
         size="sm"
         media="bare"
         icon="alert-c"
-        title="Couldn't load certificate syncs"
+        title="无法加载证书同步"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -225,7 +225,7 @@ export const PkiSyncsTable = ({
   const columns: DataTableColumn<TPkiSync>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -234,7 +234,7 @@ export const PkiSyncsTable = ({
     },
     {
       id: "destination",
-      header: "Destination",
+      header: "目标",
       sortable: true,
       width: 240,
       text: (sync) => destinationNameOf(sync.destination),
@@ -242,7 +242,7 @@ export const PkiSyncsTable = ({
     },
     {
       id: "connection",
-      header: "Connection",
+      header: "连接",
       sortable: true,
       width: 200,
       text: connectionNameOf,
@@ -250,7 +250,7 @@ export const PkiSyncsTable = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       sortable: true,
       width: 260,
       text: (sync) => SYNC_STATE[syncStateOf(sync)].label,
@@ -263,13 +263,13 @@ export const PkiSyncsTable = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Certificate sync filters"
+        label="证书同步筛选器"
         editor="batched"
         fields={[
-          { key: "status", label: "Status", type: "multi-select", options: STATUS_FILTERS },
+          { key: "status", label: "状态", type: "multi-select", options: STATUS_FILTERS },
           {
             key: "destination",
-            label: "Destination",
+            label: "目标",
             type: "multi-select",
             options: presentDestinations.map((destination) => ({
               value: destination,
@@ -286,8 +286,8 @@ export const PkiSyncsTable = ({
         search={
           <Input
             icon="search"
-            aria-label="Search certificate syncs"
-            placeholder="Search certificate syncs..."
+            aria-label="搜索证书同步"
+            placeholder="搜索证书同步..."
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -318,7 +318,7 @@ export const PkiSyncsTable = ({
         pagination={
           filtered.length > 0 ? (
             <Pagination
-              label="Certificate sync pages"
+              label="证书同步页面"
               variant="compact"
               page={current}
               onPageChange={setPage}

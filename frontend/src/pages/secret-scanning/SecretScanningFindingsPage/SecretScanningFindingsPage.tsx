@@ -30,13 +30,13 @@ export const SecretScanningFindingsPage = () => {
             <div className="mx-auto mb-6 w-full max-w-8xl">
               <PageHeader
                 scope={ProjectType.SecretScanning}
-                title="Findings"
-                description="Secrets detected across every data source."
+                title="发现项"
+                description="在所有数据源中检测到的密钥。"
               />
               <SecretScanningFindingsTable
                 // filters are only read from the URL on mount, so a navigation that changes them needs a fresh table
                 key={`${status ?? ""}:${dataSourceId ?? ""}:${resourceId ?? ""}:${scanId ?? ""}`}
-                description="Review and triage leaked secrets."
+                description="审核并分类处理泄露的密钥。"
                 initialStatus={status}
                 initialDataSourceId={dataSourceId}
                 initialResourceId={resourceId}

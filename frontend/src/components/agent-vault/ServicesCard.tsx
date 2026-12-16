@@ -195,7 +195,7 @@ const PersonalSetupBadge = ({
       <Badge variant="warning" asChild>
         <button type="button" onClick={onClick}>
           <TriangleAlertIcon />
-          Requires Setup
+          需要配置
         </button>
       </Badge>
     );
@@ -209,7 +209,7 @@ const PersonalSetupBadge = ({
       <Badge variant="warning" asChild>
         <button type="button" onClick={onClick}>
           <TriangleAlertIcon />
-          Missing Scopes
+          缺少权限范围
         </button>
       </Badge>
     );
@@ -218,7 +218,7 @@ const PersonalSetupBadge = ({
     <Badge variant="neutral" asChild>
       <button type="button" onClick={onClick}>
         <CircleCheckIcon />
-        Configured
+        已配置
       </button>
     </Badge>
   );
@@ -322,8 +322,8 @@ export const ServicesCard = ({
       }
       createNotification({
         text: accessBundleId
-          ? `Service "${serviceToDelete.name}" removed from this bundle`
-          : `Service "${serviceToDelete.name}" deleted`,
+          ? `已从此包中移除服务“${serviceToDelete.name}”`
+          : `已删除服务“${serviceToDelete.name}”`,
         type: "success"
       });
       setServiceToDelete(null);
@@ -336,19 +336,19 @@ export const ServicesCard = ({
     <Card>
       <CardHeader>
         <CardTitle>
-          Services
+          服务
           <DocumentationLinkBadge href={AgentVaultDocsUrls.services} />
         </CardTitle>
         <CardDescription>
           {isBundle
-            ? "The services agents can reach with this bundle. Each one is defined once in the project and can be in any number of bundles."
-            : `A service defines one API, MCP server, database or SSH server the agent can reach, and the credential the proxy uses for it.${canManage ? " Add it to access bundles to give agents access." : ""}`}
+            ? "Agent 可通过此访问包访问的服务。每项服务在项目中只需定义一次，且可包含在任意数量的访问包中。"
+            : `服务定义了代理可访问的一个 API、MCP 服务器、数据库或 SSH 服务器，以及代理用于该服务的凭据。${canManage ? " Add it to access bundles to give agents access." : ""}`}
         </CardDescription>
         {canManage && (
           <CardAction>
             <Button variant="av" onClick={onAdd}>
               <PlusIcon />
-              Add Service
+              添加服务
             </Button>
           </CardAction>
         )}
@@ -361,10 +361,10 @@ export const ServicesCard = ({
               <SearchIcon />
             </InputGroupAddon>
             <InputGroupInput
-              aria-label="Search services"
+              aria-label="搜索服务"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search services..."
+              placeholder="搜索服务..."
             />
           </InputGroup>
           {serverPaging?.filters}
@@ -375,11 +375,11 @@ export const ServicesCard = ({
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>Couldn&apos;t load services</EmptyTitle>
-              <EmptyDescription>Check your connection and try again.</EmptyDescription>
+              <EmptyTitle>无法加载服务</EmptyTitle>
+              <EmptyDescription>请检查您的连接并重试。</EmptyDescription>
             </EmptyHeader>
             <Button variant="outline" onClick={onRetryLoad}>
-              Try Again
+              重试
             </Button>
           </Empty>
         </CardContent>
@@ -389,14 +389,14 @@ export const ServicesCard = ({
           <Empty className="border">
             <EmptyHeader>
               <EmptyTitle>
-                {isNarrowed ? "No services match your search" : "No services yet"}
+                {isNarrowed ? "没有与您的搜索匹配的服务" : "暂无服务"}
               </EmptyTitle>
               <EmptyDescription>{emptyDescription}</EmptyDescription>
             </EmptyHeader>
             {canManage && !isNarrowed && (
               <Button variant="av" onClick={onAdd}>
                 <PlusIcon />
-                Add Service
+                添加服务
               </Button>
             )}
           </Empty>
@@ -412,33 +412,33 @@ export const ServicesCard = ({
                 sortDirection={sortColumn === ServiceSortColumn.Name ? sortDirection : "none"}
                 onSortChange={(direction) => handleSort(ServiceSortColumn.Name, direction)}
               >
-                Name
+                名称
                 <ChevronDownIcon className={sortIconClassName(ServiceSortColumn.Name)} />
               </TableHead>
               <TableHead
                 sortDirection={sortColumn === ServiceSortColumn.Type ? sortDirection : "none"}
                 onSortChange={(direction) => handleSort(ServiceSortColumn.Type, direction)}
               >
-                Type
+                类型
                 <ChevronDownIcon className={sortIconClassName(ServiceSortColumn.Type)} />
               </TableHead>
               {serverPaging ? (
-                <TableHead>Target</TableHead>
+                <TableHead>目标</TableHead>
               ) : (
                 <TableHead
                   sortDirection={sortColumn === ServiceSortColumn.Target ? sortDirection : "none"}
                   onSortChange={(direction) => handleSort(ServiceSortColumn.Target, direction)}
                 >
-                  Target
+                  目标
                   <ChevronDownIcon className={sortIconClassName(ServiceSortColumn.Target)} />
                 </TableHead>
               )}
-              {!isBundle && <TableHead>Access Bundles</TableHead>}
+              {!isBundle && <TableHead>访问包</TableHead>}
               <TableHead
                 sortDirection={sortColumn === ServiceSortColumn.Created ? sortDirection : "none"}
                 onSortChange={(direction) => handleSort(ServiceSortColumn.Created, direction)}
               >
-                Created
+                已创建
                 <ChevronDownIcon className={sortIconClassName(ServiceSortColumn.Created)} />
               </TableHead>
               <TableHead className="w-0" />
@@ -482,8 +482,7 @@ export const ServicesCard = ({
                               </span>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-xs">
-                              Uses the {service.credential.variable.key} variable. Authorize it on
-                              the Variables page.
+                              使用 {service.credential.variable.key} 变量。请在“变量”页面上为其授权。
                             </TooltipContent>
                           </Tooltip>
                         ) : (
@@ -497,8 +496,7 @@ export const ServicesCard = ({
                             </span>
                           </TooltipTrigger>
                           <TooltipContent className="max-w-xs">
-                            {mcpAppUnavailableReason(service)} Apps connected through an MCP gateway
-                            can&apos;t use it yet.
+                            {mcpAppUnavailableReason(service)} 通过 MCP 网关连接的应用暂不支持使用此功能。
                           </TooltipContent>
                         </Tooltip>
                       )}
@@ -563,7 +561,7 @@ export const ServicesCard = ({
                     {(canManage || service.personalValues) && (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton variant="ghost" size="xs" aria-label="Open service actions">
+                          <IconButton variant="ghost" size="xs" aria-label="打开服务操作">
                             <MoreHorizontalIcon />
                           </IconButton>
                         </DropdownMenuTrigger>
@@ -572,22 +570,22 @@ export const ServicesCard = ({
                             <DropdownMenuItem onClick={() => onSetUp(service)}>
                               <KeyIcon />
                               {service.personalValues.isConfigured
-                                ? "Update My Personal Values"
-                                : "Set Up My Personal Values"}
+                                ? "更新我的个人值"
+                                : "配置我的个人值"}
                             </DropdownMenuItem>
                           )}
                           {canManage && (
                             <>
                               <DropdownMenuItem onClick={() => onEdit(service)}>
                                 <PencilIcon />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 variant="danger"
                                 onClick={() => setServiceToDelete(service)}
                               >
                                 {isBundle ? <UnlinkIcon /> : <TrashIcon />}
-                                {isBundle ? "Remove From Bundle" : "Delete"}
+                                {isBundle ? "从捆绑包中移除" : "删除"}
                               </DropdownMenuItem>
                             </>
                           )}
@@ -620,13 +618,13 @@ export const ServicesCard = ({
         }}
         title={
           isBundle
-            ? `Remove "${serviceToDelete?.name}" from this bundle`
-            : `Delete "${serviceToDelete?.name}"`
+            ? `从此包中移除“${serviceToDelete?.name}”`
+            : `删除“${serviceToDelete?.name}”`
         }
         description={
           isBundle
-            ? "Sessions on this bundle lose the service at the next proxy poll. It stays in the project, and members who can't reach it through another bundle lose their personal values for it."
-            : "It leaves every access bundle it's in, agents lose the credential at the next proxy poll, and members' personal values for it are deleted. This cannot be undone."
+            ? "使用此捆绑包的会话将在下次代理轮询时失去对该服务的访问。该服务仍保留在项目中，无法通过其他捆绑包访问该服务的成员将丢失其对应的个人值。"
+            : "它将从所属的每个访问包中移除，Agent 将在下次代理轮询时失去该凭据，且成员为此凭据设置的个人值将被删除。此操作无法撤销。"
         }
         confirmKey={serviceToDelete?.name ?? ""}
         confirmLabel={isBundle ? "Remove" : "Delete"}

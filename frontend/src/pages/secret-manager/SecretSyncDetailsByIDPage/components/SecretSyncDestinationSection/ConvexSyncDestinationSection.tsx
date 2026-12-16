@@ -10,7 +10,7 @@ export const ConvexSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Deployment</DetailLabel>
+      <DetailLabel>部署</DetailLabel>
       <DetailValue>{destinationConfig.deploymentName}</DetailValue>
     </Detail>
   );

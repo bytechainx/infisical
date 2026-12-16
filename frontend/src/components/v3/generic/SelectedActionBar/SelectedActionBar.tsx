@@ -112,7 +112,7 @@ function SelectedActionBar({
           )}
         >
           <span className="shrink-0 text-sm">
-            {displayedContent.selectionLabel ?? `${displayedContent.selectedCount} Selected`}
+            {displayedContent.selectionLabel ?? `已选择 ${displayedContent.selectedCount} 项`}
           </span>
           {iconOnlyClear ? (
             <Tooltip>

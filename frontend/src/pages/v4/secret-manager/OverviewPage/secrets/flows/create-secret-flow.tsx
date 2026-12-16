@@ -96,7 +96,7 @@ export function SecretEntryFields({
   return (
     <div className={styles.entry} data-framed={framed || undefined}>
       <div className={styles.entryHead}>
-        <Field label="Key" error={keyError} wide className={styles.grow}>
+        <Field label="密钥" error={keyError} wide className={styles.grow}>
           <Input
             ref={keyRef}
             value={entry.key}
@@ -105,7 +105,7 @@ export function SecretEntryFields({
                 ? "The name is shared across environments. Rename it from the secret's row."
                 : undefined
             }
-            placeholder="Type a secret name or paste a .env"
+            placeholder="输入密钥名称或粘贴 .env 内容"
             autoComplete="off"
             spellCheck={false}
             invalid={Boolean(keyError)}
@@ -118,10 +118,10 @@ export function SecretEntryFields({
               <span className={styles.warnSlot}>
                 {spaced && (
                   <Tooltip
-                    content={`Secret key contains whitespaces. If this is the desired format, you need to provide it as ${encodeURIComponent(entry.key.trim())} when making API requests.`}
+                    content={`密钥包含空白字符。如果这是预期格式，您需要在发起 API 请求时将其作为 ${encodeURIComponent(entry.key.trim())} 提供。`}
                   >
                     <span className={styles.warnMark}>
-                      <Icon name="alert" label="Secret key contains whitespaces" />
+                      <Icon name="alert" label="密钥包含空格" />
                     </span>
                   </Tooltip>
                 )}
@@ -139,18 +139,18 @@ export function SecretEntryFields({
               iconOnly
               onClick={onRemove}
             >
-              {`Remove secret ${index + 1}`}
+              {`移除密钥 ${index + 1}`}
             </Button>
           </span>
         )}
       </div>
       <div className={styles.valueField}>
         <div className={styles.labelRow}>
-          <FieldLabel htmlFor={`${entry.id}-value`}>Value</FieldLabel>
+          <FieldLabel htmlFor={`${entry.id}-value`}>值</FieldLabel>
           <Tooltip
             content={
               <>
-                You can add references to other secrets using the format{" "}
+                您可以使用以下格式添加对其他密钥的引用{" "}
                 <code className={styles.mono}>${"{secret_name}"}</code>
               </>
             }
@@ -159,7 +159,7 @@ export function SecretEntryFields({
               <Icon
                 name="info"
                 size="var(--cipher-size-icon-small)"
-                label="About secret references"
+                label="关于密钥引用"
               />
             </span>
           </Tooltip>
@@ -167,7 +167,7 @@ export function SecretEntryFields({
             <PasswordGenerator
               trigger={
                 <Button type="button" variant="ghost" size="xs">
-                  Generate
+                  生成
                 </Button>
               }
               onUsePassword={(value) => onPatch({ value })}
@@ -185,7 +185,7 @@ export function SecretEntryFields({
             <Textarea
               {...control}
               id={`${entry.id}-value`}
-              placeholder="Enter secret value..."
+              placeholder="输入密钥值..."
               autoComplete="off"
               spellCheck={false}
               autoFocus={locked}
@@ -193,27 +193,27 @@ export function SecretEntryFields({
           )}
         </ReferenceEditor>
         {editing?.valueCleared && (
-          <SmallText muted>Saving removes the value, not the secret.</SmallText>
+          <SmallText muted>保存后会移除该值，但不会删除密钥。</SmallText>
         )}
       </div>
-      <Field label="Comment" wide>
+      <Field label="评论" wide>
         <Textarea
           value={entry.comment}
-          placeholder="Add a comment for this secret..."
+          placeholder="为此密钥添加备注..."
           onChange={(event) => onPatch({ comment: event.target.value })}
         />
       </Field>
       <Accordion type="single" collapsible>
         <AccordionItem value="advanced">
-          <AccordionTrigger>Advanced options</AccordionTrigger>
+          <AccordionTrigger>高级选项</AccordionTrigger>
           <AccordionContent>
             <Stack gap={16}>
-              <Field label="Tags" wide>
+              <Field label="标签" wide>
                 <MultiSelect
-                  label="Tags"
+                  label="标签"
                   options={tagOptions}
                   value={entry.tags}
-                  placeholder="Select tags to assign to secret..."
+                  placeholder="选择要分配给密钥的标签..."
                   searchable
                   onChange={(value) => onPatch({ tags: value })}
                   onCreate={onCreateTag}
@@ -222,14 +222,14 @@ export function SecretEntryFields({
               <div className={styles.switchRow}>
                 <span className={styles.labelRow}>
                   <FieldLabel htmlFor={`${entry.id}-multiline`}>
-                    Enable multiline encoding
+                    启用多行编码
                   </FieldLabel>
-                  <Tooltip content="When enabled, newlines in secret values are escaped as \n for environment variable output.">
+                  <Tooltip content="启用时，密钥值中的换行符将转义为 \n 以用于环境变量输出。">
                     <span className={styles.hint}>
                       <Icon
                         name="info"
                         size="var(--cipher-size-icon-small)"
-                        label="About multiline encoding"
+                        label="关于多行编码"
                       />
                     </span>
                   </Tooltip>
@@ -241,15 +241,15 @@ export function SecretEntryFields({
                 />
               </div>
               <Field
-                label="Metadata"
-                description="Encrypted metadata isn't searchable in the UI or API."
+                label="元数据"
+                description="已加密的元数据无法在 UI 或 API 中搜索。"
                 group
                 wide
               >
                 <div className={styles.metadata}>
                   {entry.metadata.length === 0 && (
                     <SmallText muted className={styles.emptyNote}>
-                      No metadata entries.
+                      无元数据条目。
                     </SmallText>
                   )}
                   {entry.metadata.map((item, itemIndex) => {
@@ -264,9 +264,9 @@ export function SecretEntryFields({
                       <div key={item.id} className={styles.metadataRow}>
                         <div className={styles.grow}>
                           <Input
-                            aria-label={`Metadata key ${itemIndex + 1}`}
+                            aria-label={`元数据键 ${itemIndex + 1}`}
                             value={item.key}
-                            placeholder="Enter key"
+                            placeholder="输入键"
                             invalid={Boolean(itemError)}
                             onChange={(event) => {
                               update({ key: event.target.value });
@@ -276,16 +276,16 @@ export function SecretEntryFields({
                           {itemError && <FieldError>{itemError}</FieldError>}
                         </div>
                         <Input
-                          aria-label={`Metadata value ${itemIndex + 1}`}
+                          aria-label={`元数据值 ${itemIndex + 1}`}
                           className={styles.grow}
                           value={item.value}
-                          placeholder="Enter value"
+                          placeholder="输入值"
                           onChange={(event) => update({ value: event.target.value })}
                         />
-                        <Tooltip content="Encrypt">
+                        <Tooltip content="加密">
                           <span className={styles.metadataSwitch}>
                             <Switch
-                              aria-label={`Encrypt metadata entry ${itemIndex + 1}`}
+                              aria-label={`加密元数据条目 ${itemIndex + 1}`}
                               checked={item.isEncrypted}
                               onCheckedChange={(checked) => update({ isEncrypted: checked })}
                             />
@@ -303,7 +303,7 @@ export function SecretEntryFields({
                             })
                           }
                         >
-                          {`Remove metadata entry ${itemIndex + 1}`}
+                          {`移除元数据条目 ${itemIndex + 1}`}
                         </Button>
                       </div>
                     );
@@ -331,7 +331,7 @@ export function SecretEntryFields({
                         })
                       }
                     >
-                      Add entry
+                      添加条目
                     </Button>
                   </span>
                 </div>
@@ -475,14 +475,14 @@ export function CreateSecretFlow({
         .filter((key) => exists(environment, key));
       if (taken.length) {
         onError({
-          title: "Secrets were not created",
-          description: `${taken.join(", ")} already ${taken.length > 1 ? "exist" : "exists"} in ${environmentLabel(environment)}. No secrets were created.`
+          title: "未能创建密钥",
+          description: `${taken.join(", ")} 在 ${environmentLabel(environment)} 中已 ${taken.length > 1 ? "exist" : "exists"}。未创建任何密钥。`
         });
         return;
       }
       onCreate(
         [...folderFor(environment), ...entries.map((entry) => toSecret(entry, environment))],
-        { title: `${entries.length} secrets created` }
+        { title: `已创建 ${entries.length} 个密钥` }
       );
       onOpenChange(false);
       return;
@@ -506,10 +506,10 @@ export function CreateSecretFlow({
     });
     if (updated.size)
       onCreate(created, {
-        title: `Secrets created in ${updated.size > 1 ? "environments" : "environment"}: ${[...updated].join(", ")}`
+        title: `在 ${updated.size > 1 ? "environments" : "environment"} 中创建的密钥：${[...updated].join(", ")}`
       });
     if (failed.length) {
-      onError({ title: "Some secrets were not created", description: failed.join(" ") });
+      onError({ title: "部分密钥未创建", description: failed.join(" ") });
       return;
     }
     onOpenChange(false);
@@ -531,7 +531,7 @@ export function CreateSecretFlow({
           }}
         >
           <SheetHeader>
-            <SheetTitle>{lockedName ? "Add value" : "Create secret"}</SheetTitle>
+            <SheetTitle>{lockedName ? "添加值" : "创建密钥"}</SheetTitle>
           </SheetHeader>
           <SheetBody>
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
@@ -550,12 +550,12 @@ export function CreateSecretFlow({
                 }
               }}
             >
-              <Field label="Environments" error={errors.environments} wide>
+              <Field label="环境" error={errors.environments} wide>
                 <MultiSelect
-                  label="Environments"
+                  label="环境"
                   options={scope.environments}
                   value={selected}
-                  placeholder="Select environments to create secret in..."
+                  placeholder="选择要在其中创建密钥的环境..."
                   invalid={Boolean(errors.environments)}
                   searchable
                   onChange={(value) => {
@@ -609,7 +609,7 @@ export function CreateSecretFlow({
                     setTimeout(() => keyInputs.current[next.id]?.focus(), 0);
                   }}
                 >
-                  Add more
+                  继续添加
                 </Button>
               )}
             </form>
@@ -626,15 +626,15 @@ export function CreateSecretFlow({
                     onUploadSecrets();
                   }}
                 >
-                  Upload or Paste
+                  上传或粘贴
                 </Button>
               )}
               <Inline gap={8}>
                 <Button type="button" variant="ghost" onClick={requestDiscard}>
-                  Cancel
+                  取消
                 </Button>
                 <Button type="submit" form="create-secret-flow">
-                  Create
+                  创建
                 </Button>
               </Inline>
             </Inline>

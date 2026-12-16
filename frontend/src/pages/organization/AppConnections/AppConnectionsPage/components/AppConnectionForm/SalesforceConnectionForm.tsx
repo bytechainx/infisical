@@ -54,13 +54,13 @@ export const SalesforceConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL
+                实例地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Your Salesforce My Domain URL (e.g. my-org.my.salesforce.com).
+                    您的 Salesforce My Domain URL（例如 my-org.my.salesforce.com）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -80,7 +80,7 @@ export const SalesforceConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="consumer-key">Consumer Key</FieldLabel>
+              <FieldLabel htmlFor="consumer-key">消费者密钥</FieldLabel>
               <Input
                 id="consumer-key"
                 {...field}
@@ -97,7 +97,7 @@ export const SalesforceConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="consumer-secret">Consumer Secret</FieldLabel>
+              <FieldLabel htmlFor="consumer-secret">消费者密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "consumer-secret-error" : undefined}
                 id="consumer-secret"

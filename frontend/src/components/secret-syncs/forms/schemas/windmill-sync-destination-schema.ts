@@ -7,14 +7,14 @@ export const WindmillSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Windmill),
     destinationConfig: z.object({
-      workspace: z.string().trim().min(1, "Workspace required"),
+      workspace: z.string().trim().min(1, "工作空间为必填项"),
       path: z
         .string()
         .trim()
-        .min(1, "Path required")
+        .min(1, "路径为必填项")
         .regex(
           /^([uf])\/([a-zA-Z0-9_-]+)(\/[a-zA-Z0-9_-]+)*\/$/,
-          'Invalid path - must follow Windmill path format. ex: "f/folder/path/"'
+          "无效的路径 - 必须遵循 Windmill 路径格式，例如：\"f/folder/path/\""
         )
     })
   })

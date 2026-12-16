@@ -60,7 +60,7 @@ export const AccountRecoveryEmailPage = () => {
 
   const backToLogin = (
     <Link to={v4Path("/login")} className={styles.link}>
-      Back to login
+      返回登录
     </Link>
   );
 
@@ -69,11 +69,10 @@ export const AccountRecoveryEmailPage = () => {
       <AuthPage
         variant="focused"
         pageTitle="Account Recovery"
-        title="Check your inbox"
+        title="请检查您的收件箱"
         description={
           <>
-            If an account exists for <span className={styles.recipient}>{email}</span>, you&apos;ll
-            receive recovery instructions shortly.
+            如果存在对应账户 <span className={styles.recipient}>{email}</span>，您很快就会收到恢复说明。
           </>
         }
         footer={backToLogin}
@@ -87,13 +86,13 @@ export const AccountRecoveryEmailPage = () => {
     <AuthPage
       variant="focused"
       pageTitle="Account Recovery"
-      title="Recover your account"
-      description="Enter your email to receive recovery instructions."
+      title="恢复您的账户"
+      description="输入您的邮箱以接收恢复说明。"
       footer={backToLogin}
     >
       <form onSubmit={onSubmit}>
         <Stack gap={16}>
-          <Field label="Email">
+          <Field label="邮箱">
             <Input
               type="email"
               size="lg"
@@ -125,7 +124,7 @@ export const AccountRecoveryEmailPage = () => {
               requiresCaptcha && !captchaToken ? "Complete the captcha first" : undefined
             }
           >
-            Continue
+            继续
           </Button>
         </Stack>
       </form>

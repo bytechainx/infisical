@@ -4,9 +4,9 @@ import { AgentVaultMemberType } from "@app/hooks/api/agentVault/enums";
 import { TAgentVaultActor, TAgentVaultSessionActor } from "@app/hooks/api/agentVault/types";
 
 export const MEMBER_KIND: Record<AgentVaultMemberType, { label: string; icon: typeof UserIcon }> = {
-  [AgentVaultMemberType.User]: { label: "User", icon: UserIcon },
-  [AgentVaultMemberType.MachineIdentity]: { label: "Machine Identity", icon: BotIcon },
-  [AgentVaultMemberType.Group]: { label: "Group", icon: UsersIcon }
+  [AgentVaultMemberType.User]: { label: "用户", icon: UserIcon },
+  [AgentVaultMemberType.MachineIdentity]: { label: "机器身份", icon: BotIcon },
+  [AgentVaultMemberType.Group]: { label: "组", icon: UsersIcon }
 };
 
 export const memberDisplayName = (actor: TAgentVaultActor | TAgentVaultSessionActor) => {

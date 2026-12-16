@@ -59,7 +59,7 @@ export const ProjectGroupsTab = () => {
   const columns: DataTableColumn<TGroupMembership>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (row) => (
@@ -82,7 +82,7 @@ export const ProjectGroupsTab = () => {
     },
     {
       id: "added",
-      header: "Added on",
+      header: "添加于",
       render: (row) => <span>{formatDate(row.createdAt)}</span>
     }
   ];
@@ -95,7 +95,7 @@ export const ProjectGroupsTab = () => {
         onSelect={() => setRemoving(group)}
       >
         <Icon icon={UserRoundXIcon} />
-        {`Remove group from ${accessNoun(scope.projectType)}`}
+        {`从 ${accessNoun(scope.projectType)} 移除用户组`}
       </DropdownMenuItem>
     )
   };
@@ -104,15 +104,15 @@ export const ProjectGroupsTab = () => {
     <Stack gap="toolbar">
       <FilterBar
         editor="batched"
-        label={`${accessLabel(scope.projectType, "group")} filters`}
+        label={`${accessLabel(scope.projectType, "group")} 筛选条件`}
         fields={[]}
         value={[]}
         onChange={() => undefined}
         search={
           <Input
             icon="search"
-            aria-label={`Search ${accessLabel(scope.projectType, "groups").toLowerCase()}...`}
-            placeholder={`Search ${accessLabel(scope.projectType, "groups").toLowerCase()}...`}
+            aria-label={`搜索 ${accessLabel(scope.projectType, "groups").toLowerCase()}...`}
+            placeholder={`搜索 ${accessLabel(scope.projectType, "groups").toLowerCase()}...`}
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -127,7 +127,7 @@ export const ProjectGroupsTab = () => {
               if (!gates.groupsBlocked()) setAdding(true);
             }}
           >
-            {`Add group to ${accessNoun(scope.projectType)}`}
+            {`将用户组添加到 ${accessNoun(scope.projectType)}`}
           </Button>
         }
       />
@@ -144,7 +144,7 @@ export const ProjectGroupsTab = () => {
         onSortChange={list.setSort}
         empty={
           (Boolean(groups.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load groups" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载用户组" />
           )) ||
           (list.search.trim() ? (
             <NoResultsState onClear={() => list.setSearch("")} />
@@ -152,7 +152,7 @@ export const ProjectGroupsTab = () => {
             <EmptyState
               size="sm"
               icon="user"
-              title={`No ${accessLabel(scope.projectType, "groups").toLowerCase()} found`}
+              title={`未找到 ${accessLabel(scope.projectType, "groups").toLowerCase()}`}
             />
           ))
         }

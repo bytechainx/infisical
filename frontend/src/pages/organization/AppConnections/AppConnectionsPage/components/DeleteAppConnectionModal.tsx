@@ -39,7 +39,7 @@ export const DeleteAppConnectionModal = ({ isOpen, onOpenChange, appConnection }
       });
 
       createNotification({
-        text: `Successfully removed ${APP_CONNECTION_MAP[app].name} connection`,
+        text: `已成功移除 ${APP_CONNECTION_MAP[app].name} 连接`,
         type: "success"
       });
 
@@ -58,19 +58,18 @@ export const DeleteAppConnectionModal = ({ isOpen, onOpenChange, appConnection }
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you sure you want to delete {name}?</AlertDialogTitle>
+          <AlertDialogTitle>确定要删除 {name}?</AlertDialogTitle>
           <AlertDialogDescription asChild>
             <Alert variant="danger" appearance="borderless">
-              <AlertDescription>This action is irreversible.</AlertDescription>
+              <AlertDescription>此操作不可逆。</AlertDescription>
             </Alert>
           </AlertDialogDescription>
         </AlertDialogHeader>
         {appConnection.isPlatformManagedCredentials && (
           <Alert variant="warning">
-            <AlertTitle>Platform Managed Credentials</AlertTitle>
+            <AlertTitle>平台托管凭据</AlertTitle>
             <AlertDescription>
-              This App Connection&#39;s credentials are managed by Infisical. By deleting this
-              connection you may lose permanent access to the associated resource.
+              此应用连接的凭据由 Infisical 托管。删除此连接可能会导致您永久失去对关联资源的访问权限。
             </AlertDescription>
           </Alert>
         )}
@@ -80,7 +79,7 @@ export const DeleteAppConnectionModal = ({ isOpen, onOpenChange, appConnection }
           }}
         />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={(event) => {
@@ -88,7 +87,7 @@ export const DeleteAppConnectionModal = ({ isOpen, onOpenChange, appConnection }
               handleDeleteAppConnection().catch(() => undefined);
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

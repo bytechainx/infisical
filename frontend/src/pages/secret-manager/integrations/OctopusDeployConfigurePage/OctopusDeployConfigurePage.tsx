@@ -138,7 +138,7 @@ export const OctopusDeployConfigurePage = () => {
 
     createNotification({
       type: "success",
-      text: "Successfully created integration"
+      text: "集成创建成功"
     });
     navigate({
       to: "/organizations/$orgId/projects/secret-management/$projectId/integrations",
@@ -167,7 +167,7 @@ export const OctopusDeployConfigurePage = () => {
   if (isLoadingOctopusDeploySpaces || isOctopusDeployResourcesLoading)
     return (
       <div className="flex h-full w-full items-center justify-center p-24">
-        <PageTitle title="Set Up Octopus Deploy Integration" />
+        <PageTitle title="配置 Octopus Deploy 集成" />
         <Spinner />
       </div>
     );
@@ -177,12 +177,12 @@ export const OctopusDeployConfigurePage = () => {
       onSubmit={handleSubmit(onSubmit)}
       className="flex h-full w-full items-center justify-center"
     >
-      <PageTitle title="Set Up Octopus Deploy Integration" />
+      <PageTitle title="配置 Octopus Deploy 集成" />
       <Card className="w-full max-w-4xl">
         <CardHeader>
           <CardTitle>
             <SiOctopusdeploy size="1.2rem" />
-            Octopus Deploy Integration
+            Octopus Deploy 集成
           </CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-4">
@@ -192,7 +192,7 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-1">
-                  Project Environment
+                  项目环境
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-1"
@@ -205,7 +205,7 @@ export const OctopusDeployConfigurePage = () => {
                   options={currentProject?.environments}
                   isClearable={false}
                   includeMissingSelectedOptions={false}
-                  placeholder="Select a project environment"
+                  placeholder="选择项目环境"
                   isDisabled={!currentProject?.environments.length}
                 />
                 {Boolean(error) && (
@@ -221,7 +221,7 @@ export const OctopusDeployConfigurePage = () => {
             name="secretPath"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="OctopusDeployConfigurePage-field-2">Secrets Path</FieldLabel>
+                <FieldLabel htmlFor="OctopusDeployConfigurePage-field-2">密钥路径</FieldLabel>
                 <SecretPathInput
                   id="OctopusDeployConfigurePage-field-2"
                   aria-describedby="OctopusDeployConfigurePage-field-2-feedback"
@@ -234,14 +234,14 @@ export const OctopusDeployConfigurePage = () => {
               </Field>
             )}
           />
-          <FieldSeparator className="col-span-2">Sync To</FieldSeparator>
+          <FieldSeparator className="col-span-2">同步至</FieldSeparator>
           <Controller
             control={control}
             name="targetSpace"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-3">
-                  Octopus Deploy Space
+                  Octopus Deploy 空间
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-3"
@@ -255,7 +255,7 @@ export const OctopusDeployConfigurePage = () => {
                   isClearable={false}
                   includeMissingSelectedOptions={false}
                   placeholder={
-                    octopusDeploySpaces?.length ? "Select a space..." : "No spaces found..."
+                    octopusDeploySpaces?.length ? "选择一个空间..." : "未找到空间..."
                   }
                   isDisabled={!octopusDeploySpaces?.length}
                 />
@@ -285,7 +285,7 @@ export const OctopusDeployConfigurePage = () => {
                   isClearable={false}
                   includeMissingSelectedOptions={false}
                   placeholder={
-                    octopusDeployResources?.length ? "Select a project..." : "No projects found..."
+                    octopusDeployResources?.length ? "选择项目..." : "未找到项目..."
                   }
                   isDisabled={!octopusDeployResources?.length}
                 />
@@ -304,8 +304,8 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-5">
-                  Octopus Deploy Environments
-                  <span className="text-xs text-accent italic">- Optional</span>
+                  Octopus Deploy 环境
+                  <span className="text-xs text-accent italic">- 可选</span>
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-5"
@@ -321,8 +321,8 @@ export const OctopusDeployConfigurePage = () => {
                   includeMissingSelectedOptions={false}
                   placeholder={
                     octopusDeployScopeValues?.Environments?.length
-                      ? "Select environments..."
-                      : "No environments found..."
+                      ? "选择环境..."
+                      : "未找到环境..."
                   }
                   isDisabled={!octopusDeployScopeValues?.Environments?.length}
                 />
@@ -340,8 +340,8 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-6">
-                  Octopus Deploy Target Tags
-                  <span className="text-xs text-accent italic">- Optional</span>
+                  Octopus Deploy 目标标签
+                  <span className="text-xs text-accent italic">- 可选</span>
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-6"
@@ -357,8 +357,8 @@ export const OctopusDeployConfigurePage = () => {
                   includeMissingSelectedOptions={false}
                   placeholder={
                     octopusDeployScopeValues?.Roles?.length
-                      ? "Select target tags..."
-                      : "No target tags found..."
+                      ? "选择目标标签..."
+                      : "未找到目标标签..."
                   }
                   isDisabled={!octopusDeployScopeValues?.Roles?.length}
                 />
@@ -376,8 +376,8 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-7">
-                  Octopus Deploy Targets
-                  <span className="text-xs text-accent italic">- Optional</span>
+                  Octopus Deploy 目标
+                  <span className="text-xs text-accent italic">- 可选</span>
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-7"
@@ -393,8 +393,8 @@ export const OctopusDeployConfigurePage = () => {
                   includeMissingSelectedOptions={false}
                   placeholder={
                     octopusDeployScopeValues?.Machines?.length
-                      ? "Select targets..."
-                      : "No targets found..."
+                      ? "选择目标..."
+                      : "未找到目标..."
                   }
                   isDisabled={!octopusDeployScopeValues?.Machines?.length}
                 />
@@ -412,8 +412,8 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-8">
-                  Octopus Deploy Processes
-                  <span className="text-xs text-accent italic">- Optional</span>
+                  Octopus Deploy 流程
+                  <span className="text-xs text-accent italic">- 可选</span>
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-8"
@@ -429,8 +429,8 @@ export const OctopusDeployConfigurePage = () => {
                   includeMissingSelectedOptions={false}
                   placeholder={
                     octopusDeployScopeValues?.Processes?.length
-                      ? "Select processes..."
-                      : "No processes found..."
+                      ? "选择进程..."
+                      : "未找到进程..."
                   }
                   isDisabled={!octopusDeployScopeValues?.Processes?.length}
                 />
@@ -448,8 +448,8 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-9">
-                  Octopus Deploy Deployment Steps
-                  <span className="text-xs text-accent italic">- Optional</span>
+                  Octopus Deploy 部署步骤
+                  <span className="text-xs text-accent italic">- 可选</span>
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-9"
@@ -465,8 +465,8 @@ export const OctopusDeployConfigurePage = () => {
                   includeMissingSelectedOptions={false}
                   placeholder={
                     octopusDeployScopeValues?.Actions?.length
-                      ? "Select deployment steps..."
-                      : "No deployment steps found..."
+                      ? "选择部署步骤..."
+                      : "未找到部署步骤..."
                   }
                   isDisabled={!octopusDeployScopeValues?.Actions?.length}
                 />
@@ -484,8 +484,8 @@ export const OctopusDeployConfigurePage = () => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="OctopusDeployConfigurePage-field-10">
-                  Octopus Deploy Channels
-                  <span className="text-xs text-accent italic">- Optional</span>
+                  Octopus Deploy 渠道
+                  <span className="text-xs text-accent italic">- 可选</span>
                 </FieldLabel>
                 <Combobox
                   id="OctopusDeployConfigurePage-field-10"
@@ -501,8 +501,8 @@ export const OctopusDeployConfigurePage = () => {
                   includeMissingSelectedOptions={false}
                   placeholder={
                     octopusDeployScopeValues?.Channels?.length
-                      ? "Select channels..."
-                      : "No channels found..."
+                      ? "选择频道..."
+                      : "未找到频道..."
                   }
                   isDisabled={!octopusDeployScopeValues?.Channels?.length}
                 />
@@ -522,7 +522,7 @@ export const OctopusDeployConfigurePage = () => {
             isDisabled={createIntegration.isPending || !octopusDeployResources?.length}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>

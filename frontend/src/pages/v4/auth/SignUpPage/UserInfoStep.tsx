@@ -33,15 +33,15 @@ import styles from "../auth.module.css";
 const createUserInfoFormSchema = (isInvite: boolean, passwordPolicy: TPasswordPolicy) =>
   z
     .object({
-      firstName: z.string().trim().min(1, "First name is required"),
+      firstName: z.string().trim().min(1, "名为必填项"),
       lastName: z.string().trim().optional(),
       organizationName: isInvite ? z.string().optional() : GenericResourceNameSchema,
       attributionSource: z.string().trim().max(512).optional(),
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password")
+      confirmPassword: z.string().min(1, "请确认你的密码")
     })
     .refine(({ password, confirmPassword }) => password === confirmPassword, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 
@@ -141,21 +141,21 @@ export const UserInfoStep = ({
       pageTitle="Sign Up"
       title={
         isInvite
-          ? `Join ${inviteOrganizationName?.trim() || "an organization"}`
-          : "Create your account"
+          ? `加入 ${inviteOrganizationName?.trim() || "an organization"}`
+          : "创建您的账户"
       }
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Stack gap={16}>
           <div className={styles.split}>
             <Field
-              label="First name"
+              label="名"
               error={showDangerState ? errors.firstName?.message : undefined}
             >
               <Input {...register("firstName")} size="lg" autoComplete="given-name" />
             </Field>
             <Field
-              label="Last name"
+              label="姓"
               optional
               error={showDangerState ? errors.lastName?.message : undefined}
             >
@@ -164,7 +164,7 @@ export const UserInfoStep = ({
           </div>
           {!isInvite && (
             <Field
-              label="Organization name"
+              label="组织名称"
               error={showOrganizationNameError ? errors.organizationName?.message : undefined}
             >
               <Input
@@ -176,12 +176,12 @@ export const UserInfoStep = ({
             </Field>
           )}
           {!isInvite && (
-            <Field label="Where did you hear about us?" optional>
+            <Field label="您是从哪里了解到我们的？" optional>
               <Input
                 {...register("attributionSource")}
                 size="lg"
                 autoComplete="off"
-                placeholder="Hacker News, a friend, GitHub"
+                placeholder="Hacker News、朋友推荐、GitHub"
                 maxLength={512}
               />
             </Field>
@@ -197,7 +197,7 @@ export const UserInfoStep = ({
           />
           <AnimatedCollapse open={isPasswordValidated}>
             <Field
-              label="Confirm password"
+              label="确认密码"
               error={showDangerState ? errors.confirmPassword?.message : undefined}
             >
               <PasswordInput {...register("confirmPassword")} autoComplete="new-password" />
@@ -206,7 +206,7 @@ export const UserInfoStep = ({
                   tone={doPasswordsMatch ? "ok" : "bad"}
                   icon={doPasswordsMatch ? "check" : "x"}
                 >
-                  {doPasswordsMatch ? "Passwords match" : "Passwords do not match"}
+                  {doPasswordsMatch ? "密码匹配" : "密码不匹配"}
                 </StatusText>
               )}
             </Field>
@@ -221,7 +221,7 @@ export const UserInfoStep = ({
               isPasswordValidated ? undefined : "Choose a password that meets the requirements"
             }
           >
-            {isInvite ? "Sign up" : "Create account"}
+            {isInvite ? "注册" : "创建账户"}
           </Button>
         </Stack>
       </form>

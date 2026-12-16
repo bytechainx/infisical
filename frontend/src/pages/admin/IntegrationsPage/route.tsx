@@ -10,11 +10,11 @@ export const Route = createFileRoute(
     return {
       breadcrumbs: [
         {
-          label: "Admin",
+          label: "管理员",
           link: linkOptions({ to: "/admin" })
         },
         {
-          label: "Integrations",
+          label: "集成",
           link: linkOptions({
             to: "/admin/integrations"
           })

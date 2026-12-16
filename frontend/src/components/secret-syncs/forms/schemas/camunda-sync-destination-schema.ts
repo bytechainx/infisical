@@ -7,8 +7,8 @@ export const CamundaSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Camunda),
     destinationConfig: z.object({
-      scope: z.string().trim().min(1, "Camunda scope required"),
-      clusterUUID: z.string().trim().min(1, "Camunda cluster UUID required"),
+      scope: z.string().trim().min(1, "需要填写 Camunda 作用域"),
+      clusterUUID: z.string().trim().min(1, "需要填写 Camunda 集群 UUID"),
       clusterName: z.string().optional()
     })
   })

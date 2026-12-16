@@ -112,14 +112,14 @@ export const ProjectsInsightsCard = ({
   const empty = () => {
     if (isSearching) return <NoResultsState onClear={() => setSearch("")} />;
     if (data.totalProjects === 0)
-      return <EmptyState size="sm" icon="folder" title="No Secrets Management projects" />;
-    return <EmptyState size="sm" icon="check-c" title="All projects are healthy" />;
+      return <EmptyState size="sm" icon="folder" title="暂无密钥管理项目" />;
+    return <EmptyState size="sm" icon="check-c" title="所有项目状态正常" />;
   };
 
   const columns: DataTableColumn<TOrgProjectInsight>[] = [
     {
       id: "project",
-      header: "Project",
+      header: "项目",
       primary: true,
       grow: true,
       minWidth: 240,
@@ -138,7 +138,7 @@ export const ProjectsInsightsCard = ({
     },
     {
       id: "issues",
-      header: "Issues",
+      header: "问题",
       wrap: true,
       grow: true,
       minWidth: 360,
@@ -146,7 +146,7 @@ export const ProjectsInsightsCard = ({
     },
     {
       id: "stale",
-      header: "Stale secrets",
+      header: "陈旧密钥",
       align: "end",
       width: 140,
       render: (project) =>
@@ -158,7 +158,7 @@ export const ProjectsInsightsCard = ({
     },
     {
       id: "total",
-      header: "Total secrets",
+      header: "密钥总数",
       align: "end",
       width: 140,
       dropFirst: true,
@@ -169,23 +169,23 @@ export const ProjectsInsightsCard = ({
   return (
     <Card
       variant="framed"
-      title="Projects"
+      title="项目"
       footerPlacement="frame"
       action={
         <Inline gap={8} wrap={false}>
           <Tabs
             variant="segmented"
-            label="Projects shown"
+            label="显示的项目"
             value={view}
             onValueChange={setView}
             tabs={[
-              { value: NEEDS_ATTENTION, label: "Needs attention" },
-              { value: ALL_PROJECTS, label: "All projects" }
+              { value: NEEDS_ATTENTION, label: "需要注意" },
+              { value: ALL_PROJECTS, label: "所有项目" }
             ]}
           />
           <HeaderSearch
-            label="Search projects"
-            placeholder="Search projects..."
+            label="搜索项目"
+            placeholder="搜索项目..."
             value={search}
             onValueChange={setSearch}
           />
@@ -193,7 +193,7 @@ export const ProjectsInsightsCard = ({
       }
     >
       <DataTable
-        label="Projects"
+        label="项目"
         rows={rows}
         columns={columns}
         getRowId={(project) => project.projectId}

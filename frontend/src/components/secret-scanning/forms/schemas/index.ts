@@ -27,7 +27,7 @@ const buildDataSourceAlertSchema = (saved?: TSavedAlert) => {
 
       const result = z
         .array(channelFormSchema)
-        .min(1, "At least one channel is required")
+        .min(1, "至少需要一个渠道")
         .safeParse(channels);
       if (result.success) return;
 

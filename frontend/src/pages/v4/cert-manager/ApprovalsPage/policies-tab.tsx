@@ -87,13 +87,13 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
   const remove = approvals.useDeletePolicy();
   const [editing, setEditing] = useState<TApprovalPolicy>();
   const [deleting, setDeleting] = useState<TApprovalPolicy>();
-  if (viewerPending) return <Loader label="Loading approval policies" />;
+  if (viewerPending) return <Loader label="正在加载审批策略" />;
   if (!isAdmin)
     return (
       <EmptyState
         icon="lock"
-        title="Access restricted"
-        description="Only Certificate Management admins can view and manage certificate approval policies."
+        title="访问受限"
+        description="仅证书管理管理员可以查看和管理证书审批策略。"
       />
     );
   const rows = [...policies].sort(
@@ -102,7 +102,7 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
   const columns: DataTableColumn<TApprovalPolicy>[] = [
     {
       id: "name",
-      header: "Policy name",
+      header: "策略名称",
       primary: true,
       grow: true,
       text: (policy) => policy.name,
@@ -111,7 +111,7 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
           <RowButton onClick={() => setEditing(policy)}>{policy.name}</RowButton>
           {policy.scopeType !== ApprovalPolicyScope.PkiApplication && (
             <Badge size="sm" tone="soft">
-              Legacy
+              旧版
             </Badge>
           )}
         </Inline>
@@ -119,19 +119,19 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
     },
     {
       id: "profiles",
-      header: "Profiles",
+      header: "配置文件",
       width: 360,
       render: (policy) => <PolicyProfileBadges policy={policy} />
     },
     {
       id: "steps",
-      header: "Approval steps",
+      header: "审批步骤",
       width: 136,
       render: (policy) => `${policy.steps.length} step${policy.steps.length === 1 ? "" : "s"}`
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       width: 144,
       render: (policy) => requestedAgo(policy.createdAt)
     }
@@ -139,11 +139,10 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
   return (
     <Stack gap={16}>
       <Text muted>
-        Existing policies created outside an application remain editable. Create new approval
-        policies inside an application.
+        在应用外部创建的现有策略仍可编辑。请在应用内部创建新的审批策略。
       </Text>
       <DataTable
-        label="Certificate approval policies"
+        label="证书审批策略"
         rows={rows}
         loading={isPending}
         columns={columns}
@@ -158,18 +157,18 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
                 }}
               >
                 <Icon name="copy" />
-                Copy ID
+                复制 ID
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(policy)}>
                 <Icon name="trash" />
-                Delete policy
+                删除策略
               </DropdownMenuItem>
             </>
           )
         }}
         empty={
-          <EmptyState size="sm" icon="check-c" title="No certificate approval policies found" />
+          <EmptyState size="sm" icon="check-c" title="未找到证书审批策略" />
         }
       />
       <PolicySheet projectId={projectId} policy={editing} onClose={() => setEditing(undefined)} />
@@ -177,15 +176,15 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${deleting?.name ?? "policy"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${deleting?.name ?? "policy"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Certificates from its profiles no longer need this approval. You cannot undo this.
+              来自其配置文件的证书不再需要此审批。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -202,7 +201,7 @@ export const PoliciesTab = ({ projectId }: { projectId: string }) => {
                 saved("Policy deleted");
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -56,24 +56,21 @@ export const RotateKeyDialog = ({ cmek, onClose }: DialogProps) => {
   const { pending, confirm } = useConfirm();
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="neutral" icon="sync" confirmText="rotate">
+      <AlertDialogContent tone="neutral" icon="sync" confirmText="轮换">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Rotate ${cmek.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要轮换 ${cmek.name} 吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            This generates new key material and increments the key version.
+            这将生成新的密钥材料并递增密钥版本。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <Alert tone="warn">
-          <AlertTitle>Data encrypted outside Infisical may be affected</AlertTitle>
+          <AlertTitle>在 Infisical 外部加密的数据可能会受到影响</AlertTitle>
           <AlertDescription>
-            Data encrypted through Infisical stays decryptable. A system that holds this key&apos;s
-            material directly, such as a KMIP client or an exported copy, gets the new material and
-            may not decrypt data it encrypted with the previous version. Don&apos;t rotate a key
-            that&apos;s in use over KMIP.
+            通过 Infisical 加密的数据仍可解密。直接持有此密钥材料的系统（例如 KMIP 客户端或导出的副本）将获取新密钥材料，从而可能无法解密使用旧版本加密的数据。请勿轮换正在通过 KMIP 使用的密钥。
           </AlertDescription>
         </Alert>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             loading={pending}
             onClick={async () => {
@@ -85,7 +82,7 @@ export const RotateKeyDialog = ({ cmek, onClose }: DialogProps) => {
               if (done) onClose();
             }}
           >
-            Rotate key
+            轮换密钥
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -102,15 +99,15 @@ export const DeleteKeyDialog = ({
   const { pending, confirm } = useConfirm();
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${cmek.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${cmek.name}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            Data encrypted with this key can no longer be decrypted. This can&apos;t be undone.
+            使用此密钥加密的数据将无法再被解密。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -125,7 +122,7 @@ export const DeleteKeyDialog = ({
               onClose();
             }}
           >
-            Delete key
+            删除密钥
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -170,30 +167,30 @@ export const ExportKeyDialog = ({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{`Export ${cmek.name}`}</DialogTitle>
+          <DialogTitle>{`导出 ${cmek.name}`}</DialogTitle>
           {asymmetric && !canExportMaterial && (
             <DialogDescription>
               {cmek.isExportable
-                ? "Only the public key is shown. Exporting the private key needs the export permission."
-                : "Only the public key is shown. This key was created as non-exportable."}
+                ? "仅显示公钥。导出私钥需要导出权限。"
+                : "仅显示公钥。此密钥在创建时被设为不可导出。"}
             </DialogDescription>
           )}
         </DialogHeader>
-        {loading && <Loader label="Loading key material" />}
+        {loading && <Loader label="正在加载密钥材料" />}
         {!loading && loadError ? (
           <Alert tone="bad">
-            <AlertTitle>Couldn&apos;t load the key material</AlertTitle>
+            <AlertTitle>无法加载密钥材料</AlertTitle>
           </Alert>
         ) : null}
         {!loading && (
           <Stack gap={16}>
             {privateMaterial && (
               <KeyMaterial
-                label={asymmetric ? "Private key (Base64)" : "Key material (Base64)"}
+                label={asymmetric ? "私钥 (Base64)" : "密钥材料 (Base64)"}
                 value={privateMaterial}
               />
             )}
-            {publicMaterial && <KeyMaterial label="Public key (Base64)" value={publicMaterial} />}
+            {publicMaterial && <KeyMaterial label="公钥 (Base64)" value={publicMaterial} />}
           </Stack>
         )}
         <DialogFooter>
@@ -210,7 +207,7 @@ export const ExportKeyDialog = ({
                   )
                 }
               >
-                {asymmetric ? "Download private key" : "Download"}
+                {asymmetric ? "下载私钥" : "下载"}
               </Button>
             )}
             {publicMaterial && (
@@ -219,11 +216,11 @@ export const ExportKeyDialog = ({
                 icon="download"
                 onClick={() => download(publicMaterial, `${cmek.name}_public_key`, "Public key")}
               >
-                Download public key
+                下载公钥
               </Button>
             )}
             <Button variant="primary" onClick={onClose}>
-              Close
+              关闭
             </Button>
           </Inline>
         </DialogFooter>

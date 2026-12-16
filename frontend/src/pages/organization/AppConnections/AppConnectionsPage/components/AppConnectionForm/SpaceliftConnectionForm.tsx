@@ -62,21 +62,20 @@ export const SpaceliftConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Spacelift].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Spacelift].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(SpaceliftConnectionMethod).map((method) => {
@@ -105,7 +104,7 @@ export const SpaceliftConnectionForm = ({ appConnection, onSubmit }: Props) => {
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Your Spacelift account URL (e.g. https://myaccount.app.spacelift.io)
+                    您的 Spacelift 账户 URL（例如 https://myaccount.app.spacelift.io）
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -126,7 +125,7 @@ export const SpaceliftConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key-id">API Key ID</FieldLabel>
+              <FieldLabel htmlFor="api-key-id">API 密钥 ID</FieldLabel>
               <Input
                 id="api-key-id"
                 value={value}
@@ -143,7 +142,7 @@ export const SpaceliftConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key-secret">API Key Secret</FieldLabel>
+              <FieldLabel htmlFor="api-key-secret">API Key 密钥</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "api-key-secret-error" : undefined}
                 id="api-key-secret"

@@ -29,10 +29,10 @@ export const SecretReadStatusBadge = ({ status }: Props) => {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <Badge variant="warning">No Reads</Badge>
+          <Badge variant="warning">暂无读取记录</Badge>
         </TooltipTrigger>
         <TooltipContent className="max-w-72">
-          No reads since {format(new Date(status.since), "PP")}
+          自此之后无读取记录 {format(new Date(status.since), "PP")}
         </TooltipContent>
       </Tooltip>
     );
@@ -40,7 +40,7 @@ export const SecretReadStatusBadge = ({ status }: Props) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Badge variant="neutral">No Reads Yet</Badge>
+        <Badge variant="neutral">暂无读取记录</Badge>
       </TooltipTrigger>
       <TooltipContent className="max-w-72">{status.reason}</TooltipContent>
     </Tooltip>

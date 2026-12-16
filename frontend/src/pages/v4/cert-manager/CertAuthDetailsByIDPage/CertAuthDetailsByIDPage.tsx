@@ -81,13 +81,13 @@ const CaCertificateRow = ({
 }) => (
   <ListRow
     value={cert.serialNumber}
-    label={`CA certificate ${cert.version}`}
+    label={`CA 证书 ${cert.version}`}
     media={<Icon name="cert" />}
-    title={`CA certificate ${cert.version}`}
+    title={`CA 证书 ${cert.version}`}
     badge={
       current && (
         <Badge size="sm" tone="info">
-          Current
+          当前
         </Badge>
       )
     }
@@ -97,7 +97,7 @@ const CaCertificateRow = ({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon-row" icon="more" iconOnly>
-            {`CA certificate ${cert.version} options`}
+            {`CA 证书 ${cert.version} 选项`}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -106,7 +106,7 @@ const CaCertificateRow = ({
             onSelect={() => downloadTxtFile(`${caName}-cert-${cert.version}.pem`, cert.certificate)}
           >
             <Icon name="download" />
-            Download CA certificate
+            下载 CA 证书
           </DropdownMenuItem>
           {cert.certificateChain.trim() && (
             <DropdownMenuItem
@@ -116,7 +116,7 @@ const CaCertificateRow = ({
               }
             >
               <Icon name="download" />
-              Download certificate chain
+              下载证书链
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
@@ -147,7 +147,7 @@ const primaryAction = (
 ) => {
   if (ca.status === CaStatus.ACTIVE)
     return {
-      label: "Renew CA",
+      label: "续期 CA",
       icon: "sync" as const,
       blocked: block(ProjectPermissionCertificateAuthorityActions.IssueCACertificate) ?? installing,
       popup: renewPopup(ca, signingConfig)
@@ -155,13 +155,13 @@ const primaryAction = (
   if (ca.status !== CaStatus.PENDING_CERTIFICATE) return null;
   if (ca.configuration.type === InternalCaType.ROOT)
     return {
-      label: "Generate certificate",
+      label: "生成证书",
       icon: "cert" as const,
       blocked: block(ProjectPermissionCertificateAuthorityActions.Create),
       popup: "generate" as const
     };
   return {
-    label: "Install CA certificate",
+    label: "安装 CA 证书",
     icon: "download" as const,
     blocked: block(ProjectPermissionCertificateAuthorityActions.Create) ?? installing,
     popup: "install" as const
@@ -175,13 +175,13 @@ const useBreadcrumb = (org: string) => {
     profileId: fromProfile ? (search.profileId ?? "") : ""
   });
   if (!fromProfile)
-    return { label: "Certificate authorities", href: `${org}/certificate-authorities` };
+    return { label: "证书颁发机构", href: `${org}/certificate-authorities` };
   const query = new URLSearchParams({
     ...(search.profileFrom && { from: search.profileFrom }),
     ...(search.profileApplicationName && { applicationName: search.profileApplicationName })
   });
   return {
-    label: profile?.slug ?? "Certificate profile",
+    label: profile?.slug ?? "证书配置文件",
     href: `${org}/certificate-profiles/${search.profileId}?${query}`
   };
 };
@@ -215,7 +215,7 @@ const CaHeader = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button layout="trigger" variant="outline" icon="more">
-                More
+                更多
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -225,7 +225,7 @@ const CaHeader = ({
                 onSelect={() => onPopup("delete")}
               >
                 <Icon name="trash" />
-                Delete CA
+                删除 CA
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -257,11 +257,11 @@ const CaCertificatesList = ({
   );
   return (
     <List
-      label="CA certificates"
-      title="CA certificates"
+      label="CA 证书"
+      title="CA 证书"
       loading={isPending}
       loadingRows={2}
-      empty={<EmptyState size="sm" media="bare" icon="cert" title="No CA certificates installed" />}
+      empty={<EmptyState size="sm" media="bare" icon="cert" title="未安装 CA 证书" />}
     >
       {certificates.map((cert, index) => (
         <CaCertificateRow
@@ -282,11 +282,11 @@ const IssuerUrlCard = ({ ca }: { ca: TInternalCertificateAuthority }) => {
   return (
     <Card
       variant="framed"
-      title="CA certificate distribution"
+      title="CA 证书分发"
       hint="Public URL that serves this CA's active certificate."
     >
       <Snippet
-        label="CA issuer URL"
+        label="CA 签发者 URL"
         value={`${window.origin}/api/v1/cert-manager/ca/internal/${ca.id}/certificates/${activeCaCertId}/der`}
         maxLines={3}
         size="sm"
@@ -427,18 +427,18 @@ const CaDetailScreen = ({
   hasProject: boolean;
 }) => {
   const { permission } = useCaScope();
-  if (loading) return <Loader size="page" label="Loading certificate authority" />;
+  if (loading) return <Loader size="page" label="正在加载证书颁发机构" />;
   if (!hasProject) return <CertManagerNotSetUp orgId={orgId} />;
   if (!ca)
     return (
       <EmptyState
         icon="landmark"
-        title="Certificate authority not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到证书颁发机构"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
             <a href={orgHref(orgId, "/cert-manager/certificate-authorities")}>
-              Back to certificate authorities
+              返回证书颁发机构
             </a>
           </Button>
         }
@@ -471,7 +471,7 @@ export const CertAuthDetailsByIDPage = () => {
   const ca = data?.type === CaType.INTERNAL ? data : undefined;
   return (
     <>
-      <PageTitle title={ca?.name ?? "Certificate authority"} />
+      <PageTitle title={ca?.name ?? "证书颁发机构"} />
       <CaDetailScreen
         orgId={orgId}
         ca={ca}

@@ -115,13 +115,13 @@ const sortKeys: Record<string, string> = {
 };
 
 const optionalColumns = [
-  { id: "serial", label: "Serial number" },
-  { id: "enrollment", label: "Enrollment" },
-  { id: "issued", label: "Issued" },
-  { id: "profile", label: "Profile" },
-  { id: "application", label: "Application" },
-  { id: "algorithm", label: "Algorithm" },
-  { id: "source", label: "Source" }
+  { id: "serial", label: "序列号" },
+  { id: "enrollment", label: "注册" },
+  { id: "issued", label: "已签发" },
+  { id: "profile", label: "配置" },
+  { id: "application", label: "应用" },
+  { id: "algorithm", label: "算法" },
+  { id: "source", label: "来源" }
 ];
 
 const defaultHiddenColumns = ["issued", "application", "algorithm", "source"];
@@ -168,33 +168,33 @@ const inventoryColumns = (
   },
   {
     id: "serial",
-    header: "Serial number",
+    header: "序列号",
     width: 128,
     text: (r) => r.serialNumber,
     render: (r) => <code>{`${r.serialNumber.slice(0, 5)}…${r.serialNumber.slice(-5)}`}</code>
   },
   {
     id: "enrollment",
-    header: "Enrollment",
+    header: "注册",
     width: 96,
     render: (r) => enrollmentLabel[r.enrollmentType as EnrollmentType] ?? r.enrollmentType ?? "None"
   },
   {
     id: "status",
-    header: "Status",
+    header: "状态",
     width: 112,
     render: (r) => <CertificateStatusBadge cert={r} />
   },
   {
     id: "issued",
-    header: "Issued",
+    header: "已签发",
     sortable: true,
     width: 112,
     render: (r) => shortDate(r.notBefore)
   },
   {
     id: "expires",
-    header: "Expires",
+    header: "到期",
     sortable: true,
     width: 184,
     render: (r) => (
@@ -213,27 +213,27 @@ const inventoryColumns = (
   },
   {
     id: "profile",
-    header: "Profile",
+    header: "配置",
     width: 128,
     render: (r) => (r.profileName ? <code>{r.profileName}</code> : "None")
   },
   {
     id: "application",
-    header: "Application",
+    header: "应用",
     width: 160,
     text: (r) => r.applicationName ?? "",
     render: (r) => r.applicationName ?? "None"
   },
   {
     id: "algorithm",
-    header: "Algorithm",
+    header: "算法",
     width: 104,
     text: (r) => algorithmLabel(r.keyAlgorithm),
     render: (r) => algorithmLabel(r.keyAlgorithm)
   },
   {
     id: "source",
-    header: "Source",
+    header: "来源",
     width: 104,
     render: (r) => getCertSourceLabel(r.source ?? null)
   }
@@ -287,7 +287,7 @@ const ColumnsMenu = ({
         </DropdownMenuTrigger>
       </Tooltip>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>Columns</DropdownMenuLabel>
+        <DropdownMenuLabel>列</DropdownMenuLabel>
         {optionalColumns.map((column) => (
           <DropdownMenuCheckboxItem
             key={column.id}
@@ -321,11 +321,11 @@ export const ExportCsvButton = ({ rows }: { rows: TCertificate[] }) => {
         )
       }
     >
-      Export CSV
+      导出 CSV
     </Button>
   );
   return rows.length ? (
-    <Tooltip content="Export CSV" side="bottom">
+    <Tooltip content="导出 CSV" side="bottom">
       {button}
     </Tooltip>
   ) : (
@@ -428,7 +428,7 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Inventory"
+          title="资产清单"
           description={inventoryDescription(stats?.totals)}
           actions={
             <Button
@@ -437,13 +437,13 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
               disabledReason={canImport ? undefined : RESTRICTED}
               onClick={() => setImporting(true)}
             >
-              Import
+              导入
             </Button>
           }
         />
         {importing && <ImportCertificatesSheet onClose={() => setImporting(false)} />}
         <FilterBar
-          label="Certificate filters"
+          label="证书筛选条件"
           editor="batched"
           fields={inventoryFields(
             authorities,
@@ -462,8 +462,8 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
           search={
             <Input
               icon="search"
-              aria-label="Search certificates"
-              placeholder="Search by SAN, CN, ID or serial number"
+              aria-label="搜索证书"
+              placeholder="按 SAN、CN、ID 或序列号搜索"
               slashShortcut
               value={query}
               onChange={(event) => {
@@ -481,7 +481,7 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
         />
         {band.dialogs}
         <DataTable
-          label="Certificates"
+          label="证书"
           rows={rows}
           loading={isPending && !error}
           columns={columns.filter((column) => !hiddenSet.has(column.id))}
@@ -508,8 +508,8 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
               <EmptyState
                 size="sm"
                 icon="alert-c"
-                title="Couldn't load certificates"
-                description={errorMessage(error) ?? "Reload the page to try again."}
+                title="无法加载证书"
+                description={errorMessage(error) ?? "请重新加载页面并重试。"}
               />
             ) : (
               <NoResultsState
@@ -526,7 +526,7 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
           pagination={
             showPagination(totalCount) && (
               <Pagination
-                label="Certificate pages"
+                label="证书页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -557,14 +557,14 @@ const Inventory = ({ orgId, projectId }: { orgId: string; projectId: string }) =
 const InventoryGate = ({ orgId }: { orgId: string }) => {
   const { projectId, isPending } = useCertManagerProjectId(orgId);
   const admin = useIsCertManagerAdmin(projectId ?? "");
-  if (isPending || admin.isPending) return <Loader size="page" label="Loading certificates" />;
+  if (isPending || admin.isPending) return <Loader size="page" label="正在加载证书" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   if (admin.error)
     return (
       <EmptyState
         icon="alert-c"
-        title="Couldn't load your access"
-        description={errorMessage(admin.error) ?? "Reload the page to try again."}
+        title="无法加载您的访问权限"
+        description={errorMessage(admin.error) ?? "请重新加载页面并重试。"}
       />
     );
   if (!admin.isAdmin)
@@ -578,7 +578,7 @@ export const InventoryPage = () => {
   const { orgId } = useParams({ from: routeId });
   return (
     <>
-      <PageTitle title="Inventory" />
+      <PageTitle title="资产清单" />
       <InventoryGate orgId={orgId} />
     </>
   );

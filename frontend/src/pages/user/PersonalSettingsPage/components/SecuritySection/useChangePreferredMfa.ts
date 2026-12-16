@@ -31,9 +31,9 @@ export const useChangePreferredMfa = () => {
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: userKeys.getUser });
-            createNotification({ text: "Updated preferred 2FA method", type: "success" });
+            createNotification({ text: "已更新首选 2FA 方式", type: "success" });
           },
-          errorText: "Failed to update preferred method"
+          errorText: "更新首选方式失败"
         }
       ),
     [runWithMfa, queryClient]

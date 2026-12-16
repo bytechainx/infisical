@@ -61,7 +61,7 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
       },
       {
         onSuccess: () => {
-          createNotification({ text: "Group added", type: "success" });
+          createNotification({ text: "已添加用户组", type: "success" });
           handleClose();
         }
       }
@@ -72,15 +72,15 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>Add Group</DialogTitle>
-          <DialogDescription>Add an existing organization group.</DialogDescription>
+          <DialogTitle>添加组</DialogTitle>
+          <DialogDescription>添加现有组织用户组。</DialogDescription>
         </DialogHeader>
 
         {availableGroups.length ? (
           <div className="flex flex-col gap-5">
             <Field>
               <FieldLabel htmlFor="pam-add-group">
-                Group <span className="text-product-pam">*</span>
+                组 <span className="text-product-pam">*</span>
               </FieldLabel>
               <Combobox
                 id="pam-add-group"
@@ -90,13 +90,13 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
                 getOptionValue={(option) => option.id}
                 getOptionLabel={(option) => option.name}
                 options={availableGroups}
-                placeholder="Select group..."
+                placeholder="选择用户组..."
               />
             </Field>
 
             <Field>
               <FieldLabel>
-                Product role <span className="text-product-pam">*</span>
+                产品角色 <span className="text-product-pam">*</span>
               </FieldLabel>
               <ProductRoleOptionList value={selectedRole} onChange={setSelectedRole} />
             </Field>
@@ -104,8 +104,7 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
         ) : (
           <div className="flex flex-col gap-4">
             <p className="text-sm text-muted">
-              All organization groups have already been added. Create a new group at the
-              organization level first.
+              所有组织用户组均已添加。请先在组织级别创建新的用户组。
             </p>
             <Button
               variant="pam"
@@ -120,7 +119,7 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
               }}
             >
               <ExternalLink />
-              Go to organization groups
+              前往组织用户组
             </Button>
           </div>
         )}
@@ -128,7 +127,7 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
         {availableGroups.length > 0 && (
           <DialogFooter>
             <Button variant="outline" onClick={handleClose}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="pam"
@@ -136,7 +135,7 @@ export const AddGroupModal = ({ isOpen, onOpenChange }: Props) => {
               isPending={isPending}
               onClick={handleSubmit}
             >
-              Add Group
+              添加组
             </Button>
           </DialogFooter>
         )}

@@ -23,7 +23,7 @@ export const IntegrationDetails = ({ integration }: Props) => {
     <div className="flex flex-col gap-2 p-2">
       {integration.integration === "octopus-deploy" && (
         <Detail>
-          <DetailLabel>Space</DetailLabel>
+          <DetailLabel>空间</DetailLabel>
           <div className={FIELD_CLASSNAME}>
             {integration.targetEnvironment || integration.targetEnvironmentId}
           </div>
@@ -32,15 +32,15 @@ export const IntegrationDetails = ({ integration }: Props) => {
       {integration.integration === "qovery" && (
         <>
           <Detail>
-            <DetailLabel>Org</DetailLabel>
+            <DetailLabel>组织</DetailLabel>
             <div className={FIELD_CLASSNAME}>{integration?.owner || "-"}</div>
           </Detail>
           <Detail>
-            <DetailLabel>Project</DetailLabel>
+            <DetailLabel>项目</DetailLabel>
             <div className={FIELD_CLASSNAME}>{integration?.targetService || "-"}</div>
           </Detail>
           <Detail>
-            <DetailLabel>Env</DetailLabel>
+            <DetailLabel>环境</DetailLabel>
             <div className={FIELD_CLASSNAME}>{integration?.targetEnvironment || "-"}</div>
           </Detail>
         </>
@@ -53,16 +53,16 @@ export const IntegrationDetails = ({ integration }: Props) => {
           <DetailLabel>
             {(integration.integration === "qovery" && integration?.scope) ||
               (integration.integration === "circleci" &&
-                (integration.scope === CircleCiScope.Context ? "Context" : "Project")) ||
-              (integration.integration === "bitbucket" && "Repository") ||
-              (integration.integration === "octopus-deploy" && "Project") ||
-              (integration.integration === "aws-secret-manager" && "Secret") ||
-              (["aws-parameter-store", "rundeck"].includes(integration.integration) && "Path") ||
-              (integration?.integration === "terraform-cloud" && "Project") ||
-              (integration?.scope === "github-org" && "Organization") ||
+                (integration.scope === CircleCiScope.Context ? "上下文" : "项目")) ||
+              (integration.integration === "bitbucket" && "仓库") ||
+              (integration.integration === "octopus-deploy" && "项目") ||
+              (integration.integration === "aws-secret-manager" && "密钥") ||
+              (["aws-parameter-store", "rundeck"].includes(integration.integration) && "路径") ||
+              (integration?.integration === "terraform-cloud" && "项目") ||
+              (integration?.scope === "github-org" && "组织") ||
               (["github-repo", "github-env"].includes(integration?.scope as string) &&
-                "Repository") ||
-              "App"}
+                "仓库") ||
+              "应用"}
           </DetailLabel>
           <div className={FIELD_CLASSNAME}>{getIntegrationDestination(integration)}</div>
         </Detail>
@@ -74,7 +74,7 @@ export const IntegrationDetails = ({ integration }: Props) => {
         integration.integration === "teamcity" ||
         (integration.integration === "github" && integration.scope === "github-env")) && (
         <Detail>
-          <DetailLabel>Target Environment</DetailLabel>
+          <DetailLabel>目标环境</DetailLabel>
           <div className={FIELD_CLASSNAME}>
             {integration.targetEnvironment || integration.targetEnvironmentId}
           </div>
@@ -84,14 +84,14 @@ export const IntegrationDetails = ({ integration }: Props) => {
         <>
           {integration.targetServiceId && (
             <Detail>
-              <DetailLabel>Environment</DetailLabel>
+              <DetailLabel>环境</DetailLabel>
               <div className={FIELD_CLASSNAME}>
                 {integration.targetService || integration.targetServiceId}
               </div>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Workspace</DetailLabel>
+            <DetailLabel>工作区</DetailLabel>
             <div className={FIELD_CLASSNAME}>
               {integration.targetEnvironment || integration.targetEnvironmentId}
             </div>
@@ -100,26 +100,26 @@ export const IntegrationDetails = ({ integration }: Props) => {
       )}
       {integration.integration === "checkly" && integration.targetService && (
         <Detail>
-          <DetailLabel>Group</DetailLabel>
+          <DetailLabel>组</DetailLabel>
           <div className={FIELD_CLASSNAME}>{integration.targetService}</div>
         </Detail>
       )}
       {integration.integration === "circleci" && integration.owner && (
         <Detail>
-          <DetailLabel>Organization</DetailLabel>
+          <DetailLabel>组织</DetailLabel>
           <div className={FIELD_CLASSNAME}>{integration.owner}</div>
         </Detail>
       )}
       {integration.integration === "terraform-cloud" && integration.targetService && (
         <Detail>
-          <DetailLabel>Category</DetailLabel>
+          <DetailLabel>分类</DetailLabel>
           <div className={FIELD_CLASSNAME}>{integration.targetService}</div>
         </Detail>
       )}
       {(integration.integration === "checkly" || integration.integration === "github") &&
         integration?.metadata?.secretSuffix && (
           <Detail>
-            <DetailLabel>Secret Suffix</DetailLabel>
+            <DetailLabel>密钥后缀</DetailLabel>
             <div className={FIELD_CLASSNAME}>{integration.metadata.secretSuffix}</div>
           </Detail>
         )}
@@ -127,10 +127,10 @@ export const IntegrationDetails = ({ integration }: Props) => {
         <div className="mt-2 text-xs text-foreground-secondary">
           {/* eslint-disable-next-line no-nested-ternary */}
           {integration.metadata?.githubVisibility === "selected"
-            ? "* Syncing to selected repositories in the organization. "
+            ? "* 同步到组织中的选定仓库。"
             : integration.metadata?.githubVisibility === "private"
-              ? "* Syncing to all private repositories in the organization"
-              : "* Syncing to all public and private repositories in the organization"}
+              ? "* 同步到组织中的所有私有仓库"
+              : "* 同步到组织中的所有公开和私有仓库"}
         </div>
       ) : undefined}
     </div>

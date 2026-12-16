@@ -54,7 +54,7 @@ const AddDnsZoneMenu = ({
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" size="sm" isDisabled={isDisabled}>
           <PlusIcon />
-          Add DNS Zone
+          添加 DNS 区域
           <ChevronDownIcon />
         </Button>
       </DropdownMenuTrigger>
@@ -63,7 +63,7 @@ const AddDnsZoneMenu = ({
           <DropdownMenuItem key={provider} onClick={() => onAdd(provider)}>
             <ProviderIcon
               icon={getProviderImage(provider)}
-              alt={`${ACME_DNS_PROVIDER_NAME_MAP[provider]} logo`}
+              alt={`${ACME_DNS_PROVIDER_NAME_MAP[provider]} 徽标`}
               className="size-4 object-contain"
             />
             {ACME_DNS_PROVIDER_NAME_MAP[provider]}
@@ -81,7 +81,7 @@ const AddDnsZoneMenu = ({
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable wrapper required so the tooltip surfaces on keyboard focus despite the inner button being disabled */}
         <span tabIndex={0}>{menu}</span>
       </TooltipTrigger>
-      <TooltipContent side="left">A CA can link up to {maxZones} DNS zones</TooltipContent>
+      <TooltipContent side="left">一个 CA 最多可关联 {maxZones} DNS 区域</TooltipContent>
     </Tooltip>
   );
 };
@@ -124,19 +124,19 @@ const DnsZoneCard = ({
         <div className="flex min-w-0 items-center gap-2">
           <ProviderIcon
             icon={getProviderImage(provider)}
-            alt={`${providerName} logo`}
+            alt={`${providerName} 徽标`}
             className="size-4 shrink-0 object-contain"
           />
           <span className="truncate text-sm font-medium text-foreground">{providerName}</span>
         </div>
-        <IconButton aria-label="Remove DNS zone" variant="ghost" size="xs" onClick={onRemove}>
+        <IconButton aria-label="移除 DNS 区域" variant="ghost" size="xs" onClick={onRemove}>
           <TrashIcon />
         </IconButton>
       </div>
       <AppConnectionSelectField
         control={control}
         name={`configuration.dnsZones.${index}.appConnection`}
-        label="DNS App Connection"
+        label="DNS 应用连接"
         required
         options={connections}
         isLoading={isPending}
@@ -144,7 +144,7 @@ const DnsZoneCard = ({
         onAfterChange={() =>
           setValue(`configuration.dnsZones.${index}.hostedZoneId`, "", { shouldDirty: true })
         }
-        tooltip={`${providerName} uses the ${APP_CONNECTION_MAP[app].name} App Connection to ${connectionTooltipAction}.`}
+        tooltip={`${providerName} 使用 ${APP_CONNECTION_MAP[app].name} 应用连接以 ${connectionTooltipAction}。`}
       />
       <DnsZoneField
         control={control}
@@ -192,7 +192,7 @@ export const ExternalCaDnsZonesSection = ({
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-1">
           <Label>
-            Domain Validation
+            域名验证
             <DocumentationLinkBadge variant="minified" href={docsHref} />
           </Label>
           <span className="text-xs text-muted">{description}</span>
@@ -207,7 +207,7 @@ export const ExternalCaDnsZonesSection = ({
       </div>
       {fields.length === 0 ? (
         <Empty className="border">
-          <EmptyTitle>No DNS zones linked</EmptyTitle>
+          <EmptyTitle>未关联任何 DNS 区域</EmptyTitle>
           <EmptyContent>
             <AddDnsZoneMenu onAdd={addZone} maxZones={maxZones} />
           </EmptyContent>

@@ -58,22 +58,21 @@ export const RenderAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Render Integration" />
+      <PageTitle title="授权 Render 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Render.png" height={30} width={30} alt="Render logo" />
-            Render Integration
+            <img src="/images/integrations/Render.png" height={30} width={30} alt="Render 徽标" />
+            Render 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/render" />
           </CardTitle>
           <CardDescription>
-            After adding your API key, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加 API 密钥后，系统将提示您为特定的 Infisical 项目和环境设置集成。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="RenderAuthorizePage-field-1">Render API Key</FieldLabel>
+            <FieldLabel htmlFor="RenderAuthorizePage-field-1">Render API 密钥</FieldLabel>
             <Input
               id="RenderAuthorizePage-field-1"
               aria-describedby="RenderAuthorizePage-field-1-feedback"
@@ -91,7 +90,7 @@ export const RenderAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Render
+            连接到 Render
           </Button>
         </CardFooter>
       </Card>

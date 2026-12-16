@@ -47,15 +47,15 @@ export const VercelSyncReviewFields = () => {
       {scope === VercelSyncScope.Team ? (
         <>
           <Detail>
-            <DetailLabel>Scope</DetailLabel>
-            <DetailValue>Team</DetailValue>
+            <DetailLabel>范围</DetailLabel>
+            <DetailValue>团队</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Vercel Team</DetailLabel>
+            <DetailLabel>Vercel 团队</DetailLabel>
             <DetailValue>{selectedTeam?.name}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Target Environments</DetailLabel>
+            <DetailLabel>目标环境</DetailLabel>
             {targetEnvironments?.length ? (
               <DetailValue>
                 {targetEnvironments
@@ -67,43 +67,43 @@ export const VercelSyncReviewFields = () => {
             )}
           </Detail>
           <Detail>
-            <DetailLabel>All Custom Environments</DetailLabel>
-            <DetailValue>{applyToAllCustomEnvironments ? "Yes" : "No"}</DetailValue>
+            <DetailLabel>所有自定义环境</DetailLabel>
+            <DetailValue>{applyToAllCustomEnvironments ? "是" : "否"}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Target Projects</DetailLabel>
+            <DetailLabel>目标项目</DetailLabel>
             <DetailValue>
               {selectedProjects?.map((project) => project?.name).join(", ")}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Sensitive</DetailLabel>
-            <DetailValue>{sensitive ? "Yes" : "No"}</DetailValue>
+            <DetailLabel>敏感</DetailLabel>
+            <DetailValue>{sensitive ? "是" : "否"}</DetailValue>
           </Detail>
         </>
       ) : (
         <>
           <Detail>
-            <DetailLabel>Scope</DetailLabel>
-            <DetailValue>Project</DetailValue>
+            <DetailLabel>范围</DetailLabel>
+            <DetailValue>项目</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Vercel Project</DetailLabel>
+            <DetailLabel>Vercel 项目</DetailLabel>
             <DetailValue>{appName}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Environment</DetailLabel>
+            <DetailLabel>环境</DetailLabel>
             <DetailValue>{envId}</DetailValue>
           </Detail>
           {envId === VercelEnvironmentType.Preview && branchId && (
             <Detail>
-              <DetailLabel>Preview Branch</DetailLabel>
+              <DetailLabel>预览分支</DetailLabel>
               <DetailValue>{branchId}</DetailValue>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Sensitive</DetailLabel>
-            <DetailValue>{sensitive ? "Yes" : "No"}</DetailValue>
+            <DetailLabel>敏感</DetailLabel>
+            <DetailValue>{sensitive ? "是" : "否"}</DetailValue>
           </Detail>
         </>
       )}

@@ -30,10 +30,10 @@ export const useRemoveTotp = () => {
             queryClient.invalidateQueries({ queryKey: userKeys.totpConfiguration });
             queryClient.removeQueries({ queryKey: userKeys.totpRegistration });
             queryClient.invalidateQueries({ queryKey: userKeys.getUser });
-            createNotification({ text: "Authenticator app removed", type: "success" });
+            createNotification({ text: "验证器应用已移除", type: "success" });
             onRemoved?.();
           },
-          errorText: "Failed to remove authenticator app"
+          errorText: "移除身份验证器应用失败"
         }
       ),
     [runWithMfa, queryClient]

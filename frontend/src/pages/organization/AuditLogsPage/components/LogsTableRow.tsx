@@ -40,8 +40,7 @@ const Tag = ({ label, value }: TagProps) => {
               <InfoIcon />
             </TooltipTrigger>
             <TooltipContent side="right" className="max-w-sm">
-              This action doesn&apos;t require authentication, so the requesting actor cannot be
-              identified.
+              此操作不需要身份认证，因此无法识别请求执行者。
             </TooltipContent>
           </Tooltip>
         )}
@@ -64,8 +63,8 @@ export const LogsTableRow = ({ auditLog, rowNumber, timezone, onClick }: Props) 
       <TableCell>{formatDateTime({ timestamp: auditLog.createdAt, timezone })}</TableCell>
       <TableCell>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <Tag label="event" value={auditLog.event.type} />
-          <Tag label="actor" value={auditLog.actor.type} />
+          <Tag label="事件" value={auditLog.event.type} />
+          <Tag label="参与者" value={auditLog.actor.type} />
           {auditLog.actor.type === ActorType.USER && (
             <>
               <Tag label="user_email" value={auditLog.actor.metadata.email} />

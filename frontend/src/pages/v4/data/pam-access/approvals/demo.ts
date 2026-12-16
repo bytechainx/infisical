@@ -52,30 +52,30 @@ const seededCatalog: TAutoApprovalCatalog = {
       subjects: [
         {
           id: "issue",
-          label: "Jira issue",
-          input: { label: "Jira issue", placeholder: "OPS-123" },
+          label: "Jira 问题",
+          input: { label: "Jira 问题", placeholder: "OPS-123" },
           constraints: [
             {
               id: "not-used-before",
-              label: "has not been used before",
+              label: "此前未使用过",
               value: AutoApprovalConstraintValue.None,
               hasOptions: false
             },
             {
               id: "assigned-to-requester",
-              label: "is assigned to the requester",
+              label: "已分配给请求者",
               value: AutoApprovalConstraintValue.None,
               hasOptions: false
             },
             {
               id: "project-is",
-              label: "is in project",
+              label: "属于项目",
               value: AutoApprovalConstraintValue.One,
               hasOptions: true
             },
             {
               id: "status-in",
-              label: "has status",
+              label: "状态为",
               value: AutoApprovalConstraintValue.Many,
               hasOptions: true
             }
@@ -83,12 +83,12 @@ const seededCatalog: TAutoApprovalCatalog = {
         },
         {
           id: AUTO_APPROVAL_REQUESTER_SUBJECT,
-          label: "Requester",
+          label: "请求者",
           input: null,
           constraints: [
             {
               id: "in-group",
-              label: "is in Jira group",
+              label: "属于 Jira 用户组",
               value: AutoApprovalConstraintValue.Many,
               hasOptions: true
             }
@@ -101,28 +101,28 @@ const seededCatalog: TAutoApprovalCatalog = {
 
 const linearIssueSubject: TAutoApprovalCatalog["connections"][number]["subjects"][number] = {
   id: "submitted-issue",
-  label: "Linear issue",
-  input: { label: "Linear issue", placeholder: "ENG-123 or a link to the issue" },
+  label: "Linear 问题",
+  input: { label: "Linear 问题", placeholder: "ENG-123 或问题链接" },
   constraints: [
     {
       id: "not-used-before",
-      label: "has not been used before",
+      label: "此前未使用过",
       value: AutoApprovalConstraintValue.None,
       hasOptions: false
     },
     {
       id: "assigned-to-requester",
-      label: "is assigned to the requester",
+      label: "已分配给请求者",
       value: AutoApprovalConstraintValue.None,
       hasOptions: false
     },
     {
       id: "status",
-      label: "has status",
+      label: "状态为",
       value: AutoApprovalConstraintValue.Many,
       hasOptions: true
     },
-    { id: "team", label: "is in team", value: AutoApprovalConstraintValue.Many, hasOptions: true }
+    { id: "team", label: "属于团队", value: AutoApprovalConstraintValue.Many, hasOptions: true }
   ]
 };
 
@@ -151,13 +151,13 @@ const currentCatalog = () => buildCatalog(demoConnectionStore.get());
 
 const OPTIONS: Record<string, TAutoApprovalOption[]> = {
   "project-is": [
-    { value: "OPS", label: "Operations (OPS)" },
-    { value: "SEC", label: "Security (SEC)" },
-    { value: "INC", label: "Incidents (INC)" }
+    { value: "OPS", label: "运维 (OPS)" },
+    { value: "SEC", label: "安全 (SEC)" },
+    { value: "INC", label: "事件 (INC)" }
   ],
   team: [
-    { value: "ENG", label: "Engineering (ENG)" },
-    { value: "SEC", label: "Security (SEC)" }
+    { value: "ENG", label: "工程部 (ENG)" },
+    { value: "SEC", label: "安全 (SEC)" }
   ],
   status: ["Todo", "In Progress", "In Review", "Done"].map((label) => ({ value: label, label })),
   "status-in": ["To Do", "In Progress", "In Review", "Done"].map((label) => ({
@@ -309,7 +309,7 @@ export const evaluateDemoAutoApproval = (
         id: condition.id,
         description:
           condition.subject === AUTO_APPROVAL_AI_SUBJECT
-            ? "AI approves the request"
+            ? "AI 批准该请求"
             : `${entry?.label ?? condition.subject} ${constraint?.label ?? condition.constraint}`,
         passed,
         reason: passed ? null : "The submitted value did not match"

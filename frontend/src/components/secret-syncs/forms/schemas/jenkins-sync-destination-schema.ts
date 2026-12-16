@@ -13,7 +13,7 @@ export const JenkinsSyncDestinationSchema = BaseSecretSyncSchema().merge(
       }),
       z.object({
         scope: z.literal(JenkinsSyncScope.Folder),
-        folderPath: z.string().trim().min(1, "Folder is required")
+        folderPath: z.string().trim().min(1, "文件夹为必填项")
       })
     ])
   })

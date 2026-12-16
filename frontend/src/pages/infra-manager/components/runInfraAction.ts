@@ -16,7 +16,7 @@ export const runInfraAction = async (
     const message: unknown = isAxiosError(error) ? error.response?.data?.message : undefined;
     createNotification({
       title: failureText,
-      text: typeof message === "string" && message ? message : "Try again.",
+      text: typeof message === "string" && message ? message : "请重试。",
       type: "error"
     });
     return false;

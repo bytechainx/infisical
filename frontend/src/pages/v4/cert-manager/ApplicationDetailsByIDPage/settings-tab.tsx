@@ -164,7 +164,7 @@ const ConfirmDelete = ({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={pending}
@@ -231,7 +231,7 @@ const AttachProfilesDialog = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>Attach profiles</DialogTitle>
+            <DialogTitle>关联配置文件</DialogTitle>
           </DialogHeader>
           <form
             id="attach-application-profiles"
@@ -240,13 +240,13 @@ const AttachProfilesDialog = ({
               submit();
             }}
           >
-            <Field label="Certificate profiles">
+            <Field label="证书配置文件">
               <Combobox
                 multiple
                 mono
-                label="Certificate profiles"
-                placeholder="Select profiles"
-                emptyText="Every certificate profile is already attached"
+                label="证书配置文件"
+                placeholder="选择配置文件"
+                emptyText="所有证书配置文件均已关联"
                 options={available}
                 value={selected}
                 onValueChange={setSelected}
@@ -260,7 +260,7 @@ const AttachProfilesDialog = ({
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the profiles to be attached" : undefined}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -269,14 +269,14 @@ const AttachProfilesDialog = ({
               loading={pending}
               disabledReason={selected.length ? undefined : "Select at least one profile"}
             >
-              Attach
+              附加
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your pending profile attachments will be lost."
+        description="您待处理的配置文件附件将丢失。"
       />
       {profileCreation.sheet}
     </>
@@ -333,7 +333,7 @@ const ProfilesCard = ({
   const columns: DataTableColumn<TPkiApplicationProfile>[] = [
     {
       id: "profile",
-      header: "Profile",
+      header: "配置",
       primary: true,
       grow: true,
       mono: true,
@@ -350,7 +350,7 @@ const ProfilesCard = ({
     },
     {
       id: "methods",
-      header: "Enrollment methods",
+      header: "注册方式",
       width: 320,
       render: (profile) => {
         const methods = methodsOf(profile);
@@ -360,12 +360,12 @@ const ProfilesCard = ({
               variant="link"
               underline="hover"
               onClick={() => setConfiguring({ profile })}
-              aria-label={`Configure enrollment for ${profile.profileSlug}`}
+              aria-label={`配置 ${profile.profileSlug} 注册`}
             >
-              Configure
+              配置
             </Button>
           ) : (
-            <Text muted>Not configured</Text>
+            <Text muted>未配置</Text>
           );
         return (
           <Inline gap={4} align="center" wrap={false}>
@@ -374,7 +374,7 @@ const ProfilesCard = ({
                 <Badge key={method} size="sm" tone="outline" asChild>
                   <button
                     type="button"
-                    aria-label={`Edit ${METHOD_LABELS[method]} enrollment for ${profile.profileSlug}`}
+                    aria-label={`编辑 ${profile.profileSlug} 的 ${METHOD_LABELS[method]} 注册`}
                     onClick={() => setConfiguring({ profile, method })}
                   >
                     {METHOD_LABELS[method]}
@@ -397,7 +397,7 @@ const ProfilesCard = ({
       <Card
         variant="framed"
         flush
-        title="Certificate profiles"
+        title="证书配置文件"
         badges={
           <DocumentationLink href={APPLICATION_DOCS.enrollment} subject="Enrollment methods" />
         }
@@ -408,12 +408,12 @@ const ProfilesCard = ({
             disabledReason={attachBlocked}
             onClick={() => setAttaching(true)}
           >
-            Attach profiles
+            关联配置文件
           </Button>
         }
       >
         <DataTable
-          label="Attached certificate profiles"
+          label="已附加的证书配置文件"
           rows={profiles}
           loading={isPending}
           loadingRows={2}
@@ -428,7 +428,7 @@ const ProfilesCard = ({
                   onSelect={() => setConfiguring({ profile })}
                 >
                   <Icon name="settings" />
-                  Configure enrollment
+                  配置注册
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -437,7 +437,7 @@ const ProfilesCard = ({
                   onSelect={() => setDetaching(profile)}
                 >
                   <Icon name="trash" />
-                  Detach profile
+                  取消关联配置文件
                 </DropdownMenuItem>
               </>
             )
@@ -446,11 +446,11 @@ const ProfilesCard = ({
             <EmptyState
               size="sm"
               icon="file-key"
-              title="No profiles attached"
+              title="未附加任何配置文件"
               description={
                 totalCount === 0
-                  ? "Create a certificate profile, then configure how this application enrolls against it."
-                  : "Attach a certificate profile, then configure how this application enrolls against it."
+                  ? "创建证书配置文件，然后配置此应用如何向其注册。"
+                  : "附加证书配置文件，然后配置此应用如何向其注册。"
               }
             />
           }
@@ -465,10 +465,10 @@ const ProfilesCard = ({
       )}
       <ConfirmDelete
         open={Boolean(detaching)}
-        title={`Detach ${detaching?.profileSlug ?? "profile"}?`}
-        description="This application can no longer issue from this profile. Existing certificates stay."
-        confirmText="detach"
-        actionLabel="Detach profile"
+        title={`分离 ${detaching?.profileSlug ?? "profile"}？`}
+        description="此应用将无法再通过此配置文件签发证书。现有证书将保留。"
+        confirmText="分离"
+        actionLabel="取消关联配置文件"
         onClose={() => setDetaching(undefined)}
         onConfirm={async () => {
           if (!detaching) return true;
@@ -531,7 +531,7 @@ const PoliciesCard = ({
   const columns: DataTableColumn<TApprovalPolicy>[] = [
     {
       id: "name",
-      header: "Policy name",
+      header: "策略名称",
       primary: true,
       grow: true,
       text: (policy) => policy.name,
@@ -546,7 +546,7 @@ const PoliciesCard = ({
           )}
           {policy.scopeType !== ApprovalPolicyScope.PkiApplication && (
             <Badge size="sm" tone="soft">
-              Legacy
+              旧版
             </Badge>
           )}
         </Inline>
@@ -554,25 +554,25 @@ const PoliciesCard = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 120,
       render: (policy) => policyTypeLabel(policy.type)
     },
     {
       id: "profiles",
-      header: "Profiles",
+      header: "配置文件",
       width: 280,
       render: (policy) => <PolicyProfileBadges policy={policy} mono />
     },
     {
       id: "steps",
-      header: "Approval steps",
+      header: "审批步骤",
       width: 136,
       render: (policy) => `${policy.steps.length} step${policy.steps.length === 1 ? "" : "s"}`
     },
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       width: 168,
       render: (policy) => ago(policy.createdAt)
     }
@@ -583,7 +583,7 @@ const PoliciesCard = ({
       <Card
         variant="framed"
         flush
-        title="Approval policies"
+        title="审批策略"
         badges={<DocumentationLink href={APPLICATION_DOCS.approvals} subject="Approval policies" />}
         action={
           <Button
@@ -601,12 +601,12 @@ const PoliciesCard = ({
               setCreating(true);
             }}
           >
-            Create policy
+            创建策略
           </Button>
         }
       >
         <DataTable
-          label="Approval policies"
+          label="审批策略"
           rows={policies}
           loading={isPending}
           loadingRows={2}
@@ -622,14 +622,14 @@ const PoliciesCard = ({
                   }}
                 >
                   <Icon name="copy" />
-                  Copy ID
+                  复制 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={canEdit ? undefined : RESTRICTED}
                   onSelect={() => setEditing(policy)}
                 >
                   <Icon name="pencil" />
-                  Edit policy
+                  编辑策略
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -638,7 +638,7 @@ const PoliciesCard = ({
                   onSelect={() => setDeleting(policy)}
                 >
                   <Icon name="trash" />
-                  Delete policy
+                  删除策略
                 </DropdownMenuItem>
               </>
             )
@@ -647,8 +647,8 @@ const PoliciesCard = ({
             <EmptyState
               size="sm"
               icon="check-c"
-              title="No approval policies"
-              description="Certificates from this application issue and revoke without approval."
+              title="暂无审批策略"
+              description="来自此应用的证书签发和吊销无需审批。"
             />
           }
         />
@@ -666,10 +666,10 @@ const PoliciesCard = ({
       {upgradeGate}
       <ConfirmDelete
         open={Boolean(deleting)}
-        title={`Delete ${deleting?.name ?? "policy"}?`}
-        description="Certificates from its profiles no longer need this approval. You cannot undo this."
-        confirmText="delete"
-        actionLabel="Delete policy"
+        title={`删除 ${deleting?.name ?? "policy"}？`}
+        description="来自其配置文件的证书不再需要此审批。此操作无法撤销。"
+        confirmText="删除"
+        actionLabel="删除策略"
         onClose={() => setDeleting(undefined)}
         onConfirm={async () => {
           if (!deleting) return true;
@@ -760,7 +760,7 @@ const AlertsCard = ({
   const columns: DataTableColumn<TAlert>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (alert) => alert.name,
@@ -778,19 +778,19 @@ const AlertsCard = ({
     },
     {
       id: "event",
-      header: "Event",
+      header: "事件",
       width: 200,
       render: (alert) => alertEventLabel[alert.eventType] ?? alert.eventType
     },
     {
       id: "before",
-      header: "Alert before",
+      header: "提前告警",
       width: 128,
       render: (alert) => formatAlertBefore(alert.condition?.alertBefore)
     },
     {
       id: "lastRun",
-      header: "Last run",
+      header: "上次运行",
       width: 208,
       render: (alert) =>
         alert.lastRun ? (
@@ -799,17 +799,17 @@ const AlertsCard = ({
             at={alert.lastRun.timestamp}
           />
         ) : (
-          <Text muted>Never</Text>
+          <Text muted>从不</Text>
         )
     },
     {
       id: "enabled",
-      header: "Enabled",
+      header: "已启用",
       width: 96,
       render: (alert) => (
         <Switch
           size="sm"
-          aria-label={`Enable ${alert.name}`}
+          aria-label={`启用 ${alert.name}`}
           checked={alert.enabled}
           disabledReason={canEdit ? undefined : RESTRICTED}
           onCheckedChange={(checked) => toggle(alert, checked)}
@@ -823,7 +823,7 @@ const AlertsCard = ({
       <Card
         variant="framed"
         flush
-        title="Alerts"
+        title="告警"
         badges={<DocumentationLink href={APPLICATION_DOCS.alerting} subject="Alerts" />}
         action={
           <Button
@@ -833,12 +833,12 @@ const AlertsCard = ({
             disabledReason={createRestriction}
             onClick={() => openWizard()}
           >
-            Create alert
+            创建告警
           </Button>
         }
       >
         <DataTable
-          label="Application alerts"
+          label="应用告警"
           rows={alerts}
           loading={isPending}
           loadingRows={2}
@@ -855,17 +855,17 @@ const AlertsCard = ({
                   }}
                 >
                   <Icon name="copy" />
-                  Copy ID
+                  复制 ID
                 </DropdownMenuItem>
                 {canEdit ? (
                   <DropdownMenuItem onSelect={() => openWizard(alert)}>
                     <Icon name="pencil" />
-                    Edit alert
+                    编辑告警
                   </DropdownMenuItem>
                 ) : (
                   <DropdownMenuItem onSelect={() => setViewing(alert)}>
                     <Icon name="eye" />
-                    View details
+                    查看详情
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
@@ -875,12 +875,12 @@ const AlertsCard = ({
                   onSelect={() => setDeleting(alert)}
                 >
                   <Icon name="trash" />
-                  Delete alert
+                  删除告警
                 </DropdownMenuItem>
               </>
             )
           }}
-          empty={<EmptyState size="sm" icon="bell" title="No alerts for this application" />}
+          empty={<EmptyState size="sm" icon="bell" title="此应用程序暂无告警" />}
         />
       </Card>
       {!isMembersPending && opened.session > 0 && (
@@ -903,9 +903,9 @@ const AlertsCard = ({
       />
       <ConfirmDelete
         open={Boolean(deleting)}
-        title={`Delete ${deleting?.name ?? "alert"}?`}
-        description="Notifications for this alert stop at once. You cannot undo this."
-        actionLabel="Delete alert"
+        title={`删除 ${deleting?.name ?? "alert"}？`}
+        description="此告警的通知将立即停止。此操作无法撤销。"
+        actionLabel="删除告警"
         onClose={() => setDeleting(undefined)}
         onConfirm={async () => {
           if (!deleting) return true;
@@ -927,7 +927,7 @@ const LegacyAlertSheet = ({ alert, onClose }: { alert?: TPkiAlertV2; onClose: ()
   <Sheet open={Boolean(alert)} onOpenChange={(open) => !open && onClose()}>
     <SheetContent>
       <SheetHeader>
-        <SheetTitle>{alert?.name ?? "Legacy alert"}</SheetTitle>
+        <SheetTitle>{alert?.name ?? "旧版告警"}</SheetTitle>
       </SheetHeader>
       <SheetBody>
         {alert && (
@@ -973,7 +973,7 @@ const LegacyAlertSheet = ({ alert, onClose }: { alert?: TPkiAlertV2; onClose: ()
       </SheetBody>
       <SheetFooter>
         <Button variant="outline" onClick={onClose}>
-          Close
+          关闭
         </Button>
       </SheetFooter>
     </SheetContent>
@@ -1003,7 +1003,7 @@ const LegacyAlertsCard = ({
   const columns: DataTableColumn<TPkiAlertV2>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (alert) => alert.name,
@@ -1016,23 +1016,23 @@ const LegacyAlertsCard = ({
     },
     {
       id: "event",
-      header: "Event",
+      header: "事件",
       width: 200,
       render: (alert) => legacyEventLabel[alert.eventType] ?? alert.eventType
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 112,
       render: (alert) => (
         <Badge tone={alert.enabled ? "ok" : "outline"} dot>
-          {alert.enabled ? "Enabled" : "Disabled"}
+          {alert.enabled ? "已启用" : "已禁用"}
         </Badge>
       )
     },
     {
       id: "before",
-      header: "Alert before",
+      header: "提前告警",
       width: 128,
       render: (alert) =>
         alert.eventType === PkiAlertEventTypeV2.EXPIRATION
@@ -1041,7 +1041,7 @@ const LegacyAlertsCard = ({
     },
     {
       id: "lastRun",
-      header: "Last run",
+      header: "上次运行",
       width: 176,
       render: (alert) =>
         alert.lastRun ? (
@@ -1051,7 +1051,7 @@ const LegacyAlertsCard = ({
             error={alert.lastRun.error}
           />
         ) : (
-          <Text muted>Never</Text>
+          <Text muted>从不</Text>
         )
     }
   ];
@@ -1061,16 +1061,16 @@ const LegacyAlertsCard = ({
       <Card
         variant="framed"
         flush
-        title="Legacy alerts"
+        title="旧版告警"
         hint="Legacy alerts still send notifications but can no longer be edited. Recreate them as alerts above, then delete these."
         badges={
           <Badge size="sm" tone="soft">
-            Legacy
+            旧版
           </Badge>
         }
       >
         <DataTable
-          label="Legacy alerts"
+          label="旧版告警"
           rows={alerts}
           columns={columns}
           getRowId={(alert) => alert.id}
@@ -1080,7 +1080,7 @@ const LegacyAlertsCard = ({
               <>
                 <DropdownMenuItem onSelect={() => setViewing(alert)}>
                   <Icon name="eye" />
-                  View details
+                  查看详情
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -1089,7 +1089,7 @@ const LegacyAlertsCard = ({
                   onSelect={() => setDeleting(alert)}
                 >
                   <Icon name="trash" />
-                  Delete alert
+                  删除告警
                 </DropdownMenuItem>
               </>
             )
@@ -1099,9 +1099,9 @@ const LegacyAlertsCard = ({
       <LegacyAlertSheet alert={viewing} onClose={() => setViewing(undefined)} />
       <ConfirmDelete
         open={Boolean(deleting)}
-        title={`Delete ${deleting?.name ?? "alert"}?`}
-        description="Notifications for this legacy alert stop at once. You cannot undo this."
-        actionLabel="Delete alert"
+        title={`删除 ${deleting?.name ?? "alert"}？`}
+        description="此旧版告警的通知将立即停止。此操作无法撤销。"
+        actionLabel="删除告警"
         onClose={() => setDeleting(undefined)}
         onConfirm={async () => {
           if (!deleting) return true;

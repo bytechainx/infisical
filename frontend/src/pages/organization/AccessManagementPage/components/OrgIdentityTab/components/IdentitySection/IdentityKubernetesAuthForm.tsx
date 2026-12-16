@@ -269,7 +269,7 @@ export const IdentityKubernetesAuthForm = ({
     () => [
       {
         group: "Configuration",
-        label: "Custom Configuration",
+        label: "自定义配置",
         value: "custom"
       },
       ...(templates ?? []).map((template) => ({
@@ -288,7 +288,7 @@ export const IdentityKubernetesAuthForm = ({
     // while the template list is loading (or the linked template is missing from it), keep
     // the picker controlled and visibly linked so the user cannot mistake it for unset
     (scope === "template" && selectedTemplateId
-      ? { group: "Templates" as const, label: "Linked template", value: selectedTemplateId }
+      ? { group: "Templates" as const, label: "已关联模板", value: selectedTemplateId }
       : undefined);
 
   useEffect(() => {
@@ -374,13 +374,13 @@ export const IdentityKubernetesAuthForm = ({
 
       createNotification({
         type: "info",
-        text: `Successfully prefilled values from Kubernetes auth role: ${role.name}`
+        text: `已成功从 Kubernetes 认证角色预填值：${role.name}`
       });
     } catch (err) {
       console.error("Import error:", err);
       createNotification({
         type: "error",
-        text: "Failed to import Kubernetes auth configuration"
+        text: "导入 Kubernetes 认证配置失败"
       });
     }
   };
@@ -471,7 +471,7 @@ export const IdentityKubernetesAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
 
@@ -517,8 +517,8 @@ export const IdentityKubernetesAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -526,7 +526,7 @@ export const IdentityKubernetesAuthForm = ({
               <Alert variant="info">
                 <InfoIcon />
                 <AlertDescription>
-                  <span>Load values from HashiCorp Vault</span>
+                  <span>从 HashiCorp Vault 加载值</span>
                   <AlertAction>
                     <Button
                       type="button"
@@ -536,7 +536,7 @@ export const IdentityKubernetesAuthForm = ({
                       isDisabled={!canUseAppConnectionImport}
                     >
                       <img src="/images/integrations/Vault.png" alt="" className="size-4" />
-                      Load from Vault
+                      从 Vault 加载
                     </Button>
                   </AlertAction>
                 </AlertDescription>
@@ -548,7 +548,7 @@ export const IdentityKubernetesAuthForm = ({
                 name="scope"
                 render={({ field: { onChange }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="kubernetes-configuration">Configuration</FieldLabel>
+                    <FieldLabel htmlFor="kubernetes-configuration">配置</FieldLabel>
                     <Combobox<ConfigurationOption>
                       id="kubernetes-configuration"
                       value={selectedConfiguration}
@@ -557,7 +557,7 @@ export const IdentityKubernetesAuthForm = ({
                       getOptionGroup={(option) => option.group}
                       getOptionLabel={(option) => option.label}
                       getOptionValue={(option) => option.value}
-                      placeholder="Select or search configurations..."
+                      placeholder="选择或搜索配置..."
                       searchAriaLabel="Search configurations"
                       isLoading={isTemplatesLoading}
                       isError={Boolean(error || errors.templateId)}
@@ -640,7 +640,7 @@ export const IdentityKubernetesAuthForm = ({
 
                     return (
                       <Field className={templateDisabledClass}>
-                        <FieldLabel htmlFor="gatewayId">Gateway (optional)</FieldLabel>
+                        <FieldLabel htmlFor="gatewayId">网关（可选）</FieldLabel>
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <div>
@@ -667,8 +667,7 @@ export const IdentityKubernetesAuthForm = ({
                           </TooltipTrigger>
                           {!isAllowed && (
                             <TooltipContent className="max-w-md">
-                              Restricted access. You don&apos;t have permission to attach gateways
-                              to resources.
+                              访问受限。你没有权限将网关附加到资源。
                             </TooltipContent>
                           )}
                         </Tooltip>
@@ -689,16 +688,13 @@ export const IdentityKubernetesAuthForm = ({
                     htmlFor="tokenReviewMode"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Review Mode
+                    审核模式
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        The method of which tokens are reviewed. If you select Gateway as Reviewer,
-                        the selected gateway will be used to review tokens with. If this option is
-                        enabled, the gateway must be deployed in Kubernetes, and the gateway must
-                        have the system:auth-delegator ClusterRole binding.
+                        令牌的审核方式。如果选择网关作为审核者，将使用所选网关来审核令牌。启用此选项时，网关必须部署在 Kubernetes 中，且网关必须具有 system:auth-delegator ClusterRole 绑定。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -708,11 +704,11 @@ export const IdentityKubernetesAuthForm = ({
                     disabled={scope === "template"}
                   >
                     <SelectTrigger id="tokenReviewMode" isError={Boolean(error)}>
-                      <SelectValue placeholder="Select review mode" />
+                      <SelectValue placeholder="选择审查模式" />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value="gateway">Gateway as Reviewer</SelectItem>
-                      <SelectItem value="api">Manual Token Reviewer JWT (API)</SelectItem>
+                      <SelectItem value="gateway">网关作为审核者</SelectItem>
+                      <SelectItem value="api">手动令牌审核者 JWT (API)</SelectItem>
                     </SelectContent>
                   </Select>
                   <FieldError>{error?.message}</FieldError>
@@ -730,15 +726,13 @@ export const IdentityKubernetesAuthForm = ({
                       htmlFor="kubernetesHost"
                       className="inline-flex items-center gap-1.5"
                     >
-                      Kubernetes Host / Base Kubernetes API URL
+                      Kubernetes 主机 / 基础 Kubernetes API URL
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          The host string, host:port pair, or URL to the base of the Kubernetes API
-                          server. This can usually be obtained by running &apos;kubectl
-                          cluster-info&apos;
+                          Kubernetes API 服务器的主机字符串、host:port 对或根 URL。通常可通过运行 'kubectl cluster-info' 获取
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -768,17 +762,13 @@ export const IdentityKubernetesAuthForm = ({
                       htmlFor="tokenReviewerJwt"
                       className="inline-flex items-center gap-1.5"
                     >
-                      Token Reviewer JWT (optional)
+                      令牌审核者 JWT（可选）
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <InfoIcon className="size-3.5 text-muted" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Optional JWT token for accessing Kubernetes TokenReview API. If provided,
-                          this long-lived token will be used to validate service account tokens
-                          during authentication. If omitted, the client&apos;s own JWT will be used
-                          instead, which requires the client to have the system:auth-delegator
-                          ClusterRole binding.
+                          用于访问 Kubernetes TokenReview API 的可选 JWT 令牌。如果提供，身份验证期间将使用此长期令牌验证服务账号令牌；如果省略，则改用客户端自身的 JWT，这要求客户端拥有 system:auth-delegator ClusterRole 绑定。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -798,7 +788,7 @@ export const IdentityKubernetesAuthForm = ({
             )}
             {scope === "custom" && hasStoredJwt && isGatewayMode && (
               <FieldDescription>
-                Gateway mode does not use the stored token reviewer JWT, so it is removed on save.
+                网关模式不使用已存储的令牌审核者 JWT，因此保存时将其移除。
               </FieldDescription>
             )}
             {scope === "custom" && hasStoredJwt && !isGatewayMode && (
@@ -820,15 +810,14 @@ export const IdentityKubernetesAuthForm = ({
                     <FieldContent>
                       <FieldLabel htmlFor="removeTemplateSourcedJwt" className="cursor-pointer">
                         {hasTemplateSourcedJwt
-                          ? "Remove template-sourced token reviewer JWT"
-                          : "Remove stored token reviewer JWT"}
+                          ? "移除来自模板的 Token Reviewer JWT"
+                          : "移除已存储的 Token Reviewer JWT"}
                       </FieldLabel>
                       <FieldDescription>
                         {hasTemplateSourcedJwt
-                          ? "This identity stores a write-only token reviewer JWT copied from its auth template."
-                          : "This identity stores a write-only token reviewer JWT."}{" "}
-                        Its connection settings cannot be changed while the JWT is kept. Check to
-                        remove it on save, or enter a new JWT above to replace it.
+                          ? "此身份存储了从其认证模板复制的只写 token reviewer JWT。"
+                          : "此身份存储了一个只写 token reviewer JWT。"}{" "}
+                        保留 JWT 时无法更改其连接设置。勾选以在保存时移除它，或在上方输入新的 JWT 进行替换。
                       </FieldDescription>
                     </FieldContent>
                   </Field>
@@ -845,7 +834,7 @@ export const IdentityKubernetesAuthForm = ({
                     htmlFor="allowedNamespaces"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Allowed Namespaces (optional)
+                    允许的命名空间（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
@@ -853,15 +842,14 @@ export const IdentityKubernetesAuthForm = ({
                       <TooltipContent className="max-w-md">
                         <div className="flex flex-col gap-1">
                           <p>
-                            A comma-separated list of trusted namespaces that service accounts must
-                            belong to authenticate with Infisical.
+                            以逗号分隔的可信命名空间列表，服务账户必须属于这些命名空间才能向 Infisical 进行认证。
                           </p>
                           <p>
-                            Regex and Wildcard patterns are supported. Use{" "}
-                            <span className="font-mono">*</span> to explicitly allow all.
+                            支持正则表达式和通配符模式。请使用{" "}
+                            <span className="font-mono">*</span> 以显式允许全部。
                           </p>
                           <p className="text-sm">
-                            Examples: <span className="font-mono">dev-*</span>,{" "}
+                            示例： <span className="font-mono">dev-*</span>,{" "}
                             <span className="font-mono">staging-*</span>,{" "}
                             <span className="font-mono">team-{"{a,b}"}</span>
                           </p>
@@ -888,7 +876,7 @@ export const IdentityKubernetesAuthForm = ({
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="allowedNames" className="inline-flex items-center gap-1.5">
-                    Allowed Service Account Names (optional)
+                    允许的服务账户名称（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
@@ -896,16 +884,14 @@ export const IdentityKubernetesAuthForm = ({
                       <TooltipContent className="max-w-md">
                         <div className="flex flex-col gap-1">
                           <p>
-                            An optional comma-separated list of trusted service account names that
-                            are allowed to authenticate with Infisical. Leave empty to allow any
-                            service account.
+                            允许向 Infisical 进行身份验证的可信服务账户名称的可选逗号分隔列表。留空则允许任何服务账户。
                           </p>
                           <p>
-                            Regex and Wildcard patterns are supported. Use{" "}
-                            <span className="font-mono">*</span> to explicitly allow all.
+                            支持正则表达式和通配符模式。请使用{" "}
+                            <span className="font-mono">*</span> 以显式允许全部。
                           </p>
                           <p className="text-sm">
-                            Examples: <span className="font-mono">dev-*</span>,{" "}
+                            示例： <span className="font-mono">dev-*</span>,{" "}
                             <span className="font-mono">staging-*</span>,{" "}
                             <span className="font-mono">team-{"{a,b}"}</span>
                           </p>
@@ -940,14 +926,13 @@ export const IdentityKubernetesAuthForm = ({
                     htmlFor="allowedAudience"
                     className="inline-flex items-center gap-1.5"
                   >
-                    Allowed Audience (optional)
+                    允许的受众（可选）
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <InfoIcon className="size-3.5 text-muted" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        An optional audience claim that the service account JWT token must have to
-                        authenticate with Infisical. Leave empty to allow any audience claim.
+                        服务账户 JWT 令牌向 Infisical 进行身份验证时必须包含的可选受众声明。留空则允许任何受众声明。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -984,7 +969,7 @@ export const IdentityKubernetesAuthForm = ({
                             htmlFor="k8s-verify-tls-certificate"
                             className="mb-0 inline-flex items-center gap-1.5"
                           >
-                            Verify TLS Certificate
+                            验证 TLS 证书
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <HelpCircleIcon className="size-3.5 text-muted" />
@@ -993,22 +978,15 @@ export const IdentityKubernetesAuthForm = ({
                                 <div className="flex flex-col gap-2">
                                   {hasCaCert ? (
                                     <p>
-                                      Verification is always on while a CA certificate is provided.
-                                      To disable verification, clear the CA certificate field below.
+                                      提供 CA 证书时将始终开启验证。如需禁用验证，请清空下方的 CA 证书字段。
                                     </p>
                                   ) : (
                                     <>
                                       <p>
-                                        When enabled, Infisical validates the Kubernetes API
-                                        server&apos;s TLS certificate against the CA certificate
-                                        provided below.
+                                        启用时，Infisical 将使用下方提供的 CA 证书验证 Kubernetes API 服务器的 TLS 证书。
                                       </p>
                                       <p>
-                                        Leaving this disabled means any host that responds at the
-                                        configured Kubernetes URL will be trusted, regardless of its
-                                        certificate. The connection is still over HTTPS, but the API
-                                        server&apos;s identity is not verified. Only do this for
-                                        testing or if you cannot supply a CA certificate.
+                                        保持禁用此项意味着将信任在所配置 Kubernetes URL 上响应的任何主机，无论其证书如何。连接仍通过 HTTPS 进行，但不会验证 API 服务器的身份。仅在测试或无法提供 CA 证书时执行此操作。
                                       </p>
                                     </>
                                   )}
@@ -1030,16 +1008,13 @@ export const IdentityKubernetesAuthForm = ({
                     return (
                       <Field className={templateDisabledClass}>
                         <FieldLabel htmlFor="caCert" className="inline-flex items-center gap-1.5">
-                          CA Certificate
+                          CA 证书
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <InfoIcon className="size-3.5 text-muted" />
                             </TooltipTrigger>
                             <TooltipContent className="max-w-md">
-                              The PEM-encoded CA certificate that issued the Kubernetes API
-                              server&apos;s TLS certificate. Required when TLS certificate
-                              verification is enabled. Providing a CA certificate forces TLS
-                              verification on.
+                              用于颁发 Kubernetes API 服务器 TLS 证书的 PEM 编码 CA 证书。启用 TLS 证书验证时为必填项。提供 CA 证书将强制开启 TLS 验证。
                             </TooltipContent>
                           </Tooltip>
                         </FieldLabel>
@@ -1069,12 +1044,12 @@ export const IdentityKubernetesAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })
               }
-              tooltip="The IPs or CIDR ranges that access tokens can be used from. By default, each token is given the 0.0.0.0/0, allowing usage from any network address."
+              tooltip="允许使用访问令牌的 IP 或 CIDR 范围。默认情况下，每个令牌都会分配 0.0.0.0/0，允许从任何网络地址使用。"
             />
           </FieldGroup>
         </TabsContent>

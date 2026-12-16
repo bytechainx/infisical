@@ -20,12 +20,12 @@ export const DatadogApplicationKeySecretRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Service Account ID">{parameters.serviceAccountId}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="服务账户 ID">{parameters.serviceAccountId}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Application Key ID">{applicationKeyId}</ReviewField>
-        <ReviewField label="Application Key">{applicationKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="应用密钥 ID">{applicationKeyId}</ReviewField>
+        <ReviewField label="应用密钥">{applicationKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

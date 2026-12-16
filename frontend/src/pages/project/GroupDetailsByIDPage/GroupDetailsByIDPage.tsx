@@ -70,7 +70,7 @@ const Page = () => {
     }
 
     createNotification({
-      text: `Successfully removed group from ${getProjectLabel(currentProject.type).toLowerCase()}`,
+      text: `已成功从 ${getProjectLabel(currentProject.type).toLowerCase()} 移除用户组`,
       type: "success"
     });
 
@@ -95,7 +95,7 @@ const Page = () => {
       <div
         className="@container mx-auto flex max-w-8xl flex-col gap-5"
         role="status"
-        aria-label="Loading group details"
+        aria-label="正在加载用户组详情"
         aria-busy="true"
       >
         <Skeleton className="h-4 w-36" />
@@ -130,7 +130,7 @@ const Page = () => {
           <PageHeader
             scope={currentProject.type}
             title={groupMembership.group.name}
-            description={`Configure and manage ${productLabel.toLowerCase()} access control`}
+            description={`配置并管理 ${productLabel.toLowerCase()} 访问控制`}
             backLink={
               <Link {...backLinkProps}>
                 <ChevronLeftIcon aria-hidden className="size-4" />
@@ -141,7 +141,7 @@ const Page = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline">
-                  Options
+                  选项
                   <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
@@ -150,12 +150,12 @@ const Page = () => {
                   onClick={async () => {
                     if (!(await copyToClipboardOrNotify(groupMembership.group.id))) return;
                     createNotification({
-                      text: "Group ID copied to clipboard",
+                      text: "用户组 ID 已复制到剪贴板",
                       type: "info"
                     });
                   }}
                 >
-                  Copy Group ID
+                  复制组 ID
                 </DropdownMenuItem>
 
                 <ProjectPermissionCan
@@ -168,7 +168,7 @@ const Page = () => {
                       isDisabled={!isAllowed}
                       onClick={() => handlePopUpOpen("deleteGroup")}
                     >
-                      Remove From {productLabel}
+                      移出 {productLabel}
                     </DropdownMenuItem>
                   )}
                 </ProjectPermissionCan>
@@ -191,9 +191,9 @@ const Page = () => {
           </Link>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyTitle>Group Not Found</EmptyTitle>
+              <EmptyTitle>未找到用户组</EmptyTitle>
               <EmptyDescription>
-                This group is unavailable or is no longer assigned to the{" "}
+                此用户组不可用或不再分配给该{" "}
                 {productLabel.toLowerCase()}.
               </EmptyDescription>
             </EmptyHeader>
@@ -205,8 +205,8 @@ const Page = () => {
         onOpenChange={(isOpen) => {
           if (!isRemovingGroup) handlePopUpToggle("deleteGroup", isOpen);
         }}
-        title={`Remove "${groupMembership?.group.name}" from ${productLabel}?`}
-        description={`This removes the group's access to this ${productLabel.toLowerCase()}. You can add the group again later.`}
+        title={`从 ${productLabel} 中移除“${groupMembership?.group.name}”？`}
+        description={`这将移除该用户组对此 ${productLabel.toLowerCase()} 的访问权限。您稍后可重新添加该用户组。`}
         confirmKey={groupMembership?.group.name ?? ""}
         confirmLabel="Remove Group"
         isPending={isRemovingGroup}
@@ -221,7 +221,7 @@ export const GroupDetailsByIDPage = () => {
   const projectsHidden = hidesProjects(currentProject.type);
   return (
     <>
-      <PageTitle title={projectsHidden ? "Group" : "Project Group"} />
+      <PageTitle title={projectsHidden ? "组" : "项目用户组"} />
       <link rel="icon" href="/infisical.ico" />
       <ProjectPermissionCan
         I={ProjectPermissionActions.Read}

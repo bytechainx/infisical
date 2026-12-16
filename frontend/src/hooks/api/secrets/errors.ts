@@ -53,7 +53,7 @@ export const showSecretWriteErrors = <TField extends string>(
     }
     createNotification({
       type: "error",
-      text: error instanceof Error ? error.message : "The change could not be saved. Try again."
+      text: error instanceof Error ? error.message : "无法保存更改。请重试。"
     });
   });
   fieldMessages.forEach((messages, field) => setFieldError?.(field, [...messages].join("\n")));

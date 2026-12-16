@@ -39,8 +39,8 @@ const formSchema = z.object({
     url: z.string().url().trim().min(1).max(255),
     headers: z
       .object({
-        key: z.string().min(1, "Required"),
-        value: z.string().min(1, "Required")
+        key: z.string().min(1, "必填"),
+        value: z.string().min(1, "必填")
       })
       .array()
   }),
@@ -90,7 +90,7 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
           shouldUnregister
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="custom-url">Endpoint URL</FieldLabel>
+              <FieldLabel htmlFor="custom-url">端点 URL</FieldLabel>
               <Input
                 id="custom-url"
                 {...field}
@@ -103,7 +103,7 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
         />
 
         <FieldLabel className="mb-2">
-          Headers <span className="text-muted">(optional)</span>
+          请求头 <span className="text-muted">（可选）</span>
         </FieldLabel>
         {headerFields.fields.map(({ id: headerFieldId }, i) => (
           <div key={headerFieldId} className="flex items-start gap-2">
@@ -112,7 +112,7 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
               name={`credentials.headers.${i}.key`}
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-2 w-1/3">
-                  <Input {...field} placeholder="Authorization" isError={Boolean(error?.message)} />
+                  <Input {...field} placeholder="授权" isError={Boolean(error?.message)} />
                   <FieldError errors={[error]} />
                 </Field>
               )}
@@ -158,7 +158,7 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label="delete key"
+                  aria-label="删除密钥"
                   variant="outline"
                   className="hover:text-danger"
                   onClick={() => headerFields.remove(i)}
@@ -166,7 +166,7 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
                   <Trash2 />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Remove header</TooltipContent>
+              <TooltipContent>移除请求头</TooltipContent>
             </Tooltip>
           </div>
         ))}
@@ -177,7 +177,7 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
           onClick={() => headerFields.append({ value: "", key: "" })}
         >
           <Plus />
-          Add Key
+          添加密钥
         </Button>
         {isUpdate && (
           <Controller
@@ -189,13 +189,13 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
                 <div className="mb-4">
                   <Field orientation="horizontal">
                     <FieldLabel htmlFor="stream-batch-mode" className="text-sm">
-                      Batch delivery
+                      批量投递
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <CircleHelp />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Send events as a JSON array.
+                          将事件作为 JSON 数组发送。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -212,13 +212,11 @@ export const CustomProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
                   {isSingleStream &&
                     (isBatch ? (
                       <p className="mt-2 text-xs text-warning">
-                        Switching from single to batch delivery cannot be undone. Make sure your
-                        endpoint accepts a JSON array of events.
+                        从单条投递切换为批量投递后无法撤销。请确保您的端点支持接收事件的 JSON 数组。
                       </p>
                     ) : (
                       <p className="mt-2 text-xs text-muted">
-                        This stream uses legacy single-event delivery (one event per request).
-                        Enable batch delivery to send events as a JSON array.
+                        此数据流使用旧版单事件投递模式（每次请求一个事件）。启用批量投递可将事件作为 JSON 数组发送。
                       </p>
                     ))}
                 </div>

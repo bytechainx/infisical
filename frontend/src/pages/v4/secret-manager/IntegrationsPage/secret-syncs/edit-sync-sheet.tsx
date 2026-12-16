@@ -92,12 +92,12 @@ const DuplicateWarning = ({ sync }: { sync: TSecretSync }) => {
   });
   if (!data?.hasDuplicate) return null;
   return (
-    <Alert tone="warn" title="Another sync already writes to this destination">
-      Two syncs writing to the same place can overwrite each other.
+    <Alert tone="warn" title="已有另一个同步写入到此目标">
+      两个写入同一位置的同步配置可能会相互覆盖。
       {data.duplicateProjectId && (
         <>
           {" "}
-          The other sync is in project <code>{data.duplicateProjectId}</code>.
+          另一个同步位于项目 <code>{data.duplicateProjectId}</code>.
         </>
       )}
     </Alert>
@@ -312,7 +312,7 @@ export const EditSyncSheet = ({
             <SheetFooter>
               <Inline gap={8} justify="end" wrap={false}>
                 <Button variant="ghost" onClick={guard.requestDiscard}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   loading={pending}
@@ -325,7 +325,7 @@ export const EditSyncSheet = ({
                   }
                   onClick={save}
                 >
-                  Save changes
+                  保存更改
                 </Button>
               </Inline>
             </SheetFooter>
@@ -333,7 +333,7 @@ export const EditSyncSheet = ({
         </Sheet>
         <DiscardChangesAlertDialog
           {...guard.discardDialogProps}
-          description="Your unsaved changes to this sync will be lost."
+          description="您对此同步未保存的更改将会丢失。"
         />
       </FormProvider>
     </SyncConnections>

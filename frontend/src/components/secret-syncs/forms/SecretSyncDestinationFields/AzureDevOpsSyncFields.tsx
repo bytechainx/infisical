@@ -47,13 +47,13 @@ export const AzureDevOpsSyncFields = () => {
               id="secret-sync-azure-dev-ops-devops-project-id-label"
               htmlFor="secret-sync-azure-dev-ops-devops-project-id"
             >
-              Project
+              项目
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the project exists in the connection&apos;s Azure DevOps instance URL.
+                  请确保该项目存在于连接的 Azure DevOps 实例 URL 中。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -73,7 +73,7 @@ export const AzureDevOpsSyncFields = () => {
                   setValue("destinationConfig.devopsProjectName", option?.name ?? "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

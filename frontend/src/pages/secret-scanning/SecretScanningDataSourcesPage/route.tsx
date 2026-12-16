@@ -19,7 +19,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Data Sources"
+          label: "数据源"
         }
       ]
     };

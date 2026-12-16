@@ -72,7 +72,7 @@ export const NetworkingPage = () => {
       disabledReason={canCreateGateway ? undefined : RESTRICTED}
       onClick={() => setDialog("gateway")}
     >
-      Create gateway
+      创建网关
     </Button>
   );
   if (isPools)
@@ -83,7 +83,7 @@ export const NetworkingPage = () => {
         disabledReason={canCreatePool ? undefined : RESTRICTED}
         onClick={() => setDialog(subscription?.gatewayPool ? "pool" : "upgrade")}
       >
-        Create pool
+        创建池
       </Button>
     );
   if (isRelays)
@@ -94,7 +94,7 @@ export const NetworkingPage = () => {
         disabledReason={canCreateRelay ? undefined : RESTRICTED}
         onClick={() => setDialog("relay")}
       >
-        Create relay
+        创建中继
       </Button>
     );
 
@@ -114,11 +114,11 @@ export const NetworkingPage = () => {
 
   return (
     <Stack gap={24}>
-      <PageTitle title="Networking" />
+      <PageTitle title="网络" />
       <PageHeader
         scope={scope}
-        title="Networking"
-        description="Gateways and relays connect Infisical to your private infrastructure."
+        title="网络"
+        description="网关和中继将 Infisical 连接到您的私有基础设施。"
         badges={
           <DocumentationLink
             href={docs[isRelays ? "relays" : gatewayView]}
@@ -128,7 +128,7 @@ export const NetworkingPage = () => {
         actions={create}
         tabs={
           <Tabs
-            label="Networking sections"
+            label="网络部分"
             value={isRelays ? "relays" : "gateways"}
             onChange={(value) =>
               navigate({
@@ -137,8 +137,8 @@ export const NetworkingPage = () => {
               })
             }
             tabs={[
-              { value: "gateways", label: "Gateways", content: null },
-              { value: "relays", label: "Relays", content: null }
+              { value: "gateways", label: "网关", content: null },
+              { value: "relays", label: "中继", content: null }
             ]}
           />
         }

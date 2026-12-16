@@ -29,7 +29,7 @@ export const EditProxiedServiceModal = ({
         <SheetHeader className="border-b">
           <ProxiedServiceModalHeader
             title={proxiedService.name}
-            subtitle="Update how the agent proxy brokers this service."
+            subtitle="更新代理中转此服务的方式。"
           />
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col">

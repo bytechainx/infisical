@@ -152,11 +152,11 @@ const DeleteProjectGrantsDialog = ({
         queryKey: projectFolderGrantKeys.listReceived(grants[0].targetProjectId)
       });
 
-      createNotification({ text: "All grants removed", type: "success" });
+      createNotification({ text: "已移除所有授权", type: "success" });
       onOpenChange(false);
     } catch (err) {
       console.error(err);
-      createNotification({ text: "Failed to remove grants", type: "error" });
+      createNotification({ text: "移除授权失败", type: "error" });
     } finally {
       setIsDeleting(false);
     }
@@ -172,10 +172,10 @@ const DeleteProjectGrantsDialog = ({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove All Grants</AlertDialogTitle>
+          <AlertDialogTitle>移除所有授权</AlertDialogTitle>
           <AlertDialogDescription>
-            This will revoke <strong>{projectName}</strong>&apos;s access to all {grants.length}{" "}
-            shared {grants.length === 1 ? "grant" : "grants"}. This action cannot be undone.
+            这将吊销 <strong>{projectName}</strong>对所有 {grants.length}{" "}
+            已共享 {grants.length === 1 ? "授予" : "授予"}。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <GrantRevocationImpact
@@ -185,8 +185,7 @@ const DeleteProjectGrantsDialog = ({
         />
         <div className="w-full pb-4">
           <p className="mb-2 text-sm text-muted">
-            Type <span className="font-medium text-foreground">{CONFIRMATION_KEYWORD}</span> to
-            proceed
+            类型 <span className="font-medium text-foreground">{CONFIRMATION_KEYWORD}</span> 以继续
           </p>
           <Input
             value={confirmation}
@@ -196,14 +195,14 @@ const DeleteProjectGrantsDialog = ({
           />
         </div>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={handleConfirmDelete}
             isPending={isDeleting}
             disabled={!isConfirmed || usage.isChecking}
           >
-            Remove
+            移除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -287,7 +286,7 @@ export const CrossProjectSharingSection = () => {
     );
   } else if (isGrantsLoading) {
     grantsContent = (
-      <div className="space-y-3" aria-label="Loading shared projects">
+      <div className="space-y-3" aria-label="正在加载共享项目">
         <Skeleton className="h-12 w-full" />
         <Skeleton className="h-12 w-full" />
       </div>
@@ -296,8 +295,8 @@ export const CrossProjectSharingSection = () => {
     grantsContent = (
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>No projects have access yet</EmptyTitle>
-          <EmptyDescription>Share secrets to grant another project read access.</EmptyDescription>
+          <EmptyTitle>尚无项目拥有访问权限</EmptyTitle>
+          <EmptyDescription>共享密钥以授予其他项目读取权限。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -314,7 +313,7 @@ export const CrossProjectSharingSection = () => {
                 </Badge>
                 <span className="text-xs text-muted">
                   {projectGroup.totalSecrets}{" "}
-                  {projectGroup.totalSecrets === 1 ? "secret" : "secrets"} shared
+                  {projectGroup.totalSecrets === 1 ? "密钥" : "密钥"} 已共享
                 </span>
               </div>
               {(canEditGrants || canRevokeGrants || canCreateAnyGrant) && (
@@ -326,7 +325,7 @@ export const CrossProjectSharingSection = () => {
                 >
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <IconButton aria-label="Actions" variant="ghost-muted" size="xs">
+                      <IconButton aria-label="操作" variant="ghost-muted" size="xs">
                         <EllipsisVerticalIcon className="size-4" />
                       </IconButton>
                     </DropdownMenuTrigger>
@@ -338,7 +337,7 @@ export const CrossProjectSharingSection = () => {
                           )) && (
                           <DropdownMenuItem onClick={() => handleEdit(projectGroup)}>
                             <PencilIcon className="mr-2 size-4" />
-                            Edit
+                            编辑
                           </DropdownMenuItem>
                         )}
                       {projectGroup.grants.every((grant) =>
@@ -349,7 +348,7 @@ export const CrossProjectSharingSection = () => {
                           onClick={() => setDeleteTarget(projectGroup)}
                         >
                           <TrashIcon className="mr-2 size-4" />
-                          Delete
+                          删除
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -360,8 +359,8 @@ export const CrossProjectSharingSection = () => {
             <AccordionContent className="p-6">
               <div className="rounded-md border border-border">
                 <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-border px-4 py-2 text-xs text-muted">
-                  <span>Shared location in this project</span>
-                  <span className="w-24 text-right">Secrets shared</span>
+                  <span>此项目中的共享位置</span>
+                  <span className="w-24 text-right">已共享密钥</span>
                 </div>
                 {projectGroup.grants
                   .sort((a, b) => {
@@ -387,7 +386,7 @@ export const CrossProjectSharingSection = () => {
                           </div>
                         </TooltipTrigger>
                         <TooltipContent>
-                          Shared{" "}
+                          已共享{" "}
                           {formatDistanceToNowStrict(new Date(grant.createdAt), {
                             addSuffix: true
                           })}{" "}
@@ -417,7 +416,7 @@ export const CrossProjectSharingSection = () => {
       <CardHeader>
         <div className="flex w-full items-center justify-between">
           <CardTitle>
-            Cross-Project Secret Sharing
+            跨项目密钥共享
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/secret-reference#cross-project-secret-sharing" />
           </CardTitle>
           {canCreateAnyGrant && (
@@ -437,7 +436,7 @@ export const CrossProjectSharingSection = () => {
               }}
             >
               <Plus className="size-3.5" />
-              Share Secrets
+              共享密钥
             </Button>
           )}
           <ShareSecretsSheet
@@ -450,8 +449,7 @@ export const CrossProjectSharingSection = () => {
           />
         </div>
         <p className="max-w-2xl text-sm text-accent">
-          Grant another project read access to a slice of this project&apos;s secrets. The target
-          project can then import them, or reference them inline with{" "}
+          授予另一个项目读取此项目部分密钥的权限。目标项目随后可以导入这些密钥，或通过以下方式内联引用{" "}
           <code className="rounded bg-container px-1 py-0.5 font-mono text-xs text-foreground">
             ${"{@project-a.SECRET}"}
           </code>
@@ -460,7 +458,7 @@ export const CrossProjectSharingSection = () => {
       </CardHeader>
       <CardContent>
         <div className="mb-2 flex items-center gap-2">
-          <span className="text-sm text-muted">Linked Projects</span>
+          <span className="text-sm text-muted">已关联项目</span>
           <Badge variant="neutral">{projectGroups.length}</Badge>
         </div>
         {grantsContent}

@@ -64,14 +64,13 @@ export const DigiCertExistingOrderField = ({ form, digicert }: DigiCertExistingO
         <Field>
           <FieldLabel>
             <span className="inline-flex items-center gap-1.5">
-              Existing order (optional)
+              现有订单（可选）
               <Tooltip>
                 <TooltipTrigger asChild>
                   <InfoIcon className="h-3.5 w-3.5 text-muted" />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">
-                  Use an order you already have instead of creating a new one. The name and validity
-                  come from that order.
+                  使用您已有的订单，而非创建新订单。名称和有效期将沿用该订单。
                 </TooltipContent>
               </Tooltip>
             </span>
@@ -90,13 +89,13 @@ export const DigiCertExistingOrderField = ({ form, digicert }: DigiCertExistingO
               }}
               getOptionLabel={(opt) => opt.label}
               getOptionValue={(opt) => opt.value}
-              placeholder="Issue a new certificate"
-              searchPlaceholder="Search orders..."
+              placeholder="签发新证书"
+              searchPlaceholder="搜索订单..."
               searchAriaLabel="Search orders"
               clearAriaLabel="Clear existing order"
-              emptyMessage="No existing orders found."
+              emptyMessage="未找到现有订单。"
             />
-            <FieldDescription>Leave empty to issue a new certificate.</FieldDescription>
+            <FieldDescription>留空以签发新证书。</FieldDescription>
           </FieldContent>
         </Field>
       )}

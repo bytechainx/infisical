@@ -150,8 +150,8 @@ export default function ProductSelectionStep({
       createNotification({
         type: "error",
         text: failedProduct
-          ? `Could not set up ${failedProduct}.${reason} Please try again.`
-          : `Could not finish setting up your organization.${reason} Please try again.`
+          ? `无法设置 ${failedProduct}。${reason} 请重试。`
+          : `无法完成组织设置。${reason} 请重试。`
       });
       setIsSettingUp(false);
     }
@@ -170,16 +170,16 @@ export default function ProductSelectionStep({
       <AuthPagePanel className="gap-6">
         <CardHeader className="gap-2">
           <CardTitle className="bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-            What brings you to Infisical?
+            您使用 Infisical 的主要需求是什么？
           </CardTitle>
           <CardDescription className="text-sm text-label">
-            Choose the products you&apos;d like to start with. You can add more later.
+            选择您希望首先使用的产品，之后还可以继续添加。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div
             role="group"
-            aria-label="Product selection"
+            aria-label="产品选择"
             className="flex flex-col space-y-2 divide-y divide-border"
           >
             {SIGNUP_PRODUCTS.map((product) => {

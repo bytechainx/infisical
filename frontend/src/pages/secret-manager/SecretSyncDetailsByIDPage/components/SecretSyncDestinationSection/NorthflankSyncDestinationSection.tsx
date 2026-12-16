@@ -11,11 +11,11 @@ export const NorthflankSyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{destinationConfig.projectName || destinationConfig.projectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Secret Group</DetailLabel>
+        <DetailLabel>密钥组</DetailLabel>
         <DetailValue>
           {destinationConfig.secretGroupName || destinationConfig.secretGroupId}
         </DetailValue>

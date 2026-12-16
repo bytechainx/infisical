@@ -133,23 +133,23 @@ const UserPanelTable = ({
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupInput
-            aria-label="Search users"
+            aria-label="搜索用户"
             value={searchUserFilter}
             onChange={(e) => setSearchUserFilter(e.target.value)}
-            placeholder="Search users..."
+            placeholder="搜索用户..."
           />
         </InputGroup>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Filter users by access level"
+              aria-label="按访问级别筛选用户"
               variant={isTableFiltered ? "neutral" : "outline"}
             >
               <FilterIcon />
             </IconButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Filter by Access Level</DropdownMenuLabel>
+            <DropdownMenuLabel>按访问级别筛选</DropdownMenuLabel>
             <DropdownMenuCheckboxItem
               checked={adminsOnly}
               onClick={(e) => {
@@ -158,7 +158,7 @@ const UserPanelTable = ({
               }}
             >
               <ShieldCheckIcon />
-              Server Admins
+              服务器管理员
             </DropdownMenuCheckboxItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -170,7 +170,7 @@ const UserPanelTable = ({
               <TableRow>
                 <TableHead className="w-5">
                   <Checkbox
-                    aria-label="Select all users on this page"
+                    aria-label="全选此页上的用户"
                     id="member-page-select"
                     isChecked={isPageSelected || isPageIndeterminate}
                     isIndeterminate={isPageIndeterminate}
@@ -188,8 +188,8 @@ const UserPanelTable = ({
                     }}
                   />
                 </TableHead>
-                <TableHead className="w-5/12">Name</TableHead>
-                <TableHead className="w-1/2">Username</TableHead>
+                <TableHead className="w-5/12">名称</TableHead>
+                <TableHead className="w-1/2">用户名</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -206,7 +206,7 @@ const UserPanelTable = ({
                     <TableRow key={`user-${id}`} className="w-full">
                       <TableCell>
                         <Checkbox
-                          aria-label={`Select user ${username || email}`}
+                          aria-label={`选择用户 ${username || email}`}
                           id={`select-user-${id}`}
                           isChecked={isSelected}
                           onClick={(e) => {
@@ -220,12 +220,12 @@ const UserPanelTable = ({
                       <TableCell className="w-5/12 max-w-0">
                         <div className="flex items-center">
                           <p className="truncate">
-                            {name ?? <span className="text-muted">Not Set</span>}
+                            {name ?? <span className="text-muted">未设置</span>}
                           </p>
                           {superAdmin && (
                             <Badge variant="info" className="ml-2">
                               <UserCogIcon />
-                              Server Admin
+                              服务器管理员
                             </Badge>
                           )}
                         </div>
@@ -237,7 +237,7 @@ const UserPanelTable = ({
                         <div className="flex justify-end">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Options" size="xs" variant="ghost">
+                              <IconButton aria-label="选项" size="xs" variant="ghost">
                                 <EllipsisVerticalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -252,7 +252,7 @@ const UserPanelTable = ({
                                 }}
                               >
                                 <UserRoundXIcon />
-                                Remove User
+                                移除用户
                               </DropdownMenuItem>
                               {!superAdmin && (
                                 <DropdownMenuItem
@@ -273,7 +273,7 @@ const UserPanelTable = ({
                                   }}
                                 >
                                   <ShieldCheckIcon />
-                                  Make User Server Admin
+                                  将用户设为服务器管理员
                                 </DropdownMenuItem>
                               )}
                               {superAdmin && (
@@ -295,7 +295,7 @@ const UserPanelTable = ({
                                   }}
                                 >
                                   <ShieldOffIcon />
-                                  Remove Server Admin
+                                  移除服务器管理员
                                 </DropdownMenuItem>
                               )}
                             </DropdownMenuContent>
@@ -308,7 +308,7 @@ const UserPanelTable = ({
             </TableBody>
           </Table>
         )}
-        {!isPending && isEmpty && <V3TableEmptyState title="No users found" icon={UsersIcon} />}
+        {!isPending && isEmpty && <V3TableEmptyState title="未找到用户" icon={UsersIcon} />}
         {!isEmpty && (
           <Pagination
             count={totalCount}
@@ -370,7 +370,7 @@ export const UserIdentitiesTable = () => {
     await deleteUser(id);
     createNotification({
       type: "success",
-      text: "Successfully deleted user"
+      text: "用户删除成功"
     });
 
     handlePopUpClose("removeUser");
@@ -385,7 +385,7 @@ export const UserIdentitiesTable = () => {
     await grantAdminAccess(id);
     createNotification({
       type: "success",
-      text: "Successfully granted server admin access to user"
+      text: "已成功授予用户服务器管理员权限"
     });
 
     handlePopUpClose("upgradeToServerAdmin");
@@ -400,7 +400,7 @@ export const UserIdentitiesTable = () => {
     await removeAdminAccess(id);
     createNotification({
       type: "success",
-      text: "Successfully removed server admin access from user"
+      text: "已成功移除该用户的服务器管理员权限"
     });
 
     handlePopUpClose("removeServerAdmin");
@@ -410,7 +410,7 @@ export const UserIdentitiesTable = () => {
     await deleteUsers(selectedUsers.map((user) => user.id));
 
     createNotification({
-      text: "Successfully removed users",
+      text: "成功移除用户",
       type: "success"
     });
 
@@ -434,13 +434,13 @@ export const UserIdentitiesTable = () => {
           size="xs"
         >
           <Trash2Icon />
-          Delete
+          删除
         </Button>
       </SelectedActionBar>
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>User Identities</CardTitle>
-          <CardDescription>Manage user identities across your instance.</CardDescription>
+          <CardTitle>用户身份</CardTitle>
+          <CardDescription>管理整个实例中的用户身份。</CardDescription>
         </CardHeader>
         <CardContent>
           <UserPanelTable
@@ -463,36 +463,30 @@ export const UserIdentitiesTable = () => {
         <ConfirmActionDialog
           isOpen={popUp.removeUser.isOpen}
           confirmationKey="remove"
-          title={`Are you sure you want to delete User with username ${
-            (popUp?.removeUser?.data as { id: string; username: string })?.username || ""
-          }?`}
+          title={`确定要删除用户名为 ${(popUp?.removeUser?.data as { id: string; username: string })?.username || ""} 的用户吗？`}
           onOpenChange={(isOpen) => handlePopUpToggle("removeUser", isOpen)}
           onConfirm={handleRemoveUser}
         />
         <ConfirmActionDialog
           isOpen={popUp.upgradeToServerAdmin.isOpen}
-          title={`Are you sure you want to grant Server Admin permissions to ${
-            (
+          title={`确定要向 ${(
               popUp?.upgradeToServerAdmin?.data as {
                 id: string;
                 username: string;
               }
-            )?.username || ""
-          }?`}
+            )?.username || ""} 授予服务器管理员权限吗？`}
           onOpenChange={(isOpen) => handlePopUpToggle("upgradeToServerAdmin", isOpen)}
           confirmationKey="confirm"
-          description="This grants instance-wide administrative access. You can remove it later."
+          description="这将授予实例级的管理员访问权限。您可以稍后将其移除。"
           onConfirm={handleGrantServerAdminAccess}
           confirmLabel="Grant Access"
         />
         <ConfirmActionDialog
           isOpen={popUp.removeServerAdmin.isOpen}
-          title={`Are you sure you want to remove Server Admin permissions from ${
-            (popUp?.removeServerAdmin?.data as { id: string; username: string })?.username || ""
-          }?`}
+          title={`确定要移除 ${(popUp?.removeServerAdmin?.data as { id: string; username: string })?.username || ""} 的服务器管理员权限吗？`}
           onOpenChange={(isOpen) => handlePopUpToggle("removeServerAdmin", isOpen)}
           confirmationKey="confirm"
-          description="You can grant Server Admin access again later."
+          description="您稍后可以重新授予服务器管理员访问权限。"
           onConfirm={handleRemoveServerAdminAccess}
           confirmLabel="Remove Access"
         />
@@ -506,13 +500,13 @@ export const UserIdentitiesTable = () => {
         />
         <ConfirmActionDialog
           isOpen={popUp.removeUsers.isOpen}
-          title="Are you sure you want to delete the following users?"
+          title="确定要删除以下用户吗？"
           onOpenChange={(isOpen) => handlePopUpToggle("removeUsers", isOpen)}
           confirmationKey="confirm"
           onConfirm={() => handleRemoveUsers()}
           confirmLabel="Delete"
         >
-          <div className="mt-4 text-sm text-muted">The following users will be deleted:</div>
+          <div className="mt-4 text-sm text-muted">以下用户将被删除：</div>
           <div className="mt-2 max-h-80 overflow-y-auto rounded-sm border border-border-control bg-danger/10 p-4 pl-8 text-sm text-danger">
             <ul className="list-disc">
               {selectedUsers?.map((user) => {
@@ -535,11 +529,11 @@ export const UserIdentitiesTable = () => {
                           <TooltipTrigger asChild>
                             <Badge variant="danger">
                               <AlertTriangleIcon />
-                              Deleting Yourself
+                              正在删除您自己
                             </Badge>
                           </TooltipTrigger>
                           <TooltipContent>
-                            Are you sure you want to remove yourself from this instance?
+                            确定要将自己从此实例中移除吗？
                           </TooltipContent>
                         </Tooltip>
                       )}

@@ -28,7 +28,7 @@ const CopyAction = ({ value, label }: { value: string; label: string }) => (
     <TooltipTrigger asChild>
       <CopyButton value={value} ariaLabel={`Copy ${label}`} variant="ghost-muted" />
     </TooltipTrigger>
-    <TooltipContent>Copy {label}</TooltipContent>
+    <TooltipContent>复制 {label}</TooltipContent>
   </Tooltip>
 );
 
@@ -55,7 +55,7 @@ const PemSection = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label={isVisible ? `Hide ${label}` : `Show ${label}`}
+                  aria-label={isVisible ? `隐藏 ${label}` : `显示 ${label}`}
                   variant="ghost-muted"
                   size="xs"
                   onClick={() => setIsVisible((prev) => !prev)}
@@ -63,14 +63,14 @@ const PemSection = ({
                   {isVisible ? <EyeOffIcon /> : <EyeIcon />}
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>{isVisible ? "Hide" : "Show"}</TooltipContent>
+              <TooltipContent>{isVisible ? "隐藏" : "显示"}</TooltipContent>
             </Tooltip>
           )}
           <CopyAction value={value} label={label} />
           <Tooltip>
             <TooltipTrigger asChild>
               <IconButton
-                aria-label={`Download ${label}`}
+                aria-label={`下载 ${label}`}
                 variant="ghost-muted"
                 size="xs"
                 onClick={() => downloadTxtFile(filename, value)}
@@ -78,7 +78,7 @@ const PemSection = ({
                 <DownloadIcon />
               </IconButton>
             </TooltipTrigger>
-            <TooltipContent>Download {filename}</TooltipContent>
+            <TooltipContent>下载 {filename}</TooltipContent>
           </Tooltip>
         </div>
       </div>
@@ -105,19 +105,19 @@ export const CertificateContent = ({
     <TooltipProvider>
       <div className="flex min-w-0 flex-col gap-5">
         <section>
-          <span className="mb-2 block text-sm font-medium text-foreground">Serial Number</span>
+          <span className="mb-2 block text-sm font-medium text-foreground">序列号</span>
           <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-container py-1 pr-1 pl-3">
             <span className="font-mono text-xs break-all text-foreground">{serialNumber}</span>
-            <CopyAction value={serialNumber} label="serial number" />
+            <CopyAction value={serialNumber} label="序列号" />
           </div>
         </section>
-        <PemSection title="Certificate Body" value={certificate} filename="cert.pem" />
+        <PemSection title="证书正文" value={certificate} filename="cert.pem" />
         {certificateChain && (
-          <PemSection title="Certificate Chain" value={certificateChain} filename="chain.pem" />
+          <PemSection title="证书链" value={certificateChain} filename="chain.pem" />
         )}
         {privateKey && (
           <PemSection
-            title="Private Key"
+            title="私钥"
             value={privateKey}
             filename="private_key.pem"
             isSensitive

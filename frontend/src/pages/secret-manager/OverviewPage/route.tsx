@@ -39,7 +39,7 @@ export const Route = createFileRoute(
     breadcrumbs: [
       ...context.breadcrumbs,
       {
-        label: "Secrets"
+        label: "密钥"
       }
     ]
   })

@@ -87,10 +87,10 @@ const GatewayField = ({
   onChange: (value: { gatewayId: string | null; gatewayPoolId: string | null }) => void;
 }) => (
   <Field>
-    <FieldLabel>Gateway</FieldLabel>
+    <FieldLabel>网关</FieldLabel>
     <FieldContent>
       <GatewayPicker isRequired isError={isError} value={value} onChange={onChange} />
-      {isError && <FieldError>A gateway is required</FieldError>}
+      {isError && <FieldError>需要网关</FieldError>}
     </FieldContent>
   </Field>
 );
@@ -101,11 +101,11 @@ const NameField = ({ control }: { control: Control<{ name: string }> }) => (
     name="name"
     render={({ field, fieldState }) => (
       <Field>
-        <FieldLabel htmlFor="source-name">Name</FieldLabel>
+        <FieldLabel htmlFor="source-name">名称</FieldLabel>
         <FieldContent>
           <Input
             id="source-name"
-            placeholder="e.g. corp-servers"
+            placeholder="例如 corp-servers"
             isError={!!fieldState.error}
             {...field}
             autoComplete="off"
@@ -132,8 +132,8 @@ const FormShell = ({
 );
 
 const activeDirectorySchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
-  credentialAccountId: z.string().uuid("Select a credential account"),
+  name: z.string().min(1, "名称为必填项").max(64),
+  credentialAccountId: z.string().uuid("选择凭据账户"),
   schedule: z.nativeEnum(PamDiscoverySchedule),
   ...discoveryConfigFormShape
 });
@@ -178,7 +178,7 @@ const ActiveDirectorySourceForm = ({ onBack, onClose, onDirtyChange }: FormProps
       },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Discovery source created" });
+          createNotification({ type: "success", text: "已创建发现源" });
           onClose();
         }
       }
@@ -191,10 +191,10 @@ const ActiveDirectorySourceForm = ({ onBack, onClose, onDirtyChange }: FormProps
         footer={
           <>
             <Button type="button" variant="ghost" onClick={onBack}>
-              Back
+              返回
             </Button>
             <Button type="submit" variant="pam" isPending={createSource.isPending}>
-              Add Source
+              添加源
             </Button>
           </>
         }
@@ -221,7 +221,7 @@ const ActiveDirectorySourceForm = ({ onBack, onClose, onDirtyChange }: FormProps
 };
 
 const hostRangeSchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
+  name: z.string().min(1, "名称为必填项").max(64),
   schedule: z.nativeEnum(PamDiscoverySchedule),
   ...hostRangeDiscoveryConfigFormShape
 });
@@ -271,7 +271,7 @@ const HostRangeSourceForm = ({
       },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Discovery source created" });
+          createNotification({ type: "success", text: "已创建发现源" });
           onClose();
         }
       }
@@ -284,10 +284,10 @@ const HostRangeSourceForm = ({
         footer={
           <>
             <Button type="button" variant="ghost" onClick={onBack}>
-              Back
+              返回
             </Button>
             <Button type="submit" variant="pam" isPending={createSource.isPending}>
-              Add Source
+              添加源
             </Button>
           </>
         }
@@ -364,10 +364,10 @@ const TypeSelectorStep = ({
 
     <SheetFooter className="justify-end border-t">
       <Button type="button" variant="ghost" onClick={onCancel}>
-        Cancel
+        取消
       </Button>
       <Button type="button" variant="pam" isDisabled={!selectedType} onClick={onNext}>
-        Next
+        下一步
       </Button>
     </SheetFooter>
   </>
@@ -409,9 +409,9 @@ export const AddDiscoverySourceSheet = ({ isOpen, onOpenChange }: Props) => {
       <Sheet open={isOpen} onOpenChange={handleOpenChange}>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Add Discovery Source</SheetTitle>
+            <SheetTitle>添加发现源</SheetTitle>
             <SheetDescription>
-              Choose a source type to scan for privileged accounts in your infrastructure.
+              选择一种源类型，以扫描您基础设施中的特权账户。
             </SheetDescription>
           </SheetHeader>
 
@@ -448,13 +448,13 @@ export const AddDiscoverySourceSheet = ({ isOpen, onOpenChange }: Props) => {
             <AlertDialogMedia>
               <AlertTriangle />
             </AlertDialogMedia>
-            <AlertDialogTitle>Discard source setup?</AlertDialogTitle>
+            <AlertDialogTitle>放弃源设置？</AlertDialogTitle>
             <AlertDialogDescription>
-              Your progress creating this discovery source will be lost.
+              您创建此发现源的进度将丢失。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep Editing</AlertDialogCancel>
+            <AlertDialogCancel>继续编辑</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
@@ -462,7 +462,7 @@ export const AddDiscoverySourceSheet = ({ isOpen, onOpenChange }: Props) => {
                 onOpenChange(false);
               }}
             >
-              Discard
+              放弃
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -44,8 +44,8 @@ export const ProjectAuditLogsTabs = ({ variant }: Props) => {
   return (
     <Tabs value={activeTab} onValueChange={updateSelectedTab}>
       <TabsList variant={variant}>
-        <TabsTrigger value={ProjectAuditLogsTab.AuditLogs}>Audit Logs</TabsTrigger>
-        <TabsTrigger value={ProjectAuditLogsTab.Settings}>Settings</TabsTrigger>
+        <TabsTrigger value={ProjectAuditLogsTab.AuditLogs}>审计日志</TabsTrigger>
+        <TabsTrigger value={ProjectAuditLogsTab.Settings}>设置</TabsTrigger>
       </TabsList>
       <TabsContent value={ProjectAuditLogsTab.AuditLogs}>
         <LogsSection pageView project={currentProject} />

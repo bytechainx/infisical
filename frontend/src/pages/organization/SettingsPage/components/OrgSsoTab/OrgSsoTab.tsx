@@ -88,10 +88,9 @@ import { SSOModal } from "./SSOModal";
 const EmailDomainAlert = () => (
   <Alert variant="info">
     <Info />
-    <AlertTitle>Email domain verification required</AlertTitle>
+    <AlertTitle>需要验证邮箱域名</AlertTitle>
     <AlertDescription>
-      You must verify at least one email domain before configuring an identity provider. Add a
-      domain in the Email Domains section above.
+      在配置身份提供商之前，您必须至少验证一个邮箱域名。请在上方“邮箱域名”部分添加一个域名。
     </AlertDescription>
   </Alert>
 );
@@ -302,7 +301,7 @@ export const OrgSsoTab = withPermission(
       }
 
       createNotification({
-        text: `Switched from ${providerLabel(from)} to ${providerLabel(to)}.`,
+        text: `已从 ${providerLabel(from)} 切换至 ${providerLabel(to)}。`,
         type: "success"
       });
 
@@ -315,22 +314,21 @@ export const OrgSsoTab = withPermission(
         <CardHeader className="border-b">
           <CardTitle>
             <IdCardIcon className="size-4 text-accent" />
-            Connect an Identity Provider
+            连接身份提供商
           </CardTitle>
           <CardDescription>
-            Connect your identity provider to simplify user management with options like SAML, OIDC,
-            and LDAP.
+            连接您的身份提供商，通过 SAML、OIDC 和 LDAP 等选项简化用户管理。
           </CardDescription>
         </CardHeader>
         <CardContent>
           {anyProviderAvailable ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No identity providers connected</EmptyTitle>
+                <EmptyTitle>未连接任何身份提供商</EmptyTitle>
                 <EmptyDescription>
                   {showEmailDomainAlert
-                    ? "Verify a domain first to add a connection."
-                    : "Connect SAML, OIDC, or LDAP to authenticate members."}
+                    ? "请先验证域名再添加连接。"
+                    : "连接 SAML、OIDC 或 LDAP 以验证成员身份。"}
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
@@ -346,7 +344,7 @@ export const OrgSsoTab = withPermission(
                         onClick={() => handlePopUpOpen("addDomain")}
                       >
                         <Plus />
-                        Add Domain
+                        添加域名
                       </Button>
                     )}
                   </OrgPermissionCan>
@@ -357,17 +355,17 @@ export const OrgSsoTab = withPermission(
                       <span>
                         <Button variant="org" isDisabled>
                           <Plus />
-                          Add Provider
+                          添加提供商
                         </Button>
                       </span>
                     </TooltipTrigger>
-                    <TooltipContent>Email domain verification pending</TooltipContent>
+                    <TooltipContent>邮箱域名待验证</TooltipContent>
                   </Tooltip>
                 )}
                 {!showEmailDomainAlert && !hasUnverifiedEmailDomainsOnly && (
                   <Button variant="org" onClick={() => openProviderChooser()}>
                     <Plus />
-                    Add Provider
+                    添加提供商
                   </Button>
                 )}
               </EmptyContent>
@@ -375,8 +373,8 @@ export const OrgSsoTab = withPermission(
           ) : (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>Single Sign-On (SSO) has been disabled</EmptyTitle>
-                <EmptyDescription>Contact your server administrator.</EmptyDescription>
+                <EmptyTitle>单点登录 (SSO) 已禁用</EmptyTitle>
+                <EmptyDescription>请联系您的服务器管理员。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}
@@ -469,10 +467,10 @@ export const OrgSsoTab = withPermission(
               <DialogContent className="max-w-lg">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-x-2">
-                    {chooserExclude ? "Switch Identity Provider" : "Add Identity Provider"}
+                    {chooserExclude ? "切换身份提供商" : "添加身份提供商"}
                     <DocumentationLinkBadge href="https://infisical.com/docs/integrations/user-authentication" />
                   </DialogTitle>
-                  <DialogDescription>Pick a protocol to configure.</DialogDescription>
+                  <DialogDescription>选择要配置的协议。</DialogDescription>
                 </DialogHeader>
                 <RadioGroup value={selectedProvider} onValueChange={setSelectedProvider}>
                   {shouldDisplaySection(LoginMethod.SAML) && chooserExclude !== "saml" && (
@@ -481,7 +479,7 @@ export const OrgSsoTab = withPermission(
                         <FieldContent>
                           <FieldTitle>SAML</FieldTitle>
                           <FieldDescription>
-                            Standard enterprise SSO — Okta, Azure, Google Workspace.
+                            标准企业 SSO —— Okta、Azure、Google Workspace。
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="saml" id="provider-saml" />
@@ -494,7 +492,7 @@ export const OrgSsoTab = withPermission(
                         <FieldContent>
                           <FieldTitle>OIDC</FieldTitle>
                           <FieldDescription>
-                            OAuth-based identity layer — Auth0, Keycloak, custom IDPs.
+                            基于 OAuth 的身份层 — Auth0、Keycloak、自定义 IDP。
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="oidc" id="provider-oidc" />
@@ -507,7 +505,7 @@ export const OrgSsoTab = withPermission(
                         <FieldContent>
                           <FieldTitle>LDAP</FieldTitle>
                           <FieldDescription>
-                            Directory protocol for on-prem identity stores.
+                            用于本地部署身份存储的目录协议。
                           </FieldDescription>
                         </FieldContent>
                         <RadioGroupItem value="ldap" id="provider-ldap" />
@@ -517,7 +515,7 @@ export const OrgSsoTab = withPermission(
                 </RadioGroup>
                 <DialogFooter>
                   <DialogClose asChild>
-                    <Button variant="ghost">Cancel</Button>
+                    <Button variant="ghost">取消</Button>
                   </DialogClose>
                   <Button
                     variant="org"
@@ -525,7 +523,7 @@ export const OrgSsoTab = withPermission(
                     isDisabled={!selectedProvider}
                     onClick={handleConnectSelected}
                   >
-                    Continue
+                    继续
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -544,22 +542,22 @@ export const OrgSsoTab = withPermission(
                   </AlertDialogMedia>
                   <AlertDialogTitle>
                     {pendingSwitch
-                      ? `Switch to ${providerLabel(pendingSwitch.to)}?`
-                      : "Switch identity provider?"}
+                      ? `确定要切换到 ${providerLabel(pendingSwitch.to)} 吗？`
+                      : "确定要切换身份提供商吗？"}
                   </AlertDialogTitle>
                   <AlertDialogDescription>
                     {pendingSwitch ? (
                       <>
-                        This will delete your current {providerLabel(pendingSwitch.from)}{" "}
-                        configuration. Members will no longer be able to sign in via{" "}
-                        {providerLabel(pendingSwitch.from)} or SSO until{" "}
-                        {providerLabel(pendingSwitch.to)} is configured and activated.
+                        这将删除您当前的 {providerLabel(pendingSwitch.from)}{" "}
+                        配置。成员将无法再通过以下方式登录：{" "}
+                        {providerLabel(pendingSwitch.from)} 或 SSO，直到{" "}
+                        {providerLabel(pendingSwitch.to)} 已配置并激活。
                       </>
                     ) : null}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>取消</AlertDialogCancel>
                   <AlertDialogAction
                     variant="danger"
                     isPending={isSwitching}
@@ -568,7 +566,7 @@ export const OrgSsoTab = withPermission(
                       handleConfirmSwitch().catch(() => undefined);
                     }}
                   >
-                    Switch
+                    切换
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

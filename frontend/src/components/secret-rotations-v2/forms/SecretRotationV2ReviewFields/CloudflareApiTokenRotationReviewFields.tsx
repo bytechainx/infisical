@@ -52,11 +52,11 @@ export const CloudflareApiTokenRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Token Name">{parameters.name}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="令牌名称">{parameters.name}</ReviewField>
         <div className="grid grid-cols-2 gap-2">
           {parameters.policies.map((policy, i) => (
-            <ReviewField key={`policy-${i + 1}`} label={`Policy ${i + 1}`}>
+            <ReviewField key={`policy-${i + 1}`} label={`策略 ${i + 1}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <span>{CLOUDFLARE_POLICY_EFFECT_MAP[policy.effect]}</span>
                 <Badge variant="neutral">{getScopeLabel(policy.scope, policy.zoneIds)}</Badge>
@@ -68,15 +68,15 @@ export const CloudflareApiTokenRotationReviewFields = () => {
           ))}
         </div>
         {Boolean(parameters.allowedIps?.length) && (
-          <ReviewField label="Allowed IPs">{parameters.allowedIps?.join(", ")}</ReviewField>
+          <ReviewField label="允许的 IP">{parameters.allowedIps?.join(", ")}</ReviewField>
         )}
         {Boolean(parameters.disallowedIps?.length) && (
-          <ReviewField label="Disallowed IPs">{parameters.disallowedIps?.join(", ")}</ReviewField>
+          <ReviewField label="禁止的 IP">{parameters.disallowedIps?.join(", ")}</ReviewField>
         )}
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Token ID">{tokenId}</ReviewField>
-        <ReviewField label="API Token">{apiToken}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="令牌 ID">{tokenId}</ReviewField>
+        <ReviewField label="API 令牌">{apiToken}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

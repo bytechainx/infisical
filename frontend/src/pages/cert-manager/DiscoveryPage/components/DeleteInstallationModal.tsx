@@ -17,8 +17,8 @@ export const DeleteInstallationModal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete installation "${installationName}"?`}
-      description="This will remove the installation record and its certificate associations."
+      title={`删除安装“${installationName}”？`}
+      description="这将移除安装记录及其证书关联。"
       confirmKey="confirm"
       onConfirm={onConfirm}
     />

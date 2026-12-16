@@ -25,21 +25,19 @@ export const JoinFolderAsAdminModal = ({
   <Dialog open={isOpen} onOpenChange={onOpenChange}>
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Join Folder as Admin</DialogTitle>
+        <DialogTitle>以管理员身份加入文件夹</DialogTitle>
       </DialogHeader>
       <div className="grid gap-4">
         <p className="text-sm text-muted">
-          You&apos;ll become an admin of{" "}
-          <span className="font-medium text-foreground">{folderName}</span>, with full access to its
-          accounts and members. Any role you already hold on this folder is replaced. The
-          folder&apos;s existing admins will be notified, and this is recorded in the audit log.
+          您将成为以下对象的管理员：{" "}
+          <span className="font-medium text-foreground">{folderName}</span>，并拥有其账户和成员的完全访问权限。您在此文件夹上已持有的任何角色都将被替换。该文件夹的现有管理员将收到通知，且此操作将被记录在审计日志中。
         </p>
         <DialogFooter>
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button type="button" variant="pam" isPending={isLoading} onClick={onConfirm}>
-            Join as Admin
+            以管理员身份加入
           </Button>
         </DialogFooter>
       </div>

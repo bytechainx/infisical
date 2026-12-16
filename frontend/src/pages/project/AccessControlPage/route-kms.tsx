@@ -24,7 +24,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Access Control"
+          label: "访问控制"
         }
       ]
     };

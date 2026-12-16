@@ -38,7 +38,7 @@ const isGitHubServer = (values: FieldValues) => values.credentials?.instanceType
 
 const gitHubHostField: AppConnectionFieldPreset = {
   name: "credentials.host",
-  label: "Instance hostname",
+  label: "实例主机名",
   mono: true,
   placeholder: "github.mycompany.com"
 };
@@ -46,7 +46,7 @@ const gitHubHostField: AppConnectionFieldPreset = {
 const gitHubInstanceFields: AppConnectionFieldPreset[] = [
   {
     name: "credentials.instanceType",
-    label: "Instance type",
+    label: "实例类型",
     kind: "select",
     options: [
       { value: "cloud", label: "GitHub Cloud" },
@@ -57,7 +57,7 @@ const gitHubInstanceFields: AppConnectionFieldPreset[] = [
   {
     ...gitHubHostField,
     optional: true,
-    description: "Leave empty for github.com.",
+    description: "使用 github.com 请留空。",
     visible: (values) => !isGitHubServer(values)
   }
 ];
@@ -86,7 +86,7 @@ export const gitHubPreset = (apps: readonly TGitHubApp[] = []): AppConnectionPre
       value: app.id ?? INSTANCE_GITHUB_APP,
       label: app.name,
       group: app.id ? "Private" : "Instance",
-      description: `${app.id ? (app.owner ?? "Private") : "Server admin"}, used by ${app.connectionCount} connection${app.connectionCount === 1 ? "" : "s"}`
+      description: `${app.id ? (app.owner ?? "Private") : "Server admin"}，被 ${app.connectionCount} 个连接${app.connectionCount === 1 ? "" : "s"}使用`
     }))
   };
   return {
@@ -186,7 +186,7 @@ export const gitHubPreset = (apps: readonly TGitHubApp[] = []): AppConnectionPre
           ...gitHubInstanceFields,
           {
             name: "credentials.personalAccessToken",
-            label: "Personal access token",
+            label: "个人访问令牌",
             kind: "secret"
           }
         ],
@@ -205,7 +205,7 @@ export const withAwsExternalId = (preset: AppConnectionPreset, projectId: string
       spec.name === "credentials.roleArn"
         ? {
             ...spec,
-            description: `Infisical sends this project's ID, ${projectId}, as the External ID when it assumes this role. Require it in the role's trust policy with the sts:ExternalId condition.`
+            description: `Infisical 代入此角色时会将本项目 ID（${projectId}）作为 External ID 发送。请使用 sts:ExternalId 条件在角色的信任策略中要求该值。`
           }
         : spec
     )
@@ -272,34 +272,34 @@ export const CORE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> =
       {
         value: AwsConnectionMethod.AssumeRole,
         label: methodLabel(AwsConnectionMethod.AssumeRole),
-        description: "No long-lived keys are stored.",
+        description: "未存储任何长期密钥。",
         credentials: { roleArn: "", stsEndpoint: "" },
         fields: [
           {
             name: "credentials.roleArn",
-            label: "Role ARN",
+            label: "角色 ARN",
             mono: true,
             placeholder: "arn:aws:iam::123456789012:role/infisical"
           },
           {
             name: "credentials.stsEndpoint",
-            label: "STS endpoint",
+            label: "STS 端点",
             mono: true,
             optional: true,
             placeholder: "https://sts.amazonaws.com",
             description:
-              "Overrides the AWS STS endpoint Infisical calls to assume the role, for example for VPC (PrivateLink), GovCloud, China, FIPS or region-pinned endpoints. Leave empty to use the default."
+              "覆盖 Infisical 在代入角色时调用的 AWS STS 端点，例如用于 VPC (PrivateLink)、GovCloud、中国区、FIPS 或固定区域端点。留空则使用默认值。"
           }
         ]
       },
       {
         value: AwsConnectionMethod.AccessKey,
         label: methodLabel(AwsConnectionMethod.AccessKey),
-        description: "Uses a long-lived IAM user access key.",
+        description: "使用长期有效的 IAM 用户访问密钥。",
         credentials: { accessKeyId: "", secretAccessKey: "" },
         fields: [
-          { name: "credentials.accessKeyId", label: "Access key ID", mono: true },
-          { name: "credentials.secretAccessKey", label: "Secret access key", kind: "secret" }
+          { name: "credentials.accessKeyId", label: "访问密钥 ID", mono: true },
+          { name: "credentials.secretAccessKey", label: "密钥访问密钥", kind: "secret" }
         ]
       }
     ]
@@ -314,8 +314,8 @@ export const CORE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> =
         label: methodLabel(BitbucketConnectionMethod.ApiToken),
         credentials: { email: "", apiToken: "" },
         fields: [
-          { name: "credentials.email", label: "Email", placeholder: "user@example.com" },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.email", label: "邮箱", placeholder: "user@example.com" },
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -336,24 +336,24 @@ export const CORE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> =
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             optional: true,
             placeholder: "https://gitlab.com",
-            description: "Leave empty for gitlab.com."
+            description: "使用 gitlab.com 请留空。"
           },
           {
             name: "credentials.accessTokenType",
-            label: "Token type",
+            label: "令牌类型",
             kind: "select",
             createOnly: true,
             options: [
-              { value: GitLabAccessTokenType.Personal, label: "Personal" },
-              { value: GitLabAccessTokenType.Group, label: "Group" },
-              { value: GitLabAccessTokenType.Project, label: "Project" }
+              { value: GitLabAccessTokenType.Personal, label: "个人" },
+              { value: GitLabAccessTokenType.Group, label: "组" },
+              { value: GitLabAccessTokenType.Project, label: "项目" }
             ]
           },
-          { name: "credentials.accessToken", label: "Access token", kind: "secret" }
+          { name: "credentials.accessToken", label: "访问令牌", kind: "secret" }
         ]
       },
       {
@@ -363,11 +363,11 @@ export const CORE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> =
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             optional: true,
             placeholder: "https://gitlab.com",
-            description: "Leave empty for gitlab.com."
+            description: "使用 gitlab.com 请留空。"
           }
         ],
         redirect: {
@@ -414,23 +414,23 @@ export const CORE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>> =
           sslCertificate: ""
         },
         fields: [
-          { name: "credentials.host", label: "Host", mono: true, placeholder: "db.example.com" },
-          { name: "credentials.port", label: "Port", kind: "number" },
-          { name: "credentials.database", label: "Database", mono: true },
-          { name: "credentials.username", label: "Username", mono: true },
-          { name: "credentials.password", label: "Password", kind: "secret" },
-          { name: "credentials.sslEnabled", label: "Use SSL", kind: "switch" },
+          { name: "credentials.host", label: "主机", mono: true, placeholder: "db.example.com" },
+          { name: "credentials.port", label: "端口", kind: "number" },
+          { name: "credentials.database", label: "数据库", mono: true },
+          { name: "credentials.username", label: "用户名", mono: true },
+          { name: "credentials.password", label: "密码", kind: "secret" },
+          { name: "credentials.sslEnabled", label: "使用 SSL", kind: "switch" },
           {
             name: "credentials.sslRejectUnauthorized",
-            label: "Reject unauthorized certificates",
+            label: "拒绝未授权证书",
             kind: "switch",
             description:
-              "Infisical only connects when the server has a valid, trusted SSL certificate.",
+              "仅当服务器具有有效且受信任的 SSL 证书时，Infisical 才会连接。",
             visible: (values) => Boolean(values.credentials?.sslEnabled)
           },
           {
             name: "credentials.sslCertificate",
-            label: "CA certificate",
+            label: "CA 证书",
             kind: "textarea",
             optional: true,
             visible: (values) => Boolean(values.credentials?.sslEnabled)

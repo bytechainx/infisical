@@ -83,7 +83,7 @@ export const KmipServerTab = withPermission(
       handlePopUpToggle("deleteKmipServer");
       createNotification({
         type: "success",
-        text: "Successfully deleted KMIP server"
+        text: "成功删除 KMIP 服务器"
       });
     };
 
@@ -98,11 +98,11 @@ export const KmipServerTab = withPermission(
       <Card>
         <CardHeader>
           <CardTitle>
-            KMIP Servers
+            KMIP 服务器
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/kms/kmip-server" />
           </CardTitle>
           <CardDescription>
-            Create and configure KMIP servers that proxy KMIP requests to Infisical KMS
+            创建并配置将 KMIP 请求代理至 Infisical KMS 的 KMIP 服务器
           </CardDescription>
           <CardAction>
             <OrgPermissionCan
@@ -116,7 +116,7 @@ export const KmipServerTab = withPermission(
                   onClick={() => handlePopUpOpen("createKmipServer")}
                 >
                   <PlusIcon />
-                  Create KMIP Server
+                  创建 KMIP 服务器
                 </Button>
               )}
             </OrgPermissionCan>
@@ -130,7 +130,7 @@ export const KmipServerTab = withPermission(
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search KMIP servers..."
+              placeholder="搜索 KMIP 服务器..."
             />
           </InputGroup>
           {isTableEmpty ? (
@@ -141,13 +141,13 @@ export const KmipServerTab = withPermission(
                 </EmptyMedia>
                 <EmptyTitle>
                   {kmipServers?.length
-                    ? "No KMIP servers match your search"
-                    : "No KMIP servers configured"}
+                    ? "没有匹配搜索条件的 KMIP 服务器"
+                    : "未配置 KMIP 服务器"}
                 </EmptyTitle>
                 <EmptyDescription>
                   {kmipServers?.length
-                    ? "Try a different search term."
-                    : "Create a KMIP server to proxy KMIP requests to Infisical KMS."}
+                    ? "试试其他搜索词。"
+                    : "创建 KMIP 服务器，以将 KMIP 请求代理至 Infisical KMS。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -156,10 +156,10 @@ export const KmipServerTab = withPermission(
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-2/3">
-                    <TableHeadLabel>Name</TableHeadLabel>
+                    <TableHeadLabel>名称</TableHeadLabel>
                   </TableHead>
                   <TableHead>
-                    <TableHeadLabel>Created</TableHeadLabel>
+                    <TableHeadLabel>已创建</TableHeadLabel>
                   </TableHead>
                   <TableHead variant="action" />
                 </TableRow>
@@ -189,14 +189,14 @@ export const KmipServerTab = withPermission(
                     <TableCell variant="action">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton aria-label="KMIP server options" variant="ghost" size="sm">
+                          <IconButton aria-label="KMIP 服务器选项" variant="ghost" size="sm">
                             <MoreHorizontalIcon />
                           </IconButton>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => copyToClipboardOrNotify(el.id)}>
                             <CopyIcon />
-                            Copy ID
+                            复制 ID
                           </DropdownMenuItem>
                           <OrgPermissionCan
                             I={OrgKmipServerPermissionActions.DeleteKmipServers}
@@ -209,7 +209,7 @@ export const KmipServerTab = withPermission(
                                 onClick={() => handlePopUpOpen("deleteKmipServer", el)}
                               >
                                 <TrashIcon />
-                                Delete KMIP Server
+                                删除 KMIP 服务器
                               </DropdownMenuItem>
                             )}
                           </OrgPermissionCan>
@@ -225,12 +225,11 @@ export const KmipServerTab = withPermission(
         <ConfirmationAlertDialog
           isOpen={popUp.deleteKmipServer.isOpen}
           onOpenChange={(isOpen) => handlePopUpToggle("deleteKmipServer", isOpen)}
-          title={`Delete KMIP Server ${kmipServerToDelete?.name || ""}?`}
+          title={`删除 KMIP 服务器 ${kmipServerToDelete?.name || ""}？`}
           description={
             <Alert variant="danger" appearance="borderless">
               <AlertDescription>
-                This permanently removes the KMIP server {kmipServerToDelete?.name} from your
-                organization. This cannot be undone.
+                这将永久移除该 KMIP 服务器 {kmipServerToDelete?.name} 从您的组织中移除。此操作无法撤销。
               </AlertDescription>
             </Alert>
           }

@@ -128,8 +128,8 @@ function MatrixRow({
   return (
     <>
       <Combobox
-        label={`Import column for ${label.toLowerCase()}`}
-        placeholder="Select an option..."
+        label={`${label.toLowerCase()} 的导入列`}
+        placeholder="选择一个选项..."
         value={value}
         options={options}
         onChange={onChange}
@@ -148,7 +148,7 @@ function MatrixRow({
               <Icon
                 name="info"
                 size="var(--cipher-size-icon-small)"
-                label={`About ${label.toLowerCase()}`}
+                label={`关于 ${label.toLowerCase()}`}
               />
             </span>
           </Tooltip>
@@ -162,10 +162,10 @@ function PasteExamples() {
   return (
     <span className={styles.examples}>
       <span>
-        <span>Example formats:</span>
+        <span>格式示例：</span>
         <br />
         <span className={styles.examplesNote}>
-          Each entry&apos;s key becomes the secret name and its value becomes the secret value.
+          每一项的键将成为密钥名称，其值将成为密钥值。
         </span>
       </span>
       <pre className={styles.examplesBlock}>
@@ -399,8 +399,8 @@ function ImportSecretsContent({
     const { env, malformedMetadataRows } = mapCsvMatrix(csvData.matrix, matrixMap, innerSeparator);
     if (malformedMetadataRows > 0)
       onToast("neutral", {
-        title: `Skipped malformed metadata in ${plural(malformedMetadataRows, "row")}`,
-        description: `Expected format: key=value${innerSeparator}key=value`
+        title: `已跳过 ${plural(malformedMetadataRows, "row")} 中格式错误的元数据`,
+        description: `预期格式：key=value${innerSeparator}key=value`
       });
     setCsvData(null);
     setMatrixMap(null);
@@ -563,7 +563,7 @@ function ImportSecretsContent({
     const target = targetOf(selectedEnvs);
     const noneUploaded = (result: typeof counts): FlowFeedback => ({
       tone: "neutral",
-      title: `No secrets uploaded to ${target}`,
+      title: `尚未向 ${target} 上传任何密钥`,
       description: [
         result.folders && `Created ${plural(result.folders, "folder")}.`,
         result.skipped &&
@@ -585,7 +585,7 @@ function ImportSecretsContent({
             result.written.some((entry) => entry.environment === environment)
           );
           return {
-            title: `Uploaded ${plural(keys, "secret")}${folderSummary} to ${targetOf(environments)}`,
+            title: `已上传 ${plural(keys, "secret")}${folderSummary} 至 ${targetOf(environments)}`,
             description: [
               result.counts.created && `${plural(result.counts.created, "secret")} created`,
               result.counts.updated && `${result.counts.updated} updated`,
@@ -631,17 +631,17 @@ function ImportSecretsContent({
     return (
       <SheetContent className={styles.sheet}>
         <SheetHeader>
-          <SheetTitle>Import column mapping</SheetTitle>
-          <SheetDescription>Match each column in your file to a secret field.</SheetDescription>
+          <SheetTitle>导入列映射</SheetTitle>
+          <SheetDescription>将文件中的每一列匹配到密钥字段。</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <div className={styles.mapGrid}>
             <span className={flowStyles.labelRow}>
-              <FieldLabel>Import column</FieldLabel>
+              <FieldLabel>导入列</FieldLabel>
             </span>
             <span />
             <span className={flowStyles.labelRow}>
-              <FieldLabel>Resulting import</FieldLabel>
+              <FieldLabel>导入结果</FieldLabel>
             </span>
             {MATRIX_ROWS.map((row) => (
               <MatrixRow
@@ -653,7 +653,7 @@ function ImportSecretsContent({
                 options={
                   row.mapKey === "key"
                     ? headerOptions
-                    : [{ value: NONE, label: "None" }, ...headerOptions]
+                    : [{ value: NONE, label: "无" }, ...headerOptions]
                 }
                 onChange={(value) =>
                   setMatrixMap(
@@ -677,9 +677,9 @@ function ImportSecretsContent({
                 setMatrixMap(null);
               }}
             >
-              Back
+              返回
             </Button>
-            <Button onClick={confirmMapping}>Confirm mapping</Button>
+            <Button onClick={confirmMapping}>确认映射</Button>
           </Inline>
         </SheetFooter>
       </SheetContent>
@@ -695,27 +695,27 @@ function ImportSecretsContent({
               value={importMethod}
               onValueChange={(value) => setImportMethod(value as "upload" | "paste")}
             >
-              <TabsList aria-label="Secret import method">
+              <TabsList aria-label="密钥导入方式">
                 <TabsTrigger
                   value="upload"
                   id={`${tabsId}-upload`}
                   aria-controls={`${tabsId}-upload-panel`}
                 >
-                  Upload file
+                  上传文件
                 </TabsTrigger>
                 <TabsTrigger
                   value="paste"
                   id={`${tabsId}-paste`}
                   aria-controls={PASTE_SECRETS_FORM_ID}
                 >
-                  Paste secrets
+                  粘贴密钥
                 </TabsTrigger>
               </TabsList>
             </Tabs>
           }
         />
         <SheetBody>
-          <SheetTitle className={styles.srOnly}>Upload secrets</SheetTitle>
+          <SheetTitle className={styles.srOnly}>上传密钥</SheetTitle>
           <div
             id={`${tabsId}-upload-panel`}
             role="tabpanel"
@@ -750,18 +750,17 @@ function ImportSecretsContent({
               </span>
               <span className={styles.dropzoneTitle}>
                 {isDragActive ? (
-                  "Drop your file here"
+                  "将您的文件拖放到此处"
                 ) : (
                   <>
-                    Drag & drop or <span className={styles.dropzoneAccent}>choose file</span> to
-                    upload
+                    拖放或 <span className={styles.dropzoneAccent}>选择文件</span> 以上传
                   </>
                 )}
               </span>
-              <span>.env, .json, .yml, .csv, .pfx, .pem, or .crt (1 MB request limit)</span>
+              <span>.env、.json、.yml、.csv、.pfx、.pem 或 .crt（请求大小上限 1 MB）</span>
               <input
                 type="file"
-                aria-label="Choose file to upload"
+                aria-label="选择要上传的文件"
                 className={styles.dropzoneInput}
                 onFocus={(event) =>
                   setInputFocusVisible(event.currentTarget.matches(":focus-visible"))
@@ -788,10 +787,10 @@ function ImportSecretsContent({
             }}
           >
             <span className={flowStyles.labelRow}>
-              <FieldLabel htmlFor="import-paste-secrets">Secret values</FieldLabel>
+              <FieldLabel htmlFor="import-paste-secrets">密钥值</FieldLabel>
               <Tooltip content={<PasteExamples />}>
                 <span className={flowStyles.hint}>
-                  <Icon name="info" size="var(--cipher-size-icon-small)" label="Example formats" />
+                  <Icon name="info" size="var(--cipher-size-icon-small)" label="示例格式" />
                 </span>
               </Tooltip>
             </span>
@@ -801,7 +800,7 @@ function ImportSecretsContent({
               className={styles.pasteArea}
               value={pasteValue}
               aria-invalid={Boolean(pasteError) || undefined}
-              placeholder="Paste secrets in .json, .yml or .env format..."
+              placeholder="以 .json、.yml 或 .env 格式粘贴密钥..."
               spellCheck={false}
               onChange={(event) => {
                 setPasteValue(event.target.value);
@@ -814,7 +813,7 @@ function ImportSecretsContent({
         <SheetFooter>
           <Inline gap={8} justify="end">
             <Button variant="ghost" onClick={onClose}>
-              Cancel
+              取消
             </Button>
             {importMethod === "paste" && (
               <Button
@@ -822,7 +821,7 @@ function ImportSecretsContent({
                 form={PASTE_SECRETS_FORM_ID}
                 disabledReason={pasteValue ? undefined : "Paste your secrets first"}
               >
-                Parse secrets
+                解析密钥
               </Button>
             )}
           </Inline>
@@ -834,20 +833,20 @@ function ImportSecretsContent({
   return (
     <SheetContent className={styles.sheet} pending={uploading}>
       <SheetHeader>
-        <SheetTitle>Review & upload secrets</SheetTitle>
+        <SheetTitle>审核并上传密钥</SheetTitle>
         <SheetDescription>
-          {`${plural(secretCount, "secret")} found${folderSummary}.`}
+          {`已找到 ${plural(secretCount, "secret")}${folderSummary}。`}
         </SheetDescription>
         {isOverRequestLimit && (
           <p className={styles.limitError}>
-            These secrets exceed the 1 MB upload limit. Split them into smaller uploads.
+            这些密钥超过了 1 MB 的上传限制。请将其拆分为较小的批次上传。
           </p>
         )}
       </SheetHeader>
       <SheetBody inert={uploading}>
         <div className={styles.review}>
           {hasNestedErrors && (
-            <Alert tone="bad" title="Some keys cannot be imported">
+            <Alert tone="bad" title="部分密钥无法导入">
               <ul className={styles.errorList}>
                 {nestedImport?.errors.map((error) => (
                   <li key={error}>{error}</li>
@@ -866,8 +865,8 @@ function ImportSecretsContent({
                         className={styles.headButton}
                         aria-label={
                           areAllFoldersCollapsed
-                            ? "Key: expand all folders"
-                            : "Key: collapse all folders"
+                            ? "快捷键：展开所有文件夹"
+                            : "快捷键：折叠所有文件夹"
                         }
                         onClick={() =>
                           setCollapsedFolders(
@@ -877,21 +876,21 @@ function ImportSecretsContent({
                           )
                         }
                       >
-                        Key
+                        密钥
                         <Icon
                           icon={areAllFoldersCollapsed ? ChevronsUpDownIcon : ChevronsDownUpIcon}
                           size="var(--cipher-size-icon-small)"
                         />
                       </button>
                     ) : (
-                      "Key"
+                      "密钥"
                     )}
                   </TableHead>
-                  <TableHead>Value</TableHead>
+                  <TableHead>值</TableHead>
                   <TableHead className={styles.actionColumn}>
                     <Tooltip
                       content={
-                        areAllVisible ? "Hide all secret values" : "Reveal all secret values"
+                        areAllVisible ? "隐藏所有密钥值" : "显示所有密钥值"
                       }
                     >
                       <Button
@@ -904,7 +903,7 @@ function ImportSecretsContent({
                       >
                         {areAllVisible ? <Icon icon={EyeOffIcon} /> : <Icon name="eye" />}
                         <span className={styles.srOnly}>
-                          {areAllVisible ? "Hide all secret values" : "Reveal all secret values"}
+                          {areAllVisible ? "隐藏所有密钥值" : "显示所有密钥值"}
                         </span>
                       </Button>
                     </Tooltip>
@@ -967,7 +966,7 @@ function ImportSecretsContent({
                           </TableCell>
                           <TableCell className={styles.actionColumn}>
                             <Tooltip
-                              content={`${plural(node.secretCount, "secret")}, including subfolders`}
+                              content={`${plural(node.secretCount, "secret")}（包含子文件夹）`}
                             >
                               <button type="button" className={styles.countButton}>
                                 {plural(node.secretCount, "secret")}
@@ -993,10 +992,10 @@ function ImportSecretsContent({
                             {secretData.isFileSecret ? (
                               <Input
                                 className={styles.keyInput}
-                                aria-label={`Secret key for ${key}`}
+                                aria-label={`${key} 的密钥`}
                                 value={editedKey}
                                 invalid={!editedKey.trim()}
-                                placeholder="Secret key"
+                                placeholder="密钥"
                                 autoComplete="off"
                                 spellCheck={false}
                                 onChange={(event) =>
@@ -1018,7 +1017,7 @@ function ImportSecretsContent({
                                 }
                                 tone="warn"
                               >
-                                {shouldOverwrite ? "Overwrite" : "Conflict"}
+                                {shouldOverwrite ? "覆盖" : "冲突"}
                               </Badge>
                             )}
                             {secretData.comments.some(Boolean) && (
@@ -1033,7 +1032,7 @@ function ImportSecretsContent({
                                   <Icon
                                     icon={MessageSquareIcon}
                                     size="var(--cipher-size-icon-small)"
-                                    label="Comment"
+                                    label="评论"
                                   />
                                 </span>
                               </Tooltip>
@@ -1052,7 +1051,7 @@ function ImportSecretsContent({
                                   <Icon
                                     icon={TagsIcon}
                                     size="var(--cipher-size-icon-small)"
-                                    label="Tags"
+                                    label="标签"
                                   />
                                 </span>
                               </Tooltip>
@@ -1071,18 +1070,18 @@ function ImportSecretsContent({
                                   <Icon
                                     icon={CodeXmlIcon}
                                     size="var(--cipher-size-icon-small)"
-                                    label="Metadata"
+                                    label="元数据"
                                   />
                                 </span>
                               </Tooltip>
                             )}
                             {secretData.skipMultilineEncoding === true && (
-                              <Tooltip content="Multi-line encoding enabled">
+                              <Tooltip content="已启用多行编码">
                                 <span className={styles.glyph}>
                                   <Icon
                                     icon={WrapTextIcon}
                                     size="var(--cipher-size-icon-small)"
-                                    label="Multi-line encoding"
+                                    label="多行编码"
                                   />
                                 </span>
                               </Tooltip>
@@ -1092,7 +1091,7 @@ function ImportSecretsContent({
                         <TableCell>
                           <div className={`${styles.truncate} ${styles.mono} ${styles.valueCell}`}>
                             {isVisible
-                              ? secretData.value || <span className={styles.muted}>EMPTY</span>
+                              ? secretData.value || <span className={styles.muted}>空</span>
                               : mask}
                           </div>
                         </TableCell>
@@ -1118,35 +1117,35 @@ function ImportSecretsContent({
           </ScrollArea>
           <div className={flowStyles.valueField}>
             <span className={flowStyles.labelRow}>
-              <FieldLabel htmlFor="import-target-environments">Target environments</FieldLabel>
-              <Tooltip content="The environments the secrets should be added to">
+              <FieldLabel htmlFor="import-target-environments">目标环境</FieldLabel>
+              <Tooltip content="要向其添加密钥的环境">
                 <span className={flowStyles.hint}>
                   <Icon
                     name="info"
                     size="var(--cipher-size-icon-small)"
-                    label="About target environments"
+                    label="关于目标环境"
                   />
                 </span>
               </Tooltip>
             </span>
             <Combobox
               id="import-target-environments"
-              label="Target environments"
+              label="目标环境"
               multiple
               options={scope.environments}
               value={selectedEnvs}
-              placeholder="Select environments to upload to..."
+              placeholder="选择要上传到的环境..."
               onValueChange={setSelectedEnvs}
             />
           </div>
           <span className={flowStyles.labelRow}>
-            <FieldLabel htmlFor="import-overwrite-existing">Overwrite existing secrets</FieldLabel>
-            <Tooltip content="When enabled, secrets that already exist in the target environment will be updated with the imported values. When disabled, you choose whether to overwrite or skip them when you upload.">
+            <FieldLabel htmlFor="import-overwrite-existing">覆盖现有密钥</FieldLabel>
+            <Tooltip content="启用时，目标环境中已存在的密钥将使用导入的值进行更新。禁用时，您可在上传时选择覆盖或跳过。">
               <span className={flowStyles.hint}>
                 <Icon
                   name="info"
                   size="var(--cipher-size-icon-small)"
-                  label="About overwriting existing secrets"
+                  label="关于覆盖现有密钥"
                 />
               </span>
             </Tooltip>
@@ -1159,16 +1158,16 @@ function ImportSecretsContent({
           {nestedJson && (
             <span className={flowStyles.labelRow}>
               <FieldLabel htmlFor="import-nested-as-folders">
-                Import nested objects as folders
+                将嵌套对象导入为文件夹
               </FieldLabel>
               <Tooltip
-                content={`Each nested object becomes a folder relative to ${scope.path}, and its values become secrets in that folder. Arrays are stored as JSON strings, null as an empty value, and numbers and booleans as text.`}
+                content={`每个嵌套对象都会成为相对于 ${scope.path} 的文件夹，其值会成为该文件夹中的密钥。数组以 JSON 字符串存储，null 存储为空值，数字和布尔值以文本存储。`}
               >
                 <span className={flowStyles.hint}>
                   <Icon
                     name="info"
                     size="var(--cipher-size-icon-small)"
-                    label="About importing nested objects"
+                    label="关于导入嵌套对象"
                   />
                 </span>
               </Tooltip>
@@ -1190,11 +1189,11 @@ function ImportSecretsContent({
               onClick={handleBack}
               disabledReason={pendingReason}
             >
-              Back
+              返回
             </Button>
           )}
           <Button variant="ghost" onClick={onClose} disabledReason={pendingReason}>
-            Cancel
+            取消
           </Button>
           <Button
             loading={uploading}
@@ -1202,16 +1201,16 @@ function ImportSecretsContent({
             disabledReason={uploadReason}
             onClick={handleUpload}
           >
-            {`Upload ${plural(secretCount, "secret")}`}
+            {`上传 ${plural(secretCount, "secret")}`}
           </Button>
         </Inline>
       </SheetFooter>
       <AlertDialog open={conflictsOpen} onOpenChange={setConflictsOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Resolve secret conflicts</AlertDialogTitle>
+            <AlertDialogTitle>解决密钥冲突</AlertDialogTitle>
             <AlertDialogDescription>
-              These secrets already exist in the target environments.
+              目标环境中已存在这些密钥。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <ul className={styles.conflictList}>
@@ -1223,7 +1222,7 @@ function ImportSecretsContent({
             ))}
           </ul>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="outline"
               onClick={() => {
@@ -1231,7 +1230,7 @@ function ImportSecretsContent({
                 handleImport(false);
               }}
             >
-              Skip conflicts
+              跳过冲突
             </AlertDialogAction>
             <AlertDialogAction
               variant="destructive"
@@ -1240,7 +1239,7 @@ function ImportSecretsContent({
                 handleImport(true);
               }}
             >
-              Overwrite conflicts
+              覆盖冲突
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

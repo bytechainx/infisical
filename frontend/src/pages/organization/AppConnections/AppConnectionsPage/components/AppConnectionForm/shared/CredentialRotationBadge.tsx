@@ -20,7 +20,7 @@ export const CredentialRotationStatusBadge = ({ appConnection }: Props) => {
     return (
       <Badge variant="neutral">
         <PauseIcon />
-        Auto-Rotation Disabled
+        已禁用自动轮换
       </Badge>
     );
   }
@@ -40,7 +40,7 @@ export const CredentialRotationStatusBadge = ({ appConnection }: Props) => {
         <TooltipTrigger asChild>
           <Badge variant="danger">
             <XIcon />
-            Rotation Failed
+            轮换失败
           </Badge>
         </TooltipTrigger>
         <TooltipContent side="left" className="max-w-sm select-text">
@@ -48,7 +48,7 @@ export const CredentialRotationStatusBadge = ({ appConnection }: Props) => {
             <div>
               <div className="mb-2 flex self-start text-danger">
                 <XIcon className="mr-1.5 ml-1 size-3 shrink-0" />
-                <div className="text-xs">Failure Reason</div>
+                <div className="text-xs">失败原因</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs break-words">
                 {errorMessage}
@@ -56,7 +56,7 @@ export const CredentialRotationStatusBadge = ({ appConnection }: Props) => {
             </div>
             {rotation.nextRotationAt && (
               <span className="text-xs text-label">
-                Next rotation attempt on {format(rotation.nextRotationAt, "MM/dd/yyyy")} at{" "}
+                下次尝试轮换于 {format(rotation.nextRotationAt, "MM/dd/yyyy")} 于{" "}
                 {format(rotation.nextRotationAt, "h:mm aa")}.
               </span>
             )}
@@ -75,16 +75,16 @@ export const CredentialRotationStatusBadge = ({ appConnection }: Props) => {
         <Badge variant={daysToRotation >= 7 ? "info" : "warning"} className="capitalize">
           <RefreshCwIcon />
           {daysToRotation < 0
-            ? "Rotating"
-            : `Rotates ${formatDistanceToNow(rotation.nextRotationAt, { addSuffix: true })}`}
+            ? "轮换中"
+            : `轮换 ${formatDistanceToNow(rotation.nextRotationAt, { addSuffix: true })}`}
         </Badge>
       </TooltipTrigger>
       <TooltipContent className="max-w-lg">
         <span>
-          Rotates on {format(rotation.nextRotationAt, "MM/dd/yyyy")} at{" "}
+          轮换于 {format(rotation.nextRotationAt, "MM/dd/yyyy")} 于{" "}
           {format(rotation.nextRotationAt, "h:mm aa")}
         </span>{" "}
-        <span className="text-label">(Local Time)</span>
+        <span className="text-label">（本地时间）</span>
       </TooltipContent>
     </Tooltip>
   );

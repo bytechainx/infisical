@@ -61,7 +61,7 @@ export const PasteSecretsContent = ({ onParsedSecrets, onDirtyChange }: ContentP
     >
       <Field>
         <FieldLabel>
-          Secret Values
+          密钥值
           <Tooltip>
             <TooltipTrigger asChild>
               <InfoIcon className="size-3 text-muted" />
@@ -69,10 +69,9 @@ export const PasteSecretsContent = ({ onParsedSecrets, onDirtyChange }: ContentP
             <TooltipContent className="max-w-lg py-3 whitespace-pre-line">
               <div className="flex flex-col gap-2">
                 <div>
-                  <p>Example Formats:</p>
+                  <p>格式示例：</p>
                   <p className="text-xs text-muted">
-                    Each entry&apos;s key becomes the secret name and its value becomes the secret
-                    value.
+                    每一项的键将成为密钥名称，其值将成为密钥值。
                   </p>
                 </div>
                 <pre className="rounded-md bg-container p-3 text-xs">
@@ -107,7 +106,7 @@ export const PasteSecretsContent = ({ onParsedSecrets, onDirtyChange }: ContentP
         <FieldContent>
           <TextArea
             {...register("value")}
-            placeholder="Paste secrets in .json, .yml or .env format..."
+            placeholder="以 .json、.yml 或 .env 格式粘贴密钥..."
             className="h-[60vh] resize-none!"
           />
           <FieldError errors={[errors.value]} />

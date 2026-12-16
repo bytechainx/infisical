@@ -28,17 +28,17 @@ type Props = {
 
 const DONUT_SEGMENTS = [
   {
-    label: "< 7 days",
+    label: "< 7 天",
     sourceBuckets: ["expired", "0-7d"],
     filter: { filterExpiresDays: "7" }
   },
   {
-    label: "7-30 days",
+    label: "7-30 天",
     sourceBuckets: ["8-30d"],
     filter: { filterExpiresAfterDays: "7", filterExpiresDays: "30" }
   },
   {
-    label: "> 30 days",
+    label: "> 30 天",
     sourceBuckets: ["31-60d", "61-90d", "90d+"],
     filter: { filterExpiresAfterDays: "30" }
   }
@@ -68,14 +68,14 @@ export const ExpirationTimeline = ({ buckets, getLink, onNavigate }: Props) => {
   return (
     <Card className="flex h-auto min-w-0 flex-col">
       <CardHeader className="pb-0">
-        <CardTitle className="text-base font-normal">Expiration Timeline</CardTitle>
-        <CardDescription className="text-xs">Certificates by time to expiry</CardDescription>
+        <CardTitle className="text-base font-normal">过期时间线</CardTitle>
+        <CardDescription className="text-xs">按到期剩余时间分布的证书</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 items-center pt-2">
         {nonZeroData.length === 0 ? (
           <Empty className="h-[200px]">
             <EmptyHeader>
-              <EmptyTitle>No expiration data</EmptyTitle>
+              <EmptyTitle>暂无过期数据</EmptyTitle>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -165,7 +165,7 @@ export const ExpirationTimeline = ({ buckets, getLink, onNavigate }: Props) => {
                 })}
               </div>
               <div className="mt-2 flex items-center border-t border-border px-1 pt-2 text-xs">
-                <span className="flex-1 font-medium text-foreground">Total</span>
+                <span className="flex-1 font-medium text-foreground">总计</span>
                 <span className="shrink-0 text-right font-semibold text-foreground">{total}</span>
               </div>
             </div>

@@ -52,8 +52,8 @@ export const EnvKeyPlatformModal = ({ onClose }: Props) => {
       decryptionKey: data.encryptionKey
     });
     createNotification({
-      title: "Import started",
-      text: "Your data is being imported. You will receive an email when the import is complete or if the import fails. This may take up to 10 minutes.",
+      title: "已开始导入",
+      text: "正在导入您的数据。导入完成或失败时您将收到邮件通知。最多可能需要 10 分钟。",
       type: "info"
     });
 
@@ -68,7 +68,7 @@ export const EnvKeyPlatformModal = ({ onClose }: Props) => {
   const onImportFileDrop = (file?: File) => {
     if (!file) {
       createNotification({
-        text: "No file selected.",
+        text: "未选择文件。",
         type: "error"
       });
       return;
@@ -84,7 +84,7 @@ export const EnvKeyPlatformModal = ({ onClose }: Props) => {
         name="encryptionKey"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Encryption key</FieldLabel>
+            <FieldLabel>加密密钥</FieldLabel>
             <FieldContent>
               <Input type="password" placeholder="" {...field} isError={Boolean(error)} />
             </FieldContent>
@@ -94,7 +94,7 @@ export const EnvKeyPlatformModal = ({ onClose }: Props) => {
       />
       <GenericDropzone
         ref={fileUploadRef}
-        text="Select Env Key export file"
+        text="选择 Env Key 导出文件"
         onData={onImportFileDrop}
         isSmaller
       />
@@ -105,10 +105,10 @@ export const EnvKeyPlatformModal = ({ onClose }: Props) => {
           isPending={isLoading || isSubmitting}
           isDisabled={!isDirty || isSubmitting || isLoading || !isValid}
         >
-          Import data
+          导入数据
         </Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
       </div>
     </form>

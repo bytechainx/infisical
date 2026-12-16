@@ -68,21 +68,21 @@ const ApplicationSelectInner = ({
           <ResourceIcon className="size-[14px] shrink-0 text-project" />
           <span className="truncate">{displayName}</span>
           <Badge variant="project" className="hidden lg:inline-flex">
-            Application
+            应用
           </Badge>
         </Link>
         <NavbarSwitcherTrigger aria-label="switch-application" />
         <NavbarSwitcherContent className="w-96">
           <Command shouldFilter={false} value={selectedValue} onValueChange={setSelectedValue}>
             <CommandInput
-              aria-label="Search applications"
-              placeholder="Search applications..."
+              aria-label="搜索应用"
+              placeholder="搜索应用..."
               value={search}
               onValueChange={setSearch}
             />
             <CommandList>
-              <CommandEmpty>No applications found.</CommandEmpty>
-              <CommandGroup heading="Applications">
+              <CommandEmpty>未找到应用。</CommandEmpty>
+              <CommandGroup heading="应用">
                 {applications.map((app) => (
                   <CommandItem
                     key={app.id}
@@ -107,7 +107,7 @@ const ApplicationSelectInner = ({
                         {app.name}
                       </CommandItemLink>
                       <span className="truncate text-[11px] text-muted">
-                        {app.description || "No description"}
+                        {app.description || "暂无描述"}
                       </span>
                     </div>
                   </CommandItem>

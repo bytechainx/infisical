@@ -54,7 +54,7 @@ export const RequestedSecretsRow = ({
   return (
     <TableRow key={row.id}>
       <TableCell isTruncatable>
-        {row.name || <span className="text-muted">Unnamed request</span>}
+        {row.name || <span className="text-muted">未命名请求</span>}
       </TableCell>
       <TableCell>
         <Tooltip>
@@ -64,14 +64,14 @@ export const RequestedSecretsRow = ({
                 variant={row.accessType === SecretSharingAccessType.Anyone ? "neutral" : "org"}
               >
                 {row.accessType === SecretSharingAccessType.Anyone ? <GlobeIcon /> : <OrgIcon />}
-                {row.accessType === SecretSharingAccessType.Anyone ? "Anyone" : "Organization"}
+                {row.accessType === SecretSharingAccessType.Anyone ? "任何人" : "组织"}
               </Badge>
             </span>
           </TooltipTrigger>
           <TooltipContent>
             {row.accessType === SecretSharingAccessType.Anyone
-              ? "Anyone can input the secret."
-              : "Only members of the organization can input the secret."}
+              ? "任何人都可以输入该密钥。"
+              : "仅组织成员可以输入该密钥。"}
           </TooltipContent>
         </Tooltip>
       </TableCell>
@@ -80,19 +80,19 @@ export const RequestedSecretsRow = ({
         {row.expiresAt ? (
           format(new Date(row.expiresAt), "MMM d, yyyy h:mm a")
         ) : (
-          <span className="text-muted">Never</span>
+          <span className="text-muted">从不</span>
         )}
       </TableCell>
       <TableCell>
         {isExpired && !row.encryptedSecret ? (
           <Badge variant="danger">
             <ClockAlertIcon />
-            Expired
+            已过期
           </Badge>
         ) : (
           <Badge variant={row.encryptedSecret ? "success" : "warning"}>
             {row.encryptedSecret ? <CheckIcon /> : <HourglassIcon />}
-            {row.encryptedSecret ? "Secret Provided" : "Pending Secret"}
+            {row.encryptedSecret ? "已提供密钥" : "待处理密钥"}
           </Badge>
         )}
       </TableCell>
@@ -111,7 +111,7 @@ export const RequestedSecretsRow = ({
               variant="ghost"
               size="xs"
             >
-              <EyeIcon /> Reveal Secret
+              <EyeIcon /> 显示密钥
             </Button>
           )}
           <DropdownMenu>
@@ -120,7 +120,7 @@ export const RequestedSecretsRow = ({
                 className="ml-auto"
                 variant="ghost"
                 size="xs"
-                aria-label={`Actions for ${row.name || "secret request"}`}
+                aria-label={`${row.name || "secret request"} 的操作`}
               >
                 <Ellipsis className="size-4" />
               </IconButton>
@@ -135,19 +135,19 @@ export const RequestedSecretsRow = ({
                         `${window.location.origin}/secret-request/secret/${row.id}`
                       );
                       createNotification({
-                        text: "Secret request link copied to clipboard.",
+                        text: "密钥请求链接已复制到剪贴板。",
                         type: "success"
                       });
                     } catch {
                       createNotification({
-                        text: "Could not copy the link. Your browser blocked clipboard access.",
+                        text: "无法复制链接。您的浏览器阻止了剪贴板访问。",
                         type: "error"
                       });
                     }
                   }}
                 >
                   <Copy />
-                  Copy Link
+                  复制链接
                 </DropdownMenuItem>
               )}
               <DropdownMenuItem
@@ -160,7 +160,7 @@ export const RequestedSecretsRow = ({
                 }
               >
                 <Trash2 />
-                Delete
+                删除
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

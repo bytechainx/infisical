@@ -26,19 +26,19 @@ export const INFRA_ENGINE_DISPLAY: Record<
   [InfraEngine.OpenTofu]: {
     label: "OpenTofu",
     binary: "tofu",
-    description: "The open source Terraform fork maintained by the Linux Foundation.",
+    description: "由 Linux Foundation 维护的开源 Terraform 分支。",
     versions: ["1.10.6", "1.9.3", "1.8.8", "1.7.7", "1.6.3"]
   },
   [InfraEngine.Terraform]: {
-    label: "Terraform (open source)",
+    label: "Terraform（开源版）",
     binary: "terraform",
-    description: "HashiCorp Terraform releases published under the MPL 2.0 license.",
+    description: "基于 MPL 2.0 许可证发布的 HashiCorp Terraform 版本。",
     versions: ["1.5.7", "1.4.7", "1.3.10"]
   },
   [InfraEngine.Custom]: {
-    label: "Custom",
+    label: "自定义",
     binary: "",
-    description: "Your own container image and command, such as Terragrunt or a pinned build.",
+    description: "您自己的容器镜像和命令，例如 Terragrunt 或固定版本的构建。",
     versions: []
   }
 };
@@ -239,7 +239,7 @@ export const getInfraRunStatusDisplay = (
   run: Pick<TInfraRun, "status" | "resourceChanges" | "changeCounts">
 ): { label: string; tone: InfraTone } =>
   isInfraRunWithoutChanges(run)
-    ? { label: "No Changes", tone: "success" }
+    ? { label: "无更改", tone: "success" }
     : INFRA_RUN_STATUS_DISPLAY[run.status];
 
 const ACTION_VERB: Record<InfraChangeAction, string> = {
@@ -516,7 +516,7 @@ export const seedInfraProject = (projectId: string, isBlank = false): TInfraProj
         value: "prod",
         sensitive: false,
         hcl: false,
-        description: "Deployment environment name",
+        description: "部署环境名称",
         updatedAt: minutesAgo(60 * 24 * 21)
       },
       {
@@ -526,7 +526,7 @@ export const seedInfraProject = (projectId: string, isBlank = false): TInfraProj
         value: "4",
         sensitive: false,
         hcl: true,
-        description: "Number of API tasks",
+        description: "API 任务数量",
         updatedAt: minutesAgo(95)
       },
       {
@@ -536,7 +536,7 @@ export const seedInfraProject = (projectId: string, isBlank = false): TInfraProj
         value: "demo-database-password",
         sensitive: true,
         hcl: false,
-        description: "Primary database password",
+        description: "主数据库密码",
         updatedAt: minutesAgo(60 * 24 * 3)
       },
       {
@@ -546,7 +546,7 @@ export const seedInfraProject = (projectId: string, isBlank = false): TInfraProj
         value: "demo-datadog-key",
         sensitive: true,
         hcl: false,
-        description: "Datadog provider API key",
+        description: "Datadog 提供商 API 密钥",
         updatedAt: minutesAgo(60 * 24 * 12)
       },
       {
@@ -556,7 +556,7 @@ export const seedInfraProject = (projectId: string, isBlank = false): TInfraProj
         value: "WARN",
         sensitive: false,
         hcl: false,
-        description: "Log verbosity",
+        description: "日志详细程度",
         updatedAt: minutesAgo(60 * 24 * 30)
       }
     ],

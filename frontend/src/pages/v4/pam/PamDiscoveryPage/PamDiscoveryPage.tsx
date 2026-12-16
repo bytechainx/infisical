@@ -49,15 +49,15 @@ const DeleteSourceDialog = ({
   const [deleting, setDeleting] = useState(false);
   return (
     <AlertDialog open={Boolean(source)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent size="sm" tone="danger" confirmText="delete" pending={deleting}>
+      <AlertDialogContent size="sm" tone="danger" confirmText="删除" pending={deleting}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete "${source?.name}"`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除“${source?.name}”`}</AlertDialogTitle>
           <AlertDialogDescription>
-            This deletes the source and its scan history. This cannot be undone.
+            此操作将删除该源及其扫描历史记录。此操作无法撤销。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={deleting}
@@ -78,7 +78,7 @@ const DeleteSourceDialog = ({
               }
             }}
           >
-            Delete source
+            删除源
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -122,7 +122,7 @@ export const PamDiscoveryPage = () => {
   const columns: DataTableColumn<TPamDiscoverySource>[] = [
     {
       id: "name",
-      header: "Source",
+      header: "来源",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -136,24 +136,24 @@ export const PamDiscoveryPage = () => {
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 152,
       render: (row) => <DiscoveryStatus status={row.lastRunStatus} error={row.lastRunError} />
     },
     {
       id: "schedule",
-      header: "Schedule",
+      header: "定时计划",
       width: 120,
       text: (row) => SCHEDULE_LABELS[row.schedule],
       render: (row) => SCHEDULE_LABELS[row.schedule]
     },
     {
       id: "lastRun",
-      header: "Last run",
+      header: "上次运行",
       width: 192,
       render: (row) => (
         <Meta mono={false}>
-          {row.lastRunAt ? format(new Date(row.lastRunAt), "MMM d, yyyy h:mm a") : "Never"}
+          {row.lastRunAt ? format(new Date(row.lastRunAt), "MMM d, yyyy h:mm a") : "从不"}
         </Meta>
       )
     }
@@ -161,10 +161,10 @@ export const PamDiscoveryPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Discovery" />
+      <PageTitle title="发现" />
       <Stack gap={24}>
         <PageHeader
-          title="Discovery"
+          title="发现"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/documentation/platform/pam/discovery/overview"
@@ -173,17 +173,17 @@ export const PamDiscoveryPage = () => {
           }
           actions={
             <Button variant="accent" icon="plus" onClick={() => setAdding(true)}>
-              Add source
+              添加源
             </Button>
           }
         />
         <FilterBar
-          label="Discovery source filters"
+          label="发现源筛选器"
           search={
             <Input
               icon="search"
-              aria-label="Search discovery sources"
-              placeholder="Search by name..."
+              aria-label="搜索发现源"
+              placeholder="按名称搜索..."
               slashShortcut
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -191,7 +191,7 @@ export const PamDiscoveryPage = () => {
           }
         />
         <DataTable
-          label="Discovery sources"
+          label="发现源"
           rows={rows}
           columns={columns}
           loading={isPending}
@@ -203,31 +203,31 @@ export const PamDiscoveryPage = () => {
               <>
                 <DropdownMenuItem onSelect={() => sheet.openSheet(row.id, PamSheetTab.General)}>
                   <Icon name="folder-open" />
-                  Staged accounts
+                  暂存账户
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => sheet.openSheet(row.id, PamSheetTab.Stale)}>
                   <Icon name="alert" />
-                  Stale accounts
+                  陈旧账户
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => sheet.openSheet(row.id, PamSheetTab.Runs)}>
                   <Icon name="history" />
-                  Runs
+                  运行
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => sheet.openSheet(row.id, PamSheetTab.Configuration)}
                 >
                   <Icon name="settings" />
-                  Configuration
+                  配置
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => scan(row)}>
                   <Icon name="radar" />
-                  Scan now
+                  立即扫描
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                   <Icon name="trash" />
-                  Delete source
+                  删除源
                 </DropdownMenuItem>
               </>
             )
@@ -240,10 +240,10 @@ export const PamDiscoveryPage = () => {
                 size="sm"
                 media="bare"
                 icon="radar"
-                title="No discovery sources yet"
+                title="暂无发现源"
                 actions={
                   <Button variant="outline" icon="plus" onClick={() => setAdding(true)}>
-                    Add source
+                    添加源
                   </Button>
                 }
               />

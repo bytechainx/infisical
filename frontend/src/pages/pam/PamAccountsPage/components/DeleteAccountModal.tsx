@@ -25,8 +25,8 @@ export const DeleteAccountModal = ({
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete "${accountName}"`}
-      description={`This permanently deletes the${typeName ? ` ${typeName}` : ""} account. This cannot be undone.`}
+      title={`删除“${accountName}”`}
+      description={`此操作将永久删除${typeName ? ` ${typeName}` : ""}账户，且无法撤销。`}
       confirmKey={accountName}
       isPending={isLoading}
       onConfirm={onConfirm}

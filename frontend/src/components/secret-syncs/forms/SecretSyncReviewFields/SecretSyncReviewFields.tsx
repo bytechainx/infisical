@@ -166,19 +166,19 @@ const FailureAlertReview = ({
   if (!canManage) {
     return (
       <DetailValue>
-        No alert. Adding one needs permission to edit secret syncs in this environment and path.
+        暂无告警。添加告警需要具备在此环境和路径下编辑密钥同步的权限。
       </DetailValue>
     );
   }
 
   if (!isFailureAlertEnabled) {
-    return <DetailValue>No alert</DetailValue>;
+    return <DetailValue>无告警</DetailValue>;
   }
 
   return (
     <>
       <Detail>
-        <DetailLabel>Event</DetailLabel>
+        <DetailLabel>事件</DetailLabel>
         <DetailValue>{ALERT_EVENT_TYPE_LABELS[AlertEventType.SecretSyncFailed]}</DetailValue>
       </Detail>
       {channels.map((channel) => (
@@ -186,7 +186,7 @@ const FailureAlertReview = ({
           <DetailLabel>{channel.name}</DetailLabel>
           <DetailValue>
             {describeChannel(channel)}
-            {channel.enabled ? "" : " (disabled)"}
+            {channel.enabled ? "" : "（已禁用）"}
           </DetailValue>
         </Detail>
       ))}
@@ -411,14 +411,14 @@ export const SecretSyncReviewFields = () => {
   return (
     <div className="mb-4 flex flex-col gap-y-8">
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Source</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">来源</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Detail>
-            <DetailLabel>Environment</DetailLabel>
+            <DetailLabel>环境</DetailLabel>
             <DetailValue>{environment.name}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Secret Path</DetailLabel>
+            <DetailLabel>密钥路径</DetailLabel>
             <DetailValue>{secretPath}</DetailValue>
           </Detail>
         </div>
@@ -426,7 +426,7 @@ export const SecretSyncReviewFields = () => {
 
       <DetailGroup>
         <DetailGroupHeader className="border-b border-border pb-2">
-          Destination
+          目标
           {isChecking && <span className="ml-2 text-xs font-normal text-muted">Checking...</span>}
         </DetailGroupHeader>
 
@@ -435,25 +435,25 @@ export const SecretSyncReviewFields = () => {
             <TriangleAlert />
             <AlertTitle>
               {currentOrg?.blockDuplicateSecretSyncDestinations
-                ? "Duplicate destination blocked"
-                : "Duplicate destination detected"}
+                ? "已阻止重复目标"
+                : "检测到重复的目标位置"}
             </AlertTitle>
             <AlertDescription>
               <p>
                 {currentOrg?.blockDuplicateSecretSyncDestinations
-                  ? "Another secret sync in your organization is already configured with the same destination. Your organization does not allow duplicate destination configurations."
-                  : "Another secret sync in your organization is already configured with the same destination. This may lead to conflicts or unexpected behavior."}
+                  ? "您组织中的另一个密钥同步已配置了相同的目标。您的组织不允许重复的目标配置。"
+                  : "您组织中的另一个密钥同步已配置了相同的目标位置。这可能会导致冲突或意外行为。"}
               </p>
               <p>
                 {duplicateProjectId ? (
                   <>
-                    Duplicate found in project ID:{" "}
+                    在项目 ID 中发现重复项：{" "}
                     <code className="rounded-sm bg-foreground/10 px-1 py-0.5 font-mono">
                       {duplicateProjectId}
                     </code>
                   </>
                 ) : (
-                  "Duplicate found in another project in your organization."
+                  "在您组织的另一个项目中发现重复项。"
                 )}
               </p>
             </AlertDescription>
@@ -461,7 +461,7 @@ export const SecretSyncReviewFields = () => {
         )}
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Detail>
-            <DetailLabel>Connection</DetailLabel>
+            <DetailLabel>连接</DetailLabel>
             <DetailValue>{connection.name}</DetailValue>
           </Detail>
           {DestinationFieldsComponent}
@@ -469,45 +469,45 @@ export const SecretSyncReviewFields = () => {
       </DetailGroup>
 
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Sync Options</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">同步选项</DetailGroupHeader>
 
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Detail>
-            <DetailLabel>Auto-Sync</DetailLabel>
+            <DetailLabel>自动同步</DetailLabel>
             <DetailValue>
               <Badge variant={isAutoSyncEnabled ? "success" : "neutral"}>
-                {isAutoSyncEnabled ? "Enabled" : "Disabled"}
+                {isAutoSyncEnabled ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Initial Sync Behavior</DetailLabel>
+            <DetailLabel>初始同步行为</DetailLabel>
             <DetailValue>
               {SECRET_SYNC_INITIAL_SYNC_BEHAVIOR_MAP[initialSyncBehavior](destinationName).name}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Key Schema</DetailLabel>
+            <DetailLabel>键模式</DetailLabel>
             {keySchema ? (
               <DetailValue>{keySchema}</DetailValue>
             ) : (
-              <DetailValue className="text-muted italic">None</DetailValue>
+              <DetailValue className="text-muted italic">无</DetailValue>
             )}
           </Detail>
           {AdditionalSyncOptionsFieldsComponent}
           <Detail>
-            <DetailLabel>Include All Subfolders</DetailLabel>
+            <DetailLabel>包含所有子文件夹</DetailLabel>
             <DetailValue>
               <Badge variant={includeAllSubFolders ? "success" : "neutral"}>
-                {includeAllSubFolders ? "Enabled" : "Disabled"}
+                {includeAllSubFolders ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Secret Deletion Protection</DetailLabel>
+            <DetailLabel>密钥删除保护</DetailLabel>
             <DetailValue>
               <Badge variant={disableSecretDeletion ? "success" : "neutral"}>
-                {disableSecretDeletion ? "Enabled" : "Disabled"}
+                {disableSecretDeletion ? "已启用" : "已禁用"}
               </Badge>
             </DetailValue>
           </Detail>
@@ -515,25 +515,25 @@ export const SecretSyncReviewFields = () => {
       </DetailGroup>
 
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Details</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">详情</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{name}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Description</DetailLabel>
+            <DetailLabel>描述</DetailLabel>
             {description ? (
               <DetailValue>{description}</DetailValue>
             ) : (
-              <DetailValue className="text-muted italic">None</DetailValue>
+              <DetailValue className="text-muted italic">无</DetailValue>
             )}
           </Detail>
         </div>
       </DetailGroup>
 
       <DetailGroup>
-        <DetailGroupHeader className="border-b border-border pb-2">Alerts</DetailGroupHeader>
+        <DetailGroupHeader className="border-b border-border pb-2">告警</DetailGroupHeader>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <FailureAlertReview
             isFailureAlertEnabled={isFailureAlertEnabled}

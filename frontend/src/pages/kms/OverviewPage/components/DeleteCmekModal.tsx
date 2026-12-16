@@ -23,7 +23,7 @@ export const DeleteCmekModal = ({ isOpen, onOpenChange, cmek, onDeleted }: Props
     });
 
     createNotification({
-      text: "Key successfully deleted",
+      text: "密钥已成功删除",
       type: "success"
     });
 
@@ -34,8 +34,8 @@ export const DeleteCmekModal = ({ isOpen, onOpenChange, cmek, onDeleted }: Props
   return (
     <ConfirmationAlertDialog
       isOpen={isOpen}
-      title={`Are you sure you want to delete ${name}?`}
-      description="This action is irreversible."
+      title={`确定要删除 ${name} 吗？`}
+      description="此操作不可逆。"
       onOpenChange={onOpenChange}
       confirmKey="confirm"
       onConfirm={handleDeleteCmek}

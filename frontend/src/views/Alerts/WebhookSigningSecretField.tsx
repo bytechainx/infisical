@@ -38,9 +38,9 @@ export const WebhookSigningSecretField = ({ index }: Props) => {
     <Field>
       <FieldLabelWithTooltip
         htmlFor={isEnabled ? `${channelPath}-signingSecret` : undefined}
-        tooltip="Signs each request in the x-infisical-signature header so your endpoint can verify it came from Infisical."
+        tooltip="在 x-infisical-signature 请求头中对每个请求进行签名，以便您的端点验证请求是否来自 Infisical。"
       >
-        Signing secret <span className="text-muted">(optional)</span>
+        签名密钥 <span className="text-muted">（可选）</span>
       </FieldLabelWithTooltip>
       <FieldContent>
         {isEnabled ? (
@@ -55,7 +55,7 @@ export const WebhookSigningSecretField = ({ index }: Props) => {
                 />
               </div>
               <IconButton
-                aria-label="Remove signing secret"
+                aria-label="移除签名密钥"
                 variant="outline"
                 onClick={() => setEnabled(false)}
               >
@@ -73,7 +73,7 @@ export const WebhookSigningSecretField = ({ index }: Props) => {
             onClick={() => setEnabled(true)}
           >
             <PlusIcon className="size-3.5" />
-            Add Signing Secret
+            添加签名密钥
           </Button>
         )}
       </FieldContent>

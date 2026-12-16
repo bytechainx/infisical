@@ -69,11 +69,11 @@ import {
 } from "./sqlDatabaseContract";
 
 const sqlConnectionFields = [
-  { name: "inputs.host", type: "text", label: "Host", placeholder: "db.example.com" },
+  { name: "inputs.host", type: "text", label: "主机", placeholder: "db.example.com" },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "postgres",
     autoComplete: "off",
     layout: "half"
@@ -81,15 +81,15 @@ const sqlConnectionFields = [
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.database",
     type: "text",
-    label: "Database Name",
+    label: "数据库名称",
     placeholder: "app_db",
     layout: "half"
   }
@@ -99,7 +99,7 @@ const usernameTemplateField = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
   }
 ] satisfies readonly TDynamicSecretProviderField<TSqlDatabaseFormValues>[];
@@ -123,11 +123,11 @@ const SqlVaultImport = ({ onImport }: { onImport: (role: VaultDatabaseRole) => v
       <Alert variant="info">
         <InfoIcon />
         <AlertDescription>
-          <span>Load values from HashiCorp Vault.</span>
+          <span>从 HashiCorp Vault 加载值。</span>
           <AlertAction>
             <Button type="button" size="sm" variant="info" onClick={() => setIsOpen(true)}>
               <img src="/images/integrations/Vault.png" alt="" className="size-4" />
-              Load from Vault
+              从 Vault 加载
             </Button>
           </AlertAction>
         </AlertDescription>
@@ -147,10 +147,10 @@ const SqlMetadataFields = () => {
   const metadataFields = useFieldArray({ control, name: "metadata" });
 
   return (
-    <DynamicSecretProviderGroup id="sql-metadata" presentation="panel" surface title="Metadata">
+    <DynamicSecretProviderGroup id="sql-metadata" presentation="panel" surface title="元数据">
       {metadataFields.fields.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-md border border-dashed border-border p-5 text-center">
-          <FieldDescription>No metadata entries</FieldDescription>
+          <FieldDescription>暂无元数据条目</FieldDescription>
           <Button
             type="button"
             size="sm"
@@ -158,7 +158,7 @@ const SqlMetadataFields = () => {
             onClick={() => metadataFields.append({ key: "", value: "" })}
           >
             <PlusIcon />
-            Add entry
+            添加条目
           </Button>
         </div>
       ) : (
@@ -176,9 +176,9 @@ const SqlMetadataFields = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`sql-metadata-${index}-${key}`}>
-                        {key === "key" ? "Key" : "Value"}
+                        {key === "key" ? "密钥" : "值"}
                         {key === "value" && (
-                          <span className="font-normal text-muted">(optional)</span>
+                          <span className="font-normal text-muted">（可选）</span>
                         )}
                       </FieldLabel>
                       <Input
@@ -201,7 +201,7 @@ const SqlMetadataFields = () => {
                 <IconButton
                   type="button"
                   variant="outline"
-                  aria-label={`Remove metadata entry ${index + 1}`}
+                  aria-label={`移除元数据条目 ${index + 1}`}
                   onClick={() => metadataFields.remove(index)}
                 >
                   <Trash2Icon />
@@ -217,7 +217,7 @@ const SqlMetadataFields = () => {
             onClick={() => metadataFields.append({ key: "", value: "" })}
           >
             <PlusIcon />
-            Add entry
+            添加条目
           </Button>
         </div>
       )}
@@ -306,7 +306,7 @@ const SqlPasswordConfiguration = ({
     <DynamicSecretProviderGroup
       id="sql-password-config"
       presentation="collapse"
-      title="Password Configuration (optional)"
+      title="密码配置（可选）"
     >
       {mode === "create" && (
         <ValidationRuleOverrideNotice
@@ -316,12 +316,12 @@ const SqlPasswordConfiguration = ({
           secretPath={secretPath}
         />
       )}
-      <FieldDescription>Set constraints on the generated database password.</FieldDescription>
+      <FieldDescription>对生成的数据库密码设置约束条件。</FieldDescription>
       <SqlPasswordNumberField fieldName="length" />
       <FieldSet>
-        <FieldLegend variant="label">Minimum Required Character Counts</FieldLegend>
+        <FieldLegend variant="label">所需最少字符数</FieldLegend>
         <FieldDescription className={total > length ? "text-danger" : undefined}>
-          Total required characters: {total} {total > length ? `(exceeds length of ${length})` : ""}
+          所需总字符数： {total} {total > length ? `（超过 ${length} 的长度限制）` : ""}
         </FieldDescription>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <SqlPasswordNumberField fieldName="lowercase" />
@@ -337,7 +337,7 @@ const SqlPasswordConfiguration = ({
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabel htmlFor="sql-password-allowed-symbols">
-              Symbols to use in password
+              密码中使用的符号
             </FieldLabel>
             <Input
               {...field}
@@ -349,7 +349,7 @@ const SqlPasswordConfiguration = ({
             />
             <FieldFeedback
               id="sql-password-allowed-symbols-feedback"
-              description="Default: -_.~!*"
+              description="默认：-_.~!*"
               error={error?.message}
             />
           </Field>
@@ -364,18 +364,18 @@ const SqlAdvancedConfiguration = () => {
   const statements = [
     {
       name: "inputs.creationStatement" as const,
-      label: "Creation Statement",
-      description: "username, password and expiration are dynamically provisioned"
+      label: "创建语句",
+      description: "用户名、密码和过期时间将动态预配"
     },
     {
       name: "inputs.revocationStatement" as const,
-      label: "Revocation Statement",
-      description: "username is dynamically provisioned"
+      label: "撤销语句",
+      description: "用户名将动态预配"
     },
     {
       name: "inputs.renewStatement" as const,
-      label: "Renew Statement",
-      description: "username and expiration are dynamically provisioned"
+      label: "续订声明",
+      description: "用户名和过期时间将动态创建"
     }
   ];
 
@@ -383,11 +383,11 @@ const SqlAdvancedConfiguration = () => {
     <DynamicSecretProviderGroup
       id="sql-statements"
       presentation="collapse"
-      title="Creation, Revocation & Renew Statements (optional)"
+      title="创建、吊销与续期语句（可选）"
     >
       <DynamicSecretProviderFields fields={usernameTemplateField} />
       <FieldDescription>
-        Customize SQL statements for managing database user lifecycle.
+        自定义用于管理数据库用户生命周期的 SQL 语句。
       </FieldDescription>
       {statements.map(({ name, label, description }) => (
         <Controller
@@ -452,17 +452,17 @@ const SqlDatabaseFields = ({
       if (imported.connectionUrlParseFailed) {
         createNotification({
           type: "info",
-          text: "Could not parse connection URL. Host, port, and database fields may need to be filled manually."
+          text: "无法解析连接 URL。可能需要手动填写主机、端口和数据库字段。"
         });
       }
       createNotification({
         type: "info",
-        text: "Configuration loaded successfully from HashiCorp Vault"
+        text: "已成功从 HashiCorp Vault 加载配置"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to load configuration from HashiCorp Vault"
+        text: "从 HashiCorp Vault 加载配置失败"
       });
     }
   };
@@ -487,7 +487,7 @@ const SqlDatabaseFields = ({
 
                 return (
                   <Field data-invalid={Boolean(error)} data-disabled={!isAllowed}>
-                    <FieldTitle>Gateway</FieldTitle>
+                    <FieldTitle>网关</FieldTitle>
                     <GatewayPicker
                       isDisabled={!isAllowed}
                       isError={Boolean(error)}
@@ -523,7 +523,7 @@ const SqlDatabaseFields = ({
           name="inputs.client"
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)} data-disabled={mode === "edit"}>
-              <FieldLabel htmlFor="sql-database-service">Service</FieldLabel>
+              <FieldLabel htmlFor="sql-database-service">服务</FieldLabel>
               <Select
                 value={field.value ?? SqlProviders.Postgres}
                 disabled={mode === "edit"}
@@ -570,7 +570,7 @@ const SqlDatabaseFields = ({
             name="inputs.port"
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="sql-database-port">Port</FieldLabel>
+                <FieldLabel htmlFor="sql-database-port">端口</FieldLabel>
                 <Input
                   ref={field.ref}
                   id="sql-database-port"
@@ -598,7 +598,7 @@ const SqlDatabaseFields = ({
             render={({ field, fieldState: { error } }) => (
               <Field orientation="horizontal" data-invalid={Boolean(error)}>
                 <FieldContent>
-                  <FieldTitle>Encrypt Connection (SSL)</FieldTitle>
+                  <FieldTitle>加密连接 (SSL)</FieldTitle>
                   <FieldError id="sql-database-ssl-enabled-error">{error?.message}</FieldError>
                 </FieldContent>
                 <Toggle
@@ -606,7 +606,7 @@ const SqlDatabaseFields = ({
                   checked={field.value ?? false}
                   onBlur={field.onBlur}
                   onCheckedChange={field.onChange}
-                  aria-label="Encrypt Connection (SSL)"
+                  aria-label="加密连接 (SSL)"
                   aria-describedby={error ? "sql-database-ssl-enabled-error" : undefined}
                 />
               </Field>
@@ -620,7 +620,7 @@ const SqlDatabaseFields = ({
           render={({ field, fieldState: { error } }) => (
             <Field data-invalid={Boolean(error)}>
               <FieldLabel htmlFor="sql-database-ca">
-                CA (SSL) <span className="font-normal text-muted">(optional)</span>
+                CA (SSL) <span className="font-normal text-muted">（可选）</span>
               </FieldLabel>
               <SecretInput
                 {...field}
@@ -640,10 +640,10 @@ const SqlDatabaseFields = ({
           render={({ field, fieldState: { error } }) => (
             <Field orientation="horizontal" data-invalid={Boolean(error)}>
               <FieldContent>
-                <FieldTitle>SSL Reject Unauthorized</FieldTitle>
+                <FieldTitle>SSL 拒绝未授权</FieldTitle>
                 <FieldFeedback
                   id="sql-database-ssl-reject-feedback"
-                  description="Verify the server certificate against the supplied certificate authorities. Disable this option when using a self-signed certificate."
+                  description="根据提供的证书颁发机构验证服务器证书。使用自签名证书时请禁用此选项。"
                   error={error?.message}
                 />
               </FieldContent>
@@ -652,7 +652,7 @@ const SqlDatabaseFields = ({
                 checked={field.value ?? true}
                 onBlur={field.onBlur}
                 onCheckedChange={field.onChange}
-                aria-label="SSL Reject Unauthorized"
+                aria-label="SSL 拒绝未授权"
                 aria-describedby="sql-database-ssl-reject-feedback"
               />
             </Field>
@@ -669,7 +669,7 @@ const SqlDatabaseFields = ({
 
 export const sqlDatabaseDynamicSecretProvider = defineDynamicSecretProvider({
   provider: DynamicSecretProviders.SqlDatabase,
-  label: "SQL Database",
+  label: "SQL 数据库",
   customRenderer: {
     reasons: SQL_DATABASE_CUSTOM_RENDERER_REASONS,
     Component: SqlDatabaseFields

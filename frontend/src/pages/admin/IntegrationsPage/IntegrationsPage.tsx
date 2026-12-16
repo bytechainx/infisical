@@ -15,8 +15,8 @@ export const IntegrationsPage = () => {
         <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
           <PageHeader
             scope="instance"
-            title="Integrations"
-            description="Manage integrations for your Infisical instance."
+            title="集成"
+            description="管理您的 Infisical 实例的集成。"
           />
           <IntegrationsPageForm />
         </div>

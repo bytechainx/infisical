@@ -24,36 +24,36 @@ export const DiscoveryDetailsSection = ({ discovery }: Props) => {
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
-        <CardDescription>Discovery job configuration</CardDescription>
+        <CardTitle>详情</CardTitle>
+        <CardDescription>发现任务配置</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{discovery.name}</DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Type</DetailLabel>
+            <DetailLabel>类型</DetailLabel>
             <DetailValue>
               {PKI_DISCOVERY_TYPE_MAP[discovery.discoveryType]?.name ?? discovery.discoveryType}
             </DetailValue>
           </Detail>
           {discovery.description && (
             <Detail>
-              <DetailLabel>Description</DetailLabel>
+              <DetailLabel>描述</DetailLabel>
               <DetailValue>{discovery.description}</DetailValue>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Status</DetailLabel>
+            <DetailLabel>状态</DetailLabel>
             <DetailValue>
               {getDiscoveryStatusBadge(discovery.lastScanStatus, discovery.isActive)}
             </DetailValue>
           </Detail>
           {discovery.lastScanMessage && (
             <Detail>
-              <DetailLabel>Last Scan Result</DetailLabel>
+              <DetailLabel>上次扫描结果</DetailLabel>
               <DetailValue className="text-sm text-warning">
                 {discovery.lastScanMessage}
               </DetailValue>
@@ -61,39 +61,39 @@ export const DiscoveryDetailsSection = ({ discovery }: Props) => {
           )}
           {discovery.gatewayName && (
             <Detail>
-              <DetailLabel>Gateway</DetailLabel>
+              <DetailLabel>网关</DetailLabel>
               <DetailValue>{discovery.gatewayName}</DetailValue>
             </Detail>
           )}
           {discovery.gatewayPoolName && (
             <Detail>
-              <DetailLabel>Gateway Pool</DetailLabel>
+              <DetailLabel>网关池</DetailLabel>
               <DetailValue>{discovery.gatewayPoolName}</DetailValue>
             </Detail>
           )}
           <Detail>
-            <DetailLabel>Last Scanned</DetailLabel>
+            <DetailLabel>上次扫描时间</DetailLabel>
             <DetailValue>
               {discovery.lastScannedAt
                 ? format(new Date(discovery.lastScannedAt), "MMM dd, yyyy HH:mm")
-                : "Never"}
+                : "从不"}
             </DetailValue>
           </Detail>
           <Detail>
-            <DetailLabel>Auto-Scan</DetailLabel>
+            <DetailLabel>自动扫描</DetailLabel>
             <DetailValue>
               {discovery.isAutoScanEnabled ? (
-                <Badge variant="success">Enabled</Badge>
+                <Badge variant="success">已启用</Badge>
               ) : (
-                <Badge variant="neutral">Disabled</Badge>
+                <Badge variant="neutral">已禁用</Badge>
               )}
             </DetailValue>
           </Detail>
           {discovery.isAutoScanEnabled && discovery.scanIntervalDays && (
             <Detail>
-              <DetailLabel>Scan Interval</DetailLabel>
+              <DetailLabel>扫描间隔</DetailLabel>
               <DetailValue>
-                Every {discovery.scanIntervalDays} day{discovery.scanIntervalDays > 1 ? "s" : ""}
+                每 {discovery.scanIntervalDays} 天{discovery.scanIntervalDays > 1 ? "s" : ""}
               </DetailValue>
             </Detail>
           )}

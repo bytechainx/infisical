@@ -88,7 +88,7 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
 
     if (response.status === CertificateRevocationStatus.PendingApproval) {
       createNotification({
-        text: "Revocation request submitted. The certificate isn't revoked until the request is approved.",
+        text: "吊销请求已提交。在请求获得批准前，证书不会被吊销。",
         type: "success"
       });
       return;
@@ -96,7 +96,7 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
 
     if (response.crlWarning) {
       createNotification({
-        title: "Certificate revoked, CRL not regenerated",
+        title: "证书已吊销，但未重新生成 CRL",
         text: response.crlWarning,
         type: "warning"
       });
@@ -104,7 +104,7 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
     }
 
     createNotification({
-      text: "Successfully revoked certificate",
+      text: "证书吊销成功",
       type: "success"
     });
   };
@@ -119,11 +119,11 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
     >
       <DialogContent isPending={isSubmitting}>
         <DialogHeader>
-          <DialogTitle>Revoke Certificate</DialogTitle>
+          <DialogTitle>吊销证书</DialogTitle>
           <DialogDescription>
             {isRevocationApprovalRequired
-              ? "Submitting creates an approval request. The certificate isn't revoked until it's approved."
-              : "Mark this certificate as revoked."}
+              ? "提交后将创建一个审批请求。在请求获批前，证书不会被吊销。"
+              : "将此证书标记为已吊销。"}
           </DialogDescription>
         </DialogHeader>
         <form className="flex min-h-0 flex-1 flex-col gap-6" onSubmit={handleSubmit(onFormSubmit)}>
@@ -135,7 +135,7 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
                 defaultValue={CrlReason.UNSPECIFIED}
                 render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor={revocationReasonId}>Revocation Reason</FieldLabel>
+                    <FieldLabel htmlFor={revocationReasonId}>吊销原因</FieldLabel>
                     <Select
                       value={field.value}
                       name={field.name}
@@ -149,7 +149,7 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
                         className="w-full"
                         isError={Boolean(error)}
                       >
-                        <SelectValue placeholder="Select a revocation reason" />
+                        <SelectValue placeholder="选择吊销原因" />
                       </SelectTrigger>
                       <SelectContent>
                         {crlReasons.map(({ label, value }) => (
@@ -168,11 +168,11 @@ export const CertificateRevocationModal = ({ popUp, handlePopUpToggle }: Props) 
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="ghost">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button variant="danger" type="submit" isPending={isSubmitting}>
-              {isRevocationApprovalRequired ? "Request Revocation" : "Revoke"}
+              {isRevocationApprovalRequired ? "请求吊销" : "撤销"}
             </Button>
           </DialogFooter>
         </form>

@@ -65,21 +65,21 @@ export const SshDynamicSecretCreateForm = ({ onCompleted, ...props }: Props) => 
       >
         <DialogContent className="w-2xl">
           <DialogHeader>
-            <DialogTitle>Certificate Authentication Setup</DialogTitle>
+            <DialogTitle>证书认证设置</DialogTitle>
             <DialogDescription>
-              Configure the target host to trust certificates issued by this dynamic secret.
+              配置目标主机以信任此动态密钥颁发的证书。
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-4">
             <div>
-              <p className="mb-2 text-sm text-accent">Run this command on the target host:</p>
+              <p className="mb-2 text-sm text-accent">在目标主机上运行此命令：</p>
               <div className="flex gap-2">
                 <Input value={setupCommand} readOnly />
                 <CopyButton value={setupCommand} ariaLabel="Copy setup command" />
               </div>
             </div>
             <div>
-              <p className="mb-2 text-sm text-accent">Or install the CA public key manually:</p>
+              <p className="mb-2 text-sm text-accent">或手动安装 CA 公钥：</p>
               <div className="flex gap-2">
                 <Input type="password" value={caPublicKey ?? ""} readOnly />
                 <CopyButton value={caPublicKey ?? ""} ariaLabel="Copy CA public key" />
@@ -88,7 +88,7 @@ export const SshDynamicSecretCreateForm = ({ onCompleted, ...props }: Props) => 
           </div>
           <DialogFooter>
             <Button type="button" onClick={closeSetup}>
-              Close
+              关闭
             </Button>
           </DialogFooter>
         </DialogContent>

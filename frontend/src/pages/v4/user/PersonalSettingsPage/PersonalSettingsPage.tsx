@@ -13,8 +13,8 @@ import { GeneralTab } from "./GeneralTab";
 type Tab = "general" | "authentication";
 
 const tabs: { value: Tab; label: string }[] = [
-  { value: "general", label: "General" },
-  { value: "authentication", label: "Authentication" }
+  { value: "general", label: "常规" },
+  { value: "authentication", label: "认证" }
 ];
 
 export const PersonalSettingsPage = () => {
@@ -23,13 +23,13 @@ export const PersonalSettingsPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Personal settings" />
+      <PageTitle title="个人设置" />
       <Stack gap={24}>
         <PageHeader
-          title="Personal settings"
+          title="个人设置"
           tabs={
             <Tabs
-              label="Personal settings sections"
+              label="个人设置板块"
               value={search.selectedTab}
               onValueChange={(next) =>
                 navigate({

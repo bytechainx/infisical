@@ -39,7 +39,7 @@ export const UserGroupsRow = ({ group, handlePopUpOpen }: Props) => {
                 });
               }}
             >
-              Unassign from Group
+              从用户组取消分配
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

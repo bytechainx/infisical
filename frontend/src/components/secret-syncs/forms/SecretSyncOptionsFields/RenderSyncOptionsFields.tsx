@@ -23,9 +23,9 @@ export const RenderSyncOptionsFields = () => {
         <Field className="mb-4">
           <Field orientation="horizontal">
             <FieldContent>
-              <Label htmlFor="render-auto-redeploy-services">Auto-redeploy services on sync</Label>
+              <Label htmlFor="render-auto-redeploy-services">同步时自动重新部署服务</Label>
               <FieldDescription>
-                Services are automatically redeployed when secrets change.
+                密钥变更时将自动重新部署服务。
               </FieldDescription>
             </FieldContent>
             <Toggle

@@ -13,11 +13,11 @@ export const CircleCISyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Organization</DetailLabel>
+        <DetailLabel>组织</DetailLabel>
         <DetailValue>{orgName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{projectName}</DetailValue>
       </Detail>
     </>

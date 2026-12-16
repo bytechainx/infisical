@@ -125,7 +125,7 @@ const EditIdentityDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Edit project identity</DialogTitle>
+          <DialogTitle>编辑项目身份</DialogTitle>
         </DialogHeader>
         <form
           id="edit-project-identity"
@@ -155,10 +155,10 @@ const EditIdentityDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={submitted && !name.trim() ? "Required" : undefined}>
+            <Field label="名称" error={submitted && !name.trim() ? "Required" : undefined}>
               <Input
                 autoFocus
-                placeholder="Machine 1"
+                placeholder="机器 1"
                 autoComplete="off"
                 name="project-identity-name"
                 value={name}
@@ -166,21 +166,21 @@ const EditIdentityDialog = ({
                 onChange={(event) => setName(event.target.value)}
               />
             </Field>
-            <Switch label="Delete protection" checked={protection} onChange={setProtection} />
+            <Switch label="删除保护" checked={protection} onChange={setProtection} />
             <Stack gap={8}>
-              <span className={styles.sectionLabel}>Metadata</span>
+              <span className={styles.sectionLabel}>元数据</span>
               <div className={styles.metadataBox} data-empty={metadata.length ? undefined : ""}>
                 {metadata.length === 0
-                  ? "No metadata entries. Select add entry below to add one."
+                  ? "暂无元数据条目。请选择下方的“添加条目”来添加。"
                   : metadata.map((entry, index) => (
                       <div key={entry.id} className={styles.metadataRow}>
                         <div className={styles.metadataField}>
                           <Field
-                            label={index === 0 ? "Key" : undefined}
+                            label={index === 0 ? "密钥" : undefined}
                             error={submitted && !entry.key.trim() ? "Required" : undefined}
                           >
                             <Input
-                              aria-label="Key"
+                              aria-label="密钥"
                               value={entry.key}
                               invalid={submitted && !entry.key.trim()}
                               onChange={(event) => setEntry(entry.id, { key: event.target.value })}
@@ -189,11 +189,11 @@ const EditIdentityDialog = ({
                         </div>
                         <div className={styles.metadataField}>
                           <Field
-                            label={index === 0 ? "Value" : undefined}
+                            label={index === 0 ? "值" : undefined}
                             error={submitted && !entry.value.trim() ? "Required" : undefined}
                           >
                             <Input
-                              aria-label="Value"
+                              aria-label="值"
                               value={entry.value}
                               invalid={submitted && !entry.value.trim()}
                               onChange={(event) =>
@@ -214,7 +214,7 @@ const EditIdentityDialog = ({
                               )
                             }
                           >
-                            Remove metadata entry
+                            移除元数据条目
                           </Button>
                         </div>
                       </div>
@@ -233,7 +233,7 @@ const EditIdentityDialog = ({
                     ])
                   }
                 >
-                  Add entry
+                  添加条目
                 </Button>
               </div>
             </Stack>
@@ -245,10 +245,10 @@ const EditIdentityDialog = ({
             disabledReason={pending ? "Wait for the update to finish" : undefined}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            取消
           </Button>
           <Button variant="accent" type="submit" form="edit-project-identity" loading={pending}>
-            Update
+            更新
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -272,10 +272,10 @@ const DetailsCard = ({
   return (
     <Card
       variant="framed"
-      title="Details"
+      title="详情"
       action={
         isOrgIdentity ? undefined : (
-          <EditDetailsButton label="Edit machine identity" allowed={canEdit} onClick={onEdit} />
+          <EditDetailsButton label="编辑机器身份" allowed={canEdit} onClick={onEdit} />
         )
       }
     >
@@ -286,7 +286,7 @@ const DetailsCard = ({
           ["Name", identity.name],
           [
             "ID",
-            <CopyValue key="id" value={identity.id} label="Copy machine identity ID">
+            <CopyValue key="id" value={identity.id} label="复制机器身份 ID">
               <code>{identity.id}</code>
             </CopyValue>
           ],
@@ -342,12 +342,12 @@ const DetailsCard = ({
                   identity.hasDeleteProtection ? (
                     <Badge key="protection" tone="ok">
                       <Icon name="check" />
-                      Enabled
+                      已启用
                     </Badge>
                   ) : (
                     <Badge key="protection" tone="outline">
                       <Icon icon={BanIcon} />
-                      Disabled
+                      已禁用
                     </Badge>
                   )
                 ]
@@ -361,20 +361,20 @@ const DetailsCard = ({
 const OrgManagedAuthCard = ({ identity }: { identity: Identity }) => {
   const { permission } = useOrgPermission();
   return (
-    <Card variant="framed" title="Authentication">
-      <Alert tone="info" title="Machine identity managed by organization">
+    <Card variant="framed" title="认证">
+      <Alert tone="info" title="由组织托管的机器身份">
         {permission.can(OrgPermissionIdentityActions.Read, OrgPermissionSubjects.Identity) ? (
           <>
-            {"To make changes, "}
+            {"如需更改，"}
             <Button variant="link" asChild>
               <RouteLink href={accessLinks.orgIdentity(identity.orgId, identity.id)}>
-                go to organization access control
+                前往组织访问控制
               </RouteLink>
             </Button>
             .
           </>
         ) : (
-          "Ask an organization admin to make changes."
+          "请联系组织管理员进行更改。"
         )}
       </Alert>
     </Card>
@@ -430,12 +430,12 @@ export const ProjectIdentityDetail = () => {
     { label: accessLabel(scope.projectType, "machine identities"), link: go.link(listHref) }
   ];
 
-  if (permissionPending || isPending) return <PageLoader label="Loading machine identity" />;
+  if (permissionPending || isPending) return <PageLoader label="正在加载机器身份" />;
 
   if (!permission.can(ProjectPermissionIdentityActions.Read, ProjectPermissionSub.Identity))
     return (
       <Stack gap={24}>
-        <PageHeader breadcrumb={breadcrumb} title="Machine identity" />
+        <PageHeader breadcrumb={breadcrumb} title="机器身份" />
         <AccessRestricted
           missing={[
             projectPermission(ProjectPermissionIdentityActions.Read, ProjectPermissionSub.Identity)
@@ -447,8 +447,8 @@ export const ProjectIdentityDetail = () => {
   if (!membership)
     return (
       <Stack gap={24}>
-        <PageHeader breadcrumb={breadcrumb} title="Machine identity" />
-        <EmptyState icon="search" title="Machine identity not found" />
+        <PageHeader breadcrumb={breadcrumb} title="机器身份" />
+        <EmptyState icon="search" title="未找到机器身份" />
       </Stack>
     );
 
@@ -473,7 +473,7 @@ export const ProjectIdentityDetail = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" iconRight="more">
-                  Options
+                  选项
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -482,19 +482,19 @@ export const ProjectIdentityDetail = () => {
                     if (await copyText(identity.id))
                       toast({
                         tone: "neutral",
-                        title: "Machine identity ID copied to clipboard"
+                        title: "机器身份 ID 已复制到剪贴板"
                       });
                   }}
                 >
                   <Icon name="copy" />
-                  Copy machine identity ID
+                  复制机器身份 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={canAssume ? undefined : RESTRICTED}
                   onSelect={() => setAssuming(true)}
                 >
                   <Icon name="user" />
-                  Assume privileges
+                  临时提权
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -506,8 +506,8 @@ export const ProjectIdentityDetail = () => {
                 >
                   {isProjectIdentity ? <Icon name="trash" /> : <Icon icon={UserRoundXIcon} />}
                   {isProjectIdentity
-                    ? "Delete machine identity"
-                    : `Remove from ${accessNoun(scope.projectType)}`}
+                    ? "删除机器身份"
+                    : `从 ${accessNoun(scope.projectType)} 中移除`}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

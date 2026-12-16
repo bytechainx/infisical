@@ -804,7 +804,7 @@ export const SecretEditTableRow = ({
         if (isTaken) {
           createNotification({
             type: "error",
-            text: "A secret with this name already exists"
+            text: "已存在同名密钥"
           });
           effectiveKeyDirty = false;
           isKeyCheckPending = false;
@@ -1006,13 +1006,13 @@ export const SecretEditTableRow = ({
       }
       attempt.flow({ ...flow, phase: "clipboard-written" });
       setIsCopied(true);
-      createNotification({ type: "success", text: "Copied secret to clipboard" });
+      createNotification({ type: "success", text: "已将密钥复制到剪贴板" });
     } catch (e) {
       attempt.flow({ ...flow, phase: "failed" });
       console.error(e);
       createNotification({
         type: "error",
-        text: "Failed to fetch secret value."
+        text: "获取密钥值失败。"
       });
     }
   };
@@ -1056,7 +1056,7 @@ export const SecretEditTableRow = ({
       } else {
         createNotification({
           type: "success",
-          text: `Multi-line encoding ${skipMultilineEncoding ? "disabled" : "enabled"}`
+          text: `多行编码 ${skipMultilineEncoding ? "disabled" : "enabled"}`
         });
       }
     } catch (error) {
@@ -1374,7 +1374,7 @@ export const SecretEditTableRow = ({
       if (error || !data) {
         createNotification({
           type: "error",
-          text: "Failed to fetch secret value. Please try again."
+          text: "获取密钥值失败，请重试。"
         });
         return;
       }
@@ -1474,7 +1474,7 @@ export const SecretEditTableRow = ({
               readOnly={
                 isPendingDelete || isImportedSecret || isManagedSecret || !canEditSecretValue
               }
-              placeholder="Secret name"
+              placeholder="密钥名称"
               isError={Boolean(error)}
               {...field}
               value={field.value ?? ""}
@@ -1565,7 +1565,7 @@ export const SecretEditTableRow = ({
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
             <IconButton
-              aria-label="Annotate secret"
+              aria-label="批注密钥"
               tabIndex={-1}
               variant={isSingleEnvView ? "ghost-muted" : "ghost"}
               size={isSingleEnvView ? "2xs" : "xs"}
@@ -1582,7 +1582,7 @@ export const SecretEditTableRow = ({
             </IconButton>
           </DropdownMenuTrigger>
         </TooltipTrigger>
-        <TooltipContent>Annotate</TooltipContent>
+        <TooltipContent>批注</TooltipContent>
       </Tooltip>
       <DropdownMenuContent
         align={isSingleEnvView ? "start" : "end"}
@@ -1594,11 +1594,11 @@ export const SecretEditTableRow = ({
         }}
       >
         <DropdownMenuLabel>
-          {isSingleEnvView ? "Annotate" : <>Annotate in {environmentName}</>}
+          {isSingleEnvView ? "批注" : <>批注于 {environmentName}</>}
         </DropdownMenuLabel>
         <DropdownMenuItem className="px-2.5 py-1.5" onClick={() => setPendingAnnotation("comment")}>
           <MessageSquareIcon className={twMerge(comment && "text-project")} />
-          {comment ? "Edit Comment" : "Add Comment"}
+          {comment ? "编辑评论" : "添加评论"}
         </DropdownMenuItem>
         <Tooltip open={!canReadTags ? undefined : false}>
           <TooltipTrigger className="block w-full">
@@ -1608,10 +1608,10 @@ export const SecretEditTableRow = ({
               onClick={() => setPendingAnnotation("tags")}
             >
               <TagsIcon className={twMerge(visibleTags.length > 0 && "text-project")} />
-              {visibleTags.length > 0 ? "Edit Tags" : "Add Tags"}
+              {visibleTags.length > 0 ? "编辑标签" : "添加标签"}
             </DropdownMenuItem>
           </TooltipTrigger>
-          <TooltipContent side="right">Access Denied</TooltipContent>
+          <TooltipContent side="right">访问被拒绝</TooltipContent>
         </Tooltip>
         <Tooltip open={!secretId || isPendingCreate ? undefined : false}>
           <TooltipTrigger className="block w-full">
@@ -1621,17 +1621,17 @@ export const SecretEditTableRow = ({
               onClick={() => setPendingAnnotation("reminder")}
             >
               <BellIcon className={twMerge(reminder && "text-project")} />
-              {reminder ? "Edit Reminder" : "Add Reminder"}
+              {reminder ? "编辑提醒" : "添加提醒"}
             </DropdownMenuItem>
           </TooltipTrigger>
-          <TooltipContent side="right">Create Secret to Add Reminder</TooltipContent>
+          <TooltipContent side="right">创建密钥以添加提醒</TooltipContent>
         </Tooltip>
         <DropdownMenuItem
           className="px-2.5 py-1.5"
           onClick={() => setPendingAnnotation("metadata")}
         >
           <CodeXmlIcon className={twMerge(metadataCount > 0 && "text-project")} />
-          {metadataCount > 0 ? "Edit Metadata" : "Add Metadata"}
+          {metadataCount > 0 ? "编辑元数据" : "添加元数据"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -1707,9 +1707,9 @@ export const SecretEditTableRow = ({
       <Sheet open={isReminderOpen} onOpenChange={setIsReminderOpen}>
         <SheetContent className="flex h-full max-h-full flex-col gap-y-0">
           <SheetHeader className="border-b">
-            <SheetTitle>{reminder ? "Edit Reminder" : "Add Reminder"}</SheetTitle>
+            <SheetTitle>{reminder ? "编辑提醒" : "添加提醒"}</SheetTitle>
             <SheetDescription>
-              Notify the channels below when {secretName} in {environmentName} is due for rotation.
+              在以下情况下通知下方渠道 {secretName} 在 {environmentName} 已到期，需要轮换。
             </SheetDescription>
           </SheetHeader>
           {secretId && isReminderOpen && (
@@ -1729,7 +1729,7 @@ export const SecretEditTableRow = ({
         <Tooltip open={isCommentOpen ? false : undefined}>
           <TooltipTrigger asChild>
             <IconButton
-              aria-label="View secret comment"
+              aria-label="查看密钥评论"
               variant="ghost-muted"
               size="2xs"
               onClick={() => {
@@ -1748,7 +1748,7 @@ export const SecretEditTableRow = ({
         <Tooltip open={isTagOpen ? false : undefined}>
           <TooltipTrigger asChild>
             <IconButton
-              aria-label="View secret tags"
+              aria-label="查看密钥标签"
               variant="ghost-muted"
               size="2xs"
               onClick={() => {
@@ -1767,7 +1767,7 @@ export const SecretEditTableRow = ({
         <Tooltip>
           <TooltipTrigger asChild>
             <IconButton
-              aria-label="View secret reminder"
+              aria-label="查看密钥提醒"
               variant="ghost-muted"
               size="2xs"
               onClick={() => {
@@ -1777,14 +1777,14 @@ export const SecretEditTableRow = ({
               <BellIcon />
             </IconButton>
           </TooltipTrigger>
-          <TooltipContent>Rotation reminder</TooltipContent>
+          <TooltipContent>轮换提醒</TooltipContent>
         </Tooltip>
       )}
       {metadataCount > 0 && (
         <Tooltip open={isMetadataOpen ? false : undefined}>
           <TooltipTrigger asChild>
             <IconButton
-              aria-label="View secret metadata"
+              aria-label="查看密钥元数据"
               variant="ghost-muted"
               size="2xs"
               onClick={() => {
@@ -1795,7 +1795,7 @@ export const SecretEditTableRow = ({
             </IconButton>
           </TooltipTrigger>
           <TooltipContent>
-            {metadataCount} metadata {metadataCount === 1 ? "entry" : "entries"}
+            {metadataCount} 元数据 {metadataCount === 1 ? "条目" : "条目"}
           </TooltipContent>
         </Tooltip>
       )}
@@ -1807,8 +1807,8 @@ export const SecretEditTableRow = ({
       <ConfirmationAlertDialog
         isOpen={isModalOpen}
         onOpenChange={setIsModalOpen}
-        title={`Are you sure you want to delete ${secretName}?`}
-        description="This will permanently remove the secret from this environment. This action cannot be undone."
+        title={`确定要删除 ${secretName} 吗？`}
+        description="这将从此环境中永久移除该密钥。此操作无法撤销。"
         confirmKey={secretName}
         confirmLabel="Delete Secret"
         isPending={isDeleting}
@@ -1822,8 +1822,8 @@ export const SecretEditTableRow = ({
               <EyeOffIcon className="my-1.5 size-4 shrink-0 text-secret" />
             </TooltipTrigger>
             <TooltipContent>
-              You do not have access to view the current value
-              {canEditSecretValue && !isManagedSecret ? ", but you can set a new one" : "."}
+              您无权查看当前值
+              {canEditSecretValue && !isManagedSecret ? "，但您可以设置一个新的" : "."}
             </TooltipContent>
           </Tooltip>
         )}
@@ -1885,7 +1885,7 @@ export const SecretEditTableRow = ({
                       <WrapTextIcon className="size-3.5" />
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent>Multi-line encoding disabled</TooltipContent>
+                  <TooltipContent>已禁用多行编码</TooltipContent>
                 </Tooltip>
               )}
             </div>
@@ -1907,7 +1907,7 @@ export const SecretEditTableRow = ({
           >
             <Badge variant="danger">
               <BanIcon className="size-3.5" />
-              Secret share revoked
+              已撤销密钥共享
             </Badge>
           </div>
         )}
@@ -1974,7 +1974,7 @@ export const SecretEditTableRow = ({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <IconButton
-                      aria-label="Save pending secret changes"
+                      aria-label="保存待定密钥更改"
                       variant="ghost"
                       className="size-7 border-0 hover:text-success"
                       size="xs"
@@ -1984,7 +1984,7 @@ export const SecretEditTableRow = ({
                       <SaveIcon />
                     </IconButton>
                   </TooltipTrigger>
-                  <TooltipContent>Save pending changes</TooltipContent>
+                  <TooltipContent>保存待处理更改</TooltipContent>
                 </Tooltip>
               )}
             </ProjectPermissionCan>
@@ -1993,7 +1993,7 @@ export const SecretEditTableRow = ({
             <Tooltip>
               <TooltipTrigger asChild>
                 <IconButton
-                  aria-label="Discard pending secret changes"
+                  aria-label="放弃待处理的密钥更改"
                   variant="ghost"
                   className="size-7 border-0 hover:text-danger"
                   size="xs"
@@ -2002,7 +2002,7 @@ export const SecretEditTableRow = ({
                   <Undo2Icon />
                 </IconButton>
               </TooltipTrigger>
-              <TooltipContent>Discard pending changes</TooltipContent>
+              <TooltipContent>放弃待处理更改</TooltipContent>
             </Tooltip>
           )}
           <Tooltip>
@@ -2017,7 +2017,7 @@ export const SecretEditTableRow = ({
                 })}
               >
                 <IconButton
-                  aria-label="Edit secret value"
+                  aria-label="编辑密钥值"
                   variant="ghost"
                   size="xs"
                   className="size-7 border-0"
@@ -2036,20 +2036,20 @@ export const SecretEditTableRow = ({
             </TooltipTrigger>
             <TooltipContent>
               {isPendingDelete
-                ? "Discard Pending Changes First"
+                ? "请先放弃待保存的更改"
                 : isImportedSecret
-                  ? "Cannot Edit Imported Secret"
+                  ? "无法编辑导入的密钥"
                   : isHoneyTokenSecret
-                    ? "Honey token secrets are managed by Infisical and can't be edited"
+                    ? "蜜罐令牌密钥由 Infisical 管理，无法编辑"
                     : isRotatedSecret
-                      ? "Rotated secrets are managed by their secret rotation and can't be edited"
+                      ? "已轮换的密钥由其密钥轮换任务管理，无法编辑"
                       : revokedProjectFolderGrant
-                        ? "This secret share was revoked, so it can't be edited"
+                        ? "此密钥共享已被吊销，因此无法编辑"
                         : (isCreatable ? !canCreate : !canEditSecretValue)
-                          ? "Access Denied"
+                          ? "访问被拒绝"
                           : isCreatable
-                            ? "Add Value"
-                            : "Edit Value"}
+                            ? "添加值"
+                            : "编辑值"}
             </TooltipContent>
           </Tooltip>
           {!secretValueHidden && !isCreatable && secretHasReference && (
@@ -2065,7 +2065,7 @@ export const SecretEditTableRow = ({
           <Tooltip>
             <TooltipTrigger asChild>
               <IconButton
-                aria-label="Copy secret value"
+                aria-label="复制密钥值"
                 variant="ghost"
                 size="xs"
                 className="size-7 border-0"
@@ -2082,11 +2082,11 @@ export const SecretEditTableRow = ({
             <TooltipContent>
               {!canCopySecret
                 ? canReadSecretValue
-                  ? "No Secret Value"
-                  : "Access Denied"
+                  ? "无密钥值"
+                  : "访问被拒绝"
                 : isCopied
-                  ? "Copied"
-                  : "Copy Secret"}
+                  ? "已复制"
+                  : "复制密钥"}
             </TooltipContent>
           </Tooltip>
           {!isSingleEnvView && annotateMenu}
@@ -2095,7 +2095,7 @@ export const SecretEditTableRow = ({
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
                   <IconButton
-                    aria-label="More secret actions"
+                    aria-label="更多密钥操作"
                     variant="ghost"
                     size="xs"
                     className="size-7 border-0"
@@ -2104,14 +2104,14 @@ export const SecretEditTableRow = ({
                   </IconButton>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent>Secret Actions</TooltipContent>
+              <TooltipContent>密钥操作</TooltipContent>
             </Tooltip>
             <DropdownMenuContent
               align="end"
               className="min-w-[200px] [&_[data-variant=default]]:text-foreground [&_svg:not([class*='size-'])]:!size-3"
               onCloseAutoFocus={(e) => e.preventDefault()}
             >
-              <DropdownMenuLabel className="px-2.5 py-0.5 text-[10px]">Insights</DropdownMenuLabel>
+              <DropdownMenuLabel className="px-2.5 py-0.5 text-[10px]">洞察</DropdownMenuLabel>
               <Tooltip open={!canReadSecretValue || !secretId || isEmpty ? undefined : false}>
                 <TooltipTrigger className="block w-full">
                   <DropdownMenuItem
@@ -2120,11 +2120,11 @@ export const SecretEditTableRow = ({
                     isDisabled={!canReadSecretValue || !secretId || isEmpty}
                   >
                     <WorkflowIcon />
-                    Secret References
+                    密钥引用
                   </DropdownMenuItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
-                  {!canReadSecretValue ? "Access Denied" : "Create Secret to View References"}
+                  {!canReadSecretValue ? "访问被拒绝" : "创建密钥以查看引用"}
                 </TooltipContent>
               </Tooltip>
               <ProjectPermissionCan
@@ -2152,17 +2152,17 @@ export const SecretEditTableRow = ({
                         }
                       >
                         <HistoryIcon />
-                        Version History
+                        版本历史
                       </DropdownMenuItem>
                     </TooltipTrigger>
                     <TooltipContent side="left">
                       {isPendingBatchChange
-                        ? "Discard Pending Changes First"
+                        ? "请先放弃待保存的更改"
                         : !isAllowed
-                          ? "Access Denied"
+                          ? "访问被拒绝"
                           : isImportedSecret
-                            ? "Cannot View Version History for Imported Secret"
-                            : "Create Secret to View History"}
+                            ? "无法查看导入密钥的版本历史"
+                            : "创建密钥以查看历史记录"}
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -2185,20 +2185,20 @@ export const SecretEditTableRow = ({
                     }
                   >
                     <UsersIcon />
-                    View Access
+                    查看访问权限
                   </DropdownMenuItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
                   {isPendingBatchChange
-                    ? "Discard Pending Changes First"
+                    ? "请先放弃待保存的更改"
                     : isImportedSecret
-                      ? "Cannot View Access for Imported Secret"
-                      : "Create Secret to View Access"}
+                      ? "无法查看导入密钥的访问权限"
+                      : "创建密钥以查看访问权限"}
                 </TooltipContent>
               </Tooltip>
 
               <div className="my-1" />
-              <DropdownMenuLabel className="px-2.5 py-0.5 text-[10px]">Manage</DropdownMenuLabel>
+              <DropdownMenuLabel className="px-2.5 py-0.5 text-[10px]">管理</DropdownMenuLabel>
               <Tooltip
                 open={
                   isPendingDelete || isCreatable || isImportedSecret || !canEditSecretValue
@@ -2221,16 +2221,16 @@ export const SecretEditTableRow = ({
                     className="px-2.5 py-1.5"
                   >
                     <WrapTextIcon />
-                    Multi-line Encoding
+                    多行编码
                   </DropdownMenuCheckboxItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
                   {isImportedSecret
-                    ? "Cannot Edit Multi-line Encoding on Imported Secret"
+                    ? "无法编辑导入密钥的多行编码"
                     : isCreatable
-                      ? "Create Secret to Edit Multi-line Encoding"
+                      ? "创建密钥以编辑多行编码"
                       : !canEditSecretValue
-                        ? "Access Denied"
+                        ? "访问被拒绝"
                         : ""}
                 </TooltipContent>
               </Tooltip>
@@ -2258,21 +2258,21 @@ export const SecretEditTableRow = ({
                     }
                   >
                     <GitBranchIcon />
-                    Add Override
+                    添加覆盖项
                   </DropdownMenuItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
                   {isPendingBatchChange
-                    ? "Discard Pending Changes First"
+                    ? "请先放弃待保存的更改"
                     : !canCreatePersonalOverride
-                      ? "Access Denied"
+                      ? "访问被拒绝"
                       : isOverride
-                        ? "Override Already Exists"
+                        ? "覆盖已存在"
                         : isImportedSecret
-                          ? "Cannot Override Imported Secret"
+                          ? "无法覆盖导入的密钥"
                           : isCreatable
-                            ? "Create Secret First"
-                            : "Add Personal Override"}
+                            ? "请先创建密钥"
+                            : "添加个人覆盖"}
                 </TooltipContent>
               </Tooltip>
               <Tooltip
@@ -2308,19 +2308,19 @@ export const SecretEditTableRow = ({
                       } else {
                         createNotification({
                           type: "error",
-                          title: "Failed to fetch secret value",
-                          text: (error as Error)?.message ?? "Please try again later"
+                          title: "获取密钥值失败",
+                          text: (error as Error)?.message ?? "请稍后重试"
                         });
                       }
                     }}
                   >
                     <ForwardIcon />
-                    Share Secret
+                    共享密钥
                   </DropdownMenuItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
                   {isPendingBatchChange
-                    ? "Discard Pending Changes First"
+                    ? "请先放弃待保存的更改"
                     : getTooltipContentForSecretSharing()}
                 </TooltipContent>
               </Tooltip>
@@ -2345,21 +2345,21 @@ export const SecretEditTableRow = ({
                     }
                   >
                     <CopyPlus />
-                    Copy Secret
+                    复制密钥
                   </DropdownMenuItem>
                 </TooltipTrigger>
                 <TooltipContent side="left">
                   {isPendingBatchChange
-                    ? "Discard Pending Changes First"
+                    ? "请先放弃待保存的更改"
                     : !canDuplicateSecret
-                      ? "Access Denied"
+                      ? "访问被拒绝"
                       : isCreatable
-                        ? "Create Secret First"
+                        ? "请先创建密钥"
                         : isHoneyTokenSecret
-                          ? "Cannot Copy Honey Token Secret"
+                          ? "无法复制蜜罐令牌密钥"
                           : isRotatedSecret
-                            ? "Cannot Copy Rotated Secret"
-                            : "Copy Secret"}
+                            ? "无法复制轮换密钥"
+                            : "复制密钥"}
                 </TooltipContent>
               </Tooltip>
 
@@ -2396,21 +2396,21 @@ export const SecretEditTableRow = ({
                         variant="danger"
                       >
                         <TrashIcon />
-                        Delete Secret
+                        删除密钥
                       </DropdownMenuItem>
                     </TooltipTrigger>
                     <TooltipContent side="left">
                       {isPendingBatchChange
-                        ? "Discard Pending Changes First"
+                        ? "请先放弃待保存的更改"
                         : isHoneyTokenSecret
-                          ? "Cannot Delete Honey Token Secret"
+                          ? "无法删除蜜罐令牌密钥"
                           : isRotatedSecret
-                            ? "Cannot Delete Rotated Secret"
+                            ? "无法删除轮换密钥"
                             : isImportedSecret
-                              ? "Cannot Delete Imported Secret"
+                              ? "无法删除导入的密钥"
                               : isCreatable
-                                ? "No Secret to Delete"
-                                : "Delete"}
+                                ? "无密钥可删除"
+                                : "删除"}
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -2422,9 +2422,9 @@ export const SecretEditTableRow = ({
       <Dialog open={isSecretReferenceOpen} onOpenChange={setIsSecretReferenceOpen}>
         <DialogContent className="max-w-3xl" onOpenAutoFocus={(e) => e.preventDefault()}>
           <DialogHeader>
-            <DialogTitle>Secret Reference Details</DialogTitle>
+            <DialogTitle>密钥引用详情</DialogTitle>
             <DialogDescription>
-              Visual breakdown of secrets referenced by this secret.
+              此密钥所引用密钥的可视化明细。
             </DialogDescription>
           </DialogHeader>
           <SecretReferenceTree
@@ -2452,8 +2452,8 @@ export const SecretEditTableRow = ({
           }}
         >
           <SheetHeader>
-            <SheetTitle>Edit Secret</SheetTitle>
-            <SheetDescription>Update this secret in {environmentName}.</SheetDescription>
+            <SheetTitle>编辑密钥</SheetTitle>
+            <SheetDescription>在以下位置更新此密钥： {environmentName}.</SheetDescription>
           </SheetHeader>
           {valueEditDraft?.scope === valueEditScope && (
             <CreateSecretForm
@@ -2481,14 +2481,14 @@ export const SecretEditTableRow = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your unsaved changes to this secret will be lost."
+        title="放弃更改？"
+        description="您对此密钥未保存的更改将会丢失。"
       />
       <Sheet open={isVersionHistoryOpen} onOpenChange={setIsVersionHistoryOpen}>
         <SheetContent onOpenAutoFocus={(e) => e.preventDefault()} className="gap-y-0" side="right">
           <SheetHeader>
-            <SheetTitle>Version History</SheetTitle>
-            <SheetDescription>Audit secret history and rollback changes</SheetDescription>
+            <SheetTitle>版本历史</SheetTitle>
+            <SheetDescription>审计密钥历史记录并回滚更改</SheetDescription>
           </SheetHeader>
           <div className="bg-container p-4 text-foreground">
             <p className="truncate">{secretName}</p>
@@ -2516,9 +2516,9 @@ export const SecretEditTableRow = ({
           side="right"
         >
           <SheetHeader>
-            <SheetTitle>Secret Access Insights</SheetTitle>
+            <SheetTitle>密钥访问洞察</SheetTitle>
             <SheetDescription>
-              View and manage user, group, and machine identity access to this secret
+              查看和管理用户、用户组和机器身份对此密钥的访问权限
             </SheetDescription>
           </SheetHeader>
           <div className="bg-container p-4 text-foreground">
@@ -2548,10 +2548,9 @@ export const SecretEditTableRow = ({
             <AlertDialogMedia>
               <SaveIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Update this secret?</AlertDialogTitle>
+            <AlertDialogTitle>确定要更新此密钥吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This secret is referenced by other secrets in your project. Saving these changes will
-              update everywhere it&apos;s referenced.
+              您项目中的其他密钥引用了此密钥。保存这些更改将同步更新所有引用处。
             </AlertDialogDescription>
           </AlertDialogHeader>
           {importedBy && importedBy.length > 0 && (
@@ -2563,7 +2562,7 @@ export const SecretEditTableRow = ({
           )}
           <AlertDialogConfirmationField />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="project"
               onClick={(e) => {
@@ -2571,7 +2570,7 @@ export const SecretEditTableRow = ({
                 handleEditSecret(popUp?.editSecret?.data);
               }}
             >
-              Save Changes
+              保存更改
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

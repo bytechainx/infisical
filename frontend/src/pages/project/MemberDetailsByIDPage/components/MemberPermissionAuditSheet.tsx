@@ -43,22 +43,22 @@ export const MemberPermissionAuditSheet = ({
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent className="flex h-full flex-col gap-y-0 p-0 sm:max-w-6xl">
           <SheetHeader className="border-b">
-            <SheetTitle>Permission Audit</SheetTitle>
-            <SheetDescription>Review effective access for {targetName}</SheetDescription>
+            <SheetTitle>权限审计</SheetTitle>
+            <SheetDescription>查看以下对象的有效访问权限： {targetName}</SheetDescription>
           </SheetHeader>
           <div className="p-4">
             <Alert variant="danger">
               <CircleAlertIcon />
-              <AlertTitle>Could not load permission audit</AlertTitle>
+              <AlertTitle>无法加载权限审计</AlertTitle>
               <AlertDescription>
-                <span>Retry to load this user&apos;s effective permissions.</span>
+                <span>重试以加载此用户的有效权限。</span>
                 <Button
                   size="xs"
                   variant="danger"
                   onClick={() => refetchPermissionAudit().catch(() => undefined)}
                 >
                   <RefreshCwIcon />
-                  Retry
+                  重试
                 </Button>
               </AlertDescription>
             </Alert>

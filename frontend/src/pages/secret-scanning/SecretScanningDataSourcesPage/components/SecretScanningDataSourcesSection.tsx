@@ -204,8 +204,8 @@ export const SecretScanningDataSourcesSection = () => {
             <EmptyMedia variant="icon">
               <SearchIcon />
             </EmptyMedia>
-            <EmptyTitle>No data sources match your filters</EmptyTitle>
-            <EmptyDescription>Try a different search term or platform filter.</EmptyDescription>
+            <EmptyTitle>没有匹配筛选条件的数据源</EmptyTitle>
+            <EmptyDescription>请尝试其他搜索词或平台筛选条件。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       );
@@ -217,9 +217,9 @@ export const SecretScanningDataSourcesSection = () => {
           <EmptyMedia variant="icon">
             <DatabaseIcon />
           </EmptyMedia>
-          <EmptyTitle>No data sources yet</EmptyTitle>
+          <EmptyTitle>暂无数据源</EmptyTitle>
           <EmptyDescription>
-            Add a data source to start scanning it for leaked secrets.
+            添加数据源以开始扫描泄露的密钥。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -231,11 +231,11 @@ export const SecretScanningDataSourcesSection = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Data Sources
+            数据源
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/secret-scanning/overview" />
           </CardTitle>
           <CardDescription>
-            Connect third-party services to scan them for leaked secrets.
+            连接第三方服务以扫描其中泄露的密钥。
           </CardDescription>
           <CardAction>
             <ProjectPermissionCan
@@ -256,7 +256,7 @@ export const SecretScanningDataSourcesSection = () => {
                   }}
                 >
                   <PlusIcon />
-                  Add Data Source
+                  添加数据源
                 </Button>
               )}
             </ProjectPermissionCan>
@@ -269,20 +269,20 @@ export const SecretScanningDataSourcesSection = () => {
               <InputGroupInput
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search data sources..."
+                placeholder="搜索数据源..."
               />
             </InputGroup>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <IconButton
-                  aria-label="Filter data sources"
+                  aria-label="筛选数据源"
                   variant={typeFilter.length ? "project" : "outline"}
                 >
                   <FilterIcon />
                 </IconButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Filter by Platform</DropdownMenuLabel>
+                <DropdownMenuLabel>按平台筛选</DropdownMenuLabel>
                 {availableTypes.map((type) => {
                   const { name, image } = SECRET_SCANNING_DATA_SOURCE_MAP[type];
 
@@ -298,13 +298,13 @@ export const SecretScanningDataSourcesSection = () => {
                         setPage(1);
                       }}
                     >
-                      <ProviderIcon alt={`${name} data source`} icon={image} className="size-4" />
+                      <ProviderIcon alt={`${name} 数据源`} icon={image} className="size-4" />
                       {name}
                     </DropdownMenuCheckboxItem>
                   );
                 })}
                 {!availableTypes.length && (
-                  <DropdownMenuItem isDisabled>No Data Sources Configured</DropdownMenuItem>
+                  <DropdownMenuItem isDisabled>未配置数据源</DropdownMenuItem>
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
@@ -317,12 +317,12 @@ export const SecretScanningDataSourcesSection = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Type</TableHead>
+                  <TableHead>类型</TableHead>
                   {renderSortableHead(DataSourcesOrderBy.Name, "Name", "w-1/3")}
-                  <TableHead>Resources</TableHead>
+                  <TableHead>资源</TableHead>
                   {renderSortableHead(DataSourcesOrderBy.Findings, "Unresolved Findings")}
                   {renderSortableHead(DataSourcesOrderBy.LastScan, "Last Scan")}
-                  <TableHead>Status</TableHead>
+                  <TableHead>状态</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>

@@ -16,9 +16,9 @@ export const UserAuditLogsSection = withPermission(
       subscription?.auditLogs && (
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>Audit Logs</CardTitle>
+            <CardTitle>审计日志</CardTitle>
             <CardDescription>
-              Review this user&apos;s activity across the organization.
+              查看该用户在整个组织中的活动。
             </CardDescription>
           </CardHeader>
           <CardContent>

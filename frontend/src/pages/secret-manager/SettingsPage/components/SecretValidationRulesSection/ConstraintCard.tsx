@@ -77,7 +77,7 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
             {CONSTRAINT_TYPE_LABELS[constraintType]}
           </span>
         </div>
-        <IconButton aria-label="Remove constraint" variant="danger" size="xs" onClick={onRemove}>
+        <IconButton aria-label="移除约束" variant="danger" size="xs" onClick={onRemove}>
           <TrashIcon className="size-3.5" />
         </IconButton>
       </div>
@@ -95,13 +95,13 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
               <div className="border-t border-border pt-3">
                 <Field orientation="horizontal">
                   <FieldContent>
-                    <FieldTitle>Other secrets in scope</FieldTitle>
+                    <FieldTitle>作用域内的其他密钥</FieldTitle>
                     <FieldDescription>
-                      Reject values currently used by other secrets in this rule&apos;s scope
+                      拒绝此规则作用域内其他密钥当前正在使用的值
                     </FieldDescription>
                   </FieldContent>
                   <Toggle
-                    aria-label="Check the new value against other secrets in this rule's scope"
+                    aria-label="对照此规则作用域内的其他密钥检查新值"
                     checked={Boolean(value)}
                     onCheckedChange={onChange}
                     variant="project"
@@ -118,12 +118,12 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
               <div className="mt-3 flex flex-col gap-3 border-t border-border pt-3">
                 <Field orientation="horizontal" data-invalid={Boolean(error)}>
                   <FieldContent>
-                    <FieldTitle>This secret&apos;s previous versions</FieldTitle>
-                    <FieldDescription>Reject values this secret held before</FieldDescription>
+                    <FieldTitle>此密钥的历史版本</FieldTitle>
+                    <FieldDescription>拒绝此密钥之前曾使用过的值</FieldDescription>
                     <FieldError errors={[error]} />
                   </FieldContent>
                   <Toggle
-                    aria-label="Check the new value against this secret's previous versions"
+                    aria-label="对照此密钥的先前版本检查新值"
                     checked={Boolean(value)}
                     onCheckedChange={onChange}
                     variant="project"
@@ -143,11 +143,10 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
                             </TooltipTrigger>
                             <TooltipContent side="left" align="start" className="max-w-xs">
                               <p className="text-sm">
-                                How many of the secret&apos;s own previous versions the new value
-                                must differ from.
+                                新值必须与该密钥自身多少个先前版本不同。
                               </p>
                               <p className="mt-2 text-xs text-muted">
-                                Maximum: {MAX_PREVENT_VALUE_REUSE_VERSIONS} versions
+                                最大值： {MAX_PREVENT_VALUE_REUSE_VERSIONS} 版本
                               </p>
                             </TooltipContent>
                           </Tooltip>
@@ -180,7 +179,7 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
         <div className="mt-3 grid grid-cols-2 gap-3">
           {isGeneratedCredentialRule ? (
             <Field>
-              <FieldLabel htmlFor={appliesToId}>Applies to</FieldLabel>
+              <FieldLabel htmlFor={appliesToId}>应用于</FieldLabel>
               <Input
                 id={appliesToId}
                 value="Generated Password"
@@ -194,7 +193,7 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
               name={`enforcement.constraints.${index}.appliesTo`}
               render={({ field: { value, onChange } }) => (
                 <Field>
-                  <FieldLabel htmlFor={appliesToId}>Applies to</FieldLabel>
+                  <FieldLabel htmlFor={appliesToId}>应用于</FieldLabel>
                   <Select value={value} onValueChange={onChange}>
                     <SelectTrigger id={appliesToId}>
                       <SelectValue />
@@ -204,13 +203,13 @@ export const ConstraintCard = ({ index, onRemove }: Props) => {
                         value={ConstraintTarget.SecretKey}
                         disabled={otherTargets.has(ConstraintTarget.SecretKey)}
                       >
-                        Secret Key
+                        密钥
                       </SelectItem>
                       <SelectItem
                         value={ConstraintTarget.SecretValue}
                         disabled={otherTargets.has(ConstraintTarget.SecretValue)}
                       >
-                        Secret Value
+                        密钥值
                       </SelectItem>
                     </SelectContent>
                   </Select>

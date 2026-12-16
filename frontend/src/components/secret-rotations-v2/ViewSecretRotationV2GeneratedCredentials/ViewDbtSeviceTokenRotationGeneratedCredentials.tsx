@@ -19,22 +19,22 @@ export const ViewDbtServiceTokenRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Token Name">{activeCredentials?.tokenName}</CredentialDisplay>
-          <CredentialDisplay label="Token ID">
+          <CredentialDisplay label="令牌名称">{activeCredentials?.tokenName}</CredentialDisplay>
+          <CredentialDisplay label="令牌 ID">
             {(activeCredentials?.tokenId || "")?.toString()}
           </CredentialDisplay>
-          <CredentialDisplay label="Service Token">
+          <CredentialDisplay label="服务令牌">
             {activeCredentials?.serviceToken}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Token Name">{inactiveCredentials?.tokenName}</CredentialDisplay>
-          <CredentialDisplay label="Token ID">
+          <CredentialDisplay label="令牌名称">{inactiveCredentials?.tokenName}</CredentialDisplay>
+          <CredentialDisplay label="令牌 ID">
             {(inactiveCredentials?.tokenId || "")?.toString()}
           </CredentialDisplay>
-          <CredentialDisplay label="Service Token">
+          <CredentialDisplay label="服务令牌">
             {inactiveCredentials?.serviceToken}
           </CredentialDisplay>
         </>

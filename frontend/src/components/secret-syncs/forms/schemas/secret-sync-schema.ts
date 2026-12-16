@@ -120,7 +120,7 @@ export const SecretSyncUnionSchema = z.discriminatedUnion("destination", [
 
 const FailureAlertChannelsSchema = z
   .array(channelFormSchema)
-  .min(1, "At least one channel is required");
+  .min(1, "至少需要一个渠道");
 
 type TSavedFailureAlert = {
   enabled: boolean;

@@ -17,6 +17,6 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ requiresSetup: undefined })]
   },
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Services" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "服务" }] };
   }
 });

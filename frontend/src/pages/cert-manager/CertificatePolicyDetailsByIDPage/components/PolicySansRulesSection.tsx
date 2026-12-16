@@ -34,14 +34,13 @@ export const PolicySansRulesSection = ({ policy }: Props) => {
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Subject Alternative Names</CardTitle>
-        <CardDescription>Constraints on SAN entries in issued certificates</CardDescription>
+        <CardTitle>使用者备用名称</CardTitle>
+        <CardDescription>对所签发证书中 SAN 条目的约束</CardDescription>
       </CardHeader>
       <CardContent>
         {entries.length === 0 ? (
           <p className="text-sm text-muted">
-            No subject alternative names are allowed. Certificates issued under this policy cannot
-            include any SANs.
+            不允许任何主题备用名称。基于此策略签发的证书不能包含任何 SAN。
           </p>
         ) : (
           <DetailGroup>
@@ -55,17 +54,17 @@ export const PolicySansRulesSection = ({ policy }: Props) => {
                   {formatSANType(rule.type as CertSubjectAlternativeNameType)}
                 </div>
                 <RuleList
-                  label="Allowed"
+                  label="允许"
                   values={rule.allowed}
                   formatter={formatRequestReferenceValue}
                 />
                 <RuleList
-                  label="Required"
+                  label="必填"
                   values={rule.required}
                   formatter={formatRequestReferenceValue}
                 />
                 <RuleList
-                  label="Denied"
+                  label="已拒绝"
                   values={rule.denied}
                   formatter={formatRequestReferenceValue}
                 />

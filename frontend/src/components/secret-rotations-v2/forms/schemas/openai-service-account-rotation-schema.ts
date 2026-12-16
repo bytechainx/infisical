@@ -10,18 +10,18 @@ export const OpenAIServiceAccountRotationSchema = z
   .object({
     type: z.literal(SecretRotation.OpenAIServiceAccount),
     parameters: z.object({
-      projectId: z.string().trim().min(1, "Project required"),
+      projectId: z.string().trim().min(1, "项目为必填项"),
       name: z
         .string()
         .trim()
-        .min(1, "Service account name required")
+        .min(1, "必须填写服务账户名称")
         .max(
           OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH,
-          `Service account name must be ${OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH} characters or fewer`
+          `服务账户名称不得超过 ${OPENAI_SERVICE_ACCOUNT_NAME_MAX_LENGTH} 个字符`
         )
     }),
     secretsMapping: z.object({
-      apiKey: z.string().trim().min(1, "API Key secret name required")
+      apiKey: z.string().trim().min(1, "必须填写 API 密钥名称")
     })
   })
   .merge(BaseSecretRotationSchema);

@@ -64,13 +64,13 @@ const formSchema = z.object({
     .object({
       identityId: z.string().uuid(),
       identityName: z.string(),
-      roles: z.array(z.string()).min(1, "At least one role is required")
+      roles: z.array(z.string()).min(1, "至少需要一个角色")
     })
     .array(),
   projectManagedIdentities: z
     .object({
       name: z.string().trim().min(1),
-      roles: z.array(z.string()).min(1, "At least one role is required")
+      roles: z.array(z.string()).min(1, "至少需要一个角色")
     })
     .array()
 });
@@ -89,13 +89,13 @@ const addOrgIdentityFormSchema = z.object({
         name: z.string()
       })
     )
-    .min(1, "Select at least one role")
+    .min(1, "请至少选择一个角色")
 });
 
 type TAddOrgIdentityForm = z.infer<typeof addOrgIdentityFormSchema>;
 
 const addProjectIdentityFormSchema = z.object({
-  name: z.string().trim().min(1, "Name is required"),
+  name: z.string().trim().min(1, "名称为必填项"),
   roles: z
     .array(
       z.object({
@@ -103,7 +103,7 @@ const addProjectIdentityFormSchema = z.object({
         name: z.string()
       })
     )
-    .min(1, "Select at least one role")
+    .min(1, "请至少选择一个角色")
 });
 
 type TAddProjectIdentityForm = z.infer<typeof addProjectIdentityFormSchema>;
@@ -178,7 +178,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
     });
 
     createNotification({
-      text: "Project template identities updated successfully",
+      text: "项目模板身份更新成功",
       type: "success"
     });
   };
@@ -303,10 +303,9 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
       <form onSubmit={handleSubmit(onFormSubmit)}>
         <Card>
           <CardHeader>
-            <CardTitle>Project Machine Identities</CardTitle>
+            <CardTitle>项目机器身份</CardTitle>
             <CardDescription>
-              Add machine identities that will be automatically added to projects created from this
-              template.
+              添加将自动加入到基于此模板创建的项目中的机器身份。
             </CardDescription>
             <CardAction>
               <OrgPermissionCan
@@ -318,11 +317,11 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                     {isAllowed && isDirty && (
                       <>
                         <Button onClick={handleDiscard} variant="ghost" type="button">
-                          Discard
+                          放弃
                         </Button>
                         <Button type="submit" variant="outline">
                           <Save className="size-4" />
-                          Save Changes
+                          保存更改
                         </Button>
                       </>
                     )}
@@ -333,7 +332,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                       type="button"
                     >
                       <Plus className="size-4" />
-                      Add Machine Identity
+                      添加机器身份
                     </Button>
                   </div>
                 )}
@@ -353,9 +352,9 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Identity</TableHead>
-                    <TableHead>Roles</TableHead>
-                    <TableHead className="w-40">Managed By</TableHead>
+                    <TableHead>身份</TableHead>
+                    <TableHead>角色</TableHead>
+                    <TableHead className="w-40">管理者</TableHead>
                     <TableHead className="w-16" />
                   </TableRow>
                 </TableHeader>
@@ -408,7 +407,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                                       getOptionValue={(option) => option.slug}
                                       getOptionKeywords={(option) => [option.slug]}
                                       getOptionLabel={(option) => option.name}
-                                      placeholder="Select roles..."
+                                      placeholder="选择角色..."
                                       searchAriaLabel="Search roles"
                                     />
                                     {error?.message && <FieldError>{error.message}</FieldError>}
@@ -422,7 +421,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                       <TableCell className="py-2">
                         <Badge variant={item.type === "project" ? "project" : "org"}>
                           {item.type === "project" ? <ProjectIcon /> : <OrgIcon />}
-                          {item.type === "project" ? "Project" : "Organization"}
+                          {item.type === "project" ? "项目" : "组织"}
                         </Badge>
                       </TableCell>
                       <TableCell className="py-2">
@@ -442,7 +441,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                                 }}
                                 variant="ghost-muted"
                                 size="xs"
-                                aria-label="Remove identity"
+                                aria-label="移除身份"
                                 isDisabled={!isAllowed}
                               >
                                 <Trash2 className="size-4" />
@@ -458,7 +457,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
             ) : (
               <Empty className="border border-dashed">
                 <EmptyHeader>
-                  <EmptyTitle>No machine identities assigned to this template</EmptyTitle>
+                  <EmptyTitle>尚未向此模板分配机器身份</EmptyTitle>
                 </EmptyHeader>
               </Empty>
             )}
@@ -469,9 +468,9 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
       <Dialog open={isAddIdentityModalOpen} onOpenChange={setIsAddIdentityModalOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>Add Machine Identity to Template</DialogTitle>
+            <DialogTitle>将机器身份添加到模板</DialogTitle>
             <DialogDescription>
-              Create a new machine identity or assign an existing one
+              创建新的机器身份或分配现有机器身份
             </DialogDescription>
           </DialogHeader>
           <div className="mb-4 flex items-center justify-center gap-x-2">
@@ -481,9 +480,9 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
               className="w-3/4"
             >
               <TabsList variant="filled" className="w-full">
-                <TabsTrigger value={String(AddIdentityType.CreateNew)}>Create New</TabsTrigger>
+                <TabsTrigger value={String(AddIdentityType.CreateNew)}>新建</TabsTrigger>
                 <TabsTrigger value={String(AddIdentityType.AssignExisting)}>
-                  Assign Existing
+                  分配已有
                 </TabsTrigger>
               </TabsList>
             </Tabs>
@@ -493,24 +492,19 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
               </TooltipTrigger>
               <TooltipContent className="max-w-sm" side="right" align="start">
                 <p className="mb-2 text-label">
-                  You can add machine identities to your template in one of two ways:
+                  您可以通过以下两种方式之一向模板添加机器身份：
                 </p>
                 <ul className="ml-3.5 flex list-disc flex-col gap-y-4">
                   <li className="text-foreground-secondary">
-                    <strong className="font-medium text-foreground">Create New</strong> - Define a
-                    new machine identity that will be created when a project is made from this
-                    template.
+                    <strong className="font-medium text-foreground">新建</strong> - 定义一个将在基于此模板创建项目时同步创建的新机器身份。
                     <p className="mt-2">
-                      This method is recommended for autonomous teams that need to manage machine
-                      identity authentication at the project level.
+                      对于需要在项目级别管理机器身份认证的自治团队，推荐使用此方式。
                     </p>
                   </li>
                   <li>
-                    <strong className="font-medium text-foreground">Assign Existing</strong> -
-                    Assign an existing machine identity from your organization.
+                    <strong className="font-medium text-foreground">分配已有</strong> - 从您的组织中分配一个现有的机器身份。
                     <p className="mt-2">
-                      This method is recommended for organizations that need to maintain centralized
-                      control.
+                      对于需要维持集中控制的组织，推荐使用此方式。
                     </p>
                   </li>
                 </ul>
@@ -524,11 +518,11 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                 name="name"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel>Name</FieldLabel>
+                    <FieldLabel>名称</FieldLabel>
                     <Input
                       {...field}
                       autoFocus
-                      placeholder="Machine Identity 1"
+                      placeholder="机器身份 1"
                       autoComplete="off"
                       name="project-template-identity-name"
                     />
@@ -541,7 +535,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                 name="roles"
                 render={({ field }) => (
                   <Field>
-                    <FieldLabel>Select roles</FieldLabel>
+                    <FieldLabel>选择角色</FieldLabel>
                     <Combobox
                       multiple
                       options={availableRoles}
@@ -550,7 +544,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                       getOptionValue={(option) => option.slug}
                       getOptionKeywords={(option) => [option.slug]}
                       getOptionLabel={(option) => option.name}
-                      placeholder="Select roles..."
+                      placeholder="选择角色..."
                       searchAriaLabel="Search roles"
                     />
                     {addProjectIdentityErrors.roles?.message && (
@@ -561,7 +555,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
               />
               <DialogFooter className="mt-4">
                 <Button type="button" variant="ghost" onClick={handleCloseAddIdentityModal}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   size="sm"
@@ -569,7 +563,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                   variant="project"
                   isDisabled={!projectIdentityName || selectedProjectRolesInModal.length === 0}
                 >
-                  Add to Template
+                  添加到模板
                 </Button>
               </DialogFooter>
             </form>
@@ -581,13 +575,13 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                 name="selectedIdentity"
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel>Machine Identity</FieldLabel>
+                    <FieldLabel>机器身份</FieldLabel>
                     <Combobox
                       value={value}
                       isClearable={false}
                       onValueChange={onChange}
                       isLoading={isSearchingIdentities}
-                      placeholder="Select machine identity..."
+                      placeholder="选择机器身份..."
                       searchAriaLabel="Search machine identities"
                       autoFocus
                       options={availableOrgIdentities}
@@ -604,7 +598,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                 name="roles"
                 render={({ field }) => (
                   <Field className="mt-4">
-                    <FieldLabel>Select roles</FieldLabel>
+                    <FieldLabel>选择角色</FieldLabel>
                     <Combobox
                       multiple
                       options={availableRoles}
@@ -613,7 +607,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                       getOptionValue={(option) => option.slug}
                       getOptionKeywords={(option) => [option.slug]}
                       getOptionLabel={(option) => option.name}
-                      placeholder="Select roles..."
+                      placeholder="选择角色..."
                       searchAriaLabel="Search roles"
                     />
                     {addOrgIdentityErrors.roles?.message && (
@@ -624,7 +618,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
               />
               <DialogFooter className="mt-4">
                 <Button type="button" variant="ghost" onClick={handleCloseAddIdentityModal}>
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   size="sm"
@@ -632,7 +626,7 @@ export const ProjectTemplateIdentitiesSection = ({ projectTemplate }: Props) => 
                   variant="project"
                   isDisabled={!selectedOrgIdentity || selectedOrgRolesInModal.length === 0}
                 >
-                  Assign to Template
+                  分配到模板
                 </Button>
               </DialogFooter>
             </form>

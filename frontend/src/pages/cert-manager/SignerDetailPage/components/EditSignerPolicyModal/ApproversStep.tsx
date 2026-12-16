@@ -30,31 +30,31 @@ export const ApproversStep = ({
   onUpdateStep
 }: Props) => (
   <>
-    <h2 className="text-xl font-normal text-foreground">Approval policy</h2>
+    <h2 className="text-xl font-normal text-foreground">审批策略</h2>
     <p className="mt-1 mb-4 text-sm text-label">
-      Add approvers if signing should require approval. Otherwise members can sign directly.
+      如果签名需要审批，请添加审批人；否则成员可直接签名。
     </p>
 
     <div className="mb-4 flex items-start justify-between gap-4">
       <div>
-        <p className="text-sm font-semibold text-foreground">Approves</p>
+        <p className="text-sm font-semibold text-foreground">批准</p>
         <p className="mt-0.5 text-xs text-label">
-          Approvals run in order. Each step needs the listed number of approvers to approve.
+          审批按顺序执行。每个步骤都需要达到所列数量的审批人批准。
         </p>
       </div>
       <Button variant="outline" size="sm" onClick={onAddStep}>
         <PlusIcon className="h-3.5 w-3.5" />
-        <span>Add step</span>
+        <span>添加步骤</span>
       </Button>
     </div>
 
     {steps.length === 0 ? (
       <div className="flex flex-col items-center gap-2 rounded-md border border-dashed border-border-subtle p-8 text-center">
         <ShieldIcon className="h-5 w-5 text-surface-selected" />
-        <p className="text-sm text-label">No approval steps. Members can sign directly.</p>
+        <p className="text-sm text-label">无审批步骤。成员可直接签名。</p>
         <Button variant="outline" size="sm" onClick={onAddStep}>
           <PlusIcon className="h-3.5 w-3.5" />
-          <span>Add a step</span>
+          <span>添加步骤</span>
         </Button>
       </div>
     ) : (
@@ -72,7 +72,7 @@ export const ApproversStep = ({
                   {idx + 1}
                 </div>
                 <Input
-                  placeholder="Step name (e.g. Engineering lead)"
+                  placeholder="步骤名称（例如：工程主管）"
                   value={s.name}
                   onChange={(e) => onUpdateStep(s.key, { name: e.target.value })}
                   className="flex-1"
@@ -80,7 +80,7 @@ export const ApproversStep = ({
                 <IconButton
                   variant="ghost"
                   size="sm"
-                  aria-label="Remove step"
+                  aria-label="移除步骤"
                   onClick={() => onRemoveStep(s.key)}
                 >
                   <XIcon className="h-4 w-4" />
@@ -89,7 +89,7 @@ export const ApproversStep = ({
               <FieldGroup className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
                 <div className="md:col-span-2">
                   <Field>
-                    <FieldLabel htmlFor={`edit-signer-approvers-${s.key}`}>Approvers</FieldLabel>
+                    <FieldLabel htmlFor={`edit-signer-approvers-${s.key}`}>审批人</FieldLabel>
                     <FieldContent>
                       <Combobox
                         id={`edit-signer-approvers-${s.key}`}
@@ -103,15 +103,15 @@ export const ApproversStep = ({
                         onValueChange={(approvers) => {
                           onUpdateStep(s.key, { approvers });
                         }}
-                        placeholder="Pick approvers from members..."
-                        emptyMessage="No eligible members"
+                        placeholder="从成员中选择审批人..."
+                        emptyMessage="无符合条件的成员"
                       />
-                      <FieldDescription>Approvers must already be members.</FieldDescription>
+                      <FieldDescription>审批人必须已是成员。</FieldDescription>
                     </FieldContent>
                   </Field>
                 </div>
                 <Field>
-                  <FieldLabel>Required</FieldLabel>
+                  <FieldLabel>必填</FieldLabel>
                   <FieldContent>
                     <Input
                       type="number"
@@ -132,7 +132,7 @@ export const ApproversStep = ({
 
         <p className="flex items-center gap-1.5 text-xs text-muted">
           <InfoIcon className="h-3.5 w-3.5" />
-          You can add or change approvers any time.
+          您可以随时添加或更改审批人。
         </p>
       </div>
     )}

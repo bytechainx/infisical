@@ -27,18 +27,18 @@ type SlackDraft = {
 const NOTIFICATIONS = [
   {
     key: "secretRequest",
-    title: "Secret approval requests",
-    description: "Send a notification when a secret approval request is opened."
+    title: "密钥审批请求",
+    description: "当密钥审批请求发起时发送通知。"
   },
   {
     key: "accessRequest",
-    title: "Access requests",
-    description: "Send a notification when an access request is opened."
+    title: "访问请求",
+    description: "当访问请求发起时发送通知。"
   },
   {
     key: "secretSyncError",
-    title: "Secret sync errors",
-    description: "Send a notification when a secret sync fails."
+    title: "密钥同步错误",
+    description: "密钥同步失败时发送通知。"
   }
 ] as const;
 
@@ -104,10 +104,10 @@ const SlackEditor = ({
       onSubmit={submit}
     >
       {hasIntegrations ? (
-        <Field wide label="Slack integration" error={integrationError}>
+        <Field wide label="Slack 集成" error={integrationError}>
           <Combobox
-            label="Slack integration"
-            placeholder="Select an integration"
+            label="Slack 集成"
+            placeholder="选择集成"
             value={draft.integrationId}
             invalid={Boolean(integrationError)}
             options={integrations.map((entry) => ({ value: entry.id, label: entry.slug }))}
@@ -138,10 +138,10 @@ const SlackEditor = ({
               }
             />
             {draft[key].enabled && (
-              <Field wide label="Slack channels">
+              <Field wide label="Slack 频道">
                 <MultiSelect
-                  label="Slack channels"
-                  placeholder={channels.isPending ? "Loading channels" : "Select channels"}
+                  label="Slack 频道"
+                  placeholder={channels.isPending ? "正在加载渠道" : "选择频道"}
                   options={channelOptions}
                   value={draft[key].channels}
                   onChange={(next) =>

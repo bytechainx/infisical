@@ -17,9 +17,9 @@ export const CERTIFICATE_IMPORT_LINKAGE: Partial<
   [CaType.INTERNAL]: { reference: null },
   [CaType.DIGICERT]: {
     reference: {
-      label: "Order ID",
+      label: "订单 ID",
       placeholder: "e.g. 2081714",
-      description: "Found under Orders in DigiCert CertCentral.",
+      description: "可在 DigiCert CertCentral 的 Orders 下找到。",
       invalidMessage: "Enter the DigiCert order ID for this certificate, for example 2081714",
       hasLiveOptions: true,
       optionsPlaceholder: "Select an order...",

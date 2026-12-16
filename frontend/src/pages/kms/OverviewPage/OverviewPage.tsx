@@ -14,8 +14,8 @@ export const OverviewPage = () => {
         <div className="mx-auto mb-6 w-full max-w-8xl">
           <PageHeader
             scope={ProjectType.KMS}
-            title="Project Overview"
-            description="Manage keys and perform cryptographic operations."
+            title="项目概览"
+            description="管理密钥并执行加密操作。"
           />
           <ProjectPermissionCan
             renderGuardBanner

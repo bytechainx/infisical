@@ -63,7 +63,7 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
       if (!(await copyToClipboardOrNotify(policyId))) return;
       setIsIdCopied.on();
       createNotification({
-        text: "Policy ID copied to clipboard",
+        text: "策略 ID 已复制到剪贴板",
         type: "info"
       });
 
@@ -92,9 +92,9 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No existing certificate policies</EmptyTitle>
+          <EmptyTitle>暂无现有证书策略</EmptyTitle>
           <EmptyDescription>
-            Create a policy to set the rules your certificates must follow when issued.
+            创建策略以设置颁发证书时必须遵循的规则。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -105,8 +105,8 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Created</TableHead>
+          <TableHead>名称</TableHead>
+          <TableHead>已创建</TableHead>
           <TableHead className="w-5" />
         </TableRow>
       </TableHeader>
@@ -141,7 +141,7 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
             <TableCell className="text-right" data-row-interactive>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <IconButton variant="ghost" size="xs" aria-label="Policy actions">
+                  <IconButton variant="ghost" size="xs" aria-label="策略操作">
                     <MoreHorizontalIcon />
                   </IconButton>
                 </DropdownMenuTrigger>
@@ -153,7 +153,7 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
                     }}
                   >
                     {isIdCopied ? <CheckIcon /> : <CopyIcon />}
-                    Copy Policy ID
+                    复制策略 ID
                   </DropdownMenuItem>
                   <ProjectPermissionCan
                     I={ProjectPermissionCertificatePolicyActions.Edit}
@@ -170,7 +170,7 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
                           }}
                         >
                           <PencilIcon />
-                          Edit Policy
+                          编辑策略
                         </DropdownMenuItem>
                       )
                     }
@@ -191,7 +191,7 @@ export const PolicyList = ({ onEditPolicy, onDeletePolicy }: Props) => {
                           }}
                         >
                           <Trash2Icon />
-                          Delete Policy
+                          删除策略
                         </DropdownMenuItem>
                       )
                     }

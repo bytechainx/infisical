@@ -65,8 +65,7 @@ export const DuplicateGroupList = ({ groups }: Props) => {
                     <div className="flex items-center gap-2">
                       <LockIcon className="size-3.5 text-muted" />
                       <span className="text-sm text-foreground">
-                        <span className="font-medium">{group.secrets.length} secrets</span> share an
-                        identical value
+                        <span className="font-medium">{group.secrets.length} 密钥</span> 共享相同的值
                       </span>
                     </div>
                     <Badge
@@ -84,10 +83,10 @@ export const DuplicateGroupList = ({ groups }: Props) => {
                   <Table containerClassName="rounded-t-none overflow-x-hidden">
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="w-[22%]">Project</TableHead>
-                        <TableHead className="w-[28%]">Secret Key</TableHead>
-                        <TableHead className="w-[20%]">Environment</TableHead>
-                        <TableHead>Path</TableHead>
+                        <TableHead className="w-[22%]">项目</TableHead>
+                        <TableHead className="w-[28%]">密钥</TableHead>
+                        <TableHead className="w-[20%]">环境</TableHead>
+                        <TableHead>路径</TableHead>
                         <TableHead variant="action" />
                       </TableRow>
                     </TableHeader>

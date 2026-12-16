@@ -59,7 +59,7 @@ export const SecretSyncDetailsFields = () => {
         name="name"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel htmlFor="sync-name">Name</FieldLabel>
+            <FieldLabel htmlFor="sync-name">名称</FieldLabel>
             <Input
               id="sync-name"
               value={value ?? ""}
@@ -70,7 +70,7 @@ export const SecretSyncDetailsFields = () => {
               autoComplete="off"
               name="sync-name"
             />
-            {!error && <FieldDescription>Must be slug-friendly.</FieldDescription>}
+            {!error && <FieldDescription>必须符合 slug 格式要求。</FieldDescription>}
             <FieldError errors={[error]} />
           </Field>
         )}
@@ -81,13 +81,13 @@ export const SecretSyncDetailsFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel htmlFor="sync-description">
-              Description <span className="text-muted">(optional)</span>
+              描述 <span className="text-muted">（可选）</span>
             </FieldLabel>
             <TextArea
               id="sync-description"
               value={value ?? ""}
               onChange={onChange}
-              placeholder="Describe the purpose of this sync..."
+              placeholder="描述此同步的用途..."
               isError={Boolean(error)}
               className="resize-none"
               rows={4}

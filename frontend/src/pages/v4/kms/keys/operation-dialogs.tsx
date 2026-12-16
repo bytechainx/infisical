@@ -94,7 +94,7 @@ const OperationDialog = ({
               <Inline gap={8} justify="end">
                 {done ? (
                   <Button variant="primary" type="button" onClick={onClose}>
-                    Close
+                    关闭
                   </Button>
                 ) : (
                   <>
@@ -104,7 +104,7 @@ const OperationDialog = ({
                       disabledReason={pending ? "Wait for the operation to finish" : undefined}
                       onClick={requestDiscard}
                     >
-                      Cancel
+                      取消
                     </Button>
                     <Button variant="accent" type="submit" loading={pending}>
                       {submitLabel}
@@ -129,7 +129,7 @@ const EncodedSwitch = ({
   onChange: (checked: boolean) => void;
 }) => (
   <Switch
-    label="Data is Base64 encoded"
+    label="数据采用 Base64 编码"
     description={ENCODED_HINT}
     checked={checked}
     onChange={onChange}
@@ -159,15 +159,15 @@ const Verdict = ({
 }) => (
   <DetailGroup>
     <Detail>
-      <DetailLabel>Result</DetailLabel>
+      <DetailLabel>结果</DetailLabel>
       <DetailValue>
         {valid ? (
           <StatusText tone="ok" icon="check-c">
-            Valid
+            有效
           </StatusText>
         ) : (
           <StatusText tone="bad" icon="alert-c">
-            Invalid
+            无效
           </StatusText>
         )}
       </DetailValue>
@@ -187,8 +187,8 @@ export const EncryptDialog = ({ cmek, onClose }: DialogProps) => {
   const [ciphertext, setCiphertext] = useState<string>();
   return (
     <OperationDialog
-      title="Encrypt data"
-      description={`Encrypts with ${cmek.name} and returns Base64 ciphertext.`}
+      title="加密数据"
+      description={`使用 ${cmek.name} 加密并返回 Base64 密文。`}
       pending={pending}
       dirty={Boolean(plaintext)}
       done={ciphertext !== undefined}
@@ -203,10 +203,10 @@ export const EncryptDialog = ({ cmek, onClose }: DialogProps) => {
       }
     >
       {ciphertext !== undefined ? (
-        <Result label="Ciphertext" value={ciphertext} />
+        <Result label="密文" value={ciphertext} />
       ) : (
         <>
-          <Field label="Plaintext" wide>
+          <Field label="明文" wide>
             <Textarea
               autoFocus
               rows={5}
@@ -230,8 +230,8 @@ export const DecryptDialog = ({ cmek, onClose }: DialogProps) => {
   const shown = plaintext !== undefined && shouldDecode ? decodeBase64Text(plaintext) : plaintext;
   return (
     <OperationDialog
-      title="Decrypt data"
-      description={`Decrypts ciphertext with ${cmek.name} and returns Base64 plaintext.`}
+      title="解密数据"
+      description={`使用 ${cmek.name} 解密密文并返回 Base64 明文。`}
       pending={pending}
       dirty={Boolean(ciphertext)}
       done={plaintext !== undefined}
@@ -246,7 +246,7 @@ export const DecryptDialog = ({ cmek, onClose }: DialogProps) => {
       }
     >
       {shown === undefined && (
-        <Field label="Ciphertext" wide>
+        <Field label="密文" wide>
           <Textarea
             autoFocus
             mono
@@ -257,23 +257,23 @@ export const DecryptDialog = ({ cmek, onClose }: DialogProps) => {
         </Field>
       )}
       {shown !== undefined && shouldDecode && (
-        <Field label="Plaintext" wide>
+        <Field label="明文" wide>
           <Stack gap={8}>
             <Textarea readOnly rows={5} value={shown} />
             <Inline justify="end">
               <CopyButton
                 value={shown}
-                label="Copy plaintext"
+                label="复制明文"
                 onCopy={() => saved("Plaintext copied")}
               />
             </Inline>
           </Stack>
         </Field>
       )}
-      {shown !== undefined && !shouldDecode && <Result label="Plaintext" value={shown} />}
+      {shown !== undefined && !shouldDecode && <Result label="明文" value={shown} />}
       <Switch
-        label="Decode Base64"
-        description="Turn on if the original data was plain text."
+        label="Base64 解码"
+        description="如果原始数据为纯文本，请开启此项。"
         checked={shouldDecode}
         onChange={setShouldDecode}
       />
@@ -288,9 +288,9 @@ const useSigningAlgorithm = (cmek: TCmek) => {
     label: value.replaceAll("_", " ")
   }));
   const field = (
-    <Field label="Signing algorithm" wide>
+    <Field label="签名算法" wide>
       <Combobox
-        label="Signing algorithm"
+        label="签名算法"
         value={signingAlgorithm}
         options={options}
         onChange={(value) => setSigningAlgorithm(value as SigningAlgorithm)}
@@ -309,8 +309,8 @@ export const SignDialog = ({ cmek, onClose }: DialogProps) => {
   const [signature, setSignature] = useState<string>();
   return (
     <OperationDialog
-      title="Sign data"
-      description={`Signs with ${cmek.name} and returns a Base64 signature.`}
+      title="签名数据"
+      description={`使用 ${cmek.name} 进行签名并返回 Base64 签名。`}
       pending={pending}
       dirty={Boolean(data)}
       done={signature !== undefined}
@@ -330,10 +330,10 @@ export const SignDialog = ({ cmek, onClose }: DialogProps) => {
       }
     >
       {signature !== undefined ? (
-        <Result label="Signature" value={signature} />
+        <Result label="签名" value={signature} />
       ) : (
         <>
-          <Field label="Data to sign" wide>
+          <Field label="待签名数据" wide>
             <Textarea
               autoFocus
               rows={7}
@@ -390,13 +390,13 @@ export const VerifyDialog = ({ cmek, onClose }: DialogProps) => {
         data: isBase64Encoded ? decodeBase64Text(data) : data
       });
       if (response.signatureValid) saved("Signature is valid");
-      else toast({ tone: "bad", title: "Signature is invalid", description: SIGNATURE_INVALID });
+      else toast({ tone: "bad", title: "签名无效", description: SIGNATURE_INVALID });
     }, "Failed to verify signature");
   };
   return (
     <OperationDialog
-      title="Verify signature"
-      description={`Checks a signature against ${cmek.name}.`}
+      title="验证签名"
+      description={`对照 ${cmek.name} 验证签名。`}
       pending={pending}
       dirty={Boolean(data || signature)}
       done={result !== undefined}
@@ -411,12 +411,12 @@ export const VerifyDialog = ({ cmek, onClose }: DialogProps) => {
             algorithmLabel="Signing algorithm"
             algorithm={result.algorithm}
           />
-          <Result label="Signature" value={result.signature} />
-          <Result label="Data" value={result.data} />
+          <Result label="签名" value={result.signature} />
+          <Result label="数据" value={result.data} />
         </>
       ) : (
         <>
-          <Field label="Data to verify" error={errors.data} wide>
+          <Field label="待验证数据" error={errors.data} wide>
             <Textarea
               autoFocus
               rows={5}
@@ -425,7 +425,7 @@ export const VerifyDialog = ({ cmek, onClose }: DialogProps) => {
             />
           </Field>
           <Field
-            label="Signature"
+            label="签名"
             help="Base64, like the signature returned when the data was signed."
             error={errors.signature}
             wide
@@ -454,8 +454,8 @@ export const GenerateMacDialog = ({ cmek, onClose }: DialogProps) => {
   const [mac, setMac] = useState<string>();
   return (
     <OperationDialog
-      title="Generate MAC"
-      description={`Generates a message authentication code with ${cmek.name} and returns it in Base64.`}
+      title="生成 MAC"
+      description={`使用 ${cmek.name} 生成消息认证码并以 Base64 格式返回。`}
       pending={pending}
       dirty={Boolean(data)}
       done={mac !== undefined}
@@ -475,7 +475,7 @@ export const GenerateMacDialog = ({ cmek, onClose }: DialogProps) => {
         <Result label="MAC" value={mac} />
       ) : (
         <>
-          <Field label="Data to authenticate" error={error} wide>
+          <Field label="待认证数据" error={error} wide>
             <Textarea
               autoFocus
               rows={5}
@@ -514,13 +514,13 @@ export const VerifyMacDialog = ({ cmek, onClose }: DialogProps) => {
       });
       setResult({ valid: response.macValid, algorithm: response.macAlgorithm });
       if (response.macValid) saved("MAC is valid");
-      else toast({ tone: "bad", title: "MAC is invalid", description: MAC_INVALID });
+      else toast({ tone: "bad", title: "MAC 无效", description: MAC_INVALID });
     }, "Failed to verify MAC");
   };
   return (
     <OperationDialog
-      title="Verify MAC"
-      description={`Checks a message authentication code against ${cmek.name}.`}
+      title="验证 MAC"
+      description={`对照 ${cmek.name} 验证消息认证码。`}
       pending={pending}
       dirty={Boolean(data || mac)}
       done={result !== undefined}
@@ -532,7 +532,7 @@ export const VerifyMacDialog = ({ cmek, onClose }: DialogProps) => {
         <Verdict valid={result.valid} algorithmLabel="MAC algorithm" algorithm={result.algorithm} />
       ) : (
         <>
-          <Field label="Data to verify" error={errors.data} wide>
+          <Field label="待验证数据" error={errors.data} wide>
             <Textarea
               autoFocus
               rows={5}

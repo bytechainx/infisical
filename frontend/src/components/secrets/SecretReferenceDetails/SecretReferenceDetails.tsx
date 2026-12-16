@@ -186,13 +186,13 @@ const SecretTree = ({
           <TooltipTrigger asChild>
             <button
               type="button"
-              aria-label={value ? "View referenced secret value" : "Referenced secret has no value"}
+              aria-label={value ? "查看引用的密钥值" : "引用的密钥没有值"}
               className={`px-1 text-xs ${value ? "text-muted" : "text-danger"}`}
             >
               {value ? <EyeIcon className="size-3" /> : <EyeOffIcon className="size-3" />}
             </button>
           </TooltipTrigger>
-          <TooltipContent className="max-w-md break-words">{value || "No value"}</TooltipContent>
+          <TooltipContent className="max-w-md break-words">{value || "无值"}</TooltipContent>
         </Tooltip>
       </span>
     );
@@ -259,15 +259,15 @@ const SecretDependencyTree = ({ secretPath, environment, secretKey }: Props) => 
 
       if (err?.error === ApiErrorTypes.CustomForbiddenError) {
         createNotification({
-          title: "You don't have permission to view dependency tree",
-          text: "You don't have permission to view one or more of the dependent secrets.",
+          title: "您无权查看依赖树",
+          text: "您无权查看一个或多个依赖密钥。",
           type: "error"
         });
         return;
       }
       createNotification({
-        title: "Error fetching secret dependency tree",
-        text: "Please try again later.",
+        title: "获取密钥依赖树失败",
+        text: "请稍后重试。",
         type: "error"
       });
     }
@@ -277,7 +277,7 @@ const SecretDependencyTree = ({ secretPath, environment, secretKey }: Props) => 
     return (
       <div className="flex items-center justify-center py-4" role="status">
         <LoaderCircleIcon className="size-4 animate-spin text-muted" />
-        <span className="sr-only">Loading secret dependencies</span>
+        <span className="sr-only">正在加载密钥依赖</span>
       </div>
     );
   }
@@ -285,7 +285,7 @@ const SecretDependencyTree = ({ secretPath, environment, secretKey }: Props) => 
   if (!flowData || flowData.nodes.length === 0) {
     return (
       <div className="flex items-center justify-center py-4">
-        <span className="text-sm text-muted">No secrets reference this secret</span>
+        <span className="text-sm text-muted">没有密钥引用此密钥</span>
       </div>
     );
   }
@@ -296,7 +296,7 @@ const SecretDependencyTree = ({ secretPath, environment, secretKey }: Props) => 
         {isError ? (
           <div className="flex h-full items-center justify-center gap-2 text-danger" role="alert">
             <TriangleAlertIcon className="size-4" />
-            <p>Error fetching secret dependency tree</p>
+            <p>获取密钥依赖树失败</p>
           </div>
         ) : (
           <ReactFlowProvider>
@@ -326,7 +326,7 @@ const SecretDependencyTree = ({ secretPath, environment, secretKey }: Props) => 
         )}
       </div>
       <div className="mt-2 text-xs text-muted">
-        Shows secrets that depend on this secret. Each level is referenced by the one above it.
+        显示依赖于此密钥的其他密钥。每一层级均由其上一层级引用。
       </div>
     </div>
   );
@@ -387,15 +387,15 @@ export const SecretReferenceTree = ({
 
       if (err?.error === ApiErrorTypes.CustomForbiddenError) {
         createNotification({
-          title: "You don't have permission to view reference tree",
-          text: "You don't have permission to view one or more of the referenced secrets.",
+          title: "您无权查看引用树",
+          text: "您无权查看一个或多个引用密钥。",
           type: "error"
         });
         return;
       }
       createNotification({
-        title: "Error fetching secret reference tree",
-        text: "Please try again later.",
+        title: "获取密钥引用树失败",
+        text: "请稍后重试。",
         type: "error"
       });
     }
@@ -405,7 +405,7 @@ export const SecretReferenceTree = ({
     return (
       <div className="flex items-center justify-center py-4" role="status">
         <LoaderCircleIcon className="size-4 animate-spin text-muted" />
-        <span className="sr-only">Loading secret references</span>
+        <span className="sr-only">正在加载密钥引用</span>
       </div>
     );
   }
@@ -417,21 +417,20 @@ export const SecretReferenceTree = ({
       <div className="flex flex-col gap-6">
         <Field>
           <div className="flex items-center gap-1.5">
-            <FieldLabel htmlFor="expanded-secret-value">Expanded value</FieldLabel>
+            <FieldLabel htmlFor="expanded-secret-value">展开后的值</FieldLabel>
             {hasCirculars && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
                     type="button"
-                    aria-label="About circular references"
+                    aria-label="关于循环引用"
                     className="text-muted hover:text-foreground"
                   >
                     <CircleHelpIcon className="size-3.5" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md break-words">
-                  This secret contains circular references. Value shown is resolved once, with
-                  circular paths truncated in the reference tree below.
+                  此密钥包含循环引用。显示的值仅解析一次，循环路径已在下方的引用树中被截断。
                 </TooltipContent>
               </Tooltip>
             )}
@@ -449,20 +448,19 @@ export const SecretReferenceTree = ({
 
         <section>
           <div className="mb-2 flex items-center gap-1.5 text-xs text-accent">
-            <h3>Reference Tree</h3>
+            <h3>引用树</h3>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   type="button"
-                  aria-label="About the reference tree"
+                  aria-label="关于引用树"
                   className="text-muted hover:text-foreground"
                 >
                   <CircleHelpIcon className="size-3.5" />
                 </button>
               </TooltipTrigger>
               <TooltipContent className="max-w-md">
-                Overview of all secrets across your project that this secret references. You can
-                only view references you have access to.
+                此密钥所引用的整个项目中的所有密钥概览。您只能查看您有权限访问的引用。
               </TooltipContent>
             </Tooltip>
           </div>
@@ -470,7 +468,7 @@ export const SecretReferenceTree = ({
             {isError && (
               <div className="flex items-center justify-center gap-2 py-4 text-danger" role="alert">
                 <TriangleAlertIcon className="size-4" />
-                <p>Error fetching secret reference tree</p>
+                <p>获取密钥引用树失败</p>
               </div>
             )}
             {!isError && hasReferences && treeItems.rootId && (
@@ -484,31 +482,30 @@ export const SecretReferenceTree = ({
             )}
             {!isError && !hasReferences && (
               <div className="flex items-center justify-center py-4">
-                <span className="text-muted">This secret does not contain references</span>
+                <span className="text-muted">此密钥不包含引用</span>
               </div>
             )}
           </div>
           <div className="mt-2 text-xs text-muted">
-            Click a secret key to navigate to it (expand/collapse with the arrow).
+            点击密钥以跳转至该项（使用箭头展开/折叠）。
           </div>
         </section>
 
         <section>
           <div className="mb-2 flex items-center gap-1.5 text-xs text-accent">
-            <h3>Dependency Tree</h3>
+            <h3>依赖树</h3>
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   type="button"
-                  aria-label="About the dependency tree"
+                  aria-label="关于依赖树"
                   className="text-muted hover:text-foreground"
                 >
                   <CircleHelpIcon className="size-3.5" />
                 </button>
               </TooltipTrigger>
               <TooltipContent className="max-w-md">
-                Overview of all secrets across your project that reference this secret. You can only
-                view references you have access to.
+                整个项目中引用此密钥的所有密钥概览。您只能查看您有权限访问的引用。
               </TooltipContent>
             </Tooltip>
           </div>

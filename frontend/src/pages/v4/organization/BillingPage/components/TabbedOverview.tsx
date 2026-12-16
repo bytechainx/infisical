@@ -56,8 +56,8 @@ const PRODUCT_UPGRADE_INTENTS: Record<string, UpgradeIntent> = {
 };
 
 const ACCOUNT_STATUS = {
-  "past-due": { label: "Past due", tone: "warn" },
-  suspended: { label: "Suspended", tone: "bad" }
+  "past-due": { label: "已逾期", tone: "warn" },
+  suspended: { label: "已暂停", tone: "bad" }
 } as const;
 
 export const TabbedOverviewSkeleton = ({ orgFilter }: { orgFilter?: ReactNode }) => (
@@ -75,7 +75,7 @@ export const TabbedOverviewSkeleton = ({ orgFilter }: { orgFilter?: ReactNode })
         </Stack>
       </Inline>
     </Card>
-    <Card variant="framed" title="Subscriptions">
+    <Card variant="framed" title="订阅">
       <Stack gap={12}>
         <Skeleton height={36} />
         <Skeleton height={36} />
@@ -226,7 +226,7 @@ export const TabbedOverview = ({
   const accountTeamNote =
     !isManaged && !overview.selfServe
       ? {
-          label: "Managed billing",
+          label: "托管账单",
           detail:
             "Contact your Infisical account manager to adjust products, commitments, or your subscription."
         }
@@ -235,7 +235,7 @@ export const TabbedOverview = ({
   const handleRefresh = () => {
     refreshEntitlements.mutate(
       { orgId },
-      { onSuccess: () => toast({ tone: "ok", title: "Entitlements refreshed." }) }
+      { onSuccess: () => toast({ tone: "ok", title: "功能权益已刷新。" }) }
     );
   };
 
@@ -243,8 +243,8 @@ export const TabbedOverview = ({
   if (isManaged) {
     summaryLeft = (
       <Figure
-        label="Billing method"
-        info={<InfoTip label="About this license" content={licenseCopy.detail} />}
+        label="计费方式"
+        info={<InfoTip label="关于此许可证" content={licenseCopy.detail} />}
       >
         {licenseCopy.method}
       </Figure>
@@ -252,18 +252,18 @@ export const TabbedOverview = ({
   } else if (!isSubscribed && !trialNote) {
     summaryLeft = (
       <Stack gap={4}>
-        <span className={styles.secondary}>Subscription</span>
+        <span className={styles.secondary}>订阅</span>
         <Inline gap={8} align="end">
           <Heading level={3} size="subsection">
-            None
+            无
           </Heading>
           <span className={styles.secondary}>
             {visible.some(
               (prod) =>
                 !entitlements[prod.id]?.entitled || entitlements[prod.id]?.status === "churned"
             )
-              ? "Activate a product to start one"
-              : "No products to activate"}
+              ? "激活产品以开始使用"
+              : "没有可激活的产品"}
           </span>
         </Inline>
       </Stack>
@@ -281,7 +281,7 @@ export const TabbedOverview = ({
           <Figure
             label={
               <Inline gap={8}>
-                Upcoming bill
+                下期账单
                 {accountStatus && (
                   <Badge size="sm" tone={accountStatus.tone}>
                     {accountStatus.label}
@@ -293,19 +293,19 @@ export const TabbedOverview = ({
               nextCharge &&
               (chargeDetail || overview.onDemandAmount > 0) && (
                 <InfoTip
-                  label="Next charge details"
+                  label="下次扣费详情"
                   content={
                     <Stack gap={4}>
                       {chargeDetail && <span>{chargeDetail}</span>}
                       {nextCharge.hasUsage && (
                         <span>
                           {estimatedUsage > 0
-                            ? "Usage is estimated from this period so far and billed when the period ends"
-                            : "Estimate includes usage to date"}
+                            ? "使用量根据本周期迄今为止的数据估算，并在周期结束时计费"
+                            : "估算包含截至目前的用量"}
                         </span>
                       )}
                       {overview.onDemandAmount > 0 && (
-                        <span>+{fmtMoneyCents(overview.onDemandAmount)} on-demand this period</span>
+                        <span>+{fmtMoneyCents(overview.onDemandAmount)} 本周期按需用量</span>
                       )}
                     </Stack>
                   }
@@ -313,17 +313,17 @@ export const TabbedOverview = ({
               )
             }
           >
-            {nextCharge ? fmtMoney(nextCharge.amount, 2, 2) : "Nothing due"}
+            {nextCharge ? fmtMoney(nextCharge.amount, 2, 2) : "暂无到期项"}
             {nextCharge && estimatedUsage > 0 && (
               <span className={styles.secondary}>
                 {" "}
-                + est. {fmtMoneyCents(estimatedUsage)} usage
+                + 预估 {fmtMoneyCents(estimatedUsage)} 用量
               </span>
             )}
           </Figure>
           {trialNote && <span className={styles.secondary}>{trialNote}</span>}
         </Stack>
-        {nextCharge && <Figure label="Next billing date">{nextCharge.at}</Figure>}
+        {nextCharge && <Figure label="下次账单日期">{nextCharge.at}</Figure>}
       </Inline>
     );
   }
@@ -332,14 +332,14 @@ export const TabbedOverview = ({
   const tiles: ReactNode[] = [];
   if (isManaged) {
     tiles.push(
-      <SummaryTile key="products" label="Products">
-        {billing.activeProductCount.toLocaleString()} active
+      <SummaryTile key="products" label="产品">
+        {billing.activeProductCount.toLocaleString()} 启用
       </SummaryTile>,
       <SummaryTile
         key="license"
         label={
           <>
-            License{" "}
+            许可证{" "}
             <DocumentationLink
               href={SELF_HOSTED_LICENSE_DOCS_URL}
               subject="self-hosted licensing"
@@ -349,17 +349,17 @@ export const TabbedOverview = ({
       >
         {licenseCopy.methodHint}
       </SummaryTile>,
-      <SummaryTile key="plan" label="Plan changes" href={SELF_HOSTED_CONTACT_SALES_URL}>
-        Contact sales
+      <SummaryTile key="plan" label="套餐变更" href={SELF_HOSTED_CONTACT_SALES_URL}>
+        联系销售
       </SummaryTile>
     );
   }
   if (showPayment && showBillingInfo) {
     tiles.push(
-      <SummaryTile key="card" label="Card on file" onClick={() => setOpenSheet("payment")}>
+      <SummaryTile key="card" label="已保存的银行卡" onClick={() => setOpenSheet("payment")}>
         {overview.payment
-          ? `${overview.payment.brand.toUpperCase()} ending in ${overview.payment.last4}`
-          : "Not added"}
+          ? `尾号为 ${overview.payment.last4} 的 ${overview.payment.brand.toUpperCase()}`
+          : "未添加"}
       </SummaryTile>
     );
   }
@@ -371,15 +371,15 @@ export const TabbedOverview = ({
       }`;
     }
     tiles.push(
-      <SummaryTile key="invoices" label="Invoices" onClick={() => setOpenSheet("invoices")}>
+      <SummaryTile key="invoices" label="发票" onClick={() => setOpenSheet("invoices")}>
         {invoiceSummary}
       </SummaryTile>
     );
   }
   if (showBillingInfo) {
     tiles.push(
-      <SummaryTile key="details" label="Billing details" onClick={() => setOpenSheet("details")}>
-        {overview.billingDetails?.name || overview.billingDetails?.email || "Not added"}
+      <SummaryTile key="details" label="账单详情" onClick={() => setOpenSheet("details")}>
+        {overview.billingDetails?.name || overview.billingDetails?.email || "未添加"}
       </SummaryTile>
     );
   }
@@ -388,7 +388,7 @@ export const TabbedOverview = ({
     <Stack gap={24}>
       {upgradeGate}
       {orgFilter}
-      <Card aria-label="Billing summary">
+      <Card aria-label="账单摘要">
         <Stack gap={16}>
           <div className={styles.summaryHead}>
             {summaryLeft}
@@ -397,13 +397,13 @@ export const TabbedOverview = ({
                 <Inline gap={4}>
                   <span className={styles.secondary}>{accountTeamNote.label}</span>
                   <InfoTip
-                    label={`About ${accountTeamNote.label.toLowerCase()}`}
+                    label={`关于 ${accountTeamNote.label.toLowerCase()}`}
                     content={accountTeamNote.detail}
                   />
                 </Inline>
               )}
               {!readOnly && (
-                <Tooltip content="Plan changes may take a few minutes to take effect.">
+                <Tooltip content="套餐变更可能需要几分钟才能生效。">
                   <Button
                     variant="ghost"
                     size="icon-sm"
@@ -412,7 +412,7 @@ export const TabbedOverview = ({
                     loading={refreshEntitlements.isPending}
                     onClick={handleRefresh}
                   >
-                    Refresh entitlements
+                    刷新权益
                   </Button>
                 </Tooltip>
               )}
@@ -425,13 +425,13 @@ export const TabbedOverview = ({
 
       {visible.length === 0 ? (
         <EmptyState
-          title="No products available"
-          description="Products will appear here once they're available."
+          title="暂无可用产品"
+          description="产品可用后将显示在此处。"
         />
       ) : (
         <>
           {activeProducts.length > 0 && (
-            <Card variant="framed" title="Subscriptions" flush>
+            <Card variant="framed" title="订阅" flush>
               <SubscriptionsTable
                 products={activeProducts}
                 entitlements={entitlements}
@@ -449,7 +449,7 @@ export const TabbedOverview = ({
             <Stack gap={12}>
               {activeProducts.length > 0 && (
                 <Heading level={2} size="section">
-                  {isManaged ? "Not in your license" : "Available products"}
+                  {isManaged ? "未包含在您的许可证中" : "可用产品"}
                 </Heading>
               )}
               <Grid columns={3} gap={16}>

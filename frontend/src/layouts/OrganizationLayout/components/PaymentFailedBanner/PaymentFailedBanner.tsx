@@ -170,7 +170,7 @@ export const PaymentFailedBanner = () => {
       isDismissible={false}
       text={
         <>
-          <span className="font-medium">Action needed:</span> {failureMessages.join(" ")}
+          <span className="font-medium">需要处理：</span> {failureMessages.join(" ")}
           {processingMessage && ` ${processingMessage}`}
           {!canResolve && ` ${askAdminMessage}`}
         </>
@@ -179,7 +179,7 @@ export const PaymentFailedBanner = () => {
         showAction && (
           <Link to="/organizations/$orgId/billing" params={{ orgId: currentOrg.id }}>
             <Button variant="outline" size="xs">
-              {renewalNotice ? "Review Billing" : "Complete Payment"}
+              {renewalNotice ? "查看账单" : "完成支付"}
             </Button>
           </Link>
         )

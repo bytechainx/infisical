@@ -61,7 +61,7 @@ const Products = ({ stream }: { stream: TAuditLogStream }) => {
   const overflow = products.slice(MAX_PRODUCTS);
   return (
     <Inline gap={4} align="center" wrap={false}>
-      {!products.length && <Meta mono={false}>All products</Meta>}
+      {!products.length && <Meta mono={false}>所有产品</Meta>}
       {products.slice(0, MAX_PRODUCTS).map((product) => (
         <Badge key={product} tone="outline">
           {PRODUCT_LABELS[product]}
@@ -83,7 +83,7 @@ const Products = ({ stream }: { stream: TAuditLogStream }) => {
           }
           tone="outline"
         >
-          PAM Sessions
+          PAM 会话
         </Badge>
       )}
     </Inline>
@@ -96,13 +96,13 @@ const Failing = ({ stream }: { stream: TAuditLogStream }) => {
     <Tooltip
       content={
         <Stack gap={4}>
-          <span>Failing since {format(new Date(stream.failingSince), "PPpp")}</span>
+          <span>开始失败时间 {format(new Date(stream.failingSince), "PPpp")}</span>
           {stream.lastDeliveryError && <span>{stream.lastDeliveryError}</span>}
         </Stack>
       }
     >
       <StatusText tone="bad" icon="alert" tabIndex={0}>
-        Failing
+        持续失败
       </StatusText>
     </Tooltip>
   );
@@ -164,7 +164,7 @@ export const AuditLogStreamsTab = () => {
   const columns: DataTableColumn<TAuditLogStream>[] = [
     {
       id: "provider",
-      header: "Provider",
+      header: "提供商",
       primary: true,
       sortable: true,
       width: 240,
@@ -183,7 +183,7 @@ export const AuditLogStreamsTab = () => {
     },
     {
       id: "url",
-      header: "Endpoint URL",
+      header: "端点 URL",
       sortable: true,
       grow: true,
       text: (stream) => getProviderUrl(stream),
@@ -191,7 +191,7 @@ export const AuditLogStreamsTab = () => {
     },
     {
       id: "products",
-      header: "Products",
+      header: "产品",
       width: 320,
       render: (stream) => <Products stream={stream} />
     }
@@ -200,12 +200,12 @@ export const AuditLogStreamsTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Log stream filters"
+        label="日志流筛选器"
         editor="batched"
         fields={[
           {
             key: "provider",
-            label: "Provider",
+            label: "提供商",
             type: "multi-select",
             options: [...new Set(streams.map((stream) => stream.provider))].map((provider) => ({
               value: provider,
@@ -222,8 +222,8 @@ export const AuditLogStreamsTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search log streams"
-            placeholder="Search log streams..."
+            aria-label="搜索日志流"
+            placeholder="搜索日志流..."
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -250,13 +250,13 @@ export const AuditLogStreamsTab = () => {
                 setSheet({ mode: "create" });
               }}
             >
-              Add log stream
+              添加日志流
             </Button>
           </Inline>
         }
       />
       <DataTable
-        label="Audit log streams"
+        label="审计日志流"
         rows={filtered.slice((current - 1) * pageSize, current * pageSize)}
         columns={columns}
         loading={isPending}
@@ -271,7 +271,7 @@ export const AuditLogStreamsTab = () => {
         rowActions={{
           inline: [
             {
-              label: "Edit log stream",
+              label: "编辑日志流",
               icon: "pencil",
               disabledReason: () => (canEdit ? undefined : RESTRICTED),
               onSelect: edit
@@ -285,7 +285,7 @@ export const AuditLogStreamsTab = () => {
               onSelect={() => setDeleting(stream)}
             >
               <Icon name="trash" />
-              Delete log stream
+              删除日志流
             </DropdownMenuItem>
           )
         }}
@@ -304,15 +304,15 @@ export const AuditLogStreamsTab = () => {
               size="sm"
               media="bare"
               icon="upload"
-              title="No log streams yet"
-              description="Add a log stream to send audit logs to an external destination."
+              title="暂无日志流"
+              description="添加日志流以将审计日志发送至外部目标。"
             />
           )
         }
         pagination={
           filtered.length > 0 ? (
             <Pagination
-              label="Log stream pages"
+              label="日志流页面"
               variant="compact"
               page={current}
               onPageChange={setPage}
@@ -339,14 +339,14 @@ export const AuditLogStreamsTab = () => {
         <AlertDialogContent tone="danger" pending={deletePending}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Delete ${deleting ? providerName(deleting.provider) : ""} log stream?`}
+              {`删除 ${deleting ? providerName(deleting.provider) : ""} 日志流？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Audit logs stop going to this destination. You can&apos;t undo this.
+              审计日志将停止发送到此目标。您无法撤销此操作。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -369,7 +369,7 @@ export const AuditLogStreamsTab = () => {
                 setDeleting(undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

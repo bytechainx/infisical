@@ -131,8 +131,8 @@ const InboxBody = ({
           tone: "ok",
           title:
             group.items.length > 1
-              ? `Deleted ${group.items.length} notifications`
-              : "Notification deleted"
+              ? `已删除 ${group.items.length} 条通知`
+              : "通知已删除"
         })
       )
       .catch((error) => failed("Failed to delete notifications", error));
@@ -165,7 +165,7 @@ const InboxBody = ({
         title={<ReactMarkdown components={inline}>{latest.title}</ReactMarkdown>}
         badge={
           items.length > 1 && (
-            <Count tone="neutral" aria-label={`${items.length} times`}>
+            <Count tone="neutral" aria-label={`${items.length} 次`}>
               {`×${items.length > 99 ? "99+" : items.length}`}
             </Count>
           )
@@ -188,19 +188,19 @@ const InboxBody = ({
                   iconOnly
                   className={styles.rowMenu}
                 >
-                  Notification actions
+                  通知操作
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {group.unread > 0 && (
                   <DropdownMenuItem onSelect={() => readGroup(group)}>
                     <Icon name="check" />
-                    Mark as read
+                    标记为已读
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem variant="destructive" onSelect={() => deleteGroup(group)}>
                   <Icon name="trash" />
-                  {items.length > 1 ? `Delete all ${items.length}` : "Delete"}
+                  {items.length > 1 ? `删除所有 ${items.length}` : "删除"}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -227,7 +227,7 @@ const InboxBody = ({
           .catch((error) => failed("Failed to mark notifications as read", error))
       }
     >
-      Mark all as read
+      全部标记为已读
     </Button>
   );
 
@@ -247,33 +247,33 @@ const InboxBody = ({
     >
       <PopoverHeader
         action={
-          unread ? <Tooltip content="Mark all as read">{markAllButton}</Tooltip> : markAllButton
+          unread ? <Tooltip content="全部标记为已读">{markAllButton}</Tooltip> : markAllButton
         }
         tabs={
           groups.length > 0 && (
             <Tabs
               className={styles.filters}
-              label="Filter notifications"
+              label="筛选通知"
               value={filter}
               onChange={(value) => {
                 setFilter(value as Filter);
                 setShownCount(PAGE_SIZE);
               }}
               tabs={[
-                { value: "all", label: "All" },
-                { value: "unread", label: "Unread", count: unread || undefined }
+                { value: "all", label: "全部" },
+                { value: "unread", label: "未读", count: unread || undefined }
               ]}
             />
           )
         }
       >
         <div className={styles.title}>
-          <PopoverTitle className={styles.heading}>Notifications</PopoverTitle>
+          <PopoverTitle className={styles.heading}>通知</PopoverTitle>
           {notifications.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon-sm" icon="more" iconOnly>
-                  More actions
+                  更多操作
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
@@ -287,7 +287,7 @@ const InboxBody = ({
                   onSelect={() => setConfirmClear(true)}
                 >
                   <Icon name="trash" />
-                  Clear read
+                  清除已读
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -298,7 +298,7 @@ const InboxBody = ({
         <EmptyState size="sm" icon="bell" title={EMPTY_TITLES[filter]} />
       ) : (
         <List
-          label="Notifications"
+          label="通知"
           variant="bare"
           inset
           loading={isPending}
@@ -317,13 +317,13 @@ const InboxBody = ({
       <AlertDialog open={confirmClear} onOpenChange={setConfirmClear}>
         <AlertDialogContent tone="danger" pending={clearAll.isPending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear read notifications?</AlertDialogTitle>
+            <AlertDialogTitle>确定要清除已读通知吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes your read notifications for this organization. This can&apos;t be undone.
+              此操作将移除您在此组织的已读通知。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={clearAll.isPending}
@@ -332,13 +332,13 @@ const InboxBody = ({
                 try {
                   await clearAll.mutateAsync({ orgId });
                   setConfirmClear(false);
-                  toast({ tone: "ok", title: "Read notifications cleared" });
+                  toast({ tone: "ok", title: "已清除已读通知" });
                 } catch (error) {
                   failed("Failed to clear notifications", error);
                 }
               }}
             >
-              Clear
+              清除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

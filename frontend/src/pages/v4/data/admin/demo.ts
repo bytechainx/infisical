@@ -418,10 +418,10 @@ const envOverrides = createFixtureStore<TGetEnvOverrides>({
         key: "SMTP_HOST",
         value: "smtp.acme.dev",
         hasEnvEntry: true,
-        description: "Mail server host"
+        description: "邮件服务器主机"
       },
-      { key: "SMTP_PORT", value: "587", hasEnvEntry: true, description: "Mail server port" },
-      { key: "SMTP_FROM_ADDRESS", value: "", hasEnvEntry: false, description: "Sender address" }
+      { key: "SMTP_PORT", value: "587", hasEnvEntry: true, description: "邮件服务器端口" },
+      { key: "SMTP_FROM_ADDRESS", value: "", hasEnvEntry: false, description: "发件人地址" }
     ]
   },
   github: {

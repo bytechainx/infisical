@@ -56,14 +56,14 @@ export const RailwayAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Railway Integration" />
+      <PageTitle title="授权 Railway 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Railway Integration</CardTitle>
+          <CardTitle>Railway 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="RailwayAuthorizePage-field-1">Railway API Key</FieldLabel>
+            <FieldLabel htmlFor="RailwayAuthorizePage-field-1">Railway API 密钥</FieldLabel>
             <Input
               id="RailwayAuthorizePage-field-1"
               aria-describedby="RailwayAuthorizePage-field-1-feedback"
@@ -79,7 +79,7 @@ export const RailwayAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Railway
+            连接到 Railway
           </Button>
         </CardFooter>
       </Card>

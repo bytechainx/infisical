@@ -82,8 +82,8 @@ export const OctopusDeploySyncFields = () => {
 
       <Tabs defaultValue="general">
         <TabsList className="mb-2">
-          <TabsTrigger value="general">General</TabsTrigger>
-          <TabsTrigger value="advanced">Advanced</TabsTrigger>
+          <TabsTrigger value="general">常规</TabsTrigger>
+          <TabsTrigger value="advanced">高级</TabsTrigger>
         </TabsList>
         <TabsContent value="general">
           <FieldGroup>
@@ -96,13 +96,13 @@ export const OctopusDeploySyncFields = () => {
                     id="secret-sync-octopus-deploy-space-id-label"
                     htmlFor="secret-sync-octopus-deploy-space-id"
                   >
-                    Space
+                    空间
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-md">
-                        Select the Octopus Deploy space where your project is located.
+                        选择您的项目所在的 Octopus Deploy 空间。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -126,7 +126,7 @@ export const OctopusDeploySyncFields = () => {
                         setValue("destinationConfig.scopeValues", EMPTY_SCOPE_VALUES);
                       }}
                       options={spaces}
-                      placeholder={spaces?.length ? "Select a space..." : "No spaces found..."}
+                      placeholder={spaces?.length ? "选择一个空间..." : "未找到空间..."}
                       getOptionLabel={(option) => option.name}
                       getOptionValue={(option) => option.id}
                       getOptionKeywords={(option) => [option.id, option.slug]}
@@ -144,7 +144,7 @@ export const OctopusDeploySyncFields = () => {
               defaultValue={OctopusDeploySyncScope.Project}
               render={({ field: { value, onChange }, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel>Scope</FieldLabel>
+                  <FieldLabel>范围</FieldLabel>
                   <FieldContent>
                     <Select
                       value={value || OctopusDeploySyncScope.Project}
@@ -156,7 +156,7 @@ export const OctopusDeploySyncFields = () => {
                       }}
                     >
                       <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                        <SelectValue placeholder="Select a scope..." />
+                        <SelectValue placeholder="选择范围..." />
                       </SelectTrigger>
                       <SelectContent position="popper">
                         {Object.values(OctopusDeploySyncScope).map((scopeValue) => (
@@ -182,13 +182,13 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-project-id-label"
                       htmlFor="secret-sync-octopus-deploy-project-id"
                     >
-                      Project
+                      项目
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-md">
-                          Ensure the project exists in the selected space.
+                          请确保所选空间中存在该项目。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -212,8 +212,8 @@ export const OctopusDeploySyncFields = () => {
                         options={projects}
                         placeholder={
                           spaceId && projects?.length
-                            ? "Select a project..."
-                            : "No projects found..."
+                            ? "选择项目..."
+                            : "未找到项目..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -245,7 +245,7 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-scope-values-environments-label"
                       htmlFor="secret-sync-octopus-deploy-scope-values-environments"
                     >
-                      Environments
+                      环境
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -271,8 +271,8 @@ export const OctopusDeploySyncFields = () => {
                         options={scopeValuesData?.environments || []}
                         placeholder={
                           scopeValuesData?.environments?.length
-                            ? "Select environments..."
-                            : "No environments found..."
+                            ? "选择环境..."
+                            : "未找到环境..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -298,7 +298,7 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-scope-values-roles-label"
                       htmlFor="secret-sync-octopus-deploy-scope-values-roles"
                     >
-                      Target Tags
+                      目标标签
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -321,8 +321,8 @@ export const OctopusDeploySyncFields = () => {
                         options={scopeValuesData?.roles || []}
                         placeholder={
                           scopeValuesData?.roles?.length
-                            ? "Select target tags..."
-                            : "No target tags found..."
+                            ? "选择目标标签..."
+                            : "未找到目标标签..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -348,7 +348,7 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-scope-values-machines-label"
                       htmlFor="secret-sync-octopus-deploy-scope-values-machines"
                     >
-                      Targets
+                      目标
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -374,8 +374,8 @@ export const OctopusDeploySyncFields = () => {
                         options={scopeValuesData?.machines || []}
                         placeholder={
                           scopeValuesData?.machines?.length
-                            ? "Select targets..."
-                            : "No targets found..."
+                            ? "选择目标..."
+                            : "未找到目标..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -401,7 +401,7 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-scope-values-processes-label"
                       htmlFor="secret-sync-octopus-deploy-scope-values-processes"
                     >
-                      Processes
+                      进程
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -427,8 +427,8 @@ export const OctopusDeploySyncFields = () => {
                         options={scopeValuesData?.processes || []}
                         placeholder={
                           scopeValuesData?.processes?.length
-                            ? "Select processes..."
-                            : "No processes found..."
+                            ? "选择进程..."
+                            : "未找到进程..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -454,7 +454,7 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-scope-values-actions-label"
                       htmlFor="secret-sync-octopus-deploy-scope-values-actions"
                     >
-                      Deployment Steps
+                      部署步骤
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -480,8 +480,8 @@ export const OctopusDeploySyncFields = () => {
                         options={scopeValuesData?.actions || []}
                         placeholder={
                           scopeValuesData?.actions?.length
-                            ? "Select deployment steps..."
-                            : "No deployment steps found..."
+                            ? "选择部署步骤..."
+                            : "未找到部署步骤..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -507,7 +507,7 @@ export const OctopusDeploySyncFields = () => {
                       id="secret-sync-octopus-deploy-scope-values-channels-label"
                       htmlFor="secret-sync-octopus-deploy-scope-values-channels"
                     >
-                      Channels
+                      频道
                     </FieldLabel>
                     <FieldContent>
                       <Combobox
@@ -533,8 +533,8 @@ export const OctopusDeploySyncFields = () => {
                         options={scopeValuesData?.channels || []}
                         placeholder={
                           scopeValuesData?.channels?.length
-                            ? "Select channels..."
-                            : "No channels found..."
+                            ? "选择频道..."
+                            : "未找到频道..."
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.id}
@@ -552,7 +552,7 @@ export const OctopusDeploySyncFields = () => {
             </FieldGroup>
           ) : (
             <div className="py-8 text-center text-muted">
-              Please select a project in the Config tab to configure scope values.
+              请在“配置”选项卡中选择一个项目，以配置作用域值。
             </div>
           )}
         </TabsContent>

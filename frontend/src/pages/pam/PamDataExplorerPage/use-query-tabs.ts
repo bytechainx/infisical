@@ -57,8 +57,8 @@ export const useQueryTabs = ({
   const guardLimit = useCallback((): boolean => {
     if (tabs.length >= MAX_TABS) {
       createNotification({
-        title: "Tab limit reached",
-        text: `Maximum ${MAX_TABS} tabs open. Close one to open another.`,
+        title: "已达标签页上限",
+        text: `最多只能打开 ${MAX_TABS} 个标签页。请关闭一个后再打开新的。`,
         type: "warning"
       });
       return false;
@@ -79,8 +79,8 @@ export const useQueryTabs = ({
       return await openConnection();
     } catch (err) {
       createNotification({
-        title: "Failed to open tab",
-        text: err instanceof Error ? err.message : "Unknown error",
+        title: "打开标签页失败",
+        text: err instanceof Error ? err.message : "未知错误",
         type: "error"
       });
       return null;
@@ -186,8 +186,8 @@ export const useQueryTabs = ({
             )
           );
           createNotification({
-            title: "Failed to load table",
-            text: err instanceof Error ? err.message : "Unknown error",
+            title: "加载表格失败",
+            text: err instanceof Error ? err.message : "未知错误",
             type: "error"
           });
         }
@@ -280,8 +280,8 @@ export const useQueryTabs = ({
           )
         );
         createNotification({
-          title: "Failed to refresh table",
-          text: err instanceof Error ? err.message : "Unknown error",
+          title: "刷新表格失败",
+          text: err instanceof Error ? err.message : "未知错误",
           type: "error"
         });
       }

@@ -77,11 +77,11 @@ export enum PamRotationStatus {
 }
 
 export const PAM_ROTATION_INTERVAL_OPTIONS: { seconds: number; label: string }[] = [
-  { seconds: 3600, label: "1 hour" },
-  { seconds: 43200, label: "12 hours" },
-  { seconds: 86400, label: "24 hours" },
-  { seconds: 604800, label: "7 days" },
-  { seconds: 2592000, label: "30 days" }
+  { seconds: 3600, label: "1 小时" },
+  { seconds: 43200, label: "12 小时" },
+  { seconds: 86400, label: "24 小时" },
+  { seconds: 604800, label: "7 天" },
+  { seconds: 2592000, label: "30 天" }
 ];
 
 const INTERVAL_UNITS = [

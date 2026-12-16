@@ -35,20 +35,20 @@ export const AwsElasticLoadBalancerPkiSyncDestinationSection = ({ pkiSync }: Pro
   return (
     <>
       <Detail>
-        <DetailLabel>AWS Region</DetailLabel>
-        <DetailValue>{region || "Not specified"}</DetailValue>
+        <DetailLabel>AWS 区域</DetailLabel>
+        <DetailValue>{region || "未指定"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Load Balancer</DetailLabel>
+        <DetailLabel>负载均衡器</DetailLabel>
         <DetailValue>
-          {loadBalancerArn ? getLoadBalancerName(loadBalancerArn) : "Not specified"}
+          {loadBalancerArn ? getLoadBalancerName(loadBalancerArn) : "未指定"}
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Listeners</DetailLabel>
+        <DetailLabel>监听器</DetailLabel>
         <DetailValue>
           {listeners.length === 0 ? (
-            <span className="text-muted">No listeners configured</span>
+            <span className="text-muted">未配置监听器</span>
           ) : (
             <div className="flex flex-wrap gap-1">
               {listeners.map((listener) => (

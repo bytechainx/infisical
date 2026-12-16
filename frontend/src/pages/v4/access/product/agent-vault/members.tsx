@@ -70,7 +70,7 @@ export const AgentVaultMembersTab = () => {
   const columns: DataTableColumn<UserMember>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       grow: true,
       render: (member) => {
         const name = [member.firstName, member.lastName].filter(Boolean).join(" ");
@@ -79,13 +79,13 @@ export const AgentVaultMembersTab = () => {
     },
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       grow: true,
       render: (member) => <span>{member.email || member.username}</span>
     },
     {
       id: "role",
-      header: "Product role",
+      header: "产品角色",
       render: (member) => (
         <Inline gap={8}>
           <ProductRoleBadge role={member.role} />
@@ -110,7 +110,7 @@ export const AgentVaultMembersTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="User filters"
+        label="用户筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -118,8 +118,8 @@ export const AgentVaultMembersTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search users..."
-            placeholder="Search users..."
+            aria-label="搜索用户..."
+            placeholder="搜索用户..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -132,12 +132,12 @@ export const AgentVaultMembersTab = () => {
             disabledReason={canAdd ? undefined : RESTRICTED}
             onClick={() => setInviting(true)}
           >
-            Add users
+            添加用户
           </Button>
         }
       />
       <DataTable
-        label="Users"
+        label="用户"
         rows={list.rows}
         columns={columns}
         rowActions={{
@@ -146,11 +146,11 @@ export const AgentVaultMembersTab = () => {
             <>
               <DropdownMenuItem onSelect={() => setEditing(member)}>
                 <Icon name="user" />
-                Change role
+                更改角色
               </DropdownMenuItem>
               <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(member)}>
                 <Icon icon={UserXIcon} />
-                Remove
+                移除
               </DropdownMenuItem>
             </>
           )
@@ -161,12 +161,12 @@ export const AgentVaultMembersTab = () => {
         loadingRows={10}
         empty={
           (Boolean(list.error) && (
-            <EmptyState ghost={false} size="sm" icon="alert" title="Couldn't load users" />
+            <EmptyState ghost={false} size="sm" icon="alert" title="无法加载用户" />
           )) ||
           (list.searching ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="user" title="No users yet" />
+            <EmptyState size="sm" icon="user" title="暂无用户" />
           ))
         }
         pagination={list.pagination}
@@ -181,18 +181,17 @@ export const AgentVaultMembersTab = () => {
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove">
+        <AlertDialogContent tone="danger" confirmText="移除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove ${removing ? memberDisplayName(removing) : "user"}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`移除 ${removing ? memberDisplayName(removing) : "user"}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              They lose every access bundle, service, and skill granted to them. Any active session
-              they hold stops reaching its hosts at the next proxy poll.
+              他们将失去获授的所有访问包、服务和技能。其持有的任何活动会话将在下次代理轮询时停止访问对应主机。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={remove}>
-              Remove user
+              移除用户
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

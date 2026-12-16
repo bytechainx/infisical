@@ -27,7 +27,7 @@ export const IdentityAzureAuthContent = ({ identityId }: ViewAuthMethodProps) =>
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find Azure Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 Azure Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -41,13 +41,13 @@ export const IdentityAzureAuthContent = ({ identityId }: ViewAuthMethodProps) =>
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay className="col-span-2" label="Tenant ID">
+      <IdentityAuthFieldDisplay className="col-span-2" label="租户 ID">
         {data.tenantId}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Resource / Audience">
+      <IdentityAuthFieldDisplay className="col-span-2" label="资源 / 受众">
         {data.resource}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Service Principal IDs">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的服务主体 ID">
         {data.allowedServicePrincipalIds
           ?.split(",")
           .map((id) => id.trim())

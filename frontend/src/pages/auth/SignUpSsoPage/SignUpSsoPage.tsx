@@ -73,7 +73,7 @@ export const SignupSsoPage = () => {
     }
 
     createNotification({
-      text: "Successfully verified",
+      text: "验证成功",
       type: "success"
     });
 
@@ -111,12 +111,12 @@ export const SignupSsoPage = () => {
       await sendEmailVerificationCode(token);
       resendDelay.restartDelay();
       createNotification({
-        text: "Successfully resent code",
+        text: "成功重新发送验证码",
         type: "success"
       });
     } catch {
       createNotification({
-        text: "Failed to resend code",
+        text: "重新发送验证码失败",
         type: "error"
       });
     }
@@ -127,7 +127,7 @@ export const SignupSsoPage = () => {
       headerAction={
         <Button asChild variant="outline" size="sm">
           <Link to="/login" search={{ callback_port: callbackPort }}>
-            Log In
+            登录
           </Link>
         </Button>
       }
@@ -140,7 +140,7 @@ export const SignupSsoPage = () => {
       <div className="mx-auto flex w-full flex-col items-center justify-center">
         <AuthPagePanel>
           <VerificationCodeHeader
-            title="We've sent a verification code to"
+            title="我们已向以下地址发送验证码："
             recipient={decoded.email}
           />
           <CardContent>

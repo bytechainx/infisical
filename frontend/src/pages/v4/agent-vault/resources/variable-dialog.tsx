@@ -93,7 +93,7 @@ export const VariableDialog = ({
       <Dialog open onOpenChange={(open) => !open && requestDiscard()}>
         <DialogContent pending={pending}>
           <DialogHeader>
-            <DialogTitle>{`Edit ${variable.key}`}</DialogTitle>
+            <DialogTitle>{`编辑 ${variable.key}`}</DialogTitle>
           </DialogHeader>
           <form
             id="agent-vault-variable"
@@ -133,11 +133,11 @@ export const VariableDialog = ({
           >
             <Stack gap={16}>
               <Field
-                label="Key"
+                label="密钥"
                 description={
                   isRenaming && usedByCount > 0
-                    ? `${usedByCount === 1 ? "The service" : `The ${usedByCount} services`} using it switch to the new key.`
-                    : "Upper case letters, numbers and underscores. Reference it as {{KEY}}."
+                    ? `使用它的 ${usedByCount === 1 ? "The service" : `The ${usedByCount} services`} 将切换至新密钥。`
+                    : "仅限大写字母、数字和下划线。引用方式为 {{KEY}}。"
                 }
                 error={errors.key ?? (isTaken ? keyError(key, true, isPersonal) : undefined)}
               >
@@ -155,12 +155,12 @@ export const VariableDialog = ({
               </Field>
               {!isOAuth && (
                 <Field
-                  label="Value"
-                  description="Leave blank to keep the current value."
+                  label="值"
+                  description="留空以保留当前值。"
                   error={errors.value}
                 >
                   <SecretInput
-                    aria-label="Value"
+                    aria-label="值"
                     value={value}
                     invalid={Boolean(errors.value)}
                     onChange={(next) => {
@@ -178,7 +178,7 @@ export const VariableDialog = ({
               disabledReason={pending ? "Wait for the variable to save" : undefined}
               onClick={requestDiscard}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -187,7 +187,7 @@ export const VariableDialog = ({
               loading={pending}
               disabledReason={!isDirty ? "No changes to save" : undefined}
             >
-              Save
+              保存
             </Button>
           </DialogFooter>
         </DialogContent>

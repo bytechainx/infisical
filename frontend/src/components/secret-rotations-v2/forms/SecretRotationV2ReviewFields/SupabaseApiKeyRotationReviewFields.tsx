@@ -23,14 +23,14 @@ export const SupabaseApiKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Project Reference">{parameters.projectRef}</ReviewField>
-        <ReviewField label="Key Type">
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="项目引用">{parameters.projectRef}</ReviewField>
+        <ReviewField label="密钥类型">
           {KEY_TYPE_LABELS[parameters.keyType] || parameters.keyType}
         </ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="API Key">{apiKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="API 密钥">{apiKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

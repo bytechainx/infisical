@@ -31,7 +31,7 @@ export const ExpandableValueList = ({
           className="ml-1.5 align-baseline"
           onClick={() => setIsExpanded(true)}
         >
-          +{hidden} more
+          +{hidden} 更多
         </Button>
       )}
     </span>

@@ -43,8 +43,8 @@ import { OrgLoginButton } from "../OrgLoginButton";
 import { SocialLoginButton } from "../SocialLoginButton";
 
 const loginFormSchema = z.object({
-  email: z.string().email("Please enter a valid email").min(1, "Email is required"),
-  password: z.string().min(1, "Password is required")
+  email: z.string().email("请输入有效的电子邮件地址").min(1, "邮箱为必填项"),
+  password: z.string().min(1, "密码为必填项")
 });
 
 type LoginFormData = z.infer<typeof loginFormSchema>;
@@ -203,12 +203,12 @@ export const InitialStep = ({ isAdmin }: Props) => {
       {
         method: LoginMethod.GITHUB,
         icon: faGithub,
-        label: "Continue with GitHub"
+        label: "使用 GitHub 继续"
       },
       {
         method: LoginMethod.GITLAB,
         icon: faGitlab,
-        label: "Continue with GitLab"
+        label: "使用 GitLab 继续"
       }
     ] satisfies { method: SocialLoginMethod; icon: typeof faGoogle; label: string }[]
   ).filter(({ method }) => shouldDisplayLoginMethod(method));
@@ -316,7 +316,7 @@ export const InitialStep = ({ isAdmin }: Props) => {
         <AuthPagePanel>
           <CardHeader className="mb-8 gap-2">
             <CardTitle className="bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-              Log in to Infisical
+              登录 Infisical
             </CardTitle>
             <CardAction>
               <RegionSelect compact />
@@ -345,10 +345,10 @@ export const InitialStep = ({ isAdmin }: Props) => {
       <AuthPagePanel>
         <CardHeader className="mb-6 gap-2">
           <CardTitle className="ml-0.5 bg-linear-to-b from-foreground-inverse to-foreground-soft bg-clip-text font-alliance text-2xl font-normal text-transparent">
-            Welcome back
+            欢迎回来
           </CardTitle>
           <CardDescription className="ml-0.5 text-base">
-            {isAdmin ? "Sign in to the Super Admin console" : "Sign in to your Infisical account"}
+            {isAdmin ? "登录超级管理员控制台" : "登录你的 Infisical 账户"}
           </CardDescription>
           <CardAction>
             <RegionSelect compact />
@@ -372,7 +372,7 @@ export const InitialStep = ({ isAdmin }: Props) => {
                           aria-expanded={areMoreLoginOptionsVisible}
                           onClick={() => setAreMoreLoginOptionsVisible(true)}
                         >
-                          + {moreLoginOptionsCount} more options
+                          + {moreLoginOptionsCount} 更多选项
                         </Button>
                       </div>
                     </AnimatedCollapse>
@@ -419,7 +419,7 @@ export const InitialStep = ({ isAdmin }: Props) => {
                           aria-expanded={areSsoOptionsVisible}
                           onClick={() => setAreSsoOptionsVisible(true)}
                         >
-                          View SSO options
+                          查看 SSO 选项
                         </Button>
                       </AnimatedCollapse>
                       <AnimatedCollapse id="sso-login-options" isOpen={areSsoOptionsVisible}>
@@ -436,7 +436,7 @@ export const InitialStep = ({ isAdmin }: Props) => {
             </div>
           )}
           {hasButtonLoginMethod && shouldDisplayLoginMethod(LoginMethod.EMAIL) && (
-            <FieldSeparator>or</FieldSeparator>
+            <FieldSeparator>或</FieldSeparator>
           )}
           {shouldDisplayLoginMethod(LoginMethod.EMAIL) && (
             <div className="flex w-full flex-col gap-4">
@@ -464,7 +464,7 @@ export const InitialStep = ({ isAdmin }: Props) => {
                   <InputGroupAddon align="inline-end">
                     <InputGroupButton
                       onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-label={showPassword ? "隐藏密码" : "显示密码"}
                     >
                       {showPassword ? <EyeOff /> : <Eye />}
                     </InputGroupButton>
@@ -492,9 +492,9 @@ export const InitialStep = ({ isAdmin }: Props) => {
                 isDisabled={!isValid || (shouldShowCaptcha && captchaToken === "") || isLoading}
                 isPending={isLoading}
               >
-                Continue with Email
+                使用邮箱继续
                 {isLastUsedMethod(LoginMethod.EMAIL) && (
-                  <ButtonBadge variant="project">Last used</ButtonBadge>
+                  <ButtonBadge variant="project">上次使用</ButtonBadge>
                 )}
               </Button>
             </div>
@@ -507,13 +507,13 @@ export const InitialStep = ({ isAdmin }: Props) => {
           shouldDisplayLoginMethod(LoginMethod.GITHUB) ||
           shouldDisplayLoginMethod(LoginMethod.GITLAB)) && (
           <div className="mt-3 flex items-center justify-center gap-1.5 text-sm">
-            <span className="text-label">Don&apos;t have an account?</span>
+            <span className="text-label">还没有账户？</span>
             <Link
               to="/signup"
               search={{ callback_port: callbackPort ? Number(callbackPort) : undefined }}
               className="text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
             >
-              Sign up
+              注册
             </Link>
           </div>
         )}

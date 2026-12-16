@@ -31,14 +31,14 @@ export const LimitsStep = ({
   showError = false
 }: Props) => (
   <>
-    <h2 className="text-xl font-normal text-foreground">What an approval allows</h2>
+    <h2 className="text-xl font-normal text-foreground">审批允许的操作</h2>
     <p className="mt-1 mb-4 text-sm text-label">
-      Once approval is granted, define how it can be used. At least one limit is required.
+      批准后，定义其使用方式。至少需要设置一项限制。
     </p>
 
     <FieldGroup>
       <Field>
-        <FieldLabel>Signatures per approval</FieldLabel>
+        <FieldLabel>每次审批的签名数</FieldLabel>
         <FieldContent>
           <Input
             type="number"
@@ -49,7 +49,7 @@ export const LimitsStep = ({
             isError={showError}
           />
           <FieldDescription>
-            How many times one approval can be used to sign. Leave empty for unlimited.
+            单次审批可用于签名的次数。留空表示不限制。
           </FieldDescription>
           {showError && (
             <FieldError
@@ -60,7 +60,7 @@ export const LimitsStep = ({
       </Field>
 
       <Field>
-        <FieldLabel>Signing window</FieldLabel>
+        <FieldLabel>签名窗口期</FieldLabel>
         <FieldContent>
           <Select
             value={maxWindow ?? NO_WINDOW_LIMIT}
@@ -78,8 +78,7 @@ export const LimitsStep = ({
             </SelectContent>
           </Select>
           <FieldDescription>
-            The longest signing window a request can ask for. The window runs from the moment the
-            request is approved.
+            请求可申请的最长签名时间窗口。该时间窗口从请求获批之时起计算。
           </FieldDescription>
           {showError && (
             <FieldError

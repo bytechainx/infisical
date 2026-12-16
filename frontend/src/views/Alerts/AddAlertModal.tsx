@@ -35,9 +35,9 @@ export const AddAlertModal = ({
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent className="flex h-full max-h-full flex-col gap-y-0 sm:max-w-lg">
         <SheetHeader className="border-b">
-          <SheetTitle>{isEditing ? "Edit Alert" : "Add Alert"}</SheetTitle>
+          <SheetTitle>{isEditing ? "编辑告警" : "添加告警"}</SheetTitle>
           <SheetDescription className="sr-only">
-            Route notifications when a resource event and condition are met.
+            当满足资源事件和条件时路由通知。
           </SheetDescription>
         </SheetHeader>
         {isOpen && (

@@ -37,9 +37,9 @@ import { useV4Adapter } from "../../data/adapters";
 const importStarted = () =>
   toast({
     tone: "neutral",
-    title: "Import started",
+    title: "已开始导入",
     description:
-      "You'll get an email when the import finishes or fails. It can take up to 10 minutes."
+      "导入完成或失败时，您将收到电子邮件通知。此过程最多可能需要 10 分钟。"
   });
 
 const MigrationSheet = ({
@@ -83,28 +83,28 @@ const MigrationSheet = ({
               loading={pending}
               disabledReason={blocked}
             >
-              Import data
+              导入数据
             </Button>
             <Button
               variant="outline"
               onClick={requestDiscard}
               disabledReason={pending ? "Wait for the import to finish" : undefined}
             >
-              Cancel
+              取消
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Nothing will be imported, and the details you entered will be lost."
+        description="不会导入任何内容，且您输入的详细信息将会丢失。"
       />
     </>
   );
 };
 
 const envKeySchema = z.object({
-  decryptionKey: z.string().min(1, { message: "Encryption key is required" }),
+  decryptionKey: z.string().min(1, { message: "加密密钥为必填项" }),
   file: z.instanceof(File, { message: "Choose an EnvKey export file" })
 });
 
@@ -136,7 +136,7 @@ export const EnvKeyImportSheet = ({ onClose }: { onClose: () => void }) => {
 
   return (
     <MigrationSheet
-      title="Import from EnvKey"
+      title="从 EnvKey 导入"
       image="EnvKey.png"
       formId={formId}
       pending={isSubmitting}
@@ -150,7 +150,7 @@ export const EnvKeyImportSheet = ({ onClose }: { onClose: () => void }) => {
             control={control}
             name="decryptionKey"
             render={({ field, fieldState: { error } }) => (
-              <Field label="Encryption key" error={error?.message}>
+              <Field label="加密密钥" error={error?.message}>
                 <SecretInput
                   value={field.value}
                   invalid={Boolean(error)}
@@ -164,10 +164,10 @@ export const EnvKeyImportSheet = ({ onClose }: { onClose: () => void }) => {
             control={control}
             name="file"
             render={({ field }) => (
-              <Field label="Export file">
+              <Field label="导出文件">
                 <FileInput
                   files={field.value ? [field.value] : []}
-                  title="Drop an EnvKey export or browse"
+                  title="拖放 EnvKey 导出文件或点击浏览"
                   onFiles={([next]) => field.onChange(next)}
                   onRemove={() => field.onChange(undefined)}
                 />
@@ -190,9 +190,9 @@ const INTERNET_GATEWAY = "__internet__";
 
 const vaultSchema = z.object({
   gatewayId: z.string(),
-  vaultUrl: z.string().trim().min(1, { message: "Vault URL is required" }),
+  vaultUrl: z.string().trim().min(1, { message: "需要 Vault URL" }),
   vaultNamespace: z.string().trim(),
-  vaultAccessToken: z.string().min(1, { message: "Access token is required" }),
+  vaultAccessToken: z.string().min(1, { message: "访问令牌为必填项" }),
   mappingType: z.nativeEnum(VaultMappingType)
 });
 
@@ -244,7 +244,7 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
 
   return (
     <MigrationSheet
-      title="Import from HCP Vault"
+      title="从 HCP Vault 导入"
       image={providerOf("app-connection", AppConnection.HCVault)?.image}
       formId={formId}
       pending={isSubmitting}
@@ -254,16 +254,15 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
       <form id={formId} noValidate autoComplete="off" onSubmit={submit}>
         <Stack gap={16}>
           <Alert tone="info">
-            Imports static secrets from the KV secret engine in Vault Dedicated or self-hosted
-            Vault.
+            从 Vault Dedicated 或自托管 Vault 的 KV 密钥引擎导入静态密钥。
           </Alert>
           <Controller
             control={control}
             name="gatewayId"
             render={({ field }) => (
-              <Field label="Gateway" optional>
+              <Field label="网关" optional>
                 <Combobox
-                  label="Gateway"
+                  label="网关"
                   value={field.value}
                   disabledReason={
                     canAttachGateway
@@ -272,9 +271,9 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
                   }
                   loading={gatewaysPending}
                   onValueChange={field.onChange}
-                  placeholder={gatewaysPending ? "Loading gateways" : undefined}
+                  placeholder={gatewaysPending ? "正在加载网关" : undefined}
                   options={[
-                    { value: INTERNET_GATEWAY, label: "Internet gateway" },
+                    { value: INTERNET_GATEWAY, label: "互联网网关" },
                     ...gateways.map((gateway) => ({ value: gateway.id, label: gateway.name }))
                   ]}
                 />
@@ -285,7 +284,7 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
             control={control}
             name="vaultUrl"
             render={({ field, fieldState: { error } }) => (
-              <Field label="Vault URL" error={error?.message}>
+              <Field label="Vault 地址" error={error?.message}>
                 <Input
                   {...field}
                   mono
@@ -299,8 +298,8 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
             control={control}
             name="vaultNamespace"
             render={({ field }) => (
-              <Field label="Vault namespace" optional>
-                <Input {...field} mono placeholder="admin" />
+              <Field label="Vault 命名空间" optional>
+                <Input {...field} mono placeholder="管理员" />
               </Field>
             )}
           />
@@ -308,7 +307,7 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
             control={control}
             name="vaultAccessToken"
             render={({ field, fieldState: { error } }) => (
-              <Field label="Vault access token" error={error?.message}>
+              <Field label="Vault 访问令牌" error={error?.message}>
                 <SecretInput
                   value={field.value}
                   invalid={Boolean(error)}
@@ -322,29 +321,29 @@ export const VaultImportSheet = ({ onClose }: { onClose: () => void }) => {
             control={control}
             name="mappingType"
             render={({ field }) => (
-              <Field label="Project mapping" group>
+              <Field label="项目映射" group>
                 <RadioGroup
                   value={field.value}
                   onValueChange={(value) => field.onChange(value as VaultMappingType)}
                 >
                   <RadioGroupCard
                     value={VaultMappingType.KeyVault}
-                    title="Key vaults"
-                    description="Each KV engine becomes a project with a Production environment. Secret paths become folders."
+                    title="密钥保管库"
+                    description="每个 KV 引擎都会转换为一个包含 Production 环境的项目。密钥路径将转换为文件夹。"
                   />
                   <RadioGroupCard
                     value={VaultMappingType.Namespace}
-                    title="Namespaces"
-                    description="Each namespace becomes a project and each KV engine an environment. Secret paths become folders."
+                    title="命名空间"
+                    description="每个命名空间都会转换为一个项目，每个 KV 引擎都会转换为一个环境。密钥路径将转换为文件夹。"
                   />
                   <RadioGroupCard
                     value={VaultMappingType.Custom}
                     disabled={!customEnabled}
-                    title="Custom migration"
+                    title="自定义迁移"
                     description={
                       customEnabled
-                        ? "A mapping shaped to your Vault setup."
-                        : "Contact sales to set up a custom mapping for your Vault setup."
+                        ? "根据您的 Vault 配置定制的映射。"
+                        : "请联系销售团队为您的 Vault 设置配置自定义映射。"
                     }
                   />
                 </RadioGroup>

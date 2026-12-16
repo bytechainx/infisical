@@ -37,18 +37,18 @@ export const ProductUpgradeSuccessDialog = ({
           </span>
           <DialogTitle>
             {product.name} {plan.name}
-            {!isTrialing && " plan activated"}
+            {!isTrialing && "套餐已激活"}
           </DialogTitle>
         </div>
         <DialogDescription>
           {isTrialing && trialEndsAt
-            ? `Trial ends ${trialEndsAt}.`
-            : `Your ${isTrialing ? "trial" : "plan"} is active.`}
+            ? `试用将于 ${trialEndsAt} 结束。`
+            : `您的 ${isTrialing ? "trial" : "plan"} 已激活。`}
         </DialogDescription>
       </DialogHeader>
       <DialogFooter>
         <Button variant="primary" className="w-full" onClick={() => onOpenChange(false)}>
-          Continue
+          继续
         </Button>
       </DialogFooter>
     </DialogContent>

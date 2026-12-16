@@ -62,140 +62,140 @@ function DataGridKeyboardShortcutsImpl({ enableSearch = false }: DataGridKeyboar
   const shortcutGroups: ShortcutGroup[] = React.useMemo(
     () => [
       {
-        title: "Navigation",
+        title: "导航",
         shortcuts: [
           {
             keys: ["↑", "↓", "←", "→"],
-            description: "Navigate between cells"
+            description: "在单元格之间导航"
           },
           {
             keys: ["Tab"],
-            description: "Move to next cell"
+            description: "移至下一个单元格"
           },
           {
             keys: ["Shift", "Tab"],
-            description: "Move to previous cell"
+            description: "移至上一个单元格"
           },
           {
             keys: ["Home"],
-            description: "Move to first column"
+            description: "移至第一列"
           },
           {
             keys: ["End"],
-            description: "Move to last column"
+            description: "移至最后一列"
           },
           {
             keys: [modKey, "Home"],
-            description: "Move to first cell"
+            description: "移至第一个单元格"
           },
           {
             keys: [modKey, "End"],
-            description: "Move to last cell"
+            description: "移至最后一个单元格"
           },
           {
             keys: ["PgUp"],
-            description: "Move up one page"
+            description: "向上翻一页"
           },
           {
             keys: ["PgDn"],
-            description: "Move down one page"
+            description: "向下翻一页"
           }
         ]
       },
       {
-        title: "Selection",
+        title: "选择",
         shortcuts: [
           {
             keys: ["Shift", "↑↓←→"],
-            description: "Extend selection"
+            description: "扩展选择"
           },
           {
             keys: [modKey, "A"],
-            description: "Select all cells"
+            description: "全选单元格"
           },
           {
             keys: [modKey, "Click"],
-            description: "Toggle cell selection"
+            description: "切换单元格选择"
           },
           {
             keys: ["Shift", "Click"],
-            description: "Select range"
+            description: "选择范围"
           },
           {
             keys: ["Esc"],
-            description: "Clear selection"
+            description: "清除选择"
           }
         ]
       },
       {
-        title: "Editing",
+        title: "正在编辑",
         shortcuts: [
           {
             keys: ["Enter"],
-            description: "Start editing cell"
+            description: "开始编辑单元格"
           },
           {
             keys: ["Double Click"],
-            description: "Start editing cell"
+            description: "开始编辑单元格"
           },
           {
             keys: ["Delete"],
-            description: "Clear selected cells"
+            description: "清除所选单元格"
           },
           {
             keys: ["Backspace"],
-            description: "Clear selected cells"
+            description: "清除所选单元格"
           }
         ]
       },
       ...(enableSearch
         ? [
             {
-              title: "Search",
+              title: "搜索",
               shortcuts: [
                 {
                   keys: [modKey, "F"],
-                  description: "Open search"
+                  description: "打开搜索"
                 },
                 {
                   keys: ["Enter"],
-                  description: "Next match"
+                  description: "下一个匹配项"
                 },
                 {
                   keys: ["Shift", "Enter"],
-                  description: "Previous match"
+                  description: "上一个匹配项"
                 },
                 {
                   keys: ["Esc"],
-                  description: "Close search"
+                  description: "关闭搜索"
                 }
               ]
             }
           ]
         : []),
       {
-        title: "Sorting",
+        title: "排序",
         shortcuts: [
           {
             keys: [modKey, "Shift", "S"],
-            description: "Toggle the sort menu"
+            description: "切换排序菜单"
           },
           {
             keys: ["Backspace"],
-            description: "Remove sort (when focused)"
+            description: "移除排序（聚焦时）"
           },
           {
             keys: ["Delete"],
-            description: "Remove sort (when focused)"
+            description: "移除排序（聚焦时）"
           }
         ]
       },
       {
-        title: "General",
+        title: "常规",
         shortcuts: [
           {
             keys: [modKey, "/"],
-            description: "Show keyboard shortcuts"
+            description: "显示键盘快捷键"
           }
         ]
       }
@@ -246,10 +246,9 @@ function DataGridKeyboardShortcutsImpl({ enableSearch = false }: DataGridKeyboar
           </Button>
         </DialogClose>
         <DialogHeader className="px-6">
-          <DialogTitle>Keyboard shortcuts</DialogTitle>
+          <DialogTitle>键盘快捷键</DialogTitle>
           <DialogDescription className="sr-only">
-            Use these keyboard shortcuts to navigate and interact with the data grid more
-            efficiently.
+            使用这些键盘快捷键更高效地浏览和操作数据网格。
           </DialogDescription>
         </DialogHeader>
         <div className="px-6">
@@ -257,7 +256,7 @@ function DataGridKeyboardShortcutsImpl({ enableSearch = false }: DataGridKeyboar
             <SearchIcon className="absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted" />
             <Input
               ref={inputRef}
-              placeholder="Search shortcuts..."
+              placeholder="搜索快捷方式..."
               className="h-8 pl-8"
               value={input}
               onChange={onInputChange}
@@ -272,8 +271,8 @@ function DataGridKeyboardShortcutsImpl({ enableSearch = false }: DataGridKeyboar
                 <SearchIcon className="pointer-events-none size-6" />
               </div>
               <div className="flex flex-col gap-1">
-                <div className="text-lg font-medium tracking-tight">No shortcuts found</div>
-                <p className="text-sm text-muted">Try searching for a different term.</p>
+                <div className="text-lg font-medium tracking-tight">未找到快捷方式</div>
+                <p className="text-sm text-muted">请尝试搜索其他关键词。</p>
               </div>
             </div>
           ) : (

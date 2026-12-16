@@ -259,7 +259,7 @@ export const ActivateView = ({
       if (result.outcome === "subscription_updated") {
         createNotification({
           type: "success",
-          text: `${prod.name} activated. It may take a moment to update here.`
+          text: `${prod.name} 已激活。此处的显示可能需要一点时间才会更新。`
         });
         onDone();
         return;
@@ -268,7 +268,7 @@ export const ActivateView = ({
         window.location.href = result.checkoutUrl;
         return;
       }
-      createNotification({ type: "error", text: "Failed to start checkout." });
+      createNotification({ type: "error", text: "启动结账失败。" });
     } catch (error) {
       // The backend's message is surfaced by the global mutation error handler (reactQuery.tsx).
       if (billingErrorCode(error) === BillingErrorCode.PaymentActionRequired) {
@@ -307,9 +307,9 @@ export const ActivateView = ({
       <SheetHeader className="flex-row items-center gap-3.5 border-b pr-12">
         <ProductIcon product={prod} size={40} />
         <div className="min-w-0 flex-1">
-          <SheetTitle className="text-base">Activate {prod.name}</SheetTitle>
+          <SheetTitle className="text-base">激活 {prod.name}</SheetTitle>
           <p className="mt-1 text-sm text-muted">
-            Choose monthly or yearly billing, set your units, and see the cost before you confirm.
+            选择按月或按年计费，设置购买数量，并在确认前查看费用。
           </p>
         </div>
       </SheetHeader>
@@ -317,26 +317,26 @@ export const ActivateView = ({
       <div className="flex flex-col gap-4 overflow-y-auto p-5">
         {supportsMonthly && supportsAnnual && (
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-foreground">Billing cadence</span>
+            <span className="text-sm font-medium text-foreground">计费周期</span>
             <div className="flex gap-3">
               <CadenceOption
                 active={cadence === "monthly"}
-                title="Monthly"
-                subtitle="Usage-based"
+                title="每月"
+                subtitle="按用量计费"
                 onClick={() => setCadence("monthly")}
               />
               <CadenceOption
                 active={cadence === "annual"}
-                title="Yearly"
-                subtitle="Commit & save"
+                title="按年"
+                subtitle="提交并保存"
                 badge={savingsPct ? `SAVE ~${savingsPct}%` : undefined}
                 onClick={() => setCadence("annual")}
               />
             </div>
             <span className="text-xs text-muted">
               {cadence === "monthly"
-                ? "Pay for what you provision each month. No commitment, scale up or down freely."
-                : "Pre-buy units for the year at the annual rate. Usage above your commitment is billed monthly on-demand."}
+                ? "按每月实际配置用量付费。无需承诺，随时自由扩展或缩减。"
+                : "按年费率预购全年额度。超出承诺用量的部分将按月按需计费。"}
             </span>
           </div>
         )}
@@ -350,7 +350,7 @@ export const ActivateView = ({
                 <div className="min-w-0">
                   <div className="text-sm font-medium text-foreground">{dim.label}</div>
                   <div className="mt-0.5 text-xs text-muted">
-                    {fmtMoney(dim.annual / 12, 2)} / {dim.noun} / month · billed annually
+                    {fmtMoney(dim.annual / 12, 2)} / {dim.noun} / 月 · 按年计费
                   </div>
                 </div>
                 <Stepper
@@ -377,14 +377,14 @@ export const ActivateView = ({
               {localRecurring > 0 || !hasUsage ? (
                 <>
                   <span className="text-sm font-semibold text-foreground tabular-nums">
-                    {fmtMoney(cadence === "annual" ? localRecurring / 12 : localRecurring)} / mo
+                    {fmtMoney(cadence === "annual" ? localRecurring / 12 : localRecurring)} / 月
                   </span>
                   {cadence === "annual" && (
-                    <span className="text-[11px] text-muted">billed annually</span>
+                    <span className="text-[11px] text-muted">按年计费</span>
                   )}
                 </>
               ) : (
-                <span className="text-sm font-semibold text-foreground">Usage-based</span>
+                <span className="text-sm font-semibold text-foreground">按用量计费</span>
               )}
             </div>
           </div>
@@ -407,14 +407,14 @@ export const ActivateView = ({
 
         <CostSummary>
           <CostSummaryRow
-            label={trialFlow ? "Due today" : "Charged today"}
+            label={trialFlow ? "今日到期" : "今日扣费"}
             note={chargedNote}
             value={fmtMoney(dueToday, dueToday ? 2 : 0)}
             isCalculating={!trialFlow && isCalculating}
             valueClassName="text-base"
           />
           <CostSummaryRow
-            label={cadence === "annual" ? "New yearly total" : "New monthly total"}
+            label={cadence === "annual" ? "新年度总计" : "新月度总计"}
             note={recurringNote}
             value={recurringLabel}
             isCalculating={isCalculating}
@@ -440,7 +440,7 @@ export const ActivateView = ({
       <SheetFooter className="flex-row justify-between border-t">
         <Button variant="ghost" onClick={onBack} isDisabled={pending}>
           <ChevronLeftIcon />
-          Back to plans
+          返回套餐列表
         </Button>
         <Button
           variant="org"

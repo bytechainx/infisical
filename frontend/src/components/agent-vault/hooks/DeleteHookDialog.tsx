@@ -27,7 +27,7 @@ export const DeleteHookDialog = ({ hook, onOpenChange }: Props) => {
   const handleDelete = async () => {
     if (!hook) return;
     await deleteHook.mutateAsync(hook.id);
-    createNotification({ text: `Hook "${hook.name}" deleted`, type: "success" });
+    createNotification({ text: `Hook“${hook.name}”已删除`, type: "success" });
     onOpenChange(false);
   };
 
@@ -35,7 +35,7 @@ export const DeleteHookDialog = ({ hook, onOpenChange }: Props) => {
     <ConfirmationAlertDialog
       isOpen={Boolean(hook)}
       onOpenChange={onOpenChange}
-      title={`Delete "${hook?.name}"`}
+      title={`删除“${hook?.name}”`}
       description={deleteDescription(hook?.usedBy ?? [])}
       confirmKey={hook?.name ?? ""}
       isPending={deleteHook.isPending}

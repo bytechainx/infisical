@@ -74,13 +74,13 @@ const resolveTabs = ({
   const tabs = [
     ...(canViewCertificates
       ? [
-          { value: "certificates", label: "Certificate inventory" },
-          { value: "requests", label: "Certificate requests" }
+          { value: "certificates", label: "证书清单" },
+          { value: "requests", label: "证书请求" }
         ]
       : []),
-    ...(canViewSyncs ? [{ value: "syncs", label: "Certificate syncs" }] : []),
-    { value: "members", label: "Members" },
-    { value: "settings", label: "Settings" }
+    ...(canViewSyncs ? [{ value: "syncs", label: "证书同步" }] : []),
+    { value: "members", label: "成员" },
+    { value: "settings", label: "设置" }
   ];
   return { tab, tabs };
 };
@@ -140,7 +140,7 @@ const ApplicationDetail = ({
       <Stack gap={24}>
         <PageHeader
           breadcrumb={[
-            { label: "Applications", href: orgHref(orgId, "/cert-manager/applications") }
+            { label: "应用", href: orgHref(orgId, "/cert-manager/applications") }
           ]}
           title={application.name}
           badges={<DocumentationLink href={APPLICATION_DOCS.overview} subject="Applications" />}
@@ -149,7 +149,7 @@ const ApplicationDetail = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="outline" icon="more">
-                  More
+                  更多
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -159,14 +159,14 @@ const ApplicationDetail = ({
                   }}
                 >
                   <Icon name="copy" />
-                  Copy application ID
+                  复制应用 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={canEdit ? undefined : RESTRICTED}
                   onSelect={() => setEditing(true)}
                 >
                   <Icon name="pencil" />
-                  Edit application
+                  编辑应用
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -175,14 +175,14 @@ const ApplicationDetail = ({
                   onSelect={() => setDeleting(true)}
                 >
                   <Icon name="trash" />
-                  Delete application
+                  删除应用
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           }
           tabs={
             <Tabs
-              label="Application sections"
+              label="应用区块"
               value={tab}
               tabs={tabs}
               onValueChange={(next) =>
@@ -228,18 +228,15 @@ const ApplicationDetail = ({
         onClose={() => setEditing(false)}
       />
       <AlertDialog open={deleting} onOpenChange={(open) => !open && setDeleting(false)}>
-        <AlertDialogContent tone="danger" confirmText="delete" pending={deletePending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={deletePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete ${application.name}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除 ${application.name}？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              This detaches every profile, removes the application&apos;s syncs and alerts, and
-              revokes memberships that only grant access here. Issued certificates stay in
-              Certificate Management without an application. Certificate Management alerts that
-              target only this application are deleted.
+              此操作将解除关联所有配置文件、移除该应用的同步与告警，并撤销仅授予此处访问权限的成员身份。已签发的证书将保留在证书管理中，但不再关联应用。仅针对此应用的证书管理告警将被删除。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               disabled={deletePending}
@@ -248,7 +245,7 @@ const ApplicationDetail = ({
                 confirmDelete();
               }}
             >
-              Delete application
+              删除应用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -273,26 +270,26 @@ const Page = () => {
   const { data: application, isPending, error } = useApplicationAcrossRename(applicationName);
   const permissions = adapter.useApplicationPermissions(application?.id ?? "");
 
-  if (isResolving) return <Loader size="page" label="Loading application" />;
+  if (isResolving) return <Loader size="page" label="正在加载应用" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
-  if (isPending && !error) return <Loader size="page" label="Loading application" />;
+  if (isPending && !error) return <Loader size="page" label="正在加载应用" />;
   if (isForbidden(error) || isForbidden(permissions.error))
     return <AccessRestricted missing={[labelledPermission("Access", applicationName)]} />;
   if (!application)
     return (
       <EmptyState
         icon="app-window"
-        title="Application not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到应用"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
-            <a href={orgHref(orgId, "/cert-manager/applications")}>Back to applications</a>
+            <a href={orgHref(orgId, "/cert-manager/applications")}>返回应用</a>
           </Button>
         }
       />
     );
   if (permissions.isPending || !permissions.data)
-    return <Loader size="page" label="Loading application" />;
+    return <Loader size="page" label="正在加载应用" />;
   if (permissions.data.memberships.length === 0)
     return (
       <Navigate to={listPath} params={{ orgId }} search={{ search: application.name }} replace />
@@ -314,7 +311,7 @@ export const ApplicationDetailsByIDPage = () => {
     useV4Adapter("pkiApplications").useApplicationByName(applicationName);
   return (
     <>
-      <PageTitle title={application?.name ?? "Application"} />
+      <PageTitle title={application?.name ?? "应用"} />
       <Page />
     </>
   );

@@ -29,7 +29,7 @@ type Props = {
 };
 
 const FormSchema = z.object({
-  content: z.string().max(5000, "Configuration cannot exceed 5000 characters").optional()
+  content: z.string().max(5000, "配置不能超过 5000 个字符").optional()
 });
 
 type FormType = z.infer<typeof FormSchema>;
@@ -56,7 +56,7 @@ export const SecretScanningConfigForm = ({ config }: Props) => {
 
     createNotification({
       type: "success",
-      text: "Configuration successfully updated"
+      text: "配置已成功更新"
     });
   };
 
@@ -65,10 +65,10 @@ export const SecretScanningConfigForm = ({ config }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Scanning Configuration
+            扫描配置
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/secret-scanning/configuration" />
           </CardTitle>
-          <CardDescription>Configure rules and exceptions to customize scanning</CardDescription>
+          <CardDescription>配置规则和例外以自定义扫描</CardDescription>
         </CardHeader>
         <CardContent>
           <ProjectPermissionCan
@@ -81,7 +81,7 @@ export const SecretScanningConfigForm = ({ config }: Props) => {
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
                     <TextArea
-                      aria-label="Scanning configuration"
+                      aria-label="扫描配置"
                       placeholder={
                         "[extend]\n\nuseDefault = true\n\n# See docs for configuration guide"
                       }
@@ -112,7 +112,7 @@ export const SecretScanningConfigForm = ({ config }: Props) => {
                 isPending={updateConfig.isPending}
                 isDisabled={updateConfig.isPending || !isAllowed || !isDirty}
               >
-                Save
+                保存
               </Button>
             )}
           </ProjectPermissionCan>

@@ -55,11 +55,11 @@ const nameSchema = slugSchema({ max: 64, field: "Name" });
 const USED_BY_SHOWN = 2;
 
 export const HookUsedBy = ({ usedBy }: { usedBy: TAgentVaultHook["usedBy"] }) => {
-  if (!usedBy.length) return <Meta>Unused</Meta>;
+  if (!usedBy.length) return <Meta>未使用</Meta>;
   return (
     <NameList
-      label="Services that use this hook"
-      caption="More services that use this hook."
+      label="使用此 Hook 的服务"
+      caption="使用此钩子的更多服务。"
       shown={USED_BY_SHOWN}
       wrap={false}
       items={usedBy.map((service) => ({
@@ -165,12 +165,12 @@ export const HookFormSheet = ({
           }
           requestDiscard();
         }}
-        title={hook ? `Edit ${hook.name}` : "Create hook"}
+        title={hook ? `编辑 ${hook.name}` : "创建 Hook"}
         completeLabel={hook ? "Save" : "Create hook"}
         onComplete={complete}
         steps={[
           {
-            title: "Hook",
+            title: "钩子",
             disabledReason: hook && !isDirty ? "No changes to save" : undefined,
             validate: () => {
               const fields = draftErrors(draft, !hook);
@@ -178,21 +178,21 @@ export const HookFormSheet = ({
             },
             content: (
               <Stack gap={16}>
-                <Field label="Name" name="name">
+                <Field label="名称" name="name">
                   <Input
                     value={draft.name}
                     maxLength={64}
-                    placeholder="approvals"
+                    placeholder="审批"
                     autoComplete="off"
                     spellCheck={false}
                     onChange={(event) => change("name", event.target.value)}
                   />
                 </Field>
-                <Field label="Description" name="description" optional>
+                <Field label="描述" name="description" optional>
                   <Input
                     value={draft.description}
                     maxLength={256}
-                    placeholder="Asks the on-call engineer before destructive calls"
+                    placeholder="在执行破坏性调用前询问值班工程师"
                     onChange={(event) => change("description", event.target.value)}
                   />
                 </Field>
@@ -201,7 +201,7 @@ export const HookFormSheet = ({
                   name="url"
                   description={
                     isPlainHttpUrl(draft.url)
-                      ? "Requests and answers are sent unencrypted over http://."
+                      ? "请求和响应通过 http:// 以未加密方式发送。"
                       : undefined
                   }
                 >
@@ -214,18 +214,18 @@ export const HookFormSheet = ({
                   />
                 </Field>
                 <Field
-                  label="Secret"
+                  label="密钥"
                   name="secret"
                   description={
                     hook
-                      ? "Leave blank to keep the saved secret. Proxies switch to a new one on their next check-in."
-                      : "Signs each check the proxy sends, so your server can verify it. It isn't shown again."
+                      ? "留空以保留已保存的密钥。代理将在下次签入时切换至新密钥。"
+                      : "对代理发送的每次检查进行签名，以便您的服务器进行验证。此后将不再显示。"
                   }
                 >
                   <SecretInput
-                    aria-label="Secret"
+                    aria-label="密钥"
                     value={draft.secret}
-                    placeholder={hook ? undefined : "At least 32 characters"}
+                    placeholder={hook ? undefined : "至少 32 个字符"}
                     autoComplete="off"
                     spellCheck={false}
                     onChange={(next) => change("secret", next)}
@@ -258,22 +258,22 @@ export const HookViewSheet = ({
     if (loading)
       return (
         <SheetBody>
-          <Loader label="Loading hook" />
+          <Loader label="正在加载 Hook" />
         </SheetBody>
       );
     if (!hook)
       return (
         <>
           <SheetHeader>
-            <SheetTitle>Hook</SheetTitle>
+            <SheetTitle>钩子</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <EmptyState
               size="sm"
               media="bare"
               icon="search"
-              title="Hook not found"
-              description="It doesn't exist, or you don't have access to it."
+              title="未找到 Hook"
+              description="它不存在，或您没有权限访问它。"
             />
           </SheetBody>
         </>
@@ -309,7 +309,7 @@ export const HookViewSheet = ({
                     ))}
                   </Stack>
                 ) : (
-                  <Meta>Unused</Meta>
+                  <Meta>未使用</Meta>
                 )
               ]
             ]}
@@ -348,13 +348,13 @@ export const DeleteHookDialog = ({
 
   return (
     <AlertDialog open={Boolean(hook)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="danger" confirmText="delete">
+      <AlertDialogContent tone="danger" confirmText="删除">
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${hook?.name ?? ""}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${hook?.name ?? ""}？`}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => {
@@ -369,7 +369,7 @@ export const DeleteHookDialog = ({
               }
             }}
           >
-            Delete
+            删除
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -12,11 +12,11 @@ export const QoverySyncOptionsSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Variable Type</DetailLabel>
+      <DetailLabel>变量类型</DetailLabel>
       <DetailValue>
         {variableType === QoveryVariableType.Variable
-          ? "Environment Variable"
-          : "Environment Secret"}
+          ? "环境变量"
+          : "环境密钥"}
       </DetailValue>
     </Detail>
   );

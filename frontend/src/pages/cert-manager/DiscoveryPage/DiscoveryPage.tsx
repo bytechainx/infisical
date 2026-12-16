@@ -42,25 +42,25 @@ export const DiscoveryPage = () => {
 
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Certificate Discovery" />
+      <PageTitle title="证书发现" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
           title={
             <span className="inline-flex items-center gap-x-2">
-              Certificate Discovery
+              证书发现
               <span className="mt-0.5">
                 <DocumentationLinkBadge href={PkiDocsUrls.discovery.overview} />
               </span>
             </span>
           }
-          description="Discover and track SSL/TLS certificates across your infrastructure."
+          description="发现并跟踪您基础设施中的 SSL/TLS 证书。"
         />
         <CertManagerAdminOnly>
           <Tabs value={activeTab} onValueChange={onTabChange}>
-            <TabsList variant="project" aria-label="Certificate discovery sections">
-              <TabsTrigger value="jobs">Jobs</TabsTrigger>
-              <TabsTrigger value="installations">Installations</TabsTrigger>
+            <TabsList variant="project" aria-label="证书发现部分">
+              <TabsTrigger value="jobs">作业</TabsTrigger>
+              <TabsTrigger value="installations">安装</TabsTrigger>
             </TabsList>
             <TabsContent value="jobs">
               <ProjectPermissionCan

@@ -36,10 +36,10 @@ import type { LdapConfig } from "../../../data/sso/contract";
 
 const LDAPFormSchema = z
   .object({
-    url: z.string().trim().min(1, "URL is required"),
-    bindDN: z.string().trim().min(1, "Bind DN is required"),
-    bindPass: z.string().min(1, "Bind pass is required"),
-    searchBase: z.string().trim().min(1, "User search base is required"),
+    url: z.string().trim().min(1, "URL 为必填项"),
+    bindDN: z.string().trim().min(1, "必须填写 Bind DN"),
+    bindPass: z.string().min(1, "必须填写绑定密码"),
+    searchBase: z.string().trim().min(1, "用户搜索基准为必填项"),
     groupSearchBase: z.string().default(""),
     searchFilter: z.string().default(""),
     uniqueUserAttribute: z.string().default(""),
@@ -58,7 +58,7 @@ const LDAPFormSchema = z
       return hasCert && hasKey;
     },
     {
-      message: "Client certificate and client private key are required when mTLS is enabled.",
+      message: "启用 mTLS 时，必须提供客户端证书和客户端私钥。",
       path: ["clientKeyCertificate"]
     }
   );
@@ -201,7 +201,7 @@ export const LdapConfigDialog = ({
       if (watchHasStoredClientKey && !watchClientKeyCertificate?.trim()) {
         toast({
           title:
-            "Paste the Client Private Key to test the connection. Stored keys are not sent to the browser."
+            "粘贴客户端私钥以测试连接。已存储的密钥不会发送至浏览器。"
         });
         return;
       }
@@ -269,7 +269,7 @@ export const LdapConfigDialog = ({
                   />
                 }
               >
-                Manage LDAP configuration
+                管理 LDAP 配置
               </SheetTitle>
             </SheetHeader>
             <SheetBody>
@@ -280,7 +280,7 @@ export const LdapConfigDialog = ({
                   control={control}
                   name="bindPass"
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="Bind pass" error={error?.message}>
+                    <Field wide label="绑定密码" error={error?.message}>
                       <SecretInput
                         placeholder="********"
                         invalid={Boolean(error)}
@@ -312,7 +312,7 @@ export const LdapConfigDialog = ({
                   control={control}
                   name="caCert"
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="CA certificate" optional error={error?.message}>
+                    <Field wide label="CA 证书" optional error={error?.message}>
                       <Textarea
                         mono
                         placeholder="-----BEGIN CERTIFICATE----- ..."
@@ -328,8 +328,8 @@ export const LdapConfigDialog = ({
                   name="enableMtls"
                   render={({ field }) => (
                     <Checkbox
-                      label="Mutual TLS (mTLS)"
-                      description="Present a client certificate during the TLS handshake."
+                      label="双向 TLS (mTLS)"
+                      description="在 TLS 握手期间提供客户端证书。"
                       checked={field.value}
                       onChange={field.onChange}
                     />
@@ -343,9 +343,9 @@ export const LdapConfigDialog = ({
                       render={({ field, fieldState: { error } }) => (
                         <Field
                           wide
-                          label="Client certificate"
+                          label="客户端证书"
                           error={error?.message}
-                          description="PEM-encoded client certificate used for mutual TLS (mTLS)."
+                          description="用于双向 TLS (mTLS) 的 PEM 编码客户端证书。"
                         >
                           <Textarea
                             mono
@@ -363,15 +363,15 @@ export const LdapConfigDialog = ({
                       render={({ field, fieldState: { error } }) => (
                         <Field
                           wide
-                          label="Client private key"
+                          label="客户端私钥"
                           error={error?.message}
-                          description="PEM-encoded private key matching the client certificate. Stored encrypted server-side and never returned to the browser after save."
+                          description="与客户端证书匹配的 PEM 编码私钥。将在服务端加密存储，保存后永不返回至浏览器。"
                         >
                           <SecretInput
                             multiline
                             placeholder={
                               watchHasStoredClientKey
-                                ? "Key is configured. Paste a new value to replace it."
+                                ? "密钥已配置。请粘贴新值以替换。"
                                 : "-----BEGIN PRIVATE KEY----- ..."
                             }
                             invalid={Boolean(error)}
@@ -398,7 +398,7 @@ export const LdapConfigDialog = ({
                     }
                     onClick={handleTestLDAPConnection}
                   >
-                    Test connection
+                    测试连接
                   </Button>
                 </Inline>
               </Stack>
@@ -413,17 +413,17 @@ export const LdapConfigDialog = ({
                       test.isPending ? "Wait for the connection test to finish" : undefined
                     }
                   >
-                    {isExistingConfig ? "Update" : "Configure LDAP"}
+                    {isExistingConfig ? "更新" : "配置 LDAP"}
                   </Button>
                   <SheetClose asChild>
                     <Button type="button" variant="outline">
-                      Cancel
+                      取消
                     </Button>
                   </SheetClose>
                 </Inline>
                 {!hideDelete && (
                   <Button type="button" variant="destructive" onClick={() => setIsDeleteOpen(true)}>
-                    Delete
+                    删除
                   </Button>
                 )}
               </Inline>
@@ -435,17 +435,15 @@ export const LdapConfigDialog = ({
       <AlertDialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
         <AlertDialogContent tone="danger" pending={deleting}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete LDAP configuration?</AlertDialogTitle>
+            <AlertDialogTitle>删除 LDAP 配置？</AlertDialogTitle>
             <AlertDialogDescription>
-              This deletes the LDAP configuration and its group mappings, and turns off SSO
-              enforcement for the organization. Members will no longer be able to sign in via LDAP
-              until it&apos;s configured again.
+              这将删除 LDAP 配置及其用户组映射，并关闭组织的强制 SSO。在重新配置之前，成员将无法通过 LDAP 登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button variant="destructive" loading={deleting} onClick={handleLdapSoftDelete}>
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

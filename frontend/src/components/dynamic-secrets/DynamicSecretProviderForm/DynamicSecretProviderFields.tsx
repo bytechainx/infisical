@@ -159,7 +159,7 @@ export const DynamicSecretProviderFields = <TValues extends FieldValues>({
                     <FieldLabel htmlFor={inputId}>
                       {fieldDefinition.label}
                       {fieldDefinition.isOptional && (
-                        <span className="font-normal text-muted">(optional)</span>
+                        <span className="font-normal text-muted">（可选）</span>
                       )}
                     </FieldLabel>
                     {input}

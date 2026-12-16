@@ -85,7 +85,7 @@ const RelayHealthStatus = ({
     return (
       <HealthHoverCard
         variant="warning"
-        label="Unregistered"
+        label="未注册"
         meaning={
           isManaged
             ? "This relay hasn't connected to Infisical yet."
@@ -101,7 +101,7 @@ const RelayHealthStatus = ({
   return (
     <HealthHoverCard
       variant={isHealthy ? "success" : "danger"}
-      label={isHealthy ? "Healthy" : "Unreachable"}
+      label={isHealthy ? "健康" : "不可达"}
       meaning={
         isHealthy
           ? "The relay sent a heartbeat in the last hour, so gateways can route through it."
@@ -154,10 +154,10 @@ export const RelayTab = withPermission(
         handlePopUpToggle("deleteRelay", false);
         createNotification({
           type: "success",
-          text: "Successfully deleted relay"
+          text: "中继删除成功"
         });
       } catch {
-        createNotification({ type: "error", text: "Failed to delete relay" });
+        createNotification({ type: "error", text: "删除中继失败" });
       }
     };
 
@@ -169,14 +169,14 @@ export const RelayTab = withPermission(
       <Card className="mb-6">
         <CardHeader>
           <CardTitle>
-            Relays
+            中继
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/gateways/relay-deployment" />
           </CardTitle>
-          <CardDescription>Create and manage network relays from Infisical</CardDescription>
+          <CardDescription>从 Infisical 创建并管理网络中继</CardDescription>
           <CardAction>
             <Button variant={scopeVariant} onClick={() => handlePopUpOpen("deployRelay")}>
               <PlusIcon />
-              Create Relay
+              创建中继
             </Button>
           </CardAction>
         </CardHeader>
@@ -188,7 +188,7 @@ export const RelayTab = withPermission(
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search relay..."
+              placeholder="搜索中继..."
             />
           </InputGroup>
           {!isRelaysLoading && !filteredRelays?.length ? (
@@ -198,7 +198,7 @@ export const RelayTab = withPermission(
                   {relays?.length ? <SearchIcon /> : <DoorClosedIcon />}
                 </EmptyMedia>
                 <EmptyTitle>
-                  {relays?.length ? "No relays match your search" : "No relays configured"}
+                  {relays?.length ? "没有符合您搜索条件的中继" : "尚未配置任何中继"}
                 </EmptyTitle>
               </EmptyHeader>
             </Empty>
@@ -207,13 +207,13 @@ export const RelayTab = withPermission(
               <TableHeader>
                 <TableRow>
                   <TableHead>
-                    <TableHeadLabel>Name</TableHeadLabel>
+                    <TableHeadLabel>名称</TableHeadLabel>
                   </TableHead>
                   <TableHead>
-                    <TableHeadLabel>Host</TableHeadLabel>
+                    <TableHeadLabel>主机</TableHeadLabel>
                   </TableHead>
                   <TableHead>
-                    <TableHeadLabel>Created</TableHeadLabel>
+                    <TableHeadLabel>已创建</TableHeadLabel>
                   </TableHead>
                   <TableHead>
                     <TableHeadLabel
@@ -223,12 +223,12 @@ export const RelayTab = withPermission(
                             <InfoIcon className="size-3" />
                           </TooltipTrigger>
                           <TooltipContent>
-                            The last known health check. Triggers every hour.
+                            最近一次已知的健康检查。每小时触发一次。
                           </TooltipContent>
                         </Tooltip>
                       }
                     >
-                      Health Check
+                      健康检查
                     </TableHeadLabel>
                   </TableHead>
                   <TableHead variant="action" />
@@ -261,10 +261,10 @@ export const RelayTab = withPermission(
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Badge variant="neutral" className="shrink-0">
-                                Managed
+                                已管理
                               </Badge>
                             </TooltipTrigger>
-                            <TooltipContent>This relay is managed by Infisical.</TooltipContent>
+                            <TooltipContent>此中继由 Infisical 托管。</TooltipContent>
                           </Tooltip>
                         )}
                       </div>
@@ -277,14 +277,14 @@ export const RelayTab = withPermission(
                     <TableCell variant="action">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton aria-label="Relay options" variant="ghost" size="sm">
+                          <IconButton aria-label="中继选项" variant="ghost" size="sm">
                             <MoreHorizontalIcon />
                           </IconButton>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => copyToClipboardOrNotify(el.id)}>
                             <CopyIcon />
-                            Copy ID
+                            复制 ID
                           </DropdownMenuItem>
                           <OrgPermissionCan
                             I={OrgRelayPermissionActions.DeleteRelays}
@@ -297,7 +297,7 @@ export const RelayTab = withPermission(
                                 onClick={() => handlePopUpOpen("deleteRelay", el)}
                               >
                                 <TrashIcon />
-                                Delete Relay
+                                删除中继
                               </DropdownMenuItem>
                             )}
                           </OrgPermissionCan>
@@ -317,9 +317,9 @@ export const RelayTab = withPermission(
           >
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Delete Relay?</AlertDialogTitle>
+                <AlertDialogTitle>删除中继？</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This permanently removes the relay from your organization.
+                  这将从您的组织中永久移除该中继。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogConfirmationField
@@ -328,10 +328,10 @@ export const RelayTab = withPermission(
                 }}
               />
               <Alert variant="danger" appearance="borderless">
-                <AlertDescription>Deleting this relay cannot be undone.</AlertDescription>
+                <AlertDescription>删除此中继后无法撤销。</AlertDescription>
               </Alert>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="danger"
                   onClick={(event) => {
@@ -339,7 +339,7 @@ export const RelayTab = withPermission(
                     handleDeleteRelay();
                   }}
                 >
-                  Delete Relay
+                  删除中继
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

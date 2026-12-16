@@ -80,29 +80,29 @@ export const CertificateRowMenu = ({
     <>
       <DropdownMenuItem onSelect={onView}>
         <Icon name="eye" />
-        View details
+        查看详情
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={blocks.export} onSelect={() => onAction("export")}>
         <Icon name="download" />
-        Export certificate
+        导出证书
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={renewReason} onSelect={() => onAction("renew")}>
         <Icon name="sync" />
-        Renew now
+        立即续期
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={autoRenewReason} onSelect={() => onAction("autoRenew")}>
         <Icon name="clock" />
-        {isAutoRenewalEnabled ? "Manage auto renewal" : "Enable auto renewal"}
+        {isAutoRenewalEnabled ? "管理自动续期" : "启用自动续期"}
       </DropdownMenuItem>
       {isAutoRenewalEnabled && !blocks.autoRenew && (
         <DropdownMenuItem disabledReason={editReason} onSelect={disableAutoRenewal}>
           <Icon name="x" />
-          Disable auto renewal
+          禁用自动续期
         </DropdownMenuItem>
       )}
       <DropdownMenuItem disabledReason={syncReason} onSelect={() => onAction("sync")}>
         <Icon name="link" />
-        Manage certificate syncs
+        管理证书同步
       </DropdownMenuItem>
       {!cert.applicationId && !cert.deletedAt && (
         <DropdownMenuItem
@@ -110,7 +110,7 @@ export const CertificateRowMenu = ({
           onSelect={() => onAction("assign")}
         >
           <Icon name="app-window" />
-          Assign to application
+          分配到应用
         </DropdownMenuItem>
       )}
       <DropdownMenuSeparator />
@@ -120,7 +120,7 @@ export const CertificateRowMenu = ({
         onSelect={() => onAction("revoke")}
       >
         <Icon name="x" />
-        {revocation.isRevocationApprovalRequired ? "Request revocation" : "Revoke certificate"}
+        {revocation.isRevocationApprovalRequired ? "请求吊销" : "吊销证书"}
       </DropdownMenuItem>
       <DropdownMenuItem
         variant="destructive"
@@ -128,7 +128,7 @@ export const CertificateRowMenu = ({
         onSelect={() => onAction("delete")}
       >
         <Icon name="trash" />
-        Delete certificate
+        删除证书
       </DropdownMenuItem>
     </>
   );

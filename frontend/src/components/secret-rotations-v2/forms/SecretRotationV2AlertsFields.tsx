@@ -104,8 +104,7 @@ export const SecretRotationV2AlertsFields = ({
   if (isAlertUnavailable) {
     return (
       <p className="text-sm text-danger">
-        Couldn&apos;t load this rotation&apos;s failure alert. Saving leaves it unchanged. Close and
-        reopen the rotation to try again.
+        无法加载此轮换的失败告警。保存将使其保持不变。请关闭并重新打开轮换以重试。
       </p>
     );
   }
@@ -122,10 +121,10 @@ export const SecretRotationV2AlertsFields = ({
             </ItemMedia>
             <ItemContent>
               <ItemTitle id="secret-rotation-failure-alert-title">
-                Alert on Rotation Failure
+                轮换失败时告警
               </ItemTitle>
               <ItemDescription id="secret-rotation-failure-alert-description">
-                Sends a notice when a scheduled rotation fails after all of its retries.
+                定时轮换在所有重试均失败后发送通知。
               </ItemDescription>
             </ItemContent>
             <ItemActions>
@@ -148,8 +147,7 @@ export const SecretRotationV2AlertsFields = ({
       />
       {!canManage && (
         <p className="text-sm text-muted">
-          You can&apos;t set up a failure alert for this rotation. That needs permission to edit
-          secret rotations in this environment and path. Ask a project admin to add one.
+          您无法为此轮换设置失败告警。这需要在此环境和路径下编辑密钥轮换的权限。请联系项目管理员添加。
         </p>
       )}
       {canManage && isFailureAlertEnabled && (
@@ -164,8 +162,7 @@ export const SecretRotationV2AlertsFields = ({
       )}
       {canManage && !isFailureAlertEnabled && (
         <p className="text-sm text-muted">
-          No alert for this rotation. Admins still get an in-app notification when a scheduled
-          rotation fails.
+          此轮换未配置告警。计划轮换失败时，管理员仍会收到应用内通知。
         </p>
       )}
     </div>

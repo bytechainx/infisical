@@ -165,11 +165,10 @@ export const ScopeFieldsFormSection = <
   return (
     <div>
       <FieldLabel>
-        Scope this request <span className="text-muted">(optional)</span>
+        限定此请求范围 <span className="text-muted">（可选）</span>
       </FieldLabel>
       <FieldDescription>
-        Leave empty to cover any signing. Anything you add must match at signing time, or the call
-        is denied.
+        留空表示允许任意签名。您添加的任何内容必须在签名时匹配，否则调用将被拒绝。
       </FieldDescription>
 
       <div className="mt-3">
@@ -179,10 +178,10 @@ export const ScopeFieldsFormSection = <
               <EmptyMedia variant="icon">
                 <ListFilter />
               </EmptyMedia>
-              <EmptyTitle>No parameters added</EmptyTitle>
+              <EmptyTitle>未添加参数</EmptyTitle>
               <EmptyContent>
                 <Button type="button" variant="outline" size="sm" onClick={addParameter}>
-                  <Plus className="size-4" /> Add parameter
+                  <Plus className="size-4" /> 添加参数
                 </Button>
               </EmptyContent>
             </Empty>
@@ -247,7 +246,7 @@ export const ScopeFieldsFormSection = <
                 type="button"
                 variant="ghost"
                 size="sm"
-                aria-label="Remove parameter"
+                aria-label="移除参数"
                 onClick={() => remove(index)}
               >
                 <Trash2 className="size-4" />
@@ -263,7 +262,7 @@ export const ScopeFieldsFormSection = <
               className="w-fit"
               onClick={addParameter}
             >
-              <Plus className="size-4" /> Add parameter
+              <Plus className="size-4" /> 添加参数
             </Button>
           )}
         </div>

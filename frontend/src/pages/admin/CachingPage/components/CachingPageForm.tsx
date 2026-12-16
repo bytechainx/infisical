@@ -59,7 +59,7 @@ export const CachingPageForm = () => {
     try {
       await invalidateCache({ type });
       createNotification({
-        text: `Began invalidating ${type} cache`,
+        text: `已开始使 ${type} 缓存失效`,
         type: "success"
       });
       setShouldPoll(true);
@@ -78,7 +78,7 @@ export const CachingPageForm = () => {
     if (shouldPoll) {
       setShouldPoll(false);
       createNotification({
-        text: "Successfully invalidated cache",
+        text: "已成功使缓存失效",
         type: "success"
       });
     }
@@ -93,17 +93,16 @@ export const CachingPageForm = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Secrets Cache
+            密钥缓存
             {isInvalidating && (
               <Badge variant="danger">
                 <RefreshCwIcon className="animate-spin" />
-                Invalidating cache
+                正在使缓存失效
               </Badge>
             )}
           </CardTitle>
           <CardDescription className="max-w-xl">
-            The encrypted secrets cache encompasses all secrets stored within the system and
-            provides a temporary, secure storage location for frequently accessed credentials.
+            加密密钥缓存涵盖系统中存储的所有密钥，并为频繁访问的凭据提供临时、安全的存储位置。
           </CardDescription>
           <CardAction>
             <Button
@@ -115,7 +114,7 @@ export const CachingPageForm = () => {
               }}
               isDisabled={!user.superAdmin || isInvalidating}
             >
-              Invalidate secrets cache
+              使密钥缓存失效
             </Button>
           </CardAction>
         </CardHeader>
@@ -137,13 +136,13 @@ export const CachingPageForm = () => {
             }}
           >
             <AlertDialogHeader className="text-left">
-              <AlertDialogTitle>Invalidate {type} cache?</AlertDialogTitle>
+              <AlertDialogTitle>使失效 {type} 缓存吗？</AlertDialogTitle>
               <AlertDialogDescription>
-                This action is permanent and may take several minutes to complete.
+                此操作为永久性操作，可能需要几分钟才能完成。
               </AlertDialogDescription>
             </AlertDialogHeader>
             <Field>
-              <FieldLabel htmlFor={confirmationInputId}>Type confirm to continue</FieldLabel>
+              <FieldLabel htmlFor={confirmationInputId}>输入 confirm 以继续</FieldLabel>
               <Input
                 id={confirmationInputId}
                 name={confirmationInputId}
@@ -157,10 +156,10 @@ export const CachingPageForm = () => {
             </Field>
             <Alert variant="danger" className="items-center [&>svg]:translate-y-0">
               <TriangleAlertIcon />
-              <AlertDescription className="text-current">This cannot be undone.</AlertDescription>
+              <AlertDescription className="text-current">此操作不可撤销。</AlertDescription>
             </Alert>
             <AlertDialogFooter>
-              <AlertDialogCancel isDisabled={isSubmitting}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel isDisabled={isSubmitting}>取消</AlertDialogCancel>
               <Button
                 type="submit"
                 variant="danger"
@@ -168,7 +167,7 @@ export const CachingPageForm = () => {
                 isPending={isSubmitting}
                 isDisabled={confirmation !== "confirm" || isInvalidating}
               >
-                Invalidate cache
+                使缓存失效
               </Button>
             </AlertDialogFooter>
           </form>

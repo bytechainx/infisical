@@ -83,7 +83,7 @@ export const AccessBundleFormDialog = ({
       }
 
       createNotification({
-        text: `Access bundle "${name}" ${isUpdate ? "updated" : "created"}`,
+        text: `访问包“${name}”${isUpdate ? "updated" : "created"}`,
         type: "success"
       });
       onOpenChange(false);
@@ -97,9 +97,9 @@ export const AccessBundleFormDialog = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isUpdate ? "Edit Access Bundle" : "Create Access Bundle"}</DialogTitle>
+          <DialogTitle>{isUpdate ? "编辑访问包" : "创建访问包"}</DialogTitle>
           <DialogDescription>
-            An access bundle groups the services an agent can reach in one session.
+            访问包将智能体在单次会话中可访问的服务归为一组。
           </DialogDescription>
         </DialogHeader>
 
@@ -109,14 +109,14 @@ export const AccessBundleFormDialog = ({
             name="name"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Name</FieldLabel>
+                <FieldLabel>名称</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
                     placeholder="on-call-infrastructure"
                     isError={Boolean(fieldState.error)}
                   />
-                  <FieldDescription>Use lowercase letters, numbers, and hyphens.</FieldDescription>
+                  <FieldDescription>请使用小写字母、数字和连字符。</FieldDescription>
                   <FieldError>{fieldState.error?.message}</FieldError>
                 </FieldContent>
               </Field>
@@ -127,11 +127,11 @@ export const AccessBundleFormDialog = ({
             name="description"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Description</FieldLabel>
+                <FieldLabel>描述</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
-                    placeholder="Paging, metrics, issue tracking"
+                    placeholder="告警传呼、指标监控、问题追踪"
                     isError={Boolean(fieldState.error)}
                   />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -142,10 +142,10 @@ export const AccessBundleFormDialog = ({
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="av" isPending={isSubmitting}>
-              {isUpdate ? "Save" : "Create Access Bundle"}
+              {isUpdate ? "保存" : "创建访问包"}
             </Button>
           </DialogFooter>
         </form>

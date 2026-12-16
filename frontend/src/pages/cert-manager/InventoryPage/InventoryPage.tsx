@@ -88,7 +88,7 @@ export const InventoryPage = () => {
   if (!currentProject) {
     return (
       <>
-        <PageTitle title="Inventory" />
+        <PageTitle title="资产清单" />
         <PageLoader />
       </>
     );
@@ -96,12 +96,12 @@ export const InventoryPage = () => {
 
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Inventory" />
+      <PageTitle title="资产清单" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
-          title="Inventory"
-          description="Filter, view, and inspect all certificates across your infrastructure."
+          title="资产清单"
+          description="筛选、查看并检查基础设施中的所有证书。"
         />
         <CertManagerAdminOnly>
           {canReadCertificates ? (

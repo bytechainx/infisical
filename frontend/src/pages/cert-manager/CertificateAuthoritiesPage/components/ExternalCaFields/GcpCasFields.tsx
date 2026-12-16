@@ -24,10 +24,10 @@ export const GcpCasFields = ({ control, availableConnections, isPending, tier }:
     <AppConnectionSelectField
       control={control}
       name="configuration.gcpConnection"
-      label="GCP Connection"
+      label="GCP 连接"
       options={availableConnections}
       isLoading={isPending}
-      tooltip="GCP App Connection provides the credentials used to communicate with Google Cloud Certificate Authority Service."
+      tooltip="GCP 应用连接提供用于与 Google Cloud Certificate Authority Service 通信的凭据。"
     />
     <Controller
       control={control}
@@ -36,7 +36,7 @@ export const GcpCasFields = ({ control, availableConnections, isPending, tier }:
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            CA Pool Name <span className="text-danger">*</span>
+            CA 池名称 <span className="text-danger">*</span>
           </FieldLabel>
           <Input
             {...field}
@@ -46,7 +46,7 @@ export const GcpCasFields = ({ control, availableConnections, isPending, tier }:
           />
           {!error && (
             <FieldDescription>
-              {`The full resource name of the CA pool: ${GCP_CAS_CA_POOL_NAME_FORMAT}`}
+              {`CA 池的完整资源名称：${GCP_CAS_CA_POOL_NAME_FORMAT}`}
             </FieldDescription>
           )}
           <FieldError errors={[error]} />
@@ -55,11 +55,10 @@ export const GcpCasFields = ({ control, availableConnections, isPending, tier }:
     />
     {tier && (
       <Field className="mb-4">
-        <FieldLabel>Tier</FieldLabel>
+        <FieldLabel>层级</FieldLabel>
         <Input value={GCP_CAS_TIER_NAME_MAP[tier]} disabled />
         <FieldDescription>
-          Set from the CA pool when this CA was created. You can only move this CA to a pool of the
-          same tier.
+          创建此 CA 时从 CA 池设置。您只能将此 CA 移动到同一层级的池中。
         </FieldDescription>
       </Field>
     )}

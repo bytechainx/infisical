@@ -111,9 +111,9 @@ export const SIGNER_ROLE_OPTIONS = Object.values(SignerMemberRole).map((role) =>
 export type SignerMemberKind = "user" | "identity" | "group";
 
 export const SIGNER_MEMBER_KINDS: { value: SignerMemberKind; label: string; single: string }[] = [
-  { value: "user", label: "Users", single: "User" },
-  { value: "identity", label: "Machine identities", single: "Machine identity" },
-  { value: "group", label: "Groups", single: "Group" }
+  { value: "user", label: "用户", single: "User" },
+  { value: "identity", label: "机器身份", single: "Machine identity" },
+  { value: "group", label: "组", single: "Group" }
 ];
 
 export const memberKind = (member: TSignerMember): SignerMemberKind => {
@@ -400,18 +400,18 @@ const DigiCertOrderField = ({
   }));
   return (
     <Field
-      label="Existing order"
+      label="现有顺序"
       optional
-      description="Use an order you already have instead of creating a new one. The name and validity come from that order. Leave empty to issue a new certificate."
+      description="使用您已有的订单，而非创建新订单。名称和有效期将沿用该订单。留空以签发新证书。"
       wide
     >
       <Combobox
-        label="Existing order"
+        label="现有顺序"
         clearable
         clearLabel="Clear existing order"
         loading={isPending}
-        placeholder="Issue a new certificate"
-        emptyText="No existing orders found."
+        placeholder="签发新证书"
+        emptyText="未找到现有订单。"
         options={options}
         value={draft.externalOrderId}
         onValueChange={(next) => {
@@ -441,13 +441,13 @@ const AdcsTemplateField = ({
     ? "The AD CS template this signer requests. Changing it reissues the certificate."
     : "The AD CS template this signer requests. Use a code-signing template published on your CA.";
   return (
-    <Field label="Certificate template" description={description} error={errors.adcsTemplate} wide>
+    <Field label="证书模板" description={description} error={errors.adcsTemplate} wide>
       {templates.length > 0 || isPending ? (
         <Combobox
-          label="Certificate template"
+          label="证书模板"
           clearable
           loading={isPending}
-          placeholder={isPending ? "Loading templates" : "Select a template"}
+          placeholder={isPending ? "正在加载模板" : "选择模板"}
           invalid={Boolean(errors.adcsTemplate)}
           options={templates.map((template) => ({ value: template.name, label: template.name }))}
           value={draft.adcsTemplate}
@@ -487,13 +487,13 @@ export const SignerCertificateFields = ({
     caDescription = "No active CAs can issue code signing certificates yet. Create one first.";
   return (
     <>
-      <Field label="Certificate Authority" description={caDescription} error={errors.caId} wide>
+      <Field label="证书颁发机构" description={caDescription} error={errors.caId} wide>
         <Combobox
-          label="Certificate Authority"
+          label="证书颁发机构"
           loading={casPending}
           invalid={Boolean(errors.caId)}
-          placeholder="Select a Certificate Authority"
-          emptyText="No active CAs available."
+          placeholder="选择证书颁发机构"
+          emptyText="无可用的活跃 CA。"
           options={caOptions.map((option) => ({
             value: option.id,
             label: option.name,
@@ -505,7 +505,7 @@ export const SignerCertificateFields = ({
         {!casPending && !caOptions.length && createCaHref && (
           <div>
             <Button variant="link" icon="plus" asChild>
-              <a href={createCaHref}>Create a Certificate Authority</a>
+              <a href={createCaHref}>创建证书颁发机构</a>
             </Button>
           </div>
         )}
@@ -524,11 +524,11 @@ export const SignerCertificateFields = ({
       )}
       {!draft.externalOrderId && (
         <Field
-          label="Common Name"
+          label="通用名称"
           description={
             isEdit
-              ? "The legal name on the certificate. Changing it reissues the certificate."
-              : "The legal name shown on the certificate."
+              ? "证书上的法定名称。更改它将重新签发证书。"
+              : "证书上显示的法定名称。"
           }
           error={errors.commonName}
           wide
@@ -543,10 +543,10 @@ export const SignerCertificateFields = ({
       )}
       {!draft.externalOrderId && (
         <Field
-          label="Validity (days)"
+          label="有效期（天）"
           description={
             isEdit
-              ? "How long each certificate stays valid. Changing it reissues the certificate."
+              ? "每张证书保持有效的时长。更改此项将重新签发证书。"
               : undefined
           }
           error={errors.certificateTtlDays}
@@ -564,9 +564,9 @@ export const SignerCertificateFields = ({
         </Field>
       )}
       <Field
-        label="Renew before (days)"
+        label="提前续期（天）"
         optional
-        description="Renew this many days before the certificate expires. Leave empty to turn off auto-renewal."
+        description="在证书到期前提前此天数续订。留空则关闭自动续订。"
         error={errors.certificateRenewBeforeDays}
       >
         <Input
@@ -575,7 +575,7 @@ export const SignerCertificateFields = ({
           max={30}
           width="sm"
           value={draft.certificateRenewBeforeDays}
-          placeholder="Off"
+          placeholder="关闭"
           invalid={Boolean(errors.certificateRenewBeforeDays)}
           onChange={(event) => patch({ certificateRenewBeforeDays: event.target.value })}
         />
@@ -606,21 +606,21 @@ const HsmConnectorField = ({
     permission.can(ProjectPermissionHsmConnectorActions.Create, ProjectPermissionSub.HsmConnectors);
   return (
     <Field
-      label="HSM connector"
-      description="Which HSM connector holds the signing key."
+      label="HSM 连接器"
+      description="持有签名密钥的 HSM 连接器。"
       error={errors.hsmConnectorId}
       wide
     >
       <Combobox
-        label="HSM connector"
+        label="HSM 连接器"
         loading={connectorsPending && isHsmLicensed}
         invalid={Boolean(errors.hsmConnectorId)}
-        placeholder="Select an HSM connector"
-        emptyText="No HSM connectors yet."
+        placeholder="选择 HSM 连接器"
+        emptyText="暂无 HSM 连接器。"
         options={connectors.map((connector) => ({
           value: connector.id,
           label: connector.name,
-          description: `Slot ${connector.slotLabel}`
+          description: `槽位 ${connector.slotLabel}`
         }))}
         value={draft.hsmConnectorId}
         onValueChange={(next) => patch({ hsmConnectorId: next })}
@@ -628,7 +628,7 @@ const HsmConnectorField = ({
       {canCreate && hsmPlan && (
         <div>
           <Button variant="link" icon="plus" onClick={() => setAdding(true)}>
-            Add HSM connector
+            添加 HSM 连接器
           </Button>
         </div>
       )}
@@ -652,23 +652,22 @@ const ExistingOrderKeyFields = ({
     <>
       {draft.externalOrderId && !canUseExistingCertificate && (
         <Alert tone="warn">
-          DigiCert revokes the order&apos;s current certificate within 72 hours of the replacement.
-          After that, it can no longer be used to sign.
+          DigiCert 将在替换后的 72 小时内吊销该订单的当前证书。此后，该证书将无法再用于签名。
         </Alert>
       )}
       {draft.externalOrderId && canUseExistingCertificate && (
         <Field
           orientation="horizontal"
-          label="Use existing key"
+          label="使用现有密钥"
           description={
             draft.useExistingKey
-              ? "Sign with the certificate already issued in this order and its key on the HSM."
-              : "DigiCert issues a new certificate into this order and revokes the current one within 72 hours. After that, the old certificate can no longer be used to sign."
+              ? "使用此订单中已签发的证书及其在 HSM 上的密钥进行签名。"
+              : "DigiCert 将向此订单签发新证书，并在 72 小时内吊销当前证书。此后，旧证书将无法再用于签名。"
           }
           wide
         >
           <Switch
-            aria-label="Use existing key"
+            aria-label="使用现有密钥"
             checked={draft.useExistingKey}
             onCheckedChange={(checked) => patch({ useExistingKey: checked })}
           />
@@ -676,7 +675,7 @@ const ExistingOrderKeyFields = ({
       )}
       {existing && (
         <Field
-          label="Key label"
+          label="密钥标签"
           description={lookup.hint}
           error={errors.hsmKeyLabel ?? labelProblem}
           wide
@@ -691,14 +690,14 @@ const ExistingOrderKeyFields = ({
       )}
       {existing && lookup.choices.length > 0 && (
         <Field
-          label="Key ID"
-          description="The key's CKA_ID on the HSM."
+          label="密钥 ID"
+          description="HSM 上密钥的 CKA_ID。"
           error={errors.hsmKeyId}
           wide
         >
           <Combobox
-            label="Key ID"
-            placeholder="Select a key"
+            label="密钥 ID"
+            placeholder="选择密钥"
             invalid={Boolean(errors.hsmKeyId)}
             value={lookup.resolvedKeyId || undefined}
             options={lookup.choices.map((key) => ({
@@ -753,9 +752,9 @@ export const SignerKeyFields = ({
 
   return (
     <>
-      <Field label="Key source" description={keySourceHintFor(requiresHsm, isHsm)} wide>
+      <Field label="密钥来源" description={keySourceHintFor(requiresHsm, isHsm)} wide>
         <Select
-          aria-label="Key source"
+          aria-label="密钥来源"
           value={draft.keySource}
           disabled={requiresHsm}
           options={keySourceOptions({ hsmReason, requiresHsm })}
@@ -797,13 +796,13 @@ export const SignerKeyFields = ({
       )}
       {!usesExistingCertificate(draft) && (
         <Field
-          label="Key algorithm"
-          description="RSA is widely compatible. ECDSA is smaller and faster."
+          label="密钥算法"
+          description="RSA 兼容性广泛。ECDSA 体积更小且速度更快。"
           error={errors.keyAlgorithm}
           wide
         >
           <Select
-            aria-label="Key algorithm"
+            aria-label="密钥算法"
             invalid={Boolean(errors.keyAlgorithm)}
             value={draft.keyAlgorithm}
             options={allowedAlgorithms(draft.keySource, minRsaKeyBits, currentKeyAlgorithm).map(

@@ -37,7 +37,7 @@ export const NativeIntegrationsTab = () => {
     if (cb) cb();
     createNotification({
       type: "success",
-      text: "Deleted integration"
+      text: "已删除的集成"
     });
   };
 
@@ -61,10 +61,10 @@ export const NativeIntegrationsTab = () => {
       <NativeIntegrationsDeprecationAlert />
       <div className="w-full rounded-lg border border-border-control bg-surface-base p-4">
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-xl font-medium text-foreground">Native Integrations</p>
+          <p className="text-xl font-medium text-foreground">原生集成</p>
           <Button variant="outline" onClick={() => handlePopUpOpen("creationBlocked")}>
             <PlusIcon />
-            Add Integration
+            添加集成
           </Button>
         </div>
         <IntegrationsTable
@@ -85,12 +85,8 @@ export const NativeIntegrationsTab = () => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteConfirmation.isOpen}
-        title={`Are you sure you want to remove ${
-          (popUp?.deleteConfirmation.data as TIntegration)?.integration || " "
-        } integration for ${
-          (popUp?.deleteConfirmation.data as TIntegration)?.app || "this project"
-        }?`}
-        description="This action is irreversible."
+        title={`确定要移除 ${(popUp?.deleteConfirmation.data as TIntegration)?.app || "this project"} 的 ${(popUp?.deleteConfirmation.data as TIntegration)?.integration || " "} 集成吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteConfirmation", isOpen)}
         confirmKey={
           ((popUp?.deleteConfirmation?.data as TIntegration)?.integration ===
@@ -126,17 +122,15 @@ export const NativeIntegrationsTab = () => {
               onCheckedChange={() => setShouldDeleteSecrets.toggle()}
             />
             <FieldLabel htmlFor="delete-integration-secrets">
-              Delete previously synced secrets from the destination
+              从目标位置删除先前同步的密钥
             </FieldLabel>
           </Field>
         )}
       </ConfirmationAlertDialog>
       <ConfirmationAlertDialog
         isOpen={popUp.deleteSecretsConfirmation.isOpen}
-        title={`Are you sure you also want to delete secrets on ${
-          (popUp?.deleteConfirmation.data as TIntegration)?.integration
-        }?`}
-        description="By confirming, you acknowledge that all secrets managed by this integration will be removed from the destination. This action is irreversible."
+        title={`确定也要删除 ${(popUp?.deleteConfirmation.data as TIntegration)?.integration} 上的密钥吗？`}
+        description="确认即表示您已知晓，此集成管理的所有密钥都将从目标位置移除。此操作不可撤销。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteSecretsConfirmation", isOpen)}
         confirmKey="confirm"
         onConfirm={async () => {

@@ -155,13 +155,10 @@ const RotationConfirmation = ({
       <div className="flex flex-col rounded-xs border border-l-2 border-border-control border-l-project bg-surface-hover/80 px-4 py-3">
         <div className="mb-1 flex items-center text-sm">
           <InfoIcon className="mr-1.5 size-4 text-project" />
-          Automatic Credential Rotation
+          自动凭据轮换
         </div>
         <p className="bor mt-1 text-sm text-foreground-soft">
-          Enabling automatic credential rotation will give Infisical full control over the lifecycle
-          of this credential. Infisical will automatically rotate the credential on the schedule you
-          configured and you will no longer be able to manage it manually. The original credential
-          provided will be revoked and replaced.
+          启用自动凭据轮换后，Infisical 将完全接管此凭据的生命周期。Infisical 将按您配置的调度计划自动轮换该凭据，您将无法再手动管理它。原始提供的凭据将被吊销并替换。
         </p>
       </div>
       <div className="mt-4 flex gap-3">
@@ -171,10 +168,10 @@ const RotationConfirmation = ({
           isPending={isSubmitting}
           isDisabled={isSubmitting}
         >
-          I Understand
+          我已了解
         </Button>
         <Button variant="outline" onClick={onCancel} isDisabled={isSubmitting}>
-          Cancel
+          取消
         </Button>
       </div>
     </div>
@@ -210,7 +207,7 @@ const CreateForm = ({ app, onComplete, projectId, projectType }: CreateFormProps
       });
       if (!isFederatedAppConnection(connection)) {
         createNotification({
-          text: `Successfully added ${appName} Connection`,
+          text: `已成功添加 ${appName} 连接`,
           type: "success"
         });
       }
@@ -502,8 +499,8 @@ const UpdateForm = ({ appConnection, onComplete }: UpdateFormProps) => {
       });
       createNotification({
         text: isFederated
-          ? `Connection ${connection.name} verified`
-          : `Successfully updated ${appName} Connection`,
+          ? `连接 ${connection.name} 已验证`
+          : `已成功更新 ${appName} 连接`,
         type: "success"
       });
       onComplete(connection);

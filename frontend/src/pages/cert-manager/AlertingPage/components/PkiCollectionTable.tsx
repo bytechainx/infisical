@@ -44,7 +44,7 @@ export const PkiCollectionTable = ({ handlePopUpOpen }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No certificate collections have been created</EmptyTitle>
+          <EmptyTitle>尚未创建任何证书集合</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -55,8 +55,8 @@ export const PkiCollectionTable = ({ handlePopUpOpen }: Props) => {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Description</TableHead>
+            <TableHead>名称</TableHead>
+            <TableHead>描述</TableHead>
             <TableHead className="w-5" />
           </TableRow>
         </TableHeader>
@@ -83,7 +83,7 @@ export const PkiCollectionTable = ({ handlePopUpOpen }: Props) => {
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <IconButton variant="ghost" size="xs" aria-label="More options">
+                        <IconButton variant="ghost" size="xs" aria-label="更多选项">
                           <FontAwesomeIcon icon={faEllipsis} />
                         </IconButton>
                       </DropdownMenuTrigger>
@@ -102,7 +102,7 @@ export const PkiCollectionTable = ({ handlePopUpOpen }: Props) => {
                               }}
                               isDisabled={!isAllowed}
                             >
-                              Edit Collection
+                              编辑集合
                             </DropdownMenuItem>
                           )}
                         </ProjectPermissionCan>
@@ -122,7 +122,7 @@ export const PkiCollectionTable = ({ handlePopUpOpen }: Props) => {
                               isDisabled={!isAllowed}
                               variant="danger"
                             >
-                              Delete Collection
+                              删除集合
                             </DropdownMenuItem>
                           )}
                         </ProjectPermissionCan>

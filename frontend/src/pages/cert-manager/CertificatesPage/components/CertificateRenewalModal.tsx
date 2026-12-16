@@ -93,12 +93,12 @@ const formSchema = z
     keySource: z.nativeEnum(CertificateRenewalKeySource),
     reissue: z.boolean().default(false),
     csr: z.string().trim().optional(),
-    ttl: z.string().trim().min(1, "TTL is required"),
+    ttl: z.string().trim().min(1, "TTL 为必填项"),
     subjectAttributes: z
       .array(
         z.object({
           type: z.nativeEnum(CertSubjectAttributeType),
-          value: z.string().trim().min(1, "Value is required")
+          value: z.string().trim().min(1, "值为必填项")
         })
       )
       .default([]),
@@ -106,7 +106,7 @@ const formSchema = z
       .array(
         z.object({
           type: z.nativeEnum(CertSubjectAlternativeNameType),
-          value: z.string().trim().min(1, "Value is required")
+          value: z.string().trim().min(1, "值为必填项")
         })
       )
       .default([]),
@@ -167,43 +167,43 @@ const STEP_META: Record<RenewalStepKey, WizardStep> = {
   setup: {
     name: "Renewal Setup",
     shortDescription: "Key pair",
-    subtitle: "Choose how this renewal handles the key pair.",
+    subtitle: "选择此次续期如何处理密钥对。",
     rightDescription:
       "Decide whether the renewed certificate reuses the existing key pair or generates a new one. The key algorithm is fixed whenever the key is reused."
   },
   csr: {
     name: "Signing Request",
     shortDescription: "CSR and validity",
-    subtitle: "Provide the CSR and set the validity for this renewal.",
+    subtitle: "请提供此次续期的 CSR 并设置有效期。",
     rightDescription:
       "The subject and key are taken from the CSR you provide, so there are no separate subject or key usage fields. Validity is set here, and custom extensions on the next step."
   },
   storedCsr: {
     name: "Validity",
     shortDescription: "Validity",
-    subtitle: "Set the validity for this renewal.",
+    subtitle: "设置此次续期的有效期。",
     rightDescription:
       "This renewal reuses the signing request Infisical holds for the certificate's key, so the subject, names, and key come from that request and can't be changed here. Validity is set here, and custom extensions on the next step."
   },
   subject: {
     name: "Subject",
     shortDescription: "Names and SANs",
-    subtitle: "These are copied from the current certificate. Change only what should differ.",
+    subtitle: "以下内容已从当前证书复制。仅修改需要变更的部分。",
     rightDescription:
       "Subject attributes and alternative names identify the certificate. They start as a copy of the current certificate, and the profile's policy still constrains what they may contain."
   },
   options: {
     name: "Options",
     shortDescription: "Validity and key usage",
-    title: "Certificate Options",
-    subtitle: "Set validity, algorithms, and key usages within the profile's policy.",
+    title: "证书选项",
+    subtitle: "在配置文件策略范围内设置有效期、算法和密钥用途。",
     rightDescription:
       "Profile defaults are not applied on renewal. Every value here starts as a copy of the current certificate and is validated against the profile's policy at issuance."
   },
   extensions: {
     name: "Custom Extensions",
     shortDescription: "Extension values",
-    subtitle: "These are copied from the current certificate. Change only what should differ.",
+    subtitle: "以下内容已从当前证书复制。仅修改需要变更的部分。",
     rightDescription:
       "Custom extensions start as a copy of the current certificate, and the profile's policy still constrains which object identifiers are permitted and what values they may take."
   }
@@ -211,7 +211,7 @@ const STEP_META: Record<RenewalStepKey, WizardStep> = {
 
 const REPLAYED_STEP_COPY: Partial<Record<RenewalStepKey, Partial<WizardStep>>> = {
   subject: {
-    subtitle: "These are copied from the original request. Change only what should differ.",
+    subtitle: "以下内容已从原始请求复制。仅修改需要变更的部分。",
     rightDescription:
       "Subject attributes and alternative names identify the certificate. They start as a copy of the request that produced it, so anything the authority added on its own is called out below rather than repeated here."
   },
@@ -220,7 +220,7 @@ const REPLAYED_STEP_COPY: Partial<Record<RenewalStepKey, Partial<WizardStep>>> =
       "Every value here starts as a copy of the request that produced this certificate, including any profile defaults it recorded, and is validated against the profile's policy at issuance."
   },
   extensions: {
-    subtitle: "These are copied from the original request. Change only what should differ.",
+    subtitle: "以下内容已从原始请求复制。仅修改需要变更的部分。",
     rightDescription:
       "Custom extensions start as a copy of the request that produced this certificate, and the profile's policy still constrains which object identifiers are permitted and what values they may take."
   }
@@ -229,7 +229,7 @@ const REPLAYED_STEP_COPY: Partial<Record<RenewalStepKey, Partial<WizardStep>>> =
 const EXTERNAL_TEMPLATE_OPTIONS_STEP: WizardStep = {
   ...STEP_META.options,
   shortDescription: "Key algorithm",
-  subtitle: "Choose the key algorithm for the renewed certificate.",
+  subtitle: "选择续期证书的密钥算法。",
   rightDescription:
     "The issuing certificate authority takes validity, key usages, extended key usages and basic constraints from its own certificate template, so they cannot be set here."
 };
@@ -237,7 +237,7 @@ const EXTERNAL_TEMPLATE_OPTIONS_STEP: WizardStep = {
 const EXTERNAL_TEMPLATE_CSR_STEP: WizardStep = {
   ...STEP_META.csr,
   shortDescription: "CSR",
-  subtitle: "Provide the CSR for this renewal.",
+  subtitle: "请提供此次续期的 CSR。",
   rightDescription:
     "The subject and key are taken from the CSR you provide. The issuing certificate authority takes validity from its own certificate template, so it cannot be set here."
 };
@@ -250,18 +250,18 @@ const EXTERNAL_TEMPLATE_STEP_META: Partial<Record<RenewalStepKey, WizardStep>> =
 const REISSUE_STEP_COPY: Partial<Record<RenewalStepKey, Partial<WizardStep>>> = {
   setup: {
     shortDescription: "Order and key pair",
-    subtitle: "Choose the DigiCert order and the key pair.",
+    subtitle: "选择 DigiCert 订单和密钥对。",
     rightDescription: "Reissuing puts the new certificate on the same DigiCert order."
   },
   csr: {
     shortDescription: "CSR",
-    subtitle: "Provide the CSR for this reissue.",
+    subtitle: "请提供此次重新签发的 CSR。",
     rightDescription:
       "The subject and key are taken from the CSR you provide, so there are no separate subject or key usage fields."
   },
   options: {
     shortDescription: "Algorithms and key usage",
-    subtitle: "Set algorithms and key usages within the profile's policy."
+    subtitle: "在配置文件的策略内设置算法和密钥用途。"
   }
 };
 
@@ -305,7 +305,7 @@ const ChoiceCards = <T extends string>({
                     <p className="text-sm font-medium text-foreground">{option.label}</p>
                     <p className="text-xs text-muted">
                       {option.isDisabled
-                        ? "Not available for this certificate."
+                        ? "不适用于此证书。"
                         : option.description}
                     </p>
                   </div>
@@ -409,10 +409,9 @@ const SUBJECT_ISSUER_FIELDS = new Set([
 const NameRemovalWarning = ({ names }: { names: string[] }) => (
   <Alert variant="warning">
     <TriangleAlertIcon />
-    <AlertTitle>DigiCert will revoke the current certificate</AlertTitle>
+    <AlertTitle>DigiCert 将吊销当前证书</AlertTitle>
     <AlertDescription>
-      This reissue removes {names.join(", ")}. Once the new certificate is issued, DigiCert revokes
-      the current certificate and any earlier reissues and duplicates on this order within 72 hours.
+      此次重新签发将移除 {names.join(", ")}。新证书签发后，DigiCert 将在 72 小时内吊销当前证书以及此订单上任何较早的重签和副本证书。
     </AlertDescription>
   </Alert>
 );
@@ -880,7 +879,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
       policy.reveal(blockedStep >= 0 ? STEP_FIELDS[stepKeys[blockedStep]] : [blockedField]);
       if (blockedStep >= 0) setStep(blockedStep);
       createNotification({
-        text: "Resolve the policy violations before renewing this certificate.",
+        text: "请先解决策略违规项，再续订此证书。",
         type: "error"
       });
       return;
@@ -918,23 +917,23 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
     () => [
       {
         value: CertificateRenewalKeySource.Reuse,
-        label: "Reuse the existing key pair",
+        label: "复用现有密钥对",
         description: certificate?.hasPrivateKey
-          ? "Keep the same private and public key."
-          : "Renew from the signing request Infisical holds for this key. Its names stay the same; only validity and extensions can change.",
+          ? "保留相同的私钥和公钥。"
+          : "基于 Infisical 为此密钥保存的签名请求进行续期。其名称保持不变，仅可更改有效期和扩展字段。",
         isDisabled: !isReuseAllowed,
         disabledReason: reuseRefusalReason
       },
       {
         value: CertificateRenewalKeySource.New,
-        label: "Generate a new key pair",
-        description: "Issue the certificate with a brand new key.",
+        label: "生成新密钥对",
+        description: "使用全新密钥签发证书。",
         isDisabled: false
       },
       {
         value: CertificateRenewalKeySource.Csr,
-        label: "Use a CSR",
-        description: "Provide a certificate signing request with its own key.",
+        label: "使用 CSR",
+        description: "请提供自带密钥的证书签名请求。",
         isDisabled: !isCsrAllowed,
         disabledReason: csrRefusalReason
       }
@@ -947,8 +946,8 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
       isOpen={isOpen}
       onOpenChange={(open) => (open ? handlePopUpToggle("renewCertificate", true) : closeWizard())}
       icon={<RefreshCw className="h-5 w-5" />}
-      title={isReissuing ? "Reissue Certificate" : "Renew Certificate"}
-      description={certificate?.commonName || certificate?.friendlyName || "Certificate"}
+      title={isReissuing ? "重新签发证书" : "续订证书"}
+      description={certificate?.commonName || certificate?.friendlyName || "证书"}
       steps={steps}
       activeStep={step}
       onStepChange={setStep}
@@ -969,21 +968,21 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
               name="reissue"
               render={({ field: { onChange, value } }) => (
                 <ChoiceCards
-                  label="DigiCert order"
+                  label="DigiCert 订单"
                   idPrefix="digicert-order"
                   value={value ? DigiCertOrderChoice.Reissue : DigiCertOrderChoice.NewOrder}
                   onChange={(choice) => onChange(choice === DigiCertOrderChoice.Reissue)}
                   options={[
                     {
                       value: DigiCertOrderChoice.NewOrder,
-                      label: "Place a new order",
-                      description: "Issues the certificate on a new DigiCert order."
+                      label: "下新订单",
+                      description: "在新的 DigiCert 订单上签发该证书。"
                     },
                     {
                       value: DigiCertOrderChoice.Reissue,
-                      label: "Reissue the existing order",
+                      label: "重新签发当前订单",
                       description:
-                        "Issues the certificate on the same DigiCert order, so it can't outlast the order. For longer coverage, place a new order. Removing or changing a name revokes the current certificate and any earlier copies on the order within 72 hours."
+                        "在同一个 DigiCert 订单上签发证书，因此其有效期不能超过该订单。如需更长有效期，请下新订单。移除或更改名称将在 72 小时内吊销当前证书及该订单上的所有早期副本。"
                     }
                   ]}
                 />
@@ -995,7 +994,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
             name="keySource"
             render={({ field: { onChange, value } }) => (
               <ChoiceCards
-                label="Key pair"
+                label="密钥对"
                 idPrefix="key-source"
                 value={value}
                 onChange={(nextKeySource) => {
@@ -1019,7 +1018,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
             render={({ field: { value, ...field }, fieldState: { error } }) => (
               <Field>
                 <FieldLabel>
-                  Certificate signing request <span className="text-danger">*</span>
+                  证书签名请求 <span className="text-danger">*</span>
                 </FieldLabel>
                 <TextArea
                   {...field}
@@ -1031,7 +1030,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
                   className="w-full font-mono text-xs"
                 />
                 <FieldDescription>
-                  The subject, key, and extensions are taken from this CSR.
+                  主题、密钥和扩展字段均取自此 CSR。
                 </FieldDescription>
                 <FieldError
                   errors={[error ?? (nameRemovalError ? { message: nameRemovalError } : undefined)]}
@@ -1045,7 +1044,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
           {!isExternalTemplateProfile && (
             <ValidityField
               control={control}
-              label="Validity (TTL)"
+              label="有效期 (TTL)"
               isReadOnly={isReissuing}
               description={isReissuing ? REISSUE_VALIDITY_DESCRIPTION : undefined}
               hint={policy.ttlHint}
@@ -1060,7 +1059,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
         <div className="space-y-4">
           <ValidityField
             control={control}
-            label="Validity (TTL)"
+            label="有效期 (TTL)"
             isReadOnly={isReissuing}
             description={isReissuing ? REISSUE_VALIDITY_DESCRIPTION : undefined}
             hint={policy.ttlHint}
@@ -1133,12 +1132,12 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
             <ValidityField
               control={control}
               className="mb-4"
-              label="Validity (TTL)"
+              label="有效期 (TTL)"
               isReadOnly={isReissuing}
               description={
                 isReissuing
                   ? REISSUE_VALIDITY_DESCRIPTION
-                  : "The renewed certificate is valid for this long, starting now."
+                  : "续期后的证书自当前时间起在此期限内有效。"
               }
               hint={policy.ttlHint}
               policyError={policy.ttlError}
@@ -1174,7 +1173,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
               <div>
                 <KeyUsageSection
                   control={control}
-                  title="Key Usages"
+                  title="密钥用途"
                   namePrefix="keyUsages"
                   options={selectableKeyUsages}
                   requiredUsages={constraints.requiredKeyUsages}
@@ -1184,7 +1183,7 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
               <div>
                 <KeyUsageSection
                   control={control}
-                  title="Extended Key Usages"
+                  title="扩展密钥用途"
                   namePrefix="extendedKeyUsages"
                   options={selectableExtendedKeyUsages}
                   requiredUsages={constraints.requiredExtendedKeyUsages}
@@ -1216,21 +1215,20 @@ export const CertificateRenewalModal = ({ popUp, applicationName, handlePopUpTog
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Reissue without {removedNames.join(", ")}?</AlertDialogTitle>
+            <AlertDialogTitle>重新签发但不含 {removedNames.join(", ")}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Once the new certificate is issued, DigiCert revokes the current certificate and any
-              earlier reissues and duplicates on this order within 72 hours.
+              新证书签发后，DigiCert 将在 72 小时内吊销当前证书以及此订单下的任何早期重签和副本证书。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button
               variant="danger"
               size="sm"
               isPending={isConfirmingNameRemoval}
               onClick={confirmNameRemoval}
             >
-              Reissue Certificate
+              重新签发证书
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

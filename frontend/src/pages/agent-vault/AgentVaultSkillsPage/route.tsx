@@ -14,6 +14,6 @@ export const Route = createFileRoute(
     middlewares: [stripSearchParams({ skillId: undefined })]
   },
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Skills" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "技能" }] };
   }
 });

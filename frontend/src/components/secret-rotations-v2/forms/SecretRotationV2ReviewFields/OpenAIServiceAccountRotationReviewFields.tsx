@@ -17,12 +17,12 @@ export const OpenAIServiceAccountRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Project ID">{parameters.projectId}</ReviewField>
-        <ReviewField label="Service Account Name">{parameters.name}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="项目 ID">{parameters.projectId}</ReviewField>
+        <ReviewField label="服务账户名称">{parameters.name}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="API Key">{apiKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="API 密钥">{apiKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

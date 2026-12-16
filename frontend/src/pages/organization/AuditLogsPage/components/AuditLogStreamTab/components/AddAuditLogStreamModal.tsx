@@ -39,7 +39,7 @@ export const AddAuditLogStreamModal = ({ isOpen, onOpenChange }: Props) => {
                 className="mb-1 flex w-fit cursor-pointer items-center gap-1 text-xs text-muted transition-colors hover:text-foreground hover:underline"
               >
                 <ArrowLeftIcon className="size-3" />
-                Select another provider
+                选择其他提供商
               </button>
               <SheetTitle>
                 <AuditLogStreamHeader provider={selectedProvider} logStreamExists={false} />
@@ -47,18 +47,18 @@ export const AddAuditLogStreamModal = ({ isOpen, onOpenChange }: Props) => {
             </>
           ) : (
             <>
-              <SheetTitle>Add Log Stream</SheetTitle>
+              <SheetTitle>添加日志流</SheetTitle>
               <SheetDescription asChild>
                 <div>
-                  Select a log provider or{" "}
+                  选择日志提供方或{" "}
                   <button
                     type="button"
                     className="underline underline-offset-2 hover:text-foreground"
                     onClick={() => setSelectedProvider(LogProvider.Custom)}
                   >
-                    input a custom URL
+                    输入自定义 URL
                   </button>{" "}
-                  to stream logs to.
+                  以将日志流式传输至该目标。
                 </div>
               </SheetDescription>
             </>

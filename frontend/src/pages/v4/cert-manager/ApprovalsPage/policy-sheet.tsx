@@ -248,7 +248,7 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
         variant="sheet"
         completeVariant="accent"
         size="lg"
-        title={policy ? "Edit certificate approval policy" : "Create certificate approval policy"}
+        title={policy ? "编辑证书审批策略" : "创建证书审批策略"}
         open
         step={step}
         onStepChange={stepClose.step(setStep)}
@@ -312,32 +312,32 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
         }}
         steps={[
           {
-            title: "Configuration",
+            title: "配置",
             summary: draft.name || undefined,
             validate: () => check(configurationErrors(draft)),
             content: (
               <Stack gap={16}>
-                <Field label="Policy name" error={errors.name} wide>
+                <Field label="策略名称" error={errors.name} wide>
                   <Input
                     value={draft.name}
                     invalid={Boolean(errors.name)}
-                    placeholder="Production TLS"
+                    placeholder="生产环境 TLS"
                     autoComplete="off"
                     onChange={(event) => set("name", event.target.value)}
                   />
                 </Field>
                 {application && (
                   <Field
-                    label="Policy type"
+                    label="策略类型"
                     description={
                       policy
-                        ? "A policy's type can't be changed after it's created."
-                        : "Issuance covers new certificates and renewals. Revocation covers revoking certificates."
+                        ? "策略创建后无法更改其类型。"
+                        : "颁发涵盖新证书和续期。吊销涵盖吊销证书。"
                     }
                     wide
                   >
                     <Select
-                      aria-label="Policy type"
+                      aria-label="策略类型"
                       options={policyTypeOptions}
                       value={draft.policyType}
                       disabled={Boolean(policy)}
@@ -346,9 +346,9 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                   </Field>
                 )}
                 <Field
-                  label="Max. request TTL"
+                  label="最大请求 TTL"
                   optional
-                  description="How long a request can stay pending, from 1 day to 30 days."
+                  description="请求可保持待审批状态的最长时间（1 至 30 天）。"
                   error={errors.maxRequestTtl}
                   wide
                 >
@@ -362,18 +362,18 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                   />
                 </Field>
                 <Field
-                  label="Certificate profiles"
+                  label="证书配置文件"
                   description={
                     isRevocation
-                      ? "Revoking a certificate issued from these profiles requires approval."
-                      : "The policy applies to certificates issued from these profiles."
+                      ? "吊销通过这些证书配置文件签发的证书需要审批。"
+                      : "该策略适用于从这些配置文件颁发的证书。"
                   }
                   error={errors.profileNames}
                   wide
                 >
                   <MultiSelect
-                    label="Certificate profiles"
-                    placeholder="Select certificate profiles"
+                    label="证书配置文件"
+                    placeholder="选择证书配置文件"
                     searchable
                     invalid={Boolean(errors.profileNames)}
                     options={profileOptions}
@@ -385,8 +385,8 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                 </Field>
                 {!isRevocation && (
                   <Checkbox
-                    label="Bypass approval for machine identities"
-                    description="Machine identities can issue certificates without approval."
+                    label="对机器身份跳过审批"
+                    description="机器身份无需审批即可签发证书。"
                     checked={draft.bypassForMachineIdentities}
                     onChange={(checked) => set("bypassForMachineIdentities", checked === true)}
                   />
@@ -395,8 +395,8 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
             )
           },
           {
-            title: "Approval sequence",
-            summary: `${draft.steps.length} step${draft.steps.length === 1 ? "" : "s"}`,
+            title: "审批顺序",
+            summary: `${draft.steps.length} 个步骤${draft.steps.length === 1 ? "" : "s"}`,
             validate: () => check(stepErrors(draft)),
             content: (
               <Stack gap={24}>
@@ -407,7 +407,7 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                       {index > 0 && <Separator />}
                       <Inline gap={8} align="center" justify="between">
                         <Heading level={3} size="subsection">
-                          {`Step ${index + 1}`}
+                          {`步骤 ${index + 1}`}
                         </Heading>
                         <Button
                           variant="ghost"
@@ -424,21 +424,21 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                             }))
                           }
                         >
-                          {`Remove step ${index + 1}`}
+                          {`移除步骤 ${index + 1}`}
                         </Button>
                       </Inline>
-                      <Field label="Step name" optional error={stepError?.name} wide>
+                      <Field label="步骤名称" optional error={stepError?.name} wide>
                         <Input
                           value={entry.name}
                           invalid={Boolean(stepError?.name)}
-                          placeholder="Security team review"
+                          placeholder="安全团队审核"
                           autoComplete="off"
                           onChange={(event) => setStepField(index, "name", event.target.value)}
                         />
                       </Field>
                       <Field
-                        label="Required approvals"
-                        description="Between 1 and 100."
+                        label="所需审批数"
+                        description="介于 1 到 100 之间。"
                         error={stepError?.requiredApprovals}
                         wide
                       >
@@ -455,18 +455,18 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                         />
                       </Field>
                       <Field
-                        label="User approvers"
+                        label="用户审批人"
                         description={
                           application
-                            ? `Only members of ${application.name} can approve.`
+                            ? `只有 ${application.name} 的成员可以审批。`
                             : undefined
                         }
                         error={stepError?.approvers}
                         wide
                       >
                         <MultiSelect
-                          label="User approvers"
-                          placeholder="Select users"
+                          label="用户审批人"
+                          placeholder="选择用户"
                           searchable
                           invalid={Boolean(stepError?.approvers)}
                           options={userOptions}
@@ -474,10 +474,10 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                           onChange={(value) => setStepField(index, "users", value)}
                         />
                       </Field>
-                      <Field label="Group approvers" wide>
+                      <Field label="用户组审批人" wide>
                         <MultiSelect
-                          label="Group approvers"
-                          placeholder="Select groups"
+                          label="用户组审批人"
+                          placeholder="选择用户组"
                           searchable
                           invalid={Boolean(stepError?.approvers)}
                           options={groupOptions}
@@ -499,14 +499,14 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
                       }))
                     }
                   >
-                    Add step
+                    添加步骤
                   </Button>
                 </div>
               </Stack>
             )
           },
           {
-            title: "Review",
+            title: "审核",
             content: (
               <Stack gap={16}>
                 <DataList variant="props" density="compact" items={review} />
@@ -523,7 +523,7 @@ const PolicyForm = ({ projectId, policy, application, onClose }: PolicySheetProp
           setDiscarding(false);
           close();
         }}
-        description="Your unsaved policy changes will be lost."
+        description="您未保存的策略更改将会丢失。"
       />
       {creatingProfile !== undefined && (
         <CertificateProfileSheet

@@ -79,7 +79,7 @@ const AlgorithmOptions = ({
           >
             <span className="flex items-center gap-2">
               {algorithm.label}
-              {isGated && <Badge variant="info">Enterprise</Badge>}
+              {isGated && <Badge variant="info">企业版</Badge>}
             </span>
           </SelectItem>
         );
@@ -165,7 +165,7 @@ const AlgorithmSelect = ({
                 <SelectValue />
               ) : (
                 <span className="text-muted">
-                  {options.length > 0 ? selectPlaceholder : "No algorithms available"}
+                  {options.length > 0 ? selectPlaceholder : "暂无可用算法"}
                 </span>
               )}
             </SelectTrigger>
@@ -230,7 +230,7 @@ export const AlgorithmSelectors = ({
         <AlgorithmSelect
           control={control}
           name={signatureFieldName}
-          label="Signature Algorithm"
+          label="签名算法"
           options={availableSignatureAlgorithms}
           error={signatureError}
           shouldUnregister={shouldUnregister}
@@ -256,7 +256,7 @@ export const AlgorithmSelectors = ({
       <AlgorithmSelect
         control={control}
         name={keyFieldName}
-        label="Key Algorithm"
+        label="密钥算法"
         options={availableKeyAlgorithms}
         error={keyError}
         shouldUnregister={shouldUnregister}

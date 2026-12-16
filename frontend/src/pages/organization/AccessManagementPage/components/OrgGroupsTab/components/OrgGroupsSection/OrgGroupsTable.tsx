@@ -100,7 +100,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
     });
 
     createNotification({
-      text: "Successfully updated group role",
+      text: "成功更新用户组角色",
       type: "success"
     });
   };
@@ -185,7 +185,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
           <InputGroupInput
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={`Search ${isSubOrganization ? "sub-" : ""}organization groups...`}
+            placeholder={`搜索${isSubOrganization ? "sub-" : ""}组织用户组...`}
           />
         </InputGroup>
         <DropdownMenu>
@@ -201,7 +201,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>
-              Filter by {isSubOrganization ? "Sub-" : ""}Organization Role
+              筛选条件 {isSubOrganization ? "子" : ""}组织角色
             </DropdownMenuLabel>
             {roles?.map(({ id, slug, name }) => (
               <DropdownMenuCheckboxItem
@@ -224,13 +224,13 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
           <EmptyHeader>
             <EmptyTitle>
               {debouncedSearch || isTableFiltered
-                ? `No ${isSubOrganization ? "sub-" : ""}organization groups match ${debouncedSearch ? "search" : "filter criteria"}`
-                : `No ${isSubOrganization ? "sub-" : ""}organization groups found`}
+                ? `没有与 ${debouncedSearch ? "search" : "filter criteria"} 匹配的${isSubOrganization ? "sub-" : ""}组织用户组`
+                : `未找到${isSubOrganization ? "sub-" : ""}组织用户组`}
             </EmptyTitle>
             <EmptyDescription>
               {debouncedSearch || isTableFiltered
-                ? "Adjust your search or filter criteria."
-                : "Create a group to get started."}
+                ? "请调整搜索或筛选条件。"
+                : "创建用户组即可开始。"}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -240,7 +240,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-1/3" onClick={() => handleSort(GroupsOrderBy.Name)}>
-                  Name
+                  名称
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -252,7 +252,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                   />
                 </TableHead>
                 <TableHead className="w-1/3" onClick={() => handleSort(GroupsOrderBy.Slug)}>
-                  Slug
+                  标识
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -267,7 +267,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                   className={isSubOrganization ? "w-1/3" : ""}
                   onClick={() => handleSort(GroupsOrderBy.Role)}
                 >
-                  {isSubOrganization ? "Sub-" : ""}Organization Role
+                  {isSubOrganization ? "子" : ""}组织角色
                   <ChevronDownIcon
                     className={twMerge(
                       "transition-transform",
@@ -278,7 +278,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                     )}
                   />
                 </TableHead>
-                {isSubOrganization && <TableHead>Managed By</TableHead>}
+                {isSubOrganization && <TableHead>管理者</TableHead>}
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -360,12 +360,12 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                             {isManagedBySubOrg ? (
                               <>
                                 <SubOrgIcon />
-                                Sub-Organization
+                                子组织
                               </>
                             ) : (
                               <>
                                 <OrgIcon />
-                                Root Organization
+                                根组织
                               </>
                             )}
                           </Badge>
@@ -388,13 +388,13 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                                 e.stopPropagation();
                                 if (!(await copyToClipboardOrNotify(id))) return;
                                 createNotification({
-                                  text: "Copied group ID to clipboard",
+                                  text: "已将用户组 ID 复制到剪贴板",
                                   type: "info"
                                 });
                               }}
                             >
                               <CopyIcon />
-                              Copy Group ID
+                              复制组 ID
                             </DropdownMenuItem>
                             {!isLinkedGroup && (
                               <OrgPermissionCan
@@ -416,7 +416,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                                     isDisabled={!isAllowed}
                                   >
                                     <PencilIcon />
-                                    Edit Group
+                                    编辑用户组
                                   </DropdownMenuItem>
                                 )}
                               </OrgPermissionCan>
@@ -436,7 +436,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                                       }}
                                     >
                                       <UsersIcon />
-                                      Manage Members
+                                      管理成员
                                     </Link>
                                   </DropdownMenuItem>
                                 )}
@@ -460,7 +460,7 @@ export const OrgGroupsTable = ({ handlePopUpOpen }: Props) => {
                                   isDisabled={!isAllowed}
                                 >
                                   <TrashIcon />
-                                  {isLinkedGroup ? "Unlink Group" : "Delete Group"}
+                                  {isLinkedGroup ? "取消关联用户组" : "删除用户组"}
                                 </DropdownMenuItem>
                               )}
                             </OrgPermissionCan>

@@ -12,7 +12,7 @@ export const SnowflakeSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Database</DetailLabel>
+        <DetailLabel>数据库</DetailLabel>
         <DetailValue>{database}</DetailValue>
       </Detail>
       <Detail>

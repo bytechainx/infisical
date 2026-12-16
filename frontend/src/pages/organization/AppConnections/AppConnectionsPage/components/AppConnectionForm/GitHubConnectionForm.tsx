@@ -297,7 +297,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
         type: "error",
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-          (err instanceof Error ? err.message : "Failed to start GitHub App creation.")
+          (err instanceof Error ? err.message : "启动创建 GitHub App 失败。")
       });
       return false;
     }
@@ -409,7 +409,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
         >
           <AccordionItem value="enterprise-options">
             <AccordionTrigger className="h-fit flex-none pl-1 text-sm">
-              GitHub Enterprise Options
+              GitHub Enterprise 选项
             </AccordionTrigger>
             <AccordionContent className="px-0">
               <Controller
@@ -417,7 +417,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                 control={control}
                 render={({ field }) => (
                   <Field className="mb-4">
-                    <FieldLabel>Instance Type</FieldLabel>
+                    <FieldLabel>实例类型</FieldLabel>
                     <Select
                       value={field.value}
                       onValueChange={(e) => {
@@ -429,11 +429,11 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                       }}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Enterprise Cloud" />
+                        <SelectValue placeholder="企业云版" />
                       </SelectTrigger>
                       <SelectContent position="popper">
-                        <SelectItem value="cloud">Enterprise Cloud</SelectItem>
-                        <SelectItem value="server">Enterprise Server</SelectItem>
+                        <SelectItem value="cloud">企业云版</SelectItem>
+                        <SelectItem value="server">企业服务器</SelectItem>
                       </SelectContent>
                     </Select>
                   </Field>
@@ -446,8 +446,8 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="github-host">
-                      Instance Hostname
-                      {instanceType === "cloud" && <span className="text-muted"> (optional)</span>}
+                      实例主机名
+                      {instanceType === "cloud" && <span className="text-muted"> （可选）</span>}
                     </FieldLabel>
                     <Input
                       id="github-host"
@@ -466,7 +466,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                 >
                   {(isAllowed) => (
                     <Field className="mb-4">
-                      <FieldLabel>Gateway</FieldLabel>
+                      <FieldLabel>网关</FieldLabel>
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <div>
@@ -485,8 +485,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                         </TooltipTrigger>
                         {!isAllowed && (
                           <TooltipContent>
-                            Restricted access. You don&apos;t have permission to attach gateways to
-                            resources.
+                            访问受限。你没有权限将网关附加到资源。
                           </TooltipContent>
                         )}
                       </Tooltip>
@@ -503,15 +502,14 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.GitHub].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.GitHub].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -522,13 +520,13 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                     Boolean(error?.message) || isMissingConfig || isCloudCustomHostUnsupported
                   }
                 >
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(GitHubConnectionMethod).map((method) => (
                     <SelectItem value={method} key={method}>
                       {getAppConnectionMethodDetails(method).name}{" "}
-                      {method === GitHubConnectionMethod.App ? " (Recommended)" : ""}
+                      {method === GitHubConnectionMethod.App ? "（推荐）" : ""}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -546,14 +544,14 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  Reuse an existing GitHub App from{" "}
+                  复用来自以下位置的现有 GitHub App：{" "}
                   {/* eslint-disable-next-line no-nested-ternary */}
                   {projectId
                     ? canSeeOrgApps
-                      ? "this project or your organization"
-                      : "this project"
-                    : "your organization"}
-                  , or create a new one. Apps can be shared across multiple connections.
+                      ? "此项目或您的组织"
+                      : "此项目"
+                    : "您的组织"}
+                  ，或创建一个新的应用。应用可在多个连接之间共享。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -579,7 +577,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel htmlFor="app-connection-git-hub-personal-access-token">
-                  Personal Access Token
+                  个人访问令牌
                 </FieldLabel>
                 <SecretInput
                   aria-describedby={
@@ -620,7 +618,7 @@ export const GitHubConnectionForm = ({ appConnection, projectId, onSubmit }: Pro
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

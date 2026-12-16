@@ -51,9 +51,9 @@ const ORDER_BY: Record<string, "name" | "type" | "createdAt"> = {
 const FILTER_FIELDS: FilterBarField[] = [
   {
     key: "setup",
-    label: "Setup",
+    label: "设置",
     type: "select",
-    options: [{ value: "requires-setup", label: "Requires setup" }]
+    options: [{ value: "requires-setup", label: "需要配置" }]
   }
 ];
 const DEFAULT_SORT = { columnId: "name", direction: "asc" as "asc" | "desc" };
@@ -127,8 +127,8 @@ const Services = ({
       size="sm"
       media="bare"
       icon="proxy"
-      title="No services granted to you"
-      description="Ask an admin to grant you the services you need, directly or through an access bundle."
+      title="未向您授予任何服务"
+      description="请联系管理员直接或通过访问包为您授予所需的服务。"
     />
   );
   if (canManageServices && !isAll)
@@ -137,8 +137,8 @@ const Services = ({
         size="sm"
         media="bare"
         icon="proxy"
-        title="No services granted to you"
-        description="Services granted to you, directly or through an access bundle, show up here."
+        title="未向您授予任何服务"
+        description="直接授予您或通过访问捆绑包授予您的服务将显示在此处。"
         actions={
           <Button
             variant="outline"
@@ -146,7 +146,7 @@ const Services = ({
               navigate({ to: route, params: { orgId, projectId }, search: allResourcesSearch })
             }
           >
-            View all services
+            查看所有服务
           </Button>
         }
       />
@@ -158,11 +158,11 @@ const Services = ({
         size="sm"
         media="bare"
         icon="alert"
-        title="Couldn't load services"
+        title="无法加载服务"
         actions={
           refetch ? (
             <Button variant="outline" onClick={() => refetch()}>
-              Try again
+              重试
             </Button>
           ) : undefined
         }
@@ -184,11 +184,11 @@ const Services = ({
         size="sm"
         media="bare"
         icon="proxy"
-        title="No services yet"
-        description="Add a service for each API, MCP server, database or SSH server agents need."
+        title="暂无服务"
+        description="为 Agent 所需的每个 API、MCP 服务器、数据库或 SSH 服务器添加服务。"
         actions={
           <Button variant="outline" icon="plus" onClick={() => setSheet({})}>
-            Add service
+            添加服务
           </Button>
         }
       />
@@ -196,20 +196,20 @@ const Services = ({
 
   return (
     <TooltipProvider>
-      <PageTitle title={isAll ? "All Services" : "Services"} />
+      <PageTitle title={isAll ? "所有服务" : "服务"} />
       <Stack gap={24}>
         <PageHeader
-          title={isAll ? "All services" : "Services"}
+          title={isAll ? "所有服务" : "服务"}
           description={
             isAll
-              ? "Define each API, MCP server, database and SSH server once, then add it to the access bundles that need it or grant it to members directly."
-              : "The services your agents can reach, granted to you directly or through access bundles."
+              ? "只需定义一次各个 API、MCP 服务器、数据库和 SSH 服务器，随后即可将其添加到所需的访问包中或直接授予成员。"
+              : "您的 Agent 可访问的服务（直接授予您或通过访问包授予）。"
           }
           badges={<DocumentationLink href={AgentVaultDocs.services} subject="services" />}
           actions={
             isAll ? (
               <Button variant="accent" icon="plus" onClick={() => setSheet({})}>
-                Add service
+                添加服务
               </Button>
             ) : (
               <>
@@ -230,20 +230,18 @@ const Services = ({
             actions={
               onlyRequiringSetup ? undefined : (
                 <Button variant="outline" size="sm" onClick={() => setRequiringSetup(true)}>
-                  View services
+                  查看服务
                 </Button>
               )
             }
           >
-            {`${
-              requiringSetupCount === 1
+            {`${requiringSetupCount === 1
                 ? `${firstRequiringSetup.name} requires your personal values.`
-                : `${requiringSetupCount} services require your personal values.`
-            } Your sessions can't reach ${requiringSetupCount === 1 ? "it" : "them"} until you set ${requiringSetupCount === 1 ? "it" : "them"} up.`}
+                : `${requiringSetupCount} services require your personal values.`} 在您完成 ${requiringSetupCount === 1 ? "it" : "them"} 的设置之前，您的会话无法访问 ${requiringSetupCount === 1 ? "it" : "them"}。`}
           </Alert>
         )}
         <FilterBar
-          label="Service filters"
+          label="服务筛选器"
           editor="batched"
           searchValue={search}
           fields={FILTER_FIELDS}
@@ -252,8 +250,8 @@ const Services = ({
           search={
             <Input
               icon="search"
-              aria-label="Search services"
-              placeholder="Search services..."
+              aria-label="搜索服务"
+              placeholder="搜索服务..."
               slashShortcut
               maxLength={255}
               value={search}
@@ -281,7 +279,7 @@ const Services = ({
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="Service pages"
+                label="服务页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -348,8 +346,8 @@ export const AgentVaultServicesPage = () => {
   if (isPending)
     return (
       <>
-        <PageTitle title="Services" />
-        <PageLoader label="Loading services" />
+        <PageTitle title="服务" />
+        <PageLoader label="正在加载服务" />
       </>
     );
   const isAll = isAllResourcesView(selectedTab, canManageAgentVaultServices(permission));

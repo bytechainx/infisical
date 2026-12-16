@@ -4,8 +4,8 @@ export const AzureKeyVaultSyncOptions = () => (
   <SyncSwitchField
     name="syncOptions.enableVersioning"
     id="preserve-version"
-    label="Enable versioning on renewal"
-    description="When enabled, renewals add a new version of the existing certificate in Azure Key Vault under the same name, so consumers automatically use the latest version. When disabled, a new certificate is created and the old one is removed."
+    label="续期时启用版本控制"
+    description="启用时，续期会在 Azure Key Vault 中同一名称下为现有证书添加新版本，使使用方自动使用最新版本。禁用时，将创建新证书并移除旧证书。"
     defaultChecked
   />
 );

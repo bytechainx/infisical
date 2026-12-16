@@ -17,25 +17,25 @@ export const GITHUB_CUSTOM_RENDERER_REASONS = ["non-scalar-value"] as const;
 const privateKeySchema = z
   .string()
   .trim()
-  .min(1, "Required")
+  .min(1, "必填")
   .refine(
     (value) =>
       /^-----BEGIN(?:(?: RSA| PGP| ENCRYPTED)? PRIVATE KEY)-----\s*[\s\S]*?-----END(?:(?: RSA| PGP| ENCRYPTED)? PRIVATE KEY)-----$/.test(
         value
       ),
-    "Invalid PEM format for private key"
+    "私钥的 PEM 格式无效"
   );
 const maskedPrivateKeySchema = z
   .string()
   .trim()
-  .min(1, "Required")
+  .min(1, "必填")
   .refine(
     (value) => /^\*+$/.test(value) || privateKeySchema.safeParse(value).success,
-    "Invalid PEM format for private key"
+    "私钥的 PEM 格式无效"
   );
 const githubInputFields = {
-  appId: z.coerce.number().min(1, "Required"),
-  installationId: z.coerce.number().min(1, "Required")
+  appId: z.coerce.number().min(1, "必填"),
+  installationId: z.coerce.number().min(1, "必填")
 };
 const githubCreateInputsSchema = z.object({ ...githubInputFields, privateKey: privateKeySchema });
 const githubEditInputsSchema = z.object({
@@ -51,7 +51,7 @@ const getGithubBaseSchema = (
   inputs: typeof githubCreateInputsSchema | typeof githubEditInputsSchema
 ) =>
   z.object({
-    name: z.string().refine((value) => value.toLowerCase() === value, "Must be lowercase"),
+    name: z.string().refine((value) => value.toLowerCase() === value, "必须为小写"),
     defaultTTL: z.literal("1h"),
     maxTTL: z.string().nullable().optional(),
     environment: z.object({ name: z.string(), slug: z.string() }).optional(),

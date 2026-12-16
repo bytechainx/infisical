@@ -53,9 +53,9 @@ type Props = {
 type ActorType = "user" | "identity" | "group";
 
 const memberType = (m: TPkiApplicationMember): { label: string; type: ActorType | null } => {
-  if (m.actorUserId) return { label: "User", type: "user" };
-  if (m.actorIdentityId) return { label: "Machine", type: "identity" };
-  if (m.actorGroupId) return { label: "Group", type: "group" };
+  if (m.actorUserId) return { label: "用户", type: "user" };
+  if (m.actorIdentityId) return { label: "机器", type: "identity" };
+  if (m.actorGroupId) return { label: "组", type: "group" };
   return { label: "—", type: null };
 };
 
@@ -100,14 +100,14 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Members</CardTitle>
+          <CardTitle>成员</CardTitle>
           <CardDescription>
-            Users, machine identities, and groups granted access to this application.
+            被授予此应用访问权限的用户、机器身份和用户组。
           </CardDescription>
           <CardAction>
             <Button variant="outline" onClick={() => setIsAddOpen(true)} isDisabled={!canAddMember}>
               <UserPlusIcon />
-              Add Member
+              添加成员
             </Button>
           </CardAction>
         </CardHeader>
@@ -115,9 +115,9 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
           {members.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No members yet</EmptyTitle>
+                <EmptyTitle>暂无成员</EmptyTitle>
                 <EmptyDescription>
-                  Add a user, identity, or group to grant access to this application.
+                  添加用户、身份或用户组，以授予对此应用的访问权限。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -125,10 +125,10 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Member</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Added</TableHead>
+                  <TableHead>成员</TableHead>
+                  <TableHead>类型</TableHead>
+                  <TableHead>角色</TableHead>
+                  <TableHead>已添加</TableHead>
                   <TableHead className="w-5" />
                 </TableRow>
               </TableHeader>
@@ -154,7 +154,7 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
                                 ...memberRef(m),
                                 role
                               });
-                              createNotification({ type: "success", text: "Role updated" });
+                              createNotification({ type: "success", text: "角色已更新" });
                             } catch (err) {
                               const detail =
                                 err instanceof Error ? err.message : "Failed to update role.";
@@ -168,21 +168,21 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
                           <SelectContent>
                             <SelectItem
                               value="admin"
-                              description="Manage members, profiles, and policies"
+                              description="管理成员、配置文件和策略"
                             >
-                              Admin
+                              管理员
                             </SelectItem>
                             <SelectItem
                               value="operator"
-                              description="Issue certificates and submit requests"
+                              description="签发证书并提交请求"
                             >
-                              Operator
+                              运算符
                             </SelectItem>
                             <SelectItem
                               value="auditor"
-                              description="View certificates and activity"
+                              description="查看证书与活动"
                             >
-                              Auditor
+                              审计员
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -204,7 +204,7 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
                               onClick={() => handlePopUpOpen("removeMember", m)}
                             >
                               <Trash2Icon />
-                              Remove Member
+                              移除成员
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -227,8 +227,8 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
 
       <ConfirmationAlertDialog
         isOpen={popUp.removeMember.isOpen}
-        title="Remove member?"
-        description="The member loses access to this application immediately. Their access to other applications is unchanged."
+        title="确定要移除成员吗？"
+        description="该成员将立即失去对此应用的访问权限。其对其他应用的访问权限保持不变。"
         onOpenChange={(o) => handlePopUpToggle("removeMember", o)}
         confirmKey="confirm"
         onConfirm={async () => {
@@ -239,7 +239,7 @@ export const ApplicationMembersTab = ({ members, applicationId }: Props) => {
               applicationId,
               ...memberRef(m)
             });
-            createNotification({ type: "success", text: "Member removed" });
+            createNotification({ type: "success", text: "已移除成员" });
             handlePopUpClose("removeMember");
           } catch (err) {
             const detail = err instanceof Error ? err.message : "Failed to remove member.";

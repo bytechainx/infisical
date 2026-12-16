@@ -164,15 +164,14 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.AzureEntraId].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.AzureEntraId].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -187,7 +186,7 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
                 }}
               >
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AzureEntraIdConnectionMethod).map((method) => {
@@ -201,7 +200,7 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
               </Select>
               {isUpdate && isManagedIdentity && (
                 <FieldDescription>
-                  Name and method are fixed once the connection is created.
+                  连接创建后，名称和方式将无法更改。
                 </FieldDescription>
               )}
               <FieldError errors={[error]} />
@@ -217,13 +216,13 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials.tenantId">
-                    Tenant ID
+                    租户 ID
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The Azure Active Directory (Entra ID) Tenant ID.
+                        Azure Active Directory (Entra ID) 租户 ID。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -244,13 +243,13 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials.clientId">
-                    Client ID
+                    客户端 ID
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The Application (Client) ID of the Azure App Registration.
+                        Azure 应用注册的应用程序（客户端）ID。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -271,13 +270,13 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4">
                   <FieldLabel htmlFor="credentials.clientSecret">
-                    Client Secret
+                    客户端密钥
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-sm">
-                        The client secret of the Azure App Registration.
+                        Azure 应用注册的客户端密钥。
                       </TooltipContent>
                     </Tooltip>
                   </FieldLabel>
@@ -300,15 +299,13 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
                     <FieldLabel htmlFor="credentials.clientSecretKeyId">
-                      Client Secret Key ID
+                      客户端密钥 ID
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Info />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-sm">
-                          The Key ID of the client secret provided above. Found in Azure Portal
-                          under App Registrations &gt; Certificates &amp; Secrets. Required so
-                          Infisical can revoke the original secret after rotation.
+                          上述客户端密钥的密钥 ID。可在 Azure Portal 的“应用注册 &gt; 证书和密码”下找到。Infisical 需要此 ID 才能在轮换后吊销原密钥。
                         </TooltipContent>
                       </Tooltip>
                     </FieldLabel>
@@ -337,7 +334,7 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
         <SheetFooter className="sticky bottom-0 -mx-4 items-center border-t bg-popover">
           {isConfiguringManagedIdentity ? (
             <Button variant={scopeVariant} isDisabled>
-              Create Connection
+              创建连接
             </Button>
           ) : (
             <Button
@@ -350,10 +347,10 @@ export const AzureEntraIdConnectionForm = ({ appConnection, onSubmit }: Props) =
             </Button>
           )}
           <Button type="button" variant="outline" onClick={onCancel} isDisabled={isSubmitting}>
-            Cancel
+            取消
           </Button>
           {isConfiguringManagedIdentity && (
-            <span className="text-xs text-muted">Configure the federated credential first.</span>
+            <span className="text-xs text-muted">请先配置联合凭据。</span>
           )}
         </SheetFooter>
       </form>

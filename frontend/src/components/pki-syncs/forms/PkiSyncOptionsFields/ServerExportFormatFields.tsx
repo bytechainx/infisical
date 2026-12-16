@@ -55,15 +55,13 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Export format
+              导出格式
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  PEM writes separate certificate, chain, and key files. PKCS#12 writes a single
-                  password-protected .pfx bundle. Java KeyStore writes a password-protected .jks
-                  keystore for Java servers such as Tomcat and WebLogic.
+                  PEM 会分别写入证书、证书链和密钥文件。PKCS#12 会写入单个受密码保护的 .pfx 捆绑包。Java KeyStore 会为 Tomcat 和 WebLogic 等 Java 服务器写入受密码保护的 .jks 密钥库。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -82,7 +80,7 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
                       key={format}
                       value={format}
                       disabled={isDisabled}
-                      description={isDisabled ? "Not available in FIPS mode" : undefined}
+                      description={isDisabled ? "FIPS 模式下不可用" : undefined}
                     >
                       {PKI_SYNC_EXPORT_FORMAT_LABELS[format]}
                     </SelectItem>
@@ -95,9 +93,7 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
               <Alert variant="warning">
                 <Info />
                 <AlertDescription>
-                  JKS isn&apos;t available in FIPS mode. The format can only protect private keys
-                  with cryptography that is not FIPS-approved, so this sync will not deliver
-                  certificates. Switch the export format to PEM.
+                  FIPS 模式下不支持 JKS。该格式只能使用未经 FIPS 批准的加密算法保护私钥，因此此同步不会交付证书。请将导出格式切换为 PEM。
                 </AlertDescription>
               </Alert>
             )}
@@ -111,14 +107,13 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Certificate file extension
+                证书文件扩展名
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The extension for the certificate and chain files. Both hold the same
-                    PEM-encoded content; choose the one the consuming service expects.
+                    证书和证书链文件的扩展名。两者均包含相同的 PEM 编码内容，请选择使用方服务所期望的扩展名。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -147,11 +142,9 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
             <Field className="mb-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="combine-certificate-chain">Combine certificate and chain</Label>
+                  <Label htmlFor="combine-certificate-chain">合并证书与证书链</Label>
                   <FieldDescription>
-                    When enabled, the certificate file holds the leaf certificate followed by the
-                    chain (a full-chain file, as nginx expects) and no separate chain file is
-                    written.
+                    启用时，证书文件将依次包含叶证书和证书链（即 nginx 所需的完整证书链文件），不再单独写入证书链文件。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -173,15 +166,15 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                {keystoreLabel} password
+                {keystoreLabel} 密码
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
                     {isUpdate
-                      ? `Protects the ${keystoreFile}. Leave blank to keep the current password.`
-                      : `Protects the ${keystoreFile}.`}
+                      ? `用于保护 ${keystoreFile}。留空则保留当前密码。`
+                      : `用于保护 ${keystoreFile}。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -189,7 +182,7 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
                 type="password"
                 value={value ?? ""}
                 onChange={onChange}
-                placeholder="Enter a password"
+                placeholder="输入密码"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />
@@ -204,22 +197,20 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Keystore alias
+                密钥库别名
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The alias of the private key entry, for example the value of Tomcat&apos;s
-                    certificateKeyAlias. Defaults to the certificate&apos;s file name. Each renewal
-                    replaces the entry under this alias.
+                    私钥条目的别名，例如 Tomcat 的 certificateKeyAlias 的值。默认为证书文件名。每次续期都会替换该别名下的条目。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Input
                 value={value ?? ""}
                 onChange={onChange}
-                placeholder="Defaults to the certificate file name"
+                placeholder="默认为证书文件名"
                 isError={Boolean(error)}
               />
               <FieldError errors={[error]} />
@@ -235,11 +226,9 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
             <Field className="mb-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="include-truststore">Include truststore</Label>
+                  <Label htmlFor="include-truststore">包含信任库</Label>
                   <FieldDescription>
-                    When enabled, a separate .truststore.jks file holding the certificate&apos;s CA
-                    chain and root CA as trusted entries is written next to the keystore. It uses
-                    the same password.
+                    启用时，会在密钥库旁额外写入一个 .truststore.jks 文件，其中包含证书的 CA 链和根 CA 作为受信任条目，并使用相同的密码。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -262,11 +251,9 @@ export const ServerExportFormatFields = ({ isUpdate }: Props) => {
             <Field className="mb-4">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <Label htmlFor="include-private-key">Include private key</Label>
+                  <Label htmlFor="include-private-key">包含私钥</Label>
                   <FieldDescription>
-                    When enabled, the certificate&apos;s private key is written alongside the
-                    certificate as a .key file. The sync fails for a certificate whose key is not
-                    available (for example, one issued from an external CSR).
+                    启用时，证书的私钥将作为 .key 文件与证书一同写入。对于密钥不可用的证书（例如由外部 CSR 签发的证书），同步将失败。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle

@@ -47,7 +47,7 @@ export const NewPasswordFields = ({
       />
       <AnimatedCollapse open={isPasswordValidated}>
         <Field
-          label="Confirm password"
+          label="确认密码"
           error={showDangerState ? errors.confirmPassword?.message : undefined}
         >
           <PasswordInput {...register("confirmPassword")} autoComplete="new-password" />
@@ -56,7 +56,7 @@ export const NewPasswordFields = ({
               tone={doPasswordsMatch ? "ok" : "bad"}
               icon={doPasswordsMatch ? "check" : "x"}
             >
-              {doPasswordsMatch ? "Passwords match" : "Passwords do not match"}
+              {doPasswordsMatch ? "密码匹配" : "密码不匹配"}
             </StatusText>
           )}
         </Field>

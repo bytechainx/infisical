@@ -202,15 +202,15 @@ export function MetadataFields({ id }: { id: string }) {
       icon="plus"
       onClick={() => metadataFields.append({ key: "", value: "" })}
     >
-      Add entry
+      添加条目
     </Button>
   );
 
   return (
-    <ProviderGroup id={id} surface title="Metadata">
+    <ProviderGroup id={id} surface title="元数据">
       {metadataFields.fields.length === 0 ? (
         <div className="flex flex-col items-center gap-3 border border-dashed border-[color:var(--cipher-line-soft)] p-5 text-center">
-          <FieldDescription>No metadata entries</FieldDescription>
+          <FieldDescription>暂无元数据条目</FieldDescription>
           {addEntry}
         </div>
       ) : (
@@ -226,7 +226,7 @@ export function MetadataFields({ id }: { id: string }) {
                     render={({ field, fieldState: { error } }) => (
                       <Field
                         wide
-                        label={key === "key" ? "Key" : "Value"}
+                        label={key === "key" ? "密钥" : "值"}
                         optional={key === "value"}
                         error={fieldError(error)}
                       >
@@ -242,7 +242,7 @@ export function MetadataFields({ id }: { id: string }) {
                 size="icon"
                 icon="trash"
                 iconOnly
-                aria-label={`Remove metadata entry ${index + 1}`}
+                aria-label={`移除元数据条目 ${index + 1}`}
                 onClick={() => metadataFields.remove(index)}
               />
             </div>
@@ -317,7 +317,7 @@ export function ProviderFormItems<TValues extends FieldValues>({
 export const usernameTemplateFieldDefinition = {
   name: "usernameTemplate",
   type: "text",
-  label: "Username Template",
+  label: "用户名模板",
   placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
 } as const;
 
@@ -353,14 +353,14 @@ export const buildStatementFields = <TValues extends FieldValues>(
     {
       name: "inputs.creationStatement" as Path<TValues>,
       type: "textarea",
-      label: "Creation Statement",
+      label: "创建语句",
       ...(resolved.creation ? { description: resolved.creation } : {}),
       rows: creationRows
     },
     {
       name: "inputs.revocationStatement" as Path<TValues>,
       type: "textarea",
-      label: "Revocation Statement",
+      label: "撤销语句",
       ...(resolved.revocation ? { description: resolved.revocation } : {}),
       rows: 3
     }
@@ -369,7 +369,7 @@ export const buildStatementFields = <TValues extends FieldValues>(
     fields.push({
       name: "inputs.renewStatement" as Path<TValues>,
       type: "textarea",
-      label: "Renew Statement",
+      label: "续订声明",
       ...(resolved.renew ? { description: resolved.renew } : {}),
       isOptional: renewOptional,
       rows: 3
@@ -412,7 +412,7 @@ export function SslRejectUnauthorizedField<TValues extends FieldValues>({
           <Switch
             ref={field.ref}
             layout="row"
-            label="SSL Reject Unauthorized"
+            label="SSL 拒绝未授权"
             description={description}
             checked={field.value ?? fallbackChecked}
             onBlur={field.onBlur}

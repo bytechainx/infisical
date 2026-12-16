@@ -81,7 +81,7 @@ export const IntegrationSettingsSection = ({ integration }: Props) => {
   return (
     <div className="w-full rounded-lg border border-border-control bg-surface-base p-4">
       <div className="mb-4 flex items-center justify-between border-b border-border-emphasis pb-4">
-        <p className="text-lg font-medium text-foreground-cool">Integration Settings</p>
+        <p className="text-lg font-medium text-foreground-cool">集成设置</p>
       </div>
       <div className="grid grid-cols-2 gap-4">
         {integration.metadata &&

@@ -43,11 +43,11 @@ const TABLE = "accessRequestsTable";
 type ClosedState = Exclude<AccessRequestState, "pending">;
 
 const CLOSED_STATES: { label: string; value: ClosedState }[] = [
-  { label: "Approved", value: "approved" },
-  { label: "Rejected", value: "rejected" },
-  { label: "Revoked", value: "revoked" },
-  { label: "Expired", value: "expired" },
-  { label: "Policy deleted", value: "policy-deleted" }
+  { label: "已批准", value: "approved" },
+  { label: "已拒绝", value: "rejected" },
+  { label: "已撤销", value: "revoked" },
+  { label: "已过期", value: "expired" },
+  { label: "策略已删除", value: "policy-deleted" }
 ];
 
 type Sort = { columnId: string; direction: "asc" | "desc" };
@@ -180,7 +180,7 @@ export const AccessRequests = ({
   const columns: DataTableColumn<TAccessApprovalRequest>[] = [
     {
       id: "environment",
-      header: "Environment",
+      header: "环境",
       primary: true,
       sortable: true,
       width: 160,
@@ -193,7 +193,7 @@ export const AccessRequests = ({
     },
     {
       id: "path",
-      header: "Secret path",
+      header: "密钥路径",
       sortable: true,
       mono: true,
       width: 160,
@@ -205,7 +205,7 @@ export const AccessRequests = ({
             <span>{path}</span>
             {path === ENTIRE_SCOPE_PATH && (
               <Badge tone="warn" icon="alert">
-                Entire scope
+                整个范围
               </Badge>
             )}
           </Inline>
@@ -214,14 +214,14 @@ export const AccessRequests = ({
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       sortable: true,
       width: 120,
       render: durationLabel
     },
     {
       id: "requestedBy",
-      header: "Requested by",
+      header: "请求人",
       sortable: true,
       width: 180,
       text: (request) => personName(requesterOf(request)),
@@ -233,7 +233,7 @@ export const AccessRequests = ({
             <InlineItem truncate>{name}</InlineItem>
             {request.requestedByUserId === user.id && (
               <InlineItem shrink={false}>
-                <Badge tone="soft">You</Badge>
+                <Badge tone="soft">您</Badge>
               </InlineItem>
             )}
           </Inline>
@@ -242,18 +242,18 @@ export const AccessRequests = ({
     },
     {
       id: "requested",
-      header: "Requested",
+      header: "已请求",
       sortable: true,
       width: 160,
       render: (request) => (
         <Tooltip content={stamp(request.createdAt)}>
-          <span>{`${formatDistance(new Date(request.createdAt), new Date())} ago`}</span>
+          <span>{`${formatDistance(new Date(request.createdAt), new Date())} 前`}</span>
         </Tooltip>
       )
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       grow: true,
       minWidth: 280,
       render: (request) => {
@@ -300,7 +300,7 @@ export const AccessRequests = ({
   const fields = [
     {
       key: "environment",
-      label: "Environment",
+      label: "环境",
       type: "select" as const,
       options: environments.map((environment) => ({
         value: environment.slug,
@@ -311,7 +311,7 @@ export const AccessRequests = ({
       ? [
           {
             key: "requestedBy",
-            label: "Requested by",
+            label: "请求人",
             type: "select" as const,
             searchable: true,
             options: (members ?? []).map((member) => ({ value: member.id, label: member.username }))
@@ -322,7 +322,7 @@ export const AccessRequests = ({
       ? [
           {
             key: "closedStatus",
-            label: "Status",
+            label: "状态",
             type: "multi-select" as const,
             options: CLOSED_STATES
           }
@@ -339,7 +339,7 @@ export const AccessRequests = ({
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Access request filters"
+        label="访问请求筛选条件"
         editor="batched"
         fields={fields}
         value={filters}
@@ -350,8 +350,8 @@ export const AccessRequests = ({
         search={
           <Input
             icon="search"
-            aria-label="Search access requests"
-            placeholder="Search by requesting user, environment or path..."
+            aria-label="搜索访问请求"
+            placeholder="按请求用户、环境或路径搜索..."
             slashShortcut
             value={search}
             onChange={(event) => {
@@ -364,7 +364,7 @@ export const AccessRequests = ({
           <Inline gap={8} align="center" wrap={false}>
             <ToggleGroup
               type="single"
-              aria-label="Request status"
+              aria-label="请求状态"
               value={status}
               onValueChange={(next) => {
                 if (!next) return;
@@ -376,10 +376,10 @@ export const AccessRequests = ({
               }}
             >
               <ToggleGroupItem value="open">
-                Pending <Count tone="neutral">{count?.pendingCount ?? 0}</Count>
+                待处理 <Count tone="neutral">{count?.pendingCount ?? 0}</Count>
               </ToggleGroupItem>
               <ToggleGroupItem value="close">
-                Closed <Count tone="neutral">{count?.finalizedCount ?? 0}</Count>
+                已关闭 <Count tone="neutral">{count?.finalizedCount ?? 0}</Count>
               </ToggleGroupItem>
             </ToggleGroup>
             <Button
@@ -402,13 +402,13 @@ export const AccessRequests = ({
                 setRequesting(true);
               }}
             >
-              Request access
+              请求访问权限
             </Button>
           </Inline>
         }
       />
       <DataTable
-        label="Access requests"
+        label="访问请求"
         rows={sorted.slice((page - 1) * perPage, page * perPage)}
         columns={columns}
         loading={isPending}
@@ -426,16 +426,16 @@ export const AccessRequests = ({
               size="sm"
               media="bare"
               icon="inbox"
-              title={status === "open" ? "No pending access requests" : "No closed access requests"}
+              title={status === "open" ? "暂无待处理的访问请求" : "无已关闭的访问请求"}
               description={
                 status === "close"
-                  ? "Approved, rejected, revoked and expired requests show up here."
+                  ? "已批准、已拒绝、已吊销和已过期的请求将显示在此处。"
                   : undefined
               }
               actions={
                 canCreatePolicies && noPolicies ? (
                   <Button variant="outline" icon="plus" onClick={onConfigurePolicies}>
-                    Configure policy
+                    配置策略
                   </Button>
                 ) : undefined
               }
@@ -445,7 +445,7 @@ export const AccessRequests = ({
         pagination={
           filtered.length > 0 ? (
             <Pagination
-              label="Access request pages"
+              label="访问请求页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

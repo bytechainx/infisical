@@ -212,9 +212,9 @@ function Folder({
           )}
           <span className={styles.treeMeta}>
             {node.previewStatus ? (
-              <Badge tone="outline">New folder</Badge>
+              <Badge tone="outline">新建文件夹</Badge>
             ) : (
-              `${isReadOnly ? getAllIds(node).length : selectableIds.length} secrets`
+              `${isReadOnly ? getAllIds(node).length : selectableIds.length} 个密钥`
             )}
           </span>
         </div>
@@ -400,18 +400,18 @@ export function CopySecretsTree({
         <Input
           icon="search"
           className={styles.grow}
-          aria-label="Filter secrets and folders"
+          aria-label="筛选密钥和文件夹"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") event.preventDefault();
           }}
-          placeholder="Filter keys or folders..."
+          placeholder="筛选密钥或文件夹..."
         />
         {showChangesFilter && (
           <Tabs
             variant="segmented"
-            label="Destination preview"
+            label="目标预览"
             value={previewFilter}
             onValueChange={(value) => {
               const nextFilter = value as PreviewFilter;
@@ -419,10 +419,10 @@ export function CopySecretsTree({
               onPreviewFilterChange?.(nextFilter);
             }}
             tabs={[
-              { value: "all", label: "All", count: scopedSecrets.length + scopedFolders.length },
+              { value: "all", label: "全部", count: scopedSecrets.length + scopedFolders.length },
               {
                 value: "changes",
-                label: "Changes",
+                label: "更改",
                 count:
                   changedSecrets.length +
                   scopedFolders.filter((folder) => folder.previewStatus).length
@@ -451,7 +451,7 @@ export function CopySecretsTree({
       </div>
       <ScrollArea className={styles.treeScroll}>
         {filteredSecrets.length || filteredFolders.length ? (
-          <ul className={styles.tree} aria-label={`Secrets under ${normalizeCopyPath(sourcePath)}`}>
+          <ul className={styles.tree} aria-label={`${normalizeCopyPath(sourcePath)} 下的密钥`}>
             <Folder
               node={tree}
               selectionNode={selectionTree}

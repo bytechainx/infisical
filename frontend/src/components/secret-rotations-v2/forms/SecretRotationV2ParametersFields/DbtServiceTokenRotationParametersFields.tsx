@@ -75,8 +75,8 @@ export const DbtServiceTokenRotationParametersFields = () => {
         name="parameters.tokenName"
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabelWithTooltip tooltip="Enter a name for the service token to be created.">
-              Service Token Name
+            <FieldLabelWithTooltip tooltip="输入要创建的服务令牌名称。">
+              服务令牌名称
             </FieldLabelWithTooltip>
             <Input {...field} placeholder="infisical-service-token" isError={Boolean(error)} />
             <FieldError>{error?.message}</FieldError>
@@ -84,7 +84,7 @@ export const DbtServiceTokenRotationParametersFields = () => {
         )}
       />
       <div className="space-y-2">
-        <FieldLabel>Permission Grants</FieldLabel>
+        <FieldLabel>权限授予</FieldLabel>
         <div
           className={twMerge(
             "flex w-full flex-col gap-2",
@@ -92,8 +92,8 @@ export const DbtServiceTokenRotationParametersFields = () => {
           )}
         >
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_2.25rem] items-center gap-2 text-xs text-muted">
-            <span>Permission set</span>
-            <span>Projects</span>
+            <span>权限集</span>
+            <span>项目</span>
             <span className="size-9" aria-hidden />
           </div>
           {permissionGrantsFields.fields.map(({ id: roleFieldId }, i) => (
@@ -164,7 +164,7 @@ export const DbtServiceTokenRotationParametersFields = () => {
               />
               <IconButton
                 type="button"
-                aria-label="Delete grant"
+                aria-label="删除授权"
                 className="self-start"
                 variant="outline"
                 onClick={() => {
@@ -197,7 +197,7 @@ export const DbtServiceTokenRotationParametersFields = () => {
               }
             >
               <PlusIcon />
-              Add grant
+              添加授权
             </Button>
           </div>
         </div>

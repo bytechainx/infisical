@@ -156,7 +156,7 @@ const HeadersField = () => {
   return (
     <Field
       wide
-      label="Headers"
+      label="请求头"
       optional
       group
       error={headerErrors?.some(Boolean) ? "Enter a name and value for every header" : undefined}
@@ -171,8 +171,8 @@ const HeadersField = () => {
                 <Input
                   {...field}
                   style={{ flex: "1 1 0", minWidth: 0 }}
-                  aria-label={`Header ${index + 1} name`}
-                  placeholder="Authorization"
+                  aria-label={`标头 ${index + 1} 名称`}
+                  placeholder="授权"
                   autoComplete="off"
                   invalid={Boolean(error)}
                 />
@@ -184,7 +184,7 @@ const HeadersField = () => {
                 control={headerControl}
                 render={({ field, fieldState: { error } }) => (
                   <SecretInput
-                    aria-label={`Header ${index + 1} value`}
+                    aria-label={`标头 ${index + 1} 值`}
                     placeholder="Bearer <token>"
                     value={field.value}
                     onChange={field.onChange}
@@ -198,7 +198,7 @@ const HeadersField = () => {
                 variant="ghost"
                 size="icon"
                 icon="trash"
-                aria-label={`Remove header ${index + 1}`}
+                aria-label={`移除请求头 ${index + 1}`}
                 onClick={() => remove(index)}
               />
             </Inline>
@@ -211,7 +211,7 @@ const HeadersField = () => {
             icon="plus"
             onClick={() => append({ key: "", value: "" })}
           >
-            Add header
+            添加请求头
           </Button>
         </div>
       </Stack>
@@ -226,13 +226,13 @@ const RegionField = () => {
       name="credentials.url"
       control={control}
       render={({ field, fieldState: { error } }) => (
-        <Field wide label="Region" description={String(field.value ?? "")} error={error?.message}>
+        <Field wide label="区域" description={String(field.value ?? "")} error={error?.message}>
           <Select
-            label="Region"
+            label="区域"
             options={DATADOG_ENDPOINTS}
             value={String(field.value ?? "")}
             onChange={field.onChange}
-            placeholder="Select a region"
+            placeholder="选择区域"
             invalid={Boolean(error)}
           />
         </Field>
@@ -248,26 +248,26 @@ const CredentialFields = ({ provider }: { provider: StreamProvider }) => {
         <>
           <TextField
             name="tenantId"
-            label="Tenant ID"
+            label="租户 ID"
             placeholder="00000000-0000-0000-0000-000000000000"
           />
           <TextField
             name="clientId"
-            label="Client ID"
+            label="客户端 ID"
             placeholder="00000000-0000-0000-0000-000000000000"
           />
-          <SecretField name="clientSecret" label="Client secret" />
+          <SecretField name="clientSecret" label="客户端密钥" />
           <TextField
             name="dceUrl"
-            label="Data collection endpoint URL"
+            label="数据收集端点 URL"
             placeholder="https://example.eastus-1.ingest.monitor.azure.com"
           />
           <TextField
             name="dcrId"
-            label="Data collection rule immutable ID"
+            label="数据收集规则不可变 ID"
             placeholder="dcr-00000000000000000000000000000000"
           />
-          <TextField name="cltName" label="Custom log table name" placeholder="InfisicalLogs" />
+          <TextField name="cltName" label="自定义日志表名称" placeholder="InfisicalLogs" />
         </>
       );
     case LogProvider.Cribl:
@@ -275,17 +275,17 @@ const CredentialFields = ({ provider }: { provider: StreamProvider }) => {
         <>
           <TextField
             name="url"
-            label="Stream URL"
+            label="流 URL"
             placeholder="http://default.main.example.cribl.cloud:20000/infisical/_bulk"
             help="Combine your Cribl hostname (such as cribl.example.com), the Infisical HTTP data source port (such as 20000) and the HTTP event API path (such as /infisical). Use https if the data source has TLS enabled."
           />
-          <SecretField name="token" label="Stream token" />
+          <SecretField name="token" label="流令牌" />
         </>
       );
     case LogProvider.Custom:
       return (
         <>
-          <TextField name="url" label="Endpoint URL" placeholder="https://example.com" />
+          <TextField name="url" label="端点 URL" placeholder="https://example.com" />
           <HeadersField />
         </>
       );
@@ -293,7 +293,7 @@ const CredentialFields = ({ provider }: { provider: StreamProvider }) => {
       return (
         <>
           <RegionField />
-          <SecretField name="token" label="API key" />
+          <SecretField name="token" label="API 密钥" />
         </>
       );
     case LogProvider.Splunk:
@@ -301,13 +301,13 @@ const CredentialFields = ({ provider }: { provider: StreamProvider }) => {
         <>
           <Inline gap={12} align="start" wrap={false}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <TextField name="hostname" label="Hostname" placeholder="splunk.example.com" />
+              <TextField name="hostname" label="主机名" placeholder="splunk.example.com" />
             </div>
             <div style={{ width: "7rem" }}>
-              <TextField name="port" label="Port" />
+              <TextField name="port" label="端口" />
             </div>
           </Inline>
-          <SecretField name="token" label="HEC token" />
+          <SecretField name="token" label="HEC 令牌" />
         </>
       );
     case LogProvider.SumoLogic:
@@ -315,13 +315,13 @@ const CredentialFields = ({ provider }: { provider: StreamProvider }) => {
         <>
           <TextField
             name="url"
-            label="HTTP source address"
+            label="HTTP 源地址"
             placeholder="https://endpoint.collection.sumologic.com/receiver/v1/http"
             help="The HTTP Source Address from your Sumo Logic HTTP Logs and Metrics source."
           />
           <SecretField
             name="token"
-            label="Auth token"
+            label="认证令牌"
             help="The collector token from your HTTP source's x-sumo-token header. Infisical sends it in that header on each request."
           />
         </>
@@ -352,11 +352,11 @@ const StreamModeField = ({
           <Stack gap={8}>
             <Switch
               layout="row"
-              label="Batch delivery"
+              label="批量投递"
               description={
                 isSingle && !isBatch
-                  ? `This stream sends one event per request. Turn on batch delivery to send events as ${format}.`
-                  : `Send events as ${format}.`
+                  ? `此流每次请求发送一条事件。开启批量投递即可将事件作为 ${format} 发送。`
+                  : `以 ${format} 发送事件。`
               }
               checked={isBatch}
               disabledReason={isSingle ? undefined : "Batch delivery can't be turned off"}
@@ -364,9 +364,7 @@ const StreamModeField = ({
             />
             {isSingle && isBatch && (
               <Alert tone="warn">
-                {`You can't switch back to single delivery. Make sure your ${
-                  provider === LogProvider.Cribl ? "Cribl source" : "endpoint"
-                } accepts ${format}.`}
+                {`无法切换回单条投递。请确保您的 ${provider === LogProvider.Cribl ? "Cribl source" : "endpoint"} 接受 ${format}。`}
               </Alert>
             )}
           </Stack>
@@ -385,13 +383,13 @@ const ProductsField = () => {
       render={({ field }) => (
         <Field
           wide
-          label="Products"
+          label="产品"
           optional
           help="Only stream audit logs for these products. Leave empty to stream every product. Organization covers org-level events such as SSO, members and settings."
         >
           <MultiSelect
-            label="Products"
-            placeholder="All products"
+            label="产品"
+            placeholder="所有产品"
             options={PRODUCTS.map((product) => ({
               value: product,
               label: PRODUCT_LABELS[product]
@@ -417,16 +415,16 @@ const PamSessionActivityField = () => {
         <Stack gap={8}>
           <Switch
             layout="row"
-            label="Include PAM Session Activity"
-            description="Also send each command, query and request run in a PAM session (Windows sessions aren't included)."
+            label="包含 PAM 会话活动"
+            description="同时发送在 PAM 会话中执行的每条命令、查询和请求（不包含 Windows 会话）。"
             checked={Boolean(field.value)}
             onChange={(checked) => field.onChange(checked ? { includeOutput: false } : null)}
           />
           {field.value && (
             <Switch
               layout="row"
-              label="Include Output"
-              description="Also send command output, query results and request and response bodies, which can contain sensitive data."
+              label="包含输出"
+              description="同时发送命令输出、查询结果以及可能包含敏感数据的请求和响应正文。"
               checked={field.value.includeOutput}
               onChange={(includeOutput) => field.onChange({ includeOutput })}
             />
@@ -501,7 +499,7 @@ const StreamForm = ({
           <SheetTitle badges={<DocumentationLink href={PROVIDERS_DOCS} subject="log streams" />}>
             <Inline gap={8} align="center" wrap={false}>
               <ProviderMedia provider={provider} size="lg" />
-              {stream ? `Edit ${name} log stream` : `Add ${name} log stream`}
+              {stream ? `编辑 ${name} 日志流` : `添加 ${name} 日志流`}
             </Inline>
           </SheetTitle>
         </SheetHeader>
@@ -516,7 +514,7 @@ const StreamForm = ({
                 onClick={onBack}
                 disabledReason={isSubmitting ? "Wait for the log stream to save" : undefined}
               >
-                Back
+                返回
               </Button>
             ) : (
               <span />
@@ -527,7 +525,7 @@ const StreamForm = ({
                 onClick={onCancel}
                 disabledReason={isSubmitting ? "Wait for the log stream to save" : undefined}
               >
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -535,7 +533,7 @@ const StreamForm = ({
                 loading={isSubmitting}
                 disabledReason={stream && !isDirty ? "No changes to save" : undefined}
               >
-                {stream ? "Save" : "Create log stream"}
+                {stream ? "保存" : "创建日志流"}
               </Button>
             </Inline>
           </Inline>
@@ -578,15 +576,15 @@ const ProviderPicker = ({
     <SheetSections
       header={
         <SheetHeader>
-          <SheetTitle>Add log stream</SheetTitle>
+          <SheetTitle>添加日志流</SheetTitle>
         </SheetHeader>
       }
     >
       <SheetBody>
         {isPending ? (
-          <Loader label="Loading providers" />
+          <Loader label="正在加载提供程序" />
         ) : (
-          <List label="Log providers" size="sm">
+          <List label="日志提供程序" size="sm">
             {providers.map((provider) => (
               <ListRow
                 key={provider}
@@ -596,7 +594,7 @@ const ProviderPicker = ({
                 media={<ProviderMedia provider={provider} />}
                 badge={
                   provider === LogProvider.QRadar ? (
-                    <Badge tone="soft">Enterprise</Badge>
+                    <Badge tone="soft">企业版</Badge>
                   ) : undefined
                 }
                 onClick={() =>
@@ -677,7 +675,7 @@ export const StreamSheet = ({
           if (discardTo === "back") setPicked(undefined);
           else onClose();
         }}
-        description="Your changes to this log stream will be lost."
+        description="您对此日志流的更改将会丢失。"
       />
     </>
   );

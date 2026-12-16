@@ -31,17 +31,17 @@ export const MetadataEditor = ({
     onChange(entries.map((entry, i) => (i === index ? { ...entry, ...patch } : entry)));
   const rows = entries.map((entry, index) => (
     <div className={css.metaRow} key={`metadata-${index + 1}`}>
-      <Field label={index === 0 ? "Key" : undefined} error={errors?.[index]?.key}>
+      <Field label={index === 0 ? "密钥" : undefined} error={errors?.[index]?.key}>
         <Input
-          aria-label={`Metadata key ${index + 1}`}
+          aria-label={`元数据键 ${index + 1}`}
           value={entry.key}
           invalid={Boolean(errors?.[index]?.key)}
           onChange={(event) => set(index, { key: event.target.value })}
         />
       </Field>
-      <Field label={index === 0 ? "Value" : undefined} error={errors?.[index]?.value}>
+      <Field label={index === 0 ? "值" : undefined} error={errors?.[index]?.value}>
         <Input
-          aria-label={`Metadata value ${index + 1}`}
+          aria-label={`元数据值 ${index + 1}`}
           value={entry.value}
           invalid={Boolean(errors?.[index]?.value)}
           onChange={(event) => set(index, { value: event.target.value })}
@@ -54,7 +54,7 @@ export const MetadataEditor = ({
         iconOnly
         onClick={() => onChange(entries.filter((_, i) => i !== index))}
       >
-        Remove metadata entry
+        移除元数据条目
       </Button>
     </div>
   ));
@@ -72,10 +72,10 @@ export const MetadataEditor = ({
   );
   return (
     <Stack gap={8}>
-      <Label>Metadata</Label>
+      <Label>元数据</Label>
       {boxed ? (
         <div className={css.metaBox} data-empty={entries.length ? undefined : ""}>
-          {entries.length ? rows : "No metadata entries. Click below to add."}
+          {entries.length ? rows : "暂无元数据条目。点击下方添加。"}
         </div>
       ) : (
         rows

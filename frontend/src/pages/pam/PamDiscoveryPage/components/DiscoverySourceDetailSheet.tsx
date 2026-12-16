@@ -105,7 +105,7 @@ const NameField = ({ control }: { control: Control<{ name: string }> }) => (
     name="name"
     render={({ field, fieldState }) => (
       <Field>
-        <FieldLabel>Name</FieldLabel>
+        <FieldLabel>名称</FieldLabel>
         <FieldContent>
           <Input
             {...field}
@@ -130,7 +130,7 @@ const GatewayField = ({
   onChange: (value: { gatewayId: string | null; gatewayPoolId: string | null }) => void;
 }) => (
   <Field>
-    <FieldLabel>Gateway</FieldLabel>
+    <FieldLabel>网关</FieldLabel>
     <FieldContent>
       <GatewayPicker isRequired value={{ gatewayId, gatewayPoolId }} onChange={onChange} />
     </FieldContent>
@@ -140,9 +140,9 @@ const GatewayField = ({
 const ConfigCard = ({ children }: { children: ReactNode }) => (
   <Card>
     <CardHeader className="border-b">
-      <CardTitle className="text-base">Configuration</CardTitle>
+      <CardTitle className="text-base">配置</CardTitle>
       <CardDescription>
-        Edit the source name, credential accounts, gateway, schedule, and account discovery.
+        编辑源名称、凭据账户、网关、调度计划和账户发现配置。
       </CardDescription>
     </CardHeader>
     <CardContent className="flex flex-col gap-4">{children}</CardContent>
@@ -150,8 +150,8 @@ const ConfigCard = ({ children }: { children: ReactNode }) => (
 );
 
 const activeDirectoryConfigSchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
-  credentialAccountId: z.string().uuid("Select a credential account"),
+  name: z.string().min(1, "名称为必填项").max(64),
+  credentialAccountId: z.string().uuid("选择凭据账户"),
   schedule: z.nativeEnum(PamDiscoverySchedule),
   gatewayId: z.string().nullable(),
   gatewayPoolId: z.string().nullable(),
@@ -206,7 +206,7 @@ const ActiveDirectoryConfigForm = ({
         gatewayPoolId: data.gatewayPoolId,
         configuration: buildDiscoveryConfiguration(data)
       },
-      { onSuccess: () => createNotification({ type: "success", text: "Discovery source updated" }) }
+      { onSuccess: () => createNotification({ type: "success", text: "已更新发现源" }) }
     );
   };
 
@@ -238,7 +238,7 @@ const ActiveDirectoryConfigForm = ({
 };
 
 const hostRangeConfigSchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
+  name: z.string().min(1, "名称为必填项").max(64),
   schedule: z.nativeEnum(PamDiscoverySchedule),
   gatewayId: z.string().nullable(),
   gatewayPoolId: z.string().nullable(),
@@ -295,7 +295,7 @@ const HostRangeConfigForm = ({
         gatewayPoolId: data.gatewayPoolId,
         configuration: buildHostRangeDiscoveryConfiguration(discoveryType, data)
       },
-      { onSuccess: () => createNotification({ type: "success", text: "Discovery source updated" }) }
+      { onSuccess: () => createNotification({ type: "success", text: "已更新发现源" }) }
     );
   };
 
@@ -445,7 +445,7 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
       { discoveryType: source.discoveryType, sourceId: source.id },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Scan started" });
+          createNotification({ type: "success", text: "扫描已开始" });
           setTab(PamSheetTab.Runs);
         }
       }
@@ -486,9 +486,9 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
     <div className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Staged Accounts</CardTitle>
+          <CardTitle className="text-base">暂存账户</CardTitle>
           <CardDescription>
-            Accounts found by the last scan. Select accounts to import them into a folder.
+            上次扫描发现的账户。请选择账户以将其导入到文件夹中。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -497,7 +497,7 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
               <Search />
             </InputGroupAddon>
             <InputGroupInput
-              placeholder="Search accounts..."
+              placeholder="搜索账户..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -508,8 +508,8 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
               <EmptyHeader>
                 <EmptyTitle>
                   {debouncedSearch
-                    ? "No accounts match your search."
-                    : "No staged accounts. Run a scan to discover accounts."}
+                    ? "没有账户匹配您的搜索。"
+                    : "暂无暂存账户。运行扫描以发现账户。"}
                 </EmptyTitle>
               </EmptyHeader>
             </Empty>
@@ -525,9 +525,9 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
                         onCheckedChange={toggleAll}
                       />
                     </TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead className="w-40">Type</TableHead>
-                    {showDependencies && <TableHead className="w-40">Dependencies</TableHead>}
+                    <TableHead>名称</TableHead>
+                    <TableHead className="w-40">类型</TableHead>
+                    {showDependencies && <TableHead className="w-40">依赖项</TableHead>}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -597,12 +597,12 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
 
       {selectedAccounts.length > 0 && (
         <div className="sticky bottom-0 -mx-4 mt-auto -mb-4 flex items-center gap-2 border-t border-border bg-popover px-4 py-3">
-          <span className="mr-auto text-sm text-muted">{selectedAccounts.length} selected</span>
+          <span className="mr-auto text-sm text-muted">{selectedAccounts.length} 已选择</span>
           <Button type="button" variant="ghost" onClick={() => setSelected({})}>
-            Clear
+            清除
           </Button>
           <Button type="button" variant="pam" onClick={() => setIsImportOpen(true)}>
-            Import Accounts
+            导入账户
           </Button>
         </div>
       )}
@@ -616,11 +616,9 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
     <div className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Stale Accounts</CardTitle>
+          <CardTitle className="text-base">陈旧账户</CardTitle>
           <CardDescription>
-            Imported accounts the latest scan no longer found in the environment. They keep working
-            as normal, including rotation and access, so review them and delete the ones that are
-            really gone.
+            最新扫描未在环境中再次发现的已导入账户。它们仍可正常使用（包括轮换和访问），请进行核查并删除确实已不存在的账户。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -629,7 +627,7 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
               <Search />
             </InputGroupAddon>
             <InputGroupInput
-              placeholder="Search accounts..."
+              placeholder="搜索账户..."
               value={staleSearch}
               onChange={(e) => setStaleSearch(e.target.value)}
             />
@@ -640,8 +638,8 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
               <EmptyHeader>
                 <EmptyTitle>
                   {debouncedStaleSearch
-                    ? "No accounts match your search."
-                    : "No stale accounts. The latest scan found everything imported from this source."}
+                    ? "没有账户匹配您的搜索。"
+                    : "暂无陈旧账户。最新扫描已发现从此源导入的所有账户。"}
                 </EmptyTitle>
               </EmptyHeader>
             </Empty>
@@ -650,10 +648,10 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead className="w-40">Folder</TableHead>
-                    <TableHead className="w-40">Type</TableHead>
-                    <TableHead className="w-48">Last seen</TableHead>
+                    <TableHead>名称</TableHead>
+                    <TableHead className="w-40">文件夹</TableHead>
+                    <TableHead className="w-40">类型</TableHead>
+                    <TableHead className="w-48">上次在线</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -723,23 +721,23 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
     <div className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Scan History</CardTitle>
-          <CardDescription>The result of each scan run for this source.</CardDescription>
+          <CardTitle className="text-base">扫描历史</CardTitle>
+          <CardDescription>此源每次扫描运行的结果。</CardDescription>
         </CardHeader>
         <CardContent>
           {runs.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>This source has not been scanned yet.</EmptyTitle>
+                <EmptyTitle>此源尚未进行扫描。</EmptyTitle>
               </EmptyHeader>
             </Empty>
           ) : (
             <Table className="w-full">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-44">Started</TableHead>
-                  <TableHead className="w-28">Status</TableHead>
-                  <TableHead>Result</TableHead>
+                  <TableHead className="w-44">已开始</TableHead>
+                  <TableHead className="w-28">状态</TableHead>
+                  <TableHead>结果</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -774,17 +772,17 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
                             <div className="grid w-fit grid-cols-[auto_auto] gap-x-6">
                               <span>
                                 {run.discoveredCount}{" "}
-                                {run.discoveredCount === 1 ? "account" : "accounts"}
+                                {run.discoveredCount === 1 ? "账户" : "账户"}
                               </span>
-                              <span className="text-muted/60">{run.newCount} new</span>
+                              <span className="text-muted/60">{run.newCount} 新建</span>
                               {typeof run.dependencyCount === "number" && (
                                 <>
                                   <span>
                                     {run.dependencyCount}{" "}
-                                    {run.dependencyCount === 1 ? "dep" : "deps"}
+                                    {run.dependencyCount === 1 ? "依赖" : "依赖"}
                                   </span>
                                   <span className="text-muted/60">
-                                    {run.newDependencyCount ?? 0} new
+                                    {run.newDependencyCount ?? 0} 新建
                                   </span>
                                 </>
                               )}
@@ -800,23 +798,22 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
                           <TableCell colSpan={3} className="pt-3 pb-4 whitespace-normal">
                             <div className="flex items-center gap-2 text-sm font-medium text-warning">
                               <TriangleAlert className="size-4 shrink-0" />
-                              Some results were not stored because of your plan limits
+                              由于您的套餐限制，部分结果未保存
                             </div>
                             <ul className="mt-2 flex flex-col gap-1.5 text-xs text-muted">
                               {skippedAccounts > 0 && (
                                 <li>
-                                  {skippedAccounts} newly found{" "}
-                                  {skippedAccounts === 1 ? "account was" : "accounts were"} not
-                                  stored. This discovery source has reached its account limit.
+                                  {skippedAccounts} 新发现{" "}
+                                  {skippedAccounts === 1 ? "账户已" : "个账户已"} 未存储。此发现源已达到其账户上限。
                                 </li>
                               )}
                               {skippedDependencies > 0 && (
                                 <li>
                                   {skippedDependencies}{" "}
                                   {skippedDependencies === 1
-                                    ? "dependency was"
-                                    : "dependencies were"}{" "}
-                                  not stored. Some accounts have reached their dependency limit.
+                                    ? "个依赖已"
+                                    : "个依赖已"}{" "}
+                                  未存储。部分账户已达到其依赖上限。
                                 </li>
                               )}
                             </ul>
@@ -829,7 +826,7 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
                           <TableCell colSpan={3} className="pt-3 pb-4 whitespace-normal">
                             <div className="flex items-center gap-2 text-sm font-medium text-warning">
                               <TriangleAlert className="size-4 shrink-0" />
-                              The scan couldn&apos;t complete on some machines
+                              部分机器上的扫描未能完成
                             </div>
                             <ul className="mt-2 flex flex-col gap-1.5">
                               {machineErrors.map((m) => (
@@ -902,7 +899,7 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
         badges={<DiscoveryStatusBadge status={runs[0]?.status} error={runs[0]?.errorMessage} />}
         metadata={[
           {
-            label: "Credential Account",
+            label: "凭据账户",
             value: source?.credentialAccountId ? (
               <Link
                 to="/organizations/$orgId/pam/accounts"
@@ -916,9 +913,9 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
               "None"
             )
           },
-          { label: "Schedule", value: <span className="capitalize">{source?.schedule}</span> },
+          { label: "定时计划", value: <span className="capitalize">{source?.schedule}</span> },
           {
-            label: "Last Run",
+            label: "上次运行",
             value: source?.lastRunAt
               ? format(new Date(source.lastRunAt), "MMM d, yyyy h:mm a")
               : "Never"
@@ -934,7 +931,7 @@ export const DiscoverySourceDetailSheet = ({ isOpen, sourceId, onOpenChange }: P
             onClick={handleScan}
           >
             <Play />
-            Scan Now
+            立即扫描
           </Button>
         }
         tabs={tabs}

@@ -69,7 +69,7 @@ export const FolderActionsMenu = ({
         <IconButton
           variant="ghost"
           size="xs"
-          aria-label="Folder actions"
+          aria-label="文件夹操作"
           className="text-muted"
           onClick={(e) => e.stopPropagation()}
         >
@@ -86,13 +86,13 @@ export const FolderActionsMenu = ({
                 onClick={() => configureTab && onOpenTab(configureTab.value)}
               >
                 <Settings />
-                Configure
+                配置
               </DropdownMenuItem>
             </div>
           </TooltipTrigger>
           {!configureTab && showReason && (
             <TooltipContent side="left">
-              You don&apos;t have permission to configure this folder
+              您没有配置此文件夹的权限
             </TooltipContent>
           )}
         </Tooltip>
@@ -101,13 +101,13 @@ export const FolderActionsMenu = ({
             <div>
               <DropdownMenuItem isDisabled={!canCreateAccounts} onClick={onAddAccount}>
                 <Plus />
-                Add Account
+                添加账户
               </DropdownMenuItem>
             </div>
           </TooltipTrigger>
           {!canCreateAccounts && showReason && (
             <TooltipContent side="left">
-              You don&apos;t have permission to create accounts in this folder
+              您没有在此文件夹中创建账户的权限
             </TooltipContent>
           )}
         </Tooltip>
@@ -116,15 +116,15 @@ export const FolderActionsMenu = ({
             <div>
               <DropdownMenuItem isDisabled={!canJoinAsAdmin} onClick={onJoinAsAdmin}>
                 <ShieldCheck />
-                Join as Admin
+                以管理员身份加入
               </DropdownMenuItem>
             </div>
           </TooltipTrigger>
           {!canJoinAsAdmin && (
             <TooltipContent side="left">
               {isOrgAdmin
-                ? "You're already an admin of this folder"
-                : "Only organization admins can join a folder as admin"}
+                ? "您已是此文件夹的管理员"
+                : "仅组织管理员可以以管理员身份加入文件夹"}
             </TooltipContent>
           )}
         </Tooltip>
@@ -134,13 +134,13 @@ export const FolderActionsMenu = ({
             <div>
               <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={onDelete}>
                 <Trash2 />
-                Delete Folder
+                删除文件夹
               </DropdownMenuItem>
             </div>
           </TooltipTrigger>
           {!canDelete && showReason && (
             <TooltipContent side="left">
-              You don&apos;t have permission to delete this folder
+              您没有删除此文件夹的权限
             </TooltipContent>
           )}
         </Tooltip>

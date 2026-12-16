@@ -64,7 +64,7 @@ export const ExternalCaSection = () => {
     await deleteCa({ id, type });
 
     createNotification({
-      text: "Successfully deleted CA",
+      text: "CA 删除成功",
       type: "success"
     });
 
@@ -85,7 +85,7 @@ export const ExternalCaSection = () => {
     await updateCa({ id: caId, type, status });
 
     createNotification({
-      text: `Successfully ${status === CaStatus.ACTIVE ? "enabled" : "disabled"} CA`,
+      text: `已成功 ${status === CaStatus.ACTIVE ? "enabled" : "disabled"} CA`,
       type: "success"
     });
 
@@ -96,12 +96,11 @@ export const ExternalCaSection = () => {
     <Card>
       <CardHeader>
         <CardTitle>
-          External Certificate Authorities
+          外部证书颁发机构
           <DocumentationLinkBadge href={PkiDocsUrls.ca.external} />
         </CardTitle>
         <CardDescription>
-          Third-party CAs connected to Infisical. Use them to issue certificates from providers you
-          already have.
+          已连接到 Infisical 的第三方 CA。使用它们通过您现有的提供商签发证书。
         </CardDescription>
         <CardAction>
           <ProjectPermissionCan
@@ -111,7 +110,7 @@ export const ExternalCaSection = () => {
             {(isAllowed) => (
               <Button variant="project" onClick={handleCreateCa} isDisabled={!isAllowed}>
                 <PlusIcon />
-                Create External CA
+                创建外部 CA
               </Button>
             )}
           </ProjectPermissionCan>
@@ -123,10 +122,8 @@ export const ExternalCaSection = () => {
       <ExternalCaModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteCa.isOpen}
-        title={`Are you sure you want to remove the CA ${
-          (popUp?.deleteCa?.data as { dn: string })?.dn || ""
-        }?`}
-        description="This action will delete other CAs and certificates below it in your CA hierarchy."
+        title={`确定要移除 CA ${(popUp?.deleteCa?.data as { dn: string })?.dn || ""} 吗？`}
+        description="此操作将删除您的 CA 层级结构中位于其下方的其他 CA 和证书。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteCa", isOpen)}
         confirmKey="confirm"
         onConfirm={() =>
@@ -138,15 +135,13 @@ export const ExternalCaSection = () => {
       />
       <ConfirmationAlertDialog
         isOpen={popUp.caStatus.isOpen}
-        title={`Are you sure you want to ${
-          (popUp?.caStatus?.data as { status: string })?.status === CaStatus.ACTIVE
+        title={`确定要 ${(popUp?.caStatus?.data as { status: string })?.status === CaStatus.ACTIVE
             ? "enable"
-            : "disable"
-        } the CA ${(popUp?.caStatus?.data as { dn: string })?.dn || ""}?`}
+            : "disable"} CA ${(popUp?.caStatus?.data as { dn: string })?.dn || ""} 吗？`}
         description={
           (popUp?.caStatus?.data as { status: string })?.status === CaStatus.ACTIVE
-            ? "This action will allow the CA to start issuing certificates again."
-            : "This action will prevent the CA from issuing new certificates."
+            ? "此操作将允许 CA 重新开始签发证书。"
+            : "此操作将阻止 CA 签发新证书。"
         }
         onOpenChange={(isOpen) => handlePopUpToggle("caStatus", isOpen)}
         confirmLabel="Proceed"

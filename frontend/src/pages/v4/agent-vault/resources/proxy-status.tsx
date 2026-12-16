@@ -10,7 +10,7 @@ export const ProxyStatus = ({
   if (!proxy.heartbeat)
     return (
       <Badge tone="soft" dot>
-        Not connected
+        未连接
       </Badge>
     );
   const heartbeat = new Date(proxy.heartbeat);
@@ -20,7 +20,7 @@ export const ProxyStatus = ({
       tone={proxy.isHealthy ? "ok" : "warn"}
       dot
     >
-      {proxy.isHealthy ? "Healthy" : "Unreachable"}
+      {proxy.isHealthy ? "健康" : "不可达"}
     </Badge>
   );
 };

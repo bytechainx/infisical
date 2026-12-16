@@ -35,7 +35,7 @@ export const SalesforceOauthCredentialsRotationParametersFields = () => {
       render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip htmlFor="salesforce-external-client-app">
-            External Client App
+            外部客户端应用
           </FieldLabelWithTooltip>
           <Combobox
             id="salesforce-external-client-app"
@@ -52,7 +52,7 @@ export const SalesforceOauthCredentialsRotationParametersFields = () => {
             }}
             isClearable={false}
             options={apps}
-            placeholder="Select an external client app..."
+            placeholder="选择外部客户端应用..."
             getOptionLabel={(option) => option.developerName}
             getOptionValue={(option) => option.identifier}
             getOptionKeywords={(option) => [option.identifier]}
@@ -65,13 +65,12 @@ export const SalesforceOauthCredentialsRotationParametersFields = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button type="button" className="inline-flex items-center gap-1 text-left">
-                    <span>Don&#39;t see the app you&#39;re looking for?</span>
+                    <span>找不到您要找的应用？</span>
                     <InfoIcon className="size-3 shrink-0 text-muted" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure that your Salesforce External Client App has OAuth client credentials
-                  enabled and is reachable by the connection.
+                  请确保您的 Salesforce External Client App 已启用 OAuth 客户端凭据，且连接可访问该应用。
                 </TooltipContent>
               </Tooltip>
             }

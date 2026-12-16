@@ -37,8 +37,8 @@ const formSchema = z.object({
   name: z
     .string()
     .trim()
-    .max(255, "Name cannot exceed 255 characters")
-    .regex(/^[a-zA-Z0-9-_]+$/, "Name can only contain letters, numbers, dashes, and underscores"),
+    .max(255, "名称不能超过 255 个字符")
+    .regex(/^[a-zA-Z0-9-_]+$/, "名称只能包含字母、数字、短横线和下划线"),
   description: z.string().optional()
 });
 type TFormData = z.infer<typeof formSchema>;
@@ -107,11 +107,11 @@ export const FolderForm = ({
         defaultValue=""
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <FieldContent>
               <Input
                 {...field}
-                placeholder="Type your folder name"
+                placeholder="输入文件夹名称"
                 autoComplete="off"
                 name="folder-name"
               />
@@ -126,10 +126,10 @@ export const FolderForm = ({
         defaultValue=""
         render={({ field, fieldState: { error } }) => (
           <Field className="mt-4">
-            <FieldLabel>Description</FieldLabel>
+            <FieldLabel>描述</FieldLabel>
             <FieldContent>
               <TextArea
-                placeholder="Folder description"
+                placeholder="文件夹描述"
                 {...field}
                 rows={3}
                 ref={descriptionRef}
@@ -147,10 +147,10 @@ export const FolderForm = ({
       />
       <DialogFooter className="mt-4">
         <DialogClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </DialogClose>
         <Button type="submit" variant="project" isPending={isSubmitting} isDisabled={isSubmitting}>
-          {isEdit ? "Update" : "Add"} Folder
+          {isEdit ? "更新" : "添加"} 文件夹
         </Button>
       </DialogFooter>
     </form>

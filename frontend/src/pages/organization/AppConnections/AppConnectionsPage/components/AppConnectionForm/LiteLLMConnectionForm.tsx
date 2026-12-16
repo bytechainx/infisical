@@ -54,13 +54,13 @@ export const LiteLLMConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="instance-url">
-                Instance URL
+                实例地址
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The base URL of your LiteLLM instance (e.g., https://litellm.example.com).
+                    您的 LiteLLM 实例的基础 URL（例如 https://litellm.example.com）。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -81,13 +81,13 @@ export const LiteLLMConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="api-key">
-                API Key
+                API 密钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The LiteLLM API key used to authenticate with your LiteLLM instance.
+                    用于向您的 LiteLLM 实例进行身份验证的 LiteLLM API 密钥。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

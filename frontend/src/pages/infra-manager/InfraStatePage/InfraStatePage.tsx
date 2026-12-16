@@ -112,10 +112,9 @@ const LockDialog = ({
           })}
         >
           <DialogHeader>
-            <DialogTitle>Lock State</DialogTitle>
+            <DialogTitle>锁定状态</DialogTitle>
             <DialogDescription>
-              No run can plan or apply while state is locked. Anyone who can edit this project can
-              unlock it.
+              状态锁定时，任何运行均无法执行 plan 或 apply。任何拥有此项目编辑权限的用户均可将其解锁。
             </DialogDescription>
           </DialogHeader>
           <Controller
@@ -123,12 +122,12 @@ const LockDialog = ({
             name="reason"
             render={({ field }) => (
               <Field>
-                <FieldLabel htmlFor="infra-lock-reason">Reason (optional)</FieldLabel>
+                <FieldLabel htmlFor="infra-lock-reason">原因（可选）</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
                     id="infra-lock-reason"
-                    placeholder="Migrating the database by hand"
+                    placeholder="手动迁移数据库"
                     autoComplete="off"
                   />
                 </FieldContent>
@@ -137,10 +136,10 @@ const LockDialog = ({
           />
           <DialogFooter>
             <Button type="button" variant="outline" onClick={close}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="project">
-              Lock State
+              锁定状态
             </Button>
           </DialogFooter>
         </form>
@@ -166,23 +165,23 @@ const ResourceSheet = ({
         <div className="flex flex-col gap-5 overflow-y-auto p-4">
           <DetailGroup className="grid grid-cols-2 gap-4">
             <Detail>
-              <DetailLabel>Type</DetailLabel>
+              <DetailLabel>类型</DetailLabel>
               <DetailValue>{resource.type}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Module</DetailLabel>
+              <DetailLabel>模块</DetailLabel>
               <DetailValue>{resource.module}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Last Changed</DetailLabel>
+              <DetailLabel>上次更改</DetailLabel>
               <DetailValue>{formatInfraRelativeTime(resource.updatedAt)}</DetailValue>
             </Detail>
           </DetailGroup>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Attribute</TableHead>
-                <TableHead>Value</TableHead>
+                <TableHead>属性</TableHead>
+                <TableHead>值</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -259,19 +258,19 @@ export const InfraStatePage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col gap-5">
-      <PageTitle title="State" />
+      <PageTitle title="状态" />
       <PageHeader
         scope={ProjectType.InfraManager}
         icon={DatabaseIcon}
-        title="State"
-        description="The resources this project manages, its outputs, and every version of its state."
+        title="状态"
+        description="此项目管理的资源、其输出以及其状态的每个版本。"
       >
         <input
           ref={fileInput}
           type="file"
           accept=".tfstate,.json,application/json"
           className="hidden"
-          aria-label="State file"
+          aria-label="状态文件"
           onChange={(event) => {
             pickFile(event.target.files?.[0]);
             // eslint-disable-next-line no-param-reassign -- lets the same file be picked again
@@ -284,17 +283,17 @@ export const InfraStatePage = () => {
           onClick={() => fileInput.current?.click()}
         >
           <UploadIcon />
-          Import State
+          导入状态
         </Button>
         {lock ? (
           <Button variant="outline" onClick={unlock}>
             <UnlockIcon />
-            Unlock State
+            解锁状态
           </Button>
         ) : (
           <Button variant="outline" onClick={() => setIsLockOpen(true)}>
             <LockIcon />
-            Lock State
+            锁定状态
           </Button>
         )}
       </PageHeader>
@@ -305,13 +304,13 @@ export const InfraStatePage = () => {
         <Alert variant="warning">
           <LockIcon />
           <AlertTitle>
-            Locked by {lock.lockedBy} {formatInfraRelativeTime(lock.lockedAt).toLowerCase()}
+            锁定者 {lock.lockedBy} {formatInfraRelativeTime(lock.lockedAt).toLowerCase()}
           </AlertTitle>
           <AlertDescription>
-            <p>{lock.reason || "No reason given."} Runs can&apos;t start until it is unlocked.</p>
+            <p>{lock.reason || "未提供原因。"} 解锁后才能开始运行。</p>
             <AlertAction>
               <Button variant="outline" size="sm" onClick={unlock}>
-                Unlock
+                解锁
               </Button>
             </AlertAction>
           </AlertDescription>
@@ -322,15 +321,15 @@ export const InfraStatePage = () => {
         <CardContent>
           <DetailGroup className="grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-4">
             <Detail>
-              <DetailLabel>Resources</DetailLabel>
+              <DetailLabel>资源</DetailLabel>
               <DetailValue>{resourceCount}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Last Updated</DetailLabel>
+              <DetailLabel>最后更新</DetailLabel>
               <DetailValue>{formatInfraRelativeTime(current?.createdAt ?? null)}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Stored In</DetailLabel>
+              <DetailLabel>存储位置</DetailLabel>
               <DetailValue>
                 {stateBackend.type === InfraStateBackendType.S3
                   ? `s3://${stateBackend.bucket}/${stateBackend.keyPrefix}`
@@ -338,9 +337,9 @@ export const InfraStatePage = () => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Lock</DetailLabel>
+              <DetailLabel>锁定</DetailLabel>
               <DetailValue>
-                <Badge variant={lock ? "warning" : "success"}>{lock ? "Locked" : "Unlocked"}</Badge>
+                <Badge variant={lock ? "warning" : "success"}>{lock ? "已锁定" : "已解锁"}</Badge>
               </DetailValue>
             </Detail>
           </DetailGroup>
@@ -349,16 +348,16 @@ export const InfraStatePage = () => {
 
       <Tabs defaultValue="resources">
         <TabsList>
-          <TabsTrigger value="resources">Resources</TabsTrigger>
-          <TabsTrigger value="outputs">Outputs</TabsTrigger>
-          <TabsTrigger value="versions">Versions</TabsTrigger>
+          <TabsTrigger value="resources">资源</TabsTrigger>
+          <TabsTrigger value="outputs">输出</TabsTrigger>
+          <TabsTrigger value="versions">版本</TabsTrigger>
         </TabsList>
 
         <TabsContent value="resources">
           <Card>
             <CardHeader>
-              <CardTitle>Resources</CardTitle>
-              <CardDescription>Everything recorded in the current state.</CardDescription>
+              <CardTitle>资源</CardTitle>
+              <CardDescription>当前状态下记录的所有内容。</CardDescription>
             </CardHeader>
             {resourceListNotice && (
               <CardContent>
@@ -376,7 +375,7 @@ export const InfraStatePage = () => {
                   <InputGroupInput
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search resources by address..."
+                    placeholder="按地址搜索资源..."
                   />
                 </InputGroup>
               </CardContent>
@@ -386,12 +385,12 @@ export const InfraStatePage = () => {
                 <Empty className="border">
                   <EmptyHeader>
                     <EmptyTitle>
-                      {resources.length ? "No resources match your search" : "No resources yet"}
+                      {resources.length ? "没有符合您搜索条件的资源" : "暂无资源"}
                     </EmptyTitle>
                     <EmptyDescription>
                       {resources.length
-                        ? "Try a different search term."
-                        : "Resources appear here after the first apply."}
+                        ? "试试其他搜索词。"
+                        : "首次应用后，资源将显示在此处。"}
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -400,10 +399,10 @@ export const InfraStatePage = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-1/2">Address</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Module</TableHead>
-                    <TableHead>Last Changed</TableHead>
+                    <TableHead className="w-1/2">地址</TableHead>
+                    <TableHead>类型</TableHead>
+                    <TableHead>模块</TableHead>
+                    <TableHead>上次更改</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -430,18 +429,18 @@ export const InfraStatePage = () => {
         <TabsContent value="outputs">
           <Card>
             <CardHeader>
-              <CardTitle>Outputs</CardTitle>
+              <CardTitle>输出</CardTitle>
               <CardDescription>
-                Values your configuration exports. A sensitive value is only in the raw state.
+                您的配置导出的值。敏感值仅存在于原始状态中。
               </CardDescription>
             </CardHeader>
             {outputs.length === 0 ? (
               <CardContent>
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No outputs</EmptyTitle>
+                    <EmptyTitle>无输出</EmptyTitle>
                     <EmptyDescription>
-                      Outputs declared in your configuration appear here after an apply.
+                      执行 apply 后，配置中声明的输出将显示在此处。
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -450,9 +449,9 @@ export const InfraStatePage = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-1/4">Name</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead className="w-1/2">Value</TableHead>
+                    <TableHead className="w-1/4">名称</TableHead>
+                    <TableHead>类型</TableHead>
+                    <TableHead className="w-1/2">值</TableHead>
                     <TableHead variant="action" />
                   </TableRow>
                 </TableHeader>
@@ -462,13 +461,13 @@ export const InfraStatePage = () => {
                       <TableCell className="font-mono text-sm">
                         <span className="flex items-center gap-2">
                           {output.name}
-                          {output.sensitive && <Badge variant="neutral">Sensitive</Badge>}
+                          {output.sensitive && <Badge variant="neutral">敏感</Badge>}
                         </span>
                       </TableCell>
                       <TableCell className="text-muted">{output.type}</TableCell>
                       <TableCell className="font-mono text-xs break-all whitespace-normal">
                         {output.sensitive ? (
-                          <span className="text-muted">Hidden</span>
+                          <span className="text-muted">已隐藏</span>
                         ) : (
                           output.value
                         )}
@@ -489,19 +488,18 @@ export const InfraStatePage = () => {
         <TabsContent value="versions">
           <Card>
             <CardHeader>
-              <CardTitle>State Versions</CardTitle>
+              <CardTitle>状态版本</CardTitle>
               <CardDescription>
-                Each apply or import writes a new version. Earlier versions are kept.
+                每次应用或导入都会写入一个新版本。早期版本将被保留。
               </CardDescription>
             </CardHeader>
             {stateVersions.length === 0 ? (
               <CardContent>
                 <Empty className="border">
                   <EmptyHeader>
-                    <EmptyTitle>No state yet</EmptyTitle>
+                    <EmptyTitle>暂无状态</EmptyTitle>
                     <EmptyDescription>
-                      The first apply writes the first version. To bring a project you already
-                      manage elsewhere, import its state file.
+                      首次应用将写入第一个版本。如需纳管已在其他地方管理的项目，请导入其状态文件。
                     </EmptyDescription>
                   </EmptyHeader>
                 </Empty>
@@ -510,11 +508,11 @@ export const InfraStatePage = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Created</TableHead>
-                    <TableHead>Created By</TableHead>
-                    <TableHead>Run</TableHead>
-                    <TableHead>Resources</TableHead>
-                    <TableHead>Size</TableHead>
+                    <TableHead>已创建</TableHead>
+                    <TableHead>创建者</TableHead>
+                    <TableHead>运行</TableHead>
+                    <TableHead>资源</TableHead>
+                    <TableHead>大小</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -523,7 +521,7 @@ export const InfraStatePage = () => {
                       <TableCell>
                         <span className="flex items-center gap-2">
                           {formatInfraRelativeTime(version.createdAt)}
-                          {index === 0 && <Badge variant="success">Current</Badge>}
+                          {index === 0 && <Badge variant="success">当前</Badge>}
                         </span>
                       </TableCell>
                       <TableCell>{version.createdBy}</TableCell>
@@ -554,7 +552,7 @@ export const InfraStatePage = () => {
                   isPending={infraProject.isLoadingMoreStateVersions}
                   onClick={infraProject.loadMoreStateVersions}
                 >
-                  Load Older Versions
+                  加载更早的版本
                 </Button>
               </CardContent>
             )}
@@ -580,11 +578,11 @@ export const InfraStatePage = () => {
       <ConfirmationAlertDialog
         isOpen={isForceUnlockOpen}
         onOpenChange={setIsForceUnlockOpen}
-        title={`Force unlock the state locked by ${lock?.lockedBy ?? ""}`}
+        title={`强制解锁被 ${lock?.lockedBy ?? ""} 锁定的状态`}
         description={
           lock?.heldBy === "run"
-            ? "A run holds this lock. Forcing it ends that run as failed, and an apply it had started can leave resources that the state doesn't record."
-            : "Another member holds this lock. Forcing it lets runs start again before they have finished what they locked it for."
+            ? "当前有一次运行持有此锁。强制解锁将使该运行以失败告终，且其已启动的 apply 操作可能会遗留状态中未记录的资源。"
+            : "其他成员持有此锁。强制解锁将允许运行在锁定的操作完成前重新启动。"
         }
         confirmKey="unlock"
         confirmLabel="Force Unlock"

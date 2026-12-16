@@ -26,8 +26,8 @@ const OFFLINE_PRODUCTS: Record<string, OfflineProductDef> = {
     displayOrder: 0,
     deprecated: true,
     dimensions: [
-      { key: BillingBreakdownDimension.Identities, label: "Identities" },
-      { key: BillingBreakdownDimension.UserIdentities, label: "User Identities" }
+      { key: BillingBreakdownDimension.Identities, label: "身份" },
+      { key: BillingBreakdownDimension.UserIdentities, label: "用户身份" }
     ]
   },
   [BillingProduct.SecretsManagement]: {
@@ -35,7 +35,7 @@ const OFFLINE_PRODUCTS: Record<string, OfflineProductDef> = {
     icon: "key_round",
     color: "var(--color-product-sm)",
     displayOrder: 1,
-    dimensions: [{ key: BillingBreakdownDimension.SecretIdentities, label: "Secret Identities" }]
+    dimensions: [{ key: BillingBreakdownDimension.SecretIdentities, label: "密钥身份" }]
   },
   [BillingProduct.CertificateManagement]: {
     name: "Certificate Management",
@@ -43,9 +43,9 @@ const OFFLINE_PRODUCTS: Record<string, OfflineProductDef> = {
     color: "var(--color-product-pki)",
     displayOrder: 2,
     dimensions: [
-      { key: BillingBreakdownDimension.InternalCas, label: "Internal CAs" },
-      { key: BillingBreakdownDimension.ActiveCerts, label: "Active Certificates" },
-      { key: BillingBreakdownDimension.WildcardCerts, label: "Wildcard Certificates" }
+      { key: BillingBreakdownDimension.InternalCas, label: "内部 CA" },
+      { key: BillingBreakdownDimension.ActiveCerts, label: "有效证书" },
+      { key: BillingBreakdownDimension.WildcardCerts, label: "通配符证书" }
     ]
   },
   [BillingProduct.Pam]: {
@@ -53,7 +53,7 @@ const OFFLINE_PRODUCTS: Record<string, OfflineProductDef> = {
     icon: "users",
     color: "var(--color-product-pam)",
     displayOrder: 3,
-    dimensions: [{ key: BillingBreakdownDimension.PamIdentities, label: "PAM Identities" }]
+    dimensions: [{ key: BillingBreakdownDimension.PamIdentities, label: "PAM 身份" }]
   }
 };
 

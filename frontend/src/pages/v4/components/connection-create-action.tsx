@@ -62,7 +62,7 @@ const useCreateAction = (
           setOpen(true);
         }}
       >
-        {`Create ${entry.name} connection`}
+        {`创建 ${entry.name} 连接`}
       </ComboboxFooterAction>
     )),
     sheet: (

@@ -49,7 +49,7 @@ export const BitbucketDataSourceConnectionFields = () => {
               id="secret-scanning-bitbucket-workspace-label"
               htmlFor="secret-scanning-bitbucket-workspace"
             >
-              Workspace
+              工作区
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -66,7 +66,7 @@ export const BitbucketDataSourceConnectionFields = () => {
                 shouldFilter={false}
                 includeMissingSelectedOptions={!workspaceSearch}
                 options={workspaces.map((workspace) => workspace.slug)}
-                placeholder="Search for a workspace..."
+                placeholder="搜索工作空间..."
                 searchAriaLabel="Search workspaces"
                 getOptionLabel={(option) => option}
                 getOptionValue={(option) => option}
@@ -76,7 +76,7 @@ export const BitbucketDataSourceConnectionFields = () => {
                 modal
               />
               <FieldDescription id="secret-scanning-bitbucket-workspace-help">
-                Bitbucket requires a workspace to know where to look for repositories.
+                Bitbucket 需要指定工作空间以确定仓库位置。
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>

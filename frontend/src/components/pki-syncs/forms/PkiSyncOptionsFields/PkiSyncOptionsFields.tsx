@@ -34,31 +34,21 @@ const CertificateNameSchemaHint = ({ destination }: { destination: PkiSync }) =>
   if (destination === PkiSync.LinuxServer || destination === PkiSync.WindowsServer) {
     return (
       <span className="mt-1 text-xs text-muted">
-        A placeholder is optional here. Include one (for example <code>{"{{commonName}}"}</code>) so
-        each certificate resolves to a distinct file name. A schema with no placeholder resolves to
-        a fixed name and can be linked to only one certificate. When placeholders resolve, any
-        characters the destination doesn&apos;t support are replaced with hyphens.
+        此处占位符为可选项。请包含一个占位符（例如 <code>{"{{commonName}}"}</code>），以便每个证书解析为唯一文件名。不含占位符的模式将解析为固定名称，且仅可关联一个证书。解析占位符时，目标不支持的任何字符都将被替换为连字符。
       </span>
     );
   }
   if (destination === PkiSync.WindowsCertificateStore) {
     return (
       <span className="mt-1 text-xs text-muted">
-        The name becomes the certificate&apos;s friendly name in the store. A placeholder is
-        optional here. Include one (for example <code>{"{{commonName}}"}</code>) so each certificate
-        gets a distinct name. A schema with no placeholder resolves to a fixed name and can be
-        linked to only one certificate. When placeholders resolve, any characters the destination
-        doesn&apos;t support are replaced with hyphens.
+        该名称将成为存储区中证书的友好名称。此处的占位符为可选项。包含一个（例如 <code>{"{{commonName}}"}</code>），以便每个证书获得唯一名称。不含占位符的模式将解析为固定名称，且仅可关联一个证书。解析占位符时，目标不支持的任何字符都将被替换为连字符。
       </span>
     );
   }
   return (
     <span className="mt-1 text-xs text-muted">
-      The schema must include <code>{"{{certificateId}}"}</code> or{" "}
-      <code>{"{{shortCertificateId}}"}</code> so each certificate gets a unique name. The template
-      itself can only contain letters, numbers, and the separators allowed by the destination. When
-      placeholders resolve, any characters the destination doesn&apos;t support are replaced with
-      hyphens.
+      Schema 必须包含 <code>{"{{certificateId}}"}</code> 或{" "}
+      <code>{"{{shortCertificateId}}"}</code> 以便每个证书获得唯一名称。模板本身只能包含字母、数字以及目标端允许的分隔符。解析占位符时，目标端不支持的任何字符都将替换为连字符。
     </span>
   );
 };
@@ -110,17 +100,14 @@ export const PkiSyncOptionsFields = ({ destination, isUpdate }: Props) => {
         <SyncSwitchField
           name="syncOptions.canRemoveCertificates"
           id="can-remove-certificates"
-          label="Remove certificates from destination"
+          label="从目标位置移除证书"
           description={
             <>
-              When enabled, Infisical deletes a certificate from the destination once this sync
-              stops holding it, whether it stopped being active, was deleted, was removed from the
-              sync, or stopped matching the sync&apos;s filters. Disable this if you manage some
-              certificates manually outside of Infisical.
+              启用后，一旦此同步不再持有某证书（无论该证书已停用、已删除、已从同步中移除，或不再匹配同步筛选条件），Infisical 都会从目标位置将其删除。如果您在 Infisical 外部手动管理部分证书，请禁用此选项。
               {currentDestination === PkiSync.AwsElasticLoadBalancer &&
-                " For AWS Elastic Load Balancer, this removes the certificate from both the load balancer listeners and AWS Certificate Manager, affecting only certificates managed by this sync."}
+                "对于 AWS Elastic Load Balancer，此操作会同时从负载均衡器监听器和 AWS Certificate Manager 中移除证书，且仅影响由此同步管理的证书。"}
               {currentDestination === PkiSync.WindowsCertificateStore &&
-                " For Windows Server Certificate Store, this includes the old certificate a renewal replaces. A certificate is deleted only if this sync imported it, no SSL certificate entry serves it, and no other Windows Server Certificate Store sync on the same server holds it. Nothing is deleted on a run in which a certificate fails to install or the post-sync command fails. A service that uses the certificate without an SSL certificate entry, such as Remote Desktop, isn't checked, so point it at the new certificate with the post-sync command."}
+                "对于 Windows Server 证书存储，这包括续订时被替换的旧证书。仅当证书由此同步导入、没有任何 SSL 证书条目正在使用它，且同一服务器上的其他 Windows Server 证书存储同步未持有它时，才会将其删除。如果某次运行中证书安装失败或同步后命令失败，则不会删除任何内容。对于未使用 SSL 证书条目而直接使用证书的服务（例如远程桌面），系统不会进行检查，因此请使用同步后命令将其指向新证书。"}
             </>
           }
         />
@@ -130,8 +117,8 @@ export const PkiSyncOptionsFields = ({ destination, isUpdate }: Props) => {
         <SyncSwitchField
           name="syncOptions.includeRootCa"
           id="include-root-ca"
-          label="Include root CA in certificate chain"
-          description="When enabled, the full certificate chain including the root CA is synced. When disabled, the root CA is excluded to reduce the chain size; most applications validate correctly with intermediate certificates only."
+          label="在证书链中包含根 CA"
+          description="启用时，将同步包含根 CA 在内的完整证书链。禁用时，将排除根 CA 以减小证书链体积；大多数应用仅凭中间证书即可正常验证。"
         />
       )}
 
@@ -144,42 +131,36 @@ export const PkiSyncOptionsFields = ({ destination, isUpdate }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Certificate name schema
+                证书命名模式
                 {currentDestination === PkiSync.AwsElasticLoadBalancer && (
-                  <span className="text-muted">(optional)</span>
+                  <span className="text-muted">（可选）</span>
                 )}
                 <NameSchemaHoverCard>
                   <span>
-                    When a certificate is synced, the certificate name schema will be applied before
-                    it reaches the destination.
+                    同步证书时，系统将在证书到达目标位置前应用证书名称模式。
                   </span>
 
                   <div className="flex flex-col">
-                    <span>Available placeholders:</span>
+                    <span>可用占位符：</span>
                     <ul className="list-disc pl-4 text-sm">
                       <li>
-                        <code>{"{{certificateId}}"}</code> - The unique ID of the certificate
+                        <code>{"{{certificateId}}"}</code> - 证书的唯一 ID
                       </li>
                       <li>
-                        <code>{"{{shortCertificateId}}"}</code> - A shorter (22-character) form of
-                        the certificate ID. Use it instead of <code>{"{{certificateId}}"}</code>{" "}
-                        when the destination&apos;s name limit is tight (e.g. NetScaler&apos;s 63
-                        characters).
+                        <code>{"{{shortCertificateId}}"}</code> - 证书 ID 的简短格式（22 个字符）。可用它代替 <code>{"{{certificateId}}"}</code>{" "}
+                        当目标的名称长度限制较严格时（例如 NetScaler 的 63 个字符限制）。
                       </li>
                       <li>
-                        <code>{"{{commonName}}"}</code> - The certificate&apos;s common name (FQDN)
+                        <code>{"{{commonName}}"}</code> - 证书的通用名称（FQDN）
                       </li>
                       <li>
-                        <code>{"{{profileId}}"}</code> - The certificate profile ID (falls back to
-                        the certificate ID when none is set)
+                        <code>{"{{profileId}}"}</code> - 证书配置文件 ID（未设置时回退为证书 ID）
                       </li>
                       <li>
-                        <code>{"{{applicationId}}"}</code> - The ID of the application the sync
-                        belongs to
+                        <code>{"{{applicationId}}"}</code> - 该同步所属应用的 ID
                       </li>
                       <li>
-                        <code>{"{{applicationName}}"}</code> - The name of the application the sync
-                        belongs to
+                        <code>{"{{applicationName}}"}</code> - 该同步所属应用的名称
                       </li>
                     </ul>
                     <CertificateNameSchemaHint destination={currentDestination} />
@@ -196,8 +177,8 @@ export const PkiSyncOptionsFields = ({ destination, isUpdate }: Props) => {
               />
               <FieldDescription>
                 {currentDestination === PkiSync.AwsElasticLoadBalancer
-                  ? "Set a Certificate Name Schema so Infisical only manages the specific certificates you intend to, keeping everything else untouched."
-                  : "The Certificate Name Schema ensures Infisical only manages the specific certificates you intend to, keeping everything else untouched."}
+                  ? "设置证书名称模式，使 Infisical 仅管理您指定的证书，其余证书保持不变。"
+                  : "证书名称模式可确保 Infisical 仅管理您指定的证书，其他证书均保持不变。"}
               </FieldDescription>
               <FieldError errors={[error]} />
             </Field>

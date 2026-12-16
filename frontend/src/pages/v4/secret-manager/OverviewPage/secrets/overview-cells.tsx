@@ -114,11 +114,11 @@ export function TruncatedLabel({ children }: { children: string }) {
 }
 
 const statusMeta: Record<EnvironmentStatus, Glyph & { label: string }> = {
-  present: { label: "Present in environment", name: "check" },
-  missing: { label: "Missing from environment", name: "minus" },
-  empty: { label: "Exists with an empty value", icon: CircleIcon },
-  imported: { label: "Imported into environment", icon: ImportIcon },
-  "no-access": { label: "You do not have permission to view this resource", icon: BanIcon }
+  present: { label: "存在于环境中", name: "check" },
+  missing: { label: "环境中缺失", name: "minus" },
+  empty: { label: "存在且值为空", icon: CircleIcon },
+  imported: { label: "已导入至环境", icon: ImportIcon },
+  "no-access": { label: "您没有权限查看此资源", icon: BanIcon }
 };
 export function StatusCell({
   status,
@@ -145,9 +145,9 @@ export function StatusCell({
             </span>
           </Tooltip>
           {hasOverride && (
-            <Tooltip content="Has personal override">
+            <Tooltip content="包含个人覆盖">
               <span className={styles.overrideMark}>
-                <Icon icon={GitBranchIcon} label="Has personal override" />
+                <Icon icon={GitBranchIcon} label="包含个人覆盖" />
               </span>
             </Tooltip>
           )}
@@ -202,11 +202,11 @@ export function ActionButton({
 
 type RowState = PendingType | "review" | "new";
 const rowStateBadges: Record<RowState, { tone: BadgeTone; label: string; hint?: string }> = {
-  create: { tone: "info", label: "Draft", hint: "Not saved until you commit" },
-  update: { tone: "info", label: "Edited", hint: "Not saved until you commit" },
-  delete: { tone: "bad", label: "Deleted", hint: "Not deleted until you commit" },
-  review: { tone: "warn", label: "In review", hint: "Waiting for approval in a change request" },
-  new: { tone: "ok", label: "New" }
+  create: { tone: "info", label: "草稿", hint: "Not saved until you commit" },
+  update: { tone: "info", label: "已编辑", hint: "Not saved until you commit" },
+  delete: { tone: "bad", label: "已删除", hint: "Not deleted until you commit" },
+  review: { tone: "warn", label: "审核中", hint: "Waiting for approval in a change request" },
+  new: { tone: "ok", label: "新建" }
 };
 
 function StateBadge({ state }: { state: RowState }) {
@@ -261,11 +261,11 @@ export function PendingMenuItems({
         onSelect={() => ctx.onSavePending?.(id)}
       >
         <Icon icon={SaveIcon} />
-        Save pending changes
+        保存待处理更改
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => ctx.onRevertPending?.(id)}>
         <Icon icon={Undo2Icon} />
-        Discard pending changes
+        放弃待处理更改
       </DropdownMenuItem>
       <DropdownMenuSeparator />
     </>
@@ -329,7 +329,7 @@ export function SelectCell({
         </span>
         {selectable && (
           <span className={styles.rowCheck}>
-            <SelectionCheckbox keys={keys} label={`Select ${label}`} ctx={ctx} />
+            <SelectionCheckbox keys={keys} label={`选择 ${label}`} ctx={ctx} />
           </span>
         )}
       </span>
@@ -353,7 +353,7 @@ export function ChildSelectCell({
     <TableCell selection divider={false}>
       <span className={styles.iconSlot} data-selected={ctx.selected.includes(key) || undefined}>
         <span className={styles.rowCheck}>
-          <SelectionCheckbox keys={[key]} label={`Select ${label}`} ctx={ctx} />
+          <SelectionCheckbox keys={[key]} label={`选择 ${label}`} ctx={ctx} />
         </span>
       </span>
     </TableCell>
@@ -376,7 +376,7 @@ export function ChildSelectHead({
   return (
     <TableHead selection divider={false}>
       <span className={styles.iconSlot}>
-        <SelectionCheckbox keys={keys} label={`Select ${label} in every environment`} ctx={ctx} />
+        <SelectionCheckbox keys={keys} label={`在每个环境中选择 ${label}`} ctx={ctx} />
       </span>
     </TableHead>
   );

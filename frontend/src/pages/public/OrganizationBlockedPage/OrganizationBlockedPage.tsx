@@ -38,27 +38,27 @@ export const OrganizationBlockedPage = ({ error }: Props) => {
     <ErrorPageFrame
       pageTitle="Organization Blocked"
       badgeIcon={<BanIcon />}
-      badgeText="403 · Organization Blocked"
-      heading="This organization has been blocked."
+      badgeText="403 · 组织已被封禁"
+      heading="此组织已被停用。"
       description={message}
       actions={
         <>
           <Button variant="project" asChild>
             <Link to="/login/select-organization" search={{ force: true }}>
               <ArrowLeftRightIcon />
-              Switch Organization
+              切换组织
             </Link>
           </Button>
           <Button variant="outline" onClick={handleLogout} isPending={logout.isPending}>
             <LogOutIcon />
-            Log Out
+            退出登录
           </Button>
         </>
       }
       statusRows={[
         {
           icon: <BuildingIcon />,
-          label: "Organization",
+          label: "组织",
           state: "Blocked",
           tone: "warning"
         }

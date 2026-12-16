@@ -58,7 +58,7 @@ export const ZabbixSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Scope
+              范围
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
@@ -66,8 +66,7 @@ export const ZabbixSyncFields = () => {
                 <TooltipContent className="max-w-lg">
                   <div className="flex flex-col gap-3">
                     <p>
-                      Specify how Infisical should manage secrets from Zabbix. The following options
-                      are available:
+                      指定 Infisical 应如何管理来自 Zabbix 的密钥。可用选项如下：
                     </p>
                     <ul className="flex list-disc flex-col gap-3 pl-4">
                       {Object.values(ZABBIX_SYNC_SCOPES).map(({ name, description }) => (
@@ -93,7 +92,7 @@ export const ZabbixSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a scope..." />
+                  <SelectValue placeholder="选择范围..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(ZabbixSyncScope).map((scope) => (
@@ -118,7 +117,7 @@ export const ZabbixSyncFields = () => {
                 id="secret-sync-zabbix-host-id-label"
                 htmlFor="secret-sync-zabbix-host-id"
               >
-                Host
+                主机
               </FieldLabel>
               <FieldContent>
                 <Combobox
@@ -140,7 +139,7 @@ export const ZabbixSyncFields = () => {
                     }
                   }}
                   options={hosts}
-                  placeholder="Select a host..."
+                  placeholder="选择主机..."
                   getOptionLabel={(option) => option.host}
                   getOptionValue={(option) => option.hostId}
                   getOptionKeywords={(option) => [option.hostId]}
@@ -158,18 +157,18 @@ export const ZabbixSyncFields = () => {
         defaultValue={ZabbixMacroType.Secret}
         render={({ field: { onChange, value }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Macro Type</FieldLabel>
+            <FieldLabel>宏类型</FieldLabel>
             <FieldContent>
               <Select value={String(value)} onValueChange={(val) => onChange(parseInt(val, 10))}>
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a macro type..." />
+                  <SelectValue placeholder="选择宏类型..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   <SelectItem value={String(ZabbixMacroType.Text)} key="text">
-                    Text
+                    文本
                   </SelectItem>
                   <SelectItem value={String(ZabbixMacroType.Secret)} key="secret">
-                    Secret
+                    密钥
                   </SelectItem>
                 </SelectContent>
               </Select>

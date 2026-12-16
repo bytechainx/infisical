@@ -5,7 +5,7 @@ import { SmallText, Text } from "@infisical/cipher/ui/text";
 export const stepAside = (...paragraphs: string[]): NonNullable<MultiStepStep["aside"]> => ({
   description: (
     <Stack gap={8}>
-      <Text>What this step does</Text>
+      <Text>此步骤的作用</Text>
       {paragraphs.map((paragraph) => (
         <SmallText key={paragraph} muted>
           {paragraph}

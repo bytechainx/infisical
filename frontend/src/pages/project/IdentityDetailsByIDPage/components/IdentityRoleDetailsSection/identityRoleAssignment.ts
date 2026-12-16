@@ -20,7 +20,7 @@ export const identityRoleAssignmentSchema = z.object({
       isTemporary: z.literal(true),
       temporaryRange: z
         .string()
-        .min(1, "Required")
+        .min(1, "必填")
         .refine(isValidTemporaryRange, TEMPORARY_RANGE_ERROR),
       temporaryAccessStartTime: z.string().datetime(),
       temporaryAccessEndTime: z.string().datetime().nullable().optional()
@@ -84,7 +84,7 @@ export const getIdentityRoleDurationDisplay = (temporaryAccess?: TIdentityTempor
     return {
       variant: "outline" as const,
       text: "Permanent",
-      tooltip: "Non-Expiring Access",
+      tooltip: "永久访问",
       isExpired: false
     };
   }
@@ -94,7 +94,7 @@ export const getIdentityRoleDurationDisplay = (temporaryAccess?: TIdentityTempor
     return {
       variant: "danger" as const,
       text: "Access Expired",
-      tooltip: "Timed Access Expired",
+      tooltip: "定时访问已过期",
       isExpired: true
     };
   }
@@ -102,7 +102,7 @@ export const getIdentityRoleDurationDisplay = (temporaryAccess?: TIdentityTempor
   return {
     variant: "warning" as const,
     text: formatDistance(endTime, new Date()),
-    tooltip: `Until ${format(endTime, "yyyy-MM-dd HH:mm:ss")}`,
+    tooltip: `截至 ${format(endTime, "yyyy-MM-dd HH:mm:ss")}`,
     isExpired: false
   };
 };

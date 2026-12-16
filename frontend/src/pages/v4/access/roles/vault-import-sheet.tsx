@@ -52,7 +52,7 @@ const VaultPolicyPreview = ({ blocks, lines }: { blocks: PolicyBlock[]; lines: P
             {showIndicator && (
               <div className={styles.previewIndicator} data-tone={tone}>
                 <Icon name={block.canTranslate ? "check-c" : "alert-c"} size={12} />
-                {block.canTranslate ? "Can translate" : block.reason || "Cannot translate"}
+                {block.canTranslate ? "可翻译" : block.reason || "无法翻译"}
               </div>
             )}
             <div
@@ -113,17 +113,17 @@ export const VaultImportSheet = ({
 
   const translate = () => {
     if (!hcl.trim()) {
-      toast({ tone: "bad", title: "Please provide a Vault HCL policy" });
+      toast({ tone: "bad", title: "请提供 Vault HCL 策略" });
       return;
     }
     if (!connectionId) {
-      toast({ tone: "bad", title: "Please select an app connection" });
+      toast({ tone: "bad", title: "请选择应用连接" });
       return;
     }
     if (!mounts?.length) {
       toast({
         tone: "bad",
-        title: "No Vault mounts found. Please ensure you have KV secret engines configured."
+        title: "未找到 Vault 挂载点。请确保已配置 KV 密钥引擎。"
       });
       return;
     }
@@ -136,7 +136,7 @@ export const VaultImportSheet = ({
       toast({
         tone: "neutral",
         title:
-          "No translatable permissions found in the policy. Ensure the policy contains KV secret paths (e.g., secret/data/*, secret/metadata/*)."
+          "策略中未找到可转换的权限。请确保策略包含 KV 密钥路径（例如 secret/data/*、secret/metadata/*）。"
       });
       return;
     }
@@ -145,17 +145,17 @@ export const VaultImportSheet = ({
       next[subject] = [...(next[subject] ?? []), ...fromFlatRules(rules ?? [])];
     });
     onApply(next);
-    toast({ tone: "neutral", title: "Vault policy translated and prefilled" });
+    toast({ tone: "neutral", title: "Vault 策略已转换并预填" });
     close();
   };
 
-  let emptyPreview = <p>Enter a policy to see translation preview</p>;
-  if (!namespace) emptyPreview = <p>Select a namespace to enable preview</p>;
+  let emptyPreview = <p>输入策略以查看转换预览</p>;
+  if (!namespace) emptyPreview = <p>选择命名空间以启用预览</p>;
   else if (!mounts?.length)
     emptyPreview = (
       <div>
-        <p className={styles.warningText}>No KV mounts found</p>
-        <p>Policy translation requires KV mounts.</p>
+        <p className={styles.warningText}>未找到 KV 挂载点</p>
+        <p>策略转换需要 KV 挂载。</p>
       </div>
     );
 
@@ -163,25 +163,23 @@ export const VaultImportSheet = ({
     <Sheet open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <SheetContent className={styles.vaultSheet}>
         <SheetHeader>
-          <SheetTitle>Import from HashiCorp Vault</SheetTitle>
+          <SheetTitle>从 HashiCorp Vault 导入</SheetTitle>
           <SheetDescription>
-            Translate a Vault HCL policy into Infisical permissions.
+            将 Vault HCL 策略转换为 Infisical 权限。
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
           <div className={styles.vaultBody}>
-            <Alert tone="info" title="How policy translation works">
+            <Alert tone="info" title="策略转换工作原理">
               <p>
-                Only KV mounts are translated. The first path segment after the mount becomes the
-                environment (<code>secret/data/prod/app</code> becomes env <code>prod</code>, path{" "}
-                <code>/app</code>). Capabilities and wildcards map to Infisical permissions and glob
-                patterns.
+                仅转换 KV 挂载。挂载点后的第一个路径段将作为环境（<code>secret/data/prod/app</code> 变为 env <code>prod</code>，路径{" "}
+                <code>/app</code>）。Capabilities 与通配符将映射为 Infisical 权限与 glob 模式。
               </p>
             </Alert>
-            <Field label="App connection">
+            <Field label="应用连接">
               <Combobox
-                label="App connection"
-                placeholder="Select app connection..."
+                label="应用连接"
+                placeholder="选择应用连接..."
                 value={connectionId}
                 options={connections.map((item) => ({ value: item.id, label: item.name }))}
                 onChange={(value) => {
@@ -192,11 +190,11 @@ export const VaultImportSheet = ({
                 }}
               />
             </Field>
-            <Field label="Namespace">
+            <Field label="命名空间">
               <Combobox
-                label="Namespace"
+                label="命名空间"
                 placeholder={
-                  connectionId ? "Select namespace..." : "Select an app connection first..."
+                  connectionId ? "选择命名空间..." : "请先选择一个应用连接..."
                 }
                 disabledReason={connectionId ? undefined : "Select an app connection first"}
                 value={namespace}
@@ -211,13 +209,13 @@ export const VaultImportSheet = ({
               />
             </Field>
             <Field
-              label="Select Vault policy"
+              label="选择 Vault 策略"
               optional
-              description="Fills the HCL editor below. Skip to paste your own."
+              description="将填充下方的 HCL 编辑器。如需粘贴自定义内容，可跳过此步。"
             >
               <Combobox
-                label="Select Vault policy"
-                placeholder="Choose a policy to import..."
+                label="选择 Vault 策略"
+                placeholder="选择要导入的策略..."
                 disabledReason={namespace ? undefined : "Select a namespace first"}
                 value={policy}
                 options={(policies ?? []).map((item) => ({
@@ -231,7 +229,7 @@ export const VaultImportSheet = ({
               />
             </Field>
             <div className={styles.vaultGrid}>
-              <Field label="Vault HCL policy">
+              <Field label="Vault HCL 策略">
                 <Textarea
                   mono
                   id="vault-hcl-policy"
@@ -243,7 +241,7 @@ export const VaultImportSheet = ({
                 />
               </Field>
               <div className={styles.previewField}>
-                <span className={styles.previewLabel}>Translation preview</span>
+                <span className={styles.previewLabel}>翻译预览</span>
                 {analysis ? (
                   <VaultPolicyPreview blocks={analysis.blocks} lines={analysis.lines} />
                 ) : (
@@ -256,7 +254,7 @@ export const VaultImportSheet = ({
         <SheetFooter>
           <Inline gap={8} justify="end">
             <Button variant="ghost" onClick={close}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="primary"
@@ -268,7 +266,7 @@ export const VaultImportSheet = ({
               }
               onClick={translate}
             >
-              Translate & apply
+              翻译并应用
             </Button>
           </Inline>
         </SheetFooter>

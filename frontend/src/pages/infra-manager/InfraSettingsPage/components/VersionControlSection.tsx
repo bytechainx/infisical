@@ -124,14 +124,13 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Version Control
+            版本控制
             <Badge variant={settings.vcs ? "success" : "neutral"}>
-              {settings.vcs ? "Connected" : "Not connected"}
+              {settings.vcs ? "已连接" : "未连接"}
             </Badge>
           </CardTitle>
           <CardDescription>
-            Connect the repository that holds your configuration so pushes start runs and pull
-            requests get a plan.
+            连接包含您配置的代码仓库，以便推送时触发运行并为 Pull Request 生成计划。
           </CardDescription>
           {settings.vcs && (
             <CardAction>
@@ -148,7 +147,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                     reset({ ...EMPTY, workingDirectory: settings.workingDirectory });
                 }}
               >
-                Disconnect
+                断开连接
               </Button>
             </CardAction>
           )}
@@ -162,7 +161,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                 rules={{ required: "Select a connection" }}
                 render={({ fieldState }) => (
                   <Field>
-                    <FieldLabel>GitHub Connection</FieldLabel>
+                    <FieldLabel>GitHub 连接</FieldLabel>
                     <FieldContent>
                       <InfraConnectionPicker
                         app={AppConnection.GitHubIac}
@@ -191,7 +190,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                 rules={{ required: "Select a repository" }}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Repository</FieldLabel>
+                    <FieldLabel>仓库</FieldLabel>
                     <FieldContent>
                       <Combobox
                         value={field.value ? { name: field.value } : null}
@@ -206,14 +205,14 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                         isLoading={repositories.isPending}
                         isError={Boolean(fieldState.error)}
                         placeholder={
-                          connectionId ? "Select a repository..." : "Select a connection first"
+                          connectionId ? "选择仓库..." : "请先选择一个连接"
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.name}
                         modal
                       />
                       <FieldDescription>
-                        The repositories the GitHub App installation can access.
+                        GitHub App 安装可访问的仓库。
                       </FieldDescription>
                       <FieldError>
                         {fieldState.error?.message ?? loadErrorText(repositories.error)}
@@ -228,7 +227,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                 rules={{ required: "Select a branch" }}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Branch</FieldLabel>
+                    <FieldLabel>分支</FieldLabel>
                     <FieldContent>
                       <Combobox
                         value={field.value ? { name: field.value } : null}
@@ -239,7 +238,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                         isLoading={branches.isPending}
                         isError={Boolean(fieldState.error)}
                         placeholder={
-                          repository ? "Select a branch..." : "Select a repository first"
+                          repository ? "选择分支..." : "请先选择仓库"
                         }
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.name}
@@ -261,7 +260,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
               render={({ field, fieldState }) => (
                 <Field>
                   <FieldLabel htmlFor="infra-working-directory">
-                    Working Directory (optional)
+                    工作目录（可选）
                   </FieldLabel>
                   <FieldContent>
                     <Input
@@ -272,8 +271,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                       spellCheck={false}
                     />
                     <FieldDescription>
-                      The folder in your repository that holds this project&apos;s configuration.
-                      Leave empty to use the repository root.
+                      仓库中存放此项目配置的文件夹。留空则使用仓库根目录。
                     </FieldDescription>
                     <FieldError>{fieldState.error?.message}</FieldError>
                   </FieldContent>
@@ -286,7 +284,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
               name="triggerMode"
               render={({ field }) => (
                 <Field>
-                  <FieldLabel htmlFor="infra-vcs-trigger">Start a Run On</FieldLabel>
+                  <FieldLabel htmlFor="infra-vcs-trigger">开始运行于</FieldLabel>
                   <FieldContent>
                     <Select value={field.value} onValueChange={field.onChange}>
                       <SelectTrigger id="infra-vcs-trigger" className="w-full">
@@ -315,7 +313,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                 rules={{ validate: (paths) => paths.length > 0 || "Add at least one path" }}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Watched Paths</FieldLabel>
+                    <FieldLabel>监控路径</FieldLabel>
                     <FieldContent>
                       <TagsInput
                         value={field.value}
@@ -324,9 +322,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                         isError={Boolean(fieldState.error)}
                       />
                       <FieldDescription>
-                        Files or directories relative to the repository root. A directory matches
-                        everything under it. Press Enter after each one. The working directory is
-                        not watched unless you add it.
+                        相对于仓库根目录的文件或目录。目录将匹配其下的所有内容。每输入一项后按 Enter 键。除非手动添加，否则不会监听工作目录。
                       </FieldDescription>
                       <FieldError>{fieldState.error?.message}</FieldError>
                     </FieldContent>
@@ -341,8 +337,8 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
               render={({ field }) => (
                 <ToggleRow
                   id="infra-vcs-speculative"
-                  label="Speculative Plans on Pull Requests"
-                  description="Plan every pull request that targets the branch. These plans can't be applied and don't lock state."
+                  label="在 Pull Request 上运行推测计划"
+                  description="为每个以该分支为目标的 Pull Request 生成计划。这些计划无法应用，也不会锁定状态。"
                   isChecked={field.value}
                   onChange={field.onChange}
                 />
@@ -355,8 +351,8 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
                 render={({ field }) => (
                   <ToggleRow
                     id="infra-vcs-comments"
-                    label="Comment the Plan on the Pull Request"
-                    description="Post a summary of what would change, with a link to the full plan."
+                    label="在 Pull Request 中评论该计划"
+                    description="发布变更摘要，并附带完整计划的链接。"
                     isChecked={field.value}
                     onChange={field.onChange}
                   />
@@ -367,7 +363,7 @@ export const VersionControlSection = ({ createdConnection }: Props) => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button type="submit" variant="project" isDisabled={!isDirty && !isPreselected}>
-            {settings.vcs ? "Save" : "Connect Repository"}
+            {settings.vcs ? "保存" : "连接仓库"}
           </Button>
         </CardFooter>
       </Card>

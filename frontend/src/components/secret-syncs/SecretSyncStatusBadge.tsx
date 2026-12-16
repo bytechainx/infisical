@@ -97,7 +97,7 @@ export const SecretSyncStatusBadge = ({ status, lastSyncedAt, lastSyncMessage }:
                 className={`mb-2 flex items-center gap-1.5 self-start ${status === SecretSyncStatus.Failed ? "text-warning" : "text-success"}`}
               >
                 <CalendarCheckIcon className="size-3" />
-                <div className="text-xs">Last Synced</div>
+                <div className="text-xs">上次同步</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs">
                 {format(new Date(lastSyncedAt), "yyyy-MM-dd, hh:mm aaa")}
@@ -108,7 +108,7 @@ export const SecretSyncStatusBadge = ({ status, lastSyncedAt, lastSyncMessage }:
             <div>
               <div className="mb-2 flex items-center gap-1.5 self-start text-danger">
                 <XIcon className="size-3" />
-                <div className="text-xs">Failure Reason</div>
+                <div className="text-xs">失败原因</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs break-words">
                 {failureMessage}
@@ -119,7 +119,7 @@ export const SecretSyncStatusBadge = ({ status, lastSyncedAt, lastSyncMessage }:
             <div>
               <div className="mb-2 flex items-center gap-1.5 self-start text-info">
                 <InfoIcon className="size-3" />
-                <div className="text-xs">Note</div>
+                <div className="text-xs">备注</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs break-words">
                 {successNote}

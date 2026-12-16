@@ -51,7 +51,7 @@ export const TemporaryAccessPopover = ({
         onFocusOutside={(e) => e.preventDefault()}
       >
         <div className="space-y-1">
-          <p className="text-sm font-medium text-foreground">Temporary access</p>
+          <p className="text-sm font-medium text-foreground">临时访问</p>
           <p className="text-xs text-muted">{description}</p>
         </div>
         <Input
@@ -67,7 +67,7 @@ export const TemporaryAccessPopover = ({
           ))}
         </div>
         {!isDraftRangeValid && (
-          <p className="text-xs text-danger">Enter a duration such as 30m, 4h or 1d.</p>
+          <p className="text-xs text-danger">输入时长，例如 30m、4h 或 1d。</p>
         )}
         <div className="flex justify-between gap-2">
           {isTemporary ? (
@@ -80,7 +80,7 @@ export const TemporaryAccessPopover = ({
                 setIsOpen(false);
               }}
             >
-              Remove expiration
+              移除过期时间
             </Button>
           ) : (
             <span />
@@ -94,7 +94,7 @@ export const TemporaryAccessPopover = ({
               setIsOpen(false);
             }}
           >
-            Apply
+            应用
           </Button>
         </div>
       </PopoverContent>

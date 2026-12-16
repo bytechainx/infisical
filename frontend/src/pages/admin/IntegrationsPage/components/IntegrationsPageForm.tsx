@@ -22,9 +22,9 @@ export const IntegrationsPageForm = () => {
   return (
     <Card className="min-h-64">
       <CardHeader>
-        <CardTitle>Integrations</CardTitle>
+        <CardTitle>集成</CardTitle>
         <CardDescription>
-          Configure your instance-wide settings to enable integration with third-party services.
+          配置您的实例级设置以启用与第三方服务的集成。
         </CardDescription>
       </CardHeader>
       <CardContent>

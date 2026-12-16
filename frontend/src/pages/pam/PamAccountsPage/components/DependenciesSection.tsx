@@ -31,19 +31,19 @@ const TYPE_LABELS: Record<string, string> = {
 
 const TYPE_DETAIL_FIELDS: Record<string, { key: string; label: string }[]> = {
   "windows-service": [
-    { key: "pathName", label: "Binary path" },
-    { key: "state", label: "State" }
+    { key: "pathName", label: "二进制文件路径" },
+    { key: "state", label: "状态" }
   ],
   "scheduled-task": [
-    { key: "taskPath", label: "Task path" },
-    { key: "state", label: "State" }
+    { key: "taskPath", label: "任务路径" },
+    { key: "state", label: "状态" }
   ],
-  "iis-app-pool": [{ key: "state", label: "State" }]
+  "iis-app-pool": [{ key: "state", label: "状态" }]
 };
 
 const StatusBadge = ({ dep }: { dep: TPamAccountDependency }) => {
   if (dep.rotationStatus === PamRotationStatus.Success)
-    return <Badge variant="success">Rotated</Badge>;
+    return <Badge variant="success">已轮换</Badge>;
   if (dep.rotationStatus === PamRotationStatus.Failed) {
     return (
       <TooltipProvider>
@@ -51,7 +51,7 @@ const StatusBadge = ({ dep }: { dep: TPamAccountDependency }) => {
           <TooltipTrigger asChild>
             <span>
               <Badge variant="danger" className="cursor-help gap-1">
-                <AlertCircle className="size-3" /> Failed
+                <AlertCircle className="size-3" /> 失败
               </Badge>
             </span>
           </TooltipTrigger>
@@ -64,7 +64,7 @@ const StatusBadge = ({ dep }: { dep: TPamAccountDependency }) => {
       </TooltipProvider>
     );
   }
-  return <Badge variant="neutral">Never</Badge>;
+  return <Badge variant="neutral">从不</Badge>;
 };
 
 const DetailRow = ({ label, value }: { label: string; value: string }) => (
@@ -93,12 +93,12 @@ const DependencyDetail = ({ dep }: { dep: TPamAccountDependency }) => {
   return (
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-x-8 gap-y-3 lg:grid-cols-3">
-        {runAs && <DetailRow label="Runs as" value={runAs} />}
+        {runAs && <DetailRow label="运行身份" value={runAs} />}
         {typeFields.map((f) => {
           const value = read(f.key);
           return value ? <DetailRow key={f.key} label={f.label} value={value} /> : null;
         })}
-        <DetailRow label="Last rotation" value={lastRotated} />
+        <DetailRow label="上次轮换" value={lastRotated} />
       </div>
       {dep.rotationStatus === PamRotationStatus.Failed && dep.lastRotationMessage && (
         <div className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
@@ -121,22 +121,22 @@ export const DependenciesSection = ({ accountId }: { accountId: string }) => {
   return (
     <div className="rounded-lg border border-border bg-container p-4">
       <div className="flex items-center gap-2">
-        <h3 className="text-sm font-normal text-foreground">Dependencies</h3>
+        <h3 className="text-sm font-normal text-foreground">依赖项</h3>
         <Badge variant="pam">{deps.length}</Badge>
       </div>
       <p className="mb-3 text-xs text-muted">
-        Rotating this account updates {deps.length}{" "}
-        {deps.length === 1 ? "dependency" : "dependencies"} across {machineCount}{" "}
-        {machineCount === 1 ? "machine" : "machines"}.
+        轮换此账户将更新 {deps.length}{" "}
+        {deps.length === 1 ? "依赖" : "依赖项"} 跨 {machineCount}{" "}
+        {machineCount === 1 ? "机器" : "机器"}.
       </p>
       <Table className="w-full">
         <TableHeader>
           <TableRow>
             <TableHead className="w-8" />
-            <TableHead className="w-44">Name</TableHead>
-            <TableHead className="w-40">Type</TableHead>
-            <TableHead>Machine</TableHead>
-            <TableHead className="w-36">Rotation Status</TableHead>
+            <TableHead className="w-44">名称</TableHead>
+            <TableHead className="w-40">类型</TableHead>
+            <TableHead>机器</TableHead>
+            <TableHead className="w-36">轮换状态</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

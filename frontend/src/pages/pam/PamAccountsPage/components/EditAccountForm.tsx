@@ -174,13 +174,13 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
           ...(filteredCredentials ? { credentials: filteredCredentials } : {})
         },
         {
-          onSuccess: () => createNotification({ text: "Account updated", type: "success" }),
+          onSuccess: () => createNotification({ text: "账户已更新", type: "success" }),
           onError: (error) => {
             const unmapped = applyServerValidationErrors(error, setError, knownFields);
             if (unmapped.length) {
               createNotification({
                 type: "error",
-                title: "Validation Error",
+                title: "校验错误",
                 text: unmapped.join(", ")
               });
             }
@@ -216,8 +216,8 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">General</CardTitle>
-          <CardDescription>General settings for this account.</CardDescription>
+          <CardTitle className="text-base">常规</CardTitle>
+          <CardDescription>此账户的常规设置。</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Controller
@@ -226,7 +226,7 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel>
-                  Name<span className="text-product-pam">*</span>
+                  名称<span className="text-product-pam">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Input
@@ -246,7 +246,7 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
             name="description"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Description</FieldLabel>
+                <FieldLabel>描述</FieldLabel>
                 <FieldContent>
                   <TextArea {...field} rows={2} isError={!!fieldState.error} />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -261,12 +261,12 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel>
-                  Folder<span className="text-product-pam">*</span>
+                  文件夹<span className="text-product-pam">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger className="w-full" isError={!!fieldState.error}>
-                      <SelectValue placeholder="Select folder" />
+                      <SelectValue placeholder="选择文件夹" />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {folders.map((folder) => (
@@ -288,12 +288,12 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel>
-                  Template<span className="text-product-pam">*</span>
+                  模板<span className="text-product-pam">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger className="w-full" isError={!!fieldState.error}>
-                      <SelectValue placeholder="Select template" />
+                      <SelectValue placeholder="选择模板" />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {templateOptions.map((tpl) => (
@@ -313,8 +313,8 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
 
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">Connection Details</CardTitle>
-          <CardDescription>How Infisical reaches this account.</CardDescription>
+          <CardTitle className="text-base">连接详情</CardTitle>
+          <CardDescription>Infisical 访问此账户的方式。</CardDescription>
         </CardHeader>
         <CardContent>
           <ConnectionDetailsForm control={control} setValue={setValue} clearErrors={clearErrors} />
@@ -324,8 +324,8 @@ export const EditAccountForm = ({ accountId, onDirtyChange }: Props) => {
       {(metadata?.credentialFields.length ?? 0) > 0 && (
         <Card>
           <CardHeader className="border-b">
-            <CardTitle className="text-base">Credentials</CardTitle>
-            <CardDescription>Authentication used to connect to this account.</CardDescription>
+            <CardTitle className="text-base">凭据</CardTitle>
+            <CardDescription>用于连接到此账户的身份验证方式。</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <CredentialsForm control={control} setValue={setValue} />

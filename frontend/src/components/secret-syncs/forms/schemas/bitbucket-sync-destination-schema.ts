@@ -10,10 +10,10 @@ export const BitbucketSyncDestinationSchema = BaseSecretSyncSchema().merge(
       repositorySlug: z
         .string()
         .trim()
-        .min(1, "Repository slug required")
+        .min(1, "仓库 Slug 为必填项")
         .describe("Repository slug"),
       environmentId: z.string().trim().optional().describe("Deployment environment uuid"),
-      workspaceSlug: z.string().trim().min(1, "Workspace slug required").describe("Workspace slug")
+      workspaceSlug: z.string().trim().min(1, "必须填写工作空间 Slug").describe("Workspace slug")
     })
   })
 );

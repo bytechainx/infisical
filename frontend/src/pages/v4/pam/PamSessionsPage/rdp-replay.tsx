@@ -71,7 +71,7 @@ const toReplayEvent = (frame: TRdpFrame): TRdpReplayEvent => {
   if (!click) return { time: frame.elapsedMs, label: frame.type, listed: false, frame };
   return {
     time: frame.elapsedMs,
-    label: `${click} at ${frame.x}, ${frame.y}`,
+    label: `${click} 于 ${frame.x}，${frame.y}`,
     frame
   };
 };
@@ -204,8 +204,8 @@ const RdpCanvas = memo(({ events }: { events: readonly TRdpReplayEvent[] }) => {
 
   if (failed)
     return (
-      <Alert tone="bad" title="Could not load the recording player">
-        Close and reopen the session to try again.
+      <Alert tone="bad" title="无法加载录制播放器">
+        关闭并重新打开会话以重试。
       </Alert>
     );
 
@@ -232,7 +232,7 @@ const RdpCanvas = memo(({ events }: { events: readonly TRdpReplayEvent[] }) => {
           ref={canvasRef}
           width={CANVAS_WIDTH}
           height={CANVAS_HEIGHT}
-          aria-label="RDP session replay"
+          aria-label="RDP 会话回放"
           style={{
             display: "block",
             width: `${(CANVAS_WIDTH / bounds.width) * 100}%`,
@@ -265,16 +265,16 @@ const RdpReplay = ({ logs }: { logs: readonly (TPamSessionLog | TBrokenChunkMark
 
   if (broken)
     return (
-      <Alert tone="bad" title="Playback halted: recording chunks are unavailable or corrupted.">
-        {`Chunk ${broken.chunkIndex}: ${broken.message}`}
+      <Alert tone="bad" title="播放已停止：录制分片不可用或已损坏。">
+        {`分块 ${broken.chunkIndex}：${broken.message}`}
       </Alert>
     );
   if (events.length === 0)
-    return <EmptyState size="sm" icon="monitor" title="No recording for this session" />;
+    return <EmptyState size="sm" icon="monitor" title="此会话暂无录制记录" />;
 
   return (
     <SessionReplay
-      aria-label="RDP session replay"
+      aria-label="RDP 会话回放"
       events={events}
       emptyLabel="No clicks recorded"
       viewport={renderViewport}

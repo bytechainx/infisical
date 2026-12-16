@@ -88,7 +88,7 @@ export const AddSecretScanningResourceSheet = ({ dataSource, isOpen, onOpenChang
     }
 
     createNotification({
-      text: `Added "${resourceName}". ${getAddedResourceScanDescription(dataSource)}`,
+      text: `已添加“${resourceName}”。${getAddedResourceScanDescription(dataSource)}`,
       type: "success"
     });
   };
@@ -119,16 +119,16 @@ export const AddSecretScanningResourceSheet = ({ dataSource, isOpen, onOpenChang
             <EmptyMedia variant="icon">
               <AlertTriangleIcon />
             </EmptyMedia>
-            <EmptyTitle>Couldn&apos;t load {resourceDetails.pluralNoun}</EmptyTitle>
+            <EmptyTitle>无法加载 {resourceDetails.pluralNoun}</EmptyTitle>
             <EmptyDescription>
               {message ??
-                `Couldn't list ${resourceDetails.pluralNoun} from ${platform}. Check that the App Connection still has access, then try again.`}
+                `无法从 ${platform} 列出 ${resourceDetails.pluralNoun}。请检查应用连接是否仍具有访问权限，然后重试。`}
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <Button variant="outline" isPending={isRefetching} onClick={() => refetch()}>
               <RefreshCwIcon />
-              Try Again
+              重试
             </Button>
           </EmptyContent>
         </Empty>
@@ -144,13 +144,13 @@ export const AddSecretScanningResourceSheet = ({ dataSource, isOpen, onOpenChang
             </EmptyMedia>
             <EmptyTitle>
               {hasExcludedResources
-                ? `No ${resourceDetails.pluralNoun} match your search`
-                : `No ${resourceDetails.pluralNoun} left to add`}
+                ? `没有与您的搜索匹配的 ${resourceDetails.pluralNoun}`
+                : `没有可添加的 ${resourceDetails.pluralNoun}`}
             </EmptyTitle>
             <EmptyDescription>
               {hasExcludedResources
-                ? "Try a different search term."
-                : `Every ${resourceDetails.singularNoun} this connection can access is already being scanned. Don't see one? Check that the App Connection has access to it in ${platform}.`}
+                ? "试试其他搜索词。"
+                : `此连接可访问的所有 ${resourceDetails.singularNoun} 均已在扫描中。没看到目标项？请在 ${platform} 中检查该应用连接是否拥有其访问权限。`}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -174,7 +174,7 @@ export const AddSecretScanningResourceSheet = ({ dataSource, isOpen, onOpenChang
                 isDisabled={Boolean(pendingName)}
                 onClick={() => handleEnableScanning(name)}
               >
-                Enable Scanning
+                启用扫描
               </Button>
             </ItemActions>
           </Item>
@@ -193,11 +193,11 @@ export const AddSecretScanningResourceSheet = ({ dataSource, isOpen, onOpenChang
     >
       <SheetContent onOpenAutoFocus={(event) => event.preventDefault()}>
         <SheetHeader>
-          <SheetTitle>Add {resourceDetails.singularTitle}</SheetTitle>
+          <SheetTitle>添加 {resourceDetails.singularTitle}</SheetTitle>
           <SheetDescription>
-            Enable scanning for a {resourceDetails.singularNoun} from {dataSource.name}.
+            启用扫描： {resourceDetails.singularNoun} 来自 {dataSource.name}.
             {dataSource.isHistoricalScanEnabled &&
-              " Its full history is scanned as soon as it's added."}
+              "添加后将立即扫描其完整历史记录。"}
           </SheetDescription>
         </SheetHeader>
         <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
@@ -208,14 +208,14 @@ export const AddSecretScanningResourceSheet = ({ dataSource, isOpen, onOpenChang
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${resourceDetails.pluralNoun}...`}
+              placeholder={`搜索 ${resourceDetails.pluralNoun}...`}
             />
           </InputGroup>
           {renderList()}
         </div>
         <SheetFooter className="justify-end">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Done
+            完成
           </Button>
         </SheetFooter>
       </SheetContent>

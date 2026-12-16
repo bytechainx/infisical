@@ -20,12 +20,12 @@ type Dunning = { tone: "warn" | "bad"; title: string; body: string };
 const DUNNING: Partial<Record<BillingRenderState, Dunning>> = {
   "past-due": {
     tone: "warn",
-    title: "We couldn't process your last payment",
+    title: "我们无法处理您的上一笔付款",
     body: "Update your payment method to avoid losing access. Your products are still active while we retry."
   },
   suspended: {
     tone: "bad",
-    title: "Your subscription is suspended",
+    title: "您的订阅已暂停",
     body: "A payment kept failing and access is paused. Complete payment to restore access to your products."
   }
 };
@@ -36,15 +36,15 @@ const PAYMENT_ALERT: Record<
 > = {
   needs_action: {
     tone: "warn",
-    title: "Your bank needs you to approve a payment",
+    title: "您的银行需要您批准一笔付款",
     body: "Approve the payment to keep your products active.",
-    actionLabel: "Approve payment"
+    actionLabel: "批准付款"
   },
   failed: {
     tone: "bad",
-    title: "Your last payment failed",
+    title: "您的上次付款失败",
     body: "Pay the open invoice or update your payment method to avoid losing access.",
-    actionLabel: "Pay invoice"
+    actionLabel: "支付账单"
   }
 };
 
@@ -83,7 +83,7 @@ export const Banner = ({
               </Button>
               {paymentAlert.state === "failed" && (
                 <Button size="sm" variant="outline" onClick={onUpdatePayment}>
-                  Update payment method
+                  更新付款方式
                 </Button>
               )}
             </Inline>
@@ -106,10 +106,10 @@ export const Banner = ({
         canManage && (
           <Inline gap={8}>
             <Button size="sm" variant="primary" onClick={onUpdatePayment}>
-              Update payment method
+              更新付款方式
             </Button>
             <Button size="sm" variant="outline" onClick={onManageSubscription}>
-              Manage subscription
+              管理订阅
             </Button>
           </Inline>
         )

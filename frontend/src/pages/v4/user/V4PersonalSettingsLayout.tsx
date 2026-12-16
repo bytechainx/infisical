@@ -25,7 +25,7 @@ export const V4PersonalSettingsLayout = () => {
   }, [v4Mode]);
   return (
     <SessionProvider>
-      <V4Shell banners="personal" nav={{ crumbs: [{ label: "Personal settings" }] }}>
+      <V4Shell banners="personal" nav={{ crumbs: [{ label: "个人设置" }] }}>
         <Outlet />
       </V4Shell>
     </SessionProvider>

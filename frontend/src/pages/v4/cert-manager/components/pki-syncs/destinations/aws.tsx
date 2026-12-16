@@ -15,12 +15,12 @@ import { fetchErrorOf, ListField } from "./list-field";
 function RegionSelect({ help, disabled }: { help: string; disabled?: boolean }) {
   const field = useDraftField<string | undefined>("destinationConfig.region");
   return (
-    <Field label="AWS region" help={help} error={field.error}>
+    <Field label="AWS 区域" help={help} error={field.error}>
       <RegionCombobox
-        label="AWS region"
+        label="AWS 区域"
         value={field.value ?? ""}
         onValueChange={field.onChange}
-        placeholder="Select an AWS region"
+        placeholder="选择 AWS 区域"
         disabled={disabled}
         invalid={Boolean(field.error)}
       />
@@ -120,18 +120,18 @@ export function AwsElasticLoadBalancerFields() {
     if (listeners.isPending && listenersEnabled)
       return (
         <StatusText loading size="sm">
-          Loading listeners...
+          正在加载监听器...
         </StatusText>
       );
     if (!listenerList?.length)
-      return <SmallText muted>No HTTPS/TLS listeners found for this load balancer.</SmallText>;
+      return <SmallText muted>未找到此负载均衡器的 HTTPS/TLS 监听器。</SmallText>;
     return (
       <Stack gap={12}>
         {listenerList.map((listener) => (
           <Checkbox
             key={listener.listenerArn}
-            label={`Port ${listener.port} (${listener.protocol})`}
-            description={listener.sslPolicy ? `SSL policy: ${listener.sslPolicy}` : undefined}
+            label={`端口 ${listener.port}（${listener.protocol}）`}
+            description={listener.sslPolicy ? `SSL 策略：${listener.sslPolicy}` : undefined}
             checked={selectedArns.has(listener.listenerArn)}
             onCheckedChange={(checked) => toggleListener(listener, checked === true)}
           />
@@ -155,7 +155,7 @@ export function AwsElasticLoadBalancerFields() {
       />
       <ListField
         name="destinationConfig.loadBalancerArn"
-        label="Load balancer"
+        label="负载均衡器"
         help="The Application or Network Load Balancer to deploy certificates to."
         options={(loadBalancers.data ?? []).map((loadBalancer) => ({
           value: loadBalancer.loadBalancerArn,
@@ -168,14 +168,14 @@ export function AwsElasticLoadBalancerFields() {
           "Failed to list load balancers."
         )}
         disabled={!connectionId || !region}
-        placeholder="Select a load balancer"
-        emptyText="No load balancers found in this region."
+        placeholder="选择负载均衡器"
+        emptyText="此区域中未找到负载均衡器。"
         onSelect={() => replace([])}
       />
       {loadBalancerArn && (
         <Field
           group
-          label="HTTPS/TLS listeners"
+          label="HTTPS/TLS 监听器"
           help="The listeners that receive the certificate. You can set a default certificate from the certificates table after creating the sync."
           error={listenersField.error}
         >

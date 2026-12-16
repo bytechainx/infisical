@@ -85,10 +85,10 @@ export const Notification = ({ notification, href, onOpen, onAuxOpen, onDelete }
           </DropdownMenuItem>
           <div className="pointer-events-none relative ml-auto shrink-0 pl-7">
             <span className="inline-block text-xs leading-5 whitespace-nowrap text-muted transition-transform group-focus-within:-translate-x-7 group-hover:-translate-x-7 [@media(hover:none)]:-translate-x-7">
-              {formatDistance(notification.createdAt, new Date())} ago
+              {formatDistance(notification.createdAt, new Date())} 前
             </span>
             <IconButton
-              aria-label="Delete notification"
+              aria-label="删除通知"
               variant="ghost-muted"
               size="2xs"
               className="pointer-events-auto absolute -top-0.5 right-0 z-10 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"

@@ -39,13 +39,13 @@ import { useV4Adapter } from "../../../../data/adapters";
 import styles from "./row-actions.module.css";
 
 const expiresInOptions = [
-  { label: "5 minutes", value: "5m" },
-  { label: "30 minutes", value: "30m" },
-  { label: "1 hour", value: "1h" },
-  { label: "1 day", value: "1d" },
-  { label: "7 days", value: "7d" },
-  { label: "14 days", value: "14d" },
-  { label: "30 days", value: "30d" }
+  { label: "5 分钟", value: "5m" },
+  { label: "30 分钟", value: "30m" },
+  { label: "1 小时", value: "1h" },
+  { label: "1 天", value: "1d" },
+  { label: "7 天", value: "7d" },
+  { label: "14 天", value: "14d" },
+  { label: "30 天", value: "30d" }
 ];
 const ABSOLUTE_VIEW_CEILING = 1000;
 const MAX_RECIPIENTS = 100;
@@ -153,9 +153,9 @@ export function ShareSecretSheet({
       >
         <SheetContent size="md">
           <SheetHeader>
-            <SheetTitle>Share a secret</SheetTitle>
+            <SheetTitle>共享密钥</SheetTitle>
             <SheetDescription>
-              Send this value through an encrypted, expiring link.
+              通过加密且带有效期的链接发送此值。
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
@@ -165,18 +165,18 @@ export function ShareSecretSheet({
                   <Icon name="info" size={20} />
                 </span>
                 <div className={styles.resultTitle}>
-                  {result.url ? "Secret link created" : "Secret link sent"}
+                  {result.url ? "密钥链接已创建" : "密钥链接已发送"}
                 </div>
                 <SmallText muted className={styles.center}>
                   {result.url
-                    ? "Anyone with this link can view the secret within its limits."
-                    : `Each of the ${result.recipients} recipient${result.recipients === 1 ? "" : "s"} gets their own link by email.`}
+                    ? "任何拥有此链接的人均可在限制范围内查看该密钥。"
+                    : `这 ${result.recipients} 位收件人${result.recipients === 1 ? "" : "s"}中的每位都会通过电子邮件收到各自的链接。`}
                 </SmallText>
                 {result.url && (
                   <Input
                     readOnly
                     mono
-                    aria-label="Secret link"
+                    aria-label="密钥链接"
                     value={result.url}
                     trailing={
                       <Button
@@ -187,7 +187,7 @@ export function ShareSecretSheet({
                         icon="copy"
                         onClick={() => copyText(result.url ?? "")}
                       >
-                        Copy link
+                        复制链接
                       </Button>
                     }
                   />
@@ -195,12 +195,12 @@ export function ShareSecretSheet({
                 <div className={styles.resultSummary}>
                   <span>
                     <Icon name="calendar" size="var(--cipher-size-icon-caption)" />
-                    {`Expires ${result.expiresAt}`}
+                    {`过期时间：${result.expiresAt}`}
                   </span>
                   <span>
                     {result.views === "Unlimited"
-                      ? "Unlimited views"
-                      : `${result.views} view${result.views === "1" ? "" : "s"}`}
+                      ? "无限次查看"
+                      : `${result.views} 个视图${result.views === "1" ? "" : "s"}`}
                   </span>
                 </div>
               </div>
@@ -214,14 +214,14 @@ export function ShareSecretSheet({
                 }}
               >
                 <Field
-                  label="Name"
+                  label="名称"
                   optional
-                  description="Visible only to your organization, not the recipient."
+                  description="仅对您的组织可见，接收者不可见。"
                   error={errors.name}
                 >
                   <Input
                     value={form.name}
-                    placeholder="API Key"
+                    placeholder="API 密钥"
                     autoComplete="off"
                     spellCheck={false}
                     invalid={Boolean(errors.name)}
@@ -229,17 +229,17 @@ export function ShareSecretSheet({
                   />
                 </Field>
                 <Field
-                  label="Secret value"
-                  description="Uses the saved value. It cannot be edited here."
+                  label="密钥值"
+                  description="使用已保存的值。此处无法编辑。"
                   error={errors.secret}
                 >
-                  <SecretValue value={value} label="Secret value" copyable={false} />
+                  <SecretValue value={value} label="密钥值" copyable={false} />
                 </Field>
                 {failure && <SmallText className={styles.center}>{failure}</SmallText>}
-                <div className={styles.formLabel}>Expiration</div>
+                <div className={styles.formLabel}>过期时间</div>
                 <Field
-                  label="Expires in"
-                  description={`The link stops working on ${formatExpiry(form.expiresIn)}.`}
+                  label="有效期"
+                  description={`该链接将于 ${formatExpiry(form.expiresIn)} 失效。`}
                 >
                   <Select
                     value={form.expiresIn}
@@ -251,11 +251,11 @@ export function ShareSecretSheet({
                   <AccordionItem value="options">
                     <AccordionTrigger>
                       <span className={styles.accordionTitle}>
-                        More options
+                        更多选项
                         <span className={styles.constraintCount}>
                           {constraints === 0
-                            ? "No constraints"
-                            : `${constraints} constraint${constraints === 1 ? "" : "s"}`}
+                            ? "无约束"
+                            : `${constraints} 项约束${constraints === 1 ? "" : "s"}`}
                         </span>
                       </span>
                     </AccordionTrigger>
@@ -268,11 +268,11 @@ export function ShareSecretSheet({
                             onCheckedChange={(shouldLimitView) => patch({ shouldLimitView })}
                           />
                           <FieldLabel htmlFor="share-limit-views">
-                            Limit how many times it can be viewed
+                            限制可查看次数
                           </FieldLabel>
                         </span>
                         {form.shouldLimitView && (
-                          <Field label="Maximum views" error={errors.viewLimit}>
+                          <Field label="最大查看次数" error={errors.viewLimit}>
                             <Input
                               type="number"
                               min={1}
@@ -283,11 +283,11 @@ export function ShareSecretSheet({
                             />
                           </Field>
                         )}
-                        <Field label="Password" optional error={errors.password}>
+                        <Field label="密码" optional error={errors.password}>
                           <Input
                             type={showPassword ? "text" : "password"}
                             value={form.password}
-                            placeholder="Password"
+                            placeholder="密码"
                             autoComplete="off"
                             spellCheck={false}
                             invalid={Boolean(errors.password)}
@@ -302,12 +302,12 @@ export function ShareSecretSheet({
                                 aria-pressed={showPassword}
                                 onClick={() => setShowPassword(!showPassword)}
                               >
-                                {showPassword ? "Hide password" : "Show password"}
+                                {showPassword ? "隐藏密码" : "显示密码"}
                               </Button>
                             }
                           />
                         </Field>
-                        <div className={styles.formLabel}>Delivery</div>
+                        <div className={styles.formLabel}>投递</div>
                         <span className={styles.toggleLabel}>
                           <Switch
                             id="share-org-only"
@@ -317,7 +317,7 @@ export function ShareSecretSheet({
                             }
                           />
                           <FieldLabel htmlFor="share-org-only">
-                            Limit access to people within organization
+                            仅限组织内人员访问
                           </FieldLabel>
                         </span>
                         <span className={styles.toggleLabel}>
@@ -330,17 +330,17 @@ export function ShareSecretSheet({
                             }
                           />
                           <FieldLabel htmlFor="share-allow-external">
-                            Allow recipients without an Infisical account
+                            允许没有 Infisical 账户的接收者
                           </FieldLabel>
                         </span>
                         <Field
-                          label="Email recipients"
+                          label="邮件收件人"
                           optional
                           error={errors.emails}
                           description={
                             form.allowExternalEmails
-                              ? "Recipients need the password above, not an Infisical account."
-                              : "Recipients must sign in to Infisical to verify their identity."
+                              ? "收件人需要上方密码，无需 Infisical 账户。"
+                              : "收件人必须登录 Infisical 以验证其身份。"
                           }
                         >
                           <Input
@@ -349,12 +349,12 @@ export function ShareSecretSheet({
                             invalid={Boolean(errors.emails)}
                             onChange={(event) => patch({ emails: event.target.value })}
                             trailing={
-                              <Tooltip content="Each recipient gets their own link. Leave this empty to get one link you can share yourself.">
+                              <Tooltip content="每位接收者都会获得独立链接。留空则生成一个由您自行分享的链接。">
                                 <span className={styles.hint}>
                                   <Icon
                                     name="info"
                                     size="var(--cipher-size-icon-small)"
-                                    label="About email recipients"
+                                    label="关于邮件收件人"
                                   />
                                 </span>
                               </Tooltip>
@@ -371,18 +371,18 @@ export function ShareSecretSheet({
           <SheetFooter>
             <Inline gap={8} justify="end">
               {result ? (
-                <Button onClick={() => setResult(undefined)}>Share another secret</Button>
+                <Button onClick={() => setResult(undefined)}>共享另一个密钥</Button>
               ) : (
                 <>
                   <Button type="button" variant="ghost" onClick={requestDiscard}>
-                    Cancel
+                    取消
                   </Button>
                   <Button
                     type="submit"
                     form="share-secret-form"
                     loading={createSharedSecret.isPending}
                   >
-                    Create secret link
+                    创建密钥链接
                   </Button>
                 </>
               )}
@@ -390,7 +390,7 @@ export function ShareSecretSheet({
           </SheetFooter>
         </SheetContent>
       </Sheet>
-      <DiscardChangesAlertDialog {...discardDialogProps} title="Discard secret?" />
+      <DiscardChangesAlertDialog {...discardDialogProps} title="放弃密钥？" />
     </>
   );
 }

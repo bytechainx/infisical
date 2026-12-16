@@ -26,13 +26,13 @@ export const StripeApiKeyRotationParametersFields = () => {
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="secret-rotation-key-name"
-              tooltip="Optional. The name of each key this rotation creates in Stripe. Infisical adds a timestamp to each name so you can tell the old and new key apart. If empty, the name is infisical-managed."
+              tooltip="可选。此轮换在 Stripe 中创建的每个密钥的名称。Infisical 会在每个名称后附加时间戳，以便区分新旧密钥。若留空，名称默认为 infisical-managed。"
             >
-              Key Name
+              密钥名称
             </FieldLabelWithTooltip>
             <Input
               id="secret-rotation-key-name"
-              placeholder="e.g. payments-service"
+              placeholder="例如 payments-service"
               value={value ?? ""}
               onChange={onChange}
             />

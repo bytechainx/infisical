@@ -21,8 +21,8 @@ export const externalImportSources: Record<
   ExternalImportSource,
   { label: string; name: string; icon: string }
 > = {
-  vault: { label: "Import from HashiCorp Vault", name: "Vault", icon: "Vault.png" },
-  doppler: { label: "Import from Doppler", name: "Doppler", icon: "Doppler.png" }
+  vault: { label: "从 HashiCorp Vault 导入", name: "Vault", icon: "Vault.png" },
+  doppler: { label: "从 Doppler 导入", name: "Doppler", icon: "Doppler.png" }
 };
 
 export const useExternalImports = (projectId: string, environments: string[], path: string) => {

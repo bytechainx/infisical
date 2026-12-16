@@ -150,13 +150,13 @@ const settingsSchema = z
     publicUrl: z.string().trim().max(MCP_PUBLIC_URL_MAX_LENGTH),
     pollInterval: z
       .string()
-      .refine((value) => value.trim() !== "", "Poll interval is required")
+      .refine((value) => value.trim() !== "", "必须填写轮询间隔")
       .pipe(
         z.coerce
-          .number({ invalid_type_error: "Poll interval is required" })
-          .int("Poll interval must be a whole number of seconds")
-          .min(10, "Poll interval must be at least 10 seconds")
-          .max(300, "Poll interval must be at most 300 seconds")
+          .number({ invalid_type_error: "必须填写轮询间隔" })
+          .int("轮询间隔必须为整数秒")
+          .min(10, "轮询间隔不能少于 10 秒")
+          .max(300, "轮询间隔不能超过 300 秒")
       )
   })
   .superRefine((data, ctx) => {
@@ -292,17 +292,17 @@ const McpGatewaySettingsDialog = ({
           if (completed.current) onClose();
           else requestDiscard();
         }}
-        title={mcpGateway ? "Edit settings" : "Create MCP gateway"}
-        description="Lets apps like Claude and ChatGPT use your MCP services."
+        title={mcpGateway ? "编辑设置" : "创建 MCP 网关"}
+        description="允许 Claude 和 ChatGPT 等应用使用您的 MCP 服务。"
         completeLabel={mcpGateway ? "Save" : "Create"}
         onComplete={save}
         steps={[
           {
-            title: "Settings",
+            title: "设置",
             validate,
             content: (
               <Stack gap={16}>
-                <Field label="Name" name="name">
+                <Field label="名称" name="name">
                   <Input
                     value={draft.name}
                     maxLength={64}
@@ -310,18 +310,18 @@ const McpGatewaySettingsDialog = ({
                     onChange={(event) => set("name")(event.target.value)}
                   />
                 </Field>
-                <Field label="Description" name="description" optional>
+                <Field label="描述" name="description" optional>
                   <Input
                     value={draft.description}
                     maxLength={256}
-                    placeholder="MCP access for the support team"
+                    placeholder="支持团队的 MCP 访问权限"
                     onChange={(event) => set("description")(event.target.value)}
                   />
                 </Field>
                 <Field
-                  label="Public URL"
+                  label="公开 URL"
                   name="publicUrl"
-                  description="Only the address, with no path. Apps connect at this address plus /mcp."
+                  description="仅填写地址，不含路径。应用将通过此地址加上 /mcp 进行连接。"
                 >
                   <Input
                     mono
@@ -333,9 +333,9 @@ const McpGatewaySettingsDialog = ({
                   />
                 </Field>
                 <Field
-                  label="Poll interval"
+                  label="轮询间隔"
                   name="pollInterval"
-                  description="How often the MCP gateway refreshes its configuration, in seconds."
+                  description="MCP 网关刷新配置的频率（单位：秒）。"
                 >
                   <Input
                     inputMode="numeric"
@@ -355,17 +355,15 @@ const McpGatewaySettingsDialog = ({
       >
         <AlertDialogContent tone="danger" icon={UnplugIcon}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Change public URL?</AlertDialogTitle>
+            <AlertDialogTitle>更改公共 URL？</AlertDialogTitle>
             <AlertDialogDescription>
-              This disconnects the apps connected through the old URL. Running MCP gateways stop
-              serving them at their next poll. Point the new address at the MCP gateway, then
-              members connect their apps again with the new MCP URL.
+              这将断开通过旧 URL 连接的应用。正在运行的 MCP 网关将在下次轮询时停止为其提供服务。请将新地址指向 MCP 网关，随后成员需使用新的 MCP URL 重新连接其应用。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={() => confirmUrlChange?.(true)}>
-              Change URL
+              更改 URL
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -389,26 +387,25 @@ const McpGatewayTokenDialog = ({
     <Dialog open={Boolean(mcpGatewayToken)} onOpenChange={onOpenChange}>
       <DialogContent onInteractOutside={(event) => event.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>MCP gateway token</DialogTitle>
+          <DialogTitle>MCP 网关令牌</DialogTitle>
           <DialogDescription>
-            Start the MCP gateway with this token. You can run it on as many machines as you need.
+            使用此令牌启动 MCP 网关。您可以根据需要在任意多台机器上运行。
           </DialogDescription>
         </DialogHeader>
         <Stack gap={16}>
           <Alert tone="warn">
-            This token is shown only once. It works until you rotate it or revoke the MCP
-            gateway&apos;s access.
+            此令牌仅显示一次。在您轮换令牌或撤销 MCP 网关的访问权限之前，它一直有效。
           </Alert>
-          <CodeBlock code={token} label="MCP gateway token" />
+          <CodeBlock code={token} label="MCP 网关令牌" />
           <Tabs defaultValue="cli">
-            <TabsList aria-label="Deployment target">
+            <TabsList aria-label="部署目标">
               <TabsTrigger value="cli">CLI</TabsTrigger>
               <TabsTrigger value="systemd">systemd</TabsTrigger>
               <TabsTrigger value="docker">Docker</TabsTrigger>
               <TabsTrigger value="kubernetes">Kubernetes</TabsTrigger>
             </TabsList>
             <TabsContent value="cli">
-              <CodeBlock code={cliCommand(token, siteUrl)} label="Command" />
+              <CodeBlock code={cliCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="systemd">
               <Stack gap={8}>
@@ -423,24 +420,22 @@ const McpGatewayTokenDialog = ({
               </Stack>
             </TabsContent>
             <TabsContent value="docker">
-              <CodeBlock code={dockerCommand(token, siteUrl)} label="Command" />
+              <CodeBlock code={dockerCommand(token, siteUrl)} label="命令" />
             </TabsContent>
             <TabsContent value="kubernetes">
-              <CodeBlock code={kubernetesManifest(token, siteUrl)} label="Manifest" />
+              <CodeBlock code={kubernetesManifest(token, siteUrl)} label="清单" />
             </TabsContent>
           </Tabs>
           <Text>
-            Point <Code>{mcpGatewayToken?.mcpGateway.publicUrl}</Code> at port 17324 on this
-            machine. It shows Healthy once it connects.
+            点 <Code>{mcpGatewayToken?.mcpGateway.publicUrl}</Code> 位于本机的 17324 端口。连接成功后将显示为“健康”。
           </Text>
           <Meta mono={false}>
-            Serve TLS with <Code>--tls-cert</Code> and <Code>--tls-key</Code>, or put a TLS
-            terminator in front and pass <Code>--tls-enabled=false</Code>.
+            使用以下方式提供 TLS <Code>--tls-cert</Code> 和 <Code>--tls-key</Code>，或者在前端部署 TLS 终结器并传递 <Code>--tls-enabled=false</Code>.
           </Meta>
         </Stack>
         <DialogFooter>
           <Button variant="primary" onClick={() => onOpenChange(false)}>
-            Done
+            完成
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -456,19 +451,19 @@ type TConfirm = {
 const CONFIRM_COPY = {
   rotate: {
     title: (name: string) => `Rotate the token for ${name}?`,
-    description: "The current token stops working. Restart the MCP gateway with the new token.",
+    description: "当前令牌将停止工作。请使用新令牌重启 MCP 网关。",
     action: "Rotate"
   },
   revoke: {
     title: (name: string) => `Revoke ${name}?`,
     description:
-      "Apps connected through this MCP gateway stop working. To bring it back, rotate its token.",
+      "通过此 MCP 网关连接的应用将停止工作。如需恢复，请轮换其令牌。",
     action: "Revoke access"
   },
   delete: {
     title: (name: string) => `Delete ${name}?`,
     description:
-      "This disconnects the apps connected through this MCP gateway, and members connect them again through another MCP gateway. Running MCP gateways stop serving them at their next poll. This cannot be undone.",
+      "这将断开通过此 MCP 网关连接的应用，成员需通过其他 MCP 网关重新连接。正在运行的 MCP 网关将在下次轮询时停止为其提供服务。此操作无法撤销。",
     action: "Delete"
   }
 };
@@ -488,20 +483,20 @@ const McpGatewayMenu = ({
     {canIssueTokens && (
       <DropdownMenuItem onSelect={() => onConfirm("rotate")}>
         <Icon icon={RefreshCwIcon} />
-        Rotate MCP gateway token
+        轮换 MCP 网关令牌
       </DropdownMenuItem>
     )}
     {canIssueTokens && (canRevoke || canDelete) && <DropdownMenuSeparator />}
     {canRevoke && (
       <DropdownMenuItem variant="destructive" onSelect={() => onConfirm("revoke")}>
         <Icon icon={BanIcon} />
-        Revoke access
+        撤销访问
       </DropdownMenuItem>
     )}
     {canDelete && (
       <DropdownMenuItem variant="destructive" onSelect={() => onConfirm("delete")}>
         <Icon name="trash" />
-        Delete MCP gateway
+        删除 MCP 网关
       </DropdownMenuItem>
     )}
   </>
@@ -547,7 +542,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
   const columns: DataTableColumn<TAgentVaultMcpGateway>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -562,7 +557,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 136,
       render: (mcpGateway) => <ProxyStatus proxy={mcpGateway} />
     },
@@ -578,7 +573,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
           </Meta>
           <CopyButton
             value={mcpGateway.mcpUrl}
-            label="Copy MCP URL"
+            label="复制 MCP URL"
             failure="Couldn't copy the MCP URL"
           />
         </Inline>
@@ -588,7 +583,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
       ? [
           {
             id: "createdAt",
-            header: "Created",
+            header: "已创建",
             sortable: true,
             width: 128,
             render: (mcpGateway: TAgentVaultMcpGateway) =>
@@ -605,7 +600,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
           inline: showsSettings
             ? [
                 {
-                  label: "Edit settings",
+                  label: "编辑设置",
                   icon: "pencil",
                   onSelect: (mcpGateway) => setDialog({ mcpGateway })
                 }
@@ -649,19 +644,19 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
     <>
       <Stack gap={24}>
         <PageHeader
-          title="MCP gateways"
-          description="Manage the MCP gateways that let agents access your MCP services via one URL."
+          title="MCP 网关"
+          description="管理让 Agent 通过单个 URL 访问您的 MCP 服务的 MCP 网关。"
           badges={<DocumentationLink href={AgentVaultDocs.mcpGateways} subject="MCP gateways" />}
           actions={
             canCreate ? (
               <Button variant="accent" icon="plus" onClick={() => setDialog({})}>
-                Create MCP gateway
+                创建 MCP 网关
               </Button>
             ) : undefined
           }
         />
         <DataTable
-          label="MCP gateways"
+          label="MCP 网关"
           rows={mcpGateways}
           columns={columns}
           loading={isPending || isPermissionPending}
@@ -678,16 +673,16 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
               size="sm"
               media="bare"
               icon="globe"
-              title="No MCP gateways yet"
+              title="暂无 MCP 网关"
               description={
                 canCreate
-                  ? "Create an MCP gateway and start it where apps can reach it."
-                  : "Ask an admin to set one up."
+                  ? "创建 MCP 网关并在应用可访问的位置启动它。"
+                  : "请联系管理员进行设置。"
               }
               actions={
                 canCreate ? (
                   <Button variant="outline" icon="plus" onClick={() => setDialog({})}>
-                    Create MCP gateway
+                    创建 MCP 网关
                   </Button>
                 ) : undefined
               }
@@ -696,7 +691,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
           pagination={
             totalCount > 0 ? (
               <Pagination
-                label="MCP gateway pages"
+                label="MCP 网关页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}
@@ -745,7 +740,7 @@ const McpGateways = ({ projectId }: { projectId: string }) => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               loading={isConfirmPending}
@@ -767,7 +762,7 @@ export const AgentVaultMcpGatewaysPage = () => {
   const { projectId } = useParams({ from: route });
   return (
     <TooltipProvider>
-      <PageTitle title="MCP gateways" />
+      <PageTitle title="MCP 网关" />
       <McpGateways key={projectId} projectId={projectId} />
     </TooltipProvider>
   );

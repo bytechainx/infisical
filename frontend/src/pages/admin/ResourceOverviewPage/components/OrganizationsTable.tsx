@@ -186,7 +186,7 @@ const ViewMembersModalContent = ({
       });
 
       createNotification({
-        text: "Successfully resent org invitation",
+        text: "组织邀请已重新发送",
         type: "success"
       });
     } finally {
@@ -201,10 +201,10 @@ const ViewMembersModalContent = ({
           <SearchIcon />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label="Search organization members"
+          aria-label="搜索组织成员"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search members..."
+          placeholder="搜索成员..."
         />
       </InputGroup>
       {Boolean(filteredMembers.length) && (
@@ -219,11 +219,11 @@ const ViewMembersModalContent = ({
             <TableRow>
               <TableHead className="w-1/3 border-none bg-container p-0">
                 <div className="flex h-12 w-full items-center border-b border-border px-3 py-2.5">
-                  Name
+                  名称
                   <IconButton
                     variant="ghost"
                     className={`ml-2 ${orderBy === MembersOrderBy.Name ? "" : "opacity-30"}`}
-                    aria-label="sort"
+                    aria-label="排序"
                     onClick={() => handleSort(MembersOrderBy.Name)}
                   >
                     {orderDirection === OrderByDirection.DESC && orderBy === MembersOrderBy.Name ? (
@@ -236,11 +236,11 @@ const ViewMembersModalContent = ({
               </TableHead>
               <TableHead className="w-1/3 border-none bg-container p-0">
                 <div className="flex h-12 w-full items-center border-b border-border px-3 py-2.5">
-                  Email
+                  邮箱
                   <IconButton
                     variant="ghost"
                     className={`ml-2 ${orderBy === MembersOrderBy.Email ? "" : "opacity-30"}`}
-                    aria-label="sort"
+                    aria-label="排序"
                     onClick={() => handleSort(MembersOrderBy.Email)}
                   >
                     {orderDirection === OrderByDirection.DESC &&
@@ -254,7 +254,7 @@ const ViewMembersModalContent = ({
               </TableHead>
               <TableHead className="w-1/4 border-none bg-container p-0">
                 <div className="flex h-12 w-full items-center border-b border-border px-3 py-2.5">
-                  Role
+                  角色
                 </div>
               </TableHead>
               <TableHead className="w-5 border-none bg-container p-0">
@@ -273,7 +273,7 @@ const ViewMembersModalContent = ({
                   <TableCell className="max-w-0">
                     <div className="flex items-center">
                       <p className="truncate">
-                        {name ?? <span className="text-muted">Not Set</span>}
+                        {name ?? <span className="text-muted">未设置</span>}
                       </p>
                     </div>
                   </TableCell>
@@ -296,7 +296,7 @@ const ViewMembersModalContent = ({
                             }}
                           >
                             <MailIcon />
-                            Resend Invite
+                            重新发送邀请
                           </Button>
                         )}
                     </div>
@@ -311,7 +311,7 @@ const ViewMembersModalContent = ({
                               <CircleQuestionMarkIcon />
                             </Badge>
                           </TooltipTrigger>
-                          <TooltipContent>This member has a custom role assigned.</TooltipContent>
+                          <TooltipContent>此成员已分配自定义角色。</TooltipContent>
                         </Tooltip>
                       ) : (
                         <Badge isTruncatable variant="neutral">
@@ -324,7 +324,7 @@ const ViewMembersModalContent = ({
                     <div className="flex justify-end">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <IconButton aria-label="Options" size="xs" variant="ghost">
+                          <IconButton aria-label="选项" size="xs" variant="ghost">
                             <EllipsisVerticalIcon />
                           </IconButton>
                         </DropdownMenuTrigger>
@@ -340,7 +340,7 @@ const ViewMembersModalContent = ({
                             }
                           >
                             <UserMinusIcon />
-                            Remove From Organization
+                            从组织中移除
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() =>
@@ -350,7 +350,7 @@ const ViewMembersModalContent = ({
                             }
                           >
                             <UserXIcon />
-                            Delete User
+                            删除用户
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -365,7 +365,7 @@ const ViewMembersModalContent = ({
       {!filteredMembers.length && (
         <V3TableEmptyState
           title={
-            members.length ? "No organization users match search..." : "No organization users found"
+            members.length ? "没有符合搜索条件的组织用户..." : "未找到组织用户"
           }
           icon={UsersIcon}
         />
@@ -407,8 +407,8 @@ const ViewMembersModal = ({
         className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden sm:max-w-4xl"
       >
         <DialogHeader>
-          <DialogTitle>Organization Members</DialogTitle>
-          <DialogDescription>View the members of the organization.</DialogDescription>
+          <DialogTitle>组织成员</DialogTitle>
+          <DialogDescription>查看组织成员。</DialogDescription>
         </DialogHeader>
         <ViewMembersModalContent popUp={popUp} handlePopUpOpen={handlePopUpOpen} />
       </DialogContent>
@@ -497,7 +497,7 @@ const OrganizationsPanelTable = ({
     });
 
     createNotification({
-      text: "Successfully joined organization",
+      text: "已成功加入组织",
       type: "success"
     });
   };
@@ -509,10 +509,10 @@ const OrganizationsPanelTable = ({
           <SearchIcon />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label="Search organizations"
+          aria-label="搜索组织"
           value={searchOrganizationsFilter}
           onChange={(e) => setSearchOrganizationsFilter(e.target.value)}
-          placeholder="Search organizations..."
+          placeholder="搜索组织..."
         />
       </InputGroup>
       <div className="mt-4">
@@ -520,9 +520,9 @@ const OrganizationsPanelTable = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-1/2">Name</TableHead>
-                <TableHead className="w-1/3">Members</TableHead>
-                <TableHead className="w-1/3">Projects</TableHead>
+                <TableHead className="w-1/2">名称</TableHead>
+                <TableHead className="w-1/3">成员</TableHead>
+                <TableHead className="w-1/3">项目</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -539,7 +539,7 @@ const OrganizationsPanelTable = ({
                           {org.name ? (
                             <p className="truncate">{org.name}</p>
                           ) : (
-                            <span className="text-muted">Not Set</span>
+                            <span className="text-muted">未设置</span>
                           )}
                         </div>
                       </TableCell>
@@ -557,9 +557,9 @@ const OrganizationsPanelTable = ({
                             <TooltipTrigger asChild>
                               <EyeIcon className="mr-1.5 size-4 text-accent" />
                             </TooltipTrigger>
-                            <TooltipContent>View Members</TooltipContent>
+                            <TooltipContent>查看成员</TooltipContent>
                           </Tooltip>
-                          {org.members.length} {org.members.length === 1 ? "Member" : "Members"}
+                          {org.members.length} {org.members.length === 1 ? "成员" : "成员"}
                           {!org.members.some(
                             (member) =>
                               member.role === OrgMembershipRole.Admin &&
@@ -570,14 +570,14 @@ const OrganizationsPanelTable = ({
                                 <TriangleAlertIcon className="ml-1.5 size-4 text-warning" />
                               </TooltipTrigger>
                               <TooltipContent>
-                                No admins have accepted their invitations.
+                                尚无管理员接受邀请。
                               </TooltipContent>
                             </Tooltip>
                           )}
                         </button>
                       </TableCell>
                       <TableCell className="w-1/3">
-                        {org.projects.length} {org.projects.length === 1 ? "Project" : "Projects"}
+                        {org.projects.length} {org.projects.length === 1 ? "项目" : "项目"}
                       </TableCell>
                       <TableCell variant="action">
                         <div className="flex items-center justify-end gap-1">
@@ -588,12 +588,12 @@ const OrganizationsPanelTable = ({
                                   <UserCheckIcon className="size-4 text-muted" />
                                 </div>
                               </TooltipTrigger>
-                              <TooltipContent>You are a member of this organization</TooltipContent>
+                              <TooltipContent>您是此组织的成员</TooltipContent>
                             </Tooltip>
                           )}
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Options" size="xs" variant="ghost">
+                              <IconButton aria-label="选项" size="xs" variant="ghost">
                                 <EllipsisVerticalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -606,7 +606,7 @@ const OrganizationsPanelTable = ({
                                   }}
                                 >
                                   <UserPlusIcon />
-                                  Join Organization
+                                  加入组织
                                 </DropdownMenuItem>
                               )}
                               <DropdownMenuItem
@@ -620,7 +620,7 @@ const OrganizationsPanelTable = ({
                                 variant="danger"
                               >
                                 <Trash2Icon />
-                                Delete Organization
+                                删除组织
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -633,7 +633,7 @@ const OrganizationsPanelTable = ({
           </Table>
         )}
         {!isPending && isEmpty && (
-          <V3TableEmptyState title="No organizations found" icon={Building2Icon} />
+          <V3TableEmptyState title="未找到组织" icon={Building2Icon} />
         )}
         {!isPending && totalCount > 0 && (
           <Pagination
@@ -674,7 +674,7 @@ export const OrganizationsTable = () => {
     await deleteOrganization(orgId);
     createNotification({
       type: "success",
-      text: "Successfully deleted organization"
+      text: "成功删除组织"
     });
 
     handlePopUpClose("deleteOrganization");
@@ -693,7 +693,7 @@ export const OrganizationsTable = () => {
     await deleteOrganizationMembership({ organizationId: orgId, membershipId });
     createNotification({
       type: "success",
-      text: "Successfully removed user from organization"
+      text: "已成功将用户从组织中移除"
     });
 
     handlePopUpClose("viewMembers");
@@ -710,7 +710,7 @@ export const OrganizationsTable = () => {
     await deleteUser(userId);
     createNotification({
       type: "success",
-      text: "Successfully deleted user"
+      text: "用户删除成功"
     });
 
     handlePopUpClose("viewMembers");
@@ -720,12 +720,12 @@ export const OrganizationsTable = () => {
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Organizations</CardTitle>
-        <CardDescription>Manage, join and view organizations across your instance.</CardDescription>
+        <CardTitle>组织</CardTitle>
+        <CardDescription>管理、加入和查看您实例中的所有组织。</CardDescription>
         <CardAction>
           <Button variant="neutral" onClick={() => handlePopUpOpen("createOrganization")}>
             <PlusIcon />
-            Add Organization
+            添加组织
           </Button>
         </CardAction>
       </CardHeader>
@@ -739,30 +739,22 @@ export const OrganizationsTable = () => {
       <ConfirmActionDialog
         isOpen={popUp.deleteOrganization.isOpen}
         confirmationKey="delete"
-        title={`Are you sure you want to delete organization ${
-          (popUp?.deleteOrganization?.data as { orgName: string })?.orgName || ""
-        }?`}
+        title={`确定要删除组织 ${(popUp?.deleteOrganization?.data as { orgName: string })?.orgName || ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteOrganization", isOpen)}
         onConfirm={handleDeleteOrganization}
       />
       <ConfirmActionDialog
         isOpen={popUp.deleteOrganizationMembership.isOpen}
         confirmationKey="delete"
-        title={`Are you sure you want to remove ${
-          (popUp?.deleteOrganizationMembership?.data as { username: string })?.username || ""
-        } from organization ${
-          (popUp?.deleteOrganizationMembership?.data as { orgName: string })?.orgName || ""
-        }?`}
+        title={`确定要从组织 ${(popUp?.deleteOrganizationMembership?.data as { orgName: string })?.orgName || ""} 中移除 ${(popUp?.deleteOrganizationMembership?.data as { username: string })?.username || ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteOrganizationMembership", isOpen)}
-        description="The user will lose access to this organization. You can add them again later."
+        description="该用户将失去对此组织的访问权限。您可以稍后重新添加该用户。"
         onConfirm={handleDeleteOrganizationMembership}
       />
       <ConfirmActionDialog
         isOpen={popUp.deleteUser.isOpen}
         confirmationKey="delete"
-        title={`Are you sure you want to delete user ${
-          (popUp?.deleteUser?.data as { username: string })?.username || ""
-        }?`}
+        title={`确定要删除用户 ${(popUp?.deleteUser?.data as { username: string })?.username || ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteUser", isOpen)}
         onConfirm={handleDeleteUser}
       />

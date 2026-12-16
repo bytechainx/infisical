@@ -77,11 +77,11 @@ export const HsmConnectorOverviewSection = ({
   return (
     <Card className="w-full">
       <CardHeader className="border-b">
-        <CardTitle>Details</CardTitle>
+        <CardTitle>详情</CardTitle>
         <CardAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton variant="ghost" size="xs" aria-label="Connector options">
+              <IconButton variant="ghost" size="xs" aria-label="连接器选项">
                 <MoreHorizontalIcon className="size-4" />
               </IconButton>
             </DropdownMenuTrigger>
@@ -93,7 +93,7 @@ export const HsmConnectorOverviewSection = ({
                 }}
               >
                 {isMenuIdCopied ? <CheckIcon /> : <CopyIcon />}
-                Copy Connector ID
+                复制连接器 ID
               </DropdownMenuItem>
               <ProjectPermissionCan
                 I={ProjectPermissionHsmConnectorActions.Test}
@@ -102,7 +102,7 @@ export const HsmConnectorOverviewSection = ({
                 {(canTest) => (
                   <DropdownMenuItem isDisabled={!canTest || isTesting} onClick={onTest}>
                     <CheckCircle2Icon />
-                    {isTesting ? "Verifying..." : "Verify"}
+                    {isTesting ? "Verifying..." : "验证"}
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -113,7 +113,7 @@ export const HsmConnectorOverviewSection = ({
                 {(canEdit) => (
                   <DropdownMenuItem isDisabled={!canEdit} onClick={onEdit}>
                     <PencilIcon />
-                    Edit Details
+                    编辑详情
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -124,7 +124,7 @@ export const HsmConnectorOverviewSection = ({
                 {(canDelete) => (
                   <DropdownMenuItem variant="danger" isDisabled={!canDelete} onClick={onDelete}>
                     <Trash2Icon />
-                    Delete Connector
+                    删除连接器
                   </DropdownMenuItem>
                 )}
               </ProjectPermissionCan>
@@ -135,12 +135,12 @@ export const HsmConnectorOverviewSection = ({
       <CardContent>
         <DetailGroup>
           <Detail>
-            <DetailLabel>Name</DetailLabel>
+            <DetailLabel>名称</DetailLabel>
             <DetailValue>{connector.name}</DetailValue>
           </Detail>
 
           <Detail>
-            <DetailLabel>Connector ID</DetailLabel>
+            <DetailLabel>连接器 ID</DetailLabel>
             <DetailValue className="flex items-center gap-x-1">
               <span className="break-all">{connector.id}</span>
               <Tooltip>
@@ -148,7 +148,7 @@ export const HsmConnectorOverviewSection = ({
                   <IconButton
                     variant="ghost"
                     size="xs"
-                    aria-label="Copy connector ID"
+                    aria-label="复制连接器 ID"
                     onClick={async () => {
                       if (!(await copyToClipboardOrNotify(connector.id))) return;
                       setCopyText("Copied");
@@ -157,36 +157,36 @@ export const HsmConnectorOverviewSection = ({
                     {isCopying ? <CheckIcon /> : <CopyIcon />}
                   </IconButton>
                 </TooltipTrigger>
-                <TooltipContent>{isCopying ? "Copied" : "Copy ID to clipboard"}</TooltipContent>
+                <TooltipContent>{isCopying ? "已复制" : "复制 ID 到剪贴板"}</TooltipContent>
               </Tooltip>
             </DetailValue>
           </Detail>
 
           {connector.description && (
             <Detail>
-              <DetailLabel>Description</DetailLabel>
+              <DetailLabel>描述</DetailLabel>
               <DetailValue>{connector.description}</DetailValue>
             </Detail>
           )}
 
           <Detail>
-            <DetailLabel>Reached from</DetailLabel>
+            <DetailLabel>可达自</DetailLabel>
             <DetailValue>{reachedFromLabel}</DetailValue>
           </Detail>
 
           <Detail>
-            <DetailLabel>Slot label</DetailLabel>
+            <DetailLabel>插槽标签</DetailLabel>
             <DetailValue>{connector.slotLabel}</DetailValue>
           </Detail>
 
           <Detail>
-            <DetailLabel>Key label prefix</DetailLabel>
+            <DetailLabel>密钥标签前缀</DetailLabel>
             <DetailValue>{connector.keyNamePrefix || "-"}</DetailValue>
           </Detail>
 
           {connector.createdAt && (
             <Detail>
-              <DetailLabel>Created</DetailLabel>
+              <DetailLabel>已创建</DetailLabel>
               <DetailValue>
                 {format(new Date(connector.createdAt), "MMM d, yyyy 'at' h:mm a")}
               </DetailValue>
@@ -195,7 +195,7 @@ export const HsmConnectorOverviewSection = ({
 
           {connector.updatedAt && (
             <Detail>
-              <DetailLabel>Last updated</DetailLabel>
+              <DetailLabel>最后更新</DetailLabel>
               <DetailValue>
                 {format(new Date(connector.updatedAt), "MMM d, yyyy 'at' h:mm a")}
               </DetailValue>

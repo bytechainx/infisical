@@ -55,7 +55,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "OpenAI",
     image: "OpenAIWhite.png",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Chat and models from OpenAI.",
+    description: "来自 OpenAI 的对话与模型。",
     hostPattern: "api.openai.com",
     aliases: ["gpt", "chatgpt"],
     credential: { type: AgentVaultCredentialType.Bearer }
@@ -65,7 +65,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Anthropic",
     image: "Anthropic.png",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Claude models from Anthropic.",
+    description: "来自 Anthropic 的 Claude 模型。",
     hostPattern: "api.anthropic.com",
     aliases: ["claude"],
     credential: {
@@ -79,7 +79,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Google Gemini",
     image: "Gemini.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Google's Gemini models.",
+    description: "Google 的 Gemini 模型。",
     hostPattern: "generativelanguage.googleapis.com",
     aliases: ["google", "bard", "vertex"],
     credential: {
@@ -93,7 +93,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Mistral AI",
     image: "Mistral.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Chat and embedding models from Mistral.",
+    description: "来自 Mistral 的对话与嵌入模型。",
     hostPattern: "api.mistral.ai",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -102,7 +102,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Cohere",
     image: "Cohere.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Cohere's language models.",
+    description: "Cohere 语言模型。",
     hostPattern: "api.cohere.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -111,7 +111,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Groq",
     image: "Groq.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Fast model inference from Groq.",
+    description: "来自 Groq 的快速模型推理。",
     hostPattern: "api.groq.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -120,7 +120,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Perplexity",
     image: "Perplexity.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Perplexity's answer engine.",
+    description: "Perplexity 问答引擎。",
     hostPattern: "api.perplexity.ai",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -129,7 +129,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "OpenRouter",
     image: "OpenRouter.png",
     category: AgentVaultTemplateCategory.Llm,
-    description: "One key for many AI models.",
+    description: "一个密钥访问多种 AI 模型。",
     hostPattern: "openrouter.ai",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -138,7 +138,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Together AI",
     image: "Together.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Open models on Together AI.",
+    description: "Together AI 上的开放模型。",
     hostPattern: "api.together.ai, api.together.xyz",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -147,7 +147,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "DeepSeek",
     image: "DeepSeek.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "DeepSeek's chat and reasoning models.",
+    description: "DeepSeek 的对话和推理模型。",
     hostPattern: "api.deepseek.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -156,7 +156,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "xAI (Grok)",
     image: "xAI.svg",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Grok models from xAI.",
+    description: "来自 xAI 的 Grok 模型。",
     hostPattern: "api.x.ai",
     aliases: ["grok"],
     credential: { type: AgentVaultCredentialType.Bearer }
@@ -166,7 +166,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Fireworks AI",
     image: "Fireworks.png",
     category: AgentVaultTemplateCategory.Llm,
-    description: "Fast open-model inference.",
+    description: "快速开源模型推理。",
     hostPattern: "api.fireworks.ai",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -175,7 +175,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Stripe",
     image: "Stripe.svg",
     category: AgentVaultTemplateCategory.Payments,
-    description: "Payments and billing.",
+    description: "付款与账单。",
     hostPattern: "api.stripe.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -184,7 +184,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Twilio",
     image: "Twilio.svg",
     category: AgentVaultTemplateCategory.Communication,
-    description: "SMS, voice, and messaging.",
+    description: "SMS、语音和消息服务。",
     hostPattern: "api.twilio.com",
     credential: { type: AgentVaultCredentialType.Basic }
   },
@@ -193,7 +193,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "SendGrid",
     image: "SendGrid.png",
     category: AgentVaultTemplateCategory.Communication,
-    description: "Send transactional email.",
+    description: "发送事务性邮件。",
     hostPattern: "api.sendgrid.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -202,7 +202,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Resend",
     image: "Resend.svg",
     category: AgentVaultTemplateCategory.Communication,
-    description: "Email built for developers.",
+    description: "专为开发者打造的电子邮件服务。",
     hostPattern: "api.resend.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -211,7 +211,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Slack",
     image: "Slack.svg",
     category: AgentVaultTemplateCategory.Communication,
-    description: "Post messages and build Slack apps.",
+    description: "发送消息并构建 Slack 应用。",
     hostPattern: "slack.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -220,7 +220,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Discord",
     image: "Discord.svg",
     category: AgentVaultTemplateCategory.Communication,
-    description: "Build and run Discord bots.",
+    description: "构建并运行 Discord 机器人。",
     hostPattern: "discord.com",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -233,7 +233,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "GitHub",
     image: "GitHub.png",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "Repos, issues, and more on GitHub.",
+    description: "GitHub 上的仓库、Issue 等资源。",
     // Git over HTTPS only accepts the token as a Basic password, and the API takes Basic too, so one
     // credential covers both.
     hostPattern: "api.github.com, github.com, uploads.github.com, raw.githubusercontent.com",
@@ -244,7 +244,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "GitLab",
     image: "GitLab.png",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "Repos and pipelines on GitLab.",
+    description: "GitLab 上的仓库与流水线。",
     hostPattern: "gitlab.com",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -257,7 +257,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Vercel",
     image: "Vercel.png",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "Deploys and the Vercel API.",
+    description: "部署与 Vercel API。",
     hostPattern: "api.vercel.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -266,7 +266,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Cloudflare",
     image: "Cloudflare.png",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "DNS, CDN, and the Cloudflare API.",
+    description: "DNS、CDN 和 Cloudflare API。",
     hostPattern: "api.cloudflare.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -275,7 +275,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Supabase",
     image: "Supabase.png",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "Postgres, auth, and storage.",
+    description: "Postgres、身份认证与存储。",
     hostPattern: "<your-project>.supabase.co",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -288,7 +288,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "npm",
     image: "NPM.svg",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "The npm package registry.",
+    description: "npm 包注册表。",
     hostPattern: "registry.npmjs.org",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -297,7 +297,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "GitHub Packages",
     image: "GitHub.png",
     category: AgentVaultTemplateCategory.DeveloperTools,
-    description: "GitHub's npm package registry.",
+    description: "GitHub 的 npm 包注册表。",
     hostPattern: "npm.pkg.github.com",
     aliases: ["npm", "packages"],
     credential: { type: AgentVaultCredentialType.Bearer }
@@ -307,7 +307,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Datadog",
     image: "Datadog.png",
     category: AgentVaultTemplateCategory.Monitoring,
-    description: "Monitoring and analytics.",
+    description: "监控与分析。",
     hostPattern: "api.datadoghq.com",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -320,7 +320,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Sentry",
     image: "Sentry.svg",
     category: AgentVaultTemplateCategory.Monitoring,
-    description: "Error and performance monitoring.",
+    description: "错误与性能监控。",
     hostPattern: "sentry.io",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -329,7 +329,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "PagerDuty",
     image: "PagerDuty.svg",
     category: AgentVaultTemplateCategory.Monitoring,
-    description: "On-call and incident management.",
+    description: "值班与事件管理。",
     hostPattern: "api.pagerduty.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -338,7 +338,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Linear",
     image: "Linear.svg",
     category: AgentVaultTemplateCategory.Productivity,
-    description: "Issue tracking and project management.",
+    description: "问题跟踪与项目管理。",
     hostPattern: "api.linear.app",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -351,7 +351,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Notion",
     image: "Notion.svg",
     category: AgentVaultTemplateCategory.Productivity,
-    description: "Notion workspace and docs.",
+    description: "Notion 工作空间与文档。",
     hostPattern: "api.notion.com",
     credential: { type: AgentVaultCredentialType.Bearer }
   },
@@ -360,7 +360,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Jira",
     image: "Jira.svg",
     category: AgentVaultTemplateCategory.Productivity,
-    description: "Atlassian Jira issue tracking.",
+    description: "Atlassian Jira 问题追踪。",
     hostPattern: "<your-tenant>.atlassian.net",
     credential: { type: AgentVaultCredentialType.Basic }
   },
@@ -369,7 +369,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Google Workspace",
     image: "Google Workspace.svg",
     category: AgentVaultTemplateCategory.Productivity,
-    description: "Gmail, Calendar, Sheets, and Drive.",
+    description: "Gmail、Calendar、Sheets 和 Drive。",
     hostPattern: "gmail.googleapis.com, sheets.googleapis.com, www.googleapis.com",
     aliases: ["workspace", "gsuite", "gmail", "calendar", "sheets", "drive", "gdrive"],
     credential: { type: AgentVaultCredentialType.Bearer }
@@ -379,7 +379,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Postmark",
     image: "Postmark.png",
     category: AgentVaultTemplateCategory.Communication,
-    description: "Transactional email.",
+    description: "事务性电子邮件。",
     hostPattern: "api.postmarkapp.com",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -392,7 +392,7 @@ const HTTP_TEMPLATES: Omit<AgentVaultHttpTemplate, "serviceType">[] = [
     name: "Shopify",
     image: "Shopify.svg",
     category: AgentVaultTemplateCategory.Commerce,
-    description: "Shopify e-commerce API.",
+    description: "Shopify 电子商务 API。",
     hostPattern: "<your-store>.myshopify.com",
     credential: {
       type: AgentVaultCredentialType.Bearer,
@@ -413,7 +413,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "github-mcp",
     name: "GitHub MCP",
     image: "GitHub.png",
-    description: "Repos, issues, and pull requests as MCP tools.",
+    description: "将仓库、Issue 和 Pull Request 作为 MCP 工具。",
     serverUrl: "https://api.githubcopilot.com/mcp/",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["github", "mcp"],
@@ -424,7 +424,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "linear-mcp",
     name: "Linear MCP",
     image: "Linear.svg",
-    description: "Issues and projects as MCP tools.",
+    description: "将问题和项目作为 MCP 工具。",
     serverUrl: "https://mcp.linear.app/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["linear", "mcp"],
@@ -435,7 +435,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "notion-mcp",
     name: "Notion MCP",
     image: "Notion.svg",
-    description: "Pages and databases as MCP tools.",
+    description: "将页面和数据库作为 MCP 工具。",
     serverUrl: "https://mcp.notion.com/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["notion", "mcp"],
@@ -446,7 +446,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "sentry-mcp",
     name: "Sentry MCP",
     image: "Sentry.svg",
-    description: "Issues and errors as MCP tools.",
+    description: "将问题和错误作为 MCP 工具。",
     serverUrl: "https://mcp.sentry.dev/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["sentry", "mcp"],
@@ -457,7 +457,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "atlassian-mcp",
     name: "Atlassian MCP",
     image: "Atlassian.svg",
-    description: "Jira issues and Confluence pages as MCP tools.",
+    description: "将 Jira 问题和 Confluence 页面作为 MCP 工具。",
     serverUrl: "https://mcp.atlassian.com/v2/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["atlassian", "jira", "confluence", "mcp"],
@@ -468,7 +468,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "granola-mcp",
     name: "Granola MCP",
     image: "Granola.png",
-    description: "Meeting notes and transcripts as MCP tools.",
+    description: "将会议纪要和文字记录作为 MCP 工具。",
     serverUrl: "https://mcp.granola.ai/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["granola", "mcp"],
@@ -479,7 +479,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "wispr-flow-mcp",
     name: "Wispr Flow MCP",
     image: "Wispr Flow.png",
-    description: "Notetaker meetings and transcripts as MCP tools.",
+    description: "将 Notetaker 会议和转录文本作为 MCP 工具。",
     serverUrl: "https://api.wisprflow.ai/connect/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["wispr", "flow", "mcp"],
@@ -490,7 +490,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "posthog-mcp",
     name: "PostHog MCP",
     image: "PostHog.svg",
-    description: "Insights, feature flags, and errors as MCP tools.",
+    description: "将洞察、功能开关和错误作为 MCP 工具。",
     serverUrl: "https://mcp.posthog.com/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["posthog", "mcp"],
@@ -501,7 +501,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "crustdata-mcp",
     name: "Crustdata MCP",
     image: "Crustdata.png",
-    description: "Company and people data as MCP tools.",
+    description: "将公司与人员数据作为 MCP 工具。",
     serverUrl: "https://install.crustdata.com/mcp",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["crustdata", "mcp"],
@@ -512,7 +512,7 @@ export const AGENT_VAULT_MCP_TEMPLATES: AgentVaultMcpTemplate[] = [
     key: "ashby-mcp",
     name: "Ashby MCP",
     image: "Ashby.png",
-    description: "Candidates, jobs, and interviews as MCP tools.",
+    description: "将候选人、职位和面试作为 MCP 工具提供。",
     serverUrl: "https://mcp.ashbyhq.com/mcp/v1",
     transport: AgentVaultMcpTransport.StreamableHttp,
     aliases: ["ashby", "mcp"],

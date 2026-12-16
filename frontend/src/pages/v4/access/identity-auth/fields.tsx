@@ -209,7 +209,7 @@ export const DurationField = ({
       />
       <OptionSelect
         id={`${name}-unit`}
-        label={`${label} unit`}
+        label={`${label} 个单位`}
         value={unit}
         options={options}
         disabledReason={unitDisabledReason}
@@ -270,7 +270,7 @@ export const PairsField = ({
               iconOnly
               onClick={() => onChange(pairs.filter((_, i) => i !== index))}
             >
-              {`Remove ${keyLabel.toLowerCase()} ${index + 1}`}
+              {`移除 ${keyLabel.toLowerCase()} ${index + 1}`}
             </Button>
           </div>
         ))}
@@ -325,7 +325,7 @@ export const TextListField = ({
             iconOnly
             onClick={() => onChange(values.filter((_, i) => i !== index))}
           >
-            {`Remove ${label.toLowerCase()} ${index + 1}`}
+            {`移除 ${label.toLowerCase()} ${index + 1}`}
           </Button>
         </div>
       ))}

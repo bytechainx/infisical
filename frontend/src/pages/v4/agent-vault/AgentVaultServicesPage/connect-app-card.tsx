@@ -95,25 +95,25 @@ export const ConnectAppButton = ({
   return (
     <>
       <Button variant="outline" onClick={() => setIsOpen(true)}>
-        Connect an app
+        连接应用
       </Button>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent>
           <DialogHeader>
             <Inline gap={8} align="center">
-              <DialogTitle>Connect an app</DialogTitle>
+              <DialogTitle>连接应用</DialogTitle>
               <DocumentationLink href={AgentVaultDocs.appsGuide} subject="apps" />
             </Inline>
             <DialogDescription>
-              Use your MCP services from Claude, ChatGPT or another app.
+              从 Claude、ChatGPT 或其他应用中使用您的 MCP 服务。
             </DialogDescription>
           </DialogHeader>
           {selected ? (
             <Stack gap={16}>
               {endpoints.length > 1 && (
-                <Field label="MCP gateway" wide>
+                <Field label="MCP 网关" wide>
                   <Combobox
-                    label="MCP gateway"
+                    label="MCP 网关"
                     options={endpoints.map((endpoint) => ({
                       value: endpoint.id,
                       label: endpoint.name
@@ -128,12 +128,11 @@ export const ConnectAppButton = ({
                   <InlineGrow>
                     <Input mono readOnly value={selected.url} aria-label="MCP URL" />
                   </InlineGrow>
-                  <CopyButton value={selected.url} label="Copy MCP URL" iconOnly />
+                  <CopyButton value={selected.url} label="复制 MCP URL" iconOnly />
                 </Inline>
               </Field>
               <Text muted>
-                Add this URL to Claude, ChatGPT or another app as a custom MCP server, then sign in
-                to Infisical.
+                将此 URL 作为自定义 MCP 服务器添加到 Claude、ChatGPT 或其他应用中，然后登录 Infisical。
               </Text>
             </Stack>
           ) : (
@@ -151,9 +150,9 @@ export const ConnectAppButton = ({
                       params: { orgId, projectId }
                     }}
                   >
-                    Create an MCP gateway
+                    创建 MCP 网关
                   </Link>{" "}
-                  so members can connect apps.
+                  以便成员可以连接应用。
                 </>
               )}
             </Text>

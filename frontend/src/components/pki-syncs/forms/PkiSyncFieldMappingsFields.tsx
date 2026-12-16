@@ -35,17 +35,17 @@ export const PkiSyncFieldMappingsFields = ({ destination }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Certificate Field
+                证书字段
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The field name used to store the certificate content in the ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"}.`}
+                    {`用于在 ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"} 中存储证书内容的字段名称。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
-              <Input {...field} placeholder="certificate" isError={Boolean(error)} />
+              <Input {...field} placeholder="证书" isError={Boolean(error)} />
               <FieldError errors={[error]} />
             </Field>
           )}
@@ -57,13 +57,13 @@ export const PkiSyncFieldMappingsFields = ({ destination }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Private Key Field
+                私钥字段
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The field name used to store the private key content in the ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"}.`}
+                    {`用于在 ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"} 中存储私钥内容的字段名称。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -79,13 +79,13 @@ export const PkiSyncFieldMappingsFields = ({ destination }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Certificate Chain Field
+                证书链字段
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The field name used to store the certificate chain content in the ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"}.`}
+                    {`用于在 ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"} 中存储证书链内容的字段名称。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -101,13 +101,13 @@ export const PkiSyncFieldMappingsFields = ({ destination }: Props) => {
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                CA Certificate Field
+                CA 证书字段
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The field name used to store the CA certificate content in the ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"}.`}
+                    {`用于在 ${currentDestination === PkiSync.Chef ? "Chef data bag item" : "AWS secret"} 中存储 CA 证书内容的字段名称。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -119,7 +119,7 @@ export const PkiSyncFieldMappingsFields = ({ destination }: Props) => {
       </div>
 
       <div className="mt-6 rounded-lg border border-border bg-container p-4">
-        <h4 className="mb-2 text-sm font-normal text-foreground">Preview JSON Structure</h4>
+        <h4 className="mb-2 text-sm font-normal text-foreground">预览 JSON 结构</h4>
         <pre className="text-xs text-muted">
           {`{
   "id": "certificate-item-name",

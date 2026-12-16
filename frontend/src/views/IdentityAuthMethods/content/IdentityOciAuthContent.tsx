@@ -27,7 +27,7 @@ export const IdentityOciAuthContent = ({ identityId }: ViewAuthMethodProps) => {
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find OCI Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 OCI Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -41,10 +41,10 @@ export const IdentityOciAuthContent = ({ identityId }: ViewAuthMethodProps) => {
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay className="col-span-2" label="Tenancy OCID">
+      <IdentityAuthFieldDisplay className="col-span-2" label="租户 OCID">
         {data.tenancyOcid}
       </IdentityAuthFieldDisplay>
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed Usernames">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的用户名">
         {data.allowedUsernames
           ?.split(",")
           .map((u) => u.trim())

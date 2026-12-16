@@ -11,7 +11,7 @@ export const BitbucketDataSourceSchema = z
   .object({
     type: z.literal(SecretScanningDataSource.Bitbucket),
     config: SecretScanningSharedConfigSchema.extend({
-      workspaceSlug: z.string().min(1, "Workspace Required").max(128)
+      workspaceSlug: z.string().min(1, "工作空间为必填项").max(128)
     })
   })
   .merge(BaseSecretScanningDataSourceSchema({ isConnectionRequired: true }));

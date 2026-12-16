@@ -32,12 +32,12 @@ const isValidDate = (dateString: string) => {
 
 const schema = z
   .object({
-    notAfter: z.string().trim().refine(isValidDate, { message: "Invalid date format" }),
+    notAfter: z.string().trim().refine(isValidDate, { message: "日期格式无效" }),
     maxPathLength: z
       .string()
       .optional()
       .refine((val) => !val || (!Number.isNaN(Number(val)) && Number(val) >= -1), {
-        message: "Must be -1 or a non-negative number"
+        message: "必须为 -1 或非负数"
       })
   })
   .required()
@@ -48,7 +48,7 @@ const schema = z
       return notAfter > now;
     },
     {
-      message: "Valid until date must be in the future",
+      message: "有效期至日期必须在将来",
       path: ["notAfter"]
     }
   );
@@ -98,7 +98,7 @@ export const CaGenerateRootCertModal = ({ popUp, handlePopUpToggle }: Props) => 
     handlePopUpToggle("generateRootCaCert", false);
 
     createNotification({
-      text: "Successfully generated root CA certificate",
+      text: "根 CA 证书生成成功",
       type: "success"
     });
 
@@ -115,7 +115,7 @@ export const CaGenerateRootCertModal = ({ popUp, handlePopUpToggle }: Props) => 
     >
       <DialogContent isPending={isSubmitting}>
         <DialogHeader>
-          <DialogTitle>Generate Root CA Certificate</DialogTitle>
+          <DialogTitle>生成根 CA 证书</DialogTitle>
         </DialogHeader>
         <form className="flex flex-col gap-6" onSubmit={handleSubmit(onFormSubmit)}>
           <Controller
@@ -125,7 +125,7 @@ export const CaGenerateRootCertModal = ({ popUp, handlePopUpToggle }: Props) => 
             render={({ field, fieldState: { error } }) => (
               <Field>
                 <FieldLabel htmlFor="generate-root-ca-not-after">
-                  Valid Until <span className="text-danger">*</span>
+                  有效期至 <span className="text-danger">*</span>
                 </FieldLabel>
                 <Input
                   {...field}
@@ -143,7 +143,7 @@ export const CaGenerateRootCertModal = ({ popUp, handlePopUpToggle }: Props) => 
             name="maxPathLength"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="generate-root-ca-max-path-length">Max Path Length</FieldLabel>
+                <FieldLabel htmlFor="generate-root-ca-max-path-length">最大路径长度</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger id="generate-root-ca-max-path-length" className="w-full">
                     <SelectValue />
@@ -159,17 +159,17 @@ export const CaGenerateRootCertModal = ({ popUp, handlePopUpToggle }: Props) => 
                     ))}
                   </SelectContent>
                 </Select>
-                <FieldDescription>Maximum depth of valid certificate paths</FieldDescription>
+                <FieldDescription>有效证书路径的最大深度</FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
             )}
           />
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button variant="ghost">取消</Button>
             </DialogClose>
             <Button type="submit" variant="project" isPending={isSubmitting}>
-              Generate Certificate
+              生成证书
             </Button>
           </DialogFooter>
         </form>

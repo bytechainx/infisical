@@ -65,21 +65,20 @@ export const UltraDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.UltraDNS].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.UltraDNS].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(UltraDNSConnectionMethod).map((method) => {
@@ -102,14 +101,13 @@ export const UltraDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="username">
-                Username
+                用户名
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    UltraDNS blocks API access for users with Two Factor Mobile Authentication
-                    turned on, so use a user that has it off.
+                    UltraDNS 会阻止开启了移动双因素认证的用户进行 API 访问，因此请使用未开启该功能的用户。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -130,7 +128,7 @@ export const UltraDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="password">Password</FieldLabel>
+              <FieldLabel htmlFor="password">密码</FieldLabel>
               <SecretInput
                 aria-describedby={error ? "password-error" : undefined}
                 isError={Boolean(error)}
@@ -149,24 +147,23 @@ export const UltraDNSConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="environment">
-                Environment
+                环境
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    Which UltraDNS API to connect to. Use Test for the UltraDNS customer test
-                    environment, which has its own accounts and zones.
+                    要连接的 UltraDNS API。选择“测试”以连接 UltraDNS 客户测试环境，该环境拥有独立的账户与区域。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select an environment..." />
+                  <SelectValue placeholder="选择环境..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
-                  <SelectItem value={UltraDNSEnvironment.Production}>Production</SelectItem>
-                  <SelectItem value={UltraDNSEnvironment.Test}>Test</SelectItem>
+                  <SelectItem value={UltraDNSEnvironment.Production}>生产</SelectItem>
+                  <SelectItem value={UltraDNSEnvironment.Test}>测试</SelectItem>
                 </SelectContent>
               </Select>
               <FieldError errors={[error]} />

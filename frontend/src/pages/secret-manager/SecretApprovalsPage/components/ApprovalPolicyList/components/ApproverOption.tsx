@@ -39,7 +39,7 @@ export const ApproverOption = ({
       {isInactive && (
         <Badge variant="neutral">
           <BanIcon />
-          Inactive
+          未启用
         </Badge>
       )}
     </div>

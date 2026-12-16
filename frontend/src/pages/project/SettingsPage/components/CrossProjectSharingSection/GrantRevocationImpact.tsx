@@ -15,7 +15,7 @@ export const GrantRevocationImpact = ({ usage, targetProjectName, folderCount }:
   if (usage.isChecking) {
     return (
       <p className="text-sm text-label">
-        Checking for secret imports and references that use {folders}...
+        正在检查使用的密钥导入和引用 {folders}...
       </p>
     );
   }
@@ -23,7 +23,7 @@ export const GrantRevocationImpact = ({ usage, targetProjectName, folderCount }:
   if (!usage.isError && usage.total === 0) {
     return (
       <p className="text-sm text-label">
-        No secret imports or references in {projectName} use {folders}.
+        以下位置无密钥导入或引用： {projectName} 使用 {folders}.
       </p>
     );
   }
@@ -34,17 +34,17 @@ export const GrantRevocationImpact = ({ usage, targetProjectName, folderCount }:
       <AlertDescription>
         {usage.isError ? (
           <>
-            Usage could not be checked. Secret imports and references in {projectName} that use{" "}
-            {folders} will stop resolving
+            无法检查用量。密钥导入和引用位于 {projectName} 使用{" "}
+            {folders} 将停止解析
           </>
         ) : (
           <>
             {usage.total}{" "}
-            {usage.total === 1 ? "secret import or reference" : "secret imports and references"} in{" "}
-            {projectName} {usage.total === 1 ? "uses" : "use"} {folders} and will stop resolving
+            {usage.total === 1 ? "密钥导入或引用" : "密钥导入和引用"} 在{" "}
+            {projectName} {usage.total === 1 ? "使用" : "使用"} {folders} 并将停止解析
           </>
         )}
-        , which can break secret syncs and other integrations that depend on them.
+        ，这可能会破坏依赖它们的密钥同步和其他集成。
       </AlertDescription>
     </Alert>
   );

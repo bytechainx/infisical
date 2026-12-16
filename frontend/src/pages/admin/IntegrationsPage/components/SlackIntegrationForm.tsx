@@ -41,7 +41,7 @@ const getCustomSlackAppCreationUrl = () =>
     JSON.stringify({
       display_information: {
         name: "Infisical",
-        description: "Get real-time Infisical updates in Slack",
+        description: "在 Slack 中获取实时 Infisical 更新",
         background_color: "#c2d62b",
         long_description: `This Slack application is designed specifically for use with your self-hosted Infisical instance, allowing seamless integration between your Infisical projects and your Slack workspace. With this integration, your team can stay up-to-date with the latest events, changes, and notifications directly inside Slack.
         - Notifications: Receive real-time updates and alerts about critical events in your Infisical projects. Whether it's a new project being created, updates to secrets, or changes to your team's configuration, you will be promptly notified within the designated Slack channels of your choice.
@@ -110,7 +110,7 @@ export const SlackIntegrationForm = ({ adminIntegrationsConfig }: Props) => {
     });
 
     createNotification({
-      text: "Updated admin slack configuration",
+      text: "已更新管理员 Slack 配置",
       type: "success"
     });
   };
@@ -137,40 +137,35 @@ export const SlackIntegrationForm = ({ adminIntegrationsConfig }: Props) => {
             <div className="flex w-full flex-col gap-4">
               <Alert variant="info">
                 <Info />
-                <AlertTitle>Slack apps created before approver DMs</AlertTitle>
+                <AlertTitle>在启用审批人私信之前创建的 Slack 应用</AlertTitle>
                 <AlertDescription>
                   <span>
-                    To let PAM DM approvers, update the app on api.slack.com: add the bot scopes{" "}
-                    {SLACK_DIRECT_MESSAGE_BOT_SCOPES.join(", ")}, turn on the App Home Messages Tab,
-                    turn on Interactivity with the Request URL{" "}
-                    <span className="break-all">{getSlackInteractivityUrl()}</span>, and paste its
-                    signing secret below. Organization admins then reconnect their Slack
-                    integrations.
+                    如需允许 PAM 私信审批人，请在 api.slack.com 上更新应用：添加 Bot 权限范围{" "}
+                    {SLACK_DIRECT_MESSAGE_BOT_SCOPES.join(", ")}，开启 App Home 消息选项卡，开启交互性（Interactivity）并设置 Request URL{" "}
+                    <span className="break-all">{getSlackInteractivityUrl()}</span>，并将签名密钥粘贴到下方。之后由组织管理员重新连接其 Slack 集成。
                   </span>
                 </AlertDescription>
               </Alert>
               <div className="max-w-lg text-sm text-label">
-                Step 1: Create your Infisical Slack App
+                第 1 步：创建您的 Infisical Slack 应用
               </div>
               <div>
                 <Button
                   variant="neutral"
                   onClick={() => window.open(getCustomSlackAppCreationUrl())}
                 >
-                  Create Slack app
+                  创建 Slack 应用
                 </Button>
               </div>
               <div className="max-w-lg text-sm text-label">
-                Step 2: Configure your instance-wide settings to enable integration with Slack. Copy
-                the values from the App Credentials section of your Slack app&apos;s Basic
-                Information page.
+                第 2 步：配置实例级设置以启用与 Slack 的集成。从 Slack 应用的 Basic Information 页面中的 App Credentials 部分复制相关值。
               </div>
               <Controller
                 control={control}
                 name="clientId"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="max-w-96">
-                    <FieldLabel htmlFor="slack-client-id">Client ID</FieldLabel>
+                    <FieldLabel htmlFor="slack-client-id">客户端 ID</FieldLabel>
                     <Input
                       id="slack-client-id"
                       {...field}
@@ -187,7 +182,7 @@ export const SlackIntegrationForm = ({ adminIntegrationsConfig }: Props) => {
                 name="clientSecret"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="max-w-96">
-                    <FieldLabel htmlFor="slack-client-secret">Client secret</FieldLabel>
+                    <FieldLabel htmlFor="slack-client-secret">客户端密钥</FieldLabel>
                     <SecretInput
                       id="slack-client-secret"
                       {...field}
@@ -203,7 +198,7 @@ export const SlackIntegrationForm = ({ adminIntegrationsConfig }: Props) => {
                 name="signingSecret"
                 render={({ field, fieldState: { error } }) => (
                   <Field className="max-w-96">
-                    <FieldLabel htmlFor="slack-signing-secret">Signing secret</FieldLabel>
+                    <FieldLabel htmlFor="slack-signing-secret">签名密钥</FieldLabel>
                     <SecretInput
                       id="slack-signing-secret"
                       {...field}
@@ -211,8 +206,7 @@ export const SlackIntegrationForm = ({ adminIntegrationsConfig }: Props) => {
                       onChange={(e) => field.onChange(e.target.value)}
                     />
                     <FieldDescription>
-                      Lets PAM DM approvers and lets them approve from Slack. Once set, it can be
-                      changed but not cleared.
+                      允许 PAM 私信通知审批人并使其能从 Slack 中直接审批。一旦设置，可以更改但无法清除。
                     </FieldDescription>
                     <FieldError>{error?.message}</FieldError>
                   </Field>
@@ -225,7 +219,7 @@ export const SlackIntegrationForm = ({ adminIntegrationsConfig }: Props) => {
                   isPending={isSubmitting}
                   isDisabled={!isDirty}
                 >
-                  Save
+                  保存
                 </Button>
               </div>
             </div>

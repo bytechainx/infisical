@@ -14,10 +14,10 @@ import { ApiErrorTypes, TApiErrors } from "@app/hooks/api/types";
 // Shared shape only; per-type connection/credential fields are validated server-side
 export const accountFormSchema = z.object({
   accountType: z.nativeEnum(PamAccountType),
-  name: z.string().min(1, "Name is required"),
+  name: z.string().min(1, "名称为必填项"),
   description: z.string().optional(),
-  folderId: z.string().min(1, "Folder is required"),
-  templateId: z.string().min(1, "Template is required"),
+  folderId: z.string().min(1, "文件夹为必填项"),
+  templateId: z.string().min(1, "模板为必填项"),
   connectionDetails: z.record(z.unknown()),
   credentials: z.record(z.unknown())
 });

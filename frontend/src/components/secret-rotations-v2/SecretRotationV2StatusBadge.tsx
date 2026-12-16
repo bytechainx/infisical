@@ -29,7 +29,7 @@ export const SecretRotationV2StatusBadge = ({ secretRotation }: Props) => {
         <TooltipTrigger asChild>
           <Badge variant="danger">
             <XIcon />
-            Rotation Failed
+            轮换失败
           </Badge>
         </TooltipTrigger>
         <TooltipContent side="left" className="max-w-sm">
@@ -37,7 +37,7 @@ export const SecretRotationV2StatusBadge = ({ secretRotation }: Props) => {
             <div>
               <div className="mb-2 flex self-start text-danger">
                 <FontAwesomeIcon icon={faXmark} className="ml-1 pt-0.5 pr-1.5 text-sm" />
-                <div className="text-xs">Failure Reason</div>
+                <div className="text-xs">失败原因</div>
               </div>
               <div className="rounded-sm bg-surface-active p-2 text-xs break-words">
                 {errorMessage}
@@ -45,7 +45,7 @@ export const SecretRotationV2StatusBadge = ({ secretRotation }: Props) => {
             </div>
             {nextRotationAt && (
               <span className="text-xs text-label">
-                Next rotation attempt on {format(nextRotationAt, "MM/dd/yyyy")} at{" "}
+                下次尝试轮换于 {format(nextRotationAt, "MM/dd/yyyy")} 于{" "}
                 {format(nextRotationAt, "h:mm aa")}.
               </span>
             )}
@@ -59,7 +59,7 @@ export const SecretRotationV2StatusBadge = ({ secretRotation }: Props) => {
     return (
       <Badge variant="neutral">
         <BanIcon />
-        Auto-Rotation Disabled
+        已禁用自动轮换
       </Badge>
     );
   }
@@ -73,15 +73,15 @@ export const SecretRotationV2StatusBadge = ({ secretRotation }: Props) => {
         <Badge variant={daysToRotation >= 7 ? "info" : "warning"} className="capitalize">
           <RefreshCwIcon />
           {daysToRotation < 0
-            ? "Rotating"
-            : `Rotates ${formatDistanceToNow(nextRotationAt, { addSuffix: true })}`}
+            ? "轮换中"
+            : `轮换 ${formatDistanceToNow(nextRotationAt, { addSuffix: true })}`}
         </Badge>
       </TooltipTrigger>
       <TooltipContent className="max-w-lg">
         <span>
-          Rotates on {format(nextRotationAt, "MM/dd/yyyy")} at {format(nextRotationAt, "h:mm aa")}
+          轮换于 {format(nextRotationAt, "MM/dd/yyyy")} 于 {format(nextRotationAt, "h:mm aa")}
         </span>{" "}
-        <span className="text-label">(Local Time)</span>
+        <span className="text-label">（本地时间）</span>
       </TooltipContent>
     </Tooltip>
   );

@@ -42,26 +42,26 @@ export const ServerAdminsDialog = ({
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Server admins</DialogTitle>
+          <DialogTitle>服务器管理员</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <Input
             type="search"
             icon="search"
-            placeholder="Search server admins"
-            aria-label="Search server admins"
+            placeholder="搜索服务器管理员"
+            aria-label="搜索服务器管理员"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
           <List
-            label="Server admins"
+            label="服务器管理员"
             variant="framed"
             loading={isPending}
             empty={
               admins.length ? (
                 <NoResultsState onClear={() => setSearch("")} />
               ) : (
-                <EmptyState size="sm" icon="users" title="No server admins" />
+                <EmptyState size="sm" icon="users" title="暂无服务器管理员" />
               )
             }
           >

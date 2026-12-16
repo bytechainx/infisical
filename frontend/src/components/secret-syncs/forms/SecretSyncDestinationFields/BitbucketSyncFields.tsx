@@ -72,7 +72,7 @@ export const BitbucketSyncFields = () => {
               id="secret-sync-bitbucket-workspace-slug-label"
               htmlFor="secret-sync-bitbucket-workspace-slug"
             >
-              Bitbucket Workspace
+              Bitbucket 工作空间
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -93,7 +93,7 @@ export const BitbucketSyncFields = () => {
                 shouldFilter={false}
                 includeMissingSelectedOptions={!workspaceSearch}
                 options={workspaces.map((w) => w.slug)}
-                placeholder="Search for a workspace..."
+                placeholder="搜索工作空间..."
                 getOptionLabel={(option) => option}
                 getOptionValue={(option) => option}
                 emptyMessage={(inputValue) =>
@@ -116,7 +116,7 @@ export const BitbucketSyncFields = () => {
               id="secret-sync-bitbucket-repository-slug-label"
               htmlFor="secret-sync-bitbucket-repository-slug"
             >
-              Bitbucket Repository
+              Bitbucket 仓库
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -136,7 +136,7 @@ export const BitbucketSyncFields = () => {
                 shouldFilter={false}
                 includeMissingSelectedOptions={!repoSearch}
                 options={repositories.map((r) => r.slug)}
-                placeholder="Search for a repository..."
+                placeholder="搜索仓库..."
                 getOptionLabel={(option) =>
                   repositories.find((r) => r.slug === option)?.full_name ?? `${workspace}/${option}`
                 }
@@ -163,7 +163,7 @@ export const BitbucketSyncFields = () => {
               id="secret-sync-bitbucket-environment-id-label"
               htmlFor="secret-sync-bitbucket-environment-id"
             >
-              Bitbucket Deployment Environment (Optional)
+              Bitbucket 部署环境（可选）
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -179,7 +179,7 @@ export const BitbucketSyncFields = () => {
                 }}
                 onClear={() => onChange("")}
                 options={environments.map((e) => e.uuid)}
-                placeholder="Select environment..."
+                placeholder="选择环境..."
                 getOptionLabel={(option) =>
                   environments.find((e) => e.uuid === option)?.name ?? option
                 }

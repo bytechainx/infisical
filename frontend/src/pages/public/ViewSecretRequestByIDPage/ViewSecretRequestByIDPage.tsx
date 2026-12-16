@@ -79,7 +79,7 @@ export const ViewSecretRequestByIDPage = () => {
 
       createNotification({
         type: "info",
-        text: "Login is required in order to access the shared secret."
+        text: "需要登录才能访问共享密钥。"
       });
 
       navigate({ to: "/login" });
@@ -88,7 +88,7 @@ export const ViewSecretRequestByIDPage = () => {
     if (isForbidden) {
       createNotification({
         type: "error",
-        text: "You do not have access to this shared secret."
+        text: "您无权访问此共享密钥。"
       });
     }
   }, [error]);
@@ -168,7 +168,7 @@ export const ViewSecretRequestByIDPage = () => {
   if (isPending) {
     return (
       <>
-        <title>Secret Request</title>
+        <title>密钥请求</title>
         <div className="h-dvh w-screen bg-page">
           <PageLoader lottieClassName="w-34" />
         </div>
@@ -206,9 +206,9 @@ export const ViewSecretRequestByIDPage = () => {
 
   const requesterInfo = secretRequest?.request ? (
     <CardDescription>
-      Secret requested by {secretRequest.request.requester.username}
+      密钥请求人 {secretRequest.request.requester.username}
       {!hasCustomBranding && (
-        <> from the {secretRequest.request.requester.organizationName} organization</>
+        <> 从 {secretRequest.request.requester.organizationName} 组织</>
       )}
     </CardDescription>
   ) : null;
@@ -217,14 +217,14 @@ export const ViewSecretRequestByIDPage = () => {
   if (hasCustomBranding) {
     return (
       <>
-        <title>Secret Request</title>
+        <title>密钥请求</title>
         <meta property="og:image" content="/images/message.png" />
         <div
           className="flex min-h-dvh flex-col items-center justify-center overflow-auto px-4 py-10 scheme-dark"
           style={backgroundStyle}
         >
           {logoUrl && (
-            <img src={logoUrl} alt="Logo" className="mb-8 max-h-16 w-auto object-contain" />
+            <img src={logoUrl} alt="徽标" className="mb-8 max-h-16 w-auto object-contain" />
           )}
           <div
             className="w-full max-w-xl rounded-lg border p-5"
@@ -235,11 +235,11 @@ export const ViewSecretRequestByIDPage = () => {
             }}
           >
             <h1 className="mb-1 text-lg font-normal" style={{ color: brandingTheme?.textColor }}>
-              {step === "set-value" ? "Secret Request" : "Secret request shared"}
+              {step === "set-value" ? "密钥请求" : "密钥请求已共享"}
             </h1>
             {secretRequest?.request && (
               <p className="mb-5 text-sm" style={{ color: brandingTheme?.textMutedColor }}>
-                Secret requested by {secretRequest.request.requester.username}
+                密钥请求人 {secretRequest.request.requester.username}
               </p>
             )}
             {requestContent}
@@ -253,14 +253,14 @@ export const ViewSecretRequestByIDPage = () => {
   return (
     <div className="relative flex max-h-dvh min-h-dvh flex-col overflow-y-auto bg-page px-4 text-foreground scheme-dark">
       <AuthPageBackground />
-      <PageTitle title="Secret Request" />
+      <PageTitle title="密钥请求" />
       <meta property="og:image" content="/images/message.png" />
       <AuthPageHeader />
       <div className="relative z-10 my-auto flex flex-col items-center py-10">
         <Card className="w-full max-w-xl">
           <CardHeader>
             <CardTitle>
-              {step === "set-value" ? "Secret Request" : "Secret request shared"}
+              {step === "set-value" ? "密钥请求" : "密钥请求已共享"}
             </CardTitle>
             {requesterInfo}
           </CardHeader>

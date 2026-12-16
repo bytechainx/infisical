@@ -88,7 +88,7 @@ const Page = () => {
     });
 
     createNotification({
-      text: "Successfully deleted CA",
+      text: "CA 删除成功",
       type: "success"
     });
 
@@ -129,7 +129,7 @@ const Page = () => {
                         }}
                       >
                         <FontAwesomeIcon icon={faChevronLeft} />
-                        {sourceProfile?.slug || "Certificate Profile"}
+                        {sourceProfile?.slug || "证书配置文件"}
                       </Link>
                     ) : (
                       <Link
@@ -139,18 +139,18 @@ const Page = () => {
                         }}
                       >
                         <FontAwesomeIcon icon={faChevronLeft} />
-                        Certificate Authorities
+                        证书颁发机构
                       </Link>
                     )
                   }
                   scope={ProjectType.CertificateManager}
-                  description="Manage certificate authority"
+                  description="管理证书颁发机构"
                   title={data.name}
                 >
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline">
-                        Options
+                        选项
                         <EllipsisIcon />
                       </Button>
                     </DropdownMenuTrigger>
@@ -167,7 +167,7 @@ const Page = () => {
                             hasDeleteProtection={data.hasDeleteProtection}
                             onClick={() => handlePopUpOpen("deleteCa")}
                           >
-                            Delete CA
+                            删除 CA
                           </DeleteCaMenuItem>
                         )}
                       </ProjectPermissionCan>
@@ -202,10 +202,8 @@ const Page = () => {
       <CaGenerateRootCertModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteCa.isOpen}
-        title={`Are you sure you want to remove the CA ${
-          (popUp?.deleteCa?.data as { dn: string })?.dn || ""
-        }?`}
-        description="This action will delete other CAs and certificates below it in your CA hierarchy. CA certificate expiration alerts that target only this CA are deleted."
+        title={`确定要移除 CA ${(popUp?.deleteCa?.data as { dn: string })?.dn || ""} 吗？`}
+        description="此操作将删除您的 CA 层级结构中位于其下方的其他 CA 和证书。仅针对此 CA 的 CA 证书过期告警也将被删除。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteCa", isOpen)}
         confirmKey="confirm"
         onConfirm={onRemoveCaSubmit}
@@ -217,7 +215,7 @@ const Page = () => {
 export const CertAuthDetailsByIDPage = () => {
   return (
     <>
-      <PageTitle title="Certificate Authority" />
+      <PageTitle title="证书颁发机构" />
       <link rel="icon" href="/infisical.ico" />
       <Page />
     </>

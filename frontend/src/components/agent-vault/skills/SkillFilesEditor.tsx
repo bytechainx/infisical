@@ -135,7 +135,7 @@ const InlineNameInput = ({
           else onCancel();
         }}
         data-skill-name-input
-        aria-label={isFile ? "File name" : "Folder name"}
+        aria-label={isFile ? "文件名" : "文件夹名称"}
         aria-invalid={Boolean(error)}
         spellCheck={false}
         autoComplete="off"
@@ -212,7 +212,7 @@ export const SkillFilesEditor = ({
       onSelect(target);
       return;
     }
-    createNotification({ text: `${target ?? href} isn't a file in this skill.`, type: "info" });
+    createNotification({ text: `${target ?? href} 不是此技能中的文件。`, type: "info" });
   };
   const isMarkdown = selected ? isMarkdownPath(selected.path) : false;
   const canPreview = isMarkdown && selected?.text !== null;
@@ -307,11 +307,11 @@ export const SkillFilesEditor = ({
               onClick={() => startCreate("file", parentPath)}
             >
               <FilePlusIcon />
-              New File
+              新建文件
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => startCreate("folder", parentPath)}>
               <FolderPlusIcon />
-              New Folder
+              新建文件夹
             </DropdownMenuItem>
           </>
         )}
@@ -324,14 +324,14 @@ export const SkillFilesEditor = ({
               }
             >
               <PencilIcon />
-              Rename
+              重命名
             </DropdownMenuItem>
             {target.type === "file" && (
               <DropdownMenuItem
                 onClick={() => updateFile(target.path, { mode: isExecutable ? "0644" : "0755" })}
               >
                 <SquareTerminalIcon />
-                {isExecutable ? "Make Not Executable" : "Make Executable"}
+                {isExecutable ? "设为不可执行" : "设为可执行"}
               </DropdownMenuItem>
             )}
           </>
@@ -339,13 +339,13 @@ export const SkillFilesEditor = ({
         {target && canDiscardFile(target) && (
           <DropdownMenuItem onClick={() => onDiscardFile?.(target.path)}>
             <Undo2Icon />
-            Discard Changes
+            放弃更改
           </DropdownMenuItem>
         )}
         {canChange && (
           <DropdownMenuItem variant="danger" onClick={() => deleteEntry(target.path)}>
             <TrashIcon />
-            {target.type === "folder" ? "Delete Folder" : "Delete File"}
+            {target.type === "folder" ? "删除文件夹" : "删除文件"}
           </DropdownMenuItem>
         )}
       </>
@@ -371,20 +371,20 @@ export const SkillFilesEditor = ({
                 variant="ghost"
                 size="2xs"
                 isDisabled
-                aria-label={`No actions for ${path}`}
+                aria-label={`${path} 暂无操作`}
               >
                 <MoreHorizontalIcon />
               </IconButton>
             </span>
           </TooltipTrigger>
-          <TooltipContent>{path} can&apos;t be renamed or deleted.</TooltipContent>
+          <TooltipContent>{path} 无法重命名或删除。</TooltipContent>
         </Tooltip>
       );
     }
     return (
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <IconButton variant="ghost" size="2xs" aria-label={`Open actions for ${path}`}>
+          <IconButton variant="ghost" size="2xs" aria-label={`打开 ${path} 的操作`}>
             <MoreHorizontalIcon />
           </IconButton>
         </DropdownMenuTrigger>
@@ -419,11 +419,11 @@ export const SkillFilesEditor = ({
                   {modes.get(path) === "0755" && (
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <span role="img" aria-label="Executable" className="flex">
+                        <span role="img" aria-label="可执行文件" className="flex">
                           <SquareTerminalIcon className="size-3.5 text-muted" />
                         </span>
                       </TooltipTrigger>
-                      <TooltipContent>Executable</TooltipContent>
+                      <TooltipContent>可执行文件</TooltipContent>
                     </Tooltip>
                   )}
                 </span>
@@ -432,7 +432,7 @@ export const SkillFilesEditor = ({
                 <span className="mr-1 flex w-1.5 justify-center">
                   {changedPaths?.has(path) && (
                     <span
-                      aria-label="Unsaved changes"
+                      aria-label="未保存的更改"
                       className="size-1.5 rounded-full bg-warning"
                     />
                   )}
@@ -471,7 +471,7 @@ export const SkillFilesEditor = ({
                   onClick={() => startCreate("file", newItemParent)}
                 >
                   <FilePlusIcon />
-                  New File
+                  新建文件
                 </Button>
                 <Button
                   variant="ghost"
@@ -480,12 +480,12 @@ export const SkillFilesEditor = ({
                   onClick={() => startCreate("folder", newItemParent)}
                 >
                   <FolderPlusIcon />
-                  New Folder
+                  新建文件夹
                 </Button>
               </div>
               {isAtFileLimit && (
                 <p className="px-2 text-2xs text-muted">
-                  A skill can hold at most {SKILL_MAX_FILES} files.
+                  一个技能最多可包含 {SKILL_MAX_FILES} 文件。
                 </p>
               )}
             </div>
@@ -514,9 +514,9 @@ export const SkillFilesEditor = ({
             <span className="min-w-0 flex-1 truncate text-xs text-label" title={selected.path}>
               {selected.path}
             </span>
-            {selected.mode === "0755" && <Badge variant="neutral">Executable</Badge>}
+            {selected.mode === "0755" && <Badge variant="neutral">可执行文件</Badge>}
             {canPreview && (
-              <ButtonGroup aria-label="How to show the file">
+              <ButtonGroup aria-label="文件展示方式">
                 <Button
                   size="xs"
                   variant={view === "preview" ? "av" : "outline"}
@@ -524,7 +524,7 @@ export const SkillFilesEditor = ({
                   onClick={() => setView("preview")}
                 >
                   <EyeIcon />
-                  Preview
+                  预览
                 </Button>
                 <Button
                   size="xs"
@@ -533,7 +533,7 @@ export const SkillFilesEditor = ({
                   onClick={() => setView("code")}
                 >
                   <CodeIcon />
-                  Code
+                  代码
                 </Button>
               </ButtonGroup>
             )}
@@ -544,9 +544,9 @@ export const SkillFilesEditor = ({
           {selected && selected.text === null && (
             <Empty className="m-3 border">
               <EmptyHeader>
-                <EmptyTitle>Binary file</EmptyTitle>
+                <EmptyTitle>二进制文件</EmptyTitle>
                 <EmptyDescription>
-                  It can&apos;t be shown or edited here. It is kept as it is.
+                  此处无法显示或编辑。它将保持原样。
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>

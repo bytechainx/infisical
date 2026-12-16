@@ -20,13 +20,13 @@ type NonEmptySelectOptions = [SelectOption, ...SelectOption[]];
 const DEFAULT_CONDITION_OPTIONS: NonEmptySelectOptions = [
   {
     value: "environment",
-    label: "Environment Slug",
-    description: "The environment slug (e.g., dev, staging, prod)"
+    label: "环境标识",
+    description: "环境标识符（例如 dev、staging、prod）"
   },
   {
     value: "secretPath",
-    label: "Secret Path",
-    description: "The path within an environment (e.g., /app/config)"
+    label: "密钥路径",
+    description: "环境中的路径（例如 /app/config）"
   }
 ];
 

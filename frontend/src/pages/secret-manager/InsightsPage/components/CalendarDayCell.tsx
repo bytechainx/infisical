@@ -57,7 +57,7 @@ export const CalendarDayCell = ({
             <PopoverTrigger asChild>
               <Badge asChild variant="neutral" isFullWidth className="justify-center">
                 <button type="button" onClick={(e) => e.stopPropagation()}>
-                  +{overflowCount} more
+                  +{overflowCount} 更多
                 </button>
               </Badge>
             </PopoverTrigger>

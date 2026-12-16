@@ -175,7 +175,7 @@ export const useSyncIntegration = () => {
     mutationFn: ({ id }) => apiRequest.post(`/api/v1/integration/${id}/sync`),
     onSuccess: () => {
       createNotification({
-        text: "Successfully triggered manual sync",
+        text: "手动同步触发成功",
         type: "success"
       });
     }

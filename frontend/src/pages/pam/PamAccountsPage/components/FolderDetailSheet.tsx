@@ -74,7 +74,7 @@ type Props = {
 };
 
 const folderFormSchema = z.object({
-  name: z.string().min(1, "Name is required").max(64),
+  name: z.string().min(1, "名称为必填项").max(64),
   description: z.string().max(256).optional()
 });
 
@@ -112,7 +112,7 @@ const GeneralTab = ({
     updateFolder.mutate(
       { folderId: folder.id, name: data.name, description: data.description || null },
       {
-        onSuccess: () => createNotification({ type: "success", text: "Folder updated" })
+        onSuccess: () => createNotification({ type: "success", text: "文件夹已更新" })
       }
     );
   };
@@ -121,8 +121,8 @@ const GeneralTab = ({
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-4 p-4">
       <Card>
         <CardHeader className="border-b">
-          <CardTitle className="text-base">General</CardTitle>
-          <CardDescription>Edit the folder name and description.</CardDescription>
+          <CardTitle className="text-base">常规</CardTitle>
+          <CardDescription>编辑文件夹名称和描述。</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Controller
@@ -131,7 +131,7 @@ const GeneralTab = ({
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel>
-                  Name<span className="text-product-pam">*</span>
+                  名称<span className="text-product-pam">*</span>
                 </FieldLabel>
                 <FieldContent>
                   <Input
@@ -151,7 +151,7 @@ const GeneralTab = ({
             name="description"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel>Description</FieldLabel>
+                <FieldLabel>描述</FieldLabel>
                 <FieldContent>
                   <TextArea {...field} rows={3} isError={!!fieldState.error} />
                   <FieldError>{fieldState.error?.message}</FieldError>
@@ -252,7 +252,7 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
       member: m,
       displayName:
         (m.groupId ? groupMap.get(m.groupId) : undefined) ?? m.groupId ?? "Unknown group",
-      subtitle: "Group",
+      subtitle: "组",
       kind: PamMemberKind.Group
     }));
     const identities: ResolvedMember[] = (folderMembers?.identities ?? []).map((m) => ({
@@ -261,7 +261,7 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
         (m.identityId ? identityNameMap.get(m.identityId) : undefined) ??
         m.identityId ??
         "Unknown identity",
-      subtitle: "Machine Identity",
+      subtitle: "机器身份",
       kind: PamMemberKind.Identity
     }));
     return [...users, ...groups, ...identities];
@@ -269,7 +269,7 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
 
   const handleRemove = (rm: ResolvedMember) => {
     const opts = {
-      onSuccess: () => createNotification({ type: "success", text: "Member removed" })
+      onSuccess: () => createNotification({ type: "success", text: "已移除成员" })
     };
     if (rm.kind === PamMemberKind.User && rm.member.userId) {
       removeUser.mutate({ folderId, userId: rm.member.userId }, opts);
@@ -320,31 +320,31 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="text-base">
-            Permissions
+            权限
             <Badge variant="pam">{resolvedMembers.length}</Badge>
           </CardTitle>
           <CardDescription>
-            Users, groups, and identities with access to this folder and its accounts.
+            有权访问此文件夹及其账户的用户、用户组和身份。
           </CardDescription>
           <CardAction>
             <Button size="sm" variant="pam" onClick={() => setIsAssignOpen(true)}>
               <UserPlus className="mr-1.5 size-4" />
-              Assign Access
+              分配访问权限
             </Button>
           </CardAction>
         </CardHeader>
         <CardContent>
           {resolvedMembers.length === 0 ? (
             <div className="rounded-md border border-border p-8 text-center text-sm text-muted">
-              No members assigned to this folder yet.
+              尚未向此文件夹分配任何成员。
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Assignee</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Expiry</TableHead>
+                  <TableHead>指派人</TableHead>
+                  <TableHead>角色</TableHead>
+                  <TableHead>过期时间</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -380,7 +380,7 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label="Member actions"
+                                aria-label="成员操作"
                                 className="text-muted"
                               >
                                 <MoreHorizontal className="size-4" />
@@ -403,7 +403,7 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
                                 }}
                               >
                                 <Pencil />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
@@ -411,7 +411,7 @@ const PermissionsTab = ({ folderId }: { folderId: string }) => {
                                 onClick={() => setRemoveTarget(rm)}
                               >
                                 <Trash2 />
-                                Remove
+                                移除
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -443,9 +443,9 @@ export const FolderDetailSheet = ({
 
   const metadata = folder
     ? [
-        ...(folder.description ? [{ label: "Description", value: folder.description }] : []),
-        { label: "Accounts", value: String(folder.accountCount) },
-        { label: "Created", value: formatDetailDate(folder.createdAt) }
+        ...(folder.description ? [{ label: "描述", value: folder.description }] : []),
+        { label: "账户", value: String(folder.accountCount) },
+        { label: "已创建", value: formatDetailDate(folder.createdAt) }
       ]
     : [];
 

@@ -69,7 +69,7 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
 
     if (usageMessages.length > 0) {
       createNotification({
-        text: `Cannot remove role "${slug}" because it is assigned to ${usageMessages.join(", ")}`,
+        text: `无法移除角色“${slug}”，因为它已分配给 ${usageMessages.join(", ")}`,
         type: "error"
       });
       handlePopUpClose("removeRole");
@@ -84,7 +84,7 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
     });
 
     createNotification({
-      text: "Successfully removed role from template",
+      text: "已成功从模板中移除角色",
       type: "success"
     });
     handlePopUpClose("removeRole");
@@ -108,11 +108,11 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle>Project Roles</CardTitle>
+            <CardTitle>项目角色</CardTitle>
             <CardDescription>
               {isInfisicalTemplate
-                ? "Click a role to view the associated permissions."
-                : "Add, edit and remove roles for this project template."}
+                ? "点击角色以查看关联的权限。"
+                : "添加、编辑和移除此项目模板的角色。"}
             </CardDescription>
             {!isInfisicalTemplate && (
               <CardAction>
@@ -129,7 +129,7 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
                       isDisabled={!isAllowed}
                     >
                       <Plus className="size-4" />
-                      Add Role
+                      添加角色
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -141,8 +141,8 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Type</TableHead>
+                    <TableHead>名称</TableHead>
+                    <TableHead>类型</TableHead>
                     <TableHead />
                   </TableRow>
                 </TableHeader>
@@ -168,12 +168,12 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
                             {isCustomRole ? (
                               <>
                                 <WrenchIcon />
-                                Custom
+                                自定义
                               </>
                             ) : (
                               <>
                                 <Rows3 />
-                                Platform
+                                平台
                               </>
                             )}
                           </Badge>
@@ -214,7 +214,7 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
             ) : (
               <Empty className="border border-dashed">
                 <EmptyHeader>
-                  <EmptyTitle>No roles assigned to template</EmptyTitle>
+                  <EmptyTitle>未向模板分配角色</EmptyTitle>
                 </EmptyHeader>
               </Empty>
             )}
@@ -222,8 +222,8 @@ export const ProjectTemplateRolesSection = ({ projectTemplate, isInfisicalTempla
           <ConfirmationAlertDialog
             isOpen={popUp.removeRole.isOpen}
             confirmKey="remove"
-            title={`Are you sure you want to remove the role ${roleToDelete?.slug}?`}
-            description="This action is irreversible."
+            title={`确定要移除角色 ${roleToDelete?.slug} 吗？`}
+            description="此操作不可逆。"
             onOpenChange={(isOpen) => handlePopUpToggle("removeRole", isOpen)}
             onConfirm={() => handleRemoveRole(roleToDelete?.slug)}
           />

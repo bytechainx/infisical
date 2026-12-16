@@ -16,8 +16,8 @@ export const CertificatePolicyPermissionConditions = ({ position = 0, isDisabled
       selectOptions={[
         {
           value: "name",
-          label: "Name",
-          description: "The name of the certificate policy"
+          label: "名称",
+          description: "证书策略的名称"
         }
       ]}
     />

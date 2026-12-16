@@ -82,7 +82,7 @@ export const EditSessionDialog = ({ session, onOpenChange }: Props) => {
         label: labelChanged ? nextLabel : undefined,
         metadata: metadataChanged ? nextMetadata : undefined
       });
-      createNotification({ text: "Session updated", type: "success" });
+      createNotification({ text: "会话已更新", type: "success" });
       onOpenChange(false);
     } catch {
       // A failed request returns a 4xx that the global request handler surfaces as a toast
@@ -93,9 +93,9 @@ export const EditSessionDialog = ({ session, onOpenChange }: Props) => {
     <Dialog open={Boolean(session)} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Session</DialogTitle>
+          <DialogTitle>编辑会话</DialogTitle>
           <DialogDescription>
-            A label and metadata describe what this session is for.
+            用于说明此会话用途的标签和元数据。
           </DialogDescription>
         </DialogHeader>
 
@@ -105,15 +105,15 @@ export const EditSessionDialog = ({ session, onOpenChange }: Props) => {
             name="label"
             render={({ field, fieldState }) => (
               <Field>
-                <FieldLabel htmlFor="agent-vault-session-label-edit">Label</FieldLabel>
+                <FieldLabel htmlFor="agent-vault-session-label-edit">标签</FieldLabel>
                 <FieldContent>
                   <Input
                     {...field}
                     id="agent-vault-session-label-edit"
-                    placeholder="Nightly deploy"
+                    placeholder="夜间部署"
                     isError={Boolean(fieldState.error)}
                   />
-                  <FieldDescription>Leave it empty to remove the label.</FieldDescription>
+                  <FieldDescription>留空以移除标签。</FieldDescription>
                   <FieldError>{fieldState.error?.message}</FieldError>
                 </FieldContent>
               </Field>
@@ -126,10 +126,10 @@ export const EditSessionDialog = ({ session, onOpenChange }: Props) => {
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="av" isPending={isSubmitting}>
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>

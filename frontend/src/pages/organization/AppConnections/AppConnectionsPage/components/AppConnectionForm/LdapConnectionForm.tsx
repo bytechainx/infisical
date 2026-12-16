@@ -114,7 +114,7 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
           >
             {(isAllowed) => (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 {isAllowed ? (
                   <GatewayPicker
                     isDisabled={!isAllowed}
@@ -142,8 +142,7 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -158,21 +157,19 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
                 <FieldLabel>
-                  Method
+                  方式
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Info />
                     </TooltipTrigger>
                     <TooltipContent className="max-w-sm">
-                      {`The method you would like to use to connect with ${
-                        APP_CONNECTION_MAP[AppConnection.LDAP].name
-                      }. This field cannot be changed after creation.`}
+                      {`用于连接 ${APP_CONNECTION_MAP[AppConnection.LDAP].name} 的方式。此字段在创建后无法更改。`}
                     </TooltipContent>
                   </Tooltip>
                 </FieldLabel>
                 <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                   <SelectTrigger className="w-full" isError={Boolean(error)}>
-                    <SelectValue placeholder="Select a method..." />
+                    <SelectValue placeholder="选择连接方式..." />
                   </SelectTrigger>
                   <SelectContent position="popper">
                     {Object.values(LdapConnectionMethod).map((method) => {
@@ -193,10 +190,10 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel>LDAP Provider</FieldLabel>
+                <FieldLabel>LDAP 提供商</FieldLabel>
                 <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                   <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                    <SelectValue placeholder="Select a provider..." />
+                    <SelectValue placeholder="选择提供程序..." />
                   </SelectTrigger>
                   <SelectContent position="popper">
                     {Object.values(LdapConnectionProvider).map((provider) => {
@@ -215,8 +212,8 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
         </div>
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="mb-4">
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value="configuration">Configuration</TabsTrigger>
-            <TabsTrigger value="ssl">SSL ({sslEnabled ? "Enabled" : "Disabled"})</TabsTrigger>
+            <TabsTrigger value="configuration">配置</TabsTrigger>
+            <TabsTrigger value="ssl">SSL ({sslEnabled ? "已启用" : "已禁用"})</TabsTrigger>
           </TabsList>
           <TabsContent value="configuration">
             <Controller
@@ -241,7 +238,7 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="credentials-dn">Binding DN/UPN</FieldLabel>
+                    <FieldLabel htmlFor="credentials-dn">绑定 DN/UPN</FieldLabel>
                     <Input
                       id="credentials-dn"
                       {...field}
@@ -257,7 +254,7 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="mb-4">
-                    <FieldLabel htmlFor="app-connection-ldap-password">Binding Password</FieldLabel>
+                    <FieldLabel htmlFor="app-connection-ldap-password">绑定密码</FieldLabel>
                     <SecretInput
                       aria-describedby={error ? "app-connection-ldap-password-error" : undefined}
                       id="app-connection-ldap-password"
@@ -273,14 +270,14 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
             <CredentialRotationForm />
           </TabsContent>
           <TabsContent value="ssl">
-            <p className="mb-3 text-xs text-muted">Requires ldaps:// URL</p>
+            <p className="mb-3 text-xs text-muted">需要 ldaps:// URL</p>
             <Controller
               name="credentials.sslCertificate"
               control={control}
               render={({ field, fieldState: { error } }) => (
                 <Field className={sslEnabled ? "mb-4" : "mb-4 opacity-50"}>
                   <FieldLabel htmlFor="ssl-certificate">
-                    SSL Certificate <span className="text-muted">(optional)</span>
+                    SSL 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -300,10 +297,9 @@ export const LdapConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field className={sslEnabled ? undefined : "opacity-50"}>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        If enabled, Infisical will only connect to the server if it has a valid,
-                        trusted SSL certificate.
+                        启用后，仅当服务器拥有有效且受信任的 SSL 证书时，Infisical 才会连接。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

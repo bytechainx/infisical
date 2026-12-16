@@ -33,8 +33,8 @@ const AwsIamFields = () => {
   const isIamUser = credentialType !== DynamicSecretAwsIamCredentialType.TemporaryCredentials;
   const sessionSupported = !isIamUser && method === DynamicSecretAwsIamAuth.AssumeRole;
   const methodOptions = [
-    { label: "Assume Role", value: DynamicSecretAwsIamAuth.AssumeRole },
-    { label: "Access Key", value: DynamicSecretAwsIamAuth.AccessKey },
+    { label: "代入角色", value: DynamicSecretAwsIamAuth.AssumeRole },
+    { label: "访问密钥", value: DynamicSecretAwsIamAuth.AccessKey },
     ...(serverConfig?.kubernetesAutoFetchServiceAccountToken
       ? [{ label: "IRSA", value: DynamicSecretAwsIamAuth.IRSA }]
       : [])
@@ -43,17 +43,17 @@ const AwsIamFields = () => {
     {
       name: "inputs.method",
       type: "select",
-      label: "Authentication Method",
+      label: "认证方式",
       options: methodOptions
     },
     {
       name: "inputs.credentialType",
       type: "select",
-      label: "Credential Type",
+      label: "凭据类型",
       options: [
-        { label: "IAM User", value: DynamicSecretAwsIamCredentialType.IamUser },
+        { label: "IAM 用户", value: DynamicSecretAwsIamCredentialType.IamUser },
         {
-          label: "Temporary Credentials",
+          label: "临时凭证",
           value: DynamicSecretAwsIamCredentialType.TemporaryCredentials
         }
       ]
@@ -63,15 +63,15 @@ const AwsIamFields = () => {
           {
             name: "inputs.accessKey",
             type: "text",
-            label: "Access Key",
+            label: "访问密钥",
             placeholder: "AKIA...",
             layout: "half"
           } as const,
           {
             name: "inputs.secretAccessKey",
             type: "secret",
-            label: "Secret Access Key",
-            placeholder: "Enter secret access key",
+            label: "密钥访问密钥",
+            placeholder: "输入私有访问密钥",
             layout: "half",
             autoComplete: "new-password"
           } as const
@@ -82,7 +82,7 @@ const AwsIamFields = () => {
           {
             name: "inputs.roleArn",
             type: "text",
-            label: "Role ARN",
+            label: "角色 ARN",
             placeholder: "arn:aws:iam::123456789012:role/example-role"
           } as const
         ]
@@ -93,16 +93,16 @@ const AwsIamFields = () => {
           {
             name: "inputs.awsPath",
             type: "text",
-            label: "AWS Path",
+            label: "AWS 路径",
             placeholder: "/service-accounts/",
             isOptional: true
           } as const
         ]),
-    { name: "inputs.region", type: "text", label: "Region", placeholder: "us-east-1" },
+    { name: "inputs.region", type: "text", label: "区域", placeholder: "us-east-1" },
     {
       name: "inputs.permissionBoundaryPolicyArn",
       type: "text",
-      label: "Permission Boundary Policy ARN",
+      label: "权限边界策略 ARN",
       placeholder: "arn:aws:iam::123456789012:policy/example-policy",
       isOptional: true
     },
@@ -111,20 +111,20 @@ const AwsIamFields = () => {
           {
             name: "inputs.userGroups",
             type: "text",
-            label: "AWS IAM Groups",
+            label: "AWS IAM 用户组",
             placeholder: "developers,operators",
             isOptional: true
           },
           {
             name: "inputs.policyArns",
             type: "textarea",
-            label: "AWS Policy ARNs",
+            label: "AWS 策略 ARN",
             isOptional: true
           },
           {
             name: "inputs.policyDocument",
             type: "textarea",
-            label: "AWS IAM Policy Document",
+            label: "AWS IAM 策略文档",
             isOptional: true
           }
         ] as const)
@@ -134,13 +134,13 @@ const AwsIamFields = () => {
           {
             name: "inputs.sessionPolicyArns",
             type: "textarea",
-            label: "AWS Session Policy ARNs",
+            label: "AWS 会话策略 ARN",
             isOptional: true
           },
           {
             name: "inputs.sessionPolicyDocument",
             type: "textarea",
-            label: "AWS Session Policy Document",
+            label: "AWS 会话策略文档",
             isOptional: true
           }
         ] as const)
@@ -150,7 +150,7 @@ const AwsIamFields = () => {
           {
             name: "usernameTemplate",
             type: "text",
-            label: "Username Template",
+            label: "用户名模板",
             placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE
           }
         ] as const)
@@ -162,7 +162,7 @@ const AwsIamFields = () => {
         <DynamicSecretProviderFields fields={fields} />
       </DynamicSecretProviderGroup>
       {isIamUser && (
-        <DynamicSecretProviderGroup id="aws-iam-tags" presentation="panel" surface title="Tags">
+        <DynamicSecretProviderGroup id="aws-iam-tags" presentation="panel" surface title="标签">
           <div className="flex flex-col gap-3">
             {tags.fields.map(({ id }, index) => (
               <div
@@ -175,12 +175,12 @@ const AwsIamFields = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`aws-tag-key-${index}`} className="sr-only">
-                        Tag key {index + 1}
+                        标签键 {index + 1}
                       </FieldLabel>
                       <Input
                         {...field}
                         id={`aws-tag-key-${index}`}
-                        placeholder="Key"
+                        placeholder="密钥"
                         isError={Boolean(error)}
                       />
                       <FieldError>{error?.message}</FieldError>
@@ -193,12 +193,12 @@ const AwsIamFields = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor={`aws-tag-value-${index}`} className="sr-only">
-                        Tag value {index + 1}
+                        标签值 {index + 1}
                       </FieldLabel>
                       <Input
                         {...field}
                         id={`aws-tag-value-${index}`}
-                        placeholder="Value"
+                        placeholder="值"
                         isError={Boolean(error)}
                       />
                       <FieldError>{error?.message}</FieldError>
@@ -212,7 +212,7 @@ const AwsIamFields = () => {
                   <IconButton
                     type="button"
                     variant="outline"
-                    aria-label={`Remove tag ${index + 1}`}
+                    aria-label={`移除标签 ${index + 1}`}
                     onClick={() => tags.remove(index)}
                   >
                     <Trash2Icon />
@@ -227,7 +227,7 @@ const AwsIamFields = () => {
               onClick={() => tags.append({ key: "", value: "" })}
             >
               <PlusIcon />
-              Add Tag
+              添加标签
             </Button>
           </div>
         </DynamicSecretProviderGroup>

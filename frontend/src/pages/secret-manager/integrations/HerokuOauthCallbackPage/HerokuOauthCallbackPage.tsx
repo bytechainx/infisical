@@ -97,10 +97,10 @@ export const HerokuOAuthCallbackPage = () => {
 
   return (
     <div className="flex h-dvh items-center justify-center">
-      <PageTitle title="Connecting Heroku Integration" />
+      <PageTitle title="正在连接 Heroku 集成" />
       <div className="text-center">
         <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-b-2 border-project" />
-        <p className="text-label">Connecting to Heroku...</p>
+        <p className="text-label">正在连接到 Heroku...</p>
       </div>
     </div>
   );

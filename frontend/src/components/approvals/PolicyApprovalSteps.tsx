@@ -102,8 +102,8 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
     <div className="space-y-4">
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <span className="text-sm font-medium text-foreground-secondary">Approval Steps</span>
-          <p className="text-xs text-muted">Define the approval workflow with sequential steps</p>
+          <span className="text-sm font-medium text-foreground-secondary">审批步骤</span>
+          <p className="text-xs text-muted">按顺序步骤定义审批工作流</p>
         </div>
         <Button
           type="button"
@@ -119,7 +119,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
           }
         >
           <PlusIcon />
-          Add Step
+          添加步骤
         </Button>
       </div>
 
@@ -131,11 +131,11 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-project/20 text-xs font-semibold text-project">
                   {index + 1}
                 </span>
-                <span className="text-sm font-medium text-label">Approval Step {index + 1}</span>
+                <span className="text-sm font-medium text-label">审批步骤 {index + 1}</span>
               </div>
               {stepFields.length > 1 && (
                 <IconButton
-                  aria-label="Remove step"
+                  aria-label="移除步骤"
                   variant="ghost"
                   size="xs"
                   onClick={() => removeStep(index)}
@@ -152,16 +152,16 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                 render={({ field: nameField }) => (
                   <Field>
                     <FieldLabel htmlFor={`${fieldIdPrefix}-${index}-name`}>
-                      Step Name <span className="text-muted">(optional)</span>
+                      步骤名称 <span className="text-muted">（可选）</span>
                     </FieldLabel>
                     <FieldContent>
                       <Input
                         {...nameField}
                         id={`${fieldIdPrefix}-${index}-name`}
                         value={nameField.value || ""}
-                        placeholder="e.g., Security Team Review"
+                        placeholder="例如，安全团队审核"
                       />
-                      <FieldDescription>A descriptive name for this approval step</FieldDescription>
+                      <FieldDescription>此审批步骤的描述性名称</FieldDescription>
                     </FieldContent>
                   </Field>
                 )}
@@ -173,7 +173,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                 render={({ field: approvalsField, fieldState: { error } }) => (
                   <Field>
                     <FieldLabel htmlFor={`${fieldIdPrefix}-${index}-required-approvals`}>
-                      Required Approvals <span className="text-danger">*</span>
+                      所需审批数 <span className="text-danger">*</span>
                     </FieldLabel>
                     <FieldContent>
                       <Input
@@ -186,7 +186,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                         onChange={(e) => approvalsField.onChange(parseInt(e.target.value, 10))}
                       />
                       <FieldDescription isOpen={!error}>
-                        Number of approvers that must approve (1-100)
+                        必须批准的审批人数量 (1-100)
                       </FieldDescription>
                       <FieldError errors={[error]} />
                     </FieldContent>
@@ -195,7 +195,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
               />
 
               <div className="space-y-3">
-                <div className="text-sm font-medium text-foreground-secondary">Approvers</div>
+                <div className="text-sm font-medium text-foreground-secondary">审批人</div>
                 <Controller
                   control={control}
                   name={`steps.${index}.approvers`}
@@ -211,7 +211,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                       <>
                         <Field>
                           <FieldLabel htmlFor={`${fieldIdPrefix}-${index}-user-approvers`}>
-                            User Approvers
+                            用户审批人
                           </FieldLabel>
                           <FieldContent>
                             <Combobox
@@ -220,7 +220,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                               onBlur={onBlur}
                               multiple
                               isError={Boolean(approversError)}
-                              placeholder="Select users..."
+                              placeholder="选择用户..."
                               options={memberOptions}
                               getOptionValue={(option) => option.id}
                               getOptionLabel={(option) => userLabel(option.id)}
@@ -236,7 +236,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
 
                         <Field>
                           <FieldLabel htmlFor={`${fieldIdPrefix}-${index}-group-approvers`}>
-                            Group Approvers
+                            用户组审批人
                           </FieldLabel>
                           <FieldContent>
                             <Combobox
@@ -244,7 +244,7 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
                               onBlur={onBlur}
                               multiple
                               isError={Boolean(approversError)}
-                              placeholder="Select groups..."
+                              placeholder="选择用户组..."
                               options={groupOptions}
                               getOptionValue={(option) => option.id}
                               getOptionLabel={(option) => groupLabel(option.id)}
@@ -269,9 +269,9 @@ export const PolicyApprovalSteps = ({ applicationId, excludeAuditors = false }: 
 
       {stepFields.length === 0 && (
         <div className="rounded border border-dashed border-border-control bg-surface-raised/50 p-8 text-center">
-          <p className="text-sm text-muted">No approval steps defined</p>
+          <p className="text-sm text-muted">未定义审批步骤</p>
           <p className="mt-1 text-xs text-surface-selected">
-            Click &quot;Add Step&quot; to create your first approval step
+            点击“添加步骤”创建第一个审批步骤
           </p>
         </div>
       )}

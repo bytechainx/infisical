@@ -93,7 +93,7 @@ export const ProductUpgradeDialog = (props: Props | LoadingProps) => {
         onOpenChange={onOpenChange}
         footer={<Skeleton height={32} width="100%" />}
       >
-        <div className="flex flex-col gap-6" aria-label={`Loading plan details for ${productName}`}>
+        <div className="flex flex-col gap-6" aria-label={`正在加载 ${productName} 的方案详情`}>
           <Skeleton height={32} width="60%" />
           <Skeleton lines={6} />
         </div>
@@ -119,7 +119,7 @@ export const ProductUpgradeDialog = (props: Props | LoadingProps) => {
       icon={<ProductIcon product={product} size={24} />}
       title={upgradeLabel}
       description={
-        requiredPlanName ? `Available with the ${requiredPlanName} plan and higher.` : undefined
+        requiredPlanName ? `适用于 ${requiredPlanName} 及更高版本的方案。` : undefined
       }
       hue={productHue(product.id)}
       seed={product.id}
@@ -136,20 +136,20 @@ export const ProductUpgradeDialog = (props: Props | LoadingProps) => {
         variant="segmented"
         className="items-start"
       >
-        <TabsList variant="segmented" aria-label={`${product.name} plans`}>
+        <TabsList variant="segmented" aria-label={`${product.name} 方案`}>
           {plans.map((candidate) => (
             <TabsTrigger key={candidate.tier} value={candidate.tier}>
               {candidate.name}
               {candidate.tier === currentPlanTier && (
                 <Badge tone="outline" size="sm">
-                  Current
+                  当前
                 </Badge>
               )}
             </TabsTrigger>
           ))}
         </TabsList>
         <TabsContent value={selectedTier} className="self-stretch">
-          <section aria-label="Selected plan features" className="flex flex-col gap-4">
+          <section aria-label="所选方案功能" className="flex flex-col gap-4">
             {notice}
             {features.length > 0 && <PlanFeatureList features={features} />}
           </section>

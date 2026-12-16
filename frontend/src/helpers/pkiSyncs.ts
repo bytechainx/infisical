@@ -25,104 +25,104 @@ export const PKI_SYNC_MAP: Record<
     name: "Azure Key Vault",
     image: "Microsoft Azure.png",
     category: "Azure",
-    description: "Sync certificates to Azure Key Vault."
+    description: "将证书同步至 Azure Key Vault。"
   },
   [PkiSync.AwsCertificateManager]: {
     name: "AWS Certificate Manager",
     image: "Amazon Web Services.png",
     category: "AWS",
-    description: "Sync certificates to AWS Certificate Manager (ACM)."
+    description: "将证书同步至 AWS Certificate Manager (ACM)。"
   },
   [PkiSync.AwsSecretsManager]: {
     name: "AWS Secrets Manager",
     image: "Amazon Web Services.png",
     category: "AWS",
-    description: "Sync certificates to AWS Secrets Manager."
+    description: "将证书同步至 AWS Secrets Manager。"
   },
   [PkiSync.AwsElasticLoadBalancer]: {
     name: "AWS Elastic Load Balancer",
     image: "Amazon Web Services.png",
     category: "AWS",
-    description: "Bind certificates to AWS Elastic Load Balancer listeners."
+    description: "将证书绑定到 AWS Elastic Load Balancer 监听器。"
   },
   [PkiSync.Chef]: {
     name: "Chef",
     image: "Chef.png",
     category: "Infrastructure",
-    description: "Sync certificates to a Chef data bag."
+    description: "将证书同步至 Chef data bag。"
   },
   [PkiSync.GcpCertificateManager]: {
     name: "GCP Certificate Manager",
     image: "Google Cloud Platform.png",
     category: "GCP",
-    description: "Sync certificates to GCP Certificate Manager."
+    description: "将证书同步至 GCP Certificate Manager。"
   },
   [PkiSync.CloudflareCustomCertificate]: {
     name: "Cloudflare Custom SSL",
     image: "Cloudflare.png",
     category: "Networking",
-    description: "Upload custom SSL certificates to Cloudflare."
+    description: "将自定义 SSL 证书上传至 Cloudflare。"
   },
   [PkiSync.NetScaler]: {
     name: "NetScaler",
     image: "NetScaler.png",
     category: "Networking",
-    description: "Sync certificates to Citrix NetScaler / ADC."
+    description: "将证书同步至 Citrix NetScaler / ADC。"
   },
   [PkiSync.PaloAltoNetworks]: {
     name: "Palo Alto Networks",
     image: "Palo Alto Networks.png",
     category: "Networking",
-    description: "Push certificates to a Palo Alto Networks firewall or Panorama template."
+    description: "将证书推送到 Palo Alto Networks 防火墙或 Panorama 模板。"
   },
   [PkiSync.PaloAltoNetworksSslTlsProfile]: {
     name: "Palo Alto Networks SSL/TLS Profile",
     image: "Palo Alto Networks.png",
     category: "Networking",
-    description: "Set the certificate of a Palo Alto Networks SSL/TLS service profile."
+    description: "设置 Palo Alto Networks SSL/TLS 服务配置文件的证书。"
   },
   [PkiSync.F5BigIp]: {
     name: "F5 BIG-IP",
     image: "F5 BIG-IP.png",
     category: "Networking",
-    description: "Sync certificates to F5 BIG-IP."
+    description: "将证书同步至 F5 BIG-IP。"
   },
   [PkiSync.Imperva]: {
     name: "Imperva",
     image: "Imperva.png",
     category: "Networking",
-    description: "Sync certificates to Imperva Cloud WAF websites."
+    description: "将证书同步至 Imperva Cloud WAF 网站。"
   },
   [PkiSync.KempLoadMaster]: {
     name: "Kemp LoadMaster",
     image: "Kemp LoadMaster.png",
     category: "Networking",
-    description: "Sync certificates to Kemp LoadMaster."
+    description: "将证书同步至 Kemp LoadMaster。"
   },
   [PkiSync.LinuxServer]: {
     name: "Linux Server",
     image: "SSH.png",
     category: "Infrastructure",
-    description: "Push certificate files to a Linux server over SSH."
+    description: "通过 SSH 将证书文件推送到 Linux 服务器。"
   },
   [PkiSync.WindowsServer]: {
     name: "Windows Server",
     image: "Windows.png",
     category: "Infrastructure",
-    description: "Push certificate files to a Windows server over WinRM."
+    description: "通过 WinRM 将证书文件推送到 Windows 服务器。"
   },
   [PkiSync.WindowsCertificateStore]: {
     name: "Windows Server Certificate Store",
     image: "Windows.png",
     category: "Infrastructure",
     description:
-      "Bind certificates to IIS sites, or import them into the Windows certificate store for other services."
+      "将证书绑定到 IIS 站点，或将其导入 Windows 证书存储区以供其他服务使用。"
   },
   [PkiSync.NutanixPrismCentral]: {
     name: "Nutanix Prism Central",
     image: "Nutanix.png",
     category: "Infrastructure",
-    description: "Sync certificates to Nutanix Prism Central."
+    description: "将证书同步至 Nutanix Prism Central。"
   }
 };
 
@@ -185,20 +185,20 @@ export const getPkiSyncConnectionApps = (destination: PkiSync): AppConnection[] 
 ];
 
 export const BOOLEAN_SYNC_OPTION_FIELDS = [
-  { key: "canRemoveCertificates", label: "Remove certificates from destination" },
-  { key: "canImportCertificates", label: "Import Certificates" },
-  { key: "includeRootCa", label: "Include Root CA in Chain" },
-  { key: "preserveArn", label: "Preserve ARN on Renewal" },
-  { key: "enableVersioning", label: "Versioning on Renewal" },
-  { key: "preserveSecretOnRenewal", label: "Preserve Secret on Renewal" },
-  { key: "preserveItemOnRenewal", label: "Preserve Item on Renewal" },
-  { key: "updateExistingCertificates", label: "Update Existing Certificates" },
-  { key: "combineCertificateChain", label: "Combine Certificate and Chain" },
-  { key: "includeTruststore", label: "Include Truststore" },
-  { key: "includePrivateKey", label: "Include Private Key" }
+  { key: "canRemoveCertificates", label: "从目标位置移除证书" },
+  { key: "canImportCertificates", label: "导入证书" },
+  { key: "includeRootCa", label: "在证书链中包含根 CA" },
+  { key: "preserveArn", label: "续期时保留 ARN" },
+  { key: "enableVersioning", label: "续期时版本控制" },
+  { key: "preserveSecretOnRenewal", label: "续期时保留密钥" },
+  { key: "preserveItemOnRenewal", label: "续期时保留条目" },
+  { key: "updateExistingCertificates", label: "更新现有证书" },
+  { key: "combineCertificateChain", label: "合并证书与证书链" },
+  { key: "includeTruststore", label: "包含信任库" },
+  { key: "includePrivateKey", label: "包含私钥" }
 ] as const;
 
-export const KEY_VALUE_SYNC_OPTION_FIELDS = [{ key: "labels", label: "Labels" }] as const;
+export const KEY_VALUE_SYNC_OPTION_FIELDS = [{ key: "labels", label: "标签" }] as const;
 
 export const PRESERVE_ARN_DESTINATIONS: PkiSync[] = [
   PkiSync.AwsCertificateManager,
@@ -242,7 +242,7 @@ export const WINDOWS_CERTIFICATE_STORE_SYNC_OPTIONS_HELP =
 
 // Shown beside the IIS Bindings step in every form that edits a Windows Server Certificate Store sync.
 export const IIS_BINDINGS_STEP_HELP = {
-  subtitle: "Choose the IIS bindings that should serve this certificate.",
+  subtitle: "选择应使用此证书的 IIS 绑定。",
   rightDescription:
     "On each renewal, Infisical switches every binding listed here to the new certificate, then checks each one serves it. If one doesn't, the bindings go back to how they were. Bindings not listed here keep their certificate, and removing a binding from this list doesn't change it in IIS. With Remove certificates on, the old certificate is deleted once no SSL certificate entry serves it.\n\nBindings without SNI on one IP address and port share one certificate. List every one of them, or turn on SNI, or the sync stops before changing anything.\n\nA sync with bindings holds one certificate. Leave this empty if IIS doesn't use the certificate, for example for Remote Desktop or SQL Server."
 };
@@ -259,16 +259,16 @@ export const getPaloAltoNetworksProfileLabel = ({
 }) => (vsys ? `${name} (${vsys})` : name);
 
 export const VALUE_SYNC_OPTION_FIELDS = [
-  { key: "certificateNameSchema", label: "Certificate Name Schema" },
-  { key: "caCertificateNameSchema", label: "CA Certificate Name Schema" },
-  { key: "exportFormat", label: "Export Format" },
-  { key: "bundleMethod", label: "Bundle Method" },
-  { key: "pemCertificateExtension", label: "Certificate File Extension" },
-  { key: "keystoreAlias", label: "Keystore Alias" },
-  { key: "fileMode", label: "File Permissions" },
-  { key: "privateKeyFileMode", label: "Private Key Permissions" },
-  { key: "owner", label: "Owner" },
-  { key: "group", label: "Group" }
+  { key: "certificateNameSchema", label: "证书命名模式" },
+  { key: "caCertificateNameSchema", label: "CA 证书命名模式" },
+  { key: "exportFormat", label: "导出格式" },
+  { key: "bundleMethod", label: "Bundle 方式" },
+  { key: "pemCertificateExtension", label: "证书文件扩展名" },
+  { key: "keystoreAlias", label: "密钥库别名" },
+  { key: "fileMode", label: "文件权限" },
+  { key: "privateKeyFileMode", label: "私钥权限" },
+  { key: "owner", label: "所有者" },
+  { key: "group", label: "组" }
 ] as const;
 
 const SYNC_OPTION_VALUE_LABELS: Record<string, Record<string, string>> = {

@@ -15,16 +15,16 @@ export const SecretSyncRecursiveConflictsAlert = ({ conflicts, description }: Pr
     <TriangleAlert />
     <AlertTitle>
       {conflicts.length === 1
-        ? "1 secret name conflicts across folders"
-        : `${conflicts.length} secret names conflict across folders`}
+        ? "有 1 个密钥名称跨文件夹冲突"
+        : `跨文件夹存在 ${conflicts.length} 个密钥名称冲突`}
     </AlertTitle>
     <AlertDescription>
       <p>{description}</p>
       <ul className="mt-1 space-y-2">
         {conflicts.slice(0, MAX_DISPLAYED_CONFLICTS).map((conflict) => (
           <li key={conflict.key}>
-            <span className="font-mono font-semibold">&quot;{conflict.key}&quot;</span> is used in{" "}
-            {conflict.paths.length} folders:
+            <span className="font-mono font-semibold">&quot;{conflict.key}&quot;</span> 用于{" "}
+            {conflict.paths.length} 文件夹：
             <ul className="mt-0.5 list-inside list-disc">
               {conflict.paths.map((path) => (
                 <li key={path} className="font-mono">
@@ -36,7 +36,7 @@ export const SecretSyncRecursiveConflictsAlert = ({ conflicts, description }: Pr
         ))}
       </ul>
       {conflicts.length > MAX_DISPLAYED_CONFLICTS && (
-        <p>and {conflicts.length - MAX_DISPLAYED_CONFLICTS} more</p>
+        <p>和 {conflicts.length - MAX_DISPLAYED_CONFLICTS} 更多</p>
       )}
     </AlertDescription>
   </Alert>

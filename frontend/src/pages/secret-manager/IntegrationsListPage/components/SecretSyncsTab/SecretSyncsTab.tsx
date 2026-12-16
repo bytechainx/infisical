@@ -95,11 +95,11 @@ export const SecretSyncsTab = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Secret Syncs
+            密钥同步
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/secret-syncs/overview" />
           </CardTitle>
           <CardDescription>
-            Use App Connections to sync secrets to third-party services.
+            使用应用连接将密钥同步至第三方服务。
           </CardDescription>
           <CardAction>
             <ProjectPermissionCan
@@ -113,7 +113,7 @@ export const SecretSyncsTab = () => {
                   isDisabled={!isAllowed}
                 >
                   <PlusIcon />
-                  Add Sync
+                  添加同步
                 </Button>
               )}
             </ProjectPermissionCan>

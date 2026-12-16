@@ -63,12 +63,12 @@ const RoleTimer = ({
   const { expired } = durationOf(grant);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <Tooltip content={expired ? "Access expired" : "Grant temporary access"}>
+      <Tooltip content={expired ? "访问已过期" : "授予临时访问权限"}>
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
             size="icon-xs"
-            aria-label={expired ? "Configure expired access" : "Configure temporary access"}
+            aria-label={expired ? "配置过期访问" : "配置临时访问"}
             onClick={stopClick}
             onKeyDown={stopKey}
           >
@@ -81,7 +81,7 @@ const RoleTimer = ({
           <TimedAccessPanel
             key={String(open)}
             grant={grant}
-            title="Set role temporarily"
+            title="临时设置角色"
             applyLabel={grant.isTemporary ? "Restart" : "Configure duration"}
             removeLabel="Revoke access"
             onApply={(range) => {
@@ -158,9 +158,9 @@ const GroupRolesForm = ({
       }}
     >
       <Command>
-        <CommandInput aria-label="Search roles" placeholder="Search roles..." />
+        <CommandInput aria-label="搜索角色" placeholder="搜索角色..." />
         <CommandList>
-          <CommandEmpty>No roles found</CommandEmpty>
+          <CommandEmpty>未找到角色</CommandEmpty>
           <CommandGroup>
             {catalog.map((role) => {
               const entry = draft[role.slug];
@@ -200,7 +200,7 @@ const GroupRolesForm = ({
           disabledReason={dirty ? undefined : "No changes to save"}
           loading={pending}
         >
-          Save
+          保存
         </Button>
       </div>
     </form>
@@ -233,12 +233,12 @@ export const GroupRoles = ({
       <RoleBadges roles={roles} wrap={wrap} />
       <Popover open={open} onOpenChange={setOpen}>
         <Gate allowed={canEdit}>
-          <Tooltip content="Edit roles">
+          <Tooltip content="编辑角色">
             <PopoverTrigger asChild disabled={!canEdit}>
               <Button
                 variant="ghost"
                 size="icon-xs"
-                aria-label={`Edit roles for ${groupName}`}
+                aria-label={`编辑 ${groupName} 的角色`}
                 disabledReason={canEdit ? undefined : RESTRICTED}
               >
                 <Icon name="pencil" />

@@ -68,34 +68,34 @@ const formSchema = z.discriminatedUnion("method", [
       host: z
         .string()
         .trim()
-        .min(1, "Host required")
-        .max(253, "Host cannot exceed 253 characters")
+        .min(1, "主机为必填项")
+        .max(253, "主机不能超过 253 个字符")
         .refine(
           (value) =>
             HOSTNAME_REGEX.test(value) || isIPv4(value) || (isIPv6(value) && !value.includes("%")),
-          { message: "Enter a hostname or IP address, without a scheme or port" }
+          { message: "输入主机名或 IP 地址，不含协议头和端口" }
         ),
       port: z.coerce
         .number()
         .int()
-        .min(1, "Port must be between 1 and 65535")
-        .max(65535, "Port must be between 1 and 65535"),
+        .min(1, "端口必须在 1 到 65535 之间")
+        .max(65535, "端口必须在 1 到 65535 之间"),
       tsigKeyName: z
         .string()
         .trim()
-        .min(1, "Key name required")
-        .max(253, "Key name cannot exceed 253 characters")
+        .min(1, "必须填写密钥名称")
+        .max(253, "密钥名称不能超过 253 个字符")
         .refine((value) => KEY_NAME_REGEX.test(value), {
-          message: "Key name must be a valid DNS name (e.g. infisical-acme)"
+          message: "密钥名称必须是有效的 DNS 名称（例如 infisical-acme）"
         }),
       tsigAlgorithm: z.nativeEnum(TsigAlgorithm),
       tsigSecret: z
         .string()
         .trim()
-        .min(1, "Secret required")
-        .max(1024, "Secret cannot exceed 1024 characters")
+        .min(1, "需要密钥")
+        .max(1024, "密钥长度不能超过 1024 个字符")
         .refine((value) => BASE64_REGEX.test(value), {
-          message: "Secret must be base64. Copy only the value between the quotes in the key file."
+          message: "密钥必须为 base64 编码。仅复制密钥文件中引号之间的值。"
         })
     })
   })
@@ -152,10 +152,9 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
 
             return (
               <Field className="mb-4">
-                <FieldLabel>Gateway</FieldLabel>
+                <FieldLabel>网关</FieldLabel>
                 <FieldDescription>
-                  Route updates through a Gateway when your DNS server is not reachable from the
-                  internet.
+                  当您的 DNS 服务器无法从互联网访问时，通过网关路由更新。
                 </FieldDescription>
                 {isAllowed ? (
                   picker
@@ -165,8 +164,7 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
                       <span className="block w-full cursor-not-allowed">{picker}</span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      Restricted access. You don&apos;t have permission to attach gateways to
-                      resources.
+                      访问受限。你没有权限将网关附加到资源。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -180,21 +178,19 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Rfc2136].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Rfc2136].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(Rfc2136ConnectionMethod).map((m) => (
@@ -214,8 +210,8 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4 flex-1">
-                <FieldLabel htmlFor="rfc2136-host">Host</FieldLabel>
-                <FieldDescription>The primary DNS server for your zone.</FieldDescription>
+                <FieldLabel htmlFor="rfc2136-host">主机</FieldLabel>
+                <FieldDescription>您所在区域的主 DNS 服务器。</FieldDescription>
                 <Input
                   id="rfc2136-host"
                   {...field}
@@ -231,7 +227,7 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
             control={control}
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4 w-28">
-                <FieldLabel htmlFor="rfc2136-port">Port</FieldLabel>
+                <FieldLabel htmlFor="rfc2136-port">端口</FieldLabel>
                 <FieldDescription>TCP</FieldDescription>
                 <Input
                   id="rfc2136-port"
@@ -250,8 +246,8 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="rfc2136-key-name">Key Name</FieldLabel>
-              <FieldDescription>The name of the TSIG key on your DNS server.</FieldDescription>
+              <FieldLabel htmlFor="rfc2136-key-name">密钥名称</FieldLabel>
+              <FieldDescription>DNS 服务器上 TSIG 密钥的名称。</FieldDescription>
               <Input
                 id="rfc2136-key-name"
                 {...field}
@@ -267,7 +263,7 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="rfc2136-algorithm">Algorithm</FieldLabel>
+              <FieldLabel htmlFor="rfc2136-algorithm">算法</FieldLabel>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="rfc2136-algorithm" className="w-full" isError={Boolean(error)}>
                   <SelectValue />
@@ -289,8 +285,8 @@ export const Rfc2136ConnectionForm = ({ appConnection, onSubmit }: Props) => {
           control={control}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="rfc2136-secret">Secret</FieldLabel>
-              <FieldDescription>The base64 secret from the key file.</FieldDescription>
+              <FieldLabel htmlFor="rfc2136-secret">密钥</FieldLabel>
+              <FieldDescription>密钥文件中的 base64 密钥。</FieldDescription>
               <SecretInput
                 aria-describedby={error ? "rfc2136-secret-error" : undefined}
                 isError={Boolean(error)}

@@ -48,7 +48,7 @@ const EditMetadataDialog = ({ cert, onClose }: { cert: TCertificate; onClose: ()
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title={`Edit metadata for ${certificateName(cert)}`}
+        title={`编辑 ${certificateName(cert)} 的元数据`}
         open
         onOpenChange={(next) => {
           if (next || update.isPending) return;
@@ -58,7 +58,7 @@ const EditMetadataDialog = ({ cert, onClose }: { cert: TCertificate; onClose: ()
         onComplete={submit}
         steps={[
           {
-            title: "Metadata",
+            title: "元数据",
             validate,
             content: (
               <MetadataEditor
@@ -77,7 +77,7 @@ const EditMetadataDialog = ({ cert, onClose }: { cert: TCertificate; onClose: ()
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="Your metadata changes will be lost."
+        description="您的元数据更改将会丢失。"
       />
     </>
   );
@@ -95,16 +95,16 @@ export const CertificateMetadataCard = ({
   return (
     <Card
       variant="framed"
-      title="Metadata"
+      title="元数据"
       action={
         <Button
           variant="ghost"
           size="sm"
-          aria-label="Edit metadata"
+          aria-label="编辑元数据"
           disabledReason={editReason}
           onClick={() => setEditing(true)}
         >
-          Edit
+          编辑
         </Button>
       }
     >
@@ -115,7 +115,7 @@ export const CertificateMetadataCard = ({
           items={metadata.map(({ key, value }) => [key, value || "None"] as const)}
         />
       ) : (
-        <EmptyState size="sm" media="bare" icon="file-text" title="No metadata" />
+        <EmptyState size="sm" media="bare" icon="file-text" title="无元数据" />
       )}
       {editing && <EditMetadataDialog cert={cert} onClose={() => setEditing(false)} />}
     </Card>

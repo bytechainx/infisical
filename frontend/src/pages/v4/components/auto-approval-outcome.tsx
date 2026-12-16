@@ -45,11 +45,11 @@ const AiDecision = ({ ai }: { ai: TAutoApprovalAiOutcome }) => (
       <Inline key={`${call.tool}:${String(position)}`} gap={8}>
         <Meta>{call.tool}</Meta>
         <Meta>{toolInput(call.input)}</Meta>
-        {call.connectionName && <SmallText muted>via {call.connectionName}</SmallText>}
+        {call.connectionName && <SmallText muted>通过 {call.connectionName}</SmallText>}
         <SmallText muted>{call.error ?? call.summary}</SmallText>
       </Inline>
     ))}
-    {ai.model && !ai.error && <SmallText muted>Decided by {ai.model}</SmallText>}
+    {ai.model && !ai.error && <SmallText muted>审批人 {ai.model}</SmallText>}
   </Stack>
 );
 
@@ -78,7 +78,7 @@ export const AutoApprovalOutcome = ({
   return (
     <Stack gap={8}>
       <StatusText tone={approved ? "ok" : "neutral"} icon={approved ? "check-c" : "minus"}>
-        {approved ? "Approved by a rule" : "No rule passed"}
+        {approved ? "已由规则自动批准" : "未通过任何规则"}
       </StatusText>
       {showInputs && outcome.inputs.length > 0 && (
         <Inline gap={16}>

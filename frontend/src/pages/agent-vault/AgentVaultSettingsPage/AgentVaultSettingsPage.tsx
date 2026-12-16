@@ -40,12 +40,12 @@ export const AgentVaultSettingsPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title={isSessionLogsTab ? "Session Logs - Settings" : "General - Settings"} />
+      <PageTitle title={isSessionLogsTab ? "会话日志 - 设置" : "常规 - 设置"} />
 
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={isSessionLogsTab ? ScrollTextIcon : SettingsIcon}
-        title={isSessionLogsTab ? "Session Logs" : "General"}
+        title={isSessionLogsTab ? "会话日志" : "常规"}
         description={description}
       />
       {isSessionLogsTab ? (

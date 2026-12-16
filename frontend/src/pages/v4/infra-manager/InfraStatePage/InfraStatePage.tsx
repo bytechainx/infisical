@@ -77,7 +77,7 @@ const LockDialog = ({
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Lock state</DialogTitle>
+          <DialogTitle>锁定状态</DialogTitle>
         </DialogHeader>
         <form
           id="infra-lock-state"
@@ -87,24 +87,24 @@ const LockDialog = ({
           }}
         >
           <Field
-            label="Reason"
+            label="原因"
             optional
-            description="Runs that change state are blocked until you unlock it."
+            description="在您将其解锁之前，会阻止更改状态的运行。"
           >
             <Input
               value={reason}
               maxLength={255}
-              placeholder="Manual state surgery"
+              placeholder="手动状态修复"
               onChange={(event) => setReason(event.target.value)}
             />
           </Field>
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant="accent" type="submit" form="infra-lock-state" icon="lock">
-            Lock state
+            锁定状态
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -113,10 +113,10 @@ const LockDialog = ({
 };
 
 const outputBadges = (output: TInfraOutput) =>
-  output.sensitive ? <Badge tone="warn">Sensitive</Badge> : null;
+  output.sensitive ? <Badge tone="warn">敏感</Badge> : null;
 
 const versionBadges = (currentId?: string) => (version: TInfraStateVersion) =>
-  version.id === currentId ? <Badge tone="ok">Current</Badge> : null;
+  version.id === currentId ? <Badge tone="ok">当前</Badge> : null;
 
 export const InfraStatePage = () => {
   const { orgId, projectId } = useParams({ from: route });
@@ -172,11 +172,11 @@ export const InfraStatePage = () => {
         );
       }}
     >
-      Unlock state
+      解锁状态
     </Button>
   ) : (
     <Button variant="outline" icon="lock" onClick={() => setLocking(true)}>
-      Lock state
+      锁定状态
     </Button>
   );
   const term = search.trim().toLowerCase();
@@ -189,7 +189,7 @@ export const InfraStatePage = () => {
   const resourceColumns: DataTableColumn<TInfraResource>[] = [
     {
       id: "address",
-      header: "Address",
+      header: "地址",
       primary: true,
       grow: true,
       mono: true,
@@ -199,12 +199,12 @@ export const InfraStatePage = () => {
         <RowButton onClick={() => setViewing(resource)}>{resource.address}</RowButton>
       )
     },
-    { id: "type", header: "Type", mono: true, width: 240, text: (resource) => resource.type },
-    { id: "module", header: "Module", mono: true, width: 200, text: (resource) => resource.module },
-    { id: "provider", header: "Provider", width: 120, text: (resource) => resource.provider },
+    { id: "type", header: "类型", mono: true, width: 240, text: (resource) => resource.type },
+    { id: "module", header: "模块", mono: true, width: 200, text: (resource) => resource.module },
+    { id: "provider", header: "提供商", width: 120, text: (resource) => resource.provider },
     {
       id: "updated",
-      header: "Updated",
+      header: "已更新",
       width: 120,
       text: (resource) => formatInfraRelativeTime(resource.updatedAt)
     }
@@ -213,7 +213,7 @@ export const InfraStatePage = () => {
   const outputColumns: DataTableColumn<TInfraOutput>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       // v4-check-ignore mono-named-entity -- a Terraform output name is an identifier referenced in code
       mono: true,
@@ -221,10 +221,10 @@ export const InfraStatePage = () => {
       text: (output) => output.name,
       badges: outputBadges
     },
-    { id: "type", header: "Type", mono: true, width: 120, text: (output) => output.type },
+    { id: "type", header: "类型", mono: true, width: 120, text: (output) => output.type },
     {
       id: "value",
-      header: "Value",
+      header: "值",
       grow: true,
       minWidth: 320,
       // v4-check-ignore mono-named-entity -- a Terraform output value, copied verbatim into other configuration
@@ -237,16 +237,16 @@ export const InfraStatePage = () => {
   const versionColumns: DataTableColumn<TInfraStateVersion>[] = [
     {
       id: "created",
-      header: "Created",
+      header: "已创建",
       primary: true,
       width: 160,
       text: (version) => formatInfraRelativeTime(version.createdAt),
       badges: versionBadges(current?.id)
     },
-    { id: "by", header: "Created by", grow: true, text: (version) => version.createdBy },
+    { id: "by", header: "创建者", grow: true, text: (version) => version.createdBy },
     {
       id: "run",
-      header: "Run",
+      header: "运行",
       mono: true,
       width: 200,
       text: (version) => version.runId ?? "-",
@@ -261,13 +261,13 @@ export const InfraStatePage = () => {
     },
     {
       id: "resources",
-      header: "Resources",
+      header: "资源",
       width: 120,
       text: (version) => String(version.resourceCount)
     },
     {
       id: "size",
-      header: "Size",
+      header: "大小",
       width: 120,
       text: (version) => formatInfraBytes(version.sizeBytes)
     }
@@ -275,11 +275,11 @@ export const InfraStatePage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="State" />
+      <PageTitle title="状态" />
       <Stack gap={24}>
         <PageHeader
-          title="State"
-          description="The resources this project manages, its outputs, and every stored state version."
+          title="状态"
+          description="此项目管理的资源、其输出以及所有已存储的状态版本。"
           actions={
             <>
               <input
@@ -287,7 +287,7 @@ export const InfraStatePage = () => {
                 type="file"
                 accept=".tfstate,.json,application/json"
                 hidden
-                aria-label="State file"
+                aria-label="状态文件"
                 onChange={(event) => {
                   pickFile(event.target.files?.[0]);
                   // eslint-disable-next-line no-param-reassign -- lets the same file be picked again
@@ -307,36 +307,36 @@ export const InfraStatePage = () => {
           }
           tabs={
             <Tabs
-              label="State views"
+              label="状态视图"
               value={tab}
               onChange={setTab}
               tabs={[
-                { value: "resources", label: "Resources", count: resourceCount },
-                { value: "outputs", label: "Outputs", count: outputs.length },
-                { value: "versions", label: "Versions", count: stateVersions.length }
+                { value: "resources", label: "资源", count: resourceCount },
+                { value: "outputs", label: "输出", count: outputs.length },
+                { value: "versions", label: "版本", count: stateVersions.length }
               ]}
             />
           }
         />
         <InfraLoadError message={infraProject.loadError} />
         {settings.lock && (
-          <Alert tone="warn" title={`Locked by ${settings.lock.lockedBy}`}>
-            {`${settings.lock.reason || "No reason given."} Locked ${formatInfraRelativeTime(settings.lock.lockedAt)}.`}
+          <Alert tone="warn" title={`由 ${settings.lock.lockedBy} 锁定`}>
+            {`${settings.lock.reason || "No reason given."} 已锁定 ${formatInfraRelativeTime(settings.lock.lockedAt)}。`}
           </Alert>
         )}
         <StatGroup>
           <StatCard
-            label="Last updated"
+            label="最后更新"
             value={current ? formatInfraRelativeTime(current.createdAt) : <EmptyValue />}
             note={current ? `By ${current.createdBy}` : undefined}
           />
-          <StatCard label="Resources" value={resourceCount} />
+          <StatCard label="资源" value={resourceCount} />
           <StatCard
-            label="Size"
+            label="大小"
             value={current ? formatInfraBytes(current.sizeBytes) : <EmptyValue />}
           />
           <StatCard
-            label="Stored in"
+            label="存储位置"
             value={
               settings.stateBackend.type === InfraStateBackendType.Managed ? "Infisical" : "Your S3"
             }
@@ -351,13 +351,13 @@ export const InfraStatePage = () => {
           <>
             {resourceListNotice && <Alert tone="info">{resourceListNotice}</Alert>}
             <FilterBar
-              label="Resource filters"
+              label="资源筛选条件"
               searchValue={search}
               search={
                 <Input
                   icon="search"
-                  aria-label="Search resources"
-                  placeholder="Search by address, type or module..."
+                  aria-label="搜索资源"
+                  placeholder="按地址、类型或模块搜索..."
                   slashShortcut
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
@@ -365,7 +365,7 @@ export const InfraStatePage = () => {
               }
             />
             <DataTable
-              label="Resources"
+              label="资源"
               rows={visibleResources}
               columns={resourceColumns}
               getRowId={(resource) => resource.address}
@@ -377,8 +377,8 @@ export const InfraStatePage = () => {
                 ) : (
                   <EmptyState
                     icon="layers"
-                    title="No resources yet"
-                    description="Resources show here after the first apply."
+                    title="暂无资源"
+                    description="首次应用后，资源将显示在此处。"
                   />
                 )
               }
@@ -387,7 +387,7 @@ export const InfraStatePage = () => {
         )}
         {tab === "outputs" && (
           <DataTable
-            label="Outputs"
+            label="输出"
             rows={outputs}
             columns={outputColumns}
             getRowId={(output) => output.name}
@@ -396,7 +396,7 @@ export const InfraStatePage = () => {
             rowActions={{
               inline: [
                 {
-                  label: "Copy value",
+                  label: "复制值",
                   icon: "copy",
                   disabledReason: (output) =>
                     output.sensitive
@@ -414,15 +414,15 @@ export const InfraStatePage = () => {
             empty={
               <EmptyState
                 icon="braces"
-                title="No outputs"
-                description="Output values declared in your configuration show here."
+                title="无输出"
+                description="在您的配置中声明的输出值将显示在此处。"
               />
             }
           />
         )}
         {tab === "versions" && (
           <DataTable
-            label="State versions"
+            label="状态版本"
             rows={stateVersions}
             columns={versionColumns}
             getRowId={(version) => version.id}
@@ -431,8 +431,8 @@ export const InfraStatePage = () => {
             empty={
               <EmptyState
                 icon="history"
-                title="No state versions"
-                description="Each apply stores a new version. To bring a project you already manage elsewhere, import its state file."
+                title="暂无状态版本"
+                description="每次应用都会存储一个新版本。如需迁移已在别处管理的项目，请导入其状态文件。"
               />
             }
           />
@@ -443,7 +443,7 @@ export const InfraStatePage = () => {
             loading={infraProject.isLoadingMoreStateVersions}
             onClick={infraProject.loadMoreStateVersions}
           >
-            Load older versions
+            加载更早的版本
           </Button>
         )}
       </Stack>
@@ -460,7 +460,7 @@ export const InfraStatePage = () => {
         open={Boolean(overwriteFile)}
         onOpenChange={(open) => !open && setOverwriteFile(undefined)}
       >
-        <AlertDialogContent tone="danger" icon="upload" confirmText="import">
+        <AlertDialogContent tone="danger" icon="upload" confirmText="导入">
           <AlertDialogHeader>
             <AlertDialogTitle>{INFRA_STATE_IMPORT_COPY.overwriteTitle}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -468,7 +468,7 @@ export const InfraStatePage = () => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -482,17 +482,17 @@ export const InfraStatePage = () => {
         </AlertDialogContent>
       </AlertDialog>
       <AlertDialog open={forcing} onOpenChange={setForcing}>
-        <AlertDialogContent tone="danger" confirmText="unlock">
+        <AlertDialogContent tone="danger" confirmText="解锁">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Force unlock the state locked by ${settings.lock?.lockedBy ?? ""}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要强制解锁被 ${settings.lock?.lockedBy ?? ""} 锁定的状态吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
               {settings.lock?.heldBy === "run"
-                ? "A run holds this lock. Forcing it ends that run as failed, and an apply it had started can leave resources that the state doesn't record."
-                : "Another member holds this lock. Forcing it lets runs start again before they have finished what they locked it for."}
+                ? "当前有一次运行持有此锁。强制解锁将使该运行以失败告终，且其已启动的 apply 操作可能会遗留状态中未记录的资源。"
+                : "其他成员持有此锁。强制解锁将允许运行在锁定的操作完成前重新启动。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -504,7 +504,7 @@ export const InfraStatePage = () => {
                 setForcing(false);
               }}
             >
-              Force unlock
+              强制解锁
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

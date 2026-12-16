@@ -51,30 +51,30 @@ export const RemovePolicyDialog = ({
 
   return (
     <AlertDialog open={Boolean(policy)} onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="remove" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="移除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove {policy?.name || "this policy"}?</AlertDialogTitle>
-          <AlertDialogDescription>This can&apos;t be undone.</AlertDialogDescription>
+          <AlertDialogTitle>移除 {policy?.name || "此策略"}?</AlertDialogTitle>
+          <AlertDialogDescription>此操作无法撤销。</AlertDialogDescription>
         </AlertDialogHeader>
         {checking ? (
           <Inline gap={8}>
             <Spinner />
-            <span className={styles.secondary}>Checking for open requests</span>
+            <span className={styles.secondary}>正在检查未关闭的请求</span>
           </Inline>
         ) : (
           <Alert
             tone={hasOpen ? "warn" : "ok"}
             title={
               hasOpen
-                ? `This policy has ${openCount} open request${(openCount ?? 0) > 1 ? "s" : ""}`
-                : "This policy has no open requests"
+                ? `此策略有 ${openCount} 个待处理请求${(openCount ?? 0) > 1 ? "s" : ""}`
+                : "此策略没有待处理的请求"
             }
           >
-            {hasOpen ? "Removing it closes every open request." : "It's safe to remove."}
+            {hasOpen ? "移除后将关闭所有待处理请求。" : "可以安全移除。"}
           </Alert>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             disabled={checking}
@@ -95,7 +95,7 @@ export const RemovePolicyDialog = ({
               }
             }}
           >
-            Remove policy
+            移除策略
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

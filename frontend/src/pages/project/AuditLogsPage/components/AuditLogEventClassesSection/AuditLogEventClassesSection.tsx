@@ -23,11 +23,11 @@ export const AuditLogEventClassesSection = () => {
 
   return (
     <AuditLogEventClassesForm
-      title="Event Classes"
+      title="事件类别"
       description={
         isOrgScopedProduct(currentProject.type)
-          ? `Choose which classes of ${getProjectTitle(currentProject.type)} events are recorded.`
-          : "Choose which classes of events this project records."
+          ? `选择要记录哪些类型的 ${getProjectTitle(currentProject.type)} 事件。`
+          : "选择此项目记录的事件类别。"
       }
       settings={settings}
       isPending={isPending}

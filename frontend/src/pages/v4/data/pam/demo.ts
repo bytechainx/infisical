@@ -93,9 +93,9 @@ const CONNECTION_STRING_SCHEMES: Partial<Record<PamAccountType, string[]>> = {
 };
 
 const SSH_AUTH_METHODS = [
-  { label: "Password", value: "password" },
-  { label: "Public key", value: "public-key" },
-  { label: "Certificate", value: "certificate" }
+  { label: "密码", value: "password" },
+  { label: "公钥", value: "public-key" },
+  { label: "证书", value: "certificate" }
 ];
 
 const connectionFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
@@ -109,7 +109,7 @@ const connectionFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
       text("url", "API server URL"),
       {
         key: "sslRejectUnauthorized",
-        label: "Reject unauthorized certificates",
+        label: "拒绝未授权证书",
         widget: PamFieldWidget.Boolean,
         required: false,
         secret: false,
@@ -133,7 +133,7 @@ const connectionFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
     text("database", "Database", { required: type !== PamAccountType.Redis }),
     {
       key: "sslEnabled",
-      label: "Use SSL",
+      label: "使用 SSL",
       widget: PamFieldWidget.Boolean,
       required: false,
       secret: false,
@@ -145,7 +145,7 @@ const connectionFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
 const credentialFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
   const password: TPamFieldDescriptor = {
     key: "password",
-    label: "Password",
+    label: "密码",
     widget: PamFieldWidget.Password,
     required: false,
     secret: true
@@ -155,7 +155,7 @@ const credentialFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
     return [
       {
         key: "serviceAccountToken",
-        label: "Service account token",
+        label: "服务账户令牌",
         widget: PamFieldWidget.Textarea,
         required: false,
         secret: true
@@ -165,7 +165,7 @@ const credentialFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
     return [
       {
         key: "authMethod",
-        label: "Authentication method",
+        label: "认证方式",
         widget: PamFieldWidget.Select,
         required: true,
         secret: false,
@@ -175,7 +175,7 @@ const credentialFieldsFor = (type: PamAccountType): TPamFieldDescriptor[] => {
       { ...password, showWhen: { field: "authMethod", equals: "password" } },
       {
         key: "privateKey",
-        label: "Private key",
+        label: "私钥",
         widget: PamFieldWidget.Textarea,
         required: false,
         secret: true,
@@ -555,13 +555,13 @@ const autoApprovalRules = {
     conditions: [
       {
         id: uuid("c2", 1),
-        description: "Ticket is in the Implement state",
+        description: "工单处于 Implement 状态",
         passed: true,
         reason: null
       },
       {
         id: uuid("c2", 2),
-        description: "Ticket is assigned to the requester",
+        description: "工单已分配给请求者",
         passed: true,
         reason: null
       }
@@ -574,13 +574,13 @@ const autoApprovalRules = {
     conditions: [
       {
         id: uuid("c2", 3),
-        description: "Ticket's planned window includes now",
+        description: "工单计划时间窗口包含当前时间",
         passed: false,
         reason: "The planned window starts in 3 hours"
       },
       {
         id: uuid("c2", 4),
-        description: "Ticket risk is Low or Moderate",
+        description: "工单风险为 Low 或 Moderate",
         passed: false,
         reason: "Ticket risk is High"
       }
@@ -593,7 +593,7 @@ const autoApprovalRules = {
     conditions: [
       {
         id: uuid("c2", 5),
-        description: "Requester is on call for the service",
+        description: "请求人当前为该服务的值班人员",
         passed: false,
         reason: "No PagerDuty schedule lists the requester right now"
       }
@@ -602,7 +602,7 @@ const autoApprovalRules = {
 };
 
 const ticketInput = (value: string) => ({
-  label: "ServiceNow change",
+  label: "ServiceNow 变更",
   value,
   url: `https://acme.service-now.com/change_request.do?number=${value}`
 });

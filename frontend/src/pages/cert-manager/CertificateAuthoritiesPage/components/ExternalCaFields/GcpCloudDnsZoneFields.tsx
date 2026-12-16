@@ -73,7 +73,7 @@ const GcpCloudDnsZoneSelect = ({
   return (
     <Field className="mb-4">
       <FieldLabel>
-        Zone <span className="text-danger">*</span>
+        区域 <span className="text-danger">*</span>
         <Tooltip>
           <TooltipTrigger asChild>
             <Info />
@@ -95,8 +95,8 @@ const GcpCloudDnsZoneSelect = ({
           onChange(option.id);
         }}
         options={zones}
-        placeholder="Select a zone..."
-        emptyMessage="No public managed zones found in this project."
+        placeholder="选择区域..."
+        emptyMessage="在此项目中未找到公共托管区域。"
         getOptionLabel={(option) =>
           option.dnsName ? `${option.dnsName} (${option.name})` : option.name
         }
@@ -138,15 +138,13 @@ export const GcpCloudDnsZoneFields = ({
           <>
             <Field className="mb-4">
               <FieldLabel>
-                GCP Project <span className="text-danger">*</span>
+                GCP 项目 <span className="text-danger">*</span>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-md">
-                    The Google Cloud project that holds your DNS zone. Only projects that the
-                    connection&apos;s service account can see and that have the Cloud DNS API
-                    enabled are listed.
+                    包含您 DNS 区域的 Google Cloud 项目。仅列出该连接的服务账户可见且已启用 Cloud DNS API 的项目。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -164,7 +162,7 @@ export const GcpCloudDnsZoneFields = ({
                   onChange("");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 emptyMessage={(inputValue) =>
                   inputValue
                     ? "No matching projects"

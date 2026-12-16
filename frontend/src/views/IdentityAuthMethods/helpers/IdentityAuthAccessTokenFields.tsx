@@ -31,23 +31,23 @@ export const IdentityAuthAccessTokenFields = ({
 }: Props) => (
   <>
     {accessTokenPeriod !== undefined && Number(accessTokenPeriod) > 0 ? (
-      <IdentityAuthFieldDisplay label="Access Token Period">
+      <IdentityAuthFieldDisplay label="访问令牌有效期">
         {describeDurationSeconds(Number(accessTokenPeriod)).label}
       </IdentityAuthFieldDisplay>
     ) : (
       <>
-        <IdentityAuthFieldDisplay label="Access Token TTL">
+        <IdentityAuthFieldDisplay label="访问令牌有效期">
           {ttlLabel(accessTokenTTL, accessTokenMaxTTL)}
         </IdentityAuthFieldDisplay>
-        <IdentityAuthFieldDisplay label="Access Token Max TTL">
-          {accessTokenMaxTTL > 0 ? describeDurationSeconds(accessTokenMaxTTL).label : "No maximum"}
+        <IdentityAuthFieldDisplay label="访问令牌最长有效期">
+          {accessTokenMaxTTL > 0 ? describeDurationSeconds(accessTokenMaxTTL).label : "无上限"}
         </IdentityAuthFieldDisplay>
       </>
     )}
-    <IdentityAuthFieldDisplay label="Access Token Max Number of Uses">
+    <IdentityAuthFieldDisplay label="访问令牌最大使用次数">
       {accessTokenNumUsesLimit}
     </IdentityAuthFieldDisplay>
-    <IdentityAuthFieldDisplay label="Access Token Trusted IPs">
+    <IdentityAuthFieldDisplay label="访问令牌可信 IP">
       {accessTokenTrustedIps.map((ip) => ip.ipAddress).join(", ")}
     </IdentityAuthFieldDisplay>
   </>

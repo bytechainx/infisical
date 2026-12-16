@@ -198,7 +198,7 @@ export const hookFormSchema = () =>
       name: z
         .string()
         .trim()
-        .min(1, "Enter a name for the hook.")
+        .min(1, "输入 Hook 名称。")
         .pipe(slugSchema({ max: 64, field: "Name" })),
       description: agentVaultDescriptionSchema,
       url: z.string(),

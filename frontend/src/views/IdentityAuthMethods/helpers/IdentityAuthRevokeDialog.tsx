@@ -101,7 +101,7 @@ export const IdentityAuthRevokeDialog = ({
       });
 
       createNotification({
-        text: "Successfully removed auth method",
+        text: "成功移除身份验证方式",
         type: "success"
       });
       onOpenChange(false);
@@ -120,18 +120,15 @@ export const IdentityAuthRevokeDialog = ({
     >
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove Auth Method</AlertDialogTitle>
+          <AlertDialogTitle>移除认证方式</AlertDialogTitle>
           <AlertDialogDescription>
-            Remove <span className="font-medium text-foreground">{authMethodName}</span> from{" "}
-            <span className="font-medium text-foreground">{identityName ?? "this identity"}</span>.
-            Clients using this method can no longer authenticate as this identity, and its
-            configuration and issued credentials are deleted. The method can be configured again
-            later.
+            移除 <span className="font-medium text-foreground">{authMethodName}</span> 来自{" "}
+            <span className="font-medium text-foreground">{identityName ?? "此身份"}</span>。使用此方式的客户端将无法再以此身份进行认证，且其配置和已签发的凭证将被删除。该方式可于日后重新配置。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogConfirmationField onConfirm={() => handleDelete().catch(() => undefined)} />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             onClick={(event) => {
@@ -139,7 +136,7 @@ export const IdentityAuthRevokeDialog = ({
               handleDelete().catch(() => undefined);
             }}
           >
-            Remove Auth Method
+            移除认证方式
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

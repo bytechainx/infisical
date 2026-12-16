@@ -26,9 +26,9 @@ import { useGetDopplerConfigs, useGetDopplerProjects } from "@app/hooks/api/migr
 import { TDopplerConfig } from "@app/hooks/api/migration/types";
 
 const schema = z.object({
-  connectionId: z.string().min(1, "Doppler connection is required"),
-  dopplerProject: z.string().min(1, "Doppler project is required"),
-  dopplerEnvironment: z.string().min(1, "Doppler config is required")
+  connectionId: z.string().min(1, "Doppler 连接为必填项"),
+  dopplerProject: z.string().min(1, "Doppler 项目为必填项"),
+  dopplerEnvironment: z.string().min(1, "Doppler 配置为必填项")
 });
 
 type FormData = z.infer<typeof schema>;
@@ -73,7 +73,7 @@ const QueryOrFormError = ({
         className="underline underline-offset-4 hover:text-foreground"
         onClick={onRetry}
       >
-        Try again
+        重试
       </button>
     </FieldError>
   );
@@ -176,20 +176,20 @@ export const DopplerSecretImportModal = ({
     >
       <DialogContent className="max-w-lg" showCloseButton>
         <DialogHeader>
-          <DialogTitle>Import from Doppler</DialogTitle>
+          <DialogTitle>从 Doppler 导入</DialogTitle>
           <DialogDescription>
-            Select a Doppler project and config to import secrets into the current Infisical folder.
+            选择一个 Doppler 项目和配置，以将密钥导入当前 Infisical 文件夹。
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <Alert variant="project">
             <InfoIcon />
-            <AlertTitle>Import destination</AlertTitle>
+            <AlertTitle>导入目标</AlertTitle>
             <AlertDescription>
               <p>
-                Secrets will be imported into environment{" "}
-                <code className="text-xs">{environment}</code> at path{" "}
+                密钥将导入到环境{" "}
+                <code className="text-xs">{environment}</code> 位于路径{" "}
                 <code className="text-xs">{secretPath}</code>.
               </p>
             </AlertDescription>
@@ -202,7 +202,7 @@ export const DopplerSecretImportModal = ({
                 name="connectionId"
                 render={({ field, fieldState: { error } }) => (
                   <Field>
-                    <FieldLabel htmlFor="doppler-import-connection">Doppler Connection</FieldLabel>
+                    <FieldLabel htmlFor="doppler-import-connection">Doppler 连接</FieldLabel>
                     <Combobox
                       id="doppler-import-connection"
                       value={
@@ -221,11 +221,11 @@ export const DopplerSecretImportModal = ({
                       options={connections}
                       getOptionValue={(option) => option.id}
                       getOptionLabel={(option) => option.name}
-                      placeholder="Select Doppler connection..."
-                      searchPlaceholder="Search Doppler connections..."
+                      placeholder="选择 Doppler 连接..."
+                      searchPlaceholder="搜索 Doppler 连接..."
                       searchAriaLabel="Search Doppler connections"
                       clearAriaLabel="Clear Doppler connection"
-                      emptyMessage="No Doppler connections found."
+                      emptyMessage="未找到 Doppler 连接。"
                       isError={Boolean(error)}
                       modal
                     />
@@ -240,7 +240,7 @@ export const DopplerSecretImportModal = ({
               name="dopplerProject"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="doppler-import-project">Source Project</FieldLabel>
+                  <FieldLabel htmlFor="doppler-import-project">源项目</FieldLabel>
                   <Combobox
                     id="doppler-import-project"
                     value={dopplerProjects.find((project) => project.slug === field.value) ?? null}
@@ -260,15 +260,15 @@ export const DopplerSecretImportModal = ({
                     isLoading={Boolean(connectionId) && isLoadingProjects}
                     isError={Boolean(error) || isProjectsError}
                     placeholder={
-                      connectionId ? "Select source project..." : "Select a connection first..."
+                      connectionId ? "选择源项目..." : "请先选择连接..."
                     }
-                    searchPlaceholder="Search Doppler projects..."
+                    searchPlaceholder="搜索 Doppler 项目..."
                     searchAriaLabel="Search Doppler projects"
                     clearAriaLabel="Clear source project"
                     emptyMessage={
                       isProjectsError
-                        ? "Failed to load Doppler projects."
-                        : "No Doppler projects found."
+                        ? "加载 Doppler 项目失败。"
+                        : "未找到 Doppler 项目。"
                     }
                     modal
                   />
@@ -289,7 +289,7 @@ export const DopplerSecretImportModal = ({
               name="dopplerEnvironment"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="doppler-import-config">Source Config</FieldLabel>
+                  <FieldLabel htmlFor="doppler-import-config">源配置</FieldLabel>
                   <Combobox
                     id="doppler-import-config"
                     value={
@@ -306,23 +306,23 @@ export const DopplerSecretImportModal = ({
                     isError={Boolean(error) || isConfigsError}
                     placeholder={
                       selectedDopplerProject
-                        ? "Select source config..."
-                        : "Select a source project first..."
+                        ? "选择源配置..."
+                        : "请先选择源项目..."
                     }
-                    searchPlaceholder="Search Doppler configs..."
+                    searchPlaceholder="搜索 Doppler 配置..."
                     searchAriaLabel="Search Doppler configs"
                     clearAriaLabel="Clear source config"
                     emptyMessage={
                       isConfigsError
-                        ? "Failed to load Doppler configs."
-                        : "No Doppler configs found."
+                        ? "加载 Doppler 配置失败。"
+                        : "未找到 Doppler 配置。"
                     }
                     modal
                     renderOption={(option) => (
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="truncate">{formatConfigLabel(option)}</span>
-                          {option.root && <Badge variant="project">Root</Badge>}
+                          {option.root && <Badge variant="project">根目录</Badge>}
                         </div>
                         <p className="text-xs leading-4 text-muted">{option.environment}</p>
                       </div>
@@ -330,7 +330,7 @@ export const DopplerSecretImportModal = ({
                     renderValue={(option) => (
                       <span className="flex min-w-0 items-center gap-2">
                         <span className="truncate">{formatConfigLabel(option)}</span>
-                        {option.root && <Badge variant="project">Root</Badge>}
+                        {option.root && <Badge variant="project">根目录</Badge>}
                       </span>
                     )}
                   />
@@ -348,7 +348,7 @@ export const DopplerSecretImportModal = ({
 
             <DialogFooter className="gap-2 sm:gap-2">
               <Button type="button" variant="ghost" onClick={handleClose}>
-                Cancel
+                取消
               </Button>
               <Button
                 type="submit"
@@ -356,7 +356,7 @@ export const DopplerSecretImportModal = ({
                 isPending={isSubmitting}
                 isDisabled={isSubmitting}
               >
-                Import Secrets
+                导入密钥
               </Button>
             </DialogFooter>
           </form>

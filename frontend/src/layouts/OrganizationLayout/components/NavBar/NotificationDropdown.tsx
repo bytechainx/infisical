@@ -106,7 +106,7 @@ export const NotificationDropdown = () => {
         }}
       >
         <DropdownMenuTrigger asChild>
-          <IconButton variant="outline" size="sm" aria-label="Notifications" className="relative">
+          <IconButton variant="outline" size="sm" aria-label="通知" className="relative">
             {unreadCount > 0 ? <BellIcon className="text-warning" /> : <Bell />}
             {unreadCount > 0 && (
               <span
@@ -127,10 +127,10 @@ export const NotificationDropdown = () => {
           <div className="flex w-full flex-col">
             <div className="flex items-center justify-between border-b border-border px-3 py-2">
               <div className="flex items-center gap-2">
-                <span className="font-medium text-foreground">Notifications</span>
+                <span className="font-medium text-foreground">通知</span>
                 {hasCritical && (
                   <Badge variant="danger">
-                    {criticalCount > 99 ? "99+" : criticalCount} Critical
+                    {criticalCount > 99 ? "99+" : criticalCount} 严重
                   </Badge>
                 )}
               </div>
@@ -145,7 +145,7 @@ export const NotificationDropdown = () => {
                 }}
                 disabled={!notifications?.length || isClearingAll}
               >
-                {unreadCount > 0 ? "Mark all as read" : "Clear All"}
+                {unreadCount > 0 ? "全部标记为已读" : "全部清除"}
               </button>
             </div>
             <div className="flex h-full w-full overflow-auto">
@@ -157,9 +157,9 @@ export const NotificationDropdown = () => {
               {!isLoading && notifications?.length === 0 && (
                 <div className="flex h-full w-full flex-col items-center justify-center">
                   <Bell className="size-10 text-muted" />
-                  <span className="mt-4 text-sm text-accent">No new notifications</span>
+                  <span className="mt-4 text-sm text-accent">暂无新通知</span>
                   <span className="text-xs text-muted">
-                    We&apos;ll let you know when something important happens.
+                    有重要事件发生时，我们会通知您。
                   </span>
                 </div>
               )}
@@ -187,7 +187,7 @@ export const NotificationDropdown = () => {
                         setVisibleNotificationCount((count) => count + NOTIFICATIONS_PER_PAGE);
                       }}
                     >
-                      Show More
+                      显示更多
                     </DropdownMenuItem>
                   )}
                 </div>
@@ -208,15 +208,14 @@ export const NotificationDropdown = () => {
           }}
         >
           <AlertDialogHeader>
-            <AlertDialogTitle>Clear All Notifications?</AlertDialogTitle>
+            <AlertDialogTitle>确定要清除所有通知吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              This will remove all your read notifications for this organization, including account
-              notifications. This cannot be undone.
+              这将移除您在此组织的所有已读通知（包括账户通知）。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel variant="outline" disabled={isClearingAll}>
-              Cancel
+              取消
             </AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
@@ -228,7 +227,7 @@ export const NotificationDropdown = () => {
                 });
               }}
             >
-              Clear All
+              全部清除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

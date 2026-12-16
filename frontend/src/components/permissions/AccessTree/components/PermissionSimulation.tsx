@@ -55,7 +55,7 @@ export const PermissionSimulation = ({
     return (
       <Panel position="top-left">
         <Button size="xs" className="mr-1" variant="outline" onClick={handlePermissionSimulation}>
-          Permission Simulation
+          权限模拟
           <ChevronDownIcon />
         </Button>
       </Panel>
@@ -70,12 +70,12 @@ export const PermissionSimulation = ({
       <div className="flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-3 rounded-md border border-border bg-popover p-3 text-foreground shadow-lg">
         <div>
           <div className="flex w-full items-center justify-between">
-            <span className="text-sm">Permission Simulation</span>
+            <span className="text-sm">权限模拟</span>
             <IconButton
               variant="ghost-muted"
               size="xs"
               aria-label={
-                expand ? "Collapse permission simulation" : "Expand permission simulation"
+                expand ? "折叠权限模拟" : "展开权限模拟"
               }
               onClick={(e) => {
                 e.stopPropagation();
@@ -87,15 +87,14 @@ export const PermissionSimulation = ({
           </div>
           {expand && (
             <p className="text-xs text-muted">
-              Evaluate conditional policies to see what permissions will be granted given a secret
-              name or tags
+              评估条件策略，查看在给定密钥名称或标签时将授予哪些权限
             </p>
           )}
         </div>
         {expand && (
           <>
             <Field>
-              <FieldLabel htmlFor="access-tree-simulation-subject">Subject</FieldLabel>
+              <FieldLabel htmlFor="access-tree-simulation-subject">主题</FieldLabel>
               <Select
                 value={subject}
                 onValueChange={(value) => setSubject(value as ProjectPermissionSub)}
@@ -118,7 +117,7 @@ export const PermissionSimulation = ({
               </Select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="access-tree-simulation-environment">Environment</FieldLabel>
+              <FieldLabel htmlFor="access-tree-simulation-environment">环境</FieldLabel>
               <Select value={environment} onValueChange={setEnvironment}>
                 <SelectTrigger
                   id="access-tree-simulation-environment"
@@ -137,7 +136,7 @@ export const PermissionSimulation = ({
             </Field>
             {subject === ProjectPermissionSub.Secrets && (
               <Field>
-                <FieldLabel htmlFor="access-tree-simulation-secret-name">Secret Name</FieldLabel>
+                <FieldLabel htmlFor="access-tree-simulation-secret-name">密钥名称</FieldLabel>
                 <Input
                   id="access-tree-simulation-secret-name"
                   placeholder="*"

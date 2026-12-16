@@ -71,9 +71,9 @@ const distributionPointUrlEntrySchema = z.object({
   value: z
     .string()
     .trim()
-    .max(MAX_DISTRIBUTION_POINT_URL_LENGTH, "URL is too long")
-    .url("Must be a valid URL")
-    .refine((url) => /^https?:\/\//i.test(url), { message: "URL must use http:// or https://" })
+    .max(MAX_DISTRIBUTION_POINT_URL_LENGTH, "URL 过长")
+    .url("必须是有效的 URL")
+    .refine((url) => /^https?:\/\//i.test(url), { message: "URL 必须使用 http:// 或 https://" })
 });
 
 const editSchema = z.object({
@@ -83,7 +83,7 @@ const editSchema = z.object({
     .array(distributionPointUrlEntrySchema)
     .max(
       MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS,
-      `Up to ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} URLs are allowed`
+      `最多允许 ${MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS} 个 URL`
     )
     .superRefine((entries, ctx) => {
       const seen = new Set<string>();
@@ -187,13 +187,13 @@ export const CaRevocationSection = ({ caId }: Props) => {
       handlePopUpToggle("editRevocation", false);
       if (crlWarning) {
         createNotification({
-          title: "Revocation settings updated, CRL not regenerated",
+          title: "吊销设置已更新，CRL 未重新生成",
           text: crlWarning,
           type: "warning"
         });
         return;
       }
-      createNotification({ text: "Revocation settings updated", type: "success" });
+      createNotification({ text: "吊销设置已更新", type: "success" });
     } catch {
       handlePopUpToggle("editRevocation", true);
     }
@@ -203,9 +203,9 @@ export const CaRevocationSection = ({ caId }: Props) => {
     <>
       <Card className="w-full">
         <CardHeader className="border-b">
-          <CardTitle>Revocation</CardTitle>
+          <CardTitle>吊销</CardTitle>
           <CardDescription>
-            How clients check whether certificates issued by this CA are revoked
+            客户端检查此 CA 签发的证书是否已撤销的方式
           </CardDescription>
           <CardAction>
             <ProjectPermissionCan
@@ -214,7 +214,7 @@ export const CaRevocationSection = ({ caId }: Props) => {
             >
               {(isAllowed) => (
                 <IconButton
-                  aria-label="Edit revocation"
+                  aria-label="编辑吊销"
                   variant="outline"
                   size="xs"
                   isDisabled={!isAllowed}
@@ -230,10 +230,10 @@ export const CaRevocationSection = ({ caId }: Props) => {
           <DetailGroup>
             <Detail>
               <DetailLabel>OCSP</DetailLabel>
-              <DetailValue>{isOcspEnabled ? "Enabled" : "Disabled"}</DetailValue>
+              <DetailValue>{isOcspEnabled ? "已启用" : "已禁用"}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>OCSP Responder URL</DetailLabel>
+              <DetailLabel>OCSP 响应程序 URL</DetailLabel>
               <DetailValue>
                 {isOcspEnabled ? (
                   <span className="break-all">{ocspResponderUrl}</span>
@@ -243,13 +243,13 @@ export const CaRevocationSection = ({ caId }: Props) => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Managed CRL URL</DetailLabel>
+              <DetailLabel>托管 CRL URL</DetailLabel>
               <DetailValue>
-                {ca.configuration.disableManagedCrlDistributionPointUrl ? "Disabled" : "Enabled"}
+                {ca.configuration.disableManagedCrlDistributionPointUrl ? "已禁用" : "已启用"}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>CRL Mirror URLs</DetailLabel>
+              <DetailLabel>CRL 镜像 URL</DetailLabel>
               <DetailValue>
                 {mirrorUrls.length === 0 ? (
                   <span className="text-muted">—</span>
@@ -265,9 +265,9 @@ export const CaRevocationSection = ({ caId }: Props) => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>CRL Validity</DetailLabel>
+              <DetailLabel>CRL 有效期</DetailLabel>
               <DetailValue>
-                {crlValidityDays} {crlValidityDays === 1 ? "day" : "days"}
+                {crlValidityDays} {crlValidityDays === 1 ? "天" : "天"}
               </DetailValue>
             </Detail>
           </DetailGroup>
@@ -283,10 +283,9 @@ export const CaRevocationSection = ({ caId }: Props) => {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Revocation</DialogTitle>
+            <DialogTitle>编辑吊销</DialogTitle>
             <DialogDescription>
-              OCSP and CRL URL changes apply to certificates issued after you save. Changing the CRL
-              validity regenerates the CRL.
+              OCSP 和 CRL URL 更改将应用于您保存后签发的证书。更改 CRL 有效期将重新生成 CRL。
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit(onEditSubmit)} className="flex flex-col gap-4">
@@ -298,21 +297,20 @@ export const CaRevocationSection = ({ caId }: Props) => {
                   <Field orientation="horizontal">
                     <FieldContent>
                       <FieldLabel>
-                        Enable OCSP
+                        启用 OCSP
                         {!canUseOcsp && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Badge variant="info">Enterprise</Badge>
+                              <Badge variant="info">企业版</Badge>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-xs">
-                              OCSP is available on Infisical&apos;s Enterprise plan.
+                              OCSP 在 Infisical 企业版套餐中提供。
                             </TooltipContent>
                           </Tooltip>
                         )}
                       </FieldLabel>
                       <FieldDescription>
-                        Certificates issued by this CA carry an OCSP responder URL, and that
-                        responder answers revocation status checks for them.
+                        由此 CA 签发的证书包含 OCSP 响应器 URL，该响应器负责应答这些证书的吊销状态查询。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
@@ -331,10 +329,9 @@ export const CaRevocationSection = ({ caId }: Props) => {
                 render={({ field: { value, onChange } }) => (
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <FieldLabel>Disable managed CRL URL</FieldLabel>
+                      <FieldLabel>禁用托管 CRL URL</FieldLabel>
                       <FieldDescription>
-                        When enabled, the Infisical-managed CRL endpoint is not embedded in issued
-                        certificates. Only the mirror URLs below are included.
+                        启用后，签发的证书中不会嵌入 Infisical 托管的 CRL 端点，仅包含下方的镜像 URL。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle variant="project" checked={value} onCheckedChange={onChange} />
@@ -343,7 +340,7 @@ export const CaRevocationSection = ({ caId }: Props) => {
               />
 
               <Field>
-                <FieldLabel>CRL Mirror URLs</FieldLabel>
+                <FieldLabel>CRL 镜像 URL</FieldLabel>
                 <FieldContent>
                   <div className="flex flex-col gap-2">
                     {crlUrls.fields.map((entry, index) => (
@@ -362,7 +359,7 @@ export const CaRevocationSection = ({ caId }: Props) => {
                               <FieldError errors={[error]} />
                             </div>
                             <IconButton
-                              aria-label="Remove URL"
+                              aria-label="移除 URL"
                               variant="outline"
                               onClick={() => crlUrls.remove(index)}
                             >
@@ -381,11 +378,11 @@ export const CaRevocationSection = ({ caId }: Props) => {
                       onClick={handleAddCrlUrl}
                     >
                       <PlusIcon className="h-4 w-4" />
-                      Add URL
+                      添加 URL
                     </Button>
                   </div>
                   <FieldDescription>
-                    Backup CRL URLs embedded in issued certificates. Up to{" "}
+                    嵌入在已签发证书中的备用 CRL URL。最多{" "}
                     {MAX_INTERNAL_CA_DISTRIBUTION_POINT_URLS}.
                   </FieldDescription>
                 </FieldContent>
@@ -402,11 +399,11 @@ export const CaRevocationSection = ({ caId }: Props) => {
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" variant="ghost">
-                  Cancel
+                  取消
                 </Button>
               </DialogClose>
               <Button type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
-                Save
+                保存
               </Button>
             </DialogFooter>
           </form>

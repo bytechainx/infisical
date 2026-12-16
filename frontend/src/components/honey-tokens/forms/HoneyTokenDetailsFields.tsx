@@ -29,7 +29,7 @@ export const HoneyTokenDetailsFields = ({ isUpdate }: Props) => {
       <Controller
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <FieldContent>
               <Input
                 autoFocus
@@ -52,13 +52,13 @@ export const HoneyTokenDetailsFields = ({ isUpdate }: Props) => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Description <span className="text-muted-foreground text-xs">(optional)</span>
+              描述 <span className="text-muted-foreground text-xs">（可选）</span>
             </FieldLabel>
             <FieldContent>
               <TextArea
                 value={value ?? ""}
                 onChange={onChange}
-                placeholder="Describe where this decoy is planted and who should respond..."
+                placeholder="描述此诱饵的部署位置及应由谁响应..."
                 className="resize-none!"
                 rows={4}
               />

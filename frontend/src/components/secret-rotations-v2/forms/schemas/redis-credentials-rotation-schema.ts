@@ -10,11 +10,11 @@ export const RedisCredentialsRotationSchema = z
     type: z.literal(SecretRotation.RedisCredentials),
     parameters: z.object({
       passwordRequirements: PasswordRequirementsSchema.optional(),
-      permissionScope: z.string().trim().min(1, "Permission scope is required")
+      permissionScope: z.string().trim().min(1, "权限范围为必填项")
     }),
     secretsMapping: z.object({
-      username: z.string().trim().min(1, "Username required"),
-      password: z.string().trim().min(1, "Password required")
+      username: z.string().trim().min(1, "用户名为必填项"),
+      password: z.string().trim().min(1, "密码为必填项")
     })
   })
   .merge(BaseSecretRotationSchema);

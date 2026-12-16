@@ -10,7 +10,7 @@ export const RoleOptionContent = ({
         {role.description}
       </p>
     ) : (
-      <p className="text-xs leading-4 text-muted/50">No Description</p>
+      <p className="text-xs leading-4 text-muted/50">暂无描述</p>
     )}
   </div>
 );

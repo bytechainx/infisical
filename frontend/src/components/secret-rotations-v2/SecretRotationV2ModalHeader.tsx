@@ -14,21 +14,21 @@ export const SecretRotationV2ModalHeader = ({ type, isConfigured }: Props) => {
   return (
     <div className="flex w-full items-start gap-3 pr-8">
       <ProviderIcon
-        alt={`${destinationDetails.name} logo`}
+        alt={`${destinationDetails.name} 徽标`}
         icon={destinationDetails.image}
         className="size-10 rounded-md border border-border bg-card object-contain p-2"
       />
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-foreground">
-          <span>{destinationDetails.name} secret rotation</span>
+          <span>{destinationDetails.name} 密钥轮换</span>
           <DocumentationLinkBadge
             href={`https://infisical.com/docs/documentation/platform/secret-rotation/${type}`}
           />
         </div>
         <p className="mt-1 text-sm leading-4 font-normal text-muted">
           {isConfigured
-            ? `Edit the ${destinationDetails.name} rotation configuration.`
-            : `Configure how Infisical rotates ${destinationDetails.name}.`}
+            ? `编辑 ${destinationDetails.name} 轮换配置。`
+            : `配置 Infisical 如何轮换 ${destinationDetails.name}。`}
         </p>
       </div>
     </div>

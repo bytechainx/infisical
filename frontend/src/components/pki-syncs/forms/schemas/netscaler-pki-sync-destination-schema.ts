@@ -11,7 +11,7 @@ const NetScalerSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         const allowedOptionalPlaceholders = [
@@ -51,7 +51,7 @@ const NetScalerSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder and compile to at most 63 characters for NetScaler ({{certificateId}}, {{profileId}}, and {{applicationId}} count as 32 characters each; {{shortCertificateId}} counts as 22). It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), dashes (-), underscores (_), and periods (.) are allowed besides the placeholders."
+          "证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，且针对 NetScaler 生成后的总长度不得超过 63 个字符（{{certificateId}}、{{profileId}} 和 {{applicationId}} 各按 32 个字符计算；{{shortCertificateId}} 按 22 个字符计算）。还可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。除占位符外，仅允许使用字母和数字 (a-z、A-Z、0-9)、短横线 (-)、下划线 (_) 和点号 (.)。"
       }
     )
 });
@@ -62,7 +62,7 @@ export const NetScalerPkiSyncDestinationSchema = BasePkiSyncSchema(
   z.object({
     destination: z.literal(PkiSync.NetScaler),
     destinationConfig: z.object({
-      vserverName: z.string().max(127, "vServer name cannot exceed 127 characters").optional()
+      vserverName: z.string().max(127, "vServer 名称不能超过 127 个字符").optional()
     })
   })
 );
@@ -73,15 +73,15 @@ export const UpdateNetScalerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.NetScaler),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

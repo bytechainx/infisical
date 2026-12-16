@@ -87,7 +87,7 @@ export const PkiSyncFilterFields = ({
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button type="button" variant="ghost" size="sm">
-                      {`+${rest.length} more`}
+                      {`+${rest.length} 更多`}
                     </Button>
                   </PopoverTrigger>
                   <PopoverContent align="end">
@@ -105,7 +105,7 @@ export const PkiSyncFilterFields = ({
                             iconOnly
                             onClick={() => removeId(id)}
                           >
-                            {`Remove ${labelFor(id)}`}
+                            {`移除 ${labelFor(id)}`}
                           </Button>
                         </Inline>
                       ))}
@@ -121,13 +121,13 @@ export const PkiSyncFilterFields = ({
                 iconOnly
                 onClick={() => removeId(first)}
               >
-                {`Remove ${labelFor(first)}`}
+                {`移除 ${labelFor(first)}`}
               </Button>
             </Inline>
           )}
         </InlineGrow>
         <Button type="button" variant="outline" icon="plus" onClick={onOpenPicker}>
-          Add
+          添加
         </Button>
       </Inline>
     );
@@ -139,7 +139,7 @@ export const PkiSyncFilterFields = ({
         <Combobox
           multiple
           label={FILTER_LABELS.profileIds}
-          placeholder="Select profiles"
+          placeholder="选择配置文件"
           options={profileOptions}
           value={filters.profileIds ?? []}
           onValueChange={(ids) => setFilter("profileIds", ids)}
@@ -154,8 +154,8 @@ export const PkiSyncFilterFields = ({
             <Inline key={index} gap={8} align="center" wrap={false}>
               <InlineGrow>
                 <Input
-                  aria-label={`Metadata key ${index + 1}`}
-                  placeholder="Key"
+                  aria-label={`元数据键 ${index + 1}`}
+                  placeholder="密钥"
                   value={pair.key}
                   invalid={Boolean(metadataError(index, "key"))}
                   onChange={(event) =>
@@ -170,8 +170,8 @@ export const PkiSyncFilterFields = ({
               </InlineGrow>
               <InlineGrow>
                 <Input
-                  aria-label={`Metadata value ${index + 1}`}
-                  placeholder="Any value"
+                  aria-label={`元数据值 ${index + 1}`}
+                  placeholder="任意值"
                   value={pair.value ?? ""}
                   invalid={Boolean(metadataError(index, "value"))}
                   onChange={(event) =>
@@ -185,7 +185,7 @@ export const PkiSyncFilterFields = ({
                 />
               </InlineGrow>
               <RemoveButton
-                label="Remove metadata pair"
+                label="移除元数据键值对"
                 onClick={() => {
                   if (metadata.length === 1) {
                     removeFilter("metadata");
@@ -217,7 +217,7 @@ export const PkiSyncFilterFields = ({
     <Stack gap={12}>
       {presentFilterKinds(filters).map((kind, index) => (
         <Fragment key={kind}>
-          {index > 0 && <FieldSeparator>AND</FieldSeparator>}
+          {index > 0 && <FieldSeparator>和</FieldSeparator>}
           {kind === "metadata" ? (
             <Field group label={FILTER_LABELS.metadata}>
               {body(kind)}
@@ -230,7 +230,7 @@ export const PkiSyncFilterFields = ({
                 </Field>
               </InlineGrow>
               <RemoveButton
-                label={`Remove ${FILTER_LABELS[kind]} filter`}
+                label={`移除 ${FILTER_LABELS[kind]} 筛选条件`}
                 onClick={() => removeFilter(kind)}
               />
             </Inline>

@@ -21,16 +21,16 @@ export const ViewGitLabTokenRotationGeneratedCredentials = ({
     <ViewRotationGeneratedCredentialsDisplay
       activeCredentials={
         <>
-          <CredentialDisplay label="Token ID">{activeCredentials?.tokenId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Token">
+          <CredentialDisplay label="令牌 ID">{activeCredentials?.tokenId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="令牌">
             {activeCredentials?.token}
           </CredentialDisplay>
         </>
       }
       inactiveCredentials={
         <>
-          <CredentialDisplay label="Token ID">{inactiveCredentials?.tokenId}</CredentialDisplay>
-          <CredentialDisplay isSensitive label="Token">
+          <CredentialDisplay label="令牌 ID">{inactiveCredentials?.tokenId}</CredentialDisplay>
+          <CredentialDisplay isSensitive label="令牌">
             {inactiveCredentials?.token}
           </CredentialDisplay>
         </>

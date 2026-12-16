@@ -26,8 +26,8 @@ export const STEPS: StepConfig[] = [
   {
     name: "Basics",
     shortDescription: "Name and description",
-    title: "Basics",
-    subtitle: "A short name and what this signer is for.",
+    title: "基础",
+    subtitle: "简短名称及此签名者的用途。",
     rightLabel: "BASICS",
     rightDescription:
       "Update the signer's name and description so your team can recognize it. Changing these does not affect the certificate.",
@@ -36,8 +36,8 @@ export const STEPS: StepConfig[] = [
   {
     name: "Certificate",
     shortDescription: "CA and identity",
-    title: "Certificate",
-    subtitle: "The certificate behind this signer.",
+    title: "证书",
+    subtitle: "此签名者所关联的证书。",
     rightLabel: "CERTIFICATE",
     rightDescription:
       "Choose which CA issues the certificate and review its name and validity. Swapping the CA reissues the certificate right away.",
@@ -46,8 +46,8 @@ export const STEPS: StepConfig[] = [
   {
     name: "Signing Key",
     shortDescription: "Key storage and algorithm",
-    title: "Signing Key",
-    subtitle: "Where the signing key lives and which algorithm to use.",
+    title: "签名密钥",
+    subtitle: "签名密钥的存储位置及使用的算法。",
     rightLabel: "SIGNING KEY",
     rightDescription:
       "Changing the key source or algorithm reissues the certificate with a new key. Some CAs require an HSM-backed key.",

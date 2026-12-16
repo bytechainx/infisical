@@ -14,18 +14,18 @@ import {
 import { capDurationOptions, parseDurationMs } from "@app/helpers/datetime";
 
 const DURATION_PRESETS = [
-  { value: "15m", label: "15 minutes" },
-  { value: "1h", label: "1 hour" },
-  { value: "4h", label: "4 hours" },
-  { value: "8h", label: "8 hours" },
-  { value: "1d", label: "1 day" },
-  { value: "3d", label: "3 days" },
-  { value: "7d", label: "1 week" }
+  { value: "15m", label: "15 分钟" },
+  { value: "1h", label: "1 小时" },
+  { value: "4h", label: "4 小时" },
+  { value: "8h", label: "8 小时" },
+  { value: "1d", label: "1 天" },
+  { value: "3d", label: "3 天" },
+  { value: "7d", label: "1 周" }
 ];
 
 export const NO_SIGNING_WINDOW = "none";
 
-const NO_LIMIT_OPTION = { value: NO_SIGNING_WINDOW, label: "No limit" };
+const NO_LIMIT_OPTION = { value: NO_SIGNING_WINDOW, label: "无限制" };
 
 export const resolveSigningWindow = (value?: string) =>
   !value || value === NO_SIGNING_WINDOW ? undefined : value;
@@ -64,7 +64,7 @@ export const SigningWindowField = <T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <Field>
-          <FieldLabel>How long the approval lasts</FieldLabel>
+          <FieldLabel>审批的有效时长</FieldLabel>
           <FieldContent>
             <Select value={field.value} onValueChange={field.onChange}>
               <SelectTrigger className="w-full">
@@ -80,8 +80,8 @@ export const SigningWindowField = <T extends FieldValues>({
             </Select>
             <FieldDescription>
               {maxWindowDuration
-                ? `Counts down from when the access is granted. Policy caps it at ${maxWindowDuration}.`
-                : "Counts down from when the access is granted. This policy sets no maximum, so the approval can run until its signatures are used up."}
+                ? `从授予访问权限时开始倒计时。策略上限为 ${maxWindowDuration}。`
+                : "从授予访问权限时开始倒计时。此策略未设置上限，因此该审批可一直持续至其签名次数耗尽。"}
             </FieldDescription>
           </FieldContent>
         </Field>

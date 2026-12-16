@@ -117,10 +117,10 @@ export const PkiSyncCertificatesFields = ({
       }}
       title={
         certificateCap === 1
-          ? "Select a certificate order to sync"
-          : "Select certificate orders to sync"
+          ? "选择要同步的证书订单"
+          : "选择要同步的证书订单"
       }
-      description="Selecting a certificate selects its order, so the sync follows every renewal of it."
+      description="选择证书即会选中其证书订单，因此同步操作会跟踪该证书的每次续期。"
       saveLabel="Update selection"
     />
   );
@@ -130,8 +130,8 @@ export const PkiSyncCertificatesFields = ({
       <EmptyState
         size="sm"
         icon="cert"
-        title="Certificates can't be changed"
-        description="This sync is not attached to an application. Create a sync inside an application to select certificates by filter."
+        title="无法更改证书"
+        description="此同步未关联到应用。请在应用内创建同步以按过滤条件选择证书。"
       />
     );
 
@@ -144,8 +144,8 @@ export const PkiSyncCertificatesFields = ({
       <>
         <Field
           group
-          label="Certificate order"
-          description="This destination holds one certificate order, which stays synced through every renewal."
+          label="证书订单"
+          description="此目标仅容纳一个证书订单，并在每次续订时保持同步。"
         >
           <Inline gap={8} align="center" wrap={false}>
             <InlineGrow>
@@ -156,13 +156,13 @@ export const PkiSyncCertificatesFields = ({
                   title={selectedOrderId}
                 />
               ) : (
-                <SmallText muted>No certificate order selected.</SmallText>
+                <SmallText muted>未选择证书订单。</SmallText>
               )}
             </InlineGrow>
             {selectedOrderId ? (
               <>
                 <Button type="button" variant="outline" onClick={openPicker}>
-                  Change
+                  更改
                 </Button>
                 <Button
                   type="button"
@@ -172,12 +172,12 @@ export const PkiSyncCertificatesFields = ({
                   iconOnly
                   onClick={() => setValue("filters", null)}
                 >
-                  Remove certificate order
+                  移除证书订单
                 </Button>
               </>
             ) : (
               <Button type="button" variant="outline" onClick={openPicker}>
-                Select certificate order
+                选择证书订单
               </Button>
             )}
           </Inline>
@@ -192,11 +192,11 @@ export const PkiSyncCertificatesFields = ({
       <Stack gap={12}>
         <Stack gap={4}>
           <Heading level={3} size="subsection">
-            Filters
+            筛选条件
           </Heading>
           <SmallText muted>
             {certificateCap === undefined
-              ? "A certificate is synced only when it matches every filter below."
+              ? "仅当证书匹配以下所有筛选条件时才会同步。"
               : capNote(certificateCap)}
           </SmallText>
         </Stack>
@@ -205,8 +205,8 @@ export const PkiSyncCertificatesFields = ({
             tone="warn"
             title={
               growableFilterKinds.length === 1
-                ? `Remove the ${growableFilterKinds[0]} filter`
-                : "Remove the filters below"
+                ? `移除 ${growableFilterKinds[0]} 筛选器`
+                : "移除下方筛选条件"
             }
           >
             {capNote(certificateCap)}
@@ -222,8 +222,8 @@ export const PkiSyncCertificatesFields = ({
           <EmptyState
             size="sm"
             icon="search"
-            title="No filters"
-            description="Add a filter to choose which certificates this sync holds."
+            title="无筛选条件"
+            description="添加筛选条件以选择此同步包含的证书。"
           />
         )}
         <Inline>
@@ -235,12 +235,12 @@ export const PkiSyncCertificatesFields = ({
         <Stack gap={12}>
           <Inline gap={8} align="center" justify="between">
             <Heading level={3} size="subsection">
-              Matched certificates
+              匹配的证书
             </Heading>
             <Inline gap={8} align="center">
               {isStale && (
                 <StatusText tone="warn" size="sm" icon="alert">
-                  Filters changed
+                  筛选条件已更改
                 </StatusText>
               )}
               <Button
@@ -256,7 +256,7 @@ export const PkiSyncCertificatesFields = ({
                 }
                 onClick={reloadPreview}
               >
-                Reload preview
+                重新加载预览
               </Button>
             </Inline>
           </Inline>
@@ -266,8 +266,8 @@ export const PkiSyncCertificatesFields = ({
             totalCount={matchedCount}
             page={page}
             onPageChange={setPage}
-            emptyTitle="No certificates match"
-            emptyDescription="Nothing in this application matches these filters yet."
+            emptyTitle="没有匹配的证书"
+            emptyDescription="此应用中尚无匹配这些筛选条件的内容。"
             status={
               preview.data
                 ? `${matchedCount} certificate${matchedCount === 1 ? " matches" : "s match"} these filters`

@@ -11,12 +11,12 @@ export const ChecklySyncDestinationSection = ({ secretSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Account</DetailLabel>
+        <DetailLabel>账户</DetailLabel>
         <DetailValue>{destinationConfig.accountName}</DetailValue>
       </Detail>
       {destinationConfig.groupId && (
         <Detail>
-          <DetailLabel>Group</DetailLabel>
+          <DetailLabel>组</DetailLabel>
           <DetailValue>{destinationConfig.groupName}</DetailValue>
         </Detail>
       )}

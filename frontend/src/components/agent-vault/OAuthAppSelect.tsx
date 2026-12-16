@@ -29,7 +29,7 @@ export const OAuthAppSelect = ({
   const labelId = useId();
   return (
     <Field>
-      <FieldLabel id={labelId}>OAuth App</FieldLabel>
+      <FieldLabel id={labelId}>OAuth 应用</FieldLabel>
       <FieldContent>
         <Select
           value={isOwnApp ? OWN_APP : AUTOMATIC}
@@ -40,13 +40,13 @@ export const OAuthAppSelect = ({
           </SelectTrigger>
           <SelectContent position="popper">
             <SelectItem value={AUTOMATIC} disabled={isAutomaticDisabled}>
-              Automatic Setup
+              自动设置
             </SelectItem>
-            <SelectItem value={OWN_APP}>Custom</SelectItem>
+            <SelectItem value={OWN_APP}>自定义</SelectItem>
           </SelectContent>
         </Select>
         {isAutomaticDisabled && (
-          <FieldDescription>Clear the endpoints to use automatic setup.</FieldDescription>
+          <FieldDescription>清空端点以使用自动设置。</FieldDescription>
         )}
       </FieldContent>
     </Field>

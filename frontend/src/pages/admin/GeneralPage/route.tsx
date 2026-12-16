@@ -8,11 +8,11 @@ export const Route = createFileRoute("/_authenticate/_inject-org-details/admin/_
     return {
       breadcrumbs: [
         {
-          label: "Admin",
+          label: "管理员",
           link: linkOptions({ to: "/admin" })
         },
         {
-          label: "General",
+          label: "常规",
           link: linkOptions({
             to: "/admin"
           })

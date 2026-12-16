@@ -43,49 +43,49 @@ export const CaCertDetailsSection = ({ caId }: Props) => {
   return (
     <Card className="mt-4 w-full">
       <CardHeader className="border-b">
-        <CardTitle>Certificate Details</CardTitle>
-        <CardDescription>Subject and issuer information</CardDescription>
+        <CardTitle>证书详情</CardTitle>
+        <CardDescription>主题和颁发者信息</CardDescription>
       </CardHeader>
       <CardContent>
         <DetailGroup>
           {ca.configuration.commonName && (
             <Detail>
-              <DetailLabel>Common Name (CN)</DetailLabel>
+              <DetailLabel>通用名称 (CN)</DetailLabel>
               <DetailValue>{ca.configuration.commonName}</DetailValue>
             </Detail>
           )}
 
           {ca.configuration.organization && (
             <Detail>
-              <DetailLabel>Organization (O)</DetailLabel>
+              <DetailLabel>组织 (O)</DetailLabel>
               <DetailValue>{ca.configuration.organization}</DetailValue>
             </Detail>
           )}
 
           {ca.configuration.ou && (
             <Detail>
-              <DetailLabel>Organizational Unit (OU)</DetailLabel>
+              <DetailLabel>组织单位 (OU)</DetailLabel>
               <DetailValue>{ca.configuration.ou}</DetailValue>
             </Detail>
           )}
 
           {ca.configuration.country && (
             <Detail>
-              <DetailLabel>Country (C)</DetailLabel>
+              <DetailLabel>国家/地区 (C)</DetailLabel>
               <DetailValue>{ca.configuration.country}</DetailValue>
             </Detail>
           )}
 
           {ca.configuration.province && (
             <Detail>
-              <DetailLabel>State/Province (ST)</DetailLabel>
+              <DetailLabel>州/省 (ST)</DetailLabel>
               <DetailValue>{ca.configuration.province}</DetailValue>
             </Detail>
           )}
 
           {ca.configuration.locality && (
             <Detail>
-              <DetailLabel>Locality (L)</DetailLabel>
+              <DetailLabel>城市/地区 (L)</DetailLabel>
               <DetailValue>{ca.configuration.locality}</DetailValue>
             </Detail>
           )}

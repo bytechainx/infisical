@@ -27,10 +27,9 @@ export const AddSecretRequestModal = ({ popUp, handlePopUpToggle }: Props) => {
     >
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Request a Secret</DialogTitle>
+          <DialogTitle>请求密钥</DialogTitle>
           <DialogDescription>
-            Create a link that lets someone send you a secret without exposing it over chat or
-            email.
+            创建一个链接，让他人无需通过聊天或电子邮件暴露即可向您发送密钥。
           </DialogDescription>
         </DialogHeader>
         <RequestSecretForm />

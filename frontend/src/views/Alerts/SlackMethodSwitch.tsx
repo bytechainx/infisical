@@ -6,8 +6,8 @@ import { AlertChannelType, TChannelsForm } from "@app/hooks/api/alerts";
 import { useChannelPath } from "./channelPath";
 
 const SLACK_METHODS = [
-  { channelType: AlertChannelType.SlackApp, label: "Slack app" },
-  { channelType: AlertChannelType.Slack, label: "Webhook URL" }
+  { channelType: AlertChannelType.SlackApp, label: "Slack 应用" },
+  { channelType: AlertChannelType.Slack, label: "Webhook 地址" }
 ];
 
 type Props = { index: number };
@@ -33,7 +33,7 @@ export const SlackMethodSwitch = ({ index }: Props) => {
   return (
     <div className="flex flex-col gap-1.5">
       <Tabs value={channelType} onValueChange={(value) => selectMethod(value as AlertChannelType)}>
-        <TabsList variant="filled" aria-label="How to post to Slack">
+        <TabsList variant="filled" aria-label="如何发布到 Slack">
           {SLACK_METHODS.map((method) => (
             <TabsTrigger key={method.channelType} value={method.channelType}>
               {method.label}
@@ -43,7 +43,7 @@ export const SlackMethodSwitch = ({ index }: Props) => {
       </Tabs>
       {isReplacingSaved && (
         <p className="text-xs text-muted">
-          Saving the alert replaces this Slack channel with a new one.
+          保存告警后，将使用新 Slack 频道替换此频道。
         </p>
       )}
     </div>

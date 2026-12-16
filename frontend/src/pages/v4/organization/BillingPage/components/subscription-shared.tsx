@@ -145,11 +145,11 @@ export const IdentitySplitTooltip = ({
           {split && (
             <>
               <span className={styles.spread}>
-                <span>Users</span>
+                <span>用户</span>
                 <span className={styles.numeric}>{split.users.toLocaleString()}</span>
               </span>
               <span className={styles.spread}>
-                <span>Machines</span>
+                <span>机器</span>
                 <span className={styles.numeric}>{split.machines.toLocaleString()}</span>
               </span>
             </>

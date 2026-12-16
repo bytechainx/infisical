@@ -75,8 +75,8 @@ const Content = ({ secretRotation }: ContentProps) => {
   if (isPending) {
     return (
       <div className="flex h-full flex-col items-center justify-center py-2.5">
-        <Spinner size="lg" label="Loading generated credentials" />
-        <p className="mt-4 text-sm text-muted">Loading generated credentials...</p>
+        <Spinner size="lg" label="正在加载生成的凭据" />
+        <p className="mt-4 text-sm text-muted">正在加载生成的凭据...</p>
       </div>
     );
   }
@@ -84,7 +84,7 @@ const Content = ({ secretRotation }: ContentProps) => {
   if (!generatedCredentialsResponse) {
     return (
       <div className="flex w-full justify-center">
-        <p className="text-sm text-danger">No generated credentials found for this rotation.</p>
+        <p className="text-sm text-danger">未找到此轮换生成的凭据。</p>
       </div>
     );
   }
@@ -298,20 +298,19 @@ const Content = ({ secretRotation }: ContentProps) => {
       {!IS_ROTATION_DUAL_CREDENTIALS[type] && (
         <Alert variant="info">
           <InfoIcon />
-          <AlertTitle>{appName} Retired Credentials Behavior</AlertTitle>
+          <AlertTitle>{appName} 已停用凭证行为</AlertTitle>
           <AlertDescription>
             <p>
-              Due to {SECRET_ROTATION_MAP[type].name} Rotations utilizing a single credential set,
-              retired credentials will not be able to authenticate with {appName} during their{" "}
+              由于 {SECRET_ROTATION_MAP[type].name} 对于使用单个凭据集的轮换任务，已停用的凭据将无法向以下对象进行身份验证 {appName} 在其{" "}
               <a
                 target="_blank"
                 href="https://infisical.com/docs/documentation/platform/secret-rotation/overview#how-rotation-works"
                 rel="noopener noreferrer"
                 className="underline underline-offset-2 hover:text-info"
               >
-                inactive period
+                非活动期
               </a>
-              . This is a limitation of {appName} and cannot be rectified by Infisical.
+              。这是以下服务的限制： {appName} 且无法由 Infisical 修复。
             </p>
           </AlertDescription>
         </Alert>
@@ -320,8 +319,8 @@ const Content = ({ secretRotation }: ContentProps) => {
         <div className="flex items-center gap-x-1.5 text-sm text-foreground-secondary">
           <FontAwesomeIcon icon={faRotate} className="text-muted" />
           <span>
-            Next rotation occurs on: {format(nextRotationAt, "MM/dd/yyyy")} at{" "}
-            {format(nextRotationAt, "h:mm aa")} <span className="text-label">(Local Time)</span>
+            下次轮换时间： {format(nextRotationAt, "MM/dd/yyyy")} 于{" "}
+            {format(nextRotationAt, "h:mm aa")} <span className="text-label">（本地时间）</span>
           </span>
         </div>
       )}
@@ -346,8 +345,8 @@ export const ViewSecretRotationV2GeneratedCredentialsModal = ({
         }}
       >
         <DialogHeader>
-          <DialogTitle>Generated Credentials</DialogTitle>
-          <DialogDescription>View the current and retired {rotationType}.</DialogDescription>
+          <DialogTitle>已生成的凭据</DialogTitle>
+          <DialogDescription>查看当前和已停用的 {rotationType}.</DialogDescription>
         </DialogHeader>
         <Content secretRotation={secretRotation} />
       </DialogContent>

@@ -51,8 +51,8 @@ function SshFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
           <Stack gap={8}>
             <Field
               wide
-              label="Allowed Principals"
-              description="Usernames certificates can be issued for."
+              label="允许的主体"
+              description="可为其签发证书的用户名。"
               error={fieldError(error)}
             >
               <Inline gap={8}>
@@ -61,7 +61,7 @@ function SshFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                     value={principal}
                     onChange={(event) => setPrincipal(event.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="Enter principal name..."
+                    placeholder="输入主体名称..."
                     invalid={Boolean(error)}
                   />
                 </div>
@@ -72,21 +72,21 @@ function SshFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                   onClick={addPrincipal}
                   disabledReason={principal.trim() ? undefined : "Enter a principal first"}
                 >
-                  Add
+                  添加
                 </Button>
               </Inline>
             </Field>
             {principals.map((value, index) => (
               <Inline key={value} gap={8}>
                 <div className="flex-1">
-                  <Input value={value} readOnly aria-label={`Principal ${value}`} />
+                  <Input value={value} readOnly aria-label={`主体 ${value}`} />
                 </div>
                 <Button
                   type="button"
                   variant="outline"
                   icon="trash"
                   iconOnly
-                  aria-label={`Remove principal ${value}`}
+                  aria-label={`移除主体 ${value}`}
                   onClick={() =>
                     setValue(
                       "inputs.principals",
@@ -95,7 +95,7 @@ function SshFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                     )
                   }
                 >
-                  Remove principal {value}
+                  移除主体 {value}
                 </Button>
               </Inline>
             ))}
@@ -106,12 +106,12 @@ function SshFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
         [
           {
             name: "inputs.keyAlgorithm",
-            label: "Key Algorithm"
+            label: "密钥算法"
           },
           {
             name: "inputs.caKeyAlgorithm",
-            label: "CA Key Algorithm",
-            description: "Changing this requires configuring hosts again."
+            label: "CA 密钥算法",
+            description: "更改此项需要重新配置主机。"
           }
         ] as const
       ).map((definition) => (
@@ -143,19 +143,19 @@ function SshFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
         <ProviderGroup
           id="ssh-setup"
           presentation="collapse"
-          title="Certificate-Based Authentication"
+          title="基于证书的认证"
         >
           <Field
             wide
-            label="Setup Command"
-            description="No certificate authority exists in this local preview, so there is no setup command to copy."
+            label="配置命令"
+            description="此本地预览中不存在证书颁发机构，因此没有可复制的安装命令。"
           >
             <Input value="" readOnly disabled />
           </Field>
           <Field
             wide
-            label="CA Public Key"
-            description="No certificate authority exists in this local preview, so there is no public key to copy."
+            label="CA 公钥"
+            description="此本地预览中不存在证书颁发机构，因此没有可复制的公钥。"
           >
             <Input type="password" value="" readOnly disabled />
           </Field>

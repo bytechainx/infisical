@@ -70,7 +70,7 @@ const EncryptForm = ({ cmek, cmekEncrypt }: FormProps) => {
   const handleEncryptData = async (formData: FormData) => {
     await cmekEncrypt.mutateAsync({ ...formData, keyId: cmek.id });
     createNotification({
-      text: "Successfully encrypted data",
+      text: "数据加密成功",
       type: "success"
     });
   };
@@ -86,7 +86,7 @@ const EncryptForm = ({ cmek, cmekEncrypt }: FormProps) => {
     <form onSubmit={handleSubmit(handleEncryptData)}>
       {ciphertext ? (
         <Field className="mb-4">
-          <FieldLabel htmlFor={`${fieldId}-ciphertext`}>Encrypted Data (Ciphertext)</FieldLabel>
+          <FieldLabel htmlFor={`${fieldId}-ciphertext`}>加密数据（密文）</FieldLabel>
           <TextArea
             id={`${fieldId}-ciphertext`}
             rows={4}
@@ -97,7 +97,7 @@ const EncryptForm = ({ cmek, cmekEncrypt }: FormProps) => {
       ) : (
         <>
           <Field className="mb-4" data-invalid={Boolean(errors.plaintext)}>
-            <FieldLabel htmlFor={`${fieldId}-plaintext`}>Data (Plaintext)</FieldLabel>
+            <FieldLabel htmlFor={`${fieldId}-plaintext`}>数据（明文）</FieldLabel>
             <TextArea
               {...register("plaintext")}
               id={`${fieldId}-plaintext`}
@@ -117,17 +117,16 @@ const EncryptForm = ({ cmek, cmekEncrypt }: FormProps) => {
                   onCheckedChange={onChange}
                 />
                 <FieldLabel htmlFor={`${fieldId}-encode-base-64`}>
-                  Data is Base64 encoded
+                  数据采用 Base64 编码
                 </FieldLabel>
                 <Tooltip hoverable selectable={false} delayDuration={50}>
                   <TooltipTrigger asChild>
-                    <IconButton variant="ghost" size="xs" aria-label="About Base64 encoding">
+                    <IconButton variant="ghost" size="xs" aria-label="关于 Base64 编码">
                       <FontAwesomeIcon icon={faInfoCircle} className="text-muted" />
                     </IconButton>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs" sideOffset={5}>
-                    Toggle this switch on if your data is already Base64 encoded to avoid redundant
-                    encoding.
+                    如果您的数据已采用 Base64 编码，请开启此开关以避免重复编码。
                   </TooltipContent>
                 </Tooltip>
               </Field>
@@ -137,7 +136,7 @@ const EncryptForm = ({ cmek, cmekEncrypt }: FormProps) => {
       )}
       <DialogFooter>
         <DialogClose asChild>
-          <Button variant="ghost">{ciphertext ? "Close" : "Cancel"}</Button>
+          <Button variant="ghost">{ciphertext ? "关闭" : "取消"}</Button>
         </DialogClose>
         <Button
           className={ciphertext ? "w-44" : undefined}
@@ -159,7 +158,7 @@ const EncryptForm = ({ cmek, cmekEncrypt }: FormProps) => {
               <FontAwesomeIcon icon={faLock} />
             )
           }
-          {ciphertext ? copyCiphertext : "Encrypt"}
+          {ciphertext ? copyCiphertext : "加密"}
         </Button>
       </DialogFooter>
     </form>
@@ -173,10 +172,9 @@ export const CmekEncryptModal = ({ isOpen, onOpenChange, cmek }: Props) => {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent isPending={cmekEncrypt.isPending}>
         <DialogHeader>
-          <DialogTitle>Encrypt Data</DialogTitle>
+          <DialogTitle>加密数据</DialogTitle>
           <DialogDescription>
-            Encrypt data using <span className="font-bold">{cmek?.name}</span>. Returns Base64
-            encoded ciphertext.
+            使用以下方式加密数据： <span className="font-bold">{cmek?.name}</span>。返回 Base64 编码的密文。
           </DialogDescription>
         </DialogHeader>
         <EncryptForm cmek={cmek} cmekEncrypt={cmekEncrypt} />

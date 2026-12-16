@@ -164,40 +164,40 @@ const Content = ({ identity }: { identity: Identity }) => {
   let copy = { title: "", description: "", action: "" };
   if (change?.kind === "all-members-on")
     copy = {
-      title: "Act on behalf of all members?",
-      description: `${identity.name} can start sessions on behalf of every project member, including project admins and users added later. ${subjects.length ? "This replaces the users and groups listed now. " : ""}Anyone who can log in as this machine identity can use their personal values.`,
+      title: "确定要代表所有成员操作吗？",
+      description: `${identity.name} 可以代表所有项目成员（包括项目管理员和后续添加的用户）启动会话。${subjects.length ? "This replaces the users and groups listed now. " : ""}任何能够以此机器身份登录的人都可以使用其个人值。`,
       action: "Allow all members"
     };
   else if (change?.kind === "all-members-off")
     copy = {
-      title: "Stop acting on behalf of all members?",
-      description: `${identity.name} can no longer start sessions on behalf of anyone until you add users or groups, and the sessions it started stop working at the next proxy poll.`,
+      title: "确定要停止代为所有成员执行操作吗？",
+      description: `${identity.name} 在您添加用户或用户组之前，无法再代表任何人启动会话，且其已启动的会话将在下次代理轮询时停止工作。`,
       action: "Stop"
     };
   else if (change)
     copy = {
-      title: `Remove ${change.subject.name} from the delegation?`,
-      description: `${identity.name} can no longer start sessions on behalf of ${subjectOnBehalfOf(change.subject)}, and the sessions it started for them stop working at the next proxy poll.${subjects.length === 1 ? " This is the last user or group, so the delegation is removed." : ""}`,
+      title: `确定要从委托中移除 ${change.subject.name} 吗？`,
+      description: `${identity.name} 无法再代表 ${subjectOnBehalfOf(change.subject)} 启动会话，且为其启动的会话将在下次代理轮询时停止工作。${subjects.length === 1 ? " This is the last user or group, so the delegation is removed." : ""}`,
       action: "Remove"
     };
 
   const inDelegationColumns: DataTableColumn<DelegationSubject>[] = [
     {
       id: "subject",
-      header: "User or group",
+      header: "用户或用户组",
       grow: true,
       text: (subject) => subject.name,
       secondary: (subject) => subject.subtitle
     },
     {
       id: "added",
-      header: "Added",
+      header: "已添加",
       stack: "meta",
       render: (subject) => <span>{formatDate(subject.addedAt)}</span>
     },
     {
       id: "excluded",
-      header: "Excluded access",
+      header: "排除的访问权限",
       render: (subject) =>
         hasMissingAccess(subject) && (
           <MissingAccessHint
@@ -212,7 +212,7 @@ const Content = ({ identity }: { identity: Identity }) => {
   const candidateColumns: DataTableColumn<(typeof candidates)[number]>[] = [
     {
       id: "subject",
-      header: "User or group",
+      header: "用户或用户组",
       grow: true,
       text: memberDisplayName,
       secondary: (member) =>
@@ -230,10 +230,10 @@ const Content = ({ identity }: { identity: Identity }) => {
             (changing && "Wait for the delegation to update") ||
             (available.isFetching ? "Loading members" : undefined)
           }
-          aria-label={`Add ${memberDisplayName(member)} to the delegation`}
+          aria-label={`将 ${memberDisplayName(member)} 添加到委托`}
           onClick={() => add(member)}
         >
-          Add
+          添加
         </Button>
       )
     }
@@ -251,7 +251,7 @@ const Content = ({ identity }: { identity: Identity }) => {
     <EmptyState
       size="sm"
       icon="user"
-      title="Every user and group in this project is already in the delegation"
+      title="此项目中的所有用户和用户组均已在委派列表中"
     />
   );
 
@@ -259,15 +259,15 @@ const Content = ({ identity }: { identity: Identity }) => {
     <>
       <SheetHeader>
         <SheetTitle badges={<DocumentationLink href={DELEGATION_DOCS_URL} subject="delegation" />}>
-          Manage delegation
+          管理委托
         </SheetTitle>
       </SheetHeader>
       <SheetBody>
         <Stack gap={24}>
           <Switch
             layout="row"
-            label="All project members"
-            description="Act on behalf of every user in this project, including admins and users added later."
+            label="所有项目成员"
+            description="代表此项目中的每位用户执行操作，包括管理员及后续添加的用户。"
             checked={isAllMembers}
             disabled={delegationQuery.isPending || changing}
             onChange={(checked) =>
@@ -278,7 +278,7 @@ const Content = ({ identity }: { identity: Identity }) => {
             <Alert>
               <Inline gap={8}>
                 <Icon icon={UsersRoundIcon} size="var(--cipher-size-icon-small)" />
-                Every project member is covered. Turn this off to pick users and groups instead.
+                已覆盖所有项目成员。关闭此选项可改为手动选择用户和用户组。
                 <MissingAccessHint
                   access={delegation}
                   machineIdentityName={identity.name}
@@ -290,16 +290,16 @@ const Content = ({ identity }: { identity: Identity }) => {
           {!isAllMembers && (
             <>
               <FilterBar
-                label="Delegation filters"
+                label="委托筛选条件"
                 editor="batched"
                 fields={[
                   {
                     key: TYPE_FIELD,
-                    label: "Type",
+                    label: "类型",
                     type: "multi-select",
                     options: [
-                      { value: AgentVaultMemberType.User, label: "Users" },
-                      { value: AgentVaultMemberType.Group, label: "Groups" }
+                      { value: AgentVaultMemberType.User, label: "用户" },
+                      { value: AgentVaultMemberType.Group, label: "组" }
                     ]
                   }
                 ]}
@@ -308,8 +308,8 @@ const Content = ({ identity }: { identity: Identity }) => {
                 search={
                   <Input
                     icon="search"
-                    aria-label="Search users and groups..."
-                    placeholder="Search users and groups..."
+                    aria-label="搜索用户和用户组..."
+                    placeholder="搜索用户和用户组..."
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                   />
@@ -317,11 +317,11 @@ const Content = ({ identity }: { identity: Identity }) => {
               />
               <Stack gap={8}>
                 <Heading level={3} size="subsection">
-                  In delegation
+                  委派中
                 </Heading>
                 <DataTable
                   ghost={false}
-                  label="In delegation"
+                  label="委派中"
                   rows={shown}
                   columns={inDelegationColumns}
                   stackBelow={560}
@@ -332,7 +332,7 @@ const Content = ({ identity }: { identity: Identity }) => {
                         onSelect={() => setChange({ kind: "remove", subject })}
                       >
                         <Icon icon={Trash2Icon} />
-                        Remove
+                        移除
                       </DropdownMenuItem>
                     )
                   }}
@@ -353,8 +353,8 @@ const Content = ({ identity }: { identity: Identity }) => {
                       <EmptyState
                         size="sm"
                         icon="user"
-                        title="No users or groups yet"
-                        description="Add users or groups below to let this machine identity start sessions on their behalf."
+                        title="暂无用户或用户组"
+                        description="在下方添加用户或用户组，以允许此机器身份代表其发起会话。"
                       />
                     )
                   }
@@ -362,11 +362,11 @@ const Content = ({ identity }: { identity: Identity }) => {
               </Stack>
               <Stack gap={8}>
                 <Heading level={3} size="subsection">
-                  Not in delegation
+                  未在委派中
                 </Heading>
                 <DataTable
                   ghost={false}
-                  label="Not in delegation"
+                  label="未在委派中"
                   rows={candidates}
                   columns={candidateColumns}
                   getRowId={(member) => `${member.type}:${member.id}`}
@@ -378,7 +378,7 @@ const Content = ({ identity }: { identity: Identity }) => {
                       <EmptyState
                         size="sm"
                         icon="alert"
-                        title="Couldn't load the users and groups you can add"
+                        title="无法加载可添加的用户和用户组"
                       />
                     ) : (
                       candidatesEmpty
@@ -387,7 +387,7 @@ const Content = ({ identity }: { identity: Identity }) => {
                 />
                 {candidateCount > candidates.length && (
                   <Muted>
-                    {`Showing the first ${CANDIDATE_LIMIT} of ${candidateCount}. Search to find someone else.`}
+                    {`当前显示前 ${CANDIDATE_LIMIT} 项（共 ${candidateCount} 项）。请搜索以查找其他人员。`}
                   </Muted>
                 )}
               </Stack>
@@ -396,7 +396,7 @@ const Content = ({ identity }: { identity: Identity }) => {
         </Stack>
       </SheetBody>
       <SheetFooter>
-        <Muted>Changes save automatically</Muted>
+        <Muted>更改会自动保存</Muted>
       </SheetFooter>
       <AlertDialog
         open={Boolean(change)}
@@ -411,7 +411,7 @@ const Content = ({ identity }: { identity: Identity }) => {
             <AlertDialogDescription>{copy.description}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant={change?.kind === "all-members-on" ? "primary" : "destructive"}
               onClick={(event) => {

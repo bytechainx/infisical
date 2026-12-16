@@ -206,7 +206,7 @@ export const DynamicSecretProviderForm = <
       if (failedCount > 0) {
         createNotification({
           type: "warning",
-          text: `Created ${successfulResults.length} of ${payloads.length} dynamic secrets. Review the created secrets before retrying failed items.`
+          text: `已创建 ${successfulResults.length}/${payloads.length} 个动态密钥。请先检查已创建的密钥，再重试失败项。`
         });
       }
 
@@ -254,7 +254,7 @@ export const DynamicSecretProviderForm = <
       >
         {header}
         <div className="flex min-h-0 thin-scrollbar flex-1 flex-col gap-5 overflow-y-auto px-4 py-5">
-          <section className="flex flex-col gap-4" aria-label="Dynamic secret details">
+          <section className="flex flex-col gap-4" aria-label="动态密钥详情">
             <div className={cn("grid grid-cols-1 gap-3", commonFieldGrid)}>
               {commonFields?.name?.isVisible !== false && (
                 <Controller
@@ -263,7 +263,7 @@ export const DynamicSecretProviderForm = <
                   render={({ field }) => (
                     <Field data-invalid={Boolean(nameError)}>
                       <FieldLabel htmlFor="dynamic-secret-name">
-                        {commonFields?.name?.label ?? "Secret Name"}
+                        {commonFields?.name?.label ?? "密钥名称"}
                       </FieldLabel>
                       <Input
                         ref={field.ref}
@@ -293,7 +293,7 @@ export const DynamicSecretProviderForm = <
                   render={({ field }) => (
                     <Field data-invalid={Boolean(defaultTtlError)}>
                       <FieldLabel htmlFor="dynamic-secret-default-ttl">
-                        {commonFields?.defaultTTL?.label ?? "Default TTL"}
+                        {commonFields?.defaultTTL?.label ?? "默认有效期"}
                       </FieldLabel>
                       <Input
                         ref={field.ref}
@@ -337,7 +337,7 @@ export const DynamicSecretProviderForm = <
                   render={({ field }) => (
                     <Field data-invalid={Boolean(maxTtlError)}>
                       <FieldLabel htmlFor="dynamic-secret-max-ttl">
-                        {commonFields?.maxTTL?.label ?? "Max TTL"}
+                        {commonFields?.maxTTL?.label ?? "最大 TTL"}
                       </FieldLabel>
                       <Input
                         ref={field.ref}
@@ -389,7 +389,7 @@ export const DynamicSecretProviderForm = <
                   render={({ field, fieldState: { error } }) => (
                     <Field data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="dynamic-secret-environment">
-                        {commonFields?.environment?.label ?? "Environment"}
+                        {commonFields?.environment?.label ?? "环境"}
                       </FieldLabel>
                       <Combobox<TDynamicSecretFormEnvironment>
                         id="dynamic-secret-environment"
@@ -399,8 +399,8 @@ export const DynamicSecretProviderForm = <
                         onValueChange={field.onChange}
                         getOptionLabel={(option) => option.name}
                         getOptionValue={(option) => option.slug}
-                        placeholder="Select the environment to create the secret in..."
-                        searchPlaceholder="Search environments..."
+                        placeholder="选择要在其中创建密钥的环境..."
+                        searchPlaceholder="搜索环境..."
                         searchAriaLabel="Search environments"
                         isDisabled={commonFields?.environment?.isDisabled}
                         isError={Boolean(error)}
@@ -442,7 +442,7 @@ export const DynamicSecretProviderForm = <
           >
             {commonFields?.configurationHeading !== false && (
               <h3 id="dynamic-secret-configuration-heading" className="text-base font-normal">
-                {commonFields?.configurationHeading ?? "Configuration"}
+                {commonFields?.configurationHeading ?? "配置"}
               </h3>
             )}
             {fields && (
@@ -459,11 +459,11 @@ export const DynamicSecretProviderForm = <
         <SheetFooter className="shrink-0 border-t">
           {onBack && (
             <Button type="button" variant="ghost" onClick={onBack} isDisabled={isPending}>
-              Back
+              返回
             </Button>
           )}
           <Button type="button" variant="ghost" onClick={onCancel} isDisabled={isPending}>
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"

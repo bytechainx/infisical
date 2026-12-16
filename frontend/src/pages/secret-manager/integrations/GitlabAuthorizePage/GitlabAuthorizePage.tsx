@@ -75,16 +75,15 @@ export const GitlabAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize GitLab Integration" />
+      <PageTitle title="授权 GitLab 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/GitLab.png" height={28} width={28} alt="Gitlab logo" />
-            <span>GitLab Integration</span>
+            <img src="/images/integrations/GitLab.png" height={28} width={28} alt="GitLab 徽标" />
+            <span>GitLab 集成</span>
           </CardTitle>
           <CardDescription>
-            Authorize this integration to sync secrets from Infisical to GitLab. If no self-hosted
-            GitLab URL is specified, then Infisical will connect you to GitLab Cloud.
+            授权此集成将密钥从 Infisical 同步至 GitLab。若未指定自托管 GitLab URL，Infisical 将为您连接至 GitLab Cloud。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -94,7 +93,7 @@ export const GitlabAuthorizePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -107,7 +106,7 @@ export const GitlabAuthorizePage = () => {
               name="gitLabURL"
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="gitlab-gitlaburl">Self-hosted URL (optional)</FieldLabel>
+                  <FieldLabel htmlFor="gitlab-gitlaburl">自托管 URL（可选）</FieldLabel>
                   <Input
                     {...field}
                     placeholder="https://self-hosted-gitlab.com"
@@ -124,7 +123,7 @@ export const GitlabAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button size="sm" type="submit" variant="project">
-              Continue with OAuth
+              使用 OAuth 继续
             </Button>
           </CardFooter>
         </form>

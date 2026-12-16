@@ -58,13 +58,13 @@ const steps = [
 const setupFormId = "self-hosted-server-setup-form";
 
 const formSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required"),
+  firstName: z.string().trim().min(1, "名为必填项"),
   lastName: z.string().trim().optional(),
   organizationName: GenericResourceNameSchema,
   organizationSlug: slugSchema({ field: "Organization slug" }),
   signUpMode: z.nativeEnum(SignUpMode),
   allowedSignUpDomain: allowedEmailDomainsSchema,
-  enabledLoginMethods: z.nativeEnum(LoginMethod).array().min(1, "Select at least one login method.")
+  enabledLoginMethods: z.nativeEnum(LoginMethod).array().min(1, "请至少选择一种登录方式。")
 });
 
 type TSetupForm = z.infer<typeof formSchema>;
@@ -88,7 +88,7 @@ const loginMethods: Array<{
 }> = [
   {
     value: LoginMethod.EMAIL,
-    label: "Email",
+    label: "邮箱",
     icon: Mail
   },
   {
@@ -117,20 +117,20 @@ const formatAllowedDomains = (domains: string) =>
 
 const stepContent = {
   [SetupStep.Account]: {
-    title: "Create a Super Admin account",
-    description: "This account will serve as an instance administrator."
+    title: "创建超级管理员账户",
+    description: "此账户将作为实例管理员。"
   },
   [SetupStep.Organization]: {
-    title: "Set up first org",
-    description: "Each instance can hold multiple orgs, this one is for you."
+    title: "设置首个组织",
+    description: "每个实例可包含多个组织，此组织专属于您。"
   },
   [SetupStep.Access]: {
-    title: "Control who can join",
-    description: "Choose whether new users can create accounts on this instance."
+    title: "控制加入权限",
+    description: "选择是否允许新用户在此实例上创建账户。"
   },
   [SetupStep.Review]: {
-    title: "Review your settings",
-    description: "Confirm the initial access and authentication configuration."
+    title: "检查您的设置",
+    description: "确认初始访问和身份验证配置。"
   }
 } satisfies Record<SetupStep, { title: string; description: string }>;
 
@@ -247,13 +247,13 @@ export const SetupPage = () => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field data-invalid={Boolean(errors.firstName)}>
               <FieldLabel className="sr-only" htmlFor="setup-first-name">
-                First Name
+                名
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("firstName")}
                 id="setup-first-name"
-                placeholder="First Name"
+                placeholder="名"
                 autoComplete="given-name"
                 autoFocus
                 isError={Boolean(errors.firstName)}
@@ -262,13 +262,13 @@ export const SetupPage = () => {
             </Field>
             <Field data-invalid={Boolean(errors.lastName)}>
               <FieldLabel className="sr-only" htmlFor="setup-last-name">
-                Last Name
+                姓
               </FieldLabel>
               <Input
                 variant="outlined"
                 {...register("lastName")}
                 id="setup-last-name"
-                placeholder="Last Name"
+                placeholder="姓"
                 autoComplete="family-name"
                 isError={Boolean(errors.lastName)}
               />
@@ -277,7 +277,7 @@ export const SetupPage = () => {
           </div>
           <Field>
             <FieldLabel className="sr-only" htmlFor="setup-email">
-              Email
+              邮箱
             </FieldLabel>
             <Input
               variant="outlined"
@@ -288,7 +288,7 @@ export const SetupPage = () => {
               disabled
             />
             <FieldDescription>
-              Email changes require verification and can be managed later in Personal Settings.
+              更改邮箱需要验证，您可稍后在“个人设置”中进行管理。
             </FieldDescription>
           </Field>
         </FieldGroup>
@@ -300,14 +300,14 @@ export const SetupPage = () => {
         <FieldGroup>
           <Field data-invalid={Boolean(errors.organizationName)}>
             <FieldLabel className="sr-only" htmlFor="setup-organization-name">
-              Organization name
+              组织名称
             </FieldLabel>
             <Input
               variant="outlined"
               {...register("organizationName")}
               id="setup-organization-name"
-              aria-label="Organization name"
-              placeholder="Organization name"
+              aria-label="组织名称"
+              placeholder="组织名称"
               autoComplete="organization"
               autoFocus
               isError={Boolean(errors.organizationName)}
@@ -319,7 +319,7 @@ export const SetupPage = () => {
             name="organizationSlug"
             render={({ field: { onChange, ...field }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="setup-organization-slug">Organization slug</FieldLabel>
+                <FieldLabel htmlFor="setup-organization-slug">组织标识</FieldLabel>
                 <Input
                   variant="outlined"
                   {...field}
@@ -332,7 +332,7 @@ export const SetupPage = () => {
                 />
                 <FieldFeedback
                   id="setup-organization-slug-feedback"
-                  description="Lowercase letters, numbers, and hyphens only. Spaces become hyphens."
+                  description="仅限小写字母、数字和连字符。空格将自动转换为连字符。"
                   error={error?.message}
                 />
               </Field>
@@ -351,7 +351,7 @@ export const SetupPage = () => {
             render={({ field }) => (
               <Field>
                 <h3 className="font-alliance text-base font-normal text-foreground">
-                  Who can create accounts?
+                  谁可以创建账户？
                 </h3>
                 <RadioGroup
                   value={field.value}
@@ -361,8 +361,8 @@ export const SetupPage = () => {
                   <FieldLabel htmlFor="signup-disabled">
                     <Field orientation="horizontal">
                       <FieldContent>
-                        <FieldTitle className="font-sans text-base">Invite-only</FieldTitle>
-                        <FieldDescription>Recommended for most instances.</FieldDescription>
+                        <FieldTitle className="font-sans text-base">仅限邀请</FieldTitle>
+                        <FieldDescription>推荐大多数实例使用。</FieldDescription>
                       </FieldContent>
                       <RadioGroupItem value={SignUpMode.Disabled} id="signup-disabled" />
                     </Field>
@@ -371,12 +371,12 @@ export const SetupPage = () => {
                     <Field orientation="horizontal">
                       <FieldContent>
                         <FieldTitle className="gap-1 font-sans text-base">
-                          Anyone
+                          任何人
                           <span aria-hidden="true" className="font-sans text-xs text-danger">
                             *
                           </span>
                         </FieldTitle>
-                        <FieldDescription>Optionally limit by source/domain</FieldDescription>
+                        <FieldDescription>可选按来源/域名限制</FieldDescription>
                       </FieldContent>
                       <RadioGroupItem value={SignUpMode.Anyone} id="signup-anyone" />
                     </Field>
@@ -392,7 +392,7 @@ export const SetupPage = () => {
               <Field>
                 <div className="flex items-center gap-3">
                   <h3 className="shrink-0 font-alliance text-base font-normal text-foreground">
-                    Allowed authentication methods
+                    允许的身份验证方式
                   </h3>
                   <Separator className="flex-1" />
                 </div>
@@ -446,7 +446,7 @@ export const SetupPage = () => {
                   })}
                 </div>
                 <FieldDescription>
-                  SAML, LDAP, and OIDC can be configured after onboarding in the Server Console.
+                  完成引导后，可在服务器控制台中配置 SAML、LDAP 和 OIDC。
                 </FieldDescription>
                 <FieldError>{errors.enabledLoginMethods?.message}</FieldError>
               </Field>
@@ -467,9 +467,9 @@ export const SetupPage = () => {
                       <span aria-hidden="true" className="mr-1 text-danger">
                         *
                       </span>
-                      Limit allowed email domains{" "}
+                      限制允许的邮箱域名{" "}
                       <span className="opacity-60">
-                        (recommended, applies to all sign-up methods)
+                        （推荐，适用于所有注册方式）
                       </span>
                     </span>
                   </FieldLabel>
@@ -483,7 +483,7 @@ export const SetupPage = () => {
                   />
                   <FieldFeedback
                     id="allowed-signup-domain-feedback"
-                    description="Leave blank to allow any email domain."
+                    description="留空则允许任何邮箱域名。"
                     error={error?.message}
                   />
                 </Field>
@@ -508,7 +508,7 @@ export const SetupPage = () => {
     const reviewItems = [
       {
         step: SetupStep.Account,
-        title: "Super Admin account",
+        title: "超级管理员账户",
         description: [
           [values.firstName, values.lastName].filter(Boolean).join(" "),
           user.email ?? user.username
@@ -518,17 +518,17 @@ export const SetupPage = () => {
       },
       {
         step: SetupStep.Organization,
-        title: "Initial organization",
+        title: "初始组织",
         description: `${values.organizationName} · ${values.organizationSlug}`
       },
       {
         step: SetupStep.Access,
-        title: "User access",
+        title: "用户访问权限",
         description: signUpSummary
       },
       {
         step: SetupStep.Access,
-        title: "Login methods",
+        title: "登录方式",
         description: enabledMethodLabels
       }
     ];
@@ -570,7 +570,7 @@ export const SetupPage = () => {
           {activeStepIndex > 0 && (
             <Button type="button" variant="outline" onClick={back}>
               <ChevronLeft />
-              Back
+              返回
             </Button>
           )}
           <Button
@@ -580,12 +580,12 @@ export const SetupPage = () => {
             isPending={isSubmitting || isCompleting}
             className={cn(activeStepIndex === 0 && "ml-auto")}
           >
-            {activeStep === SetupStep.Review ? "Finish setup" : "Continue"}
+            {activeStep === SetupStep.Review ? "完成设置" : "继续"}
           </Button>
         </div>
       }
     >
-      <PageTitle title="Configure Your Instance" />
+      <PageTitle title="配置您的实例" />
       <link rel="icon" href="/infisical.ico" />
       <AuthPagePanel>
         <form id={setupFormId} onSubmit={onSubmit}>

@@ -73,7 +73,7 @@ export const SignUpSsoPage = () => {
       telemetry.identify(signupEmail, signupEmail);
     }
 
-    toast.success("Successfully verified");
+    toast.success("验证成功");
 
     const userOrgs = await fetchOrganizations();
     if (userOrgs.length > 0) {
@@ -107,9 +107,9 @@ export const SignUpSsoPage = () => {
     try {
       await sendEmailVerificationCode(token);
       setResendDelayEnd(Date.now() + CLIENT_RESEND_DELAY_SECONDS * 1000);
-      toast.success("Successfully resent code");
+      toast.success("成功重新发送验证码");
     } catch {
-      toast.error("Failed to resend code");
+      toast.error("重新发送验证码失败");
     }
   };
 
@@ -120,27 +120,27 @@ export const SignUpSsoPage = () => {
   return (
     <AuthPage
       pageTitle="Sign Up"
-      title="Check your email"
+      title="请查收邮件"
       description={
         <>
-          Enter the code we sent to <span className={styles.recipient}>{email}</span>
+          请输入我们发送至以下地址的验证码： <span className={styles.recipient}>{email}</span>
         </>
       }
       bottom={
         <span>
-          Already have an account?{" "}
+          已有账户？{" "}
           <Link
             to={v4Path("/login")}
             search={{ callback_port: callbackPort }}
             className={styles.link}
           >
-            Log in
+            登录
           </Link>
         </span>
       }
     >
       <CodeForm
-        label="Verification code"
+        label="验证码"
         value={code}
         onChange={setCode}
         onSubmit={handleSubmit}

@@ -151,7 +151,7 @@ const SkillNewEntryDialog = ({
         completeVariant="accent"
         open
         onOpenChange={(open) => !open && !completed.current && requestDiscard()}
-        title={`New ${noun}`}
+        title={`新建 ${noun}`}
         completeLabel={`Add ${noun}`}
         onComplete={() => {
           completed.current = true;
@@ -159,7 +159,7 @@ const SkillNewEntryDialog = ({
         }}
         steps={[
           {
-            title: "Name",
+            title: "名称",
             validate: () => {
               if (!name) return { fields: { name: "Enter a name." } };
               const message = getSkillEntryNameError({
@@ -172,16 +172,16 @@ const SkillNewEntryDialog = ({
             },
             content: (
               <Field
-                label={entry.type === "file" ? "File name" : "Folder name"}
+                label={entry.type === "file" ? "文件名" : "文件夹名称"}
                 name="name"
-                description={entry.parentPath ? `In ${entry.parentPath}/` : undefined}
+                description={entry.parentPath ? `位于 ${entry.parentPath}/` : undefined}
                 wide
               >
                 <Input
                   mono
                   value={name}
                   spellCheck={false}
-                  placeholder={entry.type === "file" ? "reference.md" : "scripts"}
+                  placeholder={entry.type === "file" ? "reference.md" : "脚本"}
                   onChange={(event) => setName(event.target.value)}
                 />
               </Field>
@@ -211,7 +211,7 @@ const SkillEntryActions = ({ name, actions }: { name: string; actions: TEntryAct
         size="icon-xs"
         icon="more"
         iconOnly
-        aria-label={`Options for ${name}`}
+        aria-label={`${name} 的选项`}
         disabledReason={actions.length ? undefined : `${name} can't be renamed or deleted`}
       />
     </DropdownMenuTrigger>
@@ -247,7 +247,7 @@ const SkillEntryContextMenu = ({ name, actions }: { name: string; actions: TEntr
       </Fragment>
     ))
   ) : (
-    <ContextMenuItem disabled>{`${name} can't be renamed or deleted`}</ContextMenuItem>
+    <ContextMenuItem disabled>{`${name} 无法重命名或删除`}</ContextMenuItem>
   );
 
 const SkillFileView = ({
@@ -269,14 +269,14 @@ const SkillFileView = ({
   onOpenFile: (path: string) => void;
   onTextChange: (path: string, text: string) => void;
 }) => {
-  if (!target || !file) return <Meta>No files</Meta>;
+  if (!target || !file) return <Meta>暂无文件</Meta>;
   if (target.type === "folder")
     return (
       <EmptyState
         size="sm"
         media="bare"
         icon="folder"
-        title={hasChildren ? "Pick a file to see it" : "This folder is empty"}
+        title={hasChildren ? "选择一个文件以查看其内容" : "此文件夹为空"}
       />
     );
   if (file.text === null)
@@ -285,8 +285,8 @@ const SkillFileView = ({
         size="sm"
         media="bare"
         icon="file"
-        title="Binary file"
-        description="It can't be shown or edited here, and is kept as it is."
+        title="二进制文件"
+        description="此处无法显示或编辑，将保持原样。"
       />
     );
   if (preview && isMarkdownPath(file.path)) {
@@ -297,7 +297,7 @@ const SkillFileView = ({
       return {
         onSelect: () => {
           if (path && filePaths.includes(path)) onOpenFile(path);
-          else toast({ title: `${path ?? href} isn't a file in this skill.` });
+          else toast({ title: `${path ?? href} 不是此技能中的文件。` });
         }
       };
     };
@@ -358,10 +358,10 @@ const SkillTreeToolbar = ({
       disabledReason={atFileLimit ? `A skill can hold at most ${SKILL_MAX_FILES} files` : undefined}
       onClick={() => onCreate("file")}
     >
-      New file
+      新建文件
     </Button>
     <Button variant="ghost" size="sm" icon={FolderPlusIcon} onClick={() => onCreate("folder")}>
-      New folder
+      新建文件夹
     </Button>
   </Inline>
 );
@@ -383,18 +383,18 @@ const SkillFileHeader = ({
       <span className={styles.path} title={target.path}>
         {isFile ? target.path : `${target.path}/`}
       </span>
-      {isFile && isExecutable && <Badge tone="soft">Executable</Badge>}
+      {isFile && isExecutable && <Badge tone="soft">可执行文件</Badge>}
       {view && (
         <ToggleGroup
           type="single"
           size="sm"
-          aria-label="File view"
+          aria-label="文件视图"
           className={styles.viewToggle}
           value={view}
           onValueChange={(next) => next && onViewChange(next as "preview" | "code")}
         >
-          <ToggleGroupItem value="preview">Preview</ToggleGroupItem>
-          <ToggleGroupItem value="code">Code</ToggleGroupItem>
+          <ToggleGroupItem value="preview">预览</ToggleGroupItem>
+          <ToggleGroupItem value="code">代码</ToggleGroupItem>
         </ToggleGroup>
       )}
     </div>
@@ -449,8 +449,8 @@ export const SkillFilesEditor = ({
         if (!isExecutable && !isChanged) return null;
         return (
           <span className={styles.treeMeta}>
-            {isExecutable && <Icon icon={SquareTerminalIcon} label="Executable" />}
-            {isChanged && <span role="img" aria-label="Unsaved changes" className={styles.dot} />}
+            {isExecutable && <Icon icon={SquareTerminalIcon} label="可执行文件" />}
+            {isChanged && <span role="img" aria-label="未保存的更改" className={styles.dot} />}
           </span>
         );
       }),
@@ -517,25 +517,25 @@ export const SkillFilesEditor = ({
     const actions: TEntryAction[] = [];
     if (canChange)
       actions.push({
-        label: "Rename",
+        label: "重命名",
         icon: <Icon name="pencil" />,
         onSelect: () => setRenaming(node.id)
       });
     if (canChange && isFile)
       actions.push({
-        label: isExecutable ? "Make not executable" : "Make executable",
+        label: isExecutable ? "设为不可执行" : "设为可执行",
         icon: <Icon icon={SquareTerminalIcon} />,
         onSelect: () => updateFile(node.id, { mode: isExecutable ? "0644" : "0755" })
       });
     if (isFile && onDiscardFile && discardablePaths?.has(node.id))
       actions.push({
-        label: "Discard changes",
+        label: "放弃更改",
         icon: <Icon name="undo" />,
         onSelect: () => onDiscardFile(node.id)
       });
     if (canChange)
       actions.push({
-        label: isFile ? "Delete file" : "Delete folder",
+        label: isFile ? "删除文件" : "删除文件夹",
         icon: <Icon name="trash" />,
         destructive: true,
         onSelect: () => deleteEntry(node.id)
@@ -549,7 +549,7 @@ export const SkillFilesEditor = ({
         <div className={styles.treePane}>
           <div className={styles.treeScroll} data-cipher-escape-owner={renaming ? "" : undefined}>
             <FileTree
-              label="Skill files"
+              label="技能文件"
               size="sm"
               truncate="end"
               items={tree}

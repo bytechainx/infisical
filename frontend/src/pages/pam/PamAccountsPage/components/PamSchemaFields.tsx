@@ -78,7 +78,7 @@ const FieldTooltip = ({ text, label }: { text?: string; label: string }) => {
       {/* Sized like the bare icon FieldLabel styles, but kept as a button so keyboard users can reach the help */}
       <TooltipTrigger
         type="button"
-        aria-label={`About ${label}`}
+        aria-label={`关于 ${label}`}
         className="inline-flex shrink-0 rounded-sm outline-0 focus-visible:ring-2 focus-visible:ring-ring [&>svg]:size-3"
       >
         <Info />
@@ -134,7 +134,7 @@ const FieldWidget = ({ field, descriptor, isError, isDisabled, smartPaste }: Fie
         disabled={isDisabled}
       >
         <SelectTrigger className="w-full" isError={isError}>
-          <SelectValue placeholder={`Select ${descriptor.label.toLowerCase()}`} />
+          <SelectValue placeholder={`选择 ${descriptor.label.toLowerCase()}`} />
         </SelectTrigger>
         <SelectContent position="popper">
           {(descriptor.options ?? []).map((option) => (
@@ -269,7 +269,7 @@ export const PamSchemaFields = ({ control, setValue, namePrefix, fields, smartPa
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1"
                         >
-                          Documentation
+                          文档
                           <ExternalLink className="size-3" />
                         </a>
                       </FieldDescription>

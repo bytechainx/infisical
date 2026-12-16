@@ -66,7 +66,7 @@ export const BlindIndexAlert = () => {
       <Alert variant="info" className="mt-3">
         <Loader2Icon className="animate-spin" />
         <AlertDescription>
-          Indexing secrets so duplicate values can be detected. This may take a moment.
+          正在为密钥建立索引以检测重复值。这可能需要一点时间。
         </AlertDescription>
       </Alert>
     );
@@ -75,12 +75,12 @@ export const BlindIndexAlert = () => {
   return (
     <Alert variant={hasFailed ? "danger" : "warning"} className="mt-3">
       <AlertTriangleIcon />
-      <AlertTitle>{hasFailed ? "Could not index secrets" : "Secret indexing required"}</AlertTitle>
+      <AlertTitle>{hasFailed ? "无法为密钥建立索引" : "需要密钥索引"}</AlertTitle>
       <AlertDescription>
         <span>
           {hasFailed
-            ? (status?.message ?? "Unknown error")
-            : "This constraint compares values through the project's secret index. Enable it to save the rule."}
+            ? (status?.message ?? "未知错误")
+            : "此约束通过项目的密钥索引比较值。请启用密钥索引以保存此规则。"}
         </span>
         <AlertAction>
           <ProjectPermissionCan I={ProjectPermissionActions.Edit} a={ProjectPermissionSub.Settings}>
@@ -92,7 +92,7 @@ export const BlindIndexAlert = () => {
                 isDisabled={!isAllowed}
                 isPending={enableBlindIndex.isPending}
               >
-                {hasFailed ? "Retry" : "Enable Indexing"}
+                {hasFailed ? "重试" : "启用索引"}
               </Button>
             )}
           </ProjectPermissionCan>

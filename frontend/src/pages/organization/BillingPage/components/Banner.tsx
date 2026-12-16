@@ -31,13 +31,13 @@ const DUNNING: Partial<Record<BillingRenderState, Dunning>> = {
   "past-due": {
     variant: "warning",
     icon: TriangleAlert,
-    title: "We couldn't process your last payment",
+    title: "我们无法处理您的上一笔付款",
     body: "Update your payment method to avoid losing access. Your products are still active while we retry."
   },
   suspended: {
     variant: "danger",
     icon: CircleAlert,
-    title: "Your subscription is suspended",
+    title: "您的订阅已暂停",
     body: "A payment kept failing and access is paused. Complete payment to restore access to your products."
   }
 };
@@ -49,16 +49,16 @@ const PAYMENT_ALERT: Record<
   needs_action: {
     variant: "warning",
     icon: TriangleAlert,
-    title: "Your bank needs you to approve a payment",
+    title: "您的银行需要您批准一笔付款",
     body: "Approve the payment to keep your products active.",
-    actionLabel: "Approve Payment"
+    actionLabel: "批准付款"
   },
   failed: {
     variant: "danger",
     icon: CircleAlert,
-    title: "Your last payment failed",
+    title: "您的上次付款失败",
     body: "Pay the open invoice or update your payment method to avoid losing access.",
-    actionLabel: "Pay Invoice"
+    actionLabel: "支付账单"
   }
 };
 
@@ -103,7 +103,7 @@ export const Banner = ({
               {paymentAlert.state === "failed" && (
                 <Button variant="outline" size="sm" onClick={onUpdatePayment}>
                   <CreditCard />
-                  Update Payment Method
+                  更新付款方式
                 </Button>
               )}
             </div>
@@ -129,10 +129,10 @@ export const Banner = ({
           <div className="mt-3 flex flex-wrap gap-2">
             <Button variant={dunning.variant} size="sm" onClick={onUpdatePayment}>
               <CreditCard />
-              Update payment method
+              更新付款方式
             </Button>
             <Button variant="outline" size="sm" onClick={onManageSubscription}>
-              Manage subscription
+              管理订阅
             </Button>
           </div>
         )}

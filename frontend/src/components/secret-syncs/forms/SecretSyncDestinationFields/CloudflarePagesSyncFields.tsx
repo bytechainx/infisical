@@ -59,7 +59,7 @@ export const CloudflarePagesSyncFields = () => {
               id="secret-sync-cloudflare-pages-project-name-label"
               htmlFor="secret-sync-cloudflare-pages-project-name"
             >
-              Project
+              项目
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -76,7 +76,7 @@ export const CloudflarePagesSyncFields = () => {
                   onChange(option?.name ?? null);
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id.toString()}
                 getOptionKeywords={(option) => [option.id.toString()]}
@@ -93,11 +93,11 @@ export const CloudflarePagesSyncFields = () => {
         defaultValue="preview"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
-            <FieldLabel>Environment</FieldLabel>
+            <FieldLabel>环境</FieldLabel>
             <FieldContent>
               <Select value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select an environment..." />
+                  <SelectValue placeholder="选择环境..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {CLOUDFLARE_ENVIRONMENTS.map(({ name, value: envValue }) => (

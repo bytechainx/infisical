@@ -71,33 +71,33 @@ const existingDecisionOf = (request: ChangeRequest, userId: string): Decision | 
 };
 
 const OutcomeText = ({ outcome }: { outcome?: Outcome }) => {
-  if (!outcome) return <Meta mono={false}>Working</Meta>;
+  if (!outcome) return <Meta mono={false}>运行中</Meta>;
   if (outcome.status === "reviewed")
     return (
       <StatusText tone="ok" icon="check-c">
-        Approved
+        已批准
       </StatusText>
     );
   if (outcome.status === "awaiting")
     return (
       <StatusText tone="ok" icon="check-c">
-        Approved, awaiting other reviewers
+        已批准，正在等待其他审核人
       </StatusText>
     );
   if (outcome.status === "rejected")
     return (
       <StatusText tone="bad" icon="x">
-        Rejected
+        已拒绝
       </StatusText>
     );
   if (outcome.status === "merged") {
     const merged = (
       <StatusText tone={outcome.reviewError ? "warn" : "ok"} icon="check-c" tabIndex={0}>
-        Merged
+        已合并
       </StatusText>
     );
     return outcome.reviewError ? (
-      <Tooltip content={`Merged, but your review was not saved: ${outcome.reviewError}`}>
+      <Tooltip content={`已合并，但您的审阅未能保存：${outcome.reviewError}`}>
         {merged}
       </Tooltip>
     ) : (
@@ -110,7 +110,7 @@ const OutcomeText = ({ outcome }: { outcome?: Outcome }) => {
       tone={outcome.status === "approved" ? "warn" : "bad"}
       icon="alert-c"
     >
-      {outcome.status === "approved" ? "Approved, not merged" : "Failed"}
+      {outcome.status === "approved" ? "已批准，未合并" : "失败"}
     </StatusText>
   );
 };
@@ -125,7 +125,7 @@ const GroupHeading = ({
   <Inline gap={8} align="center">
     <strong>{environmentName(request.environment)}</strong>
     <Meta>{pathOf(request)}</Meta>
-    {request.isReplicated && <Badge size="sm">Replication</Badge>}
+    {request.isReplicated && <Badge size="sm">复制</Badge>}
   </Inline>
 );
 
@@ -151,36 +151,36 @@ const DecideAllMenu = ({
           variant="outline"
           disabledReason={blocked ?? (disabled ? "Wait for your reviews to submit" : undefined)}
         >
-          Decide all
+          全部审批
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
           disabledReason={remainingBlock}
-          description="Keeps the decisions you already made."
+          description="保留您已做出的决定。"
           onSelect={() => onDecide("approve", true)}
         >
-          {`Approve remaining (${remaining})`}
+          {`批准剩余项 (${remaining})`}
         </DropdownMenuItem>
         <DropdownMenuItem
           disabledReason={remainingBlock}
-          description="Keeps the decisions you already made."
+          description="保留您已做出的决定。"
           onSelect={() => onDecide("reject", true)}
         >
-          {`Reject remaining (${remaining})`}
+          {`拒绝其余项（${remaining}）`}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          description="Replaces every decision, including rejections."
+          description="替换所有决定，包括已拒绝的决定。"
           onSelect={() => onDecide("approve", false)}
         >
-          {`Approve all ${total}`}
+          {`批准所有 ${total}`}
         </DropdownMenuItem>
         <DropdownMenuItem
-          description="Replaces every decision, including approvals."
+          description="替换所有决定，包括已批准的决定。"
           onSelect={() => onDecide("reject", false)}
         >
-          {`Reject all ${total}`}
+          {`拒绝全部 ${total}`}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -400,7 +400,7 @@ const ReviewContent = ({
           return {
             id,
             isSuccess: false,
-            errorMessage: `Approved, but not merged: ${outcome.message}`
+            errorMessage: `已审批，但尚未合并：${outcome.message}`
           };
         if (outcome.status === "failed")
           return { id, isSuccess: false, errorMessage: outcome.message };
@@ -412,16 +412,16 @@ const ReviewContent = ({
         unfinished
           ? {
               tone: "neutral",
-              title: `${requests.length - unfinished} of ${requests.length} change requests completed`,
-              description: "Unfinished requests stay selected so you can open them individually."
+              title: `已完成 ${requests.length - unfinished} / ${requests.length} 个变更请求`,
+              description: "未完成的请求将保持选中状态，以便您逐一打开。"
             }
-          : { tone: "ok", title: `${plural(requests.length, "change request")} reviewed` }
+          : { tone: "ok", title: `已审核 ${plural(requests.length, "change request")}` }
       );
     } catch {
       toast({
         tone: "bad",
-        title: "Couldn't confirm the review results",
-        description: "Some requests may have changed. Check the list before reviewing again."
+        title: "无法确认审核结果",
+        description: "部分请求可能已发生变更。请在重新审查前核对列表。"
       });
       onOutcomeUnknown();
     } finally {
@@ -444,7 +444,7 @@ const ReviewContent = ({
         tone="warn"
         icon="alert"
       >
-        {`Overlaps on ${keys.length === 1 ? keys[0] : `${keys.length} secrets`}`}
+        {`在 ${keys.length === 1 ? keys[0] : `${keys.length} secrets`} 上重叠`}
       </StatusText>
     );
   };
@@ -452,7 +452,7 @@ const ReviewContent = ({
   return (
     <>
       <SheetHeader>
-        <SheetTitle>{`Review ${plural(requests.length, "change request")}`}</SheetTitle>
+        <SheetTitle>{`审核 ${plural(requests.length, "change request")}`}</SheetTitle>
       </SheetHeader>
       <SheetBody>
         <Stack gap={24}>
@@ -478,7 +478,7 @@ const ReviewContent = ({
                           <span className={styles.requestMeta}>
                             <span>{authorName(request)}</span>
                             <span>
-                              {`${approvedCount(source)} of ${source.policy.approvals} approvals`}
+                              {`${approvedCount(source)} / ${source.policy.approvals} 项审批`}
                             </span>
                             <span className={styles.slug}>{`#${request.slug}`}</span>
                             {overlapNote(request.id)}
@@ -491,7 +491,7 @@ const ReviewContent = ({
                             <ToggleGroup
                               type="single"
                               size="sm"
-                              aria-label={`Decision for change request #${request.slug}`}
+                              aria-label={`变更请求 #${request.slug} 的审批决定`}
                               value={decisions[request.id] ?? ""}
                               onValueChange={(next) => {
                                 if (!next) return;
@@ -502,8 +502,8 @@ const ReviewContent = ({
                                 setCollapsed((current) => ({ ...current, [request.id]: true }));
                               }}
                             >
-                              <ToggleGroupItem value="approve">Approve</ToggleGroupItem>
-                              <ToggleGroupItem value="reject">Reject</ToggleGroupItem>
+                              <ToggleGroupItem value="approve">批准</ToggleGroupItem>
+                              <ToggleGroupItem value="reject">拒绝</ToggleGroupItem>
                             </ToggleGroup>
                           )}
                           {!outcomes &&
@@ -512,8 +512,8 @@ const ReviewContent = ({
                             decisions[request.id] === existing?.[request.id] && (
                               <Meta mono={false}>
                                 {decisions[request.id] === "approve"
-                                  ? "Already approved"
-                                  : "Already rejected"}
+                                  ? "已审批"
+                                  : "已拒绝"}
                               </Meta>
                             )}
                           <Button
@@ -528,7 +528,7 @@ const ReviewContent = ({
                               }))
                             }
                           >
-                            {isCollapsed ? "Show changes" : "Hide changes"}
+                            {isCollapsed ? "显示更改" : "隐藏更改"}
                           </Button>
                         </span>
                       </div>
@@ -547,10 +547,10 @@ const ReviewContent = ({
                       {!isCollapsed && !detail && query?.isError && (
                         <Inline gap={8}>
                           <StatusText tone="bad" icon="alert-c">
-                            Could not load this request&apos;s changes.
+                            无法加载此请求的更改。
                           </StatusText>
                           <Button variant="outline" size="xs" onClick={() => query.refetch()}>
-                            Retry
+                            重试
                           </Button>
                         </Inline>
                       )}
@@ -569,12 +569,12 @@ const ReviewContent = ({
         {outcomes ? (
           <Inline gap={8} justify="end" style={{ width: "100%" }}>
             <Button variant="primary" onClick={onClose}>
-              Done
+              完成
             </Button>
           </Inline>
         ) : (
           <Stack gap={12} style={{ width: "100%" }}>
-            <Field label="Comment" optional description="Added to each review.">
+            <Field label="评论" optional description="添加到每次审核中。">
               <Textarea
                 rows={2}
                 maxLength={1000}
@@ -585,14 +585,14 @@ const ReviewContent = ({
             </Field>
             <Inline gap={8}>
               <Meta mono={false} role="status" style={{ marginInlineEnd: "auto" }}>
-                {`${decided} of ${requests.length} reviewed`}
+                {`已审核 ${decided} / ${requests.length}`}
               </Meta>
               <Button
                 variant="ghost"
                 disabledReason={submitting ? "Wait for your reviews to submit" : undefined}
                 onClick={onClose}
               >
-                Cancel
+                取消
               </Button>
               <DecideAllMenu
                 blocked={existing ? undefined : "Wait for every request's changes to load"}
@@ -610,7 +610,7 @@ const ReviewContent = ({
                 }
                 onClick={() => submit(false)}
               >
-                Submit reviews
+                提交审核
               </Button>
               <Button
                 variant="accent"
@@ -620,7 +620,7 @@ const ReviewContent = ({
                 }
                 onClick={() => submit(true)}
               >
-                {`Submit and merge ${approveCount}`}
+                {`提交并合并 ${approveCount}`}
               </Button>
             </Inline>
           </Stack>

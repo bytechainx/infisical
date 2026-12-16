@@ -229,9 +229,9 @@ const SUBJECT_INCLUDE_RULE_KEYS: Record<
 };
 
 const USAGE_POLICY_OPTIONS = [
-  { value: "deny", label: "Deny" },
-  { value: "allow", label: "Allow" },
-  { value: "require", label: "Require" }
+  { value: "deny", label: "拒绝" },
+  { value: "allow", label: "允许" },
+  { value: "require", label: "要求" }
 ] as const;
 
 type UsagePolicy = (typeof USAGE_POLICY_OPTIONS)[number]["value"];
@@ -266,8 +266,8 @@ const STEPS = [
   {
     name: "Basics",
     shortDescription: "Name and preset",
-    title: "Basics",
-    subtitle: "Name this policy and optionally start from a preset.",
+    title: "基础",
+    subtitle: "为此策略命名，也可以选择从预设开始。",
     rightLabel: "BASICS",
     rightDescription:
       "A clear name and description help your team identify what this policy enforces. Applying a preset fills the remaining steps with a recommended baseline that you can refine as you go."
@@ -275,9 +275,9 @@ const STEPS = [
   {
     name: "Subject",
     shortDescription: "Attributes and SANs",
-    title: "Subject",
+    title: "主题",
     subtitle:
-      "Control the subject attributes and alternative names allowed on issued certificates.",
+      "控制所签发证书中允许的主题属性和备用名称。",
     rightLabel: "SUBJECT",
     rightDescription:
       'By default, issued certificates may carry any subject attributes and subject alternative names. Enable a restriction to define exactly which values are allowed, required, or denied. A SAN value of "Same as common name" is compared with the common name of each request. Wildcard names are allowed unless you turn them off. Requests that fall outside those rules are rejected at issuance.'
@@ -285,8 +285,8 @@ const STEPS = [
   {
     name: "Algorithms",
     shortDescription: "Signature and key",
-    title: "Algorithms",
-    subtitle: "Restrict the signature and key algorithms certificates may use.",
+    title: "算法",
+    subtitle: "限制证书可以使用的签名和密钥算法。",
     rightLabel: "ALGORITHMS",
     rightDescription:
       "By default, any signature and key algorithm is accepted. Enable a restriction to limit issuance to the algorithms you approve. Requests using any other algorithm of that kind are rejected. To require that every certificate under this policy has a composite key and a composite signature, enable both the signature and key restrictions and allow only composite algorithms in each."
@@ -294,8 +294,8 @@ const STEPS = [
   {
     name: "Key Usages",
     shortDescription: "Usages and EKUs",
-    title: "Key Usages",
-    subtitle: "Choose the key usages and extended key usages certificates may carry.",
+    title: "密钥用途",
+    subtitle: "选择证书可携带的密钥用法和扩展密钥用法。",
     rightLabel: "KEY USAGES",
     rightDescription:
       "By default, certificates may carry any key usages and extended key usages. Enable a restriction to mark each usage as required, allowed, or denied. Requests that fall outside those rules are rejected at issuance."
@@ -303,8 +303,8 @@ const STEPS = [
   {
     name: "Custom Extensions",
     shortDescription: "Arbitrary OIDs",
-    title: "Custom Extensions",
-    subtitle: "Control which custom X.509 extensions certificates may carry.",
+    title: "自定义扩展",
+    subtitle: "控制证书可携带的自定义 X.509 扩展。",
     rightLabel: "CUSTOM EXTENSIONS",
     rightDescription:
       "By default, certificates may carry any custom extension with any value. Enable a restriction to limit issuance to the OIDs you approve and the values they may take. Requests that fall outside those rules are rejected at issuance."
@@ -312,8 +312,8 @@ const STEPS = [
   {
     name: "Constraints",
     shortDescription: "Validity and CA",
-    title: "Constraints",
-    subtitle: "Optionally cap validity and control CA behavior for issued certificates.",
+    title: "约束",
+    subtitle: "可选地限制有效期并控制已签发证书的 CA 行为。",
     rightLabel: "CONSTRAINTS",
     rightDescription:
       "By default, validity and CA capability are unrestricted. Enable a restriction to cap the maximum validity period or control whether certificates can act as a CA, including path length limits."
@@ -346,7 +346,7 @@ const AttributeRulePreview = ({
   if (!isValidDomainComponentSequence(trimmed)) {
     return (
       <p className="mt-2 pl-1 text-2xs text-danger">
-        Every component must be non-empty, for example corp,example,com.
+        每个组件都必须非空，例如 corp,example,com。
       </p>
     );
   }
@@ -359,7 +359,7 @@ const AttributeRulePreview = ({
         {chain.map((component) => `DC=${component}`).join(",")}
       </span>
       <span>
-        {isDenyRule ? "wherever they appear in the chain" : chain.length > 1 ? "in this order" : ""}
+        {isDenyRule ? "无论它们出现在链中的哪个位置" : chain.length > 1 ? "按此顺序" : ""}
       </span>
     </div>
   );
@@ -368,34 +368,33 @@ const AttributeRulePreview = ({
 const DomainComponentHelp = ({ isDenyRule }: { isDenyRule: boolean }) => (
   <HoverCard openDelay={150} closeDelay={150}>
     <HoverCardTrigger asChild>
-      <InputGroupButton aria-label="Domain component format">
+      <InputGroupButton aria-label="域组件格式">
         <Info />
       </InputGroupButton>
     </HoverCardTrigger>
     <HoverCardContent side="bottom" align="end" className="w-96">
       <p>
-        Domain components form an ordered chain. Enter the components most specific first, separated
-        by commas.
+        域组件按有序链条组成。请按从最具体到最通用的顺序输入组件，并以逗号分隔。
       </p>
       <dl className="mt-2.5 grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-1">
-        <dt className="whitespace-nowrap text-muted">Value</dt>
+        <dt className="whitespace-nowrap text-muted">值</dt>
         <dd className="font-mono">corp,example,com</dd>
         <dt className={`whitespace-nowrap ${isDenyRule ? "text-danger" : "text-success"}`}>
-          {isDenyRule ? "Rejects" : "Matches"}
+          {isDenyRule ? "拒绝" : "匹配"}
         </dt>
         <dd className="font-mono">DC=corp,DC=example,DC=com</dd>
-        <dt className="whitespace-nowrap text-danger">{isDenyRule ? "Also rejects" : "Rejects"}</dt>
+        <dt className="whitespace-nowrap text-danger">{isDenyRule ? "同时拒绝" : "拒绝"}</dt>
         <dd className="font-mono">
           {isDenyRule ? "DC=host,DC=corp,DC=example,DC=com" : "DC=com,DC=example,DC=corp"}
         </dd>
       </dl>
       <p className="mt-2.5">
         {isDenyRule
-          ? "A denied chain is rejected wherever it appears, so denying a domain denies everything under it."
-          : "A request matches only when its components line up position by position."}
+          ? "被拒绝的链无论出现在何处都会被拦截，因此拒绝某个域名即会拒绝其下的所有内容。"
+          : "仅当请求的各个组成部分按位置逐一对齐时才会匹配。"}
       </p>
       <p className="mt-2">
-        A <span className="font-mono text-accent">*</span> matches a single component:{" "}
+        A <span className="font-mono text-accent">*</span> 匹配单个组件：{" "}
         <span className="font-mono">*,internal,example,com</span>.
       </p>
     </HoverCardContent>
@@ -429,7 +428,7 @@ const DurationInput = ({
 
   return (
     <Field className="flex-1">
-      <FieldLabel>Duration</FieldLabel>
+      <FieldLabel>时长</FieldLabel>
       <FieldContent>
         <Input
           type="number"
@@ -978,7 +977,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
 
       if (hasEmptyAttributeValues || hasEmptySanValues) {
         createNotification({
-          text: "All configured subject or SAN values must be non-empty. Use wildcards (*) if needed.",
+          text: "所有配置的主体或 SAN 值均不能为空。如有需要，请使用通配符 (*)。",
           type: "error"
         });
         return;
@@ -994,7 +993,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
 
       if (hasInvalidDomainComponentSequence) {
         createNotification({
-          text: "Every domain component in a sequence must be non-empty, for example corp,example,com.",
+          text: "序列中的每个域组件都必须非空，例如 corp,example,com。",
           type: "error"
         });
         return;
@@ -1016,7 +1015,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
       }
 
       createNotification({
-        text: `Certificate policy ${isEdit ? "updated" : "created"} successfully`,
+        text: `证书策略 ${isEdit ? "updated" : "created"} 成功`,
         type: "success"
       });
 
@@ -1199,7 +1198,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
         setErrors(getStepErrors(invalidStepIndex));
         setStep(invalidStepIndex);
         createNotification({
-          text: "Please fix the highlighted errors before saving.",
+          text: "请在保存前修复突出显示的错误。",
           type: "error"
         });
         return;
@@ -1207,7 +1206,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
       await handleSubmit(onFormSubmit, (formErrors) => {
         if (formErrors.name) setStep(0);
         createNotification({
-          text: "Please fix the highlighted errors before saving.",
+          text: "请在保存前修复突出显示的错误。",
           type: "error"
         });
       })();
@@ -1287,9 +1286,9 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                 className="flex cursor-pointer items-center gap-2 text-sm text-foreground"
               >
                 {getAlgorithmDisplayName(alg)}
-                {isPqcGated && <Badge variant="info">Enterprise</Badge>}
+                {isPqcGated && <Badge variant="info">企业版</Badge>}
                 {isAlgorithmUnavailableInFips(alg, config.fipsEnabled) && (
-                  <span className="text-xs text-muted">Not available in FIPS mode</span>
+                  <span className="text-xs text-muted">FIPS 模式下不可用</span>
                 )}
               </label>
             </div>
@@ -1319,12 +1318,12 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel>
-                    Policy Name <span className="text-danger">*</span>
+                    策略名称 <span className="text-danger">*</span>
                   </FieldLabel>
                   <FieldContent>
                     <Input
                       {...field}
-                      placeholder="e.g. tls-server"
+                      placeholder="例如 tls-server"
                       suggestedValue={
                         !isEdit && watchedPreset !== POLICY_PRESET_IDS.CUSTOM ? watchedPreset : ""
                       }
@@ -1345,12 +1344,12 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
               name="description"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel>Description</FieldLabel>
+                  <FieldLabel>描述</FieldLabel>
                   <FieldContent>
                     <TextArea
                       {...field}
                       value={field.value ?? ""}
-                      placeholder="What this policy enforces."
+                      placeholder="此策略强制执行的内容。"
                       rows={3}
                       isError={Boolean(error)}
                     />
@@ -1364,14 +1363,14 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
               name="preset"
               render={({ field }) => (
                 <Field>
-                  <FieldLabel>Policy Preset</FieldLabel>
+                  <FieldLabel>策略预设</FieldLabel>
                   <FieldContent>
                     <Select value={field.value} onValueChange={handlePresetChange}>
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a preset" />
+                        <SelectValue placeholder="选择预设" />
                       </SelectTrigger>
                       <SelectContent position="popper">
-                        <SelectItem value={POLICY_PRESET_IDS.CUSTOM}>Custom</SelectItem>
+                        <SelectItem value={POLICY_PRESET_IDS.CUSTOM}>自定义</SelectItem>
                         {CERTIFICATE_POLICY_PRESETS.map((preset) => (
                           <SelectItem key={preset.id} value={preset.id}>
                             {preset.name}
@@ -1380,8 +1379,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                       </SelectContent>
                     </Select>
                     <FieldDescription>
-                      Apply a preset to populate every step with a recommended baseline, then review
-                      and tailor each one to your requirements. Select Custom to start from scratch.
+                      应用预设以使用推荐基线填充每个步骤，然后根据您的需求逐一检查并调整。选择“自定义”以从头开始。
                     </FieldDescription>
                   </FieldContent>
                 </Field>
@@ -1393,8 +1391,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
         {step === 1 && (
           <div className="space-y-8">
             <SectionToggle
-              title="Restrict subject attributes"
-              description="Only allow the subject attributes (CN, O, OU, ...) you configure here."
+              title="限制主体属性"
+              description="仅允许您在此处配置的主题属性（CN、O、OU 等）。"
               enabled={restrictSubject}
               error={errors.subject}
               onChange={(enabled) => {
@@ -1407,8 +1405,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
               <div className="space-y-4">
                 {watchedAttributes.length === 0 && (
                   <p className="text-xs text-muted">
-                    No attributes configured. Certificates issued under this policy cannot include
-                    any subject attributes. Turn this off to remove this restriction.
+                    未配置属性。根据此策略颁发的证书不能包含任何使用者属性。关闭此选项以移除此限制。
                   </p>
                 )}
                 {watchedAttributes.map((attr, index) => (
@@ -1424,7 +1421,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                           markCustomPreset();
                         }}
                       >
-                        <SelectTrigger className="w-18 shrink-0" aria-label="Attribute type">
+                        <SelectTrigger className="w-18 shrink-0" aria-label="属性类型">
                           {ATTRIBUTE_TYPE_ABBREVIATIONS[attr.type]}
                         </SelectTrigger>
                         <SelectContent position="popper">
@@ -1498,14 +1495,14 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                   </div>
                 ))}
                 <Button type="button" variant="outline" size="sm" onClick={addAttribute}>
-                  <Plus className="size-4" /> Add attribute
+                  <Plus className="size-4" /> 添加属性
                 </Button>
               </div>
             </SectionToggle>
 
             <SectionToggle
-              title="Restrict subject alternative names"
-              description="Only allow the SAN types and values you configure here."
+              title="限制主体备用名称"
+              description="仅允许您在此处配置的 SAN 类型和值。"
               enabled={restrictSans}
               error={errors.sans}
               onChange={(enabled) => {
@@ -1518,8 +1515,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
               <div className="space-y-3">
                 {watchedSans.length === 0 && (
                   <p className="text-xs text-muted">
-                    No SANs configured. Certificates issued under this policy cannot include any
-                    subject alternative names. Turn this off to remove this restriction.
+                    未配置 SAN。根据此策略颁发的证书不能包含任何使用者可选名称（SAN）。关闭此选项以移除此限制。
                   </p>
                 )}
                 {watchedSans.map((san, index) => (
@@ -1572,7 +1568,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                       </SelectContent>
                     </Select>
                     <RequestReferenceCombobox
-                      aria-label="SAN value"
+                      aria-label="SAN 值"
                       placeholder={SAN_TYPE_PLACEHOLDERS[san.type]}
                       referenceHint={describeCommonNameSanRule(san.type, san.include)}
                       value={san.value?.[0] || ""}
@@ -1594,15 +1590,15 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                   </div>
                 ))}
                 <Button type="button" variant="outline" size="sm" onClick={addSan}>
-                  <Plus className="size-4" /> Add SAN
+                  <Plus className="size-4" /> 添加 SAN
                 </Button>
               </div>
             </SectionToggle>
 
             <div>
               <SectionToggle
-                title="Allow wildcards in the common name and DNS SANs"
-                description="When off, a common name or DNS SAN containing *, such as *.example.com, is refused, even when a rule allows it."
+                title="允许在公用名和 DNS SAN 中使用通配符"
+                description="关闭时，即使规则允许，包含 * 的通用名称或 DNS SAN（例如 *.example.com）也会被拒绝。"
                 enabled={watchedAllowWildcards}
                 onChange={(enabled) => {
                   setValue("allowWildcardCertificates", enabled);
@@ -1613,11 +1609,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                 <Alert variant="warning" className="mt-3">
                   <TriangleAlertIcon />
                   <AlertDescription>
-                    Once saved, this policy refuses requests that rely on a wildcard default common
-                    name or DNS SAN, renewals that keep a wildcard name, and wildcard requests still
-                    waiting for approval. A wildcard certificate whose renewal is refused stops
-                    renewing automatically, even if you turn this back on, until you renew it
-                    manually.
+                    保存后，此策略将拒绝依赖通配符默认公用名或 DNS SAN 的请求、保留通配符名称的续期请求，以及仍在等待审批的通配符请求。续期被拒绝的通配符证书将停止自动续期，即使之后重新开启此选项也不会恢复，直到您手动续期为止。
                   </AlertDescription>
                 </Alert>
               )}
@@ -1628,8 +1620,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
         {step === 2 && (
           <div className="space-y-8">
             <SectionToggle
-              title="Restrict signature algorithms"
-              description="Only allow the signature algorithms you select."
+              title="限制签名算法"
+              description="仅允许您选择的签名算法。"
               enabled={restrictSignature}
               error={errors.signature}
               onChange={(enabled) => {
@@ -1648,8 +1640,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
             </SectionToggle>
 
             <SectionToggle
-              title="Restrict key algorithms"
-              description="Only allow the key algorithms you select."
+              title="限制密钥算法"
+              description="仅允许您选择的密钥算法。"
               enabled={restrictKeyAlg}
               error={errors.keyAlgorithm}
               onChange={(enabled) => {
@@ -1673,8 +1665,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
         {step === 3 && (
           <div className="space-y-8">
             <SectionToggle
-              title="Restrict key usages"
-              description="Require, allow, or deny individual key usages."
+              title="限制密钥用法"
+              description="强制要求、允许或拒绝单个密钥用法。"
               enabled={restrictKeyUsages}
               error={errors.keyUsages}
               onChange={(enabled) => {
@@ -1693,8 +1685,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
             </SectionToggle>
 
             <SectionToggle
-              title="Restrict extended key usages"
-              description="Require, allow, or deny individual extended key usages."
+              title="限制扩展密钥用法"
+              description="强制要求、允许或拒绝单个增强型密钥用法。"
               enabled={restrictExtendedKeyUsages}
               error={errors.extendedKeyUsages}
               onChange={(enabled) => {
@@ -1718,8 +1710,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
         {step === 4 && (
           <div className="space-y-8">
             <SectionToggle
-              title="Restrict custom extensions"
-              description="Certificates may carry only the OIDs listed here, each subject to its rule."
+              title="限制自定义扩展"
+              description="证书仅可携带此处列出的 OID，且每项均须符合其对应规则。"
               enabled={restrictCustomExtensions}
               error={errors.customExtensions}
               onChange={(enabled) => {
@@ -1731,25 +1723,23 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
             >
               {watchedCustomExtensions.length === 0 ? (
                 <p className="mb-4 text-sm text-muted">
-                  No custom extensions configured. Certificates issued under this policy cannot
-                  include any custom extensions. Turn this off to allow any custom extension a
-                  profile declares.
+                  未配置自定义扩展。根据此策略颁发的证书不能包含任何自定义扩展。关闭此选项以允许配置文件声明的任何自定义扩展。
                 </p>
               ) : (
                 <Table>
                   <TableHeader>
                     <TableRow>
                       <TableHead>
-                        <TableHeadLabel>Extension</TableHeadLabel>
+                        <TableHeadLabel>扩展</TableHeadLabel>
                       </TableHead>
                       <TableHead>
-                        <TableHeadLabel>Rule</TableHeadLabel>
+                        <TableHeadLabel>规则</TableHeadLabel>
                       </TableHead>
                       <TableHead>
-                        <TableHeadLabel>Criticality</TableHeadLabel>
+                        <TableHeadLabel>严重程度</TableHeadLabel>
                       </TableHead>
                       <TableHead>
-                        <TableHeadLabel>Value pattern</TableHeadLabel>
+                        <TableHeadLabel>值模式</TableHeadLabel>
                       </TableHead>
                       <TableHead className="w-12" />
                     </TableRow>
@@ -1772,7 +1762,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                             <IconButton
                               type="button"
                               variant="ghost"
-                              aria-label={`Edit ${extension.oid}`}
+                              aria-label={`编辑 ${extension.oid}`}
                               onClick={() => {
                                 setEditingCustomExtensionIndex(index);
                                 setIsCustomExtensionDialogOpen(true);
@@ -1783,7 +1773,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                             <IconButton
                               type="button"
                               variant="ghost"
-                              aria-label={`Remove ${extension.oid}`}
+                              aria-label={`移除 ${extension.oid}`}
                               onClick={() => removeCustomExtension(index)}
                             >
                               <Trash2 className="size-4" />
@@ -1807,7 +1797,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                 }}
               >
                 <Plus className="mr-1 size-4" />
-                Add extension rule
+                添加扩展规则
               </Button>
 
               <CustomExtensionRuleDialog
@@ -1850,8 +1840,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
         {step === 5 && (
           <div className="space-y-8">
             <SectionToggle
-              title="Set maximum validity"
-              description="Cap how long issued certificates can remain valid."
+              title="设置最长有效期"
+              description="限制已签发证书的最长有效期限。"
               enabled={restrictValidity}
               onChange={(enabled) => {
                 setRestrictValidity(enabled);
@@ -1871,7 +1861,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                   name="validity.maxDuration.unit"
                   render={({ field }) => (
                     <Field className="flex-1">
-                      <FieldLabel>Unit</FieldLabel>
+                      <FieldLabel>单位</FieldLabel>
                       <FieldContent>
                         <Select
                           value={field.value}
@@ -1884,10 +1874,10 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent position="popper">
-                            <SelectItem value={CertDurationUnit.HOURS}>Hours</SelectItem>
-                            <SelectItem value={CertDurationUnit.DAYS}>Days</SelectItem>
-                            <SelectItem value={CertDurationUnit.MONTHS}>Months</SelectItem>
-                            <SelectItem value={CertDurationUnit.YEARS}>Years</SelectItem>
+                            <SelectItem value={CertDurationUnit.HOURS}>小时</SelectItem>
+                            <SelectItem value={CertDurationUnit.DAYS}>天</SelectItem>
+                            <SelectItem value={CertDurationUnit.MONTHS}>月</SelectItem>
+                            <SelectItem value={CertDurationUnit.YEARS}>年</SelectItem>
                           </SelectContent>
                         </Select>
                       </FieldContent>
@@ -1898,8 +1888,8 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
             </SectionToggle>
 
             <SectionToggle
-              title="Configure basic constraints"
-              description="Control whether issued certificates can act as a CA. Off allows any."
+              title="配置基本约束"
+              description="控制所签发的证书是否可作为 CA。关闭则允许任何类型。"
               enabled={configureBasicConstraints}
               onChange={(enabled) => {
                 setConfigureBasicConstraints(enabled);
@@ -1912,7 +1902,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                   name="basicConstraints.isCA"
                   render={({ field }) => (
                     <Field>
-                      <FieldLabel>CA certificate (isCA)</FieldLabel>
+                      <FieldLabel>CA 证书 (isCA)</FieldLabel>
                       <FieldContent>
                         <Select
                           value={field.value}
@@ -1928,9 +1918,9 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent position="popper">
-                            <SelectItem value={CertPolicyState.DENIED}>Deny</SelectItem>
-                            <SelectItem value={CertPolicyState.ALLOWED}>Allow</SelectItem>
-                            <SelectItem value={CertPolicyState.REQUIRED}>Require</SelectItem>
+                            <SelectItem value={CertPolicyState.DENIED}>拒绝</SelectItem>
+                            <SelectItem value={CertPolicyState.ALLOWED}>允许</SelectItem>
+                            <SelectItem value={CertPolicyState.REQUIRED}>要求</SelectItem>
                           </SelectContent>
                         </Select>
                       </FieldContent>
@@ -1943,12 +1933,12 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                     name="basicConstraints.maxPathLength"
                     render={({ field }) => (
                       <Field>
-                        <FieldLabel>Maximum path length</FieldLabel>
+                        <FieldLabel>最大路径长度</FieldLabel>
                         <FieldContent>
                           <Input
                             type="number"
                             min={0}
-                            placeholder="Leave empty for no limit"
+                            placeholder="无限制请留空"
                             value={field.value ?? ""}
                             onChange={(e) => {
                               field.onChange(
@@ -1958,7 +1948,7 @@ export const CertificatePolicyWizard = forwardRef<CertificatePolicyWizardHandle,
                             }}
                           />
                           <FieldDescription>
-                            How many sub-CA levels can exist below this certificate.
+                            此证书下允许存在多少级子 CA。
                           </FieldDescription>
                         </FieldContent>
                       </Field>
@@ -2026,13 +2016,13 @@ export const CreatePolicyModal = ({
               </div>
               <div>
                 <div className="flex items-center gap-x-2 text-foreground">
-                  {isEdit ? "Edit Certificate Policy" : "Create Certificate Policy"}
+                  {isEdit ? "编辑证书策略" : "创建证书策略"}
                   <DocumentationLinkBadge href={PkiDocsUrls.settings.policies} />
                 </div>
                 <p className="text-sm leading-4 text-muted">
                   {isEdit
-                    ? `Update configuration for ${policy?.name}`
-                    : "Define comprehensive certificate policies, validation rules, and constraints"}
+                    ? `更新 ${policy?.name} 的配置`
+                    : "定义完整的证书策略、校验规则和约束条件"}
                 </p>
               </div>
             </div>
@@ -2043,7 +2033,7 @@ export const CreatePolicyModal = ({
           <div className="flex min-h-0 flex-1 overflow-hidden">
             <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
               <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                Setup steps
+                设置步骤
               </p>
               <Stepper
                 activeStep={step}
@@ -2080,11 +2070,11 @@ export const CreatePolicyModal = ({
               <div className="mb-auto">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                    Step {step + 1} · {currentStep.rightLabel}
+                    步骤 {step + 1} · {currentStep.rightLabel}
                   </p>
                   <DocumentationLinkBadge href={PkiDocsUrls.settings.policies} />
                 </div>
-                <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+                <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {currentStep.rightDescription}
                 </p>
@@ -2096,11 +2086,11 @@ export const CreatePolicyModal = ({
             <span className="text-xs text-muted" />
             <div className="flex items-center gap-3">
               <span className="text-xs text-muted">
-                Step {step + 1} of {STEPS.length}
+                步骤 {step + 1} 共 {STEPS.length}
               </span>
               {step > 0 && (
                 <Button type="button" variant="outline" onClick={goBack}>
-                  Back
+                  返回
                 </Button>
               )}
               {isLast ? (
@@ -2112,11 +2102,11 @@ export const CreatePolicyModal = ({
                   isDisabled={isSubmitting}
                   onClick={handleSubmit}
                 >
-                  {isEdit ? "Save Changes" : "Create Policy"}
+                  {isEdit ? "保存更改" : "创建策略"}
                 </Button>
               ) : (
                 <Button key="continue-cta" type="button" variant="project" onClick={goNext}>
-                  Continue
+                  继续
                 </Button>
               )}
             </div>

@@ -29,7 +29,7 @@ import { slugSchema } from "@app/lib/schemas";
 
 const schema = z
   .object({
-    name: z.string().min(1, "Name required"),
+    name: z.string().min(1, "名称为必填项"),
     description: z.string(),
     slug: slugSchema({ min: 1 })
   })
@@ -86,7 +86,7 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
     });
     handlePopUpToggle("role", false);
     createNotification({
-      text: `Project role "${name}" created`,
+      text: `已创建项目角色“${name}”`,
       type: "success"
     });
     reset();
@@ -110,9 +110,9 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
           className="flex min-h-0 flex-1 flex-col"
         >
           <SheetHeader>
-            <SheetTitle>Create Role</SheetTitle>
+            <SheetTitle>创建角色</SheetTitle>
             <SheetDescription>
-              Create a custom project role. You can configure its permissions after creation.
+              创建自定义项目角色。创建后可配置其权限。
             </SheetDescription>
           </SheetHeader>
           <div className="flex min-h-0 thin-scrollbar flex-1 flex-col overflow-y-auto p-4">
@@ -122,11 +122,11 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 name="name"
                 render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor="create-project-role-name">Name</FieldLabel>
+                    <FieldLabel htmlFor="create-project-role-name">名称</FieldLabel>
                     <Input
                       {...field}
                       id="create-project-role-name"
-                      placeholder="Billing Team"
+                      placeholder="账单团队"
                       autoComplete="off"
                       data-1p-ignore
                       isError={Boolean(error)}
@@ -148,11 +148,11 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 name="slug"
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor="create-project-role-slug">Slug</FieldLabel>
+                    <FieldLabel htmlFor="create-project-role-slug">标识</FieldLabel>
                     <Input
                       {...field}
                       id="create-project-role-slug"
-                      placeholder="billing"
+                      placeholder="账单"
                       autoComplete="off"
                       data-1p-ignore
                       isError={Boolean(error)}
@@ -166,11 +166,11 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
                 name="description"
                 render={({ field, fieldState: { error } }) => (
                   <Field data-invalid={Boolean(error)}>
-                    <FieldLabel htmlFor="create-project-role-description">Description</FieldLabel>
+                    <FieldLabel htmlFor="create-project-role-description">描述</FieldLabel>
                     <Input
                       {...field}
                       id="create-project-role-description"
-                      placeholder="Manage billing settings"
+                      placeholder="管理账单设置"
                       autoComplete="off"
                       data-1p-ignore
                       isError={Boolean(error)}
@@ -184,11 +184,11 @@ export const RoleModal = ({ popUp, handlePopUpToggle }: Props) => {
           <SheetFooter className="justify-end border-t">
             <SheetClose asChild>
               <Button variant="ghost" isDisabled={isSubmitting}>
-                Cancel
+                取消
               </Button>
             </SheetClose>
             <Button type="submit" variant={scopeVariant} isPending={isSubmitting}>
-              Create Role
+              创建角色
             </Button>
           </SheetFooter>
         </form>

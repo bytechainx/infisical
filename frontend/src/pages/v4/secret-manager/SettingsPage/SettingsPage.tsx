@@ -40,7 +40,7 @@ export const SettingsPage = () => {
       key: "tab-workflow-integrations",
       name: "Workflow integrations",
       description:
-        "Send access request, secret approval and secret sync error notifications to Slack or Microsoft Teams.",
+        "将访问请求、密钥审批及密钥同步错误通知发送至 Slack 或 Microsoft Teams。",
       Body: WorkflowIntegrationsSettings
     },
     { key: "tab-project-webhooks", name: "Webhooks", Body: WebhooksSettings },
@@ -54,7 +54,7 @@ export const SettingsPage = () => {
       actions={
         <Button variant="ghost" iconRight="chev-right" asChild>
           <Link {...go.link(orgHref(orgId, "/settings?selectedTab=tab-org-general"))}>
-            {organization.isSubOrganization ? "Sub-org settings" : "Org settings"}
+            {organization.isSubOrganization ? "子组织设置" : "组织设置"}
           </Link>
         </Button>
       }

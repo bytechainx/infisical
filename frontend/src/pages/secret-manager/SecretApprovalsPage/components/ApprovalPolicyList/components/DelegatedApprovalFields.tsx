@@ -74,13 +74,13 @@ const DelegatedApprovalConnectionField = ({
           <Combobox
             modal
             isClearable={false}
-            aria-label="App connection"
+            aria-label="应用连接"
             isLoading={isPending}
             isError={Boolean(error)}
             value={connections.find((connection) => connection.id === value) ?? null}
             onValueChange={(connection) => onChange(connection.id)}
             options={connections}
-            placeholder="Select an app connection..."
+            placeholder="选择应用连接..."
             getOptionLabel={(connection) => connection.name}
             getOptionValue={(connection) => connection.id}
             renderOption={(connection) => <AppConnectionOptionContent data={connection} />}
@@ -88,14 +88,13 @@ const DelegatedApprovalConnectionField = ({
           />
           {value && (
             <FieldDescription>
-              Infisical uses this connection to send requests to {providerName}.
+              Infisical 使用此连接向以下目标发送请求 {providerName}.
             </FieldDescription>
           )}
           {!isPending && !connections.length && !connectionCreation && (
             <p className="flex items-center gap-1.5 text-xs text-warning">
               <InfoIcon className="size-3.5 shrink-0" />
-              You do not have access to any {APP_CONNECTION_MAP[app].name} Connections. Contact an
-              admin to create one.
+              您无权访问任何 {APP_CONNECTION_MAP[app].name} 连接。请联系管理员创建。
             </p>
           )}
           <FieldError errors={[error]} />
@@ -139,7 +138,7 @@ export const DelegatedApprovalFields = ({ control, watch, setValue }: Props) => 
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Provider <span className="text-danger">*</span>
+              提供商 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <Select
@@ -152,8 +151,8 @@ export const DelegatedApprovalFields = ({ control, watch, setValue }: Props) => 
                   )
                 }
               >
-                <SelectTrigger aria-label="Provider" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a provider..." />
+                <SelectTrigger aria-label="提供商" className="w-full" isError={Boolean(error)}>
+                  <SelectValue placeholder="选择提供程序..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {options.map((option) => (
@@ -178,7 +177,7 @@ export const DelegatedApprovalFields = ({ control, watch, setValue }: Props) => 
       <Field>
         <div className="flex items-center justify-between gap-3">
           <FieldLabel>
-            App Connection <span className="text-danger">*</span>
+            应用连接 <span className="text-danger">*</span>
           </FieldLabel>
           {selectedOption && (
             <DocumentationLinkBadge
@@ -200,15 +199,15 @@ export const DelegatedApprovalFields = ({ control, watch, setValue }: Props) => 
               <Combobox
                 isDisabled
                 isClearable={false}
-                aria-label="App connection"
+                aria-label="应用连接"
                 value={null}
                 onValueChange={() => {}}
                 options={[]}
-                placeholder="Select an app connection..."
+                placeholder="选择应用连接..."
                 getOptionLabel={() => ""}
                 getOptionValue={() => ""}
               />
-              <FieldDescription>Select a provider first.</FieldDescription>
+              <FieldDescription>请先选择提供程序。</FieldDescription>
             </>
           )}
         </FieldContent>
@@ -218,15 +217,13 @@ export const DelegatedApprovalFields = ({ control, watch, setValue }: Props) => 
           <Separator />
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <p className="text-sm font-medium text-foreground">{selectedOption.name} Setup</p>
+              <p className="text-sm font-medium text-foreground">{selectedOption.name} 设置</p>
               <DocumentationLinkBadge
                 href={DELEGATED_APPROVAL_DOCS_MAP[selectedOption.type].setup}
               />
             </div>
             <p className="text-xs text-muted">
-              {selectedOption.name} must be configured in order to act as an external approval
-              system. Ensure that you have installed the Infisical {selectedOption.name} App before
-              you continue.
+              {selectedOption.name} 必须先进行配置，才能用作外部审批系统。请确保您已安装 Infisical {selectedOption.name} 应用，然后再继续。
             </p>
           </div>
         </>

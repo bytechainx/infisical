@@ -70,21 +70,21 @@ export const MfaMethodsCard = () => {
   const handleRemoveTotp = () => removeTotp(() => setIsRemoveTotpOpen(false));
 
   return (
-    <section aria-label="Two-factor authentication methods">
+    <section aria-label="双因素认证方式">
       <div className="divide-y divide-border">
         <MethodRow
           icon={MFA_METHOD_ICONS[MfaMethod.EMAIL]}
           title={MFA_METHOD_LABELS[MfaMethod.EMAIL]}
           description={
             isEmailMfaAvailable
-              ? "Receive one-time codes at your account email address to complete sign-in."
-              : "Unavailable because SMTP is not configured for this instance. Use an authenticator app or passkey instead."
+              ? "通过您的账户电子邮件地址接收一次性验证码以完成登录。"
+              : "不可用，因为此实例尚未配置 SMTP。请改用身份验证器应用或通行密钥。"
           }
           badge={
             isEmailMfaAvailable ? (
-              <Badge variant="success">Configured</Badge>
+              <Badge variant="success">已配置</Badge>
             ) : (
-              <Badge variant="neutral">Unavailable</Badge>
+              <Badge variant="neutral">不可用</Badge>
             )
           }
           action={null}
@@ -93,22 +93,22 @@ export const MfaMethodsCard = () => {
         <MethodRow
           icon={MFA_METHOD_ICONS[MfaMethod.TOTP]}
           title={MFA_METHOD_LABELS[MfaMethod.TOTP]}
-          description="Use a TOTP authenticator app to get one-time codes when prompted at sign-in."
+          description="使用 TOTP 身份验证器应用，在登录提示时获取一次性验证码。"
           badge={
             isTotpConfigured ? (
-              <Badge variant="success">Configured</Badge>
+              <Badge variant="success">已配置</Badge>
             ) : (
-              <Badge variant="neutral">None</Badge>
+              <Badge variant="neutral">无</Badge>
             )
           }
           action={
             isTotpConfigured ? (
               <Button variant="outline" size="sm" onClick={() => setIsRemoveTotpOpen(true)}>
-                Remove
+                移除
               </Button>
             ) : (
               <Button variant="outline" size="sm" onClick={() => setSetupMethod(MfaMethod.TOTP)}>
-                Set up
+                设置
               </Button>
             )
           }
@@ -116,18 +116,18 @@ export const MfaMethodsCard = () => {
 
         <MethodRow
           icon={MFA_METHOD_ICONS[MfaMethod.WEBAUTHN]}
-          title="Passkeys"
-          description="Passkeys use Face ID, Touch ID, a security key, or your device to sign in."
+          title="通行密钥"
+          description="通行密钥使用 Face ID、Touch ID、安全密钥或您的设备进行登录。"
           badge={
             passkeyCount > 0 ? (
-              <Badge variant="success">{`${passkeyCount} registered`}</Badge>
+              <Badge variant="success">{`${passkeyCount} 已注册`}</Badge>
             ) : (
-              <Badge variant="neutral">None</Badge>
+              <Badge variant="neutral">无</Badge>
             )
           }
           action={
             <Button variant="outline" size="sm" onClick={() => setIsPasskeyManagerOpen(true)}>
-              Manage
+              管理
             </Button>
           }
         />
@@ -147,13 +147,13 @@ export const MfaMethodsCard = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove authenticator app?</AlertDialogTitle>
+            <AlertDialogTitle>移除身份验证器应用？</AlertDialogTitle>
             <AlertDialogDescription>
-              You&apos;ll need to set it up again to use it as a second factor.
+              您需要重新设置才能将其用作第二因素。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isRemovingTotp}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isRemovingTotp}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={isRemovingTotp}
@@ -162,7 +162,7 @@ export const MfaMethodsCard = () => {
                 handleRemoveTotp();
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

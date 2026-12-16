@@ -98,7 +98,7 @@ export const CertificateWizardSheet = ({
           <form onSubmit={(e) => e.preventDefault()} className="flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 overflow-hidden">
               <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
-                <p className="mb-5 text-xs font-medium text-muted">Setup Steps</p>
+                <p className="mb-5 text-xs font-medium text-muted">设置步骤</p>
                 <Stepper
                   activeStep={activeStep}
                   orientation="vertical"
@@ -124,14 +124,14 @@ export const CertificateWizardSheet = ({
                   <div className="mb-auto">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-medium text-muted">
-                        Step {activeStep + 1} · {step.rightLabel ?? step.name}
+                        步骤 {activeStep + 1} · {step.rightLabel ?? step.name}
                       </p>
                       {docsHref && <DocumentationLinkBadge href={docsHref} />}
                     </div>
                     {step.rightDescription && (
                       <>
                         <p className="mt-4 text-sm font-semibold text-foreground">
-                          What this step does
+                          此步骤的作用
                         </p>
                         <p className="mt-2 text-sm leading-relaxed text-muted">
                           {step.rightDescription}
@@ -145,11 +145,11 @@ export const CertificateWizardSheet = ({
 
             <SheetFooter className="shrink-0 items-center justify-end border-t px-6">
               <span className="text-xs text-muted">
-                Step {activeStep + 1} of {steps.length}
+                步骤 {activeStep + 1} 共 {steps.length}
               </span>
               {activeStep > 0 && (
                 <Button type="button" variant="outline" onClick={onBack}>
-                  Back
+                  返回
                 </Button>
               )}
               {isLastStep ? (
@@ -170,7 +170,7 @@ export const CertificateWizardSheet = ({
                   isDisabled={isContinueDisabled}
                   onClick={onContinue}
                 >
-                  Continue
+                  继续
                 </Button>
               )}
             </SheetFooter>

@@ -18,12 +18,12 @@ export const DeleteProxiedServiceModal = ({ proxiedService, isOpen, onOpenChange
     try {
       await deleteProxiedService.mutateAsync({ serviceId: proxiedService.id });
       createNotification({
-        text: `Successfully deleted proxied service "${proxiedService.name}"`,
+        text: `已成功删除代理服务“${proxiedService.name}”`,
         type: "success"
       });
       onOpenChange(false);
     } catch {
-      createNotification({ text: "Failed to delete proxied service", type: "error" });
+      createNotification({ text: "删除代理服务失败", type: "error" });
     }
   };
 
@@ -31,8 +31,8 @@ export const DeleteProxiedServiceModal = ({ proxiedService, isOpen, onOpenChange
     <ConfirmationAlertDialog
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      title={`Delete "${proxiedService.name}"`}
-      description="The agent proxy will stop brokering credentials for this service. This cannot be undone."
+      title={`删除“${proxiedService.name}”`}
+      description="Agent 代理将停止为此服务中转凭据。此操作无法撤销。"
       confirmKey={proxiedService.name}
       isPending={deleteProxiedService.isPending}
       onConfirm={handleDelete}

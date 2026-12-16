@@ -79,11 +79,11 @@ export const RelayDeployCommandContent = ({
           label={label("Install service")}
           isCopyable={!isExpired}
         />
-        <CodeBlock value={startServiceCommand} label="Start service" />
+        <CodeBlock value={startServiceCommand} label="启动服务" />
       </TabsContent>
       {authMethod === "aws" && (
         <p className="text-xs text-muted">
-          Requires AWS credentials matching the configured allowlist.
+          需要与已配置的允许列表匹配的 AWS 凭据。
         </p>
       )}
     </div>

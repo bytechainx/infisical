@@ -4,10 +4,10 @@ import { PamSessionStatus } from "@app/hooks/api/pam";
 
 const STATUS: Record<PamSessionStatus, { label: string; tone: "soft" | "ok" | "outline" | "bad" }> =
   {
-    [PamSessionStatus.Starting]: { label: "Starting", tone: "soft" },
-    [PamSessionStatus.Active]: { label: "Active", tone: "ok" },
-    [PamSessionStatus.Ended]: { label: "Ended", tone: "outline" },
-    [PamSessionStatus.Terminated]: { label: "Terminated", tone: "bad" }
+    [PamSessionStatus.Starting]: { label: "正在启动", tone: "soft" },
+    [PamSessionStatus.Active]: { label: "启用", tone: "ok" },
+    [PamSessionStatus.Ended]: { label: "已结束", tone: "outline" },
+    [PamSessionStatus.Terminated]: { label: "已终止", tone: "bad" }
   };
 
 export const SessionStatus = ({ status }: { status: PamSessionStatus }) => {

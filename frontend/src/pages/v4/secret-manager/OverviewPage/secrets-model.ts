@@ -155,13 +155,13 @@ export const setEnvironmentOptions = (options: readonly { value: string; label: 
   environments.splice(0, environments.length, ...options);
 };
 export const resourceKinds: { value: ResourceKind; label: string }[] = [
-  { value: "folder", label: "Folders" },
-  { value: "secret", label: "Secrets" },
-  { value: "import", label: "Imports" },
-  { value: "dynamic", label: "Dynamic secrets" },
-  { value: "rotation", label: "Secret rotations" },
-  { value: "honey", label: "Honey tokens" },
-  { value: "proxy", label: "Proxied services" }
+  { value: "folder", label: "文件夹" },
+  { value: "secret", label: "密钥" },
+  { value: "import", label: "导入" },
+  { value: "dynamic", label: "动态密钥" },
+  { value: "rotation", label: "密钥轮换" },
+  { value: "honey", label: "蜜罐令牌" },
+  { value: "proxy", label: "代理服务" }
 ];
 export const scopeMatches = (resource: Scope, scope: Scope) =>
   resource.project === scope.project &&

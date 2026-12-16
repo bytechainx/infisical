@@ -60,7 +60,7 @@ export const SelectImportFromPlatformModal = ({ isOpen, onToggle }: Props) => {
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {wizardStep === WizardSteps.SelectPlatform && (
-            <DialogDescription>Select a platform to import from</DialogDescription>
+            <DialogDescription>选择要从其导入的平台</DialogDescription>
           )}
         </DialogHeader>
         {wizardStep === WizardSteps.SelectPlatform && (
@@ -84,7 +84,7 @@ export const SelectImportFromPlatformModal = ({ isOpen, onToggle }: Props) => {
               >
                 <img
                   src={platform.image}
-                  alt={`${platform.title} logo`}
+                  alt={`${platform.title} 徽标`}
                   style={{ width: platform.size }}
                 />
                 <div className="text-center text-sm whitespace-pre-wrap text-foreground">

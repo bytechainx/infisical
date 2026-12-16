@@ -29,10 +29,10 @@ import { GatewayPicker } from "./gateway-picker";
 export type NetworkingAuthMethod = "aws" | "gcp" | "kubernetes" | "token";
 
 export const NETWORKING_AUTH_METHOD_OPTIONS: { value: NetworkingAuthMethod; label: string }[] = [
-  { value: "token", label: "Token Auth" },
-  { value: "aws", label: "AWS Auth" },
-  { value: "gcp", label: "GCP Auth" },
-  { value: "kubernetes", label: "Kubernetes Auth" }
+  { value: "token", label: "令牌认证" },
+  { value: "aws", label: "AWS 认证" },
+  { value: "gcp", label: "GCP 认证" },
+  { value: "kubernetes", label: "Kubernetes 认证" }
 ];
 
 const METHOD_ICONS: Partial<Record<NetworkingAuthMethod, string>> = {
@@ -49,13 +49,13 @@ const methodMedia = (method: NetworkingAuthMethod) =>
   );
 
 const GCP_AUTH_TYPE_OPTIONS = [
-  { value: "gce", label: "GCP ID token auth (recommended)" },
-  { value: "iam", label: "GCP IAM auth" }
+  { value: "gce", label: "GCP ID Token 认证（推荐）" },
+  { value: "iam", label: "GCP IAM 认证" }
 ];
 
 const REVIEW_MODE_OPTIONS = [
-  { value: "gateway", label: "Gateway as reviewer" },
-  { value: "api", label: "Manual token reviewer JWT (API)" }
+  { value: "gateway", label: "网关作为审核者" },
+  { value: "api", label: "手动令牌审核者 JWT (API)" }
 ];
 
 const schema = z
@@ -250,9 +250,9 @@ const HintField = ({
       <Inline gap={4} wrap={false}>
         <FieldLabel htmlFor={id}>
           {label}
-          {optional && " (optional)"}
+          {optional && "（可选）"}
         </FieldLabel>
-        {hint && <InfoTip content={hint} label={`About ${label.toLowerCase()}`} />}
+        {hint && <InfoTip content={hint} label={`关于 ${label.toLowerCase()}`} />}
       </Inline>
       {control}
       {error ? (
@@ -422,7 +422,7 @@ export const NetworkingAuthMethodForm = ({
           render={({ field }) => (
             <Gate allowed={!disabledReason} reason={disabledReason}>
               <Select
-                label="Authentication method"
+                label="认证方式"
                 value={field.value}
                 onValueChange={field.onChange}
                 disabled={locked}
@@ -453,11 +453,11 @@ export const NetworkingAuthMethodForm = ({
               name="gcpAuthType"
               render={({ field }) => (
                 <HintField
-                  label="Type"
+                  label="类型"
                   hint="GCP ID token auth reads an identity token from the instance metadata server, which covers Compute Engine VMs and GKE workload identity. GCP IAM auth signs a token through the IAM Credentials API, for hosts outside Compute Engine."
                 >
                   <Select
-                    label="Type"
+                    label="类型"
                     value={field.value}
                     options={GCP_AUTH_TYPE_OPTIONS}
                     disabled={locked}
@@ -489,8 +489,8 @@ export const NetworkingAuthMethodForm = ({
             )}
             <FieldDescription>
               {gcpAuthType === "gce"
-                ? "At least one of allowed service account emails or allowed projects must be set."
-                : "Allowed service account emails must be set."}
+                ? "必须至少设置允许的服务账户邮箱或允许的项目之一。"
+                : "必须设置允许的服务账户邮箱。"}
             </FieldDescription>
           </>
         )}
@@ -502,18 +502,18 @@ export const NetworkingAuthMethodForm = ({
               name="gatewayId"
               render={({ field, fieldState: { error } }) => (
                 <HintField
-                  label="Gateway"
+                  label="网关"
                   optional
                   error={error?.message}
                   description={
                     isPoolRequired
-                      ? "Your organization requires gateway pools. You can still select an individual gateway here, but only with Gateway as reviewer, because a pool can't perform the review."
+                      ? "您的组织要求使用网关池。您仍可在此选择单个网关，但仅限将网关作为审核者，因为网关池无法执行审核。"
                       : undefined
                   }
                   hint="Routes the TokenReview through an existing gateway, for clusters whose API server Infisical cannot reach. It must be a different gateway that is already enrolled and connected, since a gateway cannot vouch for itself."
                 >
                   <GatewayPicker
-                    label="Gateway"
+                    label="网关"
                     value={{ gatewayId: field.value || null, gatewayPoolId: gatewayPoolId || null }}
                     onChange={(next) => {
                       setValue("gatewayId", next.gatewayId ?? "", { shouldDirty: true });
@@ -550,12 +550,12 @@ export const NetworkingAuthMethodForm = ({
                 name="tokenReviewMode"
                 render={({ field, fieldState: { error } }) => (
                   <HintField
-                    label="Review mode"
+                    label="审核模式"
                     error={error?.message}
                     hint="Who performs the TokenReview. Gateway as reviewer has the gateway do it with its own service account, which needs no host or reviewer token but requires that gateway to run as a pod in the cluster. Manual token reviewer JWT has Infisical do it, tunnelling through the gateway to the host below."
                   >
                     <Select
-                      label="Review mode"
+                      label="审核模式"
                       value={field.value}
                       disabled={locked}
                       options={REVIEW_MODE_OPTIONS.map((option) => ({
@@ -623,13 +623,13 @@ export const NetworkingAuthMethodForm = ({
                   render={({ field }) => (
                     <Inline gap={4} wrap={false}>
                       <Switch
-                        label="Verify TLS certificate"
+                        label="验证 TLS 证书"
                         checked={field.value}
                         onChange={field.onChange}
                         disabled={locked}
                       />
                       <InfoTip
-                        label="About verify TLS certificate"
+                        label="关于验证 TLS 证书"
                         content={
                           <Paragraphs>
                             {[
@@ -648,7 +648,7 @@ export const NetworkingAuthMethodForm = ({
                     name="caCertificate"
                     render={({ field, fieldState: { error } }) => (
                       <HintField
-                        label="CA certificate"
+                        label="CA 证书"
                         optional
                         error={error?.message}
                         hint="The PEM-encoded CA certificate that issued the Kubernetes API server's TLS certificate. Needed whenever the server uses a certificate the system trust store does not recognise, which is the usual case for a cluster CA."
@@ -669,7 +669,7 @@ export const NetworkingAuthMethodForm = ({
                   name="tokenReviewerJwt"
                   render={({ field, fieldState: { error } }) => (
                     <HintField
-                      label="Token reviewer JWT"
+                      label="令牌审查 JWT"
                       optional
                       error={error?.message}
                       hint="Optional JWT token for accessing the Kubernetes TokenReview API. If provided, this long-lived token is used to validate service account tokens during authentication. If omitted, the gateway's own JWT is used instead, which requires the gateway to have the system:auth-delegator ClusterRole binding. A stored token is never shown again, so Reset is the only way to replace or remove one. Resetting is also required to change the Kubernetes host, since a stored token is never sent to a different host."
@@ -688,7 +688,7 @@ export const NetworkingAuthMethodForm = ({
                               setValue("resetTokenReviewerJwt", true, { shouldDirty: true })
                             }
                           >
-                            Reset
+                            重置
                           </Button>
                         </Inline>
                       ) : (
@@ -716,7 +716,7 @@ export const NetworkingAuthMethodForm = ({
               disabledReason={isSaving ? "Wait for the update to finish" : undefined}
               onClick={() => reset()}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -724,7 +724,7 @@ export const NetworkingAuthMethodForm = ({
               loading={isSaving}
               disabledReason={disabledReason}
             >
-              Update
+              更新
             </Button>
           </Inline>
         )}

@@ -53,11 +53,11 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.clientId",
-            label: "Client ID",
+            label: "客户端 ID",
             mono: true,
             placeholder: "YrBDnQYLevSe40PJ"
           },
-          { name: "credentials.clientSecret", label: "Client secret", kind: "secret" }
+          { name: "credentials.clientSecret", label: "客户端密钥", kind: "secret" }
         ]
       }
     ]
@@ -74,13 +74,13 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             optional: true,
             placeholder: "https://app.windmill.dev",
-            description: "Leave empty for Windmill Cloud."
+            description: "使用 Windmill Cloud 请留空。"
           },
-          { name: "credentials.accessToken", label: "Access token", kind: "secret" }
+          { name: "credentials.accessToken", label: "访问令牌", kind: "secret" }
         ]
       }
     ]
@@ -94,7 +94,7 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         value: ChecklyConnectionMethod.ApiKey,
         label: methodLabel(ChecklyConnectionMethod.ApiKey),
         credentials: { apiKey: "" },
-        fields: [{ name: "credentials.apiKey", label: "Service API key", kind: "secret" }]
+        fields: [{ name: "credentials.apiKey", label: "服务 API 密钥", kind: "secret" }]
       }
     ]
   },
@@ -110,17 +110,17 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://bw255.us1.dbt.com"
           },
           {
             name: "credentials.accountId",
-            label: "Account ID",
+            label: "账户 ID",
             mono: true,
             placeholder: "70471823527642"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -137,9 +137,9 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.apiKey",
-            label: "Provisioning API key",
+            label: "置备 API 密钥",
             kind: "secret",
-            description: "Used to manage OpenRouter API keys."
+            description: "用于管理 OpenRouter API 密钥。"
           }
         ]
       }
@@ -157,9 +157,9 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.apiKey",
-            label: "Admin API key",
+            label: "管理员 API 密钥",
             kind: "secret",
-            description: "Used to manage OpenAI API keys."
+            description: "用于管理 OpenAI API 密钥。"
           }
         ]
       }
@@ -174,7 +174,7 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         value: AnthropicConnectionMethod.ApiKey,
         label: methodLabel(AnthropicConnectionMethod.ApiKey),
         credentials: { apiKey: "" },
-        fields: [{ name: "credentials.apiKey", label: "API key", kind: "secret" }]
+        fields: [{ name: "credentials.apiKey", label: "API 密钥", kind: "secret" }]
       }
     ]
   },
@@ -190,10 +190,10 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
             description:
-              "Create one in incident.io under Settings > API keys, with the View on-call resources permission."
+              "在 incident.io 的 Settings > API keys 下创建一个，并授予 View on-call resources 权限。"
           }
         ]
       }
@@ -211,10 +211,10 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
             description:
-              "Create one in Linear under Settings > Account > Security & Access, with the Read permission."
+              "在 Linear 的 Settings > Account > Security & Access 下创建一个，并授予 Read 权限。"
           }
         ]
       }
@@ -232,10 +232,10 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
             placeholder: "cog_...",
-            description: "A service-user credential with the ManageOrgSecrets permission."
+            description: "具有 ManageOrgSecrets 权限的服务用户凭据。"
           }
         ]
       }
@@ -253,7 +253,7 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.personalAccessToken",
-            label: "Personal access token",
+            label: "个人访问令牌",
             kind: "secret"
           }
         ]
@@ -268,7 +268,7 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
       {
         value: DatadogConnectionMethod.Token,
         label: methodLabel(DatadogConnectionMethod.Token),
-        description: "Recommended.",
+        description: "推荐。",
         credentials: { url: "", token: "" },
         fields: [
           {
@@ -277,7 +277,7 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
             mono: true,
             placeholder: "https://api.datadoghq.com"
           },
-          { name: "credentials.token", label: "Service access token", kind: "secret" }
+          { name: "credentials.token", label: "服务访问令牌", kind: "secret" }
         ]
       },
       {
@@ -291,8 +291,8 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
             mono: true,
             placeholder: "https://api.datadoghq.com"
           },
-          { name: "credentials.apiKey", label: "API key", kind: "secret" },
-          { name: "credentials.applicationKey", label: "Application key", kind: "secret" }
+          { name: "credentials.apiKey", label: "API 密钥", kind: "secret" },
+          { name: "credentials.applicationKey", label: "应用密钥", kind: "secret" }
         ]
       }
     ]
@@ -309,13 +309,13 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             optional: true,
             placeholder: "https://api.trigger.dev",
-            description: "Leave empty for Trigger.dev Cloud."
+            description: "使用 Trigger.dev Cloud 请留空。"
           },
-          { name: "credentials.apiKey", label: "Personal access token", kind: "secret" }
+          { name: "credentials.apiKey", label: "个人访问令牌", kind: "secret" }
         ]
       }
     ]
@@ -332,11 +332,11 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://rundeck.example.com"
           },
-          { name: "credentials.apiToken", label: "API token", kind: "secret" }
+          { name: "credentials.apiToken", label: "API 令牌", kind: "secret" }
         ]
       }
     ]
@@ -353,11 +353,11 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://litellm.example.com"
           },
-          { name: "credentials.apiKey", label: "API key", kind: "secret" }
+          { name: "credentials.apiKey", label: "API 密钥", kind: "secret" }
         ]
       }
     ]
@@ -372,8 +372,8 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         label: methodLabel(FireworksConnectionMethod.ApiKey),
         credentials: { accountId: "", apiKey: "" },
         fields: [
-          { name: "credentials.accountId", label: "Account ID", mono: true },
-          { name: "credentials.apiKey", label: "API key", kind: "secret" }
+          { name: "credentials.accountId", label: "账户 ID", mono: true },
+          { name: "credentials.apiKey", label: "API 密钥", kind: "secret" }
         ]
       }
     ]
@@ -390,10 +390,10 @@ export const SERVICE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset>
         fields: [
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
             description:
-              "Create one in Daytona under Settings > API keys, with the manage:secrets permission. It decides which Daytona organization secrets are synced to."
+              "在 Daytona 的 Settings > API keys 下创建一个，并授予 manage:secrets 权限。它将决定密钥同步到哪个 Daytona 组织。"
           }
         ]
       }

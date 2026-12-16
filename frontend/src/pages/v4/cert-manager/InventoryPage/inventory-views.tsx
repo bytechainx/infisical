@@ -162,7 +162,7 @@ const SaveViewDialog = ({
       <MultiStep
         variant="dialog"
         completeVariant="accent"
-        title="Save as view"
+        title="另存为视图"
         open
         onOpenChange={(next) => {
           if (next || create.isPending) return;
@@ -172,11 +172,11 @@ const SaveViewDialog = ({
         onComplete={submit}
         steps={[
           {
-            title: "View",
+            title: "查看",
             disabledReason: name.trim() ? undefined : "Enter a name",
             content: (
               <Stack gap={16}>
-                <Field label="Name">
+                <Field label="名称">
                   <Input
                     value={name}
                     maxLength={255}
@@ -185,7 +185,7 @@ const SaveViewDialog = ({
                 </Field>
                 <Switch
                   layout="row"
-                  label="Share with team"
+                  label="与团队共享"
                   checked={isShared}
                   onCheckedChange={setIsShared}
                 />
@@ -196,7 +196,7 @@ const SaveViewDialog = ({
       />
       <DiscardChangesAlertDialog
         {...discardDialogProps}
-        description="The view name will be lost."
+        description="视图名称将会丢失。"
       />
     </>
   );
@@ -216,15 +216,15 @@ const DeleteViewDialog = ({
     <AlertDialog open={Boolean(view)} onOpenChange={(next) => !next && onClose()}>
       <AlertDialogContent tone="danger" pending={remove.isPending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${view?.name ?? "view"}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${view?.name ?? "view"}？`}</AlertDialogTitle>
           <AlertDialogDescription>
             {view?.isShared
-              ? "It is removed for everyone on the team. You can't undo this."
-              : "You can't undo this."}
+              ? "它将为团队中的所有人移除。此操作无法撤销。"
+              : "此操作无法撤销。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -241,7 +241,7 @@ const DeleteViewDialog = ({
               onClose();
             }}
           >
-            Delete view
+            删除视图
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -354,7 +354,7 @@ export const useInventoryViewBand = ({
     ...(can(ProjectPermissionActions.Edit)
       ? [
           {
-            label: entry.isShared ? `Make ${entry.name} personal` : `Share ${entry.name} with team`,
+            label: entry.isShared ? `将 ${entry.name} 设为个人` : `与团队共享 ${entry.name}`,
             icon: entry.isShared ? ("lock" as const) : ("users" as const),
             onSelect: () => toggleShare(entry)
           }
@@ -363,7 +363,7 @@ export const useInventoryViewBand = ({
     ...(can(ProjectPermissionActions.Delete)
       ? [
           {
-            label: `Delete ${entry.name}`,
+            label: `删除 ${entry.name}`,
             icon: "trash" as const,
             variant: "destructive" as const,
             onSelect: () => setDeleting(entry)
@@ -399,12 +399,12 @@ export const useInventoryViewBand = ({
           edited={edited}
           style={{ maxWidth: 320 }}
         >
-          {active?.name ?? "Views"}
+          {active?.name ?? "查看次数"}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" style={{ maxWidth: 360 }}>
         <DropdownMenuRadioGroup value={activeViewId ?? ""} onValueChange={select}>
-          <DropdownMenuLabel>System views</DropdownMenuLabel>
+          <DropdownMenuLabel>系统视图</DropdownMenuLabel>
           {systemViews.map((entry) => (
             <DropdownMenuRadioItem key={entry.id} value={entry.id}>
               {entry.name}
@@ -418,7 +418,7 @@ export const useInventoryViewBand = ({
   );
 
   const saveAction = owned ? (
-    <ButtonGroup label="Save view">
+    <ButtonGroup label="保存视图">
       <Button
         variant="outline"
 
@@ -426,24 +426,24 @@ export const useInventoryViewBand = ({
         disabledReason={can(ProjectPermissionActions.Edit) ? undefined : RESTRICTED}
         onClick={() => saveOwned(owned)}
       >
-        Save view
+        保存视图
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" icon="chev-down" iconOnly>
-            More save options
+            更多保存选项
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem disabledReason={saveReason} onSelect={() => setSaving(true)}>
-            Save as new view
+            另存为新视图
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </ButtonGroup>
   ) : (
     <Button variant="outline" disabledReason={saveReason} onClick={() => setSaving(true)}>
-      Save as view
+      另存为视图
     </Button>
   );
 

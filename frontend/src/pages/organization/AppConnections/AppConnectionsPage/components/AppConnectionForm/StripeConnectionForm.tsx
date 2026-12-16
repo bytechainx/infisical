@@ -128,21 +128,19 @@ export const StripeConnectionForm = ({ appConnection, projectId }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Stripe].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Stripe].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(StripeConnectionMethod).map((method) => {
@@ -161,10 +159,10 @@ export const StripeConnectionForm = ({ appConnection, projectId }: Props) => {
 
         {!isLoading && isMissingConfig && (
           <p className="mb-4 text-sm text-danger">
-            Environment variables have not been configured.{" "}
+            尚未配置环境变量。{" "}
             {isInfisicalCloud()
-              ? "Please contact Infisical."
-              : "See Docs to configure Stripe Connections."}
+              ? "请联系 Infisical。"
+              : "查看文档以配置 Stripe 连接。"}
           </p>
         )}
 
@@ -183,7 +181,7 @@ export const StripeConnectionForm = ({ appConnection, projectId }: Props) => {
             onClick={onCancel}
             isDisabled={isSubmitting || isRedirecting}
           >
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

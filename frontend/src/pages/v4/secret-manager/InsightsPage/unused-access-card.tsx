@@ -39,7 +39,7 @@ const unreadMeter = (row: TUnusedAccessActor) => {
     <Progress
       value={percent}
       tone={tone === "ok" ? "ink" : tone}
-      aria-label={`${row.name} secrets not read`}
+      aria-label={`${row.name} 个密钥未读取`}
     />
   );
 };
@@ -72,7 +72,7 @@ export const UnusedAccessCard = ({
   const columns: DataTableColumn<TUnusedAccessActor>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       wrap: true,
@@ -82,7 +82,7 @@ export const UnusedAccessCard = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 168,
       text: (row) => ACTOR_TYPE[row.actorType].label,
       render: (row) => (
@@ -94,7 +94,7 @@ export const UnusedAccessCard = ({
     },
     {
       id: "unread",
-      header: "Secrets Not Read",
+      header: "未读取密钥",
       width: 240,
       text: (row) => `${row.unusedSecretCount} of ${row.accessibleSecretCount}`,
       render: (row) => {
@@ -103,8 +103,8 @@ export const UnusedAccessCard = ({
         return (
           <Inline gap={12} justify="between" wrap={false}>
             <span>
-              {row.unusedSecretCount} of {row.accessibleSecretCount}{" "}
-              {row.accessibleSecretCount === 1 ? "secret unread" : "secrets unread"}
+              {row.unusedSecretCount} 共 {row.accessibleSecretCount}{" "}
+              {row.accessibleSecretCount === 1 ? "条未读密钥" : "条未读密钥"}
             </span>
             <StatusText tone={tone} size="sm">
               {percent}%
@@ -116,7 +116,7 @@ export const UnusedAccessCard = ({
     },
     {
       id: "environments",
-      header: "Environments",
+      header: "环境",
       width: 220,
       wrap: true,
       text: (row) => row.environments.map(environmentName).join(", "),
@@ -132,7 +132,7 @@ export const UnusedAccessCard = ({
     },
     {
       id: "paths",
-      header: "Access Paths",
+      header: "访问路径",
       width: 280,
       wrap: true,
       text: (row) =>
@@ -166,8 +166,8 @@ export const UnusedAccessCard = ({
       <EmptyState
         size="sm"
         icon="alert-c"
-        title="Couldn't load overprivileged access"
-        description={errorMessage(error) ?? "Try again in a moment."}
+        title="无法加载过度特权访问"
+        description={errorMessage(error) ?? "请稍后再试。"}
       />
     );
   else if (debouncedSearch)
@@ -186,8 +186,8 @@ export const UnusedAccessCard = ({
       <EmptyState
         size="sm"
         icon="clock"
-        title="Not enough read history yet"
-        description={`Results will show on ${formatDate(data.unusedAccessFrom)}, once secret reads have been tracked for 30 days.`}
+        title="读取历史记录尚不充足"
+        description={`在密钥读取追踪满 30 天后，结果将于 ${formatDate(data.unusedAccessFrom)} 显示。`}
       />
     );
   else
@@ -195,23 +195,23 @@ export const UnusedAccessCard = ({
       <EmptyState
         size="sm"
         icon="check-c"
-        title="No overprivileged access found"
-        description="No identity has left a secret it can access unread in the last 30 days."
+        title="未发现过度授权的访问权限"
+        description="过去 30 天内，没有任何身份遗留其可访问的未读密钥。"
       />
     );
 
   return (
     <Card
       variant="framed"
-      title="Overprivileged Access"
+      title="过度特权访问"
       badges={refresh && isJudging ? <Badge tone="soft">{refresh}</Badge> : undefined}
       hint="Users and machine identities with access to secrets they haven't read in the last 30 days."
       flush
       action={
         <Input
           icon="search"
-          aria-label="Search overprivileged identities"
-          placeholder="Search by name..."
+          aria-label="搜索权限过高的身份"
+          placeholder="按名称搜索..."
           width="md"
           value={search}
           onChange={(event) => {
@@ -222,7 +222,7 @@ export const UnusedAccessCard = ({
       }
     >
       <DataTable
-        label="Overprivileged access"
+        label="过度特权访问"
         rows={data?.actors ?? []}
         columns={columns}
         loading={isPending}
@@ -233,7 +233,7 @@ export const UnusedAccessCard = ({
         pagination={
           totalCount > PAGE_SIZES[0] ? (
             <Pagination
-              label="Overprivileged access pages"
+              label="权限过大的访问页面"
               variant="compact"
               page={page}
               onPageChange={setPage}

@@ -73,13 +73,13 @@ const sslEnabled: Visible = (values) => Boolean(values.credentials?.sslEnabled);
 const sslFields = (visible?: Visible): readonly AppConnectionFieldPreset[] => [
   {
     name: "credentials.sslRejectUnauthorized",
-    label: "Reject unauthorized certificates",
+    label: "拒绝未授权证书",
     kind: "switch",
     visible
   },
   {
     name: "credentials.sslCertificate",
-    label: "CA certificate",
+    label: "CA 证书",
     kind: "textarea",
     optional: true,
     placeholder: "-----BEGIN CERTIFICATE-----",
@@ -88,59 +88,59 @@ const sslFields = (visible?: Visible): readonly AppConnectionFieldPreset[] => [
 ];
 
 const sqlFields = (databaseDescription?: string): readonly AppConnectionFieldPreset[] => [
-  { name: "credentials.host", label: "Host", mono: true, placeholder: "db.example.com" },
-  { name: "credentials.port", label: "Port", kind: "number" },
+  { name: "credentials.host", label: "主机", mono: true, placeholder: "db.example.com" },
+  { name: "credentials.port", label: "端口", kind: "number" },
   {
     name: "credentials.database",
-    label: "Database",
+    label: "数据库",
     mono: true,
     description: databaseDescription
   },
-  { name: "credentials.username", label: "Username", mono: true },
-  { name: "credentials.password", label: "Password", kind: "secret" },
-  { name: "credentials.sslEnabled", label: "Use SSL", kind: "switch" },
+  { name: "credentials.username", label: "用户名", mono: true },
+  { name: "credentials.password", label: "密码", kind: "secret" },
+  { name: "credentials.sslEnabled", label: "使用 SSL", kind: "switch" },
   ...sslFields(sslEnabled)
 ];
 
 export const platformManagedField: AppConnectionFieldPreset = {
   name: "isPlatformManagedCredentials",
-  label: "Let Infisical manage credentials",
+  label: "由 Infisical 管理凭据",
   kind: "switch",
-  description: "Infisical rotates the password when you save, and you can no longer view it."
+  description: "Infisical 会在您保存时轮换密码，之后您将无法再查看该密码。"
 };
 
 const isLdaps: Visible = (values) =>
   typeof values.credentials?.url === "string" && values.credentials.url.startsWith("ldaps://");
 
 const sshHostFields: readonly AppConnectionFieldPreset[] = [
-  { name: "credentials.host", label: "Host", mono: true, placeholder: "server.example.com" },
-  { name: "credentials.port", label: "Port", kind: "number" },
-  { name: "credentials.username", label: "Username", mono: true }
+  { name: "credentials.host", label: "主机", mono: true, placeholder: "server.example.com" },
+  { name: "credentials.port", label: "端口", kind: "number" },
+  { name: "credentials.username", label: "用户名", mono: true }
 ];
 
 const sshBlockedUsersField: AppConnectionFieldPreset = {
   name: "configuration.blockedUsers",
-  label: "Blocked users",
+  label: "已阻止的用户",
   mono: true,
   optional: true,
   placeholder: "root,admin,ubuntu",
-  description: "Comma-separated usernames that operations such as secret rotation never use."
+  description: "密钥轮换等操作绝不会使用的用户名（以英文逗号分隔）。"
 };
 
 const hcVaultInstanceFields: readonly AppConnectionFieldPreset[] = [
   {
     name: "credentials.instanceUrl",
-    label: "Instance URL",
+    label: "实例地址",
     mono: true,
     placeholder: "https://vault.example.com"
   },
   {
     name: "credentials.namespace",
-    label: "Namespace",
+    label: "命名空间",
     mono: true,
     optional: true,
     placeholder: "admin",
-    description: "Leave empty if your cluster has no namespaces."
+    description: "如果您的集群没有命名空间，请留空。"
   }
 ];
 
@@ -221,11 +221,11 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         toPayload: ({ password, ...credentials }) =>
           password ? { ...credentials, password } : credentials,
         fields: [
-          { name: "credentials.host", label: "Host", mono: true, placeholder: "redis.example.com" },
-          { name: "credentials.port", label: "Port", kind: "number" },
-          { name: "credentials.username", label: "Username", mono: true },
-          { name: "credentials.password", label: "Password", kind: "secret", optional: true },
-          { name: "credentials.sslEnabled", label: "Use SSL", kind: "switch" },
+          { name: "credentials.host", label: "主机", mono: true, placeholder: "redis.example.com" },
+          { name: "credentials.port", label: "端口", kind: "number" },
+          { name: "credentials.username", label: "用户名", mono: true },
+          { name: "credentials.password", label: "密码", kind: "secret", optional: true },
+          { name: "credentials.sslEnabled", label: "使用 SSL", kind: "switch" },
           ...sslFields(sslEnabled)
         ]
       }
@@ -250,21 +250,21 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
           tlsCertificate: ""
         },
         fields: [
-          { name: "credentials.host", label: "Host", mono: true, placeholder: "mongo.example.com" },
-          { name: "credentials.port", label: "Port", kind: "number" },
-          { name: "credentials.database", label: "Database", mono: true },
-          { name: "credentials.username", label: "Username", mono: true },
-          { name: "credentials.password", label: "Password", kind: "secret" },
-          { name: "credentials.tlsEnabled", label: "Use TLS", kind: "switch" },
+          { name: "credentials.host", label: "主机", mono: true, placeholder: "mongo.example.com" },
+          { name: "credentials.port", label: "端口", kind: "number" },
+          { name: "credentials.database", label: "数据库", mono: true },
+          { name: "credentials.username", label: "用户名", mono: true },
+          { name: "credentials.password", label: "密码", kind: "secret" },
+          { name: "credentials.tlsEnabled", label: "使用 TLS", kind: "switch" },
           {
             name: "credentials.tlsRejectUnauthorized",
-            label: "Reject unauthorized certificates",
+            label: "拒绝未授权证书",
             kind: "switch",
             visible: (values) => Boolean(values.credentials?.tlsEnabled)
           },
           {
             name: "credentials.tlsCertificate",
-            label: "CA certificate",
+            label: "CA 证书",
             kind: "textarea",
             optional: true,
             placeholder: "-----BEGIN CERTIFICATE-----",
@@ -286,12 +286,12 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.account",
-            label: "Account identifier",
+            label: "账户标识符",
             mono: true,
             placeholder: "myorg-myaccount"
           },
-          { name: "credentials.username", label: "Username", mono: true },
-          { name: "credentials.password", label: "Programmatic access token", kind: "secret" }
+          { name: "credentials.username", label: "用户名", mono: true },
+          { name: "credentials.password", label: "编程访问令牌", kind: "secret" }
         ]
       }
     ]
@@ -316,7 +316,7 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.provider",
-            label: "Provider",
+            label: "提供商",
             kind: "select",
             options: [{ value: LdapConnectionProvider.ActiveDirectory, label: "Active Directory" }],
             createOnly: true
@@ -326,15 +326,15 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
             label: "LDAP URL",
             mono: true,
             placeholder: "ldap://domain-or-ip:389",
-            description: "Use ldaps:// to connect over SSL."
+            description: "使用 ldaps:// 通过 SSL 连接。"
           },
           {
             name: "credentials.dn",
-            label: "Binding DN or UPN",
+            label: "绑定 DN 或 UPN",
             mono: true,
             placeholder: "CN=John,OU=Users,DC=example,DC=com"
           },
-          { name: "credentials.password", label: "Binding password", kind: "secret" },
+          { name: "credentials.password", label: "绑定密码", kind: "secret" },
           ...sslFields(isLdaps),
           ...rotationFields()
         ]
@@ -355,13 +355,13 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
           ...sshHostFields,
           {
             name: "credentials.privateKey",
-            label: "Private key",
+            label: "私钥",
             kind: "secret",
-            placeholder: "OpenSSH private key"
+            placeholder: "OpenSSH 私钥"
           },
           {
             name: "credentials.passphrase",
-            label: "Passphrase",
+            label: "密码短语",
             kind: "secret",
             optional: true
           },
@@ -374,7 +374,7 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         credentials: { host: "", port: 22, username: "", password: "" },
         fields: [
           ...sshHostFields,
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           sshBlockedUsersField
         ]
       }
@@ -393,27 +393,27 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.host",
-            label: "Host",
+            label: "主机",
             mono: true,
             placeholder: "fileserver.example.com"
           },
           {
             name: "credentials.port",
-            label: "Port",
+            label: "端口",
             kind: "number",
             placeholder: "445",
             normalize: (value) => value.trim() || "445"
           },
           {
             name: "credentials.domain",
-            label: "Domain",
+            label: "域名",
             mono: true,
             optional: true,
             placeholder: "MYDOMAIN",
-            description: "For domain-joined servers."
+            description: "适用于已加入域的服务器。"
           },
-          { name: "credentials.username", label: "Username", mono: true },
-          { name: "credentials.password", label: "Password", kind: "secret" }
+          { name: "credentials.username", label: "用户名", mono: true },
+          { name: "credentials.password", label: "密码", kind: "secret" }
         ]
       }
     ]
@@ -439,38 +439,38 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.host",
-            label: "Host",
+            label: "主机",
             mono: true,
             placeholder: "win01.corp.example.com"
           },
-          { name: "credentials.port", label: "Port", kind: "number" },
+          { name: "credentials.port", label: "端口", kind: "number" },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
-            placeholder: "DOMAIN\\username or user@domain.com"
+            placeholder: "DOMAIN\\username 或 user@domain.com"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" },
+          { name: "credentials.password", label: "密码", kind: "secret" },
           {
             name: "credentials.sslEnabled",
-            label: "Use SSL",
+            label: "使用 SSL",
             kind: "switch",
             description:
-              "Connects over HTTPS. Without it, HTTP with NTLM message encryption is used."
+              "通过 HTTPS 连接。若不启用，则使用带 NTLM 消息加密的 HTTP。"
           },
           {
             name: "credentials.sslRejectUnauthorized",
-            label: "Reject unauthorized certificates",
+            label: "拒绝未授权证书",
             kind: "switch",
             visible: sslEnabled
           },
           {
             name: "credentials.sslCertificate",
-            label: "CA certificate",
+            label: "CA 证书",
             kind: "textarea",
             optional: true,
             placeholder: "-----BEGIN CERTIFICATE-----",
-            description: "Leave empty to use the system trust store.",
+            description: "留空以使用系统信任库。",
             visible: sslEnabled
           }
         ]
@@ -486,12 +486,12 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
       {
         value: HCVaultConnectionMethod.AppRole,
         label: methodLabel(HCVaultConnectionMethod.AppRole),
-        description: "Recommended.",
+        description: "推荐。",
         credentials: { instanceUrl: "", namespace: "", roleId: "", secretId: "" },
         fields: [
           ...hcVaultInstanceFields,
-          { name: "credentials.roleId", label: "Role ID", mono: true },
-          { name: "credentials.secretId", label: "Secret ID", kind: "secret" }
+          { name: "credentials.roleId", label: "角色 ID", mono: true },
+          { name: "credentials.secretId", label: "密钥 ID", kind: "secret" }
         ]
       },
       {
@@ -500,7 +500,7 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         credentials: { instanceUrl: "", namespace: "", accessToken: "" },
         fields: [
           ...hcVaultInstanceFields,
-          { name: "credentials.accessToken", label: "Access token", kind: "secret" }
+          { name: "credentials.accessToken", label: "访问令牌", kind: "secret" }
         ]
       }
     ]
@@ -518,27 +518,27 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.serverUrl",
-            label: "Server URL",
+            label: "服务器 URL",
             mono: true,
             optional: true,
             placeholder: "https://api.chef.io",
-            description: "Leave empty for Chef Cloud."
+            description: "使用 Chef Cloud 请留空。"
           },
-          { name: "credentials.orgName", label: "Organization short name", mono: true },
-          { name: "credentials.userName", label: "Username", mono: true },
+          { name: "credentials.orgName", label: "组织简称", mono: true },
+          { name: "credentials.userName", label: "用户名", mono: true },
           {
             name: "credentials.privateKey",
-            label: "Private key",
+            label: "私钥",
             kind: "secret",
-            description: "The contents of the user's .pem file."
+            description: "用户的 .pem 文件内容。"
           },
           {
             name: "credentials.dataBagSecret",
-            label: "Data bag secret",
+            label: "Data Bag 密钥",
             kind: "secret",
             optional: true,
             description:
-              "The contents of encrypted_data_bag_secret, needed for encrypted data bags. Enter it again whenever you update these credentials."
+              "encrypted_data_bag_secret 的内容，用于加密数据包（encrypted data bags）。每次更新这些凭据时均需重新输入。"
           }
         ]
       }
@@ -566,7 +566,7 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
             label: "API URL",
             mono: true,
             placeholder: "https://pdns.example.com:8081",
-            description: "The web server address, without the /api/v1 path.",
+            description: "Web 服务器地址，不包含 /api/v1 路径。",
             normalize: (value) => {
               const trimmed = value.trim();
               if (!trimmed) return trimmed;
@@ -581,17 +581,17 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
           },
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
-            description: "The api-key setting in your PowerDNS configuration."
+            description: "您 PowerDNS 配置中的 api-key 设置。"
           },
           {
             name: "credentials.serverId",
-            label: "Server ID",
+            label: "服务器 ID",
             mono: true,
             optional: true,
             placeholder: "localhost",
-            description: "Leave empty unless a proxy fronts several PowerDNS servers."
+            description: "除非代理前端连接多个 PowerDNS 服务器，否则请留空。"
           },
           ...sslFields()
         ]
@@ -617,31 +617,31 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.host",
-            label: "Host",
+            label: "主机",
             mono: true,
             placeholder: "ns1.example.com",
-            description: "The primary DNS server for your zone."
+            description: "您所在区域的主 DNS 服务器。"
           },
           {
             name: "credentials.port",
-            label: "Port",
+            label: "端口",
             kind: "number",
             placeholder: "53",
-            description: "Updates are sent over TCP."
+            description: "更新通过 TCP 发送。"
           },
           {
             name: "credentials.tsigKeyName",
-            label: "Key name",
+            label: "密钥名称",
             mono: true,
             placeholder: "infisical-acme",
-            description: "The name of the TSIG key on your DNS server."
+            description: "DNS 服务器上 TSIG 密钥的名称。"
           },
           {
             name: "credentials.tsigAlgorithm",
-            label: "Algorithm",
+            label: "算法",
             kind: "select",
             options: [
-              { value: TsigAlgorithm.HmacSha256, label: "HMAC-SHA256 (recommended)" },
+              { value: TsigAlgorithm.HmacSha256, label: "HMAC-SHA256（推荐）" },
               { value: TsigAlgorithm.HmacSha384, label: "HMAC-SHA384" },
               { value: TsigAlgorithm.HmacSha512, label: "HMAC-SHA512" },
               { value: TsigAlgorithm.HmacSha224, label: "HMAC-SHA224" },
@@ -650,9 +650,9 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
           },
           {
             name: "credentials.tsigSecret",
-            label: "Secret",
+            label: "密钥",
             kind: "secret",
-            description: "The base64 secret from the key file."
+            description: "密钥文件中的 base64 密钥。"
           }
         ]
       }
@@ -671,12 +671,12 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.workspaceUrl",
-            label: "Workspace URL",
+            label: "工作空间 URL",
             mono: true,
             placeholder: "https://xxx-xxxxxxxx-xxx.cloud.databricks.com"
           },
-          { name: "credentials.clientId", label: "Client ID", mono: true },
-          { name: "credentials.clientSecret", label: "Client secret", kind: "secret" }
+          { name: "credentials.clientId", label: "客户端 ID", mono: true },
+          { name: "credentials.clientSecret", label: "客户端密钥", kind: "secret" }
         ]
       }
     ]
@@ -690,29 +690,29 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
       {
         value: JiraConnectionMethod.ApiToken,
         label: methodLabel(JiraConnectionMethod.ApiToken),
-        description: "For Jira Cloud.",
+        description: "适用于 Jira Cloud。",
         credentials: { instanceUrl: "", email: "", apiToken: "" },
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://your-domain.atlassian.net"
           },
-          { name: "credentials.email", label: "Email", placeholder: "user@example.com" },
+          { name: "credentials.email", label: "邮箱", placeholder: "user@example.com" },
           {
             name: "credentials.apiToken",
-            label: "API token",
+            label: "API 令牌",
             kind: "secret",
             description:
-              "Create one in your Atlassian account settings under Security > API tokens."
+              "在您的 Atlassian 账户设置的 Security > API tokens 下创建一个。"
           }
         ]
       },
       {
         value: JiraConnectionMethod.PersonalAccessToken,
         label: methodLabel(JiraConnectionMethod.PersonalAccessToken),
-        description: "For Jira Data Center.",
+        description: "适用于 Jira Data Center。",
         credentials: {
           instanceUrl: "",
           personalAccessToken: "",
@@ -722,16 +722,16 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://jira.example.com",
-            description: "Include the context path if Jira runs under one, such as /jira."
+            description: "如果 Jira 运行在上下文路径下，请包含该路径，例如 /jira。"
           },
           {
             name: "credentials.personalAccessToken",
-            label: "Personal access token",
+            label: "个人访问令牌",
             kind: "secret",
-            description: "Create one in Jira under Profile > Personal Access Tokens."
+            description: "在 Jira 的 Profile > Personal Access Tokens 下创建一个。"
           },
           ...sslFields()
         ]
@@ -750,17 +750,17 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://dev12345.service-now.com"
           },
           {
             name: "credentials.username",
-            label: "Username",
+            label: "用户名",
             mono: true,
             placeholder: "infisical.integration"
           },
-          { name: "credentials.password", label: "Password", kind: "secret" }
+          { name: "credentials.password", label: "密码", kind: "secret" }
         ]
       }
     ]
@@ -777,16 +777,16 @@ export const DATABASE_PRESETS: Partial<Record<AppConnection, AppConnectionPreset
         fields: [
           {
             name: "credentials.instanceUrl",
-            label: "Instance URL",
+            label: "实例地址",
             mono: true,
             placeholder: "https://keeper.company.com",
-            description: "Your Keeper Commander instance."
+            description: "您的 Keeper Commander 实例。"
           },
           {
             name: "credentials.apiKey",
-            label: "API key",
+            label: "API 密钥",
             kind: "secret",
-            description: "Generated for Keeper Commander Service Mode."
+            description: "为 Keeper Commander 服务模式生成。"
           }
         ]
       }

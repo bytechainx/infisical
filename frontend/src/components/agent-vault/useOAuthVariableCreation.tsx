@@ -54,7 +54,7 @@ export const useOAuthVariableCreation = <TOption,>(
     size: "form",
     title: CREATE_OAUTH_VARIABLE_TITLE,
     description:
-      "Sign in once and use the sign-in as the credential of any HTTP API or MCP server.",
+      "只需登录一次，即可将该登录状态用作任何 HTTP API 或 MCP 服务器的凭据。",
     emptyLabel: CREATE_OAUTH_VARIABLE_TITLE,
     formatLabel: () => CREATE_OAUTH_VARIABLE_TITLE,
     isPending,
@@ -83,8 +83,8 @@ export const useOAuthVariableCreation = <TOption,>(
             open={isDiscardDialogOpen}
             onOpenChange={setIsDiscardDialogOpen}
             onDiscard={confirmDiscard}
-            title={isCreated ? "Discard Changes?" : "Discard OAuth Variable?"}
-            description="Your changes will be lost."
+            title={isCreated ? "放弃更改？" : "确定要放弃 OAuth 变量吗？"}
+            description="您的更改将会丢失。"
           />
         </>
       );

@@ -38,20 +38,20 @@ export const HoneyTokenSection = () => {
       const result = await testConnection(HoneyTokenType.AWS);
       if (result.isConnected) {
         createNotification({
-          text: `CloudFormation stack "${result.stackName}" is deployed and healthy.`,
+          text: `CloudFormation 堆栈“${result.stackName}”已部署且状态正常。`,
           type: "success"
         });
       } else {
         createNotification({
           text: result.status
-            ? `Stack "${result.stackName}" is not ready (status: ${result.status}).`
-            : `Stack "${result.stackName}" was not found. Deploy the stack first.`,
+            ? `堆栈“${result.stackName}”尚未就绪（状态：${result.status}）。`
+            : `未找到堆栈“${result.stackName}”。请先部署该堆栈。`,
           type: "error"
         });
       }
     } catch {
       createNotification({
-        text: "Failed to test connection. Check your AWS App Connection permissions.",
+        text: "测试连接失败。请检查您的 AWS 应用连接权限。",
         type: "error"
       });
     }
@@ -63,16 +63,15 @@ export const HoneyTokenSection = () => {
         <CardHeader>
           <CardTitle>
             <ShieldAlert className="size-4 text-accent" />
-            AWS Honey Tokens
+            AWS 蜜罐令牌
             {hasConfig && (
               <Badge variant={isConfigVerified ? "success" : "warning"}>
-                {isConfigVerified ? "Verified" : "Pending Verification"}
+                {isConfigVerified ? "已验证" : "等待验证"}
               </Badge>
             )}
           </CardTitle>
           <CardDescription>
-            Plant decoy IAM credentials in your AWS account. Infisical alerts on every access
-            attempt.
+            在您的 AWS 账户中植入诱饵 IAM 凭据。每次发生访问尝试时，Infisical 都会发出告警。
           </CardDescription>
           <CardAction>
             <OrgPermissionCan
@@ -88,7 +87,7 @@ export const HoneyTokenSection = () => {
                       isPending={isTesting}
                       onClick={handleTestConnection}
                     >
-                      Verify Connection
+                      验证连接
                     </Button>
                   )}
                   <Button
@@ -96,7 +95,7 @@ export const HoneyTokenSection = () => {
                     isDisabled={!isAllowed}
                     onClick={() => handlePopUpOpen("honeyTokenModal")}
                   >
-                    {hasConfig ? "Manage" : "Connect"}
+                    {hasConfig ? "管理" : "连接"}
                   </Button>
                 </div>
               )}

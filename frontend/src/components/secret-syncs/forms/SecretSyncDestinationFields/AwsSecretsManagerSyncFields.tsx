@@ -42,14 +42,13 @@ export const AwsSecretsManagerSyncFields = () => {
               id="secret-sync-aws-secrets-manager-region-label"
               htmlFor="secret-sync-aws-secrets-manager-region"
             >
-              Region
+              区域
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  If the app connection being used has a custom STS endpoint configured, the
-                  selected region must match the STS region configured on the app connection.
+                  如果使用的应用连接配置了自定义 STS 端点，所选区域必须与该应用连接上配置的 STS 区域匹配。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -78,25 +77,23 @@ export const AwsSecretsManagerSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Mapping Behavior
+              映射行为
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-lg">
                   <div className="flex flex-col gap-3">
-                    <p>Specify how Infisical should map secrets to AWS Secrets Manager:</p>
+                    <p>指定 Infisical 应如何将密钥映射到 AWS Secrets Manager：</p>
                     <ul className="flex list-disc flex-col gap-3 pl-4">
                       <li>
                         <p className="text-label">
-                          <span className="font-medium text-foreground-soft">One-To-One</span>: Each
-                          Infisical secret will be mapped to a separate AWS Secrets Manager secret.
+                          <span className="font-medium text-foreground-soft">一对一</span>：每个 Infisical 密钥将分别映射到独立的 AWS Secrets Manager 密钥。
                         </p>
                       </li>
                       <li>
                         <p className="text-label">
-                          <span className="font-medium text-foreground-soft">Many-To-One</span>: All
-                          Infisical secrets will be mapped to a single AWS Secrets Manager secret.
+                          <span className="font-medium text-foreground-soft">多对一</span>：所有 Infisical 密钥将映射到单个 AWS Secrets Manager 密钥。
                         </p>
                       </li>
                     </ul>
@@ -116,7 +113,7 @@ export const AwsSecretsManagerSyncFields = () => {
                 }}
               >
                 <SelectTrigger className="w-full capitalize" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select an option..." />
+                  <SelectValue placeholder="选择一个选项..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(AwsSecretsManagerSyncMappingBehavior).map((behavior) => (
@@ -135,12 +132,12 @@ export const AwsSecretsManagerSyncFields = () => {
         <Controller
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>AWS Secrets Manager Secret Name</FieldLabel>
+              <FieldLabel>AWS Secrets Manager 密钥名称</FieldLabel>
               <FieldContent>
                 <Input
                   value={value}
                   onChange={onChange}
-                  placeholder="Secret name..."
+                  placeholder="密钥名称..."
                   isError={Boolean(error)}
                 />
                 <FieldError errors={[error]} />

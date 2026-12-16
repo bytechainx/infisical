@@ -264,11 +264,11 @@ export const Navbar = () => {
       await copyToClipboard(getAuthToken());
       createNotification({
         type: "success",
-        text: "Copied current login session token to clipboard"
+        text: "已将当前登录会话令牌复制到剪贴板"
       });
     } catch (error) {
       console.log(error);
-      createNotification({ type: "error", text: "Failed to copy user token to clipboard" });
+      createNotification({ type: "error", text: "复制用户令牌到剪贴板失败" });
     }
   };
 
@@ -342,14 +342,14 @@ export const Navbar = () => {
                   <OrgIcon className="size-3.5" />
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="bottom">Back to organization</TooltipContent>
+              <TooltipContent side="bottom">返回组织</TooltipContent>
             </Tooltip>
             <Link
               to="/admin"
               className="group flex cursor-pointer items-center gap-2 pl-4 text-sm text-foreground-inverse transition-all duration-100"
             >
               <InstanceIcon className="size-3.5 text-admin" />
-              <div className="whitespace-nowrap">Server Console</div>
+              <div className="whitespace-nowrap">服务器控制台</div>
             </Link>
           </div>
         ) : (
@@ -391,7 +391,7 @@ export const Navbar = () => {
                         variant={isSubOrganization ? "sub-org" : "org"}
                         className="hidden lg:inline-flex"
                       >
-                        {isSubOrganization ? "Sub" : "Org"}
+                        {isSubOrganization ? "Sub" : "组织"}
                       </Badge>
                     )}
                   </Link>
@@ -400,11 +400,11 @@ export const Navbar = () => {
                 <NavbarSwitcherContent className="w-96">
                   <Command>
                     <CommandInput
-                      aria-label="Search organizations"
-                      placeholder="Search organizations..."
+                      aria-label="搜索组织"
+                      placeholder="搜索组织..."
                     />
                     <CommandList>
-                      <CommandEmpty>No organizations found.</CommandEmpty>
+                      <CommandEmpty>未找到任何组织。</CommandEmpty>
                       <CommandGroup>
                         <CommandItem
                           value={rootOrg.id}
@@ -433,7 +433,7 @@ export const Navbar = () => {
                             className="mb-3 ml-4.5 border-l border-border pt-0 pl-3 [&_[cmdk-group-heading]]:pt-0"
                             heading={
                               <div className="flex items-center justify-between">
-                                <span>Sub-Organizations</span>
+                                <span>子组织</span>
                                 <OrgPermissionCan
                                   I={OrgPermissionSubOrgActions.Edit}
                                   a={OrgPermissionSubjects.SubOrganization}
@@ -452,14 +452,14 @@ export const Navbar = () => {
                                               to="/organizations/$orgId/settings"
                                               params={{ orgId: rootOrg.id }}
                                               search={{ selectedTab: "tab-sub-organizations" }}
-                                              aria-label="Sub-Organization Settings"
+                                              aria-label="子组织设置"
                                               onClick={() => setIsOrgSelectOpen(false)}
                                             >
                                               <Settings className="size-3.5!" />
                                             </Link>
                                           </IconButton>
                                         </TooltipTrigger>
-                                        <TooltipContent>Sub-Organization Settings</TooltipContent>
+                                        <TooltipContent>子组织设置</TooltipContent>
                                       </Tooltip>
                                     ) : null
                                   }
@@ -498,7 +498,7 @@ export const Navbar = () => {
                                 }}
                               >
                                 <Plus />
-                                <span>New Sub-Organization</span>
+                                <span>新建子组织</span>
                               </CommandItem>
                             )}
                           </CommandGroup>
@@ -507,7 +507,7 @@ export const Navbar = () => {
                       )}
                       {/* Other Organizations */}
                       {otherOrgs.length > 0 && (
-                        <CommandGroup heading="Other Organizations">
+                        <CommandGroup heading="其他组织">
                           {otherOrgs.map((org) => (
                             <CommandItem
                               key={org.id}
@@ -532,7 +532,7 @@ export const Navbar = () => {
                         onClick={logOutUser}
                       >
                         <LogOut className="size-4" />
-                        <span>Log Out</span>
+                        <span>退出登录</span>
                       </button>
                     </div>
                   </Command>
@@ -559,14 +559,14 @@ export const Navbar = () => {
           className="mt-px mr-2 hidden md:inline-flex"
           onClick={switchToNewUiFromTopBar}
         >
-          Switch to New UI
+          切换至新版界面
         </Button>
       )}
       {!location.pathname.startsWith("/admin") && user.superAdmin && (
         <Button variant="outline" size="xs" className="mt-px mr-2" asChild>
           <Link to="/admin" onClick={handleNavigateToAdminConsole}>
             <InstanceIcon />
-            <span className="hidden md:inline">Server Console</span>
+            <span className="hidden md:inline">服务器控制台</span>
           </Link>
         </Button>
       )}
@@ -584,7 +584,7 @@ export const Navbar = () => {
                   }}
                 >
                   <UserPlus />
-                  <span className="hidden md:inline">Invite Users</span>
+                  <span className="hidden md:inline">邀请用户</span>
                 </Link>
               </Button>
             ) : null
@@ -594,7 +594,7 @@ export const Navbar = () => {
       <ButtonGroup className="mr-2">
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="outline" size="sm" aria-label="Help">
+            <IconButton variant="outline" size="sm" aria-label="帮助">
               <CircleHelp />
             </IconButton>
           </DropdownMenuTrigger>
@@ -635,7 +635,7 @@ export const Navbar = () => {
                 <DropdownMenuSeparator />
                 <div className="flex items-center gap-2 px-3 py-1.5 text-xs text-muted">
                   <Info className="size-3.5" />
-                  Version: {envConfig.PLATFORM_VERSION}
+                  版本： {envConfig.PLATFORM_VERSION}
                   {serverConfig.latestAvailableVersion && (
                     <a
                       href="https://upgrade.infisical.com/"
@@ -643,7 +643,7 @@ export const Navbar = () => {
                       rel="noopener noreferrer"
                       className="text-info hover:underline"
                     >
-                      (v{serverConfig.latestAvailableVersion} available)
+                      (v{serverConfig.latestAvailableVersion} 可用）
                     </a>
                   )}
                 </div>
@@ -659,19 +659,19 @@ export const Navbar = () => {
               variant="outline"
               size="sm"
               className="hidden sm:inline-flex"
-              aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
+              aria-label={`切换到 ${resolvedTheme === "dark" ? "light" : "dark"} 主题`}
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark", "navbar-toggle")}
             >
               {resolvedTheme === "dark" ? <Sun /> : <Moon />}
             </IconButton>
           </TooltipTrigger>
           <TooltipContent side="bottom">
-            Switch to {resolvedTheme === "dark" ? "light" : "dark"} theme
+            切换至 {resolvedTheme === "dark" ? "浅色" : "深色"} 主题
           </TooltipContent>
         </Tooltip>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="outline" size="sm" aria-label="User menu">
+            <IconButton variant="outline" size="sm" aria-label="用户菜单">
               <User />
             </IconButton>
           </DropdownMenuTrigger>
@@ -690,7 +690,7 @@ export const Navbar = () => {
             <DropdownMenuItem asChild>
               <Link to="/personal-settings">
                 <Settings className="size-4" />
-                Personal Settings
+                个人设置
               </Link>
             </DropdownMenuItem>
             <OrgPermissionCan
@@ -709,29 +709,29 @@ export const Navbar = () => {
                       }}
                     >
                       <UserPlus />
-                      Invite Users
+                      邀请用户
                     </Link>
                   </DropdownMenuItem>
                 ) : null
               }
             </OrgPermissionCan>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel>Theme</DropdownMenuLabel>
+            <DropdownMenuLabel>主题</DropdownMenuLabel>
             <DropdownMenuRadioGroup
               value={theme}
               onValueChange={(value) => setTheme(value as Theme, "profile-menu")}
             >
               <DropdownMenuRadioItem value="system" className="gap-2">
                 <Monitor className="size-4" />
-                System
+                SYSTEM
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="dark" className="gap-2">
                 <Moon className="size-4" />
-                Dark
+                深色
               </DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="light" className="gap-2">
                 <Sun className="size-4" />
-                Light
+                浅色
               </DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
             <DropdownMenuSeparator />
@@ -742,39 +742,38 @@ export const Navbar = () => {
                 rel="noopener noreferrer"
               >
                 <Book />
-                Documentation
+                文档
                 <ExternalLink className="ml-auto size-3.5 opacity-50" />
               </a>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <a href="https://community.infisical.com" target="_blank" rel="noopener noreferrer">
                 <MessagesSquare />
-                Join Community
+                加入社区
                 <ExternalLink className="ml-auto size-3.5 opacity-50" />
               </a>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={switchToNewUi}>
               <ArrowLeftRight />
-              Switch to New UI
+              切换至新版界面
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={handleCopyToken}>
               <Clipboard />
-              Copy Token
+              复制令牌
               <Tooltip>
                 <TooltipTrigger>
                   <Info className="size-3.5 opacity-50" />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">
-                  This token is linked to your current login session and can only access resources
-                  within the organization you&apos;re currently logged into.
+                  此令牌已关联到您当前的登录会话，仅可访问您当前登录的组织内的资源。
                 </TooltipContent>
               </Tooltip>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={logOutUser}>
               <LogOut />
-              Log Out
+              退出登录
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -788,8 +787,8 @@ export const Navbar = () => {
       <Dialog open={showAdminsModal} onOpenChange={setShowAdminsModal}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Server Administrators</DialogTitle>
-            <DialogDescription>View all server administrators</DialogDescription>
+            <DialogTitle>服务器管理员</DialogTitle>
+            <DialogDescription>查看所有服务器管理员</DialogDescription>
           </DialogHeader>
           <DialogBody className="flex flex-col overflow-visible">
             <ServerAdminsPanel />

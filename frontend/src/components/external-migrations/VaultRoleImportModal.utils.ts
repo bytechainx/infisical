@@ -31,8 +31,8 @@ type VaultRoleImportConfig = {
 
 export const VAULT_ROLE_IMPORT_CONFIG: Record<VaultRoleImportEngine, VaultRoleImportConfig> = {
   ldap: {
-    title: "Load from HashiCorp Vault",
-    description: "Select an LDAP secrets engine role to load its configuration.",
+    title: "从 HashiCorp Vault 加载",
+    description: "选择一个 LDAP 密钥引擎角色以加载其配置。",
     infoText:
       "Select an LDAP secrets engine role from Vault to pre-fill the form with its configuration including connection details, LDIF statements, TTL settings, etc.",
     namespaceTooltip: "Select the Vault namespace containing the LDAP secrets engine.",
@@ -48,12 +48,12 @@ export const VAULT_ROLE_IMPORT_CONFIG: Record<VaultRoleImportEngine, VaultRoleIm
     roleSelectionMessage: "Please select a Vault LDAP role to load",
     noMountsMessage:
       "No Vault mounts found. Please ensure you have LDAP secrets engine configured.",
-    actionLabel: "Load Configuration",
+    actionLabel: "加载配置",
     scope: "project"
   },
   sqlDatabase: {
-    title: "Load from HashiCorp Vault",
-    description: "Select a database secrets engine role to load its configuration.",
+    title: "从 HashiCorp Vault 加载",
+    description: "选择一个数据库密钥引擎角色以加载其配置。",
     infoText:
       "Select a database secrets engine role from Vault to pre-fill the form with its configuration including connection details, creation/revocation statements, TTL settings, etc.",
     namespaceTooltip: "Select the Vault namespace containing the database secrets engine.",
@@ -70,12 +70,12 @@ export const VAULT_ROLE_IMPORT_CONFIG: Record<VaultRoleImportEngine, VaultRoleIm
     roleSelectionMessage: "Please select a Vault database role to load",
     noMountsMessage:
       "No Vault mounts found. Please ensure you have database secrets engine configured.",
-    actionLabel: "Load Configuration",
+    actionLabel: "加载配置",
     scope: "project"
   },
   cassandra: {
-    title: "Load from HashiCorp Vault",
-    description: "Select a Cassandra database role to load its configuration.",
+    title: "从 HashiCorp Vault 加载",
+    description: "选择一个 Cassandra 数据库角色以加载其配置。",
     infoText:
       "Select a Cassandra database role from Vault to pre-fill the form with its configuration including connection details, creation/revocation statements, TTL settings, etc.",
     namespaceTooltip: "Select the Vault namespace containing the database secrets engine.",
@@ -91,12 +91,12 @@ export const VAULT_ROLE_IMPORT_CONFIG: Record<VaultRoleImportEngine, VaultRoleIm
     roleSelectionMessage: "Please select a Vault Cassandra role to load",
     noMountsMessage:
       "No Vault mounts found. Please ensure you have database secrets engine configured.",
-    actionLabel: "Load Configuration",
+    actionLabel: "加载配置",
     scope: "project"
   },
   kubernetes: {
-    title: "Load from HashiCorp Vault",
-    description: "Select a Kubernetes secrets engine role to load its configuration.",
+    title: "从 HashiCorp Vault 加载",
+    description: "选择一个 Kubernetes 密钥引擎角色以加载其配置。",
     infoText:
       "Select a Kubernetes secrets engine role from Vault to pre-fill the form with its configuration including cluster URL, CA certificate, TTL settings, etc.",
     namespaceTooltip: "Select the Vault namespace containing the Kubernetes secrets engine.",
@@ -112,13 +112,13 @@ export const VAULT_ROLE_IMPORT_CONFIG: Record<VaultRoleImportEngine, VaultRoleIm
     roleSelectionMessage: "Please select a Vault Kubernetes role to load",
     noMountsMessage:
       "No Vault mounts found. Please ensure you have Kubernetes secrets engine configured.",
-    actionLabel: "Load Configuration",
+    actionLabel: "加载配置",
     scope: "project"
   },
   kubernetesAuth: {
-    title: "Load Kubernetes Auth from HashiCorp Vault",
+    title: "从 HashiCorp Vault 加载 Kubernetes 认证",
     description:
-      "Load Kubernetes authentication configuration from your Vault instance. The auth method and role settings will be automatically translated and prefilled in the form.",
+      "从您的 Vault 实例加载 Kubernetes 身份验证配置。认证方式和角色设置将自动转换并预填到表单中。",
     namespaceTooltip: "Select the Vault namespace containing the Kubernetes auth configuration.",
     namespaceHelpText: "Select the Vault namespace to fetch available auth mounts",
     mountType: "kubernetes",
@@ -132,7 +132,7 @@ export const VAULT_ROLE_IMPORT_CONFIG: Record<VaultRoleImportEngine, VaultRoleIm
     roleSelectionMessage: "Please select a Kubernetes role to load",
     noMountsMessage:
       "No Vault auth mounts found. Please ensure you have Kubernetes authentication configured.",
-    actionLabel: "Load",
+    actionLabel: "加载",
     scope: "org"
   }
 };

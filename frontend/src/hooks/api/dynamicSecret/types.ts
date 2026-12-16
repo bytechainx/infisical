@@ -156,11 +156,11 @@ export enum DynamicSecretAwsIamCredentialType {
 }
 
 export const MILVUS_OBJECT_TYPES = [
-  { label: "Collection", value: "Collection" },
-  { label: "Database", value: "Database" },
-  { label: "Global", value: "Global" },
-  { label: "Cluster", value: "Cluster" },
-  { label: "User", value: "User" }
+  { label: "集合", value: "Collection" },
+  { label: "数据库", value: "Database" },
+  { label: "全局", value: "Global" },
+  { label: "集群", value: "Cluster" },
+  { label: "用户", value: "User" }
 ] as const;
 
 export type TDynamicSecretProvider =

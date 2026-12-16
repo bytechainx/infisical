@@ -20,11 +20,11 @@ const statusView: Record<
   ApprovalRequestStatus,
   { label: string; tone: "neutral" | "ok" | "warn" | "bad"; icon: IconName }
 > = {
-  [ApprovalRequestStatus.Pending]: { label: "Pending review", tone: "warn", icon: "clock" },
-  [ApprovalRequestStatus.Approved]: { label: "Approved", tone: "ok", icon: "check-c" },
-  [ApprovalRequestStatus.Rejected]: { label: "Rejected", tone: "bad", icon: "x" },
-  [ApprovalRequestStatus.Cancelled]: { label: "Cancelled", tone: "neutral", icon: "x" },
-  [ApprovalRequestStatus.Expired]: { label: "Expired", tone: "neutral", icon: "clock" }
+  [ApprovalRequestStatus.Pending]: { label: "待审核", tone: "warn", icon: "clock" },
+  [ApprovalRequestStatus.Approved]: { label: "已批准", tone: "ok", icon: "check-c" },
+  [ApprovalRequestStatus.Rejected]: { label: "已拒绝", tone: "bad", icon: "x" },
+  [ApprovalRequestStatus.Cancelled]: { label: "已取消", tone: "neutral", icon: "x" },
+  [ApprovalRequestStatus.Expired]: { label: "已过期", tone: "neutral", icon: "clock" }
 };
 
 const BADGE_TONES = { neutral: "outline", ok: "ok", warn: "warn", bad: "bad" } as const;

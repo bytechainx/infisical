@@ -59,7 +59,7 @@ export const ProjectMemberDetail = () => {
   const listHref = accessLinks.project(scope, ProjectAccessControlTabs.Member);
   const breadcrumb = [{ label: `${accessLabel(scope.projectType, "users")}`, href: listHref }];
 
-  if (permissionPending || query.isPending) return <PageLoader label="Loading user" />;
+  if (permissionPending || query.isPending) return <PageLoader label="正在加载用户" />;
   if (!permission.can(ProjectPermissionMemberActions.Read, ProjectPermissionSub.Member))
     return (
       <Stack gap={24}>
@@ -77,7 +77,7 @@ export const ProjectMemberDetail = () => {
     return (
       <Stack gap={24}>
         <PageHeader breadcrumb={breadcrumb} title={`${accessLabel(scope.projectType, "user")}`} />
-        <EmptyState title="User not found" />
+        <EmptyState title="未找到用户" />
       </Stack>
     );
 
@@ -135,25 +135,25 @@ export const ProjectMemberDetail = () => {
                 size="control-sm"
                 collapse
               >
-                <span aria-hidden="true">You</span>
-                <span className="sr-only">{`Your ${accessNoun(scope.projectType)} membership`}</span>
+                <span aria-hidden="true">您</span>
+                <span className="sr-only">{`您的 ${accessNoun(scope.projectType)} 成员身份`}</span>
               </Badge>
             ) : (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" iconRight="more">
-                    Options
+                    选项
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
                     onSelect={async () => {
                       if (await copyText(user.id))
-                        toast({ tone: "neutral", title: "User ID copied to clipboard" });
+                        toast({ tone: "neutral", title: "用户 ID 已复制到剪贴板" });
                     }}
                   >
                     <Icon name="copy" />
-                    Copy user ID
+                    复制用户 ID
                   </DropdownMenuItem>
                   {assumable && (
                     <DropdownMenuItem
@@ -161,7 +161,7 @@ export const ProjectMemberDetail = () => {
                       onSelect={() => setAssuming({ id: user.id, type: ActorType.USER })}
                     >
                       <Icon name="user" />
-                      Assume privileges
+                      临时提权
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuSeparator />
@@ -171,7 +171,7 @@ export const ProjectMemberDetail = () => {
                     onSelect={() => setRemoving(true)}
                   >
                     <Icon name="trash" />
-                    {`Remove user from ${accessNoun(scope.projectType)}`}
+                    {`从 ${accessNoun(scope.projectType)} 中移除用户`}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -184,7 +184,7 @@ export const ProjectMemberDetail = () => {
         aside={
           <Card variant="framed">
             <CardHeader>
-              <CardTitle>Details</CardTitle>
+              <CardTitle>详情</CardTitle>
             </CardHeader>
             <CardContent>
               <DataList
@@ -194,11 +194,11 @@ export const ProjectMemberDetail = () => {
                   ["Name", personName(user) ?? <Muted>-</Muted>],
                   [
                     "ID",
-                    <CopyValue key="id" value={user.id} label="Copy user ID">
+                    <CopyValue key="id" value={user.id} label="复制用户 ID">
                       <code>{user.id}</code>
                     </CopyValue>
                   ],
-                  ["Email", <CopyValue key="email" value={user.email} label="Copy user email" />],
+                  ["Email", <CopyValue key="email" value={user.email} label="复制用户邮箱" />],
                   ...(user.username !== user.email ? ([["Username", user.username]] as const) : []),
                   [`Joined ${accessNoun(scope.projectType)}`, formatDate(member.createdAt)]
                 ]}

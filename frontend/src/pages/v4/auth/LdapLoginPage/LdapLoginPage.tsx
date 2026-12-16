@@ -56,7 +56,7 @@ export const LdapLoginPage = () => {
         return;
       }
       saveLastLogin({ method: LoginMethod.LDAP, organizationSlug });
-      toast.success("Successfully logged in");
+      toast.success("登录成功");
       window.open(nextUrl);
       window.close();
     } catch {
@@ -68,21 +68,21 @@ export const LdapLoginPage = () => {
     <AuthPage
       variant="focused"
       pageTitle="Login"
-      title="Log in with LDAP"
+      title="使用 LDAP 登录"
       titleAction={
         <Button
           type="button"
           variant="link"
           onClick={() => navigate({ to: isAdminLogin ? v4Path("/login/admin") : v4Path("/login") })}
         >
-          Back
+          返回
         </Button>
       }
     >
       <form onSubmit={handleSubmission}>
         <Stack gap={16}>
           {!config.defaultAuthOrgSlug && !passedOrgSlug && (
-            <Field label="Organization slug">
+            <Field label="组织标识">
               <Input
                 size="lg"
                 value={organizationSlug}
@@ -91,7 +91,7 @@ export const LdapLoginPage = () => {
               />
             </Field>
           )}
-          <Field label="Username">
+          <Field label="用户名">
             <Input
               size="lg"
               value={username}
@@ -101,7 +101,7 @@ export const LdapLoginPage = () => {
               readOnly={passedUsername !== undefined}
             />
           </Field>
-          <Field label="Password">
+          <Field label="密码">
             <PasswordInput
               value={password}
               onChange={(event) => setPassword(event.target.value)}
@@ -117,7 +117,7 @@ export const LdapLoginPage = () => {
             disabledReason={ldapReason}
           >
             <ProviderMark provider="ldap" />
-            Continue with LDAP
+            使用 LDAP 继续
           </Button>
         </Stack>
       </form>

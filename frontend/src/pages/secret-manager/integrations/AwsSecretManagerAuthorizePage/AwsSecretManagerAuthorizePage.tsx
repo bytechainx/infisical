@@ -93,16 +93,15 @@ export const AWSSecretManagerAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize AWS Secrets Manager Integration" />
+      <PageTitle title="授权 AWS Secrets Manager 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS logo" />
-            <span>AWS Secrets Manager Integration</span>
+            <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS 徽标" />
+            <span>AWS Secrets Manager 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding the details below, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加以下详细信息后，系统将提示您为特定的 Infisical 项目和环境配置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -112,7 +111,7 @@ export const AWSSecretManagerAuthorizePage = () => {
                 rel="noopener noreferrer"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -126,7 +125,7 @@ export const AWSSecretManagerAuthorizePage = () => {
               defaultValue={AwsAuthType.AccessKey}
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="awssecretmanager-type">Authentication Mode</FieldLabel>
+                  <FieldLabel htmlFor="awssecretmanager-type">认证模式</FieldLabel>
                   <Select
                     defaultValue={field.value}
                     onValueChange={(e) => onChange(e)}
@@ -145,8 +144,8 @@ export const AWSSecretManagerAuthorizePage = () => {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value={AwsAuthType.AccessKey}>Access Key</SelectItem>
-                      <SelectItem value={AwsAuthType.AssumeRole}>AWS Assume Role</SelectItem>
+                      <SelectItem value={AwsAuthType.AccessKey}>访问密钥</SelectItem>
+                      <SelectItem value={AwsAuthType.AssumeRole}>AWS 代入角色</SelectItem>
                     </SelectContent>
                   </Select>
                   {Boolean(error) && (
@@ -162,7 +161,7 @@ export const AWSSecretManagerAuthorizePage = () => {
                   name="accessKey"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="awssecretmanager-accesskey">Access Key ID</FieldLabel>
+                      <FieldLabel htmlFor="awssecretmanager-accesskey">访问密钥 ID</FieldLabel>
                       <Input
                         placeholder=""
                         {...field}
@@ -184,7 +183,7 @@ export const AWSSecretManagerAuthorizePage = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="awssecretmanager-accesssecretkey">
-                        Secret Access Key
+                        密钥访问密钥
                       </FieldLabel>
                       <Input
                         type="password"
@@ -213,7 +212,7 @@ export const AWSSecretManagerAuthorizePage = () => {
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4" data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor="awssecretmanager-iamrolearn">
-                      IAM Role ARN For Role Assumption
+                      用于角色代入的 IAM 角色 ARN
                     </FieldLabel>
                     <Input
                       placeholder=""
@@ -234,7 +233,7 @@ export const AWSSecretManagerAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button type="submit" isPending={formState.isSubmitting} variant="project">
-              Connect to AWS Secrets Manager
+              连接到 AWS Secrets Manager
             </Button>
           </CardFooter>
         </form>

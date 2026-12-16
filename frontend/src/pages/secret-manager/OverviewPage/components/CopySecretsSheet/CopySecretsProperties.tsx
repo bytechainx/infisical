@@ -15,14 +15,14 @@ import {
 import type { CopySecretsAttributes } from "./copySecrets.types";
 
 const properties = [
-  { key: "value", label: "Secret value", description: "Copy values where you have read access." },
-  { key: "comment", label: "Comment", description: "Include the note attached to each secret." },
-  { key: "tags", label: "Tags", description: "Include assigned tags." },
-  { key: "metadata", label: "Metadata", description: "Include custom key/value metadata." },
+  { key: "value", label: "密钥值", description: "复制您拥有读取权限的值。" },
+  { key: "comment", label: "评论", description: "包含附加到每个密钥的备注。" },
+  { key: "tags", label: "标签", description: "包含已分配的标签。" },
+  { key: "metadata", label: "元数据", description: "包含自定义键/值元数据。" },
   {
     key: "skipMultilineEncoding",
-    label: "Multi-line encoding",
-    description: "Preserve the multi-line encoding setting."
+    label: "多行编码",
+    description: "保留多行编码设置。"
   }
 ] as const;
 
@@ -41,7 +41,7 @@ export const CopySecretsProperties = ({
     <Popover modal>
       <PopoverTrigger asChild>
         <Button type="button" variant="outline" size="sm" isDisabled={isDisabled}>
-          <SlidersHorizontalIcon /> Properties ({includedPropertyCount}/{properties.length})
+          <SlidersHorizontalIcon /> 属性 ({includedPropertyCount}/{properties.length})
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -52,11 +52,10 @@ export const CopySecretsProperties = ({
       >
         <div className="flex flex-col gap-1">
           <h3 id="copy-properties-heading" className="text-sm font-normal">
-            Include Properties
+            包含属性
           </h3>
           <p className="text-xs text-muted">
-            Keys are always copied. Unselected properties keep their existing destination values, or
-            use defaults for new secrets.
+            密钥名始终会被复制。未选择的属性将保留目标中的现有值，或为新密钥使用默认值。
           </p>
         </div>
         {properties.map(({ key, label, description }) => (

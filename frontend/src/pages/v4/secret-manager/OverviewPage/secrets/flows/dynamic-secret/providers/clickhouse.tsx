@@ -25,15 +25,15 @@ const connectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "https://your-host.clickhouse.cloud",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "default",
     autoComplete: "off",
     layout: "half"
@@ -41,18 +41,18 @@ const connectionFields = [
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   },
-  { name: "inputs.database", type: "text", label: "Database", placeholder: "default" },
+  { name: "inputs.database", type: "text", label: "数据库", placeholder: "default" },
   {
     name: "inputs.ca",
     type: "secret",
     label: "CA (SSL)",
     placeholder: "-----BEGIN CERTIFICATE----- ...",
-    description: "Needed for self-signed certificates.",
+    description: "自签名证书需要此项。",
     isOptional: true
   }
 ] satisfies readonly TDynamicSecretProviderField<TClickHouseFormValues>[];
@@ -61,44 +61,44 @@ const statementFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: "{{randomUsername}}"
   },
-  { name: "inputs.creationStatement", type: "textarea", label: "Creation Statement", rows: 3 },
-  { name: "inputs.revocationStatement", type: "textarea", label: "Revocation Statement", rows: 3 },
-  { name: "inputs.renewStatement", type: "textarea", label: "Renew Statement", rows: 3 }
+  { name: "inputs.creationStatement", type: "textarea", label: "创建语句", rows: 3 },
+  { name: "inputs.revocationStatement", type: "textarea", label: "撤销语句", rows: 3 },
+  { name: "inputs.renewStatement", type: "textarea", label: "续订声明", rows: 3 }
 ] satisfies readonly TDynamicSecretProviderField<TClickHouseFormValues>[];
 
 const passwordRequirementFields = [
-  { name: "inputs.passwordRequirements.length", type: "number", label: "Password Length" },
+  { name: "inputs.passwordRequirements.length", type: "number", label: "密码长度" },
   {
     name: "inputs.passwordRequirements.required.lowercase",
     type: "number",
-    label: "Lowercase Count",
+    label: "小写字母数量",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.uppercase",
     type: "number",
-    label: "Uppercase Count",
+    label: "大写字母数量",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.digits",
     type: "number",
-    label: "Digit Count",
+    label: "数字位数",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.symbols",
     type: "number",
-    label: "Symbol Count",
+    label: "符号数量",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.allowedSymbols",
     type: "text",
-    label: "Allowed Symbols",
+    label: "允许的符号",
     isOptional: true
   }
 ] satisfies readonly TDynamicSecretProviderField<TClickHouseFormValues>[];
@@ -114,15 +114,15 @@ const ClickHouseMetadataFields = () => {
       icon="plus"
       onClick={() => metadata.append({ key: "", value: "" })}
     >
-      Add entry
+      添加条目
     </Button>
   );
   return (
-    <ProviderGroup id="clickhouse-metadata" surface title="Metadata">
+    <ProviderGroup id="clickhouse-metadata" surface title="元数据">
       {metadata.fields.length === 0 ? (
         <Empty size="sm">
           <EmptyHeader>
-            <EmptyTitle>No metadata entries</EmptyTitle>
+            <EmptyTitle>暂无元数据条目</EmptyTitle>
           </EmptyHeader>
           <EmptyContent>{addEntry}</EmptyContent>
         </Empty>
@@ -135,7 +135,7 @@ const ClickHouseMetadataFields = () => {
                   control={control}
                   name={`metadata.${index}.key`}
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="Key" error={fieldError(error)}>
+                    <Field wide label="密钥" error={fieldError(error)}>
                       <Input {...field} invalid={Boolean(error)} />
                     </Field>
                   )}
@@ -144,7 +144,7 @@ const ClickHouseMetadataFields = () => {
                   control={control}
                   name={`metadata.${index}.value`}
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="Value" optional error={fieldError(error)}>
+                    <Field wide label="值" optional error={fieldError(error)}>
                       <Input {...field} invalid={Boolean(error)} />
                     </Field>
                   )}
@@ -156,7 +156,7 @@ const ClickHouseMetadataFields = () => {
                 size="icon"
                 icon="trash"
                 iconOnly
-                aria-label={`Remove metadata entry ${index + 1}`}
+                aria-label={`移除元数据条目 ${index + 1}`}
                 onClick={() => metadata.remove(index)}
               />
             </div>
@@ -179,9 +179,9 @@ const ClickHouseFields = () => {
           control={control}
           name="inputs.gatewayId"
           render={({ fieldState: { error } }) => (
-            <Field wide label="Gateway" error={fieldError(error)}>
+            <Field wide label="网关" error={fieldError(error)}>
               <GatewayPicker
-                label="Gateway"
+                label="网关"
                 invalid={Boolean(error)}
                 value={{ gatewayId: gatewayId ?? null, gatewayPoolId: gatewayPoolId ?? null }}
                 onChange={({ gatewayId: nextId, gatewayPoolId: nextPoolId }) => {
@@ -200,7 +200,7 @@ const ClickHouseFields = () => {
       <ProviderGroup
         id="clickhouse-statements"
         presentation="collapse"
-        title="Modify SQL Statements"
+        title="修改 SQL 语句"
       >
         <ProviderFields fields={statementFields} />
       </ProviderGroup>
@@ -208,7 +208,7 @@ const ClickHouseFields = () => {
       <ProviderGroup
         id="clickhouse-password"
         presentation="collapse"
-        title="Password Configuration (optional)"
+        title="密码配置（可选）"
       >
         <ProviderFields fields={passwordRequirementFields} />
       </ProviderGroup>

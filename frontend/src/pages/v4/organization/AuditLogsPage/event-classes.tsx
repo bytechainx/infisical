@@ -63,29 +63,29 @@ export const EventClassesCard = ({
   );
   const { value, save, status, pending } = useAutosave({
     value: stored,
-    errorMessage: "Couldn't update the recorded event classes. Try again.",
+    errorMessage: "无法更新录制的事件类别。请重试。",
     onSave: async (eventClasses) => {
       await onSave(eventClasses);
-      toast({ tone: "ok", title: "Audit log settings saved" });
+      toast({ tone: "ok", title: "审计日志设置已保存" });
     }
   });
 
   if (error)
     return (
-      <SettingsCard title="Event classes">
+      <SettingsCard title="事件类别">
         <EmptyState
           size="sm"
           media="bare"
           icon="alert"
-          title="Couldn't load the audit log settings"
-          description="Refresh the page to try again."
+          title="无法加载审计日志设置"
+          description="刷新页面后重试。"
         />
       </SettingsCard>
     );
 
   return (
     <SettingsCard
-      title="Event classes"
+      title="事件类别"
       description={description}
       loading={isPending}
       locked={locked}
@@ -124,7 +124,7 @@ export const EventClassesCard = ({
         {!newPrivileges && (
           <Button variant="link" underline="hover" asChild>
             <a href={orgHref(organization.id, "/access-management")}>
-              Upgrade the privilege system in access control
+              在访问控制中升级权限系统
             </a>
           </Button>
         )}

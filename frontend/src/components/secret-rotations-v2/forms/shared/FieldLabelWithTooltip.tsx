@@ -35,7 +35,7 @@ export const FieldLabelWithTooltip = ({
         <TooltipTrigger asChild>
           <button
             type="button"
-            aria-label="More information"
+            aria-label="更多信息"
             className="rounded-sm text-muted outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <HelpCircleIcon className="size-3.5" />

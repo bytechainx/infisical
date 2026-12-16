@@ -41,16 +41,16 @@ export const OrgNav = () => {
 
   const groups: OrgNavGroup[] = [
     {
-      label: "General",
+      label: "常规",
       collapsible: false,
       items: [
         {
-          label: "Home",
+          label: "首页",
           icon: isRootOrganization ? OrgIcon : SubOrgIcon,
           pathSuffix: "projects"
         },
         {
-          label: "Integrations",
+          label: "集成",
           icon: Blocks,
           pathSuffix: "integrations",
           // Keep highlighted on the app-connections OAuth/manifest callback pages
@@ -59,22 +59,22 @@ export const OrgNav = () => {
       ]
     },
     {
-      label: "Administration",
+      label: "管理",
       items: [
         {
-          label: "Access Control",
+          label: "访问控制",
           icon: Shield,
           pathSuffix: "access-management",
           activeMatch: /organizations\/[^/]+\/(members|identities|groups|roles)/
         },
         {
-          label: "Usage & Billing",
+          label: "用量与账单",
           icon: CreditCard,
           pathSuffix: "billing",
           hidden: !isRootOrganization
         },
-        { label: "Audit Logs", icon: FileText, pathSuffix: "audit-logs" },
-        { label: "Settings", icon: Settings, pathSuffix: "settings", opensSubmenu: true }
+        { label: "审计日志", icon: FileText, pathSuffix: "audit-logs" },
+        { label: "设置", icon: Settings, pathSuffix: "settings", opensSubmenu: true }
       ]
     }
   ];

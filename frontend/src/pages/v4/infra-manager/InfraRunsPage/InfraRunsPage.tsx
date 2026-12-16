@@ -28,19 +28,19 @@ import { StartRunDialog } from "../resources/start-run-dialog";
 const route = v4Path("/organizations/$orgId/projects/infra-management/$projectId/runs/");
 
 const VIEWS: { value: string; label: string; match: (run: TInfraRun) => boolean }[] = [
-  { value: "all", label: "All", match: () => true },
+  { value: "all", label: "全部", match: () => true },
   {
     value: "attention",
-    label: "Needs attention",
+    label: "需要注意",
     match: (run) =>
       run.status === InfraRunStatus.NeedsConfirmation ||
       run.status === InfraRunStatus.Errored ||
       isInfraRunActive(run)
   },
-  { value: "applied", label: "Applied", match: (run) => run.status === InfraRunStatus.Applied },
+  { value: "applied", label: "已应用", match: (run) => run.status === InfraRunStatus.Applied },
   {
     value: "speculative",
-    label: "Speculative",
+    label: "推测性",
     match: (run) => run.kind === InfraRunKind.Speculative
   }
 ];
@@ -67,8 +67,8 @@ export const InfraRunsPage = () => {
   let empty = (
     <EmptyState
       icon="list-checks"
-      title="No runs yet"
-      description="A run plans your configuration and, once confirmed, applies it."
+      title="暂无运行记录"
+      description="一次运行会规划您的配置，并在确认后应用该配置。"
       actions={
         <Button
           variant="accent"
@@ -76,7 +76,7 @@ export const InfraRunsPage = () => {
           disabledReason={startRunBlocker ?? undefined}
           onClick={() => setStarting(true)}
         >
-          Start run
+          开始运行
         </Button>
       }
     />
@@ -86,10 +86,10 @@ export const InfraRunsPage = () => {
     empty = (
       <EmptyState
         icon="list-checks"
-        title="No runs in this view"
+        title="此视图中暂无运行记录"
         actions={
           <Button variant="outline" onClick={() => setView("all")}>
-            Show all runs
+            显示所有运行
           </Button>
         }
       />
@@ -97,11 +97,11 @@ export const InfraRunsPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Runs" />
+      <PageTitle title="运行" />
       <Stack gap={24}>
         <PageHeader
-          title="Runs"
-          description="Plans and applies for this project, including speculative plans from pull requests."
+          title="运行"
+          description="此项目的计划与应用操作，包括来自 Pull Request 的推测性计划。"
           actions={
             <Button
               variant="accent"
@@ -109,12 +109,12 @@ export const InfraRunsPage = () => {
               disabledReason={startRunBlocker ?? undefined}
               onClick={() => setStarting(true)}
             >
-              Start run
+              开始运行
             </Button>
           }
           tabs={
             <Tabs
-              label="Run views"
+              label="运行视图"
               value={view}
               onChange={setView}
               tabs={VIEWS.map((entry) => ({
@@ -127,13 +127,13 @@ export const InfraRunsPage = () => {
         />
         <InfraLoadError message={loadError} />
         <FilterBar
-          label="Run filters"
+          label="运行筛选器"
           searchValue={search}
           search={
             <Input
               icon="search"
-              aria-label="Search runs"
-              placeholder="Search by message, branch, commit or author..."
+              aria-label="搜索运行记录"
+              placeholder="按消息、分支、提交或作者搜索..."
               slashShortcut
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -143,7 +143,7 @@ export const InfraRunsPage = () => {
         <RunsTable orgId={orgId} projectId={projectId} runs={visible} empty={empty} />
         {hasMoreRuns && (
           <Button variant="outline" loading={isLoadingMoreRuns} onClick={loadMoreRuns}>
-            Load older runs
+            加载更早的运行记录
           </Button>
         )}
       </Stack>

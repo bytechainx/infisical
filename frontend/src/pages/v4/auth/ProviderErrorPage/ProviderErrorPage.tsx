@@ -8,11 +8,11 @@ export const ProviderErrorPage = () => (
   <AuthPage
     variant="focused"
     pageTitle="Login Failed"
-    title="We couldn't sign you in"
-    description="Your sign-in provider didn't complete the login. Go back and try again."
+    title="无法为您登录"
+    description="您的登录提供商未完成登录流程。请返回重试。"
   >
     <Button asChild variant="accent" size="lg" className="w-full">
-      <Link to={v4Path("/login")}>Back to login</Link>
+      <Link to={v4Path("/login")}>返回登录</Link>
     </Button>
   </AuthPage>
 );

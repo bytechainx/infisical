@@ -47,13 +47,13 @@ const PlanBlockedAlert = ({
     tone="warn"
     actions={
       <Button variant="outline" size="sm" onClick={onUpgrade}>
-        Upgrade
+        升级
       </Button>
     }
   >
     {storageType === AgentVaultSessionLogStorageType.External
-      ? "Your plan no longer includes external storage. Upgrade to see recorded logs and keep recording. Recorded logs stay in your bucket."
-      : "Your plan doesn't include default storage, so session logs aren't being recorded. Upgrade to record and view them."}
+      ? "您的套餐不再包含外部存储。升级套餐即可查看已记录的日志并继续记录。已记录的日志仍保留在您的存储桶中。"
+      : "您的套餐不包含默认存储，因此不会记录会话日志。升级套餐即可记录并查看日志。"}
   </Alert>
 );
 
@@ -118,7 +118,7 @@ export const SessionLogAlerts = ({ orgId, projectId }: { orgId: string; projectI
         params={{ orgId, projectId }}
         search={{ selectedTab: "tab-session-logs" }}
       >
-        Go to settings
+        前往设置
       </Link>
     </Button>
   );
@@ -138,7 +138,7 @@ export const SessionLogAlerts = ({ orgId, projectId }: { orgId: string; projectI
       )}
       {isLoggingOff && (
         <Alert tone="warn" actions={settingsLink}>
-          Sessions aren&apos;t being logged, so there is no record of what your agents reached.
+          会话未开启日志记录，因此不会记录您的 Agent 访问了哪些内容。
         </Alert>
       )}
       {readAlert && (

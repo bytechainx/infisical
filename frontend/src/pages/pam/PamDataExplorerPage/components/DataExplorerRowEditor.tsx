@@ -70,7 +70,7 @@ export const DataExplorerRowEditor = ({
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent className="overflow-y-auto sm:max-w-lg">
         <SheetHeader>
-          <SheetTitle>Edit Row</SheetTitle>
+          <SheetTitle>编辑行</SheetTitle>
         </SheetHeader>
         <div className="space-y-3 p-4">
           {columns.map((col) => {
@@ -94,7 +94,7 @@ export const DataExplorerRowEditor = ({
                   {isPk(col.name) && <Badge className="text-[10px]">PK</Badge>}
                   {col.nullable && (
                     <Badge variant="outline" className="text-[10px]">
-                      nullable
+                      可为空
                     </Badge>
                   )}
                   {isNull && (
@@ -130,10 +130,10 @@ export const DataExplorerRowEditor = ({
         </div>
         <SheetFooter className="gap-2">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant="info" onClick={handleApply}>
-            Apply
+            应用
           </Button>
         </SheetFooter>
       </SheetContent>

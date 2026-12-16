@@ -67,9 +67,9 @@ export const HookSheet = ({
     content = (
       <Empty className="m-4 border">
         <EmptyHeader>
-          <EmptyTitle>Hook not found</EmptyTitle>
+          <EmptyTitle>未找到 Hook</EmptyTitle>
           <EmptyDescription>
-            This hook doesn&apos;t exist, or you don&apos;t have access to it.
+            此 Hook 不存在，或您无权访问它。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -91,8 +91,8 @@ export const HookSheet = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your changes to this hook will be lost."
+        title="放弃更改？"
+        description="您对此 Hook 的更改将会丢失。"
       />
     </>
   );

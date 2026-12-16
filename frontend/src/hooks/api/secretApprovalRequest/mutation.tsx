@@ -194,7 +194,7 @@ export const useBulkActOnSecretApprovalRequests = () => {
           errorMessage:
             typeof message === "string"
               ? message
-              : "Could not update this change request. Try again or open it for details."
+              : "无法更新此变更请求。请重试或打开查看详情。"
         }));
       }
       const failureById = new Map(

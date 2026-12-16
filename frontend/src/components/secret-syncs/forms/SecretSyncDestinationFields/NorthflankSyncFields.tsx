@@ -60,14 +60,13 @@ export const NorthflankSyncFields = () => {
               id="secret-sync-northflank-project-id-label"
               htmlFor="secret-sync-northflank-project-id"
             >
-              Project
+              项目
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the project exists in the connection&apos;s Northflank team and the
-                  connection has access to it.
+                  请确保该项目存在于连接的 Northflank 团队中，且连接对其具有访问权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -88,7 +87,7 @@ export const NorthflankSyncFields = () => {
                   setValue("destinationConfig.secretGroupName", "");
                 }}
                 options={projects}
-                placeholder="Select a project..."
+                placeholder="选择项目..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}
@@ -108,14 +107,13 @@ export const NorthflankSyncFields = () => {
               id="secret-sync-northflank-secret-group-id-label"
               htmlFor="secret-sync-northflank-secret-group-id"
             >
-              Secret Group
+              密钥组
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure the secret group exists in the connection&apos;s Northflank project and the
-                  connection has access to it.
+                  请确保该密钥组存在于连接的 Northflank 项目中，且连接对其具有访问权限。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -136,7 +134,7 @@ export const NorthflankSyncFields = () => {
                   setValue("destinationConfig.secretGroupName", v?.name ?? "");
                 }}
                 options={secretGroups}
-                placeholder="Select a secret group..."
+                placeholder="选择密钥组..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 getOptionKeywords={(option) => [option.id]}

@@ -51,7 +51,7 @@ export const HealthHoverCard = ({
         </div>
         {heartbeats && heartbeats.length > 0 && (
           <div className="flex flex-col gap-1 text-xs">
-            <span className="text-muted">Last heartbeat</span>
+            <span className="text-muted">上次心跳</span>
             {heartbeats.map((heartbeat) => (
               <div key={heartbeat.label ?? "heartbeat"} className="flex gap-2">
                 {heartbeat.label && (

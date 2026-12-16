@@ -97,8 +97,8 @@ export const ApprovalPolicyRow = ({
 
   return (
     <TableRow>
-      <TableCell title={policy.name || "Unnamed Policy"}>
-        {policy.name || <span className="text-muted">Unnamed Policy</span>}
+      <TableCell title={policy.name || "未命名策略"}>
+        {policy.name || <span className="text-muted">未命名策略</span>}
       </TableCell>
       <TableCell title={environmentNames}>{environmentNames}</TableCell>
       <TableCell title={policy.secretPath || "*"}>{policy.secretPath || "*"}</TableCell>
@@ -109,7 +109,7 @@ export const ApprovalPolicyRow = ({
               <button
                 type="button"
                 className="outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label={`View approvers for ${policy.name || "unnamed policy"}`}
+                aria-label={`查看 ${policy.name || "unnamed policy"} 的审批人`}
               >
                 <Icon />
                 <span>{policyDetails[policy.policyType].name}</span>
@@ -119,11 +119,11 @@ export const ApprovalPolicyRow = ({
           <PopoverContent
             align="end"
             className="max-h-96 thin-scrollbar w-64 overflow-y-auto px-3 py-2.5"
-            aria-label={`Approvers for ${policy.name || "unnamed policy"}`}
+            aria-label={`${policy.name || "unnamed policy"} 的审批人`}
           >
             {policy.delegatedApproval && (
               <span className="text-sm text-muted">
-                Requests are approved in {delegatedApprovalName}.
+                请求的审批位置为 {delegatedApprovalName}.
               </span>
             )}
             {!policy.delegatedApproval && labels && labels.length > 0 && (
@@ -134,11 +134,11 @@ export const ApprovalPolicyRow = ({
                     className="border-b border-foreground/10 pb-3 last:border-0 last:pb-0"
                   >
                     <div className="mb-1.5 font-medium text-foreground">
-                      {labels.length > 1 && `Step ${el.sequence} · `}
-                      {el.approvals} {el.approvals === 1 ? "approval" : "approvals"} required
+                      {labels.length > 1 && `第 ${el.sequence} 步 ·`}
+                      {el.approvals} {el.approvals === 1 ? "审批" : "审批"} 必填
                     </div>
                     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
-                      <dt className="text-muted">Users</dt>
+                      <dt className="text-muted">用户</dt>
                       <dd className="min-w-0 text-foreground">
                         {el.users.length ? (
                           <div className="flex flex-row flex-wrap gap-x-1 gap-y-1">
@@ -152,10 +152,10 @@ export const ApprovalPolicyRow = ({
                                       {approver.name || approver.id}
                                       <Badge variant="neutral">
                                         <BanIcon />
-                                        Removed
+                                        已移除
                                       </Badge>
                                       <span className="sr-only">
-                                        This user has been removed from the project.
+                                        此用户已从项目中移除。
                                       </span>
                                     </span>
                                     {!isLast && ","}
@@ -174,11 +174,10 @@ export const ApprovalPolicyRow = ({
                                     {getMemberLabel(member)}
                                     <Badge variant="neutral">
                                       <BanIcon />
-                                      Inactive
+                                      未启用
                                     </Badge>
                                     <span className="sr-only">
-                                      This user has been deactivated and no longer has an active
-                                      organization membership.
+                                      该用户已被停用，不再拥有有效的组织成员身份。
                                     </span>
                                   </span>
                                   {!isLast && ","}
@@ -187,12 +186,12 @@ export const ApprovalPolicyRow = ({
                             })}
                           </div>
                         ) : (
-                          <span className="text-muted">None</span>
+                          <span className="text-muted">无</span>
                         )}
                       </dd>
-                      <dt className="text-muted">Groups</dt>
+                      <dt className="text-muted">组</dt>
                       <dd className="min-w-0 text-foreground">
-                        {el.groupLabels || <span className="text-muted">None</span>}
+                        {el.groupLabels || <span className="text-muted">无</span>}
                       </dd>
                     </dl>
                   </div>
@@ -200,7 +199,7 @@ export const ApprovalPolicyRow = ({
               </div>
             )}
             {!policy.delegatedApproval && !labels?.length && (
-              <span className="text-sm text-muted">No approvers configured.</span>
+              <span className="text-sm text-muted">尚未配置审批人。</span>
             )}
           </PopoverContent>
         </Popover>
@@ -208,7 +207,7 @@ export const ApprovalPolicyRow = ({
       <TableCell variant="action">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton aria-label="Options" variant="ghost" size="xs">
+            <IconButton aria-label="选项" variant="ghost" size="xs">
               <EllipsisIcon />
             </IconButton>
           </DropdownMenuTrigger>
@@ -216,19 +215,19 @@ export const ApprovalPolicyRow = ({
             <DropdownMenuItem
               onClick={onEdit}
               isDisabled={!canEdit}
-              title={canEdit ? undefined : (editDisabledReason ?? "Access restricted")}
+              title={canEdit ? undefined : (editDisabledReason ?? "访问受限")}
             >
               <PencilIcon />
-              Edit Policy
+              编辑策略
             </DropdownMenuItem>
             <DropdownMenuItem
               variant="danger"
               onClick={onDelete}
               isDisabled={!canDelete}
-              title={canDelete ? undefined : "Access restricted"}
+              title={canDelete ? undefined : "访问受限"}
             >
               <Trash2Icon />
-              Delete Policy
+              删除策略
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

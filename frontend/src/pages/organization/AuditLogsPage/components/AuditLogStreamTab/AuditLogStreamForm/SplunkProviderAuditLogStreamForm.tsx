@@ -49,10 +49,10 @@ const formSchema = z.object({
         }
       }),
     port: z.coerce
-      .number({ invalid_type_error: "Port must be a number" })
-      .int("Port must be a whole number")
-      .min(1, "Port must be between 1 and 65535")
-      .max(65535, "Port must be between 1 and 65535"),
+      .number({ invalid_type_error: "端口必须为数字" })
+      .int("端口必须为整数")
+      .min(1, "端口必须在 1 到 65535 之间")
+      .max(65535, "端口必须在 1 到 65535 之间"),
     token: z.string().uuid().trim().min(1)
   }),
   ...auditLogStreamFiltersSchema.shape
@@ -91,7 +91,7 @@ export const SplunkProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
             shouldUnregister
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4">
-                <FieldLabel htmlFor="hostname">Hostname</FieldLabel>
+                <FieldLabel htmlFor="hostname">主机名</FieldLabel>
                 <Input
                   id="hostname"
                   {...field}
@@ -108,7 +108,7 @@ export const SplunkProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
             shouldUnregister
             render={({ field, fieldState: { error } }) => (
               <Field className="mb-4 w-28">
-                <FieldLabel htmlFor="port">Port</FieldLabel>
+                <FieldLabel htmlFor="port">端口</FieldLabel>
                 <Input id="port" type="number" {...field} isError={Boolean(error?.message)} />
                 <FieldError errors={[error]} />
               </Field>
@@ -121,7 +121,7 @@ export const SplunkProviderAuditLogStreamForm = ({ auditLogStream, onSubmit }: P
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="token">Splunk Token</FieldLabel>
+              <FieldLabel htmlFor="token">Splunk 令牌</FieldLabel>
               <SecretInput
                 value={value}
                 onChange={(e) => onChange(e.target.value)}

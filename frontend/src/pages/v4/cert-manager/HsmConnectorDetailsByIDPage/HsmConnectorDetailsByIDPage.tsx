@@ -75,17 +75,17 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
   const caColumns: DataTableColumn<THsmConnectorLinkedCertificateAuthority>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       render: (ca) => (
         <RowLink link={go.link(orgHref(orgId, `/cert-manager/ca/${ca.id}`))}>{ca.name}</RowLink>
       )
     },
-    { id: "type", header: "Type", width: 120, render: (ca) => capitalize(ca.type) },
+    { id: "type", header: "类型", width: 120, render: (ca) => capitalize(ca.type) },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 180,
       render: (ca) => (
         <Badge tone={ca.status === CaStatus.ACTIVE ? "ok" : "outline"} dot>
@@ -95,7 +95,7 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
     },
     {
       id: "key-label",
-      header: "HSM key label",
+      header: "HSM 密钥标签",
       mono: true,
       width: 240,
       render: (ca) => <KeyLabel value={ca.hsmKeyLabel} />
@@ -105,7 +105,7 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
   const certificateColumns: DataTableColumn<THsmConnectorLinkedCertificate>[] = [
     {
       id: "common-name",
-      header: "Common name",
+      header: "通用名称",
       primary: true,
       grow: true,
       render: (cert) => (
@@ -118,7 +118,7 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
       render: (cert) => (
         <Badge tone={cert.status === CertStatus.ACTIVE ? "ok" : "outline"} dot>
@@ -128,14 +128,14 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
     },
     {
       id: "key-label",
-      header: "HSM key label",
+      header: "HSM 密钥标签",
       mono: true,
       width: 240,
       render: (cert) => <KeyLabel value={cert.hsmKeyLabel} />
     },
     {
       id: "expires",
-      header: "Expires",
+      header: "到期",
       width: 140,
       render: (cert) => (cert.notAfter ? format(new Date(cert.notAfter), "MMM d, yyyy") : null)
     }
@@ -143,9 +143,9 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
 
   if (isPending)
     return (
-      <Card variant="framed" flush title="Certificates">
+      <Card variant="framed" flush title="证书">
         <DataTable
-          label="Linked certificates"
+          label="已关联证书"
           rows={certificates}
           columns={certificateColumns}
           getRowId={(cert) => cert.id}
@@ -158,12 +158,12 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
 
   if (!authorities.length && !totalCount)
     return (
-      <Card variant="framed" title="Linked resources">
+      <Card variant="framed" title="已关联资源">
         <EmptyState
           size="sm"
           icon="key"
-          title="No linked resources"
-          description="No certificate or certificate authority uses this connector, so you can delete it."
+          title="暂无关联资源"
+          description="没有证书或证书颁发机构使用此连接器，您可以将其删除。"
         />
       </Card>
     );
@@ -171,9 +171,9 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
   return (
     <>
       {authorities.length > 0 && (
-        <Card variant="framed" flush title="Certificate authorities">
+        <Card variant="framed" flush title="证书颁发机构">
           <DataTable
-            label="Linked certificate authorities"
+            label="已关联的证书颁发机构"
             rows={authorities}
             columns={caColumns}
             getRowId={(ca) => ca.id}
@@ -182,9 +182,9 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
         </Card>
       )}
       {totalCount > 0 && (
-        <Card variant="framed" flush title="Certificates">
+        <Card variant="framed" flush title="证书">
           <DataTable
-            label="Linked certificates"
+            label="已关联证书"
             rows={certificates}
             columns={certificateColumns}
             getRowId={(cert) => cert.id}
@@ -192,7 +192,7 @@ const LinkedResources = ({ orgId, connectorId }: { orgId: string; connectorId: s
             pagination={
               showPagination(totalCount) ? (
                 <Pagination
-                  label="Linked certificate pages"
+                  label="已关联的证书页面"
                   variant="compact"
                   page={page}
                   onPageChange={setPage}
@@ -260,33 +260,33 @@ const ConnectorDetail = ({
     if (result.ok) {
       toast({
         tone: "ok",
-        title: `HSM connector ${connector.name} verified`,
-        description: "The gateway reached the HSM and the slot is online."
+        title: `HSM 连接器 ${connector.name} 已验证`,
+        description: "网关已连接至 HSM，且插槽处于在线状态。"
       });
       return;
     }
     const firstFailed = result.members.find((member) => !member.ok);
     toast({
       tone: "bad",
-      title: `Couldn't verify ${connector.name}`,
+      title: `无法验证 ${connector.name}`,
       description:
         firstFailed && !firstFailed.ok
           ? `${firstFailed.errorCode}: ${firstFailed.errorMessage}`
-          : "The verify against the HSM failed."
+          : "针对 HSM 的验证失败。"
     });
   };
 
   return (
     <Stack gap={24}>
       <PageHeader
-        breadcrumb={[{ label: "HSM connectors", link: go.link(listHref) }]}
+        breadcrumb={[{ label: "HSM 连接器", link: go.link(listHref) }]}
         title={connector.name}
         actions={
           <>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="outline" icon="more">
-                  More
+                  更多
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -296,11 +296,11 @@ const ConnectorDetail = ({
                   }}
                 >
                   <Icon name="copy" />
-                  Copy connector ID
+                  复制连接器 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem disabledReason={editBlocked} onSelect={() => setEditing(true)}>
                   <Icon name="pencil" />
-                  Edit details
+                  编辑详情
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -309,7 +309,7 @@ const ConnectorDetail = ({
                   onSelect={() => setDeleting(true)}
                 >
                   <Icon name="trash" />
-                  Delete connector
+                  删除连接器
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -320,7 +320,7 @@ const ConnectorDetail = ({
               disabledReason={blocked(ProjectPermissionHsmConnectorActions.Test)}
               onClick={verify}
             >
-              Verify
+              验证
             </Button>
           </>
         }
@@ -328,7 +328,7 @@ const ConnectorDetail = ({
       <DetailLayout
         asideLabel="HSM connector details"
         aside={
-          <Card variant="framed" title="Details">
+          <Card variant="framed" title="详情">
             <DataList
               variant="props"
               density="compact"
@@ -389,7 +389,7 @@ const Page = () => {
   const { permission, isPending: isCheckingAccess } = useProjectPermission(projectId ?? "");
   const { data: connector, isPending } = useV4Adapter("hsmConnectors").useHsmConnector(connectorId);
   if (isResolving || isCheckingAccess || isPending)
-    return <Loader size="page" label="Loading HSM connector" />;
+    return <Loader size="page" label="正在加载 HSM 连接器" />;
   if (
     !permission.can(ProjectPermissionHsmConnectorActions.Read, ProjectPermissionSub.HsmConnectors)
   )
@@ -407,12 +407,12 @@ const Page = () => {
     return (
       <EmptyState
         icon="key"
-        title="HSM connector not found"
-        description="It may have been deleted, or you may not have access to it."
+        title="未找到 HSM 连接器"
+        description="它可能已被删除，或你没有访问权限。"
         actions={
           <Button variant="outline" asChild>
             <a href={orgHref(orgId, "/cert-manager/settings?selectedTab=hsm-connectors")}>
-              Back to HSM connectors
+              返回 HSM 连接器
             </a>
           </Button>
         }
@@ -423,7 +423,7 @@ const Page = () => {
 
 export const HsmConnectorDetailsByIDPage = () => (
   <>
-    <PageTitle title="HSM connector" />
+    <PageTitle title="HSM 连接器" />
     <Page />
   </>
 );

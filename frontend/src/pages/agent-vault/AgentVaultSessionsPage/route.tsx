@@ -15,6 +15,6 @@ export const Route = createFileRoute(
   ),
   search: { middlewares: [stripSearchParams({ sessionId: undefined })] },
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Sessions" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "会话" }] };
   }
 });

@@ -23,10 +23,10 @@ const DOCS_URL =
 const schema = z.object({
   isEnabled: z.boolean(),
   postExpiryRetentionDays: z.coerce
-    .number({ invalid_type_error: "Enter a number of days" })
-    .int("Enter a whole number of days")
-    .min(1, "Use at least 1 day")
-    .max(30, "Use 30 days or fewer"),
+    .number({ invalid_type_error: "输入天数" })
+    .int("输入整数天数")
+    .min(1, "至少使用 1 天")
+    .max(30, "最多使用 30 天"),
   skipCertsWithActiveSyncs: z.boolean()
 });
 
@@ -58,7 +58,7 @@ const CleanupForm = ({ config }: { config: TCertificateCleanupConfig | null }) =
     : undefined;
   return (
     <SettingsCard
-      title="Certificate cleanup"
+      title="证书清理"
       badges={docs}
       dirty={dirty}
       onDiscard={() => setDraft(savedDraft)}
@@ -82,7 +82,7 @@ const CleanupForm = ({ config }: { config: TCertificateCleanupConfig | null }) =
                   tone={config.lastRunStatus === "success" ? "ok" : "bad"}
                   icon={config.lastRunStatus === "success" ? "check-c" : "alert"}
                 >
-                  {config.lastRunStatus === "success" ? "Succeeded" : "Failed"} on{" "}
+                  {config.lastRunStatus === "success" ? "已成功" : "失败"} 于{" "}
                   {format(new Date(config.lastRunAt), "MMM d, yyyy, h:mm a")}
                 </StatusText>
               ],
@@ -95,14 +95,14 @@ const CleanupForm = ({ config }: { config: TCertificateCleanupConfig | null }) =
         )}
         <Switch
           layout="row"
-          label="Remove expired certificates"
-          description="Deletes certificates that stay expired past the retention period."
+          label="移除已过期的证书"
+          description="删除过期时间超过保留期限的证书。"
           checked={draft.isEnabled}
           onChange={(checked) => setDraft({ ...draft, isEnabled: checked })}
         />
         <Field
-          label="Retention after expiry (days)"
-          description="Between 1 and 30 days."
+          label="过期后保留时间（天）"
+          description="介于 1 到 30 天之间。"
           error={error}
         >
           <Input
@@ -120,8 +120,8 @@ const CleanupForm = ({ config }: { config: TCertificateCleanupConfig | null }) =
         </Field>
         <Switch
           layout="row"
-          label="Skip certificates with active syncs"
-          description="Keeps certificates that are synced to external services."
+          label="跳过存在活跃同步的证书"
+          description="保留已同步至外部服务的证书。"
           checked={draft.isEnabled && draft.skipCertsWithActiveSyncs}
           disabled={!draft.isEnabled}
           onChange={(checked) => setDraft({ ...draft, skipCertsWithActiveSyncs: checked })}
@@ -134,6 +134,6 @@ const CleanupForm = ({ config }: { config: TCertificateCleanupConfig | null }) =
 export const CleanupTab = () => {
   const { data: config, isPending } = useV4Adapter("certManagerSettings").useCleanupConfig();
   if (isPending)
-    return <SettingsCard title="Certificate cleanup" badges={docs} loading onSave={noop} />;
+    return <SettingsCard title="证书清理" badges={docs} loading onSave={noop} />;
   return <CleanupForm config={config ?? null} />;
 };

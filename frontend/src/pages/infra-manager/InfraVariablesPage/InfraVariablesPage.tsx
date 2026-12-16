@@ -58,7 +58,7 @@ const VariableValue = ({ variable }: { variable: TInfraVariable }) => {
     <span className="block max-w-96 truncate font-mono text-xs">
       {variable.sensitive
         ? "••••••••••••"
-        : variable.value || <span className="text-muted">Empty</span>}
+        : variable.value || <span className="text-muted">空</span>}
     </span>
   );
 };
@@ -81,12 +81,12 @@ const RowActions = ({
     <DropdownMenuContent sideOffset={2} align="end">
       <DropdownMenuItem onClick={onEdit}>
         <PencilIcon />
-        Edit
+        编辑
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem variant="danger" onClick={onDelete}>
         <TrashIcon />
-        Delete
+        删除
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
@@ -112,26 +112,25 @@ export const InfraVariablesPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col gap-5">
-      <PageTitle title="Variables" />
+      <PageTitle title="变量" />
       <PageHeader
         scope={ProjectType.InfraManager}
         icon={VariableIcon}
-        title="Variables"
-        description="Inputs and secrets that every run in this project receives."
+        title="变量"
+        description="此项目中每次运行所接收的输入和密钥。"
       />
       <InfraLoadError message={loadError} />
 
       <Card>
         <CardHeader>
-          <CardTitle>Variables</CardTitle>
+          <CardTitle>变量</CardTitle>
           <CardDescription>
-            Terraform variables set inputs your configuration declares. Environment variables are
-            set in the shell that runs each plan and apply.
+            Terraform 变量用于设置配置中声明的输入。环境变量则设置在执行每次 plan 和 apply 的 shell 中。
           </CardDescription>
           <CardAction>
             <Button variant="project" onClick={() => setVariableSheet({ variable: null })}>
               <PlusIcon />
-              Add Variable
+              添加变量
             </Button>
           </CardAction>
         </CardHeader>
@@ -153,8 +152,7 @@ export const InfraVariablesPage = () => {
           </Tabs>
           {isReadOnlyCategory && (
             <p className="mt-3 text-sm text-muted">
-              Your role can&apos;t change environment variables. They can change what a run
-              executes, so only members who may read every secret in the project can set them.
+              您的角色无法更改环境变量。由于环境变量会改变运行时的执行内容，只有具备读取项目中所有密钥权限的成员才能设置它们。
             </p>
           )}
         </CardContent>
@@ -162,8 +160,8 @@ export const InfraVariablesPage = () => {
           <CardContent>
             <Empty className="border">
               <EmptyHeader>
-                <EmptyTitle>No {CATEGORY_TABS[category].toLowerCase()}</EmptyTitle>
-                <EmptyDescription>Add one to pass it to every run.</EmptyDescription>
+                <EmptyTitle>否 {CATEGORY_TABS[category].toLowerCase()}</EmptyTitle>
+                <EmptyDescription>添加一个以在每次运行时传入。</EmptyDescription>
               </EmptyHeader>
             </Empty>
           </CardContent>
@@ -171,9 +169,9 @@ export const InfraVariablesPage = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-1/4">Key</TableHead>
-                <TableHead className="w-2/5">Value</TableHead>
-                <TableHead>Updated</TableHead>
+                <TableHead className="w-1/4">密钥</TableHead>
+                <TableHead className="w-2/5">值</TableHead>
+                <TableHead>已更新</TableHead>
                 <TableHead variant="action" />
               </TableRow>
             </TableHeader>
@@ -185,7 +183,7 @@ export const InfraVariablesPage = () => {
                       <span className="flex items-center gap-2 font-mono text-sm">
                         {variable.key}
                         {variable.hcl && <Badge variant="neutral">HCL</Badge>}
-                        {variable.sensitive && <Badge variant="neutral">Sensitive</Badge>}
+                        {variable.sensitive && <Badge variant="neutral">敏感</Badge>}
                       </span>
                       {variable.description && (
                         <span className="text-xs text-muted">{variable.description}</span>
@@ -201,7 +199,7 @@ export const InfraVariablesPage = () => {
                   <TableCell variant="action">
                     {!isReadOnlyCategory && (
                       <RowActions
-                        label="Open variable actions"
+                        label="打开变量操作"
                         onEdit={() => setVariableSheet({ variable })}
                         onDelete={() => setVariableToDelete(variable)}
                       />
@@ -224,8 +222,8 @@ export const InfraVariablesPage = () => {
       <ConfirmationAlertDialog
         isOpen={Boolean(variableToDelete)}
         onOpenChange={(isOpen) => !isOpen && setVariableToDelete(null)}
-        title={`Delete "${variableToDelete?.key}"`}
-        description="Runs stop receiving this variable. This cannot be undone."
+        title={`删除“${variableToDelete?.key}”`}
+        description="运行将停止接收此变量。此操作不可撤销。"
         confirmKey={variableToDelete?.key ?? ""}
         onConfirm={() => {
           if (!variableToDelete) return;

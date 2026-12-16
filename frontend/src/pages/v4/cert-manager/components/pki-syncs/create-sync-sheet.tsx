@@ -119,8 +119,8 @@ const pkiSyncDefaults = (
 const AutoSyncField = () => (
   <SwitchField
     name="isAutoSyncEnabled"
-    label="Auto-sync on change"
-    description="Sync automatically when the certificates this sync holds change. Turn off to sync only manually."
+    label="变更时自动同步"
+    description="当此同步包含的证书发生变化时自动同步。关闭后将仅支持手动同步。"
   />
 );
 
@@ -267,22 +267,20 @@ const CreateSyncForm = ({
         return (
           <Stack gap={16}>
             <PkiSyncReviewFields applicationId={applicationId} />
-            <Alert tone="warn" title="Infisical is the source of truth for this destination">
+            <Alert tone="warn" title="Infisical 是此目标位置的真实数据源">
               <Stack gap={8}>
                 <span>
-                  Certificates in {destinationName} are overwritten, and direct edits there may be
-                  overwritten by future syncs.
+                  证书位于 {destinationName} 会被覆盖，且在该处进行的直接编辑可能会被后续同步覆盖。
                 </span>
                 {syncOption?.canRemoveCertificates && canRemoveCertificates && (
                   <span>
-                    Certificates that leave this sync are deleted from {destinationName}, whether
-                    they stopped being active, were deleted, or stopped matching the filters.
+                    移出此同步的证书会从以下目标删除： {destinationName}，无论它们是已停用、已删除，还是不再匹配筛选条件。
                   </span>
                 )}
               </Stack>
             </Alert>
             <Checkbox
-              label="I understand"
+              label="我已了解"
               checked={acknowledged}
               onCheckedChange={(checked) => setAcknowledged(checked === true)}
             />
@@ -295,7 +293,7 @@ const CreateSyncForm = ({
     ...(pickerStep
       ? [
           {
-            title: "Service",
+            title: "服务",
             summary: destinationName,
             render: () => <PkiSyncDestinationPicker onSelect={() => setStep(1)} />
           }
@@ -332,7 +330,7 @@ const CreateSyncForm = ({
         layout="aside"
         title={
           <ProviderLabel kind="pki-sync" value={destination}>
-            {destinationName} certificate sync
+            {destinationName} 证书同步
           </ProviderLabel>
         }
         badges={
@@ -393,8 +391,8 @@ const CreateSyncForm = ({
       <DiscardChangesAlertDialog
         open={discarding}
         onOpenChange={setDiscarding}
-        title="Discard sync setup?"
-        description="Your progress configuring this sync will be lost."
+        title="放弃同步设置？"
+        description="配置此同步的进度将会丢失。"
         onDiscard={() => {
           setDiscarding(false);
           if (step === 0 && pickerStep) onPickAnother();
@@ -436,13 +434,13 @@ export const CreatePkiSyncSheet = ({
         <MultiStep
           variant="sheet"
           layout="aside"
-          title="Add certificate sync"
+          title="添加证书同步"
           open
           onOpenChange={(next) => !next && close()}
           completeLabel="Continue"
           steps={[
             {
-              title: "Service",
+              title: "服务",
               disabledReason: "Choose a service",
               render: () => (
                 <PkiSyncDestinationPicker

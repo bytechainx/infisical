@@ -12,11 +12,11 @@ export const HCVaultSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Secrets Engine Mount</DetailLabel>
+        <DetailLabel>密钥引擎挂载点</DetailLabel>
         <DetailValue>{mount}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Path</DetailLabel>
+        <DetailLabel>路径</DetailLabel>
         <DetailValue>{path}</DetailValue>
       </Detail>
     </>

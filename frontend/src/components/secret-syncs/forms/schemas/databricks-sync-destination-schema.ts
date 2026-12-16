@@ -7,7 +7,7 @@ export const DatabricksSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Databricks),
     destinationConfig: z.object({
-      scope: z.string().trim().min(1, "Databricks scope required")
+      scope: z.string().trim().min(1, "必须填写 Databricks Scope")
     })
   })
 );

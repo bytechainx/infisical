@@ -125,7 +125,7 @@ const DataSource = ({ dataSource }: { dataSource: TSecretScanningDataSource }) =
       <Stack gap={24}>
         <PageHeader
           breadcrumb={[
-            { label: "Data sources", href: orgHref(orgId, "/secret-scanning/data-sources") }
+            { label: "数据源", href: orgHref(orgId, "/secret-scanning/data-sources") }
           ]}
           title={dataSource.name}
           badges={<DataSourceStatus dataSource={dataSource} size="control-sm" />}
@@ -133,18 +133,18 @@ const DataSource = ({ dataSource }: { dataSource: TSecretScanningDataSource }) =
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="outline" icon="more">
-                  More
+                  更多
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem
                   onSelect={async () => {
                     if (await copyText(dataSource.id))
-                      toast({ tone: "ok", title: "Data source ID copied to clipboard" });
+                      toast({ tone: "ok", title: "数据源 ID 已复制到剪贴板" });
                   }}
                 >
                   <Icon name="copy" />
-                  Copy data source ID
+                  复制数据源 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={scanReason}
@@ -159,18 +159,18 @@ const DataSource = ({ dataSource }: { dataSource: TSecretScanningDataSource }) =
                       failed("Failed to trigger scan", error);
                       return;
                     }
-                    toast({ tone: "ok", title: `Scan triggered for ${dataSource.name}` });
+                    toast({ tone: "ok", title: `已触发对 ${dataSource.name} 的扫描` });
                   }}
                 >
                   <Icon name="sync" />
-                  Scan all {resource.pluralNoun}
+                  全部扫描 {resource.pluralNoun}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           }
           tabs={
             <Tabs
-              label="Data source sections"
+              label="数据源分段"
               value={tab}
               onChange={(next) =>
                 navigate({
@@ -180,13 +180,13 @@ const DataSource = ({ dataSource }: { dataSource: TSecretScanningDataSource }) =
               tabs={[
                 {
                   value: "findings",
-                  label: "Findings",
+                  label: "发现项",
                   count: unresolvedCount > 0 ? unresolvedCount : undefined,
                   content: null
                 },
                 { value: "resources", label: resource.pluralTitle, content: null },
-                { value: "scan-history", label: "Scan history", content: null },
-                { value: "settings", label: "Settings", content: null }
+                { value: "scan-history", label: "扫描历史", content: null },
+                { value: "settings", label: "设置", content: null }
               ]}
             />
           }
@@ -199,7 +199,7 @@ const DataSource = ({ dataSource }: { dataSource: TSecretScanningDataSource }) =
 
 const Guarded = ({ dataSource }: { dataSource: TSecretScanningDataSource }) => {
   const { permission, isPending } = useProjectPermission(dataSource.projectId);
-  if (isPending) return <Loader size="page" label="Loading data source" />;
+  if (isPending) return <Loader size="page" label="正在加载数据源" />;
   if (
     !permission.can(
       ProjectPermissionSecretScanningDataSourceActions.Read,
@@ -225,13 +225,13 @@ const SecretScanningDataSourceByIdPageContent = () => {
     type: type as SecretScanningDataSource,
     dataSourceId
   });
-  if (isPending) return <Loader size="page" label="Loading data source" />;
+  if (isPending) return <Loader size="page" label="正在加载数据源" />;
   if (!dataSource)
     return (
       <EmptyState
         icon="git"
-        title="Data source not found"
-        description={`No ${SECRET_SCANNING_DATA_SOURCE_MAP[type as SecretScanningDataSource]?.name ?? "Secret Scanning"} data source has the ID ${dataSourceId}.`}
+        title="未找到数据源"
+        description={`没有 ID 为 ${dataSourceId} 的 ${SECRET_SCANNING_DATA_SOURCE_MAP[type as SecretScanningDataSource]?.name ?? "Secret Scanning"} 数据源。`}
       />
     );
   return <Guarded dataSource={dataSource} />;
@@ -239,7 +239,7 @@ const SecretScanningDataSourceByIdPageContent = () => {
 
 export const SecretScanningDataSourceByIdPage = () => (
   <>
-    <PageTitle title="Secret Scanning Data Source" />
+    <PageTitle title="密钥扫描数据源" />
     <SecretScanningDataSourceByIdPageContent />
   </>
 );

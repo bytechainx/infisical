@@ -65,7 +65,7 @@ export const GitHubManifestCallbackPage = () => {
     };
 
     if (!gitHubAppId || !slug || !installState) {
-      createNotification({ type: "error", text: "Invalid GitHub manifest callback parameters." });
+      createNotification({ type: "error", text: "无效的 GitHub 清单回调参数。" });
       navigateBack(false);
       return;
     }
@@ -75,7 +75,7 @@ export const GitHubManifestCallbackPage = () => {
     // token stored when the user kicked off app creation. This blocks a crafted callback URL from
     // pre-seeding the connection form with an attacker-chosen app id.
     if (!consumeCsrfToken(installState)) {
-      createNotification({ type: "error", text: "Invalid GitHub manifest callback state." });
+      createNotification({ type: "error", text: "无效的 GitHub 清单回调状态。" });
       navigateBack(false);
       return;
     }
@@ -93,15 +93,15 @@ export const GitHubManifestCallbackPage = () => {
 
     createNotification({
       type: "success",
-      text: "GitHub App created. Select it and finish setting up your connection."
+      text: "GitHub App 已创建。请选择它并完成连接设置。"
     });
     navigateBack(true);
   }, []);
 
   return (
     <>
-      <PageTitle title="Creating GitHub App" />
-      <PageLoader text="Creating your GitHub App, please wait..." />
+      <PageTitle title="正在创建 GitHub App" />
+      <PageLoader text="正在创建您的 GitHub App，请稍候..." />
     </>
   );
 };

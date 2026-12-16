@@ -22,11 +22,11 @@ const AcmeOptions = ({
   value: AcmeDraft;
   onChange: (next: AcmeDraft) => void;
 }) => (
-  <FieldSet legend="Advanced options">
+  <FieldSet legend="高级选项">
     <Switch
       layout="row"
-      label="Skip DNS ownership verification"
-      description="Skip DNS-01 and HTTP-01 challenge enforcement during enrollment."
+      label="跳过 DNS 所有权验证"
+      description="在注册期间跳过 DNS-01 和 HTTP-01 质询校验。"
       checked={value.skipDnsOwnershipVerification}
       disabledReason={
         value.skipEabBinding ? "Turn off Skip EAB binding first. Only one can be on." : undefined
@@ -37,8 +37,8 @@ const AcmeOptions = ({
     />
     <Switch
       layout="row"
-      label="Skip EAB binding"
-      description="Let ACME accounts register without an EAB key."
+      label="跳过 EAB 绑定"
+      description="允许 ACME 账户在没有 EAB 密钥的情况下注册。"
       checked={value.skipEabBinding}
       disabledReason={
         value.skipDnsOwnershipVerification
@@ -92,7 +92,7 @@ const EabCredentials = ({
   };
   return (
     <FieldSet
-      legend="EAB credentials"
+      legend="EAB 凭据"
       actions={
         <Inline gap={8}>
           <Button
@@ -103,7 +103,7 @@ const EabCredentials = ({
             disabledReason={action === "rotate" ? "Wait for the rotation to finish" : undefined}
             onClick={onReveal}
           >
-            {credentials ? "Hide" : "Reveal"}
+            {credentials ? "隐藏" : "显示"}
           </Button>
           <Button
             variant="outline"
@@ -113,23 +113,23 @@ const EabCredentials = ({
             disabledReason={action === "reveal" ? "Wait for the credentials to load" : undefined}
             onClick={onRotate}
           >
-            Rotate
+            轮换
           </Button>
         </Inline>
       }
     >
       {credentials ? (
         <>
-          <Field label="EAB key ID">
-            <Snippet label="EAB key ID" copyLabel="Copy EAB key ID" value={credentials.eabKid} />
+          <Field label="EAB 密钥 ID">
+            <Snippet label="EAB 密钥 ID" copyLabel="Copy EAB key ID" value={credentials.eabKid} />
           </Field>
-          <Field label="EAB secret">
-            <Snippet label="EAB secret" copyLabel="Copy EAB secret" value={credentials.eabSecret} />
+          <Field label="EAB 密钥">
+            <Snippet label="EAB 密钥" copyLabel="Copy EAB secret" value={credentials.eabSecret} />
           </Field>
         </>
       ) : (
         <SmallText muted>
-          Reveal the key ID and secret to copy them into your ACME client.
+          显示密钥 ID 和密钥，以便将其复制到您的 ACME 客户端。
         </SmallText>
       )}
     </FieldSet>
@@ -157,7 +157,7 @@ const ConfiguredAcme = ({
   );
   const { value, save, pending } = useAutosave({
     value: stored,
-    errorMessage: "Couldn't update ACME enrollment. Try again.",
+    errorMessage: "无法更新 ACME 注册。请重试。",
     onSave: async (next) => {
       await run(() => set.mutateAsync({ applicationId, profileId, ...next }));
       saved("ACME enrollment updated");
@@ -184,13 +184,13 @@ const ConfiguredAcme = ({
       <EnrollmentBody {...body}>
         <Stack gap={24}>
           {state.acme?.directoryUrl && (
-            <FieldSet legend="Endpoint">
+            <FieldSet legend="端点">
               <Field
-                label="ACME directory URL"
-                description="Point your ACME client at this URL to register an account."
+                label="ACME 目录 URL"
+                description="将您的 ACME 客户端指向此 URL 以注册账户。"
               >
                 <Snippet
-                  label="ACME directory URL"
+                  label="ACME 目录 URL"
                   copyLabel="Copy ACME directory URL"
                   value={state.acme.directoryUrl}
                 />

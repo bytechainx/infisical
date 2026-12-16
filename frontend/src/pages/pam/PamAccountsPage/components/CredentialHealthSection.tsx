@@ -19,25 +19,25 @@ type StatusPresentation = {
 
 const STATUS: Record<PamHeartbeatStatus, StatusPresentation> = {
   [PamHeartbeatStatus.Healthy]: {
-    label: "Healthy",
+    label: "健康",
     indicator: "●",
     className: "text-success",
     reasonClassName: ""
   },
   [PamHeartbeatStatus.InvalidCredentials]: {
-    label: "Out of Sync",
+    label: "不同步",
     indicator: "●",
     className: "text-danger",
     reasonClassName: "border-danger/40 bg-danger/10 text-danger"
   },
   [PamHeartbeatStatus.CannotCheck]: {
-    label: "Unreachable",
+    label: "不可达",
     indicator: "●",
     className: "text-warning",
     reasonClassName: "border-warning/40 bg-warning/10 text-warning"
   },
   [PamHeartbeatStatus.Unknown]: {
-    label: "Unchecked",
+    label: "未选中",
     indicator: "○",
     className: "text-muted",
     reasonClassName: "border-border bg-container text-muted"
@@ -78,9 +78,9 @@ export const CredentialHealthSection = ({ accountId, onBeforeCheck }: Props) => 
     if (onBeforeCheck && !(await onBeforeCheck())) return;
     try {
       await checkNow.mutateAsync({ accountId });
-      createNotification({ text: "Credential check complete", type: "success" });
+      createNotification({ text: "凭据检查完成", type: "success" });
     } catch {
-      createNotification({ text: "Failed to check credential", type: "error" });
+      createNotification({ text: "检查凭据失败", type: "error" });
     }
   };
 
@@ -88,11 +88,11 @@ export const CredentialHealthSection = ({ accountId, onBeforeCheck }: Props) => 
     <div className="mt-2 border-t border-border pt-4">
       <div className="mb-2 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-normal text-foreground">Credential health</h3>
+          <h3 className="text-sm font-normal text-foreground">凭据健康状态</h3>
           <p className="text-xs text-muted">
             {heartbeat.enabled
-              ? `Checked every ${formatRotationInterval(heartbeat.intervalSeconds)}, from ${heartbeat.templateName}.`
-              : `Scheduled checks are off for ${heartbeat.templateName}.`}
+              ? `每 ${formatRotationInterval(heartbeat.intervalSeconds)} 检查一次，起始时间为 ${heartbeat.templateName}。`
+              : `已关闭 ${heartbeat.templateName} 的定时检查。`}
           </p>
         </div>
         <span className={`text-xs font-medium ${className}`}>
@@ -101,17 +101,17 @@ export const CredentialHealthSection = ({ accountId, onBeforeCheck }: Props) => 
       </div>
 
       {!heartbeat.enabled && status !== PamHeartbeatStatus.Unknown && (
-        <DetailRow label="Result">
+        <DetailRow label="结果">
           <span className="text-sm text-muted">
-            From the last check, before checking was turned off
+            来自关闭检查前的最后一次检查
           </span>
         </DetailRow>
       )}
-      <DetailRow label="Last checked">
+      <DetailRow label="上次检查">
         <span className="text-sm text-muted">{relative(heartbeat.lastCheckedAt)}</span>
       </DetailRow>
       {!isHealthy && (
-        <DetailRow label="Last healthy">
+        <DetailRow label="上次健康时间">
           <span className="text-sm text-muted">{relative(heartbeat.lastHealthyAt)}</span>
         </DetailRow>
       )}
@@ -131,7 +131,7 @@ export const CredentialHealthSection = ({ accountId, onBeforeCheck }: Props) => 
         isPending={checkNow.isPending}
         onClick={handleCheckNow}
       >
-        Check now
+        立即检查
       </Button>
     </div>
   );

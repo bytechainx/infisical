@@ -92,26 +92,26 @@ const schema = z
     jwksUri: z.string().optional(),
     tokenEndpoint: z.string().optional(),
     userinfoEndpoint: z.string().optional(),
-    clientId: z.string().min(1, "Client ID is required"),
+    clientId: z.string().min(1, "客户端 ID 为必填项"),
     clientSecret: z.string().optional(),
     allowedEmailDomains: z.string().optional(),
     jwtSignatureAlgorithm: z.nativeEnum(OIDCJWTSignatureAlgorithm).optional(),
     mfaClaimName: z
       .string()
       .trim()
-      .min(1, "Claim name is required")
-      .max(128, "Claim name is too long")
+      .min(1, "声明名称为必填项")
+      .max(128, "声明名称过长")
       .default("amr"),
     mfaAmrValues: z
-      .array(z.string().trim().min(1).max(64, "Value is too long"))
-      .max(20, "At most 20 values")
+      .array(z.string().trim().min(1).max(64, "值过长"))
+      .max(20, "最多 20 个值")
       .optional(),
-    groupsClaimName: z.string().trim().max(128, "Claim name is too long").default("groups"),
+    groupsClaimName: z.string().trim().max(128, "声明名称过长").default("groups"),
     additionalScopes: z
       .array(
-        z.string().trim().min(1).max(128, "Scope is too long").regex(SCOPE_PATTERN, SCOPE_ERROR)
+        z.string().trim().min(1).max(128, "作用域过长").regex(SCOPE_PATTERN, SCOPE_ERROR)
       )
-      .max(20, "At most 20 scopes")
+      .max(20, "最多 20 个作用域")
       .optional()
   })
   .superRefine((data, ctx) => {
@@ -196,7 +196,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
     handlePopUpClose("addOIDC");
 
     createNotification({
-      text: "Successfully deleted OIDC configuration.",
+      text: "OIDC 配置删除成功。",
       type: "success"
     });
   };
@@ -314,7 +314,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
     setScopeTagError(null);
 
     createNotification({
-      text: `Successfully ${data?.isActive ? "updated" : "added"} OIDC SSO configuration`,
+      text: `已成功 ${data?.isActive ? "updated" : "added"} OIDC SSO 配置`,
       type: "success"
     });
   };
@@ -360,32 +360,32 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
           <form onSubmit={handleSubmit(onOIDCModalSubmit)} className="flex h-full min-h-0 flex-col">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-x-2">
-                Manage OIDC Configuration
+                管理 OIDC 配置
                 <DocumentationLinkBadge href="https://infisical.com/docs/integrations/user-authentication" />
               </SheetTitle>
             </SheetHeader>
             <div className="thin-scrollbar flex-1 overflow-y-auto">
               <FormSection
-                title="Identity Provider"
-                description="How Infisical locates your IdP's OIDC endpoints."
+                title="身份提供商"
+                description="Infisical 如何定位您 IdP 的 OIDC 端点。"
               >
                 <Controller
                   control={control}
                   name="configurationType"
                   render={({ field: { onChange, value } }) => (
                     <Field>
-                      <FieldLabel>Configuration Type</FieldLabel>
+                      <FieldLabel>配置类型</FieldLabel>
                       <Tabs value={value} onValueChange={onChange}>
                         <TabsList
                           variant="filled"
-                          aria-label="Configuration type"
+                          aria-label="配置类型"
                           className="w-full"
                         >
                           <TabsTrigger value={ConfigurationType.DISCOVERY_URL}>
-                            Discovery URL
+                            发现 URL
                           </TabsTrigger>
                           <TabsTrigger value={ConfigurationType.CUSTOM}>
-                            Custom Endpoints
+                            自定义端点
                           </TabsTrigger>
                         </TabsList>
                       </Tabs>
@@ -398,7 +398,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                     name="discoveryURL"
                     render={({ field, fieldState: { error } }) => (
                       <Field>
-                        <FieldLabel htmlFor="oidc-discovery-url">Discovery Document URL</FieldLabel>
+                        <FieldLabel htmlFor="oidc-discovery-url">发现文档 URL</FieldLabel>
                         <Input
                           id="oidc-discovery-url"
                           placeholder="https://idp.example.com/.well-known/openid-configuration"
@@ -434,14 +434,14 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   name="jwtSignatureAlgorithm"
                   render={({ field: { onChange, value }, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="oidc-jwt-algorithm">JWT Signature Algorithm</FieldLabel>
+                      <FieldLabel htmlFor="oidc-jwt-algorithm">JWT 签名算法</FieldLabel>
                       <Select value={value} onValueChange={onChange}>
                         <SelectTrigger
                           id="oidc-jwt-algorithm"
                           className="w-full"
                           isError={Boolean(error)}
                         >
-                          <SelectValue placeholder="Select algorithm" />
+                          <SelectValue placeholder="选择算法" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value={OIDCJWTSignatureAlgorithm.RS256}>RS256</SelectItem>
@@ -457,15 +457,15 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
               </FormSection>
 
               <FormSection
-                title="Client Credentials"
-                description="From the OIDC client you registered for Infisical in your IdP."
+                title="客户端凭据"
+                description="来自您在 IdP 中为 Infisical 注册的 OIDC 客户端。"
               >
                 <Controller
                   control={control}
                   name="clientId"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="oidc-client-id">Client ID</FieldLabel>
+                      <FieldLabel htmlFor="oidc-client-id">客户端 ID</FieldLabel>
                       <Input
                         id="oidc-client-id"
                         className="font-mono"
@@ -483,15 +483,15 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   name="clientSecret"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="oidc-client-secret">Client Secret</FieldLabel>
+                      <FieldLabel htmlFor="oidc-client-secret">客户端密钥</FieldLabel>
                       <InputGroup>
                         <InputGroupInput
                           id="oidc-client-secret"
                           type={isClientSecretRevealed ? "text" : "password"}
                           placeholder={
                             hasStoredSecret
-                              ? "Stored. Enter a new value to replace it."
-                              : "Client Secret"
+                              ? "已存储。输入新值以替换。"
+                              : "客户端密钥"
                           }
                           autoComplete="new-password"
                           isError={Boolean(error)}
@@ -500,7 +500,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                         <InputGroupAddon align="inline-end">
                           <InputGroupButton
                             aria-label={
-                              isClientSecretRevealed ? "Hide client secret" : "Show client secret"
+                              isClientSecretRevealed ? "隐藏客户端密钥" : "显示客户端密钥"
                             }
                             onClick={() => setIsClientSecretRevealed((previous) => !previous)}
                           >
@@ -509,7 +509,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                         </InputGroupAddon>
                       </InputGroup>
                       {hasStoredSecret && (
-                        <FieldDescription>Leave blank to keep the current secret.</FieldDescription>
+                        <FieldDescription>留空以保留当前密钥。</FieldDescription>
                       )}
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -518,8 +518,8 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
               </FormSection>
 
               <FormSection
-                title="Access"
-                description="Limit which users can sign in through this IdP."
+                title="访问"
+                description="限制哪些用户可以通过此 IdP 登录。"
               >
                 <Controller
                   control={control}
@@ -527,7 +527,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="oidc-allowed-domains">
-                        Allowed Email Domains (Optional)
+                        允许的电子邮件域名（可选）
                       </FieldLabel>
                       <Input
                         id="oidc-allowed-domains"
@@ -537,7 +537,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                         {...field}
                       />
                       <FieldDescription>
-                        Any domain is allowed if empty. Supports wildcards, e.g. *.example.com.
+                        留空则允许任意域名。支持通配符，例如 *.example.com。
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -546,16 +546,16 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
               </FormSection>
 
               <FormSection
-                title="MFA Signal"
-                description="Read when Trust IdP MFA is on, to decide whether to skip the Infisical MFA prompt."
-                badge={isMfaSignalInUse ? <Badge variant="success">In Use</Badge> : undefined}
+                title="MFA 信号"
+                description="当开启信任 IdP MFA 时读取，用于决定是否跳过 Infisical MFA 提示。"
+                badge={isMfaSignalInUse ? <Badge variant="success">使用中</Badge> : undefined}
               >
                 <Controller
                   control={control}
                   name="mfaClaimName"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="oidc-mfa-claim-name">MFA Claim Name</FieldLabel>
+                      <FieldLabel htmlFor="oidc-mfa-claim-name">MFA 声明名称</FieldLabel>
                       <Input
                         id="oidc-mfa-claim-name"
                         className="font-mono"
@@ -565,7 +565,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                         {...field}
                       />
                       <FieldDescription>
-                        ID token claim listing the authentication methods the user completed.
+                        列出用户已完成的身份验证方法的 ID 令牌声明。
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -577,11 +577,11 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field: { value, onChange }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="oidc-mfa-amr-values">
-                        Additional MFA Claim Values (Optional)
+                        额外 MFA 声明值（可选）
                       </FieldLabel>
                       <TagsInput
                         id="oidc-mfa-amr-values"
-                        placeholder="Type a value, press Enter"
+                        placeholder="输入值，按 Enter 键"
                         value={value ?? []}
                         onValueChange={onChange}
                         validateTag={rejectDuplicateTag}
@@ -589,7 +589,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                         isError={Boolean(amrValueTagError || error)}
                       />
                       <FieldDescription>
-                        Counted as MFA in addition to the standard <Code>mfa</Code> value.
+                        除标准验证外另计为 MFA <Code>mfa</Code> 值。
                       </FieldDescription>
                       <FieldError>{amrValueTagError ?? error?.message}</FieldError>
                     </Field>
@@ -598,27 +598,25 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
               </FormSection>
 
               <FormSection
-                title="Advanced"
-                description="How Infisical reads group memberships from your IdP."
+                title="高级"
+                description="Infisical 如何从您的 IdP 读取用户组成员身份。"
               >
                 <Controller
                   control={control}
                   name="groupsClaimName"
                   render={({ field, fieldState: { error } }) => (
                     <Field>
-                      <FieldLabel htmlFor="oidc-groups-claim-name">Groups claim</FieldLabel>
+                      <FieldLabel htmlFor="oidc-groups-claim-name">用户组声明</FieldLabel>
                       <Input
                         id="oidc-groups-claim-name"
                         className="font-mono"
-                        placeholder="groups"
+                        placeholder="组"
                         autoComplete="off"
                         isError={Boolean(error)}
                         {...field}
                       />
                       <FieldDescription>
-                        The claim that lists a user&apos;s groups. Infisical reads it from the ID
-                        token, or from the userinfo endpoint when the ID token doesn&apos;t include
-                        it.
+                        列出用户所属用户组的声明。Infisical 会从 ID 令牌中读取该声明；若 ID 令牌中未包含，则从 userinfo 端点读取。
                       </FieldDescription>
                       <FieldError>{error?.message}</FieldError>
                     </Field>
@@ -630,11 +628,11 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                   render={({ field: { value, onChange }, fieldState: { error } }) => (
                     <Field>
                       <FieldLabel htmlFor="oidc-additional-scopes">
-                        Additional scopes (Optional)
+                        额外作用域（可选）
                       </FieldLabel>
                       <TagsInput
                         id="oidc-additional-scopes"
-                        placeholder="Type a scope, press Enter"
+                        placeholder="输入作用域，按 Enter"
                         value={value ?? []}
                         onValueChange={onChange}
                         validateTag={validateScopeTag}
@@ -644,8 +642,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                         isError={Boolean(scopeTagError || error)}
                       />
                       <FieldDescription>
-                        Scopes to request besides openid, profile and email, for example a scope
-                        your identity provider releases the groups claim under.
+                        除 openid、profile 和 email 外要请求的作用域，例如您的身份提供商用于发布 groups 声明的作用域。
                       </FieldDescription>
                       <FieldError>{scopeTagError ?? error?.message}</FieldError>
                     </Field>
@@ -656,7 +653,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
             <SheetFooter className="justify-between border-t">
               <div className="flex gap-2">
                 <Button type="submit" variant="org" isPending={isPending}>
-                  {isExistingConfig ? "Update Configuration" : "Configure OIDC"}
+                  {isExistingConfig ? "更新配置" : "配置 OIDC"}
                 </Button>
                 <Button
                   type="button"
@@ -666,7 +663,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                     discardEdits();
                   }}
                 >
-                  Cancel
+                  取消
                 </Button>
               </div>
               {!hideDelete && (
@@ -678,7 +675,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                       isDisabled={!isAllowed}
                       onClick={() => setIsDeletePopupOpen.on()}
                     >
-                      Delete
+                      删除
                     </Button>
                   )}
                 </OrgPermissionCan>
@@ -698,15 +695,13 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete OIDC Configuration?</AlertDialogTitle>
+            <AlertDialogTitle>删除 OIDC 配置？</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes the OIDC configuration and turns off SSO enforcement and SCIM for the
-              organization. Members can&apos;t sign in through OIDC until it&apos;s configured
-              again.
+              这将移除 OIDC 配置，并关闭组织的强制 SSO 和 SCIM。在重新配置之前，成员无法通过 OIDC 登录。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={deleteIsLoading}
@@ -715,7 +710,7 @@ export const OIDCModal = ({ popUp, handlePopUpClose, handlePopUpToggle, hideDele
                 handleOidcDelete().catch(() => undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -102,23 +102,23 @@ export const OrganizationMembersSheet = ({
   const columns: DataTableColumn<Member>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
       text: (member) => fullName(member.user) ?? "",
-      render: (member) => fullName(member.user) ?? <Muted>Not set</Muted>
+      render: (member) => fullName(member.user) ?? <Muted>未设置</Muted>
     },
     {
       id: "email",
-      header: "Email",
+      header: "邮箱",
       sortable: true,
       grow: true,
       render: emailOf
     },
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       width: 200,
       render: (member) => (
         <Inline gap={8} align="center" wrap={false}>
@@ -130,7 +130,7 @@ export const OrganizationMembersSheet = ({
           ) : (
             <Badge tone="soft">{roleLabel(member.role)}</Badge>
           )}
-          {member.status !== OrgMembershipStatus.Accepted && <Badge tone="warn">Invited</Badge>}
+          {member.status !== OrgMembershipStatus.Accepted && <Badge tone="warn">已邀请</Badge>}
         </Inline>
       )
     }
@@ -149,16 +149,16 @@ export const OrganizationMembersSheet = ({
           onSelect={() => resend(member)}
         >
           <Icon icon={MailIcon} />
-          Resend invite
+          重新发送邀请
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(member)}>
           <Icon icon={UserMinusIcon} />
-          Remove from organization
+          从组织中移除
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(member)}>
           <Icon name="trash" />
-          Delete user
+          删除用户
         </DropdownMenuItem>
       </>
     )
@@ -177,14 +177,14 @@ export const OrganizationMembersSheet = ({
     >
       <SheetContent size="lg" onOpenAutoFocus={(event) => event.preventDefault()}>
         <SheetHeader>
-          <SheetTitle>{organization ? `${organization.name} members` : "Members"}</SheetTitle>
+          <SheetTitle>{organization ? `${organization.name} 名成员` : "成员"}</SheetTitle>
         </SheetHeader>
         <SheetBody>
           <Stack gap={16}>
             <Input
               icon="search"
-              aria-label="Search members"
-              placeholder="Search members..."
+              aria-label="搜索成员"
+              placeholder="搜索成员..."
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value);
@@ -193,7 +193,7 @@ export const OrganizationMembersSheet = ({
             />
             <DataTable
               ghost={false}
-              label={`Members of ${organization?.name ?? "organization"}`}
+              label={`${organization?.name ?? "organization"} 的成员`}
               rows={filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)}
               columns={columns}
               getRowId={(member) => member.membershipId}
@@ -210,13 +210,13 @@ export const OrganizationMembersSheet = ({
                     }}
                   />
                 ) : (
-                  <EmptyState size="sm" icon="user" title="No organization users found" />
+                  <EmptyState size="sm" icon="user" title="未找到组织用户" />
                 )
               }
               pagination={
                 filtered.length > 0 ? (
                   <Pagination
-                    label="Member pages"
+                    label="成员分页"
                     variant="compact"
                     page={current}
                     onPageChange={setPage}
@@ -232,10 +232,10 @@ export const OrganizationMembersSheet = ({
       <ConfirmDialog
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
-        title={`Remove ${removing ? emailOf(removing) : ""} from ${organization?.name ?? ""}?`}
-        description="The user will lose access to this organization. You can add them again later."
-        confirmText="remove"
-        actionLabel="Remove"
+        title={`从 ${organization?.name ?? ""} 中移除 ${removing ? emailOf(removing) : ""}？`}
+        description="该用户将失去对此组织的访问权限。您可以稍后重新添加该用户。"
+        confirmText="移除"
+        actionLabel="移除"
         onConfirm={async () => {
           if (!organization || !removing) return;
           await deleteMembership.mutateAsync({
@@ -248,8 +248,8 @@ export const OrganizationMembersSheet = ({
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete user ${deleting ? emailOf(deleting) : ""}?`}
-        confirmText="delete"
+        title={`删除用户 ${deleting ? emailOf(deleting) : ""}？`}
+        confirmText="删除"
         onConfirm={async () => {
           if (!deleting) return;
           await deleteUser.mutateAsync(deleting.user.id);

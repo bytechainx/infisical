@@ -33,14 +33,13 @@ export const OvhSyncFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Path
+              路径
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The path in OVHcloud KMS where secrets will be stored as key/value pairs. If the
-                  path does not exist, it will be created.
+                  OVHcloud KMS 中用于以键值对形式存储密钥的路径。如果路径不存在，将会自动创建。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>

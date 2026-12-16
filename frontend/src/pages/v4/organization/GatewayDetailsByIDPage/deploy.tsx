@@ -133,12 +133,12 @@ export const GatewayDeployCard = ({ gateway }: { gateway: TGatewayV2WithAuthMeth
   // Derived, so switching auth method can't leave a tab selected that the new method lacks.
   let tabs = [
     { value: "cli", label: "CLI" },
-    { value: "systemd", label: "System service" }
+    { value: "systemd", label: "系统服务" }
   ];
   if (isKubernetes)
     tabs = [
       { value: "helm", label: "Helm" },
-      { value: "cli", label: "Container command" }
+      { value: "cli", label: "容器命令" }
     ];
   if (isGcp) tabs = [...tabs, { value: "helm", label: "Helm" }];
   const activeTab = tabs.some((tab) => tab.value === deploymentMethod)
@@ -190,13 +190,13 @@ helm install infisical-gateway infisical/infisical-gateway \\
       if (activeTab === "helm")
         return [
           {
-            label: "Install chart",
+            label: "安装 Chart",
             code: `${helmHead}
   --set gateway.enrollment.method=kubernetes \\
   --set gateway.enrollment.kubernetes.gatewayId=${gatewayId}${helmTail}`
           }
         ];
-      return [{ label: "Container command", code: cliCommand }];
+      return [{ label: "容器命令", code: cliCommand }];
     }
     if (authMethod.method === "gcp" && activeTab === "helm") {
       // Without this the chart creates an unbound service account and the pod authenticates as nothing.
@@ -206,7 +206,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
       const iamType = authMethod.config.type === "iam";
       return [
         {
-          label: "Command",
+          label: "命令",
           code: `${helmHead}
   --set gateway.enrollment.method=gcp \\
   --set gateway.enrollment.gcp.gatewayId=${gatewayId}${iamType ? " \\\n  --set gateway.enrollment.gcp.type=iam" : ""} \\
@@ -216,10 +216,10 @@ helm install infisical-gateway infisical/infisical-gateway \\
     }
     if (activeTab === "systemd")
       return [
-        { label: "Install service", code: systemdCommand, expiring: isToken },
-        { label: "Start service", code: `sudo systemctl start ${gatewayName}` }
+        { label: "安装服务", code: systemdCommand, expiring: isToken },
+        { label: "启动服务", code: `sudo systemctl start ${gatewayName}` }
       ];
-    return [{ label: "Command", code: cliCommand, expiring: isToken }];
+    return [{ label: "命令", code: cliCommand, expiring: isToken }];
   })();
 
   const note = (() => {
@@ -248,16 +248,13 @@ helm install infisical-gateway infisical/infisical-gateway \\
         />
       ))}
       {isKubernetes && activeTab === "helm" && isDirect && (
-        <Alert tone="warn" title="Check the chart's image tag before installing">
-          gateway.listenAddress needs a CLI image that supports --listen-address. The chart&apos;s
-          default tag predates the flag, so add --set image.tag=&lt;version&gt; with a release that
-          includes it. Otherwise the pod crash loops on unknown flag: --listen-address.
+        <Alert tone="warn" title="安装前请检查 Chart 的镜像标签">
+          gateway.listenAddress 需要支持 --listen-address 的 CLI 镜像。该 chart 的默认标签早于此参数，因此请添加 --set image.tag=&amp;lt;version&amp;gt; 并指定包含该参数的发布版本。否则 Pod 会因未知参数 --listen-address 而陷入崩溃循环。
         </Alert>
       )}
       {isKubernetes && activeTab === "cli" && (
         <SmallText muted>
-          Runs inside the cluster, since it reads the pod&apos;s service account token. The domain
-          must be reachable from the pod, so a loopback address will not work.
+          在集群内部运行，因为它会读取 Pod 的服务账户令牌。该域名必须可从 Pod 访问，因此无法使用环回地址。
         </SmallText>
       )}
       {!isDirect && <RelaySelect value={relay} onChange={setRelay} />}
@@ -268,7 +265,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
   return (
     <Card
       variant="framed"
-      title="Deployment"
+      title="部署"
       badges={
         <DocumentationLink
           href="https://infisical.com/docs/documentation/platform/gateways/gateway-deployment"
@@ -279,7 +276,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
         canEdit && showDeploymentControls ? (
           <Tabs
             variant="segmented"
-            label="Deployment method"
+            label="部署方式"
             value={activeTab}
             onChange={setDeploymentMethod}
             tabs={tabs}
@@ -290,30 +287,30 @@ helm install infisical-gateway infisical/infisical-gateway \\
       {canEdit ? (
         <Stack gap={16}>
           {!isCloud && (
-            <Field label="Connection mode" group wide>
+            <Field label="连接模式" group wide>
               <RadioGroup
                 value={connectionMode}
                 onValueChange={handleConnectionModeChange}
-                aria-label="Connection mode"
+                aria-label="连接模式"
               >
                 <ConnectionModeChoice
                   value="direct"
-                  title="Direct listen"
+                  title="直接监听"
                   badge="Recommended"
-                  description="Infisical opens the connection to the gateway. Choose this when your self-hosted Infisical can reach the gateway's address."
+                  description="Infisical 主动向网关建立连接。当您的自托管 Infisical 可以访问网关地址时，请选择此项。"
                 />
                 <ConnectionModeChoice
                   value="relay"
-                  title="Relay"
-                  description="The gateway opens the connection out to a relay. Choose this when Infisical runs outside the gateway's network, or when inbound connections to it are blocked by NAT or a firewall."
+                  title="中继"
+                  description="网关会主动向中继建立出站连接。当 Infisical 运行在网关所在网络之外，或入站连接被 NAT 或防火墙阻断时，请选择此项。"
                 />
               </RadioGroup>
             </Field>
           )}
           {isDirect && (
             <Field
-              label="Listen address"
-              description="The host and port Infisical dials."
+              label="监听地址"
+              description="Infisical 连接的主机和端口。"
               error={
                 hasListenAddressError
                   ? "Enter a host and port, such as gateway.internal:8443."
@@ -337,7 +334,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
                 loading={mint.isPending}
                 onClick={handleGenerate}
               >
-                Generate deploy command
+                生成部署命令
               </Button>
             </Inline>
           ) : (
@@ -351,7 +348,7 @@ helm install infisical-gateway infisical/infisical-gateway \\
                 loading={mint.isPending}
                 onClick={handleGenerate}
               >
-                {isCommandDirty ? "Update command for selected relay" : "Regenerate command"}
+                {isCommandDirty ? "更新所选中继的命令" : "重新生成命令"}
               </Button>
             </Inline>
           )}

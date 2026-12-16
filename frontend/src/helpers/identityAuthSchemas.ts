@@ -23,10 +23,10 @@ export const accessTokenTtlSchema = (
 ) =>
   z
     .string()
-    .refine((val) => allowEmpty || val !== "", { message: `${label} is required` })
-    .refine((val) => !val || /^\d+$/.test(val), { message: "Enter a whole number" })
+    .refine((val) => allowEmpty || val !== "", { message: `${label} 为必填项` })
+    .refine((val) => !val || /^\d+$/.test(val), { message: "输入整数" })
     .refine((val) => !val || Number(val) <= maxTTL, {
-      message: `${label} cannot exceed ${describeDurationSeconds(maxTTL).label}`
+      message: `${label} 不能超过 ${describeDurationSeconds(maxTTL).label}`
     });
 
 // Cross-field check mirroring the backend rule: a max TTL of 0 means "no maximum",
@@ -54,7 +54,7 @@ export const trustedIpsSchema = z
     ipAddress: z
       .string()
       .max(50)
-      .refine(isValidIpOrCidr, "The IP is not a valid IPv4, IPv6, or CIDR block")
+      .refine(isValidIpOrCidr, "该 IP 不是有效的 IPv4、IPv6 或 CIDR 网段")
   })
   .array()
   .min(1);

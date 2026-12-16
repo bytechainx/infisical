@@ -37,19 +37,19 @@ const KeyStatus = ({ row, rootKey }: { row: KeyRow; rootKey: TEncryptionRootKey 
   if (row.kind === "staged")
     return (
       <StatusText tone="neutral" icon="sync">
-        Staged, not applied
+        已暂存，尚未应用
       </StatusText>
     );
   if (row.retiredAt)
     return (
       <StatusText tone="neutral" icon="x">
-        Removed
+        已移除
       </StatusText>
     );
   if (!row.supersededAt)
     return (
       <StatusText tone="ok" icon="check-c">
-        Active
+        启用
       </StatusText>
     );
   if (rootKey.expiring?.label === row.label)
@@ -59,12 +59,12 @@ const KeyStatus = ({ row, rootKey }: { row: KeyRow; rootKey: TEncryptionRootKey 
         tone="warn"
         icon="clock"
       >
-        {`Expires ${new Date(rootKey.expiring.expiresAt).toLocaleDateString()}`}
+        {`过期时间：${new Date(rootKey.expiring.expiresAt).toLocaleDateString()}`}
       </StatusText>
     );
   return (
     <StatusText tone="neutral" icon="clock">
-      Expiring
+      即将过期
     </StatusText>
   );
 };
@@ -87,9 +87,8 @@ export const RootKeysSection = () => {
 
   if (error || (!isPending && !rootKey))
     return (
-      <Alert tone="warn" title="Encryption status could not be loaded">
-        Reload the page to try again. While this is unavailable you cannot generate, discard, or
-        remove an encryption key from here.
+      <Alert tone="warn" title="无法加载加密状态">
+        请重新加载页面后重试。在此不可用期间，您无法在此处生成、丢弃或移除加密密钥。
       </Alert>
     );
 
@@ -125,7 +124,7 @@ export const RootKeysSection = () => {
   const columns: DataTableColumn<KeyRow>[] = [
     {
       id: "label",
-      header: "Label",
+      header: "标签",
       primary: true,
       mono: true,
       grow: true,
@@ -134,18 +133,18 @@ export const RootKeysSection = () => {
     },
     {
       id: "activatedAt",
-      header: "Active from",
+      header: "生效时间",
       width: 300,
       render: (row) =>
         row.kind === "staged" ? (
-          <Muted>{`Generated ${new Date(row.createdAt).toLocaleString()}`}</Muted>
+          <Muted>{`已生成 ${new Date(row.createdAt).toLocaleString()}`}</Muted>
         ) : (
           new Date(row.activatedAt).toLocaleString()
         )
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 200,
       render: (row) => rootKey && <KeyStatus row={row} rootKey={rootKey} />
     }
@@ -158,28 +157,25 @@ export const RootKeysSection = () => {
     <Stack gap={12}>
       {isHsmManaged && (
         <Alert tone="warn">
-          This instance wraps its root key with an HSM, so there is no environment variable to
-          rotate. Rotate the key on the HSM itself, or switch the encryption strategy to software
-          first.
+          此实例使用 HSM 封装其根密钥，因此没有可轮换的环境变量。请在 HSM 本身上轮换密钥，或先将加密策略切换为软件加密。
         </Alert>
       )}
       {rootKey?.expiring && (
         <Alert
           tone="warn"
-          title="Root encryption key rotation in progress"
+          title="根加密密钥轮换进行中"
           actions={
             <Button variant="outline" size="sm" onClick={() => setDeactivating(true)}>
-              Deactivate now
+              立即停用
             </Button>
           }
         >
-          The previous key is still active. Once all instances have been migrated to the new
-          encryption key it is safe to remove this key.
+          先前的密钥仍处于活动状态。将所有实例迁移至新加密密钥后，即可安全移除此密钥。
         </Alert>
       )}
       <SettingsCard
-        title="Root encryption keys"
-        description="Rotate the key that protects every secret on this instance. Removed keys stay listed so you can tell which archived key a restored backup needs."
+        title="根加密密钥"
+        description="轮换保护此实例上所有密钥的密钥。已移除的密钥仍会保留在列表中，以便您确定恢复的备份需要哪个归档密钥。"
         flush
         action={
           <Button
@@ -192,12 +188,12 @@ export const RootKeysSection = () => {
             }
             onClick={generate}
           >
-            Generate new key
+            生成新密钥
           </Button>
         }
       >
         <DataTable
-          label="Root encryption keys"
+          label="根加密密钥"
           rows={rows}
           columns={columns}
           getRowId={rowId}
@@ -214,27 +210,27 @@ export const RootKeysSection = () => {
                     (!row.label && "This key has no label, so it can't be discarded") ||
                     undefined
                   }
-                  description="Never used, so nothing is lost"
+                  description="尚未使用，因此不会丢失任何内容"
                   onSelect={discard}
                 >
                   <Icon name="trash" />
-                  Discard generated key
+                  放弃生成的密钥
                 </DropdownMenuItem>
               ) : (
                 <DropdownMenuItem
-                  description="Backups taken before the rotation still need it, so keep it archived."
+                  description="轮换前创建的备份仍需使用它，因此请将其归档保存。"
                   onSelect={() => setDeactivating(true)}
                 >
                   <Icon name="lock" />
-                  Deactivate old key
+                  停用旧密钥
                 </DropdownMenuItem>
               )
           }}
-          empty={<EmptyState size="sm" icon="key" title="No root keys yet" />}
+          empty={<EmptyState size="sm" icon="key" title="暂无根密钥" />}
           pagination={
             showPagination(totalCount) ? (
               <Pagination
-                label="Root key pages"
+                label="根密钥页面"
                 variant="compact"
                 page={page}
                 onPageChange={setPage}

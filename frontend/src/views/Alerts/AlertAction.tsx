@@ -107,7 +107,7 @@ export const AlertAction = ({
   const handleToggleEnabled = async (alert: TAlert, enabled: boolean) => {
     try {
       await updateAlert.mutateAsync({ alertId: alert.id, enabled });
-      createNotification({ text: `Alert ${enabled ? "enabled" : "disabled"}`, type: "success" });
+      createNotification({ text: `告警 ${enabled ? "enabled" : "disabled"}`, type: "success" });
     } catch {
       // MutationCache reports request errors globally.
     }
@@ -118,7 +118,7 @@ export const AlertAction = ({
 
     try {
       await deleteAlert.mutateAsync({ alertId: selectedAlert.id });
-      createNotification({ text: "Successfully deleted alert", type: "success" });
+      createNotification({ text: "成功删除告警", type: "success" });
       handlePopUpToggle("deleteAlert", false);
     } catch {
       // MutationCache reports request errors globally; keep the dialog open.
@@ -134,7 +134,7 @@ export const AlertAction = ({
           <PopoverTrigger asChild>
             <Button variant="outline">
               <BellIcon />
-              Alerts
+              告警
               <span className="flex items-center gap-1.5 text-muted">
                 <span
                   aria-hidden
@@ -143,15 +143,15 @@ export const AlertAction = ({
                     enabledCount ? "bg-success" : "bg-neutral"
                   )}
                 />
-                <span aria-label={`${enabledCount} enabled`}>{enabledCount}</span>
+                <span aria-label={`已启用 ${enabledCount}`}>{enabledCount}</span>
               </span>
             </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-96 p-0">
             <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-              <span className="text-sm font-semibold text-foreground">Alerts</span>
+              <span className="text-sm font-semibold text-foreground">告警</span>
               <span className="text-xs text-muted">
-                {enabledCount} of {alerts.length} enabled
+                {enabledCount} 共 {alerts.length} 已启用
               </span>
             </div>
             <div className="max-h-80 divide-y divide-border overflow-y-auto">
@@ -187,7 +187,7 @@ export const AlertAction = ({
                     </div>
                     {readOnly ? (
                       <Badge variant={alert.enabled ? "success" : "neutral"}>
-                        {alert.enabled ? "Active" : "Disabled"}
+                        {alert.enabled ? "启用" : "已禁用"}
                       </Badge>
                     ) : (
                       renderPermissionGate((isAllowed) => (
@@ -209,7 +209,7 @@ export const AlertAction = ({
                               <IconButton
                                 variant="ghost-muted"
                                 size="xs"
-                                aria-label={`Options for ${alert.name}`}
+                                aria-label={`${alert.name} 的选项`}
                                 isDisabled={!isAllowed}
                               >
                                 <EllipsisIcon />
@@ -218,7 +218,7 @@ export const AlertAction = ({
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem onClick={() => openAlertForm(alert)}>
                                 <PencilIcon />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 variant="danger"
@@ -229,7 +229,7 @@ export const AlertAction = ({
                                 }}
                               >
                                 <TrashIcon />
-                                Remove
+                                移除
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -251,7 +251,7 @@ export const AlertAction = ({
                     onClick={() => openAlertForm()}
                   >
                     <PlusIcon />
-                    Add Alert
+                    添加告警
                   </Button>
                 </div>
               ))}
@@ -261,7 +261,7 @@ export const AlertAction = ({
         renderPermissionGate((isAllowed) => (
           <Button variant="outline" isDisabled={!isAllowed} onClick={() => openAlertForm()}>
             <BellIcon />
-            Alerts
+            告警
           </Button>
         ))
       )}
@@ -285,18 +285,17 @@ export const AlertAction = ({
           >
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Remove Alert?</AlertDialogTitle>
+                <AlertDialogTitle>确定要移除告警吗？</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This permanently removes &quot;{selectedAlert?.name}&quot; and stops its
-                  notifications.
+                  此操作将永久移除 "{selectedAlert?.name}”并停止其通知。
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogConfirmationField inputProps={{ placeholder: "delete" }} />
               <Alert variant="danger" appearance="borderless">
-                <AlertDescription>Removing this alert cannot be undone.</AlertDescription>
+                <AlertDescription>移除此告警后无法撤销。</AlertDescription>
               </Alert>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>取消</AlertDialogCancel>
                 <AlertDialogAction
                   variant="danger"
                   onClick={(event) => {
@@ -304,7 +303,7 @@ export const AlertAction = ({
                     handleDeleteAlert();
                   }}
                 >
-                  Remove Alert
+                  移除告警
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

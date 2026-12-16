@@ -71,7 +71,7 @@ const fromIdentity =
       type: "identity",
       id: identity.identityId,
       name: identity.name,
-      subtitle: "Machine identity",
+      subtitle: "机器身份",
       isProjectAdmin: identity.membership.isProjectAdmin,
       roles: identity.membership.roles.map((role) => role.name),
       inProject: true,
@@ -200,7 +200,7 @@ export function FolderActions({
   const failed = (error: unknown) =>
     !wasErrorReported(error) &&
     onToast("bad", {
-      title: "Failed to update folder access",
+      title: "更新文件夹访问权限失败",
       description: errorMessage(error)
     });
   const applyAccess = (update: (current: AccessState) => AccessState) => {

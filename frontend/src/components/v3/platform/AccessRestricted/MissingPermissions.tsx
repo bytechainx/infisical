@@ -31,7 +31,7 @@ export const MissingPermissions = ({ missing, className }: Props) => {
       )}
     >
       <dl
-        aria-label={`Missing ${noun}`}
+        aria-label={`缺少 ${noun}`}
         className="grid min-w-0 flex-1 grid-cols-1 gap-x-3 py-0.5 font-mono text-xs leading-relaxed @md/missing:grid-cols-[max-content_minmax(0,1fr)]"
       >
         {labels.map((label) => (
@@ -46,21 +46,21 @@ export const MissingPermissions = ({ missing, className }: Props) => {
           <IconButton
             variant="ghost"
             size="xs"
-            aria-label={`Copy ${noun}`}
+            aria-label={`复制 ${noun}`}
             onClick={async (event) => {
               try {
                 await copyToClipboard(value, event.currentTarget);
                 setCopied(true);
-                createNotification({ type: "success", text: `Missing ${noun} copied` });
+                createNotification({ type: "success", text: `已复制缺失的 ${noun}` });
               } catch {
-                createNotification({ type: "error", text: "Couldn't copy to clipboard" });
+                createNotification({ type: "error", text: "无法复制到剪贴板" });
               }
             }}
           >
             {copied ? <Check /> : <Copy />}
           </IconButton>
         </TooltipTrigger>
-        <TooltipContent>{`Copy ${noun}`}</TooltipContent>
+        <TooltipContent>{`复制 ${noun}`}</TooltipContent>
       </Tooltip>
     </div>
   );

@@ -138,8 +138,8 @@ export const AwsIamAccessContent = ({ account }: Props) => {
       <WebAccessStatusCard
         tone="danger"
         icon={TriangleAlert}
-        title="Access Failed"
-        description={errorMessage ?? "An unknown error occurred"}
+        title="访问失败"
+        description={errorMessage ?? "发生未知错误"}
       >
         <Button
           variant="pam"
@@ -150,7 +150,7 @@ export const AwsIamAccessContent = ({ account }: Props) => {
             setStep("reason");
           }}
         >
-          Try Again
+          重试
         </Button>
       </WebAccessStatusCard>
     );
@@ -158,16 +158,16 @@ export const AwsIamAccessContent = ({ account }: Props) => {
 
   if (step === "reason" && (policy.requireReason || !hasRequestedRef.current)) {
     return (
-      <WebAccessStatusCard icon={ShieldAlert} title="Before you continue">
+      <WebAccessStatusCard icon={ShieldAlert} title="在继续之前">
         <div className="flex flex-col gap-3">
           <div>
             <Label className="mb-1 text-label">
-              {policy.requireReason ? "Reason (required)" : "Reason (optional)"}
+              {policy.requireReason ? "原因（必填）" : "原因（可选）"}
             </Label>
             <TextArea
               value={reason}
               onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReason(e.target.value)}
-              placeholder="Why do you need access?"
+              placeholder="为什么您需要访问权限？"
               rows={3}
               maxLength={1000}
             />
@@ -178,7 +178,7 @@ export const AwsIamAccessContent = ({ account }: Props) => {
             onClick={handleReasonSubmit}
             disabled={policy.requireReason && !reason.trim()}
           >
-            {!policy.requireReason && !reason.trim() ? "Skip & Continue" : "Continue"}
+            {!policy.requireReason && !reason.trim() ? "跳过并继续" : "继续"}
           </Button>
         </div>
       </WebAccessStatusCard>
@@ -189,8 +189,8 @@ export const AwsIamAccessContent = ({ account }: Props) => {
     return (
       <WebAccessStatusCard
         icon={ShieldAlert}
-        title="MFA Verification"
-        description="Complete multi-factor authentication in the popup window."
+        title="MFA 验证"
+        description="在弹出窗口中完成多因素认证。"
       >
         <div className="flex items-center justify-center py-4">
           <Loader2 className="size-6 animate-spin text-product-pam" />
@@ -203,7 +203,7 @@ export const AwsIamAccessContent = ({ account }: Props) => {
     <div className="flex h-dvh w-screen items-center justify-center bg-background p-4">
       <div className="flex flex-col items-center gap-3 text-center">
         <Loader2 className="size-8 animate-spin text-product-pam" />
-        <p className="text-sm font-medium text-foreground">Connecting to AWS...</p>
+        <p className="text-sm font-medium text-foreground">正在连接到 AWS...</p>
       </div>
     </div>
   );

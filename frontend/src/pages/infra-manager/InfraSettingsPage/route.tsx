@@ -26,6 +26,6 @@ export const Route = createFileRoute(
     })
   ),
   beforeLoad: ({ context }) => {
-    return { breadcrumbs: [...context.breadcrumbs, { label: "Settings" }] };
+    return { breadcrumbs: [...context.breadcrumbs, { label: "设置" }] };
   }
 });

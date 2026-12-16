@@ -45,7 +45,7 @@ type Props = {
 };
 
 export const formSchema = z.object({
-  key: z.string().trim().min(1, { message: "Secret key is required" })
+  key: z.string().trim().min(1, { message: "密钥为必填项" })
 });
 
 type TFormSchema = z.infer<typeof formSchema>;
@@ -132,16 +132,14 @@ function SecretRenameForm({ environments, getSecretByKey, secretKey, secretPath 
       if (renameHeldDraft(secret.env, secretPath, secret.key, data.key) !== "conflict") return;
       createNotification({
         type: "warning",
-        text: `Your unsaved value for ${secret.key} in ${
-          environments.find((env) => env.slug === secret.env)?.name ?? secret.env
-        } was dropped because ${data.key} already has an unsaved change there`
+        text: `您在 ${environments.find((env) => env.slug === secret.env)?.name ?? secret.env} 中为 ${secret.key} 填写的未保存值已被丢弃，因为 ${data.key} 在该处已有未保存的更改`
       });
     });
 
     if (results.every((result) => result.status === "fulfilled")) {
       createNotification({
         type: "success",
-        text: "Successfully renamed the secret"
+        text: "密钥重命名成功"
       });
     }
 
@@ -173,7 +171,7 @@ function SecretRenameForm({ environments, getSecretByKey, secretKey, secretPath 
         control={control}
         render={({ field, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor="secret-name">Name</FieldLabel>
+            <FieldLabel htmlFor="secret-name">名称</FieldLabel>
             <FieldContent>
               <InputGroup>
                 <InputGroupInput
@@ -194,11 +192,11 @@ function SecretRenameForm({ environments, getSecretByKey, secretKey, secretPath 
                   <InputGroupAddon align="inline-end">
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <button type="button" aria-label="Why this name is read only">
+                        <button type="button" aria-label="为什么此名称为只读">
                           <LockIcon />
                         </button>
                       </TooltipTrigger>
-                      <TooltipContent>Read only</TooltipContent>
+                      <TooltipContent>只读</TooltipContent>
                     </Tooltip>
                   </InputGroupAddon>
                 )}
@@ -209,16 +207,16 @@ function SecretRenameForm({ environments, getSecretByKey, secretKey, secretPath 
                     <InputGroupAddon align="inline-end">
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <button type="button" aria-label="About whitespace in this secret name">
+                          <button type="button" aria-label="关于此密钥名称中的空格">
                             <TriangleAlertIcon className="text-warning" />
                           </button>
                         </TooltipTrigger>
                         <TooltipContent className="max-w-72">
-                          Secret key contains whitespaces. If this is the desired format, use{" "}
+                          密钥包含空格。如果这是预期格式，请使用{" "}
                           <code className="rounded-sm bg-container px-1 py-0.5">
                             {encodeURIComponent(secretKey.trim())}
                           </code>{" "}
-                          when making API requests.
+                          发起 API 请求时。
                         </TooltipContent>
                       </Tooltip>
                     </InputGroupAddon>
@@ -231,7 +229,7 @@ function SecretRenameForm({ environments, getSecretByKey, secretKey, secretPath 
       />
       <DialogFooter>
         <DialogClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </DialogClose>
         <Button
           type="submit"
@@ -239,7 +237,7 @@ function SecretRenameForm({ environments, getSecretByKey, secretKey, secretPath 
           isPending={isSubmitting}
           variant="project"
         >
-          Update Name
+          更新名称
         </Button>
       </DialogFooter>
     </form>

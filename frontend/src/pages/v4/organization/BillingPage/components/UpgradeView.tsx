@@ -107,7 +107,7 @@ export const UpgradeView = ({
       if (changed) {
         toast({
           title:
-            "Pricing changed while you were reviewing. Check the updated total and confirm again."
+            "在您查看期间价格已发生变动。请核对更新后的总价并再次确认。"
         });
         return;
       }
@@ -156,8 +156,8 @@ export const UpgradeView = ({
       header={
         <ProductSheetHeader
           prod={prod}
-          title={`Upgrade to ${plan.name}`}
-          description="You'll only pay the difference for the rest of this billing period. Your renewal date doesn't change."
+          title={`升级到 ${plan.name}`}
+          description="您只需支付本计费周期剩余时间的差价。您的续订日期保持不变。"
         />
       }
       footer={
@@ -169,7 +169,7 @@ export const UpgradeView = ({
               onClick={onBack}
               disabledReason={pending ? "Wait for the upgrade to finish" : undefined}
             >
-              Back to plans
+              返回套餐列表
             </Button>
             <Button
               onClick={handleUpgrade}
@@ -178,7 +178,7 @@ export const UpgradeView = ({
               }
               loading={pending}
             >
-              {isCalculating ? `Upgrade to ${plan.name}` : `Upgrade and pay ${dueLabel} today`}
+              {isCalculating ? `升级到 ${plan.name}` : `立即升级并支付 ${dueLabel}`}
             </Button>
           </Inline>
         </SheetFooter>
@@ -187,9 +187,8 @@ export const UpgradeView = ({
       <SheetBody>
         <Stack gap={16}>
           {isTrialConversion && (
-            <Alert tone="info" title="This ends your trial early">
-              You&apos;re already using {plan.name} on trial. Upgrading now moves you onto it for
-              good and charges the difference from today.
+            <Alert tone="info" title="这将提前结束您的试用">
+              您已在使用 {plan.name} 处于试用期。立即升级将永久切换至该套餐，并从今日起收取差价。
             </Alert>
           )}
 
@@ -206,13 +205,13 @@ export const UpgradeView = ({
           <CostSummary
             rows={[
               {
-                label: "Charged today",
+                label: "今日扣费",
                 note: "Prorated for the rest of this billing period",
                 value: dueLabel,
                 isCalculating
               },
               {
-                label: "New recurring total",
+                label: "新的周期性总额",
                 note: renewsOn ? `Billed on ${renewsOn}` : undefined,
                 value: fmtMoney(recurring),
                 isCalculating

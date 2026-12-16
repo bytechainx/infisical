@@ -10,12 +10,12 @@ import { CertificatePoliciesTab } from "../PoliciesPage/components";
 export const CertificatePoliciesPage = () => {
   return (
     <div className="mx-auto flex h-full flex-col justify-between bg-page text-foreground-inverse">
-      <PageTitle title="Certificate Policies" />
+      <PageTitle title="证书策略" />
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={ProjectType.CertificateManager}
-          title="Certificate Policies"
-          description="Rules that define what certificates can look like, how they can be used, and how long they stay valid."
+          title="证书策略"
+          description="定义证书格式、用途及有效期的规则。"
         />
         <ProjectPermissionCan
           renderGuardBanner

@@ -79,7 +79,7 @@ export const ExternalKmsItem = ({ kms, handlePopUpOpen, subscription }: Props) =
       <TableCell className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <IconButton variant="ghost" size="xs" aria-label={`Actions for KMS ${kms.name}`}>
+            <IconButton variant="ghost" size="xs" aria-label={`KMS ${kms.name} 的操作`}>
               <MoreHorizontal />
             </IconButton>
           </DropdownMenuTrigger>
@@ -92,14 +92,14 @@ export const ExternalKmsItem = ({ kms, handlePopUpOpen, subscription }: Props) =
                     onClick={() => handleEdit("editExternalKmsDetails")}
                   >
                     <Pencil />
-                    Edit Details
+                    编辑详情
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     isDisabled={!isAllowed}
                     onClick={() => handleEdit("editExternalKmsCredentials")}
                   >
                     <KeyRound />
-                    Edit Credentials
+                    编辑凭据
                   </DropdownMenuItem>
                 </>
               )}
@@ -118,7 +118,7 @@ export const ExternalKmsItem = ({ kms, handlePopUpOpen, subscription }: Props) =
                   }
                 >
                   <Trash2 />
-                  Delete
+                  删除
                 </DropdownMenuItem>
               )}
             </OrgPermissionCan>

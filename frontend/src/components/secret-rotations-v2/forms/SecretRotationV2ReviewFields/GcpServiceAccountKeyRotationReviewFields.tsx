@@ -17,11 +17,11 @@ export const GcpServiceAccountKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Service Account Email">{parameters.serviceAccountEmail}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="服务账户邮箱">{parameters.serviceAccountEmail}</ReviewField>
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="Service Account Key">{serviceAccountKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="服务账户密钥">{serviceAccountKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

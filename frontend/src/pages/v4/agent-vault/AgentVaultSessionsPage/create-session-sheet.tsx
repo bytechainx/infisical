@@ -141,7 +141,7 @@ export const CreateSessionButton = ({
       disabledReason={canStartSession ? undefined : START_SESSION_DISABLED_REASON}
       onClick={onClick}
     >
-      Create session
+      创建会话
     </Button>
   );
 };
@@ -171,12 +171,12 @@ const FORM_ID = "agent-vault-create-session-form";
 const NEVER_TTL = "never";
 const CUSTOM_TTL = "custom";
 const TTL_PRESETS = [
-  { value: "1h", label: "1 hour" },
-  { value: "8h", label: "8 hours" },
-  { value: "24h", label: "24 hours" },
-  { value: "7d", label: "7 days" },
-  { value: NEVER_TTL, label: "Never" },
-  { value: CUSTOM_TTL, label: "Custom" }
+  { value: "1h", label: "1 小时" },
+  { value: "8h", label: "8 小时" },
+  { value: "24h", label: "24 小时" },
+  { value: "7d", label: "7 天" },
+  { value: NEVER_TTL, label: "从不" },
+  { value: CUSTOM_TTL, label: "自定义" }
 ];
 const MIN_TTL_MS = 60 * 1000;
 const MAX_TTL_MS = 100 * 365 * 24 * 60 * 60 * 1000;
@@ -235,7 +235,7 @@ const CopyPromptButton = ({ prompt }: { prompt: string }) => {
         if (await copyText(prompt)) setCopied("copied");
       }}
     >
-      {isCopied ? "Copied" : "Copy prompt"}
+      {isCopied ? "已复制" : "复制提示词"}
     </Button>
   );
 };
@@ -260,7 +260,7 @@ const SandboxFiles = ({
     <Stack gap={12}>
       {hasScriptLanguages(platform) && (
         <Tabs
-          label="Language"
+          label="语言"
           variant="segmented"
           value={language}
           onValueChange={(value) => onLanguageChange(value as ScriptLanguage)}
@@ -271,7 +271,7 @@ const SandboxFiles = ({
         />
       )}
       <Tabs
-        label="Files"
+        label="文件"
         value={String(activeIndex)}
         onValueChange={(value) => setFileIndex(Number(value))}
         tabs={scripts.map((script, index) => ({ value: String(index), label: script.fileName }))}
@@ -337,21 +337,21 @@ const IdentityDescription = ({
   if (!isOwnSandbox)
     return (
       <>
-        The files below read credentials from environment variables. Set them to {identity.name}
-        &apos;s client ID and one of its {link("client secrets")}.
+        以下文件从环境变量中读取凭证。请将其设置为 {identity.name}
+        的客户端 ID 及其一个 {link("client secrets")}.
       </>
     );
   if (hasClientIdError)
     return (
       <>
-        Couldn&apos;t load {identity.name}&apos;s client ID, so the snippets below show{" "}
-        <Code>&lt;client-id&gt;</Code>. Find it on {link(`${identity.name}'s page`)}.
+        无法加载 {identity.name}的客户端 ID，因此下方代码片段显示{" "}
+        <Code>&lt;client-id&gt;</Code>。您可以在以下位置找到它： {link(`${identity.name}'s page`)}.
       </>
     );
   return (
     <>
-      The snippets below have {identity.name}&apos;s client ID. Replace{" "}
-      <Code>&lt;client-secret&gt;</Code> with one of its {link("client secrets")}.
+      以下代码片段包含 {identity.name}的客户端 ID。请替换{" "}
+      <Code>&lt;client-secret&gt;</Code> 使用其任一 {link("client secrets")}.
     </>
   );
 };
@@ -442,14 +442,14 @@ const ServicesField = ({
   const known = [...value, ...listed.filter((service) => !selectedIds.has(service.id))];
   return (
     <Field
-      label="Services"
+      label="服务"
       error={error}
-      description="The project's services this session reaches, beside or instead of an access bundle."
+      description="此会话可访问的项目服务，可作为访问包的补充或替代。"
     >
       <MultiSelect
-        label="Services"
-        placeholder="Pick services"
-        searchPlaceholder="Search services"
+        label="服务"
+        placeholder="选择服务"
+        searchPlaceholder="搜索服务"
         invalid={Boolean(error)}
         loading={isFetching}
         onSearch={setSearch}
@@ -491,14 +491,14 @@ const SkillsField = ({
   const known = [...value, ...listed.filter((skill) => !selectedIds.has(skill.id))];
   return (
     <Field
-      label="Skills"
+      label="技能"
       error={error}
-      description="The project's skills an agent gets with this session, beside or instead of an access bundle's."
+      description="Agent 通过此会话获取的项目技能，可作为访问包技能的补充或替代。"
     >
       <MultiSelect
-        label="Skills"
-        placeholder="Pick skills"
-        searchPlaceholder="Search skills"
+        label="技能"
+        placeholder="选择技能"
+        searchPlaceholder="搜索技能"
         invalid={Boolean(error)}
         loading={isFetching}
         onSearch={setSearch}
@@ -583,13 +583,13 @@ const NeedsSetupNotice = ({
           tone="warn"
           title={
             needsSetup.length === 1
-              ? "1 service requires your personal values"
-              : `${needsSetup.length} services require your personal values`
+              ? "有 1 个服务需要您的个人值"
+              : `${needsSetup.length} 个服务需要您的个人值`
           }
         >
           {needsSetup.length === 1
-            ? "Until you set it up, this session can't reach it."
-            : "Until you set them up, this session can't reach them."}
+            ? "在完成设置之前，此会话无法访问它。"
+            : "在完成设置之前，此会话无法访问它们。"}
         </Alert>
         {isDetailsFailed && (
           <Alert
@@ -601,14 +601,14 @@ const NeedsSetupNotice = ({
                 loading={details.isFetching}
                 onClick={() => details.refetch?.()}
               >
-                Retry
+                重试
               </Button>
             }
           >
-            Couldn&apos;t load these services, so they can&apos;t be set up here yet.
+            无法加载这些服务，因此暂无法在此处进行设置。
           </Alert>
         )}
-        <List label="Services that require your personal values" variant="framed" size="sm">
+        <List label="需要您的个人值的服务" variant="framed" size="sm">
           {shownNeedsSetup.map((service) => (
             <ListRow
               key={service.id}
@@ -632,7 +632,7 @@ const NeedsSetupNotice = ({
                   disabledReason={setUpBlockedReason(service.type)}
                   onClick={() => service.type && setSettingUp(service as TAgentVaultService)}
                 >
-                  Set up
+                  设置
                 </Button>
               }
             />
@@ -647,7 +647,7 @@ const NeedsSetupNotice = ({
                     )}
                     params={{ orgId, projectId, accessBundleId: accessBundle.id }}
                   >
-                    {`${hiddenNeedsSetupCount} more in ${accessBundle.name}`}
+                    {`${accessBundle.name} 中还有 ${hiddenNeedsSetupCount} 项`}
                   </Link>
                 ) : (
                   <Link
@@ -655,7 +655,7 @@ const NeedsSetupNotice = ({
                     params={{ orgId, projectId }}
                     search={servicesSearch}
                   >
-                    {`${hiddenNeedsSetupCount} more on the Services page`}
+                    {`“服务”页面上还有 ${hiddenNeedsSetupCount} 项`}
                   </Link>
                 )}
               </Button>
@@ -765,14 +765,14 @@ const CreateNowForm = ({
             name="label"
             render={({ field, fieldState }) => (
               <Field
-                label="Label"
+                label="标签"
                 optional
-                description="Describes what this session is for."
+                description="描述此会话的用途。"
                 error={fieldState.error?.message}
               >
                 <Input
                   {...field}
-                  placeholder="Nightly deploy"
+                  placeholder="夜间部署"
                   invalid={Boolean(fieldState.error)}
                 />
               </Field>
@@ -793,10 +793,10 @@ const CreateNowForm = ({
             )}
           />
           <Field
-            label="Expires"
+            label="到期"
             error={errors.customTtl?.message}
             description={
-              ttlPreset === NEVER_TTL ? "This session runs until someone revokes it." : undefined
+              ttlPreset === NEVER_TTL ? "此会话将持续运行，直到被撤销。" : undefined
             }
           >
             <Stack gap={8}>
@@ -805,7 +805,7 @@ const CreateNowForm = ({
                 name="ttlPreset"
                 render={({ field }) => (
                   <Select
-                    label="Expires"
+                    label="到期"
                     value={field.value}
                     options={TTL_PRESETS}
                     onChange={field.onChange}
@@ -818,7 +818,7 @@ const CreateNowForm = ({
                   name="customTtl"
                   render={({ field, fieldState }) => (
                     <DurationInput
-                      aria-label="Custom expiry"
+                      aria-label="自定义过期时间"
                       value={field.value}
                       invalid={Boolean(fieldState.error)}
                       placeholder="90"
@@ -891,14 +891,14 @@ const GrantAccessAlert = ({
   return (
     <Alert
       tone="warn"
-      title={`${identity.name} can't use ${accessBundle.name}`}
+      title={`${identity.name} 无法使用 ${accessBundle.name}`}
       actions={
         <Button variant="outline" size="sm" loading={grant.isPending} onClick={onGrant}>
-          Grant access
+          授予访问权限
         </Button>
       }
     >
-      Creating a session fails until the access bundle is granted to it.
+      在将访问包授予会话之前，创建会话将会失败。
     </Alert>
   );
 };
@@ -948,7 +948,7 @@ const MachineIdentityFields = ({
   return (
     <>
       <Field
-        label="Machine identity"
+        label="机器身份"
         description={
           identity && hasNoUniversalAuth ? undefined : (
             <IdentityDescription
@@ -962,8 +962,8 @@ const MachineIdentityFields = ({
         }
       >
         <Combobox
-          label="Machine identity"
-          placeholder="Pick a machine identity"
+          label="机器身份"
+          placeholder="选择一个机器身份"
           noMatchText="No machine identity matches."
           options={identityOptions}
           value={identity?.id ?? ""}
@@ -984,10 +984,9 @@ const MachineIdentityFields = ({
       {identityCreation.dialog}
       {identity && hasNoUniversalAuth && (
         <Alert tone="warn">
-          {identity.name} doesn&apos;t use Universal Auth, so it has no client ID. Add Universal
-          Auth on{" "}
+          {identity.name} 未使用 Universal Auth，因此没有客户端 ID。请在以下位置添加 Universal Auth：{" "}
           <IdentityLink orgId={orgId} projectId={projectId} identityId={identity.id}>
-            {identity.name}&apos;s page
+            {identity.name}的页面
           </IdentityLink>
           .
         </Alert>
@@ -1041,16 +1040,16 @@ const AccessBundleField = ({
 
   return (
     <Field
-      label="Access bundle"
+      label="访问权限包"
       description={
         isCreateNow
-          ? "Optional when you pick services or skills below."
-          : "The services an agent can reach with this session."
+          ? "在下方选择服务或技能时为可选项。"
+          : "Agent 可通过此会话访问的服务。"
       }
     >
       <Combobox
-        label="Access bundle"
-        placeholder="Pick an access bundle"
+        label="访问权限包"
+        placeholder="选择访问包"
         noMatchText="No access bundle matches."
         options={bundleOptions}
         value={accessBundle?.id ?? ""}
@@ -1075,20 +1074,19 @@ const CreatedSessionCommand = ({
 }) => (
   <Stack gap={8}>
     <Alert tone="warn">
-      This command is shown once. Copy it now, since the session token cannot be retrieved later.
+      此命令仅显示一次。请立即复制，后续无法再找回会话令牌。
     </Alert>
     <CodeBlock
-      label="Run an agent with it"
+      label="使用它运行 Agent"
       language="bash"
       code={runCommand(session.token, siteUrl)}
     />
     <SmallText muted>
-      Run it where your agent runs. Replace <Code>&lt;proxy-host&gt;</Code> with the host your proxy
-      runs on and <Code>&lt;agent-command&gt;</Code> with the agent to run, such as{" "}
+      在您的 Agent 运行环境中执行。请替换 <Code>&lt;proxy-host&gt;</Code> 替换为运行代理的主机，并 <Code>&lt;agent-command&gt;</Code> 供代理运行，例如{" "}
       <Code>claude</Code>.{" "}
       {session.expiresAt
-        ? `The session expires ${formatSessionExpiry(session.expiresAt)}.`
-        : "The session lasts until someone revokes it."}
+        ? `该会话将于 ${formatSessionExpiry(session.expiresAt)} 过期。`
+        : "会话将持续有效，直到有人将其撤销。"}
     </SmallText>
   </Stack>
 );
@@ -1096,14 +1094,14 @@ const CreatedSessionCommand = ({
 const PlatformPicker = ({ onPick }: { onPick: (platform: TPlatform) => void }) => (
   <>
     <SheetHeader>
-      <SheetTitle>Create session</SheetTitle>
+      <SheetTitle>创建会话</SheetTitle>
       <SheetDescription>
-        An agent running with this session can only reach the services it was created with.
+        使用此会话运行的 Agent 仅能访问创建会话时关联的服务。
       </SheetDescription>
     </SheetHeader>
     <SheetBody>
       <RadioGroup
-        aria-label="Where your agent runs"
+        aria-label="智能体运行位置"
         columns={2}
         value=""
         onValueChange={(value) => onPick(value as TPlatform)}
@@ -1129,17 +1127,17 @@ const PlatformPicker = ({ onPick }: { onPick: (platform: TPlatform) => void }) =
 
 const SessionSnippets = ({ language, code }: { language: SnippetLanguage; code: string }) => (
   <>
-    <CodeBlock label="Install" language="bash" code={INSTALL_COMMANDS[language]} />
+    <CodeBlock label="安装" language="bash" code={INSTALL_COMMANDS[language]} />
     <Stack gap={8}>
-      <CodeBlock label="Create a session" language={SNIPPET_CODE_LANGUAGES[language]} code={code} />
+      <CodeBlock label="创建会话" language={SNIPPET_CODE_LANGUAGES[language]} code={code} />
       <SmallText muted>
         {language === SnippetLanguage.Cli ? (
           <>
-            The command stores the session token in <Code>INFISICAL_AGENT_VAULT_SESSION_TOKEN</Code>
-            , where <Code>infisical agent-vault run</Code> reads it.
+            该命令将会话令牌存储在 <Code>INFISICAL_AGENT_VAULT_SESSION_TOKEN</Code>
+            ，其中 <Code>infisical agent-vault run</Code> 读取它。
           </>
         ) : (
-          "Revoking the session when the agent finishes stops its credentials from working, even if the agent fails."
+          "在 Agent 结束时撤销会话可使其凭据失效，即使 Agent 失败也不例外。"
         )}
       </SmallText>
     </Stack>
@@ -1157,12 +1155,12 @@ const NoProxyAlert = ({ orgId, projectId }: { orgId: string; projectId: string }
           target="_blank"
           rel="noopener noreferrer"
         >
-          Create a proxy
+          创建代理
         </Link>
       </Button>
     }
   >
-    Agents reach their services through a proxy, and this project has none yet.
+    Agent 需要通过代理访问其服务，而当前项目尚未配置任何代理。
   </Alert>
 );
 
@@ -1177,12 +1175,12 @@ const PlatformHeader = ({ platform }: { platform: (typeof PLATFORMS)[ScriptProvi
     >
       <Inline gap={8} align="center" wrap={false}>
         {platform ? <ProviderIcon icon={platform.logo} alt="" size="sm" /> : <Icon name="server" />}
-        {platform?.name ?? "Your own sandbox"}
+        {platform?.name ?? "您自己的沙盒"}
       </Inline>
     </SheetTitle>
     <SheetDescription>
       {platform?.description ??
-        "Create sessions from your own code, wherever your agent runs, or create one here to try it out."}
+        "从您自己的代码中（无论 Agent 运行在何处）创建会话，或在此处创建一个会话进行试用。"}
     </SheetDescription>
   </SheetHeader>
 );
@@ -1253,7 +1251,7 @@ const SessionFields = ({
         onChange={onAccessBundleChange}
       />
       {isCreateNow && (
-        <Field label="Created as" description="Sessions you create here are attributed to you.">
+        <Field label="创建为" description="您在此处创建的会话将归属于您。">
           <Inline gap={8} align="center" wrap={false}>
             <Icon name="user" />
             <span>{user.name || user.email}</span>
@@ -1262,8 +1260,8 @@ const SessionFields = ({
       )}
       {!isCreateNow && !canPickIdentity && (
         <Field
-          label="Machine identity"
-          description="Your code creates sessions as a machine identity. Ask an Agent Vault admin for the client ID and client secret of one that's granted this access bundle."
+          label="机器身份"
+          description="您的代码以机器身份创建会话。请向 Agent Vault 管理员索取已授予此访问包的客户端 ID 和客户端密钥。"
         />
       )}
       {!isCreateNow && canPickIdentity && (
@@ -1309,19 +1307,19 @@ const CreateSessionFooter = ({
           disabledReason={isPending ? "Wait for the session to be created" : undefined}
           onClick={onBack}
         >
-          Back
+          返回
         </Button>
       )}
       <Inline gap={8} justify="end">
         {platform !== OWN_SANDBOX && <GuideActions platform={platform} prompt={prompt} />}
         {isCreateNow && !created && (
           <Button variant="accent" type="submit" form={FORM_ID} loading={isPending}>
-            Create session
+            创建会话
           </Button>
         )}
         {isOwnSandbox && (!isCreateNow || created) && (
           <Button variant="accent" onClick={onDone}>
-            Done
+            完成
           </Button>
         )}
       </Inline>
@@ -1361,7 +1359,7 @@ const OwnSandboxBody = ({
   <Stack gap={16}>
     {fields}
     <Tabs
-      label="How to create the session"
+      label="如何创建会话"
       variant="segmented"
       value={tab}
       onValueChange={onTabChange}
@@ -1370,7 +1368,7 @@ const OwnSandboxBody = ({
         { value: SnippetLanguage.Python, label: "Python", disabled: Boolean(created) },
         { value: SnippetLanguage.Go, label: "Go", disabled: Boolean(created) },
         { value: SnippetLanguage.Cli, label: "CLI", disabled: Boolean(created) },
-        { value: CREATE_NOW, label: "Create now" }
+        { value: CREATE_NOW, label: "立即创建" }
       ]}
     />
     {created && <CreatedSessionCommand session={created} siteUrl={siteUrl} />}

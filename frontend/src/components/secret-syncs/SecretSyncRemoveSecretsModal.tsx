@@ -37,7 +37,7 @@ export const SecretSyncRemoveSecretsModal = ({ isOpen, onOpenChange, secretSync 
     });
 
     createNotification({
-      text: `Successfully triggered secret removal for ${destinationName} Sync`,
+      text: `已成功触发 ${destinationName} 同步的密钥移除`,
       type: "success"
     });
 
@@ -51,19 +51,19 @@ export const SecretSyncRemoveSecretsModal = ({ isOpen, onOpenChange, secretSync 
           <AlertDialogMedia>
             <EraserIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Remove synced secrets?</AlertDialogTitle>
+          <AlertDialogTitle>确定要移除已同步的密钥吗？</AlertDialogTitle>
           <AlertDialogDescription>
-            Are you sure you want to remove synced secrets from this {destinationName} destination?
+            确定要移除已同步的密钥，目标为当前 {destinationName} 目标吗？
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
             isDisabled={triggerRemoveSecrets.isPending}
             onClick={handleTriggerRemoveSecrets}
           >
-            Remove Secrets
+            移除密钥
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

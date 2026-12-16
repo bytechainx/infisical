@@ -99,17 +99,17 @@ export const FolderGrantFields = ({ grant }: { grant: TFolderGrantDraft }) => (
     />
 
     <div className="space-y-2">
-      <Label>Permission</Label>
+      <Label>权限</Label>
       <FolderTierRadioGroup value={grant.draft.tier} onValueChange={grant.setTier} />
       {grant.isFullAccessTemporary && (
         <p className="text-xs text-danger">
-          Full Access cannot be temporary. Remove the expiration or choose a lower tier.
+          完全访问权限不能为临时权限。请移除过期时间或选择更低层级。
         </p>
       )}
     </div>
 
     <div className="space-y-2">
-      <Label>Temporary Access</Label>
+      <Label>临时访问</Label>
       <TemporaryAccessPopover
         isTemporary={grant.draft.isTemporary}
         range={grant.draft.range}

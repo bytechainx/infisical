@@ -22,7 +22,7 @@ const AgentVaultFreeUsageLine = () => {
   const orgId = useOrgId();
   const { data: access } = useV4Adapter("agentVaultSettings").useAccess(orgId);
   if (!access?.freeUsage) return null;
-  return <span className={styles.secondary}>Free: {formatFreeUsageSummary(access.freeUsage)}</span>;
+  return <span className={styles.secondary}>免费： {formatFreeUsageSummary(access.freeUsage)}</span>;
 };
 
 export const InactiveProductCard = ({
@@ -64,14 +64,14 @@ export const InactiveProductCard = ({
     action = (
       <Button variant="outline" size="sm" onClick={() => onManage(prod.id)}>
         {trialPlan && trialPlan.trialDays > 0
-          ? `Try free for ${trialPlan.trialDays} days`
-          : "View plans"}
+          ? `免费试用 ${trialPlan.trialDays} 天`
+          : "查看方案"}
       </Button>
     );
   } else if (canContactSales) {
     action = (
       <Button variant="outline" size="sm" iconRight="external" onClick={() => onContact(prod)}>
-        Contact sales
+        联系销售
       </Button>
     );
   }
@@ -84,7 +84,7 @@ export const InactiveProductCard = ({
           <Heading level={3} size="subsection">
             {prod.name}
           </Heading>
-          {prod.addon && <Badge size="sm">Add-on</Badge>}
+          {prod.addon && <Badge size="sm">附加组件</Badge>}
         </Inline>
         <span className={styles.secondary}>
           {canActivate || canContactSales ? (prod.tagline ?? note) : note}

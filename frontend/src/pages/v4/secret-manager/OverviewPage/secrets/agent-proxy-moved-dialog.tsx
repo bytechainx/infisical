@@ -15,14 +15,14 @@ const AGENT_VAULT_DOCS_URL =
 
 const CHANGES = [
   {
-    label: "Access bundles replace proxied services",
+    label: "访问包已替代代理服务",
     description:
-      "Describe the services an agent may reach in an access bundle, then grant it to the people who run agents."
+      "在访问包中描述 Agent 可访问的服务，然后将其授予运行 Agent 的人员。"
   },
   {
-    label: "Existing proxied services keep working",
+    label: "现有代理服务将继续正常运行",
     description:
-      "You can still edit and delete this project's proxied services, but you can't create new ones. They'll be removed in a future release."
+      "您仍可编辑和删除此项目的代理服务，但无法创建新的代理服务。该功能将在未来版本中移除。"
   }
 ];
 
@@ -51,23 +51,23 @@ export function AgentProxyMovedDialog({
     <UpgradeDialogLayout
       scopeName="Agent Vault"
       icon={<Icon name="agent-lock" size={24} />}
-      title="Agent Proxy is moving to Agent Vault"
+      title="Agent Proxy 正在迁移至 Agent Vault"
       hue={productOf(ProjectType.AgentVault).hue}
       seed="agent-proxy-moved"
       fit
       onOpenChange={onOpenChange}
       footer={
         <Button variant="primary" className="w-full" onClick={goToAgentVault}>
-          Go to Agent Vault
+          前往 Agent Vault
         </Button>
       }
     >
-      <section aria-label="What is changing">
+      <section aria-label="变更内容">
         <PlanFeatureList features={CHANGES} />
       </section>
       <Button asChild variant="ghost" size="xs" iconRight="external" className="self-start">
         <a href={AGENT_VAULT_DOCS_URL} target="_blank" rel="noopener noreferrer">
-          Docs
+          文档
         </a>
       </Button>
     </UpgradeDialogLayout>

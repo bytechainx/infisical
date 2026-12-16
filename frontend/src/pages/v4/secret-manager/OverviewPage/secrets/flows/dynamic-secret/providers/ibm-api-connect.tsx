@@ -28,28 +28,28 @@ const credentialFields = [
   {
     name: "inputs.instanceUrl",
     type: "text",
-    label: "Instance URL",
+    label: "实例地址",
     placeholder: "https://api-manager.example.com"
   },
   {
     name: "inputs.apiKey",
     type: "secret",
-    label: "API Key",
-    placeholder: "Enter API key",
+    label: "API 密钥",
+    placeholder: "输入 API 密钥",
     autoComplete: "new-password"
   },
   {
     name: "inputs.clientId",
     type: "text",
-    label: "Client ID",
-    placeholder: "Enter client ID",
+    label: "客户端 ID",
+    placeholder: "输入客户端 ID",
     layout: "half"
   },
   {
     name: "inputs.clientSecret",
     type: "secret",
-    label: "Client Secret",
-    placeholder: "Enter client secret",
+    label: "客户端密钥",
+    placeholder: "输入客户端密钥",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -91,9 +91,9 @@ function IbmApiConnectFields({
   return (
     <>
       <ProviderGroup id="ibm-api-connect-connection">
-        <Field wide label="Gateway">
+        <Field wide label="网关">
           <GatewayPicker
-            label="Gateway"
+            label="网关"
             value={{ gatewayId: gatewayId ?? null, gatewayPoolId: gatewayPoolId ?? null }}
             onChange={({ gatewayId: nextId, gatewayPoolId: nextPoolId }) => {
               setValue(
@@ -115,7 +115,7 @@ function IbmApiConnectFields({
       <ProviderGroup
         id="ibm-api-connect-remote"
         surface
-        title="Organization, Catalog & Application"
+        title="组织、目录与应用"
       >
         <Controller
           control={control}
@@ -123,12 +123,12 @@ function IbmApiConnectFields({
           render={({ field, fieldState: { error } }) => (
             <Field
               wide
-              label="Organization"
-              description={credentialsComplete ? undefined : "Fill in all credentials above first."}
+              label="组织"
+              description={credentialsComplete ? undefined : "请先填写上方的所有凭据。"}
               error={fieldError(error)}
             >
               <Combobox
-                label="Organization"
+                label="组织"
                 disabled={!credentialsComplete}
                 invalid={Boolean(error)}
                 options={toComboboxOptions(organizations)}
@@ -139,7 +139,7 @@ function IbmApiConnectFields({
                   setValue("inputs.consumerOrgId", "");
                   setValue("inputs.appId", "");
                 }}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
               />
             </Field>
           )}
@@ -150,12 +150,12 @@ function IbmApiConnectFields({
           render={({ field, fieldState: { error } }) => (
             <Field
               wide
-              label="Catalog"
-              description={orgSelected ? undefined : "Select an organization first."}
+              label="目录"
+              description={orgSelected ? undefined : "请先选择组织。"}
               error={fieldError(error)}
             >
               <Combobox
-                label="Catalog"
+                label="目录"
                 disabled={!orgSelected}
                 invalid={Boolean(error)}
                 options={toComboboxOptions(catalogs)}
@@ -165,7 +165,7 @@ function IbmApiConnectFields({
                   setValue("inputs.consumerOrgId", "");
                   setValue("inputs.appId", "");
                 }}
-                placeholder="Select a catalog..."
+                placeholder="选择目录..."
               />
             </Field>
           )}
@@ -176,12 +176,12 @@ function IbmApiConnectFields({
           render={({ field, fieldState: { error } }) => (
             <Field
               wide
-              label="Application"
-              description={catalogSelected ? undefined : "Select a catalog first."}
+              label="应用"
+              description={catalogSelected ? undefined : "请先选择一个目录。"}
               error={fieldError(error)}
             >
               <Combobox
-                label="Application"
+                label="应用"
                 disabled={!catalogSelected}
                 invalid={Boolean(error)}
                 options={toComboboxOptions(applications)}
@@ -193,7 +193,7 @@ function IbmApiConnectFields({
                     applications.find((option) => option.id === next)?.consumerOrgId ?? ""
                   );
                 }}
-                placeholder="Select an application..."
+                placeholder="选择一个应用..."
               />
             </Field>
           )}

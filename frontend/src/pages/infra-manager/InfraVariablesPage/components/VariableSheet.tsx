@@ -40,7 +40,7 @@ import {
 import { runInfraAction } from "../../components/runInfraAction";
 
 const schema = z.object({
-  key: z.string().trim().min(1, "Enter a key"),
+  key: z.string().trim().min(1, "输入键"),
   category: z.nativeEnum(InfraVariableCategory),
   value: z.string(),
   sensitive: z.boolean(),
@@ -126,9 +126,9 @@ const VariableForm = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
       <SheetHeader>
-        <SheetTitle>{variable ? "Edit Variable" : "Add Variable"}</SheetTitle>
+        <SheetTitle>{variable ? "编辑变量" : "添加变量"}</SheetTitle>
         <SheetDescription>
-          Variables are passed to every plan and apply in this project.
+          变量将传递给此项目中的每次 plan 和 apply。
         </SheetDescription>
       </SheetHeader>
       <div className="flex min-h-0 thin-scrollbar flex-1 flex-col gap-5 overflow-y-auto p-4">
@@ -137,7 +137,7 @@ const VariableForm = ({
           name="category"
           render={({ field }) => (
             <Field>
-              <FieldLabel htmlFor="infra-variable-category">Type</FieldLabel>
+              <FieldLabel htmlFor="infra-variable-category">类型</FieldLabel>
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id="infra-variable-category" className="w-full">
                   <SelectValue />
@@ -157,7 +157,7 @@ const VariableForm = ({
                 </SelectContent>
               </Select>
               {!canManageEnvironment && (
-                <FieldDescription>Your role can&apos;t set environment variables.</FieldDescription>
+                <FieldDescription>您的角色无法设置环境变量。</FieldDescription>
               )}
             </Field>
           )}
@@ -167,7 +167,7 @@ const VariableForm = ({
           name="key"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor="infra-variable-key">Key</FieldLabel>
+              <FieldLabel htmlFor="infra-variable-key">密钥</FieldLabel>
               <FieldContent>
                 <Input
                   {...field}
@@ -189,7 +189,7 @@ const VariableForm = ({
           name="value"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor="infra-variable-value">Value</FieldLabel>
+              <FieldLabel htmlFor="infra-variable-value">值</FieldLabel>
               <FieldContent>
                 <TextArea {...field} id="infra-variable-value" rows={3} spellCheck={false} />
                 <FieldError>{fieldState.error?.message}</FieldError>
@@ -203,9 +203,9 @@ const VariableForm = ({
           render={({ field }) => (
             <Field orientation="horizontal">
               <FieldContent>
-                <Label htmlFor="infra-variable-sensitive">Sensitive</Label>
+                <Label htmlFor="infra-variable-sensitive">敏感</Label>
                 <FieldDescription>
-                  Hidden in the dashboard and redacted from run logs.
+                  在控制台中隐藏，并在运行日志中脱敏。
                 </FieldDescription>
               </FieldContent>
               <Toggle
@@ -226,7 +226,7 @@ const VariableForm = ({
                 <FieldContent>
                   <Label htmlFor="infra-variable-hcl">HCL</Label>
                   <FieldDescription>
-                    Parse the value as HCL, for numbers, lists and maps.
+                    将值解析为 HCL，适用于数字、列表和映射。
                   </FieldDescription>
                 </FieldContent>
                 <Toggle
@@ -244,7 +244,7 @@ const VariableForm = ({
           name="description"
           render={({ field }) => (
             <Field>
-              <FieldLabel htmlFor="infra-variable-description">Description (optional)</FieldLabel>
+              <FieldLabel htmlFor="infra-variable-description">描述（可选）</FieldLabel>
               <FieldContent>
                 <Input {...field} id="infra-variable-description" autoComplete="off" />
               </FieldContent>
@@ -254,10 +254,10 @@ const VariableForm = ({
       </div>
       <SheetFooter className="justify-end border-t">
         <Button type="button" variant="ghost" onClick={onRequestClose} isDisabled={isSubmitting}>
-          Cancel
+          取消
         </Button>
         <Button type="submit" variant="project" isPending={isSubmitting}>
-          {variable ? "Save" : "Add Variable"}
+          {variable ? "保存" : "添加变量"}
         </Button>
       </SheetFooter>
     </form>
@@ -303,8 +303,8 @@ export const VariableSheet = ({
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard This Variable?"
-        description="The changes you made to this variable will be lost."
+        title="放弃此变量？"
+        description="您对此变量所做的更改将会丢失。"
       />
     </>
   );

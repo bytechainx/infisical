@@ -21,7 +21,7 @@ export const DeleteProjectTemplateModal = ({ isOpen, onOpenChange, template }: P
     });
 
     createNotification({
-      text: "Successfully removed project template",
+      text: "成功移除项目模板",
       type: "success"
     });
 
@@ -31,9 +31,9 @@ export const DeleteProjectTemplateModal = ({ isOpen, onOpenChange, template }: P
   return (
     <ConfirmationAlertDialog
       isOpen={isOpen}
-      description="This action is irreversible."
+      description="此操作不可逆。"
       onOpenChange={onOpenChange}
-      title={`Are you sure you want to delete ${name}?`}
+      title={`确定要删除 ${name} 吗？`}
       confirmKey="confirm"
       onConfirm={handleDeleteProjectTemplate}
     />

@@ -18,10 +18,10 @@ export const AwsPcaFields = ({ control, availableConnections, isPending }: Props
     <AppConnectionSelectField
       control={control}
       name="configuration.awsConnection"
-      label="AWS Connection"
+      label="AWS 连接"
       options={availableConnections}
       isLoading={isPending}
-      tooltip="AWS App Connection provides the credentials used to communicate with AWS Private Certificate Authority."
+      tooltip="AWS 应用连接提供用于与 AWS 私有证书颁发机构通信的凭据。"
     />
     <Controller
       control={control}
@@ -30,7 +30,7 @@ export const AwsPcaFields = ({ control, availableConnections, isPending }: Props
       render={({ field, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Certificate Authority ARN <span className="text-danger">*</span>
+            证书颁发机构 ARN <span className="text-danger">*</span>
           </FieldLabel>
           <Input
             {...field}
@@ -48,7 +48,7 @@ export const AwsPcaFields = ({ control, availableConnections, isPending }: Props
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel id="aws-private-ca-region-label" htmlFor="aws-private-ca-region">
-            Region <span className="text-danger">*</span>
+            区域 <span className="text-danger">*</span>
           </FieldLabel>
           <AwsRegionSelect
             id="aws-private-ca-region"

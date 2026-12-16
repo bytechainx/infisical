@@ -36,19 +36,19 @@ export const IdentityTokenAuthTokenModal = ({ popUp, handlePopUpToggle }: Props)
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Access Token</DialogTitle>
+          <DialogTitle>访问令牌</DialogTitle>
         </DialogHeader>
         {popUpData?.accessToken && (
           <ButtonGroup className="w-full">
             <Input
               value={popUpData.accessToken}
               readOnly
-              aria-label="Access token"
+              aria-label="访问令牌"
               className="font-mono"
             />
             <IconButton
               variant="outline"
-              aria-label="Copy to clipboard"
+              aria-label="复制到剪贴板"
               onClick={async () => {
                 if (!(await copyToClipboardOrNotify(popUpData.accessToken))) return;
                 setCopyTextAccessToken("Copied");

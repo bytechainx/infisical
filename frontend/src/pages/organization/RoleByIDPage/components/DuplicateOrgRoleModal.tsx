@@ -37,7 +37,7 @@ type Props = {
 
 const schema = z
   .object({
-    name: z.string().min(1, "Name required"),
+    name: z.string().min(1, "名称为必填项"),
     description: z.string(),
     slug: slugSchema({ min: 1 })
   })
@@ -90,7 +90,7 @@ const Content = ({ role, onClose }: ContentProps) => {
 
     createNotification({
       type: "success",
-      text: "Role duplicated successfully"
+      text: "角色复制成功"
     });
 
     navigate({
@@ -114,10 +114,10 @@ const Content = ({ role, onClose }: ContentProps) => {
             name="name"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <FieldLabel htmlFor="name">名称</FieldLabel>
                 <Input
                   id="name"
-                  placeholder="Billing Team"
+                  placeholder="账单团队"
                   isError={Boolean(error)}
                   {...field}
                   onChange={(e) => {
@@ -141,8 +141,8 @@ const Content = ({ role, onClose }: ContentProps) => {
             name="slug"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="slug">Slug</FieldLabel>
-                <Input id="slug" placeholder="billing" isError={Boolean(error)} {...field} />
+                <FieldLabel htmlFor="slug">标识</FieldLabel>
+                <Input id="slug" placeholder="账单" isError={Boolean(error)} {...field} />
                 <FieldError>{error?.message}</FieldError>
               </Field>
             )}
@@ -153,10 +153,10 @@ const Content = ({ role, onClose }: ContentProps) => {
             name="description"
             render={({ field, fieldState: { error } }) => (
               <Field>
-                <FieldLabel htmlFor="description">Description (optional)</FieldLabel>
+                <FieldLabel htmlFor="description">描述（可选）</FieldLabel>
                 <Input
                   id="description"
-                  placeholder="To manage billing"
+                  placeholder="如需管理账单"
                   isError={Boolean(error)}
                   {...field}
                 />
@@ -168,7 +168,7 @@ const Content = ({ role, onClose }: ContentProps) => {
         <DialogFooter className="mt-6">
           <DialogClose asChild>
             <Button type="button" variant="ghost">
-              Cancel
+              取消
             </Button>
           </DialogClose>
           <Button
@@ -177,7 +177,7 @@ const Content = ({ role, onClose }: ContentProps) => {
             isPending={isSubmitting}
             isDisabled={isSubmitting}
           >
-            Duplicate Role
+            复制角色
           </Button>
         </DialogFooter>
       </form>
@@ -205,9 +205,9 @@ export const DuplicateOrgRoleModal = ({ isOpen, onOpenChange, roleId }: Props) =
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Duplicate Role</DialogTitle>
+          <DialogTitle>复制角色</DialogTitle>
           <DialogDescription>
-            Duplicate this role to create a new role with the same permissions.
+            复制此角色以创建具有相同权限的新角色。
           </DialogDescription>
         </DialogHeader>
         {/* eslint-disable-next-line no-nested-ternary */}
@@ -219,7 +219,7 @@ export const DuplicateOrgRoleModal = ({ isOpen, onOpenChange, roleId }: Props) =
           <Content role={role!} onClose={() => onOpenChange(false)} />
         ) : (
           <p className="w-full text-center text-danger">
-            Error: could not find role with slug &#34;{roleId}&#34;
+            错误：找不到 Slug 为 &amp;#34; 的角色{roleId}&#34;
           </p>
         )}
       </DialogContent>

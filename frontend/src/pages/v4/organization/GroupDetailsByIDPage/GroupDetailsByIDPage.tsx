@@ -5,7 +5,7 @@ import { OrgGroupDetail } from "../../access/org/group-detail";
 
 export const GroupDetailsByIDPage = () => (
   <AccessFrame>
-    <PageTitle title="Group" />
+    <PageTitle title="组" />
     <OrgGroupDetail />
   </AccessFrame>
 );

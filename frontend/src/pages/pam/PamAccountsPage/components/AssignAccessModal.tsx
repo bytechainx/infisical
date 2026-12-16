@@ -57,15 +57,15 @@ export type EditMemberTarget = {
 };
 
 const EXPIRY_OPTIONS = [
-  { value: "none", label: "No expiry" },
-  { value: "15m", label: "15 minutes" },
-  { value: "1h", label: "1 hour" },
-  { value: "4h", label: "4 hours" },
-  { value: "1d", label: "1 day" },
-  { value: "3d", label: "3 days" },
-  { value: "7d", label: "1 week" },
-  { value: "14d", label: "2 weeks" },
-  { value: "30d", label: "1 month" }
+  { value: "none", label: "永不过期" },
+  { value: "15m", label: "15 分钟" },
+  { value: "1h", label: "1 小时" },
+  { value: "4h", label: "4 小时" },
+  { value: "1d", label: "1 天" },
+  { value: "3d", label: "3 天" },
+  { value: "7d", label: "1 周" },
+  { value: "14d", label: "2 周" },
+  { value: "30d", label: "1 个月" }
 ];
 
 const ASSIGNEE_ICON: Record<PamMemberKind, typeof UserIcon> = {
@@ -155,7 +155,7 @@ export const AssignAccessModal = ({
   const assigneeOptions = useMemo<AssigneeOption[]>(() => {
     const groups: AssigneeOption[] = (orgGroups ?? [])
       .filter((g) => pamGroupIds.has(g.id) && !existingGroupIds.has(g.id))
-      .map((g) => ({ value: g.id, label: g.name, kind: PamMemberKind.Group, subtitle: "Group" }));
+      .map((g) => ({ value: g.id, label: g.name, kind: PamMemberKind.Group, subtitle: "组" }));
 
     const users: AssigneeOption[] = productUsers
       .filter((u) => !u.isGroupMember && !existingUserIds.has(u.id))
@@ -169,7 +169,7 @@ export const AssignAccessModal = ({
         value: m.identityId,
         label: m.name,
         kind: PamMemberKind.Identity,
-        subtitle: "Machine Identity"
+        subtitle: "机器身份"
       }));
 
     return [...groups, ...identities, ...users];
@@ -210,7 +210,7 @@ export const AssignAccessModal = ({
 
     const opts = {
       onSuccess: () => {
-        createNotification({ type: "success", text: "Role updated" });
+        createNotification({ type: "success", text: "角色已更新" });
         reset();
         onOpenChange(false);
       }
@@ -255,7 +255,7 @@ export const AssignAccessModal = ({
 
     const opts = {
       onSuccess: () => {
-        createNotification({ type: "success", text: "Access assigned" });
+        createNotification({ type: "success", text: "已分配访问权限" });
         reset();
         onOpenChange(false);
       }
@@ -337,12 +337,12 @@ export const AssignAccessModal = ({
     >
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>{isEdit ? "Edit Access" : "Assign Access"}</DialogTitle>
+          <DialogTitle>{isEdit ? "编辑访问权限" : "分配访问权限"}</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="pam-assign-access-assignee">Assignee</FieldLabel>
+            <FieldLabel htmlFor="pam-assign-access-assignee">指派人</FieldLabel>
             <FieldContent>
               <Combobox
                 id="pam-assign-access-assignee"
@@ -353,10 +353,10 @@ export const AssignAccessModal = ({
                 getOptionValue={(opt) => `${opt.kind}:${opt.value}`}
                 getOptionLabel={(opt) => opt.label}
                 getOptionKeywords={(opt) => (opt.subtitle ? [opt.subtitle] : [])}
-                placeholder="Pick a user, group, or identity..."
-                searchPlaceholder="Pick a user, group, or identity..."
+                placeholder="选择用户、用户组或身份..."
+                searchPlaceholder="选择用户、用户组或身份..."
                 searchAriaLabel="Search users, groups, and identities"
-                emptyMessage="No users, groups, or identities available to assign."
+                emptyMessage="没有可分配的用户、用户组或身份。"
                 modal
                 renderOption={(opt) => {
                   const Icon = ASSIGNEE_ICON[opt.kind];
@@ -379,7 +379,7 @@ export const AssignAccessModal = ({
           </Field>
 
           <Field>
-            <FieldLabel htmlFor="pam-assign-access-role">Role</FieldLabel>
+            <FieldLabel htmlFor="pam-assign-access-role">角色</FieldLabel>
             <FieldContent>
               <Combobox
                 id="pam-assign-access-role"
@@ -389,10 +389,10 @@ export const AssignAccessModal = ({
                 onValueChange={(opt) => setRoleSlug(opt.slug)}
                 getOptionValue={(opt) => opt.slug}
                 getOptionLabel={(opt) => opt.name}
-                placeholder="Select a role..."
-                searchPlaceholder="Select a role..."
+                placeholder="选择角色..."
+                searchPlaceholder="选择角色..."
                 searchAriaLabel="Search roles"
-                emptyMessage="No roles found."
+                emptyMessage="未找到角色。"
                 modal
                 renderOption={(opt) => (
                   <span className="block min-w-0">
@@ -410,7 +410,7 @@ export const AssignAccessModal = ({
 
           {!isEdit && (
             <Field>
-              <FieldLabel>Expiry</FieldLabel>
+              <FieldLabel>过期时间</FieldLabel>
               <FieldContent>
                 <Select value={expiry} onValueChange={setExpiry}>
                   <SelectTrigger className="w-full">
@@ -431,11 +431,11 @@ export const AssignAccessModal = ({
 
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           {isEdit ? (
             <Button variant="pam" isPending={isPending} onClick={handleEdit}>
-              Save
+              保存
             </Button>
           ) : (
             <Button
@@ -444,7 +444,7 @@ export const AssignAccessModal = ({
               isDisabled={!selectedActor}
               onClick={handleAssign}
             >
-              Assign
+              分配
             </Button>
           )}
         </DialogFooter>

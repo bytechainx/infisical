@@ -262,13 +262,13 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
       {
         onSuccess: () => {
           createNotification({
-            text: "Credential rotation has been triggered",
+            text: "已触发凭据轮换",
             type: "success"
           });
         },
         onError: (error) => {
           createNotification({
-            text: `Failed to trigger credential rotation: ${error.message}`,
+            text: `触发凭据轮换失败：${error.message}`,
             type: "error"
           });
         }
@@ -287,7 +287,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
       {
         onSuccess: () => {
           createNotification({
-            text: `Auto-rotation ${enabling ? "enabled" : "disabled"}`,
+            text: `自动轮换 ${enabling ? "enabled" : "disabled"}`,
             type: "success"
           });
         }
@@ -302,18 +302,16 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
       <Card>
         <CardHeader>
           <CardTitle>
-            App Connections
+            应用连接
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/app-connections/overview" />
           </CardTitle>
           <CardDescription>
             {/* eslint-disable-next-line no-nested-ternary */}
             {isCertManagerView
-              ? "Create and configure connections with third-party apps for your Applications and Signers."
+              ? "为您的应用和签名者创建并配置与第三方应用的连接。"
               : isSecretScanningView
-                ? "Create and configure connections with third-party apps for your Data Sources."
-                : `Create and configure connections with third-party apps for re-use across your project${
-                    isProjectView ? "" : "s"
-                  }.`}
+                ? "为您的数据源创建并配置与第三方应用的连接。"
+                : `创建并配置与第三方应用的连接，以便在您的项目${isProjectView ? "" : "s"}中重复使用。`}
           </CardDescription>
           <CardAction>
             <VariablePermissionCan
@@ -336,7 +334,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                   isDisabled={!isAllowed}
                 >
                   <PlusIcon />
-                  Add Connection
+                  添加连接
                 </Button>
               )}
             </VariablePermissionCan>
@@ -353,8 +351,8 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                 }}
               >
                 <TabsList variant="filled">
-                  <TabsTrigger value={View.Scope}>Organization</TabsTrigger>
-                  <TabsTrigger value={View.All}>All</TabsTrigger>
+                  <TabsTrigger value={View.Scope}>组织</TabsTrigger>
+                  <TabsTrigger value={View.All}>全部</TabsTrigger>
                 </TabsList>
               </Tabs>
             )}
@@ -364,7 +362,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
               </InputGroupAddon>
               <InputGroupInput
                 ref={searchInputRef}
-                placeholder="Search connections..."
+                placeholder="搜索连接..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -372,7 +370,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <IconButton
-                  aria-label="Filter Connections"
+                  aria-label="筛选连接"
                   variant={isTableFiltered ? scopeVariant : "outline"}
                 >
                   <FilterIcon />
@@ -383,7 +381,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                 className="max-h-[70vh] thin-scrollbar overflow-y-auto"
                 align="end"
               >
-                <DropdownMenuLabel>Filter by Apps</DropdownMenuLabel>
+                <DropdownMenuLabel>按应用筛选</DropdownMenuLabel>
                 {appConnections.length ? (
                   [...new Set(appConnections.map(({ app }) => app))]
                     .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
@@ -403,7 +401,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                       >
                         <div className="flex items-center gap-2">
                           <ProviderIcon
-                            alt={`${APP_CONNECTION_MAP[app].name} integration`}
+                            alt={`${APP_CONNECTION_MAP[app].name} 集成`}
                             icon={APP_CONNECTION_MAP[app].image}
                             className="h-4 w-4"
                           />
@@ -413,7 +411,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                     ))
                 ) : (
                   <DropdownMenuLabel className="font-normal text-muted">
-                    No Connections Configured
+                    未配置任何连接
                   </DropdownMenuLabel>
                 )}
               </DropdownMenuContent>
@@ -425,13 +423,13 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                 <EmptyHeader>
                   <EmptyTitle>
                     {appConnections.length
-                      ? "No App Connections match search"
-                      : "No App Connections have been configured"}
+                      ? "没有匹配搜索条件的应用连接"
+                      : "尚未配置任何应用连接"}
                   </EmptyTitle>
                   <EmptyDescription>
                     {appConnections.length
-                      ? "Adjust your search or filters to view connections."
-                      : "Add a connection to a third-party app to get started."}
+                      ? "调整搜索或筛选条件以查看连接。"
+                      : "添加第三方应用连接以开始使用。"}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -444,21 +442,21 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                         className="w-1/4 cursor-pointer"
                         onClick={() => handleSort(AppConnectionsOrderBy.App)}
                       >
-                        App
+                        应用
                         {renderSortIcon(AppConnectionsOrderBy.App)}
                       </TableHead>
                       <TableHead
                         className="w-1/3 cursor-pointer"
                         onClick={() => handleSort(AppConnectionsOrderBy.Name)}
                       >
-                        Name
+                        名称
                         {renderSortIcon(AppConnectionsOrderBy.Name)}
                       </TableHead>
                       <TableHead
                         className="cursor-pointer"
                         onClick={() => handleSort(AppConnectionsOrderBy.Method)}
                       >
-                        Method
+                        方式
                         {renderSortIcon(AppConnectionsOrderBy.Method)}
                       </TableHead>
                       {!isProjectView && (
@@ -466,7 +464,7 @@ export const AppConnectionsTable = ({ projectId, projectType }: Props) => {
                           className="cursor-pointer"
                           onClick={() => handleSort(AppConnectionsOrderBy.ManagedBy)}
                         >
-                          Managed By
+                          管理者
                           {renderSortIcon(AppConnectionsOrderBy.ManagedBy)}
                         </TableHead>
                       )}

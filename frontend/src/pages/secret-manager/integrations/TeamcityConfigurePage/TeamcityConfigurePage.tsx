@@ -114,7 +114,7 @@ export const TeamcityConfigurePage = () => {
     targetBuildConfigs &&
     targetAppId ? (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up TeamCity Integration" />
+      <PageTitle title="配置 TeamCity 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -122,19 +122,18 @@ export const TeamcityConfigurePage = () => {
               src="/images/integrations/TeamCity.png"
               height={28}
               width={28}
-              alt="TeamCity logo"
+              alt="TeamCity 徽标"
             />
-            TeamCity Integration
+            TeamCity 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/teamcity" />
           </CardTitle>
           <CardDescription>
-            Choose which environment or folders in Infisical you want to sync to which project in
-            TeamCity.
+            选择要将 Infisical 中的哪个环境或文件夹同步到 TeamCity 中的哪个项目。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field>
-            <FieldLabel htmlFor="TeamcityConfigurePage-field-1">Project Environment</FieldLabel>
+            <FieldLabel htmlFor="TeamcityConfigurePage-field-1">项目环境</FieldLabel>
             <Select
               value={selectedSourceEnvironment}
               onValueChange={(val) => setSelectedSourceEnvironment(val)}
@@ -159,17 +158,17 @@ export const TeamcityConfigurePage = () => {
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="TeamcityConfigurePage-field-2">Secrets Path</FieldLabel>
+            <FieldLabel htmlFor="TeamcityConfigurePage-field-2">密钥路径</FieldLabel>
             <Input
               id="TeamcityConfigurePage-field-2"
               aria-describedby="TeamcityConfigurePage-field-2-feedback"
               value={secretPath}
               onChange={(evt) => setSecretPath(evt.target.value)}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
             />
           </Field>
           <Field>
-            <FieldLabel htmlFor="TeamcityConfigurePage-field-3">TeamCity Project</FieldLabel>
+            <FieldLabel htmlFor="TeamcityConfigurePage-field-3">TeamCity 项目</FieldLabel>
             <Select
               value={targetAppId}
               onValueChange={(val) => setTargetAppId(val)}
@@ -194,7 +193,7 @@ export const TeamcityConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No projects found
+                    未找到项目
                   </SelectItem>
                 )}
               </SelectContent>
@@ -202,7 +201,7 @@ export const TeamcityConfigurePage = () => {
           </Field>
           <Field>
             <FieldLabel htmlFor="TeamcityConfigurePage-field-4">
-              Team City Build Config (Optional)
+              Team City 构建配置（可选）
             </FieldLabel>
             <Select
               value={targetBuildConfigId}
@@ -228,7 +227,7 @@ export const TeamcityConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No build configs found
+                    未找到构建配置
                   </SelectItem>
                 )}
               </SelectContent>
@@ -242,14 +241,14 @@ export const TeamcityConfigurePage = () => {
             isDisabled={integrationAuthApps.length === 0}
             variant="project"
           >
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up TeamCity Integration" />
+      <PageTitle title="配置 TeamCity 集成" />
       {isIntegrationAuthLoading || isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -261,7 +260,7 @@ export const TeamcityConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -270,7 +269,7 @@ export const TeamcityConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

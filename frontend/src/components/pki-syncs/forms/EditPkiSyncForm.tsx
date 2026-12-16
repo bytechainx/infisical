@@ -111,9 +111,9 @@ const getFormSteps = (
     {
       key: "destination",
       name: "Destination",
-      description: "Where to sync",
-      title: "Destination",
-      subtitle: "Choose a connection and configure the target location.",
+      description: "同步目标",
+      title: "目标",
+      subtitle: "选择连接并配置目标位置。",
       rightLabel: "DESTINATION",
       rightDescription:
         "Choose the connection and the destination where certificates will be pushed. The available fields depend on the selected service."
@@ -123,9 +123,9 @@ const getFormSteps = (
           {
             key: "targetHost",
             name: "Target Host",
-            description: "Which machine to reach",
-            title: "Target Host",
-            subtitle: "Name the machine this sync delivers to and how to reach it.",
+            description: "要访问的机器",
+            title: "目标主机",
+            subtitle: "为此同步要分发到的目标机器命名并指定访问方式。",
             rightLabel: "TARGET HOST",
             rightDescription:
               "An LDAP Connection supplies the credential for a whole domain rather than one machine, so each sync names its own host.\n\nMachines found in the directory are offered as suggestions, and you can enter one that is not listed."
@@ -135,9 +135,9 @@ const getFormSteps = (
     {
       key: "options",
       name: "Sync Options",
-      description: "Sync behavior",
-      title: "Sync Options",
-      subtitle: "Control how certificates are written and whether they sync automatically.",
+      description: "同步行为",
+      title: "同步选项",
+      subtitle: "控制证书的写入方式及是否自动同步。",
       rightLabel: "SYNC OPTIONS",
       rightDescription:
         destination === PkiSync.WindowsCertificateStore
@@ -150,8 +150,8 @@ const getFormSteps = (
     steps.push({
       key: "iisBindings",
       name: "IIS Bindings",
-      description: "IIS sites to update",
-      title: "IIS Bindings",
+      description: "要更新的 IIS 站点",
+      title: "IIS 绑定",
       subtitle: IIS_BINDINGS_STEP_HELP.subtitle,
       rightLabel: "IIS BINDINGS",
       rightDescription: IIS_BINDINGS_STEP_HELP.rightDescription,
@@ -163,9 +163,9 @@ const getFormSteps = (
     steps.push({
       key: "mappings",
       name: "Mappings",
-      description: "Field mappings",
-      title: "Field Mappings",
-      subtitle: "Map each certificate component to the field names used at the destination.",
+      description: "字段映射",
+      title: "字段映射",
+      subtitle: "将每个证书组件映射到目标位置使用的字段名称。",
       rightLabel: "MAPPINGS",
       rightDescription:
         "Map each certificate component (certificate, private key, and chain) to the field names used at the destination."
@@ -176,9 +176,9 @@ const getFormSteps = (
     steps.push({
       key: "hostCommands",
       name: "Commands",
-      description: "Commands on the host",
-      title: "Commands",
-      subtitle: "Optionally check the host before the sync, and act on it afterward.",
+      description: "主机上的命令",
+      title: "命令",
+      subtitle: "可选地在同步前检查主机，并在同步后执行相应操作。",
       rightLabel: "COMMANDS",
       rightDescription:
         "The health check runs first. If the host is not ready, the sync stops and no certificate is delivered.\n\nThe post-sync command runs after the certificates are written, so a service can reload and pick up the new one. It only runs when the sync delivers a certificate. If either command fails, the sync is marked failed.",
@@ -189,9 +189,9 @@ const getFormSteps = (
   steps.push({
     key: "certificates",
     name: "Certificates",
-    description: "Filters and certificates",
-    title: "Certificates",
-    subtitle: "Describe the certificates this sync holds.",
+    description: "筛选条件与证书",
+    title: "证书",
+    subtitle: "描述此同步中包含的证书。",
     rightLabel: "CERTIFICATES",
     rightDescription: `Anything in the application matching these filters is synced as it is issued, and anything that stops matching is no longer synced. Nothing changes until you save.${
       isPaloAltoNetworksPkiSync(destination) ? `\n\n${PALO_ALTO_NETWORKS_PRIVATE_KEY_NOTE}` : ""
@@ -201,9 +201,9 @@ const getFormSteps = (
   steps.push({
     key: "details",
     name: "Details",
-    description: "Name and description",
-    title: "Details",
-    subtitle: "Give this sync a name and an optional description.",
+    description: "名称和描述",
+    title: "详情",
+    subtitle: "为此同步指定名称和可选描述。",
     rightLabel: "DETAILS",
     rightDescription:
       "Give this sync a name and an optional description so your team can identify it later."
@@ -311,7 +311,7 @@ export const EditPkiSyncForm = ({
       });
 
       createNotification({
-        text: `Successfully updated ${destinationName} Certificate Sync`,
+        text: `已成功更新 ${destinationName} 证书同步`,
         type: "success"
       });
       onComplete(updatedPkiSync);
@@ -395,10 +395,9 @@ export const EditPkiSyncForm = ({
                 <Field className="mt-2">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="auto-sync-enabled">Auto-sync on change</Label>
+                      <Label htmlFor="auto-sync-enabled">变更时自动同步</Label>
                       <FieldDescription>
-                        When certificates in the selected list change, sync automatically. Turn off
-                        to only sync manually.
+                        当所选列表中的证书发生变更时自动同步。关闭则仅支持手动同步。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle
@@ -452,7 +451,7 @@ export const EditPkiSyncForm = ({
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
             <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-              Sections
+              部分
             </p>
             <Stepper
               activeStep={selectedStepIndex}
@@ -466,7 +465,7 @@ export const EditPkiSyncForm = ({
                     key={step.key}
                     index={i}
                     title={<StepTitle name={step.name} isOptional={step.isOptional} />}
-                    titleText={step.isOptional ? `${step.name} (optional)` : step.name}
+                    titleText={step.isOptional ? `${step.name}（可选）` : step.name}
                     description={step.description}
                   />
                 ))}
@@ -488,13 +487,13 @@ export const EditPkiSyncForm = ({
             <div className="mb-auto">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Step {selectedStepIndex + 1} · {currentStep.rightLabel}
+                  步骤 {selectedStepIndex + 1} · {currentStep.rightLabel}
                 </p>
                 <DocumentationLinkBadge
                   href={`https://infisical.com/docs/documentation/platform/pki/applications/certificate-syncs/${pkiSync.destination}`}
                 />
               </div>
-              <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+              <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
               {currentStep.rightDescription.split("\n\n").map((paragraph) => (
                 <p key={paragraph} className="mt-2 text-sm leading-relaxed text-muted">
                   {paragraph}
@@ -511,13 +510,13 @@ export const EditPkiSyncForm = ({
               type="button"
               onClick={onCancel ?? (() => onComplete(pkiSync))}
             >
-              Cancel
+              取消
             </Button>
-            <span className="text-xs text-muted">{isDirty ? "Unsaved changes" : ""}</span>
+            <span className="text-xs text-muted">{isDirty ? "未保存的更改" : ""}</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-muted">
-              Step {selectedStepIndex + 1} of {steps.length}
+              步骤 {selectedStepIndex + 1} 共 {steps.length}
             </span>
             <Button
               variant="outline"
@@ -525,7 +524,7 @@ export const EditPkiSyncForm = ({
               onClick={() => setSelectedStepIndex((i) => Math.max(0, i - 1))}
               isDisabled={selectedStepIndex === 0}
             >
-              Back
+              返回
             </Button>
             <Button
               variant="outline"
@@ -533,7 +532,7 @@ export const EditPkiSyncForm = ({
               onClick={() => setSelectedStepIndex((i) => Math.min(steps.length - 1, i + 1))}
               isDisabled={selectedStepIndex === steps.length - 1}
             >
-              Next
+              下一步
             </Button>
             <Button
               variant="project"
@@ -541,7 +540,7 @@ export const EditPkiSyncForm = ({
               isPending={isSubmitting}
               isDisabled={!isDirty || isSubmitting || isDetectingPaloAltoNetworksDevice}
             >
-              Save
+              保存
             </Button>
           </div>
         </SheetFooter>
@@ -559,14 +558,13 @@ export const EditPkiSyncForm = ({
               <AlertTriangleIcon className="text-warning" />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              {pendingUnlink?.preview.toUnlink.length} certificate
-              {pendingUnlink?.preview.toUnlink.length === 1 ? "" : "s"} will no longer be synced
+              {pendingUnlink?.preview.toUnlink.length} 证书
+              {pendingUnlink?.preview.toUnlink.length === 1 ? "" : "s"} 将不再同步
             </AlertDialogTitle>
             <AlertDialogDescription asChild className="sm:col-span-2">
               <div className="flex flex-col gap-2">
                 <p>
-                  These certificates no longer match the filters, so this sync will stop holding
-                  them:
+                  这些证书不再符合筛选条件，因此此同步将停止持有它们：
                 </p>
                 <ul className="max-h-40 overflow-y-auto font-mono text-xs">
                   {pendingUnlink?.preview.toUnlink.map((certificate) => (
@@ -577,7 +575,7 @@ export const EditPkiSyncForm = ({
                 </ul>
                 {pendingUnlink?.preview.willRemoveFromDestination && (
                   <p>
-                    Removal is enabled on this sync, so they will also be deleted from{" "}
+                    此同步已启用移除功能，因此它们也将从以下位置删除：{" "}
                     {destinationName}.
                   </p>
                 )}
@@ -594,7 +592,7 @@ export const EditPkiSyncForm = ({
             )}
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={isSubmitting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={isSubmitting}>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               isPending={isSubmitting}
@@ -611,7 +609,7 @@ export const EditPkiSyncForm = ({
                 }
               }}
             >
-              Save changes
+              保存更改
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

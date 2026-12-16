@@ -68,10 +68,10 @@ const EVENT_LABELS: Record<PamNotificationEvent, string> = {
 };
 
 const STATUS_FILTERS = [
-  { value: "all", label: "All statuses" },
-  { value: PamAccessRequestStatus.Pending, label: "Pending review" },
-  { value: PamAccessRequestStatus.Approved, label: "Approved" },
-  { value: PamAccessRequestStatus.Rejected, label: "Rejected" }
+  { value: "all", label: "所有状态" },
+  { value: PamAccessRequestStatus.Pending, label: "待审核" },
+  { value: PamAccessRequestStatus.Approved, label: "已批准" },
+  { value: PamAccessRequestStatus.Rejected, label: "已拒绝" }
 ];
 
 const ApproverCard = ({
@@ -94,7 +94,7 @@ const ApproverCard = ({
   const columns: DataTableColumn<ApproverRow>[] = [
     {
       id: "name",
-      header: "Approver",
+      header: "审批人",
       primary: true,
       grow: true,
       text: (row) => row.name,
@@ -103,10 +103,10 @@ const ApproverCard = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 112,
       render: (row) => (
-        <Badge tone="outline">{row.type === PamApproverType.User ? "User" : "Group"}</Badge>
+        <Badge tone="outline">{row.type === PamApproverType.User ? "用户" : "组"}</Badge>
       )
     },
     {
@@ -119,7 +119,7 @@ const ApproverCard = ({
           size="icon-xs"
           icon="trash"
           iconOnly
-          aria-label={`Remove ${row.name}`}
+          aria-label={`移除 ${row.name}`}
           onClick={() => onRemove(row)}
         />
       )
@@ -133,11 +133,11 @@ const ApproverCard = ({
       badges={<Count tone="hue">{rows.length}</Count>}
       action={
         <Combobox
-          label={`Add ${label}`}
+          label={`添加 ${label}`}
           width="sm"
           align="end"
-          placeholder="Add user or group"
-          emptyText="No users or groups left. Add them to this folder under Permissions first."
+          placeholder="添加用户或用户组"
+          emptyText="没有剩余的用户或用户组。请先在“权限”下将其添加到此文件夹。"
           options={options}
           value=""
           onChange={(value) => {
@@ -168,11 +168,11 @@ const EmailApproversCard = ({
   disabled: boolean;
   onChange: (checked: boolean) => void;
 }) => (
-  <SettingsCard title="Approver emails">
+  <SettingsCard title="审批人邮箱">
     <Switch
       layout="row"
-      label="Email approvers on new requests"
-      description="Approvers always get an in-app notification."
+      label="有新请求时邮件通知审批人"
+      description="审批人始终会收到应用内通知。"
       checked={checked}
       disabled={disabled}
       onCheckedChange={onChange}
@@ -191,10 +191,10 @@ const LegacyNotifications = ({
 }) => (
   <Card
     variant="framed"
-    title="Slack notifications"
+    title="Slack 通知"
     badges={
       <Inline gap={4}>
-        <Badge tone="soft">Legacy</Badge>
+        <Badge tone="soft">旧版</Badge>
         <Count tone="hue">{configs.length}</Count>
       </Inline>
     }
@@ -206,8 +206,8 @@ const LegacyNotifications = ({
           size="sm"
           media="bare"
           icon="bell"
-          title="All Slack notifications removed"
-          description="Save changes to apply."
+          title="已移除所有 Slack 通知"
+          description="保存更改以应用。"
         />
       ) : (
         configs.map((config, index) => (
@@ -216,24 +216,22 @@ const LegacyNotifications = ({
             variant="outline"
             size="sm"
             icon="megaphone"
-            title={slugById[config.workflowIntegrationId] ?? "Slack workspace"}
+            title={slugById[config.workflowIntegrationId] ?? "Slack 工作区"}
             actions={
               <Button
                 variant="ghost"
                 size="icon-xs"
                 icon="trash"
                 iconOnly
-                aria-label="Remove Slack notification"
+                aria-label="移除 Slack 通知"
                 onClick={() => onChange(configs.filter((_, position) => position !== index))}
               />
             }
           >
-            <SmallText muted>{`${
-              config.channels.map(({ name }) => `#${name}`).join(", ") || "No channels"
-            }. Notifies on ${config.events
+            <SmallText muted>{`${config.channels.map(({ name }) => `#${name}`).join(", ") || "No channels"}。将在 ${config.events
               .map((event) => EVENT_LABELS[event] ?? event)
               .join(", ")
-              .toLowerCase()}.`}</SmallText>
+              .toLowerCase()} 时发送通知。`}</SmallText>
           </Item>
         ))
       )}
@@ -248,7 +246,7 @@ const breakGlassBadge = (request: TPamAccessRequest) =>
       tone="bad"
       icon="shield"
     >
-      Break-glass
+      应急访问
     </Badge>
   ) : undefined;
 
@@ -275,7 +273,7 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
   const columns: DataTableColumn<TPamAccessRequest>[] = [
     {
       id: "requester",
-      header: "Requester",
+      header: "请求者",
       primary: true,
       grow: true,
       valign: "top",
@@ -285,7 +283,7 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
     },
     {
       id: "account",
-      header: "Account",
+      header: "账户",
       width: 176,
       valign: "top",
       text: (request) => request.accountName ?? "",
@@ -294,26 +292,26 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
         return (
           <Inline gap={8} align="center" wrap={false}>
             {meta && <ProviderIcon icon={meta.icon} alt={meta.name} size="sm" />}
-            <MiddleTruncate text={request.accountName ?? "Unknown account"} />
+            <MiddleTruncate text={request.accountName ?? "未知账户"} />
           </Inline>
         );
       }
     },
     {
       id: "requesting",
-      header: "Requesting",
+      header: "正在请求",
       width: 112,
       valign: "top",
       render: (request) =>
         request.accessType === PamAccessType.Credential ? (
-          <Badge tone="warn">Credentials</Badge>
+          <Badge tone="warn">凭据</Badge>
         ) : (
-          <Badge tone="soft">Session</Badge>
+          <Badge tone="soft">会话</Badge>
         )
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 248,
       valign: "top",
       render: (request) => {
@@ -327,7 +325,7 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
           </StatusText>
         );
         return request.autoApprovedAt ? (
-          <Tooltip content={`Approved by the rule "${rule?.name ?? "auto-approval"}"`}>
+          <Tooltip content={`已由规则“${rule?.name ?? "auto-approval"}”审批通过`}>
             {label}
           </Tooltip>
         ) : (
@@ -350,7 +348,7 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
                   size="icon-xs"
                   icon="x"
                   iconOnly
-                  aria-label="Revoke access"
+                  aria-label="撤销访问"
                   onClick={(event) => {
                     event.stopPropagation();
                     setRevoking(request);
@@ -369,11 +367,11 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
       <Card
         variant="framed"
         flush
-        title="Access requests"
+        title="访问请求"
         badges={<Count tone="hue">{total}</Count>}
         action={
           <Select
-            label="Filter by status"
+            label="按状态筛选"
             value={status}
             options={STATUS_FILTERS}
             onValueChange={(next) => {
@@ -384,7 +382,7 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
         }
       >
         <DataTable
-          label="Folder access requests"
+          label="文件夹访问请求"
           rows={requests}
           columns={columns}
           loading={isPending}
@@ -408,13 +406,13 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
               size="sm"
               media="bare"
               icon="inbox"
-              title={status === "all" ? "No access requests yet" : "No requests with this status"}
+              title={status === "all" ? "暂无访问请求" : "没有处于此状态的请求"}
             />
           }
           pagination={
             showPagination(total) ? (
               <Pagination
-                label="Access request pages"
+                label="访问请求页面"
                 variant="compact"
                 page={page}
                 total={total}
@@ -438,9 +436,9 @@ const FolderRequests = ({ folderId, canRevoke }: { folderId: string; canRevoke: 
       <ConfirmAction
         open={Boolean(revoking)}
         onOpenChange={(open) => !open && setRevoking(null)}
-        title="Revoke access?"
-        description={`${revoking?.requesterName ?? "This requester"} loses access to ${revoking?.accountName ?? "the account"} immediately.`}
-        confirmText="revoke"
+        title="吊销访问权限？"
+        description={`${revoking?.requesterName ?? "This requester"} 将立即失去对 ${revoking?.accountName ?? "the account"} 的访问权限。`}
+        confirmText="撤销"
         action="Revoke"
         onConfirm={async () => {
           if (!revoking?.grantId) return false;
@@ -604,8 +602,8 @@ const ApprovalsEditor = ({
             hasApprovers={approvers.length > 0}
           />
           <ApproverCard
-            title="Approvers"
-            label="approver"
+            title="审批人"
+            label="审批人"
             rows={toRows(approvers)}
             options={optionsExcluding(approvers)}
             empty={
@@ -613,8 +611,8 @@ const ApprovalsEditor = ({
                 size="sm"
                 media="bare"
                 icon="users"
-                title="No approvers"
-                description="Only folder members can approve requests."
+                title="暂无审批人"
+                description="仅文件夹成员可以审批请求。"
               />
             }
             onAdd={(approver) => change({ approvers: [...latest.current.approvers, approver] })}
@@ -628,8 +626,8 @@ const ApprovalsEditor = ({
             onChange={(checked) => change({ emailApprovers: checked })}
           />
           <ApproverCard
-            title="Break-glass users"
-            label="break-glass user"
+            title="应急访问用户"
+            label="应急用户"
             rows={toRows(breakGlass)}
             options={optionsExcluding(breakGlass)}
             empty={
@@ -637,8 +635,8 @@ const ApprovalsEditor = ({
                 size="sm"
                 media="bare"
                 icon="shield"
-                title="No break-glass users"
-                description="Nobody can bypass approval in this folder. Every use is audited and emailed to the skipped approvers."
+                title="无紧急访问用户"
+                description="没有人可以绕过此文件夹的审批。每次使用都会被审计，并发送邮件通知被跳过的审批人。"
               />
             }
             onAdd={(approver) => change({ breakGlass: [...latest.current.breakGlass, approver] })}
@@ -688,8 +686,8 @@ export const FolderApprovals = ({
         <EmptyState
           size="sm"
           icon="alert"
-          title="Could not load approvals"
-          description={errorMessage(error) || "Close the sheet and try again."}
+          title="无法加载审批"
+          description={errorMessage(error) || "关闭面板并重试。"}
         />
       </SheetBody>
     );

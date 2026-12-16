@@ -34,12 +34,12 @@ const authMethodField = [
   {
     name: "inputs.authMethod",
     type: "select",
-    label: "Auth Method",
+    label: "认证方式",
     description:
-      "Token uses a direct API token. Gateway uses the service account of a Gateway in the cluster.",
+      "令牌模式直接使用 API 令牌；网关模式使用集群中网关的服务账户。",
     options: [
-      { label: "Token (API)", value: KubernetesAuthMethod.Api },
-      { label: "Gateway", value: KubernetesAuthMethod.Gateway }
+      { label: "令牌（API）", value: KubernetesAuthMethod.Api },
+      { label: "网关", value: KubernetesAuthMethod.Gateway }
     ]
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -48,7 +48,7 @@ const clusterUrlField = [
   {
     name: "inputs.url",
     type: "text",
-    label: "Cluster URL",
+    label: "集群 URL",
     placeholder: "https://kubernetes.example.com:6443"
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -57,8 +57,8 @@ const clusterTokenField = [
   {
     name: "inputs.clusterToken",
     type: "secret",
-    label: "Cluster Token",
-    placeholder: "Enter service account token",
+    label: "集群令牌",
+    placeholder: "输入服务账户令牌",
     autoComplete: "new-password"
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -67,12 +67,12 @@ const credentialTypeField = [
   {
     name: "inputs.credentialType",
     type: "select",
-    label: "Credential Type",
+    label: "凭据类型",
     description:
-      "Static generates tokens for a predefined service account. Dynamic creates a temporary service account and assigns a role.",
+      "静态模式为预定义服务账户生成令牌；动态模式创建临时服务账户并分配角色。",
     options: [
-      { label: "Static", value: KubernetesDynamicSecretCredentialType.Static },
-      { label: "Dynamic", value: KubernetesDynamicSecretCredentialType.Dynamic }
+      { label: "静态", value: KubernetesDynamicSecretCredentialType.Static },
+      { label: "动态", value: KubernetesDynamicSecretCredentialType.Dynamic }
     ]
   }
 ] satisfies readonly TDynamicSecretProviderField<TKubernetesFormValues>[];
@@ -81,7 +81,7 @@ const serviceAccountField = [
   {
     name: "inputs.serviceAccountName",
     type: "text",
-    label: "Service Account Name",
+    label: "服务账户名称",
     placeholder: "infisical-dynamic-secrets",
     autoComplete: "new-password",
     layout: "half"
@@ -92,7 +92,7 @@ const usernameTemplateField = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: DEFAULT_DYNAMIC_SECRET_USERNAME_TEMPLATE,
     layout: "half"
   }
@@ -103,7 +103,7 @@ const namespaceField = (isStatic: boolean) =>
     {
       name: "inputs.namespace",
       type: "text",
-      label: isStatic ? "Namespace" : "Allowed Namespace(s)",
+      label: isStatic ? "命名空间" : "允许的命名空间",
       placeholder: isStatic ? "default" : "default,production",
       layout: "half"
     }
@@ -113,17 +113,17 @@ const roleFields = [
   {
     name: "inputs.roleType",
     type: "select",
-    label: "Role Type",
+    label: "角色类型",
     layout: "half",
     options: [
-      { label: "Cluster Role", value: KubernetesRoleType.ClusterRole },
-      { label: "Role", value: KubernetesRoleType.Role }
+      { label: "集群角色", value: KubernetesRoleType.ClusterRole },
+      { label: "角色", value: KubernetesRoleType.Role }
     ]
   },
   {
     name: "inputs.role",
     type: "text",
-    label: "Role",
+    label: "角色",
     placeholder: "view",
     layout: "half"
   }
@@ -154,9 +154,9 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
           control={control}
           name="inputs.gatewayId"
           render={({ field, fieldState: { error } }) => (
-            <Field wide label="Gateway" error={fieldError(error)}>
+            <Field wide label="网关" error={fieldError(error)}>
               <GatewayPicker
-                label="Gateway"
+                label="网关"
                 invalid={Boolean(error)}
                 value={{ gatewayId: field.value ?? null, gatewayPoolId: gatewayPoolId ?? null }}
                 onChange={({ gatewayId: nextGatewayId, gatewayPoolId: nextGatewayPoolId }) => {
@@ -184,8 +184,8 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                 <Switch
                   ref={field.ref}
                   layout="row"
-                  label="Enable SSL"
-                  description="Leave the CA blank to use the system CA."
+                  label="启用 SSL"
+                  description="将 CA 留空以使用系统 CA。"
                   checked={field.value}
                   onBlur={field.onBlur}
                   onCheckedChange={field.onChange}
@@ -217,8 +217,8 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                   <Switch
                     ref={field.ref}
                     layout="row"
-                    label="SSL Reject Unauthorized"
-                    description="Reject server certificates not signed by the supplied CA."
+                    label="SSL 拒绝未授权"
+                    description="拒绝非由所提供 CA 签名的服务器证书。"
                     checked={field.value ?? true}
                     disabled={!sslEnabled}
                     onBlur={field.onBlur}
@@ -244,7 +244,7 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
         {!isStatic && <ProviderFields fields={roleFields} />}
       </ProviderGroup>
 
-      <ProviderGroup id="kubernetes-audiences" surface title="Audiences">
+      <ProviderGroup id="kubernetes-audiences" surface title="受众">
         <Stack gap={12}>
           {audienceFields.fields.map((audience, index) => (
             <div key={audience.id} className="flex items-end gap-3">
@@ -252,12 +252,12 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                 control={control}
                 name={`inputs.audiences.${index}`}
                 render={({ field, fieldState: { error } }) => (
-                  <Field wide className="flex-1" label="Audience" error={fieldError(error)}>
+                  <Field wide className="flex-1" label="受众" error={fieldError(error)}>
                     <Input
                       ref={field.ref}
                       name={field.name}
                       value={field.value}
-                      placeholder="Enter audience"
+                      placeholder="输入受众 (Audience)"
                       invalid={Boolean(error)}
                       onBlur={field.onBlur}
                       onChange={field.onChange}
@@ -271,10 +271,10 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
                 size="icon"
                 icon="trash"
                 iconOnly
-                aria-label={`Remove audience ${index + 1}`}
+                aria-label={`移除受众 ${index + 1}`}
                 onClick={() => audienceFields.remove(index)}
               >
-                {`Remove audience ${index + 1}`}
+                {`移除受众 ${index + 1}`}
               </Button>
             </div>
           ))}
@@ -286,7 +286,7 @@ function KubernetesFields({ mode }: Pick<DynamicSecretRendererProps, "mode">) {
               icon="plus"
               onClick={() => audienceFields.append("")}
             >
-              Add Audience
+              添加受众
             </Button>
           </div>
         </Stack>

@@ -10,7 +10,7 @@ export function PkiSyncDetailsFields() {
   const description = useDraftField<string | undefined>("description");
   return (
     <Stack gap={16}>
-      <Field label="Name" description="Must be slug-friendly." error={name.error}>
+      <Field label="名称" description="必须符合 slug 格式要求。" error={name.error}>
         <Input
           name="pki-sync-name"
           value={name.value ?? ""}
@@ -20,12 +20,12 @@ export function PkiSyncDetailsFields() {
           invalid={Boolean(name.error)}
         />
       </Field>
-      <Field label="Description" optional error={description.error}>
+      <Field label="描述" optional error={description.error}>
         <Textarea
           name="description"
           value={description.value ?? ""}
           onChange={(event) => description.onChange(event.target.value)}
-          placeholder="Describe the purpose of this sync..."
+          placeholder="描述此同步的用途..."
           rows={4}
           aria-invalid={Boolean(description.error) || undefined}
         />

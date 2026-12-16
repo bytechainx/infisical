@@ -14,23 +14,23 @@ export const GcpSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project ID</DetailLabel>
+        <DetailLabel>项目 ID</DetailLabel>
         <DetailValue>{destinationConfig.projectId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue className="capitalize">{destinationConfig.scope}</DetailValue>
       </Detail>
       {destinationConfig.scope === GcpSyncScope.Region && (
         <Detail>
-          <DetailLabel>Region</DetailLabel>
+          <DetailLabel>区域</DetailLabel>
           <DetailValue>{destinationConfig.locationId}</DetailValue>
         </Detail>
       )}
       {destinationConfig.scope === GcpSyncScope.Global &&
         Boolean(destinationConfig.userReplicaLocationIds?.length) && (
           <Detail>
-            <DetailLabel>Replica Regions</DetailLabel>
+            <DetailLabel>副本区域</DetailLabel>
             <DetailValue>
               {destinationConfig.userReplicaLocationIds?.join(", ") ?? destinationConfig.locationId}
             </DetailValue>

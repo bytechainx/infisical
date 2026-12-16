@@ -88,7 +88,7 @@ const DeleteDialog = ({
         <AlertDialogDescription>{description}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>取消</AlertDialogCancel>
         <AlertDialogAction
           variant="destructive"
           onClick={async (event) => {
@@ -97,7 +97,7 @@ const DeleteDialog = ({
             onClose();
           }}
         >
-          Delete
+          删除
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -106,9 +106,9 @@ const DeleteDialog = ({
 
 const sharedStatus = (row: TSharedSecret) => {
   if (row.expiresAfterViews !== null && row.expiresAfterViews <= 0)
-    return <Badge tone="bad">Views used</Badge>;
-  if (isPast(row.expiresAt)) return <Badge tone="bad">Expired</Badge>;
-  return <Badge tone="ok">Active</Badge>;
+    return <Badge tone="bad">已使用查看次数</Badge>;
+  if (isPast(row.expiresAt)) return <Badge tone="bad">已过期</Badge>;
+  return <Badge tone="ok">启用</Badge>;
 };
 
 export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: string }) => {
@@ -120,32 +120,32 @@ export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: stri
   const columns: DataTableColumn<TSharedSecret>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (row) => row.name ?? "",
       render: (row) => row.name || muted("Unnamed secret")
     },
-    { id: "created", header: "Created", width: 176, render: (row) => formatDate(row.createdAt) },
-    { id: "expires", header: "Expires", width: 176, render: (row) => formatDate(row.expiresAt) },
+    { id: "created", header: "已创建", width: 176, render: (row) => formatDate(row.createdAt) },
+    { id: "expires", header: "到期", width: 176, render: (row) => formatDate(row.expiresAt) },
     {
       id: "views",
-      header: "Views remaining",
+      header: "剩余查看次数",
       width: 136,
       render: (row) => (row.expiresAfterViews !== null ? row.expiresAfterViews : muted("Unlimited"))
     },
     {
       id: "opened",
-      header: "Last opened",
+      header: "上次打开",
       width: 176,
       render: (row) => (row.lastViewedAt ? formatDate(row.lastViewedAt) : muted("Not opened yet"))
     },
-    { id: "status", header: "Status", width: 112, render: sharedStatus }
+    { id: "status", header: "状态", width: 112, render: sharedStatus }
   ];
   return (
     <>
       <DataTable
-        label="Shared secrets"
+        label="已共享的密钥"
         rows={error ? [] : (data?.secrets ?? [])}
         columns={columns}
         loading={isPending}
@@ -154,7 +154,7 @@ export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: stri
         rowActions={{
           inline: [
             {
-              label: "Copy link",
+              label: "复制链接",
               icon: "link",
               onSelect: (row) =>
                 writeLink(sharedSecretLink(row.id, subOrganization), {
@@ -166,7 +166,7 @@ export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: stri
           renderMenu: (row) => (
             <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
               <Icon name="trash" />
-              Delete shared secret
+              删除共享密钥
             </DropdownMenuItem>
           )
         }}
@@ -177,16 +177,16 @@ export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: stri
               size="sm"
               media="bare"
               icon="alert"
-              title="Could not load shared secrets"
-              description="Refresh the page to try again."
+              title="无法加载共享密钥"
+              description="刷新页面后重试。"
             />
           ) : (
             <EmptyState
               size="sm"
               media="bare"
               icon="send"
-              title="No shared secrets"
-              description="Create a secure link to share sensitive information."
+              title="暂无共享密钥"
+              description="创建安全链接以共享敏感信息。"
             />
           )
         }
@@ -194,14 +194,14 @@ export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: stri
       />
       <DeleteDialog
         target={deleting}
-        title={`Delete ${deleting?.name || "this shared secret"}?`}
-        description="The link stops working for everyone. You can't undo this."
+        title={`删除 ${deleting?.name || "this shared secret"}？`}
+        description="此链接将对所有人失效。此操作无法撤销。"
         pending={deleteSharedSecret.isPending}
         onClose={() => setDeleting(undefined)}
         onConfirm={async (row) => {
           try {
             await deleteSharedSecret.mutateAsync({ sharedSecretId: row.id });
-            toast({ tone: "ok", title: `Deleted ${row.name || "shared secret"}` });
+            toast({ tone: "ok", title: `已删除 ${row.name || "shared secret"}` });
           } catch (deleteError) {
             failed("Could not delete the shared secret", deleteError);
           }
@@ -212,9 +212,9 @@ export const SharedSecretsTable = ({ subOrganization }: { subOrganization?: stri
 };
 
 const requestStatus = (row: TSharedSecret) => {
-  if (row.encryptedSecret) return <Badge tone="ok">Secret provided</Badge>;
-  if (isPast(row.expiresAt)) return <Badge tone="bad">Expired</Badge>;
-  return <Badge tone="warn">Pending secret</Badge>;
+  if (row.encryptedSecret) return <Badge tone="ok">已提供密钥</Badge>;
+  if (isPast(row.expiresAt)) return <Badge tone="bad">已过期</Badge>;
+  return <Badge tone="warn">待处理密钥</Badge>;
 };
 
 export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: string }) => {
@@ -228,7 +228,7 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
   const columns: DataTableColumn<TSharedSecret>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (row) => row.name ?? "",
@@ -236,34 +236,34 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
     },
     {
       id: "access",
-      header: "Who can respond",
+      header: "谁可以响应",
       width: 152,
       render: (row) =>
         row.accessType === SecretSharingAccessType.Anyone ? (
           <Badge tone="soft">
             <Icon name="globe" />
-            Anyone
+            任何人
           </Badge>
         ) : (
           <Badge tone="soft">
             <Icon name="building" />
-            Organization
+            组织
           </Badge>
         )
     },
-    { id: "created", header: "Created", width: 176, render: (row) => formatDate(row.createdAt) },
+    { id: "created", header: "已创建", width: 176, render: (row) => formatDate(row.createdAt) },
     {
       id: "expires",
-      header: "Expires",
+      header: "到期",
       width: 176,
       render: (row) => (row.expiresAt ? formatDate(row.expiresAt) : <NoExpiry />)
     },
-    { id: "status", header: "Status", width: 136, render: requestStatus }
+    { id: "status", header: "状态", width: 136, render: requestStatus }
   ];
   return (
     <>
       <DataTable
-        label="Secret requests"
+        label="密钥请求"
         rows={error ? [] : (data?.secrets ?? [])}
         columns={columns}
         loading={isPending}
@@ -272,7 +272,7 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
         rowActions={{
           inline: [
             {
-              label: "Reveal secret",
+              label: "显示密钥",
               icon: "eye",
               disabledReason: (row) =>
                 row.encryptedSecret ? undefined : "No secret has been submitted yet",
@@ -286,7 +286,7 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
               }
             },
             {
-              label: "Copy request link",
+              label: "复制请求链接",
               icon: "link",
               disabledReason: (row) => {
                 if (row.encryptedSecret) return "A secret was already submitted";
@@ -303,7 +303,7 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
           renderMenu: (row) => (
             <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
               <Icon name="trash" />
-              Delete request
+              删除请求
             </DropdownMenuItem>
           )
         }}
@@ -314,16 +314,16 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
               size="sm"
               media="bare"
               icon="alert"
-              title="Could not load secret requests"
-              description="Refresh the page to try again."
+              title="无法加载密钥请求"
+              description="刷新页面后重试。"
             />
           ) : (
             <EmptyState
               size="sm"
               media="bare"
               icon="inbox"
-              title="No secret requests"
-              description="Create a link that lets someone send you a secret securely."
+              title="暂无密钥请求"
+              description="创建一个链接，让他人可以安全地向您发送密钥。"
             />
           )
         }
@@ -331,14 +331,14 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
       />
       <DeleteDialog
         target={deleting}
-        title={`Delete ${deleting?.name || "this secret request"}?`}
-        description="The link stops accepting a secret. You can't undo this."
+        title={`删除 ${deleting?.name || "this secret request"}？`}
+        description="此链接将停止接收密钥。此操作无法撤销。"
         pending={deleteSecretRequest.isPending}
         onClose={() => setDeleting(undefined)}
         onConfirm={async (row) => {
           try {
             await deleteSecretRequest.mutateAsync({ secretRequestId: row.id });
-            toast({ tone: "ok", title: `Deleted ${row.name || "secret request"}` });
+            toast({ tone: "ok", title: `已删除 ${row.name || "secret request"}` });
           } catch (deleteError) {
             failed("Could not delete the secret request", deleteError);
           }
@@ -347,16 +347,16 @@ export const SecretRequestsTable = ({ subOrganization }: { subOrganization?: str
       <Dialog open={Boolean(revealed)} onOpenChange={(open) => !open && setRevealed(undefined)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{revealed?.name || "Requested secret"}</DialogTitle>
+            <DialogTitle>{revealed?.name || "请求的密钥"}</DialogTitle>
           </DialogHeader>
           <SecretValue
             value={revealed?.value ?? ""}
-            label="Requested secret value"
-            onCopy={() => toast({ tone: "ok", title: "Secret value copied to clipboard" })}
+            label="请求的密钥值"
+            onCopy={() => toast({ tone: "ok", title: "密钥值已复制到剪贴板" })}
           />
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="outline">Close</Button>
+              <Button variant="outline">关闭</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>

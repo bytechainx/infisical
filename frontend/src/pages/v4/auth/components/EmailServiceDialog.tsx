@@ -24,16 +24,15 @@ export const EmailServiceDialog = ({ open, onOpenChange }: Props) => (
             />
           }
         >
-          Email service not configured
+          未配置邮件服务
         </DialogTitle>
         <DialogDescription>
-          An instance administrator must configure an email service provider before this action can
-          run.
+          必须由实例管理员配置邮件服务提供商后，才能执行此操作。
         </DialogDescription>
       </DialogHeader>
       <DialogFooter>
         <DialogClose asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline">关闭</Button>
         </DialogClose>
       </DialogFooter>
     </DialogContent>

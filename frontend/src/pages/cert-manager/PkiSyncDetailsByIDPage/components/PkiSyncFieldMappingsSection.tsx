@@ -14,17 +14,17 @@ export const PkiSyncFieldMappingsSection = ({ pkiSync }: Props) => {
 
   return (
     <>
-      <DetailGroupHeader>Field Mappings</DetailGroupHeader>
+      <DetailGroupHeader>字段映射</DetailGroupHeader>
       <Detail>
-        <DetailLabel>Certificate Field</DetailLabel>
+        <DetailLabel>证书字段</DetailLabel>
         <DetailValue>
           <Badge variant="neutral" className="max-w-full truncate">
-            {fieldMappings?.certificate || "certificate"}
+            {fieldMappings?.certificate || "证书"}
           </Badge>
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Private Key Field</DetailLabel>
+        <DetailLabel>私钥字段</DetailLabel>
         <DetailValue>
           <Badge variant="neutral" className="max-w-full truncate">
             {fieldMappings?.privateKey || "private_key"}
@@ -32,7 +32,7 @@ export const PkiSyncFieldMappingsSection = ({ pkiSync }: Props) => {
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Certificate Chain Field</DetailLabel>
+        <DetailLabel>证书链字段</DetailLabel>
         <DetailValue>
           <Badge variant="neutral" className="max-w-full truncate">
             {fieldMappings?.certificateChain || "certificate_chain"}
@@ -40,7 +40,7 @@ export const PkiSyncFieldMappingsSection = ({ pkiSync }: Props) => {
         </DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>CA Certificate Field</DetailLabel>
+        <DetailLabel>CA 证书字段</DetailLabel>
         <DetailValue>
           <Badge variant="neutral" className="max-w-full truncate">
             {fieldMappings?.caCertificate || "ca_certificate"}

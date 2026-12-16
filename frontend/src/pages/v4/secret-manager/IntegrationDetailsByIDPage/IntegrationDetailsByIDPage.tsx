@@ -112,7 +112,7 @@ const OctopusScopeValues = ({ integration }: { integration: TIntegrationWithEnv 
     },
     { enabled: Object.values(configured).some((values) => values.length > 0) }
   );
-  if (isPending) return <Loader label="Loading scope values" />;
+  if (isPending) return <Loader label="正在加载作用域值" />;
   const names = new Map(
     Object.entries(data).map(([key, values]) => [
       octopusKey(key as keyof TOctopusDeployVariableSetScopeValues),
@@ -125,7 +125,7 @@ const OctopusScopeValues = ({ integration }: { integration: TIntegrationWithEnv 
       OCTOPUS_SCOPE_LABELS[key] ?? `${key}s`,
       values.map((value) => names.get(key)?.get(value) ?? value).join(", ")
     ]);
-  if (!items.length) return <Meta mono={false}>Not configured</Meta>;
+  if (!items.length) return <Meta mono={false}>未配置</Meta>;
   return <DataList variant="props" density="compact" items={items} />;
 };
 
@@ -161,7 +161,7 @@ const SettingsCard = ({ integration }: { integration: TIntegrationWithEnv }) => 
     ]);
   if (!items.length) return null;
   return (
-    <Card variant="framed" title="Integration settings">
+    <Card variant="framed" title="集成设置">
       <DataList variant="props" density="compact" items={items} />
     </Card>
   );
@@ -180,13 +180,13 @@ const actorName = (actor: Actor) => {
 const logColumns: DataTableColumn<AuditLog>[] = [
   {
     id: "time",
-    header: "Time",
+    header: "时间",
     width: 200,
     render: (log) => <Meta>{formatDateTime(log.createdAt)}</Meta>
   },
   {
     id: "event",
-    header: "Event",
+    header: "事件",
     primary: true,
     grow: true,
     text: (log) => eventToNameMap[log.event.type] ?? log.event.type,
@@ -194,14 +194,14 @@ const logColumns: DataTableColumn<AuditLog>[] = [
   },
   {
     id: "actor",
-    header: "Actor",
+    header: "参与者",
     width: 220,
     text: (log) => actorName(log.actor),
     render: (log) => <MiddleTruncate text={actorName(log.actor)} />
   },
   {
     id: "source",
-    header: "Source",
+    header: "来源",
     width: 160,
     dropFirst: true,
     render: (log) => userAgentTypeToNameMap[log.userAgentType] ?? log.userAgentType
@@ -235,14 +235,14 @@ const LogsCard = ({
   );
   if (plan && !enabled)
     return (
-      <Card variant="framed" title="Integration logs">
+      <Card variant="framed" title="集成日志">
         <EmptyState
           size="sm"
           icon="lock"
-          title="Upgrade your plan to view integration logs"
+          title="升级您的套餐以查看集成日志"
           actions={
             <Button variant="outline" asChild>
-              <a href={orgHref(organization.id, "/billing")}>View plans</a>
+              <a href={orgHref(organization.id, "/billing")}>查看方案</a>
             </Button>
           }
         />
@@ -251,9 +251,9 @@ const LogsCard = ({
   const rows = logs.error ? [] : (logs.data?.pages ?? []).flat();
   const canLoadMore = logs.hasNextPage && logs.data?.pages.at(-1)?.length === LOG_PAGE_SIZE;
   return (
-    <Card variant="framed" title="Integration logs" footerPlacement="frame">
+    <Card variant="framed" title="集成日志" footerPlacement="frame">
       <DataTable
-        label="Integration logs"
+        label="集成日志"
         persistentStatus={
           rows.length > 0
             ? `${rows.length.toLocaleString("en-US")}${canLoadMore ? "+" : ""} events in the last ${days} days`
@@ -276,15 +276,15 @@ const LogsCard = ({
               size="sm"
               media="bare"
               icon="alert-c"
-              title="Couldn't load integration logs"
+              title="无法加载集成日志"
               actions={
                 <Button variant="outline" onClick={() => logs.refetch()}>
-                  Try again
+                  重试
                 </Button>
               }
             />
           ) : (
-            <EmptyState size="sm" media="bare" icon="history" title="No sync events yet" />
+            <EmptyState size="sm" media="bare" icon="history" title="暂无同步事件" />
           )
         }
       />
@@ -348,30 +348,30 @@ const IntegrationDetails = ({
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          breadcrumb={[{ label: "Native integrations", href: listHref }]}
-          title={`${name} integration`}
+          breadcrumb={[{ label: "原生集成", href: listHref }]}
+          title={`${name} 集成`}
           media={option && <ProviderIcon icon={option.image} alt="" size="xl" />}
           badges={<SyncStatus integration={integration} size="control-sm" />}
           actions={
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button layout="trigger" variant="outline" icon="more">
-                  More
+                  更多
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onSelect={() => syncNow(integration)}>
                   <Icon name="sync" />
-                  Sync now
+                  立即同步
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={async () => {
                     if (await copyText(integration.id))
-                      toast({ tone: "ok", title: "Integration ID copied to clipboard" });
+                      toast({ tone: "ok", title: "集成 ID 已复制到剪贴板" });
                   }}
                 >
                   <Icon name="copy" />
-                  Copy integration ID
+                  复制集成 ID
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -381,7 +381,7 @@ const IntegrationDetails = ({
                   onSelect={() => setDeleting(true)}
                 >
                   <Icon name="trash" />
-                  Delete integration
+                  删除集成
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -390,13 +390,13 @@ const IntegrationDetails = ({
         <DetailLayout
           asideLabel="Integration details"
           aside={
-            <Card variant="framed" title="Details">
+            <Card variant="framed" title="详情">
               <DataList variant="props" density="compact" items={details} />
             </Card>
           }
           secondary={
             <>
-              <Card variant="framed" title="Connection">
+              <Card variant="framed" title="连接">
                 <DataList
                   variant="props"
                   density="compact"
@@ -443,7 +443,7 @@ const IntegrationDetailsByIDPageContent = () => {
   } = useV4Adapter("projectIntegrations").useNativeIntegration(integrationId);
 
   if (permissionPending || (isPending && !error))
-    return <Loader size="page" label="Loading integration" />;
+    return <Loader size="page" label="正在加载集成" />;
   if (!permission.can(ProjectPermissionActions.Read, ProjectPermissionSub.Integrations))
     return (
       <AccessRestricted
@@ -456,14 +456,14 @@ const IntegrationDetailsByIDPageContent = () => {
     return (
       <EmptyState
         icon="alert-c"
-        title="Couldn't load this integration"
-        description="It may have been deleted. Return to the list to pick another integration."
+        title="无法加载此集成"
+        description="它可能已被删除。请返回列表以选择其他集成。"
         actions={
           <Button
             variant="outline"
             onClick={() => go(integrationsHref(orgId, projectId, NATIVE_INTEGRATIONS_TAB))}
           >
-            Back to native integrations
+            返回原生集成
           </Button>
         }
       />
@@ -473,7 +473,7 @@ const IntegrationDetailsByIDPageContent = () => {
 
 export const IntegrationDetailsByIDPage = () => (
   <>
-    <PageTitle title="Integration details" />
+    <PageTitle title="集成详情" />
     <IntegrationDetailsByIDPageContent />
   </>
 );

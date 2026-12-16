@@ -445,7 +445,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
       isPending={isRefetching}
       onClick={() => refetch().catch(() => {})}
     >
-      Reload
+      重新加载
     </Button>
   );
 
@@ -453,7 +453,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Session logs can&apos;t be read</EmptyTitle>
+          <EmptyTitle>无法读取会话日志</EmptyTitle>
           <EmptyDescription>{storageError}</EmptyDescription>
         </EmptyHeader>
         <div className="flex gap-2">
@@ -465,7 +465,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
                 params={{ orgId: currentOrg.id, projectId }}
                 search={{ selectedTab: "tab-session-logs" }}
               >
-                Go to Settings
+                前往设置
               </Link>
             </Button>
           )}
@@ -482,16 +482,16 @@ export const SessionLogsPanel = ({ session }: Props) => {
       return (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>Session logs aren&apos;t on your plan</EmptyTitle>
+            <EmptyTitle>您当前的方案不包含会话日志</EmptyTitle>
             <EmptyDescription>
               {canEditSessionLogSettings
-                ? "Upgrade to see recorded logs and record what your agents reach."
-                : "Ask a project admin about upgrading."}
+                ? "升级以查看已记录的日志并记录代理的访问内容。"
+                : "请联系项目管理员了解升级事宜。"}
             </EmptyDescription>
           </EmptyHeader>
           {canEditSessionLogSettings && (
             <Button variant="av" onClick={() => setIsUpgradeOpen(true)}>
-              Upgrade
+              升级
             </Button>
           )}
           <AgentVaultSessionLogUpgradeModal
@@ -510,7 +510,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Session logs are off</EmptyTitle>
+          <EmptyTitle>会话日志已关闭</EmptyTitle>
           <EmptyDescription>{offDescription}</EmptyDescription>
         </EmptyHeader>
         {canEditSessionLogSettings && isActive && (
@@ -520,7 +520,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
               params={{ orgId: currentOrg.id, projectId }}
               search={{ selectedTab: "tab-session-logs" }}
             >
-              Go to Settings
+              前往设置
             </Link>
           </Button>
         )}
@@ -540,10 +540,9 @@ export const SessionLogsPanel = ({ session }: Props) => {
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>Session logs aren&apos;t available for this session</EmptyTitle>
+          <EmptyTitle>此会话的会话日志不可用</EmptyTitle>
           <EmptyDescription>
-            To record requests, create a new session and run it through a proxy on the latest
-            Infisical CLI.
+            如需记录请求，请创建新会话并通过最新 Infisical CLI 上的代理运行。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -562,14 +561,14 @@ export const SessionLogsPanel = ({ session }: Props) => {
               <InputGroupInput
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search host, path, method, tool, service, statement, command or output..."
+                placeholder="搜索主机、路径、方法、工具、服务、语句、命令或输出..."
               />
               {search && (
                 <InputGroupAddon align="inline-end">
                   <IconButton
                     variant="ghost"
                     size="xs"
-                    aria-label="Clear search"
+                    aria-label="清除搜索"
                     onClick={() => setSearch("")}
                   >
                     <XIcon />
@@ -582,11 +581,11 @@ export const SessionLogsPanel = ({ session }: Props) => {
             value={decisionFilter}
             onValueChange={(value) => setDecisionFilter(value as DecisionFilter)}
           >
-            <SelectTrigger aria-label="Filter by outcome">
+            <SelectTrigger aria-label="按结果筛选">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">
-              <SelectItem value="all">All Outcomes</SelectItem>
+              <SelectItem value="all">所有结果</SelectItem>
               {SESSION_LOG_OUTCOMES.map(({ decision, label, icon: Icon, iconClassName }) => (
                 <SelectItem key={decision} value={decision}>
                   <span className="flex items-center gap-2">
@@ -617,20 +616,16 @@ export const SessionLogsPanel = ({ session }: Props) => {
           <AlertDescription>
             {isDefaultStorage ? (
               <p>
-                Your browser couldn&apos;t download this session&apos;s logs. Your network may be
-                blocking them. Try again, or contact{" "}
-                {isInfisicalCloud() ? "Infisical support" : "your server administrator"} if it keeps
-                happening.
+                您的浏览器无法下载此会话的日志。您的网络可能已将其拦截。请重试，或联系{" "}
+                {isInfisicalCloud() ? "Infisical 支持" : "您的服务器管理员"} 如果问题持续发生。
               </p>
             ) : (
               <div className="flex flex-col gap-1">
                 <p>
-                  None of this session&apos;s logs could be downloaded from the bucket. The
-                  bucket&apos;s CORS rule may not allow this origin, or this network may block the
-                  bucket.
+                  无法从存储桶下载此会话的任何日志。存储桶的 CORS 规则可能未允许此来源，或当前网络屏蔽了该存储桶。
                 </p>
                 {!canEditSessionLogSettings && (
-                  <p>Ask a project admin to check the bucket&apos;s CORS rule.</p>
+                  <p>请联系项目管理员检查存储桶的 CORS 规则。</p>
                 )}
               </div>
             )}
@@ -643,7 +638,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
                     params={{ orgId: currentOrg.id, projectId }}
                     search={{ selectedTab: "tab-session-logs" }}
                   >
-                    Go to Settings
+                    前往设置
                   </Link>
                 </Button>
               )}
@@ -656,7 +651,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
         <Alert variant="warning">
           <TriangleAlertIcon />
           <AlertDescription>
-            <p>Some recent requests may be missing.</p>
+            <p>部分近期请求可能缺失。</p>
             <AlertAction>{retryButton}</AlertAction>
           </AlertDescription>
         </Alert>
@@ -669,7 +664,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
             <div className="flex flex-col gap-1">
               {groupSessionLogGaps(gaps).map(({ reason, chunkCount }) => (
                 <span key={reason}>
-                  {chunkCount.toLocaleString()} {chunkCount === 1 ? "batch" : "batches"} of requests{" "}
+                  {chunkCount.toLocaleString()} {chunkCount === 1 ? "批次" : "批次"} 的请求{" "}
                   {GAP_EXPLANATION[reason][chunkCount === 1 ? "one" : "many"]}.
                 </span>
               ))}
@@ -694,12 +689,12 @@ export const SessionLogsPanel = ({ session }: Props) => {
           </EmptyHeader>
           {noRecordsLiveState === "reconnecting" && (
             <Button variant="outline" size="sm" isPending={live.isFetching} onClick={retryLive}>
-              Check Now
+              立即检查
             </Button>
           )}
           {isSearchPaused && !isFetchNextPageError && (
             <Button variant="outline" size="sm" onClick={searchOlder}>
-              Search Older Requests
+              搜索较早的请求
             </Button>
           )}
           {isFetchNextPageError && (
@@ -709,7 +704,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
               isPending={isFetchingNextPage}
               onClick={() => fetchNextPage().catch(() => {})}
             >
-              {isSearchFailed ? "Search Again" : "Retry"}
+              {isSearchFailed ? "重新搜索" : "重试"}
             </Button>
           )}
           {isLoadError && (
@@ -719,7 +714,7 @@ export const SessionLogsPanel = ({ session }: Props) => {
               isPending={isFetching}
               onClick={() => refetch().catch(() => {})}
             >
-              Reload
+              重新加载
             </Button>
           )}
         </Empty>
@@ -733,12 +728,12 @@ export const SessionLogsPanel = ({ session }: Props) => {
         >
           <TableHeader sticky>
             <TableRow>
-              <TableHead className="w-48">Time</TableHead>
-              <TableHead className="w-24">Method</TableHead>
-              <TableHead>Host</TableHead>
-              <TableHead>Request</TableHead>
-              <TableHead className="w-24">Upstream</TableHead>
-              <TableHead className="w-36">Outcome</TableHead>
+              <TableHead className="w-48">时间</TableHead>
+              <TableHead className="w-24">方式</TableHead>
+              <TableHead>主机</TableHead>
+              <TableHead>请求</TableHead>
+              <TableHead className="w-24">上游</TableHead>
+              <TableHead className="w-36">结果</TableHead>
               <TableHead variant="action" className={canAddService ? "w-36" : "w-12"} />
             </TableRow>
             {liveState && (
@@ -797,18 +792,18 @@ export const SessionLogsPanel = ({ session }: Props) => {
                   {isFetchingNextPage && (
                     <span className="flex items-center justify-center gap-2">
                       <Spinner size="xs" variant="av" />
-                      Loading more
+                      正在加载更多
                     </span>
                   )}
                   {!isFetchingNextPage && isFetchNextPageError && (
                     <span className="flex items-center justify-center gap-1">
-                      Couldn&apos;t load older requests ·
+                      无法加载更早的请求 ·
                       <Button
                         variant="link"
                         size="xs"
                         onClick={() => fetchNextPage().catch(() => {})}
                       >
-                        Retry
+                        重试
                       </Button>
                     </span>
                   )}
@@ -817,16 +812,16 @@ export const SessionLogsPanel = ({ session }: Props) => {
                     isSearchPaused &&
                     searchedBackTo && (
                       <span className="flex items-center justify-center gap-1">
-                        Searched back to {format(searchedBackTo, "MMM d, h:mm a")} ·
+                        已回溯搜索至 {format(searchedBackTo, "MMM d, h:mm a")} ·
                         <Button variant="link" size="xs" onClick={searchOlder}>
-                          Search Older Requests
+                          搜索较早的请求
                         </Button>
                       </span>
                     )}
                   {!isFetchingNextPage &&
                     !isFetchNextPageError &&
                     !isSearchPaused &&
-                    "No more requests"}
+                    "没有更多请求"}
                 </TableCell>
               </TableRow>
             )}
@@ -836,9 +831,8 @@ export const SessionLogsPanel = ({ session }: Props) => {
 
       {isTruncated && !(liveState === "paused" && visible.length > 0) && (
         <p className="text-xs text-muted">
-          Showing the most recent {records.length.toLocaleString()} requests. Pick a time range to
-          see further back.
-          {liveState === "paused" && " Live updates are paused."}
+          显示最近 {records.length.toLocaleString()} 条请求。请选择时间范围以查看更多历史记录。
+          {liveState === "paused" && "实时更新已暂停。"}
         </p>
       )}
 

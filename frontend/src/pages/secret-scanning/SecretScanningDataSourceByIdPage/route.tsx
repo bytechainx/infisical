@@ -23,14 +23,14 @@ export const Route = createFileRoute(
         // stripped default tab), the router reruns this before the layout's context has arrived
         ...(context.breadcrumbs ?? []),
         {
-          label: "Data Sources",
+          label: "数据源",
           link: linkOptions({
             to: "/organizations/$orgId/secret-scanning/data-sources",
             params
           })
         },
         {
-          label: "Details"
+          label: "详情"
         }
       ]
     };

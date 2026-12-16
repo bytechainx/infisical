@@ -72,9 +72,9 @@ export const filterValueToMetadata = (value: string): InventoryMetadata =>
 
 export const metadataField: FilterBarField = {
   key: "metadata",
-  label: "Metadata",
+  label: "元数据",
   type: "text",
-  placeholder: "key or key=value",
+  placeholder: "key 或 key=value",
   verb: "is"
 };
 
@@ -85,71 +85,71 @@ export const inventoryFields = (
 ): FilterBarField[] => [
   {
     key: "status",
-    label: "Status",
+    label: "状态",
     type: "multi-select",
     options: [
-      { value: CertStatus.ACTIVE, label: "Active" },
-      { value: CertStatus.RENEWED, label: "Renewed" },
-      { value: CertStatus.EXPIRED, label: "Expired" },
-      { value: CertStatus.REVOKED, label: "Revoked" },
-      { value: CertStatus.DELETED, label: "Deleted" }
+      { value: CertStatus.ACTIVE, label: "启用" },
+      { value: CertStatus.RENEWED, label: "已续订" },
+      { value: CertStatus.EXPIRED, label: "已过期" },
+      { value: CertStatus.REVOKED, label: "已撤销" },
+      { value: CertStatus.DELETED, label: "已删除" }
     ]
   },
-  { key: "notAfter", label: "Expiration date", type: "date" },
-  { key: "notBefore", label: "Issued date", type: "date" },
+  { key: "notAfter", label: "过期日期", type: "date" },
+  { key: "notBefore", label: "签发日期", type: "date" },
   {
     key: "enrollmentType",
-    label: "Enrollment method",
+    label: "注册方式",
     type: "multi-select",
     options: options(enrollmentLabel)
   },
   {
     key: "keyAlgorithm",
-    label: "Algorithm",
+    label: "算法",
     type: "multi-select",
     options: algorithmOptions
   },
   {
     key: "excludeKeyAlgorithm",
-    label: "Excluded algorithm",
+    label: "已排除的算法",
     type: "multi-select",
     options: algorithmOptions
   },
   {
     key: "keySize",
-    label: "Key size",
+    label: "密钥长度",
     type: "multi-select",
     options: [
-      { value: "256", label: "256-bit (ECDSA)" },
-      { value: "384", label: "384-bit (ECDSA)" },
-      { value: "521", label: "521-bit (ECDSA)" },
-      { value: "2048", label: "2048-bit (RSA)" },
-      { value: "3072", label: "3072-bit (RSA)" },
-      { value: "4096", label: "4096-bit (RSA)" }
+      { value: "256", label: "256 位 (ECDSA)" },
+      { value: "384", label: "384 位 (ECDSA)" },
+      { value: "521", label: "521 位 (ECDSA)" },
+      { value: "2048", label: "2048 位 (RSA)" },
+      { value: "3072", label: "3072 位 (RSA)" },
+      { value: "4096", label: "4096 位 (RSA)" }
     ]
   },
   {
     key: "source",
-    label: "Source",
+    label: "来源",
     type: "multi-select",
     options: [
-      { value: CertSource.Issued, label: "Managed" },
-      { value: CertSource.Discovered, label: "Discovered" },
-      { value: CertSource.Imported, label: "Imported" }
+      { value: CertSource.Issued, label: "已管理" },
+      { value: CertSource.Discovered, label: "已发现" },
+      { value: CertSource.Imported, label: "已导入" }
     ]
   },
   {
     key: "caId",
-    label: "Certificate authority",
+    label: "证书颁发机构",
     type: "multi-select",
     options: authorities.map((ca) => ({ value: ca.id, label: ca.name || ca.id }))
   },
-  { key: "profileId", label: "Profile", type: "multi-select", options: profiles },
+  { key: "profileId", label: "配置", type: "multi-select", options: profiles },
   ...(applications
     ? [
         {
           key: "applicationId",
-          label: "Application",
+          label: "应用",
           type: "multi-select",
           ...applications
         } satisfies FilterBarField

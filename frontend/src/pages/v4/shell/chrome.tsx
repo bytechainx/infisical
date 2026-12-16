@@ -67,7 +67,7 @@ const toAnnouncement = (item: TAnnouncement): Announcement => {
     title: item.title,
     description: item.body,
     media: item.imageUrl ? <img src={item.imageUrl} alt="" /> : undefined,
-    action: href ? { label: item.linkLabel || "Learn more", href, external: true } : undefined
+    action: href ? { label: item.linkLabel || "了解更多", href, external: true } : undefined
   };
 };
 
@@ -99,12 +99,12 @@ const useVersion = (): { label?: string; badge: ReactNode } => {
   const latest = serverConfig?.latestAvailableVersion;
   if (!latest) return { label: version, badge: <Meta mono>{`v${version}`}</Meta> };
   return {
-    label: `${version} (v${latest} available)`,
+    label: `${version}（v${latest} 可用）`,
     badge: (
-      <Tooltip content={`v${version} to v${latest}`} side="bottom">
+      <Tooltip content={`v${version} 至 v${latest}`} side="bottom">
         <Button variant="link" underline="hover" size="sm" asChild>
           <a href="https://upgrade.infisical.com/" target="_blank" rel="noopener noreferrer">
-            New version available
+            有可用新版本
           </a>
         </Button>
       </Tooltip>
@@ -137,7 +137,7 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
     if (await copyText(org.getSessionToken(), "Failed to copy user token to clipboard")) {
       toast({
         tone: "ok",
-        title: "Copied current login session token to clipboard"
+        title: "已将当前登录会话令牌复制到剪贴板"
       });
     }
   };
@@ -154,7 +154,7 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
   const showClassicSwitch = useClassicSwitchInTopBar();
   const items: ShellMenuEntry[] = [
     {
-      label: "Personal settings",
+      label: "个人设置",
       icon: "user",
       onSelect: () =>
         go(live ? v4Path("/personal-settings") : `${v4Path("/personal-settings")}?org=${orgId}`)
@@ -162,7 +162,7 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
     ...(canInvite
       ? [
           {
-            label: "Invite users",
+            label: "邀请用户",
             icon: "user-plus" as const,
             onSelect: () => go(`${accessLinks.org(orgId)}&action=invite-members`)
           }
@@ -171,7 +171,7 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
     ...(user.superAdmin && !inServerConsole
       ? [
           {
-            label: "Server console",
+            label: "服务器控制台",
             icon: "settings" as const,
             onSelect: () => go(live ? v4Path("/admin") : `${v4Path("/admin")}?demo=true`)
           }
@@ -210,15 +210,15 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
     theme: { value: theme, onChange: setTheme },
     endItems: [
       ...(live
-        ? [{ label: "Switch to classic UI", icon: ArrowLeftRight, onSelect: switchToClassic }]
+        ? [{ label: "切换到经典 UI", icon: ArrowLeftRight, onSelect: switchToClassic }]
         : []),
-      { label: "Copy token", icon: "copy", onSelect: copyToken },
+      { label: "复制令牌", icon: "copy", onSelect: copyToken },
       { type: "separator" },
-      { label: "Log out", icon: LogOut, onSelect: logOut }
+      { label: "退出登录", icon: LogOut, onSelect: logOut }
     ]
   };
   const help: SidebarHelp = {
-    status: { label: "Infisical status", href: "https://status.infisical.com" },
+    status: { label: "Infisical 状态", href: "https://status.infisical.com" },
     whatsNew: latest && {
       unread,
       latest: publishedDate(latest.published, {
@@ -229,16 +229,16 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
     },
     items: [
       ...(feedback.available
-        ? [{ label: "Send feedback", icon: MessageSquareText, onSelect: feedback.show }]
+        ? [{ label: "发送反馈", icon: MessageSquareText, onSelect: feedback.show }]
         : []),
       {
-        label: "Support Forum",
+        label: "支持论坛",
         icon: MessagesSquare,
         href: "https://community.infisical.com",
         external: true
       },
       {
-        label: "Read Docs",
+        label: "阅读文档",
         icon: BookOpen,
         // v4-check-ignore hand-built-docs-link -- help menu navigation to the docs home
         href: "https://infisical.com/docs/documentation/getting-started/introduction",
@@ -251,14 +251,14 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
         external: true
       },
       {
-        label: "Email Support",
+        label: "邮件联系支持",
         icon: Mail,
         href: supportEmailHref(orgId, currentOrg?.rootOrgId)
       },
       ...(agentVaultProjectId
         ? [
             {
-              label: "About Agent Vault",
+              label: "关于 Agent Vault",
               icon: Info,
               onSelect: () => {
                 setIntroDismissed(false);
@@ -271,7 +271,7 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
         ? []
         : [
             {
-              label: "Server admins",
+              label: "服务器管理员",
               icon: Users,
               onSelect: () => setServerAdminsOpen(true)
             }
@@ -290,7 +290,7 @@ export const useShellChrome = (agentVaultProjectId?: string) => {
             size="sm"
             onClick={() => toClassic(classicHrefOf(router.state.location.href), "top-bar")}
           >
-            Back to Classic
+            返回经典版
           </Button>
         )}
         {version.badge}

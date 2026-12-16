@@ -10,7 +10,7 @@ export const SupabaseSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Project</DetailLabel>
+      <DetailLabel>项目</DetailLabel>
       <DetailValue>{projectName}</DetailValue>
     </Detail>
   );

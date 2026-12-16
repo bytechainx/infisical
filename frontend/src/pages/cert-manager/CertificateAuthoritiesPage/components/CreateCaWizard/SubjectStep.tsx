@@ -9,12 +9,12 @@ type Props = {
 };
 
 const SUBJECT_FIELDS: { name: keyof CaWizardForm; label: string; placeholder: string }[] = [
-  { name: "commonName", label: "Common Name (CN)", placeholder: "Example CA" },
-  { name: "organization", label: "Organization (O)", placeholder: "Acme Corp" },
-  { name: "ou", label: "Organization Unit (OU)", placeholder: "Engineering" },
-  { name: "country", label: "Country (C)", placeholder: "US" },
-  { name: "province", label: "State or Province (ST)", placeholder: "California" },
-  { name: "locality", label: "Locality (L)", placeholder: "San Francisco" }
+  { name: "commonName", label: "通用名称 (CN)", placeholder: "示例 CA" },
+  { name: "organization", label: "组织 (O)", placeholder: "Acme Corp" },
+  { name: "ou", label: "组织单位 (OU)", placeholder: "工程" },
+  { name: "country", label: "国家/地区 (C)", placeholder: "美国" },
+  { name: "province", label: "州/省 (ST)", placeholder: "加利福尼亚" },
+  { name: "locality", label: "城市/地区 (L)", placeholder: "旧金山" }
 ];
 
 export const SubjectStep = ({ form }: Props) => {

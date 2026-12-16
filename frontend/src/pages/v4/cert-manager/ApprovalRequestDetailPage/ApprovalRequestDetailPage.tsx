@@ -84,16 +84,16 @@ const backOf = (orgId: string, type: ApprovalPolicyType, origin: Origin) => {
     };
   if (origin.from === "root-requests" || type === ApprovalPolicyType.CertRevocation)
     return {
-      label: "Approval requests",
+      label: "审批请求",
       href: isSigning ? `${pki}/requests?selectedTab=signing-requests` : `${pki}/requests`
     };
   if (origin.signerId)
     return {
-      label: "Signer",
+      label: "签名者",
       href: `${pki}/code-signing/${origin.signerId}?selectedTab=approvals`
     };
-  if (isSigning) return { label: "Signers", href: `${pki}/code-signing` };
-  return { label: "Approvals", href: `${pki}/approvals` };
+  if (isSigning) return { label: "签名者", href: `${pki}/code-signing` };
+  return { label: "审批", href: `${pki}/approvals` };
 };
 
 const titleOf = (type: ApprovalPolicyType) => {
@@ -132,7 +132,7 @@ const DecisionDialog = ({
     <Dialog open={decision !== null} onOpenChange={(open) => !open && !pending && close()}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{isApprove ? "Approve request" : "Reject request"}</DialogTitle>
+          <DialogTitle>{isApprove ? "批准请求" : "拒绝请求"}</DialogTitle>
           <DialogDescription>
             {isApprove ? approveDescription : rejectDescription}
           </DialogDescription>
@@ -159,15 +159,15 @@ const DecisionDialog = ({
             }
           }}
         >
-          <Field label={isApprove ? "Comment" : "Reason for rejection"} optional>
+          <Field label={isApprove ? "评论" : "拒绝原因"} optional>
             <Textarea
               rows={3}
               maxLength={500}
               value={comment}
               placeholder={
                 isApprove
-                  ? "Add a comment about your approval"
-                  : "Explain why you are rejecting this request"
+                  ? "添加关于您审批的备注"
+                  : "说明拒绝此请求的原因"
               }
               onChange={(event) => setComment(event.target.value)}
             />
@@ -179,7 +179,7 @@ const DecisionDialog = ({
             onClick={close}
             disabledReason={pending ? "Wait for your response to submit" : undefined}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -187,7 +187,7 @@ const DecisionDialog = ({
             variant={isApprove ? "primary" : "destructive"}
             loading={pending}
           >
-            {isApprove ? "Confirm approval" : "Confirm rejection"}
+            {isApprove ? "确认批准" : "确认拒绝"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -197,8 +197,8 @@ const DecisionDialog = ({
 
 const decisionView: Record<ApprovalRequestApprovalDecision, { label: string; tone: "ok" | "bad" }> =
   {
-    [ApprovalRequestApprovalDecision.Approved]: { label: "Approved", tone: "ok" },
-    [ApprovalRequestApprovalDecision.Rejected]: { label: "Rejected", tone: "bad" }
+    [ApprovalRequestApprovalDecision.Approved]: { label: "已批准", tone: "ok" },
+    [ApprovalRequestApprovalDecision.Rejected]: { label: "已拒绝", tone: "bad" }
   };
 
 const StepList = ({
@@ -228,13 +228,13 @@ const StepList = ({
     ) : undefined;
   return (
     <List
-      label={`Step ${index + 1}`}
+      label={`步骤 ${index + 1}`}
       size="sm"
       title={
         <Inline gap={8} align="center">
-          {step.name ? `Step ${index + 1}: ${step.name}` : `Step ${index + 1}`}
+          {step.name ? `第 ${index + 1} 步：${step.name}` : `步骤 ${index + 1}`}
           {step.status === ApprovalRequestStepStatus.InProgress && (
-            <Badge tone="info">Current</Badge>
+            <Badge tone="info">当前</Badge>
           )}
         </Inline>
       }
@@ -264,7 +264,7 @@ const StepList = ({
           label={label(ApproverType.User, approval.approverUserId)}
           media={<Icon name="user" />}
           title={label(ApproverType.User, approval.approverUserId)}
-          description={approval.comment ?? "Responded as a group member"}
+          description={approval.comment ?? "以用户组成员身份响应"}
           meta={decisionMeta(approval.decision)}
         />
       ))}
@@ -360,7 +360,7 @@ const RequestDetail = ({
                   disabledReason={cancelBlock}
                   onClick={() => setCancelling(true)}
                 >
-                  Cancel request
+                  取消请求
                 </Button>
                 {request.canReview && (
                   <>
@@ -370,7 +370,7 @@ const RequestDetail = ({
                       disabledReason={block}
                       onClick={() => setDecision(ApprovalRequestApprovalDecision.Rejected)}
                     >
-                      Reject
+                      拒绝
                     </Button>
                     <Button
                       variant="accent"
@@ -378,7 +378,7 @@ const RequestDetail = ({
                       disabledReason={block}
                       onClick={() => setDecision(ApprovalRequestApprovalDecision.Approved)}
                     >
-                      Approve
+                      批准
                     </Button>
                   </>
                 )}
@@ -389,7 +389,7 @@ const RequestDetail = ({
         <DetailLayout
           asideLabel="Request details"
           aside={
-            <Card variant="framed" title="Details">
+            <Card variant="framed" title="详情">
               <DataList variant="props" density="compact" items={facts} />
             </Card>
           }
@@ -399,7 +399,7 @@ const RequestDetail = ({
               {revocationData && (
                 <Card
                   variant="framed"
-                  title="Revocation"
+                  title="吊销"
                   hint="The certificate stays active until this request is approved. Once approved, it is revoked with this reason and added to its CA's revocation list."
                 >
                   <DataList
@@ -440,21 +440,21 @@ const RequestDetail = ({
         >
           {request.approversCanNoLongerApprove && (
             <Alert tone="warn">
-              Not enough of this request&apos;s approvers can still approve it.
+              此请求剩余的可审批人数不足。
             </Alert>
           )}
           {request.steps.length === 0 && request.status === ApprovalRequestStatus.Approved ? (
             <List
-              label="Approval workflow"
-              title="Approval workflow"
+              label="审批工作流"
+              title="审批工作流"
               size="sm"
               empty={
                 <EmptyState
                   size="sm"
                   media="bare"
                   icon="check-c"
-                  title="Pre-approved"
-                  description="An administrator pre-approved this request."
+                  title="已预审批"
+                  description="管理员已预先批准此请求。"
                 />
               }
             />
@@ -470,13 +470,13 @@ const RequestDetail = ({
       <AlertDialog open={cancelling} onOpenChange={setCancelling}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Cancel this approval request?</AlertDialogTitle>
+            <AlertDialogTitle>确定要取消此审批请求吗？</AlertDialogTitle>
             <AlertDialogDescription>
-              Approvers can no longer act on it. You cannot undo this.
+              审批人将无法再对此进行操作。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep request</AlertDialogCancel>
+            <AlertDialogCancel>保留请求</AlertDialogCancel>
             <AlertDialogAction
               onClick={async () => {
                 try {
@@ -489,7 +489,7 @@ const RequestDetail = ({
                 go(back.href);
               }}
             >
-              Cancel request
+              取消请求
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -506,17 +506,17 @@ const ApprovalRequestDetail = () => {
     policyType: policyType ?? ApprovalPolicyType.CertRequest,
     requestId: approvalRequestId
   });
-  if (isResolving || isPending) return <Loader size="page" label="Loading approval request" />;
+  if (isResolving || isPending) return <Loader size="page" label="正在加载审批请求" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   if (!request)
     return (
       <EmptyState
         icon="alert"
-        title="Approval request not found"
-        description="It may have been removed, or you may not have access to it."
+        title="未找到审批请求"
+        description="它可能已被移除，或您可能没有权限访问它。"
         actions={
           <Button variant="outline" asChild>
-            <a href={orgHref(orgId, "/cert-manager/requests")}>Back to approval requests</a>
+            <a href={orgHref(orgId, "/cert-manager/requests")}>返回审批请求</a>
           </Button>
         }
       />
@@ -533,7 +533,7 @@ const ApprovalRequestDetail = () => {
 
 export const ApprovalRequestDetailPage = () => (
   <>
-    <PageTitle title="Approval request" />
+    <PageTitle title="审批请求" />
     <ApprovalRequestDetail />
   </>
 );

@@ -16,7 +16,7 @@ export const CloudflarePagesSyncOptionsSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Variable Type</DetailLabel>
+      <DetailLabel>变量类型</DetailLabel>
       <DetailValue>{CLOUDFLARE_PAGES_VARIABLE_TYPE_LABELS[variableType]}</DetailValue>
     </Detail>
   );

@@ -78,9 +78,9 @@ type StepProps = {
 const BasicsStep = ({ draft, errors, set }: StepProps) => (
   <Stack gap={16}>
     <Field
-      label="Name"
+      label="名称"
       name="name"
-      description="A unique slug used to reference this CA."
+      description="用于引用此 CA 的唯一标识 (Slug)。"
       error={errors.name}
       wide
     >
@@ -93,20 +93,20 @@ const BasicsStep = ({ draft, errors, set }: StepProps) => (
       />
     </Field>
     <Field
-      label="CA type"
+      label="CA 类型"
       description={
         draft.type === InternalCaType.ROOT
-          ? "Self-signed and active immediately."
-          : "Created pending a certificate. Generate its CSR and have a parent CA sign it."
+          ? "自签名并立即生效。"
+          : "已创建，正等待证书。请生成其 CSR 并由父级 CA 签发。"
       }
       wide
     >
       <Select
-        aria-label="CA type"
+        aria-label="CA 类型"
         value={draft.type}
         options={[
-          { value: InternalCaType.ROOT, label: "Root" },
-          { value: InternalCaType.INTERMEDIATE, label: "Intermediate" }
+          { value: InternalCaType.ROOT, label: "根目录" },
+          { value: InternalCaType.INTERMEDIATE, label: "中间 CA" }
         ]}
         onValueChange={(next) => set("type", next as InternalCaType)}
       />
@@ -145,9 +145,9 @@ const KeySourceField = ({
   );
   const hsmReason = hsmKeySourceReason(Boolean(plan?.hsm), canAttach);
   return (
-    <Field label="Key source" description={KEY_SOURCE_DESCRIPTIONS[draft.keySource]} wide>
+    <Field label="密钥来源" description={KEY_SOURCE_DESCRIPTIONS[draft.keySource]} wide>
       <Select
-        aria-label="Key source"
+        aria-label="密钥来源"
         value={draft.keySource}
         options={keySourceOptions({
           hsmReason,
@@ -190,18 +190,18 @@ const HsmConnectorField = ({
     permission.can(ProjectPermissionHsmConnectorActions.Create, ProjectPermissionSub.HsmConnectors);
   return (
     <Field
-      label="HSM connector"
-      description="The HSM where Infisical generates the CA signing key."
+      label="HSM 连接器"
+      description="Infisical 用于生成 CA 签名密钥的 HSM。"
       error={errors.hsmConnectorId}
       wide
     >
       <Combobox
-        label="HSM connector"
+        label="HSM 连接器"
         value={draft.hsmConnectorId}
         loading={isPending}
         invalid={Boolean(errors.hsmConnectorId)}
-        placeholder="Select an HSM connector"
-        emptyText="No HSM connectors yet. Add one in Certificate Management settings."
+        placeholder="选择 HSM 连接器"
+        emptyText="暂无 HSM 连接器。请在证书管理设置中添加一个。"
         options={connectors.map((connector) => ({
           value: connector.id,
           label: connector.name,
@@ -212,7 +212,7 @@ const HsmConnectorField = ({
       {canAdd && (
         <div>
           <Button variant="link" icon="plus" onClick={() => setAdding(true)}>
-            Add HSM connector
+            添加 HSM 连接器
           </Button>
         </div>
       )}
@@ -242,18 +242,18 @@ const AwsKeyFields = ({ draft, errors, set, projectId }: StepProps & { projectId
   return (
     <>
       <Field
-        label="AWS connection"
-        description="Infisical uses it to create the key and send signing requests."
+        label="AWS 连接"
+        description="Infisical 使用它来创建密钥并发送签名请求。"
         error={errors.appConnectionId}
         wide
       >
         <Combobox
-          label="AWS connection"
+          label="AWS 连接"
           value={draft.appConnectionId}
           loading={isPending}
           invalid={Boolean(errors.appConnectionId)}
-          placeholder="Select an AWS connection"
-          emptyText="No AWS connections yet."
+          placeholder="选择 AWS 连接"
+          emptyText="暂无 AWS 连接。"
           options={options}
           footer={create.footer}
           onValueChange={(next) => set("appConnectionId", next)}
@@ -261,16 +261,16 @@ const AwsKeyFields = ({ draft, errors, set, projectId }: StepProps & { projectId
       </Field>
       {create.sheet}
       <Field
-        label="Region"
-        description="The AWS region where the CA signing key is created."
+        label="区域"
+        description="用于创建 CA 签名密钥的 AWS 区域。"
         error={errors.region}
         wide
       >
         <RegionCombobox
-          label="Region"
+          label="区域"
           value={draft.region}
           invalid={Boolean(errors.region)}
-          placeholder="Select a region"
+          placeholder="选择区域"
           onValueChange={(next) => set("region", next)}
         />
       </Field>
@@ -288,9 +288,9 @@ const KeyTypeField = ({
   const keyType = getCaKeyType(draft.keyAlgorithm);
   const pqcLocked = !plan?.pkiPqc;
   return (
-    <Field label="Key type" description={CA_KEY_TYPE_DESCRIPTIONS[keyType]} wide>
+    <Field label="密钥类型" description={CA_KEY_TYPE_DESCRIPTIONS[keyType]} wide>
       <Select
-        aria-label="Key type"
+        aria-label="密钥类型"
         value={keyType}
         options={Object.values(CaKeyType).map((type) => ({
           value: type,
@@ -328,9 +328,9 @@ const KeyAlgorithmField = ({
   const pqcLocked = !plan?.pkiPqc;
   const keyType = getCaKeyType(draft.keyAlgorithm);
   return (
-    <Field label="Key algorithm" error={errors.keyAlgorithm} wide>
+    <Field label="密钥算法" error={errors.keyAlgorithm} wide>
       <Combobox
-        label="Key algorithm"
+        label="密钥算法"
         value={draft.keyAlgorithm}
         invalid={Boolean(errors.keyAlgorithm)}
         options={getCaKeyAlgorithmOptions(draft.keySource, keyType).map(({ label, value }) => {
@@ -364,8 +364,8 @@ const KeyAlgorithmField = ({
 const RootValidityFields = ({ draft, errors, set }: StepProps) => (
   <>
     <Field
-      label="Valid until"
-      description="When the self-signed root CA certificate expires."
+      label="有效期至"
+      description="自签名根 CA 证书过期时间。"
       error={errors.notAfter}
       wide
     >
@@ -377,12 +377,12 @@ const RootValidityFields = ({ draft, errors, set }: StepProps) => (
       />
     </Field>
     <Field
-      label="Path length"
-      description="How many intermediate CAs may follow this CA in the chain. -1 means no limit."
+      label="路径长度"
+      description="证书链中此 CA 之后可跟随的中间 CA 数量。-1 表示不限制。"
       wide
     >
       <Select
-        aria-label="Path length"
+        aria-label="路径长度"
         width="xs"
         value={draft.maxPathLength}
         options={PATH_LENGTHS}
@@ -410,10 +410,10 @@ const KeyStep = (
 
 const OcspLabel = ({ locked }: { locked: boolean }) => (
   <Inline gap={8} align="center">
-    Enable OCSP
+    启用 OCSP
     {locked && (
       <Badge size="sm" tone="info">
-        Enterprise
+        企业版
       </Badge>
     )}
   </Inline>
@@ -424,15 +424,15 @@ const DistributionStep = ({ draft, errors, set, patch, plan }: StepProps & { pla
     <Switch
       layout="row"
       label={<OcspLabel locked={!plan?.pkiOcsp} />}
-      description="Issued certificates carry an OCSP responder URL that answers revocation checks for them."
+      description="已签发的证书包含用于响应吊销检查的 OCSP 响应器 URL。"
       checked={draft.isOcspEnabled}
       disabledReason={plan?.pkiOcsp ? undefined : "OCSP is on the Enterprise plan"}
       onCheckedChange={(checked) => set("isOcspEnabled", checked)}
     />
     <Switch
       layout="row"
-      label="Disable managed CRL URL"
-      description="Leave the Infisical-managed CRL endpoint out of issued certificates, so only the custom URLs below are included."
+      label="禁用托管 CRL URL"
+      description="不在已签发的证书中包含 Infisical 管理的 CRL 端点，仅包含下方的自定义 URL。"
       checked={draft.disableManagedCrlDistributionPointUrl}
       onCheckedChange={(checked) => set("disableManagedCrlDistributionPointUrl", checked)}
     />
@@ -537,7 +537,7 @@ export const CreateCaSheet = ({
         variant="sheet"
         completeVariant="accent"
         layout="aside"
-        title="Create internal CA"
+        title="创建内部 CA"
         open={open}
         step={step}
         onStepChange={stepClose.step(setStep)}
@@ -546,13 +546,13 @@ export const CreateCaSheet = ({
         onComplete={submit}
         steps={[
           {
-            title: "Basics",
+            title: "基础",
             summary: draft.name || undefined,
             validate: () => check(validateBasics),
             content: <BasicsStep {...stepProps} />
           },
           {
-            title: "Subject",
+            title: "主题",
             aside: stepAside(
               "These fields form the distinguished name that identifies this CA on every certificate it issues. Set at least one."
             ),
@@ -561,7 +561,7 @@ export const CreateCaSheet = ({
             content: <SubjectStep {...stepProps} />
           },
           {
-            title: "Key and validity",
+            title: "密钥与有效期",
             summary: certKeyAlgorithms.find(({ value }) => value === draft.keyAlgorithm)?.label,
             aside: stepAside(
               "With an HSM key source, only the ECDSA composite combinations are available.",
@@ -583,7 +583,7 @@ export const CreateCaSheet = ({
             )
           },
           {
-            title: "Distribution",
+            title: "分布",
             aside: stepAside(
               "Certificates from this CA carry revocation endpoints that clients use to check their status. OCSP answers for one certificate at a time, and a CRL lists every certificate the CA has revoked."
             ),
@@ -599,7 +599,7 @@ export const CreateCaSheet = ({
           setDiscarding(false);
           close();
         }}
-        description="Your certificate authority setup will be lost."
+        description="您的证书颁发机构设置将会丢失。"
       />
     </>
   );

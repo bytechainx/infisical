@@ -46,11 +46,11 @@ export const missingPermissionLabel = (requirement: TAccessRestrictedRequirement
 };
 
 export const accessRestrictedCopy = (count: number) => {
-  if (!count) return { title: "You don't have access", body: "Ask an admin for access." };
+  if (!count) return { title: "您没有访问权限", body: "Ask an admin for access." };
   if (count === 1)
-    return { title: "You're one permission away", body: "Ask an admin to add it to your role." };
+    return { title: "您还差一项权限", body: "Ask an admin to add it to your role." };
   return {
-    title: `You're ${count} permissions away`,
+    title: `您还差 ${count} 项权限`,
     body: "Ask an admin to add them to your role."
   };
 };

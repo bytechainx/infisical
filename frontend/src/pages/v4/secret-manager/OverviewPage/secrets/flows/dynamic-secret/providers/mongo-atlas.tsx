@@ -29,33 +29,33 @@ import {
 import { defineFlowProvider } from "../types";
 
 const MONGO_ATLAS_SCOPE_TYPES = [
-  { label: "Cluster", value: "CLUSTER" },
-  { label: "Data Lake", value: "DATA_LAKE" },
-  { label: "Stream", value: "STREAM" }
+  { label: "集群", value: "CLUSTER" },
+  { label: "数据湖", value: "DATA_LAKE" },
+  { label: "流", value: "STREAM" }
 ] as const;
 
 const mongoAtlasCredentialFields = [
   {
     name: "inputs.adminPublicKey",
     type: "text",
-    label: "Admin Public Key",
-    placeholder: "Enter Atlas public key",
+    label: "管理员公钥",
+    placeholder: "输入 Atlas 公钥",
     layout: "half"
   },
   {
     name: "inputs.adminPrivateKey",
     type: "secret",
-    label: "Admin Private Key",
-    placeholder: "Enter Atlas private key",
+    label: "管理员私钥",
+    placeholder: "输入 Atlas 私钥",
     autoComplete: "new-password",
     layout: "half"
   },
   {
     name: "inputs.groupId",
     type: "text",
-    label: "Group/Project ID",
+    label: "用户组 / 项目 ID",
     placeholder: "507f1f77bcf86cd799439011",
-    description: "24-character hexadecimal string."
+    description: "24 个字符的十六进制字符串。"
   }
 ] satisfies readonly TDynamicSecretProviderField<TMongoAtlasCreateValues>[];
 
@@ -83,8 +83,8 @@ function MongoAtlasFields() {
         id="mongo-atlas-roles"
         presentation="panel"
         surface
-        title="Roles"
-        description="Built-in roles, such as atlasAdmin or readWrite, or custom ones."
+        title="角色"
+        description="内置角色（如 atlasAdmin 或 readWrite）或自定义角色。"
       >
         <Stack gap={12} align="start">
           {roleFields.fields.map(({ id }, index) => (
@@ -93,7 +93,7 @@ function MongoAtlasFields() {
                 control={control}
                 name={`inputs.roles.${index}.databaseName`}
                 render={({ field, fieldState: { error } }) => (
-                  <Field wide label="Database Name" error={fieldError(error)}>
+                  <Field wide label="数据库名称" error={fieldError(error)}>
                     <Input {...field} invalid={Boolean(error)} />
                   </Field>
                 )}
@@ -102,7 +102,7 @@ function MongoAtlasFields() {
                 control={control}
                 name={`inputs.roles.${index}.collectionName`}
                 render={({ field, fieldState: { error } }) => (
-                  <Field wide label="Collection" optional error={fieldError(error)}>
+                  <Field wide label="集合" optional error={fieldError(error)}>
                     <Input {...field} value={field.value ?? ""} invalid={Boolean(error)} />
                   </Field>
                 )}
@@ -111,7 +111,7 @@ function MongoAtlasFields() {
                 control={control}
                 name={`inputs.roles.${index}.roleName`}
                 render={({ field, fieldState: { error } }) => (
-                  <Field wide label="Role" error={fieldError(error)}>
+                  <Field wide label="角色" error={fieldError(error)}>
                     <Inline gap={8} align="start" wrap={false}>
                       <div className="min-w-0 flex-1">
                         <Input {...field} invalid={Boolean(error)} />
@@ -122,7 +122,7 @@ function MongoAtlasFields() {
                         size="icon"
                         icon="trash"
                         iconOnly
-                        aria-label={`Remove role ${index + 1}`}
+                        aria-label={`移除角色 ${index + 1}`}
                         onClick={() => {
                           const roles = getValues("inputs.roles");
                           if (roles && roles.length > 1) {
@@ -147,18 +147,17 @@ function MongoAtlasFields() {
             icon="plus"
             onClick={() => roleFields.append({ databaseName: "", roleName: "" })}
           >
-            Add Role
+            添加角色
           </Button>
         </Stack>
       </ProviderGroup>
 
-      <ProviderGroup id="mongo-atlas-advanced" presentation="collapse" title="Advanced">
+      <ProviderGroup id="mongo-atlas-advanced" presentation="collapse" title="高级">
         <ProviderFields fields={usernameTemplateField} />
         <FieldSet>
-          <FieldLegend variant="label">Scopes (optional)</FieldLegend>
+          <FieldLegend variant="label">作用域（可选）</FieldLegend>
           <FieldDescription>
-            Leave empty to grant access to every cluster, Data Lake, and Streams instance in the
-            project.
+            留空以授予对项目中所有集群、Data Lake 和 Streams 实例的访问权限。
           </FieldDescription>
           <Stack gap={12} align="start">
             {scopeFields.fields.map(({ id }, index) => (
@@ -169,13 +168,13 @@ function MongoAtlasFields() {
                   render={({ field, fieldState: { error } }) => (
                     <Field
                       wide
-                      label="Label"
-                      description="Name of the cluster or Data Lake."
+                      label="标签"
+                      description="集群或数据湖的名称。"
                       error={fieldError(error)}
                     >
                       <Input
                         {...field}
-                        placeholder="Cluster or data lake ID"
+                        placeholder="集群或数据湖 ID"
                         invalid={Boolean(error)}
                       />
                     </Field>
@@ -185,7 +184,7 @@ function MongoAtlasFields() {
                   control={control}
                   name={`inputs.scopes.${index}.type`}
                   render={({ field, fieldState: { error } }) => (
-                    <Field wide label="Type" error={fieldError(error)}>
+                    <Field wide label="类型" error={fieldError(error)}>
                       <Inline gap={8} align="start" wrap={false}>
                         <div className="min-w-0 flex-1">
                           <Select
@@ -204,7 +203,7 @@ function MongoAtlasFields() {
                           size="icon"
                           icon="trash"
                           iconOnly
-                          aria-label={`Remove scope ${index + 1}`}
+                          aria-label={`移除作用域 ${index + 1}`}
                           onClick={() => scopeFields.remove(index)}
                         />
                       </Inline>
@@ -222,7 +221,7 @@ function MongoAtlasFields() {
                 scopeFields.append({ name: "", type: MONGO_ATLAS_SCOPE_TYPES[0].value })
               }
             >
-              Add Scope
+              添加作用域
             </Button>
           </Stack>
         </FieldSet>

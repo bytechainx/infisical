@@ -40,8 +40,8 @@ export const SecretDetectionSection = ({
     submitted && !entry.value.trim() ? "Enter a secret value" : undefined;
   return (
     <SettingsCard
-      title="Secret detection"
-      description="Values to ignore when scanning parameter folders, so approved values don't trigger policy violation alerts."
+      title="密钥检测"
+      description="扫描参数文件夹时要忽略的值，以避免已批准的值触发策略违规告警。"
       dirty={dirty}
       locked={lockedReason}
       onDiscard={() => {
@@ -66,9 +66,9 @@ export const SecretDetectionSection = ({
       <Stack gap={8} align="start">
         {entries.map((entry, index) => (
           <div key={entry.key} className={styles.valueRow}>
-            <Field label={index === 0 ? "Secret value" : undefined} error={errorOf(entry)} wide>
+            <Field label={index === 0 ? "密钥值" : undefined} error={errorOf(entry)} wide>
               <Input
-                aria-label={index === 0 ? undefined : "Secret value"}
+                aria-label={index === 0 ? undefined : "密钥值"}
                 placeholder="sk-1234567890abcdef"
                 autoComplete="off"
                 value={entry.value}
@@ -93,7 +93,7 @@ export const SecretDetectionSection = ({
                   setEntries((current) => current.filter((item) => item.key !== entry.key))
                 }
               >
-                Remove value
+                移除值
               </Button>
             </div>
           </div>
@@ -106,7 +106,7 @@ export const SecretDetectionSection = ({
             icon="plus"
             onClick={() => setEntries((current) => [...current, ...entriesOf([""])])}
           >
-            Add value
+            添加值
           </Button>
         </Inline>
       </Stack>

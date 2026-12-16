@@ -27,7 +27,7 @@ export const IdentityAliCloudAuthContent = ({ identityId }: ViewAuthMethodProps)
           <EmptyMedia variant="icon">
             <BanIcon />
           </EmptyMedia>
-          <EmptyTitle>Could not find Alibaba Cloud Auth associated with this Identity.</EmptyTitle>
+          <EmptyTitle>未找到与此身份关联的 Alibaba Cloud Auth。</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -41,7 +41,7 @@ export const IdentityAliCloudAuthContent = ({ identityId }: ViewAuthMethodProps)
         accessTokenNumUsesLimit={data.accessTokenNumUsesLimit}
         accessTokenTrustedIps={data.accessTokenTrustedIps}
       />
-      <IdentityAuthFieldDisplay className="col-span-2" label="Allowed ARNs">
+      <IdentityAuthFieldDisplay className="col-span-2" label="允许的 ARN">
         {data.allowedArns
           ?.split(",")
           .map((u) => u.trim())

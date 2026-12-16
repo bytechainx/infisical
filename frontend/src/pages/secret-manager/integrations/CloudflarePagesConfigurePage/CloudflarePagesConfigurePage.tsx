@@ -122,19 +122,18 @@ export const CloudflarePagesConfigurePage = () => {
     targetEnvironment &&
     targetApp ? (
     <div className="flex h-full w-full items-center justify-center bg-linear-to-tr from-surface-base to-page-deep">
-      <PageTitle title="Set Up Cloudflare Pages Integration" />
+      <PageTitle title="配置 Cloudflare Pages 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Cloudflare Pages Integration</CardTitle>
+          <CardTitle>Cloudflare Pages 集成</CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync with your Cloudflare Pages
-            project.
+            选择要将 Infisical 中的哪个环境与您的 Cloudflare Pages 项目同步。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field className="mt-2" data-invalid={false}>
             <FieldLabel htmlFor="cloudflarepages-infisical-project-environment">
-              Infisical Project Environment
+              Infisical 项目环境
             </FieldLabel>
             <Select
               value={selectedSourceEnvironment}
@@ -157,19 +156,19 @@ export const CloudflarePagesConfigurePage = () => {
           </Field>
           <Field className="mt-2" data-invalid={false}>
             <FieldLabel htmlFor="cloudflarepages-infisical-secret-path">
-              Infisical Secret Path
+              Infisical 密钥路径
             </FieldLabel>
             <SecretPathInput
               value={secretPath}
               onChange={(value) => setSecretPath(value)}
               environment={selectedSourceEnvironment}
-              placeholder="Provide a path, default is /"
+              placeholder="请提供路径，默认为 /"
               id="cloudflarepages-infisical-secret-path"
             />
           </Field>
           <Field className="mt-4" data-invalid={false}>
             <FieldLabel htmlFor="cloudflarepages-cloudflare-pages-project">
-              Cloudflare Pages Project
+              Cloudflare Pages 项目
             </FieldLabel>
             <Select
               value={targetApp}
@@ -191,7 +190,7 @@ export const CloudflarePagesConfigurePage = () => {
                   ))
                 ) : (
                   <SelectItem value="none" key="target-app-none">
-                    No apps found
+                    未找到应用
                   </SelectItem>
                 )}
               </SelectContent>
@@ -199,7 +198,7 @@ export const CloudflarePagesConfigurePage = () => {
           </Field>
           <Field className="mt-4" data-invalid={false}>
             <FieldLabel htmlFor="cloudflarepages-cloudflare-pages-environment">
-              Cloudflare Pages Environment
+              Cloudflare Pages 环境
             </FieldLabel>
             <Select value={targetEnvironment} onValueChange={(val) => setTargetEnvironment(val)}>
               <SelectTrigger className="w-full" id="cloudflarepages-cloudflare-pages-environment">
@@ -221,7 +220,7 @@ export const CloudflarePagesConfigurePage = () => {
             <div className="mb-[2.36rem] ml-1">
               <Field orientation="horizontal">
                 <FieldLabel htmlFor="redeploy-cloudflare-pages">
-                  Auto-redeploy service upon secret change
+                  密钥变更时自动重新部署服务
                 </FieldLabel>
                 <Toggle
                   id="redeploy-cloudflare-pages"
@@ -235,14 +234,14 @@ export const CloudflarePagesConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
     </div>
   ) : (
     <>
-      <PageTitle title="Set Up Cloudflare Pages Integration" />
+      <PageTitle title="配置 Cloudflare Pages 集成" />
       <div />
     </>
   );

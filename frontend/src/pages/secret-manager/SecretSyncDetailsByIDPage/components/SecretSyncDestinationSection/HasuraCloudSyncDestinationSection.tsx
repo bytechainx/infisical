@@ -10,7 +10,7 @@ export const HasuraCloudSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Project</DetailLabel>
+      <DetailLabel>项目</DetailLabel>
       <DetailValue>{destinationConfig.projectName}</DetailValue>
     </Detail>
   );

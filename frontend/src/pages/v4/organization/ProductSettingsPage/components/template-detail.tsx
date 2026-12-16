@@ -76,11 +76,11 @@ const TemplateRoleEditor = ({
     return (
       <EmptyState
         icon="lock"
-        title="Role not found"
-        description="This role may have been removed from the template."
+        title="未找到角色"
+        description="此角色可能已从模板中移除。"
         actions={
           <Button variant="outline" icon="chev-left" asChild>
-            <a href={links.template}>Back to template</a>
+            <a href={links.template}>返回模板</a>
           </Button>
         }
       />
@@ -212,7 +212,7 @@ const TemplateOverview = ({
                 disabledReason={canEdit ? undefined : RESTRICTED}
                 onClick={() => setEditing(true)}
               >
-                Edit details
+                编辑详情
               </Button>
               <Button
                 variant="outline"
@@ -220,7 +220,7 @@ const TemplateOverview = ({
                 disabledReason={canDelete ? undefined : RESTRICTED}
                 onClick={() => setDeleting(true)}
               >
-                Delete template
+                删除模板
               </Button>
             </Inline>
           )
@@ -250,17 +250,17 @@ const TemplateOverview = ({
         />
       )}
       <AlertDialog open={deleting} onOpenChange={setDeleting}>
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Delete "${template.name}"?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`删除“${template.name}”？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              Projects already created from it keep their settings. This cannot be undone.
+              已基于其创建的项目将保留各自设置。此操作不可撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={remove}>
-              Delete template
+              删除模板
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -307,7 +307,7 @@ export const TemplateDetail = ({
 
   let body;
   if (permissionPending || subscriptionPending || (canRead && inPlan && isPending))
-    body = <PageLoader label="Loading project template" />;
+    body = <PageLoader label="正在加载项目模板" />;
   else if (!canRead)
     body = (
       <AccessRestricted
@@ -318,7 +318,7 @@ export const TemplateDetail = ({
     body = (
       <EmptyState
         icon="layout-grid"
-        title="Your plan doesn't include project templates"
+        title="您当前的方案不包含项目模板"
         actions={
           <Button variant="outline" icon="chev-left" asChild>
             <a href={links.back}>{links.backLabel}</a>
@@ -330,8 +330,8 @@ export const TemplateDetail = ({
     body = (
       <EmptyState
         icon="layout-grid"
-        title="Project template not found"
-        description="This template may have been deleted."
+        title="未找到项目模板"
+        description="此模板可能已被删除。"
         actions={
           <Button variant="outline" icon="chev-left" asChild>
             <a href={links.back}>{links.backLabel}</a>
@@ -348,7 +348,7 @@ export const TemplateDetail = ({
 
   return (
     <TooltipProvider>
-      <PageTitle title="Project Template" />
+      <PageTitle title="项目模板" />
       {body}
     </TooltipProvider>
   );

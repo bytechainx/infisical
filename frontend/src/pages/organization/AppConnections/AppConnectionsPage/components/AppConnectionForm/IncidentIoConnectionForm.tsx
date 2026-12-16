@@ -41,7 +41,7 @@ const formSchema = z.discriminatedUnion("method", [
   rootSchema.extend({
     method: z.literal(IncidentIoConnectionMethod.ApiKey),
     credentials: z.object({
-      apiKey: z.string().trim().min(1, "API key required").max(1024)
+      apiKey: z.string().trim().min(1, "API 密钥为必填项").max(1024)
     })
   })
 ]);
@@ -71,21 +71,19 @@ export const IncidentIoConnectionForm = ({ appConnection, onSubmit }: Props) => 
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.IncidentIo].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.IncidentIo].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(IncidentIoConnectionMethod).map((method) => (
@@ -105,10 +103,9 @@ export const IncidentIoConnectionForm = ({ appConnection, onSubmit }: Props) => 
           shouldUnregister
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel htmlFor="api-key">API Key</FieldLabel>
+              <FieldLabel htmlFor="api-key">API 密钥</FieldLabel>
               <FieldDescription>
-                Create one in incident.io under Settings &gt; API keys, with the View on-call
-                resources permission.
+                在 incident.io 的 Settings &amp;gt; API keys 下创建一个，并授予 View on-call resources 权限。
               </FieldDescription>
               <SecretInput
                 aria-describedby={error ? "api-key-error" : undefined}

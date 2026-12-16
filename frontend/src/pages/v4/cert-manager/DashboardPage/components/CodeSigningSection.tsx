@@ -69,22 +69,22 @@ export const CodeSigningSection = ({ projectId }: { projectId: string }) => {
 
   return (
     <TrendCard
-      title="Code signing activity"
+      title="代码签名活动"
       data={trendData}
       range={range}
       onRangeChange={setRange}
-      emptyTitle="No signing operations yet"
+      emptyTitle="暂无签名操作"
       series={[
-        { key: "success", label: "Success", color: "var(--cipher-ok)" },
-        { key: "failed", label: "Failed", color: "var(--cipher-bad)", dashed: true }
+        { key: "success", label: "成功", color: "var(--cipher-ok)" },
+        { key: "failed", label: "失败", color: "var(--cipher-bad)", dashed: true }
       ]}
       controls={
         <Combobox
-          label="Signer"
+          label="签名者"
           value={selectedSignerId}
           onValueChange={setSelectedSignerId}
           options={[
-            { value: ALL_SIGNERS, label: "All signers" },
+            { value: ALL_SIGNERS, label: "所有签名者" },
             ...signers.map((signer) => ({ value: signer.id, label: signer.name }))
           ]}
         />

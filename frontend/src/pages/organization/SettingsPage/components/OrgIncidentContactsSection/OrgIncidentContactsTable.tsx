@@ -56,7 +56,7 @@ export const OrgIncidentContactsTable = () => {
     });
 
     createNotification({
-      text: "Successfully removed incident contact",
+      text: "事件联系人移除成功",
       type: "success"
     });
 
@@ -74,7 +74,7 @@ export const OrgIncidentContactsTable = () => {
           <Search />
         </InputGroupAddon>
         <InputGroupInput
-          placeholder="Search incident contacts by email"
+          placeholder="按邮箱搜索事件联系人"
           value={searchContact}
           onChange={(e) => setSearchContact(e.target.value)}
         />
@@ -82,9 +82,9 @@ export const OrgIncidentContactsTable = () => {
       {!isPending && filteredContacts.length === 0 ? (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No incident contacts found</EmptyTitle>
+            <EmptyTitle>未找到事件联系人</EmptyTitle>
             <EmptyDescription>
-              Add an incident contact to be notified during severe incidents.
+              添加事件联系人，以便在发生严重事件时接收通知。
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -92,8 +92,8 @@ export const OrgIncidentContactsTable = () => {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Email</TableHead>
-              <TableHead className="w-px text-right" aria-label="Actions" />
+              <TableHead>邮箱</TableHead>
+              <TableHead className="w-px text-right" aria-label="操作" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -112,7 +112,7 @@ export const OrgIncidentContactsTable = () => {
                 <TableCell className="text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <IconButton variant="ghost" size="xs" aria-label={`Actions for ${email}`}>
+                      <IconButton variant="ghost" size="xs" aria-label={`${email} 的操作`}>
                         <MoreHorizontal />
                       </IconButton>
                     </DropdownMenuTrigger>
@@ -128,7 +128,7 @@ export const OrgIncidentContactsTable = () => {
                             onClick={() => handlePopUpOpen("removeContact", { email, id })}
                           >
                             <Trash2 />
-                            Delete
+                            删除
                           </DropdownMenuItem>
                         )}
                       </OrgPermissionCan>
@@ -150,16 +150,16 @@ export const OrgIncidentContactsTable = () => {
               <Trash2 />
             </AlertDialogMedia>
             <AlertDialogTitle>
-              Remove &quot;{(popUp?.removeContact?.data as { email?: string })?.email}&quot;?
+              移除 "{(popUp?.removeContact?.data as { email?: string })?.email}&quot;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This email will no longer be notified about severe incidents.
+              此邮箱将不再接收严重事件通知。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={onRemoveIncidentContact}>
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

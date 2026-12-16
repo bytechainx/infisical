@@ -68,7 +68,7 @@ export const GroupsTab = () => {
       projectId: currentProject.id,
       groupId: groupToRemove.group.id
     });
-    createNotification({ text: "Group removed", type: "success" });
+    createNotification({ text: "已移除用户组", type: "success" });
     setGroupToRemove(null);
   };
 
@@ -83,14 +83,14 @@ export const GroupsTab = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search groups..."
+              placeholder="搜索组..."
             />
           </InputGroup>
           <ProjectPermissionCan I={ProjectPermissionActions.Create} a={ProjectPermissionSub.Groups}>
             {(isAllowed) => (
               <Button variant="pam" isDisabled={!isAllowed} onClick={() => setIsAddGroupOpen(true)}>
                 <Plus className="mr-1 size-4" />
-                Add Group
+                添加组
               </Button>
             )}
           </ProjectPermissionCan>
@@ -101,10 +101,10 @@ export const GroupsTab = () => {
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  {search ? "No groups match your search" : "No groups found"}
+                  {search ? "没有与您的搜索匹配的用户组" : "未找到用户组"}
                 </EmptyTitle>
                 <EmptyDescription>
-                  {search ? "Try a different search term." : "Add groups to manage access."}
+                  {search ? "试试其他搜索词。" : "添加用户组以管理访问权限。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -113,9 +113,9 @@ export const GroupsTab = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Group</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Added</TableHead>
+                <TableHead>组</TableHead>
+                <TableHead>角色</TableHead>
+                <TableHead>已添加</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -161,7 +161,7 @@ export const GroupsTab = () => {
                           <IconButton
                             variant="ghost"
                             size="xs"
-                            aria-label="Group actions"
+                            aria-label="用户组操作"
                             className="text-muted"
                           >
                             <MoreHorizontalIcon className="size-4" />
@@ -178,7 +178,7 @@ export const GroupsTab = () => {
                                 onClick={() => setSelectedGroup(membership)}
                               >
                                 <PencilIcon />
-                                Edit
+                                编辑
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -194,7 +194,7 @@ export const GroupsTab = () => {
                                 onClick={() => setGroupToRemove(membership)}
                               >
                                 <Trash2Icon />
-                                Remove
+                                移除
                               </DropdownMenuItem>
                             )}
                           </ProjectPermissionCan>
@@ -224,8 +224,8 @@ export const GroupsTab = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setGroupToRemove(null);
         }}
-        title={`Remove ${groupToRemove?.group.name ?? "group"}?`}
-        description="This action is irreversible."
+        title={`移除 ${groupToRemove?.group.name ?? "group"}？`}
+        description="此操作不可逆。"
         confirmKey="remove"
         confirmLabel="Remove"
         onConfirm={handleDeleteGroup}

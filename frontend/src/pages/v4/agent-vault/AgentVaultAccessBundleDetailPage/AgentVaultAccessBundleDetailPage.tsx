@@ -94,7 +94,7 @@ const ReadyAlert = ({ orgId, projectId }: { orgId: string; projectId: string }) 
   if (data?.totalCount !== 0) return null;
   return (
     <Alert tone="info">
-      This bundle is ready. Create a session with it to give an agent access.
+      此访问包已就绪。使用它创建会话以授予 Agent 访问权限。
     </Alert>
   );
 };
@@ -128,7 +128,7 @@ const BundleSkills = ({
   const rowActions: DataTableRowActions<TAgentVaultBundleSkill> = {
     inline: [
       {
-        label: "View skill",
+        label: "查看技能",
         icon: "eye",
         onSelect: (skill) => onOpen(skill.id)
       }
@@ -137,7 +137,7 @@ const BundleSkills = ({
       ? (skill) => (
           <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(skill)}>
             <Icon name="trash" />
-            Remove from bundle
+            从捆绑包中移除
           </DropdownMenuItem>
         )
       : undefined
@@ -146,7 +146,7 @@ const BundleSkills = ({
   const columns: DataTableColumn<TAgentVaultBundleSkill>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       render: (skill) => (
@@ -166,7 +166,7 @@ const BundleSkills = ({
   return (
     <Card
       variant="framed"
-      title="Skills"
+      title="技能"
       flush
       action={
         canManage ? (
@@ -176,13 +176,13 @@ const BundleSkills = ({
             disabledReason={isPending ? "Loading skills" : undefined}
             onClick={() => setAdding(true)}
           >
-            Add skills
+            添加技能
           </Button>
         ) : undefined
       }
     >
       <DataTable
-        label="Skills in this bundle"
+        label="此捆绑包中的技能"
         rows={skills}
         columns={columns}
         loading={isPending}
@@ -195,8 +195,8 @@ const BundleSkills = ({
             size="sm"
             media="bare"
             icon="book"
-            title="No skills yet"
-            description="Skills give agents running with this bundle instructions for their tasks."
+            title="暂无技能"
+            description="技能为使用此捆绑包运行的 Agent 提供任务指令。"
           />
         }
       />
@@ -229,15 +229,15 @@ const BundleSkills = ({
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove" pending={remove.isPending}>
+        <AlertDialogContent tone="danger" confirmText="移除" pending={remove.isPending}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Remove ${removing?.name ?? ""} from ${accessBundleName}?`}
+              {`从 ${accessBundleName} 中移除 ${removing?.name ?? ""}？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>The skill itself is not deleted.</AlertDialogDescription>
+            <AlertDialogDescription>技能本身不会被删除。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async () => {
@@ -251,7 +251,7 @@ const BundleSkills = ({
                 setRemoving(undefined);
               }}
             >
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -348,8 +348,8 @@ const AccessBundleDetail = ({
   if (isPending || isPermissionPending)
     return (
       <>
-        <PageTitle title="Access Bundle" />
-        <Loader size="page" label="Loading access bundle" />
+        <PageTitle title="访问权限包" />
+        <Loader size="page" label="正在加载访问包" />
       </>
     );
   // The bundle is read by ID alone, and sessions start from its name in the URL's project, so a bundle from another
@@ -357,14 +357,14 @@ const AccessBundleDetail = ({
   if (!accessBundle || accessBundle.projectId !== projectId)
     return (
       <>
-        <PageTitle title="Access Bundle" />
+        <PageTitle title="访问权限包" />
         <EmptyState
           icon="package"
-          title="Access bundle not found"
-          description="It was deleted or is no longer granted to you."
+          title="未找到访问包"
+          description="它已被删除，或您不再拥有访问权限。"
           actions={
             <Button variant="outline" onClick={back}>
-              {isAll ? "Back to all access bundles" : "Back to access bundles"}
+              {isAll ? "返回所有访问权限包" : "返回访问包"}
             </Button>
           }
         />
@@ -378,12 +378,12 @@ const AccessBundleDetail = ({
 
   return (
     <TooltipProvider>
-      <PageTitle title={accessBundle.name || "Access Bundle"} />
+      <PageTitle title={accessBundle.name || "访问权限包"} />
       <div className={css.detailPage}>
         <Stack gap={24}>
           <PageHeader
             breadcrumb={[
-              { label: isAll ? "All access bundles" : "Access bundles", link: listLink }
+              { label: isAll ? "所有访问包" : "访问包", link: listLink }
             ]}
             title={accessBundle.name}
             description={accessBundle.description || undefined}
@@ -394,26 +394,26 @@ const AccessBundleDetail = ({
               <Inline gap={8} wrap={false}>
                 {/* Only a bundle the caller reaches opens here, so they can always start a session from it. */}
                 <Button variant="outline" icon="plus" onClick={() => setIsStartingSession(true)}>
-                  Create session
+                  创建会话
                 </Button>
                 {(canManageBundleMembers || canEditBundle || canDeleteBundle) && (
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline" iconRight="more">
-                        Options
+                        选项
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       {canManageBundleMembers && (
                         <DropdownMenuItem onSelect={() => setManaging(true)}>
                           <Icon name="users" />
-                          Manage access
+                          管理访问权限
                         </DropdownMenuItem>
                       )}
                       {canEditBundle && (
                         <DropdownMenuItem onSelect={() => setEditing(true)}>
                           <Icon name="pencil" />
-                          Edit access bundle
+                          编辑访问包
                         </DropdownMenuItem>
                       )}
                       {(canManageBundleMembers || canEditBundle) && canDeleteBundle && (
@@ -422,7 +422,7 @@ const AccessBundleDetail = ({
                       {canDeleteBundle && (
                         <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
                           <Icon name="trash" />
-                          Delete access bundle
+                          删除访问包
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -437,11 +437,11 @@ const AccessBundleDetail = ({
                 tone="warn"
                 actions={
                   <Button variant="outline" size="sm" onClick={() => setSettingUp(needsSetup[0])}>
-                    {`Set up ${needsSetup[0].name}`}
+                    {`配置 ${needsSetup[0].name}`}
                   </Button>
                 }
               >
-                {`${one ? `${needsSetup[0].name} requires` : `${needsSetup.length} services require`} your personal values. Sessions from this bundle can't reach ${one ? "it" : "them"} until you set ${one ? "it" : "them"} up.`}
+                {`${one ? `${needsSetup[0].name} requires` : `${needsSetup.length} services require`} 您的个人值。在您完成 ${one ? "it" : "them"} 的设置之前，此访问包的会话无法访问 ${one ? "it" : "them"}。`}
               </Alert>
             )}
             {canReadAnySession && accessBundle.services.length > 0 && (
@@ -449,21 +449,21 @@ const AccessBundleDetail = ({
             )}
             <Card
               variant="framed"
-              title="Services"
+              title="服务"
               flush
               action={
                 <Inline gap={8} wrap={false}>
                   {accessBundle.services.length > 0 && (
                     <HeaderSearch
-                      label="Search services"
-                      placeholder="Search services"
+                      label="搜索服务"
+                      placeholder="搜索服务"
                       value={search}
                       onValueChange={setSearch}
                     />
                   )}
                   {canEditBundle && (
                     <Button variant="outline" icon="plus" onClick={() => setAddingService(true)}>
-                      Add services
+                      添加服务
                     </Button>
                   )}
                 </Inline>
@@ -486,8 +486,8 @@ const AccessBundleDetail = ({
                       size="sm"
                       media="bare"
                       icon="proxy"
-                      title="No services yet"
-                      description="Add services to give this bundle access to external hosts."
+                      title="暂无服务"
+                      description="添加服务以授予此访问包对外部主机的访问权限。"
                       actions={
                         canEditBundle ? (
                           <Button
@@ -496,7 +496,7 @@ const AccessBundleDetail = ({
                             icon="plus"
                             onClick={() => setAddingService(true)}
                           >
-                            Add services
+                            添加服务
                           </Button>
                         ) : undefined
                       }

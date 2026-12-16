@@ -7,9 +7,9 @@ export const ExternalInfisicalSyncDestinationSchema = BaseSecretSyncSchema().mer
   z.object({
     destination: z.literal(SecretSync.ExternalInfisical),
     destinationConfig: z.object({
-      projectId: z.string().trim().min(1, "Project ID is required"),
-      environment: z.string().trim().min(1, "Environment slug is required"),
-      secretPath: z.string().trim().min(1, "Secret path is required").default("/")
+      projectId: z.string().trim().min(1, "项目 ID 为必填项"),
+      environment: z.string().trim().min(1, "环境 Slug 为必填项"),
+      secretPath: z.string().trim().min(1, "密钥路径为必填项").default("/")
     })
   })
 );

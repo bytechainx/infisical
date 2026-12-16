@@ -45,7 +45,7 @@ const KeyManagement = ({
   const [draft, setDraft] = useState(activeKmsKeyId);
   return (
     <SettingsCard
-      title="Key management"
+      title="密钥管理"
       dirty={draft !== activeKmsKeyId}
       locked={locked}
       onDiscard={() => setDraft(activeKmsKeyId)}
@@ -58,10 +58,10 @@ const KeyManagement = ({
         saved("Project KMS saved");
       }}
     >
-      <Field label="Key management system">
+      <Field label="密钥管理系统">
         <KmsCombobox
           orgId={orgId}
-          label="Key management system"
+          label="密钥管理系统"
           value={draft}
           onChange={setDraft}
         />
@@ -108,10 +108,9 @@ const CreateBackupDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Create KMS backup</DialogTitle>
+          <DialogTitle>创建 KMS 备份</DialogTitle>
           <DialogDescription>
-            If your external KMS becomes unavailable, load this backup to switch the project back to
-            the default Infisical KMS.
+            如果您的外部 KMS 不可用，请加载此备份以将项目切换回默认的 Infisical KMS。
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -120,10 +119,10 @@ const CreateBackupDialog = ({
             disabledReason={pending ? "Wait for the backup to generate" : undefined}
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            取消
           </Button>
           <Button variant="accent" loading={pending} onClick={download}>
-            Generate
+            生成
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -169,12 +168,12 @@ const LoadBackupDialog = ({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Load KMS backup</DialogTitle>
+          <DialogTitle>加载 KMS 备份</DialogTitle>
           <DialogDescription>
-            Loading a backup switches the project&apos;s KMS to the default Infisical KMS.
+            加载备份会将项目的 KMS 切换为默认 Infisical KMS。
           </DialogDescription>
         </DialogHeader>
-        <Field label="Backup file" description=".infisical.txt backup file">
+        <Field label="备份文件" description=".infisical.txt 备份文件">
           <Inline gap={8} align="center">
             <Button
               variant="outline"
@@ -182,7 +181,7 @@ const LoadBackupDialog = ({
               icon="upload"
               onClick={() => input.current?.click()}
             >
-              {file ? "Choose another file" : "Choose file"}
+              {file ? "选择其他文件" : "选择文件"}
             </Button>
             {file && <SmallText>{file.name}</SmallText>}
             <input
@@ -190,7 +189,7 @@ const LoadBackupDialog = ({
               hidden
               type="file"
               accept=".txt"
-              aria-label="Backup file"
+              aria-label="备份文件"
               onChange={(event) => {
                 const { currentTarget } = event;
                 choose(currentTarget.files?.[0]);
@@ -205,7 +204,7 @@ const LoadBackupDialog = ({
             disabledReason={pending ? "Wait for the backup to load" : undefined}
             onClick={() => handleOpenChange(false)}
           >
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -222,7 +221,7 @@ const LoadBackupDialog = ({
               }
             }}
           >
-            Continue
+            继续
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -235,7 +234,7 @@ export const EncryptionSettings = () => {
   const { permission, isPending } = useProjectPermission(projectId);
   const { data: activeKms } = useV4Adapter("projectIntegrations").useActiveProjectKms(projectId);
   const [dialog, setDialog] = useState<"create" | "load">();
-  if (!activeKms || isPending) return <SettingsCard title="Key management" loading onSave={noop} />;
+  if (!activeKms || isPending) return <SettingsCard title="密钥管理" loading onSave={noop} />;
   const activeKmsKeyId = activeKms.isExternal ? activeKms.id : INTERNAL_KMS_KEY_ID;
   const canEdit =
     permission.can(ProjectPermissionActions.Edit, ProjectPermissionSub.Kms) &&
@@ -250,15 +249,15 @@ export const EncryptionSettings = () => {
       />
       {activeKmsKeyId !== INTERNAL_KMS_KEY_ID && (
         <Card
-          title="KMS backup"
-          description="Restores the default Infisical KMS if your external KMS is unavailable."
+          title="KMS 备份"
+          description="当您的外部 KMS 不可用时，恢复为默认的 Infisical KMS。"
           action={
             <Inline gap={8}>
               <Button variant="outline" size="sm" onClick={() => setDialog("load")}>
-                Load backup
+                加载备份
               </Button>
               <Button variant="outline" size="sm" onClick={() => setDialog("create")}>
-                Create backup
+                创建备份
               </Button>
             </Inline>
           }

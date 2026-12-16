@@ -35,8 +35,8 @@ export const SecretAccessVolumeCard = ({ data }: { data: TOrgSecretAccessVolume 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Secret Access Volume</CardTitle>
-        <CardDescription>Secret read requests across all projects, past 7 days.</CardDescription>
+        <CardTitle>密钥访问量</CardTitle>
+        <CardDescription>过去 7 天内所有项目的密钥读取请求。</CardDescription>
       </CardHeader>
       <CardContent>
         {chartData.length === 0 && (
@@ -45,9 +45,9 @@ export const SecretAccessVolumeCard = ({ data }: { data: TOrgSecretAccessVolume 
               <EmptyMedia variant="icon">
                 <ActivityIcon />
               </EmptyMedia>
-              <EmptyTitle>No secret reads in the past 7 days</EmptyTitle>
+              <EmptyTitle>过去 7 天内无密钥读取记录</EmptyTitle>
               <EmptyDescription>
-                Every secret read across your projects is counted here, by day.
+                此处按天统计您所有项目中密钥的读取次数。
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -62,7 +62,7 @@ export const SecretAccessVolumeCard = ({ data }: { data: TOrgSecretAccessVolume 
             />
             {peak && peak.total > 0 && (
               <span className="text-xs text-accent">
-                Peak: {peak.total.toLocaleString()} reads on{" "}
+                峰值： {peak.total.toLocaleString()} 的读取权限{" "}
                 {format(parseISO(peak.date), "EEE, MMM d")}
               </span>
             )}

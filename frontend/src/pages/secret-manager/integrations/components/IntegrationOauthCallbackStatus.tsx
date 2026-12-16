@@ -27,9 +27,9 @@ const ConnectionFailed = ({
     <ErrorPageFrame
       pageTitle={`${integrationName} Connection Failed`}
       badgeIcon={<UnplugIcon />}
-      badgeText="Connection Failed"
-      heading={`We couldn't connect ${integrationName}.`}
-      description={`${error} Start the connection again from the Integrations page.`}
+      badgeText="连接失败"
+      heading={`无法连接 ${integrationName}。`}
+      description={`${error} 请从“集成”页面重新启动连接。`}
       actions={
         <Button variant="project" asChild>
           <Link
@@ -38,7 +38,7 @@ const ConnectionFailed = ({
             search={{ selectedTab: IntegrationsListPageTabs.NativeIntegrations }}
           >
             <ArrowLeftIcon />
-            Back to Integrations
+            返回集成
           </Link>
         </Button>
       }
@@ -74,8 +74,8 @@ export const IntegrationOauthCallbackStatus = ({ integrationName, error }: Props
 
   return (
     <>
-      <PageTitle title={`Connecting ${integrationName} Integration`} />
-      <PageLoader text={`Connecting ${integrationName}...`} />
+      <PageTitle title={`正在连接 ${integrationName} 集成`} />
+      <PageLoader text={`正在连接 ${integrationName}...`} />
     </>
   );
 };

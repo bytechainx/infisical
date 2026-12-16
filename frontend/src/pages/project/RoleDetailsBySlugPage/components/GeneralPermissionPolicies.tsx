@@ -195,7 +195,7 @@ const ActionsMultiSelect = ({
         value={selectedActions}
         onValueChange={handleChange}
         options={actionOptions}
-        placeholder="Select actions..."
+        placeholder="选择操作..."
         isDisabled={isDisabled}
         className="w-full"
         portalContainer={menuPortalContainerRef}
@@ -267,7 +267,7 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
           </div>
           {fields.length > 1 && (
             <Badge variant="neutral" className="mr-2">
-              {fields.length} Rules
+              {fields.length} 规则
             </Badge>
           )}
           {isOpen && (
@@ -283,7 +283,7 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                   }}
                 >
                   <NetworkIcon className="size-4" />
-                  Visualize Access
+                  可视化访问权限
                 </Button>
               )}
               {!isDisabled && isConditional && (
@@ -305,7 +305,7 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                   isDisabled={isDisabled}
                 >
                   <PlusIcon className="size-4" />
-                  Add Rule
+                  添加规则
                 </Button>
               )}
             </div>
@@ -326,12 +326,12 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                       <TooltipTrigger asChild>
                         <div className="flex items-center">
                           <Badge variant="neutral" className="text-xs">
-                            or
+                            或
                           </Badge>
                         </div>
                       </TooltipTrigger>
                       <TooltipContent side="top" className="max-w-xs text-wrap">
-                        At least one rule must match for this permission to apply
+                        必须至少匹配一条规则才能应用此权限
                       </TooltipContent>
                     </Tooltip>
                     <div className="flex-1 border-t border-border" />
@@ -358,8 +358,8 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent position="popper">
-                              <SelectItem value="false">Allow</SelectItem>
-                              <SelectItem value="true">Forbid</SelectItem>
+                              <SelectItem value="false">允许</SelectItem>
+                              <SelectItem value="true">禁止</SelectItem>
                             </SelectContent>
                           </Select>
                         )}
@@ -367,7 +367,7 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                     )}
                     {!isConditional && isInverted && (
                       <Badge variant="danger" className="mt-2">
-                        Forbid
+                        禁止
                       </Badge>
                     )}
                     <div className="flex-1">
@@ -385,7 +385,7 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <IconButton
-                            aria-label="Remove rule"
+                            aria-label="移除规则"
                             variant="danger"
                             onClick={() => {
                               if (fields.length === 1 && onRemoveLastRule) {
@@ -401,8 +401,8 @@ export const GeneralPermissionPolicies = <T extends AnyPermissionSubject>({
                         </TooltipTrigger>
                         <TooltipContent side="top">
                           {fields.length === 1 && onRemoveLastRule
-                            ? "Remove Policy"
-                            : "Remove Rule"}
+                            ? "移除策略"
+                            : "移除规则"}
                         </TooltipContent>
                       </Tooltip>
                     )}

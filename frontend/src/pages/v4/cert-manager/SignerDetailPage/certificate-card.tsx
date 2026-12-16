@@ -62,7 +62,7 @@ export const SignerCertificateCard = ({ orgId, signer }: { orgId: string; signer
     ? [["Description", signer.description]]
     : [];
   return (
-    <Card variant="framed" title="Details">
+    <Card variant="framed" title="详情">
       {hasDetails ? (
         <DataList
           variant="props"
@@ -103,7 +103,7 @@ export const SignerCertificateCard = ({ orgId, signer }: { orgId: string; signer
           {description.length > 0 && (
             <DataList variant="props" density="compact" items={description} />
           )}
-          <EmptyState size="sm" media="bare" icon="cert" title="No certificate issued yet" />
+          <EmptyState size="sm" media="bare" icon="cert" title="尚未签发任何证书" />
         </Stack>
       )}
     </Card>

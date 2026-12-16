@@ -33,8 +33,8 @@ import { UsePopUpState } from "@app/hooks/usePopUp";
 import { PathLengthDescription, PathLengthSelect, useLockedPathLength } from "./PathLengthSelect";
 
 const schema = z.object({
-  appConnectionId: z.string().min(1, "App connection is required"),
-  template: z.string().min(1, "Certificate template is required"),
+  appConnectionId: z.string().min(1, "应用连接为必填项"),
+  template: z.string().min(1, "证书模板为必填项"),
   maxPathLength: z.string()
 });
 
@@ -115,14 +115,14 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       reset();
       handlePopUpToggle("installCaCert", false);
       createNotification({
-        text: "Certificate installation has been queued",
+        text: "证书安装已加入队列",
         type: "success"
       });
     } catch (err) {
       createNotification({
         text:
           (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          "Failed to install certificate via ADCS",
+          "通过 ADCS 安装证书失败",
         type: "error"
       });
     }
@@ -137,7 +137,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           render={({ field: { onChange, value }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Microsoft ADCS Connection <span className="text-danger">*</span>
+                Microsoft ADCS 连接 <span className="text-danger">*</span>
               </FieldLabel>
               <Combobox
                 isError={Boolean(error)}
@@ -149,7 +149,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                   onChange(option.id);
                 }}
                 options={availableAdcsConnections || []}
-                placeholder="Select a Microsoft ADCS connection..."
+                placeholder="选择 Microsoft ADCS 连接..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.id}
                 creation={connectionCreation}
@@ -166,7 +166,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
               return (
                 <Field className="mb-4">
                   <FieldLabel>
-                    Certificate Template <span className="text-danger">*</span>
+                    证书模板 <span className="text-danger">*</span>
                   </FieldLabel>
                   <Combobox
                     isLoading
@@ -178,7 +178,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                     onValueChange={() => {}}
                     getOptionLabel={() => ""}
                     getOptionValue={() => ""}
-                    placeholder="Loading templates..."
+                    placeholder="正在加载模板..."
                   />
                 </Field>
               );
@@ -187,7 +187,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
               return (
                 <Field className="mb-4">
                   <FieldLabel>
-                    Certificate Template <span className="text-danger">*</span>
+                    证书模板 <span className="text-danger">*</span>
                   </FieldLabel>
                   <Combobox
                     isError={Boolean(error)}
@@ -197,7 +197,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                     value={templates.find((t) => t.name === value) ? { label: value, value } : null}
                     onValueChange={(option) => onChange(option.value)}
                     options={templates.map((t) => ({ label: t.name, value: t.name }))}
-                    placeholder="Select a template..."
+                    placeholder="选择模板..."
                     getOptionLabel={(option) => option.label}
                     getOptionValue={(option) => option.value}
                   />
@@ -208,7 +208,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
             return (
               <Field className="mb-4">
                 <FieldLabel>
-                  Certificate Template <span className="text-danger">*</span>
+                  证书模板 <span className="text-danger">*</span>
                 </FieldLabel>
                 <Input
                   {...field}
@@ -216,10 +216,10 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
                   required
                   value={value}
                   onChange={onChange}
-                  placeholder="SubCA"
+                  placeholder="子 CA"
                 />
                 <FieldDescription>
-                  Enter the subordinate CA template name (e.g. SubCA).
+                  输入从属 CA 模板名称（例如 SubCA）。
                 </FieldDescription>
                 <FieldError errors={[error]} />
               </Field>
@@ -231,7 +231,7 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
           name="maxPathLength"
           render={({ field: { onChange, ...field }, fieldState: { error } }) => (
             <Field className="mb-4">
-              <FieldLabel>Path Length</FieldLabel>
+              <FieldLabel>路径长度</FieldLabel>
               <PathLengthSelect
                 value={field.value}
                 onChange={onChange}
@@ -247,11 +247,11 @@ export const AdcsNativeCaInstallForm = ({ caId, handlePopUpToggle }: Props) => {
       <DialogFooter>
         <DialogClose asChild>
           <Button variant="ghost" type="button">
-            Cancel
+            取消
           </Button>
         </DialogClose>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Install
+          安装
         </Button>
       </DialogFooter>
     </form>

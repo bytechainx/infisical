@@ -121,7 +121,7 @@ export const CommitRestoreView = ({
 
   const handleRollback = async () => {
     await rollback(message);
-    createNotification({ type: "success", text: "Restore completed successfully" });
+    createNotification({ type: "success", text: "恢复成功" });
     setIsConfirmOpen(false);
     onRestored();
   };
@@ -130,8 +130,8 @@ export const CommitRestoreView = ({
     return (
       <>
         <SheetHeader className="gap-3">
-          <CommitSheetBackLink label="Commit Details" onClick={onBack} />
-          <SheetTitle className="sr-only">Restore Commit</SheetTitle>
+          <CommitSheetBackLink label="提交详情" onClick={onBack} />
+          <SheetTitle className="sr-only">恢复提交</SheetTitle>
           <CommitRestoreHeaderSkeleton />
         </SheetHeader>
         <CommitCardsSkeleton />
@@ -147,13 +147,11 @@ export const CommitRestoreView = ({
       a={ProjectPermissionSub.Commits}
     >
       <SheetHeader className="gap-3">
-        <CommitSheetBackLink label="Commit Details" onClick={onBack} />
-        <SheetTitle className="sr-only">Restore Commit</SheetTitle>
+        <CommitSheetBackLink label="提交详情" onClick={onBack} />
+        <SheetTitle className="sr-only">恢复提交</SheetTitle>
         <p className="text-sm text-accent">
-          Restoring returns <code className="font-mono text-foreground">{secretPath}</code> to how
-          it looked at commit{" "}
-          <code className="font-mono text-foreground">{commitId.substring(0, 8)}</code>. Every
-          change made after this commit is undone.
+          恢复将返回 <code className="font-mono text-foreground">{secretPath}</code> 至提交时的状态{" "}
+          <code className="font-mono text-foreground">{commitId.substring(0, 8)}</code>。此提交之后的所有更改都将撤销。
         </p>
         <div className="flex items-center gap-2">
           <Checkbox
@@ -162,7 +160,7 @@ export const CommitRestoreView = ({
             isChecked={isDeepRollback}
             onCheckedChange={(checked) => setIsDeepRollback(checked === true)}
           />
-          <Label htmlFor="deep-rollback">Restore all child folders</Label>
+          <Label htmlFor="deep-rollback">恢复所有子文件夹</Label>
           <Tooltip>
             <TooltipTrigger asChild>
               <span className="flex items-center text-muted">
@@ -170,7 +168,7 @@ export const CommitRestoreView = ({
               </span>
             </TooltipTrigger>
             <TooltipContent>
-              Also returns every nested folder to its state at this commit.
+              同时将每个嵌套文件夹恢复到此提交时的状态。
             </TooltipContent>
           </Tooltip>
         </div>
@@ -198,7 +196,7 @@ export const CommitRestoreView = ({
               )}
             </button>
             <div className="border-b border-border px-4 py-2 text-xs text-label">
-              Child folders to restore
+              要恢复的子文件夹
             </div>
             {nestedFolders.map((folder) => (
               <button
@@ -251,17 +249,17 @@ export const CommitRestoreView = ({
                 <EmptyMedia variant="icon">
                   {isError ? <TriangleAlertIcon /> : <GitCommitHorizontalIcon />}
                 </EmptyMedia>
-                <EmptyTitle>{isError ? "Preview Unavailable" : "Nothing To Restore"}</EmptyTitle>
+                <EmptyTitle>{isError ? "预览不可用" : "没有可恢复的内容"}</EmptyTitle>
                 <EmptyDescription>
                   {isError
-                    ? "We could not work out what restoring this commit would change, so restoring is blocked."
-                    : "This folder already matches its state at this commit."}
+                    ? "无法确定恢复此提交将会产生哪些变更，因此已阻止恢复。"
+                    : "此文件夹已与该提交时的状态一致。"}
                 </EmptyDescription>
               </EmptyHeader>
               {isError && (
                 <EmptyContent>
                   <Button variant="outline" size="sm" onClick={() => refetch()}>
-                    Try Again
+                    重试
                   </Button>
                 </EmptyContent>
               )}
@@ -273,13 +271,13 @@ export const CommitRestoreView = ({
       <div className="flex items-end gap-2 border-t border-border p-4">
         <Field className="flex-1">
           <FieldLabel htmlFor="restore-message" size="sm">
-            Restore message
+            恢复消息
           </FieldLabel>
           <Input
             id="restore-message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Why are you restoring this commit?"
+            placeholder="您为什么要恢复此提交？"
             maxLength={MAX_RESTORE_MESSAGE_LENGTH}
           />
         </Field>
@@ -288,23 +286,23 @@ export const CommitRestoreView = ({
           onClick={() => setIsConfirmOpen(true)}
           isDisabled={!message.length || !hasAnyChanges || isPlaceholderData}
         >
-          Restore
+          恢复
         </Button>
       </div>
 
       <AlertDialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Restore Commit {commitId.substring(0, 8)}?</AlertDialogTitle>
+            <AlertDialogTitle>恢复提交 {commitId.substring(0, 8)}?</AlertDialogTitle>
             <AlertDialogDescription>
               {isDeepRollback
-                ? "This returns this folder and every child folder to its state at this commit."
-                : "This returns this folder to its state at this commit."}{" "}
-              Changes made after this commit are permanently removed.
+                ? "此操作会将此文件夹及其所有子文件夹恢复到此提交时的状态。"
+                : "此操作会将此文件夹恢复到此提交时的状态。"}{" "}
+              此提交之后的更改将被永久移除。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             {/* Plain Button, not AlertDialogAction, so the dialog stays open while the
                 restore runs and on failure */}
             <Button
@@ -314,7 +312,7 @@ export const CommitRestoreView = ({
               isPending={isRollingBack}
               onClick={handleRollback}
             >
-              Restore
+              恢复
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

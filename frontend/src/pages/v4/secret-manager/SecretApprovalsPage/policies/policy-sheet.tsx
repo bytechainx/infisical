@@ -318,7 +318,7 @@ const PolicyForm = ({
       autoApproval.rules.some((rule) => !isRuleComplete(rule, autoApprovalCatalog?.connections))
     ) {
       setShowAutoApprovalErrors(true);
-      toast({ tone: "bad", title: "Finish the auto-approval rules before saving" });
+      toast({ tone: "bad", title: "保存前请先完成自动审批规则配置" });
       return;
     }
     try {
@@ -388,9 +388,9 @@ const PolicyForm = ({
       onDone(await listDirectImports(savedChangePolicyId));
     } catch {
       toast({
-        title: "Couldn't list the imports that ignore this policy",
+        title: "无法列出忽略此策略的导入项",
         description:
-          "The policy was saved. Check this path's imports and recreate any that read their source directly."
+          "策略已保存。请检查此路径的导入项，并重建任何直接读取其来源的导入项。"
       });
       onDone();
     }
@@ -405,8 +405,8 @@ const PolicyForm = ({
     const step = values.sequenceApprovers?.[index];
     return (
       <ApproverPicker
-        label={`Approvers for step ${index + 1}`}
-        placeholder="Select approvers"
+        label={`步骤 ${index + 1} 的审批人`}
+        placeholder="选择审批人"
         members={members}
         groups={groups}
         users={step?.user ?? []}
@@ -458,14 +458,14 @@ const PolicyForm = ({
       <SheetContent size="md" pending={isSubmitting}>
         <form noValidate autoComplete="off" onSubmit={handleSubmit(submit)}>
           <SheetHeader>
-            <SheetTitle>{isEdit ? "Edit policy" : "Add policy"}</SheetTitle>
+            <SheetTitle>{isEdit ? "编辑策略" : "添加策略"}</SheetTitle>
           </SheetHeader>
           <SheetBody>
             <Stack gap={24}>
               {approverOptions.isError && (
                 <Alert
                   tone="bad"
-                  title="Couldn't load all approver suggestions"
+                  title="无法加载所有审批人建议"
                   actions={
                     <Button
                       type="button"
@@ -475,11 +475,11 @@ const PolicyForm = ({
                       loading={approverOptions.isFetching}
                       onClick={approverOptions.refetch}
                     >
-                      Retry
+                      重试
                     </Button>
                   }
                 >
-                  You can still enter exact project member emails.
+                  您仍可直接输入项目成员的精确邮箱。
                 </Alert>
               )}
               <Stack gap={16}>
@@ -488,12 +488,12 @@ const PolicyForm = ({
                   name="policyType"
                   render={({ field: { value, onChange } }) => (
                     <Field
-                      label="Policy type"
+                      label="策略类型"
                       help="Change policies govern secret changes in an environment and secret path. Access policies let people without access request it for an environment and secret path."
                       wide
                     >
                       <Select
-                        label="Policy type"
+                        label="策略类型"
                         value={value}
                         disabled={isEdit}
                         options={Object.values(PolicyType).map((type) => ({
@@ -512,7 +512,7 @@ const PolicyForm = ({
                   control={control}
                   name="name"
                   render={({ field, fieldState: { error } }) => (
-                    <Field label="Name" optional error={error?.message} wide>
+                    <Field label="名称" optional error={error?.message} wide>
                       <Input
                         {...field}
                         value={field.value ?? ""}
@@ -537,7 +537,7 @@ const PolicyForm = ({
                               size="xs"
                               onClick={() => field.onChange(suggestedName)}
                             >
-                              Use
+                              使用
                             </Button>
                           ) : undefined
                         }
@@ -549,10 +549,10 @@ const PolicyForm = ({
                   control={control}
                   name="environments"
                   render={({ field: { value, onChange }, fieldState: { error } }) => (
-                    <Field label="Environments" error={error?.message} wide>
+                    <Field label="环境" error={error?.message} wide>
                       <MultiSelect
-                        label="Environments"
-                        placeholder="Select environments"
+                        label="环境"
+                        placeholder="选择环境"
                         searchable
                         invalid={Boolean(error)}
                         options={project.environments.map((env) => ({
@@ -576,7 +576,7 @@ const PolicyForm = ({
                   name="secretPath"
                   render={({ field, fieldState: { error } }) => (
                     <Field
-                      label="Secret path"
+                      label="密钥路径"
                       help={<GlobPatternHelp />}
                       error={error?.message}
                       wide
@@ -600,14 +600,14 @@ const PolicyForm = ({
                       name="maxTimePeriod"
                       render={({ field, fieldState: { error } }) => (
                         <Field
-                          label="Max time period"
+                          label="最长时间段"
                           help="The longest time someone can request access for, such as 1h, 3w or 30d."
                           error={error?.message}
                         >
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder="permanent"
+                            placeholder="永久"
                             invalid={Boolean(error)}
                           />
                         </Field>
@@ -618,14 +618,14 @@ const PolicyForm = ({
                       name="requestExpirationTime"
                       render={({ field, fieldState: { error } }) => (
                         <Field
-                          label="Request expiration"
+                          label="请求过期时间"
                           help="Time before an unapproved request expires, such as 1h, 3d or 72h."
                           error={error?.message}
                         >
                           <Input
                             {...field}
                             value={field.value ?? ""}
-                            placeholder="never expires"
+                            placeholder="永不过期"
                             invalid={Boolean(error)}
                           />
                         </Field>
@@ -638,7 +638,7 @@ const PolicyForm = ({
                     control={control}
                     name="approvals"
                     render={({ field, fieldState: { error } }) => (
-                      <Field label="Min. approvals required" error={error?.message}>
+                      <Field label="所需最少审批数" error={error?.message}>
                         <Input
                           {...field}
                           type="number"
@@ -659,21 +659,21 @@ const PolicyForm = ({
                     name="isDelegated"
                     render={({ field: { value, onChange } }) => (
                       <Field
-                        label="Approval workflow"
+                        label="审批工作流"
                         group
                         wide
                         description={
                           (isLegacy &&
-                            "This policy can't use an external approval system. Create a new policy to use one.") ||
+                            "此策略无法使用外部审批系统。如需使用，请创建新策略。") ||
                           (value
-                            ? "Requests under this policy can't be approved in Infisical."
-                            : "Infisical approvers in this project review requests.")
+                            ? "此策略下的请求无法在 Infisical 中批准。"
+                            : "此项目中的 Infisical 审批人将审核请求。")
                         }
                       >
                         <ToggleGroup
                           type="single"
                           width="full"
-                          aria-label="Approval workflow"
+                          aria-label="审批工作流"
                           value={value ? "external" : "infisical"}
                           onValueChange={(next) => {
                             if (!next) return;
@@ -684,7 +684,7 @@ const PolicyForm = ({
                         >
                           <ToggleGroupItem value="infisical">Infisical</ToggleGroupItem>
                           <ToggleGroupItem value="external" disabled={isLegacy}>
-                            External approval system
+                            外部审批系统
                           </ToggleGroupItem>
                         </ToggleGroup>
                       </Field>
@@ -704,18 +704,18 @@ const PolicyForm = ({
                       {steps.fields.length === 1 ? (
                         <div className={styles.stepSingle}>
                           <Field
-                            label="Approvers"
-                            description="Select members or groups, or type an exact project member email."
+                            label="审批人"
+                            description="选择成员或用户组，或输入精确的项目成员邮箱。"
                             error={stepError(0)}
                           >
                             {stepPicker(0)}
                           </Field>
-                          <Field label="Min. approvals">{minApprovals(0, "Min. approvals")}</Field>
+                          <Field label="最少审批数">{minApprovals(0, "Min. approvals")}</Field>
                         </div>
                       ) : (
                         <Stack gap={8}>
-                          <span className={styles.groupLabel}>Approval steps</span>
-                          <ol className={styles.steps} aria-label="Approval steps">
+                          <span className={styles.groupLabel}>审批步骤</span>
+                          <ol className={styles.steps} aria-label="审批步骤">
                             {steps.fields.map((step, index) => (
                               <li
                                 key={step.id}
@@ -739,8 +739,8 @@ const PolicyForm = ({
                                   size="icon-xs"
                                   iconOnly
                                   draggable
-                                  aria-label={`Reorder step ${index + 1}`}
-                                  title="Drag or use the arrow keys to reorder"
+                                  aria-label={`调整步骤 ${index + 1} 的顺序`}
+                                  title="拖动或使用方向键重新排序"
                                   onDragStart={() => setDragged(index)}
                                   onDragEnd={() => {
                                     setDragged(null);
@@ -759,7 +759,7 @@ const PolicyForm = ({
                                 >
                                   <Icon icon={GripVerticalIcon} />
                                 </Button>
-                                <Badge tone="soft">Step {index + 1}</Badge>
+                                <Badge tone="soft">步骤 {index + 1}</Badge>
                                 <Stack gap={4} className={styles.stepPicker}>
                                   {stepPicker(index)}
                                   {stepError(index) && (
@@ -775,7 +775,7 @@ const PolicyForm = ({
                                   size="icon-xs"
                                   iconOnly
                                   icon="trash"
-                                  aria-label={`Remove step ${index + 1}`}
+                                  aria-label={`移除步骤 ${index + 1}`}
                                   onClick={() => steps.remove(index)}
                                 />
                               </li>
@@ -791,7 +791,7 @@ const PolicyForm = ({
                           icon="plus"
                           onClick={() => steps.append(emptyStep())}
                         >
-                          Add step
+                          添加步骤
                         </Button>
                       </Inline>
                       {errorText(
@@ -812,8 +812,8 @@ const PolicyForm = ({
                     </Stack>
                   ) : (
                     <Field
-                      label="Approvers"
-                      description="Select members or groups, or type an exact project member email."
+                      label="审批人"
+                      description="选择成员或用户组，或输入精确的项目成员邮箱。"
                       error={errorText(
                         errors.userApprovers as { message?: string } | undefined,
                         errors.groupApprovers as { message?: string } | undefined
@@ -821,8 +821,8 @@ const PolicyForm = ({
                       wide
                     >
                       <ApproverPicker
-                        label="Approvers"
-                        placeholder="Select approvers"
+                        label="审批人"
+                        placeholder="选择审批人"
                         members={members}
                         groups={groups}
                         users={values.userApprovers ?? []}
@@ -845,8 +845,8 @@ const PolicyForm = ({
                     render={({ field: { value, onChange } }) => (
                       <Switch
                         layout="row"
-                        label="Self approvals"
-                        description="Approvers can review their own requests."
+                        label="自我审批"
+                        description="审批人可以审核自己的请求。"
                         checked={value}
                         onCheckedChange={onChange}
                       />
@@ -859,8 +859,8 @@ const PolicyForm = ({
                       render={({ field: { value, onChange } }) => (
                         <Switch
                           layout="row"
-                          label="Require approval for imported secrets"
-                          description="Changes to secrets imported into this path need approval."
+                          label="要求对导入的密钥进行审批"
+                          description="对导入到此路径的密钥所做的更改需要审批。"
                           checked={value}
                           onCheckedChange={onChange}
                         />
@@ -874,8 +874,8 @@ const PolicyForm = ({
                       render={({ field: { value, onChange } }) => (
                         <Switch
                           layout="row"
-                          label="Bypass approval for machine identities"
-                          description="Machine identities can change secrets without approval."
+                          label="对机器身份跳过审批"
+                          description="机器身份无需审批即可更改密钥。"
                           checked={value}
                           onCheckedChange={onChange}
                         />
@@ -888,8 +888,8 @@ const PolicyForm = ({
                     render={({ field: { value, onChange } }) => (
                       <Switch
                         layout="row"
-                        label="Bypass approvals"
-                        description="Selected people can bypass this policy in break-glass situations."
+                        label="绕过审批"
+                        description="所选人员可在紧急情况下绕过此策略。"
                         checked={value === EnforcementLevel.Soft}
                         onCheckedChange={(next) =>
                           onChange(next ? EnforcementLevel.Soft : EnforcementLevel.Hard)
@@ -900,7 +900,7 @@ const PolicyForm = ({
                   {values.enforcementLevel === EnforcementLevel.Soft && (
                     <>
                       <Field
-                        label="Bypassers"
+                        label="绕过者"
                         error={errorText(
                           errors.userBypassers as { message?: string } | undefined,
                           errors.groupBypassers as { message?: string } | undefined,
@@ -909,8 +909,8 @@ const PolicyForm = ({
                         wide
                       >
                         <ApproverPicker
-                          label="Bypassers"
-                          placeholder="Select bypassers"
+                          label="绕过者"
+                          placeholder="选择绕过人员"
                           members={members}
                           groups={groups}
                           users={values.userBypassers ?? []}
@@ -928,8 +928,8 @@ const PolicyForm = ({
                       {bypasserCount <= 0 && (
                         <Alert tone="warn">
                           {isAccess && values.allowedSelfApprovals === false
-                            ? "Self approvals are off, so nobody can bypass this policy until you select bypassers."
-                            : "Without specific users or groups, anyone can bypass this policy."}
+                            ? "自我审批已关闭，因此在您选择可绕过人员之前，任何人都无法绕过此策略。"
+                            : "若未指定特定用户或用户组，任何人都可绕过此策略。"}
                         </Alert>
                       )}
                     </>
@@ -939,8 +939,8 @@ const PolicyForm = ({
                       <Separator />
                       <Switch
                         layout="row"
-                        label="Auto-approval"
-                        description="Approve change requests automatically when they pass every condition of a rule. Requests that don't pass wait for the approvers above."
+                        label="自动审批"
+                        description="当更改请求满足某条规则的所有条件时自动批准。未通过的请求将等待上述审批人处理。"
                         checked={isAutoApprovalOn}
                         onCheckedChange={setIsAutoApprovalOn}
                       />
@@ -955,8 +955,7 @@ const PolicyForm = ({
                             requesterOptions={requesterOptions}
                           />
                           <Alert tone="info">
-                            Auto-approval approves the change request but never merges it. The
-                            requester merges it when ready.
+                            自动审批仅批准变更请求，但不会自动合并。请求者需在就绪后自行合并。
                           </Alert>
                         </>
                       )}
@@ -977,11 +976,11 @@ const PolicyForm = ({
                     : undefined
                 }
               >
-                Cancel
+                取消
               </Button>
             </SheetClose>
             <Button type="submit" loading={isSubmitting}>
-              {isEdit ? "Save changes" : "Add policy"}
+              {isEdit ? "保存更改" : "添加策略"}
             </Button>
           </SheetFooter>
         </form>
@@ -993,7 +992,7 @@ const PolicyForm = ({
 const directImportColumns: DataTableColumn<TSecretApprovalPolicyImport>[] = [
   {
     id: "folder",
-    header: "Folder",
+    header: "文件夹",
     primary: true,
     grow: true,
     text: (entry) => `${entry.environment.name} ${entry.secretPath}`,
@@ -1006,7 +1005,7 @@ const directImportColumns: DataTableColumn<TSecretApprovalPolicyImport>[] = [
   },
   {
     id: "source",
-    header: "Imports from",
+    header: "导入自",
     grow: true,
     text: (entry) => `${entry.sourceEnvironment.name} ${entry.sourceSecretPath}`,
     render: (entry) => (
@@ -1028,26 +1027,24 @@ const DirectImportsDialog = ({
   <AlertDialog open onOpenChange={(next) => !next && onClose()}>
     <AlertDialogContent icon="alert">
       <AlertDialogHeader>
-        <AlertDialogTitle>Recreate imports that ignore this policy</AlertDialogTitle>
+        <AlertDialogTitle>重建忽略此策略的导入</AlertDialogTitle>
         <AlertDialogDescription>
           {imports.length === 1
-            ? "This import reads its source directly"
-            : `These ${imports.length} imports read their source directly`}
-          , so changes to their values don&apos;t need approval. Recreate each one as an import that
-          respects approval policies, then delete the old one after the new import&apos;s first
-          change request is merged.
+            ? "此导入直接从源读取数据"
+            : `这些 ${imports.length} 导入直接从其源读取`}
+          ，因此对其值的更改无需审批。请将其重新创建为遵循审批策略的导入项，并在新导入项的首个变更请求合并后删除旧项。
         </AlertDialogDescription>
       </AlertDialogHeader>
       <DataTable
         ghost={false}
-        label="Imports that ignore this policy"
+        label="忽略此策略的导入项"
         rows={imports}
         columns={directImportColumns}
         getRowId={(entry) => entry.id}
         rowLabel={(entry) => `${entry.environment.name} ${entry.secretPath}`}
       />
       <AlertDialogFooter>
-        <AlertDialogAction>Done</AlertDialogAction>
+        <AlertDialogAction>完成</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -1112,7 +1109,7 @@ export const PolicySheet = ({
       )}
       <DiscardChangesAlertDialog
         {...guard.discardDialogProps}
-        description="Your unsaved policy changes will be lost."
+        description="您未保存的策略更改将会丢失。"
       />
     </>
   );

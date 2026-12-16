@@ -12,7 +12,7 @@ export const Route = createFileRoute(
     productType: ProjectType.SecretManager,
     breadcrumbs: [
       {
-        label: "Product Settings"
+        label: "产品设置"
       }
     ]
   })

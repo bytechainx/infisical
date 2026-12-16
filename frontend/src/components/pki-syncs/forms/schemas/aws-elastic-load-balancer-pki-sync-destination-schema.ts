@@ -13,7 +13,7 @@ const AwsElasticLoadBalancerSyncOptionsSchema = z.object({
 });
 
 const AwsElasticLoadBalancerListenerSchema = z.object({
-  listenerArn: z.string().min(1, "Listener ARN is required"),
+  listenerArn: z.string().min(1, "监听器 ARN 为必填项"),
   port: z.number().int().positive(),
   protocol: z.string().min(1)
 });
@@ -24,11 +24,11 @@ export const AwsElasticLoadBalancerPkiSyncDestinationSchema = BasePkiSyncSchema(
   z.object({
     destination: z.literal(PkiSync.AwsElasticLoadBalancer),
     destinationConfig: z.object({
-      region: z.string().min(1, "AWS region is required"),
-      loadBalancerArn: z.string().min(1, "Load Balancer is required"),
+      region: z.string().min(1, "AWS 区域为必填项"),
+      loadBalancerArn: z.string().min(1, "负载均衡器为必填项"),
       listeners: z
         .array(AwsElasticLoadBalancerListenerSchema)
-        .min(1, "At least one listener is required")
+        .min(1, "至少需要一个监听器")
     })
   })
 );
@@ -39,12 +39,12 @@ export const UpdateAwsElasticLoadBalancerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.AwsElasticLoadBalancer),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
-        name: z.string().max(255, "Connection name must be less than 255 characters")
+        id: z.string().uuid("连接 ID 格式无效"),
+        name: z.string().max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

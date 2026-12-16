@@ -145,7 +145,7 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
           createNotification({
             text: members.length
               ? `${addedText}${skipped.length ? `. ${skipped.length} already had access.` : ""}`
-              : `${skipped.length === 1 ? "That user already has" : `All ${skipped.length} already have`} access to this project`,
+              : `${skipped.length === 1 ? "That user already has" : `All ${skipped.length} already have`} 对此项目的访问权限`,
             type: members.length ? "success" : "info"
           });
           handleClose();
@@ -167,12 +167,12 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Users</DialogTitle>
-          <DialogDescription>Add existing members of {currentOrg.name}.</DialogDescription>
+          <DialogTitle>添加用户</DialogTitle>
+          <DialogDescription>添加现有成员，来自 {currentOrg.name}.</DialogDescription>
         </DialogHeader>
 
         <Field>
-          <FieldLabel htmlFor="agent-vault-invite-users">Users</FieldLabel>
+          <FieldLabel htmlFor="agent-vault-invite-users">用户</FieldLabel>
           <FieldContent>
             <Combobox
               id="agent-vault-invite-users"
@@ -183,8 +183,8 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
               onSearchChange={setSearch}
               getOptionValue={(option) => option.value}
               getOptionLabel={(option) => option.label}
-              placeholder="Pick users"
-              searchPlaceholder="Search by name or email..."
+              placeholder="选择用户"
+              searchPlaceholder="按名称或邮箱搜索..."
               searchAriaLabel="Search users"
               emptyMessage={(inputValue) =>
                 inputValue
@@ -197,14 +197,14 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
             />
             {isCandidateListTruncated && (
               <FieldDescription>
-                Search by name or email to find users that are not listed.
+                按名称或邮箱搜索未列出的用户。
               </FieldDescription>
             )}
           </FieldContent>
         </Field>
 
         <Field>
-          <FieldLabel>Product Role</FieldLabel>
+          <FieldLabel>产品角色</FieldLabel>
           <FieldContent>
             <ProductRoleField value={role} onChange={setRole} idPrefix="invite-role" />
           </FieldContent>
@@ -213,7 +213,7 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
         {requesterEmail && requesterStatus.isProjectUser && (
           <Alert variant="danger">
             <AlertDescription>
-              The requested user already has access to this project.
+              所请求的用户已拥有此项目的访问权限。
             </AlertDescription>
           </Alert>
         )}
@@ -222,7 +222,7 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
             {/* AlertDescription is a grid, so a bare text node would land on its own row */}
             <AlertDescription>
               <span>
-                Assign a role to give access to requesting user <b>{requesterStatus.userLabel}</b>.
+                分配角色以向请求用户授予访问权限 <b>{requesterStatus.userLabel}</b>.
               </span>
             </AlertDescription>
           </Alert>
@@ -231,7 +231,7 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
           <Alert>
             <AlertDescription>
               <span>
-                No member of {currentOrg.name} matches <b>{requesterEmail}</b>.
+                无所属成员 {currentOrg.name} 匹配 <b>{requesterEmail}</b>.
               </span>
             </AlertDescription>
           </Alert>
@@ -239,7 +239,7 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="av"
@@ -247,7 +247,7 @@ export const InviteMembersDialog = ({ isOpen, onOpenChange }: Props) => {
             isDisabled={selected.length === 0}
             onClick={handleAdd}
           >
-            Add Users
+            添加用户
           </Button>
         </DialogFooter>
       </DialogContent>

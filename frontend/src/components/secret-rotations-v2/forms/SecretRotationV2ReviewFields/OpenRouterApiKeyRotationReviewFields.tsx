@@ -23,27 +23,27 @@ export const OpenRouterApiKeyRotationReviewFields = () => {
 
   return (
     <>
-      <SecretRotationReviewSection label="Parameters">
-        <ReviewField label="Key Name">{parameters.name}</ReviewField>
+      <SecretRotationReviewSection label="参数">
+        <ReviewField label="密钥名称">{parameters.name}</ReviewField>
         {parameters.workspaceId && (
-          <ReviewField label="Workspace ID">{parameters.workspaceId}</ReviewField>
+          <ReviewField label="工作空间 ID">{parameters.workspaceId}</ReviewField>
         )}
         {parameters.limit != null && (
-          <ReviewField label="Credit Limit">${parameters.limit} USD</ReviewField>
+          <ReviewField label="信用额度">${parameters.limit} USD</ReviewField>
         )}
         {parameters.limitReset && (
-          <ReviewField label="Reset Limit">
+          <ReviewField label="重置限制">
             {LIMIT_RESET_LABELS[parameters.limitReset] || parameters.limitReset}
           </ReviewField>
         )}
         {parameters.includeByokInLimit != null && (
-          <ReviewField label="Include BYOK in limit">
-            {parameters.includeByokInLimit ? "Yes" : "No"}
+          <ReviewField label="将 BYOK 计入限额">
+            {parameters.includeByokInLimit ? "是" : "否"}
           </ReviewField>
         )}
       </SecretRotationReviewSection>
-      <SecretRotationReviewSection label="Secrets Mapping">
-        <ReviewField label="API Key">{apiKey}</ReviewField>
+      <SecretRotationReviewSection label="密钥映射">
+        <ReviewField label="API 密钥">{apiKey}</ReviewField>
       </SecretRotationReviewSection>
     </>
   );

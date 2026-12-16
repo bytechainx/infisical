@@ -56,7 +56,7 @@ export const AccountRecoveryEmailPage = () => {
 
   return (
     <AuthPageLayout variant="focused">
-      <PageTitle title="Account Recovery" />
+      <PageTitle title="账户恢复" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <meta property="og:title" content="Account Recovery in Infisical" />
@@ -70,19 +70,19 @@ export const AccountRecoveryEmailPage = () => {
             <AuthPagePanel>
               <CardHeader className="mb-6 gap-2">
                 <CardTitle className="font-alliance text-2xl font-normal">
-                  Recover your account
+                  恢复您的账户
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <p className="text-sm text-label">
-                  Enter your email to receive recovery instructions.
+                  输入您的邮箱以接收恢复说明。
                 </p>
                 <Input
                   variant="outlined"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   type="email"
-                  placeholder="Enter your email..."
+                  placeholder="输入您的邮箱..."
                   required
                   autoComplete="username"
                   className="h-10"
@@ -106,13 +106,13 @@ export const AccountRecoveryEmailPage = () => {
                   isPending={loading}
                   isDisabled={requiresCaptcha && !captchaToken}
                 >
-                  Continue
+                  继续
                 </Button>
                 <Link
                   to="/login"
                   className="self-center text-sm text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
                 >
-                  Back to login
+                  返回登录
                 </Link>
               </CardContent>
             </AuthPagePanel>
@@ -128,20 +128,19 @@ export const AccountRecoveryEmailPage = () => {
                 <MailCheck className="size-5" strokeWidth={1.75} />
               </div>
               <CardTitle className="justify-center text-center font-alliance text-2xl font-normal">
-                Check your inbox
+                请检查您的收件箱
               </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
               <p className="text-sm text-label">
-                If an account exists for{" "}
-                <span className="font-medium text-foreground">{email}</span>, you&apos;ll receive
-                recovery instructions shortly.
+                如果存在对应账户{" "}
+                <span className="font-medium text-foreground">{email}</span>，您很快就会收到恢复说明。
               </p>
               <Link
                 to="/login"
                 className="self-center text-sm text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
               >
-                Back to login
+                返回登录
               </Link>
             </CardContent>
           </AuthPagePanel>

@@ -12,12 +12,12 @@ export const AwsSecretsManagerPkiSyncDestinationSection = ({ pkiSync }: Props) =
   return (
     <>
       <Detail>
-        <DetailLabel>AWS Region</DetailLabel>
+        <DetailLabel>AWS 区域</DetailLabel>
         <DetailValue>{destinationConfig.region || "us-east-1"}</DetailValue>
       </Detail>
       {destinationConfig.keyId && (
         <Detail>
-          <DetailLabel>KMS Key</DetailLabel>
+          <DetailLabel>KMS 密钥</DetailLabel>
           <DetailValue>{destinationConfig.keyId}</DetailValue>
         </Detail>
       )}

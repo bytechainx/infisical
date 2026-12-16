@@ -8,9 +8,9 @@ export const QoverySyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Qovery),
     destinationConfig: z.object({
-      organizationId: z.string().trim().min(1, "Organization required"),
+      organizationId: z.string().trim().min(1, "组织为必填项"),
       organizationName: z.string().trim().optional(),
-      projectId: z.string().trim().min(1, "Project required"),
+      projectId: z.string().trim().min(1, "项目为必填项"),
       projectName: z.string().trim().optional(),
       // Optional: when set the sync targets the environment, otherwise the project.
       environmentId: z.string().trim().optional(),

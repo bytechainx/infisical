@@ -70,7 +70,7 @@ export const HostStep = ({ form }: Props) => {
         render={({ field, fieldState: { error } }) => (
           <Field>
             <FieldLabel>
-              Gateway <span className="text-danger">*</span>
+              网关 <span className="text-danger">*</span>
             </FieldLabel>
             <FieldContent>
               <GatewayPicker
@@ -78,7 +78,7 @@ export const HostStep = ({ form }: Props) => {
                 value={toGatewayPickerValue(field.value)}
                 onChange={(next) => field.onChange(fromGatewayPickerValue(next))}
                 filterGateway={isHsmCapableGateway}
-                placeholder="Select a Gateway or Gateway Pool..."
+                placeholder="选择网关或网关池..."
                 isError={Boolean(error)}
               />
               <FieldDescription>
@@ -89,10 +89,9 @@ export const HostStep = ({ form }: Props) => {
                   rel="noreferrer"
                   className="underline"
                 >
-                  Gateway
+                  网关
                 </a>{" "}
-                is a lightweight agent that performs HSM operations on Infisical&apos;s behalf. It
-                runs inside your network and handles the communication with your HSM.
+                是一个轻量级代理，可代表 Infisical 执行 HSM 操作。它运行在您的网络内部，负责处理与您的 HSM 之间的通信。
               </FieldDescription>
               <FieldError errors={[error]} />
             </FieldContent>
@@ -106,17 +105,16 @@ export const HostStep = ({ form }: Props) => {
             <ServerIcon className="mt-0.5 size-4 shrink-0 text-muted" />
             {isPoolRequired ? (
               <div className="min-w-0 flex-1 space-y-2 text-sm">
-                <p className="font-medium text-foreground">No gateway pools exist yet</p>
+                <p className="font-medium text-foreground">尚未创建任何网关池</p>
                 <p className="text-muted">
-                  Your organization requires HSM Connectors to connect through a gateway pool. Add
-                  Gateways with PKCS#11 support to a pool, then come back to select it.{" "}
+                  您的组织要求 HSM 连接器通过网关池进行连接。请将支持 PKCS#11 的网关添加到网关池中，然后返回选择。{" "}
                   <Link
                     to="/organizations/$orgId/networking"
                     params={{ orgId: orgId ?? "" }}
                     search={{ selectedTab: "gateways", gatewayView: "gateway-pools" }}
                     className="text-project hover:underline"
                   >
-                    Create a pool in Networking
+                    在网络中创建池
                   </Link>
                   .
                 </p>
@@ -124,18 +122,17 @@ export const HostStep = ({ form }: Props) => {
             ) : (
               <div className="min-w-0 flex-1 space-y-2 text-sm">
                 <p className="font-medium text-foreground">
-                  No Gateways are connected to an HSM yet
+                  暂无网关连接到 HSM
                 </p>
                 <p className="text-muted">
-                  A Gateway with PKCS#11 support must be running on a machine that can reach your
-                  HSM. This is set up by someone with network and infrastructure access.{" "}
+                  必须在能够访问您 HSM 的机器上运行支持 PKCS#11 的网关。此操作需由具备网络和基础设施访问权限的人员进行配置。{" "}
                   <a
                     href="https://infisical.com/docs/documentation/platform/pki/settings/hsm-connectors"
                     target="_blank"
                     rel="noreferrer"
                     className="text-project hover:underline"
                   >
-                    Read the HSM Connectors setup guide
+                    阅读 HSM 连接器设置指南
                   </a>
                   .
                 </p>

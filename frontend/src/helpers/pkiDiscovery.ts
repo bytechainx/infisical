@@ -7,24 +7,24 @@ export const PKI_DISCOVERY_TYPE_MAP: Record<
   [PkiDiscoveryType.Network]: {
     name: "Network",
     category: "Network",
-    description: "Scan domains and IP ranges for certificates served on TLS ports."
+    description: "扫描域名和 IP 范围，以发现 TLS 端口上提供的证书。"
   },
   [PkiDiscoveryType.LinuxServer]: {
     name: "Linux Server",
     category: "Infrastructure",
-    description: "Log in over SSH and read the certificate files on a Linux server.",
+    description: "通过 SSH 登录并读取 Linux 服务器上的证书文件。",
     image: "SSH.png"
   },
   [PkiDiscoveryType.WindowsServer]: {
     name: "Windows Server",
     category: "Infrastructure",
-    description: "Connect over WinRM and read the certificates in the Windows certificate store.",
+    description: "通过 WinRM 连接并读取 Windows 证书存储中的证书。",
     image: "Windows.png"
   },
   [PkiDiscoveryType.Kubernetes]: {
     name: "Kubernetes",
     category: "Infrastructure",
-    description: "Connect through a Gateway and read the certificates in a cluster's TLS secrets.",
+    description: "通过网关连接并读取集群 TLS 密钥中的证书。",
     image: "Kubernetes.png"
   }
 };

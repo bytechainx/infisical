@@ -8,15 +8,15 @@ export const OauthApplicationsPage = () => {
 
   return (
     <>
-      <PageTitle title="OAuth Applications" />
+      <PageTitle title="OAuth 应用" />
       <link rel="icon" href="/infisical.ico" />
       <meta property="og:image" content="/images/message.png" />
       <div className="flex w-full justify-center bg-page text-foreground-inverse">
         <div className="flex w-full max-w-8xl flex-col">
           <PageHeader
             scope={isSubOrganization ? "namespace" : "org"}
-            title="OAuth Applications"
-            description="Control how external platforms access Infisical on behalf of your users via OAuth 2.0."
+            title="OAuth 应用"
+            description="控制外部平台如何通过 OAuth 2.0 代表您的用户访问 Infisical。"
           />
           <OrgOauthClientsTab />
         </div>

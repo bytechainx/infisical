@@ -61,14 +61,14 @@ export const CodefreshAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Codefresh Integration" />
+      <PageTitle title="授权 Codefresh 集成" />
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Codefresh Integration</CardTitle>
+          <CardTitle>Codefresh 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="codefresh-codefresh-api-key">Codefresh API Key</FieldLabel>
+            <FieldLabel htmlFor="codefresh-codefresh-api-key">Codefresh API 密钥</FieldLabel>
             <Input
               placeholder=""
               value={apiKey}
@@ -86,7 +86,7 @@ export const CodefreshAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="outline">
-            Connect to Codefresh
+            连接到 Codefresh
           </Button>
         </CardFooter>
       </Card>

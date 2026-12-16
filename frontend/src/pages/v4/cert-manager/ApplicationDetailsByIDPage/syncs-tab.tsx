@@ -93,7 +93,7 @@ export const SyncsTab = ({
       disabledReason={canCreate ? undefined : RESTRICTED}
       onClick={addSync}
     >
-      Add sync
+      添加同步
     </Button>
   );
 
@@ -115,14 +115,14 @@ export const SyncsTab = ({
         isPending={isPending}
         error={error}
         fromApplication={application.name}
-        label={`Certificate syncs in ${application.name}`}
+        label={`${application.name} 中的证书同步`}
         actions={addButton("accent")}
         empty={
           <EmptyState
             size="sm"
             media="bare"
             icon="sync"
-            title="No certificate syncs yet"
+            title="暂无证书同步"
             actions={addButton("outline")}
           />
         }

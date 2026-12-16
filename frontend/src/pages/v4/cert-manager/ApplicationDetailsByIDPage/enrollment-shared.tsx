@@ -68,22 +68,21 @@ const DisableMethodButton = ({
   return (
     <>
       <Button variant="danger-ghost" disabledReason={disabledReason} onClick={() => setOpen(true)}>
-        Disable {label}
+        禁用 {label}
       </Button>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent tone="danger" icon="alert" pending={pending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Disable {title}?</AlertDialogTitle>
+            <AlertDialogTitle>禁用 {title}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Clients using {label} with this profile through this application can no longer request
-              certificates. Certificates already issued stay valid.
+              使用以下项的客户端 {label} 将无法再通过此应用使用该配置文件申请证书。已签发的证书仍然有效。
               {consequence && ` ${consequence}`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="destructive" loading={pending} onClick={confirm}>
-              Disable
+              禁用
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -128,7 +127,7 @@ export const EnrollmentFooter = ({
             loading={pending}
             disabledReason={configured && !dirty ? "No changes to save" : undefined}
           >
-            {configured ? "Save changes" : `Enable ${METHOD_LABELS[method]}`}
+            {configured ? "保存更改" : `启用 ${METHOD_LABELS[method]}`}
           </Button>
         )}
         <Button
@@ -136,7 +135,7 @@ export const EnrollmentFooter = ({
           disabledReason={busy ? "Wait for the save to finish" : undefined}
           onClick={onCancel}
         >
-          {formId ? "Cancel" : "Close"}
+          {formId ? "取消" : "关闭"}
         </Button>
       </Inline>
       {configured && (

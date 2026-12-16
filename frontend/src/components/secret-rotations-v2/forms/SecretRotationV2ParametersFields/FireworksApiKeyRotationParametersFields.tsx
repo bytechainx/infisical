@@ -39,9 +39,9 @@ export const FireworksApiKeyRotationParametersFields = () => {
         <Field data-invalid={Boolean(error)}>
           <FieldLabelWithTooltip
             htmlFor="fireworks-service-account"
-            tooltip="The Fireworks service account to create the API key for"
+            tooltip="要为其创建 API 密钥的 Fireworks 服务账户"
           >
-            Service Account
+            服务账户
           </FieldLabelWithTooltip>
           <Combobox
             id="fireworks-service-account"
@@ -52,7 +52,7 @@ export const FireworksApiKeyRotationParametersFields = () => {
             onValueChange={(selected) => onChange(getUserId(selected.name))}
             isClearable={false}
             options={serviceAccounts}
-            placeholder="Select a service account..."
+            placeholder="选择服务账户..."
             getOptionLabel={(option) => `${option.displayName} (${getUserId(option.name)})`}
             getOptionValue={(option) => getUserId(option.name)}
             renderOption={formatServiceAccountLabel}

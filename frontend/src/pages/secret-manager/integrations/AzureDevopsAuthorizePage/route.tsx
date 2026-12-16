@@ -13,7 +13,7 @@ export const Route = createFileRoute(
       breadcrumbs: [
         ...context.breadcrumbs,
         {
-          label: "Integrations",
+          label: "集成",
           link: linkOptions({
             to: "/organizations/$orgId/projects/secret-management/$projectId/integrations",
             params,
@@ -23,7 +23,7 @@ export const Route = createFileRoute(
           })
         },
         {
-          label: "Azure Devops"
+          label: "Azure DevOps"
         }
       ]
     };

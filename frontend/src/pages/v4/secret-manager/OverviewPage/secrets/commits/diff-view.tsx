@@ -49,7 +49,7 @@ const diffVariant = (changed: boolean, isOldVersion: boolean) => {
 };
 
 function None() {
-  return <span className={styles.none}>None</span>;
+  return <span className={styles.none}>无</span>;
 }
 
 function TextDiff({
@@ -243,17 +243,15 @@ function SecretValue({
       <span className={styles.boxAction}>
         {isHidden ? (
           <Tooltip
-            content={`You do not have access to view the ${
-              isOldVersion ? "old" : "new"
-            } secret value.`}
+            content={`您无权查看 ${isOldVersion ? "old" : "new"} 密钥的值。`}
           >
             <span className={styles.hiddenMark}>
-              <Icon icon={EyeOffIcon} size="var(--cipher-size-icon-small)" label="Value hidden" />
+              <Icon icon={EyeOffIcon} size="var(--cipher-size-icon-small)" label="值已隐藏" />
             </span>
           </Tooltip>
         ) : (
           <ActionButton
-            label={visible ? "Hide value" : "Reveal value"}
+            label={visible ? "隐藏值" : "显示值"}
             name="eye"
             onClick={() => setVisible(!visible)}
           />
@@ -317,9 +315,9 @@ function MetadataDiff({
           <span key={entry.key} className={styles.pair}>
             <Badge tone={keyChanged ? tone : "soft"}>
               {entry.isEncrypted && (
-                <Tooltip content="This value is encrypted">
+                <Tooltip content="此值已加密">
                   <span className={styles.hiddenMark}>
-                    <Icon name="lock" size="var(--cipher-size-icon-caption)" label="Encrypted" />
+                    <Icon name="lock" size="var(--cipher-size-icon-caption)" label="已加密" />
                   </span>
                 </Tooltip>
               )}
@@ -361,14 +359,14 @@ export function DiffPanes({
   newPaneBadge?: ReactNode;
 }) {
   const renderFields = (side: "previous" | "next") => {
-    if (!fields.length) return <span className={styles.none}>No property changes.</span>;
+    if (!fields.length) return <span className={styles.none}>无属性更改。</span>;
     return fields.map((field) => (
       <div key={field.key} className={styles.field}>
         <span className={styles.fieldLabel}>
           {field.label}
           {showChangedMarkers && field.hasChanges && (
             <Badge tone="warn" size="sm">
-              Changed
+              已变更
             </Badge>
           )}
         </span>
@@ -389,12 +387,12 @@ export function DiffPanes({
     <div className={styles.panes}>
       <div className={styles.paneRow}>
         <div className={styles.pane}>
-          <span className={styles.paneTitle}>{`Previous ${resourceLabel}`}</span>
+          <span className={styles.paneTitle}>{`上一个 ${resourceLabel}`}</span>
           {renderFields("previous")}
         </div>
         <div className={styles.pane}>
           <span className={styles.paneHead}>
-            <span className={styles.paneTitle}>{`New ${resourceLabel}`}</span>
+            <span className={styles.paneTitle}>{`新建 ${resourceLabel}`}</span>
             {newPaneBadge}
           </span>
           {renderFields("next")}
@@ -507,7 +505,7 @@ export function SecretDiffView({
             tone="bad"
           >
             <Icon name="alert" />
-            Redacted version
+            已脱敏版本
           </Badge>
         )
       }
@@ -652,9 +650,9 @@ function VersionTitle({ item }: { item: DiffViewItem }) {
   const isSecret = item.type === "secret";
   const name = isSecret ? item.secretKey || "Unnamed secret" : item.folderName || "Unnamed folder";
   let badge: { tone: "bad" | "ok" | "warn"; label: string } | undefined;
-  if (item.isDeleted) badge = { tone: "bad", label: "Deleted" };
-  else if (item.isAdded) badge = { tone: "ok", label: "Added" };
-  else if (item.isUpdated) badge = { tone: "warn", label: "Updated" };
+  if (item.isDeleted) badge = { tone: "bad", label: "已删除" };
+  else if (item.isAdded) badge = { tone: "ok", label: "已添加" };
+  else if (item.isUpdated) badge = { tone: "warn", label: "已更新" };
   return (
     <span className={styles.cardTitle}>
       <Icon
@@ -726,7 +724,7 @@ export function SecretVersionDiffView({
 }) {
   const [viewed, setViewed] = useState(false);
   const [internalValue, setInternalValue] = useState(isCollapsed ? "" : item.id);
-  if (!item.versions?.length) return <div className={styles.noDetails}>No details available</div>;
+  if (!item.versions?.length) return <div className={styles.noDetails}>暂无可用详情</div>;
   const resolved = resolveVersions(item, item.versions);
   if (!resolved) return null;
   const { operationType, oldVersion, newVersion } = resolved;
@@ -751,7 +749,7 @@ export function SecretVersionDiffView({
             {!customHeader && showViewed && (
               <span className={styles.viewed}>
                 <Checkbox
-                  label="Viewed"
+                  label="已查看"
                   checked={viewed}
                   onChange={(checked) => {
                     setViewed(checked);
@@ -761,7 +759,7 @@ export function SecretVersionDiffView({
               </span>
             )}
             {!customHeader && onDiscard && (
-              <ActionButton label="Discard change" name="trash" onClick={onDiscard} />
+              <ActionButton label="放弃更改" name="trash" onClick={onDiscard} />
             )}
           </div>
         )}

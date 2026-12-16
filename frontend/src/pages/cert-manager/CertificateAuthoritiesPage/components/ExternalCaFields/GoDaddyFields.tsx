@@ -31,10 +31,10 @@ export const GoDaddyFields = ({ control, availableConnections, isPending }: Prop
     <AppConnectionSelectField
       control={control}
       name="configuration.godaddyConnection"
-      label="GoDaddy Connection"
+      label="GoDaddy 连接"
       options={availableConnections}
       isLoading={isPending}
-      tooltip="GoDaddy App Connection provides the API key and secret used to place certificate orders."
+      tooltip="GoDaddy 应用连接提供用于下达证书订单的 API Key 和密钥。"
     />
     <Controller
       control={control}
@@ -43,13 +43,13 @@ export const GoDaddyFields = ({ control, availableConnections, isPending }: Prop
       render={({ field: { value, onChange }, fieldState: { error } }) => (
         <Field className="mb-4">
           <FieldLabel>
-            Product <span className="text-danger">*</span>
+            产品 <span className="text-danger">*</span>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Info />
               </TooltipTrigger>
               <TooltipContent className="max-w-sm">
-                Domain Validated SSL product to use for issuance.
+                用于签发的域名验证（DV）SSL 产品。
               </TooltipContent>
             </Tooltip>
           </FieldLabel>

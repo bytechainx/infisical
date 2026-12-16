@@ -8,13 +8,13 @@ const PAN_OS_OBJECT_NAME_REGEX = /^[A-Za-z0-9 ._-]+$/;
 
 const panOsObjectNameSchema = (field: string) =>
   z
-    .string({ required_error: `${field} is required` })
+    .string({ required_error: `${field} 为必填项` })
     .trim()
-    .min(1, `${field} is required`)
-    .max(63, `${field} cannot exceed 63 characters`)
+    .min(1, `${field} 为必填项`)
+    .max(63, `${field} 不能超过 63 个字符`)
     .regex(
       PAN_OS_OBJECT_NAME_REGEX,
-      `${field} can only contain letters, numbers, spaces, periods, hyphens, and underscores`
+      `${field} 只能包含字母、数字、空格、句点、连字符和下划线`
     );
 
 const PaloAltoNetworksSyncOptionsSchema = z.object({
@@ -23,7 +23,7 @@ const PaloAltoNetworksSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (val) => {
         const allowedOptionalPlaceholders = [
@@ -57,7 +57,7 @@ const PaloAltoNetworksSyncOptionsSchema = z.object({
       },
       {
         message:
-          "Certificate name schema must be at most 31 characters once placeholders are filled in ({{shortCertificateId}} counts as 22). Outside placeholders, use only letters, numbers, hyphens (-), and underscores (_)."
+          "填充占位符后，证书名称模式的长度不得超过 31 个字符（{{shortCertificateId}} 按 22 个字符计算）。除占位符外，仅可使用字母、数字、连字符 (-) 和下划线 (_)。"
       }
     )
 });
@@ -111,15 +111,15 @@ const buildPaloAltoNetworksDestinationSchemas = <
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(destination),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

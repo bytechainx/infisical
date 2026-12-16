@@ -21,7 +21,7 @@ export const PkiSyncDetailsFields = () => {
         name="name"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
-            <FieldLabel>Name</FieldLabel>
+            <FieldLabel>名称</FieldLabel>
             <Input
               value={value ?? ""}
               onChange={onChange}
@@ -30,7 +30,7 @@ export const PkiSyncDetailsFields = () => {
               autoComplete="off"
               name="pki-sync-name"
             />
-            {!error?.message && <FieldDescription>Must be slug-friendly.</FieldDescription>}
+            {!error?.message && <FieldDescription>必须符合 slug 格式要求。</FieldDescription>}
             <FieldError errors={[error]} />
           </Field>
         )}
@@ -41,12 +41,12 @@ export const PkiSyncDetailsFields = () => {
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <Field className="mb-4">
             <FieldLabel>
-              Description <span className="text-muted">(optional)</span>
+              描述 <span className="text-muted">（可选）</span>
             </FieldLabel>
             <TextArea
               value={value ?? ""}
               onChange={onChange}
-              placeholder="Describe the purpose of this sync..."
+              placeholder="描述此同步的用途..."
               className="resize-none"
               rows={4}
               isError={Boolean(error)}

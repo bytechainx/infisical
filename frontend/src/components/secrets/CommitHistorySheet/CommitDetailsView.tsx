@@ -118,8 +118,8 @@ export const CommitDetailsView = ({
     return (
       <>
         <SheetHeader className="gap-3">
-          <CommitSheetBackLink label="Commit History" onClick={onBack} />
-          <SheetTitle className="sr-only">Commit Details</SheetTitle>
+          <CommitSheetBackLink label="提交历史" onClick={onBack} />
+          <SheetTitle className="sr-only">提交详情</SheetTitle>
           <CommitDetailsHeaderSkeleton />
         </SheetHeader>
         <CommitCardsSkeleton />
@@ -135,8 +135,8 @@ export const CommitDetailsView = ({
     return (
       <>
         <SheetHeader>
-          <CommitSheetBackLink label="Commit History" onClick={onBack} />
-          <SheetTitle className="sr-only">Commit Details</SheetTitle>
+          <CommitSheetBackLink label="提交历史" onClick={onBack} />
+          <SheetTitle className="sr-only">提交详情</SheetTitle>
         </SheetHeader>
         <div className="flex min-h-0 flex-1 p-4">
           <Empty>
@@ -144,17 +144,17 @@ export const CommitDetailsView = ({
               <EmptyMedia variant="icon">
                 {isMissing ? <GitCommitHorizontalIcon /> : <TriangleAlertIcon />}
               </EmptyMedia>
-              <EmptyTitle>{isMissing ? "Commit Not Found" : "Unable To Load Commit"}</EmptyTitle>
+              <EmptyTitle>{isMissing ? "未找到提交" : "无法加载提交"}</EmptyTitle>
               <EmptyDescription>
                 {isMissing
-                  ? "This commit is no longer part of this folder's history."
-                  : "Something went wrong loading the changes in this commit."}
+                  ? "此提交已不再属于此文件夹的历史记录。"
+                  : "加载此提交中的更改时出错。"}
               </EmptyDescription>
             </EmptyHeader>
             {!isMissing && (
               <EmptyContent>
                 <Button variant="outline" size="sm" onClick={() => refetch()}>
-                  Try Again
+                  重试
                 </Button>
               </EmptyContent>
             )}
@@ -213,13 +213,13 @@ export const CommitDetailsView = ({
   return (
     <>
       <SheetHeader className="gap-3">
-        <CommitSheetBackLink label="Commit History" onClick={onBack} />
-        <SheetTitle className="sr-only">Commit Details</SheetTitle>
+        <CommitSheetBackLink label="提交历史" onClick={onBack} />
+        <SheetTitle className="sr-only">提交详情</SheetTitle>
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1">
             <div className="flex min-w-0 items-center gap-2">
               <h2 className="truncate text-lg font-normal text-foreground">
-                {commit.message || <span className="text-muted italic">No message</span>}
+                {commit.message || <span className="text-muted italic">无消息</span>}
               </h2>
             </div>
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-accent">
@@ -232,7 +232,7 @@ export const CommitDetailsView = ({
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>
-                    Generated automatically by the platform as part of an automated event.
+                    由平台作为自动化事件的一部分自动生成。
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -261,7 +261,7 @@ export const CommitDetailsView = ({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm" isDisabled={!isAllowed}>
-                    Restore Options
+                    恢复选项
                     <ChevronDownIcon />
                   </Button>
                 </DropdownMenuTrigger>
@@ -269,11 +269,10 @@ export const CommitDetailsView = ({
                   {!commit.isLatest && (
                     <DropdownMenuItem onClick={onGoToRestore} className="flex-col items-start">
                       <span className="text-sm font-medium text-foreground">
-                        Roll Back to This Commit
+                        回滚到此提交
                       </span>
                       <span className="text-xs leading-snug whitespace-normal text-accent">
-                        Return this folder to its exact state at this commit, discarding every
-                        change made after it.
+                        将此文件夹恢复至此提交时的精确状态，并丢弃此后所做的全部更改。
                       </span>
                     </DropdownMenuItem>
                   )}
@@ -281,9 +280,9 @@ export const CommitDetailsView = ({
                     onClick={() => setIsRevertOpen(true)}
                     className="flex-col items-start"
                   >
-                    <span className="text-sm font-medium text-foreground">Revert Changes</span>
+                    <span className="text-sm font-medium text-foreground">还原更改</span>
                     <span className="text-xs leading-snug whitespace-normal text-accent">
-                      Restore the previous version of the resources this commit touched.
+                      恢复此提交所涉及资源的上一版本。
                     </span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -296,7 +295,7 @@ export const CommitDetailsView = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm text-foreground">
-                {changes.length} {changes.length === 1 ? "resource" : "resources"} changed
+                {changes.length} {changes.length === 1 ? "资源" : "资源"} 已变更
               </span>
               <CommitChangeSummaryText summary={summary} showLabels />
             </div>
@@ -313,7 +312,7 @@ export const CommitDetailsView = ({
               }
             >
               {isEveryFullState ? <MinimizeIcon /> : <MaximizeIcon />}
-              {isEveryFullState ? "Collapse all to summary" : "Expand all to full state"}
+              {isEveryFullState ? "全部折叠为摘要" : "全部展开至完整状态"}
             </Button>
           </div>
         )}
@@ -341,7 +340,7 @@ export const CommitDetailsView = ({
               <EmptyMedia variant="icon">
                 <GitCommitHorizontalIcon />
               </EmptyMedia>
-              <EmptyTitle>No Changes Found</EmptyTitle>
+              <EmptyTitle>未发现任何更改</EmptyTitle>
             </EmptyHeader>
           </Empty>
         )}
@@ -355,15 +354,14 @@ export const CommitDetailsView = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Revert Changes</AlertDialogTitle>
+            <AlertDialogTitle>还原更改</AlertDialogTitle>
             <AlertDialogDescription>
-              This undoes every change made in this commit by restoring the previous version of the
-              resources it touched.
+              此操作将通过恢复所涉及资源的先前版本，撤销此提交中的所有更改。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -371,7 +369,7 @@ export const CommitDetailsView = ({
                 handleRevert();
               }}
             >
-              Revert Changes
+              还原更改
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

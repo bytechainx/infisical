@@ -126,32 +126,28 @@ export const SecretSyncPreserveFolderStructureField = ({
           render={({ field: { value, onChange } }) => (
             <Field orientation="horizontal">
               <FieldContent>
-                <Label htmlFor="preserveFolderStructure">Preserve folder structure</Label>
+                <Label htmlFor="preserveFolderStructure">保留文件夹结构</Label>
                 {destination === SecretSync.AWSParameterStore ? (
                   <FieldDescription>
-                    Recreate the Infisical folder tree under <Code>{destinationPrefix}</Code>, so{" "}
+                    在以下路径下重建 Infisical 文件夹树： <Code>{destinationPrefix}</Code>，因此{" "}
                     <Code>
                       {sourceRoot}/{exampleFolder}
                     </Code>{" "}
-                    becomes{" "}
+                    变为{" "}
                     <Code>
                       {destinationPrefix}
                       {exampleFolder}
                     </Code>{" "}
-                    and duplicate keys never collide. Turn off to write every key directly at{" "}
-                    <Code>{destinationPrefix}</Code>, where each key name must be unique across
-                    folders.
+                    且重复的键名不会冲突。关闭后将把所有键直接写入{" "}
+                    <Code>{destinationPrefix}</Code>，其中每个键名在各文件夹之间必须唯一。
                   </FieldDescription>
                 ) : (
                   <FieldDescription>
-                    Prefix each secret&apos;s name with its folder, so{" "}
+                    为每个密钥名称添加其文件夹前缀，以便{" "}
                     <Code>
                       {sourceRoot}/{exampleFolder}/API_KEY
                     </Code>{" "}
-                    becomes <Code>/{exampleFolder}/API_KEY</Code> and duplicate keys never collide.
-                    Secrets directly in <Code>{sourceRoot || "/"}</Code> keep their name. Turn off
-                    to name each secret by its key alone, where each key name must be unique across
-                    folders.
+                    变为 <Code>/{exampleFolder}/API_KEY</Code> 且重复的键名不会冲突。直接位于 <Code>{sourceRoot || "/"}</Code> 保留其名称。关闭此选项则仅按键名命名每个密钥，此时每个键名在所有文件夹中必须唯一。
                   </FieldDescription>
                 )}
               </FieldContent>
@@ -169,11 +165,11 @@ export const SecretSyncPreserveFolderStructureField = ({
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs text-label">
-              How secret paths map from Infisical to {destinationName}
+              密钥路径从 Infisical 映射至 {destinationName}
             </p>
             <p className="text-xs text-muted">
-              {keyCount} {keyCount === 1 ? "key" : "keys"} · {pathCount}{" "}
-              {pathCount === 1 ? "path" : "paths"}
+              {keyCount} {keyCount === 1 ? "密钥" : "密钥"} · {pathCount}{" "}
+              {pathCount === 1 ? "路径" : "路径"}
             </p>
           </div>
           <div className="overflow-hidden rounded-md border border-border text-sm">
@@ -197,20 +193,20 @@ export const SecretSyncPreserveFolderStructureField = ({
                     className="justify-self-end"
                     variant={preserveFolderStructure ? "success" : "danger"}
                   >
-                    {preserveFolderStructure ? "No Collision" : "Collision"}
+                    {preserveFolderStructure ? "无冲突" : "冲突"}
                   </Badge>
                 )}
               </div>
             ))}
             {rows.length > MAX_DISPLAYED_ROWS && (
               <p className="border-b border-border px-4 py-2 text-xs text-muted last:border-b-0">
-                and {rows.length - MAX_DISPLAYED_ROWS} more
+                和 {rows.length - MAX_DISPLAYED_ROWS} 更多
               </p>
             )}
             {preserveFolderStructure && (
               <p className="flex items-center gap-2 px-4 py-2.5 text-xs text-label">
                 <CircleCheck className="size-4 shrink-0 text-success" />
-                The folder tree is recreated one-to-one, so duplicate keys never collide.
+                文件夹树将一对一重建，因此重复的密钥名称绝不会冲突。
               </p>
             )}
           </div>
@@ -221,8 +217,8 @@ export const SecretSyncPreserveFolderStructureField = ({
           conflicts={conflicts}
           description={
             canPreserve
-              ? "With the folder structure flattened, each name can be used only once. Turn on Preserve folder structure to keep each secret at its own path, or rename or move one secret in each pair."
-              : "Many-to-one mapping writes every secret into one AWS secret, so each name can be used only once. Switch to one-to-one mapping and turn on Preserve folder structure, or rename or move one secret in each pair."
+              ? "扁平化文件夹结构后，每个名称只能使用一次。请开启“保留文件夹结构”以将每个密钥保留在各自路径下，或重命名、移动每对冲突密钥中的一个。"
+              : "多对一映射会将所有密钥写入同一个 AWS 密钥中，因此每个名称只能使用一次。请切换为一对一映射并开启“保留文件夹结构”，或者重命名或移动每对冲突密钥中的一个。"
           }
         />
       )}

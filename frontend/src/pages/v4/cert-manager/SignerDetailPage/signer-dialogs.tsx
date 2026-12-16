@@ -65,10 +65,9 @@ export const ExportSignerCertificateDialog = ({
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Export certificate</DialogTitle>
+          <DialogTitle>导出证书</DialogTitle>
           <DialogDescription>
-            The signer&apos;s public certificate. The private key never leaves the server and
-            isn&apos;t included.
+            签名者的公钥证书。私钥绝不会离开服务器，且不包含在内。
           </DialogDescription>
         </DialogHeader>
         {isPending || !data ? (
@@ -79,19 +78,19 @@ export const ExportSignerCertificateDialog = ({
         ) : (
           <Stack gap={16}>
             <Snippet
-              label="Serial number"
+              label="序列号"
               copyLabel="Copy serial number"
               value={data.serialNumber || "None"}
               copyable
             />
             <CodeBlock
-              label="Certificate body"
+              label="证书正文"
               code={data.certificatePem}
               copyable
               copyLabel="Copy PEM"
               actions={
                 <Button variant="ghost" size="sm" icon="download" onClick={download}>
-                  Download
+                  下载
                 </Button>
               }
             />
@@ -99,7 +98,7 @@ export const ExportSignerCertificateDialog = ({
         )}
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Close
+            关闭
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -123,21 +122,20 @@ export const DeleteSignerDialog = ({
   const nextDigicertOrderId = getNextDigicertOrderId(signer);
   return (
     <AlertDialog open={open} onOpenChange={(next) => !next && !pending && onClose()}>
-      <AlertDialogContent tone="danger" confirmText="delete" pending={pending}>
+      <AlertDialogContent tone="danger" confirmText="删除" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete ${signer.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`删除 ${signer.name}？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            This removes the signer, its policy, members, requests and signing history. The
-            certificate is kept for audit, but signing stops immediately.
+            此操作将移除该签名者及其策略、成员、请求和签名历史记录。证书将保留用于审计，但签名将立即停止。
             {signer.caType === CaType.DIGICERT &&
-              " It also revokes the certificate on DigiCert, so it can't sign anywhere. Other certificates on the same order stay valid."}
+              "这也会在 DigiCert 上吊销该证书，使其无法在任何地方用于签名。同一订单中的其他证书仍保持有效。"}
             {signer.caType === CaType.DIGICERT &&
               nextDigicertOrderId &&
-              ` DigiCert order #${nextDigicertOrderId} is canceled too.`}
+              `DigiCert 订单 #${nextDigicertOrderId} 也已取消。`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async (event) => {
@@ -155,7 +153,7 @@ export const DeleteSignerDialog = ({
               onDeleted();
             }}
           >
-            Delete signer
+            删除签名者
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -196,29 +194,24 @@ export const RevokeSignerCertificateDialog = ({
     <AlertDialog open={open} onOpenChange={(next) => !next && !pending && close()}>
       <AlertDialogContent tone="danger" icon="shield" pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Revoke the certificate for ${signer.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要吊销 ${signer.name} 的证书吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            The signer stops signing right away. To sign again, use Reissue certificate, which
-            issues the certificate with a new key. Signatures made before the revocation may stop
-            validating.
+            签名者将立即停止签名。如需再次签名，请使用“重新签发证书”，该操作将使用新密钥签发证书。吊销前生成的签名可能会停止通过验证。
             {getOpenCertificateRequest(signer) &&
               (openDigicertOrderId
-                ? ` This also cancels the pending certificate request, including DigiCert order #${openDigicertOrderId}.`
-                : " This also cancels the pending certificate request.")}
+                ? `这还将取消待处理的证书请求，包括 DigiCert 订单 #${openDigicertOrderId}。`
+                : "这也会同时取消待处理的证书请求。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <Stack gap={16}>
           {signer.caType === CaType.DIGICERT && (
             <Alert tone="warn">
-              If your CertCentral account requires approval for revocations, the certificate stays
-              valid until an administrator approves the request in CertCentral. The signer
-              can&apos;t sign in the meantime, and goes back to its earlier status if the request is
-              rejected.
+              如果您的 CertCentral 账户要求吊销需经审批，则证书在管理员于 CertCentral 中批准该请求之前仍保持有效。在此期间，签名者无法进行签名；如果请求被拒绝，签名者将恢复到之前的状态。
             </Alert>
           )}
-          <Field label="Revocation reason">
+          <Field label="吊销原因">
             <Combobox
-              label="Revocation reason"
+              label="吊销原因"
               options={revocationReasonsFor(signer.caType)}
               value={reason}
               onChange={(next) => setReason(next as CrlReason)}
@@ -226,7 +219,7 @@ export const RevokeSignerCertificateDialog = ({
           </Field>
         </Stack>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             loading={pending}
@@ -242,7 +235,7 @@ export const RevokeSignerCertificateDialog = ({
               close();
             }}
           >
-            Revoke certificate
+            吊销证书
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -265,22 +258,20 @@ export const RenewSignerCertificateDialog = ({
     <AlertDialog open={open} onOpenChange={(next) => !next && !pending && onClose()}>
       <AlertDialogContent pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Renew the certificate for ${signer.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要为 ${signer.name} 续期证书吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            This requests a new certificate from the signer&apos;s certificate authority.
+            这将向签名者的证书颁发机构请求新证书。
             {signer.status === SignerStatus.Active &&
-              " The signer keeps signing with its current certificate until the new one is issued."}
+              "在新证书签发前，签名者将继续使用当前证书进行签名。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {signer.caType === CaType.DIGICERT && (
           <Alert tone="warn">
-            This places a renewal order on DigiCert. If your account has no unused code signing
-            subscription, the current order is reissued instead, and DigiCert revokes the current
-            certificate within 72 hours.
+            这将在 DigiCert 上提交续订订单。如果您的账户没有未使用的代码签名订阅，系统将改为重新签发当前订单，且 DigiCert 将在 72 小时内吊销当前证书。
           </Alert>
         )}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             loading={pending}
             onClick={async () => {
@@ -295,7 +286,7 @@ export const RenewSignerCertificateDialog = ({
               }
             }}
           >
-            Renew certificate
+            续订证书
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -318,15 +309,14 @@ export const ReissueSignerCertificateDialog = ({
     <AlertDialog open={open} onOpenChange={(next) => !next && !pending && onClose()}>
       <AlertDialogContent pending={pending}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Reissue the certificate for ${signer.name}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{`确定要为 ${signer.name} 重新签发证书吗？`}</AlertDialogTitle>
           <AlertDialogDescription>
-            This issues a new certificate with a new key from the signer&apos;s certificate
-            authority, so the signer can sign again.
-            {signer.caType === CaType.DIGICERT && " This places a new DigiCert order."}
+            这将从签名者的证书颁发机构使用新密钥签发新证书，使签名者能够重新进行签名。
+            {signer.caType === CaType.DIGICERT && "这将提交一个新的 DigiCert 订单。"}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
             loading={pending}
             onClick={async () => {
@@ -342,7 +332,7 @@ export const ReissueSignerCertificateDialog = ({
               }
             }}
           >
-            Reissue certificate
+            重新签发证书
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

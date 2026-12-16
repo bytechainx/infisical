@@ -42,7 +42,7 @@ export const MergeButtons = ({
     setClosing(true);
     try {
       await updateStatus.mutateAsync({ id: request.id, projectId, status: "close" });
-      toast({ tone: "ok", title: "Change request closed" });
+      toast({ tone: "ok", title: "变更请求已关闭" });
     } catch (error) {
       failed("The change request could not be closed", error);
     } finally {
@@ -62,7 +62,7 @@ export const MergeButtons = ({
       });
       setBypassOpen(false);
       setReason("");
-      toast({ tone: "ok", title: "Change request merged" });
+      toast({ tone: "ok", title: "变更请求已合并" });
     } catch (error) {
       failed("The change request could not be merged", error);
     } finally {
@@ -73,7 +73,7 @@ export const MergeButtons = ({
   return (
     <>
       <Button variant="outline" loading={closing} disabledReason={closeBlocked} onClick={close}>
-        Close request
+        关闭请求
       </Button>
       <Button
         variant="success"
@@ -81,7 +81,7 @@ export const MergeButtons = ({
         disabledReason={mergeBlocked}
         onClick={() => (bypass ? setBypassOpen(true) : run())}
       >
-        {bypass ? "Merge without approval" : "Merge"}
+        {bypass ? "无需审批直接合并" : "合并"}
       </Button>
       <Dialog
         open={bypassOpen}
@@ -92,12 +92,12 @@ export const MergeButtons = ({
       >
         <DialogContent pending={merging}>
           <DialogHeader>
-            <DialogTitle>Merge without approval</DialogTitle>
+            <DialogTitle>无需审批直接合并</DialogTitle>
             <DialogDescription>
-              This bypasses the secret change policy. The reason is recorded on the request.
+              此操作将绕过密钥变更策略。原因将记录在该请求中。
             </DialogDescription>
           </DialogHeader>
-          <Field label="Reason for bypass" description={`At least ${MIN_REASON} characters.`}>
+          <Field label="绕过原因" description={`至少 ${MIN_REASON} 个字符。`}>
             <Input value={reason} onChange={(event) => setReason(event.target.value)} />
           </Field>
           <DialogFooter>
@@ -106,7 +106,7 @@ export const MergeButtons = ({
               disabledReason={merging ? "Wait for the merge to finish" : undefined}
               onClick={() => setBypassOpen(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="accent"
@@ -118,7 +118,7 @@ export const MergeButtons = ({
               }
               onClick={() => run(reason)}
             >
-              Merge
+              合并
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -144,7 +144,7 @@ export const ReopenButton = ({
         setReopening(true);
         try {
           await updateStatus.mutateAsync({ id: request.id, projectId, status: "open" });
-          toast({ tone: "ok", title: "Change request reopened" });
+          toast({ tone: "ok", title: "变更请求已重新打开" });
         } catch (error) {
           failed("The change request could not be reopened", error);
         } finally {
@@ -152,7 +152,7 @@ export const ReopenButton = ({
         }
       }}
     >
-      Reopen request
+      重新打开请求
     </Button>
   );
 };

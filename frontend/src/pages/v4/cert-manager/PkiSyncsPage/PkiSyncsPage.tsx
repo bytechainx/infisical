@@ -74,7 +74,7 @@ const Syncs = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
     if (next) setCreating(next);
   }, [addSync, connectionId, connectionName, navigate, orgId]);
 
-  if (permissionPending) return <Loader label="Loading certificate syncs" />;
+  if (permissionPending) return <Loader label="正在加载证书同步" />;
   if (!canRead)
     return (
       <AccessRestricted
@@ -93,7 +93,7 @@ const Syncs = ({ orgId, projectId }: { orgId: string; projectId: string }) => {
         syncs={data ?? []}
         isPending={isPending}
         error={error}
-        label="Certificate syncs"
+        label="证书同步"
       />
       <CreatePkiSyncSheet
         open={Boolean(creating)}
@@ -122,14 +122,14 @@ export const PkiSyncsPage = () => {
 
   return (
     <TooltipProvider>
-      <PageTitle title="Certificate syncs" />
+      <PageTitle title="证书同步" />
       <Stack gap={24}>
         <PageHeader
-          title="Certificate syncs"
-          description="Existing syncs created outside an application stay editable. Create new syncs inside an application."
+          title="证书同步"
+          description="在应用外部创建的现有同步仍可编辑。请在应用内部创建新的同步。"
           badges={<DocumentationLink href={pkiSyncDocs()} subject="Certificate syncs" />}
         />
-        {isPending && <Loader size="page" label="Loading certificate syncs" />}
+        {isPending && <Loader size="page" label="正在加载证书同步" />}
         {!isPending && !projectId && <CertManagerNotSetUp orgId={orgId} />}
         {!isPending && projectId && <Syncs orgId={orgId} projectId={projectId} />}
       </Stack>

@@ -30,16 +30,16 @@ import {
 const NONE = "__none__";
 
 const NETLIFY_CONTEXTS = [
-  { value: "deploy-preview", label: "Deploy preview" },
-  { value: "production", label: "Production" },
-  { value: "branch-deploy", label: "Branch deploy" },
-  { value: "dev", label: "Dev" },
-  { value: "branch", label: "Branch" }
+  { value: "deploy-preview", label: "部署预览" },
+  { value: "production", label: "生产" },
+  { value: "branch-deploy", label: "分支部署" },
+  { value: "dev", label: "开发" },
+  { value: "branch", label: "分支" }
 ];
 
 const RENDER_SCOPES = [
-  { value: RenderSyncScope.Service, label: "Service" },
-  { value: RenderSyncScope.EnvironmentGroup, label: "Environment group" }
+  { value: RenderSyncScope.Service, label: "服务" },
+  { value: RenderSyncScope.EnvironmentGroup, label: "环境组" }
 ];
 
 function ClearableComboField({
@@ -131,10 +131,10 @@ function HerokuDestination() {
       />
       <ComboField
         name="destinationConfig.app"
-        label="App"
-        tooltip="The app must exist in the Heroku instance URL set on the connection."
+        label="应用"
+        tooltip="该应用必须存在于连接中设置的 Heroku 实例 URL 中。"
         options={apps.map((app) => ({ value: app.id, label: app.name, meta: app.id }))}
-        placeholder="Select an app..."
+        placeholder="选择应用..."
         onSelect={(id) =>
           setValue("destinationConfig.appName", apps.find((app) => app.id === id)?.name ?? "")
         }
@@ -151,13 +151,13 @@ function ConvexDestination() {
       <ConnectionField onChange={() => setValue("destinationConfig.deploymentName", "")} />
       <ComboField
         name="destinationConfig.deploymentName"
-        label="Deployment"
+        label="部署"
         options={deployments.map((deployment) => ({
           value: deployment.name,
           label: deployment.name,
           meta: deployment.type
         }))}
-        placeholder="Select a deployment..."
+        placeholder="选择部署..."
       />
     </Stack>
   );
@@ -188,13 +188,13 @@ function NetlifyDestination() {
       />
       <ComboField
         name="destinationConfig.accountId"
-        label="Account"
+        label="账户"
         options={accounts.map((account) => ({
           value: account.id,
           label: account.name,
           meta: account.id
         }))}
-        placeholder="Select an account..."
+        placeholder="选择账户..."
         onSelect={(id) => {
           setValue(
             "destinationConfig.accountName",
@@ -206,9 +206,9 @@ function NetlifyDestination() {
       />
       <ClearableComboField
         name="destinationConfig.siteId"
-        label="Site"
+        label="站点"
         options={sites.map((site) => ({ value: site.id, label: site.name, meta: site.id }))}
-        placeholder="Select a site..."
+        placeholder="选择站点..."
         clearLabel="All sites"
         disabled={!accountId}
         emptyValue=""
@@ -218,11 +218,11 @@ function NetlifyDestination() {
       />
       <ClearableComboField
         name="destinationConfig.context"
-        label="Context"
+        label="上下文"
         options={NETLIFY_CONTEXTS}
-        placeholder="Select a context..."
+        placeholder="选择上下文..."
         clearLabel="All contexts"
-        description="Syncs with overlapping contexts for the same site can delete each other's secrets. All contexts overlaps with every context."
+        description="针对同一站点的重叠上下文同步可能会相互删除对方的密钥。“所有上下文”与所有上下文均存在重叠。"
         disabled={!accountId}
         emptyValue={null}
       />
@@ -256,21 +256,21 @@ function RenderDestination() {
       />
       <SelectField
         name="destinationConfig.scope"
-        label="Scope"
+        label="范围"
         options={RENDER_SCOPES}
-        placeholder="Select a scope..."
+        placeholder="选择范围..."
         defaultValue={RenderSyncScope.Service}
       />
       {scope === RenderSyncScope.Service && (
         <ComboField
           name="destinationConfig.serviceId"
-          label="Service"
+          label="服务"
           options={services.map((service) => ({
             value: service.id,
             label: service.name,
             meta: service.id
           }))}
-          placeholder="Select a service..."
+          placeholder="选择服务..."
           onSelect={(id) =>
             setValue(
               "destinationConfig.serviceName",
@@ -282,9 +282,9 @@ function RenderDestination() {
       {scope === RenderSyncScope.EnvironmentGroup && (
         <ComboField
           name="destinationConfig.environmentGroupId"
-          label="Environment group"
+          label="环境组"
           options={groups.map((group) => ({ value: group.id, label: group.name, meta: group.id }))}
-          placeholder="Select an environment group..."
+          placeholder="选择环境组..."
           onSelect={(id) =>
             setValue(
               "destinationConfig.environmentGroupName",
@@ -299,7 +299,7 @@ function RenderDestination() {
 
 function RenderOptions() {
   return (
-    <SwitchField name="syncOptions.autoRedeployServices" label="Auto-redeploy services on sync" />
+    <SwitchField name="syncOptions.autoRedeployServices" label="同步时自动重新部署服务" />
   );
 }
 
@@ -324,13 +324,13 @@ function RailwayDestination() {
       />
       <ComboField
         name="destinationConfig.projectId"
-        label="Project"
+        label="项目"
         options={projects.map((entry) => ({
           value: entry.id,
           label: entry.name,
           meta: entry.id
         }))}
-        placeholder="Select a project..."
+        placeholder="选择项目..."
         onSelect={(id) => {
           setValue(
             "destinationConfig.projectName",
@@ -344,12 +344,12 @@ function RailwayDestination() {
       />
       <ComboField
         name="destinationConfig.environmentId"
-        label="Environment"
+        label="环境"
         options={(project?.environments ?? []).map((entry) => ({
           value: entry.id,
           label: entry.name
         }))}
-        placeholder="Select an environment..."
+        placeholder="选择环境..."
         disabled={!projectId}
         onSelect={(id) =>
           setValue(
@@ -360,10 +360,10 @@ function RailwayDestination() {
       />
       <ClearableComboField
         name="destinationConfig.serviceId"
-        label="Service"
-        tooltip="Without a service, secrets are created as shared variables in Railway."
+        label="服务"
+        tooltip="未指定服务时，密钥将在 Railway 中创建为共享变量。"
         options={(project?.services ?? []).map((entry) => ({ value: entry.id, label: entry.name }))}
-        placeholder="Select a service..."
+        placeholder="选择服务..."
         clearLabel="Shared variables"
         disabled={!projectId}
         onSelect={(id) =>
@@ -384,9 +384,9 @@ function FlyioDestination() {
       <ConnectionField />
       <ComboField
         name="destinationConfig.appId"
-        label="App"
+        label="应用"
         options={apps.map((app) => ({ value: app.id, label: app.name, meta: app.id }))}
-        placeholder="Select an app..."
+        placeholder="选择应用..."
       />
     </Stack>
   );
@@ -396,8 +396,8 @@ function FlyioOptions() {
   return (
     <SwitchField
       name="syncOptions.autoRedeploy"
-      label="Auto-redeploy on secret change"
-      description="Restarts all app machines after each sync. The Fly.io dashboard may still show secrets as Staged."
+      label="密钥变更时自动重新部署"
+      description="每次同步后重启所有应用机器。Fly.io 控制台仍可能将密钥显示为 Staged。"
     />
   );
 }
@@ -415,9 +415,9 @@ function Cloud66Destination() {
       />
       <ComboField
         name="destinationConfig.stackId"
-        label="Stack"
+        label="堆栈"
         options={stacks.map((stack) => ({ value: stack.id, label: stack.name, meta: stack.id }))}
-        placeholder="Select a stack..."
+        placeholder="选择堆栈..."
         onSelect={(id) =>
           setValue(
             "destinationConfig.stackName",
@@ -425,9 +425,8 @@ function Cloud66Destination() {
           )
         }
       />
-      <Alert tone="warn" title="Hyphens are not supported in keys">
-        Cloud 66 does not allow environment variable names containing hyphens (-). Secrets whose
-        keys contain a hyphen are skipped during sync.
+      <Alert tone="warn" title="键名不支持连字符">
+        Cloud 66 不允许环境变量名称包含连字符 (-)。密钥名中包含连字符的密钥将在同步时被跳过。
       </Alert>
     </Stack>
   );
@@ -472,9 +471,9 @@ function LaravelForgeDestination() {
       />
       <ComboField
         name="destinationConfig.orgSlug"
-        label="Organization"
+        label="组织"
         options={organizations.map((org) => ({ value: org.slug, label: org.name, meta: org.slug }))}
-        placeholder="Select an organization..."
+        placeholder="选择组织..."
         onSelect={(slug) => {
           setValue(
             "destinationConfig.orgName",
@@ -485,13 +484,13 @@ function LaravelForgeDestination() {
       />
       <ComboField
         name="destinationConfig.serverId"
-        label="Server"
+        label="服务器"
         options={servers.map((server) => ({
           value: server.id,
           label: server.name,
           meta: server.id
         }))}
-        placeholder="Select a server..."
+        placeholder="选择服务器..."
         disabled={!orgSlug}
         onSelect={(id) => {
           setValue(
@@ -504,9 +503,9 @@ function LaravelForgeDestination() {
       />
       <ComboField
         name="destinationConfig.siteId"
-        label="Site"
+        label="站点"
         options={sites.map((site) => ({ value: site.id, label: site.name, meta: site.id }))}
-        placeholder="Select a site..."
+        placeholder="选择站点..."
         disabled={!orgSlug || !serverId}
         onSelect={(id) =>
           setValue("destinationConfig.siteName", sites.find((site) => site.id === id)?.name ?? "")
@@ -541,9 +540,9 @@ function PortainerDestination() {
         control={control}
         name="destinationConfig.environmentId"
         render={({ field, fieldState: { error } }) => (
-          <SyncField label="Environment" error={error?.message}>
+          <SyncField label="环境" error={error?.message}>
             <Combobox
-              label="Environment"
+              label="环境"
               value={field.value === undefined ? "" : String(field.value)}
               onValueChange={(value) => {
                 if (Number(value) === field.value) return;
@@ -554,7 +553,7 @@ function PortainerDestination() {
                 value: String(environment.id),
                 label: environment.name
               }))}
-              placeholder="Select an environment..."
+              placeholder="选择环境..."
               disabled={!connectionId}
               invalid={Boolean(error)}
             />
@@ -566,21 +565,21 @@ function PortainerDestination() {
         name="destinationConfig.stackId"
         render={({ field, fieldState: { error } }) => (
           <SyncField
-            label="Stack"
+            label="堆栈"
             error={error?.message}
             description={
               selectedStack &&
               (selectedStack.isGitBased
-                ? "Variables are stored on the stack's Git configuration. The running containers are left untouched and the new values apply on the stack's next deployment."
-                : "Portainer requires the compose file on every update to a file-based stack, so syncing redeploys it whenever the variables change. Use a Git-backed stack to update variables without a redeploy.")
+                ? "变量存储在堆栈的 Git 配置中。正在运行的容器保持不变，新值将在堆栈下次部署时生效。"
+                : "Portainer 每次更新基于文件的堆栈时都需要提供 Compose 文件，因此每当变量变更时，同步都会重新部署该堆栈。请使用基于 Git 的堆栈，即可在不重新部署的情况下更新变量。")
             }
           >
             <Combobox
-              label="Stack"
+              label="堆栈"
               value={field.value === undefined ? "" : String(field.value)}
               onValueChange={(value) => field.onChange(Number(value))}
               options={stacks.map((stack) => ({ value: String(stack.id), label: stack.name }))}
-              placeholder="Select a stack..."
+              placeholder="选择堆栈..."
               disabled={!environmentId}
               invalid={Boolean(error)}
             />
@@ -618,7 +617,7 @@ function CoolifyDestination() {
       />
       <ComboField
         name="destinationConfig.resourceId"
-        label="Resource"
+        label="资源"
         options={(resources.data ?? []).map((resource) => ({
           value: resource.id,
           label: resource.name,
@@ -626,11 +625,11 @@ function CoolifyDestination() {
           group: `${resource.projectName} / ${resource.environmentName}`,
           keywords: [resource.id]
         }))}
-        placeholder="Select a resource..."
+        placeholder="选择资源..."
         loading={resources.isPending && Boolean(connectionId)}
         emptyText={
           resources.error
-            ? "Unable to load Coolify resources. Check the connection's instance URL and API token."
+            ? "无法加载 Coolify 资源。请检查该连接的实例 URL 和 API 令牌。"
             : undefined
         }
         onSelect={(id) => {
@@ -643,12 +642,12 @@ function CoolifyDestination() {
       {resourceType === CoolifyResourceType.Application && (
         <SelectField
           name="destinationConfig.scope"
-          label="Scope"
+          label="范围"
           options={Object.values(CoolifySyncScope).map((value) => ({
             value,
             label: COOLIFY_SYNC_SCOPE_LABELS[value]
           }))}
-          placeholder="Select a scope..."
+          placeholder="选择范围..."
           description={scope ? COOLIFY_SCOPE_HELP[scope] : undefined}
           defaultValue={CoolifySyncScope.Production}
         />

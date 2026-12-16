@@ -45,7 +45,7 @@ export const DeprecationDetailBody = ({ entry }: { entry: DeprecatedEntry }) => 
             <Clock />
             <AlertTitle className="flex flex-wrap items-center gap-2">
               <span>
-                {isProduct ? "Access ends" : "Retires"}{" "}
+                {isProduct ? "访问结束时间" : "停用时间"}{" "}
                 <span className="font-medium">{deprecation.date}</span>
               </span>
               {label && (
@@ -63,13 +63,13 @@ export const DeprecationDetailBody = ({ entry }: { entry: DeprecatedEntry }) => 
         )}
         {deprecation.reason && (
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-label">Why</span>
+            <span className="text-xs font-medium text-label">原因</span>
             <p className="text-sm text-foreground">{deprecation.reason}</p>
           </div>
         )}
         {deprecation.nextSteps && (
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-label">What to do</span>
+            <span className="text-xs font-medium text-label">处理方式</span>
             <p className="text-sm text-foreground">{deprecation.nextSteps}</p>
           </div>
         )}

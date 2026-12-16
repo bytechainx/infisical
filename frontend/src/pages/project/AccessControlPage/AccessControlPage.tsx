@@ -81,28 +81,28 @@ const Page = () => {
       <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
         <PageHeader
           scope={currentProject.type}
-          title={projectsHidden ? "Access Control" : "Project Access Control"}
+          title={projectsHidden ? "访问控制" : "项目访问控制"}
           description={accessDescription}
         >
           <LookingForOrgPageLink page="accessControl" />
         </PageHeader>
         {hasTabs ? (
           <Tabs value={selectedTab} onValueChange={updateSelectedTab}>
-            <TabsList variant={scopeVariant} aria-label="Project access control sections">
-              <TabsTrigger value={ProjectAccessControlTabs.Member}>Users</TabsTrigger>
+            <TabsList variant={scopeVariant} aria-label="项目访问控制分区">
+              <TabsTrigger value={ProjectAccessControlTabs.Member}>用户</TabsTrigger>
               {!isInfraManager && (
                 <TabsTrigger value={ProjectAccessControlTabs.Identities}>
-                  Machine Identities
+                  机器身份
                 </TabsTrigger>
               )}
-              <TabsTrigger value={ProjectAccessControlTabs.Groups}>Groups</TabsTrigger>
+              <TabsTrigger value={ProjectAccessControlTabs.Groups}>组</TabsTrigger>
               {isSecretManager && (
                 <TabsTrigger value={ProjectAccessControlTabs.ServiceTokens}>
-                  Service Tokens
+                  服务令牌
                 </TabsTrigger>
               )}
               {isSecretManager && (
-                <TabsTrigger value={ProjectAccessControlTabs.Roles}>Roles</TabsTrigger>
+                <TabsTrigger value={ProjectAccessControlTabs.Roles}>角色</TabsTrigger>
               )}
             </TabsList>
             <TabsContent value={ProjectAccessControlTabs.Member}>

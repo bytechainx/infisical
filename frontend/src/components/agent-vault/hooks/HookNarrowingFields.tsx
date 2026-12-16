@@ -47,7 +47,7 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
           name="hook.methods"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel>Methods</FieldLabel>
+              <FieldLabel>方式</FieldLabel>
               <FieldContent>
                 <Field orientation="horizontal">
                   <Checkbox
@@ -58,11 +58,11 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
                       field.onChange(checked === true ? [...HTTP_METHODS] : [])
                     }
                   />
-                  <FieldLabel htmlFor={`${baseId}-all-methods`}>All Methods</FieldLabel>
+                  <FieldLabel htmlFor={`${baseId}-all-methods`}>所有方式</FieldLabel>
                 </Field>
                 <div
                   role="group"
-                  aria-label="Methods"
+                  aria-label="方式"
                   className="mt-2 ml-6 grid w-fit grid-cols-4 gap-x-8 gap-y-2"
                 >
                   {HTTP_METHODS.map((method) => (
@@ -95,7 +95,7 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
           name="hook.paths"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel>Paths</FieldLabel>
+              <FieldLabel>路径</FieldLabel>
               <FieldContent>
                 <Controller
                   control={control}
@@ -115,12 +115,12 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
                       }
                       isDisabled={isDisabled}
                       isError={Boolean(fieldState.error)}
-                      aria-label="Path prefixes"
+                      aria-label="路径前缀"
                       placeholder="/repos"
                     />
                   )}
                 />
-                <FieldDescription>Path prefixes. Leave empty to match every path.</FieldDescription>
+                <FieldDescription>路径前缀。留空则匹配所有路径。</FieldDescription>
                 <FieldError>{fieldState.error?.message}</FieldError>
               </FieldContent>
             </Field>
@@ -137,7 +137,7 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
         name="hook.tools"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel>Tools</FieldLabel>
+            <FieldLabel>工具</FieldLabel>
             <FieldContent>
               <Controller
                 control={control}
@@ -160,14 +160,14 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
                     }
                     isDisabled={isDisabled}
                     isError={Boolean(fieldState.error)}
-                    aria-label="Tools"
+                    aria-label="工具"
                     placeholder="delete_issue"
                     className="font-mono"
                   />
                 )}
               />
               <FieldDescription>
-                Exact tool names. Leave empty to match every tool.
+                精确的工具名称。留空则匹配所有工具。
               </FieldDescription>
               <FieldError>{fieldState.error?.message}</FieldError>
             </FieldContent>
@@ -179,7 +179,7 @@ export const HookNarrowingFields = ({ serviceType, isDisabled = false }: Props) 
 
   if (serviceType && NATIVE_TYPES.includes(serviceType)) {
     return (
-      <p className="text-xs text-accent">Every connection to this service goes to the hook.</p>
+      <p className="text-xs text-accent">对此服务的每次连接都会发送到该 Hook。</p>
     );
   }
   return null;

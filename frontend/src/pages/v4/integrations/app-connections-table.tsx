@@ -183,7 +183,7 @@ const useConnectionColumns = (connections: TAppConnection[], scope: AppConnectio
     );
   const managedColumn: DataTableColumn<TAppConnection> = {
     id: "managed",
-    header: "Managed by",
+    header: "管理者",
     sortable: true,
     width: 200,
     text: projectName,
@@ -201,7 +201,7 @@ const useConnectionColumns = (connections: TAppConnection[], scope: AppConnectio
   const columns: DataTableColumn<TAppConnection>[] = [
     {
       id: "app",
-      header: "App",
+      header: "应用",
       sortable: true,
       width: 220,
       text: (row) => appName(row.app),
@@ -209,7 +209,7 @@ const useConnectionColumns = (connections: TAppConnection[], scope: AppConnectio
     },
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       sortable: true,
       grow: true,
@@ -219,7 +219,7 @@ const useConnectionColumns = (connections: TAppConnection[], scope: AppConnectio
           <span className="truncate">{row.name}</span>
           {row.description && (
             <Tooltip content={row.description}>
-              <Icon name="info" size={14} aria-label="Description" className="shrink-0" />
+              <Icon name="info" size={14} aria-label="描述" className="shrink-0" />
             </Tooltip>
           )}
         </Inline>
@@ -227,7 +227,7 @@ const useConnectionColumns = (connections: TAppConnection[], scope: AppConnectio
     },
     {
       id: "method",
-      header: "Method",
+      header: "方式",
       sortable: true,
       width: 220,
       text: methodName,
@@ -248,13 +248,13 @@ const useConnectionColumns = (connections: TAppConnection[], scope: AppConnectio
     ...(isProject ? [] : [managedColumn]),
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 240,
       render: (row) => (
         <Inline gap={4} align="center" wrap={false}>
           {row.isPlatformManagedCredentials && (
             <Badge reason="Infisical manages this connection's credentials." tone="info">
-              Platform managed
+              平台托管
             </Badge>
           )}
           <RotationBadge row={row} />
@@ -294,22 +294,22 @@ const ConnectionMenu = ({
         }}
       >
         <Icon name="copy" />
-        Copy connection ID
+        复制连接 ID
       </DropdownMenuItem>
       <DropdownMenuItem
         disabledReason={editBlock ?? credentialsBlock(row)}
         onSelect={() => onOpen("credentials")}
       >
         <Icon name="key" />
-        {row.isPlatformManagedCredentials ? "View credentials" : "Edit credentials"}
+        {row.isPlatformManagedCredentials ? "查看凭据" : "编辑凭据"}
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={rotationBlock} onSelect={onRotate}>
         <Icon name="sync" />
-        Rotate credentials
+        轮换凭据
       </DropdownMenuItem>
       <DropdownMenuItem disabledReason={rotationBlock} onSelect={onToggleAutoRotation}>
         <Icon name="clock" />
-        {row.isAutoRotationEnabled ? "Disable auto-rotation" : "Enable auto-rotation"}
+        {row.isAutoRotationEnabled ? "禁用自动轮换" : "启用自动轮换"}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem
@@ -318,7 +318,7 @@ const ConnectionMenu = ({
         onSelect={() => onOpen("delete")}
       >
         <Icon name="trash" />
-        Delete connection
+        删除连接
       </DropdownMenuItem>
     </>
   );
@@ -379,21 +379,21 @@ const EmptyConnections = ({
         size="sm"
         media="bare"
         icon="alert-c"
-        title="Couldn't load app connections"
+        title="无法加载应用连接"
         description={error instanceof Error ? error.message : undefined}
       />
     );
   if (filtered) return <NoResultsState filters={hasFilters} onClear={onClear} />;
-  if (!isProject) return <EmptyState size="sm" icon="cable" title="No app connections yet" />;
+  if (!isProject) return <EmptyState size="sm" icon="cable" title="暂无应用连接" />;
   return (
     <EmptyState
       size="sm"
       media="bare"
       icon="cable"
-      title="No app connections yet"
+      title="暂无应用连接"
       actions={
         <Button variant="outline" icon="plus" disabledReason={createBlock} onClick={onAdd}>
-          Add connection
+          添加连接
         </Button>
       }
     />
@@ -411,7 +411,7 @@ const ProjectScopeBanner = () => {
         setOpen(false);
       }}
     >
-      App connections can also be created and managed in projects now.
+      现在也可以在项目中创建和管理应用连接。
     </Banner>
   );
 };
@@ -554,12 +554,12 @@ export const AppConnectionsTable = ({
     <Stack gap="toolbar">
       {!isProject && <ProjectScopeBanner />}
       <FilterBar
-        label="App connection filters"
+        label="应用连接筛选器"
         editor="batched"
         fields={[
           {
             key: "app",
-            label: "App",
+            label: "应用",
             type: "multi-select",
             options: [...new Set(connections.map((row) => row.app))]
               .sort((a, b) => appName(a).localeCompare(appName(b)))
@@ -578,8 +578,8 @@ export const AppConnectionsTable = ({
         search={
           <Input
             icon="search"
-            aria-label="Search app connections"
-            placeholder="Search by app, name or method"
+            aria-label="搜索应用连接"
+            placeholder="按应用、名称或方法搜索"
             slashShortcut
             value={query}
             onChange={(event) => {
@@ -593,7 +593,7 @@ export const AppConnectionsTable = ({
             {!isProject && (
               <Tabs
                 variant="segmented"
-                label="Connection scope"
+                label="连接范围"
                 value={view}
                 onChange={(next) => {
                   setView(next as View);
@@ -601,8 +601,8 @@ export const AppConnectionsTable = ({
                   setPage(1);
                 }}
                 tabs={[
-                  { value: "scope", label: "Organization" },
-                  { value: "all", label: "All" }
+                  { value: "scope", label: "组织" },
+                  { value: "all", label: "全部" }
                 ]}
               />
             )}
@@ -612,13 +612,13 @@ export const AppConnectionsTable = ({
               disabledReason={createBlock}
               onClick={() => setAdding({})}
             >
-              Add connection
+              添加连接
             </Button>
           </>
         }
       />
       <DataTable
-        label="App connections"
+        label="应用连接"
         rows={visible.slice((current - 1) * pageSize, current * pageSize)}
         columns={columns}
         loading={(isPending || access.isPending) && !error}
@@ -633,7 +633,7 @@ export const AppConnectionsTable = ({
         rowActions={{
           inline: [
             {
-              label: "Edit details",
+              label: "编辑详情",
               icon: "pencil",
               disabledReason: editBlock,
               onSelect: (row) => setDialog({ kind: "details", connection: row })
@@ -666,7 +666,7 @@ export const AppConnectionsTable = ({
         pagination={
           visible.length > 0 ? (
             <Pagination
-              label="App connection pages"
+              label="应用连接页面"
               variant="compact"
               page={current}
               onPageChange={setPage}

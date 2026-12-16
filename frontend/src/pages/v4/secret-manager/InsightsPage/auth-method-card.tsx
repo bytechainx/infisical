@@ -23,16 +23,16 @@ export const AuthMethodCard = ({ projectId }: { projectId: string }) => {
       <EmptyState
         size="sm"
         icon="alert-c"
-        title="Couldn't load authentication methods"
-        description={errorMessage(error) ?? "Try again in a moment."}
+        title="无法加载身份验证方法"
+        description={errorMessage(error) ?? "请稍后再试。"}
       />
     );
   else if (methods.length === 0)
-    body = <EmptyState size="sm" icon="key" title="No secret reads in the past 30 days" />;
+    body = <EmptyState size="sm" icon="key" title="过去 30 天内无密钥读取记录" />;
   else
     body = (
       <ShareBar
-        label="Authentication methods"
+        label="身份验证方式"
         format={formatRequests}
         items={[...methods]
           .sort((a, b) => b.count - a.count)
@@ -45,7 +45,7 @@ export const AuthMethodCard = ({ projectId }: { projectId: string }) => {
     );
 
   return (
-    <Card title="Authentication Methods" description="Past 30 days">
+    <Card title="身份验证方式" description="过去 30 天">
       {body}
     </Card>
   );

@@ -182,7 +182,7 @@ const RuleForm = ({
   const constraintsError =
     errors.enforcement?.constraints?.root?.message ?? errors.enforcement?.constraints?.message;
   const environments = [
-    { value: ALL_ENVIRONMENTS, label: "All environments" },
+    { value: ALL_ENVIRONMENTS, label: "所有环境" },
     ...project.environments.map((env) => ({ value: env.slug, label: env.name }))
   ];
 
@@ -243,7 +243,7 @@ const RuleForm = ({
       <form id={formId} noValidate autoComplete="off" onSubmit={handleSubmit(submit)}>
         <Stack gap={24}>
           {rule && (
-            <Switch layout="row" label="Enabled" checked={isActive} onCheckedChange={setIsActive} />
+            <Switch layout="row" label="已启用" checked={isActive} onCheckedChange={setIsActive} />
           )}
           <fieldset disabled={!isActive} className={styles.fieldset}>
             <Stack gap={24}>
@@ -252,10 +252,10 @@ const RuleForm = ({
                   control={control}
                   name="name"
                   render={({ field, fieldState: { error } }) => (
-                    <Field label="Name" error={error?.message} wide>
+                    <Field label="名称" error={error?.message} wide>
                       <Input
                         {...field}
-                        placeholder="Production key naming"
+                        placeholder="生产环境密钥命名"
                         invalid={Boolean(error)}
                       />
                     </Field>
@@ -265,7 +265,7 @@ const RuleForm = ({
                   control={control}
                   name="description"
                   render={({ field, fieldState: { error } }) => (
-                    <Field label="Description" optional error={error?.message} wide>
+                    <Field label="描述" optional error={error?.message} wide>
                       <Input {...field} value={field.value ?? ""} invalid={Boolean(error)} />
                     </Field>
                   )}
@@ -274,9 +274,9 @@ const RuleForm = ({
                   control={control}
                   name="enforcement.type"
                   render={({ field: { value, onChange } }) => (
-                    <Field label="Rule type" wide>
+                    <Field label="规则类型" wide>
                       <Select
-                        label="Rule type"
+                        label="规则类型"
                         value={value}
                         options={Object.values(RuleType).map((type) => ({
                           value: type,
@@ -309,7 +309,7 @@ const RuleForm = ({
                         <Field label={label} error={providersError} wide>
                           <MultiSelect
                             label={label}
-                            placeholder="Select providers"
+                            placeholder="选择提供商"
                             options={
                               enforcement.type === RuleType.DynamicSecrets
                                 ? DYNAMIC_SECRET_PROVIDER_OPTIONS.map((option) => {
@@ -347,9 +347,9 @@ const RuleForm = ({
                   control={control}
                   name="environment"
                   render={({ field: { value, onChange } }) => (
-                    <Field label="Environment" wide>
+                    <Field label="环境" wide>
                       <Combobox
-                        label="Environment"
+                        label="环境"
                         value={value ?? ALL_ENVIRONMENTS}
                         options={environments}
                         onChange={(next) => onChange(next === ALL_ENVIRONMENTS ? null : next)}
@@ -362,8 +362,8 @@ const RuleForm = ({
                   name="folderPath"
                   render={({ field, fieldState: { error } }) => (
                     <Field
-                      label="Folder path"
-                      description="Supports globs: * matches one folder level, ** matches any depth."
+                      label="文件夹路径"
+                      description="支持通配符：* 匹配单层文件夹，** 匹配任意深度。"
                       error={error?.message}
                       wide
                     >
@@ -373,20 +373,18 @@ const RuleForm = ({
                 />
               </Stack>
               {hasRegexLengthConflict && (
-                <Alert tone="warn" title="Regex pattern takes precedence over length constraints">
-                  Generated values come straight from the pattern, so min and max length are
-                  ignored. Put the length in the pattern instead, such as [A-Z]{"{12,20}"}.
+                <Alert tone="warn" title="正则表达式模式优先于长度约束">
+                  生成的值直接遵循该模式，因此会忽略最小和最大长度。请改为在模式中指定长度，例如 [A-Z]{"{12,20}"}.
                 </Alert>
               )}
               {showOracleWarning && (
-                <Alert tone="warn" title="Oracle 12c password length limit">
-                  Oracle 12c and older limit passwords to 30 characters. Keep length and pattern
-                  constraints within that limit to avoid rotation failures.
+                <Alert tone="warn" title="Oracle 12c 密码长度限制">
+                  Oracle 12c 及更早版本将密码长度限制为 30 个字符。请将长度和模式约束保持在该限制内，以避免轮换失败。
                 </Alert>
               )}
               <Stack gap={12}>
                 <Inline gap={8} justify="between">
-                  <span className={styles.groupLabel}>Validation constraints</span>
+                  <span className={styles.groupLabel}>校验约束</span>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
@@ -398,7 +396,7 @@ const RuleForm = ({
                           availableOptions.length ? undefined : "Every constraint is already added"
                         }
                       >
-                        Add constraint
+                        添加约束
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
@@ -432,7 +430,7 @@ const RuleForm = ({
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </Inline>
-                {fields.length === 0 && <EmptyState size="sm" title="No constraints added yet" />}
+                {fields.length === 0 && <EmptyState size="sm" title="尚未添加任何约束" />}
                 {fields.map((field, index) => (
                   <ConstraintCard
                     key={field.id}
@@ -479,7 +477,7 @@ export const ValidationRulesSection = ({
   const columns: DataTableColumn<TSecretValidationRule>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       text: (rule) => rule.name,
@@ -495,21 +493,21 @@ export const ValidationRulesSection = ({
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       width: 160,
       text: (rule) => RULE_TYPE_LABELS[rule.type],
       render: (rule) => RULE_TYPE_LABELS[rule.type]
     },
     {
       id: "environment",
-      header: "Environment",
+      header: "环境",
       width: 160,
       text: (rule) => rule.environment?.name ?? "All environments",
       render: (rule) => rule.environment?.name ?? "All environments"
     },
     {
       id: "path",
-      header: "Folder path",
+      header: "文件夹路径",
       width: 160,
       mono: true,
       text: (rule) => rule.secretPath,
@@ -517,15 +515,15 @@ export const ValidationRulesSection = ({
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 110,
       render: (rule) =>
         rule.isActive ? (
           <StatusText tone="ok" icon="check-c">
-            Active
+            启用
           </StatusText>
         ) : (
-          <StatusText icon="minus">Inactive</StatusText>
+          <StatusText icon="minus">未启用</StatusText>
         )
     }
   ];
@@ -535,7 +533,7 @@ export const ValidationRulesSection = ({
       <Card
         variant="framed"
         flush
-        title="Secret validation rules"
+        title="密钥验证规则"
         hint="Checked on secret writes and when dynamic secrets or rotations generate passwords."
         action={
           <Button
@@ -544,22 +542,22 @@ export const ValidationRulesSection = ({
             disabledReason={permissions.canCreate ? undefined : RESTRICTED}
             onClick={() => setSheet({ mode: "create" })}
           >
-            Create rule
+            创建规则
           </Button>
         }
       >
         <DataTable
-          label="Secret validation rules"
+          label="密钥验证规则"
           rows={rules}
           columns={columns}
           loading={isPending}
           getRowId={(rule) => rule.id}
           rowLabel={(rule) => rule.name}
-          empty={<EmptyState size="sm" title="No validation rules" />}
+          empty={<EmptyState size="sm" title="无验证规则" />}
           rowActions={{
             inline: [
               {
-                label: "Copy rule ID",
+                label: "复制规则 ID",
                 icon: "copy",
                 onSelect: async (rule) => {
                   if (await copyText(rule.id)) saved("Rule ID copied");
@@ -574,7 +572,7 @@ export const ValidationRulesSection = ({
                 onSelect={() => setDeleting(rule)}
               >
                 <Icon name="trash" />
-                Delete rule
+                删除规则
               </DropdownMenuItem>
             )
           }}
@@ -583,7 +581,7 @@ export const ValidationRulesSection = ({
       <Sheet open={sheet !== null} onOpenChange={(open) => !open && setSheet(null)}>
         <SheetContent size="md" pending={formPending}>
           <SheetHeader>
-            <SheetTitle>{sheet?.mode === "edit" ? "Edit rule" : "Create rule"}</SheetTitle>
+            <SheetTitle>{sheet?.mode === "edit" ? "编辑规则" : "创建规则"}</SheetTitle>
           </SheetHeader>
           <SheetBody>
             {sheet && (sheet.mode === "create" || editing) && (
@@ -600,24 +598,24 @@ export const ValidationRulesSection = ({
           </SheetBody>
           <SheetFooter>
             <SheetClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">取消</Button>
             </SheetClose>
             <Button type="submit" form={formId} loading={formPending}>
-              {sheet?.mode === "edit" ? "Save changes" : "Create rule"}
+              {sheet?.mode === "edit" ? "保存更改" : "创建规则"}
             </Button>
           </SheetFooter>
         </SheetContent>
       </Sheet>
       <AlertDialog open={Boolean(deleting)} onOpenChange={(open) => !open && setDeleting(null)}>
-        <AlertDialogContent tone="danger" confirmText="delete" pending={deletePending}>
+        <AlertDialogContent tone="danger" confirmText="删除" pending={deletePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {deleting?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>删除 {deleting?.name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              Secrets are no longer checked against this rule. This can&apos;t be undone.
+              将不再根据此规则检查密钥。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -637,7 +635,7 @@ export const ValidationRulesSection = ({
                 }
               }}
             >
-              Delete rule
+              删除规则
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

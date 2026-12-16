@@ -70,7 +70,7 @@ export const DatabricksAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Databricks Integration" />
+      <PageTitle title="授权 Databricks 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -78,13 +78,12 @@ export const DatabricksAuthorizePage = () => {
               src="/images/integrations/Databricks.png"
               height={30}
               width={30}
-              alt="Databricks logo"
+              alt="Databricks 徽标"
             />
-            <span>Databricks Integration</span>
+            <span>Databricks 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding your Access Token, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加访问令牌后，系统将提示您为特定的 Infisical 项目和环境设置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -94,7 +93,7 @@ export const DatabricksAuthorizePage = () => {
                 href="https://infisical.com/docs/integrations/cloud/databricks"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -103,7 +102,7 @@ export const DatabricksAuthorizePage = () => {
         <CardContent className="flex flex-col gap-5">
           <Field data-invalid={instanceURLErrorText !== ""}>
             <FieldLabel htmlFor="databricks-databricks-instance-url">
-              Databricks Instance URL
+              Databricks 实例 URL
             </FieldLabel>
             <Input
               value={instanceURL}
@@ -122,7 +121,7 @@ export const DatabricksAuthorizePage = () => {
             )}
           </Field>
           <Field data-invalid={apiKeyErrorText !== ""}>
-            <FieldLabel htmlFor="databricks-access-token">Access Token</FieldLabel>
+            <FieldLabel htmlFor="databricks-access-token">访问令牌</FieldLabel>
             <Input
               placeholder=""
               value={apiKey}
@@ -146,7 +145,7 @@ export const DatabricksAuthorizePage = () => {
             isDisabled={isPending}
             variant="project"
           >
-            Connect to Databricks
+            连接到 Databricks
           </Button>
         </CardFooter>
       </Card>

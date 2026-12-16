@@ -84,7 +84,7 @@ export const MembersTab = () => {
       projectId: currentProject.id,
       userId: memberToRemove.user.id
     });
-    createNotification({ text: "Member removed", type: "success" });
+    createNotification({ text: "已移除成员", type: "success" });
     setMemberToRemove(null);
   };
 
@@ -110,14 +110,14 @@ export const MembersTab = () => {
             <InputGroupInput
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search members..."
+              placeholder="搜索成员..."
             />
           </InputGroup>
           <ProjectPermissionCan I={ProjectPermissionActions.Create} a={ProjectPermissionSub.Member}>
             {(isAllowed) => (
               <Button variant="pam" isDisabled={!isAllowed} onClick={() => setIsInviteOpen(true)}>
                 <Plus className="size-4" />
-                Invite Member
+                邀请成员
               </Button>
             )}
           </ProjectPermissionCan>
@@ -128,10 +128,10 @@ export const MembersTab = () => {
             <Empty className="border">
               <EmptyHeader>
                 <EmptyTitle>
-                  {search ? "No members match your search" : "No members found"}
+                  {search ? "没有符合您搜索条件的成员" : "未找到成员"}
                 </EmptyTitle>
                 <EmptyDescription>
-                  {search ? "Try a different search term." : "Invite members to get started."}
+                  {search ? "试试其他搜索词。" : "邀请成员以开始使用。"}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
@@ -140,9 +140,9 @@ export const MembersTab = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Product Role</TableHead>
+                <TableHead>名称</TableHead>
+                <TableHead>邮箱</TableHead>
+                <TableHead>产品角色</TableHead>
                 <TableHead className="w-5" />
               </TableRow>
             </TableHeader>
@@ -194,7 +194,7 @@ export const MembersTab = () => {
                             <IconButton
                               variant="ghost"
                               size="xs"
-                              aria-label="Member actions"
+                              aria-label="成员操作"
                               className="text-muted"
                             >
                               <MoreHorizontalIcon className="size-4" />
@@ -211,7 +211,7 @@ export const MembersTab = () => {
                                   onClick={() => setSelectedMember(member)}
                                 >
                                   <PencilIcon />
-                                  Edit
+                                  编辑
                                 </DropdownMenuItem>
                               )}
                             </ProjectPermissionCan>
@@ -227,7 +227,7 @@ export const MembersTab = () => {
                                   onClick={() => setMemberToRemove(member)}
                                 >
                                   <Trash2Icon />
-                                  Remove
+                                  移除
                                 </DropdownMenuItem>
                               )}
                             </ProjectPermissionCan>
@@ -258,8 +258,8 @@ export const MembersTab = () => {
         onOpenChange={(isOpen) => {
           if (!isOpen) setMemberToRemove(null);
         }}
-        title={`Remove ${memberToRemove ? getDisplayName(memberToRemove) : "member"}?`}
-        description="This action is irreversible."
+        title={`移除 ${memberToRemove ? getDisplayName(memberToRemove) : "member"}？`}
+        description="此操作不可逆。"
         confirmKey="remove"
         confirmLabel="Remove"
         onConfirm={handleRemoveMember}

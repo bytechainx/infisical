@@ -44,7 +44,7 @@ export const MetadataFilterSection = ({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <span className={cn("text-xs font-medium text-label-secondary uppercase", labelClassName)}>
-          Metadata
+          元数据
         </span>
         {entries.length > 0 && (
           <button
@@ -52,7 +52,7 @@ export const MetadataFilterSection = ({
             onClick={() => onChange([])}
             className={cn("cursor-pointer text-xs text-project hover:text-project", clearClassName)}
           >
-            Clear
+            清除
           </button>
         )}
       </div>
@@ -62,19 +62,19 @@ export const MetadataFilterSection = ({
             <Input
               value={entry.key}
               onChange={(e) => updateEntry(idx, "key", e.target.value)}
-              placeholder="Key"
+              placeholder="密钥"
               className="flex-1"
               isError={Boolean(errors?.[idx])}
             />
             <Input
               value={entry.value}
               onChange={(e) => updateEntry(idx, "value", e.target.value)}
-              placeholder="Value"
+              placeholder="值"
               className="flex-1"
               isError={Boolean(errors?.[idx])}
             />
             <IconButton
-              aria-label="Remove metadata filter"
+              aria-label="移除元数据筛选器"
               variant="ghost"
               size="xs"
               onClick={() => removeEntry(idx)}
@@ -86,7 +86,7 @@ export const MetadataFilterSection = ({
         </div>
       ))}
       {(maxEntries === undefined || entries.length < maxEntries) && (
-        <IconButton aria-label="Add metadata filter" variant="outline" size="xs" onClick={addEntry}>
+        <IconButton aria-label="添加元数据筛选条件" variant="outline" size="xs" onClick={addEntry}>
           <PlusIcon />
         </IconButton>
       )}

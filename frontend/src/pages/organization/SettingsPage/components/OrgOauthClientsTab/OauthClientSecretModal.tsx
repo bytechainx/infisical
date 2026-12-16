@@ -50,26 +50,24 @@ export const OauthClientSecretModal = ({ popUp, handlePopUpClose, handlePopUpTog
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
         <DialogHeader>
-          <DialogTitle>OAuth client credentials</DialogTitle>
+          <DialogTitle>OAuth 客户端凭据</DialogTitle>
           <DialogDescription>
-            Use these credentials to register {data?.clientName || "this application"} as an OAuth
-            provider on the external platform.
+            使用这些凭据进行注册 {data?.clientName || "此应用"} 作为外部平台上的 OAuth 提供商。
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4">
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              The client secret is only shown once. Store it securely. You will not be able to
-              retrieve it again, only rotate it.
+              客户端密钥仅显示一次，请妥善保管。之后您将无法再次查看，只能对其进行轮换。
             </AlertDescription>
           </Alert>
-          <CopyableValue label="Client ID" value={data?.clientId ?? ""} />
-          <CopyableValue label="Client Secret" value={data?.clientSecret ?? ""} />
+          <CopyableValue label="客户端 ID" value={data?.clientId ?? ""} />
+          <CopyableValue label="客户端密钥" value={data?.clientSecret ?? ""} />
         </div>
         <DialogFooter>
           <Button variant="org" type="button" onClick={() => handlePopUpClose("clientSecret")}>
-            Done
+            完成
           </Button>
         </DialogFooter>
       </DialogContent>

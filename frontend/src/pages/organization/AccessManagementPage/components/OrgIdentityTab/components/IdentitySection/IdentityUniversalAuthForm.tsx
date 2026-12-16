@@ -63,7 +63,7 @@ const buildSchema = (maxAccessTokenTTL: number) => {
         .string()
         .refine(
           (value) => Number(value) <= 30 && Number(value) >= 1,
-          "Lockout threshold must be between 1 and 30"
+          "锁定阈值必须在 1 到 30 之间"
         ),
       lockoutDurationValue: z.string(),
       lockoutDurationUnit: z.enum(["s", "m", "h", "d"], {
@@ -255,7 +255,7 @@ export const IdentityUniversalAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "created"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "created"} 认证方式`,
       type: "success"
     });
     reset();
@@ -288,15 +288,15 @@ export const IdentityUniversalAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Lockout}>Lockout</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Lockout}>锁定</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
             {accessTokenPeriodValue > 0 ? (
               <div className="text-xs text-muted">
-                When Access Token Period is set, TTL and Max TTL are ignored.
+                设置访问令牌周期后，TTL 和最大 TTL 将被忽略。
               </div>
             ) : (
               <AccessTokenTtlFields control={control} maxAccessTokenTTL={maxAccessTokenTTL} />
@@ -308,7 +308,7 @@ export const IdentityUniversalAuthForm = ({
               name="accessTokenPeriod"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="accessTokenPeriod">Access Token Period</FieldLabel>
+                  <FieldLabel htmlFor="accessTokenPeriod">访问令牌有效期</FieldLabel>
                   <SecondsDurationInput
                     id="accessTokenPeriod"
                     field={field}
@@ -318,8 +318,7 @@ export const IdentityUniversalAuthForm = ({
                     isError={Boolean(error)}
                   />
                   <FieldDescription>
-                    For periodic tokens: set a period to allow indefinite renewal. Set to 0 to
-                    disable periodic tokens and use TTL-based expiration.
+                    对于周期性令牌：设置周期以允许无限期续订。设为 0 则禁用周期性令牌，改用基于 TTL 的过期机制。
                   </FieldDescription>
                   <FieldError>{error?.message}</FieldError>
                 </Field>
@@ -342,7 +341,7 @@ export const IdentityUniversalAuthForm = ({
             <TrustedIpsField
               control={control}
               name="clientSecretTrustedIps"
-              label="Client Secret Trusted IPs"
+              label="客户端密钥受信任 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })
@@ -351,7 +350,7 @@ export const IdentityUniversalAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

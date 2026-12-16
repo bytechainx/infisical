@@ -174,7 +174,7 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
         }
       });
 
-      createNotification({ text: "Successfully created CA", type: "success" });
+      createNotification({ text: "CA 创建成功", type: "success" });
       setIsCompleting(true);
       await onComplete?.(createdCA);
       reset();
@@ -182,7 +182,7 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
     } catch (err) {
       createNotification({
         type: "error",
-        text: err instanceof Error ? err.message : "Failed to create CA"
+        text: err instanceof Error ? err.message : "创建 CA 失败"
       });
     } finally {
       setIsCompleting(false);
@@ -215,12 +215,11 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
         <SheetContent size="workspace" isPending={isPending}>
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2">
-              Create Internal CA
+              创建内部 CA
               <DocumentationLinkBadge href={PkiDocsUrls.ca.internal} />
             </SheetTitle>
             <SheetDescription>
-              A private Certificate Authority hosted by Infisical, with its signing key managed by
-              Infisical, kept in your HSM, or kept in AWS KMS.
+              由 Infisical 托管的私有证书颁发机构，其签名密钥可由 Infisical 管理，或保存在您的 HSM 或 AWS KMS 中。
             </SheetDescription>
           </SheetHeader>
 
@@ -228,7 +227,7 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
             <div className="flex min-h-0 flex-1 overflow-hidden">
               <aside className="flex w-60 shrink-0 flex-col border-r border-border px-5 py-6">
                 <p className="mb-5 text-[11px] font-medium tracking-wider text-muted uppercase">
-                  Setup steps
+                  设置步骤
                 </p>
                 <Stepper
                   activeStep={step}
@@ -277,11 +276,11 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
                 <div className="mb-auto">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-medium tracking-wider text-muted uppercase">
-                      Step {step + 1} · {currentStep.rightLabel}
+                      步骤 {step + 1} · {currentStep.rightLabel}
                     </p>
                     <DocumentationLinkBadge href={currentStep.docsUrl} />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-foreground">What this step does</p>
+                  <p className="mt-4 text-sm font-semibold text-foreground">此步骤的作用</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {currentStep.rightDescription}
                   </p>
@@ -297,14 +296,14 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
                   onClick={goBack}
                   isDisabled={isPending}
                 >
-                  Back
+                  返回
                 </Button>
               )}
               <span className="text-xs text-muted">
-                Step {step + 1} of {STEPS.length}
+                步骤 {step + 1} 共 {STEPS.length}
               </span>
               <Button variant="ghost" onClick={() => handleClose(false)} isDisabled={isPending}>
-                Cancel
+                取消
               </Button>
               <Button variant="project" onClick={goNext} isPending={isPending}>
                 {ctaLabel}
@@ -317,8 +316,8 @@ export const CreateCaWizard = ({ isOpen, onOpenChange, onComplete }: Props) => {
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your certificate authority setup changes will be lost."
+        title="放弃更改？"
+        description="您对证书颁发机构设置的更改将会丢失。"
       />
     </>
   );

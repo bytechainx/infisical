@@ -33,7 +33,7 @@ export const SecretImportSecretRow = ({
               <TooltipTrigger asChild>
                 <TriangleAlertIcon className="size-3 shrink-0 text-warning" />
               </TooltipTrigger>
-              <TooltipContent>Missing from {missingFromEnvs.join(", ")}</TooltipContent>
+              <TooltipContent>缺失于 {missingFromEnvs.join(", ")}</TooltipContent>
             </Tooltip>
           )}
         </div>

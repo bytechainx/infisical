@@ -422,37 +422,37 @@ const getCommitLimitError = (
 
 const SECRET_SORT_OPTIONS = [
   {
-    label: "Name (A to Z)",
+    label: "名称（A 到 Z）",
     Icon: ArrowUpAZIcon,
     orderBy: DashboardSecretsOrderBy.Name,
     orderDirection: OrderByDirection.ASC
   },
   {
-    label: "Name (Z to A)",
+    label: "名称（Z 到 A）",
     Icon: ArrowDownZAIcon,
     orderBy: DashboardSecretsOrderBy.Name,
     orderDirection: OrderByDirection.DESC
   },
   {
-    label: "Last Edited (New)",
+    label: "最后编辑（最新）",
     Icon: ClockArrowUpIcon,
     orderBy: DashboardSecretsOrderBy.UpdatedAt,
     orderDirection: OrderByDirection.DESC
   },
   {
-    label: "Last Edited (Old)",
+    label: "最后编辑（最早）",
     Icon: ClockArrowDownIcon,
     orderBy: DashboardSecretsOrderBy.UpdatedAt,
     orderDirection: OrderByDirection.ASC
   },
   {
-    label: "Created (New)",
+    label: "创建时间（最新）",
     Icon: CalendarArrowUpIcon,
     orderBy: DashboardSecretsOrderBy.CreatedAt,
     orderDirection: OrderByDirection.DESC
   },
   {
-    label: "Created (Old)",
+    label: "创建时间（最早）",
     Icon: CalendarArrowDownIcon,
     orderBy: DashboardSecretsOrderBy.CreatedAt,
     orderDirection: OrderByDirection.ASC
@@ -1922,8 +1922,8 @@ const OverviewPageContent = () => {
         type: "success",
         text:
           folderCount > 1
-            ? `Imported secrets from ${source} into ${folderCount} folders`
-            : `Imported secrets from ${source}`
+            ? `已将密钥从 ${source} 导入到 ${folderCount} 个文件夹`
+            : `已从 ${source} 导入密钥`
       });
     }
   };
@@ -1944,7 +1944,7 @@ const OverviewPageContent = () => {
 
     createNotification({
       type: "success",
-      text: "Successfully imported secrets from Doppler"
+      text: "成功从 Doppler 导入密钥"
     });
   };
 
@@ -1992,7 +1992,7 @@ const OverviewPageContent = () => {
       handlePopUpClose("addFolder");
       createNotification({
         type: "info",
-        text: "Folder already exists in all environments"
+        text: "所有环境中已存在该文件夹"
       });
       return;
     }
@@ -2012,7 +2012,7 @@ const OverviewPageContent = () => {
       handlePopUpClose("addFolder");
       createNotification({
         type: "success",
-        text: "Successfully created folder"
+        text: "成功创建文件夹"
       });
       if (router.state.location === location && responseCount === promises.length) {
         await enterFolder(folderName);
@@ -2020,7 +2020,7 @@ const OverviewPageContent = () => {
     } else {
       createNotification({
         type: "error",
-        text: "Failed to create folder"
+        text: "创建文件夹失败"
       });
     }
   };
@@ -2098,10 +2098,10 @@ const OverviewPageContent = () => {
           description
         });
         attempt.flow({ ...flow, phase: "response-received", countBucket: "1" });
-        createNotification({ type: "success", text: `Folder "${newFolderName}" updated` });
+        createNotification({ type: "success", text: `文件夹“${newFolderName}”已更新` });
       } catch {
         attempt.flow({ ...flow, phase: "failed", countBucket: "1" });
-        createNotification({ type: "error", text: "Failed to update folder" });
+        createNotification({ type: "error", text: "更新文件夹失败" });
       } finally {
         handlePopUpClose("updateFolder");
       }
@@ -2135,7 +2135,7 @@ const OverviewPageContent = () => {
       attempt.flow({ ...flow, phase: "empty", countBucket: "0" });
       createNotification({
         type: "info",
-        text: "You don't have access to rename selected folder"
+        text: "您无权重命名所选文件夹"
       });
 
       handlePopUpClose("updateFolder");
@@ -2154,7 +2154,7 @@ const OverviewPageContent = () => {
       });
       createNotification({
         type: "success",
-        text: "Successfully renamed folder across environments"
+        text: "已成功在各环境中重命名文件夹"
       });
     } catch {
       attempt.flow({
@@ -2164,7 +2164,7 @@ const OverviewPageContent = () => {
       });
       createNotification({
         type: "error",
-        text: "Failed to rename folder across environments"
+        text: "跨环境重命名文件夹失败"
       });
     } finally {
       handlePopUpClose("updateFolder");
@@ -2221,10 +2221,10 @@ const OverviewPageContent = () => {
             secretPath
           });
         attempt.flow({ ...flow, phase: "response-received", countBucket: "1" });
-        createNotification({ type: "success", text: `Folder "${folderName}" deleted` });
+        createNotification({ type: "success", text: `文件夹“${folderName}”已删除` });
       } catch {
         attempt.flow({ ...flow, phase: "failed", countBucket: "1" });
-        createNotification({ type: "error", text: "Failed to delete folder" });
+        createNotification({ type: "error", text: "删除文件夹失败" });
       } finally {
         handlePopUpClose("deleteFolder");
       }
@@ -2258,7 +2258,7 @@ const OverviewPageContent = () => {
       attempt.flow({ ...flow, phase: "empty", countBucket: "0" });
       createNotification({
         type: "info",
-        text: "You don't have access to delete this folder in any environment"
+        text: "您无权在任何环境中删除此文件夹"
       });
       handlePopUpClose("deleteFolder");
       return;
@@ -2278,12 +2278,12 @@ const OverviewPageContent = () => {
       await Promise.all(promises);
       createNotification({
         type: "success",
-        text: "Successfully deleted folder"
+        text: "文件夹删除成功"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to delete folder"
+        text: "删除文件夹失败"
       });
     } finally {
       handlePopUpClose("deleteFolder");
@@ -2305,7 +2305,7 @@ const OverviewPageContent = () => {
     handlePopUpClose("deleteDynamicSecret");
     createNotification({
       type: "success",
-      text: "Dynamic secret deleted"
+      text: "动态密钥已删除"
     });
   };
 
@@ -2323,12 +2323,12 @@ const OverviewPageContent = () => {
       handlePopUpClose("deleteSecretImport");
       createNotification({
         type: "success",
-        text: "Successfully removed secret link"
+        text: "成功移除密钥链接"
       });
     } catch {
       createNotification({
         type: "error",
-        text: "Failed to remove secret link"
+        text: "移除密钥链接失败"
       });
     }
   };
@@ -2338,7 +2338,7 @@ const OverviewPageContent = () => {
     if (!id) return;
 
     await deleteWsEnvironment({ projectId: currentProject.id, id });
-    createNotification({ text: "Successfully removed environment", type: "success" });
+    createNotification({ text: "成功移除环境", type: "success" });
     handlePopUpClose("deleteEnv");
   };
 
@@ -2680,7 +2680,7 @@ const OverviewPageContent = () => {
     } else {
       createNotification({
         type: "success",
-        text: "Successfully updated secret"
+        text: "成功更新密钥"
       });
     }
   };
@@ -2752,7 +2752,7 @@ const OverviewPageContent = () => {
       if (deletedChanges.length) {
         createNotification({
           type: "warning",
-          text: `${deletedChanges.length} change${deletedChanges.length === 1 ? " wasn't" : "s weren't"} saved because the secret wasn't found. Discard ${deletedChanges.length === 1 ? "it" : "them"} if the secret was deleted.`
+          text: `由于未找到密钥，${deletedChanges.length} 项更改${deletedChanges.length === 1 ? " wasn't" : "s weren't"}保存。如果该密钥已被删除，请放弃 ${deletedChanges.length === 1 ? "it" : "them"}。`
         });
       }
       const { commits: sentCommits } = savableChanges.length
@@ -2819,7 +2819,7 @@ const OverviewPageContent = () => {
       if (committedCount > 0) {
         createNotification({
           type: "success",
-          text: `Committed ${committedCount} change${committedCount === 1 ? "" : "s"}`
+          text: `已提交 ${committedCount} 项更改${committedCount === 1 ? "" : "s"}`
         });
       }
       if (reviewEnvironmentNames.length > 0) {
@@ -2905,7 +2905,7 @@ const OverviewPageContent = () => {
     } else {
       createNotification({
         type: "success",
-        text: "Successfully deleted secret"
+        text: "密钥删除成功"
       });
     }
   };
@@ -3393,7 +3393,7 @@ const OverviewPageContent = () => {
             : `Folder "${folderChange.folderName}"`;
           createNotification({ type: "success", text: `${label} ${pastTense}` });
         } else {
-          createNotification({ type: "success", text: `${changeCount} changes committed` });
+          createNotification({ type: "success", text: `已提交 ${changeCount} 项更改` });
         }
 
         if (changes.secrets.some((secret) => secret.type === PendingAction.Create)) {
@@ -4028,8 +4028,8 @@ const OverviewPageContent = () => {
   const resizeHandle = (index: number) => (
     <button
       type="button"
-      aria-label={`Resize ${index === 0 ? "Name" : visibleEnvs[index - 1].name} column`}
-      title="Drag or use arrow keys to resize"
+      aria-label={`调整 ${index === 0 ? "Name" : visibleEnvs[index - 1].name} 列宽`}
+      title="拖动或使用方向键调整大小"
       className={twMerge(
         "group absolute top-0 -right-1 z-20 h-full w-2 cursor-col-resize touch-none focus-visible:outline-none",
         !isSingleEnvView && "@max-[520px]:hidden"
@@ -4239,7 +4239,7 @@ const OverviewPageContent = () => {
       }
     } catch {
       createNotification({
-        text: "Failed to check honey token limits. Please try again.",
+        text: "检查蜜罐令牌限额失败，请重试。",
         type: "error"
       });
       return;
@@ -4339,7 +4339,7 @@ const OverviewPageContent = () => {
         <div className="pointer-events-none fixed inset-0 z-50 grid animate-in place-items-center bg-black/50 p-4 duration-150 fade-in-0">
           <div className="flex flex-col items-center gap-3 rounded-lg border border-border bg-popover px-8 py-6 text-foreground shadow-md">
             <FileTextIcon className="size-6 text-muted" />
-            <p className="text-sm font-medium">Drop to import secrets</p>
+            <p className="text-sm font-medium">拖放以导入密钥</p>
           </div>
         </div>
       </OverviewFileDrop>
@@ -4357,7 +4357,7 @@ const OverviewPageContent = () => {
             params={{ orgId, type: "secret-management" }}
           >
             <ChevronLeftIcon aria-hidden className="size-4" />
-            All Projects
+            所有项目
           </Link>
         }
       />
@@ -4449,9 +4449,9 @@ const OverviewPageContent = () => {
               <AlertTitle className="flex items-center gap-3">
                 <InfoIcon className="size-4 shrink-0 text-info" />
                 <span>
-                  You have {relevantPendingApprovalsCount} pending secret change request
+                  您拥有 {relevantPendingApprovalsCount} 待处理的密钥变更请求
                   {relevantPendingApprovalsCount === 1 ? "" : "s"}.
-                  {!canApproveAny && " Once approved, your changes will be applied to this folder."}
+                  {!canApproveAny && "审批通过后，您的更改将应用到此文件夹。"}
                 </span>
                 {canApproveAny && (
                   <Link
@@ -4460,7 +4460,7 @@ const OverviewPageContent = () => {
                     search={{ selectedTab: "approval-requests", requestId: "" }}
                     className="ml-auto flex shrink-0 items-center gap-1 text-xs underline underline-offset-2"
                   >
-                    Review
+                    审核
                     <ChevronRightIcon className="mt-px size-4" />
                   </Link>
                 )}
@@ -4474,7 +4474,7 @@ const OverviewPageContent = () => {
               <Alert variant="info" className="mb-6 py-1.5">
                 <InfoIcon className="mt-1" />
                 <AlertTitle className="flex items-center">
-                  <span>You do not have permission to read secrets in this folder</span>
+                  <span>您没有权限读取此文件夹中的密钥</span>
                   <Button
                     variant="outline"
                     size="xs"
@@ -4483,7 +4483,7 @@ const OverviewPageContent = () => {
                       handlePopUpOpen("requestAccess", [ProjectPermissionActions.Read])
                     }
                   >
-                    Request Access
+                    请求访问权限
                   </Button>
                 </AlertTitle>
               </Alert>
@@ -4492,7 +4492,7 @@ const OverviewPageContent = () => {
                 <InfoIcon className="mt-1" />
                 <AlertTitle className="flex items-center">
                   <span>
-                    You do not have permission to{" "}
+                    您没有权限{" "}
                     {(() => {
                       const missing = [
                         ...(!canCreateSecrets ? ["create"] : []),
@@ -4502,7 +4502,7 @@ const OverviewPageContent = () => {
                       if (missing.length <= 2) return missing.join(" or ");
                       return `${missing.slice(0, -1).join(", ")}, or ${missing[missing.length - 1]}`;
                     })()}{" "}
-                    secrets in this folder
+                    此文件夹中的密钥
                   </span>
                   <Button
                     variant="outline"
@@ -4516,7 +4516,7 @@ const OverviewPageContent = () => {
                       ])
                     }
                   >
-                    Request Access
+                    请求访问权限
                   </Button>
                 </AlertTitle>
               </Alert>
@@ -4541,12 +4541,12 @@ const OverviewPageContent = () => {
                   {areAllRowsExpanded ? (
                     <>
                       <ChevronsDownUpIcon />
-                      <span className="max-sm:sr-only">Close All</span>
+                      <span className="max-sm:sr-only">全部关闭</span>
                     </>
                   ) : (
                     <>
                       <ChevronsUpDownIcon />
-                      <span className="max-sm:sr-only">Open All</span>
+                      <span className="max-sm:sr-only">全部打开</span>
                     </>
                   )}
                 </Button>
@@ -4562,20 +4562,20 @@ const OverviewPageContent = () => {
                       {isRevealAll ? (
                         <>
                           <EyeOffIcon />
-                          <span className="max-sm:sr-only">Hide Values</span>
+                          <span className="max-sm:sr-only">隐藏值</span>
                         </>
                       ) : (
                         <>
                           <EyeIcon />
-                          <span className="max-sm:sr-only">Show Values</span>
+                          <span className="max-sm:sr-only">显示值</span>
                         </>
                       )}
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
                     {isRevealAll
-                      ? "Values of every secret you open are shown. Select to hide them."
-                      : "Show values of open secrets and any you open later. Remembered in this browser."}
+                      ? "当前显示所有已打开密钥的值。选择以隐藏。"
+                      : "显示已打开及后续打开的密钥值。将在当前浏览器中记住此设置。"}
                   </TooltipContent>
                 </Tooltip>
               </>
@@ -4594,11 +4594,11 @@ const OverviewPageContent = () => {
                       onClick={handleCurrentFolderAccessOpen}
                     >
                       <UsersIcon />
-                      Manage Access
+                      管理访问权限
                     </Button>
                   </span>
                 </TooltipTrigger>
-                <TooltipContent>Access Restricted</TooltipContent>
+                <TooltipContent>访问受限</TooltipContent>
               </Tooltip>
             )}
           </div>
@@ -4658,7 +4658,7 @@ const OverviewPageContent = () => {
                             <button
                               type="button"
                               className="flex h-full w-full cursor-pointer items-center justify-between px-3 text-left focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
-                              aria-label={`Sort secrets. Current order: ${activeSecretSort?.label ?? "Name (A to Z)"}${activeSecretSortScope}`}
+                              aria-label={`对密钥进行排序。当前顺序：${activeSecretSort?.label ?? "Name (A to Z)"}${activeSecretSortScope}`}
                             >
                               <span className="flex min-w-0 items-center gap-x-2 text-sm font-medium text-muted">
                                 <span
@@ -4667,7 +4667,7 @@ const OverviewPageContent = () => {
                                     isNameHeaderSortActive && "text-foreground"
                                   )}
                                 >
-                                  Name
+                                  名称
                                 </span>
                                 {isNameHeaderSortActive && (
                                   <ActiveSecretSortIcon className="size-3.5 shrink-0 text-foreground" />
@@ -4682,7 +4682,7 @@ const OverviewPageContent = () => {
                             onCloseAutoFocus={(event) => event.preventDefault()}
                           >
                             <DropdownMenuLabel>
-                              {visibleEnvs.length > 1 ? "Sort secret names" : "Sort secrets"}
+                              {visibleEnvs.length > 1 ? "对密钥名称排序" : "对密钥排序"}
                             </DropdownMenuLabel>
                             <DropdownMenuRadioGroup
                               value={
@@ -4723,11 +4723,9 @@ const OverviewPageContent = () => {
                                   <button
                                     type="button"
                                     title={name}
-                                    aria-label={`Open ${name} environment menu${
-                                      sortEnvironment === slug
+                                    aria-label={`打开 ${name} 环境菜单${sortEnvironment === slug
                                         ? `. Currently sorting by ${activeSecretSort?.label ?? "recency"}`
-                                        : ""
-                                    }`}
+                                        : ""}`}
                                     className="flex h-full w-full cursor-pointer items-center justify-between gap-x-2 px-3 text-sm font-medium text-muted hover:bg-foreground/5 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
                                   >
                                     <span
@@ -4752,10 +4750,10 @@ const OverviewPageContent = () => {
                                   <DropdownMenuSub>
                                     <DropdownMenuSubTrigger>
                                       <ArrowUpDownIcon />
-                                      Sort Secrets by Recency
+                                      按时间由近及远排序密钥
                                     </DropdownMenuSubTrigger>
                                     <DropdownMenuSubContent>
-                                      <DropdownMenuLabel>Use {name} Timestamps</DropdownMenuLabel>
+                                      <DropdownMenuLabel>使用 {name} 时间戳</DropdownMenuLabel>
                                       <DropdownMenuRadioGroup
                                         value={
                                           sortEnvironment === slug
@@ -4793,12 +4791,12 @@ const OverviewPageContent = () => {
                                       if (!(await copyToClipboardOrNotify(slug))) return;
                                       createNotification({
                                         type: "info",
-                                        text: "Environment slug copied to clipboard"
+                                        text: "环境 Slug 已复制到剪贴板"
                                       });
                                     }}
                                   >
                                     <CopyIcon />
-                                    Copy Environment Slug
+                                    复制环境 Slug
                                   </DropdownMenuItem>
                                   <DropdownMenuItem
                                     onClick={async () => {
@@ -4821,27 +4819,27 @@ const OverviewPageContent = () => {
                                           ) {
                                             createNotification({
                                               title:
-                                                "You don't have permission to download secrets",
-                                              text: "You don't have permission to view one or more of the secrets in the current folder. Please contact your administrator.",
+                                                "您无权下载密钥",
+                                              text: "您无权查看当前文件夹中的一个或多个密钥。请联系您的管理员。",
                                               type: "error"
                                             });
                                             return;
                                           }
                                         }
                                         createNotification({
-                                          title: "Failed to download secrets",
-                                          text: "Please try again later.",
+                                          title: "下载密钥失败",
+                                          text: "请稍后重试。",
                                           type: "error"
                                         });
                                       }
                                     }}
                                   >
                                     <DownloadIcon />
-                                    Download as .env
+                                    下载为 .env
                                   </DropdownMenuItem>
                                   <DropdownMenuItem onClick={() => handleViewCommitHistory(slug)}>
                                     <GitCommitIcon />
-                                    View Commit History
+                                    查看提交历史
                                   </DropdownMenuItem>
                                   <ProjectPermissionCan
                                     I={ProjectPermissionActions.Delete}
@@ -4862,11 +4860,11 @@ const OverviewPageContent = () => {
                                             }
                                           >
                                             <TrashIcon />
-                                            Delete Environment
+                                            删除环境
                                           </DropdownMenuItem>
                                         </TooltipTrigger>
                                         <TooltipContent side="left">
-                                          Access Restricted
+                                          访问受限
                                         </TooltipContent>
                                       </Tooltip>
                                     )}
@@ -4880,7 +4878,7 @@ const OverviewPageContent = () => {
                       ) : (
                         <TableHead className="min-w-[368px] text-sm font-medium text-muted">
                           <div className="flex w-full items-center justify-between gap-2">
-                            Value
+                            值
                             <div className="-mr-1.5 flex items-center gap-2">
                               {(mergedSecKeys.length > 0 || sortableImportItems.length > 0) && (
                                 <Badge variant="ghost" asChild>
@@ -4898,12 +4896,12 @@ const OverviewPageContent = () => {
                                     {isSingleEnvSecretsVisible ? (
                                       <>
                                         <EyeOffIcon />
-                                        Hide Values
+                                        隐藏值
                                       </>
                                     ) : (
                                       <>
                                         <EyeIcon />
-                                        Reveal All
+                                        全部显示
                                       </>
                                     )}
                                   </button>
@@ -4914,12 +4912,12 @@ const OverviewPageContent = () => {
                                   <TooltipTrigger>
                                     <Badge variant="info">
                                       <LockIcon />
-                                      Protected
+                                      受保护
                                     </Badge>
                                   </TooltipTrigger>
                                   <TooltipContent>
-                                    Protected
-                                    {boardPolicy?.name ? ` by policy ${boardPolicy.name}` : ""}
+                                    受保护
+                                    {boardPolicy?.name ? `由策略 ${boardPolicy.name}` : ""}
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -4941,8 +4939,8 @@ const OverviewPageContent = () => {
                                   {subscription.pitRecovery
                                     ? isSingleEnvChangesCountLoading
                                       ? "Loading..."
-                                      : `${singleEnvChangesCount} Commit${singleEnvChangesCount === 1 ? "" : "s"}`
-                                    : "Commit History"}
+                                      : `${singleEnvChangesCount} 次提交${singleEnvChangesCount === 1 ? "" : "s"}`
+                                    : "提交历史"}
                                 </button>
                               </Badge>
                               <SecretSyncStatusBadgeOverview
@@ -5281,8 +5279,8 @@ const OverviewPageContent = () => {
                               });
                               createNotification({
                                 type: "success",
-                                title: "Credentials verified",
-                                text: `Successfully authenticated to ${SECRET_ROTATION_MAP[secretRotation.type].name} with the current rotated credentials for ${secretRotation.name}`
+                                title: "凭据已验证",
+                                text: `已使用 ${secretRotation.name} 当前的轮换凭据成功向 ${SECRET_ROTATION_MAP[secretRotation.type].name} 完成身份验证`
                               });
                             }}
                             activityId={getTableRowActivityId(
@@ -5447,7 +5445,7 @@ const OverviewPageContent = () => {
           }}
         >
           <SheetHeader className="border-b">
-            <SheetTitle>Create Secret</SheetTitle>
+            <SheetTitle>创建密钥</SheetTitle>
           </SheetHeader>
           <CreateSecretForm
             secretPath={secretPath}
@@ -5469,8 +5467,8 @@ const OverviewPageContent = () => {
       >
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Add Folder</DialogTitle>
-            <DialogDescription>Add a new folder to organize your secrets.</DialogDescription>
+            <DialogTitle>添加文件夹</DialogTitle>
+            <DialogDescription>添加新文件夹以整理您的密钥。</DialogDescription>
           </DialogHeader>
           <FolderForm onCreateFolder={handleFolderCreate} />
         </DialogContent>
@@ -5481,8 +5479,8 @@ const OverviewPageContent = () => {
       >
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Edit Folder</DialogTitle>
-            <DialogDescription>Update the folder name and description.</DialogDescription>
+            <DialogTitle>编辑文件夹</DialogTitle>
+            <DialogDescription>更新文件夹名称和描述。</DialogDescription>
           </DialogHeader>
           <FolderForm
             isEdit
@@ -5509,14 +5507,14 @@ const OverviewPageContent = () => {
         <DialogContent className="max-w-3xl">
           <DialogHeader>
             <DialogTitle className="flex min-w-0 items-center gap-2 pr-6">
-              <span>Dynamic Secret Leases</span>
+              <span>动态密钥租约</span>
               {dynamicSecretLeaseData?.name && (
                 <Badge variant="neutral" isTruncatable>
                   {dynamicSecretLeaseData.name}
                 </Badge>
               )}
             </DialogTitle>
-            <DialogDescription>Revoke or renew active leases.</DialogDescription>
+            <DialogDescription>吊销或续订有效租约。</DialogDescription>
           </DialogHeader>
           {dynamicSecretLeaseData && (
             <DynamicSecretLease
@@ -5552,9 +5550,9 @@ const OverviewPageContent = () => {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Provision Lease</DialogTitle>
+            <DialogTitle>预配租约</DialogTitle>
             <DialogDescription>
-              Generate temporary credentials from this dynamic secret.
+              从此动态密钥生成临时凭据。
             </DialogDescription>
           </DialogHeader>
           {dynamicSecretLeaseCreateData && (
@@ -5586,25 +5584,25 @@ const OverviewPageContent = () => {
             </AlertDialogMedia>
             <AlertDialogTitle>
               {dynamicSecretDeleteData?.isForced
-                ? `Force Delete ${dynamicSecretDeleteData.name}?`
-                : `Delete ${dynamicSecretDeleteData?.name ?? "Dynamic Secret"}?`}
+                ? `强制删除 ${dynamicSecretDeleteData.name}？`
+                : `删除 ${dynamicSecretDeleteData?.name ?? "Dynamic Secret"}？`}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {dynamicSecretDeleteData?.isForced
-                ? "This removes the dynamic secret and its leases from Infisical without revoking them in the external provider. This cannot be undone."
-                : "This deletes the dynamic secret configuration and revokes its active leases. This cannot be undone."}
+                ? "此操作将从 Infisical 中移除该动态密钥及其租约，而不会在外部提供商中吊销它们。此操作无法撤销。"
+                : "此操作将删除动态密钥配置并吊销其活跃租约。此操作无法撤销。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogConfirmationField
             inputProps={{
-              placeholder: `Type ${dynamicSecretDeleteData?.name ?? "the dynamic secret name"} here`
+              placeholder: `在此输入 ${dynamicSecretDeleteData?.name ?? "the dynamic secret name"}`
             }}
             onConfirm={() => {
               handleDynamicSecretDelete().catch(() => undefined);
             }}
           />
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={(event) => {
@@ -5612,7 +5610,7 @@ const OverviewPageContent = () => {
                 handleDynamicSecretDelete().catch(() => undefined);
               }}
             >
-              {dynamicSecretDeleteData?.isForced ? "Force Delete" : "Delete"}
+              {dynamicSecretDeleteData?.isForced ? "强制删除" : "删除"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -5626,19 +5624,19 @@ const OverviewPageContent = () => {
             <AlertDialogMedia>
               <TrashIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Remove Secret Import</AlertDialogTitle>
+            <AlertDialogTitle>移除密钥导入</AlertDialogTitle>
             <AlertDialogDescription className="max-w-full overflow-hidden">
-              This will unlink secrets imported from{" "}
+              这将取消关联从以下位置导入的密钥：{" "}
               <span className="inline-block max-w-full truncate align-bottom text-foreground">
                 {(popUp.deleteSecretImport?.data as TSecretImport)?.importEnv?.name}
               </span>
-              . The source secrets will not be affected.
+              。源密钥不会受到影响。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={handleSecretImportDelete}>
-              Remove
+              移除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -5860,17 +5858,17 @@ const OverviewPageContent = () => {
             <AlertDialogMedia>
               <TrashIcon />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete Folder</AlertDialogTitle>
+            <AlertDialogTitle>删除文件夹</AlertDialogTitle>
             <AlertDialogDescription>
               {subscription?.pitRecovery
-                ? "This folder and all its contents will be removed. You can reverse this action by rolling back to a previous commit."
-                : "This folder and all its contents will be removed. Rolling back to a previous commit isn't available on your current plan. Upgrade to enable this feature."}
+                ? "此文件夹及其所有内容将被移除。您可以通过回滚到先前的提交来撤销此操作。"
+                : "此文件夹及其所有内容将被移除。您当前的方案不支持回滚到先前的提交。请升级以启用此功能。"}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction variant="danger" onClick={handleFolderDelete}>
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -5930,11 +5928,10 @@ const OverviewPageContent = () => {
       <ConfirmationAlertDialog
         isOpen={popUp.deleteEnv.isOpen}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteEnv", isOpen)}
-        title="Delete Environment"
+        title="删除环境"
         description={
           <>
-            This will permanently delete the environment and all its secrets. This action cannot be
-            undone.
+            这将永久删除该环境及其所有密钥。此操作无法撤销。
           </>
         }
         confirmKey={(popUp.deleteEnv.data as { name?: string } | undefined)?.name ?? ""}

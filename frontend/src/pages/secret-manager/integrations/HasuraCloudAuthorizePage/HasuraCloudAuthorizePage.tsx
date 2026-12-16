@@ -70,7 +70,7 @@ export const HasuraCloudAuthorizePage = () => {
   };
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title={`Authorize ${APP_NAME} Integration`} />
+      <PageTitle title={`授权 ${APP_NAME} 集成`} />
       <form onSubmit={handleSubmit(onFormSubmit)} className="w-full max-w-lg">
         <Card>
           <CardHeader>
@@ -79,14 +79,13 @@ export const HasuraCloudAuthorizePage = () => {
                 src="/images/integrations/Hasura.svg"
                 height={30}
                 width={30}
-                alt={`${APP_NAME} logo`}
+                alt={`${APP_NAME} 徽标`}
               />
-              {APP_NAME} Integration
+              {APP_NAME} 集成
               <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/hasura-cloud" />
             </CardTitle>
             <CardDescription>
-              After adding your access token, you will be prompted to set up an integration for a
-              particular Infisical project and environment.
+              添加访问令牌后，系统将提示您为特定的 Infisical 项目和环境设置集成。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -95,7 +94,7 @@ export const HasuraCloudAuthorizePage = () => {
               name="accessToken"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="HasuraCloudAuthorizePage-field-1">{`${APP_NAME} Access Token`}</FieldLabel>
+                  <FieldLabel htmlFor="HasuraCloudAuthorizePage-field-1">{`${APP_NAME} 访问令牌`}</FieldLabel>
                   <Input
                     id="HasuraCloudAuthorizePage-field-1"
                     aria-describedby="HasuraCloudAuthorizePage-field-1-feedback"
@@ -114,7 +113,7 @@ export const HasuraCloudAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end border-t pt-4">
             <Button size="sm" type="submit" isPending={isLoading} variant="project">
-              Connect to {APP_NAME}
+              连接到 {APP_NAME}
             </Button>
           </CardFooter>
         </Card>

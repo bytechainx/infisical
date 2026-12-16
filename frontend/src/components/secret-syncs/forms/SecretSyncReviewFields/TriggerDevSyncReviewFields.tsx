@@ -22,9 +22,9 @@ export const TriggerDevSyncOptionsReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Mark as Secret</DetailLabel>
+      <DetailLabel>标记为密钥</DetailLabel>
       <DetailValue>
-        <Badge variant={markAsSecret ? "success" : "danger"}>{markAsSecret ? "Yes" : "No"}</Badge>
+        <Badge variant={markAsSecret ? "success" : "danger"}>{markAsSecret ? "是" : "否"}</Badge>
       </DetailValue>
     </Detail>
   );
@@ -52,11 +52,11 @@ export const TriggerDevSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Project</DetailLabel>
+        <DetailLabel>项目</DetailLabel>
         <DetailValue>{displayName}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Environment</DetailLabel>
+        <DetailLabel>环境</DetailLabel>
         <DetailValue className="capitalize">{environmentLabel}</DetailValue>
       </Detail>
     </>

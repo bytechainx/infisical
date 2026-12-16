@@ -42,12 +42,12 @@ const ValueForm = ({
           await setValue.mutateAsync({ id: secretRequestId, secretValue: value });
           onShared();
         } catch (error) {
-          toast({ tone: "bad", title: errorOf(error).message ?? "Could not share the secret" });
+          toast({ tone: "bad", title: errorOf(error).message ?? "无法共享密钥" });
         }
       }}
     >
       <Stack gap={16}>
-        <Field label="Secret value" wide>
+        <Field label="密钥值" wide>
           <Textarea
             className={styles.requestValue}
             rows={10}
@@ -67,7 +67,7 @@ const ValueForm = ({
           loading={setValue.isPending}
           disabledReason={value ? undefined : "Enter a secret value first"}
         >
-          Share secret
+          共享密钥
         </Button>
       </Stack>
     </form>
@@ -101,12 +101,12 @@ export const ViewSecretRequestPage = () => {
           data: window.location.href
         })
       );
-      toast({ tone: "neutral", title: "Sign in to respond to this secret request" });
+      toast({ tone: "neutral", title: "登录以响应此密钥请求" });
       navigate({ href: resolveV4Href(v4Path("/login"), "live") });
       return;
     }
     if (status === 403)
-      toast({ tone: "bad", title: "You do not have access to this secret request" });
+      toast({ tone: "bad", title: "您无权访问此密钥请求" });
   }, [request.error]);
 
   const config = request.data?.brandingConfig ?? savedBranding;
@@ -124,7 +124,7 @@ export const ViewSecretRequestPage = () => {
     };
   }, [faviconUrl]);
 
-  if (request.isPending) return <Loader size="page" label="Loading secret request" />;
+  if (request.isPending) return <Loader size="page" label="正在加载密钥请求" />;
 
   const { data } = request;
   const requester = data?.request?.requester;
@@ -138,22 +138,22 @@ export const ViewSecretRequestPage = () => {
       )}
       {data?.isSecretValueSet && (
         <Alert tone="info">
-          <AlertTitle>Secret already shared</AlertTitle>
-          <AlertDescription>A value has already been shared for this request.</AlertDescription>
+          <AlertTitle>密钥已共享</AlertTitle>
+          <AlertDescription>已为此请求共享了值。</AlertDescription>
         </Alert>
       )}
       {failed && (
         <Alert tone="bad">
-          <AlertTitle>Unable to open secret request</AlertTitle>
+          <AlertTitle>无法打开密钥请求</AlertTitle>
           <AlertDescription>
-            {data?.error || "The secret request you are looking for is missing or has expired."}
+            {data?.error || "您查找的密钥请求不存在或已过期。"}
           </AlertDescription>
         </Alert>
       )}
       {shared && requester && (
         <Alert tone="ok">
           <AlertDescription>
-            {requester.username} has been notified and can view the secret shortly.
+            {requester.username} 已收到通知，很快即可查看该密钥。
           </AlertDescription>
         </Alert>
       )}
@@ -169,7 +169,7 @@ export const ViewSecretRequestPage = () => {
       >
         <Stack gap={4}>
           <Text className={styles.panelTitle}>{title}</Text>
-          {requester && <SmallText muted>Requested by {requester.username}</SmallText>}
+          {requester && <SmallText muted>请求人 {requester.username}</SmallText>}
         </Stack>
         {content}
       </BrandedLayout>
@@ -182,7 +182,7 @@ export const ViewSecretRequestPage = () => {
       title={title}
       description={
         requester
-          ? `Requested by ${requester.username} from ${requester.organizationName}`
+          ? `由 ${requester.username} 从 ${requester.organizationName} 发起请求`
           : undefined
       }
     >

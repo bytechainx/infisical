@@ -69,7 +69,7 @@ export const ProjectTypeNav = () => {
           className="cursor-pointer hover:bg-foreground/[0.025]"
         >
           <ChevronLeft />
-          <span>Organization</span>
+          <span>组织</span>
         </Link>
       </SidebarGroupLabel>
       <SidebarMenu>
@@ -85,14 +85,14 @@ export const ProjectTypeNav = () => {
               !isOnSecretManagementInsights &&
               !isOnProductSettings
             }
-            tooltip="Projects"
+            tooltip="项目"
           >
             <Link
               to="/organizations/$orgId/projects/$type"
               params={{ orgId: resolvedOrgId, type: typeSlug ?? "" }}
             >
               <ProjectIcon className="size-4" />
-              <span>Projects</span>
+              <span>项目</span>
             </Link>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -104,14 +104,14 @@ export const ProjectTypeNav = () => {
               asChild
               closeOnMobile
               isActive={isOnKmipServers}
-              tooltip="KMIP Servers"
+              tooltip="KMIP 服务器"
             >
               <Link
                 to="/organizations/$orgId/projects/kms/kmip-servers"
                 params={{ orgId: resolvedOrgId }}
               >
                 <Server className="size-4" />
-                <span>KMIP Servers</span>
+                <span>KMIP 服务器</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -124,14 +124,14 @@ export const ProjectTypeNav = () => {
               asChild
               closeOnMobile
               isActive={isOnSecretManagementInsights}
-              tooltip="Insights"
+              tooltip="洞察"
             >
               <Link
                 to="/organizations/$orgId/projects/secret-management/insights"
                 params={{ orgId: resolvedOrgId }}
               >
                 <ActivityIcon className="size-4" />
-                <span>Insights</span>
+                <span>洞察</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -144,14 +144,14 @@ export const ProjectTypeNav = () => {
               asChild
               closeOnMobile
               isActive={isOnSecretSharing}
-              tooltip="Secret Sharing"
+              tooltip="密钥共享"
             >
               <Link
                 to="/organizations/$orgId/projects/secret-management/secret-sharing"
                 params={{ orgId: resolvedOrgId }}
               >
                 <Share2 className="size-4" />
-                <span>Secret Sharing</span>
+                <span>密钥共享</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -164,12 +164,12 @@ export const ProjectTypeNav = () => {
               asChild
               closeOnMobile
               isActive={isOnProductSettings}
-              tooltip="Product Settings"
+              tooltip="产品设置"
             >
               {productSettingsPath ? (
                 <Link to={productSettingsPath} params={{ orgId: resolvedOrgId }}>
                   <SlidersHorizontal className="size-4" />
-                  <span>Product Settings</span>
+                  <span>产品设置</span>
                 </Link>
               ) : (
                 <Link
@@ -177,7 +177,7 @@ export const ProjectTypeNav = () => {
                   params={{ orgId: resolvedOrgId, type: typeSlug ?? "" }}
                 >
                   <SlidersHorizontal className="size-4" />
-                  <span>Product Settings</span>
+                  <span>产品设置</span>
                 </Link>
               )}
             </SidebarMenuButton>

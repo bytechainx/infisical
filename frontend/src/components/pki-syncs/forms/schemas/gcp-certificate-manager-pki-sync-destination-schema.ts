@@ -25,14 +25,14 @@ const GcpLabelSchema = z.object({
   key: z
     .string()
     .trim()
-    .min(1, "Label key is required")
+    .min(1, "标签键为必填项")
     .max(63)
     .regex(
       /^[a-z][a-z0-9_-]{0,62}$/,
-      "Label keys must start with a lowercase letter and contain only lowercase letters, digits, hyphens and underscores"
+      "标签键必须以小写字母开头，且只能包含小写字母、数字、连字符和下划线"
     )
     .refine((value) => !GCP_RESERVED_LABEL_KEYS.includes(value), {
-      message: "This label key is set by Infisical and cannot be overridden"
+      message: "此标签键由 Infisical 设置，无法覆盖"
     }),
   value: z
     .string()
@@ -40,7 +40,7 @@ const GcpLabelSchema = z.object({
     .max(63)
     .regex(
       /^[a-z0-9_-]*$/,
-      "Label values may contain only lowercase letters, digits, hyphens and underscores"
+      "标签值只能包含小写字母、数字、连字符和下划线"
     )
 });
 
@@ -67,24 +67,24 @@ const GcpCertificateManagerSyncOptionsSchema = z.object({
   certificateNameSchema: z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine(
       (value) => value.includes("{{certificateId}}") || value.includes("{{shortCertificateId}}"),
       {
         message:
-          "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder so every certificate gets a unique name"
+          "证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，以确保每张证书都获得唯一名称"
       }
     )
     .refine((value) => GCP_CERTIFICATE_NAME_ALLOWED_CONTENT.test(value), {
       message:
-        "Certificate name schema may only contain lowercase letters, digits, hyphens and placeholders. GCP Certificate Manager does not allow uppercase letters, underscores or dots in a resource ID"
+        "证书名称模式只能包含小写字母、数字、连字符和占位符。GCP Certificate Manager 不允许资源 ID 中包含大写字母、下划线或点号"
     })
     .refine((value) => GCP_NAME_LEADING_LETTER.test(value), {
       message:
-        'Certificate name schema must start with a lowercase letter, because GCP Certificate Manager requires a resource ID to start with a letter and a placeholder can resolve to a digit. Prefix the schema, for example "infisical-{{certificateId}}"'
+        "证书名称模式必须以小写字母开头，因为 GCP Certificate Manager 要求资源 ID 以字母开头，而占位符可能解析为数字。请为模式添加前缀，例如 \"infisical-{{certificateId}}\""
     })
     .refine((value) => compileTestName(value).length <= GCP_MAX_NAME_LENGTH, {
-      message: `Certificate name schema must compile to at most ${GCP_MAX_NAME_LENGTH} characters for GCP Certificate Manager`
+      message: `对于 GCP Certificate Manager，证书名称架构编译后最多只能包含 ${GCP_MAX_NAME_LENGTH} 个字符`
     })
 });
 
@@ -93,24 +93,24 @@ const GcpCertificateManagerDestinationConfigSchema = z
     gcpProjectId: z
       .string()
       .trim()
-      .min(1, "GCP project is required")
+      .min(1, "必须提供 GCP 项目")
       .max(30)
       .regex(
         /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/,
-        "GCP project ID must be 6-30 characters of lowercase letters, digits and hyphens"
+        "GCP 项目 ID 必须为 6-30 个字符，且仅包含小写字母、数字和连字符"
       ),
-    location: z.string().trim().min(1, "Location is required"),
+    location: z.string().trim().min(1, "位置为必填项"),
     scope: z.nativeEnum(GcpCertificateManagerScope).default(GcpCertificateManagerScope.Default),
     certificateMapBinding: z
       .object({
         certificateMap: z
           .string()
           .trim()
-          .min(1, "Certificate map is required")
+          .min(1, "证书映射为必填项")
           .max(63)
           .regex(
             /^[a-z0-9-]{1,63}$/,
-            "Certificate map name must contain only lowercase letters, digits and hyphens"
+            "证书映射名称只能包含小写字母、数字和连字符"
           ),
         hostname: z
           .string()
@@ -122,7 +122,7 @@ const GcpCertificateManagerDestinationConfigSchema = z
             (value) =>
               value === undefined ||
               /^(\*\.)?([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$/.test(value),
-            'Hostname must be a fully qualified domain name or a wildcard expression such as "*.example.com"'
+            "主机名必须是完全限定域名或通配符表达式，例如 \"*.example.com\""
           )
       })
       .optional()
@@ -172,15 +172,15 @@ export const UpdateGcpCertificateManagerPkiSyncDestinationSchema =
       name: z
         .string()
         .trim()
-        .min(1, "Name is required")
-        .max(255, "Name must be less than 255 characters"),
+        .min(1, "名称为必填项")
+        .max(255, "名称不能超过 255 个字符"),
       destination: z.literal(PkiSync.GcpCertificateManager),
       connection: z.object({
-        id: z.string().uuid("Invalid connection ID format"),
+        id: z.string().uuid("连接 ID 格式无效"),
         name: z
           .string()
-          .min(1, "Connection name is required")
-          .max(255, "Connection name must be less than 255 characters")
+          .min(1, "连接名称为必填项")
+          .max(255, "连接名称不能超过 255 个字符")
       })
     })
   );

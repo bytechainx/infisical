@@ -201,22 +201,22 @@ function CloudflareApiTokenParameters() {
   return (
     <Tabs defaultValue="general">
       <TabsList>
-        <TabsTrigger value="general">General</TabsTrigger>
-        <TabsTrigger value="restrictions">Restrictions</TabsTrigger>
+        <TabsTrigger value="general">常规</TabsTrigger>
+        <TabsTrigger value="restrictions">限制</TabsTrigger>
       </TabsList>
       <TabsContent value="general">
         <Stack gap={16}>
           <TextField
             name="parameters.name"
-            label="Token Name"
-            tooltip="The name for the generated Cloudflare API token. A timestamp is appended so each rotated token is distinct."
+            label="令牌名称"
+            tooltip="生成的 Cloudflare API 令牌名称。系统会附加时间戳，使每次轮换的令牌各不相同。"
             placeholder="infisical-rotated-token"
             maxLength={CLOUDFLARE_TOKEN_NAME_MAX_LENGTH}
           />
           <FieldSet>
             <Inline gap={4} wrap={false}>
-              <FieldLegend variant="label">Access Policies</FieldLegend>
-              <InfoTip content="Each row grants one permission group over the entire account, all zones in the account, or a specific set of zones. Rows targeting the same resources are combined into a single Cloudflare policy." />
+              <FieldLegend variant="label">访问策略</FieldLegend>
+              <InfoTip content="每一行可为整个账户、账户中的所有区域或指定的一组区域授予一个权限组。指向相同资源的多个行将合并为单条 Cloudflare 策略。" />
             </Inline>
             <Stack gap={12}>
               {policyFields.fields.map(({ id }, i) => {
@@ -226,13 +226,13 @@ function CloudflareApiTokenParameters() {
                   <Card
                     key={id}
                     size="sm"
-                    title={`Policy ${i + 1}`}
+                    title={`策略 ${i + 1}`}
                     action={
                       <Button
                         type="button"
                         variant="ghost"
                         size="icon-xs"
-                        aria-label="Delete policy"
+                        aria-label="删除策略"
                         onClick={() => {
                           const current = getValues("parameters.policies");
                           if (current && current.length > 1) {
@@ -249,14 +249,14 @@ function CloudflareApiTokenParameters() {
                     <Grid columns={2} gap={12}>
                       <SelectField
                         name={`parameters.policies.${i}.effect`}
-                        label="Effect"
+                        label="效果"
                         options={toOptions(CLOUDFLARE_POLICY_EFFECT_MAP)}
                       />
                       <Controller
                         control={control}
                         name={`parameters.policies.${i}.scope`}
                         render={({ field, fieldState: { error } }) => (
-                          <RotationField label="Scope" error={error?.message}>
+                          <RotationField label="范围" error={error?.message}>
                             <Select
                               value={field.value}
                               onValueChange={(next) => {
@@ -275,16 +275,16 @@ function CloudflareApiTokenParameters() {
                         <PickerField
                           multiple
                           name={`parameters.policies.${i}.zoneIds`}
-                          label="Zones"
-                          placeholder="Select zones..."
+                          label="区域"
+                          placeholder="选择区域..."
                           options={asOptions(zones)}
                         />
                       )}
                       <div className={showZones ? undefined : "col-span-2"}>
                         <PickerField
                           name={`parameters.policies.${i}.permissionGroupId`}
-                          label="Permission group"
-                          placeholder="Select a permission group..."
+                          label="权限组"
+                          placeholder="选择权限组..."
                           options={permissionGroupOptionsFor(permissionGroups, scope)}
                         />
                       </div>
@@ -300,7 +300,7 @@ function CloudflareApiTokenParameters() {
                   icon="plus"
                   onClick={() => policyFields.append(DEFAULT_POLICY)}
                 >
-                  Add policy
+                  添加策略
                 </Button>
               </div>
             </Stack>
@@ -311,13 +311,13 @@ function CloudflareApiTokenParameters() {
         <Stack gap={16}>
           <IpListField
             name="parameters.allowedIps"
-            label="Allowed IPs"
-            tooltip="The generated token can only be used from these IP addresses or CIDR blocks. One entry per line. Leave empty to allow any IP."
+            label="允许的 IP"
+            tooltip="生成的令牌仅限从以下 IP 地址或 CIDR 网段使用。每行一个条目，留空则允许任何 IP。"
           />
           <IpListField
             name="parameters.disallowedIps"
-            label="Disallowed IPs"
-            tooltip="The generated token cannot be used from these IP addresses or CIDR blocks. One entry per line."
+            label="禁止的 IP"
+            tooltip="生成的令牌不能从这些 IP 地址或 CIDR 网段使用。每行一个条目。"
           />
         </Stack>
       </TabsContent>
@@ -340,15 +340,15 @@ function CloudflareR2AccessKeyParameters() {
   return (
     <Tabs defaultValue="general">
       <TabsList>
-        <TabsTrigger value="general">General</TabsTrigger>
-        <TabsTrigger value="restrictions">Restrictions</TabsTrigger>
+        <TabsTrigger value="general">常规</TabsTrigger>
+        <TabsTrigger value="restrictions">限制</TabsTrigger>
       </TabsList>
       <TabsContent value="general">
         <Stack gap={16}>
           <TextField
             name="parameters.name"
-            label="Token Name"
-            tooltip="The name for the generated Cloudflare API token that backs the access key. A timestamp is appended so each rotated key is distinct."
+            label="令牌名称"
+            tooltip="所生成的用于支持访问密钥的 Cloudflare API 令牌名称。系统会附加时间戳，确保每次轮换的密钥各不相同。"
             placeholder="infisical-r2-access-key"
             maxLength={CLOUDFLARE_TOKEN_NAME_MAX_LENGTH}
           />
@@ -357,14 +357,14 @@ function CloudflareR2AccessKeyParameters() {
             name="parameters.buckets"
             render={({ field, fieldState: { error } }) => (
               <RotationField
-                label="Buckets"
-                tooltip="The R2 buckets the generated access key can act on. Buckets are granted by name, so renaming one in Cloudflare requires updating this rotation."
+                label="存储桶"
+                tooltip="生成的访问密钥可操作的 R2 存储桶。存储桶按名称授权，因此在 Cloudflare 中重命名存储桶后需要更新此轮换。"
                 error={error?.message}
               >
                 <Combobox
                   ref={field.ref}
                   multiple
-                  label="Buckets"
+                  label="存储桶"
                   value={((field.value ?? []) as TCloudflareR2BucketSelection[]).map(r2BucketKey)}
                   onValueChange={(keys) =>
                     field.onChange(
@@ -378,7 +378,7 @@ function CloudflareR2AccessKeyParameters() {
                     label: bucket.name,
                     meta: CLOUDFLARE_R2_JURISDICTION_MAP[bucket.jurisdiction]
                   }))}
-                  placeholder="Select buckets..."
+                  placeholder="选择存储桶..."
                   disabled={!connectionId}
                   invalid={Boolean(error)}
                 />
@@ -387,8 +387,8 @@ function CloudflareR2AccessKeyParameters() {
           />
           <SelectField
             name="parameters.accessLevel"
-            label="Access Level"
-            tooltip="What the generated key can do on the selected buckets. Read only allows get and list; Read & Write also allows put and delete."
+            label="访问级别"
+            tooltip="生成的密钥在所选存储桶上可执行的操作。只读允许 get 和 list；读写还允许 put 和 delete。"
             options={toOptions(CLOUDFLARE_R2_ACCESS_LEVEL_MAP)}
             defaultValue={CloudflareR2AccessLevel.ObjectRead}
           />
@@ -398,13 +398,13 @@ function CloudflareR2AccessKeyParameters() {
         <Stack gap={16}>
           <IpListField
             name="parameters.allowedIps"
-            label="Allowed IPs"
-            tooltip="The generated access key can only be used from these IP addresses or CIDR blocks. One entry per line. Leave empty to allow any IP."
+            label="允许的 IP"
+            tooltip="生成的访问密钥仅限从以下 IP 地址或 CIDR 网段使用。每行一个条目，留空则允许任何 IP。"
           />
           <IpListField
             name="parameters.disallowedIps"
-            label="Disallowed IPs"
-            tooltip="The generated access key cannot be used from these IP addresses or CIDR blocks. One entry per line."
+            label="禁止的 IP"
+            tooltip="生成的访问密钥禁止从以下 IP 地址或 CIDR 网段使用。每行一个条目。"
           />
         </Stack>
       </TabsContent>
@@ -418,9 +418,9 @@ function StripeApiKeyParameters() {
     <>
       <TextField
         name="parameters.keyName"
-        label="Key Name"
-        tooltip="Optional. The name of each key this rotation creates in Stripe. Infisical adds a timestamp to each name so you can tell the old and new key apart. If empty, the name is infisical-managed."
-        placeholder="e.g. payments-service"
+        label="密钥名称"
+        tooltip="可选。此轮换在 Stripe 中创建的每个密钥的名称。Infisical 会在每个名称后附加时间戳，以便区分新旧密钥。若留空，名称默认为 infisical-managed。"
+        placeholder="例如 payments-service"
       />
       <Controller
         control={control}
@@ -453,41 +453,41 @@ function LiteLLMApiKeyParameters() {
   return (
     <Tabs defaultValue="general">
       <TabsList>
-        <TabsTrigger value="general">General</TabsTrigger>
-        <TabsTrigger value="advanced">Advanced</TabsTrigger>
+        <TabsTrigger value="general">常规</TabsTrigger>
+        <TabsTrigger value="advanced">高级</TabsTrigger>
       </TabsList>
       <TabsContent value="general">
         <Stack gap={16}>
           <TextField
             name="parameters.name"
-            label="Key Name"
-            tooltip="A descriptive name for the generated key. Infisical appends a timestamp so each rotated key stays unique and records its creation time."
+            label="密钥名称"
+            tooltip="生成的密钥的描述性名称。Infisical 会附加时间戳，以确保每次轮换的密钥保持唯一并记录其创建时间。"
             placeholder="my-rotated-key"
             maxLength={LITELLM_API_KEY_NAME_MAX_LENGTH}
           />
           <PickerField
             name="parameters.userId"
-            label="User"
+            label="用户"
             optional
-            tooltip="Associate the generated key with a LiteLLM user. Search by email."
-            placeholder="Search for a user..."
+            tooltip="将生成的密钥关联到 LiteLLM 用户。按邮箱搜索。"
+            placeholder="搜索用户..."
             options={asOptions(users)}
           />
           <PickerField
             name="parameters.teamId"
-            label="Team"
+            label="团队"
             optional
-            tooltip="Associate the generated key with a LiteLLM team. Search by team alias."
-            placeholder="Search for a team..."
+            tooltip="将生成的密钥关联到 LiteLLM 团队。按团队别名搜索。"
+            placeholder="搜索团队..."
             options={asOptions(teams)}
           />
           <PickerField
             multiple
             name="parameters.models"
-            label="Models"
+            label="模型"
             optional
-            tooltip="Restrict the generated key to specific models. Leave empty to allow all models."
-            placeholder="Select models..."
+            tooltip="将生成的密钥限制为特定模型。留空则允许所有模型。"
+            placeholder="选择模型..."
             options={asOptions(models)}
           />
         </Stack>
@@ -496,9 +496,9 @@ function LiteLLMApiKeyParameters() {
         <Stack gap={16}>
           <TextField
             name="parameters.additionalOptions"
-            label="Additional Key Options (JSON)"
+            label="额外密钥选项（JSON）"
             optional
-            tooltip="Common fields: max_budget (number), tpm_limit / rpm_limit (numbers), metadata (object). user_id, team_id and models are set on the general tab; key_alias, auto_rotate, rotation_interval, duration, send_invite_email and key_type are managed by Infisical and cannot be set here."
+            tooltip="常用字段：max_budget（数字）、tpm_limit / rpm_limit（数字）、metadata（对象）。user_id、team_id 和 models 在常规选项卡中设置；key_alias、auto_rotate、rotation_interval、duration、send_invite_email 和 key_type 由 Infisical 管理，无法在此处设置。"
             placeholder={DEFAULT_LITELLM_OPTIONS}
             defaultValue={DEFAULT_LITELLM_OPTIONS}
             multiline
@@ -514,10 +514,10 @@ const OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH = 100;
 const NO_RESET_VALUE = "none";
 
 const LIMIT_RESET_OPTIONS = [
-  { label: "No Reset", value: NO_RESET_VALUE },
-  { label: "Daily", value: OpenRouterLimitReset.Daily },
-  { label: "Weekly", value: OpenRouterLimitReset.Weekly },
-  { label: "Monthly", value: OpenRouterLimitReset.Monthly }
+  { label: "不重置", value: NO_RESET_VALUE },
+  { label: "每日", value: OpenRouterLimitReset.Daily },
+  { label: "每周", value: OpenRouterLimitReset.Weekly },
+  { label: "每月", value: OpenRouterLimitReset.Monthly }
 ];
 
 function OpenRouterApiKeyParameters() {
@@ -529,19 +529,19 @@ function OpenRouterApiKeyParameters() {
     <>
       <PickerField
         name="parameters.workspaceId"
-        label="Workspace"
+        label="工作区"
         optional
-        tooltip="The OpenRouter workspace to create API keys in. Leave blank to use your OpenRouter Default workspace. This cannot be changed after the rotation is created."
-        description={isUpdate ? "Cannot be updated." : undefined}
-        placeholder="Select a workspace..."
+        tooltip="要在其中创建 API 密钥的 OpenRouter 工作空间。留空则使用您的 OpenRouter 默认工作空间。创建轮换后不可更改。"
+        description={isUpdate ? "无法更新。" : undefined}
+        placeholder="选择工作区..."
         options={asOptions(workspaces)}
         disabled={isUpdate}
       />
       <TextField
         name="parameters.name"
-        label="Key Name"
-        tooltip="A descriptive name for the generated API key"
-        placeholder="My Rotated API Key"
+        label="密钥名称"
+        tooltip="生成的 API 密钥的描述性名称"
+        placeholder="我的已轮换 API 密钥"
         maxLength={OPEN_ROUTER_API_KEY_NAME_MAX_LENGTH}
       />
       <Controller
@@ -549,9 +549,9 @@ function OpenRouterApiKeyParameters() {
         name="parameters.limit"
         render={({ field, fieldState: { error } }) => (
           <RotationField
-            label="Credit Limit (USD)"
+            label="信用额度 (USD)"
             optional
-            tooltip="Optional spending limit in USD for the generated API key"
+            tooltip="所生成 API 密钥的可选支出限额（USD）"
             error={error?.message}
           >
             <Input
@@ -564,7 +564,7 @@ function OpenRouterApiKeyParameters() {
                 const { value } = event.target;
                 field.onChange(value === "" ? null : Number(value));
               }}
-              placeholder="Leave blank for unlimited"
+              placeholder="留空表示不限制"
               invalid={Boolean(error)}
             />
           </RotationField>
@@ -575,9 +575,9 @@ function OpenRouterApiKeyParameters() {
         name="parameters.limitReset"
         render={({ field, fieldState: { error } }) => (
           <RotationField
-            label="Reset Limit Every"
+            label="限制重置周期"
             optional
-            tooltip="How often the spending limit resets (daily, weekly, or monthly). Resets happen at midnight UTC."
+            tooltip="消费限额的重置频率（每日、每周或每月）。重置将在 UTC 午夜进行。"
             error={error?.message}
           >
             <Select
@@ -596,11 +596,11 @@ function OpenRouterApiKeyParameters() {
         render={({ field }) => (
           <Switch
             ref={field.ref}
-            label="Include BYOK"
+            label="包含 BYOK"
             description={
               field.value
-                ? "BYOK usage counts toward this key's spending limit."
-                : "Only OpenRouter credits count toward the limit."
+                ? "BYOK 用量将计入此密钥的支出限额。"
+                : "仅 OpenRouter 额度计入该限额。"
             }
             layout="row"
             checked={Boolean(field.value)}
@@ -688,7 +688,7 @@ function CloudflareApiTokenReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Token Name", parameters.name as string],
           ...policies.map(
@@ -709,7 +709,7 @@ function CloudflareApiTokenReview() {
         ]}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Token ID", mapping.tokenId],
           ["API Token", mapping.apiToken]
@@ -726,7 +726,7 @@ function CloudflareR2AccessKeyReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Token Name", parameters.name as string],
           [
@@ -746,7 +746,7 @@ function CloudflareR2AccessKeyReview() {
         ]}
       />
       <ReviewSection
-        label="Secrets Mapping"
+        label="密钥映射"
         items={[
           ["Access Key ID", mapping.accessKeyId],
           ["Secret Access Key", mapping.secretAccessKey]
@@ -773,7 +773,7 @@ function StripeApiKeyReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ...(keyName ? [["Key Name", keyName] as const] : []),
           ...(permissions.length
@@ -781,7 +781,7 @@ function StripeApiKeyReview() {
             : [])
         ]}
       />
-      <ReviewSection label="Secrets Mapping" items={[["API Key", mapping.apiKey]]} />
+      <ReviewSection label="密钥映射" items={[["API Key", mapping.apiKey]]} />
     </>
   );
 }
@@ -795,7 +795,7 @@ function LiteLLMApiKeyReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Key Name", parameters.name as string],
           ...(userId ? [["User", userId] as const] : []),
@@ -811,7 +811,7 @@ function LiteLLMApiKeyReview() {
           ]
         ]}
       />
-      <ReviewSection label="Secrets Mapping" items={[["API Key", mapping.apiKey]]} />
+      <ReviewSection label="密钥映射" items={[["API Key", mapping.apiKey]]} />
     </>
   );
 }
@@ -831,7 +831,7 @@ function OpenRouterApiKeyReview() {
   return (
     <>
       <ReviewSection
-        label="Parameters"
+        label="参数"
         items={[
           ["Key Name", parameters.name as string],
           ...(workspaceId ? [["Workspace ID", workspaceId] as const] : []),
@@ -844,7 +844,7 @@ function OpenRouterApiKeyReview() {
             : [])
         ]}
       />
-      <ReviewSection label="Secrets Mapping" items={[["API Key", mapping.apiKey]]} />
+      <ReviewSection label="密钥映射" items={[["API Key", mapping.apiKey]]} />
     </>
   );
 }

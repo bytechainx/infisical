@@ -15,18 +15,18 @@ export const KEYSTORE_PASSWORD_REQUIRED_MESSAGE =
 export const ExportPasswordSchema = z
   .string()
   .min(1)
-  .max(1024, "The export password must be at most 1024 characters")
+  .max(1024, "导出密码最多不能超过 1024 个字符")
   .refine((password) => password.trim().length > 0, {
-    message: "The export password cannot be blank"
+    message: "导出密码不能为空"
   });
 
 export const KeystoreAliasSchema = z
   .string()
   .trim()
-  .max(128, "Keystore alias must be at most 128 characters")
+  .max(128, "密钥库别名最多包含 128 个字符")
   .refine((v) => [...v].every((c) => KEYSTORE_ALIAS_CHARACTERS.includes(c)), {
     message:
-      "Keystore alias may only contain letters, digits, dots (.), dashes (-), and underscores (_)"
+      "密钥库别名只能包含字母、数字、点 (.)、短横线 (-) 和下划线 (_)"
   })
   .transform((v) => v || undefined)
   .optional();
@@ -34,27 +34,27 @@ export const KeystoreAliasSchema = z
 export const HostCommandSchema = z
   .string()
   .trim()
-  .max(HOST_COMMAND_MAX_LENGTH, `Command must be at most ${HOST_COMMAND_MAX_LENGTH} characters`)
+  .max(HOST_COMMAND_MAX_LENGTH, `命令长度不能超过 ${HOST_COMMAND_MAX_LENGTH} 个字符`)
   .nullish()
   .transform((command) => command || null);
 
 export const PkiSyncConnectionSchema = z.object({
-  id: z.string().uuid("Invalid connection ID format"),
-  name: z.string().max(255, "Connection name must be less than 255 characters"),
+  id: z.string().uuid("连接 ID 格式无效"),
+  name: z.string().max(255, "连接名称不能超过 255 个字符"),
   app: z.nativeEnum(AppConnection).optional()
 });
 
 export const PkiSyncTargetPortSchema = z.coerce
   .number()
   .int()
-  .min(1, "Port must be between 1 and 65535")
-  .max(65535, "Port must be between 1 and 65535")
+  .min(1, "端口必须在 1 到 65535 之间")
+  .max(65535, "端口必须在 1 到 65535 之间")
   .optional();
 
 export const PkiSyncTargetHostSchema = z
   .string()
   .trim()
-  .max(253, "Target host is too long")
+  .max(253, "目标主机过长")
   .refine(
     (value) =>
       !value ||
@@ -63,7 +63,7 @@ export const PkiSyncTargetHostSchema = z
       ),
     {
       message:
-        "Target host must be a hostname or IP address (for example server01.corp.example.com or 10.0.0.5)"
+        "目标主机必须是主机名或 IP 地址（例如 server01.corp.example.com 或 10.0.0.5）"
     }
   )
   .transform((value) => value || undefined)
@@ -93,7 +93,7 @@ export const BasePkiSyncSchema = <T extends AnyZodObject | undefined = undefined
     certificateNameSchema: z
       .string()
       .trim()
-      .min(1, "Certificate name schema is required")
+      .min(1, "证书名称模板为必填项")
       .refine(
         (val) => {
           const allowedOptionalPlaceholders = [
@@ -122,7 +122,7 @@ export const BasePkiSyncSchema = <T extends AnyZodObject | undefined = undefined
         },
         {
           message:
-            "Certificate name schema must include the {{certificateId}} or {{shortCertificateId}} placeholder. It can also include {{profileId}}, {{applicationId}}, {{applicationName}}, and {{commonName}} placeholders. Only alphanumeric characters (a-z, A-Z, 0-9), dashes (-), underscores (_), and slashes (/) are allowed besides the placeholders."
+            "证书名称模式必须包含 {{certificateId}} 或 {{shortCertificateId}} 占位符，也可以包含 {{profileId}}、{{applicationId}}、{{applicationName}} 和 {{commonName}} 占位符。除占位符外，仅允许使用字母数字字符（a-z、A-Z、0-9）、短横线（-）、下划线（_）和斜杠（/）。"
         }
       )
   });
@@ -137,8 +137,8 @@ export const BasePkiSyncSchema = <T extends AnyZodObject | undefined = undefined
     name: z
       .string()
       .trim()
-      .min(1, "Name is required")
-      .max(256, "Name must be less than 256 characters"),
+      .min(1, "名称为必填项")
+      .max(256, "名称必须少于 256 个字符"),
     description: z.string().optional(),
     isAutoSyncEnabled: z.boolean().default(true),
     subscriberId: z.string().nullable().optional(),
@@ -146,7 +146,7 @@ export const BasePkiSyncSchema = <T extends AnyZodObject | undefined = undefined
       .object({
         profileIds: z
           .array(z.string().uuid())
-          .max(20, "A filter can use at most 20 profiles")
+          .max(20, "筛选条件最多可使用 20 个配置文件")
           .optional(),
         certificateOrderIds: z
           .string()
@@ -154,17 +154,17 @@ export const BasePkiSyncSchema = <T extends AnyZodObject | undefined = undefined
           .array()
           .max(
             MAX_FILTER_CERTIFICATE_ORDERS,
-            `A filter can name at most ${MAX_FILTER_CERTIFICATE_ORDERS} certificate orders`
+            `筛选器最多只能指定 ${MAX_FILTER_CERTIFICATE_ORDERS} 个证书订单`
           )
           .optional(),
         metadata: z
           .array(
             z.object({
-              key: z.string().trim().min(1, "Enter a metadata key or remove the pair").max(255),
+              key: z.string().trim().min(1, "输入元数据键或移除该键值对").max(255),
               value: z.string().trim().max(1020).optional()
             })
           )
-          .max(20, "A filter can use at most 20 metadata pairs")
+          .max(20, "筛选条件最多可使用 20 组元数据")
           .optional()
       })
       .nullish(),
@@ -186,7 +186,7 @@ export const buildWindowsCertificateNameSchema = (message: string) =>
   z
     .string()
     .trim()
-    .min(1, "Certificate name schema is required")
+    .min(1, "证书名称模板为必填项")
     .refine((val) => /^[a-zA-Z0-9._-]{1,200}$/.test(compileWindowsCertificateName(val)), {
       message
     });

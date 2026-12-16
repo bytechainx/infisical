@@ -64,7 +64,7 @@ export const LogsTable = ({ filter, refetchInterval, timezone }: Props) => {
           <EmptyMedia variant="icon">
             <Lock />
           </EmptyMedia>
-          <EmptyTitle>Upgrade your plan to view audit logs</EmptyTitle>
+          <EmptyTitle>升级您的方案以查看审计日志</EmptyTitle>
         </EmptyHeader>
       </Empty>
     );
@@ -81,8 +81,8 @@ export const LogsTable = ({ filter, refetchInterval, timezone }: Props) => {
           </EmptyMedia>
           <EmptyTitle>
             {status?.auditLogStorageDisabled
-              ? "Audit log storage is disabled"
-              : "No audit logs on file"}
+              ? "审计日志存储已禁用"
+              : "暂无审计日志记录"}
           </EmptyTitle>
         </EmptyHeader>
       </Empty>
@@ -99,8 +99,8 @@ export const LogsTable = ({ filter, refetchInterval, timezone }: Props) => {
                 {isLoading && <Loader2Icon className="size-3.5 animate-spin text-muted" />}
               </span>
             </TableHead>
-            <TableHead className="w-64">Timestamp</TableHead>
-            <TableHead>Event</TableHead>
+            <TableHead className="w-64">时间戳</TableHead>
+            <TableHead>事件</TableHead>
             <TableHead variant="action" />
           </TableRow>
         </TableHeader>
@@ -148,10 +148,10 @@ export const LogsTable = ({ filter, refetchInterval, timezone }: Props) => {
               isPending={isFetchingNextPage}
               onClick={() => fetchNextPage()}
             >
-              Load More
+              加载更多
             </Button>
           ) : (
-            <span className="text-xs text-muted">End of logs</span>
+            <span className="text-xs text-muted">日志末尾</span>
           )}
         </TableAttachedFooter>
       )}

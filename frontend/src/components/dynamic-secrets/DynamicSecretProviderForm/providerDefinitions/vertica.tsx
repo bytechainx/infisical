@@ -27,22 +27,22 @@ const connectionFields = [
   {
     name: "inputs.host",
     type: "text",
-    label: "Host",
+    label: "主机",
     placeholder: "vertica.example.com",
     layout: "half"
   },
-  { name: "inputs.port", type: "number", label: "Port", layout: "half" },
+  { name: "inputs.port", type: "number", label: "端口", layout: "half" },
   {
     name: "inputs.database",
     type: "text",
-    label: "Database",
+    label: "数据库",
     placeholder: "VMart",
     layout: "half"
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "User",
+    label: "用户",
     placeholder: "dbadmin",
     autoComplete: "off",
     layout: "half"
@@ -50,8 +50,8 @@ const connectionFields = [
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter database password",
+    label: "密码",
+    placeholder: "输入数据库密码",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -61,14 +61,14 @@ const statementFields = [
   {
     name: "usernameTemplate",
     type: "text",
-    label: "Username Template",
+    label: "用户名模板",
     placeholder: "{{randomUsername}}"
   },
-  { name: "inputs.creationStatement", type: "textarea", label: "Creation Statement", rows: 3 },
+  { name: "inputs.creationStatement", type: "textarea", label: "创建语句", rows: 3 },
   {
     name: "inputs.revocationStatement",
     type: "textarea",
-    label: "Revocation Statement",
+    label: "撤销语句",
     rows: 3
   }
 ] as const;
@@ -77,42 +77,42 @@ const passwordRequirementFields = [
   {
     name: "inputs.passwordRequirements.length",
     type: "number",
-    label: "Password Length",
-    description: "Total generated password length."
+    label: "密码长度",
+    description: "生成的密码总长度。"
   },
   {
     name: "inputs.passwordRequirements.required.lowercase",
     type: "number",
-    label: "Lowercase Count",
-    description: "Minimum number of lowercase letters.",
+    label: "小写字母数量",
+    description: "最少小写字母数量。",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.uppercase",
     type: "number",
-    label: "Uppercase Count",
-    description: "Minimum number of uppercase letters.",
+    label: "大写字母数量",
+    description: "最少大写字母数量。",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.digits",
     type: "number",
-    label: "Digit Count",
-    description: "Minimum number of digits.",
+    label: "数字位数",
+    description: "最少数字数量。",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.required.symbols",
     type: "number",
-    label: "Symbol Count",
-    description: "Minimum number of symbols.",
+    label: "符号数量",
+    description: "最少符号数量。",
     layout: "half"
   },
   {
     name: "inputs.passwordRequirements.allowedSymbols",
     type: "text",
-    label: "Allowed Symbols",
-    description: "Symbols available to the password generator.",
+    label: "允许的符号",
+    description: "密码生成器可用的符号。",
     isOptional: true
   }
 ] as const;
@@ -143,7 +143,7 @@ const VerticaFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
 
                 return (
                   <Field data-invalid={Boolean(error)} data-disabled={!isAllowed}>
-                    <FieldTitle>Gateway</FieldTitle>
+                    <FieldTitle>网关</FieldTitle>
                     <GatewayPicker
                       isDisabled={!isAllowed}
                       isError={Boolean(error)}
@@ -184,7 +184,7 @@ const VerticaFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
       <DynamicSecretProviderGroup
         id="vertica-statements"
         presentation="collapse"
-        title="Modify SQL Statements"
+        title="修改 SQL 语句"
       >
         <DynamicSecretProviderFields fields={statementFields} />
       </DynamicSecretProviderGroup>
@@ -192,9 +192,9 @@ const VerticaFields = ({ mode }: TDynamicSecretProviderRendererProps) => {
       <DynamicSecretProviderGroup
         id="vertica-password"
         presentation="collapse"
-        title="Password Configuration (optional)"
+        title="密码配置（可选）"
       >
-        <FieldDescription>Set constraints on the generated database password.</FieldDescription>
+        <FieldDescription>对生成的数据库密码设置约束条件。</FieldDescription>
         <DynamicSecretProviderFields fields={passwordRequirementFields} />
       </DynamicSecretProviderGroup>
     </>

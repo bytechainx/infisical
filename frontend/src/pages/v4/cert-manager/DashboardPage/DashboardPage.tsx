@@ -63,19 +63,19 @@ const expirationSlices = (stats: TDashboardStats): DonutSlice[] => {
   };
   return [
     {
-      label: "Under 7 days",
+      label: "7 天以内",
       count: count(["expired", "0-7d"]),
       color: "var(--cipher-bad)",
       filters: { filterExpiresDays: "7" }
     },
     {
-      label: "7 to 30 days",
+      label: "7 至 30 天",
       count: count(["8-30d"]),
       color: "var(--cipher-warn)",
       filters: { filterExpiresAfterDays: "7", filterExpiresDays: "30" }
     },
     {
-      label: "Over 30 days",
+      label: "超过 30 天",
       count: count(["31-60d", "61-90d", "90d+"]),
       color: "var(--cipher-ok)",
       filters: { filterExpiresAfterDays: "30" }
@@ -90,13 +90,13 @@ const pqcSlices = (stats: TDashboardStats): DonutSlice[] => {
       .reduce((total, entry) => total + entry.count, 0);
   return [
     {
-      label: "PQC-ready",
+      label: "PQC 就绪",
       count: sum(true),
       color: "var(--cipher-ok)",
       filters: { viewId: "system-pqc" }
     },
     {
-      label: "Classical",
+      label: "经典",
       count: sum(false),
       color: "var(--chart-2)",
       filters: { viewId: "system-non-pqc" }
@@ -116,15 +116,15 @@ const BreakdownSection = ({ stats, projectId }: { stats: TDashboardStats; projec
     <Collapsible open={isBreakdownOpen} onOpenChange={setIsBreakdownOpen}>
       <Stack gap={16}>
         <Inline gap={12} justify="between">
-          <Heading level={2}>Breakdown</Heading>
+          <Heading level={2}>明细</Heading>
           <CollapsibleTrigger asChild>
             <Button
               variant="ghost"
               size="sm"
               iconRight={isBreakdownOpen ? "chev-down" : "chev-right"}
-              aria-label={isBreakdownOpen ? "Hide breakdown" : "Show breakdown"}
+              aria-label={isBreakdownOpen ? "隐藏明细" : "显示明细"}
             >
-              {isBreakdownOpen ? "Hide" : "Show"}
+              {isBreakdownOpen ? "隐藏" : "显示"}
             </Button>
           </CollapsibleTrigger>
         </Inline>
@@ -132,12 +132,12 @@ const BreakdownSection = ({ stats, projectId }: { stats: TDashboardStats; projec
           <Stack gap={32}>
             <Stack gap={16}>
               <Heading level={3} size="subsection">
-                Distribution
+                分布
               </Heading>
               <Grid gap={16} columns={2}>
                 <DonutCard
-                  title="By enrollment method"
-                  label="Enrollment method"
+                  title="按注册方式"
+                  label="注册方式"
                   slices={foldTail(
                     stats.distributions.byEnrollmentMethod,
                     (label) => (enrollmentLabel as Record<string, string>)[label] ?? label,
@@ -146,15 +146,15 @@ const BreakdownSection = ({ stats, projectId }: { stats: TDashboardStats; projec
                   )}
                 />
                 <DonutCard
-                  title="By algorithm"
-                  label="Algorithm"
+                  title="按算法"
+                  label="算法"
                   slices={foldTail(stats.distributions.byAlgorithm, algorithmName, (entry) =>
                     entry.label === "Unknown" ? undefined : { filterKeyAlgorithm: entry.label }
                   )}
                 />
                 <DonutCard
-                  title="By issuing CA"
-                  label="Issuing CA"
+                  title="按签发 CA"
+                  label="签发 CA"
                   slices={foldTail(
                     stats.distributions.byCA,
                     (label) => label,
@@ -162,9 +162,9 @@ const BreakdownSection = ({ stats, projectId }: { stats: TDashboardStats; projec
                   )}
                 />
                 <DonutCard
-                  title="By time to expiry"
-                  label="Time to expiry"
-                  emptyTitle="No expiration data"
+                  title="按距离过期时间"
+                  label="过期剩余时间"
+                  emptyTitle="暂无过期数据"
                   slices={expirationSlices(stats)}
                 />
               </Grid>
@@ -173,23 +173,23 @@ const BreakdownSection = ({ stats, projectId }: { stats: TDashboardStats; projec
             {stats.totals.total > 0 && (
               <Stack gap={16}>
                 <Heading level={3} size="subsection">
-                  Post-quantum readiness
+                  后量子就绪度
                 </Heading>
                 <Grid gap={16} columns={2}>
-                  <DonutCard title="PQC readiness" label="Algorithm type" slices={pqcSlices(stats)}>
+                  <DonutCard title="PQC 就绪度" label="算法类型" slices={pqcSlices(stats)}>
                     <AlgorithmReadiness stats={stats} />
                   </DonutCard>
                   <TrendCard
-                    title="PQC adoption"
+                    title="PQC 采用情况"
                     data={pqcTrend?.periods}
                     range={pqcTrendRange}
                     onRangeChange={setPqcTrendRange}
-                    emptyTitle="No certificates issued in this period"
+                    emptyTitle="此时间段内未签发任何证书"
                     series={[
-                      { key: "pqc", label: "PQC-ready", color: "var(--cipher-ok)" },
+                      { key: "pqc", label: "PQC 就绪", color: "var(--cipher-ok)" },
                       {
                         key: "nonPqc",
-                        label: "Classical",
+                        label: "经典",
                         color: "var(--chart-2)",
                         dashed: true
                       }
@@ -222,9 +222,9 @@ const Dashboard = () => {
   const { data: weekTrend } = adapter.useActivityTrend(id, "7d");
   const { data: history } = adapter.useStatusHistory(id);
 
-  if (isProjectPending) return <Loader size="page" label="Loading dashboard" />;
+  if (isProjectPending) return <Loader size="page" label="正在加载仪表盘" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
-  if (access.isPending) return <Loader size="page" label="Loading dashboard" />;
+  if (access.isPending) return <Loader size="page" label="正在加载仪表盘" />;
 
   const isAdmin = access.data?.memberships.some((membership) =>
     membership.roles.some((role) => role.role === "admin")
@@ -259,13 +259,13 @@ const Dashboard = () => {
     body = (
       <EmptyState
         icon="alert"
-        title="Certificate stats didn't load"
-        description="Reload the page to try again."
+        title="证书统计信息加载失败"
+        description="请重新加载页面并重试。"
       />
     );
   else if (isStatsPending || !stats)
     body = (
-      <Stack gap={32} role="status" aria-label="Loading certificate stats">
+      <Stack gap={32} role="status" aria-label="正在加载证书统计信息">
         <StatusBandLoading />
         <Skeleton height={256} />
       </Stack>
@@ -282,16 +282,16 @@ const Dashboard = () => {
         />
         <AttentionList stats={stats} />
         <TrendCard
-          title="Certificate activity"
+          title="证书活动"
           data={trend?.periods}
           range={trendRange}
           onRangeChange={setTrendRange}
-          emptyTitle="No activity in this period"
+          emptyTitle="此时间段内无活动"
           series={[
-            { key: "issued", label: "Issued", color: "var(--chart-1)" },
-            { key: "expired", label: "Expired", color: "var(--cipher-bad)", dashed: true },
-            { key: "revoked", label: "Revoked", color: "var(--chart-2)", dashed: true },
-            { key: "renewed", label: "Renewed", color: "var(--cipher-ok)" }
+            { key: "issued", label: "已签发", color: "var(--chart-1)" },
+            { key: "expired", label: "已过期", color: "var(--cipher-bad)", dashed: true },
+            { key: "revoked", label: "已撤销", color: "var(--chart-2)", dashed: true },
+            { key: "renewed", label: "已续订", color: "var(--cipher-ok)" }
           ]}
         />
         <BreakdownSection stats={stats} projectId={projectId} />
@@ -301,7 +301,7 @@ const Dashboard = () => {
   return (
     <TooltipProvider>
       <Stack gap={24}>
-        <PageHeader title="Dashboard" />
+        <PageHeader title="仪表盘" />
         {body}
       </Stack>
     </TooltipProvider>
@@ -310,7 +310,7 @@ const Dashboard = () => {
 
 export const DashboardPage = () => (
   <>
-    <PageTitle title="Certificate dashboard" />
+    <PageTitle title="证书仪表盘" />
     <Dashboard />
   </>
 );

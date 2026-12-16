@@ -24,11 +24,10 @@ export const SecretRequestSuccessContainer = ({ brandingTheme, requesterUsername
         style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined}
       />
       <AlertTitle style={brandingTheme ? { color: brandingTheme.textColor } : undefined}>
-        Secret Shared
+        密钥已共享
       </AlertTitle>
       <AlertDescription style={brandingTheme ? { color: brandingTheme.textMutedColor } : undefined}>
-        {requesterUsername} has now been notified of your shared secret, and will be able to access
-        it shortly.
+        {requesterUsername} 现已收到您共享密钥的通知，很快即可访问该密钥。
       </AlertDescription>
     </Alert>
   );

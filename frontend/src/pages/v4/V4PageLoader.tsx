@@ -9,6 +9,6 @@ import "@infisical/cipher/fonts.css";
 
 export const V4PageLoader = () => (
   <CipherScope className="flex h-dvh flex-col" theme={useV4AppTheme()}>
-    <Loader size="page" label="Loading" className="flex-1" />
+    <Loader size="page" label="加载中" className="flex-1" />
   </CipherScope>
 );

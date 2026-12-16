@@ -28,25 +28,25 @@ import { LegacyPrivilegeBanner } from "./upgrade-privilege-system";
 const tabs = [
   {
     value: OrgAccessControlTabSections.Member,
-    label: "Users",
+    label: "用户",
     missing: orgPermission(OrgPermissionMemberActions.Read, OrgPermissionSubjects.Member),
     Body: OrgMembersTab
   },
   {
     value: OrgAccessControlTabSections.Identities,
-    label: "Machine identities",
+    label: "机器身份",
     missing: orgPermission(OrgPermissionIdentityActions.Read, OrgPermissionSubjects.Identity),
     Body: OrgIdentitiesTab
   },
   {
     value: OrgAccessControlTabSections.Groups,
-    label: "Groups",
+    label: "组",
     missing: orgPermission(OrgPermissionGroupActions.Read, OrgPermissionSubjects.Groups),
     Body: OrgGroupsTab
   },
   {
     value: OrgAccessControlTabSections.Roles,
-    label: "Roles",
+    label: "角色",
     missing: orgPermission(OrgPermissionActions.Read, OrgPermissionSubjects.Role),
     Body: OrgRolesTab
   }
@@ -77,19 +77,19 @@ const AccessManagementPageContent = () => {
       OrgPermissionSubjects.Role
     )
   };
-  if (isPending) return <Loader size="page" label="Loading access control" />;
+  if (isPending) return <Loader size="page" label="正在加载访问控制" />;
   const allowed = tabs.filter((tab) => readable[tab.value]);
   const active = tabs.find((tab) => tab.value === selectedTab) ?? tabs[0];
   return (
     <AccessFrame>
       <Stack gap={24}>
         <PageHeader
-          title={isSubOrg ? "Sub-organization access control" : "Organization access control"}
-          description={`Control who can access this ${isSubOrg ? "sub-" : ""}organization and what they can do.`}
+          title={isSubOrg ? "子组织访问控制" : "组织访问控制"}
+          description={`控制谁可以访问此${isSubOrg ? "sub-" : ""}组织及其可执行的操作。`}
           tabs={
             allowed.length > 0 && (
               <Tabs
-                label="Organization access control sections"
+                label="组织访问控制板块"
                 value={active.value}
                 onChange={(value) => navigate({ search: { selectedTab: value } })}
                 tabs={tabs.map((tab) => ({
@@ -114,7 +114,7 @@ const AccessManagementPageContent = () => {
 
 export const AccessManagementPage = () => (
   <>
-    <PageTitle title="Access control" />
+    <PageTitle title="访问控制" />
     <AccessManagementPageContent />
   </>
 );

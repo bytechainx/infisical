@@ -56,11 +56,11 @@ export const AwsStartCommandContent = ({
   return (
     <div className="min-w-0 space-y-4">
       <TabsContent value="cli" className="min-w-0">
-        <CodeBlock value={cliCommand} label="Command" />
+        <CodeBlock value={cliCommand} label="命令" />
       </TabsContent>
       <TabsContent value="systemd" className="min-w-0 space-y-4">
-        <CodeBlock value={systemdInstallCommand} label="Install service" />
-        <CodeBlock value={startServiceCommand} label="Start service" />
+        <CodeBlock value={systemdInstallCommand} label="安装服务" />
+        <CodeBlock value={startServiceCommand} label="启动服务" />
       </TabsContent>
       {!isDirect && (
         <Field>
@@ -75,7 +75,7 @@ export const AwsStartCommandContent = ({
             disabled={isRelaysLoading}
           >
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="Select relay" />
+              <SelectValue placeholder="选择中继" />
             </SelectTrigger>
             <SelectContent>
               {[AUTO_RELAY_OPTION, ...(relays || [])].map((item) => (
@@ -87,13 +87,13 @@ export const AwsStartCommandContent = ({
           </Select>
           {relay.id !== "_auto" && (
             <FieldDescription>
-              * Auto Select chooses a healthy relay and fails over if needed.
+              * 自动选择将选用健康的中继，并在需要时进行故障转移。
             </FieldDescription>
           )}
         </Field>
       )}
       <p className="text-xs text-muted">
-        Requires AWS credentials matching the configured allowlist.
+        需要与已配置的允许列表匹配的 AWS 凭据。
       </p>
     </div>
   );

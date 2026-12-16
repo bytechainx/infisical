@@ -59,14 +59,13 @@ export const SnowflakeSyncFields = () => {
               id="secret-sync-snowflake-database-label"
               htmlFor="secret-sync-snowflake-database"
             >
-              Database
+              数据库
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The Snowflake database that contains the target schema. The database must already
-                  exist.
+                  包含目标架构（Schema）的 Snowflake 数据库。该数据库必须已存在。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -84,7 +83,7 @@ export const SnowflakeSyncFields = () => {
                   onChange(option?.name ?? "");
                 }}
                 options={databases}
-                placeholder="Select a database..."
+                placeholder="选择数据库..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal
@@ -110,8 +109,7 @@ export const SnowflakeSyncFields = () => {
                   <Info />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm">
-                  The Snowflake schema (within the selected database) where secrets will be created.
-                  The schema must already exist.
+                  将在其中创建密钥的 Snowflake 架构（位于所选数据库内）。该架构必须已存在。
                 </TooltipContent>
               </Tooltip>
             </FieldLabel>
@@ -126,7 +124,7 @@ export const SnowflakeSyncFields = () => {
                 value={schemas.find((schema) => schema.name === value) ?? null}
                 onValueChange={(option) => onChange(option?.name ?? "")}
                 options={schemas}
-                placeholder="Select a schema..."
+                placeholder="选择 Schema..."
                 getOptionLabel={(option) => option.name}
                 getOptionValue={(option) => option.name}
                 modal

@@ -94,7 +94,7 @@ const EditRoleDialog = ({
     <Dialog open={Boolean(grant)} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Edit role</DialogTitle>
+          <DialogTitle>编辑角色</DialogTitle>
         </DialogHeader>
         <RoleGrantRow grant={draft} options={roles} onChange={setDraft} />
         <DialogFooter>
@@ -121,7 +121,7 @@ const EditRoleDialog = ({
               }
             }}
           >
-            Save role
+            保存角色
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -170,13 +170,13 @@ export const IdentityRoleDetailsSection = ({
       disabledReason={addReason}
       onClick={() => setAdding(Date.now())}
     >
-      Add role
+      添加角色
     </Button>
   );
   const columns: DataTableColumn<Grant>[] = [
     {
       id: "role",
-      header: "Role",
+      header: "角色",
       grow: true,
       render: (grant) => (
         <RowLink
@@ -192,7 +192,7 @@ export const IdentityRoleDetailsSection = ({
     },
     {
       id: "duration",
-      header: "Duration",
+      header: "时长",
       grow: true,
       render: (grant) => <DurationBadge grant={draftOf(grant)} />
     }
@@ -201,7 +201,7 @@ export const IdentityRoleDetailsSection = ({
   const rowActions: DataTableRowActions<Grant> = {
     inline: [
       {
-        label: "Modify role",
+        label: "修改角色",
         icon: "settings",
         disabledReason: () => (canEdit ? undefined : RESTRICTED),
         onSelect: setModifying
@@ -219,7 +219,7 @@ export const IdentityRoleDetailsSection = ({
           onSelect={() => setRemoving(grant)}
         >
           <Icon name="trash" />
-          Remove role
+          移除角色
         </DropdownMenuItem>
       );
     }
@@ -236,7 +236,7 @@ export const IdentityRoleDetailsSection = ({
       >
         {hasRoles ? (
           <DataTable
-            label="Project roles"
+            label="项目角色"
             rows={membership.roles}
             columns={columns}
             rowActions={rolesEditable ? rowActions : undefined}
@@ -247,7 +247,7 @@ export const IdentityRoleDetailsSection = ({
           <EmptyState
             size="sm"
             icon="id-badge"
-            title="This machine identity doesn't have any roles"
+            title="此机器身份没有任何角色"
           />
         )}
       </Card>
@@ -283,15 +283,15 @@ export const IdentityRoleDetailsSection = ({
         open={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="remove" pending={removePending}>
+        <AlertDialogContent tone="danger" confirmText="移除" pending={removePending}>
           <AlertDialogHeader>
-            <AlertDialogTitle>{`Remove role ${removing ? grantLabel(removing) : ""}?`}</AlertDialogTitle>
+            <AlertDialogTitle>{`确定要移除角色 ${removing ? grantLabel(removing) : ""} 吗？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              The machine identity will lose the permissions granted by this role.
+              该机器身份将失去此角色授予的权限。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={async (event) => {
@@ -310,7 +310,7 @@ export const IdentityRoleDetailsSection = ({
                 }
               }}
             >
-              Remove role
+              移除角色
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

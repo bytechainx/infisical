@@ -88,21 +88,20 @@ export const MicrosoftIntuneConnectionForm = ({ appConnection, onSubmit }: Props
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="method">
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.MicrosoftIntune].name}. This field cannot be
-                    changed after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.MicrosoftIntune].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger id="method" className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(MicrosoftIntuneConnectionMethod).map((method) => {
@@ -125,13 +124,13 @@ export const MicrosoftIntuneConnectionForm = ({ appConnection, onSubmit }: Props
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials.tenantId">
-                Tenant ID
+                租户 ID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Microsoft Entra (Azure AD) Tenant ID of the application.
+                    该应用程序的 Microsoft Entra (Azure AD) 租户 ID。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -152,14 +151,13 @@ export const MicrosoftIntuneConnectionForm = ({ appConnection, onSubmit }: Props
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials.clientId">
-                Client ID
+                客户端 ID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Application (Client) ID of the Entra app registration granted the Intune
-                    SCEP challenge validation permission.
+                    已授予 Intune SCEP 质询验证权限的 Entra 应用注册的应用程序（客户端）ID。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -180,13 +178,13 @@ export const MicrosoftIntuneConnectionForm = ({ appConnection, onSubmit }: Props
           render={({ field, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="credentials.clientSecret">
-                Client Secret
+                客户端密钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The client secret of the Entra app registration.
+                    Entra 应用注册的客户端密钥。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -209,10 +207,10 @@ export const MicrosoftIntuneConnectionForm = ({ appConnection, onSubmit }: Props
             isPending={isSubmitting}
             isDisabled={isSubmitting || (!isUpdate && !isDirty)}
           >
-            {isUpdate ? "Reconnect to Microsoft Intune" : "Connect to Microsoft Intune"}
+            {isUpdate ? "重新连接到 Microsoft Intune" : "连接到 Microsoft Intune"}
           </Button>
           <Button type="button" variant="outline" onClick={onCancel} isDisabled={isSubmitting}>
-            Cancel
+            取消
           </Button>
         </SheetFooter>
       </form>

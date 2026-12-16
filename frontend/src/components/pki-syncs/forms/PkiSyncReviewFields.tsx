@@ -61,7 +61,7 @@ const ReviewFieldLabel = ({
     {children ? (
       <div className="text-sm wrap-anywhere text-foreground">{children}</div>
     ) : (
-      <div className="text-sm text-muted/50 italic">None</div>
+      <div className="text-sm text-muted/50 italic">无</div>
     )}
   </div>
 );
@@ -76,21 +76,21 @@ const PaloAltoNetworksReviewFields = ({
   destinationConfig: TPaloAltoNetworksReviewConfig;
 }) => (
   <>
-    <ReviewFieldLabel label="Device Type">
-      {destinationConfig.template ? "Panorama" : "Firewall"}
+    <ReviewFieldLabel label="设备类型">
+      {destinationConfig.template ? "Panorama" : "防火墙"}
     </ReviewFieldLabel>
     {destinationConfig.template && (
       <>
-        <ReviewFieldLabel label="Template">{destinationConfig.template}</ReviewFieldLabel>
-        <ReviewFieldLabel label="Push to Devices">
+        <ReviewFieldLabel label="模板">{destinationConfig.template}</ReviewFieldLabel>
+        <ReviewFieldLabel label="推送至设备">
           <Badge variant={destinationConfig.pushToDevices === false ? "danger" : "success"}>
-            {destinationConfig.pushToDevices === false ? "Disabled" : "Enabled"}
+            {destinationConfig.pushToDevices === false ? "已禁用" : "已启用"}
           </Badge>
         </ReviewFieldLabel>
       </>
     )}
     {destinationConfig.sslTlsServiceProfileName && (
-      <ReviewFieldLabel label="SSL/TLS Service Profile">
+      <ReviewFieldLabel label="SSL/TLS 服务配置文件">
         {getPaloAltoNetworksProfileLabel({
           name: destinationConfig.sslTlsServiceProfileName,
           vsys: destinationConfig.sslTlsServiceProfileVsys
@@ -180,10 +180,10 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
     <div className="mb-4 flex flex-col gap-6">
       <div className="flex flex-col gap-3">
         <div className="w-full border-b border-border">
-          <span className="text-sm text-muted">Certificates</span>
+          <span className="text-sm text-muted">证书</span>
         </div>
         <div className="w-full">
-          <p className="mb-2 text-sm font-medium text-foreground">Filters</p>
+          <p className="mb-2 text-sm font-medium text-foreground">筛选条件</p>
           {filterFields ? (
             <div
               className="mb-4 grid gap-x-8"
@@ -200,20 +200,20 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
               <EmptyMedia variant="icon">
                 <FilterIcon />
               </EmptyMedia>
-              <EmptyDescription>No filters set. Nothing will be synced.</EmptyDescription>
+              <EmptyDescription>未设置筛选条件。不会同步任何内容。</EmptyDescription>
             </Empty>
           )}
           {hasAnyFilter(filters) && (
             <>
-              <p className="mb-2 text-sm font-medium text-foreground">Matched Certificates</p>
+              <p className="mb-2 text-sm font-medium text-foreground">匹配的证书</p>
               <p className="mb-2 text-xs text-muted">
-                {matchedCount} certificate{matchedCount === 1 ? "" : "s"} will be synced.
+                {matchedCount} 证书{matchedCount === 1 ? "" : "s"} 将被同步。
               </p>
               <PkiSyncMatchedCertificatesTable
                 rows={matchedRows}
                 isLoading={isPreviewPending}
-                emptyTitle="No certificates match"
-                emptyDescription="Nothing in this application matches these filters yet."
+                emptyTitle="没有匹配的证书"
+                emptyDescription="此应用中尚无匹配这些筛选条件的内容。"
               />
               {matchedCount > MATCHED_PAGE_SIZE && (
                 <Pagination
@@ -232,16 +232,16 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
       </div>
       <div className="flex flex-col gap-3">
         <div className="w-full border-b border-border">
-          <span className="text-sm text-muted">Destination</span>
+          <span className="text-sm text-muted">目标</span>
         </div>
         <div className="grid grid-cols-3 gap-x-8">
-          <ReviewFieldLabel label="Connection">{connection?.name}</ReviewFieldLabel>
-          <ReviewFieldLabel label="Service">{destinationName}</ReviewFieldLabel>
+          <ReviewFieldLabel label="连接">{connection?.name}</ReviewFieldLabel>
+          <ReviewFieldLabel label="服务">{destinationName}</ReviewFieldLabel>
           {destinationConfig && "vaultBaseUrl" in destinationConfig && (
-            <ReviewFieldLabel label="Vault URL">{destinationConfig.vaultBaseUrl}</ReviewFieldLabel>
+            <ReviewFieldLabel label="Vault 地址">{destinationConfig.vaultBaseUrl}</ReviewFieldLabel>
           )}
           {destinationConfig && "host" in destinationConfig && destinationConfig.host && (
-            <ReviewFieldLabel label="Target Host">
+            <ReviewFieldLabel label="目标主机">
               {destinationConfig.host}
               {"port" in destinationConfig && destinationConfig.port
                 ? `:${destinationConfig.port}`
@@ -251,23 +251,23 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
           {destinationConfig &&
             "sslEnabled" in destinationConfig &&
             destinationConfig.sslEnabled && (
-              <ReviewFieldLabel label="WinRM Transport">HTTPS</ReviewFieldLabel>
+              <ReviewFieldLabel label="WinRM 传输">HTTPS</ReviewFieldLabel>
             )}
           {destinationConfig && "store" in destinationConfig && (
-            <ReviewFieldLabel label="Certificate Store">
+            <ReviewFieldLabel label="证书存储">
               {WINDOWS_CERTIFICATE_STORE_LABELS[destinationConfig.store as string]}
             </ReviewFieldLabel>
           )}
           {destination === PkiSync.WindowsCertificateStore && (
-            <ReviewFieldLabel label="IIS Bindings" className="col-span-full">
+            <ReviewFieldLabel label="IIS 绑定" className="col-span-full">
               {iisBindings.map((b) => (
                 <div key={`${b.siteName}-${b.ipAddress}-${b.port}-${b.hostname}`}>
                   {b.siteName} {b.ipAddress}:{b.port}
                   {b.hostname ? `:${b.hostname}` : ""}
-                  {b.sni ? ", SNI" : ""}
+                  {b.sni ? "，SNI" : ""}
                 </div>
               ))}
-              {!iisBindings.length && "None"}
+              {!iisBindings.length && "无"}
             </ReviewFieldLabel>
           )}
           {isPaloAltoNetworksPkiSync(destination) && destinationConfig && (
@@ -279,21 +279,21 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
       </div>
       <div className="flex flex-col gap-3">
         <div className="w-full border-b border-border">
-          <span className="text-sm text-muted">Sync Options</span>
+          <span className="text-sm text-muted">同步选项</span>
         </div>
         <div className="grid grid-cols-3 gap-x-8">
-          <ReviewFieldLabel label="Auto-Sync">
+          <ReviewFieldLabel label="自动同步">
             <Badge variant={isAutoSyncEnabled ? "success" : "danger"}>
-              {isAutoSyncEnabled ? "Enabled" : "Disabled"}
+              {isAutoSyncEnabled ? "已启用" : "已禁用"}
             </Badge>
           </ReviewFieldLabel>
           {destination === PkiSync.WindowsCertificateStore && (
             <>
-              <ReviewFieldLabel label="Private Key Export">
-                {windowsSyncOptions?.allowPrivateKeyExport ? "Allowed" : "Not allowed"}
+              <ReviewFieldLabel label="私钥导出">
+                {windowsSyncOptions?.allowPrivateKeyExport ? "允许" : "不允许"}
               </ReviewFieldLabel>
               {privateKeyAccounts.length > 0 && (
-                <ReviewFieldLabel label="Private Key Access">
+                <ReviewFieldLabel label="私钥访问权限">
                   <div className="flex flex-wrap gap-1">
                     {privateKeyAccounts.map((account) => (
                       <Badge key={account.identity} variant="neutral" isTruncatable>
@@ -311,7 +311,7 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
             return (
               <ReviewFieldLabel key={key} label={label}>
                 <Badge variant={optionValue ? "success" : "danger"}>
-                  {optionValue ? "Enabled" : "Disabled"}
+                  {optionValue ? "已启用" : "已禁用"}
                 </Badge>
               </ReviewFieldLabel>
             );
@@ -351,7 +351,7 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
       {healthCheckCommand && (
         <div className="flex flex-col gap-3">
           <div className="w-full border-b border-border">
-            <span className="text-sm text-muted">Health Check</span>
+            <span className="text-sm text-muted">健康检查</span>
           </div>
           <CodeBlock value={healthCheckCommand} className="max-h-48 whitespace-pre-wrap" />
         </div>
@@ -359,18 +359,18 @@ export const PkiSyncReviewFields = ({ applicationId }: Props = {}) => {
       {postSyncCommand && (
         <div className="flex flex-col gap-3">
           <div className="w-full border-b border-border">
-            <span className="text-sm text-muted">Post-Sync Command</span>
+            <span className="text-sm text-muted">同步后命令</span>
           </div>
           <CodeBlock value={postSyncCommand} className="max-h-48 whitespace-pre-wrap" />
         </div>
       )}
       <div className="flex flex-col gap-3">
         <div className="w-full border-b border-border">
-          <span className="text-sm text-muted">Details</span>
+          <span className="text-sm text-muted">详情</span>
         </div>
         <div className="grid grid-cols-3 gap-x-8">
-          <ReviewFieldLabel label="Name">{name}</ReviewFieldLabel>
-          <ReviewFieldLabel label="Description">{description}</ReviewFieldLabel>
+          <ReviewFieldLabel label="名称">{name}</ReviewFieldLabel>
+          <ReviewFieldLabel label="描述">{description}</ReviewFieldLabel>
         </div>
       </div>
     </div>

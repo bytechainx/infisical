@@ -19,7 +19,7 @@ const OrgBlockedActions = () => {
   return (
     <>
       <Button variant="accent" asChild>
-        <a href={`${v4Path("/login/select-organization")}?force=true`}>Switch organization</a>
+        <a href={`${v4Path("/login/select-organization")}?force=true`}>切换组织</a>
       </Button>
       <Button
         variant="outline"
@@ -32,7 +32,7 @@ const OrgBlockedActions = () => {
           }
         }}
       >
-        Log out
+        退出登录
       </Button>
     </>
   );
@@ -43,7 +43,7 @@ export const V4ErrorPage = ({ error }: ErrorComponentProps) => {
   if (isOrganizationBlockedError(error))
     return (
       <>
-        <PageTitle title="Organization blocked" />
+        <PageTitle title="组织已被阻止" />
         <ErrorState
           preset="forbidden"
           description={getBlockedMessage(error) ?? ORG_BLOCKED_MESSAGE}
@@ -55,10 +55,10 @@ export const V4ErrorPage = ({ error }: ErrorComponentProps) => {
   if (status === 403)
     return (
       <>
-        <PageTitle title="Access denied" />
+        <PageTitle title="访问被拒绝" />
         <ErrorState
           preset="forbidden"
-          description={projectAccessDenied ? "You aren't a member of this project." : undefined}
+          description={projectAccessDenied ? "您不是此项目的成员。" : undefined}
           details={details}
           homeHref={homeHref}
           actions={
@@ -71,7 +71,7 @@ export const V4ErrorPage = ({ error }: ErrorComponentProps) => {
     );
   return (
     <>
-      <PageTitle title="Something went wrong" />
+      <PageTitle title="出错了" />
       <ErrorState preset="crash" error={error} details={details} homeHref={homeHref} />
     </>
   );

@@ -69,7 +69,7 @@ export const OrgLDAPSection = ({ onSwitchProvider }: Props): JSX.Element => {
     });
 
     createNotification({
-      text: `Successfully ${value ? "enabled" : "disabled"} LDAP`,
+      text: `已成功 ${value ? "enabled" : "disabled"} LDAP`,
       type: "success"
     });
   };
@@ -102,11 +102,11 @@ export const OrgLDAPSection = ({ onSwitchProvider }: Props): JSX.Element => {
       <Card>
         <CardHeader>
           <CardTitle>LDAP</CardTitle>
-          <CardDescription>Manage LDAP authentication configuration.</CardDescription>
+          <CardDescription>管理 LDAP 身份验证配置。</CardDescription>
           <CardAction>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <IconButton variant="ghost" size="sm" aria-label="LDAP configuration options">
+                <IconButton variant="ghost" size="sm" aria-label="LDAP 配置选项">
                   <MoreHorizontal />
                 </IconButton>
               </DropdownMenuTrigger>
@@ -115,7 +115,7 @@ export const OrgLDAPSection = ({ onSwitchProvider }: Props): JSX.Element => {
                   {(isAllowed) => (
                     <DropdownMenuItem isDisabled={!isAllowed} onClick={addLDAPBtnClick}>
                       <Pencil />
-                      Edit Configuration
+                      编辑配置
                     </DropdownMenuItem>
                   )}
                 </OrgPermissionCan>
@@ -124,7 +124,7 @@ export const OrgLDAPSection = ({ onSwitchProvider }: Props): JSX.Element => {
                     {(isAllowed) => (
                       <DropdownMenuItem isDisabled={!isAllowed} onClick={onSwitchProvider}>
                         <ArrowLeftRight />
-                        Switch Method
+                        切换方式
                       </DropdownMenuItem>
                     )}
                   </OrgPermissionCan>
@@ -138,9 +138,9 @@ export const OrgLDAPSection = ({ onSwitchProvider }: Props): JSX.Element => {
             {data && (
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Enable LDAP</FieldTitle>
+                  <FieldTitle>启用 LDAP</FieldTitle>
                   <FieldDescription>
-                    Allow members to authenticate into Infisical with LDAP.
+                    允许成员使用 LDAP 登录 Infisical。
                   </FieldDescription>
                 </FieldContent>
                 <OrgPermissionCan
@@ -173,15 +173,15 @@ export const OrgLDAPSection = ({ onSwitchProvider }: Props): JSX.Element => {
             )}
             <Field orientation="horizontal">
               <FieldContent>
-                <FieldTitle>LDAP Group Mappings</FieldTitle>
+                <FieldTitle>LDAP 用户组映射</FieldTitle>
                 <FieldDescription>
-                  Manage how LDAP groups are mapped to internal groups in Infisical.
+                  管理 LDAP 用户组如何映射到 Infisical 中的内部用户组。
                 </FieldDescription>
               </FieldContent>
               <OrgPermissionCan I={OrgPermissionActions.Create} a={OrgPermissionSubjects.Ldap}>
                 {(isAllowed) => (
                   <Button variant="outline" isDisabled={!isAllowed} onClick={openLDAPGroupMapModal}>
-                    Configure
+                    配置
                   </Button>
                 )}
               </OrgPermissionCan>

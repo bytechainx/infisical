@@ -135,7 +135,7 @@ export const Mfa = ({
       return;
     }
     createNotification({
-      text: "Your verification session expired. Try again to get a new code.",
+      text: "您的验证会话已过期。请重试以获取新验证码。",
       type: "info"
     });
     closeMfa?.();
@@ -179,7 +179,7 @@ export const Mfa = ({
         .map((requiredMethod) => MFA_METHOD_LABELS[requiredMethod].toLowerCase())
         .join(" or ");
       createNotification({
-        text: `Set up your ${requiredLabels} in Personal Settings. Your organization requires it to sign in.`,
+        text: `请在个人设置中配置您的 ${requiredLabels}。您的组织要求使用它进行登录。`,
         type: "info"
       });
     }
@@ -208,7 +208,7 @@ export const Mfa = ({
         return;
       } catch {
         createNotification({
-          text: "Your identity was verified, but two-factor setup couldn't be completed. You can set up recovery codes later from your account security settings.",
+          text: "您的身份已验证，但双因素认证设置未能完成。您可以稍后在账户安全设置中配置恢复代码。",
           type: "error"
         });
       }
@@ -244,7 +244,7 @@ export const Mfa = ({
         setTriesLeft(newTriesLeft);
         if (newTriesLeft <= 0) {
           createNotification({
-            text: "User is temporary locked due to multiple failed login attempts. Try again later. You can also reset your password now to proceed.",
+            text: "由于多次登录失败，用户已被暂时锁定。请稍后再试。您也可以立即重置密码以继续。",
             type: "error"
           });
           SecurityClient.setMfaToken("");
@@ -357,7 +357,7 @@ export const Mfa = ({
         setTriesLeft(newTriesLeft);
         if (newTriesLeft <= 0) {
           createNotification({
-            text: "User is temporary locked due to multiple failed login attempts. Try again later.",
+            text: "由于多次登录失败，用户已被暂时锁定。请稍后再试。",
             type: "error"
           });
           SecurityClient.setMfaToken("");
@@ -458,7 +458,7 @@ export const Mfa = ({
         aria-expanded={showMoreOptions}
         onClick={() => setShowMoreOptions(!showMoreOptions)}
       >
-        More Options
+        更多选项
         <MoreOptionsChevron />
       </Button>
       <AnimatedCollapse id="mfa-more-options" isOpen={showMoreOptions}>
@@ -492,25 +492,24 @@ export const Mfa = ({
         <Tooltip>
           <TooltipTrigger asChild>
             <span className="cursor-help text-label transition-colors duration-200 hover:text-foreground">
-              Lost your recovery codes?
+              丢失了恢复代码？
             </span>
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <div className="max-w-xs text-center text-xs">
               {isInfisicalCloud() ? (
                 <>
-                  <div className="mb-2">Account Recovery Required</div>
+                  <div className="mb-2">需要恢复账户</div>
                   <div className="mb-2 text-accent">
-                    Contact support with valid proof of account ownership to initiate recovery
+                    请联系支持团队并提供有效的账户所有权证明以发起恢复
                   </div>
                   <div className="mt-1">support@infisical.com</div>
                 </>
               ) : (
                 <>
-                  <div className="mb-2">Account Recovery Required</div>
+                  <div className="mb-2">需要恢复账户</div>
                   <div className="text-accent">
-                    Contact your instance administrator with valid proof of account ownership to
-                    initiate recovery
+                    请联系您的实例管理员并提供有效的账户所有权证明以发起恢复
                   </div>
                 </>
               )}
@@ -558,12 +557,12 @@ export const Mfa = ({
           action={
             onChangeAccount ? (
               <button
-                aria-label={`Sign out ${email}`}
+                aria-label={`退出登录 ${email}`}
                 className="shrink-0 cursor-pointer text-sm text-foreground/95 underline decoration-project/60 underline-offset-2 transition-colors duration-200 hover:decoration-project"
                 onClick={onChangeAccount}
                 type="button"
               >
-                Sign out
+                退出登录
               </button>
             ) : undefined
           }
@@ -575,7 +574,7 @@ export const Mfa = ({
                 <Alert variant="danger">
                   <CircleXIcon />
                   <AlertDescription>
-                    {`Failed authentication. You have ${triesLeft} attempt(s) remaining.`}
+                    {`身份验证失败。您还剩 ${triesLeft} 次尝试机会。`}
                   </AlertDescription>
                 </Alert>
               )}
@@ -587,7 +586,7 @@ export const Mfa = ({
                 isPending={isLoading}
                 isDisabled={typeof triesLeft === "number" && triesLeft <= 0}
               >
-                Authenticate with passkey
+                使用通行密钥认证
               </Button>
               {recoveryActions}
               {moreOptions}

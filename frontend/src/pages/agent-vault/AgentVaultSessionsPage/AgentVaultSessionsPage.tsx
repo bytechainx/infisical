@@ -328,7 +328,7 @@ export const AgentVaultSessionsPage = () => {
               to="/organizations/$orgId/projects/agent-vault/$projectId/services"
               params={{ orgId: currentOrg.id, projectId }}
             >
-              Go to Services
+              前往服务
             </Link>
           </Button>
         )}
@@ -338,12 +338,12 @@ export const AgentVaultSessionsPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col">
-      <PageTitle title="Sessions" />
+      <PageTitle title="会话" />
       <PageHeader
         scope={ProjectType.AgentVault}
         icon={IdCardIcon}
-        title="Sessions"
-        description="Create sessions that let your agents reach the services they need."
+        title="会话"
+        description="创建会话，让您的 Agent 访问所需的服务。"
       />
 
       <div className="flex flex-col gap-8">
@@ -361,7 +361,7 @@ export const AgentVaultSessionsPage = () => {
                       params={{ orgId: currentOrg.id, projectId }}
                       search={{ selectedTab: "tab-session-logs" }}
                     >
-                      Go to Settings
+                      前往设置
                     </Link>
                   </Button>
                 </AlertAction>
@@ -375,12 +375,12 @@ export const AgentVaultSessionsPage = () => {
             <AlertDescription>
               <p>
                 {sessionLogSettings?.storage.type === AgentVaultSessionLogStorageType.External
-                  ? "Your plan no longer includes external storage. Upgrade to see recorded logs and keep recording. Recorded logs stay in your bucket."
-                  : "Your plan doesn't include default storage, so session logs aren't being recorded. Upgrade to record and view them."}
+                  ? "您的套餐不再包含外部存储。升级套餐即可查看已记录的日志并继续记录。已记录的日志仍保留在您的存储桶中。"
+                  : "您的套餐不包含默认存储，因此不会记录会话日志。升级套餐即可记录并查看日志。"}
               </p>
               <AlertAction>
                 <Button variant="outline" size="sm" onClick={() => setIsUpgradeOpen(true)}>
-                  Upgrade
+                  升级
                 </Button>
               </AlertAction>
             </AlertDescription>
@@ -392,8 +392,7 @@ export const AgentVaultSessionsPage = () => {
             <TriangleAlertIcon />
             <AlertDescription>
               <p>
-                Sessions aren&apos;t being logged, so there is no record of what your agents
-                reached.
+                会话未开启日志记录，因此不会记录您的 Agent 访问了哪些内容。
               </p>
               <AlertAction>
                 <Button variant="outline" size="sm" asChild>
@@ -402,7 +401,7 @@ export const AgentVaultSessionsPage = () => {
                     params={{ orgId: currentOrg.id, projectId }}
                     search={{ selectedTab: "tab-session-logs" }}
                   >
-                    Go to Settings
+                    前往设置
                   </Link>
                 </Button>
               </AlertAction>
@@ -417,11 +416,11 @@ export const AgentVaultSessionsPage = () => {
         <Card>
           <CardHeader>
             <CardTitle>
-              Sessions
+              会话
               <DocumentationLinkBadge href={AgentVaultDocsUrls.sessions} />
             </CardTitle>
             <CardDescription>
-              A session defines who holds it, the services it can reach, and when it expires.
+              会话定义了其持有者、可访问的服务以及过期时间。
             </CardDescription>
             <CardAction>
               <Button
@@ -430,7 +429,7 @@ export const AgentVaultSessionsPage = () => {
                 onClick={() => setIsCreateDialogOpen(true)}
               >
                 <PlusIcon />
-                Create Session
+                创建会话
               </Button>
             </CardAction>
           </CardHeader>
@@ -446,13 +445,13 @@ export const AgentVaultSessionsPage = () => {
                   setPage(1);
                 }}
                 maxLength={255}
-                placeholder="Search by label, identity, email, app, or access bundle..."
+                placeholder="按标签、身份、邮箱、应用或访问包搜索..."
               />
             </InputGroup>
             <Popover>
               <PopoverTrigger asChild>
                 <IconButton
-                  aria-label="Filter sessions"
+                  aria-label="筛选会话"
                   variant={statuses.length || metadataFilter ? "av" : "outline"}
                 >
                   <FilterIcon />
@@ -463,7 +462,7 @@ export const AgentVaultSessionsPage = () => {
                 className="flex max-h-(--radix-popover-content-available-height) flex-col gap-3 overflow-y-auto"
               >
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-medium text-accent">Status</span>
+                  <span className="text-xs font-medium text-accent">状态</span>
                   {STATUS_OPTIONS.map((status) => {
                     const {
                       label,
@@ -516,7 +515,7 @@ export const AgentVaultSessionsPage = () => {
                     setPage(1);
                   }}
                 >
-                  Apply
+                  应用
                 </Button>
               </PopoverContent>
             </Popover>
@@ -534,8 +533,8 @@ export const AgentVaultSessionsPage = () => {
                 }}
               >
                 <TabsList variant="filled">
-                  <TabsTrigger value={AgentVaultSessionScope.All}>All Sessions</TabsTrigger>
-                  <TabsTrigger value={AgentVaultSessionScope.Mine}>My Sessions</TabsTrigger>
+                  <TabsTrigger value={AgentVaultSessionScope.All}>所有会话</TabsTrigger>
+                  <TabsTrigger value={AgentVaultSessionScope.Mine}>我的会话</TabsTrigger>
                 </TabsList>
               </Tabs>
             )}
@@ -548,12 +547,12 @@ export const AgentVaultSessionsPage = () => {
               <TableHeader>
                 <TableRow>
                   {/* w-px holds the column to its capped content, so a long label truncates at the column's edge */}
-                  <TableHead className="w-px">Label</TableHead>
-                  <TableHead>Identity</TableHead>
-                  <TableHead>Access</TableHead>
-                  <TableHead>Created</TableHead>
-                  <TableHead>Expires</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="w-px">标签</TableHead>
+                  <TableHead>身份</TableHead>
+                  <TableHead>访问</TableHead>
+                  <TableHead>已创建</TableHead>
+                  <TableHead>到期</TableHead>
+                  <TableHead>状态</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -647,7 +646,7 @@ export const AgentVaultSessionsPage = () => {
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label="View session logs"
+                                aria-label="查看会话日志"
                                 onClick={(event) => {
                                   event.stopPropagation();
                                   openSheet(session.id);
@@ -656,14 +655,14 @@ export const AgentVaultSessionsPage = () => {
                                 <LogsIcon />
                               </IconButton>
                             </TooltipTrigger>
-                            <TooltipContent>View Session Logs</TooltipContent>
+                            <TooltipContent>查看会话日志</TooltipContent>
                           </Tooltip>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <IconButton
                                 variant="ghost"
                                 size="xs"
-                                aria-label="Open session actions"
+                                aria-label="打开会话操作"
                                 onClick={(event) => event.stopPropagation()}
                               >
                                 <MoreHorizontalIcon />
@@ -676,7 +675,7 @@ export const AgentVaultSessionsPage = () => {
                             >
                               <DropdownMenuItem onClick={() => openSheet(session.id)}>
                                 <LogsIcon />
-                                View Session Logs
+                                查看会话日志
                               </DropdownMenuItem>
                               {/* The API refuses edits once the session's owner, or the user it acts on behalf of, is deleted, or an app session has ended */}
                               {session.actor.id !== null &&
@@ -688,7 +687,7 @@ export const AgentVaultSessionsPage = () => {
                                 canActOnAgentVaultSession(permission, user.id, session, "edit") && (
                                   <DropdownMenuItem onClick={() => setSessionToEdit(session)}>
                                     <PencilIcon />
-                                    Edit Session
+                                    编辑会话
                                   </DropdownMenuItem>
                                 )}
                               {canActOnAgentVaultSession(
@@ -703,7 +702,7 @@ export const AgentVaultSessionsPage = () => {
                                   onClick={() => setSessionToRevoke(session)}
                                 >
                                   <BanIcon />
-                                  Revoke Session
+                                  吊销会话
                                 </DropdownMenuItem>
                               )}
                             </DropdownMenuContent>

@@ -19,8 +19,8 @@ export const siteUrl = () => {
 };
 
 export const DeployRestricted = ({ resource }: { resource: "gateway" | "relay" }) => (
-  <Alert tone="warn" title="Access restricted">
-    {`You don't have permission to generate ${resource} deployment commands.`}
+  <Alert tone="warn" title="访问受限">
+    {`您没有权限生成 ${resource} 部署命令。`}
   </Alert>
 );
 
@@ -35,18 +35,18 @@ export const RelaySelect = ({
   const choices = [AUTO_RELAY, ...(relays ?? [])];
   return (
     <Field
-      label="Relay"
+      label="中继"
       description={
         value.id === AUTO_RELAY.id
           ? undefined
-          : "Auto Select chooses a healthy relay and fails over if needed."
+          : "自动选择会挑选健康的中继，并在需要时进行故障转移。"
       }
     >
       <Combobox
-        label="Relay"
+        label="中继"
         value={value.id}
         disabled={isPending}
-        placeholder="Select relay"
+        placeholder="选择中继"
         options={choices.map((relay) => ({ value: relay.id, label: relay.name }))}
         onValueChange={(id) => onChange(choices.find((relay) => relay.id === id) ?? AUTO_RELAY)}
       />

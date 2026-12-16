@@ -74,23 +74,20 @@ export const HpIloRotationParametersFields = () => {
               <FieldLabelWithTooltip
                 tooltip={
                   <>
-                    <span>Determines how the rotation will be performed:</span>
+                    <span>决定轮换的执行方式：</span>
                     <ul className="mt-2 ml-4 flex list-disc flex-col gap-2">
                       <li>
-                        <span className="font-medium">Login as Root</span> - The SSH connection
-                        credentials of the app connection linked will be used to change the target
-                        user&apos;s password.
+                        <span className="font-medium">以 Root 登录</span> - 将使用所关联应用连接的 SSH 连接凭据来更改目标用户的密码。
                       </li>
                       <li>
-                        <span className="font-medium">Login as Target</span> - The target user will
-                        authenticate with their own credentials and change their own password.
+                        <span className="font-medium">以目标身份登录</span> - 目标用户将使用其自己的凭据进行身份验证并更改自己的密码。
                       </li>
                     </ul>
                   </>
                 }
                 tooltipClassName="max-w-sm"
               >
-                Rotation Method
+                轮换方式
               </FieldLabelWithTooltip>
               <Select
                 disabled={isUpdate}
@@ -130,10 +127,10 @@ export const HpIloRotationParametersFields = () => {
             <Field className="flex-1" data-invalid={Boolean(error)}>
               <FieldLabelWithTooltip
                 htmlFor="hp-ilo-target-username"
-                tooltip="The HP iLO username of the account to rotate the password for."
+                tooltip="要轮换密码的账户的 HP iLO 用户名。"
                 tooltipClassName="max-w-sm"
               >
-                Target Username
+                目标用户名
               </FieldLabelWithTooltip>
               <Input
                 ref={ref}
@@ -151,7 +148,7 @@ export const HpIloRotationParametersFields = () => {
               {(isUpdate || error?.message) && (
                 <FieldFeedback
                   id="hp-ilo-target-username-feedback"
-                  description={isUpdate ? "Cannot be updated." : undefined}
+                  description={isUpdate ? "无法更新。" : undefined}
                   error={error?.message}
                 />
               )}
@@ -166,9 +163,9 @@ export const HpIloRotationParametersFields = () => {
               <Field className="flex-1" data-invalid={Boolean(error)}>
                 <FieldLabelWithTooltip
                   htmlFor="hp-ilo-current-password"
-                  tooltip="The current password of the target user. Required for initial rotation setup."
+                  tooltip="目标用户的当前密码。初始轮换设置时必填。"
                 >
-                  Current Password
+                  当前密码
                 </FieldLabelWithTooltip>
                 <Input
                   ref={ref}

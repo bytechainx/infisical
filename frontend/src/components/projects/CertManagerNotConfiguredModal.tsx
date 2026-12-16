@@ -66,19 +66,19 @@ export const CertManagerNotConfiguredModal = ({ isOpen, onOpenChange }: Props) =
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg" isPending={setActive.isPending}>
         <DialogHeader className="gap-6">
-          <DialogTitle>Select an active Certificate Manager project</DialogTitle>
+          <DialogTitle>选择一个有效的 Certificate Manager 项目</DialogTitle>
           <DialogDescription>
             {canSelect
-              ? "Certificate Manager now supports one project per organization. Choose the project everyone in your organization will use."
-              : "Certificate Manager now supports one project per organization. An organization admin needs to select the active project before you can continue."}
+              ? "证书管理现已改为每个组织仅支持一个项目。请选择贵组织全体成员将使用的项目。"
+              : "证书管理现已改为每个组织仅支持一个项目。需要组织管理员先选择当前启用的项目后才能继续。"}
           </DialogDescription>
         </DialogHeader>
         {canSelect && (
           <div className="flex min-w-0 flex-col gap-1.5">
-            <span className="text-sm font-medium text-foreground">Certificate Manager project</span>
+            <span className="text-sm font-medium text-foreground">证书管理器项目</span>
             <Select value={selectedId || undefined} onValueChange={setSelectedId}>
               <SelectTrigger className="w-full min-w-0">
-                <SelectValue placeholder="Select a project" />
+                <SelectValue placeholder="选择项目" />
               </SelectTrigger>
               <SelectContent
                 position="popper"
@@ -95,7 +95,7 @@ export const CertManagerNotConfiguredModal = ({ isOpen, onOpenChange }: Props) =
         )}
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Close</Button>
+            <Button variant="outline">关闭</Button>
           </DialogClose>
           {canSelect && (
             <Button
@@ -104,7 +104,7 @@ export const CertManagerNotConfiguredModal = ({ isOpen, onOpenChange }: Props) =
               isPending={setActive.isPending}
               onClick={handleSetActive}
             >
-              Set as active
+              设为活动
             </Button>
           )}
         </DialogFooter>

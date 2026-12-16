@@ -73,8 +73,8 @@ export const RemoveProductModal = ({ orgId, product, onClose, onRemoved }: Props
         productId={product.id}
         action="cancel_subscription"
         icon="calendar"
-        title="Cancel your subscription?"
-        description={`${product.name} is the only product on your subscription, so removing it ends your subscription. ${hasCommitment ? COMMITMENT_MESSAGE : CREDIT_MESSAGE}`}
+        title="取消您的订阅？"
+        description={`${product.name} 是您订阅中的唯一产品，因此移除它将终止您的订阅。${hasCommitment ? COMMITMENT_MESSAGE : CREDIT_MESSAGE}`}
         reasonLabel="Why are you canceling?"
         confirmLabel="Cancel subscription"
         dismissLabel="Keep subscription"
@@ -96,8 +96,8 @@ export const RemoveProductModal = ({ orgId, product, onClose, onRemoved }: Props
       productId={product.id}
       action="remove_product"
       icon="trash"
-      title={`Remove ${product.name}?`}
-      description={`${product.name} is removed right away. The unused time you already paid for is credited to your next invoice, and your other products are unaffected.`}
+      title={`移除 ${product.name}？`}
+      description={`${product.name} 将立即被移除。您已支付但未使用的时长将抵扣下一期账单，您的其他产品不受影响。`}
       reasonLabel={`Why are you removing ${product.name}?`}
       confirmLabel={`Remove ${product.name}`}
       dismissLabel="Keep product"
@@ -108,23 +108,23 @@ export const RemoveProductModal = ({ orgId, product, onClose, onRemoved }: Props
     >
       {preview.isError && (
         <SmallText muted>
-          We couldn&apos;t calculate the credit, but you can still remove this product.
+          我们无法计算抵扣额度，但您仍可移除此产品。
         </SmallText>
       )}
       {!preview.isError && (
-        <List variant="plain" label="Removal summary" loading={!preview.data} loadingRows={2}>
+        <List variant="plain" label="移除摘要" loading={!preview.data} loadingRows={2}>
           {preview.data && (
             <>
               <ListRow
                 value="credit"
-                label="Prorated credit to next invoice"
-                title="Prorated credit to next invoice"
+                label="按比例折算抵扣至下一张账单"
+                title="按比例折算抵扣至下一张账单"
                 meta={<span className="font-medium tabular-nums">{fmtMoney(credit, 2)}</span>}
               />
               <ListRow
                 value="recurring"
-                label="New recurring total"
-                title="New recurring total"
+                label="新的周期性总额"
+                title="新的周期性总额"
                 meta={
                   <span className="font-medium tabular-nums">
                     {fmtMoney(preview.data.nextRecurringTotal, 2)}

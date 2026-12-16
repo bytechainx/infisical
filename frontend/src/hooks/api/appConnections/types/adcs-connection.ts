@@ -9,9 +9,9 @@ export enum AdcsConnectionMethod {
 }
 
 export const CreateAdcsConnectionSchema = z.object({
-  host: z.string().min(1, "CA Host is required"),
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required")
+  host: z.string().min(1, "CA 主机为必填项"),
+  username: z.string().min(1, "用户名为必填项"),
+  password: z.string().min(1, "密码为必填项")
 });
 
 export type TCreateAdcsConnection = z.infer<typeof CreateAdcsConnectionSchema>;

@@ -75,7 +75,7 @@ export const BuildkiteSyncFields = () => {
               id="secret-sync-buildkite-organization-label"
               htmlFor="secret-sync-buildkite-organization"
             >
-              Organization
+              组织
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -91,10 +91,10 @@ export const BuildkiteSyncFields = () => {
                   resetCluster();
                 }}
                 options={organizations}
-                placeholder="Select an organization..."
+                placeholder="选择组织..."
                 emptyMessage={
                   organizationsError
-                    ? "Unable to load Buildkite organizations. Check the connection's API access token."
+                    ? "无法加载 Buildkite 组织。请检查该连接的 API 访问令牌。"
                     : undefined
                 }
                 getOptionLabel={(option) => option.name}
@@ -116,7 +116,7 @@ export const BuildkiteSyncFields = () => {
               id="secret-sync-buildkite-cluster-label"
               htmlFor="secret-sync-buildkite-cluster"
             >
-              Cluster
+              集群
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -133,10 +133,10 @@ export const BuildkiteSyncFields = () => {
                   setValue("destinationConfig.pipelines", []);
                 }}
                 options={clusters}
-                placeholder="Select a cluster..."
+                placeholder="选择集群..."
                 emptyMessage={
                   clustersError
-                    ? "Unable to load Buildkite clusters. Check that the connection's API access token can read this organization's clusters."
+                    ? "无法加载 Buildkite 集群。请检查该连接的 API 访问令牌是否可以读取此组织的集群。"
                     : undefined
                 }
                 getOptionLabel={(option) => option.name}
@@ -158,7 +158,7 @@ export const BuildkiteSyncFields = () => {
               id="secret-sync-buildkite-pipelines-label"
               htmlFor="secret-sync-buildkite-pipelines"
             >
-              Pipelines (optional)
+              流水线（可选）
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -176,10 +176,10 @@ export const BuildkiteSyncFields = () => {
                   onChange(options.map((option) => ({ id: option.id, name: option.name })))
                 }
                 options={pipelines}
-                placeholder="Select pipelines..."
+                placeholder="选择流水线..."
                 emptyMessage={
                   pipelinesError
-                    ? "Unable to load Buildkite pipelines. Check that the connection's API access token has the read_pipelines scope."
+                    ? "无法加载 Buildkite 流水线。请检查该连接的 API 访问令牌是否具有 read_pipelines 权限范围。"
                     : undefined
                 }
                 getOptionLabel={(option) => option.name}
@@ -188,9 +188,7 @@ export const BuildkiteSyncFields = () => {
                 modal
               />
               <FieldDescription id="secret-sync-buildkite-pipelines-description">
-                Only these pipelines can read the synced secrets. If you select none, Infisical
-                creates secrets without an access policy and doesn&apos;t change the policies of
-                existing secrets.
+                仅这些流水线可以读取已同步的密钥。若未选择任何流水线，Infisical 将创建不带访问策略的密钥，且不会更改现有密钥的策略。
               </FieldDescription>
               <FieldError id="secret-sync-buildkite-pipelines-error" errors={[error]} />
             </FieldContent>

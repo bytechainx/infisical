@@ -23,25 +23,25 @@ export type PamResourceTab = {
 export const PAM_ACCOUNT_TABS: PamResourceTab[] = [
   {
     value: PamSheetTab.Permissions,
-    label: "Permissions",
+    label: "权限",
     icon: Users,
     action: PamResourcePermissionActions.ManageMembers
   },
   {
     value: PamSheetTab.Configuration,
-    label: "Configuration",
+    label: "配置",
     icon: Settings,
     action: PamResourcePermissionActions.EditAccounts
   },
   {
     value: PamSheetTab.Rotation,
-    label: "Rotation",
+    label: "轮换",
     icon: RotateCcw,
     action: PamResourcePermissionActions.ManageRotation
   },
   {
     value: PamSheetTab.Advanced,
-    label: "Advanced",
+    label: "高级",
     icon: Settings2,
     action: PamResourcePermissionActions.EditAccounts
   }
@@ -50,34 +50,34 @@ export const PAM_ACCOUNT_TABS: PamResourceTab[] = [
 export const PAM_FOLDER_TABS: PamResourceTab[] = [
   {
     value: PamSheetTab.Permissions,
-    label: "Permissions",
+    label: "权限",
     icon: Users,
     action: PamResourcePermissionActions.ManageMembers
   },
   {
     value: PamSheetTab.Approvals,
-    label: "Approvals",
+    label: "审批",
     icon: ShieldCheck,
     action: PamResourcePermissionActions.ManagePolicies
   },
   {
     value: PamSheetTab.Configuration,
-    label: "Configuration",
+    label: "配置",
     icon: Settings,
     action: PamResourcePermissionActions.EditFolder
   }
 ];
 
 export const PAM_TEMPLATE_TABS: PamResourceTab[] = [
-  { value: PamSheetTab.General, label: "General", icon: Settings2 },
-  { value: PamSheetTab.Configuration, label: "Configuration", icon: Settings }
+  { value: PamSheetTab.General, label: "常规", icon: Settings2 },
+  { value: PamSheetTab.Configuration, label: "配置", icon: Settings }
 ];
 
 export const PAM_DISCOVERY_TABS: PamResourceTab[] = [
-  { value: PamSheetTab.General, label: "Staged Accounts", icon: FolderOpen },
-  { value: PamSheetTab.Stale, label: "Stale Accounts", icon: TriangleAlert },
-  { value: PamSheetTab.Runs, label: "Runs", icon: History },
-  { value: PamSheetTab.Configuration, label: "Configuration", icon: Settings }
+  { value: PamSheetTab.General, label: "暂存账户", icon: FolderOpen },
+  { value: PamSheetTab.Stale, label: "陈旧账户", icon: TriangleAlert },
+  { value: PamSheetTab.Runs, label: "运行", icon: History },
+  { value: PamSheetTab.Configuration, label: "配置", icon: Settings }
 ];
 
 export const visiblePamTabs = (

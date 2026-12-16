@@ -100,7 +100,7 @@ export const GcpSecretManagerAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize GCP Secret Manager Integration" />
+      <PageTitle title="授权 GCP Secret Manager 集成" />
       <Card className="mb-12 w-full max-w-lg">
         <CardHeader>
           <CardTitle>
@@ -108,12 +108,12 @@ export const GcpSecretManagerAuthorizePage = () => {
               src="/images/integrations/Google Cloud Platform.png"
               height={30}
               width={30}
-              alt="GCP logo"
+              alt="GCP 徽标"
             />
-            <span>GCP Secret Manager Integration</span>
+            <span>GCP Secret Manager 集成</span>
           </CardTitle>
           <CardDescription>
-            Connect Infisical to GCP Secret Manager to sync secrets.
+            将 Infisical 连接到 GCP Secret Manager 以同步密钥。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -123,7 +123,7 @@ export const GcpSecretManagerAuthorizePage = () => {
                 href="https://infisical.com/docs/integrations/cloud/gcp-secret-manager"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -138,11 +138,11 @@ export const GcpSecretManagerAuthorizePage = () => {
                 variant="project"
               >
                 <FontAwesomeIcon icon={faGoogle} className="mr-2" />
-                Continue with OAuth
+                使用 OAuth 继续
               </Button>
               <div className="my-4 flex w-full flex-row items-center py-2">
                 <div className="w-full border-t border-border-emphasis/40" />
-                <span className="mx-2 text-xs text-muted">or</span>
+                <span className="mx-2 text-xs text-muted">或</span>
                 <div className="w-full border-t border-border-emphasis/40" />
               </div>
             </div>
@@ -152,7 +152,7 @@ export const GcpSecretManagerAuthorizePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="gcpsecretmanager-accesstoken">
-                    GCP Service Account JSON
+                    GCP 服务账号 JSON
                   </FieldLabel>
                   <TextArea
                     {...field}
@@ -171,7 +171,7 @@ export const GcpSecretManagerAuthorizePage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button size="sm" type="submit" isPending={isLoading} variant="project">
-              Connect to GCP Secret Manager
+              连接到 GCP Secret Manager
             </Button>
           </CardFooter>
         </form>

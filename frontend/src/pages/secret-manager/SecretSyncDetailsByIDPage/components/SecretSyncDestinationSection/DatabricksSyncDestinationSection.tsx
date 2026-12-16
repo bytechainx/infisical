@@ -12,7 +12,7 @@ export const DatabricksSyncDestinationSection = ({ secretSync }: Props) => {
 
   return (
     <Detail>
-      <DetailLabel>Secret Scope</DetailLabel>
+      <DetailLabel>密钥作用域</DetailLabel>
       <DetailValue>{scope}</DetailValue>
     </Detail>
   );

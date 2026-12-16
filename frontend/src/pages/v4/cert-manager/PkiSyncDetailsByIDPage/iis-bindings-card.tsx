@@ -13,7 +13,7 @@ const bindingId = (binding: TWindowsIisBinding) =>
 const columns: DataTableColumn<TWindowsIisBinding>[] = [
   {
     id: "site",
-    header: "Site",
+    header: "站点",
     primary: true,
     grow: true,
     minWidth: 160,
@@ -22,26 +22,26 @@ const columns: DataTableColumn<TWindowsIisBinding>[] = [
   },
   {
     id: "ipAddress",
-    header: "IP address",
+    header: "IP 地址",
     width: 136,
     mono: true,
     text: (binding) => binding.ipAddress
   },
   {
     id: "port",
-    header: "Port",
+    header: "端口",
     width: 80,
     mono: true,
     text: (binding) => String(binding.port)
   },
   {
     id: "hostname",
-    header: "Hostname",
+    header: "主机名",
     grow: true,
     minWidth: 160,
     wrap: 2,
     text: (binding) => binding.hostname || "Any hostname",
-    render: (binding) => binding.hostname || <Meta>Any hostname</Meta>
+    render: (binding) => binding.hostname || <Meta>任意主机名</Meta>
   },
   {
     id: "sni",
@@ -64,12 +64,12 @@ export function PkiSyncIisBindingsCard({
   return (
     <Card
       variant="framed"
-      title="IIS bindings"
+      title="IIS 绑定"
       hint="The HTTPS bindings this sync serves its certificate on."
       action={action}
     >
       <DataTable
-        label="IIS bindings"
+        label="IIS 绑定"
         rows={bindings}
         columns={columns}
         getRowId={bindingId}
@@ -79,8 +79,8 @@ export function PkiSyncIisBindingsCard({
             size="sm"
             media="bare"
             icon="server"
-            title="No IIS bindings"
-            description="Infisical imports the certificate into the store without changing IIS bindings."
+            title="无 IIS 绑定"
+            description="Infisical 会将证书导入存储区，而不会更改 IIS 绑定。"
           />
         }
       />

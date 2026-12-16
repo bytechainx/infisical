@@ -61,7 +61,7 @@ const SingleAlertRow = ({ alert, isChild }: SingleAlertRowProps) => (
     )}
     <IconButton
       className="ml-auto text-danger hover:text-danger/80"
-      aria-label="Dismiss alert"
+      aria-label="忽略告警"
       variant="ghost"
       size="xs"
       onClick={alert.onDismiss}
@@ -158,11 +158,11 @@ export const NetworkHealthBanner = () => {
       <div className="flex w-full items-center px-4 py-2 text-sm text-danger">
         <TriangleAlertIcon className="mr-2.5 size-4 shrink-0" />
         <span className="font-medium">
-          {alerts.length} alerts in your organization require attention.
+          {alerts.length} 条组织中的告警需要处理。
         </span>
         <IconButton
           className="ml-2 text-danger hover:text-danger/80"
-          aria-label={isExpanded ? "Collapse alerts" : "Expand alerts"}
+          aria-label={isExpanded ? "折叠告警" : "展开告警"}
           variant="ghost"
           size="xs"
           onClick={() => setIsExpanded((prev) => !prev)}
@@ -171,7 +171,7 @@ export const NetworkHealthBanner = () => {
         </IconButton>
         <IconButton
           className="ml-auto shrink-0 text-danger hover:text-danger/80"
-          aria-label="Dismiss all alerts"
+          aria-label="忽略全部告警"
           variant="ghost"
           size="xs"
           onClick={() => alerts.forEach((alert) => alert.onDismiss())}

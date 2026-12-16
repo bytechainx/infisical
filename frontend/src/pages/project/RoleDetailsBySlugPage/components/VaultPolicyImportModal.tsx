@@ -139,43 +139,43 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
     if (!selectedNamespace) {
       return (
         <div>
-          <p>Select a namespace to enable preview</p>
+          <p>选择命名空间以启用预览</p>
         </div>
       );
     }
 
     if (isLoadingMounts) {
-      return <div>Loading mounts...</div>;
+      return <div>正在加载挂载点...</div>;
     }
 
     if (!mounts || mounts.length === 0) {
       return (
         <div>
-          <p className="font-medium text-warning">No KV mounts found</p>
-          <p className="mt-1 text-xs">This namespace has no KV secret engines configured.</p>
-          <p className="mt-1 text-xs">Policy translation requires KV mounts.</p>
+          <p className="font-medium text-warning">未找到 KV 挂载点</p>
+          <p className="mt-1 text-xs">此命名空间未配置 KV 密钥引擎。</p>
+          <p className="mt-1 text-xs">策略转换需要 KV 挂载。</p>
         </div>
       );
     }
 
-    return <div>Enter a policy to see translation preview</div>;
+    return <div>输入策略以查看转换预览</div>;
   };
 
   const handleTranslateAndApply = () => {
     if (!hclPolicy.trim()) {
-      createNotification({ type: "error", text: "Please provide a Vault HCL policy" });
+      createNotification({ type: "error", text: "请提供 Vault HCL 策略" });
       return;
     }
 
     if (hasAppConnections && !selectedConnectionId) {
-      createNotification({ type: "error", text: "Please select an app connection" });
+      createNotification({ type: "error", text: "请选择应用连接" });
       return;
     }
 
     if (!mounts || mounts.length === 0) {
       createNotification({
         type: "error",
-        text: "No Vault mounts found. Please ensure you have KV secret engines configured."
+        text: "未找到 Vault 挂载点。请确保已配置 KV 密钥引擎。"
       });
       return;
     }
@@ -186,7 +186,7 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
       if (!parsedPermissions || Object.keys(parsedPermissions).length === 0) {
         createNotification({
           type: "warning",
-          text: "No translatable permissions found in the policy. Ensure the policy contains KV secret paths (e.g., secret/data/*, secret/metadata/*)."
+          text: "策略中未找到可转换的权限。请确保策略包含 KV 密钥路径（例如 secret/data/*、secret/metadata/*）。"
         });
         return;
       }
@@ -214,7 +214,7 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
 
       createNotification({
         type: "info",
-        text: "Vault policy translated and prefilled"
+        text: "Vault 策略已转换并预填"
       });
 
       onClose();
@@ -222,7 +222,7 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
       console.error("Translation error:", err);
       createNotification({
         type: "error",
-        text: "Failed to translate policy. Please check the HCL format."
+        text: "转换策略失败。请检查 HCL 格式。"
       });
     }
   };
@@ -232,19 +232,15 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
       <div className="min-h-0 thin-scrollbar flex-1 space-y-4 overflow-y-auto p-4">
         <Alert variant="info">
           <InfoIcon />
-          <AlertTitle>How Policy Translation Works</AlertTitle>
+          <AlertTitle>策略转换工作原理</AlertTitle>
           <AlertDescription>
             <div className="space-y-1.5">
               <p>
-                Policies are translated by identifying KV secret engine mounts and parsing path
-                structures to extract environments and secret paths.
+                通过识别 KV 密钥引擎挂载点并解析路径结构来提取环境和密钥路径，从而转换策略。
               </p>
               <p>
-                <strong>Key assumptions:</strong> The first path segment after the mount is treated
-                as the environment (e.g., <code className="text-xs">secret/data/prod/app</code> →
-                env: <code className="text-xs">prod</code>, path:{" "}
-                <code className="text-xs">/app</code>). Vault capabilities and wildcards are
-                automatically mapped to equivalent Infisical permissions and glob patterns.
+                <strong>关键假设：</strong> 挂载点后的第一个路径段将视为环境（例如 <code className="text-xs">secret/data/prod/app</code> → 环境： <code className="text-xs">prod</code>，路径：{" "}
+                <code className="text-xs">/app</code>）。Vault 的 Capabilities 和通配符将自动映射为等效的 Infisical 权限和 glob 模式。
               </p>
             </div>
           </AlertDescription>
@@ -252,7 +248,7 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
 
         {hasAppConnections && (
           <Field>
-            <FieldLabel htmlFor="vault-app-connection">App Connection</FieldLabel>
+            <FieldLabel htmlFor="vault-app-connection">应用连接</FieldLabel>
             <Combobox
               id="vault-app-connection"
               value={
@@ -262,10 +258,10 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
               options={appConnections}
               getOptionValue={(option) => option.id}
               getOptionLabel={(option) => option.name}
-              placeholder="Select app connection..."
-              searchPlaceholder="Search app connections..."
+              placeholder="选择应用连接..."
+              searchPlaceholder="搜索应用连接..."
               searchAriaLabel="Search app connections"
-              emptyMessage="No app connections found."
+              emptyMessage="未找到应用连接。"
               modal
               renderOption={(option) => (
                 <div className="flex min-w-0 items-center justify-between gap-2">
@@ -273,20 +269,20 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
                   {!option.projectId && (
                     <Badge variant={isSubOrganization ? "sub-org" : "org"}>
                       {isSubOrganization ? <SubOrgIcon /> : <OrgIcon />}
-                      {isSubOrganization ? "Sub-Organization" : "Organization"}
+                      {isSubOrganization ? "子组织" : "组织"}
                     </Badge>
                   )}
                 </div>
               )}
             />
             <FieldDescription>
-              HashiCorp Vault app connections available to you in this project.
+              您在此项目中可用的 HashiCorp Vault 应用连接。
             </FieldDescription>
           </Field>
         )}
 
         <Field>
-          <FieldLabel htmlFor="vault-namespace">Namespace</FieldLabel>
+          <FieldLabel htmlFor="vault-namespace">命名空间</FieldLabel>
           <Combobox
             id="vault-namespace"
             value={namespaces?.find((namespace) => namespace.name === selectedNamespace) ?? null}
@@ -297,21 +293,20 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
             isDisabled={isLoadingNamespaces || needsConnection}
             isLoading={isLoadingNamespaces}
             placeholder={
-              needsConnection ? "Select an app connection first..." : "Select namespace..."
+              needsConnection ? "请先选择一个应用连接..." : "选择命名空间..."
             }
-            searchPlaceholder="Search namespaces..."
+            searchPlaceholder="搜索命名空间..."
             searchAriaLabel="Search Vault namespaces"
-            emptyMessage="No Vault namespaces found."
+            emptyMessage="未找到 Vault 命名空间。"
             modal
           />
           <FieldDescription>
-            Select the Vault namespace used to fetch policies and KV mount information for the
-            translation.
+            选择用于获取策略及 KV 挂载信息以进行转换的 Vault 命名空间。
           </FieldDescription>
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="vault-policy">Select Vault Policy (Optional)</FieldLabel>
+          <FieldLabel htmlFor="vault-policy">选择 Vault 策略（可选）</FieldLabel>
           <Combobox
             id="vault-policy"
             value={
@@ -324,21 +319,21 @@ const Content = ({ onClose, appConnections }: ContentProps) => {
             getOptionLabel={(option) => option.name}
             isDisabled={isLoadingPolicies}
             isLoading={isLoadingPolicies}
-            placeholder="Choose a policy to import..."
-            searchPlaceholder="Search Vault policies..."
+            placeholder="选择要导入的策略..."
+            searchPlaceholder="搜索 Vault 策略..."
             searchAriaLabel="Search Vault policies"
             clearAriaLabel="Clear Vault policy"
-            emptyMessage="No Vault policies found."
+            emptyMessage="未找到 Vault 策略。"
             modal
           />
           <FieldDescription>
-            Select a policy to auto-populate the HCL editor below, or skip to paste your own policy.
+            选择一个策略以自动填充下方的 HCL 编辑器，或跳过并粘贴您自己的策略。
           </FieldDescription>
         </Field>
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <Field>
-            <FieldLabel htmlFor="vault-hcl-policy">Vault HCL Policy</FieldLabel>
+            <FieldLabel htmlFor="vault-hcl-policy">Vault HCL 策略</FieldLabel>
             <TextArea
               id="vault-hcl-policy"
               value={hclPolicy}
@@ -354,12 +349,12 @@ path "secret/metadata/prod/*" {
               className="h-80 resize-none px-4 py-2 font-mono text-xs leading-6 xl:h-[30rem]"
             />
             <FieldDescription>
-              Paste your HCL policy here or select one from the dropdown above.
+              在此处粘贴您的 HCL 策略，或从上方下拉菜单中选择。
             </FieldDescription>
           </Field>
 
           <Field>
-            <FieldTitle>Translation Preview</FieldTitle>
+            <FieldTitle>翻译预览</FieldTitle>
             {analysisResult ? (
               <VaultPolicyPreview blocks={analysisResult.blocks} lines={analysisResult.lines} />
             ) : (
@@ -373,14 +368,14 @@ path "secret/metadata/prod/*" {
 
       <SheetFooter className="justify-end border-t">
         <SheetClose asChild>
-          <Button variant="ghost">Cancel</Button>
+          <Button variant="ghost">取消</Button>
         </SheetClose>
         <Button
           variant={scopeVariant}
           onClick={handleTranslateAndApply}
           isDisabled={!hclPolicy.trim() || isLoadingMounts || !mounts}
         >
-          Translate & Apply
+          翻译并应用
         </Button>
       </SheetFooter>
     </>
@@ -392,10 +387,9 @@ export const VaultPolicyImportModal = ({ isOpen, onOpenChange, appConnections }:
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent className="w-[calc(100vw-2rem)] sm:max-w-5xl">
         <SheetHeader>
-          <SheetTitle>Import from HashiCorp Vault</SheetTitle>
+          <SheetTitle>从 HashiCorp Vault 导入</SheetTitle>
           <SheetDescription>
-            Select a policy from your Vault namespace or paste your own HCL policy to translate it
-            into Infisical permissions.
+            从您的 Vault 命名空间中选择策略，或粘贴您自己的 HCL 策略，将其转换为 Infisical 权限。
           </SheetDescription>
         </SheetHeader>
         <Content onClose={() => onOpenChange(false)} appConnections={appConnections} />

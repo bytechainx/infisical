@@ -96,16 +96,15 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize AWS Parameter Store Integration" />
+      <PageTitle title="授权 AWS Parameter Store 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS logo" />
-            <span>AWS Parameter Store Integration</span>
+            <ProviderIcon icon="Amazon Web Services.png" height={35} width={35} alt="AWS 徽标" />
+            <span>AWS Parameter Store 集成</span>
           </CardTitle>
           <CardDescription>
-            After adding the details below, you will be prompted to set up an integration for a
-            particular Infisical project and environment.
+            添加以下详细信息后，系统将提示您为特定的 Infisical 项目和环境配置集成。
           </CardDescription>
           <CardAction>
             <Badge variant="info" asChild>
@@ -115,7 +114,7 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
                 href="https://infisical.com/docs/integrations/cloud/aws-parameter-store"
               >
                 <FontAwesomeIcon icon={faBookOpen} />
-                Docs
+                文档
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             </Badge>
@@ -129,7 +128,7 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
               defaultValue={AwsAuthType.AccessKey}
               render={({ field: { onChange, ...field }, fieldState: { error } }) => (
                 <Field className="mb-4" data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="awsparameterstore-type">Authentication Mode</FieldLabel>
+                  <FieldLabel htmlFor="awsparameterstore-type">认证模式</FieldLabel>
                   <Select
                     defaultValue={field.value}
                     onValueChange={(e) => onChange(e)}
@@ -148,8 +147,8 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value={AwsAuthType.AccessKey}>Access Key</SelectItem>
-                      <SelectItem value={AwsAuthType.AssumeRole}>AWS Assume Role</SelectItem>
+                      <SelectItem value={AwsAuthType.AccessKey}>访问密钥</SelectItem>
+                      <SelectItem value={AwsAuthType.AssumeRole}>AWS 代入角色</SelectItem>
                     </SelectContent>
                   </Select>
                   {Boolean(error) && (
@@ -165,7 +164,7 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
                   name="accessKey"
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
-                      <FieldLabel htmlFor="awsparameterstore-accesskey">Access Key ID</FieldLabel>
+                      <FieldLabel htmlFor="awsparameterstore-accesskey">访问密钥 ID</FieldLabel>
                       <Input
                         placeholder=""
                         {...field}
@@ -187,7 +186,7 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
                   render={({ field, fieldState: { error } }) => (
                     <Field className="mb-4" data-invalid={Boolean(error)}>
                       <FieldLabel htmlFor="awsparameterstore-accesssecretkey">
-                        Secret Access Key
+                        密钥访问密钥
                       </FieldLabel>
                       <Input
                         type="password"
@@ -216,7 +215,7 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
                 render={({ field, fieldState: { error } }) => (
                   <Field className="mb-4" data-invalid={Boolean(error)}>
                     <FieldLabel htmlFor="awsparameterstore-iamrolearn">
-                      IAM Role ARN For Role Assumption
+                      用于角色代入的 IAM 角色 ARN
                     </FieldLabel>
                     <Input
                       placeholder=""
@@ -237,7 +236,7 @@ export const AWSParameterStoreAuthorizeIntegrationPage = () => {
           </CardContent>
           <CardFooter className="justify-end">
             <Button type="submit" isPending={formState.isSubmitting} variant="project">
-              Connect to AWS Parameter Store
+              连接到 AWS Parameter Store
             </Button>
           </CardFooter>
         </form>

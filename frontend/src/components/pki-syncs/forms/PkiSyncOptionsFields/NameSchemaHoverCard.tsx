@@ -30,9 +30,9 @@ export const NameSchemaHoverCard = ({ children }: Props) => {
           {children}
           {syncOption?.forbiddenCharacters && syncOption.forbiddenCharacters.length > 0 && (
             <div className="flex flex-col">
-              <span className="text-warning">Character restrictions for {syncOption.name}:</span>
+              <span className="text-warning">以下项的字符限制： {syncOption.name}:</span>
               <div className="text-xs text-muted">
-                The following characters are not allowed:{" "}
+                不允许使用以下字符：{" "}
                 {syncOption.forbiddenCharacters.split("").join(" ")}
               </div>
             </div>

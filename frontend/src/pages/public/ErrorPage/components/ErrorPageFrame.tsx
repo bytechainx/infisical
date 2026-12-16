@@ -77,13 +77,13 @@ export const ErrorPageFrame = ({
     ...statusRows,
     {
       icon: <MonitorCheckIcon />,
-      label: "Dashboard",
+      label: "仪表盘",
       state: "Operational",
       tone: "success"
     },
     {
       icon: <ShieldCheckIcon />,
-      label: "Your secrets",
+      label: "您的密钥",
       state: "Encrypted & safe",
       tone: "success"
     }
@@ -110,21 +110,21 @@ export const ErrorPageFrame = ({
             <p className="max-w-md text-sm leading-relaxed text-accent">{description}</p>
             <div className="flex flex-wrap items-center gap-2.5">{actions}</div>
             <p className="text-xs text-muted">
-              Still stuck? Email{" "}
+              仍遇到问题？请发送邮件至{" "}
               <a
                 className="underline underline-offset-4 hover:text-foreground"
                 href="mailto:support@infisical.com"
               >
                 support@infisical.com
               </a>{" "}
-              or{" "}
+              或{" "}
               <a
                 className="underline underline-offset-4 hover:text-foreground"
                 target="_blank"
                 rel="noopener noreferrer"
                 href="https://community.infisical.com"
               >
-                join the community forum
+                加入社区论坛
               </a>
               .
             </p>
@@ -134,7 +134,7 @@ export const ErrorPageFrame = ({
           <div className="flex items-center justify-between gap-2 border-b border-border py-4 pr-5 pl-6">
             <div className="flex items-center gap-2.5 text-muted">
               <ActivityIcon className="size-4" />
-              <span className="text-xs font-medium tracking-[0.2em] uppercase">What We Know</span>
+              <span className="text-xs font-medium tracking-[0.2em] uppercase">已知信息</span>
             </div>
             <Button
               variant="outline"

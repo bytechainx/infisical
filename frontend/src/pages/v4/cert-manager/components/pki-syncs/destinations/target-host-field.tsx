@@ -51,9 +51,9 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
   return (
     <Stack gap={16}>
       <Field
-        label="Target host"
+        label="目标主机"
         description={
-          isListError ? "The directory could not be listed, so enter the hostname." : undefined
+          isListError ? "无法列出目录，请输入主机名。" : undefined
         }
         error={host.error}
       >
@@ -69,7 +69,7 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
           />
         ) : (
           <Combobox
-            label="Target host"
+            label="目标主机"
             value={host.value ?? ""}
             onValueChange={(value) => host.onChange(value)}
             onSearch={setSearch}
@@ -83,8 +83,8 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
               host.value
             )}
             loading={machines.isPending}
-            placeholder="Select or enter a host"
-            emptyText="No machines found."
+            placeholder="选择或输入主机"
+            emptyText="未找到任何机器。"
             disabled={disabled}
             invalid={Boolean(host.error)}
             mono
@@ -92,8 +92,8 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
         )}
       </Field>
       <Field
-        label="Port"
-        description={`Leave empty to use ${defaultPortHint}. Set a value only if the listener is on a non-standard port.`}
+        label="端口"
+        description={`留空以使用 ${defaultPortHint}。仅当侦听器位于非标准端口时才需设置。`}
         error={port.error}
       >
         <Input
@@ -110,8 +110,8 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
       {isWinRMPkiSync(destination) && (
         <>
           <Switch
-            label="Enable SSL"
-            description="Connect over HTTPS. When disabled, HTTP with NTLM message encryption is used and no server certificate is required."
+            label="启用 SSL"
+            description="通过 HTTPS 连接。禁用时，将使用带 NTLM 消息加密的 HTTP，且无需服务器证书。"
             checked={Boolean(sslEnabledField.value)}
             onCheckedChange={sslEnabledField.onChange}
             disabled={disabled}
@@ -119,8 +119,8 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
           {sslEnabled && (
             <>
               <Field
-                label="SSL certificate"
-                description="Leave empty to verify against the system trust store, or paste the listener's certificate to verify a self-signed WinRM HTTPS listener."
+                label="SSL 证书"
+                description="留空以使用系统信任库进行验证，或粘贴侦听器证书以验证自签名 WinRM HTTPS 侦听器。"
                 error={sslCertificate.error}
               >
                 <Textarea
@@ -134,8 +134,8 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
                 />
               </Field>
               <Switch
-                label="Reject unauthorized"
-                description="Infisical only connects when the listener presents a valid, trusted certificate."
+                label="拒绝未授权"
+                description="仅当监听器提供有效且受信任的证书时，Infisical 才会连接。"
                 checked={sslRejectUnauthorized.value !== false}
                 onCheckedChange={sslRejectUnauthorized.onChange}
                 disabled={disabled}
@@ -146,11 +146,11 @@ export function PkiSyncTargetHostField({ applicationId }: { applicationId?: stri
       )}
       {destination === PkiSync.LinuxServer && (
         <Field
-          label="Trusted host keys"
+          label="受信任的主机密钥"
           optional
           description={
             <>
-              The sync only connects when the host presents one of these keys. Paste the output of{" "}
+              仅当主机提供以下密钥之一时，此同步才会连接。请粘贴以下命令的输出：{" "}
               <Code>ssh-keyscan &lt;host&gt;</Code>.
             </>
           }

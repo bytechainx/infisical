@@ -75,13 +75,13 @@ export const InfraOverviewPage = () => {
 
   return (
     <div className="mx-auto mb-6 flex w-full max-w-8xl flex-col gap-5">
-      <PageTitle title="Overview" />
+      <PageTitle title="概览" />
       <PageHeader
         scope={ProjectType.InfraManager}
         icon={LayoutDashboardIcon}
         title={currentProject.name}
         description={
-          currentProject.description || "Runs, state and configuration for this infrastructure."
+          currentProject.description || "此基础设施的运行记录、状态与配置。"
         }
       >
         {!hasChecklistStartRun && (
@@ -93,10 +93,10 @@ export const InfraOverviewPage = () => {
       {manualLock && (
         <Alert variant="warning">
           <LockIcon />
-          <AlertTitle>State is locked by {manualLock.lockedBy}</AlertTitle>
+          <AlertTitle>状态锁定者： {manualLock.lockedBy}</AlertTitle>
           <AlertDescription>
             <p>
-              {manualLock.reason || "No reason given."} Runs can&apos;t start until it is unlocked.
+              {manualLock.reason || "未提供原因。"} 解锁后才能开始运行。
             </p>
             <AlertAction>
               <Button variant="outline" size="sm" asChild>
@@ -104,7 +104,7 @@ export const InfraOverviewPage = () => {
                   to="/organizations/$orgId/projects/infra-management/$projectId/state"
                   params={params}
                 >
-                  View State
+                  查看状态
                 </Link>
               </Button>
             </AlertAction>
@@ -115,9 +115,9 @@ export const InfraOverviewPage = () => {
       {pending.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Awaiting Confirmation</CardTitle>
+            <CardTitle>等待确认</CardTitle>
             <CardDescription>
-              Review the plan, then confirm to apply it or discard it.
+              请审阅该计划，然后确认应用或放弃。
             </CardDescription>
             <CardAction>
               <Button variant="project" asChild>
@@ -125,7 +125,7 @@ export const InfraOverviewPage = () => {
                   to="/organizations/$orgId/projects/infra-management/$projectId/runs/$runId"
                   params={{ ...params, runId: pending[0].id }}
                 >
-                  Review Plan
+                  查看方案
                 </Link>
               </Button>
             </CardAction>
@@ -137,18 +137,18 @@ export const InfraOverviewPage = () => {
       {!isUnused && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <Stat
-            label="Resources"
+            label="资源"
             value={infraProject.resourceCount ?? resources.length}
             hint={`${new Set(resources.map((resource) => resource.module)).size} modules`}
           />
           <Stat
-            label="Last Applied"
+            label="上次应用"
             value={lastApplied ? formatInfraRelativeTime(lastApplied.createdAt) : "-"}
             hint={lastApplied ? lastApplied.message : "Nothing applied yet"}
           />
-          <Stat label="Runs" value={runs.length} hint={`${applied.length} applied`} />
+          <Stat label="运行" value={runs.length} hint={`${applied.length} applied`} />
           <Stat
-            label="Variables"
+            label="变量"
             value={variables.length}
             hint={`${variables.filter((variable) => variable.sensitive).length} sensitive`}
           />
@@ -157,15 +157,15 @@ export const InfraOverviewPage = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Configuration</CardTitle>
-          <CardDescription>How and where this project runs.</CardDescription>
+          <CardTitle>配置</CardTitle>
+          <CardDescription>此项目的运行方式与位置。</CardDescription>
           <CardAction>
             <Button variant="outline" asChild>
               <Link
                 to="/organizations/$orgId/projects/infra-management/$projectId/settings"
                 params={params}
               >
-                Edit Settings
+                编辑设置
               </Link>
             </Button>
           </CardAction>
@@ -173,7 +173,7 @@ export const InfraOverviewPage = () => {
         <CardContent>
           <DetailGroup className="grid grid-cols-2 gap-x-8 gap-y-4 lg:grid-cols-4">
             <Detail>
-              <DetailLabel>Repository</DetailLabel>
+              <DetailLabel>仓库</DetailLabel>
               <DetailValue>
                 {vcs ? (
                   <span className="flex items-center gap-1.5">
@@ -185,42 +185,42 @@ export const InfraOverviewPage = () => {
                     {`${INFRA_VCS_PROVIDER_LABELS[vcs.provider]} · ${vcs.repository}`}
                   </span>
                 ) : (
-                  "Not connected"
+                  "未连接"
                 )}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Branch</DetailLabel>
+              <DetailLabel>分支</DetailLabel>
               <DetailValue>{vcs?.branch ?? "-"}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Run Trigger</DetailLabel>
+              <DetailLabel>运行触发器</DetailLabel>
               <DetailValue>
-                {vcs ? INFRA_TRIGGER_MODE_DISPLAY[vcs.triggerMode].label : "Manual only"}
+                {vcs ? INFRA_TRIGGER_MODE_DISPLAY[vcs.triggerMode].label : "仅手动"}
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Apply</DetailLabel>
+              <DetailLabel>应用</DetailLabel>
               <DetailValue>
                 <Badge variant={settings.autoApply ? "success" : "neutral"}>
-                  {settings.autoApply ? "Automatic" : "Manual confirmation"}
+                  {settings.autoApply ? "自动" : "手动确认"}
                 </Badge>
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Engine</DetailLabel>
+              <DetailLabel>引擎</DetailLabel>
               <DetailValue>{getInfraEngineLabel(settings)}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Runs On</DetailLabel>
-              <DetailValue>{executor?.name ?? "No gateway selected"}</DetailValue>
+              <DetailLabel>运行于</DetailLabel>
+              <DetailValue>{executor?.name ?? "未选择网关"}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Working Directory</DetailLabel>
-              <DetailValue>{settings.workingDirectory || "Repository root"}</DetailValue>
+              <DetailLabel>工作目录</DetailLabel>
+              <DetailValue>{settings.workingDirectory || "仓库根目录"}</DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>State Storage</DetailLabel>
+              <DetailLabel>状态存储</DetailLabel>
               <DetailValue>
                 {stateBackend.type === InfraStateBackendType.S3
                   ? `S3 · ${stateBackend.bucket}`
@@ -234,14 +234,14 @@ export const InfraOverviewPage = () => {
       {!isUnused && (
         <Card>
           <CardHeader>
-            <CardTitle>Recent Runs</CardTitle>
+            <CardTitle>最近运行</CardTitle>
             <CardAction>
               <Button variant="outline" asChild>
                 <Link
                   to="/organizations/$orgId/projects/infra-management/$projectId/runs"
                   params={params}
                 >
-                  View All
+                  查看全部
                 </Link>
               </Button>
             </CardAction>
@@ -252,9 +252,9 @@ export const InfraOverviewPage = () => {
             <CardContent>
               <Empty className="border">
                 <EmptyHeader>
-                  <EmptyTitle>No runs yet</EmptyTitle>
+                  <EmptyTitle>暂无运行记录</EmptyTitle>
                   <EmptyDescription>
-                    Start a run to plan this project&apos;s infrastructure.
+                    启动一次运行以规划此项目的基础设施。
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>

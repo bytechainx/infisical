@@ -22,9 +22,9 @@ export const MethodSetupDialog = ({ method, onOpenChange, onCompleted }: Props) 
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {method ? `Set up ${MFA_METHOD_LABELS[method]}` : "Set up method"}
+            {method ? `配置 ${MFA_METHOD_LABELS[method]}` : "设置方式"}
           </DialogTitle>
-          <DialogDescription>Configure this method as a second factor.</DialogDescription>
+          <DialogDescription>将此方式配置为第二重验证因素。</DialogDescription>
         </DialogHeader>
         {method && (
           <VerifyStep

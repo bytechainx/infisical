@@ -101,7 +101,7 @@ export const OrgRoleTable = () => {
       orgId,
       id
     });
-    createNotification({ type: "success", text: "Successfully removed the role" });
+    createNotification({ type: "success", text: "角色移除成功" });
     handlePopUpClose("deleteRole");
   };
 
@@ -120,7 +120,7 @@ export const OrgRoleTable = () => {
       orgId,
       defaultMembershipRoleSlug
     });
-    createNotification({ type: "success", text: "Successfully updated default membership role" });
+    createNotification({ type: "success", text: "成功更新默认成员角色" });
   };
 
   const {
@@ -200,11 +200,11 @@ export const OrgRoleTable = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            {isSubOrganization ? "Sub-" : ""}Organization Roles
+            {isSubOrganization ? "子" : ""}组织角色
             <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/organization#roles-and-access-control" />
           </CardTitle>
           <CardDescription>
-            Create and manage {isSubOrganization ? "sub-" : ""}organization roles
+            创建和管理 {isSubOrganization ? "sub-" : ""}组织角色
           </CardDescription>
           <CardAction>
             <OrgPermissionCan I={OrgPermissionActions.Create} a={OrgPermissionSubjects.Role}>
@@ -217,7 +217,7 @@ export const OrgRoleTable = () => {
                   isDisabled={!isAllowed}
                 >
                   <PlusIcon />
-                  Create
+                  创建
                 </Button>
               )}
             </OrgPermissionCan>
@@ -233,7 +233,7 @@ export const OrgRoleTable = () => {
                 <InputGroupInput
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder={`Search ${isSubOrganization ? "sub-" : ""}organization roles...`}
+                  placeholder={`搜索${isSubOrganization ? "sub-" : ""}组织角色...`}
                 />
               </InputGroup>
             </div>
@@ -242,11 +242,11 @@ export const OrgRoleTable = () => {
                 <EmptyHeader>
                   <EmptyTitle>
                     {roles?.length
-                      ? `No ${isSubOrganization ? "sub-" : ""}organization roles match search`
-                      : "This organization does not have any roles"}
+                      ? `没有与搜索匹配的${isSubOrganization ? "sub-" : ""}组织角色`
+                      : "此组织没有任何角色"}
                   </EmptyTitle>
                   <EmptyDescription>
-                    {roles?.length ? "Adjust your search criteria." : "Add a role to get started."}
+                    {roles?.length ? "请调整搜索条件。" : "添加一个角色即可开始。"}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -256,7 +256,7 @@ export const OrgRoleTable = () => {
                   <TableHeader>
                     <TableRow>
                       <TableHead className="w-1/3" onClick={() => handleSort(RolesOrderBy.Name)}>
-                        Name
+                        名称
                         <ChevronDownIcon
                           className={twMerge(
                             "transition-transform",
@@ -268,7 +268,7 @@ export const OrgRoleTable = () => {
                         />
                       </TableHead>
                       <TableHead className="w-1/3" onClick={() => handleSort(RolesOrderBy.Slug)}>
-                        Slug
+                        标识
                         <ChevronDownIcon
                           className={twMerge(
                             "transition-transform",
@@ -280,7 +280,7 @@ export const OrgRoleTable = () => {
                         />
                       </TableHead>
                       <TableHead onClick={() => handleSort(RolesOrderBy.Type)}>
-                        Type
+                        类型
                         <ChevronDownIcon
                           className={twMerge(
                             "transition-transform",
@@ -335,11 +335,11 @@ export const OrgRoleTable = () => {
                               {isDefaultOrgRole && (
                                 <Tooltip>
                                   <TooltipTrigger asChild data-row-interactive>
-                                    <Badge variant="info">Default</Badge>
+                                    <Badge variant="info">默认</Badge>
                                   </TooltipTrigger>
                                   <TooltipContent>
-                                    Members joining your organization will be assigned the {name}{" "}
-                                    role unless otherwise specified.
+                                    加入您组织的成员将被分配 {name}{" "}
+                                    角色，除非另有说明。
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -351,12 +351,12 @@ export const OrgRoleTable = () => {
                               {isCustomOrgRole(slug) ? (
                                 <>
                                   <WrenchIcon />
-                                  Custom
+                                  自定义
                                 </>
                               ) : (
                                 <>
                                   <ServerIcon />
-                                  Platform
+                                  平台
                                 </>
                               )}
                             </Badge>
@@ -387,7 +387,7 @@ export const OrgRoleTable = () => {
                                         }}
                                       >
                                         {isNonMutatable ? <EyeIcon /> : <PencilIcon />}
-                                        {`${isNonMutatable ? "View" : "Edit"} Role`}
+                                        {`${isNonMutatable ? "View" : "Edit"} 角色`}
                                       </Link>
                                     </DropdownMenuItem>
                                   )}
@@ -405,7 +405,7 @@ export const OrgRoleTable = () => {
                                       isDisabled={!isAllowed}
                                     >
                                       <CopyIcon />
-                                      Duplicate Role
+                                      复制角色
                                     </DropdownMenuItem>
                                   )}
                                 </OrgPermissionCan>
@@ -423,7 +423,7 @@ export const OrgRoleTable = () => {
                                         }}
                                       >
                                         <IdCardIcon />
-                                        Set as Default Role
+                                        设为默认角色
                                       </DropdownMenuItem>
                                     )}
                                   </OrgPermissionCan>
@@ -446,7 +446,7 @@ export const OrgRoleTable = () => {
                                               isDisabled={!isAllowed || isDefaultOrgRole}
                                             >
                                               <TrashIcon />
-                                              Delete Role
+                                              删除角色
                                             </DropdownMenuItem>
                                           )}
                                         </OrgPermissionCan>
@@ -454,8 +454,7 @@ export const OrgRoleTable = () => {
                                     </TooltipTrigger>
                                     {isDefaultOrgRole && (
                                       <TooltipContent side="left">
-                                        Cannot delete default organization membership role.
-                                        Re-assign default to allow deletion.
+                                        无法删除默认组织成员角色。请先重新指定默认角色后再删除。
                                       </TooltipContent>
                                     )}
                                   </Tooltip>
@@ -485,10 +484,8 @@ export const OrgRoleTable = () => {
       <RoleModal popUp={popUp} handlePopUpToggle={handlePopUpToggle} />
       <ConfirmationAlertDialog
         isOpen={popUp.deleteRole.isOpen}
-        title={`Are you sure you want to delete ${
-          (popUp?.deleteRole?.data as TOrgRole)?.name || " "
-        } role?`}
-        description="This action is irreversible."
+        title={`确定要删除 ${(popUp?.deleteRole?.data as TOrgRole)?.name || " "} 角色吗？`}
+        description="此操作不可逆。"
         onOpenChange={(isOpen) => handlePopUpToggle("deleteRole", isOpen)}
         confirmKey={(popUp?.deleteRole?.data as TOrgRole)?.slug || ""}
         onConfirm={handleRoleDelete}

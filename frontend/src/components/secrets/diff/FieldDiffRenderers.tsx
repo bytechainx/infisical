@@ -24,7 +24,7 @@ export const DiffFieldLabel = ({
         variant="warning"
         className="min-h-3 px-1 py-0 text-[9px] leading-3 tracking-wide uppercase"
       >
-        Changed
+        已变更
       </Badge>
     )}
   </div>
@@ -202,7 +202,7 @@ export const MetadataDiffRenderer = ({
                       <LockIcon className={lockIconClass} />
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent>This value is encrypted</TooltipContent>
+                  <TooltipContent>此值已加密</TooltipContent>
                 </Tooltip>
               )}
               <Tooltip hoverable delayDuration={50}>

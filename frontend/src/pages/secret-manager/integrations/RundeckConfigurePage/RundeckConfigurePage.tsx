@@ -33,9 +33,9 @@ import { useGetIntegrationAuthById } from "@app/hooks/api/integrationAuth";
 import { IntegrationsListPageTabs } from "@app/types/integrations";
 
 const schema = z.object({
-  keyStoragePath: z.string().trim().min(1, { message: "Rundeck Key Storage path is required" }),
-  secretPath: z.string().trim().min(1, { message: "Secret path is required" }),
-  sourceEnvironment: z.string().trim().min(1, { message: "Source environment is required" })
+  keyStoragePath: z.string().trim().min(1, { message: "Rundeck 密钥存储路径为必填项" }),
+  secretPath: z.string().trim().min(1, { message: "密钥路径为必填项" }),
+  sourceEnvironment: z.string().trim().min(1, { message: "源环境为必填项" })
 });
 
 type TFormSchema = z.infer<typeof schema>;
@@ -98,7 +98,7 @@ export const RundeckConfigurePage = () => {
 
   return integrationAuth ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up Rundeck Integration" />
+      <PageTitle title="配置 Rundeck 集成" />
       <form onSubmit={handleSubmit(onFormSubmit)} className="w-full max-w-lg">
         <Card>
           <CardHeader>
@@ -107,14 +107,13 @@ export const RundeckConfigurePage = () => {
                 src="/images/integrations/Rundeck.svg"
                 height={30}
                 width={30}
-                alt="Rundeck logo"
+                alt="Rundeck 徽标"
               />
-              Rundeck Integration
+              Rundeck 集成
               <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/flyio" />
             </CardTitle>
             <CardDescription>
-              Choose which environment or folder in Infisical you want to sync to the Rundeck Key
-              Storage.
+              选择要将 Infisical 中的哪个环境或文件夹同步到 Rundeck Key Storage。
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -124,7 +123,7 @@ export const RundeckConfigurePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="RundeckConfigurePage-field-1">
-                    Project Environment
+                    项目环境
                   </FieldLabel>
                   <Select
                     value={field.value}
@@ -165,7 +164,7 @@ export const RundeckConfigurePage = () => {
               name="secretPath"
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
-                  <FieldLabel htmlFor="RundeckConfigurePage-field-2">Secrets Path</FieldLabel>
+                  <FieldLabel htmlFor="RundeckConfigurePage-field-2">密钥路径</FieldLabel>
                   <SecretPathInput
                     id="RundeckConfigurePage-field-2"
                     aria-describedby="RundeckConfigurePage-field-2-feedback"
@@ -188,7 +187,7 @@ export const RundeckConfigurePage = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="RundeckConfigurePage-field-3">
-                    Rundeck Key Storage Path
+                    Rundeck 密钥存储路径
                   </FieldLabel>
                   <Input
                     id="RundeckConfigurePage-field-3"
@@ -210,7 +209,7 @@ export const RundeckConfigurePage = () => {
           </CardContent>
           <CardFooter className="justify-end border-t pt-4">
             <Button type="submit" isPending={isSubmitting} variant="project">
-              Create Integration
+              创建集成
             </Button>
           </CardFooter>
         </Card>
@@ -218,7 +217,7 @@ export const RundeckConfigurePage = () => {
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Rundeck Integration" />
+      <PageTitle title="配置 Rundeck 集成" />
       {isIntegrationAuthLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -230,7 +229,7 @@ export const RundeckConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -239,7 +238,7 @@ export const RundeckConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

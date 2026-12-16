@@ -61,7 +61,7 @@ export const useCaCreation = <TOption,>(
     if (!listedCa) {
       createNotification({
         type: "error",
-        text: "The certificate authority was created, but the list could not be refreshed. Refresh the list to select it."
+        text: "证书颁发机构已创建，但列表无法刷新。请刷新列表以选择它。"
       });
       return;
     }
@@ -107,9 +107,9 @@ export const useCaCreation = <TOption,>(
         <Dialog open={isChooserOpen} onOpenChange={setIsChooserOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create Certificate Authority</DialogTitle>
+              <DialogTitle>创建证书颁发机构</DialogTitle>
               <DialogDescription>
-                Choose where the certificate authority is hosted.
+                选择证书颁发机构的托管位置。
               </DialogDescription>
             </DialogHeader>
             <form
@@ -121,24 +121,24 @@ export const useCaCreation = <TOption,>(
             >
               <DialogBody>
                 <Field>
-                  <FieldLabel htmlFor={inputId}>Certificate Authority Type</FieldLabel>
+                  <FieldLabel htmlFor={inputId}>证书颁发机构类型</FieldLabel>
                   <Select value={kind} onValueChange={setKind}>
                     <SelectTrigger id={inputId}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="internal">Internal</SelectItem>
-                      <SelectItem value="external">External</SelectItem>
+                      <SelectItem value="internal">内部</SelectItem>
+                      <SelectItem value="external">外部</SelectItem>
                     </SelectContent>
                   </Select>
                 </Field>
               </DialogBody>
               <DialogFooter>
                 <Button variant="ghost" onClick={() => setIsChooserOpen(false)}>
-                  Cancel
+                  取消
                 </Button>
                 <Button type="submit" variant="project">
-                  Continue
+                  继续
                 </Button>
               </DialogFooter>
             </form>

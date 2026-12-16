@@ -9,21 +9,21 @@ export const createAdminSignUpSchema = (
 ) =>
   z
     .object({
-      firstName: z.string().trim().min(1, "First name is required"),
+      firstName: z.string().trim().min(1, "名为必填项"),
       lastName: z.string().trim().optional(),
-      email: z.string().trim().min(1, "Email is required").email("Enter a valid email address"),
+      email: z.string().trim().min(1, "邮箱为必填项").email("请输入有效的邮箱地址"),
       password: createPasswordSchema(passwordPolicy),
-      confirmPassword: z.string().min(1, "Please confirm your password"),
+      confirmPassword: z.string().min(1, "请确认你的密码"),
       setupToken: isSetupTokenRequired
         ? z
             .string()
             .trim()
-            .min(1, "Setup token is required")
-            .max(32, "Setup token must be at most 32 characters")
+            .min(1, "必须提供配置令牌")
+            .max(32, "设置令牌最多只能包含 32 个字符")
         : z.string().trim().optional()
     })
     .refine(({ confirmPassword, password }) => confirmPassword === password, {
-      message: "Passwords do not match",
+      message: "密码不匹配",
       path: ["confirmPassword"]
     });
 

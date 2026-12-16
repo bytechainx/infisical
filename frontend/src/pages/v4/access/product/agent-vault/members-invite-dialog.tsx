@@ -120,8 +120,8 @@ export const InviteMembersDialog = ({
         toast({
           title:
             skipped.length === 1
-              ? "That user already has access to this project"
-              : `All ${skipped.length} already have access to this project`
+              ? "该用户已拥有此项目的访问权限"
+              : `所有 ${skipped.length} 均已拥有此项目的访问权限`
         });
       }
       close();
@@ -136,8 +136,8 @@ export const InviteMembersDialog = ({
     <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>Add users</DialogTitle>
-          <DialogDescription>Add existing members of your organization.</DialogDescription>
+          <DialogTitle>添加用户</DialogTitle>
+          <DialogDescription>添加您所在组织的现有成员。</DialogDescription>
         </DialogHeader>
         <form
           id="add-agent-vault-users"
@@ -147,11 +147,11 @@ export const InviteMembersDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Users">
+            <Field label="用户">
               <Combobox
                 multiple
-                label="Users"
-                placeholder="Pick users..."
+                label="用户"
+                placeholder="选择用户..."
                 noMatchText="No one matches who is not already a member"
                 options={options}
                 value={selected}
@@ -164,19 +164,19 @@ export const InviteMembersDialog = ({
             </Field>
             <ProductRoleField value={role} onChange={setRole} idPrefix="invite-role" />
             {requesterEmail && isRequesterMember && (
-              <Alert tone="bad">The requested user already has access to this project.</Alert>
+              <Alert tone="bad">所请求的用户已拥有此项目的访问权限。</Alert>
             )}
             {requesterEmail && !isRequesterMember && requesterUserId && (
-              <Alert>{`Assign a role to give access to requesting user ${requesterLabel}.`}</Alert>
+              <Alert>{`分配角色以向请求用户 ${requesterLabel} 授予访问权限。`}</Alert>
             )}
             {requesterEmail && !isRequesterMember && !requesterUserId && (
-              <Alert>{`No member of your organization matches ${requesterEmail}.`}</Alert>
+              <Alert>{`组织中没有与 ${requesterEmail} 匹配的成员。`}</Alert>
             )}
           </Stack>
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={close}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="accent"
@@ -185,7 +185,7 @@ export const InviteMembersDialog = ({
             loading={pending}
             disabledReason={selected.length ? undefined : "Select at least one user first"}
           >
-            Add users
+            添加用户
           </Button>
         </DialogFooter>
       </DialogContent>

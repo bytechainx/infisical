@@ -187,7 +187,7 @@ const TypeSelectInner = ({
         <NavbarSwitcherContent className="w-80">
           <Command value={selectedValue} onValueChange={setSelectedValue}>
             <CommandList>
-              <CommandGroup heading="Products">
+              <CommandGroup heading="产品">
                 {productTypes.map((type) => {
                   const isCertManager = type === ProjectType.CertificateManager;
                   const count = projectCountsByType[type] || 0;

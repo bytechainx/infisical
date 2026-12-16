@@ -59,21 +59,19 @@ export const FireworksConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    {`The method you would like to use to connect with ${
-                      APP_CONNECTION_MAP[AppConnection.Fireworks].name
-                    }. This field cannot be changed after creation.`}
+                    {`用于连接 ${APP_CONNECTION_MAP[AppConnection.Fireworks].name} 的方式。此字段在创建后无法更改。`}
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(FireworksConnectionMethod).map((method) => (
@@ -94,13 +92,13 @@ export const FireworksConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="account-id">
-                Account ID
+                账户 ID
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Fireworks account ID used to identify the Fireworks account.
+                    用于标识 Fireworks 账户的 Fireworks 账户 ID。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
@@ -108,7 +106,7 @@ export const FireworksConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 isError={Boolean(error)}
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                placeholder="Account ID"
+                placeholder="账户 ID"
               />
               <FieldError errors={[error]} />
             </Field>
@@ -121,13 +119,13 @@ export const FireworksConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel htmlFor="api-key">
-                API Key
+                API 密钥
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The Fireworks API key used to authenticate with the Fireworks API.
+                    用于向 Fireworks API 进行身份验证的 Fireworks API 密钥。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>

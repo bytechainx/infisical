@@ -112,7 +112,7 @@ const RoleDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent pending={pending}>
         <DialogHeader>
-          <DialogTitle>{source ? "Duplicate role" : "Create role"}</DialogTitle>
+          <DialogTitle>{source ? "复制角色" : "创建角色"}</DialogTitle>
         </DialogHeader>
         <form
           id={formId}
@@ -122,10 +122,10 @@ const RoleDialog = ({
           }}
         >
           <Stack gap={16}>
-            <Field label="Name" error={errors.name}>
+            <Field label="名称" error={errors.name}>
               <Input
                 autoComplete="off"
-                placeholder="Billing Team"
+                placeholder="账单团队"
                 value={name}
                 invalid={Boolean(errors.name)}
                 onChange={(event) => {
@@ -134,9 +134,9 @@ const RoleDialog = ({
                 }}
               />
             </Field>
-            <Field label="Slug" error={errors.slug}>
+            <Field label="标识" error={errors.slug}>
               <Input
-                placeholder="billing"
+                placeholder="账单"
                 value={slug}
                 invalid={Boolean(errors.slug)}
                 onChange={(event) => {
@@ -145,9 +145,9 @@ const RoleDialog = ({
                 }}
               />
             </Field>
-            <Field label="Description" optional>
+            <Field label="描述" optional>
               <Input
-                placeholder="To manage billing"
+                placeholder="如需管理账单"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
               />
@@ -156,10 +156,10 @@ const RoleDialog = ({
         </form>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant="primary" type="submit" form={formId} loading={pending}>
-            {source ? "Duplicate role" : "Create"}
+            {source ? "复制角色" : "创建"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -225,7 +225,7 @@ export const OrgRolesTab = () => {
   const columns: DataTableColumn<TOrgRole>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       grow: true,
       render: (role) => (
@@ -237,7 +237,7 @@ export const OrgRolesTab = () => {
                 reason={`Members joining your organization will be assigned the ${role.name} role unless otherwise specified.`}
                 tone="info"
               >
-                Default
+                默认
               </Badge>
             </span>
           )}
@@ -246,21 +246,21 @@ export const OrgRolesTab = () => {
     },
     {
       id: "slug",
-      header: "Slug",
+      header: "标识",
       sortable: true,
       grow: true,
       render: (role) => <span>{role.slug}</span>
     },
     {
       id: "type",
-      header: "Type",
+      header: "类型",
       sortable: true,
       render: (role) => {
         const custom = isCustomOrgRole(role.slug);
         return (
           <Badge tone="outline">
             <Icon icon={custom ? WrenchIcon : "server"} />
-            {custom ? "Custom" : "Platform"}
+            {custom ? "自定义" : "平台"}
           </Badge>
         );
       }
@@ -270,7 +270,7 @@ export const OrgRolesTab = () => {
   const rowActions: DataTableRowActions<TOrgRole> = {
     inline: [
       {
-        label: "Duplicate role",
+        label: "复制角色",
         icon: "copy",
         disabledReason: () => (canCreate ? undefined : RESTRICTED),
         onSelect: (role) => setDialog({ source: role })
@@ -286,7 +286,7 @@ export const OrgRolesTab = () => {
             onSelect={() => openRole(role)}
           >
             {custom ? <Icon name="pencil" /> : <Icon name="eye" />}
-            {custom ? "Edit role" : "View role"}
+            {custom ? "编辑角色" : "查看角色"}
           </DropdownMenuItem>
           {!roleIsDefault && !isSubOrg && (
             <DropdownMenuItem
@@ -294,7 +294,7 @@ export const OrgRolesTab = () => {
               onSelect={() => setDefault(role)}
             >
               <Icon name="id-card" />
-              Set as default role
+              设为默认角色
             </DropdownMenuItem>
           )}
           {custom && (
@@ -308,7 +308,7 @@ export const OrgRolesTab = () => {
                 onSelect={() => setDeleting(role)}
               >
                 <Icon name="trash" />
-                Delete role
+                删除角色
               </DropdownMenuItem>
             </>
           )}
@@ -320,7 +320,7 @@ export const OrgRolesTab = () => {
   return (
     <Stack gap="toolbar">
       <FilterBar
-        label="Organization role filters"
+        label="组织角色筛选器"
         editor="batched"
         fields={[]}
         value={[]}
@@ -328,8 +328,8 @@ export const OrgRolesTab = () => {
         search={
           <Input
             icon="search"
-            aria-label="Search organization roles..."
-            placeholder="Search organization roles..."
+            aria-label="搜索组织角色..."
+            placeholder="搜索组织角色..."
             slashShortcut
             value={list.search}
             onChange={(event) => list.setSearch(event.target.value)}
@@ -342,12 +342,12 @@ export const OrgRolesTab = () => {
             disabledReason={canCreate ? undefined : RESTRICTED}
             onClick={() => setDialog({})}
           >
-            Create
+            创建
           </Button>
         }
       />
       <DataTable
-        label="Organization roles"
+        label="组织角色"
         rows={list.pageRows}
         columns={columns}
         rowActions={rowActions}
@@ -361,7 +361,7 @@ export const OrgRolesTab = () => {
           roles.length ? (
             <NoResultsState onClear={() => list.setSearch("")} />
           ) : (
-            <EmptyState size="sm" icon="key" title="This organization does not have any roles" />
+            <EmptyState size="sm" icon="key" title="此组织没有任何角色" />
           )
         }
         pagination={isPending ? undefined : list.pagination}
@@ -380,15 +380,15 @@ export const OrgRolesTab = () => {
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
       >
-        <AlertDialogContent tone="danger" confirmText="delete">
+        <AlertDialogContent tone="danger" confirmText="删除">
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {`Are you sure you want to delete ${deleting?.name ?? ""} role?`}
+              {`确定要删除 ${deleting?.name ?? ""} 角色吗？`}
             </AlertDialogTitle>
-            <AlertDialogDescription>This action is irreversible.</AlertDialogDescription>
+            <AlertDialogDescription>此操作不可逆。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -396,7 +396,7 @@ export const OrgRolesTab = () => {
                 setDeleting(undefined);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

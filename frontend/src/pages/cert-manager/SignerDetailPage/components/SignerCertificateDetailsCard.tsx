@@ -39,7 +39,7 @@ const SignerCaDetail = ({ signer }: { signer: TSigner }) => {
 
   return (
     <Detail>
-      <DetailLabel>Certificate Authority</DetailLabel>
+      <DetailLabel>证书颁发机构</DetailLabel>
       <DetailValue className="flex flex-wrap items-center gap-2">
         <Link
           {...(ca.type === CaType.INTERNAL
@@ -88,22 +88,22 @@ export const SignerCertificateDetailsCard = ({ signer }: Props) => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Certificate Details</CardTitle>
-        <CardDescription>The certificate issued to this signer.</CardDescription>
+        <CardTitle>证书详情</CardTitle>
+        <CardDescription>颁发给此签名者的证书。</CardDescription>
       </CardHeader>
       <CardContent>
         {hasDetails ? (
           <DetailGroup>
             <Detail>
-              <DetailLabel>Common Name</DetailLabel>
+              <DetailLabel>通用名称</DetailLabel>
               <DetailValue>
                 {signer.certificateCommonName ?? signer.commonName ?? <NotSet />}
               </DetailValue>
             </Detail>
             <SignerCaDetail signer={signer} />
-            <CopyableDetail label="Serial Number" value={signer.certificateSerialNumber} />
+            <CopyableDetail label="序列号" value={signer.certificateSerialNumber} />
             <Detail>
-              <DetailLabel>Expires</DetailLabel>
+              <DetailLabel>到期</DetailLabel>
               <DetailValue>
                 {signer.certificateNotAfter ? (
                   format(new Date(signer.certificateNotAfter), "MMM d, yyyy")
@@ -113,7 +113,7 @@ export const SignerCertificateDetailsCard = ({ signer }: Props) => {
               </DetailValue>
             </Detail>
             <Detail>
-              <DetailLabel>Key Source</DetailLabel>
+              <DetailLabel>密钥来源</DetailLabel>
               <DetailValue>
                 {signer.certificateKeySource ? (
                   (certKeySourceLabels[signer.certificateKeySource as CertKeySource] ??
@@ -124,16 +124,16 @@ export const SignerCertificateDetailsCard = ({ signer }: Props) => {
               </DetailValue>
             </Detail>
             {signer.certificateHsmKeyLabel && (
-              <CopyableDetail label="HSM Key Label" value={signer.certificateHsmKeyLabel} />
+              <CopyableDetail label="HSM 密钥标签" value={signer.certificateHsmKeyLabel} />
             )}
-            {orderId && <CopyableDetail label="DigiCert Order ID" value={orderId} />}
+            {orderId && <CopyableDetail label="DigiCert 订单 ID" value={orderId} />}
             {nextOrderId && (
-              <CopyableDetail label="Next DigiCert Order ID" value={String(nextOrderId)} />
+              <CopyableDetail label="下一个 DigiCert 订单 ID" value={String(nextOrderId)} />
             )}
           </DetailGroup>
         ) : (
           <Empty className="border">
-            <EmptyTitle>No certificate issued yet</EmptyTitle>
+            <EmptyTitle>尚未签发任何证书</EmptyTitle>
           </Empty>
         )}
       </CardContent>

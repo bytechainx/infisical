@@ -7,8 +7,8 @@ export const HerokuSyncDestinationSchema = BaseSecretSyncSchema().merge(
   z.object({
     destination: z.literal(SecretSync.Heroku),
     destinationConfig: z.object({
-      app: z.string().trim().min(1, "App ID required"),
-      appName: z.string().trim().min(1, "App name required")
+      app: z.string().trim().min(1, "应用 ID 为必填项"),
+      appName: z.string().trim().min(1, "应用名称为必填项")
     })
   })
 );

@@ -42,10 +42,9 @@ const renderGroupOption = (group: TGitLabGroup) => (
 export const GitLabTokenConnectionAlert = () => (
   <Alert variant="info">
     <InfoIcon />
-    <AlertTitle>Connection requirements</AlertTitle>
+    <AlertTitle>连接要求</AlertTitle>
     <AlertDescription>
-      Use a connection with a personal access token or OAuth whose user has the Owner role on the
-      group.
+      使用包含个人访问令牌或 OAuth 的连接，且对应用户在用户组上拥有所有者角色。
     </AlertDescription>
   </Alert>
 );
@@ -86,9 +85,9 @@ export const GitLabGroupField = ({ onGroupChange }: GitLabGroupFieldProps) => {
           <FieldLabelWithTooltip
             id="gitlab-group-label"
             htmlFor="gitlab-group"
-            tooltip="Groups where the connection's user has the Owner role. Search by name to find more."
+            tooltip="该连接用户拥有 Owner 角色的用户组。按名称搜索以查看更多。"
           >
-            Group
+            组
           </FieldLabelWithTooltip>
           <Combobox
             id="gitlab-group"
@@ -111,7 +110,7 @@ export const GitLabGroupField = ({ onGroupChange }: GitLabGroupFieldProps) => {
             clearAriaLabel="Clear group"
             onSearchChange={setGroupSearch}
             options={(groups ?? []).map((group) => group.id)}
-            placeholder="Search for a group..."
+            placeholder="搜索用户组..."
             getOptionLabel={(id) => groups?.find((group) => group.id === id)?.fullPath ?? id}
             renderOption={(id) => {
               const group = groups?.find((option) => option.id === id);
@@ -126,7 +125,7 @@ export const GitLabGroupField = ({ onGroupChange }: GitLabGroupFieldProps) => {
           />
           {(isUpdate || error?.message) && (
             <FieldFeedback
-              description={isUpdate ? "Cannot be updated." : undefined}
+              description={isUpdate ? "无法更新。" : undefined}
               error={error?.message}
             />
           )}
@@ -152,9 +151,9 @@ export const GitLabTokenSettingsFields = ({ scopes }: GitLabTokenSettingsFieldsP
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip
               htmlFor="gitlab-token-name"
-              tooltip="A timestamp is appended so each rotated token is distinct."
+              tooltip="会附加时间戳，以确保每次轮换后的令牌各不相同。"
             >
-              Token Name
+              令牌名称
             </FieldLabelWithTooltip>
             <Input
               {...field}
@@ -173,13 +172,13 @@ export const GitLabTokenSettingsFields = ({ scopes }: GitLabTokenSettingsFieldsP
         render={({ field: { value, ...field }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip htmlFor="gitlab-token-description">
-              Token Description
+              令牌描述
             </FieldLabelWithTooltip>
             <Input
               {...field}
               value={value ?? ""}
               id="gitlab-token-description"
-              placeholder="Optional"
+              placeholder="可选"
               maxLength={GITLAB_TOKEN_DESCRIPTION_MAX_LENGTH}
               isError={Boolean(error)}
             />
@@ -193,14 +192,14 @@ export const GitLabTokenSettingsFields = ({ scopes }: GitLabTokenSettingsFieldsP
         render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
           <Field data-invalid={Boolean(error)}>
             <FieldLabelWithTooltip id="gitlab-token-scopes-label" htmlFor="gitlab-token-scopes">
-              Scopes
+              范围
             </FieldLabelWithTooltip>
             <Combobox
               multiple
               id="gitlab-token-scopes"
               aria-labelledby="gitlab-token-scopes-label"
               options={scopes}
-              placeholder="Select scopes..."
+              placeholder="选择范围..."
               getOptionLabel={(scope) => scope}
               getOptionValue={(scope) => scope}
               value={value ?? []}

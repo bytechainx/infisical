@@ -41,30 +41,30 @@ const SecretSharingPageContent = () => {
   const { permission, isPending } = useOrgPermission();
   const [sharing, setSharing] = useState(false);
   const [requesting, setRequesting] = useState(false);
-  if (isPending) return <Loader size="page" label="Loading secret sharing" />;
+  if (isPending) return <Loader size="page" label="正在加载密钥共享" />;
   const canManageSettings = permission.can(
     OrgPermissionSecretShareAction.ManageSettings,
     OrgPermissionSubjects.SecretShare
   );
   const canEditSettings = permission.can(OrgPermissionActions.Edit, OrgPermissionSubjects.Settings);
   const tabs = [
-    { value: SecretSharingTab.ShareSecret, label: "Shared secrets" },
-    { value: SecretSharingTab.RequestSecret, label: "Secret requests" },
-    ...(current.isSubOrganization ? [] : [{ value: SecretSharingTab.Settings, label: "Settings" }])
+    { value: SecretSharingTab.ShareSecret, label: "已共享的密钥" },
+    { value: SecretSharingTab.RequestSecret, label: "密钥请求" },
+    ...(current.isSubOrganization ? [] : [{ value: SecretSharingTab.Settings, label: "设置" }])
   ];
   const active =
     tabs.find((tab) => tab.value === selectedTab)?.value ?? SecretSharingTab.ShareSecret;
   let body = <SharedSecretsTable subOrganization={subOrganization} />;
   let action = (
     <Button variant="accent" icon="send" onClick={() => setSharing(true)}>
-      Share secret
+      共享密钥
     </Button>
   );
   if (active === SecretSharingTab.RequestSecret) {
     body = <SecretRequestsTable subOrganization={subOrganization} />;
     action = (
       <Button variant="accent" icon="inbox" onClick={() => setRequesting(true)}>
-        Request secret
+        请求密钥
       </Button>
     );
   }
@@ -83,14 +83,14 @@ const SecretSharingPageContent = () => {
       body = organization ? (
         <SecretSharingSettings organization={organization} canEdit={canEditSettings} />
       ) : (
-        <Loader size="page" label="Loading settings" />
+        <Loader size="page" label="正在加载设置" />
       );
   }
   return (
     <TooltipProvider>
       <Stack gap={24}>
         <PageHeader
-          title="Secret sharing"
+          title="密钥共享"
           badges={
             <DocumentationLink
               href="https://infisical.com/docs/documentation/platform/secret-sharing"
@@ -100,7 +100,7 @@ const SecretSharingPageContent = () => {
           actions={active === SecretSharingTab.Settings ? undefined : action}
           tabs={
             <Tabs
-              label="Secret sharing sections"
+              label="密钥共享部分"
               value={active}
               onChange={(value) =>
                 navigate({ search: (prev) => ({ ...prev, selectedTab: value }) })
@@ -128,7 +128,7 @@ const SecretSharingPageContent = () => {
 
 export const SecretSharingPage = () => (
   <>
-    <PageTitle title="Secret sharing" />
+    <PageTitle title="密钥共享" />
     <SecretSharingPageContent />
   </>
 );

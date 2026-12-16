@@ -35,7 +35,7 @@ export const useRecoveryCodesMfa = () => {
         },
         {
           onSuccess: (result) => showCodes(result, false),
-          errorText: "Failed to load recovery codes."
+          errorText: "加载恢复代码失败。"
         }
       ),
     [runWithMfa, showCodes]
@@ -55,11 +55,11 @@ export const useRecoveryCodesMfa = () => {
           onSuccess: (result) => {
             createNotification({
               type: "success",
-              text: "Generated new recovery codes. Your previous codes no longer work."
+              text: "已生成新的恢复代码。您之前的代码将不再有效。"
             });
             showCodes(result, true);
           },
-          errorText: "Failed to load recovery codes."
+          errorText: "加载恢复代码失败。"
         }
       ),
     [runWithMfa, showCodes]

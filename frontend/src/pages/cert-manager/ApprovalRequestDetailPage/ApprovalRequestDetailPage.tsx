@@ -93,24 +93,24 @@ const CertificateActionDetailsSection = ({
     <Card>
       <CardHeader>
         <CardTitle role="heading" aria-level={2}>
-          Requested by
+          请求人
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-sm font-medium text-foreground">{requesterName || "Unknown"}</p>
+        <p className="text-sm font-medium text-foreground">{requesterName || "未知"}</p>
         {requesterEmail && <p className="text-sm text-muted">{requesterEmail}</p>}
       </CardContent>
     </Card>
     <Card>
       <CardHeader>
         <CardTitle role="heading" aria-level={3}>
-          {APPLICATION_POLICY_TYPE_LABELS[policyType]} Details
+          {APPLICATION_POLICY_TYPE_LABELS[policyType]} 详情
         </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <span className="text-xs text-muted">Certificate</span>
+            <span className="text-xs text-muted">证书</span>
             <p className="text-sm text-foreground">
               <Link
                 {...getCertManagerLink(requestProject, `certificates/${requestData.certificateId}`)}
@@ -122,25 +122,25 @@ const CertificateActionDetailsSection = ({
           </div>
           {"revocationReason" in requestData && (
             <div>
-              <span className="text-xs text-muted">Revocation Reason</span>
+              <span className="text-xs text-muted">吊销原因</span>
               <p className="text-sm text-foreground">
                 {crlReasonToNameMap[requestData.revocationReason] ?? requestData.revocationReason}
               </p>
             </div>
           )}
           <div>
-            <span className="text-xs text-muted">Serial Number</span>
+            <span className="text-xs text-muted">序列号</span>
             <p className="font-mono text-xs break-all text-foreground">
               {requestData.serialNumber.toUpperCase()}
             </p>
           </div>
           <div>
-            <span className="text-xs text-muted">Profile</span>
+            <span className="text-xs text-muted">配置</span>
             <p className="font-mono text-xs text-foreground">{requestData.profileName}</p>
           </div>
           {applicationName && (
             <div>
-              <span className="text-xs text-muted">Application</span>
+              <span className="text-xs text-muted">应用</span>
               <p className="font-mono text-xs text-foreground">{applicationName}</p>
             </div>
           )}
@@ -171,7 +171,7 @@ const CodeSigningDetailsSection = ({
       <Card>
         <CardHeader>
           <CardTitle role="heading" aria-level={2}>
-            Signing access for {requestData.signerName}
+            以下对象的签名访问权限 {requestData.signerName}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -185,7 +185,7 @@ const CodeSigningDetailsSection = ({
                 .toUpperCase()}
             </div>
             <div>
-              <p className="text-sm font-medium text-foreground">{requesterName || "Unknown"}</p>
+              <p className="text-sm font-medium text-foreground">{requesterName || "未知"}</p>
               {requesterEmail && <p className="text-sm text-muted">{requesterEmail}</p>}
             </div>
           </div>
@@ -194,32 +194,32 @@ const CodeSigningDetailsSection = ({
       <Card>
         <CardHeader>
           <CardTitle role="heading" aria-level={3}>
-            Signing Access Details
+            签名访问权限详情
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <span className="text-xs text-muted">Signer</span>
+              <span className="text-xs text-muted">签名者</span>
               <p className="text-sm text-foreground">{requestData.signerName}</p>
             </div>
             {requestData.requestedWindowDuration && (
               <div>
-                <span className="text-xs text-muted">Access Duration</span>
+                <span className="text-xs text-muted">访问时长</span>
                 <p className="text-sm text-foreground">
-                  {requestData.requestedWindowDuration} from approval
+                  {requestData.requestedWindowDuration} 从审批中
                 </p>
               </div>
             )}
             {requestData.requestedSignings && (
               <div>
-                <span className="text-xs text-muted">Allowed Sign Operations</span>
+                <span className="text-xs text-muted">允许的签名操作</span>
                 <p className="text-sm text-foreground">{requestData.requestedSignings}</p>
               </div>
             )}
             {justification && (
               <Detail className="col-span-2">
-                <DetailLabel>Reason</DetailLabel>
+                <DetailLabel>原因</DetailLabel>
                 <DetailValue className="max-h-72 thin-scrollbar overflow-y-auto whitespace-pre-wrap">
                   {justification}
                 </DetailValue>
@@ -228,9 +228,9 @@ const CodeSigningDetailsSection = ({
           </div>
           {requestData.scope && Object.values(requestData.scope).some(Boolean) && (
             <div className="mt-4 border-t border-border-control pt-4">
-              <h4 className="mb-1 text-sm font-normal text-foreground">Request Scope</h4>
+              <h4 className="mb-1 text-sm font-normal text-foreground">请求范围</h4>
               <p className="mb-3 text-xs text-muted">
-                Signing is only allowed when every parameter below matches exactly.
+                仅当以下所有参数完全匹配时，才允许签名。
               </p>
               <div className="flex flex-col gap-4">
                 {Object.values(CodeSigningScopeField)
@@ -298,7 +298,7 @@ const PageContent = () => {
       {
         onSuccess: () => {
           createNotification({
-            text: "Successfully cancelled request",
+            text: "请求取消成功",
             type: "success"
           });
           if (applicationName) {
@@ -360,9 +360,9 @@ const PageContent = () => {
             <EmptyMedia variant="icon">
               <FontAwesomeIcon icon={faBan} />
             </EmptyMedia>
-            <EmptyTitle>Approval Request Not Found</EmptyTitle>
+            <EmptyTitle>未找到审批请求</EmptyTitle>
             <EmptyDescription>
-              Could not find approval request with ID {approvalRequestId}.
+              未找到对应 ID 的审批请求 {approvalRequestId}.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -404,15 +404,15 @@ const PageContent = () => {
       return (
         <>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-normal text-foreground">Signing Request</h1>
+            <h1 className="text-2xl font-normal text-foreground">签名请求</h1>
             <Badge variant={getStatusBadgeVariant(request.status)}>
               {getStatusLabel(request.status)}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted">
-            Signing request for signer{" "}
-            <span className="font-medium text-foreground-secondary">{reqData.signerName}</span> by{" "}
-            {request.requesterName || "Unknown"}
+            签名者的签名请求{" "}
+            <span className="font-medium text-foreground-secondary">{reqData.signerName}</span> 由{" "}
+            {request.requesterName || "未知"}
           </p>
         </>
       );
@@ -421,7 +421,7 @@ const PageContent = () => {
     const applicationLink = requestApplication && (
       <>
         {" "}
-        on application{" "}
+        在应用上{" "}
         <Link
           {...getCertManagerLink(requestProject, `applications/${requestApplication.name}`)}
           className="font-medium text-foreground-secondary underline hover:text-foreground"
@@ -438,23 +438,23 @@ const PageContent = () => {
         <>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-normal text-foreground">
-              Certificate {actionLabel} Request
+              证书 {actionLabel} 请求
             </h1>
             <Badge variant={getStatusBadgeVariant(request.status)}>
               {getStatusLabel(request.status)}
             </Badge>
           </div>
           <p className="mt-1 text-sm text-muted">
-            {actionLabel} request for{" "}
+            {actionLabel} 以下项目的请求：{" "}
             <span className="font-medium text-foreground-secondary">
               {getCertificateLabel(actionData, actionData.serialNumber.toUpperCase())}
             </span>{" "}
-            by {request.requesterName || "Unknown"}
+            由 {request.requesterName || "未知"}
             {applicationLink}
           </p>
           {request.approversCanNoLongerApprove && (
             <p className="mt-1 text-sm text-warning">
-              Not enough of this request&apos;s approvers can still approve it.
+              此请求剩余的可审批人数不足。
             </p>
           )}
         </>
@@ -467,21 +467,21 @@ const PageContent = () => {
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-normal text-foreground">
             {isCertRenewalRequest(reqData)
-              ? "Certificate Renewal Approval Request"
-              : "Certificate Approval Request"}
+              ? "证书续期审批请求"
+              : "证书审批请求"}
           </h1>
           <Badge variant={getStatusBadgeVariant(request.status)}>
             {getStatusLabel(request.status)}
           </Badge>
         </div>
         <p className="mt-1 text-sm text-muted">
-          Certificate {isCertRenewalRequest(reqData) ? "renewal" : "issuance"} request for{" "}
+          证书 {isCertRenewalRequest(reqData) ? "续期" : "签发"} 以下项目的请求：{" "}
           <span className="font-medium text-foreground-secondary">
             {getRenewedCertificateName(reqData) ||
               reqData.certificateRequest?.commonName ||
               reqData.profileName}
           </span>{" "}
-          by {request.requesterName || "Unknown"}
+          由 {request.requesterName || "未知"}
           {applicationLink}
         </p>
       </>
@@ -532,7 +532,7 @@ const PageContent = () => {
           className={linkClass}
         >
           <FontAwesomeIcon icon={faChevronLeft} />
-          Go back to Application
+          返回应用
         </Link>
       );
     }
@@ -545,7 +545,7 @@ const PageContent = () => {
           className={linkClass}
         >
           <FontAwesomeIcon icon={faChevronLeft} />
-          Requests
+          请求
         </Link>
       );
     }
@@ -562,7 +562,7 @@ const PageContent = () => {
           className={linkClass}
         >
           <FontAwesomeIcon icon={faChevronLeft} />
-          Back to Signer
+          返回签名者
         </Link>
       );
     }
@@ -579,7 +579,7 @@ const PageContent = () => {
         className={linkClass}
       >
         <FontAwesomeIcon icon={faChevronLeft} />
-        {isCodeSigning ? "Signing Requests" : "Approvals List"}
+        {isCodeSigning ? "签名请求" : "审批列表"}
       </Link>
     );
   };
@@ -593,7 +593,7 @@ const PageContent = () => {
           <div>{renderTitle()}</div>
           <div className="flex items-center gap-4">
             <p className="text-sm text-muted">
-              Requested {format(new Date(request.createdAt), "yyyy-MM-dd, hh:mm aaa")}
+              已请求 {format(new Date(request.createdAt), "yyyy-MM-dd, hh:mm aaa")}
             </p>
             {request.requesterId === currentUser.id &&
               request.status === ApprovalRequestStatus.Pending && (
@@ -603,7 +603,7 @@ const PageContent = () => {
                   size="xs"
                   isPending={cancelApprovalRequest.isPending}
                 >
-                  Cancel Request
+                  取消请求
                 </Button>
               )}
           </div>
@@ -619,9 +619,9 @@ const PageContent = () => {
       <ConfirmationAlertDialog
         isOpen={popUp.cancelRequest.isOpen}
         confirmVariant="project"
-        description="This action is irreversible."
+        description="此操作不可逆。"
         confirmKey="cancel"
-        title="Do you want to cancel this approval request?"
+        title="确定要取消此审批请求吗？"
         onOpenChange={(isOpen) => handlePopUpToggle("cancelRequest", isOpen)}
         onConfirm={handleRequestCancel}
         isPending={cancelApprovalRequest.isPending}
@@ -634,7 +634,7 @@ const PageContent = () => {
 export const ApprovalRequestDetailPage = () => {
   return (
     <>
-      <PageTitle title="Approval Request" />
+      <PageTitle title="审批请求" />
       <link rel="icon" href="/infisical.ico" />
       <PageContent />
     </>

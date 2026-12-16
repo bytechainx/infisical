@@ -34,50 +34,50 @@ export const findProjectDefaultRole = <T extends { id: string; slug: string }>(
 export const PAM_PRODUCT_ROLE_OPTIONS = [
   {
     value: ProjectMembershipRole.Admin,
-    label: "Admin",
+    label: "管理员",
     description:
-      "Manage account templates, folders, and product access control. Access to individual accounts and folders is still granted per-resource."
+      "管理账户模板、文件夹和产品访问控制。对单个账户和文件夹的访问权限仍按资源单独授予。"
   },
   {
     value: ProjectMembershipRole.Member,
-    label: "Member",
-    description: "Access limited to the folders and accounts they're granted."
+    label: "成员",
+    description: "访问权限仅限于已授予的文件夹和账户。"
   }
 ];
 
 export const AGENT_VAULT_PRODUCT_ROLE_OPTIONS = [
   {
     value: ProjectMembershipRole.Admin,
-    label: "Admin",
-    description: "Full administrative access over this project"
+    label: "管理员",
+    description: "此项目的完整管理访问权限"
   },
   {
     value: ProjectMembershipRole.Member,
-    label: "Member",
-    description: "Create sessions with the access bundles they're granted"
+    label: "成员",
+    description: "使用其获授的访问包创建会话"
   }
 ];
 
 export const IAC_PRODUCT_ROLE_OPTIONS = [
   {
     value: ProjectMembershipRole.Admin,
-    label: "Admin",
-    description: "Full administrative access over this project"
+    label: "管理员",
+    description: "此项目的完整管理访问权限"
   },
   {
     value: ProjectMembershipRole.IacOperator,
-    label: "Operator",
-    description: "Start, confirm and cancel runs, and manage Terraform variables and state locks"
+    label: "运算符",
+    description: "启动、确认和取消运行，并管理 Terraform 变量与状态锁"
   },
   {
     value: ProjectMembershipRole.IacPlanner,
-    label: "Planner",
-    description: "Start plans and read their results, without applying them"
+    label: "规划器",
+    description: "启动计划并读取其结果，但不应用更改"
   },
   {
     value: ProjectMembershipRole.Viewer,
-    label: "Viewer",
-    description: "Read runs, state and settings"
+    label: "查看者",
+    description: "读取运行、状态和设置"
   }
 ];
 

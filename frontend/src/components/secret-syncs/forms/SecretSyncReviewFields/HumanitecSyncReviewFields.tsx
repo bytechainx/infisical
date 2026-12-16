@@ -15,16 +15,16 @@ export const HumanitecSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Organization</DetailLabel>
+        <DetailLabel>组织</DetailLabel>
         <DetailValue>{orgId}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Application</DetailLabel>
+        <DetailLabel>应用</DetailLabel>
         <DetailValue>{appId}</DetailValue>
       </Detail>
       {scope === HumanitecSyncScope.Environment && (
         <Detail>
-          <DetailLabel>Environment</DetailLabel>
+          <DetailLabel>环境</DetailLabel>
           <DetailValue>{envId}</DetailValue>
         </Detail>
       )}

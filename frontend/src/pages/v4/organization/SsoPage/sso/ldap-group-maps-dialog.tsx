@@ -37,8 +37,8 @@ import { useV4Adapter } from "../../../data/adapters";
 import { orgHref, useGo } from "../../../links";
 
 const schema = z.object({
-  ldapGroupCN: z.string().min(1, "LDAP group CN is required"),
-  groupSlug: z.string().min(1, "Infisical group is required")
+  ldapGroupCN: z.string().min(1, "LDAP 用户组 CN 为必填项"),
+  groupSlug: z.string().min(1, "Infisical 用户组为必填项")
 });
 
 type TFormData = z.infer<typeof schema>;
@@ -46,7 +46,7 @@ type TFormData = z.infer<typeof schema>;
 const columns: DataTableColumn<LDAPGroupMap>[] = [
   {
     id: "ldapGroupCN",
-    header: "LDAP group CN",
+    header: "LDAP 用户组 CN",
     primary: true,
     grow: true,
     text: (row) => row.ldapGroupCN,
@@ -54,7 +54,7 @@ const columns: DataTableColumn<LDAPGroupMap>[] = [
   },
   {
     id: "group",
-    header: "Infisical group",
+    header: "Infisical 用户组",
     grow: true,
     text: (row) => row.group.name,
     render: (row) => row.group.name
@@ -128,8 +128,8 @@ export const LdapGroupMapsDialog = ({
       <EmptyState
         size="sm"
         icon="user"
-        title="No Infisical groups"
-        description="Create an Infisical group in your organization before mapping LDAP groups."
+        title="暂无 Infisical 用户组"
+        description="映射 LDAP 用户组前，请先在您的组织中创建 Infisical 用户组。"
         actions={
           <Button
             onClick={() => {
@@ -137,7 +137,7 @@ export const LdapGroupMapsDialog = ({
               go(orgHref(orgId, "/access-management"));
             }}
           >
-            Create group
+            创建用户组
           </Button>
         }
       />
@@ -152,9 +152,9 @@ export const LdapGroupMapsDialog = ({
                 control={control}
                 name="ldapGroupCN"
                 render={({ field, fieldState: { error } }) => (
-                  <Field wide label="LDAP group CN" error={error?.message}>
+                  <Field wide label="LDAP 用户组 CN" error={error?.message}>
                     <Input
-                      placeholder="Engineering"
+                      placeholder="工程"
                       autoComplete="off"
                       invalid={Boolean(error)}
                       {...field}
@@ -166,10 +166,10 @@ export const LdapGroupMapsDialog = ({
                 control={control}
                 name="groupSlug"
                 render={({ field: { onChange, value }, fieldState: { error } }) => (
-                  <Field wide label="Infisical group" error={error?.message}>
+                  <Field wide label="Infisical 用户组" error={error?.message}>
                     <Combobox
-                      label="Infisical group"
-                      placeholder="Select group"
+                      label="Infisical 用户组"
+                      placeholder="选择用户组"
                       invalid={Boolean(error)}
                       options={groups.map(({ name, slug }) => ({ value: slug, label: name }))}
                       value={value}
@@ -181,14 +181,14 @@ export const LdapGroupMapsDialog = ({
             </Grid>
             <Inline justify="end">
               <Button type="submit" form={formId} loading={createMapping.isPending}>
-                Add mapping
+                添加映射
               </Button>
             </Inline>
           </Stack>
         </form>
         {isPending || (groupMaps && groupMaps.length > 0) ? (
           <DataTable
-            label="LDAP group mappings"
+            label="LDAP 用户组映射"
             rows={groupMaps ?? []}
             columns={columns}
             loading={isPending}
@@ -198,7 +198,7 @@ export const LdapGroupMapsDialog = ({
               renderMenu: (row) => (
                 <DropdownMenuItem variant="destructive" onSelect={() => setRemoving(row)}>
                   <Icon name="trash" />
-                  Delete mapping
+                  删除映射
                 </DropdownMenuItem>
               )
             }}
@@ -206,8 +206,8 @@ export const LdapGroupMapsDialog = ({
         ) : (
           <EmptyState
             size="sm"
-            title="No LDAP group mappings"
-            description="Add a mapping above to assign LDAP groups to Infisical groups."
+            title="暂无 LDAP 用户组映射"
+            description="在上方添加映射，将 LDAP 用户组分配至 Infisical 用户组。"
           />
         )}
       </Stack>
@@ -224,7 +224,7 @@ export const LdapGroupMapsDialog = ({
       >
         <SheetContent size="lg">
           <SheetHeader>
-            <SheetTitle>Manage LDAP group mappings</SheetTitle>
+            <SheetTitle>管理 LDAP 用户组映射</SheetTitle>
           </SheetHeader>
           <SheetBody>{body}</SheetBody>
         </SheetContent>
@@ -234,14 +234,14 @@ export const LdapGroupMapsDialog = ({
         <AlertDialogContent tone="danger" pending={deleting}>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Delete group mapping for &quot;{removing?.ldapGroupCN ?? ""}&quot;?
+              删除用户组映射 "{removing?.ldapGroupCN ?? ""}&quot;?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Members of this LDAP group will no longer be added to the mapped Infisical group.
+              此 LDAP 用户组的成员将不再被添加到映射的 Infisical 用户组。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <Button
               variant="destructive"
               loading={deleting}
@@ -249,7 +249,7 @@ export const LdapGroupMapsDialog = ({
                 if (removing) onDeleteGroupMap(removing);
               }}
             >
-              Delete
+              删除
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

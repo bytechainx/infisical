@@ -20,32 +20,32 @@ export const F5BigIpPkiSyncDestinationSection = ({ pkiSync }: Props) => {
   return (
     <>
       <Detail>
-        <DetailLabel>Partition</DetailLabel>
-        <DetailValue>{partition || "Common"}</DetailValue>
+        <DetailLabel>分区</DetailLabel>
+        <DetailValue>{partition || "通用"}</DetailValue>
       </Detail>
       <Detail>
-        <DetailLabel>Profile Binding</DetailLabel>
+        <DetailLabel>配置文件绑定</DetailLabel>
         <DetailValue>{PROFILE_TYPE_LABELS[resolvedProfileType]}</DetailValue>
       </Detail>
       {hasProfileBinding && profileName ? (
         <Detail>
           <DetailLabel>
             {resolvedProfileType === F5BigIpProfileType.ServerSsl
-              ? "Server SSL Profile Name"
-              : "Client SSL Profile Name"}
+              ? "服务器 SSL 配置文件名称"
+              : "客户端 SSL 配置文件名称"}
           </DetailLabel>
           <DetailValue>{profileName}</DetailValue>
         </Detail>
       ) : null}
       {hasProfileBinding && createProfileIfMissing ? (
         <Detail>
-          <DetailLabel>Create profile if missing</DetailLabel>
-          <DetailValue>Yes</DetailValue>
+          <DetailLabel>如果不存在则创建配置文件</DetailLabel>
+          <DetailValue>是</DetailValue>
         </Detail>
       ) : null}
       {hasProfileBinding && createProfileIfMissing && parentProfile ? (
         <Detail>
-          <DetailLabel>Parent Profile</DetailLabel>
+          <DetailLabel>父级配置文件</DetailLabel>
           <DetailValue>{parentProfile}</DetailValue>
         </Detail>
       ) : null}

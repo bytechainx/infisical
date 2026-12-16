@@ -40,8 +40,8 @@ const schema = z.object({
   hostnamesOrIps: z
     .string()
     .trim()
-    .min(1, "At least one hostname or IP is required")
-    .max(4096, "Hostnames or IPs must be at most 4096 characters"),
+    .min(1, "至少需要一个主机名或 IP")
+    .max(4096, "主机名或 IP 最多只能包含 4096 个字符"),
   keyAlgorithm: z.nativeEnum(CertKeyAlgorithm)
 });
 
@@ -77,7 +77,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
       });
       createNotification({
         type: "success",
-        text: "Certificate configuration updated. It applies at the next automatic certificate renewal; restart the KMIP server to apply it immediately."
+        text: "证书配置已更新。将在下次自动续期证书时生效；如需立即生效，请重启 KMIP 服务器。"
       });
       onOpenChange(false);
     } catch {
@@ -89,10 +89,9 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit Certificate Configuration</DialogTitle>
+          <DialogTitle>编辑证书配置</DialogTitle>
           <DialogDescription>
-            Changes apply when the server next renews its certificate. Restart the KMIP server to
-            apply them immediately.
+            更改将在服务器下次续期证书时生效。如需立即生效，请重启 KMIP 服务器。
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -102,7 +101,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
             render={({ field, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
                 <FieldLabel htmlFor="kmip-server-cert-hostnames">
-                  Hostnames or IPs
+                  主机名或 IP
                   <span aria-hidden className="text-danger">
                     *
                   </span>
@@ -115,8 +114,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
                   isError={Boolean(error)}
                 />
                 <FieldDescription>
-                  Comma-separated list of the hostnames or IPs that KMIP clients will use to reach
-                  this server. These become the server certificate&apos;s subject alternative names.
+                  以逗号分隔的主机名或 IP 列表，KMIP 客户端将使用它们连接到此服务器。这些内容将成为服务器证书的使用者备用名称。
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -127,7 +125,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
             name="keyAlgorithm"
             render={({ field: { onChange, value }, fieldState: { error } }) => (
               <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="kmip-server-cert-key-algorithm">Key algorithm</FieldLabel>
+                <FieldLabel htmlFor="kmip-server-cert-key-algorithm">密钥算法</FieldLabel>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger
                     id="kmip-server-cert-key-algorithm"
@@ -145,7 +143,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
                   </SelectContent>
                 </Select>
                 <FieldDescription>
-                  Key algorithm used to sign the server certificate.
+                  用于签名服务器证书的密钥算法。
                 </FieldDescription>
                 <FieldError>{error?.message}</FieldError>
               </Field>
@@ -155,7 +153,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="ghost">
-                Cancel
+                取消
               </Button>
             </DialogClose>
             <Button
@@ -164,7 +162,7 @@ export const KmipServerCertConfigModal = ({ isOpen, onOpenChange, kmipServer }: 
               isPending={isSubmitting || isPending}
               isDisabled={isSubmitting || isPending || !isDirty}
             >
-              Update Certificate Configuration
+              更新证书配置
             </Button>
           </DialogFooter>
         </form>

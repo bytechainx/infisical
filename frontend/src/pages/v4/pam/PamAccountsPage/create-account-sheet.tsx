@@ -238,9 +238,9 @@ export const CreateAccountSheet = ({
     ...folders.map((folder) => ({ value: folder.id, label: folder.name })),
     {
       value: CREATE_FOLDER,
-      label: "Create folder",
+      label: "创建文件夹",
       disabled: !isProductAdmin,
-      description: isProductAdmin ? undefined : "Only product admins can create folders"
+      description: isProductAdmin ? undefined : "仅产品管理员可创建文件夹"
     }
   ];
 
@@ -252,7 +252,7 @@ export const CreateAccountSheet = ({
   const manageTemplates = isProductAdmin ? (
     <Button variant="ghost" size="sm" iconRight="external" asChild>
       <Link {...go.link(orgHref(orgId, "/pam/templates"))} target="_blank">
-        Manage templates
+        管理模板
       </Link>
     </Button>
   ) : (
@@ -262,17 +262,17 @@ export const CreateAccountSheet = ({
       iconRight="external"
       disabledReason="Only product admins can manage templates"
     >
-      Manage templates
+      管理模板
     </Button>
   );
 
   const templateStep = (
     <Stack gap={16}>
       {!folderLocked && (
-        <Field label="Folder" error={errors.folderId}>
+        <Field label="文件夹" error={errors.folderId}>
           <Combobox
-            label="Folder"
-            placeholder="Select folder"
+            label="文件夹"
+            placeholder="选择文件夹"
             value={folderId}
             options={folderOptions}
             onChange={(next) => {
@@ -290,8 +290,8 @@ export const CreateAccountSheet = ({
           <InlineGrow>
             <Input
               icon="search"
-              aria-label="Search templates"
-              placeholder="Search templates..."
+              aria-label="搜索模板"
+              placeholder="搜索模板..."
               value={templateSearch}
               onChange={(event) => setTemplateSearch(event.target.value)}
             />
@@ -302,10 +302,10 @@ export const CreateAccountSheet = ({
           <NoResultsState onClear={() => setTemplateSearch("")} />
         )}
         {templates.length === 0 && (
-          <EmptyState size="sm" media="bare" icon="file" title="No templates yet" />
+          <EmptyState size="sm" media="bare" icon="file" title="暂无模板" />
         )}
         {visibleTemplates.length > 0 && (
-          <RadioGroup aria-label="Account template" value={templateId} onValueChange={pickTemplate}>
+          <RadioGroup aria-label="账户模板" value={templateId} onValueChange={pickTemplate}>
             {visibleTemplates.map((candidate) => {
               const meta = typeMap.get(candidate.type);
               const reason = unusableReason(candidate);
@@ -349,10 +349,10 @@ export const CreateAccountSheet = ({
         </Inline>
       </Inset>
       <Stack gap={16}>
-        <Field label="Name" name="name" error={errors.name}>
+        <Field label="名称" name="name" error={errors.name}>
           <Input
             autoComplete="off"
-            placeholder="My account"
+            placeholder="我的账户"
             value={name}
             invalid={Boolean(errors.name)}
             onChange={(event) => {
@@ -361,7 +361,7 @@ export const CreateAccountSheet = ({
             }}
           />
         </Field>
-        <Field label="Description" optional error={errors.description}>
+        <Field label="描述" optional error={errors.description}>
           <Textarea
             rows={2}
             value={description}
@@ -369,7 +369,7 @@ export const CreateAccountSheet = ({
           />
         </Field>
       </Stack>
-      <FieldSet legend="Connection details">
+      <FieldSet legend="连接详情">
         <Stack gap={16}>
           <SchemaFields
             group="connectionDetails"
@@ -383,9 +383,9 @@ export const CreateAccountSheet = ({
             }}
           />
           {needsGateway && (
-            <Field label="Gateway" error={errors.gateway}>
+            <Field label="网关" error={errors.gateway}>
               <GatewayPicker
-                label="Gateway"
+                label="网关"
                 required
                 value={gateway}
                 invalid={Boolean(errors.gateway)}
@@ -397,15 +397,14 @@ export const CreateAccountSheet = ({
             </Field>
           )}
           {needsRecording && (
-            <Alert tone="warn" title="S3 recording not configured">
-              This account will be created, but stays inaccessible until S3 recording is configured
-              on the account or its template.
+            <Alert tone="warn" title="未配置 S3 录制">
+              此账户将被创建，但在账户或其模板上配置 S3 录制之前将无法访问。
             </Alert>
           )}
         </Stack>
       </FieldSet>
       {metadata.credentialFields.length > 0 && (
-        <FieldSet legend="Credentials">
+        <FieldSet legend="凭据">
           <Stack gap={16}>
             <SchemaFields
               group="credentials"
@@ -433,7 +432,7 @@ export const CreateAccountSheet = ({
         variant="sheet"
         completeVariant="accent"
         size="md"
-        title="Add account"
+        title="添加账户"
         open={open}
         step={step}
         onStepChange={stepClose.step(setStep)}
@@ -458,8 +457,8 @@ export const CreateAccountSheet = ({
         completeLabel="Create"
         steps={[
           {
-            title: "Template",
-            heading: folderLocked ? "Template" : "Folder and template",
+            title: "模板",
+            heading: folderLocked ? "模板" : "文件夹与模板",
             content: templateStep,
             disabledReason: templateStepBlocker,
             validate: () => {
@@ -477,14 +476,14 @@ export const CreateAccountSheet = ({
               return true;
             }
           },
-          { title: "Details", content: detailsStep, validate: submit }
+          { title: "详情", content: detailsStep, validate: submit }
         ]}
       />
       <DiscardChangesAlertDialog
         open={discarding}
         onOpenChange={setDiscarding}
-        title="Discard account setup?"
-        description="Your progress creating this account will be lost."
+        title="放弃账户设置？"
+        description="您创建此账户的进度将丢失。"
         onDiscard={() => {
           setDiscarding(false);
           close();

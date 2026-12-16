@@ -8,7 +8,7 @@ import { compactDuration } from "./types";
 
 export const ExpiresCell = ({ req }: { req: TSignerRequest }) => {
   if (req.status === SignerRequestStatus.Pending) {
-    return <span>Awaiting approval</span>;
+    return <span>等待审批</span>;
   }
   if (!req.grantStatus) return null;
 

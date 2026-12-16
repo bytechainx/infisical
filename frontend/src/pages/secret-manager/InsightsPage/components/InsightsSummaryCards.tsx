@@ -136,16 +136,16 @@ const RotationTable = ({
     ...upcoming.map((item) => ({ ...item, status: "upcoming" as const }))
   ];
 
-  if (!allItems.length) return <p className="p-4 text-center text-xs text-muted">No rotations</p>;
+  if (!allItems.length) return <p className="p-4 text-center text-xs text-muted">暂无轮换</p>;
 
   return (
     <Table containerClassName="max-h-72">
       <TableHeader className="sticky top-0 z-10 bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Env</TableHead>
-          <TableHead>Path</TableHead>
-          <TableHead>Status</TableHead>
+          <TableHead>名称</TableHead>
+          <TableHead>环境</TableHead>
+          <TableHead>路径</TableHead>
+          <TableHead>状态</TableHead>
           <TableHead className="w-8" />
         </TableRow>
       </TableHeader>
@@ -175,14 +175,14 @@ const RotationTable = ({
               {item.status === "failed" ? (
                 <Badge variant="danger">
                   {item.nextRotationAt
-                    ? `retries ${formatDistanceToNow(parseISO(item.nextRotationAt), { addSuffix: true })}`
-                    : "failed"}
+                    ? `重试 ${formatDistanceToNow(parseISO(item.nextRotationAt), { addSuffix: true })} 次`
+                    : "失败"}
                 </Badge>
               ) : (
                 <Badge variant="info">
                   {item.nextRotationAt
                     ? formatDistanceToNow(parseISO(item.nextRotationAt), { addSuffix: true })
-                    : "scheduled"}
+                    : "已计划"}
                 </Badge>
               )}
             </TableCell>
@@ -219,16 +219,16 @@ const ReminderTable = ({
     ...upcoming.map((item) => ({ ...item, status: "upcoming" as const }))
   ];
 
-  if (!allItems.length) return <p className="p-4 text-center text-xs text-muted">No reminders</p>;
+  if (!allItems.length) return <p className="p-4 text-center text-xs text-muted">暂无提醒</p>;
 
   return (
     <Table containerClassName="max-h-72">
       <TableHeader className="sticky top-0 z-10 bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
         <TableRow>
-          <TableHead>Secret</TableHead>
-          <TableHead>Env</TableHead>
-          <TableHead>Path</TableHead>
-          <TableHead>Due</TableHead>
+          <TableHead>密钥</TableHead>
+          <TableHead>环境</TableHead>
+          <TableHead>路径</TableHead>
+          <TableHead>到期</TableHead>
           <TableHead className="w-8" />
         </TableRow>
       </TableHeader>
@@ -288,17 +288,17 @@ const StaleSecretsTable = ({
 }) => {
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
-  if (!totalCount) return <p className="p-4 text-center text-xs text-muted">No stale secrets</p>;
+  if (!totalCount) return <p className="p-4 text-center text-xs text-muted">暂无陈旧密钥</p>;
 
   return (
     <div>
       <Table containerClassName={twMerge("max-h-72", totalPages && "rounded-b-none")}>
         <TableHeader className="sticky top-0 z-10 bg-container shadow-[inset_0_-1px_0_var(--color-border)]">
           <TableRow>
-            <TableHead>Secret</TableHead>
-            <TableHead>Env</TableHead>
-            <TableHead>Path</TableHead>
-            <TableHead>Last Modified</TableHead>
+            <TableHead>密钥</TableHead>
+            <TableHead>环境</TableHead>
+            <TableHead>路径</TableHead>
+            <TableHead>上次修改时间</TableHead>
             <TableHead className="w-8" />
           </TableRow>
         </TableHeader>
@@ -337,7 +337,7 @@ const StaleSecretsTable = ({
       {totalPages > 1 && (
         <div className="flex items-center justify-between border-t border-border bg-container px-3 py-2">
           <span className="text-xs text-muted">
-            {page * PAGE_SIZE + 1}&ndash;{Math.min((page + 1) * PAGE_SIZE, totalCount)} of{" "}
+            {page * PAGE_SIZE + 1}&ndash;{Math.min((page + 1) * PAGE_SIZE, totalCount)} 共{" "}
             {totalCount}
           </span>
           <div className="flex items-center gap-1">
@@ -402,12 +402,12 @@ export const InsightsSummaryCards = () => {
   return (
     <div className="flex flex-col gap-6 xl:flex-row">
       <StatCard
-        title="Upcoming Rotations"
+        title="即将进行的轮换"
         icon={<RefreshCwIcon />}
         iconVariant="info"
         count={upcomingRotations.length}
         totalItems={upcomingRotations.length + failedRotations.length}
-        subtitle="In the next 7 days"
+        subtitle="未来 7 天内"
         footnote={
           failedRotations.length ? `${failedRotations.length} failed` : "No failed rotations"
         }
@@ -423,12 +423,12 @@ export const InsightsSummaryCards = () => {
         }
       />
       <StatCard
-        title="Upcoming Reminders"
+        title="即将到来的提醒"
         icon={<BellIcon />}
         iconVariant="warning"
         count={upcomingReminders.length}
         totalItems={upcomingReminders.length + overdueReminders.length}
-        subtitle="In the next 7 days"
+        subtitle="未来 7 天内"
         footnote={
           overdueReminders.length ? `${overdueReminders.length} overdue` : "No overdue reminders"
         }
@@ -444,12 +444,12 @@ export const InsightsSummaryCards = () => {
         }
       />
       <StatCard
-        title="Stale Secrets"
+        title="陈旧密钥"
         icon={<ClockIcon />}
         iconVariant="danger"
         count={totalStaleCount}
         totalItems={totalStaleCount}
-        subtitle="Unmodified > 90 days"
+        subtitle="超过 90 天未修改"
         footnote={
           totalStaleCount
             ? `${totalStaleCount} need${totalStaleCount === 1 ? "s" : ""} review`

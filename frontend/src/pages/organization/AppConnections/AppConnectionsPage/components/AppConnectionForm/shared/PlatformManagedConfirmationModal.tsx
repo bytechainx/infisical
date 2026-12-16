@@ -26,17 +26,15 @@ export const PlatformManagedConfirmationModal = ({ isOpen, onOpenChange, onConfi
           <AlertDialogMedia>
             <AlertTriangleIcon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Platform Managed Credentials</AlertDialogTitle>
+          <AlertDialogTitle>平台托管凭据</AlertDialogTitle>
           <AlertDialogDescription>
-            Once created, Infisical will update the password of this connection and you will no
-            longer be able to access it. Are you sure you want Infisical to manage the credentials
-            of this connection?
+            创建后，Infisical 将更新此连接的密码，您将无法再直接访问它。确定要让 Infisical 管理此连接的凭据吗？
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction variant="warning" onClick={onConfirm}>
-            Grant Infisical Ownership
+            授予 Infisical 所有权
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

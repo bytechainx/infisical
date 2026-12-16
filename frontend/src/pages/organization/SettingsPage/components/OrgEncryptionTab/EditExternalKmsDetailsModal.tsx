@@ -26,9 +26,9 @@ export const EditExternalKmsDetailsModal = ({ isOpen, onOpenChange, kmsId, provi
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit KMS Details</DialogTitle>
+          <DialogTitle>编辑 KMS 详情</DialogTitle>
           <DialogDescription>
-            Update the alias and provider configuration for this external KMS.
+            更新此外部 KMS 的别名和提供程序配置。
           </DialogDescription>
         </DialogHeader>
         {isPending && (

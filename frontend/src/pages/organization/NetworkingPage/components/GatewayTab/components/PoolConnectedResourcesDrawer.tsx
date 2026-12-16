@@ -90,7 +90,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent className="overflow-y-auto">
         <SheetHeader className="border-b border-border-control">
-          <SheetTitle>Connected Resources</SheetTitle>
+          <SheetTitle>已连接的资源</SheetTitle>
           <SheetDescription>{poolName}</SheetDescription>
         </SheetHeader>
 
@@ -104,10 +104,10 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
               <p className="text-sm text-label">
                 {totalCount > 0 ? (
                   <>
-                    {totalCount} resource{totalCount !== 1 ? "s" : ""} connected
+                    {totalCount} 资源{totalCount !== 1 ? "s" : ""} 已连接
                   </>
                 ) : (
-                  "No resources connected to this pool"
+                  "暂无资源连接到此池"
                 )}
               </p>
 
@@ -116,7 +116,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                   {(resources?.kubernetesAuths.length ?? 0) > 0 && (
                     <AccordionItem value="kubernetes-auth">
                       <AccordionTrigger>
-                        <span className="flex-1">Kubernetes Auth</span>
+                        <span className="flex-1">Kubernetes 认证</span>
                         <Badge variant="neutral">{resources?.kubernetesAuths.length}</Badge>
                       </AccordionTrigger>
                       <AccordionContent className="group-data-[variant=default]/accordion:p-0">
@@ -124,7 +124,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                           <ResourceRow
                             key={auth.id}
                             name={auth.identityName ?? auth.identityId}
-                            subtitle="Machine Identity"
+                            subtitle="机器身份"
                             to="/organizations/$orgId/identities/$identityId"
                             params={{
                               orgId: currentOrg.id,
@@ -140,7 +140,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                   {(resources?.pkiDiscoveryConfigs.length ?? 0) > 0 && (
                     <AccordionItem value="pki-discovery">
                       <AccordionTrigger>
-                        <span className="flex-1">PKI Discovery</span>
+                        <span className="flex-1">PKI 发现</span>
                         <Badge variant="neutral">{resources?.pkiDiscoveryConfigs.length}</Badge>
                       </AccordionTrigger>
                       <AccordionContent className="group-data-[variant=default]/accordion:p-0">
@@ -148,7 +148,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                           <ResourceRow
                             key={r.id}
                             name={r.name}
-                            subtitle={r.projectName ? `Project: ${r.projectName}` : "PKI Discovery"}
+                            subtitle={r.projectName ? `项目：${r.projectName}` : "PKI 发现"}
                             isLast={idx === (resources?.pkiDiscoveryConfigs.length ?? 0) - 1}
                           />
                         ))}
@@ -159,7 +159,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                   {(resources?.appConnections.length ?? 0) > 0 && (
                     <AccordionItem value="app-connections">
                       <AccordionTrigger>
-                        <span className="flex-1">App Connections</span>
+                        <span className="flex-1">应用连接</span>
                         <Badge variant="neutral">{resources?.appConnections.length}</Badge>
                       </AccordionTrigger>
                       <AccordionContent className="group-data-[variant=default]/accordion:p-0">
@@ -178,7 +178,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                   {(resources?.dynamicSecrets.length ?? 0) > 0 && (
                     <AccordionItem value="dynamic-secrets">
                       <AccordionTrigger>
-                        <span className="flex-1">Dynamic Secrets</span>
+                        <span className="flex-1">动态密钥</span>
                         <Badge variant="neutral">{resources?.dynamicSecrets.length}</Badge>
                       </AccordionTrigger>
                       <AccordionContent className="group-data-[variant=default]/accordion:p-0">
@@ -197,7 +197,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                   {(resources?.iacProjects.length ?? 0) > 0 && (
                     <AccordionItem value="iac-projects">
                       <AccordionTrigger>
-                        <span className="flex-1">Infrastructure Management Projects</span>
+                        <span className="flex-1">基础设施管理项目</span>
                         <Badge variant="neutral">{resources?.iacProjects.length}</Badge>
                       </AccordionTrigger>
                       <AccordionContent className="group-data-[variant=default]/accordion:p-0">
@@ -205,7 +205,7 @@ export const PoolConnectedResourcesDrawer = ({ isOpen, onOpenChange, poolId, poo
                           <ResourceRow
                             key={r.id}
                             name={r.name}
-                            subtitle="Runs infrastructure on this pool"
+                            subtitle="在此网关池上运行基础设施"
                             to="/organizations/$orgId/projects/infra-management/$projectId/settings"
                             params={{ orgId: currentOrg.id, projectId: r.id }}
                             isLast={idx === (resources?.iacProjects.length ?? 0) - 1}

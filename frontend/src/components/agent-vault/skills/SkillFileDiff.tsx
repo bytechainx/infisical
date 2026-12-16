@@ -12,7 +12,7 @@ export const SkillFileDiff = ({ oldText, newText }: Props) => {
   const rows = useMemo(() => buildDiffRows(oldText, newText), [oldText, newText]);
 
   if (rows.length === 0) {
-    return <p className="px-3 py-2 text-xs text-muted">The file is empty.</p>;
+    return <p className="px-3 py-2 text-xs text-muted">该文件为空。</p>;
   }
 
   return (
@@ -25,7 +25,7 @@ export const SkillFileDiff = ({ oldText, newText }: Props) => {
                 // eslint-disable-next-line react/no-array-index-key
                 <tr key={`skip-${index}`} className="bg-container text-muted">
                   <td colSpan={4} className="px-3 py-0.5">
-                    {row.count} unchanged line{row.count === 1 ? "" : "s"}
+                    {row.count} 未更改的行{row.count === 1 ? "" : "s"}
                   </td>
                 </tr>
               );

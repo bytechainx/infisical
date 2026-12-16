@@ -202,7 +202,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
   const saveSettings = async (request: TUpdateAgentVaultSessionLogSettingsDTO) => {
     try {
       const result = await updateConfig.mutateAsync(request);
-      createNotification({ text: "Session log settings saved", type: "success" });
+      createNotification({ text: "会话日志设置已保存", type: "success" });
       setIsConfirmOffOpen(false);
       onOpenChange(false);
       onSaved(result.settings);
@@ -234,25 +234,25 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
   const storageOptions = [
     {
       type: AgentVaultSessionLogStorageType.Default,
-      title: "Default storage",
+      title: "默认存储",
       icon: <CloudIcon />,
       isUnavailable: !isDefaultStorageConfigured,
       description: isDefaultStorageConfigured
-        ? `Kept ${retentionDays} days. Nothing to set up.`
-        : "Not set up on this instance. Contact your server administrator."
+        ? `保留 ${retentionDays} 天。无需配置。`
+        : "此实例尚未配置。请联系您的服务器管理员。"
     },
     {
       type: AgentVaultSessionLogStorageType.External,
-      title: "External storage",
+      title: "外部存储",
       icon: (
         <ProviderIcon
-          alt={`${AWS_CONNECTION.name} connection`}
+          alt={`${AWS_CONNECTION.name} 连接`}
           icon={AWS_CONNECTION.image}
           className="w-4"
         />
       ),
       isUnavailable: false,
-      description: "Your own S3 bucket. You keep logs as long as you like."
+      description: "您自己的 S3 存储桶。您可以按需保留日志任意时长。"
     }
   ];
 
@@ -262,10 +262,10 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
         <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-col gap-6">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              Session Logs
+              会话日志
               <DocumentationLinkBadge href={AgentVaultDocsUrls.sessionLogs} />
             </DialogTitle>
-            <DialogDescription>Choose where to record what your agents do.</DialogDescription>
+            <DialogDescription>选择记录代理操作的位置。</DialogDescription>
           </DialogHeader>
 
           {isBlockedByPlan &&
@@ -274,10 +274,9 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                 <TriangleAlertIcon />
                 <AlertDescription>
                   <p>
-                    Your plan doesn&apos;t include default storage, so session logs aren&apos;t
-                    being recorded. Upgrade to record and view them. You can turn session logs off
+                    您当前的方案不包含默认存储，因此不会记录会话日志。请升级方案以记录和查看日志。您可以关闭会话日志
                     {isOnPlan(AgentVaultSessionLogStorageType.External)
-                      ? ", or switch to external storage."
+                      ? "，或切换为外部存储。"
                       : "."}
                   </p>
                   <AlertAction>
@@ -287,7 +286,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                       type="button"
                       onClick={() => setUpgradeFor(AgentVaultSessionLogStorageType.Default)}
                     >
-                      Upgrade
+                      升级
                     </Button>
                   </AlertAction>
                 </AlertDescription>
@@ -298,9 +297,8 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
               <TriangleAlertIcon />
               <AlertDescription>
                 <p>
-                  Your plan no longer includes external storage. Upgrade to see recorded logs and
-                  keep recording. Recorded logs stay in your bucket. You can turn session logs off
-                  {isDefaultUsable ? ", or switch to default storage." : "."}
+                  您当前的方案不再包含外部存储。请升级方案以查看已记录的日志并继续记录。已记录的日志仍保留在您的存储桶中。您可以关闭会话日志
+                  {isDefaultUsable ? "，或切换为默认存储。" : "."}
                 </p>
                 <AlertAction>
                   <Button
@@ -309,7 +307,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                     type="button"
                     onClick={() => setUpgradeFor(AgentVaultSessionLogStorageType.External)}
                   >
-                    Upgrade
+                    升级
                   </Button>
                 </AlertAction>
               </AlertDescription>
@@ -324,8 +322,8 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                 render={({ field }) => (
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="agent-vault-session-log-enabled">Enable</Label>
-                      <FieldDescription>Records every request your agents make.</FieldDescription>
+                      <Label htmlFor="agent-vault-session-log-enabled">启用</Label>
+                      <FieldDescription>记录您的 Agent 发出的每一条请求。</FieldDescription>
                     </FieldContent>
                     <Toggle
                       id="agent-vault-session-log-enabled"
@@ -355,7 +353,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                   name="storageType"
                   render={({ field }) => (
                     <Field>
-                      <FieldLabel htmlFor="agent-vault-session-log-storage">Storage</FieldLabel>
+                      <FieldLabel htmlFor="agent-vault-session-log-storage">存储</FieldLabel>
                       <Select
                         value={
                           isOnPlan(field.value) ||
@@ -373,7 +371,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                         }}
                       >
                         <SelectTrigger id="agent-vault-session-log-storage" className="w-full">
-                          <SelectValue placeholder="Choose where to store session logs" />
+                          <SelectValue placeholder="选择会话日志存储位置" />
                         </SelectTrigger>
                         <SelectContent position="popper">
                           {storageOptions.map((option) => (
@@ -387,7 +385,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                                 {option.icon}
                                 {option.title}
                                 {!option.isUnavailable && !isOnPlan(option.type) && (
-                                  <Badge variant="av">Upgrade</Badge>
+                                  <Badge variant="av">升级</Badge>
                                 )}
                               </span>
                             </SelectItem>
@@ -406,14 +404,14 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                       render={({ field, fieldState }) => (
                         <Field>
                           <div className="flex items-center justify-between gap-2">
-                            <FieldLabel>AWS Connection</FieldLabel>
+                            <FieldLabel>AWS 连接</FieldLabel>
                             <Button
                               variant="link"
                               size="xs"
                               type="button"
                               onClick={() => handlePopUpOpen("awsSetup")}
                             >
-                              View AWS Setup
+                              查看 AWS 设置
                             </Button>
                           </div>
                           <FieldContent>
@@ -431,14 +429,14 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                               isError={Boolean(fieldState.error)}
                               isDisabled={isExternalReadOnly}
                               options={connectionOptions}
-                              placeholder="Select a connection..."
+                              placeholder="选择一个连接..."
                               getOptionLabel={(option) => option.name}
                               getOptionValue={(option) => option.id}
                               renderOption={(option) => (
                                 <span className="flex min-w-0 items-center gap-2">
                                   {option.id !== CREATE_CONNECTION && (
                                     <ProviderIcon
-                                      alt={`${AWS_CONNECTION.name} connection`}
+                                      alt={`${AWS_CONNECTION.name} 连接`}
                                       icon={AWS_CONNECTION.image}
                                       className="w-4 shrink-0"
                                     />
@@ -457,7 +455,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                               renderValue={(option) => (
                                 <span className="flex min-w-0 items-center gap-2">
                                   <ProviderIcon
-                                    alt={`${AWS_CONNECTION.name} connection`}
+                                    alt={`${AWS_CONNECTION.name} 连接`}
                                     icon={AWS_CONNECTION.image}
                                     className="w-4 shrink-0"
                                   />
@@ -467,8 +465,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                               modal
                             />
                             <FieldDescription>
-                              Its credentials write the records, and read them back when you open a
-                              session&apos;s logs.
+                              其凭据用于写入记录，并在您打开会话日志时读回这些记录。
                             </FieldDescription>
                             <FieldError>{fieldState.error?.message}</FieldError>
                           </FieldContent>
@@ -485,7 +482,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                             id="agent-vault-session-log-region-label"
                             htmlFor="agent-vault-session-log-region"
                           >
-                            Region
+                            区域
                           </FieldLabel>
                           <FieldContent>
                             <AwsRegionSelect
@@ -508,7 +505,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                         name="bucket"
                         render={({ field, fieldState }) => (
                           <Field>
-                            <FieldLabel>Bucket</FieldLabel>
+                            <FieldLabel>存储桶</FieldLabel>
                             <FieldContent>
                               <Input
                                 {...field}
@@ -527,7 +524,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                         render={({ field, fieldState }) => (
                           <Field>
                             <FieldLabel>
-                              Key Prefix <span className="text-muted">(optional)</span>
+                              密钥前缀 <span className="text-muted">（可选）</span>
                             </FieldLabel>
                             <FieldContent>
                               <Input
@@ -537,7 +534,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                                 disabled={isExternalReadOnly}
                               />
                               <FieldDescription>
-                                Session logs are written under this prefix.
+                                会话日志将写入此前缀下。
                               </FieldDescription>
                               <FieldError>{fieldState.error?.message}</FieldError>
                             </FieldContent>
@@ -553,8 +550,8 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                     <TriangleAlertIcon />
                     <AlertDescription>
                       {settings?.storage.type === AgentVaultSessionLogStorageType.Default
-                        ? `Logs in default storage won't show after switching, and keep their ${retentionDays}-day retention.`
-                        : "Logs in your bucket won't show after switching. They stay in the bucket."}
+                        ? `切换后将不再显示默认存储中的日志，且这些日志仍保留 ${retentionDays} 天。`
+                        : "切换后不会显示存储桶中的日志，但它们仍会保留在存储桶中。"}
                     </AlertDescription>
                   </Alert>
                 )}
@@ -563,10 +560,8 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                   <Alert variant="warning">
                     <AlertDescription>
                       <p>
-                        Everything already recorded stays in{" "}
-                        <span className="font-mono">{savedExternal?.bucket}</span> and won&apos;t
-                        show in Infisical until you switch back to it. To rotate credentials, update
-                        the AWS connection instead of moving the bucket.
+                        所有已录制的内容都将保留在{" "}
+                        <span className="font-mono">{savedExternal?.bucket}</span> 且在您切换回该存储桶之前不会在 Infisical 中显示。如需轮换凭据，请更新 AWS 连接，而非移动存储桶。
                       </p>
                       {onEditCredentials && (
                         <AlertAction>
@@ -576,7 +571,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                             type="button"
                             onClick={onEditCredentials}
                           >
-                            Edit AWS Credentials
+                            编辑 AWS 凭据
                           </Button>
                         </AlertAction>
                       )}
@@ -587,7 +582,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                 {!isSwitchingStorage && isPrefixOnlyChange && (
                   <Alert variant="info">
                     <AlertDescription>
-                      Older logs won&apos;t show until you change the prefix back.
+                      在改回前缀之前，旧日志将不会显示。
                     </AlertDescription>
                   </Alert>
                 )}
@@ -597,10 +592,10 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
 
           <DialogFooter>
             <Button variant="ghost" type="button" onClick={() => requestDiscard()}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" variant="av" isPending={isSubmitting} isDisabled={isSubmitting}>
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>
@@ -639,14 +634,13 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Turn Off Session Logs?</AlertDialogTitle>
+            <AlertDialogTitle>关闭会话日志？</AlertDialogTitle>
             <AlertDialogDescription>
-              Turning off forgets <span className="font-mono">{savedExternal?.bucket}</span>. To see
-              its logs again, set up the same bucket and prefix.
+              关闭后将清除 <span className="font-mono">{savedExternal?.bucket}</span>。如需再次查看其日志，请设置相同的存储桶和前缀。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel isDisabled={updateConfig.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel isDisabled={updateConfig.isPending}>取消</AlertDialogCancel>
             <AlertDialogAction
               isPending={updateConfig.isPending}
               onClick={(event) => {
@@ -654,7 +648,7 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
                 saveSettings({ enabled: false }).catch(() => undefined);
               }}
             >
-              Turn Off
+              关闭
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -664,8 +658,8 @@ export const SessionLogModal = ({ isOpen, onOpenChange, onSaved, onEditCredentia
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your changes to the session log settings will be lost."
+        title="放弃更改？"
+        description="您对会话日志设置的更改将会丢失。"
       />
     </Dialog>
   );

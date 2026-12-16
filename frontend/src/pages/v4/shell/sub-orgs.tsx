@@ -63,7 +63,7 @@ export const useSubOrgSwitcher = ({
     ...(canCreate
       ? [
           {
-            label: "New sub-organization",
+            label: "新建子组织",
             icon: "plus" as const,
             onSelect: () => setCreating(true)
           }
@@ -72,7 +72,7 @@ export const useSubOrgSwitcher = ({
     ...(canManage
       ? [
           {
-            label: "Manage sub-organizations",
+            label: "管理子组织",
             icon: "building" as const,
             onSelect: () => {
               if (inside) switchTo(rootId);

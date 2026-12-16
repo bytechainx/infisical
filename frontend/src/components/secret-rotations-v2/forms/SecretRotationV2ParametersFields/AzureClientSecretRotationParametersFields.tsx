@@ -34,7 +34,7 @@ export const AzureClientSecretRotationParametersFields = () => {
       control={control}
       render={({ field: { value, onChange, onBlur }, fieldState: { error } }) => (
         <Field data-invalid={Boolean(error)}>
-          <FieldLabelWithTooltip htmlFor="azure-application">Application</FieldLabelWithTooltip>
+          <FieldLabelWithTooltip htmlFor="azure-application">应用</FieldLabelWithTooltip>
           <Combobox
             id="azure-application"
             isLoading={isClientsPending && Boolean(connectionId)}
@@ -48,7 +48,7 @@ export const AzureClientSecretRotationParametersFields = () => {
             }}
             isClearable={false}
             options={clients}
-            placeholder="Select an application..."
+            placeholder="选择一个应用..."
             getOptionLabel={(option) => option.name}
             getOptionValue={(option) => option.id}
             getOptionKeywords={(option) => [option.id]}
@@ -61,17 +61,16 @@ export const AzureClientSecretRotationParametersFields = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button type="button" className="inline-flex items-center gap-1 text-left">
-                    <span>Don&#39;t see the application you&#39;re looking for?</span>
+                    <span>找不到您要找的应用？</span>
                     <InfoIcon className="size-3 shrink-0 text-muted" />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-md">
-                  Ensure that your connection has the{" "}
+                  请确保您的连接具备{" "}
                   <span className="font-medium">
-                    Application.ReadWrite.All, Directory.ReadWrite.All,
-                    Application.ReadWrite.OwnedBy, user_impersonation and User.Read
+                    Application.ReadWrite.All、Directory.ReadWrite.All、Application.ReadWrite.OwnedBy、user_impersonation 和 User.Read
                   </span>{" "}
-                  permissions and the application exists in Azure.
+                  权限，且该应用存在于 Azure 中。
                 </TooltipContent>
               </Tooltip>
             }

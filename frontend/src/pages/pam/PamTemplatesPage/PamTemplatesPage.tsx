@@ -87,7 +87,7 @@ const TemplateRow = ({
         </div>
       </TableCell>
       <TableCell className="w-32 text-muted">
-        {template.accountCount} account{template.accountCount === 1 ? "" : "s"}
+        {template.accountCount} 账户{template.accountCount === 1 ? "" : "s"}
       </TableCell>
       <TableCell variant="action">
         <DropdownMenu>
@@ -95,7 +95,7 @@ const TemplateRow = ({
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label="Template actions"
+              aria-label="模板操作"
               className="text-muted"
               onClick={(e) => e.stopPropagation()}
             >
@@ -125,7 +125,7 @@ const TemplateRow = ({
               }}
             >
               <Trash2 />
-              Delete
+              删除
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -168,7 +168,7 @@ export const PamTemplatesPage = () => {
       { templateId },
       {
         onSuccess: () => {
-          createNotification({ type: "success", text: "Template deleted" });
+          createNotification({ type: "success", text: "模板已删除" });
           handlePopUpClose("deleteTemplate");
         }
       }
@@ -177,13 +177,13 @@ export const PamTemplatesPage = () => {
 
   return (
     <>
-      <PageTitle title="Account Templates" />
+      <PageTitle title="账户模板" />
       <div className="mx-auto mb-6 w-full max-w-8xl">
         <PageHeader
           scope={ProjectType.PAM}
           icon={ClipboardList}
-          title="Account Templates"
-          description="Define the rules that apply when users connect to accounts."
+          title="账户模板"
+          description="定义用户连接到账户时应用的规则。"
         />
 
         <MissingTemplatesCallout templates={templates} accountTypes={accountTypes} />
@@ -191,17 +191,16 @@ export const PamTemplatesPage = () => {
         <Card className="mt-4">
           <CardHeader>
             <CardTitle>
-              Account Templates
+              账户模板
               <DocumentationLinkBadge href={PamDocsUrls.templates.overview} />
             </CardTitle>
             <CardDescription>
-              Templates define the governance rules that every account inherits, including session
-              limits, MFA, and recording.
+              模板定义了每个账户继承的治理规则，包括会话限制、MFA 和录制。
             </CardDescription>
             <CardAction>
               <Button variant="pam" onClick={() => handlePopUpOpen("createTemplate")}>
                 <Plus />
-                Create Template
+                创建模板
               </Button>
             </CardAction>
           </CardHeader>
@@ -211,7 +210,7 @@ export const PamTemplatesPage = () => {
                 <Search />
               </InputGroupAddon>
               <InputGroupInput
-                placeholder="Search by name or type..."
+                placeholder="按名称或类型搜索..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
               />
@@ -224,10 +223,10 @@ export const PamTemplatesPage = () => {
             >
               <SelectTrigger>
                 {!selectedType && <Layers className="mr-1.5 size-4 text-muted" />}
-                <SelectValue placeholder="All types" />
+                <SelectValue placeholder="所有类型" />
               </SelectTrigger>
               <SelectContent position="popper" align="end" sideOffset={4}>
-                <SelectItem value="all">All types</SelectItem>
+                <SelectItem value="all">所有类型</SelectItem>
                 {accountTypes.map((meta) => (
                   <SelectItem key={meta.type} value={meta.type}>
                     <ProviderIcon
@@ -257,12 +256,12 @@ export const PamTemplatesPage = () => {
               <Empty className="border">
                 <EmptyHeader>
                   <EmptyTitle>
-                    {hasActiveFilters ? "No templates match your filters" : "No templates yet"}
+                    {hasActiveFilters ? "没有符合您筛选条件的模板" : "暂无模板"}
                   </EmptyTitle>
                   <EmptyDescription>
                     {hasActiveFilters
-                      ? "Try adjusting your search or type filter."
-                      : "Create a template to start onboarding accounts. Templates define the governance rules that accounts inherit."}
+                      ? "请尝试调整搜索条件或类型筛选器。"
+                      : "创建模板以开始纳管账户。模板定义了账户继承的治理规则。"}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -273,8 +272,8 @@ export const PamTemplatesPage = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Template</TableHead>
-                  <TableHead className="w-32">Accounts</TableHead>
+                  <TableHead>模板</TableHead>
+                  <TableHead className="w-32">账户</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>

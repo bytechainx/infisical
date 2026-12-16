@@ -78,7 +78,7 @@ const signer = (id: string, name: string, extra: Partial<TSigner>): TSigner => (
 
 const signers = createFixtureStore<TSigner[]>([
   signer(RELEASE, "release-signer", {
-    description: "Signs production release artifacts",
+    description: "签名生产发布产物",
     certificateId: "c56e2a18-7d9f-4b03-8e61-4a0b5c3d9f72",
     keyAlgorithm: SignerKeyAlgorithm.ECDSA_P384,
     certificateCommonName: "Acme Software, Inc.",
@@ -89,7 +89,7 @@ const signers = createFixtureStore<TSigner[]>([
     createdAt: hoursAgo(24 * 226)
   }),
   signer(FIRMWARE, "firmware-signer", {
-    description: "Signs device firmware images",
+    description: "签名设备固件镜像",
     certificateId: "f1d38b62-4c0a-4e97-b5d2-8a6e1c3f0b74",
     keyAlgorithm: SignerKeyAlgorithm.RSA_4096,
     certificateKeySource: CertKeySource.Hsm,
@@ -102,7 +102,7 @@ const signers = createFixtureStore<TSigner[]>([
     createdAt: hoursAgo(24 * 180)
   }),
   signer(MOBILE, "mobile-app-prod", {
-    description: "iOS and Android production bundles",
+    description: "iOS 和 Android 生产环境构建包",
     status: SignerStatus.Pending,
     externalOrder: { provider: "digicert", orderId: 48213907, status: "pending" },
     createdAt: hoursAgo(3)
@@ -115,7 +115,7 @@ const signers = createFixtureStore<TSigner[]>([
   }),
   signer(DESKTOP, "acme-desktop-suite-windows-authenticode-production-ev-signer", {
     description:
-      "Signs every Windows desktop build shipped to enterprise customers, including the installer, the auto-updater and the bundled command line tools",
+      "为交付给企业客户的每个 Windows 桌面版构建进行签名，包括安装程序、自动更新程序以及随附的命令行工具",
     caId: DIGICERT_EV_CA,
     caType: CaType.DIGICERT,
     certificateAuthority: {
@@ -146,7 +146,7 @@ const signers = createFixtureStore<TSigner[]>([
     createdAt: hoursAgo(24 * 340)
   }),
   signer(MACOS, "macos-app-signer", {
-    description: "Signs the macOS desktop app",
+    description: "为 macOS 桌面应用签名",
     caId: DIGICERT_CA,
     caType: CaType.DIGICERT,
     certificateAuthority: {
@@ -167,7 +167,7 @@ const signers = createFixtureStore<TSigner[]>([
     createdAt: hoursAgo(24 * 95)
   }),
   signer(DRIVER, "driver-signer", {
-    description: "Signs kernel drivers through the corporate AD CS",
+    description: "通过企业 AD CS 为内核驱动程序签名",
     caId: ADCS_CA,
     caType: CaType.ADCS,
     certificateAuthority: {
@@ -185,7 +185,7 @@ const signers = createFixtureStore<TSigner[]>([
     createdAt: hoursAgo(24 * 64)
   }),
   signer(LEGACY, "legacy-tools-signer", {
-    description: "Signed the retired 3.x command line tools",
+    description: "曾用于签署已退役的 3.x 命令行工具",
     status: SignerStatus.Revoked,
     certificateId: "3e8b0f52-9d1a-4c67-b2e4-6a5f1c9d0e38",
     certificateStatus: CertStatus.REVOKED,
@@ -226,7 +226,7 @@ const operationsFor = (target: TSigner, count: number): TSigningOperation[] =>
       command: index % 2 ? "signtool sign /fd SHA256 /kc release-signer Acme.exe" : undefined
     },
     errorMessage:
-      index % 11 === 4 ? "The signing request timed out before the key responded." : null,
+      index % 11 === 4 ? "签名请求在密钥响应前超时。" : null,
     createdAt: hoursAgo(20 + index * 7)
   }));
 
@@ -750,8 +750,8 @@ export const codeSigningDemo: CodeSigningAdapter = {
           }
         });
         toast({
-          title: "Revocation waiting for approval",
-          description: `DigiCert request #${DIGICERT_REVOCATION_REQUEST_ID} needs an administrator to approve it in CertCentral. The signer can't sign while it waits.`
+          title: "吊销等待审批",
+          description: `DigiCert 请求 #${DIGICERT_REVOCATION_REQUEST_ID} 需要管理员在 CertCentral 中审批。等待期间签名者无法进行签名。`
         });
         return pending;
       }

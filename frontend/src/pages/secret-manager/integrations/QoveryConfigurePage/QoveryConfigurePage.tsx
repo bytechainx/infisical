@@ -40,9 +40,9 @@ import {
 import { IntegrationsListPageTabs } from "@app/types/integrations";
 
 const qoveryScopes = [
-  { label: "Application", value: "application" },
-  { label: "Container", value: "container" },
-  { label: "Job", value: "job" }
+  { label: "应用", value: "application" },
+  { label: "容器", value: "container" },
+  { label: "任务", value: "job" }
 ];
 
 enum TabSections {
@@ -195,23 +195,23 @@ export const QoveryConfigurePage = () => {
 
   return integrationAuth && selectedSourceEnvironment ? (
     <div className="flex h-full w-full flex-col items-center justify-center">
-      <PageTitle title="Set Up Qovery Integration" />
+      <PageTitle title="配置 Qovery 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle>
-            <img src="/images/integrations/Qovery.png" height={30} width={30} alt="Qovery logo" />
-            Qovery Integration
+            <img src="/images/integrations/Qovery.png" height={30} width={30} alt="Qovery 徽标" />
+            Qovery 集成
             <DocumentationLinkBadge href="https://infisical.com/docs/integrations/cloud/qovery" />
           </CardTitle>
           <CardDescription>
-            Choose which environment in Infisical you want to sync to Checkly environment variables.
+            选择要同步到 Checkly 环境变量的 Infisical 环境。
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue={TabSections.InfisicalSettings}>
             <TabsList variant="project">
-              <TabsTrigger value={TabSections.InfisicalSettings}>Infisical Settings</TabsTrigger>
-              <TabsTrigger value={TabSections.QoverySettings}>Qovery Settings</TabsTrigger>
+              <TabsTrigger value={TabSections.InfisicalSettings}>Infisical 设置</TabsTrigger>
+              <TabsTrigger value={TabSections.QoverySettings}>Qovery 设置</TabsTrigger>
             </TabsList>
             <TabsContent value={TabSections.InfisicalSettings}>
               <motion.div
@@ -224,7 +224,7 @@ export const QoveryConfigurePage = () => {
               >
                 <Field>
                   <FieldLabel htmlFor="QoveryConfigurePage-field-1">
-                    Infisical Project Environment
+                    Infisical 项目环境
                   </FieldLabel>
                   <Select
                     value={selectedSourceEnvironment}
@@ -250,13 +250,13 @@ export const QoveryConfigurePage = () => {
                   </Select>
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="QoveryConfigurePage-field-2">Secrets Path</FieldLabel>
+                  <FieldLabel htmlFor="QoveryConfigurePage-field-2">密钥路径</FieldLabel>
                   <Input
                     id="QoveryConfigurePage-field-2"
                     aria-describedby="QoveryConfigurePage-field-2-feedback"
                     value={secretPath}
                     onChange={(evt) => setSecretPath(evt.target.value)}
-                    placeholder="Provide a path, default is /"
+                    placeholder="请提供路径，默认为 /"
                   />
                 </Field>
               </motion.div>
@@ -271,7 +271,7 @@ export const QoveryConfigurePage = () => {
                 exit={{ opacity: 0, translateX: 30 }}
               >
                 <Field>
-                  <FieldLabel htmlFor="QoveryConfigurePage-field-3">Qovery Scope</FieldLabel>
+                  <FieldLabel htmlFor="QoveryConfigurePage-field-3">Qovery 作用域</FieldLabel>
                   <Select value={scope} onValueChange={(val) => setScope(val)}>
                     <SelectTrigger
                       id="QoveryConfigurePage-field-3"
@@ -295,7 +295,7 @@ export const QoveryConfigurePage = () => {
                 {integrationAuthOrgs && (
                   <Field>
                     <FieldLabel htmlFor="QoveryConfigurePage-field-4">
-                      Qovery Organization
+                      Qovery 组织
                     </FieldLabel>
                     <Select
                       value={targetOrgId}
@@ -321,7 +321,7 @@ export const QoveryConfigurePage = () => {
                           ))
                         ) : (
                           <SelectItem value="none" key="target-app-none">
-                            No organizaztions found
+                            未找到任何组织
                           </SelectItem>
                         )}
                       </SelectContent>
@@ -330,7 +330,7 @@ export const QoveryConfigurePage = () => {
                 )}
                 {integrationAuthProjects && (
                   <Field>
-                    <FieldLabel htmlFor="QoveryConfigurePage-field-5">Qovery Project</FieldLabel>
+                    <FieldLabel htmlFor="QoveryConfigurePage-field-5">Qovery 项目</FieldLabel>
                     <Select
                       value={targetProjectId}
                       onValueChange={(val) => setTargetProjectId(val)}
@@ -355,7 +355,7 @@ export const QoveryConfigurePage = () => {
                           ))
                         ) : (
                           <SelectItem value="none" key="target-app-none">
-                            No projects found
+                            未找到项目
                           </SelectItem>
                         )}
                       </SelectContent>
@@ -365,7 +365,7 @@ export const QoveryConfigurePage = () => {
                 {integrationAuthEnvironments && (
                   <Field>
                     <FieldLabel htmlFor="QoveryConfigurePage-field-6">
-                      Qovery Environment
+                      Qovery 环境
                     </FieldLabel>
                     <Select
                       value={targetEnvironmentId}
@@ -391,7 +391,7 @@ export const QoveryConfigurePage = () => {
                           ))
                         ) : (
                           <SelectItem value="none" key="target-app-none">
-                            No environments found
+                            未找到环境
                           </SelectItem>
                         )}
                       </SelectContent>
@@ -425,7 +425,7 @@ export const QoveryConfigurePage = () => {
                           ))
                         ) : (
                           <SelectItem value="none" key="target-app-none">
-                            No {scope}s found
+                            否 {scope}已找到
                           </SelectItem>
                         )}
                       </SelectContent>
@@ -438,7 +438,7 @@ export const QoveryConfigurePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Create Integration
+            创建集成
           </Button>
         </CardFooter>
       </Card>
@@ -450,7 +450,7 @@ export const QoveryConfigurePage = () => {
     </div>
   ) : (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Set Up Qovery Integration" />
+      <PageTitle title="配置 Qovery 集成" />
       {isIntegrationAuthAppsLoading ? (
         <img
           src="/images/loading/loading.gif"
@@ -462,7 +462,7 @@ export const QoveryConfigurePage = () => {
         <div className="flex h-max max-w-md flex-col rounded-md border border-border-control bg-surface-raised p-6 text-center text-foreground-secondary">
           <FontAwesomeIcon icon={faBugs} className="inlineli my-2 text-6xl" />
           <p>
-            Something went wrong. Please contact{" "}
+            出现问题，请联系{" "}
             <a
               className="inline cursor-pointer text-foreground underline decoration-project underline-offset-4 opacity-80 duration-200 hover:opacity-100"
               target="_blank"
@@ -471,7 +471,7 @@ export const QoveryConfigurePage = () => {
             >
               support@infisical.com
             </a>{" "}
-            if the issue persists.
+            如果问题仍然存在。
           </p>
         </div>
       )}

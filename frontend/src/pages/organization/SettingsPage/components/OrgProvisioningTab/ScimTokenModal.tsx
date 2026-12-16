@@ -116,7 +116,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
     setToken(scimToken);
 
     createNotification({
-      text: "Successfully created SCIM token",
+      text: "SCIM 令牌创建成功",
       type: "success"
     });
   };
@@ -132,7 +132,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
     handlePopUpToggle("deleteScimToken", false);
 
     createNotification({
-      text: "Successfully deleted SCIM token",
+      text: "SCIM 令牌删除成功",
       type: "success"
     });
   };
@@ -154,11 +154,11 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
         <DialogContent className="max-w-3xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-x-2">
-              Manage SCIM Credentials
+              管理 SCIM 凭据
               <DocumentationLinkBadge href="https://infisical.com/docs/documentation/platform/scim/overview" />
             </DialogTitle>
             <DialogDescription>
-              Generate and manage the tokens your SCIM provider uses to authenticate.
+              生成并管理您的 SCIM 提供商用于身份验证的令牌。
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-4">
@@ -172,7 +172,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                       <TooltipTrigger asChild>
                         <IconButton
                           variant="outline"
-                          aria-label="Copy SCIM URL"
+                          aria-label="复制 SCIM URL"
                           onClick={async () => {
                             if (!(await copyToClipboardOrNotify(scimUrl))) return;
                             setScimUrlCopied("copied");
@@ -181,26 +181,26 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                           {isScimUrlCopied ? <ClipboardCheckIcon /> : <Copy />}
                         </IconButton>
                       </TooltipTrigger>
-                      <TooltipContent>{isScimUrlCopied ? "Copied" : "Copy"}</TooltipContent>
+                      <TooltipContent>{isScimUrlCopied ? "已复制" : "复制"}</TooltipContent>
                     </Tooltip>
                   </ButtonGroup>
                 </Field>
                 {hasToken ? (
                   <>
                     <Field>
-                      <FieldLabel>New SCIM Token</FieldLabel>
+                      <FieldLabel>新建 SCIM 令牌</FieldLabel>
                       <ButtonGroup className="w-full">
                         <Input
                           value={token}
                           readOnly
-                          aria-label="SCIM token"
+                          aria-label="SCIM 令牌"
                           className="font-mono"
                         />
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <IconButton
                               variant="outline"
-                              aria-label="Copy SCIM token"
+                              aria-label="复制 SCIM 令牌"
                               onClick={async () => {
                                 if (!(await copyToClipboardOrNotify(token))) return;
                                 setScimTokenCopied("copied");
@@ -209,14 +209,14 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                               {isScimTokenCopied ? <ClipboardCheckIcon /> : <Copy />}
                             </IconButton>
                           </TooltipTrigger>
-                          <TooltipContent>{isScimTokenCopied ? "Copied" : "Copy"}</TooltipContent>
+                          <TooltipContent>{isScimTokenCopied ? "已复制" : "复制"}</TooltipContent>
                         </Tooltip>
                       </ButtonGroup>
                     </Field>
                     <Alert variant="info">
                       <Info />
-                      <AlertTitle>Copy this token now</AlertTitle>
-                      <AlertDescription>You won&apos;t be able to see it again.</AlertDescription>
+                      <AlertTitle>立即复制此令牌</AlertTitle>
+                      <AlertDescription>之后您将无法再次查看。</AlertDescription>
                     </Alert>
                   </>
                 ) : (
@@ -227,11 +227,11 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                       render={({ field, fieldState: { error } }) => (
                         <Field>
                           <FieldLabel htmlFor="scim-token-description">
-                            Description (Optional)
+                            描述（可选）
                           </FieldLabel>
                           <Input
                             id="scim-token-description"
-                            placeholder="Description"
+                            placeholder="描述"
                             isError={Boolean(error)}
                             {...field}
                           />
@@ -244,7 +244,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                       name="ttlDays"
                       render={({ field, fieldState: { error } }) => (
                         <Field>
-                          <FieldLabel htmlFor="scim-token-ttl">TTL (Days)</FieldLabel>
+                          <FieldLabel htmlFor="scim-token-ttl">TTL（天）</FieldLabel>
                           <Input
                             id="scim-token-ttl"
                             placeholder="0"
@@ -263,17 +263,17 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
               </FieldGroup>
               {!hasToken && (
                 <div>
-                  <div className="mb-2 text-sm font-medium text-foreground">SCIM Tokens</div>
+                  <div className="mb-2 text-sm font-medium text-foreground">SCIM 令牌</div>
                   {isPending || hasTokens ? (
                     <Table containerClassName="max-h-[40vh] overflow-y-auto overflow-x-hidden">
                       <TableHeader className="sticky top-0 z-[1] [&_th]:bg-container">
                         <TableRow>
                           <TableHead className="w-full" isTruncatable>
-                            Description
+                            描述
                           </TableHead>
-                          <TableHead>Expires At</TableHead>
-                          <TableHead>Created At</TableHead>
-                          <TableHead className="w-px text-right" aria-label="Actions" />
+                          <TableHead>到期时间</TableHead>
+                          <TableHead>创建时间</TableHead>
+                          <TableHead className="w-px text-right" aria-label="操作" />
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -319,7 +319,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                                       <IconButton
                                         variant="ghost"
                                         size="xs"
-                                        aria-label={`Actions for SCIM token ${description || id}`}
+                                        aria-label={`SCIM 令牌 ${description || id} 的操作`}
                                       >
                                         <MoreHorizontal />
                                       </IconButton>
@@ -334,7 +334,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                                         }}
                                       >
                                         <Trash2 />
-                                        Delete
+                                        删除
                                       </DropdownMenuItem>
                                     </DropdownMenuContent>
                                   </DropdownMenu>
@@ -347,9 +347,9 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                   ) : (
                     <Empty className="border">
                       <EmptyHeader>
-                        <EmptyTitle>No SCIM tokens</EmptyTitle>
+                        <EmptyTitle>暂无 SCIM 令牌</EmptyTitle>
                         <EmptyDescription>
-                          Create a token above to authenticate your SCIM provider.
+                          在上方创建令牌以对您的 SCIM 提供商进行身份验证。
                         </EmptyDescription>
                       </EmptyHeader>
                     </Empty>
@@ -361,18 +361,18 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
               {hasToken ? (
                 <DialogClose asChild>
                   <Button type="button" variant="org">
-                    Got It
+                    知道了
                   </Button>
                 </DialogClose>
               ) : (
                 <>
                   <DialogClose asChild>
                     <Button type="button" variant="ghost">
-                      Close
+                      关闭
                     </Button>
                   </DialogClose>
                   <Button type="submit" variant="org" isPending={isSubmitting}>
-                    Create Token
+                    创建令牌
                   </Button>
                 </>
               )}
@@ -390,14 +390,13 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
             <AlertDialogMedia>
               <Trash2 />
             </AlertDialogMedia>
-            <AlertDialogTitle>Delete SCIM Token?</AlertDialogTitle>
+            <AlertDialogTitle>删除 SCIM 令牌？</AlertDialogTitle>
             <AlertDialogDescription>
-              Any SCIM provider using this token will no longer be able to authenticate. This cannot
-              be undone.
+              使用此令牌的任何 SCIM 提供商都将无法再进行身份验证。此操作无法撤销。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>取消</AlertDialogCancel>
             <AlertDialogAction
               variant="danger"
               onClick={() => {
@@ -408,7 +407,7 @@ export const ScimTokenModal = ({ popUp, handlePopUpOpen, handlePopUpToggle }: Pr
                 return onDeleteScimTokenSubmit(deleteScimTokenData.scimTokenId);
               }}
             >
-              Delete
+              删除
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

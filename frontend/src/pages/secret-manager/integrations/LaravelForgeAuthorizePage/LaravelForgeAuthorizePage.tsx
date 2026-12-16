@@ -66,21 +66,21 @@ export const LaravelForgeAuthorizePage = () => {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <PageTitle title="Authorize Laravel Forge Integration" />
+      <PageTitle title="授权 Laravel Forge 集成" />
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle>Laravel Forge Integration</CardTitle>
+          <CardTitle>Laravel Forge 集成</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Field data-invalid={apiKeyErrorText !== ""}>
             <FieldLabel htmlFor="LaravelForgeAuthorizePage-field-1">
-              Laravel Forge Access Token
+              Laravel Forge 访问令牌
             </FieldLabel>
             <Input
               id="LaravelForgeAuthorizePage-field-1"
               aria-describedby="LaravelForgeAuthorizePage-field-1-feedback"
               isError={apiKeyErrorText !== ""}
-              placeholder="Access Token"
+              placeholder="访问令牌"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
             />
@@ -92,7 +92,7 @@ export const LaravelForgeAuthorizePage = () => {
           </Field>
           <Field data-invalid={serverIdErrorText !== ""}>
             <FieldLabel htmlFor="LaravelForgeAuthorizePage-field-2">
-              Laravel Forge Server ID
+              Laravel Forge 服务器 ID
             </FieldLabel>
             <Input
               id="LaravelForgeAuthorizePage-field-2"
@@ -111,7 +111,7 @@ export const LaravelForgeAuthorizePage = () => {
         </CardContent>
         <CardFooter className="justify-end border-t pt-4">
           <Button onClick={handleButtonClick} isPending={isLoading} variant="project">
-            Connect to Laravel Forge
+            连接到 Laravel Forge
           </Button>
         </CardFooter>
       </Card>

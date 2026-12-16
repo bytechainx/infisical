@@ -118,8 +118,8 @@ export const CreateSecretScanningDataSourceSheet = ({ isOpen, onOpenChange }: Pr
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Data Source Setup?"
-        description="Your progress configuring this data source will be lost."
+        title="确定要放弃数据源配置吗？"
+        description="您配置此数据源的进度将会丢失。"
       />
     </>
   );

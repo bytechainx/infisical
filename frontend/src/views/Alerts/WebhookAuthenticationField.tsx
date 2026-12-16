@@ -45,7 +45,7 @@ export const WebhookAuthenticationField = ({ index }: Props) => {
 
   return (
     <Field>
-      <FieldLabel>Authentication</FieldLabel>
+      <FieldLabel>认证</FieldLabel>
       <FieldContent>
         <Tabs
           value={channel?.authType ?? NO_AUTH}
@@ -57,8 +57,8 @@ export const WebhookAuthenticationField = ({ index }: Props) => {
             )
           }
         >
-          <TabsList variant="filled" aria-label="Authentication type" className="w-full">
-            <TabsTrigger value={NO_AUTH}>None</TabsTrigger>
+          <TabsList variant="filled" aria-label="身份验证类型" className="w-full">
+            <TabsTrigger value={NO_AUTH}>无</TabsTrigger>
             {Object.values(WebhookAuthType).map((type) => (
               <TabsTrigger key={type} value={type}>
                 {WEBHOOK_AUTH_FIELDS[type].label}
@@ -66,7 +66,7 @@ export const WebhookAuthenticationField = ({ index }: Props) => {
             ))}
           </TabsList>
           <TabsContent value={NO_AUTH} className="mt-0">
-            <FieldDescription>Requests are sent without authentication.</FieldDescription>
+            <FieldDescription>请求将在不进行身份验证的情况下发送。</FieldDescription>
           </TabsContent>
           {Object.values(WebhookAuthType).map((type) => {
             const { description, name, secret } = WEBHOOK_AUTH_FIELDS[type];

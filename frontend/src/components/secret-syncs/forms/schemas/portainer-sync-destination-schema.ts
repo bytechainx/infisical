@@ -8,13 +8,13 @@ export const PortainerSyncDestinationSchema = BaseSecretSyncSchema().merge(
     destination: z.literal(SecretSync.Portainer),
     destinationConfig: z.object({
       environmentId: z
-        .number({ invalid_type_error: "Environment is required" })
+        .number({ invalid_type_error: "环境为必填项" })
         .int()
-        .positive("Environment is required"),
+        .positive("环境为必填项"),
       stackId: z
-        .number({ invalid_type_error: "Stack is required" })
+        .number({ invalid_type_error: "堆栈为必填项" })
         .int()
-        .positive("Stack is required")
+        .positive("堆栈为必填项")
     })
   })
 );

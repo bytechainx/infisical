@@ -111,7 +111,7 @@ export const EnvironmentTable = ({
       });
 
       createNotification({
-        text: "Successfully re-ordered environments",
+        text: "环境重新排序成功",
         type: "success"
       });
     } finally {
@@ -136,9 +136,9 @@ export const EnvironmentTable = ({
     return (
       <Empty className="border">
         <EmptyHeader>
-          <EmptyTitle>No environments found</EmptyTitle>
+          <EmptyTitle>未找到环境</EmptyTitle>
           <EmptyDescription>
-            Create your first environment to organize secrets by stage.
+            创建您的首个环境，按阶段整理密钥。
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -149,8 +149,8 @@ export const EnvironmentTable = ({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Slug</TableHead>
+          <TableHead>名称</TableHead>
+          <TableHead>标识</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -166,7 +166,7 @@ export const EnvironmentTable = ({
                 >
                   {(isAllowed) => (
                     <IconButton
-                      aria-label="Move down"
+                      aria-label="下移"
                       variant="ghost-muted"
                       onClick={() =>
                         handleReorderEnv(id, Math.min(activeEnvironments.length, pos + 2), "down")
@@ -186,7 +186,7 @@ export const EnvironmentTable = ({
                 >
                   {(isAllowed) => (
                     <IconButton
-                      aria-label="Move up"
+                      aria-label="上移"
                       variant="ghost-muted"
                       onClick={() => handleReorderEnv(id, Math.max(1, pos), "up")}
                       isPending={pendingAction?.id === id && pendingAction.direction === "up"}
@@ -199,7 +199,7 @@ export const EnvironmentTable = ({
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <IconButton
-                      aria-label="Environment options"
+                      aria-label="环境选项"
                       variant="ghost-muted"
                       isDisabled={isMutationPending}
                     >
@@ -221,13 +221,11 @@ export const EnvironmentTable = ({
                               onClick={() => handlePopUpOpen("updateEnv", { name, slug, id })}
                             >
                               <PencilIcon />
-                              Edit environment
+                              编辑环境
                             </DropdownMenuItem>
                           </TooltipTrigger>
                           <TooltipContent side="left">
-                            You have exceeded the number of environments allowed by your plan. To
-                            edit an existing environment, either upgrade your plan or remove at
-                            least {environmentsOverPlanLimit} environment
+                            您已超出当前方案允许的环境数量限制。要编辑现有环境，请升级方案或至少移除 {environmentsOverPlanLimit} 环境
                             {environmentsOverPlanLimit === 1 ? "" : "s"}.
                           </TooltipContent>
                         </Tooltip>
@@ -244,7 +242,7 @@ export const EnvironmentTable = ({
                           onClick={() => handlePopUpOpen("deleteEnv", { name, slug, id })}
                         >
                           <Trash2Icon />
-                          Delete environment
+                          删除环境
                         </DropdownMenuItem>
                       )}
                     </ProjectPermissionCan>
@@ -268,23 +266,23 @@ export const EnvironmentTable = ({
                     <TooltipTrigger asChild>
                       <Badge variant="warning">
                         <HourglassIcon />
-                        Pending deletion
+                        待删除
                       </Badge>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-xs">
                       <div className="flex flex-col gap-1">
                         <span className="text-sm font-semibold text-foreground">
                           {remaining
-                            ? `${remaining} until permanent deletion`
-                            : "Will be permanently deleted soon"}
+                            ? `距离永久删除还有 ${remaining}`
+                            : "即将被永久删除"}
                         </span>
                         <span className="text-xs text-accent">
                           {remaining
-                            ? `Scheduled for ${format(deleteAfterDate, "MMM d, yyyy, h:mm a")}`
-                            : "Awaiting the next daily cleanup sweep"}
+                            ? `已计划于 ${format(deleteAfterDate, "MMM d, yyyy, h:mm a")}`
+                            : "等待下次每日清理扫描"}
                         </span>
                         <span className="text-xs text-accent">
-                          Soft-deleted by {getActorLabel(deletedBy)} ·{" "}
+                          软删除操作人 {getActorLabel(deletedBy)} ·{" "}
                           {format(new Date(softDeletedAt), "MMM d, yyyy")}
                         </span>
                       </div>
@@ -298,7 +296,7 @@ export const EnvironmentTable = ({
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild disabled={!isAllowed || isMutationPending}>
                           <IconButton
-                            aria-label="Environment options"
+                            aria-label="环境选项"
                             variant="ghost-muted"
                             isDisabled={!isAllowed || isMutationPending}
                           >
@@ -313,7 +311,7 @@ export const EnvironmentTable = ({
                             }
                           >
                             <RotateCcwIcon />
-                            Restore environment
+                            恢复环境
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             variant="danger"
@@ -323,7 +321,7 @@ export const EnvironmentTable = ({
                             }
                           >
                             <Trash2Icon />
-                            Delete Now
+                            立即删除
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>

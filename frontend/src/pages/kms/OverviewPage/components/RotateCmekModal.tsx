@@ -24,7 +24,7 @@ export const RotateCmekModal = ({ isOpen, onOpenChange, cmek }: Props) => {
     });
 
     createNotification({
-      text: "Key successfully rotated",
+      text: "密钥已成功轮换",
       type: "success"
     });
 
@@ -34,21 +34,18 @@ export const RotateCmekModal = ({ isOpen, onOpenChange, cmek }: Props) => {
   return (
     <ConfirmationAlertDialog
       isOpen={isOpen}
-      title={`Are you sure you want to rotate ${name}?`}
+      title={`确定要轮换 ${name} 吗？`}
       description={
         <>
-          <p>This generates new key material and increments the key version.</p>
+          <p>这将生成新的密钥材料并递增密钥版本。</p>
           <Alert variant="warning" className="mt-3">
             <TriangleAlertIcon />
             <AlertDescription>
               <p>
-                <strong>Data encrypted outside Infisical may be affected</strong>
+                <strong>在 Infisical 外部加密的数据可能会受到影响</strong>
               </p>
               <p>
-                Data encrypted through Infisical stays decryptable. However, any system that holds
-                this key&apos;s material directly, such as a KMIP client or an exported copy of the
-                key, will receive the new material and may be unable to decrypt data it encrypted
-                with the previous version. Do not rotate a key that is in use over KMIP.
+                通过 Infisical 加密的数据仍可解密。但是，任何直接持有此密钥材料的系统（例如 KMIP 客户端或密钥的导出副本）都将收到新密钥材料，且可能无法解密其使用旧版本加密的数据。请勿轮换正在通过 KMIP 使用的密钥。
               </p>
             </AlertDescription>
           </Alert>

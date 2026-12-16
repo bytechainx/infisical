@@ -29,7 +29,7 @@ import { clearSession } from "@app/hooks/api/users/queries";
 
 const createSchema = (passwordPolicy: TPasswordPolicy) =>
   z.object({
-    oldPassword: z.string().min(1, "Current password is required"),
+    oldPassword: z.string().min(1, "必须填写当前密码"),
     newPassword: createPasswordSchema(passwordPolicy)
   });
 
@@ -64,7 +64,7 @@ export const ChangePasswordSection = () => {
     try {
       if (user.encryptionVersion !== UserEncryptionVersion.V2) {
         createNotification({
-          text: "Legacy encryption scheme not supported for changing password. Please contact support.",
+          text: "旧版加密方案不支持更改密码，请联系技术支持。",
           type: "error"
         });
 
@@ -78,7 +78,7 @@ export const ChangePasswordSection = () => {
       clearSession();
 
       createNotification({
-        text: "Password changed.",
+        text: "密码已更改。",
         type: "success"
       });
 
@@ -91,7 +91,7 @@ export const ChangePasswordSection = () => {
         return;
       }
       createNotification({
-        text: "Failed to change password.",
+        text: "更改密码失败。",
         type: "error"
       });
     }
@@ -101,13 +101,13 @@ export const ChangePasswordSection = () => {
     try {
       await sendSetupPasswordEmail.mutateAsync();
       createNotification({
-        title: "Password setup email sent",
-        text: "Check your email to continue setting up a password.",
+        title: "密码设置邮件已发送",
+        text: "请查收邮件以继续设置密码。",
         type: "info"
       });
     } catch {
       createNotification({
-        text: "Failed to send password setup email.",
+        text: "发送密码设置邮件失败。",
         type: "error"
       });
     }
@@ -117,9 +117,9 @@ export const ChangePasswordSection = () => {
     <form onSubmit={handleSubmit(onFormSubmit)}>
       <Card className="gap-0 overflow-hidden p-0">
         <CardHeader className="p-6">
-          <CardTitle className="font-alliance">Change Password</CardTitle>
+          <CardTitle className="font-alliance">更改密码</CardTitle>
           <CardDescription>
-            Changing your password signs this session out after the update succeeds.
+            更改密码将在更新成功后退出当前会话。
           </CardDescription>
         </CardHeader>
         <CardContent className="max-w-md px-6 pb-6">
@@ -129,7 +129,7 @@ export const ChangePasswordSection = () => {
               render={({ field, fieldState: { error } }) => (
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="change-password-current-password">
-                    Current password
+                    当前密码
                   </FieldLabel>
                   <Input
                     id="change-password-current-password"
@@ -146,7 +146,7 @@ export const ChangePasswordSection = () => {
             />
             <PasswordField
               id="change-password-new-password"
-              label="New password"
+              label="新密码"
               value={newPassword}
               policy={config.passwordPolicy}
               registration={register("newPassword")}
@@ -157,7 +157,7 @@ export const ChangePasswordSection = () => {
         </CardContent>
         <CardFooter className="min-h-8 flex-wrap justify-end gap-2 border-t border-neutral/15 bg-neutral/5 p-4 pl-6">
           <Button type="submit" variant="neutral" size="sm" isPending={isSubmitting}>
-            Change password
+            更改密码
           </Button>
           <Button
             onClick={onSetupPassword}
@@ -166,7 +166,7 @@ export const ChangePasswordSection = () => {
             size="sm"
             isPending={sendSetupPasswordEmail.isPending}
           >
-            Email setup link
+            邮箱设置链接
           </Button>
         </CardFooter>
       </Card>

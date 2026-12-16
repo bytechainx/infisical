@@ -75,7 +75,7 @@ const makeSchema = (requireReason: boolean, breakGlass: boolean) => {
   })();
 
   return z.object({
-    duration: z.string().min(1, "Required"),
+    duration: z.string().min(1, "必填"),
     reason: z.string().trim().min(minLength, message).max(500)
   });
 };
@@ -124,7 +124,7 @@ const ApprovalWorkflow = ({
     <div>
       <div className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground">
         <GitBranch className="size-4 text-muted" />
-        Approval workflow · {steps.length} step{steps.length > 1 ? "s" : ""}
+        审批工作流 · {steps.length} 步骤{steps.length > 1 ? "s" : ""}
       </div>
       <div className="flex flex-col gap-3">
         {steps.map((step, idx) => (
@@ -137,20 +137,20 @@ const ApprovalWorkflow = ({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-semibold tracking-wide text-muted">
-                  STEP {idx + 1}
+                  步骤 {idx + 1}
                 </span>
                 {isPending && (
                   <Badge variant="warning">
                     <Clock className="mr-1 size-3" />
-                    Awaiting
+                    等待中
                   </Badge>
                 )}
               </div>
               <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
                 <ListChecks className="size-3.5" />
                 {step.requiredApprovals <= 1
-                  ? "any one approves"
-                  : `${step.requiredApprovals} approvals required`}
+                  ? "任意一人批准"
+                  : `需要 ${step.requiredApprovals} 个审批`}
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {step.approvers.map((approver) => (
@@ -158,7 +158,7 @@ const ApprovalWorkflow = ({
                 ))}
               </div>
               {isPending && (
-                <p className="mt-2.5 text-xs text-muted">Waiting on the approvers above.</p>
+                <p className="mt-2.5 text-xs text-muted">正在等待上述审批人审批。</p>
               )}
             </div>
           </div>
@@ -264,7 +264,7 @@ export const RequestAccessSheet = ({
       {
         onSuccess: () => {
           createNotification({
-            text: isCredentialRequest ? "Credential request canceled" : "Access request canceled",
+            text: isCredentialRequest ? "凭据请求已取消" : "访问请求已取消",
             type: "success"
           });
           handleOpenChange(false);
@@ -280,7 +280,7 @@ export const RequestAccessSheet = ({
       {
         onSuccess: () => {
           createNotification({
-            text: "Access granted. The approvers you skipped have been notified.",
+            text: "已授予访问权限。您跳过的审批人已收到通知。",
             type: "success"
           });
           setBypassReason("");
@@ -372,13 +372,13 @@ export const RequestAccessSheet = ({
               isPending={cancelRequest.isPending}
               onClick={onCancelRequest}
             >
-              Cancel Request
+              取消请求
             </Button>
           )
         ) : (
           <>
             <Button type="button" variant="ghost" onClick={() => handleOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -401,8 +401,8 @@ export const RequestAccessSheet = ({
               <Clock className="size-4 shrink-0 text-warning" />
               <p className="text-sm text-foreground">
                 {isCredentialRequest
-                  ? "Your credential request is awaiting approval."
-                  : "Your access request is awaiting approval."}
+                  ? "您的凭据请求正在等待审批。"
+                  : "您的访问请求正在等待审批。"}
               </p>
             </div>
             <ApprovalWorkflow accountId={account?.id} isPending accessType={accessType} />
@@ -411,27 +411,25 @@ export const RequestAccessSheet = ({
                 <CardHeader className="border-b">
                   <CardTitle className="text-base">
                     <ShieldAlert className="size-4 shrink-0 text-danger" />
-                    Break glass
+                    紧急访问
                   </CardTitle>
                   <CardDescription>
-                    Grant yourself access now without waiting for an approver. Use this only in an
-                    emergency: the approvers above are notified immediately and the reason you give
-                    is recorded in the audit log.
+                    立即为自己授予访问权限，无需等待审批人。仅限紧急情况使用：系统将立即通知上述审批人，并将您填写的原因记录在审计日志中。
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                   <Field>
                     <FieldLabel>
-                      Reason <span className="text-danger">*</span>
+                      原因 <span className="text-danger">*</span>
                     </FieldLabel>
                     <FieldContent>
                       <TextArea
                         rows={3}
                         value={bypassReason}
                         onChange={(e) => setBypassReason(e.target.value)}
-                        placeholder="Why can this not wait for an approver?"
+                        placeholder="为什么无法等待审批人审批？"
                       />
-                      <FieldDescription>At least 10 characters.</FieldDescription>
+                      <FieldDescription>至少 10 个字符。</FieldDescription>
                     </FieldContent>
                   </Field>
                   <Button
@@ -441,7 +439,7 @@ export const RequestAccessSheet = ({
                     isPending={breakGlass.isPending}
                     onClick={onBreakGlass}
                   >
-                    Break glass
+                    紧急访问
                   </Button>
                 </CardContent>
               </Card>
@@ -453,20 +451,17 @@ export const RequestAccessSheet = ({
               {isCredentialRequest ? (
                 <Alert variant="warning">
                   <KeyRound />
-                  <AlertTitle>You are requesting the stored credential</AlertTitle>
+                  <AlertTitle>您正在请求已存储的凭据</AlertTitle>
                   <AlertDescription>
-                    Once approved you can read this account&apos;s password or key directly. That
-                    happens outside a session, so nothing is recorded, and a credential you copy
-                    stays valid until the account is rotated.
+                    批准后，您可以直接读取此账户的密码或密钥。该操作在会话之外进行，因此不会被录制，且您复制的凭据在账户轮换前将一直有效。
                   </AlertDescription>
                 </Alert>
               ) : (
                 <Alert variant="info">
                   <Rocket />
-                  <AlertTitle>You are requesting session access</AlertTitle>
+                  <AlertTitle>您正在请求会话访问权限</AlertTitle>
                   <AlertDescription>
-                    Once approved you can launch sessions on this account. The credential is
-                    injected for you and never shown, and the session is recorded.
+                    批准后，您可以在此账户上发起会话。凭据将自动为您注入且永不显示，整个会话也会被录制。
                   </AlertDescription>
                 </Alert>
               )}
@@ -476,7 +471,7 @@ export const RequestAccessSheet = ({
                 render={({ field, fieldState }) => (
                   <Field>
                     <FieldLabel>
-                      Reason{" "}
+                      原因{" "}
                       {(requireReason || breakGlassOnSubmit) && (
                         <span className="text-danger">*</span>
                       )}
@@ -487,15 +482,15 @@ export const RequestAccessSheet = ({
                         rows={4}
                         placeholder={
                           isCredentialRequest
-                            ? "Why do you need this account's credentials?"
-                            : "What are you working on?"
+                            ? "您为什么需要此账户的凭据？"
+                            : "您正在开展什么工作？"
                         }
                         isError={!!fieldState.error}
                       />
                       <FieldDescription>
                         {breakGlassOnSubmit
-                          ? "Sent to the approvers you skip and recorded in audit logs."
-                          : "Will be visible to approvers and recorded in audit logs."}
+                          ? "将发送给您跳过的审批人，并记录在审计日志中。"
+                          : "将对审批人可见，并记录在审计日志中。"}
                       </FieldDescription>
                       <FieldError>{fieldState.error?.message}</FieldError>
                     </FieldContent>
@@ -508,7 +503,7 @@ export const RequestAccessSheet = ({
                 render={({ field }) => (
                   <Field>
                     <FieldLabel>
-                      {isCredentialRequest ? "How long you need it" : "Requested duration"}
+                      {isCredentialRequest ? "您需要使用的时长" : "请求的持续时间"}
                     </FieldLabel>
                     <FieldContent>
                       <Select value={field.value} onValueChange={field.onChange}>
@@ -525,10 +520,10 @@ export const RequestAccessSheet = ({
                       </Select>
                       <FieldDescription>
                         {isCredentialRequest
-                          ? "How long you can reveal the credential for."
-                          : "How long you can launch sessions for once approved."}
+                          ? "您可以显示凭据的时长。"
+                          : "获批后可启动会话的有效时长。"}
                         {maxAccessDurationSeconds !== null &&
-                          ` This account allows up to ${formatAccessDurationLimit(maxAccessDurationSeconds)}.`}
+                          `此账户最多允许 ${formatAccessDurationLimit(maxAccessDurationSeconds)}。`}
                       </FieldDescription>
                     </FieldContent>
                   </Field>
@@ -537,10 +532,9 @@ export const RequestAccessSheet = ({
               {!breakGlassOnSubmit && approverData?.autoApprovalOnly && (
                 <Alert variant="warning">
                   <ShieldAlert />
-                  <AlertTitle>No one will review this request</AlertTitle>
+                  <AlertTitle>将无人审核此请求</AlertTitle>
                   <AlertDescription>
-                    This folder has no approvers. Your request is approved only if it passes an
-                    auto-approval rule when you submit it. Otherwise it&apos;s rejected immediately.
+                    此文件夹没有审批人。仅当您的请求在提交时通过自动审批规则才会被批准，否则将被立即拒绝。
                   </AlertDescription>
                 </Alert>
               )}
@@ -557,11 +551,10 @@ export const RequestAccessSheet = ({
                     <FieldContent>
                       <FieldTitle className="flex items-center gap-2">
                         <Laptop className="size-4 shrink-0 text-product-pam" />
-                        Device Check
+                        设备检查
                       </FieldTitle>
                       <FieldDescription>
-                        Requests for this account must come from a device that passes the posture
-                        checks.
+                        对此账户的请求必须来自通过安全态势检查的设备。
                       </FieldDescription>
                     </FieldContent>
                     <DeviceVerification
@@ -583,12 +576,12 @@ export const RequestAccessSheet = ({
                     <FieldContent>
                       <FieldTitle className="flex items-center gap-2">
                         <ShieldAlert className="size-4 shrink-0 text-danger" />
-                        Break Glass
+                        紧急访问
                       </FieldTitle>
                       <FieldDescription>
                         {isBreakGlassOnly
-                          ? "Required here. The folder has no approvers. Auto-approval is off for this account. Every use is audited."
-                          : "Grant now, skipping the approvers. Every use is audited."}
+                          ? "此处为必填项。该文件夹没有审批人。此账户已关闭自动审批。每次使用均会记录审计。"
+                          : "立即授予，跳过审批人。每次使用均会被审计。"}
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

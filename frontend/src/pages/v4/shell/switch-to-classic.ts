@@ -13,8 +13,8 @@ export const useSwitchToClassic = () => {
     if (!setV4Preference(false, { source, orgId: organization.id })) {
       toast({
         tone: "bad",
-        title: "Couldn't switch to classic UI",
-        description: "This browser blocked saving the setting."
+        title: "无法切换到经典 UI",
+        description: "此浏览器阻止了保存该设置。"
       });
       return;
     }

@@ -10,7 +10,7 @@ export const ConvexSyncReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Deployment</DetailLabel>
+      <DetailLabel>部署</DetailLabel>
       <DetailValue>{deploymentName}</DetailValue>
     </Detail>
   );

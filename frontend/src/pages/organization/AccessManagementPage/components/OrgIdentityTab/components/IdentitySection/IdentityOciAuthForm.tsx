@@ -42,10 +42,10 @@ const buildSchema = (maxAccessTokenTTL: number) =>
       tenancyOcid: z
         .string()
         .trim()
-        .min(1, "Tenancy OCID cannot be empty.")
+        .min(1, "Tenancy OCID 不能为空。")
         .refine(
           (val) => /^ocid1\.tenancy\.oc1\..+$/.test(val),
-          "Invalid Tenancy OCID format. Must start with ocid1.tenancy.oc1."
+          "无效的 Tenancy OCID 格式。必须以 ocid1.tenancy.oc1. 开头。"
         ),
       allowedUsernames: z.string().optional(),
       accessTokenTTL: accessTokenTtlSchema(maxAccessTokenTTL, "Access Token TTL"),
@@ -178,7 +178,7 @@ export const IdentityOciAuthForm = ({
     handlePopUpToggle("identityAuthMethod", false);
 
     createNotification({
-      text: `Successfully ${isUpdate ? "updated" : "configured"} auth method`,
+      text: `已成功 ${isUpdate ? "updated" : "configured"} 认证方式`,
       type: "success"
     });
     reset();
@@ -197,8 +197,8 @@ export const IdentityOciAuthForm = ({
     >
       <Tabs value={tabValue} onValueChange={(value) => setTabValue(value as IdentityFormTab)}>
         <TabsList variant={scopeVariant}>
-          <TabsTrigger value={IdentityFormTab.Configuration}>Configuration</TabsTrigger>
-          <TabsTrigger value={IdentityFormTab.Advanced}>Advanced</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Configuration}>配置</TabsTrigger>
+          <TabsTrigger value={IdentityFormTab.Advanced}>高级</TabsTrigger>
         </TabsList>
         <TabsContent value={IdentityFormTab.Configuration}>
           <FieldGroup>
@@ -207,7 +207,7 @@ export const IdentityOciAuthForm = ({
               name="tenancyOcid"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="tenancyOcid">Tenancy OCID</FieldLabel>
+                  <FieldLabel htmlFor="tenancyOcid">租户 OCID</FieldLabel>
                   <Input
                     {...field}
                     id="tenancyOcid"
@@ -223,7 +223,7 @@ export const IdentityOciAuthForm = ({
               name="allowedUsernames"
               render={({ field, fieldState: { error } }) => (
                 <Field>
-                  <FieldLabel htmlFor="allowedUsernames">Allowed Usernames (optional)</FieldLabel>
+                  <FieldLabel htmlFor="allowedUsernames">允许的用户名（可选）</FieldLabel>
                   <Input
                     {...field}
                     id="allowedUsernames"
@@ -243,7 +243,7 @@ export const IdentityOciAuthForm = ({
             <TrustedIpsField
               control={control}
               name="accessTokenTrustedIps"
-              label="Access Token Trusted IPs"
+              label="访问令牌可信 IP"
               isAllowed={Boolean(subscription?.ipAllowlisting)}
               onUpgradeRequired={() =>
                 handlePopUpOpen("upgradePlan", { featureName: "IP allowlisting" })

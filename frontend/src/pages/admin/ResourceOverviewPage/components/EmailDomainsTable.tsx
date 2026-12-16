@@ -58,7 +58,7 @@ import { V3TableEmptyState, V3TableSkeleton } from "@app/pages/admin/components/
 
 const AddEmailDomainSchema = z.object({
   organization: z.object({ id: z.string(), name: z.string() }),
-  domain: z.string().trim().toLowerCase().min(1, "Domain is required")
+  domain: z.string().trim().toLowerCase().min(1, "域名为必填项")
 });
 
 type AddEmailDomainFormData = z.infer<typeof AddEmailDomainSchema>;
@@ -93,13 +93,13 @@ const AddEmailDomainContent = ({ onClose }: { onClose: () => void }) => {
     try {
       await createEmailDomain.mutateAsync({ orgId: organization.id, domain });
       createNotification({
-        text: "Email domain added successfully",
+        text: "邮箱域名添加成功",
         type: "success"
       });
       onClose();
     } catch (err) {
       createNotification({
-        text: getApiErrorMessage(err) || "Failed to add email domain",
+        text: getApiErrorMessage(err) || "添加邮箱域名失败",
         type: "error"
       });
     }
@@ -112,7 +112,7 @@ const AddEmailDomainContent = ({ onClose }: { onClose: () => void }) => {
         name="organization"
         render={({ field, fieldState: { error } }) => (
           <Field>
-            <FieldLabel htmlFor={organizationSelectId}>Organization</FieldLabel>
+            <FieldLabel htmlFor={organizationSelectId}>组织</FieldLabel>
             <Combobox<OrganizationOption>
               id={organizationSelectId}
               isLoading={searchOrgFilter !== debouncedSearchTerm || isPending}
@@ -123,8 +123,8 @@ const AddEmailDomainContent = ({ onClose }: { onClose: () => void }) => {
               value={field.value ?? null}
               onValueChange={field.onChange}
               onClear={() => field.onChange(undefined)}
-              placeholder="Select organization..."
-              searchPlaceholder="Search organizations..."
+              placeholder="选择组织..."
+              searchPlaceholder="搜索组织..."
               searchAriaLabel="Search organizations"
               shouldFilter={false}
               includeMissingSelectedOptions
@@ -143,7 +143,7 @@ const AddEmailDomainContent = ({ onClose }: { onClose: () => void }) => {
         name="domain"
         render={({ field }) => (
           <Field>
-            <FieldLabel htmlFor="verified-email-domain">Domain</FieldLabel>
+            <FieldLabel htmlFor="verified-email-domain">域名</FieldLabel>
             <Input
               id="verified-email-domain"
               placeholder="company.com"
@@ -156,10 +156,10 @@ const AddEmailDomainContent = ({ onClose }: { onClose: () => void }) => {
       />
       <DialogFooter>
         <Button variant="ghost" type="button" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button variant="neutral" type="submit" isPending={isSubmitting}>
-          Add domain
+          添加域名
         </Button>
       </DialogFooter>
     </form>
@@ -177,7 +177,7 @@ const AddEmailDomainModal = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader className="text-left">
-          <DialogTitle>Add Verified Email Domain</DialogTitle>
+          <DialogTitle>添加已验证的邮箱域名</DialogTitle>
         </DialogHeader>
         <AddEmailDomainContent onClose={() => onOpenChange(false)} />
       </DialogContent>
@@ -225,19 +225,19 @@ export const EmailDomainsTable = () => {
       emailDomainId: string;
     };
     await deleteEmailDomain(emailDomainId);
-    createNotification({ text: "Email domain deleted", type: "success" });
+    createNotification({ text: "邮箱域名已删除", type: "success" });
     handlePopUpClose("deleteEmailDomain");
   };
 
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Email Domains</CardTitle>
-        <CardDescription>Manage verified email domains across your instance.</CardDescription>
+        <CardTitle>邮箱域名</CardTitle>
+        <CardDescription>管理整个实例中已验证的电子邮件域名。</CardDescription>
         <CardAction>
           <Button variant="neutral" onClick={() => handlePopUpOpen("addEmailDomain")}>
             <PlusIcon />
-            Add Domain
+            添加域名
           </Button>
         </CardAction>
       </CardHeader>
@@ -247,10 +247,10 @@ export const EmailDomainsTable = () => {
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupInput
-            aria-label="Search email domains"
+            aria-label="搜索邮箱域名"
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
-            placeholder="Search by domain or organization name..."
+            placeholder="按域名或组织名称搜索..."
           />
         </InputGroup>
         <div className="mt-4">
@@ -258,9 +258,9 @@ export const EmailDomainsTable = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-1/3">Domain</TableHead>
-                  <TableHead className="w-1/3">Organization</TableHead>
-                  <TableHead className="w-1/6">Status</TableHead>
+                  <TableHead className="w-1/3">域名</TableHead>
+                  <TableHead className="w-1/3">组织</TableHead>
+                  <TableHead className="w-1/6">状态</TableHead>
                   <TableHead variant="action" />
                 </TableRow>
               </TableHeader>
@@ -284,7 +284,7 @@ export const EmailDomainsTable = () => {
                         <div className="flex justify-end">
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <IconButton aria-label="Options" size="xs" variant="ghost">
+                              <IconButton aria-label="选项" size="xs" variant="ghost">
                                 <EllipsisVerticalIcon />
                               </IconButton>
                             </DropdownMenuTrigger>
@@ -298,7 +298,7 @@ export const EmailDomainsTable = () => {
                                 }
                               >
                                 <Trash2Icon />
-                                Delete Domain
+                                删除域名
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -310,7 +310,7 @@ export const EmailDomainsTable = () => {
             </Table>
           )}
           {!isPending && isEmpty && (
-            <V3TableEmptyState title="No email domains found" icon={GlobeIcon} />
+            <V3TableEmptyState title="未找到邮箱域名" icon={GlobeIcon} />
           )}
           {!isPending && totalCount > 0 && (
             <Pagination
@@ -326,9 +326,7 @@ export const EmailDomainsTable = () => {
       <ConfirmActionDialog
         isOpen={popUp.deleteEmailDomain.isOpen}
         confirmationKey="delete"
-        title={`Are you sure you want to delete domain ${
-          (popUp?.deleteEmailDomain?.data as { domain: string })?.domain || ""
-        }?`}
+        title={`确定要删除域名 ${(popUp?.deleteEmailDomain?.data as { domain: string })?.domain || ""} 吗？`}
         onOpenChange={(isOpen) => handlePopUpToggle("deleteEmailDomain", isOpen)}
         onConfirm={handleDelete}
       />

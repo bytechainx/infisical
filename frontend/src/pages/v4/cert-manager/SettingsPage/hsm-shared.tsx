@@ -24,15 +24,15 @@ export const nameSchema = slugSchema({ min: 1, max: 32, field: "Name" });
 export const descriptionSchema = z
   .string()
   .trim()
-  .max(256, "Use 256 characters or fewer")
+  .max(256, "请使用不超过 256 个字符")
   .optional();
-export const routeSchema = z.string().min(1, "Pick a gateway that can reach your HSM");
+export const routeSchema = z.string().min(1, "选择一个可访问您 HSM 的网关");
 export const slotLabelSchema = z
   .string()
-  .min(1, "Enter the slot label")
-  .max(128, "Use 128 characters or fewer");
-export const pinSchema = z.string().min(1, "Enter the PIN").max(512, "Use 512 characters or fewer");
-export const keyPrefixSchema = z.string().trim().max(64, "Use 64 characters or fewer").optional();
+  .min(1, "输入槽位标签")
+  .max(128, "最多使用 128 个字符");
+export const pinSchema = z.string().min(1, "输入 PIN 码").max(512, "最多使用 512 个字符");
+export const keyPrefixSchema = z.string().trim().max(64, "请使用不超过 64 个字符").optional();
 
 const ROUND_TRIP_FAILURE = /^Test round trip failed \(([a-z0-9_]+)\): (.+)$/s;
 
@@ -112,13 +112,13 @@ export const HsmRoutePicker = ({
   return (
     <Combobox
       id={id}
-      label="Gateway"
+      label="网关"
       value={value}
       disabled={isPending}
       invalid={invalid}
-      placeholder="Select a gateway or gateway pool"
-      searchPlaceholder="Search gateways"
-      emptyText={plan.requireGatewayPools ? "No gateway pools yet" : "No gateways yet"}
+      placeholder="选择网关或网关池"
+      searchPlaceholder="搜索网关"
+      emptyText={plan.requireGatewayPools ? "暂无网关池" : "暂无网关"}
       footer={setUpAction}
       options={gatewayRouteOptions({
         pools,
@@ -138,7 +138,7 @@ export const NoHsmRouteNotice = ({ orgId, plan }: { orgId: string; plan: HsmPlan
     return (
       <Alert
         tone="info"
-        title="No gateway pools exist yet"
+        title="尚未创建任何网关池"
         actions={
           <Button variant="link" asChild>
             <Link
@@ -146,13 +146,12 @@ export const NoHsmRouteNotice = ({ orgId, plan }: { orgId: string; plan: HsmPlan
                 orgHref(orgId, "/networking?selectedTab=gateways&gatewayView=gateway-pools")
               )}
             >
-              Create a pool in Networking
+              在网络中创建池
             </Link>
           </Button>
         }
       >
-        Your organization requires HSM connectors to use a gateway pool. Add gateways with PKCS#11
-        support to a pool, then come back to select it.
+        您的组织要求 HSM 连接器使用网关池。请将支持 PKCS#11 的网关添加到网关池中，然后返回选择。
       </Alert>
     );
   return (
@@ -160,13 +159,12 @@ export const NoHsmRouteNotice = ({ orgId, plan }: { orgId: string; plan: HsmPlan
       tone="info"
       title={
         <>
-          No gateways can reach an HSM yet{" "}
+          尚无网关可访问 HSM{" "}
           <DocumentationLink href={HSM_DOCS_URL} subject="HSM connectors" />
         </>
       }
     >
-      A gateway with PKCS#11 support must run on a machine that can reach your HSM. Someone with
-      network and infrastructure access sets this up.
+      支持 PKCS#11 的网关必须运行在可访问您 HSM 的机器上。这需要由具备网络和基础设施访问权限的人员进行配置。
     </Alert>
   );
 };

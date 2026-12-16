@@ -15,11 +15,11 @@ export const SignUpInvitePage = () => {
       <AuthPage
         variant="focused"
         pageTitle="Invalid Invitation"
-        title="This invitation isn't valid"
-        description="Ask your organization administrator to send you a new invitation."
+        title="此邀请无效"
+        description="请联系您的组织管理员向您发送新的邀请。"
       >
         <Button asChild variant="outline" size="lg" className="w-full">
-          <Link to={v4Path("/login")}>Back to login</Link>
+          <Link to={v4Path("/login")}>返回登录</Link>
         </Button>
       </AuthPage>
     );

@@ -18,11 +18,11 @@ export const AssumePrivilegeModeBanner = () => {
     <div className="flex w-full shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-l-2 border-info/20 border-l-info bg-info/5 px-4 py-2 text-foreground">
       <Info className="mt-1 size-4 shrink-0 self-start text-info" />
       <div className="min-w-0 flex-1 basis-64">
-        <div className="mb-0.5 text-xs font-medium text-info">Assumed privileges</div>
+        <div className="mb-0.5 text-xs font-medium text-info">已代入的权限</div>
         <span className="min-w-0 text-sm [overflow-wrap:anywhere]">
-          You are currently viewing the project with privileges of{" "}
+          您当前正在以以下角色的权限查看此项目：{" "}
           <b>
-            {assumedPrivilegeDetails.actorType === ActorType.IDENTITY ? "identity" : "user"}{" "}
+            {assumedPrivilegeDetails.actorType === ActorType.IDENTITY ? "身份" : "用户"}{" "}
             {assumedPrivilegeDetails.actorName || assumedPrivilegeDetails.actorEmail}
           </b>
         </span>
@@ -49,7 +49,7 @@ export const AssumePrivilegeModeBanner = () => {
           );
         }}
       >
-        Click to exit
+        点击退出
       </Button>
     </div>
   );

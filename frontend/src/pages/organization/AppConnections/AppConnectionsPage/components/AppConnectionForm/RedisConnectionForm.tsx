@@ -83,21 +83,20 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field className="mb-4">
               <FieldLabel>
-                Method
+                方式
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Info />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-sm">
-                    The method you would like to use to connect with{" "}
-                    {APP_CONNECTION_MAP[AppConnection.Redis].name}. This field cannot be changed
-                    after creation.
+                    你想要使用的连接方式{" "}
+                    {APP_CONNECTION_MAP[AppConnection.Redis].name}。此字段创建后无法更改。
                   </TooltipContent>
                 </Tooltip>
               </FieldLabel>
               <Select disabled={isUpdate} value={value} onValueChange={(val) => onChange(val)}>
                 <SelectTrigger className="w-full" isError={Boolean(error?.message)}>
-                  <SelectValue placeholder="Select a method..." />
+                  <SelectValue placeholder="选择连接方式..." />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {Object.values(RedisConnectionMethod).map((method) => (
@@ -118,8 +117,8 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
           className="mb-4"
         >
           <TabsList variant={scopeVariant}>
-            <TabsTrigger value={CONFIGURATION_TAB}>Configuration</TabsTrigger>
-            <TabsTrigger value={SSL_TAB}>SSL ({sslEnabled ? "Enabled" : "Disabled"})</TabsTrigger>
+            <TabsTrigger value={CONFIGURATION_TAB}>配置</TabsTrigger>
+            <TabsTrigger value={SSL_TAB}>SSL ({sslEnabled ? "已启用" : "已禁用"})</TabsTrigger>
           </TabsList>
           <TabsContent value={CONFIGURATION_TAB}>
             <div className="flex items-start gap-2">
@@ -128,7 +127,7 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="redis-host">Host</FieldLabel>
+                    <FieldLabel htmlFor="redis-host">主机</FieldLabel>
                     <Input id="redis-host" {...field} isError={Boolean(error?.message)} />
                     <FieldError errors={[error]} />
                   </Field>
@@ -139,7 +138,7 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="w-28">
-                    <FieldLabel htmlFor="redis-port">Port</FieldLabel>
+                    <FieldLabel htmlFor="redis-port">端口</FieldLabel>
                     <Input
                       id="redis-port"
                       type="number"
@@ -157,7 +156,7 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="redis-username">Username</FieldLabel>
+                    <FieldLabel htmlFor="redis-username">用户名</FieldLabel>
                     <Input id="redis-username" {...field} isError={Boolean(error?.message)} />
                     <FieldError errors={[error]} />
                   </Field>
@@ -168,7 +167,7 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 control={control}
                 render={({ field: { value, onChange }, fieldState: { error } }) => (
                   <Field className="flex-1">
-                    <FieldLabel htmlFor="app-connection-redis-password">Password</FieldLabel>
+                    <FieldLabel htmlFor="app-connection-redis-password">密码</FieldLabel>
                     <SecretInput
                       aria-describedby={error ? "app-connection-redis-password-error" : undefined}
                       id="app-connection-redis-password"
@@ -190,7 +189,7 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field className="mb-4">
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-enabled">Enable SSL</Label>
+                      <Label htmlFor="ssl-enabled">启用 SSL</Label>
                     </FieldContent>
                     <Toggle
                       aria-invalid={Boolean(error)}
@@ -210,7 +209,7 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
               render={({ field, fieldState: { error } }) => (
                 <Field className={sslEnabled ? "mb-4" : "mb-4 opacity-50"}>
                   <FieldLabel htmlFor="ssl-certificate">
-                    SSL Certificate <span className="text-muted">(optional)</span>
+                    SSL 证书 <span className="text-muted">（可选）</span>
                   </FieldLabel>
                   <TextArea
                     id="ssl-certificate"
@@ -230,10 +229,9 @@ export const RedisConnectionForm = ({ appConnection, onSubmit }: Props) => {
                 <Field className={sslEnabled ? undefined : "opacity-50"}>
                   <Field orientation="horizontal">
                     <FieldContent>
-                      <Label htmlFor="ssl-reject-unauthorized">Reject Unauthorized</Label>
+                      <Label htmlFor="ssl-reject-unauthorized">拒绝未授权</Label>
                       <FieldDescription>
-                        If enabled, Infisical will only connect to the server if it has a valid,
-                        trusted SSL certificate.
+                        启用后，仅当服务器拥有有效且受信任的 SSL 证书时，Infisical 才会连接。
                       </FieldDescription>
                     </FieldContent>
                     <Toggle

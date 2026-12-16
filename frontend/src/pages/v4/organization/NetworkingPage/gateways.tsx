@@ -66,14 +66,14 @@ const Enforcement = ({ onUpgrade }: { onUpgrade: () => void }) => {
     <Card
       title={
         <Inline gap={8} align="center">
-          Require gateway pools
-          {required && <Badge tone="ok">Active</Badge>}
+          需要网关池
+          {required && <Badge tone="ok">启用</Badge>}
         </Inline>
       }
-      description="Resources connect only through a gateway pool, not an individual gateway. Resources already using an individual gateway keep working."
+      description="资源仅通过网关池连接，而非单个网关。已在使用单个网关的资源将继续正常运行。"
       action={
         <Switch
-          aria-label="Require gateway pools"
+          aria-label="需要网关池"
           checked={required}
           disabled={!canEdit || update.isPending}
           title={canEdit ? undefined : RESTRICTED}
@@ -86,8 +86,8 @@ const Enforcement = ({ onUpgrade }: { onUpgrade: () => void }) => {
             toast({
               tone: "ok",
               title: next
-                ? "Resources in this organization now require a gateway pool"
-                : "Resources in this organization can now use individual gateways"
+                ? "此组织中的资源现需使用网关池"
+                : "此组织中的资源现可使用独立网关"
             });
           }}
         />
@@ -164,7 +164,7 @@ export const GatewaysPanel = ({
   const columns: DataTableColumn<TGatewayV2>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       sortable: true,
       primary: true,
       grow: true,
@@ -179,7 +179,7 @@ export const GatewaysPanel = ({
       ? [
           {
             id: "pools",
-            header: "Pools",
+            header: "资源池",
             width: 240,
             dropFirst: true,
             render: (gateway: TGatewayV2) => {
@@ -206,7 +206,7 @@ export const GatewaysPanel = ({
       : []),
     {
       id: "connected",
-      header: "Connected",
+      header: "已连接",
       sortable: true,
       width: 140,
       dropFirst: true,
@@ -217,7 +217,7 @@ export const GatewaysPanel = ({
     },
     {
       id: "version",
-      header: "CLI version",
+      header: "CLI 版本",
       width: 184,
       dropFirst: true,
       text: gatewayCliVersionText,
@@ -225,7 +225,7 @@ export const GatewaysPanel = ({
     },
     {
       id: "health",
-      header: "Health check",
+      header: "健康检查",
       width: 160,
       render: (gateway) => (
         <GatewayHealthCell
@@ -240,7 +240,7 @@ export const GatewaysPanel = ({
   return (
     <Stack gap={24}>
       <FilterBar
-        label={isPools ? "Gateway pool filters" : "Gateway filters"}
+        label={isPools ? "网关池筛选器" : "网关筛选器"}
         editor="batched"
         fields={[]}
         value={[]}
@@ -248,8 +248,8 @@ export const GatewaysPanel = ({
         search={
           <Input
             icon="search"
-            aria-label={isPools ? "Search gateway pools" : "Search gateways"}
-            placeholder={isPools ? "Search pools" : "Search gateways"}
+            aria-label={isPools ? "搜索网关池" : "搜索网关"}
+            placeholder={isPools ? "搜索池" : "搜索网关"}
             slashShortcut
             value={isPools ? poolSearch : list.search}
             onChange={(event) =>
@@ -260,12 +260,12 @@ export const GatewaysPanel = ({
         actions={
           <Tabs
             variant="segmented"
-            label="Gateway view"
+            label="网关视图"
             value={view}
             onChange={(value) => onViewChange(value as GatewayView)}
             tabs={[
-              { value: "all-gateways", label: "All gateways", content: null },
-              { value: "gateway-pools", label: "Gateway pools", content: null }
+              { value: "all-gateways", label: "所有网关", content: null },
+              { value: "gateway-pools", label: "网关池", content: null }
             ]}
           />
         }
@@ -278,7 +278,7 @@ export const GatewaysPanel = ({
         />
       ) : (
         <DataTable
-          label="Gateways"
+          label="网关"
           rows={list.pageRows}
           loading={isPending}
           columns={columns}
@@ -290,7 +290,7 @@ export const GatewaysPanel = ({
           rowActions={{
             inline: [
               {
-                label: "Trigger health check",
+                label: "触发健康检查",
                 icon: HeartPulseIcon,
                 disabledReason: (gateway) =>
                   isGatewayRegistered(gateway) ? undefined : "This gateway is not registered yet",
@@ -303,18 +303,18 @@ export const GatewaysPanel = ({
                 <DropdownMenuItem
                   onSelect={async () => {
                     if (await copyText(gateway.id))
-                      toast({ tone: "neutral", title: "Gateway ID copied to clipboard" });
+                      toast({ tone: "neutral", title: "网关 ID 已复制到剪贴板" });
                   }}
                 >
                   <Icon name="copy" />
-                  Copy ID
+                  复制 ID
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   disabledReason={canEdit ? undefined : RESTRICTED}
                   onSelect={() => setRenaming(gateway)}
                 >
                   <Icon name="pencil" />
-                  Rename gateway
+                  重命名网关
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -323,7 +323,7 @@ export const GatewaysPanel = ({
                   onSelect={() => setDeleting(gateway)}
                 >
                   <Icon name="trash" />
-                  Delete gateway
+                  删除网关
                 </DropdownMenuItem>
               </>
             )
@@ -332,7 +332,7 @@ export const GatewaysPanel = ({
             gateways.length ? (
               <NoResultsState onClear={() => list.setSearch("")} />
             ) : (
-              <EmptyState size="sm" icon="server" title="No gateways yet" />
+              <EmptyState size="sm" icon="server" title="暂无网关" />
             )
           }
         />
@@ -341,8 +341,8 @@ export const GatewaysPanel = ({
       <NameDialog
         open={dialog === "gateway"}
         onOpenChange={(open) => !open && onDialogChange(undefined)}
-        title="Create gateway"
-        description="Create a gateway to securely proxy Infisical traffic into your infrastructure."
+        title="创建网关"
+        description="创建网关，将 Infisical 流量安全代理至您的基础设施。"
         placeholder="prod-us-east"
         submitLabel="Create gateway"
         taken={gateways.map((gateway) => gateway.name)}
@@ -360,40 +360,40 @@ export const GatewaysPanel = ({
       <NameDialog
         open={dialog === "pool"}
         onOpenChange={(open) => !open && onDialogChange(undefined)}
-        title="Create gateway pool"
-        description="Group gateways for high availability and automatic failover."
+        title="创建网关池"
+        description="将网关分组以实现高可用性和自动故障转移。"
         placeholder="us-primary"
         submitLabel="Create pool"
         taken={pools.map((pool) => pool.name)}
         onSubmit={async (name) => {
           await createPool.mutateAsync({ name });
-          toast({ tone: "ok", title: `Pool "${name}" created` });
+          toast({ tone: "ok", title: `已创建池“${name}”` });
         }}
       />
       <NameDialog
         open={Boolean(renaming)}
         onOpenChange={(open) => !open && setRenaming(undefined)}
-        title="Rename gateway"
+        title="重命名网关"
         initialName={renaming?.name}
         placeholder="prod-us-east"
         submitLabel="Save changes"
         onSubmit={async (name) => {
           if (!renaming) return;
           await updateGateway.mutateAsync({ gatewayId: renaming.id, name });
-          toast({ tone: "ok", title: "Gateway renamed" });
+          toast({ tone: "ok", title: "网关已重命名" });
         }}
       />
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(undefined)}
-        title={`Delete ${deleting?.name ?? "gateway"}?`}
-        description="This permanently removes the gateway from your organization and cannot be undone."
-        confirmText="delete"
+        title={`删除 ${deleting?.name ?? "gateway"}？`}
+        description="此操作将从您的组织中永久移除该网关，且无法撤销。"
+        confirmText="删除"
         action="Delete gateway"
         onConfirm={async () => {
           if (!deleting) return;
           await deleteGateway.mutateAsync(deleting.id);
-          toast({ tone: "ok", title: "Successfully deleted gateway" });
+          toast({ tone: "ok", title: "网关删除成功" });
         }}
       />
       <PoolSheet

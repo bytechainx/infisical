@@ -101,7 +101,7 @@ export const OrgOnboardingPage = () => {
     : [OnboardingSection.ProductSelect, OnboardingSection.Complete];
   const progress = postAuthSteps.includes(section) ? (
     <ProgressSteps
-      label="Set up your organization"
+      label="配置您的组织"
       steps={postAuthSteps.map((step) => STEP_LABELS[step] ?? step)}
       current={postAuthSteps.indexOf(section)}
     />
@@ -171,7 +171,7 @@ export const OrgOnboardingPage = () => {
           />
         );
       default:
-        return <Loader size="page" label="Loading your account" className="flex-1" />;
+        return <Loader size="page" label="正在加载您的账户" className="flex-1" />;
     }
   };
 

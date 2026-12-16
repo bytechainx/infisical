@@ -82,7 +82,7 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
   const columns: DataTableColumn<TSigner>[] = [
     {
       id: "name",
-      header: "Name",
+      header: "名称",
       primary: true,
       grow: true,
       minWidth: 200,
@@ -92,20 +92,20 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "status",
-      header: "Status",
+      header: "状态",
       width: 120,
       render: (signer) => <SignerStatusBadge signer={signer} />
     },
     {
       id: "commonName",
-      header: "Certificate CN",
+      header: "证书 CN",
       width: 220,
       render: (signer) => signer.certificateCommonName ?? "None",
       text: (signer) => signer.certificateCommonName ?? "None"
     },
     {
       id: "expiry",
-      header: "Certificate expiry",
+      header: "证书到期时间",
       width: 160,
       render: (signer) =>
         signer.certificateNotAfter ? dateOnly(signer.certificateNotAfter) : "None",
@@ -113,7 +113,7 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
     },
     {
       id: "lastSigned",
-      header: "Last signed",
+      header: "上次签名",
       width: 170,
       render: (signer) => (signer.lastSignedAt ? dateTime(signer.lastSignedAt) : "Never"),
       text: (signer) => (signer.lastSignedAt ? dateTime(signer.lastSignedAt) : "Never")
@@ -124,11 +124,11 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
     <EmptyState
       size="sm"
       icon="pen-nib"
-      title="No signers yet"
-      description="Create a signer to start signing artifacts."
+      title="暂无签名者"
+      description="创建签名者以开始对制品进行签名。"
       actions={
         <Button variant="outline" icon="plus" disabledReason={createReason} onClick={startCreate}>
-          Create signer
+          创建签名者
         </Button>
       }
     />
@@ -139,7 +139,7 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
         ghost={false}
         size="sm"
         icon="alert-c"
-        title="Couldn't load signers"
+        title="无法加载签名者"
         description={error instanceof Error ? error.message : undefined}
       />
     );
@@ -150,8 +150,8 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
       <Inline gap={12} align="center" wrap={false}>
         <Input
           icon="search"
-          aria-label="Search signers"
-          placeholder="Search signers by name"
+          aria-label="搜索签名者"
+          placeholder="按名称搜索签名者"
           value={search}
           onChange={(event) => {
             setSearch(event.target.value);
@@ -159,11 +159,11 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
           }}
         />
         <Button variant="accent" icon="plus" disabledReason={createReason} onClick={startCreate}>
-          Create signer
+          创建签名者
         </Button>
       </Inline>
       <DataTable
-        label="Signers"
+        label="签名者"
         rows={rows}
         columns={columns}
         loading={isPending && !error}
@@ -174,7 +174,7 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
         pagination={
           showPagination(total) ? (
             <Pagination
-              label="Signer pages"
+              label="签名者页面"
               variant="compact"
               page={page}
               onPageChange={setPage}
@@ -203,13 +203,13 @@ const SignersList = ({ orgId, projectId }: { orgId: string; projectId: string })
 const Page = () => {
   const { orgId } = useParams({ from: routeId });
   const { projectId, isPending } = useCertManagerProjectId(orgId);
-  if (isPending) return <Loader size="page" label="Loading signers" />;
+  if (isPending) return <Loader size="page" label="正在加载签名者" />;
   if (!projectId) return <CertManagerNotSetUp orgId={orgId} />;
   return (
     <Stack gap={24}>
       <PageHeader
-        title="Signers"
-        description="A signer is a code-signing certificate plus the members and approval policy that control who can sign with it."
+        title="签名者"
+        description="签名者由代码签名证书以及控制谁可使用该证书进行签名的成员和审批策略组成。"
         badges={<DocumentationLink href={CODE_SIGNING_DOCS.signers} subject="Signers" />}
       />
       <SignersList orgId={orgId} projectId={projectId} />
@@ -219,7 +219,7 @@ const Page = () => {
 
 export const CodeSigningPage = () => (
   <TooltipProvider>
-    <PageTitle title="Code signing" />
+    <PageTitle title="代码签名" />
     <Page />
   </TooltipProvider>
 );

@@ -65,7 +65,7 @@ export const CoolifySyncFields = () => {
               id="secret-sync-coolify-resource-label"
               htmlFor="secret-sync-coolify-resource"
             >
-              Resource
+              资源
             </FieldLabel>
             <FieldContent>
               <Combobox
@@ -83,10 +83,10 @@ export const CoolifySyncFields = () => {
                   setValue("destinationConfig.scope", CoolifySyncScope.Production);
                 }}
                 options={resources}
-                placeholder="Select a resource..."
+                placeholder="选择资源..."
                 emptyMessage={
                   resourcesError
-                    ? "Unable to load Coolify resources. Check the connection's instance URL and API token."
+                    ? "无法加载 Coolify 资源。请检查该连接的实例 URL 和 API 令牌。"
                     : undefined
                 }
                 getOptionLabel={(option) =>
@@ -109,11 +109,11 @@ export const CoolifySyncFields = () => {
           defaultValue={CoolifySyncScope.Production}
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Field>
-              <FieldLabel>Scope</FieldLabel>
+              <FieldLabel>范围</FieldLabel>
               <FieldContent>
                 <Select value={value} onValueChange={onChange}>
                   <SelectTrigger className="w-full" isError={Boolean(error)}>
-                    <SelectValue placeholder="Select a scope..." />
+                    <SelectValue placeholder="选择范围..." />
                   </SelectTrigger>
                   <SelectContent position="popper">
                     {Object.values(CoolifySyncScope).map((coolifyScope) => (

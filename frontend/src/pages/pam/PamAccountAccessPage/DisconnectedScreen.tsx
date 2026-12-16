@@ -17,7 +17,7 @@ export const DisconnectedScreen = ({
 }: Props) => (
   <WebAccessStatusCard overlay icon={PlugZap} title={title} description={description}>
     <Button variant="pam" isFullWidth onClick={onReconnect}>
-      Reconnect
+      重新连接
     </Button>
   </WebAccessStatusCard>
 );

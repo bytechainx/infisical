@@ -99,13 +99,12 @@ export const PkiSyncsTab = () => {
           <div>
             <div className="flex items-start gap-1">
               <div className="flex items-center gap-x-2">
-                <p className="text-xl font-medium text-foreground">Certificate Syncs</p>
+                <p className="text-xl font-medium text-foreground">证书同步</p>
                 <DocumentationLinkBadge href={PkiDocsUrls.applications.syncs.overview} />
               </div>
             </div>
             <p className="text-sm text-label-secondary">
-              Existing syncs created outside an Application remain editable. Create new syncs inside
-              an Application.
+              在应用外部创建的现有同步仍可编辑。请在应用内部创建新的同步。
             </p>
           </div>
         </div>

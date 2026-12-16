@@ -12,10 +12,10 @@ export const RenderSyncOptionsReviewFields = () => {
 
   return (
     <Detail>
-      <DetailLabel>Auto Redeploy Services</DetailLabel>
+      <DetailLabel>自动重新部署服务</DetailLabel>
       <DetailValue>
         <Badge variant={autoRedeployServices ? "success" : "danger"}>
-          {autoRedeployServices ? "Enabled" : "Disabled"}
+          {autoRedeployServices ? "已启用" : "已禁用"}
         </Badge>
       </DetailValue>
     </Detail>
@@ -29,17 +29,17 @@ export const RenderSyncReviewFields = () => {
   return (
     <>
       <Detail>
-        <DetailLabel>Scope</DetailLabel>
+        <DetailLabel>范围</DetailLabel>
         <DetailValue>{config.scope}</DetailValue>
       </Detail>
       {config.scope === RenderSyncScope.Service ? (
         <Detail>
-          <DetailLabel>Service</DetailLabel>
+          <DetailLabel>服务</DetailLabel>
           <DetailValue>{config.serviceName ?? config.serviceId}</DetailValue>
         </Detail>
       ) : (
         <Detail>
-          <DetailLabel>Service</DetailLabel>
+          <DetailLabel>服务</DetailLabel>
           <DetailValue>{config.environmentGroupName ?? config.environmentGroupId}</DetailValue>
         </Detail>
       )}

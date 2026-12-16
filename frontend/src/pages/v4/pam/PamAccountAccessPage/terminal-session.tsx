@@ -233,7 +233,7 @@ export const TerminalSession = ({
       actions={
         status === "connected" && (
           <Button variant="ghost" size="sm" onClick={disconnect}>
-            Disconnect
+            断开连接
           </Button>
         )
       }

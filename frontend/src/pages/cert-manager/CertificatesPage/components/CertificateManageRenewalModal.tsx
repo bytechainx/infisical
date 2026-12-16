@@ -36,8 +36,8 @@ const createFormSchema = (ttlDays: number, notAfter: string) =>
   z.object({
     renewBeforeDays: z
       .number()
-      .min(MIN_RENEWAL_BEFORE_DAYS, `Renewal days must be at least ${MIN_RENEWAL_BEFORE_DAYS}`)
-      .max(MAX_RENEWAL_BEFORE_DAYS, `Renewal days cannot exceed ${MAX_RENEWAL_BEFORE_DAYS}`)
+      .min(MIN_RENEWAL_BEFORE_DAYS, `续期天数至少须为 ${MIN_RENEWAL_BEFORE_DAYS}`)
+      .max(MAX_RENEWAL_BEFORE_DAYS, `续期天数不能超过 ${MAX_RENEWAL_BEFORE_DAYS}`)
       .refine(
         (value) => value < ttlDays,
         (value) => ({
@@ -138,7 +138,7 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
   const onUpdateRenewal = async (data: FormData) => {
     if (!currentProject?.slug) {
       createNotification({
-        text: "Unable to update auto-renewal: Certificate Manager could not be loaded. Please refresh the page and try again.",
+        text: "无法更新自动续期：未能加载证书管理器。请刷新页面后重试。",
         type: "error"
       });
       return;
@@ -151,8 +151,8 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
 
     createNotification({
       text: isAutoRenewalEnabled
-        ? "Auto-renewal configuration updated successfully"
-        : "Auto-renewal enabled successfully",
+        ? "自动续期配置更新成功"
+        : "自动续期启用成功",
       type: "success"
     });
 
@@ -185,15 +185,15 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
           <DialogHeader>
             <DialogTitle>{getModalTitle()}</DialogTitle>
             <DialogDescription>
-              Configure when this certificate is automatically renewed.
+              配置此证书何时自动续期。
             </DialogDescription>
           </DialogHeader>
           {hasRenewalError && (
             <Alert variant="danger">
               <CircleAlertIcon />
-              <AlertTitle>Automatic Renewal Failed</AlertTitle>
+              <AlertTitle>自动续期失败</AlertTitle>
               <AlertDescription>
-                The last automatic renewal attempt failed: {certificateData.renewalError}
+                上次自动续期尝试失败： {certificateData.renewalError}
               </AlertDescription>
             </Alert>
           )}
@@ -204,7 +204,7 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
               render={({ field, fieldState: { error } }) => (
                 <Field>
                   <FieldLabel htmlFor="certificate-renewal-days">
-                    Auto-Renew Days Before Expiry
+                    到期前自动续期天数
                   </FieldLabel>
                   <Input
                     {...field}
@@ -215,7 +215,7 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
                     disabled={isPending}
                     isError={Boolean(error)}
                     onChange={(event) => field.onChange(parseInt(event.target.value, 10))}
-                    placeholder="Enter days before expiration"
+                    placeholder="输入过期前的天数"
                   />
                   <FieldError errors={[error]} />
                 </Field>
@@ -224,7 +224,7 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
           </form>
           <DialogFooter>
             <Button variant="ghost" onClick={requestDiscard} isDisabled={isPending}>
-              Cancel
+              取消
             </Button>
             <Button
               type="submit"
@@ -232,7 +232,7 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
               variant="project"
               isPending={isPending}
             >
-              {isAutoRenewalEnabled ? "Update Configuration" : "Enable Auto-Renewal"}
+              {isAutoRenewalEnabled ? "更新配置" : "启用自动续期"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -241,8 +241,8 @@ export const CertificateManageRenewalModal = ({ popUp, handlePopUpToggle }: Prop
         open={isDiscardDialogOpen}
         onOpenChange={setIsDiscardDialogOpen}
         onDiscard={confirmDiscard}
-        title="Discard Changes?"
-        description="Your auto-renewal configuration changes will be lost."
+        title="放弃更改？"
+        description="您对自动续期配置的更改将会丢失。"
       />
     </>
   );

@@ -68,7 +68,7 @@ type ProductOption = {
   label: string;
 };
 
-const ALL_OPTION: ProductOption = { value: ALL_VALUE, label: "All products" };
+const ALL_OPTION: ProductOption = { value: ALL_VALUE, label: "所有产品" };
 
 const PRODUCT_OPTIONS: ProductOption[] = PRODUCTS.map((product) => ({
   value: product,
@@ -91,15 +91,13 @@ export const ProductsField = () => {
   return (
     <Field>
       <FieldLabel htmlFor="products">
-        Products <span className="text-muted">(optional)</span>
+        产品 <span className="text-muted">（可选）</span>
         <Tooltip>
           <TooltipTrigger asChild>
             <Info />
           </TooltipTrigger>
           <TooltipContent className="max-w-sm">
-            Only stream audit logs for the selected products. Leave empty to stream every product.
-            Select &apos;Organization&apos; to include org-level events (e.g. SSO, members,
-            settings).
+            仅传输所选产品的审计日志。留空则传输所有产品。选择“组织”可包含组织级事件（如 SSO、成员、设置）。
           </TooltipContent>
         </Tooltip>
       </FieldLabel>
@@ -124,7 +122,7 @@ export const ProductsField = () => {
           // so normalize it back to an empty list.
           field.onChange(next.length === PRODUCTS.length ? [] : next);
         }}
-        placeholder="All products"
+        placeholder="所有产品"
         searchAriaLabel="Search products"
         getOptionValue={(option) => option.value}
         getOptionKeywords={(option) => [option.value]}

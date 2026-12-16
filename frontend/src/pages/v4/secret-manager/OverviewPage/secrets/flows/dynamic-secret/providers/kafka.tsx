@@ -45,21 +45,21 @@ const kafkaConnectionFields = [
   {
     name: "inputs.saslMechanism",
     type: "select",
-    label: "SASL Mechanism",
+    label: "SASL 机制",
     options: Object.values(KafkaSaslMechanism).map((value) => ({ label: value, value }))
   },
   {
     name: "inputs.username",
     type: "text",
-    label: "Username",
+    label: "用户名",
     placeholder: "admin",
     layout: "half"
   },
   {
     name: "inputs.password",
     type: "secret",
-    label: "Password",
-    placeholder: "Enter admin password",
+    label: "密码",
+    placeholder: "输入管理员密码",
     autoComplete: "new-password",
     layout: "half"
   }
@@ -70,17 +70,17 @@ const advancedFields = [
   {
     name: "inputs.sslEnabled",
     type: "switch",
-    label: "Enable SSL"
+    label: "启用 SSL"
   }
 ] satisfies readonly TDynamicSecretProviderField<TKafkaFormValues>[];
 
 const caField = {
   name: "inputs.ca",
   type: "textarea",
-  label: "CA Certificate",
+  label: "CA 证书",
   placeholder: "-----BEGIN CERTIFICATE----- ...",
   isOptional: true,
-  description: "PEM-encoded.",
+  description: "PEM 编码。",
   rows: 3
 } satisfies TDynamicSecretProviderField<TKafkaFormValues>;
 
@@ -94,52 +94,52 @@ type TKafkaRowColumn = {
 };
 
 const bootstrapServerColumns = [
-  { key: "host", label: "Host", placeholder: "kafka-1.example.com", className: "col-span-4" },
-  { key: "port", label: "Port", placeholder: "9092", type: "number" }
+  { key: "host", label: "主机", placeholder: "kafka-1.example.com", className: "col-span-4" },
+  { key: "port", label: "端口", placeholder: "9092", type: "number" }
 ] satisfies readonly TKafkaRowColumn[];
 
 const aclColumns = [
   {
     key: "resourceType",
-    label: "Resource Type",
+    label: "资源类型",
     options: [
-      { label: "Topic", value: KafkaAclResourceType.Topic },
-      { label: "Group", value: KafkaAclResourceType.Group },
-      { label: "Cluster", value: KafkaAclResourceType.Cluster },
-      { label: "Transactional ID", value: KafkaAclResourceType.TransactionalId }
+      { label: "主题", value: KafkaAclResourceType.Topic },
+      { label: "组", value: KafkaAclResourceType.Group },
+      { label: "集群", value: KafkaAclResourceType.Cluster },
+      { label: "事务 ID", value: KafkaAclResourceType.TransactionalId }
     ]
   },
   {
     key: "patternType",
-    label: "Pattern",
+    label: "模式",
     options: [
-      { label: "Literal", value: KafkaAclPatternType.Literal },
-      { label: "Prefixed", value: KafkaAclPatternType.Prefixed }
+      { label: "字面量", value: KafkaAclPatternType.Literal },
+      { label: "已加前缀", value: KafkaAclPatternType.Prefixed }
     ]
   },
-  { key: "resourceName", label: "Resource Name", placeholder: "orders" },
+  { key: "resourceName", label: "资源名称", placeholder: "orders" },
   {
     key: "operation",
-    label: "Operation",
+    label: "操作",
     options: [
-      { label: "All", value: KafkaAclOperation.All },
-      { label: "Read", value: KafkaAclOperation.Read },
-      { label: "Write", value: KafkaAclOperation.Write },
-      { label: "Create", value: KafkaAclOperation.Create },
-      { label: "Delete", value: KafkaAclOperation.Delete },
-      { label: "Alter", value: KafkaAclOperation.Alter },
-      { label: "Describe", value: KafkaAclOperation.Describe },
-      { label: "Describe Configs", value: KafkaAclOperation.DescribeConfigs },
-      { label: "Alter Configs", value: KafkaAclOperation.AlterConfigs },
-      { label: "Idempotent Write", value: KafkaAclOperation.IdempotentWrite }
+      { label: "全部", value: KafkaAclOperation.All },
+      { label: "读取", value: KafkaAclOperation.Read },
+      { label: "写入", value: KafkaAclOperation.Write },
+      { label: "创建", value: KafkaAclOperation.Create },
+      { label: "删除", value: KafkaAclOperation.Delete },
+      { label: "修改", value: KafkaAclOperation.Alter },
+      { label: "描述", value: KafkaAclOperation.Describe },
+      { label: "描述配置", value: KafkaAclOperation.DescribeConfigs },
+      { label: "修改配置", value: KafkaAclOperation.AlterConfigs },
+      { label: "幂等写入", value: KafkaAclOperation.IdempotentWrite }
     ]
   },
   {
     key: "permissionType",
-    label: "Permission",
+    label: "权限",
     options: [
-      { label: "Allow", value: KafkaAclPermissionType.Allow },
-      { label: "Deny", value: KafkaAclPermissionType.Deny }
+      { label: "允许", value: KafkaAclPermissionType.Allow },
+      { label: "拒绝", value: KafkaAclPermissionType.Deny }
     ]
   }
 ] satisfies readonly TKafkaRowColumn[];
@@ -209,11 +209,11 @@ function KafkaRows<TName extends "inputs.bootstrapServers" | "inputs.acls">({
               variant="outline"
               icon="trash"
               iconOnly
-              aria-label={`Remove ${itemLabel} ${index + 1}`}
+              aria-label={`移除 ${itemLabel} ${index + 1}`}
               disabledReason={rows.fields.length === 1 ? "At least one is required" : undefined}
               onClick={() => rows.remove(index)}
             >
-              Remove {itemLabel} {index + 1}
+              移除 {itemLabel} {index + 1}
             </Button>
           </div>
         </div>
@@ -225,7 +225,7 @@ function KafkaRows<TName extends "inputs.bootstrapServers" | "inputs.acls">({
         icon="plus"
         onClick={() => rows.append(getNewRow())}
       >
-        Add {itemLabel}
+        添加 {itemLabel}
       </Button>
     </Stack>
   );
@@ -240,8 +240,8 @@ function KafkaFields() {
       <ProviderGroup
         id="kafka-bootstrap-servers"
         surface
-        title="Bootstrap Servers"
-        description="Brokers Infisical tries in order until one connects."
+        title="引导服务器"
+        description="Infisical 将按顺序尝试这些代理，直到其中一个连接成功。"
       >
         <KafkaRows
           name="inputs.bootstrapServers"
@@ -259,8 +259,8 @@ function KafkaFields() {
       <ProviderGroup
         id="kafka-acls"
         surface
-        title="ACLs"
-        description="Granted to each lease user. Kafka denies anything these ACLs do not allow."
+        title="ACL"
+        description="授予每个租约用户。Kafka 将拒绝这些 ACL 未允许的任何操作。"
       >
         <KafkaRows
           name="inputs.acls"
@@ -271,7 +271,7 @@ function KafkaFields() {
         />
       </ProviderGroup>
 
-      <ProviderGroup id="kafka-advanced" presentation="collapse" title="Advanced">
+      <ProviderGroup id="kafka-advanced" presentation="collapse" title="高级">
         <ProviderFields<TKafkaFormValues>
           fields={sslEnabled ? [...advancedFields, caField] : advancedFields}
         />

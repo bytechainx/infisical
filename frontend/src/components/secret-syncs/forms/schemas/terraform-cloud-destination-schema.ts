@@ -13,16 +13,16 @@ export const TerraformCloudSyncDestinationSchema = BaseSecretSyncSchema().merge(
     destinationConfig: z.discriminatedUnion("scope", [
       z.object({
         scope: z.literal(TerraformCloudSyncScope.VariableSet),
-        org: z.string().trim().min(1, "Organization required"),
-        variableSetId: z.string().trim().min(1, "Variable Set required"),
-        variableSetName: z.string().trim().min(1, "Variable set name required"),
+        org: z.string().trim().min(1, "组织为必填项"),
+        variableSetId: z.string().trim().min(1, "需要变量集"),
+        variableSetName: z.string().trim().min(1, "需要变量集名称"),
         category: z.nativeEnum(TerraformCloudSyncCategory)
       }),
       z.object({
         scope: z.literal(TerraformCloudSyncScope.Workspace),
-        org: z.string().trim().min(1, "Organization required"),
-        workspaceId: z.string().trim().min(1, "Workspace required"),
-        workspaceName: z.string().trim().min(1, "Workspace name required"),
+        org: z.string().trim().min(1, "组织为必填项"),
+        workspaceId: z.string().trim().min(1, "工作空间为必填项"),
+        workspaceName: z.string().trim().min(1, "必须填写工作空间名称"),
         category: z.nativeEnum(TerraformCloudSyncCategory)
       })
     ])

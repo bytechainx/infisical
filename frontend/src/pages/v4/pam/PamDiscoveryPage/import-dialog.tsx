@@ -145,7 +145,7 @@ const ImportForm = ({
     toast({
       tone: failedCount > 0 || rotationFailures.length > 0 ? "neutral" : "ok",
       title: rotationFailures.length
-        ? `${summary}. ${rotationFailures.length} could not be rotated`
+        ? `${summary}。无法轮换 ${rotationFailures.length}`
         : summary,
       description: rotationFailures.length ? failureLines.join("\n") : undefined
     });
@@ -161,23 +161,23 @@ const ImportForm = ({
   return (
     <DialogContent pending={importing}>
       <DialogHeader>
-        <DialogTitle>{`Import ${plural(accounts.length, "account")}`}</DialogTitle>
+        <DialogTitle>{`导入 ${plural(accounts.length, "account")}`}</DialogTitle>
       </DialogHeader>
       <Stack gap={16}>
-        <Field label="Destination folder">
+        <Field label="目标文件夹">
           <Combobox
-            label="Destination folder"
-            placeholder="Select a folder"
+            label="目标文件夹"
+            placeholder="选择文件夹"
             value={folderId}
             options={folders.map((entry) => ({ value: entry.id, label: entry.name }))}
             onValueChange={setFolderId}
           />
         </Field>
         {types.map((type) => (
-          <Field key={type} label={`${typeName(type)} template`}>
+          <Field key={type} label={`${typeName(type)} 模板`}>
             <Combobox
-              label={`${typeName(type)} template`}
-              placeholder={`Select a ${typeName(type)} template`}
+              label={`${typeName(type)} 模板`}
+              placeholder={`选择 ${typeName(type)} 模板`}
               value={templateByType[type] ?? ""}
               options={templates
                 .filter((template) => template.type === type)
@@ -191,7 +191,7 @@ const ImportForm = ({
         {rotatableTypes.length > 0 && (
           <Switch
             layout="row"
-            label="Rotate account passwords on import"
+            label="导入时轮换账户密码"
             checked={rotateOnImport}
             onCheckedChange={setRotateOnImport}
           />
@@ -200,12 +200,12 @@ const ImportForm = ({
           rotatableTypes.map((type) => (
             <Field
               key={`rotation-${type}`}
-              label={`${typeName(type)} rotation account`}
-              description="Only accounts whose credentials you can view are listed."
+              label={`${typeName(type)} 轮换账户`}
+              description="仅列出您可以查看其凭据的账户。"
             >
               <Combobox
-                label={`${typeName(type)} rotation account`}
-                placeholder={`Select a ${typeName(type)} account`}
+                label={`${typeName(type)} 轮换账户`}
+                placeholder={`选择 ${typeName(type)} 账户`}
                 clearable
                 options={rotationCandidates(type).map((entry) => ({
                   value: entry.id,
@@ -222,7 +222,7 @@ const ImportForm = ({
       </Stack>
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
-          Cancel
+          取消
         </Button>
         <Button
           variant="accent"
@@ -230,7 +230,7 @@ const ImportForm = ({
           disabledReason={blockedReason}
           onClick={handleImport}
         >
-          Import
+          导入
         </Button>
       </DialogFooter>
     </DialogContent>

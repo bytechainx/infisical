@@ -17,8 +17,8 @@ export const Route = createFileRoute(
     if (!projectId) {
       createNotification({
         type: "error",
-        title: "Missing project id",
-        text: "Please retry integration"
+        title: "缺少项目 ID",
+        text: "请重试集成"
       });
       throw redirect({
         to: "/organizations/$orgId/projects",
